@@ -65,10 +65,12 @@ func writeLLMsTxt() error {
 	b.WriteString("# iso-topology\n\n")
 	fmt.Fprintf(&b, "> iso-topology is an open-source Go CLI and library that renders a small text DSL into design-grade 2.5D isometric SVG architecture diagrams. It is a diagram-as-code tool built agent-first: an LLM can discover the DSL (`isotopo capabilities`), validate documents before render (JSONPath-located issues with fix suggestions; exit codes 0 clean / 2 warnings / 3 errors), and produce deterministic, git-diffable SVG. Capabilities v%s: %d iso shapes, %d composition primitives, declarative layout/place positioning (no hand-computed coordinates), %d built-in icons including real brand logos.\n\n",
 		cap.Version, len(cap.Shapes), len(cap.Primitives), len(iso25d.IconCatalog()))
-	b.WriteString("Install: `go install github.com/MarkovWangRR/iso-topology/cmd/isotopo@latest` — single static binary, no runtime deps. Inputs: `.yaml` (declarative composition), `.d2` (auto-layout), `.json`. The MCP server (`isotopo-mcp`) exposes seven tools: capabilities, validate, evaluate, repair, render, snapshot, and preview. SVG rendering runs locally; PNG/PDF export needs an external rasterizer. These docs track main; @latest selects a tagged release.\n\n")
+	b.WriteString("Install: `go install github.com/MarkovWangRR/iso-topology/cmd/isotopo@main` — local SVG rendering in a Go binary. Inputs: `.yaml` (declarative composition), `.d2` (auto-layout), `.json`. The MCP server (`isotopo-mcp`) exposes seven tools: capabilities, validate, evaluate, repair, render, snapshot, and preview. SVG rendering runs locally; PNG/PDF export needs an external rasterizer. These docs track main; @latest selects a tagged release.\n\n")
 
 	b.WriteString("Official documentation: https://iso-topology.mintlify.site/ — for setup, examples and current feature limits.\n\n")
 	b.WriteString("## Agent integration\n\n")
+	b.WriteString("- [AI quickstart](https://iso-topology.mintlify.site/getting-started/00-onboarding): connect MCP, generate YAML, and revise the same source\n")
+	b.WriteString("- [Agent workflow](https://iso-topology.mintlify.site/agent/workflow): discover, validate, evaluate, repair YAML, inspect, and deliver source plus SVG\n")
 	b.WriteString("- [Capabilities inventory](" + base + "docs/agent/CAPABILITIES.md): generated DSL reference — shapes, primitives, style keys\n")
 	b.WriteString("- [JSON Schema](" + base + "docs/agent/schema/dsl.schema.json): lint candidate DSL locally before calling the CLI\n")
 	b.WriteString("- [Prompt template](" + base + "docs/agent/PROMPT_TEMPLATE.md): drop-in system prompt with positioning rules and output contract\n")

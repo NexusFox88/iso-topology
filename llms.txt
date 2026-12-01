@@ -2,12 +2,14 @@
 
 > iso-topology is an open-source Go CLI and library that renders a small text DSL into design-grade 2.5D isometric SVG architecture diagrams. It is a diagram-as-code tool built agent-first: an LLM can discover the DSL (`isotopo capabilities`), validate documents before render (JSONPath-located issues with fix suggestions; exit codes 0 clean / 2 warnings / 3 errors), and produce deterministic, git-diffable SVG. Capabilities v0.4.5: 18 iso shapes, 9 composition primitives, declarative layout/place positioning (no hand-computed coordinates), 203 built-in icons including real brand logos.
 
-Install: `go install github.com/MarkovWangRR/iso-topology/cmd/isotopo@latest` — single static binary, no runtime deps. Inputs: `.yaml` (declarative composition), `.d2` (auto-layout), `.json`. The MCP server (`isotopo-mcp`) exposes seven tools: capabilities, validate, evaluate, repair, render, snapshot, and preview. SVG rendering runs locally; PNG/PDF export needs an external rasterizer. These docs track main; @latest selects a tagged release.
+Install: `go install github.com/MarkovWangRR/iso-topology/cmd/isotopo@main` — local SVG rendering in a Go binary. Inputs: `.yaml` (declarative composition), `.d2` (auto-layout), `.json`. The MCP server (`isotopo-mcp`) exposes seven tools: capabilities, validate, evaluate, repair, render, snapshot, and preview. SVG rendering runs locally; PNG/PDF export needs an external rasterizer. These docs track main; @latest selects a tagged release.
 
 Official documentation: https://iso-topology.mintlify.site/ — for setup, examples and current feature limits.
 
 ## Agent integration
 
+- [AI quickstart](https://iso-topology.mintlify.site/getting-started/00-onboarding): connect MCP, generate YAML, and revise the same source
+- [Agent workflow](https://iso-topology.mintlify.site/agent/workflow): discover, validate, evaluate, repair YAML, inspect, and deliver source plus SVG
 - [Capabilities inventory](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/agent/CAPABILITIES.md): generated DSL reference — shapes, primitives, style keys
 - [JSON Schema](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/agent/schema/dsl.schema.json): lint candidate DSL locally before calling the CLI
 - [Prompt template](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/agent/PROMPT_TEMPLATE.md): drop-in system prompt with positioning rules and output contract

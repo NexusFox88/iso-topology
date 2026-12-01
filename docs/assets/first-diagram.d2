@@ -1,0 +1,5 @@
+user: User { shape: person }
+api: API Gateway
+db: Database { shape: cylinder }
+user -> api: HTTPS
+api -> db: query

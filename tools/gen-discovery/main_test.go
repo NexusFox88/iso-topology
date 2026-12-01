@@ -10,12 +10,16 @@ import (
 func TestDiscoveryCoverageAndVisibility(t *testing.T) {
 	root := t.TempDir()
 	files := map[string]string{
-		"docs.json":   `{"name":"Example","description":"Test docs","seo":{"indexing":"navigable","metatags":{"canonical":"https://docs.example.com"}},"navigation":{"tabs":[{"groups":[{"pages":["index","guide","excluded","https://external.example.com"]},{"hidden":true,"pages":["secret"]}]}]}}`,
+		"docs.json":   `{"name":"Example","description":"Test docs","seo":{"indexing":"navigable","metatags":{"canonical":"https://docs.example.com"}},"navigation":{"tabs":[{"groups":[{"pages":["index","guide","zh/index","excluded","https://external.example.com"]},{"hidden":true,"pages":["secret"]}]}]}}`,
 		"index.mdx":   "---\ntitle: Home\ndescription: Start here\n---\nWelcome!\n",
+		"zh/index.md": "---\ntitle: 中文首页\ndescription: 入门\n---\n欢迎\n",
 		"guide.md":    "---\ntitle: Guide\ndescription: Build a diagram\n---\nRun the CLI.\n",
 		"excluded.md": "---\ntitle: Hidden\ndescription: Hidden\nnoindex: true\n---\nExcluded content\n",
 	}
 	for name, body := range files {
+		if err := os.MkdirAll(filepath.Dir(filepath.Join(root, name)), 0755); err != nil {
+			t.Fatal(err)
+		}
 		if err := os.WriteFile(filepath.Join(root, name), []byte(body), 0644); err != nil {
 			t.Fatal(err)
 		}
@@ -35,6 +39,9 @@ func TestDiscoveryCoverageAndVisibility(t *testing.T) {
 			if strings.Contains(string(body), excluded) {
 				t.Fatalf("%s includes %s", name, excluded)
 			}
+		}
+		if name != "llms.txt" && (strings.Contains(string(body), "https://docs.example.com/zh/index") || !strings.Contains(string(body), "https://docs.example.com/zh")) {
+			t.Fatalf("%s has incorrect localized home route", name)
 		}
 		before := string(body)
 		if err := generate(root); err != nil {

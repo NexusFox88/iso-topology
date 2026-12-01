@@ -50,8 +50,7 @@ cp samples/topology/clickhouse-hub/input.yaml my-architecture.yaml
 ./isotopo serve my-architecture.yaml
 ```
 
-Open the local Studio URL printed by the command. Save when you want the edited
-source persisted to disk. See [Studio](../guides/studio.md) for supported operations.
+Open the local Studio URL printed by the command. Parseable source edits automatically save to the bound file. See [Studio](../guides/studio.md) for supported operations.
 
 1. Change a leaf node's `label` to name your own data source.
 2. Change `theme.presets.chYellow` to adjust the accent style consistently.

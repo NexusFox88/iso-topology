@@ -29,12 +29,12 @@ isotopo render [--layout dagre|elk] [--projection iso|top] [--readable] [--theme
 | `<output-dir>` | directory to write `topology.{svg,html,…}` and `nodes/<id>.{svg,html,yaml}` |
 
 The `--layout` flag is consulted only for `.d2` input (YAML/JSON
-already encode placement). The projection can also be set per-document
+use their own container layout and placement declarations). The projection can also be set per-document
 with `canvas.projection` (see [DSL/YAML](./dsl-yaml.md)). Output structure
 is documented in [OUTPUTS.md](../reference/output-layout.md).
 
 `render` runs the full validator first (issues go to stderr) and returns
-an exit code that mirrors `validate`, so an agent can gate on `render`
+command-specific exit codes, so an agent can gate on `render`
 alone without a separate `validate` step:
 
 | Exit code | Meaning |
@@ -73,7 +73,7 @@ Emits a JSON document describing the live feature contract, including:
 
 | Key | Contents |
 |---|---|
-| `version` | semantic version of this build |
+| `version` | capability contract version (not the CLI release version) |
 | `inputs` | accepted file extensions and what they mean |
 | `layouts` | layout engines for `.d2` |
 | `shapes` | every shape name and its aliases |

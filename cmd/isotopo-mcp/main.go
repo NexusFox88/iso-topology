@@ -206,13 +206,13 @@ func toolList() []map[string]any {
 		},
 		{
 			"name":        "iso_repair",
-			"description": "Auto-fix the DSL and return the REPAIRED source: clears label occlusions, node overlaps, and low-contrast labels; with compose=true additionally snaps off-track parts onto their neighbours' alignment tracks (raises evaluate's composition score; bounded moves, never creates overlaps). Comment-preserving and idempotent. Continue the session with the returned dsl.",
+			"description": "Repair supported defects in YAML and return the revised dsl, fixes, and changed flag. D2 and JSON source repair are not supported. With compose=true, also try bounded alignment adjustments. Some defects and explicit routes remain unchanged; inspect the result and continue with the returned dsl.",
 			"inputSchema": map[string]any{
 				"type":     "object",
 				"required": []string{"dsl"},
 				"properties": map[string]any{
-					"dsl":    dslProps["dsl"],
-					"format": dslProps["format"],
+					"dsl":    map[string]any{"type": "string", "description": "The YAML diagram source to repair."},
+					"format": map[string]any{"type": "string", "enum": []string{"yaml"}, "default": "yaml", "description": "Source repair supports YAML only."},
 					"compose": map[string]any{
 						"type":        "boolean",
 						"description": "Also run the composition pass (alignment snapping). Default false.",

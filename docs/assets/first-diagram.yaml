@@ -1,0 +1,17 @@
+canvas:
+  background: "#F7F8F5"
+theme:
+  palette: {top: "#9ACFBC", left: "#0F766E", right: "#115E59"}
+  stroke: {color: "#346457", width: 1}
+  text: {color: "#17251F", size: 14}
+nodes:
+  scene:
+    shape: composite
+    layout: {mode: row, gap: 2.5}
+    parts:
+      - {id: user, shape: person, geom: {w: 60, d: 60, h: 70}, label: User}
+      - {id: api, shape: rectangle, geom: {w: 120, d: 90, h: 28}, label: API Gateway}
+      - {id: db, shape: cylinder, geom: {w: 90, d: 90, h: 50}, label: Database}
+    connectors:
+      - {from: user, to: api, label: HTTPS, routing: orthogonal, arrow: triangle}
+      - {from: api, to: db, label: query, routing: orthogonal, arrow: triangle}

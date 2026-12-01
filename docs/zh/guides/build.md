@@ -1,0 +1,52 @@
+---
+title: "\u9009\u62e9\u683c\u5f0f\u3001\u5b89\u6392\u5e03\u5c40\u5e76\u68c0\u67e5\u7ed3\u679c"
+sidebarTitle: "\u6784\u56fe\u3001\u98ce\u683c\u4e0e\u5bfc\u51fa"
+description: "\u7528 YAML\u3001\u5e03\u5c40\u6a21\u5f0f\u3001\u5206\u7ec4\u3001\u7aef\u53e3\u548c\u4e3b\u9898\u5b8c\u6210\u5e38\u89c1\u67b6\u6784\u56fe\u4efb\u52a1\u3002"
+---
+
+D2 适合简洁关系图；YAML 适合 Agent 修复和 Studio 编辑；JSON 适合程序生成。
+
+## 从完整 YAML 开始
+
+下载[三节点示例](/assets/first-diagram.yaml)，保存为 `input.yaml`：
+
+```bash
+isotopo render input.yaml ./out
+isotopo serve input.yaml
+```
+
+修改一个标签，确认图更新和源文件保存，再逐步增加复杂度。
+
+## 选择布局
+
+| 意图 | 写法 |
+| --- | --- |
+| 连线决定整体排布 | `layout: {mode: auto}` |
+| 一排组件 | `layout: {mode: row, gap: 2}` |
+| 网格面板 | `layout: {mode: grid, cols: 3}` |
+| 核心与周边组件 | `layout: {mode: ring}`，第一个子项为核心 |
+| 指定相对关系 | `place: {rightOf: api, gap: 2}` |
+
+给 group 添加嵌套 parts 表达服务边界。先使用自动尺寸，避免固定容器容不下新增组件。间距以布局单元计算，不是屏幕像素。
+
+## 连线与风格
+
+使用稳定 ID 连接组件。`orthogonal` 沿等距轴布线；`orthogonal2` 可尝试避障。手动端口和途经点表达明确意图，也会限制自动修复。
+
+主题统一默认颜色与文字；preset 复用重复组件风格。选择一个强调色和一个视觉核心，不要让每个节点都发光。长文字使用注释或屏幕方向标签。
+
+## 检查后再发布
+
+```bash
+isotopo validate input.yaml
+isotopo evaluate input.yaml
+isotopo repair input.yaml --compose --write
+isotopo render --report input.yaml ./out
+isotopo snapshot input.yaml ./out
+```
+
+逐步执行并检查结果。repair 会写回 YAML，应先备份。snapshot 需要外部光栅化工具；不可用时人工查看 SVG。检查关系、文字、连线、箭头和遮挡，评分不能证明业务架构正确。
+
+SVG 用于支持矢量的文档；PNG 用于需要位图的场景。PDF 需要外部转换器。保存作者源码，以便下一次修改。
+
+[格式参考（英文）](/guides/choose-format) · [布局指南（英文）](/guides/layout) · [主题参考（英文）](/reference/dsl-theme) · [导出指南（英文）](/getting-started/05-publishing)

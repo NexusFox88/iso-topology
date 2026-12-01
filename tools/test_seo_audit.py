@@ -38,6 +38,13 @@ class AuditTest(unittest.TestCase):
             return url, {"Content-Type": "text/html"}, files[path]
         return audit(CONFIG, BASE, loader)
 
+    def test_language_indexes_and_routes(self):
+        nav = {"languages": [
+            {"language": "zh", "pages": ["zh/index", "zh/quickstart"]},
+            {"language": "en", "default": True, "pages": ["index", "quickstart"]},
+        ]}
+        self.assertEqual(navigation_pages(nav), {"/", "/quickstart", "/zh", "/zh/quickstart"})
+
     def test_healthy_deployment(self):
         self.assertTrue(self.run_audit(fixtures())["passed"])
 

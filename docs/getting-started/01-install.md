@@ -32,24 +32,31 @@ the repository now lives at `NexusFox88/iso-topology`.
 go install github.com/MarkovWangRR/iso-topology/cmd/isotopo@main
 ```
 
-This builds and installs the `isotopo` binary into `$GOBIN`
-(`$HOME/go/bin` by default). Make sure that's on your `PATH`:
+Go installs into `go env GOBIN` when set; otherwise it uses the `bin` directory
+under `go env GOPATH`. The usual default is `$HOME/go/bin`, but custom Go
+configurations can use a different path.
+
+For the default path, enable it in your current macOS/Linux shell:
 
 ```bash
-echo 'export PATH="$HOME/go/bin:$PATH"' >> ~/.zshrc   # or ~/.bashrc
+export PATH="$HOME/go/bin:$PATH"
+isotopo capabilities
 ```
 
-Verify:
+Add that `export` line to your shell profile to keep it in future sessions.
+For Windows PowerShell with the default path:
 
-```bash
-isotopo capabilities | head
+```powershell
+$env:Path += ";$HOME\go\bin"
+isotopo capabilities
 ```
 
-To pin to a specific release:
+Add the same directory to your user PATH in Windows settings for future sessions.
+The verification command should print a JSON capability description. If it is
+not found, check `go env GOBIN GOPATH` and add the actual binary directory.
 
-```bash
-go install github.com/MarkovWangRR/iso-topology/cmd/isotopo@v0.2.1
-```
+For reproducible builds, replace `@main` with a verified commit or release tag.
+Keep the source and documentation version together; a tag may predate these docs.
 
 ### B. Clone & build (for hacking on the renderer)
 
@@ -74,7 +81,7 @@ Runtime depends on the machine and available cache.
 In another Go project:
 
 ```bash
-go get github.com/MarkovWangRR/iso-topology
+go get github.com/MarkovWangRR/iso-topology@main
 ```
 
 ```go
@@ -135,3 +142,8 @@ The Go module cache for d2 / dependencies lives under
 
 → [`02-first-scene.md`](./02-first-scene.md) — render your first
 multi-element architecture diagram.
+
+[简体中文](/zh/getting-started/01-install)
+
+<link rel="alternate" hrefLang="en" href="https://iso-topology.mintlify.site/getting-started/01-install" />
+<link rel="alternate" hrefLang="zh" href="https://iso-topology.mintlify.site/zh/getting-started/01-install" />

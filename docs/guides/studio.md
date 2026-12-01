@@ -21,6 +21,14 @@ The canvas is on the left, the YAML editor on the right. Hover a node
 to highlight its source; double-click (or right-click) to edit it; drag to move it.
 Everything below is that surface in detail.
 
+## Before you edit
+
+**Serve mode automatically saves parseable, nonempty source changes to the bound file.** Keep a source copy or Git commit before experimenting. The Auto checkbox controls rendering, not saving. A document can parse and save while still having validation issues.
+
+Use YAML for the complete direct-manipulation workflow. D2 and JSON can be edited as source and previewed; do not assume every YAML text-edit operation supports those formats. See [format selection](./choose-format.md).
+
+The first drag in an automatically arranged scope can freeze positions into explicit offsets. Undo restores the preceding source. [Source and layout](../concepts/source-and-layout.md) explains this transition and external-file synchronization.
+
 ## Why it exists
 
 iso-topology is agent-first: most diagrams here are *written by a
@@ -270,3 +278,8 @@ the serve handlers change:
 ```bash
 python3 tools/viewer-test/cdp_test.py
 ```
+
+[简体中文](/zh/guides/studio)
+
+<link rel="alternate" hrefLang="en" href="https://iso-topology.mintlify.site/guides/studio" />
+<link rel="alternate" hrefLang="zh" href="https://iso-topology.mintlify.site/zh/guides/studio" />

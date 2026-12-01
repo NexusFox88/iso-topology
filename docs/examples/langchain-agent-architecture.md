@@ -49,8 +49,7 @@ cp samples/topology/langchain-app/input.yaml my-architecture.yaml
 ./isotopo serve my-architecture.yaml
 ```
 
-Open the local Studio URL printed by the command. Save when you want the edited
-source persisted to disk. See [Studio](../guides/studio.md) for supported operations.
+Open the local Studio URL printed by the command. Parseable source edits automatically save to the bound file. See [Studio](../guides/studio.md) for supported operations.
 
 1. Rename the `agent` label to match your runtime.
 2. Remove model providers you do not use from the `models` group.

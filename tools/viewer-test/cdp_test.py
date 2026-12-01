@@ -13,7 +13,7 @@ Run from the repo root:  python3 tools/viewer-test/cdp_test.py
 Not part of `go test` (needs Chrome); run it whenever studio/* or
 cmd/isotopo's serve handlers change.
 """
-import json, subprocess, time, urllib.request, websocket, tempfile, sys, os
+import json, subprocess, time, urllib.request, websocket, tempfile, sys, os, shutil, atexit
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 os.chdir(REPO)
@@ -25,7 +25,12 @@ for port in ("9223", "9224"):
 time.sleep(0.6)
 BIN = f"/tmp/isotopo-viewer-test-{os.getpid()}"
 subprocess.run(["go", "build", "-o", BIN, "./cmd/isotopo"], check=True)
-serve = subprocess.Popen([BIN, "serve", "samples/topology/ai-platform/input.yaml"],
+# Serve a disposable copy: current Studio autosaves accepted edits.
+fixture_dir = tempfile.mkdtemp(prefix="isotopo-viewer-source-")
+fixture_path = os.path.join(fixture_dir, "input.yaml")
+shutil.copyfile("samples/topology/ai-platform/input.yaml", fixture_path)
+atexit.register(shutil.rmtree, fixture_dir, ignore_errors=True)
+serve = subprocess.Popen([BIN, "serve", fixture_path],
     env={**os.environ, "ISOTOPO_PORT": "8733"}, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 time.sleep(1.2)
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
@@ -84,7 +89,7 @@ check("render-btn-enabled", ev("!document.getElementById('render').disabled"))
 check("studio-badge", ev("document.querySelector('header .studio').textContent"),
       lambda v: "studio" in str(v).lower())
 check("export-trio", ev("[...document.querySelectorAll('.exportctl button')].map(b=>b.textContent).join('|')"),
-      lambda v: "SVG" in v and "PNG" in v and "YAML" in v)
+      lambda v: "SVG" in v and "PNG" in v and "Source" in v)
 check("no-share-or-copy-toolbar",
       ev("!document.getElementById('share') && !document.getElementById('copybtn')"))
 
@@ -178,11 +183,14 @@ src.dispatchEvent(new Event('input',{bubbles:true}));
 await new Promise(r=>setTimeout(r,1500));})()""")
 
 # ── dirty / export ─────────────────────────────────────────────────────────
-check("dirty-flag", ev("!document.getElementById('discard').hidden"))
+ev("(async()=>{await syncTick();})()")
+check("autosave-clears-dirty", ev("document.getElementById('discard').hidden"))
+with open(fixture_path) as f:
+    check("autosave-persists-edited-source", "GPU FARM 42" in f.read())
 check("export-edited", ev("""
 (()=>JSON.stringify({capturesEdit:currentSVG().includes('GPU FARM 42'),
-  editedName:exportName('svg').endsWith('.edited.svg')}))()
-"""), lambda v: J(v) == {"capturesEdit": True, "editedName": True})
+  savedName:exportName('svg')==='input.svg'}))()
+"""), lambda v: J(v) == {"capturesEdit": True, "savedName": True})
 
 # ── direct manipulation: node drag commit ──────────────────────────────────
 check("node-drag-commits", ev("""
@@ -280,7 +288,7 @@ except Exception:
     nodes_code = 0
 check("nodes-gallery-route", nodes_code, 200)
 
-# original file never written
+# The repository fixture must stay untouched; the served copy is disposable.
 with open("samples/topology/ai-platform/input.yaml") as f:
     check("original-untouched", "RENAMED_NODE" not in f.read())
 

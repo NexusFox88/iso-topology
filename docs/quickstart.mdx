@@ -1,6 +1,6 @@
 ---
 title: "Your first diagram"
-sidebarTitle: "Quickstart"
+sidebarTitle: "CLI quickstart"
 description: "Install iso-topology, render a D2 diagram, and open the same source in Studio."
 ---
 
@@ -56,17 +56,22 @@ Open `out/topology.html` in your browser to inspect the diagram. Use
   `isotopo render --projection top services.d2 ./out-plan`.
 </Tip>
 
-## 4. Refine it in Studio
+## 4. Edit and preview the source
 
 ```bash
 isotopo serve services.d2
 ```
 
-Open [http://localhost:8731](http://localhost:8731). Studio provides a live source
-editor, canvas interactions, and export tools. See the [Studio guide](/guides/studio)
+Open [http://localhost:8731](http://localhost:8731). Studio provides live source editing and preview. For the full canvas-editing workflow, use YAML; see [Choose a format](/guides/choose-format). Parseable source edits automatically save to the bound file. See the [Studio guide](/guides/studio)
 for the supported editing operations and save behavior.
 
+Change `API Gateway` to `Public API` in the source editor and check that the label updates. You have now completed the first edit-and-render loop.
+
 ## 5. Check and share
+
+Stop the server with Ctrl+C or open another terminal in the same directory.
+After reviewing validation results, render again to update the exported files;
+Studio saves your source but does not refresh an earlier `./out` export.
 
 ```bash
 isotopo validate services.d2
@@ -75,6 +80,10 @@ isotopo validate services.d2
 Validation returns structured issues with paths and suggestions. Exit code `0`
 means clean, `2` means warnings, and `3` means errors. A diagram can render with
 warnings; inspect those warnings before publishing it.
+
+```bash
+isotopo render services.d2 ./out
+```
 
 Keep `services.d2` in version control. Embed the generated SVG in your README:
 
@@ -95,3 +104,8 @@ Keep `services.d2` in version control. Embed the generated SVG in your README:
 
 - [ClickHouse analytics diagram](/examples/clickhouse-architecture)
 - [LangChain agent diagram](/examples/langchain-agent-architecture)
+
+[简体中文](/zh/quickstart)
+
+<link rel="alternate" hrefLang="en" href="https://iso-topology.mintlify.site/quickstart" />
+<link rel="alternate" hrefLang="zh" href="https://iso-topology.mintlify.site/zh/quickstart" />

@@ -1,0 +1,42 @@
+---
+title: "\u8ba9 Agent \u753b\u51fa\u67b6\u6784\uff0c\u8ba9\u6e90\u7801\u7559\u5728\u4f60\u624b\u4e2d"
+sidebarTitle: "\u6982\u89c8"
+description: "\u7528\u81ea\u7136\u8bed\u8a00\u6216\u6587\u672c\u751f\u6210\u7b49\u8ddd\u67b6\u6784\u56fe\uff0c\u901a\u8fc7\u53ef\u53d1\u73b0\u7684\u5de5\u5177\u3001\u7ed3\u6784\u5316\u8bca\u65ad\u548c\u53ef\u7f16\u8f91\u6e90\u7801\u6301\u7eed\u8fed\u4ee3\u3002"
+---
+
+iso-topology 将 D2、YAML 或 JSON 编译为等距 SVG 架构图。Agent 可以先查询能力，再生成、校验、修复和检查结果；你可以在本地 Studio 继续调整。
+
+<CardGroup cols={2}>
+  <Card title="让 AI Agent 画第一张图" icon="wand-magic-sparkles" href="/zh/getting-started/00-onboarding">连接 MCP，生成 YAML，再提出一次修改。</Card>
+  <Card title="使用命令行" icon="terminal" href="/zh/quickstart">从完整的五行 D2 开始，生成可以放进文档的 SVG。</Card>
+</CardGroup>
+
+![User、API Gateway 与 Database 的等距架构图](/assets/first-diagram.svg)
+
+## 对 Agent 友好，体现在每一步
+
+| 需要做什么 | 工具提供什么 |
+| --- | --- |
+| 确认能画什么 | capabilities 和 JSON Schema 提供字段、枚举、形状与主题。 |
+| 找到错误 | validate 返回严重程度、定位路径，以及适用时的修复建议。 |
+| 改善布局 | evaluate 提供观察结果；repair 返回修复后的 YAML。 |
+| 确认实际效果 | render、snapshot 和 preview 提供整图与局部检查。 |
+| 下次继续修改 | 保存可审查、可版本管理的源码，而不只是图片。 |
+
+[完整 Agent 工作流（英文）](/agent/workflow) · [MCP 工具参考（英文）](/agent/MCP)
+
+## 从初稿到可发布的图
+
+1. 描述系统组件与连接，或从完整案例开始。
+2. 生成并检查图，处理未解决的文字、连线与遮挡问题。
+3. 在 Studio 中调整 YAML；serve 模式会自动保存可解析的非空源码。
+4. 将 SVG 用于文档，并把源码保留在 Git 中。
+
+SVG 核心渲染在本地运行；PNG 快照需要额外光栅化工具。Studio 是本地编辑器，导出的 SVG 是静态图。产品不会替你验证架构的业务正确性。
+
+[浏览完整案例（英文）](/gallery) · [选择格式与布局](/zh/guides/build) · [常见问题](/zh/guides/troubleshooting)
+
+[English](/)
+
+<link rel="alternate" hrefLang="en" href="https://iso-topology.mintlify.site/" />
+<link rel="alternate" hrefLang="zh" href="https://iso-topology.mintlify.site/zh" />
