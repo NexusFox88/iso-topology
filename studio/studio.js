@@ -44,17 +44,17 @@ function restoreDraft(){
    edits is never touched — this is chrome only. */
 const I18N={
   en:{
-    brand_sub:"isometric diagrams as code", lang_title:"Language · 语言",
+    brand_sub:"isometric diagrams as code", save_policy:"Local file · auto-save", save_static:"Static preview · no file sync", lang_title:"Language · 语言",
     stale:"showing last good render",
     exp_svg:"↓ SVG", t_exp_svg:"download exactly what the canvas shows (last good render if the source is broken)",
     exp_png:"↓ PNG", t_exp_png:"download the current render as PNG (2x)",
-    exp_yaml:"↓ YAML", t_exp_yaml:"download the current YAML source",
-    overwrite:"↑ Overwrite", t_overwrite:"OVERWRITE the original file on disk with the current editor content",
+    exp_yaml:"↓ Source", t_exp_yaml:"download the current source file",
+    overwrite:"Save now", t_overwrite:"save the current source now; serve mode also saves automatically",
     t_zoom_in:"zoom in (⌘+)", t_zoom_out:"zoom out (⌘−)", t_zoom_fit:"fit to window (⌘0)", t_zoom_reset:"reset to 100%",
     t_splitter:"drag to resize the editor",
     render:"Render", t_render:"Cmd/Ctrl+Enter",
     t_viewtoggle:"switch between 2.5D isometric and flat top-down plan view (preview only — does not change the source)",
-    auto:"Auto", snap:"Snap", t_snap:"snap dragged nodes to the grid",
+    auto:"Auto render", snap:"Snap", t_snap:"snap dragged nodes to the grid",
     t_copypath:"copy full path", revert:"revert", restore_draft:"restore draft",
     help_title:"Keyboard shortcuts",
     hk_rerender:"Re-render", hk_fit:"Fit to window", hk_zoom:"Zoom in / out", hk_indent:"Indent",
@@ -66,7 +66,7 @@ const I18N={
     foot_hover:"Hover a node to jump to its source · click to pin · double-click or right-click to edit",
     foot_zoom:"Scroll to zoom · drag empty canvas to box-select (shift+click adds) · alt-drag or middle-drag to pan · double-click empty canvas to reset",
     foot_render:"render", foot_shortcuts:"all shortcuts",
-    foot_origsvg:"Original SVG", foot_browse:"Browse nodes", foot_about:"About Studio",
+    foot_origsvg:"Original SVG", foot_browse:"Browse nodes", foot_about:"Studio guide",
     // dynamic
     rendered:"Rendered", t_insync:"canvas is in sync with the code as of this time",
     static_file:"Static file", t_static:'run "isotopo serve <input>" for live re-render',
@@ -85,17 +85,17 @@ const I18N={
     df_clear:"Clear", df_browse:"Browse…"
   },
   zh:{
-    brand_sub:"代码即等距架构图", lang_title:"Language · 语言",
+    brand_sub:"代码即等距架构图", save_policy:"本地文件 · 自动保存", save_static:"静态预览 · 不同步文件", lang_title:"Language · 语言",
     stale:"显示上一次成功的渲染",
     exp_svg:"↓ SVG", t_exp_svg:"下载画布当前所见(源码出错时为上次成功的渲染)",
     exp_png:"↓ PNG", t_exp_png:"以 PNG 下载当前渲染(2 倍)",
-    exp_yaml:"↓ YAML", t_exp_yaml:"下载当前 YAML 源码",
-    overwrite:"↑ 覆盖写入", t_overwrite:"用当前编辑内容覆盖写入磁盘上的原始文件",
+    exp_yaml:"↓ 源码", t_exp_yaml:"下载当前格式的源码",
+    overwrite:"立即保存", t_overwrite:"立即保存当前源码；serve 模式也会自动保存",
     t_zoom_in:"放大 (⌘+)", t_zoom_out:"缩小 (⌘−)", t_zoom_fit:"适应窗口 (⌘0)", t_zoom_reset:"重置为 100%",
     t_splitter:"拖动以调整编辑器宽度",
     render:"渲染", t_render:"Cmd/Ctrl+Enter",
     t_viewtoggle:"在 2.5D 等距视图与俯视平面视图间切换(仅预览,不改源码)",
-    auto:"自动", snap:"吸附", t_snap:"拖动节点时吸附到网格",
+    auto:"自动渲染", snap:"吸附", t_snap:"拖动节点时吸附到网格",
     t_copypath:"复制完整路径", revert:"还原", restore_draft:"恢复草稿",
     help_title:"键盘快捷键",
     hk_rerender:"重新渲染", hk_fit:"适应窗口", hk_zoom:"放大 / 缩小", hk_indent:"缩进",
@@ -143,6 +143,7 @@ function applyI18n(){
   const vt=document.getElementById('viewtoggle'); if(vt&&typeof VIEWMODE!=='undefined') vt.textContent = VIEWMODE==='top'?L('view_plan'):L('view_iso');
   const pt=document.getElementById('paneltoggle'); if(pt&&typeof panelOpen!=='undefined') pt.title = panelOpen?L('panel_hide'):L('panel_show');
   refreshStatusText();
+  updateSavePolicy();
 }
 function toggleLang(){
   UILANG = UILANG==='zh'?'en':'zh';
@@ -2033,18 +2034,22 @@ let serverOK=false, timer=null;
 function nowTime(){const d=new Date(),p=n=>String(n).padStart(2,'0');return p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds());}
 function setStatus(cls,text,title){liveEl.className=cls;liveEl.textContent=text;liveEl.title=title||'';}
 function markRendered(){setStatus('ok',L('rendered')+' '+nowTime(),L('t_insync'));}
+function updateSavePolicy(){
+  const el=document.querySelector(".save-policy");
+  if(el) el.textContent=L(serverOK ? "save_policy" : "save_static");
+}
 async function probe(){
   const ovBtn=document.getElementById('overwrite');
   if(!location.protocol.startsWith('http')){
     setStatus('',L('static_file'),L('t_static'));
-    renderBtn.disabled=true; if(ovBtn) ovBtn.disabled=true; return;
+    renderBtn.disabled=true; if(ovBtn) ovBtn.disabled=true; updateSavePolicy(); return;
   }
   const was=serverOK;
   try{
     const r=await fetch('/api/ping');
     serverOK=r.ok;
   }catch(_){serverOK=false;}
-  renderBtn.disabled=!serverOK; if(ovBtn) ovBtn.disabled=!serverOK;
+  renderBtn.disabled=!serverOK; if(ovBtn) ovBtn.disabled=!serverOK; updateSavePolicy();
   if(!serverOK){
     setStatus('err',L('offline'),L('t_offline'));
   }else if(!was){

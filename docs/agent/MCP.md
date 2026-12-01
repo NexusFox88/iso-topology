@@ -7,6 +7,8 @@ description: "Connect a tool-using agent to the local diagram engine over stdio.
 over stdio, so Claude Code / Claude Desktop / Cursor / any MCP client
 can draw isometric diagrams without shelling out to the CLI.
 
+New to the tool? Start with the [AI quickstart](../getting-started/00-onboarding.md). For the rationale and complete loop, see [the agent workflow](./workflow.md).
+
 ## Install
 
 ```bash
@@ -46,9 +48,9 @@ doesn't inherit `$GOPATH/bin` on PATH.)
 | `iso_capabilities` | — | the full machine-readable DSL inventory (shapes, primitives, style keys). Call once per session before emitting DSL. |
 | `iso_validate` | `dsl` (required), `format: yaml\|d2\|json` | JSONPath-located issues with `suggest` fixes; `isError: true` when any issue is severity `error`. |
 | `iso_evaluate` | `dsl` (required), `format` | layout scorecard JSON — edge crossings, node overlaps, edge-through-node tunnelling, bends, overall readability score — from three views (`readability`, `iso`, `plan`), plus a `composition` block (balance / alignment / spacing rhythm / aspect / hero dominance / accent-hue discipline, each 0–1 with located findings). Aim for 0 crossings / 0 tunnels, then raise `composition.score` by acting on its findings. |
-| `iso_repair` | `dsl` (required), `format`, `compose: bool` | auto-fixes the DSL and returns the REPAIRED source: label occlusions, node overlaps, low-contrast labels; `compose: true` additionally snaps off-track parts onto neighbours' alignment tracks (bounded moves, never creates overlaps). Comment-preserving, idempotent — continue the session with the returned `dsl`. |
+| `iso_repair` | `dsl` (required), `format: yaml`, `compose: bool` | auto-fixes the DSL and returns the REPAIRED source: label occlusions, node overlaps, low-contrast labels; `compose: true` additionally snaps off-track parts onto neighbours' alignment tracks (bounded moves, never creates overlaps). YAML only; continue the session with the returned `dsl`. |
 | `iso_render` | `dsl` (required), `format`, `output_dir` (optional) | validates first (refuses on errors), then writes `topology.svg`, `topology.html`, source copy, and per-element `nodes/<id>.{svg,yaml}`; returns the file paths. Omitting `output_dir` uses a fresh temp dir. |
-| `iso_snapshot` | `dsl` (required), `format`, `output_dir` (optional) | render + rasterize to a FAITHFUL deterministic `topology.png` (viewport == viewBox, no trim) for visual self-review — LOOK at the image before delivering. Uses resvg / ImageMagick / headless Chrome, whichever is installed. |
+| `iso_snapshot` | `dsl` (required), `format`, `output_dir` (optional) | render + rasterize to a rasterized `topology.png` (viewport == viewBox, no trim) for visual self-review — LOOK at the image before delivering. Uses resvg / ImageMagick / headless Chrome, whichever is installed. |
 | `iso_preview` | `dsl` (required), `selectors` (required), `format`, `projection: \|top`, `output_dir` (optional) | crops ONE node / group / `edge:N` and returns its SVG markup, so an agent can inspect a single element up close. `projection: top` gives the flat plan view. |
 
 ## The loop, MCP-shaped
@@ -61,7 +63,7 @@ doesn't inherit `$GOPATH/bin` on PATH.)
 3. `iso_validate` → apply `suggest` values until `issues` is empty.
 4. `iso_evaluate` → fix layout until `crossings` and `tunnels` are 0, then
    act on `composition.findings` (balance / alignment / color) to lift
-   `composition.score` toward the gallery band (≥ 0.85).
+   `composition.score` where it helps communicate the architecture. Scores are observations, not a publishing certificate.
 5. `iso_repair` (compose: true) → inspect the returned `dsl` and diagnostics.
    Repair is conservative and may leave unresolved defects or explicit routes unchanged.
 6. `iso_render` → read back `output_dir/topology.svg`.

@@ -1,112 +1,112 @@
 ---
-title: "Agent onboarding"
-description: "Give a coding agent the installation steps, capabilities, and workflow for drawing diagrams."
+title: "Your first diagram with an AI agent"
+sidebarTitle: "AI quickstart"
+description: "Connect an MCP client, generate an editable YAML diagram, and make your first change with structured feedback."
 ---
 
-You're on a fresh machine and you use Claude Code (or any capable
-coding agent). You shouldn't have to read install docs — the agent
-should do every bit of setup and then teach YOU the workflow. Paste
-the block below into Claude, verbatim, and come back when it's done.
+Use your coding agent to create **User → API Gateway → Database**, then add a cache. You will finish with a YAML source and an SVG on the machine running the tools.
 
-## Give your agent the documentation
+<span id="set-up-the-toolchain" />
 
-The official site provides an [index for agents](https://iso-topology.mintlify.site/llms.txt)
-and the [full documentation as text](https://iso-topology.mintlify.site/llms-full.txt).
-Give your agent the index URL so it can find the relevant guides and references.
-For local scene validation, use the [JSON Schema](../agent/schema/dsl.schema.json)
-alongside `isotopo validate`.
+## 1. Install the local tools
 
-## Set up the toolchain
+With Go 1.25 or later:
 
-````markdown
-Set up the iso-topology diagram toolchain on this machine, then teach
-me how to use it. Work autonomously; only stop if something needs my
-password or a decision only I can make. Reply in the language I use.
+```bash
+go install github.com/MarkovWangRR/iso-topology/cmd/isotopo@main
+go install github.com/MarkovWangRR/iso-topology/cmd/isotopo-mcp@main
+isotopo capabilities
+```
 
-## 1 · Install (idempotent — skip whatever is already present)
-- Ensure Go ≥ 1.25 (`go version`); if missing, install it with the
-  system package manager (macOS: `brew install go`; Debian/Ubuntu:
-  `sudo apt install golang-go`; otherwise https://go.dev/dl).
-- `go install github.com/MarkovWangRR/iso-topology/cmd/isotopo@main`
-- `go install github.com/MarkovWangRR/iso-topology/cmd/isotopo-mcp@main`
-- Ensure `$(go env GOPATH)/bin` is on PATH for this session.
-- Install the drawing skill so future sessions already know the
-  workflow:
-  `mkdir -p ~/.claude/skills/draw-iso-diagram && curl -sL https://raw.githubusercontent.com/NexusFox88/iso-topology/main/skills/draw-iso-diagram/SKILL.md -o ~/.claude/skills/draw-iso-diagram/SKILL.md`
+The final command prints JSON. If a command is missing, fix your Go binary directory's `PATH` using [Installation](./01-install.md). These docs follow `main`; use a tested revision for repeatable builds.
 
-## 2 · Verify with a real render
-- `isotopo capabilities | head -20` must print JSON.
-- Render the showcase sample into ./diagrams/hello:
-  `curl -sL https://raw.githubusercontent.com/NexusFox88/iso-topology/main/samples/topology/ai-platform/input.yaml -o /tmp/hello.yaml && isotopo render /tmp/hello.yaml ./diagrams/hello`
-- Open ./diagrams/hello/topology.html and tell me what I should see.
+## 2. Connect your agent
 
-## 3 · From now on, whenever I ask for a diagram
-- Read `isotopo capabilities` once per session; imitate the closest
-  fixture from
-  https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/agent/SAMPLES.md
-  and follow the visual rules in
-  https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/guides/scene-design.md
-- Author YAML with layout/place relations ONLY — never hand-computed
-  coordinates; connectors are always routing: orthogonal.
-- Loop `isotopo validate <file>` until exit 0, then render into
-  ./diagrams/<kebab-case-name>/ and give me the topology.html path.
-- Keep the YAML next to the output as input.yaml; when I ask for
-  changes, edit it and re-render the same folder.
+For Claude Code, register the stdio server:
 
-## 4 · Finish by telling me
-- three example requests that show off what this tool does well, and
-- how I should phrase change requests so you can apply them precisely.
-````
+```bash
+claude mcp add isotopo -- isotopo-mcp
+```
 
-That's the whole onboarding. Everything below is what you'll know
-AFTER the agent finishes — kept here for reference.
+For a client that accepts `mcpServers` configuration:
 
-## How to ask for a diagram
+```json
+{
+  "mcpServers": {
+    "isotopo": {"command": "isotopo-mcp"}
+  }
+}
+```
 
-A good request names four things — subject, mood, accent, hero:
+Use the executable's absolute path if the client does not inherit your shell PATH. Restart or reload the client as required, then ask it to list the isotopo tools. You should see `iso_capabilities`, `iso_validate`, `iso_evaluate`, `iso_repair`, `iso_render`, `iso_snapshot`, and `iso_preview`.
 
-> Draw my RAG pipeline: docs → ETL → embeddings on a back plane,
-> app → retriever → LLM on a front plane, shared vector DB between
-> them. **Dark mode, emerald accent, the vector DB is the hero.**
+The engine runs locally. Your chosen AI client's handling of prompts and source files depends on that client. [MCP reference](../agent/MCP.md) describes tool arguments and failure behavior.
 
-Useful vocabulary the agent understands directly:
+<span id="how-to-ask-for-a-diagram" />
 
-| You say | The agent reaches for |
-|---|---|
-| "X 围绕 Y" / "ring of X around Y" | `layout: ring` |
-| "一块面板/棋盘" / "a board of cells" | `group` + `layout: grid` |
-| "堆叠副本" / "3 replicas" | `stack: {count: 3}` |
-| "X 在 Y 右边/后面/上面" | `place: rightOf / behind / above` |
-| "预算/容量幽灵框" | dashed wireframe ghost via `place: above` |
-| "暗色霓虹 / 白底印刷 / 电路板风" | the gallery's style registers |
+## 3. Ask for your first diagram
 
-## Where results live, how to iterate
+Copy this request:
 
-Every diagram lands in `./diagrams/<name>/`:
+```text
+Use isotopo to draw User → API Gateway → Database in a light theme.
+Use YAML so the source supports repair and visual editing.
+Read iso_capabilities before choosing fields. Validate the source,
+evaluate the layout, and inspect any repairs before continuing.
+Render into ./diagrams/first-architecture. Keep the authored YAML
+as ./diagrams/first-architecture/input.yaml and return its path.
+If a snapshot rasterizer is available, inspect the PNG too.
+Report unresolved issues and the SVG path; do not call it checked
+unless you inspected the result.
+```
 
-- `topology.html` — the interactive viewer (zoom/pan, hover a node
-  to highlight its source); run `isotopo serve <input.yaml>` and the
-  same page re-renders live as the YAML is edited — against a COPY,
-  the original file is never touched
-- `topology.svg` — drop straight into docs / slides / Notion
-- `input.yaml` — the source of truth; your change requests edit this
-- `nodes/<id>.svg` — each element as a standalone sticker
+The agent needs file-writing access to save `input.yaml`; MCP rendering also writes a source copy as `topology.yaml`. Explicitly choose an output directory so the result does not disappear into a temporary folder.
 
-Change requests work best when they name parts and relations the way
-the YAML does — "move the cache to the right of the gateway",
-"make the GPU pool the hero", "swap the accent to violet" — the
-agent edits `input.yaml` and re-renders the same folder, so the
-`topology.html` you have open just needs a refresh.
+If you want a known starting point, provide this [complete YAML](../assets/first-diagram.yaml). For a shell-only agent, the [CLI workflow](../agent/workflow.md) offers the same stages without MCP registration.
 
-## When something looks wrong
+<span id="where-results-live-how-to-iterate" />
 
-| Symptom | What to tell the agent |
-|---|---|
-| an element is missing | "run `isotopo validate` and fix every issue" — dangling ids and typos come back with did-you-mean suggestions |
-| two things overlap | "validate reports the colliding pair — increase that gap" |
-| a line cuts across the grid | "all connectors must be routing: orthogonal" |
-| text spills or looks cramped | shorten the label, or just say "let the caption sit below the part" (`orient: screen`) |
-| wrong vibe entirely | point at a gallery scene: "make it look like clickhouse-hub" |
+## 4. Make one change
 
-Prefer doing things by hand instead? The manual path starts at
-[01-install.md](./01-install.md).
+Ask:
+
+> Add a Cache node beside the API Gateway. Connect the gateway to it with a dashed line. Keep the existing node IDs and save the updated source in the same folder.
+
+The agent should edit the existing YAML, repeat the checks, and return the updated files. After `iso_repair`, subsequent calls must use its returned `dsl` rather than the earlier source.
+
+## 5. Inspect and continue in Studio
+
+```bash
+isotopo serve diagrams/first-architecture/input.yaml
+```
+
+Open the printed local URL. Change a label in the editor and confirm the canvas updates. **In serve mode, parseable nonempty source edits automatically save to the bound file.** Keep a copy or Git commit before experimenting. See [Studio](../guides/studio.md) for dragging, undo, and layout changes.
+
+You are done when you can open the SVG, locate the source, and make one change. SVG is the static deliverable; YAML is the editable record.
+
+<span id="give-your-agent-the-documentation" />
+
+## Give the agent more context
+
+- [Documentation index](https://iso-topology.mintlify.site/llms.txt) helps it find the right page; [full text](https://iso-topology.mintlify.site/llms-full.txt) is available when needed.
+- [JSON Schema](../agent/schema/dsl.schema.json), [capabilities](../agent/CAPABILITIES.md), and [recipes](../agent/RECIPES.md) describe supported fields.
+- [Prompt template](../agent/PROMPT_TEMPLATE.md) and the [drawing skill](https://github.com/NexusFox88/iso-topology/tree/main/skills) capture the longer workflow.
+
+<span id="when-something-looks-wrong" />
+
+## If setup stalls
+
+| Symptom | Next check |
+| --- | --- |
+| Server not found | Configure the absolute `isotopo-mcp` executable path. |
+| Tools missing | Reload the client and inspect its MCP server error log. |
+| Repair rejects the input | Repair accepts YAML; D2 and JSON can still be rendered. |
+| Snapshot fails | Install a supported rasterizer, or inspect the SVG manually. |
+| Diagram is saved somewhere unexpected | Use an explicit `output_dir` on the server machine. |
+
+Continue with [the agent workflow](../agent/workflow.md) or [a worked example](../gallery.mdx).
+
+[简体中文](/zh/getting-started/00-onboarding)
+
+<link rel="alternate" hrefLang="en" href="https://iso-topology.mintlify.site/getting-started/00-onboarding" />
+<link rel="alternate" hrefLang="zh" href="https://iso-topology.mintlify.site/zh/getting-started/00-onboarding" />

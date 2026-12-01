@@ -1,5 +1,6 @@
 ---
 title: "Why isometric architecture diagrams?"
+sidebarTitle: "Why isometric?"
 description: "When to use isometric diagrams as code, how D2 and YAML layouts differ, and the tradeoffs of the renderer."
 ---
 

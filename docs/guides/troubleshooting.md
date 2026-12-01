@@ -3,17 +3,27 @@ title: "Troubleshooting"
 description: "Resolve installation, rendering, validation, and output-quality issues."
 ---
 
-Quick answers to the failure modes people hit. Search by symptom.
+Find your symptom below, apply the fix, and rerun the relevant command. For expected behavior, start with [Find an answer](./faq.md).
+
+| Problem | Start here |
+| --- | --- |
+| Command not found or wrong version | Install / build below |
+| No image or invalid source | Render failures below |
+| Overlapping labels or lines | [Quality workflow](./quality.md) |
+| Unexpected saves or frozen layout | [Studio and source](../concepts/source-and-layout.md) |
+| PNG fails while SVG works | [Export and publish](../getting-started/05-publishing.md) |
+| Agent cannot find its tools | [AI quickstart](../getting-started/00-onboarding.md) |
+
 
 ## Install / build
 
 ### `go install` says "module found, but does not contain package github.com/MarkovWangRR/iso-topology/cmd/isotopo"
 
 Stop using `@v0.2.0` — that release was broken (`.gitignore` excluded
-the CLI source from the zip). Use `@v0.2.1` or later:
+the CLI source from the zip). Use the revision matching these docs:
 
 ```bash
-go install github.com/MarkovWangRR/iso-topology/cmd/isotopo@v0.2.1
+go install github.com/MarkovWangRR/iso-topology/cmd/isotopo@main
 ```
 
 ### `go install` says "command not found: isotopo"
@@ -34,9 +44,7 @@ older release if one exists for your toolchain.
 
 ### `pkg.go.dev` shows 404 for a fresh release
 
-The proxy → pkg.go.dev pipeline is async; the page renders 5–15
-minutes after `proxy.golang.org` caches the release. If you need
-faster: visit `https://pkg.go.dev/github.com/MarkovWangRR/iso-topology@vX.Y.Z`
+The proxy and documentation index update asynchronously; there is no fixed publication delay. To request the specific version, visit `https://pkg.go.dev/github.com/MarkovWangRR/iso-topology@vX.Y.Z`
 directly — that forces an on-demand fetch.
 
 ## Render failures
@@ -180,3 +188,8 @@ For the remaining 20%, file an issue with:
 - What you expected vs what rendered
 
 `isotopo capabilities` output as an attachment never hurts.
+
+[简体中文](/zh/guides/troubleshooting)
+
+<link rel="alternate" hrefLang="en" href="https://iso-topology.mintlify.site/guides/troubleshooting" />
+<link rel="alternate" hrefLang="zh" href="https://iso-topology.mintlify.site/zh/guides/troubleshooting" />

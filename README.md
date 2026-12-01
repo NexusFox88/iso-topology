@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/assets/logo.jpg" alt="iso-topology logo — text DSL flowing into an isometric block diagram" width="440">
+<img src="docs/assets/wordmark-light.svg" alt="iso-topology logo — text DSL flowing into an isometric block diagram" width="300">
 
 # iso-topology — isometric architecture diagrams as code
 
@@ -146,8 +146,8 @@ isotopo serve input.yaml        # → http://localhost:8731
 The rendered scene on the left, its YAML on the right, sub-second feedback between.
 **Drag to lay out**, drag a node in/out of a group, **right-click to restyle**,
 add / delete / duplicate / connect nodes, toggle ◳ iso / ◰ plan, undo/redo, and
-export SVG / PNG / YAML. Every edit is an in-browser copy — the file on disk is never
-touched until you hit save. Tour: [docs/guides/studio.md](docs/guides/studio.md).
+export SVG / PNG / YAML. In serve mode, parseable nonempty edits automatically save to the bound file.
+Keep a copy or Git revision before experimenting. Tour: [docs/guides/studio.md](docs/guides/studio.md).
 
 ## What you can draw
 

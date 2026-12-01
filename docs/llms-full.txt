@@ -511,6 +511,8 @@ Connect a tool-using agent to the local diagram engine over stdio.
 over stdio, so Claude Code / Claude Desktop / Cursor / any MCP client
 can draw isometric diagrams without shelling out to the CLI.
 
+New to the tool? Start with the [AI quickstart](../getting-started/00-onboarding.md). For the rationale and complete loop, see [the agent workflow](./workflow.md).
+
 ## Install
 
 ```bash
@@ -550,9 +552,9 @@ doesn't inherit `$GOPATH/bin` on PATH.)
 | `iso_capabilities` | — | the full machine-readable DSL inventory (shapes, primitives, style keys). Call once per session before emitting DSL. |
 | `iso_validate` | `dsl` (required), `format: yaml\|d2\|json` | JSONPath-located issues with `suggest` fixes; `isError: true` when any issue is severity `error`. |
 | `iso_evaluate` | `dsl` (required), `format` | layout scorecard JSON — edge crossings, node overlaps, edge-through-node tunnelling, bends, overall readability score — from three views (`readability`, `iso`, `plan`), plus a `composition` block (balance / alignment / spacing rhythm / aspect / hero dominance / accent-hue discipline, each 0–1 with located findings). Aim for 0 crossings / 0 tunnels, then raise `composition.score` by acting on its findings. |
-| `iso_repair` | `dsl` (required), `format`, `compose: bool` | auto-fixes the DSL and returns the REPAIRED source: label occlusions, node overlaps, low-contrast labels; `compose: true` additionally snaps off-track parts onto neighbours' alignment tracks (bounded moves, never creates overlaps). Comment-preserving, idempotent — continue the session with the returned `dsl`. |
+| `iso_repair` | `dsl` (required), `format: yaml`, `compose: bool` | auto-fixes the DSL and returns the REPAIRED source: label occlusions, node overlaps, low-contrast labels; `compose: true` additionally snaps off-track parts onto neighbours' alignment tracks (bounded moves, never creates overlaps). YAML only; continue the session with the returned `dsl`. |
 | `iso_render` | `dsl` (required), `format`, `output_dir` (optional) | validates first (refuses on errors), then writes `topology.svg`, `topology.html`, source copy, and per-element `nodes/<id>.{svg,yaml}`; returns the file paths. Omitting `output_dir` uses a fresh temp dir. |
-| `iso_snapshot` | `dsl` (required), `format`, `output_dir` (optional) | render + rasterize to a FAITHFUL deterministic `topology.png` (viewport == viewBox, no trim) for visual self-review — LOOK at the image before delivering. Uses resvg / ImageMagick / headless Chrome, whichever is installed. |
+| `iso_snapshot` | `dsl` (required), `format`, `output_dir` (optional) | render + rasterize to a rasterized `topology.png` (viewport == viewBox, no trim) for visual self-review — LOOK at the image before delivering. Uses resvg / ImageMagick / headless Chrome, whichever is installed. |
 | `iso_preview` | `dsl` (required), `selectors` (required), `format`, `projection: \|top`, `output_dir` (optional) | crops ONE node / group / `edge:N` and returns its SVG markup, so an agent can inspect a single element up close. `projection: top` gives the flat plan view. |
 
 ## The loop, MCP-shaped
@@ -565,7 +567,7 @@ doesn't inherit `$GOPATH/bin` on PATH.)
 3. `iso_validate` → apply `suggest` values until `issues` is empty.
 4. `iso_evaluate` → fix layout until `crossings` and `tunnels` are 0, then
    act on `composition.findings` (balance / alignment / color) to lift
-   `composition.score` toward the gallery band (≥ 0.85).
+   `composition.score` where it helps communicate the architecture. Scores are observations, not a publishing certificate.
 5. `iso_repair` (compose: true) → inspect the returned `dsl` and diagnostics.
    Repair is conservative and may leave unresolved defects or explicit routes unchanged.
 6. `iso_render` → read back `output_dir/topology.svg`.
@@ -1530,6 +1532,74 @@ description matches your task, imitate its structure, then check
 
 ---
 
+## An agent can discover, repair, and inspect its diagram
+Source: https://iso-topology.mintlify.site/agent/workflow
+
+A concrete agent workflow with seven MCP tools, structured feedback, source continuity, and visual verification.
+
+iso-topology gives an agent the information needed for its **next action**: supported fields before writing, located diagnostics after validation, revised YAML after repair, and visual artifacts before delivery.
+
+## The complete loop
+
+```mermaid
+flowchart LR
+  A[Discover capabilities] --> B[Author YAML]
+  B --> C[Validate and evaluate]
+  C --> D[Repair supported defects]
+  D --> E[Use returned DSL]
+  E --> F[Render and inspect]
+  F -->|Needs revision| B
+  F --> G[Deliver SVG and source]
+```
+
+| Stage | MCP tool | Useful feedback |
+| --- | --- | --- |
+| Discover | `iso_capabilities` | Shapes, primitives, fields, enums and themes from the engine. |
+| Check | `iso_validate` | Issue severity, source path and suggestions where available. |
+| Assess | `iso_evaluate` | Layout and composition observations to guide the next edit. |
+| Revise | `iso_repair` | Repaired YAML, change status and fixes; inspect before accepting. |
+| Render | `iso_render` | File paths for SVG, HTML preview and source copy. |
+| See | `iso_snapshot` | PNG path for visual review; requires a rasterizer. |
+| Focus | `iso_preview` | A selected node, group or edge as SVG. |
+
+## Why this works well for agents
+
+**A discoverable contract.** Query the running binary instead of guessing field names from an old example. The generated schema supports validation in other tools.
+
+**Actionable feedback.** An issue can locate a field such as `nodes.scene.parts[2].shape` and suggest `cylinder`. Layout feedback describes geometric problems; the agent can revise a specific object.
+
+**An editable result.** Source repair returns YAML that can become the next input. The text is suitable for review and version control. Keep IDs stable across iterations.
+
+**A visual check.** A score cannot prove that a person will understand a diagram. Open the PNG, or use a local SVG viewer. Preview a crowded edge without repeatedly examining the entire scene.
+
+**A local, reusable engine.** CLI, MCP and the Go library expose the drawing pipeline. The engine does not require an account. AI-client hosting and data handling are separate.
+
+## The same loop from a terminal
+
+Save the [starter YAML](../assets/first-diagram.yaml) as `input.yaml`, then run each stage and inspect its result:
+
+```bash
+isotopo capabilities
+isotopo validate input.yaml
+isotopo evaluate input.yaml
+isotopo repair input.yaml --compose --write
+isotopo render --report input.yaml ./out
+isotopo snapshot input.yaml ./out
+isotopo preview input.yaml ./detail.svg api
+```
+
+`repair --write` changes the source; keep a baseline first. `validate` returns 0 for clean, 2 for warnings, and 3 for errors. Render warnings do not necessarily produce a nonzero exit code. Treat each command's contract separately.
+
+## A reliable handoff
+
+Return the editable source path, SVG path, and a brief account of what was checked. Include remaining warnings. When snapshot generation is unavailable, say so and keep the SVG available for human inspection.
+
+Use the same engine revision, source and resources for reproducible output. External images, fonts, renderer revisions and PNG backends can affect results. Repair is bounded and preserves some explicit routing intent; it is not a global layout guarantee.
+
+[Connect your first agent](../getting-started/00-onboarding.md) · [MCP arguments](./MCP.md) · [CLI contracts](../reference/cli.md)
+
+---
+
 ## Features and limits
 Source: https://iso-topology.mintlify.site/concepts/features-and-limits
 
@@ -1590,6 +1660,43 @@ For detailed diagnostic scopes, see [the API reference](../reference/api.md).
 Start with the [quickstart](../quickstart.mdx), or reproduce the
 [ClickHouse](../examples/clickhouse-architecture.md) and
 [LangChain agent](../examples/langchain-agent-architecture.md) examples.
+
+---
+
+## Source, layout, and manual edits
+Source: https://iso-topology.mintlify.site/concepts/source-and-layout
+
+Understand which file owns the diagram, when Studio saves, and what dragging changes.
+
+The DSL source is the editable document. Rendering computes a view of that document; Studio connects source edits and visual edits to the same file.
+
+## Automatic layout expresses intent
+
+`layout` describes a pattern and `place` describes relationships. The solver computes positions when rendering, so changing a part can change the arrangement. The renderer resolves layout on a copy rather than replacing the author's layout declarations.
+
+## A drag expresses a chosen position
+
+When you first move a node in an automatically arranged scope, Studio freezes relevant layout into explicit offsets. A nested group can be frozen independently; root layout may also need freezing to keep it stable.
+
+The next render now respects those coordinates. This is why changing a label or adding a node after dragging does not necessarily rearrange the whole scene. Undo restores the preceding source; otherwise restore the relevant `layout` or `place` declarations from a saved version and remove conflicting offsets deliberately.
+
+## Saving is separate from rendering
+
+| Surface | Source persistence |
+| --- | --- |
+| `isotopo render` | Writes output files and a source copy; it does not overwrite the input file. |
+| Studio served locally | Automatically saves parseable, nonempty source changes to the bound file. |
+| Static `topology.html` | Keeps browser-local draft behavior; live editing needs the server. |
+| Stateless render/edit API | Returns a result; saving is a separate `/api/save` operation. |
+| `repair --write` | Explicitly writes the repaired YAML to the input file. |
+
+A parsed document can still contain validation issues. Autosave is not a guarantee that a diagram is ready to publish. Studio can retain the last good rendered image while the current source needs correction.
+
+## Working with an agent and Studio
+
+Use one clearly named source file. Studio polls external changes when its local source is synchronized. Avoid simultaneous edits from multiple writers: this is local file synchronization, not conflict-free collaborative editing.
+
+[Studio guide](../guides/studio.md) · [Agent workflow](../agent/workflow.md)
 
 ---
 
@@ -1710,8 +1817,7 @@ cp samples/topology/clickhouse-hub/input.yaml my-architecture.yaml
 ./isotopo serve my-architecture.yaml
 ```
 
-Open the local Studio URL printed by the command. Save when you want the edited
-source persisted to disk. See [Studio](../guides/studio.md) for supported operations.
+Open the local Studio URL printed by the command. Parseable source edits automatically save to the bound file. See [Studio](../guides/studio.md) for supported operations.
 
 1. Change a leaf node's `label` to name your own data source.
 2. Change `theme.presets.chYellow` to adjust the accent style consistently.
@@ -1804,8 +1910,7 @@ cp samples/topology/langchain-app/input.yaml my-architecture.yaml
 ./isotopo serve my-architecture.yaml
 ```
 
-Open the local Studio URL printed by the command. Save when you want the edited
-source persisted to disk. See [Studio](../guides/studio.md) for supported operations.
+Open the local Studio URL printed by the command. Parseable source edits automatically save to the bound file. See [Studio](../guides/studio.md) for supported operations.
 
 1. Rename the `agent` label to match your runtime.
 2. Remove model providers you do not use from the `models` group.
@@ -1851,205 +1956,292 @@ larger image or simplify that group before embedding it in a narrow document.
 
 ---
 
-## Made with iso-topology
-Source: https://iso-topology.mintlify.site/gallery
+## Layered infrastructure diagram
+Source: https://iso-topology.mintlify.site/examples/layered-platform
 
-Real diagrams, with source files you can use as starting points.
+A reproducible layered infrastructure diagram with complete source, rendering commands, and practical modifications.
 
-Every diagram below comes from a scene in the repository. Open its source to
-inspect the layout, shapes, colors, and connections, then adapt it to your system.
+This exploded view uses height to show platform layers. Use it to explain containment and responsibilities, not to imply physical scale.
 
-## Microservices
+![Layered infrastructure diagram rendered from the linked complete source](../assets/platform-board.png)
 
-A D2 graph with automatic layout: a useful starting point for a service overview.
+## Reproduce this diagram
 
-<Frame>
-  <img src="/assets/microservice.png" alt="Isometric microservices diagram with a user, gateway, services, and database" />
-</Frame>
-
-[Open the D2 source](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/microservice/input.d2)
-
-## Data fabric
-
-YAML composition with layout driven by the connections between components.
-
-<Frame>
-  <img src="/assets/data-fabric.png" alt="A data platform with connected ingestion, processing, and storage components" />
-</Frame>
-
-[Open the YAML source](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/data-fabric/input.yaml)
-
-## RAG pipeline
-
-Separate ingestion and retrieval paths, with recognizable infrastructure icons.
-
-<Frame>
-  <img src="/assets/rag-pipeline.png" alt="A retrieval augmented generation architecture with ingestion and query paths" />
-</Frame>
-
-[Open the YAML source](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/rag-pipeline/input.yaml)
-
-## Developer tooling
-
-A dark scene showing a CI/CD pipeline and its supporting services.
-
-<Frame>
-  <img src="/assets/devtool-pipeline.png" alt="A developer tool pipeline illustrated with glowing components on a dark background" />
-</Frame>
-
-[Open the YAML source](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/devtool-pipeline/input.yaml)
-
-## Layered platform
-
-An exploded view of a platform, using height and stacking to expose its layers.
-
-<Frame>
-  <img src="/assets/platform-board.png" alt="An exploded isometric platform showing multiple separated layers" />
-</Frame>
-
-[Open the YAML source](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/platform-board/input.yaml)
-
-## Make one your own
-
-Clone the repository, choose a source file, and render it locally:
+You need Go 1.25 or later and Git. The complete source is [`samples/topology/platform-board/input.yaml`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/platform-board/input.yaml).
 
 ```bash
 git clone https://github.com/NexusFox88/iso-topology
 cd iso-topology
-go run ./cmd/isotopo render samples/topology/microservice/input.d2 ./out
+git rev-parse HEAD
+go build -o isotopo ./cmd/isotopo
+./isotopo render samples/topology/platform-board/input.yaml ./out-platform-board
 ```
 
-The images on this page are illustrative snapshots. Rendering with a newer
-version can change placement and routing as the engine improves.
+On Windows, build `isotopo.exe` and invoke that executable. Open `out-platform-board/topology.html`. Record the revision before adapting the source; the illustration can differ as layout algorithms evolve.
 
-<CardGroup cols={2}>
-  <Card title="All sample sources" icon="code" href="/agent/SAMPLES">
-    Browse the full index, including individual shapes and regression scenes.
-  </Card>
-  <Card title="Scene design guide" icon="pen-ruler" href="/guides/scene-design">
-    Choose a layout, visual hierarchy, and color system for your architecture.
-  </Card>
-</CardGroup>
+## Make it your own
 
-## Worked architecture examples
+Copy the source to a separate file before editing. Open the copy with `isotopo serve my-architecture.yaml`. Parseable edits automatically save to that file.
 
-- [ClickHouse analytics diagram](/examples/clickhouse-architecture)
-- [LangChain agent diagram](/examples/langchain-agent-architecture)
+### Rename the layers
+
+Change labels to your platform boundaries without changing identifiers used by connectors.
+
+### Adjust the separation
+
+Inspect the source height and offset fields, then modify one layer at a time.
+
+### Check connections after moving
+
+Authored routes may retain their previous geometry. Inspect connectors and labels in both projections.
+
+## Verify and publish
+
+```bash
+./isotopo validate samples/topology/platform-board/input.yaml
+./isotopo render --projection top samples/topology/platform-board/input.yaml ./out-plan
+```
+
+For your edited copy, substitute its path. Compare the top-down and isometric views, inspect remaining diagnostics, and verify the intended relationship directions. See [quality checks](../guides/quality.md) and [publishing](../getting-started/05-publishing.md).
 
 ---
 
-## Agent onboarding
+## Microservices architecture diagram
+Source: https://iso-topology.mintlify.site/examples/microservices
+
+A reproducible microservices architecture diagram with complete source, rendering commands, and practical modifications.
+
+A user reaches a gateway, which routes requests to services and storage. This is a relationship overview, not a deployment specification.
+
+![Microservices architecture diagram rendered from the linked complete source](../assets/microservice.png)
+
+## Reproduce this diagram
+
+You need Go 1.25 or later and Git. The complete source is [`samples/topology/microservice/input.d2`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/microservice/input.d2).
+
+```bash
+git clone https://github.com/NexusFox88/iso-topology
+cd iso-topology
+git rev-parse HEAD
+go build -o isotopo ./cmd/isotopo
+./isotopo render samples/topology/microservice/input.d2 ./out-microservice
+```
+
+On Windows, build `isotopo.exe` and invoke that executable. Open `out-microservice/topology.html`. Record the revision before adapting the source; the illustration can differ as layout algorithms evolve.
+
+## Make it your own
+
+Copy the source to a separate file before editing. Use a text editor for D2 changes; Studio can preview the result.
+
+### Rename a service
+
+Change a node label while keeping its ID so its edges remain connected.
+
+### Add a dependency
+
+Add a node and an edge in D2, then render again to recompute graph layout.
+
+### Inspect a different layout
+
+Render with `--layout elk` and compare the resulting routes; the best arrangement depends on your graph.
+
+## Verify and publish
+
+```bash
+./isotopo validate samples/topology/microservice/input.d2
+./isotopo render --projection top samples/topology/microservice/input.d2 ./out-plan
+```
+
+For your edited copy, substitute its path. Compare the top-down and isometric views, inspect remaining diagnostics, and verify the intended relationship directions. See [quality checks](../guides/quality.md) and [publishing](../getting-started/05-publishing.md).
+
+---
+
+## RAG pipeline architecture diagram
+Source: https://iso-topology.mintlify.site/examples/rag-pipeline
+
+A reproducible rag pipeline architecture diagram with complete source, rendering commands, and practical modifications.
+
+This example separates document ingestion and indexing from the query-serving path. A vector database connects the two responsibilities.
+
+![RAG pipeline architecture diagram rendered from the linked complete source](../assets/rag-pipeline.png)
+
+## Reproduce this diagram
+
+You need Go 1.25 or later and Git. The complete source is [`samples/topology/rag-pipeline/input.yaml`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/rag-pipeline/input.yaml).
+
+```bash
+git clone https://github.com/NexusFox88/iso-topology
+cd iso-topology
+git rev-parse HEAD
+go build -o isotopo ./cmd/isotopo
+./isotopo render samples/topology/rag-pipeline/input.yaml ./out-rag-pipeline
+```
+
+On Windows, build `isotopo.exe` and invoke that executable. Open `out-rag-pipeline/topology.html`. Record the revision before adapting the source; the illustration can differ as layout algorithms evolve.
+
+## Make it your own
+
+Copy the source to a separate file before editing. Open the copy with `isotopo serve my-architecture.yaml`. Parseable edits automatically save to that file.
+
+### Change the sources
+
+Rename the Docs component and adapt the ingestion nodes to the actual indexing process.
+
+### Make the query path explicit
+
+Review the retriever, model and database edges; label them with the traffic they represent.
+
+### Adapt the visual language
+
+Change shared theme and part styles consistently. Inspect contrast on both the dark substrate and light tile faces.
+
+## Verify and publish
+
+```bash
+./isotopo validate samples/topology/rag-pipeline/input.yaml
+./isotopo render --projection top samples/topology/rag-pipeline/input.yaml ./out-plan
+```
+
+For your edited copy, substitute its path. Compare the top-down and isometric views, inspect remaining diagnostics, and verify the intended relationship directions. See [quality checks](../guides/quality.md) and [publishing](../getting-started/05-publishing.md).
+
+---
+
+## Start with an architecture, make it yours
+Source: https://iso-topology.mintlify.site/gallery
+
+Reproducible architecture diagrams for microservices, ClickHouse, AI agents, RAG, and layered infrastructure. Every example includes editable source.
+
+Choose the system closest to yours. Each worked example includes complete source, reproduction commands, and specific changes to try.
+
+<CardGroup cols={2}>
+  <Card title="Microservices" img="/assets/microservice.png" href="/examples/microservices">D2 · Automatic graph layout. A concise service overview.</Card>
+  <Card title="ClickHouse analytics" img="/assets/examples/clickhouse-hub.png" href="/examples/clickhouse-architecture">YAML · Groups and presets. Ingestion and query tools around a warehouse.</Card>
+  <Card title="LangChain agent" img="/assets/examples/langchain-app.png" href="/examples/langchain-agent-architecture">YAML · A modular board. Runtime, retrieval, models, and tools.</Card>
+  <Card title="RAG pipeline" img="/assets/rag-pipeline.png" href="/examples/rag-pipeline">YAML · Indexing and serving. Follow both paths through a shared database.</Card>
+  <Card title="Layered infrastructure" img="/assets/platform-board.png" href="/examples/layered-platform">YAML · Height and separation. Explain the layers of a platform.</Card>
+</CardGroup>
+
+## Give a reference to your agent
+
+Ask: “Start from the RAG example, replace the indexing components with mine, and keep the ingestion and query paths distinct.” Provide the complete source, then ask the agent to validate and inspect its changes.
+
+[Start with an agent](/getting-started/00-onboarding) · [All sample sources](/agent/SAMPLES) · [Scene design guide](/guides/scene-design)
+
+These are illustrative architectures and rendered snapshots. Confirm the relationships for your system; the source revision and renderer affect exact output.
+
+---
+
+## Your first diagram with an AI agent
 Source: https://iso-topology.mintlify.site/getting-started/00-onboarding
 
-Give a coding agent the installation steps, capabilities, and workflow for drawing diagrams.
+Connect an MCP client, generate an editable YAML diagram, and make your first change with structured feedback.
 
-You're on a fresh machine and you use Claude Code (or any capable
-coding agent). You shouldn't have to read install docs — the agent
-should do every bit of setup and then teach YOU the workflow. Paste
-the block below into Claude, verbatim, and come back when it's done.
+Use your coding agent to create **User → API Gateway → Database**, then add a cache. You will finish with a YAML source and an SVG on the machine running the tools.
 
-## Give your agent the documentation
+<span id="set-up-the-toolchain" />
 
-The official site provides an [index for agents](https://iso-topology.mintlify.site/llms.txt)
-and the [full documentation as text](https://iso-topology.mintlify.site/llms-full.txt).
-Give your agent the index URL so it can find the relevant guides and references.
-For local scene validation, use the [JSON Schema](../agent/schema/dsl.schema.json)
-alongside `isotopo validate`.
+## 1. Install the local tools
 
-## Set up the toolchain
+With Go 1.25 or later:
 
-````markdown
-Set up the iso-topology diagram toolchain on this machine, then teach
-me how to use it. Work autonomously; only stop if something needs my
-password or a decision only I can make. Reply in the language I use.
+```bash
+go install github.com/MarkovWangRR/iso-topology/cmd/isotopo@main
+go install github.com/MarkovWangRR/iso-topology/cmd/isotopo-mcp@main
+isotopo capabilities
+```
 
-## 1 · Install (idempotent — skip whatever is already present)
-- Ensure Go ≥ 1.25 (`go version`); if missing, install it with the
-  system package manager (macOS: `brew install go`; Debian/Ubuntu:
-  `sudo apt install golang-go`; otherwise https://go.dev/dl).
-- `go install github.com/MarkovWangRR/iso-topology/cmd/isotopo@main`
-- `go install github.com/MarkovWangRR/iso-topology/cmd/isotopo-mcp@main`
-- Ensure `$(go env GOPATH)/bin` is on PATH for this session.
-- Install the drawing skill so future sessions already know the
-  workflow:
-  `mkdir -p ~/.claude/skills/draw-iso-diagram && curl -sL https://raw.githubusercontent.com/NexusFox88/iso-topology/main/skills/draw-iso-diagram/SKILL.md -o ~/.claude/skills/draw-iso-diagram/SKILL.md`
+The final command prints JSON. If a command is missing, fix your Go binary directory's `PATH` using [Installation](./01-install.md). These docs follow `main`; use a tested revision for repeatable builds.
 
-## 2 · Verify with a real render
-- `isotopo capabilities | head -20` must print JSON.
-- Render the showcase sample into ./diagrams/hello:
-  `curl -sL https://raw.githubusercontent.com/NexusFox88/iso-topology/main/samples/topology/ai-platform/input.yaml -o /tmp/hello.yaml && isotopo render /tmp/hello.yaml ./diagrams/hello`
-- Open ./diagrams/hello/topology.html and tell me what I should see.
+## 2. Connect your agent
 
-## 3 · From now on, whenever I ask for a diagram
-- Read `isotopo capabilities` once per session; imitate the closest
-  fixture from
-  https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/agent/SAMPLES.md
-  and follow the visual rules in
-  https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/guides/scene-design.md
-- Author YAML with layout/place relations ONLY — never hand-computed
-  coordinates; connectors are always routing: orthogonal.
-- Loop `isotopo validate <file>` until exit 0, then render into
-  ./diagrams/<kebab-case-name>/ and give me the topology.html path.
-- Keep the YAML next to the output as input.yaml; when I ask for
-  changes, edit it and re-render the same folder.
+For Claude Code, register the stdio server:
 
-## 4 · Finish by telling me
-- three example requests that show off what this tool does well, and
-- how I should phrase change requests so you can apply them precisely.
-````
+```bash
+claude mcp add isotopo -- isotopo-mcp
+```
 
-That's the whole onboarding. Everything below is what you'll know
-AFTER the agent finishes — kept here for reference.
+For a client that accepts `mcpServers` configuration:
 
-## How to ask for a diagram
+```json
+{
+  "mcpServers": {
+    "isotopo": {"command": "isotopo-mcp"}
+  }
+}
+```
 
-A good request names four things — subject, mood, accent, hero:
+Use the executable's absolute path if the client does not inherit your shell PATH. Restart or reload the client as required, then ask it to list the isotopo tools. You should see `iso_capabilities`, `iso_validate`, `iso_evaluate`, `iso_repair`, `iso_render`, `iso_snapshot`, and `iso_preview`.
 
-> Draw my RAG pipeline: docs → ETL → embeddings on a back plane,
-> app → retriever → LLM on a front plane, shared vector DB between
-> them. **Dark mode, emerald accent, the vector DB is the hero.**
+The engine runs locally. Your chosen AI client's handling of prompts and source files depends on that client. [MCP reference](../agent/MCP.md) describes tool arguments and failure behavior.
 
-Useful vocabulary the agent understands directly:
+<span id="how-to-ask-for-a-diagram" />
 
-| You say | The agent reaches for |
-|---|---|
-| "X 围绕 Y" / "ring of X around Y" | `layout: ring` |
-| "一块面板/棋盘" / "a board of cells" | `group` + `layout: grid` |
-| "堆叠副本" / "3 replicas" | `stack: {count: 3}` |
-| "X 在 Y 右边/后面/上面" | `place: rightOf / behind / above` |
-| "预算/容量幽灵框" | dashed wireframe ghost via `place: above` |
-| "暗色霓虹 / 白底印刷 / 电路板风" | the gallery's style registers |
+## 3. Ask for your first diagram
 
-## Where results live, how to iterate
+Copy this request:
 
-Every diagram lands in `./diagrams/<name>/`:
+```text
+Use isotopo to draw User → API Gateway → Database in a light theme.
+Use YAML so the source supports repair and visual editing.
+Read iso_capabilities before choosing fields. Validate the source,
+evaluate the layout, and inspect any repairs before continuing.
+Render into ./diagrams/first-architecture. Keep the authored YAML
+as ./diagrams/first-architecture/input.yaml and return its path.
+If a snapshot rasterizer is available, inspect the PNG too.
+Report unresolved issues and the SVG path; do not call it checked
+unless you inspected the result.
+```
 
-- `topology.html` — the interactive viewer (zoom/pan, hover a node
-  to highlight its source); run `isotopo serve <input.yaml>` and the
-  same page re-renders live as the YAML is edited — against a COPY,
-  the original file is never touched
-- `topology.svg` — drop straight into docs / slides / Notion
-- `input.yaml` — the source of truth; your change requests edit this
-- `nodes/<id>.svg` — each element as a standalone sticker
+The agent needs file-writing access to save `input.yaml`; MCP rendering also writes a source copy as `topology.yaml`. Explicitly choose an output directory so the result does not disappear into a temporary folder.
 
-Change requests work best when they name parts and relations the way
-the YAML does — "move the cache to the right of the gateway",
-"make the GPU pool the hero", "swap the accent to violet" — the
-agent edits `input.yaml` and re-renders the same folder, so the
-`topology.html` you have open just needs a refresh.
+If you want a known starting point, provide this [complete YAML](../assets/first-diagram.yaml). For a shell-only agent, the [CLI workflow](../agent/workflow.md) offers the same stages without MCP registration.
 
-## When something looks wrong
+<span id="where-results-live-how-to-iterate" />
 
-| Symptom | What to tell the agent |
-|---|---|
-| an element is missing | "run `isotopo validate` and fix every issue" — dangling ids and typos come back with did-you-mean suggestions |
-| two things overlap | "validate reports the colliding pair — increase that gap" |
-| a line cuts across the grid | "all connectors must be routing: orthogonal" |
-| text spills or looks cramped | shorten the label, or just say "let the caption sit below the part" (`orient: screen`) |
-| wrong vibe entirely | point at a gallery scene: "make it look like clickhouse-hub" |
+## 4. Make one change
 
-Prefer doing things by hand instead? The manual path starts at
-[01-install.md](./01-install.md).
+Ask:
+
+> Add a Cache node beside the API Gateway. Connect the gateway to it with a dashed line. Keep the existing node IDs and save the updated source in the same folder.
+
+The agent should edit the existing YAML, repeat the checks, and return the updated files. After `iso_repair`, subsequent calls must use its returned `dsl` rather than the earlier source.
+
+## 5. Inspect and continue in Studio
+
+```bash
+isotopo serve diagrams/first-architecture/input.yaml
+```
+
+Open the printed local URL. Change a label in the editor and confirm the canvas updates. **In serve mode, parseable nonempty source edits automatically save to the bound file.** Keep a copy or Git commit before experimenting. See [Studio](../guides/studio.md) for dragging, undo, and layout changes.
+
+You are done when you can open the SVG, locate the source, and make one change. SVG is the static deliverable; YAML is the editable record.
+
+<span id="give-your-agent-the-documentation" />
+
+## Give the agent more context
+
+- [Documentation index](https://iso-topology.mintlify.site/llms.txt) helps it find the right page; [full text](https://iso-topology.mintlify.site/llms-full.txt) is available when needed.
+- [JSON Schema](../agent/schema/dsl.schema.json), [capabilities](../agent/CAPABILITIES.md), and [recipes](../agent/RECIPES.md) describe supported fields.
+- [Prompt template](../agent/PROMPT_TEMPLATE.md) and the [drawing skill](https://github.com/NexusFox88/iso-topology/tree/main/skills) capture the longer workflow.
+
+<span id="when-something-looks-wrong" />
+
+## If setup stalls
+
+| Symptom | Next check |
+| --- | --- |
+| Server not found | Configure the absolute `isotopo-mcp` executable path. |
+| Tools missing | Reload the client and inspect its MCP server error log. |
+| Repair rejects the input | Repair accepts YAML; D2 and JSON can still be rendered. |
+| Snapshot fails | Install a supported rasterizer, or inspect the SVG manually. |
+| Diagram is saved somewhere unexpected | Use an explicit `output_dir` on the server machine. |
+
+Continue with [the agent workflow](../agent/workflow.md) or [a worked example](../gallery.mdx).
+
+[简体中文](/zh/getting-started/00-onboarding)
+
+<link rel="alternate" hrefLang="en" href="https://iso-topology.mintlify.site/getting-started/00-onboarding" />
+<link rel="alternate" hrefLang="zh" href="https://iso-topology.mintlify.site/zh/getting-started/00-onboarding" />
 
 ---
 
@@ -2087,24 +2279,31 @@ the repository now lives at `NexusFox88/iso-topology`.
 go install github.com/MarkovWangRR/iso-topology/cmd/isotopo@main
 ```
 
-This builds and installs the `isotopo` binary into `$GOBIN`
-(`$HOME/go/bin` by default). Make sure that's on your `PATH`:
+Go installs into `go env GOBIN` when set; otherwise it uses the `bin` directory
+under `go env GOPATH`. The usual default is `$HOME/go/bin`, but custom Go
+configurations can use a different path.
+
+For the default path, enable it in your current macOS/Linux shell:
 
 ```bash
-echo 'export PATH="$HOME/go/bin:$PATH"' >> ~/.zshrc   # or ~/.bashrc
+export PATH="$HOME/go/bin:$PATH"
+isotopo capabilities
 ```
 
-Verify:
+Add that `export` line to your shell profile to keep it in future sessions.
+For Windows PowerShell with the default path:
 
-```bash
-isotopo capabilities | head
+```powershell
+$env:Path += ";$HOME\go\bin"
+isotopo capabilities
 ```
 
-To pin to a specific release:
+Add the same directory to your user PATH in Windows settings for future sessions.
+The verification command should print a JSON capability description. If it is
+not found, check `go env GOBIN GOPATH` and add the actual binary directory.
 
-```bash
-go install github.com/MarkovWangRR/iso-topology/cmd/isotopo@v0.2.1
-```
+For reproducible builds, replace `@main` with a verified commit or release tag.
+Keep the source and documentation version together; a tag may predate these docs.
 
 ### B. Clone & build (for hacking on the renderer)
 
@@ -2129,7 +2328,7 @@ Runtime depends on the machine and available cache.
 In another Go project:
 
 ```bash
-go get github.com/MarkovWangRR/iso-topology
+go get github.com/MarkovWangRR/iso-topology@main
 ```
 
 ```go
@@ -2190,6 +2389,11 @@ The Go module cache for d2 / dependencies lives under
 
 → [`02-first-scene.md`](./02-first-scene.md) — render your first
 multi-element architecture diagram.
+
+[简体中文](/zh/getting-started/01-install)
+
+<link rel="alternate" hrefLang="en" href="https://iso-topology.mintlify.site/getting-started/01-install" />
+<link rel="alternate" hrefLang="zh" href="https://iso-topology.mintlify.site/zh/getting-started/01-install" />
 
 ---
 
@@ -2529,114 +2733,163 @@ slides, or LLM context.
 
 ---
 
-## Publish a diagram
+## Export and publish a diagram
 Source: https://iso-topology.mintlify.site/getting-started/05-publishing
 
-Embed SVG in documentation and export images for presentations.
+Publish static SVG, create PNG snapshots, and keep the editable source with the image.
 
-You have a `topology.svg` you like. Time to put it in front of
-people.
+Keep the source and deliver the format your reader needs. SVG is the native vector output; PNG is useful when the destination does not accept SVG.
 
-## Markdown (GitHub / Notion / Obsidian)
+<span id="markdown-github-/-notion-/-obsidian" />
+<span id="html" />
+<span id="docs-sites-mkdocs-/-docusaurus-/-mintlify" />
+
+## SVG for documentation and websites
+
+```bash
+isotopo render input.yaml ./out
+```
+
+Open `out/topology.svg` and inspect it. Reference it from Markdown:
 
 ```markdown
-![architecture](./out/topology.svg)
+![Service architecture](./out/topology.svg)
 ```
 
-GitHub renders SVG inline. Keep the file in the same commit as the
-DSL so reviewers can `git diff` the source.
+For HTML, use `<img src="out/topology.svg" alt="Service architecture" />`. Commit the source alongside the image so architecture changes remain reviewable.
 
-## HTML
+<span id="slides" />
 
-```html
-<img src="out/topology.svg" alt="architecture"/>
-```
-
-Or inline the entire SVG (lets you style layers via CSS — every
-group has a `data-layer="…"` attribute):
-
-```html
-<style>
-  [data-layer="connectors"] path { stroke-width: 2; }
-  [data-layer="annotations"] { display: none; } /* hide callouts */
-</style>
-<!-- paste the contents of out/topology.svg here -->
-```
-
-## Slides
-
-Most slide tools accept SVG drag-and-drop:
-
-- Keynote, PowerPoint, Google Slides: drag the `.svg` from a
-  Finder/Explorer window onto the slide
-- Figma: same — paste from clipboard works too
-
-Native vector means infinite zoom without pixelation.
-
-## Docs sites (MkDocs / Docusaurus / Mintlify)
-
-Drop `topology.svg` next to your `.md` and reference relatively. No
-special config; the SVG is self-contained.
-
-## LLM context
-
-For text-mode LLMs:
+## PNG for slides and visual review
 
 ```bash
-# Send the SVG as text
-cat out/topology.svg | <pipe-to-llm>
-
-# Or send just the source DSL — model will reason about structure
-cat services.d2 | <pipe-to-llm>
+isotopo snapshot input.yaml ./out
 ```
 
-For multimodal LLMs that want a bitmap, rasterize via headless
-Chrome or `rsvg-convert`:
+The snapshot command writes `topology.png` through an installed rasterizer. Inspect the error message if none is available. A straightforward macOS setup is `brew install resvg`; on other systems install a supported rasterizer through its official distribution.
+
+Studio's PNG export uses the browser and captures the current rendered view. CLI snapshot and browser export are different rendering paths; inspect the result at its intended size.
+
+Slide tools differ in SVG support. Use PNG when direct SVG import is unavailable, or verify the imported vector image in your destination application.
+
+## PDF through an external converter
+
+There is no native `isotopo export-pdf` command. With Inkscape installed:
 
 ```bash
-rsvg-convert -w 1600 out/topology.svg -o topology.png
+inkscape out/topology.svg --export-type=pdf --export-filename=out/topology.pdf
 ```
 
-## Per-element embeds
+Check fonts and effects in the resulting PDF. External converters have their own installation and rendering behavior.
 
-Each element in `nodes/` is a self-contained iso sticker. Drop one
-inline:
+<span id="per-element-embeds" />
 
-```markdown
-The ![queue](./out/nodes/queue.svg) holds pending jobs.
+## Per-element images
+
+The render directory contains `nodes/<id>.svg` for individual parts. Use these in a tutorial when you need to explain one service without repeating the entire architecture.
+
+<span id="llm-context" />
+<span id="re-rendering-after-editing" />
+<span id="next" />
+
+## Keep editing
+
+The renderer writes a source copy as `topology.yaml`, `topology.d2` or `topology.json`. Keep your authored source in a stable location, then render it again after changes.
+
+`topology.html` is a static preview when opened from disk. Run `isotopo serve input.yaml` for live editing. In serve mode, source edits automatically save to the bound input; the exported SVG itself remains static.
+
+[Output files](../reference/output-layout.md) · [Quality checks](../guides/quality.md) · [Studio](../guides/studio.md)
+
+---
+
+## Choose D2, YAML, or JSON
+Source: https://iso-topology.mintlify.site/guides/choose-format
+
+Choose a source format for graph authoring, visual editing, programmatic generation, and the agent repair loop.
+
+Start with **D2** for a small relationship graph. Choose **YAML** when an agent will repair the scene or a person will adjust it in Studio. Use **JSON** when another program produces the composition.
+
+| Task | D2 | YAML | JSON |
+| --- | --- | --- | --- |
+| Describe nodes and relationships | Compact graph syntax | Explicit scene model | Same scene model as YAML |
+| Automatic layout | Dagre or ELK | Container modes and relative placement | Same composition layout |
+| Themes, groups, geometry | Supported translated subset | Full composition vocabulary | Full composition vocabulary |
+| Render SVG / top-down view | Yes | Yes | Yes |
+| Source repair | No | Yes | No |
+| Studio visual-edit workflow | Prefer source editing | Recommended | Prefer source editing |
+
+Visual edit operations use YAML-aware text transformations. Do not assume that rendering support means every canvas edit works in every source dialect. D2 and JSON remain useful for source editing and preview.
+
+## A relationship graph
+
+```d2
+user: User { shape: person }
+api: API Gateway
+db: Database { shape: cylinder }
+user -> api: HTTPS
+api -> db: query
 ```
 
-Useful for blog posts where you want a small icon, not the whole
-scene.
+Save it as `services.d2`, then `isotopo render services.d2 ./out`.
 
-## Re-rendering after editing
+## An editable composition
 
-`out/topology.<ext>` is a byte-exact copy of your source DSL. If you
-or a reviewer edit it directly:
+Download the [complete YAML starter](../assets/first-diagram.yaml), save it as `input.yaml`, and run `isotopo serve input.yaml`. It expresses the same three roles with a row layout and explicit styles.
 
-```bash
-isotopo render out/topology.d2 ./out
+YAML and JSON share the `canvas`, `theme`, and `nodes` model. They support `layout`, `place`, and explicit offsets. JSON is useful at a program boundary; YAML is convenient for human and agent revisions.
+
+## Moving between formats
+
+There is no general lossless D2-to-YAML command documented here. Re-author the scene using the composition model, preserving node identities and connections, then inspect the output. A matching graph does not imply identical geometry or styling.
+
+[CLI quickstart](../quickstart.mdx) · [YAML reference](../reference/dsl-yaml.md) · [D2 mapping](../reference/dsl-d2.md)
+
+---
+
+## Connect nodes, ports, and routes
+Source: https://iso-topology.mintlify.site/guides/connections
+
+Choose connector routing, add labels and ports, and understand explicit waypoint constraints.
+
+A connector records a relationship between stable part IDs. Add an arrow when direction matters, and use a short label to explain the traffic.
+
+## Add a connection
+
+Start from the [starter YAML](../assets/first-diagram.yaml). Its connector list includes:
+
+```yaml
+connectors:
+  - from: api
+    to: db
+    label: query
+    routing: orthogonal
+    arrow: triangle
 ```
 
-The same output structure is regenerated. You can wire this into a
-file watcher for live preview.
+This is a fragment inside `nodes.scene`. Render the full document to inspect the line and label together.
 
-## Next
+## Choose the route
 
-You've covered the full loop — install, write, render, publish.
+| Routing | Use it for | Check afterwards |
+| --- | --- | --- |
+| `straight` | A direct connection with an open path | Does it pass through another body? |
+| `orthogonal` | Legs aligned to the isometric ground axes | Are the elbow and label clear? |
+| `orthogonal2` | Obstacle-aware routing around nearby objects | Does the full result remain readable? |
+| `bezier` | An intentionally curved relationship | Does the curve communicate direction clearly? |
 
-Common follow-ups:
+For asynchronous traffic, add `stroke: {dash: "6 4"}` to the connector. Keep this convention consistent within a diagram.
 
-- [`reference/dsl-yaml.md`](../reference/dsl-yaml.md) — every YAML
-  field, every option
-- [`reference/dsl-d2.md`](../reference/dsl-d2.md) — every d2 shape
-  and how it lowers
-- [`reference/dsl-theme.md`](../reference/dsl-theme.md) — palette /
-  stroke / text / effects + theme cascade
-- [`agent/RECIPES.md`](../agent/RECIPES.md) — task → DSL primitive
-  speed-dial (useful for both humans and agents)
-- [`guides/troubleshooting.md`](../guides/troubleshooting.md) —
-  when something doesn't render the way you expect
+## Pick a port in Studio
+
+Open a YAML scene with `isotopo serve input.yaml`. Hover a node, drag one displayed port to a port on another node, and release. The edit writes an explicit port reference and uses `orthogonal2` routing.
+
+Port connections work in isometric and plan views. Segment dragging is supported in isometric view; plan segment dragging is not yet supported.
+
+## Move a segment deliberately
+
+Drag an unambiguous visible segment in the isometric view. Release commits the preview and creates an undo step. Escape cancels the gesture. Explicit `waypoints3d` preserve the chosen world-space path, so later automatic repair may leave it unchanged.
+
+Manual paths can still intersect bodies. After moving nodes or groups, inspect authored waypoints and run [quality checks](./quality.md). Full fields are in the [YAML reference](../reference/dsl-yaml.md).
 
 ---
 
@@ -2878,6 +3131,159 @@ capability-coupled guard test for the shape picker.
 
 ---
 
+## Find an answer
+Source: https://iso-topology.mintlify.site/guides/faq
+
+Quick answers to common questions about formats, agents, Studio, saving, layout, and exports.
+
+Start with the question closest to your task. Each answer links to the maintained guide or contract.
+
+## Can an AI agent draw the diagram for me?
+
+Yes. Connect the local MCP server or let a shell-capable agent use the CLI. The engine exposes supported fields and structured feedback. [AI quickstart](../getting-started/00-onboarding.md).
+
+## D2, YAML, or JSON?
+
+D2 is a compact graph input. YAML is recommended for repair and Studio visual edits. JSON serves programmatic composition. [Choose a format](./choose-format.md).
+
+## How do I group services or add replicas?
+
+Use nested parts in a group, or a stack for repeated instances. [Groups](../getting-started/03-grouping.md) · [Replicas](../getting-started/04-replicas-annotations.md).
+
+## Do I need coordinates?
+
+Usually you can start with automatic layouts or relative placement. Explicit offsets remain available for deliberate control. [Arrange nodes](./layout.md).
+
+## Why did automatic layout stop after a drag?
+
+The visual edit freezes relevant positions into offsets. Undo or restore the source layout declarations to return to declarative placement. [Source and layout](../concepts/source-and-layout.md).
+
+## Does Studio save automatically?
+
+In serve mode, nonempty parseable edits sync to the bound file. Static HTML has different behavior. [Saving model](../concepts/source-and-layout.md#saving-is-separate-from-rendering).
+
+## Why do lines or labels overlap?
+
+Projection adds depth and occlusion. Inspect quality feedback, increase spacing or revise the route, then review the image. [Quality workflow](./quality.md).
+
+## Why does SVG work but PNG fail?
+
+Core SVG rendering runs in Go; PNG snapshots require an external rasterizer. [Export guide](../getting-started/05-publishing.md).
+
+## Why is a documented feature missing after installing latest?
+
+These docs follow main; `@latest` selects the newest tagged release. [Installation and versions](../getting-started/01-install.md).
+
+## Is the exported SVG an interactive editor?
+
+No. It is a static image. Use local Studio for source and canvas adjustments. [Features and limits](../concepts/features-and-limits.md).
+
+## Can I embed the engine in my application?
+
+Use the Go package for parsing, rendering and source edits. [Go library](../reference/api.md).
+
+---
+
+## Arrange nodes without calculating coordinates
+Source: https://iso-topology.mintlify.site/guides/layout
+
+Choose automatic, row, grid, ring, and relative layouts, then understand how manual edits change placement.
+
+Use a container layout when parts follow a pattern. Use relative placement when a particular relationship matters. Start with `auto` when the connectors should drive the arrangement.
+
+| Intent | Choose | Example |
+| --- | --- | --- |
+| A flow of connected services | `auto` | Layout follows the graph. |
+| A sequence along one world axis | `row` or `column` | A service tier. |
+| A board of components | `grid` | `layout: {mode: grid, cols: 3}` |
+| One hub and its surrounding services | `ring` | First part is the hub. |
+| One part beside another | `place` | `place: {rightOf: api, gap: 2}` |
+
+## A complete row
+
+```yaml
+canvas: {background: "#F7F8F5"}
+nodes:
+  scene:
+    shape: composite
+    layout: {mode: row, gap: 2}
+    parts:
+      - {id: api, shape: rectangle, label: API}
+      - {id: cache, shape: cylinder, label: Cache}
+      - {id: db, shape: cylinder, label: Database}
+    connectors:
+      - {from: api, to: cache, routing: orthogonal, arrow: triangle}
+      - {from: api, to: db, routing: orthogonal, arrow: triangle}
+```
+
+Save as `layout.yaml` and run `isotopo render layout.yaml ./out`. Change `row` to `column` and render again. Gaps are layout cells, not pixels; inspect the final projection before choosing a compact spacing.
+
+## Group related components
+
+Give a `group` its own layout and nested `parts`. Let its footprint size itself before adding fixed width and depth. A fixed container can become too small when labels or children change.
+
+## When to take manual control
+
+Dragging a node in Studio can replace relevant layout declarations with explicit offsets. This makes the chosen position stable. Undo the operation to recover the preceding source, or restore layout declarations in a saved source version.
+
+[Source and layout](../concepts/source-and-layout.md) explains this transition. [Quality checks](./quality.md) help diagnose overlap and occlusion. See [YAML reference](../reference/dsl-yaml.md) for exact fields.
+
+---
+
+## Validate, repair, and inspect a diagram
+Source: https://iso-topology.mintlify.site/guides/quality
+
+Use structural checks, layout observations, bounded YAML repair, and visual review before publishing.
+
+Use validation to find source problems, evaluation to understand layout, and a rendered image to judge communication. Each answers a different question.
+
+## 1. Validate the source
+
+```bash
+isotopo validate input.yaml
+```
+
+Read each issue's severity, path and suggested correction. Exit 0 means no issues, 2 means warnings, and 3 means errors. Warnings can still indicate something a reader will find confusing.
+
+## 2. Evaluate the layout
+
+```bash
+isotopo evaluate input.yaml
+```
+
+Review crossings, overlaps, tunnelling and composition findings. A lower cost or higher composition score does not prove that every label is visible or the architecture is correct.
+
+## 3. Repair supported defects
+
+Keep your source under version control or make a copy, then:
+
+```bash
+isotopo repair input.yaml --compose --write
+```
+
+Source repair supports YAML. Review the changes and unresolved observations. Explicit waypoints and some geometric cases limit automatic repair. Continue with the revised source.
+
+## 4. Inspect the actual output
+
+```bash
+isotopo render --report input.yaml ./out
+isotopo snapshot input.yaml ./out
+```
+
+The snapshot needs a supported rasterizer. Open `topology.png` and inspect label fit, connections, arrow direction, and grouping at the intended display size. If rasterization is unavailable, open the SVG in a browser.
+
+For a closer view of a part named `api`:
+
+```bash
+isotopo preview input.yaml ./api.svg api
+```
+
+## When you are ready to publish
+
+Confirm that the diagram tells the intended story, the current source is saved, and remaining warnings are understood. A static SVG does not carry Studio's editing controls. See [publishing](../getting-started/05-publishing.md) and the [diagnostic contracts](../reference/diagnostics.md).
+
+---
+
 ## Design a scene
 Source: https://iso-topology.mintlify.site/guides/scene-design
 
@@ -3052,6 +3458,14 @@ ISOTOPO_PORT=9000 isotopo serve …    # pick a port
 The canvas is on the left, the YAML editor on the right. Hover a node
 to highlight its source; double-click (or right-click) to edit it; drag to move it.
 Everything below is that surface in detail.
+
+## Before you edit
+
+**Serve mode automatically saves parseable, nonempty source changes to the bound file.** Keep a source copy or Git commit before experimenting. The Auto checkbox controls rendering, not saving. A document can parse and save while still having validation issues.
+
+Use YAML for the complete direct-manipulation workflow. D2 and JSON can be edited as source and previewed; do not assume every YAML text-edit operation supports those formats. See [format selection](./choose-format.md).
+
+The first drag in an automatically arranged scope can freeze positions into explicit offsets. Undo restores the preceding source. [Source and layout](../concepts/source-and-layout.md) explains this transition and external-file synchronization.
 
 ## Why it exists
 
@@ -3303,6 +3717,56 @@ the serve handlers change:
 python3 tools/viewer-test/cdp_test.py
 ```
 
+[简体中文](/zh/guides/studio)
+
+<link rel="alternate" hrefLang="en" href="https://iso-topology.mintlify.site/guides/studio" />
+<link rel="alternate" hrefLang="zh" href="https://iso-topology.mintlify.site/zh/guides/studio" />
+
+---
+
+## Style labels, icons, and themes
+Source: https://iso-topology.mintlify.site/guides/styling
+
+Create a coherent diagram with a shared palette, reusable presets, and readable labels.
+
+Choose one accent color and one visual focus. Apply shared styles through the theme, then override only the parts that need emphasis.
+
+## Change the whole palette
+
+The [complete starter](../assets/first-diagram.yaml) uses this theme:
+
+```yaml
+theme:
+  palette: {top: "#9ACFBC", left: "#0F766E", right: "#115E59"}
+  text: {color: "#17251F", size: 14}
+```
+
+Replace those colors together, render, and inspect text contrast. The documentation site's theme does not control the diagram's canvas.
+
+## Reuse a preset
+
+```yaml
+theme:
+  presets:
+    service:
+      palette: {top: "#FFFFFF", left: "#DCE4DE", right: "#B8CDC1"}
+      stroke: {color: "#52635B", width: 1}
+```
+
+This is a theme fragment. Reference it on a part with `preset: service`. Use one preset for repeated services and a separate local style for the core component.
+
+## Add a meaningful icon
+
+Set `icon: "iso://glyph/cpu"` on a part, or select a reference from the [icon catalog](../agent/ICONS.md). Built-in assets are bundled. Remote image URLs may require network access; local files are embedded during rendering.
+
+Keep labels short. For longer descriptions, use screen-oriented text or annotations rather than shrinking every label. Inspect the exported image at the size readers will actually see.
+
+## Understand overrides
+
+Theme defaults, per-shape defaults, semantic roles, presets, and local styles participate in resolution. Consult the [theme reference](../reference/dsl-theme.md) for the full cascade. An unset value can inherit; it does not always mean a feature is disabled.
+
+[Scene design](./scene-design.md) explains composition, hierarchy, and restrained effects.
+
 ---
 
 ## Troubleshooting
@@ -3310,17 +3774,27 @@ Source: https://iso-topology.mintlify.site/guides/troubleshooting
 
 Resolve installation, rendering, validation, and output-quality issues.
 
-Quick answers to the failure modes people hit. Search by symptom.
+Find your symptom below, apply the fix, and rerun the relevant command. For expected behavior, start with [Find an answer](./faq.md).
+
+| Problem | Start here |
+| --- | --- |
+| Command not found or wrong version | Install / build below |
+| No image or invalid source | Render failures below |
+| Overlapping labels or lines | [Quality workflow](./quality.md) |
+| Unexpected saves or frozen layout | [Studio and source](../concepts/source-and-layout.md) |
+| PNG fails while SVG works | [Export and publish](../getting-started/05-publishing.md) |
+| Agent cannot find its tools | [AI quickstart](../getting-started/00-onboarding.md) |
+
 
 ## Install / build
 
 ### `go install` says "module found, but does not contain package github.com/MarkovWangRR/iso-topology/cmd/isotopo"
 
 Stop using `@v0.2.0` — that release was broken (`.gitignore` excluded
-the CLI source from the zip). Use `@v0.2.1` or later:
+the CLI source from the zip). Use the revision matching these docs:
 
 ```bash
-go install github.com/MarkovWangRR/iso-topology/cmd/isotopo@v0.2.1
+go install github.com/MarkovWangRR/iso-topology/cmd/isotopo@main
 ```
 
 ### `go install` says "command not found: isotopo"
@@ -3341,9 +3815,7 @@ older release if one exists for your toolchain.
 
 ### `pkg.go.dev` shows 404 for a fresh release
 
-The proxy → pkg.go.dev pipeline is async; the page renders 5–15
-minutes after `proxy.golang.org` caches the release. If you need
-faster: visit `https://pkg.go.dev/github.com/MarkovWangRR/iso-topology@vX.Y.Z`
+The proxy and documentation index update asynchronously; there is no fixed publication delay. To request the specific version, visit `https://pkg.go.dev/github.com/MarkovWangRR/iso-topology@vX.Y.Z`
 directly — that forces an on-demand fetch.
 
 ## Render failures
@@ -3488,75 +3960,77 @@ For the remaining 20%, file an issue with:
 
 `isotopo capabilities` output as an attachment never hurts.
 
+[简体中文](/zh/guides/troubleshooting)
+
+<link rel="alternate" hrefLang="en" href="https://iso-topology.mintlify.site/guides/troubleshooting" />
+<link rel="alternate" hrefLang="zh" href="https://iso-topology.mintlify.site/zh/guides/troubleshooting" />
+
 ---
 
-## Isometric architecture diagrams as code
+## Architecture, made agent-ready.
 Source: https://iso-topology.mintlify.site/
 
-Generate 2.5D SVG architecture diagrams from D2, YAML or JSON with an open-source Go CLI. Edit locally in Studio or connect an AI agent through MCP.
+Isometric diagrams as code. Built for AI agents. Refined by you.
 
-<Frame caption="A microservice architecture rendered by iso-topology.">
-  <img src="/assets/microservice.png" alt="An isometric microservice architecture with services, a database, and connecting arrows" />
-</Frame>
+<div className="iso-hero">
+  <div>
+    <div className="iso-eyebrow">Text in. Architecture out.</div>
+    <div className="iso-title">A diagram your agent can build.<br />A source you can keep.</div>
+    <p className="iso-lead">Turn architecture into isometric SVGs. Give your agent a discoverable schema, actionable diagnostics, and seven MCP tools. Refine the result locally in Studio.</p>
+    <div className="iso-actions">
+      <a className="iso-primary" href="/getting-started/00-onboarding">Start with an AI agent →</a>
+      <a href="/quickstart">Use the CLI</a>
+    </div>
+    <p className="iso-proof">Open source · Local SVG rendering · D2 / YAML / JSON<br />Your source stays editable, reviewable, and ready for Git.</p>
+  </div>
+  <div className="iso-demo">
+    <img src="/assets/first-diagram.svg" alt="User sends HTTPS requests to an API gateway, which queries a database, rendered as an isometric diagram" width="520" height="240" />
+    <pre><code>{`user: User { shape: person }
+api: API Gateway
+db: Database { shape: cylinder }
+user -> api: HTTPS
+api -> db: query`}</code></pre>
+    <div className="iso-caption">Complete D2 source. <a href="/assets/first-diagram.d2">Download</a> · <a href="/quickstart">Render this diagram</a></div>
+  </div>
+</div>
 
-iso-topology is an open-source Go CLI and library for **2.5D isometric diagrams**.
-Describe nodes and connections in D2, or compose a scene in YAML or JSON. The
-renderer produces SVG you can use in documentation, design reviews, and READMEs.
+## Built for the agent's next step
 
-<CardGroup cols={2}>
-  <Card title="Render your first diagram" icon="terminal" href="/quickstart">
-    Install one Go binary and turn a few lines of D2 into an SVG.
-  </Card>
-  <Card title="Explore the gallery" icon="images" href="/gallery">
-    Browse real scenes and open the source behind each one.
-  </Card>
-</CardGroup>
+<div className="iso-proof-grid">
+  <div className="iso-proof-item"><h3>Discover, then author</h3><p>Capabilities and JSON Schema expose supported shapes, fields, and styles. The agent works against a contract.</p></div>
+  <div className="iso-proof-item"><h3>Diagnose, then repair</h3><p>Located issues and layout observations guide revisions. YAML repair returns the edited source for the next tool call.</p></div>
+  <div className="iso-proof-item"><h3>Inspect, then deliver</h3><p>Render SVG, crop a node or edge, and take a PNG snapshot for visual review. Keep the source with the result.</p></div>
+</div>
 
-## From source to diagram
+[See the agent workflow](/agent/workflow) · [Read the seven MCP tool contracts](/agent/MCP) · [Give an agent the documentation index](https://iso-topology.mintlify.site/llms.txt)
+
+## One source, from first draft to final adjustment
 
 <Steps>
-  <Step title="Describe the architecture">
-    Use D2 for automatic graph layout. Use YAML for explicit groups, replicas,
-    annotations, geometry, and styling.
-  </Step>
-  <Step title="Render and inspect">
-    Generate an SVG with the CLI. Open Studio to edit the source and adjust the
-    diagram visually. Validate the result before sharing it.
-  </Step>
-  <Step title="Keep the source">
-    Commit your diagram source with your project. Re-render it as the architecture
-    changes, or call the same renderer from your Go application.
-  </Step>
+  <Step title="Describe the relationships">Start with a prompt, a small D2 graph, or a YAML scene. Use layout and relative placement to express intent.</Step>
+  <Step title="Generate and inspect">Validate the source, inspect the rendered diagram, and address remaining issues. Diagnostics assist judgment; they do not certify your architecture.</Step>
+  <Step title="Make it yours">Open the YAML in local Studio to adjust nodes, ports, labels, and styles. Accepted edits sync to the bound source file.</Step>
+  <Step title="Publish and keep evolving">Use SVG in documentation and export PNG when needed. Commit the source so the next change starts from the current architecture.</Step>
 </Steps>
 
-## Choose your workflow
+## Start from an architecture you recognize
 
-<CardGroup cols={2}>
-  <Card title="Work visually in Studio" icon="pen-ruler" href="/guides/studio">
-    Edit source, move nodes, adjust connections, and export from a local browser
-    workbench.
-  </Card>
-  <Card title="Compose with YAML" icon="layer-group" href="/reference/dsl-yaml">
-    Build grouped architectures with relative placement, icons, and reusable styles.
-  </Card>
-  <Card title="Integrate with Go" icon="code" href="/reference/api">
-    Parse, validate, render, and edit diagrams through the library API.
-  </Card>
-  <Card title="Give an agent the tools" icon="robot" href="/agent/MCP">
-    Discover capabilities, validate sources, evaluate layouts, and render through MCP.
-  </Card>
+<CardGroup cols={3}>
+  <Card title="Microservices" img="/assets/microservice.png" href="/examples/microservices">A gateway, services, and storage. Start with a small relationship graph.</Card>
+  <Card title="Data & analytics" img="/assets/examples/clickhouse-hub.png" href="/examples/clickhouse-architecture">A warehouse at the center of ingestion and query clients.</Card>
+  <Card title="RAG pipeline" img="/assets/rag-pipeline.png" href="/examples/rag-pipeline">Separate indexing and retrieval, with a shared vector database.</Card>
 </CardGroup>
 
+[Browse all examples](/gallery) · [Choose a format](/guides/choose-format) · [Find an answer](/guides/faq)
+
 <Note>
-  SVG rendering runs locally. PNG and PDF export need an additional rasterizer;
-  see the [publishing guide](/getting-started/05-publishing).
+  SVG rendering runs locally. PNG snapshots need an external rasterizer. Studio is a local editor; exported SVG is static. Read [features and limits](/concepts/features-and-limits) before choosing a workflow.
 </Note>
 
-## Build from a complete example
+[简体中文](/zh)
 
-- [ClickHouse analytics architecture](examples/clickhouse-architecture.md): group data sources, a warehouse and query clients.
-- [LangChain agent architecture](examples/langchain-agent-architecture.md): show runtime, model, retrieval and tool boundaries.
-- [Features and limits](concepts/features-and-limits.md): choose a workflow and understand export dependencies.
+<link rel="alternate" hrefLang="en" href="https://iso-topology.mintlify.site/" />
+<link rel="alternate" hrefLang="zh" href="https://iso-topology.mintlify.site/zh" />
 
 ---
 
@@ -3617,17 +4091,22 @@ Open `out/topology.html` in your browser to inspect the diagram. Use
   `isotopo render --projection top services.d2 ./out-plan`.
 </Tip>
 
-## 4. Refine it in Studio
+## 4. Edit and preview the source
 
 ```bash
 isotopo serve services.d2
 ```
 
-Open [http://localhost:8731](http://localhost:8731). Studio provides a live source
-editor, canvas interactions, and export tools. See the [Studio guide](/guides/studio)
+Open [http://localhost:8731](http://localhost:8731). Studio provides live source editing and preview. For the full canvas-editing workflow, use YAML; see [Choose a format](/guides/choose-format). Parseable source edits automatically save to the bound file. See the [Studio guide](/guides/studio)
 for the supported editing operations and save behavior.
 
+Change `API Gateway` to `Public API` in the source editor and check that the label updates. You have now completed the first edit-and-render loop.
+
 ## 5. Check and share
+
+Stop the server with Ctrl+C or open another terminal in the same directory.
+After reviewing validation results, render again to update the exported files;
+Studio saves your source but does not refresh an earlier `./out` export.
 
 ```bash
 isotopo validate services.d2
@@ -3636,6 +4115,10 @@ isotopo validate services.d2
 Validation returns structured issues with paths and suggestions. Exit code `0`
 means clean, `2` means warnings, and `3` means errors. A diagram can render with
 warnings; inspect those warnings before publishing it.
+
+```bash
+isotopo render services.d2 ./out
+```
 
 Keep `services.d2` in version control. Embed the generated SVG in your README:
 
@@ -3657,6 +4140,11 @@ Keep `services.d2` in version control. Embed the generated SVG in your README:
 - [ClickHouse analytics diagram](/examples/clickhouse-architecture)
 - [LangChain agent diagram](/examples/langchain-agent-architecture)
 
+[简体中文](/zh/quickstart)
+
+<link rel="alternate" hrefLang="en" href="https://iso-topology.mintlify.site/quickstart" />
+<link rel="alternate" hrefLang="zh" href="https://iso-topology.mintlify.site/zh/quickstart" />
+
 ---
 
 ## Go library and APIs
@@ -3676,9 +4164,9 @@ documented in two places.
 | **CLI** | the `isotopo` command | [cli.md](./cli.md) |
 | **MCP** | tool server for Claude / Cursor / any MCP client | [MCP.md](../agent/MCP.md) |
 
-> The **canonical, always-current** Go API is the godoc on
+> The Go API is documented on
 > [pkg.go.dev/github.com/MarkovWangRR/iso-topology](https://pkg.go.dev/github.com/MarkovWangRR/iso-topology)
-> — it is generated from the source and never drifts. The sections below are the
+> — select the version matching your dependency. Tagged GoDoc can lag these main-branch docs. The sections below are the
 > hand-written tour.
 
 ---
@@ -3739,6 +4227,478 @@ nodes:
 `RenderSource` is the convenience entry. For finer control (intercept a stage,
 render per-part, pick the layout engine) use the pipeline functions in
 [Public API surface](#public-api-surface).
+
+### Consume the emitted scene
+
+Read [Consume the emitted scene](./diagnostics.md#consume-the-emitted-scene) for the complete emitted-result contract and its scope.
+
+### Observe content fitting
+
+Read [Observe content fitting](./diagnostics.md#observe-content-fitting) for the complete emitted-result contract and its scope.
+
+### Observe connector geometry
+
+Read [Observe connector geometry](./diagnostics.md#observe-connector-geometry) for the complete emitted-result contract and its scope.
+
+### Direct-manipulation editing (for embedders)
+
+See [source editing](./editing.md#direct-manipulation-editing-for-embedders) for operations, error handling and persistence.
+
+### Public API surface
+
+Pipeline (each step is a separate function so you can intercept any stage):
+
+```go
+// 1. Parse input
+isotopo.Parse(data []byte) (*Document, error)        // YAML or JSON auto-sniffed
+isotopo.ParseYAML(data []byte) (*Document, error)
+isotopo.ParseJSON(data []byte) (*Document, error)
+isotopo.LoadInput(ctx, format string, data []byte, engine LayoutEngine) (*Document, error) // yaml|json|d2
+
+// 2. For .d2 input: compile then translate
+isotopo.CompileD2(ctx, src string, engine LayoutEngine) (*d2target.Diagram, error)
+isotopo.Translate(diag *d2target.Diagram, opts *RenderOpts) *Document
+
+// 3. Validate (optional)
+isotopo.Validate(doc *Document) []Issue
+isotopo.UnknownKeyIssues(data []byte) []Issue        // misspelled/unknown DSL keys
+
+// 4. Render
+isotopo.Render(n *Node, theme *Theme) string                          // single node, no canvas
+isotopo.RenderWithCanvas(n, theme, canvas, anns) string                // scene with backdrop + callouts
+                                                                       //   (canvas.Projection == "top" → flat plan view)
+isotopo.RenderDocument(doc *Document) map[string]string                // every node → SVG
+isotopo.RenderScene(doc *Document) SceneResult                        // SVG + routes + final screen labels
+isotopo.RenderSceneWithInteraction(doc *Document) SceneResult         // same submitted scene + world interaction model
+isotopo.RenderSceneWithReport(doc *Document) (SceneResult, RenderReport)
+isotopo.RenderParts(doc *Document) map[string]string                   // atomic per-part SVGs
+isotopo.NodeHTML(id, svg, yamlFragment string) string                  // self-contained viewer page for ONE node (svg + source)
+isotopo.NodesIndexHTML(ids []string) string                            // gallery index page linking every per-node view
+isotopo.RenderPlan(n, theme, canvas, anns) string                      // flat top-down plan view directly
+```
+
+One-shot render + the stateless edit contract (the embedding surface):
+
+```go
+isotopo.RenderSource(format string, src []byte) (svg string, issues []Issue, err error)
+isotopo.ApplyOp(format string, src []byte, op EditOp) (newSrc []byte, svg string, issues []Issue, err error)
+isotopo.ApplyOpText(format string, src []byte, op EditOp) (newSrc []byte, err error)
+```
+
+Layout evaluation — score the connection quality from the flat geometry
+(see [`isotopo evaluate`](./cli.md)):
+
+```go
+isotopo.EvaluatePlan(n, theme, canvas) *PlanReport          // plan-router routes
+isotopo.EvaluateIso(n, theme, canvas) *PlanReport           // the engine's REAL routes
+isotopo.EvaluatePlanText(format string, src []byte) (*PlanReport, error)
+isotopo.EvaluateIsoText(format string, src []byte) (*PlanReport, error)
+isotopo.RenderPlanAnnotated(n, theme, canvas) (svg string, report *PlanReport)  // plan view + red problem marks
+```
+
+Auxiliary:
+
+```go
+// Document model
+doc.Scene() *Node                       // resolves the topology-level composite
+isotopo.PartIDs(doc) []string           // every renderable part id
+isotopo.PartFragments(doc) map[string]*Document  // each part as a standalone doc
+isotopo.MarshalFragmentYAML(d) ([]byte, error)
+
+// Resolve what the renderer actually uses (cascade + layout) for a part —
+// the basis of Studio's "effective value" hints.
+isotopo.ResolvePartStyle(doc *Document, id string) *Style
+isotopo.ResolvePartGeom(doc *Document, id string) (w, d, h float64, ok bool)
+isotopo.ResolvePartOffset(doc *Document, id string) (wx, wy, wz float64, ok bool)
+
+// Theme cascade
+isotopo.ResolveStyle(theme, shape, preset string, override *Style) *Style
+isotopo.MergeStyle(base, over *Style) *Style
+
+// Iso lowering
+isotopo.Flatten(n *Node, theme *Theme) (shape string, opts iso25d.ConvertOpts)
+
+// Introspection
+isotopo.CapabilityReport() Capabilities
+```
+
+### Types worth knowing
+
+| Type | What it is |
+|---|---|
+| `Document` | top-level parsed DSL (Canvas + Theme + Nodes + Annotations) |
+| `Node` | one element. `Shape == "composite"` makes it a scene; nested `Parts` allowed |
+| `CompositePart` | one sub-element inside a composite |
+| `EditOp` | one direct-manipulation edit for `ApplyOp`/`ApplyOpText` (see table above) |
+| `Stack` | replicate a part N times vertically |
+| `Connector` | directed line between parts |
+| `Annotation` | screen-space callout with a leader line |
+| `Canvas` | document-level backdrop (`background`, `grid`, `gridColor`, `gridStep`, `projection`) |
+| `Theme` | document-level default Style with optional per-shape overrides |
+| `Style` | `{palette, stroke, text, effects}` — see [Style/Theme](./dsl-theme.md) |
+| `Issue` | a validation finding: `{Severity, Path, Message, Suggest}` |
+| `PlanReport` | layout-quality scorecard from `EvaluatePlan`/`EvaluateIso` (crossings, edges-through-nodes, backward edges, bends, length, flow axis) |
+| `LayoutEngine` | `LayoutDagre` (default) or `LayoutELK` |
+
+### Sub-package: `yamledit`
+
+`github.com/MarkovWangRR/iso-topology/yamledit` — comment- and
+format-preserving text surgery on DSL source. `ApplyOp` is built on it; import it
+directly only if you need a single operation (e.g. just `SetField`). Every
+function takes the source string and returns the edited string, touching only
+the lines it must:
+
+```go
+import "github.com/MarkovWangRR/iso-topology/yamledit"
+
+out, ok := yamledit.SetField(src, line, []string{"style","palette","top"}, "#FFF")
+```
+
+Notable functions: `SetField`, `UpsertInlineKey`, `UpsertInlineList`,
+`FreezeLayoutText`, `AddPart`, `DeletePart`, `DuplicatePart`,
+`FindPartIDLine`, `FindConnectorLine`, `FindCanvasLine`, `ReadPath`. Full list
+on [pkg.go.dev](https://pkg.go.dev/github.com/MarkovWangRR/iso-topology/yamledit).
+
+### Sub-package: `iso25d`
+
+The low-level iso renderer, if you want geometry without the DSL:
+
+```go
+import "github.com/MarkovWangRR/iso-topology/iso25d"
+
+svg := iso25d.Convert2DTo25D("cylinder", iso25d.ConvertOpts{
+    Width: 100, Depth: 100, Height: 40,
+    TopFill: "#FFF", LeftFill: "#888", RightFill: "#BBB",
+})
+```
+
+### Browser / WASM
+
+The engine compiles for `GOOS=js GOARCH=wasm`, so `RenderSource` and
+`ApplyOp`/`ApplyOpText` can run **client-side** (zero-latency edit + preview). The
+only filesystem touch — inlining a local-file icon — is build-tagged off in the
+js build and degrades to passing the reference through, so a wasm build never
+fails on a local icon. Inline local icons as `data:` URIs before handing the DSL
+to the module if you need them in the browser.
+
+
+### Measured connector labels
+
+Read [Measured connector labels](./diagnostics.md#measured-connector-labels) for the complete emitted-result contract and its scope.
+
+### Top projection node titles
+
+Read [Top projection node titles](./diagnostics.md#top-projection-node-titles) for the complete emitted-result contract and its scope.
+
+### Plan route separation
+
+Read [Plan route separation](./diagnostics.md#plan-route-separation) for the complete emitted-result contract and its scope.
+
+### Plan title clearance and local movement
+
+Read [Plan title clearance and local movement](./diagnostics.md#plan-title-clearance-and-local-movement) for the complete emitted-result contract and its scope.
+
+### Automatic plan routes around unresolved titles
+
+Read [Automatic plan routes around unresolved titles](./diagnostics.md#automatic-plan-routes-around-unresolved-titles) for the complete emitted-result contract and its scope.
+
+### Isometric route clearance and conservative repair
+
+Read [Isometric route clearance and conservative repair](./diagnostics.md#isometric-route-clearance-and-conservative-repair) for the complete emitted-result contract and its scope.
+
+---
+
+## CLI reference
+Source: https://iso-topology.mintlify.site/reference/cli
+
+Commands, flags, output files, and exit codes for isotopo.
+
+iso-topology has two faces: a CLI (`isotopo`) and a Go library
+(`github.com/MarkovWangRR/iso-topology`). Both expose the same
+rendering pipeline.
+
+## CLI
+
+### `isotopo render` — produce SVG + embed assets
+
+```
+isotopo render [--layout dagre|elk] [--projection iso|top] [--readable] [--theme <name>] [--no-repair] [--report] <input> <output-dir>
+```
+
+| Argument | Meaning |
+|---|---|
+| `--layout dagre` | default; natural-bend polyline edges |
+| `--layout elk` | orthogonal right-angle edges with obstacle avoidance |
+| `--projection iso` | default; 2.5D isometric view |
+| `--projection top` | flat top-down **plan view** — footprints + orthogonal edges, height dropped (good for reading the layout/flow). Overrides `canvas.projection`. |
+| `--readable` | use upright screen labels, contrast chips, and a padding floor where the document has not supplied its own settings |
+| `--theme <name>` | apply a built-in design system; inspect available names under `themes` in `isotopo capabilities` |
+| `--no-repair` | skip the automatic projection-repair pass |
+| `--report` | write the repair report to `report.json` in the output directory |
+| `<input>` | path to `.yaml`, `.json`, or `.d2` (or `-` for stdin) |
+| `<output-dir>` | directory to write `topology.{svg,html,…}` and `nodes/<id>.{svg,html,yaml}` |
+
+The `--layout` flag is consulted only for `.d2` input (YAML/JSON
+use their own container layout and placement declarations). The projection can also be set per-document
+with `canvas.projection` (see [DSL/YAML](./dsl-yaml.md)). Output structure
+is documented in [OUTPUTS.md](../reference/output-layout.md).
+
+`render` runs the full validator first (issues go to stderr) and returns
+command-specific exit codes, so an agent can gate on `render`
+alone without a separate `validate` step:
+
+| Exit code | Meaning |
+|---|---|
+| 0 | rendered a non-empty scene with no validation errors (warnings may have printed) |
+| 3 | validation **errors** were present, **or** the document produced no scene (empty `topology.svg`) |
+| 1 | I/O or parse failure (message on stderr) |
+
+Warnings alone do **not** fail the render. On a code-3 result the
+(partial or empty) output is still written for inspection — it is simply
+no longer reported as success.
+
+Examples:
+
+```bash
+# .d2 with dagre auto-layout
+isotopo render scene.d2 ./out
+
+# .d2 with ELK orthogonal routing
+isotopo render --layout elk scene.d2 ./out-elk
+
+# YAML composite
+isotopo render scene.yaml ./out
+
+# Stream a generated DSL through stdin
+gen-dsl | isotopo render - ./out
+```
+
+### `isotopo capabilities` — discover supported features
+
+```
+isotopo capabilities
+```
+
+Emits a JSON document describing the live feature contract, including:
+
+| Key | Contents |
+|---|---|
+| `version` | capability contract version (not the CLI release version) |
+| `inputs` | accepted file extensions and what they mean |
+| `layouts` | layout engines for `.d2` |
+| `shapes` | every shape name and its aliases |
+| `primitives` | composition primitives (group, stack, annotation, …) with one-line syntax |
+| `style_keys` | every field inside `palette` / `stroke` / `text` / `effects` |
+| `themes` | available built-in design systems |
+| `enums` | accepted values for fields with a closed vocabulary |
+
+Designed for agents to read once at startup so they can generate
+valid DSL without consulting source code. Example:
+
+```bash
+isotopo capabilities | jq '.shapes[].iso_name'
+# "circle", "cloud", "composite", "cylinder", "group", …
+
+isotopo capabilities | jq '.primitives[] | {name, syntax}'
+```
+
+### `isotopo validate` — structural check before render
+
+```
+isotopo validate <input>
+```
+
+Parses the input and runs structural validation: unknown shape names,
+annotation anchors that don't resolve, connector references to
+missing parts, unknown canvas grid modes, etc.
+
+It also runs geometry/quality lints, including a **plan-view footprint
+collision** check: after solving layout, every node and group is projected to
+its top-down (x, y, w, d) footprint, and any two that **touch, cross, or cover**
+one another are warned — except a child sitting inside its own group (legitimate
+containment) and stack replicas. This catches `place`/`offset` values that make
+boxes or group slabs collide in the flat plan view, which the 3-D cross-container
+lint (it requires height overlap too) and the same-container sibling check (it
+ignores mere touching) would miss.
+
+Two more geometry lints:
+- **label occlusion** — warns when a node sits over a group label or `iso_text`
+  title in the rendered view. The renderer silently lifts an occluded group label
+  on top, so this surfaces the defect as feedback instead of swallowing it.
+- **container fit** — warns when a child's effective footprint exceeds 90% of a
+  **fixed-size** group/boundary on either axis (it bursts the slab). Auto-sized
+  containers grow to wrap their children, so they're exempt. Effective dims honour
+  per-shape render floors (e.g. a cloud is measured at its drawn 200×140), so a
+  cloud crammed into a small fixed group is caught.
+- **rounded side band** — warns when a solid `palette.right` that is clearly
+  different from `palette.left` is set on a **rounded** part (cornerRadius ≥ 6,
+  including the default-rounded group slab). The rounded renderer collapses the
+  two side walls into one band driven by top + left and never reads the solid
+  right, so that colour is silently dropped. Normal same-hue iso shading is below
+  the distance threshold and stays quiet; set `cornerRadius: 0` for distinct
+  left/right faces.
+
+Emits JSON of issues:
+
+```json
+{
+  "issues": [
+    {
+      "severity": "error",
+      "path": "nodes.scene.parts[2].shape",
+      "message": "unknown shape \"cilinder\"",
+      "suggest": "cylinder"
+    }
+  ]
+}
+```
+
+| Exit code | Meaning |
+|---|---|
+| 0 | clean — no issues |
+| 2 | warnings only — will render but probably not as intended |
+| 3 | errors — render will likely fail or produce broken output |
+
+In an agent loop:
+
+```bash
+isotopo validate scene.yaml > /tmp/issues.json
+if [ "$?" = "3" ]; then
+    # Apply suggestions, re-emit DSL, re-validate
+    ...
+fi
+isotopo render scene.yaml ./out
+```
+
+### `isotopo evaluate` — score the auto-layout connection quality
+
+```bash
+isotopo evaluate <input> [output-dir]
+```
+
+Measures how reasonable the layout's wiring is, from the flat top-down
+geometry (true world x,y — the iso projection skews distance/angle, so
+crossings and lengths can't be measured there). Prints a JSON scorecard
+to stdout; with an `output-dir`, also writes `plan.svg` with problems
+marked in **red**.
+
+The report has two halves — `plan` (the plan view's preview router) and
+`iso` (the **engine's real routes**, parsed from the rendered SVG) — so
+you can see both the achievable and the actual quality:
+
+| Metric | Meaning (lower is better) |
+|---|---|
+| `crossings` | edge–edge crossings between non-adjacent edges |
+| `edges_through_nodes` | edges tunnelling an unrelated node footprint |
+| `backward_edges` | edges running against the dominant flow |
+| `node_overlaps` | overlapping node footprints |
+| `total_bends` / `total_edge_len` / `max_edge_len` | route complexity |
+| `flow_axis` | inferred dominant flow (`vertical`\|`horizontal`\|`none`) |
+
+z-stacked scenes are handled: a part on another z-floor, a shared
+substrate both endpoints sit on, or a flat decoration (`h ≤ 2`) is not
+counted as an obstacle.
+
+```bash
+# scorecard only
+isotopo evaluate scene.yaml | jq '.iso'
+
+# scorecard + annotated plan.svg with crossings/tunnelling in red
+isotopo evaluate scene.yaml ./out
+```
+
+Library equivalents: `EvaluatePlan` / `EvaluateIso` / `RenderPlanAnnotated`
+(see [API reference](./api.md)).
+
+### `isotopo repair` — inspect or persist automatic fixes
+
+```bash
+isotopo repair scene.yaml
+isotopo repair scene.yaml --write
+isotopo repair scene.yaml --compose --write
+```
+
+Without `--write`, this prints a fix report without modifying the input. With
+`--write`, it persists supported fixes while preserving comments. `--compose`
+also enables bounded alignment snapping. Exit code `0` means no repairs were
+found; `2` means repairs were found, including when they were written.
+
+`render` applies its automatic repair pass to the rendered document by default.
+Use `--no-repair` to inspect the authored scene without that pass, or `--report`
+to save a report of what changed. Review the output: automatic repair does not
+guarantee that every possible layout problem has been resolved.
+
+### `isotopo snapshot` — rasterize a scene
+
+```bash
+isotopo snapshot scene.yaml ./out
+```
+
+Writes `topology.png` using the SVG viewBox as its viewport. This requires `resvg`
+or ImageMagick. It accepts `--no-repair` and `--report`, like `render`.
+
+### `isotopo preview` — render a subset
+
+```bash
+isotopo preview scene.yaml ./selection.svg api db
+```
+
+Select nodes by ID, a container and its children, or a connector such as
+`edge:0`. The subset is laid out and cropped independently. Use `-` as the
+output path to write SVG to stdout.
+
+## `isotopo serve` — the Studio
+
+The interactive page has a name and its own guide: **[isotopo Studio](../guides/studio.md)** — feature tour, design rationale, endpoints, and how it is tested. Quick reference below.
+
+```bash
+isotopo serve scene.yaml          # default port 8731
+ISOTOPO_PORT=9000 isotopo serve scene.yaml
+```
+
+Serves the interactive viewer at `http://localhost:8731`:
+
+- the YAML editor (line numbers, Tab inserts indent, drag the splitter
+  to resize the pane) edits an **in-browser copy — the input file on
+  disk is never written**; unsaved edits persist across a reload as a
+  local draft, with a one-click `revert`
+- hovering a node in the SVG highlights its source block; the filetab
+  shows the absolute source path with a copy-path button
+- scroll to zoom, drag to pan, double-click to reset
+- edits re-render automatically (debounced) or with Cmd/Ctrl+Enter;
+  validation errors show under the editor with fix suggestions, and
+  the canvas keeps the last good render (with a badge) while the
+  source is broken
+- `↓ SVG` / `↓ PNG` export whatever the canvas currently shows —
+  unsaved edits included — as `<name>.edited.svg` / `.png` (2x);
+  `Download` saves the edited YAML copy
+- `Browse nodes` opens the per-part gallery, served live from the
+  current file content
+
+Endpoints, for tooling: `GET /` viewer · `GET /topology.svg` fresh
+render of the file on disk · `GET /nodes/_index.html` and
+`/nodes/<id>.svg|.yaml|.html` gallery · `POST /api/render` renders the
+posted source, returns `{"svg", "issues"}` · `GET /api/ping` health.
+
+The same interactive page is written to `out/topology.html` by
+`isotopo render`; opened as a static file it keeps everything except
+live re-render (the toolbar tells you to start `isotopo serve`).
+
+## Go library
+
+The CLI is a thin wrapper over the Go engine. The full library API —
+parsing, rendering, the stateless **edit** contract (`ApplyOp` /
+`EditOp`), types, and the `yamledit` / `iso25d` sub-packages — lives in
+the single **[API reference](./api.md)**.
+
+---
+
+## Render results and diagnostic scopes
+Source: https://iso-topology.mintlify.site/reference/diagnostics
+
+Detailed contracts for emitted scene geometry, label measurements, route clearance, and conservative repair.
+
+Start with [quality checks](../guides/quality.md) for the practical workflow. This reference defines what each observation proves and which cases remain outside its scope.
 
 ### Consume the emitted scene
 
@@ -4007,214 +4967,6 @@ Connector export bounds include the actual rounded path's full round stroke
 and arrow polygon, in addition to the established layout margin. Quadratic
 bounds use analytic extrema. The extra one SVG-unit guard covers decimal
 rounding; it is not a display-pixel antialiasing guarantee at arbitrary scales.
-
-### Direct-manipulation editing (for embedders)
-
-This is the contract a cloud service or a WASM client uses to turn a canvas
-gesture into a new DSL document — the same logic that powers Studio's
-drag/edit, exposed as **pure, stateless functions**:
-
-- The transform is a pure function of `(format, src, op)` — **no server state**.
-  (Studio works by POSTing the whole DSL each time; the text is the only source
-  of truth.)
-- The rewrite **preserves the user's comments and formatting** — it is line/regex
-  text surgery, not a reformatting YAML round-trip.
-
-```go
-src := []byte(`# my diagram
-nodes:
-  scene:
-    shape: composite
-    layout: {mode: row, gap: 1}
-    parts:
-      - {id: api, shape: rectangle, geom: {w: 120, d: 80, h: 30}, label: API}
-      - {id: db,  shape: cylinder,  geom: {w: 100, d: 100, h: 36}, label: DB}
-`)
-
-// Drag "api" by (+50, 0) world units. ApplyOp returns the rewritten DSL,
-// a fresh SVG and validation issues; ApplyOpText returns only the new text.
-op := isotopo.EditOp{Kind: "move", Target: "node", ID: "api", DWX: 50, DWY: 0}
-newSrc, svg, issues, err := isotopo.ApplyOp("yaml", src, op)
-_ = svg; _ = issues; _ = err
-// newSrc still starts with "# my diagram" — comments survive.
-```
-
-**`EditOp` kinds** (the field set read depends on `Kind`):
-
-| Kind | Fields used | Effect |
-|---|---|---|
-| `move` | `Target` (`node`\|`edge`), `ID`/`CI`, `DWX`,`DWY`, `Snap`, `Waypoints` | nudge a node offset, or move an edge (waypoints / bend). First move on an auto-layout scene freezes it to explicit coordinates. |
-| `move-segment` | `CI`, `Segment`, `DWX`, `DWY` | move one pre-clip orthogonal 3-D segment; horizontal legs move perpendicularly, vertical legs move in XY. Writes `waypoints3d` and keeps resolved endpoints fixed. YAML/JSON explicit scenes only. |
-| `set-field` | `Target` (`node`\|`edge`\|`canvas`), `ID`/`CI`, `Fields` (dotted path → value) | write any DSL field, e.g. `{"style.palette.top": "#FFF"}` |
-| `add` | — | append a default rectangle to the scene |
-| `delete` | `Target`, `ID`/`CI` | remove a node (and its connectors) or an edge. Refused for a **container** (group/lane) — empty it first |
-| `duplicate` | `Target: node`, `ID` | clone a node with a fresh id, offset down-right. Refused for a **container** (cloning would collide its nested ids) |
-| `reparent` | `ID` (node), `Target` (group id, or `""` for the scene root) | move a node into another group / out to the root; its stale offset is dropped so the new parent lays it out. No-op when the parent is unchanged; refused into its own descendant |
-
-```go
-// Apply only the text transform (e.g. you render separately, or with ELK):
-newSrc, err := isotopo.ApplyOpText("yaml", src, op)
-```
-
-`move-segment` indexes `ConnectorRoute.World3D` from a render of the **same
-source**. A UI should hit-test `Drawing.Editable` intervals, which map final
-polyline segment parameters back to `RouteSegment` using the producer's exact
-source record. Curves, ambiguous final projected overlaps and displaced
-coincident paths have no edit mapping. These intervals are not proven pixel
-visibility: intersect them with the active coverage result and native hit
-testing. Studio also checks pointer ambiguity in client coordinates: a
-different visible leg within one CSS pixel of the best hit distance prevents
-selection, including a visible leg that has no edit mapping. Covered geometry
-does not compete in that pointer-distance check.
-
-The operation leaves input unchanged on rejection or a zero effective delta.
-It rejects unsupported routes, invalid indices/coordinates, oversized results
-and aliased connector mappings. YAML surgery targets the selected scene and
-connector, preserving surrounding source and comments; the selected flow
-mapping or waypoint field may be reformatted. JSON keeps fields and values,
-with normalized indentation. Undo belongs to the caller: record history only
-after accepting a valid source **and** SVG response.
-
-For the lowest level — the individual comment-preserving text operations — import
-the [`yamledit` sub-package](#sub-package-yamledit).
-
-### Public API surface
-
-Pipeline (each step is a separate function so you can intercept any stage):
-
-```go
-// 1. Parse input
-isotopo.Parse(data []byte) (*Document, error)        // YAML or JSON auto-sniffed
-isotopo.ParseYAML(data []byte) (*Document, error)
-isotopo.ParseJSON(data []byte) (*Document, error)
-isotopo.LoadInput(ctx, format string, data []byte, engine LayoutEngine) (*Document, error) // yaml|json|d2
-
-// 2. For .d2 input: compile then translate
-isotopo.CompileD2(ctx, src string, engine LayoutEngine) (*d2target.Diagram, error)
-isotopo.Translate(diag *d2target.Diagram, opts *RenderOpts) *Document
-
-// 3. Validate (optional)
-isotopo.Validate(doc *Document) []Issue
-isotopo.UnknownKeyIssues(data []byte) []Issue        // misspelled/unknown DSL keys
-
-// 4. Render
-isotopo.Render(n *Node, theme *Theme) string                          // single node, no canvas
-isotopo.RenderWithCanvas(n, theme, canvas, anns) string                // scene with backdrop + callouts
-                                                                       //   (canvas.Projection == "top" → flat plan view)
-isotopo.RenderDocument(doc *Document) map[string]string                // every node → SVG
-isotopo.RenderScene(doc *Document) SceneResult                        // SVG + routes + final screen labels
-isotopo.RenderSceneWithInteraction(doc *Document) SceneResult         // same submitted scene + world interaction model
-isotopo.RenderSceneWithReport(doc *Document) (SceneResult, RenderReport)
-isotopo.RenderParts(doc *Document) map[string]string                   // atomic per-part SVGs
-isotopo.NodeHTML(id, svg, yamlFragment string) string                  // self-contained viewer page for ONE node (svg + source)
-isotopo.NodesIndexHTML(ids []string) string                            // gallery index page linking every per-node view
-isotopo.RenderPlan(n, theme, canvas, anns) string                      // flat top-down plan view directly
-```
-
-One-shot render + the stateless edit contract (the embedding surface):
-
-```go
-isotopo.RenderSource(format string, src []byte) (svg string, issues []Issue, err error)
-isotopo.ApplyOp(format string, src []byte, op EditOp) (newSrc []byte, svg string, issues []Issue, err error)
-isotopo.ApplyOpText(format string, src []byte, op EditOp) (newSrc []byte, err error)
-```
-
-Layout evaluation — score the connection quality from the flat geometry
-(see [`isotopo evaluate`](./cli.md)):
-
-```go
-isotopo.EvaluatePlan(n, theme, canvas) *PlanReport          // plan-router routes
-isotopo.EvaluateIso(n, theme, canvas) *PlanReport           // the engine's REAL routes
-isotopo.EvaluatePlanText(format string, src []byte) (*PlanReport, error)
-isotopo.EvaluateIsoText(format string, src []byte) (*PlanReport, error)
-isotopo.RenderPlanAnnotated(n, theme, canvas) (svg string, report *PlanReport)  // plan view + red problem marks
-```
-
-Auxiliary:
-
-```go
-// Document model
-doc.Scene() *Node                       // resolves the topology-level composite
-isotopo.PartIDs(doc) []string           // every renderable part id
-isotopo.PartFragments(doc) map[string]*Document  // each part as a standalone doc
-isotopo.MarshalFragmentYAML(d) ([]byte, error)
-
-// Resolve what the renderer actually uses (cascade + layout) for a part —
-// the basis of Studio's "effective value" hints.
-isotopo.ResolvePartStyle(doc *Document, id string) *Style
-isotopo.ResolvePartGeom(doc *Document, id string) (w, d, h float64, ok bool)
-isotopo.ResolvePartOffset(doc *Document, id string) (wx, wy, wz float64, ok bool)
-
-// Theme cascade
-isotopo.ResolveStyle(theme, shape, preset string, override *Style) *Style
-isotopo.MergeStyle(base, over *Style) *Style
-
-// Iso lowering
-isotopo.Flatten(n *Node, theme *Theme) (shape string, opts iso25d.ConvertOpts)
-
-// Introspection
-isotopo.CapabilityReport() Capabilities
-```
-
-### Types worth knowing
-
-| Type | What it is |
-|---|---|
-| `Document` | top-level parsed DSL (Canvas + Theme + Nodes + Annotations) |
-| `Node` | one element. `Shape == "composite"` makes it a scene; nested `Parts` allowed |
-| `CompositePart` | one sub-element inside a composite |
-| `EditOp` | one direct-manipulation edit for `ApplyOp`/`ApplyOpText` (see table above) |
-| `Stack` | replicate a part N times vertically |
-| `Connector` | directed line between parts |
-| `Annotation` | screen-space callout with a leader line |
-| `Canvas` | document-level backdrop (`background`, `grid`, `gridColor`, `gridStep`, `projection`) |
-| `Theme` | document-level default Style with optional per-shape overrides |
-| `Style` | `{palette, stroke, text, effects}` — see [Style/Theme](./dsl-theme.md) |
-| `Issue` | a validation finding: `{Severity, Path, Message, Suggest}` |
-| `PlanReport` | layout-quality scorecard from `EvaluatePlan`/`EvaluateIso` (crossings, edges-through-nodes, backward edges, bends, length, flow axis) |
-| `LayoutEngine` | `LayoutDagre` (default) or `LayoutELK` |
-
-### Sub-package: `yamledit`
-
-`github.com/MarkovWangRR/iso-topology/yamledit` — comment- and
-format-preserving text surgery on DSL source. `ApplyOp` is built on it; import it
-directly only if you need a single operation (e.g. just `SetField`). Every
-function takes the source string and returns the edited string, touching only
-the lines it must:
-
-```go
-import "github.com/MarkovWangRR/iso-topology/yamledit"
-
-out, ok := yamledit.SetField(src, line, []string{"style","palette","top"}, "#FFF")
-```
-
-Notable functions: `SetField`, `UpsertInlineKey`, `UpsertInlineList`,
-`FreezeLayoutText`, `AddPart`, `DeletePart`, `DuplicatePart`,
-`FindPartIDLine`, `FindConnectorLine`, `FindCanvasLine`, `ReadPath`. Full list
-on [pkg.go.dev](https://pkg.go.dev/github.com/MarkovWangRR/iso-topology/yamledit).
-
-### Sub-package: `iso25d`
-
-The low-level iso renderer, if you want geometry without the DSL:
-
-```go
-import "github.com/MarkovWangRR/iso-topology/iso25d"
-
-svg := iso25d.Convert2DTo25D("cylinder", iso25d.ConvertOpts{
-    Width: 100, Depth: 100, Height: 40,
-    TopFill: "#FFF", LeftFill: "#888", RightFill: "#BBB",
-})
-```
-
-### Browser / WASM
-
-The engine compiles for `GOOS=js GOARCH=wasm`, so `RenderSource` and
-`ApplyOp`/`ApplyOpText` can run **client-side** (zero-latency edit + preview). The
-only filesystem touch — inlining a local-file icon — is build-tagged off in the
-js build and degrades to passing the reference through, so a wasm build never
-fails on a local icon. Inline local icons as `data:` URIs before handing the DSL
-to the module if you need them in the browser.
-
 
 ### Measured connector labels
 
@@ -4557,291 +5309,6 @@ references are preserved; unmeasured screen labels or legacy connector pills sto
 this additional repair. Plain render and `--no-repair` never change source routes.
 This bounded local choice does not solve global route allocation or establish
 arbitrary-scene absence of visual defects.
-
----
-
-## CLI reference
-Source: https://iso-topology.mintlify.site/reference/cli
-
-Commands, flags, output files, and exit codes for isotopo.
-
-iso-topology has two faces: a CLI (`isotopo`) and a Go library
-(`github.com/MarkovWangRR/iso-topology`). Both expose the same
-rendering pipeline.
-
-## CLI
-
-### `isotopo render` — produce SVG + embed assets
-
-```
-isotopo render [--layout dagre|elk] [--projection iso|top] [--readable] [--theme <name>] [--no-repair] [--report] <input> <output-dir>
-```
-
-| Argument | Meaning |
-|---|---|
-| `--layout dagre` | default; natural-bend polyline edges |
-| `--layout elk` | orthogonal right-angle edges with obstacle avoidance |
-| `--projection iso` | default; 2.5D isometric view |
-| `--projection top` | flat top-down **plan view** — footprints + orthogonal edges, height dropped (good for reading the layout/flow). Overrides `canvas.projection`. |
-| `--readable` | use upright screen labels, contrast chips, and a padding floor where the document has not supplied its own settings |
-| `--theme <name>` | apply a built-in design system; inspect available names under `themes` in `isotopo capabilities` |
-| `--no-repair` | skip the automatic projection-repair pass |
-| `--report` | write the repair report to `report.json` in the output directory |
-| `<input>` | path to `.yaml`, `.json`, or `.d2` (or `-` for stdin) |
-| `<output-dir>` | directory to write `topology.{svg,html,…}` and `nodes/<id>.{svg,html,yaml}` |
-
-The `--layout` flag is consulted only for `.d2` input (YAML/JSON
-already encode placement). The projection can also be set per-document
-with `canvas.projection` (see [DSL/YAML](./dsl-yaml.md)). Output structure
-is documented in [OUTPUTS.md](../reference/output-layout.md).
-
-`render` runs the full validator first (issues go to stderr) and returns
-an exit code that mirrors `validate`, so an agent can gate on `render`
-alone without a separate `validate` step:
-
-| Exit code | Meaning |
-|---|---|
-| 0 | rendered a non-empty scene with no validation errors (warnings may have printed) |
-| 3 | validation **errors** were present, **or** the document produced no scene (empty `topology.svg`) |
-| 1 | I/O or parse failure (message on stderr) |
-
-Warnings alone do **not** fail the render. On a code-3 result the
-(partial or empty) output is still written for inspection — it is simply
-no longer reported as success.
-
-Examples:
-
-```bash
-# .d2 with dagre auto-layout
-isotopo render scene.d2 ./out
-
-# .d2 with ELK orthogonal routing
-isotopo render --layout elk scene.d2 ./out-elk
-
-# YAML composite
-isotopo render scene.yaml ./out
-
-# Stream a generated DSL through stdin
-gen-dsl | isotopo render - ./out
-```
-
-### `isotopo capabilities` — discover supported features
-
-```
-isotopo capabilities
-```
-
-Emits a JSON document describing the live feature contract, including:
-
-| Key | Contents |
-|---|---|
-| `version` | semantic version of this build |
-| `inputs` | accepted file extensions and what they mean |
-| `layouts` | layout engines for `.d2` |
-| `shapes` | every shape name and its aliases |
-| `primitives` | composition primitives (group, stack, annotation, …) with one-line syntax |
-| `style_keys` | every field inside `palette` / `stroke` / `text` / `effects` |
-| `themes` | available built-in design systems |
-| `enums` | accepted values for fields with a closed vocabulary |
-
-Designed for agents to read once at startup so they can generate
-valid DSL without consulting source code. Example:
-
-```bash
-isotopo capabilities | jq '.shapes[].iso_name'
-# "circle", "cloud", "composite", "cylinder", "group", …
-
-isotopo capabilities | jq '.primitives[] | {name, syntax}'
-```
-
-### `isotopo validate` — structural check before render
-
-```
-isotopo validate <input>
-```
-
-Parses the input and runs structural validation: unknown shape names,
-annotation anchors that don't resolve, connector references to
-missing parts, unknown canvas grid modes, etc.
-
-It also runs geometry/quality lints, including a **plan-view footprint
-collision** check: after solving layout, every node and group is projected to
-its top-down (x, y, w, d) footprint, and any two that **touch, cross, or cover**
-one another are warned — except a child sitting inside its own group (legitimate
-containment) and stack replicas. This catches `place`/`offset` values that make
-boxes or group slabs collide in the flat plan view, which the 3-D cross-container
-lint (it requires height overlap too) and the same-container sibling check (it
-ignores mere touching) would miss.
-
-Two more geometry lints:
-- **label occlusion** — warns when a node sits over a group label or `iso_text`
-  title in the rendered view. The renderer silently lifts an occluded group label
-  on top, so this surfaces the defect as feedback instead of swallowing it.
-- **container fit** — warns when a child's effective footprint exceeds 90% of a
-  **fixed-size** group/boundary on either axis (it bursts the slab). Auto-sized
-  containers grow to wrap their children, so they're exempt. Effective dims honour
-  per-shape render floors (e.g. a cloud is measured at its drawn 200×140), so a
-  cloud crammed into a small fixed group is caught.
-- **rounded side band** — warns when a solid `palette.right` that is clearly
-  different from `palette.left` is set on a **rounded** part (cornerRadius ≥ 6,
-  including the default-rounded group slab). The rounded renderer collapses the
-  two side walls into one band driven by top + left and never reads the solid
-  right, so that colour is silently dropped. Normal same-hue iso shading is below
-  the distance threshold and stays quiet; set `cornerRadius: 0` for distinct
-  left/right faces.
-
-Emits JSON of issues:
-
-```json
-{
-  "issues": [
-    {
-      "severity": "error",
-      "path": "nodes.scene.parts[2].shape",
-      "message": "unknown shape \"cilinder\"",
-      "suggest": "cylinder"
-    }
-  ]
-}
-```
-
-| Exit code | Meaning |
-|---|---|
-| 0 | clean — no issues |
-| 2 | warnings only — will render but probably not as intended |
-| 3 | errors — render will likely fail or produce broken output |
-
-In an agent loop:
-
-```bash
-isotopo validate scene.yaml > /tmp/issues.json
-if [ "$?" = "3" ]; then
-    # Apply suggestions, re-emit DSL, re-validate
-    ...
-fi
-isotopo render scene.yaml ./out
-```
-
-### `isotopo evaluate` — score the auto-layout connection quality
-
-```bash
-isotopo evaluate <input> [output-dir]
-```
-
-Measures how reasonable the layout's wiring is, from the flat top-down
-geometry (true world x,y — the iso projection skews distance/angle, so
-crossings and lengths can't be measured there). Prints a JSON scorecard
-to stdout; with an `output-dir`, also writes `plan.svg` with problems
-marked in **red**.
-
-The report has two halves — `plan` (the plan view's preview router) and
-`iso` (the **engine's real routes**, parsed from the rendered SVG) — so
-you can see both the achievable and the actual quality:
-
-| Metric | Meaning (lower is better) |
-|---|---|
-| `crossings` | edge–edge crossings between non-adjacent edges |
-| `edges_through_nodes` | edges tunnelling an unrelated node footprint |
-| `backward_edges` | edges running against the dominant flow |
-| `node_overlaps` | overlapping node footprints |
-| `total_bends` / `total_edge_len` / `max_edge_len` | route complexity |
-| `flow_axis` | inferred dominant flow (`vertical`\|`horizontal`\|`none`) |
-
-z-stacked scenes are handled: a part on another z-floor, a shared
-substrate both endpoints sit on, or a flat decoration (`h ≤ 2`) is not
-counted as an obstacle.
-
-```bash
-# scorecard only
-isotopo evaluate scene.yaml | jq '.iso'
-
-# scorecard + annotated plan.svg with crossings/tunnelling in red
-isotopo evaluate scene.yaml ./out
-```
-
-Library equivalents: `EvaluatePlan` / `EvaluateIso` / `RenderPlanAnnotated`
-(see [API reference](./api.md)).
-
-### `isotopo repair` — inspect or persist automatic fixes
-
-```bash
-isotopo repair scene.yaml
-isotopo repair scene.yaml --write
-isotopo repair scene.yaml --compose --write
-```
-
-Without `--write`, this prints a fix report without modifying the input. With
-`--write`, it persists supported fixes while preserving comments. `--compose`
-also enables bounded alignment snapping. Exit code `0` means no repairs were
-found; `2` means repairs were found, including when they were written.
-
-`render` applies its automatic repair pass to the rendered document by default.
-Use `--no-repair` to inspect the authored scene without that pass, or `--report`
-to save a report of what changed. Review the output: automatic repair does not
-guarantee that every possible layout problem has been resolved.
-
-### `isotopo snapshot` — rasterize a scene
-
-```bash
-isotopo snapshot scene.yaml ./out
-```
-
-Writes `topology.png` using the SVG viewBox as its viewport. This requires `resvg`
-or ImageMagick. It accepts `--no-repair` and `--report`, like `render`.
-
-### `isotopo preview` — render a subset
-
-```bash
-isotopo preview scene.yaml ./selection.svg api db
-```
-
-Select nodes by ID, a container and its children, or a connector such as
-`edge:0`. The subset is laid out and cropped independently. Use `-` as the
-output path to write SVG to stdout.
-
-## `isotopo serve` — the Studio
-
-The interactive page has a name and its own guide: **[isotopo Studio](../guides/studio.md)** — feature tour, design rationale, endpoints, and how it is tested. Quick reference below.
-
-```bash
-isotopo serve scene.yaml          # default port 8731
-ISOTOPO_PORT=9000 isotopo serve scene.yaml
-```
-
-Serves the interactive viewer at `http://localhost:8731`:
-
-- the YAML editor (line numbers, Tab inserts indent, drag the splitter
-  to resize the pane) edits an **in-browser copy — the input file on
-  disk is never written**; unsaved edits persist across a reload as a
-  local draft, with a one-click `revert`
-- hovering a node in the SVG highlights its source block; the filetab
-  shows the absolute source path with a copy-path button
-- scroll to zoom, drag to pan, double-click to reset
-- edits re-render automatically (debounced) or with Cmd/Ctrl+Enter;
-  validation errors show under the editor with fix suggestions, and
-  the canvas keeps the last good render (with a badge) while the
-  source is broken
-- `↓ SVG` / `↓ PNG` export whatever the canvas currently shows —
-  unsaved edits included — as `<name>.edited.svg` / `.png` (2x);
-  `Download` saves the edited YAML copy
-- `Browse nodes` opens the per-part gallery, served live from the
-  current file content
-
-Endpoints, for tooling: `GET /` viewer · `GET /topology.svg` fresh
-render of the file on disk · `GET /nodes/_index.html` and
-`/nodes/<id>.svg|.yaml|.html` gallery · `POST /api/render` renders the
-posted source, returns `{"svg", "issues"}` · `GET /api/ping` health.
-
-The same interactive page is written to `out/topology.html` by
-`isotopo render`; opened as a static file it keeps everything except
-live re-render (the toolbar tells you to start `isotopo serve`).
-
-## Go library
-
-The CLI is a thin wrapper over the Go engine. The full library API —
-parsing, rendering, the stateless **edit** contract (`ApplyOp` /
-`EditOp`), types, and the `yamledit` / `iso25d` sub-packages — lives in
-the single **[API reference](./api.md)**.
 
 ---
 
@@ -5845,6 +6312,92 @@ errors.
 
 ---
 
+## Edit source through the API
+Source: https://iso-topology.mintlify.site/reference/editing
+
+Apply stateless source edits, handle errors, and persist accepted changes through Go or the local Studio server.
+
+Use `ApplyOp` when your application edits YAML and needs a fresh render. Keep persistence explicit: applying an edit returns source; it does not save an application-owned file.
+
+### Direct-manipulation editing (for embedders)
+
+This is the contract a cloud service or a WASM client uses to turn a canvas
+gesture into a new DSL document — the same logic that powers Studio's
+drag/edit, exposed as **pure, stateless functions**:
+
+- The transform is a pure function of `(format, src, op)` — **no server state**.
+  (Studio works by POSTing the whole DSL each time; the text is the only source
+  of truth.)
+- The rewrite **preserves the user's comments and formatting** — it is line/regex
+  text surgery, not a reformatting YAML round-trip.
+
+```go
+src := []byte(`# my diagram
+nodes:
+  scene:
+    shape: composite
+    layout: {mode: row, gap: 1}
+    parts:
+      - {id: api, shape: rectangle, geom: {w: 120, d: 80, h: 30}, label: API}
+      - {id: db,  shape: cylinder,  geom: {w: 100, d: 100, h: 36}, label: DB}
+`)
+
+// Drag "api" by (+50, 0) world units. ApplyOp returns the rewritten DSL,
+// a fresh SVG and validation issues; ApplyOpText returns only the new text.
+op := isotopo.EditOp{Kind: "move", Target: "node", ID: "api", DWX: 50, DWY: 0}
+newSrc, svg, issues, err := isotopo.ApplyOp("yaml", src, op)
+_ = svg; _ = issues; _ = err
+// newSrc still starts with "# my diagram" — comments survive.
+```
+
+**`EditOp` kinds** (the field set read depends on `Kind`):
+
+| Kind | Fields used | Effect |
+|---|---|---|
+| `move` | `Target` (`node`\|`edge`), `ID`/`CI`, `DWX`,`DWY`, `Snap`, `Waypoints` | nudge a node offset, or move an edge (waypoints / bend). First move on an auto-layout scene freezes it to explicit coordinates. |
+| `move-segment` | `CI`, `Segment`, `DWX`, `DWY` | move one pre-clip orthogonal 3-D segment; horizontal legs move perpendicularly, vertical legs move in XY. Writes `waypoints3d` and keeps resolved endpoints fixed. YAML/JSON explicit scenes only. |
+| `set-field` | `Target` (`node`\|`edge`\|`canvas`), `ID`/`CI`, `Fields` (dotted path → value) | write any DSL field, e.g. `{"style.palette.top": "#FFF"}` |
+| `add` | — | append a default rectangle to the scene |
+| `delete` | `Target`, `ID`/`CI` | remove a node (and its connectors) or an edge. Refused for a **container** (group/lane) — empty it first |
+| `duplicate` | `Target: node`, `ID` | clone a node with a fresh id, offset down-right. Refused for a **container** (cloning would collide its nested ids) |
+| `reparent` | `ID` (node), `Target` (group id, or `""` for the scene root) | move a node into another group / out to the root; its stale offset is dropped so the new parent lays it out. No-op when the parent is unchanged; refused into its own descendant |
+
+```go
+// Apply only the text transform (e.g. you render separately, or with ELK):
+newSrc, err := isotopo.ApplyOpText("yaml", src, op)
+```
+
+`move-segment` indexes `ConnectorRoute.World3D` from a render of the **same
+source**. A UI should hit-test `Drawing.Editable` intervals, which map final
+polyline segment parameters back to `RouteSegment` using the producer's exact
+source record. Curves, ambiguous final projected overlaps and displaced
+coincident paths have no edit mapping. These intervals are not proven pixel
+visibility: intersect them with the active coverage result and native hit
+testing. Studio also checks pointer ambiguity in client coordinates: a
+different visible leg within one CSS pixel of the best hit distance prevents
+selection, including a visible leg that has no edit mapping. Covered geometry
+does not compete in that pointer-distance check.
+
+The operation leaves input unchanged on rejection or a zero effective delta.
+It rejects unsupported routes, invalid indices/coordinates, oversized results
+and aliased connector mappings. YAML surgery targets the selected scene and
+connector, preserving surrounding source and comments; the selected flow
+mapping or waypoint field may be reformatted. JSON keeps fields and values,
+with normalized indentation. Undo belongs to the caller: record history only
+after accepting a valid source **and** SVG response.
+
+For the lowest level — the individual comment-preserving text operations — import
+the [`yamledit` sub-package](./api.md#sub-package-yamledit).
+
+
+## HTTP and persistence
+
+Studio wraps the same contracts with local HTTP endpoints. See the [endpoint table](../guides/studio.md#endpoints-for-tooling) for routes, parameters and result fields. `/api/save` is the separate write-back path; the Studio frontend invokes it automatically for parseable nonempty edits in serve mode.
+
+Source editing is YAML-oriented. D2 and JSON parsing support does not imply every text-surgery operation supports those formats. [Choose a format](../guides/choose-format.md).
+
+---
+
 ## Output files
 Source: https://iso-topology.mintlify.site/reference/output-layout
 
@@ -6302,3 +6855,373 @@ nodes:
 |--------|----------------|---------------|
 | **Array** | `array1d`, `array2d`, `array3d` | `countX`, `countY`, `countZ`, `gap` |
 | **Rack** | `rack` | `params.slots` |
+
+---
+
+## 让 AI Agent 画第一张图
+Source: https://iso-topology.mintlify.site/zh/getting-started/00-onboarding
+
+通过 MCP 连接本地绘图引擎，让 Agent 生成、校验和修改可维护的 YAML 架构图。
+
+从 User → API Gateway → Database 开始，再添加一个缓存。你最终应得到可打开的 SVG，以及能继续修改的 YAML。
+
+## 1. 安装本地工具
+
+需要 Go 1.25 或更高版本：
+
+```bash
+go install github.com/MarkovWangRR/iso-topology/cmd/isotopo@main
+go install github.com/MarkovWangRR/iso-topology/cmd/isotopo-mcp@main
+isotopo capabilities
+```
+
+最后一条命令输出 JSON。找不到命令时，先检查[安装与 PATH](/zh/getting-started/01-install)。
+
+## 2. 连接客户端
+
+Claude Code 可运行：
+
+```bash
+claude mcp add isotopo -- isotopo-mcp
+```
+
+支持 `mcpServers` 的客户端可采用：
+
+```json
+{"mcpServers":{"isotopo":{"command":"isotopo-mcp"}}}
+```
+
+客户端没有继承 PATH 时，填写 `isotopo-mcp` 的绝对路径。重新加载客户端，确认它能看到七个 `iso_` 工具。工具运行在本地；所选 AI 客户端如何处理源码和提示词，取决于该客户端。
+
+## 3. 复制这条需求
+
+```text
+使用 isotopo 画 User → API Gateway → Database，采用浅色风格。
+请使用 YAML，先读取 iso_capabilities，再生成并校验源码。
+根据布局诊断决定是否需要 repair；如果修复，后续使用返回的 dsl。
+把输出放到 ./diagrams/first-architecture，并把作者源码保存为
+该目录的 input.yaml。返回源码与 SVG 路径。
+如果已安装快照工具，请检查 PNG；说明尚未解决的问题。
+没有实际检查图片时，不要宣称已完成视觉检查。
+```
+
+保存 `input.yaml` 需要 Agent 的文件写入能力；render 另会输出 `topology.yaml` 源码副本。显式指定目录，避免结果只存入临时目录。
+
+## 4. 提出修改
+
+> 在 API Gateway 旁边添加 Cache，用虚线连接。保留原来的节点 ID，更新同一份源文件并重新检查。
+
+自动修复只接受 YAML。D2 和 JSON 支持渲染，不应默认拥有相同的源码修复能力。
+
+## 5. 人工检查
+
+```bash
+isotopo serve diagrams/first-architecture/input.yaml
+```
+
+打开打印的 URL，确认图与修改正确。**serve 模式会自动保存可解析的非空源码。** 在实验性修改前保留副本或 Git 版本。
+
+[Studio 使用与保存](/zh/guides/studio) · [完整工具参数（英文）](/agent/MCP) · [提供给 Agent 的文档索引](https://iso-topology.mintlify.site/llms.txt)
+
+[English](/getting-started/00-onboarding)
+
+<link rel="alternate" hrefLang="en" href="https://iso-topology.mintlify.site/getting-started/00-onboarding" />
+<link rel="alternate" hrefLang="zh" href="https://iso-topology.mintlify.site/zh/getting-started/00-onboarding" />
+
+---
+
+## 安装与版本选择
+Source: https://iso-topology.mintlify.site/zh/getting-started/01-install
+
+安装本地 CLI 和 MCP 服务，配置 Go 二进制路径，理解 main 与标签版本。
+
+构建工具需要 Go 1.25 或更高版本。核心 SVG 渲染不需要浏览器；Studio 需要浏览器，PNG 快照需要外部光栅化工具。
+
+## 安装
+
+```bash
+go install github.com/MarkovWangRR/iso-topology/cmd/isotopo@main
+go install github.com/MarkovWangRR/iso-topology/cmd/isotopo-mcp@main
+```
+
+文档对应 main；`@latest` 对应最新标签版本。需要可复现构建时，固定已验证的标签或提交。Go module 保留 `github.com/MarkovWangRR/iso-topology`，源码仓库则是 `NexusFox88/iso-topology`。
+
+## 查找命令安装位置
+
+```bash
+go env GOBIN GOPATH
+```
+
+GOBIN 非空时使用它；否则使用 GOPATH 下的 `bin`。将该目录加入系统 PATH。macOS/Linux 使用对应 shell 配置；Windows 在环境变量设置中加入目录，并重新打开终端。
+
+```bash
+isotopo capabilities
+```
+
+命令输出 JSON 即说明 CLI 可启动。capabilities 的 version 是能力契约版本，不等于发行标签。
+
+## 从源码构建
+
+```bash
+git clone https://github.com/NexusFox88/iso-topology
+cd iso-topology
+git rev-parse HEAD
+go build -o isotopo ./cmd/isotopo
+```
+
+Windows 可使用 `go build -o isotopo.exe ./cmd/isotopo`。记录提交以复现后续结果。
+
+[AI 快速开始](/zh/getting-started/00-onboarding) · [CLI 快速开始](/zh/quickstart) · [完整安装参考（英文）](/getting-started/01-install)
+
+[English](/getting-started/01-install)
+
+<link rel="alternate" hrefLang="en" href="https://iso-topology.mintlify.site/getting-started/01-install" />
+<link rel="alternate" hrefLang="zh" href="https://iso-topology.mintlify.site/zh/getting-started/01-install" />
+
+---
+
+## 选择格式、安排布局并检查结果
+Source: https://iso-topology.mintlify.site/zh/guides/build
+
+用 YAML、布局模式、分组、端口和主题完成常见架构图任务。
+
+D2 适合简洁关系图；YAML 适合 Agent 修复和 Studio 编辑；JSON 适合程序生成。
+
+## 从完整 YAML 开始
+
+下载[三节点示例](/assets/first-diagram.yaml)，保存为 `input.yaml`：
+
+```bash
+isotopo render input.yaml ./out
+isotopo serve input.yaml
+```
+
+修改一个标签，确认图更新和源文件保存，再逐步增加复杂度。
+
+## 选择布局
+
+| 意图 | 写法 |
+| --- | --- |
+| 连线决定整体排布 | `layout: {mode: auto}` |
+| 一排组件 | `layout: {mode: row, gap: 2}` |
+| 网格面板 | `layout: {mode: grid, cols: 3}` |
+| 核心与周边组件 | `layout: {mode: ring}`，第一个子项为核心 |
+| 指定相对关系 | `place: {rightOf: api, gap: 2}` |
+
+给 group 添加嵌套 parts 表达服务边界。先使用自动尺寸，避免固定容器容不下新增组件。间距以布局单元计算，不是屏幕像素。
+
+## 连线与风格
+
+使用稳定 ID 连接组件。`orthogonal` 沿等距轴布线；`orthogonal2` 可尝试避障。手动端口和途经点表达明确意图，也会限制自动修复。
+
+主题统一默认颜色与文字；preset 复用重复组件风格。选择一个强调色和一个视觉核心，不要让每个节点都发光。长文字使用注释或屏幕方向标签。
+
+## 检查后再发布
+
+```bash
+isotopo validate input.yaml
+isotopo evaluate input.yaml
+isotopo repair input.yaml --compose --write
+isotopo render --report input.yaml ./out
+isotopo snapshot input.yaml ./out
+```
+
+逐步执行并检查结果。repair 会写回 YAML，应先备份。snapshot 需要外部光栅化工具；不可用时人工查看 SVG。检查关系、文字、连线、箭头和遮挡，评分不能证明业务架构正确。
+
+SVG 用于支持矢量的文档；PNG 用于需要位图的场景。PDF 需要外部转换器。保存作者源码，以便下一次修改。
+
+[格式参考（英文）](/guides/choose-format) · [布局指南（英文）](/guides/layout) · [主题参考（英文）](/reference/dsl-theme) · [导出指南（英文）](/getting-started/05-publishing)
+
+---
+
+## 在 Studio 中编辑与保存
+Source: https://iso-topology.mintlify.site/zh/guides/studio
+
+理解本地 Studio 的源码同步、自动保存、节点拖拽和静态导出。
+
+Studio 将源码和画布放在一起。推荐使用 YAML 完成节点、属性、端口和连线编辑。
+
+```bash
+isotopo serve input.yaml
+```
+
+打开命令打印的 URL。D2 和 JSON 可用于源码编辑与预览，但不能假定全部 YAML 画布操作都支持这两种格式。
+
+## 自动保存
+
+serve 模式会将可解析的非空编辑自动保存到绑定的文件。Auto render 控制自动渲染，不控制保存。源码能解析不代表没有校验问题；图可能显示最后一次成功渲染的结果。
+
+修改前保留副本或 Git 版本。外部 Agent 修改文件后，Studio 会在本地内容已同步时读取更新。避免两个写入者同时修改；这不是实时协同合并系统。
+
+## 拖拽与布局
+
+拖动自动布局中的节点时，相关布局可能固化为显式坐标，以保持手工位置。撤销可恢复前一份源码；也可从 Git 恢复布局声明。后续新增节点不一定继续触发原来的自动排布。
+
+悬停节点可查看端口，从一个端口拖到另一个端口即可创建连接。等距视图支持拖动可辨识的连线段；俯视图暂不支持线段拖动。
+
+## 编辑和导出
+
+双击或右键打开属性；修改标签、图标、颜色或尺寸。渲染失败时检查问题面板，不要把最后一次成功图像误当成当前源码结果。
+
+SVG 是静态交付物，PNG 是浏览器光栅化结果，Source 下载当前格式的源码。直接打开导出的 HTML 是静态预览；需要服务器才能继续实时编辑。
+
+[完整 Studio 指南（英文）](/guides/studio) · [常见问题](/zh/guides/troubleshooting)
+
+[English](/guides/studio)
+
+<link rel="alternate" hrefLang="en" href="https://iso-topology.mintlify.site/guides/studio" />
+<link rel="alternate" hrefLang="zh" href="https://iso-topology.mintlify.site/zh/guides/studio" />
+
+---
+
+## 常见问题与排错
+Source: https://iso-topology.mintlify.site/zh/guides/troubleshooting
+
+解决命令找不到、版本不一致、布局遮挡、自动保存和导出失败。
+
+先确认症状，再检查对应步骤。每次修复后重新运行相关命令，并检查实际输出。
+
+| 问题 | 检查与处理 |
+| --- | --- |
+| 找不到 isotopo | 用 `go env GOBIN GOPATH` 找到安装目录，加入 PATH。 |
+| MCP 找不到服务 | 使用可执行文件绝对路径，重新加载客户端，检查 MCP 日志。 |
+| latest 缺少文档功能 | 文档跟随 main，标签可能落后；安装并固定合适版本。 |
+| repair 拒绝输入 | 源码修复只支持 YAML。 |
+| 图为空或渲染失败 | 检查 nodes/parts，运行 validate，先修复 error。 |
+| 节点或文字重叠 | 增大布局间距、缩短标签或改变路径；检查 evaluate 和实际图像。 |
+| 拖动后不自动排版 | 相关布局已固化为坐标；撤销或恢复原布局声明。 |
+| 文件不经点击就变化 | serve 自动保存非空可解析编辑；修改前保留版本。 |
+| SVG 成功而 PNG 失败 | CLI 快照还需要外部光栅化工具；查看错误信息。 |
+| 导出图不能继续拖拽 | SVG 是静态图；用源文件启动 Studio。 |
+
+## 哪些结果算成功？
+
+validate 的退出码 0 表示无问题，2 表示警告，3 表示错误。render 的警告不一定导致非零退出码。分别阅读命令契约，不要只根据文件存在判断发布就绪。
+
+## 仍然失败时
+
+提供工具构建版本或提交、输入格式、最小可复现源码、完整错误和操作步骤。去除敏感信息后再提交问题。
+
+[完整排错（英文）](/guides/troubleshooting) · [Studio 行为](/zh/guides/studio) · [CLI 参考（英文）](/reference/cli)
+
+[English](/guides/troubleshooting)
+
+<link rel="alternate" hrefLang="en" href="https://iso-topology.mintlify.site/guides/troubleshooting" />
+<link rel="alternate" hrefLang="zh" href="https://iso-topology.mintlify.site/zh/guides/troubleshooting" />
+
+---
+
+## 让 Agent 画出架构，让源码留在你手中
+Source: https://iso-topology.mintlify.site/zh
+
+用自然语言或文本生成等距架构图，通过可发现的工具、结构化诊断和可编辑源码持续迭代。
+
+iso-topology 将 D2、YAML 或 JSON 编译为等距 SVG 架构图。Agent 可以先查询能力，再生成、校验、修复和检查结果；你可以在本地 Studio 继续调整。
+
+<CardGroup cols={2}>
+  <Card title="让 AI Agent 画第一张图" icon="wand-magic-sparkles" href="/zh/getting-started/00-onboarding">连接 MCP，生成 YAML，再提出一次修改。</Card>
+  <Card title="使用命令行" icon="terminal" href="/zh/quickstart">从完整的五行 D2 开始，生成可以放进文档的 SVG。</Card>
+</CardGroup>
+
+![User、API Gateway 与 Database 的等距架构图](/assets/first-diagram.svg)
+
+## 对 Agent 友好，体现在每一步
+
+| 需要做什么 | 工具提供什么 |
+| --- | --- |
+| 确认能画什么 | capabilities 和 JSON Schema 提供字段、枚举、形状与主题。 |
+| 找到错误 | validate 返回严重程度、定位路径，以及适用时的修复建议。 |
+| 改善布局 | evaluate 提供观察结果；repair 返回修复后的 YAML。 |
+| 确认实际效果 | render、snapshot 和 preview 提供整图与局部检查。 |
+| 下次继续修改 | 保存可审查、可版本管理的源码，而不只是图片。 |
+
+[完整 Agent 工作流（英文）](/agent/workflow) · [MCP 工具参考（英文）](/agent/MCP)
+
+## 从初稿到可发布的图
+
+1. 描述系统组件与连接，或从完整案例开始。
+2. 生成并检查图，处理未解决的文字、连线与遮挡问题。
+3. 在 Studio 中调整 YAML；serve 模式会自动保存可解析的非空源码。
+4. 将 SVG 用于文档，并把源码保留在 Git 中。
+
+SVG 核心渲染在本地运行；PNG 快照需要额外光栅化工具。Studio 是本地编辑器，导出的 SVG 是静态图。产品不会替你验证架构的业务正确性。
+
+[浏览完整案例（英文）](/gallery) · [选择格式与布局](/zh/guides/build) · [常见问题](/zh/guides/troubleshooting)
+
+[English](/)
+
+<link rel="alternate" hrefLang="en" href="https://iso-topology.mintlify.site/" />
+<link rel="alternate" hrefLang="zh" href="https://iso-topology.mintlify.site/zh" />
+
+---
+
+## 用命令行画第一张图
+Source: https://iso-topology.mintlify.site/zh/quickstart
+
+安装 isotopo，渲染一个完整 D2 场景，修改节点并保存结果。
+
+完成后，你将获得一张 SVG、HTML 预览和可继续修改的源文件。需要 Go 1.25 或更高版本；环境问题见[安装指南](/zh/getting-started/01-install)。
+
+## 1. 安装
+
+```bash
+go install github.com/MarkovWangRR/iso-topology/cmd/isotopo@main
+isotopo capabilities
+```
+
+第二条命令应输出 JSON。文档跟随 main；`@latest` 安装最新标签版本，可能缺少本文功能。
+
+## 2. 保存完整源码
+
+创建 `services.d2`：
+
+```d2
+user: User { shape: person }
+api: API Gateway
+db: Database { shape: cylinder }
+user -> api: HTTPS
+api -> db: query
+```
+
+## 3. 渲染
+
+```bash
+isotopo render services.d2 ./out
+```
+
+打开 `out/topology.html` 检查结果。`out/topology.svg` 是可用于文档的矢量图。
+
+## 4. 做一次修改
+
+```bash
+isotopo serve services.d2
+```
+
+打开打印的本地 URL，将源码中的 `API Gateway` 改为 `Public API`，确认画布更新。serve 模式自动保存可解析的非空源码。完整画布拖拽流程推荐使用 YAML；D2 先使用源码编辑和预览。
+
+## 5. 检查并发布
+
+按 Ctrl+C 停止服务器，或在同一目录另开终端。Studio 会保存源码，但不会更新之前的 `./out` 导出目录。
+
+```bash
+isotopo validate services.d2
+```
+
+退出码 0 表示没有问题，2 表示警告，3 表示错误。检查诊断后重新导出，以包含刚才的修改：
+
+```bash
+isotopo render services.d2 ./out
+```
+
+检查最新图像后，在 Markdown 引用：
+
+```markdown
+![服务架构](./out/topology.svg)
+```
+
+[继续学习布局](/zh/guides/build) · [让 Agent 修改图](/zh/getting-started/00-onboarding)
+
+[English](/quickstart)
+
+<link rel="alternate" hrefLang="en" href="https://iso-topology.mintlify.site/quickstart" />
+<link rel="alternate" hrefLang="zh" href="https://iso-topology.mintlify.site/zh/quickstart" />

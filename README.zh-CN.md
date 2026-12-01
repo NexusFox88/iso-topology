@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/assets/logo.jpg" alt="iso-topology logo" width="440">
+<img src="docs/assets/wordmark-light.svg" alt="iso-topology logo" width="300">
 
 # iso-topology — 用代码画出设计稿级别的 2.5D 架构图
 
@@ -118,7 +118,7 @@ isotopo serve input.yaml        # 打开 http://localhost:8731
 ![isotopo Studio](docs/assets/studio.png)
 
 不想在终端里反复敲命令？直接在 Studio 里边改边看。
-左边是实时渲染的 2.5D 场景，右边是可编辑的 YAML 代码，改动后更新预览。你甚至可以**直接用鼠标拖拽组件排版**、支持多选框选、一键切换“等距 / 2D 平面”视图、右键快捷修改样式，最后导出 SVG / PNG。所有的编辑都在浏览器副本内进行，除非你点击保存，否则绝对不会破坏你的源文件。详见 [Studio 导览](docs/guides/studio.md)。
+左边是实时渲染的 2.5D 场景，右边是可编辑的 YAML 代码，改动后更新预览。你甚至可以**直接用鼠标拖拽组件排版**、支持多选框选、一键切换“等距 / 2D 平面”视图、右键快捷修改样式，最后导出 SVG / PNG。在 serve 模式下，可解析的非空编辑会自动保存到绑定的源文件；修改前建议保留副本或 Git 版本。详见 [Studio 导览](docs/guides/studio.md)。
 
 ## ✨ 核心能力一览
 

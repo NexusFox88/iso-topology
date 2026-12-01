@@ -1,86 +1,24 @@
 ---
-title: "Made with iso-topology"
+title: "Start with an architecture, make it yours"
 sidebarTitle: "Gallery"
-description: "Real diagrams, with source files you can use as starting points."
+description: "Reproducible architecture diagrams for microservices, ClickHouse, AI agents, RAG, and layered infrastructure. Every example includes editable source."
 mode: "wide"
 ---
 
-Every diagram below comes from a scene in the repository. Open its source to
-inspect the layout, shapes, colors, and connections, then adapt it to your system.
-
-## Microservices
-
-A D2 graph with automatic layout: a useful starting point for a service overview.
-
-<Frame>
-  <img src="/assets/microservice.png" alt="Isometric microservices diagram with a user, gateway, services, and database" />
-</Frame>
-
-[Open the D2 source](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/microservice/input.d2)
-
-## Data fabric
-
-YAML composition with layout driven by the connections between components.
-
-<Frame>
-  <img src="/assets/data-fabric.png" alt="A data platform with connected ingestion, processing, and storage components" />
-</Frame>
-
-[Open the YAML source](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/data-fabric/input.yaml)
-
-## RAG pipeline
-
-Separate ingestion and retrieval paths, with recognizable infrastructure icons.
-
-<Frame>
-  <img src="/assets/rag-pipeline.png" alt="A retrieval augmented generation architecture with ingestion and query paths" />
-</Frame>
-
-[Open the YAML source](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/rag-pipeline/input.yaml)
-
-## Developer tooling
-
-A dark scene showing a CI/CD pipeline and its supporting services.
-
-<Frame>
-  <img src="/assets/devtool-pipeline.png" alt="A developer tool pipeline illustrated with glowing components on a dark background" />
-</Frame>
-
-[Open the YAML source](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/devtool-pipeline/input.yaml)
-
-## Layered platform
-
-An exploded view of a platform, using height and stacking to expose its layers.
-
-<Frame>
-  <img src="/assets/platform-board.png" alt="An exploded isometric platform showing multiple separated layers" />
-</Frame>
-
-[Open the YAML source](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/platform-board/input.yaml)
-
-## Make one your own
-
-Clone the repository, choose a source file, and render it locally:
-
-```bash
-git clone https://github.com/NexusFox88/iso-topology
-cd iso-topology
-go run ./cmd/isotopo render samples/topology/microservice/input.d2 ./out
-```
-
-The images on this page are illustrative snapshots. Rendering with a newer
-version can change placement and routing as the engine improves.
+Choose the system closest to yours. Each worked example includes complete source, reproduction commands, and specific changes to try.
 
 <CardGroup cols={2}>
-  <Card title="All sample sources" icon="code" href="/agent/SAMPLES">
-    Browse the full index, including individual shapes and regression scenes.
-  </Card>
-  <Card title="Scene design guide" icon="pen-ruler" href="/guides/scene-design">
-    Choose a layout, visual hierarchy, and color system for your architecture.
-  </Card>
+  <Card title="Microservices" img="/assets/microservice.png" href="/examples/microservices">D2 · Automatic graph layout. A concise service overview.</Card>
+  <Card title="ClickHouse analytics" img="/assets/examples/clickhouse-hub.png" href="/examples/clickhouse-architecture">YAML · Groups and presets. Ingestion and query tools around a warehouse.</Card>
+  <Card title="LangChain agent" img="/assets/examples/langchain-app.png" href="/examples/langchain-agent-architecture">YAML · A modular board. Runtime, retrieval, models, and tools.</Card>
+  <Card title="RAG pipeline" img="/assets/rag-pipeline.png" href="/examples/rag-pipeline">YAML · Indexing and serving. Follow both paths through a shared database.</Card>
+  <Card title="Layered infrastructure" img="/assets/platform-board.png" href="/examples/layered-platform">YAML · Height and separation. Explain the layers of a platform.</Card>
 </CardGroup>
 
-## Worked architecture examples
+## Give a reference to your agent
 
-- [ClickHouse analytics diagram](/examples/clickhouse-architecture)
-- [LangChain agent diagram](/examples/langchain-agent-architecture)
+Ask: “Start from the RAG example, replace the indexing components with mine, and keep the ingestion and query paths distinct.” Provide the complete source, then ask the agent to validate and inspect its changes.
+
+[Start with an agent](/getting-started/00-onboarding) · [All sample sources](/agent/SAMPLES) · [Scene design guide](/guides/scene-design)
+
+These are illustrative architectures and rendered snapshots. Confirm the relationships for your system; the source revision and renderer affect exact output.

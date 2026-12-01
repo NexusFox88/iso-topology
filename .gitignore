@@ -7,7 +7,7 @@
 /isotopo
 /cmd/isotopo/isotopo
 
-# Local dev temp files (including SEO/GEO plans in tmp/seo-geo/ and documentation drafts)
+# Local dev temp files (including tmp/seo-geo/ and tmp/docs-redesign/ design drafts)
 /tmp/
 
 # Diagnostic files emitted by golden tests on failure

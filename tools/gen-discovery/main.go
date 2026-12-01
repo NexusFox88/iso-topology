@@ -163,8 +163,8 @@ func generate(root string) error {
 		if p == nil {
 			continue
 		}
-		path := "/" + name
-		if name == "index" {
+		path := strings.TrimSuffix("/"+name, "/index")
+		if path == "" {
 			path = "/"
 		}
 		sitemap.URLs = append(sitemap.URLs, struct {

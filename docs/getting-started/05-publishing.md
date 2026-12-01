@@ -1,108 +1,67 @@
 ---
-title: "Publish a diagram"
-description: "Embed SVG in documentation and export images for presentations."
+title: "Export and publish a diagram"
+sidebarTitle: "Export and publish"
+description: "Publish static SVG, create PNG snapshots, and keep the editable source with the image."
 ---
 
-You have a `topology.svg` you like. Time to put it in front of
-people.
+Keep the source and deliver the format your reader needs. SVG is the native vector output; PNG is useful when the destination does not accept SVG.
 
-## Markdown (GitHub / Notion / Obsidian)
+<span id="markdown-github-/-notion-/-obsidian" />
+<span id="html" />
+<span id="docs-sites-mkdocs-/-docusaurus-/-mintlify" />
+
+## SVG for documentation and websites
+
+```bash
+isotopo render input.yaml ./out
+```
+
+Open `out/topology.svg` and inspect it. Reference it from Markdown:
 
 ```markdown
-![architecture](./out/topology.svg)
+![Service architecture](./out/topology.svg)
 ```
 
-GitHub renders SVG inline. Keep the file in the same commit as the
-DSL so reviewers can `git diff` the source.
+For HTML, use `<img src="out/topology.svg" alt="Service architecture" />`. Commit the source alongside the image so architecture changes remain reviewable.
 
-## HTML
+<span id="slides" />
 
-```html
-<img src="out/topology.svg" alt="architecture"/>
-```
-
-Or inline the entire SVG (lets you style layers via CSS — every
-group has a `data-layer="…"` attribute):
-
-```html
-<style>
-  [data-layer="connectors"] path { stroke-width: 2; }
-  [data-layer="annotations"] { display: none; } /* hide callouts */
-</style>
-<!-- paste the contents of out/topology.svg here -->
-```
-
-## Slides
-
-Most slide tools accept SVG drag-and-drop:
-
-- Keynote, PowerPoint, Google Slides: drag the `.svg` from a
-  Finder/Explorer window onto the slide
-- Figma: same — paste from clipboard works too
-
-Native vector means infinite zoom without pixelation.
-
-## Docs sites (MkDocs / Docusaurus / Mintlify)
-
-Drop `topology.svg` next to your `.md` and reference relatively. No
-special config; the SVG is self-contained.
-
-## LLM context
-
-For text-mode LLMs:
+## PNG for slides and visual review
 
 ```bash
-# Send the SVG as text
-cat out/topology.svg | <pipe-to-llm>
-
-# Or send just the source DSL — model will reason about structure
-cat services.d2 | <pipe-to-llm>
+isotopo snapshot input.yaml ./out
 ```
 
-For multimodal LLMs that want a bitmap, rasterize via headless
-Chrome or `rsvg-convert`:
+The snapshot command writes `topology.png` through an installed rasterizer. Inspect the error message if none is available. A straightforward macOS setup is `brew install resvg`; on other systems install a supported rasterizer through its official distribution.
+
+Studio's PNG export uses the browser and captures the current rendered view. CLI snapshot and browser export are different rendering paths; inspect the result at its intended size.
+
+Slide tools differ in SVG support. Use PNG when direct SVG import is unavailable, or verify the imported vector image in your destination application.
+
+## PDF through an external converter
+
+There is no native `isotopo export-pdf` command. With Inkscape installed:
 
 ```bash
-rsvg-convert -w 1600 out/topology.svg -o topology.png
+inkscape out/topology.svg --export-type=pdf --export-filename=out/topology.pdf
 ```
 
-## Per-element embeds
+Check fonts and effects in the resulting PDF. External converters have their own installation and rendering behavior.
 
-Each element in `nodes/` is a self-contained iso sticker. Drop one
-inline:
+<span id="per-element-embeds" />
 
-```markdown
-The ![queue](./out/nodes/queue.svg) holds pending jobs.
-```
+## Per-element images
 
-Useful for blog posts where you want a small icon, not the whole
-scene.
+The render directory contains `nodes/<id>.svg` for individual parts. Use these in a tutorial when you need to explain one service without repeating the entire architecture.
 
-## Re-rendering after editing
+<span id="llm-context" />
+<span id="re-rendering-after-editing" />
+<span id="next" />
 
-`out/topology.<ext>` is a byte-exact copy of your source DSL. If you
-or a reviewer edit it directly:
+## Keep editing
 
-```bash
-isotopo render out/topology.d2 ./out
-```
+The renderer writes a source copy as `topology.yaml`, `topology.d2` or `topology.json`. Keep your authored source in a stable location, then render it again after changes.
 
-The same output structure is regenerated. You can wire this into a
-file watcher for live preview.
+`topology.html` is a static preview when opened from disk. Run `isotopo serve input.yaml` for live editing. In serve mode, source edits automatically save to the bound input; the exported SVG itself remains static.
 
-## Next
-
-You've covered the full loop — install, write, render, publish.
-
-Common follow-ups:
-
-- [`reference/dsl-yaml.md`](../reference/dsl-yaml.md) — every YAML
-  field, every option
-- [`reference/dsl-d2.md`](../reference/dsl-d2.md) — every d2 shape
-  and how it lowers
-- [`reference/dsl-theme.md`](../reference/dsl-theme.md) — palette /
-  stroke / text / effects + theme cascade
-- [`agent/RECIPES.md`](../agent/RECIPES.md) — task → DSL primitive
-  speed-dial (useful for both humans and agents)
-- [`guides/troubleshooting.md`](../guides/troubleshooting.md) —
-  when something doesn't render the way you expect
+[Output files](../reference/output-layout.md) · [Quality checks](../guides/quality.md) · [Studio](../guides/studio.md)

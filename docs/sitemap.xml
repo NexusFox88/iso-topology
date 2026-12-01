@@ -19,7 +19,13 @@
     <loc>https://iso-topology.mintlify.site/agent/SAMPLES</loc>
   </url>
   <url>
+    <loc>https://iso-topology.mintlify.site/agent/workflow</loc>
+  </url>
+  <url>
     <loc>https://iso-topology.mintlify.site/concepts/features-and-limits</loc>
+  </url>
+  <url>
+    <loc>https://iso-topology.mintlify.site/concepts/source-and-layout</loc>
   </url>
   <url>
     <loc>https://iso-topology.mintlify.site/concepts/why-isometric</loc>
@@ -29,6 +35,15 @@
   </url>
   <url>
     <loc>https://iso-topology.mintlify.site/examples/langchain-agent-architecture</loc>
+  </url>
+  <url>
+    <loc>https://iso-topology.mintlify.site/examples/layered-platform</loc>
+  </url>
+  <url>
+    <loc>https://iso-topology.mintlify.site/examples/microservices</loc>
+  </url>
+  <url>
+    <loc>https://iso-topology.mintlify.site/examples/rag-pipeline</loc>
   </url>
   <url>
     <loc>https://iso-topology.mintlify.site/gallery</loc>
@@ -52,13 +67,31 @@
     <loc>https://iso-topology.mintlify.site/getting-started/05-publishing</loc>
   </url>
   <url>
+    <loc>https://iso-topology.mintlify.site/guides/choose-format</loc>
+  </url>
+  <url>
+    <loc>https://iso-topology.mintlify.site/guides/connections</loc>
+  </url>
+  <url>
     <loc>https://iso-topology.mintlify.site/guides/extending</loc>
+  </url>
+  <url>
+    <loc>https://iso-topology.mintlify.site/guides/faq</loc>
+  </url>
+  <url>
+    <loc>https://iso-topology.mintlify.site/guides/layout</loc>
+  </url>
+  <url>
+    <loc>https://iso-topology.mintlify.site/guides/quality</loc>
   </url>
   <url>
     <loc>https://iso-topology.mintlify.site/guides/scene-design</loc>
   </url>
   <url>
     <loc>https://iso-topology.mintlify.site/guides/studio</loc>
+  </url>
+  <url>
+    <loc>https://iso-topology.mintlify.site/guides/styling</loc>
   </url>
   <url>
     <loc>https://iso-topology.mintlify.site/guides/troubleshooting</loc>
@@ -76,6 +109,9 @@
     <loc>https://iso-topology.mintlify.site/reference/cli</loc>
   </url>
   <url>
+    <loc>https://iso-topology.mintlify.site/reference/diagnostics</loc>
+  </url>
+  <url>
     <loc>https://iso-topology.mintlify.site/reference/dsl-d2</loc>
   </url>
   <url>
@@ -85,9 +121,33 @@
     <loc>https://iso-topology.mintlify.site/reference/dsl-yaml</loc>
   </url>
   <url>
+    <loc>https://iso-topology.mintlify.site/reference/editing</loc>
+  </url>
+  <url>
     <loc>https://iso-topology.mintlify.site/reference/output-layout</loc>
   </url>
   <url>
     <loc>https://iso-topology.mintlify.site/reference/shapes-geometry</loc>
+  </url>
+  <url>
+    <loc>https://iso-topology.mintlify.site/zh/getting-started/00-onboarding</loc>
+  </url>
+  <url>
+    <loc>https://iso-topology.mintlify.site/zh/getting-started/01-install</loc>
+  </url>
+  <url>
+    <loc>https://iso-topology.mintlify.site/zh/guides/build</loc>
+  </url>
+  <url>
+    <loc>https://iso-topology.mintlify.site/zh/guides/studio</loc>
+  </url>
+  <url>
+    <loc>https://iso-topology.mintlify.site/zh/guides/troubleshooting</loc>
+  </url>
+  <url>
+    <loc>https://iso-topology.mintlify.site/zh</loc>
+  </url>
+  <url>
+    <loc>https://iso-topology.mintlify.site/zh/quickstart</loc>
   </url>
 </urlset>

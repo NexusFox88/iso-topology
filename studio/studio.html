@@ -1,33 +1,19 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>isotopo Studio · {{FILE}}</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 68 56'%3E%3Cpolygon points='4,34 22,24 40,34 22,44' fill='%232FA9B8' opacity='.35'/%3E%3Cpolygon points='4,30 22,20 40,30 22,40' fill='%2336BCC6' opacity='.65'/%3E%3Cpolygon points='4,26 22,16 40,26 22,36' fill='%234ED2D9'/%3E%3Cpath d='M38 30 C46 34 44 40 50 42' fill='none' stroke='%233CC4CC' stroke-width='5' stroke-linecap='round'/%3E%3Cpolygon points='46,36 56,30 66,36 56,42' fill='%238FE9EC'/%3E%3Cpolygon points='46,36 56,42 56,54 46,48' fill='%232596A6'/%3E%3Cpolygon points='66,36 56,42 56,54 66,48' fill='%2349CDD6'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cpath%20d%3D%22m15%2018%2010%206%22%20stroke%3D%22%230F766E%22%20stroke-width%3D%223%22%2F%3E%3Cpath%20d%3D%22m2%208%2010-6%2010%206v12l-10%206-10-6Z%22%20fill%3D%22%230F766E%22%2F%3E%3Cpath%20d%3D%22m2%208%2010%206%2010-6-10-6Z%22%20fill%3D%22%235EEAD4%22%2F%3E%3Cpath%20d%3D%22m23%2022%204-2%204%202v5l-4%203-4-3Z%22%20fill%3D%22%230F766E%22%2F%3E%3Cpath%20d%3D%22m23%2022%204%203%204-3-4-2Z%22%20fill%3D%22%235EEAD4%22%2F%3E%3C%2Fsvg%3E%0A">
 <style>{{CSS}}</style></head><body>
 <header>
   <div class="brand">
-    <svg width="34" height="30" viewBox="0 0 68 56" aria-label="iso-topology">
-      <defs>
-        <linearGradient id="lgcube" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#52D7DE"/><stop offset="1" stop-color="#2FA9B8"/>
-        </linearGradient>
-      </defs>
-      <!-- stacked plates -->
-      <polygon points="4,26 22,16 40,26 22,36" fill="#2FA9B8" opacity=".35" transform="translate(0,8)"/>
-      <polygon points="4,26 22,16 40,26 22,36" fill="#36BCC6" opacity=".65" transform="translate(0,4)"/>
-      <polygon points="4,26 22,16 40,26 22,36" fill="#4ED2D9"/>
-      <!-- flow into the cube -->
-      <path d="M38 30 C46 34 44 40 50 42" fill="none" stroke="#3CC4CC" stroke-width="5" stroke-linecap="round"/>
-      <!-- cube -->
-      <polygon points="46,36 56,30 66,36 56,42" fill="#8FE9EC"/>
-      <polygon points="46,36 56,42 56,54 46,48" fill="#2596A6"/>
-      <polygon points="66,36 56,42 56,54 66,48" fill="url(#lgcube)"/>
-    </svg>
+    <svg xmlns="http://www.w3.org/2000/svg" width="38" height="34" viewBox="0 0 60 52" role="img" aria-label="iso-topology"><path d="M25 26 42 36" fill="none" stroke="#0F766E" stroke-width="5"/><path d="M3 12 21 2 39 12 21 22Z" fill="#5EEAD4"/><path d="M3 12v20l18 10V22Z" fill="#0F766E"/><path d="M21 22v20l18-10V12Z" fill="#115E59"/><path d="M37 34 47 28 57 34 47 40Z" fill="#5EEAD4"/><path d="M37 34v10l10 6V40Z" fill="#0F766E"/><path d="M47 40v10l10-6V34Z" fill="#115E59"/></svg>
+
     <div class="word">
       <h1>iso-topology</h1>
       <span class="sub" data-i18n="brand_sub">isometric diagrams as code</span>
     </div>
   </div>
   <span class="studio">STUDIO</span>
+  <span class="save-policy" data-i18n="save_policy">Local file · auto-save</span>
   <span class="spacer"></span>
   <button id="langtoggle" class="langbtn" onclick="toggleLang()" data-i18n-title="lang_title" title="Language · 语言">EN</button>
   <span id="live">checking renderer…</span>
@@ -43,7 +29,7 @@
         <button onclick="exportPNG()" data-i18n="exp_png" data-i18n-title="t_exp_png" title="download the current render as PNG (2x)">&#8595; PNG</button>
         <button onclick="downloadCopy()" data-i18n="exp_yaml" data-i18n-title="t_exp_yaml" title="download the current YAML source">&#8595; YAML</button>
       </div>
-      <button id="overwrite" onclick="overwriteFile()" data-i18n="overwrite" data-i18n-title="t_overwrite" title="OVERWRITE the original file on disk with the current editor content">&#8593; Overwrite</button>
+      <button id="overwrite" onclick="overwriteFile()" data-i18n="overwrite" data-i18n-title="t_overwrite" title="Save the current source now; serve mode also saves automatically">Save now</button>
     </div>
     <div class="zoomctl">
       <button onclick="zoomBy(1.25)" data-i18n-title="t_zoom_in" title="zoom in (⌘+)">+</button>
@@ -57,7 +43,7 @@
     <div class="toolbar">
       <button id="render" onclick="rerender()" data-i18n="render" data-i18n-title="t_render" title="Cmd/Ctrl+Enter">Render</button>
       <button id="viewtoggle" onclick="toggleView()" data-i18n-title="t_viewtoggle" title="switch between 2.5D isometric and flat top-down plan view (preview only — does not change the source)">◳ Iso</button>
-      <label class="auto"><input type="checkbox" id="auto" checked><span data-i18n="auto">Auto</span></label>
+      <label class="auto"><input type="checkbox" id="auto" checked><span data-i18n="auto">Auto render</span></label>
       <label class="auto" data-i18n-title="t_snap" title="snap dragged nodes to the grid"><input type="checkbox" id="snap"><span data-i18n="snap">Snap</span></label>
       <span class="spacer" style="flex:1"></span>
     </div>
@@ -102,7 +88,7 @@
   <span class="spacer" style="flex:1"></span>
   <a href="./topology.svg" target="_blank" data-i18n="foot_origsvg">Original SVG</a>
   <a href="./nodes/_index.html" data-i18n="foot_browse">Browse nodes</a>
-  <a href="https://github.com/NexusFox88/iso-topology/blob/main/docs/guides/studio.md" target="_blank" data-i18n="foot_about">About Studio</a>
+  <a href="https://iso-topology.mintlify.site/guides/studio" target="_blank" data-i18n="foot_about">Studio guide</a>
 </footer>
 <script>{{JS}}</script>
 </body></html>

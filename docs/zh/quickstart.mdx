@@ -1,0 +1,71 @@
+---
+title: "\u7528\u547d\u4ee4\u884c\u753b\u7b2c\u4e00\u5f20\u56fe"
+sidebarTitle: "CLI \u5feb\u901f\u5f00\u59cb"
+description: "\u5b89\u88c5 isotopo\uff0c\u6e32\u67d3\u4e00\u4e2a\u5b8c\u6574 D2 \u573a\u666f\uff0c\u4fee\u6539\u8282\u70b9\u5e76\u4fdd\u5b58\u7ed3\u679c\u3002"
+---
+
+完成后，你将获得一张 SVG、HTML 预览和可继续修改的源文件。需要 Go 1.25 或更高版本；环境问题见[安装指南](/zh/getting-started/01-install)。
+
+## 1. 安装
+
+```bash
+go install github.com/MarkovWangRR/iso-topology/cmd/isotopo@main
+isotopo capabilities
+```
+
+第二条命令应输出 JSON。文档跟随 main；`@latest` 安装最新标签版本，可能缺少本文功能。
+
+## 2. 保存完整源码
+
+创建 `services.d2`：
+
+```d2
+user: User { shape: person }
+api: API Gateway
+db: Database { shape: cylinder }
+user -> api: HTTPS
+api -> db: query
+```
+
+## 3. 渲染
+
+```bash
+isotopo render services.d2 ./out
+```
+
+打开 `out/topology.html` 检查结果。`out/topology.svg` 是可用于文档的矢量图。
+
+## 4. 做一次修改
+
+```bash
+isotopo serve services.d2
+```
+
+打开打印的本地 URL，将源码中的 `API Gateway` 改为 `Public API`，确认画布更新。serve 模式自动保存可解析的非空源码。完整画布拖拽流程推荐使用 YAML；D2 先使用源码编辑和预览。
+
+## 5. 检查并发布
+
+按 Ctrl+C 停止服务器，或在同一目录另开终端。Studio 会保存源码，但不会更新之前的 `./out` 导出目录。
+
+```bash
+isotopo validate services.d2
+```
+
+退出码 0 表示没有问题，2 表示警告，3 表示错误。检查诊断后重新导出，以包含刚才的修改：
+
+```bash
+isotopo render services.d2 ./out
+```
+
+检查最新图像后，在 Markdown 引用：
+
+```markdown
+![服务架构](./out/topology.svg)
+```
+
+[继续学习布局](/zh/guides/build) · [让 Agent 修改图](/zh/getting-started/00-onboarding)
+
+[English](/quickstart)
+
+<link rel="alternate" hrefLang="en" href="https://iso-topology.mintlify.site/quickstart" />
+<link rel="alternate" hrefLang="zh" href="https://iso-topology.mintlify.site/zh/quickstart" />

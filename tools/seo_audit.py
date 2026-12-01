@@ -73,7 +73,8 @@ def navigation_pages(value):
             if key == "pages":
                 for page in item:
                     if isinstance(page, str) and not urlsplit(page).scheme:
-                        pages.add("/" if page == "index" else "/" + page.strip("/"))
+                        route = "/" + page.strip("/")
+                        pages.add(route.removesuffix("/index") or "/")
                     elif isinstance(page, dict):
                         pages.update(navigation_pages(page))
             elif isinstance(item, (dict, list)):
@@ -179,7 +180,7 @@ def audit(config, base, loader=fetch):
                         errors.append(f"{url}: wrong documentation origin: {link}")
                     if p.netloc == urlsplit(base).netloc:
                         page = p.path.removesuffix(".md")
-                        actual.add(normalized(base + ("/" if page == "/index" else page)))
+                        actual.add(normalized(base + (page.removesuffix("/index") or "/")))
                 if not expected <= actual:
                     errors.append(f"{url}: index does not cover all navigation pages: {sorted(expected - actual)}")
         except Exception as exc:
