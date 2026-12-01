@@ -12,10 +12,12 @@ Same content as `isotopo capabilities` JSON, but markdown for skim-reading.
 
 ## Input formats
 
+The legacy `manual` layout category means authored composition, not a lack of automatic layout. YAML and JSON support container layouts and relative placement as well as explicit coordinates. The capability report version is separate from the CLI release version.
+
 | Extension | Layout | Description |
 |---|---|---|
-| `.yaml` | manual | hand-authored iso composite with precise placement |
-| `.json` | manual | same shape as .yaml but JSON-encoded |
+| `.yaml` | manual | composite scenes with automatic layout, relative placement, or explicit coordinates |
+| `.json` | manual | same composition and layout features as .yaml, JSON-encoded |
 | `.d2` | auto | d2 graph source; isotopo runs auto-layout then translates |
 
 ## Layout engines (.d2 input)

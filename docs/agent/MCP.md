@@ -1,5 +1,5 @@
 ---
-title: "MCP server"
+title: "Generate architecture diagrams with MCP"
 description: "Connect a tool-using agent to the local diagram engine over stdio."
 ---
 
@@ -13,7 +13,7 @@ can draw isometric diagrams without shelling out to the CLI.
 go install github.com/MarkovWangRR/iso-topology/cmd/isotopo-mcp@main
 ```
 
-Single static binary, no runtime deps — same as the CLI.
+Core SVG generation runs locally in Go. The optional PNG snapshot tool needs an external rasterizer such as resvg. These docs track `main`; pin a tested revision for repeatable results.
 
 ## Register
 
@@ -56,14 +56,14 @@ doesn't inherit `$GOPATH/bin` on PATH.)
 1. `iso_capabilities` → learn the DSL surface.
 2. Emit YAML following the positioning rules in
    [PROMPT_TEMPLATE.md](./PROMPT_TEMPLATE.md) (or install the
-   [`draw-iso-diagram` skill](https://github.com/MishaBear94/iso-topology/blob/main/skills/draw-iso-diagram/SKILL.md),
+   [`draw-iso-diagram` skill](https://github.com/NexusFox88/iso-topology/blob/main/skills/draw-iso-diagram/SKILL.md),
    which encodes them).
 3. `iso_validate` → apply `suggest` values until `issues` is empty.
 4. `iso_evaluate` → fix layout until `crossings` and `tunnels` are 0, then
    act on `composition.findings` (balance / alignment / color) to lift
    `composition.score` toward the gallery band (≥ 0.85).
-5. `iso_repair` (compose: true) → apply the returned `dsl` — defects and
-   off-track parts fixed in one call, comment-preserved.
+5. `iso_repair` (compose: true) → inspect the returned `dsl` and diagnostics.
+   Repair is conservative and may leave unresolved defects or explicit routes unchanged.
 6. `iso_render` → read back `output_dir/topology.svg`.
 7. `iso_snapshot` → LOOK at the PNG before delivering — visual self-review
    catches what numbers cannot.
@@ -78,3 +78,33 @@ newline-delimited stdio per the MCP spec. Supported methods:
 `tools/list`, `tools/call`; notifications are accepted and ignored.
 Resources and prompts are not implemented — the capability surface
 is deliberately tools-only for now.
+
+## Try a complete diagram
+
+After registration, ask your client:
+
+> Use isotopo to draw User → API Gateway → Database. First inspect the capabilities,
+> validate the source, then render an SVG. Report any remaining diagnostics and
+> the output path. Do not assume a successful render means the diagram is defect-free.
+
+The client can submit this exact payload to `iso_validate`, then `iso_render`:
+
+```json
+{
+  "format": "d2",
+  "dsl": "user: User { shape: person }\napi: API Gateway\ndb: Database { shape: cylinder }\nuser -> api: HTTPS\napi -> db: query\n"
+}
+```
+
+These are tool arguments, not a shell command or a client transcript. Render
+returns file paths on the machine running `isotopo-mcp`. Inspect the SVG or HTML
+preview there. Use `iso_snapshot` only when a supported rasterizer is installed.
+
+For a larger starting point, provide the complete YAML from the
+[ClickHouse example](../examples/clickhouse-architecture.md) or
+[LangChain example](../examples/langchain-agent-architecture.md). Keep the original
+source, inspect each repair, and use the returned source for subsequent calls.
+
+If the server cannot be found, configure its absolute executable path. If a
+command or field is missing, check whether the installed tag differs from the
+`main` version of these docs. See [features and limits](../concepts/features-and-limits.md).

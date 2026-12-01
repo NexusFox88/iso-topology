@@ -51,7 +51,7 @@ markdown with YAML frontmatter; paste its body into your system
 prompt or rules file, or point your agent at the raw URL:
 
 ```
-https://raw.githubusercontent.com/MarkovWangRR/iso-topology/main/skills/draw-iso-diagram/SKILL.md
+https://raw.githubusercontent.com/NexusFox88/iso-topology/main/skills/draw-iso-diagram/SKILL.md
 ```
 
 **MCP instead of CLI** — if your agent speaks MCP, prefer

@@ -1,0 +1,60 @@
+---
+title: "Features and limits"
+description: "What iso-topology supports: local SVG rendering, automatic layout, Studio editing, MCP tools, export dependencies, and version compatibility."
+---
+
+iso-topology is an Apache-2.0 Go CLI and library for generating isometric and
+top-down SVG architecture diagrams from text. The CLI executable is `isotopo`;
+the MCP server executable is `isotopo-mcp`.
+
+## Choose your workflow
+
+| Workflow | Supported interface |
+|---|---|
+| Describe nodes and edges | D2 with Dagre or ELK layout |
+| Compose groups, replicas and styles | YAML or JSON with automatic layout, relative placement or explicit coordinates |
+| Edit visually | Local Studio, started by `isotopo serve input.yaml` |
+| Generate with an agent | Seven stdio MCP tools for discovery, validation, evaluation, repair, rendering, snapshots and previews |
+| Embed in an application | Go library: parse, validate, render and apply source edits |
+| Publish | Static SVG and HTML preview; optional PNG snapshot and PDF export paths |
+
+The generated [capability inventory](../agent/CAPABILITIES.md) lists the current
+shapes, composition primitives and styles. The [icon catalog](../agent/ICONS.md)
+contains the supported built-in icon URIs. Prefer these generated references to
+copying counts into installation scripts or prompts.
+
+## Installation and versions
+
+Go 1.25 or later is required to build the project. These docs track `main`.
+`@latest` installs the newest tagged release, which can differ from `main`;
+pin a tested tag or commit when reproducibility matters.
+
+The repository is [NexusFox88/iso-topology](https://github.com/NexusFox88/iso-topology).
+The module path remains `github.com/MarkovWangRR/iso-topology` for Go imports and
+installation commands. These identifiers deliberately differ.
+
+## Local rendering and export dependencies
+
+Core SVG generation runs in Go without a browser. Built-in icons are bundled;
+custom HTTP images may require network access. Studio requires a browser to use
+its visual editor. PNG snapshots require a supported external rasterizer such
+as resvg. PDF export also requires external tooling. See
+[publishing](../getting-started/05-publishing.md) for commands and formats.
+
+## Limits to check before publishing
+
+- The output is a fixed isometric or top-down projection, not a freely movable 3D camera.
+- Studio's editing interactions are not embedded as a full editor in an exported SVG.
+- Diagnostics and conservative repair cover defined geometric cases, not every
+  possible overlap, curve, font fallback or routing arrangement.
+- Authored connector waypoints can constrain repair. A successful render or a
+  lower score does not prove that every label is readable or the architecture is correct.
+- Text appearance can vary with fonts and downstream SVG consumers. Inspect a
+  rasterized image and the actual destination when typography matters.
+- There is no universal latency guarantee. Scene density and diagnostic options
+  affect runtime; use representative scenes to assess your workload.
+
+For detailed diagnostic scopes, see [the API reference](../reference/api.md).
+Start with the [quickstart](../quickstart.mdx), or reproduce the
+[ClickHouse](../examples/clickhouse-architecture.md) and
+[LangChain agent](../examples/langchain-agent-architecture.md) examples.

@@ -8,6 +8,7 @@ on:
       - '**/*.go'
       - 'samples/**'
       - 'llms.txt'
+      - 'tools/*seo_audit.py'
       - 'go.mod'
       - 'go.sum'
       - '.github/workflows/docs.yml'
@@ -17,6 +18,7 @@ on:
       - '**/*.go'
       - 'samples/**'
       - 'llms.txt'
+      - 'tools/*seo_audit.py'
       - 'go.mod'
       - 'go.sum'
       - '.github/workflows/docs.yml'
@@ -42,6 +44,11 @@ jobs:
         run: |
           go run ./tools/gen-docs
           git diff --exit-code -- docs/agent docs/assets/icons llms.txt
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test deployment audit failure detection
+        run: python3 -m unittest discover -s tools -p 'test_seo_audit.py'
       - uses: actions/setup-node@v4
         with:
           node-version: '22'

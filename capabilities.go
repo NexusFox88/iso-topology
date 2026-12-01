@@ -65,7 +65,7 @@ type IconCap struct {
 type InputFormat struct {
 	Extension   string `json:"extension"`
 	Description string `json:"description"`
-	Layout      string `json:"layout"` // "auto" | "manual"
+	Layout      string `json:"layout"` // "auto" | "manual"; manual denotes the authored composition input, which also supports layout
 }
 
 // LayoutCap describes one layout engine for .d2 input.
@@ -112,8 +112,8 @@ func CapabilityReport() Capabilities {
 	return Capabilities{
 		Version: "0.4.5",
 		Inputs: []InputFormat{
-			{".yaml", "hand-authored iso composite with precise placement", "manual"},
-			{".json", "same shape as .yaml but JSON-encoded", "manual"},
+			{".yaml", "composite scenes with automatic layout, relative placement, or explicit coordinates", "manual"},
+			{".json", "same composition and layout features as .yaml, JSON-encoded", "manual"},
 			{".d2", "d2 graph source; isotopo runs auto-layout then translates", "auto"},
 		},
 		Layouts: []LayoutCap{

@@ -1,7 +1,7 @@
 ---
-title: "Architecture, with another dimension."
+title: "Isometric architecture diagrams as code"
 sidebarTitle: "Overview"
-description: "Build isometric architecture diagrams from text. Refine them in Studio. Keep the source alongside your code."
+description: "Generate 2.5D SVG architecture diagrams from D2, YAML or JSON with an open-source Go CLI. Edit locally in Studio or connect an AI agent through MCP."
 mode: "wide"
 ---
 
@@ -61,3 +61,9 @@ renderer produces SVG you can use in documentation, design reviews, and READMEs.
   SVG rendering runs locally. PNG and PDF export need an additional rasterizer;
   see the [publishing guide](/getting-started/05-publishing).
 </Note>
+
+## Build from a complete example
+
+- [ClickHouse analytics architecture](examples/clickhouse-architecture.md): group data sources, a warehouse and query clients.
+- [LangChain agent architecture](examples/langchain-agent-architecture.md): show runtime, model, retrieval and tool boundaries.
+- [Features and limits](concepts/features-and-limits.md): choose a workflow and understand export dependencies.

@@ -61,7 +61,7 @@ The **iso-topology** project is connected with these settings:
 
 | Setting | Value |
 |---|---|
-| Repository | `MishaBear94/iso-topology` |
+| Repository | `NexusFox88/iso-topology` |
 | Branch | `main` |
 | Documentation directory | `docs` |
 | Configuration | `docs/docs.json` |
@@ -106,3 +106,39 @@ Keep future internal engineering notes out of the published navigation.
 
 The Cloudflare website and any custom domain are separate follow-up work. The
 documentation site can run on its free subdomain without either dependency.
+
+## Canonical URL and repository identity
+
+The public documentation origin is `https://iso-topology.mintlify.site`.
+`seo.metatags.canonical` in `docs.json` explicitly sets this origin; Mintlify
+appends each page path. Verify the deployed canonical, sitemap, robots sitemap
+reference, JSON-LD URLs and generated llms indexes after publishing. A local
+preview does not prove production URL behavior. The provider's `.app` alias
+may remain accessible; do not claim a redirect unless its HTTP response proves it.
+
+Public source links use `NexusFox88/iso-topology`. Go imports and installation
+commands retain `github.com/MarkovWangRR/iso-topology`; the schema `$id` also
+remains stable for existing consumers. Update link templates in
+`tools/gen-docs/main.go` before regenerating agent documents.
+
+## Deployment SEO checks
+
+After Mintlify has deployed the intended commit, run:
+
+```bash
+python3 tools/seo_audit.py --output tmp/seo-geo/verification/published.json
+```
+
+Run from the repository root. The script derives required pages and the canonical
+origin from `docs/docs.json`, checks every navigation page and all four discovery
+endpoints, and exits nonzero for failures. It retries only transient HTTP/network
+failures, at most twice. The **Published documentation audit** workflow runs the
+same check manually and uploads its report; it is separate from PR validation
+because production may still be deploying. Offline regression tests run in the
+Documentation workflow. This audit does not establish search-engine indexing,
+rankings, browser performance or AI recommendation rates.
+
+Search Console and Bing verification values in `seo.metatags` are public
+ownership-verification tags, not account credentials. Keep them after verification.
+Submit the canonical `/sitemap.xml` to each service and use their URL inspection
+tools to distinguish a crawl issue from a page that has not yet been indexed.

@@ -16,7 +16,7 @@ A D2 graph with automatic layout: a useful starting point for a service overview
   <img src="/assets/microservice.png" alt="Isometric microservices diagram with a user, gateway, services, and database" />
 </Frame>
 
-[Open the D2 source](https://github.com/MishaBear94/iso-topology/blob/main/samples/topology/microservice/input.d2)
+[Open the D2 source](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/microservice/input.d2)
 
 ## Data fabric
 
@@ -26,7 +26,7 @@ YAML composition with layout driven by the connections between components.
   <img src="/assets/data-fabric.png" alt="A data platform with connected ingestion, processing, and storage components" />
 </Frame>
 
-[Open the YAML source](https://github.com/MishaBear94/iso-topology/blob/main/samples/topology/data-fabric/input.yaml)
+[Open the YAML source](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/data-fabric/input.yaml)
 
 ## RAG pipeline
 
@@ -36,7 +36,7 @@ Separate ingestion and retrieval paths, with recognizable infrastructure icons.
   <img src="/assets/rag-pipeline.png" alt="A retrieval augmented generation architecture with ingestion and query paths" />
 </Frame>
 
-[Open the YAML source](https://github.com/MishaBear94/iso-topology/blob/main/samples/topology/rag-pipeline/input.yaml)
+[Open the YAML source](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/rag-pipeline/input.yaml)
 
 ## Developer tooling
 
@@ -46,7 +46,7 @@ A dark scene showing a CI/CD pipeline and its supporting services.
   <img src="/assets/devtool-pipeline.png" alt="A developer tool pipeline illustrated with glowing components on a dark background" />
 </Frame>
 
-[Open the YAML source](https://github.com/MishaBear94/iso-topology/blob/main/samples/topology/devtool-pipeline/input.yaml)
+[Open the YAML source](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/devtool-pipeline/input.yaml)
 
 ## Layered platform
 
@@ -56,14 +56,14 @@ An exploded view of a platform, using height and stacking to expose its layers.
   <img src="/assets/platform-board.png" alt="An exploded isometric platform showing multiple separated layers" />
 </Frame>
 
-[Open the YAML source](https://github.com/MishaBear94/iso-topology/blob/main/samples/topology/platform-board/input.yaml)
+[Open the YAML source](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/platform-board/input.yaml)
 
 ## Make one your own
 
 Clone the repository, choose a source file, and render it locally:
 
 ```bash
-git clone https://github.com/MishaBear94/iso-topology
+git clone https://github.com/NexusFox88/iso-topology
 cd iso-topology
 go run ./cmd/isotopo render samples/topology/microservice/input.d2 ./out
 ```
@@ -79,3 +79,8 @@ version can change placement and routing as the engine improves.
     Choose a layout, visual hierarchy, and color system for your architecture.
   </Card>
 </CardGroup>
+
+## Worked architecture examples
+
+- [ClickHouse analytics diagram](/examples/clickhouse-architecture)
+- [LangChain agent diagram](/examples/langchain-agent-architecture)
