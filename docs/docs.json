@@ -3,6 +3,7 @@
   "theme": "maple",
   "name": "iso-topology",
   "description": "Turn text into isometric architecture diagrams. Learn the CLI, Studio, YAML and D2, Go library, and MCP tools.",
+  "seo": { "indexing": "navigable", "metatags": { "canonical": "https://iso-topology.mintlify.site", "msvalidate.01": "F40A0687B435391C63FD1B71B71751F6", "google-site-verification": "H-GINJehp8ry1ulvmS4_grk-6LTw9w6No5G9FCAKarY" } },
   "colors": { "primary": "#2563EB", "light": "#60A5FA", "dark": "#1D4ED8" },
   "appearance": { "default": "light" },
   "logo": { "light": "/assets/wordmark-light.svg", "dark": "/assets/wordmark-dark.svg", "href": "/" },
@@ -14,8 +15,9 @@
         "groups": [
           { "group": "Start here", "pages": ["index", "quickstart", "gallery"] },
           { "group": "Learn by building", "pages": ["getting-started/01-install", "getting-started/02-first-scene", "getting-started/03-grouping", "getting-started/04-replicas-annotations", "getting-started/05-publishing"] },
+          { "group": "Worked examples", "pages": ["examples/clickhouse-architecture", "examples/langchain-agent-architecture"] },
           { "group": "Guides", "pages": ["guides/studio", "guides/scene-design", "guides/troubleshooting", "guides/extending"] },
-          { "group": "Understand the renderer", "pages": ["concepts/why-isometric"] }
+          { "group": "Understand the renderer", "pages": ["concepts/why-isometric", "concepts/features-and-limits"] }
         ]
       },
       {
@@ -35,10 +37,10 @@
     ]
   },
   "navbar": {
-    "links": [{ "label": "Report an issue", "href": "https://github.com/MishaBear94/iso-topology/issues" }],
-    "primary": { "type": "github", "href": "https://github.com/MishaBear94/iso-topology" }
+    "links": [{ "label": "Report an issue", "href": "https://github.com/NexusFox88/iso-topology/issues" }],
+    "primary": { "type": "github", "href": "https://github.com/NexusFox88/iso-topology" }
   },
   "contextual": { "options": ["copy", "view"] },
-  "footer": { "socials": { "github": "https://github.com/MishaBear94/iso-topology" } },
+  "footer": { "socials": { "github": "https://github.com/NexusFox88/iso-topology" } },
   "redirects": [{ "source": "/introduction", "destination": "/" }]
 }

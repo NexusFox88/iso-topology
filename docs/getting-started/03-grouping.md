@@ -109,8 +109,8 @@ declarative way with `place:`:
 Hand-written `offset: {wx, wy}` coordinates still work — but treat
 them as a fine-tune delta on top of `place`/`layout`, not the
 primary mechanism. Every scene in
-[samples/topology](https://github.com/MishaBear94/iso-topology/blob/main/samples/topology) is coordinate-free; the
-[langchain-app sample](https://github.com/MishaBear94/iso-topology/blob/main/samples/topology/langchain-app/input.yaml)
+[samples/topology](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology) is coordinate-free; the
+[langchain-app sample](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/langchain-app/input.yaml)
 shows grid containers, place chains and auto-sizing in one file.
 
 Full grammar: [`reference/dsl-yaml.md`](../reference/dsl-yaml.md).

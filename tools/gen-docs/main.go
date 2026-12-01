@@ -59,14 +59,15 @@ func main() {
 // primitive counts, version) can never drift from the code.
 func writeLLMsTxt() error {
 	cap := isotopo.CapabilityReport()
-	const base = "https://raw.githubusercontent.com/MarkovWangRR/iso-topology/main/"
+	const base = "https://raw.githubusercontent.com/NexusFox88/iso-topology/main/"
 
 	var b strings.Builder
 	b.WriteString("# iso-topology\n\n")
 	fmt.Fprintf(&b, "> iso-topology is an open-source Go CLI and library that renders a small text DSL into design-grade 2.5D isometric SVG architecture diagrams. It is a diagram-as-code tool built agent-first: an LLM can discover the DSL (`isotopo capabilities`), validate documents before render (JSONPath-located issues with fix suggestions; exit codes 0 clean / 2 warnings / 3 errors), and produce deterministic, git-diffable SVG. Capabilities v%s: %d iso shapes, %d composition primitives, declarative layout/place positioning (no hand-computed coordinates), %d built-in icons including real brand logos.\n\n",
 		cap.Version, len(cap.Shapes), len(cap.Primitives), len(iso25d.IconCatalog()))
-	b.WriteString("Install: `go install github.com/MarkovWangRR/iso-topology/cmd/isotopo@latest` — single static binary, no runtime deps. Inputs: `.yaml` (declarative composition), `.d2` (auto-layout), `.json`. An MCP server (`isotopo-mcp`) exposes capabilities/validate/render as tools.\n\n")
+	b.WriteString("Install: `go install github.com/MarkovWangRR/iso-topology/cmd/isotopo@latest` — single static binary, no runtime deps. Inputs: `.yaml` (declarative composition), `.d2` (auto-layout), `.json`. The MCP server (`isotopo-mcp`) exposes seven tools: capabilities, validate, evaluate, repair, render, snapshot, and preview. SVG rendering runs locally; PNG/PDF export needs an external rasterizer. These docs track main; @latest selects a tagged release.\n\n")
 
+	b.WriteString("Official documentation: https://iso-topology.mintlify.site/ — for setup, examples and current feature limits.\n\n")
 	b.WriteString("## Agent integration\n\n")
 	b.WriteString("- [Capabilities inventory](" + base + "docs/agent/CAPABILITIES.md): generated DSL reference — shapes, primitives, style keys\n")
 	b.WriteString("- [JSON Schema](" + base + "docs/agent/schema/dsl.schema.json): lint candidate DSL locally before calling the CLI\n")
@@ -76,7 +77,7 @@ func writeLLMsTxt() error {
 	b.WriteString("- [Icon index](" + base + "docs/agent/ICONS.md): every built-in glyph and brand badge with previews\n")
 	b.WriteString("- [MCP server setup](" + base + "docs/agent/MCP.md): use from Claude / any MCP client without shelling out\n")
 	b.WriteString("- [Agent skill](" + base + "skills/draw-iso-diagram/SKILL.md): installable Claude Code skill for drawing iso diagrams\n")
-	b.WriteString("- [Studio guide](" + base + "docs/guides/studio.md): `isotopo serve <file>` opens a browser workbench (drag to lay out, right-click to restyle) — agents can't drive it, but should suggest it for human visual tweaks after rendering\n")
+	b.WriteString("- [Studio guide](" + base + "docs/guides/studio.md): `isotopo serve <file>` opens a browser workbench (drag to lay out, right-click to restyle) — a visual editor for source and canvas adjustments\n")
 
 	b.WriteString("\n## Reference\n\n")
 	b.WriteString("- [API reference](" + base + "docs/reference/api.md): single entry point for every programmable surface — Go library + stateless edit contract (ApplyOp/EditOp/RenderSource), HTTP, DSL, CLI, MCP\n")
@@ -217,7 +218,7 @@ func renderMinimalTemplate(cap isotopo.Capabilities) string {
 	b.WriteString("renders 2.5D isometric architecture diagrams from textual DSL.\n\n")
 
 	fmt.Fprintf(&b, "CAPABILITIES v%s (the only DSL you may emit):\n", cap.Version)
-	b.WriteString("- Input formats: .yaml (manual composition) or .d2 (auto-layout).\n")
+	b.WriteString("- Input formats: .yaml/.json (declarative layout or explicit coordinates) or .d2 (graph auto-layout).\n")
 	isoNames := make([]string, 0, len(cap.Shapes))
 	for _, sh := range cap.Shapes {
 		isoNames = append(isoNames, sh.IsoName)
@@ -310,7 +311,7 @@ func writeSamplesIndex() error {
 			if input == "" {
 				continue
 			}
-			fmt.Fprintf(&b, "| [`%s`](https://github.com/MishaBear94/iso-topology/blob/main/samples/%s/%s/%s) | %s |\n",
+			fmt.Fprintf(&b, "| [`%s`](https://github.com/NexusFox88/iso-topology/blob/main/samples/%s/%s/%s) | %s |\n",
 				e.Name(), category, e.Name(), input, desc)
 		}
 	}
@@ -377,7 +378,7 @@ func writeCapabilitiesMarkdown() error {
 	b.WriteString("`go run ./tools/gen-docs` to regenerate after a code change.\n\n")
 	b.WriteString("Same content as `isotopo capabilities` JSON, but markdown for skim-reading.\n\n")
 
-	b.WriteString("## Input formats\n\n")
+	b.WriteString("## Input formats\n\nThe legacy `manual` layout category means authored composition, not a lack of automatic layout. YAML and JSON support container layouts and relative placement as well as explicit coordinates. The capability report version is separate from the CLI release version.\n\n")
 	b.WriteString("| Extension | Layout | Description |\n|---|---|---|\n")
 	for _, in := range cap.Inputs {
 		fmt.Fprintf(&b, "| `%s` | %s | %s |\n", in.Extension, in.Layout, markdownProse(in.Description))

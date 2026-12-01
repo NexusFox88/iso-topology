@@ -7,7 +7,7 @@
 /isotopo
 /cmd/isotopo/isotopo
 
-# Local dev temp files
+# Local dev temp files (including SEO/GEO plans in tmp/seo-geo/ and documentation drafts)
 /tmp/
 
 # Diagnostic files emitted by golden tests on failure
@@ -35,3 +35,6 @@ samples/playground_tmp/
 /out/
 /out-*/
 dist/
+
+# Python documentation audit cache
+__pycache__/

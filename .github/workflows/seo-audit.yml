@@ -1,0 +1,26 @@
+name: Published documentation audit
+
+# Production propagation is independent of a PR build. Run after Mintlify has
+# deployed the intended commit; this workflow never changes the site.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Audit canonical URLs and discovery endpoints
+        run: python3 tools/seo_audit.py --output tmp/seo-audit.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: seo-audit
+          path: tmp/seo-audit.json

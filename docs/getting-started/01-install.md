@@ -22,7 +22,7 @@ linked into the binary.
 These docs track `main`. Install `@main` to use the current documented feature
 set, or `@latest` for the newest tagged release. Releases can lag behind `main`.
 The Go module path remains `github.com/MarkovWangRR/iso-topology`, even though
-the repository now lives at `MishaBear94/iso-topology`.
+the repository now lives at `NexusFox88/iso-topology`.
 
 ## Three install paths
 
@@ -54,7 +54,7 @@ go install github.com/MarkovWangRR/iso-topology/cmd/isotopo@v0.2.1
 ### B. Clone & build (for hacking on the renderer)
 
 ```bash
-git clone https://github.com/MishaBear94/iso-topology
+git clone https://github.com/NexusFox88/iso-topology
 cd iso-topology
 go build -o isotopo ./cmd/isotopo
 ./isotopo render samples/topology/microservice/input.d2 ./out

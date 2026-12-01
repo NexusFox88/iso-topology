@@ -32,20 +32,20 @@ password or a decision only I can make. Reply in the language I use.
 - Ensure `$(go env GOPATH)/bin` is on PATH for this session.
 - Install the drawing skill so future sessions already know the
   workflow:
-  `mkdir -p ~/.claude/skills/draw-iso-diagram && curl -sL https://raw.githubusercontent.com/MarkovWangRR/iso-topology/main/skills/draw-iso-diagram/SKILL.md -o ~/.claude/skills/draw-iso-diagram/SKILL.md`
+  `mkdir -p ~/.claude/skills/draw-iso-diagram && curl -sL https://raw.githubusercontent.com/NexusFox88/iso-topology/main/skills/draw-iso-diagram/SKILL.md -o ~/.claude/skills/draw-iso-diagram/SKILL.md`
 
 ## 2 · Verify with a real render
 - `isotopo capabilities | head -20` must print JSON.
 - Render the showcase sample into ./diagrams/hello:
-  `curl -sL https://raw.githubusercontent.com/MarkovWangRR/iso-topology/main/samples/topology/ai-platform/input.yaml -o /tmp/hello.yaml && isotopo render /tmp/hello.yaml ./diagrams/hello`
+  `curl -sL https://raw.githubusercontent.com/NexusFox88/iso-topology/main/samples/topology/ai-platform/input.yaml -o /tmp/hello.yaml && isotopo render /tmp/hello.yaml ./diagrams/hello`
 - Open ./diagrams/hello/topology.html and tell me what I should see.
 
 ## 3 · From now on, whenever I ask for a diagram
 - Read `isotopo capabilities` once per session; imitate the closest
   fixture from
-  https://raw.githubusercontent.com/MarkovWangRR/iso-topology/main/docs/agent/SAMPLES.md
+  https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/agent/SAMPLES.md
   and follow the visual rules in
-  https://raw.githubusercontent.com/MarkovWangRR/iso-topology/main/docs/guides/scene-design.md
+  https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/guides/scene-design.md
 - Author YAML with layout/place relations ONLY — never hand-computed
   coordinates; connectors are always routing: orthogonal.
 - Loop `isotopo validate <file>` until exit 0, then render into
