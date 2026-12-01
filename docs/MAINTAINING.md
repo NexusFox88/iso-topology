@@ -142,3 +142,21 @@ Search Console and Bing verification values in `seo.metatags` are public
 ownership-verification tags, not account credentials. Keep them after verification.
 Submit the canonical `/sitemap.xml` to each service and use their URL inspection
 tools to distinguish a crawl issue from a page that has not yet been indexed.
+
+## Generated discovery endpoints
+
+Run `go run ./tools/gen-discovery` after `go run ./tools/gen-docs` whenever
+navigation, page content, or the canonical base changes. Commit all four files:
+`docs/sitemap.xml`, `docs/robots.txt`, `docs/llms.txt`, and `docs/llms-full.txt`.
+CI checks that they match the source. The repository-root `llms.txt` remains a
+separate GitHub-facing overview.
+
+Mintlify supports these custom files as overrides. They keep the public origin
+consistent because this project's automatic indexes continued to use the
+`.mintlify.app` alias even after canonical metadata was configured. The generator
+uses public navigation and excludes hidden/noindex pages. It fails on missing
+sources or access-controlled frontmatter; review it before adding authenticated
+or audience-specific documentation. Full-text export retains source MDX markup.
+
+References: [custom discovery files](https://www.mintlify.com/docs/ai/llmstxt#custom-files)
+and [custom sitemap/robots files](https://www.mintlify.com/docs/optimize/seo#custom-sitemaps-and-robotstxt-files).
