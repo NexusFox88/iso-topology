@@ -15,11 +15,23 @@ isotopo serve path/to/input.yaml     # → http://localhost:8731
 ISOTOPO_PORT=9000 isotopo serve …    # pick a port
 ```
 
-![isotopo Studio — the rendered isometric scene on the left, its YAML source on the right, SVG/PNG/YAML export and a live render badge in the toolbar; the footer spells out the hover / right-click / zoom gestures](../assets/studio.png)
+![Studio showing a ClickHouse diagram, editable YAML, export controls, and separate save and render status](../assets/studio.png)
 
 The canvas is on the left, the YAML editor on the right. Hover a node
 to highlight its source; double-click (or right-click) to edit it; drag to move it.
 Everything below is that surface in detail.
+
+## Reading the save indicator
+
+The header separates file persistence from rendering. **Saved locally** means the
+bound source is synchronized; **Unsaved changes** and **Saving…** describe pending
+writes. **Not saved** means the write failed or the server rejected the source;
+hover the indicator for the reason. A successful render alone does not prove the
+source was saved. Static previews and an unreachable renderer are labeled separately.
+
+The source panel opens on a first desktop visit and remembers your choice. On
+narrow screens it sits below the canvas. Help and property dialogs support Tab,
+Shift+Tab, and Escape, and return focus to the control that opened them.
 
 ## Before you edit
 

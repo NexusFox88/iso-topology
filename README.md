@@ -1,37 +1,66 @@
 <div align="center">
-
-<img src="docs/assets/wordmark-light.svg" alt="iso-topology logo — text DSL flowing into an isometric block diagram" width="300">
-
-# iso-topology — isometric architecture diagrams as code
-
-[![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
-[![Go 1.25](https://img.shields.io/badge/Go-1.25-00ADD8?logo=go&logoColor=white)](https://go.dev)
-[![Go Reference](https://pkg.go.dev/badge/github.com/MarkovWangRR/iso-topology.svg)](https://pkg.go.dev/github.com/MarkovWangRR/iso-topology)
-
-### Figma-grade isometric architecture diagrams — as code, agent-native.
-
-**Ask your agent in plain language. Refine the same way. Commit the result.**
-
-![ClickHouse real-time analytics — dark frosted-glass isometric architecture rendered by iso-topology](docs/assets/clickhouse-hub.png)
-
-<sub>↑ Built by asking — *“draw a ClickHouse real-time analytics architecture, dark glass style”* — then a few plain-language tweaks (*“thicker dashed gradient connectors,” “add a diagonal grid,” “lime accent”*). The complete YAML source is version-controlled and includes explicit connector waypoints.</sub>
-
-`local SVG rendering` · `Go CLI and library` · `visual Studio` · `200+ icons incl. real brand logos` · `every sample golden-tested`
-
-**[Documentation](https://iso-topology.mintlify.site/) · [Quickstart](https://iso-topology.mintlify.site/quickstart) · [Gallery](https://iso-topology.mintlify.site/gallery)**
-
-English · [简体中文](README.zh-CN.md)
-
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/wordmark-dark.svg">
+    <img src="docs/assets/wordmark-light.svg" alt="iso-topology" width="240" height="50">
+  </picture>
 </div>
 
----
+<h1 align="center">Architecture you can see.<br>Source you can keep.</h1>
 
-iso-topology is an open-source Go CLI and library for **isometric architecture
-diagrams as code**. Describe a graph in D2 or compose a scene in YAML/JSON,
-render SVG locally, and keep the source in Git. Use Studio for visual editing
-or connect an AI agent through seven MCP tools.
+<p align="center">Isometric architecture diagrams as code.<br>Built for AI agents. Refined by you.</p>
 
-## A complete first diagram
+<p align="center">
+  <a href="https://iso-topology.mintlify.site/getting-started/00-onboarding"><strong>Start with an agent</strong></a> ·
+  <a href="https://iso-topology.mintlify.site/quickstart">Use the CLI</a> ·
+  <a href="https://iso-topology.mintlify.site/gallery">Explore examples</a> ·
+  <a href="README.zh-CN.md">简体中文</a>
+</p>
+
+[![ClickHouse analytics architecture, rendered from editable YAML](docs/assets/clickhouse-hub.png)](samples/topology/clickhouse-hub/input.yaml)
+
+<p align="center"><sub>ClickHouse analytics · Rendered by iso-topology · <a href="samples/topology/clickhouse-hub/input.yaml">Complete source</a></sub></p>
+
+**iso-topology turns D2, YAML, or JSON into isometric SVG diagrams.** Describe a
+system with your agent, refine it in local Studio, and commit the source alongside
+your code. A Go CLI, library, and seven MCP tools share the same rendering engine.
+
+- **A source you own.** Text files, local SVG rendering, and reviewable changes in Git.
+- **An agent that can inspect its work.** Discoverable capabilities, structured diagnostics, source repair, and visual previews.
+- **Room to refine.** Automatic layout for a first draft; groups, themes, routing, and visual editing when details matter.
+
+## Start with your agent
+
+Requires **Go 1.25+** and an MCP-capable client. Install the tools:
+
+```bash
+go install github.com/MarkovWangRR/iso-topology/cmd/isotopo@main
+go install github.com/MarkovWangRR/iso-topology/cmd/isotopo-mcp@main
+```
+
+For Claude Code:
+
+```bash
+claude mcp add isotopo -- isotopo-mcp
+```
+
+Then give your agent a concrete first task:
+
+> Draw User → API Gateway → Database in a light theme using YAML. Read
+> iso_capabilities, validate the source, and inspect the result. Save the source
+> as diagrams/architecture/input.yaml and render into diagrams/architecture.
+> Return the SVG and source paths, along with any unresolved issues.
+
+Continue with “Add a cache beside the gateway.” The agent edits the same source,
+checks the result, and renders again. YAML supports automatic repair; after a
+repair, the agent continues with the returned source.
+
+[Client setup and first diagram](https://iso-topology.mintlify.site/getting-started/00-onboarding) ·
+[Seven-tool workflow](https://iso-topology.mintlify.site/agent/workflow) ·
+[Documentation index for agents](https://iso-topology.mintlify.site/llms.txt)
+
+## Or start with five lines
+
+Save as `scene.d2`:
 
 ```d2
 user: User { shape: person }
@@ -41,215 +70,79 @@ user -> api: HTTPS
 api -> db: query
 ```
 
-Save this as `scene.d2`, then follow the commands below. For complete styled
-examples, see the [ClickHouse tutorial](https://iso-topology.mintlify.site/examples/clickhouse-architecture)
-and [LangChain agent tutorial](https://iso-topology.mintlify.site/examples/langchain-agent-architecture).
-
-## Start in 60 seconds
-
-**By hand** — install with Go 1.25 or later; core SVG generation needs no browser:
+With the CLI installed above:
 
 ```bash
-go install github.com/MarkovWangRR/iso-topology/cmd/isotopo@latest
-echo 'user -> api -> db' > scene.d2     # any d2 graph → auto-layout
-isotopo render scene.d2 ./out           # → out/topology.svg (+ html + per-node SVGs)
-isotopo serve  scene.d2                 # → localhost:8731 — drag, restyle, export
+isotopo render scene.d2 ./out
+isotopo serve scene.d2
 ```
 
-**With your agent** (Claude Code, Cursor, …) — wire it up once (commands below are tested):
+Open `out/topology.svg` for the result, or the local URL printed by `serve` to
+edit the source and preview changes. D2 is a concise starting point; choose YAML
+for the full visual-editing and repair workflow.
+
+The README and docs follow `main`; `@latest` selects the newest tag and may lag.
+Pin a tested revision for repeatable builds. The Go module retains
+`github.com/MarkovWangRR/iso-topology`. [Installation and PATH help](https://iso-topology.mintlify.site/getting-started/01-install).
+
+## The last mile, in Studio
 
 ```bash
-go install github.com/MarkovWangRR/iso-topology/cmd/isotopo@latest      # the renderer
-go install github.com/MarkovWangRR/iso-topology/cmd/isotopo-mcp@latest  # MCP server
-claude mcp add isotopo -- isotopo-mcp                                   # register with Claude Code
+isotopo serve diagrams/architecture/input.yaml
 ```
 
-Then just ask in plain language and refine the same way — the agent runs the
-`capabilities → validate → render` loop for you:
+![Studio with a diagram, editable source, and local save status](docs/assets/studio.png)
 
-> *"draw a ClickHouse real-time analytics architecture, dark glass style"*
-> *"make the connectors thicker, dashed, with a gradient"*
-> *"add a diagonal grid to the background and brighten the node borders"*
+Move nodes, edit labels and styles, adjust connections, and compare isometric
+and top-down views. The source remains the document you take back to your agent.
 
-That's the whole workflow: **ask → tweak**. Prefer a Claude Code skill over MCP?
-`git clone` the repo and run `scripts/install-skill.sh`. The full system prompt is in
-[PROMPT_TEMPLATE.md](docs/agent/PROMPT_TEMPLATE.md); [`llms.txt`](llms.txt) covers other runtimes.
+**Local edits auto-save.** Studio saves parseable, nonempty changes to the bound
+file. Keep a Git checkpoint before experimenting, and render again to refresh an
+existing export. Ask your agent to reread the saved file before its next edit.
 
-## Versions and export requirements
+[Studio guide](https://iso-topology.mintlify.site/guides/studio) ·
+[Source and save behavior](https://iso-topology.mintlify.site/concepts/source-and-layout)
 
-This README and the hosted docs track `main`. The commands above install the
-newest tagged release (`@latest`); use `@main` for current documented features,
-or pin a tested release for a repeatable build. The source repository is
-`NexusFox88/iso-topology`; the Go module remains `github.com/MarkovWangRR/iso-topology`.
+## One engine, different visual languages
 
-SVG rendering runs locally. PNG snapshots and PDF exports need an external
-renderer; see the [publishing guide](docs/getting-started/05-publishing.md).
-Custom remote images may require network access. Studio is a local browser editor.
+<table>
+  <tr>
+    <td width="50%"><a href="samples/topology/duckdb-handdrawn/input.yaml"><img src="docs/assets/duckdb-handdrawn.png" alt="DuckDB architecture with paper textures and hand-drawn styling"></a></td>
+    <td width="50%"><a href="samples/topology/lakehouse-agent/input.yaml"><img src="docs/assets/lakehouse-agent.png" alt="Lakehouse and AI agent architecture with layered groups"></a></td>
+  </tr>
+  <tr>
+    <td><strong>DuckDB · Paper & ink</strong><br><a href="samples/topology/duckdb-handdrawn/input.yaml">Explore the source →</a></td>
+    <td><strong>Lakehouse · Layers & systems</strong><br><a href="samples/topology/lakehouse-agent/input.yaml">Explore the source →</a></td>
+  </tr>
+</table>
 
-## The loop your agent runs
+Compose with shapes, groups, relative placement, and automatic layouts. Style with
+themes, semantic roles, icons, per-face fills, and explicit connector routes.
+Switch to a top-down projection when a dense diagram needs a clearer view.
 
-An agent can discover the DSL, create a scene, and use structured diagnostics to
-revise it. Inspect the final diagram before publishing:
+[Browse the gallery](https://iso-topology.mintlify.site/gallery) ·
+[Choose a format](https://iso-topology.mintlify.site/guides/choose-format) ·
+[Features and limits](https://iso-topology.mintlify.site/concepts/features-and-limits)
 
-```bash
-isotopo capabilities          # machine-readable DSL inventory — read once
-isotopo validate scene.yaml   # JSONPath-located issues + "did you mean" fixes (exit 0/2/3)
-isotopo evaluate scene.yaml   # scorecard: crossings / overlaps / tunnelling + composition score
-isotopo repair   scene.yaml --compose --write   # persist auto-fixes: occlusion, overlap,
-                                                # contrast + bounded alignment snapping
-isotopo render   scene.yaml out
-isotopo snapshot scene.yaml out                 # + faithful topology.png for visual self-review
-isotopo preview  scene.yaml out.svg core edge:3   # crop ONE node / group / edge
-```
+SVG rendering runs locally without a browser. PNG snapshots and PDF conversion
+need external tools. Diagnostics help improve a drawing; they do not certify the
+system's architecture. Inspect the result before publishing.
 
-`validate` checks supported fields and scene constraints with fix suggestions; `evaluate` scores defects
-*and* composition (balance / alignment / rhythm / hero dominance / accent discipline)
-using plan and projected observations; `repair` acts on both — fixing defects and snapping
-off-track parts onto their neighbours' alignment tracks, persisted back into the
-source with comments intact. All of it lets an agent self-correct before it ever
-looks at pixels. Output is byte-deterministic — same input, same SVG — which is what
-makes the golden-file tests and clean git diffs work.
+## Build with it
 
-## MCP server
+| You want to… | Start here |
+| --- | --- |
+| Integrate rendering or editing | [Go API](https://iso-topology.mintlify.site/reference/api) · [Go reference](https://pkg.go.dev/github.com/MarkovWangRR/iso-topology) |
+| Automate a diagram pipeline | [CLI reference](https://iso-topology.mintlify.site/reference/cli) |
+| Connect an agent | [MCP reference](https://iso-topology.mintlify.site/agent/MCP) · [Agent skills](skills/README.md) |
+| Learn the scene format | [YAML reference](https://iso-topology.mintlify.site/reference/dsl-yaml) · [Recipes](https://iso-topology.mintlify.site/agent/RECIPES) |
 
-`isotopo-mcp` exposes the whole loop to any MCP client (Claude Code, Claude
-Desktop, Cursor, …) as seven stdio tools — `iso_capabilities`, `iso_validate`,
-`iso_evaluate`, `iso_repair`, `iso_render`, `iso_snapshot`, `iso_preview` — so
-an agent draws, self-corrects, *and* visually reviews its own output
-(validate → repair → render → snapshot) without shelling out to the CLI:
+## Contribute
 
-```bash
-go install github.com/MarkovWangRR/iso-topology/cmd/isotopo-mcp@latest
-claude mcp add isotopo -- isotopo-mcp        # Claude Code
-```
+Issues, reproducible scenes, and pull requests are welcome. Include the source,
+expected result, and a screenshot when reporting a visual problem. Run
+`go test ./...` before submitting code; golden SVG fixtures detect rendering changes.
 
-Claude Desktop / Cursor / any generic client — add to its MCP config:
+[Report an issue](https://github.com/NexusFox88/iso-topology/issues) · [Documentation](https://iso-topology.mintlify.site/)
 
-```json
-{
-  "mcpServers": {
-    "isotopo": { "command": "isotopo-mcp" }
-  }
-}
-```
-
-Full tool reference + the MCP-shaped loop: [docs/agent/MCP.md](docs/agent/MCP.md).
-
-## Studio — point, drag, restyle
-
-```bash
-isotopo serve input.yaml        # → http://localhost:8731
-```
-
-![isotopo Studio — rendered isometric scene on the left, editable YAML on the right](docs/assets/studio.png)
-
-The rendered scene on the left, its YAML on the right, sub-second feedback between.
-**Drag to lay out**, drag a node in/out of a group, **right-click to restyle**,
-add / delete / duplicate / connect nodes, toggle ◳ iso / ◰ plan, undo/redo, and
-export SVG / PNG / YAML. In serve mode, parseable nonempty edits automatically save to the bound file.
-Keep a copy or Git revision before experimenting. Tour: [docs/guides/studio.md](docs/guides/studio.md).
-
-## What you can draw
-
-- **18 iso primitives** — boxes, cylinders, prisms (tri/hex/oct), racks, arrays
-  (1D/2D/3D), clouds, people, boundaries (VPC/zone), wedges, custom polygons —
-  picked by *role*, not all rectangles.
-- **Coordinate-free layout** — `place: {rightOf|behind|above…, gap}` relations and
-  `layout: {mode: row|column|grid|ring|auto}` containers (auto = connector-driven
-  DAG). A solver computes positions, validates references, and warns on overlap.
-- **Design-grade styling** — per-face solid or gradient fills, translucent **glass**,
-  **grain**, `faceSplit` lighting, dot/hatch patterns (iso-projected), drop shadows,
-  backglow, rounded corners, wireframe.
-- **Connectors that read as systems** — `orthogonal` (rides the iso grid) / `straight`
-  / `bezier`, with dashes, gradients, waypoints, and labels.
-- **Two projections from one source** — the design-grade **isometric** view (default),
-  or a flat **2D top-down** "documentation" view when you want maximum legibility over
-  visual flair. Switch per-render with `--projection top` or per-scene with
-  `canvas: { projection: top }` — same DSL, same layout solver, no rewrite.
-  See [`samples/topology/plan-view-2d`](samples/topology/plan-view-2d/input.yaml).
-- **Named themes + semantic roles** — write pure topology (`role: hero | tray | chip`)
-  and pick a look: `--theme clickhouse-dark | navy-glass | handdrawn-paper | clean-light`
-  (or `theme: { use: <name> }` in the DSL). The theme supplies the design system —
-  role styles, sizing rhythm, text, canvas, even icon ink adapted to dark fills — so
-  the same scene re-skins coherently, and a plain `.d2` graph gets the full look from
-  one flag.
-- **One-flag readability** — `isotopo render --readable` layers a legibility-first
-  "documentation" profile over any scene: upright screen labels with a canvas-aware
-  contrast chip and a padding floor. Opt-in and non-destructive — it only fills gaps
-  you left blank, so hand-tuned scenes keep their look.
-- **200+ recolorable icons** — 150+ real brand logos (Simple Icons, CC0) plus 35
-  concept glyphs; tint any with `/RRGGBB` or `/light`.
-- **Reusable looks** — `theme.presets` plus 28 ready-to-copy
-  [style references](samples/style_refer): pick a visual language by mood, copy
-  its `theme.presets` + `canvas`, then layer your topology on top.
-
-Full machine-readable inventory: `isotopo capabilities` (or
-[CAPABILITIES.md](docs/agent/CAPABILITIES.md)).
-
-## Gallery
-
-**ClickHouse ecosystem** — dark frosted-glass hub-and-spoke, one neon accent. [Source](samples/topology/clickhouse-hub/input.yaml)
-
-![ClickHouse ecosystem isometric diagram](docs/assets/clickhouse-hub.png)
-
-**DuckDB data architecture** — hand-drawn: warm paper, iso grid, film grain. [Source](samples/topology/duckdb-handdrawn/input.yaml)
-
-![DuckDB hand-drawn isometric diagram](docs/assets/duckdb-handdrawn.png)
-
-**Databricks Lakehouse + LLM agent** — brand-faithful, single lava accent on a warm canvas. [Source](samples/topology/lakehouse-agent/input.yaml)
-
-![Databricks Lakehouse and LLM agent isometric diagram](docs/assets/lakehouse-agent.png)
-
-**Training compute** — light canvas, dashed budget "ghost" volumes. [Source](samples/topology/training-compute/input.yaml)
-
-![Isometric training-compute bar chart](docs/assets/training-compute.png)
-
-## Why isometric, and why this tool
-
-Choose iso-topology when you want version-controlled architecture sources and
-isometric SVG output, with a local visual editor and an agent tool interface.
-D2 input is useful for graph-first authoring; YAML/JSON gives more control over
-groups, relative placement, geometry and styles.
-
-Depth can also obscure labels and connections. Validate, inspect the result, and
-use the top-down projection when it communicates the architecture more clearly.
-Automatic repair is bounded and does not certify architectural correctness.
-
-See [features and limits](https://iso-topology.mintlify.site/concepts/features-and-limits)
-for supported workflows, output dependencies and current limitations.
-
-## Use as a Go library
-
-```go
-import isotopo "github.com/MarkovWangRR/iso-topology"
-
-svg, issues, _ := isotopo.RenderSource("yaml", yamlBytes)            // DSL → one SVG
-
-op := isotopo.EditOp{Kind: "move", Target: "node", ID: "api", DWX: 50}
-newSrc, svg, issues, _ := isotopo.ApplyOp("yaml", yamlBytes, op)     // stateless canvas edit, comments preserved
-```
-
-The stateless edit contract powers Studio and client-side WASM editors. Full surface:
-the [API reference](docs/reference/api.md) ([godoc](https://pkg.go.dev/github.com/MarkovWangRR/iso-topology)).
-
-## Docs
-
-Full index at [docs/README.md](docs/README.md).
-
-- **Start:** [Tutorial](docs/getting-started/01-install.md) · [Recipes](docs/agent/RECIPES.md) · [Scene design](docs/guides/scene-design.md)
-- **Reference:** [API](docs/reference/api.md) · [CLI](docs/reference/cli.md) · [YAML DSL](docs/reference/dsl-yaml.md) · [d2 DSL](docs/reference/dsl-d2.md) · [Style/Theme](docs/reference/dsl-theme.md)
-- **Agents:** [CAPABILITIES](docs/agent/CAPABILITIES.md) · [PROMPT_TEMPLATE](docs/agent/PROMPT_TEMPLATE.md) · [SAMPLES](docs/agent/SAMPLES.md) · [schema](docs/agent/schema/dsl.schema.json) · [MCP](docs/agent/MCP.md) · [skills](skills/README.md)
-
-## Status & contributing
-
-Single-author project, moving fast — pin a tag if you depend on it (the `d2`
-dependency is locked at `v0.7.1`). Issues and PRs welcome; run `go test ./...` first —
-`samples/*/*/expected.svg` are golden files that catch output drift. Drew something
-cool? Open an issue with your scene + SVG and the best ones get linked here. ⭐ helps
-others find it.
-
-## License
-
-Apache License 2.0 — see [LICENSE](LICENSE). Rendered output is yours to use
-commercially; bundled brand logos are CC0 from [Simple Icons](https://simpleicons.org).
-</content>
+Apache-2.0 · [License](LICENSE). Third-party assets and brand marks retain their applicable terms.

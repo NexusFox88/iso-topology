@@ -2,9 +2,7 @@
 :root { --iso-ink:#17251F; --iso-muted:#52635B; --iso-line:#DCE4DE; --iso-panel:#FFFFFF; --iso-brand:#0F766E; --iso-soft:#E6F4EF; }
 .dark { --iso-ink:#EEF4F0; --iso-muted:#A8B9AF; --iso-line:#34483E; --iso-panel:#18221E; --iso-brand:#5EEAD4; --iso-soft:#193B32; }
 .iso-hero { display:grid; grid-template-columns:1fr 1.12fr; gap:32px; align-items:center; margin:0 0 40px; }
-.iso-eyebrow { color:var(--iso-brand); font-size:11px; font-weight:600; letter-spacing:.13em; text-transform:uppercase; }
-.iso-title { color:var(--iso-ink); font-size:clamp(32px,3.3vw,48px); line-height:1.1; letter-spacing:-.045em; font-weight:600; margin:12px 0 20px; }
-.iso-lead { font-size:17px; line-height:1.65; color:var(--iso-muted); }
+.iso-lead { font-size:26px; line-height:1.3; letter-spacing:-.025em; font-weight:600; color:var(--iso-ink); margin:0 0 18px; }
 .iso-actions { display:flex; flex-wrap:wrap; gap:10px; margin:24px 0 16px; }
 .iso-actions a { display:inline-flex; align-items:center; justify-content:center; border:1px solid var(--iso-line); border-radius:6px; padding:10px 15px; font-size:14px; font-weight:600; text-decoration:none!important; color:var(--iso-ink); }
 .iso-actions .iso-primary { background:var(--iso-brand); border-color:var(--iso-brand); color:#FFF; }
@@ -21,7 +19,8 @@
 .iso-proof-grid h3 { font-size:16px; margin:0 0 8px; }
 .iso-proof-grid p { font-size:14px; line-height:1.7; color:var(--iso-muted); margin:0; }
 @media(max-width:1000px) { .iso-hero { grid-template-columns:1fr;gap:24px; } .iso-demo img { height:220px; } }
-@media(max-width:640px) { .iso-proof-grid { grid-template-columns:1fr;gap:20px; } .iso-actions { flex-direction:column; } .iso-title { font-size:36px; } }
+@media(max-width:640px) { .iso-proof-grid { grid-template-columns:1fr;gap:20px; } .iso-actions { flex-direction:column; } }
 @media(prefers-reduced-motion:reduce) { .iso-actions a { transition:none; } }
-/* The native H1 already states the product on narrow screens; keep the action in view. */
-@media(max-width:640px){.iso-hero .iso-title,.iso-hero .iso-eyebrow{display:none;}.iso-lead{font-size:15px;}.iso-hero{gap:20px;margin-bottom:28px;}.iso-actions{margin-top:18px;}.iso-demo img{height:200px;}}
+
+.iso-description{font-size:16px;line-height:1.7;color:var(--iso-muted);margin:0 0 24px;}
+@media(max-width:640px){.iso-lead{font-size:23px;}.iso-description{font-size:15px;}.iso-hero{gap:20px;margin-bottom:28px;}.iso-actions{margin-top:18px;}.iso-demo img{height:200px;}}

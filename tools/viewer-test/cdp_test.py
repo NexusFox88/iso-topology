@@ -35,12 +35,24 @@ serve = subprocess.Popen([BIN, "serve", fixture_path],
 time.sleep(1.2)
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 tmp = tempfile.mkdtemp()
+chrome_log = tempfile.TemporaryFile(mode="w+")
 proc = subprocess.Popen([CHROME, "--headless=new", "--remote-debugging-port=9223", "--remote-allow-origins=*",
     "--window-size=1400,900",
     f"--user-data-dir={tmp}", "--no-first-run", "--disable-gpu", "http://localhost:8733/"],
-    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-time.sleep(3)
-targets = json.load(urllib.request.urlopen("http://127.0.0.1:9223/json"))
+    stdout=chrome_log, stderr=chrome_log)
+for attempt in range(40):
+    try:
+        targets = json.load(urllib.request.urlopen("http://127.0.0.1:9223/json", timeout=1))
+        if any(t["type"] == "page" for t in targets):
+            break
+    except Exception:
+        pass
+    if proc.poll() is not None:
+        chrome_log.seek(0)
+        raise RuntimeError(f"Chrome exited with {proc.returncode}: {chrome_log.read()}")
+    time.sleep(.5)
+else:
+    raise RuntimeError("Chrome debug endpoint did not become ready in 20 seconds")
 page = [t for t in targets if t["type"] == "page"][0]
 ws = websocket.create_connection(page["webSocketDebuggerUrl"], timeout=20)
 mid = 0
@@ -279,6 +291,73 @@ check("tab-indent", ev("""
 src.focus(); src.selectionStart=src.selectionEnd=0; const b=src.value;
 src.dispatchEvent(new KeyboardEvent('keydown',{key:'Tab',bubbles:true,cancelable:true}));
 return src.value==='  '+b && src.selectionStart===2;})()
+"""))
+
+# ── keyboard dialogs, save state, and input during requests ────────────────
+check("help-focus-and-return", ev("""
+(()=>{const trigger=document.querySelector('footer button');trigger.focus();toggleHelp();
+const h=document.getElementById('help'),button=h.querySelector('button');
+const inside=document.activeElement===button;
+button.dispatchEvent(new KeyboardEvent('keydown',{key:'Tab',bubbles:true,cancelable:true}));
+const trapped=document.activeElement===button;
+button.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true,cancelable:true}));
+return inside&&trapped&&h.hidden&&document.activeElement===trigger;})()
+"""))
+check("detail-focus-and-return", ev("""
+(async()=>{const trigger=document.getElementById('paneltoggle');trigger.focus();
+await openDetail({kind:'canvas',key:''});
+const close=detailModal.querySelector('.dialog-close');
+const inside=document.activeElement===close;
+close.dispatchEvent(new KeyboardEvent('keydown',{key:'Tab',shiftKey:true,bubbles:true,cancelable:true}));
+const trapped=document.activeElement===document.getElementById('detailApply');
+document.activeElement.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true,cancelable:true}));
+return inside&&trapped&&detailModal.hidden&&document.activeElement===trigger;})()
+"""))
+check("source-accessible-name", ev("srcEl.getAttribute('aria-label')"), "Diagram source")
+check("save-rejection-is-visible", ev("""
+(async()=>{while(syncing) await new Promise(r=>setTimeout(r,20));
+const baseline=lastSynced; document.getElementById('auto').checked=false;clearTimeout(timer);
+srcEl.value='nodes: [';setDirty(true);await overwriteFile();
+const rejected=saveState==='error'&&document.querySelector('.save-policy').textContent.includes('Not saved');
+const disk=await (await fetch('/api/source')).text();
+srcEl.value=baseline;setDirty(false);return rejected&&disk===baseline;})()
+"""))
+check("save-indicator-recovers", ev("""
+(async()=>{while(syncing) await new Promise(r=>setTimeout(r,20));
+srcEl.value=lastSynced;saveState='error';saveMessage='temporary connection failure';updateSavePolicy();
+await syncTick();return saveState==='saved'&&document.querySelector('.save-policy').textContent==='Saved locally';})()
+"""))
+for action in ["overwriteFile", "syncTick"]:
+    check("pending-edit-survives-"+action, ev("""
+(async()=>{while(syncing) await new Promise(r=>setTimeout(r,20));
+const baseline=lastSynced,first=baseline+'\\n# first edit',second=baseline+'\\n# newer edit';
+const originalFetch=window.fetch;let release,started;
+const waiting=new Promise(r=>started=r);
+window.fetch=async(...args)=>{if(String(args[0]).startsWith('/api/save')){started();await new Promise(r=>release=r);}return originalFetch(...args);};
+srcEl.value=first;setDirty(true);lastTypeTime=0;
+const request=ACTION();await waiting;
+srcEl.value=second;setDirty(true);localStorage.setItem(DRAFTKEY,second);lastTypeTime=Date.now();
+release();await request;window.fetch=originalFetch;
+const pending=dirty&&saveState==='pending'&&lastSynced===first&&ORIGINAL===first&&srcEl.value===second&&localStorage.getItem(DRAFTKEY)===second;
+srcEl.value=baseline;setDirty(true);await overwriteFile();return pending;})()
+""".replace("ACTION", action)))
+check("file-poll-preserves-new-input", ev("""
+(async()=>{while(syncing) await new Promise(r=>setTimeout(r,20));
+const baseline=lastSynced;srcEl.value=baseline;setDirty(false);
+const originalFetch=window.fetch;let release,started;const waiting=new Promise(r=>started=r);
+window.fetch=async(...args)=>{if(args[0]==='/api/source'){started();await new Promise(r=>release=r);return new Response(baseline+'\\n# external edit');}return originalFetch(...args);};
+const request=syncTick();await waiting;
+const typed=baseline+'\\n# local typing';srcEl.value=typed;setDirty(true);lastTypeTime=Date.now();
+release();await request;window.fetch=originalFetch;
+const kept=srcEl.value===typed&&dirty&&lastSynced===baseline;
+srcEl.value=baseline;setDirty(false);return kept;})()
+"""))
+cdp("Emulation.setDeviceMetricsOverride", {"width":390,"height":844,"deviceScaleFactor":1,"mobile":False})
+ev("setPanel(true,false)")
+time.sleep(.3)
+check("mobile-editor-below-canvas", ev("""
+(()=>{const stage=document.getElementById('stage').getBoundingClientRect(),side=document.querySelector('.side').getBoundingClientRect();
+return stage.width>=380&&side.width>=380&&side.top>=stage.bottom-1&&document.documentElement.scrollWidth<=390;})()
 """))
 
 # ── browse-nodes route ─────────────────────────────────────────────────────

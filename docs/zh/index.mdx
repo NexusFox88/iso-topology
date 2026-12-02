@@ -2,16 +2,29 @@
 title: "\u8ba9 Agent \u753b\u51fa\u67b6\u6784\uff0c\u8ba9\u6e90\u7801\u7559\u5728\u4f60\u624b\u4e2d"
 sidebarTitle: "\u6982\u89c8"
 description: "\u7528\u81ea\u7136\u8bed\u8a00\u6216\u6587\u672c\u751f\u6210\u7b49\u8ddd\u67b6\u6784\u56fe\uff0c\u901a\u8fc7\u53ef\u53d1\u73b0\u7684\u5de5\u5177\u3001\u7ed3\u6784\u5316\u8bca\u65ad\u548c\u53ef\u7f16\u8f91\u6e90\u7801\u6301\u7eed\u8fed\u4ee3\u3002"
+mode: "wide"
 ---
 
-iso-topology 将 D2、YAML 或 JSON 编译为等距 SVG 架构图。Agent 可以先查询能力，再生成、校验、修复和检查结果；你可以在本地 Studio 继续调整。
-
-<CardGroup cols={2}>
-  <Card title="让 AI Agent 画第一张图" icon="wand-magic-sparkles" href="/zh/getting-started/00-onboarding">连接 MCP，生成 YAML，再提出一次修改。</Card>
-  <Card title="使用命令行" icon="terminal" href="/zh/quickstart">从完整的五行 D2 开始，生成可以放进文档的 SVG。</Card>
-</CardGroup>
-
-![User、API Gateway 与 Database 的等距架构图](/assets/first-diagram.svg)
+<div className="iso-hero">
+  <div>
+    <p className="iso-lead">从第一张草图，到持续演进的架构。</p>
+    <p className="iso-description">让 Agent 生成、诊断并检查图形，在本地 Studio 打磨细节。D2、YAML 或 JSON 转为等距 SVG，源码与项目一起维护。</p>
+    <div className="iso-actions">
+      <a className="iso-primary" href="/zh/getting-started/00-onboarding">从 AI Agent 开始 →</a>
+      <a href="/zh/quickstart">使用命令行</a>
+    </div>
+    <p className="iso-proof">开源 · 本地 SVG 渲染 · 可编辑源码<br />图可以发布，源码可以继续修改。</p>
+  </div>
+  <div className="iso-demo">
+    <img src="/assets/first-diagram.svg" alt="User 通过 HTTPS 访问 API Gateway，再查询 Database 的等距架构图" width="520" height="240" />
+    <pre><code>{`user: User { shape: person }
+api: API Gateway
+db: Database { shape: cylinder }
+user -> api: HTTPS
+api -> db: query`}</code></pre>
+    <div className="iso-caption">完整 D2 源码。<a href="/assets/first-diagram.d2">下载</a> · <a href="/zh/quickstart">渲染这张图</a></div>
+  </div>
+</div>
 
 ## 对 Agent 友好，体现在每一步
 

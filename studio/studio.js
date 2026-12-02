@@ -5,13 +5,15 @@ const FILENAME=PATH.split('/').pop();
 const srcEl=document.getElementById('src'), hlEl=document.getElementById('hl'), gutEl=document.getElementById('gut');
 let ORIGINAL=srcEl.value; const DRAFTKEY='isotopo-draft:'+PATH;
 const staleEl=document.getElementById('stale');
-let dirty=false;
+let dirty=false, saveState="saved", saveMessage="";
 // A divergent draft from a previous session, kept for one-click recovery. The
 // page DEFAULTS to the disk version (ORIGINAL) — the draft is not auto-applied,
 // so external edits to the file are visible on reload instead of being shadowed.
 let pendingDraft=null;
 function setDirty(d){
   dirty=d;
+  saveState=d?"pending":"saved"; saveMessage="";
+  updateSavePolicy();
   document.getElementById('discard').hidden=!d;
   // any dirty-state change makes a leftover pending draft moot (a fresh edit
   // overwrote it; a revert/save resolved it) — drop the restore affordance.
@@ -44,7 +46,7 @@ function restoreDraft(){
    edits is never touched — this is chrome only. */
 const I18N={
   en:{
-    brand_sub:"isometric diagrams as code", save_policy:"Local file · auto-save", save_static:"Static preview · no file sync", lang_title:"Language · 语言",
+    brand_sub:"isometric diagrams as code", save_policy:"Saved locally", save_static:"Static preview · no file sync", save_pending:"Unsaved changes", save_busy:"Saving…", save_error:"Not saved", save_offline:"Renderer offline", close:"Close", source_editor:"Diagram source", lang_title:"Language · 语言",
     stale:"showing last good render",
     exp_svg:"↓ SVG", t_exp_svg:"download exactly what the canvas shows (last good render if the source is broken)",
     exp_png:"↓ PNG", t_exp_png:"download the current render as PNG (2x)",
@@ -65,7 +67,7 @@ const I18N={
     detail_title:"Edit details", detail_cancel:"Cancel", detail_apply:"Update",
     foot_hover:"Hover a node to jump to its source · click to pin · double-click or right-click to edit",
     foot_zoom:"Scroll to zoom · drag empty canvas to box-select (shift+click adds) · alt-drag or middle-drag to pan · double-click empty canvas to reset",
-    foot_render:"render", foot_shortcuts:"all shortcuts",
+    foot_render:"render", foot_shortcuts:"Shortcuts",
     foot_origsvg:"Original SVG", foot_browse:"Browse nodes", foot_about:"Studio guide",
     // dynamic
     rendered:"Rendered", t_insync:"canvas is in sync with the code as of this time",
@@ -85,7 +87,7 @@ const I18N={
     df_clear:"Clear", df_browse:"Browse…"
   },
   zh:{
-    brand_sub:"代码即等距架构图", save_policy:"本地文件 · 自动保存", save_static:"静态预览 · 不同步文件", lang_title:"Language · 语言",
+    brand_sub:"代码即等距架构图", save_policy:"已保存到本地", save_static:"静态预览 · 不同步文件", save_pending:"有未保存的修改", save_busy:"保存中…", save_error:"未保存", save_offline:"渲染器离线", close:"关闭", source_editor:"图形源码", lang_title:"Language · 语言",
     stale:"显示上一次成功的渲染",
     exp_svg:"↓ SVG", t_exp_svg:"下载画布当前所见(源码出错时为上次成功的渲染)",
     exp_png:"↓ PNG", t_exp_png:"以 PNG 下载当前渲染(2 倍)",
@@ -142,6 +144,8 @@ function applyI18n(){
   // state-dependent labels the static pass can't set on its own:
   const vt=document.getElementById('viewtoggle'); if(vt&&typeof VIEWMODE!=='undefined') vt.textContent = VIEWMODE==='top'?L('view_plan'):L('view_iso');
   const pt=document.getElementById('paneltoggle'); if(pt&&typeof panelOpen!=='undefined') pt.title = panelOpen?L('panel_hide'):L('panel_show');
+  document.documentElement.lang=UILANG;
+  srcEl.setAttribute("aria-label",L("source_editor"));
   refreshStatusText();
   updateSavePolicy();
 }
@@ -1477,10 +1481,10 @@ async function openDetail(t){
       if(t.kind==='edge') insertEdgeArrow();
       wireDetailInputs();
     }
-    detailModal.hidden=false;
+    showDialog(detailModal);
   }catch(_){}
 }
-function closeDetail(){detailModal.hidden=true; detailTarget=null;}
+function closeDetail(){hideDialog(detailModal); detailTarget=null;}
 detailModal.addEventListener('mousedown',e=>{ if(e.target===detailModal) closeDetail(); });
 async function applyDetail(){
   if(!detailTarget||!serverOK) return;
@@ -2036,7 +2040,12 @@ function setStatus(cls,text,title){liveEl.className=cls;liveEl.textContent=text;
 function markRendered(){setStatus('ok',L('rendered')+' '+nowTime(),L('t_insync'));}
 function updateSavePolicy(){
   const el=document.querySelector(".save-policy");
-  if(el) el.textContent=L(serverOK ? "save_policy" : "save_static");
+  if(!el) return;
+  const key=!location.protocol.startsWith('http')?"save_static":!serverOK?"save_offline":
+    ({saved:"save_policy",pending:"save_pending",saving:"save_busy",error:"save_error"}[saveState]);
+  el.textContent=L(key); el.dataset.state=serverOK?saveState:"offline";
+  el.title=saveMessage || (serverOK?L('t_autosaved')+' · '+PATH:L('t_static'));
+
 }
 async function probe(){
   const ovBtn=document.getElementById('overwrite');
@@ -2136,17 +2145,21 @@ async function syncTick(){
     if(cur!==lastSynced){
       // local edits → write to disk, but wait out an in-flight burst of typing
       if(Date.now()-lastTypeTime < 600) return;
+      if(saveState!=='error'){saveState='saving'; updateSavePolicy();}
       const r=await fetch('/api/save?format='+encodeURIComponent(LANG),{method:'POST',body:cur});
       if(r.ok){
-        lastSynced=cur; ORIGINAL=cur; setDirty(false);
-        try{localStorage.removeItem(DRAFTKEY);}catch(_){}
+        lastSynced=cur; ORIGINAL=cur; setDirty(srcEl.value!==cur);
+        if(!dirty){try{localStorage.removeItem(DRAFTKEY);}catch(_){}}
         setStatus('ok',L('saved')+' '+nowTime(),L('t_autosaved'));
-      } // parse error (!ok) → leave the file untouched; the issues panel shows why
+      }else{
+        saveState='error'; saveMessage=(await r.text()).trim(); updateSavePolicy();
+      } // Rejected saves leave the file untouched and the draft visible.
       return;
     }
     // editor matches disk-as-we-know-it → poll the file for external changes
     const r=await fetch('/api/source'); if(!r.ok) return;
     const disk=await r.text();
+    if(srcEl.value!==cur) return; // Never replace text typed while the file read was in flight.
     if(disk!==lastSynced){
       lastSynced=disk; ORIGINAL=disk; srcEl.value=disk; setDirty(false);
       pendingDraft=null; try{localStorage.removeItem(DRAFTKEY);}catch(_){}
@@ -2154,8 +2167,8 @@ async function syncTick(){
       buildMap(); paint(pinnedRange());
       if(serverOK) rerender();
       setStatus('',L('updated_from_file')+' '+nowTime(),PATH);
-    }
-  }catch(_){}
+    }else if(saveState==='error'){setDirty(false);}
+  }catch(e){saveState='error'; saveMessage=String(e); updateSavePolicy();}
   finally{ syncing=false; }
 }
 setInterval(syncTick,1000);
@@ -2170,7 +2183,7 @@ window.addEventListener('keydown',e=>{
   if((e.metaKey||e.ctrlKey)&&(e.key==='='||e.key==='+')){e.preventDefault();zoomBy(1.25);return;}
   if((e.metaKey||e.ctrlKey)&&e.key==='-'){e.preventDefault();zoomBy(0.8);return;}
   if(e.key==='Escape'&&edgeDrag&&edgeDrag.segmentEdit){e.preventDefault();cancelSegmentDrag();return;}
-  if(e.key==='Escape'){document.getElementById('help').hidden=true;hideCtx();closeDetail();clearSelection();return;}
+  if(e.key==='Escape'){hideDialog(document.getElementById('help'));hideCtx();closeDetail();clearSelection();return;}
   // Delete / Backspace removes the multi-selection (one atomic batch = one
   // undo step) when there is one, else the pinned object — but only when not
   // typing in a text field and no modal is open, so it never eats a backspace.
@@ -2181,15 +2194,38 @@ window.addEventListener('keydown',e=>{
     }
     if((pinId||pinCi!=null)&&deletePinned()){ e.preventDefault(); return; }
   }
-  if(e.key==='?'&&document.activeElement!==srcEl){toggleHelp();}
+  if(e.key==='?'&&!inEditable()){toggleHelp();}
 });
+// Dialogs keep keyboard focus inside and return it to their opening control.
+function showDialog(el){
+  if(!el.hidden) return;
+  el._returnFocus=document.activeElement; el.hidden=false;
+  const target=el.querySelector('button, input, [tabindex="0"]');
+  if(target) target.focus();
+}
+function hideDialog(el){
+  if(el.hidden) return;
+  el.hidden=true;
+  if(el._returnFocus && el._returnFocus.isConnected) el._returnFocus.focus();
+}
 function toggleHelp(){
   const h=document.getElementById('help');
-  h.hidden=!h.hidden;
+  h.hidden?showDialog(h):hideDialog(h);
 }
 document.getElementById('help').addEventListener('click',e=>{
-  if(e.target.id==='help') e.target.hidden=true;
+  if(e.target.id==='help') hideDialog(e.target);
 });
+[document.getElementById('help'),detailModal].forEach(el=>el.addEventListener('keydown',e=>{
+  e.stopPropagation();
+  if(e.key==='Escape'){e.preventDefault();el===detailModal?closeDetail():hideDialog(el);return;}
+  if(e.key!=='Tab') return;
+  const items=[...el.querySelectorAll('button, input, select, textarea, a[href], [tabindex="0"]')]
+    .filter(x=>!x.disabled && x.getClientRects().length);
+  if(!items.length) return;
+  const first=items[0],last=items[items.length-1];
+  if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+  else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+}));
 srcEl.addEventListener('keydown',e=>{
   if(e.key==='Tab'&&!e.shiftKey){
     e.preventDefault();
@@ -2228,6 +2264,8 @@ function updateToggleIcon(){
   // and whether it's on. "</>" glyph + word + a chevron that reflects state.
   toggleBtn.innerHTML='<span class="pt-ico">&lt;/&gt;</span><span class="pt-txt">'+esc(L('code'))+'</span><span class="pt-chev">'+(panelOpen?'▸':'◂')+'</span>';
   toggleBtn.classList.toggle('on',panelOpen);
+  toggleBtn.setAttribute('aria-expanded',String(panelOpen));
+  toggleBtn.setAttribute('aria-controls','source-panel');
   toggleBtn.title=panelOpen?L('panel_hide'):L('panel_show');
 }
 function setPanel(open,save){
@@ -2243,8 +2281,8 @@ window.addEventListener('keydown',e=>{
   if((e.metaKey||e.ctrlKey)&&e.key==='e'){e.preventDefault();togglePanel();}
 });
 (function(){
-  let v='0';
-  try{v=localStorage.getItem('isotopo-panel')??'0';}catch(_){}
+  let v=window.innerWidth>=1000?'1':'0';
+  try{v=localStorage.getItem('isotopo-panel')??v;}catch(_){}
   setPanel(v==='1',false);
 })();
 
@@ -2337,22 +2375,24 @@ function downloadCopy(){
   a.click();
 }
 // Persist the editor's current content back to the original file on disk —
-// the only write path in Studio. On success the saved content becomes the new
+// also used by autosave. On success the saved content becomes the new
 // baseline (so the dirty flag clears and "revert" reverts to it) and the local
 // draft is dropped. The server parse-guards, so a broken doc never clobbers.
 async function overwriteFile(){
   if(!serverOK){ setStatus('err',L('offline'),L('t_offline_write')); return; }
+  if(syncing) return;
+  syncing=true; const cur=srcEl.value; saveState='saving'; updateSavePolicy();
   const btn=document.getElementById('overwrite'); const prev=btn?btn.textContent:'';
   if(btn){ btn.disabled=true; btn.textContent=L('saving'); }
   try{
-    const r=await fetch('/api/save?format='+encodeURIComponent(LANG),{method:'POST',body:srcEl.value});
-    if(!r.ok){ setStatus('err',L('not_saved'),(await r.text()).trim()); return; }
-    ORIGINAL=srcEl.value;                       // the file now matches the editor
-    setDirty(false);
-    try{localStorage.removeItem(DRAFTKEY);}catch(_){}
+    const r=await fetch('/api/save?format='+encodeURIComponent(LANG),{method:'POST',body:cur});
+    if(!r.ok){ saveState='error'; saveMessage=(await r.text()).trim(); updateSavePolicy(); setStatus('err',L('not_saved'),saveMessage); return; }
+    lastSynced=cur; ORIGINAL=cur;                       // the file now matches the editor
+    setDirty(srcEl.value!==cur);
+    if(!dirty){try{localStorage.removeItem(DRAFTKEY);}catch(_){}}
     setStatus('ok',L('saved')+' '+nowTime(),L('wrote')+' '+PATH);
-  }catch(e){ setStatus('err',L('save_failed'),String(e)); }
-  finally{ if(btn){ btn.disabled=false; btn.textContent=prev||L('overwrite'); } }
+  }catch(e){ saveState='error'; saveMessage=String(e); updateSavePolicy(); setStatus('err',L('save_failed'),String(e)); }
+  finally{ syncing=false; if(btn){ btn.disabled=false; btn.textContent=prev||L('overwrite'); } }
 }
 /* ── #src= permalink decode (kept so older shared links still load) ─ */
 async function pipeThrough(stream,bytes){

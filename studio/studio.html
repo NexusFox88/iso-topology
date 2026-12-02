@@ -13,7 +13,7 @@
     </div>
   </div>
   <span class="studio">STUDIO</span>
-  <span class="save-policy" data-i18n="save_policy">Local file · auto-save</span>
+  <span class="save-policy" role="status" aria-live="polite">Local file · auto-save</span>
   <span class="spacer"></span>
   <button id="langtoggle" class="langbtn" onclick="toggleLang()" data-i18n-title="lang_title" title="Language · 语言">EN</button>
   <span id="live">checking renderer…</span>
@@ -27,7 +27,7 @@
       <div class="exportctl">
         <button onclick="exportSVG()" data-i18n="exp_svg" data-i18n-title="t_exp_svg" title="download exactly what the canvas shows (last good render if the source is broken)">&#8595; SVG</button>
         <button onclick="exportPNG()" data-i18n="exp_png" data-i18n-title="t_exp_png" title="download the current render as PNG (2x)">&#8595; PNG</button>
-        <button onclick="downloadCopy()" data-i18n="exp_yaml" data-i18n-title="t_exp_yaml" title="download the current YAML source">&#8595; YAML</button>
+        <button onclick="downloadCopy()" data-i18n="exp_yaml" data-i18n-title="t_exp_yaml" title="download the current source file">&#8595; Source</button>
       </div>
       <button id="overwrite" onclick="overwriteFile()" data-i18n="overwrite" data-i18n-title="t_overwrite" title="Save the current source now; serve mode also saves automatically">Save now</button>
     </div>
@@ -39,7 +39,7 @@
     </div>
   </div>
   <div class="splitter" id="split" data-i18n-title="t_splitter" title="drag to resize the editor"></div>
-  <div class="side">
+  <div class="side" id="source-panel">
     <div class="toolbar">
       <button id="render" onclick="rerender()" data-i18n="render" data-i18n-title="t_render" title="Cmd/Ctrl+Enter">Render</button>
       <button id="viewtoggle" onclick="toggleView()" data-i18n-title="t_viewtoggle" title="switch between 2.5D isometric and flat top-down plan view (preview only — does not change the source)">◳ Iso</button>
@@ -47,18 +47,18 @@
       <label class="auto" data-i18n-title="t_snap" title="snap dragged nodes to the grid"><input type="checkbox" id="snap"><span data-i18n="snap">Snap</span></label>
       <span class="spacer" style="flex:1"></span>
     </div>
-    <div class="filetab"><span class="path" id="fpath"></span><b>{{FILE}}</b><button class="iconbtn" id="cppath" onclick="copyPath()" data-i18n-title="t_copypath" title="copy full path"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button><span class="spacer" style="flex:1"></span><a id="restore" hidden onclick="restoreDraft()" data-i18n="restore_draft" title="load the unsaved draft from your last session">restore draft</a><a id="discard" hidden onclick="discardDraft()" data-i18n="revert">revert</a></div>
+    <div class="filetab"><span class="path" id="fpath"></span><b>{{FILE}}</b><button class="iconbtn" id="cppath" onclick="copyPath()" data-i18n-title="t_copypath" title="copy full path"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button><span class="spacer" style="flex:1"></span><button class="text-button" id="restore" hidden onclick="restoreDraft()" data-i18n="restore_draft" title="load the unsaved draft from your last session">restore draft</button><button class="text-button" id="discard" hidden onclick="discardDraft()" data-i18n="revert">revert</button></div>
     <div class="editor">
       <div class="hl" id="hl"></div>
       <div class="gutter" id="gut"></div>
-      <textarea id="src" spellcheck="false">{{SRC}}</textarea>
+      <textarea id="src" spellcheck="false" aria-label="Diagram source">{{SRC}}</textarea>
     </div>
     <div id="issues"></div>
   </div>
 </div>
-<div id="help" hidden>
+<div id="help" role="dialog" aria-modal="true" aria-labelledby="help-title" hidden>
   <div class="help-card">
-    <h2 data-i18n="help_title">Keyboard shortcuts</h2>
+    <div class="help-head"><h2 id="help-title" data-i18n="help_title">Keyboard shortcuts</h2><button type="button" class="dialog-close" onclick="toggleHelp()" data-i18n-title="close" title="Close">✕</button></div>
     <div class="hrow"><span data-i18n="hk_rerender">Re-render</span><span><kbd>⌘</kbd>+<kbd>↵</kbd></span></div>
     <div class="hrow"><span data-i18n="hk_fit">Fit to window</span><span><kbd>⌘</kbd>+<kbd>0</kbd></span></div>
     <div class="hrow"><span data-i18n="hk_zoom">Zoom in / out</span><span><kbd>⌘</kbd>+<kbd>+</kbd> / <kbd>⌘</kbd>+<kbd>−</kbd></span></div>
@@ -71,9 +71,9 @@
   </div>
 </div>
 <div id="ctxmenu" hidden><button id="ctxadd" type="button" data-i18n="ctx_add">＋ Add node</button><button id="ctxedit" type="button" data-i18n="ctx_edit">✎ Edit details</button><button id="ctxdup" type="button" data-i18n="ctx_dup">⧉ Duplicate</button><button id="ctxdel" type="button" data-i18n="ctx_del">✕ Delete</button></div>
-<div id="detailModal" hidden>
+<div id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailTitle" hidden>
   <div class="detail-card">
-    <div class="detail-head"><b id="detailTitle" data-i18n="detail_title">Edit details</b><span class="detail-x" onclick="closeDetail()">✕</span></div>
+    <div class="detail-head"><b id="detailTitle" data-i18n="detail_title">Edit details</b><button type="button" class="dialog-close" onclick="closeDetail()" data-i18n-title="close" title="Close">✕</button></div>
     <div id="detailFields" class="detail-fields"></div>
     <div class="detail-foot">
       <button type="button" class="btn-ghost" onclick="closeDetail()" data-i18n="detail_cancel">Cancel</button>
@@ -84,7 +84,7 @@
 <footer>
   <span data-i18n="foot_hover">Hover a node to jump to its source &middot; click to pin &middot; double-click or right-click to edit</span>
   <span data-i18n="foot_zoom">Scroll to zoom · drag to pan · double-click empty canvas to reset</span>
-  <span><kbd>⌘</kbd>+<kbd>↵</kbd> <span data-i18n="foot_render">render</span> &middot; <a onclick="toggleHelp()" style="cursor:pointer" data-i18n="foot_shortcuts">all shortcuts</a></span>
+  <span><kbd>⌘</kbd>+<kbd>↵</kbd> <span data-i18n="foot_render">render</span> &middot; <button class="text-button" onclick="toggleHelp()" data-i18n="foot_shortcuts">Shortcuts</button></span>
   <span class="spacer" style="flex:1"></span>
   <a href="./topology.svg" target="_blank" data-i18n="foot_origsvg">Original SVG</a>
   <a href="./nodes/_index.html" data-i18n="foot_browse">Browse nodes</a>
