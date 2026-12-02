@@ -36,3 +36,12 @@ SVG 是静态交付物，PNG 是浏览器光栅化结果，Source 下载当前�
 
 <link rel="alternate" hrefLang="en" href="https://iso-topology.mintlify.site/guides/studio" />
 <link rel="alternate" hrefLang="zh" href="https://iso-topology.mintlify.site/zh/guides/studio" />
+
+## 识别保存状态
+
+页头把文件保存与渲染结果分开显示。“已保存到本地”表示绑定源码已同步；
+“有未保存的修改”和“保存中…”表示写入尚未完成。“未保存”表示写入失败或源码被服务器拒绝，
+悬停可查看原因。渲染成功不等于保存成功；静态预览和渲染器离线也有独立提示。
+
+首次在桌面打开时显示源码面板，之后记住你的选择；窄屏下源码位于画布下方。
+帮助与属性弹窗支持 Tab、Shift+Tab 和 Escape，关闭后焦点返回原来的操作入口。

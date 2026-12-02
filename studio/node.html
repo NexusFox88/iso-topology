@@ -1,49 +1,34 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8">
-<title>isotopo · {{ID}}</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ID}} · Scene element · iso-topology</title>
 <style>
-:root{--bg:{{BG}};--fg:#1F2937;--muted:#6B7280;--border:rgba(127,127,127,0.22);--code:#F4F5F7;}
-*{box-sizing:border-box;}
-body{margin:0;padding:32px;background:var(--bg);color:var(--fg);font-family:Inter,"Helvetica Neue",Arial,sans-serif;}
-h1{margin:0 0 4px;font-size:18px;font-family:ui-monospace,Menlo,monospace;}
-h2{margin:24px 0 8px;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);}
-.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;}
-.panel{border:1px solid var(--border);border-radius:10px;background:rgba(255,255,255,0.6);}
-.stage{display:flex;align-items:center;justify-content:center;padding:16px;min-height:260px;}
-.stage svg{max-width:100%;height:auto;}
-pre,textarea{font:12.5px/1.55 ui-monospace,Menlo,Consolas,monospace;background:var(--code);border:0;border-radius:8px;padding:12px;width:100%;}
-textarea{min-height:240px;resize:vertical;color:var(--fg);}
-.row{display:flex;gap:8px;align-items:center;margin:6px 0;}
-button{font:12px ui-monospace,Menlo,monospace;border:1px solid var(--border);background:white;padding:6px 10px;border-radius:6px;cursor:pointer;}
-button:hover{background:#F1F3F8;}
-small{color:var(--muted);}
-nav{margin:-12px 0 16px;}
-nav a{color:var(--muted);text-decoration:none;border-bottom:1px dotted var(--muted);}
-</style></head><body>
-<nav><a href="./_index.html">← all nodes</a> · <a href="../topology.html">topology</a></nav>
+:root{--bg:#F7F8F5;--fg:#17251F;--muted:#52635B;--border:#DCE4DE;--code:#EFF3EF;--accent:#0F766E}
+*{box-sizing:border-box}body{margin:0;padding:32px;background:var(--bg);color:var(--fg);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:1200px;margin:auto}nav{display:flex;justify-content:space-between;gap:20px;margin-bottom:32px;font-size:13px}nav a{color:var(--accent);text-decoration:none}h1{margin:0 0 8px;font:600 28px ui-monospace,Menlo,monospace;overflow-wrap:anywhere}h2{margin:24px 0 8px;font-size:15px}p{margin:8px 0 24px;color:var(--muted)}.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}.panel{border:1px solid var(--border);border-radius:8px;background:white}.stage{display:flex;align-items:center;justify-content:center;padding:24px;min-height:280px;align-self:start}.stage svg{max-width:100%;height:auto}pre,textarea{font:13px/1.6 ui-monospace,Menlo,Consolas,monospace;background:var(--code);border:1px solid var(--border);border-radius:7px;padding:14px;width:100%;overflow:auto;color:var(--fg)}textarea{min-height:280px;resize:vertical}.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:8px 0}button{font-family:inherit;font-size:13px;font-weight:600;border:1px solid var(--border);background:white;color:var(--accent);padding:8px 12px;border-radius:6px;cursor:pointer}button:hover{background:#E6F4EF}small{color:var(--muted)}button:focus-visible,a:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:3px}#copy-status{min-height:24px;font-size:13px;color:var(--accent)}@media(max-width:700px){body{padding:20px}.grid{grid-template-columns:1fr;gap:8px}.stage{min-height:220px}nav{flex-wrap:wrap}}
+</style></head><body><main>
+<nav><a href="./_index.html">← All elements</a><a href="../topology.html">Back to Studio</a></nav>
 <h1>{{ID}}</h1>
-<small>standalone iso element · part of the topology</small>
-
-<div class="grid" style="margin-top:18px;">
+<p>A standalone element from your scene. Reuse the SVG or start a new diagram from its source.</p>
+<div class="grid">
   <div class="panel stage">{{SVG}}</div>
   <div>
-    <h2>embed</h2>
+    <h2>Embed the SVG</h2>
     <pre id="embed">&lt;img src="./{{ID}}.svg" alt="{{ID}}"/&gt;</pre>
-    <div class="row"><button onclick="copy('embed')">copy &lt;img&gt;</button></div>
-
-    <h2>fragment · yaml</h2>
+    <div class="row"><button onclick="copy('embed',this)">Copy embed</button><small>Adjust the image path for your document.</small></div>
+    <h2><label for="frag">YAML source</label></h2>
     <textarea id="frag" spellcheck="false">{{FRAG}}</textarea>
-    <div class="row">
-      <button onclick="copy('frag')">copy</button>
-      <small>standalone DSL — render with <code>isotopo render {{ID}}.yaml out/</code>.</small>
-    </div>
+    <div class="row"><button onclick="copy('frag',this)">Copy YAML</button><small>Scratch copy — edits here do not change the original scene.</small></div>
+    <p><small>Save as <code>{{ID}}.yaml</code>, then run <code>isotopo render {{ID}}.yaml out/</code>.</small></p>
+    <div id="copy-status" role="status" aria-live="polite"></div>
   </div>
-</div>
+</div></main>
 <script>
-function copy(id){
-  const el=document.getElementById(id);
-  const text=el.value!==undefined?el.value:el.innerText;
-  navigator.clipboard.writeText(text);
+async function copy(id,button){
+  const el=document.getElementById(id),text=el.value!==undefined?el.value:el.innerText;
+  const status=document.getElementById('copy-status');button.disabled=true;
+  try{await navigator.clipboard.writeText(text);status.textContent=id==='frag'?'YAML copied.':'Embed copied.';}
+  catch(_){
+    if(el.select){el.focus();el.select();}else{const range=document.createRange();range.selectNodeContents(el);const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);}
+    status.textContent='Clipboard unavailable. The text is selected — copy it manually.';
+  }finally{button.disabled=false;}
 }
-</script>
-</body></html>
+</script></body></html>

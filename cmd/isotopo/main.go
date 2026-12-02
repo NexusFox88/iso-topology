@@ -482,8 +482,8 @@ subcommands:
                  re-laid-out and cropped on its own. out.svg "-" writes stdout
   serve <in>     local live-preview server (default :8731, override with
                  ISOTOPO_PORT): the interactive topology.html with hover
-                 source-mapping, zoom/pan, edit-to-re-render against an
-                 in-browser COPY (the input file is never written),
+                 source-mapping, zoom/pan, live source editing with autosave
+                 to the bound file (nonempty parseable edits),
                  SVG/PNG export of the edited canvas, and the per-node
                  gallery at /nodes/`)
 }
@@ -742,7 +742,7 @@ func writeFile(path string, data []byte) error {
 // serveFile starts a local preview server for one input file: GET /
 // renders the CURRENT file content into the interactive topology.html,
 // and POST /api/render renders whatever source the page's editor holds
-// — a copy living in the browser; the original file is never written.
+// without writing it. Studio autosave and Save now use POST /api/save.
 func serveFile(in string) error {
 	if _, err := os.Stat(in); err != nil {
 		return err
@@ -844,7 +844,7 @@ func serveFile(in string) error {
 		json.NewEncoder(w).Encode(map[string]any{"svg": res.svg, "issues": res.issues, "model": res.model, "routes": res.routes, "screenLabels": res.screenLabels, "planLabels": res.planLabels})
 	})
 	// POST /api/save — the ONE write-back path. Studio edits live in the
-	// browser copy; this is the explicit "Overwrite" action that persists the
+	// browser; autosave and the explicit "Save now" action persist the
 	// editor's current content to the original source file on disk. Guarded so
 	// a blank or unparseable document can never clobber the file (warnings are
 	// fine — only a hard load error blocks the write).

@@ -3489,11 +3489,23 @@ isotopo serve path/to/input.yaml     # → http://localhost:8731
 ISOTOPO_PORT=9000 isotopo serve …    # pick a port
 ```
 
-![isotopo Studio — the rendered isometric scene on the left, its YAML source on the right, SVG/PNG/YAML export and a live render badge in the toolbar; the footer spells out the hover / right-click / zoom gestures](../assets/studio.png)
+![Studio showing a ClickHouse diagram, editable YAML, export controls, and separate save and render status](../assets/studio.png)
 
 The canvas is on the left, the YAML editor on the right. Hover a node
 to highlight its source; double-click (or right-click) to edit it; drag to move it.
 Everything below is that surface in detail.
+
+## Reading the save indicator
+
+The header separates file persistence from rendering. **Saved locally** means the
+bound source is synchronized; **Unsaved changes** and **Saving…** describe pending
+writes. **Not saved** means the write failed or the server rejected the source;
+hover the indicator for the reason. A successful render alone does not prove the
+source was saved. Static previews and an unreachable renderer are labeled separately.
+
+The source panel opens on a first desktop visit and remembers your choice. On
+narrow screens it sits below the canvas. Help and property dialogs support Tab,
+Shift+Tab, and Escape, and return focus to the control that opened them.
 
 ## Before you edit
 
@@ -4003,16 +4015,15 @@ For the remaining 20%, file an issue with:
 
 ---
 
-## Architecture, made agent-ready.
+## Architecture diagrams, built for agents.
 Source: https://iso-topology.mintlify.site/
 
-Isometric diagrams as code. Built for AI agents. Refined by you.
+Describe a system. Render an isometric SVG. Keep the source.
 
 <div className="iso-hero">
   <div>
-    <div className="iso-eyebrow">Text in. Architecture out.</div>
-    <div className="iso-title">A diagram your agent can build.<br />A source you can keep.</div>
-    <p className="iso-lead">Turn architecture into isometric SVGs. Give your agent a discoverable schema, actionable diagnostics, and seven MCP tools. Refine the result locally in Studio.</p>
+    <p className="iso-lead">From a first sketch to a diagram you can keep evolving.</p>
+    <p className="iso-description">Give your agent the tools to generate, diagnose, and inspect a diagram. Refine it in local Studio. Keep the source alongside your code.</p>
     <div className="iso-actions">
       <a className="iso-primary" href="/getting-started/00-onboarding">Start with an AI agent →</a>
       <a href="/quickstart">Use the CLI</a>
@@ -4694,20 +4705,20 @@ ISOTOPO_PORT=9000 isotopo serve scene.yaml
 
 Serves the interactive viewer at `http://localhost:8731`:
 
-- the YAML editor (line numbers, Tab inserts indent, drag the splitter
-  to resize the pane) edits an **in-browser copy — the input file on
-  disk is never written**; unsaved edits persist across a reload as a
-  local draft, with a one-click `revert`
+- the source editor provides line numbers, indentation, and a resizable pane.
+  Nonempty, parseable changes automatically save to the bound input file;
+  rejected edits remain in the editor. Keep a Git checkpoint before experimenting.
+  [Saving and source ownership](../concepts/source-and-layout.md) explains the contract.
 - hovering a node in the SVG highlights its source block; the filetab
   shows the absolute source path with a copy-path button
-- scroll to zoom, drag to pan, double-click to reset
+- scroll to zoom, Alt-drag or middle-drag to pan, double-click empty canvas to reset
 - edits re-render automatically (debounced) or with Cmd/Ctrl+Enter;
   validation errors show under the editor with fix suggestions, and
   the canvas keeps the last good render (with a badge) while the
   source is broken
 - `↓ SVG` / `↓ PNG` export whatever the canvas currently shows —
-  unsaved edits included — as `<name>.edited.svg` / `.png` (2x);
-  `Download` saves the edited YAML copy
+  unsaved edits included — as `<name>.svg` / `.png` (2x);
+  `Source` downloads a copy in the current source format
 - `Browse nodes` opens the per-part gallery, served live from the
   current file content
 
@@ -4717,8 +4728,8 @@ render of the file on disk · `GET /nodes/_index.html` and
 posted source, returns `{"svg", "issues"}` · `GET /api/ping` health.
 
 The same interactive page is written to `out/topology.html` by
-`isotopo render`; opened as a static file it keeps everything except
-live re-render (the toolbar tells you to start `isotopo serve`).
+`isotopo render`; opened as a static file it supports viewing and downloads.
+Live rendering, visual editing, and file synchronization require `isotopo serve`.
 
 ## Go library
 
@@ -7123,6 +7134,15 @@ SVG 是静态交付物，PNG 是浏览器光栅化结果，Source 下载当前�
 <link rel="alternate" hrefLang="en" href="https://iso-topology.mintlify.site/guides/studio" />
 <link rel="alternate" hrefLang="zh" href="https://iso-topology.mintlify.site/zh/guides/studio" />
 
+## 识别保存状态
+
+页头把文件保存与渲染结果分开显示。“已保存到本地”表示绑定源码已同步；
+“有未保存的修改”和“保存中…”表示写入尚未完成。“未保存”表示写入失败或源码被服务器拒绝，
+悬停可查看原因。渲染成功不等于保存成功；静态预览和渲染器离线也有独立提示。
+
+首次在桌面打开时显示源码面板，之后记住你的选择；窄屏下源码位于画布下方。
+帮助与属性弹窗支持 Tab、Shift+Tab 和 Escape，关闭后焦点返回原来的操作入口。
+
 ---
 
 ## 常见问题与排错
@@ -7162,19 +7182,31 @@ validate 的退出码 0 表示无问题，2 表示警告，3 表示错误。rend
 
 ---
 
-## 让 Agent 画出架构，让源码留在你手中
+## 架构图，为 Agent 而生。
 Source: https://iso-topology.mintlify.site/zh
 
-用自然语言或文本生成等距架构图，通过可发现的工具、结构化诊断和可编辑源码持续迭代。
+描述系统，生成等距 SVG，让源码持续演进。
 
-iso-topology 将 D2、YAML 或 JSON 编译为等距 SVG 架构图。Agent 可以先查询能力，再生成、校验、修复和检查结果；你可以在本地 Studio 继续调整。
-
-<CardGroup cols={2}>
-  <Card title="让 AI Agent 画第一张图" icon="wand-magic-sparkles" href="/zh/getting-started/00-onboarding">连接 MCP，生成 YAML，再提出一次修改。</Card>
-  <Card title="使用命令行" icon="terminal" href="/zh/quickstart">从完整的五行 D2 开始，生成可以放进文档的 SVG。</Card>
-</CardGroup>
-
-![User、API Gateway 与 Database 的等距架构图](/assets/first-diagram.svg)
+<div className="iso-hero">
+  <div>
+    <p className="iso-lead">从第一张草图，到持续演进的架构。</p>
+    <p className="iso-description">让 Agent 生成、诊断并检查图形，在本地 Studio 打磨细节。D2、YAML 或 JSON 转为等距 SVG，源码与项目一起维护。</p>
+    <div className="iso-actions">
+      <a className="iso-primary" href="/zh/getting-started/00-onboarding">从 AI Agent 开始 →</a>
+      <a href="/zh/quickstart">使用命令行</a>
+    </div>
+    <p className="iso-proof">开源 · 本地 SVG 渲染 · 可编辑源码<br />图可以发布，源码可以继续修改。</p>
+  </div>
+  <div className="iso-demo">
+    <img src="/assets/first-diagram.svg" alt="User 通过 HTTPS 访问 API Gateway，再查询 Database 的等距架构图" width="520" height="240" />
+    <pre><code>{`user: User { shape: person }
+api: API Gateway
+db: Database { shape: cylinder }
+user -> api: HTTPS
+api -> db: query`}</code></pre>
+    <div className="iso-caption">完整 D2 源码。<a href="/assets/first-diagram.d2">下载</a> · <a href="/zh/quickstart">渲染这张图</a></div>
+  </div>
+</div>
 
 ## 对 Agent 友好，体现在每一步
 

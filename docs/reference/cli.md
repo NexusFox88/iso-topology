@@ -248,20 +248,20 @@ ISOTOPO_PORT=9000 isotopo serve scene.yaml
 
 Serves the interactive viewer at `http://localhost:8731`:
 
-- the YAML editor (line numbers, Tab inserts indent, drag the splitter
-  to resize the pane) edits an **in-browser copy — the input file on
-  disk is never written**; unsaved edits persist across a reload as a
-  local draft, with a one-click `revert`
+- the source editor provides line numbers, indentation, and a resizable pane.
+  Nonempty, parseable changes automatically save to the bound input file;
+  rejected edits remain in the editor. Keep a Git checkpoint before experimenting.
+  [Saving and source ownership](../concepts/source-and-layout.md) explains the contract.
 - hovering a node in the SVG highlights its source block; the filetab
   shows the absolute source path with a copy-path button
-- scroll to zoom, drag to pan, double-click to reset
+- scroll to zoom, Alt-drag or middle-drag to pan, double-click empty canvas to reset
 - edits re-render automatically (debounced) or with Cmd/Ctrl+Enter;
   validation errors show under the editor with fix suggestions, and
   the canvas keeps the last good render (with a badge) while the
   source is broken
 - `↓ SVG` / `↓ PNG` export whatever the canvas currently shows —
-  unsaved edits included — as `<name>.edited.svg` / `.png` (2x);
-  `Download` saves the edited YAML copy
+  unsaved edits included — as `<name>.svg` / `.png` (2x);
+  `Source` downloads a copy in the current source format
 - `Browse nodes` opens the per-part gallery, served live from the
   current file content
 
@@ -271,8 +271,8 @@ render of the file on disk · `GET /nodes/_index.html` and
 posted source, returns `{"svg", "issues"}` · `GET /api/ping` health.
 
 The same interactive page is written to `out/topology.html` by
-`isotopo render`; opened as a static file it keeps everything except
-live re-render (the toolbar tells you to start `isotopo serve`).
+`isotopo render`; opened as a static file it supports viewing and downloads.
+Live rendering, visual editing, and file synchronization require `isotopo serve`.
 
 ## Go library
 
