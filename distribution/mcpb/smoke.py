@@ -1,0 +1,61 @@
+#!/usr/bin/env python3
+"""Exercise an unpacked MCPB via its manifest command, without model/API calls."""
+import argparse
+import json
+from pathlib import Path
+import select
+import subprocess
+import tempfile
+
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('bundle', type=Path)
+args = parser.parse_args()
+bundle = args.bundle.resolve()
+manifest = json.loads((bundle / 'manifest.json').read_text())
+config = manifest['server']['mcp_config']
+command = [config['command'], *[a.replace('${__dirname}', str(bundle)) for a in config['args']]]
+dsl = '''nodes:
+  scene:
+    shape: composite
+    layout: {mode: auto, gap: 2.5}
+    parts:
+      - {id: user, shape: rectangle, label: User, geom: {w: 120, d: 90, h: 28}}
+      - {id: api, shape: rectangle, label: API, geom: {w: 120, d: 90, h: 28}}
+      - {id: db, shape: cylinder, label: Database, geom: {w: 90, d: 90, h: 50}}
+    connectors:
+      - {from: user, to: api, label: HTTPS, routing: orthogonal, arrow: triangle}
+      - {from: api, to: db, label: query, routing: orthogonal, arrow: triangle}
+'''
+with tempfile.TemporaryDirectory(prefix='isotopo-bundle-smoke-') as output:
+    process = subprocess.Popen(command, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                               stderr=subprocess.PIPE, text=True)
+    def rpc(request_id, method, params):
+        process.stdin.write(json.dumps({'jsonrpc': '2.0', 'id': request_id,
+                                        'method': method, 'params': params}) + '\n')
+        process.stdin.flush()
+        if not select.select([process.stdout], [], [], 20)[0]:
+            raise RuntimeError('MCP response timed out')
+        response = json.loads(process.stdout.readline())
+        assert response.get('id') == request_id and 'error' not in response, response
+        assert not response['result'].get('isError'), response
+        return response['result']
+    try:
+        rpc(1, 'initialize', {'protocolVersion': '2024-11-05', 'capabilities': {},
+                              'clientInfo': {'name': 'bundle-smoke', 'version': '1.0'}})
+        process.stdin.write(json.dumps({'jsonrpc': '2.0', 'method': 'notifications/initialized'}) + '\n')
+        process.stdin.flush()
+        tools = rpc(2, 'tools/list', {})['tools']
+        assert {'iso_validate', 'iso_render'} <= {tool['name'] for tool in tools}
+        rpc(3, 'tools/call', {'name': 'iso_validate', 'arguments': {'dsl': dsl}})
+        rpc(4, 'tools/call', {'name': 'iso_render', 'arguments': {'dsl': dsl, 'output_dir': output}})
+        svg = (Path(output) / 'topology.svg').read_text()
+        assert all(label in svg for label in ['User', 'API', 'Database', 'HTTPS', 'query'])
+        process.stdin.close()
+        process.wait(timeout=10)
+        assert process.returncode == 0, process.stderr.read()
+        assert not process.stdout.read().strip(), 'Unexpected non-protocol stdout'
+        print(f'Manifest launch, initialization, {len(tools)} tools, validation, SVG render and clean EOF passed.')
+    finally:
+        if process.poll() is None:
+            process.terminate()
+            process.wait(timeout=10)

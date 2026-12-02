@@ -1,0 +1,84 @@
+name: Publish verified MCP bundle to Registry
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mcp-registry-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.repository == 'NexusFox88/iso-topology' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Download and verify the committed release artifact
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib, urllib.request, zipfile
+          metadata = json.loads(pathlib.Path('distribution/mcpb/server.json').read_text())
+          package = metadata['packages'][0]
+          version = metadata['version']
+          expected = f'https://github.com/NexusFox88/iso-topology/releases/download/v{version}/iso-topology-mcp-{version}.mcpb'
+          assert package['registryType'] == 'mcpb' and package['identifier'] == expected
+          data = urllib.request.urlopen(expected, timeout=120).read()
+          assert hashlib.sha256(data).hexdigest() == package['fileSha256']
+          archive = pathlib.Path(os.environ['RUNNER_TEMP']) / 'server.mcpb'
+          archive.write_bytes(data)
+          target = archive.parent / 'mcpb'
+          with zipfile.ZipFile(archive) as bundle:
+              for entry in bundle.infolist():
+                  path = target / entry.filename
+                  assert path.resolve().is_relative_to(target.resolve()), entry.filename
+                  bundle.extract(entry, target)
+                  mode = (entry.external_attr >> 16) & 0o777
+                  if mode:
+                      path.chmod(mode)
+          manifest = json.loads((target / 'manifest.json').read_text())
+          assert manifest['version'] == version
+          print('Release hash, archive paths and manifest version verified.')
+          PY
+      - name: Exercise the downloaded Linux bundle
+        run: python3 distribution/mcpb/smoke.py "$RUNNER_TEMP/mcpb"
+      - name: Download pinned official publisher
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 2 --output "$RUNNER_TEMP/publisher.tar.gz" \
+            https://github.com/modelcontextprotocol/registry/releases/download/v1.8.21/mcp-publisher_linux_amd64.tar.gz
+          echo 'ca2e5b24e8fc2718be4bb58ab086b39b7d60c79840c24b2057bc3f36d6ab2a59  '"$RUNNER_TEMP/publisher.tar.gz" | sha256sum --check
+          tar -xzf "$RUNNER_TEMP/publisher.tar.gz" -C "$RUNNER_TEMP" mcp-publisher
+      - name: Validate metadata
+        run: '"$RUNNER_TEMP/mcp-publisher" validate distribution/mcpb/server.json'
+      - name: Authenticate with repository OIDC identity
+        run: '"$RUNNER_TEMP/mcp-publisher" login github-oidc'
+      - name: Publish verified metadata
+        working-directory: distribution/mcpb
+        run: '"$RUNNER_TEMP/mcp-publisher" publish'
+      - name: Verify the public registry record and invoke its package
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, time, urllib.parse, urllib.request
+          expected = json.loads(pathlib.Path('distribution/mcpb/server.json').read_text())
+          url = 'https://registry.modelcontextprotocol.io/v0.1/servers?search=' + urllib.parse.quote(expected['name'], safe='')
+          for attempt in range(5):
+              response = json.load(urllib.request.urlopen(url, timeout=20))
+              matches = [entry['server'] for entry in response['servers']
+                         if entry['server']['name'] == expected['name']
+                         and entry['server']['version'] == expected['version']]
+              if matches:
+                  assert matches[0]['packages'] == expected['packages']
+                  print(json.dumps({'verified_public_record': matches[0]}, indent=2))
+                  break
+              if attempt == 4:
+                  raise RuntimeError('Published version not visible in the public registry')
+              time.sleep(2)
+          PY
+          # The verified record names the same SHA-256 checked archive already unpacked above.
+          python3 distribution/mcpb/smoke.py "$RUNNER_TEMP/mcpb"

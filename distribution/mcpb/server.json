@@ -1,0 +1,20 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.NexusFox88/iso-topology",
+  "description": "Local architecture diagrams with editable YAML, SVG export, validation and repair.",
+  "repository": {
+    "url": "https://github.com/NexusFox88/iso-topology",
+    "source": "github"
+  },
+  "version": "0.16.0",
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/NexusFox88/iso-topology/releases/download/v0.16.0/iso-topology-mcp-0.16.0.mcpb",
+      "fileSha256": "914cb79be19b72bd5b2628a163bd271ef862b5a3c08c12d75f203b22e3eec69e",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

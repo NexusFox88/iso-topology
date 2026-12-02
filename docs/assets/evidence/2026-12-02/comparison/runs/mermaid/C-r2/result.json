@@ -1,0 +1,28 @@
+{
+  "tool": "mermaid",
+  "task": "C",
+  "repeat": 2,
+  "client": "codex-cli 0.162.1",
+  "model": "gpt-6-astra",
+  "reasoning_effort": "medium",
+  "time_limit_per_turn": 240,
+  "turns": [
+    {
+      "stage": "C1",
+      "status": 0,
+      "seconds": 63.82
+    },
+    {
+      "stage": "C2",
+      "status": 0,
+      "seconds": 96.35
+    }
+  ],
+  "handoff": {
+    "kind": "controller label edit, not human participant",
+    "matched_labels": 1,
+    "changed": true
+  },
+  "seconds": 160.17,
+  "auth": "existing ChatGPT login; no MiniMax calls"
+}

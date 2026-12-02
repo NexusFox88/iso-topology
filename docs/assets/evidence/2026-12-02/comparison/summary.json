@@ -1,0 +1,104 @@
+{
+  "iso": {
+    "runs": 9,
+    "artifact_pass": 9,
+    "median_task_seconds": 51.56,
+    "by_task": {
+      "A": {
+        "runs": 3,
+        "pass": 3,
+        "seconds": [
+          49.49,
+          40.59,
+          51.56
+        ]
+      },
+      "B": {
+        "runs": 3,
+        "pass": 3,
+        "seconds": [
+          42.46,
+          45.08,
+          63.34
+        ]
+      },
+      "C": {
+        "runs": 3,
+        "pass": 3,
+        "seconds": [
+          81.42,
+          87.32,
+          100.56
+        ]
+      }
+    }
+  },
+  "d2": {
+    "runs": 9,
+    "artifact_pass": 9,
+    "median_task_seconds": 31.31,
+    "by_task": {
+      "A": {
+        "runs": 3,
+        "pass": 3,
+        "seconds": [
+          31.31,
+          29.0,
+          27.34
+        ]
+      },
+      "B": {
+        "runs": 3,
+        "pass": 3,
+        "seconds": [
+          27.82,
+          32.83,
+          28.56
+        ]
+      },
+      "C": {
+        "runs": 3,
+        "pass": 3,
+        "seconds": [
+          62.76,
+          58.28,
+          71.37
+        ]
+      }
+    }
+  },
+  "mermaid": {
+    "runs": 9,
+    "artifact_pass": 9,
+    "median_task_seconds": 71.69,
+    "by_task": {
+      "A": {
+        "runs": 3,
+        "pass": 3,
+        "seconds": [
+          65.23,
+          53.59,
+          60.11
+        ]
+      },
+      "B": {
+        "runs": 3,
+        "pass": 3,
+        "seconds": [
+          71.69,
+          64.35,
+          107.6
+        ]
+      },
+      "C": {
+        "runs": 3,
+        "pass": 3,
+        "seconds": [
+          121.95,
+          160.17,
+          145.0
+        ]
+      }
+    }
+  }
+}

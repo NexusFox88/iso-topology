@@ -1,0 +1,48 @@
+{
+  "preregistered_at": "2026-12-02T06:30:56.137263+00:00",
+  "candidates": {
+    "iso-topology": {
+      "commit": "395a5bb0ea94a4eb42b3bac12eaaff2e03960b5c",
+      "interface": "YAML + CLI --readable",
+      "sha256": "a2f1d950ea5b76c1f7621273d40618b28ab4f62b8f0abbc1409fed7c1bf91b25"
+    },
+    "D2": {
+      "version": "0.8.1-HEAD",
+      "source_commit": "unknown in local build metadata",
+      "sha256": "372054334ec467b02aa656086e9a3e4e01ec7f38aaae1a69a9b581b84aa2e17e"
+    },
+    "Mermaid CLI": {
+      "version": "12.2.0",
+      "installation": "pending",
+      "puppeteer": "existing Google Chrome, no separate browser download"
+    }
+  },
+  "tasks": "A 3 nodes/2 labeled edges; B 7 nodes/6 edges; C cache then controller-label-edit then monitor",
+  "repeats": 3,
+  "task_runs": 27,
+  "model_invocations": 36,
+  "max_concurrency": 2,
+  "budget_seconds_per_turn": 240,
+  "model": "gpt-6-astra medium via Codex CLI 0.162.1",
+  "criteria": [
+    "exact directed graph",
+    "expected labels and source comment preserved",
+    "renderer succeeds and SVG exists",
+    "source is editable",
+    "wall-clock latency",
+    "command invocation count",
+    "maintainer visual review at 900px width"
+  ],
+  "limitations": [
+    "CLI-only workflow; not a GUI/editor or isometric beauty ranking",
+    "C controller edit is not a human participant",
+    "No blind independent review",
+    "D2 local build is pinned by SHA, not a release commit",
+    "Single client/model/host, 3 repeats only"
+  ],
+  "not_selected": {
+    "FossFLOW": "canonical repo returned 404 during verification; availability unresolved, no negative capability inference",
+    "draw.io": "no comparable verified CLI workflow in this round"
+  },
+  "no_posthoc_ranking": true
+}

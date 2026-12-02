@@ -1,0 +1,7 @@
+Agent diagram evidence, 2026-12-02
+
+Maintainer-run evaluation, not independent endorsement. W2 is 24 MCP regression runs. The cross-tool experiment is a separate 27-task CLI cohort (36 turns); installation-corrupted Mermaid attempts are retained under environment-failures and excluded from product scores. Raw event logs retain tool calls and responses; local absolute paths are consistently redacted. stderr containing local client-state diagnostics is omitted. No binaries, tokens or browser profiles are included.
+
+Reproduction: build iso-topology at 395a5bb0ea94a4eb42b3bac12eaaff2e03960b5c; install D2 matching the recorded binary hash (local 0.8.1-HEAD source revision is unknown), or record your replacement version as a new cohort; npm ci --ignore-scripts from the included lock with a package.json declaring @anthropic-ai/mcpb 2.1.2 and @mermaid-js/mermaid-cli 12.2.0. Supply Chrome through puppeteer.json and update run.py command paths. Run using the recorded Codex/model configuration, then verify.py. A new model run is stochastic and will not reproduce exact timings.
+
+W2 baseline is identified by binary SHA and an initial base commit from a dirty refactor checkout; it cannot be reconstructed byte-for-byte from that commit alone. Do not treat it as a stable release or causal speed benchmark. Seeds, full outputs and all 24 Codex logs are retained. MiniMax exploratory failures are described in the evidence page; that separate cohort is not pooled with these results.

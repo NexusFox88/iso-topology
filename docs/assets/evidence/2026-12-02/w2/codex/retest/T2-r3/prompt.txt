@@ -1,0 +1,2 @@
+Read scene.yaml from disk. Add a cache node with stable ID cache and label Cache, and api -> cache plus cache -> db connectors. Preserve all existing IDs, labels and edges and comments. Save the edited scene.yaml, validate and render into ./out.
+Product integration test. Work only in this directory. Discover isotopo MCP capabilities before authoring. Use MCP for validation/rendering. No delegation, websites, installs, configuration changes or credential access. Report exact output paths and unresolved issues honestly.

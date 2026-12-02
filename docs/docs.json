@@ -123,6 +123,7 @@
                 "group": "Build with agents",
                 "pages": [
                   "agent/workflow",
+                  "agent/evaluation",
                   "agent/CAPABILITIES",
                   "agent/RECIPES",
                   "agent/PROMPT_TEMPLATE",

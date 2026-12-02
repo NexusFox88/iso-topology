@@ -1,0 +1,12 @@
+# Keep this maintainer comment.
+nodes:
+  scene:
+    shape: composite
+    layout: {mode: auto, gap: 2.5}
+    parts:
+      - {id: user, shape: person, label: User, geom: {w: 60, d: 60, h: 70}}
+      - {id: api, shape: rectangle, label: API, geom: {w: 120, d: 90, h: 28}}
+      - {id: db, shape: cylinder, label: Database, geom: {w: 90, d: 90, h: 50}}
+    connectors:
+      - {from: user, to: api, label: HTTPS, routing: orthogonal, arrow: triangle}
+      - {from: api, to: db, label: query, routing: orthogonal, arrow: triangle}

@@ -1,0 +1,10 @@
+{
+  "client_version": "12.2.0",
+  "mermaid_version": "12.4.1",
+  "node": "v24.8.0",
+  "chrome": "Google Chrome 158.0.8127.89",
+  "lock_sha256": "9c3cf5563dba95ce6dedbd7833f447db63659e94eba94179aa0baa1803edd2d2",
+  "installation_complete": true,
+  "install_scripts": "disabled; using pre-existing Chrome",
+  "smoke": "passed after installation process exited successfully"
+}

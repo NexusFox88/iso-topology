@@ -1,0 +1,19 @@
+{
+  "tool": "iso",
+  "task": "B",
+  "repeat": 3,
+  "client": "codex-cli 0.162.1",
+  "model": "gpt-6-astra",
+  "reasoning_effort": "medium",
+  "time_limit_per_turn": 240,
+  "turns": [
+    {
+      "stage": "B",
+      "status": 0,
+      "seconds": 63.34
+    }
+  ],
+  "handoff": null,
+  "seconds": 63.34,
+  "auth": "existing ChatGPT login; no MiniMax calls"
+}

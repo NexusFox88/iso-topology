@@ -1,0 +1,26 @@
+nodes:
+  scene:
+    shape: composite
+    layout:
+      mode: auto
+    parts:
+      - id: user
+        shape: person
+        label: User
+      - id: api
+        shape: hexagon
+        label: API Gateway
+      - id: db
+        shape: cylinder
+        label: Database
+    connectors:
+      - from: user
+        to: api
+        label: HTTPS
+        routing: orthogonal
+        arrow: triangle
+      - from: api
+        to: db
+        label: query
+        routing: orthogonal
+        arrow: triangle

@@ -1,0 +1,2429 @@
+[
+  {
+    "tool": "d2",
+    "task": "A",
+    "repeat": 1,
+    "client": "codex-cli 0.162.1",
+    "model": "gpt-6-astra",
+    "reasoning_effort": "medium",
+    "time_limit_per_turn": 240,
+    "turns": [
+      {
+        "stage": "A",
+        "status": 0,
+        "seconds": 31.31
+      }
+    ],
+    "handoff": null,
+    "seconds": 31.31,
+    "auth": "existing ChatGPT login; no MiniMax calls",
+    "stages": [
+      {
+        "stage": "A",
+        "seconds": 31.31,
+        "checks": {
+          "client_completed": true,
+          "exact_ids_labels": true,
+          "exact_directed_edges": true,
+          "syntax_understood": true,
+          "required_edge_labels": true,
+          "comment_preserved": true,
+          "svg_exists": true,
+          "svg_labels_present": true,
+          "native_validation": true,
+          "svg_edges": true,
+          "renderer_invoked": true
+        },
+        "pass": true,
+        "details": {
+          "native_validation": "Success! [/evidence-workspace/W5-comparison/runs/d2/A-r1/A/scene.d2] is valid D2.\n",
+          "command_invocations": 3,
+          "nodes": {
+            "user": "User",
+            "api": "API",
+            "db": "Database"
+          },
+          "edges": [
+            [
+              "user",
+              "api"
+            ],
+            [
+              "api",
+              "db"
+            ]
+          ],
+          "unparsed": []
+        }
+      }
+    ],
+    "artifact_pass": true
+  },
+  {
+    "tool": "d2",
+    "task": "A",
+    "repeat": 2,
+    "client": "codex-cli 0.162.1",
+    "model": "gpt-6-astra",
+    "reasoning_effort": "medium",
+    "time_limit_per_turn": 240,
+    "turns": [
+      {
+        "stage": "A",
+        "status": 0,
+        "seconds": 29.0
+      }
+    ],
+    "handoff": null,
+    "seconds": 29.0,
+    "auth": "existing ChatGPT login; no MiniMax calls",
+    "stages": [
+      {
+        "stage": "A",
+        "seconds": 29.0,
+        "checks": {
+          "client_completed": true,
+          "exact_ids_labels": true,
+          "exact_directed_edges": true,
+          "syntax_understood": true,
+          "required_edge_labels": true,
+          "comment_preserved": true,
+          "svg_exists": true,
+          "svg_labels_present": true,
+          "native_validation": true,
+          "svg_edges": true,
+          "renderer_invoked": true
+        },
+        "pass": true,
+        "details": {
+          "native_validation": "Success! [/evidence-workspace/W5-comparison/runs/d2/A-r2/A/scene.d2] is valid D2.\n",
+          "command_invocations": 3,
+          "nodes": {
+            "user": "User",
+            "api": "API",
+            "db": "Database"
+          },
+          "edges": [
+            [
+              "user",
+              "api"
+            ],
+            [
+              "api",
+              "db"
+            ]
+          ],
+          "unparsed": []
+        }
+      }
+    ],
+    "artifact_pass": true
+  },
+  {
+    "tool": "d2",
+    "task": "A",
+    "repeat": 3,
+    "client": "codex-cli 0.162.1",
+    "model": "gpt-6-astra",
+    "reasoning_effort": "medium",
+    "time_limit_per_turn": 240,
+    "turns": [
+      {
+        "stage": "A",
+        "status": 0,
+        "seconds": 27.34
+      }
+    ],
+    "handoff": null,
+    "seconds": 27.34,
+    "auth": "existing ChatGPT login; no MiniMax calls",
+    "stages": [
+      {
+        "stage": "A",
+        "seconds": 27.34,
+        "checks": {
+          "client_completed": true,
+          "exact_ids_labels": true,
+          "exact_directed_edges": true,
+          "syntax_understood": true,
+          "required_edge_labels": true,
+          "comment_preserved": true,
+          "svg_exists": true,
+          "svg_labels_present": true,
+          "native_validation": true,
+          "svg_edges": true,
+          "renderer_invoked": true
+        },
+        "pass": true,
+        "details": {
+          "native_validation": "Success! [/evidence-workspace/W5-comparison/runs/d2/A-r3/A/scene.d2] is valid D2.\n",
+          "command_invocations": 3,
+          "nodes": {
+            "user": "User",
+            "api": "API",
+            "db": "Database"
+          },
+          "edges": [
+            [
+              "user",
+              "api"
+            ],
+            [
+              "api",
+              "db"
+            ]
+          ],
+          "unparsed": []
+        }
+      }
+    ],
+    "artifact_pass": true
+  },
+  {
+    "tool": "d2",
+    "task": "B",
+    "repeat": 1,
+    "client": "codex-cli 0.162.1",
+    "model": "gpt-6-astra",
+    "reasoning_effort": "medium",
+    "time_limit_per_turn": 240,
+    "turns": [
+      {
+        "stage": "B",
+        "status": 0,
+        "seconds": 27.82
+      }
+    ],
+    "handoff": null,
+    "seconds": 27.82,
+    "auth": "existing ChatGPT login; no MiniMax calls",
+    "stages": [
+      {
+        "stage": "B",
+        "seconds": 27.82,
+        "checks": {
+          "client_completed": true,
+          "exact_ids_labels": true,
+          "exact_directed_edges": true,
+          "syntax_understood": true,
+          "required_edge_labels": true,
+          "comment_preserved": true,
+          "svg_exists": true,
+          "svg_labels_present": true,
+          "native_validation": true,
+          "svg_edges": true,
+          "renderer_invoked": true
+        },
+        "pass": true,
+        "details": {
+          "native_validation": "Success! [/evidence-workspace/W5-comparison/runs/d2/B-r1/B/scene.d2] is valid D2.\n",
+          "command_invocations": 3,
+          "nodes": {
+            "docs": "Docs",
+            "etl": "ETL",
+            "embedder": "Embedder",
+            "vector": "Vector DB",
+            "app": "App",
+            "retriever": "Retriever",
+            "llm": "LLM"
+          },
+          "edges": [
+            [
+              "docs",
+              "etl"
+            ],
+            [
+              "etl",
+              "embedder"
+            ],
+            [
+              "embedder",
+              "vector"
+            ],
+            [
+              "app",
+              "retriever"
+            ],
+            [
+              "retriever",
+              "llm"
+            ],
+            [
+              "retriever",
+              "vector"
+            ]
+          ],
+          "unparsed": []
+        }
+      }
+    ],
+    "artifact_pass": true
+  },
+  {
+    "tool": "d2",
+    "task": "B",
+    "repeat": 2,
+    "client": "codex-cli 0.162.1",
+    "model": "gpt-6-astra",
+    "reasoning_effort": "medium",
+    "time_limit_per_turn": 240,
+    "turns": [
+      {
+        "stage": "B",
+        "status": 0,
+        "seconds": 32.83
+      }
+    ],
+    "handoff": null,
+    "seconds": 32.83,
+    "auth": "existing ChatGPT login; no MiniMax calls",
+    "stages": [
+      {
+        "stage": "B",
+        "seconds": 32.83,
+        "checks": {
+          "client_completed": true,
+          "exact_ids_labels": true,
+          "exact_directed_edges": true,
+          "syntax_understood": true,
+          "required_edge_labels": true,
+          "comment_preserved": true,
+          "svg_exists": true,
+          "svg_labels_present": true,
+          "native_validation": true,
+          "svg_edges": true,
+          "renderer_invoked": true
+        },
+        "pass": true,
+        "details": {
+          "native_validation": "Success! [/evidence-workspace/W5-comparison/runs/d2/B-r2/B/scene.d2] is valid D2.\n",
+          "command_invocations": 3,
+          "nodes": {
+            "docs": "Docs",
+            "etl": "ETL",
+            "embedder": "Embedder",
+            "vector": "Vector DB",
+            "app": "App",
+            "retriever": "Retriever",
+            "llm": "LLM"
+          },
+          "edges": [
+            [
+              "docs",
+              "etl"
+            ],
+            [
+              "etl",
+              "embedder"
+            ],
+            [
+              "embedder",
+              "vector"
+            ],
+            [
+              "app",
+              "retriever"
+            ],
+            [
+              "retriever",
+              "llm"
+            ],
+            [
+              "retriever",
+              "vector"
+            ]
+          ],
+          "unparsed": []
+        }
+      }
+    ],
+    "artifact_pass": true
+  },
+  {
+    "tool": "d2",
+    "task": "B",
+    "repeat": 3,
+    "client": "codex-cli 0.162.1",
+    "model": "gpt-6-astra",
+    "reasoning_effort": "medium",
+    "time_limit_per_turn": 240,
+    "turns": [
+      {
+        "stage": "B",
+        "status": 0,
+        "seconds": 28.56
+      }
+    ],
+    "handoff": null,
+    "seconds": 28.56,
+    "auth": "existing ChatGPT login; no MiniMax calls",
+    "stages": [
+      {
+        "stage": "B",
+        "seconds": 28.56,
+        "checks": {
+          "client_completed": true,
+          "exact_ids_labels": true,
+          "exact_directed_edges": true,
+          "syntax_understood": true,
+          "required_edge_labels": true,
+          "comment_preserved": true,
+          "svg_exists": true,
+          "svg_labels_present": true,
+          "native_validation": true,
+          "svg_edges": true,
+          "renderer_invoked": true
+        },
+        "pass": true,
+        "details": {
+          "native_validation": "Success! [/evidence-workspace/W5-comparison/runs/d2/B-r3/B/scene.d2] is valid D2.\n",
+          "command_invocations": 3,
+          "nodes": {
+            "docs": "Docs",
+            "etl": "ETL",
+            "embedder": "Embedder",
+            "vector": "Vector DB",
+            "app": "App",
+            "retriever": "Retriever",
+            "llm": "LLM"
+          },
+          "edges": [
+            [
+              "docs",
+              "etl"
+            ],
+            [
+              "etl",
+              "embedder"
+            ],
+            [
+              "embedder",
+              "vector"
+            ],
+            [
+              "app",
+              "retriever"
+            ],
+            [
+              "retriever",
+              "llm"
+            ],
+            [
+              "retriever",
+              "vector"
+            ]
+          ],
+          "unparsed": []
+        }
+      }
+    ],
+    "artifact_pass": true
+  },
+  {
+    "tool": "d2",
+    "task": "C",
+    "repeat": 1,
+    "client": "codex-cli 0.162.1",
+    "model": "gpt-6-astra",
+    "reasoning_effort": "medium",
+    "time_limit_per_turn": 240,
+    "turns": [
+      {
+        "stage": "C1",
+        "status": 0,
+        "seconds": 37.46
+      },
+      {
+        "stage": "C2",
+        "status": 0,
+        "seconds": 25.3
+      }
+    ],
+    "handoff": {
+      "kind": "controller label edit, not human participant",
+      "matched_labels": 1,
+      "changed": true
+    },
+    "seconds": 62.76,
+    "auth": "existing ChatGPT login; no MiniMax calls",
+    "handoff_verified": true,
+    "stages": [
+      {
+        "stage": "C1",
+        "seconds": 37.46,
+        "checks": {
+          "client_completed": true,
+          "exact_ids_labels": true,
+          "exact_directed_edges": true,
+          "syntax_understood": true,
+          "required_edge_labels": true,
+          "comment_preserved": true,
+          "svg_exists": true,
+          "svg_labels_present": true,
+          "native_validation": true,
+          "svg_edges": true,
+          "renderer_invoked": true
+        },
+        "pass": true,
+        "details": {
+          "native_validation": "Success! [/evidence-workspace/W5-comparison/runs/d2/C-r1/C1/scene.d2] is valid D2.\n",
+          "command_invocations": 5,
+          "nodes": {
+            "user": "User",
+            "api": "API",
+            "db": "Database",
+            "cache": "Cache"
+          },
+          "edges": [
+            [
+              "user",
+              "api"
+            ],
+            [
+              "api",
+              "db"
+            ],
+            [
+              "api",
+              "cache"
+            ],
+            [
+              "cache",
+              "db"
+            ]
+          ],
+          "unparsed": []
+        }
+      },
+      {
+        "stage": "C2",
+        "seconds": 25.3,
+        "checks": {
+          "client_completed": true,
+          "exact_ids_labels": true,
+          "exact_directed_edges": true,
+          "syntax_understood": true,
+          "required_edge_labels": true,
+          "comment_preserved": true,
+          "svg_exists": true,
+          "svg_labels_present": true,
+          "native_validation": true,
+          "svg_edges": true,
+          "renderer_invoked": true
+        },
+        "pass": true,
+        "details": {
+          "native_validation": "Success! [/evidence-workspace/W5-comparison/runs/d2/C-r1/C2/scene.d2] is valid D2.\n",
+          "command_invocations": 3,
+          "nodes": {
+            "user": "User",
+            "api": "Public API",
+            "db": "Database",
+            "cache": "Cache",
+            "monitor": "Monitor"
+          },
+          "edges": [
+            [
+              "user",
+              "api"
+            ],
+            [
+              "api",
+              "db"
+            ],
+            [
+              "api",
+              "cache"
+            ],
+            [
+              "cache",
+              "db"
+            ],
+            [
+              "api",
+              "monitor"
+            ]
+          ],
+          "unparsed": []
+        }
+      }
+    ],
+    "artifact_pass": true
+  },
+  {
+    "tool": "d2",
+    "task": "C",
+    "repeat": 2,
+    "client": "codex-cli 0.162.1",
+    "model": "gpt-6-astra",
+    "reasoning_effort": "medium",
+    "time_limit_per_turn": 240,
+    "turns": [
+      {
+        "stage": "C1",
+        "status": 0,
+        "seconds": 24.87
+      },
+      {
+        "stage": "C2",
+        "status": 0,
+        "seconds": 33.41
+      }
+    ],
+    "handoff": {
+      "kind": "controller label edit, not human participant",
+      "matched_labels": 1,
+      "changed": true
+    },
+    "seconds": 58.28,
+    "auth": "existing ChatGPT login; no MiniMax calls",
+    "handoff_verified": true,
+    "stages": [
+      {
+        "stage": "C1",
+        "seconds": 24.87,
+        "checks": {
+          "client_completed": true,
+          "exact_ids_labels": true,
+          "exact_directed_edges": true,
+          "syntax_understood": true,
+          "required_edge_labels": true,
+          "comment_preserved": true,
+          "svg_exists": true,
+          "svg_labels_present": true,
+          "native_validation": true,
+          "svg_edges": true,
+          "renderer_invoked": true
+        },
+        "pass": true,
+        "details": {
+          "native_validation": "Success! [/evidence-workspace/W5-comparison/runs/d2/C-r2/C1/scene.d2] is valid D2.\n",
+          "command_invocations": 3,
+          "nodes": {
+            "user": "User",
+            "api": "API",
+            "db": "Database",
+            "cache": "Cache"
+          },
+          "edges": [
+            [
+              "user",
+              "api"
+            ],
+            [
+              "api",
+              "db"
+            ],
+            [
+              "api",
+              "cache"
+            ],
+            [
+              "cache",
+              "db"
+            ]
+          ],
+          "unparsed": []
+        }
+      },
+      {
+        "stage": "C2",
+        "seconds": 33.41,
+        "checks": {
+          "client_completed": true,
+          "exact_ids_labels": true,
+          "exact_directed_edges": true,
+          "syntax_understood": true,
+          "required_edge_labels": true,
+          "comment_preserved": true,
+          "svg_exists": true,
+          "svg_labels_present": true,
+          "native_validation": true,
+          "svg_edges": true,
+          "renderer_invoked": true
+        },
+        "pass": true,
+        "details": {
+          "native_validation": "Success! [/evidence-workspace/W5-comparison/runs/d2/C-r2/C2/scene.d2] is valid D2.\n",
+          "command_invocations": 4,
+          "nodes": {
+            "user": "User",
+            "api": "Public API",
+            "db": "Database",
+            "cache": "Cache",
+            "monitor": "Monitor"
+          },
+          "edges": [
+            [
+              "user",
+              "api"
+            ],
+            [
+              "api",
+              "db"
+            ],
+            [
+              "api",
+              "cache"
+            ],
+            [
+              "cache",
+              "db"
+            ],
+            [
+              "api",
+              "monitor"
+            ]
+          ],
+          "unparsed": []
+        }
+      }
+    ],
+    "artifact_pass": true
+  },
+  {
+    "tool": "d2",
+    "task": "C",
+    "repeat": 3,
+    "client": "codex-cli 0.162.1",
+    "model": "gpt-6-astra",
+    "reasoning_effort": "medium",
+    "time_limit_per_turn": 240,
+    "turns": [
+      {
+        "stage": "C1",
+        "status": 0,
+        "seconds": 36.06
+      },
+      {
+        "stage": "C2",
+        "status": 0,
+        "seconds": 35.31
+      }
+    ],
+    "handoff": {
+      "kind": "controller label edit, not human participant",
+      "matched_labels": 1,
+      "changed": true
+    },
+    "seconds": 71.37,
+    "auth": "existing ChatGPT login; no MiniMax calls",
+    "handoff_verified": true,
+    "stages": [
+      {
+        "stage": "C1",
+        "seconds": 36.06,
+        "checks": {
+          "client_completed": true,
+          "exact_ids_labels": true,
+          "exact_directed_edges": true,
+          "syntax_understood": true,
+          "required_edge_labels": true,
+          "comment_preserved": true,
+          "svg_exists": true,
+          "svg_labels_present": true,
+          "native_validation": true,
+          "svg_edges": true,
+          "renderer_invoked": true
+        },
+        "pass": true,
+        "details": {
+          "native_validation": "Success! [/evidence-workspace/W5-comparison/runs/d2/C-r3/C1/scene.d2] is valid D2.\n",
+          "command_invocations": 4,
+          "nodes": {
+            "user": "User",
+            "api": "API",
+            "db": "Database",
+            "cache": "Cache"
+          },
+          "edges": [
+            [
+              "user",
+              "api"
+            ],
+            [
+              "api",
+              "db"
+            ],
+            [
+              "api",
+              "cache"
+            ],
+            [
+              "cache",
+              "db"
+            ]
+          ],
+          "unparsed": []
+        }
+      },
+      {
+        "stage": "C2",
+        "seconds": 35.31,
+        "checks": {
+          "client_completed": true,
+          "exact_ids_labels": true,
+          "exact_directed_edges": true,
+          "syntax_understood": true,
+          "required_edge_labels": true,
+          "comment_preserved": true,
+          "svg_exists": true,
+          "svg_labels_present": true,
+          "native_validation": true,
+          "svg_edges": true,
+          "renderer_invoked": true
+        },
+        "pass": true,
+        "details": {
+          "native_validation": "Success! [/evidence-workspace/W5-comparison/runs/d2/C-r3/C2/scene.d2] is valid D2.\n",
+          "command_invocations": 3,
+          "nodes": {
+            "user": "User",
+            "api": "Public API",
+            "db": "Database",
+            "cache": "Cache",
+            "monitor": "Monitor"
+          },
+          "edges": [
+            [
+              "user",
+              "api"
+            ],
+            [
+              "api",
+              "db"
+            ],
+            [
+              "api",
+              "cache"
+            ],
+            [
+              "cache",
+              "db"
+            ],
+            [
+              "api",
+              "monitor"
+            ]
+          ],
+          "unparsed": []
+        }
+      }
+    ],
+    "artifact_pass": true
+  },
+  {
+    "tool": "iso",
+    "task": "A",
+    "repeat": 1,
+    "client": "codex-cli 0.162.1",
+    "model": "gpt-6-astra",
+    "reasoning_effort": "medium",
+    "time_limit_per_turn": 240,
+    "turns": [
+      {
+        "stage": "A",
+        "status": 0,
+        "seconds": 49.49
+      }
+    ],
+    "handoff": null,
+    "seconds": 49.49,
+    "auth": "existing ChatGPT login; no MiniMax calls",
+    "stages": [
+      {
+        "stage": "A",
+        "seconds": 49.49,
+        "checks": {
+          "client_completed": true,
+          "exact_ids_labels": true,
+          "exact_directed_edges": true,
+          "syntax_understood": true,
+          "required_edge_labels": true,
+          "comment_preserved": true,
+          "svg_exists": true,
+          "svg_labels_present": true,
+          "native_validation": true,
+          "source_matches_export": true,
+          "svg_edges": true,
+          "renderer_invoked": true
+        },
+        "pass": true,
+        "details": {
+          "native_validation": "{\n  \"issues\": []\n}\n",
+          "command_invocations": 5,
+          "nodes": {
+            "user": "User",
+            "api": "API",
+            "db": "Database"
+          },
+          "edges": [
+            [
+              "user",
+              "api"
+            ],
+            [
+              "api",
+              "db"
+            ]
+          ],
+          "unparsed": []
+        }
+      }
+    ],
+    "artifact_pass": true
+  },
+  {
+    "tool": "iso",
+    "task": "A",
+    "repeat": 2,
+    "client": "codex-cli 0.162.1",
+    "model": "gpt-6-astra",
+    "reasoning_effort": "medium",
+    "time_limit_per_turn": 240,
+    "turns": [
+      {
+        "stage": "A",
+        "status": 0,
+        "seconds": 40.59
+      }
+    ],
+    "handoff": null,
+    "seconds": 40.59,
+    "auth": "existing ChatGPT login; no MiniMax calls",
+    "stages": [
+      {
+        "stage": "A",
+        "seconds": 40.59,
+        "checks": {
+          "client_completed": true,
+          "exact_ids_labels": true,
+          "exact_directed_edges": true,
+          "syntax_understood": true,
+          "required_edge_labels": true,
+          "comment_preserved": true,
+          "svg_exists": true,
+          "svg_labels_present": true,
+          "native_validation": true,
+          "source_matches_export": true,
+          "svg_edges": true,
+          "renderer_invoked": true
+        },
+        "pass": true,
+        "details": {
+          "native_validation": "{\n  \"issues\": []\n}\n",
+          "command_invocations": 4,
+          "nodes": {
+            "user": "User",
+            "api": "API",
+            "db": "Database"
+          },
+          "edges": [
+            [
+              "user",
+              "api"
+            ],
+            [
+              "api",
+              "db"
+            ]
+          ],
+          "unparsed": []
+        }
+      }
+    ],
+    "artifact_pass": true
+  },
+  {
+    "tool": "iso",
+    "task": "A",
+    "repeat": 3,
+    "client": "codex-cli 0.162.1",
+    "model": "gpt-6-astra",
+    "reasoning_effort": "medium",
+    "time_limit_per_turn": 240,
+    "turns": [
+      {
+        "stage": "A",
+        "status": 0,
+        "seconds": 51.56
+      }
+    ],
+    "handoff": null,
+    "seconds": 51.56,
+    "auth": "existing ChatGPT login; no MiniMax calls",
+    "stages": [
+      {
+        "stage": "A",
+        "seconds": 51.56,
+        "checks": {
+          "client_completed": true,
+          "exact_ids_labels": true,
+          "exact_directed_edges": true,
+          "syntax_understood": true,
+          "required_edge_labels": true,
+          "comment_preserved": true,
+          "svg_exists": true,
+          "svg_labels_present": true,
+          "native_validation": true,
+          "source_matches_export": true,
+          "svg_edges": true,
+          "renderer_invoked": true
+        },
+        "pass": true,
+        "details": {
+          "native_validation": "{\n  \"issues\": []\n}\n",
+          "command_invocations": 5,
+          "nodes": {
+            "user": "User",
+            "api": "API",
+            "db": "Database"
+          },
+          "edges": [
+            [
+              "user",
+              "api"
+            ],
+            [
+              "api",
+              "db"
+            ]
+          ],
+          "unparsed": []
+        }
+      }
+    ],
+    "artifact_pass": true
+  },
+  {
+    "tool": "iso",
+    "task": "B",
+    "repeat": 1,
+    "client": "codex-cli 0.162.1",
+    "model": "gpt-6-astra",
+    "reasoning_effort": "medium",
+    "time_limit_per_turn": 240,
+    "turns": [
+      {
+        "stage": "B",
+        "status": 0,
+        "seconds": 42.46
+      }
+    ],
+    "handoff": null,
+    "seconds": 42.46,
+    "auth": "existing ChatGPT login; no MiniMax calls",
+    "stages": [
+      {
+        "stage": "B",
+        "seconds": 42.46,
+        "checks": {
+          "client_completed": true,
+          "exact_ids_labels": true,
+          "exact_directed_edges": true,
+          "syntax_understood": true,
+          "required_edge_labels": true,
+          "comment_preserved": true,
+          "svg_exists": true,
+          "svg_labels_present": true,
+          "native_validation": true,
+          "source_matches_export": true,
+          "svg_edges": true,
+          "renderer_invoked": true
+        },
+        "pass": true,
+        "details": {
+          "native_validation": "{\n  \"issues\": []\n}\n",
+          "command_invocations": 6,
+          "nodes": {
+            "docs": "Docs",
+            "etl": "ETL",
+            "embedder": "Embedder",
+            "vector": "Vector DB",
+            "app": "App",
+            "retriever": "Retriever",
+            "llm": "LLM"
+          },
+          "edges": [
+            [
+              "docs",
+              "etl"
+            ],
+            [
+              "etl",
+              "embedder"
+            ],
+            [
+              "embedder",
+              "vector"
+            ],
+            [
+              "app",
+              "retriever"
+            ],
+            [
+              "retriever",
+              "llm"
+            ],
+            [
+              "retriever",
+              "vector"
+            ]
+          ],
+          "unparsed": []
+        }
+      }
+    ],
+    "artifact_pass": true
+  },
+  {
+    "tool": "iso",
+    "task": "B",
+    "repeat": 2,
+    "client": "codex-cli 0.162.1",
+    "model": "gpt-6-astra",
+    "reasoning_effort": "medium",
+    "time_limit_per_turn": 240,
+    "turns": [
+      {
+        "stage": "B",
+        "status": 0,
+        "seconds": 45.08
+      }
+    ],
+    "handoff": null,
+    "seconds": 45.08,
+    "auth": "existing ChatGPT login; no MiniMax calls",
+    "stages": [
+      {
+        "stage": "B",
+        "seconds": 45.08,
+        "checks": {
+          "client_completed": true,
+          "exact_ids_labels": true,
+          "exact_directed_edges": true,
+          "syntax_understood": true,
+          "required_edge_labels": true,
+          "comment_preserved": true,
+          "svg_exists": true,
+          "svg_labels_present": true,
+          "native_validation": true,
+          "source_matches_export": true,
+          "svg_edges": true,
+          "renderer_invoked": true
+        },
+        "pass": true,
+        "details": {
+          "native_validation": "{\n  \"issues\": []\n}\n",
+          "command_invocations": 6,
+          "nodes": {
+            "docs": "Docs",
+            "etl": "ETL",
+            "embedder": "Embedder",
+            "vector": "Vector DB",
+            "app": "App",
+            "retriever": "Retriever",
+            "llm": "LLM"
+          },
+          "edges": [
+            [
+              "docs",
+              "etl"
+            ],
+            [
+              "etl",
+              "embedder"
+            ],
+            [
+              "embedder",
+              "vector"
+            ],
+            [
+              "app",
+              "retriever"
+            ],
+            [
+              "retriever",
+              "llm"
+            ],
+            [
+              "retriever",
+              "vector"
+            ]
+          ],
+          "unparsed": []
+        }
+      }
+    ],
+    "artifact_pass": true
+  },
+  {
+    "tool": "iso",
+    "task": "B",
+    "repeat": 3,
+    "client": "codex-cli 0.162.1",
+    "model": "gpt-6-astra",
+    "reasoning_effort": "medium",
+    "time_limit_per_turn": 240,
+    "turns": [
+      {
+        "stage": "B",
+        "status": 0,
+        "seconds": 63.34
+      }
+    ],
+    "handoff": null,
+    "seconds": 63.34,
+    "auth": "existing ChatGPT login; no MiniMax calls",
+    "stages": [
+      {
+        "stage": "B",
+        "seconds": 63.34,
+        "checks": {
+          "client_completed": true,
+          "exact_ids_labels": true,
+          "exact_directed_edges": true,
+          "syntax_understood": true,
+          "required_edge_labels": true,
+          "comment_preserved": true,
+          "svg_exists": true,
+          "svg_labels_present": true,
+          "native_validation": true,
+          "source_matches_export": true,
+          "svg_edges": true,
+          "renderer_invoked": true
+        },
+        "pass": true,
+        "details": {
+          "native_validation": "{\n  \"issues\": []\n}\n",
+          "command_invocations": 5,
+          "nodes": {
+            "docs": "Docs",
+            "etl": "ETL",
+            "embedder": "Embedder",
+            "vector": "Vector DB",
+            "app": "App",
+            "retriever": "Retriever",
+            "llm": "LLM"
+          },
+          "edges": [
+            [
+              "docs",
+              "etl"
+            ],
+            [
+              "etl",
+              "embedder"
+            ],
+            [
+              "embedder",
+              "vector"
+            ],
+            [
+              "app",
+              "retriever"
+            ],
+            [
+              "retriever",
+              "llm"
+            ],
+            [
+              "retriever",
+              "vector"
+            ]
+          ],
+          "unparsed": []
+        }
+      }
+    ],
+    "artifact_pass": true
+  },
+  {
+    "tool": "iso",
+    "task": "C",
+    "repeat": 1,
+    "client": "codex-cli 0.162.1",
+    "model": "gpt-6-astra",
+    "reasoning_effort": "medium",
+    "time_limit_per_turn": 240,
+    "turns": [
+      {
+        "stage": "C1",
+        "status": 0,
+        "seconds": 40.45
+      },
+      {
+        "stage": "C2",
+        "status": 0,
+        "seconds": 40.97
+      }
+    ],
+    "handoff": {
+      "kind": "controller label edit, not human participant",
+      "matched_labels": 1,
+      "changed": true
+    },
+    "seconds": 81.42,
+    "auth": "existing ChatGPT login; no MiniMax calls",
+    "handoff_verified": true,
+    "stages": [
+      {
+        "stage": "C1",
+        "seconds": 40.45,
+        "checks": {
+          "client_completed": true,
+          "exact_ids_labels": true,
+          "exact_directed_edges": true,
+          "syntax_understood": true,
+          "required_edge_labels": true,
+          "comment_preserved": true,
+          "svg_exists": true,
+          "svg_labels_present": true,
+          "native_validation": true,
+          "source_matches_export": true,
+          "svg_edges": true,
+          "renderer_invoked": true
+        },
+        "pass": true,
+        "details": {
+          "native_validation": "{\n  \"issues\": []\n}\n",
+          "command_invocations": 5,
+          "nodes": {
+            "user": "User",
+            "api": "API",
+            "db": "Database",
+            "cache": "Cache"
+          },
+          "edges": [
+            [
+              "user",
+              "api"
+            ],
+            [
+              "api",
+              "db"
+            ],
+            [
+              "api",
+              "cache"
+            ],
+            [
+              "cache",
+              "db"
+            ]
+          ],
+          "unparsed": []
+        }
+      },
+      {
+        "stage": "C2",
+        "seconds": 40.97,
+        "checks": {
+          "client_completed": true,
+          "exact_ids_labels": true,
+          "exact_directed_edges": true,
+          "syntax_understood": true,
+          "required_edge_labels": true,
+          "comment_preserved": true,
+          "svg_exists": true,
+          "svg_labels_present": true,
+          "native_validation": true,
+          "source_matches_export": true,
+          "svg_edges": true,
+          "renderer_invoked": true
+        },
+        "pass": true,
+        "details": {
+          "native_validation": "{\n  \"issues\": []\n}\n",
+          "command_invocations": 5,
+          "nodes": {
+            "user": "User",
+            "api": "Public API",
+            "db": "Database",
+            "cache": "Cache",
+            "monitor": "Monitor"
+          },
+          "edges": [
+            [
+              "user",
+              "api"
+            ],
+            [
+              "api",
+              "db"
+            ],
+            [
+              "api",
+              "cache"
+            ],
+            [
+              "cache",
+              "db"
+            ],
+            [
+              "api",
+              "monitor"
+            ]
+          ],
+          "unparsed": []
+        }
+      }
+    ],
+    "artifact_pass": true
+  },
+  {
+    "tool": "iso",
+    "task": "C",
+    "repeat": 2,
+    "client": "codex-cli 0.162.1",
+    "model": "gpt-6-astra",
+    "reasoning_effort": "medium",
+    "time_limit_per_turn": 240,
+    "turns": [
+      {
+        "stage": "C1",
+        "status": 0,
+        "seconds": 46.33
+      },
+      {
+        "stage": "C2",
+        "status": 0,
+        "seconds": 40.99
+      }
+    ],
+    "handoff": {
+      "kind": "controller label edit, not human participant",
+      "matched_labels": 1,
+      "changed": true
+    },
+    "seconds": 87.32,
+    "auth": "existing ChatGPT login; no MiniMax calls",
+    "handoff_verified": true,
+    "stages": [
+      {
+        "stage": "C1",
+        "seconds": 46.33,
+        "checks": {
+          "client_completed": true,
+          "exact_ids_labels": true,
+          "exact_directed_edges": true,
+          "syntax_understood": true,
+          "required_edge_labels": true,
+          "comment_preserved": true,
+          "svg_exists": true,
+          "svg_labels_present": true,
+          "native_validation": true,
+          "source_matches_export": true,
+          "svg_edges": true,
+          "renderer_invoked": true
+        },
+        "pass": true,
+        "details": {
+          "native_validation": "{\n  \"issues\": []\n}\n",
+          "command_invocations": 5,
+          "nodes": {
+            "user": "User",
+            "api": "API",
+            "db": "Database",
+            "cache": "Cache"
+          },
+          "edges": [
+            [
+              "user",
+              "api"
+            ],
+            [
+              "api",
+              "db"
+            ],
+            [
+              "api",
+              "cache"
+            ],
+            [
+              "cache",
+              "db"
+            ]
+          ],
+          "unparsed": []
+        }
+      },
+      {
+        "stage": "C2",
+        "seconds": 40.99,
+        "checks": {
+          "client_completed": true,
+          "exact_ids_labels": true,
+          "exact_directed_edges": true,
+          "syntax_understood": true,
+          "required_edge_labels": true,
+          "comment_preserved": true,
+          "svg_exists": true,
+          "svg_labels_present": true,
+          "native_validation": true,
+          "source_matches_export": true,
+          "svg_edges": true,
+          "renderer_invoked": true
+        },
+        "pass": true,
+        "details": {
+          "native_validation": "{\n  \"issues\": []\n}\n",
+          "command_invocations": 5,
+          "nodes": {
+            "user": "User",
+            "api": "Public API",
+            "db": "Database",
+            "cache": "Cache",
+            "monitor": "Monitor"
+          },
+          "edges": [
+            [
+              "user",
+              "api"
+            ],
+            [
+              "api",
+              "db"
+            ],
+            [
+              "api",
+              "cache"
+            ],
+            [
+              "cache",
+              "db"
+            ],
+            [
+              "api",
+              "monitor"
+            ]
+          ],
+          "unparsed": []
+        }
+      }
+    ],
+    "artifact_pass": true
+  },
+  {
+    "tool": "iso",
+    "task": "C",
+    "repeat": 3,
+    "client": "codex-cli 0.162.1",
+    "model": "gpt-6-astra",
+    "reasoning_effort": "medium",
+    "time_limit_per_turn": 240,
+    "turns": [
+      {
+        "stage": "C1",
+        "status": 0,
+        "seconds": 50.13
+      },
+      {
+        "stage": "C2",
+        "status": 0,
+        "seconds": 50.43
+      }
+    ],
+    "handoff": {
+      "kind": "controller label edit, not human participant",
+      "matched_labels": 1,
+      "changed": true
+    },
+    "seconds": 100.56,
+    "auth": "existing ChatGPT login; no MiniMax calls",
+    "handoff_verified": true,
+    "stages": [
+      {
+        "stage": "C1",
+        "seconds": 50.13,
+        "checks": {
+          "client_completed": true,
+          "exact_ids_labels": true,
+          "exact_directed_edges": true,
+          "syntax_understood": true,
+          "required_edge_labels": true,
+          "comment_preserved": true,
+          "svg_exists": true,
+          "svg_labels_present": true,
+          "native_validation": true,
+          "source_matches_export": true,
+          "svg_edges": true,
+          "renderer_invoked": true
+        },
+        "pass": true,
+        "details": {
+          "native_validation": "{\n  \"issues\": []\n}\n",
+          "command_invocations": 7,
+          "nodes": {
+            "user": "User",
+            "api": "API",
+            "db": "Database",
+            "cache": "Cache"
+          },
+          "edges": [
+            [
+              "user",
+              "api"
+            ],
+            [
+              "api",
+              "db"
+            ],
+            [
+              "api",
+              "cache"
+            ],
+            [
+              "cache",
+              "db"
+            ]
+          ],
+          "unparsed": []
+        }
+      },
+      {
+        "stage": "C2",
+        "seconds": 50.43,
+        "checks": {
+          "client_completed": true,
+          "exact_ids_labels": true,
+          "exact_directed_edges": true,
+          "syntax_understood": true,
+          "required_edge_labels": true,
+          "comment_preserved": true,
+          "svg_exists": true,
+          "svg_labels_present": true,
+          "native_validation": true,
+          "source_matches_export": true,
+          "svg_edges": true,
+          "renderer_invoked": true
+        },
+        "pass": true,
+        "details": {
+          "native_validation": "{\n  \"issues\": []\n}\n",
+          "command_invocations": 4,
+          "nodes": {
+            "user": "User",
+            "api": "Public API",
+            "db": "Database",
+            "cache": "Cache",
+            "monitor": "Monitor"
+          },
+          "edges": [
+            [
+              "user",
+              "api"
+            ],
+            [
+              "api",
+              "db"
+            ],
+            [
+              "api",
+              "cache"
+            ],
+            [
+              "cache",
+              "db"
+            ],
+            [
+              "api",
+              "monitor"
+            ]
+          ],
+          "unparsed": []
+        }
+      }
+    ],
+    "artifact_pass": true
+  },
+  {
+    "tool": "mermaid",
+    "task": "A",
+    "repeat": 1,
+    "client": "codex-cli 0.162.1",
+    "model": "gpt-6-astra",
+    "reasoning_effort": "medium",
+    "time_limit_per_turn": 240,
+    "turns": [
+      {
+        "stage": "A",
+        "status": 0,
+        "seconds": 65.23
+      }
+    ],
+    "handoff": null,
+    "seconds": 65.23,
+    "auth": "existing ChatGPT login; no MiniMax calls",
+    "stages": [
+      {
+        "stage": "A",
+        "seconds": 65.23,
+        "checks": {
+          "client_completed": true,
+          "exact_ids_labels": true,
+          "exact_directed_edges": true,
+          "syntax_understood": true,
+          "required_edge_labels": true,
+          "comment_preserved": true,
+          "svg_exists": true,
+          "svg_labels_present": true,
+          "svg_edges": true,
+          "renderer_invoked": true
+        },
+        "pass": true,
+        "details": {
+          "command_invocations": 4,
+          "nodes": {
+            "user": "User",
+            "api": "API",
+            "db": "Database"
+          },
+          "edges": [
+            [
+              "user",
+              "api"
+            ],
+            [
+              "api",
+              "db"
+            ]
+          ],
+          "unparsed": []
+        }
+      }
+    ],
+    "artifact_pass": true
+  },
+  {
+    "tool": "mermaid",
+    "task": "A",
+    "repeat": 2,
+    "client": "codex-cli 0.162.1",
+    "model": "gpt-6-astra",
+    "reasoning_effort": "medium",
+    "time_limit_per_turn": 240,
+    "turns": [
+      {
+        "stage": "A",
+        "status": 0,
+        "seconds": 53.59
+      }
+    ],
+    "handoff": null,
+    "seconds": 53.59,
+    "auth": "existing ChatGPT login; no MiniMax calls",
+    "stages": [
+      {
+        "stage": "A",
+        "seconds": 53.59,
+        "checks": {
+          "client_completed": true,
+          "exact_ids_labels": true,
+          "exact_directed_edges": true,
+          "syntax_understood": true,
+          "required_edge_labels": true,
+          "comment_preserved": true,
+          "svg_exists": true,
+          "svg_labels_present": true,
+          "svg_edges": true,
+          "renderer_invoked": true
+        },
+        "pass": true,
+        "details": {
+          "command_invocations": 4,
+          "nodes": {
+            "user": "User",
+            "api": "API",
+            "db": "Database"
+          },
+          "edges": [
+            [
+              "user",
+              "api"
+            ],
+            [
+              "api",
+              "db"
+            ]
+          ],
+          "unparsed": []
+        }
+      }
+    ],
+    "artifact_pass": true
+  },
+  {
+    "tool": "mermaid",
+    "task": "A",
+    "repeat": 3,
+    "client": "codex-cli 0.162.1",
+    "model": "gpt-6-astra",
+    "reasoning_effort": "medium",
+    "time_limit_per_turn": 240,
+    "turns": [
+      {
+        "stage": "A",
+        "status": 0,
+        "seconds": 60.11
+      }
+    ],
+    "handoff": null,
+    "seconds": 60.11,
+    "auth": "existing ChatGPT login; no MiniMax calls",
+    "stages": [
+      {
+        "stage": "A",
+        "seconds": 60.11,
+        "checks": {
+          "client_completed": true,
+          "exact_ids_labels": true,
+          "exact_directed_edges": true,
+          "syntax_understood": true,
+          "required_edge_labels": true,
+          "comment_preserved": true,
+          "svg_exists": true,
+          "svg_labels_present": true,
+          "svg_edges": true,
+          "renderer_invoked": true
+        },
+        "pass": true,
+        "details": {
+          "command_invocations": 4,
+          "nodes": {
+            "user": "User",
+            "api": "API",
+            "db": "Database"
+          },
+          "edges": [
+            [
+              "user",
+              "api"
+            ],
+            [
+              "api",
+              "db"
+            ]
+          ],
+          "unparsed": []
+        }
+      }
+    ],
+    "artifact_pass": true
+  },
+  {
+    "tool": "mermaid",
+    "task": "B",
+    "repeat": 1,
+    "client": "codex-cli 0.162.1",
+    "model": "gpt-6-astra",
+    "reasoning_effort": "medium",
+    "time_limit_per_turn": 240,
+    "turns": [
+      {
+        "stage": "B",
+        "status": 0,
+        "seconds": 71.69
+      }
+    ],
+    "handoff": null,
+    "seconds": 71.69,
+    "auth": "existing ChatGPT login; no MiniMax calls",
+    "stages": [
+      {
+        "stage": "B",
+        "seconds": 71.69,
+        "checks": {
+          "client_completed": true,
+          "exact_ids_labels": true,
+          "exact_directed_edges": true,
+          "syntax_understood": true,
+          "required_edge_labels": true,
+          "comment_preserved": true,
+          "svg_exists": true,
+          "svg_labels_present": true,
+          "svg_edges": true,
+          "renderer_invoked": true
+        },
+        "pass": true,
+        "details": {
+          "command_invocations": 4,
+          "nodes": {
+            "docs": "Docs",
+            "etl": "ETL",
+            "embedder": "Embedder",
+            "vector": "Vector DB",
+            "app": "App",
+            "retriever": "Retriever",
+            "llm": "LLM"
+          },
+          "edges": [
+            [
+              "docs",
+              "etl"
+            ],
+            [
+              "etl",
+              "embedder"
+            ],
+            [
+              "embedder",
+              "vector"
+            ],
+            [
+              "app",
+              "retriever"
+            ],
+            [
+              "retriever",
+              "llm"
+            ],
+            [
+              "retriever",
+              "vector"
+            ]
+          ],
+          "unparsed": []
+        }
+      }
+    ],
+    "artifact_pass": true
+  },
+  {
+    "tool": "mermaid",
+    "task": "B",
+    "repeat": 2,
+    "client": "codex-cli 0.162.1",
+    "model": "gpt-6-astra",
+    "reasoning_effort": "medium",
+    "time_limit_per_turn": 240,
+    "turns": [
+      {
+        "stage": "B",
+        "status": 0,
+        "seconds": 64.35
+      }
+    ],
+    "handoff": null,
+    "seconds": 64.35,
+    "auth": "existing ChatGPT login; no MiniMax calls",
+    "stages": [
+      {
+        "stage": "B",
+        "seconds": 64.35,
+        "checks": {
+          "client_completed": true,
+          "exact_ids_labels": true,
+          "exact_directed_edges": true,
+          "syntax_understood": true,
+          "required_edge_labels": true,
+          "comment_preserved": true,
+          "svg_exists": true,
+          "svg_labels_present": true,
+          "svg_edges": true,
+          "renderer_invoked": true
+        },
+        "pass": true,
+        "details": {
+          "command_invocations": 4,
+          "nodes": {
+            "docs": "Docs",
+            "etl": "ETL",
+            "embedder": "Embedder",
+            "vector": "Vector DB",
+            "app": "App",
+            "retriever": "Retriever",
+            "llm": "LLM"
+          },
+          "edges": [
+            [
+              "docs",
+              "etl"
+            ],
+            [
+              "etl",
+              "embedder"
+            ],
+            [
+              "embedder",
+              "vector"
+            ],
+            [
+              "app",
+              "retriever"
+            ],
+            [
+              "retriever",
+              "llm"
+            ],
+            [
+              "retriever",
+              "vector"
+            ]
+          ],
+          "unparsed": []
+        }
+      }
+    ],
+    "artifact_pass": true
+  },
+  {
+    "tool": "mermaid",
+    "task": "B",
+    "repeat": 3,
+    "client": "codex-cli 0.162.1",
+    "model": "gpt-6-astra",
+    "reasoning_effort": "medium",
+    "time_limit_per_turn": 240,
+    "turns": [
+      {
+        "stage": "B",
+        "status": 0,
+        "seconds": 107.6
+      }
+    ],
+    "handoff": null,
+    "seconds": 107.6,
+    "auth": "existing ChatGPT login; no MiniMax calls",
+    "stages": [
+      {
+        "stage": "B",
+        "seconds": 107.6,
+        "checks": {
+          "client_completed": true,
+          "exact_ids_labels": true,
+          "exact_directed_edges": true,
+          "syntax_understood": true,
+          "required_edge_labels": true,
+          "comment_preserved": true,
+          "svg_exists": true,
+          "svg_labels_present": true,
+          "svg_edges": true,
+          "renderer_invoked": true
+        },
+        "pass": true,
+        "details": {
+          "command_invocations": 4,
+          "nodes": {
+            "docs": "Docs",
+            "etl": "ETL",
+            "embedder": "Embedder",
+            "vector": "Vector DB",
+            "app": "App",
+            "retriever": "Retriever",
+            "llm": "LLM"
+          },
+          "edges": [
+            [
+              "docs",
+              "etl"
+            ],
+            [
+              "etl",
+              "embedder"
+            ],
+            [
+              "embedder",
+              "vector"
+            ],
+            [
+              "app",
+              "retriever"
+            ],
+            [
+              "retriever",
+              "llm"
+            ],
+            [
+              "retriever",
+              "vector"
+            ]
+          ],
+          "unparsed": []
+        }
+      }
+    ],
+    "artifact_pass": true
+  },
+  {
+    "tool": "mermaid",
+    "task": "C",
+    "repeat": 1,
+    "client": "codex-cli 0.162.1",
+    "model": "gpt-6-astra",
+    "reasoning_effort": "medium",
+    "time_limit_per_turn": 240,
+    "turns": [
+      {
+        "stage": "C1",
+        "status": 0,
+        "seconds": 64.43
+      },
+      {
+        "stage": "C2",
+        "status": 0,
+        "seconds": 57.52
+      }
+    ],
+    "handoff": {
+      "kind": "controller label edit, not human participant",
+      "matched_labels": 1,
+      "changed": true
+    },
+    "seconds": 121.95,
+    "auth": "existing ChatGPT login; no MiniMax calls",
+    "handoff_verified": true,
+    "stages": [
+      {
+        "stage": "C1",
+        "seconds": 64.43,
+        "checks": {
+          "client_completed": true,
+          "exact_ids_labels": true,
+          "exact_directed_edges": true,
+          "syntax_understood": true,
+          "required_edge_labels": true,
+          "comment_preserved": true,
+          "svg_exists": true,
+          "svg_labels_present": true,
+          "svg_edges": true,
+          "renderer_invoked": true
+        },
+        "pass": true,
+        "details": {
+          "command_invocations": 5,
+          "nodes": {
+            "user": "User",
+            "api": "API",
+            "db": "Database",
+            "cache": "Cache"
+          },
+          "edges": [
+            [
+              "user",
+              "api"
+            ],
+            [
+              "api",
+              "db"
+            ],
+            [
+              "api",
+              "cache"
+            ],
+            [
+              "cache",
+              "db"
+            ]
+          ],
+          "unparsed": []
+        }
+      },
+      {
+        "stage": "C2",
+        "seconds": 57.52,
+        "checks": {
+          "client_completed": true,
+          "exact_ids_labels": true,
+          "exact_directed_edges": true,
+          "syntax_understood": true,
+          "required_edge_labels": true,
+          "comment_preserved": true,
+          "svg_exists": true,
+          "svg_labels_present": true,
+          "svg_edges": true,
+          "renderer_invoked": true
+        },
+        "pass": true,
+        "details": {
+          "command_invocations": 4,
+          "nodes": {
+            "user": "User",
+            "api": "Public API",
+            "db": "Database",
+            "cache": "Cache",
+            "monitor": "Monitor"
+          },
+          "edges": [
+            [
+              "user",
+              "api"
+            ],
+            [
+              "api",
+              "db"
+            ],
+            [
+              "api",
+              "cache"
+            ],
+            [
+              "cache",
+              "db"
+            ],
+            [
+              "api",
+              "monitor"
+            ]
+          ],
+          "unparsed": []
+        }
+      }
+    ],
+    "artifact_pass": true
+  },
+  {
+    "tool": "mermaid",
+    "task": "C",
+    "repeat": 2,
+    "client": "codex-cli 0.162.1",
+    "model": "gpt-6-astra",
+    "reasoning_effort": "medium",
+    "time_limit_per_turn": 240,
+    "turns": [
+      {
+        "stage": "C1",
+        "status": 0,
+        "seconds": 63.82
+      },
+      {
+        "stage": "C2",
+        "status": 0,
+        "seconds": 96.35
+      }
+    ],
+    "handoff": {
+      "kind": "controller label edit, not human participant",
+      "matched_labels": 1,
+      "changed": true
+    },
+    "seconds": 160.17,
+    "auth": "existing ChatGPT login; no MiniMax calls",
+    "handoff_verified": true,
+    "stages": [
+      {
+        "stage": "C1",
+        "seconds": 63.82,
+        "checks": {
+          "client_completed": true,
+          "exact_ids_labels": true,
+          "exact_directed_edges": true,
+          "syntax_understood": true,
+          "required_edge_labels": true,
+          "comment_preserved": true,
+          "svg_exists": true,
+          "svg_labels_present": true,
+          "svg_edges": true,
+          "renderer_invoked": true
+        },
+        "pass": true,
+        "details": {
+          "command_invocations": 5,
+          "nodes": {
+            "user": "User",
+            "api": "API",
+            "db": "Database",
+            "cache": "Cache"
+          },
+          "edges": [
+            [
+              "user",
+              "api"
+            ],
+            [
+              "api",
+              "db"
+            ],
+            [
+              "api",
+              "cache"
+            ],
+            [
+              "cache",
+              "db"
+            ]
+          ],
+          "unparsed": []
+        }
+      },
+      {
+        "stage": "C2",
+        "seconds": 96.35,
+        "checks": {
+          "client_completed": true,
+          "exact_ids_labels": true,
+          "exact_directed_edges": true,
+          "syntax_understood": true,
+          "required_edge_labels": true,
+          "comment_preserved": true,
+          "svg_exists": true,
+          "svg_labels_present": true,
+          "svg_edges": true,
+          "renderer_invoked": true
+        },
+        "pass": true,
+        "details": {
+          "command_invocations": 4,
+          "nodes": {
+            "user": "User",
+            "api": "Public API",
+            "db": "Database",
+            "cache": "Cache",
+            "monitor": "Monitor"
+          },
+          "edges": [
+            [
+              "user",
+              "api"
+            ],
+            [
+              "api",
+              "db"
+            ],
+            [
+              "api",
+              "cache"
+            ],
+            [
+              "cache",
+              "db"
+            ],
+            [
+              "api",
+              "monitor"
+            ]
+          ],
+          "unparsed": []
+        }
+      }
+    ],
+    "artifact_pass": true
+  },
+  {
+    "tool": "mermaid",
+    "task": "C",
+    "repeat": 3,
+    "client": "codex-cli 0.162.1",
+    "model": "gpt-6-astra",
+    "reasoning_effort": "medium",
+    "time_limit_per_turn": 240,
+    "turns": [
+      {
+        "stage": "C1",
+        "status": 0,
+        "seconds": 85.77
+      },
+      {
+        "stage": "C2",
+        "status": 0,
+        "seconds": 59.23
+      }
+    ],
+    "handoff": {
+      "kind": "controller label edit, not human participant",
+      "matched_labels": 1,
+      "changed": true
+    },
+    "seconds": 145.0,
+    "auth": "existing ChatGPT login; no MiniMax calls",
+    "handoff_verified": true,
+    "stages": [
+      {
+        "stage": "C1",
+        "seconds": 85.77,
+        "checks": {
+          "client_completed": true,
+          "exact_ids_labels": true,
+          "exact_directed_edges": true,
+          "syntax_understood": true,
+          "required_edge_labels": true,
+          "comment_preserved": true,
+          "svg_exists": true,
+          "svg_labels_present": true,
+          "svg_edges": true,
+          "renderer_invoked": true
+        },
+        "pass": true,
+        "details": {
+          "command_invocations": 4,
+          "nodes": {
+            "user": "User",
+            "api": "API",
+            "db": "Database",
+            "cache": "Cache"
+          },
+          "edges": [
+            [
+              "user",
+              "api"
+            ],
+            [
+              "api",
+              "db"
+            ],
+            [
+              "api",
+              "cache"
+            ],
+            [
+              "cache",
+              "db"
+            ]
+          ],
+          "unparsed": []
+        }
+      },
+      {
+        "stage": "C2",
+        "seconds": 59.23,
+        "checks": {
+          "client_completed": true,
+          "exact_ids_labels": true,
+          "exact_directed_edges": true,
+          "syntax_understood": true,
+          "required_edge_labels": true,
+          "comment_preserved": true,
+          "svg_exists": true,
+          "svg_labels_present": true,
+          "svg_edges": true,
+          "renderer_invoked": true
+        },
+        "pass": true,
+        "details": {
+          "command_invocations": 4,
+          "nodes": {
+            "user": "User",
+            "api": "Public API",
+            "db": "Database",
+            "cache": "Cache",
+            "monitor": "Monitor"
+          },
+          "edges": [
+            [
+              "user",
+              "api"
+            ],
+            [
+              "api",
+              "db"
+            ],
+            [
+              "api",
+              "cache"
+            ],
+            [
+              "cache",
+              "db"
+            ],
+            [
+              "api",
+              "monitor"
+            ]
+          ],
+          "unparsed": []
+        }
+      }
+    ],
+    "artifact_pass": true
+  }
+]

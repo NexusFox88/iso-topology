@@ -1,0 +1,16 @@
+{
+  "client": "codex-cli 0.162.1",
+  "requested_model": "gpt-6-astra",
+  "reasoning_effort": "medium",
+  "phase": "retest",
+  "task": "T1",
+  "repeat": 3,
+  "status": 0,
+  "timeout_seconds": 240,
+  "seconds": 51.12,
+  "binary_sha256": "59119649e3b9a2b556e8db405cb8d9e46cf8d0f6870331b103397efd6165ec6a",
+  "workdir": "/evaluation/regression/retest/T1-r3",
+  "auth": "existing ChatGPT login; no MiniMax API usage",
+  "scene_exists": true,
+  "svg_exists": true
+}

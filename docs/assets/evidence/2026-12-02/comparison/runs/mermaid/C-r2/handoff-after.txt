@@ -1,0 +1,10 @@
+%% Keep this maintainer comment.
+flowchart LR
+  user["User"]
+  api["Public API"]
+  db["Database"]
+  cache["Cache"]
+  user -->|HTTPS| api
+  api -->|query| db
+  api --> cache
+  cache --> db
