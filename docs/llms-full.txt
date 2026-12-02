@@ -1594,6 +1594,19 @@ isotopo preview input.yaml ./detail.svg api
 
 Return the editable source path, SVG path, and a brief account of what was checked. Include remaining warnings. When snapshot generation is unavailable, say so and keep the SVG available for human inspection.
 
+### Continue after a human edit
+
+Choose one authoring file, such as `diagrams/first-architecture/input.yaml`.
+`topology.yaml` is an output copy, so keep the authoring path explicit in each handoff.
+
+1. Let the human finish editing in Studio and confirm the saved file contains the change.
+2. Read the authoring file from disk before the next tool call; do not reuse stale DSL from conversation history.
+3. Validate and render the latest source, then inspect the exported SVG before returning it.
+
+For example, if a human renames `API Gateway` to `Public API`, the next agent edit
+should preserve that label while adding a cache. Saving in Studio updates the
+source, while publishing the updated SVG requires another render.
+
 Use the same engine revision, source and resources for reproducible output. External images, fonts, renderer revisions and PNG backends can affect results. Repair is bounded and preserves some explicit routing intent; it is not a global layout guarantee.
 
 [Connect your first agent](../getting-started/00-onboarding.md) · [MCP arguments](./MCP.md) · [CLI contracts](../reference/cli.md)
@@ -1695,6 +1708,11 @@ A parsed document can still contain validation issues. Autosave is not a guarant
 ## Working with an agent and Studio
 
 Use one clearly named source file. Studio polls external changes when its local source is synchronized. Avoid simultaneous edits from multiple writers: this is local file synchronization, not conflict-free collaborative editing.
+
+After a human edits in Studio, the agent must reread the saved file before
+continuing. An earlier tool argument or chat message can contain stale source.
+Render again when publishing: Studio autosave does not refresh an earlier export
+directory. Keep the authoring file distinct from the generated `topology.yaml` copy.
 
 [Studio guide](../guides/studio.md) · [Agent workflow](../agent/workflow.md)
 
@@ -2214,7 +2232,25 @@ isotopo serve diagrams/first-architecture/input.yaml
 
 Open the printed local URL. Change a label in the editor and confirm the canvas updates. **In serve mode, parseable nonempty source edits automatically save to the bound file.** Keep a copy or Git commit before experimenting. See [Studio](../guides/studio.md) for dragging, undo, and layout changes.
 
-You are done when you can open the SVG, locate the source, and make one change. SVG is the static deliverable; YAML is the editable record.
+## 6. Publish the latest edit
+
+Studio saves `input.yaml`, but it does not update the earlier exported SVG.
+Stop the server with Ctrl+C, or open another terminal in the project directory,
+and render the saved source again:
+
+```bash
+isotopo render diagrams/first-architecture/input.yaml ./diagrams/first-architecture
+```
+
+Open `diagrams/first-architecture/topology.svg` and confirm your last label change
+appears. Keep `input.yaml` as the source you edit; `topology.yaml` is the copy
+written by rendering. Do not alternate between these files as competing originals.
+
+When returning to the agent, ask it to read `input.yaml` from disk before editing.
+Its earlier conversation may contain a version from before your Studio changes.
+
+You are done when the exported SVG reflects your latest change and you can locate
+the source for the next edit. SVG is the static deliverable; YAML is the editable record.
 
 <span id="give-your-agent-the-documentation" />
 
@@ -6920,6 +6956,21 @@ isotopo serve diagrams/first-architecture/input.yaml
 ```
 
 打开打印的 URL，确认图与修改正确。**serve 模式会自动保存可解析的非空源码。** 在实验性修改前保留副本或 Git 版本。
+
+## 6. 发布最新修改
+
+Studio 保存的是 `input.yaml`，不会更新之前导出的 SVG。按 Ctrl+C 停止服务器，或在项目目录另开终端，重新渲染：
+
+```bash
+isotopo render diagrams/first-architecture/input.yaml ./diagrams/first-architecture
+```
+
+打开 `diagrams/first-architecture/topology.svg`，确认最后一次标签修改已经包含在内。
+继续编辑时使用 `input.yaml`；`topology.yaml` 是渲染生成的源码副本，避免把两份文件交替当作原件。
+
+回到 Agent 时，要求它先从磁盘重新读取 `input.yaml`。聊天中的旧源码可能还没有包含你在 Studio 里的修改。
+
+完成标准：最新 SVG 包含最后一次修改，且你能找到下一次继续编辑的源文件。
 
 [Studio 使用与保存](/zh/guides/studio) · [完整工具参数（英文）](/agent/MCP) · [提供给 Agent 的文档索引](https://iso-topology.mintlify.site/llms.txt)
 

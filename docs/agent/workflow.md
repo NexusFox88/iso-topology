@@ -61,6 +61,19 @@ isotopo preview input.yaml ./detail.svg api
 
 Return the editable source path, SVG path, and a brief account of what was checked. Include remaining warnings. When snapshot generation is unavailable, say so and keep the SVG available for human inspection.
 
+### Continue after a human edit
+
+Choose one authoring file, such as `diagrams/first-architecture/input.yaml`.
+`topology.yaml` is an output copy, so keep the authoring path explicit in each handoff.
+
+1. Let the human finish editing in Studio and confirm the saved file contains the change.
+2. Read the authoring file from disk before the next tool call; do not reuse stale DSL from conversation history.
+3. Validate and render the latest source, then inspect the exported SVG before returning it.
+
+For example, if a human renames `API Gateway` to `Public API`, the next agent edit
+should preserve that label while adding a cache. Saving in Studio updates the
+source, while publishing the updated SVG requires another render.
+
 Use the same engine revision, source and resources for reproducible output. External images, fonts, renderer revisions and PNG backends can affect results. Repair is bounded and preserves some explicit routing intent; it is not a global layout guarantee.
 
 [Connect your first agent](../getting-started/00-onboarding.md) · [MCP arguments](./MCP.md) · [CLI contracts](../reference/cli.md)
