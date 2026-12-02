@@ -54,5 +54,5 @@
 - [选择格式、安排布局并检查结果](https://iso-topology.mintlify.site/zh/guides/build.md): 用 YAML、布局模式、分组、端口和主题完成常见架构图任务。
 - [在 Studio 中编辑与保存](https://iso-topology.mintlify.site/zh/guides/studio.md): 理解本地 Studio 的源码同步、自动保存、节点拖拽和静态导出。
 - [常见问题与排错](https://iso-topology.mintlify.site/zh/guides/troubleshooting.md): 解决命令找不到、版本不一致、布局遮挡、自动保存和导出失败。
-- [让 Agent 画出架构，让源码留在你手中](https://iso-topology.mintlify.site/zh/index.md): 用自然语言或文本生成等距架构图，通过可发现的工具、结构化诊断和可编辑源码持续迭代。
+- [架构图，为 Agent 而生。](https://iso-topology.mintlify.site/zh/index.md): 描述系统，生成等距 SVG，让源码持续演进。
 - [用命令行画第一张图](https://iso-topology.mintlify.site/zh/quickstart.md): 安装 isotopo，渲染一个完整 D2 场景，修改节点并保存结果。

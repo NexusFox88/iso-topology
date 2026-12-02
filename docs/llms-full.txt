@@ -7182,10 +7182,10 @@ validate 的退出码 0 表示无问题，2 表示警告，3 表示错误。rend
 
 ---
 
-## 让 Agent 画出架构，让源码留在你手中
+## 架构图，为 Agent 而生。
 Source: https://iso-topology.mintlify.site/zh
 
-用自然语言或文本生成等距架构图，通过可发现的工具、结构化诊断和可编辑源码持续迭代。
+描述系统，生成等距 SVG，让源码持续演进。
 
 <div className="iso-hero">
   <div>
