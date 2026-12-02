@@ -2,11 +2,13 @@ package compat_test
 
 import (
 	"encoding/json"
-	isotopo "github.com/MarkovWangRR/iso-topology"
 	"os"
 	"reflect"
+	"strconv"
 	"strings"
 	"testing"
+
+	isotopo "github.com/MarkovWangRR/iso-topology"
 )
 
 func TestPublicStructFields(t *testing.T) {
@@ -126,10 +128,7 @@ func TestPublicStructFields(t *testing.T) {
 				if !f.IsExported() {
 					continue
 				}
-				// Package-qualified implementation paths are not part of a field's source type.
-				typeName := strings.ReplaceAll(f.Type.String(), "isotopo.", "")
-				typeName = strings.ReplaceAll(typeName, "d2input.", "")
-				typeName = strings.ReplaceAll(typeName, "interface {}", "any")
+				typeName := publicFieldType(f.Type)
 				got = append(got, field{f.Name, typeName, string(f.Tag), f.Anonymous})
 			}
 			if !reflect.DeepEqual(got, want[name]) {
@@ -137,4 +136,30 @@ func TestPublicStructFields(t *testing.T) {
 			}
 		})
 	}
+}
+
+// Public aliases may move between internal owners; compare their source names
+// recursively while preserving external types, field order and serialization tags.
+func publicFieldType(t reflect.Type) string {
+	if t.Name() != "" {
+		if strings.HasPrefix(t.PkgPath(), "github.com/MarkovWangRR/iso-topology/internal/") {
+			return t.Name()
+		}
+		return t.String()
+	}
+	switch t.Kind() {
+	case reflect.Pointer:
+		return "*" + publicFieldType(t.Elem())
+	case reflect.Slice:
+		return "[]" + publicFieldType(t.Elem())
+	case reflect.Array:
+		return "[" + strconv.Itoa(t.Len()) + "]" + publicFieldType(t.Elem())
+	case reflect.Map:
+		return "map[" + publicFieldType(t.Key()) + "]" + publicFieldType(t.Elem())
+	case reflect.Interface:
+		if t.NumMethod() == 0 {
+			return "any"
+		}
+	}
+	return t.String()
 }

@@ -9,11 +9,17 @@ changing code. For a development setup, see [CONTRIBUTING.md](CONTRIBUTING.md).
 | Task | Start here |
 | --- | --- |
 | Public Go API and compatibility | `api_*.go`, `tests/compat/` |
-| Scene types, parsing, theme resolution | `internal/engine/dsl.go`, `parse.go`, `themes.go` |
-| Layout, lowering, isometric/plan rendering | `internal/engine/layout*.go`, `lower.go`, `render.go`, `plan*.go` |
-| Connectors, visibility, labels | `internal/engine/connector_*.go`, `spatial_*.go`, `screen_*.go` |
-| Validation, evaluation, repair | `internal/engine/validate*.go`, `planeval*.go`, `repair*.go` |
-| Source editing and field schemas | `internal/engine/editops.go`, `fields.go`, `yamledit/` |
+| Authored model, parsing, themes | `internal/model/`, `internal/input/`, `internal/style/` |
+| Scene lowering and layout | `internal/scene/`, `internal/layout/` |
+| SVG/HTML, interaction, paint order | `internal/render/` |
+| Connector routing, visibility, label placement | `internal/routing/` |
+| Validation and observed-output diagnostics | `internal/diagnostics/` |
+| Repair, composition, source edits, field schemas | `internal/editing/`, `yamledit/` |
+| Render reports with repair suggestions | `internal/engine/` (coordination only) |
+| Shared geometry, text, route quality | `internal/geometry/`, `internal/typography/`, `internal/quality/` |
+| Capability catalog and SVG inspection | `internal/catalog/`, `internal/svgdoc/` |
+| Cross-domain golden and edit regressions | `tests/integration/` |
+| Dependency direction contracts | `tests/architecture/` |
 | D2 compilation | `internal/d2input/compile.go` |
 | PNG export and external processes | `internal/raster/` |
 | Geometry primitives and icons | `iso25d/` |
@@ -25,7 +31,7 @@ changing code. For a development setup, see [CONTRIBUTING.md](CONTRIBUTING.md).
 | Product documentation and generators | `docs/`, `tools/gen-docs/`, `tools/gen-discovery/` |
 
 See [the architecture map](development/architecture.md) for data flow and the
-internal engine's navigation map. Do not import `internal/` from public clients.
+domain dependency rules. Do not import `internal/` from public clients.
 The published Go module path remains `github.com/MarkovWangRR/iso-topology`.
 The GitHub repository is `NexusFox88/iso-topology`; these identities are distinct.
 
@@ -35,7 +41,7 @@ The GitHub repository is `NexusFox88/iso-topology`; these identities are distinc
   defaults, errors, output ordering, and mutation behavior stable unless the task
   explicitly changes them. Root API functions delegate; algorithms belong inside.
 - Do not write resolved layout coordinates into the authored document during a
-  preview or diagnostic. Follow the ownership rules in `resolved_scene.go`.
+  preview or diagnostic. Follow the ownership rules in `internal/scene/resolved_scene.go`.
 - Keep world, SVG, and browser coordinates distinct. Rendered labels, routes,
   reports, and hit regions must refer to the same submitted geometry.
 - Preserve source comments and unrelated fields when editing YAML. Use the
@@ -49,6 +55,21 @@ The GitHub repository is `NexusFox88/iso-topology`; these identities are distinc
   build tags or in the appropriate boundary module.
 - Existing root type aliases retain the public source API and methods. Add or
   change an export deliberately, and update the compatibility tests with it.
+
+## Keep the domains separate
+
+Dependencies flow from orchestration to editing, diagnostics, rendering,
+routing/layout, scene/style, and shared data/geometry. `tests/architecture`
+enforces these boundaries. `internal/engine` coordinates reports with repair
+suggestions; it must not become a home for rendering or editing algorithms.
+
+Place SVG serialization in `render`, route decisions in `routing`, and pure
+shared scoring in `quality`. Share internal contracts through the lowest
+responsible owner; do not introduce reverse imports or duplicate implementations.
+Keep authored model flags private. Internal state accessors preserve the public
+struct shape; they are not new facade exports. `internal/model` deliberately
+retains the package name `isotopo` to preserve strict-decoder error text; import
+it explicitly as `model`.
 
 ## Verify the change
 
@@ -64,7 +85,7 @@ Run commands from the repository root. The complete Go suite is `go test ./...`.
 
 For focused tests and optional rasterizer/fuzz gates, see
 [testing](development/testing.md). Golden updates are intentional product changes:
-use `go test ./internal/engine -run 'TestGolden/<category>/<sample>' -update`,
+use `go test ./tests/integration -run 'TestGolden/<category>/<sample>' -update`,
 inspect the output, and never refresh all goldens to hide a regression.
 
 ## Source and generated files

@@ -1,0 +1,252 @@
+package routing
+
+import (
+	"math"
+	"strings"
+
+	"github.com/MarkovWangRR/iso-topology/internal/geometry"
+	"github.com/MarkovWangRR/iso-topology/internal/scene"
+	"github.com/MarkovWangRR/iso-topology/iso25d"
+)
+
+// AnchorResolver resolves a connector endpoint reference ("partID" or
+// "partID.anchor") to world / screen coordinates, exit normals and fan-out
+// keys. It was lifted verbatim out of injectCompositeConnectors — a family of
+// read-only closures over the parts index — so the anchor subsystem is a named,
+// independently testable unit instead of ~200 lines inline in an 800-line
+// function. All methods are pure reads of byID / tx / ty.
+type AnchorResolver struct {
+	ByID     map[string]scene.PartInfo
+	Tx, Ty   float64           // parts→screen origin translation (for screen())
+	ParentOf map[string]string // nested part ID → scene-level container ID (Fix 2)
+}
+
+func NewAnchorResolver(infos []scene.PartInfo, tx, ty float64) *AnchorResolver {
+	byID := make(map[string]scene.PartInfo, len(infos))
+	for _, p := range infos {
+		if p.Id != "" {
+			byID[p.Id] = p
+		}
+	}
+	return &AnchorResolver{ByID: byID, Tx: tx, Ty: ty, ParentOf: nil}
+}
+
+// Parse splits "partID.anchor" into (id, anchor). Bare "partID" defaults to
+// "top-mid".
+func (ar *AnchorResolver) Parse(ref string) (id, anchor string) {
+	dot := strings.Index(ref, ".")
+	if dot < 0 {
+		return ref, "top-mid"
+	}
+	return ref[:dot], ref[dot+1:]
+}
+
+// World returns the iso-world anchor coords for ref = "partID" or
+// "partID.anchor". Anchors default to the top-face centre.
+func (ar *AnchorResolver) World(ref string) (wx, wy, wz float64, ok bool) {
+	id, anchor := ar.Parse(ref)
+	p, found := ar.ByID[id]
+	if !found {
+		return 0, 0, 0, false
+	}
+	if side, fixed := FixedPortSide(anchor); fixed {
+		return contourPort(p, side)
+	}
+	wx, wy, wz = p.OffWX+p.W/2, p.OffWY+p.D/2, p.OffWZ+p.H
+	switch anchor {
+	// 2.5D ground routing: side anchors sit at the face's BOTTOM edge (z=offWZ)
+	// so connectors run along the ground plane and read as physical links rather
+	// than bridges flying over the tops. Horizontal position stays the face mid.
+	case "left-mid", "left":
+		wx, wy, wz = p.OffWX, p.OffWY+p.D/2, p.OffWZ
+	case "right-mid", "right":
+		wx, wy, wz = p.OffWX+p.W, p.OffWY+p.D/2, p.OffWZ
+	case "back-mid", "back":
+		wx, wy, wz = p.OffWX+p.W/2, p.OffWY, p.OffWZ
+	case "front-mid", "front":
+		wx, wy, wz = p.OffWX+p.W/2, p.OffWY+p.D, p.OffWZ
+	case "top-mid", "top", "center":
+		if p.Body != nil && p.Body.TopAnchor != nil {
+			a := *p.Body.TopAnchor
+			wx, wy, wz = p.OffWX+a[0], p.OffWY+a[1], p.OffWZ+a[2]
+		}
+	case "bottom-mid", "bottom":
+		wz = p.OffWZ
+	}
+	return wx, wy, wz, true
+}
+
+// Exit returns the unit outward-normal of an anchor in the iso world's (x, y)
+// ground plane. top/bottom/center have no horizontal normal — caller falls
+// back to the x-axis.
+func (ar *AnchorResolver) Exit(ref string) (dx, dy float64) {
+	_, anchor := ar.Parse(ref)
+	if side, fixed := FixedPortSide(anchor); fixed {
+		return PortDirection(side)
+	}
+	switch anchor {
+	case "left-mid", "left":
+		return -1, 0
+	case "right-mid", "right":
+		return 1, 0
+	case "back-mid", "back":
+		return 0, -1
+	case "front-mid", "front":
+		return 0, 1
+	}
+	return 1, 0
+}
+
+// BaseZ returns the part's ground level (world z of its bottom face) — the
+// height the ground-plane router walks so connectors hug the floor and read as
+// links lying on the ground, occluded by the bodies they pass behind.
+func (ar *AnchorResolver) BaseZ(ref string) float64 {
+	id, _ := ar.Parse(ref)
+	p, found := ar.ByID[id]
+	if !found {
+		return 0
+	}
+	return p.OffWZ
+}
+
+// RefineSilhouette docks cardinal ports on the actual projected body. The
+// inverse keeps the routing height fixed; this is a screen docking contract,
+// not a general physical surface-port solver. Top/centre intent is retained.
+func (ar *AnchorResolver) RefineSilhouette(ref string, wx, wy, z float64) (float64, float64) {
+	if IsFixedPortRef(ref) {
+		return wx, wy
+	}
+	id, anchor := ar.Parse(ref)
+	p, found := ar.ByID[id]
+	if !found {
+		return wx, wy
+	}
+	// The rendered curved bodies are not their world bounding boxes. Resolve
+	// cardinal ports against the actual projected union, then invert at the
+	// requested routing height. Keep top/centre anchors at the author's point.
+	if anchor == "left" || anchor == "left-mid" || anchor == "right" || anchor == "right-mid" ||
+		anchor == "front" || anchor == "front-mid" || anchor == "back" || anchor == "back-mid" {
+		switch p.Shape {
+		case "circle", "cylinder", "stored_data", "queue", "person", "custom_path", "cloud":
+			if x, y, ok := projectedBodyAnchor(p, wx, wy, z); ok {
+				return x, y
+			}
+		}
+	}
+	// v3.2.1 — prism family: bbox face-midpoints sit OUTSIDE the inscribed
+	// polygon (hexagon's left-mid is in empty canvas) or on a vertex, piling
+	// arrowheads and detaching exits. Re-anchor on the base polygon along the
+	// bbox-anchor direction.
+	if sides := scene.PrismSidesFor(p.Shape, p.Sides); sides >= 3 && (p.Shape == "triprism" || p.Shape == "hexprism" || p.Shape == "octprism") {
+		dx, dy := wx-(p.OffWX+p.W/2), wy-(p.OffWY+p.D/2)
+		ax, ay := iso25d.PrismGroundAnchor(p.W, p.D, sides, dx, dy)
+		return p.OffWX + ax, p.OffWY + ay
+	}
+
+	return wx, wy
+}
+
+func (ar *AnchorResolver) Screen(ref string) (float64, float64, bool) {
+	wx, wy, wz, ok := ar.World(ref)
+	if !ok {
+		return 0, 0, false
+	}
+	x, y := geometry.ProjectIso(wx, wy, wz)
+	return x + ar.Tx, y + ar.Ty, true
+}
+
+// SideKey normalises "id.left-mid" and "id.left" to one key so multiple
+// connectors touching the same side cluster together in the fan-out accounting.
+func (ar *AnchorResolver) SideKey(ref string) string {
+	id, anchor := ar.Parse(ref)
+	switch anchor {
+	case "left", "left-mid":
+		anchor = "left"
+	case "right", "right-mid":
+		anchor = "right"
+	case "back", "back-mid":
+		anchor = "back"
+	case "front", "front-mid":
+		anchor = "front"
+	case "top", "top-mid", "center":
+		anchor = "top"
+	case "bottom", "bottom-mid":
+		anchor = "bottom"
+	}
+	return id + "/" + anchor
+}
+
+// Auto resolves a bare ref (no ".anchor") to the side face FACING the other
+// endpoint. v3.0 — bare refs used to pin to top-mid with a hard-coded +x exit
+// normal: a target sitting to the LEFT still made the route walk +x for the
+// 24-unit stub and double back, and every spoke into a hub converged on one
+// point.
+func (ar *AnchorResolver) Auto(ref, otherRef string) string {
+	if strings.Contains(ref, ".") {
+		return ref
+	}
+	p, ok := ar.ByID[ref]
+	if !ok {
+		return ref
+	}
+	oid, _ := ar.Parse(otherRef)
+	o, ok2 := ar.ByID[oid]
+	if !ok2 {
+		return ref
+	}
+	dx := (o.OffWX + o.W/2) - (p.OffWX + p.W/2)
+	dy := (o.OffWY + o.D/2) - (p.OffWY + p.D/2)
+	if math.Abs(dx) >= math.Abs(dy) {
+		if dx >= 0 {
+			return ref + ".right"
+		}
+		return ref + ".left"
+	}
+	if dy >= 0 {
+		return ref + ".front"
+	}
+	return ref + ".back"
+}
+
+// PromoteToContainer promotes a bare ref to its scene-level container ID when
+// the other endpoint (otherID) is outside the same container. This is used for
+// the source side of a connector to ensure the route exits the boundary cleanly
+// rather than starting at the nested part's interior position and crossing
+// sibling parts. Only the source is promoted, not the destination.
+func (ar *AnchorResolver) PromoteToContainer(ref, otherRef string) string {
+	if ar.ParentOf == nil || strings.Contains(ref, ".") {
+		return ref
+	}
+	id, _ := ar.Parse(ref)
+	parentID, nested := ar.ParentOf[id]
+	if !nested {
+		return ref
+	}
+	oid, _ := ar.Parse(otherRef)
+	otherParent := ar.ParentOf[oid]
+	// Only promote when the other endpoint is outside the same container.
+	if otherParent == parentID || oid == parentID {
+		return ref
+	}
+	// Return parentID with the correct facing anchor.
+	p, ok := ar.ByID[parentID]
+	if !ok {
+		return ref
+	}
+	o, ok2 := ar.ByID[oid]
+	if !ok2 {
+		return parentID
+	}
+	dx := (o.OffWX + o.W/2) - (p.OffWX + p.W/2)
+	dy := (o.OffWY + o.D/2) - (p.OffWY + p.D/2)
+	if math.Abs(dx) >= math.Abs(dy) {
+		if dx >= 0 {
+			return parentID + ".right"
+		}
+		return parentID + ".left"
+	}
+	if dy >= 0 {
+		return parentID + ".front"
+	}
+	return parentID + ".back"
+}

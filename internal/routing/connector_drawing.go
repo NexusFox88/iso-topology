@@ -1,0 +1,215 @@
+package routing
+
+import (
+	"math"
+	"slices"
+	"sort"
+
+	"github.com/MarkovWangRR/iso-topology/internal/geometry"
+	model "github.com/MarkovWangRR/iso-topology/internal/model"
+)
+
+// ConnectorDrawing records what the SVG emitter submitted, in root SVG user
+// coordinates. A quadratic has [start, control, end]; a polyline has vertices.
+// These points are not all visible: Coverage describes only later opaque BODY
+// FILLS at the centreline, not stroke width, dashes, text, effects, overlay
+// labels, or true 3-D visibility. Paint order is observed, not certified correct.
+type ConnectorDrawing struct {
+	Kind             string                      `json:"kind"`
+	Points           [][2]float64                `json:"points"`
+	SourceRef        string                      `json:"source_ref"`
+	TargetRef        string                      `json:"target_ref"`
+	ResolvedSource   string                      `json:"resolved_source"`
+	ResolvedTarget   string                      `json:"resolved_target"`
+	ProjectionOrigin [2]float64                  `json:"projection_origin"`
+	PaintBeforePart  int                         `json:"paint_before_part"`
+	StrokeWidth      float64                     `json:"stroke_width"`
+	Arrow            [][2]float64                `json:"arrow,omitempty"` // actual overlay polygon
+	Label            *ConnectorLabel             `json:"label,omitempty"`
+	Coverage         ConnectorBodyCoverage       `json:"body_coverage"`
+	Editable         []ConnectorEditSpan         `json:"editable,omitempty"`
+	Provenance       *ConnectorProvenance        `json:"provenance,omitempty"`
+	Attachments      *ConnectorAttachments       `json:"attachments,omitempty"`
+	Spatial          *ConnectorSpatialVisibility `json:"spatial,omitempty"`
+}
+
+// ConnectorLabel is the actual rounded pill rectangle and text anchor. Its
+// Rect is the pill envelope, not glyph ink. Optional Typography supplies the
+// measured lines for a fully bound font. Arrow/label paint in the connector
+// overlay, independently of the route's PaintBeforePart.
+type ConnectorLabel struct {
+	Text       string               `json:"text"`
+	Rect       [4]float64           `json:"rect"` // x, y, width, height
+	Anchor     [2]float64           `json:"anchor"`
+	Typography *ConnectorTypography `json:"typography,omitempty"`
+}
+
+// ConnectorBodyCoverage partitions every emitted segment into ordered,
+// disjoint [T0,T1] spans. Empty OpaqueParts means no KNOWN opaque body fill,
+// not proven pixel visibility. UnresolvedParts identifies potentially relevant
+// bodies for which coverage could not be established. BoundaryError is the
+// declared polygonal curve approximation plus SVG coordinate rounding.
+type ConnectorBodyCoverage struct {
+	Scope           string               `json:"scope"`
+	BoundaryError   float64              `json:"boundary_error"`
+	Spans           []ConnectorCoverSpan `json:"spans"`
+	UnresolvedParts []string             `json:"unresolved_parts,omitempty"`
+}
+
+type ConnectorCoverSpan struct {
+	Segment     int      `json:"segment"`
+	T0          float64  `json:"t0"`
+	T1          float64  `json:"t1"`
+	OpaqueParts []string `json:"opaque_parts"` // actual painter order, no double counting
+}
+
+type ConnectorPaintPart struct {
+	Id        string
+	Region    geometry.ScreenRegion
+	Uncertain bool
+	Error     float64
+}
+
+func SvgPoints(pts [][2]float64) [][2]float64 {
+	out := make([][2]float64, len(pts))
+	for i, p := range pts {
+		out[i] = [2]float64{geometry.SvgCoord(p[0]), geometry.SvgCoord(p[1])}
+	}
+	return out
+}
+
+// ConnectorPaintLayer is also used by SVG insertion, preventing the observer
+// from maintaining a second approximation of the renderer's layer policy.
+func ConnectorPaintLayer(from, to string, indexes map[string]int, substrates int, depthSort bool) int {
+	if !depthSort {
+		return substrates
+	}
+	fi, okF := indexes[model.ConnectorTarget(from)]
+	ti, okT := indexes[model.ConnectorTarget(to)]
+	if !okF || !okT {
+		return substrates
+	}
+	return max(substrates, min(fi, ti))
+}
+
+func drawingSegments(d *ConnectorDrawing) []geometry.Quadratic {
+	if d.Kind == "quadratic" && len(d.Points) == 3 {
+		return []geometry.Quadratic{{d.Points[0], d.Points[1], d.Points[2]}}
+	}
+	var out []geometry.Quadratic
+	for i := 1; i < len(d.Points); i++ {
+		a, b := d.Points[i-1], d.Points[i]
+		out = append(out, geometry.Quadratic{a, {(a[0] + b[0]) / 2, (a[1] + b[1]) / 2}, b})
+	}
+	return out
+}
+
+func curveBounds(q geometry.Quadratic) geometry.ScreenRect {
+	r := geometry.ScreenRect{X0: q[0][0], Y0: q[0][1], X1: q[0][0], Y1: q[0][1]}
+	for _, p := range q[1:] {
+		r.X0, r.Y0 = math.Min(r.X0, p[0]), math.Min(r.Y0, p[1])
+		r.X1, r.Y1 = math.Max(r.X1, p[0]), math.Max(r.Y1, p[1])
+	}
+	return r // conservative control hull for broad phase only
+}
+
+// coverageParameters intersects the actual quadratic with every polygon
+// boundary. Collinear overlaps need the edge endpoints as cuts too; a tangent
+// alone contributes no interval of coverage.
+func coverageParameters(q geometry.Quadratic, poly [][2]float64) []float64 {
+	var out []float64
+	for i, a := range poly {
+		b := poly[(i+1)%len(poly)]
+		dx, dy := b[0]-a[0], b[1]-a[1]
+		den := dx*dx + dy*dy
+		if den < 1e-20 {
+			continue
+		}
+		cross := func(x, y float64) float64 { return x*dy - y*dx }
+		aa := cross(q[0][0]-2*q[1][0]+q[2][0], q[0][1]-2*q[1][1]+q[2][1])
+		bb := 2 * cross(q[1][0]-q[0][0], q[1][1]-q[0][1])
+		cc := cross(q[0][0]-a[0], q[0][1]-a[1])
+		roots := geometry.QuadraticRoots(aa, bb, cc)
+		if aa == 0 && bb == 0 && cc == 0 {
+			axis := 0
+			if math.Abs(dy) > math.Abs(dx) {
+				axis = 1
+			}
+			for _, p := range [][2]float64{a, b} {
+				roots = append(roots, geometry.QuadraticRoots(q[0][axis]-2*q[1][axis]+q[2][axis], 2*(q[1][axis]-q[0][axis]), q[0][axis]-p[axis])...)
+			}
+		}
+		for _, t := range roots {
+			if t <= 0 || t >= 1 {
+				continue
+			}
+			p := q.At(t)
+			u := ((p[0]-a[0])*dx + (p[1]-a[1])*dy) / den
+			if u >= -1e-10 && u <= 1+1e-10 {
+				out = append(out, t)
+			}
+		}
+	}
+	return out
+}
+
+func ObserveConnectorCoverage(d *ConnectorDrawing, parts []ConnectorPaintPart) ConnectorBodyCoverage {
+	out := ConnectorBodyCoverage{Scope: "opaque-body-fill-centerline", BoundaryError: .03, Spans: []ConnectorCoverSpan{}}
+	parts = parts[min(d.PaintBeforePart, len(parts)):]
+	for _, p := range parts {
+		out.BoundaryError = math.Max(out.BoundaryError, p.Error+.03)
+	}
+	// Move the query into the unshifted projected frame used by paint regions.
+	for segment, original := range drawingSegments(d) {
+		q := original
+		for i := range q {
+			q[i][0] -= d.ProjectionOrigin[0]
+			q[i][1] -= d.ProjectionOrigin[1]
+		}
+		ts := []float64{0, 1}
+		var relevant []ConnectorPaintPart
+		bounds := curveBounds(q)
+		for _, p := range parts {
+			// Unresolved geometry currently lacks a trustworthy outer coverage
+			// bound. Keep its identity, even if that conservatively overreports.
+			if p.Uncertain && !slices.Contains(out.UnresolvedParts, p.Id) {
+				out.UnresolvedParts = append(out.UnresolvedParts, p.Id)
+			}
+			hit := false
+			for _, poly := range p.Region {
+				if len(poly) < 3 {
+					continue
+				}
+				pb := geometry.RegionBounds(geometry.ScreenRegion{poly})
+				if pb.X1 < bounds.X0 || pb.X0 > bounds.X1 || pb.Y1 < bounds.Y0 || pb.Y0 > bounds.Y1 {
+					continue
+				}
+				hit = true
+				ts = append(ts, coverageParameters(q, poly)...)
+			}
+			if hit {
+				relevant = append(relevant, p)
+			}
+		}
+		sort.Float64s(ts)
+		for i := 1; i < len(ts); i++ {
+			lo, hi := ts[i-1], ts[i]
+			if hi-lo < 1e-12 {
+				continue
+			}
+			ids := []string{}
+			for _, p := range relevant {
+				if p.Region.Contains(q.At((lo+hi)/2)) && !slices.Contains(ids, p.Id) {
+					ids = append(ids, p.Id)
+				}
+			}
+			n := len(out.Spans)
+			if n > 0 && out.Spans[n-1].Segment == segment && slices.Equal(out.Spans[n-1].OpaqueParts, ids) {
+				out.Spans[n-1].T1 = hi
+			} else {
+				out.Spans = append(out.Spans, ConnectorCoverSpan{segment, lo, hi, ids})
+			}
+		}
+	}
+	return out
+}

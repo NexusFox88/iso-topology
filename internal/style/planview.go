@@ -1,0 +1,43 @@
+package style
+
+import (
+	"fmt"
+
+	"github.com/MarkovWangRR/iso-topology/internal/geometry"
+)
+
+const (
+	PlanPad       = 28.0 // breathing margin around the content bbox (px)
+	PlanRadius    = 6.0
+	PlanFontTitle = 13.0
+	PlanFontLabel = 11.0
+)
+
+func PlanLineW(r geometry.PlanRect) float64 {
+	if r.Container {
+		return 1.4
+	}
+	return 1.2
+}
+
+// PlanIsDark reports whether a colour is dark enough to want light ink on top
+// (relative luminance < 0.5). Non-hex inputs default to light (false).
+func PlanIsDark(hex string) bool {
+	r, g, b, ok := ParseHex6(hex)
+	if !ok {
+		return false
+	}
+	lum := (0.2126*float64(r) + 0.7152*float64(g) + 0.0722*float64(b)) / 255
+	return lum < 0.5
+}
+
+func ParseHex6(s string) (r, g, b int, ok bool) {
+	if len(s) != 7 || s[0] != '#' {
+		return 0, 0, 0, false
+	}
+	var v int
+	if _, err := fmt.Sscanf(s[1:], "%06x", &v); err != nil {
+		return 0, 0, 0, false
+	}
+	return v >> 16 & 0xff, v >> 8 & 0xff, v & 0xff, true
+}

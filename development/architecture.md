@@ -1,92 +1,122 @@
 # Architecture and ownership
 
-iso-topology turns authored YAML, JSON, or D2 into a rendered scene, an editable
-source document, and diagnostics. The CLI, MCP server, and Studio use the same
-library pipeline. The source document remains the user's durable artifact.
+iso-topology turns authored YAML, JSON, or D2 into rendered diagrams, editable
+source, and diagnostics. The Go library, CLI, MCP server, and Studio share one
+pipeline. The authored source remains the user's durable artifact.
 
-## Package boundaries
+## Domain boundaries
 
-```text
-cmd/isotopo       cmd/isotopo-mcp       external Go clients
-      \                  |                  /
-                  root isotopo API
-                  /       |       \
- internal/d2input   internal/engine   internal/raster
-                         |
-       iso25d · textmetrics · yamledit · studio · themes
+The root `api_*.go` files preserve the public Go API. They delegate directly to
+the owning domain. `internal/engine` contains only report orchestration: it joins
+rendered results, diagnostics, and repair suggestions. Domain packages never
+import that coordinator.
+
+```mermaid
+flowchart TD
+    Clients[Go clients / CLI / MCP / Studio] --> API[Root public API]
+    API --> Engine[engine: report coordination]
+    API --> Editing[editing: source changes and repair]
+    API --> Diagnostics[diagnostics: validation and evaluation]
+    API --> Render[render: SVG / HTML / interaction]
+    Engine --> Editing
+    Engine --> Diagnostics
+    Engine --> Render
+    Editing --> Diagnostics
+    Diagnostics --> Render
+    Render --> Routing[routing: connector and label geometry]
+    Render --> Layout[layout: positions and graph solving]
+    Routing --> Quality[quality: pure scoring]
+    Layout --> Scene[scene: lowering and geometry observation]
+    Routing --> Scene
+    Quality --> Scene
+    Scene --> Foundations[model / style / geometry / typography]
 ```
 
-The engine also uses `internal/d2input` for D2 input and graph layout. Raster
-integration tests exercise the engine's SVG through `internal/raster`; scene
-geometry itself does not require a rasterizer.
+The diagram shows the main dependency direction, not every utility import.
+`tests/architecture` checks explicit allowed internal imports, including files
+behind native and WASM build tags.
 
-| Module | Owns | Must not own |
-| --- | --- | --- |
-| Root `api_*.go` | Public signatures, aliases, compatibility binding | Layout or rendering algorithms |
-| `internal/engine` | Authored scene model, scene resolution, rendering, diagnostics, editing | CLI dispatch and HTTP request handling |
-| `internal/d2input` | D2 compiler and layout adapter | Studio state or source file saves |
-| `internal/raster` | Rasterizer discovery, subprocesses, PNG cropping | Scene layout decisions |
-| `iso25d` | Primitive geometry, projection, icons | CLI/MCP transport |
-| `textmetrics` | Fonts, measured text geometry | Browser UI state |
-| `yamledit` | Source-preserving YAML edits | Diagram rendering |
-| `studio`, `themes` | Embedded assets at their existing source paths | Importing the engine |
-| `cmd/isotopo` | Flags, commands, file I/O, local HTTP endpoints | Duplicating core algorithms |
+| Package | Responsibility and entry points |
+| --- | --- |
+| `internal/model` | Authored document/DSL, options, tokens, issues, private authored/generated state |
+| `internal/input` | `LoadInput`, `Parse`, D2 translation and input normalization |
+| `internal/style` | Theme resolution, flattening style into primitives, icon loading, role binding |
+| `internal/catalog` | Capability discovery from accepted input and style contracts |
+| `internal/geometry` | Projection and numeric primitives, clipping, intersection, bounds |
+| `internal/typography` | Measured text blocks and shared screen-label records |
+| `internal/svgdoc` | SVG scanning and output inspection utilities |
+| `internal/scene` | Lowering groups/stacks, offsets, tree walking, scene cloning and body/content observations |
+| `internal/layout` | Graph layout, force/ELK adapters and resolved positions |
+| `internal/quality` | Pure plan scoring and shared defect records used by routing and diagnostics |
+| `internal/routing` | Anchors, ports, connector paths, visibility, provenance, label placement, route refinement |
+| `internal/render` | SVG serialization, compositing, plan/isometric assembly, HTML, interaction models |
+| `internal/diagnostics` | Structural validation, lint, readability, overlap, fit and route evaluation |
+| `internal/editing` | Source operations, field schemas, repair, composition, source-preserving patches |
+| `internal/engine` | `BuildRenderReport`, `RenderSceneWithReport`: report and repair coordination |
+| `internal/d2input` | D2 compiler/layout adapter |
+| `internal/raster` | Rasterizer discovery, subprocesses and PNG cropping |
 
-The module path remains `github.com/MarkovWangRR/iso-topology` for existing Go
-consumers. The repository lives at `github.com/NexusFox88/iso-topology`.
+Rendering consumes routing decisions; routing never emits SVG markup or imports
+rendering. Shared plan scores live in `quality` because route acceptance and
+user-facing diagnostics need the same math. Diagnostics can observe rendered
+geometry but cannot invoke source edits. Repair and report orchestration sit
+above diagnostics, which avoids a render/diagnose/repair dependency cycle.
 
-## Follow a scene through the engine
+An internal exported helper is not a new public Go API. Only deliberate aliases
+and forwarders in the root facade expose a contract to external callers. Avoid
+adding a facade alias merely to make tests convenient.
 
-1. `load.go`, `parse.go`, and `translate.go` turn input into a `Document`.
-   YAML/JSON normalization and named-theme resolution happen during parsing;
-   D2 first passes through `internal/d2input`.
-2. `resolved_scene.go`, `layout*.go`, and `lower.go` resolve layout and expand
-   groups/stacks without baking preview coordinates into the authored document.
-3. `render.go` and `planview.go` choose the projection. `flatten.go` and `iso25d`
-   produce primitives; `inject*.go`, `connector_*.go`, `spatial_*.go`, and
-   `screen_*.go` assemble connectors, visibility, and text.
-4. `scene_result.go` returns submitted SVG and associated geometry.
-   `RenderSceneWithInteraction` includes the interaction model;
-   `RenderSceneWithReport` associates diagnostics with observed output.
+## Follow a scene
+
+1. `input` builds a `model.Document` from YAML, JSON, or D2. Theme resolution uses
+   `style`; D2 parsing uses `d2input`.
+2. `scene` expands groups/stacks and resolves local geometry; `layout` solves
+   graph positions. Preview operations must not bake resolved coordinates into
+   authored input. See `internal/scene/resolved_scene.go` and the clone helpers.
+3. `render` selects plan or isometric assembly. It calls `routing` for connectors,
+   visibility, and text placement, then serializes the submitted geometry.
+4. `RenderSceneWithInteraction` returns SVG with its interaction model.
+   `engine.RenderSceneWithReport` adds diagnostics and repair suggestions.
    Some body/content diagnostic resolvers remain separate: do not assume every
    report field comes from one fully unified geometry pass.
-5. `editops.go`, `route_edit.go`, `fields.go`, and `repair_source.go` apply
-   source-aware edits. `yamledit` preserves comments and unrelated YAML.
-6. `output.go` builds self-contained HTML using embedded `studio/` assets and
-   creates per-part source fragments. CLI commands write the exported files.
+5. `editing` changes authored source through `yamledit`, preserving comments and
+   unrelated fields. It uses diagnostics to evaluate repair candidates.
+6. `render` builds self-contained HTML with the embedded `studio` assets. CLI
+   commands own file I/O; `raster` owns external rasterizer processes.
 
-## CLI navigation
+## Compatibility details
 
-- `main.go`: command dispatch and process exit behavior.
-- `flags.go`: flag state, parsing, usage text.
-- `render.go`: render, preview, and snapshot commands.
-- `diagnostics.go`: validate, evaluate, repair, capabilities.
-- `files.go`: source loading, classification, and file writes.
-- `serve.go`: Studio routes, submitted-source rendering, disk read/write.
+The published module path remains `github.com/MarkovWangRR/iso-topology`; the
+repository is `github.com/NexusFox88/iso-topology`. Existing imports do not change.
+Root aliases retain signatures, fields, tags, and method sets. The mutable
+`RoleNames` variable remains bound to `style` through the facade so assigning a
+new slice still affects validation and capability discovery.
 
-These files remain one command package. This keeps the existing flag lifecycle
-and command behavior intact while making the HTTP surface easy to locate.
+`internal/model` retains the declared package name `isotopo` because the strict
+YAML decoder includes it in error messages. Import it explicitly as `model`.
+Authored/generated flags remain private fields. Internal pointer accessors allow
+owners to share that state without changing public structs or serialization.
+The existing private geometric type names are retained behind internal aliases.
 
-## Why the engine remains one package
+## CLI and resource ownership
 
-The renderer has tightly connected layout, projection, routing, occlusion, and
-text-placement calculations. This refactor separates its public interface and
-independent adapters; it does not pretend these calculations are independent
-packages. Prefixes such as `connector_`, `plan_`, and `spatial_` identify their
-current implementation families.
+`cmd/isotopo/main.go` dispatches commands; `flags.go` parses options; `render.go`
+handles render/preview/snapshot; `diagnostics.go` handles evaluation and repair;
+`files.go` owns file operations; `serve.go` owns the Studio HTTP API. The command
+package uses the public library rather than duplicating domain algorithms.
 
-Further extraction should start with a concrete input/output contract and a
-one-way dependency graph. Do not export private helpers merely to move files,
-or introduce packages that import each other. Keep geometry and its regression
-tests together. Preserve the public facade and run the compatibility suite.
+`iso25d` owns primitive geometry and icons; `textmetrics` owns font measurement;
+`yamledit` owns YAML surgery. `studio/assets.go` and `themes/assets.go` embed files
+at their source locations. Builds do not depend on a checkout at runtime.
 
-## Test ownership and resources
+## Test ownership
 
-White-box engine tests live beside the engine. Their `TestMain` changes only the
-package test process's working directory to the repository root, preserving
-existing `samples/` fixture paths and golden-update destinations. Production
-code never changes directory. External client contracts live in `tests/compat`.
+Domain tests live beside the relevant package. Tests that exercise several
+stages, shared scene fixtures, source-edit sequences, raster output, and golden
+SVGs live in `tests/integration`. `tests/compat` exercises the public client
+surface; `tests/architecture` prevents reverse dependencies.
 
-`studio/assets.go` and `themes/assets.go` own `go:embed` at the resource source
-locations. There are no copied asset trees or runtime dependencies on the
-checkout. The embedded assets ship in CLI and MCP builds as before.
+Migrated fixture suites use a package `TestMain` to set only the test process's
+working directory to the repository root, preserving sample paths and golden
+update destinations. Production code never changes directory. All original
+regression entry points are retained; sample and golden baselines are unchanged.

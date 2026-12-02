@@ -4,13 +4,14 @@ package compat_test
 
 import (
 	"context"
+	"reflect"
+	"strings"
+	"testing"
+
 	isotopo "github.com/MarkovWangRR/iso-topology"
 	"github.com/MarkovWangRR/iso-topology/iso25d"
 	"gopkg.in/yaml.v3"
 	"oss.terrastruct.com/d2/d2target"
-	"reflect"
-	"strings"
-	"testing"
 )
 
 var (

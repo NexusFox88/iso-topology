@@ -34,6 +34,12 @@ using that interface; add implementation inside the owning module. The root
 aliases and forwarding functions preserve existing source imports, signatures,
 and method sets. Do not start a second implementation in a facade function.
 
+Choose the owning domain before adding code: `layout` resolves positions,
+`routing` resolves connector geometry and label placement, `render` emits output,
+`diagnostics` evaluates it, and `editing` changes authored source. Shared scene
+and geometry contracts sit below those domains. See the architecture map for
+the enforced dependency direction and integration-test locations.
+
 ## Before submitting
 
 ```sh

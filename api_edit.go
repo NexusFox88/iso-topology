@@ -1,7 +1,7 @@
 package isotopo
 
 import (
-	engine "github.com/MarkovWangRR/iso-topology/internal/engine"
+	editing "github.com/MarkovWangRR/iso-topology/internal/editing"
 )
 
 // ApplyOp applies a direct-manipulation edit to DSL text and re-renders it:
@@ -10,14 +10,14 @@ import (
 // is a pure function of (format, src, op). err is non-nil only when the op
 // itself can't be applied (e.g. the target id isn't in the source).
 func ApplyOp(format string, src []byte, op EditOp) ([]byte, string, []Issue, error) {
-	return engine.ApplyOp(format, src, op)
+	return editing.ApplyOp(format, src, op)
 }
 
 // ApplyOpText applies an edit and returns ONLY the rewritten DSL text — the
 // comment-preserving transform, without rendering. Embedders that render
 // separately (or with a non-default layout engine) use this.
 func ApplyOpText(format string, src []byte, op EditOp) ([]byte, error) {
-	return engine.ApplyOpText(format, src, op)
+	return editing.ApplyOpText(format, src, op)
 }
 
 // ApplyReadableProfile turns a scene into a legibility-first "documentation"
@@ -35,22 +35,22 @@ func ApplyOpText(format string, src []byte, op EditOp) ([]byte, error) {
 //   - A canvas padding floor gives the scene breathing room.
 //
 // Contrast auto-repair (#8) still runs in the normal render path on top of this.
-func ApplyReadableProfile(doc *Document) { engine.ApplyReadableProfile(doc) }
+func ApplyReadableProfile(doc *Document) { editing.ApplyReadableProfile(doc) }
 
 // ComposeScene aligns off-track parts in every composite node of the doc,
 // mutating offsets in place. Returns a human/agent-readable fix list in the
 // RepairAndReport style.
-func ComposeScene(doc *Document) []string { return engine.ComposeScene(doc) }
+func ComposeScene(doc *Document) []string { return editing.ComposeScene(doc) }
 
 // same detail form. Stateless: a pure function of (format, src, kind, id, ci).
 func Fields(format string, src []byte, kind string, id string, ci int) ([]Field, error) {
-	return engine.Fields(format, src, kind, id, ci)
+	return editing.Fields(format, src, kind, id, ci)
 }
 
 // LocalizeFields returns a copy of fs with the visible copy localized for the
 // Studio UI language. lang=="zh" translates everything; otherwise the English
 // group keys are tidied into friendly titles. The input is not mutated.
-func LocalizeFields(fs []Field, lang string) []Field { return engine.LocalizeFields(fs, lang) }
+func LocalizeFields(fs []Field, lang string) []Field { return editing.LocalizeFields(fs, lang) }
 
 // MarkRepairable flags every issue in `before` that no longer appears in
 // `after` (the validation of a repaired clone) as auto-repairable, so agents
@@ -58,7 +58,7 @@ func LocalizeFields(fs []Field, lang string) []Field { return engine.LocalizeFie
 // (and is already auto-fixed at render time)" apart from issues that need a
 // hand edit. Matching is exact on severity+path+message.
 func MarkRepairable(before []Issue, after []Issue) []Issue {
-	return engine.MarkRepairable(before, after)
+	return editing.MarkRepairable(before, after)
 }
 
 // RenderSource validates and renders a DSL document to one topology SVG. Parse
@@ -67,7 +67,7 @@ func MarkRepairable(before []Issue, after []Issue) []Issue {
 // The layout engine is the default (dagre); d2 auto-layout honours it, YAML/JSON
 // have no layout step.
 func RenderSource(format string, src []byte) (string, []Issue, error) {
-	return engine.RenderSource(format, src)
+	return editing.RenderSource(format, src)
 }
 
 // RepairAndReport runs the projection-repair loop and returns the iteration
@@ -75,7 +75,7 @@ func RenderSource(format string, src []byte) (string, []Issue, error) {
 // vanished, overlap pairs that were separated). Side-effect-free measurement:
 // the defect snapshots are taken via the clone-based detectors. This is the L1
 // "what I fixed" report of the agent-loop harness plan.
-func RepairAndReport(doc *Document) (int, []string) { return engine.RepairAndReport(doc) }
+func RepairAndReport(doc *Document) (int, []string) { return editing.RepairAndReport(doc) }
 
 // RepairScene is the Phase-1 projection-repair loop (docs/design/layout-engine-
 // master-plan.md): it measures the rendered scene and locally repairs the
@@ -93,7 +93,7 @@ func RepairAndReport(doc *Document) (int, []string) { return engine.RepairAndRep
 // It is a strict no-op on an already-clean scene (0 iterations, byte-identical
 // output), so it is safe to run unconditionally. Returns the doc and iteration
 // count.
-func RepairScene(doc *Document) (*Document, int) { return engine.RepairScene(doc) }
+func RepairScene(doc *Document) (*Document, int) { return editing.RepairScene(doc) }
 
 // RepairSource runs the projection-repair loop (RepairScene) against the
 // document parsed from src and persists the repairs BACK into the source text,
@@ -115,10 +115,10 @@ func RepairScene(doc *Document) (*Document, int) { return engine.RepairScene(doc
 // Returns the new source (== src when nothing needed repair), the fix list
 // from RepairAndReport, and an error only for parse/apply failures.
 func RepairSource(lang string, src []byte) ([]byte, []string, error) {
-	return engine.RepairSource(lang, src)
+	return editing.RepairSource(lang, src)
 }
 
 // RepairSourceWithOptions is RepairSource with pass selection.
 func RepairSourceWithOptions(lang string, src []byte, opts RepairOptions) ([]byte, []string, error) {
-	return engine.RepairSourceWithOptions(lang, src, opts)
+	return editing.RepairSourceWithOptions(lang, src, opts)
 }

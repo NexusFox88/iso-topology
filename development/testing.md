@@ -2,7 +2,8 @@
 
 Run all commands from the repository root. The checks use the same commands as
 CI. Do not treat `go test .` as a full suite: the root now contains the library
-facade, while renderer tests live in `internal/engine`.
+facade, while domain tests live beside their packages and cross-domain regressions live
+in `tests/integration`.
 
 ## Standard gates
 
@@ -36,10 +37,10 @@ regeneration fails. Site source and discovery output belong in the same commit.
 
 ```sh
 # Layout or connector work
-go test ./internal/engine -run 'Test(Layout|Connector|IsoRoute|Plan)' -count=1
+go test ./internal/layout ./internal/routing ./tests/integration -run 'Test(Layout|Connector|IsoRoute|Plan)' -count=1
 
 # A single golden scene, without changing its baseline
-go test ./internal/engine -run '^TestGolden/topology/ai-platform$' -count=1
+go test ./tests/integration -run '^TestGolden/topology/ai-platform$' -count=1
 
 # Public client compatibility and CLI transport
 go test ./tests/compat ./cmd/isotopo ./cmd/isotopo-mcp -count=1
@@ -59,7 +60,7 @@ but those do not substitute for the real-browser suite.
 leave them unchanged. For an intentional visual change:
 
 ```sh
-go test ./internal/engine -run '^TestGolden/topology/<name>$' -update
+go test ./tests/integration -run '^TestGolden/topology/<name>$' -update
 ```
 
 Inspect the SVG (and a raster image when needed), review the baseline diff, then
@@ -76,7 +77,7 @@ The release gate also fuzzes the edit engine:
 FUZZTIME=60s scripts/release-regression.sh
 ```
 
-It runs `FuzzEditSession` in `internal/engine`. Fuzzing complements the fixed edit
+It runs `FuzzEditSession` in `tests/integration`. Fuzzing complements the fixed edit
 matrix and sequence regressions; it does not replace them.
 
 ## Public API compatibility
@@ -87,3 +88,11 @@ repository reorganization: 78 function signatures, 97 types, 9 constants, and
 the pre-refactor snapshot. The suite also checks `Document.Scene`, source round-tripping, and mutable
 role configuration through the public package. Keep clients importing the root
 package; do not bypass the compatibility surface with internal imports.
+
+## Architecture contracts
+
+`tests/architecture` enforces the direction of internal dependencies. Layout and
+routing cannot import rendering, diagnostics cannot import editing, and no
+domain can import the report coordinator. A new internal package must declare
+its dependency boundary in this test and in the architecture map. The check
+reads native and WASM source files, so build tags cannot hide an upward edge.
