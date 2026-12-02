@@ -118,3 +118,22 @@ func TestBackgroundPaintStrokeIsolation(t *testing.T) {
 		})
 	}
 }
+
+// Inline SVG IDs share a document namespace, even across nested <svg> roots.
+// Different grid viewports must not accidentally resolve each other's clips.
+func TestCanvasGridInlineIsolation(t *testing.T) {
+	left, _ := svgdoc.CanvasGrid("grid", "#708090", 34.64, 20, 0, 0, 60, 100)
+	right, _ := svgdoc.CanvasGrid("grid", "#708090", 34.64, 20, 0, 0, 140, 100)
+	head := `<svg xmlns="http://www.w3.org/2000/svg" width="200" height="100"><rect width="200" height="100" fill="white"/>`
+	combined := spatialRaster(t, head+`<svg width="60" height="100">`+left+`</svg><svg x="60" width="140" height="100">`+right+`</svg></svg>`, 1)
+	isolated := spatialRaster(t, `<svg xmlns="http://www.w3.org/2000/svg" width="140" height="100"><rect width="140" height="100" fill="white"/>`+right+`</svg>`, 1)
+	for y := 0; y < 100; y++ {
+		for x := 0; x < 140; x++ {
+			a, b, c, d := combined.At(x+60, y).RGBA()
+			e, f, g, h := isolated.At(x, y).RGBA()
+			if a != e || b != f || c != g || d != h {
+				t.Fatalf("neighboring SVG changed grid pixel at %d,%d", x, y)
+			}
+		}
+	}
+}

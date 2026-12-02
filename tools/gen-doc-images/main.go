@@ -67,6 +67,9 @@ func renderExample(e Example) (string, []iso.ConnectorRoute, error) {
 		return "", nil, fmt.Errorf("no scene")
 	}
 	svg, routes := iso.RenderWithRouteInfo(d.Scene(), d.Theme, d.Canvas, d.Annotations)
+	if err := auditSVG(svg); err != nil {
+		return svg, routes, err
+	}
 	if len(routes) != len(d.Scene().Connectors) {
 		return svg, routes, fmt.Errorf("lost connectors: got %d, want %d", len(routes), len(d.Scene().Connectors))
 	}

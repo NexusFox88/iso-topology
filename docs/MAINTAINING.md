@@ -186,6 +186,9 @@ image. The homepage dimensions must preserve the generated SVG aspect ratio.
 
 Acceptance has independent layers:
 
+- Parse the final SVG and reject duplicate IDs, unresolved local paint/clip
+  references, invalid viewports, tiled canvas grounds, and background/clip
+  rectangles that no longer cover the final viewBox.
 - Every authored connector must be emitted, retain its named endpoint instances,
   and keep its arrow tip attached. More than 1 SVG unit of opaque-body coverage
   fails the maintained gallery's gate.
@@ -194,6 +197,10 @@ Acceptance has independent layers:
   route samples and no unexplained gap longer than 8 pixels. Intentional label
   pills are excluded, but a label hiding the entire line fails. This catches
   effects and final composition defects that geometric metadata can miss.
+- Remove each arrow independently while retaining its terminal line. Its
+  projected bounds must still contribute visible pixels at every review size;
+  otherwise a visible line could conceal an invisible or occluded arrow in
+  the combined connector check. Review metrics include `ArrowPixels`.
 - Inspect every `576.png`, plus narrow and full-size views for dense scenes.
   Check labels, arrow direction, grouping, body order and contrast. A passing
   automated gate does not certify that all text is comfortable at thumbnail size;
@@ -206,7 +213,10 @@ paste an untracked raster export into a documentation page. Studio screenshots
 must be recaptured from the current local app when the displayed UI or sample
 changes, then visually reviewed separately.
 
-Some embedded file-preview surfaces can display repeating grid seams in SVG
-that do not appear in a browser or the exported PNG. Compare both before
-changing topology geometry. Example pages provide a PNG fallback for those
-viewers. Do not mistake screenshot artifacts for authored connections.
+Canvas grounds are painted once, with continuous grid vectors covering the
+final viewport. Keep this SVG portability fix intact: do not reintroduce opaque
+pattern tiles or accept a PNG-only workaround for a broken SVG. Check the
+original SVG in the reporting previewer as well as a browser. The native Codex
+window may be unavailable to automation; document that limitation explicitly.
+Historical evaluation images remain immutable evidence and are reviewed as
+recorded output, not silently replaced by current renderer output.

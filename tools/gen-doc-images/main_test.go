@@ -82,3 +82,21 @@ func TestInventoryRejectsUnmanagedAssets(t *testing.T) {
 		t.Fatal(err)
 	}
 }
+
+func TestArrowVisibilityCannotBorrowNeighboringRouteInk(t *testing.T) {
+	base := image.NewRGBA(image.Rect(0, 0, 130, 30))
+	for x := 10; x <= 110; x++ {
+		base.Set(x, 10, color.RGBA{0, 255, 0, 255})
+	}
+	d := healthyRoute().Drawing
+	if arrowInk(base, base, d.Arrow, [2]float64{}, 1) != 0 {
+		t.Fatal("the visible route hid an invisible arrow")
+	}
+	full := image.NewRGBA(base.Bounds())
+	copy(full.Pix, base.Pix)
+	full.Set(104, 8, color.RGBA{0, 255, 0, 255})
+	full.Set(104, 12, color.RGBA{0, 255, 0, 255})
+	if arrowInk(full, base, d.Arrow, [2]float64{}, 1) != 2 {
+		t.Fatal("visible arrow wings were not measured independently")
+	}
+}

@@ -144,6 +144,7 @@ func reviewExample(e Example, svg string, routes []iso.ConnectorRoute, dir strin
 		Width, Connector int
 		VisibleFraction  float64
 		LongestGap       int
+		ArrowPixels      int
 	}
 	var metrics []metric
 	for _, width := range []int{320, 576, 1600} {
@@ -186,6 +187,7 @@ func reviewExample(e Example, svg string, routes []iso.ConnectorRoute, dir strin
 			// The arrow covers the terminal stroke by design. Remove the
 			// matching submitted polygon as well, so that overlap is measured
 			// as visible connector ink instead of a false terminal gap.
+			arrowPixels := 0
 			if a := r.Drawing.Arrow; len(a) == 3 {
 				points := fmt.Sprintf("%.2f,%.2f %.2f,%.2f %.2f,%.2f", a[0][0], a[0][1], a[1][0], a[1][1], a[2][0], a[2][1])
 				arrow := regexp.MustCompile(`<polygon points="` + regexp.QuoteMeta(points) + `"[^>]*/>`)
@@ -193,6 +195,20 @@ func reviewExample(e Example, svg string, routes []iso.ConnectorRoute, dir strin
 					return fmt.Errorf("%s connector %d: arrow missing or ambiguous", name, r.Index)
 				}
 				without = arrow.ReplaceAllString(without, "")
+				// Independently remove ONLY the arrow. A visible terminal
+				// segment must not let an occluded arrow pass the route check.
+				arrowPath := filepath.Join(folder, "without-arrow.png")
+				if err := raster(arrow.ReplaceAllString(svg, ""), arrowPath, width, args); err != nil {
+					return err
+				}
+				noArrow, err := decodePNG(arrowPath)
+				if err != nil {
+					return err
+				}
+				arrowPixels = arrowInk(full, noArrow, a, [2]float64{x, y}, float64(width)/w)
+				if arrowPixels == 0 {
+					return fmt.Errorf("%s at %dpx, connector %d: arrow has no visible ink", name, width, r.Index)
+				}
 			}
 
 			scratch := filepath.Join(folder, "without.png")
@@ -204,14 +220,38 @@ func reviewExample(e Example, svg string, routes []iso.ConnectorRoute, dir strin
 				return err
 			}
 			fraction, gap := pixelCoverage(full, base, r.Drawing, [2]float64{x, y}, float64(width)/w)
-			metrics = append(metrics, metric{width, r.Index, fraction, gap})
+			metrics = append(metrics, metric{width, r.Index, fraction, gap, arrowPixels})
 			if fraction < .85 || gap > 8 {
 				return fmt.Errorf("%s at %dpx, connector %d: visible fraction %.2f, gap %dpx", name, width, r.Index, fraction, gap)
 			}
 		}
 	}
 	_ = os.Remove(filepath.Join(folder, "without.png"))
+	_ = os.Remove(filepath.Join(folder, "without-arrow.png"))
 	b, _ := json.MarshalIndent(metrics, "", "  ")
 	write(filepath.Join(folder, "visibility.json"), append(b, '\n'))
 	return nil
+}
+
+// Count actual arrow contribution in its projected bounding box. The baseline
+// keeps the route itself, so adjacent line ink cannot hide a missing arrow.
+func arrowInk(full, without image.Image, arrow [][2]float64, origin [2]float64, scale float64) int {
+	if len(arrow) != 3 {
+		return 0
+	}
+	left, top, right, bottom := math.Inf(1), math.Inf(1), math.Inf(-1), math.Inf(-1)
+	for _, p := range arrow {
+		x, y := (p[0]-origin[0])*scale, (p[1]-origin[1])*scale
+		left, top, right, bottom = math.Min(left, x), math.Min(top, y), math.Max(right, x), math.Max(bottom, y)
+	}
+	r := image.Rect(int(math.Floor(left))-1, int(math.Floor(top))-1, int(math.Ceil(right))+2, int(math.Ceil(bottom))+2).Intersect(full.Bounds())
+	ink := 0
+	for y := r.Min.Y; y < r.Max.Y; y++ {
+		for x := r.Min.X; x < r.Max.X; x++ {
+			if changed(full, without, x, y, 0) {
+				ink++
+			}
+		}
+	}
+	return ink
 }
