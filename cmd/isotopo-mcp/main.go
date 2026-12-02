@@ -174,8 +174,10 @@ func toolList() []map[string]any {
 	return []map[string]any{
 		{
 			"name":        "iso_capabilities",
-			"description": "Machine-readable inventory of everything the iso-topology DSL can express: shapes, composition primitives (layout, place, group, stack, connector, …), style keys, icons. Read once per session before emitting DSL.",
-			"inputSchema": map[string]any{"type": "object", "properties": map[string]any{}},
+			"description": "Discover the DSL before authoring. Start with section=quickstart for a complete valid YAML example and a bounded validate/render workflow. section=full (the default) returns the large inventory of shapes, style keys and icons; request it only when you need more vocabulary.",
+			"inputSchema": map[string]any{"type": "object", "properties": map[string]any{
+				"section": map[string]any{"type": "string", "enum": []string{"quickstart", "full"}, "description": "Use quickstart for first use; omitted or full preserves the complete inventory."},
+			}},
 		},
 		{
 			"name":        "iso_validate",
@@ -244,6 +246,20 @@ func toolList() []map[string]any {
 func callTool(name string, args json.RawMessage) (text string, isError bool) {
 	switch name {
 	case "iso_capabilities":
+		var a struct {
+			Section string `json:"section"`
+		}
+		if len(args) > 0 {
+			if err := json.Unmarshal(args, &a); err != nil {
+				return "capabilities: " + err.Error(), true
+			}
+		}
+		if a.Section == "quickstart" {
+			return quickstartCapabilities(), false
+		}
+		if a.Section != "" && a.Section != "full" {
+			return "capabilities: section must be quickstart or full", true
+		}
 		enc, err := json.MarshalIndent(isotopo.CapabilityReport(), "", "  ")
 		if err != nil {
 			return "capabilities: " + err.Error(), true

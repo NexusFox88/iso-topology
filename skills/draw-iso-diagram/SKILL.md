@@ -23,16 +23,16 @@ If that prints nothing / errors, install it, in this order of preference:
 
 ```bash
 # A) Go toolchain present → install the binary onto PATH
-go install github.com/MarkovWangRR/iso-topology/cmd/isotopo@latest   # adds to $(go env GOPATH)/bin
+go install github.com/MarkovWangRR/iso-topology/cmd/isotopo@main   # docs track main; pin a commit or tag for reproducibility
 
 # B) Inside a clone of the repo, no install needed → prefix every command with:
 go run ./cmd/isotopo <args>
 
-# C) No Go at all → tell the user; they need Go ≥1.21 (https://go.dev/dl) or a
+# C) No Go at all → tell the user; they need Go ≥1.25 (https://go.dev/dl) or a
 #    prebuilt binary from the repo's Releases. Don't fake a render.
 ```
 
-Re-run `isotopo capabilities >/dev/null && echo ok` until it succeeds. If you
+Re-run `isotopo capabilities >/dev/null && echo ok` once after installation. If it fails, report the exact error and check the binary path; do not retry indefinitely. If you
 used (B), read every `isotopo …` below as `go run ./cmd/isotopo …`.
 
 ## 1 · Learn the tool in one shot

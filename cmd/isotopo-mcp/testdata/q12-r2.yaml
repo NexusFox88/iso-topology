@@ -1,0 +1,17 @@
+nodes:
+  scene:
+    layout:
+      mode: auto
+    parts:
+      - id: gateway
+        label: API Gateway
+      - id: worker
+        label: Worker
+      - id: db
+        label: Database
+        shape: cylinder
+    connectors:
+      - from: gateway
+        to: worker
+      - from: worker
+        to: db

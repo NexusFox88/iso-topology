@@ -1,0 +1,18 @@
+nodes:
+  scene:
+    shape: group
+    layout:
+      mode: auto
+    parts:
+      - id: gateway
+        label: API Gateway
+      - id: compute
+        label: Compute Engine
+      - id: storage
+        shape: cylinder
+        label: Storage
+    connectors:
+      - from: gateway
+        to: compute
+      - from: compute
+        to: storage
