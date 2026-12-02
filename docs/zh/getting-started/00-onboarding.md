@@ -62,6 +62,21 @@ isotopo serve diagrams/first-architecture/input.yaml
 
 打开打印的 URL，确认图与修改正确。**serve 模式会自动保存可解析的非空源码。** 在实验性修改前保留副本或 Git 版本。
 
+## 6. 发布最新修改
+
+Studio 保存的是 `input.yaml`，不会更新之前导出的 SVG。按 Ctrl+C 停止服务器，或在项目目录另开终端，重新渲染：
+
+```bash
+isotopo render diagrams/first-architecture/input.yaml ./diagrams/first-architecture
+```
+
+打开 `diagrams/first-architecture/topology.svg`，确认最后一次标签修改已经包含在内。
+继续编辑时使用 `input.yaml`；`topology.yaml` 是渲染生成的源码副本，避免把两份文件交替当作原件。
+
+回到 Agent 时，要求它先从磁盘重新读取 `input.yaml`。聊天中的旧源码可能还没有包含你在 Studio 里的修改。
+
+完成标准：最新 SVG 包含最后一次修改，且你能找到下一次继续编辑的源文件。
+
 [Studio 使用与保存](/zh/guides/studio) · [完整工具参数（英文）](/agent/MCP) · [提供给 Agent 的文档索引](https://iso-topology.mintlify.site/llms.txt)
 
 [English](/getting-started/00-onboarding)

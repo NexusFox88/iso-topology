@@ -82,7 +82,25 @@ isotopo serve diagrams/first-architecture/input.yaml
 
 Open the printed local URL. Change a label in the editor and confirm the canvas updates. **In serve mode, parseable nonempty source edits automatically save to the bound file.** Keep a copy or Git commit before experimenting. See [Studio](../guides/studio.md) for dragging, undo, and layout changes.
 
-You are done when you can open the SVG, locate the source, and make one change. SVG is the static deliverable; YAML is the editable record.
+## 6. Publish the latest edit
+
+Studio saves `input.yaml`, but it does not update the earlier exported SVG.
+Stop the server with Ctrl+C, or open another terminal in the project directory,
+and render the saved source again:
+
+```bash
+isotopo render diagrams/first-architecture/input.yaml ./diagrams/first-architecture
+```
+
+Open `diagrams/first-architecture/topology.svg` and confirm your last label change
+appears. Keep `input.yaml` as the source you edit; `topology.yaml` is the copy
+written by rendering. Do not alternate between these files as competing originals.
+
+When returning to the agent, ask it to read `input.yaml` from disk before editing.
+Its earlier conversation may contain a version from before your Studio changes.
+
+You are done when the exported SVG reflects your latest change and you can locate
+the source for the next edit. SVG is the static deliverable; YAML is the editable record.
 
 <span id="give-your-agent-the-documentation" />
 

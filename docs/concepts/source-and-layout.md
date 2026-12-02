@@ -32,4 +32,9 @@ A parsed document can still contain validation issues. Autosave is not a guarant
 
 Use one clearly named source file. Studio polls external changes when its local source is synchronized. Avoid simultaneous edits from multiple writers: this is local file synchronization, not conflict-free collaborative editing.
 
+After a human edits in Studio, the agent must reread the saved file before
+continuing. An earlier tool argument or chat message can contain stale source.
+Render again when publishing: Studio autosave does not refresh an earlier export
+directory. Keep the authoring file distinct from the generated `topology.yaml` copy.
+
 [Studio guide](../guides/studio.md) · [Agent workflow](../agent/workflow.md)
