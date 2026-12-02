@@ -209,19 +209,19 @@ nodes:
 
     connectors:
       - { from: commit,  to: trigger, routing: orthogonal, arrow: triangle, label: "push",
-          stroke: { color: "#34D399", width: 1.8 }, labelBg: "#0F1411EE", labelColor: "#A7F3D0" }
+          stroke: { color: "#34D399", width: 2.2 }, labelBg: "#0F1411EE", labelColor: "#A7F3D0" }
       - { from: trigger, to: matrix, routing: orthogonal, arrow: triangle, label: "fan-out ×6",
-          stroke: { color: "#34D399", width: 1.8 }, labelBg: "#0F1411EE", labelColor: "#A7F3D0" }
+          stroke: { color: "#34D399", width: 2.2 }, labelBg: "#0F1411EE", labelColor: "#A7F3D0" }
       - { from: matrix,  to: gate, routing: orthogonal, arrow: triangle, label: "artifacts",
-          stroke: { color: "#34D399", width: 1.8 }, labelBg: "#0F1411EE", labelColor: "#A7F3D0" }
+          stroke: { color: "#34D399", width: 2.2 }, labelBg: "#0F1411EE", labelColor: "#A7F3D0" }
       - { from: gate,    to: deploy, routing: orthogonal, arrow: triangle, label: "signed",
-          stroke: { color: "#34D399", width: 1.8 }, labelBg: "#0F1411EE", labelColor: "#A7F3D0" }
+          stroke: { color: "#34D399", width: 2.2 }, labelBg: "#0F1411EE", labelColor: "#A7F3D0" }
       - { from: deploy,  to: prod, routing: orthogonal, arrow: triangle, label: "rollout",
-          stroke: { color: "#34D399", width: 1.8 }, labelBg: "#0F1411EE", labelColor: "#A7F3D0" }
-      - { from: matrix,  to: registry, routing: orthogonal, label: "oci push",
-          stroke: { color: "#6EE7B7", width: 1.1, dash: "3 4" }, labelBg: "#0F1411EE", labelColor: "#6EE7B7" }
+          stroke: { color: "#34D399", width: 2.2 }, labelBg: "#0F1411EE", labelColor: "#A7F3D0" }
+      - { from: matrix,  to: registry, elbow: yFirst, routing: orthogonal, label: "oci push",
+          stroke: { color: "#6EE7B7", width: 2.2, dash: "3 4" }, labelBg: "#0F1411EE", labelColor: "#6EE7B7" }
       - { from: registry, to: deploy, routing: orthogonal,
-          stroke: { color: "#6EE7B7", width: 1.1, dash: "3 4" } }
+          stroke: { color: "#6EE7B7", width: 2.2, dash: "3 4" } }
 
 annotations:
   - anchor: matrix

@@ -117,13 +117,11 @@ func NewIsoRouter(conns []*model.Connector, infos []scene.PartInfo, sceneParts [
 	effFrom := make([]string, len(conns))
 	effTo := make([]string, len(conns))
 	for i, c := range conns {
-		// Fix 2 — cross-hierarchy anchor promotion: promote only the SOURCE
-		// endpoint when it's a nested part leaving its container. The destination
-		// endpoint is kept as-is so the connector still visually targets the
-		// specific nested part (the route enters through the boundary).
-		promFrom := ar.PromoteToContainer(c.From, c.To)
-		effFrom[i] = ar.Auto(promFrom, c.To)
-		effTo[i] = ar.Auto(c.To, promFrom)
+		// A group is a visual substrate, not a proxy endpoint. Keep the named
+		// child attached when a route crosses a group boundary; callers that
+		// want a group-to-group relation can name those groups explicitly.
+		effFrom[i] = ar.Auto(c.From, c.To)
+		effTo[i] = ar.Auto(c.To, c.From)
 		if c.Routing != "orthogonal" && c.Routing != "orthogonal2" {
 			continue
 		}

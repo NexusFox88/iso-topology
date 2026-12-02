@@ -143,4 +143,4 @@ nodes:
       - { waypoints: [{ wx: 126, wy: 266 }, { wx: 123, wy: 266 }, { wx: 123, wy: 573 }], from: runtime,   to: retrieval, routing: orthogonal, arrow: triangle, stroke: { color: "#5E9AE0", width: 2.4, gradient: { from: "#3B6FD4", to: "#8FBEEF" } } }
       - { waypoints: [{ wx: 276, wy: -126 }, { wx: 596, wy: -126 }, { wx: 596, wy: -94 }], from: runtime,   to: tools,   routing: orthogonal, arrow: triangle, stroke: { color: "#5E9AE0", width: 2.4, gradient: { from: "#3B6FD4", to: "#8FBEEF" } } }
       # LangSmith observes the runtime (dashed control / telemetry plane)
-      - { from: langsmith, to: runtime, routing: orthogonal, arrow: none, stroke: { color: "#4E6E9E", width: 1.4, dash: "5 5" } }
+      - { from: langsmith, to: runtime, routing: orthogonal, arrow: none, stroke: { color: "#4E6E9E", width: 2.2, dash: "5 5" } }

@@ -290,6 +290,16 @@ func (r *IsoRouter) resolveOrthogonal(ci int, c *model.Connector, collect bool) 
 	const stub = 24.0
 	sStubX, sStubY := sWX+sdx*stub, sWY+sdy*stub
 	tStubX, tStubY := tWX+tdx*stub, tWY+tdy*stub
+	// Keep a height transition outside the endpoint's projected body. A
+	// fixed-length stub can leave a back face and then drop straight back
+	// into the same silhouette, producing a detached fragment after clipping.
+	// Explicit route controls retain their authored geometry.
+	if c.Bend == nil && len(c.Waypoints) == 0 && len(c.Waypoints3D) == 0 {
+		sLen := ar.RiserClearance(effFrom[ci], sWX, sWY, sdx, sdy, srcZ, routeZ, stub)
+		tLen := ar.RiserClearance(effTo[ci], tWX, tWY, tdx, tdy, tgtZ, routeZ, stub)
+		sStubX, sStubY = sWX+sdx*sLen, sWY+sdy*sLen
+		tStubX, tStubY = tWX+tdx*tLen, tWY+tdy*tLen
+	}
 
 	// orthogonal2 (opt-in v2): search a multi-segment obstacle- and
 	// crossing-aware route between the two stub points (see

@@ -9,6 +9,8 @@ on:
       - 'samples/**'
       - 'llms.txt'
       - 'tools/*seo_audit.py'
+      - 'tools/gen-doc-images/**'
+      - 'scripts/check.sh'
       - 'go.mod'
       - 'go.sum'
       - '.github/workflows/docs.yml'
@@ -19,6 +21,8 @@ on:
       - 'samples/**'
       - 'llms.txt'
       - 'tools/*seo_audit.py'
+      - 'tools/gen-doc-images/**'
+      - 'scripts/check.sh'
       - 'go.mod'
       - 'go.sum'
       - '.github/workflows/docs.yml'
@@ -34,7 +38,7 @@ concurrency:
 jobs:
   validate:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
@@ -54,6 +58,23 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - uses: actions/cache@v4
+        id: resvg
+        with:
+          path: ~/.cargo/bin/resvg
+          key: resvg-linux-0.47.0
+      - name: Install pinned SVG rasterizer
+        if: steps.resvg.outputs.cache-hit != 'true'
+        run: cargo install resvg --version 0.47.0 --locked
+      - name: Verify diagram provenance and pixel visibility
+        run: go run ./tools/gen-doc-images -check -review tmp/docs-images
+      - name: Upload diagram visual review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: documentation-diagrams
+          path: tmp/docs-images
+          if-no-files-found: ignore
       - name: Install the pinned Mintlify CLI
         run: npm install --global mint@4.2.808
       - name: Validate the documentation build

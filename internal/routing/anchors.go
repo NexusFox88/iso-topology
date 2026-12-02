@@ -250,3 +250,42 @@ func (ar *AnchorResolver) PromoteToContainer(ref, otherRef string) string {
 	}
 	return parentID + ".back"
 }
+
+// RiserClearance returns a lead-out long enough for the entire vertical
+// transition to clear its own body in projection. The swept convex polygons
+// are conservative only for choosing a stub; attachment clipping still uses
+// the actual body region, including concavities.
+func (ar *AnchorResolver) RiserClearance(ref string, wx, wy, dx, dy, z, floor, minimum float64) float64 {
+	if z <= floor {
+		return minimum
+	}
+	id, _ := ar.Parse(ref)
+	p, ok := ar.ByID[id]
+	if !ok {
+		return minimum
+	}
+	x, y := geometry.ProjectIso(wx, wy, z)
+	vx, vy := geometry.ProjectIso(dx, dy, 0)
+	clearance := minimum
+	for _, poly := range PartBodyRegion(p, 0, 0) {
+		var swept [][2]float64
+		for _, q := range poly {
+			swept = append(swept, q, [2]float64{q[0], q[1] - (z - floor)})
+		}
+		hull := geometry.ConvexHull(swept)
+		for i, a := range hull {
+			b := hull[(i+1)%len(hull)]
+			ex, ey := b[0]-a[0], b[1]-a[1]
+			den := vx*ey - vy*ex
+			if math.Abs(den) < 1e-10 {
+				continue
+			}
+			t := ((a[0]-x)*ey - (a[1]-y)*ex) / den
+			u := ((a[0]-x)*vy - (a[1]-y)*vx) / den
+			if t >= 0 && u >= 0 && u <= 1 {
+				clearance = math.Max(clearance, t+6)
+			}
+		}
+	}
+	return clearance
+}

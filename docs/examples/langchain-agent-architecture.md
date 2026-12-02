@@ -9,7 +9,9 @@ runtime relationships; the dashed LangSmith connection distinguishes observation
 from the other connections. It is an illustrative architecture, not an executable
 LangChain application or a prescription to use every provider shown.
 
-![LangChain agent architecture diagram generated from the linked YAML source](../assets/examples/langchain-app.png)
+![LangChain agent architecture diagram generated from the linked YAML source](../assets/langchain-app.svg)
+
+[Open the full-size SVG](../assets/langchain-app.svg) · [Download PNG](../assets/langchain-app.png) to inspect the connections and labels. The image is generated from the complete source below.
 
 ## Get the complete source
 
@@ -78,8 +80,8 @@ If resvg is installed, create a PNG for a presentation or visual review:
 resvg --width 1400 out-custom/topology.svg out-custom/topology.png
 ```
 
-The picture on this page was rendered from the linked sample with the current
-renderer and resvg. Core SVG rendering does not require resvg. See
+The SVG on this page is generated from the linked sample with the current
+renderer. PNG exports and pixel checks use a pinned resvg build and bundled fonts. Core SVG rendering does not require resvg. See
 [features and limits](../concepts/features-and-limits.md) for font, export and
 repair constraints.
 

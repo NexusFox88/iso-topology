@@ -13,5 +13,5 @@ nodes:
       - {id: api, shape: rectangle, geom: {w: 120, d: 90, h: 28}, label: API Gateway}
       - {id: db, shape: cylinder, geom: {w: 90, d: 90, h: 50}, label: Database}
     connectors:
-      - {from: user, to: api, label: HTTPS, routing: orthogonal, arrow: triangle}
-      - {from: api, to: db, label: query, routing: orthogonal, arrow: triangle}
+      - {from: user, to: api, label: HTTPS, routing: orthogonal, arrow: triangle, stroke: {color: "#526B62", width: 2.2}}
+      - {from: api, to: db, label: query, routing: orthogonal, arrow: triangle, stroke: {color: "#526B62", width: 2.2}}

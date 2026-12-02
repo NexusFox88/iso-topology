@@ -105,14 +105,14 @@ nodes:
 
     connectors:
       # Index path (back plane, left to right).
-      - { from: docs, to: etl,      arrow: triangle, routing: orthogonal, stroke: { color: "#34D399", width: 1.6 } }
-      - { from: etl,  to: embedder, arrow: triangle, routing: orthogonal, stroke: { color: "#34D399", width: 1.6 } }
-      - { from: embedder, to: vector_db, arrow: triangle, routing: orthogonal, stroke: { color: "#34D399", width: 1.6 } }
+      - { from: docs, to: etl,      arrow: triangle, routing: orthogonal, stroke: { color: "#34D399", width: 2.2 } }
+      - { from: etl,  to: embedder, arrow: triangle, routing: orthogonal, stroke: { color: "#34D399", width: 2.2 } }
+      - { from: embedder, to: vector_db, arrow: triangle, routing: orthogonal, stroke: { color: "#34D399", width: 2.2 } }
       # Serve path (front plane).
-      - { from: app,       to: retriever, arrow: triangle, routing: orthogonal, stroke: { color: "#34D399", width: 1.6 } }
-      - { from: retriever, to: llm,       arrow: triangle, routing: orthogonal, stroke: { color: "#34D399", width: 1.6 } }
+      - { from: app,       to: retriever, arrow: triangle, routing: orthogonal, stroke: { color: "#34D399", width: 2.2 } }
+      - { from: retriever, to: llm,       arrow: triangle, routing: orthogonal, stroke: { color: "#34D399", width: 2.2 } }
       # The vector query: dashed grid-aligned route up to the DB stack.
-      - { from: retriever, to: vector_db, arrow: triangle, routing: orthogonal, stroke: { color: "#ECFDF5", width: 1.2, dash: "3 5" } }
+      - { from: retriever, to: vector_db, arrow: triangle, routing: orthogonal, stroke: { color: "#ECFDF5", width: 2.2, dash: "3 5" } }
 
 annotations:
   - anchor: embedder

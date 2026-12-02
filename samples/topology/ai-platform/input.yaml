@@ -157,11 +157,11 @@ nodes:
       # Serving path (solid) vs data path (dashed) — all hairline violet.
       # pin the gateway spoke to the hub's FRONT face — the auto-picked
       # right-wall exit would cross under the hub's front corner.
-      - { from: core.front, to: llm_gateway, routing: orthogonal, stroke: { color: "#7C3AED", width: 1.3 } }
-      - { from: core, to: gpu_pool,      routing: orthogonal, stroke: { color: "#8B5CF6", width: 1.1 } }
-      - { from: core, to: agents,        routing: orthogonal, stroke: { color: "#8B5CF6", width: 1.1 } }
-      - { from: core, to: vector_store,  routing: orthogonal, stroke: { color: "#8B5CF6", width: 1.1 } }
-      - { from: core, to: data_lake,     routing: orthogonal, stroke: { color: "#8B5CF6", width: 1.1, dash: "1.5 4" } }
-      - { from: core, to: streaming,     routing: orthogonal, stroke: { color: "#8B5CF6", width: 1.1, dash: "1.5 4" } }
-      - { from: core, to: guardrails,    routing: orthogonal, stroke: { color: "#8B5CF6", width: 1.1, dash: "1.5 4" } }
-      - { from: core, to: observability, routing: orthogonal, stroke: { color: "#8B5CF6", width: 1.1, dash: "1.5 4" } }
+      - { from: core.front, to: llm_gateway, routing: orthogonal, stroke: { color: "#7C3AED", width: 2.2 } }
+      - { from: core, to: gpu_pool,      routing: orthogonal, stroke: { color: "#8B5CF6", width: 2.2 } }
+      - { from: core, to: agents,        routing: orthogonal, stroke: { color: "#8B5CF6", width: 2.2 } }
+      - { from: core, to: vector_store,  routing: orthogonal, stroke: { color: "#8B5CF6", width: 2.2 } }
+      - { from: core, to: data_lake,     routing: orthogonal, stroke: { color: "#8B5CF6", width: 2.2, dash: "1.5 4" } }
+      - { from: core, to: streaming,     routing: orthogonal, stroke: { color: "#8B5CF6", width: 2.2, dash: "1.5 4" } }
+      - { from: core, to: guardrails,    routing: orthogonal, stroke: { color: "#8B5CF6", width: 2.2, dash: "1.5 4" } }
+      - { from: core, to: observability, routing: orthogonal, stroke: { color: "#8B5CF6", width: 2.2, dash: "1.5 4" } }

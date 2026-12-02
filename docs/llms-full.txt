@@ -2000,7 +2000,9 @@ storage. The connectors are labeled Ingest, Query, or Ingest / external.
 It is an illustrative ecosystem map, not a deployment specification or a claim
 that every displayed integration is configured in a real system.
 
-![ClickHouse analytics architecture diagram generated from the linked YAML source](../assets/examples/clickhouse-hub.png)
+![ClickHouse analytics architecture diagram generated from the linked YAML source](../assets/clickhouse-hub.svg)
+
+[Open the full-size SVG](../assets/clickhouse-hub.svg) · [Download PNG](../assets/clickhouse-hub.png) to inspect the connections and labels. The image is generated from the complete source below.
 
 ## Get the complete source
 
@@ -2070,8 +2072,8 @@ If resvg is installed, create a PNG for a presentation or visual review:
 resvg --width 1400 out-custom/topology.svg out-custom/topology.png
 ```
 
-The picture on this page was rendered from the linked sample with the current
-renderer and resvg. Core SVG rendering does not require resvg. See
+The SVG on this page is generated from the linked sample with the current
+renderer. PNG exports and pixel checks use a pinned resvg build and bundled fonts. Core SVG rendering does not require resvg. See
 [features and limits](../concepts/features-and-limits.md) for font, export and
 repair constraints.
 
@@ -2094,7 +2096,9 @@ runtime relationships; the dashed LangSmith connection distinguishes observation
 from the other connections. It is an illustrative architecture, not an executable
 LangChain application or a prescription to use every provider shown.
 
-![LangChain agent architecture diagram generated from the linked YAML source](../assets/examples/langchain-app.png)
+![LangChain agent architecture diagram generated from the linked YAML source](../assets/langchain-app.svg)
+
+[Open the full-size SVG](../assets/langchain-app.svg) · [Download PNG](../assets/langchain-app.png) to inspect the connections and labels. The image is generated from the complete source below.
 
 ## Get the complete source
 
@@ -2163,8 +2167,8 @@ If resvg is installed, create a PNG for a presentation or visual review:
 resvg --width 1400 out-custom/topology.svg out-custom/topology.png
 ```
 
-The picture on this page was rendered from the linked sample with the current
-renderer and resvg. Core SVG rendering does not require resvg. See
+The SVG on this page is generated from the linked sample with the current
+renderer. PNG exports and pixel checks use a pinned resvg build and bundled fonts. Core SVG rendering does not require resvg. See
 [features and limits](../concepts/features-and-limits.md) for font, export and
 repair constraints.
 
@@ -2187,7 +2191,9 @@ A reproducible layered infrastructure diagram with complete source, rendering co
 
 This exploded view uses height to show platform layers. Use it to explain containment and responsibilities, not to imply physical scale.
 
-![Layered infrastructure diagram rendered from the linked complete source](../assets/platform-board.png)
+![Layered infrastructure diagram rendered from the linked complete source](../assets/platform-board.svg)
+
+[Open the full-size SVG](../assets/platform-board.svg) · [Download PNG](../assets/platform-board.png) to inspect the connections and labels. The image is generated from the complete source below.
 
 ## Reproduce this diagram
 
@@ -2201,7 +2207,7 @@ go build -o isotopo ./cmd/isotopo
 ./isotopo render samples/topology/platform-board/input.yaml ./out-platform-board
 ```
 
-On Windows, build `isotopo.exe` and invoke that executable. Open `out-platform-board/topology.html`. Record the revision before adapting the source; the illustration can differ as layout algorithms evolve.
+On Windows, build `isotopo.exe` and invoke that executable. Open `out-platform-board/topology.html`. Record the revision before adapting the source; the published SVG is regenerated from this source when the renderer or sample changes.
 
 ## Make it your own
 
@@ -2237,7 +2243,9 @@ A reproducible microservices architecture diagram with complete source, renderin
 
 A user reaches a gateway, which routes requests to services and storage. This is a relationship overview, not a deployment specification.
 
-![Microservices architecture diagram rendered from the linked complete source](../assets/microservice.png)
+![Microservices architecture diagram rendered from the linked complete source](../assets/microservice.svg)
+
+[Open the full-size SVG](../assets/microservice.svg) · [Download PNG](../assets/microservice.png) to inspect the connections and labels. The image is generated from the complete source below.
 
 ## Reproduce this diagram
 
@@ -2251,7 +2259,7 @@ go build -o isotopo ./cmd/isotopo
 ./isotopo render samples/topology/microservice/input.d2 ./out-microservice
 ```
 
-On Windows, build `isotopo.exe` and invoke that executable. Open `out-microservice/topology.html`. Record the revision before adapting the source; the illustration can differ as layout algorithms evolve.
+On Windows, build `isotopo.exe` and invoke that executable. Open `out-microservice/topology.html`. Record the revision before adapting the source; the published SVG is regenerated from this source when the renderer or sample changes.
 
 ## Make it your own
 
@@ -2287,7 +2295,9 @@ A reproducible rag pipeline architecture diagram with complete source, rendering
 
 This example separates document ingestion and indexing from the query-serving path. A vector database connects the two responsibilities.
 
-![RAG pipeline architecture diagram rendered from the linked complete source](../assets/rag-pipeline.png)
+![RAG pipeline architecture diagram rendered from the linked complete source](../assets/rag-pipeline.svg)
+
+[Open the full-size SVG](../assets/rag-pipeline.svg) · [Download PNG](../assets/rag-pipeline.png) to inspect the connections and labels. The image is generated from the complete source below.
 
 ## Reproduce this diagram
 
@@ -2301,7 +2311,7 @@ go build -o isotopo ./cmd/isotopo
 ./isotopo render samples/topology/rag-pipeline/input.yaml ./out-rag-pipeline
 ```
 
-On Windows, build `isotopo.exe` and invoke that executable. Open `out-rag-pipeline/topology.html`. Record the revision before adapting the source; the illustration can differ as layout algorithms evolve.
+On Windows, build `isotopo.exe` and invoke that executable. Open `out-rag-pipeline/topology.html`. Record the revision before adapting the source; the published SVG is regenerated from this source when the renderer or sample changes.
 
 ## Make it your own
 
@@ -2338,11 +2348,11 @@ Reproducible architecture diagrams for microservices, ClickHouse, AI agents, RAG
 Choose the system closest to yours. Each worked example includes complete source, reproduction commands, and specific changes to try.
 
 <CardGroup cols={2}>
-  <Card title="Microservices" img="/assets/microservice.png" href="/examples/microservices">D2 · Automatic graph layout. A concise service overview.</Card>
-  <Card title="ClickHouse analytics" img="/assets/examples/clickhouse-hub.png" href="/examples/clickhouse-architecture">YAML · Groups and presets. Ingestion and query tools around a warehouse.</Card>
-  <Card title="LangChain agent" img="/assets/examples/langchain-app.png" href="/examples/langchain-agent-architecture">YAML · A modular board. Runtime, retrieval, models, and tools.</Card>
-  <Card title="RAG pipeline" img="/assets/rag-pipeline.png" href="/examples/rag-pipeline">YAML · Indexing and serving. Follow both paths through a shared database.</Card>
-  <Card title="Layered infrastructure" img="/assets/platform-board.png" href="/examples/layered-platform">YAML · Height and separation. Explain the layers of a platform.</Card>
+  <Card title="Microservices" img="/assets/microservice.svg" href="/examples/microservices">D2 · Automatic graph layout. A concise service overview.</Card>
+  <Card title="ClickHouse analytics" img="/assets/clickhouse-hub.svg" href="/examples/clickhouse-architecture">YAML · Groups and presets. Ingestion and query tools around a warehouse.</Card>
+  <Card title="LangChain agent" img="/assets/langchain-app.svg" href="/examples/langchain-agent-architecture">YAML · A modular board. Runtime, retrieval, models, and tools.</Card>
+  <Card title="RAG pipeline" img="/assets/rag-pipeline.svg" href="/examples/rag-pipeline">YAML · Indexing and serving. Follow both paths through a shared database.</Card>
+  <Card title="Layered infrastructure" img="/assets/platform-board.svg" href="/examples/layered-platform">YAML · Height and separation. Explain the layers of a platform.</Card>
 </CardGroup>
 
 ## Give a reference to your agent
@@ -4170,13 +4180,13 @@ Describe a system. Render an isometric SVG. Keep the source.
     <p className="iso-proof">Open source · Local SVG rendering · D2 / YAML / JSON<br />Your source stays editable, reviewable, and ready for Git.</p>
   </div>
   <div className="iso-demo">
-    <img src="/assets/first-diagram.svg" alt="User sends HTTPS requests to an API gateway, which queries a database, rendered as an isometric diagram" width="520" height="240" />
+    <img src="/assets/first-diagram.svg" alt="User sends HTTPS requests to an API gateway, which queries a database, rendered as an isometric diagram" width="520" height="325" />
     <pre><code>{`user: User { shape: person }
 api: API Gateway
 db: Database { shape: cylinder }
 user -> api: HTTPS
 api -> db: query`}</code></pre>
-    <div className="iso-caption">Complete D2 source. <a href="/assets/first-diagram.d2">Download</a> · <a href="/quickstart">Render this diagram</a></div>
+    <div className="iso-caption">Relationships: <a href="/assets/first-diagram.d2">D2</a> · Complete source for this image: <a href="/assets/first-diagram.yaml">YAML</a></div>
   </div>
 </div>
 
@@ -4202,9 +4212,9 @@ api -> db: query`}</code></pre>
 ## Start from an architecture you recognize
 
 <CardGroup cols={3}>
-  <Card title="Microservices" img="/assets/microservice.png" href="/examples/microservices">A gateway, services, and storage. Start with a small relationship graph.</Card>
-  <Card title="Data & analytics" img="/assets/examples/clickhouse-hub.png" href="/examples/clickhouse-architecture">A warehouse at the center of ingestion and query clients.</Card>
-  <Card title="RAG pipeline" img="/assets/rag-pipeline.png" href="/examples/rag-pipeline">Separate indexing and retrieval, with a shared vector database.</Card>
+  <Card title="Microservices" img="/assets/microservice.svg" href="/examples/microservices">A gateway, services, and storage. Start with a small relationship graph.</Card>
+  <Card title="Data & analytics" img="/assets/clickhouse-hub.svg" href="/examples/clickhouse-architecture">A warehouse at the center of ingestion and query clients.</Card>
+  <Card title="RAG pipeline" img="/assets/rag-pipeline.svg" href="/examples/rag-pipeline">Separate indexing and retrieval, with a shared vector database.</Card>
 </CardGroup>
 
 [Browse all examples](/gallery) · [Choose a format](/guides/choose-format) · [Find an answer](/guides/faq)
@@ -7343,13 +7353,13 @@ Source: https://iso-topology.mintlify.site/zh
     <p className="iso-proof">开源 · 本地 SVG 渲染 · 可编辑源码<br />图可以发布，源码可以继续修改。</p>
   </div>
   <div className="iso-demo">
-    <img src="/assets/first-diagram.svg" alt="User 通过 HTTPS 访问 API Gateway，再查询 Database 的等距架构图" width="520" height="240" />
+    <img src="/assets/first-diagram.svg" alt="User 通过 HTTPS 访问 API Gateway，再查询 Database 的等距架构图" width="520" height="325" />
     <pre><code>{`user: User { shape: person }
 api: API Gateway
 db: Database { shape: cylinder }
 user -> api: HTTPS
 api -> db: query`}</code></pre>
-    <div className="iso-caption">完整 D2 源码。<a href="/assets/first-diagram.d2">下载</a> · <a href="/zh/quickstart">渲染这张图</a></div>
+    <div className="iso-caption">关系定义：<a href="/assets/first-diagram.d2">D2</a> · 本图完整源码：<a href="/assets/first-diagram.yaml">YAML</a></div>
   </div>
 </div>
 

@@ -1,0 +1,200 @@
+// gen-doc-images renders the maintained documentation gallery from source.
+// Run from the repository root. Historical evaluation evidence is immutable.
+package main
+
+import (
+	"bytes"
+	"context"
+	"crypto/sha256"
+	"encoding/json"
+	"flag"
+	"fmt"
+	"math"
+	"os"
+	"os/exec"
+	"path/filepath"
+	"strings"
+
+	iso "github.com/MarkovWangRR/iso-topology"
+	"github.com/MarkovWangRR/iso-topology/textmetrics"
+)
+
+type Example struct {
+	Source string   `json:"source"`
+	SVG    string   `json:"svg"`
+	PNG    []string `json:"png"`
+}
+type Inventory struct {
+	Examples []Example         `json:"examples"`
+	Excluded map[string]string `json:"excluded"`
+}
+type Artifact struct {
+	Source     string            `json:"source"`
+	SourceSHA  string            `json:"source_sha256"`
+	Files      map[string]string `json:"files_sha256"`
+	Connectors int               `json:"connectors"`
+}
+
+func digest(b []byte) string { return fmt.Sprintf("%x", sha256.Sum256(b)) }
+func read(path string) []byte {
+	b, e := os.ReadFile(path)
+	if e != nil {
+		panic(e)
+	}
+	return b
+}
+func write(path string, b []byte) {
+	if e := os.MkdirAll(filepath.Dir(path), 0755); e != nil {
+		panic(e)
+	}
+	if e := os.WriteFile(path, b, 0644); e != nil {
+		panic(e)
+	}
+}
+func loadInventory() Inventory {
+	var i Inventory
+	if e := json.Unmarshal(read("tools/gen-doc-images/manifest.json"), &i); e != nil {
+		panic(e)
+	}
+	return i
+}
+func renderExample(e Example) (string, []iso.ConnectorRoute, error) {
+	d, err := iso.LoadInput(context.Background(), strings.TrimPrefix(filepath.Ext(e.Source), "."), read(e.Source), iso.LayoutDagre)
+	if err != nil {
+		return "", nil, err
+	}
+	if d.Scene() == nil {
+		return "", nil, fmt.Errorf("no scene")
+	}
+	svg, routes := iso.RenderWithRouteInfo(d.Scene(), d.Theme, d.Canvas, d.Annotations)
+	if len(routes) != len(d.Scene().Connectors) {
+		return svg, routes, fmt.Errorf("lost connectors: got %d, want %d", len(routes), len(d.Scene().Connectors))
+	}
+	for i, r := range routes {
+		if d.Scene().Connectors[i].Arrow == "triangle" && (r.Drawing == nil || len(r.Drawing.Arrow) != 3) {
+			return svg, routes, fmt.Errorf("connector %d lost its arrow", i)
+		}
+	}
+	return svg, routes, auditRoutes(routes)
+}
+
+// These gates assess actual submitted paths, not just authored edges or a
+// byte baseline. Pixel checks and human inspection complement the body model.
+func auditRoutes(routes []iso.ConnectorRoute) error {
+	for _, r := range routes {
+		d := r.Drawing
+		if d == nil || len(d.Points) < 2 {
+			return fmt.Errorf("connector %d has no drawable path", r.Index)
+		}
+		if d.Attachments == nil {
+			return fmt.Errorf("connector %d has no endpoint evidence", r.Index)
+		}
+		for _, a := range []iso.ConnectorEndpointAttachment{d.Attachments.Source, d.Attachments.Target} {
+			if a.InstanceID != a.LogicalInstanceID {
+				return fmt.Errorf("connector %d substitutes %s for %s", r.Index, a.InstanceID, a.LogicalInstanceID)
+			}
+		}
+		hidden := 0.0
+		for _, s := range d.Coverage.Spans {
+			if len(s.OpaqueParts) > 0 && s.Segment+1 < len(d.Points) {
+				a, b := d.Points[s.Segment], d.Points[s.Segment+1]
+				hidden += math.Hypot(b[0]-a[0], b[1]-a[1]) * (s.T1 - s.T0)
+			}
+		}
+		if hidden > 1 {
+			return fmt.Errorf("connector %d (%s → %s) has %.1fpx covered by bodies", r.Index, d.SourceRef, d.TargetRef, hidden)
+		}
+		if len(d.Arrow) > 0 {
+			p, q := d.Points[len(d.Points)-1], d.Arrow[0]
+			if math.Hypot(p[0]-q[0], p[1]-q[1]) > .05 {
+				return fmt.Errorf("connector %d has a detached arrow", r.Index)
+			}
+		}
+	}
+	return nil
+}
+func fontArgs(dir string) []string {
+	args := []string{"--skip-system-fonts", "--font-family", "Source Sans Pro", "--sans-serif-family", "Source Sans Pro", "--monospace-family", "Source Sans Pro"}
+	for _, weight := range []string{"400", "600", "700"} {
+		path := filepath.Join(dir, "font-"+weight+".ttf")
+		write(path, textmetrics.ResolveBuiltin("Source Sans Pro", weight).Bytes())
+		args = append(args, "--use-font-file", path)
+	}
+	return args
+}
+func raster(svg, path string, width int, args []string) error {
+	cmd := exec.Command("resvg", append(append([]string{}, args...), "--width", fmt.Sprint(width), "-", path)...)
+	cmd.Stdin = strings.NewReader(svg)
+	if b, err := cmd.CombinedOutput(); err != nil {
+		return fmt.Errorf("resvg: %w: %s", err, b)
+	}
+	return nil
+}
+func main() {
+	check := flag.Bool("check", false, "verify sources, SVGs, PNG hashes and connector quality without writing")
+	review := flag.String("review", "", "write 320px/576px/1600px review images and pixel audit to this directory")
+	flag.Parse()
+	inv := loadInventory()
+	if err := auditInventory(inv); err != nil {
+		panic(err)
+	}
+	tmp, err := os.MkdirTemp("", "isotopo-doc-images-")
+	if err != nil {
+		panic(err)
+	}
+	defer os.RemoveAll(tmp)
+	var args []string
+	if !*check || *review != "" {
+		version, err := exec.Command("resvg", "--version").Output()
+		if err != nil || strings.TrimSpace(string(version)) != "0.47.0" {
+			panic("documentation raster checks require resvg 0.47.0")
+		}
+		args = fontArgs(tmp)
+	}
+	artifacts := []Artifact{}
+	for _, e := range inv.Examples {
+		svg, routes, err := renderExample(e)
+		if err != nil {
+			panic(fmt.Errorf("%s: %w", e.Source, err))
+		}
+		a := Artifact{e.Source, digest(read(e.Source)), map[string]string{}, len(routes)}
+		if *check {
+			if !bytes.Equal(read(e.SVG), []byte(svg)) {
+				panic("stale SVG: " + e.SVG)
+			}
+		} else {
+			write(e.SVG, []byte(svg))
+		}
+		a.Files[e.SVG] = digest([]byte(svg))
+		if !*check && len(e.PNG) > 0 {
+			p := filepath.Join(tmp, "export.png")
+			if err := raster(svg, p, 1600, args); err != nil {
+				panic(err)
+			}
+			b := read(p)
+			for _, p := range e.PNG {
+				write(p, b)
+			}
+		}
+		for _, p := range e.PNG {
+			a.Files[p] = digest(read(p))
+		}
+		if *review != "" {
+			if err := reviewExample(e, svg, routes, *review, args); err != nil {
+				panic(err)
+			}
+		}
+		artifacts = append(artifacts, a)
+		fmt.Printf("ok: %s (%d connectors)\n", e.Source, len(routes))
+	}
+	b, _ := json.MarshalIndent(artifacts, "", "  ")
+	b = append(b, '\n')
+	const report = "docs/assets/diagrams.json"
+	if *check {
+		if !bytes.Equal(read(report), b) {
+			panic("stale diagram provenance: regenerate with go run ./tools/gen-doc-images")
+		}
+	} else {
+		write(report, b)
+	}
+}

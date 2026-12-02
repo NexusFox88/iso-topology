@@ -16,13 +16,13 @@ mode: "wide"
     <p className="iso-proof">Open source · Local SVG rendering · D2 / YAML / JSON<br />Your source stays editable, reviewable, and ready for Git.</p>
   </div>
   <div className="iso-demo">
-    <img src="/assets/first-diagram.svg" alt="User sends HTTPS requests to an API gateway, which queries a database, rendered as an isometric diagram" width="520" height="240" />
+    <img src="/assets/first-diagram.svg" alt="User sends HTTPS requests to an API gateway, which queries a database, rendered as an isometric diagram" width="520" height="325" />
     <pre><code>{`user: User { shape: person }
 api: API Gateway
 db: Database { shape: cylinder }
 user -> api: HTTPS
 api -> db: query`}</code></pre>
-    <div className="iso-caption">Complete D2 source. <a href="/assets/first-diagram.d2">Download</a> · <a href="/quickstart">Render this diagram</a></div>
+    <div className="iso-caption">Relationships: <a href="/assets/first-diagram.d2">D2</a> · Complete source for this image: <a href="/assets/first-diagram.yaml">YAML</a></div>
   </div>
 </div>
 
@@ -48,9 +48,9 @@ api -> db: query`}</code></pre>
 ## Start from an architecture you recognize
 
 <CardGroup cols={3}>
-  <Card title="Microservices" img="/assets/microservice.png" href="/examples/microservices">A gateway, services, and storage. Start with a small relationship graph.</Card>
-  <Card title="Data & analytics" img="/assets/examples/clickhouse-hub.png" href="/examples/clickhouse-architecture">A warehouse at the center of ingestion and query clients.</Card>
-  <Card title="RAG pipeline" img="/assets/rag-pipeline.png" href="/examples/rag-pipeline">Separate indexing and retrieval, with a shared vector database.</Card>
+  <Card title="Microservices" img="/assets/microservice.svg" href="/examples/microservices">A gateway, services, and storage. Start with a small relationship graph.</Card>
+  <Card title="Data & analytics" img="/assets/clickhouse-hub.svg" href="/examples/clickhouse-architecture">A warehouse at the center of ingestion and query clients.</Card>
+  <Card title="RAG pipeline" img="/assets/rag-pipeline.svg" href="/examples/rag-pipeline">Separate indexing and retrieval, with a shared vector database.</Card>
 </CardGroup>
 
 [Browse all examples](/gallery) · [Choose a format](/guides/choose-format) · [Find an answer](/guides/faq)

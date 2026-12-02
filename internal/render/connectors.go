@@ -286,7 +286,7 @@ func InjectCompositeConnectors(svg string, conns []*model.Connector, infos []sce
 					Kind: kind, Points: submittedPoints, SourceRef: c.From, TargetRef: c.To,
 					ResolvedSource: resolvedSource, ResolvedTarget: resolvedTarget,
 					ProjectionOrigin: [2]float64{tx, ty}, StrokeWidth: geometry.SvgCoord(width),
-					PaintBeforePart: routing.ConnectorPaintLayer(effFrom[ci], effTo[ci], paintIndexes, nSubstrates, depthSort),
+					PaintBeforePart: routing.ConnectorPaintLayer(effFrom[ci], effTo[ci], paintIndexes, nSubstrates, depthSort, infos),
 				}
 				collected.Drawing.Coverage = routing.ObserveConnectorCoverage(collected.Drawing, rc.Paint)
 				collected.Drawing.Provenance = pathTrace.Finish(collected.Drawing)
@@ -432,6 +432,7 @@ func InjectCompositeConnectors(svg string, conns []*model.Connector, infos []sce
 					break
 				}
 			}
+			mx, my = routing.KeepShortRouteVisible(visibleRoute, mx, my, textW, bodyRects, placedPills)
 			if collected != nil && !rc.PreClipOnly {
 				collected.Drawing.Label = &routing.ConnectorLabel{Text: c.Label, Rect: [4]float64{geometry.SvgCoord(mx - textW/2), geometry.SvgCoord(my - 10), geometry.SvgCoord(textW), 20}, Anchor: [2]float64{geometry.SvgCoord(mx), geometry.SvgCoord(my)}}
 			}
@@ -543,11 +544,15 @@ func InjectCompositeConnectors(svg string, conns []*model.Connector, infos []sce
 		}
 		return svg[:insertAt] + layer + svg[insertAt:]
 	}
-	if !depthSort {
+	needsLayers := depthSort
+	for ci := range conns {
+		needsLayers = needsLayers || routing.ConnectorPaintLayer(effFrom[ci], effTo[ci], paintIndexes, nSubstrates, depthSort, infos) != nSubstrates
+	}
+	if !needsLayers {
 		svg = spliceAfterParts(svg, `<g data-layer="connectors">`+sb.String()+`</g>`, nSubstrates)
 	} else {
 		layerOf := func(ci int) int {
-			return routing.ConnectorPaintLayer(effFrom[ci], effTo[ci], paintIndexes, nSubstrates, depthSort)
+			return routing.ConnectorPaintLayer(effFrom[ci], effTo[ci], paintIndexes, nSubstrates, depthSort, infos)
 		}
 		routes := sb.String()
 		layers := map[int]string{nSubstrates: ""} // base layer always exists (Studio parity)

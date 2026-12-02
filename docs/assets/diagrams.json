@@ -1,0 +1,120 @@
+[
+  {
+    "source": "samples/topology/ai-platform/input.yaml",
+    "source_sha256": "0e0443c2cb800ee6fad1a4d287054b6664bb16ac61b599c9321442650b1e795b",
+    "files_sha256": {
+      "docs/assets/ai-platform.png": "76094b891b680621e5ef2f5146dceb8f6a891c2f32c0eb70c7d9fced804d4728",
+      "docs/assets/ai-platform.svg": "39071ea44c06a880410e4c942ac23331b526902942ab703109a4205e99d3bce8"
+    },
+    "connectors": 8
+  },
+  {
+    "source": "samples/topology/auto-flow/input.yaml",
+    "source_sha256": "891ba9265cdf0c2730fbc4bbf942253ef91f01c440ca0808a6a31bc2d6015934",
+    "files_sha256": {
+      "docs/assets/auto-flow.png": "e0042fb268476370fa675a6b9f614b663f679934a1ad771ba50acb98c49e4837",
+      "docs/assets/auto-flow.svg": "a0bc6a1ea9248959e180c1268f4ead3c42cf34415085ae084c30a50c646a0643"
+    },
+    "connectors": 5
+  },
+  {
+    "source": "samples/topology/clickhouse-hub/input.yaml",
+    "source_sha256": "0639cc821b0dbbbb5eab1fc9713f55f9f845bc59acdd9051dd5af1d8aee1ded8",
+    "files_sha256": {
+      "docs/assets/clickhouse-hub.png": "9ff0ed79259d1cae63aa75b8f846d3833b07a819473190fe182520da4ad0f6be",
+      "docs/assets/clickhouse-hub.svg": "6e420f2b1d7fe90c0df11066387f8b3cb5538b3aa48f635a3c49676a890d103c",
+      "docs/assets/examples/clickhouse-hub.png": "9ff0ed79259d1cae63aa75b8f846d3833b07a819473190fe182520da4ad0f6be"
+    },
+    "connectors": 5
+  },
+  {
+    "source": "samples/topology/data-fabric/input.yaml",
+    "source_sha256": "c219624c64ce1ffcf6d1148b579568caf77578041b4836a2a9c59ef1bbe4b5ef",
+    "files_sha256": {
+      "docs/assets/data-fabric.png": "6736a4fbb56dad3faaa0a0f3269661cfd19f2df47a9975418a56722339602858",
+      "docs/assets/data-fabric.svg": "b5cf920d9d0bf46ae6574c9f363359aa2d3447dc0eb961721dc346fcf6b0e545"
+    },
+    "connectors": 5
+  },
+  {
+    "source": "samples/topology/devtool-pipeline/input.yaml",
+    "source_sha256": "8e138f21ee06cd57110ed65af3eef9fec52f589ae96b2cb1f85347963c3f4ee1",
+    "files_sha256": {
+      "docs/assets/devtool-pipeline.png": "79b09bf565287a210a4a09516777b684922531932ac4a4dc07efdcedd6629479",
+      "docs/assets/devtool-pipeline.svg": "5d089f4ff83fd9addeb9ebd3074115ec92a405c2bbc7dabe01c9bf77781d140f"
+    },
+    "connectors": 7
+  },
+  {
+    "source": "samples/topology/duckdb-handdrawn/input.yaml",
+    "source_sha256": "39dd81da0da259bf60bfa65e8a711356898e536b73c6c3f183223d74b3608680",
+    "files_sha256": {
+      "docs/assets/duckdb-handdrawn.png": "c96fa0afd28d81531f0a297e63801e173929b53ece9f4c32a0819cc366c6e7f8",
+      "docs/assets/duckdb-handdrawn.svg": "b4c559cc4d86149261502f12a1dcc19763a318724f5ec5e0d1bc4349c4dae3cb"
+    },
+    "connectors": 5
+  },
+  {
+    "source": "samples/topology/lakehouse-agent/input.yaml",
+    "source_sha256": "d9b487246203ffed87bae24877a0a7808206d86ef06099286fca550d9c2a0967",
+    "files_sha256": {
+      "docs/assets/lakehouse-agent.png": "c861942bc12f223e7ccf0a0b76b59a4cc5dd017c9d232dc30a1458aa0fa42f0a",
+      "docs/assets/lakehouse-agent.svg": "cae1d457a8a31c958e1e32850a8a72a6f84b9d905fcdfb5b5da288d610d2b8e3"
+    },
+    "connectors": 5
+  },
+  {
+    "source": "samples/topology/langchain-app/input.yaml",
+    "source_sha256": "66794f3dee199920e315641a44f92846db8bb2b5cbf5176986fedd76edd71142",
+    "files_sha256": {
+      "docs/assets/examples/langchain-app.png": "dc7ecda1fe84f43b0225affdcf7c739b7f166e06b9619ee03a67957e59e7556d",
+      "docs/assets/langchain-app.png": "dc7ecda1fe84f43b0225affdcf7c739b7f166e06b9619ee03a67957e59e7556d",
+      "docs/assets/langchain-app.svg": "b5203c7558f86df0239a7d4ec004c497c0f4cd0b38f279c3e3ceda100132b654"
+    },
+    "connectors": 5
+  },
+  {
+    "source": "samples/topology/microservice/input.d2",
+    "source_sha256": "5e3153ddbed10631373eb4a8a3662e7b5116c50e24c6d726b33f156bea2ad7cc",
+    "files_sha256": {
+      "docs/assets/microservice.png": "aaa1d353eb17868eadf3cb81c5d7b9f0daae07a1a7927092ffd9f0a459c7f0fc",
+      "docs/assets/microservice.svg": "1869cb2649d4c9bda192846b589de2a18b214d764483a41d4968200fb21a8ae8"
+    },
+    "connectors": 6
+  },
+  {
+    "source": "samples/topology/platform-board/input.yaml",
+    "source_sha256": "89b8554c89120309106ea49a0c8713bd358a637a99256bd53822979713e6e4a7",
+    "files_sha256": {
+      "docs/assets/platform-board.png": "a1bb6d80979283eb0aac22ccf7e8c86f2cd464f80ae752e7ef32312f20032720",
+      "docs/assets/platform-board.svg": "3b72dd463ecd2f81c5877554f90903531d88b454b59ecfe59c15c5649e4065fd"
+    },
+    "connectors": 4
+  },
+  {
+    "source": "samples/topology/rag-pipeline/input.yaml",
+    "source_sha256": "1e8cb127046e152143076ad3c6b2c70d98cfcf77ff6f04d85f95e2db983372a7",
+    "files_sha256": {
+      "docs/assets/rag-pipeline.png": "38bdc4205fbcc121af66f92cd4934d65ed7430fb2ff156752ba81aa968bbe489",
+      "docs/assets/rag-pipeline.svg": "34c7b53e9eb00cffccaee20a7321a7546441bcfa3f936aa978786842d9fdaab5"
+    },
+    "connectors": 6
+  },
+  {
+    "source": "samples/topology/training-compute/input.yaml",
+    "source_sha256": "99b7c22aa56d09cfc5bdea868031da108ac51f3c1407e6d90f7381fe3e1fc7a9",
+    "files_sha256": {
+      "docs/assets/training-compute.png": "999612b15598da4790f9503b1df46546978c423aaff1ff4ce98fb7c53bb118e2",
+      "docs/assets/training-compute.svg": "dd44640acb83d8f3f87de8e439a18dbe41dc8ae878fb31511aaeb50504c95ea9"
+    },
+    "connectors": 1
+  },
+  {
+    "source": "docs/assets/first-diagram.yaml",
+    "source_sha256": "914421e8ad1a5b712862bd50a8949499c17bbcb1d2cf8e2c5d31c9129dd50937",
+    "files_sha256": {
+      "docs/assets/first-diagram.svg": "16621f43410aa1fccf6299d5fce17006d258641724aa5d26625831f5dc873642"
+    },
+    "connectors": 2
+  }
+]

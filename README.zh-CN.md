@@ -16,7 +16,7 @@
   <a href="README.md">English</a>
 </p>
 
-[![从可编辑 YAML 渲染的 ClickHouse 分析架构](docs/assets/clickhouse-hub.png)](samples/topology/clickhouse-hub/input.yaml)
+[![从可编辑 YAML 渲染的 ClickHouse 分析架构](docs/assets/clickhouse-hub.svg)](samples/topology/clickhouse-hub/input.yaml)
 
 <p align="center"><sub>ClickHouse 分析架构 · 由 iso-topology 渲染 · <a href="samples/topology/clickhouse-hub/input.yaml">完整源码</a></sub></p>
 
@@ -104,8 +104,8 @@ Agent 接手前应重新读取已保存的文件。
 
 <table>
   <tr>
-    <td width="50%"><a href="samples/topology/duckdb-handdrawn/input.yaml"><img src="docs/assets/duckdb-handdrawn.png" alt="纸张质感与手绘风格的 DuckDB 架构"></a></td>
-    <td width="50%"><a href="samples/topology/lakehouse-agent/input.yaml"><img src="docs/assets/lakehouse-agent.png" alt="以分层分组表达的湖仓与 AI Agent 架构"></a></td>
+    <td width="50%"><a href="samples/topology/duckdb-handdrawn/input.yaml"><img src="docs/assets/duckdb-handdrawn.svg" alt="纸张质感与手绘风格的 DuckDB 架构"></a></td>
+    <td width="50%"><a href="samples/topology/lakehouse-agent/input.yaml"><img src="docs/assets/lakehouse-agent.svg" alt="以分层分组表达的湖仓与 AI Agent 架构"></a></td>
   </tr>
   <tr>
     <td><strong>DuckDB · 纸与墨</strong><br><a href="samples/topology/duckdb-handdrawn/input.yaml">查看源码 →</a></td>

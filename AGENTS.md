@@ -28,7 +28,7 @@ changing code. For a development setup, see [CONTRIBUTING.md](CONTRIBUTING.md).
 | MCP tool contracts | `cmd/isotopo-mcp/` |
 | Studio HTML, CSS, JavaScript | `studio/`; embedded by `studio/assets.go` |
 | Built-in theme YAML | `themes/`; embedded by `themes/assets.go` |
-| Product documentation and generators | `docs/`, `tools/gen-docs/`, `tools/gen-discovery/` |
+| Product documentation and generators | `docs/`, `tools/gen-docs/`, `tools/gen-discovery/`, `tools/gen-doc-images/` |
 
 See [the architecture map](development/architecture.md) for data flow and the
 domain dependency rules. Do not import `internal/` from public clients.
@@ -111,3 +111,9 @@ credentials, browser profiles, or temporary render output. Do not change a
 contributor's Git identity or install machine-specific hooks as part of setup.
 For this repository's publishing workflow, authenticate GitHub as `NexusFox88`
 and verify the authenticated login before writing to GitHub.
+
+Documentation topology images are generated from the manifest in
+`tools/gen-doc-images/`. Run its generator and inspect the 320/576/1600px review
+images when changing routes or examples. The docs gate checks source provenance
+and pixel visibility; golden equality alone is not visual acceptance. Keep
+historical evaluation evidence immutable and classify screenshots separately.

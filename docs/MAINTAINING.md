@@ -160,3 +160,53 @@ or audience-specific documentation. Full-text export retains source MDX markup.
 
 References: [custom discovery files](https://www.mintlify.com/docs/ai/llmstxt#custom-files)
 and [custom sitemap/robots files](https://www.mintlify.com/docs/optimize/seo#custom-sitemaps-and-robotstxt-files).
+
+## Diagram assets and visual acceptance
+
+`tools/gen-doc-images/manifest.json` owns every maintained topology illustration,
+including README images, the English/Chinese overview, gallery cards, example
+pages, and legacy PNG URLs. Brand graphics and the Studio UI screenshot have
+explicit classifications. `docs/assets/evidence/` is an immutable historical
+record; never regenerate old evaluation output as if it were the original run.
+
+From the repository root, install resvg **0.47.0**, then run:
+
+```bash
+go run ./tools/gen-doc-images -review tmp/docs-images
+go run ./tools/gen-doc-images -check -review tmp/docs-images
+```
+
+The generator reads the actual YAML/D2 source and uses the public rendering
+pipeline. It writes scalable SVGs, 1600px compatibility PNGs, and
+`docs/assets/diagrams.json` with source/output SHA-256 hashes. PNG rasterization
+uses the bundled Source Sans Pro resources with system fonts disabled, so local
+font installations cannot silently change an export. Website pages use SVG to
+avoid image-CDN compression of fine lines, and provide links to the full-size
+image. The homepage dimensions must preserve the generated SVG aspect ratio.
+
+Acceptance has independent layers:
+
+- Every authored connector must be emitted, retain its named endpoint instances,
+  and keep its arrow tip attached. More than 1 SVG unit of opaque-body coverage
+  fails the maintained gallery's gate.
+- At widths 320, 576 and 1600, rasterize the complete image and compare it to
+  that same image with one connector removed. Require at least 85% observable
+  route samples and no unexplained gap longer than 8 pixels. Intentional label
+  pills are excluded, but a label hiding the entire line fails. This catches
+  effects and final composition defects that geometric metadata can miss.
+- Inspect every `576.png`, plus narrow and full-size views for dense scenes.
+  Check labels, arrow direction, grouping, body order and contrast. A passing
+  automated gate does not certify that all text is comfortable at thumbnail size;
+  keep the full-size SVG link available for dense architecture maps.
+
+The Documentation workflow uploads the review images and per-connector metrics.
+`-check` fails on stale SVGs, source/output hashes, unclassified images or route
+quality defects. A new illustration must have a source in the manifest; do not
+paste an untracked raster export into a documentation page. Studio screenshots
+must be recaptured from the current local app when the displayed UI or sample
+changes, then visually reviewed separately.
+
+Some embedded file-preview surfaces can display repeating grid seams in SVG
+that do not appear in a browser or the exported PNG. Compare both before
+changing topology geometry. Example pages provide a PNG fallback for those
+viewers. Do not mistake screenshot artifacts for authored connections.

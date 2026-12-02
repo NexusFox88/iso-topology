@@ -5,7 +5,9 @@ description: "A reproducible layered infrastructure diagram with complete source
 
 This exploded view uses height to show platform layers. Use it to explain containment and responsibilities, not to imply physical scale.
 
-![Layered infrastructure diagram rendered from the linked complete source](../assets/platform-board.png)
+![Layered infrastructure diagram rendered from the linked complete source](../assets/platform-board.svg)
+
+[Open the full-size SVG](../assets/platform-board.svg) · [Download PNG](../assets/platform-board.png) to inspect the connections and labels. The image is generated from the complete source below.
 
 ## Reproduce this diagram
 
@@ -19,7 +21,7 @@ go build -o isotopo ./cmd/isotopo
 ./isotopo render samples/topology/platform-board/input.yaml ./out-platform-board
 ```
 
-On Windows, build `isotopo.exe` and invoke that executable. Open `out-platform-board/topology.html`. Record the revision before adapting the source; the illustration can differ as layout algorithms evolve.
+On Windows, build `isotopo.exe` and invoke that executable. Open `out-platform-board/topology.html`. Record the revision before adapting the source; the published SVG is regenerated from this source when the renderer or sample changes.
 
 ## Make it your own
 

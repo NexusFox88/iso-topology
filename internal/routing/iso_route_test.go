@@ -2,6 +2,7 @@ package routing_test
 
 import (
 	"encoding/json"
+	"github.com/MarkovWangRR/iso-topology/internal/geometry"
 	"reflect"
 	"testing"
 
@@ -65,5 +66,52 @@ func TestIsoRouterObservationAndRequestIsolation(t *testing.T) {
 	}
 	if string(before) != string(after) {
 		t.Fatal("routing mutated authored connectors")
+	}
+}
+
+// Bare child references must retain their identity across a platform boundary.
+// Otherwise a source named "worker" silently attaches to the whole platform.
+func TestCrossGroupRouteKeepsNamedEndpoints(t *testing.T) {
+	infos := []scene.PartInfo{
+		{Id: "platform", Shape: "rectangle", W: 300, D: 200, H: 14, IsSubstrate: true},
+		{Id: "worker", Shape: "rectangle", W: 96, D: 96, H: 22, OffWX: 30, OffWY: 30, OffWZ: 14},
+		{Id: "db", Shape: "cylinder", W: 96, D: 96, H: 30, OffWX: 450, OffWY: 200},
+	}
+	parts := []*model.CompositePart{{ID: "platform", Shape: "group", Parts: []*model.CompositePart{{ID: "worker", Shape: "rectangle"}}}, {ID: "db", Shape: "cylinder"}}
+	for _, pair := range [][2]string{{"worker", "db"}, {"db", "worker"}, {"platform", "db"}} {
+		c := &model.Connector{From: pair[0], To: pair[1], Routing: "orthogonal"}
+		r := routing.NewIsoRouter([]*model.Connector{c}, infos, parts)
+		from, _ := r.Anchors.Parse(r.From[0])
+		to, _ := r.Anchors.Parse(r.To[0])
+		if from != pair[0] || to != pair[1] {
+			t.Fatalf("%v became %s → %s", pair, from, to)
+		}
+		if _, ok := r.Resolve(0, c, true, true); !ok {
+			t.Fatal("lost cross-platform route")
+		}
+	}
+}
+
+func TestRiserClearsEndpointAtBothHeights(t *testing.T) {
+	infos := []scene.PartInfo{{Id: "tile", Shape: "rectangle", W: 96, D: 96, H: 22, OffWZ: 14}}
+	ar := routing.NewAnchorResolver(infos, 0, 0)
+	for _, side := range []string{"left", "right", "front", "back"} {
+		ref := "tile." + side
+		x, y, z, _ := ar.World(ref)
+		dx, dy := ar.Exit(ref)
+		length := ar.RiserClearance(ref, x, y, dx, dy, z, 0, 24)
+		if length < 24 {
+			t.Fatal("shortened lead-out")
+		}
+		region := routing.PartBodyRegion(infos[0], 0, 0)
+		for step := 0; step <= 28; step++ {
+			sx, sy := geometry.ProjectIso(x+dx*length, y+dy*length, float64(step)/2)
+			if region.Contains([2]float64{sx, sy}) {
+				t.Fatalf("%s riser re-enters body at height %.1f", side, float64(step)/2)
+			}
+		}
+		if got := ar.RiserClearance(ref, x, y, dx, dy, z, z, 24); got != 24 {
+			t.Fatalf("same-tier stub changed: %v", got)
+		}
 	}
 }

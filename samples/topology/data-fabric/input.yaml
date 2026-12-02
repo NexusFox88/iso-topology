@@ -179,11 +179,11 @@ nodes:
           text:   { color: "#8C3A2E", size: 11, weight: "700" }
 
     connectors:
-      - { from: dom_commerce,  to: catalog, arrow: triangle, routing: orthogonal, stroke: { color: "#479E8E", width: 1.6 } }
-      - { from: dom_logistics, to: catalog, arrow: triangle, routing: orthogonal, stroke: { color: "#C18F38", width: 1.6 } }
-      - { from: dom_telemetry, to: catalog, arrow: triangle, routing: orthogonal, stroke: { color: "#5379B5", width: 1.6 } }
-      - { from: catalog, to: analytics,  arrow: triangle, routing: orthogonal, stroke: { color: "#8E7CC3", width: 1.6 } }
-      - { from: catalog, to: alert_sink, arrow: triangle, routing: orthogonal, elbow: yFirst, label: "anomalies", labelColor: "#8C3A2E", stroke: { color: "#E07A6C", width: 1.4, dash: "3 4" } }
+      - { from: dom_commerce,  to: catalog, arrow: triangle, routing: orthogonal, stroke: { color: "#479E8E", width: 2.2 } }
+      - { from: dom_logistics, to: catalog, arrow: triangle, routing: orthogonal, stroke: { color: "#C18F38", width: 2.2 } }
+      - { from: dom_telemetry, to: catalog, arrow: triangle, routing: orthogonal, stroke: { color: "#5379B5", width: 2.2 } }
+      - { from: catalog, to: analytics, elbow: yFirst,  arrow: triangle, routing: orthogonal, stroke: { color: "#8E7CC3", width: 2.2 } }
+      - { from: catalog, to: alert_sink, arrow: triangle, routing: orthogonal, elbow: yFirst, label: "anomalies", labelColor: "#8C3A2E", stroke: { color: "#E07A6C", width: 2.2, dash: "3 4" } }
 
 annotations:
   - anchor: catalog

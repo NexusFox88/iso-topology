@@ -9,7 +9,9 @@ storage. The connectors are labeled Ingest, Query, or Ingest / external.
 It is an illustrative ecosystem map, not a deployment specification or a claim
 that every displayed integration is configured in a real system.
 
-![ClickHouse analytics architecture diagram generated from the linked YAML source](../assets/examples/clickhouse-hub.png)
+![ClickHouse analytics architecture diagram generated from the linked YAML source](../assets/clickhouse-hub.svg)
+
+[Open the full-size SVG](../assets/clickhouse-hub.svg) · [Download PNG](../assets/clickhouse-hub.png) to inspect the connections and labels. The image is generated from the complete source below.
 
 ## Get the complete source
 
@@ -79,8 +81,8 @@ If resvg is installed, create a PNG for a presentation or visual review:
 resvg --width 1400 out-custom/topology.svg out-custom/topology.png
 ```
 
-The picture on this page was rendered from the linked sample with the current
-renderer and resvg. Core SVG rendering does not require resvg. See
+The SVG on this page is generated from the linked sample with the current
+renderer. PNG exports and pixel checks use a pinned resvg build and bundled fonts. Core SVG rendering does not require resvg. See
 [features and limits](../concepts/features-and-limits.md) for font, export and
 repair constraints.
 

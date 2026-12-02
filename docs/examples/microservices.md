@@ -5,7 +5,9 @@ description: "A reproducible microservices architecture diagram with complete so
 
 A user reaches a gateway, which routes requests to services and storage. This is a relationship overview, not a deployment specification.
 
-![Microservices architecture diagram rendered from the linked complete source](../assets/microservice.png)
+![Microservices architecture diagram rendered from the linked complete source](../assets/microservice.svg)
+
+[Open the full-size SVG](../assets/microservice.svg) · [Download PNG](../assets/microservice.png) to inspect the connections and labels. The image is generated from the complete source below.
 
 ## Reproduce this diagram
 
@@ -19,7 +21,7 @@ go build -o isotopo ./cmd/isotopo
 ./isotopo render samples/topology/microservice/input.d2 ./out-microservice
 ```
 
-On Windows, build `isotopo.exe` and invoke that executable. Open `out-microservice/topology.html`. Record the revision before adapting the source; the illustration can differ as layout algorithms evolve.
+On Windows, build `isotopo.exe` and invoke that executable. Open `out-microservice/topology.html`. Record the revision before adapting the source; the published SVG is regenerated from this source when the renderer or sample changes.
 
 ## Make it your own
 

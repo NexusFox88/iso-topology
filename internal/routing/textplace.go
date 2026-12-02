@@ -201,3 +201,43 @@ func LeaderStart(anchor geometry.ScreenRect, tx, ty float64) (float64, float64) 
 	}
 	return cx + dx*t, cy + dy*t
 }
+
+// KeepShortRouteVisible moves an unbound-font pill beside a route when the
+// inline pill would hide most of it. Long routes retain their inline labels.
+// Candidate boxes avoid bodies and previously placed pills; the exact stroke
+// intersection prevents a diagonal's bounding box from rejecting nearby space.
+func KeepShortRouteVisible(points [][2]float64, x, y, width float64, bodies, pills []geometry.ScreenRect) (float64, float64) {
+	total := 0.0
+	for i := 1; i < len(points); i++ {
+		total += math.Hypot(points[i][0]-points[i-1][0], points[i][1]-points[i-1][1])
+	}
+	box := func(x, y float64) geometry.ScreenRect {
+		return geometry.ScreenRect{X0: x - width/2 - 2, Y0: y - 12, X1: x + width/2 + 2, Y1: y + 12}
+	}
+	covered := func(r geometry.ScreenRect) float64 {
+		region := geometry.ScreenRegion{{{r.X0, r.Y0}, {r.X1, r.Y0}, {r.X1, r.Y1}, {r.X0, r.Y1}}}
+		d := &ConnectorDrawing{Kind: "polyline", Points: points}
+		n := 0.0
+		for _, s := range ObserveConnectorCoverage(d, []ConnectorPaintPart{{Region: region}}).Spans {
+			if len(s.OpaqueParts) == 0 {
+				continue
+			}
+			a, b := points[s.Segment], points[s.Segment+1]
+			n += math.Hypot(a[0]-b[0], a[1]-b[1]) * (s.T1 - s.T0)
+		}
+		return n
+	}
+	if total < 1 || covered(box(x, y)) < total*.5 {
+		return x, y
+	}
+	for _, clearance := range []float64{18, 26, 38, 54, 76, 104} {
+		for _, delta := range [][2]float64{{0, -clearance}, {0, clearance}, {-width/2 - clearance, 0}, {width/2 + clearance, 0}, {-clearance, -clearance}, {clearance, clearance}, {-clearance, clearance}, {clearance, -clearance}} {
+			nx, ny := x+delta[0], y+delta[1]
+			r := box(nx, ny)
+			if !geometry.Collides(r, bodies) && !geometry.Collides(r, pills) && covered(r) < 1 {
+				return nx, ny
+			}
+		}
+	}
+	return x, y
+}

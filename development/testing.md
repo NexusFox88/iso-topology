@@ -12,7 +12,7 @@ in `tests/integration`.
 | Core | `scripts/check.sh core` | Build, vet, dependency consistency, all Go packages |
 | WASM | `scripts/check.sh wasm` | WASM build and selected geometry regressions under Node |
 | Studio | `scripts/check.sh studio` | Real Chrome/CDP interactions, live saves, static output |
-| Docs | `scripts/check.sh docs` | Generators, generated-file drift, SEO audit unit tests, Mintlify validation/links |
+| Docs | `scripts/check.sh docs` | Generators, generated-file drift, diagram provenance and pixel visibility, SEO audit unit tests, Mintlify validation/links |
 | All | `scripts/check.sh all` | Every gate above |
 
 Core requires the Go version in `go.mod`. WASM additionally requires Node 22 or
@@ -21,7 +21,7 @@ set `CHROME_PATH` if browser discovery does not find your installation. The
 browser suite owns temporary fixture copies, browser profiles, and its child
 processes; it must not terminate an unrelated developer server.
 
-Documentation checks require Python 3 and the pinned Mintlify CLI:
+Documentation checks require Python 3, resvg 0.47.0, and the pinned Mintlify CLI:
 
 ```sh
 npm install --global mint@4.2.808
@@ -113,3 +113,14 @@ routing cannot import rendering, diagnostics cannot import editing, and no
 domain can import the report coordinator. A new internal package must declare
 its dependency boundary in this test and in the architecture map. The check
 reads native and WASM source files, so build tags cannot hide an upward edge.
+
+## Documentation diagram quality
+
+Run `go run ./tools/gen-doc-images -review tmp/docs-images` after changing a
+maintained example or rendering. Review the images, then run
+`go run ./tools/gen-doc-images -check -review tmp/docs-images` to verify assets
+against source, geometric connector coverage and actual rasterized visibility.
+See [the maintainer guide](../docs/MAINTAINING.md#diagram-assets-and-visual-acceptance)
+for thresholds, font pinning, historical evidence and full-site asset ownership.
+`go test ./tools/gen-doc-images` exercises failure detection independently of
+accepted images; it must reject hidden strokes and detached arrows.

@@ -7,6 +7,7 @@ import (
 
 	"github.com/MarkovWangRR/iso-topology/internal/geometry"
 	model "github.com/MarkovWangRR/iso-topology/internal/model"
+	"github.com/MarkovWangRR/iso-topology/internal/scene"
 )
 
 // ConnectorDrawing records what the SVG emitter submitted, in root SVG user
@@ -80,16 +81,33 @@ func SvgPoints(pts [][2]float64) [][2]float64 {
 
 // ConnectorPaintLayer is also used by SVG insertion, preventing the observer
 // from maintaining a second approximation of the renderer's layer policy.
-func ConnectorPaintLayer(from, to string, indexes map[string]int, substrates int, depthSort bool) int {
-	if !depthSort {
-		return substrates
-	}
+func ConnectorPaintLayer(from, to string, indexes map[string]int, substrates int, depthSort bool, infos []scene.PartInfo) int {
 	fi, okF := indexes[model.ConnectorTarget(from)]
 	ti, okT := indexes[model.ConnectorTarget(to)]
 	if !okF || !okT {
 		return substrates
 	}
-	return max(substrates, min(fi, ti))
+	if depthSort {
+		return max(substrates, min(fi, ti))
+	}
+	layer := substrates
+	if fi >= len(infos) || ti >= len(infos) {
+		return layer
+	}
+	fr, target := infos[fi], infos[ti]
+	rect := func(p scene.PartInfo) geometry.PlanRect {
+		return geometry.PlanRect{X: p.OffWX, Y: p.OffWY, Z: p.OffWZ, W: p.W, D: p.D, H: p.H}
+	}
+	// A shared support plate lies BELOW the connector's plane, even when
+	// authored as a rectangle rather than a group. Lift only the route above
+	// those supports; retain the author's body order and foreground occlusion.
+	for i := substrates; i < min(fi, ti); i++ {
+		p := infos[i]
+		if p.Shape == "rectangle" && p.OffWZ+p.H <= math.Min(fr.OffWZ, target.OffWZ)+.01 && geometry.EnclosesBoth(rect(p), rect(fr), rect(target)) {
+			layer = i + 1
+		}
+	}
+	return layer
 }
 
 func drawingSegments(d *ConnectorDrawing) []geometry.Quadratic {

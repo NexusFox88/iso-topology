@@ -5,7 +5,9 @@ description: "A reproducible rag pipeline architecture diagram with complete sou
 
 This example separates document ingestion and indexing from the query-serving path. A vector database connects the two responsibilities.
 
-![RAG pipeline architecture diagram rendered from the linked complete source](../assets/rag-pipeline.png)
+![RAG pipeline architecture diagram rendered from the linked complete source](../assets/rag-pipeline.svg)
+
+[Open the full-size SVG](../assets/rag-pipeline.svg) · [Download PNG](../assets/rag-pipeline.png) to inspect the connections and labels. The image is generated from the complete source below.
 
 ## Reproduce this diagram
 
@@ -19,7 +21,7 @@ go build -o isotopo ./cmd/isotopo
 ./isotopo render samples/topology/rag-pipeline/input.yaml ./out-rag-pipeline
 ```
 
-On Windows, build `isotopo.exe` and invoke that executable. Open `out-rag-pipeline/topology.html`. Record the revision before adapting the source; the illustration can differ as layout algorithms evolve.
+On Windows, build `isotopo.exe` and invoke that executable. Open `out-rag-pipeline/topology.html`. Record the revision before adapting the source; the published SVG is regenerated from this source when the renderer or sample changes.
 
 ## Make it your own
 

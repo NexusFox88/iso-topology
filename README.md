@@ -16,7 +16,7 @@
   <a href="README.zh-CN.md">简体中文</a>
 </p>
 
-[![ClickHouse analytics architecture, rendered from editable YAML](docs/assets/clickhouse-hub.png)](samples/topology/clickhouse-hub/input.yaml)
+[![ClickHouse analytics architecture, rendered from editable YAML](docs/assets/clickhouse-hub.svg)](samples/topology/clickhouse-hub/input.yaml)
 
 <p align="center"><sub>ClickHouse analytics · Rendered by iso-topology · <a href="samples/topology/clickhouse-hub/input.yaml">Complete source</a></sub></p>
 
@@ -109,8 +109,8 @@ existing export. Ask your agent to reread the saved file before its next edit.
 
 <table>
   <tr>
-    <td width="50%"><a href="samples/topology/duckdb-handdrawn/input.yaml"><img src="docs/assets/duckdb-handdrawn.png" alt="DuckDB architecture with paper textures and hand-drawn styling"></a></td>
-    <td width="50%"><a href="samples/topology/lakehouse-agent/input.yaml"><img src="docs/assets/lakehouse-agent.png" alt="Lakehouse and AI agent architecture with layered groups"></a></td>
+    <td width="50%"><a href="samples/topology/duckdb-handdrawn/input.yaml"><img src="docs/assets/duckdb-handdrawn.svg" alt="DuckDB architecture with paper textures and hand-drawn styling"></a></td>
+    <td width="50%"><a href="samples/topology/lakehouse-agent/input.yaml"><img src="docs/assets/lakehouse-agent.svg" alt="Lakehouse and AI agent architecture with layered groups"></a></td>
   </tr>
   <tr>
     <td><strong>DuckDB · Paper & ink</strong><br><a href="samples/topology/duckdb-handdrawn/input.yaml">Explore the source →</a></td>

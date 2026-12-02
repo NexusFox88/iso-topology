@@ -1,0 +1,110 @@
+{
+  "examples": [
+    {
+      "source": "samples/topology/ai-platform/input.yaml",
+      "svg": "docs/assets/ai-platform.svg",
+      "png": [
+        "docs/assets/ai-platform.png"
+      ]
+    },
+    {
+      "source": "samples/topology/auto-flow/input.yaml",
+      "svg": "docs/assets/auto-flow.svg",
+      "png": [
+        "docs/assets/auto-flow.png"
+      ]
+    },
+    {
+      "source": "samples/topology/clickhouse-hub/input.yaml",
+      "svg": "docs/assets/clickhouse-hub.svg",
+      "png": [
+        "docs/assets/clickhouse-hub.png",
+        "docs/assets/examples/clickhouse-hub.png"
+      ]
+    },
+    {
+      "source": "samples/topology/data-fabric/input.yaml",
+      "svg": "docs/assets/data-fabric.svg",
+      "png": [
+        "docs/assets/data-fabric.png"
+      ]
+    },
+    {
+      "source": "samples/topology/devtool-pipeline/input.yaml",
+      "svg": "docs/assets/devtool-pipeline.svg",
+      "png": [
+        "docs/assets/devtool-pipeline.png"
+      ]
+    },
+    {
+      "source": "samples/topology/duckdb-handdrawn/input.yaml",
+      "svg": "docs/assets/duckdb-handdrawn.svg",
+      "png": [
+        "docs/assets/duckdb-handdrawn.png"
+      ]
+    },
+    {
+      "source": "samples/topology/lakehouse-agent/input.yaml",
+      "svg": "docs/assets/lakehouse-agent.svg",
+      "png": [
+        "docs/assets/lakehouse-agent.png"
+      ]
+    },
+    {
+      "source": "samples/topology/langchain-app/input.yaml",
+      "svg": "docs/assets/langchain-app.svg",
+      "png": [
+        "docs/assets/langchain-app.png",
+        "docs/assets/examples/langchain-app.png"
+      ]
+    },
+    {
+      "source": "samples/topology/microservice/input.d2",
+      "svg": "docs/assets/microservice.svg",
+      "png": [
+        "docs/assets/microservice.png"
+      ]
+    },
+    {
+      "source": "samples/topology/platform-board/input.yaml",
+      "svg": "docs/assets/platform-board.svg",
+      "png": [
+        "docs/assets/platform-board.png"
+      ]
+    },
+    {
+      "source": "samples/topology/rag-pipeline/input.yaml",
+      "svg": "docs/assets/rag-pipeline.svg",
+      "png": [
+        "docs/assets/rag-pipeline.png"
+      ]
+    },
+    {
+      "source": "samples/topology/training-compute/input.yaml",
+      "svg": "docs/assets/training-compute.svg",
+      "png": [
+        "docs/assets/training-compute.png"
+      ]
+    },
+    {
+      "source": "docs/assets/first-diagram.yaml",
+      "svg": "docs/assets/first-diagram.svg",
+      "png": []
+    }
+  ],
+  "excluded": {
+    "social.png": "Brand asset; not a rendered topology example.",
+    "icon-512.png": "Brand asset; not a rendered topology example.",
+    "icon-180.png": "Brand asset; not a rendered topology example.",
+    "icon-192.png": "Brand asset; not a rendered topology example.",
+    "logo.jpg": "Brand asset; not a rendered topology example.",
+    "isotopo-icon.png": "Brand asset; not a rendered topology example.",
+    "studio.png": "Studio UI screenshot; captured and reviewed separately from diagram exports.",
+    "favicon.svg": "Brand asset; not a rendered topology example.",
+    "app-icon.svg": "Brand asset; not a rendered topology example.",
+    "wordmark-dark.svg": "Brand asset; not a rendered topology example.",
+    "mark.svg": "Brand asset; not a rendered topology example.",
+    "social.svg": "Brand asset; not a rendered topology example.",
+    "wordmark-light.svg": "Brand asset; not a rendered topology example."
+  }
+}

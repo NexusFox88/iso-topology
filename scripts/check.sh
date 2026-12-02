@@ -25,6 +25,7 @@ studio() {
 docs() {
   go run ./tools/gen-docs
   go run ./tools/gen-discovery
+  go run ./tools/gen-doc-images -check -review tmp/docs-images
   git diff --exit-code -- docs/agent docs/assets/icons llms.txt \
     docs/sitemap.xml docs/robots.txt docs/llms.txt docs/llms-full.txt
   python3 -m unittest discover -s tools -p 'test_seo_audit.py'
