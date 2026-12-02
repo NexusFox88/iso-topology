@@ -14,6 +14,7 @@ with sync_playwright() as p:
     assert response.status == 200, response.status
     page.locator("#apply").wait_for()
     page.wait_for_function("!document.getElementById('apply').disabled", timeout=90000)
+    first_ready_seconds = round(page.evaluate("performance.now()")/1000, 2)
     version = page.request.get(url + "version.json").json()
     if expected:
         assert version["commit"] == expected, version
@@ -37,5 +38,5 @@ with sync_playwright() as p:
     page.wait_for_function("!document.getElementById('apply').disabled")
     page.set_viewport_size({"width": 390, "height": 844})
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
-    print(json.dumps({"url": url, "version": version, "edit_export_error_mobile": "passed", "cold_navigation_to_ready_seconds_upper_bound": round(page.evaluate("performance.now()")/1000, 2)}))
+    print(json.dumps({"url": url, "version": version, "edit_export_error_mobile": "passed", "first_ready_seconds": first_ready_seconds}))
     browser.close()
