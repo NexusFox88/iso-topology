@@ -8,7 +8,7 @@
 
 - [Capabilities](https://iso-topology.mintlify.site/agent/CAPABILITIES.md): The generated contract for supported inputs, shapes, primitives, and styles.
 - [Built-in icons](https://iso-topology.mintlify.site/agent/ICONS.md): Browse the built-in glyphs, brand logos, and their icon URIs.
-- [Generate architecture diagrams with MCP](https://iso-topology.mintlify.site/agent/MCP.md): Connect a tool-using agent to the local diagram engine over stdio.
+- [Generate architecture diagrams with MCP](https://iso-topology.mintlify.site/agent/MCP.md): Generate editable architecture diagrams through seven local MCP tools. Connect Claude Code or Codex, keep YAML source, and inspect rendering diagnostics.
 - [Prompt template](https://iso-topology.mintlify.site/agent/PROMPT_TEMPLATE.md): A reusable prompt with a generated capability contract for diagram-authoring agents.
 - [Recipes](https://iso-topology.mintlify.site/agent/RECIPES.md): Map common architecture-diagram tasks to supported DSL primitives.
 - [Sample sources](https://iso-topology.mintlify.site/agent/SAMPLES.md): Find example scenes and individual shapes in the golden-tested fixture collection.

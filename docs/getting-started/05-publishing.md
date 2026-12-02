@@ -65,3 +65,16 @@ The renderer writes a source copy as `topology.yaml`, `topology.d2` or `topology
 `topology.html` is a static preview when opened from disk. Run `isotopo serve input.yaml` for live editing. In serve mode, source edits automatically save to the bound input; the exported SVG itself remains static.
 
 [Output files](../reference/output-layout.md) · [Quality checks](../guides/quality.md) · [Studio](../guides/studio.md)
+
+## Keep a README diagram current with CI
+
+The [working CI example repository](https://github.com/NexusFox88/iso-topology-diagrams-example)
+keeps `architecture.yaml` beside `docs/architecture.svg`. Its workflow builds a
+pinned renderer, renders every source change and uploads the SVG for pull-request
+review. On `main`, it commits the regenerated image so the README follows the
+source. Fork pull requests never push changes; protected branches may require a
+normal reviewed commit instead of the bot update.
+
+Try renaming API in the source, inspect the PR artifact, then merge and check the
+updated README. This maintainer-created reference demonstrates the workflow; it
+is not evidence of adoption by another project.

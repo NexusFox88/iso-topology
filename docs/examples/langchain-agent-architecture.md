@@ -94,3 +94,11 @@ larger image or simplify that group before embedding it in a narrow document.
 - [Generate and refine diagrams through MCP](../agent/MCP.md).
 - [Browse other source examples](../agent/SAMPLES.md).
 - [Style a scene](../guides/scene-design.md).
+
+## A five-minute editing task
+
+Open your copied YAML in local Studio, select the `agent` node and change its label to **Support Agent**. Keep its ID unchanged so existing connectors still reference the same component. Render the saved file again and check that the new label appears in both the isometric and top-down output, with the same incoming and outgoing relationships. Run `isotopo validate my-architecture.yaml` and inspect any warnings before publishing.
+
+For a smaller no-install introduction, [try the browser playground](https://nexusfox88.github.io/iso-topology/?example=mcp). Its starter scene is deliberately simpler than the full diagram on this page. Use the local path above for this complete sample.
+
+The project-authored diagram source is available under [Apache-2.0](https://github.com/NexusFox88/iso-topology/blob/main/LICENSE). When reusing it, retain applicable license and notice requirements. A helpful attribution is “Adapted from iso-topology — langchain-agent-architecture”; attribution does not imply endorsement by the depicted products. Third-party logos and names retain their respective rights.

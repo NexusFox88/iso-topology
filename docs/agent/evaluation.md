@@ -16,6 +16,10 @@ experiment and is not counted again in the cross-tool totals.
 for the protocol, prompts, event logs, sources, SVGs, verification results and hashes.
 Local machine paths are redacted consistently; client-state stderr is omitted.
 
+## Use the evidence to choose a workflow
+
+Choose by the task you need to maintain: a native isometric scene, a concise flat diagram, or a familiar text format in existing documentation. All three tools passed the graph checks in this sample; that does not remove their interface, layout and environment differences. [Try a small editable iso-topology scene](https://nexusfox88.github.io/iso-topology/) and compare its next edit with your current workflow. The playground is a current product surface, not a rerun of the historical experiment below.
+
 ## Cross-tool task results
 
 Each tool ran each task three times. The agent was Codex CLI 0.162.1 requesting

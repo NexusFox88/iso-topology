@@ -47,3 +47,11 @@ Change shared theme and part styles consistently. Inspect contrast on both the d
 ```
 
 For your edited copy, substitute its path. Compare the top-down and isometric views, inspect remaining diagnostics, and verify the intended relationship directions. See [quality checks](../guides/quality.md) and [publishing](../getting-started/05-publishing.md).
+
+## A five-minute editing task
+
+Open your copied YAML in local Studio, select the `retriever` node and change its label to **Hybrid Retriever**. Keep its ID unchanged so existing connectors still reference the same component. Render the saved file again and check that the new label appears in both the isometric and top-down output, with the same incoming and outgoing relationships. Run `isotopo validate my-architecture.yaml` and inspect any warnings before publishing.
+
+For a smaller no-install introduction, [try the browser playground](https://nexusfox88.github.io/iso-topology/?example=rag). Its starter scene is deliberately simpler than the full diagram on this page. Use the local path above for this complete sample.
+
+The project-authored diagram source is available under [Apache-2.0](https://github.com/NexusFox88/iso-topology/blob/main/LICENSE). When reusing it, retain applicable license and notice requirements. A helpful attribution is “Adapted from iso-topology — rag-pipeline”; attribution does not imply endorsement by the depicted products. Third-party logos and names retain their respective rights.

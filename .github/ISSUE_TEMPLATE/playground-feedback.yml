@@ -1,0 +1,36 @@
+name: Playground experience
+description: Tell us what you tried and where the diagram workflow helped or got stuck.
+title: "[Playground] "
+labels: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for trying iso-topology. This is a public issue: share only source and screenshots you are comfortable publishing. You can omit your diagram entirely. This is not anonymous analytics.
+  - type: textarea
+    id: task
+    attributes:
+      label: What were you trying to explain?
+      description: Your intended audience and task, without confidential system details.
+    validations:
+      required: true
+  - type: dropdown
+    id: outcome
+    attributes:
+      label: What happened?
+      options:
+        - I made and exported my own diagram
+        - I tried an example but did not finish my own diagram
+        - I got stuck before the first preview
+        - I returned to modify an earlier diagram
+    validations:
+      required: true
+  - type: textarea
+    id: friction
+    attributes:
+      label: What helped or got in your way?
+      description: Include browser/version or engine revision if relevant. Source and screenshots are optional.
+  - type: textarea
+    id: next
+    attributes:
+      label: Would you use it again, and for what?

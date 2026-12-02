@@ -1,11 +1,11 @@
 ---
 title: "Generate architecture diagrams with MCP"
-description: "Connect a tool-using agent to the local diagram engine over stdio."
+description: "Generate editable architecture diagrams through seven local MCP tools. Connect Claude Code or Codex, keep YAML source, and inspect rendering diagnostics."
 ---
 
-`isotopo-mcp` exposes the agent loop as Model Context Protocol tools
-over stdio, so Claude Code / Claude Desktop / Cursor / any MCP client
-can draw isometric diagrams without shelling out to the CLI.
+Use **iso-topology as an MCP architecture diagram generator** when your agent needs editable YAML and local SVG output. `isotopo-mcp` exposes seven tools over stdio for discovery, validation, evaluation, repair, rendering and inspection. It supplies drawing tools, not an LLM or a hosted agent.
+
+Claude Code and Codex CLI have been exercised in the [recorded workflows](./evaluation.md). Other stdio-compatible clients can use the generic configuration below; that is configuration guidance, not evidence of a tested end-to-end workflow in every client.
 
 New to the tool? Start with the [AI quickstart](../getting-started/00-onboarding.md). For the rationale and complete loop, see [the agent workflow](./workflow.md).
 
@@ -30,8 +30,8 @@ No Go installation or executable download at startup is required. Verify the
 [separate bundle checksum](https://github.com/NexusFox88/iso-topology/releases/download/v0.16.0/mcpb-checksums.txt)
 before importing the local bundle through a compatible host's extension installer.
 
-The unpacked manifest command was tested on macOS arm64 through initialization,
-tool discovery, validation and SVG rendering. Other platforms are cross-compiled;
+The unpacked manifest command was tested on macOS arm64 and Linux amd64 through initialization,
+tool discovery, validation and SVG rendering. The [Registry publishing workflow](https://github.com/NexusFox88/iso-topology/actions/runs/46832156053) verifies the public download and registered package on Linux. Other platforms are cross-compiled;
 a full desktop-host installation has not been verified. The direct client
 configurations below remain the tested paths for Claude Code and Codex CLI.
 Registry inclusion does not imply inclusion in every client's curated directory.
