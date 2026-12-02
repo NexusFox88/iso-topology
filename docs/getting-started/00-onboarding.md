@@ -8,6 +8,8 @@ Use your coding agent to create **User → API Gateway → Database**, then add 
 
 <span id="set-up-the-toolchain" />
 
+Want to try a small editable scene first? [Open the browser playground](https://nexusfox88.github.io/iso-topology/). It needs no installation or account, accepts YAML, and exports SVG/source. It does not run an AI model; use the steps below to connect your own agent.
+
 ## 1. Install the local tools
 
 Without Go, download and verify the [prebuilt CLI and MCP binaries](./01-install.md#prebuilt-cli-and-mcp-server-no-go-required), then add their directory to PATH.
@@ -64,6 +66,8 @@ If a snapshot rasterizer is available, inspect the PNG too.
 Report unresolved issues and the SVG path; do not call it checked
 unless you inspected the result.
 ```
+
+The prompt above uses the compact capability response on current `main`. With the **v0.16.0 release or MCPB bundle**, omit `section=quickstart` and call `iso_capabilities` without arguments. Do not assume a tagged binary includes features described for `main`.
 
 The agent needs file-writing access to save `input.yaml`; MCP rendering also writes a source copy as `topology.yaml`. Explicitly choose an output directory so the result does not disappear into a temporary folder.
 

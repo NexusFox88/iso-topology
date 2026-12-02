@@ -505,11 +505,11 @@ in `glyphDescs` — a unit test fails if you forget) or a row to
 ## Generate architecture diagrams with MCP
 Source: https://iso-topology.mintlify.site/agent/MCP
 
-Connect a tool-using agent to the local diagram engine over stdio.
+Generate editable architecture diagrams through seven local MCP tools. Connect Claude Code or Codex, keep YAML source, and inspect rendering diagnostics.
 
-`isotopo-mcp` exposes the agent loop as Model Context Protocol tools
-over stdio, so Claude Code / Claude Desktop / Cursor / any MCP client
-can draw isometric diagrams without shelling out to the CLI.
+Use **iso-topology as an MCP architecture diagram generator** when your agent needs editable YAML and local SVG output. `isotopo-mcp` exposes seven tools over stdio for discovery, validation, evaluation, repair, rendering and inspection. It supplies drawing tools, not an LLM or a hosted agent.
+
+Claude Code and Codex CLI have been exercised in the [recorded workflows](./evaluation.md). Other stdio-compatible clients can use the generic configuration below; that is configuration guidance, not evidence of a tested end-to-end workflow in every client.
 
 New to the tool? Start with the [AI quickstart](../getting-started/00-onboarding.md). For the rationale and complete loop, see [the agent workflow](./workflow.md).
 
@@ -534,8 +534,8 @@ No Go installation or executable download at startup is required. Verify the
 [separate bundle checksum](https://github.com/NexusFox88/iso-topology/releases/download/v0.16.0/mcpb-checksums.txt)
 before importing the local bundle through a compatible host's extension installer.
 
-The unpacked manifest command was tested on macOS arm64 through initialization,
-tool discovery, validation and SVG rendering. Other platforms are cross-compiled;
+The unpacked manifest command was tested on macOS arm64 and Linux amd64 through initialization,
+tool discovery, validation and SVG rendering. The [Registry publishing workflow](https://github.com/NexusFox88/iso-topology/actions/runs/46832156053) verifies the public download and registered package on Linux. Other platforms are cross-compiled;
 a full desktop-host installation has not been verified. The direct client
 configurations below remain the tested paths for Claude Code and Codex CLI.
 Registry inclusion does not imply inclusion in every client's curated directory.
@@ -1590,6 +1590,10 @@ experiment and is not counted again in the cross-tool totals.
 for the protocol, prompts, event logs, sources, SVGs, verification results and hashes.
 Local machine paths are redacted consistently; client-state stderr is omitted.
 
+## Use the evidence to choose a workflow
+
+Choose by the task you need to maintain: a native isometric scene, a concise flat diagram, or a familiar text format in existing documentation. All three tools passed the graph checks in this sample; that does not remove their interface, layout and environment differences. [Try a small editable iso-topology scene](https://nexusfox88.github.io/iso-topology/) and compare its next edit with your current workflow. The playground is a current product surface, not a rerun of the historical experiment below.
+
 ## Cross-tool task results
 
 Each tool ran each task three times. The agent was Codex CLI 0.162.1 requesting
@@ -1880,6 +1884,24 @@ Start with the [quickstart](../quickstart.mdx), or reproduce the
 [ClickHouse](../examples/clickhouse-architecture.md) and
 [LangChain agent](../examples/langchain-agent-architecture.md) examples.
 
+## Version and interface facts
+
+Checked on December 2, 2026. These docs follow `main`; the existing stable bundle is v0.16.0. Historical evaluation results retain their own pinned versions.
+
+| Question | Answer and evidence |
+|---|---|
+| Can I try without installing? | The [browser playground](https://nexusfox88.github.io/iso-topology/) renders YAML in a local Web Worker. It supports up to 40 nodes / 64 KiB and bundled icons, with no model calls or source upload. |
+| Is the playground the full Studio? | No. It offers basic node/connection/source edits and downloads. Local Studio provides the broader visual workflow and file autosave. |
+| Which formats have source repair? | YAML supports the source-preserving repair workflow. D2/JSON rendering support does not imply every visual edit or repair operation is available in those formats. |
+| Does the stable MCP bundle include compact discovery? | v0.16.0 uses ordinary `iso_capabilities`. The optional `section: quickstart` response was added later on main. |
+| Which bundle platforms were actually invoked? | macOS arm64 and Linux amd64. Four other OS/architecture combinations were cross-compiled; a complete desktop-host installation was not tested. |
+| Does an SVG export contain an editor? | No. Retain YAML and use the playground or Studio for subsequent edits. |
+| Does a valid diagram guarantee the correct architecture? | No. Validation checks defined source/geometry rules. The author still checks meaning, directions and visual readability. |
+| Is there an independent best-tool ranking? | No. The [27-task comparison](../agent/evaluation.md) is maintainer-run, with small samples and explicit environment/visual limitations. |
+| Is there built-in usage telemetry in the CLI? | No default CLI telemetry was added. The playground does not send diagram source or prompts to a backend. A voluntarily submitted GitHub feedback issue is public. |
+
+For setup details use [installation](../getting-started/01-install.md), for tool arguments use [MCP](../agent/MCP.md), and for checked artifacts use [workflow evidence](../agent/evaluation.md).
+
 ---
 
 ## Source, layout, and manual edits
@@ -2083,6 +2105,14 @@ repair constraints.
 - [Browse other source examples](../agent/SAMPLES.md).
 - [Style a scene](../guides/scene-design.md).
 
+## A five-minute editing task
+
+Open your copied YAML in local Studio, select the `pg` node and change its label to **Operational Postgres**. Keep its ID unchanged so existing connectors still reference the same component. Render the saved file again and check that the new label appears in both the isometric and top-down output, with the same incoming and outgoing relationships. Run `isotopo validate my-architecture.yaml` and inspect any warnings before publishing.
+
+For a smaller no-install introduction, [try the browser playground](https://nexusfox88.github.io/iso-topology/?example=service). Its starter scene is deliberately simpler than the full diagram on this page. Use the local path above for this complete sample.
+
+The project-authored diagram source is available under [Apache-2.0](https://github.com/NexusFox88/iso-topology/blob/main/LICENSE). When reusing it, retain applicable license and notice requirements. A helpful attribution is “Adapted from iso-topology — clickhouse-architecture”; attribution does not imply endorsement by the depicted products. Third-party logos and names retain their respective rights.
+
 ---
 
 ## LangChain agent architecture diagram
@@ -2181,6 +2211,14 @@ larger image or simplify that group before embedding it in a narrow document.
 - [Generate and refine diagrams through MCP](../agent/MCP.md).
 - [Browse other source examples](../agent/SAMPLES.md).
 - [Style a scene](../guides/scene-design.md).
+
+## A five-minute editing task
+
+Open your copied YAML in local Studio, select the `agent` node and change its label to **Support Agent**. Keep its ID unchanged so existing connectors still reference the same component. Render the saved file again and check that the new label appears in both the isometric and top-down output, with the same incoming and outgoing relationships. Run `isotopo validate my-architecture.yaml` and inspect any warnings before publishing.
+
+For a smaller no-install introduction, [try the browser playground](https://nexusfox88.github.io/iso-topology/?example=mcp). Its starter scene is deliberately simpler than the full diagram on this page. Use the local path above for this complete sample.
+
+The project-authored diagram source is available under [Apache-2.0](https://github.com/NexusFox88/iso-topology/blob/main/LICENSE). When reusing it, retain applicable license and notice requirements. A helpful attribution is “Adapted from iso-topology — langchain-agent-architecture”; attribution does not imply endorsement by the depicted products. Third-party logos and names retain their respective rights.
 
 ---
 
@@ -2338,6 +2376,14 @@ Change shared theme and part styles consistently. Inspect contrast on both the d
 
 For your edited copy, substitute its path. Compare the top-down and isometric views, inspect remaining diagnostics, and verify the intended relationship directions. See [quality checks](../guides/quality.md) and [publishing](../getting-started/05-publishing.md).
 
+## A five-minute editing task
+
+Open your copied YAML in local Studio, select the `retriever` node and change its label to **Hybrid Retriever**. Keep its ID unchanged so existing connectors still reference the same component. Render the saved file again and check that the new label appears in both the isometric and top-down output, with the same incoming and outgoing relationships. Run `isotopo validate my-architecture.yaml` and inspect any warnings before publishing.
+
+For a smaller no-install introduction, [try the browser playground](https://nexusfox88.github.io/iso-topology/?example=rag). Its starter scene is deliberately simpler than the full diagram on this page. Use the local path above for this complete sample.
+
+The project-authored diagram source is available under [Apache-2.0](https://github.com/NexusFox88/iso-topology/blob/main/LICENSE). When reusing it, retain applicable license and notice requirements. A helpful attribution is “Adapted from iso-topology — rag-pipeline”; attribution does not imply endorsement by the depicted products. Third-party logos and names retain their respective rights.
+
 ---
 
 ## Start with an architecture, make it yours
@@ -2373,6 +2419,8 @@ Connect an MCP client, generate an editable YAML diagram, and make your first ch
 Use your coding agent to create **User → API Gateway → Database**, then add a cache. You will finish with a YAML source and an SVG on the machine running the tools.
 
 <span id="set-up-the-toolchain" />
+
+Want to try a small editable scene first? [Open the browser playground](https://nexusfox88.github.io/iso-topology/). It needs no installation or account, accepts YAML, and exports SVG/source. It does not run an AI model; use the steps below to connect your own agent.
 
 ## 1. Install the local tools
 
@@ -2430,6 +2478,8 @@ If a snapshot rasterizer is available, inspect the PNG too.
 Report unresolved issues and the SVG path; do not call it checked
 unless you inspected the result.
 ```
+
+The prompt above uses the compact capability response on current `main`. With the **v0.16.0 release or MCPB bundle**, omit `section=quickstart` and call `iso_capabilities` without arguments. Do not assume a tagged binary includes features described for `main`.
 
 The agent needs file-writing access to save `input.yaml`; MCP rendering also writes a source copy as `topology.yaml`. Explicitly choose an output directory so the result does not disappear into a temporary folder.
 
@@ -3095,6 +3145,19 @@ The renderer writes a source copy as `topology.yaml`, `topology.d2` or `topology
 `topology.html` is a static preview when opened from disk. Run `isotopo serve input.yaml` for live editing. In serve mode, source edits automatically save to the bound input; the exported SVG itself remains static.
 
 [Output files](../reference/output-layout.md) · [Quality checks](../guides/quality.md) · [Studio](../guides/studio.md)
+
+## Keep a README diagram current with CI
+
+The [working CI example repository](https://github.com/NexusFox88/iso-topology-diagrams-example)
+keeps `architecture.yaml` beside `docs/architecture.svg`. Its workflow builds a
+pinned renderer, renders every source change and uploads the SVG for pull-request
+review. On `main`, it commits the regenerated image so the README follows the
+source. Fork pull requests never push changes; protected branches may require a
+normal reviewed commit instead of the bot update.
+
+Try renaming API in the source, inspect the PR artifact, then merge and check the
+updated README. This maintainer-created reference demonstrates the workflow; it
+is not evidence of adoption by another project.
 
 ---
 
