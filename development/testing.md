@@ -1,0 +1,89 @@
+# Verification guide
+
+Run all commands from the repository root. The checks use the same commands as
+CI. Do not treat `go test .` as a full suite: the root now contains the library
+facade, while renderer tests live in `internal/engine`.
+
+## Standard gates
+
+| Gate | Command | Coverage |
+| --- | --- | --- |
+| Core | `scripts/check.sh core` | Build, vet, dependency consistency, all Go packages |
+| WASM | `scripts/check.sh wasm` | WASM build and selected geometry regressions under Node |
+| Studio | `scripts/check.sh studio` | Real Chrome/CDP interactions, live saves, static output |
+| Docs | `scripts/check.sh docs` | Generators, generated-file drift, SEO audit unit tests, Mintlify validation/links |
+| All | `scripts/check.sh all` | Every gate above |
+
+Core requires the Go version in `go.mod`. WASM additionally requires Node 22 or
+newer on PATH. Studio requires Python 3, `websocket-client`, and Chrome/Chromium;
+set `CHROME_PATH` if browser discovery does not find your installation. The
+browser suite owns temporary fixture copies, browser profiles, and its child
+processes; it must not terminate an unrelated developer server.
+
+Documentation checks require Python 3 and the pinned Mintlify CLI:
+
+```sh
+npm install --global mint@4.2.808
+go run ./tools/gen-docs
+go run ./tools/gen-discovery
+```
+
+Review and stage regenerated artifacts before the docs gate's `git diff` check.
+The gate compares generated working files against the index, so unexpected
+regeneration fails. Site source and discovery output belong in the same commit.
+
+## Focused loops
+
+```sh
+# Layout or connector work
+go test ./internal/engine -run 'Test(Layout|Connector|IsoRoute|Plan)' -count=1
+
+# A single golden scene, without changing its baseline
+go test ./internal/engine -run '^TestGolden/topology/ai-platform$' -count=1
+
+# Public client compatibility and CLI transport
+go test ./tests/compat ./cmd/isotopo ./cmd/isotopo-mcp -count=1
+
+# Geometry and source surgery
+go test ./iso25d ./textmetrics ./yamledit -count=1
+```
+
+Always follow the focused loop with the appropriate standard gates. A regular
+`go test ./...` includes tests implemented with Goja against Studio JavaScript,
+but those do not substitute for the real-browser suite.
+
+## Golden changes
+
+`samples/node/<name>/` and `samples/topology/<name>/` contain inputs and
+`expected.svg`. Golden comparisons are byte-for-byte. A structural refactor must
+leave them unchanged. For an intentional visual change:
+
+```sh
+go test ./internal/engine -run '^TestGolden/topology/<name>$' -update
+```
+
+Inspect the SVG (and a raster image when needed), review the baseline diff, then
+run the normal test without `-update`. On a failed comparison, `actual.svg` is an
+ignored diagnostic artifact, not a new expected output.
+
+## Raster and release checks
+
+Some raster tests skip if resvg or Chrome is absent; inspect verbose test output
+before claiming visual verification. Core SVG tests do not require those tools.
+The release gate also fuzzes the edit engine:
+
+```sh
+FUZZTIME=60s scripts/release-regression.sh
+```
+
+It runs `FuzzEditSession` in `internal/engine`. Fuzzing complements the fixed edit
+matrix and sequence regressions; it does not replace them.
+
+## Public API compatibility
+
+`tests/compat/api_surface_test.go` captures the 185 exports present before the
+repository reorganization: 78 function signatures, 97 types, 9 constants, and
+`RoleNames`. `fields_test.go` checks the exported struct fields and YAML/JSON tags against
+the pre-refactor snapshot. The suite also checks `Document.Scene`, source round-tripping, and mutable
+role configuration through the public package. Keep clients importing the root
+package; do not bypass the compatibility surface with internal imports.

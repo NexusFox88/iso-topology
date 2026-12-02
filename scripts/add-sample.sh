@@ -46,4 +46,4 @@ trap 'rm -rf "$tmp"' EXIT
 cp "$tmp/topology.svg" "$dir/expected.svg"
 
 echo "added sample: samples/$category/$name/{input.$ext,expected.svg}"
-echo "verify: go test -run 'TestGolden/$category/$name' ."
+echo "verify: go test -run 'TestGolden/$category/$name' ./internal/engine"

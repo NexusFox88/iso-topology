@@ -17,6 +17,6 @@ step "test (unit + golden + edit matrix + cumulative-session invariants)"
                      go test ./...
 step "wasm build";   GOOS=js GOARCH=wasm go build ./...
 step "fuzz: edit-engine floor invariants (${FUZZTIME:-60s})"
-                     go test . -run '^$' -fuzz '^FuzzEditSession$' -fuzztime "${FUZZTIME:-60s}"
+                     go test ./internal/engine -run '^$' -fuzz '^FuzzEditSession$' -fuzztime "${FUZZTIME:-60s}"
 
 printf '\n\033[1;32mALL GREEN — ready to release\033[0m\n'

@@ -13,36 +13,80 @@ Run from the repo root:  python3 tools/viewer-test/cdp_test.py
 Not part of `go test` (needs Chrome); run it whenever studio/* or
 cmd/isotopo's serve handlers change.
 """
-import json, subprocess, time, urllib.request, websocket, tempfile, sys, os, shutil, atexit
+import json, subprocess, time, urllib.request, websocket, tempfile, sys, os, shutil, atexit, socket
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 os.chdir(REPO)
-subprocess.run(["pkill", "-f", "isotopo-viewer-test"], capture_output=True)
-# A leftover headless Chrome on our debug port (from an aborted run) would
-# answer /json with a STALE page and we'd silently test the old build.
-for port in ("9223", "9224"):
-    subprocess.run(["pkill", "-f", f"remote-debugging-port={port}"], capture_output=True)
-time.sleep(0.6)
-BIN = f"/tmp/isotopo-viewer-test-{os.getpid()}"
+# Own every temporary resource and child process. Concurrent runs must never
+# kill a developer's server or attach to a stale browser on a fixed port.
+workspace = tempfile.TemporaryDirectory(prefix="isotopo-viewer-test-")
+atexit.register(workspace.cleanup)
+children = []
+
+def cleanup_children():
+    for child in reversed(children):
+        if child.poll() is None:
+            child.terminate()
+        try:
+            child.wait(timeout=5)
+        except subprocess.TimeoutExpired:
+            child.kill()
+            child.wait()
+
+atexit.register(cleanup_children)
+
+def launch(*args, **kwargs):
+    child = subprocess.Popen(*args, **kwargs)
+    children.append(child)
+    return child
+
+ports = set()
+def unused_port():
+    while True:
+        with socket.socket() as sock:
+            sock.bind(("127.0.0.1", 0))
+            port = sock.getsockname()[1]
+        if port not in ports:
+            ports.add(port)
+            return port
+
+serve_port, chrome_port, static_chrome_port = [unused_port() for _ in range(3)]
+BIN = os.path.join(workspace.name, "isotopo")
 subprocess.run(["go", "build", "-o", BIN, "./cmd/isotopo"], check=True)
 # Serve a disposable copy: current Studio autosaves accepted edits.
-fixture_dir = tempfile.mkdtemp(prefix="isotopo-viewer-source-")
+fixture_dir = tempfile.mkdtemp(prefix="source-", dir=workspace.name)
 fixture_path = os.path.join(fixture_dir, "input.yaml")
 shutil.copyfile("samples/topology/ai-platform/input.yaml", fixture_path)
 atexit.register(shutil.rmtree, fixture_dir, ignore_errors=True)
-serve = subprocess.Popen([BIN, "serve", fixture_path],
-    env={**os.environ, "ISOTOPO_PORT": "8733"}, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-time.sleep(1.2)
-CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
-tmp = tempfile.mkdtemp()
+serve = launch([BIN, "serve", fixture_path],
+    env={**os.environ, "ISOTOPO_PORT": str(serve_port)}, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+for attempt in range(100):
+    try:
+        with urllib.request.urlopen(f"http://localhost:{serve_port}/api/ping", timeout=1):
+            break
+    except OSError:
+        if serve.poll() is not None:
+            raise RuntimeError(f"Studio server exited with {serve.returncode}")
+        time.sleep(.1)
+else:
+    raise RuntimeError("Studio server did not become ready")
+CHROME = os.environ.get("CHROME_PATH") or next(
+    (path for name in ("google-chrome", "chromium", "chromium-browser", "chrome")
+     if (path := shutil.which(name))), None)
+if not CHROME and os.path.isfile("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"):
+    CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+if not CHROME:
+    raise RuntimeError("Install Chrome/Chromium or set CHROME_PATH for Studio tests")
+chrome_flags = ["--no-sandbox", "--disable-dev-shm-usage"] if os.environ.get("CI") else []
+tmp = tempfile.mkdtemp(prefix="chrome-", dir=workspace.name)
 chrome_log = tempfile.TemporaryFile(mode="w+")
-proc = subprocess.Popen([CHROME, "--headless=new", "--remote-debugging-port=9223", "--remote-allow-origins=*",
+proc = launch([CHROME, *chrome_flags, "--headless=new", f"--remote-debugging-port={chrome_port}", "--remote-allow-origins=*",
     "--window-size=1400,900",
-    f"--user-data-dir={tmp}", "--no-first-run", "--disable-gpu", "http://localhost:8733/"],
+    f"--user-data-dir={tmp}", "--no-first-run", "--disable-gpu", f"http://localhost:{serve_port}/"],
     stdout=chrome_log, stderr=chrome_log)
 for attempt in range(40):
     try:
-        targets = json.load(urllib.request.urlopen("http://127.0.0.1:9223/json", timeout=1))
+        targets = json.load(urllib.request.urlopen(f"http://127.0.0.1:{chrome_port}/json", timeout=1))
         if any(t["type"] == "page" for t in targets):
             break
     except Exception:
@@ -362,7 +406,7 @@ return stage.width>=380&&side.width>=380&&side.top>=stage.bottom-1&&document.doc
 
 # ── browse-nodes route ─────────────────────────────────────────────────────
 try:
-    nodes_code = urllib.request.urlopen("http://localhost:8733/nodes/_index.html").status
+    nodes_code = urllib.request.urlopen(f"http://localhost:{serve_port}/nodes/_index.html").status
 except Exception:
     nodes_code = 0
 check("nodes-gallery-route", nodes_code, 200)
@@ -375,17 +419,19 @@ ws.close(); proc.terminate()
 
 # ── static-file degradation: no /api → Offline + Render disabled ───────────
 import http.server, threading, functools
-os.makedirs('/tmp/static-out', exist_ok=True)
-subprocess.run([BIN, "render", "samples/topology/ai-platform/input.yaml", "/tmp/static-out"],
-    cwd=REPO, capture_output=True)
-httpd = http.server.HTTPServer(('127.0.0.1', 8799),
-    functools.partial(http.server.SimpleHTTPRequestHandler, directory='/tmp/static-out'))
+static_out = os.path.join(workspace.name, "static-out")
+subprocess.run([BIN, "render", "samples/topology/ai-platform/input.yaml", static_out],
+    cwd=REPO, capture_output=True, check=True)
+httpd = http.server.HTTPServer(('127.0.0.1', 0),
+    functools.partial(http.server.SimpleHTTPRequestHandler, directory=static_out))
 threading.Thread(target=httpd.serve_forever, daemon=True).start()
-proc2 = subprocess.Popen([CHROME, "--headless=new", "--remote-debugging-port=9224", "--remote-allow-origins=*",
-    f"--user-data-dir={tmp}2", "--no-first-run", "--disable-gpu", "http://127.0.0.1:8799/topology.html"],
+atexit.register(httpd.server_close)
+atexit.register(httpd.shutdown)
+proc2 = launch([CHROME, *chrome_flags, "--headless=new", f"--remote-debugging-port={static_chrome_port}", "--remote-allow-origins=*",
+    f"--user-data-dir={tmp}2", "--no-first-run", "--disable-gpu", f"http://127.0.0.1:{httpd.server_port}/topology.html"],
     stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 time.sleep(3)
-targets = json.load(urllib.request.urlopen("http://127.0.0.1:9224/json"))
+targets = json.load(urllib.request.urlopen(f"http://127.0.0.1:{static_chrome_port}/json"))
 page = [t for t in targets if t["type"] == "page"][0]
 ws = websocket.create_connection(page["webSocketDebuggerUrl"], timeout=20)
 time.sleep(1.6)

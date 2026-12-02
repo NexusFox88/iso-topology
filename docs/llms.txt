@@ -30,7 +30,7 @@
 - [Export and publish a diagram](https://iso-topology.mintlify.site/getting-started/05-publishing.md): Publish static SVG, create PNG snapshots, and keep the editable source with the image.
 - [Choose D2, YAML, or JSON](https://iso-topology.mintlify.site/guides/choose-format.md): Choose a source format for graph authoring, visual editing, programmatic generation, and the agent repair loop.
 - [Connect nodes, ports, and routes](https://iso-topology.mintlify.site/guides/connections.md): Choose connector routing, add labels and ports, and understand explicit waypoint constraints.
-- [Extend the renderer](https://iso-topology.mintlify.site/guides/extending.md): Add shapes, DSL primitives, layout engines, and editing controls.
+- [Extend the renderer](https://iso-topology.mintlify.site/guides/extending.md): Find the implementation, preserve the public API, and verify new shapes, fields, layout engines, and composition features.
 - [Find an answer](https://iso-topology.mintlify.site/guides/faq.md): Quick answers to common questions about formats, agents, Studio, saving, layout, and exports.
 - [Arrange nodes without calculating coordinates](https://iso-topology.mintlify.site/guides/layout.md): Choose automatic, row, grid, ring, and relative layouts, then understand how manual edits change placement.
 - [Validate, repair, and inspect a diagram](https://iso-topology.mintlify.site/guides/quality.md): Use structural checks, layout observations, bounded YAML repair, and visual review before publishing.

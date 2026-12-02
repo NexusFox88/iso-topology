@@ -36,6 +36,22 @@ jobs:
       - name: WASM geometry regressions
         run: |
           env -i PATH="$PATH" HOME="$HOME" GOOS=js GOARCH=wasm \
-            go test -exec="$(go env GOROOT)/lib/wasm/go_js_wasm_exec" . \
+            go test -exec="$(go env GOROOT)/lib/wasm/go_js_wasm_exec" ./internal/engine \
             -run 'TestSpatialPainterForegroundOrderWithoutRasterizer|TestSpatialClipParityAndOwnership|TestIsoRouteCrowding|TestRegion' \
             -count=1
+
+  studio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install browser test client
+        run: python3 -m pip install websocket-client==1.9.0
+      - name: Studio browser regressions
+        run: scripts/check.sh studio

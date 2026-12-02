@@ -1,0 +1,745 @@
+{
+  "AnchorPoint": [
+    {"Name": "Name", "Type": "string", "Tag": "json:\"name\"", "Anonymous": false},
+    {"Name": "WX", "Type": "float64", "Tag": "json:\"wx\"", "Anonymous": false},
+    {"Name": "WY", "Type": "float64", "Tag": "json:\"wy\"", "Anonymous": false},
+    {"Name": "WZ", "Type": "float64", "Tag": "json:\"wz\"", "Anonymous": false}
+  ],
+  "Annotation": [
+    {"Name": "Anchor", "Type": "string", "Tag": "yaml:\"anchor\" json:\"anchor\"", "Anonymous": false},
+    {"Name": "Text", "Type": "string", "Tag": "yaml:\"text\" json:\"text\"", "Anonymous": false},
+    {"Name": "Side", "Type": "string", "Tag": "yaml:\"side,omitempty\" json:\"side,omitempty\"", "Anonymous": false},
+    {"Name": "Distance", "Type": "float64", "Tag": "yaml:\"distance,omitempty\" json:\"distance,omitempty\"", "Anonymous": false},
+    {"Name": "Bg", "Type": "string", "Tag": "yaml:\"bg,omitempty\" json:\"bg,omitempty\"", "Anonymous": false},
+    {"Name": "Border", "Type": "string", "Tag": "yaml:\"border,omitempty\" json:\"border,omitempty\"", "Anonymous": false},
+    {"Name": "Color", "Type": "string", "Tag": "yaml:\"color,omitempty\" json:\"color,omitempty\"", "Anonymous": false},
+    {"Name": "FontSize", "Type": "float64", "Tag": "yaml:\"fontSize,omitempty\" json:\"fontSize,omitempty\"", "Anonymous": false}
+  ],
+  "Backglow": [
+    {"Name": "Color", "Type": "string", "Tag": "yaml:\"color,omitempty\" json:\"color,omitempty\"", "Anonymous": false},
+    {"Name": "Radius", "Type": "float64", "Tag": "yaml:\"radius,omitempty\" json:\"radius,omitempty\"", "Anonymous": false},
+    {"Name": "Opacity", "Type": "float64", "Tag": "yaml:\"opacity,omitempty\" json:\"opacity,omitempty\"", "Anonymous": false}
+  ],
+  "BodyOcclusion": [
+    {"Name": "NodeID", "Type": "string", "Tag": "json:\"node\"", "Anonymous": false},
+    {"Name": "Hidden", "Type": "string", "Tag": "json:\"hidden\"", "Anonymous": false},
+    {"Name": "Occluder", "Type": "string", "Tag": "json:\"occluder\"", "Anonymous": false},
+    {"Name": "Frac", "Type": "float64", "Tag": "json:\"frac\"", "Anonymous": false}
+  ],
+  "Canvas": [
+    {"Name": "Background", "Type": "string", "Tag": "yaml:\"background,omitempty\" json:\"background,omitempty\"", "Anonymous": false},
+    {"Name": "Grid", "Type": "string", "Tag": "yaml:\"grid,omitempty\" json:\"grid,omitempty\"", "Anonymous": false},
+    {"Name": "GridColor", "Type": "string", "Tag": "yaml:\"gridColor,omitempty\" json:\"gridColor,omitempty\"", "Anonymous": false},
+    {"Name": "GridStep", "Type": "float64", "Tag": "yaml:\"gridStep,omitempty\" json:\"gridStep,omitempty\"", "Anonymous": false},
+    {"Name": "Padding", "Type": "float64", "Tag": "yaml:\"padding,omitempty\" json:\"padding,omitempty\"", "Anonymous": false},
+    {"Name": "Projection", "Type": "string", "Tag": "yaml:\"projection,omitempty\" json:\"projection,omitempty\"", "Anonymous": false},
+    {"Name": "AspectRatio", "Type": "float64", "Tag": "yaml:\"aspectRatio,omitempty\" json:\"aspectRatio,omitempty\"", "Anonymous": false},
+    {"Name": "DepthSort", "Type": "bool", "Tag": "yaml:\"depthSort,omitempty\" json:\"depthSort,omitempty\"", "Anonymous": false}
+  ],
+  "Capabilities": [
+    {"Name": "Version", "Type": "string", "Tag": "json:\"version\"", "Anonymous": false},
+    {"Name": "Inputs", "Type": "[]InputFormat", "Tag": "json:\"inputs\"", "Anonymous": false},
+    {"Name": "Layouts", "Type": "[]LayoutCap", "Tag": "json:\"layouts\"", "Anonymous": false},
+    {"Name": "Shapes", "Type": "[]ShapeCap", "Tag": "json:\"shapes\"", "Anonymous": false},
+    {"Name": "Primitives", "Type": "[]PrimitiveCap", "Tag": "json:\"primitives\"", "Anonymous": false},
+    {"Name": "StyleKeys", "Type": "[]StyleKeyGroup", "Tag": "json:\"style_keys\"", "Anonymous": false},
+    {"Name": "Enums", "Type": "map[string][]string", "Tag": "json:\"enums\"", "Anonymous": false},
+    {"Name": "Icons", "Type": "[]IconCap", "Tag": "json:\"icons\"", "Anonymous": false},
+    {"Name": "Themes", "Type": "[]ThemeCap", "Tag": "json:\"themes\"", "Anonymous": false},
+    {"Name": "Roles", "Type": "[]string", "Tag": "json:\"roles\"", "Anonymous": false}
+  ],
+  "ColorStop": [
+    {"Name": "Offset", "Type": "float64", "Tag": "yaml:\"offset\" json:\"offset\"", "Anonymous": false},
+    {"Name": "Color", "Type": "string", "Tag": "yaml:\"color\" json:\"color\"", "Anonymous": false}
+  ],
+  "CompositePart": [
+    {"Name": "ID", "Type": "string", "Tag": "yaml:\"id,omitempty\" json:\"id,omitempty\"", "Anonymous": false},
+    {"Name": "Shape", "Type": "string", "Tag": "yaml:\"shape\" json:\"shape\"", "Anonymous": false},
+    {"Name": "Geom", "Type": "*Geom", "Tag": "yaml:\"geom,omitempty\" json:\"geom,omitempty\"", "Anonymous": false},
+    {"Name": "Style", "Type": "*Style", "Tag": "yaml:\"style,omitempty\" json:\"style,omitempty\"", "Anonymous": false},
+    {"Name": "Preset", "Type": "string", "Tag": "yaml:\"preset,omitempty\" json:\"preset,omitempty\"", "Anonymous": false},
+    {"Name": "Role", "Type": "string", "Tag": "yaml:\"role,omitempty\" json:\"role,omitempty\"", "Anonymous": false},
+    {"Name": "Label", "Type": "string", "Tag": "yaml:\"label,omitempty\" json:\"label,omitempty\"", "Anonymous": false},
+    {"Name": "Icon", "Type": "string", "Tag": "yaml:\"icon,omitempty\" json:\"icon,omitempty\"", "Anonymous": false},
+    {"Name": "Content", "Type": "*Content", "Tag": "yaml:\"content,omitempty\" json:\"content,omitempty\"", "Anonymous": false},
+    {"Name": "Offset", "Type": "*WorldPoint", "Tag": "yaml:\"offset,omitempty\" json:\"offset,omitempty\"", "Anonymous": false},
+    {"Name": "Position", "Type": "*GridPos", "Tag": "yaml:\"position,omitempty\" json:\"position,omitempty\"", "Anonymous": false},
+    {"Name": "Stack", "Type": "*Stack", "Tag": "yaml:\"stack,omitempty\" json:\"stack,omitempty\"", "Anonymous": false},
+    {"Name": "Parts", "Type": "[]*CompositePart", "Tag": "yaml:\"parts,omitempty\" json:\"parts,omitempty\"", "Anonymous": false},
+    {"Name": "Place", "Type": "*Place", "Tag": "yaml:\"place,omitempty\" json:\"place,omitempty\"", "Anonymous": false},
+    {"Name": "Layout", "Type": "*Layout", "Tag": "yaml:\"layout,omitempty\" json:\"layout,omitempty\"", "Anonymous": false}
+  ],
+  "CompositionFinding": [
+    {"Name": "Metric", "Type": "string", "Tag": "json:\"metric\"", "Anonymous": false},
+    {"Name": "Path", "Type": "string", "Tag": "json:\"path,omitempty\"", "Anonymous": false},
+    {"Name": "Message", "Type": "string", "Tag": "json:\"message\"", "Anonymous": false}
+  ],
+  "CompositionReport": [
+    {"Name": "Balance", "Type": "float64", "Tag": "json:\"balance\"", "Anonymous": false},
+    {"Name": "Alignment", "Type": "float64", "Tag": "json:\"alignment\"", "Anonymous": false},
+    {"Name": "Rhythm", "Type": "float64", "Tag": "json:\"rhythm\"", "Anonymous": false},
+    {"Name": "Aspect", "Type": "float64", "Tag": "json:\"aspect\"", "Anonymous": false},
+    {"Name": "HeroDominance", "Type": "*float64", "Tag": "json:\"hero_dominance,omitempty\"", "Anonymous": false},
+    {"Name": "AccentHues", "Type": "int", "Tag": "json:\"accent_hues\"", "Anonymous": false},
+    {"Name": "Score", "Type": "float64", "Tag": "json:\"score\"", "Anonymous": false},
+    {"Name": "Findings", "Type": "[]CompositionFinding", "Tag": "json:\"findings,omitempty\"", "Anonymous": false}
+  ],
+  "ConnectionPort": [
+    {"Name": "Name", "Type": "string", "Tag": "json:\"name\"", "Anonymous": false},
+    {"Name": "InstanceID", "Type": "string", "Tag": "json:\"instanceId\"", "Anonymous": false},
+    {"Name": "WX", "Type": "float64", "Tag": "json:\"wx\"", "Anonymous": false},
+    {"Name": "WY", "Type": "float64", "Tag": "json:\"wy\"", "Anonymous": false},
+    {"Name": "WZ", "Type": "float64", "Tag": "json:\"wz\"", "Anonymous": false},
+    {"Name": "Approximate", "Type": "bool", "Tag": "json:\"approximate,omitempty\"", "Anonymous": false}
+  ],
+  "Connector": [
+    {"Name": "From", "Type": "string", "Tag": "yaml:\"from\" json:\"from\"", "Anonymous": false},
+    {"Name": "To", "Type": "string", "Tag": "yaml:\"to\" json:\"to\"", "Anonymous": false},
+    {"Name": "Stroke", "Type": "*Stroke", "Tag": "yaml:\"stroke,omitempty\" json:\"stroke,omitempty\"", "Anonymous": false},
+    {"Name": "Arrow", "Type": "string", "Tag": "yaml:\"arrow,omitempty\" json:\"arrow,omitempty\"", "Anonymous": false},
+    {"Name": "Label", "Type": "string", "Tag": "yaml:\"label,omitempty\" json:\"label,omitempty\"", "Anonymous": false},
+    {"Name": "LabelBg", "Type": "string", "Tag": "yaml:\"labelBg,omitempty\" json:\"labelBg,omitempty\"", "Anonymous": false},
+    {"Name": "LabelColor", "Type": "string", "Tag": "yaml:\"labelColor,omitempty\" json:\"labelColor,omitempty\"", "Anonymous": false},
+    {"Name": "LabelFontSize", "Type": "float64", "Tag": "yaml:\"labelFontSize,omitempty\" json:\"labelFontSize,omitempty\"", "Anonymous": false},
+    {"Name": "LabelFontFamily", "Type": "string", "Tag": "yaml:\"labelFontFamily,omitempty\" json:\"labelFontFamily,omitempty\"", "Anonymous": false},
+    {"Name": "LabelFontWeight", "Type": "string", "Tag": "yaml:\"labelFontWeight,omitempty\" json:\"labelFontWeight,omitempty\"", "Anonymous": false},
+    {"Name": "Elbow", "Type": "string", "Tag": "yaml:\"elbow,omitempty\" json:\"elbow,omitempty\"", "Anonymous": false},
+    {"Name": "Bend", "Type": "*WorldPoint", "Tag": "yaml:\"bend,omitempty\" json:\"bend,omitempty\"", "Anonymous": false},
+    {"Name": "Waypoints", "Type": "[]WorldPoint", "Tag": "yaml:\"waypoints,omitempty\" json:\"waypoints,omitempty\"", "Anonymous": false},
+    {"Name": "Waypoints3D", "Type": "[]WorldPoint", "Tag": "yaml:\"waypoints3d,omitempty\" json:\"waypoints3d,omitempty\"", "Anonymous": false},
+    {"Name": "Routing", "Type": "string", "Tag": "yaml:\"routing,omitempty\" json:\"routing,omitempty\"", "Anonymous": false}
+  ],
+  "ConnectorArrowVisibility": [
+    {"Name": "DepthConvention", "Type": "string", "Tag": "json:\"depth_convention\"", "Anonymous": false},
+    {"Name": "OwnerID", "Type": "string", "Tag": "json:\"owner_id\"", "Anonymous": false},
+    {"Name": "TerminalSegment", "Type": "int", "Tag": "json:\"terminal_segment\"", "Anonymous": false},
+    {"Name": "DepthPlane", "Type": "depthPlane", "Tag": "json:\"depth_plane\"", "Anonymous": false},
+    {"Name": "ClipRegion", "Type": "screenRegion", "Tag": "json:\"clip_region\"", "Anonymous": false},
+    {"Name": "PaintBeforePart", "Type": "*int", "Tag": "json:\"paint_before_part,omitempty\"", "Anonymous": false}
+  ],
+  "ConnectorAttachmentWorld": [
+    {"Name": "Convention", "Type": "string", "Tag": "json:\"convention\"", "Anonymous": false},
+    {"Name": "Status", "Type": "string", "Tag": "json:\"status\"", "Anonymous": false},
+    {"Name": "Point", "Type": "*[3]float64", "Tag": "json:\"point,omitempty\"", "Anonymous": false},
+    {"Name": "Reason", "Type": "string", "Tag": "json:\"reason,omitempty\"", "Anonymous": false}
+  ],
+  "ConnectorAttachments": [
+    {"Name": "Source", "Type": "ConnectorEndpointAttachment", "Tag": "json:\"source\"", "Anonymous": false},
+    {"Name": "Target", "Type": "ConnectorEndpointAttachment", "Tag": "json:\"target\"", "Anonymous": false}
+  ],
+  "ConnectorBodyCoverage": [
+    {"Name": "Scope", "Type": "string", "Tag": "json:\"scope\"", "Anonymous": false},
+    {"Name": "BoundaryError", "Type": "float64", "Tag": "json:\"boundary_error\"", "Anonymous": false},
+    {"Name": "Spans", "Type": "[]ConnectorCoverSpan", "Tag": "json:\"spans\"", "Anonymous": false},
+    {"Name": "UnresolvedParts", "Type": "[]string", "Tag": "json:\"unresolved_parts,omitempty\"", "Anonymous": false}
+  ],
+  "ConnectorCollisionReport": [
+    {"Name": "Scope", "Type": "string", "Tag": "json:\"scope\"", "Anonymous": false},
+    {"Name": "WorldConvention", "Type": "string", "Tag": "json:\"world_convention\"", "Anonymous": false},
+    {"Name": "Status", "Type": "string", "Tag": "json:\"status\"", "Anonymous": false},
+    {"Name": "Reason", "Type": "string", "Tag": "json:\"reason,omitempty\"", "Anonymous": false},
+    {"Name": "Intervals", "Type": "[]ConnectorInteriorInterval", "Tag": "json:\"intervals\"", "Anonymous": false}
+  ],
+  "ConnectorCompositing": [
+    {"Name": "Mode", "Type": "string", "Tag": "json:\"mode\"", "Anonymous": false},
+    {"Name": "Reason", "Type": "string", "Tag": "json:\"reason,omitempty\"", "Anonymous": false},
+    {"Name": "Guard", "Type": "float64", "Tag": "json:\"guard_svg_units\"", "Anonymous": false},
+    {"Name": "LineClipOwners", "Type": "[]string", "Tag": "json:\"line_clip_owners,omitempty\"", "Anonymous": false},
+    {"Name": "ArrowClipOwners", "Type": "[]string", "Tag": "json:\"arrow_clip_owners,omitempty\"", "Anonymous": false}
+  ],
+  "ConnectorCoverSpan": [
+    {"Name": "Segment", "Type": "int", "Tag": "json:\"segment\"", "Anonymous": false},
+    {"Name": "T0", "Type": "float64", "Tag": "json:\"t0\"", "Anonymous": false},
+    {"Name": "T1", "Type": "float64", "Tag": "json:\"t1\"", "Anonymous": false},
+    {"Name": "OpaqueParts", "Type": "[]string", "Tag": "json:\"opaque_parts\"", "Anonymous": false}
+  ],
+  "ConnectorDepthSpan": [
+    {"Name": "Segment", "Type": "int", "Tag": "json:\"segment\"", "Anonymous": false},
+    {"Name": "T0", "Type": "float64", "Tag": "json:\"t0\"", "Anonymous": false},
+    {"Name": "T1", "Type": "float64", "Tag": "json:\"t1\"", "Anonymous": false},
+    {"Name": "Occluders", "Type": "[]string", "Tag": "json:\"occluders\"", "Anonymous": false}
+  ],
+  "ConnectorDrawing": [
+    {"Name": "Kind", "Type": "string", "Tag": "json:\"kind\"", "Anonymous": false},
+    {"Name": "Points", "Type": "[][2]float64", "Tag": "json:\"points\"", "Anonymous": false},
+    {"Name": "SourceRef", "Type": "string", "Tag": "json:\"source_ref\"", "Anonymous": false},
+    {"Name": "TargetRef", "Type": "string", "Tag": "json:\"target_ref\"", "Anonymous": false},
+    {"Name": "ResolvedSource", "Type": "string", "Tag": "json:\"resolved_source\"", "Anonymous": false},
+    {"Name": "ResolvedTarget", "Type": "string", "Tag": "json:\"resolved_target\"", "Anonymous": false},
+    {"Name": "ProjectionOrigin", "Type": "[2]float64", "Tag": "json:\"projection_origin\"", "Anonymous": false},
+    {"Name": "PaintBeforePart", "Type": "int", "Tag": "json:\"paint_before_part\"", "Anonymous": false},
+    {"Name": "StrokeWidth", "Type": "float64", "Tag": "json:\"stroke_width\"", "Anonymous": false},
+    {"Name": "Arrow", "Type": "[][2]float64", "Tag": "json:\"arrow,omitempty\"", "Anonymous": false},
+    {"Name": "Label", "Type": "*ConnectorLabel", "Tag": "json:\"label,omitempty\"", "Anonymous": false},
+    {"Name": "Coverage", "Type": "ConnectorBodyCoverage", "Tag": "json:\"body_coverage\"", "Anonymous": false},
+    {"Name": "Editable", "Type": "[]ConnectorEditSpan", "Tag": "json:\"editable,omitempty\"", "Anonymous": false},
+    {"Name": "Provenance", "Type": "*ConnectorProvenance", "Tag": "json:\"provenance,omitempty\"", "Anonymous": false},
+    {"Name": "Attachments", "Type": "*ConnectorAttachments", "Tag": "json:\"attachments,omitempty\"", "Anonymous": false},
+    {"Name": "Spatial", "Type": "*ConnectorSpatialVisibility", "Tag": "json:\"spatial,omitempty\"", "Anonymous": false}
+  ],
+  "ConnectorEditSpan": [
+    {"Name": "Segment", "Type": "int", "Tag": "json:\"segment\"", "Anonymous": false},
+    {"Name": "T0", "Type": "float64", "Tag": "json:\"t0\"", "Anonymous": false},
+    {"Name": "T1", "Type": "float64", "Tag": "json:\"t1\"", "Anonymous": false},
+    {"Name": "RouteSegment", "Type": "int", "Tag": "json:\"route_segment\"", "Anonymous": false}
+  ],
+  "ConnectorEndpointAttachment": [
+    {"Name": "LogicalRef", "Type": "string", "Tag": "json:\"logical_ref\"", "Anonymous": false},
+    {"Name": "LogicalInstanceID", "Type": "string", "Tag": "json:\"logical_instance_id\"", "Anonymous": false},
+    {"Name": "ResolvedRef", "Type": "string", "Tag": "json:\"resolved_ref\"", "Anonymous": false},
+    {"Name": "InstanceID", "Type": "string", "Tag": "json:\"instance_id\"", "Anonymous": false},
+    {"Name": "Anchor", "Type": "string", "Tag": "json:\"anchor\"", "Anonymous": false},
+    {"Name": "VisualRule", "Type": "string", "Tag": "json:\"visual_rule\"", "Anonymous": false},
+    {"Name": "Point", "Type": "[2]float64", "Tag": "json:\"point\"", "Anonymous": false},
+    {"Name": "RouteSegment", "Type": "int", "Tag": "json:\"route_segment\"", "Anonymous": false},
+    {"Name": "RouteT", "Type": "float64", "Tag": "json:\"route_t\"", "Anonymous": false},
+    {"Name": "World", "Type": "ConnectorAttachmentWorld", "Tag": "json:\"world\"", "Anonymous": false}
+  ],
+  "ConnectorInteriorInterval": [
+    {"Name": "Segment", "Type": "int", "Tag": "json:\"segment\"", "Anonymous": false},
+    {"Name": "T0", "Type": "float64", "Tag": "json:\"t0\"", "Anonymous": false},
+    {"Name": "T1", "Type": "float64", "Tag": "json:\"t1\"", "Anonymous": false},
+    {"Name": "Part", "Type": "string", "Tag": "json:\"part\"", "Anonymous": false}
+  ],
+  "ConnectorLabel": [
+    {"Name": "Text", "Type": "string", "Tag": "json:\"text\"", "Anonymous": false},
+    {"Name": "Rect", "Type": "[4]float64", "Tag": "json:\"rect\"", "Anonymous": false},
+    {"Name": "Anchor", "Type": "[2]float64", "Tag": "json:\"anchor\"", "Anonymous": false},
+    {"Name": "Typography", "Type": "*ConnectorTypography", "Tag": "json:\"typography,omitempty\"", "Anonymous": false}
+  ],
+  "ConnectorLabelConflict": [
+    {"Name": "Kind", "Type": "string", "Tag": "json:\"kind\"", "Anonymous": false},
+    {"Name": "PartID", "Type": "string", "Tag": "json:\"part_id,omitempty\"", "Anonymous": false},
+    {"Name": "PartIndex", "Type": "*int", "Tag": "json:\"part_index,omitempty\"", "Anonymous": false},
+    {"Name": "ConnectorIndex", "Type": "*int", "Tag": "json:\"connector_index,omitempty\"", "Anonymous": false},
+    {"Name": "ClearanceShortfall", "Type": "float64", "Tag": "json:\"clearance_shortfall\"", "Anonymous": false}
+  ],
+  "ConnectorLabelRecord": [
+    {"Name": "ConnectorIndex", "Type": "int", "Tag": "json:\"connector_index\"", "Anonymous": false},
+    {"Name": "Label", "Type": "ConnectorLabel", "Tag": "json:\"label\"", "Anonymous": false}
+  ],
+  "ConnectorPenetration": [
+    {"Name": "RouteSegment", "Type": "int", "Tag": "json:\"route_segment\"", "Anonymous": false},
+    {"Name": "T0", "Type": "float64", "Tag": "json:\"t0\"", "Anonymous": false},
+    {"Name": "T1", "Type": "float64", "Tag": "json:\"t1\"", "Anonymous": false},
+    {"Name": "Part", "Type": "string", "Tag": "json:\"part\"", "Anonymous": false}
+  ],
+  "ConnectorProvenance": [
+    {"Name": "SourceSpace", "Type": "string", "Tag": "json:\"source_space\"", "Anonymous": false},
+    {"Name": "Segments", "Type": "[]ConnectorSegmentProvenance", "Tag": "json:\"segments\"", "Anonymous": false}
+  ],
+  "ConnectorRoute": [
+    {"Name": "Index", "Type": "int", "Tag": "json:\"index\"", "Anonymous": false},
+    {"Name": "From", "Type": "string", "Tag": "json:\"from\"", "Anonymous": false},
+    {"Name": "To", "Type": "string", "Tag": "json:\"to\"", "Anonymous": false},
+    {"Name": "Routing", "Type": "string", "Tag": "json:\"routing\"", "Anonymous": false},
+    {"Name": "World", "Type": "[][2]float64", "Tag": "json:\"world\"", "Anonymous": false},
+    {"Name": "Screen", "Type": "[][2]float64", "Tag": "json:\"screen\"", "Anonymous": false},
+    {"Name": "World3D", "Type": "[][3]float64", "Tag": "json:\"world3d\"", "Anonymous": false},
+    {"Name": "Drawing", "Type": "*ConnectorDrawing", "Tag": "json:\"drawing\"", "Anonymous": false}
+  ],
+  "ConnectorSegmentProvenance": [
+    {"Name": "Segment", "Type": "int", "Tag": "json:\"segment\"", "Anonymous": false},
+    {"Name": "Kind", "Type": "string", "Tag": "json:\"kind\"", "Anonymous": false},
+    {"Name": "Source", "Type": "*ConnectorSourceInterval", "Tag": "json:\"source,omitempty\"", "Anonymous": false},
+    {"Name": "Ancestors", "Type": "[]ConnectorSourceInterval", "Tag": "json:\"ancestors,omitempty\"", "Anonymous": false},
+    {"Name": "World", "Type": "[][3]float64", "Tag": "json:\"world,omitempty\"", "Anonymous": false},
+    {"Name": "ProjectionError", "Type": "float64", "Tag": "json:\"projection_error\"", "Anonymous": false},
+    {"Name": "Reason", "Type": "string", "Tag": "json:\"reason,omitempty\"", "Anonymous": false}
+  ],
+  "ConnectorSourceInterval": [
+    {"Name": "Segment", "Type": "int", "Tag": "json:\"segment\"", "Anonymous": false},
+    {"Name": "T0", "Type": "float64", "Tag": "json:\"t0\"", "Anonymous": false},
+    {"Name": "T1", "Type": "float64", "Tag": "json:\"t1\"", "Anonymous": false}
+  ],
+  "ConnectorSpatialVisibility": [
+    {"Name": "Mode", "Type": "string", "Tag": "json:\"mode\"", "Anonymous": false},
+    {"Name": "Reason", "Type": "string", "Tag": "json:\"reason,omitempty\"", "Anonymous": false},
+    {"Name": "BoundaryError", "Type": "float64", "Tag": "json:\"boundary_error,omitempty\"", "Anonymous": false},
+    {"Name": "Spans", "Type": "[]ConnectorDepthSpan", "Tag": "json:\"spans,omitempty\"", "Anonymous": false},
+    {"Name": "ClipRegion", "Type": "screenRegion", "Tag": "json:\"clip_region,omitempty\"", "Anonymous": false},
+    {"Name": "Penetrations", "Type": "[]ConnectorPenetration", "Tag": "json:\"penetrations,omitempty\"", "Anonymous": false},
+    {"Name": "SubmittedCollision", "Type": "*ConnectorCollisionReport", "Tag": "json:\"submitted_collision,omitempty\"", "Anonymous": false},
+    {"Name": "Arrow", "Type": "*ConnectorArrowVisibility", "Tag": "json:\"arrow,omitempty\"", "Anonymous": false},
+    {"Name": "Compositing", "Type": "*ConnectorCompositing", "Tag": "json:\"compositing,omitempty\"", "Anonymous": false}
+  ],
+  "ConnectorTypography": [
+    {"Name": "FontFamily", "Type": "string", "Tag": "json:\"font_family\"", "Anonymous": false},
+    {"Name": "FontWeight", "Type": "string", "Tag": "json:\"font_weight\"", "Anonymous": false},
+    {"Name": "FontSize", "Type": "float64", "Tag": "json:\"font_size\"", "Anonymous": false},
+    {"Name": "FontHash", "Type": "string", "Tag": "json:\"font_hash\"", "Anonymous": false},
+    {"Name": "Lines", "Type": "[]ScreenLabelLine", "Tag": "json:\"lines\"", "Anonymous": false},
+    {"Name": "Placement", "Type": "string", "Tag": "json:\"placement\"", "Anonymous": false},
+    {"Name": "Scope", "Type": "string", "Tag": "json:\"scope\"", "Anonymous": false},
+    {"Name": "Conflicts", "Type": "[]ConnectorLabelConflict", "Tag": "json:\"conflicts,omitempty\"", "Anonymous": false}
+  ],
+  "Content": [
+    {"Name": "Header", "Type": "string", "Tag": "yaml:\"header,omitempty\" json:\"header,omitempty\"", "Anonymous": false},
+    {"Name": "Rows", "Type": "[]string", "Tag": "yaml:\"rows,omitempty\" json:\"rows,omitempty\"", "Anonymous": false},
+    {"Name": "RowColors", "Type": "[]string", "Tag": "yaml:\"rowColors,omitempty\" json:\"rowColors,omitempty\"", "Anonymous": false},
+    {"Name": "Cells", "Type": "[][]string", "Tag": "yaml:\"cells,omitempty\" json:\"cells,omitempty\"", "Anonymous": false},
+    {"Name": "CellColors", "Type": "[][]string", "Tag": "yaml:\"cellColors,omitempty\" json:\"cellColors,omitempty\"", "Anonymous": false}
+  ],
+  "ContentFitObservation": [
+    {"Name": "NodeID", "Type": "string", "Tag": "json:\"node_id\"", "Anonymous": false},
+    {"Name": "PartID", "Type": "string", "Tag": "json:\"part_id,omitempty\"", "Anonymous": false},
+    {"Name": "PartIndex", "Type": "int", "Tag": "json:\"part_index\"", "Anonymous": false},
+    {"Name": "Path", "Type": "string", "Tag": "json:\"path\"", "Anonymous": false},
+    {"Name": "Fit", "Type": "iso25d.ContentFitResult", "Tag": "json:\"fit\"", "Anonymous": false}
+  ],
+  "Direction": [
+    {"Name": "Tail", "Type": "string", "Tag": "yaml:\"tail,omitempty\" json:\"tail,omitempty\"", "Anonymous": false},
+    {"Name": "Arrow", "Type": "string", "Tag": "yaml:\"arrow,omitempty\" json:\"arrow,omitempty\"", "Anonymous": false},
+    {"Name": "Size", "Type": "*float64", "Tag": "yaml:\"size,omitempty\" json:\"size,omitempty\"", "Anonymous": false}
+  ],
+  "Document": [
+    {"Name": "Canvas", "Type": "*Canvas", "Tag": "yaml:\"canvas,omitempty\" json:\"canvas,omitempty\"", "Anonymous": false},
+    {"Name": "Theme", "Type": "*Theme", "Tag": "yaml:\"theme,omitempty\" json:\"theme,omitempty\"", "Anonymous": false},
+    {"Name": "Nodes", "Type": "map[string]*Node", "Tag": "yaml:\"nodes\" json:\"nodes\"", "Anonymous": false},
+    {"Name": "Annotations", "Type": "[]*Annotation", "Tag": "yaml:\"annotations,omitempty\" json:\"annotations,omitempty\"", "Anonymous": false}
+  ],
+  "DropShadow": [
+    {"Name": "Dx", "Type": "float64", "Tag": "yaml:\"dx,omitempty\" json:\"dx,omitempty\"", "Anonymous": false},
+    {"Name": "Dy", "Type": "float64", "Tag": "yaml:\"dy,omitempty\" json:\"dy,omitempty\"", "Anonymous": false},
+    {"Name": "Blur", "Type": "float64", "Tag": "yaml:\"blur,omitempty\" json:\"blur,omitempty\"", "Anonymous": false},
+    {"Name": "Color", "Type": "string", "Tag": "yaml:\"color,omitempty\" json:\"color,omitempty\"", "Anonymous": false}
+  ],
+  "EditOp": [
+    {"Name": "Kind", "Type": "string", "Tag": "json:\"kind\"", "Anonymous": false},
+    {"Name": "Target", "Type": "string", "Tag": "json:\"target,omitempty\"", "Anonymous": false},
+    {"Name": "ID", "Type": "string", "Tag": "json:\"id,omitempty\"", "Anonymous": false},
+    {"Name": "IDs", "Type": "[]string", "Tag": "json:\"ids,omitempty\"", "Anonymous": false},
+    {"Name": "CI", "Type": "int", "Tag": "json:\"ci,omitempty\"", "Anonymous": false},
+    {"Name": "Segment", "Type": "int", "Tag": "json:\"segment,omitempty\"", "Anonymous": false},
+    {"Name": "Fields", "Type": "map[string]string", "Tag": "json:\"fields,omitempty\"", "Anonymous": false},
+    {"Name": "DWX", "Type": "float64", "Tag": "json:\"dwx,omitempty\"", "Anonymous": false},
+    {"Name": "DWY", "Type": "float64", "Tag": "json:\"dwy,omitempty\"", "Anonymous": false},
+    {"Name": "Snap", "Type": "float64", "Tag": "json:\"snap,omitempty\"", "Anonymous": false},
+    {"Name": "Waypoints", "Type": "[][2]float64", "Tag": "json:\"waypoints,omitempty\"", "Anonymous": false}
+  ],
+  "EffectItem": [
+    {"Name": "Kind", "Type": "string", "Tag": "yaml:\"kind\" json:\"kind\"", "Anonymous": false},
+    {"Name": "Color", "Type": "string", "Tag": "yaml:\"color,omitempty\" json:\"color,omitempty\"", "Anonymous": false},
+    {"Name": "Radius", "Type": "float64", "Tag": "yaml:\"radius,omitempty\" json:\"radius,omitempty\"", "Anonymous": false},
+    {"Name": "Opacity", "Type": "float64", "Tag": "yaml:\"opacity,omitempty\" json:\"opacity,omitempty\"", "Anonymous": false},
+    {"Name": "StdDev", "Type": "float64", "Tag": "yaml:\"stdDev,omitempty\" json:\"stdDev,omitempty\"", "Anonymous": false},
+    {"Name": "Intensity", "Type": "float64", "Tag": "yaml:\"intensity,omitempty\" json:\"intensity,omitempty\"", "Anonymous": false},
+    {"Name": "Scale", "Type": "float64", "Tag": "yaml:\"scale,omitempty\" json:\"scale,omitempty\"", "Anonymous": false},
+    {"Name": "Width", "Type": "float64", "Tag": "yaml:\"width,omitempty\" json:\"width,omitempty\"", "Anonymous": false},
+    {"Name": "Dash", "Type": "string", "Tag": "yaml:\"dash,omitempty\" json:\"dash,omitempty\"", "Anonymous": false},
+    {"Name": "Dx", "Type": "float64", "Tag": "yaml:\"dx,omitempty\" json:\"dx,omitempty\"", "Anonymous": false},
+    {"Name": "Dy", "Type": "float64", "Tag": "yaml:\"dy,omitempty\" json:\"dy,omitempty\"", "Anonymous": false},
+    {"Name": "Blur", "Type": "float64", "Tag": "yaml:\"blur,omitempty\" json:\"blur,omitempty\"", "Anonymous": false}
+  ],
+  "Effects": [
+    {"Name": "Opacity", "Type": "*float64", "Tag": "yaml:\"opacity,omitempty\" json:\"opacity,omitempty\"", "Anonymous": false},
+    {"Name": "Margin", "Type": "*float64", "Tag": "yaml:\"margin,omitempty\" json:\"margin,omitempty\"", "Anonymous": false},
+    {"Name": "CornerRadius", "Type": "*float64", "Tag": "yaml:\"cornerRadius,omitempty\" json:\"cornerRadius,omitempty\"", "Anonymous": false},
+    {"Name": "DropShadow", "Type": "*DropShadow", "Tag": "yaml:\"dropShadow,omitempty\" json:\"dropShadow,omitempty\"", "Anonymous": false},
+    {"Name": "Backglow", "Type": "*Backglow", "Tag": "yaml:\"backglow,omitempty\" json:\"backglow,omitempty\"", "Anonymous": false},
+    {"Name": "Blur", "Type": "*float64", "Tag": "yaml:\"blur,omitempty\" json:\"blur,omitempty\"", "Anonymous": false},
+    {"Name": "Pattern", "Type": "*Pattern", "Tag": "yaml:\"pattern,omitempty\" json:\"pattern,omitempty\"", "Anonymous": false},
+    {"Name": "Wireframe", "Type": "*bool", "Tag": "yaml:\"wireframe,omitempty\" json:\"wireframe,omitempty\"", "Anonymous": false},
+    {"Name": "FaceSplit", "Type": "*bool", "Tag": "yaml:\"faceSplit,omitempty\" json:\"faceSplit,omitempty\"", "Anonymous": false},
+    {"Name": "Grain", "Type": "*Grain", "Tag": "yaml:\"grain,omitempty\" json:\"grain,omitempty\"", "Anonymous": false},
+    {"Name": "Outline", "Type": "*Outline", "Tag": "yaml:\"outline,omitempty\" json:\"outline,omitempty\"", "Anonymous": false},
+    {"Name": "List", "Type": "[]*EffectItem", "Tag": "yaml:\"effects,omitempty\" json:\"effects,omitempty\"", "Anonymous": false}
+  ],
+  "FaceGradient": [
+    {"Name": "From", "Type": "string", "Tag": "yaml:\"from\" json:\"from\"", "Anonymous": false},
+    {"Name": "To", "Type": "string", "Tag": "yaml:\"to\" json:\"to\"", "Anonymous": false},
+    {"Name": "Dir", "Type": "string", "Tag": "yaml:\"dir,omitempty\" json:\"dir,omitempty\"", "Anonymous": false}
+  ],
+  "FacePattern": [
+    {"Name": "Kind", "Type": "string", "Tag": "yaml:\"kind,omitempty\" json:\"kind,omitempty\"", "Anonymous": false},
+    {"Name": "Color", "Type": "string", "Tag": "yaml:\"color,omitempty\" json:\"color,omitempty\"", "Anonymous": false},
+    {"Name": "Spacing", "Type": "float64", "Tag": "yaml:\"spacing,omitempty\" json:\"spacing,omitempty\"", "Anonymous": false},
+    {"Name": "Angle", "Type": "float64", "Tag": "yaml:\"angle,omitempty\" json:\"angle,omitempty\"", "Anonymous": false},
+    {"Name": "Projected", "Type": "bool", "Tag": "yaml:\"projected,omitempty\" json:\"projected,omitempty\"", "Anonymous": false}
+  ],
+  "FaceStyle": [
+    {"Name": "Fill", "Type": "*FillSpec", "Tag": "yaml:\"fill,omitempty\" json:\"fill,omitempty\"", "Anonymous": false},
+    {"Name": "Strokes", "Type": "[]StrokeLayer", "Tag": "yaml:\"strokes,omitempty\" json:\"strokes,omitempty\"", "Anonymous": false}
+  ],
+  "Field": [
+    {"Name": "Path", "Type": "string", "Tag": "json:\"key\"", "Anonymous": false},
+    {"Name": "Label", "Type": "string", "Tag": "json:\"label\"", "Anonymous": false},
+    {"Name": "Desc", "Type": "string", "Tag": "json:\"desc\"", "Anonymous": false},
+    {"Name": "Type", "Type": "string", "Tag": "json:\"type\"", "Anonymous": false},
+    {"Name": "Options", "Type": "[]string", "Tag": "json:\"options,omitempty\"", "Anonymous": false},
+    {"Name": "Group", "Type": "string", "Tag": "json:\"group,omitempty\"", "Anonymous": false},
+    {"Name": "Collapsed", "Type": "bool", "Tag": "json:\"collapsed,omitempty\"", "Anonymous": false},
+    {"Name": "Inline", "Type": "bool", "Tag": "json:\"inline,omitempty\"", "Anonymous": false},
+    {"Name": "Value", "Type": "string", "Tag": "json:\"value\"", "Anonymous": false},
+    {"Name": "Eff", "Type": "string", "Tag": "json:\"eff,omitempty\"", "Anonymous": false},
+    {"Name": "Empty", "Type": "string", "Tag": "json:\"empty,omitempty\"", "Anonymous": false},
+    {"Name": "Sub", "Type": "string", "Tag": "json:\"sub,omitempty\"", "Anonymous": false},
+    {"Name": "ShowWhen", "Type": "string", "Tag": "json:\"showWhen,omitempty\"", "Anonymous": false},
+    {"Name": "Control", "Type": "string", "Tag": "json:\"control,omitempty\"", "Anonymous": false},
+    {"Name": "Unit", "Type": "string", "Tag": "json:\"unit,omitempty\"", "Anonymous": false},
+    {"Name": "Min", "Type": "float64", "Tag": "json:\"min,omitempty\"", "Anonymous": false},
+    {"Name": "Max", "Type": "float64", "Tag": "json:\"max,omitempty\"", "Anonymous": false},
+    {"Name": "Step", "Type": "float64", "Tag": "json:\"step,omitempty\"", "Anonymous": false}
+  ],
+  "FillSpec": [
+    {"Name": "Kind", "Type": "string", "Tag": "yaml:\"kind,omitempty\" json:\"kind,omitempty\"", "Anonymous": false},
+    {"Name": "Color", "Type": "string", "Tag": "yaml:\"color,omitempty\" json:\"color,omitempty\"", "Anonymous": false},
+    {"Name": "Stops", "Type": "[]ColorStop", "Tag": "yaml:\"stops,omitempty\" json:\"stops,omitempty\"", "Anonymous": false},
+    {"Name": "Angle", "Type": "float64", "Tag": "yaml:\"angle,omitempty\" json:\"angle,omitempty\"", "Anonymous": false},
+    {"Name": "Cx", "Type": "*float64", "Tag": "yaml:\"cx,omitempty\" json:\"cx,omitempty\"", "Anonymous": false},
+    {"Name": "Cy", "Type": "*float64", "Tag": "yaml:\"cy,omitempty\" json:\"cy,omitempty\"", "Anonymous": false},
+    {"Name": "Projected", "Type": "bool", "Tag": "yaml:\"projected,omitempty\" json:\"projected,omitempty\"", "Anonymous": false},
+    {"Name": "Pattern", "Type": "*FacePattern", "Tag": "yaml:\"pattern,omitempty\" json:\"pattern,omitempty\"", "Anonymous": false}
+  ],
+  "Geom": [
+    {"Name": "W", "Type": "float64", "Tag": "yaml:\"w,omitempty\" json:\"w,omitempty\"", "Anonymous": false},
+    {"Name": "D", "Type": "float64", "Tag": "yaml:\"d,omitempty\" json:\"d,omitempty\"", "Anonymous": false},
+    {"Name": "H", "Type": "float64", "Tag": "yaml:\"h,omitempty\" json:\"h,omitempty\"", "Anonymous": false},
+    {"Name": "Sides", "Type": "int", "Tag": "yaml:\"sides,omitempty\" json:\"sides,omitempty\"", "Anonymous": false},
+    {"Name": "TopScale", "Type": "float64", "Tag": "yaml:\"topScale,omitempty\" json:\"topScale,omitempty\"", "Anonymous": false},
+    {"Name": "Params", "Type": "map[string]any", "Tag": "yaml:\"params,omitempty\" json:\"params,omitempty\"", "Anonymous": false}
+  ],
+  "Grain": [
+    {"Name": "Intensity", "Type": "float64", "Tag": "yaml:\"intensity,omitempty\" json:\"intensity,omitempty\"", "Anonymous": false},
+    {"Name": "Scale", "Type": "float64", "Tag": "yaml:\"scale,omitempty\" json:\"scale,omitempty\"", "Anonymous": false}
+  ],
+  "GridPos": [
+    {"Name": "I", "Type": "int", "Tag": "yaml:\"i\" json:\"i\"", "Anonymous": false},
+    {"Name": "J", "Type": "int", "Tag": "yaml:\"j\" json:\"j\"", "Anonymous": false}
+  ],
+  "IconCap": [
+    {"Name": "Kind", "Type": "string", "Tag": "json:\"kind\"", "Anonymous": false},
+    {"Name": "Name", "Type": "string", "Tag": "json:\"name\"", "Anonymous": false},
+    {"Name": "URI", "Type": "string", "Tag": "json:\"uri\"", "Anonymous": false},
+    {"Name": "Description", "Type": "string", "Tag": "json:\"description\"", "Anonymous": false}
+  ],
+  "InputFormat": [
+    {"Name": "Extension", "Type": "string", "Tag": "json:\"extension\"", "Anonymous": false},
+    {"Name": "Description", "Type": "string", "Tag": "json:\"description\"", "Anonymous": false},
+    {"Name": "Layout", "Type": "string", "Tag": "json:\"layout\"", "Anonymous": false}
+  ],
+  "IsoReport": [
+    {"Name": "PlanReport", "Type": "*PlanReport", "Tag": "", "Anonymous": true},
+    {"Name": "LeafNodeOverlaps", "Type": "int", "Tag": "json:\"leaf_node_overlaps\"", "Anonymous": false},
+    {"Name": "BodyOcclusions", "Type": "int", "Tag": "json:\"body_occlusions\"", "Anonymous": false}
+  ],
+  "IsoRouteCrowding": [
+    {"Name": "Scope", "Type": "string", "Tag": "json:\"scope\"", "Anonymous": false},
+    {"Name": "Status", "Type": "string", "Tag": "json:\"status\"", "Anonymous": false},
+    {"Name": "Reason", "Type": "string", "Tag": "json:\"reason,omitempty\"", "Anonymous": false},
+    {"Name": "Conflicts", "Type": "[]PlanRouteConflict", "Tag": "json:\"conflicts\"", "Anonymous": false}
+  ],
+  "Issue": [
+    {"Name": "Severity", "Type": "Severity", "Tag": "json:\"severity\"", "Anonymous": false},
+    {"Name": "Path", "Type": "string", "Tag": "json:\"path\"", "Anonymous": false},
+    {"Name": "Message", "Type": "string", "Tag": "json:\"message\"", "Anonymous": false},
+    {"Name": "Suggest", "Type": "string", "Tag": "json:\"suggest,omitempty\"", "Anonymous": false},
+    {"Name": "Repairable", "Type": "bool", "Tag": "json:\"repairable,omitempty\"", "Anonymous": false}
+  ],
+  "IssueDiff": [
+    {"Name": "Fixed", "Type": "[]Issue", "Tag": "json:\"fixed\"", "Anonymous": false},
+    {"Name": "New", "Type": "[]Issue", "Tag": "json:\"new\"", "Anonymous": false},
+    {"Name": "Remained", "Type": "[]Issue", "Tag": "json:\"remained\"", "Anonymous": false}
+  ],
+  "Layout": [
+    {"Name": "Mode", "Type": "string", "Tag": "yaml:\"mode\" json:\"mode\"", "Anonymous": false},
+    {"Name": "Cols", "Type": "int", "Tag": "yaml:\"cols,omitempty\" json:\"cols,omitempty\"", "Anonymous": false},
+    {"Name": "Gap", "Type": "*float64", "Tag": "yaml:\"gap,omitempty\" json:\"gap,omitempty\"", "Anonymous": false},
+    {"Name": "Padding", "Type": "*float64", "Tag": "yaml:\"padding,omitempty\" json:\"padding,omitempty\"", "Anonymous": false},
+    {"Name": "Align", "Type": "string", "Tag": "yaml:\"align,omitempty\" json:\"align,omitempty\"", "Anonymous": false},
+    {"Name": "Engine", "Type": "string", "Tag": "yaml:\"engine,omitempty\" json:\"engine,omitempty\"", "Anonymous": false}
+  ],
+  "LayoutCap": [
+    {"Name": "Name", "Type": "string", "Tag": "json:\"name\"", "Anonymous": false},
+    {"Name": "Description", "Type": "string", "Tag": "json:\"description\"", "Anonymous": false},
+    {"Name": "EdgeStyle", "Type": "string", "Tag": "json:\"edge_style\"", "Anonymous": false}
+  ],
+  "Node": [
+    {"Name": "Shape", "Type": "string", "Tag": "yaml:\"shape\" json:\"shape\"", "Anonymous": false},
+    {"Name": "Geom", "Type": "*Geom", "Tag": "yaml:\"geom,omitempty\" json:\"geom,omitempty\"", "Anonymous": false},
+    {"Name": "Style", "Type": "*Style", "Tag": "yaml:\"style,omitempty\" json:\"style,omitempty\"", "Anonymous": false},
+    {"Name": "Role", "Type": "string", "Tag": "yaml:\"role,omitempty\" json:\"role,omitempty\"", "Anonymous": false},
+    {"Name": "Preset", "Type": "string", "Tag": "yaml:\"preset,omitempty\" json:\"preset,omitempty\"", "Anonymous": false},
+    {"Name": "Label", "Type": "string", "Tag": "yaml:\"label,omitempty\" json:\"label,omitempty\"", "Anonymous": false},
+    {"Name": "Icon", "Type": "string", "Tag": "yaml:\"icon,omitempty\" json:\"icon,omitempty\"", "Anonymous": false},
+    {"Name": "Content", "Type": "*Content", "Tag": "yaml:\"content,omitempty\" json:\"content,omitempty\"", "Anonymous": false},
+    {"Name": "Direction", "Type": "*Direction", "Tag": "yaml:\"direction,omitempty\" json:\"direction,omitempty\"", "Anonymous": false},
+    {"Name": "Parts", "Type": "[]*CompositePart", "Tag": "yaml:\"parts,omitempty\" json:\"parts,omitempty\"", "Anonymous": false},
+    {"Name": "Anchors", "Type": "map[string]*WorldPoint", "Tag": "yaml:\"anchors,omitempty\" json:\"anchors,omitempty\"", "Anonymous": false},
+    {"Name": "Annotations", "Type": "[]*Annotation", "Tag": "yaml:\"annotations,omitempty\" json:\"annotations,omitempty\"", "Anonymous": false},
+    {"Name": "Connectors", "Type": "[]*Connector", "Tag": "yaml:\"connectors,omitempty\" json:\"connectors,omitempty\"", "Anonymous": false},
+    {"Name": "GridStep", "Type": "float64", "Tag": "yaml:\"gridStep,omitempty\" json:\"gridStep,omitempty\"", "Anonymous": false},
+    {"Name": "Layout", "Type": "*Layout", "Tag": "yaml:\"layout,omitempty\" json:\"layout,omitempty\"", "Anonymous": false}
+  ],
+  "Outline": [
+    {"Name": "Color", "Type": "string", "Tag": "yaml:\"color,omitempty\" json:\"color,omitempty\"", "Anonymous": false},
+    {"Name": "Width", "Type": "float64", "Tag": "yaml:\"width,omitempty\" json:\"width,omitempty\"", "Anonymous": false},
+    {"Name": "Dash", "Type": "string", "Tag": "yaml:\"dash,omitempty\" json:\"dash,omitempty\"", "Anonymous": false},
+    {"Name": "Opacity", "Type": "float64", "Tag": "yaml:\"opacity,omitempty\" json:\"opacity,omitempty\"", "Anonymous": false}
+  ],
+  "Palette": [
+    {"Name": "Top", "Type": "string", "Tag": "yaml:\"top,omitempty\" json:\"top,omitempty\"", "Anonymous": false},
+    {"Name": "Left", "Type": "string", "Tag": "yaml:\"left,omitempty\" json:\"left,omitempty\"", "Anonymous": false},
+    {"Name": "Right", "Type": "string", "Tag": "yaml:\"right,omitempty\" json:\"right,omitempty\"", "Anonymous": false},
+    {"Name": "TopGradient", "Type": "*FaceGradient", "Tag": "yaml:\"topGradient,omitempty\" json:\"topGradient,omitempty\"", "Anonymous": false},
+    {"Name": "LeftGradient", "Type": "*FaceGradient", "Tag": "yaml:\"leftGradient,omitempty\" json:\"leftGradient,omitempty\"", "Anonymous": false},
+    {"Name": "RightGradient", "Type": "*FaceGradient", "Tag": "yaml:\"rightGradient,omitempty\" json:\"rightGradient,omitempty\"", "Anonymous": false}
+  ],
+  "PartModel": [
+    {"Name": "ID", "Type": "string", "Tag": "json:\"id\"", "Anonymous": false},
+    {"Name": "ParentID", "Type": "string", "Tag": "json:\"parentId,omitempty\"", "Anonymous": false},
+    {"Name": "Container", "Type": "bool", "Tag": "json:\"container\"", "Anonymous": false},
+    {"Name": "X", "Type": "float64", "Tag": "json:\"x\"", "Anonymous": false},
+    {"Name": "Y", "Type": "float64", "Tag": "json:\"y\"", "Anonymous": false},
+    {"Name": "Z", "Type": "float64", "Tag": "json:\"z,omitempty\"", "Anonymous": false},
+    {"Name": "W", "Type": "float64", "Tag": "json:\"w\"", "Anonymous": false},
+    {"Name": "D", "Type": "float64", "Tag": "json:\"d\"", "Anonymous": false},
+    {"Name": "H", "Type": "float64", "Tag": "json:\"h,omitempty\"", "Anonymous": false},
+    {"Name": "Anchors", "Type": "[]AnchorPoint", "Tag": "json:\"anchors,omitempty\"", "Anonymous": false},
+    {"Name": "Ports", "Type": "[]ConnectionPort", "Tag": "json:\"ports\"", "Anonymous": false},
+    {"Name": "SelectionRegions", "Type": "[][][2]float64", "Tag": "json:\"selectionRegions\"", "Anonymous": false},
+    {"Name": "SelectionApproximate", "Type": "bool", "Tag": "json:\"selectionApproximate,omitempty\"", "Anonymous": false}
+  ],
+  "Patch": [
+    {"Name": "Target", "Type": "string", "Tag": "json:\"target\"", "Anonymous": false},
+    {"Name": "Field", "Type": "string", "Tag": "json:\"field\"", "Anonymous": false},
+    {"Name": "Value", "Type": "float64", "Tag": "json:\"value\"", "Anonymous": false}
+  ],
+  "Pattern": [
+    {"Name": "Kind", "Type": "string", "Tag": "yaml:\"kind,omitempty\" json:\"kind,omitempty\"", "Anonymous": false},
+    {"Name": "Color", "Type": "string", "Tag": "yaml:\"color,omitempty\" json:\"color,omitempty\"", "Anonymous": false},
+    {"Name": "Spacing", "Type": "float64", "Tag": "yaml:\"spacing,omitempty\" json:\"spacing,omitempty\"", "Anonymous": false},
+    {"Name": "Angle", "Type": "float64", "Tag": "yaml:\"angle,omitempty\" json:\"angle,omitempty\"", "Anonymous": false}
+  ],
+  "Place": [
+    {"Name": "RightOf", "Type": "string", "Tag": "yaml:\"rightOf,omitempty\" json:\"rightOf,omitempty\"", "Anonymous": false},
+    {"Name": "LeftOf", "Type": "string", "Tag": "yaml:\"leftOf,omitempty\" json:\"leftOf,omitempty\"", "Anonymous": false},
+    {"Name": "InFrontOf", "Type": "string", "Tag": "yaml:\"inFrontOf,omitempty\" json:\"inFrontOf,omitempty\"", "Anonymous": false},
+    {"Name": "Behind", "Type": "string", "Tag": "yaml:\"behind,omitempty\" json:\"behind,omitempty\"", "Anonymous": false},
+    {"Name": "Above", "Type": "string", "Tag": "yaml:\"above,omitempty\" json:\"above,omitempty\"", "Anonymous": false},
+    {"Name": "Gap", "Type": "*float64", "Tag": "yaml:\"gap,omitempty\" json:\"gap,omitempty\"", "Anonymous": false},
+    {"Name": "GapX", "Type": "*float64", "Tag": "yaml:\"gapX,omitempty\" json:\"gapX,omitempty\"", "Anonymous": false},
+    {"Name": "GapY", "Type": "*float64", "Tag": "yaml:\"gapY,omitempty\" json:\"gapY,omitempty\"", "Anonymous": false},
+    {"Name": "Align", "Type": "string", "Tag": "yaml:\"align,omitempty\" json:\"align,omitempty\"", "Anonymous": false}
+  ],
+  "PlanEdgeIssue": [
+    {"Name": "From", "Type": "string", "Tag": "json:\"from\"", "Anonymous": false},
+    {"Name": "To", "Type": "string", "Tag": "json:\"to\"", "Anonymous": false},
+    {"Name": "Through", "Type": "[]string", "Tag": "json:\"through\"", "Anonymous": false},
+    {"Name": "Pts", "Type": "[][2]float64", "Tag": "json:\"-\"", "Anonymous": false}
+  ],
+  "PlanLabel": [
+    {"Name": "PartID", "Type": "string", "Tag": "json:\"part_id,omitempty\"", "Anonymous": false},
+    {"Name": "PartIndex", "Type": "int", "Tag": "json:\"part_index\"", "Anonymous": false},
+    {"Name": "Text", "Type": "string", "Tag": "json:\"text\"", "Anonymous": false},
+    {"Name": "FontFamily", "Type": "string", "Tag": "json:\"font_family\"", "Anonymous": false},
+    {"Name": "FontWeight", "Type": "string", "Tag": "json:\"font_weight\"", "Anonymous": false},
+    {"Name": "FontSize", "Type": "float64", "Tag": "json:\"font_size\"", "Anonymous": false},
+    {"Name": "TextMetrics", "Type": "string", "Tag": "json:\"text_metrics\"", "Anonymous": false},
+    {"Name": "FontHash", "Type": "string", "Tag": "json:\"font_hash,omitempty\"", "Anonymous": false},
+    {"Name": "Budget", "Type": "ScreenLabelRect", "Tag": "json:\"budget\"", "Anonymous": false},
+    {"Name": "Status", "Type": "string", "Tag": "json:\"status\"", "Anonymous": false},
+    {"Name": "Overflow", "Type": "[4]float64", "Tag": "json:\"overflow\"", "Anonymous": false},
+    {"Name": "Lines", "Type": "[]PlanLabelLine", "Tag": "json:\"lines,omitempty\"", "Anonymous": false},
+    {"Name": "Placement", "Type": "*PlanLabelPlacement", "Tag": "json:\"placement,omitempty\"", "Anonymous": false}
+  ],
+  "PlanLabelConflict": [
+    {"Name": "Kind", "Type": "string", "Tag": "json:\"kind\"", "Anonymous": false},
+    {"Name": "PartID", "Type": "string", "Tag": "json:\"part_id,omitempty\"", "Anonymous": false},
+    {"Name": "PartIndex", "Type": "*int", "Tag": "json:\"part_index,omitempty\"", "Anonymous": false},
+    {"Name": "ConnectorIndex", "Type": "*int", "Tag": "json:\"connector_index,omitempty\"", "Anonymous": false},
+    {"Name": "ClearanceShortfall", "Type": "float64", "Tag": "json:\"clearance_shortfall\"", "Anonymous": false}
+  ],
+  "PlanLabelLine": [
+    {"Name": "ScreenLabelLine", "Type": "ScreenLabelLine", "Tag": "", "Anonymous": true},
+    {"Name": "SourceLine", "Type": "int", "Tag": "json:\"source_line\"", "Anonymous": false}
+  ],
+  "PlanLabelPlacement": [
+    {"Name": "Status", "Type": "string", "Tag": "json:\"status\"", "Anonymous": false},
+    {"Name": "Scope", "Type": "string", "Tag": "json:\"scope\"", "Anonymous": false},
+    {"Name": "Offset", "Type": "[2]float64", "Tag": "json:\"offset\"", "Anonymous": false},
+    {"Name": "RetainedReason", "Type": "string", "Tag": "json:\"retained_reason,omitempty\"", "Anonymous": false},
+    {"Name": "Conflicts", "Type": "[]PlanLabelConflict", "Tag": "json:\"conflicts,omitempty\"", "Anonymous": false}
+  ],
+  "PlanPoint": [
+    {"Name": "X", "Type": "float64", "Tag": "json:\"x\"", "Anonymous": false},
+    {"Name": "Y", "Type": "float64", "Tag": "json:\"y\"", "Anonymous": false}
+  ],
+  "PlanReport": [
+    {"Name": "Nodes", "Type": "int", "Tag": "json:\"nodes\"", "Anonymous": false},
+    {"Name": "Edges", "Type": "int", "Tag": "json:\"edges\"", "Anonymous": false},
+    {"Name": "Crossings", "Type": "int", "Tag": "json:\"crossings\"", "Anonymous": false},
+    {"Name": "EdgesThroughNodes", "Type": "int", "Tag": "json:\"edges_through_nodes\"", "Anonymous": false},
+    {"Name": "BackwardEdges", "Type": "int", "Tag": "json:\"backward_edges\"", "Anonymous": false},
+    {"Name": "NodeOverlaps", "Type": "int", "Tag": "json:\"node_overlaps\"", "Anonymous": false},
+    {"Name": "TotalBends", "Type": "int", "Tag": "json:\"total_bends\"", "Anonymous": false},
+    {"Name": "TotalEdgeLen", "Type": "float64", "Tag": "json:\"total_edge_len\"", "Anonymous": false},
+    {"Name": "MaxEdgeLen", "Type": "float64", "Tag": "json:\"max_edge_len\"", "Anonymous": false},
+    {"Name": "FlowAxis", "Type": "string", "Tag": "json:\"flow_axis\"", "Anonymous": false},
+    {"Name": "CrossingsAt", "Type": "[]PlanPoint", "Tag": "json:\"crossings_at,omitempty\"", "Anonymous": false},
+    {"Name": "ProblemEdges", "Type": "[]PlanEdgeIssue", "Tag": "json:\"problem_edges,omitempty\"", "Anonymous": false},
+    {"Name": "RouteCrowding", "Type": "*PlanRouteCrowding", "Tag": "json:\"route_crowding,omitempty\"", "Anonymous": false}
+  ],
+  "PlanRouteConflict": [
+    {"Name": "ConnectorIndex", "Type": "int", "Tag": "json:\"connector_index\"", "Anonymous": false},
+    {"Name": "PeerIndex", "Type": "int", "Tag": "json:\"peer_index\"", "Anonymous": false},
+    {"Name": "Kind", "Type": "string", "Tag": "json:\"kind\"", "Anonymous": false},
+    {"Name": "Bounds", "Type": "ScreenLabelRect", "Tag": "json:\"bounds\"", "Anonymous": false},
+    {"Name": "Area", "Type": "float64", "Tag": "json:\"area\"", "Anonymous": false}
+  ],
+  "PlanRouteCrowding": [
+    {"Name": "Scope", "Type": "string", "Tag": "json:\"scope\"", "Anonymous": false},
+    {"Name": "Status", "Type": "string", "Tag": "json:\"status\"", "Anonymous": false},
+    {"Name": "Reason", "Type": "string", "Tag": "json:\"reason,omitempty\"", "Anonymous": false},
+    {"Name": "Conflicts", "Type": "[]PlanRouteConflict", "Tag": "json:\"conflicts\"", "Anonymous": false}
+  ],
+  "PrimitiveCap": [
+    {"Name": "Name", "Type": "string", "Tag": "json:\"name\"", "Anonymous": false},
+    {"Name": "Where", "Type": "string", "Tag": "json:\"where\"", "Anonymous": false},
+    {"Name": "Syntax", "Type": "string", "Tag": "json:\"syntax\"", "Anonymous": false},
+    {"Name": "Purpose", "Type": "string", "Tag": "json:\"purpose\"", "Anonymous": false},
+    {"Name": "Fields", "Type": "map[string]string", "Tag": "json:\"fields\"", "Anonymous": false}
+  ],
+  "ReadabilityReport": [
+    {"Name": "Occlusions", "Type": "int", "Tag": "json:\"occlusions\"", "Anonymous": false},
+    {"Name": "BodyOcclusions", "Type": "int", "Tag": "json:\"body_occlusions\"", "Anonymous": false},
+    {"Name": "Crossings", "Type": "int", "Tag": "json:\"crossings\"", "Anonymous": false},
+    {"Name": "Tunnels", "Type": "int", "Tag": "json:\"tunnels\"", "Anonymous": false},
+    {"Name": "Overlaps", "Type": "int", "Tag": "json:\"overlaps\"", "Anonymous": false},
+    {"Name": "Bends", "Type": "int", "Tag": "json:\"bends\"", "Anonymous": false},
+    {"Name": "Length", "Type": "float64", "Tag": "json:\"length\"", "Anonymous": false},
+    {"Name": "Cost", "Type": "float64", "Tag": "json:\"cost\"", "Anonymous": false},
+    {"Name": "Score", "Type": "float64", "Tag": "json:\"score\"", "Anonymous": false}
+  ],
+  "RenderOpts": [
+    {"Name": "Background", "Type": "BackgroundMode", "Tag": "", "Anonymous": false},
+    {"Name": "BgColor", "Type": "string", "Tag": "", "Anonymous": false},
+    {"Name": "BgGridColor", "Type": "string", "Tag": "", "Anonymous": false},
+    {"Name": "BgGridStep", "Type": "float64", "Tag": "", "Anonymous": false},
+    {"Name": "Padding", "Type": "float64", "Tag": "", "Anonymous": false},
+    {"Name": "IsoHeight", "Type": "float64", "Tag": "", "Anonymous": false},
+    {"Name": "NodeR", "Type": "float64", "Tag": "", "Anonymous": false},
+    {"Name": "NodeFill", "Type": "string", "Tag": "", "Anonymous": false},
+    {"Name": "NodeStroke", "Type": "string", "Tag": "", "Anonymous": false},
+    {"Name": "NodeStrokeW", "Type": "float64", "Tag": "", "Anonymous": false},
+    {"Name": "EdgeStroke", "Type": "string", "Tag": "", "Anonymous": false},
+    {"Name": "EdgeStrokeW", "Type": "float64", "Tag": "", "Anonymous": false},
+    {"Name": "EdgeArrow", "Type": "string", "Tag": "", "Anonymous": false},
+    {"Name": "FontFamily", "Type": "string", "Tag": "", "Anonymous": false},
+    {"Name": "FontColor", "Type": "string", "Tag": "", "Anonymous": false},
+    {"Name": "FontSize", "Type": "float64", "Tag": "", "Anonymous": false}
+  ],
+  "RenderReport": [
+    {"Name": "Readability", "Type": "ReadabilityReport", "Tag": "json:\"readability\"", "Anonymous": false},
+    {"Name": "Defects", "Type": "[]ReportDefect", "Tag": "json:\"defects\"", "Anonymous": false},
+    {"Name": "ContentFits", "Type": "[]ContentFitObservation", "Tag": "json:\"content_fits,omitempty\"", "Anonymous": false},
+    {"Name": "ScreenLabels", "Type": "[]ScreenLabel", "Tag": "json:\"screen_labels,omitempty\"", "Anonymous": false},
+    {"Name": "ConnectorLabels", "Type": "[]ConnectorLabelRecord", "Tag": "json:\"connector_labels,omitempty\"", "Anonymous": false},
+    {"Name": "PlanLabels", "Type": "[]PlanLabel", "Tag": "json:\"plan_labels,omitempty\"", "Anonymous": false},
+    {"Name": "IsoRouteCrowding", "Type": "*IsoRouteCrowding", "Tag": "json:\"iso_route_crowding,omitempty\"", "Anonymous": false},
+    {"Name": "PlanRouteCrowding", "Type": "*PlanRouteCrowding", "Tag": "json:\"plan_route_crowding,omitempty\"", "Anonymous": false}
+  ],
+  "RepairOptions": [
+    {"Name": "Compose", "Type": "bool", "Tag": "", "Anonymous": false}
+  ],
+  "ReportDefect": [
+    {"Name": "Kind", "Type": "string", "Tag": "json:\"kind\"", "Anonymous": false},
+    {"Name": "Severity", "Type": "string", "Tag": "json:\"severity\"", "Anonymous": false},
+    {"Name": "Location", "Type": "string", "Tag": "json:\"location\"", "Anonymous": false},
+    {"Name": "Message", "Type": "string", "Tag": "json:\"message\"", "Anonymous": false},
+    {"Name": "Patch", "Type": "*Patch", "Tag": "json:\"patch,omitempty\"", "Anonymous": false}
+  ],
+  "SceneResult": [
+    {"Name": "SVG", "Type": "string", "Tag": "json:\"svg\"", "Anonymous": false},
+    {"Name": "Routes", "Type": "[]ConnectorRoute", "Tag": "json:\"routes\"", "Anonymous": false},
+    {"Name": "ScreenLabels", "Type": "[]ScreenLabel", "Tag": "json:\"screen_labels\"", "Anonymous": false},
+    {"Name": "ConnectorLabels", "Type": "[]ConnectorLabelRecord", "Tag": "json:\"connector_labels,omitempty\"", "Anonymous": false},
+    {"Name": "PlanLabels", "Type": "[]PlanLabel", "Tag": "json:\"plan_labels,omitempty\"", "Anonymous": false},
+    {"Name": "IsoRouteCrowding", "Type": "*IsoRouteCrowding", "Tag": "json:\"iso_route_crowding,omitempty\"", "Anonymous": false},
+    {"Name": "PlanRouteCrowding", "Type": "*PlanRouteCrowding", "Tag": "json:\"plan_route_crowding,omitempty\"", "Anonymous": false},
+    {"Name": "Model", "Type": "[]PartModel", "Tag": "json:\"model,omitempty\"", "Anonymous": false}
+  ],
+  "ScreenLabel": [
+    {"Name": "PartID", "Type": "string", "Tag": "json:\"part_id,omitempty\"", "Anonymous": false},
+    {"Name": "PartIndex", "Type": "int", "Tag": "json:\"part_index\"", "Anonymous": false},
+    {"Name": "Bounds", "Type": "ScreenLabelRect", "Tag": "json:\"bounds\"", "Anonymous": false},
+    {"Name": "FontFamily", "Type": "string", "Tag": "json:\"font_family\"", "Anonymous": false},
+    {"Name": "FontWeight", "Type": "string", "Tag": "json:\"font_weight\"", "Anonymous": false},
+    {"Name": "FontSize", "Type": "float64", "Tag": "json:\"font_size\"", "Anonymous": false},
+    {"Name": "TextMetrics", "Type": "string", "Tag": "json:\"text_metrics\"", "Anonymous": false},
+    {"Name": "FontHash", "Type": "string", "Tag": "json:\"font_hash,omitempty\"", "Anonymous": false},
+    {"Name": "Lines", "Type": "[]ScreenLabelLine", "Tag": "json:\"lines\"", "Anonymous": false}
+  ],
+  "ScreenLabelLine": [
+    {"Name": "Text", "Type": "string", "Tag": "json:\"text\"", "Anonymous": false},
+    {"Name": "X", "Type": "float64", "Tag": "json:\"x\"", "Anonymous": false},
+    {"Name": "Baseline", "Type": "float64", "Tag": "json:\"baseline\"", "Anonymous": false},
+    {"Name": "Advance", "Type": "*float64", "Tag": "json:\"advance,omitempty\"", "Anonymous": false},
+    {"Name": "InkBounds", "Type": "*ScreenLabelRect", "Tag": "json:\"ink_bounds,omitempty\"", "Anonymous": false}
+  ],
+  "ScreenLabelRect": [
+    {"Name": "X", "Type": "float64", "Tag": "json:\"x\"", "Anonymous": false},
+    {"Name": "Y", "Type": "float64", "Tag": "json:\"y\"", "Anonymous": false},
+    {"Name": "Width", "Type": "float64", "Tag": "json:\"width\"", "Anonymous": false},
+    {"Name": "Height", "Type": "float64", "Tag": "json:\"height\"", "Anonymous": false}
+  ],
+  "ShapeCap": [
+    {"Name": "IsoName", "Type": "string", "Tag": "json:\"iso_name\"", "Anonymous": false},
+    {"Name": "AcceptedAs", "Type": "[]string", "Tag": "json:\"accepted_as\"", "Anonymous": false},
+    {"Name": "HeightHint", "Type": "float64", "Tag": "json:\"height_hint\"", "Anonymous": false},
+    {"Name": "Notes", "Type": "string", "Tag": "json:\"notes,omitempty\"", "Anonymous": false}
+  ],
+  "Stack": [
+    {"Name": "Count", "Type": "int", "Tag": "yaml:\"count\" json:\"count\"", "Anonymous": false},
+    {"Name": "Gap", "Type": "float64", "Tag": "yaml:\"gap,omitempty\" json:\"gap,omitempty\"", "Anonymous": false}
+  ],
+  "Stroke": [
+    {"Name": "Color", "Type": "string", "Tag": "yaml:\"color,omitempty\" json:\"color,omitempty\"", "Anonymous": false},
+    {"Name": "Width", "Type": "*float64", "Tag": "yaml:\"width,omitempty\" json:\"width,omitempty\"", "Anonymous": false},
+    {"Name": "Dash", "Type": "string", "Tag": "yaml:\"dash,omitempty\" json:\"dash,omitempty\"", "Anonymous": false},
+    {"Name": "Gradient", "Type": "*FaceGradient", "Tag": "yaml:\"gradient,omitempty\" json:\"gradient,omitempty\"", "Anonymous": false}
+  ],
+  "StrokeLayer": [
+    {"Name": "Color", "Type": "string", "Tag": "yaml:\"color,omitempty\" json:\"color,omitempty\"", "Anonymous": false},
+    {"Name": "Width", "Type": "float64", "Tag": "yaml:\"width,omitempty\" json:\"width,omitempty\"", "Anonymous": false},
+    {"Name": "Dash", "Type": "string", "Tag": "yaml:\"dash,omitempty\" json:\"dash,omitempty\"", "Anonymous": false},
+    {"Name": "Opacity", "Type": "float64", "Tag": "yaml:\"opacity,omitempty\" json:\"opacity,omitempty\"", "Anonymous": false}
+  ],
+  "Style": [
+    {"Name": "Palette", "Type": "*Palette", "Tag": "yaml:\"palette,omitempty\" json:\"palette,omitempty\"", "Anonymous": false},
+    {"Name": "Stroke", "Type": "*Stroke", "Tag": "yaml:\"stroke,omitempty\" json:\"stroke,omitempty\"", "Anonymous": false},
+    {"Name": "Text", "Type": "*Text", "Tag": "yaml:\"text,omitempty\" json:\"text,omitempty\"", "Anonymous": false},
+    {"Name": "Effects", "Type": "*Effects", "Tag": "yaml:\"effects,omitempty\" json:\"effects,omitempty\"", "Anonymous": false},
+    {"Name": "Faces", "Type": "map[string]*FaceStyle", "Tag": "yaml:\"faces,omitempty\" json:\"faces,omitempty\"", "Anonymous": false}
+  ],
+  "StyleKeyGroup": [
+    {"Name": "Block", "Type": "string", "Tag": "json:\"block\"", "Anonymous": false},
+    {"Name": "Fields", "Type": "[]string", "Tag": "json:\"fields\"", "Anonymous": false}
+  ],
+  "Text": [
+    {"Name": "Family", "Type": "string", "Tag": "yaml:\"family,omitempty\" json:\"family,omitempty\"", "Anonymous": false},
+    {"Name": "Size", "Type": "*float64", "Tag": "yaml:\"size,omitempty\" json:\"size,omitempty\"", "Anonymous": false},
+    {"Name": "Weight", "Type": "string", "Tag": "yaml:\"weight,omitempty\" json:\"weight,omitempty\"", "Anonymous": false},
+    {"Name": "Color", "Type": "string", "Tag": "yaml:\"color,omitempty\" json:\"color,omitempty\"", "Anonymous": false},
+    {"Name": "Orient", "Type": "string", "Tag": "yaml:\"orient,omitempty\" json:\"orient,omitempty\"", "Anonymous": false},
+    {"Name": "BoxBg", "Type": "string", "Tag": "yaml:\"boxBg,omitempty\" json:\"boxBg,omitempty\"", "Anonymous": false},
+    {"Name": "BoxBorder", "Type": "string", "Tag": "yaml:\"boxBorder,omitempty\" json:\"boxBorder,omitempty\"", "Anonymous": false}
+  ],
+  "Theme": [
+    {"Name": "Style", "Type": "Style", "Tag": "yaml:\",inline\" json:\",inline\"", "Anonymous": true},
+    {"Name": "Shapes", "Type": "map[string]*Style", "Tag": "yaml:\"shapes,omitempty\" json:\"shapes,omitempty\"", "Anonymous": false},
+    {"Name": "Presets", "Type": "map[string]*Style", "Tag": "yaml:\"presets,omitempty\" json:\"presets,omitempty\"", "Anonymous": false},
+    {"Name": "Use", "Type": "string", "Tag": "yaml:\"use,omitempty\" json:\"use,omitempty\"", "Anonymous": false},
+    {"Name": "Roles", "Type": "map[string]*Style", "Tag": "yaml:\"roles,omitempty\" json:\"roles,omitempty\"", "Anonymous": false},
+    {"Name": "RoleGeoms", "Type": "map[string]*Geom", "Tag": "yaml:\"roleGeoms,omitempty\" json:\"roleGeoms,omitempty\"", "Anonymous": false}
+  ],
+  "ThemeCap": [
+    {"Name": "Name", "Type": "string", "Tag": "json:\"name\"", "Anonymous": false},
+    {"Name": "Description", "Type": "string", "Tag": "json:\"description\"", "Anonymous": false}
+  ],
+  "WorldPoint": [
+    {"Name": "WX", "Type": "float64", "Tag": "yaml:\"wx,omitempty\" json:\"wx,omitempty\"", "Anonymous": false},
+    {"Name": "WY", "Type": "float64", "Tag": "yaml:\"wy,omitempty\" json:\"wy,omitempty\"", "Anonymous": false},
+    {"Name": "WZ", "Type": "float64", "Tag": "yaml:\"wz,omitempty\" json:\"wz,omitempty\"", "Anonymous": false}
+  ]
+}

@@ -1,0 +1,411 @@
+package main
+
+import (
+	"encoding/json"
+	"fmt"
+	isotopo "github.com/MarkovWangRR/iso-topology"
+	"io"
+	"net/http"
+	"os"
+	"path/filepath"
+	"strconv"
+	"strings"
+)
+
+// serveFile starts a local preview server for one input file: GET /
+// renders the CURRENT file content into the interactive topology.html,
+// and POST /api/render renders whatever source the page's editor holds
+// without writing it. Studio autosave and Save now use POST /api/save.
+func serveFile(in string) error {
+	if _, err := os.Stat(in); err != nil {
+		return err
+	}
+	sourceLang, _ := classifyInput(in)
+	absIn, err := filepath.Abs(in)
+	if err != nil {
+		absIn = in
+	}
+
+	port := os.Getenv("ISOTOPO_PORT")
+	if port == "" {
+		port = "8731"
+	}
+
+	type renderResult struct {
+		svg          string
+		model        []isotopo.PartModel
+		routes       []isotopo.ConnectorRoute
+		screenLabels []isotopo.ScreenLabel
+		planLabels   []isotopo.PlanLabel
+		issues       []isotopo.Issue
+	}
+	render := func(lang string, data []byte, projection string) (renderResult, error) {
+		doc, err := loadDocument(lang, data)
+		if err != nil {
+			return renderResult{issues: []isotopo.Issue{{Severity: isotopo.SeverityError, Path: "$", Message: err.Error()}}}, nil
+		}
+		// Studio view switch: an iso/top override for THIS render only, never
+		// written back to the document the editor holds (a pure preview).
+		if projection != "" {
+			if doc.Canvas == nil {
+				doc.Canvas = &isotopo.Canvas{}
+			}
+			doc.Canvas.Projection = projection
+		}
+		issues := isotopo.Validate(doc)
+		if lang != "d2" {
+			issues = append(issues, isotopo.UnknownKeyIssues(data)...)
+		}
+		for _, i := range issues {
+			if i.Severity == isotopo.SeverityError {
+				return renderResult{issues: issues}, nil
+			}
+		}
+		if flagProjection != "" {
+			if doc.Canvas == nil {
+				doc.Canvas = &isotopo.Canvas{}
+			}
+			doc.Canvas.Projection = flagProjection
+		}
+		scene := isotopo.RenderSceneWithInteraction(doc)
+		svg := scene.SVG
+		if svg == "" {
+			issues = append(issues, isotopo.Issue{
+				Severity: isotopo.SeverityError, Path: "$",
+				Message: "document renders no scene — it has no nodes (or the scene resolves empty)",
+			})
+			return renderResult{issues: issues}, nil
+		}
+		// Geometry and selection belong to the same submitted scene. Plan
+		// previews reuse the layout and content already certified for the SVG.
+		return renderResult{svg: svg, model: scene.Model, routes: scene.Routes, screenLabels: scene.ScreenLabels, planLabels: scene.PlanLabels, issues: issues}, nil
+	}
+
+	mux := http.NewServeMux()
+	mux.HandleFunc("GET /api/ping", func(w http.ResponseWriter, r *http.Request) {
+		w.Write([]byte("ok"))
+	})
+	// GET /api/source — the CURRENT on-disk content of the edited file. Studio
+	// polls this so the UI stays bound to the live file: external edits (another
+	// editor, or this same file rewritten) are pulled back into the canvas.
+	mux.HandleFunc("GET /api/source", func(w http.ResponseWriter, r *http.Request) {
+		data, err := os.ReadFile(in)
+		if err != nil {
+			http.Error(w, err.Error(), 500)
+			return
+		}
+		w.Header().Set("Content-Type", "text/plain; charset=utf-8")
+		w.Header().Set("Cache-Control", "no-store")
+		w.Write(data)
+	})
+	mux.HandleFunc("POST /api/render", func(w http.ResponseWriter, r *http.Request) {
+		body, err := io.ReadAll(io.LimitReader(r.Body, 4<<20))
+		if err != nil {
+			http.Error(w, err.Error(), 400)
+			return
+		}
+		lang := r.URL.Query().Get("format")
+		if lang == "" {
+			lang = sourceLang
+		}
+		res, err := render(lang, body, r.URL.Query().Get("projection"))
+		if err != nil {
+			http.Error(w, err.Error(), 500)
+			return
+		}
+		w.Header().Set("Content-Type", "application/json")
+		json.NewEncoder(w).Encode(map[string]any{"svg": res.svg, "issues": res.issues, "model": res.model, "routes": res.routes, "screenLabels": res.screenLabels, "planLabels": res.planLabels})
+	})
+	// POST /api/save — the ONE write-back path. Studio edits live in the
+	// browser; autosave and the explicit "Save now" action persist the
+	// editor's current content to the original source file on disk. Guarded so
+	// a blank or unparseable document can never clobber the file (warnings are
+	// fine — only a hard load error blocks the write).
+	mux.HandleFunc("POST /api/save", func(w http.ResponseWriter, r *http.Request) {
+		body, err := io.ReadAll(io.LimitReader(r.Body, 4<<20))
+		if err != nil {
+			http.Error(w, err.Error(), 400)
+			return
+		}
+		if strings.TrimSpace(string(body)) == "" {
+			http.Error(w, "refusing to overwrite the file with empty content", 422)
+			return
+		}
+		lang := r.URL.Query().Get("format")
+		if lang == "" {
+			lang = sourceLang
+		}
+		if _, err := loadDocument(lang, body); err != nil {
+			http.Error(w, "not saved — document does not parse: "+err.Error(), 422)
+			return
+		}
+		if err := os.WriteFile(absIn, body, 0o644); err != nil {
+			http.Error(w, err.Error(), 500)
+			return
+		}
+		w.Header().Set("Content-Type", "application/json")
+		json.NewEncoder(w).Encode(map[string]any{"ok": true, "path": absIn, "bytes": len(body)})
+	})
+	// v4.4 — drag-to-edit: the editor copy + a move op come in, the
+	// server text-edits the YAML (preserving comments/formatting), then
+	// renders. kind=node writes an absolute offset on the part; kind=edge
+	// writes a bend delta on the ci-th connector. Returns {yaml, svg,
+	// issues} so Studio updates editor AND canvas in one round-trip.
+	mux.HandleFunc("POST /api/move", func(w http.ResponseWriter, r *http.Request) {
+		body, err := io.ReadAll(io.LimitReader(r.Body, 4<<20))
+		if err != nil {
+			http.Error(w, err.Error(), 400)
+			return
+		}
+		q := r.URL.Query()
+		atof := func(s string) float64 { v, _ := strconv.ParseFloat(s, 64); return v }
+		lang := q.Get("format")
+		if lang == "" {
+			lang = sourceLang
+		}
+		ci, _ := strconv.Atoi(q.Get("ci"))
+		// dwx, dwy are a WORLD-space drag DELTA; ApplyOpText resolves the
+		// target's current position and adds the delta. snap>0 rounds to grid.
+		op := isotopo.EditOp{
+			Kind: "move", Target: q.Get("kind"), ID: q.Get("id"), CI: ci,
+			DWX: atof(q.Get("dwx")), DWY: atof(q.Get("dwy")), Snap: atof(q.Get("snap")),
+		}
+		if q.Get("segment") != "" {
+			segment, err := strconv.Atoi(q.Get("segment"))
+			if err != nil {
+				http.Error(w, "invalid segment", 400)
+				return
+			}
+			if q.Get("kind") != "edge" || q.Get("ids") != "" || q.Get("wp") != "" {
+				http.Error(w, "segment editing requires one edge and no legacy waypoint override", 400)
+				return
+			}
+			if _, err := strconv.Atoi(q.Get("ci")); err != nil {
+				http.Error(w, "invalid connector index", 400)
+				return
+			}
+			for _, key := range []string{"dwx", "dwy"} {
+				if _, err := strconv.ParseFloat(q.Get(key), 64); err != nil {
+					http.Error(w, "invalid segment delta", 400)
+					return
+				}
+			}
+			op.Kind, op.Segment = "move-segment", segment
+		}
+		// v5 — Studio group move: ids=<JSON string array> applies the same
+		// delta to every listed node atomically (all-or-nothing, one text
+		// surgery, one round-trip). Absent → the single-id path is untouched.
+		if idsQ := q.Get("ids"); idsQ != "" {
+			var ids []string
+			if err := json.Unmarshal([]byte(idsQ), &ids); err != nil {
+				http.Error(w, "bad ids: "+err.Error(), 400)
+				return
+			}
+			op.Kind, op.Target, op.ID, op.IDs = "move-multi", "node", "", ids
+		}
+		// v4.6 — Studio posts an explicit interior waypoint list (drawio-style
+		// per-segment edit) as wp; absent → ApplyOpText falls back to a bend.
+		if wp := q.Get("wp"); wp != "" {
+			if err := json.Unmarshal([]byte(wp), &op.Waypoints); err != nil {
+				http.Error(w, "bad wp: "+err.Error(), 400)
+				return
+			}
+		}
+		out, oerr := isotopo.ApplyOpText(lang, body, op)
+		if oerr != nil {
+			http.Error(w, oerr.Error(), 422)
+			return
+		}
+		res, _ := render(lang, out, r.URL.Query().Get("projection"))
+		w.Header().Set("Content-Type", "application/json")
+		json.NewEncoder(w).Encode(map[string]any{"yaml": string(out), "svg": res.svg, "issues": res.issues, "model": res.model, "routes": res.routes, "screenLabels": res.screenLabels, "planLabels": res.planLabels})
+	})
+	// v4.7 — detail editor. /api/fields returns the scalar fields actually
+	// present in a node/edge's YAML, each with a semantic label, for the
+	// right-click "edit details" modal. /api/edit writes the user's changes
+	// back (comment-preserving) and re-renders.
+	mux.HandleFunc("POST /api/fields", func(w http.ResponseWriter, r *http.Request) {
+		body, err := io.ReadAll(io.LimitReader(r.Body, 4<<20))
+		if err != nil {
+			http.Error(w, err.Error(), 400)
+			return
+		}
+		q := r.URL.Query()
+		ci, _ := strconv.Atoi(q.Get("ci"))
+		fields, ferr := isotopo.Fields(sourceLang, body, q.Get("kind"), q.Get("id"), ci)
+		if ferr != nil {
+			http.Error(w, ferr.Error(), 422)
+			return
+		}
+		fields = isotopo.LocalizeFields(fields, q.Get("uilang"))
+		w.Header().Set("Content-Type", "application/json")
+		json.NewEncoder(w).Encode(map[string]any{"fields": fields})
+	})
+	mux.HandleFunc("POST /api/edit", func(w http.ResponseWriter, r *http.Request) {
+		body, err := io.ReadAll(io.LimitReader(r.Body, 4<<20))
+		if err != nil {
+			http.Error(w, err.Error(), 400)
+			return
+		}
+		q := r.URL.Query()
+		var changes map[string]string
+		if err := json.Unmarshal([]byte(q.Get("f")), &changes); err != nil {
+			http.Error(w, "bad f: "+err.Error(), 400)
+			return
+		}
+		lang := q.Get("format")
+		if lang == "" {
+			lang = sourceLang
+		}
+		ci, _ := strconv.Atoi(q.Get("ci"))
+		// The synthetic "@iconColor" field is handled inside ApplyOp's set-field
+		// path now (translated to an icon-ref suffix), so the handler just passes
+		// the changes through — UI and headless/WASM callers share one path.
+		op := isotopo.EditOp{Kind: "set-field", Target: q.Get("kind"), ID: q.Get("id"), CI: ci, Fields: changes}
+		outB, oerr := isotopo.ApplyOpText(lang, body, op)
+		if oerr != nil {
+			http.Error(w, oerr.Error(), 422)
+			return
+		}
+		out := string(outB)
+		res, _ := render(lang, outB, r.URL.Query().Get("projection"))
+		w.Header().Set("Content-Type", "application/json")
+		json.NewEncoder(w).Encode(map[string]any{"yaml": out, "svg": res.svg, "issues": res.issues, "model": res.model, "routes": res.routes, "screenLabels": res.screenLabels, "planLabels": res.planLabels})
+	})
+	// v4.8 — structural ops: delete a node (+its connectors) or edge, or
+	// duplicate a node. Comment-preserving text surgery on the posted source.
+	mux.HandleFunc("POST /api/op", func(w http.ResponseWriter, r *http.Request) {
+		body, err := io.ReadAll(io.LimitReader(r.Body, 4<<20))
+		if err != nil {
+			http.Error(w, err.Error(), 400)
+			return
+		}
+		q := r.URL.Query()
+		lang := q.Get("format")
+		if lang == "" {
+			lang = sourceLang
+		}
+		ci, _ := strconv.Atoi(q.Get("ci"))
+		// op ∈ add|delete|duplicate, kind ∈ node|edge → one EditOp kind.
+		op := isotopo.EditOp{Kind: q.Get("op"), Target: q.Get("kind"), ID: q.Get("id"), CI: ci}
+		switch q.Get("op") {
+		case "add", "delete", "duplicate", "add-edge", "reparent":
+		default:
+			http.Error(w, "op must be add|add-edge|delete|duplicate|reparent", 400)
+			return
+		}
+		if q.Get("op") == "add-edge" {
+			op.Fields = map[string]string{
+				"from": q.Get("from"), "to": q.Get("to"),
+				"fromAnchor": q.Get("fanchor"), "toAnchor": q.Get("tanchor"),
+			}
+		}
+		if q.Get("op") == "reparent" {
+			// reparent's Target is the DESTINATION group id ("" = scene root),
+			// not a node|edge kind.
+			op.Target = q.Get("target")
+		}
+		outB, oerr := isotopo.ApplyOpText(lang, body, op)
+		if oerr != nil {
+			http.Error(w, oerr.Error(), 422)
+			return
+		}
+		out := string(outB)
+		res, _ := render(lang, outB, r.URL.Query().Get("projection"))
+		w.Header().Set("Content-Type", "application/json")
+		json.NewEncoder(w).Encode(map[string]any{"yaml": out, "svg": res.svg, "issues": res.issues, "model": res.model, "routes": res.routes, "screenLabels": res.screenLabels, "planLabels": res.planLabels})
+	})
+	// The per-part gallery the footer links to. The render command writes
+	// these as files; serve answers them on the fly from the CURRENT file
+	// content so the link works in live mode too.
+	mux.HandleFunc("GET /nodes/", func(w http.ResponseWriter, r *http.Request) {
+		data, err := os.ReadFile(in)
+		if err != nil {
+			http.Error(w, err.Error(), 500)
+			return
+		}
+		doc, err := loadDocument(sourceLang, data)
+		if err != nil {
+			http.Error(w, err.Error(), 422)
+			return
+		}
+		name := strings.TrimPrefix(r.URL.Path, "/nodes/")
+		if name == "" || name == "_index.html" {
+			w.Header().Set("Content-Type", "text/html; charset=utf-8")
+			w.Write([]byte(isotopo.NodesIndexHTML(isotopo.PartIDs(doc))))
+			return
+		}
+		ext := filepath.Ext(name)
+		id := strings.TrimSuffix(name, ext)
+		switch ext {
+		case ".svg":
+			svg := isotopo.RenderParts(doc)[id]
+			if svg == "" {
+				http.NotFound(w, r)
+				return
+			}
+			w.Header().Set("Content-Type", "image/svg+xml")
+			w.Write([]byte(svg))
+		case ".yaml":
+			f := isotopo.PartFragments(doc)[id]
+			if f == nil {
+				http.NotFound(w, r)
+				return
+			}
+			y, err := isotopo.MarshalFragmentYAML(f)
+			if err != nil {
+				http.Error(w, err.Error(), 500)
+				return
+			}
+			w.Header().Set("Content-Type", "text/yaml; charset=utf-8")
+			w.Write(y)
+		case ".html":
+			svg := isotopo.RenderParts(doc)[id]
+			if svg == "" {
+				http.NotFound(w, r)
+				return
+			}
+			var fragYAML []byte
+			if f := isotopo.PartFragments(doc)[id]; f != nil {
+				fragYAML, _ = isotopo.MarshalFragmentYAML(f)
+			}
+			w.Header().Set("Content-Type", "text/html; charset=utf-8")
+			w.Write([]byte(isotopo.NodeHTML(id, svg, string(fragYAML))))
+		default:
+			http.NotFound(w, r)
+		}
+	})
+	mux.HandleFunc("GET /topology.svg", func(w http.ResponseWriter, r *http.Request) {
+		data, err := os.ReadFile(in)
+		if err != nil {
+			http.Error(w, err.Error(), 500)
+			return
+		}
+		res, _ := render(sourceLang, data, "")
+		svg := res.svg
+		w.Header().Set("Content-Type", "image/svg+xml")
+		w.Write([]byte(svg))
+	})
+	mux.HandleFunc("GET /", func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path != "/" {
+			http.NotFound(w, r)
+			return
+		}
+		data, err := os.ReadFile(in)
+		if err != nil {
+			http.Error(w, err.Error(), 500)
+			return
+		}
+		res, _ := render(sourceLang, data, "")
+		svg := res.svg
+		w.Header().Set("Content-Type", "text/html; charset=utf-8")
+		// Never let the browser serve a stale Studio page — the template
+		// changes between builds and a cached copy would run old JS (the
+		// source of the "still teleports after I fixed it" reports).
+		w.Header().Set("Cache-Control", "no-store, must-revalidate")
+		w.Write([]byte(isotopo.TopologyHTML(svg, string(data), sourceLang, absIn)))
+	})
+
+	fmt.Printf("isotopo Studio · %s\nopen:  http://localhost:%s\nlive editing — UI changes auto-save to %s, and external edits to it reload in the UI\n", in, port, in)
+	return http.ListenAndServe("localhost:"+port, mux)
+}

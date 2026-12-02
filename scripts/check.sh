@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+# Run repository checks from any working directory. Fail at the first failed gate.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+core() {
+  go build ./...
+  go vet ./...
+  go mod tidy -diff
+  go test ./...
+}
+
+wasm() {
+  GOOS=js GOARCH=wasm go build ./...
+  env -i PATH="$PATH" HOME="$HOME" GOOS=js GOARCH=wasm \
+    go test -exec="$(go env GOROOT)/lib/wasm/go_js_wasm_exec" ./internal/engine \
+      -run 'TestSpatialPainterForegroundOrderWithoutRasterizer|TestSpatialClipParityAndOwnership|TestIsoRouteCrowding|TestRegion' \
+      -count=1
+}
+
+studio() {
+  python3 tools/viewer-test/cdp_test.py
+}
+
+docs() {
+  go run ./tools/gen-docs
+  go run ./tools/gen-discovery
+  git diff --exit-code -- docs/agent docs/assets/icons llms.txt \
+    docs/sitemap.xml docs/robots.txt docs/llms.txt docs/llms-full.txt
+  python3 -m unittest discover -s tools -p 'test_seo_audit.py'
+  (cd docs && mint validate --telemetry false && mint broken-links --check-anchors --check-redirects --telemetry false)
+}
+
+case "${1:-core}" in
+  core) core ;;
+  wasm) wasm ;;
+  studio) studio ;;
+  docs) docs ;;
+  all) core; wasm; studio; docs ;;
+  *) printf 'Usage: %s [core|wasm|studio|docs|all]\n' "$0" >&2; exit 2 ;;
+esac

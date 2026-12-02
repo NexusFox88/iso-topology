@@ -81,6 +81,12 @@ order — each step builds on the last.
 - [`../llms.txt`](../llms.txt) — generated repo-root self-description
   for generative engines (llmstxt.org)
 
+## Developing the renderer
+
+For repository changes, start with [CONTRIBUTING.md](../CONTRIBUTING.md),
+[AGENTS.md](../AGENTS.md), and the [architecture map](../development/architecture.md).
+These describe implementation ownership; `agent/` describes using the product.
+
 ## How to navigate by question
 
 | If you're asking… | Read |
