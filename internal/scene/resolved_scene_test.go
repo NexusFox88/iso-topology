@@ -337,7 +337,7 @@ func TestGridCoordinatesParticipateInLayout(t *testing.T) {
 func TestPlanRouteAttachesAcrossFace(t *testing.T) {
 	fr := geometry.PlanRect{Id: "orders", X: 560, Y: 280, W: 140, D: 140, H: 80}
 	to := geometry.PlanRect{Id: "db", X: 840, Y: 120, W: 160, D: 160, H: 110}
-	pts := render.SelectRoute(fr, to, []geometry.PlanRect{fr, to}, nil)
+	pts := routing.SelectRoute(fr, to, []geometry.PlanRect{fr, to}, nil)
 	// The tempting one-bend candidate runs along Orders' top and DB's bottom.
 	// A valid approach instead has a non-zero final segment crossing a face.
 	last := pts[len(pts)-1]

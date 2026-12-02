@@ -12,10 +12,12 @@ import (
 	"github.com/MarkovWangRR/iso-topology/internal/diagnostics"
 	"github.com/MarkovWangRR/iso-topology/internal/engine"
 	"github.com/MarkovWangRR/iso-topology/internal/geometry"
+	layoutpkg "github.com/MarkovWangRR/iso-topology/internal/layout"
 	modelpkg "github.com/MarkovWangRR/iso-topology/internal/model"
 	"github.com/MarkovWangRR/iso-topology/internal/quality"
 	"github.com/MarkovWangRR/iso-topology/internal/render"
 	"github.com/MarkovWangRR/iso-topology/internal/routing"
+	scenepkg "github.com/MarkovWangRR/iso-topology/internal/scene"
 	"github.com/MarkovWangRR/iso-topology/textmetrics"
 	"github.com/rivo/uniseg"
 )
@@ -141,7 +143,7 @@ func TestPlanTextOverflowViewportSelectionAndGate(t *testing.T) {
 	if model[0].W != 30 || model[0].D != 18 || len(model[0].Ports) != 4 {
 		t.Fatal("text changed footprint or ports")
 	}
-	_, rects := render.ResolvedPlanGeometry(doc.Scene(), doc.Theme, doc.Canvas)
+	_, rects := layoutpkg.ResolvedPlanGeometry(doc.Scene(), doc.Theme, doc.Canvas)
 	d1, d2 := quality.VisualDefects{}, quality.VisualDefects{}
 	routing.AddPlanLabelFitDefects(d1, rects)
 	rects[0].FontSize = 30
@@ -154,8 +156,8 @@ func TestPlanTextOverflowViewportSelectionAndGate(t *testing.T) {
 func TestPlanTextContainerBudgetAndFallback(t *testing.T) {
 	size := 18.
 	st := &modelpkg.Style{Text: &modelpkg.Text{Family: "Source Sans Pro", Weight: "600", Size: &size}}
-	parent := render.PlanRectFor("group", "Warehouse services", 0, 0, 0, 160, 160, 8, "group", st, true)
-	child := render.PlanRectFor("child", "Child", 12, 50, 8, 130, 70, 20, "rectangle", st, false)
+	parent := scenepkg.PlanRectFor("group", "Warehouse services", 0, 0, 0, 160, 160, 8, "group", st, true)
+	child := scenepkg.PlanRectFor("child", "Child", 12, 50, 8, 130, 70, 20, "rectangle", st, false)
 	child.Parent = 0
 	p := routing.LayoutPlanLabels([]geometry.PlanRect{parent, child}, 0, 0)
 	if math.Abs(p[0].Record.Budget.Height-37.4) > 1e-8 || p[0].Record.Status != "within-budget" {

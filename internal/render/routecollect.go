@@ -1,14 +1,16 @@
 package render
 
 import (
+	"fmt"
 	"strconv"
 
 	"github.com/MarkovWangRR/iso-topology/internal/geometry"
 	routingpkg "github.com/MarkovWangRR/iso-topology/internal/routing"
 	"github.com/MarkovWangRR/iso-topology/internal/typography"
+	"github.com/MarkovWangRR/iso-topology/iso25d"
 )
 
-// RouteCollector accumulates ConnectorRoutes while injectCompositeConnectors
+// RouteCollector accumulates ConnectorRoutes while InjectCompositeConnectors
 // runs. A nil collector disables collection entirely (the default render
 // path); a non-nil one only observes — it must never influence the SVG.
 type RouteCollector struct {
@@ -59,48 +61,6 @@ func (rc *RouteCollector) add(index int, from, to, routing string, world, screen
 	return &rc.Routes[len(rc.Routes)-1]
 }
 
-// BezierRouteSamples preserves the historical pre-clip scorecard's sample
-// count. Its error is scale-dependent; it is NOT an exact final curve or a
-// visibility oracle. Drawing retains the emitted quadratic's actual controls.
-const BezierRouteSamples = 16
-
-// sampleBezierRoute converts a drawn bezier connector into parallel
-// screen/world polylines. pts is the emitted screen geometry ([start, ctrl,
-// end] for the quadratic, or [start, end] when the chord degenerated); the
-// world track is recovered by inverse-projecting each sample at a z that
-// interpolates linearly between the two anchors' world heights (the same
-// linear-z ruling that makes a straight world segment project to the drawn
-// straight screen segment).
-func sampleBezierRoute(pts [][2]float64, srcZ, tgtZ, tx, ty float64) (screen, world [][2]float64) {
-	if len(pts) < 2 {
-		return nil, nil
-	}
-	if len(pts) != 3 {
-		// Degenerate chord: the injector drew a straight polyline.
-		pts = [][2]float64{pts[0], pts[len(pts)-1]}
-		for _, t := range []float64{0, 1} {
-			p := pts[int(t)]
-			wz := srcZ + t*(tgtZ-srcZ)
-			wx, wy := geometry.IsoUnproject(p[0]-tx, p[1]-ty, wz)
-			screen = append(screen, p)
-			world = append(world, [2]float64{wx, wy})
-		}
-		return screen, world
-	}
-	p0, c, p2 := pts[0], pts[1], pts[2]
-	for k := 0; k <= BezierRouteSamples; k++ {
-		t := float64(k) / BezierRouteSamples
-		mt := 1 - t
-		sx := mt*mt*p0[0] + 2*t*mt*c[0] + t*t*p2[0]
-		sy := mt*mt*p0[1] + 2*t*mt*c[1] + t*t*p2[1]
-		wz := srcZ + t*(tgtZ-srcZ)
-		wx, wy := geometry.IsoUnproject(sx-tx, sy-ty, wz)
-		screen = append(screen, [2]float64{sx, sy})
-		world = append(world, [2]float64{wx, wy})
-	}
-	return screen, world
-}
-
 // QuantRoute quantizes a collected world coordinate to the exact 3-decimal
 // precision the data-route attribute serializes (%.3f): a strconv round-trip,
 // so the value is bit-identical to what the legacy regex path parses back out
@@ -109,4 +69,23 @@ func sampleBezierRoute(pts [][2]float64, srcZ, tgtZ, tx, ty float64) (screen, wo
 func QuantRoute(v float64) float64 {
 	f, _ := strconv.ParseFloat(strconv.FormatFloat(v, 'f', 3, 64), 64)
 	return f
+}
+
+func (rc *RouteCollector) AddPaint(id, shape string, opts iso25d.ConvertOpts, wx, wy, wz float64) {
+	if rc == nil || rc.PreClipOnly {
+		return
+	}
+	p := iso25d.ShapePaint(shape, opts, 1) // only complete opacity proves coverage
+	if id == "" {
+		id = fmt.Sprintf("#part:%d", len(rc.Paint))
+	}
+	sx, sy := geometry.ProjectIso(wx, wy, wz)
+	region := geometry.ScreenRegion(p.Polygons)
+	for _, poly := range region {
+		for i := range poly {
+			poly[i][0] += sx
+			poly[i][1] += sy
+		}
+	}
+	rc.Paint = append(rc.Paint, routingpkg.ConnectorPaintPart{Id: id, Region: region, Uncertain: p.Uncertain, Error: p.MaxError})
 }

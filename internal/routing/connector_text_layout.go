@@ -108,8 +108,8 @@ func ResolveConnectorText(requests []ConnectorTextRequest, bodies, legacyPills [
 func ConnectorTextStrokeObstacles(owner int, pts [][2]float64, curved bool, width float64) []ConnectorTextObstacle {
 	var out []ConnectorTextObstacle
 	add := func(p [][2]float64, q bool) {
-		b := ConnectorStrokeBounds(p, q, width)
-		out = append(out, ConnectorTextObstacle{owner, geometry.ScreenRect{X0: b.MinX, Y0: b.MinY, X1: b.MaxX, Y1: b.MaxY}})
+		b := geometry.ConnectorStrokeBounds(p, q, width)
+		out = append(out, ConnectorTextObstacle{owner, b})
 	}
 	if curved {
 		add(pts, true)

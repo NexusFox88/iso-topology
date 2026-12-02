@@ -89,6 +89,14 @@ the pre-refactor snapshot. The suite also checks `Document.Scene`, source round-
 role configuration through the public package. Keep clients importing the root
 package; do not bypass the compatibility surface with internal imports.
 
+## Routing boundary regressions
+
+`go test ./internal/routing -run TestIsoRouterObservationAndRequestIsolation`
+checks straight, Bezier, orthogonal, searched, and authored 3D waypoint routes
+without rendering SVG. It verifies observation parity, request isolation, and
+unchanged authored connectors. Golden, provenance, attachment, route crowding,
+and Studio tests still cover the complete submitted-output pipeline.
+
 ## Architecture contracts
 
 `tests/architecture` enforces the direction of internal dependencies. Layout and

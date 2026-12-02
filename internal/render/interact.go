@@ -2,6 +2,7 @@ package render
 
 import (
 	"github.com/MarkovWangRR/iso-topology/internal/geometry"
+	layoutpkg "github.com/MarkovWangRR/iso-topology/internal/layout"
 	modelpkg "github.com/MarkovWangRR/iso-topology/internal/model"
 	"github.com/MarkovWangRR/iso-topology/internal/routing"
 	scenepkg "github.com/MarkovWangRR/iso-topology/internal/scene"
@@ -72,7 +73,7 @@ func BuildInteractionModelResolved(doc *modelpkg.Document, plan *resolvedPlanSce
 	if plan != nil {
 		resolved, rects = plan.node, plan.Rects
 	} else {
-		resolved, rects = ResolvedPlanGeometry(scene, doc.Theme, doc.Canvas)
+		resolved, rects = layoutpkg.ResolvedPlanGeometry(scene, doc.Theme, doc.Canvas)
 	}
 	parents := map[string]string{}
 	portBodies := map[string]bool{}

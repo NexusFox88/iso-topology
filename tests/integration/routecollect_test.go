@@ -140,8 +140,8 @@ func TestRouteCollector_CoversAllRoutings(t *testing.T) {
 	// c: (40, 240), b: (340, 240) — and the sampled polyline must run
 	// endpoint-to-endpoint with the fixed sample count.
 	r2 := byIdx[2]
-	if r2.Routing != "bezier" || len(r2.World) != render.BezierRouteSamples+1 {
-		t.Fatalf("connector 2: want bezier with %d samples, got %+v", render.BezierRouteSamples+1, r2)
+	if r2.Routing != "bezier" || len(r2.World) != routing.BezierRouteSamples+1 {
+		t.Fatalf("connector 2: want bezier with %d samples, got %+v", routing.BezierRouteSamples+1, r2)
 	}
 	wantB := [][2]float64{{40, 240}, {340, 240}}
 	ends := [][2]float64{r2.World[0], r2.World[len(r2.World)-1]}
@@ -151,7 +151,7 @@ func TestRouteCollector_CoversAllRoutings(t *testing.T) {
 		}
 	}
 	// The curve must actually bow off the chord (it IS a quadratic).
-	mid := r2.World[render.BezierRouteSamples/2]
+	mid := r2.World[routing.BezierRouteSamples/2]
 	if math.Abs(mid[1]-240) < 1 {
 		t.Fatalf("connector 2 midpoint should bend off the straight chord, got %v", mid)
 	}

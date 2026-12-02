@@ -11,6 +11,7 @@ import (
 
 	"github.com/MarkovWangRR/iso-topology/internal/geometry"
 	"github.com/MarkovWangRR/iso-topology/internal/render"
+	routingpkg "github.com/MarkovWangRR/iso-topology/internal/routing"
 	"github.com/MarkovWangRR/iso-topology/internal/scene"
 	"github.com/MarkovWangRR/iso-topology/internal/typography"
 	"github.com/MarkovWangRR/iso-topology/textmetrics"
@@ -93,7 +94,7 @@ func TestBoundFontScreenLabelGeometry(t *testing.T) {
 					}
 					g := got[0]
 					rect := g.Rects[0]
-					if geometry.Collides(placed[0], render.PartScreenRects([]scene.PartInfo{p})) {
+					if geometry.Collides(placed[0], routingpkg.PartScreenRects([]scene.PartInfo{p})) {
 						t.Fatal("measured chip overlaps its owning body")
 					}
 					if rect != g.Rects[1] {

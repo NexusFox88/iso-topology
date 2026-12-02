@@ -181,7 +181,7 @@ func planRoutePreservesClear(before, after PlanContentLayout, changedEdge int) b
 }
 
 func PlanRouteWidth(c *model.Connector) float64 {
-	_, _, w, dash := PlanEdgeStyle(c)
+	_, _, w, dash := style.PlanEdgeStyle(c)
 	if dash == "" {
 		w += 3
 	}
@@ -195,7 +195,7 @@ func planRouteLead(c *model.Connector) float64 {
 	if c.Arrow == "none" {
 		return 12
 	}
-	_, _, sw, _ := PlanEdgeStyle(c)
+	_, _, sw, _ := style.PlanEdgeStyle(c)
 	return math.Max(12, 8.5*.9*geometry.SvgCoord(sw)+PlanRouteWidth(c)/2+6.1)
 }
 
@@ -211,7 +211,7 @@ func planRouteArrow(e scene.PlanEdge, points [][2]float64) (geometry.ScreenRect,
 	if e.C.Arrow == "none" || len(points) == 0 {
 		return geometry.ScreenRect{}, false
 	}
-	_, _, sw, _ := PlanEdgeStyle(e.C)
+	_, _, sw, _ := style.PlanEdgeStyle(e.C)
 	p := points[len(points)-1]
 	r := math.Hypot(8.5, 5)*.9*geometry.SvgCoord(sw) + .03
 	return geometry.ScreenRect{X0: p[0] - r, Y0: p[1] - r, X1: p[0] + r, Y1: p[1] + r}, true

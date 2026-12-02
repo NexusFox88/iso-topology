@@ -2,6 +2,7 @@ package render
 
 import (
 	"github.com/MarkovWangRR/iso-topology/internal/geometry"
+	"github.com/MarkovWangRR/iso-topology/internal/layout"
 	model "github.com/MarkovWangRR/iso-topology/internal/model"
 	"github.com/MarkovWangRR/iso-topology/internal/quality"
 	"github.com/MarkovWangRR/iso-topology/internal/routing"
@@ -27,13 +28,13 @@ func ResolvePlanScene(n *model.Node, theme *model.Theme, canvas *model.Canvas, o
 	if n == nil {
 		return &resolvedPlanScene{details: details}
 	}
-	n, rects := ResolvedPlanGeometry(n, theme, canvas)
+	n, rects := layout.ResolvedPlanGeometry(n, theme, canvas)
 	return resolvePlanSceneGeometry(n, rects, canvas, optimize, details)
 }
 
 func resolvePlanSceneGeometry(n *model.Node, rects []geometry.PlanRect, canvas *model.Canvas, optimize, details bool) *resolvedPlanScene {
 	p := &resolvedPlanScene{node: n, Rects: rects, details: details}
-	p.byID, p.Edges = routePlanGeometry(n, rects, optimize)
+	p.byID, p.Edges = routing.RoutePlanGeometry(n, rects, optimize)
 	if len(rects) == 0 {
 		return p
 	}
@@ -71,4 +72,25 @@ func (p *resolvedPlanScene) Evaluate(defects quality.VisualDefects) *quality.Pla
 		}
 	}
 	return report
+}
+
+// BuildPlanModel resolves a scene to its flat geometry with the scorecard-
+// guided router (the better out-of-box default).
+func BuildPlanModel(n *model.Node, theme *model.Theme, canvas *model.Canvas) (rects []geometry.PlanRect, byID map[string]geometry.PlanRect, edges []scene.PlanEdge) {
+	return BuildPlanModelOpt(n, theme, canvas, true)
+}
+
+// BuildPlanModelOpt shares geometry between baseline and optimized routes.
+// Only route selection/refinement changes when optimize changes.
+func BuildPlanModelOpt(n *model.Node, theme *model.Theme, canvas *model.Canvas, optimize bool) (rects []geometry.PlanRect, byID map[string]geometry.PlanRect, edges []scene.PlanEdge) {
+	p := ResolvePlanScene(n, theme, canvas, optimize, false)
+	return p.Rects, p.byID, p.Edges
+}
+
+// Keep the original router available as the complete compatibility baseline.
+// Refinement only replaces fully verified automatic routes.
+func BuildPlanModelBase(n *model.Node, theme *model.Theme, canvas *model.Canvas, optimize bool) (rects []geometry.PlanRect, byID map[string]geometry.PlanRect, edges []scene.PlanEdge) {
+	n, rects = layout.ResolvedPlanGeometry(n, theme, canvas)
+	byID, edges = routing.RoutePlanGeometry(n, rects, optimize)
+	return
 }

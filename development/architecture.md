@@ -66,6 +66,44 @@ An internal exported helper is not a new public Go API. Only deliberate aliases
 and forwarders in the root facade expose a contract to external callers. Avoid
 adding a facade alias merely to make tests convenient.
 
+## Routing and rendering navigation
+
+Routing owns decisions about paths and text placement. Rendering consumes those
+results and owns SVG serialization, layer insertion, viewport expansion, and
+submitted-paint bookkeeping. The routing package cannot import `svgdoc`; shared
+analytic stroke bounds live in `geometry` and return a geometric rectangle.
+
+| Work | Owner |
+| --- | --- |
+| Scene-level anchors, nested endpoint promotion, fan-out counts | `routing/iso_scene.go`, `routing/anchors.go` |
+| Isometric paths, authored bends/waypoints, clipping, provenance | `routing/iso_route.go`, `routing/connector_provenance.go` |
+| Obstacle-aware orthogonal search | `routing/orthogonal_search.go` |
+| Plan route selection and cost | `routing/plan_route.go`; refinements in `plan_route_*.go` |
+| Connector, plan-title, and screen-label placement | `routing/connector_text_*.go`, `plan_text*.go`, `screen_label_compact.go`, `textplace.go` |
+| Plan footprints after layout | `layout/resolved_scene.go`, `scene/plan_geometry.go` |
+| Connector paths, arrows, overlays, viewport adaptation | `render/connectors.go` |
+| Measured connector/plan text emission and screen labels | `render/labels.go`, `render/screen_labels.go` |
+| Backgrounds and annotations | `render/background.go`, `render/annotations.go` |
+| Visibility markup and paint order | `render/connector_visibility.go`, `spatial_painter.go`, `spatial_body_order.go` |
+| Submitted geometry/paint collection | `render/routecollect.go` |
+
+`IsoRouter` is scoped to one request and resolves connectors in authored order.
+It owns channel indices and previously placed world routes, including routes
+that are subsequently clipped. Its result separates final drawable points from
+historical pre-clip observations: only orthogonal routes contribute `data-route`.
+Straight and Bezier observations must not add that SVG attribute. Collection
+and provenance flags affect observation, never path selection. The standalone
+routing test covers these invariants without importing a renderer.
+
+Plan orchestration remains in `render/plan_scene.go`: it joins resolved layout,
+routing refinement, final content, and diagnostic observations. SVG painting
+stays in `render/planview.go`. Painter ordering remains with rendering because
+it must use actual submitted fragments and fall back to clipping atomically.
+
+Small emitters with the same lifecycle share a file. Different solvers retain
+separate files when they have distinct geometry, budgets, or acceptance rules;
+file count alone is not a reason to merge them.
+
 ## Follow a scene
 
 1. `input` builds a `model.Document` from YAML, JSON, or D2. Theme resolution uses

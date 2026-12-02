@@ -10,7 +10,6 @@ import (
 	"testing"
 
 	"github.com/MarkovWangRR/iso-topology/internal/render"
-	routingpkg "github.com/MarkovWangRR/iso-topology/internal/routing"
 	"github.com/MarkovWangRR/iso-topology/internal/svgdoc"
 )
 
@@ -18,7 +17,7 @@ func TestConnectorStrokeBoundsAnalytic(t *testing.T) {
 	// y(t)=-600t+640t², x(t)=400t-380t²: independently solved extrema.
 	for _, shift := range []float64{0, 9e6} {
 		p := [][2]float64{{shift, shift}, {shift + 200, shift - 300}, {shift + 20, shift + 40}}
-		got := routingpkg.ConnectorStrokeBounds(p, true, 8)
+		got := render.ConnectorStrokeBounds(p, true, 8)
 		want := svgdoc.MinSvgRect{MinX: shift - 5, MinY: shift - 145.625, MaxX: shift + 2000./19 + 5, MaxY: shift + 45}
 		for i, v := range []float64{got.MinX, got.MinY, got.MaxX, got.MaxY} {
 			w := []float64{want.MinX, want.MinY, want.MaxX, want.MaxY}[i]

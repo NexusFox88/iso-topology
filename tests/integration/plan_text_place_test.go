@@ -16,6 +16,7 @@ import (
 	"github.com/MarkovWangRR/iso-topology/internal/quality"
 	"github.com/MarkovWangRR/iso-topology/internal/render"
 	"github.com/MarkovWangRR/iso-topology/internal/routing"
+	scenepkg "github.com/MarkovWangRR/iso-topology/internal/scene"
 )
 
 func planPlacementTestDoc() *modelpkg.Document {
@@ -179,7 +180,7 @@ func TestPlanTitlePlacementDoesNotTransferConflicts(t *testing.T) {
 		for i := 0; i < 4; i++ {
 			size := 14.
 			st := &modelpkg.Style{Text: &modelpkg.Text{Family: "Source Sans Pro", Weight: "400", Size: &size}}
-			r := render.PlanRectFor(fmt.Sprint(i), "Service AV office", float64(i)*80, float64(i%2)*35, 0, 220, 90, 8, "boundary", st, true)
+			r := scenepkg.PlanRectFor(fmt.Sprint(i), "Service AV office", float64(i)*80, float64(i%2)*35, 0, 220, 90, 8, "boundary", st, true)
 			rects = append(rects, r)
 		}
 		texts := routing.LayoutPlanLabels(rects, 0, 0)

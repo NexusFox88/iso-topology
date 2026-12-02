@@ -3039,7 +3039,7 @@ canvas grid. It may not correspond to a single geometry primitive.
 1. Declare the data in `internal/model/dsl.go`, preserving YAML/JSON tags and
    the distinction between an omitted value and an explicit zero.
 2. Choose the owner: `internal/scene/lower.go` handles tree expansion;
-   `internal/render/inject.go` handles SVG overlays; `internal/render/render.go`
+   `internal/render/annotations.go` handles callout overlays; `internal/render/render.go`
    coordinates paint order. Connector decisions belong in `internal/routing/`.
 3. Add structural validation in `internal/diagnostics/validate.go`, including helpful suggestions
    for invalid references or tokens.

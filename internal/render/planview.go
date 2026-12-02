@@ -2,140 +2,15 @@ package render
 
 import (
 	"fmt"
-	"math"
 	"strings"
 
 	"github.com/MarkovWangRR/iso-topology/internal/geometry"
-	"github.com/MarkovWangRR/iso-topology/internal/layout"
 	model "github.com/MarkovWangRR/iso-topology/internal/model"
 	"github.com/MarkovWangRR/iso-topology/internal/quality"
 	"github.com/MarkovWangRR/iso-topology/internal/routing"
-	"github.com/MarkovWangRR/iso-topology/internal/scene"
 	"github.com/MarkovWangRR/iso-topology/internal/style"
 	"github.com/MarkovWangRR/iso-topology/internal/svgdoc"
 )
-
-// BuildPlanModel resolves a scene to its flat geometry with the scorecard-
-// guided router (the better out-of-box default).
-func BuildPlanModel(n *model.Node, theme *model.Theme, canvas *model.Canvas) (rects []geometry.PlanRect, byID map[string]geometry.PlanRect, edges []scene.PlanEdge) {
-	return BuildPlanModelOpt(n, theme, canvas, true)
-}
-
-// BuildPlanModelOpt resolves footprint rects (planCollect order, containers
-// before children), an id index, and the routed edges. With optimize=false it
-// uses the baseline dominant-axis router; with optimize=true it picks, per edge,
-// the candidate route that minimises the scorecard cost (tunnelling, crossings,
-// bends, length) against the nodes and the edges placed so far. The two modes
-// share everything else, so an A/B holds node positions fixed and varies only
-// the routing decision.
-func ResolvedPlanGeometry(n *model.Node, theme *model.Theme, canvas *model.Canvas) (*model.Node, []geometry.PlanRect) {
-	n = layout.ResolvedLayout(n, canvas)
-	var rects []geometry.PlanRect
-	if n.Shape == "composite" {
-		planCollect(n.Parts, 0, 0, 0, theme, &rects, n.GridStep)
-	} else {
-		st := style.ResolveStyleWithRole(theme, n.Shape, n.Role, n.Preset, n.Style)
-		w, d, h := PlanDims(n.Shape, n.Geom)
-		rects = append(rects, PlanRectFor(n.Label, n.Label, 0, 0, 0, w, d, h, n.Shape, st, false))
-	}
-	return n, rects
-}
-
-func BuildPlanModelOpt(n *model.Node, theme *model.Theme, canvas *model.Canvas, optimize bool) (rects []geometry.PlanRect, byID map[string]geometry.PlanRect, edges []scene.PlanEdge) {
-	p := ResolvePlanScene(n, theme, canvas, optimize, false)
-	return p.Rects, p.byID, p.Edges
-}
-
-// Keep the original router available as the complete compatibility baseline.
-// Refinement only replaces fully verified automatic routes.
-func BuildPlanModelBase(n *model.Node, theme *model.Theme, canvas *model.Canvas, optimize bool) (rects []geometry.PlanRect, byID map[string]geometry.PlanRect, edges []scene.PlanEdge) {
-	n, rects = ResolvedPlanGeometry(n, theme, canvas)
-	byID, edges = routePlanGeometry(n, rects, optimize)
-	return
-}
-
-func routePlanGeometry(n *model.Node, rects []geometry.PlanRect, optimize bool) (byID map[string]geometry.PlanRect, edges []scene.PlanEdge) {
-	byID = map[string]geometry.PlanRect{}
-	var leaves []geometry.PlanRect
-	for _, r := range rects {
-		if r.Id != "" {
-			byID[r.Id] = r
-		}
-		if !r.Container {
-			leaves = append(leaves, r)
-		}
-	}
-	var placed [][][2]float64
-	for ci, c := range n.Connectors {
-		if c == nil {
-			continue
-		}
-		fr, okF := byID[model.ConnectorTarget(c.From)]
-		to, okT := byID[model.ConnectorTarget(c.To)]
-		// Plan collapses the displayed stack, but replica references still
-		// connect to that footprint instead of silently losing the edge.
-		if !okF {
-			fr, okF = byID[scene.StackBase(model.ConnectorTarget(c.From))]
-		}
-		if !okT {
-			to, okT = byID[scene.StackBase(model.ConnectorTarget(c.To))]
-		}
-		if !okF || !okT {
-			continue // dangling endpoint — Validate already flags it
-		}
-		var pts [][2]float64
-		switch {
-		case len(c.Waypoints3D) > 0 && (c.Routing == "orthogonal" || c.Routing == "orthogonal2"):
-			a, b := routing.PlanConnectionPort(fr, to, c.From), routing.PlanConnectionPort(to, fr, c.To)
-			path := [][3]float64{{a.WX, a.WY, 0}}
-			for _, wp := range c.Waypoints3D {
-				path = append(path, [3]float64{wp.WX, wp.WY, 0})
-			}
-			path = append(path, [3]float64{b.WX, b.WY, 0})
-			for _, p := range routing.OrthogonalThread3D(path) {
-				pts = append(pts, [2]float64{p[0], p[1]})
-			}
-		case routing.IsFixedPortRef(c.From) || routing.IsFixedPortRef(c.To):
-			pts = routing.PlanFixedPortRoute(fr, to, c, leaves, placed)
-		case c.Routing == "straight":
-			// A straight connector renders as a direct line, so it must be
-			// SCORED as one — not the orthogonal staircase the router would pick.
-			// Otherwise two crossing straight diagonals (or a line tunnelling a
-			// node) read as clean, because the staircase avoids what the straight
-			// line does not.
-			pts = [][2]float64{
-				{fr.X + fr.W/2, fr.Y + fr.D/2},
-				{to.X + to.W/2, to.Y + to.D/2},
-			}
-		case optimize:
-			pts = SelectRoute(fr, to, leaves, placed)
-		default:
-			pts = planRoute(fr, to)
-		}
-		placed = append(placed, pts)
-		edges = append(edges, scene.PlanEdge{Ci: ci, C: c, From: fr, To: to, Pts: pts})
-	}
-	return
-}
-
-// SelectRoute picks the candidate route with the lowest scorecard cost given
-// the node obstacles and the routes already placed this pass.
-func SelectRoute(fr, to geometry.PlanRect, nodes []geometry.PlanRect, placed [][][2]float64) [][2]float64 {
-	best := planRoute(fr, to)
-	bestCost := math.Inf(1)
-	if routing.PlanAttachmentsValid(best, fr, to) {
-		bestCost = routing.RouteCost(best, fr, to, nodes, placed)
-	}
-	for _, cand := range routing.PlanRouteCandidates(fr, to) {
-		if !routing.PlanAttachmentsValid(cand, fr, to) {
-			continue
-		}
-		if cost := routing.RouteCost(cand, fr, to, nodes, placed); cost < bestCost {
-			best, bestCost = cand, cost
-		}
-	}
-	return best
-}
 
 // RenderPlan emits the top-down plan SVG for a scene. A nil or empty scene
 // yields "". Non-composite single nodes render as a single footprint.
@@ -250,7 +125,11 @@ func RenderResolvedPlan(p *resolvedPlanScene, canvas *model.Canvas, hl *quality.
 	}
 
 	for _, e := range edges {
-		stroke, casing, sw, dash := routing.PlanEdgeStyle(e.C)
+		stroke, casing, sw, dash := style.PlanEdgeStyle(e.C)
+		dashAttr := ""
+		if dash != "" {
+			dashAttr = fmt.Sprintf(` stroke-dasharray="%s"`, svgdoc.EscAttr(dash))
+		}
 		path := PlanPathStr(e.Pts, tx, ty)
 		head := ` marker-end="url(#planarrow)"`
 		if e.C.Arrow == "none" {
@@ -259,7 +138,7 @@ func RenderResolvedPlan(p *resolvedPlanScene, canvas *model.Canvas, hl *quality.
 		if dash == "" {
 			fmt.Fprintf(&sb, `<path d="%s" fill="none" stroke="%s" stroke-width="%.2f" stroke-linecap="round" stroke-linejoin="round"/>`, path, svgdoc.PlanEsc(casing), sw+3)
 		}
-		fmt.Fprintf(&sb, `<path d="%s" fill="none" stroke="%s" stroke-width="%.2f" stroke-linecap="round" stroke-linejoin="round"%s%s/>`, path, svgdoc.PlanEsc(stroke), sw, dash, head)
+		fmt.Fprintf(&sb, `<path d="%s" fill="none" stroke="%s" stroke-width="%.2f" stroke-linecap="round" stroke-linejoin="round"%s%s/>`, path, svgdoc.PlanEsc(stroke), sw, dashAttr, head)
 	}
 	for i, r := range rects {
 		if !r.Container {
@@ -325,118 +204,6 @@ func RenderResolvedPlan(p *resolvedPlanScene, canvas *model.Canvas, hl *quality.
 	return svgdoc.CeilOuterDims(svgdoc.EnforceAspectRatio(svg, ar))
 }
 
-// planCollect walks the part tree, accumulating each part's ABSOLUTE world
-// corner (parent corner + own resolved offset). applyLayout has already filled
-// in computed footprints (auto-sized containers included) and parent-relative
-// offsets, so a plain accumulation is exact.
-func planCollect(parts []*model.CompositePart, ox, oy, oz float64, theme *model.Theme, out *[]geometry.PlanRect, grid ...float64) {
-	gridStep := 0.0
-	if len(grid) > 0 {
-		gridStep = grid[0]
-	}
-	planCollectAt(parts, ox, oy, oz, theme, out, gridStep, -1)
-}
-
-func planCollectAt(parts []*model.CompositePart, ox, oy, oz float64, theme *model.Theme, out *[]geometry.PlanRect, gridStep float64, parent int) {
-	for _, p := range parts {
-		if p == nil {
-			continue
-		}
-		x, y, z := scene.PartLocalOffset(p, gridStep)
-		x, y, z = x+ox, y+oy, z+oz
-		w, d, h := PlanDims(p.Shape, p.Geom)
-		container := model.IsContainerShape(p.Shape) || len(p.Parts) > 0
-		st := style.ResolveStyleWithRole(theme, p.Shape, p.Role, p.Preset, p.Style)
-		i := len(*out)
-		r := PlanRectFor(p.ID, p.Label, x, y, z, w, d, h, p.Shape, st, container)
-		r.Parent = parent
-		*out = append(*out, r)
-		if len(p.Parts) > 0 {
-			childZ := z
-			if model.IsContainerShape(p.Shape) {
-				childZ += scene.GroupSubstrateHeight(p)
-			}
-			planCollectAt(p.Parts, x, y, childZ, theme, out, gridStep, i)
-		}
-	}
-}
-
-func PlanDims(shape string, g *model.Geom) (w, d, h float64) {
-	return scene.PartDimensions(&model.CompositePart{Shape: shape, Geom: g})
-}
-
-func PlanRectFor(id, label string, x, y, z, w, d, h float64, shape string, st *model.Style, container bool) geometry.PlanRect {
-	r := geometry.PlanRect{Id: id, Label: label, X: x, Y: y, Z: z, W: w, D: d, H: h, Container: container, Parent: -1}
-	r.FontSize, r.Weight = style.PlanFontLabel, "400"
-	if container {
-		r.FontSize, r.Weight = style.PlanFontTitle, "600"
-	}
-	if st != nil && st.Text != nil {
-		r.Family = st.Text.Family
-		if st.Text.Weight != "" {
-			r.Weight = st.Text.Weight
-		}
-		if st.Text.Size != nil {
-			r.FontSize = *st.Text.Size
-		}
-	}
-	r.Boundary = shape == "boundary"
-	// Fill from the resolved top face (gradient → its start colour).
-	fill := "#cfd8e3"
-	if st != nil && st.Palette != nil {
-		if st.Palette.Top != "" {
-			fill = st.Palette.Top
-		} else if st.Palette.TopGradient != nil && st.Palette.TopGradient.From != "" {
-			fill = st.Palette.TopGradient.From
-		}
-	}
-	r.Fill = fill
-	r.Stroke = "#334155"
-	if st != nil && st.Stroke != nil && st.Stroke.Color != "" {
-		r.Stroke = st.Stroke.Color
-	}
-	if container && !r.Boundary {
-		// translucent substrate so children read on top; lane label stays dark.
-		r.Fill = planTint(fill)
-		r.TextColor = "#475569"
-	} else {
-		// Leaf label: pick black/white by the footprint's luminance. The
-		// theme's own text colour is tuned for the iso TOP face (often a dark
-		// slab), so honouring it here would print invisible light-on-light.
-		if style.PlanIsDark(r.Fill) {
-			r.TextColor = "#f1f5f9"
-		} else {
-			r.TextColor = "#0f172a"
-		}
-	}
-	return r
-}
-
-// planRoute builds an orthogonal route between two footprints along the
-// dominant axis and returns its corner points in WORLD coords, source→target.
-// Both the renderer and the layout evaluator read these same points, so the
-// metrics measure exactly what is drawn.
-func planRoute(fr, to geometry.PlanRect) [][2]float64 {
-	fcx, fcy := fr.X+fr.W/2, fr.Y+fr.D/2
-	tcx, tcy := to.X+to.W/2, to.Y+to.D/2
-	if math.Abs(tcx-fcx) >= math.Abs(tcy-fcy) {
-		// horizontal-dominant: exit left/right faces, elbow at mid-x.
-		sx, ex := fr.X+fr.W, to.X
-		if tcx < fcx {
-			sx, ex = fr.X, to.X+to.W
-		}
-		midx := (sx + ex) / 2
-		return [][2]float64{{sx, fcy}, {midx, fcy}, {midx, tcy}, {ex, tcy}}
-	}
-	// vertical-dominant: exit top/bottom faces, elbow at mid-y.
-	sy, ey := fr.Y+fr.D, to.Y
-	if tcy < fcy {
-		sy, ey = fr.Y, to.Y+to.D
-	}
-	midy := (sy + ey) / 2
-	return [][2]float64{{fcx, sy}, {fcx, midy}, {tcx, midy}, {tcx, ey}}
-}
-
 // PlanPathStr renders a world-space polyline to an SVG path in screen coords.
 func PlanPathStr(pts [][2]float64, tx, ty func(float64) float64) string {
 	var b strings.Builder
@@ -448,15 +215,4 @@ func PlanPathStr(pts [][2]float64, tx, ty func(float64) float64) string {
 		fmt.Fprintf(&b, "%s%.2f %.2f ", cmd, tx(p[0]), ty(p[1]))
 	}
 	return strings.TrimSpace(b.String())
-}
-
-// planTint lightens a hex colour toward white for substrate fills; non-hex
-// inputs pass through (the renderer falls back to the raw value).
-func planTint(hex string) string {
-	r, g, b, ok := style.ParseHex6(hex)
-	if !ok {
-		return hex
-	}
-	mix := func(c int) int { return c + (255-c)*72/100 } // 72% toward white
-	return fmt.Sprintf("#%02X%02X%02X", mix(r), mix(g), mix(b))
 }

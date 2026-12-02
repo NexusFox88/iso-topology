@@ -115,3 +115,72 @@ func emitBackgroundDefs(defs *strings.Builder, opts *model.RenderOpts) (fillRef 
 func escXML(s string) string {
 	return svgdoc.EscapeXML(s)
 }
+
+func injectCanvasBackground(svg string, c *model.Canvas) string {
+	if c == nil {
+		return svg
+	}
+	bg := strings.TrimSpace(c.Background)
+	grid := strings.ToLower(strings.TrimSpace(c.Grid))
+	if bg == "" && grid == "" {
+		return svg
+	}
+	start := strings.Index(svg, "<svg")
+	if start < 0 {
+		return svg
+	}
+	tagEnd := strings.Index(svg[start:], ">")
+	if tagEnd < 0 {
+		return svg
+	}
+	openTag := svg[start : start+tagEnd+1]
+	vb := svgdoc.ExtractAttr(openTag, "viewBox")
+	if vb == "" {
+		return svg
+	}
+	var x, y, w, h float64
+	if _, err := fmt.Sscanf(vb, "%f %f %f %f", &x, &y, &w, &h); err != nil {
+		return svg
+	}
+
+	var defs strings.Builder
+	fillRef := bg
+	if grid != "" && grid != "none" {
+		gridColor := c.GridColor
+		if gridColor == "" {
+			gridColor = "#E2E6EE"
+		}
+		opts := &model.RenderOpts{
+			BgColor:     bg,
+			BgGridColor: gridColor,
+			BgGridStep:  c.GridStep,
+		}
+		switch grid {
+		case "iso", "grid":
+			opts.Background = model.BgGrid
+		case "dots":
+			opts.Background = model.BgDots
+		case "hatch":
+			opts.Background = model.BgHatch
+		case "solid":
+			opts.Background = model.BgSolid
+		default:
+			opts.Background = model.BgGrid
+		}
+		fillRef = emitBackgroundDefs(&defs, opts)
+	}
+	if fillRef == "" {
+		return svg
+	}
+
+	var sb strings.Builder
+	if defs.Len() > 0 {
+		fmt.Fprintf(&sb, `<defs>%s</defs>`, defs.String())
+	}
+	fmt.Fprintf(&sb,
+		`<rect data-layer="canvas-bg" x="%.2f" y="%.2f" width="%.2f" height="%.2f" fill="%s"/>`,
+		x, y, w, h, svgdoc.EscAttr(fillRef),
+	)
+	insertAt := start + tagEnd + 1
+	return svg[:insertAt] + sb.String() + svg[insertAt:]
+}

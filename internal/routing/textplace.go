@@ -1,4 +1,4 @@
-package render
+package routing
 
 import (
 	"math"
@@ -38,7 +38,7 @@ func PartScreenRects(infos []scene.PartInfo) []geometry.ScreenRect {
 	return out
 }
 
-func sceneCenter(rects []geometry.ScreenRect) (float64, float64) {
+func SceneCenter(rects []geometry.ScreenRect) (float64, float64) {
 	minX, minY := math.Inf(1), math.Inf(1)
 	maxX, maxY := math.Inf(-1), math.Inf(-1)
 	for _, r := range rects {

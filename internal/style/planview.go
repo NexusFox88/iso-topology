@@ -4,6 +4,7 @@ import (
 	"fmt"
 
 	"github.com/MarkovWangRR/iso-topology/internal/geometry"
+	model "github.com/MarkovWangRR/iso-topology/internal/model"
 )
 
 const (
@@ -40,4 +41,31 @@ func ParseHex6(s string) (r, g, b int, ok bool) {
 		return 0, 0, 0, false
 	}
 	return v >> 16 & 0xff, v >> 8 & 0xff, v & 0xff, true
+}
+
+// PlanEdgeStyle resolves paint values shared by routing clearance and rendering.
+// Dash is a numeric pattern; only the renderer serializes SVG attributes.
+func PlanEdgeStyle(c *model.Connector) (string, string, float64, string) {
+	stroke := "#27364b"
+	casing := "#eef2f8"
+	if c.Stroke != nil && c.Stroke.Color != "" {
+		stroke = c.Stroke.Color
+		// keep the halo opposite the ink so a custom colour still pops.
+		if PlanIsDark(stroke) {
+			casing = "#f1f5f9"
+		} else {
+			casing = "#1e293b"
+		}
+	}
+	sw := 2.4 // bolder than iso hairlines so the flow reads at a glance
+	if c.Stroke != nil && c.Stroke.Width != nil && *c.Stroke.Width > 0 {
+		sw = *c.Stroke.Width
+	}
+	dash := ""
+	if c.Stroke != nil && c.Stroke.Dash == "dashed" {
+		dash = "6 5"
+	} else if c.Stroke != nil && c.Stroke.Dash == "dotted" {
+		dash = "2 4"
+	}
+	return stroke, casing, sw, dash
 }

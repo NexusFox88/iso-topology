@@ -1,0 +1,218 @@
+package render
+
+import (
+	"fmt"
+	"math"
+	"strconv"
+	"strings"
+
+	"github.com/MarkovWangRR/iso-topology/internal/geometry"
+	"github.com/MarkovWangRR/iso-topology/internal/routing"
+	"github.com/MarkovWangRR/iso-topology/internal/scene"
+	"github.com/MarkovWangRR/iso-topology/internal/svgdoc"
+	"github.com/MarkovWangRR/iso-topology/internal/typography"
+	"github.com/MarkovWangRR/iso-topology/textmetrics"
+)
+
+// InjectScreenLabels appends screen-space horizontal label boxes for any
+// part flagged with `style.text.orient: screen`. The label sits centred
+// horizontally on the part's projected (top-face centre) and slightly
+// below the iso shape's projected bounding box.
+func InjectScreenLabels(svg string, infos []scene.PartInfo, extraObstacles []geometry.ScreenRect) (string, []geometry.ScreenRect) {
+	return InjectScreenLabelsWithInfo(svg, infos, extraObstacles, nil)
+}
+
+func InjectScreenLabelsWithInfo(svg string, infos []scene.PartInfo, extraObstacles []geometry.ScreenRect, labels *[]typography.ScreenLabel) (string, []geometry.ScreenRect) {
+	return injectScreenLabelsProtected(svg, infos, extraObstacles, labels, routing.ScreenLabelProtection{})
+}
+
+func injectScreenLabelsProtected(svg string, infos []scene.PartInfo, extraObstacles []geometry.ScreenRect, labels *[]typography.ScreenLabel, protection routing.ScreenLabelProtection) (string, []geometry.ScreenRect) {
+	var observed []typography.ScreenLabel
+	project := geometry.ProjectIso
+	any := false
+	for _, p := range infos {
+		if p.ScreenLabel != "" {
+			any = true
+			break
+		}
+	}
+	if !any {
+		return svg, nil
+	}
+	tx, ty := scene.PartsScreenOrigin(infos)
+
+	// v2.8 — screen-space text contract: labels must not cross or
+	// touch any part's projection, and prefer the picture's periphery.
+	partRects := routing.PartScreenRects(infos)
+	sceneCx, sceneCy := routing.SceneCenter(partRects)
+	obstacles := append(append([]geometry.ScreenRect(nil), partRects...), extraObstacles...)
+	var placed []geometry.ScreenRect
+
+	var placements []routing.ScreenLabelPlacement
+	for i, p := range infos {
+		if p.ScreenLabel == "" {
+			continue
+		}
+		// Preferred (legacy) spot: under the part's bottom-front corner.
+		bottomFrontX, bottomFrontY := project(p.OffWX+p.W/2, p.OffWY+p.D, p.OffWZ)
+		cx := bottomFrontX + tx
+		baseY := bottomFrontY + ty + 14 // 14px gap under the part
+
+		text := p.ScreenLabel
+		family := p.LabelFamily
+		if family == "" {
+			family = "Inter, sans-serif"
+		}
+		weight := p.LabelWeight
+		if weight == "" {
+			weight = "600"
+		}
+		fontSize := p.LabelFontSize
+		block := typography.LayoutScreenText(text, family, weight, fontSize)
+		boxW, boxH := block.Width, block.Height
+		if block.Font != nil {
+			family, weight, fontSize = "Source Sans Pro", block.Font.Weight(), block.Size
+		}
+
+		// Bound-font chips reserve their full measured area, including clearance
+		// from their own projected body. Legacy estimates retain the existing
+		// hanging-caption policy for the owning part.
+		others := make([]geometry.ScreenRect, 0, len(obstacles))
+		for j, o := range obstacles {
+			if j == i && block.Font == nil {
+				continue
+			}
+			others = append(others, o)
+		}
+		bx, by := routing.PlaceTextBox(boxW, boxH, partRects[i], cx-boxW/2, baseY, sceneCx, sceneCy, others)
+		placements = append(placements, routing.ScreenLabelPlacement{Index: i, Block: block, Family: family, Weight: weight, X: bx, Y: by, Preferred: bx == cx-boxW/2 && by == baseY})
+		obstacles = append(obstacles, geometry.ScreenRect{X0: bx, Y0: by, X1: bx + boxW, Y1: by + boxH})
+	}
+	routing.CompactScreenLabels(placements, partRects, obstacles[:len(partRects)+len(extraObstacles)], protection)
+	var sb strings.Builder
+	sb.WriteString(`<g data-layer="screen-labels">`)
+	boundFonts := map[string]bool{}
+	for _, f := range textmetrics.FontsInSVG(svg) {
+		boundFonts[f.Hash()] = true
+	}
+	maxLabelY, maxLabelX := 0.0, 0.0
+	minLabelX, minLabelY := math.Inf(1), math.Inf(1)
+	for _, placement := range placements {
+		i, block := placement.Index, placement.Block
+		p := infos[i]
+		text, family, weight := p.ScreenLabel, placement.Family, placement.Weight
+		boxW, boxH, fontSize := block.Width, block.Height, block.Size
+		cx, baseY := placement.X+boxW/2, placement.Y
+		if block.Font != nil && !boundFonts[block.Font.Hash()] {
+			sb.WriteString(block.Font.CSS())
+			boundFonts[block.Font.Hash()] = true
+		}
+		if labels != nil {
+			observed = append(observed, ObserveScreenLabel(i, p, block, cx, baseY, family, weight))
+		}
+		placed = append(placed, geometry.ScreenRect{X0: placement.X, Y0: placement.Y, X1: placement.X + boxW, Y1: placement.Y + boxH})
+		bg := p.LabelBg
+		if bg == "" {
+			bg = "transparent"
+		}
+		border := p.LabelBorder
+		if border == "" {
+			border = "none"
+		}
+		color := p.LabelColor
+		if color == "" {
+			color = "#FFFFFF"
+		}
+		// v2.10 — a screen-space label is now a first-class interactive node:
+		// wrap it in a <g data-part-id> (so Studio's hover/click/drag wiring
+		// picks it up) and lay a transparent full-box hit-rect under it with
+		// pointer-events:all, so the WHOLE label area is grabbable — not just
+		// the glyph strokes — and clicks map back to this part's id/source.
+		gidAttr := ""
+		if p.Id != "" {
+			gidAttr = fmt.Sprintf(` data-part-id="%s"`, svgdoc.EscAttr(p.Id))
+		}
+		fmt.Fprintf(&sb, `<g data-screen-label="1"%s>`, gidAttr)
+		fmt.Fprintf(&sb,
+			`<rect x="%.2f" y="%.2f" width="%.2f" height="%.2f" fill="transparent" pointer-events="all"/>`,
+			cx-boxW/2, baseY, boxW, boxH,
+		)
+		if bg != "transparent" || border != "none" {
+			strokeAttr := ""
+			if border != "none" {
+				strokeAttr = fmt.Sprintf(` stroke="%s" stroke-width="1"`, border)
+			}
+			fmt.Fprintf(&sb,
+				`<rect x="%.2f" y="%.2f" width="%.2f" height="%.2f" rx="2" ry="2" fill="%s"%s/>`,
+				cx-boxW/2, baseY, boxW, boxH, bg, strokeAttr,
+			)
+		}
+		if block.Font != nil {
+			for _, line := range block.Lines {
+				fmt.Fprintf(&sb,
+					`<text x="%.2f" y="%.2f" font-family="%s" font-size="%.2f" font-weight="%s" fill="%s" text-anchor="middle" xml:space="preserve" xml:lang="en" lang="en" style="white-space:pre;font-kerning:normal;font-variant-ligatures:normal">%s</text>`,
+					cx, baseY+line.Baseline, svgdoc.EscAttr(family), fontSize, svgdoc.EscAttr(weight), color, svgdoc.EscapeXML(line.Text),
+				)
+			}
+		} else {
+			fmt.Fprintf(&sb,
+				`<text x="%.2f" y="%.2f" dy=".35em" font-family="%s" font-size="%.1f" font-weight="%s" fill="%s" text-anchor="middle">%s</text>`,
+				cx, baseY+boxH/2, svgdoc.EscAttr(family), fontSize, svgdoc.EscAttr(weight), color, svgdoc.EscapeXML(text),
+			)
+		}
+		sb.WriteString(`</g>`)
+		if labelBottom := baseY + boxH; labelBottom > maxLabelY {
+			maxLabelY = labelBottom
+		}
+		if labelRight := cx + boxW/2; labelRight > maxLabelX {
+			maxLabelX = labelRight
+		}
+		minLabelX = math.Min(minLabelX, cx-boxW/2)
+		minLabelY = math.Min(minLabelY, baseY)
+	}
+	sb.WriteString(`</g>`)
+	idx := strings.LastIndex(svg, "</svg>")
+	if idx < 0 {
+		return svg, placed
+	}
+	const pad = 12.0
+	out := svgdoc.GrowViewBox(svg[:idx]+sb.String()+svg[idx:], maxLabelX+pad, maxLabelY+pad)
+	// Periphery placement can spill past the LEFT/TOP origin too.
+	if minLabelX < pad || minLabelY < pad {
+		out = svgdoc.GrowViewBoxAround(out, svgdoc.MinSvgRect{
+			MinX: minLabelX - pad, MinY: minLabelY - pad,
+			MaxX: maxLabelX + pad, MaxY: maxLabelY + pad,
+		})
+	}
+	if labels != nil {
+		*labels = append(*labels, observed...)
+	}
+	return out, placed
+}
+
+func ObserveScreenLabel(index int, p scene.PartInfo, block typography.ScreenTextBlock, cx, y float64, family, weight string) typography.ScreenLabel {
+	out := typography.ScreenLabel{PartID: p.Id, PartIndex: index,
+		Bounds:     typography.ScreenLabelRect{X: geometry.SvgCoord(cx - block.Width/2), Y: geometry.SvgCoord(y), Width: geometry.SvgCoord(block.Width), Height: geometry.SvgCoord(block.Height)},
+		FontFamily: family, FontWeight: weight, TextMetrics: "estimated-advance"}
+	if block.Font == nil {
+		// Legacy text is emitted at one decimal, while its box was computed
+		// with the requested size. Observe that real contract without fixing it
+		// by silently inventing known glyph bounds for an arbitrary font.
+		out.FontSize, _ = strconv.ParseFloat(strconv.FormatFloat(block.Size, 'f', 1, 64), 64)
+		out.Lines = []typography.ScreenLabelLine{{Text: p.ScreenLabel, X: geometry.SvgCoord(cx), Baseline: geometry.SvgCoord(y+block.Height/2) + .35*out.FontSize}}
+		return out
+	}
+	out.FontSize, out.TextMetrics, out.FontHash = block.Size, "shaped-ink", block.Font.Hash()
+	for _, line := range block.Lines {
+		x, baseline := geometry.SvgCoord(cx), geometry.SvgCoord(y+line.Baseline)
+		m := block.Font.Measure(line.Text)
+		advance := m.Advance * out.FontSize
+		l := typography.ScreenLabelLine{Text: line.Text, X: x, Baseline: baseline, Advance: &advance}
+		if m.HasInk {
+			l.InkBounds = &typography.ScreenLabelRect{X: x + (m.Left-m.Advance/2)*out.FontSize, Y: baseline + m.Top*out.FontSize,
+				Width: (m.Right - m.Left) * out.FontSize, Height: (m.Bottom - m.Top) * out.FontSize}
+		}
+		out.Lines = append(out.Lines, l)
+	}
+	return out
+}

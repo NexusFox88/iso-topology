@@ -61,31 +61,6 @@ func PlanFrame(rects []geometry.PlanRect, edges []scene.PlanEdge, canvas *model.
 	return tx, ty, W, H
 }
 
-func PlanEdgeStyle(c *model.Connector) (string, string, float64, string) {
-	stroke := "#27364b"
-	casing := "#eef2f8"
-	if c.Stroke != nil && c.Stroke.Color != "" {
-		stroke = c.Stroke.Color
-		// keep the halo opposite the ink so a custom colour still pops.
-		if style.PlanIsDark(stroke) {
-			casing = "#f1f5f9"
-		} else {
-			casing = "#1e293b"
-		}
-	}
-	sw := 2.4 // bolder than iso hairlines so the flow reads at a glance
-	if c.Stroke != nil && c.Stroke.Width != nil && *c.Stroke.Width > 0 {
-		sw = *c.Stroke.Width
-	}
-	dash := ""
-	if c.Stroke != nil && c.Stroke.Dash == "dashed" {
-		dash = ` stroke-dasharray="6 5"`
-	} else if c.Stroke != nil && c.Stroke.Dash == "dotted" {
-		dash = ` stroke-dasharray="2 4"`
-	}
-	return stroke, casing, sw, dash
-}
-
 // planPillLayout is shared geometry for route clearance and SVG emission.
 // The routing pass computes it without constructing markup.
 type planPillLayout struct {

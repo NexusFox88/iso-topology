@@ -7,7 +7,6 @@ import (
 
 	"github.com/MarkovWangRR/iso-topology/internal/layout"
 	model "github.com/MarkovWangRR/iso-topology/internal/model"
-	"github.com/MarkovWangRR/iso-topology/internal/render"
 	"github.com/MarkovWangRR/iso-topology/internal/scene"
 )
 
@@ -67,7 +66,7 @@ func planFootprintComposite(n *model.Node, canvas *model.Canvas, nodeID string) 
 			}
 			x, y, _ := scene.PartLocalOffset(p, clone.GridStep)
 			x, y = x+ox, y+oy
-			w, d, _ := render.PlanDims(p.Shape, p.Geom)
+			w, d, _ := scene.PlanDims(p.Shape, p.Geom)
 			container := model.IsContainerShape(p.Shape) || len(p.Parts) > 0
 
 			path := ancPath + ".parts[]"

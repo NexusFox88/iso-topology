@@ -11,8 +11,8 @@ changing code. For a development setup, see [CONTRIBUTING.md](CONTRIBUTING.md).
 | Public Go API and compatibility | `api_*.go`, `tests/compat/` |
 | Authored model, parsing, themes | `internal/model/`, `internal/input/`, `internal/style/` |
 | Scene lowering and layout | `internal/scene/`, `internal/layout/` |
-| SVG/HTML, interaction, paint order | `internal/render/` |
-| Connector routing, visibility, label placement | `internal/routing/` |
+| SVG/HTML, interaction, paint order | `internal/render/`; `connectors.go`, `labels.go`, `spatial_painter.go` |
+| Connector routing, visibility, label placement | `internal/routing/`; `iso_scene.go`, `iso_route.go`, `plan_route.go` |
 | Validation and observed-output diagnostics | `internal/diagnostics/` |
 | Repair, composition, source edits, field schemas | `internal/editing/`, `yamledit/` |
 | Render reports with repair suggestions | `internal/engine/` (coordination only) |
@@ -64,7 +64,11 @@ enforces these boundaries. `internal/engine` coordinates reports with repair
 suggestions; it must not become a home for rendering or editing algorithms.
 
 Place SVG serialization in `render`, route decisions in `routing`, and pure
-shared scoring in `quality`. Share internal contracts through the lowest
+shared scoring in `quality`. Routing must not import `svgdoc`: shared stroke
+bounds belong in `geometry`, and SVG viewport adapters belong in `render`.
+An `IsoRouter` owns one request; process its connectors in authored order so
+fan-out and crossing costs see the same earlier routes. Observation flags must
+never change the final drawable path. Share internal contracts through the lowest
 responsible owner; do not introduce reverse imports or duplicate implementations.
 Keep authored model flags private. Internal state accessors preserve the public
 struct shape; they are not new facade exports. `internal/model` deliberately

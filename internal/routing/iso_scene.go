@@ -1,0 +1,211 @@
+package routing
+
+import (
+	"math"
+
+	"github.com/MarkovWangRR/iso-topology/internal/geometry"
+	model "github.com/MarkovWangRR/iso-topology/internal/model"
+	"github.com/MarkovWangRR/iso-topology/internal/scene"
+)
+
+// IsoRouter owns one render pass's anchor promotion, fan-out channels, and
+// previously placed world routes. Resolve connectors in authored order; never
+// reuse this state across scenes or edit requests. No SVG is read or emitted.
+type IsoRouter struct {
+	Anchors                                *AnchorResolver
+	From, To                               []string
+	obstacles                              []geometry.PlanRect
+	collinear                              []bool
+	srcCount, tgtCount, srcIndex, tgtIndex map[string]int
+	placedRoutes                           [][][2]float64
+}
+
+func NewIsoRouter(conns []*model.Connector, infos []scene.PartInfo, sceneParts []*model.CompositePart) *IsoRouter {
+	tx, ty := scene.PartsScreenOrigin(infos)
+
+	byID := map[string]scene.PartInfo{}
+	for _, p := range infos {
+		if p.Id != "" {
+			byID[p.Id] = p
+		}
+	}
+
+	// P2 — obstacle footprints for routing avoidance: every non-substrate part
+	// as a world rect, so the default elbow pick can prefer the staircase that
+	// doesn't tunnel an unrelated node. Reuses the scorecard's planRect kernel
+	// (routeTunnels), so the router and the evaluator judge tunnelling alike.
+	var obstacles []geometry.PlanRect
+	for _, p := range infos {
+		if p.Id == "" || p.IsSubstrate {
+			continue
+		}
+		obstacles = append(obstacles, geometry.PlanRect{Id: p.Id, X: p.OffWX, Y: p.OffWY, Z: p.OffWZ, W: p.W, D: p.D, H: p.H})
+	}
+	// Fix 1 — recursive obstacle expansion: also add grandchildren of boundary
+	// containers. The flat infos loop above skips substrates (group slabs), so
+	// it may already include the nested parts; this explicit walk guarantees
+	// coverage even when a child uses pre-lowering geometry (Geom) rather than
+	// the opts.* dims that infos records.
+	for _, sp := range sceneParts {
+		if sp == nil || !model.IsContainerShape(sp.Shape) {
+			continue
+		}
+		ox, oy, oz := 0.0, 0.0, 0.0
+		if sp.Offset != nil {
+			ox, oy, oz = sp.Offset.WX, sp.Offset.WY, sp.Offset.WZ
+		}
+		collectDescendantObstacles(sp.Parts, ox, oy, oz, &obstacles)
+	}
+
+	// Fix 2 — cross-hierarchy anchor promotion: build a map from nested-part ID
+	// to its scene-level ancestor ID. When a connector endpoint is a nested part
+	// and the other endpoint lives outside that same container, the anchor is
+	// promoted to the container's face so the route exits the boundary cleanly
+	// rather than crossing siblings inside it.
+	parentOf := map[string]string{} // nested ID → scene-level container ID
+	var walkParent func(parts []*model.CompositePart, ancestorID string)
+	walkParent = func(parts []*model.CompositePart, ancestorID string) {
+		for _, p := range parts {
+			if p == nil {
+				continue
+			}
+			if p.ID != "" && ancestorID != "" {
+				parentOf[p.ID] = ancestorID
+			}
+			if model.IsContainerShape(p.Shape) {
+				// children of this container get this container's ID as ancestor
+				// (only if this container itself is a direct scene child; deeper
+				// nesting keeps pointing to the scene-level ancestor)
+				aid := ancestorID
+				if aid == "" {
+					aid = p.ID
+				}
+				walkParent(p.Parts, aid)
+			} else {
+				walkParent(p.Parts, ancestorID)
+			}
+		}
+	}
+	// Walk scene-level parts; top-level containers become the anchor ancestors.
+	for _, sp := range sceneParts {
+		if sp == nil {
+			continue
+		}
+		if model.IsContainerShape(sp.Shape) {
+			walkParent(sp.Parts, sp.ID)
+		}
+	}
+
+	ar := &AnchorResolver{ByID: byID, Tx: tx, Ty: ty, ParentOf: parentOf}
+
+	// v1.6.2 fan-out: count how many orthogonal connectors share each
+	// (partID, side) so the per-connector pass can stagger their stubs
+	// along the face's tangent and stop them overlapping on the first
+	// 24-unit lead-out. Source-side and target-side are bucketed
+	// separately — a single anchor may legitimately host both incoming
+	// and outgoing channels.
+	//
+	// v1.6.7 collinear immunity: a connector whose source and target
+	// already lie on a single iso axis (so the L collapses to a single
+	// segment) does NOT participate in fan-out — shifting it along the
+	// tangent would break the collinearity and force a useless kink.
+	// Only the genuinely-overlapping subset of edges per anchor needs
+	// to be staggered.
+	isCollinearConn := make([]bool, len(conns))
+	srcSideCount := map[string]int{}
+	tgtSideCount := map[string]int{}
+	effFrom := make([]string, len(conns))
+	effTo := make([]string, len(conns))
+	for i, c := range conns {
+		// Fix 2 — cross-hierarchy anchor promotion: promote only the SOURCE
+		// endpoint when it's a nested part leaving its container. The destination
+		// endpoint is kept as-is so the connector still visually targets the
+		// specific nested part (the route enters through the boundary).
+		promFrom := ar.PromoteToContainer(c.From, c.To)
+		effFrom[i] = ar.Auto(promFrom, c.To)
+		effTo[i] = ar.Auto(c.To, promFrom)
+		if c.Routing != "orthogonal" && c.Routing != "orthogonal2" {
+			continue
+		}
+		sWX, sWY, _, ok1 := ar.World(effFrom[i])
+		tWX, tWY, _, ok2 := ar.World(effTo[i])
+		if !ok1 || !ok2 {
+			continue
+		}
+		sdx, sdy := ar.Exit(effFrom[i])
+		tdx, tdy := ar.Exit(effTo[i])
+		// Ground-hugging route: silhouette refinement uses each endpoint's
+		// own offWZ so sphere/cloud/prism anchors are computed at the height
+		// where the face actually exists. The route plane (min of the two) is
+		// only needed in the main routing pass below.
+		srcZi, tgtZi := ar.BaseZ(effFrom[i]), ar.BaseZ(effTo[i])
+		sWX, sWY = ar.RefineSilhouette(effFrom[i], sWX, sWY, srcZi)
+		tWX, tWY = ar.RefineSilhouette(effTo[i], tWX, tWY, tgtZi)
+
+		// Collinear iff face normals oppose AND perpendicular distance
+		// is zero (within a small tolerance — refinement and fan-out
+		// could otherwise nudge things by a fraction).
+		const tol = 0.5
+		collinear := false
+		if sdx == -tdx && sdy == -tdy {
+			if math.Abs(sdx) > math.Abs(sdy) {
+				if math.Abs(sWY-tWY) < tol {
+					collinear = true
+				}
+			} else if math.Abs(sdy) > math.Abs(sdx) {
+				if math.Abs(sWX-tWX) < tol {
+					collinear = true
+				}
+			}
+		}
+		isCollinearConn[i] = collinear
+		if !collinear {
+			if !IsFixedPortRef(effFrom[i]) {
+				srcSideCount[ar.SideKey(effFrom[i])]++
+			}
+			if !IsFixedPortRef(effTo[i]) {
+				tgtSideCount[ar.SideKey(effTo[i])]++
+			}
+		}
+	}
+	srcSideIdx := map[string]int{}
+	tgtSideIdx := map[string]int{}
+
+	return &IsoRouter{Anchors: ar, From: effFrom, To: effTo, obstacles: obstacles,
+		collinear: isCollinearConn, srcCount: srcSideCount, tgtCount: tgtSideCount,
+		srcIndex: srcSideIdx, tgtIndex: tgtSideIdx}
+}
+
+// collectDescendantObstacles recursively walks the CompositePart subtree and
+// appends every named descendant as a planRect obstacle. baseX/Y/Z are the
+// absolute world offsets of the parent (already accumulated from ancestors).
+// This supplements the flat infos-based obstacle set so that grandchildren of
+// boundary containers are seen by the elbow picker even when the boundary
+// itself was lowered to a substrate (and thus skipped in the primary loop).
+func collectDescendantObstacles(parts []*model.CompositePart, baseX, baseY, baseZ float64, obstacles *[]geometry.PlanRect) {
+	for _, p := range parts {
+		if p == nil || p.ID == "" {
+			continue
+		}
+		ox, oy, oz := baseX, baseY, baseZ
+		if p.Offset != nil {
+			ox += p.Offset.WX
+			oy += p.Offset.WY
+			oz += p.Offset.WZ
+		}
+		w, d, h := 140.0, 140.0, 80.0
+		if p.Geom != nil {
+			if p.Geom.W > 0 {
+				w = p.Geom.W
+			}
+			if p.Geom.D > 0 {
+				d = p.Geom.D
+			}
+			if p.Geom.H > 0 {
+				h = p.Geom.H
+			}
+		}
+		*obstacles = append(*obstacles, geometry.PlanRect{Id: p.ID, X: ox, Y: oy, Z: oz, W: w, D: d, H: h})
+		collectDescendantObstacles(p.Parts, ox, oy, oz, obstacles)
+	}
+}

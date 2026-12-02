@@ -208,8 +208,8 @@ func RenderCompositeWithVisibility(n *model.Node, theme *model.Theme, canvas *mo
 	//   2. canvas-bg last  (will end up at the very top of doc order
 	//                       = painted first = furthest back)
 	var connRects []geometry.ScreenRect
-	protection := ScreenLabelProtection{Uncertain: len(anns) > 0 || len(n.Annotations) > 0}
-	var labelProtection *ScreenLabelProtection
+	protection := routing.ScreenLabelProtection{Uncertain: len(anns) > 0 || len(n.Annotations) > 0}
+	var labelProtection *routing.ScreenLabelProtection
 	for _, p := range infos {
 		if p.ScreenLabel != "" {
 			labelProtection = &protection
@@ -217,7 +217,7 @@ func RenderCompositeWithVisibility(n *model.Node, theme *model.Theme, canvas *mo
 		}
 	}
 	if labelProtection != nil && !protection.Uncertain {
-		protection.Prepare = func(p *ScreenLabelProtection) { ProtectScreenLabelContent(parts, infos, p) }
+		protection.Prepare = func(p *routing.ScreenLabelProtection) { routing.ProtectScreenLabelContent(parts, infos, p) }
 	}
 	if len(n.Connectors) > 0 {
 		workRC := rc

@@ -7,6 +7,7 @@ import (
 	"github.com/MarkovWangRR/iso-topology/internal/geometry"
 	"github.com/MarkovWangRR/iso-topology/internal/quality"
 	"github.com/MarkovWangRR/iso-topology/internal/scene"
+	"github.com/MarkovWangRR/iso-topology/internal/style"
 	"github.com/MarkovWangRR/iso-topology/internal/typography"
 )
 
@@ -44,7 +45,7 @@ func planCrowdingGeometry(e scene.PlanEdge, ox, oy float64) planCrowdingInk {
 			if l == 0 {
 				continue
 			}
-			_, _, sw, _ := PlanEdgeStyle(e.C)
+			_, _, sw, _ := style.PlanEdgeStyle(e.C)
 			dx, dy = dx/l*.9*geometry.SvgCoord(sw), dy/l*.9*geometry.SvgCoord(sw)
 			var triangle [][2]float64
 			for _, v := range [][2]float64{{-8.5, -5}, {1.5, 0}, {-8.5, 5}} {

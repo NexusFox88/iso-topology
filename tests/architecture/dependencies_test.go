@@ -27,7 +27,7 @@ func TestInternalDependencyDirection(t *testing.T) {
 		"catalog":     "model input style",
 		"quality":     "geometry scene typography",
 		"layout":      "model geometry scene d2input",
-		"routing":     "model geometry scene style typography quality svgdoc",
+		"routing":     "model geometry scene style typography quality",
 		"render":      "model geometry scene style typography quality svgdoc layout routing",
 		"diagnostics": "model geometry scene style typography quality svgdoc layout routing render input catalog d2input",
 		"editing":     "model geometry scene style typography quality svgdoc layout routing render input catalog d2input diagnostics",

@@ -1,13 +1,9 @@
 package render
 
 import (
-	"strconv"
-
-	"github.com/MarkovWangRR/iso-topology/internal/geometry"
 	model "github.com/MarkovWangRR/iso-topology/internal/model"
 	"github.com/MarkovWangRR/iso-topology/internal/quality"
 	"github.com/MarkovWangRR/iso-topology/internal/routing"
-	"github.com/MarkovWangRR/iso-topology/internal/scene"
 	"github.com/MarkovWangRR/iso-topology/internal/typography"
 )
 
@@ -82,33 +78,6 @@ func renderSceneResolved(doc *model.Document, labelConflicts, interaction bool) 
 		if route.Drawing != nil && route.Drawing.Label != nil && route.Drawing.Label.Typography != nil {
 			out.ConnectorLabels = append(out.ConnectorLabels, routing.ConnectorLabelRecord{ConnectorIndex: route.Index, Label: *route.Drawing.Label})
 		}
-	}
-	return out
-}
-
-func ObserveScreenLabel(index int, p scene.PartInfo, block typography.ScreenTextBlock, cx, y float64, family, weight string) typography.ScreenLabel {
-	out := typography.ScreenLabel{PartID: p.Id, PartIndex: index,
-		Bounds:     typography.ScreenLabelRect{X: geometry.SvgCoord(cx - block.Width/2), Y: geometry.SvgCoord(y), Width: geometry.SvgCoord(block.Width), Height: geometry.SvgCoord(block.Height)},
-		FontFamily: family, FontWeight: weight, TextMetrics: "estimated-advance"}
-	if block.Font == nil {
-		// Legacy text is emitted at one decimal, while its box was computed
-		// with the requested size. Observe that real contract without fixing it
-		// by silently inventing known glyph bounds for an arbitrary font.
-		out.FontSize, _ = strconv.ParseFloat(strconv.FormatFloat(block.Size, 'f', 1, 64), 64)
-		out.Lines = []typography.ScreenLabelLine{{Text: p.ScreenLabel, X: geometry.SvgCoord(cx), Baseline: geometry.SvgCoord(y+block.Height/2) + .35*out.FontSize}}
-		return out
-	}
-	out.FontSize, out.TextMetrics, out.FontHash = block.Size, "shaped-ink", block.Font.Hash()
-	for _, line := range block.Lines {
-		x, baseline := geometry.SvgCoord(cx), geometry.SvgCoord(y+line.Baseline)
-		m := block.Font.Measure(line.Text)
-		advance := m.Advance * out.FontSize
-		l := typography.ScreenLabelLine{Text: line.Text, X: x, Baseline: baseline, Advance: &advance}
-		if m.HasInk {
-			l.InkBounds = &typography.ScreenLabelRect{X: x + (m.Left-m.Advance/2)*out.FontSize, Y: baseline + m.Top*out.FontSize,
-				Width: (m.Right - m.Left) * out.FontSize, Height: (m.Bottom - m.Top) * out.FontSize}
-		}
-		out.Lines = append(out.Lines, l)
 	}
 	return out
 }

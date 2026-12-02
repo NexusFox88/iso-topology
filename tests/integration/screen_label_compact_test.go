@@ -9,24 +9,25 @@ import (
 	"github.com/MarkovWangRR/iso-topology/internal/geometry"
 	model "github.com/MarkovWangRR/iso-topology/internal/model"
 	"github.com/MarkovWangRR/iso-topology/internal/render"
+	routingpkg "github.com/MarkovWangRR/iso-topology/internal/routing"
 	"github.com/MarkovWangRR/iso-topology/internal/scene"
 	"github.com/MarkovWangRR/iso-topology/internal/typography"
 	"github.com/MarkovWangRR/iso-topology/iso25d"
 )
 
-func compactTestPlacement(index int, x, y float64) render.ScreenLabelPlacement {
+func compactTestPlacement(index int, x, y float64) routingpkg.ScreenLabelPlacement {
 	b := typography.LayoutScreenText("Label", "Source Sans Pro", "600", 16)
 	b.Width, b.Height = 60, 20
-	return render.ScreenLabelPlacement{Index: index, Block: b, X: x, Y: y}
+	return routingpkg.ScreenLabelPlacement{Index: index, Block: b, X: x, Y: y}
 }
 
 func TestScreenLabelCompactionKeepsWholeScene(t *testing.T) {
 	bodies := []geometry.ScreenRect{{X0: 0, Y0: 0, X1: 100, Y1: 80}, {X0: 200, Y0: 0, X1: 300, Y1: 80}}
 	// First label's old distance ladder skips a legal gap after this obstacle.
 	static := append(append([]geometry.ScreenRect(nil), bodies...), geometry.ScreenRect{X0: 0, Y0: 95, X1: 100, Y1: 145})
-	labels := []render.ScreenLabelPlacement{compactTestPlacement(0, 20, 176), compactTestPlacement(1, 220, 90)}
-	before := append([]render.ScreenLabelPlacement(nil), labels...)
-	render.CompactScreenLabels(labels, bodies, static, render.ScreenLabelProtection{})
+	labels := []routingpkg.ScreenLabelPlacement{compactTestPlacement(0, 20, 176), compactTestPlacement(1, 220, 90)}
+	before := append([]routingpkg.ScreenLabelPlacement(nil), labels...)
+	routingpkg.CompactScreenLabels(labels, bodies, static, routingpkg.ScreenLabelProtection{})
 	if math.Abs(labels[0].Y-151.02) > 1e-8 {
 		t.Fatalf("did not use nearer legal gap: %+v", labels[0].Rect())
 	}
@@ -56,8 +57,8 @@ func TestScreenLabelCompactionDirections(t *testing.T) {
 		{"right", 196, 30, 110, 30}, {"left", -156, 30, -70, 30},
 	} {
 		t.Run(c.name, func(t *testing.T) {
-			labels := []render.ScreenLabelPlacement{compactTestPlacement(0, c.x, c.y)}
-			render.CompactScreenLabels(labels, bodies, bodies, render.ScreenLabelProtection{})
+			labels := []routingpkg.ScreenLabelPlacement{compactTestPlacement(0, c.x, c.y)}
+			routingpkg.CompactScreenLabels(labels, bodies, bodies, routingpkg.ScreenLabelProtection{})
 			if labels[0].X != c.wantX || labels[0].Y != c.wantY {
 				t.Fatalf("wrong side/alignment: %+v", labels[0].Rect())
 			}
@@ -66,9 +67,9 @@ func TestScreenLabelCompactionDirections(t *testing.T) {
 	// A clean preferred spot can happen to align with a cardinal ray for a
 	// very thin part. Identity of the preferred choice, not an epsilon guess,
 	// keeps it fixed and avoids preparing expensive geometry.
-	labels := []render.ScreenLabelPlacement{compactTestPlacement(0, 20, 94)}
+	labels := []routingpkg.ScreenLabelPlacement{compactTestPlacement(0, 20, 94)}
 	labels[0].Preferred = true
-	render.CompactScreenLabels(labels, bodies, bodies, render.ScreenLabelProtection{Prepare: func(*render.ScreenLabelProtection) { t.Fatal("prepared a clean preferred label") }})
+	routingpkg.CompactScreenLabels(labels, bodies, bodies, routingpkg.ScreenLabelProtection{Prepare: func(*routingpkg.ScreenLabelProtection) { t.Fatal("prepared a clean preferred label") }})
 	if labels[0].Y != 94 {
 		t.Fatal("clean preferred label moved")
 	}
@@ -81,9 +82,9 @@ func TestScreenLabelCompactionDirections(t *testing.T) {
 			p.X, p.Y = 196.006, 30.006
 		}
 		before := render.ObserveScreenLabel(0, scene.PartInfo{}, p.Block, p.X+p.Block.Width/2, p.Y, "Source Sans Pro", "600")
-		labels := []render.ScreenLabelPlacement{p}
+		labels := []routingpkg.ScreenLabelPlacement{p}
 		fractionalBodies := []geometry.ScreenRect{{X0: .015, Y0: .015, X1: 100.015, Y1: 80.015}}
-		render.CompactScreenLabels(labels, fractionalBodies, fractionalBodies, render.ScreenLabelProtection{})
+		routingpkg.CompactScreenLabels(labels, fractionalBodies, fractionalBodies, routingpkg.ScreenLabelProtection{})
 		a := labels[0]
 		if a.X == p.X && a.Y == p.Y {
 			t.Fatal("fractional fixture did not exercise a move")
@@ -97,26 +98,26 @@ func TestScreenLabelCompactionDirections(t *testing.T) {
 
 func TestScreenLabelCompactionProtectsLateLabelsAndUnknowns(t *testing.T) {
 	bodies := []geometry.ScreenRect{{X0: 0, Y0: 0, X1: 100, Y1: 80}, {X0: 200, Y0: 0, X1: 300, Y1: 80}}
-	base := []render.ScreenLabelPlacement{compactTestPlacement(0, 20, 176), compactTestPlacement(1, 20, 110)}
-	labels := append([]render.ScreenLabelPlacement(nil), base...)
-	render.CompactScreenLabels(labels, bodies, bodies, render.ScreenLabelProtection{})
+	base := []routingpkg.ScreenLabelPlacement{compactTestPlacement(0, 20, 176), compactTestPlacement(1, 20, 110)}
+	labels := append([]routingpkg.ScreenLabelPlacement(nil), base...)
+	routingpkg.CompactScreenLabels(labels, bodies, bodies, routingpkg.ScreenLabelProtection{})
 	if labels[0].Y != 136.02 || !reflect.DeepEqual(labels[1], base[1]) {
 		t.Fatal("later label's reserved space was stolen")
 	}
 	for _, unknown := range []bool{false, true} {
-		labels = append([]render.ScreenLabelPlacement(nil), base...)
+		labels = append([]routingpkg.ScreenLabelPlacement(nil), base...)
 		if unknown {
 			labels[1].Block.Font = nil
 		}
-		before := append([]render.ScreenLabelPlacement(nil), labels...)
-		render.CompactScreenLabels(labels, bodies, bodies, render.ScreenLabelProtection{Uncertain: !unknown})
+		before := append([]routingpkg.ScreenLabelPlacement(nil), labels...)
+		routingpkg.CompactScreenLabels(labels, bodies, bodies, routingpkg.ScreenLabelProtection{Uncertain: !unknown})
 		if !reflect.DeepEqual(labels, before) {
 			t.Fatal("unmeasured envelope was treated as safe")
 		}
 	}
-	labels = append([]render.ScreenLabelPlacement(nil), base[:1]...)
+	labels = append([]routingpkg.ScreenLabelPlacement(nil), base[:1]...)
 	guard := geometry.ScreenRect{X0: 0, Y0: 85, X1: 100, Y1: 150}
-	render.CompactScreenLabels(labels, bodies, bodies, render.ScreenLabelProtection{Rects: []geometry.ScreenRect{guard}})
+	routingpkg.CompactScreenLabels(labels, bodies, bodies, routingpkg.ScreenLabelProtection{Rects: []geometry.ScreenRect{guard}})
 	if labels[0].Y != 156.02 {
 		t.Fatal("producer guard ignored")
 	}
@@ -127,7 +128,7 @@ func TestScreenLabelCompactionIndependentMatrix(t *testing.T) {
 	improved := 0
 	for trial := 0; trial < 500; trial++ {
 		var bodies []geometry.ScreenRect
-		var labels []render.ScreenLabelPlacement
+		var labels []routingpkg.ScreenLabelPlacement
 		for j := 0; j < 8; j++ {
 			x, y := rng.Float64()*900-450, rng.Float64()*600-300
 			bodies = append(bodies, geometry.ScreenRect{X0: x, Y0: y, X1: x + 60 + rng.Float64()*100, Y1: y + 40 + rng.Float64()*70})
@@ -135,14 +136,14 @@ func TestScreenLabelCompactionIndependentMatrix(t *testing.T) {
 		obstacles := append([]geometry.ScreenRect(nil), bodies...)
 		for i, b := range bodies {
 			p := compactTestPlacement(i, 0, 0)
-			p.X, p.Y = render.PlaceTextBox(p.Block.Width, p.Block.Height, b, b.Cx()-30, b.Y1+10, 0, 0, obstacles)
+			p.X, p.Y = routingpkg.PlaceTextBox(p.Block.Width, p.Block.Height, b, b.Cx()-30, b.Y1+10, 0, 0, obstacles)
 			labels = append(labels, p)
 			obstacles = append(obstacles, p.Rect())
 		}
-		before := append([]render.ScreenLabelPlacement(nil), labels...)
-		render.CompactScreenLabels(labels, bodies, bodies, render.ScreenLabelProtection{})
-		repeat := append([]render.ScreenLabelPlacement(nil), before...)
-		render.CompactScreenLabels(repeat, bodies, bodies, render.ScreenLabelProtection{})
+		before := append([]routingpkg.ScreenLabelPlacement(nil), labels...)
+		routingpkg.CompactScreenLabels(labels, bodies, bodies, routingpkg.ScreenLabelProtection{})
+		repeat := append([]routingpkg.ScreenLabelPlacement(nil), before...)
+		routingpkg.CompactScreenLabels(repeat, bodies, bodies, routingpkg.ScreenLabelProtection{})
 		if !reflect.DeepEqual(labels, repeat) {
 			t.Fatal("non-deterministic")
 		}
@@ -189,7 +190,7 @@ func TestScreenLabelCompactionIndependentMatrix(t *testing.T) {
 func TestScreenLabelCompactionEmitterAndProtection(t *testing.T) {
 	p := screenTestInfo("Label", 16, "600")
 	infos := []scene.PartInfo{p}
-	owner := render.PartScreenRects(infos)[0]
+	owner := routingpkg.PartScreenRects(infos)[0]
 	obstacle := geometry.ScreenRect{X0: owner.X0 - 30, Y0: owner.Y1 + 4, X1: owner.X1 + 30, Y1: owner.Y1 + 53}
 	svg, _ := render.InjectScreenLabels(screenTestSVG, infos, []geometry.ScreenRect{obstacle})
 	rect := screenTestLabels(t, svg)[0].Rects[0]
@@ -205,7 +206,7 @@ func TestScreenLabelCompactionEmitterAndProtection(t *testing.T) {
 		t.Run(routing, func(t *testing.T) {
 			infos := []scene.PartInfo{{Id: "a", W: 100, D: 80, H: 20}, {Id: "b", W: 100, D: 80, H: 20, OffWX: 300, OffWY: 80}}
 			width := 28.0
-			protection := render.ScreenLabelProtection{}
+			protection := routingpkg.ScreenLabelProtection{}
 			rc := &render.RouteCollector{}
 			render.InjectCompositeConnectors(screenTestSVG, []*model.Connector{{From: "a.right", To: "b.left", Routing: routing, Arrow: "triangle", Stroke: &model.Stroke{Width: &width}}}, infos, nil, 0, rc, false, &protection)
 			if len(rc.Routes) != 1 || len(protection.Rects) < 2 {
@@ -238,8 +239,8 @@ func TestScreenLabelCompactionEmitterAndProtection(t *testing.T) {
 			}
 		})
 	}
-	protection := render.ScreenLabelProtection{}
-	render.ProtectScreenLabelContent([]iso25d.CompositePart{{Shape: "rectangle", Opts: iso25d.ConvertOpts{Width: 100, Depth: 80, Height: 20, Label: "Unknown font"}}}, infos, &protection)
+	protection := routingpkg.ScreenLabelProtection{}
+	routingpkg.ProtectScreenLabelContent([]iso25d.CompositePart{{Shape: "rectangle", Opts: iso25d.ConvertOpts{Width: 100, Depth: 80, Height: 20, Label: "Unknown font"}}}, infos, &protection)
 	if !protection.Uncertain {
 		t.Fatal("unbound top-face text was certified")
 	}
@@ -253,7 +254,7 @@ func BenchmarkScreenLabelCompaction(b *testing.B) {
 		}
 		b.Run(name, func(b *testing.B) {
 			bodies := make([]geometry.ScreenRect, n)
-			base := make([]render.ScreenLabelPlacement, n)
+			base := make([]routingpkg.ScreenLabelPlacement, n)
 			for i := range bodies {
 				x, y := float64(i%25)*180, float64(i/25)*240
 				bodies[i] = geometry.ScreenRect{X0: x, Y0: y, X1: x + 100, Y1: y + 80}
@@ -262,8 +263,8 @@ func BenchmarkScreenLabelCompaction(b *testing.B) {
 			b.ReportAllocs()
 			b.ResetTimer()
 			for i := 0; i < b.N; i++ {
-				labels := append([]render.ScreenLabelPlacement(nil), base...)
-				render.CompactScreenLabels(labels, bodies, bodies, render.ScreenLabelProtection{})
+				labels := append([]routingpkg.ScreenLabelPlacement(nil), base...)
+				routingpkg.CompactScreenLabels(labels, bodies, bodies, routingpkg.ScreenLabelProtection{})
 			}
 		})
 	}
