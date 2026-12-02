@@ -124,3 +124,35 @@ See [the maintainer guide](../docs/MAINTAINING.md#diagram-assets-and-visual-acce
 for thresholds, font pinning, historical evidence and full-site asset ownership.
 `go test ./tools/gen-doc-images` exercises failure detection independently of
 accepted images; it must reject hidden strokes and detached arrows.
+
+## SVG background portability
+
+Canvas grids are drawn over one ground-color rectangle. Ordinary grids and
+hatching use continuous vectors across the final viewBox; dots are emitted once
+per lattice vertex. This avoids fractional opaque pattern-tile boundaries, which
+can appear as vertical seams in SVG previewers. The public `EmitBackgroundDefs`
+paint-server API remains available and isolates inherited strokes explicitly.
+Extremely dense canvases use bounded, transparent ink-only patterns over the same
+single ground rectangle instead of allocating unbounded geometry.
+
+Run the focused regressions with:
+
+```sh
+go test ./internal/render -run 'TestCanvasGrid|TestBackgroundPaint'
+go test ./tests/integration -run 'TestCanvasGridRaster|TestVerticalSeam' -v
+```
+
+The first command checks diagonal-only grid geometry, final viewport coverage,
+public viewport-helper resizing, stroke isolation, and bounded dense inputs.
+The second requires resvg for pixel checks at 0.5x, 1x, 1.5x and 2x. It compares
+against independently repeated legacy vector primitives and rejects continuous
+vertical stripes. Do not use a rasterized pattern tile as the reference: some
+rasterizers quantize its fractional pitch, accumulating phase drift across tiles.
+
+After changing background serialization, regenerate the maintained gallery with
+`go run ./tools/gen-doc-images -review tmp/docs-images`. Inspect SVGs in Chromium
+at 320, 576 and 1600 pixels, including device scale factors 1 and 2. Check the
+original SVG in the previewer that reported the issue too; browser or PNG success
+alone is not evidence that a separate native previewer is fixed. The Codex app
+window may be unavailable to automation, in which case record that limitation
+and request a direct visual observation rather than claiming native acceptance.

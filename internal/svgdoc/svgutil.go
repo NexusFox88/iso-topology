@@ -357,8 +357,11 @@ func ResizeCanvasBgChecked(body string, x, y, w, h float64) (string, error) {
 	if fill := ExtractAttr(tag, "fill"); fill != "" {
 		rewritten += fmt.Sprintf(` fill="%s"`, fill)
 	}
+	if stroke := ExtractAttr(tag, "stroke"); stroke != "" {
+		rewritten += fmt.Sprintf(` stroke="%s"`, stroke)
+	}
 	rewritten += `/>`
-	return body[:i] + rewritten + body[close+1:], nil
+	return resizeCanvasGrid(body[:i]+rewritten+body[close+1:], x, y, w, h), nil
 }
 
 // CeilOuterDims integer-snaps the root <svg> frame: the viewBox origin floors,

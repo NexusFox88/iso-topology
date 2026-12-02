@@ -252,9 +252,6 @@ func RenderCompositeWithVisibility(n *model.Node, theme *model.Theme, canvas *mo
 			}
 		}
 	}
-	if canvas != nil {
-		svg = injectCanvasBackground(svg, canvas)
-	}
 	var screenLabels *[]typography.ScreenLabel
 	if rc != nil {
 		screenLabels = rc.ScreenLabels
@@ -289,7 +286,9 @@ func RenderCompositeWithVisibility(n *model.Node, theme *model.Theme, canvas *mo
 	svg = svgdoc.EnforceAspectRatio(svg, ar)
 	// v3.0 — integer outer dimensions: fractional width/height attrs make
 	// 1:1 raster captures grow scrollbars and clip the bottom row.
-	return svgdoc.CeilOuterDims(svg)
+	svg = svgdoc.CeilOuterDims(svg)
+	// Expand the background only after labels, padding and aspect-ratio growth.
+	return injectCanvasBackground(svg, canvas)
 }
 
 // RenderDocument renders every node in a Document and returns a map of

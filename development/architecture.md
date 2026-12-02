@@ -83,7 +83,7 @@ analytic stroke bounds live in `geometry` and return a geometric rectangle.
 | Plan footprints after layout | `layout/resolved_scene.go`, `scene/plan_geometry.go` |
 | Connector paths, arrows, overlays, viewport adaptation | `render/connectors.go` |
 | Measured connector/plan text emission and screen labels | `render/labels.go`, `render/screen_labels.go` |
-| Backgrounds and annotations | `render/background.go`, `render/annotations.go` |
+| Backgrounds and annotations | `render/background.go`, `render/annotations.go`; viewport-sized grid vectors and resize handling in `svgdoc/canvas_grid.go` |
 | Visibility markup and paint order | `render/connector_visibility.go`, `spatial_painter.go`, `spatial_body_order.go` |
 | Submitted geometry/paint collection | `render/routecollect.go` |
 

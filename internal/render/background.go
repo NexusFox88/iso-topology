@@ -2,6 +2,7 @@ package render
 
 import (
 	"fmt"
+	"math"
 	"strings"
 
 	"github.com/MarkovWangRR/iso-topology/internal/geometry"
@@ -50,8 +51,8 @@ func emitBackgroundDefs(defs *strings.Builder, opts *model.RenderOpts) (fillRef 
 		tileW := step * 2 * geometry.Cos30
 		tileH := step * 2 * geometry.Sin30 // = step
 		fmt.Fprintf(defs,
-			`<pattern id="bg-grid" patternUnits="userSpaceOnUse" width="%.2f" height="%.2f">`+
-				`<rect width="%.2f" height="%.2f" fill="%s"/>`+
+			`<pattern id="bg-grid" patternUnits="userSpaceOnUse" stroke="none" width="%.2f" height="%.2f">`+
+				`<rect width="%.2f" height="%.2f" fill="%s" stroke="none"/>`+
 				`<path d="M %.2f,0 L %.2f,%.2f L %.2f,%.2f L 0,%.2f Z" fill="none" stroke="%s" stroke-width="1"/>`+
 				`</pattern>`,
 			tileW, tileH,
@@ -71,8 +72,8 @@ func emitBackgroundDefs(defs *strings.Builder, opts *model.RenderOpts) (fillRef 
 		tileH := step * 2 * geometry.Sin30
 		r := 1.6
 		fmt.Fprintf(defs,
-			`<pattern id="bg-dots" patternUnits="userSpaceOnUse" width="%.2f" height="%.2f">`+
-				`<rect width="%.2f" height="%.2f" fill="%s"/>`+
+			`<pattern id="bg-dots" patternUnits="userSpaceOnUse" stroke="none" width="%.2f" height="%.2f">`+
+				`<rect width="%.2f" height="%.2f" fill="%s" stroke="none"/>`+
 				`<circle cx="%.2f" cy="0" r="%.2f" fill="%s"/>`+
 				`<circle cx="%.2f" cy="%.2f" r="%.2f" fill="%s"/>`+
 				`<circle cx="%.2f" cy="%.2f" r="%.2f" fill="%s"/>`+
@@ -99,8 +100,8 @@ func emitBackgroundDefs(defs *strings.Builder, opts *model.RenderOpts) (fillRef 
 		tileW := step * 2 * geometry.Cos30
 		tileH := step * 2 * geometry.Sin30
 		fmt.Fprintf(defs,
-			`<pattern id="bg-hatch" patternUnits="userSpaceOnUse" width="%.2f" height="%.2f">`+
-				`<rect width="%.2f" height="%.2f" fill="%s"/>`+
+			`<pattern id="bg-hatch" patternUnits="userSpaceOnUse" stroke="none" width="%.2f" height="%.2f">`+
+				`<rect width="%.2f" height="%.2f" fill="%s" stroke="none"/>`+
 				`<line x1="0" y1="0" x2="%.2f" y2="%.2f" stroke="%s" stroke-width="1"/>`+
 				`</pattern>`,
 			tileW, tileH,
@@ -144,6 +145,7 @@ func injectCanvasBackground(svg string, c *model.Canvas) string {
 	}
 
 	var defs strings.Builder
+	var overlay string
 	fillRef := bg
 	if grid != "" && grid != "none" {
 		gridColor := c.GridColor
@@ -167,7 +169,19 @@ func injectCanvasBackground(svg string, c *model.Canvas) string {
 		default:
 			opts.Background = model.BgGrid
 		}
-		fillRef = emitBackgroundDefs(&defs, opts)
+		// Ordinary canvases use one ground fill and continuous vectors rather
+		// than opaque pattern tiles. Fractional tile boundaries can acquire
+		// visible seams in SVG previewers even when browsers render them cleanly.
+		var expanded bool
+		overlay, expanded = canvasGrid(opts, x, y, w, h)
+		if expanded {
+			fillRef = bg
+			if fillRef == "" {
+				fillRef = "black" // historical empty pattern-rect fill
+			}
+		} else {
+			fillRef = emitBackgroundDefs(&defs, opts)
+		}
 	}
 	if fillRef == "" {
 		return svg
@@ -178,9 +192,37 @@ func injectCanvasBackground(svg string, c *model.Canvas) string {
 		fmt.Fprintf(&sb, `<defs>%s</defs>`, defs.String())
 	}
 	fmt.Fprintf(&sb,
-		`<rect data-layer="canvas-bg" x="%.2f" y="%.2f" width="%.2f" height="%.2f" fill="%s"/>`,
+		`<rect data-layer="canvas-bg" x="%.2f" y="%.2f" width="%.2f" height="%.2f" fill="%s" stroke="none"/>`,
 		x, y, w, h, svgdoc.EscAttr(fillRef),
 	)
+	sb.WriteString(overlay)
 	insertAt := start + tagEnd + 1
 	return svg[:insertAt] + sb.String() + svg[insertAt:]
+}
+
+// canvasGrid expands the ground pattern after the final viewBox is known.
+// Keep coordinates anchored to world zero, including negative viewBox origins.
+// A bounded fallback retains the constant-size pattern API for unusually dense
+// inputs; expanding millions of dots would otherwise exhaust editor memory.
+func canvasGrid(opts *model.RenderOpts, x, y, w, h float64) (string, bool) {
+	step := opts.BgGridStep
+	if step <= 0 {
+		switch opts.Background {
+		case model.BgGrid:
+			step = 36
+		case model.BgDots:
+			step = 32
+		case model.BgHatch:
+			step = 16
+		default:
+			return "", false
+		}
+	}
+	if opts.Background != model.BgGrid && opts.Background != model.BgDots && opts.Background != model.BgHatch {
+		return "", false
+	}
+	// Match the existing paint-server's serialized tile pitch.
+	tw := math.Round(step*2*geometry.Cos30*100) / 100
+	th := math.Round(step*2*geometry.Sin30*100) / 100
+	return svgdoc.CanvasGrid(string(opts.Background), opts.BgGridColor, tw, th, x, y, w, h)
 }

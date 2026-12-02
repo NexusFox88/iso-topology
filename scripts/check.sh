@@ -25,6 +25,8 @@ studio() {
 docs() {
   go run ./tools/gen-docs
   go run ./tools/gen-discovery
+  resvg --version
+  go test ./tests/integration -run 'TestCanvasGridRaster|TestVerticalSeam|TestBackgroundPaintStrokeIsolation' -count=1
   go run ./tools/gen-doc-images -check -review tmp/docs-images
   git diff --exit-code -- docs/agent docs/assets/icons llms.txt \
     docs/sitemap.xml docs/robots.txt docs/llms.txt docs/llms-full.txt
