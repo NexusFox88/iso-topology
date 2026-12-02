@@ -10,7 +10,8 @@ Use your coding agent to create **User → API Gateway → Database**, then add 
 
 ## 1. Install the local tools
 
-With Go 1.25 or later:
+Without Go, download and verify the [prebuilt CLI and MCP binaries](./01-install.md#prebuilt-cli-and-mcp-server-no-go-required), then add their directory to PATH.
+For the current documented source version, use Go 1.25 or later:
 
 ```bash
 go install github.com/MarkovWangRR/iso-topology/cmd/isotopo@main
@@ -27,6 +28,9 @@ For Claude Code, register the stdio server:
 ```bash
 claude mcp add isotopo -- isotopo-mcp
 ```
+
+For Codex CLI, use `codex mcp add isotopo -- /absolute/path/to/isotopo-mcp`.
+Allow the local server's tool calls through the client's normal approval flow.
 
 For a client that accepts `mcpServers` configuration:
 
@@ -51,8 +55,9 @@ Copy this request:
 ```text
 Use isotopo to draw User → API Gateway → Database in a light theme.
 Use YAML so the source supports repair and visual editing.
-Read iso_capabilities before choosing fields. Validate the source,
-evaluate the layout, and inspect any repairs before continuing.
+Read iso_capabilities with section=quickstart before choosing fields.
+Validate the source and inspect any repairs before continuing. If layout
+feedback is needed, evaluate once and make at most two focused corrections.
 Render into ./diagrams/first-architecture. Keep the authored YAML
 as ./diagrams/first-architecture/input.yaml and return its path.
 If a snapshot rasterizer is available, inspect the PNG too.
@@ -74,6 +79,9 @@ Ask:
 
 The agent should edit the existing YAML, repeat the checks, and return the updated files. After `iso_repair`, subsequent calls must use its returned `dsl` rather than the earlier source.
 
+Warnings do not block SVG output. Keep requested components and relationships,
+and report remaining warnings instead of repeatedly optimizing a score.
+
 ## 5. Inspect and continue in Studio
 
 ```bash
@@ -81,6 +89,11 @@ isotopo serve diagrams/first-architecture/input.yaml
 ```
 
 Open the printed local URL. Change a label in the editor and confirm the canvas updates. **In serve mode, parseable nonempty source edits automatically save to the bound file.** Keep a copy or Git commit before experimenting. See [Studio](../guides/studio.md) for dragging, undo, and layout changes.
+
+To hand control back, ask your agent to reread that same file from disk,
+preserve your new label, existing IDs, relationships and comments, add one
+component, and validate/render the saved result. Do not pass an older source
+copy from before the Studio edit.
 
 ## 6. Publish the latest edit
 

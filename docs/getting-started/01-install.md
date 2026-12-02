@@ -13,7 +13,7 @@ linked into the binary.
 
 ## Requirements
 
-- **Go 1.25 or later** (older versions may work but aren't tested)
+- **Go 1.25 or later** when building from source or using the Go library. Prebuilt binaries do not require Go.
 - macOS, Linux, or Windows
 - No CGO, no C compiler, no system fonts required
 
@@ -24,7 +24,38 @@ set, or `@latest` for the newest tagged release. Releases can lag behind `main`.
 The Go module path remains `github.com/MarkovWangRR/iso-topology`, even though
 the repository now lives at `NexusFox88/iso-topology`.
 
-## Three install paths
+## Prebuilt CLI and MCP server (no Go required)
+
+The [GitHub releases](https://github.com/NexusFox88/iso-topology/releases)
+provide both `isotopo` and `isotopo-mcp` for macOS, Linux and Windows, on
+amd64 and arm64. Download the archive matching your OS and architecture and
+the same release's `checksums.txt`. Verify the archive before extracting it.
+
+For example, for the verified `v0.16.0` macOS Apple Silicon release, download
+`isotopo_0.16.0_darwin_arm64.tar.gz` and `checksums.txt` from that release:
+
+```bash
+# Run in the download directory; this checks only the archive you downloaded.
+shasum -a 256 isotopo_0.16.0_darwin_arm64.tar.gz
+# Compare the complete digest with its line in checksums.txt, then:
+tar -xzf isotopo_0.16.0_darwin_arm64.tar.gz
+./isotopo capabilities
+printf 'a -> b -> c\n' > first.d2
+./isotopo render first.d2 ./out
+```
+
+On Linux use `sha256sum`; on Windows use `Get-FileHash -Algorithm SHA256`
+and extract the ZIP. Add the extracted directory to PATH, or use absolute
+binary paths in your [MCP client configuration](/agent/MCP).
+Do not use a macOS binary on Linux or an amd64 binary on arm64 without a
+compatible emulation environment.
+
+Release binaries implement the tagged version. These docs track `main`, so
+newer documented features can require a source build. SVG rendering works
+without a browser or rasterizer; optional PNG export needs one of the
+supported [rasterizers](/agent/MCP#tools).
+
+## Source and library install paths
 
 ### A. `go install` (recommended for CLI users)
 

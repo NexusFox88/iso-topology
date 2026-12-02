@@ -17,6 +17,10 @@ go install github.com/MarkovWangRR/iso-topology/cmd/isotopo-mcp@main
 
 Core SVG generation runs locally in Go. The optional PNG snapshot tool needs an external rasterizer such as resvg. These docs track `main`; pin a tested revision for repeatable results.
 
+You can also use the `isotopo-mcp` executable from a verified
+[release archive](/getting-started/01-install#prebuilt-cli-and-mcp-server-no-go-required)
+without installing Go. Keep the binary version and documentation together.
+
 ## Register
 
 **Claude Code:**
@@ -24,6 +28,22 @@ Core SVG generation runs locally in Go. The optional PNG snapshot tool needs an 
 ```bash
 claude mcp add isotopo -- isotopo-mcp
 ```
+
+**Codex CLI:**
+
+```bash
+codex mcp add isotopo -- /absolute/path/to/isotopo-mcp
+```
+
+Approve the local server's tool calls when the client requests permission.
+For unattended tests, configure the client's normal approval workflow first:
+a session that denies every approval cannot complete MCP calls. Do not disable
+the sandbox to work around a client configuration error.
+
+The agent also needs a working local file-writing tool to save the authored
+source. Verify the tools actually exposed by your client version; naming a
+tool in a launch argument does not prove it is available. A source file and
+an SVG exported from different revisions are not a successful handoff.
 
 **Claude Desktop / generic MCP client** — add to the client's MCP
 config (e.g. `claude_desktop_config.json`):
@@ -45,7 +65,7 @@ doesn't inherit `$GOPATH/bin` on PATH.)
 
 | Tool | Arguments | Returns |
 |---|---|---|
-| `iso_capabilities` | — | the full machine-readable DSL inventory (shapes, primitives, style keys). Call once per session before emitting DSL. |
+| `iso_capabilities` | `section: quickstart\|full` (optional) | Start with `quickstart`: a complete YAML example and a bounded workflow. Omitted or `full` returns the existing complete inventory (shapes, primitives, style keys). |
 | `iso_validate` | `dsl` (required), `format: yaml\|d2\|json` | JSONPath-located issues with `suggest` fixes; `isError: true` when any issue is severity `error`. |
 | `iso_evaluate` | `dsl` (required), `format` | layout scorecard JSON — edge crossings, node overlaps, edge-through-node tunnelling, bends, overall readability score — from three views (`readability`, `iso`, `plan`), plus a `composition` block (balance / alignment / spacing rhythm / aspect / hero dominance / accent-hue discipline, each 0–1 with located findings). Aim for 0 crossings / 0 tunnels, then raise `composition.score` by acting on its findings. |
 | `iso_repair` | `dsl` (required), `format: yaml`, `compose: bool` | auto-fixes the DSL and returns the REPAIRED source: label occlusions, node overlaps, low-contrast labels; `compose: true` additionally snaps off-track parts onto neighbours' alignment tracks (bounded moves, never creates overlaps). YAML only; continue the session with the returned `dsl`. |
@@ -55,19 +75,19 @@ doesn't inherit `$GOPATH/bin` on PATH.)
 
 ## The loop, MCP-shaped
 
-1. `iso_capabilities` → learn the DSL surface.
+1. `iso_capabilities` with `section: quickstart` → start from the executable example. Request `section: full` only when additional vocabulary is needed.
 2. Emit YAML following the positioning rules in
    [PROMPT_TEMPLATE.md](./PROMPT_TEMPLATE.md) (or install the
    [`draw-iso-diagram` skill](https://github.com/NexusFox88/iso-topology/blob/main/skills/draw-iso-diagram/SKILL.md),
    which encodes them).
-3. `iso_validate` → apply `suggest` values until `issues` is empty.
-4. `iso_evaluate` → fix layout until `crossings` and `tunnels` are 0, then
+3. `iso_validate` → correct errors. Warnings do not block SVG rendering.
+4. `iso_evaluate` → inspect crossings and tunnels, then
    act on `composition.findings` (balance / alignment / color) to lift
    `composition.score` where it helps communicate the architecture. Scores are observations, not a publishing certificate.
 5. `iso_repair` (compose: true) → inspect the returned `dsl` and diagnostics.
    Repair is conservative and may leave unresolved defects or explicit routes unchanged.
-6. `iso_render` → read back `output_dir/topology.svg`.
-7. `iso_snapshot` → LOOK at the PNG before delivering — visual self-review
+6. After at most two focused correction attempts, `iso_render` → read back `output_dir/topology.svg` and report unresolved diagnostics. Preserve requested nodes, edges, IDs, comments and the latest disk edits.
+7. `iso_snapshot` (optional, requires a rasterizer) → LOOK at the PNG if generated — visual self-review
    catches what numbers cannot.
 8. `iso_preview` (optional) → crop a single node or edge to inspect it
    close up without re-reading the whole scene.

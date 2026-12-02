@@ -521,6 +521,10 @@ go install github.com/MarkovWangRR/iso-topology/cmd/isotopo-mcp@main
 
 Core SVG generation runs locally in Go. The optional PNG snapshot tool needs an external rasterizer such as resvg. These docs track `main`; pin a tested revision for repeatable results.
 
+You can also use the `isotopo-mcp` executable from a verified
+[release archive](/getting-started/01-install#prebuilt-cli-and-mcp-server-no-go-required)
+without installing Go. Keep the binary version and documentation together.
+
 ## Register
 
 **Claude Code:**
@@ -528,6 +532,22 @@ Core SVG generation runs locally in Go. The optional PNG snapshot tool needs an 
 ```bash
 claude mcp add isotopo -- isotopo-mcp
 ```
+
+**Codex CLI:**
+
+```bash
+codex mcp add isotopo -- /absolute/path/to/isotopo-mcp
+```
+
+Approve the local server's tool calls when the client requests permission.
+For unattended tests, configure the client's normal approval workflow first:
+a session that denies every approval cannot complete MCP calls. Do not disable
+the sandbox to work around a client configuration error.
+
+The agent also needs a working local file-writing tool to save the authored
+source. Verify the tools actually exposed by your client version; naming a
+tool in a launch argument does not prove it is available. A source file and
+an SVG exported from different revisions are not a successful handoff.
 
 **Claude Desktop / generic MCP client** — add to the client's MCP
 config (e.g. `claude_desktop_config.json`):
@@ -549,7 +569,7 @@ doesn't inherit `$GOPATH/bin` on PATH.)
 
 | Tool | Arguments | Returns |
 |---|---|---|
-| `iso_capabilities` | — | the full machine-readable DSL inventory (shapes, primitives, style keys). Call once per session before emitting DSL. |
+| `iso_capabilities` | `section: quickstart\|full` (optional) | Start with `quickstart`: a complete YAML example and a bounded workflow. Omitted or `full` returns the existing complete inventory (shapes, primitives, style keys). |
 | `iso_validate` | `dsl` (required), `format: yaml\|d2\|json` | JSONPath-located issues with `suggest` fixes; `isError: true` when any issue is severity `error`. |
 | `iso_evaluate` | `dsl` (required), `format` | layout scorecard JSON — edge crossings, node overlaps, edge-through-node tunnelling, bends, overall readability score — from three views (`readability`, `iso`, `plan`), plus a `composition` block (balance / alignment / spacing rhythm / aspect / hero dominance / accent-hue discipline, each 0–1 with located findings). Aim for 0 crossings / 0 tunnels, then raise `composition.score` by acting on its findings. |
 | `iso_repair` | `dsl` (required), `format: yaml`, `compose: bool` | auto-fixes the DSL and returns the REPAIRED source: label occlusions, node overlaps, low-contrast labels; `compose: true` additionally snaps off-track parts onto neighbours' alignment tracks (bounded moves, never creates overlaps). YAML only; continue the session with the returned `dsl`. |
@@ -559,19 +579,19 @@ doesn't inherit `$GOPATH/bin` on PATH.)
 
 ## The loop, MCP-shaped
 
-1. `iso_capabilities` → learn the DSL surface.
+1. `iso_capabilities` with `section: quickstart` → start from the executable example. Request `section: full` only when additional vocabulary is needed.
 2. Emit YAML following the positioning rules in
    [PROMPT_TEMPLATE.md](./PROMPT_TEMPLATE.md) (or install the
    [`draw-iso-diagram` skill](https://github.com/NexusFox88/iso-topology/blob/main/skills/draw-iso-diagram/SKILL.md),
    which encodes them).
-3. `iso_validate` → apply `suggest` values until `issues` is empty.
-4. `iso_evaluate` → fix layout until `crossings` and `tunnels` are 0, then
+3. `iso_validate` → correct errors. Warnings do not block SVG rendering.
+4. `iso_evaluate` → inspect crossings and tunnels, then
    act on `composition.findings` (balance / alignment / color) to lift
    `composition.score` where it helps communicate the architecture. Scores are observations, not a publishing certificate.
 5. `iso_repair` (compose: true) → inspect the returned `dsl` and diagnostics.
    Repair is conservative and may leave unresolved defects or explicit routes unchanged.
-6. `iso_render` → read back `output_dir/topology.svg`.
-7. `iso_snapshot` → LOOK at the PNG before delivering — visual self-review
+6. After at most two focused correction attempts, `iso_render` → read back `output_dir/topology.svg` and report unresolved diagnostics. Preserve requested nodes, edges, IDs, comments and the latest disk edits.
+7. `iso_snapshot` (optional, requires a rasterizer) → LOOK at the PNG if generated — visual self-review
    catches what numbers cannot.
 8. `iso_preview` (optional) → crop a single node or edge to inspect it
    close up without re-reading the whole scene.
@@ -2160,7 +2180,8 @@ Use your coding agent to create **User → API Gateway → Database**, then add 
 
 ## 1. Install the local tools
 
-With Go 1.25 or later:
+Without Go, download and verify the [prebuilt CLI and MCP binaries](./01-install.md#prebuilt-cli-and-mcp-server-no-go-required), then add their directory to PATH.
+For the current documented source version, use Go 1.25 or later:
 
 ```bash
 go install github.com/MarkovWangRR/iso-topology/cmd/isotopo@main
@@ -2177,6 +2198,9 @@ For Claude Code, register the stdio server:
 ```bash
 claude mcp add isotopo -- isotopo-mcp
 ```
+
+For Codex CLI, use `codex mcp add isotopo -- /absolute/path/to/isotopo-mcp`.
+Allow the local server's tool calls through the client's normal approval flow.
 
 For a client that accepts `mcpServers` configuration:
 
@@ -2201,8 +2225,9 @@ Copy this request:
 ```text
 Use isotopo to draw User → API Gateway → Database in a light theme.
 Use YAML so the source supports repair and visual editing.
-Read iso_capabilities before choosing fields. Validate the source,
-evaluate the layout, and inspect any repairs before continuing.
+Read iso_capabilities with section=quickstart before choosing fields.
+Validate the source and inspect any repairs before continuing. If layout
+feedback is needed, evaluate once and make at most two focused corrections.
 Render into ./diagrams/first-architecture. Keep the authored YAML
 as ./diagrams/first-architecture/input.yaml and return its path.
 If a snapshot rasterizer is available, inspect the PNG too.
@@ -2224,6 +2249,9 @@ Ask:
 
 The agent should edit the existing YAML, repeat the checks, and return the updated files. After `iso_repair`, subsequent calls must use its returned `dsl` rather than the earlier source.
 
+Warnings do not block SVG output. Keep requested components and relationships,
+and report remaining warnings instead of repeatedly optimizing a score.
+
 ## 5. Inspect and continue in Studio
 
 ```bash
@@ -2231,6 +2259,11 @@ isotopo serve diagrams/first-architecture/input.yaml
 ```
 
 Open the printed local URL. Change a label in the editor and confirm the canvas updates. **In serve mode, parseable nonempty source edits automatically save to the bound file.** Keep a copy or Git commit before experimenting. See [Studio](../guides/studio.md) for dragging, undo, and layout changes.
+
+To hand control back, ask your agent to reread that same file from disk,
+preserve your new label, existing IDs, relationships and comments, add one
+component, and validate/render the saved result. Do not pass an older source
+copy from before the Studio edit.
 
 ## 6. Publish the latest edit
 
@@ -2296,7 +2329,7 @@ linked into the binary.
 
 ## Requirements
 
-- **Go 1.25 or later** (older versions may work but aren't tested)
+- **Go 1.25 or later** when building from source or using the Go library. Prebuilt binaries do not require Go.
 - macOS, Linux, or Windows
 - No CGO, no C compiler, no system fonts required
 
@@ -2307,7 +2340,38 @@ set, or `@latest` for the newest tagged release. Releases can lag behind `main`.
 The Go module path remains `github.com/MarkovWangRR/iso-topology`, even though
 the repository now lives at `NexusFox88/iso-topology`.
 
-## Three install paths
+## Prebuilt CLI and MCP server (no Go required)
+
+The [GitHub releases](https://github.com/NexusFox88/iso-topology/releases)
+provide both `isotopo` and `isotopo-mcp` for macOS, Linux and Windows, on
+amd64 and arm64. Download the archive matching your OS and architecture and
+the same release's `checksums.txt`. Verify the archive before extracting it.
+
+For example, for the verified `v0.16.0` macOS Apple Silicon release, download
+`isotopo_0.16.0_darwin_arm64.tar.gz` and `checksums.txt` from that release:
+
+```bash
+# Run in the download directory; this checks only the archive you downloaded.
+shasum -a 256 isotopo_0.16.0_darwin_arm64.tar.gz
+# Compare the complete digest with its line in checksums.txt, then:
+tar -xzf isotopo_0.16.0_darwin_arm64.tar.gz
+./isotopo capabilities
+printf 'a -> b -> c\n' > first.d2
+./isotopo render first.d2 ./out
+```
+
+On Linux use `sha256sum`; on Windows use `Get-FileHash -Algorithm SHA256`
+and extract the ZIP. Add the extracted directory to PATH, or use absolute
+binary paths in your [MCP client configuration](/agent/MCP).
+Do not use a macOS binary on Linux or an amd64 binary on arm64 without a
+compatible emulation environment.
+
+Release binaries implement the tagged version. These docs track `main`, so
+newer documented features can require a source build. SVG rendering works
+without a browser or rasterizer; optional PNG export needs one of the
+supported [rasterizers](/agent/MCP#tools).
+
+## Source and library install paths
 
 ### A. `go install` (recommended for CLI users)
 
@@ -6888,7 +6952,13 @@ Source: https://iso-topology.mintlify.site/zh/getting-started/01-install
 
 构建工具需要 Go 1.25 或更高版本。核心 SVG 渲染不需要浏览器；Studio 需要浏览器，PNG 快照需要外部光栅化工具。
 
-## 安装
+## 无 Go 环境：预编译工具
+
+[GitHub Releases](https://github.com/NexusFox88/iso-topology/releases) 提供 macOS、Linux、Windows 的 amd64 / arm64 压缩包，每包包含 CLI `isotopo` 和 MCP 服务 `isotopo-mcp`。下载符合系统与架构的文件，并对照同一版本的 `checksums.txt` 校验 SHA-256 后解压。将解压目录加入 PATH，或在客户端配置中使用可执行文件的绝对路径。
+
+例如已验证的 `v0.16.0` Apple Silicon 文件为 `isotopo_0.16.0_darwin_arm64.tar.gz`。预编译版无需 Go；版本能力对应标签，可能落后于 main 文档。详见[校验与首次渲染命令](/getting-started/01-install#prebuilt-cli-and-mcp-server-no-go-required)。
+
+## 从当前源码安装
 
 ```bash
 go install github.com/MarkovWangRR/iso-topology/cmd/isotopo@main

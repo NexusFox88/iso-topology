@@ -6,7 +6,13 @@ description: "\u5b89\u88c5\u672c\u5730 CLI \u548c MCP \u670d\u52a1\uff0c\u914d\u
 
 构建工具需要 Go 1.25 或更高版本。核心 SVG 渲染不需要浏览器；Studio 需要浏览器，PNG 快照需要外部光栅化工具。
 
-## 安装
+## 无 Go 环境：预编译工具
+
+[GitHub Releases](https://github.com/NexusFox88/iso-topology/releases) 提供 macOS、Linux、Windows 的 amd64 / arm64 压缩包，每包包含 CLI `isotopo` 和 MCP 服务 `isotopo-mcp`。下载符合系统与架构的文件，并对照同一版本的 `checksums.txt` 校验 SHA-256 后解压。将解压目录加入 PATH，或在客户端配置中使用可执行文件的绝对路径。
+
+例如已验证的 `v0.16.0` Apple Silicon 文件为 `isotopo_0.16.0_darwin_arm64.tar.gz`。预编译版无需 Go；版本能力对应标签，可能落后于 main 文档。详见[校验与首次渲染命令](/getting-started/01-install#prebuilt-cli-and-mcp-server-no-go-required)。
+
+## 从当前源码安装
 
 ```bash
 go install github.com/MarkovWangRR/iso-topology/cmd/isotopo@main
