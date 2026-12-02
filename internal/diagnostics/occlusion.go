@@ -365,3 +365,44 @@ func BodyOcclusionsInFlat(flat []*model.CompositePart, theme *model.Theme, minFr
 	})
 	return out
 }
+
+// BodyOccTotalFrac is the progress measure: the sum of covered-silhouette
+// fractions over every pair above the measurement floor. Measuring each
+// candidate reveals sub-threshold progress that a bare defect COUNT misses;
+// the separate defect gate prevents trading it for a different visible fault.
+func BodyOccTotalFrac(scene *model.Node, theme *model.Theme, canvas *model.Canvas) float64 {
+	total := 0.0
+	for _, oc := range BodyOcclusionsInNode(scene, theme, canvas, bodyOccMeasureFloor) {
+		total += oc.Frac
+	}
+	return total
+}
+
+// bodyOcclusionIssues (WS-H) surfaces body-vs-body occlusion — a node whose
+// projected silhouette is substantially painted over by a nearer node (see
+// BodyOcclusions in occlusion.go) — as validation warnings. It rides the same
+// wired entry point as cloudFaceIssues so the check reaches Validate without a
+// new aggregation seam. The path points at the HIDDEN node (the one the reader
+// can no longer see).
+func bodyOcclusionIssues(doc *model.Document) []model.Issue {
+	var issues []model.Issue
+	for _, oc := range BodyOcclusions(doc) {
+		issues = append(issues, model.Issue{
+			Severity: model.SeverityWarning,
+			Path:     fmt.Sprintf("nodes.%s.parts[%s]", oc.NodeID, oc.Hidden),
+			Message: fmt.Sprintf("node %q is hidden behind node %q in the rendered view — %q is painted in front and covers %.0f%% of its silhouette",
+				oc.Hidden, oc.Occluder, oc.Occluder, oc.Frac*100),
+			Suggest: "move the pair apart with place/offset so the silhouettes separate, or enable canvas.depthSort if the paint order (not the geometry) is what buries it",
+		})
+	}
+	return issues
+}
+
+func BodyOcclusionSep(value *BodyOcclusion) *[2]float64 { return &value.sep }
+
+const (
+	// bodyOccMeasureFloor is the fraction floor for the PROGRESS measure: the
+	// acceptance sum includes sub-threshold residues (so 0.45 → 0.30 counts as
+	// progress) but ignores numeric dust from hulls that merely graze.
+	bodyOccMeasureFloor = 0.01
+)

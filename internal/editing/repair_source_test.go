@@ -118,7 +118,7 @@ func TestMarkRepairable(t *testing.T) {
 	after := []model.Issue{
 		{Severity: model.SeverityWarning, Path: "b", Message: "needs a hand edit"},
 	}
-	got := editing.MarkRepairable(before, after)
+	got := diagnostics.MarkRepairable(before, after)
 	if !got[0].Repairable {
 		t.Error("vanished issue not marked repairable")
 	}

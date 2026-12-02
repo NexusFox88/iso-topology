@@ -167,7 +167,7 @@ func TestL2_PatchActionability(t *testing.T) {
 			if i := strings.Index(want, " — "); i >= 0 {
 				want = want[:i]
 			}
-			if !editing.OcclusionMessages(fresh)[want] {
+			if !diagnostics.OcclusionMessages(fresh)[want] {
 				cleared++
 			} else {
 				t.Logf("%s: patch did NOT clear %q", filepath.Base(f), want)

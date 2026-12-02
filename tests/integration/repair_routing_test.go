@@ -63,7 +63,7 @@ func TestRepairRouting_ClearsCrossing(t *testing.T) {
 		t.Fatal("repair should have acted")
 	}
 	after := diagnostics.Readability(doc)
-	if s := editing.RoutingDefectSum(after); s != 0 {
+	if s := diagnostics.RoutingDefectSum(after); s != 0 {
 		t.Fatalf("repair must zero the weighted routing-defect sum, still %.1f (tunnels=%d crossings=%d)",
 			s, after.Tunnels, after.Crossings)
 	}
@@ -130,9 +130,9 @@ func TestRepairRouting_RollsBackWithoutStrictWin(t *testing.T) {
 	if got := doc.Scene().Connectors[1].Routing; got == "orthogonal2" {
 		// Only legitimate if the upgrade genuinely improved the defect sum.
 		after := diagnostics.Readability(doc)
-		if editing.RoutingDefectSum(after) >= editing.RoutingDefectSum(before) {
+		if diagnostics.RoutingDefectSum(after) >= diagnostics.RoutingDefectSum(before) {
 			t.Fatalf("kept an upgrade with no strict win (defect sum %.1f → %.1f)",
-				editing.RoutingDefectSum(before), editing.RoutingDefectSum(after))
+				diagnostics.RoutingDefectSum(before), diagnostics.RoutingDefectSum(after))
 		}
 		return
 	}
@@ -193,7 +193,7 @@ func TestRepairGroupOverlaps_SeparatesGroupSiblings(t *testing.T) {
 		scene := doc.Scene()
 		rects, _, _ := render.BuildPlanModel(scenepkg.CloneSceneForEval(scene), doc.Theme, doc.Canvas)
 		n := 0
-		editing.WalkPartTree(scene.Parts, func(p *model.CompositePart) {
+		scenepkg.WalkPartTree(scene.Parts, func(p *model.CompositePart) {
 			if len(p.Parts) > 1 {
 				n += len(editing.SiblingCollisions(p.Parts, rects))
 			}
@@ -279,7 +279,7 @@ func TestRepairDemoSamples(t *testing.T) {
 		}
 		editing.RepairScene(doc)
 		after := diagnostics.Readability(doc)
-		if s := editing.RoutingDefectSum(after); s != 0 {
+		if s := diagnostics.RoutingDefectSum(after); s != 0 {
 			t.Errorf("%s: repair must zero the routing-defect sum, still %.1f (tunnels=%d crossings=%d)",
 				tc.dir, s, after.Tunnels, after.Crossings)
 		}

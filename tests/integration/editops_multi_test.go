@@ -6,6 +6,8 @@ import (
 
 	"github.com/MarkovWangRR/iso-topology/internal/editing"
 	"github.com/MarkovWangRR/iso-topology/internal/input"
+	layoutpkg "github.com/MarkovWangRR/iso-topology/internal/layout"
+	scenepkg "github.com/MarkovWangRR/iso-topology/internal/scene"
 )
 
 const multiFixture = `# multi-select fixture — keep this comment
@@ -57,14 +59,14 @@ func offsetsOf(t *testing.T, src string, ids ...string) map[string][3]float64 {
 	if err != nil {
 		t.Fatalf("parse: %v", err)
 	}
-	lowered := editing.ResolveLowered(doc)
+	lowered := layoutpkg.ResolveLowered(doc)
 	out := map[string][3]float64{}
 	for _, id := range ids {
 		p := lowered[id]
 		if p == nil {
 			t.Fatalf("part %q not in lowered scene", id)
 		}
-		x, y, z := editing.WorldXYZ(p)
+		x, y, z := scenepkg.WorldXYZ(p)
 		out[id] = [3]float64{x, y, z}
 	}
 	return out

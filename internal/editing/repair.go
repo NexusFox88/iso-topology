@@ -5,7 +5,6 @@ import (
 	"math"
 	"regexp"
 	"sort"
-	"strings"
 
 	"github.com/MarkovWangRR/iso-topology/internal/diagnostics"
 	"github.com/MarkovWangRR/iso-topology/internal/geometry"
@@ -23,13 +22,13 @@ func RepairAndReport(doc *model.Document) (iters int, fixed []string) {
 	if doc == nil {
 		return 0, nil
 	}
-	beforeOcc := OcclusionMessages(doc)
+	beforeOcc := diagnostics.OcclusionMessages(doc)
 	beforeRead := diagnostics.Readability(doc)
-	beforeContrast := ContrastIssueCount(doc)
+	beforeContrast := diagnostics.ContrastIssueCount(doc)
 	_, iters = RepairScene(doc)
-	afterOcc := OcclusionMessages(doc)
+	afterOcc := diagnostics.OcclusionMessages(doc)
 	afterRead := diagnostics.Readability(doc)
-	afterContrast := ContrastIssueCount(doc)
+	afterContrast := diagnostics.ContrastIssueCount(doc)
 	for msg := range beforeOcc {
 		if !afterOcc[msg] {
 			fixed = append(fixed, "cleared occlusion: "+msg)
@@ -52,33 +51,6 @@ func RepairAndReport(doc *model.Document) (iters int, fixed []string) {
 		fixed = append(fixed, fmt.Sprintf("rerouted: removed %d edge crossing(s)", d))
 	}
 	return iters, fixed
-}
-
-// ContrastIssueCount counts labels flagged below the text/fill contrast
-// threshold — the before/after metric for the contrast-repair pass.
-func ContrastIssueCount(doc *model.Document) int {
-	n := 0
-	for _, is := range diagnostics.VisualContrastIssues(doc) {
-		if strings.Contains(is.Message, "low contrast between top fill") {
-			n++
-		}
-	}
-	return n
-}
-
-// OcclusionMessages snapshots the current label/caption occlusions as a set,
-// trimmed to the defect phrase (before the em-dash rationale) so before/after
-// comparison is stable.
-func OcclusionMessages(doc *model.Document) map[string]bool {
-	out := map[string]bool{}
-	for _, is := range diagnostics.LabelOcclusionIssues(doc) {
-		msg := is.Message
-		if i := strings.Index(msg, " — "); i >= 0 {
-			msg = msg[:i]
-		}
-		out[msg] = true
-	}
-	return out
 }
 
 var neighbourOcclRe = regexp.MustCompile(`label "([^"]+)" is covered by node.*adjacent`)
@@ -360,7 +332,7 @@ func pushApart(cols []sibCollision) bool {
 // renders byte-for-byte as before.
 func repairGroupOverlaps(doc *model.Document, scene *model.Node, rects []geometry.PlanRect) bool {
 	var groups []*model.CompositePart
-	WalkPartTree(scene.Parts, func(p *model.CompositePart) {
+	scenepkg.WalkPartTree(scene.Parts, func(p *model.CompositePart) {
 		if len(p.Parts) > 1 {
 			groups = append(groups, p)
 		}
@@ -406,7 +378,7 @@ func repairGroupOverlaps(doc *model.Document, scene *model.Node, rects []geometr
 // exactly.
 func SnapshotOffsetsDeep(parts []*model.CompositePart) []*model.WorldPoint {
 	var out []*model.WorldPoint
-	WalkPartTree(parts, func(p *model.CompositePart) {
+	scenepkg.WalkPartTree(parts, func(p *model.CompositePart) {
 		if p.Offset != nil {
 			o := *p.Offset
 			out = append(out, &o)
@@ -420,23 +392,12 @@ func SnapshotOffsetsDeep(parts []*model.CompositePart) []*model.WorldPoint {
 // restoreOffsetsDeep writes a snapshotOffsetsDeep copy back (same DFS order).
 func restoreOffsetsDeep(parts []*model.CompositePart, saved []*model.WorldPoint) {
 	i := 0
-	WalkPartTree(parts, func(p *model.CompositePart) {
+	scenepkg.WalkPartTree(parts, func(p *model.CompositePart) {
 		if i < len(saved) {
 			p.Offset = saved[i]
 		}
 		i++
 	})
-}
-
-// WalkPartTree visits every part under the given slice, depth-first.
-func WalkPartTree(parts []*model.CompositePart, fn func(*model.CompositePart)) {
-	for _, p := range parts {
-		if p == nil {
-			continue
-		}
-		fn(p)
-		WalkPartTree(p.Parts, fn)
-	}
 }
 
 // nudge adds a world (dx,dy) delta to a part's offset, creating it if absent.

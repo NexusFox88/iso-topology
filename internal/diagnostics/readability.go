@@ -1,6 +1,8 @@
 package diagnostics
 
 import (
+	"strings"
+
 	model "github.com/MarkovWangRR/iso-topology/internal/model"
 )
 
@@ -73,4 +75,31 @@ func Readability(doc *model.Document) ReadabilityReport {
 		WLength*r.Length
 	r.Score = 1.0 / (1.0 + r.Cost)
 	return r
+}
+
+// ContrastIssueCount counts labels flagged below the text/fill contrast
+// threshold — the before/after metric for the contrast-repair pass.
+func ContrastIssueCount(doc *model.Document) int {
+	n := 0
+	for _, is := range VisualContrastIssues(doc) {
+		if strings.Contains(is.Message, "low contrast between top fill") {
+			n++
+		}
+	}
+	return n
+}
+
+// OcclusionMessages snapshots the current label/caption occlusions as a set,
+// trimmed to the defect phrase (before the em-dash rationale) so before/after
+// comparison is stable.
+func OcclusionMessages(doc *model.Document) map[string]bool {
+	out := map[string]bool{}
+	for _, is := range LabelOcclusionIssues(doc) {
+		msg := is.Message
+		if i := strings.Index(msg, " — "); i >= 0 {
+			msg = msg[:i]
+		}
+		out[msg] = true
+	}
+	return out
 }

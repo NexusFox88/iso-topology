@@ -10,10 +10,12 @@ import (
 
 	"github.com/MarkovWangRR/iso-topology/internal/d2input"
 	"github.com/MarkovWangRR/iso-topology/internal/diagnostics"
+	"github.com/MarkovWangRR/iso-topology/internal/geometry"
 	"github.com/MarkovWangRR/iso-topology/internal/input"
 	model "github.com/MarkovWangRR/iso-topology/internal/model"
 	"github.com/MarkovWangRR/iso-topology/internal/render"
 	"github.com/MarkovWangRR/iso-topology/internal/routing"
+	"github.com/MarkovWangRR/iso-topology/yamledit"
 	yaml "gopkg.in/yaml.v3"
 )
 
@@ -396,4 +398,84 @@ func flowMappingEnd(src string, start int) (int, error) {
 		}
 	}
 	return start, fmt.Errorf("unterminated connector mapping")
+}
+
+// rerouteMovedConnectors gives obstacle avoidance to the edges touching a
+// just-moved node (the Studio drag → auto-route behaviour). For each connector
+// on movedID whose straight line now tunnels another node, it computes an
+// avoiding orthogonal route with the scorecard kernel and writes
+// `routing: orthogonal` + interior `waypoints` to that connector. Edges that
+// are already clear — or that can't be cleared — are left untouched, so a
+// default straight edge only becomes routed when a move actually creates a
+// collision. Non-yaml formats are returned unchanged.
+func rerouteMovedConnectors(format string, src []byte, movedID string) []byte {
+	if format == "d2" {
+		return src
+	}
+	doc, err := input.LoadInput(context.Background(), format, src, d2input.LayoutDagre)
+	if err != nil {
+		return src
+	}
+	scene := doc.Scene()
+	if scene == nil {
+		return src
+	}
+	rects, byID, _ := render.BuildPlanModelOpt(scene, doc.Theme, doc.Canvas, false)
+	var leaves []geometry.PlanRect
+	for _, r := range rects {
+		if !r.Container {
+			leaves = append(leaves, r)
+		}
+	}
+	out := string(src)
+	for ci, c := range scene.Connectors {
+		if c == nil || len(c.Waypoints3D) > 0 {
+			continue
+		}
+		fromID, toID := model.ConnectorTarget(c.From), model.ConnectorTarget(c.To)
+		if fromID != movedID && toID != movedID {
+			continue
+		}
+		fr, okF := byID[fromID]
+		to, okT := byID[toID]
+		if !okF || !okT {
+			continue
+		}
+		ez := geometry.EdgeZLevel(fr, to)
+		// Inflate obstacles by a clearance margin so routes are pushed to keep
+		// a visible gap (a route that merely grazes a face is not "avoiding").
+		obstacles := routing.InflatePlanRects(leaves, 12)
+		straight := [][2]float64{{fr.X + fr.W/2, fr.Y + fr.D/2}, {to.X + to.W/2, to.Y + to.D/2}}
+		if routing.RouteTunnels(straight, fromID, toID, ez, obstacles) == 0 {
+			continue // already clear — leave the edge as the author drew it
+		}
+		route := routing.AvoidingPlanRoute(fr, to, obstacles)
+		if routing.RouteTunnels(route, fromID, toID, ez, obstacles) > 0 {
+			continue // no candidate clears it — don't write a still-broken detour
+		}
+		var wps [][2]float64
+		for _, p := range route[1 : len(route)-1] {
+			if len(wps) > 0 && math.Abs(wps[len(wps)-1][0]-p[0]) < 0.5 && math.Abs(wps[len(wps)-1][1]-p[1]) < 0.5 {
+				continue // drop coincident corners
+			}
+			wps = append(wps, p)
+		}
+		if len(wps) == 0 {
+			continue
+		}
+		line := yamledit.FindConnectorLine(out, ci)
+		if line < 0 {
+			continue
+		}
+		if o2, ok := yamledit.SetField(out, line, []string{"routing"}, "orthogonal"); ok {
+			out = o2
+		}
+		if line = yamledit.FindConnectorLine(out, ci); line < 0 {
+			continue
+		}
+		if o2, ok := yamledit.UpsertInlineList(out, line, "waypoints", wps); ok {
+			out = o2
+		}
+	}
+	return []byte(out)
 }

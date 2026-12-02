@@ -97,6 +97,15 @@ without rendering SVG. It verifies observation parity, request isolation, and
 unchanged authored connectors. Golden, provenance, attachment, route crowding,
 and Studio tests still cover the complete submitted-output pipeline.
 
+## Diagnostic and editing contracts
+
+`go test ./internal/diagnostics -run 'Test(IssueClassification|RepairObservations)'`
+checks distinct issue matching semantics and confirms that repair observations
+do not bake layout, offsets, styles, or routes into authored data. Existing
+repair rejection, source persistence, atomic batch-edit, and fuzz suites remain
+the acceptance gates for candidate changes and rollback. No golden or public
+API fixture should be updated for a responsibility-only refactor.
+
 ## Architecture contracts
 
 `tests/architecture` enforces the direction of internal dependencies. Layout and

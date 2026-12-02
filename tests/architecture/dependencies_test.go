@@ -30,7 +30,7 @@ func TestInternalDependencyDirection(t *testing.T) {
 		"routing":     "model geometry scene style typography quality",
 		"render":      "model geometry scene style typography quality svgdoc layout routing",
 		"diagnostics": "model geometry scene style typography quality svgdoc layout routing render input catalog d2input",
-		"editing":     "model geometry scene style typography quality svgdoc layout routing render input catalog d2input diagnostics",
+		"editing":     "model geometry scene style typography quality layout routing render input catalog d2input diagnostics",
 		"engine":      "model geometry scene style typography quality svgdoc layout routing render input catalog d2input diagnostics editing",
 	}
 	const prefix = "github.com/MarkovWangRR/iso-topology/"
@@ -58,6 +58,9 @@ func TestInternalDependencyDirection(t *testing.T) {
 			}
 			if imported == strings.TrimSuffix(prefix, "/") || strings.HasPrefix(imported, prefix+"cmd/") {
 				t.Errorf("%s: internal domain must not import public facade or command %s", path, imported)
+			}
+			if owner == "diagnostics" && imported == prefix+"yamledit" {
+				t.Errorf("%s: diagnostics must observe data, not perform source edits", path)
 			}
 			if !strings.HasPrefix(imported, prefix+"internal/") {
 				continue

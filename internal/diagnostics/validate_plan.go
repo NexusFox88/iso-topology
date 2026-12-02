@@ -158,3 +158,72 @@ func rectCovers(outer, inner planBox) bool {
 	return outer.x0 <= inner.x0+eps && outer.y0 <= inner.y0+eps &&
 		outer.x1+eps >= inner.x1 && outer.y1+eps >= inner.y1
 }
+
+// ContainerFitIssues warns when a child's EFFECTIVE footprint exceeds 90% of a
+// fixed-size parent container on either axis — the "child bursting its tray /
+// child nearly as big as its parent" defect. It reads the authored tree (auto
+// containers have no fixed size yet) and uses partFootprint, so a clamped shape
+// like a cloud (rendered floor 200×140) is measured at its true drawn size, not
+// its smaller authored geom.
+func ContainerFitIssues(doc *model.Document) []model.Issue {
+	if doc == nil {
+		return nil
+	}
+	var issues []model.Issue
+	for nodeID, n := range doc.Nodes {
+		if n == nil || n.Shape != "composite" {
+			continue
+		}
+		walkContainerFit(n.Parts, fmt.Sprintf("nodes.%s", nodeID), &issues)
+	}
+	return issues
+}
+
+func walkContainerFit(parts []*model.CompositePart, path string, issues *[]model.Issue) {
+	for i, p := range parts {
+		if p == nil {
+			continue
+		}
+		ppath := fmt.Sprintf("%s.parts[%d]", path, i)
+		if p.ID != "" {
+			ppath = fmt.Sprintf("%s.parts[%s]", path, p.ID)
+		}
+		// A fixed-size container is one the author pinned with geom.w and/or d.
+		if model.IsContainerShape(p.Shape) && p.Geom != nil && (p.Geom.W > 0 || p.Geom.D > 0) {
+			pid := p.ID
+			if pid == "" {
+				pid = p.Shape
+			}
+			for _, ch := range p.Parts {
+				if ch == nil || ch.ID == "" {
+					continue
+				}
+				cw, cd := scene.PartFootprint(ch) // effective (clamped) footprint
+				if p.Geom.W > 0 && cw > containerFitLimit*p.Geom.W {
+					*issues = append(*issues, model.Issue{
+						Severity: model.SeverityWarning,
+						Path:     ppath,
+						Message: fmt.Sprintf("child %q is %.0f wide, over %.0f%% of fixed container %q (%.0f wide) — it bursts the slab; enlarge the container or shrink the child",
+							ch.ID, cw, containerFitLimit*100, pid, p.Geom.W),
+						Suggest: "give the container a larger geom.w/d, or shrink the child / drop its explicit size so the container auto-sizes",
+					})
+				}
+				if p.Geom.D > 0 && cd > containerFitLimit*p.Geom.D {
+					*issues = append(*issues, model.Issue{
+						Severity: model.SeverityWarning,
+						Path:     ppath,
+						Message: fmt.Sprintf("child %q is %.0f deep, over %.0f%% of fixed container %q (%.0f deep) — it bursts the slab; enlarge the container or shrink the child",
+							ch.ID, cd, containerFitLimit*100, pid, p.Geom.D),
+						Suggest: "give the container a larger geom.w/d, or shrink the child / drop its explicit size so the container auto-sizes",
+					})
+				}
+			}
+		}
+		if len(p.Parts) > 0 {
+			walkContainerFit(p.Parts, ppath, issues)
+		}
+	}
+}
+
+// A fixed-size container warns when a single child exceeds this fraction.
+const containerFitLimit = 0.90

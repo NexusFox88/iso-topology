@@ -281,7 +281,7 @@ func TestReparentPreservesElevatedGridWorldPositions(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		if parent := editing.ParentOf(moved, "a"); parent != dest {
+		if parent := scene.ParentOf(moved, "a"); parent != dest {
 			t.Fatalf("moved node into %q, requested %q", parent, dest)
 		}
 		got := positions(out)

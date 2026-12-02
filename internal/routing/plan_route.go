@@ -246,3 +246,74 @@ func RouteTunnels(pts [][2]float64, srcID, tgtID string, routeZ float64, obstacl
 	}
 	return n
 }
+
+// InflatePlanRects grows each footprint by m on every side (x/y only — z-floor
+// stays) so routing keeps a visible clearance instead of grazing a face.
+func InflatePlanRects(rs []geometry.PlanRect, m float64) []geometry.PlanRect {
+	out := make([]geometry.PlanRect, len(rs))
+	for i, r := range rs {
+		out[i] = r
+		out[i].X, out[i].Y = r.X-m, r.Y-m
+		out[i].W, out[i].D = r.W+2*m, r.D+2*m
+	}
+	return out
+}
+
+// AvoidingPlanRoute returns the orthogonal route between two footprints that least
+// tunnels the obstacles: the normal staircases PLUS detour candidates whose
+// cross-leg runs in a clear lane just beyond the obstacle cluster (so the route
+// goes AROUND it, not through it). Cost ranks by tunnelling, then bends/length.
+func AvoidingPlanRoute(fr, to geometry.PlanRect, obstacles []geometry.PlanRect) [][2]float64 {
+	ez := geometry.EdgeZLevel(fr, to)
+	cands := PlanRouteCandidates(fr, to)
+
+	var obs []geometry.PlanRect
+	for _, r := range obstacles {
+		if r.Id == fr.Id || r.Id == to.Id || r.H <= geometry.PlanThinH || !geometry.SameFloor(ez, r) || geometry.EnclosesBoth(r, fr, to) {
+			continue
+		}
+		obs = append(obs, r)
+	}
+	if len(obs) > 0 {
+		minX, minY := math.Inf(1), math.Inf(1)
+		maxX, maxY := math.Inf(-1), math.Inf(-1)
+		for _, r := range obs {
+			minX, minY = math.Min(minX, r.X), math.Min(minY, r.Y)
+			maxX, maxY = math.Max(maxX, r.X+r.W), math.Max(maxY, r.Y+r.D)
+		}
+		const mgn = 16.0
+		fcx, fcy := fr.X+fr.W/2, fr.Y+fr.D/2
+		tcx, tcy := to.X+to.W/2, to.Y+to.D/2
+		// vertical detours: exit along y to a clear lane above/below, cross, return
+		for _, laneY := range []float64{minY - mgn, maxY + mgn} {
+			sy, ey := fr.Y, to.Y
+			if laneY > fcy {
+				sy = fr.Y + fr.D
+			}
+			if laneY > tcy {
+				ey = to.Y + to.D
+			}
+			cands = append(cands, [][2]float64{{fcx, sy}, {fcx, laneY}, {tcx, laneY}, {tcx, ey}})
+		}
+		// horizontal detours: exit along x to a clear lane left/right, cross, return
+		for _, laneX := range []float64{minX - mgn, maxX + mgn} {
+			sx, ex := fr.X, to.X
+			if laneX > fcx {
+				sx = fr.X + fr.W
+			}
+			if laneX > tcx {
+				ex = to.X + to.W
+			}
+			cands = append(cands, [][2]float64{{sx, fcy}, {laneX, fcy}, {laneX, tcy}, {ex, tcy}})
+		}
+	}
+
+	best := cands[0]
+	bestCost := RouteCost(best, fr, to, obstacles, nil)
+	for _, c := range cands[1:] {
+		if cost := RouteCost(c, fr, to, obstacles, nil); cost < bestCost {
+			best, bestCost = c, cost
+		}
+	}
+	return best
+}

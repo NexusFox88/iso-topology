@@ -13,8 +13,8 @@ changing code. For a development setup, see [CONTRIBUTING.md](CONTRIBUTING.md).
 | Scene lowering and layout | `internal/scene/`, `internal/layout/` |
 | SVG/HTML, interaction, paint order | `internal/render/`; `connectors.go`, `labels.go`, `spatial_painter.go` |
 | Connector routing, visibility, label placement | `internal/routing/`; `iso_scene.go`, `iso_route.go`, `plan_route.go` |
-| Validation and observed-output diagnostics | `internal/diagnostics/` |
-| Repair, composition, source edits, field schemas | `internal/editing/`, `yamledit/` |
+| Validation and observed-output diagnostics | `internal/diagnostics/`; `validate*.go`, `route_quality.go`, `issuediff.go` |
+| Repair, composition, source edits, field schemas | `internal/editing/`; `editops.go`, `move.go`, `structure.go`, `set_field.go`, `field_schema.go`; `yamledit/` |
 | Render reports with repair suggestions | `internal/engine/` (coordination only) |
 | Shared geometry, text, route quality | `internal/geometry/`, `internal/typography/`, `internal/quality/` |
 | Capability catalog and SVG inspection | `internal/catalog/`, `internal/svgdoc/` |
@@ -70,6 +70,13 @@ An `IsoRouter` owns one request; process its connectors in authored order so
 fan-out and crossing costs see the same earlier routes. Observation flags must
 never change the final drawable path. Share internal contracts through the lowest
 responsible owner; do not introduce reverse imports or duplicate implementations.
+Diagnostics owns read-only observations and issue classification. Editing owns
+candidate mutations, acceptance/rollback, and source persistence. Diagnostics
+must not import `yamledit`; editing must not inspect SVG directly. Use
+`scene/tree.go` for shared traversal, ancestry, and offset reads.
+`DiffIssues` matches path/message with duplicate counts; `MarkRepairable` matches
+severity/path/message membership. Do not unify these different contracts.
+
 Keep authored model flags private. Internal state accessors preserve the public
 struct shape; they are not new facade exports. `internal/model` deliberately
 retains the package name `isotopo` to preserve strict-decoder error text; import

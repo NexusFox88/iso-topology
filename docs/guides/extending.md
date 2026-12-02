@@ -19,7 +19,7 @@ interface; implementations and domain tests live in the corresponding
    `D2ShapeCatalog`. For a native-only shape, update the corresponding native
    capability entry in `internal/catalog/capabilities.go`.
 4. Run `go run ./cmd/isotopo capabilities` and check the accepted tokens.
-   Studio's `ShapeOptions()` in `internal/editing/fields.go` is derived from
+   Studio's `ShapeOptions()` in `internal/editing/field_schema.go` is derived from
    capabilities; do not introduce a second hand-maintained shape list.
 5. Check `ShapeClass()` in the same file so the editor exposes only meaningful
    color controls. Add the picker glyph to `studio/studio.js`'s `optGlyph`.
@@ -59,8 +59,8 @@ Use the ownership conventions in `internal/scene/resolved_scene.go`.
 
 ## Expose a field in Studio
 
-The detail editor is schema-driven. Add a `Field` to `nodeSchema(shape)`,
-`edgeSchema()`, or `canvasSchema()` in `internal/editing/fields.go`.
+The detail editor is schema-driven. Add a `Field` to `NodeSchema(shape)`,
+`edgeSchema()`, or `canvasSchema()` in `internal/editing/field_schema.go`.
 
 - Specify its dotted YAML `Path`, label, description, type, and grouping.
 - Keep controls appropriate to the shape; a control should affect its output.
@@ -114,7 +114,7 @@ intentional visual change, update only the relevant fixture and review it.
 | Shape geometry | `iso25d/shapes.go` and shape implementations | Capability catalog, shape class, Studio glyph |
 | Accepted shape picker options | `CapabilityReport()` | Derived by `ShapeOptions()`, not duplicated |
 | DSL fields | `internal/model/dsl.go` | Validation, field schemas, generated JSON Schema |
-| Detail editor | `internal/editing/fields.go` | Localization, Studio glyphs, source surgery |
+| Detail editor | `internal/editing/field_schema.go` and `fields.go` | Schema definitions, effective values, localization, source surgery |
 | Icons | `iso25d/brand_icons.go` | Capability discovery and generated icon index |
 | Studio HTTP behavior | `cmd/isotopo/serve.go` | Real-browser regression suite |
 | Public Go surface | Root `api_*.go` | External client checks in `tests/compat/` |

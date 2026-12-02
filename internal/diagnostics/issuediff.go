@@ -52,3 +52,27 @@ func DiffIssues(before, after []model.Issue) IssueDiff {
 
 	return diff
 }
+
+// MarkRepairable flags every issue in `before` that no longer appears in
+// `after` (the validation of a repaired clone) as auto-repairable, so agents
+// and humans can tell "this warning will be fixed by `isotopo repair --write`
+// (and is already auto-fixed at render time)" apart from issues that need a
+// hand edit. Matching is exact on severity+path+message.
+func MarkRepairable(before, after []model.Issue) []model.Issue {
+	remaining := make(map[string]bool, len(after))
+	for _, is := range after {
+		remaining[issueKey(is)] = true
+	}
+	out := make([]model.Issue, len(before))
+	for i, is := range before {
+		if !remaining[issueKey(is)] {
+			is.Repairable = true
+		}
+		out[i] = is
+	}
+	return out
+}
+
+func issueKey(is model.Issue) string {
+	return string(is.Severity) + "\x00" + is.Path + "\x00" + is.Message
+}

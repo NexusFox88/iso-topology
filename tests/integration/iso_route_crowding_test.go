@@ -219,7 +219,7 @@ func TestIsoRouteCrowdingRepairAndConsumers(t *testing.T) {
 		t.Fatal("automatic elbow failed to clear visible overlap")
 	}
 	after, report := engine.RenderSceneWithReport(d)
-	if len(after.IsoRouteCrowding.Conflicts) != 0 || !editing.IsoCrowdingRouteQuality(before, after) || !diagnostics.SceneVisualDefects(d.Scene(), d.Theme, d.Canvas).NoWorseThan(defects) {
+	if len(after.IsoRouteCrowding.Conflicts) != 0 || !diagnostics.IsoCrowdingRouteQuality(before, after) || !diagnostics.SceneVisualDefects(d.Scene(), d.Theme, d.Canvas).NoWorseThan(defects) {
 		t.Fatal("repair did not preserve quality")
 	}
 	for _, v := range report.Defects {
@@ -233,7 +233,7 @@ func TestIsoRouteCrowdingRepairAndConsumers(t *testing.T) {
 	expanded := after
 	root, _ := svgdoc.FindRootSVG(expanded.SVG)
 	expanded.SVG = strings.Replace(expanded.SVG, root.Tag(), svgdoc.ReplaceAttr(root.Tag(), "viewBox", "0 0 2000 2000"), 1)
-	if editing.IsoCrowdingRouteQuality(before, expanded) {
+	if diagnostics.IsoCrowdingRouteQuality(before, expanded) {
 		t.Fatal("larger export frame counted as unchanged quality")
 	}
 
@@ -293,7 +293,7 @@ func TestIsoRouteCrowdingRejectsMisleadingWin(t *testing.T) {
 	if len(after.IsoRouteCrowding.Conflicts) >= len(before.IsoRouteCrowding.Conflicts) {
 		t.Fatal("fixture must tempt a count-only optimizer")
 	}
-	if editing.IsoCrowdingRouteQuality(before, after) {
+	if diagnostics.IsoCrowdingRouteQuality(before, after) {
 		t.Fatal("accepted a much longer route with changed endpoint/arrow")
 	}
 	d.Scene().Connectors[1].Elbow = ""
@@ -338,7 +338,7 @@ func TestIsoRouteCrowdingPerturbationSafety(t *testing.T) {
 		}
 		if acted {
 			changed++
-			if !editing.IsoCrowdingRouteQuality(before, after) || len(after.IsoRouteCrowding.Conflicts) >= len(before.IsoRouteCrowding.Conflicts) {
+			if !diagnostics.IsoCrowdingRouteQuality(before, after) || len(after.IsoRouteCrowding.Conflicts) >= len(before.IsoRouteCrowding.Conflicts) {
 				t.Fatalf("case %d violated accepted quality", i)
 			}
 		} else {
@@ -371,7 +371,7 @@ func TestIsoRouteCrowdingCannotTradeOverlapForRemoteCrossing(t *testing.T) {
 	raw, _ := json.Marshal(d)
 	d.Scene().Connectors[1].Elbow = "yFirst"
 	after := render.RenderSceneObserved(d, true)
-	if len(after.IsoRouteCrowding.Conflicts) >= len(before.IsoRouteCrowding.Conflicts) || !editing.IsoCrowdingRouteQuality(before, after) {
+	if len(after.IsoRouteCrowding.Conflicts) >= len(before.IsoRouteCrowding.Conflicts) || !diagnostics.IsoCrowdingRouteQuality(before, after) {
 		t.Fatal("fixture must tempt the previous route-quality gate")
 	}
 	if routing.IsoCrowdingDefects(after.IsoRouteCrowding).NoWorseThan(routing.IsoCrowdingDefects(before.IsoRouteCrowding)) {

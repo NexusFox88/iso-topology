@@ -1,6 +1,7 @@
 package isotopo
 
 import (
+	diagnostics "github.com/MarkovWangRR/iso-topology/internal/diagnostics"
 	editing "github.com/MarkovWangRR/iso-topology/internal/editing"
 )
 
@@ -58,7 +59,7 @@ func LocalizeFields(fs []Field, lang string) []Field { return editing.LocalizeFi
 // (and is already auto-fixed at render time)" apart from issues that need a
 // hand edit. Matching is exact on severity+path+message.
 func MarkRepairable(before []Issue, after []Issue) []Issue {
-	return editing.MarkRepairable(before, after)
+	return diagnostics.MarkRepairable(before, after)
 }
 
 // RenderSource validates and renders a DSL document to one topology SVG. Parse

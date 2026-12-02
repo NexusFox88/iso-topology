@@ -3,6 +3,7 @@ package editing_test
 import (
 	"testing"
 
+	diagnosticspkg "github.com/MarkovWangRR/iso-topology/internal/diagnostics"
 	"github.com/MarkovWangRR/iso-topology/internal/editing"
 	model "github.com/MarkovWangRR/iso-topology/internal/model"
 )
@@ -31,11 +32,11 @@ func TestRepairContrastLiftsLabel(t *testing.T) {
 			},
 		},
 	}
-	if got := editing.ContrastIssueCount(low); got == 0 {
+	if got := diagnosticspkg.ContrastIssueCount(low); got == 0 {
 		t.Fatal("test setup: expected a sub-threshold label before repair")
 	}
 	editing.RepairScene(low)
-	if got := editing.ContrastIssueCount(low); got != 0 {
+	if got := diagnosticspkg.ContrastIssueCount(low); got != 0 {
 		t.Errorf("after repair still %d low-contrast label(s); want 0", got)
 	}
 

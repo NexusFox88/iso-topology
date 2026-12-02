@@ -4,8 +4,10 @@ import (
 	"fmt"
 	"math"
 
+	"github.com/MarkovWangRR/iso-topology/internal/diagnostics"
 	"github.com/MarkovWangRR/iso-topology/internal/input"
 	model "github.com/MarkovWangRR/iso-topology/internal/model"
+	"github.com/MarkovWangRR/iso-topology/internal/scene"
 )
 
 // RepairSource runs the projection-repair loop (RepairScene) against the
@@ -137,8 +139,8 @@ func diffRepairParts(base, repaired []*model.CompositePart, ops *[]EditOp) {
 		if b.ID != "" && b.ID == r.ID {
 			fields := map[string]string{}
 
-			bx, by, bz := offsetOf(b)
-			rx, ry, rz := offsetOf(r)
+			bx, by, bz := scene.WorldXYZ(b)
+			rx, ry, rz := scene.WorldXYZ(r)
 			if !feq(bx, rx) {
 				fields["offset.wx"] = fnum(rx)
 			}
@@ -172,13 +174,6 @@ func diffRepairParts(base, repaired []*model.CompositePart, ops *[]EditOp) {
 	}
 }
 
-func offsetOf(p *model.CompositePart) (x, y, z float64) {
-	if p.Offset != nil {
-		return p.Offset.WX, p.Offset.WY, p.Offset.WZ
-	}
-	return 0, 0, 0
-}
-
 func textColorOf(p *model.CompositePart) string {
 	if p.Style != nil && p.Style.Text != nil {
 		return p.Style.Text.Color
@@ -188,26 +183,29 @@ func textColorOf(p *model.CompositePart) string {
 
 func feq(a, b float64) bool { return math.Abs(a-b) < 1e-9 }
 
-// MarkRepairable flags every issue in `before` that no longer appears in
-// `after` (the validation of a repaired clone) as auto-repairable, so agents
-// and humans can tell "this warning will be fixed by `isotopo repair --write`
-// (and is already auto-fixed at render time)" apart from issues that need a
-// hand edit. Matching is exact on severity+path+message.
-func MarkRepairable(before, after []model.Issue) []model.Issue {
-	remaining := make(map[string]bool, len(after))
-	for _, is := range after {
-		remaining[issueKey(is)] = true
+// ApplyPatch applies a patch to the document in place, returning whether it hit
+// a target. Patch targets match by part id or label.
+func ApplyPatch(doc *model.Document, p diagnostics.Patch) bool {
+	if doc == nil {
+		return false
 	}
-	out := make([]model.Issue, len(before))
-	for i, is := range before {
-		if !remaining[issueKey(is)] {
-			is.Repairable = true
+	var target *model.CompositePart
+	scene.WalkParts(doc, func(part *model.CompositePart) {
+		if target == nil && (part.ID == p.Target || part.Label == p.Target) {
+			target = part
 		}
-		out[i] = is
+	})
+	if target == nil {
+		return false
 	}
-	return out
-}
-
-func issueKey(is model.Issue) string {
-	return string(is.Severity) + "\x00" + is.Path + "\x00" + is.Message
+	switch p.Field {
+	case "layout.padding":
+		if target.Layout == nil {
+			target.Layout = &model.Layout{}
+		}
+		v := p.Value
+		target.Layout.Padding = &v
+		return true
+	}
+	return false
 }

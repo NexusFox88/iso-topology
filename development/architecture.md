@@ -104,6 +104,44 @@ Small emitters with the same lifecycle share a file. Different solvers retain
 separate files when they have distinct geometry, budgets, or acceptance rules;
 file count alone is not a reason to merge them.
 
+## Diagnostics and editing navigation
+
+Diagnostics observes authored or submitted data and classifies the result.
+Editing chooses a candidate change, measures it through diagnostics, accepts or
+rolls it back, and persists accepted changes through source-preserving edits.
+Read-only routing attribution and before/after quality checks live in
+`diagnostics/route_quality.go`; they must not write source or mutate the model.
+
+| Work | Owner |
+| --- | --- |
+| Validation orchestration and document-level contracts | `diagnostics/validate.go` |
+| Part values, dimensions, shapes, and anchor validation | `diagnostics/validate_values.go` |
+| Contrast and label readability | `diagnostics/validate_visual.go` |
+| Unsupported shape styling, rounded sides, style consistency | `diagnostics/validate_style.go` |
+| Nesting, out-degree, and connector tiers | `diagnostics/validate_topology.go` |
+| Footprint overlap and fixed-container fit | `diagnostics/validate_plan.go` |
+| Occlusion observations and their progress measure | `diagnostics/occlusion.go` |
+| Issue differences and repairability classification | `diagnostics/issuediff.go` |
+| Edit dispatch, parse-safety guard, preview orchestration | `editing/editops.go` |
+| Movement/freezing, structural edits, field writes | `editing/move.go`, `structure.go`, `set_field.go` |
+| Route edits and moved-node rerouting persistence | `editing/route_edit.go` |
+| Field definitions vs. authored/effective values | `editing/field_schema.go` vs. `fields.go` |
+| Repair pass order and accepted mutations | `editing/repair.go`, `repair_*.go` |
+| Source repair persistence and explicit patches | `editing/repair_source.go` |
+
+`scene/tree.go` supplies shared subtree membership, traversal, ancestry, and
+world-offset reads. `layout.ResolveLowered` solves geometry on a clone. Editing
+uses these existing scene/layout contracts instead of maintaining a second
+coordinate model. Moved-node route search is in `routing.AvoidingPlanRoute`;
+editing retains the decision about whether and how to persist its waypoints.
+
+Two superficially similar issue comparisons intentionally remain distinct:
+`DiffIssues` compares path/message multisets, ignoring severity; `MarkRepairable`
+checks severity/path/message membership, preserves existing repairability flags,
+and returns a copy. Their original duplicate and empty-slice semantics are
+covered by regression tests. Repair candidate eligibility is shared, but each
+repair pass retains its own stricter gates, budgets, and rollback rules.
+
 ## Follow a scene
 
 1. `input` builds a `model.Document` from YAML, JSON, or D2. Theme resolution uses

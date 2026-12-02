@@ -14,10 +14,6 @@ const (
 	// and pushes again until the fixpoint, so a deep burial clears over a few
 	// iterations instead of one violent shove.
 	bodyOccStep = 40.0
-	// bodyOccMeasureFloor is the fraction floor for the PROGRESS measure: the
-	// acceptance sum includes sub-threshold residues (so 0.45 → 0.30 counts as
-	// progress) but ignores numeric dust from hulls that merely graze.
-	bodyOccMeasureFloor = 0.01
 )
 
 // RepairBodyOcclusion runs one measured push round against the scene's
@@ -40,7 +36,7 @@ func RepairBodyOcclusion(doc *model.Document, scene *model.Node) bool {
 	}
 	defectsBefore := diagnostics.SceneVisualDefects(scene, doc.Theme, doc.Canvas)
 	costBefore := diagnostics.Readability(doc).Cost
-	fracBefore := BodyOccTotalFrac(scene, doc.Theme, doc.Canvas)
+	fracBefore := diagnostics.BodyOccTotalFrac(scene, doc.Theme, doc.Canvas)
 	saved := SnapshotOffsetsDeep(scene.Parts)
 
 	pushed := map[*model.CompositePart]bool{}
@@ -66,7 +62,7 @@ func RepairBodyOcclusion(doc *model.Document, scene *model.Node) bool {
 			o := *act.Offset
 			base = &o
 		}
-		cur := BodyOccTotalFrac(scene, doc.Theme, doc.Canvas)
+		cur := diagnostics.BodyOccTotalFrac(scene, doc.Theme, doc.Canvas)
 		improved := false
 		for _, k := range [...]float64{1, 2, 4, 8, 16} {
 			act.Offset = nil
@@ -75,7 +71,7 @@ func RepairBodyOcclusion(doc *model.Document, scene *model.Node) bool {
 				act.Offset = &o
 			}
 			nudge(act, dx*bodyOccStep*k, dy*bodyOccStep*k)
-			if BodyOccTotalFrac(scene, doc.Theme, doc.Canvas) < cur-1e-9 &&
+			if diagnostics.BodyOccTotalFrac(scene, doc.Theme, doc.Canvas) < cur-1e-9 &&
 				diagnostics.Readability(doc).Cost <= costBefore+1e-9 &&
 				diagnostics.SceneVisualDefects(scene, doc.Theme, doc.Canvas).NoWorseThan(defectsBefore) {
 				improved = true
@@ -93,25 +89,13 @@ func RepairBodyOcclusion(doc *model.Document, scene *model.Node) bool {
 		return false
 	}
 
-	fracAfter := BodyOccTotalFrac(scene, doc.Theme, doc.Canvas)
+	fracAfter := diagnostics.BodyOccTotalFrac(scene, doc.Theme, doc.Canvas)
 	if fracAfter >= fracBefore-1e-9 || diagnostics.Readability(doc).Cost > costBefore+1e-9 ||
 		!diagnostics.SceneVisualDefects(scene, doc.Theme, doc.Canvas).NoWorseThan(defectsBefore) {
 		restoreOffsetsDeep(scene.Parts, saved)
 		return false
 	}
 	return true
-}
-
-// BodyOccTotalFrac is the progress measure: the sum of covered-silhouette
-// fractions over every pair above the measurement floor. Measuring each
-// candidate reveals sub-threshold progress that a bare defect COUNT misses;
-// the separate defect gate prevents trading it for a different visible fault.
-func BodyOccTotalFrac(scene *model.Node, theme *model.Theme, canvas *model.Canvas) float64 {
-	total := 0.0
-	for _, oc := range diagnostics.BodyOcclusionsInNode(scene, theme, canvas, bodyOccMeasureFloor) {
-		total += oc.Frac
-	}
-	return total
 }
 
 // bodyOccPushDir maps the screen-space separation vector (bounds centre of
@@ -143,29 +127,13 @@ func bodyOccPushDir(sep [2]float64) (float64, float64) {
 // moves the hidden node relative to its occluder exactly.
 func BodyOccActuator(parts []*model.CompositePart, hidden, occluder string) *model.CompositePart {
 	for _, p := range parts {
-		if p == nil || !partTreeHasID(p, hidden) {
+		if p == nil || !scenepkg.ContainsPart(p, hidden) {
 			continue
 		}
-		if partTreeHasID(p, occluder) {
+		if scenepkg.ContainsPart(p, occluder) {
 			return BodyOccActuator(p.Parts, hidden, occluder)
 		}
 		return p
 	}
 	return nil
-}
-
-// partTreeHasID reports whether the part or any descendant carries the id.
-func partTreeHasID(p *model.CompositePart, id string) bool {
-	if p == nil {
-		return false
-	}
-	if p.ID == id {
-		return true
-	}
-	for _, c := range p.Parts {
-		if partTreeHasID(c, id) {
-			return true
-		}
-	}
-	return false
 }

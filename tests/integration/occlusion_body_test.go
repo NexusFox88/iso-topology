@@ -339,12 +339,12 @@ func TestBodyOcclusion_RepairClearsPartialBurial(t *testing.T) {
 func TestBodyOcclusion_RepairRoundIsMeasured(t *testing.T) {
 	doc := parseWSH(t, bodyOccFullYAML)
 	scene := doc.Scene()
-	fracBefore := editing.BodyOccTotalFrac(scene, doc.Theme, doc.Canvas)
+	fracBefore := diagnostics.BodyOccTotalFrac(scene, doc.Theme, doc.Canvas)
 	costBefore := diagnostics.Readability(doc).Cost
 	if !editing.RepairBodyOcclusion(doc, scene) {
 		t.Fatal("executor should act on a buried scene")
 	}
-	if fracAfter := editing.BodyOccTotalFrac(scene, doc.Theme, doc.Canvas); fracAfter >= fracBefore {
+	if fracAfter := diagnostics.BodyOccTotalFrac(scene, doc.Theme, doc.Canvas); fracAfter >= fracBefore {
 		t.Fatalf("covered fraction must strictly drop: %.3f → %.3f", fracBefore, fracAfter)
 	}
 	if costAfter := diagnostics.Readability(doc).Cost; costAfter > costBefore+1e-9 {
