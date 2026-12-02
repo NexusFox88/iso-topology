@@ -1,0 +1,15 @@
+flowchart LR
+  docs["Docs"]
+  etl["ETL"]
+  embedder["Embedder"]
+  vector["Vector DB"]
+  app["App"]
+  retriever["Retriever"]
+  llm["LLM"]
+
+  docs --> etl
+  etl --> embedder
+  embedder --> vector
+  app --> retriever
+  retriever --> llm
+  retriever --> vector

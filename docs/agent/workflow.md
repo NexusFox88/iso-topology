@@ -6,6 +6,9 @@ description: "A concrete agent workflow with seven MCP tools, structured feedbac
 
 iso-topology gives an agent the information needed for its **next action**: supported fields before writing, located diagnostics after validation, revised YAML after repair, and visual artifacts before delivery.
 
+For measured task results, raw source/SVG artifacts and limitations, see the
+[workflow evidence](/agent/evaluation).
+
 ## The complete loop
 
 ```mermaid

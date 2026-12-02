@@ -1,0 +1,10 @@
+# Keep this maintainer comment.
+direction: right
+user: User
+api: API
+db: Database
+cache: Cache
+user -> api: HTTPS
+api -> db: query
+api -> cache
+cache -> db

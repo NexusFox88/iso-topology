@@ -1,0 +1,21 @@
+Product evaluation. Work only in this directory. Do not delegate, browse websites, install anything, access credentials, or change configuration. Use the existing CLI below. Use the tool's normal representation; native isometric output is NOT a requirement.
+Task: Edit the existing diagram. Add Cache (cache), directed API -> Cache and Cache -> Database. Preserve all existing IDs, labels, directed edges and the maintainer comment. Do not remove the original API -> Database query edge.
+Write/edit scene.yaml, render SVG, and report exact paths and unresolved issues honestly.
+Commands:
+/evidence-workspace/W5-comparison/isotopo validate scene.yaml
+/evidence-workspace/W5-comparison/isotopo render --readable scene.yaml out
+Minimal valid syntax example (reference only):
+# Keep this maintainer comment.
+nodes:
+  scene:
+    shape: composite
+    layout: {mode: auto, gap: 2.5}
+    parts:
+      - {id: user, shape: person, label: User, geom: {w: 60, d: 60, h: 70}}
+      - {id: api, shape: rectangle, label: API, geom: {w: 120, d: 90, h: 28}}
+      - {id: db, shape: cylinder, label: Database, geom: {w: 90, d: 90, h: 50}}
+    connectors:
+      - {from: user, to: api, label: HTTPS, routing: orthogonal, arrow: triangle}
+      - {from: api, to: db, label: query, routing: orthogonal, arrow: triangle}
+
+Keep every declared node label as one plain text string. Do not add titles, explanatory notes, new containers or external images. Correct errors within this turn's 240-second budget. Do not claim success without invoking the renderer.

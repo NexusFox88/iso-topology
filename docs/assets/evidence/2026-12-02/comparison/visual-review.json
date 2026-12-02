@@ -1,0 +1,22 @@
+{
+  "reviewer": "iso-topology maintainer using browser screenshots; not independent or blind",
+  "width_css_px": 900,
+  "dom_audited_svg_count": 27,
+  "label_overlap_flags": 0,
+  "screenshots_reviewed": [
+    "iso A/B/C first repeat",
+    "D2 A/B/C first repeat",
+    "Mermaid A/B/C first repeat"
+  ],
+  "limitations": [
+    "bounding boxes do not establish connector quality or node occlusion",
+    "small, prescribed graphs only"
+  ],
+  "observation": "Node labels readable at inspected width; iso diagrams are taller than the compact flat alternatives. Routing quality requires a separate visual review; no aesthetic ranking.",
+  "visual_issue": {
+    "run": "iso/C-r1",
+    "finding": "query edge label sits over Cache top face; edge association is ambiguous despite correct API->Database graph",
+    "classification": "visual placement issue, retained unchanged",
+    "follow_up": "node/edge association review, not merely label-label bounding-box overlap"
+  }
+}

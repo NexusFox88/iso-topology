@@ -1,0 +1,6 @@
+{
+  "binary": "/evidence-workspace/W1-installation/isotopo-mcp",
+  "sha256": "e2406a23c4486b2737bda6ebbd02fda19cc207e1fa4af9b411a21b728f5b3fb7",
+  "source": "current worktree including pre-existing engine refactor; not a released binary",
+  "base_commit": "6b578af7fac7a18ea0127b547ed620f279329f32"
+}

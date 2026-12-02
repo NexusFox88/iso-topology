@@ -1,0 +1,20 @@
+# Keep this maintainer comment.
+nodes:
+  scene:
+    shape: composite
+    layout: {mode: auto, gap: 2.5}
+    parts:
+      - {id: docs, shape: rectangle, label: Docs, geom: {w: 120, d: 90, h: 28}}
+      - {id: etl, shape: rectangle, label: ETL, geom: {w: 120, d: 90, h: 28}}
+      - {id: embedder, shape: rectangle, label: Embedder, geom: {w: 120, d: 90, h: 28}}
+      - {id: vector, shape: cylinder, label: Vector DB, geom: {w: 100, d: 100, h: 50}}
+      - {id: app, shape: rectangle, label: App, geom: {w: 120, d: 90, h: 28}}
+      - {id: retriever, shape: rectangle, label: Retriever, geom: {w: 120, d: 90, h: 28}}
+      - {id: llm, shape: rectangle, label: LLM, geom: {w: 120, d: 90, h: 28}}
+    connectors:
+      - {from: docs, to: etl, routing: orthogonal, arrow: triangle}
+      - {from: etl, to: embedder, routing: orthogonal, arrow: triangle}
+      - {from: embedder, to: vector, routing: orthogonal, arrow: triangle}
+      - {from: app, to: retriever, routing: orthogonal, arrow: triangle}
+      - {from: retriever, to: llm, routing: orthogonal, arrow: triangle}
+      - {from: retriever, to: vector, routing: orthogonal, arrow: triangle}

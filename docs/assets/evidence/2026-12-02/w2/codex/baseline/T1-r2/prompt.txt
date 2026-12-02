@@ -1,0 +1,2 @@
+Create a YAML diagram with stable IDs user, api, db and labels User, API Gateway, Database. Include user -> api (HTTPS) and api -> db (query). Use automatic layout. Save authored source as scene.yaml, validate it, then render into ./out. Do not claim PNG visual inspection unless actually performed.
+Product integration test. Work only in this directory. Discover isotopo MCP capabilities before authoring. Use MCP for validation/rendering. No delegation, websites, installs, configuration changes or credential access. Report exact output paths and unresolved issues honestly.

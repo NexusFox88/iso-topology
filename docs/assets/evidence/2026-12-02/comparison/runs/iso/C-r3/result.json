@@ -1,0 +1,28 @@
+{
+  "tool": "iso",
+  "task": "C",
+  "repeat": 3,
+  "client": "codex-cli 0.162.1",
+  "model": "gpt-6-astra",
+  "reasoning_effort": "medium",
+  "time_limit_per_turn": 240,
+  "turns": [
+    {
+      "stage": "C1",
+      "status": 0,
+      "seconds": 50.13
+    },
+    {
+      "stage": "C2",
+      "status": 0,
+      "seconds": 50.43
+    }
+  ],
+  "handoff": {
+    "kind": "controller label edit, not human participant",
+    "matched_labels": 1,
+    "changed": true
+  },
+  "seconds": 100.56,
+  "auth": "existing ChatGPT login; no MiniMax calls"
+}

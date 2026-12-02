@@ -1,0 +1,18 @@
+[
+  {
+    "id": "T1",
+    "prompt": "Create a YAML diagram with stable IDs user, api, db and labels User, API Gateway, Database. Include user -> api (HTTPS) and api -> db (query). Use automatic layout. Save authored source as scene.yaml, validate it, then render into ./out. Do not claim PNG visual inspection unless actually performed."
+  },
+  {
+    "id": "T2",
+    "prompt": "Read scene.yaml from disk. Add a cache node with stable ID cache and label Cache, and api -> cache plus cache -> db connectors. Preserve all existing IDs, labels and edges and comments. Save the edited scene.yaml, validate and render into ./out."
+  },
+  {
+    "id": "T3",
+    "prompt": "Read scene.yaml from disk; a maintainer has changed the API label to Public API. Preserve that latest label, existing IDs, edges and the maintainer comment. Add a monitoring node with stable ID monitor and label Monitoring plus api -> monitor. Save scene.yaml, validate and render into ./out. Use the current disk source, not a remembered older diagram."
+  },
+  {
+    "id": "T4",
+    "prompt": "Read scene.yaml from disk: it is a RAG architecture with known validation warnings. Discover tool capabilities, validate, explain remaining diagnostics, and render into ./out. Do not remove business components or edges merely to improve a score. Save the authoring scene.yaml; if you repair, inspect and use the returned DSL. Do not claim all diagnostics are gone unless verified."
+  }
+]

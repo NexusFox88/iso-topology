@@ -21,6 +21,27 @@ You can also use the `isotopo-mcp` executable from a verified
 [release archive](/getting-started/01-install#prebuilt-cli-and-mcp-server-no-go-required)
 without installing Go. Keep the binary version and documentation together.
 
+## MCPB bundle for compatible desktop hosts
+
+The [v0.16.0 MCPB bundle](https://github.com/NexusFox88/iso-topology/releases/download/v0.16.0/iso-topology-mcp-0.16.0.mcpb)
+packages the native stdio server for macOS, Linux and Windows on amd64/arm64.
+A thin Node launcher selects the executable; the MCPB host must supply Node 18+.
+No Go installation or executable download at startup is required. Verify the
+[separate bundle checksum](https://github.com/NexusFox88/iso-topology/releases/download/v0.16.0/mcpb-checksums.txt)
+before importing the local bundle through a compatible host's extension installer.
+
+The unpacked manifest command was tested on macOS arm64 through initialization,
+tool discovery, validation and SVG rendering. Other platforms are cross-compiled;
+a full desktop-host installation has not been verified. The direct client
+configurations below remain the tested paths for Claude Code and Codex CLI.
+Registry inclusion does not imply inclusion in every client's curated directory.
+
+This bundle contains **v0.16.0 source**, not current `main`. The optional
+`section: quickstart` capability response was added later; use the ordinary
+`iso_capabilities` call with v0.16.0. Keep the installed server version, documentation
+and any copied skill files together. The skill's update/install procedure is in
+[installation](/getting-started/01-install).
+
 ## Register
 
 **Claude Code:**

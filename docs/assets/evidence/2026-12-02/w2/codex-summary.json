@@ -1,0 +1,21 @@
+{
+  "baseline": {
+    "runs": 12,
+    "passed": 12,
+    "median_seconds": 64.36,
+    "median_mcp_calls": 3.5,
+    "capability_response_bytes": [
+      65643,
+      131286
+    ]
+  },
+  "retest": {
+    "runs": 12,
+    "passed": 12,
+    "median_seconds": 55.66,
+    "median_mcp_calls": 3.0,
+    "capability_response_bytes": [
+      2113
+    ]
+  }
+}

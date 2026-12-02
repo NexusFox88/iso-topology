@@ -1,0 +1,13 @@
+{
+  "recorded_at": "2026-12-02T06:51:43.385880+00:00",
+  "cause": "An npm installation still running after the initial smoke test failed and removed the tool directory. This was evaluation orchestration error, not diagram-tool failure.",
+  "attempted_task_directories": [
+    "A-r1",
+    "A-r2",
+    "B-r1",
+    "B-r2",
+    "C-r1"
+  ],
+  "handling": "Preserve every log/source/result. Stop the affected harness. Reinstall to a separate directory, await completion, smoke-test, then run 9 fresh Mermaid tasks with identical prompts/budgets. Report both cohorts.",
+  "main_experiment_exclusion": "Installation-corrupted environment cannot measure tool behavior; no result-based selection."
+}

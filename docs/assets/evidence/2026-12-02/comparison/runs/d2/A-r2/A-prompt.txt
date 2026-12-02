@@ -1,0 +1,16 @@
+Product evaluation. Work only in this directory. Do not delegate, browse websites, install anything, access credentials, or change configuration. Use the existing CLI below. Use the tool's normal representation; native isometric output is NOT a requirement.
+Task: Create User (id user) -> API (api) -> Database (db). Label the directed edges HTTPS and query respectively. Exactly these 3 nodes and 2 edges.
+Write/edit scene.d2, render SVG, and report exact paths and unresolved issues honestly.
+Commands:
+/opt/homebrew/bin/d2 validate scene.d2
+/opt/homebrew/bin/d2 scene.d2 out.svg
+Minimal valid syntax example (reference only):
+# Keep this maintainer comment.
+direction: right
+user: User
+api: API
+db: Database
+user -> api: HTTPS
+api -> db: query
+
+Keep every declared node label as one plain text string. Do not add titles, explanatory notes, new containers or external images. Correct errors within this turn's 240-second budget. Do not claim success without invoking the renderer.
