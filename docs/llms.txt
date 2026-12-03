@@ -29,11 +29,13 @@
 - [Groups and boundaries](https://iso-topology.mintlify.site/getting-started/03-grouping.md): Organize services into nested containers in D2 and YAML.
 - [Replicas and annotations](https://iso-topology.mintlify.site/getting-started/04-replicas-annotations.md): Add stacked replicas, explanatory callouts, and an isometric grid.
 - [Export and publish a diagram](https://iso-topology.mintlify.site/getting-started/05-publishing.md): Publish static SVG, create PNG snapshots, and keep the editable source with the image.
+- [Architecture diagrams from code: an evidence-first workflow](https://iso-topology.mintlify.site/guides/architecture-diagrams-from-code.md): Turn repository evidence into an editable architecture diagram. Separate code analysis, architectural decisions, and rendering instead of assuming automatic reverse engineering.
 - [Choose D2, YAML, or JSON](https://iso-topology.mintlify.site/guides/choose-format.md): Choose a source format for graph authoring, visual editing, programmatic generation, and the agent repair loop.
 - [Connect nodes, ports, and routes](https://iso-topology.mintlify.site/guides/connections.md): Choose connector routing, add labels and ports, and understand explicit waypoint constraints.
 - [Extend the renderer](https://iso-topology.mintlify.site/guides/extending.md): Find the implementation, preserve the public API, and verify new shapes, fields, layout engines, and composition features.
 - [Find an answer](https://iso-topology.mintlify.site/guides/faq.md): Quick answers to common questions about formats, agents, Studio, saving, layout, and exports.
 - [Arrange nodes without calculating coordinates](https://iso-topology.mintlify.site/guides/layout.md): Choose automatic, row, grid, ring, and relative layouts, then understand how manual edits change placement.
+- [Local architecture diagrams: offline use and data boundaries](https://iso-topology.mintlify.site/guides/local-rendering-and-data.md): Understand what stays local in the CLI, Studio, browser playground and MCP workflow, including external assets, model clients and exported files.
 - [Open-source architecture diagram tools: choose a workflow](https://iso-topology.mintlify.site/guides/open-source-architecture-diagram-tools.md): Compare visual canvases, diagrams as code, C4 modeling, and editable isometric diagrams. Choose by the next change you need to make.
 - [Validate, repair, and inspect a diagram](https://iso-topology.mintlify.site/guides/quality.md): Use structural checks, layout observations, bounded YAML repair, and visual review before publishing.
 - [Design a scene](https://iso-topology.mintlify.site/guides/scene-design.md): Choose layouts, hierarchy, colors, and connector styles for readable architectures.
@@ -53,7 +55,9 @@
 - [Shapes and geometry](https://iso-topology.mintlify.site/reference/shapes-geometry.md): Geometry parameters, shapes, and the relationship between dimensions and projection.
 - [让 AI Agent 画第一张图](https://iso-topology.mintlify.site/zh/getting-started/00-onboarding.md): 通过 MCP 连接本地绘图引擎，让 Agent 生成、校验和修改可维护的 YAML 架构图。
 - [安装与版本选择](https://iso-topology.mintlify.site/zh/getting-started/01-install.md): 安装本地 CLI 和 MCP 服务，配置 Go 二进制路径，理解 main 与标签版本。
+- [从代码生成架构图：先找依据，再建立可编辑模型](https://iso-topology.mintlify.site/zh/guides/architecture-diagrams-from-code.md): 区分代码分析、架构建模和图像渲染，用文件与符号依据指导 Agent 生成可维护的架构图，避免把渲染工具误当自动反向工程工具。
 - [选择格式、安排布局并检查结果](https://iso-topology.mintlify.site/zh/guides/build.md): 用 YAML、布局模式、分组、端口和主题完成常见架构图任务。
+- [本地画架构图：离线依赖、数据上传与 Agent 的边界](https://iso-topology.mintlify.site/zh/guides/local-rendering-and-data.md): 说明 CLI、Studio、浏览器演示和本地 MCP 分别如何处理图源，以及模型客户端、外部图片、导出和公开分享的数据边界。
 - [有哪些开源架构图工具？按工作流选择](https://iso-topology.mintlify.site/zh/guides/open-source-architecture-diagram-tools.md): 对比可视化画布、代码即图表、C4 建模和等距架构图，按真实编辑、Git 维护和 Agent 协作需求选择工具。
 - [在 Studio 中编辑与保存](https://iso-topology.mintlify.site/zh/guides/studio.md): 理解本地 Studio 的源码同步、自动保存、节点拖拽和静态导出。
 - [常见问题与排错](https://iso-topology.mintlify.site/zh/guides/troubleshooting.md): 解决命令找不到、版本不一致、布局遮挡、自动保存和导出失败。

@@ -65,6 +65,8 @@
               {
                 "group": "Find an answer",
                 "pages": [
+                  "guides/architecture-diagrams-from-code",
+                  "guides/local-rendering-and-data",
                   "guides/troubleshooting",
                   "guides/faq",
                   "concepts/why-isometric",
@@ -156,7 +158,9 @@
                 "pages": [
                   "zh/guides/build",
                   "zh/guides/studio",
-                  "zh/guides/troubleshooting"
+                  "zh/guides/troubleshooting",
+                  "zh/guides/architecture-diagrams-from-code",
+                  "zh/guides/local-rendering-and-data"
                 ]
               }
             ]
