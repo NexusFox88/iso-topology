@@ -1,0 +1,31 @@
+name: Published Go module
+on:
+  pull_request:
+    paths: ['go.mod', 'scripts/check-published-module.sh', '.github/workflows/module-consumer.yml']
+  push:
+    branches: [main]
+    paths: ['go.mod', 'scripts/check-published-module.sh', '.github/workflows/module-consumer.yml']
+  workflow_dispatch:
+    inputs:
+      revision:
+        description: 'Public module tag, commit, main or latest'
+        required: true
+        default: latest
+permissions:
+  contents: read
+jobs:
+  consumer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install and exercise the public module
+        env:
+          MODULE_REVISION: ${{ inputs.revision || github.event.pull_request.head.sha || github.sha }}
+        run: scripts/check-published-module.sh "$MODULE_REVISION"
