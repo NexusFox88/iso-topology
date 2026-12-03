@@ -33,6 +33,38 @@ Review and stage regenerated artifacts before the docs gate's `git diff` check.
 The gate compares generated working files against the index, so unexpected
 regeneration fails. Site source and discovery output belong in the same commit.
 
+## Published documentation audit
+
+After Mintlify deploys the intended commit, run from that checkout:
+
+```sh
+python3 tools/seo_audit.py --output tmp/seo-audit.json
+```
+
+The manual **Published documentation audit** GitHub workflow runs the same
+read-only command. PR build validation checks local files and cannot prove that
+the hosting provider serves a particular attachment extension.
+
+The JSON report separates page metadata/discovery checks from `downloads`.
+For each owned download it records the referring pages, final URL, content type,
+byte count, source and response SHA-256, comparison mode, and errors. A missing file, HTTP failure,
+HTML error page, unexpected redirect, or changed content fails the audit.
+Files require exact bytes, except SVGs can differ in XML serialization and outer
+path-data whitespace. SVG comparison retains text whitespace, styles, attributes
+and path commands; both raw hashes and `bytes_match` remain in the report. Cross-origin caption tracks also need `text/vtt` and a matching CORS
+header. Repeated links are fetched once; binary data is not decoded as text.
+
+Recognized file extensions are YAML/YML, D2, JSON, TXT, VTT, SVG, PNG, MP4, PDF,
+and ZIP; the report lists them in `download_extensions`. Download coverage
+includes explicit links under the documentation `assets/` and
+`agent/schema/` paths, commit-pinned raw files from this repository's `docs/`, and
+media hosted by this project's GitHub Pages from `playground/`. Video, audio,
+source and track elements are included. Arbitrary third-party links, image-only
+references, scripts and stylesheets are outside this check. Each response is
+limited to 8 MiB; an oversized file fails explicitly and needs a separate review
+before changing that bound. This is neither browser visual acceptance nor a
+measurement of indexing, rankings, or AI recommendations.
+
 ## Focused loops
 
 ```sh
