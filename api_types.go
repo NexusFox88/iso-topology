@@ -296,6 +296,10 @@ type FacePattern = model.FacePattern
 // to a fill + stroke-layer description that outranks style.palette.
 type FaceStyle = model.FaceStyle
 
+// FaceDetail is a scalable, face-clipped visual component (inset, divider,
+// slots or indicator) used to compose node designs.
+type FaceDetail = model.FaceDetail
+
 // Field is one editable, visually-impactful DSL field — one row of the Studio
 // detail form. Fields() returns a slice of these for an element, each with its
 // current Value, an effective-value hint (Eff) for inherited/computed fields,

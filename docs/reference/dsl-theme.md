@@ -193,6 +193,59 @@ effects:
   noise on the faces (the "print / risograph" texture). Intensity
   0..1; ~0.4–0.5 keeps dark fills dark. Box, rounded box, cylinder.
 
+### `faces`: reusable surface components
+
+`style.faces` maps a face name to a fill, layered strokes and optional
+`details`. Put reusable designs in `theme.shapes` or `theme.presets`; individual
+nodes can override them. A face entry replaces the inherited entry for that
+face, including its detail list. `"*"` supplies a fallback for unnamed faces;
+`top: {}` can deliberately leave the top undecorated.
+
+```yaml
+theme:
+  use: technical
+  presets:
+    controller:
+      effects: {cornerRadius: 6, faceSplit: true}
+      faces:
+        left:
+          details:
+            - {kind: slots, x: 0.12, y: 0.2, w: 0.7, h: 0.6, count: 3, fill: "#617A64"}
+        right:
+          details:
+            - {kind: indicator, x: 0.75, y: 0.3, w: 0.1, h: 0.4, fill: "#516E48"}
+nodes:
+  controller: {shape: rectangle, label: Controller, preset: controller}
+```
+
+| Component | Purpose |
+| --- | --- |
+| `inset` | An optional rounded panel with fill and outline |
+| `divider` | A line through the vertical center of its region |
+| `slots` | Repeated recessed strips; `count` defaults to 3, maximum 32 |
+| `indicator` | An elliptical status or connector mark |
+
+`x`, `y`, `w`, `h` use normalized coordinates on the face; `x+w` and `y+h`
+must stay within 1. `w` and `h` must be positive. `radius` is 0–0.5 of the
+smaller component dimension. `fill` and `stroke` default to `none`;
+`strokeWidth: 0` uses the default 1-unit width. These components resize with
+the node and are clipped to its actual surface. They add no hit targets and
+do not change connector anchors, layout bounds or source coordinates.
+
+Supported faces are `top/left/right` on boxes and cylinders and `top/sideN`
+on triangular, hexagonal and octagonal prisms. Rounded box side details need
+`effects.faceSplit: true`. Cylinder wall components follow the curved rim;
+their horizontal coordinate measures angular distance across each visible
+half. Other shapes report an unsupported-surface warning. Wireframe boxes
+and prisms omit details; cylinders retain their existing filled rendering.
+The node's label and icon are drawn above the details: leave a quiet content
+area instead of placing strong marks underneath text.
+
+The `technical` theme demonstrates matte materials, type-specific proportions,
+curved storage bands and inset service panels. It includes `instrument`,
+`compute`, `planned` and `emphasis` presets. A status mark is decorative;
+include its meaning in a label or legend when conveying architecture state.
+
 ## The Theme block
 
 A `Theme` is a `Style` plus optional per-shape-type overrides:
@@ -214,6 +267,22 @@ theme:
       palette: {top: "#FFFFFF", left: "#A5B8DC", right: "#C2CFE6"}
       stroke:  {color: "#5E6791"}
 ```
+
+### Geometry defaults by family
+
+`theme.shapeGeoms` specifies dimensions by exact shape name. For example:
+
+```yaml
+theme:
+  shapeGeoms:
+    rectangle: {w: 168, d: 104, h: 18}
+    cylinder: {w: 120, d: 120, h: 64}
+```
+
+An authored node `geom` wins as a whole, followed by a matching `roleGeoms`
+entry, then `shapeGeoms`. Container dimensions remain content-driven. Newly
+added nodes inherit the same proportions without copying coordinates or
+material settings. Documents without `shapeGeoms` retain their existing sizing.
 
 ## Three-layer cascade
 

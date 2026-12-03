@@ -58,6 +58,7 @@ func TestPublicStructFields(t *testing.T) {
 		"FaceGradient":                reflect.TypeFor[isotopo.FaceGradient](),
 		"FacePattern":                 reflect.TypeFor[isotopo.FacePattern](),
 		"FaceStyle":                   reflect.TypeFor[isotopo.FaceStyle](),
+		"FaceDetail":                  reflect.TypeFor[isotopo.FaceDetail](),
 		"Field":                       reflect.TypeFor[isotopo.Field](),
 		"FillSpec":                    reflect.TypeFor[isotopo.FillSpec](),
 		"Geom":                        reflect.TypeFor[isotopo.Geom](),

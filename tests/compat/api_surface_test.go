@@ -84,6 +84,7 @@ var (
 	_ func(arg0 string, arg1 []byte) (*isotopo.PlanReport, error)                             = isotopo.EvaluatePlanText
 	_ *isotopo.FaceGradient
 	_ *isotopo.FacePattern
+	_ *isotopo.FaceDetail
 	_ *isotopo.FaceStyle
 	_ *isotopo.Field
 	_ func(arg0 string, arg1 []byte, arg2 string, arg3 string, arg4 int) ([]isotopo.Field, error) = isotopo.Fields

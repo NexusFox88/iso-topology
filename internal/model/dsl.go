@@ -437,6 +437,23 @@ type DropShadow struct {
 type FaceStyle struct {
 	Fill    *FillSpec     `yaml:"fill,omitempty" json:"fill,omitempty"`
 	Strokes []StrokeLayer `yaml:"strokes,omitempty" json:"strokes,omitempty"`
+	Details []FaceDetail  `yaml:"details,omitempty" json:"details,omitempty"`
+}
+
+// FaceDetail is a reusable surface component in normalized face coordinates.
+// It scales with its node and is clipped to the real face; it is not a new
+// topology node, a connector endpoint, or a source of architectural facts.
+type FaceDetail struct {
+	Kind        string  `yaml:"kind" json:"kind"`
+	X           float64 `yaml:"x,omitempty" json:"x,omitempty"`
+	Y           float64 `yaml:"y,omitempty" json:"y,omitempty"`
+	W           float64 `yaml:"w" json:"w"`
+	H           float64 `yaml:"h" json:"h"`
+	Fill        string  `yaml:"fill,omitempty" json:"fill,omitempty"`
+	Stroke      string  `yaml:"stroke,omitempty" json:"stroke,omitempty"`
+	StrokeWidth float64 `yaml:"strokeWidth,omitempty" json:"strokeWidth,omitempty"`
+	Radius      float64 `yaml:"radius,omitempty" json:"radius,omitempty"`
+	Count       int     `yaml:"count,omitempty" json:"count,omitempty"`
 }
 
 type FillSpec struct {
@@ -550,6 +567,9 @@ type Theme struct {
 	// part declares no geom of its own — the theme's sizing rhythm (heroes
 	// large, chips small) without touching any authored geometry.
 	RoleGeoms map[string]*Geom `yaml:"roleGeoms,omitempty" json:"roleGeoms,omitempty"`
+	// ShapeGeoms sets a consistent proportion for each node family. Explicit
+	// node geometry and role geometry win; containers continue to fit content.
+	ShapeGeoms map[string]*Geom `yaml:"shapeGeoms,omitempty" json:"shapeGeoms,omitempty"`
 }
 
 // Canvas is composition-level metadata for a Document. v2 extended:

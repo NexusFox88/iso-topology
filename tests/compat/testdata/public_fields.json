@@ -357,9 +357,22 @@
     {"Name": "Angle", "Type": "float64", "Tag": "yaml:\"angle,omitempty\" json:\"angle,omitempty\"", "Anonymous": false},
     {"Name": "Projected", "Type": "bool", "Tag": "yaml:\"projected,omitempty\" json:\"projected,omitempty\"", "Anonymous": false}
   ],
+  "FaceDetail": [
+    {"Name": "Kind", "Type": "string", "Tag": "yaml:\"kind\" json:\"kind\"", "Anonymous": false},
+    {"Name": "X", "Type": "float64", "Tag": "yaml:\"x,omitempty\" json:\"x,omitempty\"", "Anonymous": false},
+    {"Name": "Y", "Type": "float64", "Tag": "yaml:\"y,omitempty\" json:\"y,omitempty\"", "Anonymous": false},
+    {"Name": "W", "Type": "float64", "Tag": "yaml:\"w\" json:\"w\"", "Anonymous": false},
+    {"Name": "H", "Type": "float64", "Tag": "yaml:\"h\" json:\"h\"", "Anonymous": false},
+    {"Name": "Fill", "Type": "string", "Tag": "yaml:\"fill,omitempty\" json:\"fill,omitempty\"", "Anonymous": false},
+    {"Name": "Stroke", "Type": "string", "Tag": "yaml:\"stroke,omitempty\" json:\"stroke,omitempty\"", "Anonymous": false},
+    {"Name": "StrokeWidth", "Type": "float64", "Tag": "yaml:\"strokeWidth,omitempty\" json:\"strokeWidth,omitempty\"", "Anonymous": false},
+    {"Name": "Radius", "Type": "float64", "Tag": "yaml:\"radius,omitempty\" json:\"radius,omitempty\"", "Anonymous": false},
+    {"Name": "Count", "Type": "int", "Tag": "yaml:\"count,omitempty\" json:\"count,omitempty\"", "Anonymous": false}
+  ],
   "FaceStyle": [
     {"Name": "Fill", "Type": "*FillSpec", "Tag": "yaml:\"fill,omitempty\" json:\"fill,omitempty\"", "Anonymous": false},
-    {"Name": "Strokes", "Type": "[]StrokeLayer", "Tag": "yaml:\"strokes,omitempty\" json:\"strokes,omitempty\"", "Anonymous": false}
+    {"Name": "Strokes", "Type": "[]StrokeLayer", "Tag": "yaml:\"strokes,omitempty\" json:\"strokes,omitempty\"", "Anonymous": false},
+    {"Name": "Details", "Type": "[]FaceDetail", "Tag": "yaml:\"details,omitempty\" json:\"details,omitempty\"", "Anonymous": false}
   ],
   "Field": [
     {"Name": "Path", "Type": "string", "Tag": "json:\"key\"", "Anonymous": false},
@@ -731,7 +744,8 @@
     {"Name": "Presets", "Type": "map[string]*Style", "Tag": "yaml:\"presets,omitempty\" json:\"presets,omitempty\"", "Anonymous": false},
     {"Name": "Use", "Type": "string", "Tag": "yaml:\"use,omitempty\" json:\"use,omitempty\"", "Anonymous": false},
     {"Name": "Roles", "Type": "map[string]*Style", "Tag": "yaml:\"roles,omitempty\" json:\"roles,omitempty\"", "Anonymous": false},
-    {"Name": "RoleGeoms", "Type": "map[string]*Geom", "Tag": "yaml:\"roleGeoms,omitempty\" json:\"roleGeoms,omitempty\"", "Anonymous": false}
+    {"Name": "RoleGeoms", "Type": "map[string]*Geom", "Tag": "yaml:\"roleGeoms,omitempty\" json:\"roleGeoms,omitempty\"", "Anonymous": false},
+    {"Name": "ShapeGeoms", "Type": "map[string]*Geom", "Tag": "yaml:\"shapeGeoms,omitempty\" json:\"shapeGeoms,omitempty\"", "Anonymous": false}
   ],
   "ThemeCap": [
     {"Name": "Name", "Type": "string", "Tag": "json:\"name\"", "Anonymous": false},

@@ -42,6 +42,7 @@ func ApplyLayout(n *model.Node, canvas *model.Canvas) []model.Issue {
 	// representation on return so render/edit callers do not add it twice.
 	defer scenepkg.IncludeGridOffsets(n.Parts, n.GridStep)()
 	cell := LayoutCell(n, canvas)
+	isoClearance := canvas == nil || canvas.Projection != "top"
 	var issues []model.Issue
 	// v4.2 (M6) — connector-driven auto-layout at the root: the engine
 	// positions every part from the connector graph (no place/coords),
@@ -51,7 +52,7 @@ func ApplyLayout(n *model.Node, canvas *model.Canvas) []model.Issue {
 	if n.Layout != nil && n.Layout.Mode == "auto" {
 		for i, p := range n.Parts {
 			if p != nil && model.IsContainerShape(p.Shape) && len(p.Parts) > 0 {
-				solveContainer(p.Parts, p.Layout, p, cell, fmt.Sprintf("nodes.scene.parts[%d]", i), &issues)
+				solveContainer(p.Parts, p.Layout, p, cell, fmt.Sprintf("nodes.scene.parts[%d]", i), &issues, isoClearance)
 				p.Layout = nil
 			}
 		}
@@ -104,7 +105,7 @@ func ApplyLayout(n *model.Node, canvas *model.Canvas) []model.Issue {
 		n.Layout = nil
 		return issues
 	}
-	solveContainer(n.Parts, n.Layout, nil, cell, "nodes.scene", &issues)
+	solveContainer(n.Parts, n.Layout, nil, cell, "nodes.scene", &issues, isoClearance)
 	n.Layout = nil
 	return issues
 }
@@ -426,15 +427,15 @@ func resolveRank(ids []string, want []float64, fd map[string]float64, gapW float
 // first (depth-first) so their footprints are final before this level
 // arranges or places them. owner is the group that holds these parts
 // (nil at the composite root) — it is the auto-size target.
-func solveContainer(parts []*model.CompositePart, lay *model.Layout, owner *model.CompositePart, cell float64, path string, issues *[]model.Issue) {
+func solveContainer(parts []*model.CompositePart, lay *model.Layout, owner *model.CompositePart, cell float64, path string, issues *[]model.Issue, isoClearance bool) {
 	for i, p := range parts {
 		if p != nil && model.IsContainerShape(p.Shape) && len(p.Parts) > 0 {
-			solveContainer(p.Parts, p.Layout, p, cell, fmt.Sprintf("%s.parts[%d]", path, i), issues)
+			solveContainer(p.Parts, p.Layout, p, cell, fmt.Sprintf("%s.parts[%d]", path, i), issues, isoClearance)
 			p.Layout = nil
 		}
 	}
 	if lay != nil {
-		arrangeContainer(parts, lay, owner, cell, path, issues)
+		arrangeContainer(parts, lay, owner, cell, path, issues, isoClearance)
 	} else {
 		placed := placeSiblings(parts, cell, path, issues)
 		switch {
@@ -456,7 +457,7 @@ func solveContainer(parts []*model.CompositePart, lay *model.Layout, owner *mode
 // are degenerate grids (cols = n, cols = 1), which makes track packing
 // exact for them too: one child per column track means each column is
 // exactly that child's width.
-func arrangeContainer(parts []*model.CompositePart, lay *model.Layout, owner *model.CompositePart, cell float64, path string, issues *[]model.Issue) {
+func arrangeContainer(parts []*model.CompositePart, lay *model.Layout, owner *model.CompositePart, cell float64, path string, issues *[]model.Issue, isoClearance bool) {
 	kids := make([]*model.CompositePart, 0, len(parts))
 	for i, p := range parts {
 		if p == nil {
@@ -544,6 +545,24 @@ func arrangeContainer(parts []*model.CompositePart, lay *model.Layout, owner *mo
 		y += rowD[r] + gapW
 	}
 
+	extra := 0.0
+	if isoClearance {
+		xs, ys := make([]float64, len(kids)), make([]float64, len(kids))
+		for idx, k := range kids {
+			c, r := idx%cols, idx/cols
+			w, d := scenepkg.PartFootprint(k)
+			xs[idx] = colX[c] + alignSlack(align, colW[c]-w)
+			ys[idx] = rowY[r] + alignSlack(align, rowD[r]-d)
+		}
+		extra = projectedTrackClearance(kids, xs, ys, cols)
+		for c := range colX {
+			colX[c] += float64(c) * extra
+		}
+		for r := range rowY {
+			rowY[r] += float64(r) * extra
+		}
+	}
+
 	for idx, k := range kids {
 		c, r := idx%cols, idx/cols
 		w, d := scenepkg.PartFootprint(k)
@@ -553,8 +572,8 @@ func arrangeContainer(parts []*model.CompositePart, lay *model.Layout, owner *mo
 	}
 
 	if owner != nil {
-		contentW := padW*2 - gapW + sumPlusGaps(colW, gapW)
-		contentD := padW*2 - gapW + sumPlusGaps(rowD, gapW)
+		contentW := padW*2 - gapW + sumPlusGaps(colW, gapW) + float64(cols-1)*extra
+		contentD := padW*2 - gapW + sumPlusGaps(rowD, gapW) + float64(rows-1)*extra
 		ensureGroupFootprint(owner, contentW, contentD, padW)
 	}
 }

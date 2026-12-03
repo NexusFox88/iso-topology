@@ -102,6 +102,7 @@ func Flatten(n *model.Node, theme *model.Theme) (string, iso25d.ConvertOpts) {
 						Color: sl.Color, Width: sl.Width, Dash: sl.Dash, Opacity: sl.Opacity,
 					})
 				}
+				out.Details = FlattenFaceDetails(face.Details)
 				fsm[name] = out
 			}
 			o.FaceSurfaces = fsm

@@ -480,6 +480,16 @@ func renderIsoBox(o IsoBoxOpts, fonts fontResources) string {
 		if fs := surfaceFor(o.FaceSurfaces, name); fs != nil && len(fs.Strokes) > 0 {
 			writeFaceStrokeLayers(&sb, name, fs.Strokes, pf[name]...)
 		}
+		if !o.Wireframe {
+			fw, fh := o.Width, o.Depth
+			if name == "left" {
+				fh = o.Height
+			}
+			if name == "right" {
+				fw, fh = o.Depth, o.Height
+			}
+			emitFaceDetails(&sb, name, polygonDetailPath(pf[name]), boxDetailFrame(name, o.Width, o.Depth, g.E[0], g.E[1]), fw, fh, surfaceFor(o.FaceSurfaces, name))
+		}
 	}
 	if patID != "" {
 		writeFace(&sb, "top-pattern", "url(#"+patID+")", "", 0, "", 0, pf["top"]...)

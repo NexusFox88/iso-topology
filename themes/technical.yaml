@@ -1,0 +1,106 @@
+# One art direction: restrained ink, warm paper, consistent face lighting and
+# different proportions for different node families. No glow or decorative noise.
+description: "technical illustration — measured proportions, matte faces and readable ink"
+canvas: { background: "#FCFCFA", grid: none, padding: 40 }
+theme:
+  palette: { top: "#E9EAE3", left: "#ADB6AA", right: "#CAD1C5" }
+  stroke: { color: "#59685D", width: 1 }
+  text: { family: "Source Sans Pro", size: 16, weight: "600", color: "#24362B" }
+  shapes:
+    rectangle:
+      effects: { cornerRadius: 6, faceSplit: true }
+    square:
+      effects: { cornerRadius: 6, faceSplit: true }
+    cylinder:
+      faces:
+        left:
+          details:
+            - { kind: divider, x: 0, y: 0.28, w: 1, h: 0.02, stroke: "#617F8C", strokeWidth: 0.8 }
+            - { kind: divider, x: 0, y: 0.62, w: 1, h: 0.02, stroke: "#617F8C", strokeWidth: 0.8 }
+        right:
+          details:
+            - { kind: divider, x: 0, y: 0.28, w: 1, h: 0.02, stroke: "#839FAC", strokeWidth: 0.8 }
+            - { kind: divider, x: 0, y: 0.62, w: 1, h: 0.02, stroke: "#839FAC", strokeWidth: 0.8 }
+            - { kind: indicator, x: 0.3, y: 0.78, w: 0.08, h: 0.07, fill: "#426B7A" }
+      palette: { top: "#D8E3E9", left: "#8CA4AF", right: "#B5C9D1" }
+      stroke: { color: "#536D79" }
+    queue:
+      faces:
+        left:
+          details:
+            - { kind: divider, x: 0, y: 0.45, w: 1, h: 0.02, stroke: "#998253", strokeWidth: 0.8 }
+        right:
+          details:
+            - { kind: divider, x: 0, y: 0.45, w: 1, h: 0.02, stroke: "#AE9769", strokeWidth: 0.8 }
+      palette: { top: "#EBE0C8", left: "#B9A37A", right: "#D5C29E" }
+      stroke: { color: "#796A4D" }
+    hexprism:
+      faces:
+        "*":
+          details:
+            - { kind: slots, x: 0.2, y: 0.3, w: 0.6, h: 0.4, count: 2, fill: "#708B64", radius: 0.2 }
+        top: {}
+      palette: { top: "#DCE8D6", left: "#8FA486", right: "#B8CCAC" }
+      stroke: { color: "#566C4B" }
+    rack:
+      palette: { top: "#E2E5E7", left: "#929DA3", right: "#BBC4C9" }
+      stroke: { color: "#53616A" }
+    cloud:
+      palette: { top: "#EDF0F1", left: "#BBC6CB", right: "#D3DCE0" }
+  roles:
+    chip:
+      stroke: {color: "#59685D", width: 1}
+    hero:
+      palette: { top: "#D8E5D1", left: "#819C75", right: "#B3C8A8" }
+      stroke: { color: "#49633D", width: 1.2 }
+    tray:
+      palette: { top: "#F2F3EF", left: "#D2D7CD", right: "#E2E6DD" }
+      stroke: { color: "#ADB7A4", width: 1 }
+      text: { color: "#4F5D47", size: 14 }
+      effects: { cornerRadius: 8, faceSplit: true }
+  presets:
+    planned:
+      palette: { top: "#F5F5F1", left: "#DADDD4", right: "#E7E9E1" }
+      stroke: { color: "#7B8574", dash: "4 3" }
+    emphasis:
+      stroke: { color: "#34492C", width: 1.6 }
+    instrument:
+      effects: { cornerRadius: 6, faceSplit: true }
+      faces:
+        top:
+          details:
+            - { kind: inset, x: 0.06, y: 0.07, w: 0.88, h: 0.86, radius: 0.06, stroke: "#BAC5B7", strokeWidth: 0.7 }
+        left:
+          fill: { kind: solid, color: "#899F8C" }
+          strokes: [{ color: "#5E7661", width: 0.8 }]
+          details:
+            - { kind: slots, x: 0.12, y: 0.25, w: 0.58, h: 0.45, count: 3, fill: "#617A64", radius: 0.3 }
+        right:
+          fill: { kind: solid, color: "#BECFBB" }
+          strokes: [{ color: "#9BAD96", width: 0.8 }]
+          details:
+            - { kind: inset, x: 0.12, y: 0.2, w: 0.56, h: 0.6, stroke: "#8DA586", radius: 0.08 }
+            - { kind: indicator, x: 0.82, y: 0.3, w: 0.06, h: 0.35, fill: "#516E48" }
+    compute:
+      effects: { cornerRadius: 4, faceSplit: true }
+      faces:
+        top:
+          details:
+            - { kind: inset, x: 0.05, y: 0.06, w: 0.9, h: 0.88, stroke: "#9FAB9E", strokeWidth: 0.8, radius: 0.04 }
+        left:
+          details:
+            - { kind: slots, x: 0.12, y: 0.2, w: 0.76, h: 0.6, count: 4, fill: "#71846D", radius: 0.3 }
+        right:
+          details:
+            - { kind: inset, x: 0.1, y: 0.18, w: 0.8, h: 0.64, fill: "#B7C3B0", stroke: "#809176", radius: 0.1 }
+            - { kind: indicator, x: 0.18, y: 0.35, w: 0.06, h: 0.3, fill: "#526D45" }
+  shapeGeoms:
+    rectangle: { w: 168, d: 104, h: 18 }
+    square: { w: 128, d: 128, h: 18 }
+    cylinder: { w: 120, d: 120, h: 64 }
+    stored_data: { w: 120, d: 120, h: 64 }
+    queue: { w: 140, d: 140, h: 28 }
+    hexprism: { w: 132, d: 132, h: 28 }
+    rack: { w: 120, d: 96, h: 132 }
+    cloud: { w: 200, d: 140, h: 24 }
+    person: { w: 56, d: 56, h: 96 }

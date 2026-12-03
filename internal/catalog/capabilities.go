@@ -388,9 +388,10 @@ func buildStyleKeyGroups() []StyleKeyGroup {
 		}},
 		{"stroke", []string{"color", "width", "dash"}},
 		{"faces (v3.3)", []string{
-			"map of face name → {fill, strokes}; names: top|left|right (box family), top|side0..sideN-1 (prisms), \"*\" wildcard; outranks palette",
+			"map of face name → {fill, strokes, details}; names: top|left|right (box family), top|side0..sideN-1 (prisms), \"*\" wildcard; outranks palette",
 			"fill {kind: solid|linearGradient|radialGradient|pattern, color, stops: [{offset 0..1, color}], angle (linear, degrees), cx/cy (radial 0..1), pattern {kind: hatch|dots, color, spacing, angle, projected}}",
 			"projected: true pins the pattern tile to the face's iso plane instead of screen space — on prisms (v3.12) each side0..sideN-1 wall gets its own edge-aligned plane matrix, so hatch/dots hug every wall, not just box left/right",
+			"details: [{kind: inset|divider|slots|indicator, x, y, w, h, fill, stroke, strokeWidth, radius, count}] — normalized face coordinates in [0,1], x+w/y+h <= 1; box top/left/right (rounded sides need faceSplit) and prism top/sideN; cylinder top/left/right (curved wall mapping); clipped, no geometry or port changes; count <= 32",
 			"strokes: [{color, width, dash, opacity}] — multiple re-traces per face, list order = paint order (put thin highlight lines after wide outlines)",
 			"note: a pattern fill REPLACES the base fill (transparent tile background); supported on the box family, prisms, and cylinders (top/left/right) — cloud/person/sphere keep palette only for now",
 		}},

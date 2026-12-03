@@ -21,9 +21,9 @@
     "source": "samples/topology/clickhouse-hub/input.yaml",
     "source_sha256": "0639cc821b0dbbbb5eab1fc9713f55f9f845bc59acdd9051dd5af1d8aee1ded8",
     "files_sha256": {
-      "docs/assets/clickhouse-hub.png": "9ff0ed79259d1cae63aa75b8f846d3833b07a819473190fe182520da4ad0f6be",
-      "docs/assets/clickhouse-hub.svg": "a8514d0d9f7bd00b22301cc4afe133bfb12706f4b1adb88154b8d02d09d1a838",
-      "docs/assets/examples/clickhouse-hub.png": "9ff0ed79259d1cae63aa75b8f846d3833b07a819473190fe182520da4ad0f6be"
+      "docs/assets/clickhouse-hub.png": "1943da8b6075c6a581b936b7c96fd23d40d776fb0abbf95026e4df8ebaca7fab",
+      "docs/assets/clickhouse-hub.svg": "72e68f037f4be2c9423c73be34ef077efb468ca386f1e5b4aff7de47a1186085",
+      "docs/assets/examples/clickhouse-hub.png": "1943da8b6075c6a581b936b7c96fd23d40d776fb0abbf95026e4df8ebaca7fab"
     },
     "connectors": 5
   },
@@ -31,8 +31,8 @@
     "source": "samples/topology/data-fabric/input.yaml",
     "source_sha256": "c219624c64ce1ffcf6d1148b579568caf77578041b4836a2a9c59ef1bbe4b5ef",
     "files_sha256": {
-      "docs/assets/data-fabric.png": "1ad8783a008360d0af0f1d143dda5b9986c4552209210c869c6276797691fbd7",
-      "docs/assets/data-fabric.svg": "5d063aedc626ba128922d8ccf3801398dfe1b14f00954aa1a14d46b143d0ce21"
+      "docs/assets/data-fabric.png": "8e9a17ec3a5721f36a9287233fe80840cb7e30d8470404ec7acdfe4c2021474a",
+      "docs/assets/data-fabric.svg": "37d18d539e5294440cafb1d9a1ee67e8a641c9b230246bce9220c06551b59b51"
     },
     "connectors": 5
   },

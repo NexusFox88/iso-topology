@@ -519,10 +519,14 @@ func themeSchema() map[string]any {
 		"type":        "object",
 		"description": "Document-wide default Style plus optional per-shape-type overrides.",
 		"properties": map[string]any{
-			"palette": styleBlockSchema("Face fills (top/left/right), each optionally a {from, to, dir} gradient via topGradient/leftGradient/rightGradient.", []string{"top", "left", "right", "topGradient", "leftGradient", "rightGradient"}),
-			"stroke":  styleBlockSchema("Silhouette stroke.", []string{"color", "width", "dash"}),
-			"text":    styleBlockSchema("Label typography.", []string{"family", "size", "weight", "color", "orient", "boxBg", "boxBorder"}),
-			"effects": styleBlockSchema("Visual modifiers. dropShadow {dx, dy, blur, color}; backglow {color, radius, opacity}; pattern {kind, color, spacing, angle}; wireframe (bool, line-art); grain {intensity, scale} (film-grain noise); faceSplit (bool — rounded boxes only: shade left/right faces independently, needs cornerRadius>0).", []string{"opacity", "margin", "cornerRadius", "dropShadow", "backglow", "pattern", "wireframe", "grain", "faceSplit"}),
+			"palette":    styleBlockSchema("Face fills (top/left/right), each optionally a {from, to, dir} gradient via topGradient/leftGradient/rightGradient.", []string{"top", "left", "right", "topGradient", "leftGradient", "rightGradient"}),
+			"use":        map[string]any{"type": "string", "enum": isotopo.ThemeNames(), "description": "Built-in art direction layered below authored theme values."},
+			"roles":      map[string]any{"type": "object", "additionalProperties": styleSchema()},
+			"roleGeoms":  map[string]any{"type": "object", "additionalProperties": geomSchema()},
+			"shapeGeoms": map[string]any{"type": "object", "additionalProperties": geomSchema(), "description": "Geometry defaults per exact shape name. Authored node geometry and roleGeoms win; container sizes remain content-driven."},
+			"stroke":     styleBlockSchema("Silhouette stroke.", []string{"color", "width", "dash"}),
+			"text":       styleBlockSchema("Label typography.", []string{"family", "size", "weight", "color", "orient", "boxBg", "boxBorder"}),
+			"effects":    styleBlockSchema("Visual modifiers. dropShadow {dx, dy, blur, color}; backglow {color, radius, opacity}; pattern {kind, color, spacing, angle}; wireframe (bool, line-art); grain {intensity, scale} (film-grain noise); faceSplit (bool — rounded boxes only: shade left/right faces independently, needs cornerRadius>0).", []string{"opacity", "margin", "cornerRadius", "dropShadow", "backglow", "pattern", "wireframe", "grain", "faceSplit"}),
 			"shapes": map[string]any{
 				"type":                 "object",
 				"description":          "Per-shape-type Style overrides. Keys are iso shape names (rectangle, cylinder, …).",
@@ -552,14 +556,42 @@ func styleBlockSchema(desc string, fields []string) map[string]any {
 func styleSchema() map[string]any {
 	return map[string]any{
 		"type":        "object",
-		"description": "Style block (Palette, Stroke, Text, Effects).",
+		"description": "Style block (Palette, Stroke, Text, Effects, Faces).",
 		"properties": map[string]any{
 			"palette": map[string]any{"type": "object"},
 			"stroke":  map[string]any{"type": "object"},
 			"text":    map[string]any{"type": "object"},
 			"effects": map[string]any{"type": "object"},
+			"faces":   faceStylesSchema(),
 		},
 	}
+}
+
+// Face components are normalized to the node surface, not SVG pixels.
+func faceStylesSchema() map[string]any {
+	unit := func() map[string]any { return map[string]any{"type": "number", "minimum": 0, "maximum": 1} }
+	detail := map[string]any{
+		"type": "object", "additionalProperties": false,
+		"required": []string{"kind", "w", "h"},
+		"properties": map[string]any{
+			"kind": map[string]any{"type": "string", "enum": []string{"inset", "divider", "slots", "indicator"}},
+			"x":    unit(), "y": unit(),
+			"w":    map[string]any{"type": "number", "exclusiveMinimum": 0, "maximum": 1},
+			"h":    map[string]any{"type": "number", "exclusiveMinimum": 0, "maximum": 1},
+			"fill": map[string]any{"type": "string"}, "stroke": map[string]any{"type": "string"},
+			"strokeWidth": map[string]any{"type": "number", "minimum": 0},
+			"radius":      map[string]any{"type": "number", "minimum": 0, "maximum": .5},
+			"count":       map[string]any{"type": "integer", "minimum": 0, "maximum": 32},
+		},
+		"description": "Procedural face decoration. x+w and y+h must not exceed 1. Clipped to the actual face; does not change geometry or ports. Count defaults to 3 for slots. Zero strokeWidth uses 1; omit stroke to disable it.",
+	}
+	return map[string]any{"type": "object", "additionalProperties": map[string]any{
+		"type": "object", "properties": map[string]any{
+			"fill":    map[string]any{"type": "object"},
+			"strokes": map[string]any{"type": "array", "items": map[string]any{"type": "object"}},
+			"details": map[string]any{"type": "array", "items": detail},
+		},
+	}}
 }
 
 func nodesMapSchema(shapeEnum []string) map[string]any {

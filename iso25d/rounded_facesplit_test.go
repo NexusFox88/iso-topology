@@ -46,3 +46,17 @@ func TestRoundedFaceSplitOnPerFace(t *testing.T) {
 		t.Errorf("right wall fill = %q, want #3E63DD (RightFill)", right[1])
 	}
 }
+
+func TestRoundedSplitSurfaceOverridesAndStrokes(t *testing.T) {
+	o := roundedOpts(true)
+	o.FaceSurfaces = map[string]*FaceSurface{
+		"left":  {Fill: &FaceFill{Color: "#476152"}, Strokes: []FaceStrokeLayer{{Color: "#A9BFAF", Width: .8, Dash: "3 2", Opacity: .7}}},
+		"right": {Fill: &FaceFill{Color: "#718A7B"}},
+	}
+	svg := RenderIsoBoxRounded(o)
+	for _, want := range []string{`fill="#476152"`, `fill="#718A7B"`, `data-face="left-stroke0"`, `stroke="#A9BFAF"`, `stroke-dasharray="3 2"`, `stroke-opacity="0.700"`} {
+		if !strings.Contains(svg, want) {
+			t.Errorf("rounded split material dropped %s", want)
+		}
+	}
+}

@@ -13,6 +13,7 @@ import (
 type FaceSurface struct {
 	Fill    *FaceFill
 	Strokes []FaceStrokeLayer
+	Details []FaceDetail
 }
 
 type FaceFill struct {
