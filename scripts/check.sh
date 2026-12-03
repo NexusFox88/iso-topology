@@ -13,8 +13,8 @@ core() {
 wasm() {
   GOOS=js GOARCH=wasm go build ./...
   env -i PATH="$PATH" HOME="$HOME" GOOS=js GOARCH=wasm \
-    go test -exec="$(go env GOROOT)/lib/wasm/go_js_wasm_exec" ./internal/geometry ./tests/integration \
-      -run 'TestSpatialPainterForegroundOrderWithoutRasterizer|TestSpatialClipParityAndOwnership|TestIsoRouteCrowding|TestRegion' \
+    go test -exec="$(go env GOROOT)/lib/wasm/go_js_wasm_exec" ./internal/geometry ./internal/routing ./tests/integration \
+      -run 'TestSpatialPainterForegroundOrderWithoutRasterizer|TestSpatialClipParityAndOwnership|TestIsoRouteCrowding|TestRegion|TestPlanSimpleRoutes|TestPlanDocumentationRoutingBenchmarks|TestPlanSubstrate' \
       -count=1
 }
 
