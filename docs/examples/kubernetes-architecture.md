@@ -76,3 +76,5 @@ Try these changes:
 Check the result at its actual display size. A renderer can validate IDs and routes; it cannot establish that your Service selector, owner references, or live cluster state are correct. Keep the two source files and their scope notes together in review.
 
 [Open-source tool selection](../guides/open-source-architecture-diagram-tools.md) · [Diagrams from code](../guides/architecture-diagrams-from-code.md) · [Microservices example](./microservices.md) · [Publish diagrams](../getting-started/05-publishing.md)
+
+To share the replica inventory and update both views through CI, use the [view-consistency example](../guides/keep-diagram-views-consistent.md).

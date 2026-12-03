@@ -91,6 +91,9 @@
     <loc>https://iso-topology.mintlify.site/guides/faq</loc>
   </url>
   <url>
+    <loc>https://iso-topology.mintlify.site/guides/keep-diagram-views-consistent</loc>
+  </url>
+  <url>
     <loc>https://iso-topology.mintlify.site/guides/layout</loc>
   </url>
   <url>
@@ -164,6 +167,9 @@
   </url>
   <url>
     <loc>https://iso-topology.mintlify.site/zh/guides/edit-ai-generated-diagrams</loc>
+  </url>
+  <url>
+    <loc>https://iso-topology.mintlify.site/zh/guides/keep-diagram-views-consistent</loc>
   </url>
   <url>
     <loc>https://iso-topology.mintlify.site/zh/guides/local-rendering-and-data</loc>
