@@ -4426,17 +4426,18 @@ For the remaining 20%, file an issue with:
 
 ---
 
-## Architecture diagrams, built for agents.
+## Open-source architecture diagrams, built for agents and you
 Source: https://iso-topology.mintlify.site/
 
-Describe a system. Render an isometric SVG. Keep the source.
+Create editable isometric and top-down architecture diagrams from D2, YAML or JSON. Try in your browser, use local Studio, or connect an agent.
 
 <div className="iso-hero">
   <div>
     <p className="iso-lead">From a first sketch to a diagram you can keep evolving.</p>
-    <p className="iso-description">Give your agent the tools to generate, diagnose, and inspect a diagram. Refine it in local Studio. Keep the source alongside your code.</p>
+    <p className="iso-description">iso-topology is an open-source architecture diagram tool. Turn D2, YAML or JSON into isometric and top-down SVG, edit the source yourself or with an agent, and keep it alongside your code.</p>
     <div className="iso-actions">
-      <a className="iso-primary" href="/getting-started/00-onboarding">Start with an AI agent →</a>
+      <a className="iso-primary" href="https://nexusfox88.github.io/iso-topology/">Try in your browser →</a>
+      <a href="/getting-started/00-onboarding">Connect an agent</a>
       <a href="/quickstart">Use the CLI</a>
     </div>
     <p className="iso-proof">Open source · Local SVG rendering · D2 / YAML / JSON<br />Your source stays editable, reviewable, and ready for Git.</p>
@@ -4451,6 +4452,8 @@ api -> db: query`}</code></pre>
     <div className="iso-caption">Relationships: <a href="/assets/first-diagram.d2">D2</a> · Complete source for this image: <a href="/assets/first-diagram.yaml">YAML</a></div>
   </div>
 </div>
+
+[Choose a diagram tool](/guides/open-source-architecture-diagram-tools) · [Build from repository evidence](/guides/architecture-diagrams-from-code) · [Maintain diagrams in CI](/getting-started/05-publishing#keep-a-readme-diagram-current-with-ci)
 
 ## Built for the agent's next step
 
@@ -7774,17 +7777,18 @@ validate 的退出码 0 表示无问题，2 表示警告，3 表示错误。rend
 
 ---
 
-## 架构图，为 Agent 而生。
+## 开源架构图工具，让 Agent 与你持续编辑
 Source: https://iso-topology.mintlify.site/zh
 
-描述系统，生成等距 SVG，让源码持续演进。
+将 D2、YAML 或 JSON 转为等距或俯视架构图。免安装试用，本地 Studio 编辑，或连接 Agent，让可编辑图源随项目维护。
 
 <div className="iso-hero">
   <div>
     <p className="iso-lead">从第一张草图，到持续演进的架构。</p>
-    <p className="iso-description">让 Agent 生成、诊断并检查图形，在本地 Studio 打磨细节。D2、YAML 或 JSON 转为等距 SVG，源码与项目一起维护。</p>
+    <p className="iso-description">iso-topology 是开源架构图工具，可将 D2、YAML 或 JSON 转为等距或俯视 SVG。自己编写图源，或让 Agent 起稿，再在本地 Studio 打磨细节。</p>
     <div className="iso-actions">
-      <a className="iso-primary" href="/zh/getting-started/00-onboarding">从 AI Agent 开始 →</a>
+      <a className="iso-primary" href="https://nexusfox88.github.io/iso-topology/">免安装试用 →</a>
+      <a href="/zh/getting-started/00-onboarding">连接 Agent</a>
       <a href="/zh/quickstart">使用命令行</a>
     </div>
     <p className="iso-proof">开源 · 本地 SVG 渲染 · 可编辑源码<br />图可以发布，源码可以继续修改。</p>
@@ -7799,6 +7803,8 @@ api -> db: query`}</code></pre>
     <div className="iso-caption">关系定义：<a href="/assets/first-diagram.d2">D2</a> · 本图完整源码：<a href="/assets/first-diagram.yaml">YAML</a></div>
   </div>
 </div>
+
+[开源工具选型](/zh/guides/open-source-architecture-diagram-tools) · [从代码到架构图](/zh/guides/architecture-diagrams-from-code) · [本地渲染与数据边界](/zh/guides/local-rendering-and-data)
 
 ## 对 Agent 友好，体现在每一步
 

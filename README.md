@@ -7,11 +7,11 @@
 
 <h1 align="center">Architecture you can see.<br>Source you can keep.</h1>
 
-<p align="center">Isometric architecture diagrams as code.<br>Built for AI agents. Refined by you.</p>
+<p align="center">Open-source architecture diagrams as code.<br>Isometric or top-down. Editable by agents and you.</p>
 
 <p align="center">
-  <a href="https://iso-topology.mintlify.site/getting-started/00-onboarding"><strong>Start with an agent</strong></a> ·
-  <a href="https://nexusfox88.github.io/iso-topology/">Try in your browser</a> ·
+  <a href="https://nexusfox88.github.io/iso-topology/"><strong>Try in your browser</strong></a> ·
+  <a href="https://iso-topology.mintlify.site/getting-started/00-onboarding">Start with an agent</a> ·
   <a href="https://iso-topology.mintlify.site/quickstart">Use the CLI</a> ·
   <a href="https://iso-topology.mintlify.site/gallery">Explore examples</a> ·
   <a href="README.zh-CN.md">简体中文</a>
@@ -21,13 +21,27 @@
 
 <p align="center"><sub>ClickHouse analytics · Rendered by iso-topology · <a href="samples/topology/clickhouse-hub/input.yaml">Complete source</a></sub></p>
 
-**iso-topology turns D2, YAML, or JSON into isometric SVG diagrams.** Describe a
-system with your agent, refine it in local Studio, and commit the source alongside
-your code. A Go CLI, library, and seven MCP tools share the same rendering engine.
+**iso-topology is an open-source architecture diagram tool that turns D2, YAML,
+or JSON into isometric and top-down SVG.** Write the source yourself or with an
+agent, refine YAML in local Studio, and commit it alongside your code. A Go CLI,
+library, browser playground and seven MCP tools share the same rendering engine.
 
 - **A source you own.** Text files, local SVG rendering, and reviewable changes in Git.
 - **An agent that can inspect its work.** Discoverable capabilities, structured diagnostics, source repair, and visual previews.
 - **Room to refine.** Automatic layout for a first draft; groups, themes, routing, and visual editing when details matter.
+
+## Choose a starting point
+
+| What you want to do | Start here |
+| --- | --- |
+| Try a diagram without installing | [Browser playground](https://nexusfox88.github.io/iso-topology/) — edit a starter and download YAML + SVG; no account or model API key |
+| Choose an architecture diagram tool | [Workflow-based selection guide](https://iso-topology.mintlify.site/guides/open-source-architecture-diagram-tools) — canvases, text diagrams and C4 models |
+| Build a diagram from repository evidence | [Code-to-diagram guide](https://iso-topology.mintlify.site/guides/architecture-diagrams-from-code) — separate code analysis from rendering |
+| Keep a README diagram current | [Working CI example](https://github.com/NexusFox88/iso-topology-diagrams-example) — source changes produce a reviewable SVG |
+
+The browser playground supports YAML up to 40 nodes / 64 KiB and downloads an
+approximately 9 MB compressed engine on first use. For broader editing use local
+Studio. [Local rendering and data boundaries](https://iso-topology.mintlify.site/guides/local-rendering-and-data).
 
 ## Start with your agent
 
