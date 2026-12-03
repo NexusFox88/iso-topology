@@ -19,7 +19,7 @@ go install github.com/MarkovWangRR/iso-topology/cmd/isotopo@main
 go install github.com/MarkovWangRR/iso-topology/cmd/isotopo-mcp@main
 ```
 
-文档对应 main；`@latest` 对应最新标签版本。需要可复现构建时，固定已验证的标签或提交。Go module 保留 `github.com/MarkovWangRR/iso-topology`，源码仓库则是 `NexusFox88/iso-topology`。
+文档对应 main；`@latest` 对应最新标签版本。需要可复现构建时，固定已验证的标签或提交。源码与发行版统一在 [NexusFox88/iso-topology](https://github.com/NexusFox88/iso-topology) 维护。
 
 ## 查找命令安装位置
 

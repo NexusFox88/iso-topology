@@ -21,8 +21,7 @@ linked into the binary.
 
 These docs track `main`. Install `@main` to use the current documented feature
 set, or `@latest` for the newest tagged release. Releases can lag behind `main`.
-The Go module path remains `github.com/MarkovWangRR/iso-topology`, even though
-the repository now lives at `NexusFox88/iso-topology`.
+Source code and releases are maintained in [NexusFox88/iso-topology](https://github.com/NexusFox88/iso-topology).
 
 ## Prebuilt CLI and MCP server (no Go required)
 

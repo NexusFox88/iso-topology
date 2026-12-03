@@ -94,8 +94,7 @@ isotopo serve scene.d2
 D2 适合快速描述关系；完整的可视化编辑和自动修复流程使用 YAML。
 
 README 和文档跟随 `main`；`@latest` 安装最新标签，可能落后于文档。
-需要可复现构建时固定已验证的提交。Go module 保留
-`github.com/MarkovWangRR/iso-topology`。[安装与 PATH 帮助](https://iso-topology.mintlify.site/zh/getting-started/01-install)。
+需要可复现构建时固定已验证的提交。[安装与 PATH 帮助](https://iso-topology.mintlify.site/zh/getting-started/01-install)。
 
 ## 在 Studio 完成最后的调整
 

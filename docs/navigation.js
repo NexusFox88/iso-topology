@@ -1,16 +1,31 @@
-// Mintlify can retain custom-mode homepage content after a client-side route
-// change while the sidebar and URL already show the destination. Repair only
-// that observed mismatch, after Mintlify reports that rendering has finished.
-// API: https://www.mintlify.com/docs/customize/custom-scripts#run-code-on-every-page
+// Production can keep the custom homepage mounted while its URL and sidebar
+// change, without emitting mintlify:navigate. Use a fresh document whenever a
+// route crosses a homepage boundary; ordinary documentation routes stay SPA.
 (() => {
   const normalize = (path) => path.replace(/\/+$/, '') || '/';
-  window.addEventListener('mintlify:navigate', () => {
+  const isHome = (path) => path === '/' || path === '/zh';
+  let reloading = false;
+  const reload = () => {
+    if (reloading) return;
+    reloading = true;
+    window.location.reload();
+  };
+  for (const method of ['pushState', 'replaceState']) {
+    const original = window.history[method];
+    window.history[method] = function (...args) {
+      const from = normalize(window.location.pathname);
+      const result = Reflect.apply(original, this, args);
+      const to = normalize(window.location.pathname);
+      if (from !== to && (isHome(from) || isHome(to))) reload();
+      return result;
+    };
+  }
+  const recoverStaleHome = () => {
     const path = normalize(window.location.pathname);
     const home = document.querySelector('.iso-home[data-home-path]');
-    const expectedHome = path === '/' || path === '/zh';
-    if ((home && normalize(home.dataset.homePath) !== path) ||
-        (!home && expectedHome)) {
-      window.location.reload();
-    }
-  });
+    if ((home && normalize(home.getAttribute('data-home-path')) !== path) ||
+        (!home && isHome(path))) reload();
+  };
+  window.addEventListener('popstate', recoverStaleHome);
+  window.addEventListener('mintlify:navigate', recoverStaleHome);
 })();

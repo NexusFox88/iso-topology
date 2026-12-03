@@ -4,7 +4,7 @@ description: "Commands, flags, output files, and exit codes for isotopo."
 ---
 
 iso-topology has two faces: a CLI (`isotopo`) and a Go library
-(`github.com/MarkovWangRR/iso-topology`). Both expose the same
+([NexusFox88/iso-topology](https://github.com/NexusFox88/iso-topology)). Both expose the same
 rendering pipeline.
 
 ## CLI

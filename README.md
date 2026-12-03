@@ -101,8 +101,7 @@ edit the source and preview changes. D2 is a concise starting point; choose YAML
 for the full visual-editing and repair workflow.
 
 The README and docs follow `main`; `@latest` selects the newest tag and may lag.
-Pin a tested revision for repeatable builds. The Go module retains
-`github.com/MarkovWangRR/iso-topology`. [Installation and PATH help](https://iso-topology.mintlify.site/getting-started/01-install).
+Pin a tested revision for repeatable builds. [Installation and PATH help](https://iso-topology.mintlify.site/getting-started/01-install).
 
 ## The last mile, in Studio
 

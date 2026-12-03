@@ -30,8 +30,6 @@ Go 1.25 or later is required to build the project. These docs track `main`.
 pin a tested tag or commit when reproducibility matters.
 
 The repository is [NexusFox88/iso-topology](https://github.com/NexusFox88/iso-topology).
-The module path remains `github.com/MarkovWangRR/iso-topology` for Go imports and
-installation commands. These identifiers deliberately differ.
 
 ## Local rendering and export dependencies
 
