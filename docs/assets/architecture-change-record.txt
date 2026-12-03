@@ -1,0 +1,42 @@
+ARCHITECTURE CHANGE RECORD — FILL-IN TEMPLATE
+
+This is a record template, not evidence that a system exists or a migration ran.
+Keep it alongside diagram source; these fields are not iso-topology DSL fields.
+
+Change title:
+Author / reviewer:
+System scope and environment:
+Diagram question and arrow meaning:
+
+BASELINE
+Observed source revision or deployment identifier:
+Observation date:
+Evidence locations (files, configuration, observations):
+Baseline diagram source and rendered image:
+What is deliberately omitted:
+Unresolved baseline questions:
+
+PROPOSAL
+Decision status (proposed / accepted / rejected / superseded):
+Decision date and rationale:
+Target diagram source and rendered image:
+Added / changed / removed components or relationships:
+Expected benefits (hypotheses until measured):
+Costs, new failure modes and open questions:
+Link to decision record and any replacement decision:
+
+TRANSITION
+Implementation status (not started / in progress / verified / rolled back):
+Which requests/jobs use each path during the transition:
+Compatibility assumptions:
+In-flight work and retry behavior:
+Data ownership and consistency checks:
+Rollback conditions, owner and handling of already-created work:
+Validation procedure and acceptance criteria:
+Actual validation results with links and dates:
+
+AFTER VALIDATION
+New observed baseline revision/date:
+New baseline diagram and evidence:
+Archived proposal and previous baseline:
+Remaining limitations:

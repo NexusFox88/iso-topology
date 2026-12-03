@@ -2494,6 +2494,7 @@ Choose the system closest to yours. Each worked example includes complete source
   <a className="iso-example" href="/examples/langchain-agent-architecture"><div className="iso-example-image"><img src="/assets/langchain-app.svg" alt="LangChain agent: Runtime, retrieval & tools" loading="lazy" /></div><div className="iso-gallery-caption"><span className="iso-eyebrow">04 / YAML</span><h3>LangChain agent<span aria-hidden="true">↗</span></h3><p>Runtime, retrieval & tools</p></div></a>
   <a className="iso-example" href="/examples/rag-pipeline"><div className="iso-example-image"><img src="/assets/rag-pipeline.svg" alt="RAG pipeline: Indexing & retrieval" loading="lazy" /></div><div className="iso-gallery-caption"><span className="iso-eyebrow">05 / YAML</span><h3>RAG pipeline<span aria-hidden="true">↗</span></h3><p>Indexing & retrieval</p></div></a>
   <a className="iso-example" href="/examples/layered-platform"><div className="iso-example-image"><img src="/assets/platform-board.svg" alt="Layered infrastructure: Platform layers & separation" loading="lazy" /></div><div className="iso-gallery-caption"><span className="iso-eyebrow">06 / YAML</span><h3>Layered infrastructure<span aria-hidden="true">↗</span></h3><p>Platform layers & separation</p></div></a>
+  <a className="iso-example" href="/guides/current-and-target-architecture"><div className="iso-example-image"><img src="/assets/architecture-target.svg" alt="Proposed architecture with a queue and worker, explicitly marked not deployed" loading="lazy" /></div><div className="iso-gallery-caption"><span className="iso-eyebrow">07 / YAML</span><h3>Current &amp; target states<span aria-hidden="true">↗</span></h3><p>Compare a baseline with an unimplemented proposal</p></div></a>
 </div></div>
 
 ## Give a reference to your agent
@@ -3427,6 +3428,86 @@ Manual paths can still intersect bodies. After moving nodes or groups, inspect a
 
 ---
 
+## Current vs target architecture diagrams
+Source: https://iso-topology.mintlify.site/guides/current-and-target-architecture
+
+Compare an illustrative current architecture with a proposed target using editable YAML, stable component IDs, a change-record template, and explicit migration questions.
+
+Use separate diagrams for the architecture you have evidence for and the architecture you propose. Put the state in the image as well as the surrounding text, keep shared component IDs stable, and record the evidence that would let you call the target implemented. A target diagram alone is not a migration plan. [中文](../zh/guides/current-and-target-architecture.md).
+
+This example moves job execution from an API process into a proposed queue-and-worker path. **Both drawings are teaching models, not observations of a running system or a completed migration.** The baseline represents the example's assumed starting state. No performance improvement has been measured.
+
+## Baseline: the API performs the job
+
+![Illustrative baseline: Client sends work to API plus job execution, which writes Results](../assets/architecture-current.svg)
+
+[Editable YAML](../assets/architecture-current.yaml) · [Full SVG](../assets/architecture-current.svg) · [PNG](../assets/architecture-current.png)
+
+The API accepts the job request, performs its work, and writes a result. Arrows show the **forward job-work path**. Response messages, result reads, authentication and infrastructure details are outside this view. For a real baseline, cite the code or observed deployment that supports these relationships; do not call a drawing current merely because it is the oldest file.
+
+## Target: a proposed queue and worker
+
+![Proposed target, not deployed: Client sends work to API, then Queue, Worker and Results](../assets/architecture-target.svg)
+
+[Editable YAML](../assets/architecture-target.yaml) · [Full SVG](../assets/architecture-target.svg) · [PNG](../assets/architecture-target.png)
+
+The proposal changes the forward path to Client → API → Queue → Worker → Results. The API hands work off; the worker performs it and writes the result. The queue-to-worker edge shows the direction of work delivery, not a claim about whether a particular broker uses push or polling.
+
+This proposal changes the interaction contract: accepting a job and finishing it become separate events. How clients obtain status or results is an open design question in this small view. Adding a queue does not by itself demonstrate better performance, reliable retries, or safe migration.
+
+| Comparison | Baseline model | Proposed target |
+| --- | --- | --- |
+| Shared IDs | `client`, `api`, `results` | Same IDs and authored positions |
+| Job execution | API process | New `worker` component |
+| Forward work path | API → Results | API → Queue → Worker → Results |
+| Additional responsibility | No queue in this model | Queue operation and worker lifecycle |
+| Evidence status | Assumed teaching baseline | Unimplemented teaching proposal |
+
+The API label changes from `API + job` to `API` because its role changes. Stable identity helps a reviewer see that change; it does not imply identical behavior. Keeping a similar layout makes comparisons easier, but you can move components when the target needs more space.
+
+## Record the decision and implementation separately
+
+An architecture decision record captures a decision's context and consequences. Michael Nygard's [original ADR description](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions) distinguishes proposed and accepted decisions and retains superseded records. Acceptance of a proposal is different from evidence that its implementation is running.
+
+Use the [change-record template](../assets/architecture-change-record.txt) beside your sources. It includes baseline evidence, decision status, implementation status, transition questions and actual validation results. It is a fill-in template, not part of the diagram schema.
+
+For this example, leave implementation status as **not started**. Expected benefits remain hypotheses until supported by results. In a real project, record the source revision or deployment identifier, observation date, and links to the evidence behind each baseline. After validating a migration, publish a new observed baseline and retain the earlier state and proposal in history.
+
+## Describe the transition before calling it a plan
+
+The two endpoint diagrams intentionally do not specify a rollout mechanism. Before implementing this example in a real system, answer:
+
+- Which requests or jobs take the old path and which take the new path during transition?
+- What happens to work already accepted when the path changes or a worker fails?
+- How are retries, duplicate work and result ownership handled for the chosen implementation?
+- What client-contract changes need compatibility handling?
+- What evidence determines whether to continue or roll back, and what happens to already-queued work on rollback?
+
+Document those answers in a transition view or runbook appropriate to the system. Do not put both sets of arrows on one unlabeled picture and leave readers to guess whether both paths are active.
+
+## Reproduce and adapt the example
+
+Use an [installed CLI](../getting-started/01-install.md) or build from the repository with Go 1.25 or later and Git:
+
+```bash
+git clone https://github.com/NexusFox88/iso-topology
+cd iso-topology
+git rev-parse HEAD
+go build -o isotopo ./cmd/isotopo
+./isotopo validate docs/assets/architecture-current.yaml
+./isotopo validate docs/assets/architecture-target.yaml
+./isotopo render docs/assets/architecture-current.yaml ./out-current
+./isotopo render docs/assets/architecture-target.yaml ./out-target
+```
+
+Record the revision. On Windows, build and run `isotopo.exe`. Each output directory contains `topology.svg` and an HTML preview. Copy a source before editing it; `isotopo serve your-copy.yaml` binds Studio to the copy and saves accepted source changes. Re-render to update the exported image.
+
+Change a component label while retaining its ID, add your own evidence to the change record, and replace the proposed work path with the actual design under review. The renderer checks the diagram document and geometry, not whether the depicted architecture has been deployed.
+
+[Keep multiple views consistent](./keep-diagram-views-consistent.md) · [Architecture from code evidence](./architecture-diagrams-from-code.md) · [Publishing diagrams](../getting-started/05-publishing.md)
+
+---
+
 ## Keep editing an AI-generated architecture diagram
 Source: https://iso-topology.mintlify.site/guides/edit-ai-generated-diagrams
 
@@ -3754,6 +3835,8 @@ Editing a generated JSON document directly creates a change the generator will o
 Consistency is also narrower than correctness. The views can agree on a Pod that does not exist in your system. Review actual selectors, ownership and state separately; tests for shared labels cannot establish them.
 
 [Edit an AI-generated diagram](./edit-ai-generated-diagrams.mdx) · [Choose a diagram format](./choose-format.md) · [Publish diagrams](../getting-started/05-publishing.md)
+
+If the views describe different points in time, keep their states explicit: [current and target architecture](./current-and-target-architecture.md).
 
 ---
 
@@ -7877,6 +7960,86 @@ SVG 用于支持矢量的文档；PNG 用于需要位图的场景。PDF 需要�
 
 ---
 
+## 当前架构与目标架构怎么画
+Source: https://iso-topology.mintlify.site/zh/guides/current-and-target-architecture
+
+用可编辑 YAML 对照当前架构与提议目标，保留组件 ID，记录事实依据、决策状态和迁移待验证项，附图源与变更记录模板。
+
+把有事实依据的当前架构与提议的目标架构分别画出来。状态既要写在正文，也要写进图片；相同组件保留稳定 ID，并记录什么证据才能证明目标已经实现。只有目标图，还不能称为迁移计划。[English](../../guides/current-and-target-architecture.md)。
+
+本例讨论把任务执行从 API 进程移到一个提议的队列与 Worker 路径。**两张图都是教学模型，不是真实系统观测，也不是已经完成的迁移。** 基线表示例子假设的起始状态，没有测量性能提升。
+
+## 基线：API 自己执行任务
+
+![教学基线：Client 向 API 提交任务，API 执行并写入 Results](../../assets/architecture-current.svg)
+
+[下载 YAML](../../assets/architecture-current.yaml) · [打开 SVG](../../assets/architecture-current.svg) · [下载 PNG](../../assets/architecture-current.png)
+
+API 接受任务请求、执行工作并保存结果。箭头表示**任务向前传递的路径**，本视图省略响应消息、结果查询、身份认证和基础设施细节。用于真实项目时，要提供支持这些关系的代码或部署依据；不能仅因为一份文件比较旧，就把它称作“当前架构”。
+
+## 目标：提议增加队列和 Worker
+
+![提议目标，尚未部署：Client 经 API、Queue、Worker 把结果写入 Results](../../assets/architecture-target.svg)
+
+[下载 YAML](../../assets/architecture-target.yaml) · [打开 SVG](../../assets/architecture-target.svg) · [下载 PNG](../../assets/architecture-target.png)
+
+提案把向前路径改成 Client → API → Queue → Worker → Results。API 交出任务，Worker 执行并写入结果。Queue 到 Worker 的箭头表示任务交付方向，不指定某种消息系统采用推送还是轮询。
+
+这也改变了交互约定：接受任务与完成任务成为两个不同事件。客户端怎样查询状态或结果，是这张简图尚未展开的问题。增加队列本身不能证明性能提高、重试可靠或迁移安全。
+
+| 对照项 | 基线模型 | 提议目标 |
+| --- | --- | --- |
+| 共同组件 ID | `client`、`api`、`results` | 保留 ID 和编写的位置 |
+| 任务执行位置 | API 进程 | 新增 `worker` |
+| 向前路径 | API → Results | API → Queue → Worker → Results |
+| 新增责任 | 本模型没有队列 | 队列运行与 Worker 生命周期 |
+| 事实状态 | 假设的教学基线 | 尚未实现的教学提案 |
+
+API 的标签从 `API + job` 改成 `API`，因为职责发生变化。稳定 ID 帮助读者识别这次变化，不代表行为完全一样。相近布局有利于对照；目标图需要更多空间时，仍可调整位置。
+
+## 分开记录决策状态和实施状态
+
+架构决策记录用于保留决策背景与后果。Michael Nygard 的 [ADR 原始介绍](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions)区分了提议与接受等决策状态，并保留被替代的记录。“方案已接受”与“有证据证明实现已运行”是两件事。
+
+把[变更记录模板](../../assets/architecture-change-record.txt)放在图源旁，填写基线依据、决策状态、实施状态、迁移问题和实际验证结果。它是待填写的记录模板，不属于图表 DSL。
+
+本例的实施状态应保持为“尚未开始”，预期收益在得到结果支持前仍是假设。真实项目还应保留源码版本或部署标识、观察日期和证据链接。迁移验证完成后发布新的观测基线，同时在历史中保留旧状态和提案。
+
+## 补齐过渡过程，才形成迁移计划
+
+这两张端点图没有规定发布机制。真实实施前还需要回答：
+
+- 过渡期间，哪些请求或任务走旧路径，哪些走新路径？
+- 切换路径或 Worker 失败时，已经接受的工作怎么办？
+- 所选实现如何处理重试、重复工作和结果归属？
+- 客户端约定的变化需要怎样兼容？
+- 用什么证据决定继续或回滚，回滚时已经排队的任务怎么办？
+
+根据系统实际情况，用过渡视图或操作说明记录答案。不要把两套箭头放进同一张无标注的图，让读者猜测两条路径是否同时启用。
+
+## 复现并修改
+
+使用[已安装的 CLI](../getting-started/01-install.md)，或准备 Go 1.25 及以上版本和 Git，从仓库构建：
+
+```bash
+git clone https://github.com/NexusFox88/iso-topology
+cd iso-topology
+git rev-parse HEAD
+go build -o isotopo ./cmd/isotopo
+./isotopo validate docs/assets/architecture-current.yaml
+./isotopo validate docs/assets/architecture-target.yaml
+./isotopo render docs/assets/architecture-current.yaml ./out-current
+./isotopo render docs/assets/architecture-target.yaml ./out-target
+```
+
+保留执行时的 commit。Windows 下构建并调用 `isotopo.exe`。两个输出目录都包含 `topology.svg` 和 HTML 预览。先复制图源再修改；`isotopo serve your-copy.yaml` 将 Studio 绑定到副本，并保存接受的源码变化。要更新导出图片，需要重新渲染。
+
+可以先保留 ID 改一个组件标签，再填写自己的事实依据，最后把提议的任务路径换成正在评审的设计。渲染器检查图表文档和几何关系，不会确认图片中的系统已经部署。
+
+[保持多视图一致](./keep-diagram-views-consistent.md) · [从代码提取架构依据](./architecture-diagrams-from-code.md) · [发布图像](../../getting-started/05-publishing.md)
+
+---
+
 ## AI 画完的架构图，怎样继续手动编辑和交给 Agent 修改？
 Source: https://iso-topology.mintlify.site/zh/guides/edit-ai-generated-diagrams
 
@@ -8010,6 +8173,8 @@ PR 只提供产物，不回推生成文件。只修改清单的提交合入 main
 两张图一致，也不代表系统事实正确：它们完全可能一致地画出一个不存在的 Pod。真实 selector、拥有关系和运行状态需要另行核实，标签一致性测试无法证明这些事实。
 
 [继续编辑 AI 生成的图](./edit-ai-generated-diagrams.mdx) · [构图指南](./build.md) · [发布图像](../../getting-started/05-publishing.md)
+
+如果多张图描述不同时间的系统状态，请明确区分：[当前架构与目标架构](./current-and-target-architecture.md)。
 
 ---
 

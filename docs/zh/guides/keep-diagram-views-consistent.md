@@ -53,3 +53,5 @@ PR 只提供产物，不回推生成文件。只修改清单的提交合入 main
 两张图一致，也不代表系统事实正确：它们完全可能一致地画出一个不存在的 Pod。真实 selector、拥有关系和运行状态需要另行核实，标签一致性测试无法证明这些事实。
 
 [继续编辑 AI 生成的图](./edit-ai-generated-diagrams.mdx) · [构图指南](./build.md) · [发布图像](../../getting-started/05-publishing.md)
+
+如果多张图描述不同时间的系统状态，请明确区分：[当前架构与目标架构](./current-and-target-architecture.md)。

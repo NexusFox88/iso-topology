@@ -67,6 +67,7 @@
                 "pages": [
                   "guides/architecture-diagrams-from-code",
                   "guides/keep-diagram-views-consistent",
+                  "guides/current-and-target-architecture",
                   "guides/local-rendering-and-data",
                   "guides/troubleshooting",
                   "guides/faq",
@@ -166,6 +167,7 @@
                   "zh/guides/troubleshooting",
                   "zh/guides/architecture-diagrams-from-code",
                   "zh/guides/keep-diagram-views-consistent",
+                  "zh/guides/current-and-target-architecture",
                   "zh/guides/local-rendering-and-data"
                 ]
               }
