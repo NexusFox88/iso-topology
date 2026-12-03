@@ -76,3 +76,5 @@ When code changes, update the evidence note and the affected diagram source in t
 Use a reviewer who understands the changed subsystem to check that relationship. Retain the source revision and unresolved questions so the next contributor can repeat the reasoning.
 
 [Choose a diagram tool](./open-source-architecture-diagram-tools.md) · [Agent handoff](../agent/workflow.md) · [Local rendering and data boundaries](./local-rendering-and-data.md)
+
+Need to distinguish applications from deployment instances? [Choose an architecture view](./choose-architecture-view.md) before asking an agent to draw.

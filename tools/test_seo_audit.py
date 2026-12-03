@@ -1,9 +1,12 @@
 """Offline regression checks for failure modes that could hide a broken deployment."""
 import copy
 import unittest
+import tempfile
+from pathlib import Path
+from unittest.mock import patch
 from urllib.error import HTTPError
 
-from seo_audit import audit, navigation_pages, page_errors
+from seo_audit import audit, navigation_pages, page_errors, fetch_bytes, MAX_RESPONSE_BYTES
 
 
 BASE = "https://iso-topology.mintlify.site"
@@ -94,6 +97,142 @@ class AuditTest(unittest.TestCase):
         config = copy.deepcopy(CONFIG)
         config["navigation"]["tabs"].append({"tab": "News", "href": "https://example.com"})
         self.assertEqual(navigation_pages(config["navigation"]), {"/", "/quickstart"})
+
+
+class DownloadAuditTest(unittest.TestCase):
+    def run_downloads(self, markup, source_files, responses):
+        calls = []
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            docs = root / "docs"
+            docs.mkdir()
+            for path, data in source_files.items():
+                file = root / path
+                file.parent.mkdir(parents=True, exist_ok=True)
+                file.write_bytes(data)
+            files = fixtures()
+            # Two pages reference the same file: it should be fetched only once.
+            for path in ["/", "/quickstart"]:
+                files[path] += markup
+
+            def page_loader(url):
+                return url, {"Content-Type": "text/html"}, files[url.removeprefix(BASE)]
+
+            def file_loader(url):
+                calls.append(url)
+                value = responses[url]
+                if isinstance(value, Exception):
+                    raise value
+                return value
+
+            report = audit(CONFIG, BASE, page_loader, file_loader, docs)
+        return report, calls
+
+    def test_downloads_are_deduplicated_and_binary_bytes_are_preserved(self):
+        url = BASE + "/assets/output.png"
+        data = b"\x89PNG\x00\xff"
+        report, calls = self.run_downloads(
+            '<a href="/assets/output.png#preview">PNG</a>',
+            {"docs/assets/output.png": data}, {url: (url, {"Content-Type": "image/png"}, data)})
+        self.assertTrue(report["passed"], report["errors"])
+        self.assertEqual(calls, [url])
+        row = report["downloads"][0]
+        self.assertEqual(row["referenced_by"], [BASE + "/", BASE + "/quickstart"])
+        self.assertEqual(row["sha256"], row["expected_sha256"])
+        self.assertEqual(row["bytes"], len(data))
+
+    def test_broken_download_fails_otherwise_healthy_pages(self):
+        url = BASE + "/assets/source.d2"
+        sources = {"docs/assets/source.d2": b"a -> b"}
+        cases = [
+            (HTTPError(url, 404, "Not Found", {}, None), "404"),
+            ((url, {"Content-Type": "text/html"}, b"a -> b"), "HTML"),
+            ((url, {"Content-Type": "text/plain"}, b"old source"), "bytes differ"),
+            ((BASE + "/login", {"Content-Type": "text/plain"}, b"a -> b"), "redirect"),
+        ]
+        for response, expected_error in cases:
+            with self.subTest(expected_error=expected_error):
+                report, _ = self.run_downloads('<a href="/assets/source.d2">Source</a>', sources, {url: response})
+                self.assertTrue(all(not p["errors"] for p in report["pages"]))
+                self.assertFalse(report["passed"])
+                self.assertTrue(any(expected_error in error for error in report["errors"]), report)
+
+    def test_svg_serialization_is_distinct_from_content_changes(self):
+        url = BASE + "/assets/diagram.svg"
+        before = b'<svg xmlns="http://www.w3.org/2000/svg"><g id="x"></g><path d="M 0 0 L 2 2 " fill="none"/><text xml:space="preserve">A B</text></svg>'
+        equivalent = before.replace(b'<g id="x"></g>', b'<g id="x"/>').replace(b'L 2 2 "', b'L 2 2"')
+        for body, passed in [(equivalent, True),
+                             (equivalent.replace(b"L 2 2", b"L 3 2"), False),
+                             (equivalent.replace(b"A B", b"A  B"), False),
+                             (equivalent.replace(b'fill="none"', b'fill="red"'), False),
+                             (b'<?xml-stylesheet href="changed.css"?>' + equivalent, False),
+                             (b'<!DOCTYPE svg [<!ENTITY x "changed">]>' + equivalent, False)]:
+            with self.subTest(passed=passed, body=body):
+                report, _ = self.run_downloads('<a href="/assets/diagram.svg">SVG</a>',
+                    {"docs/assets/diagram.svg": before}, {url: (url, {"Content-Type": "image/svg+xml"}, body)})
+                self.assertEqual(report["passed"], passed, report)
+                self.assertFalse(report["downloads"][0]["bytes_match"])
+                self.assertEqual(report["downloads"][0]["comparison"], "svg_structure")
+
+    def test_missing_checkout_source_is_not_silently_skipped(self):
+        report, calls = self.run_downloads('<a href="/assets/missing.yaml">YAML</a>', {}, {})
+        self.assertFalse(report["passed"])
+        self.assertIn("FileNotFoundError", report["downloads"][0]["errors"][0])
+        self.assertEqual(calls, [])
+
+    def test_pinned_raw_template_is_checked(self):
+        url = "https://raw.githubusercontent.com/NexusFox88/iso-topology/" + "a" * 40 + "/docs/assets/template.txt"
+        data = b"Change record"
+        report, calls = self.run_downloads(f'<a href="{url}">Template</a>',
+            {"docs/assets/template.txt": data}, {url: (url, {"Content-Type": "text/plain"}, data)})
+        self.assertTrue(report["passed"], report["errors"])
+        self.assertEqual(calls, [url])
+
+    def test_cross_origin_caption_type_and_cors(self):
+        url = "https://nexusfox88.github.io/iso-topology/captions.vtt"
+        data = b"WEBVTT\n"
+        for mime, cors, passed in [("text/vtt", "*", True), ("text/vtt", BASE, True),
+                                   ("text/vtt", "", False), ("text/vtt", "https://elsewhere.test", False),
+                                   ("text/plain", "*", False)]:
+            with self.subTest(mime=mime, cors=cors):
+                report, _ = self.run_downloads(f'<track src="{url}" />',
+                    {"playground/captions.vtt": data},
+                    {url: (url, {"Content-Type": mime, "Access-Control-Allow-Origin": cors}, data)})
+                self.assertEqual(report["passed"], passed, report)
+
+    def test_media_sources_are_checked_but_unowned_links_are_not_fetched(self):
+        url = BASE + "/assets/demo.mp4"
+        data = b"video fixture"
+        markup = ('<video><source src="/assets/demo.mp4" /></video>'
+                  '<a href="https://unrelated.test/file.yaml">External</a>'
+                  '<a href="https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/a.txt">Unpinned</a>'
+                  '<a href="https://raw.githubusercontent.com/other/repo/' + 'a'*40 + '/docs/assets/a.txt">Other</a>'
+                  '<img src="/assets/icon.svg" />')
+        report, calls = self.run_downloads(markup, {"docs/assets/demo.mp4": data},
+            {url: (url, {"Content-Type": "video/mp4"}, data)})
+        self.assertTrue(report["passed"], report["errors"])
+        self.assertEqual(calls, [url])
+
+    def test_encoded_traversal_cannot_read_outside_checkout(self):
+        report, calls = self.run_downloads('<a href="/assets/%2e%2e/%2e%2e/private.txt">Bad</a>', {}, {})
+        self.assertFalse(report["passed"])
+        self.assertTrue(any("escapes" in error for error in report["errors"]))
+        self.assertEqual(calls, [])
+
+    def test_fetch_rejects_oversize_responses(self):
+        class Response:
+            url = BASE + "/assets/large.zip"
+            headers = {"Content-Type": "application/zip"}
+            def __enter__(self): return self
+            def __exit__(self, *args): return None
+            def read(self, limit):
+                self.limit = limit
+                return b"x" * limit
+        response = Response()
+        with patch("seo_audit.urlopen", return_value=response):
+            with self.assertRaisesRegex(ValueError, "8 MiB"):
+                fetch_bytes(response.url)
+        self.assertEqual(response.limit, MAX_RESPONSE_BYTES + 1)
 
 
 if __name__ == "__main__":
