@@ -186,6 +186,9 @@ func main() {
 			if err := reviewExample(e, svg, routes, *review, args); err != nil {
 				panic(err)
 			}
+			if err := reviewPlanExample(e, *review, args); err != nil {
+				panic(err)
+			}
 		}
 		artifacts = append(artifacts, a)
 		fmt.Printf("ok: %s (%d connectors)\n", e.Source, len(routes))
@@ -200,4 +203,32 @@ func main() {
 	} else {
 		write(report, b)
 	}
+}
+
+// Every maintained sample is also reviewed in the projection users can select
+// in Studio/playground, even when its published illustration is isometric.
+// Keep these captures separate from authored assets and historical evidence.
+func reviewPlanExample(e Example, dir string, args []string) error {
+	d, err := iso.LoadInput(context.Background(), strings.TrimPrefix(filepath.Ext(e.Source), "."), read(e.Source), iso.LayoutDagre)
+	if err != nil {
+		return err
+	}
+	if d.Canvas == nil {
+		d.Canvas = &iso.Canvas{}
+	}
+	d.Canvas.Projection = "top"
+	scene, report := iso.RenderSceneWithReport(d)
+	folder := filepath.Join(dir, strings.TrimSuffix(filepath.Base(e.SVG), ".svg"), "top")
+	write(filepath.Join(folder, "topology.svg"), []byte(scene.SVG))
+	for _, width := range []int{320, 576, 1600} {
+		if err := raster(scene.SVG, filepath.Join(folder, fmt.Sprintf("%d.png", width)), width, args); err != nil {
+			return err
+		}
+	}
+	b, err := json.MarshalIndent(report, "", "  ")
+	if err != nil {
+		return err
+	}
+	write(filepath.Join(folder, "report.json"), append(b, '\n'))
+	return nil
 }

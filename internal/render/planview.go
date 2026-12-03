@@ -118,8 +118,18 @@ func RenderResolvedPlan(p *resolvedPlanScene, canvas *model.Canvas, hl *quality.
 	// Paint order: substrates → connectors → leaf boxes → connector labels, so
 	// Routes tuck BEHIND the node boxes (no lines crossing labels) while the
 	// pills stay on top. Containers come first in `rects` (planCollect order).
+	background := make([]bool, len(rects))
 	for i, r := range rects {
-		if r.Container {
+		background[i] = r.Container
+		for _, e := range edges {
+			// Flat boards underneath both connected parts are substrates even
+			// when authored as ordinary rectangles rather than group nodes.
+			if r.Id != e.From.Id && r.Id != e.To.Id && geometry.EnclosesBoth(r, e.From, e.To) &&
+				r.Z+r.H <= e.From.Z && r.Z+r.H <= e.To.Z {
+				background[i] = true
+			}
+		}
+		if background[i] {
 			drawRect(i, r)
 		}
 	}
@@ -141,7 +151,7 @@ func RenderResolvedPlan(p *resolvedPlanScene, canvas *model.Canvas, hl *quality.
 		fmt.Fprintf(&sb, `<path d="%s" fill="none" stroke="%s" stroke-width="%.2f" stroke-linecap="round" stroke-linejoin="round"%s%s/>`, path, svgdoc.PlanEsc(stroke), sw, dashAttr, head)
 	}
 	for i, r := range rects {
-		if !r.Container {
+		if !background[i] {
 			drawRect(i, r)
 		}
 	}

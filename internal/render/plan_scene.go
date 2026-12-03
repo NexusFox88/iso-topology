@@ -42,6 +42,8 @@ func resolvePlanSceneGeometry(n *model.Node, rects []geometry.PlanRect, canvas *
 	if optimize {
 		p.Edges, p.Content = routing.RefinePlanRoutesContent(rects, p.Edges, p.ox, p.oy, 32)
 		p.Edges, p.Content, p.Crowding = routing.RefinePlanRouteCrowding(rects, p.Edges, p.Content, p.ox, p.oy)
+		p.Edges, p.Content = routing.SimplifyPlanRoutes(rects, p.Edges, p.Content, p.ox, p.oy)
+		p.Crowding = routing.ObservePlanRouteCrowding(rects, p.Edges, p.ox, p.oy)
 	}
 	return p
 }
