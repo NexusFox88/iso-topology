@@ -40,7 +40,7 @@ API 的标签从 `API + job` 改成 `API`，因为职责发生变化。稳定 ID
 
 架构决策记录用于保留决策背景与后果。Michael Nygard 的 [ADR 原始介绍](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions)区分了提议与接受等决策状态，并保留被替代的记录。“方案已接受”与“有证据证明实现已运行”是两件事。
 
-把[变更记录模板](../../assets/architecture-change-record.txt)放在图源旁，填写基线依据、决策状态、实施状态、迁移问题和实际验证结果。它是待填写的记录模板，不属于图表 DSL。
+把[变更记录模板](https://raw.githubusercontent.com/NexusFox88/iso-topology/7cfbd37f7aaab11a9dc023de4d692616b72607eb/docs/assets/architecture-change-record.txt)放在图源旁，填写基线依据、决策状态、实施状态、迁移问题和实际验证结果。它是待填写的记录模板，不属于图表 DSL。
 
 本例的实施状态应保持为“尚未开始”，预期收益在得到结果支持前仍是假设。真实项目还应保留源码版本或部署标识、观察日期和证据链接。迁移验证完成后发布新的观测基线，同时在历史中保留旧状态和提案。
 
