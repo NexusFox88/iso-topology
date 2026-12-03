@@ -2203,6 +2203,8 @@ Check the result at its actual display size. A renderer can validate IDs and rou
 
 [Open-source tool selection](../guides/open-source-architecture-diagram-tools.md) · [Diagrams from code](../guides/architecture-diagrams-from-code.md) · [Microservices example](./microservices.md) · [Publish diagrams](../getting-started/05-publishing.md)
 
+To share the replica inventory and update both views through CI, use the [view-consistency example](../guides/keep-diagram-views-consistent.md).
+
 ---
 
 ## LangChain agent architecture diagram
@@ -3695,6 +3697,63 @@ No. It is a static image. Use local Studio for source and canvas adjustments. [F
 ## Can I embed the engine in my application?
 
 Use the Go package for parsing, rendering and source edits. [Go library](../reference/api.md).
+
+---
+
+## Keep multiple architecture diagrams consistent
+Source: https://iso-topology.mintlify.site/guides/keep-diagram-views-consistent
+
+Use one authored inventory to generate request and ownership diagrams, detect model drift, and update both SVGs in GitHub Actions. Includes a runnable example.
+
+When two diagrams describe the same components, keep their shared IDs and labels in one authored inventory, then generate each view's diagram document. Give each view its own relationship rules. This avoids renaming a component in one picture while leaving another picture behind. [中文](../zh/guides/keep-diagram-views-consistent.md).
+
+The [runnable shared-inventory example](https://github.com/NexusFox88/iso-topology-diagrams-example/tree/main/multi-view) implements this pattern with a Kubernetes request view and an ownership view. Its small Python generator belongs to the example repository; iso-topology itself does not provide automatic synchronization between arbitrary diagram files or import a live cluster.
+
+## Separate shared identity from view-specific relationships
+
+The [Kubernetes tutorial](../examples/kubernetes-architecture.md) explains why a Service-to-Pod request edge differs from a ReplicaSet-to-Pod ownership edge. The two views share the same conceptual Pods but answer different questions.
+
+The example's `inventory.json` owns the Pod IDs, labels, scope and state. `scripts/views.py` supplies the fixed objects, edges and placement for each view. It generates two JSON diagram documents and a scope note; the renderer then produces two SVGs.
+
+| Authoritative input | Derived output | What an edit changes |
+| --- | --- | --- |
+| Pod ID and label in the inventory | Pod objects in both JSON documents | Shared identity in both views |
+| Replica list in the inventory | Both node lists and their appropriate edges | Which conceptual replicas appear |
+| View rules in the generator | Service or ReplicaSet connections | The meaning of each diagram |
+| Renderer revision | SVG output | Rendering behavior and layout details |
+
+The inventory is an example-specific format. The generated files are diagram documents, not Kubernetes manifests. Keep scope notes separate from DSL fields that the renderer does not recognize.
+
+## Run the example
+
+Clone the [example repository](https://github.com/NexusFox88/iso-topology-diagrams-example). Use Python 3.10 or later and the renderer revision pinned in its shared-inventory workflow. Then run:
+
+```bash
+python3 -m unittest discover -s scripts -p test_views.py -v
+python3 scripts/views.py
+python3 scripts/views.py --check
+ISOTOPO_BIN=/absolute/path/to/isotopo bash scripts/render-views.sh
+```
+
+The generator uses only Python's standard library. `--check` detects missing or changed generated models without writing. The render script regenerates the models, validates both, and redraws the SVGs.
+
+Rename a Pod label in `multi-view/inventory.json`, keeping its ID. Re-run the render script and review the inventory, both generated documents, and both SVGs together. If there are fewer than three Pods, add another with a unique ID. The compact example deliberately accepts one to three Pods; this is a limit of its teaching layout, not the renderer.
+
+## Review the CI artifact before merging
+
+The example's [workflow](https://github.com/NexusFox88/iso-topology-diagrams-example/blob/main/.github/workflows/multi-view.yml) tests identity propagation, stale-file detection and invalid IDs. It builds a pinned renderer and publishes a `shared-inventory-views` artifact with the inventory, generated models, scope note and images.
+
+Pull requests do not push generated changes. After a source-only inventory change reaches main, the workflow can commit both updated models and images. Branch protection may reject that bot commit; use the artifact through the repository's normal review process in that case.
+
+This pipeline synchronizes **authored inventory → diagram documents → images**. It does not synchronize application code or cluster state into the inventory. See [diagrams from code](./architecture-diagrams-from-code.md) for that separate evidence-gathering step.
+
+## Choose where the next edit belongs
+
+Editing a generated JSON document directly creates a change the generator will overwrite. If a view needs a reusable rule, change the generator. If you want an independent drawing, copy the document outside the generated directory, then edit the copy in Studio. That copy becomes a new source of truth and no longer follows this inventory automatically.
+
+Consistency is also narrower than correctness. The views can agree on a Pod that does not exist in your system. Review actual selectors, ownership and state separately; tests for shared labels cannot establish them.
+
+[Edit an AI-generated diagram](./edit-ai-generated-diagrams.mdx) · [Choose a diagram format](./choose-format.md) · [Publish diagrams](../getting-started/05-publishing.md)
 
 ---
 
@@ -7567,6 +7626,8 @@ Studio 会把接受的源码修改保存到绑定文件。修改后重新渲染�
 
 [开源工具选型](../guides/open-source-architecture-diagram-tools.md) · [从代码生成架构图](../guides/architecture-diagrams-from-code.md) · [微服务示例](../../examples/microservices.md) · [发布图像](../../getting-started/05-publishing.md)
 
+要让两张图共享副本清单并由 CI 一起更新，见[多视图一致性示例](../guides/keep-diagram-views-consistent.md)。
+
 ---
 
 ## 让 AI Agent 画第一张图
@@ -7914,6 +7975,63 @@ isotopo render architecture.yaml ./out
 [产物来源与哈希](../../assets/evidence/2026-12-02/source-handoff/provenance.json)记录了文件和媒体来源。中间改名版本从第二次 Agent 运行开始时读取文件的日志原文恢复；工作文件之后已经被最终版本更新。原始本地会话日志未公开，发布产物不包含本地账号配置。
 
 [Agent 工作流](../../agent/workflow.md) · [本地渲染与数据边界](./local-rendering-and-data.md) · [从代码到架构图](./architecture-diagrams-from-code.md)
+
+---
+
+## 多张架构图如何保持一致：共享清单与 CI 生成
+Source: https://iso-topology.mintlify.site/zh/guides/keep-diagram-views-consistent
+
+用同一份组件清单生成请求图和管理关系图，检测图源漂移，再通过 GitHub Actions 更新两张 SVG。附可运行示例与编辑边界。
+
+两张架构图描述同一组组件时，可以把共同的 ID 和标签保存在一份清单里，再按各自的关系规则生成图源。这样改名或增减副本时，就不用在两个文件里重复维护同一事实。[English](../../guides/keep-diagram-views-consistent.md)。
+
+[可运行示例仓库](https://github.com/NexusFox88/iso-topology-diagrams-example/tree/main/multi-view)用 Kubernetes 请求视图和管理视图演示这套流程。Python 生成器属于该示例仓库；iso-topology 本身没有自动同步任意图文件或扫描真实集群的功能。
+
+## 共享组件身份，分别定义关系
+
+[Kubernetes 双视图教程](../examples/kubernetes-architecture.md)说明了 Service 到 Pod 的请求关系，与 ReplicaSet 到 Pod 的拥有关系为何不同。两张图共享概念副本，但不能共享一套不加区分的箭头含义。
+
+示例由 `inventory.json` 保存 Pod ID、标签、范围和状态，`scripts/views.py` 分别定义固定对象、连线和位置，生成两个 JSON 图表文档与一份范围说明，再交给渲染器生成 SVG。
+
+| 修改位置 | 影响的结果 | 需要核对 |
+| --- | --- | --- |
+| 清单中的 ID、标签 | 两个图源里的对应 Pod | 身份与名称一致 |
+| 清单中的副本列表 | 两个视图的节点与对应边 | 两图描述同一组概念副本 |
+| 生成器中的视图规则 | Service 或 ReplicaSet 连线 | 箭头语义正确 |
+| 渲染器固定版本 | 导出的 SVG | 布局和渲染差异 |
+
+清单格式由示例自行定义，生成文件才是 iso-topology 图表文档。两者都不是 Kubernetes 资源清单，不应执行 `kubectl apply`。范围说明单独保存，不向 DSL 添加未定义字段。
+
+## 跑一次实际修改
+
+克隆[示例仓库](https://github.com/NexusFox88/iso-topology-diagrams-example)，准备 Python 3.10 或更高版本，以及共享清单工作流固定版本的渲染器，然后执行：
+
+```bash
+python3 -m unittest discover -s scripts -p test_views.py -v
+python3 scripts/views.py
+python3 scripts/views.py --check
+ISOTOPO_BIN=/absolute/path/to/isotopo bash scripts/render-views.sh
+```
+
+生成器只使用 Python 标准库。`--check` 不写文件，只报告缺失或漂移的生成结果。渲染脚本会重新生成两个模型、验证并渲染两张图。
+
+把 `multi-view/inventory.json` 里一个 Pod 改名，保留 ID，再运行渲染脚本。一起审阅清单、两个生成图源和两张 SVG。如果目前少于三个 Pod，也可以新增一个唯一 ID 的副本。示例布局限制为一至三个 Pod，这是教学模板的边界，不是渲染器限制。
+
+## 让 CI 更新派生文件
+
+示例的[工作流](https://github.com/NexusFox88/iso-topology-diagrams-example/blob/main/.github/workflows/multi-view.yml)检查改名传播、漂移检测和非法 ID，构建固定版本渲染器，再上传包含清单、图源、范围说明和 SVG 的 `shared-inventory-views` 产物。
+
+PR 只提供产物，不回推生成文件。只修改清单的提交合入 main 后，工作流可以提交两份图源与两张图片的更新。若分支保护拒绝机器人推送，应下载产物并走正常评审流程。
+
+这同步的是**已编写清单 → 图表文档 → 图片**，没有把应用代码或真实集群自动同步进清单。代码依据如何收集，见[从代码生成架构图](./architecture-diagrams-from-code.md)。
+
+## 手工编辑应该改哪里
+
+直接修改生成 JSON，会被下一次生成覆盖。要保留可复用规则，应修改生成器；要得到独立绘图，就把文档复制到生成目录外，再用 Studio 修改。复制品成为新的可编辑源头，不再自动跟随原清单。
+
+两张图一致，也不代表系统事实正确：它们完全可能一致地画出一个不存在的 Pod。真实 selector、拥有关系和运行状态需要另行核实，标签一致性测试无法证明这些事实。
+
+[继续编辑 AI 生成的图](./edit-ai-generated-diagrams.mdx) · [构图指南](./build.md) · [发布图像](../../getting-started/05-publishing.md)
 
 ---
 

@@ -66,6 +66,7 @@
                 "group": "Find an answer",
                 "pages": [
                   "guides/architecture-diagrams-from-code",
+                  "guides/keep-diagram-views-consistent",
                   "guides/local-rendering-and-data",
                   "guides/troubleshooting",
                   "guides/faq",
@@ -164,6 +165,7 @@
                   "zh/guides/edit-ai-generated-diagrams",
                   "zh/guides/troubleshooting",
                   "zh/guides/architecture-diagrams-from-code",
+                  "zh/guides/keep-diagram-views-consistent",
                   "zh/guides/local-rendering-and-data"
                 ]
               }

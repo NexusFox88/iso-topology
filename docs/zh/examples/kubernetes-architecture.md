@@ -76,3 +76,5 @@ Studio 会把接受的源码修改保存到绑定文件。修改后重新渲染�
 在实际展示尺寸下检查图像。渲染器能够检查 ID、连线和部分视觉问题，不能证明 selector、拥有关系或真实集群状态正确。评审时把两份图源与范围说明放在一起。
 
 [开源工具选型](../guides/open-source-architecture-diagram-tools.md) · [从代码生成架构图](../guides/architecture-diagrams-from-code.md) · [微服务示例](../../examples/microservices.md) · [发布图像](../../getting-started/05-publishing.md)
+
+要让两张图共享副本清单并由 CI 一起更新，见[多视图一致性示例](../guides/keep-diagram-views-consistent.md)。
