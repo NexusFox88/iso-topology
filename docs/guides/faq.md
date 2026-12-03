@@ -17,6 +17,10 @@ An agent can inspect the repository and author a model, then use iso-topology to
 
 No. The renderer and local MCP transport are separate from the AI client and its model provider. [Local rendering, offline use and data boundaries](./local-rendering-and-data.md).
 
+## Can I keep editing a diagram after an agent generates it?
+
+Retain the authoring source, make your edit, then have the next agent read the saved file. [Watch a recorded source handoff](./edit-ai-generated-diagrams.mdx) and try the four-stage example.
+
 ## D2, YAML, or JSON?
 
 D2 is a compact graph input. YAML is recommended for repair and Studio visual edits. JSON serves programmatic composition. [Choose a format](./choose-format.md).

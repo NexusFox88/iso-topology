@@ -1,0 +1,77 @@
+---
+title: "AI 画完的架构图，怎样继续手动编辑和交给 Agent 修改？"
+sidebarTitle: "观看图源交接演示"
+description: "用真实 Agent 与浏览器操作展示四阶段图源交接：生成、加缓存、界面改名、Agent 加 Worker。附视频、YAML 下载和复现步骤。"
+---
+
+保留可编辑图源，并让下一位编辑者读取它的最新版本，AI 生成的架构图就可以继续修改。这个例子让一份 YAML 依次经历生成、添加缓存、浏览器改名，再交给 Agent 增加节点。
+
+[打开浏览器演示](https://nexusfox88.github.io/iso-topology/) · [English](../../guides/edit-ai-generated-diagrams.mdx)
+
+## 观看 65 秒交接演示
+
+<video controls playsInline preload="metadata" width="100%" poster="/assets/evidence/2026-12-02/source-handoff/poster.png" aria-label="Agent 与浏览器编辑器交接图源的实际截图剪辑">
+  <source src="/assets/evidence/2026-12-02/source-handoff/walkthrough.mp4" type="video/mp4" />
+  <track kind="captions" src="/assets/evidence/2026-12-02/source-handoff/captions-en.vtt" srcLang="en" label="English" />
+  <track kind="captions" src="/assets/evidence/2026-12-02/source-handoff/captions-zh.vtt" srcLang="zh" label="简体中文" />
+</video>
+
+[下载视频](../../assets/evidence/2026-12-02/source-handoff/walkthrough.mp4)，或阅读下方的中文步骤。视频内有英文字幕，也可选择中文字幕轨道。
+
+这是实际浏览器截图组成的剪辑，没有配音，省略了等待和 Agent 执行时间。65 秒是视频时长，不是完成任务的耗时。生成与续改由 Codex 实际运行完成；界面改名由维护者自动化操作，不是独立招募用户的试用。
+
+## 四个阶段都保留图源
+
+| 阶段 | 具体变化 | 下载 |
+|---|---|---|
+| 初始生成 | User → API → Database，包含稳定 ID 和 owner 注释 | [first.yaml](../../assets/evidence/2026-12-02/source-handoff/first.yaml) |
+| Agent 扩展 | 增加 Cache 和 API → Cache | [cache.yaml](../../assets/evidence/2026-12-02/source-handoff/cache.yaml) |
+| 浏览器编辑 | API 改名为 Public API，下载 YAML | [ui-edited.yaml](../../assets/evidence/2026-12-02/source-handoff/ui-edited.yaml) |
+| Agent 续改 | 读取下载文件，再加入 Worker 和 API → Worker | [handoff.yaml](../../assets/evidence/2026-12-02/source-handoff/handoff.yaml) |
+
+界面编辑版本相对 cache 版本只改变标签值。最终图源保留 Public API、原有 ID、此前连线和原样的 owner 注释。用保留的渲染器验证四个文件均没有诊断问题；这个小例子不能代表其他任务或模型的成功率。
+
+## 自己走一遍
+
+1. 下载 `cache.yaml`，在浏览器演示中用 **Open YAML** 导入。
+2. 选择 API 组件，将标签改为 `Public API` 并应用。
+3. 下载 YAML，保存为自己的编辑文件，例如 `architecture.yaml`。
+4. 让能读取这个文件并使用渲染器的 Agent 执行：
+
+```text
+修改前先从磁盘读取当前 architecture.yaml。
+保留 Public API 标签、现有节点 ID、连线以及原样的 Owner note 注释。
+增加 Worker 节点和 API 到 Worker 的连接；需要时先查询渲染器能力。
+验证、渲染并检查结果，返回更新后的图源与 SVG 路径，以及剩余问题。
+```
+
+5. 检查返回文件与图片，对照 `handoff.yaml` 确认关键修改。新一次 Agent 运行不保证生成完全相同的排版、样式或文件格式。
+
+没有 Agent 时，也可以导入最终文件查看结果。这只复现查看与导入步骤，不等于复现 Agent 续改；playground 自身不会调用模型。
+
+本地安装 CLI 后可以运行：
+
+```bash
+isotopo validate architecture.yaml
+isotopo render architecture.yaml ./out
+```
+
+验证退出码 0 表示干净，2 表示警告，3 表示错误；先检查输出，再继续。查看 `out/topology.svg`，并保留 `architecture.yaml` 供下次修改。
+
+## 时间线
+
+- **0–15 秒：** 浏览器显示 Codex 生成的三节点图。
+- **15–30 秒：** 增加 Cache 及连线，原有 ID 和注释留在图源中。
+- **30–45 秒：** 界面与图中标签变成 Public API，下载的新 YAML 交给下一次 Agent 运行。
+- **45–57 秒：** Codex 读取新文件，再增加 Worker，保留此前改名。
+- **57–65 秒：** 最终图含五个节点，本次验证无诊断问题。真实系统仍需检查语义和阅读效果。
+
+## 证据范围
+
+运行日期为 2026 年 12 月 2 日，渲染器版本为 `28ee6d3f54e124be3d1af8e14fd96d088dab4bd0`；保留的二进制记录了该版本及干净构建状态。界面截图来自后来形成 [PR #30](https://github.com/NexusFox88/iso-topology/pull/30) 的 playground 开发版本，当前界面可能有细节变化。
+
+第一阶段曾尝试不支持的命令语法和无效 YAML，随后借助能力查询与验证纠正。视频呈现成功阶段，不声称首次尝试就成功。这份维护者演示与[原有比较实验](../../agent/evaluation.md)独立记录。
+
+[产物来源与哈希](../../assets/evidence/2026-12-02/source-handoff/provenance.json)记录了文件和媒体来源。中间改名版本从第二次 Agent 运行开始时读取文件的日志原文恢复；工作文件之后已经被最终版本更新。原始本地会话日志未公开，发布产物不包含本地账号配置。
+
+[Agent 工作流](../../agent/workflow.md) · [本地渲染与数据边界](./local-rendering-and-data.md) · [从代码到架构图](./architecture-diagrams-from-code.md)

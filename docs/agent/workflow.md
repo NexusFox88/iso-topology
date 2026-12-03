@@ -62,6 +62,8 @@ isotopo preview input.yaml ./detail.svg api
 
 `repair --write` changes the source; keep a baseline first. `validate` returns 0 for clean, 2 for warnings, and 3 for errors. Render warnings do not necessarily produce a nonzero exit code. Treat each command's contract separately.
 
+Watch the [65-second source handoff demonstration](../guides/edit-ai-generated-diagrams.mdx) and download all four source stages to reproduce an editor-to-agent continuation.
+
 ## A reliable handoff
 
 Return the editable source path, SVG path, and a brief account of what was checked. Include remaining warnings. When snapshot generation is unavailable, say so and keep the SVG available for human inspection.
