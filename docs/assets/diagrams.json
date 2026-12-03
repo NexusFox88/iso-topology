@@ -3,8 +3,8 @@
     "source": "samples/topology/ai-platform/input.yaml",
     "source_sha256": "0e0443c2cb800ee6fad1a4d287054b6664bb16ac61b599c9321442650b1e795b",
     "files_sha256": {
-      "docs/assets/ai-platform.png": "fedca4ed07511a87db328f278e4a0bf06d9665249ccb3a12b0e4ae2e0a426784",
-      "docs/assets/ai-platform.svg": "3a9974939044bc6ee3be62ff48556eee3880ee577055081aca89c9cc783b9fde"
+      "docs/assets/ai-platform.png": "fcb6f9eb83b8b618abbdca722bd25d3a6c065e487d6c1560be31321dac453b45",
+      "docs/assets/ai-platform.svg": "96b7037a7a1c3e8f67e0cdeb4ee231e8d20130f03dd804de064cb1bf98c948c0"
     },
     "connectors": 8
   },

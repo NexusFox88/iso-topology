@@ -2487,7 +2487,7 @@ Reproducible architecture diagrams for microservices, Kubernetes, ClickHouse, AI
 
 Choose the system closest to yours. Each worked example includes complete source, reproduction commands, and specific changes to try.
 
-The documentation examples use isometric views. All 20 maintained diagrams have been regenerated and checked with [v0.17.2](https://github.com/NexusFox88/iso-topology/releases/tag/v0.17.2). [Source and image hashes](/assets/diagrams.json) record the published assets.
+The documentation examples use isometric views. All 20 maintained diagrams are generated and checked against the repository source. [Source and image hashes](/assets/diagrams.json) record the published assets; development previews can include changes beyond the latest release.
 
 <div className="iso-gallery"><div className="iso-examples">
   <a className="iso-example" href="/examples/kubernetes-architecture"><div className="iso-example-image"><img src="/assets/kubernetes-request.svg" alt="Kubernetes: Requests & ownership" loading="lazy" /></div><div className="iso-gallery-caption"><span className="iso-eyebrow">YAML</span><h3>Kubernetes<span aria-hidden="true">↗</span></h3><p>Requests & ownership</p></div></a>
@@ -6864,6 +6864,13 @@ so its `geom.w/d` may be omitted:
 | `padding` | content inset from the container edge, in cells (defaults to gap) |
 | `align` | cross-axis alignment within each track (default center) |
 
+Ring layout measures every child's footprint and expands its radius when needed
+to keep both the hub and neighbouring satellites separated by `gap`. Adding or
+resizing children recalculates that radius; it does not preserve their previous
+absolute positions. Explicit offsets remain additive fine-tuning and can override
+the automatic clearance. This spacing is measured in the world plane; review the
+final isometric view for projected text and body visibility.
+
 ### `group` — labeled translucent container
 
 Wrap N parts in a translucent rounded substrate with a corner label.
@@ -8045,7 +8052,7 @@ isotopo serve input.yaml
 
 修改一个标签，确认图更新和源文件保存，再逐步增加复杂度。
 
-文档样例统一展示等距图。全部 20 张维护样例已使用 [v0.17.2](https://github.com/NexusFox88/iso-topology/releases/tag/v0.17.2) 重新生成并校验；可在[样例库](/gallery)查看成图，在[图源记录](/assets/diagrams.json)核对源文件与图片的哈希。
+文档样例统一展示等距图。全部 20 张维护样例由仓库源码生成并校验；可在[样例库](/gallery)查看成图，在[图源记录](/assets/diagrams.json)核对源文件与图片的哈希。开发预览可能包含最新发行版之后的改动。
 
 ## 选择布局
 

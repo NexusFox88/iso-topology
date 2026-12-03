@@ -560,7 +560,8 @@ func arrangeContainer(parts []*model.CompositePart, lay *model.Layout, owner *mo
 }
 
 // arrangeRing places kids[0] at the centre and kids[1..] on a circle
-// of radius (hubSpan + satSpan)/2 + gap around it, equally spaced,
+// with an initial radius (hubSpan + satSpan)/2 + gap, expanded as needed
+// to keep every measured footprint pair apart. Satellites are equally spaced,
 // first satellite at the back (-y). Positions are normalised so the
 // content bbox starts at padding, then the owner auto-sizes.
 func arrangeRing(kids []*model.CompositePart, gapW, padW float64, owner *model.CompositePart, path string, issues *[]model.Issue) {
@@ -581,7 +582,7 @@ func arrangeRing(kids []*model.CompositePart, gapW, padW float64, owner *model.C
 		w, d := scenepkg.PartFootprint(k)
 		maxSat = math.Max(maxSat, math.Max(w, d))
 	}
-	radius := (math.Max(hw, hd)+maxSat)/2 + gapW
+	radius := ringClearanceRadius(kids, (math.Max(hw, hd)+maxSat)/2+gapW, gapW)
 	n := len(kids) - 1
 
 	// Top-left positions relative to the hub centre at (0, 0).

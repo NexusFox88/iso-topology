@@ -221,6 +221,13 @@ so its `geom.w/d` may be omitted:
 | `padding` | content inset from the container edge, in cells (defaults to gap) |
 | `align` | cross-axis alignment within each track (default center) |
 
+Ring layout measures every child's footprint and expands its radius when needed
+to keep both the hub and neighbouring satellites separated by `gap`. Adding or
+resizing children recalculates that radius; it does not preserve their previous
+absolute positions. Explicit offsets remain additive fine-tuning and can override
+the automatic clearance. This spacing is measured in the world plane; review the
+final isometric view for projected text and body visibility.
+
 ### `group` — labeled translucent container
 
 Wrap N parts in a translucent rounded substrate with a corner label.
