@@ -1,0 +1,27 @@
+{
+  "recorded_date": "2026-12-02",
+  "published_date": "2026-12-03",
+  "kind": "maintainer-run source handoff demonstration",
+  "renderer_revision": "28ee6d3f54e124be3d1af8e14fd96d088dab4bd0",
+  "renderer_vcs_modified": false,
+  "ui_operation": "maintainer automation; no independent participant",
+  "video": "Edited montage of four actual screenshots, not a real-time recording; no audio. Publication rendition preserves image aspect ratio and adds English captions. Original captures and earlier local montage retained unchanged.",
+  "source_stages": {
+    "first.yaml": "Actual initial agent source",
+    "cache.yaml": "Actual source after agent added Cache",
+    "ui-edited.yaml": "Recovered verbatim from stage2 initial cat scene.yaml output; verified equal to cache.yaml with only API label replaced by Public API",
+    "handoff.yaml": "Actual source after separate agent continuation added Worker"
+  },
+  "initial_failures": "The first agent stage tried unsupported command syntax and invalid YAML before correcting them. Successful stages are shown, not first-attempt success.",
+  "validation": "Retained pinned renderer reports empty issues for all four sources; checked again before publication.",
+  "files_sha256": {
+    "cache.yaml": "1b76980a779212cbac3daf3eef970d54679cecf90a51edf3b44b4edacd534c92",
+    "captions-en.vtt": "263a66d765d19e58d5c915328b49302f86b0cb3724a1f7bf640e283674a9b40a",
+    "captions-zh.vtt": "471b2d427840b95a4a85096448deb4080a8eb5bf802c14e21bddbf9f1620bf66",
+    "first.yaml": "e7a5a71af3399c5ee9b11e53cbafbbdcd5fc5fca4d233b1e323c7f8c3fd9d389",
+    "handoff.yaml": "7cb236fee2a0fcff2f1bc75d12db38f40fbe20c85fb0759b195514e4825406b5",
+    "poster.png": "b8cdbdcea690d117a47e33ce46796c11a9d3934ccea72eb9b2004d15412b5365",
+    "ui-edited.yaml": "7c50f1a98bac86d7438449d4efbc6380e4cc0ffaadc5d9c7609a2c38a294ad86",
+    "walkthrough.mp4": "b89061d03d558215b4793522f12acc7ff1b99ad858ef234c0e3fb9e11a4f91e0"
+  }
+}

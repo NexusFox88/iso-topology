@@ -79,6 +79,9 @@
     <loc>https://iso-topology.mintlify.site/guides/connections</loc>
   </url>
   <url>
+    <loc>https://iso-topology.mintlify.site/guides/edit-ai-generated-diagrams</loc>
+  </url>
+  <url>
     <loc>https://iso-topology.mintlify.site/guides/extending</loc>
   </url>
   <url>
@@ -152,6 +155,9 @@
   </url>
   <url>
     <loc>https://iso-topology.mintlify.site/zh/guides/build</loc>
+  </url>
+  <url>
+    <loc>https://iso-topology.mintlify.site/zh/guides/edit-ai-generated-diagrams</loc>
   </url>
   <url>
     <loc>https://iso-topology.mintlify.site/zh/guides/local-rendering-and-data</loc>

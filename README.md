@@ -30,6 +30,8 @@ library, browser playground and seven MCP tools share the same rendering engine.
 - **An agent that can inspect its work.** Discoverable capabilities, structured diagnostics, source repair, and visual previews.
 - **Room to refine.** Automatic layout for a first draft; groups, themes, routing, and visual editing when details matter.
 
+[Watch the 65-second source handoff](https://iso-topology.mintlify.site/guides/edit-ai-generated-diagrams) — actual agent runs and browser captures, with all four YAML stages to download.
+
 ## Choose a starting point
 
 | What you want to do | Start here |

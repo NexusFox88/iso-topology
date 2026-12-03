@@ -126,6 +126,7 @@
                 "group": "Build with agents",
                 "pages": [
                   "agent/workflow",
+                  "guides/edit-ai-generated-diagrams",
                   "agent/evaluation",
                   "agent/CAPABILITIES",
                   "agent/RECIPES",
@@ -158,6 +159,7 @@
                 "pages": [
                   "zh/guides/build",
                   "zh/guides/studio",
+                  "zh/guides/edit-ai-generated-diagrams",
                   "zh/guides/troubleshooting",
                   "zh/guides/architecture-diagrams-from-code",
                   "zh/guides/local-rendering-and-data"
