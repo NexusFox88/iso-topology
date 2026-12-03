@@ -386,6 +386,10 @@ func serveFile(in string) error {
 		w.Header().Set("Content-Type", "image/svg+xml")
 		w.Write([]byte(svg))
 	})
+	// Exported element pages link to topology.html; keep that return link valid in serve mode.
+	mux.HandleFunc("GET /topology.html", func(w http.ResponseWriter, r *http.Request) {
+		http.Redirect(w, r, "/", http.StatusFound)
+	})
 	mux.HandleFunc("GET /", func(w http.ResponseWriter, r *http.Request) {
 		if r.URL.Path != "/" {
 			http.NotFound(w, r)

@@ -170,5 +170,14 @@
       "docs/assets/architecture-deployment-view.svg": "f82bb069b1fb06476ee12c8e348422f2a4337563efe9258318e9211ce4635c13"
     },
     "connectors": 1
+  },
+  {
+    "source": "docs/assets/product-workflow.yaml",
+    "source_sha256": "9f0f3aab38402fa8b8b27fdc588d04a17dbd6aeb0b744217abb244bc4a004c0b",
+    "files_sha256": {
+      "docs/assets/product-workflow.png": "594ca3940a88e085dad0750e6ce4a4de285bdf354f0c3cd2a848a2a3d71eb833",
+      "docs/assets/product-workflow.svg": "c7f88133f1d3379236099c569218b37c9b5aa6e91bfdc7273450a44f4edb7760"
+    },
+    "connectors": 3
   }
 ]
