@@ -17,7 +17,7 @@ isotopo serve input.yaml
 
 修改一个标签，确认图更新和源文件保存，再逐步增加复杂度。
 
-文档样例统一展示等距图。全部 20 张维护样例已使用 [v0.17.1](https://github.com/NexusFox88/iso-topology/releases/tag/v0.17.1) 重新生成并校验；可在[样例库](/gallery)查看成图，在[图源记录](/assets/diagrams.json)核对源文件与图片的哈希。
+文档样例统一展示等距图。全部 20 张维护样例已使用 [v0.17.2](https://github.com/NexusFox88/iso-topology/releases/tag/v0.17.2) 重新生成并校验；可在[样例库](/gallery)查看成图，在[图源记录](/assets/diagrams.json)核对源文件与图片的哈希。
 
 ## 选择布局
 
@@ -34,6 +34,8 @@ isotopo serve input.yaml
 ## 连线与风格
 
 使用稳定 ID 连接组件。`orthogonal` 沿等距轴布线；`orthogonal2` 可尝试避障。手动端口和途经点表达明确意图，也会限制自动修复。
+
+同一高度、使用自动端点的 `orthogonal` 连线会优先尝试畅通的直线或单次转弯路径，并检查等距投影中的实际组件轮廓和其他连线。无需手动添加路径点来启用；[微服务示例](/examples/microservices)展示了未修改 D2 图源的默认结果。显式端口、连接面、弯折和路径点仍保留作者意图，跨高度连线保留升降段。
 
 主题统一默认颜色与文字；preset 复用重复组件风格。选择一个强调色和一个视觉核心，不要让每个节点都发光。长文字使用注释或屏幕方向标签。
 

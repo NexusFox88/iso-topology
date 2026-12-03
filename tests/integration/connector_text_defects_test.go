@@ -62,6 +62,7 @@ func TestRoutingRepairPreservesMeasuredLabelClearance(t *testing.T) {
 	for i := 0; i < 3; i++ {
 		n.Connectors = append(n.Connectors, &model.Connector{From: fmt.Sprintf("n%d", i*2), To: fmt.Sprintf("n%d", i*2+1), Routing: "orthogonal", Arrow: "triangle", Label: "request", LabelFontSize: 13, LabelFontFamily: "Source Sans Pro"})
 	}
+	pinIsoFixtureFaces(doc)
 	before := diagnostics.ConnectorLabelPlacementDefects(n, nil, nil)
 	if before[quality.VisualDefect{Kind: "connector-label-blocked", Edge: 1}] != 1 || before[quality.VisualDefect{Kind: "connector-label-blocked", Edge: 0}] != 0 || before[quality.VisualDefect{Kind: "connector-label-blocked", Edge: 2}] != 0 {
 		t.Fatalf("fixture changed: %v", before)

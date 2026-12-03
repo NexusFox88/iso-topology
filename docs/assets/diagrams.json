@@ -3,8 +3,8 @@
     "source": "samples/topology/ai-platform/input.yaml",
     "source_sha256": "0e0443c2cb800ee6fad1a4d287054b6664bb16ac61b599c9321442650b1e795b",
     "files_sha256": {
-      "docs/assets/ai-platform.png": "76094b891b680621e5ef2f5146dceb8f6a891c2f32c0eb70c7d9fced804d4728",
-      "docs/assets/ai-platform.svg": "09d8ee25daa7a565d8ffe347b9a902164136f2bfc427f035bc79210aa9889408"
+      "docs/assets/ai-platform.png": "fedca4ed07511a87db328f278e4a0bf06d9665249ccb3a12b0e4ae2e0a426784",
+      "docs/assets/ai-platform.svg": "3a9974939044bc6ee3be62ff48556eee3880ee577055081aca89c9cc783b9fde"
     },
     "connectors": 8
   },
@@ -12,8 +12,8 @@
     "source": "samples/topology/auto-flow/input.yaml",
     "source_sha256": "891ba9265cdf0c2730fbc4bbf942253ef91f01c440ca0808a6a31bc2d6015934",
     "files_sha256": {
-      "docs/assets/auto-flow.png": "f538c9094d071557baf49ef60cab60ecd81cae2474fbba58d2eaee99c8d5617c",
-      "docs/assets/auto-flow.svg": "32f16da9060666b1382ae70ec240fa7dac72fc286cf9a03511c1af96e50102e6"
+      "docs/assets/auto-flow.png": "6ad4f1fd1c3912195f8f1bb31d625b2fdfbe04c0c711d48fb02d16837b7deb61",
+      "docs/assets/auto-flow.svg": "68f9b9eef0e0f27f080c2ac392a049073aab16c769bbb682210acb911b0cdabc"
     },
     "connectors": 5
   },
@@ -31,8 +31,8 @@
     "source": "samples/topology/data-fabric/input.yaml",
     "source_sha256": "c219624c64ce1ffcf6d1148b579568caf77578041b4836a2a9c59ef1bbe4b5ef",
     "files_sha256": {
-      "docs/assets/data-fabric.png": "69551790e3202b11b9a2f661d81f4de224752b145844087fa94fe85bc38172b6",
-      "docs/assets/data-fabric.svg": "6bfe052a158d34dc99308bcc7cb4069e119572c3b3c97a2caa772342606575ef"
+      "docs/assets/data-fabric.png": "1ad8783a008360d0af0f1d143dda5b9986c4552209210c869c6276797691fbd7",
+      "docs/assets/data-fabric.svg": "5d063aedc626ba128922d8ccf3801398dfe1b14f00954aa1a14d46b143d0ce21"
     },
     "connectors": 5
   },
@@ -40,8 +40,8 @@
     "source": "samples/topology/devtool-pipeline/input.yaml",
     "source_sha256": "8e138f21ee06cd57110ed65af3eef9fec52f589ae96b2cb1f85347963c3f4ee1",
     "files_sha256": {
-      "docs/assets/devtool-pipeline.png": "2556080eec385728d7d1709461924caabdd383a7376dfc1011e791be60c2014b",
-      "docs/assets/devtool-pipeline.svg": "da8cc4d5dfdd7583fec191c532db032755258dfe0212648dcb42b6ba3c8827e0"
+      "docs/assets/devtool-pipeline.png": "44b9e56b90db33b2d78d6615f73c8983e1bd8d42765863499677839737e8ff31",
+      "docs/assets/devtool-pipeline.svg": "962fa66c21cf7a43d7ae84e2dd6b45a130ba8a7071fe7aace81f32edcccf9539"
     },
     "connectors": 7
   },
@@ -49,8 +49,8 @@
     "source": "samples/topology/duckdb-handdrawn/input.yaml",
     "source_sha256": "39dd81da0da259bf60bfa65e8a711356898e536b73c6c3f183223d74b3608680",
     "files_sha256": {
-      "docs/assets/duckdb-handdrawn.png": "86a56c3389cc723e5d3a31d1ddd38dca5b0b18eb058378d6a7c3d9b98a765fb7",
-      "docs/assets/duckdb-handdrawn.svg": "18a662f49dda839b66398d13cf6b4f0697d016913d463d3e344e3b4ebc4338d5"
+      "docs/assets/duckdb-handdrawn.png": "d0bb16193cf614e44257620a68a93c2bc2c94fd3330f7c4de8d4a674f99d8b88",
+      "docs/assets/duckdb-handdrawn.svg": "f34a8f45e3fd7e8b1cae8c91779ed6f915858dc67b67efbf3ba918239f95f3bf"
     },
     "connectors": 5
   },
@@ -77,8 +77,8 @@
     "source": "samples/topology/microservice/input.d2",
     "source_sha256": "5e3153ddbed10631373eb4a8a3662e7b5116c50e24c6d726b33f156bea2ad7cc",
     "files_sha256": {
-      "docs/assets/microservice.png": "22210bd0f31dfb6002db3a9eb331ca7e4abf26f0e2e1e327b6262912c54f9a68",
-      "docs/assets/microservice.svg": "8ad7b4a9297d28b09de6eb9c84916c3c1c488e658a531438b8cd3cb76de6d72f"
+      "docs/assets/microservice.png": "e59d10f746a193539af6dd27dc6811dd98b352d90e882d4c74bcde60dcb44a60",
+      "docs/assets/microservice.svg": "066ba15afa81f24ebb253f164da3e42ba5c64b5055c85e5c0338f7c6b5c21495"
     },
     "connectors": 6
   },
@@ -113,7 +113,7 @@
     "source": "docs/assets/first-diagram.yaml",
     "source_sha256": "914421e8ad1a5b712862bd50a8949499c17bbcb1d2cf8e2c5d31c9129dd50937",
     "files_sha256": {
-      "docs/assets/first-diagram.svg": "260c94d840b8708bacc887116bc0d61621bf88d16f2e913604545f1466b0899f"
+      "docs/assets/first-diagram.svg": "c9ea3beec67379b4db6049722d76db7e2777ce28c05d9c57d8e5b6e83a6eb5a6"
     },
     "connectors": 2
   },
@@ -121,8 +121,8 @@
     "source": "docs/assets/kubernetes-request.yaml",
     "source_sha256": "7b81647a343f9fe300232fffd261f3a2d3e5b3c96d75ea73eee1a879624a4266",
     "files_sha256": {
-      "docs/assets/kubernetes-request.png": "1b68edbef6246b2e3bfe3fcfa2379f4a417b59145561d9ffa3b77fb57886374c",
-      "docs/assets/kubernetes-request.svg": "ebcd9beafb0d9296357349f6d6b9cacda4b5dc1b5dc46ccb2b8439b98ac9ceb1"
+      "docs/assets/kubernetes-request.png": "f9092ab0fba1edff3bc4bf263a86ddb57854e0f8e1162f974ed41d57fe0103fe",
+      "docs/assets/kubernetes-request.svg": "60e2272ec415f4f162ec5c5e7d54cf3bc7f745b74fbf1ed9af33492cdf53b099"
     },
     "connectors": 3
   },
@@ -130,8 +130,8 @@
     "source": "docs/assets/kubernetes-ownership.yaml",
     "source_sha256": "d8627472cdb15028e5db100125ae8e106fecf6a755f4c9b93f7ba250aac7467e",
     "files_sha256": {
-      "docs/assets/kubernetes-ownership.png": "32f7aec5b7f134e0a0592fd5f810dc8e5f12dce0c078385640f835f686345e45",
-      "docs/assets/kubernetes-ownership.svg": "a7a8af37d42538e027e8572e4fcbfc0300dbffde89817d39f9b52174aec58264"
+      "docs/assets/kubernetes-ownership.png": "6ceb4248993db78dc75f0d13e5a1f1c5634dbca92f32dee343986c9b168310fe",
+      "docs/assets/kubernetes-ownership.svg": "579763f363ae99e07846d85c111792e693681f87c8e79e31236b61b09dafd1d3"
     },
     "connectors": 3
   },
@@ -139,8 +139,8 @@
     "source": "docs/assets/architecture-current.yaml",
     "source_sha256": "58948e699805835f684ce7c71ea846fc74fbbf6531c9c2d921c5d0c4aad92db2",
     "files_sha256": {
-      "docs/assets/architecture-current.png": "cd9bc65678a0cbca3bb57e66722c5dbcca94c1432f72bb8125281ee8ffc84c91",
-      "docs/assets/architecture-current.svg": "002f0d9332a58f281b96ea2290ca8aa757845799c9e0a096836227796cc98077"
+      "docs/assets/architecture-current.png": "a310852ea306ac0d8fe21e025e70d11286c7e76bc4fea9e90272ec5dd261852e",
+      "docs/assets/architecture-current.svg": "5bedcc8ee82210498137e8af6d11432c23f855de10485abb6ce1f166838ccfc8"
     },
     "connectors": 2
   },
@@ -148,8 +148,8 @@
     "source": "docs/assets/architecture-target.yaml",
     "source_sha256": "28e6989971ca257de3609a469dfc71d9aba39e7e2f1c59145cdeadb70881bb1f",
     "files_sha256": {
-      "docs/assets/architecture-target.png": "3e376f7e1763e0993edb0079a648b8750f4443b3bd1c8b1eae55f831a849e7c9",
-      "docs/assets/architecture-target.svg": "ea6de0fb22b14eea683824b893d55ffdbbbe1e718ae8d64618726a6bd8fa76d8"
+      "docs/assets/architecture-target.png": "1cd28f35b8814efe10927e1780a6727ecf4ac052919681566a38ed9e29e04f12",
+      "docs/assets/architecture-target.svg": "97187ed200b8cc9d79f7c6869ba28c7b6066229435dbb35da233c5d33bcf83f6"
     },
     "connectors": 4
   },
@@ -157,8 +157,8 @@
     "source": "docs/assets/architecture-container-view.yaml",
     "source_sha256": "f7007bf70a64dcce30b334989a74a6db6ad5109b145a9637069b8adc2ae716a3",
     "files_sha256": {
-      "docs/assets/architecture-container-view.png": "7adbfae0ab3c5c003903ed859c2eb1e873db87df6b32de24ceccc8813df12892",
-      "docs/assets/architecture-container-view.svg": "4f66fa3050baf51e148f9874325f0ff0aeae8c8679b4ff9c5ea30aa2b6fa1a64"
+      "docs/assets/architecture-container-view.png": "0a4107d02b48b15eef5e47d2fe678a847ea4258cad7a3ff5fe7fc3a1c535f97f",
+      "docs/assets/architecture-container-view.svg": "6525666760b10c7ad217704c0efd4aad186c8543a621dcd336965339b5b23c2f"
     },
     "connectors": 1
   },
@@ -166,8 +166,8 @@
     "source": "docs/assets/architecture-deployment-view.yaml",
     "source_sha256": "a549f6ffee1aa444af143840227be76fb164297069b5da388d1f8af0f055b403",
     "files_sha256": {
-      "docs/assets/architecture-deployment-view.png": "23794cbe7c04565707eb080ebb1aacb90631a34be92387528ab9bd6b1e4aa781",
-      "docs/assets/architecture-deployment-view.svg": "f82bb069b1fb06476ee12c8e348422f2a4337563efe9258318e9211ce4635c13"
+      "docs/assets/architecture-deployment-view.png": "f2c098c92e66731dba1f63f7c73cc1dfcdb7ea5d7ad432327a86ea81d26de0d1",
+      "docs/assets/architecture-deployment-view.svg": "713d159491b2a41624018bf46df3824e1f326078904e9450728b85cabc199704"
     },
     "connectors": 1
   },
@@ -175,8 +175,8 @@
     "source": "docs/assets/product-workflow.yaml",
     "source_sha256": "9f0f3aab38402fa8b8b27fdc588d04a17dbd6aeb0b744217abb244bc4a004c0b",
     "files_sha256": {
-      "docs/assets/product-workflow.png": "594ca3940a88e085dad0750e6ce4a4de285bdf354f0c3cd2a848a2a3d71eb833",
-      "docs/assets/product-workflow.svg": "c7f88133f1d3379236099c569218b37c9b5aa6e91bfdc7273450a44f4edb7760"
+      "docs/assets/product-workflow.png": "faa1be3d63b764a39a81d4d884b0d723a77f5e4b095c4ae5d63ac2fb8c1a5002",
+      "docs/assets/product-workflow.svg": "fe7c18a3da4de7bf5a7682f47013bed2bfb9debfa6c818d519c4b61c926762e2"
     },
     "connectors": 3
   }

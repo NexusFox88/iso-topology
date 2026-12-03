@@ -139,7 +139,7 @@ func connectorConflictRegressionDoc(severity bool) *model.Document {
 	for i := 0; i < 4; i++ {
 		n.Connectors = append(n.Connectors, &model.Connector{From: fmt.Sprintf("n%d", i*2), To: fmt.Sprintf("n%d", i*2+1), Routing: "orthogonal", Arrow: "triangle", Label: "long request", LabelFontSize: 16, LabelFontFamily: "Source Sans Pro"})
 	}
-	return &model.Document{Nodes: map[string]*model.Node{"scene": n}}
+	return pinIsoFixtureFaces(&model.Document{Nodes: map[string]*model.Node{"scene": n}})
 }
 
 func TestRoutingRepairPreservesBlockedLabelCounterpartsAndSeverity(t *testing.T) {

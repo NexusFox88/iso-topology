@@ -84,16 +84,15 @@ type Connector struct {
 
 	// v1.5 — routing strategy:
 	//   "straight"    — single segment from anchor to anchor (default)
-	//   "orthogonal"  — U-shape bending along iso ground axes (world +x then
-	//                    world +y then world +x), reads like a PCB / Manhattan
-	//                    route in iso projection
+	//   "orthogonal"  — automatic paths along iso ground axes; same-level
+	//                    unconstrained endpoints prefer clear simple routes
 	//   "orthogonal2" — opt-in v2 of the orthogonal router: multi-segment
 	//                    obstacle- AND crossing-aware Manhattan route searched
 	//                    on a sparse grid (see inject_router2.go). Same stubs,
 	//                    risers and anchor semantics as "orthogonal", but it
 	//                    detours around nodes instead of tunnelling and dodges
 	//                    already-placed edges; fan-out channel width adapts to
-	//                    the face span. "orthogonal" output is unchanged.
+	//                    the face span. Authored route constraints are retained.
 	Routing string `yaml:"routing,omitempty" json:"routing,omitempty"`
 }
 

@@ -96,10 +96,12 @@ func InjectCompositeConnectors(svg string, conns []*model.Connector, infos []sce
 	// layers. Substrate slabs are not pill obstacles — a pill ON a slab
 	// is fine; bodies are not.
 	var bodyRects []geometry.ScreenRect
+	var bodyRegions []geometry.ScreenRegion
 	allRects := routing.PartScreenRects(infos)
 	for i, p := range infos {
 		if !p.IsSubstrate {
 			bodyRects = append(bodyRects, allRects[i])
+			bodyRegions = append(bodyRegions, routing.PartBodyRegion(p, tx, ty))
 		}
 	}
 	var segRects []geometry.ScreenRect
@@ -433,6 +435,9 @@ func InjectCompositeConnectors(svg string, conns []*model.Connector, infos []sce
 				}
 			}
 			mx, my = routing.KeepShortRouteVisible(visibleRoute, mx, my, textW, bodyRects, placedPills)
+			if nx, ny, ok := routing.NearbyIsoLabel(visibleRoute, textW, mx, my, bodyRegions, placedPills); ok {
+				mx, my = nx, ny
+			}
 			if collected != nil && !rc.PreClipOnly {
 				collected.Drawing.Label = &routing.ConnectorLabel{Text: c.Label, Rect: [4]float64{geometry.SvgCoord(mx - textW/2), geometry.SvgCoord(my - 10), geometry.SvgCoord(textW), 20}, Anchor: [2]float64{geometry.SvgCoord(mx), geometry.SvgCoord(my)}}
 			}

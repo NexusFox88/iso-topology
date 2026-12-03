@@ -9,6 +9,8 @@ A user reaches a gateway, which routes requests to services and storage. This is
 
 [Open the full-size SVG](../assets/microservice.svg) · [Download PNG](../assets/microservice.png) to inspect the connections and labels. The image is generated from the complete source below.
 
+The isometric image uses the default routing in [v0.17.2](https://github.com/NexusFox88/iso-topology/releases/tag/v0.17.2). The six relationships below require no manually placed ports or waypoints.
+
 ## Reproduce this diagram
 
 You need Go 1.25 or later and Git. The complete source is [`samples/topology/microservice/input.d2`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/microservice/input.d2).

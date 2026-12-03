@@ -151,13 +151,16 @@ func TestIsoRouteCrowdingArrowAndUnknown(t *testing.T) {
 	}
 }
 
+// Different levels retain the original route scaffolding, so this fixture
+// still exercises the repair actuator after same-level defaults improve.
 const isoCrowdingRepairFixture = `nodes:
   scene:
     shape: composite
     parts:
-      - {id: a, shape: rectangle, geom: {w: 60, d: 60, h: 30}, offset: {wx: 200, wy: 500}}
-      - {id: b, shape: rectangle, geom: {w: 60, d: 60, h: 30}, offset: {wx: 400, wy: 200}}
-      - {id: c, shape: rectangle, geom: {w: 60, d: 60, h: 30}, offset: {wx: 500}}
+      - {id: a, shape: rectangle, geom: {w: 60, d: 60, h: 30}, offset: {wx: 560, wy: 560}}
+      - {id: b, shape: rectangle, geom: {w: 60, d: 60, h: 30}, offset: {wx: 80, wz: 12}}
+      - {id: c, shape: rectangle, geom: {w: 60, d: 60, h: 30}, offset: {wx: 160, wz: 24}}
+      - {id: free, shape: rectangle, geom: {w: 60, d: 60, h: 30}, offset: {wx: 320, wy: 240, wz: 36}}
     connectors:
       - {from: a, to: b, routing: orthogonal, arrow: triangle}
       - {from: a, to: c, routing: orthogonal, arrow: triangle}
@@ -284,7 +287,7 @@ func TestIsoRouteCrowdingPreservesAuthorAndUnknown(t *testing.T) {
 func TestIsoRouteCrowdingRejectsMisleadingWin(t *testing.T) {
 	d := parseWSH(t, isoCrowdingRepairFixture)
 	for i, p := range d.Scene().Parts {
-		p.Offset = &model.WorldPoint{WX: []float64{0, 400, 140}[i], WY: []float64{0, 0, 80}[i]}
+		p.Offset = &model.WorldPoint{WX: []float64{80, 480, 480, 480}[i], WY: []float64{400, 400, 480, 240}[i], WZ: float64(i * 12)}
 	}
 	before := render.RenderSceneObserved(d, true)
 	original, _ := json.Marshal(d)
@@ -364,9 +367,8 @@ func TestIsoRouteCrowdingPerturbationSafety(t *testing.T) {
 func TestIsoRouteCrowdingCannotTradeOverlapForRemoteCrossing(t *testing.T) {
 	d := parseWSH(t, isoCrowdingRepairFixture)
 	for i, p := range d.Scene().Parts {
-		p.Offset = &model.WorldPoint{WX: []float64{200, 300, 600}[i], WY: []float64{600, 0, 100}[i]}
+		p.Offset = &model.WorldPoint{WX: []float64{160, 320, 480, 560}[i], WY: []float64{560, 80, 80, 80}[i], WZ: float64(i * 12)}
 	}
-	d.Scene().Parts = append(d.Scene().Parts, &model.CompositePart{ID: "free", Shape: "rectangle", Geom: &model.Geom{W: 60, D: 60, H: 30}, Offset: &model.WorldPoint{WX: 100, WY: 200}})
 	before := render.RenderSceneObserved(d, true)
 	raw, _ := json.Marshal(d)
 	d.Scene().Connectors[1].Elbow = "yFirst"
