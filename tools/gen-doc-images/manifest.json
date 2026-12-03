@@ -154,6 +154,18 @@
     "wordmark-dark.svg": "Brand asset; not a rendered topology example.",
     "mark.svg": "Brand asset; not a rendered topology example.",
     "social.svg": "Brand asset; not a rendered topology example.",
-    "wordmark-light.svg": "Brand asset; not a rendered topology example."
+    "wordmark-light.svg": "Brand asset; not a rendered topology example.",
+    "articles/room-to-dream/00-cover.png": "Editorial composition; source and artifact integrity checked by tools/gen-doc-images/editorial/room-to-dream/check.py. Rebuild instructions and visual review belong to that source directory.",
+    "articles/room-to-dream/00-cover.svg": "Editorial composition; source and artifact integrity checked by tools/gen-doc-images/editorial/room-to-dream/check.py. Rebuild instructions and visual review belong to that source directory.",
+    "articles/room-to-dream/01-duckdb.png": "Editorial composition; source and artifact integrity checked by tools/gen-doc-images/editorial/room-to-dream/check.py. Rebuild instructions and visual review belong to that source directory.",
+    "articles/room-to-dream/01-duckdb.svg": "Editorial composition; source and artifact integrity checked by tools/gen-doc-images/editorial/room-to-dream/check.py. Rebuild instructions and visual review belong to that source directory.",
+    "articles/room-to-dream/02-databricks.png": "Editorial composition; source and artifact integrity checked by tools/gen-doc-images/editorial/room-to-dream/check.py. Rebuild instructions and visual review belong to that source directory.",
+    "articles/room-to-dream/02-databricks.svg": "Editorial composition; source and artifact integrity checked by tools/gen-doc-images/editorial/room-to-dream/check.py. Rebuild instructions and visual review belong to that source directory.",
+    "articles/room-to-dream/03-snowflake.png": "Editorial composition; source and artifact integrity checked by tools/gen-doc-images/editorial/room-to-dream/check.py. Rebuild instructions and visual review belong to that source directory.",
+    "articles/room-to-dream/03-snowflake.svg": "Editorial composition; source and artifact integrity checked by tools/gen-doc-images/editorial/room-to-dream/check.py. Rebuild instructions and visual review belong to that source directory.",
+    "articles/room-to-dream/04-next-edit.png": "Editorial composition; source and artifact integrity checked by tools/gen-doc-images/editorial/room-to-dream/check.py. Rebuild instructions and visual review belong to that source directory.",
+    "articles/room-to-dream/04-next-edit.svg": "Editorial composition; source and artifact integrity checked by tools/gen-doc-images/editorial/room-to-dream/check.py. Rebuild instructions and visual review belong to that source directory.",
+    "articles/room-to-dream/og-cover.png": "Editorial composition; source and artifact integrity checked by tools/gen-doc-images/editorial/room-to-dream/check.py. Rebuild instructions and visual review belong to that source directory.",
+    "articles/room-to-dream/og-cover.svg": "Editorial composition; source and artifact integrity checked by tools/gen-doc-images/editorial/room-to-dream/check.py. Rebuild instructions and visual review belong to that source directory."
   }
 }

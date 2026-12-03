@@ -1,0 +1,235 @@
+{
+  "canvas": {
+    "background": "#F3F8FC",
+    "padding": 35
+  },
+  "nodes": {
+    "scene": {
+      "shape": "composite",
+      "parts": [
+        {
+          "id": "data",
+          "shape": "cylinder",
+          "offset": {
+            "wx": -274.45,
+            "wy": 314.45
+          },
+          "geom": {
+            "w": 185,
+            "d": 185,
+            "h": 58
+          },
+          "label": "Business data",
+          "style": {
+            "palette": {
+              "top": "#D1EDFC",
+              "left": "#6FB9DF",
+              "right": "#9ED5F0"
+            },
+            "stroke": {
+              "color": "#9ED5F0",
+              "width": 1
+            },
+            "text": {
+              "orient": "screen",
+              "family": "Avenir Next",
+              "size": 23,
+              "weight": "600",
+              "color": "#153C55"
+            },
+            "effects": {
+              "cornerRadius": 6
+            }
+          },
+          "icon": "iso://si/snowflake/237EAE"
+        },
+        {
+          "id": "context",
+          "shape": "rectangle",
+          "offset": {
+            "wx": -43.51,
+            "wy": 83.51
+          },
+          "geom": {
+            "w": 145,
+            "d": 145,
+            "h": 28
+          },
+          "label": "Approved views",
+          "style": {
+            "palette": {
+              "top": "#E3F3F5",
+              "left": "#A1CCD3",
+              "right": "#C3E2E6"
+            },
+            "stroke": {
+              "color": "#C3E2E6",
+              "width": 1
+            },
+            "text": {
+              "orient": "screen",
+              "family": "Avenir Next",
+              "size": 23,
+              "weight": "600",
+              "color": "#153C55"
+            },
+            "effects": {
+              "cornerRadius": 6
+            }
+          },
+          "icon": "iso://glyph/table/367A8C"
+        },
+        {
+          "id": "bi",
+          "shape": "rectangle",
+          "offset": {
+            "wx": 17.43,
+            "wy": -317.43
+          },
+          "geom": {
+            "w": 145,
+            "d": 145,
+            "h": 28
+          },
+          "label": "BI / reporting",
+          "style": {
+            "palette": {
+              "top": "#FFFFFF",
+              "left": "#BAD3E2",
+              "right": "#DFECF3"
+            },
+            "stroke": {
+              "color": "#DFECF3",
+              "width": 1
+            },
+            "text": {
+              "orient": "screen",
+              "family": "Avenir Next",
+              "size": 23,
+              "weight": "600",
+              "color": "#153C55"
+            },
+            "effects": {
+              "cornerRadius": 6
+            }
+          },
+          "icon": "iso://glyph/chart/367A8C"
+        },
+        {
+          "id": "agent",
+          "shape": "rectangle",
+          "offset": {
+            "wx": 372.43,
+            "wy": 37.57
+          },
+          "geom": {
+            "w": 145,
+            "d": 145,
+            "h": 28
+          },
+          "label": "Read-only agent",
+          "style": {
+            "palette": {
+              "top": "#D1EDFC",
+              "left": "#6FB9DF",
+              "right": "#9ED5F0"
+            },
+            "stroke": {
+              "color": "#9ED5F0",
+              "width": 1
+            },
+            "text": {
+              "orient": "screen",
+              "family": "Avenir Next",
+              "size": 23,
+              "weight": "600",
+              "color": "#153C55"
+            },
+            "effects": {
+              "cornerRadius": 6
+            }
+          },
+          "icon": "iso://glyph/chat/237EAE"
+        },
+        {
+          "id": "trace",
+          "shape": "rectangle",
+          "offset": {
+            "wx": 586.05,
+            "wy": -176.05
+          },
+          "geom": {
+            "w": 145,
+            "d": 145,
+            "h": 28
+          },
+          "label": "Query history",
+          "style": {
+            "palette": {
+              "top": "#FFFFFF",
+              "left": "#BAD3E2",
+              "right": "#DFECF3"
+            },
+            "stroke": {
+              "color": "#DFECF3",
+              "width": 1
+            },
+            "text": {
+              "orient": "screen",
+              "family": "Avenir Next",
+              "size": 23,
+              "weight": "600",
+              "color": "#153C55"
+            },
+            "effects": {
+              "cornerRadius": 6
+            }
+          },
+          "icon": "iso://glyph/database/367A8C"
+        }
+      ],
+      "connectors": [
+        {
+          "from": "data",
+          "to": "context",
+          "routing": "orthogonal",
+          "arrow": "triangle",
+          "stroke": {
+            "color": "#4F9DC4",
+            "width": 3.2
+          }
+        },
+        {
+          "from": "context",
+          "to": "bi",
+          "routing": "orthogonal",
+          "arrow": "triangle",
+          "stroke": {
+            "color": "#8AAABB",
+            "width": 3.2
+          }
+        },
+        {
+          "from": "context",
+          "to": "agent",
+          "routing": "orthogonal",
+          "arrow": "triangle",
+          "stroke": {
+            "color": "#389AC7",
+            "width": 3.2
+          }
+        },
+        {
+          "from": "agent",
+          "to": "trace",
+          "routing": "orthogonal",
+          "arrow": "triangle",
+          "stroke": {
+            "color": "#389AC7",
+            "width": 3.2
+          }
+        }
+      ]
+    }
+  }
+}

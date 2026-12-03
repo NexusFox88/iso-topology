@@ -1,0 +1,21 @@
+{
+  "checked_on": "2026-12-03",
+  "renderer_revision": "174ad5a19f987afa7e9e0accdf60fd5530d3c365",
+  "scope": "Two builds of the current article sources in the same local environment; no cross-platform claim.",
+  "files_equal": 12,
+  "sha256": {
+    "01-duckdb.svg": "a5e98c4ef059937531b191ecc1070f9e188dd87fe57730b60a47c844bbec0ae6",
+    "og-cover.png": "786e1fbf88618cd3df87d06cc44ee0af7f608a9fd121df7b921529841ef81b41",
+    "04-next-edit.svg": "e37976b12c1de8e7f0879eb502bcdaf5de0d5e4d4f5e4afb27d9fd6394c10225",
+    "04-next-edit.png": "d9257121445a3036e95cfcc51d052a3597ad34619b9ee8b3b9469c07af54200d",
+    "og-cover.svg": "db4eb33030bce8adf02186e4e435a6ac59d4832c7f3a4776b02bc76ee7e4dfa0",
+    "01-duckdb.png": "c43012ece00f11f8ff0ecc078591e5979d71cc5c469b2b984158896f73044776",
+    "02-databricks.png": "6ff8ba84abd959d08c32499c9b173db4c45e5693ac3147f25e9c0d57504e7a18",
+    "03-snowflake.png": "1357de3a6b61a208792eedbcc58dfc339f668d3420d01fea8782649971bc383e",
+    "00-cover.png": "271bd7d6c118aded073707c9b1e9ec200cbb66c8af9ac70ca5a836cc6e343a53",
+    "00-cover.svg": "d23df11011e4d32acacb88affaf662eb432ac4464f62207b02260961f178fcba",
+    "03-snowflake.svg": "21a5657848927d13a9565f1551acf928908565c8d4aef3d45b47a10b55a6d447",
+    "02-databricks.svg": "56dc27f18fec3525de26fe1b6f1dc8dc3665fb3e88076cd2b39680f1f9937735"
+  },
+  "alignment": "Before/after share both the viewport and the common data-node origin."
+}

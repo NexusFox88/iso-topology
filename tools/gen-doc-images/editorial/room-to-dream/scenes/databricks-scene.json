@@ -1,0 +1,313 @@
+{
+  "canvas": {
+    "background": "#14212A",
+    "padding": 35
+  },
+  "nodes": {
+    "scene": {
+      "shape": "composite",
+      "parts": [
+        {
+          "id": "sources",
+          "shape": "rectangle",
+          "offset": {
+            "wx": -455.28,
+            "wy": 295.28
+          },
+          "geom": {
+            "w": 145,
+            "d": 145,
+            "h": 28
+          },
+          "label": "Source data",
+          "style": {
+            "palette": {
+              "top": "#354D5D",
+              "left": "#1E3443",
+              "right": "#293F4E"
+            },
+            "stroke": {
+              "color": "#293F4E",
+              "width": 1
+            },
+            "text": {
+              "orient": "screen",
+              "family": "Avenir Next",
+              "size": 23,
+              "weight": "600",
+              "color": "#F5F2EB"
+            },
+            "effects": {
+              "cornerRadius": 6
+            }
+          },
+          "icon": "iso://glyph/database/light"
+        },
+        {
+          "id": "data",
+          "shape": "group",
+          "offset": {
+            "wx": -255.88,
+            "wy": 55.88
+          },
+          "label": "GOVERNED DATA",
+          "layout": {
+            "mode": "row",
+            "gap": 1.0
+          },
+          "parts": [
+            {
+              "id": "tables",
+              "shape": "rectangle",
+              "geom": {
+                "w": 145,
+                "d": 145,
+                "h": 28
+              },
+              "label": "Delta tables",
+              "style": {
+                "palette": {
+                  "top": "#8D352B",
+                  "left": "#D35A44",
+                  "right": "#B64534"
+                },
+                "stroke": {
+                  "color": "#B64534",
+                  "width": 1
+                },
+                "text": {
+                  "orient": "iso",
+                  "family": "Avenir Next",
+                  "size": 16,
+                  "weight": "600",
+                  "color": "#F5F2EB"
+                },
+                "effects": {
+                  "cornerRadius": 6
+                }
+              },
+              "icon": "iso://si/databricks/light"
+            },
+            {
+              "id": "catalog",
+              "shape": "rectangle",
+              "geom": {
+                "w": 145,
+                "d": 145,
+                "h": 28
+              },
+              "label": "Unity Catalog",
+              "style": {
+                "palette": {
+                  "top": "#354D5D",
+                  "left": "#1E3443",
+                  "right": "#293F4E"
+                },
+                "stroke": {
+                  "color": "#293F4E",
+                  "width": 1
+                },
+                "text": {
+                  "orient": "iso",
+                  "family": "Avenir Next",
+                  "size": 16,
+                  "weight": "600",
+                  "color": "#F5F2EB"
+                },
+                "effects": {
+                  "cornerRadius": 6
+                }
+              },
+              "icon": "iso://glyph/table/light"
+            }
+          ],
+          "style": {
+            "palette": {
+              "top": "#263B46",
+              "left": "#192B35",
+              "right": "#20333E"
+            },
+            "stroke": {
+              "color": "#5A717E",
+              "width": 1.4
+            },
+            "text": {
+              "color": "#F5F2EB",
+              "family": "Avenir Next",
+              "size": 20
+            },
+            "effects": {
+              "cornerRadius": 3
+            }
+          }
+        },
+        {
+          "id": "lifecycle",
+          "shape": "group",
+          "offset": {
+            "wx": 347.02,
+            "wy": 92.98
+          },
+          "label": "MODEL LIFECYCLE",
+          "layout": {
+            "mode": "row",
+            "gap": 1.0
+          },
+          "parts": [
+            {
+              "id": "train",
+              "shape": "rectangle",
+              "geom": {
+                "w": 145,
+                "d": 145,
+                "h": 28
+              },
+              "label": "Train",
+              "style": {
+                "palette": {
+                  "top": "#8D352B",
+                  "left": "#D35A44",
+                  "right": "#B64534"
+                },
+                "stroke": {
+                  "color": "#B64534",
+                  "width": 1
+                },
+                "text": {
+                  "orient": "iso",
+                  "family": "Avenir Next",
+                  "size": 16,
+                  "weight": "600",
+                  "color": "#F5F2EB"
+                },
+                "effects": {
+                  "cornerRadius": 6
+                }
+              },
+              "icon": "iso://glyph/bolt/light"
+            },
+            {
+              "id": "eval",
+              "shape": "rectangle",
+              "geom": {
+                "w": 145,
+                "d": 145,
+                "h": 28
+              },
+              "label": "Evaluate",
+              "style": {
+                "palette": {
+                  "top": "#2D635C",
+                  "left": "#174D45",
+                  "right": "#245B52"
+                },
+                "stroke": {
+                  "color": "#245B52",
+                  "width": 1
+                },
+                "text": {
+                  "orient": "iso",
+                  "family": "Avenir Next",
+                  "size": 16,
+                  "weight": "600",
+                  "color": "#F5F2EB"
+                },
+                "effects": {
+                  "cornerRadius": 6
+                }
+              },
+              "icon": "iso://glyph/chart/light"
+            }
+          ],
+          "style": {
+            "palette": {
+              "top": "#263B46",
+              "left": "#192B35",
+              "right": "#20333E"
+            },
+            "stroke": {
+              "color": "#5A717E",
+              "width": 1.4
+            },
+            "text": {
+              "color": "#F5F2EB",
+              "family": "Avenir Next",
+              "size": 20
+            },
+            "effects": {
+              "cornerRadius": 3
+            }
+          }
+        },
+        {
+          "id": "serve",
+          "shape": "rectangle",
+          "offset": {
+            "wx": 591.88,
+            "wy": -331.88
+          },
+          "geom": {
+            "w": 185,
+            "d": 185,
+            "h": 58
+          },
+          "label": "Model serving",
+          "style": {
+            "palette": {
+              "top": "#8D352B",
+              "left": "#D35A44",
+              "right": "#B64534"
+            },
+            "stroke": {
+              "color": "#B64534",
+              "width": 1
+            },
+            "text": {
+              "orient": "screen",
+              "family": "Avenir Next",
+              "size": 23,
+              "weight": "600",
+              "color": "#F5F2EB"
+            },
+            "effects": {
+              "cornerRadius": 6
+            }
+          },
+          "icon": "iso://si/mlflow/light"
+        }
+      ],
+      "connectors": [
+        {
+          "from": "sources",
+          "to": "data",
+          "routing": "orthogonal",
+          "arrow": "triangle",
+          "stroke": {
+            "color": "#A5BBC5",
+            "width": 3.2
+          }
+        },
+        {
+          "from": "data",
+          "to": "lifecycle",
+          "routing": "orthogonal",
+          "arrow": "triangle",
+          "stroke": {
+            "color": "#FF8A6E",
+            "width": 3.2
+          }
+        },
+        {
+          "from": "lifecycle",
+          "to": "serve",
+          "routing": "orthogonal",
+          "arrow": "triangle",
+          "stroke": {
+            "color": "#FF8A6E",
+            "width": 3.2
+          }
+        }
+      ]
+    }
+  }
+}

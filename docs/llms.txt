@@ -14,6 +14,7 @@
 - [Sample sources](https://iso-topology.mintlify.site/agent/SAMPLES.md): Find example scenes and individual shapes in the golden-tested fixture collection.
 - [Agent diagram benchmark: iso-topology, D2 and Mermaid](https://iso-topology.mintlify.site/agent/evaluation.md): A maintainer-run, 27-task comparison with source, SVGs, event logs, edit-preservation checks and explicit limitations.
 - [An agent can discover, repair, and inspect its diagram](https://iso-topology.mintlify.site/agent/workflow.md): A concrete agent workflow with seven MCP tools, structured feedback, source continuity, and visual verification.
+- [Your Data Stack Will Change. Keep the Diagram Editable.](https://iso-topology.mintlify.site/articles/editable-data-architecture.md): Explore DuckDB, Databricks, and Snowflake architecture diagrams and a practical workflow to keep editable source and rendered output in sync.
 - [Features and limits](https://iso-topology.mintlify.site/concepts/features-and-limits.md): What iso-topology supports: local SVG rendering, automatic layout, Studio editing, MCP tools, export dependencies, and version compatibility.
 - [Source, layout, and manual edits](https://iso-topology.mintlify.site/concepts/source-and-layout.md): Understand which file owns the diagram, when Studio saves, and what dragging changes.
 - [Why isometric architecture diagrams?](https://iso-topology.mintlify.site/concepts/why-isometric.md): When to use isometric diagrams as code, how D2 and YAML layouts differ, and the tradeoffs of the renderer.

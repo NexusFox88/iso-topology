@@ -109,6 +109,12 @@
                   "guides/scene-design",
                   "agent/SAMPLES"
                 ]
+              },
+              {
+                "group": "Architecture field notes",
+                "pages": [
+                  "articles/editable-data-architecture"
+                ]
               }
             ]
           },

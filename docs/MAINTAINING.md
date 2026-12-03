@@ -235,3 +235,12 @@ bytes, preserve those assets: a release need not change isometric output.
 Update the verified release reference in `docs/gallery.mdx` and
 `docs/zh/guides/build.md` only after checking every maintained example. Verify
 the deployed images against the committed artifacts after Mintlify publishes.
+
+## Editorial architecture articles
+
+`articles/editable-data-architecture.md` is the canonical Room to Dream article.
+Its composed figures are maintained under `tools/gen-doc-images/editorial/room-to-dream/`,
+with authored JSON, the composition script, review evidence, and an integrity manifest.
+They are explicitly classified in the gallery inventory because a final editorial page
+is not a single native scene render. Both docs gates check source and export hashes
+and the downloadable source archive. See that directory’s README before regenerating.

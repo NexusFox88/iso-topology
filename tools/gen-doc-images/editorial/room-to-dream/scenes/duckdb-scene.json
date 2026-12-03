@@ -1,0 +1,206 @@
+{
+  "canvas": {
+    "background": "#F5F0E4",
+    "padding": 35
+  },
+  "nodes": {
+    "scene": {
+      "shape": "composite",
+      "parts": [
+        {
+          "id": "files",
+          "shape": "rectangle",
+          "offset": {
+            "wx": -248.26,
+            "wy": 248.26
+          },
+          "geom": {
+            "w": 145,
+            "d": 145,
+            "h": 28
+          },
+          "label": "Parquet / CSV",
+          "style": {
+            "palette": {
+              "top": "#FFFDF6",
+              "left": "#D8D0BD",
+              "right": "#EAE3D3"
+            },
+            "stroke": {
+              "color": "#86755D",
+              "width": 1.8
+            },
+            "text": {
+              "orient": "screen",
+              "family": "Avenir Next",
+              "size": 23,
+              "weight": "600",
+              "color": "#342C22"
+            },
+            "effects": {
+              "cornerRadius": 4,
+              "grain": {
+                "intensity": 0.16,
+                "scale": 0.8
+              }
+            }
+          },
+          "icon": "iso://glyph/table/63533E"
+        },
+        {
+          "id": "duck",
+          "shape": "cylinder",
+          "offset": {
+            "wx": -7.32,
+            "wy": 27.32
+          },
+          "geom": {
+            "w": 185,
+            "d": 185,
+            "h": 58
+          },
+          "label": "DuckDB",
+          "style": {
+            "palette": {
+              "top": "#F8CD58",
+              "left": "#C08B32",
+              "right": "#E3AA43"
+            },
+            "stroke": {
+              "color": "#86755D",
+              "width": 1.8
+            },
+            "text": {
+              "orient": "screen",
+              "family": "Avenir Next",
+              "size": 23,
+              "weight": "600",
+              "color": "#342C22"
+            },
+            "effects": {
+              "cornerRadius": 4,
+              "grain": {
+                "intensity": 0.16,
+                "scale": 0.8
+              }
+            }
+          },
+          "icon": "iso://si/duckdb/342C22"
+        },
+        {
+          "id": "notebook",
+          "shape": "rectangle",
+          "offset": {
+            "wx": 69.39,
+            "wy": -369.39
+          },
+          "geom": {
+            "w": 145,
+            "d": 145,
+            "h": 28
+          },
+          "label": "Local exploration",
+          "style": {
+            "palette": {
+              "top": "#FFFDF6",
+              "left": "#D8D0BD",
+              "right": "#EAE3D3"
+            },
+            "stroke": {
+              "color": "#86755D",
+              "width": 1.8
+            },
+            "text": {
+              "orient": "screen",
+              "family": "Avenir Next",
+              "size": 23,
+              "weight": "600",
+              "color": "#342C22"
+            },
+            "effects": {
+              "cornerRadius": 4,
+              "grain": {
+                "intensity": 0.16,
+                "scale": 0.8
+              }
+            }
+          },
+          "icon": "iso://si/jupyter/63533E"
+        },
+        {
+          "id": "athena",
+          "shape": "rectangle",
+          "offset": {
+            "wx": 429.39,
+            "wy": -9.39
+          },
+          "geom": {
+            "w": 145,
+            "d": 145,
+            "h": 28
+          },
+          "label": "Athena \u00b7 preview",
+          "style": {
+            "palette": {
+              "top": "#DDE8E7",
+              "left": "#A0BAB9",
+              "right": "#BFD2CF"
+            },
+            "stroke": {
+              "color": "#86755D",
+              "width": 1.8
+            },
+            "text": {
+              "orient": "screen",
+              "family": "Avenir Next",
+              "size": 23,
+              "weight": "600",
+              "color": "#342C22"
+            },
+            "effects": {
+              "cornerRadius": 4,
+              "grain": {
+                "intensity": 0.16,
+                "scale": 0.8
+              }
+            }
+          },
+          "icon": "iso://glyph/cloud/405F5D"
+        }
+      ],
+      "connectors": [
+        {
+          "from": "files",
+          "to": "duck",
+          "routing": "orthogonal",
+          "arrow": "triangle",
+          "stroke": {
+            "color": "#8B744E",
+            "width": 3.2
+          }
+        },
+        {
+          "from": "duck",
+          "to": "notebook",
+          "routing": "orthogonal",
+          "arrow": "triangle",
+          "stroke": {
+            "color": "#8B744E",
+            "width": 3.2
+          }
+        },
+        {
+          "from": "duck",
+          "to": "athena",
+          "routing": "orthogonal",
+          "arrow": "triangle",
+          "stroke": {
+            "color": "#688A86",
+            "width": 3.2,
+            "dash": "7 5"
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "checked_on": "2026-12-03",
+  "scope": "One fresh rebuild compared with preceding build in the same local environment; not a cross-platform determinism guarantee.",
+  "renderer_revision": "28ee6d3f54e124be3d1af8e14fd96d088dab4bd0",
+  "platform": "macOS-26.1-arm64-arm-64bit",
+  "python": "3.12.11",
+  "rasterizer": "0.47.0",
+  "files_equal": 10,
+  "sha256": {
+    "00-cover.svg": "fcd3b758ceaea124182a1706687213d8d1eaafd388dd08f5aa46ca0dc5d4c927",
+    "00-cover.png": "f1736d07cc388640465a526911d0998550bcecae5fa0a28364e78c4313f97c11",
+    "01-duckdb.svg": "81043ca4aae3e0fa3c7c701949feb7ec397d95728a27f919a29006aa1074ecd2",
+    "01-duckdb.png": "3c300822865f7b5e540adea19a6016c87d8498c0f790c0211140b57c8a90f19c",
+    "02-databricks.svg": "56dc27f18fec3525de26fe1b6f1dc8dc3665fb3e88076cd2b39680f1f9937735",
+    "02-databricks.png": "6ff8ba84abd959d08c32499c9b173db4c45e5693ac3147f25e9c0d57504e7a18",
+    "03-snowflake.svg": "213ec7c5a8a2571221626e6e12b3fd86cf8136c77d5006a83ba03b9f72478506",
+    "03-snowflake.png": "5f886ad7cd638015726bf870efcb7b15e7f171aec562998498572ecfdb719244",
+    "04-next-edit.svg": "fcfb902144b50858931b96207a2f6e9ca23b367bb82648ba4380ce0586958962",
+    "04-next-edit.png": "ce8e40f39c4680b73a7399ac37cbe988b27d5858a194bfe32fc7e918b4d9f9cf"
+  },
+  "pipeline": "Authored JSON scenes -> isotopo render --no-repair -> editorial caption placement and SVG composition in build.py -> resvg PNG"
+}

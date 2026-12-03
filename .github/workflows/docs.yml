@@ -53,6 +53,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Verify editorial article sources and exports
+        run: python3 tools/gen-doc-images/editorial/room-to-dream/check.py
       - name: Test deployment audit failure detection
         run: python3 -m unittest discover -s tools -p 'test_seo_audit.py'
       - uses: actions/setup-node@v4
