@@ -94,8 +94,7 @@
 .iso-gallery a:focus-visible{outline:2px solid var(--iso-brand);outline-offset:5px}
 @media(max-width:640px){.iso-gallery .iso-examples{grid-template-columns:1fr}.iso-gallery .iso-example-image{height:220px}}
 
-/* Landing pages have their own compact navigation; keep search and theme tools. */
-body:has(.iso-home) #navbar div:has(> .nav-tabs){display:none}
+/* Shared navigation stays visible on landing and documentation pages. */
 #search-bar-entry{border-radius:5px}
 .iso-home-nav{min-height:56px}
 .iso-hero{padding:44px 0;gap:64px;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr)}
@@ -118,9 +117,6 @@ body:has(.iso-home) #navbar div:has(> .nav-tabs){display:none}
 .dark #sidebar-content li[data-active]>a{background:#23282A;color:#EAECEE}
 #sidebar-content .sidebar-group{border:0}
 #page-title{font-weight:550;letter-spacing:-.025em}
-/* Mint's mobile breadcrumb button duplicates the landing page's own links. */
-body:has(.iso-home) #navbar button.h-14{display:none}
 
 /* Allow resource labels to wrap even at 320px. */
 .iso-reference-links a{min-width:0;gap:12px;flex-wrap:wrap;overflow-wrap:anywhere}
-@media(max-width:1023px){body:has(.iso-home) #content-container>div:has(>#content-area){padding-top:64px}}

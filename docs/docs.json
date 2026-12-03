@@ -34,15 +34,25 @@
         "default": true,
         "tabs": [
           {
-            "tab": "Learn & build",
+            "tab": "Overview",
+            "groups": [
+              {
+                "group": "Overview",
+                "pages": [
+                  "index"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "Documentation",
             "groups": [
               {
                 "group": "Start here",
                 "pages": [
-                  "index",
+                  "quickstart",
                   "guides/open-source-architecture-diagram-tools",
                   "getting-started/00-onboarding",
-                  "quickstart",
                   "getting-started/01-install",
                   "concepts/features-and-limits"
                 ]
@@ -146,15 +156,25 @@
         "language": "zh",
         "tabs": [
           {
-            "tab": "学习与构图",
+            "tab": "概览",
+            "groups": [
+              {
+                "group": "概览",
+                "pages": [
+                  "zh/index"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "文档",
             "groups": [
               {
                 "group": "从这里开始",
                 "pages": [
-                  "zh/index",
+                  "zh/quickstart",
                   "zh/guides/open-source-architecture-diagram-tools",
                   "zh/getting-started/00-onboarding",
-                  "zh/quickstart",
                   "zh/getting-started/01-install"
                 ]
               },
@@ -162,15 +182,25 @@
                 "group": "完成常见任务",
                 "pages": [
                   "zh/guides/build",
-                  "zh/examples/kubernetes-architecture",
                   "zh/guides/studio",
-                  "zh/guides/edit-ai-generated-diagrams",
                   "zh/guides/troubleshooting",
                   "zh/guides/choose-architecture-view",
                   "zh/guides/architecture-diagrams-from-code",
                   "zh/guides/keep-diagram-views-consistent",
                   "zh/guides/current-and-target-architecture",
                   "zh/guides/local-rendering-and-data"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "示例",
+            "groups": [
+              {
+                "group": "实战示例",
+                "pages": [
+                  "zh/examples/kubernetes-architecture",
+                  "zh/guides/edit-ai-generated-diagrams"
                 ]
               }
             ]
@@ -182,14 +212,10 @@
   "navbar": {
     "links": [
       {
-        "label": "Report an issue",
-        "href": "https://github.com/NexusFox88/iso-topology/issues"
+        "label": "GitHub",
+        "href": "https://github.com/NexusFox88/iso-topology"
       }
-    ],
-    "primary": {
-      "type": "github",
-      "href": "https://github.com/NexusFox88/iso-topology"
-    }
+    ]
   },
   "contextual": {
     "options": [

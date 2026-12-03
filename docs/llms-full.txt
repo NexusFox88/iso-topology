@@ -4841,8 +4841,7 @@ Source: https://iso-topology.mintlify.site/
 
 Create editable isometric and top-down architecture diagrams from D2, YAML or JSON. Try in your browser, use local Studio, or connect an agent.
 
-<div className="iso-home" lang="en">
-  <div className="iso-home-nav"><span className="iso-nav-caption">iso-topology / Overview</span><nav aria-label="Getting started"><a href="/quickstart">Documentation</a><a href="/gallery">Examples</a><a href="/zh">简体中文</a></nav></div>
+<div className="iso-home" data-home-path="/" lang="en">
   <section className="iso-hero" aria-labelledby="iso-home-title">
     <div className="iso-hero-copy">
       <p className="iso-eyebrow">OPEN-SOURCE ARCHITECTURE DIAGRAMS / APACHE-2.0</p>
@@ -8568,8 +8567,7 @@ Source: https://iso-topology.mintlify.site/zh
 
 将 D2、YAML 或 JSON 转为可编辑的等距与俯视架构图。在浏览器试用，连接 Agent，或使用本地 Studio。
 
-<div className="iso-home" lang="zh">
-  <div className="iso-home-nav"><span className="iso-nav-caption">iso-topology / 概览</span><nav aria-label="入门导航"><a href="/zh/quickstart">文档</a><a href="/gallery">案例</a><a href="/">English</a></nav></div>
+<div className="iso-home" data-home-path="/zh" lang="zh">
   <section className="iso-hero" aria-labelledby="iso-home-title">
     <div className="iso-hero-copy">
       <p className="iso-eyebrow">开源架构图工具 / APACHE-2.0</p>
