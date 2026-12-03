@@ -2485,6 +2485,8 @@ Reproducible architecture diagrams for microservices, Kubernetes, ClickHouse, AI
 
 Choose the system closest to yours. Each worked example includes complete source, reproduction commands, and specific changes to try.
 
+The documentation examples use isometric views. All 20 maintained diagrams have been regenerated and checked with [v0.17.1](https://github.com/NexusFox88/iso-topology/releases/tag/v0.17.1). [Source and image hashes](/assets/diagrams.json) record the published assets.
+
 <div className="iso-gallery"><div className="iso-examples">
   <a className="iso-example" href="/examples/kubernetes-architecture"><div className="iso-example-image"><img src="/assets/kubernetes-request.svg" alt="Kubernetes: Requests & ownership" loading="lazy" /></div><div className="iso-gallery-caption"><span className="iso-eyebrow">YAML</span><h3>Kubernetes<span aria-hidden="true">↗</span></h3><p>Requests & ownership</p></div></a>
   <a className="iso-example" href="/examples/microservices"><div className="iso-example-image"><img src="/assets/microservice.svg" alt="Microservices: Gateway, services & storage" loading="lazy" /></div><div className="iso-gallery-caption"><span className="iso-eyebrow">D2</span><h3>Microservices<span aria-hidden="true">↗</span></h3><p>Gateway, services & storage</p></div></a>
@@ -8036,6 +8038,8 @@ isotopo serve input.yaml
 ```
 
 修改一个标签，确认图更新和源文件保存，再逐步增加复杂度。
+
+文档样例统一展示等距图。全部 20 张维护样例已使用 [v0.17.1](https://github.com/NexusFox88/iso-topology/releases/tag/v0.17.1) 重新生成并校验；可在[样例库](/gallery)查看成图，在[图源记录](/assets/diagrams.json)核对源文件与图片的哈希。
 
 ## 选择布局
 
