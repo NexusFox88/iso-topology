@@ -6,24 +6,24 @@ mode: "custom"
 ---
 
 <div className="iso-home" lang="en">
-  <div className="iso-home-nav"><span className="iso-nav-caption">LEARN & BUILD</span><nav aria-label="Getting started"><a href="/quickstart">Documentation</a><a href="/gallery">Examples</a><a href="/zh">简体中文</a></nav></div>
+  <div className="iso-home-nav"><span className="iso-nav-caption">iso-topology / Overview</span><nav aria-label="Getting started"><a href="/quickstart">Documentation</a><a href="/gallery">Examples</a><a href="/zh">简体中文</a></nav></div>
   <section className="iso-hero" aria-labelledby="iso-home-title">
     <div className="iso-hero-copy">
       <p className="iso-eyebrow">OPEN-SOURCE ARCHITECTURE DIAGRAMS / APACHE-2.0</p>
-      <h1 id="iso-home-title">Make your architecture clear.<br /><span>Keep the next edit simple.</span></h1>
+      <h1 id="iso-home-title">Architecture diagrams.<br />Editable source.</h1>
       <p className="iso-description">Turn D2, YAML or JSON into isometric and top-down SVG. Draft with an agent, refine in Studio, and keep the editable source in your project.</p>
       <div className="iso-actions"><a className="iso-primary" href="https://nexusfox88.github.io/iso-topology/">Open the playground<span aria-hidden="true">↗</span></a><a className="iso-secondary" href="/quickstart">Read the quickstart<span aria-hidden="true">→</span></a></div>
       <p className="iso-proof">No account. No installation. Your source to keep.</p>
     </div>
-    <figure className="iso-hero-figure">
-      <div className="iso-figure-bar"><span><span className="iso-status-dot" /> ARCHITECTURE PREVIEW</span><span>01 / SVG</span></div>
-      <div className="iso-figure-canvas"><img src="/assets/microservice.svg" alt="An isometric microservices architecture showing a gateway, application services and storage" width="720" height="460" fetchPriority="high" /></div>
-      <figcaption><span>input.d2 <span className="iso-caption-arrow" aria-hidden="true">→</span> SVG</span><a href="/examples/microservices">Explore this example ↗</a></figcaption>
-    </figure>
+    <div className="iso-hero-figure" role="group" aria-label="Architecture example">
+
+      <div className="iso-figure-canvas"><img src="/assets/product-workflow.svg" alt="Illustrative job pipeline: API sends work to Queue, Worker processes it and stores Results" width="720" height="460" fetchPriority="high" /></div>
+      <div className="iso-figure-caption"><span>product-workflow.yaml</span><a href="/assets/product-workflow.yaml">Download source ↓</a></div>
+    </div>
   </section>
   <div className="iso-format-strip"><span>FROM SOURCE TO DIAGRAM</span><span>D2 <span aria-hidden="true">/</span> YAML <span aria-hidden="true">/</span> JSON</span><span className="iso-strip-end">Local rendering · Isometric & top-down</span></div>
   <section className="iso-section" aria-labelledby="iso-workflow-title">
-    <div className="iso-section-heading"><p className="iso-eyebrow">01 / THE WORKFLOW</p><h2 id="iso-workflow-title">One source. Every revision.</h2><p>A diagram that stays useful long after the first draft.</p></div>
+    <div className="iso-section-heading"><p className="iso-eyebrow">WORKFLOW</p><h2 id="iso-workflow-title">One source. Every revision.</h2><p>A diagram that stays useful long after the first draft.</p></div>
     <div className="iso-workflow-grid">
     <a className="iso-workflow-item" href="/guides/choose-format"><span className="iso-index">01</span><h3>Describe the system</h3><p>Start with relationships in D2, or control the details with YAML.</p><span className="iso-text-link">Choose a format <span aria-hidden="true">↗</span></span></a>
     <a className="iso-workflow-item" href="/getting-started/00-onboarding"><span className="iso-index">02</span><h3>Refine together</h3><p>Let an agent inspect and revise through structured tools. Make the final adjustments in local Studio.</p><span className="iso-text-link">Connect an agent <span aria-hidden="true">↗</span></span></a>
@@ -31,15 +31,15 @@ mode: "custom"
     </div>
   </section>
   <section className="iso-section" aria-labelledby="iso-examples-title">
-    <div className="iso-section-heading iso-section-heading-row"><div><p className="iso-eyebrow">02 / START WITH A STRUCTURE</p><h2 id="iso-examples-title">Familiar systems. Editable starting points.</h2></div><a className="iso-text-link" href="/gallery">All examples →</a></div>
+    <div className="iso-section-heading iso-section-heading-row"><div><p className="iso-eyebrow">EXAMPLES</p><h2 id="iso-examples-title">Familiar systems. Editable starting points.</h2></div><a className="iso-text-link" href="/gallery">All examples →</a></div>
     <div className="iso-examples">
     <a className="iso-example" href="/examples/microservices"><div className="iso-example-image"><img src="/assets/microservice.svg" alt="Microservices: Gateway, services & storage" loading="lazy" /></div><div><h3>Microservices<span aria-hidden="true">↗</span></h3><p>Gateway, services & storage</p></div></a>
     <a className="iso-example" href="/examples/rag-pipeline"><div className="iso-example-image"><img src="/assets/rag-pipeline.svg" alt="RAG pipeline: Indexing, retrieval & vectors" loading="lazy" /></div><div><h3>RAG pipeline<span aria-hidden="true">↗</span></h3><p>Indexing, retrieval & vectors</p></div></a>
     <a className="iso-example" href="/examples/kubernetes-architecture"><div className="iso-example-image"><img src="/assets/kubernetes-request.svg" alt="Kubernetes: Request paths & ownership" loading="lazy" /></div><div><h3>Kubernetes<span aria-hidden="true">↗</span></h3><p>Request paths & ownership</p></div></a>
     </div>
   </section>
-  <section className="iso-reference"><div><p className="iso-eyebrow">READY FOR THE NEXT TOOL CALL</p><h2>Discover. Inspect. Revise.</h2><p>Schemas, located diagnostics and source-editing tools give agents a clear contract to work with.</p></div><div className="iso-reference-links"><a href="/agent/workflow">Agent workflow <span>↗</span></a><a href="/agent/MCP">Seven MCP tool contracts <span>↗</span></a><a href="/llms.txt">Documentation index / llms.txt <span>↗</span></a></div></section>
-  <footer className="iso-home-footer"><p>iso-topology <span>Apache-2.0</span></p><nav aria-label="Product resources"><a href="/guides/open-source-architecture-diagram-tools">Compare tools</a><a href="/guides/architecture-diagrams-from-code">From code to diagrams</a><a href="/guides/local-rendering-and-data">Local rendering & data</a><a href="https://github.com/NexusFox88/iso-topology">GitHub ↗</a></nav><p className="iso-limits">SVG renders locally; PNG snapshots need an external rasterizer. Studio is a local editor. <a href="/concepts/features-and-limits">Features & limits →</a></p></footer>
+  <section className="iso-reference"><div><p className="iso-eyebrow">CLI & MCP</p><h2>Discover. Inspect. Revise.</h2><p>Schemas, located diagnostics and source-editing tools give agents a clear contract to work with.</p></div><div className="iso-reference-links"><a href="/agent/workflow">Agent workflow <span>↗</span></a><a href="/agent/MCP">Seven MCP tool contracts <span>↗</span></a><a href="/llms.txt">Documentation index / llms.txt <span>↗</span></a></div></section>
+  <div className="iso-home-footer" role="contentinfo"><p>iso-topology <span>Apache-2.0</span></p><nav aria-label="Product resources"><a href="/guides/open-source-architecture-diagram-tools">Compare tools</a><a href="/guides/architecture-diagrams-from-code">From code to diagrams</a><a href="/guides/local-rendering-and-data">Local rendering & data</a><a href="https://github.com/NexusFox88/iso-topology">GitHub ↗</a></nav><p className="iso-limits">SVG renders locally; PNG snapshots need an external rasterizer. Studio is a local editor. <a href="/concepts/features-and-limits">Features & limits →</a></p></div>
 </div>
 
 <link rel="alternate" hrefLang="en" href="https://iso-topology.mintlify.site/" />

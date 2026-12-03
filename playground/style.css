@@ -1,4 +1,4 @@
-:root{--paper:#fafaf9;--ink:#202627;--muted:#606b6d;--line:#dce1df;--green:#116c61;--accent:#0f766e;--white:#fff}
+:root{--paper:#fafaf9;--ink:#202627;--muted:#606b6d;--line:#dce1df;--green:#242729;--accent:#355E55;--white:#fff}
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:"Avenir Next","IBM Plex Sans","PingFang SC",sans-serif;font-size:14px}
 a{color:inherit;text-underline-offset:4px}
@@ -19,7 +19,7 @@ nav a{text-decoration:none}
 main{max-width:1440px;margin:auto;padding:0 42px}
 .intro{display:flex;align-items:center;justify-content:space-between;padding:32px 0 28px;gap:24px}
 .eyebrow{font-size:10px;letter-spacing:2px;color:var(--accent);font-weight:650}
-h1{font-family:inherit;font-size:clamp(30px,3vw,42px);font-weight:550;letter-spacing:-1.6px;margin:12px 0}
+h1{font-family:inherit;font-size:clamp(26px,2.5vw,34px);font-weight:550;letter-spacing:-1.6px;margin:12px 0}
 .lede{color:var(--muted);font-size:16px;margin:0}
 .next{border-bottom:1px solid var(--green);text-decoration:none;padding:12px 0;font-size:13px;white-space:nowrap}
 .next span{margin-left:24px}

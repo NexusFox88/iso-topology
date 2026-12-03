@@ -1,6 +1,6 @@
 {
   "$schema": "https://mintlify.com/docs.json",
-  "theme": "maple",
+  "theme": "mint",
   "name": "iso-topology",
   "description": "Agent-ready architecture diagrams as code. Discover the schema, generate YAML, validate, repair, and render local isometric SVGs through seven MCP tools.",
   "seo": {
@@ -14,9 +14,9 @@
     }
   },
   "colors": {
-    "primary": "#0F766E",
-    "light": "#63C7B7",
-    "dark": "#115E59"
+    "primary": "#355E55",
+    "light": "#A6BDB5",
+    "dark": "#294F46"
   },
   "appearance": {
     "default": "light"
@@ -210,8 +210,8 @@
   ],
   "background": {
     "color": {
-      "light": "#FAFAF9",
-      "dark": "#141718"
+      "light": "#FCFCFB",
+      "dark": "#111214"
     }
   },
   "fonts": {

@@ -1,13 +1,22 @@
 # Product interface design
 
 The interface should feel like a precise drawing workspace: neutral surfaces,
-restrained teal accents, readable typography, and diagrams that carry the visual
+restrained sage accents, readable typography, and diagrams that carry the visual
 identity. Product artifacts deserve more attention than decorative UI.
+
+## Explicit user constraint
+
+The user strictly prohibits designs that look like generic AI-generated UI.
+Do not use neon or glowing backgrounds, decorative gradients, repeated pill
+badges, fake dashboards, gratuitous numbered cards, or oversized decorative
+headlines. Use real product artifacts, intentional typography and clear controls.
+A palette change alone does not satisfy the requested redesign. Inspect the
+rendered page: document-framework chrome and missing MDX elements count as bugs.
 
 ## Surfaces
 
 - `docs/index.mdx` and `docs/zh/index.mdx`: matching product landing pages. Use
-  Mintlify custom mode, one visible H1, a real rendered diagram, one primary
+  Mintlify mint theme and custom mode, one visible H1, a real rendered diagram, one primary
   action, and explicit documentation, gallery, and language links.
 - `docs/gallery.mdx`: consistent artifact frames, compact captions, and clear
   links to editable examples.
@@ -22,8 +31,8 @@ identity. Product artifacts deserve more attention than decorative UI.
 
 ## Composition
 
-Use neutral paper (`#FAFAF9`) and graphite (`#141718`) as the documentation
-surfaces, with teal reserved for actions, selection, and small orientation cues.
+Use neutral paper (`#FCFCFB`) and graphite (`#111214`) as the documentation
+surfaces, with sage reserved for small orientation cues. Primary actions use graphite or off-white.
 Do not tint every surface green. Exported diagram artwork retains its original
 colors in both interface themes.
 

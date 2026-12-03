@@ -132,6 +132,13 @@
       "png": [
         "docs/assets/architecture-deployment-view.png"
       ]
+    },
+    {
+      "source": "docs/assets/product-workflow.yaml",
+      "svg": "docs/assets/product-workflow.svg",
+      "png": [
+        "docs/assets/product-workflow.png"
+      ]
     }
   ],
   "excluded": {
