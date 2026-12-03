@@ -162,3 +162,5 @@ To reproduce the iso-topology path, use a
 [pinned installation](/getting-started/01-install), then follow the
 [agent workflow](/agent/workflow). To compare another model, version or task set,
 record a new cohort rather than silently merging it into these results.
+
+For a broader documentation-based shortlist, see [choosing an open-source architecture diagram tool](../guides/open-source-architecture-diagram-tools.md). That guide is separate from these measured tasks.

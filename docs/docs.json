@@ -40,6 +40,7 @@
                 "group": "Start here",
                 "pages": [
                   "index",
+                  "guides/open-source-architecture-diagram-tools",
                   "getting-started/00-onboarding",
                   "quickstart",
                   "getting-started/01-install",
@@ -144,6 +145,7 @@
                 "group": "从这里开始",
                 "pages": [
                   "zh/index",
+                  "zh/guides/open-source-architecture-diagram-tools",
                   "zh/getting-started/00-onboarding",
                   "zh/quickstart",
                   "zh/getting-started/01-install"

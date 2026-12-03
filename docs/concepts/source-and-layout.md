@@ -38,3 +38,5 @@ Render again when publishing: Studio autosave does not refresh an earlier export
 directory. Keep the authoring file distinct from the generated `topology.yaml` copy.
 
 [Studio guide](../guides/studio.md) · [Agent workflow](../agent/workflow.md)
+
+Choosing between tools first? See [open-source architecture diagram workflows](../guides/open-source-architecture-diagram-tools.md).
