@@ -65,6 +65,7 @@
               {
                 "group": "Find an answer",
                 "pages": [
+                  "guides/choose-architecture-view",
                   "guides/architecture-diagrams-from-code",
                   "guides/keep-diagram-views-consistent",
                   "guides/current-and-target-architecture",
@@ -165,6 +166,7 @@
                   "zh/guides/studio",
                   "zh/guides/edit-ai-generated-diagrams",
                   "zh/guides/troubleshooting",
+                  "zh/guides/choose-architecture-view",
                   "zh/guides/architecture-diagrams-from-code",
                   "zh/guides/keep-diagram-views-consistent",
                   "zh/guides/current-and-target-architecture",

@@ -118,6 +118,20 @@
       "png": [
         "docs/assets/architecture-target.png"
       ]
+    },
+    {
+      "source": "docs/assets/architecture-container-view.yaml",
+      "svg": "docs/assets/architecture-container-view.svg",
+      "png": [
+        "docs/assets/architecture-container-view.png"
+      ]
+    },
+    {
+      "source": "docs/assets/architecture-deployment-view.yaml",
+      "svg": "docs/assets/architecture-deployment-view.svg",
+      "png": [
+        "docs/assets/architecture-deployment-view.png"
+      ]
     }
   ],
   "excluded": {

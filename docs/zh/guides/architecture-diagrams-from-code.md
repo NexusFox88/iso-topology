@@ -68,3 +68,5 @@ isotopo serve architecture.yaml
 应用代码变化时，在同一个评审中更新证据记录和图源，并由了解该部分系统的人确认关系。保留检查版本和未决问题，下一位贡献者才能接着维护。
 
 [开源工具选型](./open-source-architecture-diagram-tools.md) · [本地渲染与数据边界](./local-rendering-and-data.md) · [Agent 工作流](../../agent/workflow.md)
+
+若尚未分清逻辑应用与部署实例，可先[选择架构视图](./choose-architecture-view.md)，再让 Agent 开始构图。

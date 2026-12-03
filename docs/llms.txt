@@ -31,6 +31,7 @@
 - [Replicas and annotations](https://iso-topology.mintlify.site/getting-started/04-replicas-annotations.md): Add stacked replicas, explanatory callouts, and an isometric grid.
 - [Export and publish a diagram](https://iso-topology.mintlify.site/getting-started/05-publishing.md): Publish static SVG, create PNG snapshots, and keep the editable source with the image.
 - [Architecture diagrams from code: an evidence-first workflow](https://iso-topology.mintlify.site/guides/architecture-diagrams-from-code.md): Turn repository evidence into an editable architecture diagram. Separate code analysis, architectural decisions, and rendering instead of assuming automatic reverse engineering.
+- [C4, deployment, or request-flow diagram?](https://iso-topology.mintlify.site/guides/choose-architecture-view.md): Choose a system context, container, deployment, or request-flow view. Compare two editable Report service sketches and understand where iso-topology fits alongside Structurizr and Mermaid.
 - [Choose D2, YAML, or JSON](https://iso-topology.mintlify.site/guides/choose-format.md): Choose a source format for graph authoring, visual editing, programmatic generation, and the agent repair loop.
 - [Connect nodes, ports, and routes](https://iso-topology.mintlify.site/guides/connections.md): Choose connector routing, add labels and ports, and understand explicit waypoint constraints.
 - [Current vs target architecture diagrams](https://iso-topology.mintlify.site/guides/current-and-target-architecture.md): Compare an illustrative current architecture with a proposed target using editable YAML, stable component IDs, a change-record template, and explicit migration questions.
@@ -62,6 +63,7 @@
 - [安装与版本选择](https://iso-topology.mintlify.site/zh/getting-started/01-install.md): 安装本地 CLI 和 MCP 服务，配置 Go 二进制路径，理解 main 与标签版本。
 - [从代码生成架构图：先找依据，再建立可编辑模型](https://iso-topology.mintlify.site/zh/guides/architecture-diagrams-from-code.md): 区分代码分析、架构建模和图像渲染，用文件与符号依据指导 Agent 生成可维护的架构图，避免把渲染工具误当自动反向工程工具。
 - [选择格式、安排布局并检查结果](https://iso-topology.mintlify.site/zh/guides/build.md): 用 YAML、布局模式、分组、端口和主题完成常见架构图任务。
+- [C4 容器图、部署图、请求流程图，该画哪一种？](https://iso-topology.mintlify.site/zh/guides/choose-architecture-view.md): 按问题选择系统上下文、容器、部署或请求交互视图，用两份可编辑 Report 服务图源理解逻辑元素与部署实例，并明确 iso-topology 的适用边界。
 - [当前架构与目标架构怎么画](https://iso-topology.mintlify.site/zh/guides/current-and-target-architecture.md): 用可编辑 YAML 对照当前架构与提议目标，保留组件 ID，记录事实依据、决策状态和迁移待验证项，附图源与变更记录模板。
 - [AI 画完的架构图，怎样继续手动编辑和交给 Agent 修改？](https://iso-topology.mintlify.site/zh/guides/edit-ai-generated-diagrams.md): 用真实 Agent 与浏览器操作展示四阶段图源交接：生成、加缓存、界面改名、Agent 加 Worker。附视频、YAML 下载和复现步骤。
 - [多张架构图如何保持一致：共享清单与 CI 生成](https://iso-topology.mintlify.site/zh/guides/keep-diagram-views-consistent.md): 用同一份组件清单生成请求图和管理关系图，检测图源漂移，再通过 GitHub Actions 更新两张 SVG。附可运行示例与编辑边界。
