@@ -116,5 +116,23 @@
       "docs/assets/first-diagram.svg": "260c94d840b8708bacc887116bc0d61621bf88d16f2e913604545f1466b0899f"
     },
     "connectors": 2
+  },
+  {
+    "source": "docs/assets/kubernetes-request.yaml",
+    "source_sha256": "7b81647a343f9fe300232fffd261f3a2d3e5b3c96d75ea73eee1a879624a4266",
+    "files_sha256": {
+      "docs/assets/kubernetes-request.png": "1b68edbef6246b2e3bfe3fcfa2379f4a417b59145561d9ffa3b77fb57886374c",
+      "docs/assets/kubernetes-request.svg": "ebcd9beafb0d9296357349f6d6b9cacda4b5dc1b5dc46ccb2b8439b98ac9ceb1"
+    },
+    "connectors": 3
+  },
+  {
+    "source": "docs/assets/kubernetes-ownership.yaml",
+    "source_sha256": "d8627472cdb15028e5db100125ae8e106fecf6a755f4c9b93f7ba250aac7467e",
+    "files_sha256": {
+      "docs/assets/kubernetes-ownership.png": "32f7aec5b7f134e0a0592fd5f810dc8e5f12dce0c078385640f835f686345e45",
+      "docs/assets/kubernetes-ownership.svg": "a7a8af37d42538e027e8572e4fcbfc0300dbffde89817d39f9b52174aec58264"
+    },
+    "connectors": 3
   }
 ]

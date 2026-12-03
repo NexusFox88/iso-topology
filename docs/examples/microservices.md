@@ -47,3 +47,5 @@ Render with `--layout elk` and compare the resulting routes; the best arrangemen
 ```
 
 For your edited copy, substitute its path. Compare the top-down and isometric views, inspect remaining diagnostics, and verify the intended relationship directions. See [quality checks](../guides/quality.md) and [publishing](../getting-started/05-publishing.md).
+
+For Kubernetes workloads, use the [two-view Kubernetes example](./kubernetes-architecture.md) to separate request routing from controller ownership.

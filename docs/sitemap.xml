@@ -37,6 +37,9 @@
     <loc>https://iso-topology.mintlify.site/examples/clickhouse-architecture</loc>
   </url>
   <url>
+    <loc>https://iso-topology.mintlify.site/examples/kubernetes-architecture</loc>
+  </url>
+  <url>
     <loc>https://iso-topology.mintlify.site/examples/langchain-agent-architecture</loc>
   </url>
   <url>
@@ -143,6 +146,9 @@
   </url>
   <url>
     <loc>https://iso-topology.mintlify.site/reference/shapes-geometry</loc>
+  </url>
+  <url>
+    <loc>https://iso-topology.mintlify.site/zh/examples/kubernetes-architecture</loc>
   </url>
   <url>
     <loc>https://iso-topology.mintlify.site/zh/getting-started/00-onboarding</loc>

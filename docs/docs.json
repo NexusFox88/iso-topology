@@ -83,6 +83,7 @@
                 "pages": [
                   "gallery",
                   "examples/microservices",
+                  "examples/kubernetes-architecture",
                   "examples/clickhouse-architecture",
                   "examples/langchain-agent-architecture",
                   "examples/rag-pipeline",
@@ -158,6 +159,7 @@
                 "group": "完成常见任务",
                 "pages": [
                   "zh/guides/build",
+                  "zh/examples/kubernetes-architecture",
                   "zh/guides/studio",
                   "zh/guides/edit-ai-generated-diagrams",
                   "zh/guides/troubleshooting",
