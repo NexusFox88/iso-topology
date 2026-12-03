@@ -9,6 +9,14 @@ Start with the question closest to your task. Each answer links to the maintaine
 
 Yes. Connect the local MCP server or let a shell-capable agent use the CLI. The engine exposes supported fields and structured feedback. [AI quickstart](../getting-started/00-onboarding.md).
 
+## Can I generate an architecture diagram from a code repository?
+
+An agent can inspect the repository and author a model, then use iso-topology to validate and render it. The renderer does not automatically reverse-engineer arbitrary application code. [Repository-to-diagram workflow](./architecture-diagrams-from-code.md).
+
+## Does local rendering mean my AI client never uploads data?
+
+No. The renderer and local MCP transport are separate from the AI client and its model provider. [Local rendering, offline use and data boundaries](./local-rendering-and-data.md).
+
 ## D2, YAML, or JSON?
 
 D2 is a compact graph input. YAML is recommended for repair and Studio visual edits. JSON serves programmatic composition. [Choose a format](./choose-format.md).

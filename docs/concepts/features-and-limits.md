@@ -41,6 +41,8 @@ its visual editor. PNG snapshots require a supported external rasterizer such
 as resvg. PDF export also requires external tooling. See
 [publishing](../getting-started/05-publishing.md) for commands and formats.
 
+For offline dependencies and the distinction between local drawing and hosted AI clients, see [local rendering and data boundaries](../guides/local-rendering-and-data.md).
+
 ## Limits to check before publishing
 
 - The output is a fixed isometric or top-down projection, not a freely movable 3D camera.
