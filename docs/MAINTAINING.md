@@ -244,3 +244,13 @@ with authored JSON, the composition script, review evidence, and an integrity ma
 They are explicitly classified in the gallery inventory because a final editorial page
 is not a single native scene render. Both docs gates check source and export hashes
 and the downloadable source archive. See that directory’s README before regenerating.
+
+The editorial article uses absolute URLs on the official origin for its fixed-size
+PNG exports. This avoids an additional direct image-optimizer CDN request while
+keeping the full-resolution original accessible to article importers. Verify the
+actual browser image URLs and loaded state when changing this presentation.
+
+Mintlify returned 404 for the article ZIP path during deployment acceptance. The
+article therefore downloads the reviewed archive from its immutable raw GitHub
+commit URL. Update that URL only after the replacement archive has been committed
+and fetched successfully; the repository check still verifies every ZIP member.

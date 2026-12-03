@@ -1836,7 +1836,7 @@ Explore DuckDB, Databricks, and Snowflake architecture diagrams and a practical 
 
 Project disclosure: This article is part of iso-topology’s project materials. AI was used to draft and edit the text and author the diagram sources and composition script.
 
-![DuckDB, Databricks, and Snowflake in three distinct diagram styles.](/assets/articles/room-to-dream/00-cover.png)
+![DuckDB, Databricks, and Snowflake in three distinct diagram styles.](https://iso-topology.mintlify.site/assets/articles/room-to-dream/00-cover.png)
 
 *Three platforms, three architectural questions. All illustrations have editable source files.*
 
@@ -1848,7 +1848,7 @@ Recent DuckDB, Databricks, and Snowflake announcements offer concrete reasons to
 
 ## DuckDB: where should the query run?
 
-![A warm paper DuckDB diagram connecting files to local analysis and an alternative Athena preview route.](/assets/articles/room-to-dream/01-duckdb.png)
+![A warm paper DuckDB diagram connecting files to local analysis and an alternative Athena preview route.](https://iso-topology.mintlify.site/assets/articles/room-to-dream/01-duckdb.png)
 
 *DuckDB: an exploratory sketch. The dashed path represents an alternative execution option, not an automatic migration or a mandatory deployment step.*
 
@@ -1860,7 +1860,7 @@ The dashed branch makes that choice visible. Where would the data live? Which id
 
 ## Databricks: how does data become an application?
 
-![A dark Databricks diagram with governed-data and model-lifecycle platforms leading to model serving.](/assets/articles/room-to-dream/02-databricks.png)
+![A dark Databricks diagram with governed-data and model-lifecycle platforms leading to model serving.](https://iso-topology.mintlify.site/assets/articles/room-to-dream/02-databricks.png)
 
 *Databricks: responsibilities grouped into a data foundation, a model lifecycle, and application delivery. Group membership does not specify every internal execution step.*
 
@@ -1874,7 +1874,7 @@ The dark platforms and coral modules help distinguish responsibilities. A review
 
 ## Snowflake: who gets to ask the question?
 
-![A blue Snowflake diagram connecting business data through approved views to BI, a read-only agent, and query history.](/assets/articles/room-to-dream/03-snowflake.png)
+![A blue Snowflake diagram connecting business data through approved views to BI, a read-only agent, and query history.](https://iso-topology.mintlify.site/assets/articles/room-to-dream/03-snowflake.png)
 
 *Snowflake: a conceptual data-consumption model. Arrows express logical relationships; actual permissions, query execution, and auditing must be implemented separately.*
 
@@ -1886,7 +1886,7 @@ In this conceptual design, an approved-view layer makes the access decision visi
 
 ## The next edit needs a complete build
 
-![Before and after diagrams retain the same data and BI layout while adding a read-only agent branch.](/assets/articles/room-to-dream/04-next-edit.png)
+![Before and after diagrams retain the same data and BI layout while adding a read-only agent branch.](https://iso-topology.mintlify.site/assets/articles/room-to-dream/04-next-edit.png)
 
 *A bounded revision: preserve the reporting path and introduce one new consumer. Stable positions and scale make the change easier to inspect.*
 
@@ -1918,7 +1918,7 @@ A polished diagram can still hold an unfinished idea. Share its source, and some
 
 ## Get the editable sources
 
-[Download all five illustrations and sources](/assets/articles/room-to-dream/sources.zip) · [Browse the scene JSON and composition script](https://github.com/NexusFox88/iso-topology/tree/main/tools/gen-doc-images/editorial/room-to-dream) · [Open the local editing workflow](/guides/studio)
+[Download all five illustrations and sources](https://raw.githubusercontent.com/NexusFox88/iso-topology/bedffa850a22ff3cbcef006b15bdf9f8f7877d65/docs/assets/articles/room-to-dream/sources.zip) · [Browse the scene JSON and composition script](https://github.com/NexusFox88/iso-topology/tree/main/tools/gen-doc-images/editorial/room-to-dream) · [Open the local editing workflow](/guides/studio)
 
 The source directory records the renderer revision, font requirements, rebuild command, and the scope of the reproducibility check.
 
