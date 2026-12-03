@@ -7,10 +7,11 @@
 
 <h1 align="center">架构看得见。<br>源码留得住。</h1>
 
-<p align="center">用代码生成等距架构图。<br>让 Agent 起稿，由你打磨。</p>
+<p align="center">开源架构图工具，图源随代码维护。<br>等距或俯视，让 Agent 与你继续编辑。</p>
 
 <p align="center">
-  <a href="https://iso-topology.mintlify.site/zh/getting-started/00-onboarding"><strong>从 AI Agent 开始</strong></a> ·
+  <a href="https://nexusfox88.github.io/iso-topology/"><strong>免安装试用</strong></a> ·
+  <a href="https://iso-topology.mintlify.site/zh/getting-started/00-onboarding">从 AI Agent 开始</a> ·
   <a href="https://iso-topology.mintlify.site/zh/quickstart">使用命令行</a> ·
   <a href="https://iso-topology.mintlify.site/gallery">浏览案例</a> ·
   <a href="README.md">English</a>
@@ -20,17 +21,29 @@
 
 <p align="center"><sub>ClickHouse 分析架构 · 由 iso-topology 渲染 · <a href="samples/topology/clickhouse-hub/input.yaml">完整源码</a></sub></p>
 
-**iso-topology 将 D2、YAML 或 JSON 转换为等距 SVG 架构图。**
-让 Agent 描述系统，在本地 Studio 调整细节，再把图的源码与项目代码一起提交。
-Go CLI、库和七个 MCP 工具共用同一套渲染引擎。
+**iso-topology 是开源架构图工具，可将 D2、YAML 或 JSON 转为等距或俯视 SVG。**
+自己编写图源，或让 Agent 起稿，再用本地 Studio 调整 YAML，与项目代码一起维护。
+Go CLI、库、浏览器演示和七个 MCP 工具共用同一套渲染引擎。
 
 - **源码属于你。** 文本文件、本地 SVG 渲染，以及可在 Git 中审查的修改。
 - **Agent 能检查自己的结果。** 查询能力、读取结构化诊断、修复源码、查看整图和局部预览。
 - **细节可以继续打磨。** 自动布局生成初稿，分组、主题、路由和可视化编辑完成后续调整。
 
+## 从你的任务开始
+
+| 你想做什么 | 入口 |
+| --- | --- |
+| 不安装软件，先改一张图 | [浏览器演示](https://nexusfox88.github.io/iso-topology/)：修改模板，下载 YAML 与 SVG；无需账号或模型 API Key |
+| 选择合适的开源架构图工具 | [工作流选型指南](https://iso-topology.mintlify.site/zh/guides/open-source-architecture-diagram-tools)：画布、文本图与 C4 模型的区别 |
+| 根据代码仓库整理架构图 | [从代码到架构图](https://iso-topology.mintlify.site/zh/guides/architecture-diagrams-from-code)：先确认依据，再建模和渲染 |
+| 让 README 图片跟随图源更新 | [可运行的 CI 示例](https://github.com/NexusFox88/iso-topology-diagrams-example)：修改图源、审阅 SVG、合并后更新 |
+
+浏览器演示支持最多 40 个节点、64 KiB 的 YAML 图源，首次压缩引擎下载约 9 MB。
+完整编辑流程使用本地 Studio。[本地渲染与数据边界](https://iso-topology.mintlify.site/zh/guides/local-rendering-and-data)。
+
 ## 从 Agent 开始
 
-需要 **Go 1.25+** 和支持 MCP 的客户端。安装工具：
+使用支持 MCP 的客户端，配合[预编译 CLI/MCP 二进制](https://iso-topology.mintlify.site/getting-started/01-install#prebuilt-cli-and-mcp-server-no-go-required)（无需 Go），或用 **Go 1.25+** 构建当前文档版本：
 
 ```bash
 go install github.com/MarkovWangRR/iso-topology/cmd/isotopo@main
