@@ -17,7 +17,9 @@ rendered page: document-framework chrome and missing MDX elements count as bugs.
 
 - `docs/index.mdx` and `docs/zh/index.mdx`: matching product landing pages. Use
   Mintlify mint theme and custom mode, one visible H1, a real rendered diagram, one primary
-  action, and explicit documentation, gallery, and language links.
+  action, and the shared native navigation. Do not add a second homepage menu
+  or language switcher. Keep Overview separate from Documentation; selected
+  navigation must match the rendered page after client-side transitions.
 - `docs/gallery.mdx`: consistent artifact frames, compact captions, and clear
   links to editable examples.
 - `playground/`: a focused browser workbench. Keep scene selection, editing,
