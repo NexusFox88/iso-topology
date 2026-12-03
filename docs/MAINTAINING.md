@@ -220,3 +220,18 @@ original SVG in the reporting previewer as well as a browser. The native Codex
 window may be unavailable to automation; document that limitation explicitly.
 Historical evaluation images remain immutable evidence and are reviewed as
 recorded output, not silently replaced by current renderer output.
+
+### Keep published diagrams current
+
+Documentation pages show isometric diagrams only. Top-down captures produced
+under the ignored review directory are internal routing acceptance evidence;
+do not add them as published alternatives or projection tabs.
+
+When updating documentation for a renderer release, regenerate all maintained
+images with `go run ./tools/gen-doc-images -review tmp/docs-images`, inspect the
+review captures, and run the docs gate. Commit any resulting SVG, PNG and
+`docs/assets/diagrams.json` changes together. If the renderer produces identical
+bytes, preserve those assets: a release need not change isometric output.
+Update the verified release reference in `docs/gallery.mdx` and
+`docs/zh/guides/build.md` only after checking every maintained example. Verify
+the deployed images against the committed artifacts after Mintlify publishes.

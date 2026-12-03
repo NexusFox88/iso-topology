@@ -17,6 +17,8 @@ isotopo serve input.yaml
 
 修改一个标签，确认图更新和源文件保存，再逐步增加复杂度。
 
+文档样例统一展示等距图。全部 20 张维护样例已使用 [v0.17.1](https://github.com/NexusFox88/iso-topology/releases/tag/v0.17.1) 重新生成并校验；可在[样例库](/gallery)查看成图，在[图源记录](/assets/diagrams.json)核对源文件与图片的哈希。
+
 ## 选择布局
 
 | 意图 | 写法 |
