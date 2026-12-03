@@ -82,6 +82,9 @@
     <loc>https://iso-topology.mintlify.site/guides/connections</loc>
   </url>
   <url>
+    <loc>https://iso-topology.mintlify.site/guides/current-and-target-architecture</loc>
+  </url>
+  <url>
     <loc>https://iso-topology.mintlify.site/guides/edit-ai-generated-diagrams</loc>
   </url>
   <url>
@@ -164,6 +167,9 @@
   </url>
   <url>
     <loc>https://iso-topology.mintlify.site/zh/guides/build</loc>
+  </url>
+  <url>
+    <loc>https://iso-topology.mintlify.site/zh/guides/current-and-target-architecture</loc>
   </url>
   <url>
     <loc>https://iso-topology.mintlify.site/zh/guides/edit-ai-generated-diagrams</loc>

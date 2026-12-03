@@ -134,5 +134,23 @@
       "docs/assets/kubernetes-ownership.svg": "a7a8af37d42538e027e8572e4fcbfc0300dbffde89817d39f9b52174aec58264"
     },
     "connectors": 3
+  },
+  {
+    "source": "docs/assets/architecture-current.yaml",
+    "source_sha256": "58948e699805835f684ce7c71ea846fc74fbbf6531c9c2d921c5d0c4aad92db2",
+    "files_sha256": {
+      "docs/assets/architecture-current.png": "cd9bc65678a0cbca3bb57e66722c5dbcca94c1432f72bb8125281ee8ffc84c91",
+      "docs/assets/architecture-current.svg": "002f0d9332a58f281b96ea2290ca8aa757845799c9e0a096836227796cc98077"
+    },
+    "connectors": 2
+  },
+  {
+    "source": "docs/assets/architecture-target.yaml",
+    "source_sha256": "28e6989971ca257de3609a469dfc71d9aba39e7e2f1c59145cdeadb70881bb1f",
+    "files_sha256": {
+      "docs/assets/architecture-target.png": "3e376f7e1763e0993edb0079a648b8750f4443b3bd1c8b1eae55f831a849e7c9",
+      "docs/assets/architecture-target.svg": "ea6de0fb22b14eea683824b893d55ffdbbbe1e718ae8d64618726a6bd8fa76d8"
+    },
+    "connectors": 4
   }
 ]

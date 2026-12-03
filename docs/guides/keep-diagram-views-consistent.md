@@ -53,3 +53,5 @@ Editing a generated JSON document directly creates a change the generator will o
 Consistency is also narrower than correctness. The views can agree on a Pod that does not exist in your system. Review actual selectors, ownership and state separately; tests for shared labels cannot establish them.
 
 [Edit an AI-generated diagram](./edit-ai-generated-diagrams.mdx) · [Choose a diagram format](./choose-format.md) · [Publish diagrams](../getting-started/05-publishing.md)
+
+If the views describe different points in time, keep their states explicit: [current and target architecture](./current-and-target-architecture.md).

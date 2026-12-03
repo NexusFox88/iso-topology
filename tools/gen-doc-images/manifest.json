@@ -104,6 +104,20 @@
       "png": [
         "docs/assets/kubernetes-ownership.png"
       ]
+    },
+    {
+      "source": "docs/assets/architecture-current.yaml",
+      "svg": "docs/assets/architecture-current.svg",
+      "png": [
+        "docs/assets/architecture-current.png"
+      ]
+    },
+    {
+      "source": "docs/assets/architecture-target.yaml",
+      "svg": "docs/assets/architecture-target.svg",
+      "png": [
+        "docs/assets/architecture-target.png"
+      ]
     }
   ],
   "excluded": {
