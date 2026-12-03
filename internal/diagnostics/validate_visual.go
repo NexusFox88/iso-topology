@@ -5,9 +5,9 @@ import (
 	"math"
 	"strings"
 
-	model "github.com/MarkovWangRR/iso-topology/internal/model"
-	"github.com/MarkovWangRR/iso-topology/internal/style"
-	"github.com/MarkovWangRR/iso-topology/internal/typography"
+	model "github.com/NexusFox88/iso-topology/internal/model"
+	"github.com/NexusFox88/iso-topology/internal/style"
+	"github.com/NexusFox88/iso-topology/internal/typography"
 )
 
 func ContrastRatio(l1, l2 float64) float64 {

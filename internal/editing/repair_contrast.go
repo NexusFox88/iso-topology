@@ -3,9 +3,9 @@ package editing
 import (
 	"math"
 
-	"github.com/MarkovWangRR/iso-topology/internal/diagnostics"
-	model "github.com/MarkovWangRR/iso-topology/internal/model"
-	"github.com/MarkovWangRR/iso-topology/internal/style"
+	"github.com/NexusFox88/iso-topology/internal/diagnostics"
+	model "github.com/NexusFox88/iso-topology/internal/model"
+	"github.com/NexusFox88/iso-topology/internal/style"
 )
 
 // repairContrast is the issue #8 auto-repair pass: for any labelled part whose

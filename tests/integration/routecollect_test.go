@@ -8,13 +8,13 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/MarkovWangRR/iso-topology/internal/d2input"
-	"github.com/MarkovWangRR/iso-topology/internal/geometry"
-	"github.com/MarkovWangRR/iso-topology/internal/input"
-	model "github.com/MarkovWangRR/iso-topology/internal/model"
-	"github.com/MarkovWangRR/iso-topology/internal/render"
-	"github.com/MarkovWangRR/iso-topology/internal/routing"
-	scenepkg "github.com/MarkovWangRR/iso-topology/internal/scene"
+	"github.com/NexusFox88/iso-topology/internal/d2input"
+	"github.com/NexusFox88/iso-topology/internal/geometry"
+	"github.com/NexusFox88/iso-topology/internal/input"
+	model "github.com/NexusFox88/iso-topology/internal/model"
+	"github.com/NexusFox88/iso-topology/internal/render"
+	"github.com/NexusFox88/iso-topology/internal/routing"
+	scenepkg "github.com/NexusFox88/iso-topology/internal/scene"
 )
 
 // walkSampleDocs loads every samples/{node,topology}/<name> input through the

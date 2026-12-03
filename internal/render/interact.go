@@ -1,14 +1,14 @@
 package render
 
 import (
-	"github.com/MarkovWangRR/iso-topology/internal/geometry"
-	layoutpkg "github.com/MarkovWangRR/iso-topology/internal/layout"
-	modelpkg "github.com/MarkovWangRR/iso-topology/internal/model"
-	"github.com/MarkovWangRR/iso-topology/internal/routing"
-	scenepkg "github.com/MarkovWangRR/iso-topology/internal/scene"
-	"github.com/MarkovWangRR/iso-topology/internal/style"
-	"github.com/MarkovWangRR/iso-topology/iso25d"
-	"github.com/MarkovWangRR/iso-topology/textmetrics"
+	"github.com/NexusFox88/iso-topology/internal/geometry"
+	layoutpkg "github.com/NexusFox88/iso-topology/internal/layout"
+	modelpkg "github.com/NexusFox88/iso-topology/internal/model"
+	"github.com/NexusFox88/iso-topology/internal/routing"
+	scenepkg "github.com/NexusFox88/iso-topology/internal/scene"
+	"github.com/NexusFox88/iso-topology/internal/style"
+	"github.com/NexusFox88/iso-topology/iso25d"
+	"github.com/NexusFox88/iso-topology/textmetrics"
 )
 
 // PartModel describes one source part after layout resolution. Boxes and

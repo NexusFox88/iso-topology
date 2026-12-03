@@ -1,7 +1,7 @@
 package diagnostics
 
 import (
-	model "github.com/MarkovWangRR/iso-topology/internal/model"
+	model "github.com/NexusFox88/iso-topology/internal/model"
 )
 
 // IssueDiff summarises what changed between two Validate calls.

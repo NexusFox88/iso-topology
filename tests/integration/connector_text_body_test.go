@@ -9,14 +9,14 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/MarkovWangRR/iso-topology/internal/engine"
-	"github.com/MarkovWangRR/iso-topology/internal/geometry"
-	model "github.com/MarkovWangRR/iso-topology/internal/model"
-	"github.com/MarkovWangRR/iso-topology/internal/render"
-	"github.com/MarkovWangRR/iso-topology/internal/routing"
-	scenepkg "github.com/MarkovWangRR/iso-topology/internal/scene"
-	"github.com/MarkovWangRR/iso-topology/internal/typography"
-	"github.com/MarkovWangRR/iso-topology/iso25d"
+	"github.com/NexusFox88/iso-topology/internal/engine"
+	"github.com/NexusFox88/iso-topology/internal/geometry"
+	model "github.com/NexusFox88/iso-topology/internal/model"
+	"github.com/NexusFox88/iso-topology/internal/render"
+	"github.com/NexusFox88/iso-topology/internal/routing"
+	scenepkg "github.com/NexusFox88/iso-topology/internal/scene"
+	"github.com/NexusFox88/iso-topology/internal/typography"
+	"github.com/NexusFox88/iso-topology/iso25d"
 )
 
 func connectorBodyTestInfos(parts []iso25d.CompositePart) []scenepkg.PartInfo {

@@ -8,14 +8,14 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/MarkovWangRR/iso-topology/internal/d2input"
-	"github.com/MarkovWangRR/iso-topology/internal/diagnostics"
-	"github.com/MarkovWangRR/iso-topology/internal/geometry"
-	"github.com/MarkovWangRR/iso-topology/internal/input"
-	model "github.com/MarkovWangRR/iso-topology/internal/model"
-	"github.com/MarkovWangRR/iso-topology/internal/render"
-	"github.com/MarkovWangRR/iso-topology/internal/routing"
-	"github.com/MarkovWangRR/iso-topology/yamledit"
+	"github.com/NexusFox88/iso-topology/internal/d2input"
+	"github.com/NexusFox88/iso-topology/internal/diagnostics"
+	"github.com/NexusFox88/iso-topology/internal/geometry"
+	"github.com/NexusFox88/iso-topology/internal/input"
+	model "github.com/NexusFox88/iso-topology/internal/model"
+	"github.com/NexusFox88/iso-topology/internal/render"
+	"github.com/NexusFox88/iso-topology/internal/routing"
+	"github.com/NexusFox88/iso-topology/yamledit"
 	yaml "gopkg.in/yaml.v3"
 )
 

@@ -5,12 +5,12 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/MarkovWangRR/iso-topology/internal/catalog"
-	"github.com/MarkovWangRR/iso-topology/internal/diagnostics"
-	"github.com/MarkovWangRR/iso-topology/internal/input"
-	"github.com/MarkovWangRR/iso-topology/internal/layout"
-	scenepkg "github.com/MarkovWangRR/iso-topology/internal/scene"
-	"github.com/MarkovWangRR/iso-topology/iso25d"
+	"github.com/NexusFox88/iso-topology/internal/catalog"
+	"github.com/NexusFox88/iso-topology/internal/diagnostics"
+	"github.com/NexusFox88/iso-topology/internal/input"
+	"github.com/NexusFox88/iso-topology/internal/layout"
+	scenepkg "github.com/NexusFox88/iso-topology/internal/scene"
+	"github.com/NexusFox88/iso-topology/iso25d"
 )
 
 // reversedScene lists three diagonal boxes FRONT-most first — the

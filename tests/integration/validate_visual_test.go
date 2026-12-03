@@ -5,9 +5,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/MarkovWangRR/iso-topology/internal/diagnostics"
-	model "github.com/MarkovWangRR/iso-topology/internal/model"
-	"github.com/MarkovWangRR/iso-topology/internal/style"
+	"github.com/NexusFox88/iso-topology/internal/diagnostics"
+	model "github.com/NexusFox88/iso-topology/internal/model"
+	"github.com/NexusFox88/iso-topology/internal/style"
 )
 
 func ptr64(f float64) *float64 { return &f }

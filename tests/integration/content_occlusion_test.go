@@ -4,10 +4,10 @@ import (
 	"math"
 	"testing"
 
-	"github.com/MarkovWangRR/iso-topology/internal/diagnostics"
-	"github.com/MarkovWangRR/iso-topology/internal/input"
-	model "github.com/MarkovWangRR/iso-topology/internal/model"
-	"github.com/MarkovWangRR/iso-topology/internal/scene"
+	"github.com/NexusFox88/iso-topology/internal/diagnostics"
+	"github.com/NexusFox88/iso-topology/internal/input"
+	model "github.com/NexusFox88/iso-topology/internal/model"
+	"github.com/NexusFox88/iso-topology/internal/scene"
 )
 
 func TestPersonLabelOcclusionUsesRenderedBottomLabel(t *testing.T) {

@@ -4,9 +4,9 @@ import (
 	"math"
 	"slices"
 
-	"github.com/MarkovWangRR/iso-topology/internal/geometry"
-	model "github.com/MarkovWangRR/iso-topology/internal/model"
-	"github.com/MarkovWangRR/iso-topology/internal/typography"
+	"github.com/NexusFox88/iso-topology/internal/geometry"
+	model "github.com/NexusFox88/iso-topology/internal/model"
+	"github.com/NexusFox88/iso-topology/internal/typography"
 )
 
 // ConnectorTypography is available only when the complete label binds to an

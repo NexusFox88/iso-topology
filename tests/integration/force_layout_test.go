@@ -3,8 +3,8 @@ package integration_test
 import (
 	"testing"
 
-	"github.com/MarkovWangRR/iso-topology/internal/diagnostics"
-	"github.com/MarkovWangRR/iso-topology/internal/layout"
+	"github.com/NexusFox88/iso-topology/internal/diagnostics"
+	"github.com/NexusFox88/iso-topology/internal/layout"
 )
 
 // Graph-class detection must route cyclic graphs to the force-directed placer

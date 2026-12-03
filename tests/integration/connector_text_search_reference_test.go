@@ -5,8 +5,8 @@ import (
 	"slices"
 	"sort"
 
-	"github.com/MarkovWangRR/iso-topology/internal/geometry"
-	"github.com/MarkovWangRR/iso-topology/internal/routing"
+	"github.com/NexusFox88/iso-topology/internal/geometry"
+	"github.com/NexusFox88/iso-topology/internal/routing"
 )
 
 // Frozen pre-index search: independent differential reference for candidate

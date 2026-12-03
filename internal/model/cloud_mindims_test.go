@@ -3,10 +3,10 @@ package isotopo_test
 import (
 	"testing"
 
-	"github.com/MarkovWangRR/iso-topology/internal/input"
-	"github.com/MarkovWangRR/iso-topology/internal/layout"
-	model "github.com/MarkovWangRR/iso-topology/internal/model"
-	scenepkg "github.com/MarkovWangRR/iso-topology/internal/scene"
+	"github.com/NexusFox88/iso-topology/internal/input"
+	"github.com/NexusFox88/iso-topology/internal/layout"
+	model "github.com/NexusFox88/iso-topology/internal/model"
+	scenepkg "github.com/NexusFox88/iso-topology/internal/scene"
 )
 
 func TestCloudFootprintReservesRenderedFloor(t *testing.T) {

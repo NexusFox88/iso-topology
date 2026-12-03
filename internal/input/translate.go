@@ -4,8 +4,8 @@ import (
 	"sort"
 	"strings"
 
-	model "github.com/MarkovWangRR/iso-topology/internal/model"
-	stylepkg "github.com/MarkovWangRR/iso-topology/internal/style"
+	model "github.com/NexusFox88/iso-topology/internal/model"
+	stylepkg "github.com/NexusFox88/iso-topology/internal/style"
 	"oss.terrastruct.com/d2/d2target"
 )
 

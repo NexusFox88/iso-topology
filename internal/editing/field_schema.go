@@ -4,7 +4,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/MarkovWangRR/iso-topology/internal/catalog"
+	"github.com/NexusFox88/iso-topology/internal/catalog"
 )
 
 // Field is one editable, visually-impactful DSL field — one row of the Studio

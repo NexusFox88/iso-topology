@@ -11,6 +11,15 @@ runtime dependencies beyond what the Go toolchain provides — all
 external libraries (yaml, d2, freetype, …) are pure Go and statically
 linked into the binary.
 
+## Upgrading to v0.17.0
+
+v0.17.0 is the first release using `github.com/NexusFox88/iso-topology` as the
+Go module path. For an existing Go application, update the module prefix in
+imports and `go.mod`, including `/iso25d` and `/yamledit` imports, then run
+`go mod tidy` and your application tests. Reinstall the CLI and MCP server using
+the commands below. Package names, exported APIs, command names and diagram
+formats are unchanged. Earlier release tags keep their original module identity.
+
 ## Requirements
 
 - **Go 1.25 or later** when building from source or using the Go library. Prebuilt binaries do not require Go.
@@ -59,7 +68,7 @@ supported [rasterizers](/agent/MCP#tools).
 ### A. `go install` (recommended for CLI users)
 
 ```bash
-go install github.com/MarkovWangRR/iso-topology/cmd/isotopo@main
+go install github.com/NexusFox88/iso-topology/cmd/isotopo@main
 ```
 
 Go installs into `go env GOBIN` when set; otherwise it uses the `bin` directory
@@ -111,11 +120,11 @@ Runtime depends on the machine and available cache.
 In another Go project:
 
 ```bash
-go get github.com/MarkovWangRR/iso-topology@main
+go get github.com/NexusFox88/iso-topology@main
 ```
 
 ```go
-import isotopo "github.com/MarkovWangRR/iso-topology"
+import isotopo "github.com/NexusFox88/iso-topology"
 
 func renderScene(yamlBytes []byte) (string, error) {
     doc, err := isotopo.Parse(yamlBytes)

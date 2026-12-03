@@ -4,9 +4,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/MarkovWangRR/iso-topology/internal/catalog"
-	"github.com/MarkovWangRR/iso-topology/internal/editing"
-	"github.com/MarkovWangRR/iso-topology/yamledit"
+	"github.com/NexusFox88/iso-topology/internal/catalog"
+	"github.com/NexusFox88/iso-topology/internal/editing"
+	"github.com/NexusFox88/iso-topology/yamledit"
 )
 
 // TestDeleteContainerCleansRefs locks the E2E-found bugs: deleting a container

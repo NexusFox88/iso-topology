@@ -5,12 +5,12 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/MarkovWangRR/iso-topology/internal/d2input"
-	"github.com/MarkovWangRR/iso-topology/internal/input"
-	"github.com/MarkovWangRR/iso-topology/internal/layout"
-	model "github.com/MarkovWangRR/iso-topology/internal/model"
-	scenepkg "github.com/MarkovWangRR/iso-topology/internal/scene"
-	"github.com/MarkovWangRR/iso-topology/yamledit"
+	"github.com/NexusFox88/iso-topology/internal/d2input"
+	"github.com/NexusFox88/iso-topology/internal/input"
+	"github.com/NexusFox88/iso-topology/internal/layout"
+	model "github.com/NexusFox88/iso-topology/internal/model"
+	scenepkg "github.com/NexusFox88/iso-topology/internal/scene"
+	"github.com/NexusFox88/iso-topology/yamledit"
 )
 
 // dedupIDs returns op ids de-duplicated in first-seen order: a batch must apply

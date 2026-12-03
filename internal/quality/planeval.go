@@ -3,8 +3,8 @@ package quality
 import (
 	"math"
 
-	"github.com/MarkovWangRR/iso-topology/internal/geometry"
-	"github.com/MarkovWangRR/iso-topology/internal/scene"
+	"github.com/NexusFox88/iso-topology/internal/geometry"
+	"github.com/NexusFox88/iso-topology/internal/scene"
 )
 
 // PlanEdgeIssue flags one edge that tunnels through unrelated node footprints.

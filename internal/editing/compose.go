@@ -5,11 +5,11 @@ import (
 	"math"
 	"sort"
 
-	"github.com/MarkovWangRR/iso-topology/internal/diagnostics"
-	"github.com/MarkovWangRR/iso-topology/internal/layout"
-	model "github.com/MarkovWangRR/iso-topology/internal/model"
-	"github.com/MarkovWangRR/iso-topology/internal/quality"
-	"github.com/MarkovWangRR/iso-topology/internal/scene"
+	"github.com/NexusFox88/iso-topology/internal/diagnostics"
+	"github.com/NexusFox88/iso-topology/internal/layout"
+	model "github.com/NexusFox88/iso-topology/internal/model"
+	"github.com/NexusFox88/iso-topology/internal/quality"
+	"github.com/NexusFox88/iso-topology/internal/scene"
 )
 
 const (

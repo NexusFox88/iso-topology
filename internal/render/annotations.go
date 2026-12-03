@@ -5,12 +5,12 @@ import (
 	"math"
 	"strings"
 
-	"github.com/MarkovWangRR/iso-topology/internal/geometry"
-	model "github.com/MarkovWangRR/iso-topology/internal/model"
-	"github.com/MarkovWangRR/iso-topology/internal/routing"
-	"github.com/MarkovWangRR/iso-topology/internal/scene"
-	"github.com/MarkovWangRR/iso-topology/internal/svgdoc"
-	"github.com/MarkovWangRR/iso-topology/textmetrics"
+	"github.com/NexusFox88/iso-topology/internal/geometry"
+	model "github.com/NexusFox88/iso-topology/internal/model"
+	"github.com/NexusFox88/iso-topology/internal/routing"
+	"github.com/NexusFox88/iso-topology/internal/scene"
+	"github.com/NexusFox88/iso-topology/internal/svgdoc"
+	"github.com/NexusFox88/iso-topology/textmetrics"
 )
 
 func injectAnnotations(svg string, anns []*model.Annotation, infos []scene.PartInfo, extraObstacles []geometry.ScreenRect) string {

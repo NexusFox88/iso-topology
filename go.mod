@@ -1,4 +1,4 @@
-module github.com/MarkovWangRR/iso-topology
+module github.com/NexusFox88/iso-topology
 
 go 1.25
 

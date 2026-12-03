@@ -7,9 +7,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/MarkovWangRR/iso-topology/internal/input"
-	"github.com/MarkovWangRR/iso-topology/internal/raster"
-	"github.com/MarkovWangRR/iso-topology/internal/render"
+	"github.com/NexusFox88/iso-topology/internal/input"
+	"github.com/NexusFox88/iso-topology/internal/raster"
+	"github.com/NexusFox88/iso-topology/internal/render"
 )
 
 // TestSVGIntrinsicSize: the chrome fallback screenshots at the SVG's declared

@@ -5,11 +5,11 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/MarkovWangRR/iso-topology/internal/diagnostics"
-	"github.com/MarkovWangRR/iso-topology/internal/input"
-	model "github.com/MarkovWangRR/iso-topology/internal/model"
-	"github.com/MarkovWangRR/iso-topology/internal/typography"
-	"github.com/MarkovWangRR/iso-topology/textmetrics"
+	"github.com/NexusFox88/iso-topology/internal/diagnostics"
+	"github.com/NexusFox88/iso-topology/internal/input"
+	model "github.com/NexusFox88/iso-topology/internal/model"
+	"github.com/NexusFox88/iso-topology/internal/typography"
+	"github.com/NexusFox88/iso-topology/textmetrics"
 )
 
 // TestScreenLabelCJKBoxWidth renders a part whose label is routed to the

@@ -1,10 +1,10 @@
 package layout
 
 import (
-	"github.com/MarkovWangRR/iso-topology/internal/geometry"
-	model "github.com/MarkovWangRR/iso-topology/internal/model"
-	"github.com/MarkovWangRR/iso-topology/internal/scene"
-	scenepkg "github.com/MarkovWangRR/iso-topology/internal/scene"
+	"github.com/NexusFox88/iso-topology/internal/geometry"
+	model "github.com/NexusFox88/iso-topology/internal/model"
+	"github.com/NexusFox88/iso-topology/internal/scene"
+	scenepkg "github.com/NexusFox88/iso-topology/internal/scene"
 )
 
 // ResolvedLayout owns every field the layout solver writes. Rendering and

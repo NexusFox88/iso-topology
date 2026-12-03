@@ -1,10 +1,10 @@
 package scene
 
 import (
-	"github.com/MarkovWangRR/iso-topology/internal/geometry"
-	model "github.com/MarkovWangRR/iso-topology/internal/model"
-	"github.com/MarkovWangRR/iso-topology/internal/style"
-	"github.com/MarkovWangRR/iso-topology/iso25d"
+	"github.com/NexusFox88/iso-topology/internal/geometry"
+	model "github.com/NexusFox88/iso-topology/internal/model"
+	"github.com/NexusFox88/iso-topology/internal/style"
+	"github.com/NexusFox88/iso-topology/iso25d"
 )
 
 // OccPaintRegions caches per-part lowering for one read-only observation. Body

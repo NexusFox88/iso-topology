@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"math"
 
-	model "github.com/MarkovWangRR/iso-topology/internal/model"
-	scenepkg "github.com/MarkovWangRR/iso-topology/internal/scene"
+	model "github.com/NexusFox88/iso-topology/internal/model"
+	scenepkg "github.com/NexusFox88/iso-topology/internal/scene"
 )
 
 // OutDegreeIssues warns when a single part has 5 or more outgoing connectors.

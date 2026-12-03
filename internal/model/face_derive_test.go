@@ -3,8 +3,8 @@ package isotopo_test
 import (
 	"testing"
 
-	model "github.com/MarkovWangRR/iso-topology/internal/model"
-	"github.com/MarkovWangRR/iso-topology/internal/style"
+	model "github.com/NexusFox88/iso-topology/internal/model"
+	"github.com/NexusFox88/iso-topology/internal/style"
 )
 
 // A palette that sets only `top` must render as a flat SHADED box (sides the

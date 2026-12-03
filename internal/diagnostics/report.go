@@ -3,9 +3,9 @@ package diagnostics
 import (
 	"regexp"
 
-	"github.com/MarkovWangRR/iso-topology/internal/quality"
-	"github.com/MarkovWangRR/iso-topology/internal/routing"
-	"github.com/MarkovWangRR/iso-topology/internal/typography"
+	"github.com/NexusFox88/iso-topology/internal/quality"
+	"github.com/NexusFox88/iso-topology/internal/routing"
+	"github.com/NexusFox88/iso-topology/internal/typography"
 )
 
 // Patch is a declarative, machine-applicable DSL edit that clears a defect.

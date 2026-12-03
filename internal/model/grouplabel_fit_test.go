@@ -3,8 +3,8 @@ package isotopo_test
 import (
 	"testing"
 
-	"github.com/MarkovWangRR/iso-topology/internal/layout"
-	model "github.com/MarkovWangRR/iso-topology/internal/model"
+	"github.com/NexusFox88/iso-topology/internal/layout"
+	model "github.com/NexusFox88/iso-topology/internal/model"
 )
 
 // An auto-sized group must grow to fit its own caption: a long label on a

@@ -3,14 +3,14 @@ package isotopo
 import (
 	"strings"
 
-	editing "github.com/MarkovWangRR/iso-topology/internal/editing"
-	engine "github.com/MarkovWangRR/iso-topology/internal/engine"
-	layout "github.com/MarkovWangRR/iso-topology/internal/layout"
-	model "github.com/MarkovWangRR/iso-topology/internal/model"
-	"github.com/MarkovWangRR/iso-topology/internal/raster"
-	render "github.com/MarkovWangRR/iso-topology/internal/render"
-	style "github.com/MarkovWangRR/iso-topology/internal/style"
-	"github.com/MarkovWangRR/iso-topology/iso25d"
+	editing "github.com/NexusFox88/iso-topology/internal/editing"
+	engine "github.com/NexusFox88/iso-topology/internal/engine"
+	layout "github.com/NexusFox88/iso-topology/internal/layout"
+	model "github.com/NexusFox88/iso-topology/internal/model"
+	"github.com/NexusFox88/iso-topology/internal/raster"
+	render "github.com/NexusFox88/iso-topology/internal/render"
+	style "github.com/NexusFox88/iso-topology/internal/style"
+	"github.com/NexusFox88/iso-topology/iso25d"
 )
 
 // ApplyPatch applies a patch to the document in place, returning whether it hit

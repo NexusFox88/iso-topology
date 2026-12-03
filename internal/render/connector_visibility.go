@@ -5,9 +5,9 @@ import (
 	"math"
 	"strings"
 
-	"github.com/MarkovWangRR/iso-topology/internal/geometry"
-	"github.com/MarkovWangRR/iso-topology/internal/routing"
-	"github.com/MarkovWangRR/iso-topology/internal/svgdoc"
+	"github.com/NexusFox88/iso-topology/internal/geometry"
+	"github.com/NexusFox88/iso-topology/internal/routing"
+	"github.com/NexusFox88/iso-topology/internal/svgdoc"
 )
 
 // Re-layer complete connector paths only after every route has a supported

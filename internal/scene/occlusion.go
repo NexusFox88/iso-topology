@@ -1,8 +1,8 @@
 package scene
 
 import (
-	"github.com/MarkovWangRR/iso-topology/internal/geometry"
-	model "github.com/MarkovWangRR/iso-topology/internal/model"
+	"github.com/NexusFox88/iso-topology/internal/geometry"
+	model "github.com/NexusFox88/iso-topology/internal/model"
 )
 
 func occDims(p *model.CompositePart) (w, d, h float64) {

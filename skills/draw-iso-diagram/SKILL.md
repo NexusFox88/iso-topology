@@ -23,7 +23,7 @@ If that prints nothing / errors, install it, in this order of preference:
 
 ```bash
 # A) Go toolchain present → install the binary onto PATH
-go install github.com/MarkovWangRR/iso-topology/cmd/isotopo@main   # docs track main; pin a commit or tag for reproducibility
+go install github.com/NexusFox88/iso-topology/cmd/isotopo@main   # docs track main; pin a commit or tag for reproducibility
 
 # B) Inside a clone of the repo, no install needed → prefix every command with:
 go run ./cmd/isotopo <args>

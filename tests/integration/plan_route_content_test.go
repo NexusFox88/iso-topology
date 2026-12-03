@@ -11,16 +11,16 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/MarkovWangRR/iso-topology/internal/diagnostics"
-	"github.com/MarkovWangRR/iso-topology/internal/engine"
-	"github.com/MarkovWangRR/iso-topology/internal/geometry"
-	model "github.com/MarkovWangRR/iso-topology/internal/model"
-	"github.com/MarkovWangRR/iso-topology/internal/quality"
-	"github.com/MarkovWangRR/iso-topology/internal/render"
-	routingpkg "github.com/MarkovWangRR/iso-topology/internal/routing"
-	scenepkg "github.com/MarkovWangRR/iso-topology/internal/scene"
-	"github.com/MarkovWangRR/iso-topology/internal/style"
-	"github.com/MarkovWangRR/iso-topology/internal/svgdoc"
+	"github.com/NexusFox88/iso-topology/internal/diagnostics"
+	"github.com/NexusFox88/iso-topology/internal/engine"
+	"github.com/NexusFox88/iso-topology/internal/geometry"
+	model "github.com/NexusFox88/iso-topology/internal/model"
+	"github.com/NexusFox88/iso-topology/internal/quality"
+	"github.com/NexusFox88/iso-topology/internal/render"
+	routingpkg "github.com/NexusFox88/iso-topology/internal/routing"
+	scenepkg "github.com/NexusFox88/iso-topology/internal/scene"
+	"github.com/NexusFox88/iso-topology/internal/style"
+	"github.com/NexusFox88/iso-topology/internal/svgdoc"
 )
 
 func planRouteContentTestDoc(kind string) *model.Document {

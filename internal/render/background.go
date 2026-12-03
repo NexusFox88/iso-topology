@@ -5,9 +5,9 @@ import (
 	"math"
 	"strings"
 
-	"github.com/MarkovWangRR/iso-topology/internal/geometry"
-	model "github.com/MarkovWangRR/iso-topology/internal/model"
-	"github.com/MarkovWangRR/iso-topology/internal/svgdoc"
+	"github.com/NexusFox88/iso-topology/internal/geometry"
+	model "github.com/NexusFox88/iso-topology/internal/model"
+	"github.com/NexusFox88/iso-topology/internal/svgdoc"
 )
 
 // EmitBackgroundDefs is the exported version of emitBackgroundDefs.

@@ -4,8 +4,8 @@ import (
 	"math"
 	"sort"
 
-	"github.com/MarkovWangRR/iso-topology/internal/geometry"
-	"github.com/MarkovWangRR/iso-topology/internal/scene"
+	"github.com/NexusFox88/iso-topology/internal/geometry"
+	"github.com/NexusFox88/iso-topology/internal/scene"
 )
 
 // PartScreenRects projects every part's world bbox into composite

@@ -5,8 +5,8 @@ import (
 	"math"
 	"strings"
 
-	model "github.com/MarkovWangRR/iso-topology/internal/model"
-	scenepkg "github.com/MarkovWangRR/iso-topology/internal/scene"
+	model "github.com/NexusFox88/iso-topology/internal/model"
+	scenepkg "github.com/NexusFox88/iso-topology/internal/scene"
 )
 
 const defaultCellSize = 40.0

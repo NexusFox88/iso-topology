@@ -4,8 +4,8 @@ import (
 	"math"
 	"strings"
 
-	model "github.com/MarkovWangRR/iso-topology/internal/model"
-	"github.com/MarkovWangRR/iso-topology/iso25d"
+	model "github.com/NexusFox88/iso-topology/internal/model"
+	"github.com/NexusFox88/iso-topology/iso25d"
 )
 
 // IconHasColorSuffix returns true when the iso:// URI ends with a 6-hex-digit

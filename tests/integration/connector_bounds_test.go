@@ -9,8 +9,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/MarkovWangRR/iso-topology/internal/render"
-	"github.com/MarkovWangRR/iso-topology/internal/svgdoc"
+	"github.com/NexusFox88/iso-topology/internal/render"
+	"github.com/NexusFox88/iso-topology/internal/svgdoc"
 )
 
 func TestConnectorStrokeBoundsAnalytic(t *testing.T) {

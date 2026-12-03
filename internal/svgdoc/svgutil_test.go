@@ -4,7 +4,7 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/MarkovWangRR/iso-topology/internal/svgdoc"
+	"github.com/NexusFox88/iso-topology/internal/svgdoc"
 )
 
 func TestExtractAttrOrderIndependent(t *testing.T) {

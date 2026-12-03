@@ -48,8 +48,8 @@ Go CLI、库、浏览器演示和七个 MCP 工具共用同一套渲染引擎。
 使用支持 MCP 的客户端，配合[预编译 CLI/MCP 二进制](https://iso-topology.mintlify.site/getting-started/01-install#prebuilt-cli-and-mcp-server-no-go-required)（无需 Go），或用 **Go 1.25+** 构建当前文档版本：
 
 ```bash
-go install github.com/MarkovWangRR/iso-topology/cmd/isotopo@main
-go install github.com/MarkovWangRR/iso-topology/cmd/isotopo-mcp@main
+go install github.com/NexusFox88/iso-topology/cmd/isotopo@main
+go install github.com/NexusFox88/iso-topology/cmd/isotopo-mcp@main
 ```
 
 Claude Code 可运行：
@@ -141,7 +141,7 @@ Agent 接手前应重新读取已保存的文件。
 
 | 你的任务 | 从这里开始 |
 | --- | --- |
-| 在应用中嵌入渲染与编辑 | [Go API](https://iso-topology.mintlify.site/reference/api) · [Go Reference](https://pkg.go.dev/github.com/MarkovWangRR/iso-topology) |
+| 在应用中嵌入渲染与编辑 | [Go API](https://iso-topology.mintlify.site/reference/api) · [Go Reference](https://pkg.go.dev/github.com/NexusFox88/iso-topology) |
 | 自动化生成架构图 | [CLI 参考](https://iso-topology.mintlify.site/reference/cli) |
 | 连接 Agent | [MCP 参考](https://iso-topology.mintlify.site/agent/MCP) · [Agent Skills](skills/README.md) |
 | 掌握场景格式 | [YAML 参考](https://iso-topology.mintlify.site/reference/dsl-yaml) · [Recipes](https://iso-topology.mintlify.site/agent/RECIPES) |

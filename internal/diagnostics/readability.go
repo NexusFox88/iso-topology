@@ -3,7 +3,7 @@ package diagnostics
 import (
 	"strings"
 
-	model "github.com/MarkovWangRR/iso-topology/internal/model"
+	model "github.com/NexusFox88/iso-topology/internal/model"
 )
 
 // ReadabilityReport is the per-scene breakdown plus the scalar score R∈[0,1].

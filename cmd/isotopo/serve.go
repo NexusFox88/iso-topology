@@ -3,7 +3,7 @@ package main
 import (
 	"encoding/json"
 	"fmt"
-	isotopo "github.com/MarkovWangRR/iso-topology"
+	isotopo "github.com/NexusFox88/iso-topology"
 	"io"
 	"net/http"
 	"os"

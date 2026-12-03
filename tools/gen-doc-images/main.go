@@ -15,8 +15,8 @@ import (
 	"path/filepath"
 	"strings"
 
-	iso "github.com/MarkovWangRR/iso-topology"
-	"github.com/MarkovWangRR/iso-topology/textmetrics"
+	iso "github.com/NexusFox88/iso-topology"
+	"github.com/NexusFox88/iso-topology/textmetrics"
 )
 
 type Example struct {

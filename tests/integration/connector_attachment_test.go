@@ -6,9 +6,9 @@ import (
 	"reflect"
 	"testing"
 
-	model "github.com/MarkovWangRR/iso-topology/internal/model"
-	"github.com/MarkovWangRR/iso-topology/internal/render"
-	routingpkg "github.com/MarkovWangRR/iso-topology/internal/routing"
+	model "github.com/NexusFox88/iso-topology/internal/model"
+	"github.com/NexusFox88/iso-topology/internal/render"
+	routingpkg "github.com/NexusFox88/iso-topology/internal/routing"
 )
 
 func TestConnectorAttachmentsMatchSubmittedEndpoints(t *testing.T) {

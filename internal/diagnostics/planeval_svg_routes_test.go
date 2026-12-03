@@ -4,7 +4,7 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/MarkovWangRR/iso-topology/internal/diagnostics"
+	"github.com/NexusFox88/iso-topology/internal/diagnostics"
 )
 
 // The reference must read the actual SVG independently of its serialization

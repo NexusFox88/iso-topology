@@ -3,8 +3,8 @@ package render
 import (
 	"math"
 
-	model "github.com/MarkovWangRR/iso-topology/internal/model"
-	"github.com/MarkovWangRR/iso-topology/internal/scene"
+	model "github.com/NexusFox88/iso-topology/internal/model"
+	"github.com/NexusFox88/iso-topology/internal/scene"
 )
 
 // OrderCompositeParts is the shared painter order for rendering and occlusion

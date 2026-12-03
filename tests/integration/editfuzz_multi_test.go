@@ -4,7 +4,7 @@ import (
 	"math/rand"
 	"testing"
 
-	"github.com/MarkovWangRR/iso-topology/internal/editing"
+	"github.com/NexusFox88/iso-topology/internal/editing"
 )
 
 // genMultiOp produces a random BATCH op (move-multi / delete-multi) against

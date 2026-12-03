@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/MarkovWangRR/iso-topology/textmetrics"
+	"github.com/NexusFox88/iso-topology/textmetrics"
 )
 
 func TestInkLayoutShallowFaceKeepsReadableFont(t *testing.T) {

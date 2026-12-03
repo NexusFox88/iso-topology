@@ -5,7 +5,7 @@ import (
 	rand "math/rand/v2"
 	"testing"
 
-	"github.com/MarkovWangRR/iso-topology/internal/geometry"
+	"github.com/NexusFox88/iso-topology/internal/geometry"
 )
 
 // Frozen allocation-heavy clipper: buffer reuse must preserve coordinates,

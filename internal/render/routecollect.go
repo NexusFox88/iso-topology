@@ -4,10 +4,10 @@ import (
 	"fmt"
 	"strconv"
 
-	"github.com/MarkovWangRR/iso-topology/internal/geometry"
-	routingpkg "github.com/MarkovWangRR/iso-topology/internal/routing"
-	"github.com/MarkovWangRR/iso-topology/internal/typography"
-	"github.com/MarkovWangRR/iso-topology/iso25d"
+	"github.com/NexusFox88/iso-topology/internal/geometry"
+	routingpkg "github.com/NexusFox88/iso-topology/internal/routing"
+	"github.com/NexusFox88/iso-topology/internal/typography"
+	"github.com/NexusFox88/iso-topology/iso25d"
 )
 
 // RouteCollector accumulates ConnectorRoutes while InjectCompositeConnectors

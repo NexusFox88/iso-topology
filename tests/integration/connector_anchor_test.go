@@ -7,8 +7,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/MarkovWangRR/iso-topology/internal/input"
-	"github.com/MarkovWangRR/iso-topology/internal/render"
+	"github.com/NexusFox88/iso-topology/internal/input"
+	"github.com/NexusFox88/iso-topology/internal/render"
 )
 
 // TestConnectorDocksAcrossGroup guards the edge↔node detachment bug: when a

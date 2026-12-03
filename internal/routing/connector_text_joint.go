@@ -4,7 +4,7 @@ import (
 	"math"
 	"slices"
 
-	"github.com/MarkovWangRR/iso-topology/internal/geometry"
+	"github.com/NexusFox88/iso-topology/internal/geometry"
 )
 
 // Joint placement is an optional bounded improvement after the complete old

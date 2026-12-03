@@ -1,8 +1,8 @@
 package isotopo
 
 import (
-	diagnostics "github.com/MarkovWangRR/iso-topology/internal/diagnostics"
-	editing "github.com/MarkovWangRR/iso-topology/internal/editing"
+	diagnostics "github.com/NexusFox88/iso-topology/internal/diagnostics"
+	editing "github.com/NexusFox88/iso-topology/internal/editing"
 )
 
 // ApplyOp applies a direct-manipulation edit to DSL text and re-renders it:

@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"regexp"
 
-	iso "github.com/MarkovWangRR/iso-topology"
+	iso "github.com/NexusFox88/iso-topology"
 )
 
 const maxSource = 64 * 1024

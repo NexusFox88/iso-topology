@@ -7,7 +7,8 @@ The launcher does not download executables or translate the MCP protocol.
 The bundle's version is the exact stable Go source tag. Packaging v0.16.0 does not
 include features merged after v0.16.0. In particular, use ordinary `iso_capabilities`
 with that version; the concise `section: quickstart` response is a later main-branch feature.
-The published Go module remains `github.com/MarkovWangRR/iso-topology`.
+From v0.17.0, the Go module uses `github.com/NexusFox88/iso-topology`.
+Earlier bundles remain tied to their original source tags.
 
 ## Build and verify
 

@@ -1,7 +1,7 @@
 package typography
 
 import (
-	"github.com/MarkovWangRR/iso-topology/textmetrics"
+	"github.com/NexusFox88/iso-topology/textmetrics"
 )
 
 // TextWidthPx estimates the painted width of s at fontSize: wide (CJK

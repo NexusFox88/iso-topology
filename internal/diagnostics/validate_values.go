@@ -6,9 +6,9 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/MarkovWangRR/iso-topology/internal/catalog"
-	"github.com/MarkovWangRR/iso-topology/internal/layout"
-	model "github.com/MarkovWangRR/iso-topology/internal/model"
+	"github.com/NexusFox88/iso-topology/internal/catalog"
+	"github.com/NexusFox88/iso-topology/internal/layout"
+	model "github.com/NexusFox88/iso-topology/internal/model"
 )
 
 // checkGeom flags geometry that renders degenerate or corrupts the canvas:

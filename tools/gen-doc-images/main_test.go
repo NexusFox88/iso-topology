@@ -1,7 +1,7 @@
 package main
 
 import (
-	iso "github.com/MarkovWangRR/iso-topology"
+	iso "github.com/NexusFox88/iso-topology"
 	"image"
 	"image/color"
 	"os"

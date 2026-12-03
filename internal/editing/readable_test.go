@@ -3,8 +3,8 @@ package editing_test
 import (
 	"testing"
 
-	"github.com/MarkovWangRR/iso-topology/internal/editing"
-	model "github.com/MarkovWangRR/iso-topology/internal/model"
+	"github.com/NexusFox88/iso-topology/internal/editing"
+	model "github.com/NexusFox88/iso-topology/internal/model"
 )
 
 func readableDoc(bg string) *model.Document {

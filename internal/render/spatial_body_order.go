@@ -3,7 +3,7 @@ package render
 import (
 	"math"
 
-	"github.com/MarkovWangRR/iso-topology/internal/geometry"
+	"github.com/NexusFox88/iso-topology/internal/geometry"
 )
 
 // PainterBodyRelation compares nearest envelopes, not arbitrary face pairs.

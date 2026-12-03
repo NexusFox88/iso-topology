@@ -10,13 +10,13 @@ documented in two places.
 | Surface | What it is | Contract |
 |---|---|---|
 | **DSL** (input format) | the YAML / JSON / d2 you author or an agent generates | [CAPABILITIES.md](../agent/CAPABILITIES.md) (generated) · [dsl.schema.json](../agent/schema/dsl.schema.json) (generated) · [YAML](./dsl-yaml.md) · [d2](./dsl-d2.md) · [Style/Theme](./dsl-theme.md) |
-| **Go library** | import the engine — parse, render, validate, **and edit** DSL | **this page (below)** · generated godoc on [pkg.go.dev](https://pkg.go.dev/github.com/MarkovWangRR/iso-topology) |
+| **Go library** | import the engine — parse, render, validate, **and edit** DSL | **this page (below)** · generated godoc on [pkg.go.dev](https://pkg.go.dev/github.com/NexusFox88/iso-topology) |
 | **HTTP API** | the Studio server's `/api/*` endpoints | [studio.md → Endpoints](../guides/studio.md#endpoints-for-tooling) |
 | **CLI** | the `isotopo` command | [cli.md](./cli.md) |
 | **MCP** | tool server for Claude / Cursor / any MCP client | [MCP.md](../agent/MCP.md) |
 
 > The Go API is documented on
-> [pkg.go.dev/github.com/MarkovWangRR/iso-topology](https://pkg.go.dev/github.com/MarkovWangRR/iso-topology)
+> [pkg.go.dev/github.com/NexusFox88/iso-topology](https://pkg.go.dev/github.com/NexusFox88/iso-topology)
 > — select the version matching your dependency. Tagged GoDoc can lag these main-branch docs. The sections below are the
 > hand-written tour.
 
@@ -24,10 +24,10 @@ documented in two places.
 
 ## Go library
 
-Module path: `github.com/MarkovWangRR/iso-topology`
+Module path: `github.com/NexusFox88/iso-topology`
 
 ```bash
-go get github.com/MarkovWangRR/iso-topology@latest
+go get github.com/NexusFox88/iso-topology@latest
 ```
 
 Three things you can do with the library:
@@ -44,7 +44,7 @@ package main
 
 import (
     "fmt"
-    isotopo "github.com/MarkovWangRR/iso-topology"
+    isotopo "github.com/NexusFox88/iso-topology"
 )
 
 func main() {
@@ -193,14 +193,14 @@ isotopo.CapabilityReport() Capabilities
 
 ### Sub-package: `yamledit`
 
-`github.com/MarkovWangRR/iso-topology/yamledit` — comment- and
+`github.com/NexusFox88/iso-topology/yamledit` — comment- and
 format-preserving text surgery on DSL source. `ApplyOp` is built on it; import it
 directly only if you need a single operation (e.g. just `SetField`). Every
 function takes the source string and returns the edited string, touching only
 the lines it must:
 
 ```go
-import "github.com/MarkovWangRR/iso-topology/yamledit"
+import "github.com/NexusFox88/iso-topology/yamledit"
 
 out, ok := yamledit.SetField(src, line, []string{"style","palette","top"}, "#FFF")
 ```
@@ -208,14 +208,14 @@ out, ok := yamledit.SetField(src, line, []string{"style","palette","top"}, "#FFF
 Notable functions: `SetField`, `UpsertInlineKey`, `UpsertInlineList`,
 `FreezeLayoutText`, `AddPart`, `DeletePart`, `DuplicatePart`,
 `FindPartIDLine`, `FindConnectorLine`, `FindCanvasLine`, `ReadPath`. Full list
-on [pkg.go.dev](https://pkg.go.dev/github.com/MarkovWangRR/iso-topology/yamledit).
+on [pkg.go.dev](https://pkg.go.dev/github.com/NexusFox88/iso-topology/yamledit).
 
 ### Sub-package: `iso25d`
 
 The low-level iso renderer, if you want geometry without the DSL:
 
 ```go
-import "github.com/MarkovWangRR/iso-topology/iso25d"
+import "github.com/NexusFox88/iso-topology/iso25d"
 
 svg := iso25d.Convert2DTo25D("cylinder", iso25d.ConvertOpts{
     Width: 100, Depth: 100, Height: 40,

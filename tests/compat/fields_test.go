@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	isotopo "github.com/MarkovWangRR/iso-topology"
+	isotopo "github.com/NexusFox88/iso-topology"
 )
 
 func TestPublicStructFields(t *testing.T) {
@@ -142,7 +142,7 @@ func TestPublicStructFields(t *testing.T) {
 // recursively while preserving external types, field order and serialization tags.
 func publicFieldType(t reflect.Type) string {
 	if t.Name() != "" {
-		if strings.HasPrefix(t.PkgPath(), "github.com/MarkovWangRR/iso-topology/internal/") {
+		if strings.HasPrefix(t.PkgPath(), "github.com/NexusFox88/iso-topology/internal/") {
 			return t.Name()
 		}
 		return t.String()

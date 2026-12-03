@@ -3,9 +3,9 @@ package isotopo
 import (
 	"context"
 
-	"github.com/MarkovWangRR/iso-topology/internal/d2input"
-	input "github.com/MarkovWangRR/iso-topology/internal/input"
-	style "github.com/MarkovWangRR/iso-topology/internal/style"
+	"github.com/NexusFox88/iso-topology/internal/d2input"
+	input "github.com/NexusFox88/iso-topology/internal/input"
+	style "github.com/NexusFox88/iso-topology/internal/style"
 	"oss.terrastruct.com/d2/d2target"
 )
 

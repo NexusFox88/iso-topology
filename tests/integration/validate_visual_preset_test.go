@@ -3,8 +3,8 @@ package integration_test
 import (
 	"testing"
 
-	"github.com/MarkovWangRR/iso-topology/internal/diagnostics"
-	model "github.com/MarkovWangRR/iso-topology/internal/model"
+	"github.com/NexusFox88/iso-topology/internal/diagnostics"
+	model "github.com/NexusFox88/iso-topology/internal/model"
 )
 
 // A preset that supplies a dark top + a part with light text must read as HIGH

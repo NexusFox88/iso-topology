@@ -3,9 +3,9 @@ package routing
 import (
 	"math"
 
-	"github.com/MarkovWangRR/iso-topology/internal/geometry"
-	"github.com/MarkovWangRR/iso-topology/internal/scene"
-	"github.com/MarkovWangRR/iso-topology/iso25d"
+	"github.com/NexusFox88/iso-topology/internal/geometry"
+	"github.com/NexusFox88/iso-topology/internal/scene"
+	"github.com/NexusFox88/iso-topology/iso25d"
 )
 
 func PartBodyRegion(p scene.PartInfo, tx, ty float64) geometry.ScreenRegion {

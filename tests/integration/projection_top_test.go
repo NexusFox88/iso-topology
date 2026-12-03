@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/MarkovWangRR/iso-topology/internal/render"
+	"github.com/NexusFox88/iso-topology/internal/render"
 )
 
 // TestProjectionTopRendersPlan is the issue #9 guard: the 2D top-down view must

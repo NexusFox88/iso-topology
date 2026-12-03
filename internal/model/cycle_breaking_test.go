@@ -3,8 +3,8 @@ package isotopo_test
 import (
 	"testing"
 
-	"github.com/MarkovWangRR/iso-topology/internal/layout"
-	model "github.com/MarkovWangRR/iso-topology/internal/model"
+	"github.com/NexusFox88/iso-topology/internal/layout"
+	model "github.com/NexusFox88/iso-topology/internal/model"
 )
 
 func autoDoc(edges [][2]string) *model.Node {

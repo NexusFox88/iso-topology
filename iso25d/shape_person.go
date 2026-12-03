@@ -5,7 +5,7 @@ import (
 	"math"
 	"strings"
 
-	"github.com/MarkovWangRR/iso-topology/textmetrics"
+	"github.com/NexusFox88/iso-topology/textmetrics"
 )
 
 type IsoPersonOpts struct {

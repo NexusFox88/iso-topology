@@ -6,7 +6,7 @@ import (
 	"strconv"
 	"strings"
 
-	model "github.com/MarkovWangRR/iso-topology/internal/model"
+	model "github.com/NexusFox88/iso-topology/internal/model"
 )
 
 // RenderSubgraph renders a preview of a SUBSET of the document's composite

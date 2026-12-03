@@ -8,8 +8,8 @@ import (
 	"strings"
 	"testing"
 
-	isotopo "github.com/MarkovWangRR/iso-topology"
-	"github.com/MarkovWangRR/iso-topology/iso25d"
+	isotopo "github.com/NexusFox88/iso-topology"
+	"github.com/NexusFox88/iso-topology/iso25d"
 	"gopkg.in/yaml.v3"
 	"oss.terrastruct.com/d2/d2target"
 )

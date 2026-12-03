@@ -1,16 +1,16 @@
 package isotopo
 
 import (
-	catalog "github.com/MarkovWangRR/iso-topology/internal/catalog"
-	"github.com/MarkovWangRR/iso-topology/internal/d2input"
-	diagnostics "github.com/MarkovWangRR/iso-topology/internal/diagnostics"
-	editing "github.com/MarkovWangRR/iso-topology/internal/editing"
-	geometry "github.com/MarkovWangRR/iso-topology/internal/geometry"
-	model "github.com/MarkovWangRR/iso-topology/internal/model"
-	quality "github.com/MarkovWangRR/iso-topology/internal/quality"
-	render "github.com/MarkovWangRR/iso-topology/internal/render"
-	routing "github.com/MarkovWangRR/iso-topology/internal/routing"
-	typography "github.com/MarkovWangRR/iso-topology/internal/typography"
+	catalog "github.com/NexusFox88/iso-topology/internal/catalog"
+	"github.com/NexusFox88/iso-topology/internal/d2input"
+	diagnostics "github.com/NexusFox88/iso-topology/internal/diagnostics"
+	editing "github.com/NexusFox88/iso-topology/internal/editing"
+	geometry "github.com/NexusFox88/iso-topology/internal/geometry"
+	model "github.com/NexusFox88/iso-topology/internal/model"
+	quality "github.com/NexusFox88/iso-topology/internal/quality"
+	render "github.com/NexusFox88/iso-topology/internal/render"
+	routing "github.com/NexusFox88/iso-topology/internal/routing"
+	typography "github.com/NexusFox88/iso-topology/internal/typography"
 )
 
 // AnchorPoint is one named connection point on a part's surface.

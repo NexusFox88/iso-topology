@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/MarkovWangRR/iso-topology/internal/diagnostics"
+	"github.com/NexusFox88/iso-topology/internal/diagnostics"
 )
 
 // TestSamplesTextContrast is the repo-wide gate from issue #5: every bundled

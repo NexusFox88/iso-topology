@@ -6,7 +6,7 @@ import (
 	"regexp"
 	"strings"
 
-	model "github.com/MarkovWangRR/iso-topology/internal/model"
+	model "github.com/NexusFox88/iso-topology/internal/model"
 	yaml "gopkg.in/yaml.v3"
 )
 
