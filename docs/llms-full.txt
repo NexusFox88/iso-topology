@@ -2487,14 +2487,14 @@ Reproducible architecture diagrams for microservices, Kubernetes, ClickHouse, AI
 
 Choose the system closest to yours. Each worked example includes complete source, reproduction commands, and specific changes to try.
 
-<CardGroup cols={2}>
-  <Card title="Kubernetes: requests and ownership" img="/assets/kubernetes-request.svg" href="/examples/kubernetes-architecture">YAML · Two focused views. Separate Service routing from Deployment ownership.</Card>
-  <Card title="Microservices" img="/assets/microservice.svg" href="/examples/microservices">D2 · Automatic graph layout. A concise service overview.</Card>
-  <Card title="ClickHouse analytics" img="/assets/clickhouse-hub.svg" href="/examples/clickhouse-architecture">YAML · Groups and presets. Ingestion and query tools around a warehouse.</Card>
-  <Card title="LangChain agent" img="/assets/langchain-app.svg" href="/examples/langchain-agent-architecture">YAML · A modular board. Runtime, retrieval, models, and tools.</Card>
-  <Card title="RAG pipeline" img="/assets/rag-pipeline.svg" href="/examples/rag-pipeline">YAML · Indexing and serving. Follow both paths through a shared database.</Card>
-  <Card title="Layered infrastructure" img="/assets/platform-board.svg" href="/examples/layered-platform">YAML · Height and separation. Explain the layers of a platform.</Card>
-</CardGroup>
+<div className="iso-gallery"><div className="iso-examples">
+  <a className="iso-example" href="/examples/kubernetes-architecture"><div className="iso-example-image"><img src="/assets/kubernetes-request.svg" alt="Kubernetes: Requests & ownership" loading="lazy" /></div><div className="iso-gallery-caption"><span className="iso-eyebrow">01 / YAML</span><h3>Kubernetes<span aria-hidden="true">↗</span></h3><p>Requests & ownership</p></div></a>
+  <a className="iso-example" href="/examples/microservices"><div className="iso-example-image"><img src="/assets/microservice.svg" alt="Microservices: Gateway, services & storage" loading="lazy" /></div><div className="iso-gallery-caption"><span className="iso-eyebrow">02 / D2</span><h3>Microservices<span aria-hidden="true">↗</span></h3><p>Gateway, services & storage</p></div></a>
+  <a className="iso-example" href="/examples/clickhouse-architecture"><div className="iso-example-image"><img src="/assets/clickhouse-hub.svg" alt="ClickHouse analytics: Ingestion & query clients" loading="lazy" /></div><div className="iso-gallery-caption"><span className="iso-eyebrow">03 / YAML</span><h3>ClickHouse analytics<span aria-hidden="true">↗</span></h3><p>Ingestion & query clients</p></div></a>
+  <a className="iso-example" href="/examples/langchain-agent-architecture"><div className="iso-example-image"><img src="/assets/langchain-app.svg" alt="LangChain agent: Runtime, retrieval & tools" loading="lazy" /></div><div className="iso-gallery-caption"><span className="iso-eyebrow">04 / YAML</span><h3>LangChain agent<span aria-hidden="true">↗</span></h3><p>Runtime, retrieval & tools</p></div></a>
+  <a className="iso-example" href="/examples/rag-pipeline"><div className="iso-example-image"><img src="/assets/rag-pipeline.svg" alt="RAG pipeline: Indexing & retrieval" loading="lazy" /></div><div className="iso-gallery-caption"><span className="iso-eyebrow">05 / YAML</span><h3>RAG pipeline<span aria-hidden="true">↗</span></h3><p>Indexing & retrieval</p></div></a>
+  <a className="iso-example" href="/examples/layered-platform"><div className="iso-example-image"><img src="/assets/platform-board.svg" alt="Layered infrastructure: Platform layers & separation" loading="lazy" /></div><div className="iso-gallery-caption"><span className="iso-eyebrow">06 / YAML</span><h3>Layered infrastructure<span aria-hidden="true">↗</span></h3><p>Platform layers & separation</p></div></a>
+</div></div>
 
 ## Give a reference to your agent
 
@@ -4660,64 +4660,42 @@ Source: https://iso-topology.mintlify.site/
 
 Create editable isometric and top-down architecture diagrams from D2, YAML or JSON. Try in your browser, use local Studio, or connect an agent.
 
-<div className="iso-hero">
-  <div>
-    <p className="iso-lead">From a first sketch to a diagram you can keep evolving.</p>
-    <p className="iso-description">iso-topology is an open-source architecture diagram tool. Turn D2, YAML or JSON into isometric and top-down SVG, edit the source yourself or with an agent, and keep it alongside your code.</p>
-    <div className="iso-actions">
-      <a className="iso-primary" href="https://nexusfox88.github.io/iso-topology/">Try in your browser →</a>
-      <a href="/getting-started/00-onboarding">Connect an agent</a>
-      <a href="/quickstart">Use the CLI</a>
+<div className="iso-home" lang="en">
+  <div className="iso-home-nav"><span className="iso-nav-caption">LEARN & BUILD</span><nav aria-label="Getting started"><a href="/quickstart">Documentation</a><a href="/gallery">Examples</a><a href="/zh">简体中文</a></nav></div>
+  <section className="iso-hero" aria-labelledby="iso-home-title">
+    <div className="iso-hero-copy">
+      <p className="iso-eyebrow">OPEN-SOURCE ARCHITECTURE DIAGRAMS / APACHE-2.0</p>
+      <h1 id="iso-home-title">Make your architecture clear.<br /><span>Keep the next edit simple.</span></h1>
+      <p className="iso-description">Turn D2, YAML or JSON into isometric and top-down SVG. Draft with an agent, refine in Studio, and keep the editable source in your project.</p>
+      <div className="iso-actions"><a className="iso-primary" href="https://nexusfox88.github.io/iso-topology/">Open the playground<span aria-hidden="true">↗</span></a><a className="iso-secondary" href="/quickstart">Read the quickstart<span aria-hidden="true">→</span></a></div>
+      <p className="iso-proof">No account. No installation. Your source to keep.</p>
     </div>
-    <p className="iso-proof">Open source · Local SVG rendering · D2 / YAML / JSON<br />Your source stays editable, reviewable, and ready for Git.</p>
-  </div>
-  <div className="iso-demo">
-    <img src="/assets/first-diagram.svg" alt="User sends HTTPS requests to an API gateway, which queries a database, rendered as an isometric diagram" width="520" height="325" />
-    <pre><code>{`user: User { shape: person }
-api: API Gateway
-db: Database { shape: cylinder }
-user -> api: HTTPS
-api -> db: query`}</code></pre>
-    <div className="iso-caption">Relationships: <a href="/assets/first-diagram.d2">D2</a> · Complete source for this image: <a href="/assets/first-diagram.yaml">YAML</a></div>
-  </div>
+    <figure className="iso-hero-figure">
+      <div className="iso-figure-bar"><span><span className="iso-status-dot" /> ARCHITECTURE PREVIEW</span><span>01 / SVG</span></div>
+      <div className="iso-figure-canvas"><img src="/assets/microservice.svg" alt="An isometric microservices architecture showing a gateway, application services and storage" width="720" height="460" fetchPriority="high" /></div>
+      <figcaption><span>microservice.yaml <span className="iso-caption-arrow" aria-hidden="true">→</span> SVG</span><a href="/examples/microservices">Explore this example ↗</a></figcaption>
+    </figure>
+  </section>
+  <div className="iso-format-strip"><span>FROM SOURCE TO DIAGRAM</span><span>D2 <span aria-hidden="true">/</span> YAML <span aria-hidden="true">/</span> JSON</span><span className="iso-strip-end">Local rendering · Isometric & top-down</span></div>
+  <section className="iso-section" aria-labelledby="iso-workflow-title">
+    <div className="iso-section-heading"><p className="iso-eyebrow">01 / THE WORKFLOW</p><h2 id="iso-workflow-title">One source. Every revision.</h2><p>A diagram that stays useful long after the first draft.</p></div>
+    <div className="iso-workflow-grid">
+    <a className="iso-workflow-item" href="/guides/choose-format"><span className="iso-index">01</span><h3>Describe the system</h3><p>Start with relationships in D2, or control the details with YAML.</p><span className="iso-text-link">Choose a format <span aria-hidden="true">↗</span></span></a>
+    <a className="iso-workflow-item" href="/getting-started/00-onboarding"><span className="iso-index">02</span><h3>Refine together</h3><p>Let an agent inspect and revise through structured tools. Make the final adjustments in local Studio.</p><span className="iso-text-link">Connect an agent <span aria-hidden="true">↗</span></span></a>
+    <a className="iso-workflow-item" href="/getting-started/05-publishing#keep-a-readme-diagram-current-with-ci"><span className="iso-index">03</span><h3>Keep it in the project</h3><p>Publish the SVG, commit the source, and start the next change from the current version.</p><span className="iso-text-link">See the CI workflow <span aria-hidden="true">↗</span></span></a>
+    </div>
+  </section>
+  <section className="iso-section" aria-labelledby="iso-examples-title">
+    <div className="iso-section-heading iso-section-heading-row"><div><p className="iso-eyebrow">02 / START WITH A STRUCTURE</p><h2 id="iso-examples-title">Familiar systems. Editable starting points.</h2></div><a className="iso-text-link" href="/gallery">All examples →</a></div>
+    <div className="iso-examples">
+    <a className="iso-example" href="/examples/microservices"><div className="iso-example-image"><img src="/assets/microservice.svg" alt="Microservices: Gateway, services & storage" loading="lazy" /></div><div><h3>Microservices<span aria-hidden="true">↗</span></h3><p>Gateway, services & storage</p></div></a>
+    <a className="iso-example" href="/examples/rag-pipeline"><div className="iso-example-image"><img src="/assets/rag-pipeline.svg" alt="RAG pipeline: Indexing, retrieval & vectors" loading="lazy" /></div><div><h3>RAG pipeline<span aria-hidden="true">↗</span></h3><p>Indexing, retrieval & vectors</p></div></a>
+    <a className="iso-example" href="/examples/kubernetes-architecture"><div className="iso-example-image"><img src="/assets/kubernetes-request.svg" alt="Kubernetes: Request paths & ownership" loading="lazy" /></div><div><h3>Kubernetes<span aria-hidden="true">↗</span></h3><p>Request paths & ownership</p></div></a>
+    </div>
+  </section>
+  <section className="iso-reference"><div><p className="iso-eyebrow">READY FOR THE NEXT TOOL CALL</p><h2>Discover. Inspect. Revise.</h2><p>Schemas, located diagnostics and source-editing tools give agents a clear contract to work with.</p></div><div className="iso-reference-links"><a href="/agent/workflow">Agent workflow <span>↗</span></a><a href="/agent/MCP">Seven MCP tool contracts <span>↗</span></a><a href="/llms.txt">Documentation index / llms.txt <span>↗</span></a></div></section>
+  <footer className="iso-home-footer"><p>iso-topology <span>Apache-2.0</span></p><nav aria-label="Product resources"><a href="/guides/open-source-architecture-diagram-tools">Compare tools</a><a href="/guides/architecture-diagrams-from-code">From code to diagrams</a><a href="/guides/local-rendering-and-data">Local rendering & data</a><a href="https://github.com/NexusFox88/iso-topology">GitHub ↗</a></nav><p className="iso-limits">SVG renders locally; PNG snapshots need an external rasterizer. Studio is a local editor. <a href="/concepts/features-and-limits">Features & limits →</a></p></footer>
 </div>
-
-[Choose a diagram tool](/guides/open-source-architecture-diagram-tools) · [Build from repository evidence](/guides/architecture-diagrams-from-code) · [Maintain diagrams in CI](/getting-started/05-publishing#keep-a-readme-diagram-current-with-ci)
-
-## Built for the agent's next step
-
-<div className="iso-proof-grid">
-  <div className="iso-proof-item"><h3>Discover, then author</h3><p>Capabilities and JSON Schema expose supported shapes, fields, and styles. The agent works against a contract.</p></div>
-  <div className="iso-proof-item"><h3>Diagnose, then repair</h3><p>Located issues and layout observations guide revisions. YAML repair returns the edited source for the next tool call.</p></div>
-  <div className="iso-proof-item"><h3>Inspect, then deliver</h3><p>Render SVG, crop a node or edge, and take a PNG snapshot for visual review. Keep the source with the result.</p></div>
-</div>
-
-[See the agent workflow](/agent/workflow) · [Read the seven MCP tool contracts](/agent/MCP) · [Give an agent the documentation index](https://iso-topology.mintlify.site/llms.txt)
-
-## One source, from first draft to final adjustment
-
-<Steps>
-  <Step title="Describe the relationships">Start with a prompt, a small D2 graph, or a YAML scene. Use layout and relative placement to express intent.</Step>
-  <Step title="Generate and inspect">Validate the source, inspect the rendered diagram, and address remaining issues. Diagnostics assist judgment; they do not certify your architecture.</Step>
-  <Step title="Make it yours">Open the YAML in local Studio to adjust nodes, ports, labels, and styles. Accepted edits sync to the bound source file.</Step>
-  <Step title="Publish and keep evolving">Use SVG in documentation and export PNG when needed. Commit the source so the next change starts from the current architecture.</Step>
-</Steps>
-
-## Start from an architecture you recognize
-
-<CardGroup cols={3}>
-  <Card title="Microservices" img="/assets/microservice.svg" href="/examples/microservices">A gateway, services, and storage. Start with a small relationship graph.</Card>
-  <Card title="Data & analytics" img="/assets/clickhouse-hub.svg" href="/examples/clickhouse-architecture">A warehouse at the center of ingestion and query clients.</Card>
-  <Card title="RAG pipeline" img="/assets/rag-pipeline.svg" href="/examples/rag-pipeline">Separate indexing and retrieval, with a shared vector database.</Card>
-</CardGroup>
-
-[Browse all examples](/gallery) · [Choose a format](/guides/choose-format) · [Find an answer](/guides/faq)
-
-<Note>
-  SVG rendering runs locally. PNG snapshots need an external rasterizer. Studio is a local editor; exported SVG is static. Read [features and limits](/concepts/features-and-limits) before choosing a workflow.
-</Note>
-
-[简体中文](/zh)
 
 <link rel="alternate" hrefLang="en" href="https://iso-topology.mintlify.site/" />
 <link rel="alternate" hrefLang="zh" href="https://iso-topology.mintlify.site/zh" />
@@ -8227,56 +8205,44 @@ validate 的退出码 0 表示无问题，2 表示警告，3 表示错误。rend
 ## 开源架构图工具，让 Agent 与你持续编辑
 Source: https://iso-topology.mintlify.site/zh
 
-将 D2、YAML 或 JSON 转为等距或俯视架构图。免安装试用，本地 Studio 编辑，或连接 Agent，让可编辑图源随项目维护。
+将 D2、YAML 或 JSON 转为可编辑的等距与俯视架构图。在浏览器试用，连接 Agent，或使用本地 Studio。
 
-<div className="iso-hero">
-  <div>
-    <p className="iso-lead">从第一张草图，到持续演进的架构。</p>
-    <p className="iso-description">iso-topology 是开源架构图工具，可将 D2、YAML 或 JSON 转为等距或俯视 SVG。自己编写图源，或让 Agent 起稿，再在本地 Studio 打磨细节。</p>
-    <div className="iso-actions">
-      <a className="iso-primary" href="https://nexusfox88.github.io/iso-topology/">免安装试用 →</a>
-      <a href="/zh/getting-started/00-onboarding">连接 Agent</a>
-      <a href="/zh/quickstart">使用命令行</a>
+<div className="iso-home" lang="zh">
+  <div className="iso-home-nav"><span className="iso-nav-caption">学习与构图</span><nav aria-label="入门导航"><a href="/zh/quickstart">文档</a><a href="/gallery">案例</a><a href="/">English</a></nav></div>
+  <section className="iso-hero" aria-labelledby="iso-home-title">
+    <div className="iso-hero-copy">
+      <p className="iso-eyebrow">开源架构图工具 / APACHE-2.0</p>
+      <h1 id="iso-home-title">把架构讲清楚。<br /><span>让下一次修改更简单。</span></h1>
+      <p className="iso-description">从 D2、YAML 或 JSON 到等距与俯视 SVG。让 Agent 起稿，在 Studio 中打磨，把可编辑图源留在项目里。</p>
+      <div className="iso-actions"><a className="iso-primary" href="https://nexusfox88.github.io/iso-topology/">打开在线画布<span aria-hidden="true">↗</span></a><a className="iso-secondary" href="/zh/quickstart">阅读快速开始<span aria-hidden="true">→</span></a></div>
+      <p className="iso-proof">无需账号 · 无需安装 · 图源可带走</p>
     </div>
-    <p className="iso-proof">开源 · 本地 SVG 渲染 · 可编辑源码<br />图可以发布，源码可以继续修改。</p>
-  </div>
-  <div className="iso-demo">
-    <img src="/assets/first-diagram.svg" alt="User 通过 HTTPS 访问 API Gateway，再查询 Database 的等距架构图" width="520" height="325" />
-    <pre><code>{`user: User { shape: person }
-api: API Gateway
-db: Database { shape: cylinder }
-user -> api: HTTPS
-api -> db: query`}</code></pre>
-    <div className="iso-caption">关系定义：<a href="/assets/first-diagram.d2">D2</a> · 本图完整源码：<a href="/assets/first-diagram.yaml">YAML</a></div>
-  </div>
+    <figure className="iso-hero-figure">
+      <div className="iso-figure-bar"><span><span className="iso-status-dot" /> 架构预览</span><span>01 / SVG</span></div>
+      <div className="iso-figure-canvas"><img src="/assets/microservice.svg" alt="由网关、业务服务与存储组成的等距微服务架构图" width="720" height="460" fetchPriority="high" /></div>
+      <figcaption><span>microservice.yaml <span className="iso-caption-arrow" aria-hidden="true">→</span> SVG</span><a href="/examples/microservices">探索这个案例 ↗</a></figcaption>
+    </figure>
+  </section>
+  <div className="iso-format-strip"><span>从图源到成图</span><span>D2 <span aria-hidden="true">/</span> YAML <span aria-hidden="true">/</span> JSON</span><span className="iso-strip-end">本地渲染 · 等距与俯视</span></div>
+  <section className="iso-section" aria-labelledby="iso-workflow-title">
+    <div className="iso-section-heading"><p className="iso-eyebrow">01 / 工作流</p><h2 id="iso-workflow-title">一份图源，贯穿每次修改。</h2><p>让图与项目一起维护，而不是画完就结束。</p></div>
+    <div className="iso-workflow-grid">
+    <a className="iso-workflow-item" href="/zh/guides/build"><span className="iso-index">01</span><h3>描述结构</h3><p>用简洁的 D2 定义关系，或用 YAML 精细控制布局与样式。</p><span className="iso-text-link">选择图源格式 <span aria-hidden="true">↗</span></span></a>
+    <a className="iso-workflow-item" href="/zh/getting-started/00-onboarding"><span className="iso-index">02</span><h3>一起修改</h3><p>Agent 通过结构化工具检查与修改。你在本地 Studio 中完成最后调整。</p><span className="iso-text-link">连接 Agent <span aria-hidden="true">↗</span></span></a>
+    <a className="iso-workflow-item" href="/getting-started/05-publishing#keep-a-readme-diagram-current-with-ci"><span className="iso-index">03</span><h3>随代码演进</h3><p>将 SVG 放进文档，把图源交给 Git。架构变化时，从现有版本继续。</p><span className="iso-text-link">查看 CI 工作流 <span aria-hidden="true">↗</span></span></a>
+    </div>
+  </section>
+  <section className="iso-section" aria-labelledby="iso-examples-title">
+    <div className="iso-section-heading iso-section-heading-row"><div><p className="iso-eyebrow">02 / 从真实结构开始</p><h2 id="iso-examples-title">熟悉的架构，可编辑的起点。</h2></div><a className="iso-text-link" href="/gallery">全部案例 →</a></div>
+    <div className="iso-examples">
+    <a className="iso-example" href="/examples/microservices"><div className="iso-example-image"><img src="/assets/microservice.svg" alt="微服务: 网关、服务与存储" loading="lazy" /></div><div><h3>微服务<span aria-hidden="true">↗</span></h3><p>网关、服务与存储</p></div></a>
+    <a className="iso-example" href="/examples/rag-pipeline"><div className="iso-example-image"><img src="/assets/rag-pipeline.svg" alt="RAG 流水线: 索引、检索与向量数据库" loading="lazy" /></div><div><h3>RAG 流水线<span aria-hidden="true">↗</span></h3><p>索引、检索与向量数据库</p></div></a>
+    <a className="iso-example" href="/examples/kubernetes-architecture"><div className="iso-example-image"><img src="/assets/kubernetes-request.svg" alt="Kubernetes: 请求路径与资源归属" loading="lazy" /></div><div><h3>Kubernetes<span aria-hidden="true">↗</span></h3><p>请求路径与资源归属</p></div></a>
+    </div>
+  </section>
+  <section className="iso-reference"><div><p className="iso-eyebrow">为下一次工具调用准备</p><h2>Agent 能发现、检查，再修改。</h2><p>Schema、可定位诊断与源码编辑工具，让 Agent 在清晰的接口约定下工作。</p></div><div className="iso-reference-links"><a href="/agent/workflow">Agent 工作流 <span>↗</span></a><a href="/agent/MCP">七个 MCP 工具 <span>↗</span></a><a href="/llms.txt">文档索引 / llms.txt <span>↗</span></a></div></section>
+  <footer className="iso-home-footer"><p>iso-topology <span>Apache-2.0</span></p><nav aria-label="产品资源"><a href="/zh/guides/open-source-architecture-diagram-tools">工具选型</a><a href="/zh/guides/architecture-diagrams-from-code">从代码到架构图</a><a href="/zh/guides/local-rendering-and-data">本地渲染与数据</a><a href="https://github.com/NexusFox88/iso-topology">GitHub ↗</a></nav><p className="iso-limits">SVG 在本地渲染；PNG 快照需要额外光栅化工具。Studio 为本地编辑器。 <a href="/concepts/features-and-limits">功能与边界 →</a></p></footer>
 </div>
-
-[开源工具选型](/zh/guides/open-source-architecture-diagram-tools) · [从代码到架构图](/zh/guides/architecture-diagrams-from-code) · [本地渲染与数据边界](/zh/guides/local-rendering-and-data)
-
-## 对 Agent 友好，体现在每一步
-
-| 需要做什么 | 工具提供什么 |
-| --- | --- |
-| 确认能画什么 | capabilities 和 JSON Schema 提供字段、枚举、形状与主题。 |
-| 找到错误 | validate 返回严重程度、定位路径，以及适用时的修复建议。 |
-| 改善布局 | evaluate 提供观察结果；repair 返回修复后的 YAML。 |
-| 确认实际效果 | render、snapshot 和 preview 提供整图与局部检查。 |
-| 下次继续修改 | 保存可审查、可版本管理的源码，而不只是图片。 |
-
-[完整 Agent 工作流（英文）](/agent/workflow) · [MCP 工具参考（英文）](/agent/MCP)
-
-## 从初稿到可发布的图
-
-1. 描述系统组件与连接，或从完整案例开始。
-2. 生成并检查图，处理未解决的文字、连线与遮挡问题。
-3. 在 Studio 中调整 YAML；serve 模式会自动保存可解析的非空源码。
-4. 将 SVG 用于文档，并把源码保留在 Git 中。
-
-SVG 核心渲染在本地运行；PNG 快照需要额外光栅化工具。Studio 是本地编辑器，导出的 SVG 是静态图。产品不会替你验证架构的业务正确性。
-
-[浏览完整案例（英文）](/gallery) · [选择格式与布局](/zh/guides/build) · [常见问题](/zh/guides/troubleshooting)
-
-[English](/)
 
 <link rel="alternate" hrefLang="en" href="https://iso-topology.mintlify.site/" />
 <link rel="alternate" hrefLang="zh" href="https://iso-topology.mintlify.site/zh" />

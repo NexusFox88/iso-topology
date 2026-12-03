@@ -67,5 +67,5 @@
 - [有哪些开源架构图工具？按工作流选择](https://iso-topology.mintlify.site/zh/guides/open-source-architecture-diagram-tools.md): 对比可视化画布、代码即图表、C4 建模和等距架构图，按真实编辑、Git 维护和 Agent 协作需求选择工具。
 - [在 Studio 中编辑与保存](https://iso-topology.mintlify.site/zh/guides/studio.md): 理解本地 Studio 的源码同步、自动保存、节点拖拽和静态导出。
 - [常见问题与排错](https://iso-topology.mintlify.site/zh/guides/troubleshooting.md): 解决命令找不到、版本不一致、布局遮挡、自动保存和导出失败。
-- [开源架构图工具，让 Agent 与你持续编辑](https://iso-topology.mintlify.site/zh/index.md): 将 D2、YAML 或 JSON 转为等距或俯视架构图。免安装试用，本地 Studio 编辑，或连接 Agent，让可编辑图源随项目维护。
+- [开源架构图工具，让 Agent 与你持续编辑](https://iso-topology.mintlify.site/zh/index.md): 将 D2、YAML 或 JSON 转为可编辑的等距与俯视架构图。在浏览器试用，连接 Agent，或使用本地 Studio。
 - [用命令行画第一张图](https://iso-topology.mintlify.site/zh/quickstart.md): 安装 isotopo，渲染一个完整 D2 场景，修改节点并保存结果。

@@ -15,7 +15,7 @@
   },
   "colors": {
     "primary": "#0F766E",
-    "light": "#5EEAD4",
+    "light": "#63C7B7",
     "dark": "#115E59"
   },
   "appearance": {
@@ -206,8 +206,8 @@
   ],
   "background": {
     "color": {
-      "light": "#F7F8F5",
-      "dark": "#111916"
+      "light": "#FAFAF9",
+      "dark": "#141718"
     }
   },
   "fonts": {
