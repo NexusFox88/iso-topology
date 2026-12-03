@@ -32,6 +32,13 @@ is a filename, format, or numbered section. Keep the typography scale deliberate
 large type belongs to the single product heading, not every paragraph or action.
 Do not load a remote font into the offline editor merely for visual polish.
 
+On landing pages and the playground, keep explanatory text and actionable
+captions at least 12px. Small uppercase
+section markers may use 11px, but they must not carry essential instructions.
+Let navigation, export controls, and captions wrap when space is limited. Long
+node IDs must wrap inside their cards; shrinking the text is not a solution.
+On narrow touch layouts, use 16px input text and comfortable control heights.
+
 Use borders to explain structure, quiet corners, and limited shadows. Avoid
 repeated marketing cards, redundant introductions, oversized empty title areas,
 and multiple equally prominent calls to action. Show a real product artifact
