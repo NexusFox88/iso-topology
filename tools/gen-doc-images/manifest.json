@@ -90,6 +90,20 @@
       "source": "docs/assets/first-diagram.yaml",
       "svg": "docs/assets/first-diagram.svg",
       "png": []
+    },
+    {
+      "source": "docs/assets/kubernetes-request.yaml",
+      "svg": "docs/assets/kubernetes-request.svg",
+      "png": [
+        "docs/assets/kubernetes-request.png"
+      ]
+    },
+    {
+      "source": "docs/assets/kubernetes-ownership.yaml",
+      "svg": "docs/assets/kubernetes-ownership.svg",
+      "png": [
+        "docs/assets/kubernetes-ownership.png"
+      ]
     }
   ],
   "excluded": {
