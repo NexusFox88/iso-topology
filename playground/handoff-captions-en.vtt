@@ -1,0 +1,31 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.000
+Keep the source. Keep the next edit.
+Real Codex runs and browser captures. Edited walkthrough.
+
+2
+00:00:06.000 --> 00:00:15.000
+Codex generated User -> API -> Database as editable YAML.
+The browser shows the actual exported source.
+
+3
+00:00:15.000 --> 00:00:30.000
+Codex added Cache and API -> Cache.
+The existing IDs and owner comment stayed intact.
+
+4
+00:00:30.000 --> 00:00:45.000
+An operator changed API to Public API through the UI.
+The downloaded YAML became the next agent's input.
+
+5
+00:00:45.000 --> 00:00:57.000
+Codex read that current file and added Worker.
+Public API. existing edges and the comment survived.
+
+6
+00:00:57.000 --> 00:01:05.000
+Five nodes. Zero validation diagnostics in this run.
+Try it: nexusfox88.github.io/iso-topology/
