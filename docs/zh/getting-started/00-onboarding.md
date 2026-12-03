@@ -11,8 +11,8 @@ description: "\u901a\u8fc7 MCP \u8fde\u63a5\u672c\u5730\u7ed8\u56fe\u5f15\u64ce\
 需要 Go 1.25 或更高版本：
 
 ```bash
-go install github.com/MarkovWangRR/iso-topology/cmd/isotopo@main
-go install github.com/MarkovWangRR/iso-topology/cmd/isotopo-mcp@main
+go install github.com/NexusFox88/iso-topology/cmd/isotopo@main
+go install github.com/NexusFox88/iso-topology/cmd/isotopo-mcp@main
 isotopo capabilities
 ```
 

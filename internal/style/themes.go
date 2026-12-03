@@ -5,8 +5,8 @@ import (
 	"sort"
 	"strings"
 
-	model "github.com/MarkovWangRR/iso-topology/internal/model"
-	"github.com/MarkovWangRR/iso-topology/themes"
+	model "github.com/NexusFox88/iso-topology/internal/model"
+	"github.com/NexusFox88/iso-topology/themes"
 	yaml "gopkg.in/yaml.v3"
 )
 

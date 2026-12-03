@@ -1,6 +1,6 @@
 package iso25d
 
-import "github.com/MarkovWangRR/iso-topology/textmetrics"
+import "github.com/NexusFox88/iso-topology/textmetrics"
 
 // fontResources belongs to one composite render, never to a shape or a global
 // cache. A nil set keeps public standalone renderers self-contained. Record a

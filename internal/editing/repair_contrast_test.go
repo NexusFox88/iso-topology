@@ -3,9 +3,9 @@ package editing_test
 import (
 	"testing"
 
-	diagnosticspkg "github.com/MarkovWangRR/iso-topology/internal/diagnostics"
-	"github.com/MarkovWangRR/iso-topology/internal/editing"
-	model "github.com/MarkovWangRR/iso-topology/internal/model"
+	diagnosticspkg "github.com/NexusFox88/iso-topology/internal/diagnostics"
+	"github.com/NexusFox88/iso-topology/internal/editing"
+	model "github.com/NexusFox88/iso-topology/internal/model"
 )
 
 // TestRepairContrastLiftsLabel verifies the issue #8 auto-repair: a labelled

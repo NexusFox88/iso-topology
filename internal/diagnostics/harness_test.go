@@ -6,10 +6,10 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/MarkovWangRR/iso-topology/internal/diagnostics"
-	"github.com/MarkovWangRR/iso-topology/internal/editing"
-	"github.com/MarkovWangRR/iso-topology/internal/engine"
-	"github.com/MarkovWangRR/iso-topology/internal/input"
+	"github.com/NexusFox88/iso-topology/internal/diagnostics"
+	"github.com/NexusFox88/iso-topology/internal/editing"
+	"github.com/NexusFox88/iso-topology/internal/engine"
+	"github.com/NexusFox88/iso-topology/internal/input"
 )
 
 // Two top-level group trays whose slabs collide must register in R's overlap

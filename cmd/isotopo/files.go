@@ -3,7 +3,7 @@ package main
 import (
 	"context"
 	"fmt"
-	isotopo "github.com/MarkovWangRR/iso-topology"
+	isotopo "github.com/NexusFox88/iso-topology"
 	"os"
 	"path/filepath"
 	"strings"

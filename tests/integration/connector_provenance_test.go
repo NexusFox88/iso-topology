@@ -9,11 +9,11 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/MarkovWangRR/iso-topology/internal/editing"
-	"github.com/MarkovWangRR/iso-topology/internal/geometry"
-	model "github.com/MarkovWangRR/iso-topology/internal/model"
-	"github.com/MarkovWangRR/iso-topology/internal/render"
-	routingpkg "github.com/MarkovWangRR/iso-topology/internal/routing"
+	"github.com/NexusFox88/iso-topology/internal/editing"
+	"github.com/NexusFox88/iso-topology/internal/geometry"
+	model "github.com/NexusFox88/iso-topology/internal/model"
+	"github.com/NexusFox88/iso-topology/internal/render"
+	routingpkg "github.com/NexusFox88/iso-topology/internal/routing"
 )
 
 // Independent Bernstein evaluation: do not use portion/worldLerp or the

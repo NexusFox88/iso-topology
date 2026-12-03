@@ -25,8 +25,8 @@ viewport. Local search can differ from the deployed search index.
 
 These docs describe `main`. Quickstart installs `@main` so its commands match
 the current source. `@latest` selects the newest tagged release and may lag
-behind these docs. Do not change Go import paths when the GitHub repository
-owner changes: the module is still `github.com/MarkovWangRR/iso-topology`.
+behind these docs. The owner authorized a full module migration for v0.17.0:
+Go imports and install paths now use `github.com/NexusFox88/iso-topology`.
 
 ## Generated content
 
@@ -117,8 +117,8 @@ preview does not prove production URL behavior. The provider's `.app` alias
 may remain accessible; do not claim a redirect unless its HTTP response proves it.
 
 Public source links use `NexusFox88/iso-topology`. Go imports and installation
-commands retain `github.com/MarkovWangRR/iso-topology`; the schema `$id` also
-remains stable for existing consumers. Update link templates in
+commands use `github.com/NexusFox88/iso-topology`; the schema `$id` uses the
+same repository identity. Update link templates in
 `tools/gen-docs/main.go` before regenerating agent documents.
 
 ## Deployment SEO checks

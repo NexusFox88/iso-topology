@@ -4,8 +4,8 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/MarkovWangRR/iso-topology/internal/diagnostics"
-	model "github.com/MarkovWangRR/iso-topology/internal/model"
+	"github.com/NexusFox88/iso-topology/internal/diagnostics"
+	model "github.com/NexusFox88/iso-topology/internal/model"
 )
 
 func TestIssueClassificationKeepsDistinctMatchingContracts(t *testing.T) {

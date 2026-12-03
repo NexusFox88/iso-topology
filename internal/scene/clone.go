@@ -1,7 +1,7 @@
 package scene
 
 import (
-	model "github.com/MarkovWangRR/iso-topology/internal/model"
+	model "github.com/NexusFox88/iso-topology/internal/model"
 )
 
 // CloneDocParts isolates fields changed by the repair simulation. Routing

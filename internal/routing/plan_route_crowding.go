@@ -4,11 +4,11 @@ import (
 	"math"
 	"slices"
 
-	"github.com/MarkovWangRR/iso-topology/internal/geometry"
-	"github.com/MarkovWangRR/iso-topology/internal/quality"
-	"github.com/MarkovWangRR/iso-topology/internal/scene"
-	"github.com/MarkovWangRR/iso-topology/internal/style"
-	"github.com/MarkovWangRR/iso-topology/internal/typography"
+	"github.com/NexusFox88/iso-topology/internal/geometry"
+	"github.com/NexusFox88/iso-topology/internal/quality"
+	"github.com/NexusFox88/iso-topology/internal/scene"
+	"github.com/NexusFox88/iso-topology/internal/style"
+	"github.com/NexusFox88/iso-topology/internal/typography"
 )
 
 const planRouteCrowdingScope = "submitted-stroke-envelope,triangle-marker,clearance-6,opaque-leaf-core-mask,shared-dock-12-plus-clearance"

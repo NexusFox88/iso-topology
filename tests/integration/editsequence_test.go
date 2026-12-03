@@ -4,7 +4,7 @@ import (
 	"math/rand"
 	"testing"
 
-	"github.com/MarkovWangRR/iso-topology/internal/editing"
+	"github.com/NexusFox88/iso-topology/internal/editing"
 )
 
 // runEditSession applies a deterministic, seeded chain of random ops (each fed

@@ -6,6 +6,14 @@ description: "\u5b89\u88c5\u672c\u5730 CLI \u548c MCP \u670d\u52a1\uff0c\u914d\u
 
 构建工具需要 Go 1.25 或更高版本。核心 SVG 渲染不需要浏览器；Studio 需要浏览器，PNG 快照需要外部光栅化工具。
 
+## 升级到 v0.17.0
+
+v0.17.0 起，Go 模块路径统一为 `github.com/NexusFox88/iso-topology`。
+已有 Go 项目需要更新 import 和 `go.mod` 中的模块前缀，包括 `/iso25d`、
+`/yamledit` 等子包，然后执行 `go mod tidy` 和项目测试。CLI 与 MCP 服务
+按本页命令重新安装。包名、导出 API、命令名和图源格式保持不变；历史标签
+保留各自发布时的模块身份。
+
 ## 无 Go 环境：预编译工具
 
 [GitHub Releases](https://github.com/NexusFox88/iso-topology/releases) 提供 macOS、Linux、Windows 的 amd64 / arm64 压缩包，每包包含 CLI `isotopo` 和 MCP 服务 `isotopo-mcp`。下载符合系统与架构的文件，并对照同一版本的 `checksums.txt` 校验 SHA-256 后解压。将解压目录加入 PATH，或在客户端配置中使用可执行文件的绝对路径。
@@ -15,8 +23,8 @@ description: "\u5b89\u88c5\u672c\u5730 CLI \u548c MCP \u670d\u52a1\uff0c\u914d\u
 ## 从当前源码安装
 
 ```bash
-go install github.com/MarkovWangRR/iso-topology/cmd/isotopo@main
-go install github.com/MarkovWangRR/iso-topology/cmd/isotopo-mcp@main
+go install github.com/NexusFox88/iso-topology/cmd/isotopo@main
+go install github.com/NexusFox88/iso-topology/cmd/isotopo-mcp@main
 ```
 
 文档对应 main；`@latest` 对应最新标签版本。需要可复现构建时，固定已验证的标签或提交。源码与发行版统一在 [NexusFox88/iso-topology](https://github.com/NexusFox88/iso-topology) 维护。

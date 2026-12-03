@@ -516,7 +516,7 @@ New to the tool? Start with the [AI quickstart](../getting-started/00-onboarding
 ## Install
 
 ```bash
-go install github.com/MarkovWangRR/iso-topology/cmd/isotopo-mcp@main
+go install github.com/NexusFox88/iso-topology/cmd/isotopo-mcp@main
 ```
 
 Core SVG generation runs locally in Go. The optional PNG snapshot tool needs an external rasterizer such as resvg. These docs track `main`; pin a tested revision for repeatable results.
@@ -2522,8 +2522,8 @@ Without Go, download and verify the [prebuilt CLI and MCP binaries](./01-install
 For the current documented source version, use Go 1.25 or later:
 
 ```bash
-go install github.com/MarkovWangRR/iso-topology/cmd/isotopo@main
-go install github.com/MarkovWangRR/iso-topology/cmd/isotopo-mcp@main
+go install github.com/NexusFox88/iso-topology/cmd/isotopo@main
+go install github.com/NexusFox88/iso-topology/cmd/isotopo-mcp@main
 isotopo capabilities
 ```
 
@@ -2667,6 +2667,15 @@ runtime dependencies beyond what the Go toolchain provides — all
 external libraries (yaml, d2, freetype, …) are pure Go and statically
 linked into the binary.
 
+## Upgrading to v0.17.0
+
+v0.17.0 is the first release using `github.com/NexusFox88/iso-topology` as the
+Go module path. For an existing Go application, update the module prefix in
+imports and `go.mod`, including `/iso25d` and `/yamledit` imports, then run
+`go mod tidy` and your application tests. Reinstall the CLI and MCP server using
+the commands below. Package names, exported APIs, command names and diagram
+formats are unchanged. Earlier release tags keep their original module identity.
+
 ## Requirements
 
 - **Go 1.25 or later** when building from source or using the Go library. Prebuilt binaries do not require Go.
@@ -2715,7 +2724,7 @@ supported [rasterizers](/agent/MCP#tools).
 ### A. `go install` (recommended for CLI users)
 
 ```bash
-go install github.com/MarkovWangRR/iso-topology/cmd/isotopo@main
+go install github.com/NexusFox88/iso-topology/cmd/isotopo@main
 ```
 
 Go installs into `go env GOBIN` when set; otherwise it uses the `bin` directory
@@ -2767,11 +2776,11 @@ Runtime depends on the machine and available cache.
 In another Go project:
 
 ```bash
-go get github.com/MarkovWangRR/iso-topology@main
+go get github.com/NexusFox88/iso-topology@main
 ```
 
 ```go
-import isotopo "github.com/MarkovWangRR/iso-topology"
+import isotopo "github.com/NexusFox88/iso-topology"
 
 func renderScene(yamlBytes []byte) (string, error) {
     doc, err := isotopo.Parse(yamlBytes)
@@ -4654,13 +4663,13 @@ Find your symptom below, apply the fix, and rerun the relevant command. For expe
 
 ## Install / build
 
-### `go install` says "module found, but does not contain package github.com/MarkovWangRR/iso-topology/cmd/isotopo"
+### `go install` says "module found, but does not contain package github.com/NexusFox88/iso-topology/cmd/isotopo"
 
 Stop using `@v0.2.0` — that release was broken (`.gitignore` excluded
 the CLI source from the zip). Use the revision matching these docs:
 
 ```bash
-go install github.com/MarkovWangRR/iso-topology/cmd/isotopo@main
+go install github.com/NexusFox88/iso-topology/cmd/isotopo@main
 ```
 
 ### `go install` says "command not found: isotopo"
@@ -4681,7 +4690,7 @@ older release if one exists for your toolchain.
 
 ### `pkg.go.dev` shows 404 for a fresh release
 
-The proxy and documentation index update asynchronously; there is no fixed publication delay. To request the specific version, visit `https://pkg.go.dev/github.com/MarkovWangRR/iso-topology@vX.Y.Z`
+The proxy and documentation index update asynchronously; there is no fixed publication delay. To request the specific version, visit `https://pkg.go.dev/github.com/NexusFox88/iso-topology@vX.Y.Z`
 directly — that forces an on-demand fetch.
 
 ## Render failures
@@ -4777,7 +4786,7 @@ edge -> cluster.api  # ✅
 
 ## Library use
 
-### `import "github.com/MarkovWangRR/iso-topology"` doesn't resolve
+### `import "github.com/NexusFox88/iso-topology"` doesn't resolve
 
 If you're behind a corporate proxy or running `GOPROXY=off`, the
 public proxy lookup fails. Set `GOPROXY=https://proxy.golang.org,direct`
@@ -4785,11 +4794,11 @@ or add the module to your private mirror.
 
 ### My Go code doesn't see the new `Document.Scene()` helper
 
-The method was added in v0.2.1. Bump your `require` and run
-`go mod tidy`:
+Use v0.17.0 or later with the current module path. Update imports and your
+`require`, then run `go mod tidy`:
 
 ```go.mod
-require github.com/MarkovWangRR/iso-topology v0.2.1
+require github.com/NexusFox88/iso-topology v0.17.0
 ```
 
 ## Output quality
@@ -4890,7 +4899,7 @@ and build-from-source options, see [Installation](/getting-started/01-install).
 ## 1. Install the CLI
 
 ```bash
-go install github.com/MarkovWangRR/iso-topology/cmd/isotopo@main
+go install github.com/NexusFox88/iso-topology/cmd/isotopo@main
 ```
 
 Make sure your Go binary directory (`$GOBIN`, or `$(go env GOPATH)/bin` by default)
@@ -5004,13 +5013,13 @@ documented in two places.
 | Surface | What it is | Contract |
 |---|---|---|
 | **DSL** (input format) | the YAML / JSON / d2 you author or an agent generates | [CAPABILITIES.md](../agent/CAPABILITIES.md) (generated) · [dsl.schema.json](../agent/schema/dsl.schema.json) (generated) · [YAML](./dsl-yaml.md) · [d2](./dsl-d2.md) · [Style/Theme](./dsl-theme.md) |
-| **Go library** | import the engine — parse, render, validate, **and edit** DSL | **this page (below)** · generated godoc on [pkg.go.dev](https://pkg.go.dev/github.com/MarkovWangRR/iso-topology) |
+| **Go library** | import the engine — parse, render, validate, **and edit** DSL | **this page (below)** · generated godoc on [pkg.go.dev](https://pkg.go.dev/github.com/NexusFox88/iso-topology) |
 | **HTTP API** | the Studio server's `/api/*` endpoints | [studio.md → Endpoints](../guides/studio.md#endpoints-for-tooling) |
 | **CLI** | the `isotopo` command | [cli.md](./cli.md) |
 | **MCP** | tool server for Claude / Cursor / any MCP client | [MCP.md](../agent/MCP.md) |
 
 > The Go API is documented on
-> [pkg.go.dev/github.com/MarkovWangRR/iso-topology](https://pkg.go.dev/github.com/MarkovWangRR/iso-topology)
+> [pkg.go.dev/github.com/NexusFox88/iso-topology](https://pkg.go.dev/github.com/NexusFox88/iso-topology)
 > — select the version matching your dependency. Tagged GoDoc can lag these main-branch docs. The sections below are the
 > hand-written tour.
 
@@ -5018,10 +5027,10 @@ documented in two places.
 
 ## Go library
 
-Module path: `github.com/MarkovWangRR/iso-topology`
+Module path: `github.com/NexusFox88/iso-topology`
 
 ```bash
-go get github.com/MarkovWangRR/iso-topology@latest
+go get github.com/NexusFox88/iso-topology@latest
 ```
 
 Three things you can do with the library:
@@ -5038,7 +5047,7 @@ package main
 
 import (
     "fmt"
-    isotopo "github.com/MarkovWangRR/iso-topology"
+    isotopo "github.com/NexusFox88/iso-topology"
 )
 
 func main() {
@@ -5187,14 +5196,14 @@ isotopo.CapabilityReport() Capabilities
 
 ### Sub-package: `yamledit`
 
-`github.com/MarkovWangRR/iso-topology/yamledit` — comment- and
+`github.com/NexusFox88/iso-topology/yamledit` — comment- and
 format-preserving text surgery on DSL source. `ApplyOp` is built on it; import it
 directly only if you need a single operation (e.g. just `SetField`). Every
 function takes the source string and returns the edited string, touching only
 the lines it must:
 
 ```go
-import "github.com/MarkovWangRR/iso-topology/yamledit"
+import "github.com/NexusFox88/iso-topology/yamledit"
 
 out, ok := yamledit.SetField(src, line, []string{"style","palette","top"}, "#FFF")
 ```
@@ -5202,14 +5211,14 @@ out, ok := yamledit.SetField(src, line, []string{"style","palette","top"}, "#FFF
 Notable functions: `SetField`, `UpsertInlineKey`, `UpsertInlineList`,
 `FreezeLayoutText`, `AddPart`, `DeletePart`, `DuplicatePart`,
 `FindPartIDLine`, `FindConnectorLine`, `FindCanvasLine`, `ReadPath`. Full list
-on [pkg.go.dev](https://pkg.go.dev/github.com/MarkovWangRR/iso-topology/yamledit).
+on [pkg.go.dev](https://pkg.go.dev/github.com/NexusFox88/iso-topology/yamledit).
 
 ### Sub-package: `iso25d`
 
 The low-level iso renderer, if you want geometry without the DSL:
 
 ```go
-import "github.com/MarkovWangRR/iso-topology/iso25d"
+import "github.com/NexusFox88/iso-topology/iso25d"
 
 svg := iso25d.Convert2DTo25D("cylinder", iso25d.ConvertOpts{
     Width: 100, Depth: 100, Height: 40,
@@ -7797,8 +7806,8 @@ Source: https://iso-topology.mintlify.site/zh/getting-started/00-onboarding
 需要 Go 1.25 或更高版本：
 
 ```bash
-go install github.com/MarkovWangRR/iso-topology/cmd/isotopo@main
-go install github.com/MarkovWangRR/iso-topology/cmd/isotopo-mcp@main
+go install github.com/NexusFox88/iso-topology/cmd/isotopo@main
+go install github.com/NexusFox88/iso-topology/cmd/isotopo-mcp@main
 isotopo capabilities
 ```
 
@@ -7879,6 +7888,14 @@ Source: https://iso-topology.mintlify.site/zh/getting-started/01-install
 
 构建工具需要 Go 1.25 或更高版本。核心 SVG 渲染不需要浏览器；Studio 需要浏览器，PNG 快照需要外部光栅化工具。
 
+## 升级到 v0.17.0
+
+v0.17.0 起，Go 模块路径统一为 `github.com/NexusFox88/iso-topology`。
+已有 Go 项目需要更新 import 和 `go.mod` 中的模块前缀，包括 `/iso25d`、
+`/yamledit` 等子包，然后执行 `go mod tidy` 和项目测试。CLI 与 MCP 服务
+按本页命令重新安装。包名、导出 API、命令名和图源格式保持不变；历史标签
+保留各自发布时的模块身份。
+
 ## 无 Go 环境：预编译工具
 
 [GitHub Releases](https://github.com/NexusFox88/iso-topology/releases) 提供 macOS、Linux、Windows 的 amd64 / arm64 压缩包，每包包含 CLI `isotopo` 和 MCP 服务 `isotopo-mcp`。下载符合系统与架构的文件，并对照同一版本的 `checksums.txt` 校验 SHA-256 后解压。将解压目录加入 PATH，或在客户端配置中使用可执行文件的绝对路径。
@@ -7888,8 +7905,8 @@ Source: https://iso-topology.mintlify.site/zh/getting-started/01-install
 ## 从当前源码安装
 
 ```bash
-go install github.com/MarkovWangRR/iso-topology/cmd/isotopo@main
-go install github.com/MarkovWangRR/iso-topology/cmd/isotopo-mcp@main
+go install github.com/NexusFox88/iso-topology/cmd/isotopo@main
+go install github.com/NexusFox88/iso-topology/cmd/isotopo-mcp@main
 ```
 
 文档对应 main；`@latest` 对应最新标签版本。需要可复现构建时，固定已验证的标签或提交。源码与发行版统一在 [NexusFox88/iso-topology](https://github.com/NexusFox88/iso-topology) 维护。
@@ -8615,7 +8632,7 @@ Source: https://iso-topology.mintlify.site/zh/quickstart
 ## 1. 安装
 
 ```bash
-go install github.com/MarkovWangRR/iso-topology/cmd/isotopo@main
+go install github.com/NexusFox88/iso-topology/cmd/isotopo@main
 isotopo capabilities
 ```
 

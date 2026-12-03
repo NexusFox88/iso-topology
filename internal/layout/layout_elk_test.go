@@ -6,11 +6,11 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/MarkovWangRR/iso-topology/internal/diagnostics"
-	"github.com/MarkovWangRR/iso-topology/internal/input"
-	"github.com/MarkovWangRR/iso-topology/internal/layout"
-	model "github.com/MarkovWangRR/iso-topology/internal/model"
-	renderpkg "github.com/MarkovWangRR/iso-topology/internal/render"
+	"github.com/NexusFox88/iso-topology/internal/diagnostics"
+	"github.com/NexusFox88/iso-topology/internal/input"
+	"github.com/NexusFox88/iso-topology/internal/layout"
+	model "github.com/NexusFox88/iso-topology/internal/model"
+	renderpkg "github.com/NexusFox88/iso-topology/internal/render"
 )
 
 // loadBenchELK parses one samples/bench-elk scene. The files are

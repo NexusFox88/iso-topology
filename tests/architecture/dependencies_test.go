@@ -33,7 +33,7 @@ func TestInternalDependencyDirection(t *testing.T) {
 		"editing":     "model geometry scene style typography quality layout routing render input catalog d2input diagnostics",
 		"engine":      "model geometry scene style typography quality svgdoc layout routing render input catalog d2input diagnostics editing",
 	}
-	const prefix = "github.com/MarkovWangRR/iso-topology/"
+	const prefix = "github.com/NexusFox88/iso-topology/"
 	err := filepath.WalkDir("../../internal", func(path string, entry os.DirEntry, err error) error {
 		if err != nil {
 			return err

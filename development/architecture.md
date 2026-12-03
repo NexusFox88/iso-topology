@@ -162,8 +162,9 @@ repair pass retains its own stricter gates, budgets, and rollback rules.
 
 ## Compatibility details
 
-The published module path remains `github.com/MarkovWangRR/iso-topology`; the
-repository is `github.com/NexusFox88/iso-topology`. Existing imports do not change.
+The module and repository use `github.com/NexusFox88/iso-topology`. Starting
+with v0.17.0, consumers must use that module prefix for the root package and
+subpackages, then run `go mod tidy`. Earlier tags retain their original identity.
 Root aliases retain signatures, fields, tags, and method sets. The mutable
 `RoleNames` variable remains bound to `style` through the facade so assigning a
 new slice still affects validation and capability discovery.

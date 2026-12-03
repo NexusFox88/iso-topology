@@ -1,8 +1,8 @@
 package scene
 
 import (
-	"github.com/MarkovWangRR/iso-topology/internal/geometry"
-	model "github.com/MarkovWangRR/iso-topology/internal/model"
+	"github.com/NexusFox88/iso-topology/internal/geometry"
+	model "github.com/NexusFox88/iso-topology/internal/model"
 )
 
 // PlanEdge is one connector resolved to a world-space orthogonal route between

@@ -3,7 +3,7 @@ package geometry_test
 import (
 	"testing"
 
-	"github.com/MarkovWangRR/iso-topology/internal/geometry"
+	"github.com/NexusFox88/iso-topology/internal/geometry"
 )
 
 // rectsOverlap must be DEPTH-AWARE: two parts that share an x,y footprint but sit

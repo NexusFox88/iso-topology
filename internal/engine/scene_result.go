@@ -3,10 +3,10 @@ package engine
 import (
 	"fmt"
 
-	"github.com/MarkovWangRR/iso-topology/internal/diagnostics"
-	model "github.com/MarkovWangRR/iso-topology/internal/model"
-	"github.com/MarkovWangRR/iso-topology/internal/render"
-	"github.com/MarkovWangRR/iso-topology/internal/routing"
+	"github.com/NexusFox88/iso-topology/internal/diagnostics"
+	model "github.com/NexusFox88/iso-topology/internal/model"
+	"github.com/NexusFox88/iso-topology/internal/render"
+	"github.com/NexusFox88/iso-topology/internal/routing"
 )
 
 // RenderSceneWithReport shares the exact emitted screen/connector-label records with

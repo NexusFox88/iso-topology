@@ -51,8 +51,8 @@ Use an MCP-capable client and either the [prebuilt CLI/MCP binaries](https://iso
 (no Go required), or build the current documented version with **Go 1.25+**:
 
 ```bash
-go install github.com/MarkovWangRR/iso-topology/cmd/isotopo@main
-go install github.com/MarkovWangRR/iso-topology/cmd/isotopo-mcp@main
+go install github.com/NexusFox88/iso-topology/cmd/isotopo@main
+go install github.com/NexusFox88/iso-topology/cmd/isotopo-mcp@main
 ```
 
 For Claude Code:
@@ -150,7 +150,7 @@ system's architecture. Inspect the result before publishing.
 
 | You want to… | Start here |
 | --- | --- |
-| Integrate rendering or editing | [Go API](https://iso-topology.mintlify.site/reference/api) · [Go reference](https://pkg.go.dev/github.com/MarkovWangRR/iso-topology) |
+| Integrate rendering or editing | [Go API](https://iso-topology.mintlify.site/reference/api) · [Go reference](https://pkg.go.dev/github.com/NexusFox88/iso-topology) |
 | Automate a diagram pipeline | [CLI reference](https://iso-topology.mintlify.site/reference/cli) |
 | Connect an agent | [MCP reference](https://iso-topology.mintlify.site/agent/MCP) · [Agent skills](skills/README.md) |
 | Learn the scene format | [YAML reference](https://iso-topology.mintlify.site/reference/dsl-yaml) · [Recipes](https://iso-topology.mintlify.site/agent/RECIPES) |

@@ -6,12 +6,12 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/MarkovWangRR/iso-topology/internal/geometry"
-	"github.com/MarkovWangRR/iso-topology/internal/routing"
-	"github.com/MarkovWangRR/iso-topology/internal/scene"
-	"github.com/MarkovWangRR/iso-topology/internal/svgdoc"
-	"github.com/MarkovWangRR/iso-topology/internal/typography"
-	"github.com/MarkovWangRR/iso-topology/textmetrics"
+	"github.com/NexusFox88/iso-topology/internal/geometry"
+	"github.com/NexusFox88/iso-topology/internal/routing"
+	"github.com/NexusFox88/iso-topology/internal/scene"
+	"github.com/NexusFox88/iso-topology/internal/svgdoc"
+	"github.com/NexusFox88/iso-topology/internal/typography"
+	"github.com/NexusFox88/iso-topology/textmetrics"
 )
 
 // InjectScreenLabels appends screen-space horizontal label boxes for any

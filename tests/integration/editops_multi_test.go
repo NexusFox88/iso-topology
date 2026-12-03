@@ -4,10 +4,10 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/MarkovWangRR/iso-topology/internal/editing"
-	"github.com/MarkovWangRR/iso-topology/internal/input"
-	layoutpkg "github.com/MarkovWangRR/iso-topology/internal/layout"
-	scenepkg "github.com/MarkovWangRR/iso-topology/internal/scene"
+	"github.com/NexusFox88/iso-topology/internal/editing"
+	"github.com/NexusFox88/iso-topology/internal/input"
+	layoutpkg "github.com/NexusFox88/iso-topology/internal/layout"
+	scenepkg "github.com/NexusFox88/iso-topology/internal/scene"
 )
 
 const multiFixture = `# multi-select fixture — keep this comment

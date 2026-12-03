@@ -7,10 +7,10 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/MarkovWangRR/iso-topology/internal/engine"
-	modelpkg "github.com/MarkovWangRR/iso-topology/internal/model"
-	"github.com/MarkovWangRR/iso-topology/internal/render"
-	"github.com/MarkovWangRR/iso-topology/internal/routing"
+	"github.com/NexusFox88/iso-topology/internal/engine"
+	modelpkg "github.com/NexusFox88/iso-topology/internal/model"
+	"github.com/NexusFox88/iso-topology/internal/render"
+	"github.com/NexusFox88/iso-topology/internal/routing"
 )
 
 func TestSceneWithInteractionMatchesSeparateConsumers(t *testing.T) {

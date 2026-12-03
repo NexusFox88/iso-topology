@@ -1,8 +1,8 @@
 package editing
 
 import (
-	model "github.com/MarkovWangRR/iso-topology/internal/model"
-	"github.com/MarkovWangRR/iso-topology/internal/style"
+	model "github.com/NexusFox88/iso-topology/internal/model"
+	"github.com/NexusFox88/iso-topology/internal/style"
 )
 
 // ApplyReadableProfile turns a scene into a legibility-first "documentation"

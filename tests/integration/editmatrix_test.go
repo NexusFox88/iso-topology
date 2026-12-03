@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/MarkovWangRR/iso-topology/internal/editing"
+	"github.com/NexusFox88/iso-topology/internal/editing"
 )
 
 // TestEditMatrix_OpByContainer makes the operation × container-kind cross-

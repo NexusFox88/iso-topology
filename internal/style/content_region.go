@@ -1,8 +1,8 @@
 package style
 
 import (
-	model "github.com/MarkovWangRR/iso-topology/internal/model"
-	"github.com/MarkovWangRR/iso-topology/iso25d"
+	model "github.com/NexusFox88/iso-topology/internal/model"
+	"github.com/NexusFox88/iso-topology/iso25d"
 )
 
 // Match the composite renderer's suppression of on-face text BEFORE layout.

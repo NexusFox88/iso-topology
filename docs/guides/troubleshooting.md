@@ -17,13 +17,13 @@ Find your symptom below, apply the fix, and rerun the relevant command. For expe
 
 ## Install / build
 
-### `go install` says "module found, but does not contain package github.com/MarkovWangRR/iso-topology/cmd/isotopo"
+### `go install` says "module found, but does not contain package github.com/NexusFox88/iso-topology/cmd/isotopo"
 
 Stop using `@v0.2.0` — that release was broken (`.gitignore` excluded
 the CLI source from the zip). Use the revision matching these docs:
 
 ```bash
-go install github.com/MarkovWangRR/iso-topology/cmd/isotopo@main
+go install github.com/NexusFox88/iso-topology/cmd/isotopo@main
 ```
 
 ### `go install` says "command not found: isotopo"
@@ -44,7 +44,7 @@ older release if one exists for your toolchain.
 
 ### `pkg.go.dev` shows 404 for a fresh release
 
-The proxy and documentation index update asynchronously; there is no fixed publication delay. To request the specific version, visit `https://pkg.go.dev/github.com/MarkovWangRR/iso-topology@vX.Y.Z`
+The proxy and documentation index update asynchronously; there is no fixed publication delay. To request the specific version, visit `https://pkg.go.dev/github.com/NexusFox88/iso-topology@vX.Y.Z`
 directly — that forces an on-demand fetch.
 
 ## Render failures
@@ -140,7 +140,7 @@ edge -> cluster.api  # ✅
 
 ## Library use
 
-### `import "github.com/MarkovWangRR/iso-topology"` doesn't resolve
+### `import "github.com/NexusFox88/iso-topology"` doesn't resolve
 
 If you're behind a corporate proxy or running `GOPROXY=off`, the
 public proxy lookup fails. Set `GOPROXY=https://proxy.golang.org,direct`
@@ -148,11 +148,11 @@ or add the module to your private mirror.
 
 ### My Go code doesn't see the new `Document.Scene()` helper
 
-The method was added in v0.2.1. Bump your `require` and run
-`go mod tidy`:
+Use v0.17.0 or later with the current module path. Update imports and your
+`require`, then run `go mod tidy`:
 
 ```go.mod
-require github.com/MarkovWangRR/iso-topology v0.2.1
+require github.com/NexusFox88/iso-topology v0.17.0
 ```
 
 ## Output quality

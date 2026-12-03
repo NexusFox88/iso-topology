@@ -3,8 +3,8 @@ package scene
 import (
 	"strings"
 
-	model "github.com/MarkovWangRR/iso-topology/internal/model"
-	"github.com/MarkovWangRR/iso-topology/iso25d"
+	model "github.com/NexusFox88/iso-topology/internal/model"
+	"github.com/NexusFox88/iso-topology/iso25d"
 )
 
 // PartLocalOffset combines the two authored coordinate systems exactly once.

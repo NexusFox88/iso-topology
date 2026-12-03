@@ -4,9 +4,9 @@ import (
 	"math"
 	"sort"
 
-	"github.com/MarkovWangRR/iso-topology/internal/geometry"
-	"github.com/MarkovWangRR/iso-topology/internal/quality"
-	"github.com/MarkovWangRR/iso-topology/internal/style"
+	"github.com/NexusFox88/iso-topology/internal/geometry"
+	"github.com/NexusFox88/iso-topology/internal/quality"
+	"github.com/NexusFox88/iso-topology/internal/style"
 	"github.com/mazznoer/csscolorparser"
 )
 

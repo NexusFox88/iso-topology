@@ -32,8 +32,9 @@ changing code. For a development setup, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 See [the architecture map](development/architecture.md) for data flow and the
 domain dependency rules. Do not import `internal/` from public clients.
-The published Go module path remains `github.com/MarkovWangRR/iso-topology`.
-The GitHub repository is `NexusFox88/iso-topology`; these identities are distinct.
+The Go module and GitHub repository use `github.com/NexusFox88/iso-topology`.
+The owner authorized this module migration on 2026-12-03. Keep imports, install
+commands, schema URLs and generated documentation aligned with that identity.
 
 ## Preserve the contracts
 

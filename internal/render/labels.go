@@ -4,10 +4,10 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/MarkovWangRR/iso-topology/internal/geometry"
-	"github.com/MarkovWangRR/iso-topology/internal/routing"
-	"github.com/MarkovWangRR/iso-topology/internal/scene"
-	"github.com/MarkovWangRR/iso-topology/internal/svgdoc"
+	"github.com/NexusFox88/iso-topology/internal/geometry"
+	"github.com/NexusFox88/iso-topology/internal/routing"
+	"github.com/NexusFox88/iso-topology/internal/scene"
+	"github.com/NexusFox88/iso-topology/internal/svgdoc"
 )
 
 func emitConnectorText(sb *strings.Builder, req routing.ConnectorTextRequest, placement routing.ConnectorTextPlacement, bg, ink string, fonts map[string]bool, bodyRefined ...bool) routing.ConnectorLabel {

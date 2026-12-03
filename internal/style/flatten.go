@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"strings"
 
-	model "github.com/MarkovWangRR/iso-topology/internal/model"
-	"github.com/MarkovWangRR/iso-topology/iso25d"
+	model "github.com/NexusFox88/iso-topology/internal/model"
+	"github.com/NexusFox88/iso-topology/iso25d"
 )
 
 // Flatten lowers a Node + Theme into the flat iso25d.ConvertOpts surface

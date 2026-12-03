@@ -16,8 +16,8 @@ Without Go, download and verify the [prebuilt CLI and MCP binaries](./01-install
 For the current documented source version, use Go 1.25 or later:
 
 ```bash
-go install github.com/MarkovWangRR/iso-topology/cmd/isotopo@main
-go install github.com/MarkovWangRR/iso-topology/cmd/isotopo-mcp@main
+go install github.com/NexusFox88/iso-topology/cmd/isotopo@main
+go install github.com/NexusFox88/iso-topology/cmd/isotopo-mcp@main
 isotopo capabilities
 ```
 

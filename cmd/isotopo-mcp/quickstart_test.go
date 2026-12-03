@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	isotopo "github.com/MarkovWangRR/iso-topology"
+	isotopo "github.com/NexusFox88/iso-topology"
 )
 
 func TestCapabilitiesFullCompatibility(t *testing.T) {

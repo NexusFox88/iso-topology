@@ -21,8 +21,8 @@ import (
 	"sort"
 	"strings"
 
-	isotopo "github.com/MarkovWangRR/iso-topology"
-	"github.com/MarkovWangRR/iso-topology/iso25d"
+	isotopo "github.com/NexusFox88/iso-topology"
+	"github.com/NexusFox88/iso-topology/iso25d"
 )
 
 func main() {
@@ -65,7 +65,7 @@ func writeLLMsTxt() error {
 	b.WriteString("# iso-topology\n\n")
 	fmt.Fprintf(&b, "> iso-topology is an open-source Go CLI and library that renders a small text DSL into design-grade 2.5D isometric SVG architecture diagrams. It is a diagram-as-code tool built agent-first: an LLM can discover the DSL (`isotopo capabilities`), validate documents before render (JSONPath-located issues with fix suggestions; exit codes 0 clean / 2 warnings / 3 errors), and produce deterministic, git-diffable SVG. Capabilities v%s: %d iso shapes, %d composition primitives, declarative layout/place positioning (no hand-computed coordinates), %d built-in icons including real brand logos.\n\n",
 		cap.Version, len(cap.Shapes), len(cap.Primitives), len(iso25d.IconCatalog()))
-	b.WriteString("Install: `go install github.com/MarkovWangRR/iso-topology/cmd/isotopo@main` — local SVG rendering in a Go binary. Inputs: `.yaml` (declarative composition), `.d2` (auto-layout), `.json`. The MCP server (`isotopo-mcp`) exposes seven tools: capabilities, validate, evaluate, repair, render, snapshot, and preview. SVG rendering runs locally; PNG/PDF export needs an external rasterizer. These docs track main; @latest selects a tagged release.\n\n")
+	b.WriteString("Install: `go install github.com/NexusFox88/iso-topology/cmd/isotopo@main` — local SVG rendering in a Go binary. Inputs: `.yaml` (declarative composition), `.d2` (auto-layout), `.json`. The MCP server (`isotopo-mcp`) exposes seven tools: capabilities, validate, evaluate, repair, render, snapshot, and preview. SVG rendering runs locally; PNG/PDF export needs an external rasterizer. These docs track main; @latest selects a tagged release.\n\n")
 
 	b.WriteString("Official documentation: https://iso-topology.mintlify.site/ — for setup, examples and current feature limits.\n\n")
 	b.WriteString("## Agent integration\n\n")
@@ -478,7 +478,7 @@ func writeDSLSchema() error {
 
 	schema := map[string]any{
 		"$schema":     "https://json-schema.org/draft/2020-12/schema",
-		"$id":         "https://github.com/MarkovWangRR/iso-topology/blob/main/docs/agent/schema/dsl.schema.json",
+		"$id":         "https://github.com/NexusFox88/iso-topology/blob/main/docs/agent/schema/dsl.schema.json",
 		"title":       "iso-topology Document",
 		"description": fmt.Sprintf("YAML/JSON DSL accepted by isotopo render. Generated for capabilities v%s.", cap.Version),
 		"type":        "object",

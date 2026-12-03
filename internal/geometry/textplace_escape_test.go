@@ -5,8 +5,8 @@ import (
 	"math/rand"
 	"testing"
 
-	"github.com/MarkovWangRR/iso-topology/internal/geometry"
-	routingpkg "github.com/MarkovWangRR/iso-topology/internal/routing"
+	"github.com/NexusFox88/iso-topology/internal/geometry"
+	routingpkg "github.com/NexusFox88/iso-topology/internal/routing"
 )
 
 func TestPlaceTextEscapesExhaustedCandidates(t *testing.T) {

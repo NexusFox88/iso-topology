@@ -12,7 +12,7 @@ New to the tool? Start with the [AI quickstart](../getting-started/00-onboarding
 ## Install
 
 ```bash
-go install github.com/MarkovWangRR/iso-topology/cmd/isotopo-mcp@main
+go install github.com/NexusFox88/iso-topology/cmd/isotopo-mcp@main
 ```
 
 Core SVG generation runs locally in Go. The optional PNG snapshot tool needs an external rasterizer such as resvg. These docs track `main`; pin a tested revision for repeatable results.

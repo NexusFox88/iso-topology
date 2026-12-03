@@ -6,8 +6,8 @@ import (
 	"strings"
 	"testing"
 
-	model "github.com/MarkovWangRR/iso-topology/internal/model"
-	"github.com/MarkovWangRR/iso-topology/internal/render"
+	model "github.com/NexusFox88/iso-topology/internal/model"
+	"github.com/NexusFox88/iso-topology/internal/render"
 )
 
 // TestDefaultLabelSizesLegible guards the default text sizes for node and edge

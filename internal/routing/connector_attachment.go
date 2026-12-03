@@ -3,7 +3,7 @@ package routing
 import (
 	"math"
 
-	"github.com/MarkovWangRR/iso-topology/internal/geometry"
+	"github.com/NexusFox88/iso-topology/internal/geometry"
 )
 
 // ConnectorAttachments separates logical references, resolved instance/port

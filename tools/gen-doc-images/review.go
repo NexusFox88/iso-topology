@@ -3,7 +3,7 @@ package main
 import (
 	"encoding/json"
 	"fmt"
-	iso "github.com/MarkovWangRR/iso-topology"
+	iso "github.com/NexusFox88/iso-topology"
 	"image"
 	_ "image/png"
 	"math"

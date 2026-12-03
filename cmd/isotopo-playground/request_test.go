@@ -2,7 +2,7 @@ package main
 
 import (
 	"encoding/json"
-	iso "github.com/MarkovWangRR/iso-topology"
+	iso "github.com/NexusFox88/iso-topology"
 	"strings"
 	"testing"
 )

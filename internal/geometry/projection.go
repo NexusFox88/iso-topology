@@ -3,7 +3,7 @@ package geometry
 import (
 	"math"
 
-	"github.com/MarkovWangRR/iso-topology/iso25d"
+	"github.com/NexusFox88/iso-topology/iso25d"
 )
 
 // Single source: the projection constants live in iso25d; this package

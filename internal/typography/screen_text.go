@@ -4,7 +4,7 @@ import (
 	"math"
 	"strings"
 
-	"github.com/MarkovWangRR/iso-topology/textmetrics"
+	"github.com/NexusFox88/iso-topology/textmetrics"
 )
 
 // ScreenTextBlock owns the geometry used by the chip, its hit target, text,

@@ -8,8 +8,8 @@ import (
 	"strings"
 	"testing"
 
-	model "github.com/MarkovWangRR/iso-topology/internal/model"
-	"github.com/MarkovWangRR/iso-topology/internal/svgdoc"
+	model "github.com/NexusFox88/iso-topology/internal/model"
+	"github.com/NexusFox88/iso-topology/internal/svgdoc"
 )
 
 func TestCanvasGridUsesContinuousVectors(t *testing.T) {

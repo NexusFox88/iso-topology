@@ -4,8 +4,8 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/MarkovWangRR/iso-topology/internal/d2input"
-	model "github.com/MarkovWangRR/iso-topology/internal/model"
+	"github.com/NexusFox88/iso-topology/internal/d2input"
+	model "github.com/NexusFox88/iso-topology/internal/model"
 )
 
 // LoadInput parses diagram source of the given format ("yaml", "json",

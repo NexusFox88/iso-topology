@@ -4,7 +4,7 @@ import (
 	"math"
 	"strings"
 
-	"github.com/MarkovWangRR/iso-topology/textmetrics"
+	"github.com/NexusFox88/iso-topology/textmetrics"
 )
 
 // contentPlacement is the shared local layout consumed by both SVG emission

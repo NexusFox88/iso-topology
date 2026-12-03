@@ -4,8 +4,8 @@ import (
 	"regexp"
 	"testing"
 
-	model "github.com/MarkovWangRR/iso-topology/internal/model"
-	"github.com/MarkovWangRR/iso-topology/internal/render"
+	model "github.com/NexusFox88/iso-topology/internal/model"
+	"github.com/NexusFox88/iso-topology/internal/render"
 )
 
 func TestPlanTextNativeInkBounds(t *testing.T) {

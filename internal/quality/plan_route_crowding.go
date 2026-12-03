@@ -1,7 +1,7 @@
 package quality
 
 import (
-	"github.com/MarkovWangRR/iso-topology/internal/typography"
+	"github.com/NexusFox88/iso-topology/internal/typography"
 )
 
 // PlanRouteCrowding observes final submitted plan routes. Envelopes include a

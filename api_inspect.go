@@ -1,9 +1,9 @@
 package isotopo
 
 import (
-	catalog "github.com/MarkovWangRR/iso-topology/internal/catalog"
-	diagnostics "github.com/MarkovWangRR/iso-topology/internal/diagnostics"
-	model "github.com/MarkovWangRR/iso-topology/internal/model"
+	catalog "github.com/NexusFox88/iso-topology/internal/catalog"
+	diagnostics "github.com/NexusFox88/iso-topology/internal/diagnostics"
+	model "github.com/NexusFox88/iso-topology/internal/model"
 )
 
 // BodyOcclusions detects body-vs-body occlusion across the document. It is an
