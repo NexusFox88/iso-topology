@@ -1861,8 +1861,6 @@ Go 1.25 or later is required to build the project. These docs track `main`.
 pin a tested tag or commit when reproducibility matters.
 
 The repository is [NexusFox88/iso-topology](https://github.com/NexusFox88/iso-topology).
-The module path remains `github.com/MarkovWangRR/iso-topology` for Go imports and
-installation commands. These identifiers deliberately differ.
 
 ## Local rendering and export dependencies
 
@@ -2679,8 +2677,7 @@ linked into the binary.
 
 These docs track `main`. Install `@main` to use the current documented feature
 set, or `@latest` for the newest tagged release. Releases can lag behind `main`.
-The Go module path remains `github.com/MarkovWangRR/iso-topology`, even though
-the repository now lives at `NexusFox88/iso-topology`.
+Source code and releases are maintained in [NexusFox88/iso-topology](https://github.com/NexusFox88/iso-topology).
 
 ## Prebuilt CLI and MCP server (no Go required)
 
@@ -4903,8 +4900,8 @@ is on your `PATH`. Run `isotopo capabilities` to verify the installation.
   These docs track the `main` branch. Use `@main` for the features documented here,
   or `@latest` for the newest tagged release, which may have fewer features.
 
-  The Go module path is still `github.com/MarkovWangRR/iso-topology`. The source
-  repository now lives at [NexusFox88/iso-topology](https://github.com/NexusFox88/iso-topology).
+  Source code and releases are maintained in
+  [NexusFox88/iso-topology](https://github.com/NexusFox88/iso-topology).
 </Note>
 
 ## 2. Describe a small architecture
@@ -5262,7 +5259,7 @@ Source: https://iso-topology.mintlify.site/reference/cli
 Commands, flags, output files, and exit codes for isotopo.
 
 iso-topology has two faces: a CLI (`isotopo`) and a Go library
-(`github.com/MarkovWangRR/iso-topology`). Both expose the same
+([NexusFox88/iso-topology](https://github.com/NexusFox88/iso-topology)). Both expose the same
 rendering pipeline.
 
 ## CLI
@@ -7895,7 +7892,7 @@ go install github.com/MarkovWangRR/iso-topology/cmd/isotopo@main
 go install github.com/MarkovWangRR/iso-topology/cmd/isotopo-mcp@main
 ```
 
-文档对应 main；`@latest` 对应最新标签版本。需要可复现构建时，固定已验证的标签或提交。Go module 保留 `github.com/MarkovWangRR/iso-topology`，源码仓库则是 `NexusFox88/iso-topology`。
+文档对应 main；`@latest` 对应最新标签版本。需要可复现构建时，固定已验证的标签或提交。源码与发行版统一在 [NexusFox88/iso-topology](https://github.com/NexusFox88/iso-topology) 维护。
 
 ## 查找命令安装位置
 
