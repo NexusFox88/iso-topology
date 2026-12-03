@@ -186,7 +186,7 @@ func connectorTextBodyRegressionDoc() *model.Document {
 	for i := 0; i < 3; i++ {
 		n.Connectors = append(n.Connectors, &model.Connector{From: fmt.Sprintf("n%d", i*2), To: fmt.Sprintf("n%d", i*2+1), Routing: "orthogonal", Arrow: "triangle", Label: "request", LabelFontSize: 13, LabelFontFamily: "Source Sans Pro"})
 	}
-	return &model.Document{Nodes: map[string]*model.Node{"scene": n}}
+	return pinIsoFixtureFaces(&model.Document{Nodes: map[string]*model.Node{"scene": n}})
 }
 
 func TestConnectorTextBodyRealRegression(t *testing.T) {

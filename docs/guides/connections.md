@@ -30,6 +30,10 @@ This is a fragment inside `nodes.scene`. Render the full document to inspect the
 | `orthogonal2` | Obstacle-aware routing around nearby objects | Does the full result remain readable? |
 | `bezier` | An intentionally curved relationship | Does the curve communicate direction clearly? |
 
+For same-level nodes with automatic endpoints, `orthogonal` now tries clear straight and simple one-bend routes before keeping a more complex path. Selection checks the projected body silhouettes and other connections, so an open corridor does not need manual waypoints. This behavior is available from [v0.17.2](https://github.com/NexusFox88/iso-topology/releases/tag/v0.17.2); the [microservices example](../examples/microservices.md) shows it with unchanged D2 source.
+
+Explicit anchors, ports, elbows, bends and waypoints preserve your routing intent. Cross-level links keep their height transitions, and `orthogonal2` retains its obstacle-search and adaptive channel behavior. Dense scenes may still need more space or a narrower scope.
+
 For asynchronous traffic, add `stroke: {dash: "6 4"}` to the connector. Keep this convention consistent within a diagram.
 
 ## Pick a port in Studio

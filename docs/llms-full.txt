@@ -2375,6 +2375,8 @@ A user reaches a gateway, which routes requests to services and storage. This is
 
 [Open the full-size SVG](../assets/microservice.svg) · [Download PNG](../assets/microservice.png) to inspect the connections and labels. The image is generated from the complete source below.
 
+The isometric image uses the default routing in [v0.17.2](https://github.com/NexusFox88/iso-topology/releases/tag/v0.17.2). The six relationships below require no manually placed ports or waypoints.
+
 ## Reproduce this diagram
 
 You need Go 1.25 or later and Git. The complete source is [`samples/topology/microservice/input.d2`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/microservice/input.d2).
@@ -2485,7 +2487,7 @@ Reproducible architecture diagrams for microservices, Kubernetes, ClickHouse, AI
 
 Choose the system closest to yours. Each worked example includes complete source, reproduction commands, and specific changes to try.
 
-The documentation examples use isometric views. All 20 maintained diagrams have been regenerated and checked with [v0.17.1](https://github.com/NexusFox88/iso-topology/releases/tag/v0.17.1). [Source and image hashes](/assets/diagrams.json) record the published assets.
+The documentation examples use isometric views. All 20 maintained diagrams have been regenerated and checked with [v0.17.2](https://github.com/NexusFox88/iso-topology/releases/tag/v0.17.2). [Source and image hashes](/assets/diagrams.json) record the published assets.
 
 <div className="iso-gallery"><div className="iso-examples">
   <a className="iso-example" href="/examples/kubernetes-architecture"><div className="iso-example-image"><img src="/assets/kubernetes-request.svg" alt="Kubernetes: Requests & ownership" loading="lazy" /></div><div className="iso-gallery-caption"><span className="iso-eyebrow">YAML</span><h3>Kubernetes<span aria-hidden="true">↗</span></h3><p>Requests & ownership</p></div></a>
@@ -3515,6 +3517,10 @@ This is a fragment inside `nodes.scene`. Render the full document to inspect the
 | `orthogonal` | Legs aligned to the isometric ground axes | Are the elbow and label clear? |
 | `orthogonal2` | Obstacle-aware routing around nearby objects | Does the full result remain readable? |
 | `bezier` | An intentionally curved relationship | Does the curve communicate direction clearly? |
+
+For same-level nodes with automatic endpoints, `orthogonal` now tries clear straight and simple one-bend routes before keeping a more complex path. Selection checks the projected body silhouettes and other connections, so an open corridor does not need manual waypoints. This behavior is available from [v0.17.2](https://github.com/NexusFox88/iso-topology/releases/tag/v0.17.2); the [microservices example](../examples/microservices.md) shows it with unchanged D2 source.
+
+Explicit anchors, ports, elbows, bends and waypoints preserve your routing intent. Cross-level links keep their height transitions, and `orthogonal2` retains its obstacle-search and adaptive channel behavior. Dense scenes may still need more space or a narrower scope.
 
 For asynchronous traffic, add `stroke: {dash: "6 4"}` to the connector. Keep this convention consistent within a diagram.
 
@@ -8039,7 +8045,7 @@ isotopo serve input.yaml
 
 修改一个标签，确认图更新和源文件保存，再逐步增加复杂度。
 
-文档样例统一展示等距图。全部 20 张维护样例已使用 [v0.17.1](https://github.com/NexusFox88/iso-topology/releases/tag/v0.17.1) 重新生成并校验；可在[样例库](/gallery)查看成图，在[图源记录](/assets/diagrams.json)核对源文件与图片的哈希。
+文档样例统一展示等距图。全部 20 张维护样例已使用 [v0.17.2](https://github.com/NexusFox88/iso-topology/releases/tag/v0.17.2) 重新生成并校验；可在[样例库](/gallery)查看成图，在[图源记录](/assets/diagrams.json)核对源文件与图片的哈希。
 
 ## 选择布局
 
@@ -8056,6 +8062,8 @@ isotopo serve input.yaml
 ## 连线与风格
 
 使用稳定 ID 连接组件。`orthogonal` 沿等距轴布线；`orthogonal2` 可尝试避障。手动端口和途经点表达明确意图，也会限制自动修复。
+
+同一高度、使用自动端点的 `orthogonal` 连线会优先尝试畅通的直线或单次转弯路径，并检查等距投影中的实际组件轮廓和其他连线。无需手动添加路径点来启用；[微服务示例](/examples/microservices)展示了未修改 D2 图源的默认结果。显式端口、连接面、弯折和路径点仍保留作者意图，跨高度连线保留升降段。
 
 主题统一默认颜色与文字；preset 复用重复组件风格。选择一个强调色和一个视觉核心，不要让每个节点都发光。长文字使用注释或屏幕方向标签。
 

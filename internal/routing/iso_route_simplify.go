@@ -1,0 +1,220 @@
+package routing
+
+import (
+	"math"
+	"strings"
+
+	"github.com/NexusFox88/iso-topology/internal/geometry"
+	model "github.com/NexusFox88/iso-topology/internal/model"
+)
+
+// simplifyAutomaticIso jointly chooses automatic docking and a short orthogonal
+// path. Candidates are checked in the final projected body geometry, rather
+// than assuming that a clear world footprint implies a visible screen stroke.
+// Authored anchors and height transitions retain the original route contract.
+func (r *IsoRouter) simplifyAutomaticIso(ci int, c *model.Connector, original IsoPath, collect bool) IsoPath {
+	if c.Routing != "orthogonal" || strings.Contains(c.From, ".") || strings.Contains(c.To, ".") || c.Bend != nil || c.Elbow != "" || len(c.Waypoints) > 0 || len(c.Waypoints3D) > 0 {
+		return original
+	}
+	a, okA := r.Anchors.ByID[c.From]
+	b, okB := r.Anchors.ByID[c.To]
+	if !okA || !okB || a.IsSubstrate || b.IsSubstrate || c.From == c.To || math.Abs(a.OffWZ-b.OffWZ) > .01 {
+		return original
+	}
+	tx, ty, z := r.Anchors.Tx, r.Anchors.Ty, a.OffWZ
+	source, target := PartBodyRegion(a, tx, ty), PartBodyRegion(b, tx, ty)
+	if len(source) == 0 || len(target) == 0 {
+		return original
+	}
+	project := func(p [2]float64) [2]float64 {
+		x, y := geometry.ProjectIso(p[0], p[1], z)
+		return [2]float64{x + tx, y + ty}
+	}
+	center := func(region geometry.ScreenRegion) [2]float64 {
+		bounds := geometry.RegionBounds(region)
+		x, y := geometry.IsoUnproject((bounds.X0+bounds.X1)/2-tx, (bounds.Y0+bounds.Y1)/2-ty, z)
+		return [2]float64{x, y}
+	}
+	sc, tc := center(source), center(target)
+	width := 2.0
+	if c.Stroke != nil && c.Stroke.Width != nil {
+		width = math.Max(width, *c.Stroke.Width)
+	}
+	var paint []ConnectorPaintPart
+	// Stable reduction; coverage uses polygon intervals, not sample points.
+	for _, p := range r.Anchors.ByID {
+		if !p.IsSubstrate {
+			region := PartBodyRegion(p, tx, ty)
+			if p.Id != c.From && p.Id != c.To {
+				for i, poly := range region {
+					region[i] = planCrowdingEnvelope(poly, width/2+1)
+				}
+			}
+			paint = append(paint, ConnectorPaintPart{Id: p.Id, Region: region})
+		}
+	}
+	clip := func(points [][2]float64) [][2]float64 {
+		points = ClipRouteEndRegion(points, target, 2)
+		return ClipRouteStartRegion(points, source, 1)
+	}
+	clear := func(points [][2]float64) bool {
+		if len(points) < 2 {
+			return false
+		}
+		coverage := ObserveConnectorCoverage(&ConnectorDrawing{Kind: "polyline", Points: points}, paint)
+		for _, s := range coverage.Spans {
+			if len(s.OpaqueParts) > 0 && s.T1-s.T0 > 1e-5 {
+				return false
+			}
+		}
+		return true
+	}
+	bestVisible := clip(append([][2]float64(nil), original.Points...))
+	best := original
+	bestBends, bestLength := isoSimpleMeasure(bestVisible)
+	others := append([][][2]float64(nil), r.placedVisible...)
+	others = append(others, r.referenceVisible[min(ci+1, len(r.referenceVisible)):]...)
+	baseCrowding := make([]float64, len(others))
+	for i, route := range others {
+		baseCrowding[i] = isoSimpleCrowding(bestVisible, [][][2]float64{route})
+	}
+	consider := func(world [][2]float64) {
+		world = isoSimpleCompact(world)
+		if len(world) < 2 || !source.ContainsEndpoint(project(world[0])) || !target.ContainsEndpoint(project(world[len(world)-1])) {
+			return
+		}
+		screen := make([][2]float64, len(world))
+		for i, p := range world {
+			screen[i] = project(p)
+		}
+		visible := clip(screen)
+		bends, length := isoSimpleMeasure(visible)
+		if length < 8 || bends > bestBends || (bends == bestBends && length >= bestLength-4) {
+			return
+		}
+		if !clear(visible) {
+			return
+		}
+		for i, route := range others {
+			if isoSimpleCrowding(visible, [][][2]float64{route}) > baseCrowding[i]+.01 {
+				return
+			}
+		}
+		// A tiny segment under an arrow is not an improvement over a longer route.
+		for i := 1; i < len(visible); i++ {
+			if math.Hypot(visible[i][0]-visible[i-1][0], visible[i][1]-visible[i-1][1]) < 8 {
+				return
+			}
+		}
+		best = IsoPath{Points: screen, RouteScreen: screen, RouteWorld: world}
+		if collect {
+			for _, p := range world {
+				best.World3D = append(best.World3D, [3]float64{p[0], p[1], z})
+			}
+		}
+		bestBends, bestLength = bends, length
+	}
+	// Shared-axis corridors provide straight routes even when face centres differ.
+	for axis := 0; axis < 2; axis++ {
+		for _, t := range []float64{.5, 0, 1, .25, .75} {
+			s, e := sc, tc
+			v := sc[axis] + t*(tc[axis]-sc[axis])
+			s[axis], e[axis] = v, v
+			consider([][2]float64{s, e})
+		}
+	}
+	// Move automatic docking within each body's silhouette. The small fixed
+	// candidate set is independent of image resolution and graph size.
+	offsets := [][2]float64{{0, 0}, {-.2, 0}, {.2, 0}, {0, -.2}, {0, .2}}
+	for _, so := range offsets {
+		for _, to := range offsets {
+			s := [2]float64{sc[0] + so[0]*a.W, sc[1] + so[1]*a.D}
+			e := [2]float64{tc[0] + to[0]*b.W, tc[1] + to[1]*b.D}
+			consider([][2]float64{s, {e[0], s[1]}, e})
+			consider([][2]float64{s, {s[0], e[1]}, e})
+		}
+	}
+	return best
+}
+
+func isoSimpleCompact(points [][2]float64) [][2]float64 {
+	out := make([][2]float64, 0, len(points))
+	for _, p := range points {
+		if len(out) > 0 && math.Hypot(p[0]-out[len(out)-1][0], p[1]-out[len(out)-1][1]) < .01 {
+			continue
+		}
+		for len(out) >= 2 {
+			a, b := out[len(out)-2], out[len(out)-1]
+			u, v := [2]float64{b[0] - a[0], b[1] - a[1]}, [2]float64{p[0] - b[0], p[1] - b[1]}
+			if math.Abs(u[0]*v[1]-u[1]*v[0]) > .01 || u[0]*v[0]+u[1]*v[1] < 0 {
+				break
+			}
+			out = out[:len(out)-1]
+		}
+		out = append(out, p)
+	}
+	return out
+}
+func isoSimpleMeasure(points [][2]float64) (int, float64) {
+	points = isoSimpleCompact(points)
+	length := 0.0
+	for i := 1; i < len(points); i++ {
+		length += math.Hypot(points[i][0]-points[i-1][0], points[i][1]-points[i-1][1])
+	}
+	return max(0, len(points)-2), length
+}
+
+// Penalize transverse crossings and long near-parallel overlap, including the
+// close lanes that can make two distinct relationships look like one wire.
+func isoSimpleCrowding(points [][2]float64, placed [][][2]float64) float64 {
+	cost := 0.0
+	for i := 1; i < len(points); i++ {
+		a, b := points[i-1], points[i]
+		dx, dy := b[0]-a[0], b[1]-a[1]
+		length := math.Hypot(dx, dy)
+		if length < .01 {
+			continue
+		}
+		for _, route := range placed {
+			for j := 1; j < len(route); j++ {
+				c, d := route[j-1], route[j]
+				ex, ey := d[0]-c[0], d[1]-c[1]
+				other := math.Hypot(ex, ey)
+				if other < .01 {
+					continue
+				}
+				den := dx*ey - dy*ex
+				if math.Abs(den) > .01 {
+					t := ((c[0]-a[0])*ey - (c[1]-a[1])*ex) / den
+					u := ((c[0]-a[0])*dy - (c[1]-a[1])*dx) / den
+					if t > .01 && t < .99 && u > .01 && u < .99 {
+						cost += 100
+					}
+				}
+				if math.Abs(dx*ex+dy*ey)/(length*other) > .98 && math.Abs((c[0]-a[0])*dy-(c[1]-a[1])*dx)/length < 10 {
+					p, q := ((c[0]-a[0])*dx+(c[1]-a[1])*dy)/length, ((d[0]-a[0])*dx+(d[1]-a[1])*dy)/length
+					overlap := math.Min(length, math.Max(p, q)) - math.Max(0, math.Min(p, q))
+					if overlap > 12 {
+						cost += overlap
+					}
+				}
+			}
+		}
+	}
+	return cost
+}
+
+// Curve control polygons are not their visible strokes. Use a fine bounded
+// flattening for crowding comparisons with mixed straight/curved diagrams.
+func isoVisiblePolyline(points [][2]float64, curved bool) [][2]float64 {
+	if curved && len(points) == 3 {
+		q := geometry.Quadratic{points[0], points[1], points[2]}
+		samples := q.Samples(.1)
+		out := make([][2]float64, len(samples))
+		for i, s := range samples {
+			out[i] = s.P
+		}
+		return out
+	}
+	return append([][2]float64(nil), points...)
+}

@@ -44,6 +44,9 @@ func (r *IsoRouter) Resolve(ci int, c *model.Connector, collect, trace bool) (Is
 		if !ok {
 			return IsoPath{}, false
 		}
+		if !r.disableSimplify {
+			raw = r.simplifyAutomaticIso(ci, c, raw, collect)
+		}
 		pts, routeWorld, routeScreen, world3D = raw.Points, raw.RouteWorld, raw.RouteScreen, raw.World3D
 	case "bezier":
 		// v2.1 — single quadratic curve from c.From to c.To, control
@@ -175,6 +178,7 @@ func (r *IsoRouter) Resolve(ci int, c *model.Connector, collect, trace bool) (Is
 		return IsoPath{}, false
 	}
 
+	r.placedVisible = append(r.placedVisible, isoVisiblePolyline(pts, curved))
 	return IsoPath{Points: pts, RouteWorld: routeWorld, RouteScreen: routeScreen,
 		ObservedWorld: collWorld, ObservedScreen: collScreen, World3D: world3D,
 		Curved: curved, Trace: pathTrace}, true
