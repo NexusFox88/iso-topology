@@ -2,7 +2,9 @@
 """Audit deployed documentation against docs.json; Python standard library only.
 
 Run after a deployment, not during a PR build. Emits a JSON evidence report and
-exits nonzero on incomplete checks or inconsistent metadata. It does not measure
+exits nonzero on incomplete checks, inconsistent metadata, or broken owned downloads.
+Downloads are checked against this checkout, so run at the deployed revision.
+It does not measure
 rankings, indexing, browser performance, or AI recommendations.
 """
 
@@ -10,12 +12,13 @@ import argparse
 import concurrent.futures
 from datetime import datetime, timezone
 from html.parser import HTMLParser
+import hashlib
 import json
 from pathlib import Path
 import re
 import time
 from urllib.error import HTTPError, URLError
-from urllib.parse import urlsplit
+from urllib.parse import unquote, urljoin, urlsplit
 from urllib.request import Request, urlopen
 from urllib.robotparser import RobotFileParser
 import xml.etree.ElementTree as ET
@@ -31,9 +34,15 @@ class Metadata(HTMLParser):
         self.h1 = 0
         self.structured = []
         self.in_json = False
+        self.download_links = []
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
+        # Explicit downloads and playable media; do not crawl every icon/image,
+        # script, stylesheet, or third-party link on the documentation site.
+        attribute = "href" if tag == "a" else "src" if tag in {"video", "audio", "source", "track"} else None
+        if attribute and attrs.get(attribute):
+            self.download_links.append((tag, attrs[attribute]))
         if tag == "title":
             self.in_title = True
         elif tag == "h1":
@@ -85,12 +94,18 @@ def navigation_pages(value):
     return pages
 
 
-def fetch(url):
+MAX_RESPONSE_BYTES = 8 * 1024 * 1024
+
+
+def fetch_bytes(url):
     # Retry transient transport errors, rate limits and 5xx only, at most twice.
     for attempt in range(3):
         try:
             with urlopen(Request(url, headers={"User-Agent": "iso-topology-seo-audit/1.0"}), timeout=20) as r:
-                return r.url, dict(r.headers.items()), r.read().decode("utf-8")
+                body = r.read(MAX_RESPONSE_BYTES + 1)
+                if len(body) > MAX_RESPONSE_BYTES:
+                    raise ValueError("response exceeds the 8 MiB audit limit")
+                return r.url, dict(r.headers.items()), body
         except HTTPError as exc:
             if attempt == 2 or (exc.code != 429 and exc.code < 500):
                 raise
@@ -98,6 +113,11 @@ def fetch(url):
             if attempt == 2:
                 raise
         time.sleep(attempt + 1)
+
+
+def fetch(url):
+    final, headers, body = fetch_bytes(url)
+    return final, headers, body.decode("utf-8")
 
 
 def header(headers, name):
@@ -140,7 +160,135 @@ def page_errors(url, final, headers, body):
     return errors, meta
 
 
-def audit(config, base, loader=fetch):
+
+DOWNLOAD_SUFFIXES = {".yaml", ".yml", ".d2", ".json", ".txt", ".vtt", ".svg", ".png", ".mp4", ".pdf", ".zip"}
+RAW_DOCS = re.compile(r"^/NexusFox88/iso-topology/[0-9a-f]{40}/docs/(.+)$")
+DOWNLOAD_MIME = {".svg": "image/svg+xml", ".png": "image/png", ".mp4": "video/mp4",
+                 ".vtt": "text/vtt", ".pdf": "application/pdf"}
+
+
+def download_source(address, base, docs_root):
+    """Map only owned, explicit public file locations to a checkout source.
+
+    Raw GitHub URLs must pin a commit. GitHub Pages media belongs to playground/.
+    A missing mapped file is an error, not a reason to silently skip its URL.
+    """
+    u = urlsplit(address)
+    path = unquote(u.path)
+    if Path(path).suffix.lower() not in DOWNLOAD_SUFFIXES:
+        return None
+    if (u.scheme, u.netloc.lower()) == (urlsplit(base).scheme, urlsplit(base).netloc.lower()):
+        if not path.startswith(("/assets/", "/agent/schema/")):
+            return None
+        root, relative = docs_root, path.lstrip("/")
+    elif u.scheme == "https" and u.netloc.lower() == "raw.githubusercontent.com" and RAW_DOCS.fullmatch(path):
+        root, relative = docs_root, RAW_DOCS.fullmatch(path).group(1)
+    elif u.scheme == "https" and u.netloc.lower() == "nexusfox88.github.io" and path.startswith("/iso-topology/"):
+        root, relative = docs_root.parent / "playground", path.removeprefix("/iso-topology/")
+    else:
+        return None
+    root = root.resolve()
+    file = (root / relative).resolve()
+    if not file.is_relative_to(root):
+        raise ValueError("download path escapes its source root")
+    return file
+
+
+
+def svg_structure(data):
+    """Normalize XML serialization and only outer SVG path-data whitespace.
+
+    The host may spell empty elements differently or trim a path's trailing
+    space. Keep text/tails, comments, styles, attributes, and path commands.
+    Path whitespace: https://www.w3.org/TR/SVG/paths.html#PathDataBNF
+    """
+    output = []
+
+    class SVGTarget(ET.C14NWriterTarget):
+        root_seen = False
+
+        def start(self, tag, attrs):
+            if not self.root_seen:
+                if tag != "{http://www.w3.org/2000/svg}svg":
+                    raise ValueError("expected an SVG root")
+                self.root_seen = True
+            if tag == "{http://www.w3.org/2000/svg}path" and "d" in attrs:
+                attrs = dict(attrs)
+                attrs["d"] = attrs["d"].strip(" \t\r\n")
+            return super().start(tag, attrs)
+
+        def doctype(self, name, pubid, system):
+            raise ValueError("SVG doctypes are outside the generated-artifact audit")
+
+    # A streaming target preserves processing instructions/comments outside
+    # the root too; converting only the root tree would silently discard them.
+    parser = ET.XMLParser(target=SVGTarget(output.append, with_comments=True))
+    parser.feed(data)
+    parser.close()
+    return "".join(output)
+
+
+def audit_downloads(pages, base, docs_root, loader):
+    downloads, errors = {}, []
+    for page in pages:
+        for tag, href in page.pop("download_links", []):
+            address = urlsplit(urljoin(page["url"], href))._replace(fragment="").geturl()
+            try:
+                source = download_source(address, base, docs_root)
+            except ValueError as exc:
+                errors.append(f"{address}: {exc}")
+                continue
+            if source is None:
+                continue
+            entry = downloads.setdefault(address, {"source": source, "referenced_by": set(), "track": False})
+            entry["referenced_by"].add(page["url"])
+            entry["track"] |= tag == "track"
+
+    def inspect(address):
+        entry = downloads[address]
+        row = {"url": address, "referenced_by": sorted(entry["referenced_by"]), "errors": []}
+        problems = row["errors"]
+        try:
+            expected = entry["source"].read_bytes()
+            final, headers, body = loader(address)
+            row.update(final=final, bytes=len(body), sha256=hashlib.sha256(body).hexdigest(),
+                       expected_sha256=hashlib.sha256(expected).hexdigest(),
+                       content_type=header(headers, "content-type"))
+            if normalized(final) != normalized(address):
+                problems.append(f"unexpected redirect to {final}")
+            mime = row["content_type"].split(";", 1)[0].strip().lower()
+            if not mime or mime in {"text/html", "application/xhtml+xml"}:
+                problems.append("download response is missing a content type or is HTML")
+            required = DOWNLOAD_MIME.get(entry["source"].suffix.lower())
+            if required and mime != required:
+                problems.append(f"expected content type {required}, received {mime}")
+            row["bytes_match"] = body == expected
+            row["comparison"] = "bytes"
+            if body != expected:
+                if entry["source"].suffix.lower() == ".svg" and mime == "image/svg+xml":
+                    row["comparison"] = "svg_structure"
+                    if svg_structure(body) != svg_structure(expected):
+                        problems.append("download SVG structure differs from checkout source")
+                else:
+                    problems.append("download bytes differ from checkout source")
+            origin = urlsplit(base).scheme + "://" + urlsplit(base).netloc
+            if entry["track"] and normalized(address)[:2] != normalized(base)[:2]:
+                if header(headers, "access-control-allow-origin") not in {"*", origin}:
+                    problems.append("cross-origin caption track lacks matching CORS permission")
+        except Exception as exc:
+            problems.append(f"{type(exc).__name__}: {exc}")
+        row["passed"] = not problems
+        return row
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+        rows = list(pool.map(inspect, sorted(downloads)))
+    for row in rows:
+        errors.extend(f"{row['url']}: {err}" for err in row["errors"])
+    return rows, errors
+
+
+def audit(config, base, loader=fetch, download_loader=fetch_bytes, docs_root=None):
+    docs_root = Path(docs_root) if docs_root is not None else Path(__file__).resolve().parents[1] / "docs"
     pages = navigation_pages(config["navigation"])
     if not pages:
         raise ValueError("docs.json navigation contains no pages")
@@ -196,7 +344,7 @@ def audit(config, base, loader=fetch):
                     if not robots.can_fetch(bot, url):
                         problems.append(f"robots.txt blocks {bot}")
             return {"url": url, "final": final, "title": meta.title,
-                    "canonical": meta.canonicals, "errors": problems}
+                    "canonical": meta.canonicals, "errors": problems, "download_links": meta.download_links}
         except Exception as exc:
             return {"url": url, "errors": [f"{type(exc).__name__}: {exc}"]}
 
@@ -204,6 +352,10 @@ def audit(config, base, loader=fetch):
         report["pages"] = list(pool.map(inspect, sorted(pages)))
     for page in report["pages"]:
         errors.extend(f"{page['url']}: {err}" for err in page["errors"])
+    report["downloads"], download_errors = audit_downloads(report["pages"], base, docs_root, download_loader)
+    errors.extend(download_errors)
+    report["download_extensions"] = sorted(DOWNLOAD_SUFFIXES)
+    report["download_scope"] = "Explicit file links and media sources under documentation assets/schema, commit-pinned raw docs, and project GitHub Pages; excludes arbitrary third-party links and image-only references."
     report["passed"] = not errors
     return report
 
@@ -217,7 +369,7 @@ def main():
     base = config["seo"]["metatags"]["canonical"].rstrip("/")
     if urlsplit(base).scheme != "https":
         parser.error("canonical must be an HTTPS URL")
-    report = audit(config, base)
+    report = audit(config, base, docs_root=args.config.parent)
     text = json.dumps(report, indent=2, ensure_ascii=False) + "\n"
     if args.output:
         args.output.parent.mkdir(parents=True, exist_ok=True)
