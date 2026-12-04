@@ -13,6 +13,15 @@ def svg_text(svg):
     root = ET.fromstring(svg)
     return " ".join(" ".join(el.itertext()) for el in root.iter() if el.tag.rsplit("}", 1)[-1] == "text")
 
+def open_file(page, payload):
+    # File.text() is asynchronous. With identical YAML, an enabled Apply button
+    # and unchanged source can both belong to the previous render. Wait for the
+    # new blob URL, which renderResult publishes only for the accepted revision.
+    previous_preview = page.locator("#diagram").get_attribute("src")
+    page.set_input_files("#file", payload)
+    expect(page.locator("#diagram")).not_to_have_attribute("src", previous_preview, timeout=45000)
+    expect(page.locator("#apply")).to_be_enabled(timeout=45000)
+
 url = os.environ.get("PLAYGROUND_URL", "https://nexusfox88.github.io/iso-topology/")
 expected = os.environ.get("EXPECTED_COMMIT")
 parts = urlsplit(url)
@@ -57,11 +66,11 @@ with sync_playwright() as p:
     # A project can change layout while leaving authored YAML byte-identical.
     moved_project = json.loads(downloads["architecture.isotopo.json"])
     moved_project["layout_state"]["positions"]["api"]["y"] += 120
-    page.set_input_files("#file", {"name": "moved.isotopo.json", "mimeType": "application/json", "buffer": json.dumps(moved_project).encode()})
+    open_file(page, {"name": "moved.isotopo.json", "mimeType": "application/json", "buffer": json.dumps(moved_project).encode()})
     expect(page.locator("#apply")).to_be_enabled(timeout=45000)
     expect(page.locator("#source")).to_have_value(source)
     expect(page.locator("#step-export")).to_have_attribute("data-complete", "false")
-    page.set_input_files("#file", {"name": "architecture.isotopo.json", "mimeType": "application/json", "buffer": downloads["architecture.isotopo.json"].encode()})
+    open_file(page, {"name": "architecture.isotopo.json", "mimeType": "application/json", "buffer": downloads["architecture.isotopo.json"].encode()})
     expect(page.locator("#apply")).to_be_enabled(timeout=45000)
     before_count = page.locator("#node option").count()
     page.click("#add")
@@ -73,7 +82,7 @@ with sync_playwright() as p:
     page.click("#redo")
     expect(page.locator("#apply")).to_be_enabled(timeout=45000)
     assert page.locator("#node option").count() == before_count + 1
-    page.set_input_files("#file", {"name": "architecture.isotopo.json", "mimeType": "application/json", "buffer": downloads["architecture.isotopo.json"].encode()})
+    open_file(page, {"name": "architecture.isotopo.json", "mimeType": "application/json", "buffer": downloads["architecture.isotopo.json"].encode()})
     expect(page.locator("#source")).to_have_value(source)
     expect(page.locator("#apply")).to_be_enabled(timeout=45000)
     assert page.locator("#node option").count() == before_count
@@ -100,7 +109,7 @@ with sync_playwright() as p:
     expect(page.locator("#source")).to_have_value(changed)
     expect(page.locator("#apply")).to_be_enabled(timeout=45000)
     # Re-open the actual earlier download, then export its rendered revision.
-    page.set_input_files("#file", {
+    open_file(page, {
         "name": "architecture.yaml", "mimeType": "text/yaml",
         "buffer": downloads["architecture.yaml"].encode(),
     })
@@ -134,7 +143,7 @@ with sync_playwright() as p:
     moved = json.loads(json.dumps(baseline))
     moved["layout_state"]["positions"]["api"]["y"] += 120
     moved["layout_state"]["positions"]["api"]["locked"] = True
-    clean.set_input_files("#file", {"name": "layout-only.isotopo.json", "mimeType": "application/json", "buffer": json.dumps(moved).encode()})
+    open_file(clean, {"name": "layout-only.isotopo.json", "mimeType": "application/json", "buffer": json.dumps(moved).encode()})
     expect(clean.locator("#apply")).to_be_enabled(timeout=45000)
     expect(clean.locator("#source")).to_have_value(baseline["source"])
     assert clean.evaluate("() => { const e = new Event('beforeunload', {cancelable:true}); dispatchEvent(e); return e.defaultPrevented; }")
