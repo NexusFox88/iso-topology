@@ -58,8 +58,15 @@ func ProjectedBounds(boxes [][6]float64) (minX, minY, maxX, maxY float64) {
 // layer (connectors, screen labels) using world-projected coords
 // renders pixel-aligned with the part's visible silhouette.
 func RenderComposite(parts []CompositePart) string {
+	svg, _ := RenderCompositeChecked(parts)
+	return svg
+}
+
+// RenderCompositeChecked returns no partial SVG if an explicit model cannot be
+// rendered. The legacy string-only entry point also fails closed with "".
+func RenderCompositeChecked(parts []CompositePart) (string, error) {
 	if len(parts) == 0 {
-		return ""
+		return "", nil
 	}
 
 	type rendered struct {
@@ -71,7 +78,16 @@ func RenderComposite(parts []CompositePart) string {
 	rs := make([]rendered, 0, len(parts))
 	fonts := make(fontResources)
 	for _, p := range parts {
-		full := convert2DTo25D(p.Shape, p.Opts, fonts)
+		var full string
+		if strings.EqualFold(strings.TrimSpace(p.Shape), "model") {
+			var err error
+			full, err = RenderModel(p.Opts)
+			if err != nil {
+				return "", fmt.Errorf("node %q appearance: %w", p.ID, err)
+			}
+		} else {
+			full = convert2DTo25D(p.Shape, p.Opts, fonts)
+		}
 		inner, stdW, stdH := stripOuterSVG(full)
 		sx := p.OffWX*cos30 - p.OffWY*cos30
 		sy := p.OffWX*sin30 + p.OffWY*sin30 - p.OffWZ
@@ -158,7 +174,7 @@ func RenderComposite(parts []CompositePart) string {
 		)
 	}
 	sb.WriteString(`</svg>`)
-	return textmetrics.DeduplicateFonts(sb.String())
+	return textmetrics.DeduplicateFonts(sb.String()), nil
 }
 
 // namespaceSVGIDs prefixes every id definition and reference inside one

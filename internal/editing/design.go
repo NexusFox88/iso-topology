@@ -161,6 +161,7 @@ func DesignScene(doc *model.Document, opts DesignOptions, evaluate func(*model.D
 		}
 	}
 	var best *designCandidate
+	var renderFailure error
 	var baseline quality.VisualDefects
 	extra := 0
 	for _, spec := range specs {
@@ -200,6 +201,12 @@ func DesignScene(doc *model.Document, opts DesignOptions, evaluate func(*model.D
 			}
 		}
 		drawn, report := evaluate(candidate)
+		if len(drawn.Errors) > 0 {
+			if renderFailure == nil {
+				renderFailure = fmt.Errorf("design render failed: %s", drawn.Errors[0].Message)
+			}
+			continue
+		}
 		space := observeDesignOutput(drawn, &report, width)
 		defects := diagnostics.SceneVisualDefects(candidate.Scene(), candidate.Theme, candidate.Canvas)
 		state := layout.CaptureLayoutState(resolved)
@@ -230,6 +237,9 @@ func DesignScene(doc *model.Document, opts DesignOptions, evaluate func(*model.D
 		if designBetter(current, best, width) {
 			best = current
 		}
+	}
+	if best == nil {
+		return DesignResult{}, renderFailure
 	}
 	if !opts.Reflow && strings.TrimPrefix(best.name, "readable-") != "stable" && best.name != "stable-refined" {
 		best, extra = refineDesignInsertions(best, base, opts.Previous, width, evaluate)

@@ -96,6 +96,9 @@ func studioHandler(in string) (http.Handler, error) {
 			doc.Canvas.Projection = flagProjection
 		}
 		scene := isotopo.RenderSceneWithInteraction(doc)
+		if len(scene.Errors) > 0 {
+			return renderResult{issues: append(issues, scene.Errors...)}, fmt.Errorf("node appearance render failed: %s", scene.Errors[0].Message)
+		}
 		svg := scene.SVG
 		if svg == "" {
 			issues = append(issues, isotopo.Issue{

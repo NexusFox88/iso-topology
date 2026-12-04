@@ -5013,6 +5013,10 @@ source files, this is local file synchronization, not multi-writer collaboration
 
 ## Choose a node appearance
 
+If a model cannot be rendered (for example, its geometry exceeds the render
+budget), Studio rejects the update and reports the affected node and reason.
+It does not accept a partial diagram with that node missing.
+
 In local Studio, double-click a node and open **Node appearance**. Choose a
 built-in model, or use **Import GLB model** for a self-contained static model
 (up to 8 MiB). Press **Update** to apply the appearance together with any other
@@ -9519,6 +9523,8 @@ isotopo serve out/project.isotopo.json
 项目自动保存会在渲染成功后将源码和状态一起原子写入；错误源码保留在编辑器中，不覆盖上一份可用项目。YAML 支持完整画布操作；JSON/D2 可编辑源码和预览，不保证每个 YAML 编辑操作都支持它们。
 
 ## 节点造型
+
+如果模型无法渲染（例如几何超出渲染计算预算），Studio 会拒绝这次更新，并指出失败节点及原因；不会接受节点缺失的部分图。
 
 在本地 Studio 中双击节点，打开「节点造型」。选择内置造型，或导入不超过 8 MiB 的静态 GLB 模型，再按「更新」。造型与其他属性修改一次提交；无效模型不会覆盖原图。
 

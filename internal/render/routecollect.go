@@ -5,6 +5,7 @@ import (
 	"strconv"
 
 	"github.com/NexusFox88/iso-topology/internal/geometry"
+	model "github.com/NexusFox88/iso-topology/internal/model"
 	routingpkg "github.com/NexusFox88/iso-topology/internal/routing"
 	"github.com/NexusFox88/iso-topology/internal/typography"
 	"github.com/NexusFox88/iso-topology/iso25d"
@@ -14,7 +15,8 @@ import (
 // runs. A nil collector disables collection entirely (the default render
 // path); a non-nil one only observes — it must never influence the SVG.
 type RouteCollector struct {
-	LabelConflicts bool // detailed diagnostics requested by report/candidate gate
+	Errors         []model.Issue // fatal body errors; no partial drawing is published
+	LabelConflicts bool          // detailed diagnostics requested by report/candidate gate
 	Routes         []routingpkg.ConnectorRoute
 	Paint          []routingpkg.ConnectorPaintPart
 	// Optional output owned by SceneResult. Legacy route-only collection does

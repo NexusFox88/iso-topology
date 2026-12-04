@@ -240,7 +240,7 @@ await new Promise(r=>setTimeout(r,1500));})()""")
 
 # ── dirty / export ─────────────────────────────────────────────────────────
 ev("(async()=>{await syncTick();})()")
-check("autosave-clears-dirty", ev("document.getElementById('discard').hidden"))
+check("autosave-clears-dirty", ev("JSON.stringify({cleared:document.getElementById('discard').hidden,dirty,syncing,status:document.getElementById('live').textContent})"), lambda v: J(v)["cleared"] is True)
 with open(fixture_path) as f:
     check("autosave-persists-edited-source", "GPU FARM 42" in f.read())
 check("export-edited", ev("""
@@ -493,8 +493,8 @@ undo();for(let i=0;i<100&&!designIsCurrent();i++)await new Promise(r=>setTimeout
 const restored=srcEl.value===before;redo();
 for(let i=0;i<100&&!designIsCurrent();i++)await new Promise(r=>setTimeout(r,20));
 await overwriteFile();const saved=await(await fetch('/api/source')).json();
-return drawn&&restored&&srcEl.value===applied&&saved.source===applied;})()
-"""))
+return JSON.stringify({drawn,restored,current:srcEl.value===applied,saved:saved.source===applied,ready:designIsCurrent(),status:document.getElementById('live').textContent});})()
+"""), lambda v: all(J(v)[key] is True for key in ["drawn", "restored", "current", "saved"]))
 check("appearance-invalid-is-atomic", ev("""
 (async()=>{const before=srcEl.value;await openDetail({kind:'node',key:'api'});
 detailAppearance={glb:btoa('invalid model'),name:'invalid.glb'};await applyDetail();

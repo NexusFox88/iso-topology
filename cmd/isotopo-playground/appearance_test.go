@@ -66,3 +66,16 @@ func TestBrowserDesignPortableAppearance(t *testing.T) {
 		t.Fatal("reset lost undo asset or retained appearance")
 	}
 }
+
+func TestBrowserDesignRejectsUnrenderableAppearance(t *testing.T) {
+	asset, err := nodecraft.Builtin("service")
+	if err != nil {
+		t.Fatal(err)
+	}
+	raw, _ := json.Marshal(asset)
+	source := strings.Replace(example, "id: api, shape: rectangle", "id: api, shape: rectangle, geom: {w: 100001, d: 120, h: 60}", 1)
+	failed := call(t, source, &iso.EditOp{Kind: "set-appearance", ID: "api", Fields: map[string]string{"asset": string(raw)}})
+	if failed.Error == "" || failed.Source != source || failed.SVG != "" || !strings.Contains(failed.Error, "api") {
+		t.Fatal("browser published missing model", failed.Error)
+	}
+}

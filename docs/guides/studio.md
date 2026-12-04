@@ -53,6 +53,10 @@ source files, this is local file synchronization, not multi-writer collaboration
 
 ## Choose a node appearance
 
+If a model cannot be rendered (for example, its geometry exceeds the render
+budget), Studio rejects the update and reports the affected node and reason.
+It does not accept a partial diagram with that node missing.
+
 In local Studio, double-click a node and open **Node appearance**. Choose a
 built-in model, or use **Import GLB model** for a self-contained static model
 (up to 8 MiB). Press **Update** to apply the appearance together with any other

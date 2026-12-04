@@ -40,6 +40,10 @@ func renderPlanContentObserved(n *model.Node, theme *model.Theme, canvas *model.
 }
 
 func RenderResolvedPlan(p *resolvedPlanScene, canvas *model.Canvas, hl *quality.PlanReport, labels *[]routing.ConnectorLabelRecord, titles *[]routing.PlanLabel) string {
+	return renderResolvedPlan(p, canvas, hl, labels, titles, nil)
+}
+
+func renderResolvedPlan(p *resolvedPlanScene, canvas *model.Canvas, hl *quality.PlanReport, labels *[]routing.ConnectorLabelRecord, titles *[]routing.PlanLabel, errors *[]model.Issue) string {
 	rects, edges := p.Rects, p.Edges
 	if len(rects) == 0 {
 		return ""
@@ -83,7 +87,11 @@ func RenderResolvedPlan(p *resolvedPlanScene, canvas *model.Canvas, hl *quality.
 	}
 	texts := content.Texts
 	fonts := map[string]bool{}
+	failed := false
 	drawRect := func(i int, r geometry.PlanRect) {
+		if failed {
+			return
+		}
 		if r.Id != "" {
 			fmt.Fprintf(&sb, `<g data-part-id="%s">`, svgdoc.PlanEsc(r.Id))
 			defer sb.WriteString(`</g>`)
@@ -97,9 +105,14 @@ func RenderResolvedPlan(p *resolvedPlanScene, canvas *model.Canvas, hl *quality.
 		}
 		if appearance := models[r.Id]; appearance != nil {
 			full, err := iso25d.RenderModelPlan(iso25d.ConvertOpts{Model: model.AppearanceMesh(appearance), Width: r.W, Depth: r.D, Height: r.H, Margin: 24})
-			if err == nil {
-				fmt.Fprintf(&sb, `<g transform="translate(%.4f %.4f)">%s</g>`, px-24, py-24, full)
+			if err != nil {
+				failed = true
+				if errors != nil {
+					*errors = append(*errors, model.Issue{Severity: model.SeverityError, Path: "nodes.scene", Message: fmt.Sprintf("node %q appearance: %v", r.Id, err)})
+				}
+				return
 			}
+			fmt.Fprintf(&sb, `<g transform="translate(%.4f %.4f)">%s</g>`, px-24, py-24, full)
 		} else {
 			fmt.Fprintf(&sb,
 				`<rect x="%.2f" y="%.2f" width="%.2f" height="%.2f" rx="%.1f" ry="%.1f" fill="%s" stroke="%s" stroke-width="%.1f"%s/>`,
@@ -174,6 +187,9 @@ func RenderResolvedPlan(p *resolvedPlanScene, canvas *model.Canvas, hl *quality.
 		if !background[i] {
 			drawRect(i, r)
 		}
+	}
+	if failed {
+		return ""
 	}
 	for _, p := range content.Pills {
 		emitPlanLegacyPill(&sb, p)

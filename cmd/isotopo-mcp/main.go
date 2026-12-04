@@ -457,6 +457,10 @@ func loadFromArgs(raw json.RawMessage) (*isotopo.Document, *toolArgs, string) {
 // renderAll mirrors `isotopo render`: topology.svg + topology.html +
 // source copy + per-element nodes/<id>.{svg,yaml,html}.
 func renderAll(doc *isotopo.Document, a *toolArgs, outDir string) ([]string, error) {
+	result := isotopo.RenderScene(doc)
+	if len(result.Errors) > 0 {
+		return nil, fmt.Errorf("render failed: %s", result.Errors[0].Message)
+	}
 	nodesDir := filepath.Join(outDir, "nodes")
 	if err := os.MkdirAll(nodesDir, 0o755); err != nil {
 		return nil, err
@@ -471,7 +475,7 @@ func renderAll(doc *isotopo.Document, a *toolArgs, outDir string) ([]string, err
 		return nil
 	}
 
-	svg := isotopo.RenderWithCanvas(doc.Scene(), doc.Theme, doc.Canvas, doc.Annotations)
+	svg := result.SVG
 	if err := write("topology.svg", []byte(svg)); err != nil {
 		return nil, err
 	}

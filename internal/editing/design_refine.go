@@ -109,6 +109,9 @@ func refineDesignInsertions(best *designCandidate, source *model.Document, previ
 				drawn, report := evaluate(trial)
 				tried++
 				used++
+				if len(drawn.Errors) > 0 {
+					continue
+				}
 				space := observeDesignOutput(drawn, &report, width)
 				rr := report.Readability
 				before := best.report.Readability

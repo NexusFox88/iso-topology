@@ -209,7 +209,13 @@ func RenderCompositeWithVisibility(n *model.Node, theme *model.Theme, canvas *mo
 		}
 	}
 
-	svg := iso25d.RenderComposite(parts)
+	svg, renderErr := iso25d.RenderCompositeChecked(parts)
+	if renderErr != nil {
+		if rc != nil {
+			rc.Errors = append(rc.Errors, model.Issue{Severity: model.SeverityError, Path: "nodes.scene", Message: renderErr.Error()})
+		}
+		return ""
+	}
 	// Paint order matters: each "insert after <svg>" call pushes the
 	// previous insertion deeper into the body, so the LAST call ends up
 	// first (= behind everything). Connectors must paint UNDER parts but

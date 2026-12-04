@@ -197,3 +197,19 @@ Migrated fixture suites use a package `TestMain` to set only the test process's
 working directory to the repository root, preserving sample paths and golden
 update destinations. Production code never changes directory. All original
 regression entry points are retained; sample and golden baselines are unchanged.
+
+
+### Fatal node appearance rendering failures
+
+`SceneResult.Errors` contains fatal producer issues. A nonempty list means that
+no SVG or interaction geometry is published for that render. Low-level
+`iso25d.RenderCompositeChecked` reports a model failure with its part ID; the
+legacy string-only compositor returns an empty string on the same failure.
+The plan renderer follows the same all-or-nothing output contract.
+
+`RenderSceneWithReport` reports `node-appearance-render` as an error without
+computing readability or suggesting layout repairs for missing geometry.
+Design rejects failed render candidates and refinement retains its previous
+accepted result. Studio rejects the operation; CLI render exits 3 without
+overwriting the previous topology SVG; MCP export returns an error before
+writing output. Source-only APIs retain their existing parse/edit contracts.

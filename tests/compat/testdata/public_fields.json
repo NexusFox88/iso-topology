@@ -697,6 +697,7 @@
     {"Name": "Patch", "Type": "*Patch", "Tag": "json:\"patch,omitempty\"", "Anonymous": false}
   ],
   "SceneResult": [
+    {"Name": "Errors", "Type": "[]Issue", "Tag": "json:\"errors,omitempty\"", "Anonymous": false},
     {"Name": "SVG", "Type": "string", "Tag": "json:\"svg\"", "Anonymous": false},
     {"Name": "Routes", "Type": "[]ConnectorRoute", "Tag": "json:\"routes\"", "Anonymous": false},
     {"Name": "ScreenLabels", "Type": "[]ScreenLabel", "Tag": "json:\"screen_labels\"", "Anonymous": false},
