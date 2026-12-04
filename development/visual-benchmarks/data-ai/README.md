@@ -40,6 +40,27 @@ shapes. The ordinary YAML is unchanged; only the explicit per-node choices in
 silently replaces an ordinary node. Preset geometry is embedded and rendering
 needs neither a generator runtime nor a network connection.
 
+The `generated` variant exercises live model creation, separately from the
+fixed offline catalog. It is explicit and is not included in the default run:
+
+```sh
+go run ./tools/bench-data-ai -only disaggregated-inference -variant generated -out tmp/data-ai-generated
+```
+
+This run builds the Agent-authored recipes in `recipes/` with the verified,
+bounded modeling runtime. Source installations can fetch the pinned runtime on
+this explicit creation; `ISOTOPO_NODE_RUNTIME` can supply an existing verified
+copy. Repeated nodes reuse the generated asset within the run. Saved projects
+contain the resulting geometry and do not require the runtime to reopen.
+
+The inference example uses four different structural ideas: parallel upright
+prefill blades, two low decode lanes, an open KV transfer bridge, and indexed
+cache pages. These are conceptual visual metaphors, not claims about physical
+hardware. Recipes are editable example designs, not new global presets or a
+claim that the benchmark itself translates arbitrary natural language. The
+Agent is responsible for interpreting a requested architecture and authoring a
+suitable recipe. Whole-diagram visual acceptance remains open.
+
 Each result preserves source, portable project, SVG, report and diagnostics.
 The optional mutation sequence adds an audit sink and connector, then removes
 it, passing saved layout state between revisions. It records movement and

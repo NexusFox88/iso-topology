@@ -4,6 +4,7 @@
 package main
 
 import (
+	"context"
 	"encoding/json"
 	"flag"
 	"fmt"
@@ -17,17 +18,19 @@ import (
 
 	iso "github.com/NexusFox88/iso-topology"
 	"github.com/NexusFox88/iso-topology/internal/nodecraft"
+	"github.com/NexusFox88/iso-topology/meshasset"
 	"github.com/NexusFox88/iso-topology/textmetrics"
 	yaml "gopkg.in/yaml.v3"
 )
 
 type scenario struct {
-	ID          string            `json:"id"`
-	Title       string            `json:"title"`
-	Purpose     string            `json:"purpose"`
-	Nodes       int               `json:"nodes"`
-	Edges       int               `json:"edges"`
-	Appearances map[string]string `json:"appearances"`
+	ID                   string            `json:"id"`
+	Title                string            `json:"title"`
+	Purpose              string            `json:"purpose"`
+	Nodes                int               `json:"nodes"`
+	Edges                int               `json:"edges"`
+	Appearances          map[string]string `json:"appearances"`
+	GeneratedAppearances map[string]string `json:"generated_appearances,omitempty"`
 }
 type observation struct {
 	Case       string         `json:"case"`
@@ -58,7 +61,7 @@ func main() {
 	only := flag.String("only", "", "one scenario ID")
 	mutations := flag.Bool("mutations", false, "also add and remove an audit sink using saved layout state")
 	raster := flag.Bool("raster", true, "render 320, 576 and 1600px PNGs using resvg")
-	variantOnly := flag.String("variant", "", "ordinary or advanced; empty renders both")
+	variantOnly := flag.String("variant", "", "ordinary, advanced or generated; empty renders ordinary and offline presets")
 	profile := flag.String("cpuprofile", "", "write a CPU profile for a controlled single-case run")
 	flag.Parse()
 	if *profile != "" {
@@ -68,7 +71,7 @@ func main() {
 		fatal(pprof.StartCPUProfile(f))
 		defer pprof.StopCPUProfile()
 	}
-	if *variantOnly != "" && *variantOnly != "ordinary" && *variantOnly != "advanced" {
+	if *variantOnly != "" && *variantOnly != "ordinary" && *variantOnly != "advanced" && *variantOnly != "generated" {
 		fatal(fmt.Errorf("unknown variant %q", *variantOnly))
 	}
 	root := "development/visual-benchmarks/data-ai"
@@ -80,26 +83,54 @@ func main() {
 	font := filepath.Join(*out, "review-font.ttf")
 	fatal(os.WriteFile(font, textmetrics.ResolveBuiltin("Source Sans Pro", "600").Bytes(), 0644))
 	var results []observation
+	variants := []string{"ordinary", "advanced"}
+	if *variantOnly != "" {
+		variants = []string{*variantOnly}
+	}
+	var program []byte
+	generated := map[string]meshasset.Asset{}
 	for _, c := range cases {
 		if *only != "" && *only != c.ID {
 			continue
 		}
 		source, e := os.ReadFile(filepath.Join(root, c.ID+".yaml"))
 		fatal(e)
-		for _, variant := range []string{"ordinary", "advanced"} {
-			if *variantOnly != "" && *variantOnly != variant {
-				continue
+		for _, variant := range variants {
+			assignments := c.Appearances
+			if variant == "generated" {
+				assignments = c.GeneratedAppearances
+				if len(assignments) == 0 {
+					continue
+				}
 			}
 			authored := append([]byte(nil), source...)
-			ids := make([]string, 0, len(c.Appearances))
-			for id := range c.Appearances {
+			ids := make([]string, 0, len(assignments))
+			for id := range assignments {
 				ids = append(ids, id)
 			}
 			sort.Strings(ids)
-			if variant == "advanced" {
+			if variant == "advanced" || variant == "generated" {
 				for _, id := range ids {
-					asset, e := nodecraft.Builtin(c.Appearances[id])
-					fatal(e)
+					var asset meshasset.Asset
+					if variant == "generated" {
+						recipePath := assignments[id]
+						var cached bool
+						asset, cached = generated[recipePath]
+						if !cached {
+							if program == nil {
+								program, e = nodecraft.LoadRuntime(context.Background())
+								fatal(e)
+							}
+							recipe, e := os.ReadFile(filepath.Join(root, recipePath))
+							fatal(e)
+							asset, e = nodecraft.Build(context.Background(), program, nodecraft.Request{Name: strings.TrimSuffix(filepath.Base(recipePath), ".pipe"), Recipe: string(recipe)})
+							fatal(e)
+							generated[recipePath] = asset
+						}
+					} else {
+						asset, e = nodecraft.Builtin(assignments[id])
+						fatal(e)
+					}
 					encoded, e := json.Marshal(asset)
 					fatal(e)
 					authored, e = iso.ApplyOpText("yaml", authored, iso.EditOp{Kind: "set-appearance", Target: "node", ID: id, Fields: map[string]string{"asset": string(encoded)}})

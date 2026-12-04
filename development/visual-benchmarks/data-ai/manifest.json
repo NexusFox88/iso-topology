@@ -54,6 +54,14 @@
       "decode_b": "accelerator",
       "transfer": "gateway",
       "prefix": "database"
+    },
+    "generated_appearances": {
+      "prefill_a": "recipes/prefill-blades.pipe",
+      "prefill_b": "recipes/prefill-blades.pipe",
+      "decode_a": "recipes/decode-lanes.pipe",
+      "decode_b": "recipes/decode-lanes.pipe",
+      "transfer": "recipes/kv-fabric.pipe",
+      "prefix": "recipes/prefix-pages.pipe"
     }
   },
   {
