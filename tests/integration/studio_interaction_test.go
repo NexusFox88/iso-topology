@@ -328,4 +328,6 @@ func TestStudioProjectRequestAndHistoryOwnership(t *testing.T) {
 	// must not make an earlier request current again.
 	run(`accepted=null;rejected=null;studioFetch('/api/edit',{method:'POST',body:'source'}).then(r=>r.json()).then(v=>accepted=v).catch(e=>rejected=e.stale);var saved=snapshot();restoreSnapshot(saved);requests[1].resolve({json:async()=>({yaml:'stale'})});`)
 	check(`accepted===null&&rejected===true`)
+	run(`var document={getElementById:()=>({clientWidth:576})};accepted=null;studioFetch('/api/render',{method:'POST',body:'source'}).then(r=>r.json()).then(v=>accepted=v);requests[2].resolve({ok:true,json:async()=>({issues:[],report:{defects:[{kind:'connector-space',location:'edge:2'}],display:{recommended_width:1200}}})});`)
+	check(`accepted.issues.length===2&&accepted.issues[0].path==='nodes.scene.connectors[2]'&&accepted.issues[1].message.includes('1200px')`)
 }

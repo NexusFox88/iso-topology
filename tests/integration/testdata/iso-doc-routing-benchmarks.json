@@ -300,5 +300,26 @@
       0,
       0
     ]
+  },
+  {
+    "source": "samples/topology/node-design-system/input.yaml",
+    "before": [],
+    "max_bends": []
+  },
+  {
+    "source": "samples/topology/structured-nodes/input.yaml",
+    "before": [],
+    "max_bends": []
+  },
+  {
+    "source": "docs/assets/default-design.yaml",
+    "before": [
+      0,
+      0
+    ],
+    "max_bends": [
+      0,
+      0
+    ]
   }
 ]

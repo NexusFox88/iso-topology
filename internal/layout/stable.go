@@ -90,10 +90,10 @@ func StabilizeLayout(resolved, source *model.Node, previous LayoutState) {
 							p.Geom = &model.Geom{}
 						}
 						if src.Geom == nil || src.Geom.W <= 0 {
-							p.Geom.W = math.Max(p.Geom.W, w)
+							p.Geom.W = w
 						}
 						if src.Geom == nil || src.Geom.D <= 0 {
-							p.Geom.D = math.Max(p.Geom.D, d)
+							p.Geom.D = d
 						}
 					}
 				}
@@ -150,6 +150,18 @@ func StabilizeLayout(resolved, source *model.Node, previous LayoutState) {
 				it.p.Offset = &model.WorldPoint{}
 			}
 			pref := *it.p.Offset
+			// A cold layout can put new children far outside the accepted group.
+			// Start their incremental search at the existing content, not there.
+			if !it.exists && !it.fixed && len(placed) > 0 {
+				pref.WX, pref.WY = 0, 0
+				for _, other := range placed {
+					pref.WX += other.p.Offset.WX
+					pref.WY += other.p.Offset.WY
+				}
+				pref.WX /= float64(len(placed))
+				pref.WY /= float64(len(placed))
+				*it.p.Offset = pref
+			}
 			fits := func(x, y float64) bool {
 				if parent != "" && (x < 12 || y < 12) {
 					return false
@@ -159,6 +171,16 @@ func StabilizeLayout(resolved, source *model.Node, previous LayoutState) {
 					o := other.p.Offset
 					if o == nil {
 						continue
+					}
+					// Container boundaries are meaningful even where their projected
+					// translucent slabs do not obscure a child. Keep both ground
+					// territories and painted envelopes disjoint.
+					if model.IsContainerShape(it.p.Shape) || model.IsContainerShape(other.p.Shape) {
+						w, d, _ := scene.PartDimensions(it.p)
+						ow, od, _ := scene.PartDimensions(other.p)
+						if x < o.WX+ow+12 && x+w+12 > o.WX && y < o.WY+od+12 && y+d+12 > o.WY {
+							return false
+						}
 					}
 					if stableHullsOverlap(a, stableTranslate(other.hull, o.WX, o.WY, o.WZ), 12) {
 						return false
@@ -185,7 +207,7 @@ func StabilizeLayout(resolved, source *model.Node, previous LayoutState) {
 					candidates = append(candidates, point{o.WX + ow + space, o.WY}, point{o.WX - w - space, o.WY}, point{o.WX, o.WY + od + space}, point{o.WX, o.WY - d - space})
 				}
 				for radius := 1; radius <= 12; radius++ {
-					step := float64(radius) * 40
+					step := float64(radius) * math.Max(40, (w+d)/8)
 					for _, delta := range [][2]float64{{1, 0}, {0, 1}, {-1, 0}, {0, -1}, {1, 1}, {-1, 1}, {1, -1}, {-1, -1}} {
 						candidates = append(candidates, point{pref.WX + delta[0]*step, pref.WY + delta[1]*step})
 					}

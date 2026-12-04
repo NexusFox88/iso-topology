@@ -44,10 +44,11 @@ function renderResult(result,selectID){
  $('download-svg').disabled=false;$('download-source').disabled=false;$('download-project').disabled=false;$('undo').disabled=!history.length;$('redo').disabled=!redoHistory.length;
  const notes=(result.issues||[]).map(i=>`${i.severity} · ${i.path}: ${i.message}`);
  const quality=result.report?.readability,display=result.report?.display;
+ for(const defect of result.report?.defects||[]){if(defect.kind==='connector-space'){const index=Number((defect.location||'').split(':')[1]);notes.push(`Connection ${Number.isFinite(index)?index+1:'—'} has little space before its arrow. View at full size or recompose.`);}}
  if(quality&&(quality.occlusions+quality.body_occlusions+quality.tunnels+quality.overlaps)>0)notes.push('Some content or routes still need attention. Inspect the diagram before exporting.');
  if(display?.recommended_width>$('canvas').clientWidth)notes.push(`Small text: view at approximately ${display.recommended_width}px wide or use a smaller subgraph.`);
  $('diagnostics').textContent=notes.join('\n');
- message(`${nodes.length} components · ${result.issues?.length||0} diagnostics · ready`);
+ message(`${nodes.length} components · ${notes.length} diagnostics · ready`);
  const top=/projection:\s*top\b/.test(result.source);$('iso').setAttribute('aria-pressed',String(!top));$('top').setAttribute('aria-pressed',String(top));
 }
 function updateLabel(){$('label').value=accepted?.nodes?.find(n=>n.id===$('node').value)?.label||'';}

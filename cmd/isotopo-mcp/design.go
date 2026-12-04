@@ -85,7 +85,7 @@ func callDesign(args json.RawMessage) (string, bool) {
 		"files": paths, "layout_state": result.State, "profile": result.Profile,
 		"candidate": result.Candidate, "candidates": result.Candidates, "movement": result.Movement,
 		"readability": result.Report.Readability, "display": result.Report.Display,
-		"issues": result.Issues,
+		"issues": result.Issues, "defects": result.Report.Defects,
 	})
 	if err != nil {
 		return "design result: " + err.Error(), true

@@ -11,10 +11,20 @@ func ApplyDesignProfile(doc *model.Document) {
 	}
 	doc.Theme = &model.Theme{Use: "technical"}
 	ResolveThemeUse(doc)
-	size := 20.0
+	size := 22.0
 	text := *doc.Theme.Text
 	text.Size = &size
 	doc.Theme.Text = &text
+	if tray := doc.Theme.Roles["tray"]; tray != nil {
+		tray = MergeStyle(nil, tray)
+		if tray.Text == nil {
+			tray.Text = &model.Text{}
+		}
+		caption := *tray.Text
+		caption.Size = &size
+		tray.Text = &caption
+		doc.Theme.Roles["tray"] = tray
+	}
 	for name, geom := range map[string]model.Geom{
 		"rectangle": {W: 128, D: 80, H: 16}, "square": {W: 104, D: 104, H: 16},
 		"cylinder": {W: 100, D: 100, H: 52}, "stored_data": {W: 100, D: 100, H: 52},

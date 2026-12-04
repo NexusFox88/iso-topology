@@ -14,7 +14,7 @@ slot never invents a service port, a status light never invents deployment state
 | Proportions | Shared dimensions for a family, without copying coordinates | `theme.shapeGeoms`; authored geom, then role geometry, then shape geometry |
 | Material | Fixed lighting direction and coherent face contrast | Theme palette and per-face fills/strokes; rounded split faces now honor both |
 | Surface composition | Panels, vents, bands, separators and indicators | Normalized `faces.*.details`; clipped SVG primitives, native and WASM |
-| Information | Label/icon hierarchy and legibility at delivery size | Shared top-face fitting/measurement; new family defaults grow before layout. Final-width constraints and structured content remain to integrate |
+| Information | Label/icon hierarchy and legibility at delivery size | Shared top-face fitting/measurement; new family defaults grow before layout. Header/rows/cells share measurement and rendering; final-width reports expose limits |
 | State | Meaning that survives color loss | Explicit label/legend plus authored dashed planned state or emphasis stroke |
 | Composition | Node quality survives neighboring nodes and edits | Measured ring clearance and projected track expansion; incremental composition remains separate work |
 
@@ -47,7 +47,7 @@ Research pins:
 
 | Evidence | Useful mechanism | Local treatment |
 | --- | --- | --- |
-| open-diagram `blocks.py`: Block/Tile/Resource/Panel/Row | Measure words, headers, body sections, footer, status and icons before choosing dimensions; do not reduce width below measured need | Reuse our font-backed metrics. Integrate content-first sizing before claiming a default-quality release |
+| open-diagram `blocks.py`: Block/Tile/Resource/Panel/Row | Measure words, headers, body sections, footer, status and icons before choosing dimensions; do not reduce width below measured need | Reuse our font-backed metrics. Content-first sizing, headers/rows/cells and final-width observations are integrated |
 | `fonts.py`, bundled Inter resources | Deterministic measurements and explicit font licensing | Keep our bound Source Sans Pro path; do not add a second font engine or copy fonts unnecessarily |
 | `diagram.py`: columns, relative placement, ring | Layout uses measured blocks; ring checks all rectangle pairs | Analytic ring clearance adopted with MIT notice. Existing relative/track APIs retained |
 | `diagram.py`: endpoint buckets, straighten, tracks, labels, checks | Treat endpoint order, lanes and label placement as connected problems | Compare against existing silhouette-aware routing; keep named ports and authored path constraints |
@@ -118,3 +118,5 @@ is updated to reflect that output; its historical source is preserved. A new
 patch-actionability checks. Native rendering at the parent commit and this
 implementation confirms the caption moves off the child wall onto the substrate.
 The replacement failure's emitted padding patch clears its target (1/1).
+
+The completed workflow and regression boundaries are recorded in [design quality validation](design-quality-validation.md).

@@ -1573,35 +1573,35 @@ description matches your task, imitate its structure, then check
 
 | Fixture | Demonstrates |
 |---|---|
-| [`ai-platform`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/ai-platform/input.yaml) | ai-platform v2 — flagship hero, reimagined with the v3.3 surface pipeline. |
+| [`ai-platform`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/ai-platform/input.yaml) | ai-platform: maintained architecture example with matte materials. |
 | [`auto-flow`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/auto-flow/input.yaml) | (no header comment) |
 | [`bodyocc-hidden-node`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/bodyocc-hidden-node/input.yaml) | WS-H demo — body-vs-body occlusion, the "node fully hidden" class. |
 | [`bodyocc-partial-shadow`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/bodyocc-partial-shadow/input.yaml) | WS-H demo — body-vs-body occlusion, the partial-burial class. |
 | [`cjk-screen-label`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/cjk-screen-label/input.yaml) | cjk-screen-label — regression golden for rune-aware text metrics. |
-| [`clickhouse-hub`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/clickhouse-hub/input.yaml) | ClickHouse — real-time data warehouse & database, hub-and-spoke ecosystem map. |
-| [`data-fabric`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/data-fabric/input.yaml) | data-fabric — connector-driven AUTO layout (v4.2). |
+| [`clickhouse-hub`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/clickhouse-hub/input.yaml) | clickhouse-hub: maintained architecture example with matte materials. |
+| [`data-fabric`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/data-fabric/input.yaml) | data-fabric: maintained architecture example with matte materials. |
 | [`depthsort-author-order`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/depthsort-author-order/input.yaml) | depthSort acceptance 2 — author order deliberately reversed. |
 | [`depthsort-cross-group`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/depthsort-cross-group/input.yaml) | depthSort acceptance 1 — cross-group projection overlap. |
-| [`devtool-pipeline`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/devtool-pipeline/input.yaml) | devtool-pipeline — CI/CD neon. |
+| [`devtool-pipeline`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/devtool-pipeline/input.yaml) | devtool-pipeline: maintained architecture example with matte materials. |
 | [`duckdb-handdrawn`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/duckdb-handdrawn/input.yaml) | DuckDB — classic hand-drawn data architecture (sketch / whiteboard feel). |
 | [`eval-route-mixed`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/eval-route-mixed/input.yaml) | eval-route-mixed — WS-E evaluation fixture: one scene that draws all three connector routings (orthogonal / straight / bezier). |
 | [`group-content`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/group-content/input.yaml) | (no header comment) |
-| [`lakehouse-agent`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/lakehouse-agent/input.yaml) | lakehouse-agent — Databricks Lakehouse + LLM agent application architecture. |
-| [`langchain-app`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/langchain-app/input.yaml) | LangChain — typical agent application architecture, in the LangChain visual language: deep navy-black stage, ONE cool-blue glow accent, hairline-bordered … |
+| [`lakehouse-agent`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/lakehouse-agent/input.yaml) | lakehouse-agent: maintained architecture example with matte materials. |
+| [`langchain-app`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/langchain-app/input.yaml) | langchain-app: maintained architecture example with matte materials. |
 | [`microservice`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/microservice/input.d2) | microservice — minimal .d2 auto-layout path: person → services → database. |
 | [`node-design-system`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/node-design-system/input.yaml) | A procedural design system. |
 | [`plan-view-2d`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/plan-view-2d/input.yaml) | 2D top-down (plan) view — projection declared in the scene's own canvas, so `isotopo render` and the golden test both render it flat. |
-| [`platform-board`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/platform-board/input.yaml) | platform-board — PCB / circuit-board hero shot, landing-page style. |
-| [`rag-pipeline`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/rag-pipeline/input.yaml) | rag-pipeline — a RAG system, now under connector-driven auto-layout. |
+| [`platform-board`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/platform-board/input.yaml) | platform-board: maintained architecture example with matte materials. |
+| [`rag-pipeline`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/rag-pipeline/input.yaml) | rag-pipeline: maintained architecture example with matte materials. |
 | [`repair-route-crossing`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/repair-route-crossing/input.yaml) | WS-G demo — the routing actuator's CROSSING class. |
-| [`repair-route-tunnel`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/repair-route-tunnel/input.yaml) | WS-G demo — the routing actuator's TUNNEL class. |
+| [`repair-route-tunnel`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/repair-route-tunnel/input.yaml) | Historical routing-repair demonstration. |
 | [`structured-nodes`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/structured-nodes/input.yaml) | Content supplies the dimensions; the engine chooses every position. |
 | [`technical-system`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/technical-system/input.yaml) | Shapes carry architectural roles; geometry and material come from one system. |
 | [`theme-clean-light`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/theme-clean-light/input.yaml) | (no header comment) |
 | [`theme-clickhouse-dark`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/theme-clickhouse-dark/input.yaml) | (no header comment) |
 | [`theme-handdrawn-paper`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/theme-handdrawn-paper/input.yaml) | (no header comment) |
 | [`theme-navy-glass`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/theme-navy-glass/input.yaml) | (no header comment) |
-| [`training-compute`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/training-compute/input.yaml) | training-compute — where the GPU hours of a training run go. |
+| [`training-compute`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/training-compute/input.yaml) | training-compute: maintained architecture example with matte materials. |
 | [`vpc-boundary`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/vpc-boundary/input.yaml) | (no header comment) |
 
 ---
@@ -2408,7 +2408,7 @@ A user reaches a gateway, which routes requests to services and storage. This is
 
 [Open the full-size SVG](../assets/microservice.svg) · [Download PNG](../assets/microservice.png) to inspect the connections and labels. The image is generated from the complete source below.
 
-The isometric image uses the default routing in [v0.17.2](https://github.com/NexusFox88/iso-topology/releases/tag/v0.17.2). The six relationships below require no manually placed ports or waypoints.
+The isometric image uses the default routing in [v0.18.0](https://github.com/NexusFox88/iso-topology/releases/tag/v0.18.0). The six relationships below require no manually placed ports or waypoints.
 
 ## Reproduce this diagram
 
@@ -2520,7 +2520,7 @@ Reproducible architecture diagrams for microservices, Kubernetes, ClickHouse, AI
 
 Choose the system closest to yours. Each worked example includes complete source, reproduction commands, and specific changes to try.
 
-The documentation examples use isometric views. All 20 maintained diagrams are generated and checked against the repository source. [Source and image hashes](/assets/diagrams.json) record the published assets; development previews can include changes beyond the latest release.
+The documentation examples use isometric views. All 23 maintained diagrams are generated and checked against the repository source. [Source and image hashes](/assets/diagrams.json) record the published assets; development previews can include changes beyond the latest release.
 
 <div className="iso-gallery"><div className="iso-examples">
   <a className="iso-example" href="/examples/kubernetes-architecture"><div className="iso-example-image"><img src="/assets/kubernetes-request.svg" alt="Kubernetes: Requests & ownership" loading="lazy" /></div><div className="iso-gallery-caption"><span className="iso-eyebrow">YAML</span><h3>Kubernetes<span aria-hidden="true">↗</span></h3><p>Requests & ownership</p></div></a>
@@ -4198,6 +4198,12 @@ Start with architecture: components, groups and relationships. Use
 or MCP `iso_design` to let the engine measure content and compare routed layouts.
 Keep the returned layout state with the source for subsequent edits.
 
+![An architecture-only three-node diagram using the default design workflow](../assets/default-design.svg)
+
+[Open at full size](../assets/default-design.svg) · [Complete source](../assets/default-design.yaml).
+Reproduce it with `isotopo design default-design.yaml out`. This source has no
+coordinates, geometry sizes, theme or layout tuning.
+
 ## Give every visual choice a job
 
 **Silhouette conveys type.** Services can use low rectangular panels, storage a
@@ -4247,6 +4253,17 @@ An explicit `technical` theme uses its authored theme defaults. Unthemed
 `isotopo design` uses the versioned `technical-v1` workflow profile, with compact
 solids and a larger text budget. They are intentionally distinct contracts.
 
+![Six procedural node families](../assets/node-design-system.svg)
+
+[Inspect the node families at full size](../assets/node-design-system.svg).
+The gallery uses the shared technical theme; it has no hand-positioned nodes.
+
+![Structured headers, rows and table cells on node faces](../assets/structured-nodes.svg)
+
+[Read the structured nodes at full size](../assets/structured-nodes.svg).
+At narrow widths this is an overview; open the SVG for the body text. The same
+measured content determines the node dimensions before layout.
+
 ## Preserve architecture while improving composition
 
 Use real `group` or `boundary` containers for declared modules. Omit their width
@@ -4263,12 +4280,17 @@ edge connects to. Prefer a better layout to a long detour around misplaced nodes
 ## Check the artifact and the next edit
 
 1. Inspect `report.json` for hidden text, body occlusion, tunnels, overlaps,
-   crossings and excessive bends. Review the actual SVG too.
+   crossings and excessive bends. `connector-space` identifies an arrow with too
+   little straight approach at the requested display width. It is a design
+   preference, separate from visibility checks; unresolved body coverage remains
+   explicit. Review the actual SVG too.
 2. Check the intended page width: 960px for detailed reading, 576px for narrow
    documentation and 320px for overview. If labels become too small, offer a full
    size view or split the information; do not claim the overview is fully readable.
 3. Add a node, lengthen a name and delete a node with the previous layout state.
-   Check that unrelated regions remain stable and new routes do not cut through
+   An enlarged group may move to clear neighboring groups while keeping its
+   existing children in their local arrangement. Check that unrelated regions
+   remain stable and new routes do not cut through
    existing objects. Save and reopen the source/state pair.
 4. Use explicit reflow when the structure needs recomposition. Locked placements
    remain constraints; a successful command does not guarantee a global optimum.
@@ -8236,6 +8258,14 @@ Source: https://iso-topology.mintlify.site/zh/guides/build
 
 D2 适合简洁关系图；YAML 适合 Agent 修复和 Studio 编辑；JSON 适合程序生成。
 
+新图优先使用 `isotopo design input.yaml out` 或 MCP `iso_design`：只描述组件和关系，由引擎测量内容并比较实际布线后的布局。将生成的 `project.isotopo.json` 用 `isotopo serve out/project.isotopo.json` 打开，可保留布局状态、撤销和重开结果。
+
+![默认设计流程生成的等距图](/assets/default-design.svg)
+
+[完整尺寸](/assets/default-design.svg) · [完整图源](/assets/default-design.yaml)。图源没有手写坐标、尺寸或主题。
+
+[节点家族](/assets/node-design-system.svg)和[结构化节点](/assets/structured-nodes.svg)展示可复用的材质、面细节、标题、正文与表格。窄屏为概览；细读请打开完整 SVG。
+
 ## 从完整 YAML 开始
 
 下载[三节点示例](/assets/first-diagram.yaml)，保存为 `input.yaml`：
@@ -8247,7 +8277,7 @@ isotopo serve input.yaml
 
 修改一个标签，确认图更新和源文件保存，再逐步增加复杂度。
 
-文档样例统一展示等距图。全部 20 张维护样例由仓库源码生成并校验；可在[样例库](/gallery)查看成图，在[图源记录](/assets/diagrams.json)核对源文件与图片的哈希。开发预览可能包含最新发行版之后的改动。
+文档样例统一展示等距图。全部 23 张维护样例由仓库源码生成并校验；可在[样例库](/gallery)查看成图，在[图源记录](/assets/diagrams.json)核对源文件与图片的哈希。开发预览可能包含最新发行版之后的改动。
 
 ## 选择布局
 
@@ -8267,7 +8297,7 @@ isotopo serve input.yaml
 
 同一高度、使用自动端点的 `orthogonal` 连线会优先尝试畅通的直线或单次转弯路径，并检查等距投影中的实际组件轮廓和其他连线。无需手动添加路径点来启用；[微服务示例](/examples/microservices)展示了未修改 D2 图源的默认结果。显式端口、连接面、弯折和路径点仍保留作者意图，跨高度连线保留升降段。
 
-主题统一默认颜色与文字；preset 复用重复组件风格。选择一个强调色和一个视觉核心，不要让每个节点都发光。长文字使用注释或屏幕方向标签。
+主题统一默认颜色与文字；preset 复用重复组件风格。用轮廓、比例、面分区和克制的色彩表达真实差异；同级节点保持同等视觉权重，避免装饰性发光。长文字使用注释或屏幕方向标签。
 
 ## 检查后再发布
 

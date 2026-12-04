@@ -3,6 +3,7 @@ package editing
 import (
 	"fmt"
 	"math"
+	"strings"
 
 	"github.com/NexusFox88/iso-topology/internal/diagnostics"
 	"github.com/NexusFox88/iso-topology/internal/layout"
@@ -39,6 +40,7 @@ type designCandidate struct {
 	scene    render.SceneResult
 	report   diagnostics.RenderReport
 	defects  quality.VisualDefects
+	space    map[int]float64
 }
 
 // DesignScene measures content before layout, evaluates a bounded candidate set
@@ -90,7 +92,28 @@ func DesignScene(doc *model.Document, opts DesignOptions, evaluate func(*model.D
 			cols       int
 			gap        float64
 		}{{"authored", "", 0, 0}, {"flow", "auto", 0, baseGap}, {"flow-open", "auto", 0, math.Max(2, baseGap)}, {"grid", "grid", int(math.Ceil(math.Sqrt(float64(len(root.Parts))))), baseGap}, {"grid-narrow", "grid", 2, baseGap}}
-		if len(root.Connectors) == 0 {
+		grouped := false
+		for _, p := range root.Parts {
+			if p != nil && len(p.Parts) > 0 {
+				grouped = true
+			}
+		}
+		if grouped {
+			specs = append(specs, struct {
+				name, mode string
+				cols       int
+				gap        float64
+			}{"group-grid", "grid", 2, baseGap}, struct {
+				name, mode string
+				cols       int
+				gap        float64
+			}{"group-grid-column", "column", 0, baseGap}, struct {
+				name, mode string
+				cols       int
+				gap        float64
+			}{"group-column", "grid", 2, baseGap})
+		}
+		if len(root.Connectors) == 0 || grouped {
 			specs = append(specs, struct {
 				name, mode string
 				cols       int
@@ -107,8 +130,16 @@ func DesignScene(doc *model.Document, opts DesignOptions, evaluate func(*model.D
 	}
 	var best *designCandidate
 	var baseline quality.VisualDefects
+	extra := 0
 	for _, spec := range specs {
 		candidate := scene.CloneDocParts(base)
+		if strings.HasPrefix(spec.name, "group-") {
+			mode := "grid"
+			if spec.name == "group-column" {
+				mode = "column"
+			}
+			designGroupLayout(candidate.Scene().Parts, mode)
+		}
 		if spec.mode != "" {
 			gap := spec.gap
 			lay := *root.Layout
@@ -128,14 +159,19 @@ func DesignScene(doc *model.Document, opts DesignOptions, evaluate func(*model.D
 			}
 		}
 		drawn, report := evaluate(candidate)
-		report.Display = diagnostics.ObserveDisplayReadability(drawn.SVG, width)
+		space := observeDesignOutput(drawn, &report, width)
 		defects := diagnostics.SceneVisualDefects(candidate.Scene(), candidate.Theme, candidate.Canvas)
 		state := layout.CaptureLayoutState(resolved)
 		movement := 0.0
 		if opts.Previous != nil && !opts.Reflow {
 			movement = layout.LayoutMovement(state, *opts.Previous)
 		}
-		current := &designCandidate{name: spec.name, doc: candidate, scene: drawn, report: report, defects: defects, state: state, movement: movement}
+		current := &designCandidate{name: spec.name, doc: candidate, scene: drawn, report: report, defects: defects, state: state, movement: movement, space: space}
+		if spec.name == "stable" {
+			var count int
+			current, count = refineDesignInsertions(current, base, opts.Previous, width, evaluate)
+			extra += count
+		}
 		if best == nil {
 			best = current
 			baseline = defects
@@ -150,8 +186,7 @@ func DesignScene(doc *model.Document, opts DesignOptions, evaluate func(*model.D
 			best = current
 		}
 	}
-	extra := 0
-	if !opts.Reflow {
+	if !opts.Reflow && best.name != "stable" && best.name != "stable-refined" {
 		best, extra = refineDesignInsertions(best, base, opts.Previous, width, evaluate)
 	}
 	layout.PreserveLayoutLocks(&best.state, opts.Previous)
@@ -185,6 +220,21 @@ func designBetter(a, b *designCandidate, width float64) bool {
 	ae, be := em(a), em(b)
 	if math.Abs(ae-be) > .25 {
 		return ae > be
+	}
+	// Equal-quality, equally stable drawings should leave an arrow enough
+	// room to read before minimizing bends and total wire length.
+	if len(a.space) != len(b.space) {
+		return len(a.space) < len(b.space)
+	}
+	shortfall := func(spaces map[int]float64) float64 {
+		worst := 0.0
+		for _, v := range spaces {
+			worst = math.Max(worst, v)
+		}
+		return worst
+	}
+	if av, bv := shortfall(a.space), shortfall(b.space); math.Abs(av-bv) > .01 {
+		return av < bv
 	}
 	if ar.Crossings != br.Crossings {
 		return ar.Crossings < br.Crossings
@@ -259,4 +309,41 @@ func (r DesignResult) Preview(projection string) render.SceneResult {
 // Fields reads authored values and the effective presentation of this exact design.
 func (r DesignResult) Fields(format string, src []byte, kind, id string, ci int) ([]Field, error) {
 	return fieldsWithDocument(format, src, kind, id, ci, r.document)
+}
+
+func observeDesignOutput(scene render.SceneResult, report *diagnostics.RenderReport, width float64) map[int]float64 {
+	report.Display = diagnostics.ObserveDisplayReadability(scene.SVG, width)
+	svgWidth := 0.0
+	if report.Display != nil {
+		svgWidth = report.Display.SVGWidth
+	}
+	spaces, issues := diagnostics.DesignConnectorSpace(scene, width, svgWidth)
+	report.Defects = append(report.Defects, issues...)
+	return spaces
+}
+
+// Compact alternatives apply only to automatically arranged groups, never to
+// authored row/grid/ring rules or coordinates. The regular solver measures
+// each alternative; route/text evaluation still decides whether to keep it.
+func designGroupLayout(parts []*model.CompositePart, mode string) {
+	for _, p := range parts {
+		if p == nil {
+			continue
+		}
+		designGroupLayout(p.Parts, mode)
+		if p.Layout == nil || p.Layout.Mode != "auto" || p.Layout.Engine != "" {
+			continue
+		}
+		flexible := true
+		for _, c := range p.Parts {
+			if c != nil && (c.Offset != nil || c.Position != nil || c.Place != nil) {
+				flexible = false
+			}
+		}
+		if flexible {
+			copy := *p.Layout
+			copy.Mode, copy.Cols = mode, 2
+			p.Layout = &copy
+		}
+	}
 }

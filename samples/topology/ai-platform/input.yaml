@@ -1,16 +1,8 @@
-# ai-platform v2 — flagship hero, reimagined with the v3.3 surface
-# pipeline. One violet AI core at the centre of a capability ring:
-# the hub top is a multi-stop radial sheen, its flanks are 3-stop
-# linear gradients, and every painted face is re-traced twice (wide
-# ink outline + thin light highlight) via style.faces. The LLM
-# gateway satellite is a hexprism — API-gateway semantics straight
-# from the prism family. Light scene, single violet accent, zero
-# hand-computed coordinates.
-
+# ai-platform: maintained architecture example with matte materials.
+# Relationships, geometry and authored routing constraints remain explicit.
 canvas:
   background: "#F6F5FA"
   padding: 56
-
 theme:
   text:
     family: "Inter, system-ui, sans-serif"
@@ -22,146 +14,116 @@ theme:
     width: 1
   presets:
     satellite:
-      palette: { top: "#FFFFFF", left: "#E3E1EC", right: "#EEEDF4" }
-      stroke:  { color: "#D6D4E0", width: 1 }
+      palette: {top: "#FFFFFF", left: "#E3E1EC", right: "#EEEDF4"}
+      stroke: {color: "#D6D4E0", width: 1}
       effects:
         cornerRadius: 12
-        dropShadow: { dx: 0, dy: 7, blur: 10, color: "rgba(76,29,149,0.12)" }
-
 nodes:
   scene:
     shape: composite
-    layout: { mode: ring, gap: 3.1 }   # hub first, satellites clockwise from the back
+    layout: {mode: ring, gap: 3.1} # hub first, satellites clockwise from the back
     parts:
       # ── The AI core (hero) — v3.3 faces: radial multi-stop top,
-      #    3-stop gradient flanks, double-stroke highlight retraces ──
       - id: core
         shape: rectangle
-        geom: { w: 180, d: 180, h: 30 }
-        icon: "iso://glyph/sparkles/5B21B6"
+        geom: {w: 180, d: 180, h: 30}
+        icon: "iso://glyph/cpu/616B5C"
         label: "AI Core"
         style:
           faces:
             top:
               fill:
-                kind: radialGradient
-                cx: 0.32
-                cy: 0.28
-                stops:
-                  - { offset: 0,    color: "#FFFFFF" }
-                  - { offset: 0.55, color: "#F2EEFE" }
-                  - { offset: 1,    color: "#E2DAFA" }
+                "kind": "solid"
+                "color": "#FFFFFF"
               strokes:
-                - { color: "#5B21B6", width: 1.6 }
-                - { color: "#FFFFFF", width: 0.7, opacity: 0.95 }
+                - {color: "#616B5C", width: 1.6}
+                - {color: "#FFFFFF", width: 0.7, opacity: 0.95}
             left:
               fill:
-                kind: linearGradient
-                angle: 90
-                stops:
-                  - { offset: 0,    color: "#7C3AED" }
-                  - { offset: 0.55, color: "#6527C9" }
-                  - { offset: 1,    color: "#4C1D95" }
+                "kind": "solid"
+                "color": "#86937E"
               strokes:
-                - { color: "#4C1D95", width: 1.4 }
-                - { color: "#C4B5FD", width: 0.6, opacity: 0.8 }
+                - {color: "#50594C", width: 1.4}
+                - {color: "#C5D9BA", width: 0.6, opacity: 0.8}
             right:
               fill:
-                kind: linearGradient
-                angle: 90
-                stops:
-                  - { offset: 0,    color: "#A78BFA" }
-                  - { offset: 0.55, color: "#8B5CF6" }
-                  - { offset: 1,    color: "#6D28D9" }
+                "kind": "solid"
+                "color": "#B0C2A7"
               strokes:
-                - { color: "#5B21B6", width: 1.4 }
-                - { color: "#DDD6FE", width: 0.6, opacity: 0.8 }
-          text: { color: "#4C1D95", size: 12, weight: "700" }
-          effects:
-            # NOTE: no cornerRadius here — the rounded-silhouette path
-            # does not yet honor style.faces (it would silently drop
-            # the gradients). Sharp corners + double strokes instead.
-            backglow:   { color: "#A78BFA", radius: 48, opacity: 0.38 }
-            dropShadow: { dx: 0, dy: 12, blur: 18, color: "rgba(91,33,182,0.26)" }
-
+                - {color: "#616B5C", width: 1.4}
+                - {color: "#D4EAC9", width: 0.6, opacity: 0.8}
+          text: {color: "#50594C", size: 12, weight: "700"}
+          effects: {}
       # ── Capability ring — quiet white tiles, one hexprism gateway ─
       - id: vector_store
         shape: rectangle
-        geom: { w: 118, d: 118, h: 12 }
+        geom: {w: 118, d: 118, h: 12}
         icon: "iso://glyph/vector"
         label: "Vector Store"
         preset: satellite
       - id: gpu_pool
         shape: rectangle
-        geom: { w: 118, d: 118, h: 12 }
+        geom: {w: 118, d: 118, h: 12}
         icon: "iso://glyph/gpu"
         label: "GPU Pool"
         preset: satellite
       - id: agents
         shape: rectangle
-        geom: { w: 118, d: 118, h: 12 }
+        geom: {w: 118, d: 118, h: 12}
         icon: "iso://glyph/agent"
         label: "Agents"
         preset: satellite
       # front-of-ring: the LLM gateway as a hexprism (v3.2 prism
       # family — API gateway semantics), its top re-skinned with a
-      # v3.3 faces gradient + double stroke.
       - id: llm_gateway
         shape: hexprism
-        geom: { w: 126, d: 126, h: 32 }
-        icon: "iso://glyph/chat/4C1D95"
+        geom: {w: 126, d: 126, h: 32}
+        icon: "iso://glyph/chat/50594C"
         label: "LLM Gateway"
         style:
-          palette: { left: "#6D28D9", right: "#8B5CF6" }
-          stroke:  { color: "#4C1D95", width: 1.3 }
+          palette: {left: "#74806E", right: "#99A991"}
+          stroke: {color: "#50594C", width: 1.3}
           faces:
             top:
               fill:
-                kind: linearGradient
-                angle: 135
-                stops:
-                  - { offset: 0,   color: "#F7F4FF" }
-                  - { offset: 0.6, color: "#EDE7FD" }
-                  - { offset: 1,   color: "#DCD2F8" }
+                "kind": "solid"
+                "color": "#F7F4FF"
               strokes:
-                - { color: "#4C1D95", width: 1.4 }
-                - { color: "#FFFFFF", width: 0.6, opacity: 0.9 }
-          text: { color: "#4C1D95", weight: "700" }
-
+                - {color: "#50594C", width: 1.4}
+                - {color: "#FFFFFF", width: 0.6, opacity: 0.9}
+          text: {color: "#50594C", weight: "700"}
       - id: data_lake
         shape: rectangle
-        geom: { w: 118, d: 118, h: 12 }
+        geom: {w: 118, d: 118, h: 12}
         icon: "iso://glyph/lake"
         label: "Data Lake"
         preset: satellite
       - id: streaming
         shape: rectangle
-        geom: { w: 118, d: 118, h: 12 }
+        geom: {w: 118, d: 118, h: 12}
         icon: "iso://glyph/stream"
         label: "Streaming"
         preset: satellite
       - id: guardrails
         shape: rectangle
-        geom: { w: 118, d: 118, h: 12 }
+        geom: {w: 118, d: 118, h: 12}
         icon: "iso://glyph/shield"
         label: "Guardrails"
         preset: satellite
       - id: observability
         shape: rectangle
-        geom: { w: 118, d: 118, h: 12 }
+        geom: {w: 118, d: 118, h: 12}
         icon: "iso://glyph/gauge"
         label: "Observability"
         preset: satellite
-
     connectors:
-      # Serving path (solid) vs data path (dashed) — all hairline violet.
       # pin the gateway spoke to the hub's FRONT face — the auto-picked
       # right-wall exit would cross under the hub's front corner.
-      - { from: core.front, to: llm_gateway, routing: orthogonal, stroke: { color: "#7C3AED", width: 2.2 } }
-      - { from: core, to: gpu_pool,      routing: orthogonal, stroke: { color: "#8B5CF6", width: 2.2 } }
-      - { from: core, to: agents,        routing: orthogonal, stroke: { color: "#8B5CF6", width: 2.2 } }
-      - { from: core, to: vector_store,  routing: orthogonal, stroke: { color: "#8B5CF6", width: 2.2 } }
-      - { from: core, to: data_lake,     routing: orthogonal, stroke: { color: "#8B5CF6", width: 2.2, dash: "1.5 4" } }
-      - { from: core, to: streaming,     routing: orthogonal, stroke: { color: "#8B5CF6", width: 2.2, dash: "1.5 4" } }
-      - { from: core, to: guardrails,    routing: orthogonal, stroke: { color: "#8B5CF6", width: 2.2, dash: "1.5 4" } }
-      - { from: core, to: observability, routing: orthogonal, stroke: { color: "#8B5CF6", width: 2.2, dash: "1.5 4" } }
+      - {from: core.front, to: llm_gateway, routing: orthogonal, stroke: {color: "#86937E", width: 2.2}}
+      - {from: core, to: gpu_pool, routing: orthogonal, stroke: {color: "#99A991", width: 2.2}}
+      - {from: core, to: agents, routing: orthogonal, stroke: {color: "#99A991", width: 2.2}}
+      - {from: core, to: vector_store, routing: orthogonal, stroke: {color: "#99A991", width: 2.2}}
+      - {from: core, to: data_lake, routing: orthogonal, stroke: {color: "#99A991", width: 2.2, dash: "1.5 4"}}
+      - {from: core, to: streaming, routing: orthogonal, stroke: {color: "#99A991", width: 2.2, dash: "1.5 4"}}
+      - {from: core, to: guardrails, routing: orthogonal, stroke: {color: "#99A991", width: 2.2, dash: "1.5 4"}}
+      - {from: core, to: observability, routing: orthogonal, stroke: {color: "#99A991", width: 2.2, dash: "1.5 4"}}

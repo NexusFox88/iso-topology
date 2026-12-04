@@ -8,6 +8,12 @@ Start with architecture: components, groups and relationships. Use
 or MCP `iso_design` to let the engine measure content and compare routed layouts.
 Keep the returned layout state with the source for subsequent edits.
 
+![An architecture-only three-node diagram using the default design workflow](../assets/default-design.svg)
+
+[Open at full size](../assets/default-design.svg) · [Complete source](../assets/default-design.yaml).
+Reproduce it with `isotopo design default-design.yaml out`. This source has no
+coordinates, geometry sizes, theme or layout tuning.
+
 ## Give every visual choice a job
 
 **Silhouette conveys type.** Services can use low rectangular panels, storage a
@@ -57,6 +63,17 @@ An explicit `technical` theme uses its authored theme defaults. Unthemed
 `isotopo design` uses the versioned `technical-v1` workflow profile, with compact
 solids and a larger text budget. They are intentionally distinct contracts.
 
+![Six procedural node families](../assets/node-design-system.svg)
+
+[Inspect the node families at full size](../assets/node-design-system.svg).
+The gallery uses the shared technical theme; it has no hand-positioned nodes.
+
+![Structured headers, rows and table cells on node faces](../assets/structured-nodes.svg)
+
+[Read the structured nodes at full size](../assets/structured-nodes.svg).
+At narrow widths this is an overview; open the SVG for the body text. The same
+measured content determines the node dimensions before layout.
+
 ## Preserve architecture while improving composition
 
 Use real `group` or `boundary` containers for declared modules. Omit their width
@@ -73,12 +90,17 @@ edge connects to. Prefer a better layout to a long detour around misplaced nodes
 ## Check the artifact and the next edit
 
 1. Inspect `report.json` for hidden text, body occlusion, tunnels, overlaps,
-   crossings and excessive bends. Review the actual SVG too.
+   crossings and excessive bends. `connector-space` identifies an arrow with too
+   little straight approach at the requested display width. It is a design
+   preference, separate from visibility checks; unresolved body coverage remains
+   explicit. Review the actual SVG too.
 2. Check the intended page width: 960px for detailed reading, 576px for narrow
    documentation and 320px for overview. If labels become too small, offer a full
    size view or split the information; do not claim the overview is fully readable.
 3. Add a node, lengthen a name and delete a node with the previous layout state.
-   Check that unrelated regions remain stable and new routes do not cut through
+   An enlarged group may move to clear neighboring groups while keeping its
+   existing children in their local arrangement. Check that unrelated regions
+   remain stable and new routes do not cut through
    existing objects. Save and reopen the source/state pair.
 4. Use explicit reflow when the structure needs recomposition. Locked placements
    remain constraints; a successful command does not guarantee a global optimum.

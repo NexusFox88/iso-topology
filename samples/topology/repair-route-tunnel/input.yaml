@@ -1,12 +1,6 @@
-# WS-G demo — the routing actuator's TUNNEL class.
-#
-# Ingest and Warehouse are collinear with Queue squarely in the corridor, so
-# the v1 orthogonal route runs straight THROUGH Queue (readability tunnels=1).
-# This golden freezes the raw render (defect visible). The repair loop
-# (`isotopo render` runs it by default) measures the defect, escalates the
-# connector to routing:"orthogonal2", verifies the weighted defect sum drops
-# to zero, and keeps the detour — see TestRepairDemoSamples in
-# repair_routing_test.go.
+# Historical routing-repair demonstration. Automatic orthogonal routing now
+# escapes this collinear obstacle before repair is needed. Fixed-face repair
+# regressions separately retain the harder constrained routing case.
 canvas: { background: "#0E1726", padding: 50 }
 nodes:
   scene:

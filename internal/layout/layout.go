@@ -53,60 +53,17 @@ func ApplyLayout(n *model.Node, canvas *model.Canvas) []model.Issue {
 	if n.Layout != nil && n.Layout.Mode == "auto" {
 		for i, p := range n.Parts {
 			if p != nil && model.IsContainerShape(p.Shape) && len(p.Parts) > 0 {
-				solveContainer(p.Parts, p.Layout, p, cell, fmt.Sprintf("nodes.scene.parts[%d]", i), &issues, isoClearance)
+				solveContainer(p.Parts, p.Layout, p, cell, fmt.Sprintf("nodes.scene.parts[%d]", i), &issues, isoClearance, n.Connectors)
 				p.Layout = nil
 			}
 		}
-		// v5 — opt-in engine dispatch: layout: {mode: auto, engine:
-		// elk|dagre} delegates the whole arrangement to d2's layered
-		// engines (layout_elk.go). On any failure it returns false
-		// (with a Warning already appended) and the built-in tiers
-		// below run exactly as before; engine == "" never enters here,
-		// so the default path stays byte-identical.
-		if n.Layout.Engine != "" {
-			if arrangeEngineAuto(n.Parts, n.Connectors, n.Layout, cell, "nodes.scene", &issues) {
-				checkSiblingOverlaps(n.Parts, "nodes.scene", &issues)
-				n.Layout = nil
-				return issues
-			}
-		}
-		// Graph-class adaptive, in three tiers:
-		//   - pure DAG                    → layered (Sugiyama-lite) as-is;
-		//   - mostly-DAG (back edges are  → break the cycles: reverse just the
-		//     a minority, fraction ≤ 1/3)   feedback arcs FOR RANKING and keep
-		//                                   the layered left-to-right narrative
-		//                                   (a pipeline with one retry edge is
-		//                                   a flow, not a mesh);
-		//   - dense/cyclic (fraction>1/3) → force-directed placer, which spreads
-		//                                   meshes to near-uniform distance so
-		//                                   edges stop tunnelling.
-		back := FeedbackEdges(n.Parts, n.Connectors)
-		switch {
-		case len(back) == 0:
-			arrangeAuto(n.Parts, n.Connectors, n.Layout, cell, "nodes.scene", &issues)
-		case HasReciprocalBackEdge(n.Connectors, back):
-			// A<->B pairs are bidirectional traffic (hub-and-spoke), not
-			// pipeline feedback — radial force spread reads best.
-			arrangeForce(n.Parts, n.Connectors, n.Layout, cell)
-		default:
-			// Long-cycle feedback in a flow: break the cycles (reverse the
-			// feedback arcs for RANKING only) and keep the layered
-			// left-to-right narrative. Judge the trial with the router's own
-			// capability — straight line-of-sight for flow edges, straight-or-
-			// elbow for the feedback arcs; if any edge has no clear route the
-			// graph is too dense for ranks, so roll back and spread instead.
-			saved := snapshotOffsets(n.Parts)
-			arrangeAuto(n.Parts, reversedForRanking(n.Connectors, back), n.Layout, cell, "nodes.scene", &issues)
-			if TrialTunnels(n.Parts, n.Connectors, back) > 0 {
-				restoreOffsets(n.Parts, saved)
-				arrangeForce(n.Parts, n.Connectors, n.Layout, cell)
-			}
-		}
+		arrangeScopedGraph(n.Parts, n.Connectors, n.Layout, cell, "nodes.scene", &issues)
+
 		checkSiblingOverlaps(n.Parts, "nodes.scene", &issues)
 		n.Layout = nil
 		return issues
 	}
-	solveContainer(n.Parts, n.Layout, nil, cell, "nodes.scene", &issues, isoClearance)
+	solveContainer(n.Parts, n.Layout, nil, cell, "nodes.scene", &issues, isoClearance, n.Connectors)
 	n.Layout = nil
 	return issues
 }
@@ -428,14 +385,46 @@ func resolveRank(ids []string, want []float64, fd map[string]float64, gapW float
 // first (depth-first) so their footprints are final before this level
 // arranges or places them. owner is the group that holds these parts
 // (nil at the composite root) — it is the auto-size target.
-func solveContainer(parts []*model.CompositePart, lay *model.Layout, owner *model.CompositePart, cell float64, path string, issues *[]model.Issue, isoClearance bool) {
+func solveContainer(parts []*model.CompositePart, lay *model.Layout, owner *model.CompositePart, cell float64, path string, issues *[]model.Issue, isoClearance bool, connectors []*model.Connector) {
 	for i, p := range parts {
 		if p != nil && model.IsContainerShape(p.Shape) && len(p.Parts) > 0 {
-			solveContainer(p.Parts, p.Layout, p, cell, fmt.Sprintf("%s.parts[%d]", path, i), issues, isoClearance)
+			solveContainer(p.Parts, p.Layout, p, cell, fmt.Sprintf("%s.parts[%d]", path, i), issues, isoClearance, connectors)
 			p.Layout = nil
 		}
 	}
-	if lay != nil {
+	scoped := scopeConnectors(parts, connectors)
+	if lay != nil && lay.Mode == "auto" && len(scoped) > 0 {
+		pinned := map[*model.CompositePart]bool{}
+		for _, p := range parts {
+			if p != nil && p.Offset != nil {
+				pinned[p] = true
+			}
+		}
+		arrangeScopedGraph(parts, scoped, lay, cell, path, issues)
+		pad := 40.0
+		if lay.Padding != nil {
+			pad = *lay.Padding * cell
+		}
+		maxX, maxY := 0.0, 0.0
+		for _, p := range parts {
+			if p == nil {
+				continue
+			}
+			if p.Offset == nil {
+				p.Offset = &model.WorldPoint{}
+			}
+			if !pinned[p] {
+				p.Offset.WX += pad
+				p.Offset.WY += pad
+			}
+			w, d := scenepkg.PartFootprint(p)
+			maxX = math.Max(maxX, p.Offset.WX+w)
+			maxY = math.Max(maxY, p.Offset.WY+d)
+		}
+		if owner != nil {
+			ensureGroupFootprint(owner, maxX+pad, maxY+pad, pad)
+		}
+	} else if lay != nil {
 		arrangeContainer(parts, lay, owner, cell, path, issues, isoClearance)
 	} else {
 		placed := placeSiblings(parts, cell, path, issues)

@@ -36,6 +36,19 @@ async function studioFetch(url,init={}){
   if(!url.startsWith('/api/save')&&(srcEl.value!==source||stateKey()!==state||revision!==designRevision)){
    const error=Error('Superseded by a newer edit');error.stale=true;throw error;
   }
+
+  if(data.report){
+   const zh=typeof UILANG!=='undefined'&&UILANG==='zh',notes=[...(data.issues||[])];
+   for(const defect of data.report.defects||[]){
+    if(defect.kind==='connector-space'){
+     const index=Number((defect.location||'').split(':')[1]);
+     notes.push({severity:'warning',path:Number.isInteger(index)?`nodes.scene.connectors[${index}]`:'$',message:zh?'箭头前的直线空间偏紧。请放大检查，或重新整理布局。':'Limited space before the arrow. Zoom in to inspect, or recompose the layout.'});
+    }
+   }
+   const width=data.report.display?.recommended_width,viewport=document.getElementById('viewport');
+   if(width&&viewport&&width>viewport.clientWidth)notes.push({severity:'warning',path:'$',message:zh?`当前拟合视图为概览；建议以约 ${width}px 宽度查看文字。`:`This fitted view is an overview; inspect text at about ${width}px wide.`});
+   data.issues=notes;
+  }
   return data;
  };
  return response;

@@ -1,0 +1,22 @@
+# Build, deploy and observe, with an explicit rollback feedback edge.
+nodes:
+  scene:
+    shape: composite
+    parts:
+      - {id: source, shape: rectangle, label: Source}
+      - {id: build, shape: rectangle, label: Build}
+      - {id: tests, shape: rectangle, label: Tests}
+      - {id: registry, shape: cylinder, label: Registry}
+      - {id: deploy, shape: hexprism, label: Deploy}
+      - {id: runtime, shape: rectangle, label: Runtime}
+      - {id: telemetry, shape: queue, label: Telemetry}
+      - {id: policy, shape: rectangle, label: Rollback policy}
+    connectors:
+      - {from: source, to: build, routing: orthogonal}
+      - {from: build, to: tests, routing: orthogonal}
+      - {from: tests, to: registry, routing: orthogonal}
+      - {from: registry, to: deploy, routing: orthogonal}
+      - {from: deploy, to: runtime, routing: orthogonal}
+      - {from: runtime, to: telemetry, routing: orthogonal}
+      - {from: telemetry, to: policy, routing: orthogonal}
+      - {from: policy, to: deploy, routing: orthogonal}

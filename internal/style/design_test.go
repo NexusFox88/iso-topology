@@ -13,7 +13,7 @@ func TestDesignProfileDoesNotMutateBuiltinOrAuthoredTheme(t *testing.T) {
 	before, _ := json.Marshal(reference.Theme)
 	doc := &model.Document{}
 	ApplyDesignProfile(doc)
-	if *doc.Theme.Text.Size != 20 {
+	if *doc.Theme.Text.Size != 22 {
 		t.Fatal("new diagram profile missing")
 	}
 	other := &model.Document{Theme: &model.Theme{Use: "technical"}}

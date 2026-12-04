@@ -13,7 +13,8 @@ import (
 
 // After geometric insertion, route the scene before accepting a new object.
 // A free rectangle can still cover an existing route or force a bad detour.
-// Search only changed root objects; unchanged objects retain their positions.
+// Search changed objects within their sibling scope; unchanged objects retain
+// their positions. Nested trials stay inside the existing measured substrate.
 func refineDesignInsertions(best *designCandidate, source *model.Document, previous *layout.LayoutState, width float64, evaluate func(*model.Document) (render.SceneResult, diagnostics.RenderReport)) (*designCandidate, int) {
 	if previous == nil {
 		return best, 0
@@ -23,42 +24,92 @@ func refineDesignInsertions(best *designCandidate, source *model.Document, previ
 	if r.Occlusions+r.BodyOcclusions+r.Tunnels+r.Overlaps+r.Crossings > 0 {
 		limit = 64
 	}
-	authored := map[string]*model.CompositePart{}
-	for _, p := range source.Scene().Parts {
-		if p != nil {
-			authored[p.ID] = p
-		}
+
+	type target struct {
+		path []int
+		key  string
 	}
-	tried := 0
-	for index, p := range best.doc.Scene().Parts {
-		if p == nil || p.ID == "" {
-			continue
-		}
-		src := authored[p.ID]
-		if src == nil || src.Offset != nil || src.Position != nil || src.Place != nil {
-			continue
+	var targets []target
+	var collect func([]*model.CompositePart, []*model.CompositePart, *model.Layout, []int, string)
+	collect = func(parts, authored []*model.CompositePart, rule *model.Layout, path []int, parent string) {
+		byID := map[string]*model.CompositePart{}
+		for _, p := range authored {
+			if p != nil {
+				byID[p.ID] = p
+			}
 		}
 		state := layout.CaptureLayoutState(best.doc.Scene())
-		old, exists := previous.Positions[url.PathEscape(p.ID)]
-		current := state.Positions[url.PathEscape(p.ID)]
-		if exists && (old.Locked || math.Abs(current.W-old.W)+math.Abs(current.D-old.D)+math.Abs(current.H-old.H) < .01) {
-			continue
+		for index, p := range parts {
+			if p == nil || p.ID == "" {
+				continue
+			}
+			src := byID[p.ID]
+			if src == nil {
+				continue
+			}
+			at := append(append([]int(nil), path...), index)
+			key := url.PathEscape(p.ID)
+			if parent != "" {
+				key = parent + "/" + key
+			}
+			collect(p.Parts, src.Parts, src.Layout, at, key)
+			if rule != nil && rule.Mode != "auto" {
+				continue
+			}
+			if src.Offset != nil || src.Position != nil || src.Place != nil || p.Offset == nil {
+				continue
+			}
+			old, exists := previous.Positions[key]
+			current := state.Positions[key]
+			if exists && (old.Locked || math.Abs(current.W-old.W)+math.Abs(current.D-old.D)+math.Abs(current.H-old.H) < .01) {
+				continue
+			}
+			targets = append(targets, target{at, key})
 		}
+	}
+	collect(best.doc.Scene().Parts, source.Scene().Parts, source.Scene().Layout, nil, "")
+	// Share a bounded budget across the whole edit, not only the first new node.
+	limit = min(96, max(limit, 8*len(targets)))
+	locate := func(doc *model.Document, path []int) ([]*model.CompositePart, *model.CompositePart) {
+		parts := doc.Scene().Parts
+		var parent *model.CompositePart
+		for _, index := range path[:len(path)-1] {
+			parent = parts[index]
+			parts = parent.Parts
+		}
+		return parts, parent
+	}
+	tried := 0
+	for ti, target := range targets {
+		parts, _ := locate(best.doc, target.path)
+		index := target.path[len(target.path)-1]
+		p := parts[index]
+		allowance := (limit - tried) / (len(targets) - ti)
+		used := 0
 		origin := *p.Offset
 		for _, radius := range []float64{1, 2, 3, 4, 6, 8} {
 			for _, direction := range [][2]float64{{1, 0}, {0, 1}, {-1, 0}, {0, -1}, {1, 1}, {-1, 1}, {1, -1}, {-1, -1}} {
-				if tried >= limit {
-					return best, tried
+				if used >= allowance {
+					break
 				}
 				trial := scene.CloneDocParts(best.doc)
-				at := trial.Scene().Parts[index]
+				siblings, parent := locate(trial, target.path)
+				at := siblings[index]
 				at.Offset = &model.WorldPoint{WX: origin.WX + radius*40*direction[0], WY: origin.WY + radius*40*direction[1], WZ: origin.WZ}
-				if !layout.StablePlacementClear(trial.Scene().Parts, index) {
+				if parent != nil {
+					w, d := scene.PartFootprint(at)
+					pw, pd := scene.PartFootprint(parent)
+					if at.Offset.WX < 12 || at.Offset.WY < 12 || at.Offset.WX+w > pw-24 || at.Offset.WY+d > pd-24 {
+						continue
+					}
+				}
+				if !layout.StablePlacementClear(siblings, index) {
 					continue
 				}
 				drawn, report := evaluate(trial)
 				tried++
-				report.Display = diagnostics.ObserveDisplayReadability(drawn.SVG, width)
+				used++
+				space := observeDesignOutput(drawn, &report, width)
 				rr := report.Readability
 				before := best.report.Readability
 				if rr.Occlusions > before.Occlusions || rr.BodyOcclusions > before.BodyOcclusions || rr.Tunnels > before.Tunnels || rr.Overlaps > before.Overlaps || rr.Crossings > before.Crossings {
@@ -69,7 +120,7 @@ func refineDesignInsertions(best *designCandidate, source *model.Document, previ
 					continue
 				}
 				state := layout.CaptureLayoutState(trial.Scene())
-				candidate := &designCandidate{name: "stable-refined", doc: trial, scene: drawn, report: report, defects: defects, state: state, movement: layout.LayoutMovement(state, *previous)}
+				candidate := &designCandidate{name: "stable-refined", doc: trial, scene: drawn, report: report, defects: defects, state: state, movement: layout.LayoutMovement(state, *previous), space: space}
 				if designBetter(candidate, best, width) {
 					best = candidate
 				}

@@ -1,0 +1,32 @@
+# Separate trust boundaries with leaf-to-leaf relationships.
+nodes:
+  scene:
+    shape: composite
+    parts:
+      - id: edge
+        shape: group
+        label: Edge
+        parts:
+          - {id: ingress, shape: hexprism, label: Ingress}
+          - {id: auth, shape: rectangle, label: Auth}
+      - id: services
+        shape: group
+        label: Services
+        parts:
+          - {id: api, shape: rectangle, label: API}
+          - {id: tasks, shape: rectangle, label: Tasks}
+          - {id: events, shape: queue, label: Events}
+      - id: data
+        shape: group
+        label: Data
+        parts:
+          - {id: store, shape: cylinder, label: Database}
+          - {id: cache, shape: cylinder, label: Cache}
+    connectors:
+      - {from: ingress, to: auth, routing: orthogonal}
+      - {from: ingress, to: api, routing: orthogonal}
+      - {from: api, to: store, routing: orthogonal}
+      - {from: api, to: cache, routing: orthogonal}
+      - {from: api, to: events, routing: orthogonal}
+      - {from: events, to: tasks, routing: orthogonal}
+      - {from: tasks, to: store, routing: orthogonal}

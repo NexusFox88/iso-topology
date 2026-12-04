@@ -1,0 +1,22 @@
+# A multi-tenant API with shared storage and asynchronous work.
+nodes:
+  scene:
+    shape: composite
+    parts:
+      - {id: client, shape: rectangle, label: Web client}
+      - {id: edge, shape: hexprism, label: Gateway}
+      - {id: identity, shape: rectangle, label: Identity}
+      - {id: api, shape: rectangle, label: Tenant API}
+      - {id: postgres, shape: cylinder, label: PostgreSQL}
+      - {id: cache, shape: cylinder, label: Cache}
+      - {id: queue, shape: queue, label: Job queue}
+      - {id: worker, shape: rectangle, label: Worker}
+    connectors:
+      - {from: client, to: edge, routing: orthogonal}
+      - {from: edge, to: identity, routing: orthogonal}
+      - {from: edge, to: api, routing: orthogonal}
+      - {from: api, to: postgres, routing: orthogonal}
+      - {from: api, to: cache, routing: orthogonal}
+      - {from: api, to: queue, routing: orthogonal}
+      - {from: queue, to: worker, routing: orthogonal}
+      - {from: worker, to: postgres, routing: orthogonal}

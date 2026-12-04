@@ -56,19 +56,13 @@ gaps, the existing four-satellite geometry contract, source-preserving previews,
 add/resize/remove sequences, determinism, nested group bounds and authored deltas.
 These tests run on native Go and through the WASM gate.
 
-This is a footprint-spacing guarantee, not a claim of final projected label/body
-clearance, stable positions across different node counts, or finished visual
-design. Those require the following integration work.
+The pairwise ring result is a footprint-spacing guarantee; the design workflow
+now evaluates routed output, submitted typography and final display width too.
+An explicitly large authored ring remains large. Documentation provides a
+full-size view instead of pretending all labels are readable in a 320 px overview.
+See [validation evidence and boundaries](design-quality-validation.md).
 
-Visual review of the AI Platform fixture at 320/576/1600 px confirms the tradeoff:
-its explicit large gap expands the circle, which reduces text size when the
-whole image is fitted to a fixed document width. Small-width readability is
-still insufficient. Keep this integration on its development branch; passing
-geometry checks alone does not qualify it for a visual-quality release. The
-next acceptance step must combine content measurement, target output width and
-composition, without manually shrinking the fixture's authored gap.
-
-## Next integrations, in dependency order
+## Integration decisions and acceptance contracts
 
 | Mechanism to absorb | Existing owner and adaptation | Acceptance criterion |
 | --- | --- | --- |
@@ -85,7 +79,7 @@ failing case; reuse or extend it instead of importing redundant algorithms.
 The source file locations above refer to the pinned upstream commit, not moving
 `main`. Ported code must retain the attribution and its applicable license.
 
-## Capabilities we must still build ourselves
+## Native capabilities beyond the reference
 
 The first-render composition policy and edit-stability policy are separate.
 Initial layout can search multiple arrangements. Incremental editing needs stable
@@ -98,7 +92,18 @@ placement. Preserve exact semantic content and manual constraints before scoring
 crossings, spacing, bends or compactness. A better average score cannot compensate
 for an unreadable critical label or a missing relationship.
 
-The next complete product benchmark is a six-node architecture evolved to twelve
+The implemented end-to-end benchmark is a six-node architecture evolved to twelve
 nodes with a shared dependency, long labels, deletion, save/reopen and undo/redo.
 Use held-out variations, native/WASM parity and actual-width image review. Keep
 public documentation images isometric; top-down views remain internal diagnostics.
+
+Implementation status: content sizing and structured panels share the native
+measurement/painting contract; existing relative/track layout is reused; the new
+design workflow evaluates finite composition alternatives and local edits.
+Free-endpoint straightening, bounded obstacle lanes, route-attached label
+placement and per-object quality gates reuse the existing routing/diagnostics
+owners. We do not transplant upstream's endpoint permutation code or promise
+connector-order invariance: request-owned routing intentionally processes
+connectors in authored order, including fixed user ports. Shared-lane and future
+route crowding tests protect its actual contract. CLI/MCP/Studio/Playground use
+one explicit source/state workflow rather than maintaining a second renderer.

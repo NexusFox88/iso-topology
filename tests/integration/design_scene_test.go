@@ -275,9 +275,19 @@ func TestDesignSceneNestedHistory(t *testing.T) {
 	}
 	for id, old := range first.State.Positions {
 		got := added.State.Positions[id]
+		if id == "group%2Fone" { // The edited boundary grows; moving it must remain local.
+			if math.Hypot(got.X-old.X, got.Y-old.Y) > math.Max(old.W, old.D) {
+				t.Error("group growth caused excessive relocation")
+			}
+			continue
+		}
 		if got.X != old.X || got.Y != old.Y {
 			t.Errorf("nested addition moved %s: %+v -> %+v", id, old, got)
 		}
+	}
+	r := added.Report.Readability
+	if r.Occlusions+r.BodyOcclusions+r.Tunnels+r.Overlaps != 0 {
+		t.Errorf("nested insertion lost quality: %+v", r)
 	}
 	reopened, err := engine.DesignScene(doc, engine.DesignOptions{Previous: &added.State})
 	if err != nil {
