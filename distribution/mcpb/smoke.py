@@ -50,11 +50,23 @@ with tempfile.TemporaryDirectory(prefix='isotopo-bundle-smoke-') as output:
         rpc(4, 'tools/call', {'name': 'iso_render', 'arguments': {'dsl': dsl, 'output_dir': output}})
         svg = (Path(output) / 'topology.svg').read_text()
         assert all(label in svg for label in ['User', 'API', 'Database', 'HTTPS', 'query'])
+        if tuple(map(int, manifest['version'].split('.'))) >= (0, 18, 0):
+            assert 'iso_design' in {tool['name'] for tool in tools}
+            assert 'Luke Deasy' in (bundle / 'LICENSES/open-diagram.txt').read_text()
+            result = rpc(5, 'tools/call', {'name': 'iso_design', 'arguments': {'dsl': dsl, 'output_dir': output}})
+            design = json.loads(result['content'][0]['text'])
+            assert design['layout_state']['version'] == 1
+            project = json.loads((Path(output) / 'project.isotopo.json').read_text())
+            assert project['source'] == dsl and project['state'] == design['layout_state']
+            before = (Path(output) / 'topology.svg').read_text()
+            replay = rpc(6, 'tools/call', {'name': 'iso_design', 'arguments': {'dsl': dsl, 'output_dir': output, 'previous': design['layout_state']}})
+            assert json.loads(replay['content'][0]['text'])['movement'] == 0
+            assert (Path(output) / 'topology.svg').read_text() == before
         process.stdin.close()
         process.wait(timeout=10)
         assert process.returncode == 0, process.stderr.read()
         assert not process.stdout.read().strip(), 'Unexpected non-protocol stdout'
-        print(f'Manifest launch, initialization, {len(tools)} tools, validation, SVG render and clean EOF passed.')
+        print(f'Manifest launch, initialization, {len(tools)} tools, validation, SVG render, version-appropriate project replay and clean EOF passed.')
     finally:
         if process.poll() is None:
             process.terminate()
