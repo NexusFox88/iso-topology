@@ -70,10 +70,17 @@ are stored in a leading D2 comment, leaving the authored architecture unchanged.
 Keep that comment when copying the complete source; other D2 tools ignore the
 resources and show the basic shapes.
 
-For a custom shape, expand **Describe a custom shape** and copy the request to
+For a custom shape, use **Describe a custom shape** and copy the request to
 an Agent connected to iso-topology. The Agent handles the modeling recipe through
 `iso_node_appearance`; Studio does not call an AI provider from this text field.
 You do not need to install or learn a separate modeling application.
+
+Newly generated shapes keep their modeling recipe and original description with
+the saved resource. The Agent can use `iso_node_appearance` with `action: inspect`
+to read that recipe, the selected node, its group and connected neighbors before
+redesigning it. Imported GLB files and older projects remain usable even without
+a recipe. Opening, inspecting and rendering a saved project do not regenerate
+models. Ordinary node styles remain unchanged until you explicitly apply a model.
 
 The same offline preset can be applied from the command line:
 

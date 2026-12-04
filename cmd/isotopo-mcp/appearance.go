@@ -1,11 +1,9 @@
 package main
 
 import (
-	"bytes"
 	"context"
 	"encoding/json"
 	"fmt"
-	"io"
 	"os"
 	"path/filepath"
 
@@ -15,25 +13,26 @@ import (
 )
 
 func appearanceTool() map[string]any {
-	return map[string]any{"name": "iso_node_appearance", "description": "Choose, create or apply a portable node appearance. Users describe the desired object; handle the internal recipe yourself and speak about node appearances. list returns offline presets and the Agent recipe reference. build creates a reusable validated asset. apply changes only the target appearance and adds the asset to source, then returns a rendered portable project and layout state. Existing projects render offline without a builder. Never regenerate on ordinary diagram edits; reuse the saved asset. Inspect the rendered result before delivery.", "inputSchema": map[string]any{"type": "object", "required": []string{"action"}, "properties": map[string]any{
-		"action":     map[string]any{"type": "string", "enum": []string{"list", "build", "apply", "reset"}},
+	return map[string]any{"name": "iso_node_appearance", "description": "Inspect, create or apply an explicitly requested node appearance. Preserve ordinary defaults unless the user asks for advanced styling. For custom architecture-aware designs, inspect the node context and saved recipe, then author a suitable recipe yourself; do not limit the user to the preset catalog. Speak about node appearances. list returns optional offline presets and the Agent recipe reference. inspect is read-only and never runs a saved recipe. build creates a validated asset with its editable recipe and brief. apply changes only the target appearance and adds the asset to source, then returns a rendered portable project and layout state. Existing projects render offline without a builder. Never regenerate on ordinary diagram edits; reuse the saved asset. Inspect the rendered result before delivery.", "inputSchema": map[string]any{"type": "object", "required": []string{"action"}, "properties": map[string]any{
+		"action":     map[string]any{"type": "string", "enum": []string{"list", "inspect", "build", "apply", "reset"}},
 		"preset":     map[string]any{"type": "string", "description": "Offline preset ID from list. Mutually exclusive with recipe and asset_file."},
 		"recipe":     map[string]any{"type": "string", "maxLength": nodecraft.MaxRecipeBytes, "description": "Agent-authored custom modeling recipe; use list for syntax. Do not ask the user to write it."},
 		"asset_file": map[string]any{"type": "string", "description": "Previously created asset JSON file. Reuse this instead of regenerating."},
+		"brief":      map[string]any{"type": "string", "maxLength": meshasset.MaxRecipeBriefBytes, "description": "Original desired appearance, saved with a custom recipe for later redesign; requires recipe."},
 		"name":       map[string]any{"type": "string", "maxLength": 256},
-		"dsl":        map[string]any{"type": "string", "description": "YAML, JSON or D2 diagram source for apply/reset."},
+		"dsl":        map[string]any{"type": "string", "description": "YAML, JSON or D2 diagram source for inspect/apply/reset."},
 		"format":     map[string]any{"type": "string", "enum": []string{"yaml", "json", "d2"}},
-		"node":       map[string]any{"type": "string", "description": "Target node ID for apply/reset."},
+		"node":       map[string]any{"type": "string", "description": "Target node ID for inspect/apply/reset."},
 		"output_dir": map[string]any{"type": "string", "description": "Output artifact directory; existing input files are not rewritten."},
 		"previous":   map[string]any{"type": "object", "description": "Exact layout_state from the last accepted diagram, to preserve placement."},
 	}}}
 }
 func callAppearance(raw json.RawMessage) (string, bool) {
 	var a struct {
-		Action, Preset, Recipe, Name, DSL, Format, Node string
-		AssetFile                                       string               `json:"asset_file"`
-		OutputDir                                       string               `json:"output_dir"`
-		Previous                                        *isotopo.LayoutState `json:"previous"`
+		Action, Preset, Recipe, Name, Brief, DSL, Format, Node string
+		AssetFile                                              string               `json:"asset_file"`
+		OutputDir                                              string               `json:"output_dir"`
+		Previous                                               *isotopo.LayoutState `json:"previous"`
 	}
 	if e := json.Unmarshal(raw, &a); e != nil {
 		return e.Error(), true
@@ -43,8 +42,21 @@ func callAppearance(raw json.RawMessage) (string, bool) {
 		data, _ := json.Marshal(map[string]any{"presets": nodecraft.Presets(), "recipe_reference": nodeAppearanceRecipeReference})
 		return string(data), false
 	}
+	if a.Action == "inspect" {
+		if a.Preset != "" || a.Recipe != "" || a.Brief != "" {
+			return fail(fmt.Errorf("inspect only reads a saved asset or source node"))
+		}
+		result, err := inspectNodeAppearance(a.DSL, a.Format, a.Node, a.AssetFile)
+		if err != nil {
+			return fail(err)
+		}
+		return result, false
+	}
+	if a.Brief != "" && a.Recipe == "" {
+		return fail(fmt.Errorf("brief requires recipe"))
+	}
 	if a.Action != "build" && a.Action != "apply" && a.Action != "reset" {
-		return fail(fmt.Errorf("action must be list, build, apply or reset"))
+		return fail(fmt.Errorf("action must be list, inspect, build, apply or reset"))
 	}
 	if (a.Action == "apply" || a.Action == "reset") && (a.DSL == "" || a.Node == "") {
 		return fail(fmt.Errorf("dsl and node are required"))
@@ -77,32 +89,10 @@ func callAppearance(raw json.RawMessage) (string, bool) {
 		var program []byte
 		program, err = nodecraft.LoadRuntime(context.Background())
 		if err == nil {
-			asset, err = nodecraft.Build(context.Background(), program, nodecraft.Request{Name: a.Name, Recipe: a.Recipe})
+			asset, err = nodecraft.Build(context.Background(), program, nodecraft.Request{Name: a.Name, Recipe: a.Recipe, Brief: a.Brief})
 		}
 	case a.AssetFile != "":
-		file, e := os.Open(a.AssetFile)
-		if e != nil {
-			return fail(e)
-		}
-		data, readErr := io.ReadAll(io.LimitReader(file, nodecraft.MaxResultBytes*2+1))
-		file.Close()
-		if readErr != nil {
-			return fail(readErr)
-		}
-		if len(data) > nodecraft.MaxResultBytes*2 {
-			return fail(fmt.Errorf("asset file exceeds size limit"))
-		}
-		decoder := json.NewDecoder(bytes.NewReader(data))
-		err = decoder.Decode(&asset)
-		if err == nil {
-			var extra any
-			if decoder.Decode(&extra) != io.EOF {
-				err = fmt.Errorf("asset file must contain one JSON object")
-			}
-		}
-		if err == nil {
-			_, err = asset.Decode(meshasset.Limits{})
-		}
+		asset, err = readNodeAppearanceAsset(a.AssetFile)
 	}
 	if err != nil {
 		return fail(err)
@@ -157,4 +147,4 @@ body = box(3, 2, 0.8, z0=0) | bevel(all, 0.06, segs=3) | mat("shell", color=(0.7
 status = cyl(0.08, 0.02, z0=0.8) | move(0.8, 0.5, 0) | mat("indicator", color=(0.35, 0.55, 0.4), roughness=0.8)
 Primitives: box(width, depth, height, z0=0), cyl(radius, height, z0=0), sphere(radius).
 Operations: move(x,y,z), bevel(all|vertical, amount, segs=3), cut(other primitive). Chain operations with |. Each named solid is included in the final scene. Coordinates are Z-up. Materials use RGB factors from 0 to 1, metallic and roughness; avoid transparency, textures and animation.
-Use a small number of proportioned solids and a consistent material palette. Details must remain visible at a 120-unit node size. Do not add text or arrows to the model: diagram labels and connectors remain separate. Reuse saved assets. A recipe is not a natural-language prompt; interpret the user's description yourself, validate with build/apply, inspect the rendered model, and adjust if needed.`
+Use a small number of proportioned solids and a consistent material palette. Details must remain visible at a 120-unit node size. Do not add text or arrows to the model: diagram labels and connectors remain separate. Use inspect to recover a saved recipe and architectural context before redesigning. Keep related nodes in a coherent material family while varying their actual structures by purpose. Fixed presets are optional starting points, not the limit of this capability. Reuse saved assets for ordinary edits. A recipe is not a natural-language prompt; interpret the user's description yourself, validate with build/apply, inspect the rendered model, and adjust if needed.`

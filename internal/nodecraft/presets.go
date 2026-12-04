@@ -48,5 +48,10 @@ func Builtin(id string) (meshasset.Asset, error) {
 	if !ok {
 		return meshasset.Asset{}, fmt.Errorf("unknown node appearance preset %q", id)
 	}
+	recipe, err := PresetRecipe(id)
+	if err != nil {
+		return meshasset.Asset{}, err
+	}
+	a.Recipe = &meshasset.RecipeSource{Format: meshasset.RecipeFormat, Code: recipe, RuntimeSHA256: RuntimeSHA256}
 	return a, nil
 }

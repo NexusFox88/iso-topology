@@ -384,7 +384,7 @@ func studioHandler(in string) (http.Handler, error) {
 					walk(n.Parts)
 				}
 				if a, ok := doc.Assets[assetID]; ok {
-					appearance = map[string]string{"asset_id": assetID, "name": a.Name}
+					appearance = studioAppearanceSummary(a)
 				}
 			}
 		}

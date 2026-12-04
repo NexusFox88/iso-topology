@@ -23,6 +23,7 @@ import (
 
 	isotopo "github.com/NexusFox88/iso-topology"
 	"github.com/NexusFox88/iso-topology/iso25d"
+	"github.com/NexusFox88/iso-topology/meshasset"
 )
 
 func main() {
@@ -800,5 +801,11 @@ func modelAssetsSchema() map[string]any {
 				"data":   map[string]any{"type": "string", "contentEncoding": "base64", "maxLength": 22369624},
 				"sha256": map[string]any{"type": "string", "pattern": "^[0-9a-f]{64}$"},
 				"name":   map[string]any{"type": "string"},
+				"recipe": map[string]any{"type": "object", "additionalProperties": false, "required": []string{"format", "code", "runtime_sha256"}, "description": "Optional inert authoring source. Rendering uses the embedded GLB and never executes this recipe.", "properties": map[string]any{
+					"format":         map[string]any{"const": meshasset.RecipeFormat},
+					"code":           map[string]any{"type": "string", "minLength": 1, "maxLength": meshasset.MaxRecipeBytes},
+					"runtime_sha256": map[string]any{"type": "string", "pattern": "^[0-9a-f]{64}$"},
+					"brief":          map[string]any{"type": "string", "maxLength": meshasset.MaxRecipeBriefBytes},
+				}},
 			}}}
 }

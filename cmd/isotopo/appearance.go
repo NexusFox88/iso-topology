@@ -29,11 +29,15 @@ func appearanceCommand(args []string) error {
 	recipe := fs.String("recipe", "", "custom recipe file, for Agent workflows")
 	assetFile := fs.String("asset", "", "saved node appearance asset JSON")
 	name := fs.String("name", "", "descriptive asset name")
+	brief := fs.String("brief", "", "desired appearance description saved with a custom recipe")
 	output := fs.String("output", "", "write result to this file; default stdout")
 	id := fs.String("node", "", "target node ID")
 	reset := fs.Bool("reset", false, "restore the node's ordinary shape")
 	if err := fs.Parse(args[1:]); err != nil {
 		return err
+	}
+	if *brief != "" && *recipe == "" {
+		return fmt.Errorf("--brief requires --recipe")
 	}
 	if len(*name) > 256 {
 		return fmt.Errorf("name exceeds 256 bytes")
@@ -71,7 +75,7 @@ func appearanceCommand(args []string) error {
 			program, err = nodecraft.LoadRuntime(context.Background())
 		}
 		if err == nil {
-			a, err = nodecraft.Build(context.Background(), program, nodecraft.Request{Name: *name, Recipe: string(script)})
+			a, err = nodecraft.Build(context.Background(), program, nodecraft.Request{Name: *name, Recipe: string(script), Brief: *brief})
 		}
 	case *assetFile != "":
 		var data []byte

@@ -142,9 +142,17 @@ func studioD2AppearanceFields(w http.ResponseWriter, source []byte, id string) {
 	var current any
 	if node.Appearance != nil {
 		if a, ok := doc.Assets[node.Appearance.Asset]; ok {
-			current = map[string]string{"asset_id": node.Appearance.Asset, "name": a.Name}
+			current = studioAppearanceSummary(a)
 		}
 	}
 	w.Header().Set("Content-Type", "application/json")
 	json.NewEncoder(w).Encode(map[string]any{"fields": []any{}, "appearance_editable": eligible, "appearance": current})
+}
+
+func studioAppearanceSummary(asset meshasset.Asset) map[string]string {
+	result := map[string]string{"asset_id": asset.ID(), "name": asset.Name}
+	if asset.Recipe != nil {
+		result["brief"] = asset.Recipe.Brief
+	}
+	return result
 }

@@ -12,10 +12,11 @@ import (
 // embedded GLB, never a filesystem path or URL. References use its ID; human
 // names are descriptive metadata and do not determine identity.
 type Asset struct {
-	Format string `json:"format" yaml:"format"`
-	Data   string `json:"data" yaml:"data"`
-	SHA256 string `json:"sha256" yaml:"sha256"`
-	Name   string `json:"name,omitempty" yaml:"name,omitempty"`
+	Format string        `json:"format" yaml:"format"`
+	Data   string        `json:"data" yaml:"data"`
+	SHA256 string        `json:"sha256" yaml:"sha256"`
+	Name   string        `json:"name,omitempty" yaml:"name,omitempty"`
+	Recipe *RecipeSource `json:"recipe,omitempty" yaml:"recipe,omitempty"`
 }
 
 // NewAsset validates an uploaded/generated GLB before it enters a project.
@@ -34,6 +35,9 @@ func (a Asset) Decode(limits Limits) (*Mesh, error) {
 	l, e := limits.resolved()
 	if e != nil {
 		return nil, e
+	}
+	if err := a.Recipe.validate(); err != nil {
+		return nil, err
 	}
 	if a.Format != "glb" {
 		return nil, fmt.Errorf("unsupported node model format %q", a.Format)
@@ -65,7 +69,8 @@ func (a Asset) Decode(limits Limits) (*Mesh, error) {
 }
 
 // Library is a project's reusable model resource table. Editing a node changes
-// only its reference, so undo can retain the previous immutable resource.
+// its reference, so previous geometry stays available. Explicit same-geometry
+// imports may refresh names and recipes; undo restores the complete source.
 type Library map[string]Asset
 
 // Decode validates the entire library atomically. Byte and expanded-geometry
@@ -84,6 +89,16 @@ func (lib Library) Decode(limits Limits) (map[string]*Mesh, error) {
 		ids = append(ids, id)
 	}
 	sort.Strings(ids)
+	recipeBytes := 0
+	for _, id := range ids {
+		if err := lib[id].Recipe.validate(); err != nil {
+			return nil, fmt.Errorf("model %s: %w", id, err)
+		}
+		recipeBytes += lib[id].Recipe.byteSize()
+		if recipeBytes > MaxLibraryRecipeBytes {
+			return nil, fmt.Errorf("model library exceeds recipe byte limit")
+		}
+	}
 	bytesLeft, verticesLeft, trianglesLeft := l.Bytes, l.Vertices, l.Triangles
 	out := make(map[string]*Mesh, len(lib))
 	for _, id := range ids {

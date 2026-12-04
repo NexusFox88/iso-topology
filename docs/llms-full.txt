@@ -5030,10 +5030,17 @@ are stored in a leading D2 comment, leaving the authored architecture unchanged.
 Keep that comment when copying the complete source; other D2 tools ignore the
 resources and show the basic shapes.
 
-For a custom shape, expand **Describe a custom shape** and copy the request to
+For a custom shape, use **Describe a custom shape** and copy the request to
 an Agent connected to iso-topology. The Agent handles the modeling recipe through
 `iso_node_appearance`; Studio does not call an AI provider from this text field.
 You do not need to install or learn a separate modeling application.
+
+Newly generated shapes keep their modeling recipe and original description with
+the saved resource. The Agent can use `iso_node_appearance` with `action: inspect`
+to read that recipe, the selected node, its group and connected neighbors before
+redesigning it. Imported GLB files and older projects remain usable even without
+a recipe. Opening, inspecting and rendering a saved project do not regenerate
+models. Ordinary node styles remain unchanged until you explicitly apply a model.
 
 The same offline preset can be applied from the command line:
 
@@ -9517,7 +9524,9 @@ isotopo serve out/project.isotopo.json
 
 模型资源嵌入图表源码，随项目一起保存。已保存的模型可离线重开和渲染，撤销、重做会恢复对应造型。「恢复基础形状」保留可复用的资源，避免删除其他节点正在使用的模型。标签和连线仍是独立的图表元素。造型编辑支持 YAML、JSON 和 D2 的实体节点；容器继续使用原有分组外观。D2 的详情面板只提供造型操作，标签和关系仍在源码编辑器中修改。D2 资源保存在文件开头的注释中，原有架构语句保持不变；复制完整源码时应保留该注释。其他 D2 工具会忽略资源并显示基础形状。
 
-需要定制造型时，展开「描述自定义造型」，把要求复制给已连接 iso-topology 的 Agent。Agent 通过 `iso_node_appearance` 处理建模过程；这个文本框本身不会调用 AI 服务。用户无需安装或学习另一个建模工具。
+需要定制造型时，使用「描述自定义造型」，把要求复制给已连接 iso-topology 的 Agent。Agent 通过 `iso_node_appearance` 处理建模过程；这个文本框本身不会调用 AI 服务。用户无需安装或学习另一个建模工具。
+
+新生成的造型会把建模方案与原始描述一起保存在资源里。Agent 可通过 `iso_node_appearance` 的 `inspect` 操作读取已有方案、当前节点、所属分组和相邻节点，再继续设计。导入的 GLB 和旧项目没有方案也能正常使用。打开、读取和渲染已保存的项目不会重新生成模型；普通节点只有在明确应用模型后才改变外观。
 
 也可以通过命令行离线应用预设：
 

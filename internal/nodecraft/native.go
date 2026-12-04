@@ -19,6 +19,7 @@ var slots = make(chan struct{}, 2)
 type Request struct {
 	Name   string `json:"name,omitempty"`
 	Recipe string `json:"recipe"`
+	Brief  string `json:"brief,omitempty"`
 }
 
 // Build runs the verified standalone program supplied by the caller. It does
@@ -33,6 +34,9 @@ func Build(ctx context.Context, program []byte, req Request) (meshasset.Asset, e
 	}
 	if len(req.Name) > 256 || !utf8.ValidString(req.Name) {
 		return meshasset.Asset{}, fmt.Errorf("node appearance name is invalid")
+	}
+	if len(req.Brief) > meshasset.MaxRecipeBriefBytes || !utf8.ValidString(req.Brief) {
+		return meshasset.Asset{}, fmt.Errorf("node appearance brief must be UTF-8 and at most %d bytes", meshasset.MaxRecipeBriefBytes)
 	}
 	ctx, cancel := context.WithTimeout(ctx, 15*time.Second)
 	defer cancel()
@@ -50,6 +54,7 @@ func Build(ctx context.Context, program []byte, req Request) (meshasset.Asset, e
 	if err != nil {
 		return meshasset.Asset{}, fmt.Errorf("generated node appearance is unsupported: %w", err)
 	}
+	asset.Recipe = &meshasset.RecipeSource{Format: meshasset.RecipeFormat, Code: req.Recipe, RuntimeSHA256: RuntimeSHA256, Brief: req.Brief}
 	return asset, nil
 }
 

@@ -62,6 +62,34 @@
           "name": {
             "type": "string"
           },
+          "recipe": {
+            "additionalProperties": false,
+            "description": "Optional inert authoring source. Rendering uses the embedded GLB and never executes this recipe.",
+            "properties": {
+              "brief": {
+                "maxLength": 4096,
+                "type": "string"
+              },
+              "code": {
+                "maxLength": 65536,
+                "minLength": 1,
+                "type": "string"
+              },
+              "format": {
+                "const": "node-craft-v1"
+              },
+              "runtime_sha256": {
+                "pattern": "^[0-9a-f]{64}$",
+                "type": "string"
+              }
+            },
+            "required": [
+              "format",
+              "code",
+              "runtime_sha256"
+            ],
+            "type": "object"
+          },
           "sha256": {
             "pattern": "^[0-9a-f]{64}$",
             "type": "string"

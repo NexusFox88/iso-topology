@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"encoding/json"
 	iso "github.com/NexusFox88/iso-topology"
+	"github.com/NexusFox88/iso-topology/internal/nodecraft"
 	"net/http/httptest"
 	"os"
 	"path/filepath"
@@ -135,5 +136,49 @@ func TestStudioD2AppearanceSaveAndReopen(t *testing.T) {
 	handler.ServeHTTP(reopened, httptest.NewRequest("GET", "/topology.svg", nil))
 	if reopened.Code != 200 || reopened.Body.String() != result.SVG {
 		t.Fatal("D2 appearance changed after reopen")
+	}
+}
+
+func TestStudioAppearanceRestoresSavedBrief(t *testing.T) {
+	a, err := nodecraft.Builtin("gateway")
+	if err != nil {
+		t.Fatal(err)
+	}
+	a.Recipe.Brief = "低矮机箱，三个接口；保留暖灰色材质"
+	raw, _ := json.Marshal(a)
+	for _, format := range []string{"yaml", "d2"} {
+		t.Run(format, func(t *testing.T) {
+			source := "nodes:\n  api: {shape: rectangle, label: API}\n"
+			if format == "d2" {
+				source = "api: API\n"
+			}
+			changed, err := iso.ApplyOpText(format, []byte(source), iso.EditOp{Kind: "set-appearance", ID: "api", Fields: map[string]string{"asset": string(raw)}})
+			if err != nil {
+				t.Fatal(err)
+			}
+			path := filepath.Join(t.TempDir(), "source."+format)
+			if err = os.WriteFile(path, changed, 0600); err != nil {
+				t.Fatal(err)
+			}
+			handler, err := studioHandler(path)
+			if err != nil {
+				t.Fatal(err)
+			}
+			response := httptest.NewRecorder()
+			handler.ServeHTTP(response, httptest.NewRequest("POST", "/api/fields?kind=node&id=api", bytes.NewReader(changed)))
+			var fields struct{ Appearance struct{ Brief string } }
+			if response.Code != 200 {
+				t.Fatal(response.Code, response.Body.String())
+			}
+			if err = json.Unmarshal(response.Body.Bytes(), &fields); err != nil {
+				t.Fatal(err)
+			}
+			if fields.Appearance.Brief != a.Recipe.Brief {
+				t.Fatal("description lost on reopen")
+			}
+			if strings.Contains(response.Body.String(), a.Recipe.Code) {
+				t.Fatal("internal recipe leaked into the ordinary user fields")
+			}
+		})
 	}
 }

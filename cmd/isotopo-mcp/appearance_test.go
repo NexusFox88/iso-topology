@@ -3,6 +3,8 @@ package main
 import (
 	"encoding/json"
 	iso "github.com/NexusFox88/iso-topology"
+	"github.com/NexusFox88/iso-topology/internal/nodecraft"
+	"github.com/NexusFox88/iso-topology/meshasset"
 	"os"
 	"path/filepath"
 	"strings"
@@ -82,5 +84,167 @@ func TestAppearanceAgentD2Project(t *testing.T) {
 	}
 	if !strings.HasPrefix(p.Source, "# isotopo-node-appearances: ") {
 		t.Fatal("missing portable model")
+	}
+}
+
+func TestAppearanceInspectContextAndRecipeOffline(t *testing.T) {
+	t.Setenv("ISOTOPO_NODE_RUNTIME", filepath.Join(t.TempDir(), "unavailable.wasm"))
+	asset, err := nodecraft.Builtin("gateway")
+	if err != nil {
+		t.Fatal(err)
+	}
+	// A saved recipe is authoring data, never executed by inspect or rendering.
+	asset.Recipe.Code = "unexecutable saved authoring text"
+	asset.Recipe.Brief = "An open bridge for KV transfer"
+	raw, _ := json.Marshal(asset)
+	for _, format := range []string{"yaml", "d2"} {
+		t.Run(format, func(t *testing.T) {
+			source := "nodes:\n  scene:\n    shape: composite\n    parts:\n      - id: platform\n        shape: group\n        parts:\n          - {id: api, shape: rectangle, label: API}\n          - {id: cache, shape: cylinder, label: Prefix cache}\n    connectors:\n      - {from: api, to: cache, label: lookup}\n"
+			id, peer := "api", "cache"
+			if format == "d2" {
+				source = "platform: {api: API; cache: Prefix cache}\nplatform.api -> platform.cache: lookup\n"
+				id = "platform.api"
+				peer = "platform.cache"
+			}
+			changed, err := iso.ApplyOpText(format, []byte(source), iso.EditOp{Kind: "set-appearance", ID: id, Fields: map[string]string{"asset": string(raw)}})
+			if err != nil {
+				t.Fatal(err)
+			}
+			out := filepath.Join(t.TempDir(), "must-not-be-created")
+			args, _ := json.Marshal(map[string]any{"action": "inspect", "dsl": string(changed), "format": format, "node": id, "output_dir": out})
+			result, failed := callAppearance(args)
+			if failed {
+				t.Fatal(result)
+			}
+			var got struct {
+				Node      appearanceNodeContext
+				Parent    appearanceNodeContext
+				Neighbors []appearanceNodeContext
+				Current   struct {
+					AssetID  string `json:"asset_id"`
+					Recipe   *meshasset.RecipeSource
+					Editable bool `json:"editable_recipe"`
+				}
+				Connections []*iso.Connector
+			}
+			if err = json.Unmarshal([]byte(result), &got); err != nil {
+				t.Fatal(err)
+			}
+			if got.Node.ID != id || got.Parent.ID != "platform" || len(got.Neighbors) != 1 || got.Neighbors[0].ID != peer || len(got.Connections) != 1 || got.Connections[0].Label != "lookup" {
+				t.Fatalf("lost architecture context: %s", result)
+			}
+			if !got.Current.Editable || got.Current.AssetID != asset.ID() || got.Current.Recipe == nil || *got.Current.Recipe != *asset.Recipe {
+				t.Fatal("lost editable recipe")
+			}
+			if strings.Contains(result, asset.Data[:100]) {
+				t.Fatal("inspect returned a giant geometry payload")
+			}
+			if _, err = os.Stat(out); !os.IsNotExist(err) {
+				t.Fatal("inspect wrote output")
+			}
+		})
+	}
+}
+
+func TestAppearanceInspectBasicAndImported(t *testing.T) {
+	source := "nodes:\n  api: {shape: rectangle, label: API}\n"
+	result, err := inspectNodeAppearance(source, "yaml", "api", "")
+	if err != nil || !strings.Contains(result, `"kind":"basic"`) {
+		t.Fatalf("basic: %s %v", result, err)
+	}
+	a, _ := nodecraft.Builtin("gateway")
+	a.Recipe = nil
+	data, _ := json.Marshal(a)
+	path := filepath.Join(t.TempDir(), "imported.json")
+	if err = os.WriteFile(path, data, 0600); err != nil {
+		t.Fatal(err)
+	}
+	result, err = inspectNodeAppearance("", "", "", path)
+	if err != nil || !strings.Contains(result, `"editable_recipe":false`) {
+		t.Fatalf("imported: %s %v", result, err)
+	}
+	if _, err = inspectNodeAppearance(source, "yaml", "missing", ""); err == nil {
+		t.Fatal("missing node accepted")
+	}
+	if _, err = inspectNodeAppearance(source, "yaml", "api", path); err == nil {
+		t.Fatal("ambiguous inspect accepted")
+	}
+}
+
+func TestAppearanceAgentGeneratedRedesign(t *testing.T) {
+	runtime := os.Getenv("ISOTOPO_NODE_RUNTIME")
+	if runtime == "" {
+		t.Skip("set ISOTOPO_NODE_RUNTIME for the actual generated redesign gate")
+	}
+	call := func(args map[string]any) string {
+		t.Helper()
+		b, _ := json.Marshal(args)
+		result, failed := callAppearance(b)
+		if failed {
+			t.Fatal(result)
+		}
+		return result
+	}
+	source := "# preserve semantic source\nnodes:\n  api: {shape: rectangle, label: Inference}\n"
+	firstDir := filepath.Join(t.TempDir(), "first")
+	recipe := `body = box(3, 2, 0.5, z0=0) | bevel(all, 0.06, segs=3) | mat("shell", color=(0.7, 0.78, 0.8), roughness=0.7)`
+	call(map[string]any{"action": "apply", "recipe": recipe, "brief": "低矮的推理模块", "name": "Inference module", "dsl": source, "node": "api", "output_dir": firstDir})
+	data, err := os.ReadFile(filepath.Join(firstDir, "project.isotopo.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	project, err := iso.ParseDesignProject(data)
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Setenv("ISOTOPO_NODE_RUNTIME", filepath.Join(t.TempDir(), "offline.wasm"))
+	read := call(map[string]any{"action": "inspect", "dsl": project.Source, "node": "api"})
+	var inspected struct {
+		Current struct {
+			Recipe *meshasset.RecipeSource
+			ID     string `json:"asset_id"`
+		}
+	}
+	if err = json.Unmarshal([]byte(read), &inspected); err != nil {
+		t.Fatal(err)
+	}
+	if inspected.Current.Recipe == nil || inspected.Current.Recipe.Code != recipe || inspected.Current.Recipe.Brief != "低矮的推理模块" {
+		t.Fatal("saved design cannot be resumed")
+	}
+	doc, err := iso.ParseYAML([]byte(project.Source))
+	if err != nil {
+		t.Fatal(err)
+	}
+	before := iso.RenderScene(doc).SVG
+	// Removing authoring metadata must not change any output geometry or styling.
+	for key, asset := range doc.Assets {
+		asset.Recipe = nil
+		doc.Assets[key] = asset
+	}
+	if iso.RenderScene(doc).SVG != before {
+		t.Fatal("recipe metadata changed ordinary rendering")
+	}
+	t.Setenv("ISOTOPO_NODE_RUNTIME", runtime)
+	revised := strings.Replace(inspected.Current.Recipe.Code, "3, 2, 0.5", "3, 2, 1.4", 1)
+	secondDir := filepath.Join(t.TempDir(), "second")
+	call(map[string]any{"action": "apply", "recipe": revised, "brief": "加高机身，保留原有材质", "name": "Tall inference module", "dsl": project.Source, "node": "api", "previous": project.State, "output_dir": secondDir})
+	data, err = os.ReadFile(filepath.Join(secondDir, "project.isotopo.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	second, err := iso.ParseDesignProject(data)
+	if err != nil {
+		t.Fatal(err)
+	}
+	doc, err = iso.ParseYAML([]byte(second.Source))
+	if err != nil {
+		t.Fatal(err)
+	}
+	a := doc.Assets[doc.Nodes["api"].Appearance.Asset]
+	if len(doc.Assets) != 2 || a.ID() == inspected.Current.ID || a.Recipe == nil || a.Recipe.Code != revised || iso.RenderScene(doc).SVG == before {
+		t.Fatal("redesign did not create new geometry while retaining the prior resource")
+	}
+	if doc.Nodes["api"].Shape != "rectangle" || doc.Nodes["api"].Label != "Inference" || !strings.Contains(second.Source, "# preserve semantic source") {
+		t.Fatal("redesign changed architecture")
 	}
 }

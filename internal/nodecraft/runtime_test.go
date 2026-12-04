@@ -60,9 +60,12 @@ func TestNodeCraftActualRuntime(t *testing.T) {
 	if e != nil {
 		t.Fatal(e)
 	}
-	a, e := Build(context.Background(), program, Request{Name: "Gateway", Recipe: recipe})
+	a, e := Build(context.Background(), program, Request{Name: "Gateway", Recipe: recipe, Brief: "A low gateway with three network ports"})
 	if e != nil {
 		t.Fatal(e)
+	}
+	if a.Recipe == nil || a.Recipe.Code != recipe || a.Recipe.RuntimeSHA256 != RuntimeSHA256 || a.Recipe.Brief != "A low gateway with three network ports" {
+		t.Fatal("generated model lost its editable recipe")
 	}
 	expected, _ := Builtin("gateway")
 	if a.SHA256 != expected.SHA256 {

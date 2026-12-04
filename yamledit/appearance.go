@@ -8,8 +8,8 @@ import (
 	"strings"
 )
 
-// SetAppearance changes only the target appearance and (when new) one root
-// resource. Callers validate the asset and resulting document. YAML edits keep
+// SetAppearance changes the target appearance and its root resource metadata.
+// Existing geometry is reused; supplied names/recipes refresh authoring data. Callers validate the asset and resulting document. YAML edits keep
 // unrelated comments/fields verbatim; JSON keeps every unrelated value.
 func SetAppearance(src, id, assetID, assetJSON string) (string, error) {
 	if json.Valid([]byte(src)) {
@@ -92,7 +92,11 @@ func SetAppearance(src, id, assetID, assetJSON string) (string, error) {
 			}
 			for j := 0; j < len(resources.Content); j += 2 {
 				if resources.Content[j].Value == assetID {
-					return out, nil
+					refreshed, err := refreshAppearanceMetadata(out, assetID, assetJSON)
+					if err != nil {
+						return src, err
+					}
+					return refreshed, nil
 				}
 			}
 			// Quote content-addressed keys: a colon inside a flow key must not be
@@ -214,10 +218,133 @@ func setJSONAppearance(src, id, assetID, assetJSON string) (string, error) {
 			resources = map[string]interface{}{}
 			root["assets"] = resources
 		}
-		if _, ok := resources[assetID]; !ok {
+		if existing, ok := resources[assetID].(map[string]interface{}); ok {
+			updates, err := appearanceMetadata(assetJSON)
+			if err != nil {
+				return src, err
+			}
+			for key, value := range updates {
+				existing[key] = value
+			}
+		} else {
 			resources[assetID] = json.RawMessage(assetJSON)
 		}
 	}
 	out, e := json.MarshalIndent(root, "", "  ")
 	return string(out), e
+}
+
+// Missing metadata in an imported/older asset must not erase an editable recipe.
+func appearanceMetadata(raw string) (map[string]json.RawMessage, error) {
+	var fields map[string]json.RawMessage
+	if err := json.Unmarshal([]byte(raw), &fields); err != nil {
+		return nil, err
+	}
+	updates := map[string]json.RawMessage{}
+	for _, key := range []string{"name", "recipe"} {
+		v := fields[key]
+		if len(v) != 0 && string(v) != "null" && string(v) != `""` {
+			updates[key] = v
+		}
+	}
+	return updates, nil
+}
+
+func refreshAppearanceMetadata(src, id, raw string) (string, error) {
+	updates, err := appearanceMetadata(raw)
+	if err != nil {
+		return src, err
+	}
+	out := src
+	for _, field := range []string{"name", "recipe"} {
+		value, exists := updates[field]
+		if !exists {
+			continue
+		}
+		// Reparse between edits because the preceding field may change line counts.
+		var tree yaml.Node
+		if err := yaml.Unmarshal([]byte(out), &tree); err != nil {
+			return src, err
+		}
+		root := tree.Content[0]
+		var resourcesKey, assetKey, asset *yaml.Node
+		for i := 0; i < len(root.Content); i += 2 {
+			if root.Content[i].Value != "assets" {
+				continue
+			}
+			resourcesKey = root.Content[i]
+			resources := root.Content[i+1]
+			for j := 0; j < len(resources.Content); j += 2 {
+				if resources.Content[j].Value == id {
+					assetKey, asset = resources.Content[j], resources.Content[j+1]
+					break
+				}
+			}
+		}
+		if asset == nil || asset.Kind != yaml.MappingNode || asset.Anchor != "" {
+			return src, fmt.Errorf("appearance resource metadata requires an unaliased mapping")
+		}
+		var safe func(*yaml.Node) bool
+		safe = func(n *yaml.Node) bool {
+			if n.Anchor != "" || n.Kind == yaml.AliasNode {
+				return false
+			}
+			for _, c := range n.Content {
+				if !safe(c) {
+					return false
+				}
+			}
+			return true
+		}
+		if !safe(asset) {
+			return src, fmt.Errorf("appearance resource metadata contains YAML anchors")
+		}
+		start, path := assetKey.Line-1, []string{field}
+		if resourcesKey.Line == assetKey.Line {
+			start, path = resourcesKey.Line-1, []string{strconv.Quote(id), field}
+		}
+		replaced := false
+		if asset.Style&yaml.FlowStyle == 0 {
+			for i := 0; i < len(asset.Content); i += 2 {
+				key := asset.Content[i]
+				if key.Value != field {
+					continue
+				}
+				lines := strings.Split(out, "\n")
+				first, last := key.Line-1, key.Line
+				indent := indentOf(lines[first])
+				// Replace the entire edited field, including multiline recipe/code values.
+				// Comments at the next field's indentation stay outside the changed span.
+				for last < len(lines) {
+					if strings.TrimSpace(lines[last]) != "" && indentOf(lines[last]) <= indent {
+						break
+					}
+					last++
+				}
+				for last > first+1 && strings.TrimSpace(lines[last-1]) == "" {
+					last--
+				}
+				replacement := strings.Repeat(" ", indent) + field + ": " + string(value)
+				comment := asset.Content[i+1].LineComment
+				if comment == "" {
+					comment = key.LineComment
+				}
+				if comment != "" {
+					replacement += " " + comment
+				}
+				lines = append(lines[:first], append([]string{replacement}, lines[last:]...)...)
+				out = strings.Join(lines, "\n")
+				replaced = true
+				break
+			}
+		}
+		if !replaced {
+			var ok bool
+			out, ok = SetFieldRaw(out, start, path, string(value))
+			if !ok {
+				return src, fmt.Errorf("appearance resource metadata could not be updated")
+			}
+		}
+	}
+	return out, nil
 }

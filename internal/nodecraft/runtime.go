@@ -8,6 +8,7 @@ import (
 	"crypto/sha256"
 	"encoding/hex"
 	"fmt"
+	"github.com/NexusFox88/iso-topology/meshasset"
 )
 
 const RuntimeRevision = "afa9ca56b33616542f741b6ebda256ad27cc92d1"
@@ -15,7 +16,7 @@ const RuntimeSHA256 = "a899888f3be36e9f636aae9c8dd52ff0c703d9c8b361ee88929643bcb
 const RuntimeURL = "https://raw.githubusercontent.com/wrong-nebula/forma/" + RuntimeRevision + "/wasm/forma.wasm"
 const RuntimeFilename = "node-craft.wasm"
 const MaxRuntimeBytes = 2 << 20
-const MaxRecipeBytes = 64 << 10
+const MaxRecipeBytes = meshasset.MaxRecipeBytes
 const MaxResultBytes = 8 << 20
 const MemoryPages = 2048 // 128 MiB; guest linear memory only.
 

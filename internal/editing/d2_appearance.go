@@ -51,6 +51,14 @@ func applyD2Appearance(src []byte, op EditOp) ([]byte, error) {
 		if meta.Nodes == nil {
 			meta.Nodes = map[string]model.Appearance{}
 		}
+		if old, ok := meta.Assets[a.ID()]; ok {
+			if a.Name == "" {
+				a.Name = old.Name
+			}
+			if a.Recipe == nil {
+				a.Recipe = old.Recipe
+			}
+		}
 		meta.Assets[a.ID()] = a
 		meta.Nodes[op.ID] = model.Appearance{Asset: a.ID()}
 	}
