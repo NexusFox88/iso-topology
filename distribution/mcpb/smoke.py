@@ -57,7 +57,7 @@ with tempfile.TemporaryDirectory(prefix='isotopo-bundle-smoke-') as output:
             design = json.loads(result['content'][0]['text'])
             assert design['layout_state']['version'] == 1
             project = json.loads((Path(output) / 'project.isotopo.json').read_text())
-            assert project['source'] == dsl and project['state'] == design['layout_state']
+            assert project['source'] == dsl and project['layout_state'] == design['layout_state']
             before = (Path(output) / 'topology.svg').read_text()
             replay = rpc(6, 'tools/call', {'name': 'iso_design', 'arguments': {'dsl': dsl, 'output_dir': output, 'previous': design['layout_state']}})
             assert json.loads(replay['content'][0]['text'])['movement'] == 0
