@@ -180,16 +180,15 @@ type coverageFace struct {
 type coveragePart struct {
 	part  ConnectorPaintPart
 	faces []coverageFace
+	index *coverageIndex
 }
 
 func (p coveragePart) contains(point [2]float64) bool {
-	const epsilon = 1e-8 // Match PolygonContains boundary tolerance.
+	if p.index != nil {
+		return p.index.contains(p.faces, point, 0)
+	}
 	for _, f := range p.faces {
-		b := f.bounds
-		if point[0] < b.X0-epsilon || point[0] > b.X1+epsilon || point[1] < b.Y0-epsilon || point[1] > b.Y1+epsilon {
-			continue
-		}
-		if geometry.PolygonContains(point, f.poly) {
+		if f.contains(point) {
 			return true
 		}
 	}
@@ -209,6 +208,7 @@ func prepareCoverage(parts []ConnectorPaintPart) []coveragePart {
 			}
 			prepared[i].faces = append(prepared[i].faces, coverageFace{poly, geometry.RegionBounds(geometry.ScreenRegion{poly})})
 		}
+		prepared[i].index = newCoverageIndex(prepared[i].faces)
 	}
 	return prepared
 }
