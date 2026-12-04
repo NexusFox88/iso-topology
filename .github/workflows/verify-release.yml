@@ -22,13 +22,13 @@ jobs:
         run: |
           [[ "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
           scripts/check-published-module.sh "$RELEASE_TAG"
-      - name: Verify public documentation content and image bytes
+      - name: Verify public documentation content and image geometry
         env:
           RELEASE_TAG: ${{ inputs.tag }}
         run: |
           git fetch origin tag "$RELEASE_TAG"
           python3 - <<'PY'
-          import hashlib, json, os, subprocess, time, urllib.request
+          import hashlib, json, os, subprocess, time, urllib.request, xml.etree.ElementTree as ET
           tag = os.environ['RELEASE_TAG']
           manifest = json.loads(subprocess.check_output(['git', 'show', f'{tag}:docs/assets/diagrams.json']))
           names = {'content-services.svg', 'content-table.svg', 'structured-nodes.svg'}
@@ -36,15 +36,29 @@ jobs:
                       for path, sha in entry['files_sha256'].items()
                       if path.split('/')[-1] in names}
           assert len(expected) == len(names)
-          base = 'https://iso-topology.mintlify.site/'
+          base = 'https://iso-topology.mintlify.app/'
+          def canonical_svg(data):
+              root = ET.fromstring(data)
+              for e in root.iter():
+                  if 'd' in e.attrib:
+                      e.attrib['d'] = e.attrib['d'].strip()
+                  if e.attrib.get('{http://www.w3.org/XML/1998/namespace}lang') == 'en':
+                      del e.attrib['{http://www.w3.org/XML/1998/namespace}lang']
+              return ET.tostring(root)
           def read(path):
               req = urllib.request.Request(base + path, headers={'Cache-Control': 'no-cache'})
               return urllib.request.urlopen(req, timeout=30).read()
           for attempt in range(8):
               try:
                   for path, sha in expected.items():
-                      actual = hashlib.sha256(read(path)).hexdigest()
-                      assert actual == sha, (path, actual, sha)
+                      data = read(path)
+                      actual = hashlib.sha256(data).hexdigest()
+                      source = subprocess.check_output(['git', 'show', f'{tag}:docs/{path}'])
+                      assert hashlib.sha256(source).hexdigest() == sha
+                      # Mintlify removes path trailing spaces and explicit en
+                      # language attributes; preserve every other XML byte value.
+                      assert actual == sha or canonical_svg(data) == canonical_svg(source), (path, actual, sha)
+                      print(path, 'byte-identical' if actual == sha else 'equivalent after known CDN normalization', flush=True)
                   page = read('guides/scene-design.md').decode()
                   for text in ['Choose a reading use', 'Give body content a readable surface', 'group-caption-route']:
                       assert text in page, ('missing public documentation', text)
