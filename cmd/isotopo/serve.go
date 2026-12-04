@@ -50,6 +50,7 @@ func studioHandler(in string) (http.Handler, error) {
 		state        *isotopo.LayoutState
 		report       *isotopo.RenderReport
 	}
+	var fieldSnapshot studioFieldSnapshot
 	fromDesign := func(design isotopo.DesignResult, projection string) renderResult {
 		scene := design.Preview(projection)
 		return renderResult{svg: scene.SVG, model: scene.Model, routes: scene.Routes, screenLabels: scene.ScreenLabels, planLabels: scene.PlanLabels, issues: design.Issues, state: &design.State, report: &design.Report}
@@ -64,6 +65,7 @@ func studioHandler(in string) (http.Handler, error) {
 			if e != nil {
 				return renderResult{issues: []isotopo.Issue{{Severity: isotopo.SeverityError, Path: "$", Message: e.Error()}}}, nil
 			}
+			fieldSnapshot.remember(lang, data, design)
 			result := fromDesign(design, projection)
 			if lang != "d2" {
 				result.issues = append(result.issues, isotopo.UnknownKeyIssues(data)...)
@@ -113,6 +115,7 @@ func studioHandler(in string) (http.Handler, error) {
 			if e != nil {
 				return body, renderResult{}, e
 			}
+			fieldSnapshot.remember(lang, out, design)
 			return out, fromDesign(design, r.URL.Query().Get("projection")), nil
 		}
 		out, e := isotopo.ApplyOpText(lang, body, op)
@@ -338,19 +341,27 @@ func studioHandler(in string) (http.Handler, error) {
 			studioD2AppearanceFields(w, body, q.Get("id"))
 			return
 		}
-		fields, ferr := isotopo.Fields(sourceLang, body, q.Get("kind"), q.Get("id"), ci)
+		var fields []isotopo.Field
+		var ferr error
 		if options := studioDesignOptions(r); options != nil {
-			doc, e := loadDocument(sourceLang, body)
-			if e != nil {
-				ferr = e
-			} else {
-				design, e := isotopo.DesignScene(doc, *options)
+			var hit bool
+			fields, ferr, hit = fieldSnapshot.fields(sourceLang, body, *options, q.Get("kind"), q.Get("id"), ci)
+			if !hit {
+				doc, e := loadDocument(sourceLang, body)
 				if e != nil {
 					ferr = e
 				} else {
-					fields, ferr = design.Fields(sourceLang, body, q.Get("kind"), q.Get("id"), ci)
+					design, e := isotopo.DesignScene(doc, *options)
+					if e != nil {
+						ferr = e
+					} else {
+						fields, ferr = design.Fields(sourceLang, body, q.Get("kind"), q.Get("id"), ci)
+						fieldSnapshot.remember(sourceLang, body, design)
+					}
 				}
 			}
+		} else {
+			fields, ferr = isotopo.Fields(sourceLang, body, q.Get("kind"), q.Get("id"), ci)
 		}
 		if ferr != nil {
 			http.Error(w, ferr.Error(), 422)

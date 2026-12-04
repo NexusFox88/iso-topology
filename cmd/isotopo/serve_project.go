@@ -25,7 +25,8 @@ func isStudioProject(path string) bool {
 }
 
 // Project requests carry their own source and history. There is no mutable
-// server-side layout cache; parallel previews cannot contaminate one another.
+// authoritative server-side layout state; parallel previews cannot contaminate
+// one another. Field reads may reuse an exact source/state snapshot of a drawing.
 func studioProjectRequests(next http.Handler, format string) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if r.Method != http.MethodPost || r.URL.Path == "/api/appearance" {

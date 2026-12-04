@@ -69,9 +69,10 @@ func fieldsWithDocument(format string, src []byte, kind, id string, ci int, reso
 	// the lot — so EVERY tab reflects what the canvas paints (shown as an
 	// "inherits …" hint) rather than a blank that wrongly reads as "unset".
 	if kind == "node" {
-		doc, err := input.LoadInput(context.Background(), format, src, d2input.LayoutDagre)
-		if resolved != nil {
-			doc, err = resolved, nil
+		doc := resolved
+		var err error
+		if doc == nil {
+			doc, err = input.LoadInput(context.Background(), format, src, d2input.LayoutDagre)
 		}
 		if err == nil {
 			if eff := style.ResolvePartStyle(doc, id); eff != nil {
