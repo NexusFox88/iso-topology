@@ -6,6 +6,7 @@ import (
 	"regexp"
 
 	iso "github.com/NexusFox88/iso-topology"
+	"github.com/NexusFox88/iso-topology/internal/scene"
 )
 
 // Portable appearances carry geometry with the source. Bound the whole request
@@ -22,10 +23,16 @@ type request struct {
 	Reflow   bool             `json:"reflow,omitempty"`
 	Width    float64          `json:"width,omitempty"`
 }
+type appearanceSummary struct {
+	Name  string `json:"name,omitempty"`
+	Brief string `json:"brief,omitempty"`
+}
+
 type node struct {
-	LabelField string `json:"label_field,omitempty"`
-	ID         string `json:"id"`
-	Label      string `json:"label"`
+	Appearance *appearanceSummary `json:"appearance,omitempty"`
+	LabelField string             `json:"label_field,omitempty"`
+	ID         string             `json:"id"`
+	Label      string             `json:"label"`
 }
 type response struct {
 	Source string            `json:"source"`
@@ -120,6 +127,18 @@ func process(raw string) (result response) {
 		return
 	}
 	result.Source = string(src)
+	appearances := map[string]*appearanceSummary{}
+	scene.WalkAtomicParts(doc.Scene().Parts, func(p *iso.CompositePart) {
+		if p.Appearance != nil {
+			if asset, ok := doc.Assets[p.Appearance.Asset]; ok {
+				summary := &appearanceSummary{Name: asset.Name}
+				if asset.Recipe != nil {
+					summary.Brief = asset.Recipe.Brief
+				}
+				appearances[p.ID] = summary
+			}
+		}
+	})
 	for _, id := range iso.PartIDs(doc) {
 		label := id
 		labelField := "label"
@@ -137,7 +156,7 @@ func process(raw string) (result response) {
 				}
 			}
 		}
-		result.Nodes = append(result.Nodes, node{ID: id, Label: label, LabelField: labelField})
+		result.Nodes = append(result.Nodes, node{ID: id, Label: label, LabelField: labelField, Appearance: appearances[id]})
 	}
 	return
 }

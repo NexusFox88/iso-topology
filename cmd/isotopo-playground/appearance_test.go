@@ -39,11 +39,24 @@ func TestBrowserDesignPortableAppearance(t *testing.T) {
 	if saved.Recipe == nil || saved.Recipe.Brief != asset.Recipe.Brief {
 		t.Fatal("portable recipe lost")
 	}
+	for _, n := range applied.Nodes {
+		if n.ID == "api" && (n.Appearance == nil || n.Appearance.Name != asset.Name || n.Appearance.Brief != asset.Recipe.Brief) {
+			t.Fatal("node inspector lost saved design metadata")
+		}
+		if n.ID != "api" && n.Appearance != nil {
+			t.Fatal("appearance attached to wrong node")
+		}
+	}
 	// This source alone reopens offline; no generation program is available.
 	t.Setenv("ISOTOPO_NODE_RUNTIME", "/not-installed")
 	reopened := call(t, applied.Source, nil)
 	if reopened.Error != "" || reopened.SVG != applied.SVG {
 		t.Fatal("offline geometry changed", reopened.Error)
+	}
+	for _, n := range reopened.Nodes {
+		if n.ID == "api" && (n.Appearance == nil || n.Appearance.Brief != asset.Recipe.Brief) {
+			t.Fatal("reopened inspector lost brief")
+		}
 	}
 	for _, bad := range []iso.EditOp{
 		{Kind: "set-appearance", Target: "node", ID: "missing", Fields: op.Fields},

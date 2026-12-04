@@ -213,3 +213,16 @@ Design rejects failed render candidates and refinement retains its previous
 accepted result. Studio rejects the operation; CLI render exits 3 without
 overwriting the previous topology SVG; MCP export returns an error before
 writing output. Source-only APIs retain their existing parse/edit contracts.
+
+
+### Browser appearance handoff
+
+The playground accepts a small JSON object containing the existing portable
+asset `name` and `recipe` fields (`node-craft-v1`, code, pinned runtime digest,
+brief). `appearance-design.js` bounds and validates it without executing it.
+The component inspector stages the design until explicit generation. The
+bounded module worker builds the geometry and `appearanceEdit` submits it to
+the authoritative Go decoder and design operation. Generation snapshots the
+source revision, render serial and selected node; source edits, new render
+requests, selection changes and cancellation invalidate pending work. No LLM
+credentials or provider calls are embedded in the playground.

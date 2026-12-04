@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Try iso-topology — editable architecture diagrams</title>
 <meta name="description" content="Edit an architecture diagram in your browser. Keep the YAML source, export an SVG, and continue with your AI agent. No installation or account required.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; img-src 'self' blob: data:; style-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; img-src 'self' blob: data:; style-src 'self'; connect-src 'self' https://raw.githubusercontent.com/wrong-nebula/forma/afa9ca56b33616542f741b6ebda256ad27cc92d1/wasm/forma.wasm; object-src 'none'; base-uri 'none'">
 <link rel="canonical" href="https://nexusfox88.github.io/iso-topology/">
 <link rel="stylesheet" href="style.css"><script src="app.js" type="module"></script>
 </head>
@@ -21,6 +21,16 @@
 <aside class="inspector"><div class="panel-heading"><h2>Components</h2><span>EDIT</span></div><p class="hint">Try renaming API to Public API.</p>
 <label for="node">Component</label><select id="node" disabled></select>
 <form id="rename"><label for="label">Label</label><input id="label" maxlength="100" autocomplete="off" disabled><button id="apply" class="primary" disabled>Apply label</button></form>
+<details class="node-appearance" id="appearance-panel"><summary>Node appearance <span>Optional</span></summary>
+<p class="hint">Describe a custom shape to your Agent, then open its design here.</p><p id="appearance-current">Basic shape</p>
+<label for="appearance-brief">Desired appearance</label><textarea id="appearance-brief" rows="3" maxlength="4096" placeholder="A low inference chassis with two compute trays and a shared memory bridge." disabled></textarea>
+<button id="appearance-copy" type="button" disabled>Copy request for Agent</button>
+<label class="file-button appearance-file">Open design from Agent<input id="appearance-file" type="file" accept=".json,application/json" aria-label="Open node appearance design" disabled></label>
+<div id="appearance-design" hidden><strong id="appearance-name"></strong><p id="appearance-description"></p><button id="appearance-generate" type="button" disabled>Generate and apply</button></div>
+<button id="appearance-cancel" type="button" hidden>Cancel generation</button><button id="appearance-reset" type="button" disabled>Use basic shape</button>
+<p id="appearance-status" role="status" aria-live="polite"></p><details id="appearance-error" hidden><summary>Details for your Agent</summary><pre></pre></details>
+<p class="hint appearance-note">Generation runs locally. First use downloads the modeling runtime; your source stays in this tab. Saved geometry travels with your project.</p>
+</details>
 <div class="row"><button id="add" disabled>+ Add node</button><button id="delete" disabled>Remove</button></div>
 <div class="rule"></div><h3>Connect components</h3><label for="from">From</label><select id="from" disabled></select><label for="to">To</label><select id="to" disabled></select><button id="connect" disabled>Add connection →</button>
 <div class="rule"></div><div class="row"><button id="undo" disabled>↶ Undo</button><button id="redo" disabled>Redo ↷</button></div><label for="purpose">Diagram use</label><select id="purpose" disabled><option value="overview">README overview</option><option value="explanation">Detailed explanation</option><option value="deployment">Deployment map</option></select><button id="reflow" disabled>Recompose layout</button><button id="reset">Reset example</button>

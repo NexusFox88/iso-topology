@@ -86,6 +86,23 @@ redesigning it. Imported GLB files and older projects remain usable even without
 a recipe. Opening, inspecting and rendering a saved project do not regenerate
 models. Ordinary node styles remain unchanged until you explicitly apply a model.
 
+### Creating a custom shape in the browser playground
+
+Select a component and expand **Node appearance**. Describe the shape and use
+**Copy request for Agent**. The request includes the selected node and current
+architecture; paste it into your Agent and ask it to return the design JSON file.
+Choose **Open design from Agent**, review its name and description, then choose
+**Generate and apply**. Opening the design alone does not modify the diagram.
+The playground constructs the actual geometry in a local worker; it does not
+send the description to an AI provider or select a fixed model for you.
+
+First use downloads a pinned, integrity-checked modeling runtime. Generation can
+be cancelled. Changing source or selecting another component cancels a pending
+generation; an old result cannot overwrite the new revision. Invalid designs or
+failed renders retain the accepted diagram. **Use basic shape** removes the
+selected appearance; Undo restores it. Save a project to keep the generated
+geometry, editable design and layout together. Reopening it needs no generation.
+
 The same offline preset can be applied from the command line:
 
 ```bash

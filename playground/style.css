@@ -154,3 +154,25 @@ textarea{padding:22px 24px;font-size:13px;line-height:1.8}
 .readme-handoff pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:18px;background:#edf1ee;border:1px solid var(--line);border-radius:5px;font:12px/1.7 "SFMono-Regular",Consolas,monospace}
 .readme-handoff .readme-next{grid-column:1/-1;margin:0}
 @media(max-width:800px){.task-guide ol{grid-template-columns:1fr;gap:12px}.task-guide li{padding-top:10px}.delivery{align-items:flex-start;flex-direction:column;gap:16px}.readme-handoff{grid-template-columns:1fr;gap:12px}.delivery .exports{width:100%}.delivery .exports button{flex:1;white-space:normal}}
+
+/* Optional modeling stays inside the component inspector. */
+.node-appearance{border-block:1px solid var(--line);padding:14px 0;margin:16px 0;grid-column:1/-1;min-width:0}
+.node-appearance summary{cursor:pointer;font-size:13px;font-weight:600;line-height:24px}
+.node-appearance summary span{float:right;color:var(--muted);font-size:11px;font-weight:400}
+.node-appearance .hint{font-size:12px;line-height:1.65;margin:12px 0}
+.node-appearance textarea{height:106px;padding:9px 10px;border:1px solid var(--line);border-radius:4px;background:var(--white);font-size:13px;line-height:1.55;font-family:inherit;resize:vertical}
+.node-appearance button,.appearance-file{display:block;width:100%;font-size:12px;text-align:left;margin:9px 0 0;white-space:normal}
+.appearance-file{font-weight:400!important}
+.appearance-file:has(input:disabled){opacity:.4;cursor:not-allowed}
+#appearance-design{padding:12px 0;margin-top:12px;border-top:1px solid var(--line);overflow-wrap:anywhere}
+#appearance-design strong{font-size:13px;font-weight:600}
+#appearance-description,#appearance-status{font-size:12px;line-height:1.65;overflow-wrap:anywhere;white-space:pre-wrap}
+#appearance-generate{background:var(--ink);color:var(--white);text-align:center}
+#appearance-status:empty{display:none}
+.node-appearance .appearance-note{font-size:11px;margin-bottom:0}
+@media(max-width:800px){.node-appearance textarea{font-size:16px}.node-appearance button,.appearance-file{min-height:40px}}
+
+#appearance-error summary{font-size:12px;font-weight:400}
+#appearance-error pre{font:11px/1.6 monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:160px;overflow:auto;color:var(--muted)}
+
+#appearance-current{font-size:12px;line-height:1.5;font-weight:550;overflow-wrap:anywhere}
