@@ -515,6 +515,9 @@ Source: https://iso-topology.mintlify.site/agent/MCP
 
 Generate editable architecture diagrams through seven local MCP tools. Connect Claude Code or Codex, keep YAML source, and inspect rendering diagnostics.
 
+For a complete example, [create and revise a service diagram with an agent](/guides/ai-architecture-diagram-workflow), then [keep manual layout edits across revisions](/guides/preserve-diagram-layout).
+
+
 Use **iso-topology as an MCP architecture diagram generator** when your agent needs editable YAML and local SVG output. `isotopo-mcp` exposes eight tools over stdio for discovery, automatic design, validation, evaluation, repair, rendering and inspection. It supplies drawing tools, not an LLM or a hosted agent.
 
 Claude Code and Codex CLI have been exercised in the [recorded workflows](./evaluation.md). Other stdio-compatible clients can use the generic configuration below; that is configuration guidance, not evidence of a tested end-to-end workflow in every client.
@@ -1777,7 +1780,7 @@ For a broader documentation-based shortlist, see [choosing an open-source archit
 ## An agent can discover, repair, and inspect its diagram
 Source: https://iso-topology.mintlify.site/agent/workflow
 
-A concrete agent workflow with seven MCP tools, structured feedback, source continuity, and visual verification.
+A concrete agent workflow with eight MCP tools, structured feedback, source continuity, and visual verification.
 
 iso-topology gives an agent the information needed for its **next action**: supported fields before writing, located diagnostics after validation, revised YAML after repair, and visual artifacts before delivery.
 
@@ -1801,6 +1804,7 @@ flowchart LR
 
 | Stage | MCP tool | Useful feedback |
 | --- | --- | --- |
+| Design and continue | `iso_design` | Drawing, current source, layout state and project for the next revision. |
 | Discover | `iso_capabilities` | Shapes, primitives, fields, enums and themes from the engine. |
 | Check | `iso_validate` | Issue severity, source path and suggestions where available. |
 | Assess | `iso_evaluate` | Layout and composition observations to guide the next edit. |
@@ -1839,6 +1843,8 @@ isotopo preview input.yaml ./detail.svg api
 
 Watch the [65-second source handoff demonstration](../guides/edit-ai-generated-diagrams.mdx) and download all four source stages to reproduce an editor-to-agent continuation.
 
+For architecture-first generation and stable placement, follow the [complete create-and-revise example](../guides/ai-architecture-diagram-workflow.md). It uses `iso_design` and carries `layout_state` into the next call. For manual edits, [handoff the saved project](../guides/preserve-diagram-layout.md). The source-only workflow below does not carry generated layout history.
+
 ## A reliable handoff
 
 Return the editable source path, SVG path, and a brief account of what was checked. Include remaining warnings. When snapshot generation is unavailable, say so and keep the SVG available for human inspection.
@@ -1866,6 +1872,9 @@ Use the same engine revision, source and resources for reproducible output. Exte
 Source: https://iso-topology.mintlify.site/articles/architecture-diagram-from-text
 
 Create an editable architecture diagram from a short text file. Follow a small AI app, render an SVG, and update the diagram when the design changes.
+
+For a complete example, [create and revise a service diagram with an agent](/guides/ai-architecture-diagram-workflow), then [keep manual layout edits across revisions](/guides/preserve-diagram-layout).
+
 
 You know how your app works. Explaining it to someone else usually takes a drawing.
 
@@ -2169,6 +2178,9 @@ For setup details use [installation](../getting-started/01-install.md), for tool
 Source: https://iso-topology.mintlify.site/concepts/source-and-layout
 
 Understand which file owns the diagram, when Studio saves, and what dragging changes.
+
+For a complete example, [create and revise a service diagram with an agent](/guides/ai-architecture-diagram-workflow), then [keep manual layout edits across revisions](/guides/preserve-diagram-layout).
+
 
 The DSL source is the editable document. Rendering computes a view of that document; Studio connects source edits and visual edits to the same file.
 
@@ -3622,10 +3634,140 @@ is not evidence of adoption by another project.
 
 ---
 
+## How to create and revise an architecture diagram with an AI agent
+Source: https://iso-topology.mintlify.site/guides/ai-architecture-diagram-workflow
+
+A runnable CLI and MCP workflow: create a service diagram, add a cache, preserve current source and layout, inspect the result, and export an editable project.
+
+**Give the agent a small architecture model, then keep the returned source and layout state for every revision.** iso-topology renders and edits that model locally. Your coding agent supplies the reasoning; the renderer does not call a model or infer a system from a prompt by itself.
+
+This worked example starts with **Client → API → Database**, then adds **API → Cache**. It is an illustrative service, not a claim about your application's architecture. For a real repository, first [collect evidence for each component and connection](./architecture-diagrams-from-code.md).
+
+[Open the editable starter](https://nexusfox88.github.io/iso-topology/?example=service) · [Download starter YAML](../assets/readme-starter.yaml) · [Download the cache revision](../assets/service-with-cache.yaml) · [Edit the cache template](https://nexusfox88.github.io/iso-topology/?example=cache)
+
+## What you will make
+
+![A small service with a Client, API and Database, rendered from the downloadable starter](/assets/readme-starter.svg)
+
+You will keep three things: the architectural description, its current placement, and the SVG used in your README or design review. A screenshot alone cannot carry the editable model into the next turn.
+
+## 1. Make the first drawing
+
+Install the current CLI if you do not have it:
+
+```bash
+go install github.com/NexusFox88/iso-topology/cmd/isotopo@main
+```
+
+This requires Go and its binary directory on your PATH; see [installation](../getting-started/01-install.md) for alternatives. For repeatable team builds, record the engine revision and use the same binary for subsequent renders.
+
+Save the starter as `architecture.yaml`. It needs only components and relationships:
+
+```yaml
+# Architecture only. The engine supplies presentation and layout.
+nodes:
+  scene:
+    shape: composite
+    parts:
+      - {id: user, shape: rectangle, label: "Client"}
+      - {id: api, shape: rectangle, label: "API"}
+      - {id: db, shape: cylinder, label: "Database"}
+    connectors:
+      - {from: user, to: api, routing: orthogonal}
+      - {from: api, to: db, routing: orthogonal}
+```
+
+```bash
+isotopo design architecture.yaml out/first
+```
+
+Open `out/first/topology.svg` and inspect `out/first/report.json`. The directory also contains `source.yaml`, `layout-state.json`, and `project.isotopo.json`. The project bundles source and placement; keep it for editing and reopening.
+
+An agent with terminal access can run these commands. For MCP, [connect the server](../agent/MCP.md) and ask it to call `iso_capabilities`, then `iso_design` with `format: "yaml"` and `dsl` containing the file. A subsequent `iso_design` call must pass the earlier `layout_state` as `previous`. `iso_design` returns the project and report alongside the drawing; do not discard them between turns.
+
+## 2. Ask for one specific revision
+
+Give the agent this task:
+
+```text
+Read architecture.yaml and out/first/layout-state.json from disk.
+Add a cylinder component with ID cache and label Cache.
+Add an API-to-Cache connection. Keep the existing IDs, labels,
+connections and comments. Do not invent any other services.
+Save the revised source to architecture.yaml.
+Run isotopo design --state out/first/layout-state.json architecture.yaml out/cache.
+Inspect the returned report and the actual SVG, including every arrow.
+Return source, SVG and project paths and any remaining issues.
+```
+
+Without an agent, download the supplied cache revision as `architecture.yaml` and run the same command:
+
+```bash
+isotopo design --state out/first/layout-state.json architecture.yaml out/cache
+```
+
+![The service extended with a Cache and an API-to-Cache connection](/assets/service-with-cache.svg)
+
+The illustrations show fresh compositions of the two downloadable templates. A state-preserving revision can have a different arrangement because it retains your previous placement. The component and connection changes should match.
+
+In the maintained small-example check, this command retains the existing positions and reopening the resulting project reproduces its SVG. The report can still include `iso-route-clearance-unresolved` with the message `non-convex opaque body coverage`; inspect the actual routes rather than treating a completed render as a clean report.
+
+Keep `user`, `api` and `db` as IDs. Changing a label is an edit to the same component; changing an ID makes it a different layout identity. The engine can preserve earlier positions while finding space for the new component, but a successful render is not a promise that every larger graph is readable.
+
+## 3. Make a human edit, then continue
+
+```bash
+isotopo serve out/cache/project.isotopo.json
+```
+
+Open the URL printed by the command. Rename API to **Public API**, drag it if needed, and save the project in Studio. Then ask the agent to **read that saved project**, retain its current source and `layout_state`, and make the next change. Do not feed it the stale YAML from before your Studio edit.
+
+For a full drag → agent revision → reopen procedure, use [preserve a diagram's layout](./preserve-diagram-layout.md). The browser playground supports source and label edits and project import/export; use local Studio for direct dragging.
+
+## 4. Check and publish the same revision
+
+- **Meaning:** does each arrow represent a verified request, dependency or data transfer? The renderer cannot verify application behavior.
+- **Source:** do labels, comments and IDs still contain the human edits?
+- **Drawing:** can you follow every connector and read labels at the intended display width? Inspect the SVG as well as the report.
+- **Reopen:** open the saved project in Studio or the playground before handing it off. It should contain the latest source and placement.
+
+Copy the final `topology.svg` to `docs/architecture.svg` in your application repository, keep its source/state or project beside it, and add:
+
+```markdown
+![Service architecture](docs/architecture.svg)
+```
+
+Follow the [publishing guide](../getting-started/05-publishing.md) for CI rendering. If you automate a design with saved layout, keep passing the matching state; a fresh render from YAML alone is a different workflow.
+
+## Common questions
+
+### Can I use Codex or Claude Code?
+
+Yes, through terminal commands or an MCP configuration supported by your client. The renderer has no built-in LLM. See the [tested client setup and tool contracts](../agent/MCP.md); client behavior and model quality are separate from diagram rendering.
+
+### Why did the second version lose my changes?
+
+Check which source and state the agent read. Reusing the original prompt or an earlier YAML snapshot can discard human edits. Treat the most recently saved project as the handoff, and keep an earlier project for rollback.
+
+### Can it generate the diagram directly from a repository?
+
+The agent can read code and author a model; iso-topology does not automatically reverse-engineer the repository. Use the [code-to-diagram evidence workflow](./architecture-diagrams-from-code.md) to avoid plausible-looking invented connections.
+
+### Does a valid report mean the architecture is correct?
+
+No. It checks properties of the supplied drawing and source. A person still needs to confirm the architecture and inspect the output. [Recorded agent evaluations](../agent/evaluation.md) document specific runs and limitations, not a guarantee for your model or repository.
+
+[Keep manual layout edits](./preserve-diagram-layout.md) · [Studio guide](./studio.md) · [CLI design contract](../reference/cli.md)
+
+---
+
 ## Architecture diagrams from code: an evidence-first workflow
 Source: https://iso-topology.mintlify.site/guides/architecture-diagrams-from-code
 
 Turn repository evidence into an editable architecture diagram. Separate code analysis, architectural decisions, and rendering instead of assuming automatic reverse engineering.
+
+For a complete example, [create and revise a service diagram with an agent](/guides/ai-architecture-diagram-workflow), then [keep manual layout edits across revisions](/guides/preserve-diagram-layout).
+
 
 You can use an agent to read a repository and author an architecture diagram, then use iso-topology to validate, edit and render that diagram. **iso-topology does not itself crawl a repository or infer its architecture.** Its input is a diagram document, not an arbitrary source-code directory.
 
@@ -3982,6 +4124,8 @@ An AI-generated architecture diagram remains editable when you retain its author
 
 [Try the browser playground](https://nexusfox88.github.io/iso-topology/) · [中文说明](../zh/guides/edit-ai-generated-diagrams.mdx)
 
+Need to retain **manual placement** as well as labels? Use the current [source-and-layout handoff](./preserve-diagram-layout.md). The recorded walkthrough below demonstrates source continuity; its YAML downloads do not include project layout state.
+
 ## Watch the 65-second walkthrough
 
 <video controls crossOrigin="anonymous" playsInline preload="metadata" width="100%" poster="/assets/evidence/2026-12-02/source-handoff/poster.png" aria-label="Edited walkthrough of an agent and browser editor sharing editable diagram source">
@@ -4007,7 +4151,7 @@ The UI-edited snapshot differs from the cache version only in the label value. T
 
 ## Reproduce the handoff
 
-1. Download `cache.yaml`, open the playground, and use **Open YAML** to import it.
+1. Download `cache.yaml`, open the playground, and use **Open file** to import it.
 2. Select the API component, change its label to `Public API`, and apply the label.
 3. Download YAML and save it as your authoring file, for example `architecture.yaml`.
 4. Give your agent this task, with access to that file and the renderer:
@@ -4458,6 +4602,117 @@ Before choosing a renderer, [choose the architecture view](./choose-architecture
 
 ---
 
+## How to edit an AI architecture diagram without losing your layout
+Source: https://iso-topology.mintlify.site/guides/preserve-diagram-layout
+
+Preserve manual diagram placement across AI revisions with stable IDs, saved layout state, Studio project files and a reproducible edit–save–reopen workflow.
+
+**Save the architecture source and layout state together, then supply both to the next edit.** In iso-topology, a `.isotopo.json` project contains that pair. A YAML file alone preserves the architecture, but does not contain the automatic placement or the locks created by dragging in project mode.
+
+Use this when a diagram is already close to what you want: you have positioned a component, clarified a label, and want an agent to add one service without starting the drawing over.
+
+[Try the editable service](https://nexusfox88.github.io/iso-topology/?example=service) · [Download its YAML](../assets/readme-starter.yaml) · [Create the first version with an agent](./ai-architecture-diagram-workflow.md)
+
+## Source and layout have different jobs
+
+| File | What it keeps | When to use it |
+| --- | --- | --- |
+| `architecture.yaml` | Components, IDs, relationships and authored presentation | Reviewing changes to the architecture |
+| `layout-state.json` | Generated positions and manual placement locks | Continuing an existing composition |
+| `project.isotopo.json` | Source and matching layout state in one versioned file | Human–agent handoff, reopening and rollback |
+| `topology.svg` | The published drawing | READMEs, design reviews and presentations |
+
+Keep the SVG and editable files from the same revision. A successful export of yesterday's diagram does not cover changes made today.
+
+## 1. Create a small project
+
+With the [CLI installed](../getting-started/01-install.md), save the starter as `architecture.yaml` and run:
+
+```bash
+isotopo design architecture.yaml out/first
+isotopo serve out/first/project.isotopo.json
+```
+
+Open the local URL printed by `serve`. Starting Studio from the project is significant: it brings the existing placement into the editor, instead of asking a bare source document to reproduce it.
+
+![The editable Client, API and Database starter](/assets/readme-starter.svg)
+
+## 2. Make and save a human change
+
+In Studio, rename **API** to **Public API**, drag that component to a useful position, and save. In project mode, a direct drag creates a layout lock while leaving unrelated architecture source untouched. Undo and redo track source and state together.
+
+Reopen the saved `.isotopo.json` file once. Verify that the label and placement survived before handing it to an agent. The [Studio guide](./studio.md) explains its saving behavior; saving the project and publishing an updated SVG are separate actions.
+
+For a no-install source-edit trial, open the browser playground, rename API, click **Save project**, then use **Open file** to reopen that download. Use local Studio for direct dragging. **Save editable YAML** is useful for source editing, but it is not a replacement for the project when placement matters.
+
+## 3. Tell the agent what must survive
+
+```text
+Read the latest saved out/first/project.isotopo.json, not the original
+architecture.yaml or a source snippet from conversation history.
+Keep Public API, all existing IDs, comments and connections.
+Add a cache component and an API-to-Cache connection to the project's source.
+Keep its layout_state unchanged as the input to the next design call.
+Save the edited project as out/next-input.isotopo.json; keep the original.
+Run isotopo design out/next-input.isotopo.json out/next.
+Inspect the report and SVG. Reopen out/next/project.isotopo.json.
+Verify that the manually positioned API retains its parent-local position
+and lock, and that Cache and its connection are visible.
+Return the new project, source and SVG paths, with remaining issues.
+```
+
+If your workflow uses separate files instead, save the current project's source as `architecture.yaml` and its state as `layout-state.json`, edit the source, and run:
+
+```bash
+isotopo design --state layout-state.json architecture.yaml out/next
+```
+
+For MCP, pass the current project source as `dsl` and its `layout_state` as `previous` to `iso_design`. Use the newly returned source/state pair for the next turn. [See the MCP arguments](../agent/MCP.md).
+
+## 4. Verify the round trip
+
+| Check | Expected result |
+| --- | --- |
+| Read the final source | Public API remains; old IDs and edges remain; Cache is present |
+| Compare the API state | Its parent-local x/y/z and lock survive the revision |
+| Inspect the SVG | Cache is connected; arrows are attached; labels and routes are readable |
+| Reopen the final project | The latest source and placement appear together |
+| Try an invalid source edit | Correct or undo it; do not publish an earlier preview as the new result |
+
+The repository's browser-engine regression exercises a Studio-style move, an agent-style source revision, project serialization and reopening. It checks source continuity, the manual lock and SVG replay. This is a deterministic tool-contract test, not a measurement of an LLM's success rate.
+
+## What preservation means—and its limits
+
+- **Stable IDs identify existing components.** A rename of `label` can preserve identity; replacing `id` breaks that correspondence.
+- **Locks preserve parent-local placement.** They do not freeze component dimensions, a parent's position or the entire drawing's screen coordinates. Longer text can need more space.
+- **Explicit source placement wins.** If an agent writes new coordinates or layout rules, it may intentionally override saved placement. Ask it to leave those fields alone when preserving the composition.
+- **Recompose releases soft preferences, not manual locks.** It is a deliberate layout operation, not a synonym for “render the latest source.”
+- **Crowding still needs review.** Adding many nodes while retaining positions can create a worse drawing. Inspect the report and routes, and choose which constraints to change.
+
+See [source and layout](../concepts/source-and-layout.md) for the ownership model. Reproducible comparisons also require the same renderer and resources.
+
+## Troubleshooting
+
+### Why did my diagram move after I reopened YAML?
+
+The automatic layout state was saved separately. Reopen the project or provide the matching state with `--state`. Authored coordinates in YAML are retained, but a plain architecture-only YAML export does not include previous automatic placement.
+
+### Why did the agent undo my label edit?
+
+It likely used a stale source revision. Have it read the saved project from disk immediately before editing. Stable layout state cannot recover a label overwritten in the source.
+
+### Can I edit an existing screenshot or arbitrary SVG this way?
+
+This workflow needs iso-topology's source model and layout state. It does not reconstruct arbitrary screenshots or reverse-engineer another tool's SVG into a project.
+
+### Is the browser playground a shared persistent workspace?
+
+No. It works in the tab and does not provide account storage or collaboration. Download a project before leaving. The editor warns about unsaved source or layout changes, but a warning does not save the file for you.
+
+[Create and revise with an agent](./ai-architecture-diagram-workflow.md) · [Watch the earlier source-only handoff](./edit-ai-generated-diagrams.mdx) · [Publish a README diagram](../getting-started/05-publishing.md)
+
+---
+
 ## Validate, repair, and inspect a diagram
 Source: https://iso-topology.mintlify.site/guides/quality
 
@@ -4629,6 +4884,9 @@ show reusable source. Their exact appearance also depends on the chosen display 
 Source: https://iso-topology.mintlify.site/guides/studio
 
 Edit diagrams in a local browser workbench with live source and canvas interactions.
+
+For a complete example, [create and revise a service diagram with an agent](/guides/ai-architecture-diagram-workflow), then [keep manual layout edits across revisions](/guides/preserve-diagram-layout).
+
 
 Studio is the interactive page you get from `isotopo serve` (and, in a
 degraded static form, from every `isotopo render` output as
@@ -5243,7 +5501,8 @@ Create editable isometric and top-down architecture diagrams from D2, YAML or JS
   <section className="iso-reference"><div><p className="iso-eyebrow">FOR YOUR NEXT README</p><h2>Give your code a map.</h2><p>Start with a service template, make it yours, and take an SVG plus editable YAML into your repository.</p></div><div className="iso-reference-links"><a href="/getting-started/05-publishing">Create a README diagram <span>↗</span></a></div></section>
   <section className="iso-reference"><div><p className="iso-eyebrow">New to iso-topology?</p><h2>Your app, explained.</h2><p>See how a small text file becomes an architecture diagram, then update it as the design changes.</p></div><div className="iso-reference-links"><a href="/articles/architecture-diagram-from-text">Make your first system map <span>↗</span></a></div></section>
   <section className="iso-reference"><div><p className="iso-eyebrow">Architecture field notes</p><h2>Room to dream.</h2><p>DuckDB, Databricks, and Snowflake: three architecture questions, five editable illustrations.</p></div><div className="iso-reference-links"><a href="/articles/editable-data-architecture">Read the illustrated article <span>↗</span></a></div></section>
-  <section className="iso-reference"><div><p className="iso-eyebrow">CLI & MCP</p><h2>Discover. Inspect. Revise.</h2><p>Schemas, located diagnostics and source-editing tools give agents a clear contract to work with.</p></div><div className="iso-reference-links"><a href="/agent/workflow">Agent workflow <span>↗</span></a><a href="/agent/MCP">Seven MCP tool contracts <span>↗</span></a><a href="/llms.txt">Documentation index / llms.txt <span>↗</span></a></div></section>
+  <section className="iso-reference"><div><p className="iso-eyebrow">MAKE THE NEXT EDIT</p><h2>Keep the work you already did.</h2><p>Create a small service diagram with your agent, then add a cache without losing the source or your manual placement.</p></div><div className="iso-reference-links"><a href="/guides/ai-architecture-diagram-workflow">Create and revise a diagram <span>↗</span></a><a href="/guides/preserve-diagram-layout">Keep your layout <span>↗</span></a></div></section>
+  <section className="iso-reference"><div><p className="iso-eyebrow">CLI & MCP</p><h2>Discover. Inspect. Revise.</h2><p>Schemas, located diagnostics and source-editing tools give agents a clear contract to work with.</p></div><div className="iso-reference-links"><a href="/agent/workflow">Agent workflow <span>↗</span></a><a href="/agent/MCP">MCP tool contracts <span>↗</span></a><a href="/llms.txt">Documentation index / llms.txt <span>↗</span></a></div></section>
   <div className="iso-home-footer" role="contentinfo"><p>iso-topology <span>Apache-2.0</span></p><nav aria-label="Product resources"><a href="/guides/open-source-architecture-diagram-tools">Compare tools</a><a href="/guides/architecture-diagrams-from-code">From code to diagrams</a><a href="/guides/local-rendering-and-data">Local rendering & data</a><a href="https://github.com/NexusFox88/iso-topology">GitHub ↗</a></nav><p className="iso-limits">SVG renders locally; PNG snapshots need an external rasterizer. Studio is a local editor. <a href="/concepts/features-and-limits">Features & limits →</a></p></div>
 </div>
 

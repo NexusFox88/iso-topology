@@ -332,5 +332,18 @@
       0,
       0
     ]
+  },
+  {
+    "source": "docs/assets/service-with-cache.yaml",
+    "before": [
+      0,
+      0,
+      1
+    ],
+    "max_bends": [
+      0,
+      0,
+      1
+    ]
   }
 ]

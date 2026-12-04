@@ -1,0 +1,13 @@
+# Architecture only. The engine supplies presentation and layout.
+nodes:
+  scene:
+    shape: composite
+    parts:
+      - {id: user, shape: rectangle, label: "Client"}
+      - {id: api, shape: rectangle, label: "API"}
+      - {id: db, shape: cylinder, label: "Database"}
+      - {id: cache, shape: cylinder, label: "Cache"}
+    connectors:
+      - {from: user, to: api, routing: orthogonal}
+      - {from: api, to: db, routing: orthogonal}
+      - {from: api, to: cache, routing: orthogonal}

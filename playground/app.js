@@ -2,7 +2,9 @@ import {templates} from './templates.js';
 const $=id=>document.getElementById(id),source=$('source');
 const params=new URLSearchParams(location.search),requested=params.get('example');
 const readmeTask=params.get('task')==='readme';
-let exportedSVG=null,exportedSource=null;
+let exportedSVG=null,exportedSource=null,exportedProject=null,initialRevision=null;
+function projectRevision(){return JSON.stringify({source:source.value,layout_state:layoutState});}
+function hasChanges(){return initialRevision===null?source.value!==templates[scene].source:projectRevision()!==initialRevision;}
 function renderedRevision(){return accepted&&accepted.source===source.value&&!$('canvas').classList.contains('stale')?JSON.stringify({source:accepted.source,layout_state:accepted.layout_state}):null;}
 let worker,ready=false,serial=0,revision=0,current=null,scene=Object.hasOwn(templates,requested)?requested:'service',timer,deadline,blobURL,history=[],redoHistory=[],layoutState=null;
 const actions=['node','label','apply','add','delete','from','to','connect','iso','top','reflow'];
@@ -23,6 +25,7 @@ function boot(){
   if(!current.history&&accepted&&accepted.source!==result.source){history.push({source:accepted.source,layout_state:accepted.layout_state});history=history.slice(-30);redoHistory=[];}
   if(result.source!==source.value){source.value=result.source;revision++;}
   layoutState=result.layout_state;
+  if(initialRevision===null&&source.value===templates[scene].source)initialRevision=projectRevision();
   const added=result.nodes?.find(n=>!accepted?.nodes?.some(old=>old.id===n.id));
   accepted=result;renderResult(result,current.op==='add'?added?.id:null);
  };
@@ -68,12 +71,13 @@ for(const id of ['iso','top'])$(id).onclick=()=>request({kind:'set-field',target
 $('undo').onclick=()=>{const prev=$('canvas').classList.contains('stale')&&accepted&&accepted.source!==source.value?{source:accepted.source,layout_state:accepted.layout_state}:history.pop();if(prev){redoHistory.push({source:source.value,layout_state:layoutState});replace(prev.source,{remember:false,state:prev.layout_state});}};
 $('redo').onclick=()=>{const next=redoHistory.pop();if(next){history.push({source:source.value,layout_state:layoutState});replace(next.source,{remember:false,state:next.layout_state});}};
 $('reflow').onclick=()=>{history.push({source:source.value,layout_state:layoutState});redoHistory=[];request(null,{reflow:true,history:true});};
-$('reset').onclick=()=>{if(source.value===templates[scene].source||confirm('Reset to the example? Download your YAML first if you want to keep these edits.'))replace(templates[scene].source);};
-for(const button of document.querySelectorAll('[data-template]'))button.onclick=()=>{if(source.value!==templates[scene].source&&!confirm('Switch example? Download your YAML first to keep your changes.'))return;scene=button.dataset.template;for(const b of document.querySelectorAll('[data-template]'))b.setAttribute('aria-pressed',String(b===button));$('scene-name').textContent=templates[scene].name;replace(templates[scene].source);};
-$('download-project').onclick=()=>download('architecture.isotopo.json',JSON.stringify({version:1,format:"yaml",source:accepted.source,layout_state:accepted.layout_state},null,2),'application/json');
+$('reset').onclick=()=>{if(!hasChanges()||confirm('Reset to the example? Save a project first to keep both your source and layout.')){initialRevision=null;replace(templates[scene].source);}};
+for(const button of document.querySelectorAll('[data-template]'))button.onclick=()=>{if(hasChanges()&&!confirm('Switch example? Save a project first to keep both your source and layout.'))return;initialRevision=null;scene=button.dataset.template;for(const b of document.querySelectorAll('[data-template]'))b.setAttribute('aria-pressed',String(b===button));$('scene-name').textContent=templates[scene].name;replace(templates[scene].source);};
+$('download-project').onclick=()=>{if(download('architecture.isotopo.json',JSON.stringify({version:1,format:"yaml",source:accepted.source,layout_state:accepted.layout_state},null,2),'application/json')){exportedProject=renderedRevision();$('project-status').textContent='Project download started. Reopen this file to restore source and layout together.';}};
 $('download-source').onclick=()=>{if(download('architecture.yaml',accepted?.source,'text/yaml')){exportedSource=accepted.source;updateExportProgress();}};
 $('download-svg').onclick=()=>{if(download('architecture.svg',accepted?.svg,'image/svg+xml')){exportedSVG=renderedRevision();updateExportProgress();}};
 function updateExportProgress(){
+ if(exportedProject)$('project-status').textContent=exportedProject===renderedRevision()?'Project download started. Reopen this file to restore source and layout together.':'Source or layout changed. Save a new project to keep this revision.';
  const svg=exportedSVG!==null&&exportedSVG===renderedRevision(),yaml=exportedSource===source.value;
  $('export-status').textContent=svg&&yaml?'SVG and YAML downloads started for this version. Keep both files together.':svg?'SVG download started. Save the YAML too, so you can edit this version later.':yaml?'YAML download started. Download the SVG to use it in your README.':exportedSVG!==null||exportedSource!==null?'Your diagram or layout changed. Export both files again to keep them in sync.':'';
  $('step-edit').dataset.complete=String(Boolean(accepted&&accepted.source===source.value&&source.value!==templates[scene].source));
@@ -91,4 +95,4 @@ $('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{if(f.siz
 $('retry').onclick=boot;
 source.value=templates[scene].source;$('scene-name').textContent=templates[scene].name;for(const b of document.querySelectorAll('[data-template]'))b.setAttribute('aria-pressed',String(b.dataset.template===scene));boot();
 fetch('version.json').then(r=>r.json()).then(v=>{$('version').textContent=`Engine ${v.commit.slice(0,7)} · no model calls`;}).catch(()=>{});
-window.addEventListener('beforeunload',e=>{if(source.value!==templates[scene].source){e.preventDefault();e.returnValue='';}});
+window.addEventListener('beforeunload',e=>{if(hasChanges()&&projectRevision()!==exportedProject){e.preventDefault();e.returnValue='';}});

@@ -118,12 +118,46 @@ with sync_playwright() as p:
 
     # Preserve ordinary entry points and all existing template deep links.
     legacy = browser.new_page()
-    for example in ("service", "rag", "mcp"):
+    for example in ("service", "cache", "rag", "mcp"):
         legacy.goto(urlunsplit(parts._replace(query=urlencode({"example": example}))))
         expect(legacy.locator("#apply")).to_be_enabled(timeout=90000)
         expect(legacy.locator("#readme-task")).to_be_hidden()
         expect(legacy.locator("#readme-handoff")).to_be_hidden()
         expect(legacy.locator(f'[data-template="{example}"]')).to_have_attribute("aria-pressed", "true")
+    # Source-identical layout edits must warn, survive cancellation, and undo.
+    clean = browser.new_page()
+    clean.goto(urlunsplit(parts._replace(query="example=service")))
+    expect(clean.locator("#apply")).to_be_enabled(timeout=90000)
+    with clean.expect_download() as info:
+        clean.click("#download-project")
+    baseline = json.loads(Path(info.value.path()).read_text())
+    moved = json.loads(json.dumps(baseline))
+    moved["layout_state"]["positions"]["api"]["y"] += 120
+    moved["layout_state"]["positions"]["api"]["locked"] = True
+    clean.set_input_files("#file", {"name": "layout-only.isotopo.json", "mimeType": "application/json", "buffer": json.dumps(moved).encode()})
+    expect(clean.locator("#apply")).to_be_enabled(timeout=45000)
+    expect(clean.locator("#source")).to_have_value(baseline["source"])
+    assert clean.evaluate("() => { const e = new Event('beforeunload', {cancelable:true}); dispatchEvent(e); return e.defaultPrevented; }")
+    dialogs = []
+    def cancel_reset(dialog):
+        dialogs.append(dialog.message)
+        dialog.dismiss()
+    clean.on("dialog", cancel_reset)
+    clean.click("#reset")
+    assert len(dialogs) == 1 and "project" in dialogs[0]
+    with clean.expect_download() as info:
+        clean.click("#download-project")
+    saved = json.loads(Path(info.value.path()).read_text())
+    assert saved["source"] == baseline["source"]
+    assert saved["layout_state"]["positions"]["api"]["locked"]
+    assert saved["layout_state"]["positions"]["api"]["y"] == moved["layout_state"]["positions"]["api"]["y"]
+    assert not clean.evaluate("() => { const e = new Event('beforeunload', {cancelable:true}); dispatchEvent(e); return e.defaultPrevented; }")
+    clean.click("#undo")
+    expect(clean.locator("#apply")).to_be_enabled(timeout=45000)
+    with clean.expect_download() as info:
+        clean.click("#download-project")
+    undone = json.loads(Path(info.value.path()).read_text())
+    assert undone == baseline
     print(json.dumps({"url": task_url, "version": version,
                       "readme_edit_export_reimport_stale_mobile_legacy": "passed",
                       "first_ready_seconds": first_ready_seconds}))

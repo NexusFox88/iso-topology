@@ -163,6 +163,14 @@
         "docs/assets/readme-starter.png"
       ],
       "design": true
+    },
+    {
+      "design": true,
+      "source": "docs/assets/service-with-cache.yaml",
+      "svg": "docs/assets/service-with-cache.svg",
+      "png": [
+        "docs/assets/service-with-cache.png"
+      ]
     }
   ],
   "excluded": {

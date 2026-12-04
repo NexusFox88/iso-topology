@@ -4,6 +4,9 @@ sidebarTitle: "Source and layout"
 description: "Understand which file owns the diagram, when Studio saves, and what dragging changes."
 ---
 
+For a complete example, [create and revise a service diagram with an agent](/guides/ai-architecture-diagram-workflow), then [keep manual layout edits across revisions](/guides/preserve-diagram-layout).
+
+
 The DSL source is the editable document. Rendering computes a view of that document; Studio connects source edits and visual edits to the same file.
 
 ## Automatic layout expresses intent
