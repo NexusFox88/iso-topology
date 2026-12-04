@@ -31,7 +31,7 @@
 - [Your first scene](https://iso-topology.mintlify.site/getting-started/02-first-scene.md): Render a small service architecture from D2 and inspect its output.
 - [Groups and boundaries](https://iso-topology.mintlify.site/getting-started/03-grouping.md): Organize services into nested containers in D2 and YAML.
 - [Replicas and annotations](https://iso-topology.mintlify.site/getting-started/04-replicas-annotations.md): Add stacked replicas, explanatory callouts, and an isometric grid.
-- [Export and publish a diagram](https://iso-topology.mintlify.site/getting-started/05-publishing.md): Publish static SVG, create PNG snapshots, and keep the editable source with the image.
+- [Add an architecture diagram to your GitHub README](https://iso-topology.mintlify.site/getting-started/05-publishing.md): Create a GitHub README architecture diagram without installing anything. Edit a service template, download SVG and YAML, and keep the diagram current in Git.
 - [Architecture diagrams from code: an evidence-first workflow](https://iso-topology.mintlify.site/guides/architecture-diagrams-from-code.md): Turn repository evidence into an editable architecture diagram. Separate code analysis, architectural decisions, and rendering instead of assuming automatic reverse engineering.
 - [C4, deployment, or request-flow diagram?](https://iso-topology.mintlify.site/guides/choose-architecture-view.md): Choose a system context, container, deployment, or request-flow view. Compare two editable Report service sketches and understand where iso-topology fits alongside Structurizr and Mermaid.
 - [Choose D2, YAML, or JSON](https://iso-topology.mintlify.site/guides/choose-format.md): Choose a source format for graph authoring, visual editing, programmatic generation, and the agent repair loop.
@@ -45,7 +45,7 @@
 - [Local architecture diagrams: offline use and data boundaries](https://iso-topology.mintlify.site/guides/local-rendering-and-data.md): Understand what stays local in the CLI, Studio, browser playground and MCP workflow, including external assets, model clients and exported files.
 - [Open-source architecture diagram tools: choose a workflow](https://iso-topology.mintlify.site/guides/open-source-architecture-diagram-tools.md): Compare visual canvases, diagrams as code, C4 modeling, and editable isometric diagrams. Choose by the next change you need to make.
 - [Validate, repair, and inspect a diagram](https://iso-topology.mintlify.site/guides/quality.md): Use structural checks, layout observations, bounded YAML repair, and visual review before publishing.
-- [Design a scene](https://iso-topology.mintlify.site/guides/scene-design.md): Design architecture diagrams through content, shape families, measured layout and repeatable edits.
+- [Design a scene](https://iso-topology.mintlify.site/guides/scene-design.md): Choose layouts, hierarchy, colors, and connector styles for readable architectures.
 - [Studio](https://iso-topology.mintlify.site/guides/studio.md): Edit diagrams in a local browser workbench with live source and canvas interactions.
 - [Style labels, icons, and themes](https://iso-topology.mintlify.site/guides/styling.md): Create a coherent diagram with a shared palette, reusable presets, and readable labels.
 - [Troubleshooting](https://iso-topology.mintlify.site/guides/troubleshooting.md): Resolve installation, rendering, validation, and output-quality issues.

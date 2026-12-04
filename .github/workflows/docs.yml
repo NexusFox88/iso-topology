@@ -9,6 +9,8 @@ on:
       - 'samples/**'
       - 'llms.txt'
       - 'tools/*seo_audit.py'
+      - 'tools/gen-playground-docs.mjs'
+      - 'playground/templates.js'
       - 'tools/gen-doc-images/**'
       - 'scripts/check.sh'
       - 'go.mod'
@@ -21,6 +23,8 @@ on:
       - 'samples/**'
       - 'llms.txt'
       - 'tools/*seo_audit.py'
+      - 'tools/gen-playground-docs.mjs'
+      - 'playground/templates.js'
       - 'tools/gen-doc-images/**'
       - 'scripts/check.sh'
       - 'go.mod'
@@ -62,6 +66,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Check README starter source parity
+        run: node tools/gen-playground-docs.mjs --check
       - uses: actions/cache@v4
         id: resvg
         with:

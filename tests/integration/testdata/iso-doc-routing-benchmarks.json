@@ -302,17 +302,7 @@
     ]
   },
   {
-    "source": "samples/topology/node-design-system/input.yaml",
-    "before": [],
-    "max_bends": []
-  },
-  {
-    "source": "samples/topology/structured-nodes/input.yaml",
-    "before": [],
-    "max_bends": []
-  },
-  {
-    "source": "docs/assets/default-design.yaml",
+    "source": "docs/assets/readme-starter.yaml",
     "before": [
       0,
       0

@@ -18,3 +18,18 @@ not deployments or third-party adoption claims.
 GitHub Actions builds on PRs and deploys to GitHub Pages from main. Enable Pages
 with the GitHub Actions build type. The workflow needs only contents:read for
 build, and pages:write/id-token:write for deployment. No API secrets are required.
+
+## README task
+
+`?example=service&task=readme` opens the existing service starter with a short
+edit/export/README guide. It preserves the default playground and all existing
+example links. Export progress is scoped to the exact source string: changing
+source invalidates the completion marker until that version is downloaded again.
+The page reports a download being started, not that a file was saved or committed.
+Progress is local to the page; no analytics event or diagram source is uploaded.
+
+`node tools/gen-playground-docs.mjs` generates `docs/assets/readme-starter.yaml`
+from `templates.service.source`. The docs gate checks parity, and the image
+manifest renders its preview. Rebuild both after changing the service starter.
+The end-to-end smoke test opens this task, edits, downloads both artifacts,
+checks README markup, and reopens the exported YAML before making another edit.

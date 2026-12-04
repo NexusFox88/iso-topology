@@ -47,6 +47,8 @@ The [maintainer-run comparison](../agent/evaluation.md) contains actual iso-topo
 
 ## Try a concrete task
 
+For a README, [edit a three-component service and export it into your repository](../getting-started/05-publishing.md). The worked task includes the exact YAML template, SVG preview, Markdown image path, and the next-edit workflow.
+
 [Open the browser playground](https://nexusfox88.github.io/iso-topology/) to edit a Go service, RAG pipeline or MCP starter without installing. It runs the drawing engine locally in the tab, supports YAML up to 40 nodes / 64 KiB, and exports both source and SVG. It makes no model calls. The initial compressed engine download is about 9 MB; the full local Studio offers a broader editing workflow.
 
 For complete source examples, use [RAG](../examples/rag-pipeline.md), [ClickHouse](../examples/clickhouse-architecture.md) or [LangChain](../examples/langchain-agent-architecture.md). To keep the resulting diagram current, follow the [source-to-CI publishing workflow](../getting-started/05-publishing.md).
