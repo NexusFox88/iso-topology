@@ -1,0 +1,68 @@
+package main
+
+import (
+	"encoding/json"
+	"strings"
+	"testing"
+
+	iso "github.com/NexusFox88/iso-topology"
+	"github.com/NexusFox88/iso-topology/internal/nodecraft"
+	"github.com/NexusFox88/iso-topology/meshasset"
+)
+
+func TestBrowserDesignPortableAppearance(t *testing.T) {
+	asset, err := nodecraft.Builtin("accelerator")
+	if err != nil {
+		t.Fatal(err)
+	}
+	recipe, err := nodecraft.PresetRecipe("accelerator")
+	if err != nil {
+		t.Fatal(err)
+	}
+	asset.Recipe = &meshasset.RecipeSource{Format: meshasset.RecipeFormat, Code: recipe, RuntimeSHA256: nodecraft.RuntimeSHA256, Brief: "Browser model, editable after reopen"}
+	encoded, _ := json.Marshal(asset)
+	op := &iso.EditOp{Kind: "set-appearance", Target: "node", ID: "api", Fields: map[string]string{"asset": string(encoded)}}
+	// Project metadata and embedded models can exceed the old 64 KiB limit.
+	source := example + "\n# " + strings.Repeat("large project comment ", 4000) + "\n"
+	applied := call(t, source, op)
+	if applied.Error != "" {
+		t.Fatal(applied.Error)
+	}
+	if !strings.Contains(applied.Source, "# keep the owner's comment") || !strings.Contains(applied.SVG, "data:image/png;base64,") {
+		t.Fatal("appearance or authored comment lost")
+	}
+	doc, err := iso.ParseYAML([]byte(applied.Source))
+	if err != nil {
+		t.Fatal(err)
+	}
+	saved := doc.Assets[asset.ID()]
+	if saved.Recipe == nil || saved.Recipe.Brief != asset.Recipe.Brief {
+		t.Fatal("portable recipe lost")
+	}
+	// This source alone reopens offline; no generation program is available.
+	t.Setenv("ISOTOPO_NODE_RUNTIME", "/not-installed")
+	reopened := call(t, applied.Source, nil)
+	if reopened.Error != "" || reopened.SVG != applied.SVG {
+		t.Fatal("offline geometry changed", reopened.Error)
+	}
+	for _, bad := range []iso.EditOp{
+		{Kind: "set-appearance", Target: "node", ID: "missing", Fields: op.Fields},
+		{Kind: "set-appearance", Target: "node", ID: "api", Fields: map[string]string{"asset": `{"format":"glb","data":"AAAA","sha256":"invalid"}`}},
+	} {
+		failed := call(t, applied.Source, &bad)
+		if failed.Error == "" || failed.Source != applied.Source || failed.SVG != "" {
+			t.Fatal("failed generation result partially applied")
+		}
+	}
+	reset := call(t, applied.Source, &iso.EditOp{Kind: "set-appearance", Target: "node", ID: "api"})
+	if reset.Error != "" {
+		t.Fatal(reset.Error)
+	}
+	restored, err := iso.ParseYAML([]byte(reset.Source))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if restored.Scene().Parts[0].Appearance != nil || len(restored.Assets) != 1 {
+		t.Fatal("reset lost undo asset or retained appearance")
+	}
+}

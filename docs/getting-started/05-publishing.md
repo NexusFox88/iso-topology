@@ -97,7 +97,7 @@ code block already meets your needs, that may be less work. [Compare the availab
 diagram workflows](/guides/open-source-architecture-diagram-tools).
 
 The browser playground runs locally in the tab and makes no model calls. The engine is downloaded once when the workspace opens. It accepts YAML up to 40 nodes /
-64 KiB and does not support external image URLs. Use [local Studio](/guides/studio)
+2 MiB and does not support external image URLs. Use [local Studio](/guides/studio)
 for the broader editing workflow. A diagram is not saved into your repository
 until you download and commit it.
 

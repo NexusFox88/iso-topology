@@ -2,9 +2,9 @@ name: Browser playground
 on:
   push:
     branches: [main]
-    paths: ['playground/**', 'cmd/isotopo-playground/**', '**/*.go', 'go.mod', 'go.sum', 'scripts/build-playground.sh', 'tools/playground_smoke.py', '.github/workflows/playground.yml']
+    paths: ['playground/**', 'cmd/isotopo-playground/**', '**/*.go', 'go.mod', 'go.sum', 'scripts/build-playground.sh', 'tools/test-node-appearance-browser.mjs', 'tools/playground_smoke.py', '.github/workflows/playground.yml']
   pull_request:
-    paths: ['playground/**', 'cmd/isotopo-playground/**', 'scripts/build-playground.sh', 'tools/playground_smoke.py', '.github/workflows/playground.yml']
+    paths: ['playground/**', 'cmd/isotopo-playground/**', 'scripts/build-playground.sh', 'tools/test-node-appearance-browser.mjs', 'tools/playground_smoke.py', '.github/workflows/playground.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -27,6 +27,7 @@ jobs:
           node --check playground/app.js
           node --check playground/worker.js
           node --check playground/templates.js
+          node tools/test-node-appearance-browser.mjs
           scripts/build-playground.sh
       - uses: actions/upload-pages-artifact@v3
         with:

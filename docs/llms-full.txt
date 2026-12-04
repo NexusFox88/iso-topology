@@ -2186,7 +2186,7 @@ Checked on December 2, 2026. These docs follow `main`; the existing stable bundl
 
 | Question | Answer and evidence |
 |---|---|
-| Can I try without installing? | The [browser playground](https://nexusfox88.github.io/iso-topology/) renders YAML in a local Web Worker. It supports up to 40 nodes / 64 KiB and bundled icons, with no model calls or source upload. |
+| Can I try without installing? | The [browser playground](https://nexusfox88.github.io/iso-topology/) renders YAML in a local Web Worker. It supports up to 40 nodes / 2 MiB and bundled icons, with no model calls or source upload. |
 | Is the playground the full Studio? | No. It offers basic node/connection/source edits and downloads. Local Studio provides the broader visual workflow and file autosave. |
 | Which formats have source repair? | YAML supports the source-preserving repair workflow. D2/JSON rendering support does not imply every visual edit or repair operation is available in those formats. |
 | Does the stable MCP bundle include compact discovery? | v0.16.0 uses ordinary `iso_capabilities`. The optional `section: quickstart` response was added later on main. |
@@ -3579,7 +3579,7 @@ code block already meets your needs, that may be less work. [Compare the availab
 diagram workflows](/guides/open-source-architecture-diagram-tools).
 
 The browser playground runs locally in the tab and makes no model calls. The engine is downloaded once when the workspace opens. It accepts YAML up to 40 nodes /
-64 KiB and does not support external image URLs. Use [local Studio](/guides/studio)
+2 MiB and does not support external image URLs. Use [local Studio](/guides/studio)
 for the broader editing workflow. A diagram is not saved into your repository
 until you download and commit it.
 
@@ -4556,7 +4556,7 @@ isotopo render architecture.yaml ./out
 
 Core SVG rendering does not require a browser. [PNG snapshots](../getting-started/05-publishing.md) require a supported external rasterizer, and PDF conversion uses external tooling. Fonts and the destination SVG viewer can affect appearance, so check the actual output you plan to deliver.
 
-The hosted playground is an installation-free trial, not a guaranteed offline-installed application. Its initial compressed engine download is approximately 9 MB, and it supports YAML up to 40 nodes / 64 KiB. Do not rely on a browser cache as an offline deployment contract.
+The hosted playground is an installation-free trial, not a guaranteed offline-installed application. Its initial compressed engine download is approximately 9 MB, and it supports YAML up to 40 nodes / 2 MiB. Do not rely on a browser cache as an offline deployment contract.
 
 ## What should I retain or share?
 
@@ -4620,7 +4620,7 @@ The [maintainer-run comparison](../agent/evaluation.md) contains actual iso-topo
 
 For a README, [edit a three-component service and export it into your repository](../getting-started/05-publishing.md). The worked task includes the exact YAML template, SVG preview, Markdown image path, and the next-edit workflow.
 
-[Open the browser playground](https://nexusfox88.github.io/iso-topology/) to edit a Go service, RAG pipeline or MCP starter without installing. It runs the drawing engine locally in the tab, supports YAML up to 40 nodes / 64 KiB, and exports both source and SVG. It makes no model calls. The initial compressed engine download is about 9 MB; the full local Studio offers a broader editing workflow.
+[Open the browser playground](https://nexusfox88.github.io/iso-topology/) to edit a Go service, RAG pipeline or MCP starter without installing. It runs the drawing engine locally in the tab, supports YAML up to 40 nodes / 2 MiB, and exports both source and SVG. It makes no model calls. The initial compressed engine download is about 9 MB; the full local Studio offers a broader editing workflow.
 
 For complete source examples, use [RAG](../examples/rag-pipeline.md), [ClickHouse](../examples/clickhouse-architecture.md) or [LangChain](../examples/langchain-agent-architecture.md). To keep the resulting diagram current, follow the [source-to-CI publishing workflow](../getting-started/05-publishing.md).
 
@@ -9422,7 +9422,7 @@ isotopo render architecture.yaml ./out
 
 核心 SVG 渲染不要求浏览器。PNG snapshot 需要支持的外部栅格化工具，PDF 转换使用外部工具；字体与 SVG 查看器也可能影响显示。具体命令见[导出与发布](../../getting-started/05-publishing.md)。
 
-在线 playground 是免安装试用入口，不是承诺可离线安装的应用。首次压缩引擎下载约 9 MB，支持最多 40 个节点、64 KiB 的 YAML 图源；不能把浏览器缓存当作可靠离线部署方式。
+在线 playground 是免安装试用入口，不是承诺可离线安装的应用。首次压缩引擎下载约 9 MB，支持最多 40 个节点、2 MiB 的 YAML 图源；不能把浏览器缓存当作可靠离线部署方式。
 
 ## 编辑后留下什么，分享前检查什么？
 
@@ -9484,7 +9484,7 @@ Source: https://iso-topology.mintlify.site/zh/guides/open-source-architecture-di
 
 ## 直接试一张可继续编辑的图
 
-[打开免安装演示](https://nexusfox88.github.io/iso-topology/)，从 Go 服务、RAG 或 MCP 样例开始，修改标签、添加节点与连接，再下载 YAML 和 SVG。渲染在当前浏览器标签页内完成，不调用模型、不上传图源；范围是最多 40 个节点、64 KiB YAML 和内置素材。首次压缩引擎下载约 9 MB，完整本地 Studio 提供更广的编辑能力。
+[打开免安装演示](https://nexusfox88.github.io/iso-topology/)，从 Go 服务、RAG 或 MCP 样例开始，修改标签、添加节点与连接，再下载 YAML 和 SVG。渲染在当前浏览器标签页内完成，不调用模型、不上传图源；范围是最多 40 个节点、2 MiB YAML 和内置素材。首次压缩引擎下载约 9 MB，完整本地 Studio 提供更广的编辑能力。
 
 如果你已有具体任务，可以继续查看 [RAG](../../examples/rag-pipeline.md)、[ClickHouse](../../examples/clickhouse-architecture.md)、[LangChain](../../examples/langchain-agent-architecture.md)的完整图源与修改任务，或通过 [CI 发布流程](../../getting-started/05-publishing.md)让文档随源码更新。
 

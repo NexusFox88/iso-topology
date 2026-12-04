@@ -8,7 +8,9 @@ import (
 	iso "github.com/NexusFox88/iso-topology"
 )
 
-const maxSource = 64 * 1024
+// Portable appearances carry geometry with the source. Bound the whole request
+// before decoding; meshasset additionally enforces aggregate geometry budgets.
+const maxSource = 2 * 1024 * 1024
 
 var externalAsset = regexp.MustCompile(`(?i)(https?://|file:|javascript:|data:)`)
 
@@ -44,7 +46,7 @@ func process(raw string) (result response) {
 		}
 	}()
 	if len(raw) > maxSource*3 {
-		return response{Error: "The playground accepts up to 64 KiB of YAML."}
+		return response{Error: "The playground accepts up to 2 MiB of YAML."}
 	}
 	var req request
 	if err := json.Unmarshal([]byte(raw), &req); err != nil {
@@ -53,7 +55,7 @@ func process(raw string) (result response) {
 	result.Source = req.Source
 	check := func(src string) (*iso.Document, error) {
 		if len(src) > maxSource {
-			return nil, fmt.Errorf("the playground accepts up to 64 KiB of YAML")
+			return nil, fmt.Errorf("the playground accepts up to 2 MiB of YAML")
 		}
 		if externalAsset.MatchString(src) {
 			return nil, fmt.Errorf("use bundled icons only; external assets are not supported in this playground")
@@ -74,7 +76,7 @@ func process(raw string) (result response) {
 	src := []byte(req.Source)
 	if req.Op != nil {
 		switch req.Op.Kind {
-		case "set-field", "add", "delete", "add-edge":
+		case "set-field", "add", "delete", "add-edge", "set-appearance":
 		default:
 			result.Error = "Unsupported playground edit."
 			return
