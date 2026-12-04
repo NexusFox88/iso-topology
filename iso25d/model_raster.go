@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"encoding/base64"
 	"fmt"
+	"github.com/NexusFox88/iso-topology/meshasset"
 	"image"
 	"image/color"
 	"image/png"
@@ -79,6 +80,13 @@ func renderModel(o ConvertOpts, plan bool) (string, error) {
 		if work < 0 {
 			return "", fmt.Errorf("node model exceeds render work budget")
 		}
+		// Flat faces revisit a small set of exactly equal normalized normals.
+		// Cache exact floating-point keys only: no quantization or material
+		// approximation. Smooth faces keep the ordinary per-pixel calculation.
+		flat := f.Normals[0] == f.Normals[1] && f.Normals[1] == f.Normals[2]
+		var normals [8][3]float64
+		var colors [8]color.NRGBA
+		count, next := 0, 0
 		for y := minY; y <= maxY; y++ {
 			for x := minX; x <= maxX; x++ {
 				q := [2]float64{float64(x) + .5, float64(y) + .5}
@@ -95,16 +103,23 @@ func renderModel(o ConvertOpts, plan bool) (string, error) {
 				}
 				depth[index] = dz
 				n := modelUnit([3]float64{a*f.Normals[0][0] + b*f.Normals[1][0] + c*f.Normals[2][0], a*f.Normals[0][1] + b*f.Normals[1][1] + c*f.Normals[2][1], a*f.Normals[0][2] + b*f.Normals[1][2] + c*f.Normals[2][2]})
-				// Broad studio key and hemisphere fill in linear light. Metallic and
-				// roughness modulate a restrained highlight, not a fake outline/glow.
-				diffuse := .42 + .48*math.Max(0, modelDot(n, light)) + .10*math.Max(0, n[2])
-				rough := math.Max(.12, f.Material.Roughness)
-				spec := math.Pow(math.Max(0, modelDot(n, half)), 2/(rough*rough)) * (.08 + .35*f.Material.Metallic)
-				rgba := color.NRGBA{A: 255}
-				channels := []*uint8{&rgba.R, &rgba.G, &rgba.B}
-				for k, ch := range channels {
-					base := f.Material.BaseColor[k]
-					*ch = modelSRGB(base*diffuse + spec*(1-f.Material.Metallic+base*f.Material.Metallic) + f.Material.Emissive[k])
+				var rgba color.NRGBA
+				found := false
+				if flat {
+					for i := 0; i < count; i++ {
+						if normals[i] == n {
+							rgba, found = colors[i], true
+							break
+						}
+					}
+				}
+				if !found {
+					rgba = modelShade(n, light, half, f.Material)
+					if flat {
+						normals[next], colors[next] = n, rgba
+						next = (next + 1) % len(normals)
+						count = min(len(normals), count+1)
+					}
 				}
 				img.SetNRGBA(x, y, rgba)
 			}
@@ -153,4 +168,21 @@ func modelSRGB(v float64) uint8 {
 		v = 1.055*math.Pow(v, 1/2.4) - .055
 	}
 	return uint8(math.Round(255 * v))
+}
+
+// modelShade retains the same linear-light material calculation for flat and
+// smooth surfaces; renderModel only memoizes identical inputs within a face.
+func modelShade(n, light, half [3]float64, material meshasset.Material) color.NRGBA {
+	// Broad studio key and hemisphere fill in linear light. Metallic and
+	// roughness modulate a restrained highlight, not a fake outline/glow.
+	diffuse := .42 + .48*math.Max(0, modelDot(n, light)) + .10*math.Max(0, n[2])
+	rough := math.Max(.12, material.Roughness)
+	spec := math.Pow(math.Max(0, modelDot(n, half)), 2/(rough*rough)) * (.08 + .35*material.Metallic)
+	rgba := color.NRGBA{A: 255}
+	channels := []*uint8{&rgba.R, &rgba.G, &rgba.B}
+	for k, ch := range channels {
+		base := material.BaseColor[k]
+		*ch = modelSRGB(base*diffuse + spec*(1-material.Metallic+base*material.Metallic) + material.Emissive[k])
+	}
+	return rgba
 }

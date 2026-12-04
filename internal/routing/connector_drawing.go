@@ -196,12 +196,9 @@ func (p coveragePart) contains(point [2]float64) bool {
 	return false
 }
 
-func ObserveConnectorCoverage(d *ConnectorDrawing, parts []ConnectorPaintPart) ConnectorBodyCoverage {
-	out := ConnectorBodyCoverage{Scope: "opaque-body-fill-centerline", BoundaryError: .03, Spans: []ConnectorCoverSpan{}}
-	parts = parts[min(d.PaintBeforePart, len(parts)):]
-	for _, p := range parts {
-		out.BoundaryError = math.Max(out.BoundaryError, p.Error+.03)
-	}
+// prepareCoverage reuses immutable face bounds across candidate paths. The
+// polygons and part ordering stay authoritative; no occupancy is approximated.
+func prepareCoverage(parts []ConnectorPaintPart) []coveragePart {
 	prepared := make([]coveragePart, len(parts))
 	for i, p := range parts {
 		prepared[i].part = p
@@ -212,6 +209,19 @@ func ObserveConnectorCoverage(d *ConnectorDrawing, parts []ConnectorPaintPart) C
 			}
 			prepared[i].faces = append(prepared[i].faces, coverageFace{poly, geometry.RegionBounds(geometry.ScreenRegion{poly})})
 		}
+	}
+	return prepared
+}
+
+func ObserveConnectorCoverage(d *ConnectorDrawing, parts []ConnectorPaintPart) ConnectorBodyCoverage {
+	return observePreparedCoverage(d, prepareCoverage(parts))
+}
+
+func observePreparedCoverage(d *ConnectorDrawing, prepared []coveragePart) ConnectorBodyCoverage {
+	out := ConnectorBodyCoverage{Scope: "opaque-body-fill-centerline", BoundaryError: .03, Spans: []ConnectorCoverSpan{}}
+	prepared = prepared[min(d.PaintBeforePart, len(prepared)):]
+	for _, p := range prepared {
+		out.BoundaryError = math.Max(out.BoundaryError, p.part.Error+.03)
 	}
 	// Move the query into the unshifted projected frame used by paint regions.
 	for segment, original := range drawingSegments(d) {
