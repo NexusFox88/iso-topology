@@ -23,8 +23,9 @@ build, and pages:write/id-token:write for deployment. No API secrets are require
 
 `?example=service&task=readme` opens the existing service starter with a short
 edit/export/README guide. It preserves the default playground and all existing
-example links. Export progress is scoped to the exact source string: changing
-source invalidates the completion marker until that version is downloaded again.
+example links. YAML progress is scoped to the source string; SVG progress also includes the
+rendered layout state. Source or layout changes invalidate the corresponding
+download marker. Save a project to preserve layout when reopening.
 The page reports a download being started, not that a file was saved or committed.
 Progress is local to the page; no analytics event or diagram source is uploaded.
 

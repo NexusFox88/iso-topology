@@ -64,10 +64,13 @@ If your README lives in another folder, adjust the relative image path according
 
 ## 4. Keep the next change editable
 
-Return to the playground, choose **Open YAML**, and select your saved
+Return to the playground, choose **Open file**, and select your saved
 `architecture.yaml`. Change a label or connection, export again, and replace the
 two files in your repository. Keeping the YAML is what makes the next revision
-editable; uploading the SVG alone does not restore the source.
+editable; uploading the SVG alone does not restore the source. YAML stores the
+architecture. To preserve the current layout as well, choose **Save project** in
+the source panel and keep `architecture.isotopo.json`; use **Open file** to reopen
+that project. A fresh layout from YAML can differ from a saved project.
 
 For a local editor, [install the CLI](/getting-started/01-install), then run:
 
@@ -75,10 +78,10 @@ For a local editor, [install the CLI](/getting-started/01-install), then run:
 isotopo serve docs/architecture.yaml
 ```
 
-To reproduce the readable SVG export from the same source:
+To create a fresh designed SVG from the same architecture source:
 
 ```bash
-isotopo render --readable docs/architecture.yaml ./out
+isotopo design docs/architecture.yaml ./out
 ```
 
 Copy `out/topology.svg` to `docs/architecture.svg`. For ongoing maintenance,
@@ -93,8 +96,7 @@ editable source file in Git. If a simple diagram rendered directly from a Markdo
 code block already meets your needs, that may be less work. [Compare the available
 diagram workflows](/guides/open-source-architecture-diagram-tools).
 
-The browser playground runs locally in the tab and makes no model calls. Its
-initial compressed engine download is about 9 MB. It accepts YAML up to 40 nodes /
+The browser playground runs locally in the tab and makes no model calls. The engine is downloaded once when the workspace opens. It accepts YAML up to 40 nodes /
 64 KiB and does not support external image URLs. Use [local Studio](/guides/studio)
 for the broader editing workflow. A diagram is not saved into your repository
 until you download and commit it.

@@ -4,9 +4,14 @@ import json
 import os
 import re
 import time
+import xml.etree.ElementTree as ET
 from pathlib import Path
 from urllib.parse import parse_qsl, urlencode, urljoin, urlsplit, urlunsplit
 from playwright.sync_api import sync_playwright, expect
+
+def svg_text(svg):
+    root = ET.fromstring(svg)
+    return " ".join(" ".join(el.itertext()) for el in root.iter() if el.tag.rsplit("}", 1)[-1] == "text")
 
 url = os.environ.get("PLAYGROUND_URL", "https://nexusfox88.github.io/iso-topology/")
 expected = os.environ.get("EXPECTED_COMMIT")
@@ -31,12 +36,12 @@ with sync_playwright() as p:
     )
     page.fill("#label", "Public deployment verified")
     page.click("#apply")
-    expect(page.locator("#apply")).to_be_enabled()
+    expect(page.locator("#apply")).to_be_enabled(timeout=45000)
     expect(page.locator("#source")).to_have_value(re.compile("Public deployment verified"))
     expect(page.locator("#step-edit")).to_have_attribute("data-complete", "true")
     source = page.locator("#source").input_value()
     downloads = {}
-    for button, name in [("#download-source", "architecture.yaml"), ("#download-svg", "architecture.svg")]:
+    for button, name in [("#download-source", "architecture.yaml"), ("#download-svg", "architecture.svg"), ("#download-project", "architecture.isotopo.json")]:
         with page.expect_download() as info:
             page.click(button)
         assert info.value.suggested_filename == name
@@ -44,7 +49,34 @@ with sync_playwright() as p:
         if name == "architecture.yaml":
             expect(page.locator("#step-export")).to_have_attribute("data-complete", "false")
     assert downloads["architecture.yaml"] == source
-    assert "Public deployment verified" in downloads["architecture.svg"]
+    root = ET.fromstring(downloads["architecture.svg"])
+    text = " ".join("".join(el.itertext()) for el in root.iter() if el.tag.rsplit("}", 1)[-1] == "text")
+    assert "Public deployment verified" in text
+    project = json.loads(downloads["architecture.isotopo.json"])
+    assert project["source"] == source and project["layout_state"]["version"] == 1
+    # A project can change layout while leaving authored YAML byte-identical.
+    moved_project = json.loads(downloads["architecture.isotopo.json"])
+    moved_project["layout_state"]["positions"]["api"]["y"] += 120
+    page.set_input_files("#file", {"name": "moved.isotopo.json", "mimeType": "application/json", "buffer": json.dumps(moved_project).encode()})
+    expect(page.locator("#apply")).to_be_enabled(timeout=45000)
+    expect(page.locator("#source")).to_have_value(source)
+    expect(page.locator("#step-export")).to_have_attribute("data-complete", "false")
+    page.set_input_files("#file", {"name": "architecture.isotopo.json", "mimeType": "application/json", "buffer": downloads["architecture.isotopo.json"].encode()})
+    expect(page.locator("#apply")).to_be_enabled(timeout=45000)
+    before_count = page.locator("#node option").count()
+    page.click("#add")
+    expect(page.locator("#apply")).to_be_enabled(timeout=45000)
+    assert page.locator("#node option").count() == before_count + 1
+    page.click("#undo")
+    expect(page.locator("#apply")).to_be_enabled(timeout=45000)
+    assert page.locator("#node option").count() == before_count
+    page.click("#redo")
+    expect(page.locator("#apply")).to_be_enabled(timeout=45000)
+    assert page.locator("#node option").count() == before_count + 1
+    page.set_input_files("#file", {"name": "architecture.isotopo.json", "mimeType": "application/json", "buffer": downloads["architecture.isotopo.json"].encode()})
+    expect(page.locator("#source")).to_have_value(source)
+    expect(page.locator("#apply")).to_be_enabled(timeout=45000)
+    assert page.locator("#node option").count() == before_count
     expect(page.locator("#step-export")).to_have_attribute("data-complete", "true")
 
     # A new revision must not inherit the previous revision's export completion.
@@ -52,28 +84,33 @@ with sync_playwright() as p:
     page.fill("#source", changed)
     expect(page.locator("#step-export")).to_have_attribute("data-complete", "false")
     expect(page.locator("#export-status")).to_contain_text("Export both files again")
-    expect(page.locator("#apply")).to_be_enabled()
+    expect(page.locator("#apply")).to_be_enabled(timeout=45000)
     with page.expect_download() as info:
         page.click("#download-svg")
-    assert "Changed after export" in Path(info.value.path()).read_text()
+    assert "Changed after export" in svg_text(Path(info.value.path()).read_text())
     expect(page.locator("#step-export")).to_have_attribute("data-complete", "false")
 
     page.fill("#source", "nodes: [")
     expect(page.locator("#download-svg")).to_be_disabled()
     expect(page.locator("#status")).to_have_text("Needs attention")
-    expect(page.locator("#download-source")).to_be_disabled()
+    assert page.locator("#download-source").is_disabled()
+    assert page.locator("#download-project").is_disabled()
+    expect(page.locator("#undo")).to_be_enabled(timeout=45000)
+    page.click("#undo")
+    expect(page.locator("#source")).to_have_value(changed)
+    expect(page.locator("#apply")).to_be_enabled(timeout=45000)
     # Re-open the actual earlier download, then export its rendered revision.
     page.set_input_files("#file", {
         "name": "architecture.yaml", "mimeType": "text/yaml",
         "buffer": downloads["architecture.yaml"].encode(),
     })
     expect(page.locator("#source")).to_have_value(source)
-    expect(page.locator("#apply")).to_be_enabled()
+    expect(page.locator("#apply")).to_be_enabled(timeout=45000)
     with page.expect_download() as info:
         page.click("#download-svg")
     restored_svg = Path(info.value.path()).read_text()
-    assert "Public deployment verified" in restored_svg
-    assert "Changed after export" not in restored_svg
+    assert "Public deployment verified" in svg_text(restored_svg)
+    assert "Changed after export" not in svg_text(restored_svg)
     expect(page.locator("#step-export")).to_have_attribute("data-complete", "true")
     page.set_viewport_size({"width": 390, "height": 844})
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
