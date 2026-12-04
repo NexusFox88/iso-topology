@@ -62,6 +62,26 @@ with tempfile.TemporaryDirectory(prefix='isotopo-bundle-smoke-') as output:
             replay = rpc(6, 'tools/call', {'name': 'iso_design', 'arguments': {'dsl': dsl, 'output_dir': output, 'previous': design['layout_state']}})
             assert json.loads(replay['content'][0]['text'])['movement'] == 0
             assert (Path(output) / 'topology.svg').read_text() == before
+        if tuple(map(int, manifest['version'].split('.'))) >= (0, 19, 0):
+            content = """nodes:
+  scene:
+    shape: composite
+    parts:
+      - id: orders
+        shape: rectangle
+        content:
+          header: Order service
+          rows: [Accepts orders, Publishes events]
+"""
+            result = rpc(7, 'tools/call', {'name': 'iso_design', 'arguments': {'dsl': content, 'purpose': 'explanation', 'output_dir': output}})
+            design = json.loads(result['content'][0]['text'])
+            assert design['layout_state']['purpose'] == 'explanation'
+            assert design['layout_state']['display_width'] == 1280
+            assert design['content_fits'][0]['composition']['layout'] == 'panel'
+            before = (Path(output) / 'topology.svg').read_text()
+            assert all(text in before for text in ['Order service', 'Accepts orders', 'Publishes events'])
+            rpc(8, 'tools/call', {'name': 'iso_design', 'arguments': {'dsl': content, 'previous': design['layout_state'], 'output_dir': output}})
+            assert (Path(output) / 'topology.svg').read_text() == before
         process.stdin.close()
         process.wait(timeout=10)
         assert process.returncode == 0, process.stderr.read()

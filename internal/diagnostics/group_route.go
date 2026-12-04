@@ -27,7 +27,7 @@ func GroupRouteDefects(n *model.Node, theme *model.Theme, canvas *model.Canvas, 
 	captions := map[string]geometry.ScreenRegion{}
 	for _, p := range flat {
 		if p != nil && *model.CompositePartGroupLabel(p) {
-			captions[p.ID] = scene.PartContentRegions(p, theme, "text")
+			captions[*model.CompositePartLabelFor(p)] = scene.PartContentRegions(p, theme, "text")
 		}
 	}
 	if len(captions) == 0 {
@@ -77,8 +77,8 @@ func GroupRouteReport(n *model.Node, theme *model.Theme, canvas *model.Canvas, o
 	resolved := layout.ResolvedLayout(n, canvas)
 	for i := range n.Connectors {
 		for _, p := range scene.LowerCompositeParts(resolved.Parts, 0, 0, 0, resolved.GridStep) {
-			if p != nil && *model.CompositePartGroupLabel(p) && defects[quality.VisualDefect{Kind: "group-caption-route", A: p.ID, Edge: i}] > 0 {
-				out = append(out, ReportDefect{Kind: "group-caption-route", Severity: "warning", Location: fmt.Sprintf("connector[%d], %s", i, p.ID), Message: "Submitted polyline stroke intersects group caption ink outside known body-covered spans."})
+			if p != nil && *model.CompositePartGroupLabel(p) && defects[quality.VisualDefect{Kind: "group-caption-route", A: *model.CompositePartLabelFor(p), Edge: i}] > 0 {
+				out = append(out, ReportDefect{Kind: "group-caption-route", Severity: "warning", Location: fmt.Sprintf("connector[%d], %s", i, *model.CompositePartLabelFor(p)), Message: "Submitted polyline stroke intersects group caption ink outside known body-covered spans."})
 			}
 		}
 	}
