@@ -4,7 +4,7 @@ description: "Design architecture diagrams through content, shape families, meas
 ---
 
 Start with architecture: components, groups and relationships. Use
-[`isotopo design`](../reference/cli.md#isotopo-design--architecture-first-drawing-and-stable-edits)
+[`isotopo design`](../reference/cli.md)
 or MCP `iso_design` to let the engine measure content and compare routed layouts.
 Keep the returned layout state with the source for subsequent edits.
 
