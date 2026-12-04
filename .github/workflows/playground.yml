@@ -56,7 +56,10 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install playwright==1.56.0
-      - run: python -m playwright install --with-deps chromium
+      # ubuntu-24.04 already supplies the runtime libraries. Browser launch still
+      # validates them; avoid an unrelated apt font upgrade in this smoke test.
+      - name: Install pinned Chromium
+        run: python -m playwright install chromium
       - name: Check deployed edit and export flow
         env:
           EXPECTED_COMMIT: ${{ github.sha }}
