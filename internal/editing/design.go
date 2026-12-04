@@ -265,7 +265,8 @@ func designBetter(a, b *designCandidate, width float64) bool {
 	if av, bv := captionHits(a), captionHits(b); av != bv {
 		return av < bv
 	}
-	// Preserve readable labels before rewarding compactness or short wires.
+	// The advanced-appearance workflow needs this extra ranking criterion.
+	// Keep ordinary diagrams on the pre-integration ordering.
 	blockedLabels := func(c *designCandidate) int {
 		n := 0
 		for k := range c.defects {
@@ -275,8 +276,10 @@ func designBetter(a, b *designCandidate, width float64) bool {
 		}
 		return n
 	}
-	if av, bv := blockedLabels(a), blockedLabels(b); av != bv {
-		return av < bv
+	if a.doc != nil && b.doc != nil && scene.HasModelAppearance(a.doc.Scene()) && scene.HasModelAppearance(b.doc.Scene()) {
+		if av, bv := blockedLabels(a), blockedLabels(b); av != bv {
+			return av < bv
+		}
 	}
 	if math.Abs(a.movement-b.movement) > .01 {
 		return a.movement < b.movement

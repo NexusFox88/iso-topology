@@ -13,9 +13,13 @@ import (
 // optional compaction pass. Unmeasured text prevents compaction; its estimated
 // rectangle is not a safe claim about what the browser will paint.
 type ScreenLabelProtection struct {
-	Rects     []geometry.ScreenRect
-	Uncertain bool
-	Prepare   func(*ScreenLabelProtection)
+	ModelPrecise   bool
+	ModelUncertain bool
+	ModelStrokes   []ConnectorTextStroke
+	ModelRects     []geometry.ScreenRect
+	Rects          []geometry.ScreenRect
+	Uncertain      bool
+	Prepare        func(*ScreenLabelProtection)
 }
 
 type ScreenLabelPlacement struct {
@@ -42,8 +46,17 @@ func ProtectScreenLabelContent(parts []iso25d.CompositePart, infos []scene.PartI
 		if len(o.Rows) > 0 || o.Header != "" || o.Blur > 0 || len(o.FaceSurfaces) > 0 || o.ShadowColor != "" || o.BackglowColor != "" {
 			protection.Uncertain = true
 		}
+		// Procedural face details and fills are clipped to their body's faces.
+		// Extra stroke layers can extend outside that geometry; keep those,
+		// unbounded effects and structured content on the conservative path.
+		modelUnknown := len(o.Rows) > 0 || o.Header != "" || o.Blur > 0 || o.ShadowColor != "" || o.BackglowColor != ""
+		for _, surface := range o.FaceSurfaces {
+			modelUnknown = modelUnknown || surface != nil && len(surface.Strokes) > 0
+		}
+		protection.ModelUncertain = protection.ModelUncertain || modelUnknown
 		content := iso25d.ShapeContent(p.Shape, o)
 		protection.Uncertain = protection.Uncertain || content.EstimatedText
+		protection.ModelUncertain = protection.ModelUncertain || content.EstimatedText
 		ox, oy := geometry.ProjectIso(p.OffWX, p.OffWY, p.OffWZ)
 		add := func(points [][2]float64, margin float64) {
 			if len(points) == 0 {
@@ -64,6 +77,7 @@ func ProtectScreenLabelContent(parts []iso25d.CompositePart, infos []scene.PartI
 		}
 		for _, element := range content.Elements {
 			add(element.Quad[:], .03)
+			protection.ModelRects = append(protection.ModelRects, protection.Rects[len(protection.Rects)-1])
 		}
 	}
 }

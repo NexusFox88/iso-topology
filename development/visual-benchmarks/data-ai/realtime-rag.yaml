@@ -1,0 +1,92 @@
+# Conceptual reference architecture, not a claim about a vendor deployment.
+# No authored coordinates, port anchors or edge waypoints.
+canvas: {background: "#FAFAF7", padding: 52}
+theme: {use: technical}
+nodes:
+  scene:
+    shape: composite
+    layout: {mode: auto}
+    parts:
+      - id: sources
+        shape: group
+        label: "01 / Knowledge sources"
+        layout: {mode: auto, gap: 1.4, padding: 1.2}
+        style:
+          palette: {top: "#E8EDEB", left: "#D2D9D5", right: "#DEE3DF"}
+        parts:
+          - {id: docs, shape: rectangle, label: "Documents"}
+          - {id: events, shape: array1d, label: "Change feed"}
+          - {id: acl, shape: hexprism, label: "Access policy"}
+      - id: ingestion
+        shape: group
+        label: "02 / Ingest & index"
+        layout: {mode: auto, gap: 1.4, padding: 1.2}
+        style:
+          palette: {top: "#E7EBF0", left: "#D2D9D5", right: "#DEE3DF"}
+        parts:
+          - {id: parse, shape: rectangle, label: "Parse + chunk"}
+          - {id: embed, shape: rectangle, label: "Embedding pool"}
+          - {id: catalog, shape: cylinder, label: "Lineage catalog"}
+          - {id: index, shape: rectangle, label: "Index publisher"}
+      - id: retrieval
+        shape: group
+        label: "03 / Hybrid retrieval"
+        layout: {mode: auto, gap: 1.4, padding: 1.2}
+        style:
+          palette: {top: "#F0ECE3", left: "#D2D9D5", right: "#DEE3DF"}
+        parts:
+          - {id: vector, shape: cylinder, label: "Vector index"}
+          - {id: keyword, shape: cylinder, label: "Text index"}
+          - {id: retrieve, shape: rectangle, label: "Retriever"}
+          - {id: rerank, shape: rectangle, label: "Reranker"}
+      - id: serving
+        shape: group
+        label: "04 / Answer path"
+        layout: {mode: auto, gap: 1.4, padding: 1.2}
+        style:
+          palette: {top: "#E8EEE8", left: "#D2D9D5", right: "#DEE3DF"}
+        parts:
+          - {id: client, shape: rectangle, label: "Application"}
+          - {id: gateway, shape: hexprism, label: "Request gateway"}
+          - {id: context, shape: rectangle, label: "Context builder"}
+          - {id: llm, shape: rectangle, label: "Inference pool"}
+          - {id: cite, shape: rectangle, label: "Citation check"}
+      - id: quality
+        shape: group
+        label: "05 / Quality loop"
+        layout: {mode: auto, gap: 1.4, padding: 1.2}
+        style:
+          palette: {top: "#ECE9E5", left: "#D2D9D5", right: "#DEE3DF"}
+        parts:
+          - {id: trace, shape: cylinder, label: "Trace store"}
+          - {id: judge, shape: rectangle, label: "Grounding eval"}
+          - {id: review, shape: rectangle, label: "Human review"}
+          - {id: dataset, shape: cylinder, label: "Eval dataset"}
+    connectors:
+      - {from: docs, to: parse, routing: orthogonal, arrow: triangle}
+      - {from: events, to: parse, routing: orthogonal, arrow: triangle, label: "updates"}
+      - {from: parse, to: embed, routing: orthogonal, arrow: triangle}
+      - {from: parse, to: catalog, routing: orthogonal, arrow: triangle}
+      - {from: embed, to: index, routing: orthogonal, arrow: triangle}
+      - {from: index, to: vector, routing: orthogonal, arrow: triangle}
+      - {from: index, to: keyword, routing: orthogonal, arrow: triangle}
+      - {from: client, to: gateway, routing: orthogonal, arrow: triangle}
+      - {from: gateway, to: retrieve, routing: orthogonal, arrow: triangle, label: "query"}
+      - {from: acl, to: retrieve, routing: orthogonal, arrow: triangle, label: "filter"}
+      - {from: retrieve, to: vector, routing: orthogonal, arrow: triangle}
+      - {from: retrieve, to: keyword, routing: orthogonal, arrow: triangle}
+      - {from: vector, to: rerank, routing: orthogonal, arrow: triangle}
+      - {from: keyword, to: rerank, routing: orthogonal, arrow: triangle}
+      - {from: rerank, to: context, routing: orthogonal, arrow: triangle, label: "evidence"}
+      - {from: gateway, to: context, routing: orthogonal, arrow: triangle}
+      - {from: context, to: llm, routing: orthogonal, arrow: triangle}
+      - {from: llm, to: cite, routing: orthogonal, arrow: triangle}
+      - {from: catalog, to: cite, routing: orthogonal, arrow: triangle, label: "provenance"}
+      - {from: cite, to: client, routing: orthogonal, arrow: triangle, label: "answer", stroke: {color: "#887357", width: 1.3, dash: "5 4"}}
+      - {from: gateway, to: trace, routing: orthogonal, arrow: triangle}
+      - {from: cite, to: trace, routing: orthogonal, arrow: triangle}
+      - {from: trace, to: judge, routing: orthogonal, arrow: triangle}
+      - {from: dataset, to: judge, routing: orthogonal, arrow: triangle}
+      - {from: judge, to: review, routing: orthogonal, arrow: triangle}
+      - {from: review, to: dataset, routing: orthogonal, arrow: triangle, label: "labels", stroke: {color: "#887357", width: 1.3, dash: "5 4"}}
+      - {from: review, to: index, routing: orthogonal, arrow: triangle, label: "refresh", stroke: {color: "#887357", width: 1.3, dash: "5 4"}}

@@ -27,6 +27,8 @@ func Presets() []Preset {
 		{"storage", "Storage", "存储", "Compact storage enclosure with a recessed cover."},
 		{"cluster", "Cluster", "集群", "Paired compute modules on one platform."},
 		{"cloud", "Cloud", "云服务", "Rounded ceramic cloud silhouette."},
+		{"accelerator", "Accelerator", "加速计算", "Four compute packages with heat sinks on a compact circuit board."},
+		{"vector-index", "Vector index", "向量索引", "Three independently indexed partitions on a shared storage base."},
 	}
 }
 func PresetRecipe(id string) (string, error) {

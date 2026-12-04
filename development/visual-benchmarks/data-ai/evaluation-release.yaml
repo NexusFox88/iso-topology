@@ -1,0 +1,91 @@
+# Conceptual reference architecture, not a claim about a vendor deployment.
+# No authored coordinates, port anchors or edge waypoints.
+canvas: {background: "#FAFAF7", padding: 52}
+theme: {use: technical}
+nodes:
+  scene:
+    shape: composite
+    layout: {mode: auto}
+    parts:
+      - id: data
+        shape: group
+        label: "01 / Data curation"
+        layout: {mode: auto, gap: 1.4, padding: 1.2}
+        style:
+          palette: {top: "#E8EDEB", left: "#D2D9D5", right: "#DEE3DF"}
+        parts:
+          - {id: prod, shape: cylinder, label: "Production samples"}
+          - {id: redact, shape: hexprism, label: "Privacy filter"}
+          - {id: curate, shape: rectangle, label: "Dataset curation"}
+          - {id: dataset, shape: cylinder, label: "Versioned datasets"}
+      - id: build
+        shape: group
+        label: "02 / Build candidates"
+        layout: {mode: auto, gap: 1.4, padding: 1.2}
+        style:
+          palette: {top: "#E7EBF0", left: "#D2D9D5", right: "#DEE3DF"}
+        parts:
+          - {id: train, shape: rectangle, label: "Fine-tune jobs"}
+          - {id: prompt, shape: rectangle, label: "Prompt variants"}
+          - {id: registry, shape: cylinder, label: "Artifact registry"}
+      - id: evaluation
+        shape: group
+        label: "03 / Evaluation matrix"
+        layout: {mode: auto, gap: 1.4, padding: 1.2}
+        style:
+          palette: {top: "#F0ECE3", left: "#D2D9D5", right: "#DEE3DF"}
+        parts:
+          - {id: tasks, shape: rectangle, label: "Task benchmark"}
+          - {id: safety, shape: rectangle, label: "Safety evaluation"}
+          - {id: latency, shape: rectangle, label: "Latency + cost"}
+          - {id: judge, shape: rectangle, label: "Human calibration"}
+          - {id: report, shape: rectangle, label: "Evidence report"}
+      - id: release
+        shape: group
+        label: "04 / Controlled release"
+        layout: {mode: auto, gap: 1.4, padding: 1.2}
+        style:
+          palette: {top: "#E8EEE8", left: "#D2D9D5", right: "#DEE3DF"}
+        parts:
+          - {id: approve, shape: hexprism, label: "Release approval"}
+          - {id: canary, shape: rectangle, label: "Canary traffic"}
+          - {id: serve, shape: rectangle, label: "Production serving"}
+          - {id: rollback, shape: rectangle, label: "Stable fallback"}
+      - id: observe
+        shape: group
+        label: "05 / Production feedback"
+        layout: {mode: auto, gap: 1.4, padding: 1.2}
+        style:
+          palette: {top: "#ECE9E5", left: "#D2D9D5", right: "#DEE3DF"}
+        parts:
+          - {id: trace, shape: cylinder, label: "Trace collection"}
+          - {id: quality, shape: rectangle, label: "Quality monitor"}
+          - {id: alerts, shape: rectangle, label: "Regression alerts"}
+          - {id: review, shape: rectangle, label: "Failure review"}
+    connectors:
+      - {from: prod, to: redact, routing: orthogonal, arrow: triangle}
+      - {from: redact, to: curate, routing: orthogonal, arrow: triangle}
+      - {from: curate, to: dataset, routing: orthogonal, arrow: triangle}
+      - {from: dataset, to: train, routing: orthogonal, arrow: triangle}
+      - {from: train, to: registry, routing: orthogonal, arrow: triangle}
+      - {from: prompt, to: registry, routing: orthogonal, arrow: triangle}
+      - {from: registry, to: tasks, routing: orthogonal, arrow: triangle}
+      - {from: registry, to: safety, routing: orthogonal, arrow: triangle}
+      - {from: registry, to: latency, routing: orthogonal, arrow: triangle}
+      - {from: dataset, to: tasks, routing: orthogonal, arrow: triangle}
+      - {from: judge, to: tasks, routing: orthogonal, arrow: triangle, label: "calibration"}
+      - {from: tasks, to: report, routing: orthogonal, arrow: triangle}
+      - {from: safety, to: report, routing: orthogonal, arrow: triangle}
+      - {from: latency, to: report, routing: orthogonal, arrow: triangle}
+      - {from: report, to: approve, routing: orthogonal, arrow: triangle}
+      - {from: approve, to: canary, routing: orthogonal, arrow: triangle}
+      - {from: registry, to: canary, routing: orthogonal, arrow: triangle, label: "candidate"}
+      - {from: canary, to: serve, routing: orthogonal, arrow: triangle, label: "promote"}
+      - {from: serve, to: trace, routing: orthogonal, arrow: triangle}
+      - {from: trace, to: quality, routing: orthogonal, arrow: triangle}
+      - {from: quality, to: alerts, routing: orthogonal, arrow: triangle}
+      - {from: alerts, to: rollback, routing: orthogonal, arrow: triangle, label: "revert", stroke: {color: "#887357", width: 1.3, dash: "5 4"}}
+      - {from: rollback, to: serve, routing: orthogonal, arrow: triangle}
+      - {from: alerts, to: review, routing: orthogonal, arrow: triangle}
+      - {from: review, to: curate, routing: orthogonal, arrow: triangle, label: "failure cases", stroke: {color: "#887357", width: 1.3, dash: "5 4"}}
+      - {from: trace, to: prod, routing: orthogonal, arrow: triangle, label: "sample", stroke: {color: "#887357", width: 1.3, dash: "5 4"}}

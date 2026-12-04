@@ -1,0 +1,92 @@
+# Conceptual reference architecture, not a claim about a vendor deployment.
+# No authored coordinates, port anchors or edge waypoints.
+canvas: {background: "#FAFAF7", padding: 52}
+theme: {use: technical}
+nodes:
+  scene:
+    shape: composite
+    layout: {mode: auto}
+    parts:
+      - id: traffic
+        shape: group
+        label: "01 / Traffic"
+        layout: {mode: auto, gap: 1.4, padding: 1.2}
+        style:
+          palette: {top: "#E8EDEB", left: "#D2D9D5", right: "#DEE3DF"}
+        parts:
+          - {id: client, shape: rectangle, label: "Client sessions"}
+          - {id: gateway, shape: hexprism, label: "Token gateway"}
+          - {id: admission, shape: rectangle, label: "Admission control"}
+          - {id: router, shape: hexprism, label: "Request scheduler"}
+      - id: prefill_zone
+        shape: group
+        label: "02 / Prefill"
+        layout: {mode: auto, gap: 1.4, padding: 1.2}
+        style:
+          palette: {top: "#E7EBF0", left: "#D2D9D5", right: "#DEE3DF"}
+        parts:
+          - {id: tokenizer, shape: rectangle, label: "Tokenizer"}
+          - {id: prefill_a, shape: rectangle, label: "Prefill pool A"}
+          - {id: prefill_b, shape: rectangle, label: "Prefill pool B"}
+          - {id: prefix, shape: cylinder, label: "Prefix cache"}
+      - id: decode_zone
+        shape: group
+        label: "03 / Decode"
+        layout: {mode: auto, gap: 1.4, padding: 1.2}
+        style:
+          palette: {top: "#F0ECE3", left: "#D2D9D5", right: "#DEE3DF"}
+        parts:
+          - {id: transfer, shape: hexprism, label: "KV transfer fabric"}
+          - {id: decode_a, shape: rectangle, label: "Decode pool A"}
+          - {id: decode_b, shape: rectangle, label: "Decode pool B"}
+          - {id: stream, shape: rectangle, label: "Token streamer"}
+      - id: models
+        shape: group
+        label: "04 / Model supply"
+        layout: {mode: auto, gap: 1.4, padding: 1.2}
+        style:
+          palette: {top: "#E8EEE8", left: "#D2D9D5", right: "#DEE3DF"}
+        parts:
+          - {id: weights, shape: cylinder, label: "Weight store"}
+          - {id: adapters, shape: cylinder, label: "Adapter registry"}
+          - {id: loader, shape: rectangle, label: "Artifact loader"}
+      - id: control
+        shape: group
+        label: "05 / Fleet control"
+        layout: {mode: auto, gap: 1.4, padding: 1.2}
+        style:
+          palette: {top: "#ECE9E5", left: "#D2D9D5", right: "#DEE3DF"}
+        parts:
+          - {id: telemetry, shape: cylinder, label: "Fleet telemetry"}
+          - {id: autoscale, shape: rectangle, label: "Capacity controller"}
+          - {id: rollout, shape: rectangle, label: "Canary rollout"}
+          - {id: eval, shape: rectangle, label: "Serving evaluation"}
+    connectors:
+      - {from: client, to: gateway, routing: orthogonal, arrow: triangle}
+      - {from: gateway, to: admission, routing: orthogonal, arrow: triangle}
+      - {from: admission, to: router, routing: orthogonal, arrow: triangle}
+      - {from: router, to: tokenizer, routing: orthogonal, arrow: triangle}
+      - {from: tokenizer, to: prefill_a, routing: orthogonal, arrow: triangle}
+      - {from: tokenizer, to: prefill_b, routing: orthogonal, arrow: triangle}
+      - {from: prefix, to: prefill_a, routing: orthogonal, arrow: triangle, label: "prefix hit"}
+      - {from: prefix, to: prefill_b, routing: orthogonal, arrow: triangle}
+      - {from: prefill_a, to: transfer, routing: orthogonal, arrow: triangle, label: "KV blocks"}
+      - {from: prefill_b, to: transfer, routing: orthogonal, arrow: triangle}
+      - {from: transfer, to: decode_a, routing: orthogonal, arrow: triangle}
+      - {from: transfer, to: decode_b, routing: orthogonal, arrow: triangle}
+      - {from: decode_a, to: stream, routing: orthogonal, arrow: triangle}
+      - {from: decode_b, to: stream, routing: orthogonal, arrow: triangle}
+      - {from: stream, to: client, routing: orthogonal, arrow: triangle, label: "token stream", stroke: {color: "#887357", width: 1.3, dash: "5 4"}}
+      - {from: weights, to: loader, routing: orthogonal, arrow: triangle}
+      - {from: adapters, to: loader, routing: orthogonal, arrow: triangle}
+      - {from: loader, to: prefill_a, routing: orthogonal, arrow: triangle}
+      - {from: loader, to: decode_a, routing: orthogonal, arrow: triangle}
+      - {from: loader, to: decode_b, routing: orthogonal, arrow: triangle}
+      - {from: prefill_a, to: telemetry, routing: orthogonal, arrow: triangle}
+      - {from: decode_a, to: telemetry, routing: orthogonal, arrow: triangle}
+      - {from: decode_b, to: telemetry, routing: orthogonal, arrow: triangle}
+      - {from: telemetry, to: autoscale, routing: orthogonal, arrow: triangle}
+      - {from: autoscale, to: router, routing: orthogonal, arrow: triangle, label: "capacity", stroke: {color: "#887357", width: 1.3, dash: "5 4"}}
+      - {from: rollout, to: router, routing: orthogonal, arrow: triangle}
+      - {from: stream, to: eval, routing: orthogonal, arrow: triangle}
+      - {from: eval, to: rollout, routing: orthogonal, arrow: triangle, label: "quality gate", stroke: {color: "#887357", width: 1.3, dash: "5 4"}}

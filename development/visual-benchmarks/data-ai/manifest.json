@@ -1,0 +1,87 @@
+[
+  {
+    "id": "realtime-rag",
+    "title": "Real-time retrieval augmented generation",
+    "purpose": "Two interacting online/offline flows, hybrid retrieval fan-in, provenance and evaluation feedback.",
+    "nodes": 20,
+    "edges": 27,
+    "appearances": {
+      "embed": "accelerator",
+      "vector": "vector-index",
+      "llm": "accelerator",
+      "gateway": "gateway",
+      "context": "service"
+    }
+  },
+  {
+    "id": "streaming-lakehouse",
+    "title": "Streaming lakehouse with online features",
+    "purpose": "Streaming and batch paths join governed tables and online/offline features; training feeds serving.",
+    "nodes": 20,
+    "edges": 27,
+    "appearances": {
+      "bus": "queue",
+      "bronze": "storage",
+      "offline": "database",
+      "train": "accelerator",
+      "serve": "service"
+    }
+  },
+  {
+    "id": "agent-runtime",
+    "title": "Durable enterprise agent runtime",
+    "purpose": "Durable execution, parallel tool work, scoped credentials and human approval; recovery and learning loops.",
+    "nodes": 20,
+    "edges": 25,
+    "appearances": {
+      "scheduler": "service",
+      "workers": "cluster",
+      "sandbox": "storage",
+      "router": "gateway",
+      "memory": "vector-index"
+    }
+  },
+  {
+    "id": "disaggregated-inference",
+    "title": "Disaggregated inference fabric",
+    "purpose": "Separate prefill and decode pools, KV transfer, prefix caching, adapter distribution and feedback control.",
+    "nodes": 19,
+    "edges": 28,
+    "appearances": {
+      "prefill_a": "accelerator",
+      "prefill_b": "accelerator",
+      "decode_a": "accelerator",
+      "decode_b": "accelerator",
+      "transfer": "gateway",
+      "prefix": "database"
+    }
+  },
+  {
+    "id": "multimodal-video",
+    "title": "Multimodal video intelligence",
+    "purpose": "Time-aligned audio/video analysis fans out to embeddings, then joins temporal evidence and human review.",
+    "nodes": 20,
+    "edges": 26,
+    "appearances": {
+      "media": "storage",
+      "vision": "accelerator",
+      "audio": "service",
+      "vectors": "vector-index",
+      "query": "gateway"
+    }
+  },
+  {
+    "id": "evaluation-release",
+    "title": "Evaluation-driven model release",
+    "purpose": "Data curation, parallel training/evaluation, approval and canary rollout, with production feedback and rollback.",
+    "nodes": 20,
+    "edges": 26,
+    "appearances": {
+      "train": "accelerator",
+      "registry": "storage",
+      "canary": "gateway",
+      "serve": "cluster",
+      "trace": "database"
+    }
+  }
+]

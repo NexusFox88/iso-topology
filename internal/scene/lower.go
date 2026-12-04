@@ -10,6 +10,7 @@ import (
 
 type PartInfo struct {
 	Id                  string
+	ParentID            string // authored container identity; substrates support child captions
 	Shape               string // v1.6.3 — needed by shape-aware anchor refinement
 	W, D, H             float64
 	OffWX, OffWY, OffWZ float64

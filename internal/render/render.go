@@ -98,6 +98,7 @@ func RenderCompositeWithVisibility(n *model.Node, theme *model.Theme, canvas *mo
 	depthSorted := canvas != nil && canvas.DepthSort
 
 	infos := make([]scenepkg.PartInfo, len(flat))
+	captionTree := &model.Document{Nodes: map[string]*model.Node{"scene": n}}
 	glowPad := 0.0
 
 	parts := make([]iso25d.CompositePart, 0, len(flat))
@@ -197,7 +198,7 @@ func RenderCompositeWithVisibility(n *model.Node, theme *model.Theme, canvas *mo
 			body = &resolvedBody
 		}
 		infos[i] = scenepkg.PartInfo{
-			Id: infoID, Shape: strings.ToLower(strings.TrimSpace(shape)),
+			Id: infoID, ParentID: scenepkg.ParentOf(captionTree, strings.Split(infoID, "~")[0]), Shape: strings.ToLower(strings.TrimSpace(shape)),
 			W: w, D: d, H: h, OffWX: ox, OffWY: oy, OffWZ: oz,
 			ScreenLabel: screenLabel, LabelBg: labelBg, LabelBorder: labelBorder,
 			LabelColor: labelColor, LabelFamily: labelFamily, LabelWeight: labelWeight,
@@ -218,7 +219,7 @@ func RenderCompositeWithVisibility(n *model.Node, theme *model.Theme, canvas *mo
 	//   2. canvas-bg last  (will end up at the very top of doc order
 	//                       = painted first = furthest back)
 	var connRects []geometry.ScreenRect
-	protection := routing.ScreenLabelProtection{Uncertain: len(anns) > 0 || len(n.Annotations) > 0}
+	protection := routing.ScreenLabelProtection{ModelPrecise: scenepkg.HasModelAppearance(n), ModelUncertain: len(anns) > 0 || len(n.Annotations) > 0, Uncertain: len(anns) > 0 || len(n.Annotations) > 0}
 	var labelProtection *routing.ScreenLabelProtection
 	for _, p := range infos {
 		if p.ScreenLabel != "" {
@@ -226,7 +227,7 @@ func RenderCompositeWithVisibility(n *model.Node, theme *model.Theme, canvas *mo
 			break
 		}
 	}
-	if labelProtection != nil && !protection.Uncertain {
+	if labelProtection != nil && (!protection.Uncertain || protection.ModelPrecise) {
 		protection.Prepare = func(p *routing.ScreenLabelProtection) { routing.ProtectScreenLabelContent(parts, infos, p) }
 	}
 	if len(n.Connectors) > 0 {

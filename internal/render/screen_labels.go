@@ -48,6 +48,27 @@ func injectScreenLabelsProtected(svg string, infos []scene.PartInfo, extraObstac
 	obstacles := append(append([]geometry.ScreenRect(nil), partRects...), extraObstacles...)
 	var placed []geometry.ScreenRect
 
+	byID := make(map[string]scene.PartInfo, len(infos))
+	for _, p := range infos {
+		if p.Id != "" {
+			byID[p.Id] = p
+		}
+	}
+	// Prepare optional content envelopes before using precise model placement.
+	// Unsupported visual effects keep the conservative fallback.
+	if protection.ModelPrecise && protection.Prepare != nil {
+		protection.Prepare(&protection)
+		protection.Prepare = nil
+	}
+	protection.ModelPrecise = protection.ModelPrecise && !protection.ModelUncertain
+	regions := make([]geometry.ScreenRegion, len(infos))
+	if protection.ModelPrecise {
+		for i, p := range infos {
+			if p.Id != "" {
+				regions[i] = routing.PartBodyRegion(p, tx, ty)
+			}
+		}
+	}
 	var placements []routing.ScreenLabelPlacement
 	for i, p := range infos {
 		if p.ScreenLabel == "" {
@@ -77,8 +98,20 @@ func injectScreenLabelsProtected(svg string, infos []scene.PartInfo, extraObstac
 		// Bound-font chips reserve their full measured area, including clearance
 		// from their own projected body. Legacy estimates retain the existing
 		// hanging-caption policy for the owning part.
+		// A containing tray is the floor the node stands on, not an obstacle
+		// that should eject its caption from the entire group. Keep sibling
+		// trays, actual node bodies, group captions and settled text protected.
+		supports := map[string]bool{}
+		if p.Shape == "model" {
+			for parent := p.ParentID; parent != "" && !supports[parent]; parent = byID[parent].ParentID {
+				supports[parent] = true
+			}
+		}
 		others := make([]geometry.ScreenRect, 0, len(obstacles))
 		for j, o := range obstacles {
+			if j < len(infos) && infos[j].IsSubstrate && supports[infos[j].Id] {
+				continue
+			}
 			if j == i && block.Font == nil {
 				continue
 			}
@@ -87,6 +120,36 @@ func injectScreenLabelsProtected(svg string, infos []scene.PartInfo, extraObstac
 		bx, by := routing.PlaceTextBox(boxW, boxH, partRects[i], cx-boxW/2, baseY, sceneCx, sceneCy, others)
 		if p.Shape == "model" && block.Font != nil {
 			bx, by = routing.PlaceModelCaption(boxW, boxH, partRects[i], cx-boxW/2, baseY, others)
+			if protection.ModelPrecise {
+				blocked := func(box geometry.ScreenRect) bool {
+					if geometry.Collides(box, protection.ModelRects) || routing.ConnectorTextStrokeHits(box, protection.ModelStrokes) {
+						return true
+					}
+					for _, prior := range placements {
+						if box.Intersects(prior.Rect()) {
+							return true
+						}
+					}
+					for j, peer := range infos {
+						if peer.IsSubstrate && supports[peer.Id] {
+							continue
+						}
+						if len(regions[j]) == 0 {
+							if box.Intersects(partRects[j]) {
+								return true
+							}
+							continue
+						}
+						if routing.ModelCaptionBodyHits(box, regions[j]) {
+							return true
+						}
+					}
+					return false
+				}
+				if x, y, ok := routing.PlaceModelCaptionClear(boxW, boxH, partRects[i], cx-boxW/2, baseY, blocked); ok {
+					bx, by = x, y
+				}
+			}
 		}
 		placements = append(placements, routing.ScreenLabelPlacement{Index: i, Block: block, Family: family, Weight: weight, X: bx, Y: by, Preferred: bx == cx-boxW/2 && by == baseY})
 		obstacles = append(obstacles, geometry.ScreenRect{X0: bx, Y0: by, X1: bx + boxW, Y1: by + boxH})

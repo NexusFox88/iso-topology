@@ -121,3 +121,80 @@ func PlaceModelCaption(w, h float64, owner geometry.ScreenRect, prefX, prefY flo
 	}
 	return bx, by
 }
+
+// PlaceModelCaptionClear searches locally against producer-supplied geometry.
+// Diagonal connector AABBs are not clearance evidence: a long diagonal can
+// otherwise reserve almost an entire group. The caller supplies actual strokes
+// and bodies; a bounded search falls back to the conservative legacy placement.
+func PlaceModelCaptionClear(w, h float64, owner geometry.ScreenRect, prefX, prefY float64, blocked func(geometry.ScreenRect) bool) (float64, float64, bool) {
+	pref := geometry.ScreenRect{X0: prefX, Y0: prefY, X1: prefX + w, Y1: prefY + h}
+	if !blocked(pref) {
+		return prefX, prefY, true
+	}
+	bx, by, best := 0., 0., math.Inf(1)
+	for _, gap := range []float64{10, 18, 26, 42, 66, 98} {
+		for _, d := range [][2]float64{{0, 1}, {1, 0}, {-1, 0}, {0, -1}} {
+			x, y := owner.Cx()-w/2, owner.Cy()-h/2
+			switch {
+			case d[1] > 0:
+				y = owner.Y1 + gap
+			case d[1] < 0:
+				y = owner.Y0 - gap - h
+			case d[0] > 0:
+				x = owner.X1 + gap
+			default:
+				x = owner.X0 - gap - w
+			}
+			for _, shift := range []float64{0, -16, 16, -32, 32, -64, 64} {
+				px, py := x+d[1]*shift, y+d[0]*shift
+				box := geometry.ScreenRect{X0: px, Y0: py, X1: px + w, Y1: py + h}
+				score := math.Hypot(box.Cx()-owner.Cx(), box.Cy()-owner.Cy())
+				if score >= best || blocked(box) {
+					continue
+				}
+				bx, by, best = px, py, score
+			}
+		}
+	}
+	return bx, by, !math.IsInf(best, 1)
+}
+
+// ModelCaptionBodyHits uses union faces, preserving the empty corners of an
+// isometric footprint. A box is blocked by polygon interior or boundary ink.
+func ModelCaptionBodyHits(box geometry.ScreenRect, region geometry.ScreenRegion) bool {
+	for _, poly := range region {
+		if len(poly) < 3 {
+			continue
+		}
+		bounds := geometry.ScreenRect{X0: poly[0][0], Y0: poly[0][1], X1: poly[0][0], Y1: poly[0][1]}
+		for _, p := range poly {
+			bounds.X0 = math.Min(bounds.X0, p[0])
+			bounds.Y0 = math.Min(bounds.Y0, p[1])
+			bounds.X1 = math.Max(bounds.X1, p[0])
+			bounds.Y1 = math.Max(bounds.Y1, p[1])
+		}
+		bounds.X0 -= 1.5
+		bounds.Y0 -= 1.5
+		bounds.X1 += 1.5
+		bounds.Y1 += 1.5
+		if !box.Intersects(bounds) {
+			continue
+		}
+		for _, p := range poly {
+			if p[0] >= box.X0 && p[0] <= box.X1 && p[1] >= box.Y0 && p[1] <= box.Y1 {
+				return true
+			}
+		}
+		for _, p := range [][2]float64{{box.X0, box.Y0}, {box.X1, box.Y0}, {box.X1, box.Y1}, {box.X0, box.Y1}} {
+			if geometry.PolygonContains(p, poly) {
+				return true
+			}
+		}
+		for j, a := range poly {
+			if ConnectorTextStrokeHits(box, []ConnectorTextStroke{{A: a, B: poly[(j+1)%len(poly)], Radius: 1.5}}) {
+				return true
+			}
+		}
+	}
+	return false
+}

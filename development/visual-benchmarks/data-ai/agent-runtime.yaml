@@ -1,0 +1,90 @@
+# Conceptual reference architecture, not a claim about a vendor deployment.
+# No authored coordinates, port anchors or edge waypoints.
+canvas: {background: "#FAFAF7", padding: 52}
+theme: {use: technical}
+nodes:
+  scene:
+    shape: composite
+    layout: {mode: auto}
+    parts:
+      - id: entry
+        shape: group
+        label: "01 / Entry & control"
+        layout: {mode: auto, gap: 1.4, padding: 1.2}
+        style:
+          palette: {top: "#E8EDEB", left: "#D2D9D5", right: "#DEE3DF"}
+        parts:
+          - {id: api, shape: hexprism, label: "Session gateway"}
+          - {id: identity, shape: hexprism, label: "Identity + scopes"}
+          - {id: planner, shape: rectangle, label: "Task planner"}
+          - {id: policy, shape: hexprism, label: "Policy gate"}
+      - id: execution
+        shape: group
+        label: "02 / Durable execution"
+        layout: {mode: auto, gap: 1.4, padding: 1.2}
+        style:
+          palette: {top: "#E7EBF0", left: "#D2D9D5", right: "#DEE3DF"}
+        parts:
+          - {id: scheduler, shape: rectangle, label: "Workflow scheduler"}
+          - {id: journal, shape: cylinder, label: "Execution journal"}
+          - {id: queue, shape: array1d, label: "Task queue"}
+          - {id: workers, shape: rectangle, label: "Agent workers"}
+      - id: tools
+        shape: group
+        label: "03 / Sandboxed tools"
+        layout: {mode: auto, gap: 1.4, padding: 1.2}
+        style:
+          palette: {top: "#F0ECE3", left: "#D2D9D5", right: "#DEE3DF"}
+        parts:
+          - {id: sandbox, shape: rectangle, label: "Isolated sandbox"}
+          - {id: search, shape: rectangle, label: "Search adapter"}
+          - {id: code, shape: rectangle, label: "Code runner"}
+          - {id: business, shape: rectangle, label: "Business systems"}
+      - id: context
+        shape: group
+        label: "04 / Context & models"
+        layout: {mode: auto, gap: 1.4, padding: 1.2}
+        style:
+          palette: {top: "#E8EEE8", left: "#D2D9D5", right: "#DEE3DF"}
+        parts:
+          - {id: memory, shape: cylinder, label: "Session memory"}
+          - {id: knowledge, shape: cylinder, label: "Knowledge index"}
+          - {id: router, shape: hexprism, label: "Model router"}
+          - {id: inference, shape: rectangle, label: "Inference endpoints"}
+      - id: oversight
+        shape: group
+        label: "05 / Human oversight"
+        layout: {mode: auto, gap: 1.4, padding: 1.2}
+        style:
+          palette: {top: "#ECE9E5", left: "#D2D9D5", right: "#DEE3DF"}
+        parts:
+          - {id: approval, shape: rectangle, label: "Approval inbox"}
+          - {id: artifacts, shape: cylinder, label: "Artifact store"}
+          - {id: trace, shape: cylinder, label: "Execution traces"}
+          - {id: eval, shape: rectangle, label: "Task evaluation"}
+    connectors:
+      - {from: api, to: identity, routing: orthogonal, arrow: triangle}
+      - {from: identity, to: planner, routing: orthogonal, arrow: triangle}
+      - {from: planner, to: policy, routing: orthogonal, arrow: triangle}
+      - {from: policy, to: scheduler, routing: orthogonal, arrow: triangle}
+      - {from: scheduler, to: journal, routing: orthogonal, arrow: triangle, label: "checkpoint"}
+      - {from: scheduler, to: queue, routing: orthogonal, arrow: triangle}
+      - {from: queue, to: workers, routing: orthogonal, arrow: triangle}
+      - {from: workers, to: memory, routing: orthogonal, arrow: triangle}
+      - {from: workers, to: router, routing: orthogonal, arrow: triangle}
+      - {from: router, to: inference, routing: orthogonal, arrow: triangle}
+      - {from: workers, to: sandbox, routing: orthogonal, arrow: triangle, label: "scoped tools"}
+      - {from: sandbox, to: search, routing: orthogonal, arrow: triangle}
+      - {from: sandbox, to: code, routing: orthogonal, arrow: triangle}
+      - {from: sandbox, to: business, routing: orthogonal, arrow: triangle}
+      - {from: search, to: knowledge, routing: orthogonal, arrow: triangle}
+      - {from: identity, to: sandbox, routing: orthogonal, arrow: triangle, label: "credentials"}
+      - {from: policy, to: approval, routing: orthogonal, arrow: triangle, label: "requires approval"}
+      - {from: approval, to: scheduler, routing: orthogonal, arrow: triangle, label: "resume", stroke: {color: "#887357", width: 1.3, dash: "5 4"}}
+      - {from: workers, to: artifacts, routing: orthogonal, arrow: triangle}
+      - {from: workers, to: trace, routing: orthogonal, arrow: triangle}
+      - {from: journal, to: trace, routing: orthogonal, arrow: triangle}
+      - {from: artifacts, to: eval, routing: orthogonal, arrow: triangle}
+      - {from: trace, to: eval, routing: orthogonal, arrow: triangle}
+      - {from: eval, to: planner, routing: orthogonal, arrow: triangle, label: "feedback", stroke: {color: "#887357", width: 1.3, dash: "5 4"}}
+      - {from: journal, to: scheduler, routing: orthogonal, arrow: triangle, label: "recover", stroke: {color: "#887357", width: 1.3, dash: "5 4"}}

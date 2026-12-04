@@ -118,3 +118,13 @@ Documentation topology images are generated from the manifest in
 images when changing routes or examples. The docs gate checks source provenance
 and pixel visibility; golden equality alone is not visual acceptance. Keep
 historical evaluation evidence immutable and classify screenshots separately.
+
+## Optional advanced node appearances
+
+Forma-backed node appearances are an explicit opt-in visual capability. Do not
+automatically replace ordinary nodes, alter existing default styling, or change
+ordinary layout/routing behavior as a side effect of this integration. Product
+UI calls this capability “node appearance”; users need not understand Forma.
+Use demanding Data + AI architectures with cross-group dependencies, fan-out,
+fan-in, feedback cycles and incremental edits as visual acceptance cases. Small
+smoke tests remain useful but do not establish visual quality.
