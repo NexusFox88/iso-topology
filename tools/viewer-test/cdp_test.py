@@ -511,6 +511,45 @@ release();await request;return srcEl.value===newer&&!document.getElementById('de
 finally{window.fetch=originalFetch;closeDetail();srcEl.value=before;setDirty(true);await rerender();}})()
 """))
 
+# D2 appearance operations use the same dialog without unsupported YAML fields.
+d2_path = os.path.join(workspace.name, "appearance.d2")
+d2_source = "# preserve D2 architecture\napi: API\ndb: {shape: cylinder}\napi -> db: query\n"
+with open(d2_path, "w") as f:
+    f.write(d2_source)
+d2_port = unused_port()
+d2_server = launch([BIN, "serve", d2_path], env={**os.environ, "ISOTOPO_PORT":str(d2_port)}, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+for attempt in range(100):
+    try:
+        urllib.request.urlopen(f"http://localhost:{d2_port}/api/ping", timeout=1).close()
+        break
+    except OSError:
+        time.sleep(.1)
+cdp("Page.navigate", {"url":f"http://localhost:{d2_port}/"})
+for attempt in range(100):
+    if ev("typeof LANG!=='undefined'&&LANG==='d2'&&serverOK&&window.interactionModel?.length===2") is True:
+        break
+    time.sleep(.1)
+check("d2-appearance-apply-undo-save", ev("""
+(async()=>{while(syncing)await new Promise(r=>setTimeout(r,20));
+const before=srcEl.value;await openDetail({kind:'node',key:'api'});
+for(let i=0;i<100&&!detailFields.querySelector('[data-preset=gateway]');i++)await new Promise(r=>setTimeout(r,20));
+const pick=detailFields.querySelector('[data-preset=gateway]');if(!pick)return false;
+const onlySupported=detailFields.querySelectorAll('[data-key]').length===0&&!detailFields.querySelector('.appearance-pane').hidden;
+pick.click();await applyDetail();const applied=srcEl.value;
+const drawn=applied.endsWith(before)&&!!zoomer.querySelector('g[data-part-id=api] image');
+undo();for(let i=0;i<100&&srcEl.value!==before;i++)await new Promise(r=>setTimeout(r,20));
+const restored=srcEl.value===before;redo();
+for(let i=0;i<100&&srcEl.value!==applied;i++)await new Promise(r=>setTimeout(r,20));
+await overwriteFile();return onlySupported&&drawn&&restored&&srcEl.value===applied;})()
+"""))
+cdp("Page.reload")
+for attempt in range(100):
+    if ev("typeof LANG!=='undefined'&&LANG==='d2'&&!!document.querySelector('g[data-part-id=api] image')") is True:
+        break
+    time.sleep(.1)
+check("d2-appearance-reopen", ev("srcEl.value.startsWith('# isotopo-node-appearances: ')&&!!document.querySelector('g[data-part-id=api] image')"))
+d2_server.terminate()
+
 project_server.terminate()
 
 ws.close(); proc.terminate()

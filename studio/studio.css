@@ -202,6 +202,7 @@ circle.seg-handle:hover{r:7;opacity:1;}
 .df-tab:hover{background:var(--accent-soft);color:var(--accent-deep);}
 .df-tab.on{background:var(--accent);color:#fff;}
 .df-panes{flex:1;min-width:0;overflow-y:auto;padding:15px 18px;}
+.df-single-pane>.df-rail{display:none;}
 .df-pane{display:flex;flex-direction:column;gap:12px;}
 .df-pane[hidden]{display:none;}
 .df-row{display:flex;flex-direction:column;gap:3px;}

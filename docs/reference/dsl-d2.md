@@ -176,3 +176,23 @@ feed it to `isotopo render` to get the standalone iso of just that
 proxy. Useful for building icon libraries from a generated topology.
 
 See [OUTPUTS.md](../reference/output-layout.md) for the full output layout.
+
+
+## Optional node appearances
+
+Ordinary D2 rendering keeps its existing shapes. To explicitly apply a reusable
+model to one node, choose **Node appearance** in local Studio or run:
+
+```bash
+isotopo appearance apply --node api --preset gateway --output styled.d2 scene.d2
+isotopo render styled.d2 ./out
+```
+
+Use the complete qualified ID for a nested node, such as `platform.api`.
+Node IDs, labels, relationships and authored D2 text stay intact. The portable
+resource record is a leading `# isotopo-node-appearances:` comment; keep it with
+the source when sharing. It is validated on load, requires no network to render,
+and is carried by `.isotopo.json` projects. Other D2 tools ignore this comment
+and render the basic D2 shapes. Resetting an appearance retains reusable assets;
+a reference to a removed node stays dormant so undo can restore its appearance.
+Containers and text-only nodes do not accept a solid model appearance.

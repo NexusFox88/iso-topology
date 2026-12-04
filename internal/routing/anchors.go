@@ -2,9 +2,9 @@ package routing
 
 import (
 	"math"
-	"strings"
 
 	"github.com/NexusFox88/iso-topology/internal/geometry"
+	model "github.com/NexusFox88/iso-topology/internal/model"
 	"github.com/NexusFox88/iso-topology/internal/scene"
 	"github.com/NexusFox88/iso-topology/iso25d"
 )
@@ -34,11 +34,12 @@ func NewAnchorResolver(infos []scene.PartInfo, tx, ty float64) *AnchorResolver {
 // Parse splits "partID.anchor" into (id, anchor). Bare "partID" defaults to
 // "top-mid".
 func (ar *AnchorResolver) Parse(ref string) (id, anchor string) {
-	dot := strings.Index(ref, ".")
-	if dot < 0 {
-		return ref, "top-mid"
+	var explicit bool
+	id, anchor, explicit = model.SplitConnectorRef(ref)
+	if !explicit {
+		anchor = "top-mid"
 	}
-	return ref[:dot], ref[dot+1:]
+	return
 }
 
 // World returns the iso-world anchor coords for ref = "partID" or
@@ -194,10 +195,11 @@ func (ar *AnchorResolver) SideKey(ref string) string {
 // 24-unit stub and double back, and every spoke into a hub converged on one
 // point.
 func (ar *AnchorResolver) Auto(ref, otherRef string) string {
-	if strings.Contains(ref, ".") {
+	id, _, explicit := model.SplitConnectorRef(ref)
+	if explicit {
 		return ref
 	}
-	p, ok := ar.ByID[ref]
+	p, ok := ar.ByID[id]
 	if !ok {
 		return ref
 	}
@@ -226,7 +228,8 @@ func (ar *AnchorResolver) Auto(ref, otherRef string) string {
 // rather than starting at the nested part's interior position and crossing
 // sibling parts. Only the source is promoted, not the destination.
 func (ar *AnchorResolver) PromoteToContainer(ref, otherRef string) string {
-	if ar.ParentOf == nil || strings.Contains(ref, ".") {
+	_, _, explicit := model.SplitConnectorRef(ref)
+	if ar.ParentOf == nil || explicit {
 		return ref
 	}
 	id, _ := ar.Parse(ref)
@@ -247,20 +250,20 @@ func (ar *AnchorResolver) PromoteToContainer(ref, otherRef string) string {
 	}
 	o, ok2 := ar.ByID[oid]
 	if !ok2 {
-		return parentID
+		return model.ConnectorRef(parentID, "")
 	}
 	dx := (o.OffWX + o.W/2) - (p.OffWX + p.W/2)
 	dy := (o.OffWY + o.D/2) - (p.OffWY + p.D/2)
 	if math.Abs(dx) >= math.Abs(dy) {
 		if dx >= 0 {
-			return parentID + ".right"
+			return model.ConnectorRef(parentID, "right")
 		}
-		return parentID + ".left"
+		return model.ConnectorRef(parentID, "left")
 	}
 	if dy >= 0 {
-		return parentID + ".front"
+		return model.ConnectorRef(parentID, "front")
 	}
-	return parentID + ".back"
+	return model.ConnectorRef(parentID, "back")
 }
 
 // RiserClearance returns a lead-out long enough for the entire vertical

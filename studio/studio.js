@@ -1537,7 +1537,13 @@ async function openDetail(t){
       const fv=k=>{const f=fields.find(x=>x.key===k);return f?f.value:'';};
       detailTitle.textContent=L('edit_edge')+(fv('from')||'?')+' → '+(fv('to')||'?');
     }
-    if(!fields.length){
+    if(LANG==='d2'&&data.appearance_editable){
+      detailFields.innerHTML='<div class="df-tabs df-single-pane"><div class="df-rail"></div><div class="df-panes"></div></div>';
+      insertAppearancePane(data.appearance,generation);
+      const pane=detailFields.querySelector('.appearance-pane'),tab=detailFields.querySelector('[data-tab="appearance"]');
+      pane.hidden=false;tab.classList.add('active');
+      wireDetailInputs();
+    }else if(!fields.length){
       detailFields.innerHTML='<div class="df-desc" style="padding:8px 0">'+L('no_fields')+'</div>';
     }else{
       detailFields.innerHTML=renderFields(fields);

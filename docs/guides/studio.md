@@ -58,12 +58,17 @@ built-in model, or use **Import GLB model** for a self-contained static model
 (up to 8 MiB). Press **Update** to apply the appearance together with any other
 property edits. An invalid model leaves the previous diagram intact.
 
-The model resource is embedded in the YAML/JSON source and travels with a
+The model resource is embedded in the diagram source and travels with a
 portable project. Reopening and rendering saved models work offline. Undo/redo
 restores the corresponding appearance; **Use basic shape** restores the node's
 ordinary shape without deleting resources used by other nodes. Labels and
 connections remain diagram elements rather than text or arrows baked into a model.
-This appearance editor currently supports YAML/JSON nodes, not D2 source or containers.
+Appearance selection supports YAML, JSON and D2 atomic nodes. Containers keep
+their ordinary group rendering. In D2, the dialog offers appearance operations;
+edit architecture labels and relationships in the D2 source editor. Resources
+are stored in a leading D2 comment, leaving the authored architecture unchanged.
+Keep that comment when copying the complete source; other D2 tools ignore the
+resources and show the basic shapes.
 
 For a custom shape, expand **Describe a custom shape** and copy the request to
 an Agent connected to iso-topology. The Agent handles the modeling recipe through

@@ -2,6 +2,7 @@ package routing
 
 import (
 	"github.com/NexusFox88/iso-topology/internal/geometry"
+	"github.com/NexusFox88/iso-topology/internal/scene"
 	"github.com/NexusFox88/iso-topology/iso25d"
 	"testing"
 )
@@ -61,5 +62,28 @@ func TestModelCaptionProtectionAllowsClippedDetails(t *testing.T) {
 	ProtectScreenLabelContent([]iso25d.CompositePart{p}, nil, &protection)
 	if !protection.ModelUncertain {
 		t.Fatal("unbounded effect was ignored")
+	}
+}
+
+func TestModelCaptionKeepsLegacyFontEnvelopeLocal(t *testing.T) {
+	parts := []iso25d.CompositePart{{Shape: "rectangle", Opts: iso25d.ConvertOpts{Width: 160, Depth: 100, Height: 30, Label: "Legacy label"}}}
+	infos := []scene.PartInfo{{Id: "peer", Shape: "rectangle", W: 160, D: 100, H: 30}}
+	protection := ScreenLabelProtection{ModelPrecise: true}
+	ProtectScreenLabelContent(parts, infos, &protection)
+	if !protection.Uncertain || protection.ModelUncertain {
+		t.Fatal("legacy uncertainty escaped its producer")
+	}
+	bounds := PartScreenRects(infos)[0]
+	found := false
+	for _, r := range protection.ModelRects {
+		found = found || r == bounds
+	}
+	if !found {
+		t.Fatal("unknown font lost its conservative body envelope")
+	}
+	protection = ScreenLabelProtection{ModelPrecise: true}
+	ProtectScreenLabelContent(parts, nil, &protection)
+	if !protection.ModelUncertain {
+		t.Fatal("missing producer bounds did not fall back")
 	}
 }

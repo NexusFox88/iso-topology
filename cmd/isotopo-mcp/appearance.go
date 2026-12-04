@@ -21,8 +21,8 @@ func appearanceTool() map[string]any {
 		"recipe":     map[string]any{"type": "string", "maxLength": nodecraft.MaxRecipeBytes, "description": "Agent-authored custom modeling recipe; use list for syntax. Do not ask the user to write it."},
 		"asset_file": map[string]any{"type": "string", "description": "Previously created asset JSON file. Reuse this instead of regenerating."},
 		"name":       map[string]any{"type": "string", "maxLength": 256},
-		"dsl":        map[string]any{"type": "string", "description": "YAML or JSON diagram source for apply/reset."},
-		"format":     map[string]any{"type": "string", "enum": []string{"yaml", "json"}},
+		"dsl":        map[string]any{"type": "string", "description": "YAML, JSON or D2 diagram source for apply/reset."},
+		"format":     map[string]any{"type": "string", "enum": []string{"yaml", "json", "d2"}},
 		"node":       map[string]any{"type": "string", "description": "Target node ID for apply/reset."},
 		"output_dir": map[string]any{"type": "string", "description": "Output artifact directory; existing input files are not rewritten."},
 		"previous":   map[string]any{"type": "object", "description": "Exact layout_state from the last accepted diagram, to preserve placement."},
@@ -52,8 +52,8 @@ func callAppearance(raw json.RawMessage) (string, bool) {
 	if a.Format == "" {
 		a.Format = "yaml"
 	}
-	if a.Format != "yaml" && a.Format != "json" {
-		return fail(fmt.Errorf("appearance projects require YAML or JSON source"))
+	if a.Format != "yaml" && a.Format != "json" && a.Format != "d2" {
+		return fail(fmt.Errorf("appearance projects require YAML, JSON or D2 source"))
 	}
 	count := 0
 	for _, s := range []string{a.Preset, a.Recipe, a.AssetFile} {

@@ -104,10 +104,7 @@ func arrangeAuto(parts []*model.CompositePart, conns []*model.Connector, lay *mo
 	}
 
 	target := func(ref string) string {
-		if d := strings.IndexByte(ref, '.'); d >= 0 {
-			return ref[:d]
-		}
-		return ref
+		return model.ConnectorTarget(ref)
 	}
 	indeg := map[string]int{}
 	adj := map[string][]string{}

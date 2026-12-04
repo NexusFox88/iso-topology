@@ -39,7 +39,8 @@ func (p ScreenLabelPlacement) Rect() geometry.ScreenRect {
 
 func ProtectScreenLabelContent(parts []iso25d.CompositePart, infos []scene.PartInfo, protection *ScreenLabelProtection) {
 	tx, ty := scene.PartsScreenOrigin(infos)
-	for _, p := range parts {
+	partRects := PartScreenRects(infos)
+	for index, p := range parts {
 		o := p.Opts
 		// These surfaces contain unmeasured text or unbounded visual effects.
 		// Keep the established layout until those producers supply envelopes.
@@ -56,7 +57,17 @@ func ProtectScreenLabelContent(parts []iso25d.CompositePart, infos []scene.PartI
 		protection.ModelUncertain = protection.ModelUncertain || modelUnknown
 		content := iso25d.ShapeContent(p.Shape, o)
 		protection.Uncertain = protection.Uncertain || content.EstimatedText
-		protection.ModelUncertain = protection.ModelUncertain || content.EstimatedText
+		// Keep an unbound-font producer's conservative envelope locally.
+		// It must not turn an unrelated, text-free tray or long connector
+		// into a full rectangular obstacle for every model caption.
+		// Missing producer geometry still requires the global fallback.
+		if content.EstimatedText {
+			if index < len(partRects) {
+				protection.ModelRects = append(protection.ModelRects, partRects[index])
+			} else {
+				protection.ModelUncertain = true
+			}
+		}
 		ox, oy := geometry.ProjectIso(p.OffWX, p.OffWY, p.OffWZ)
 		add := func(points [][2]float64, margin float64) {
 			if len(points) == 0 {

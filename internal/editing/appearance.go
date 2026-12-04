@@ -13,7 +13,7 @@ import (
 // resource or a partially changed reference. Old assets stay available for undo.
 func applyAppearance(format string, src []byte, op EditOp) ([]byte, error) {
 	if format == "d2" {
-		return src, fmt.Errorf("node appearances require a YAML or JSON project source")
+		return applyD2Appearance(src, op)
 	}
 	if op.ID == "" {
 		return src, fmt.Errorf("node appearance requires a target")

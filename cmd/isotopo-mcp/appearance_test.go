@@ -63,3 +63,24 @@ func TestAppearanceAgentPortableLoop(t *testing.T) {
 		t.Fatalf("reset lost reusable resources: %v", err)
 	}
 }
+
+func TestAppearanceAgentD2Project(t *testing.T) {
+	dir := t.TempDir()
+	source := "# Agent D2 architecture\napi: API\napi -> db\n"
+	args, _ := json.Marshal(map[string]any{"action": "apply", "preset": "gateway", "dsl": source, "format": "d2", "node": "api", "output_dir": dir})
+	result, failed := callAppearance(args)
+	if failed {
+		t.Fatal(result)
+	}
+	data, err := os.ReadFile(filepath.Join(dir, "project.isotopo.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	p, err := iso.ParseDesignProject(data)
+	if err != nil || p.Format != "d2" || !strings.HasSuffix(p.Source, source) {
+		t.Fatal("MCP lost D2 source", err)
+	}
+	if !strings.HasPrefix(p.Source, "# isotopo-node-appearances: ") {
+		t.Fatal("missing portable model")
+	}
+}

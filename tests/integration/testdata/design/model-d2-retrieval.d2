@@ -1,0 +1,33 @@
+# Streaming retrieval system; architecture remains standard D2.
+direction: right
+knowledge: {
+ documents: Documents
+ events: Change stream
+ parser: Parse and chunk
+ embedding: Embedding workers
+ documents -> parser
+ events -> parser
+ parser -> embedding
+}
+retrieval: {
+ vector: {label: Vector index; shape: cylinder}
+ keyword: {label: Keyword index; shape: cylinder}
+ merge: Hybrid retrieval
+ ranker: Reranker
+ vector -> merge
+ keyword -> merge
+ merge -> ranker
+}
+serving: {
+ gateway: Request gateway
+ context: Context builder
+ inference: Inference pool
+ answer: Answer stream
+ gateway -> context
+ context -> inference
+ inference -> answer
+}
+knowledge.embedding -> retrieval.vector
+knowledge.parser -> retrieval.keyword
+serving.gateway -> retrieval.merge: query
+retrieval.ranker -> serving.context: evidence

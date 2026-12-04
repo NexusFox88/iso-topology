@@ -50,10 +50,8 @@ type Issue struct {
 const MaxGeomDim = 1e7
 
 func ConnectorTarget(ref string) string {
-	if dot := strings.Index(ref, "."); dot >= 0 {
-		return ref[:dot]
-	}
-	return ref
+	id, _, _ := SplitConnectorRef(ref)
+	return id
 }
 
 func Contains(haystack []string, needle string) bool {

@@ -108,3 +108,43 @@ func studioAppearanceCatalog(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Content-Type", "application/json")
 	w.Write(appearanceCatalog)
 }
+
+// D2 uses its source editor for architecture fields. Offer only the supported
+// appearance operation, instead of showing YAML controls that cannot be saved.
+func studioD2AppearanceFields(w http.ResponseWriter, source []byte, id string) {
+	doc, err := loadDocument("d2", source)
+	if err != nil {
+		http.Error(w, err.Error(), 422)
+		return
+	}
+	var node *isotopo.CompositePart
+	var walk func([]*isotopo.CompositePart)
+	walk = func(parts []*isotopo.CompositePart) {
+		for _, p := range parts {
+			if p != nil {
+				if p.ID == id {
+					node = p
+				}
+				walk(p.Parts)
+			}
+		}
+	}
+	for _, n := range doc.Nodes {
+		if n != nil {
+			walk(n.Parts)
+		}
+	}
+	if node == nil {
+		http.Error(w, "D2 node not found", 422)
+		return
+	}
+	eligible := len(node.Parts) == 0 && node.Shape != "group" && node.Shape != "boundary" && node.Shape != "composite" && node.Shape != "iso_text" && node.Shape != "title"
+	var current any
+	if node.Appearance != nil {
+		if a, ok := doc.Assets[node.Appearance.Asset]; ok {
+			current = map[string]string{"asset_id": node.Appearance.Asset, "name": a.Name}
+		}
+	}
+	w.Header().Set("Content-Type", "application/json")
+	json.NewEncoder(w).Encode(map[string]any{"fields": []any{}, "appearance_editable": eligible, "appearance": current})
+}

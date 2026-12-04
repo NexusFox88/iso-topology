@@ -37,11 +37,8 @@ func FixedPortSide(name string) (string, bool) {
 }
 
 func IsFixedPortRef(ref string) bool {
-	i := strings.IndexByte(ref, '.')
-	if i < 0 {
-		return false
-	}
-	_, ok := FixedPortSide(ref[i+1:])
+	_, anchor, _ := model.SplitConnectorRef(ref)
+	_, ok := FixedPortSide(anchor)
 	return ok
 }
 
@@ -155,8 +152,8 @@ func PlanPort(r geometry.PlanRect, name string) (ConnectionPort, bool) {
 }
 
 func PlanConnectionPort(r, other geometry.PlanRect, ref string) ConnectionPort {
-	if i := strings.IndexByte(ref, '.'); i >= 0 {
-		if p, ok := PlanPort(r, ref[i+1:]); ok {
+	if _, anchor, _ := model.SplitConnectorRef(ref); anchor != "" {
+		if p, ok := PlanPort(r, anchor); ok {
 			return p
 		}
 	}

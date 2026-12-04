@@ -5018,12 +5018,17 @@ built-in model, or use **Import GLB model** for a self-contained static model
 (up to 8 MiB). Press **Update** to apply the appearance together with any other
 property edits. An invalid model leaves the previous diagram intact.
 
-The model resource is embedded in the YAML/JSON source and travels with a
+The model resource is embedded in the diagram source and travels with a
 portable project. Reopening and rendering saved models work offline. Undo/redo
 restores the corresponding appearance; **Use basic shape** restores the node's
 ordinary shape without deleting resources used by other nodes. Labels and
 connections remain diagram elements rather than text or arrows baked into a model.
-This appearance editor currently supports YAML/JSON nodes, not D2 source or containers.
+Appearance selection supports YAML, JSON and D2 atomic nodes. Containers keep
+their ordinary group rendering. In D2, the dialog offers appearance operations;
+edit architecture labels and relationships in the D2 source editor. Resources
+are stored in a leading D2 comment, leaving the authored architecture unchanged.
+Keep that comment when copying the complete source; other D2 tools ignore the
+resources and show the basic shapes.
 
 For a custom shape, expand **Describe a custom shape** and copy the request to
 an Agent connected to iso-topology. The Agent handles the modeling recipe through
@@ -7150,6 +7155,26 @@ feed it to `isotopo render` to get the standalone iso of just that
 proxy. Useful for building icon libraries from a generated topology.
 
 See [OUTPUTS.md](../reference/output-layout.md) for the full output layout.
+
+
+## Optional node appearances
+
+Ordinary D2 rendering keeps its existing shapes. To explicitly apply a reusable
+model to one node, choose **Node appearance** in local Studio or run:
+
+```bash
+isotopo appearance apply --node api --preset gateway --output styled.d2 scene.d2
+isotopo render styled.d2 ./out
+```
+
+Use the complete qualified ID for a nested node, such as `platform.api`.
+Node IDs, labels, relationships and authored D2 text stay intact. The portable
+resource record is a leading `# isotopo-node-appearances:` comment; keep it with
+the source when sharing. It is validated on load, requires no network to render,
+and is carried by `.isotopo.json` projects. Other D2 tools ignore this comment
+and render the basic D2 shapes. Resetting an appearance retains reusable assets;
+a reference to a removed node stays dormant so undo can restore its appearance.
+Containers and text-only nodes do not accept a solid model appearance.
 
 ---
 
@@ -9490,7 +9515,7 @@ isotopo serve out/project.isotopo.json
 
 在本地 Studio 中双击节点，打开「节点造型」。选择内置造型，或导入不超过 8 MiB 的静态 GLB 模型，再按「更新」。造型与其他属性修改一次提交；无效模型不会覆盖原图。
 
-模型资源嵌入 YAML/JSON 源码，随项目一起保存。已保存的模型可离线重开和渲染，撤销、重做会恢复对应造型。「恢复基础形状」保留可复用的资源，避免删除其他节点正在使用的模型。标签和连线仍是独立的图表元素。当前造型编辑支持 YAML/JSON 节点，不支持 D2 源码或容器节点。
+模型资源嵌入图表源码，随项目一起保存。已保存的模型可离线重开和渲染，撤销、重做会恢复对应造型。「恢复基础形状」保留可复用的资源，避免删除其他节点正在使用的模型。标签和连线仍是独立的图表元素。造型编辑支持 YAML、JSON 和 D2 的实体节点；容器继续使用原有分组外观。D2 的详情面板只提供造型操作，标签和关系仍在源码编辑器中修改。D2 资源保存在文件开头的注释中，原有架构语句保持不变；复制完整源码时应保留该注释。其他 D2 工具会忽略资源并显示基础形状。
 
 需要定制造型时，展开「描述自定义造型」，把要求复制给已连接 iso-topology 的 Agent。Agent 通过 `iso_node_appearance` 处理建模过程；这个文本框本身不会调用 AI 服务。用户无需安装或学习另一个建模工具。
 

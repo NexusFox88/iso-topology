@@ -57,7 +57,7 @@ func appearanceCommand(args []string) error {
 		return fmt.Errorf("appearance build requires a preset, recipe or asset and no source argument")
 	}
 	if args[0] == "apply" && (fs.NArg() != 1 || *id == "") {
-		return fmt.Errorf("usage: isotopo appearance apply --node ID --preset NAME [--output file] <source.yaml|source.json|project.isotopo.json>")
+		return fmt.Errorf("usage: isotopo appearance apply --node ID --preset NAME [--output file] <source.yaml|source.json|source.d2|project.isotopo.json>")
 	}
 	var a meshasset.Asset
 	var err error

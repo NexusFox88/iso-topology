@@ -88,3 +88,52 @@ func TestStudioAppearancePortableAtomicEdit(t *testing.T) {
 		t.Fatal("reset lost reusable asset or failed to reset")
 	}
 }
+
+func TestStudioD2AppearanceSaveAndReopen(t *testing.T) {
+	const source = "# architecture remains D2\napi: API\ndb: {shape: cylinder}\napi -> db: query\n"
+	path := filepath.Join(t.TempDir(), "architecture.d2")
+	if err := os.WriteFile(path, []byte(source), 0600); err != nil {
+		t.Fatal(err)
+	}
+	handler, err := studioHandler(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	fields := httptest.NewRecorder()
+	handler.ServeHTTP(fields, httptest.NewRequest("POST", "/api/fields?kind=node&id=api", strings.NewReader(source)))
+	if fields.Code != 200 || !strings.Contains(fields.Body.String(), `"appearance_editable":true`) {
+		t.Fatal(fields.Code, fields.Body.String())
+	}
+	request, _ := json.Marshal(map[string]any{"source": source, "appearance": appearanceChange{Node: "api", Preset: "vector-index"}})
+	applied := httptest.NewRecorder()
+	handler.ServeHTTP(applied, httptest.NewRequest("POST", "/api/appearance", bytes.NewReader(request)))
+	if applied.Code != 200 {
+		t.Fatal(applied.Code, applied.Body.String())
+	}
+	var result struct {
+		Source string `json:"yaml"`
+		SVG    string `json:"svg"`
+	}
+	json.Unmarshal(applied.Body.Bytes(), &result)
+	if !strings.HasSuffix(result.Source, source) || !strings.Contains(result.SVG, "data:image/png;base64,") {
+		t.Fatal("D2 appearance did not render")
+	}
+	disk, _ := os.ReadFile(path)
+	if string(disk) != source {
+		t.Fatal("preview wrote source")
+	}
+	saved := httptest.NewRecorder()
+	handler.ServeHTTP(saved, httptest.NewRequest("POST", "/api/save", strings.NewReader(result.Source)))
+	if saved.Code != 200 {
+		t.Fatal(saved.Code, saved.Body.String())
+	}
+	handler, err = studioHandler(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	reopened := httptest.NewRecorder()
+	handler.ServeHTTP(reopened, httptest.NewRequest("GET", "/topology.svg", nil))
+	if reopened.Code != 200 || reopened.Body.String() != result.SVG {
+		t.Fatal("D2 appearance changed after reopen")
+	}
+}

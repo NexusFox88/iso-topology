@@ -334,6 +334,10 @@ func studioHandler(in string) (http.Handler, error) {
 		}
 		q := r.URL.Query()
 		ci, _ := strconv.Atoi(q.Get("ci"))
+		if sourceLang == "d2" && q.Get("kind") == "node" {
+			studioD2AppearanceFields(w, body, q.Get("id"))
+			return
+		}
 		fields, ferr := isotopo.Fields(sourceLang, body, q.Get("kind"), q.Get("id"), ci)
 		if options := studioDesignOptions(r); options != nil {
 			doc, e := loadDocument(sourceLang, body)
