@@ -64,7 +64,7 @@ If your README lives in another folder, adjust the relative image path according
 
 ## 4. Keep the next change editable
 
-Return to the playground, choose **Open YAML**, and select your saved
+Return to the playground, choose **Open file**, and select your saved
 `architecture.yaml`. Change a label or connection, export again, and replace the
 two files in your repository. Keeping the YAML is what makes the next revision
 editable; uploading the SVG alone does not restore the source.
@@ -75,11 +75,13 @@ For a local editor, [install the CLI](/getting-started/01-install), then run:
 isotopo serve docs/architecture.yaml
 ```
 
-To reproduce the readable SVG export from the same source:
+For a fresh automatic composition from architecture-only YAML (v0.18.0 or newer):
 
 ```bash
-isotopo render --readable docs/architecture.yaml ./out
+isotopo design docs/architecture.yaml ./out
 ```
+
+For the exact edited layout, also download **Save project** and open `architecture.isotopo.json` in Studio. The project stores source and layout state together; YAML alone starts a fresh composition.
 
 Copy `out/topology.svg` to `docs/architecture.svg`. For ongoing maintenance,
 [automate the render in GitHub Actions](#keep-a-readme-diagram-current-with-ci).

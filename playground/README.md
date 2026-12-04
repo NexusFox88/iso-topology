@@ -23,8 +23,8 @@ build, and pages:write/id-token:write for deployment. No API secrets are require
 
 `?example=service&task=readme` opens the existing service starter with a short
 edit/export/README guide. It preserves the default playground and all existing
-example links. Export progress is scoped to the exact source string: changing
-source invalidates the completion marker until that version is downloaded again.
+example links. Export progress is scoped to the current source and SVG: source changes and
+state-only recomposition invalidate completion until the current version is exported.
 The page reports a download being started, not that a file was saved or committed.
 Progress is local to the page; no analytics event or diagram source is uploaded.
 
@@ -33,3 +33,6 @@ from `templates.service.source`. The docs gate checks parity, and the image
 manifest renders its preview. Rebuild both after changing the service starter.
 The end-to-end smoke test opens this task, edits, downloads both artifacts,
 checks README markup, and reopens the exported YAML before making another edit.
+
+Project export/import preserves the separate layout state. Undo, redo and recompose
+share this state; source-only YAML remains portable and starts a fresh composition.

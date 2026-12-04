@@ -151,3 +151,6 @@ textarea{padding:22px 24px;font-size:13px;line-height:1.8}
 .readme-handoff pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:18px;background:#edf1ee;border:1px solid var(--line);border-radius:5px;font:12px/1.7 "SFMono-Regular",Consolas,monospace}
 .readme-handoff .readme-next{grid-column:1/-1;margin:0}
 @media(max-width:800px){.task-guide ol{grid-template-columns:1fr;gap:12px}.task-guide li{padding-top:10px}.delivery{align-items:flex-start;flex-direction:column;gap:16px}.readme-handoff{grid-template-columns:1fr;gap:12px}.delivery .exports{width:100%}.delivery .exports button{flex:1;white-space:normal}}
+
+#open-svg{font-size:12px;color:var(--ink);text-underline-offset:3px}
+#open-svg[aria-disabled="true"]{pointer-events:none;opacity:.45}

@@ -145,7 +145,24 @@
       "svg": "docs/assets/readme-starter.svg",
       "png": [
         "docs/assets/readme-starter.png"
-      ]
+      ],
+      "design": true
+    },
+    {
+      "source": "samples/topology/node-design-system/input.yaml",
+      "svg": "docs/assets/node-design-system.svg",
+      "png": []
+    },
+    {
+      "source": "samples/topology/structured-nodes/input.yaml",
+      "svg": "docs/assets/structured-nodes.svg",
+      "png": []
+    },
+    {
+      "source": "docs/assets/default-design.yaml",
+      "svg": "docs/assets/default-design.svg",
+      "png": [],
+      "design": true
     }
   ],
   "excluded": {
