@@ -233,7 +233,13 @@ func ShapeContent(shape string, o ConvertOpts) ProjectedContent {
 		switch shape {
 		case "iso_text", "title":
 			if text := strings.TrimSpace(b.Label); text != "" {
-				add(contentPlacement{Text: text, FontSize: b.FontSize}, 0, 0, true, 0, textmetrics.NarrowIsoText, "start")
+				if block, ok := measuredIsoText(b); ok {
+					for _, line := range block.Lines {
+						add(contentPlacement{Text: line.Text, Y: line.Baseline, FontSize: b.FontSize, Font: block.Font}, 0, 0, true, 0, textmetrics.NarrowIsoText, "start")
+					}
+				} else {
+					add(contentPlacement{Text: text, FontSize: b.FontSize}, 0, 0, true, 0, textmetrics.NarrowIsoText, "start")
+				}
 			}
 		case "triprism", "hexprism", "octprism", "custom_path":
 			var cr ContentRect

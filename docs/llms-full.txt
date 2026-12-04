@@ -1556,6 +1556,7 @@ description matches your task, imitate its structure, then check
 | [`devtool-pipeline`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/devtool-pipeline/input.yaml) | devtool-pipeline — CI/CD neon. |
 | [`duckdb-handdrawn`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/duckdb-handdrawn/input.yaml) | DuckDB — classic hand-drawn data architecture (sketch / whiteboard feel). |
 | [`eval-route-mixed`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/eval-route-mixed/input.yaml) | eval-route-mixed — WS-E evaluation fixture: one scene that draws all three connector routings (orthogonal / straight / bezier). |
+| [`group-content`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/group-content/input.yaml) | (no header comment) |
 | [`lakehouse-agent`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/lakehouse-agent/input.yaml) | lakehouse-agent — Databricks Lakehouse + LLM agent application architecture. |
 | [`langchain-app`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/langchain-app/input.yaml) | LangChain — typical agent application architecture, in the LangChain visual language: deep navy-black stage, ONE cool-blue glow accent, hairline-bordered … |
 | [`microservice`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/microservice/input.d2) | microservice — minimal .d2 auto-layout path: person → services → database. |
@@ -6837,6 +6838,12 @@ nodes:
 
 A non-composite Node (just `shape: cylinder` etc.) renders a single
 iso element — convenient for sticker-sheet style outputs.
+
+Group captions use the resolved theme font, size and weight for both substrate
+reservation and drawing. Explicit newlines reserve a multiline front strip;
+long captions can widen an automatically sized substrate. Explicit `geom`
+remains an authored constraint. Bound Source Sans Pro captions embed the exact
+measured font; unsupported scripts and custom fonts use estimated bounds.
 
 ## Structured node content
 

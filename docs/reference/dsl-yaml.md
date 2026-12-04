@@ -107,6 +107,12 @@ nodes:
 A non-composite Node (just `shape: cylinder` etc.) renders a single
 iso element — convenient for sticker-sheet style outputs.
 
+Group captions use the resolved theme font, size and weight for both substrate
+reservation and drawing. Explicit newlines reserve a multiline front strip;
+long captions can widen an automatically sized substrate. Explicit `geom`
+remains an authored constraint. Bound Source Sans Pro captions embed the exact
+measured font; unsupported scripts and custom fonts use estimated bounds.
+
 ## Structured node content
 
 Box-family nodes (including `rectangle`, `class`, `code`, and `sql-table`)

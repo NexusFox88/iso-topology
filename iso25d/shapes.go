@@ -144,7 +144,7 @@ func convert2DTo25D(shapeType string, o ConvertOpts, fonts fontResources) string
 	case "iso_text", "title":
 		b := DefaultIsoBox()
 		applyBox(o, &b)
-		return RenderIsoText(b)
+		return renderIsoText(b, fonts)
 
 	// v3.10 — wedge: sloped ramp (back edge at h, front at 0).
 	case "wedge":

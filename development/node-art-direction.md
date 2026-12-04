@@ -102,3 +102,19 @@ reviewed at 960, 576 and 320 px. At 960 px the semantic hierarchy is visible;
 at 576 px side-row text is too small for comfortable reading, and at 320 px it
 is an overview only. This is a capability foundation, not final-size acceptance.
 The final-size/composition work must address that limitation before release.
+
+
+Group captions now share a text contract between automatic substrate sizing,
+scene lowering and the SVG renderer. This fixes the old 11 px reservation vs
+13 px rendering mismatch and lost family/weight. Bound-font and multiline free
+captions share baseline positions and projected observations; CJK fallback
+remains explicitly estimated. The `group-content` fixture covers a long English
+caption and a Chinese/English multiline caption without authored dimensions.
+
+The unchanged historical `samples/bench/bad-occlusion.yaml` now clears caption
+occlusion in the first layout, with repair disabled. The current corpus label
+is updated to reflect that output; its historical source is preserved. A new
+`bad-fixed-caption.yaml` retains a real constrained failure for detection and
+patch-actionability checks. Native rendering at the parent commit and this
+implementation confirms the caption moves off the child wall onto the substrate.
+The replacement failure's emitted padding patch clears its target (1/1).

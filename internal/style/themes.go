@@ -226,24 +226,6 @@ func ApplyRoleDefaults(doc *model.Document) {
 						p.Shape = "rectangle"
 					}
 				}
-				// Group captions are injected by the lowering pass from the part's
-				// RAW style (it has no theme access), so a container role's text
-				// color must be materialised onto the part for the caption to
-				// match the theme (default blue-grey captions on a paper theme —
-				// caught by the verification matrix).
-				if model.IsContainerShape(p.Shape) {
-					if rs := theme.Roles[p.Role]; rs != nil && rs.Text != nil && rs.Text.Color != "" {
-						if p.Style == nil {
-							p.Style = &model.Style{}
-						}
-						if p.Style.Text == nil {
-							p.Style.Text = &model.Text{}
-						}
-						if p.Style.Text.Color == "" {
-							p.Style.Text.Color = rs.Text.Color
-						}
-					}
-				}
 				if p.Icon != "" && builtinIconNoSuffix(p.Icon) {
 					eff := ResolveStyleWithRole(theme, p.Shape, p.Role, p.Preset, p.Style)
 					if lum, ok := LumOf(TopFillColor(eff)); ok && lum < 0.18 {
@@ -251,6 +233,19 @@ func ApplyRoleDefaults(doc *model.Document) {
 					}
 				}
 			}
+			// Layout/lowering have no theme lookup. Materialize the same
+			// resolved typography for reservation and emitted captions.
+			if model.IsContainerShape(p.Shape) {
+				eff := ResolveStyleWithRole(theme, p.Shape, p.Role, p.Preset, p.Style)
+				if eff != nil && eff.Text != nil {
+					if p.Style == nil {
+						p.Style = &model.Style{}
+					}
+					text := *eff.Text
+					p.Style.Text = &text
+				}
+			}
+
 			if p.Geom == nil {
 				p.Geom = geometry(p.Shape, p.Role, nil)
 				if p.Geom != nil && theme.RoleGeoms[p.Role] == nil {

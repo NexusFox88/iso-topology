@@ -1,0 +1,22 @@
+theme: {use: technical}
+nodes:
+  scene:
+    shape: composite
+    layout: {mode: row, gap: 1.5}
+    parts:
+      - id: identity
+        shape: group
+        label: Customer identity and authorization platform
+        layout: {mode: row, gap: 1}
+        parts:
+          - {id: auth, shape: rectangle, label: Authorization}
+          - {id: users, shape: cylinder, label: Accounts}
+      - id: storage
+        shape: group
+        role: tray
+        label: "Data plane\n持久化服务"
+        style: {text: {size: 18, weight: '700'}}
+        layout: {mode: column, gap: 1}
+        parts:
+          - {id: store, shape: cylinder, label: Store}
+          - {id: cache, shape: rectangle, label: Cache}

@@ -5,6 +5,7 @@ import (
 
 	model "github.com/NexusFox88/iso-topology/internal/model"
 	"github.com/NexusFox88/iso-topology/iso25d"
+	"github.com/NexusFox88/iso-topology/textmetrics"
 )
 
 type PartInfo struct {
@@ -277,14 +278,10 @@ func groupLabelPart(sub *model.CompositePart, label string) *model.CompositePart
 	if sub.Style != nil && sub.Style.Text != nil && sub.Style.Text.Color != "" {
 		color = sub.Style.Text.Color
 	}
-	// Group captions default to the same readable secondary-label size as edge
-	// labels (13); raised from 11 so category headers read at 1:1. An explicit
-	// group text.size still wins.
-	size := 13.0
-	if sub.Style != nil && sub.Style.Text != nil && sub.Style.Text.Size != nil && *sub.Style.Text.Size > 0 {
-		size = *sub.Style.Text.Size
-	}
-	off := &model.WorldPoint{WX: 14, WY: d - 14 - size, WZ: GroupSubstrateHeight(sub)}
+	text := GroupCaptionText(sub)
+	text.Color = color
+	block := textmetrics.LayoutFreeText(label, text.Family, text.Weight, *text.Size)
+	off := &model.WorldPoint{WX: 14 - block.MinX, WY: d - 14 - block.MaxY, WZ: GroupSubstrateHeight(sub)}
 	if sub.Offset != nil {
 		off.WX += sub.Offset.WX
 		off.WY += sub.Offset.WY
@@ -296,7 +293,21 @@ func groupLabelPart(sub *model.CompositePart, label string) *model.CompositePart
 		Label:  label,
 		Offset: off,
 		Style: &model.Style{
-			Text: &model.Text{Color: color, Size: &size},
+			Text: text,
 		},
 	}, true, false, false, sub.ID)
+}
+
+// GroupCaptionText is the single caption style contract used by layout and
+// lowering. Materialized theme fields are retained; explicit source wins.
+func GroupCaptionText(p *model.CompositePart) *model.Text {
+	size := 13.0
+	text := &model.Text{Size: &size}
+	if p != nil && p.Style != nil && p.Style.Text != nil {
+		*text = *p.Style.Text
+		if text.Size == nil || *text.Size <= 0 {
+			text.Size = &size
+		}
+	}
+	return text
 }

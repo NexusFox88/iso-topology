@@ -28,6 +28,7 @@ func TestCaptionRide_NamesFrontChild(t *testing.T) {
 	doc := &model.Document{Nodes: map[string]*model.Node{
 		"scene": {Shape: "composite", Parts: []*model.CompositePart{{
 			ID: "lane", Shape: "group", Label: "Ingestion Lane",
+			Geom:   &model.Geom{D: 260}, // authored short substrate prevents automatic caption reservation
 			Layout: &model.Layout{Mode: "column", Gap: fptr(0.7)},
 			Parts: []*model.CompositePart{
 				{ID: "back", Shape: "rectangle", Geom: &model.Geom{W: 130, D: 96, H: 34}},
@@ -53,6 +54,7 @@ func TestCaptionRide_GhostFrontChildIgnored(t *testing.T) {
 	doc := &model.Document{Nodes: map[string]*model.Node{
 		"scene": {Shape: "composite", Parts: []*model.CompositePart{{
 			ID: "lane", Shape: "group", Label: "Ingestion Lane",
+			Geom:   &model.Geom{D: 260}, // authored short substrate prevents automatic caption reservation
 			Layout: &model.Layout{Mode: "column", Gap: fptr(0.7)},
 			Parts: []*model.CompositePart{
 				{ID: "back", Shape: "rectangle", Geom: &model.Geom{W: 130, D: 96, H: 34}},

@@ -7,6 +7,7 @@ import (
 
 	model "github.com/NexusFox88/iso-topology/internal/model"
 	scenepkg "github.com/NexusFox88/iso-topology/internal/scene"
+	"github.com/NexusFox88/iso-topology/textmetrics"
 )
 
 const defaultCellSize = 40.0
@@ -682,26 +683,18 @@ func ensureGroupFootprint(owner *model.CompositePart, w, d, padW float64) {
 	ensureFootprint(owner, w, d)
 }
 
-// LabelReservedFootprint grows (w, d) so a populated group's caption fits.
-// groupLabelPart draws the label inset 14 from the front-left corner, running
-// +x as iso-text at ~size*0.62 per rune and anchored at WY = d-14-size; without
-// matching reservation a long caption overruns the right edge or shares the
-// front child row. Returns (w, d) unchanged when there is no caption or it
-// already fits, so short labels and roomy slabs are byte-identical as before.
+// LabelReservedFootprint reserves the same caption style and measured text
+// used by lowering and SVG, including explicit multiline and CJK captions.
 func LabelReservedFootprint(owner *model.CompositePart, w, d, padW float64) (float64, float64) {
 	if owner == nil || strings.TrimSpace(owner.Label) == "" || len(owner.Parts) == 0 {
 		return w, d
 	}
-	size := 11.0
-	if owner.Style != nil && owner.Style.Text != nil &&
-		owner.Style.Text.Size != nil && *owner.Style.Text.Size > 0 {
-		size = *owner.Style.Text.Size
-	}
-	runes := float64(len([]rune(strings.TrimSpace(owner.Label))))
-	if needW := 14 + runes*size*0.62 + 14; needW > w { // caption must fit L→R
+	text := scenepkg.GroupCaptionText(owner)
+	block := textmetrics.LayoutFreeText(owner.Label, text.Family, text.Weight, *text.Size)
+	if needW := 28 + block.MaxX - block.MinX; needW > w {
 		w = needW
 	}
-	if band := 14 + size; band > padW { // front strip must clear the caption row
+	if band := 14 + block.MaxY - block.MinY; band > padW {
 		d += band - padW
 	}
 	return w, d

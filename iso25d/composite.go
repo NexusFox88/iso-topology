@@ -271,6 +271,10 @@ func PartOriginOffset(shape string, opts ConvertOpts) (tx, ty float64) {
 		// that RenderIsoText sees post applyBox / DefaultIsoBox (24).
 		b := DefaultIsoBox()
 		applyBox(opts, &b)
+		if block, ok := measuredIsoText(b); ok {
+			ox, oy, _, _ := freeTextFrame(block, m)
+			return ox, oy
+		}
 		fontSize := b.FontSize
 		return m, m + sin30*fontSize
 

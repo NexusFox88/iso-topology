@@ -1,0 +1,16 @@
+# Author-fixed substrate too short for its three children. The default caption
+# reservation cannot resize explicit geometry; diagnostics must keep detecting it.
+canvas: {background: '#0E1726'}
+nodes:
+  scene:
+    shape: composite
+    parts:
+      - id: g
+        geom: {d: 120}
+        shape: group
+        label: A Deliberately Long Group Caption Here
+        layout: {mode: column, gap: 0.8}
+        parts:
+          - {id: c1, shape: rectangle, geom: {w: 170, d: 92, h: 24}, label: Child One}
+          - {id: c2, shape: rectangle, geom: {w: 170, d: 92, h: 24}, label: Child Two}
+          - {id: c3, shape: rectangle, geom: {w: 170, d: 92, h: 24}, label: Child Three}

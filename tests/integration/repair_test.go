@@ -1,6 +1,7 @@
 package integration_test
 
 import (
+	"encoding/json"
 	"os"
 	"path/filepath"
 	"testing"
@@ -26,7 +27,7 @@ func loadBench(t *testing.T, name string) *model.Document {
 
 // The projection-repair loop must eliminate a caption occlusion and raise R.
 func TestRepair_FixesCaptionOcclusion(t *testing.T) {
-	doc := loadBench(t, "bad-occlusion.yaml")
+	doc := loadBench(t, "bad-fixed-caption.yaml")
 	before := diagnostics.Readability(doc)
 	if before.Occlusions == 0 {
 		t.Fatal("fixture should start with a caption occlusion")
@@ -107,9 +108,10 @@ func TestRepair_NoOpOnZStack(t *testing.T) {
 // so a measure-then-repair sequence still sees the original Layout declarations.
 func TestEvaluate_DoesNotMutateDoc(t *testing.T) {
 	doc := loadBench(t, "bad-occlusion.yaml")
-	_ = diagnostics.Readability(doc) // would clear the group's Layout if it mutated
-	_, iters := editing.RepairScene(doc)
-	if iters == 0 {
-		t.Fatal("repair found nothing to do — evaluation mutated the doc's Layout")
+	before, _ := json.Marshal(doc)
+	_ = diagnostics.Readability(doc)
+	after, _ := json.Marshal(doc)
+	if string(before) != string(after) {
+		t.Fatal("readability evaluation mutated the authored document")
 	}
 }
