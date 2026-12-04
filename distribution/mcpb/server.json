@@ -6,12 +6,12 @@
     "url": "https://github.com/NexusFox88/iso-topology",
     "source": "github"
   },
-  "version": "0.18.0",
+  "version": "0.19.0",
   "packages": [
     {
       "registryType": "mcpb",
-      "identifier": "https://github.com/NexusFox88/iso-topology/releases/download/v0.18.0/iso-topology-mcp-0.18.0.mcpb",
-      "fileSha256": "98f6d60295b1e1a10b4bf198df2e9919fdfd4ce427d1ba2d54fb67b2b510c6fb",
+      "identifier": "https://github.com/NexusFox88/iso-topology/releases/download/v0.19.0/iso-topology-mcp-0.19.0.mcpb",
+      "fileSha256": "7a80522d825c7a9a7b22118c1ec055a5cf95483882dd625c92dde72a17357514",
       "transport": {
         "type": "stdio"
       }
