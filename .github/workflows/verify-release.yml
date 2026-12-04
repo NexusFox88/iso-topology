@@ -1,0 +1,58 @@
+name: Verify published release and documentation
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Exact stable release tag
+        required: true
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Verify public Go module and installed tools
+        env:
+          RELEASE_TAG: ${{ inputs.tag }}
+        run: |
+          [[ "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          scripts/check-published-module.sh "$RELEASE_TAG"
+      - name: Verify public documentation content and image bytes
+        env:
+          RELEASE_TAG: ${{ inputs.tag }}
+        run: |
+          git fetch origin tag "$RELEASE_TAG"
+          python3 - <<'PY'
+          import hashlib, json, os, subprocess, time, urllib.request
+          tag = os.environ['RELEASE_TAG']
+          manifest = json.loads(subprocess.check_output(['git', 'show', f'{tag}:docs/assets/diagrams.json']))
+          names = {'content-services.svg', 'content-table.svg', 'structured-nodes.svg'}
+          expected = {path.removeprefix('docs/'): sha for entry in manifest
+                      for path, sha in entry['files_sha256'].items()
+                      if path.split('/')[-1] in names}
+          assert len(expected) == len(names)
+          base = 'https://iso-topology.mintlify.site/'
+          def read(path):
+              req = urllib.request.Request(base + path, headers={'Cache-Control': 'no-cache'})
+              return urllib.request.urlopen(req, timeout=30).read()
+          for attempt in range(8):
+              try:
+                  for path, sha in expected.items():
+                      actual = hashlib.sha256(read(path)).hexdigest()
+                      assert actual == sha, (path, actual, sha)
+                  page = read('guides/scene-design.md').decode()
+                  for text in ['Choose a reading use', 'Give body content a readable surface', 'group-caption-route']:
+                      assert text in page, ('missing public documentation', text)
+                  print(json.dumps({'verified_tag': tag, 'public_images': expected, 'public_guide': base+'guides/scene-design'}, indent=2))
+                  break
+              except Exception as error:
+                  print(f'Attempt {attempt + 1}: {error}', flush=True)
+                  if attempt == 7:
+                      raise
+                  time.sleep(20)
+          PY
