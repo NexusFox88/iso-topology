@@ -4,6 +4,9 @@ sidebarTitle: "From repository to diagram"
 description: "Turn repository evidence into an editable architecture diagram. Separate code analysis, architectural decisions, and rendering instead of assuming automatic reverse engineering."
 ---
 
+For a complete example, [create and revise a service diagram with an agent](/guides/ai-architecture-diagram-workflow), then [keep manual layout edits across revisions](/guides/preserve-diagram-layout).
+
+
 You can use an agent to read a repository and author an architecture diagram, then use iso-topology to validate, edit and render that diagram. **iso-topology does not itself crawl a repository or infer its architecture.** Its input is a diagram document, not an arbitrary source-code directory.
 
 This distinction matters when searching for an open-source code-to-architecture tool: rendering a supplied model, extracting dependencies and deciding what a diagram should communicate are different jobs. [Read in Chinese](../zh/guides/architecture-diagrams-from-code.md).

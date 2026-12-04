@@ -228,5 +228,14 @@
       "docs/assets/content-table.svg": "7a98204a2caf01d15ba002f46691ea27f9cfe6ea4c2853e687fcf16f7d55ed5b"
     },
     "connectors": 1
+  },
+  {
+    "source": "docs/assets/service-with-cache.yaml",
+    "source_sha256": "2da48f086576697c4f3a13b32e41cde45b2033cff5239e936a19025a024edf03",
+    "files_sha256": {
+      "docs/assets/service-with-cache.png": "5ca05fc6f0253579432b5a53a244dcd360e98d211e04e3a401c7aec6f825e999",
+      "docs/assets/service-with-cache.svg": "8313b8f165dd50cc31b131210e9165664ad276ddecf0edc2976bf67c2242f09f"
+    },
+    "connectors": 3
   }
 ]

@@ -3,6 +3,9 @@ title: "Studio"
 description: "Edit diagrams in a local browser workbench with live source and canvas interactions."
 ---
 
+For a complete example, [create and revise a service diagram with an agent](/guides/ai-architecture-diagram-workflow), then [keep manual layout edits across revisions](/guides/preserve-diagram-layout).
+
+
 Studio is the interactive page you get from `isotopo serve` (and, in a
 degraded static form, from every `isotopo render` output as
 `topology.html`). One file, one canvas: the YAML

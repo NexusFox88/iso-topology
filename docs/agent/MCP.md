@@ -3,6 +3,9 @@ title: "Generate architecture diagrams with MCP"
 description: "Generate editable architecture diagrams through seven local MCP tools. Connect Claude Code or Codex, keep YAML source, and inspect rendering diagnostics."
 ---
 
+For a complete example, [create and revise a service diagram with an agent](/guides/ai-architecture-diagram-workflow), then [keep manual layout edits across revisions](/guides/preserve-diagram-layout).
+
+
 Use **iso-topology as an MCP architecture diagram generator** when your agent needs editable YAML and local SVG output. `isotopo-mcp` exposes eight tools over stdio for discovery, automatic design, validation, evaluation, repair, rendering and inspection. It supplies drawing tools, not an LLM or a hosted agent.
 
 Claude Code and Codex CLI have been exercised in the [recorded workflows](./evaluation.md). Other stdio-compatible clients can use the generic configuration below; that is configuration guidance, not evidence of a tested end-to-end workflow in every client.

@@ -128,3 +128,44 @@ func TestBrowserDesignPurposeAndContentHeader(t *testing.T) {
 		t.Fatal("body heading edit not preserved", next.Error)
 	}
 }
+
+// Exercise the actual portable handoff: browser source -> Studio move -> agent
+// source revision with previous state -> project serialization -> browser reopen.
+func TestBrowserDesignHumanAgentRoundTrip(t *testing.T) {
+	first := call(t, example, nil)
+	if first.Error != "" {
+		t.Fatal(first.Error)
+	}
+	source, moved, err := iso.ApplyDesignOpText("yaml", []byte(first.Source), iso.EditOp{Kind: "move", Target: "node", ID: "api", DWX: 40, DWY: -40}, iso.DesignOptions{Previous: first.State})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if string(source) != first.Source || !moved.State.Positions["api"].Locked {
+		t.Fatal("manual adjustment must retain source and persist a lock")
+	}
+	revised := strings.Replace(string(source), "label: API", "label: Public API", 1)
+	revised = strings.Replace(revised, "    connectors:", "      - {id: cache, shape: cylinder, label: Cache}\n    connectors:", 1)
+	revised += "      - {from: api, to: cache, arrow: triangle}\n"
+	raw, _ := json.Marshal(request{Source: revised, Previous: &moved.State})
+	next := process(string(raw))
+	if next.Error != "" || len(next.Nodes) != 3 {
+		t.Fatal("agent revision", next.Error)
+	}
+	old, got := moved.State.Positions["api"], next.State.Positions["api"]
+	if old.X != got.X || old.Y != got.Y || old.Z != got.Z || !got.Locked {
+		t.Fatal("agent revision lost human placement")
+	}
+	if !strings.Contains(next.Source, "# keep the owner's comment") || !strings.Contains(next.SVG, "Public API") {
+		t.Fatal("agent revision lost authored intent")
+	}
+	projectBytes, _ := json.Marshal(iso.DesignProject{Version: 1, Format: "yaml", Source: next.Source, State: *next.State})
+	project, err := iso.ParseDesignProject(projectBytes)
+	if err != nil {
+		t.Fatal(err)
+	}
+	raw, _ = json.Marshal(request{Source: project.Source, Previous: &project.State})
+	reopened := process(string(raw))
+	if reopened.Error != "" || reopened.Source != next.Source || reopened.SVG != next.SVG {
+		t.Fatal("portable project failed full round trip", reopened.Error)
+	}
+}

@@ -1,7 +1,7 @@
 ---
 title: "An agent can discover, repair, and inspect its diagram"
 sidebarTitle: "Agent workflow"
-description: "A concrete agent workflow with seven MCP tools, structured feedback, source continuity, and visual verification."
+description: "A concrete agent workflow with eight MCP tools, structured feedback, source continuity, and visual verification."
 ---
 
 iso-topology gives an agent the information needed for its **next action**: supported fields before writing, located diagnostics after validation, revised YAML after repair, and visual artifacts before delivery.
@@ -52,6 +52,7 @@ flowchart LR
 
 | Stage | MCP tool | Useful feedback |
 | --- | --- | --- |
+| Design and continue | `iso_design` | Drawing, current source, layout state and project for the next revision. |
 | Discover | `iso_capabilities` | Shapes, primitives, fields, enums and themes from the engine. |
 | Check | `iso_validate` | Issue severity, source path and suggestions where available. |
 | Assess | `iso_evaluate` | Layout and composition observations to guide the next edit. |
@@ -89,6 +90,8 @@ isotopo preview input.yaml ./detail.svg api
 `repair --write` changes the source; keep a baseline first. `validate` returns 0 for clean, 2 for warnings, and 3 for errors. Render warnings do not necessarily produce a nonzero exit code. Treat each command's contract separately.
 
 Watch the [65-second source handoff demonstration](../guides/edit-ai-generated-diagrams.mdx) and download all four source stages to reproduce an editor-to-agent continuation.
+
+For architecture-first generation and stable placement, follow the [complete create-and-revise example](../guides/ai-architecture-diagram-workflow.md). It uses `iso_design` and carries `layout_state` into the next call. For manual edits, [handoff the saved project](../guides/preserve-diagram-layout.md). The source-only workflow below does not carry generated layout history.
 
 ## A reliable handoff
 

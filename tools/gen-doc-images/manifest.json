@@ -175,6 +175,14 @@
       "svg": "docs/assets/content-table.svg",
       "design": true,
       "png": []
+    },
+    {
+      "design": true,
+      "source": "docs/assets/service-with-cache.yaml",
+      "svg": "docs/assets/service-with-cache.svg",
+      "png": [
+        "docs/assets/service-with-cache.png"
+      ]
     }
   ],
   "excluded": {

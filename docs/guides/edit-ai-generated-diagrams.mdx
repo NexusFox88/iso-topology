@@ -8,6 +8,8 @@ An AI-generated architecture diagram remains editable when you retain its author
 
 [Try the browser playground](https://nexusfox88.github.io/iso-topology/) · [中文说明](../zh/guides/edit-ai-generated-diagrams.mdx)
 
+Need to retain **manual placement** as well as labels? Use the current [source-and-layout handoff](./preserve-diagram-layout.md). The recorded walkthrough below demonstrates source continuity; its YAML downloads do not include project layout state.
+
 ## Watch the 65-second walkthrough
 
 <video controls crossOrigin="anonymous" playsInline preload="metadata" width="100%" poster="/assets/evidence/2026-12-02/source-handoff/poster.png" aria-label="Edited walkthrough of an agent and browser editor sharing editable diagram source">
@@ -33,7 +35,7 @@ The UI-edited snapshot differs from the cache version only in the label value. T
 
 ## Reproduce the handoff
 
-1. Download `cache.yaml`, open the playground, and use **Open YAML** to import it.
+1. Download `cache.yaml`, open the playground, and use **Open file** to import it.
 2. Select the API component, change its label to `Public API`, and apply the label.
 3. Download YAML and save it as your authoring file, for example `architecture.yaml`.
 4. Give your agent this task, with access to that file and the renderer:

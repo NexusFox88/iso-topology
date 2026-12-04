@@ -16,6 +16,9 @@ keywords: ["architecture diagram from text", "isometric architecture diagram", "
 "twitter:image:height": "672"
 ---
 
+For a complete example, [create and revise a service diagram with an agent](/guides/ai-architecture-diagram-workflow), then [keep manual layout edits across revisions](/guides/preserve-diagram-layout).
+
+
 You know how your app works. Explaining it to someone else usually takes a drawing.
 
 Maybe it is for your README. Maybe a teammate asks where a request goes after it hits the API. You open a drawing tool, arrange some boxes, and start connecting arrows.

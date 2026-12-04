@@ -203,3 +203,13 @@ original SVG in the previewer that reported the issue too; browser or PNG succes
 alone is not evidence that a separate native previewer is fixed. The Codex app
 window may be unavailable to automation, in which case record that limitation
 and request a direct visual observation rather than claiming native acceptance.
+
+### Agent and human project handoff
+
+`go test ./cmd/isotopo-playground -run TestBrowserDesignHumanAgentRoundTrip`
+checks a manual placement lock followed by a source revision, portable project
+serialization, and exact SVG replay. `tools/playground_smoke.py` also covers
+layout-only unsaved changes, cancelled resets, project exports and undo.
+The service and cache downloads are generated from `playground/templates.js`
+by `node tools/gen-playground-docs.mjs`; documentation images are maintained
+through the image manifest and its 320/576/1600px review gate.

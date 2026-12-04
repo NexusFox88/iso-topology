@@ -13,6 +13,15 @@ def svg_text(svg):
     root = ET.fromstring(svg)
     return " ".join(" ".join(el.itertext()) for el in root.iter() if el.tag.rsplit("}", 1)[-1] == "text")
 
+def open_file(page, payload):
+    # File.text() is asynchronous. With identical YAML, an enabled Apply button
+    # and unchanged source can both belong to the previous render. Wait for the
+    # new blob URL, which renderResult publishes only for the accepted revision.
+    previous_preview = page.locator("#diagram").get_attribute("src")
+    page.set_input_files("#file", payload)
+    expect(page.locator("#diagram")).not_to_have_attribute("src", previous_preview, timeout=45000)
+    expect(page.locator("#apply")).to_be_enabled(timeout=45000)
+
 url = os.environ.get("PLAYGROUND_URL", "https://nexusfox88.github.io/iso-topology/")
 expected = os.environ.get("EXPECTED_COMMIT")
 parts = urlsplit(url)
@@ -57,11 +66,11 @@ with sync_playwright() as p:
     # A project can change layout while leaving authored YAML byte-identical.
     moved_project = json.loads(downloads["architecture.isotopo.json"])
     moved_project["layout_state"]["positions"]["api"]["y"] += 120
-    page.set_input_files("#file", {"name": "moved.isotopo.json", "mimeType": "application/json", "buffer": json.dumps(moved_project).encode()})
+    open_file(page, {"name": "moved.isotopo.json", "mimeType": "application/json", "buffer": json.dumps(moved_project).encode()})
     expect(page.locator("#apply")).to_be_enabled(timeout=45000)
     expect(page.locator("#source")).to_have_value(source)
     expect(page.locator("#step-export")).to_have_attribute("data-complete", "false")
-    page.set_input_files("#file", {"name": "architecture.isotopo.json", "mimeType": "application/json", "buffer": downloads["architecture.isotopo.json"].encode()})
+    open_file(page, {"name": "architecture.isotopo.json", "mimeType": "application/json", "buffer": downloads["architecture.isotopo.json"].encode()})
     expect(page.locator("#apply")).to_be_enabled(timeout=45000)
     before_count = page.locator("#node option").count()
     page.click("#add")
@@ -73,7 +82,7 @@ with sync_playwright() as p:
     page.click("#redo")
     expect(page.locator("#apply")).to_be_enabled(timeout=45000)
     assert page.locator("#node option").count() == before_count + 1
-    page.set_input_files("#file", {"name": "architecture.isotopo.json", "mimeType": "application/json", "buffer": downloads["architecture.isotopo.json"].encode()})
+    open_file(page, {"name": "architecture.isotopo.json", "mimeType": "application/json", "buffer": downloads["architecture.isotopo.json"].encode()})
     expect(page.locator("#source")).to_have_value(source)
     expect(page.locator("#apply")).to_be_enabled(timeout=45000)
     assert page.locator("#node option").count() == before_count
@@ -100,7 +109,7 @@ with sync_playwright() as p:
     expect(page.locator("#source")).to_have_value(changed)
     expect(page.locator("#apply")).to_be_enabled(timeout=45000)
     # Re-open the actual earlier download, then export its rendered revision.
-    page.set_input_files("#file", {
+    open_file(page, {
         "name": "architecture.yaml", "mimeType": "text/yaml",
         "buffer": downloads["architecture.yaml"].encode(),
     })
@@ -118,12 +127,46 @@ with sync_playwright() as p:
 
     # Preserve ordinary entry points and all existing template deep links.
     legacy = browser.new_page()
-    for example in ("service", "rag", "mcp"):
+    for example in ("service", "cache", "rag", "mcp"):
         legacy.goto(urlunsplit(parts._replace(query=urlencode({"example": example}))))
         expect(legacy.locator("#apply")).to_be_enabled(timeout=90000)
         expect(legacy.locator("#readme-task")).to_be_hidden()
         expect(legacy.locator("#readme-handoff")).to_be_hidden()
         expect(legacy.locator(f'[data-template="{example}"]')).to_have_attribute("aria-pressed", "true")
+    # Source-identical layout edits must warn, survive cancellation, and undo.
+    clean = browser.new_page()
+    clean.goto(urlunsplit(parts._replace(query="example=service")))
+    expect(clean.locator("#apply")).to_be_enabled(timeout=90000)
+    with clean.expect_download() as info:
+        clean.click("#download-project")
+    baseline = json.loads(Path(info.value.path()).read_text())
+    moved = json.loads(json.dumps(baseline))
+    moved["layout_state"]["positions"]["api"]["y"] += 120
+    moved["layout_state"]["positions"]["api"]["locked"] = True
+    open_file(clean, {"name": "layout-only.isotopo.json", "mimeType": "application/json", "buffer": json.dumps(moved).encode()})
+    expect(clean.locator("#apply")).to_be_enabled(timeout=45000)
+    expect(clean.locator("#source")).to_have_value(baseline["source"])
+    assert clean.evaluate("() => { const e = new Event('beforeunload', {cancelable:true}); dispatchEvent(e); return e.defaultPrevented; }")
+    dialogs = []
+    def cancel_reset(dialog):
+        dialogs.append(dialog.message)
+        dialog.dismiss()
+    clean.on("dialog", cancel_reset)
+    clean.click("#reset")
+    assert len(dialogs) == 1 and "project" in dialogs[0]
+    with clean.expect_download() as info:
+        clean.click("#download-project")
+    saved = json.loads(Path(info.value.path()).read_text())
+    assert saved["source"] == baseline["source"]
+    assert saved["layout_state"]["positions"]["api"]["locked"]
+    assert saved["layout_state"]["positions"]["api"]["y"] == moved["layout_state"]["positions"]["api"]["y"]
+    assert not clean.evaluate("() => { const e = new Event('beforeunload', {cancelable:true}); dispatchEvent(e); return e.defaultPrevented; }")
+    clean.click("#undo")
+    expect(clean.locator("#apply")).to_be_enabled(timeout=45000)
+    with clean.expect_download() as info:
+        clean.click("#download-project")
+    undone = json.loads(Path(info.value.path()).read_text())
+    assert undone == baseline
     print(json.dumps({"url": task_url, "version": version,
                       "readme_edit_export_reimport_stale_mobile_legacy": "passed",
                       "first_ready_seconds": first_ready_seconds}))

@@ -2,7 +2,7 @@
   "$schema": "https://mintlify.com/docs.json",
   "theme": "mint",
   "name": "iso-topology",
-  "description": "Agent-ready architecture diagrams as code. Discover the schema, generate YAML, validate, repair, and render local isometric SVGs through seven MCP tools.",
+  "description": "Agent-ready architecture diagrams as code. Discover the schema, generate YAML, validate, repair, and render local isometric SVGs through eight MCP tools.",
   "seo": {
     "indexing": "navigable",
     "metatags": {
@@ -77,6 +77,8 @@
                 "pages": [
                   "guides/choose-architecture-view",
                   "guides/architecture-diagrams-from-code",
+                  "guides/ai-architecture-diagram-workflow",
+                  "guides/preserve-diagram-layout",
                   "guides/keep-diagram-views-consistent",
                   "guides/current-and-target-architecture",
                   "guides/local-rendering-and-data",
