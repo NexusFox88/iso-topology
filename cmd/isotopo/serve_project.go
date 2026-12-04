@@ -28,7 +28,7 @@ func isStudioProject(path string) bool {
 // server-side layout cache; parallel previews cannot contaminate one another.
 func studioProjectRequests(next http.Handler, format string) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		if r.Method != http.MethodPost {
+		if r.Method != http.MethodPost || r.URL.Path == "/api/appearance" {
 			next.ServeHTTP(w, r)
 			return
 		}
@@ -43,7 +43,7 @@ func studioProjectRequests(next http.Handler, format string) http.Handler {
 			Reflow   bool             `json:"reflow"`
 			Width    float64          `json:"width"`
 		}
-		decoder := json.NewDecoder(http.MaxBytesReader(w, r.Body, 4<<20))
+		decoder := json.NewDecoder(http.MaxBytesReader(w, r.Body, studioSourceLimit))
 		if err := decoder.Decode(&request); err != nil {
 			http.Error(w, err.Error(), 400)
 			return

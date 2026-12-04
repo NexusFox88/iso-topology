@@ -86,6 +86,8 @@ func usage() {
   isotopo render [--layout dagre|elk] [--projection iso|top] [--readable] [--no-repair] [--report] <input.yaml|input.d2|-> <output-dir>
   isotopo snapshot [--no-repair] [--report] <input> <output-dir>
   isotopo capabilities
+  isotopo appearance list
+  isotopo appearance apply --node ID --preset NAME [--output file] <source|project.isotopo.json>
 
 input formats:
   .yaml / .json  manual iso composite (precise placement)
@@ -114,6 +116,8 @@ subcommands:
   snapshot       render + rasterize to a FAITHFUL deterministic topology.png
                  (viewport == viewBox, no trim) — a trustworthy image to look at,
                  not a mis-cropping rasterization. Needs resvg (or ImageMagick).
+  appearance     choose, build, apply or reset portable node appearances.
+                 Presets work offline; custom generation is for Agent workflows.
   capabilities   emit structured JSON of supported shapes, primitives,
                  layouts, and style keys — intended for agents to read
                  before generating DSL

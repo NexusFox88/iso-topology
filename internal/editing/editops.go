@@ -27,6 +27,7 @@ import (
 //	delete     — Target node|edge (a node also drops its connectors)
 //	delete-multi — IDs: delete every listed node in one atomic surgery
 //	duplicate  — Target node: clone it with a fresh id, offset down-right
+//	set-appearance — ID + Fields.asset (validated asset JSON); empty resets the appearance
 type EditOp struct {
 	Kind      string            `json:"kind"`
 	Target    string            `json:"target,omitempty"`  // node | edge | canvas
@@ -121,6 +122,8 @@ func applyOpText(format string, src []byte, op EditOp) ([]byte, error) {
 		}
 	}
 	switch op.Kind {
+	case "set-appearance":
+		return applyAppearance(format, src, op)
 	case "move-segment":
 		return applyMoveSegment(format, src, op)
 	case "move":

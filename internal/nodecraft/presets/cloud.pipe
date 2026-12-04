@@ -1,0 +1,4 @@
+_left = sphere(0.7) | scale(1, 0.65, 1) | move(-0.8, 0, 0.72)
+_middle = sphere(0.92) | scale(1, 0.6, 1) | move(0, 0, 1.0)
+_right = sphere(0.65) | scale(1, 0.65, 1) | move(0.86, 0, 0.68)
+body = box(2.6, 0.55, 0.55, z0=0.05) | bevel(all, 0.15, segs=3) | add(_left) | add(_middle) | add(_right) | smooth(angle=50, weighted=true) | mat("ceramic", color=(0.78, 0.85, 0.87), roughness=0.85)

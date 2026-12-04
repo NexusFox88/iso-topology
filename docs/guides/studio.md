@@ -51,6 +51,37 @@ invalid source leaves the previous file intact. A project can contain YAML, JSON
 or D2 source; YAML supports the complete canvas editing workflow. As with ordinary
 source files, this is local file synchronization, not multi-writer collaboration.
 
+## Choose a node appearance
+
+In local Studio, double-click a node and open **Node appearance**. Choose a
+built-in model, or use **Import GLB model** for a self-contained static model
+(up to 8 MiB). Press **Update** to apply the appearance together with any other
+property edits. An invalid model leaves the previous diagram intact.
+
+The model resource is embedded in the YAML/JSON source and travels with a
+portable project. Reopening and rendering saved models work offline. Undo/redo
+restores the corresponding appearance; **Use basic shape** restores the node's
+ordinary shape without deleting resources used by other nodes. Labels and
+connections remain diagram elements rather than text or arrows baked into a model.
+This appearance editor currently supports YAML/JSON nodes, not D2 source or containers.
+
+For a custom shape, expand **Describe a custom shape** and copy the request to
+an Agent connected to iso-topology. The Agent handles the modeling recipe through
+`iso_node_appearance`; Studio does not call an AI provider from this text field.
+You do not need to install or learn a separate modeling application.
+
+The same offline preset can be applied from the command line:
+
+```bash
+isotopo appearance list
+isotopo appearance apply --node api --preset gateway --output styled.yaml architecture.yaml
+isotopo design styled.yaml out
+```
+
+Imported models must contain their own geometry and solid materials. External
+resources, textures, transparency and animation are rejected. Model bodies are
+rasterized within the SVG; labels and connectors remain vector elements.
+
 ## Reading the save indicator
 
 The header separates file persistence from rendering. **Saved locally** means the

@@ -24,9 +24,10 @@ function designIsCurrent(){return !DESIGN_MODE||(designValid&&srcEl.value===acce
 // All project requests submit history explicitly. Accept a response only while
 // both the editor and layout still match the snapshot it was requested for.
 async function studioFetch(url,init={}){
- if(!DESIGN_MODE||init.method!=='POST')return fetch(url,init);
+ if(init.method!=='POST'||(!DESIGN_MODE&&!init.appearance))return fetch(url,init);
  const source=srcEl.value,state=stateKey(),revision=designRevision;
- const options={...init,body:JSON.stringify({source:init.body,previous:layoutState,reflow:!!init.reflow,purpose:init.purpose}),headers:{'Content-Type':'application/json'}};
+ const options={...init,body:JSON.stringify({source:init.body,previous:DESIGN_MODE?layoutState:undefined,appearance:init.appearance,reflow:!!init.reflow,purpose:init.purpose}),headers:{'Content-Type':'application/json'}};
+ delete options.appearance;
  const response=await fetch(url,options),decode=response.json.bind(response);
  if(!response.ok&&!url.startsWith('/api/save')&&revision===designRevision&&srcEl.value===source&&stateKey()===state){
   showIssues([{severity:'error',path:'$',message:await response.clone().text()}]);
@@ -1024,7 +1025,7 @@ const ctxmenu=document.getElementById('ctxmenu');
 const detailModal=document.getElementById('detailModal');
 const detailFields=document.getElementById('detailFields');
 const detailTitle=document.getElementById('detailTitle');
-let ctxTarget=null, detailTarget=null;
+let ctxTarget=null, detailTarget=null, detailAppearance=null, appearanceRead=0, detailGeneration=0, appearanceBusy=false;
 function escAttr(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');}
 // A part is a container (group/boundary/composite lane) if its source block
 // holds a nested `parts:` key. Containers can't be duplicated (children would
@@ -1520,12 +1521,13 @@ function boolHTML(f,id,key,orig){
 async function openDetail(t){
   hideCtx();
   if(!serverOK) return;
-  const qp = qpFor(t);
+  const qp = qpFor(t), generation=++detailGeneration;
   try{
     const r=await studioFetch('/api/fields?'+qp+'&format='+encodeURIComponent(LANG)+'&uilang='+encodeURIComponent(UILANG),{method:'POST',body:srcEl.value});
     if(!r.ok) return;
     const data=await r.json();
-    detailTarget=t;
+    if(generation!==detailGeneration)return;
+    detailFields.inert=false; detailTarget=t; detailAppearance=null; appearanceRead++; appearanceBusy=false; document.getElementById('detailApply').disabled=false;
     const fields=data.fields||[];
     if(t.kind==='node'){
       detailTitle.textContent=L('edit_node')+t.key;
@@ -1541,36 +1543,77 @@ async function openDetail(t){
       detailFields.innerHTML=renderFields(fields);
       if(t.kind==='node') prependCopyFrom(t.key);
       if(t.kind==='edge') insertEdgeArrow();
+      if(t.kind==='node'&&LANG!=='d2'&&!['group','boundary','composite','iso_text','title'].includes(fields.find(f=>f.key==='shape')?.value)) insertAppearancePane(data.appearance,generation);
       wireDetailInputs();
     }
     showDialog(detailModal);
   }catch(_){}
 }
-function closeDetail(){hideDialog(detailModal); detailTarget=null;}
+// Appearance is a portable node resource. Presets and imported files are staged
+// in this dialog and committed with all other fields as one undoable edit.
+function insertAppearancePane(current,generation){
+ const rail=detailFields.querySelector('.df-rail'),panes=detailFields.querySelector('.df-panes');
+ if(!rail||!panes)return;
+ const zh=UILANG==='zh',label=zh?'节点造型':'Node appearance';
+ rail.insertAdjacentHTML('beforeend','<button type="button" class="df-tab" data-tab="appearance">'+label+'</button>');
+ const pane=document.createElement('div');pane.className='df-pane appearance-pane';pane.dataset.pane='appearance';pane.hidden=true;
+ pane.innerHTML='<h3>'+label+'</h3><p class="df-desc">'+(zh?'选择造型，或导入自己的模型。资源随图保存。':'Choose a shape or import a model. Resources travel with your diagram.')+'</p><p class="appearance-current"></p><div class="appearance-grid" aria-label="'+label+'"></div><div class="appearance-actions"><label class="appearance-import">'+(zh?'导入 GLB 模型':'Import GLB model')+'<input type="file" accept=".glb,model/gltf-binary" aria-label="'+(zh?'导入 GLB 模型':'Import GLB model')+'"></label><button type="button" class="appearance-reset">'+(zh?'恢复基础形状':'Use basic shape')+'</button></div><p class="appearance-status" role="status" aria-live="polite"></p><details class="appearance-agent"><summary>'+(zh?'描述自定义造型':'Describe a custom shape')+'</summary><p class="df-desc">'+(zh?'将要求复制给已连接 iso-topology 的 Agent，由它创建并应用造型。':'Copy your request to an Agent connected to iso-topology to create and apply the shape.')+'</p><textarea rows="3" aria-label="'+(zh?'造型描述':'Appearance description')+'" placeholder="'+(zh?'例如：低矮的金属机箱，深蓝侧板，三个网络接口。':'A low metal enclosure, navy side panels, three network ports.')+'"></textarea><button type="button" class="appearance-copy">'+(zh?'复制给 Agent':'Copy request for Agent')+'</button></details>';
+ panes.appendChild(pane);
+ const status=pane.querySelector('.appearance-status'),grid=pane.querySelector('.appearance-grid');
+ pane.querySelector('.appearance-current').textContent=(zh?'当前：':'Current: ')+(current?.name||(current? (zh?'自定义模型':'Custom model'):(zh?'基础形状':'Basic shape')));
+ function stage(value,message){appearanceBusy=false;document.getElementById('detailApply').disabled=false;detailAppearance=value;appearanceRead++;status.textContent=message;grid.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.preset===value.preset)));}
+ pane.querySelector('.appearance-reset').onclick=()=>stage({reset:true},zh?'应用后恢复基础形状。':'The basic shape will be restored when you apply.');
+ pane.querySelector('input[type=file]').onchange=async e=>{
+  const file=e.target.files[0];if(!file)return;
+  const token=++appearanceRead;detailAppearance=null;appearanceBusy=false;document.getElementById('detailApply').disabled=false;
+  if(file.size>8*1024*1024){status.textContent=zh?'模型不能超过 8 MiB。':'Models must be 8 MiB or smaller.';return;}
+  appearanceBusy=true;document.getElementById('detailApply').disabled=true;
+  status.textContent=zh?'正在读取模型…':'Reading model…';
+  try{const bytes=new Uint8Array(await file.arrayBuffer());let binary='';for(let i=0;i<bytes.length;i+=8192)binary+=String.fromCharCode(...bytes.subarray(i,i+8192));
+   if(token!==appearanceRead||generation!==detailGeneration)return;
+   stage({glb:btoa(binary),name:file.name},(zh?'待应用：':'Ready to apply: ')+file.name);
+  }catch(_){if(token===appearanceRead){appearanceBusy=false;document.getElementById('detailApply').disabled=false;status.textContent=zh?'无法读取模型。':'Could not read the model.';}}
+ };
+ pane.querySelector('.appearance-copy').onclick=async()=>{
+  const description=pane.querySelector('textarea').value.trim();if(!description){status.textContent=zh?'请先描述需要的造型。':'Describe the shape first.';return;}
+  const request='Use iso-topology to create and apply a node appearance. Project: '+PATH+'; node: '+detailTarget.key+'. Desired appearance: '+description+'. Preserve all architecture, connections, labels and authored constraints. Use iso_node_appearance and save the portable project.';
+  try{await navigator.clipboard.writeText(request);status.textContent=zh?'已复制，可粘贴给 Agent。':'Copied. Paste this into your Agent.';}catch(_){status.textContent=zh?'无法访问剪贴板。':'Clipboard is unavailable.';}
+ };
+ fetch('/api/appearances').then(r=>{if(!r.ok)throw Error();return r.json();}).then(rows=>{
+  if(generation!==detailGeneration)return;
+  rows.forEach(row=>{const b=document.createElement('button');b.type='button';b.dataset.preset=row.id;b.setAttribute('aria-pressed',String(row.asset_id===current?.asset_id));
+   const img=document.createElement('img');img.src=row.thumbnail;img.alt='';img.width=140;img.height=94;const text=document.createElement('span');text.textContent=zh?row.name_zh:row.name;b.append(img,text);
+   b.onclick=()=>stage({preset:row.id},(zh?'待应用：':'Ready to apply: ')+text.textContent);grid.appendChild(b);
+  });
+ }).catch(()=>{if(generation===detailGeneration)status.textContent=zh?'造型库加载失败，请重新打开。':'Could not load shapes. Reopen this dialog to retry.';});
+}
+function closeDetail(){hideDialog(detailModal); detailTarget=null; detailAppearance=null; appearanceRead++; detailGeneration++;}
 detailModal.addEventListener('mousedown',e=>{ if(e.target===detailModal) closeDetail(); });
 async function applyDetail(){
-  if(!detailTarget||!serverOK) return;
-  const t=detailTarget, changes={};
+  if(!detailTarget||!serverOK||appearanceBusy) return;
+  const t=detailTarget, generation=detailGeneration, changes={};
   detailFields.querySelectorAll('[data-key]').forEach(el=>{
     if(el.disabled) return;
     const v=fieldVal(el);
     if(v!==el.getAttribute('data-orig')) changes[el.getAttribute('data-key')]=v;
   });
-  if(!Object.keys(changes).length){ closeDetail(); return; }
+  if(!Object.keys(changes).length&&!detailAppearance){ closeDetail(); return; }
   const qp = qpFor(t);
+  appearanceBusy=true;detailFields.inert=true;document.getElementById('detailApply').disabled=true;
   try{
-    const r=await studioFetch('/api/edit?'+qp+'&f='+encodeURIComponent(JSON.stringify(changes))+'&format='+encodeURIComponent(LANG)+projQS(),
-      {method:'POST',body:srcEl.value});
-    if(!r.ok) return;
+    const url=detailAppearance?'/api/appearance?format='+encodeURIComponent(LANG)+projQS():'/api/edit?'+qp+'&f='+encodeURIComponent(JSON.stringify(changes))+'&format='+encodeURIComponent(LANG)+projQS();
+    const r=await studioFetch(url,{method:'POST',body:srcEl.value,appearance:detailAppearance?{...detailAppearance,node:t.key,fields:changes}:undefined});
+    if(!r.ok){const message=await r.text();showIssues([{severity:'error',path:'$',message}]);const status=detailFields.querySelector('.appearance-status');if(status)status.textContent=message;return;}
     const data=await r.json();
-    if(!data.svg||typeof data.yaml!=='string')return;
+    if(generation!==detailGeneration||!data.svg||typeof data.yaml!=='string')return;
     pushUndo();
     if(typeof data.yaml==='string'){ srcEl.value=data.yaml; setDirty(srcEl.value!==ORIGINAL);
       persistDraft(); }
     if(data.svg){ updateModel(data); zoomer.innerHTML=data.svg; buildMap(); paint(pinnedRange()); wireHover(); wireDrag(); adaptStage(); markRendered(); }
     showIssues(data.issues||[]);
     closeDetail();
-  }catch(_){}
+  }catch(e){if(!e.stale&&generation===detailGeneration)showIssues([{severity:'error',path:'$',message:e.message}]);}
+  finally{if(generation===detailGeneration){detailFields.inert=false;appearanceBusy=false;document.getElementById('detailApply').disabled=false;}}
 }
 function wireDrag(){
   zoomer.querySelectorAll('path[data-edge-hit]').forEach(p=>p.remove());

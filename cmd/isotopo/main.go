@@ -29,6 +29,11 @@ func main() {
 		os.Exit(2)
 	}
 	switch os.Args[1] {
+	case "appearance":
+		if err := appearanceCommand(os.Args[2:]); err != nil {
+			fmt.Fprintln(os.Stderr, "error:", err)
+			os.Exit(1)
+		}
 	case "design":
 		if err := designCommand(os.Args[2:]); err != nil {
 			fmt.Fprintln(os.Stderr, "error:", err)

@@ -1,0 +1,5 @@
+tray = box(3.6, 1.8, 0.25, z0=0) | bevel(all, 0.05, segs=3) | mat("tray", color=(0.53, 0.47, 0.35), metallic=0.2, roughness=0.7)
+item_a = box(0.65, 1.45, 0.75, z0=0.25) | move(-1.15, 0, 0) | bevel(all, 0.05, segs=3) | mat("message", color=(0.87, 0.79, 0.61), roughness=0.8)
+item_b = box(0.65, 1.45, 0.75, z0=0.25) | move(-0.38, 0, 0) | bevel(all, 0.05, segs=3) | mat("message", color=(0.87, 0.79, 0.61), roughness=0.8)
+item_c = box(0.65, 1.45, 0.75, z0=0.25) | move(0.38, 0, 0) | bevel(all, 0.05, segs=3) | mat("message", color=(0.87, 0.79, 0.61), roughness=0.8)
+item_d = box(0.65, 1.45, 0.75, z0=0.25) | move(1.15, 0, 0) | bevel(all, 0.05, segs=3) | mat("message", color=(0.87, 0.79, 0.61), roughness=0.8)

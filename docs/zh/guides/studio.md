@@ -25,6 +25,24 @@ isotopo serve out/project.isotopo.json
 
 项目自动保存会在渲染成功后将源码和状态一起原子写入；错误源码保留在编辑器中，不覆盖上一份可用项目。YAML 支持完整画布操作；JSON/D2 可编辑源码和预览，不保证每个 YAML 编辑操作都支持它们。
 
+## 节点造型
+
+在本地 Studio 中双击节点，打开「节点造型」。选择内置造型，或导入不超过 8 MiB 的静态 GLB 模型，再按「更新」。造型与其他属性修改一次提交；无效模型不会覆盖原图。
+
+模型资源嵌入 YAML/JSON 源码，随项目一起保存。已保存的模型可离线重开和渲染，撤销、重做会恢复对应造型。「恢复基础形状」保留可复用的资源，避免删除其他节点正在使用的模型。标签和连线仍是独立的图表元素。当前造型编辑支持 YAML/JSON 节点，不支持 D2 源码或容器节点。
+
+需要定制造型时，展开「描述自定义造型」，把要求复制给已连接 iso-topology 的 Agent。Agent 通过 `iso_node_appearance` 处理建模过程；这个文本框本身不会调用 AI 服务。用户无需安装或学习另一个建模工具。
+
+也可以通过命令行离线应用预设：
+
+```bash
+isotopo appearance list
+isotopo appearance apply --node api --preset gateway --output styled.yaml architecture.yaml
+isotopo design styled.yaml out
+```
+
+导入模型必须自带几何和不透明材质；外部资源、纹理、透明材质和动画会被拒绝。模型主体在 SVG 内使用栅格图像，标签和连线仍为矢量。
+
 ## 自动保存
 
 直接 serve 普通源码文件时，可解析的非空编辑会自动保存到绑定文件。Auto render 控制自动渲染，不控制保存。源码能解析不代表没有校验问题；图可能显示最后一次成功渲染的结果。

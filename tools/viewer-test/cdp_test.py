@@ -481,6 +481,36 @@ for attempt in range(100):
     time.sleep(.1)
 check("project-reopens-saved-lock", ev("layoutState.positions.api.locked&&srcEl.value.indexOf('offset:')<0"))
 check("project-mobile-no-overflow", ev("document.documentElement.scrollWidth<=390"))
+# Appearance changes follow the same source/state transaction as ordinary edits.
+check("appearance-preset-undo-reopen", ev("""
+(async()=>{while(syncing)await new Promise(r=>setTimeout(r,20));
+const before=srcEl.value;await openDetail({kind:'node',key:'api'});
+for(let i=0;i<100&&!detailFields.querySelector('[data-preset=gateway]');i++)await new Promise(r=>setTimeout(r,20));
+const pick=detailFields.querySelector('[data-preset=gateway]');if(!pick)return false;
+pick.click();await applyDetail();const applied=srcEl.value;
+const drawn=applied.includes('appearance:')&&!!zoomer.querySelector('g[data-part-id=api] image');
+undo();for(let i=0;i<100&&!designIsCurrent();i++)await new Promise(r=>setTimeout(r,20));
+const restored=srcEl.value===before;redo();
+for(let i=0;i<100&&!designIsCurrent();i++)await new Promise(r=>setTimeout(r,20));
+await overwriteFile();const saved=await(await fetch('/api/source')).json();
+return drawn&&restored&&srcEl.value===applied&&saved.source===applied;})()
+"""))
+check("appearance-invalid-is-atomic", ev("""
+(async()=>{const before=srcEl.value;await openDetail({kind:'node',key:'api'});
+detailAppearance={glb:btoa('invalid model'),name:'invalid.glb'};await applyDetail();
+const kept=!detailModal.hidden&&srcEl.value===before&&!document.getElementById('detailApply').disabled&&detailFields.querySelector('.appearance-status').textContent.includes('invalid');
+closeDetail();return kept;})()
+"""))
+check("appearance-response-preserves-new-input", ev("""
+(async()=>{while(syncing)await new Promise(r=>setTimeout(r,20));
+const before=srcEl.value;await openDetail({kind:'node',key:'api'});detailAppearance={preset:'service'};
+const originalFetch=window.fetch;let release,start;const started=new Promise(r=>start=r);
+window.fetch=async(...args)=>{if(String(args[0]).startsWith('/api/appearance')){start();await new Promise(r=>release=r);}return originalFetch(...args);};
+try{const request=applyDetail();await started;const newer=before+'\\n# typed during appearance request';srcEl.value=newer;setDirty(true);lastTypeTime=Date.now();
+release();await request;return srcEl.value===newer&&!document.getElementById('detailApply').disabled;}
+finally{window.fetch=originalFetch;closeDetail();srcEl.value=before;setDirty(true);await rerender();}})()
+"""))
+
 project_server.terminate()
 
 ws.close(); proc.terminate()

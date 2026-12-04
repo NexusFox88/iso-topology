@@ -1,6 +1,7 @@
 package main
 
 import (
+	"context"
 	"encoding/json"
 	"fmt"
 	isotopo "github.com/NexusFox88/iso-topology"
@@ -122,6 +123,58 @@ func studioHandler(in string) (http.Handler, error) {
 		return out, res, e
 	}
 	mux := http.NewServeMux()
+	mux.HandleFunc("GET /api/appearances", studioAppearanceCatalog)
+	mux.HandleFunc("POST /api/appearance", func(w http.ResponseWriter, r *http.Request) {
+		var request struct {
+			Source     string               `json:"source"`
+			Appearance appearanceChange     `json:"appearance"`
+			Previous   *isotopo.LayoutState `json:"previous"`
+		}
+		decoder := json.NewDecoder(http.MaxBytesReader(w, r.Body, studioSourceLimit))
+		if e := decoder.Decode(&request); e != nil {
+			http.Error(w, e.Error(), 400)
+			return
+		}
+		var trailing any
+		if e := decoder.Decode(&trailing); e != io.EOF {
+			http.Error(w, "expected one appearance request", 400)
+			return
+		}
+		if projectMode && request.Previous == nil {
+			http.Error(w, "project request requires layout state", 400)
+			return
+		}
+		if request.Previous != nil {
+			r = r.WithContext(context.WithValue(r.Context(), studioDesignKey{}, &isotopo.DesignOptions{Previous: request.Previous}))
+		}
+		op, e := request.Appearance.operation()
+		if e != nil {
+			http.Error(w, e.Error(), 422)
+			return
+		}
+		body := []byte(request.Source)
+		if len(request.Appearance.Fields) > 0 {
+			body, e = isotopo.ApplyOpText(sourceLang, body, isotopo.EditOp{Kind: "set-field", Target: "node", ID: op.ID, Fields: request.Appearance.Fields})
+			if e != nil {
+				http.Error(w, e.Error(), 422)
+				return
+			}
+			if renamed := request.Appearance.Fields["id"]; renamed != "" {
+				op.ID = renamed
+			}
+		}
+		out, res, e := apply(sourceLang, body, op, r)
+		if e != nil {
+			http.Error(w, e.Error(), 422)
+			return
+		}
+		if res.svg == "" {
+			http.Error(w, "node appearance could not be rendered", 422)
+			return
+		}
+		w.Header().Set("Content-Type", "application/json")
+		json.NewEncoder(w).Encode(map[string]any{"yaml": string(out), "svg": res.svg, "issues": res.issues, "model": res.model, "routes": res.routes, "screenLabels": res.screenLabels, "planLabels": res.planLabels, "layout_state": res.state, "report": res.report})
+	})
 	mux.HandleFunc("GET /api/ping", func(w http.ResponseWriter, r *http.Request) {
 		w.Write([]byte("ok"))
 	})
@@ -139,7 +192,7 @@ func studioHandler(in string) (http.Handler, error) {
 		w.Write(data)
 	})
 	mux.HandleFunc("POST /api/render", func(w http.ResponseWriter, r *http.Request) {
-		body, err := io.ReadAll(io.LimitReader(r.Body, 4<<20))
+		body, err := readStudioBody(w, r)
 		if err != nil {
 			http.Error(w, err.Error(), 400)
 			return
@@ -162,7 +215,7 @@ func studioHandler(in string) (http.Handler, error) {
 	// a blank or unparseable document can never clobber the file (warnings are
 	// fine — only a hard load error blocks the write).
 	mux.HandleFunc("POST /api/save", func(w http.ResponseWriter, r *http.Request) {
-		body, err := io.ReadAll(io.LimitReader(r.Body, 4<<20))
+		body, err := readStudioBody(w, r)
 		if err != nil {
 			http.Error(w, err.Error(), 400)
 			return
@@ -202,7 +255,7 @@ func studioHandler(in string) (http.Handler, error) {
 	// writes a bend delta on the ci-th connector. Returns {yaml, svg,
 	// issues} so Studio updates editor AND canvas in one round-trip.
 	mux.HandleFunc("POST /api/move", func(w http.ResponseWriter, r *http.Request) {
-		body, err := io.ReadAll(io.LimitReader(r.Body, 4<<20))
+		body, err := readStudioBody(w, r)
 		if err != nil {
 			http.Error(w, err.Error(), 400)
 			return
@@ -274,7 +327,7 @@ func studioHandler(in string) (http.Handler, error) {
 	// right-click "edit details" modal. /api/edit writes the user's changes
 	// back (comment-preserving) and re-renders.
 	mux.HandleFunc("POST /api/fields", func(w http.ResponseWriter, r *http.Request) {
-		body, err := io.ReadAll(io.LimitReader(r.Body, 4<<20))
+		body, err := readStudioBody(w, r)
 		if err != nil {
 			http.Error(w, err.Error(), 400)
 			return
@@ -301,10 +354,40 @@ func studioHandler(in string) (http.Handler, error) {
 		}
 		fields = isotopo.LocalizeFields(fields, q.Get("uilang"))
 		w.Header().Set("Content-Type", "application/json")
-		json.NewEncoder(w).Encode(map[string]any{"fields": fields})
+		var appearance any
+		if q.Get("kind") == "node" {
+			if doc, e := loadDocument(sourceLang, body); e == nil {
+				var assetID string
+				var walk func([]*isotopo.CompositePart)
+				walk = func(parts []*isotopo.CompositePart) {
+					for _, p := range parts {
+						if p == nil {
+							continue
+						}
+						if p.ID == q.Get("id") && p.Appearance != nil {
+							assetID = p.Appearance.Asset
+						}
+						walk(p.Parts)
+					}
+				}
+				for id, n := range doc.Nodes {
+					if n == nil {
+						continue
+					}
+					if id == q.Get("id") && n.Appearance != nil {
+						assetID = n.Appearance.Asset
+					}
+					walk(n.Parts)
+				}
+				if a, ok := doc.Assets[assetID]; ok {
+					appearance = map[string]string{"asset_id": assetID, "name": a.Name}
+				}
+			}
+		}
+		json.NewEncoder(w).Encode(map[string]any{"fields": fields, "appearance": appearance})
 	})
 	mux.HandleFunc("POST /api/edit", func(w http.ResponseWriter, r *http.Request) {
-		body, err := io.ReadAll(io.LimitReader(r.Body, 4<<20))
+		body, err := readStudioBody(w, r)
 		if err != nil {
 			http.Error(w, err.Error(), 400)
 			return
@@ -336,7 +419,7 @@ func studioHandler(in string) (http.Handler, error) {
 	// v4.8 — structural ops: delete a node (+its connectors) or edge, or
 	// duplicate a node. Comment-preserving text surgery on the posted source.
 	mux.HandleFunc("POST /api/op", func(w http.ResponseWriter, r *http.Request) {
-		body, err := io.ReadAll(io.LimitReader(r.Body, 4<<20))
+		body, err := readStudioBody(w, r)
 		if err != nil {
 			http.Error(w, err.Error(), 400)
 			return

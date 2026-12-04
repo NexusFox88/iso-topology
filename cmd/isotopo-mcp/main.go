@@ -172,6 +172,7 @@ func toolList() []map[string]any {
 		},
 	}
 	return []map[string]any{
+		appearanceTool(),
 		designTool(dslProps),
 		{
 			"name":        "iso_capabilities",
@@ -246,6 +247,8 @@ func toolList() []map[string]any {
 
 func callTool(name string, args json.RawMessage) (text string, isError bool) {
 	switch name {
+	case "iso_node_appearance":
+		return callAppearance(args)
 	case "iso_design":
 		return callDesign(args)
 	case "iso_capabilities":
