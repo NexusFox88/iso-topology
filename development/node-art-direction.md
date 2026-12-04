@@ -16,7 +16,7 @@ slot never invents a service port, a status light never invents deployment state
 | Surface composition | Panels, vents, bands, separators and indicators | Normalized `faces.*.details`; clipped SVG primitives, native and WASM |
 | Information | Label/icon hierarchy and legibility at delivery size | Shared top-face fitting/measurement; new family defaults grow before layout. Header/rows/cells share measurement and rendering; final-width reports expose limits |
 | State | Meaning that survives color loss | Explicit label/legend plus authored dashed planned state or emphasis stroke |
-| Composition | Node quality survives neighboring nodes and edits | Measured ring clearance and projected track expansion; incremental composition remains separate work |
+| Composition | Node quality survives neighboring nodes and edits | Measured ring clearance and projected track expansion; explicit source/state history preserves incremental composition |
 
 `technical` establishes one consistent material system: warm paper, matte faces,
 quiet internal strokes, darker outer edges, shallow service/compute housings,
@@ -71,7 +71,7 @@ No game artwork or scripts were copied into the product. The adapted ring
 clearance mechanism retains the open-diagram license in `LICENSES/` and release
 archives. Surface primitives and curved mapping are native implementations.
 
-## Visual findings and remaining acceptance work
+## Visual findings and acceptance boundaries
 
 The first six-family atlas exposed a real failure: a tall foreground host covered
 part of the compute label despite non-overlapping ground footprints. Track
@@ -82,9 +82,10 @@ unchanged. This is conservative body separation, not a complete label/edge
 composition score; captions outside the body and nested tall children require
 separate acceptance.
 
-Do not interpret a richer atlas as finished product quality. Full content hierarchy, final-width typography, graph/route/label joint evaluation, explicit
-incremental layout state, default new-graph integration, and complete online
-verification remain release requirements in the temporary work plan.
+The atlas is one part of product quality. The release also integrates content
+hierarchy, final-width typography observations, graph/route/label evaluation,
+explicit incremental layout state and the shared default design workflow.
+See the validation record below for regression evidence and limits.
 
 ## Structured information, not just surface decoration
 
@@ -100,8 +101,10 @@ stay fixed; shape-inherited geometry can grow before layout.
 `samples/topology/structured-nodes` supplies only content and row layout. It is
 reviewed at 960, 576 and 320 px. At 960 px the semantic hierarchy is visible;
 at 576 px side-row text is too small for comfortable reading, and at 320 px it
-is an overview only. This is a capability foundation, not final-size acceptance.
-The final-size/composition work must address that limitation before release.
+is an overview only. This density limit is exposed in the final-width report and documented beside
+the full-size SVG link; the narrow inline image is not certified for body-text
+reading. The default workflow measures the emitted text and recommends a wider
+delivery size rather than silently shrinking it further.
 
 
 Group captions now share a text contract between automatic substrate sizing,

@@ -4,11 +4,13 @@ The bundle wraps the existing Go stdio server with a small Node launcher that se
 macOS/Linux/Windows and amd64/arm64. MCPB hosts supply Node (18+); users do not need Go.
 The launcher does not download executables or translate the MCP protocol.
 
-The bundle's version is the exact stable Go source tag. Packaging v0.16.0 does not
-include features merged after v0.16.0. In particular, use ordinary `iso_capabilities`
-with that version; the concise `section: quickstart` response is a later main-branch feature.
+The bundle's version is the exact stable Go source tag. The v0.18.0 bundle
+includes `iso_design`, portable source/layout projects, quality/display reports,
+and the concise `iso_capabilities` quickstart response. It includes the MIT
+notice for the adapted open-diagram ring-layout mechanism.
 From v0.17.0, the Go module uses `github.com/NexusFox88/iso-topology`.
-Earlier bundles remain tied to their original source tags.
+Earlier bundles remain tied to their original source tags; v0.16.0 does not
+contain these later features.
 
 ## Build and verify
 
@@ -17,12 +19,12 @@ that checkout. This script refuses mismatched tags or dirty sources.
 
 ```sh
 python3 distribution/mcpb/build.py \
-  --source /path/to/clean-release-checkout --tag v0.16.0 \
-  --output /path/to/staging/iso-topology-0.16.0
-mcpb validate /path/to/staging/iso-topology-0.16.0/manifest.json
-mcpb pack /path/to/staging/iso-topology-0.16.0 \
-  /path/to/artifacts/iso-topology-mcp-0.16.0.mcpb
-mcpb unpack /path/to/artifacts/iso-topology-mcp-0.16.0.mcpb /path/to/unpacked
+  --source /path/to/clean-release-checkout --tag v0.18.0 \
+  --output /path/to/staging/iso-topology-0.18.0
+mcpb validate /path/to/staging/iso-topology-0.18.0/manifest.json
+mcpb pack /path/to/staging/iso-topology-0.18.0 \
+  /path/to/artifacts/iso-topology-mcp-0.18.0.mcpb
+mcpb unpack /path/to/artifacts/iso-topology-mcp-0.18.0.mcpb /path/to/unpacked
 ```
 
 The initial package was validated/packed with `@anthropic-ai/mcpb@2.1.2`.
