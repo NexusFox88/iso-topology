@@ -17,6 +17,9 @@ func ParseYAML(data []byte) (*model.Document, error) {
 		return nil, fmt.Errorf("isotopo: yaml parse: %w", err)
 	}
 	normalizeDoc(doc)
+	if err := ResolveAssets(doc); err != nil {
+		return nil, fmt.Errorf("isotopo: models: %w", err)
+	}
 	return doc, nil
 }
 
@@ -77,6 +80,9 @@ func ParseJSON(data []byte) (*model.Document, error) {
 		return nil, fmt.Errorf("isotopo: json parse: %w", err)
 	}
 	normalizeDoc(doc)
+	if err := ResolveAssets(doc); err != nil {
+		return nil, fmt.Errorf("isotopo: models: %w", err)
+	}
 	return doc, nil
 }
 

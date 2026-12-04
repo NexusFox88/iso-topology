@@ -309,7 +309,7 @@ func PartOriginOffset(shape string, opts ConvertOpts) (tx, ty float64) {
 		b.Width, b.Depth, b.Height = w, d, h
 		minX, minY, _, _ := cloudContentBounds(b, -ox+m, -oy+m, 0, 0)
 		return -minX + m, -minY + m
-	case "wedge", "custom_path", "triprism", "hexprism", "octprism", "array1d", "array2d", "array3d", "rack":
+	case "model", "wedge", "custom_path", "triprism", "hexprism", "octprism", "array1d", "array2d", "array3d", "rack":
 		// These renderers use the box frame even when the outline does not
 		// reach its corners; cornerRadius does not select the rounded path.
 		return d*cos30 + m, h + m

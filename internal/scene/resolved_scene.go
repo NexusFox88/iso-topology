@@ -76,6 +76,10 @@ func PartDimensions(p *model.CompositePart) (w, d, h float64) {
 		o.Width, o.Depth, o.Height = p.Geom.W, p.Geom.D, p.Geom.H
 		o.Sides, o.TopScale, o.Params = p.Geom.Sides, p.Geom.TopScale, p.Geom.Params
 	}
+	if p.Appearance != nil {
+		o.Model = model.AppearanceMesh(p.Appearance)
+		return iso25d.ShapeDimensions("model", o)
+	}
 	return iso25d.ShapeDimensions(p.Shape, o)
 }
 

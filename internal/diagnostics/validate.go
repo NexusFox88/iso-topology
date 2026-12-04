@@ -20,6 +20,7 @@ func Validate(doc *model.Document) []model.Issue {
 	}
 	var issues []model.Issue
 
+	issues = append(issues, modelAssetIssues(doc)...)
 	issues = append(issues, themeRoleIssues(doc)...)
 	issues = append(issues, faceDetailIssues(doc)...)
 	issues = append(issues, structuredContentIssues(doc)...)

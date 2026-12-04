@@ -29,6 +29,9 @@ func RenderWithCanvas(n *model.Node, theme *model.Theme, canvas *model.Canvas, a
 	if n == nil {
 		return ""
 	}
+	if n.Appearance != nil {
+		n = standaloneModelScene(n)
+	}
 	// v0.8 — flat top-down plan view is a separate renderer (planview.go);
 	// it shares the layout solver and style cascade but never touches the
 	// isometric path, so iso output is byte-for-byte unchanged.
@@ -114,7 +117,11 @@ func RenderCompositeWithVisibility(n *model.Node, theme *model.Theme, canvas *mo
 		var screenLabel, labelBg, labelBorder, labelColor string
 		var labelFamily, labelWeight string
 		var labelSize float64 = 13
-		if mergedForLabel != nil && mergedForLabel.Text != nil && mergedForLabel.Text.Orient == "screen" {
+		labelText := &model.Text{}
+		if mergedForLabel != nil && mergedForLabel.Text != nil {
+			labelText = mergedForLabel.Text
+		}
+		if p.Appearance != nil || labelText.Orient == "screen" {
 			screenLabel = p.Label
 			// v3.1 — stack clones (id~1, id~2, …) repeat the base part's
 			// label; one screen label per stack, on the base copy only.
@@ -122,17 +129,17 @@ func RenderCompositeWithVisibility(n *model.Node, theme *model.Theme, canvas *mo
 				screenLabel = ""
 			}
 			isoLabel = ""
-			labelBg = mergedForLabel.Text.BoxBg
-			labelBorder = mergedForLabel.Text.BoxBorder
-			labelColor = mergedForLabel.Text.Color
-			labelFamily = mergedForLabel.Text.Family
-			labelWeight = mergedForLabel.Text.Weight
-			if mergedForLabel.Text.Size != nil && *mergedForLabel.Text.Size > 0 {
-				labelSize = *mergedForLabel.Text.Size
+			labelBg = labelText.BoxBg
+			labelBorder = labelText.BoxBorder
+			labelColor = labelText.Color
+			labelFamily = labelText.Family
+			labelWeight = labelText.Weight
+			if labelText.Size != nil && *labelText.Size > 0 {
+				labelSize = *labelText.Size
 			}
 		}
 		sub := &model.Node{
-			Shape:   p.Shape,
+			Shape: p.Shape, Appearance: p.Appearance,
 			Geom:    p.Geom,
 			Style:   p.Style,
 			Preset:  p.Preset,
@@ -329,7 +336,7 @@ func RenderParts(doc *model.Document) map[string]string {
 		}
 		scenepkg.WalkAtomicParts(n.Parts, func(p *model.CompositePart) {
 			sub := &model.Node{
-				Shape:   p.Shape,
+				Shape: p.Shape, Appearance: p.Appearance,
 				Geom:    p.Geom,
 				Style:   p.Style,
 				Preset:  p.Preset,

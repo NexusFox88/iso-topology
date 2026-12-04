@@ -499,6 +499,7 @@ func writeDSLSchema() error {
 			"canvas":      canvasSchema(),
 			"theme":       themeSchema(),
 			"nodes":       nodesMapSchema(shapeEnum),
+			"assets":      modelAssetsSchema(),
 			"annotations": annotationsSchema(),
 		},
 	}
@@ -628,6 +629,7 @@ func nodeSchema(shapeEnum []string) map[string]any {
 		"type":     "object",
 		"required": []string{"shape"},
 		"properties": map[string]any{
+			"appearance": appearanceSchema(),
 			"shape":      map[string]any{"type": "string", "enum": shapeEnum, "description": "One of the iso shapes from capabilities."},
 			"geom":       geomSchema(),
 			"style":      styleSchema(),
@@ -648,20 +650,21 @@ func compositePartSchema(shapeEnum []string) map[string]any {
 		"type":     "object",
 		"required": []string{"shape"},
 		"properties": map[string]any{
-			"id":       map[string]any{"type": "string", "description": "Stable id — referenced by connectors and annotations."},
-			"shape":    map[string]any{"type": "string", "enum": shapeEnum},
-			"geom":     geomSchema(),
-			"style":    styleSchema(),
-			"preset":   map[string]any{"type": "string", "description": "Name of a theme.presets entry to merge under this part's style."},
-			"label":    map[string]any{"type": "string"},
-			"icon":     map[string]any{"type": "string"},
-			"content":  contentSchema(),
-			"offset":   worldPointSchema(),
-			"position": map[string]any{"type": "object", "properties": map[string]any{"i": map[string]any{"type": "integer"}, "j": map[string]any{"type": "integer"}}},
-			"stack":    stackSchema(),
-			"parts":    map[string]any{"type": "array", "description": "Nested parts — only honored when shape == group."},
-			"place":    placeSchema(),
-			"layout":   layoutSchema(),
+			"id":         map[string]any{"type": "string", "description": "Stable id — referenced by connectors and annotations."},
+			"appearance": appearanceSchema(),
+			"shape":      map[string]any{"type": "string", "enum": shapeEnum},
+			"geom":       geomSchema(),
+			"style":      styleSchema(),
+			"preset":     map[string]any{"type": "string", "description": "Name of a theme.presets entry to merge under this part's style."},
+			"label":      map[string]any{"type": "string"},
+			"icon":       map[string]any{"type": "string"},
+			"content":    contentSchema(),
+			"offset":     worldPointSchema(),
+			"position":   map[string]any{"type": "object", "properties": map[string]any{"i": map[string]any{"type": "integer"}, "j": map[string]any{"type": "integer"}}},
+			"stack":      stackSchema(),
+			"parts":      map[string]any{"type": "array", "description": "Nested parts — only honored when shape == group."},
+			"place":      placeSchema(),
+			"layout":     layoutSchema(),
 		},
 	}
 }
@@ -780,4 +783,22 @@ func annotationsSchema() map[string]any {
 			},
 		},
 	}
+}
+
+func appearanceSchema() map[string]any {
+	return map[string]any{"type": "object", "required": []string{"asset"}, "additionalProperties": false,
+		"description": "Optional node model; semantic shape, labels and connections remain independent.",
+		"properties":  map[string]any{"asset": map[string]any{"type": "string", "pattern": "^sha256:[0-9a-f]{64}$", "description": "Reference to an embedded document asset."}}}
+}
+func modelAssetsSchema() map[string]any {
+	return map[string]any{"type": "object", "maxProperties": 2048,
+		"description":   "Portable, content-addressed opaque GLB models. No URLs or external files. Textures, animation and transparent materials are not supported.",
+		"propertyNames": map[string]any{"pattern": "^sha256:[0-9a-f]{64}$"},
+		"additionalProperties": map[string]any{"type": "object", "required": []string{"format", "data", "sha256"}, "additionalProperties": false,
+			"properties": map[string]any{
+				"format": map[string]any{"const": "glb"},
+				"data":   map[string]any{"type": "string", "contentEncoding": "base64", "maxLength": 22369624},
+				"sha256": map[string]any{"type": "string", "pattern": "^[0-9a-f]{64}$"},
+				"name":   map[string]any{"type": "string"},
+			}}}
 }

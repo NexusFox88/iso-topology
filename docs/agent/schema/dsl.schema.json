@@ -47,6 +47,40 @@
       },
       "type": "array"
     },
+    "assets": {
+      "additionalProperties": {
+        "additionalProperties": false,
+        "properties": {
+          "data": {
+            "contentEncoding": "base64",
+            "maxLength": 22369624,
+            "type": "string"
+          },
+          "format": {
+            "const": "glb"
+          },
+          "name": {
+            "type": "string"
+          },
+          "sha256": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "format",
+          "data",
+          "sha256"
+        ],
+        "type": "object"
+      },
+      "description": "Portable, content-addressed opaque GLB models. No URLs or external files. Textures, animation and transparent materials are not supported.",
+      "maxProperties": 2048,
+      "propertyNames": {
+        "pattern": "^sha256:[0-9a-f]{64}$"
+      },
+      "type": "object"
+    },
     "canvas": {
       "description": "Document-level backdrop (iso ground grid, solid color, etc.)",
       "properties": {
@@ -79,6 +113,21 @@
     "nodes": {
       "additionalProperties": {
         "properties": {
+          "appearance": {
+            "additionalProperties": false,
+            "description": "Optional node model; semantic shape, labels and connections remain independent.",
+            "properties": {
+              "asset": {
+                "description": "Reference to an embedded document asset.",
+                "pattern": "^sha256:[0-9a-f]{64}$",
+                "type": "string"
+              }
+            },
+            "required": [
+              "asset"
+            ],
+            "type": "object"
+          },
           "connectors": {
             "description": "Directed lines between parts (composite only).",
             "items": {
@@ -303,6 +352,21 @@
             "description": "Children — only consulted when shape == composite or group.",
             "items": {
               "properties": {
+                "appearance": {
+                  "additionalProperties": false,
+                  "description": "Optional node model; semantic shape, labels and connections remain independent.",
+                  "properties": {
+                    "asset": {
+                      "description": "Reference to an embedded document asset.",
+                      "pattern": "^sha256:[0-9a-f]{64}$",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "asset"
+                  ],
+                  "type": "object"
+                },
                 "content": {
                   "additionalProperties": false,
                   "description": "Structured box-family content. Header replaces the top label; rows occupy the right face; cells form a top-face grid below the header. Authored dimensions remain fixed; inherited shapeGeoms can grow.",

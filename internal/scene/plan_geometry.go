@@ -15,7 +15,7 @@ func PlanFootprints(n *model.Node, theme *model.Theme) []geometry.PlanRect {
 		collectPlanRects(n.Parts, 0, 0, 0, theme, &rects, n.GridStep)
 	} else {
 		st := style.ResolveStyleWithRole(theme, n.Shape, n.Role, n.Preset, n.Style)
-		w, d, h := PlanDims(n.Shape, n.Geom)
+		w, d, h := PartDimensions(&model.CompositePart{Shape: n.Shape, Geom: n.Geom, Appearance: n.Appearance})
 		rects = append(rects, PlanRectFor(n.Label, n.Label, 0, 0, 0, w, d, h, n.Shape, st, false))
 	}
 	return rects
@@ -41,6 +41,9 @@ func planCollectAt(parts []*model.CompositePart, ox, oy, oz float64, theme *mode
 		x, y, z := PartLocalOffset(p, gridStep)
 		x, y, z = x+ox, y+oy, z+oz
 		w, d, h := PlanDims(p.Shape, p.Geom)
+		if p.Appearance != nil {
+			w, d, h = PartDimensions(p)
+		}
 		container := model.IsContainerShape(p.Shape) || len(p.Parts) > 0
 		st := style.ResolveStyleWithRole(theme, p.Shape, p.Role, p.Preset, p.Style)
 		i := len(*out)

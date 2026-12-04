@@ -5,6 +5,9 @@
     {"Name": "WY", "Type": "float64", "Tag": "json:\"wy\"", "Anonymous": false},
     {"Name": "WZ", "Type": "float64", "Tag": "json:\"wz\"", "Anonymous": false}
   ],
+  "Appearance": [
+    {"Name": "Asset", "Type": "string", "Tag": "yaml:\"asset\" json:\"asset\"", "Anonymous": false}
+  ],
   "Annotation": [
     {"Name": "Anchor", "Type": "string", "Tag": "yaml:\"anchor\" json:\"anchor\"", "Anonymous": false},
     {"Name": "Text", "Type": "string", "Tag": "yaml:\"text\" json:\"text\"", "Anonymous": false},
@@ -54,6 +57,7 @@
     {"Name": "Color", "Type": "string", "Tag": "yaml:\"color\" json:\"color\"", "Anonymous": false}
   ],
   "CompositePart": [
+    {"Name": "Appearance", "Type": "*Appearance", "Tag": "yaml:\"appearance,omitempty\" json:\"appearance,omitempty\"", "Anonymous": false},
     {"Name": "ID", "Type": "string", "Tag": "yaml:\"id,omitempty\" json:\"id,omitempty\"", "Anonymous": false},
     {"Name": "Shape", "Type": "string", "Tag": "yaml:\"shape\" json:\"shape\"", "Anonymous": false},
     {"Name": "Geom", "Type": "*Geom", "Tag": "yaml:\"geom,omitempty\" json:\"geom,omitempty\"", "Anonymous": false},
@@ -296,6 +300,7 @@
     {"Name": "Size", "Type": "*float64", "Tag": "yaml:\"size,omitempty\" json:\"size,omitempty\"", "Anonymous": false}
   ],
   "Document": [
+    {"Name": "Assets", "Type": "meshasset.Library", "Tag": "yaml:\"assets,omitempty\" json:\"assets,omitempty\"", "Anonymous": false},
     {"Name": "Canvas", "Type": "*Canvas", "Tag": "yaml:\"canvas,omitempty\" json:\"canvas,omitempty\"", "Anonymous": false},
     {"Name": "Theme", "Type": "*Theme", "Tag": "yaml:\"theme,omitempty\" json:\"theme,omitempty\"", "Anonymous": false},
     {"Name": "Nodes", "Type": "map[string]*Node", "Tag": "yaml:\"nodes\" json:\"nodes\"", "Anonymous": false},
@@ -471,6 +476,7 @@
     {"Name": "EdgeStyle", "Type": "string", "Tag": "json:\"edge_style\"", "Anonymous": false}
   ],
   "Node": [
+    {"Name": "Appearance", "Type": "*Appearance", "Tag": "yaml:\"appearance,omitempty\" json:\"appearance,omitempty\"", "Anonymous": false},
     {"Name": "Shape", "Type": "string", "Tag": "yaml:\"shape\" json:\"shape\"", "Anonymous": false},
     {"Name": "Geom", "Type": "*Geom", "Tag": "yaml:\"geom,omitempty\" json:\"geom,omitempty\"", "Anonymous": false},
     {"Name": "Style", "Type": "*Style", "Tag": "yaml:\"style,omitempty\" json:\"style,omitempty\"", "Anonymous": false},

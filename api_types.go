@@ -21,6 +21,9 @@ import (
 // actual surface or the renderer's resolved connector ports.
 type AnchorPoint = render.AnchorPoint
 
+// Appearance selects a portable model while preserving node semantics.
+type Appearance = model.Appearance
+
 // Annotation is a screen-space callout pinned to a composite part. It
 // renders as a rounded text box (multi-line if Text contains '\n') with
 // a thin leader line back to the anchor part's projected silhouette.

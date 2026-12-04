@@ -281,3 +281,5 @@ func TestPublicDocumentMethodsAndRoundTrip(t *testing.T) {
 		t.Fatal("YAML round trip changed the submitted scene")
 	}
 }
+
+var _ func(*isotopo.Document) error = isotopo.ResolveModelAssets

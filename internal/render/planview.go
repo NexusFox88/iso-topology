@@ -8,8 +8,10 @@ import (
 	model "github.com/NexusFox88/iso-topology/internal/model"
 	"github.com/NexusFox88/iso-topology/internal/quality"
 	"github.com/NexusFox88/iso-topology/internal/routing"
+	"github.com/NexusFox88/iso-topology/internal/scene"
 	"github.com/NexusFox88/iso-topology/internal/style"
 	"github.com/NexusFox88/iso-topology/internal/svgdoc"
+	"github.com/NexusFox88/iso-topology/iso25d"
 )
 
 // RenderPlan emits the top-down plan SVG for a scene. A nil or empty scene
@@ -68,6 +70,17 @@ func RenderResolvedPlan(p *resolvedPlanScene, canvas *model.Canvas, hl *quality.
 	fmt.Fprintf(&sb, `<rect x="0" y="0" width="%.2f" height="%.2f" fill="%s"/>`, W, H, svgdoc.PlanEsc(bg))
 	fmt.Fprintf(&sb, `<defs><marker id="planarrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="%s"/></marker></defs>`, edgeInk)
 
+	models := map[string]*model.Appearance{}
+	if p.node != nil {
+		if p.node.Appearance != nil {
+			models[p.node.Label] = p.node.Appearance
+		}
+		scene.WalkAtomicParts(p.node.Parts, func(part *model.CompositePart) {
+			if part.Appearance != nil {
+				models[part.ID] = part.Appearance
+			}
+		})
+	}
 	texts := content.Texts
 	fonts := map[string]bool{}
 	drawRect := func(i int, r geometry.PlanRect) {
@@ -82,9 +95,16 @@ func RenderResolvedPlan(p *resolvedPlanScene, canvas *model.Canvas, hl *quality.
 			dash = ` stroke-dasharray="6 4"`
 			fill = "none"
 		}
-		fmt.Fprintf(&sb,
-			`<rect x="%.2f" y="%.2f" width="%.2f" height="%.2f" rx="%.1f" ry="%.1f" fill="%s" stroke="%s" stroke-width="%.1f"%s/>`,
-			px, py, r.W, r.D, style.PlanRadius, style.PlanRadius, svgdoc.PlanEsc(fill), svgdoc.PlanEsc(r.Stroke), style.PlanLineW(r), dash)
+		if appearance := models[r.Id]; appearance != nil {
+			full, err := iso25d.RenderModelPlan(iso25d.ConvertOpts{Model: model.AppearanceMesh(appearance), Width: r.W, Depth: r.D, Height: r.H, Margin: 24})
+			if err == nil {
+				fmt.Fprintf(&sb, `<g transform="translate(%.4f %.4f)">%s</g>`, px-24, py-24, full)
+			}
+		} else {
+			fmt.Fprintf(&sb,
+				`<rect x="%.2f" y="%.2f" width="%.2f" height="%.2f" rx="%.1f" ry="%.1f" fill="%s" stroke="%s" stroke-width="%.1f"%s/>`,
+				px, py, r.W, r.D, style.PlanRadius, style.PlanRadius, svgdoc.PlanEsc(fill), svgdoc.PlanEsc(r.Stroke), style.PlanLineW(r), dash)
+		}
 		if r.Label == "" {
 			return
 		}

@@ -43,6 +43,15 @@ func ShapeBody(shape string, o ConvertOpts) ProjectedBody {
 	}
 	arc := body.arc
 	switch shape {
+	case "model":
+		surfaces, err := ModelSurfaces(o)
+		if err != nil {
+			return body
+		}
+		for _, f := range surfaces {
+			body.Polygons = append(body.Polygons, [][2]float64{f.Screen[0], f.Screen[1], f.Screen[2]})
+		}
+		return body
 	case "iso_text", "title", "composite":
 		return body
 	case "circle":

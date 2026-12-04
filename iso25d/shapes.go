@@ -3,6 +3,8 @@ package iso25d
 import (
 	"math"
 	"strings"
+
+	"github.com/NexusFox88/iso-topology/meshasset"
 )
 
 // Convert2DTo25D — central iso shape dispatcher.
@@ -11,6 +13,8 @@ import (
 // rendered shape's options are projected from it. Shape-specific
 // renderers live in shape_*.go files; this file owns the dispatch.
 type ConvertOpts struct {
+	// Model is resolved geometry for shape=model; node semantics remain separate.
+	Model                *meshasset.Mesh
 	ContentLayout        string
 	Width, Depth, Height float64
 	Sides                int                     // polygon sides (3+); only used by shape=polygon
@@ -104,6 +108,9 @@ func Convert2DTo25D(shapeType string, o ConvertOpts) string {
 func convert2DTo25D(shapeType string, o ConvertOpts, fonts fontResources) string {
 	shapeType = strings.ToLower(strings.TrimSpace(shapeType))
 	switch shapeType {
+	case "model":
+		svg, _ := RenderModel(o)
+		return svg
 
 	case "cylinder", "stored_data", "queue":
 		c := DefaultIsoCylinder()
