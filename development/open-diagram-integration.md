@@ -62,22 +62,21 @@ An explicitly large authored ring remains large. Documentation provides a
 full-size view instead of pretending all labels are readable in a 320 px overview.
 See [validation evidence and boundaries](design-quality-validation.md).
 
-## Integration decisions and acceptance contracts
+## Final integration decisions and evidence
 
-| Mechanism to absorb | Existing owner and adaptation | Acceptance criterion |
+| Upstream mechanism | Delivered decision | Evidence and limit |
 | --- | --- | --- |
-| Measure before arranging (`Block.measure`, `Tile.measure`) | Share final text metrics with `scene` content measurement; feed measured extents into `layout`. Reuse the existing `textmetrics` font bindings and explicit fallback instead of introducing a second font engine. | Long English/Chinese labels and rename operations reserve sufficient space at actual export size. Measurement and painting agree. |
-| Measured columns and relative placement (`columns`, `right_of`, `below`) | Reuse our row/column/grid and `place` solvers. Let architecture roles and flow choose these arrangements as candidate compositions; avoid a second placement API. | Chain, branch/shared dependency and nested-deployment cases pass without fixture-specific coordinates. |
-| Destination-ordered ports (`_route`) | Add geometric endpoint ordering inside `routing`, keeping connector evaluation in authored order. Preserve named ports and explicit face/waypoint contracts. | Reordering connector declarations does not introduce port-order crossings; existing crowding and observation invariance tests remain green. |
-| Straighten free opposing endpoints (`_straighten`) | Compare with the existing `iso_route_simplify` endpoint/route candidates; retain the existing silhouette and obstacle checks rather than transplanting 2D rectangle assumptions. | Opposing free ports produce a straight connection when safe; fixed ports and cross-height routes retain their contracts. |
-| Spread shared lanes (`_spread`, `_tracks`) | Generate bounded lane candidates in `routing`; check all affected routes against projected bodies and existing/future edges. Upstream enumerates permutations only for small groups; retain a strict work budget. | Reduced shared strokes without additional crossings, hidden arrows or unnecessary bends. |
-| Route-attached label candidates (`_set_points`, `_place_labels`) | Reuse existing measured label placement and near-route candidates. Include group-title and previously placed-label obstacles using submitted screen geometry. | Labels remain associated with their edge; no body/title/label overlaps at document display width. |
-| Named post-layout problems (`_check`) | Extend existing observational `diagnostics`; repair/candidate selection stays in its owning layer. Expose actionable quality observations through existing reports/MCP. | Enabling reports cannot change the image; problems identify the actual nodes/edges and do not claim an unsolved diagram is clean. |
+| Measure before arranging (`Block.measure`, `Tile.measure`) | Shared native content measurement, font bindings, wrapping, headers/rows/cells and render observations. No second font engine. | Long labels, mixed Chinese/English captions and renames are regressions. Unbound fallback fonts remain estimates. |
+| Measured columns and relative placement (`columns`, `right_of`, `below`) | Reused row/column/grid and `place` solvers in bounded candidate composition; added scoped graph relationships for nested auto groups. | Architecture-only chain, shared dependency and grouped-deployment cases need no fixture-specific positions. |
+| Destination-ordered ports (`_route`) | Retained request-owned routing, authored connector order and existing crowding costs. Did not port upstream's endpoint permutation logic. | Named ports, explicit faces and waypoints remain authoritative. Connector-order invariance is not promised. |
+| Straighten free opposing endpoints (`_straighten`) | Reused silhouette-aware endpoint simplification; extended safe bounded escapes when the short path cuts through a body. | Straight/simple-route cases and fixed-port/cross-height contracts pass. A necessary obstacle escape may have more bends. |
+| Spread shared lanes (`_spread`, `_tracks`) | Reused existing lane candidates and existing/future route crowding; retained a bounded budget. | Shared-lane and observation-invariance regressions pass. This is not exhaustive lane permutation search. |
+| Route-attached label candidates (`_set_points`, `_place_labels`) | Reused measured route-label candidates and evaluated final routed/text output in design candidate selection. | Per-object quality gates prevent accepting newly hidden content merely for a lower average cost. Constrained inputs can still report defects. |
+| Named post-layout problems (`_check`) | Extended read-only diagnostics with final-width typography and connector approach-space observations; exposed reports across CLI/MCP/Studio/Playground. | Problems identify actual objects; unresolved body coverage is not a visibility certificate. |
 
-Before implementing each row, compare its existing counterpart and demonstrate a
-failing case; reuse or extend it instead of importing redundant algorithms.
-The source file locations above refer to the pinned upstream commit, not moving
-`main`. Ported code must retain the attribution and its applicable license.
+Each mechanism was compared with its existing native counterpart. The source
+locations refer to the pinned upstream commit, not moving `main`. Adapted ring
+code retains attribution; no Python renderer or game artwork is bundled.
 
 ## Native capabilities beyond the reference
 

@@ -48,3 +48,52 @@ its coordinate-authored cloud templates do not establish arbitrary-graph or
 incremental-layout quality. The game project's illustrated artwork likewise is
 not evidence that its tile engine generates those images. We adopt verified
 mechanisms, and make no unmeasured claim of aesthetic superiority over either.
+
+
+## Matched-content release comparison
+
+A final comparison used the pinned open-diagram renderer and the downloaded
+v0.18.0 CLI with the same two components, five body entries and one relationship:
+Order service (`POST /orders`, `Publishes OrderCreated`, `Owner: Commerce`) →
+Fulfillment (`Consumes OrderCreated`, `Retries failed jobs`). No coordinates or
+geometry dimensions were authored for the iso-topology input. Both outputs were
+inspected at 960 px; the native SVG was rasterized with its embedded font bytes,
+not the rasterizer's system fallback.
+
+Open-diagram produced a 1069×287 horizontal panel composition with no reported
+problems and a 12 px source minimum font (about 10.8 px at 960 px wide). Its body
+entries remain horizontal and compact. Iso-topology selected a measured flow
+composition, retained all content and the relationship, and reported no text/body
+occlusions, tunnels, overlaps or crossings. Its projected minimum em was 20.28 px
+at 960 px, with a 569 px recommended width for the 12 px reference. Body content
+wraps onto the visible side faces, using substantially more vertical space.
+
+The result demonstrates information preservation and a different spatial design
+vocabulary, not a universal aesthetic win. Dense horizontal reading remains an
+advantage of the reference's panel arrangement. Projection, intended width and
+reading task must remain part of any comparison; neither project's diagnostic
+success is a subjective beauty score.
+
+## Published release verification
+
+v0.18.0 is tagged at `e78e4414ddc24660dcebc37d30322a47a4a796fb`. All six
+GitHub CLI/MCP archives were downloaded, SHA-256 checked and inspected for both
+executables and the upstream MIT notice. The downloaded macOS arm64 CLI generated
+the documentation default-design SVG byte-for-byte; its Studio edited, saved,
+exported and reopened a portable project. An external Go module fetched v0.18.0
+and reproduced the same design from saved state.
+
+The MCPB was validated, packed and unpacked with official MCPB 2.1.2. Its public
+SHA-256 is `98f6d60295b1e1a10b4bf198df2e9919fdfd4ce427d1ba2d54fb67b2b510c6fb`.
+macOS and Linux manifest execution exercised all eight advertised tools' presence,
+validation/render/design, portable state replay and clean protocol termination.
+The Registry publication workflow verified the public 0.18.0 metadata and package.
+Cross-compilation and archive checks do not claim Windows or every CPU's runtime
+was exercised, nor that installation through every desktop MCP host was tested.
+
+The public Playground reports the release engine commit and passes edit/export,
+state-only revision, project reopening, undo/redo, invalid-source and mobile checks.
+All 24 maintained diagrams (46 SVG/PNG files) were checked against the live docs:
+29 files match byte-for-byte; 17 SVGs differ only by observed CDN normalization of
+path trailing whitespace and redundant `xml:lang`. Element structure, content,
+geometry and styling match after only those transformations.
