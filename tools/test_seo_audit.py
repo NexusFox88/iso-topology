@@ -174,6 +174,26 @@ class DownloadAuditTest(unittest.TestCase):
                 self.assertFalse(report["downloads"][0]["bytes_match"])
                 self.assertEqual(report["downloads"][0]["comparison"], "svg_structure")
 
+    def test_svg_redundant_language_attribute_is_distinct_from_language_changes(self):
+        url = BASE + "/assets/diagram.svg"
+        before = b'<svg xmlns="http://www.w3.org/2000/svg"><text lang="en" xml:lang="en" xml:space="preserve">A B</text></svg>'
+        equivalent = before.replace(b' xml:lang="en"', b'')
+        cases = [
+            (before, equivalent, True),
+            (before, equivalent.replace(b'lang="en"', b'lang="ja"'), False),
+            (before, equivalent.replace(b' lang="en"', b''), False),
+            (before, before.replace(b'xml:lang="en"', b'xml:lang="ja"'), False),
+            (before.replace(b' lang="en"', b''), equivalent.replace(b' lang="en"', b''), False),
+            (before, equivalent.replace(b' xml:space="preserve"', b''), False),
+            (before, equivalent.replace(b'A B', b'A  B'), False),
+        ]
+        for source, response, passed in cases:
+            with self.subTest(source=source, response=response):
+                report, _ = self.run_downloads('<a href="/assets/diagram.svg">SVG</a>',
+                    {"docs/assets/diagram.svg": source},
+                    {url: (url, {"Content-Type": "image/svg+xml"}, response)})
+                self.assertEqual(report["passed"], passed, report)
+
     def test_missing_checkout_source_is_not_silently_skipped(self):
         report, calls = self.run_downloads('<a href="/assets/missing.yaml">YAML</a>', {}, {})
         self.assertFalse(report["passed"])

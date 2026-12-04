@@ -196,10 +196,11 @@ def download_source(address, base, docs_root):
 
 
 def svg_structure(data):
-    """Normalize XML serialization and only outer SVG path-data whitespace.
+    """Normalize host serialization without discarding drawing or language changes.
 
     The host may spell empty elements differently or trim a path's trailing
-    space. Keep text/tails, comments, styles, attributes, and path commands.
+    space, or omit xml:lang when the same text element retains an identical lang.
+    Keep text/tails, comments, styles, other attributes, and path commands.
     Path whitespace: https://www.w3.org/TR/SVG/paths.html#PathDataBNF
     """
     output = []
@@ -215,6 +216,14 @@ def svg_structure(data):
             if tag == "{http://www.w3.org/2000/svg}path" and "d" in attrs:
                 attrs = dict(attrs)
                 attrs["d"] = attrs["d"].strip(" \t\r\n")
+            # SVG 2 defines both attributes; an identical pair carries the same
+            # language as lang alone. Do not erase conflicts or a lone xml:lang.
+            # https://www.w3.org/TR/SVG2/struct.html#LangSpaceAttrs
+            xml_lang = "{http://www.w3.org/XML/1998/namespace}lang"
+            if (tag == "{http://www.w3.org/2000/svg}text" and xml_lang in attrs
+                    and attrs.get("lang") == attrs[xml_lang]):
+                attrs = dict(attrs)
+                del attrs[xml_lang]
             return super().start(tag, attrs)
 
         def doctype(self, name, pubid, system):

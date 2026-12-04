@@ -138,6 +138,13 @@ because production may still be deploying. Offline regression tests run in the
 Documentation workflow. This audit does not establish search-engine indexing,
 rankings, browser performance or AI recommendation rates.
 
+Download checks retain raw hashes and compare SVG structure when the host only
+changes serialization. The comparison also accepts removal of `xml:lang` from
+an SVG text element only when an identical explicit `lang` remains. Different
+languages, missing language metadata, text, geometry, and `xml:space` changes
+still fail. The two hosted architecture-view SVGs were rasterized against their
+checkout sources to confirm this exact transport difference preserves pixels.
+
 Search Console and Bing verification values in `seo.metatags` are public
 ownership-verification tags, not account credentials. Keep them after verification.
 Submit the canonical `/sitemap.xml` to each service and use their URL inspection
