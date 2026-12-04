@@ -26,7 +26,7 @@ function designIsCurrent(){return !DESIGN_MODE||(designValid&&srcEl.value===acce
 async function studioFetch(url,init={}){
  if(!DESIGN_MODE||init.method!=='POST')return fetch(url,init);
  const source=srcEl.value,state=stateKey(),revision=designRevision;
- const options={...init,body:JSON.stringify({source:init.body,previous:layoutState,reflow:!!init.reflow,width:960}),headers:{'Content-Type':'application/json'}};
+ const options={...init,body:JSON.stringify({source:init.body,previous:layoutState,reflow:!!init.reflow,purpose:init.purpose}),headers:{'Content-Type':'application/json'}};
  const response=await fetch(url,options),decode=response.json.bind(response);
  if(!response.ok&&!url.startsWith('/api/save')&&revision===designRevision&&srcEl.value===source&&stateKey()===state){
   showIssues([{severity:'error',path:'$',message:await response.clone().text()}]);
@@ -40,6 +40,7 @@ async function studioFetch(url,init={}){
   if(data.report){
    const zh=typeof UILANG!=='undefined'&&UILANG==='zh',notes=[...(data.issues||[])];
    for(const defect of data.report.defects||[]){
+    if(['content-fragmentation','content-tower','content-missing','content-weight','content-word-break','composition-aspect'].includes(defect.kind))notes.push({severity:defect.severity,path:defect.location||'$',message:defect.message});
     if(defect.kind==='connector-space'){
      const index=Number((defect.location||'').split(':')[1]);
      notes.push({severity:'warning',path:Number.isInteger(index)?`nodes.scene.connectors[${index}]`:'$',message:zh?'箭头前的直线空间偏紧。请放大检查，或重新整理布局。':'Limited space before the arrow. Zoom in to inspect, or recompose the layout.'});
@@ -98,7 +99,7 @@ function restoreDraft(){
    edits is never touched — this is chrome only. */
 const I18N={
   en:{
-    exp_project:"↓ Project", recompose:"Recompose",
+    exp_project:"↓ Project", recompose:"Recompose", purpose:"Use", purpose_overview:"README overview", purpose_explanation:"Detailed explanation", purpose_deployment:"Deployment map",
     brand_sub:"isometric diagrams as code", save_policy:"Saved locally", save_static:"Static preview · no file sync", save_pending:"Unsaved changes", save_busy:"Saving…", save_error:"Not saved", save_offline:"Renderer offline", close:"Close", source_editor:"Diagram source", lang_title:"Language · 语言",
     stale:"showing last good render",
     exp_svg:"↓ SVG", t_exp_svg:"download exactly what the canvas shows (last good render if the source is broken)",
@@ -140,7 +141,7 @@ const I18N={
     df_clear:"Clear", df_browse:"Browse…"
   },
   zh:{
-    exp_project:"↓ 项目", recompose:"重新构图",
+    exp_project:"↓ 项目", recompose:"重新构图", purpose:"用途", purpose_overview:"README 概览", purpose_explanation:"详细说明", purpose_deployment:"部署视图",
     brand_sub:"代码即等距架构图", save_policy:"已保存到本地", save_static:"静态预览 · 不同步文件", save_pending:"有未保存的修改", save_busy:"保存中…", save_error:"未保存", save_offline:"渲染器离线", close:"关闭", source_editor:"图形源码", lang_title:"Language · 语言",
     stale:"显示上一次成功的渲染",
     exp_svg:"↓ SVG", t_exp_svg:"下载画布当前所见(源码出错时为上次成功的渲染)",
@@ -445,7 +446,7 @@ window.interactionModel=null;
 window.screenLabels=null;
 function updateModel(data){
  if(DESIGN_MODE&&data&&data.layout_state){
-  layoutState=data.layout_state;designRevision++;designValid=true;
+  layoutState=data.layout_state;document.getElementById("design-purpose").value=layoutState.purpose||"overview";designRevision++;designValid=true;
   acceptedDesignSource=srcEl.value;acceptedDesignLayout=stateKey();
   setDirty(srcEl.value!==ORIGINAL);persistDraft();
  }
@@ -2140,7 +2141,7 @@ function toggleView(){
   if(b){ b.textContent = VIEWMODE==='top' ? L('view_plan') : L('view_iso'); b.classList.toggle('on', VIEWMODE==='top'); }
   if(serverOK) rerender();
 }
-async function rerender(reflow=false){
+async function rerender(reflow=false,purpose=""){
   reflow=reflow===true;
   if(!serverOK) return;
   cancelSegmentDrag();
@@ -2148,12 +2149,12 @@ async function rerender(reflow=false){
   renderBtn.textContent=L('rendering');
   setStatus('',L('rendering'),'');
   try{
-    const r=await studioFetch('/api/render?format='+encodeURIComponent(LANG)+projQS(),{method:'POST',body:source,reflow});
+    const r=await studioFetch('/api/render?format='+encodeURIComponent(LANG)+projQS(),{method:'POST',body:source,reflow,purpose});
     const data=await r.json();
     if(version!==renderVersion||source!==srcEl.value||projection!==VIEWMODE)return;
     showIssues(data.issues||[]);
     if(data.svg){
-      if(reflow)pushUndo();
+      if(reflow||purpose)pushUndo();
       updateModel(data);
       zoomer.innerHTML=data.svg;
       buildMap(); paint(pinnedRange()); wireHover(); wireDrag(); adaptStage();
@@ -2507,9 +2508,11 @@ function downloadProject(){
  if(!DESIGN_MODE||!designIsCurrent())return;
  downloadBlob(new Blob([JSON.stringify({version:1,format:LANG,source:srcEl.value,layout_state:layoutState},null,2)],{type:'application/json'}),FILENAME);
 }
-for(const id of ['projectexport','recompose']){const el=document.getElementById(id);if(el)el.hidden=!DESIGN_MODE;}
+for(const id of ['projectexport','recompose','purpose-control']){const el=document.getElementById(id);if(el)el.hidden=!DESIGN_MODE;}
 if(DESIGN_MODE){const browse=document.querySelector('[data-i18n="foot_browse"]');if(browse)browse.hidden=true;}
 buildMap(); paint(null); wireHover(); wireDrag(); renderPath(); adaptStage();
 applyI18n();
 probe().then(()=>{if(serverOK)rerender();});
 if(location.protocol.startsWith('http')) setInterval(probe,5000);
+
+if(DESIGN_MODE)document.getElementById("design-purpose").value=layoutState?.purpose||"overview";

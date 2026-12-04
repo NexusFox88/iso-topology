@@ -120,7 +120,7 @@ func refineDesignInsertions(best *designCandidate, source *model.Document, previ
 					continue
 				}
 				state := layout.CaptureLayoutState(trial.Scene())
-				candidate := &designCandidate{name: "stable-refined", doc: trial, scene: drawn, report: report, defects: defects, state: state, movement: layout.LayoutMovement(state, *previous), space: space}
+				candidate := &designCandidate{presentation: best.presentation, name: "stable-refined", doc: trial, scene: drawn, report: report, defects: defects, state: state, movement: layout.LayoutMovement(state, *previous), space: space}
 				if designBetter(candidate, best, width) {
 					best = candidate
 				}

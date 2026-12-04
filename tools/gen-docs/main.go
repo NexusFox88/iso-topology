@@ -618,6 +618,7 @@ func contentSchema() map[string]any {
 	strings := map[string]any{"type": "array", "items": map[string]any{"type": "string"}}
 	grid := map[string]any{"type": "array", "items": strings}
 	return map[string]any{"type": "object", "additionalProperties": false, "description": "Structured box-family content. Header replaces the top label; rows occupy the right face; cells form a top-face grid below the header. Authored dimensions remain fixed; inherited shapeGeoms can grow.", "properties": map[string]any{
+		"layout": map[string]any{"type": "string", "enum": []string{"faces", "panel"}},
 		"header": map[string]any{"type": "string"}, "rows": strings, "rowColors": strings, "cells": grid, "cellColors": grid,
 	}}
 }

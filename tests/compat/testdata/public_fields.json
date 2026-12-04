@@ -275,6 +275,7 @@
     {"Name": "Conflicts", "Type": "[]ConnectorLabelConflict", "Tag": "json:\"conflicts,omitempty\"", "Anonymous": false}
   ],
   "Content": [
+    {"Name": "Layout", "Type": "string", "Tag": "yaml:\"layout,omitempty\" json:\"layout,omitempty\"", "Anonymous": false},
     {"Name": "Header", "Type": "string", "Tag": "yaml:\"header,omitempty\" json:\"header,omitempty\"", "Anonymous": false},
     {"Name": "Rows", "Type": "[]string", "Tag": "yaml:\"rows,omitempty\" json:\"rows,omitempty\"", "Anonymous": false},
     {"Name": "RowColors", "Type": "[]string", "Tag": "yaml:\"rowColors,omitempty\" json:\"rowColors,omitempty\"", "Anonymous": false},
@@ -282,6 +283,7 @@
     {"Name": "CellColors", "Type": "[][]string", "Tag": "yaml:\"cellColors,omitempty\" json:\"cellColors,omitempty\"", "Anonymous": false}
   ],
   "ContentFitObservation": [
+    {"Name": "Composition", "Type": "*iso25d.ContentComposition", "Tag": "json:\"composition,omitempty\"", "Anonymous": false},
     {"Name": "NodeID", "Type": "string", "Tag": "json:\"node_id\"", "Anonymous": false},
     {"Name": "PartID", "Type": "string", "Tag": "json:\"part_id,omitempty\"", "Anonymous": false},
     {"Name": "PartIndex", "Type": "int", "Tag": "json:\"part_index\"", "Anonymous": false},
@@ -647,6 +649,8 @@
     {"Name": "Status", "Type": "string", "Tag": "json:\"status\"", "Anonymous": false},
     {"Name": "Scope", "Type": "string", "Tag": "json:\"scope\"", "Anonymous": false},
     {"Name": "Reason", "Type": "string", "Tag": "json:\"reason,omitempty\"", "Anonymous": false},
+    {"Name": "SVGHeight", "Type": "float64", "Tag": "json:\"svg_height,omitempty\"", "Anonymous": false},
+    {"Name": "AspectRatio", "Type": "float64", "Tag": "json:\"aspect_ratio,omitempty\"", "Anonymous": false},
     {"Name": "SVGWidth", "Type": "float64", "Tag": "json:\"svg_width,omitempty\"", "Anonymous": false},
     {"Name": "ReferenceEmPX", "Type": "float64", "Tag": "json:\"reference_em_px\"", "Anonymous": false},
     {"Name": "MeasuredText", "Type": "int", "Tag": "json:\"measured_text\"", "Anonymous": false},
@@ -781,6 +785,7 @@
     {"Name": "WZ", "Type": "float64", "Tag": "yaml:\"wz,omitempty\" json:\"wz,omitempty\"", "Anonymous": false}
   ],
   "DesignOptions": [
+    {"Name": "Purpose", "Type": "string", "Tag": "json:\"purpose,omitempty\"", "Anonymous": false},
     {"Name": "Previous", "Type": "*LayoutState", "Tag": "json:\"previous,omitempty\"", "Anonymous": false},
     {"Name": "Reflow", "Type": "bool", "Tag": "json:\"reflow,omitempty\"", "Anonymous": false},
     {"Name": "Width", "Type": "float64", "Tag": "json:\"width,omitempty\"", "Anonymous": false}
@@ -796,6 +801,9 @@
     {"Name": "Issues", "Type": "[]Issue", "Tag": "json:\"issues,omitempty\"", "Anonymous": false}
   ],
   "LayoutState": [
+    {"Name": "Presentation", "Type": "string", "Tag": "json:\"presentation,omitempty\"", "Anonymous": false},
+    {"Name": "Purpose", "Type": "string", "Tag": "json:\"purpose,omitempty\"", "Anonymous": false},
+    {"Name": "DisplayWidth", "Type": "float64", "Tag": "json:\"display_width,omitempty\"", "Anonymous": false},
     {"Name": "Version", "Type": "int", "Tag": "json:\"version\"", "Anonymous": false},
     {"Name": "Positions", "Type": "map[string]LayoutPosition", "Tag": "json:\"positions\"", "Anonymous": false}
   ],

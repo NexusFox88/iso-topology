@@ -5,6 +5,7 @@ import (
 	"strings"
 
 	"github.com/NexusFox88/iso-topology/internal/catalog"
+	"github.com/NexusFox88/iso-topology/internal/style"
 )
 
 // Field is one editable, visually-impactful DSL field — one row of the Studio
@@ -204,6 +205,9 @@ func NodeSchema(shape string) []Field {
 		Field{Path: "style.text.family", Label: "Font family", Type: "text"},
 		Field{Path: "style.text.orient", Label: "Placement", Desc: "On the face, or flat below", Type: "choice", Control: "segmented", Options: []string{"", "iso", "screen"}},
 	)...)
+	if style.BoxFamilyShape(shape) {
+		f = append(f, sect("IconText", "Structured content", Field{Path: "content.header", Label: "Content heading", Desc: "Overrides the node label when set", Type: "text"}, Field{Path: "content.layout", Label: "Content layout", Desc: "Automatic for design; faces preserves legacy side rows", Type: "choice", Options: []string{"", "panel", "faces"}})...)
+	}
 	if !isCloud {
 		f = append(f, sect("IconText", "Icon",
 			Field{Path: "icon", Label: "Icon", Desc: "iso ref, image URL, or a local file", Type: "icon"},

@@ -332,5 +332,23 @@
       0,
       0
     ]
+  },
+  {
+    "source": "docs/assets/content-services.yaml",
+    "before": [
+      1
+    ],
+    "max_bends": [
+      0
+    ]
+  },
+  {
+    "source": "docs/assets/content-table.yaml",
+    "before": [
+      0
+    ],
+    "max_bends": [
+      1
+    ]
   }
 ]

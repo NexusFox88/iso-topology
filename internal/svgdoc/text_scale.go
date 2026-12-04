@@ -19,6 +19,7 @@ type TextScale struct {
 }
 type TypographyScale struct {
 	Width      float64
+	Height     float64
 	Text       []TextScale
 	Unmeasured int
 }
@@ -36,7 +37,7 @@ func InspectTypographyScale(svg string) (TypographyScale, error) {
 	if err != nil {
 		return out, err
 	}
-	_, _, out.Width, _, err = ParseViewBox(ExtractAttr(root.Tag(), "viewBox"))
+	_, _, out.Width, out.Height, err = ParseViewBox(ExtractAttr(root.Tag(), "viewBox"))
 	if err != nil {
 		return out, err
 	}

@@ -37,6 +37,7 @@ func studioProjectRequests(next http.Handler, format string) http.Handler {
 			return
 		}
 		var request struct {
+			Purpose  string           `json:"purpose"`
 			Source   string           `json:"source"`
 			Previous *iso.LayoutState `json:"previous"`
 			Reflow   bool             `json:"reflow"`
@@ -56,7 +57,7 @@ func studioProjectRequests(next http.Handler, format string) http.Handler {
 			http.Error(w, "project request requires layout state", 400)
 			return
 		}
-		options := &iso.DesignOptions{Previous: request.Previous, Reflow: request.Reflow, Width: request.Width}
+		options := &iso.DesignOptions{Previous: request.Previous, Reflow: request.Reflow, Width: request.Width, Purpose: request.Purpose}
 		r = r.WithContext(context.WithValue(r.Context(), studioDesignKey{}, options))
 		r.Body = io.NopCloser(bytes.NewBufferString(request.Source))
 		next.ServeHTTP(w, r)

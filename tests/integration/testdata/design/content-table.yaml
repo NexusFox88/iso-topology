@@ -1,0 +1,18 @@
+nodes:
+  scene:
+    shape: composite
+    parts:
+      - id: api
+        shape: rectangle
+        content:
+          header: Catalog API
+          rows: ['Owner: Product platform']
+          cells:
+            - [Route, Response]
+            - [GET /items, Item list]
+            - [POST /items, Created item]
+      - id: storage
+        shape: cylinder
+        label: "Catalog\nPostgreSQL"
+    connectors:
+      - {from: api, to: storage, routing: orthogonal}

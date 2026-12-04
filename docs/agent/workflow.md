@@ -11,6 +11,32 @@ For measured task results, raw source/SVG artifacts and limitations, see the
 
 For code-derived diagrams, start with the [repository evidence workflow](../guides/architecture-diagrams-from-code.md). For client and model boundaries, read [local rendering and data](../guides/local-rendering-and-data.md).
 
+## Start a new diagram with measured design
+
+1. Translate the requested architecture into stable IDs, component types and every
+   stated relationship. Keep source comments and user edits. Do not infer extra
+   services just to improve composition.
+2. Call `iso_design` with `purpose: "overview"`, `"explanation"` or `"deployment"`
+   and an explicit artifact directory. Omit geometry for automatic content sizing.
+   Use structured rows/tables only on supported box-family shapes.
+3. Read `defects`, `content_fits[].composition`, `display` and `readability` from
+   the response/report. Inspect the actual SVG or a rasterized image. A zero exit
+   status is not visual approval; estimated fonts still require visual review.
+4. For a layout concern, try one `reflow: true` at the same intended display width.
+   A second attempt needs a specific diagnosed source constraint to change;
+   repeating identical requests is not a search strategy. Accept only a result without new per-object
+   content loss, body overlap or routing failure. Do not shorten or delete facts
+   to clear diagnostics. Preserve the previous accepted project if no candidate
+   improves it, and report the specific remaining issue.
+5. Deliver `project.isotopo.json`, SVG and unchanged source. On the next user edit,
+   read the latest saved project, keep IDs, and submit its state as `previous`.
+   Add the requested cache/service or change the actual `content.header` when a
+   structured heading is used. Recheck the changed area and unaffected regions.
+
+This is an engine/tool workflow; the browser does not call a language model.
+Natural-language interpretation belongs to the connected Agent. Purpose sets a
+reading budget, not permission to summarize away nodes or edges.
+
 ## The complete loop
 
 ```mermaid

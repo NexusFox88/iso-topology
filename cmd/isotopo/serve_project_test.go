@@ -15,7 +15,7 @@ import (
 func TestStudioProjectPreviewSaveAndReplay(t *testing.T) {
 	const source = "# source stays authored\nnodes:\n  scene:\n    shape: composite\n    parts:\n      - {id: api, shape: rectangle, label: API}\n      - {id: db, shape: cylinder, label: Database}\n    connectors: [{from: api, to: db, routing: orthogonal}]\n"
 	doc, _ := iso.ParseYAML([]byte(source))
-	first, err := iso.DesignScene(doc, iso.DesignOptions{})
+	first, err := iso.DesignScene(doc, iso.DesignOptions{Purpose: "deployment"})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -67,6 +67,9 @@ func TestStudioProjectPreviewSaveAndReplay(t *testing.T) {
 		t.Fatal("served SVG differs from project")
 	}
 	moved := post("/api/move?kind=node&id=api&dwx=-80&dwy=-40", source, first.State, 200)
+	if moved.State.Purpose != "deployment" || moved.State.DisplayWidth != 1600 {
+		t.Fatal("Studio edit lost purpose")
+	}
 	if moved.Source != source {
 		t.Fatal("drag baked coordinates into source")
 	}

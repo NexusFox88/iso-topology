@@ -18,7 +18,8 @@ import (
 // ApplyDesignEdit consumes the geometry the user saw. Automatic coordinates stay
 // in explicit state; only an intentional source edit changes authored DSL.
 func ApplyDesignEdit(format string, src []byte, op EditOp, before DesignResult) ([]byte, layout.LayoutState, error) {
-	state := layout.LayoutState{Version: 1, Positions: map[string]layout.LayoutPosition{}}
+	state := before.State
+	state.Positions = map[string]layout.LayoutPosition{}
 	for key, p := range before.State.Positions {
 		state.Positions[key] = p
 	}

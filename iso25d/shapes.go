@@ -11,6 +11,7 @@ import (
 // rendered shape's options are projected from it. Shape-specific
 // renderers live in shape_*.go files; this file owns the dispatch.
 type ConvertOpts struct {
+	ContentLayout        string
 	Width, Depth, Height float64
 	Sides                int                     // polygon sides (3+); only used by shape=polygon
 	TopScale             float64                 // tapered prism: 0=apex, 0..1=frustum, 1=prism
@@ -246,6 +247,7 @@ func ShapeMinDims(shape string) (w, d, h float64) {
 
 func applyBox(o ConvertOpts, b *IsoBoxOpts) {
 	b.Rows, b.RowColors = o.Rows, o.RowColors
+	b.ContentLayout = o.ContentLayout
 	if o.Width > 0 {
 		b.Width = o.Width
 	}

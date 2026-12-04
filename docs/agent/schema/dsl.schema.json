@@ -197,6 +197,13 @@
               "header": {
                 "type": "string"
               },
+              "layout": {
+                "enum": [
+                  "faces",
+                  "panel"
+                ],
+                "type": "string"
+              },
               "rowColors": {
                 "items": {
                   "type": "string"
@@ -319,6 +326,13 @@
                       "type": "array"
                     },
                     "header": {
+                      "type": "string"
+                    },
+                    "layout": {
+                      "enum": [
+                        "faces",
+                        "panel"
+                      ],
                       "type": "string"
                     },
                     "rowColors": {

@@ -14,6 +14,9 @@ func structuredContentIssues(doc *model.Document) []model.Issue {
 		if c == nil {
 			return
 		}
+		if c.Layout != "" && c.Layout != "faces" && c.Layout != "panel" {
+			out = append(out, model.Issue{Severity: model.SeverityError, Path: path + ".content.layout", Message: "content layout must be faces or panel"})
+		}
 		if len(c.Cells) > 0 && !style.BoxFamilyShape(shape) {
 			out = append(out, model.Issue{Severity: model.SeverityWarning, Path: path + ".content.cells", Message: "structured top cells require a box-family node; this shape does not render cells"})
 		}

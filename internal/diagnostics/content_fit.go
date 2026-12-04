@@ -18,11 +18,12 @@ import (
 // index. Path points to the authored part when an unambiguous ID is available,
 // otherwise to its node. No automatic source patch is implied.
 type ContentFitObservation struct {
-	NodeID    string                  `json:"node_id"`
-	PartID    string                  `json:"part_id,omitempty"`
-	PartIndex int                     `json:"part_index"`
-	Path      string                  `json:"path"`
-	Fit       iso25d.ContentFitResult `json:"fit"`
+	Composition *iso25d.ContentComposition `json:"composition,omitempty"`
+	NodeID      string                     `json:"node_id"`
+	PartID      string                     `json:"part_id,omitempty"`
+	PartIndex   int                        `json:"part_index"`
+	Path        string                     `json:"path"`
+	Fit         iso25d.ContentFitResult    `json:"fit"`
 }
 
 // ContentFits returns bounded top-face layout observations in deterministic
@@ -54,8 +55,16 @@ func contentFitsInNode(n *model.Node, theme *model.Theme, canvas *model.Canvas, 
 	if n.Shape != "composite" {
 		shape, o := style.Flatten(n, theme)
 		var out []ContentFitObservation
-		for _, fit := range observedFaceFits(iso25d.ShapeContent(shape, o)) {
-			out = append(out, ContentFitObservation{NodeID: nodeID, PartIndex: -1, Path: path, Fit: fit})
+		fits := observedFaceFits(iso25d.ShapeContent(shape, o))
+		if len(fits) == 0 && n.Content != nil {
+			fits = append(fits, iso25d.ContentFitResult{Status: "unsupported"})
+		}
+		for i, fit := range fits {
+			obs := ContentFitObservation{NodeID: nodeID, PartIndex: -1, Path: path, Fit: fit}
+			if i == 0 {
+				obs.Composition = iso25d.ObserveContentComposition(shape, o)
+			}
+			out = append(out, obs)
 		}
 		return out
 	}
@@ -87,6 +96,9 @@ func contentFitsInNode(n *model.Node, theme *model.Theme, canvas *model.Canvas, 
 		}
 		shape, o := style.FlattenCompositeContent(p, theme)
 		fits := observedFaceFits(iso25d.ShapeContent(shape, o))
+		if len(fits) == 0 && p.Content != nil {
+			fits = append(fits, iso25d.ContentFitResult{Status: "unsupported"})
+		}
 		pp := paths[p.ID]
 		if pp == "" {
 			pp = paths[scene.StackBase(p.ID)]
@@ -94,8 +106,12 @@ func contentFitsInNode(n *model.Node, theme *model.Theme, canvas *model.Canvas, 
 		if pp == "" {
 			pp = path
 		}
-		for _, fit := range fits {
-			out = append(out, ContentFitObservation{NodeID: nodeID, PartID: p.ID, PartIndex: i, Path: pp, Fit: fit})
+		for j, fit := range fits {
+			obs := ContentFitObservation{NodeID: nodeID, PartID: p.ID, PartIndex: i, Path: pp, Fit: fit}
+			if j == 0 {
+				obs.Composition = iso25d.ObserveContentComposition(shape, o)
+			}
+			out = append(out, obs)
 		}
 	}
 	return out
@@ -173,6 +189,28 @@ func ContentFitIssues(doc *model.Document) []model.Issue {
 // overflow in one label must not pay for overflowing a different icon/label.
 func AddContentFitDefects(out quality.VisualDefects, observations []ContentFitObservation) {
 	for _, o := range observations {
+		if c := o.Composition; c != nil {
+			key := quality.VisualDefect{Kind: "content-composition", A: o.NodeID + ":" + o.PartID, Peer: -1}
+			if o.PartID == "" {
+				key.Peer = o.PartIndex
+			}
+			if c.WordBreaks > 0 {
+				key.B = "word-break"
+				out[key] = float64(c.WordBreaks)
+			}
+			if c.MissingLines > 0 {
+				key.B = "missing"
+				out[key] = float64(c.MissingLines)
+			}
+			if c.AuthoredLines > 0 && c.ExtraLines >= 3 && c.RenderedLines >= 2*c.AuthoredLines {
+				key.B = "fragmentation"
+				out[key] = float64(c.ExtraLines)
+			}
+			if c.BodyAspect > 1.4 {
+				key.B = "tower"
+				out[key] = c.BodyAspect
+			}
+		}
 		if o.Fit.Status != "estimated-overflow" {
 			continue
 		}

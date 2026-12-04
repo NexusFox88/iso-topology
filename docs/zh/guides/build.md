@@ -62,3 +62,23 @@ isotopo snapshot input.yaml ./out
 SVG 用于支持矢量的文档；PNG 用于需要位图的场景。PDF 需要外部转换器。保存作者源码，以便下一次修改。
 
 [格式参考（英文）](/guides/choose-format) · [布局指南（英文）](/guides/layout) · [主题参考（英文）](/reference/dsl-theme) · [导出指南（英文）](/getting-started/05-publishing)
+
+## 正文面板与用途
+
+`isotopo design --purpose overview architecture.yaml out` 面向 960px 的 README；
+`explanation` 使用 1280px，`deployment` 使用 1600px 并增加自动候选的连线空间。
+`--width` 可指定目标宽度。Studio 和免安装试用中的用途选择使用同一引擎，
+项目文件保存用途与宽度，后续编辑、撤销和重开都保留它们。用途不会删减架构。
+
+未指定主题、尺寸和内容布局的矩形正文节点默认采用浅层信息面板。
+`content.layout: panel` 可在自定义主题中显式启用；`faces` 保留旧版侧面正文。
+标题、正文和表格先按真实文本测量，再决定继承尺寸；明确指定的尺寸仍然有效。
+圆柱等形状保留自身轮廓，不支持正文行时会报告问题，不能把没有画出的内容当成简洁。
+
+![自动测量的服务正文面板](/assets/content-services.svg)
+
+[打开完整 SVG 阅读正文](/assets/content-services.svg) · [下载架构源](/assets/content-services.yaml)。
+576px 及更窄展示为概览，正文应通过完整图阅读。
+
+报告会定位碎行、高塔、同级信息节点比例悬殊和过长构图。保存前还要查看实际图形，
+并验证加入节点、加长标题后无关区域是否稳定；字号测量不代表字体回退和视觉可读性已经合格。

@@ -12,7 +12,7 @@ rendering pipeline.
 ### `isotopo design` — architecture-first drawing and stable edits
 
 ```bash
-isotopo design [--state layout-state.json] [--width 960] [--reflow] <input> <output-dir>
+isotopo design [--state layout-state.json] [--purpose overview|explanation|deployment] [--width 960] [--reflow] <input> <output-dir>
 ```
 
 Supply nodes and relationships in YAML, JSON or D2. The design workflow measures
@@ -46,13 +46,20 @@ layout. **Recompose** reorganizes unlocked nodes. Source export contains only
 the architecture; **Project** export retains the layout as well.
 
 Save the source and state together for undo or reopening. State version 1 records
-parent-local world positions and dimensions, keyed by escaped stable ID paths.
+parent-local world positions and dimensions, keyed by escaped stable ID paths,
+plus optional `purpose`, `display_width` and the selected `presentation`. Older
+version-1 files remain valid. Keep the returned state intact: the engine retains
+its accepted word-sizing policy on reopen and stable edits; reflow can reconsider it.
 A position's `locked: true` survives reflow; explicit newly authored coordinates
 take precedence. Locks do not freeze dimensions or a parent group's position.
 Duplicate or missing part IDs, unknown state versions and invalid geometry fail
 with an error. Stale state entries for deleted parts disappear on the next save.
 
-`--width` sets the intended display width (160–10000 pixels; default 960).
+`--purpose` chooses overview (960px), explanation (1280px), or deployment
+(1600px with more automatic routing space). Default: overview. Purpose and width
+are retained in project state. Changing purpose selects its default width unless
+an explicit `--width` overrides it. `--width` accepts 160–10000 pixels.
+A purpose change does not discard stable positions or imply `--reflow`.
 `report.json` includes `display`: font em after submitted SVG transforms and
 viewport scaling, the smallest lines, and a recommended width against a 12px
 compressed-em design target. This measures size, not glyph ink, contrast, clipping

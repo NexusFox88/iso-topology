@@ -1,0 +1,22 @@
+nodes:
+  scene:
+    shape: composite
+    parts:
+      - id: entry
+        shape: hexprism
+        label: Public gateway
+      - id: service
+        shape: rectangle
+        content:
+          header: Inventory service
+          rows: ['Reserves available stock', 'Emits StockReserved']
+      - id: store
+        shape: cylinder
+        label: "Inventory\nPrimary database"
+      - id: events
+        shape: queue
+        label: Stock events
+    connectors:
+      - {from: entry, to: service, routing: orthogonal}
+      - {from: service, to: store, routing: orthogonal}
+      - {from: service, to: events, routing: orthogonal}

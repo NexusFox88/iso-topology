@@ -23,6 +23,7 @@ func buildRenderReport(doc *model.Document, labels []typography.ScreenLabel) dia
 		return rep
 	}
 	rep.ContentFits = diagnostics.ContentFits(doc)
+	rep.Defects = append(rep.Defects, diagnostics.ContentCompositionDefects(rep.ContentFits)...)
 	for _, observation := range rep.ContentFits {
 		if issue, ok := diagnostics.ContentFitIssue(observation); ok {
 			rep.Defects = append(rep.Defects, diagnostics.ReportDefect{Kind: "content-fit", Severity: string(issue.Severity), Location: observation.Path, Message: issue.Message})

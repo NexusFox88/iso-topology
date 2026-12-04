@@ -22,7 +22,7 @@ Same content as `isotopo capabilities` JSON, but markdown for skim-reading.
 
 CLI: `isotopo design`; MCP: `iso_design`; Go: `DesignScene`. Default profile: `technical-v1`; layout state version: 1.
 
-Architecture-first design: measured content, bounded routed candidates, final display-size observations and explicit layout history. Preserve source and layout_state together; pass previous for stable edits, reflow for unlocked recomposition. Explicit author constraints remain authoritative. Inspect residual issues and actual SVG; bounded search is not a global-optimum guarantee.
+Architecture-first design: purpose overview (960px), explanation (1280px), deployment (1600px plus more connector space), or explicit width. Purpose and display width persist in layout_state. Unthemed unsized structured box nodes use measured top information panels. Reports locate fragmentation, tall bodies, disproportionate information peers and thin composition. Measured content, bounded routed candidates, final display-size observations and explicit layout history. Preserve source and layout_state together; pass previous for stable edits, reflow for unlocked recomposition. Explicit author constraints remain authoritative. Inspect residual issues and actual SVG; bounded search is not a global-optimum guarantee.
 
 ## Input formats
 
@@ -64,7 +64,7 @@ override per-part via `geom.h`.
 | **octprism** | `octprism` | 1.0 | v3.2 — 8-gon prism: firewall (stop-sign) / decision-gate semantics. v3.12 — palette left/rightGradient shade the visible walls by normal (box left/right semantics); projected face fills pin to each wall's iso plane |
 | **person** | `c4-person`, `c4_person`, `person` | 1.2 | human actor: sphere head fused onto a dome torso. Body halves take palette.left/right; palette.leftGradient/rightGradient shade the matching half, palette.topGradient shades BOTH halves as one body gradient (no drawn top face). effects.outline / dropShadow / backglow follow the true head+dome silhouette. style.faces and effects.pattern are ignored (validator warns) |
 | **rack** | `rack` | 1.0 | v3.11 — server rack with slot shelves. params: slots (default 4). Semantic: physical server rack, blade chassis, equipment cabinet. |
-| **rectangle** | `callout`, `class`, `code`, `document`, `hierarchy`, `image`, `package`, `page`, `rectangle`, `sequence-diagram`, `sequence_diagram`, `sql-table`, `sql_table`, `square`, `step` | 1.0 | box-family structured content: content.header replaces the top label; content.rows/rowColors render on the right face; content.cells/cellColors render a top grid below the header. Rounded boxes retain both. With inherited theme.shapeGeoms, dimensions grow before layout; authored geom remains fixed and overflow is reported |
+| **rectangle** | `callout`, `class`, `code`, `document`, `hierarchy`, `image`, `package`, `page`, `rectangle`, `sequence-diagram`, `sequence_diagram`, `sql-table`, `sql_table`, `square`, `step` | 1.0 | box-family structured content: content.layout=panel places header, rows and content-proportional table tracks together on the top plane at requested text size; omitted/faces preserves legacy behavior. content.header replaces the top label; content.rows/rowColors render on the right face; content.cells/cellColors render a top grid below the header. Rounded boxes retain both. With inherited theme.shapeGeoms, dimensions grow before layout; authored geom remains fixed and overflow is reported |
 | **triprism** | `triprism` | 1.0 | v3.2 — 3-gon prism: alert / one-way fan-out semantics. v3.12 — palette left/rightGradient shade the visible walls by normal (box left/right semantics); projected face fills pin to each wall's iso plane |
 | **wedge** | `wedge` | 0.7 | v3.10 — sloped prism: back edge raised to full height, front edge at z=0. Semantic: ramp, data ingestion pipeline, traffic escalation. |
 
@@ -1785,6 +1785,32 @@ For measured task results, raw source/SVG artifacts and limitations, see the
 [workflow evidence](/agent/evaluation).
 
 For code-derived diagrams, start with the [repository evidence workflow](../guides/architecture-diagrams-from-code.md). For client and model boundaries, read [local rendering and data](../guides/local-rendering-and-data.md).
+
+## Start a new diagram with measured design
+
+1. Translate the requested architecture into stable IDs, component types and every
+   stated relationship. Keep source comments and user edits. Do not infer extra
+   services just to improve composition.
+2. Call `iso_design` with `purpose: "overview"`, `"explanation"` or `"deployment"`
+   and an explicit artifact directory. Omit geometry for automatic content sizing.
+   Use structured rows/tables only on supported box-family shapes.
+3. Read `defects`, `content_fits[].composition`, `display` and `readability` from
+   the response/report. Inspect the actual SVG or a rasterized image. A zero exit
+   status is not visual approval; estimated fonts still require visual review.
+4. For a layout concern, try one `reflow: true` at the same intended display width.
+   A second attempt needs a specific diagnosed source constraint to change;
+   repeating identical requests is not a search strategy. Accept only a result without new per-object
+   content loss, body overlap or routing failure. Do not shorten or delete facts
+   to clear diagnostics. Preserve the previous accepted project if no candidate
+   improves it, and report the specific remaining issue.
+5. Deliver `project.isotopo.json`, SVG and unchanged source. On the next user edit,
+   read the latest saved project, keep IDs, and submit its state as `previous`.
+   Add the requested cache/service or change the actual `content.header` when a
+   structured heading is used. Recheck the changed area and unaffected regions.
+
+This is an engine/tool workflow; the browser does not call a language model.
+Natural-language interpretation belongs to the connected Agent. Purpose sets a
+reading budget, not permission to summarize away nodes or edges.
 
 ## The complete loop
 
@@ -4552,6 +4578,51 @@ Peers should read as peers. Use stroke weight, silhouette and a restrained accen
 for a real distinction; planned state can use dashed strokes as well as color.
 Neon, decorative glows, purple gradients and filler platforms are not defaults.
 
+## Choose a reading use
+
+`isotopo design --purpose overview architecture.yaml out` targets a README at
+960px. `explanation` starts at 1280px; `deployment` starts at 1600px and gives
+automatic candidates more routing room. These are display budgets, not commands
+to invent or remove architecture. `--width` overrides the budget. Studio and the
+playground expose the same **Diagram use** choice; projects retain the use and
+width across edits, undo and reopening. Changing use does not imply reflow.
+
+## Give body content a readable surface
+
+Unthemed `design` chooses a shallow top information panel for box-family nodes
+with structured content and no authored geometry or content layout. Short labels,
+storage cylinders and queue silhouettes keep their own forms. The original
+`render` path and explicit `content.layout: faces` retain side-face rows.
+For an authored theme, request `content.layout: panel` explicitly:
+
+```yaml
+content:
+  layout: panel
+  header: Order service
+  rows:
+    - POST /orders
+    - Publishes OrderCreated
+    - 'Owner: Commerce'
+```
+
+The panel measures its title, rows, icons and content-proportional table columns
+before layout. Text keeps its requested size; inherited width and depth expand
+instead of silently shrinking the font. Authored line breaks and row/cell colors
+remain. Explicit geometry and manual icon positions remain constraints and can
+still overflow. Structured rows and tables require a box-family node: do not put
+body rows on a cylinder and assume they rendered; use a short storage label and
+an adjacent information node when detailed notes are needed.
+
+![Two services with measured information panels](../assets/content-services.svg)
+
+[Read at full size](../assets/content-services.svg) · [Architecture source](../assets/content-services.yaml).
+The source contains no dimensions or positions. At 576px and below, use the
+full-size view to read body text; a fitted overview is not a readability guarantee.
+
+![An API table and a distinct storage silhouette](../assets/content-table.svg)
+
+[Read at full size](../assets/content-table.svg) · [Architecture source](../assets/content-table.yaml).
+
 ## Reuse a node family
 
 The `technical` theme exposes `instrument`, `compute`, `planned` and `emphasis`
@@ -4607,7 +4678,12 @@ edge connects to. Prefer a better layout to a long detour around misplaced nodes
    crossings and excessive bends. `connector-space` identifies an arrow with too
    little straight approach at the requested display width. It is a design
    preference, separate from visibility checks; unresolved body coverage remains
-   explicit. Review the actual SVG too.
+   explicit. `content-word-break`, `content-fragmentation`, `content-tower`, `content-weight` and
+   `composition-aspect` identify reading/composition concerns. `content-missing`
+   flags unsupported or incomplete text output. These do not authorize dropping
+   information. `content_fits[].composition` records authored/rendered line counts;
+   `display` records the actual viewport aspect and final font scale. Review the
+   actual SVG too.
 2. Check the intended page width: 960px for detailed reading, 576px for narrow
    documentation and 320px for overview. If labels become too small, offer a full
    size view or split the information; do not claim the overview is fully readable.
@@ -4622,6 +4698,8 @@ edge connects to. Prefer a better layout to a long detour around misplaced nodes
 The [node gallery](https://github.com/NexusFox88/iso-topology/tree/main/samples/topology/node-design-system)
 and [structured-content example](https://github.com/NexusFox88/iso-topology/tree/main/samples/topology/structured-nodes)
 show reusable source. Their exact appearance also depends on the chosen display width.
+
+Grouped diagrams also report `group-caption-route` when a submitted polyline stroke crosses group caption ink outside known body-covered spans. Design candidates prefer to remove that conflict before optimizing movement or wire length. Curves and experimental depth clipping are outside this observation’s scope; visual review remains necessary.
 
 ---
 
@@ -5644,7 +5722,7 @@ rendering pipeline.
 ### `isotopo design` — architecture-first drawing and stable edits
 
 ```bash
-isotopo design [--state layout-state.json] [--width 960] [--reflow] <input> <output-dir>
+isotopo design [--state layout-state.json] [--purpose overview|explanation|deployment] [--width 960] [--reflow] <input> <output-dir>
 ```
 
 Supply nodes and relationships in YAML, JSON or D2. The design workflow measures
@@ -5678,13 +5756,20 @@ layout. **Recompose** reorganizes unlocked nodes. Source export contains only
 the architecture; **Project** export retains the layout as well.
 
 Save the source and state together for undo or reopening. State version 1 records
-parent-local world positions and dimensions, keyed by escaped stable ID paths.
+parent-local world positions and dimensions, keyed by escaped stable ID paths,
+plus optional `purpose`, `display_width` and the selected `presentation`. Older
+version-1 files remain valid. Keep the returned state intact: the engine retains
+its accepted word-sizing policy on reopen and stable edits; reflow can reconsider it.
 A position's `locked: true` survives reflow; explicit newly authored coordinates
 take precedence. Locks do not freeze dimensions or a parent group's position.
 Duplicate or missing part IDs, unknown state versions and invalid geometry fail
 with an error. Stale state entries for deleted parts disappear on the next save.
 
-`--width` sets the intended display width (160–10000 pixels; default 960).
+`--purpose` chooses overview (960px), explanation (1280px), or deployment
+(1600px with more automatic routing space). Default: overview. Purpose and width
+are retained in project state. Changing purpose selects its default width unless
+an explicit `--width` overrides it. `--width` accepts 160–10000 pixels.
+A purpose change does not discard stable positions or imply `--reflow`.
 `report.json` includes `display`: font em after submitted SVG transforms and
 viewport scaling, the smallest lines, and a recommended width against a 12px
 compressed-em design target. This measures size, not glyph ink, contrast, clipping
@@ -8645,6 +8730,26 @@ isotopo snapshot input.yaml ./out
 SVG 用于支持矢量的文档；PNG 用于需要位图的场景。PDF 需要外部转换器。保存作者源码，以便下一次修改。
 
 [格式参考（英文）](/guides/choose-format) · [布局指南（英文）](/guides/layout) · [主题参考（英文）](/reference/dsl-theme) · [导出指南（英文）](/getting-started/05-publishing)
+
+## 正文面板与用途
+
+`isotopo design --purpose overview architecture.yaml out` 面向 960px 的 README；
+`explanation` 使用 1280px，`deployment` 使用 1600px 并增加自动候选的连线空间。
+`--width` 可指定目标宽度。Studio 和免安装试用中的用途选择使用同一引擎，
+项目文件保存用途与宽度，后续编辑、撤销和重开都保留它们。用途不会删减架构。
+
+未指定主题、尺寸和内容布局的矩形正文节点默认采用浅层信息面板。
+`content.layout: panel` 可在自定义主题中显式启用；`faces` 保留旧版侧面正文。
+标题、正文和表格先按真实文本测量，再决定继承尺寸；明确指定的尺寸仍然有效。
+圆柱等形状保留自身轮廓，不支持正文行时会报告问题，不能把没有画出的内容当成简洁。
+
+![自动测量的服务正文面板](/assets/content-services.svg)
+
+[打开完整 SVG 阅读正文](/assets/content-services.svg) · [下载架构源](/assets/content-services.yaml)。
+576px 及更窄展示为概览，正文应通过完整图阅读。
+
+报告会定位碎行、高塔、同级信息节点比例悬殊和过长构图。保存前还要查看实际图形，
+并验证加入节点、加长标题后无关区域是否稳定；字号测量不代表字体回退和视觉可读性已经合格。
 
 ---
 

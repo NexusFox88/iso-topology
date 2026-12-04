@@ -124,7 +124,7 @@ type StyleKeyGroup struct {
 func CapabilityReport() Capabilities {
 	return Capabilities{
 		Version:   "0.5.0",
-		Workflows: []WorkflowCap{{Name: "design", CLI: "isotopo design", MCP: "iso_design", Go: "DesignScene", StateVersion: 1, DefaultProfile: "technical-v1", Description: "Architecture-first design: measured content, bounded routed candidates, final display-size observations and explicit layout history. Preserve source and layout_state together; pass previous for stable edits, reflow for unlocked recomposition. Explicit author constraints remain authoritative. Inspect residual issues and actual SVG; bounded search is not a global-optimum guarantee."}},
+		Workflows: []WorkflowCap{{Name: "design", CLI: "isotopo design", MCP: "iso_design", Go: "DesignScene", StateVersion: 1, DefaultProfile: "technical-v1", Description: "Architecture-first design: purpose overview (960px), explanation (1280px), deployment (1600px plus more connector space), or explicit width. Purpose and display width persist in layout_state. Unthemed unsized structured box nodes use measured top information panels. Reports locate fragmentation, tall bodies, disproportionate information peers and thin composition. Measured content, bounded routed candidates, final display-size observations and explicit layout history. Preserve source and layout_state together; pass previous for stable edits, reflow for unlocked recomposition. Explicit author constraints remain authoritative. Inspect residual issues and actual SVG; bounded search is not a global-optimum guarantee."}},
 		Inputs: []InputFormat{
 			{".yaml", "composite scenes with automatic layout, relative placement, or explicit coordinates", "manual"},
 			{".json", "same composition and layout features as .yaml, JSON-encoded", "manual"},
@@ -216,7 +216,7 @@ func buildShapeCaps() []ShapeCap {
 		}
 	}
 	notes := map[string]string{
-		"rectangle":   "box-family structured content: content.header replaces the top label; content.rows/rowColors render on the right face; content.cells/cellColors render a top grid below the header. Rounded boxes retain both. With inherited theme.shapeGeoms, dimensions grow before layout; authored geom remains fixed and overflow is reported",
+		"rectangle":   "box-family structured content: content.layout=panel places header, rows and content-proportional table tracks together on the top plane at requested text size; omitted/faces preserves legacy behavior. content.header replaces the top label; content.rows/rowColors render on the right face; content.cells/cellColors render a top grid below the header. Rounded boxes retain both. With inherited theme.shapeGeoms, dimensions grow before layout; authored geom remains fixed and overflow is reported",
 		"composite":   "container — holds parts: [] of CompositePart entries",
 		"person":      "human actor: sphere head fused onto a dome torso. Body halves take palette.left/right; palette.leftGradient/rightGradient shade the matching half, palette.topGradient shades BOTH halves as one body gradient (no drawn top face). effects.outline / dropShadow / backglow follow the true head+dome silhouette. style.faces and effects.pattern are ignored (validator warns)",
 		"group":       "v2 primitive — translucent labeled substrate wrapping nested parts",

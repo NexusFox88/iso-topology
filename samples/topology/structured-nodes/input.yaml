@@ -8,11 +8,13 @@ nodes:
       - id: orders
         shape: rectangle
         content:
+          layout: panel
           header: Order service
           rows: [POST /orders, Publishes OrderCreated, 'Owner: Commerce']
       - id: schema
         shape: rectangle
         content:
+          layout: panel
           header: Order schema
           cells:
             - [Column, Type]
@@ -23,5 +25,6 @@ nodes:
       - id: worker
         shape: rectangle
         content:
+          layout: panel
           header: Fulfillment
           rows: [Consumes OrderCreated, Retries failed jobs]

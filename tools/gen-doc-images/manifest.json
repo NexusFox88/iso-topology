@@ -163,6 +163,18 @@
         "docs/assets/readme-starter.png"
       ],
       "design": true
+    },
+    {
+      "source": "docs/assets/content-services.yaml",
+      "svg": "docs/assets/content-services.svg",
+      "design": true,
+      "png": []
+    },
+    {
+      "source": "docs/assets/content-table.yaml",
+      "svg": "docs/assets/content-table.svg",
+      "design": true,
+      "png": []
     }
   ],
   "excluded": {

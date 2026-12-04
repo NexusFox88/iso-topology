@@ -5,7 +5,7 @@ const readmeTask=params.get('task')==='readme';
 let exportedSVG=null,exportedSource=null;
 function renderedRevision(){return accepted&&accepted.source===source.value&&!$('canvas').classList.contains('stale')?JSON.stringify({source:accepted.source,layout_state:accepted.layout_state}):null;}
 let worker,ready=false,serial=0,revision=0,current=null,scene=Object.hasOwn(templates,requested)?requested:'service',timer,deadline,blobURL,history=[],redoHistory=[],layoutState=null;
-const actions=['node','label','apply','add','delete','from','to','connect','iso','top','reflow'];
+const actions=['node','label','apply','add','delete','from','to','connect','iso','top','reflow','purpose'];
 function lock(){for(const id of actions)$(id).disabled=true;$('download-svg').disabled=true;$('download-source').disabled=true;$('download-project').disabled=true;$('undo').disabled=true;$('redo').disabled=true;$('canvas').classList.add('stale');$('open-svg').removeAttribute('href');$('open-svg').setAttribute('aria-disabled','true');updateExportProgress();}
 function message(text){$('status').textContent=text;}
 function boot(){
@@ -29,13 +29,14 @@ function boot(){
 }
 let accepted=null;
 function fatal(text){worker?.terminate();ready=false;clearTimeout(deadline);lock();$('loading').hidden=true;$('retry').hidden=false;message(text);}
-function request(op,{reflow=false,history:restoring=false}={}){
+function request(op,{reflow=false,purpose,history:restoring=false}={}){
  lock();if(!ready)return;clearTimeout(timer);clearTimeout(deadline);
  const id=++serial;current={id,revision,source:source.value,op:op?.kind,history:restoring};message('Rendering your source…');
  deadline=setTimeout(()=>fatal('This scene took too long. Simplify the source, then reload the engine.'),45000);
- worker.postMessage({id,request:{source:source.value,previous:layoutState,reflow,width:Math.max(160,Math.min(10000,$('canvas').clientWidth||960)),...(op?{op}: {})}});
+ worker.postMessage({id,request:{source:source.value,previous:layoutState,reflow,purpose,...(op?{op}: {})}});
 }
 function renderResult(result,selectID){
+ $('purpose').value=result.layout_state?.purpose||'overview';
  const previous=$('node').value;const nodes=result.nodes||[];
  for(const id of ['node','from','to']){const select=$(id),old=select.value;select.replaceChildren(...nodes.map(n=>{const o=document.createElement('option');o.value=n.id;o.textContent=`${n.label||n.id} · ${n.id}`;return o;}));if(nodes.some(n=>n.id===old))select.value=old;}
  if(selectID)$('node').value=selectID;else if(!previous&&nodes.some(n=>n.id==='api'))$('node').value='api';
@@ -47,7 +48,7 @@ function renderResult(result,selectID){
  $('download-svg').disabled=false;$('download-source').disabled=false;$('download-project').disabled=false;$('undo').disabled=!history.length;$('redo').disabled=!redoHistory.length;
  const notes=(result.issues||[]).map(i=>`${i.severity} · ${i.path}: ${i.message}`);
  const quality=result.report?.readability,display=result.report?.display;
- for(const defect of result.report?.defects||[]){if(defect.kind==='connector-space'){const index=Number((defect.location||'').split(':')[1]);notes.push(`Connection ${Number.isFinite(index)?index+1:'—'} has little space before its arrow. View at full size or recompose.`);}}
+ for(const defect of result.report?.defects||[]){if(['content-fragmentation','content-tower','content-missing','content-weight','content-word-break','composition-aspect'].includes(defect.kind))notes.push(defect.message);if(defect.kind==='connector-space'){const index=Number((defect.location||'').split(':')[1]);notes.push(`Connection ${Number.isFinite(index)?index+1:'—'} has little space before its arrow. View at full size or recompose.`);}}
  if(quality&&(quality.occlusions+quality.body_occlusions+quality.tunnels+quality.overlaps)>0)notes.push('Some content or routes still need attention. Inspect the diagram before exporting.');
  if(display?.recommended_width>$('canvas').clientWidth)notes.push(`Small text: view at approximately ${display.recommended_width}px wide or use a smaller subgraph.`);
  $('diagnostics').textContent=notes.join('\n');
@@ -60,13 +61,14 @@ function replace(text,{remember=true,state=null}={}){if(remember){history.push({
 function download(name,contents,type){if(!accepted||accepted.source!==source.value||$('canvas').classList.contains('stale'))return;const u=URL.createObjectURL(new Blob([contents],{type}));const a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);return true;}
 source.addEventListener('input',()=>{revision++;lock();message('Source changed — updating preview…');clearTimeout(timer);timer=setTimeout(()=>request(),550);});
 $('node').addEventListener('change',updateLabel);
-$('rename').addEventListener('submit',e=>{e.preventDefault();request({kind:'set-field',target:'node',id:$('node').value,fields:{label:$('label').value}});});
+$('rename').addEventListener('submit',e=>{e.preventDefault();request({kind:'set-field',target:'node',id:$('node').value,fields:{[accepted?.nodes?.find(n=>n.id===$('node').value)?.label_field||'label']:$('label').value}});});
 $('add').onclick=()=>request({kind:'add'});
 $('delete').onclick=()=>request({kind:'delete',target:'node',id:$('node').value});
 $('connect').onclick=()=>request({kind:'add-edge',fields:{from:$('from').value,to:$('to').value}});
 for(const id of ['iso','top'])$(id).onclick=()=>request({kind:'set-field',target:'canvas',fields:{projection:id}});
 $('undo').onclick=()=>{const prev=$('canvas').classList.contains('stale')&&accepted&&accepted.source!==source.value?{source:accepted.source,layout_state:accepted.layout_state}:history.pop();if(prev){redoHistory.push({source:source.value,layout_state:layoutState});replace(prev.source,{remember:false,state:prev.layout_state});}};
 $('redo').onclick=()=>{const next=redoHistory.pop();if(next){history.push({source:source.value,layout_state:layoutState});replace(next.source,{remember:false,state:next.layout_state});}};
+$('purpose').onchange=()=>{history.push({source:source.value,layout_state:layoutState});redoHistory=[];revision++;request(null,{purpose:$('purpose').value,history:true});};
 $('reflow').onclick=()=>{history.push({source:source.value,layout_state:layoutState});redoHistory=[];request(null,{reflow:true,history:true});};
 $('reset').onclick=()=>{if(source.value===templates[scene].source||confirm('Reset to the example? Download your YAML first if you want to keep these edits.'))replace(templates[scene].source);};
 for(const button of document.querySelectorAll('[data-template]'))button.onclick=()=>{if(source.value!==templates[scene].source&&!confirm('Switch example? Download your YAML first to keep your changes.'))return;scene=button.dataset.template;for(const b of document.querySelectorAll('[data-template]'))b.setAttribute('aria-pressed',String(b===button));$('scene-name').textContent=templates[scene].name;replace(templates[scene].source);};

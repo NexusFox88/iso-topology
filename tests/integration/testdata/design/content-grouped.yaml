@@ -1,0 +1,24 @@
+nodes:
+  scene:
+    shape: composite
+    parts:
+      - id: platform
+        shape: group
+        label: Checkout platform
+        parts:
+          - id: pricing
+            shape: rectangle
+            content:
+              header: Pricing service
+              rows: [Calculates the basket total, Applies active promotions]
+          - id: checkout
+            shape: rectangle
+            content:
+              header: Checkout coordinator
+              rows: [Requests a price quote, Submits accepted orders]
+      - id: events
+        shape: queue
+        label: Accepted orders
+    connectors:
+      - {from: checkout, to: pricing, routing: orthogonal}
+      - {from: checkout, to: events, routing: orthogonal}
