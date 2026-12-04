@@ -22,8 +22,36 @@ func (body ProjectedBody) SurfacePoint(x, y float64) ([3]float64, bool) {
 		a := modelEdge(p[1], p[2], q) / area
 		b := modelEdge(p[2], p[0], q) / area
 		c := 1 - a - b
-		if a < -1e-7 || b < -1e-7 || c < -1e-7 {
-			continue
+		if a < 0 || b < 0 || c < 0 {
+			// Projected vertices and queries are independently quantized to
+			// 1e-6 screen units. A dimensionless barycentric epsilon fails on
+			// the very thin triangles produced by boolean model operations.
+			// Accept only the nearest actual edge within that rounding error,
+			// and interpolate on it: never extrapolate into a hole or use an
+			// envelope/depth-plane approximation.
+			bestDistance := math.Inf(1)
+			var weights [3]float64
+			for i := 0; i < 3; i++ {
+				j := (i + 1) % 3
+				dx, dy := p[j][0]-p[i][0], p[j][1]-p[i][1]
+				length := dx*dx + dy*dy
+				t := 0.0
+				if length > 0 {
+					t = math.Max(0, math.Min(1, ((x-p[i][0])*dx+(y-p[i][1])*dy)/length))
+				}
+				ex, ey := x-(p[i][0]+t*dx), y-(p[i][1]+t*dy)
+				distance := ex*ex + ey*ey
+				if distance < bestDistance {
+					bestDistance = distance
+					weights = [3]float64{}
+					weights[i] = 1 - t
+					weights[j] = t
+				}
+			}
+			if bestDistance > 4/(projQuantum*projQuantum) {
+				continue
+			}
+			a, b, c = weights[0], weights[1], weights[2]
 		}
 		var v [3]float64
 		for k := range v {

@@ -62,6 +62,9 @@ Agent is responsible for interpreting a requested architecture and authoring a
 suitable recipe. Whole-diagram visual acceptance remains open.
 
 Each result preserves source, portable project, SVG, report and diagnostics.
+Observations distinguish authored `edges` from `submitted_edges`. A nonempty
+`missing_edges` list is a failed result even if the remaining routes look clean;
+missing connections must never improve the apparent crossing/readability score.
 The optional mutation sequence adds an audit sink and connector, then removes
 it, passing saved layout state between revisions. It records movement and
 quality defects; it does not rewrite the fixture to disguise a failure.

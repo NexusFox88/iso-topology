@@ -67,3 +67,39 @@ func TestModelPortsAttachAtPhysicalSurface(t *testing.T) {
 		t.Fatal("missing on-surface central anchor")
 	}
 }
+
+// Real generated multi-blade model. Translation must not make its extreme
+// boundary miss the physical surface and silently delete attached connectors.
+func TestModelPortsSurviveTranslation(t *testing.T) {
+	data, err := os.ReadFile("meshasset/testdata/prefill-blades.glb")
+	if err != nil {
+		t.Fatal(err)
+	}
+	mesh, err := meshasset.DecodeGLB(data, meshasset.Limits{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	opts := iso25d.ConvertOpts{Model: mesh}
+	w, d, h := iso25d.ShapeDimensions("model", opts)
+	body := iso25d.ShapeBody("model", opts)
+	for _, off := range [][3]float64{{0, 0, 0}, {540, 858, 40}, {540, 978, 40}, {-1000, 2000, 40}, {10000, -10000, 100}} {
+		p := scene.PartInfo{Id: "blades", Shape: "model", W: w, D: d, H: h, OffWX: off[0], OffWY: off[1], OffWZ: off[2], Body: &body}
+		ports := routing.InstancePorts(p)
+		if len(ports) != 4 {
+			t.Fatalf("translation %v lost ports: %+v", off, ports)
+		}
+		for _, port := range ports {
+			local := [3]float64{port.WX - off[0], port.WY - off[1], port.WZ - off[2]}
+			x, y := geometry.ProjectIso(local[0], local[1], local[2])
+			surface, hit := body.SurfacePoint(x, y)
+			if !hit {
+				t.Fatalf("port %s does not touch model at %v", port.Name, off)
+			}
+			for k := range local {
+				if math.Abs(local[k]-surface[k]) > 1e-5 {
+					t.Fatalf("port %s uses false depth", port.Name)
+				}
+			}
+		}
+	}
+}

@@ -59,6 +59,14 @@ func PortDirection(side string) (float64, float64) {
 // The centre may be in a concave gap. When the line misses every lobe, the
 // furthest support vertex is still on the body and has a clear outward ray.
 func contourPort(p scene.PartInfo, side string) (wx, wy, wz float64, ok bool) {
+	// Keep mesh boundary intersection in model-local coordinates. Adding a large
+	// instance translation and subtracting it again loses the bits needed by
+	// narrow triangles at the silhouette.
+	modelSurface := p.Body != nil && len(p.Body.SurfaceTriangles) > 0
+	offset := [3]float64{p.OffWX, p.OffWY, p.OffWZ}
+	if modelSurface {
+		p.OffWX, p.OffWY, p.OffWZ = 0, 0, 0
+	}
 	r := PartBodyRegion(p, 0, 0)
 	if len(r) == 0 {
 		return 0, 0, 0, false
@@ -81,6 +89,10 @@ func contourPort(p scene.PartInfo, side string) (wx, wy, wz float64, ok bool) {
 			if u >= -1e-9 && u <= 1+1e-9 && t > best {
 				best = t
 				x, y = cx+t*sx, cy+t*sy
+				if modelSurface {
+					u = math.Max(0, math.Min(1, u))
+					x, y = a[0]+u*ex, a[1]+u*ey
+				}
 			}
 		}
 	}
@@ -103,7 +115,7 @@ func contourPort(p scene.PartInfo, side string) (wx, wy, wz float64, ok bool) {
 		if !hit {
 			return 0, 0, 0, false
 		}
-		return point[0] + p.OffWX, point[1] + p.OffWY, point[2] + p.OffWZ, true
+		return point[0] + offset[0], point[1] + offset[1], point[2] + offset[2], true
 	}
 	wz = p.OffWZ
 	wx, wy = geometry.IsoUnproject(x, y, wz)

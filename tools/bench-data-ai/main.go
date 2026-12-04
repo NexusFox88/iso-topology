@@ -33,16 +33,18 @@ type scenario struct {
 	GeneratedAppearances map[string]string `json:"generated_appearances,omitempty"`
 }
 type observation struct {
-	Case       string         `json:"case"`
-	Variant    string         `json:"variant"`
-	Nodes      int            `json:"nodes"`
-	Edges      int            `json:"edges"`
-	DurationMS int64          `json:"duration_ms"`
-	Candidate  string         `json:"candidate"`
-	Movement   float64        `json:"movement"`
-	Defects    map[string]int `json:"defects"`
-	SVG        string         `json:"svg"`
-	Review     string         `json:"visual_review"`
+	Case           string         `json:"case"`
+	Variant        string         `json:"variant"`
+	Nodes          int            `json:"nodes"`
+	Edges          int            `json:"edges"`
+	SubmittedEdges int            `json:"submitted_edges"`
+	MissingEdges   []int          `json:"missing_edges,omitempty"`
+	DurationMS     int64          `json:"duration_ms"`
+	Candidate      string         `json:"candidate"`
+	Movement       float64        `json:"movement"`
+	Defects        map[string]int `json:"defects"`
+	SVG            string         `json:"svg"`
+	Review         string         `json:"visual_review"`
 }
 
 func fatal(e error) {
@@ -161,7 +163,22 @@ func main() {
 						nodes++
 					}
 				}
-				obs := observation{c.ID, name, nodes, len(doc.Scene().Connectors), time.Since(started).Milliseconds(), result.Candidate, result.Movement, defects, svg, "pending human/agent image inspection; metrics are not acceptance"}
+				submitted := map[int]bool{}
+				for _, route := range result.Scene.Routes {
+					submitted[route.Index] = true
+				}
+				var missing []int
+				for index := range doc.Scene().Connectors {
+					if !submitted[index] {
+						missing = append(missing, index)
+					}
+				}
+				review := "pending human/agent image inspection; metrics are not acceptance"
+				if len(missing) > 0 {
+					defects["missing-connector"] = len(missing)
+					review = "failed: submitted diagram is missing architecture connections"
+				}
+				obs := observation{Case: c.ID, Variant: name, Nodes: nodes, Edges: len(doc.Scene().Connectors), SubmittedEdges: len(submitted), MissingEdges: missing, DurationMS: time.Since(started).Milliseconds(), Candidate: result.Candidate, Movement: result.Movement, Defects: defects, SVG: svg, Review: review}
 				results = append(results, obs)
 				save(filepath.Join(*out, "observations.json"), results)
 				b, _ := json.Marshal(obs)

@@ -1,6 +1,6 @@
 // Run with the absolute path to a separately checked-out upstream lib/index.mjs.
 // This recipe is authored for iso-topology; no upstream implementation is copied.
-import { writeFile } from 'node:fs/promises';
+import { readFile, writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 const { exportMesh } = await import(pathToFileURL(process.argv[2]));
 const recipe = `
@@ -15,3 +15,8 @@ const data = await exportMesh(recipe, 'glb', { scene: true, strict: true });
 await writeFile(new URL('device.glb', import.meta.url), data);
 await writeFile(new URL('device.pipe', import.meta.url), recipe.trim()+'\n');
 console.log(JSON.stringify({bytes: data.length}));
+
+const blades = await readFile(new URL('../../development/visual-benchmarks/data-ai/recipes/prefill-blades.pipe', import.meta.url), 'utf8');
+const bladesData = await exportMesh(blades, 'glb', { scene: true, strict: true });
+await writeFile(new URL('prefill-blades.glb', import.meta.url), bladesData);
+console.log(JSON.stringify({prefillBladesBytes: bladesData.length}));
