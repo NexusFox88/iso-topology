@@ -113,6 +113,7 @@
               {
                 "group": "Architecture field notes",
                 "pages": [
+                  "articles/architecture-diagram-from-text",
                   "articles/editable-data-architecture"
                 ]
               }

@@ -1,0 +1,326 @@
+{
+  "canvas": {
+    "background": "#F6F8FC",
+    "padding": 40,
+    "grid": "none"
+  },
+  "nodes": {
+    "scene": {
+      "shape": "composite",
+      "parts": [
+        {
+          "id": "user",
+          "label": "User",
+          "shape": "person",
+          "offset": {
+            "wx": -329.09,
+            "wy": 329.09
+          },
+          "geom": {
+            "w": 135,
+            "d": 105,
+            "h": 30
+          },
+          "style": {
+            "palette": {
+              "top": "#FFFFFF",
+              "left": "#CCD6E5",
+              "right": "#E7EDF6"
+            },
+            "stroke": {
+              "color": "#CCD6E5",
+              "width": 1.4
+            },
+            "text": {
+              "orient": "screen",
+              "family": "Arial",
+              "size": 22,
+              "weight": "600",
+              "color": "#182B46"
+            },
+            "effects": {
+              "cornerRadius": 7
+            }
+          }
+        },
+        {
+          "id": "web",
+          "label": "Web app",
+          "shape": "rectangle",
+          "offset": {
+            "wx": -173.21,
+            "wy": 173.21
+          },
+          "geom": {
+            "w": 135,
+            "d": 105,
+            "h": 30
+          },
+          "style": {
+            "palette": {
+              "top": "#FFFFFF",
+              "left": "#CCD6E5",
+              "right": "#E7EDF6"
+            },
+            "stroke": {
+              "color": "#CCD6E5",
+              "width": 1.4
+            },
+            "text": {
+              "orient": "screen",
+              "family": "Arial",
+              "size": 22,
+              "weight": "600",
+              "color": "#182B46"
+            },
+            "effects": {
+              "cornerRadius": 7
+            }
+          },
+          "icon": "iso://glyph/browser/334E73"
+        },
+        {
+          "id": "api",
+          "label": "API",
+          "shape": "rectangle",
+          "offset": {
+            "wx": 0.0,
+            "wy": 0.0
+          },
+          "geom": {
+            "w": 135,
+            "d": 105,
+            "h": 30
+          },
+          "style": {
+            "palette": {
+              "top": "#B9D1FF",
+              "left": "#6C92D1",
+              "right": "#94B6EC"
+            },
+            "stroke": {
+              "color": "#6C92D1",
+              "width": 1.4
+            },
+            "text": {
+              "orient": "screen",
+              "family": "Arial",
+              "size": 22,
+              "weight": "600",
+              "color": "#182B46"
+            },
+            "effects": {
+              "cornerRadius": 7
+            }
+          },
+          "icon": "iso://glyph/cpu/334E73"
+        },
+        {
+          "id": "model",
+          "label": "AI model",
+          "shape": "rectangle",
+          "offset": {
+            "wx": 32.07,
+            "wy": -372.07
+          },
+          "geom": {
+            "w": 135,
+            "d": 105,
+            "h": 30
+          },
+          "style": {
+            "palette": {
+              "top": "#DACDF7",
+              "left": "#A28BCB",
+              "right": "#C0ADE7"
+            },
+            "stroke": {
+              "color": "#A28BCB",
+              "width": 1.4
+            },
+            "text": {
+              "orient": "screen",
+              "family": "Arial",
+              "size": 22,
+              "weight": "600",
+              "color": "#182B46"
+            },
+            "effects": {
+              "cornerRadius": 7
+            }
+          },
+          "icon": "iso://glyph/sparkles/334E73"
+        },
+        {
+          "id": "queue",
+          "label": "Job queue",
+          "shape": "rectangle",
+          "offset": {
+            "wx": 334.75,
+            "wy": -34.75
+          },
+          "geom": {
+            "w": 135,
+            "d": 105,
+            "h": 30
+          },
+          "style": {
+            "palette": {
+              "top": "#FFE3AC",
+              "left": "#D9A455",
+              "right": "#EFC57F"
+            },
+            "stroke": {
+              "color": "#D9A455",
+              "width": 1.4
+            },
+            "text": {
+              "orient": "screen",
+              "family": "Arial",
+              "size": 22,
+              "weight": "600",
+              "color": "#182B46"
+            },
+            "effects": {
+              "cornerRadius": 7
+            }
+          },
+          "icon": "iso://glyph/layers/334E73"
+        },
+        {
+          "id": "worker",
+          "label": "Worker",
+          "shape": "rectangle",
+          "offset": {
+            "wx": 519.5,
+            "wy": -219.5
+          },
+          "geom": {
+            "w": 135,
+            "d": 105,
+            "h": 30
+          },
+          "style": {
+            "palette": {
+              "top": "#FFE3AC",
+              "left": "#D9A455",
+              "right": "#EFC57F"
+            },
+            "stroke": {
+              "color": "#D9A455",
+              "width": 1.4
+            },
+            "text": {
+              "orient": "screen",
+              "family": "Arial",
+              "size": 22,
+              "weight": "600",
+              "color": "#182B46"
+            },
+            "effects": {
+              "cornerRadius": 7
+            }
+          },
+          "icon": "iso://glyph/gear/334E73"
+        },
+        {
+          "id": "db",
+          "label": "Database",
+          "shape": "cylinder",
+          "offset": {
+            "wx": 704.26,
+            "wy": -404.26
+          },
+          "geom": {
+            "w": 135,
+            "d": 105,
+            "h": 55
+          },
+          "style": {
+            "palette": {
+              "top": "#BDE3D8",
+              "left": "#78B3A2",
+              "right": "#9DCEBE"
+            },
+            "stroke": {
+              "color": "#78B3A2",
+              "width": 1.4
+            },
+            "text": {
+              "orient": "screen",
+              "family": "Arial",
+              "size": 22,
+              "weight": "600",
+              "color": "#182B46"
+            },
+            "effects": {
+              "cornerRadius": 7
+            }
+          }
+        }
+      ],
+      "connectors": [
+        {
+          "from": "user",
+          "to": "web",
+          "routing": "straight",
+          "arrow": "triangle",
+          "stroke": {
+            "color": "#6A7E9A",
+            "width": 2.5
+          }
+        },
+        {
+          "from": "web",
+          "to": "api",
+          "routing": "straight",
+          "arrow": "triangle",
+          "stroke": {
+            "color": "#6A7E9A",
+            "width": 2.5
+          }
+        },
+        {
+          "from": "api",
+          "to": "model",
+          "routing": "straight",
+          "arrow": "triangle",
+          "stroke": {
+            "color": "#6A7E9A",
+            "width": 2.5
+          }
+        },
+        {
+          "from": "api",
+          "to": "queue",
+          "routing": "straight",
+          "arrow": "triangle",
+          "stroke": {
+            "color": "#6A7E9A",
+            "width": 2.5
+          }
+        },
+        {
+          "from": "queue",
+          "to": "worker",
+          "routing": "straight",
+          "arrow": "triangle",
+          "stroke": {
+            "color": "#6A7E9A",
+            "width": 2.5
+          }
+        },
+        {
+          "from": "worker",
+          "to": "db",
+          "routing": "straight",
+          "arrow": "triangle",
+          "stroke": {
+            "color": "#6A7E9A",
+            "width": 2.5
+          }
+        }
+      ]
+    }
+  }
+}

@@ -254,3 +254,10 @@ Mintlify returned 404 for the article ZIP path during deployment acceptance. The
 article therefore downloads the reviewed archive from its immutable raw GitHub
 commit URL. Update that URL only after the replacement archive has been committed
 and fetched successfully; the repository check still verifies every ZIP member.
+
+`articles/architecture-diagram-from-text.md` is the beginner product introduction.
+Its four composed figures are owned by `tools/gen-doc-images/editorial/first-app/`.
+That directory contains the exact D2 tutorial and updated example, styled scene
+sources, a standard-library build script, and an integrity check in both docs
+gates. Follow its README to rebuild and review 320/576/1600px exports before
+updating provenance. Keep the D2 example in the article identical to its source.

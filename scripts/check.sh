@@ -24,6 +24,7 @@ studio() {
 
 docs() {
   python3 tools/gen-doc-images/editorial/room-to-dream/check.py
+  python3 tools/gen-doc-images/editorial/first-app/check.py
   go run ./tools/gen-docs
   go run ./tools/gen-discovery
   resvg --version

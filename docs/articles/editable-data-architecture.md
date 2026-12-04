@@ -75,6 +75,8 @@ A source file and an SVG are different representations, so a literal text diff b
 
 Byte equality can be useful in a fixed environment. Pixel checks can catch clipping and lost connectors. Neither proves that the proposed architecture is correct. Those are complementary checks on the change and its representation.
 
+New to diagrams as code? [Start with a small app](/articles/architecture-diagram-from-text) for a short, illustrated introduction.
+
 ## Keep the picture—and the source
 
 [iso-topology](https://github.com/NexusFox88/iso-topology) is an open-source tool that turns D2, YAML, or JSON into isometric SVG diagrams. It includes a local Studio editor and MCP tools for compatible agents to generate, inspect, and revise diagrams. The source can live alongside the application code and be reviewed in Git.

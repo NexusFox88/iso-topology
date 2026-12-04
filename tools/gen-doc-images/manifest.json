@@ -166,6 +166,14 @@
     "articles/room-to-dream/04-next-edit.png": "Editorial composition; source and artifact integrity checked by tools/gen-doc-images/editorial/room-to-dream/check.py. Rebuild instructions and visual review belong to that source directory.",
     "articles/room-to-dream/04-next-edit.svg": "Editorial composition; source and artifact integrity checked by tools/gen-doc-images/editorial/room-to-dream/check.py. Rebuild instructions and visual review belong to that source directory.",
     "articles/room-to-dream/og-cover.png": "Editorial composition; source and artifact integrity checked by tools/gen-doc-images/editorial/room-to-dream/check.py. Rebuild instructions and visual review belong to that source directory.",
-    "articles/room-to-dream/og-cover.svg": "Editorial composition; source and artifact integrity checked by tools/gen-doc-images/editorial/room-to-dream/check.py. Rebuild instructions and visual review belong to that source directory."
+    "articles/room-to-dream/og-cover.svg": "Editorial composition; source and artifact integrity checked by tools/gen-doc-images/editorial/room-to-dream/check.py. Rebuild instructions and visual review belong to that source directory.",
+    "articles/first-app/01-overview.svg": "Editorial composition; source and export integrity checked by tools/gen-doc-images/editorial/first-app/check.py. Rebuild and visual review instructions are in that directory.",
+    "articles/first-app/01-overview.png": "Editorial composition; source and export integrity checked by tools/gen-doc-images/editorial/first-app/check.py. Rebuild and visual review instructions are in that directory.",
+    "articles/first-app/03-background-jobs.svg": "Editorial composition; source and export integrity checked by tools/gen-doc-images/editorial/first-app/check.py. Rebuild and visual review instructions are in that directory.",
+    "articles/first-app/02-text-to-diagram.png": "Editorial composition; source and export integrity checked by tools/gen-doc-images/editorial/first-app/check.py. Rebuild and visual review instructions are in that directory.",
+    "articles/first-app/00-cover.png": "Editorial composition; source and export integrity checked by tools/gen-doc-images/editorial/first-app/check.py. Rebuild and visual review instructions are in that directory.",
+    "articles/first-app/00-cover.svg": "Editorial composition; source and export integrity checked by tools/gen-doc-images/editorial/first-app/check.py. Rebuild and visual review instructions are in that directory.",
+    "articles/first-app/02-text-to-diagram.svg": "Editorial composition; source and export integrity checked by tools/gen-doc-images/editorial/first-app/check.py. Rebuild and visual review instructions are in that directory.",
+    "articles/first-app/03-background-jobs.png": "Editorial composition; source and export integrity checked by tools/gen-doc-images/editorial/first-app/check.py. Rebuild and visual review instructions are in that directory."
   }
 }

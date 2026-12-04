@@ -1,0 +1,38 @@
+{
+  "description": "Reviewed native renderer figures for the beginner architecture-diagram article",
+  "dimensions": {
+    "00-cover": [
+      1600,
+      672
+    ],
+    "01-overview": [
+      1600,
+      900
+    ],
+    "02-text-to-diagram": [
+      1600,
+      960
+    ],
+    "03-background-jobs": [
+      1600,
+      900
+    ]
+  },
+  "files": {
+    "docs/assets/articles/first-app/00-cover.png": "9a4f517f7fd93dbcf913fa3f531f257632018741e94845ba1a81ce6f8031f343",
+    "docs/assets/articles/first-app/00-cover.svg": "5f7ffe6bd5579c450567d0b8cdf03a05a8a709cd6906acf77d69f9203b6dbd30",
+    "docs/assets/articles/first-app/01-overview.png": "a7145d765ca18ec93324aaefcef8a08a85d8e08c00a23ce7ae48d4e9c6b7abf9",
+    "docs/assets/articles/first-app/01-overview.svg": "601f21f3c6507b75a424df54e884c32984a921b3ad9fa57230b24a14a9130edd",
+    "docs/assets/articles/first-app/02-text-to-diagram.png": "93c4ba6650b04445cf749655c82e873000e171c911d9497971694e6620faef9e",
+    "docs/assets/articles/first-app/02-text-to-diagram.svg": "56c21874d00df1cdc06f1cb355c614cadfab665e5dba6db45f657c9e1412c79a",
+    "docs/assets/articles/first-app/03-background-jobs.png": "32044ad97fd19b3ceace30445e5a6fe27c9b024e494612a6e2fe26ba1116fc52",
+    "docs/assets/articles/first-app/03-background-jobs.svg": "ab6db112a9eecb238800fbad8a632762de02f7608a2f14689fdb75484d5cad40",
+    "tools/gen-doc-images/editorial/first-app/README.md": "0172f9a3aeb626a2be840e6d94e2b237cfe45f64572740952cfa35f2eeace602",
+    "tools/gen-doc-images/editorial/first-app/build.py": "d95b8e66877a9d753a78f1a3efcd68186cfa55717530dd8e59767b8be0c878c1",
+    "tools/gen-doc-images/editorial/first-app/check.py": "7859ae42a5eb41afce58f134841ac06b18df0d0e7ac1ea98b077566509a03477",
+    "tools/gen-doc-images/editorial/first-app/scenes/expanded.json": "6f66857762448277395120d3f0af801fdd51d9ea32b48651f78f26da7c42ebb6",
+    "tools/gen-doc-images/editorial/first-app/scenes/first-app-updated.d2": "9eaac9e3e73cab495b6f0dec36e48914c21baaea19252e475c2bda97faa883ae",
+    "tools/gen-doc-images/editorial/first-app/scenes/first-app.d2": "a11ed88202ba234f289ab39da721bffeeb6422b57fec088a02735bf30c724688",
+    "tools/gen-doc-images/editorial/first-app/scenes/hero.json": "c38805be26bac0a4834da50f257f2fa31d69ff5b6ab469dc428c9ad64cbdc5b1"
+  }
+}
