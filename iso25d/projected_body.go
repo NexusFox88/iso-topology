@@ -12,6 +12,9 @@ import (
 // glow and shadow do not expand it. Concave faces must not be convexified.
 type ProjectedBody struct {
 	Polygons [][][2]float64
+	// SurfaceTriangles carry physical depth for imported model bodies only.
+	// They use the same world-local coordinates as TopAnchor.
+	SurfaceTriangles [][3][3]float64
 	// TopAnchor is a world-local point in the rendered content face. Concave
 	// shapes may not contain their bounding-box centre.
 	TopAnchor *[3]float64
@@ -50,6 +53,26 @@ func ShapeBody(shape string, o ConvertOpts) ProjectedBody {
 		}
 		for _, f := range surfaces {
 			body.Polygons = append(body.Polygons, [][2]float64{f.Screen[0], f.Screen[1], f.Screen[2]})
+			body.SurfaceTriangles = append(body.SurfaceTriangles, f.World)
+		}
+		cx, cy := project(w/2, d/2, h/2)
+		if anchor, ok := body.SurfacePoint(cx, cy); ok {
+			body.TopAnchor = &anchor
+		} else {
+			// A hollow or disconnected model may have no surface at its centre.
+			// Use a large visible face, then resolve the foremost surface there.
+			bestArea := 0.0
+			for _, f := range surfaces {
+				area := math.Abs(modelEdge(f.Screen[0], f.Screen[1], f.Screen[2]))
+				if area > bestArea {
+					x := (f.Screen[0][0] + f.Screen[1][0] + f.Screen[2][0]) / 3
+					y := (f.Screen[0][1] + f.Screen[1][1] + f.Screen[2][1]) / 3
+					if anchor, ok := body.SurfacePoint(x, y); ok {
+						body.TopAnchor = &anchor
+						bestArea = area
+					}
+				}
+			}
 		}
 		return body
 	case "iso_text", "title", "composite":

@@ -85,6 +85,9 @@ func injectScreenLabelsProtected(svg string, infos []scene.PartInfo, extraObstac
 			others = append(others, o)
 		}
 		bx, by := routing.PlaceTextBox(boxW, boxH, partRects[i], cx-boxW/2, baseY, sceneCx, sceneCy, others)
+		if p.Shape == "model" && block.Font != nil {
+			bx, by = routing.PlaceModelCaption(boxW, boxH, partRects[i], cx-boxW/2, baseY, others)
+		}
 		placements = append(placements, routing.ScreenLabelPlacement{Index: i, Block: block, Family: family, Weight: weight, X: bx, Y: by, Preferred: bx == cx-boxW/2 && by == baseY})
 		obstacles = append(obstacles, geometry.ScreenRect{X0: bx, Y0: by, X1: bx + boxW, Y1: by + boxH})
 	}

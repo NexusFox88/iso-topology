@@ -1,6 +1,8 @@
 package iso25d
 
 import (
+	"fmt"
+	"github.com/NexusFox88/iso-topology/meshasset"
 	"math"
 	"strings"
 )
@@ -20,6 +22,8 @@ type SpatialFace struct {
 // compositor as a whole scene; callers must expose the reason rather than
 // silently reporting physical visibility for that fallback.
 type SpatialBody struct {
+	// Model distinguishes a physical mesh from the bounding box used for framing.
+	Model  *meshasset.Mesh
 	Faces  []SpatialFace
 	Size   [3]float64
 	Reason string
@@ -29,6 +33,19 @@ func ShapeSpatialBody(shape string, o ConvertOpts) SpatialBody {
 	out := SpatialBody{}
 	shape = strings.ToLower(strings.TrimSpace(shape))
 	switch shape {
+	case "model":
+		surfaces, err := ModelSurfaces(o)
+		if err != nil {
+			out.Reason = err.Error()
+			return out
+		}
+		out.Model = o.Model
+		w, d, h := modelDimensions(o)
+		out.Size = [3]float64{w, d, h}
+		for i, f := range surfaces {
+			out.Faces = append(out.Faces, SpatialFace{Name: fmt.Sprintf("model-%d", i), World: [][3]float64{f.World[0], f.World[1], f.World[2]}})
+		}
+		return out
 	case "rectangle", "square", "box", "":
 	default:
 		out.Reason = "unsupported shape: " + shape

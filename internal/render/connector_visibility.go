@@ -55,7 +55,11 @@ func ApplyConnectorSpatial(svg string, rc *RouteCollector, scene routing.Connect
 		if !ok {
 			return fallback("hit-region fragment budget")
 		}
-		results[i] = solved{routing.ConnectorSpatialVisibility{Mode: "depth", BoundaryError: .04, Spans: routing.SpatialDepthSpans(lines, scene.Surfaces), ClipRegion: region, Penetrations: routing.SpatialPenetrations(r.World3D, scene.Boxes), SubmittedCollision: &collision, Arrow: arrow}, hit}
+		penetrations, err := routing.SpatialPenetrationsChecked(r.World3D, scene.Boxes)
+		if err != nil {
+			return fallback(fmt.Sprintf("connector %d volume: %s", r.Index, err.Error()))
+		}
+		results[i] = solved{routing.ConnectorSpatialVisibility{Mode: "depth", BoundaryError: .04, Spans: routing.SpatialDepthSpans(lines, scene.Surfaces), ClipRegion: region, Penetrations: penetrations, SubmittedCollision: &collision, Arrow: arrow}, hit}
 	}
 	const startTag = `<g data-layer="connectors">`
 	out := svg

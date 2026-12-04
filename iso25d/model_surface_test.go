@@ -91,8 +91,8 @@ func TestModelGeometryAndRasterShareProjection(t *testing.T) {
 	if !paint.Uncertain || len(paint.Polygons) != 0 {
 		t.Fatal("unverified raster coverage claimed as physical opacity")
 	}
-	if b := ShapeSpatialBody("model", o); b.Reason == "" {
-		t.Fatal("unverified compositor must not certify model")
+	if b := ShapeSpatialBody("model", o); b.Reason != "" || b.Model == nil || len(b.Faces) != len(surfaces) {
+		t.Fatal("model physical surfaces missing")
 	}
 }
 func TestModelOcclusionIndependentOfFaceOrder(t *testing.T) {
@@ -133,5 +133,47 @@ func TestModelExplicitDimensionsAndErrors(t *testing.T) {
 	o.Model.Triangles[0].Vertices[0] = -1
 	if _, e := RenderModel(o); e == nil {
 		t.Fatal("unsafe model accepted")
+	}
+}
+
+func TestModelSurfacePointUsesPhysicalDepth(t *testing.T) {
+	body := ProjectedBody{SurfaceTriangles: [][3][3]float64{
+		{{0, 0, 0}, {20, 0, 0}, {0, 20, 0}},
+		{{5, 5, 5}, {25, 5, 5}, {5, 25, 5}},
+	}}
+	x, y := project(2, 2, 0)
+	p, ok := body.SurfacePoint(x, y)
+	if !ok || math.Abs(p[0]-7) > 1e-9 || math.Abs(p[1]-7) > 1e-9 || math.Abs(p[2]-5) > 1e-9 {
+		t.Fatalf("not the foremost physical surface: %v %v", p, ok)
+	}
+	if _, ok := body.SurfacePoint(100, 100); ok {
+		t.Fatal("ray miss was replaced by envelope")
+	}
+}
+func TestModelDefaultFitsFullVolumeAndAuthoredSizeWins(t *testing.T) {
+	m := testModel(t)
+	m.Max[2] = m.Min[2] + 20
+	w, d, h := ShapeDimensions("model", ConvertOpts{Model: m})
+	if h != 120 || w >= 120 || d >= 120 {
+		t.Fatalf("tall model exceeds default envelope: %v %v %v", w, d, h)
+	}
+	w, d, h = ShapeDimensions("model", ConvertOpts{Model: m, Width: 240})
+	if w != 240 || h != 1200 {
+		t.Fatalf("authored scale not retained: %v %v %v", w, d, h)
+	}
+}
+func TestModelPlanKeepsThroughHole(t *testing.T) {
+	s, e := RenderModelPlan(ConvertOpts{Model: testModel(t), Width: 240})
+	if e != nil {
+		t.Fatal(e)
+	}
+	im := modelImage(t, s)
+	_, _, _, alpha := im.At(144, 96).RGBA()
+	if alpha != 0 {
+		t.Fatal("plan view filled model's through-hole")
+	}
+	_, _, _, solid := im.At(80, 96).RGBA()
+	if solid < 60000 {
+		t.Fatal("missing adjacent solid material")
 	}
 }

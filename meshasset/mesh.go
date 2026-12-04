@@ -19,6 +19,8 @@ type Material struct {
 
 // Triangle references three vertices and one material in its Mesh.
 type Triangle struct {
+	// Instance distinguishes independently placed solids sharing coordinates.
+	Instance int
 	Vertices [3]int
 	Material int
 }

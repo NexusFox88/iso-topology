@@ -133,6 +133,9 @@ func RenderCompositeWithVisibility(n *model.Node, theme *model.Theme, canvas *mo
 			labelBorder = labelText.BoxBorder
 			labelColor = labelText.Color
 			labelFamily = labelText.Family
+			if p.Appearance != nil && labelFamily == "" {
+				labelFamily = "Source Sans Pro"
+			}
 			labelWeight = labelText.Weight
 			if labelText.Size != nil && *labelText.Size > 0 {
 				labelSize = *labelText.Size
@@ -242,9 +245,10 @@ func RenderCompositeWithVisibility(n *model.Node, theme *model.Theme, canvas *mo
 			if len(anns) > 0 || len(n.Annotations) > 0 {
 				return routing.ConnectorTextBodies{}, false
 			}
-			return routing.ConnectorTextBodyRegions(parts, infos)
+			return routing.ModelSceneTextBodyRegions(parts, infos)
 		}
-		svg, connRects = InjectCompositeConnectors(svg, n.Connectors, infos, n.Parts, nSubstrates, workRC, depthSorted, labelProtection, bodySource)
+		conns := scenepkg.ModelConnectors(n)
+		svg, connRects = InjectCompositeConnectors(svg, conns, infos, n.Parts, nSubstrates, workRC, depthSorted, labelProtection, bodySource)
 		if depthSorted && spatialVisibility {
 			svg = ApplyConnectorSpatial(svg, workRC, spatial, len(parts))
 		}

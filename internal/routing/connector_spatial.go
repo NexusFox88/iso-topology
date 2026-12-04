@@ -8,6 +8,7 @@ import (
 
 	"github.com/NexusFox88/iso-topology/internal/geometry"
 	"github.com/NexusFox88/iso-topology/iso25d"
+	"github.com/NexusFox88/iso-topology/meshasset"
 )
 
 // ConnectorSpatialVisibility reports a physical depth decision separately
@@ -55,6 +56,7 @@ const SpatialPieceBudget = 8192
 
 func PrepareConnectorSpatial(parts []iso25d.CompositePart) ConnectorSpatialScene {
 	out := ConnectorSpatialScene{}
+	volumes := map[*meshasset.Mesh]*meshasset.Volume{}
 	for i, p := range parts {
 		id := p.ID
 		if id == "" {
@@ -66,7 +68,26 @@ func PrepareConnectorSpatial(parts []iso25d.CompositePart) ConnectorSpatialScene
 			return out
 		}
 		off := [3]float64{p.OffWX, p.OffWY, p.OffWZ}
-		out.Boxes = append(out.Boxes, geometry.SpatialBox{Id: id, Lo: off, Hi: [3]float64{off[0] + b.Size[0], off[1] + b.Size[1], off[2] + b.Size[2]}})
+		box := geometry.SpatialBox{Id: id, Lo: off, Hi: [3]float64{off[0] + b.Size[0], off[1] + b.Size[1], off[2] + b.Size[2]}}
+		if b.Model != nil {
+			volume := volumes[b.Model]
+			if volume == nil {
+				var err error
+				volume, err = meshasset.NewVolume(b.Model)
+				if err != nil {
+					out.Reason = id + ": " + err.Error()
+					return out
+				}
+				volumes[b.Model] = volume
+			}
+			var err error
+			box, err = geometry.WithModelVolume(box, volume, [3]float64(b.Model.Min), [3]float64(b.Model.Size()))
+			if err != nil {
+				out.Reason = id + ": " + err.Error()
+				return out
+			}
+		}
+		out.Boxes = append(out.Boxes, box)
 		for _, face := range b.Faces {
 			var points [][2]float64
 			var depths []float64
@@ -248,10 +269,27 @@ func SpatialDepthSpans(lines []SpatialLine, surfaces []geometry.SpatialPiece) []
 }
 
 func SpatialPenetrations(route [][3]float64, boxes []geometry.SpatialBox) []ConnectorPenetration {
+	out, _ := SpatialPenetrationsChecked(route, boxes)
+	return out
+}
+
+// SpatialPenetrationsChecked distinguishes a query budget/geometry failure
+// from a collision-free result when real model volumes are present.
+func SpatialPenetrationsChecked(route [][3]float64, boxes []geometry.SpatialBox) ([]ConnectorPenetration, error) {
 	var out []ConnectorPenetration
 	for j := 0; j+1 < len(route); j++ {
 		a, b := route[j], route[j+1]
 		for _, box := range boxes {
+			if box.HasModelVolume() {
+				ranges, err := box.ModelIntervals(a, b)
+				if err != nil {
+					return nil, err
+				}
+				for _, r := range ranges {
+					out = append(out, ConnectorPenetration{j, r[0], r[1], box.Id})
+				}
+				continue
+			}
 			lo, hi := 0., 1.
 			hit := true
 			for k := 0; k < 3; k++ {
@@ -275,7 +313,7 @@ func SpatialPenetrations(route [][3]float64, boxes []geometry.SpatialBox) []Conn
 			}
 		}
 	}
-	return out
+	return out, nil
 }
 
 // A clip must not coincide with the stroke's own antialiased outer edge:

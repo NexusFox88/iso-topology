@@ -12,7 +12,8 @@ import (
 // Fixed contour ports are distinct from legacy world-face anchors. A port is
 // an explicit visible attachment: fan-out and endpoint clipping must not move
 // it. Its world position is the inverse projection at the instance's base Z;
-// this does not assert a physical point on a 3D face.
+// this does not assert a physical point on a 3D face. Imported model bodies
+// supply surface triangles and resolve the actual foremost surface instead.
 var FixedPortNames = []string{"port-left", "port-back", "port-right", "port-front"}
 
 func HasPortBody(shape string) bool {
@@ -98,6 +99,14 @@ func contourPort(p scene.PartInfo, side string) (wx, wy, wz float64, ok bool) {
 	}
 	if math.IsInf(best, -1) {
 		return 0, 0, 0, false
+	}
+	if p.Body != nil && len(p.Body.SurfaceTriangles) > 0 {
+		ox, oy := geometry.ProjectIso(p.OffWX, p.OffWY, p.OffWZ)
+		point, hit := p.Body.SurfacePoint(x-ox, y-oy)
+		if !hit {
+			return 0, 0, 0, false
+		}
+		return point[0] + p.OffWX, point[1] + p.OffWY, point[2] + p.OffWZ, true
 	}
 	wz = p.OffWZ
 	wx, wy = geometry.IsoUnproject(x, y, wz)

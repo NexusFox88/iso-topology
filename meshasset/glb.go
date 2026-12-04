@@ -333,7 +333,7 @@ func (d *decoder) scene() error {
 				return fmt.Errorf("morph weights are not supported")
 			}
 			for _, p := range g.Meshes[mi].Primitives {
-				if err := d.primitive(p, world); err != nil {
+				if err := d.primitive(p, world, i+1); err != nil {
 					return fmt.Errorf("node %d: %w", i, err)
 				}
 			}
@@ -426,7 +426,7 @@ func (d *decoder) vectors(index int) ([]Vec3, error) {
 	}
 	return out, nil
 }
-func (d *decoder) primitive(p glPrimitive, world matrix) error {
+func (d *decoder) primitive(p glPrimitive, world matrix, instance int) error {
 	if p.Mode != nil && *p.Mode != 4 || len(p.Targets) > 0 || len(p.Extensions) > 0 {
 		return fmt.Errorf("only static triangle primitives are supported")
 	}
@@ -546,7 +546,7 @@ func (d *decoder) primitive(p glPrimitive, world matrix) error {
 		if cross(sub(pos[b], pos[a]), sub(pos[c], pos[a])) == (Vec3{}) {
 			continue
 		}
-		d.out.Triangles = append(d.out.Triangles, Triangle{Vertices: [3]int{base + a, base + b, base + c}, Material: mat})
+		d.out.Triangles = append(d.out.Triangles, Triangle{Instance: instance, Vertices: [3]int{base + a, base + b, base + c}, Material: mat})
 	}
 	return nil
 }

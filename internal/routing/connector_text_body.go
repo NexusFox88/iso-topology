@@ -14,8 +14,9 @@ import (
 // are replaced by a convex hull. Swept borders include round strokes, curve
 // approximation error and decimal projection error.
 type ConnectorTextBodies struct {
-	Interiors geometry.ScreenRegion
-	Borders   []ConnectorTextStroke
+	Interiors        geometry.ScreenRegion
+	Borders          []ConnectorTextStroke
+	DeferredCaptions bool
 }
 
 type ConnectorTextBodySource func() (ConnectorTextBodies, bool)
@@ -49,7 +50,22 @@ func ConnectorTextInteriorHits(box geometry.ScreenRect, interiors geometry.Scree
 }
 
 func ConnectorTextBodyRegions(parts []iso25d.CompositePart, infos []scene.PartInfo) (ConnectorTextBodies, bool) {
-	var out ConnectorTextBodies
+	return connectorTextBodyRegions(parts, infos, false)
+}
+
+// ModelSceneTextBodyRegions permits model scenes whose captions are placed
+// after connectors and avoid their final pills and stroke envelopes. Legacy
+// callers retain the conservative contract for independently placed captions.
+func ModelSceneTextBodyRegions(parts []iso25d.CompositePart, infos []scene.PartInfo) (ConnectorTextBodies, bool) {
+	modelScene := false
+	for _, p := range parts {
+		modelScene = modelScene || p.Shape == "model"
+	}
+	return connectorTextBodyRegions(parts, infos, modelScene)
+}
+
+func connectorTextBodyRegions(parts []iso25d.CompositePart, infos []scene.PartInfo, deferred bool) (ConnectorTextBodies, bool) {
+	out := ConnectorTextBodies{DeferredCaptions: deferred}
 	if len(parts) != len(infos) {
 		return out, false
 	}
@@ -58,11 +74,11 @@ func ConnectorTextBodyRegions(parts []iso25d.CompositePart, infos []scene.PartIn
 		o := p.Opts
 		// Later screen-label placement is not part of this transaction. Unknown
 		// ink/effects have no upper envelope; retain the entire prior layout.
-		if infos[i].ScreenLabel != "" || len(o.Rows) > 0 || o.Header != "" || len(o.Cells) > 0 || o.Blur > 0 || len(o.FaceSurfaces) > 0 || o.ShadowColor != "" || o.BackglowColor != "" || o.Background != "" || o.GrainIntensity > 0 || o.PatternKind != "" {
+		if (!deferred && infos[i].ScreenLabel != "") || len(o.Rows) > 0 || o.Header != "" || len(o.Cells) > 0 || o.Blur > 0 || len(o.FaceSurfaces) > 0 || o.ShadowColor != "" || o.BackglowColor != "" || o.Background != "" || o.GrainIntensity > 0 || o.PatternKind != "" {
 			return ConnectorTextBodies{}, false
 		}
 		switch strings.ToLower(strings.TrimSpace(p.Shape)) {
-		case "", "box", "rectangle", "square", "cylinder", "stored_data", "queue", "circle", "person", "triprism", "hexprism", "octprism", "wedge", "custom_path", "cloud":
+		case "model", "", "box", "rectangle", "square", "cylinder", "stored_data", "queue", "circle", "person", "triprism", "hexprism", "octprism", "wedge", "custom_path", "cloud":
 		default:
 			return ConnectorTextBodies{}, false
 		}
@@ -94,6 +110,9 @@ func ConnectorTextBodyRegions(parts []iso25d.CompositePart, infos []scene.PartIn
 		}
 		stroke := math.Max(1.5, math.Max(o.StrokeWidth, math.Max(o.TopStroke.Width, math.Max(o.LeftStroke.Width, o.RightStroke.Width))))
 		stroke = math.Max(stroke, o.OutlineWidth)
+		if p.Shape == "model" {
+			stroke = math.Max(stroke, 2)
+		}
 		if !infos[i].IsSubstrate {
 			for _, poly := range body.Polygons {
 				if !add(poly, stroke/2+body.MaxError+.03, true) {

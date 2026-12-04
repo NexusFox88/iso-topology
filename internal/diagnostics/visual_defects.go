@@ -7,6 +7,7 @@ import (
 	"github.com/NexusFox88/iso-topology/internal/quality"
 	"github.com/NexusFox88/iso-topology/internal/render"
 	"github.com/NexusFox88/iso-topology/internal/routing"
+	scenepkg "github.com/NexusFox88/iso-topology/internal/scene"
 )
 
 // SceneVisualDefects observes the current evaluator's supported geometry. It
@@ -71,7 +72,7 @@ func connectorLabelDefectsObserved(n *model.Node, theme *model.Theme, canvas *mo
 		size = 10
 	}
 	measured := map[int]bool{}
-	for i, c := range n.Connectors {
+	for i, c := range scenepkg.ModelConnectors(n) {
 		if c != nil && c.LabelFontFamily != "" && strings.TrimSpace(c.Label) != "" && routing.LayoutConnectorText(c, size).Font != nil {
 			measured[i] = true
 		}

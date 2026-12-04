@@ -180,6 +180,7 @@ func SpatialRibbon(a, b [2]float64, da, db, r float64) ([]SpatialPiece, bool) {
 type DepthPlane = depthPlane
 
 type SpatialBox struct {
+	model  *modelVolume
 	Id     string
 	Lo, Hi [3]float64
 }

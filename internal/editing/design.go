@@ -265,6 +265,19 @@ func designBetter(a, b *designCandidate, width float64) bool {
 	if av, bv := captionHits(a), captionHits(b); av != bv {
 		return av < bv
 	}
+	// Preserve readable labels before rewarding compactness or short wires.
+	blockedLabels := func(c *designCandidate) int {
+		n := 0
+		for k := range c.defects {
+			if k.Kind == "connector-label-blocked" || k.Kind == "connector-label-missing" {
+				n++
+			}
+		}
+		return n
+	}
+	if av, bv := blockedLabels(a), blockedLabels(b); av != bv {
+		return av < bv
+	}
 	if math.Abs(a.movement-b.movement) > .01 {
 		return a.movement < b.movement
 	}
@@ -362,6 +375,7 @@ func designDefaults(doc *model.Document, preserveWords bool) *model.Document {
 				n.Content = &c
 			}
 			copyStyles(n.Parts)
+			n.Connectors = scene.ModelConnectors(n)
 			for _, c := range n.Connectors {
 				if c != nil && c.Arrow == "" {
 					c.Arrow = "triangle"

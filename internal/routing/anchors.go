@@ -52,6 +52,18 @@ func (ar *AnchorResolver) World(ref string) (wx, wy, wz float64, ok bool) {
 	if side, fixed := FixedPortSide(anchor); fixed {
 		return contourPort(p, side)
 	}
+	if p.Body != nil && len(p.Body.SurfaceTriangles) > 0 {
+		switch anchor {
+		case "left", "left-mid":
+			return contourPort(p, "left")
+		case "right", "right-mid":
+			return contourPort(p, "right")
+		case "front", "front-mid":
+			return contourPort(p, "front")
+		case "back", "back-mid":
+			return contourPort(p, "back")
+		}
+	}
 	wx, wy, wz = p.OffWX+p.W/2, p.OffWY+p.D/2, p.OffWZ+p.H
 	switch anchor {
 	// 2.5D ground routing: side anchors sit at the face's BOTTOM edge (z=offWZ)

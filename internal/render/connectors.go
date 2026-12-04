@@ -482,6 +482,13 @@ func InjectCompositeConnectors(svg string, conns []*model.Connector, infos []sce
 		refined = routing.RefineConnectorTextBodies(placements, measuredLabels, placedPills, labelObstacles, labelStrokes, bodySource)
 	}
 	routing.RefineConnectorTextJoint(placements, measuredLabels, bodyRects, placedPills, labelObstacles, labelStrokes, bodySource)
+	modelRefined := routing.RefineModelConnectorText(placements, measuredLabels, placedPills, labelObstacles, labelStrokes, bodySource)
+	if len(refined) == 0 {
+		refined = make([]bool, len(placements))
+	}
+	for i, changed := range modelRefined {
+		refined[i] = refined[i] || changed
+	}
 	for i, req := range measuredLabels {
 		bg, ink := req.C.LabelBg, req.C.LabelColor
 		if bg == "" {

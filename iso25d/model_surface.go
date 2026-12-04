@@ -27,7 +27,7 @@ func modelDimensions(o ConvertOpts) (w, d, h float64) {
 	}
 	// A single authored dimension scales uniformly. Additional dimensions are
 	// explicit non-uniform constraints, never invented to match legacy boxes.
-	scale := 120 / math.Max(s[0], s[1])
+	scale := 120 / math.Max(s[0], math.Max(s[1], s[2]))
 	if o.Width > 0 {
 		scale = o.Width / s[0]
 	} else if o.Depth > 0 {
