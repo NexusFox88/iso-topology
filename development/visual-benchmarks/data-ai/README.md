@@ -23,6 +23,17 @@ go run ./tools/bench-data-ai -out tmp/data-ai-review
 go run ./tools/bench-data-ai -only realtime-rag -variant advanced -mutations -out tmp/data-ai-edits
 ```
 
+For controlled profiling, run one case without raster export or concurrent
+benchmark jobs:
+
+```sh
+go run ./tools/bench-data-ai -only realtime-rag -variant advanced -raster=false -cpuprofile tmp/data-ai.cpu -out tmp/data-ai-profile
+go tool pprof -top tmp/data-ai.cpu
+```
+
+Compare SVG bytes and diagnostics before accepting a performance optimization.
+The profile covers scene solving, not the optional external PNG renderer.
+
 `-raster=false` skips PNG export. `-variant ordinary` renders only ordinary
 shapes. The ordinary YAML is unchanged; only the explicit per-node choices in
 `manifest.json` apply the optional advanced appearances. No semantic inference

@@ -171,11 +171,47 @@ func coverageParameters(q geometry.Quadratic, poly [][2]float64) []float64 {
 	return out
 }
 
+// Coverage prepares polygon bounds once per observation. Bounds only reject
+// impossible queries; the existing polygon predicate remains authoritative.
+type coverageFace struct {
+	poly   [][2]float64
+	bounds geometry.OccRect
+}
+type coveragePart struct {
+	part  ConnectorPaintPart
+	faces []coverageFace
+}
+
+func (p coveragePart) contains(point [2]float64) bool {
+	const epsilon = 1e-8 // Match PolygonContains boundary tolerance.
+	for _, f := range p.faces {
+		b := f.bounds
+		if point[0] < b.X0-epsilon || point[0] > b.X1+epsilon || point[1] < b.Y0-epsilon || point[1] > b.Y1+epsilon {
+			continue
+		}
+		if geometry.PolygonContains(point, f.poly) {
+			return true
+		}
+	}
+	return false
+}
+
 func ObserveConnectorCoverage(d *ConnectorDrawing, parts []ConnectorPaintPart) ConnectorBodyCoverage {
 	out := ConnectorBodyCoverage{Scope: "opaque-body-fill-centerline", BoundaryError: .03, Spans: []ConnectorCoverSpan{}}
 	parts = parts[min(d.PaintBeforePart, len(parts)):]
 	for _, p := range parts {
 		out.BoundaryError = math.Max(out.BoundaryError, p.Error+.03)
+	}
+	prepared := make([]coveragePart, len(parts))
+	for i, p := range parts {
+		prepared[i].part = p
+		for _, poly := range p.Region {
+			// Preserve Contains semantics even for degenerate caller-supplied faces.
+			if len(poly) == 0 {
+				continue
+			}
+			prepared[i].faces = append(prepared[i].faces, coverageFace{poly, geometry.RegionBounds(geometry.ScreenRegion{poly})})
+		}
 	}
 	// Move the query into the unshifted projected frame used by paint regions.
 	for segment, original := range drawingSegments(d) {
@@ -185,20 +221,22 @@ func ObserveConnectorCoverage(d *ConnectorDrawing, parts []ConnectorPaintPart) C
 			q[i][1] -= d.ProjectionOrigin[1]
 		}
 		ts := []float64{0, 1}
-		var relevant []ConnectorPaintPart
+		var relevant []coveragePart
 		bounds := curveBounds(q)
-		for _, p := range parts {
+		for _, preparedPart := range prepared {
+			p := preparedPart.part
 			// Unresolved geometry currently lacks a trustworthy outer coverage
 			// bound. Keep its identity, even if that conservatively overreports.
 			if p.Uncertain && !slices.Contains(out.UnresolvedParts, p.Id) {
 				out.UnresolvedParts = append(out.UnresolvedParts, p.Id)
 			}
 			hit := false
-			for _, poly := range p.Region {
+			for _, face := range preparedPart.faces {
+				poly := face.poly
 				if len(poly) < 3 {
 					continue
 				}
-				pb := geometry.RegionBounds(geometry.ScreenRegion{poly})
+				pb := face.bounds
 				if pb.X1 < bounds.X0 || pb.X0 > bounds.X1 || pb.Y1 < bounds.Y0 || pb.Y0 > bounds.Y1 {
 					continue
 				}
@@ -206,7 +244,7 @@ func ObserveConnectorCoverage(d *ConnectorDrawing, parts []ConnectorPaintPart) C
 				ts = append(ts, coverageParameters(q, poly)...)
 			}
 			if hit {
-				relevant = append(relevant, p)
+				relevant = append(relevant, preparedPart)
 			}
 		}
 		sort.Float64s(ts)
@@ -217,8 +255,8 @@ func ObserveConnectorCoverage(d *ConnectorDrawing, parts []ConnectorPaintPart) C
 			}
 			ids := []string{}
 			for _, p := range relevant {
-				if p.Region.Contains(q.At((lo+hi)/2)) && !slices.Contains(ids, p.Id) {
-					ids = append(ids, p.Id)
+				if p.contains(q.At((lo+hi)/2)) && !slices.Contains(ids, p.part.Id) {
+					ids = append(ids, p.part.Id)
 				}
 			}
 			n := len(out.Spans)

@@ -10,6 +10,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"runtime/pprof"
 	"sort"
 	"strings"
 	"time"
@@ -58,7 +59,15 @@ func main() {
 	mutations := flag.Bool("mutations", false, "also add and remove an audit sink using saved layout state")
 	raster := flag.Bool("raster", true, "render 320, 576 and 1600px PNGs using resvg")
 	variantOnly := flag.String("variant", "", "ordinary or advanced; empty renders both")
+	profile := flag.String("cpuprofile", "", "write a CPU profile for a controlled single-case run")
 	flag.Parse()
+	if *profile != "" {
+		f, e := os.Create(*profile)
+		fatal(e)
+		defer f.Close()
+		fatal(pprof.StartCPUProfile(f))
+		defer pprof.StopCPUProfile()
+	}
 	if *variantOnly != "" && *variantOnly != "ordinary" && *variantOnly != "advanced" {
 		fatal(fmt.Errorf("unknown variant %q", *variantOnly))
 	}
