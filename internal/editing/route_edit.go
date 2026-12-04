@@ -75,6 +75,10 @@ func moveRouteSegment(points [][3]float64, segment int, dx, dy float64) ([][3]fl
 }
 
 func applyMoveSegment(format string, src []byte, op EditOp) ([]byte, error) {
+	return applyMoveSegmentResolved(format, src, op, nil)
+}
+
+func applyMoveSegmentResolved(format string, src []byte, op EditOp, resolved *model.Document) ([]byte, error) {
 	if format == "d2" {
 		return src, fmt.Errorf("move-segment requires a YAML or JSON composite")
 	}
@@ -91,6 +95,9 @@ func applyMoveSegment(format string, src []byte, op EditOp) ([]byte, error) {
 		if issue.Severity == model.SeverityError {
 			return src, fmt.Errorf("cannot edit invalid source: %s", issue.Message)
 		}
+	}
+	if resolved != nil {
+		doc = resolved
 	}
 	scene := doc.Scene()
 	if scene == nil || op.CI < 0 || op.CI >= len(scene.Connectors) {

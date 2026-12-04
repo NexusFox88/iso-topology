@@ -101,10 +101,17 @@ func TestIsoSimpleRoutesDoNotCutThroughObstacle(t *testing.T) {
 	baseline.srcIndex, baseline.tgtIndex = map[string]int{}, map[string]int{}
 	want, _ := baseline.Resolve(0, c, false, false)
 	got, _ := r.Resolve(0, c, false, false)
-	// No candidate in this bounded simple set can clear the wall. Preserve the
-	// original route for the obstacle-aware repairer instead of drawing through it.
-	if !reflect.DeepEqual(want.Points, got.Points) {
-		t.Fatal("accepted blocked shortcut")
+	if reflect.DeepEqual(want.Points, got.Points) {
+		t.Fatal("automatic obstacle escape retained the blocked path")
+	}
+	coverage := ObserveConnectorCoverage(&ConnectorDrawing{Kind: "polyline", Points: got.Points}, []ConnectorPaintPart{{Id: "wall", Region: PartBodyRegion(infos[2], 0, 0)}})
+	for _, span := range coverage.Spans {
+		if len(span.OpaqueParts) > 0 && span.T1-span.T0 > 1e-5 {
+			t.Fatal("escape still cuts through wall", got.Points)
+		}
+	}
+	if bends, _ := isoSimpleMeasure(got.Points); bends > 2 {
+		t.Fatal("simple obstacle escape needs at most two bends", got.Points)
 	}
 }
 

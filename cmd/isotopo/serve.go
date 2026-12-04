@@ -16,9 +16,9 @@ import (
 // renders the CURRENT file content into the interactive topology.html,
 // and POST /api/render renders whatever source the page's editor holds
 // without writing it. Studio autosave and Save now use POST /api/save.
-func serveFile(in string) error {
+func studioHandler(in string) (http.Handler, error) {
 	if _, err := os.Stat(in); err != nil {
-		return err
+		return nil, err
 	}
 	sourceLang, _ := classifyInput(in)
 	absIn, err := filepath.Abs(in)
@@ -26,9 +26,17 @@ func serveFile(in string) error {
 		absIn = in
 	}
 
-	port := os.Getenv("ISOTOPO_PORT")
-	if port == "" {
-		port = "8731"
+	projectMode := isStudioProject(in)
+	if projectMode {
+		encoded, e := os.ReadFile(in)
+		if e != nil {
+			return nil, e
+		}
+		p, e := isotopo.ParseDesignProject(encoded)
+		if e != nil {
+			return nil, e
+		}
+		sourceLang = p.Format
 	}
 
 	type renderResult struct {
@@ -38,11 +46,28 @@ func serveFile(in string) error {
 		screenLabels []isotopo.ScreenLabel
 		planLabels   []isotopo.PlanLabel
 		issues       []isotopo.Issue
+		state        *isotopo.LayoutState
+		report       *isotopo.RenderReport
 	}
-	render := func(lang string, data []byte, projection string) (renderResult, error) {
+	fromDesign := func(design isotopo.DesignResult, projection string) renderResult {
+		scene := design.Preview(projection)
+		return renderResult{svg: scene.SVG, model: scene.Model, routes: scene.Routes, screenLabels: scene.ScreenLabels, planLabels: scene.PlanLabels, issues: design.Issues, state: &design.State, report: &design.Report}
+	}
+	render := func(lang string, data []byte, projection string, options *isotopo.DesignOptions) (renderResult, error) {
 		doc, err := loadDocument(lang, data)
 		if err != nil {
 			return renderResult{issues: []isotopo.Issue{{Severity: isotopo.SeverityError, Path: "$", Message: err.Error()}}}, nil
+		}
+		if options != nil {
+			design, e := isotopo.DesignScene(doc, *options)
+			if e != nil {
+				return renderResult{issues: []isotopo.Issue{{Severity: isotopo.SeverityError, Path: "$", Message: e.Error()}}}, nil
+			}
+			result := fromDesign(design, projection)
+			if lang != "d2" {
+				result.issues = append(result.issues, isotopo.UnknownKeyIssues(data)...)
+			}
+			return result, nil
 		}
 		// Studio view switch: an iso/top override for THIS render only, never
 		// written back to the document the editor holds (a pure preview).
@@ -81,6 +106,21 @@ func serveFile(in string) error {
 		return renderResult{svg: svg, model: scene.Model, routes: scene.Routes, screenLabels: scene.ScreenLabels, planLabels: scene.PlanLabels, issues: issues}, nil
 	}
 
+	apply := func(lang string, body []byte, op isotopo.EditOp, r *http.Request) ([]byte, renderResult, error) {
+		if options := studioDesignOptions(r); options != nil {
+			out, design, e := isotopo.ApplyDesignOpText(lang, body, op, *options)
+			if e != nil {
+				return body, renderResult{}, e
+			}
+			return out, fromDesign(design, r.URL.Query().Get("projection")), nil
+		}
+		out, e := isotopo.ApplyOpText(lang, body, op)
+		if e != nil {
+			return body, renderResult{}, e
+		}
+		res, e := render(lang, out, r.URL.Query().Get("projection"), nil)
+		return out, res, e
+	}
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /api/ping", func(w http.ResponseWriter, r *http.Request) {
 		w.Write([]byte("ok"))
@@ -108,13 +148,13 @@ func serveFile(in string) error {
 		if lang == "" {
 			lang = sourceLang
 		}
-		res, err := render(lang, body, r.URL.Query().Get("projection"))
+		res, err := render(lang, body, r.URL.Query().Get("projection"), studioDesignOptions(r))
 		if err != nil {
 			http.Error(w, err.Error(), 500)
 			return
 		}
 		w.Header().Set("Content-Type", "application/json")
-		json.NewEncoder(w).Encode(map[string]any{"svg": res.svg, "issues": res.issues, "model": res.model, "routes": res.routes, "screenLabels": res.screenLabels, "planLabels": res.planLabels})
+		json.NewEncoder(w).Encode(map[string]any{"svg": res.svg, "issues": res.issues, "model": res.model, "routes": res.routes, "screenLabels": res.screenLabels, "planLabels": res.planLabels, "layout_state": res.state, "report": res.report})
 	})
 	// POST /api/save — the ONE write-back path. Studio edits live in the
 	// browser; autosave and the explicit "Save now" action persist the
@@ -137,6 +177,16 @@ func serveFile(in string) error {
 		}
 		if _, err := loadDocument(lang, body); err != nil {
 			http.Error(w, "not saved — document does not parse: "+err.Error(), 422)
+			return
+		}
+		if options := studioDesignOptions(r); options != nil {
+			state, e := saveStudioProject(absIn, lang, body, *options)
+			if e != nil {
+				http.Error(w, "not saved — "+e.Error(), 422)
+				return
+			}
+			w.Header().Set("Content-Type", "application/json")
+			json.NewEncoder(w).Encode(map[string]any{"ok": true, "path": absIn, "layout_state": state})
 			return
 		}
 		if err := os.WriteFile(absIn, body, 0o644); err != nil {
@@ -211,14 +261,13 @@ func serveFile(in string) error {
 				return
 			}
 		}
-		out, oerr := isotopo.ApplyOpText(lang, body, op)
+		out, res, oerr := apply(lang, body, op, r)
 		if oerr != nil {
 			http.Error(w, oerr.Error(), 422)
 			return
 		}
-		res, _ := render(lang, out, r.URL.Query().Get("projection"))
 		w.Header().Set("Content-Type", "application/json")
-		json.NewEncoder(w).Encode(map[string]any{"yaml": string(out), "svg": res.svg, "issues": res.issues, "model": res.model, "routes": res.routes, "screenLabels": res.screenLabels, "planLabels": res.planLabels})
+		json.NewEncoder(w).Encode(map[string]any{"yaml": string(out), "svg": res.svg, "issues": res.issues, "model": res.model, "routes": res.routes, "screenLabels": res.screenLabels, "planLabels": res.planLabels, "layout_state": res.state, "report": res.report})
 	})
 	// v4.7 — detail editor. /api/fields returns the scalar fields actually
 	// present in a node/edge's YAML, each with a semantic label, for the
@@ -233,6 +282,19 @@ func serveFile(in string) error {
 		q := r.URL.Query()
 		ci, _ := strconv.Atoi(q.Get("ci"))
 		fields, ferr := isotopo.Fields(sourceLang, body, q.Get("kind"), q.Get("id"), ci)
+		if options := studioDesignOptions(r); options != nil {
+			doc, e := loadDocument(sourceLang, body)
+			if e != nil {
+				ferr = e
+			} else {
+				design, e := isotopo.DesignScene(doc, *options)
+				if e != nil {
+					ferr = e
+				} else {
+					fields, ferr = design.Fields(sourceLang, body, q.Get("kind"), q.Get("id"), ci)
+				}
+			}
+		}
 		if ferr != nil {
 			http.Error(w, ferr.Error(), 422)
 			return
@@ -262,15 +324,14 @@ func serveFile(in string) error {
 		// path now (translated to an icon-ref suffix), so the handler just passes
 		// the changes through — UI and headless/WASM callers share one path.
 		op := isotopo.EditOp{Kind: "set-field", Target: q.Get("kind"), ID: q.Get("id"), CI: ci, Fields: changes}
-		outB, oerr := isotopo.ApplyOpText(lang, body, op)
+		outB, res, oerr := apply(lang, body, op, r)
 		if oerr != nil {
 			http.Error(w, oerr.Error(), 422)
 			return
 		}
 		out := string(outB)
-		res, _ := render(lang, outB, r.URL.Query().Get("projection"))
 		w.Header().Set("Content-Type", "application/json")
-		json.NewEncoder(w).Encode(map[string]any{"yaml": out, "svg": res.svg, "issues": res.issues, "model": res.model, "routes": res.routes, "screenLabels": res.screenLabels, "planLabels": res.planLabels})
+		json.NewEncoder(w).Encode(map[string]any{"yaml": out, "svg": res.svg, "issues": res.issues, "model": res.model, "routes": res.routes, "screenLabels": res.screenLabels, "planLabels": res.planLabels, "layout_state": res.state, "report": res.report})
 	})
 	// v4.8 — structural ops: delete a node (+its connectors) or edge, or
 	// duplicate a node. Comment-preserving text surgery on the posted source.
@@ -305,21 +366,20 @@ func serveFile(in string) error {
 			// not a node|edge kind.
 			op.Target = q.Get("target")
 		}
-		outB, oerr := isotopo.ApplyOpText(lang, body, op)
+		outB, res, oerr := apply(lang, body, op, r)
 		if oerr != nil {
 			http.Error(w, oerr.Error(), 422)
 			return
 		}
 		out := string(outB)
-		res, _ := render(lang, outB, r.URL.Query().Get("projection"))
 		w.Header().Set("Content-Type", "application/json")
-		json.NewEncoder(w).Encode(map[string]any{"yaml": out, "svg": res.svg, "issues": res.issues, "model": res.model, "routes": res.routes, "screenLabels": res.screenLabels, "planLabels": res.planLabels})
+		json.NewEncoder(w).Encode(map[string]any{"yaml": out, "svg": res.svg, "issues": res.issues, "model": res.model, "routes": res.routes, "screenLabels": res.screenLabels, "planLabels": res.planLabels, "layout_state": res.state, "report": res.report})
 	})
 	// The per-part gallery the footer links to. The render command writes
 	// these as files; serve answers them on the fly from the CURRENT file
 	// content so the link works in live mode too.
 	mux.HandleFunc("GET /nodes/", func(w http.ResponseWriter, r *http.Request) {
-		data, err := os.ReadFile(in)
+		data, _, err := readStudioSource(in)
 		if err != nil {
 			http.Error(w, err.Error(), 500)
 			return
@@ -376,12 +436,12 @@ func serveFile(in string) error {
 		}
 	})
 	mux.HandleFunc("GET /topology.svg", func(w http.ResponseWriter, r *http.Request) {
-		data, err := os.ReadFile(in)
+		data, options, err := readStudioSource(in)
 		if err != nil {
 			http.Error(w, err.Error(), 500)
 			return
 		}
-		res, _ := render(sourceLang, data, "")
+		res, _ := render(sourceLang, data, "", options)
 		svg := res.svg
 		w.Header().Set("Content-Type", "image/svg+xml")
 		w.Write([]byte(svg))
@@ -395,21 +455,43 @@ func serveFile(in string) error {
 			http.NotFound(w, r)
 			return
 		}
-		data, err := os.ReadFile(in)
+		data, options, err := readStudioSource(in)
 		if err != nil {
 			http.Error(w, err.Error(), 500)
 			return
 		}
-		res, _ := render(sourceLang, data, "")
+		res, _ := render(sourceLang, data, "", options)
 		svg := res.svg
 		w.Header().Set("Content-Type", "text/html; charset=utf-8")
 		// Never let the browser serve a stale Studio page — the template
 		// changes between builds and a cached copy would run old JS (the
 		// source of the "still teleports after I fixed it" reports).
 		w.Header().Set("Cache-Control", "no-store, must-revalidate")
-		w.Write([]byte(isotopo.TopologyHTML(svg, string(data), sourceLang, absIn)))
+		if projectMode {
+			if res.state == nil {
+				res.state = options.Previous
+			}
+			w.Write([]byte(isotopo.DesignTopologyHTML(svg, string(data), sourceLang, absIn, *res.state)))
+		} else {
+			w.Write([]byte(isotopo.TopologyHTML(svg, string(data), sourceLang, absIn)))
+		}
 	})
 
+	if projectMode {
+		return studioProjectRequests(mux, sourceLang), nil
+	}
+	return mux, nil
+}
+
+func serveFile(in string) error {
+	handler, err := studioHandler(in)
+	if err != nil {
+		return err
+	}
+	port := os.Getenv("ISOTOPO_PORT")
+	if port == "" {
+		port = "8731"
+	}
 	fmt.Printf("isotopo Studio · %s\nopen:  http://localhost:%s\nlive editing — UI changes auto-save to %s, and external edits to it reload in the UI\n", in, port, in)
-	return http.ListenAndServe("localhost:"+port, mux)
+	return http.ListenAndServe("localhost:"+port, handler)
 }

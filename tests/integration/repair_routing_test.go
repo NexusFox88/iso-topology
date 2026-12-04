@@ -274,7 +274,12 @@ func TestRepairDemoSamples(t *testing.T) {
 		}
 		before := diagnostics.Readability(doc)
 		if tc.defect(before) == 0 {
-			t.Errorf("%s: demo should start with a %s defect", tc.dir, tc.what)
+			if tc.what != "tunnel" {
+				t.Errorf("%s lost its intended repair fixture", tc.dir)
+			}
+			if _, iterations := editing.RepairScene(doc); iterations != 0 {
+				t.Error("clean automatic detour should need no repair")
+			}
 			continue
 		}
 		editing.RepairScene(doc)

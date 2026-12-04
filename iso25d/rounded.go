@@ -247,6 +247,19 @@ func renderIsoBoxRounded(o IsoBoxOpts, fonts fontResources) string {
 					emitLinearGradient(&gdefs, "grad-right-split", g)
 					rFill = "url(#grad-right-split)"
 				}
+				// Materials must survive changing a sharp node to a rounded
+				// one. As on sharp boxes, named faces (then wildcard) override
+				// palette/gradient fills independently for each visible wall.
+				for _, face := range []struct {
+					name string
+					fill *string
+				}{{"left", &lFill}, {"right", &rFill}} {
+					if fs := surfaceFor(o.FaceSurfaces, face.name); fs != nil && fs.Fill != nil {
+						if ref := emitFaceFill(&gdefs, "", face.name, fs.Fill); ref != "" {
+							*face.fill = ref
+						}
+					}
+				}
 				if gdefs.Len() > 0 {
 					fmt.Fprintf(&sb, `<defs>%s</defs>`, gdefs.String())
 				}
@@ -257,6 +270,11 @@ func renderIsoBoxRounded(o IsoBoxOpts, fonts fontResources) string {
 				}
 				fmt.Fprintf(&sb, `<path data-face="left" d="%s" fill="%s" stroke="none"/>`, segL, escapeAttr(lFill))
 				fmt.Fprintf(&sb, `<path data-face="right" d="%s" fill="%s" stroke="none"/>`, segR, escapeAttr(rFill))
+				writeRoundedSurfaceStrokes(&sb, "left", segL, surfaceFor(o.FaceSurfaces, "left"))
+				writeRoundedSurfaceStrokes(&sb, "right", segR, surfaceFor(o.FaceSurfaces, "right"))
+				ox, oy := project(0, 0, h)
+				emitFaceDetails(&sb, "left", segL, boxDetailFrame("left", w, d, ox+tx, oy+ty), w, h, surfaceFor(o.FaceSurfaces, "left"))
+				emitFaceDetails(&sb, "right", segR, boxDetailFrame("right", w, d, ox+tx, oy+ty), d, h, surfaceFor(o.FaceSurfaces, "right"))
 				// Front vertical edge — the seam where the two walls meet gives
 				// the cube a real corner instead of a smooth colour blend.
 				fc := frontIdx[k]
@@ -271,22 +289,7 @@ func renderIsoBoxRounded(o IsoBoxOpts, fonts fontResources) string {
 		// 2. Top face filled + stroked (full rounded perimeter at z=h).
 		fmt.Fprintf(&sb, `<path data-face="top" d="%s" fill="%s" stroke="%s" stroke-width="%.2f" stroke-linejoin="round"/>`,
 			perimeterPath(p, false), escapeAttr(topFill), escapeAttr(stroke), sw)
-		if fs := surfaceFor(o.FaceSurfaces, "top"); fs != nil {
-			for i, l := range fs.Strokes {
-				if l.Width <= 0 || l.Color == "" {
-					continue
-				}
-				extra := ""
-				if l.Dash != "" {
-					extra += fmt.Sprintf(` stroke-dasharray="%s"`, escapeAttr(l.Dash))
-				}
-				if l.Opacity > 0 && l.Opacity < 1 {
-					extra += fmt.Sprintf(` stroke-opacity="%.3f"`, l.Opacity)
-				}
-				fmt.Fprintf(&sb, `<path data-face="top-stroke%d" d="%s" fill="none" stroke="%s" stroke-width="%.2f" stroke-linejoin="round"%s/>`,
-					i, perimeterPath(p, false), escapeAttr(l.Color), l.Width, extra)
-			}
-		}
+		writeRoundedSurfaceStrokes(&sb, "top", perimeterPath(p, false), surfaceFor(o.FaceSurfaces, "top"))
 		if patID != "" {
 			fmt.Fprintf(&sb, `<path data-face="top-pattern" d="%s" fill="url(#%s)" stroke="none"/>`,
 				perimeterPath(p, false), patID)
@@ -306,16 +309,24 @@ func renderIsoBoxRounded(o IsoBoxOpts, fonts fontResources) string {
 	topOriginX, topOriginY := project(0, 0, h)
 	topOriginX += tx
 	topOriginY += ty
+	if !o.Wireframe {
+		emitFaceDetails(&sb, "top", perimeterPath(p, false), boxDetailFrame("top", w, d, topOriginX, topOriginY), w, d, surfaceFor(o.FaceSurfaces, "top"))
+	}
 	if grainID != "" {
 		sb.WriteString(`</g>`)
 	}
-	writeTopLabelAndIconV12(
-		&sb,
-		topOriginX, topOriginY, w, d,
-		o.Label, o.LabelLines, o.Icon, o.IconScale, o.IconAnchor, o.IconOffX, o.IconOffY,
-		o.FontFamily, o.FontSize, o.FontWeight, o.FontColor,
-		fonts,
-	)
+	writeBoxTopContent(&sb, o, topOriginX, topOriginY, perimeterPath(p, false), fonts)
+
+	if len(o.Rows) > 0 && len(frontIdx) >= 2 {
+		k := frontCornerSplit(p, frontIdx)
+		if k > 0 && k < len(frontIdx)-1 {
+			right := sideSubPath(p, frontIdx, k, len(frontIdx)-1)
+			if avgTopX(p, frontIdx, 0, k) > avgTopX(p, frontIdx, k, len(frontIdx)-1) {
+				right = sideSubPath(p, frontIdx, 0, k)
+			}
+			writeStructuredRows(&sb, o, topOriginX, topOriginY, right, fonts)
+		}
+	}
 
 	sb.WriteString(`</g>`)
 	if blurOn {

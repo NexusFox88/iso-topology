@@ -61,7 +61,7 @@ func LabelOcclusionInFlat(flat []*model.CompositePart, theme *model.Theme, nodeI
 	var issues []model.Issue
 	regions := scene.OccPaintRegions(flat, theme).Regions
 	for i, lb := range flat {
-		if lb == nil || lb.Label == "" {
+		if lb == nil {
 			continue
 		}
 
@@ -80,6 +80,13 @@ func LabelOcclusionInFlat(flat []*model.CompositePart, theme *model.Theme, nodeI
 			merged.Text != nil && merged.Text.Orient == "screen" {
 			continue
 		}
+		label := lb.Label
+		if label == "" && lb.Content != nil {
+			label = lb.Content.Header
+			if label == "" {
+				label = "structured content"
+			}
+		}
 		text := scene.PartContentRegions(lb, theme, "text")
 		if len(text) == 0 {
 			continue
@@ -94,7 +101,7 @@ func LabelOcclusionInFlat(flat []*model.CompositePart, theme *model.Theme, nodeI
 					Severity: model.SeverityWarning,
 					Path:     fmt.Sprintf("nodes.%s", nodeID),
 					Message: fmt.Sprintf("label %q on node %q is hidden by node %q in the rendered view — %q is painted in front and covers the label; raise the place gap or reorder so it isn't in front",
-						lb.Label, lb.ID, q.ID, q.ID),
+						label, lb.ID, q.ID, q.ID),
 					Suggest: "raise the place gap or move the occluding node so it doesn't cover the label",
 				})
 				break

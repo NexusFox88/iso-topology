@@ -53,11 +53,11 @@ func contentFitsInNode(n *model.Node, theme *model.Theme, canvas *model.Canvas, 
 	path := fmt.Sprintf("nodes.%s", nodeID)
 	if n.Shape != "composite" {
 		shape, o := style.Flatten(n, theme)
-		fit := iso25d.ShapeContent(shape, o).Fit
-		if fit.Status == "empty" {
-			return nil
+		var out []ContentFitObservation
+		for _, fit := range observedFaceFits(iso25d.ShapeContent(shape, o)) {
+			out = append(out, ContentFitObservation{NodeID: nodeID, PartIndex: -1, Path: path, Fit: fit})
 		}
-		return []ContentFitObservation{{NodeID: nodeID, PartIndex: -1, Path: path, Fit: fit}}
+		return out
 	}
 	paths := map[string]string{}
 	var sourcePaths func([]*model.CompositePart, string)
@@ -86,10 +86,7 @@ func contentFitsInNode(n *model.Node, theme *model.Theme, canvas *model.Canvas, 
 			continue
 		}
 		shape, o := style.FlattenCompositeContent(p, theme)
-		fit := iso25d.ShapeContent(shape, o).Fit
-		if fit.Status == "empty" {
-			continue
-		}
+		fits := observedFaceFits(iso25d.ShapeContent(shape, o))
 		pp := paths[p.ID]
 		if pp == "" {
 			pp = paths[scene.StackBase(p.ID)]
@@ -97,9 +94,24 @@ func contentFitsInNode(n *model.Node, theme *model.Theme, canvas *model.Canvas, 
 		if pp == "" {
 			pp = path
 		}
-		out = append(out, ContentFitObservation{NodeID: nodeID, PartID: p.ID, PartIndex: i, Path: pp, Fit: fit})
+		for _, fit := range fits {
+			out = append(out, ContentFitObservation{NodeID: nodeID, PartID: p.ID, PartIndex: i, Path: pp, Fit: fit})
+		}
 	}
 	return out
+}
+
+func observedFaceFits(content iso25d.ProjectedContent) []iso25d.ContentFitResult {
+	var fits []iso25d.ContentFitResult
+	if content.Fit.Status != "empty" {
+		fits = append(fits, content.Fit)
+	}
+	for _, fit := range content.SideFits {
+		if fit.Status != "empty" {
+			fits = append(fits, fit)
+		}
+	}
+	return fits
 }
 
 func ContentFitIssue(o ContentFitObservation) (model.Issue, bool) {
@@ -123,14 +135,18 @@ func ContentFitIssue(o ContentFitObservation) (model.Issue, bool) {
 			break
 		}
 	}
-	message := fmt.Sprintf("content on %q exceeds its preferred top-face padding budget by up to %.2f local units using %s; inspect the rendered label or enlarge the content area", name, maxExcess, measurement)
+	face := "top"
+	if o.Fit.Face != "" {
+		face = o.Fit.Face
+	}
+	message := fmt.Sprintf("content on %q exceeds its preferred %s-face padding budget by up to %.2f local units using %s; inspect the rendered label or enlarge the content area", name, face, maxExcess, measurement)
 	if len(o.Fit.Gaps) > 0 {
 		shortfall := 0.0
 		for _, gap := range o.Fit.Gaps {
 			shortfall = math.Max(shortfall, gap.Shortfall)
 		}
 		if maxExcess <= .01 {
-			message = fmt.Sprintf("content on %q does not meet its preferred top-face ink separation: up to %.2f local units missing between text lines or icon/text", name, shortfall)
+			message = fmt.Sprintf("content on %q does not meet its preferred %s-face ink separation: up to %.2f local units missing between text lines or icon/text", name, face, shortfall)
 		} else {
 			message += fmt.Sprintf("; preferred ink separation is short by up to %.2f local units", shortfall)
 		}
@@ -161,6 +177,9 @@ func AddContentFitDefects(out quality.VisualDefects, observations []ContentFitOb
 			continue
 		}
 		keyFor := func(kind string) quality.VisualDefect {
+			if o.Fit.Face != "" {
+				kind = o.Fit.Face + ":" + kind
+			}
 			key := quality.VisualDefect{Kind: "content-fit", A: o.PartID, B: kind, Peer: -1}
 			if o.PartID == "" {
 				key.Peer = o.PartIndex // separate namespace from authored string IDs

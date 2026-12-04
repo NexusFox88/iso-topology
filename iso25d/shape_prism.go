@@ -362,6 +362,22 @@ func renderIsoPrism(o IsoBoxOpts, sides int, fonts fontResources) string {
 			pts[i] = [2]float64{p[0] + m, p[1] + m}
 		}
 		writeFace(&sb, f.Name, fill, stroke, sw, "", 0, pts...)
+		if !o.Wireframe {
+			frame := boxDetailFrame("top", o.Width, o.Depth, g.Tx, g.Ty-o.Height)
+			fw, fh := o.Width, o.Depth
+			if f.Name != "top" {
+				// Face points are base A, top A, top B, base B. Normalize
+				// along the actual world edge, preserving its projected slope.
+				var k int
+				fmt.Sscanf(f.Name, "side%d", &k)
+				a, b := base[k], base[(k+1)%n]
+				fw, fh = math.Hypot(b[0]-a[0], b[1]-a[1]), o.Height
+				if fw > 0 {
+					frame = [6]float64{(pts[2][0] - pts[1][0]) / fw, (pts[2][1] - pts[1][1]) / fw, 0, 1, pts[1][0], pts[1][1]}
+				}
+			}
+			emitFaceDetails(&sb, f.Name, polygonDetailPath(pts), frame, fw, fh, surfaceFor(o.FaceSurfaces, f.Name))
+		}
 		if fs := surfaceFor(o.FaceSurfaces, f.Name); fs != nil && len(fs.Strokes) > 0 {
 			stroked = append(stroked, pend{f.Name, pts})
 		}

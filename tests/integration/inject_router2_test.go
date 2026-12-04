@@ -43,7 +43,7 @@ var r2Scenes = []struct {
       - { id: b, shape: rectangle, geom: { w: 60, d: 60, h: 40 }, offset: { wx: 200, wy: 0 } }
       - { id: c, shape: rectangle, geom: { w: 60, d: 60, h: 40 }, offset: { wx: 400, wy: 0 } }
     connectors:
-      - { from: a, to: c, routing: ROUTING }
+      - { from: a.right, to: c.left, routing: ROUTING }
 `,
 	},
 	{
@@ -79,7 +79,7 @@ var r2Scenes = []struct {
       - { id: wall, shape: rectangle, geom: { w: 60, d: 400, h: 40 }, offset: { wx: 150, wy: -150 } }
       - { id: b,    shape: rectangle, geom: { w: 60, d: 60,  h: 40 }, offset: { wx: 400, wy: 120 } }
     connectors:
-      - { from: a, to: b, routing: ROUTING }
+      - { from: a.right, to: b.left, routing: ROUTING }
 `,
 	},
 }

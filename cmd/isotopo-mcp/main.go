@@ -172,6 +172,7 @@ func toolList() []map[string]any {
 		},
 	}
 	return []map[string]any{
+		designTool(dslProps),
 		{
 			"name":        "iso_capabilities",
 			"description": "Discover the DSL before authoring. Start with section=quickstart for a complete valid YAML example and a bounded validate/render workflow. section=full (the default) returns the large inventory of shapes, style keys and icons; request it only when you need more vocabulary.",
@@ -245,6 +246,8 @@ func toolList() []map[string]any {
 
 func callTool(name string, args json.RawMessage) (text string, isError bool) {
 	switch name {
+	case "iso_design":
+		return callDesign(args)
 	case "iso_capabilities":
 		var a struct {
 			Section string `json:"section"`

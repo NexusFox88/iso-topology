@@ -23,7 +23,7 @@ import (
 //	             in ONE text surgery (Studio group-move). Atomic: any id that
 //	             fails aborts the whole op and the source is returned unchanged.
 //	set-field  — Target node|edge|canvas + Fields: dotted YAML path → value
-//	add        — append a default rectangle part to the scene
+//	add        — append a rectangle; Fields.sizing=auto leaves dimensions unset
 //	delete     — Target node|edge (a node also drops its connectors)
 //	delete-multi — IDs: delete every listed node in one atomic surgery
 //	duplicate  — Target node: clone it with a fresh id, offset down-right
@@ -132,7 +132,13 @@ func applyOpText(format string, src []byte, op EditOp) ([]byte, error) {
 	case "set-field":
 		return applySetField(src, op)
 	case "add":
+		if op.Fields["sizing"] != "" && op.Fields["sizing"] != "auto" {
+			return src, fmt.Errorf("add: sizing must be auto or omitted")
+		}
 		out, ok := yamledit.AddPart(string(src))
+		if op.Fields["sizing"] == "auto" {
+			out, ok = yamledit.AddAutoPart(string(src))
+		}
 		if !ok {
 			return src, fmt.Errorf("add: scene parts block not found")
 		}

@@ -296,6 +296,10 @@ type FacePattern = model.FacePattern
 // to a fill + stroke-layer description that outranks style.palette.
 type FaceStyle = model.FaceStyle
 
+// FaceDetail is a scalable, face-clipped visual component (inset, divider,
+// slots or indicator) used to compose node designs.
+type FaceDetail = model.FaceDetail
+
 // Field is one editable, visually-impactful DSL field — one row of the Studio
 // detail form. Fields() returns a slice of these for an element, each with its
 // current Value, an effective-value hint (Eff) for inherited/computed fields,
@@ -455,6 +459,15 @@ type RenderOpts = model.RenderOpts
 
 // RenderReport is the single payload emitted by `render --report`.
 type RenderReport = diagnostics.RenderReport
+
+// DisplayReport observes projected font em sizes at final display widths.
+type DisplayReport = diagnostics.DisplayReport
+
+// DisplayTarget describes the typography budget at one display width.
+type DisplayTarget = diagnostics.DisplayTarget
+
+// DisplayText locates one of the smallest submitted text lines.
+type DisplayText = diagnostics.DisplayText
 
 // RepairOptions selects which repair passes run beyond the always-on defect
 // loop. Compose additionally runs the composition pass (ComposeScene):

@@ -1,7 +1,7 @@
 {
   "$id": "https://github.com/NexusFox88/iso-topology/blob/main/docs/agent/schema/dsl.schema.json",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "description": "YAML/JSON DSL accepted by isotopo render. Generated for capabilities v0.4.5.",
+  "description": "YAML/JSON DSL accepted by isotopo render. Generated for capabilities v0.5.0.",
   "properties": {
     "annotations": {
       "items": {
@@ -173,6 +173,43 @@
             "type": "array"
           },
           "content": {
+            "additionalProperties": false,
+            "description": "Structured box-family content. Header replaces the top label; rows occupy the right face; cells form a top-face grid below the header. Authored dimensions remain fixed; inherited shapeGeoms can grow.",
+            "properties": {
+              "cellColors": {
+                "items": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "type": "array"
+              },
+              "cells": {
+                "items": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "type": "array"
+              },
+              "header": {
+                "type": "string"
+              },
+              "rowColors": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "rows": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              }
+            },
             "type": "object"
           },
           "geom": {
@@ -260,6 +297,43 @@
             "items": {
               "properties": {
                 "content": {
+                  "additionalProperties": false,
+                  "description": "Structured box-family content. Header replaces the top label; rows occupy the right face; cells form a top-face grid below the header. Authored dimensions remain fixed; inherited shapeGeoms can grow.",
+                  "properties": {
+                    "cellColors": {
+                      "items": {
+                        "items": {
+                          "type": "string"
+                        },
+                        "type": "array"
+                      },
+                      "type": "array"
+                    },
+                    "cells": {
+                      "items": {
+                        "items": {
+                          "type": "string"
+                        },
+                        "type": "array"
+                      },
+                      "type": "array"
+                    },
+                    "header": {
+                      "type": "string"
+                    },
+                    "rowColors": {
+                      "items": {
+                        "type": "string"
+                      },
+                      "type": "array"
+                    },
+                    "rows": {
+                      "items": {
+                        "type": "string"
+                      },
+                      "type": "array"
+                    }
+                  },
                   "type": "object"
                 },
                 "geom": {
@@ -485,9 +559,90 @@
                   "type": "object"
                 },
                 "style": {
-                  "description": "Style block (Palette, Stroke, Text, Effects).",
+                  "description": "Style block (Palette, Stroke, Text, Effects, Faces).",
                   "properties": {
                     "effects": {
+                      "type": "object"
+                    },
+                    "faces": {
+                      "additionalProperties": {
+                        "properties": {
+                          "details": {
+                            "items": {
+                              "additionalProperties": false,
+                              "description": "Procedural face decoration. x+w and y+h must not exceed 1. Clipped to the actual face; does not change geometry or ports. Count defaults to 3 for slots. Zero strokeWidth uses 1; omit stroke to disable it.",
+                              "properties": {
+                                "count": {
+                                  "maximum": 32,
+                                  "minimum": 0,
+                                  "type": "integer"
+                                },
+                                "fill": {
+                                  "type": "string"
+                                },
+                                "h": {
+                                  "exclusiveMinimum": 0,
+                                  "maximum": 1,
+                                  "type": "number"
+                                },
+                                "kind": {
+                                  "enum": [
+                                    "inset",
+                                    "divider",
+                                    "slots",
+                                    "indicator"
+                                  ],
+                                  "type": "string"
+                                },
+                                "radius": {
+                                  "maximum": 0.5,
+                                  "minimum": 0,
+                                  "type": "number"
+                                },
+                                "stroke": {
+                                  "type": "string"
+                                },
+                                "strokeWidth": {
+                                  "minimum": 0,
+                                  "type": "number"
+                                },
+                                "w": {
+                                  "exclusiveMinimum": 0,
+                                  "maximum": 1,
+                                  "type": "number"
+                                },
+                                "x": {
+                                  "maximum": 1,
+                                  "minimum": 0,
+                                  "type": "number"
+                                },
+                                "y": {
+                                  "maximum": 1,
+                                  "minimum": 0,
+                                  "type": "number"
+                                }
+                              },
+                              "required": [
+                                "kind",
+                                "w",
+                                "h"
+                              ],
+                              "type": "object"
+                            },
+                            "type": "array"
+                          },
+                          "fill": {
+                            "type": "object"
+                          },
+                          "strokes": {
+                            "items": {
+                              "type": "object"
+                            },
+                            "type": "array"
+                          }
+                        },
+                        "type": "object"
+                      },
                       "type": "object"
                     },
                     "palette": {
@@ -561,9 +716,90 @@
             "type": "string"
           },
           "style": {
-            "description": "Style block (Palette, Stroke, Text, Effects).",
+            "description": "Style block (Palette, Stroke, Text, Effects, Faces).",
             "properties": {
               "effects": {
+                "type": "object"
+              },
+              "faces": {
+                "additionalProperties": {
+                  "properties": {
+                    "details": {
+                      "items": {
+                        "additionalProperties": false,
+                        "description": "Procedural face decoration. x+w and y+h must not exceed 1. Clipped to the actual face; does not change geometry or ports. Count defaults to 3 for slots. Zero strokeWidth uses 1; omit stroke to disable it.",
+                        "properties": {
+                          "count": {
+                            "maximum": 32,
+                            "minimum": 0,
+                            "type": "integer"
+                          },
+                          "fill": {
+                            "type": "string"
+                          },
+                          "h": {
+                            "exclusiveMinimum": 0,
+                            "maximum": 1,
+                            "type": "number"
+                          },
+                          "kind": {
+                            "enum": [
+                              "inset",
+                              "divider",
+                              "slots",
+                              "indicator"
+                            ],
+                            "type": "string"
+                          },
+                          "radius": {
+                            "maximum": 0.5,
+                            "minimum": 0,
+                            "type": "number"
+                          },
+                          "stroke": {
+                            "type": "string"
+                          },
+                          "strokeWidth": {
+                            "minimum": 0,
+                            "type": "number"
+                          },
+                          "w": {
+                            "exclusiveMinimum": 0,
+                            "maximum": 1,
+                            "type": "number"
+                          },
+                          "x": {
+                            "maximum": 1,
+                            "minimum": 0,
+                            "type": "number"
+                          },
+                          "y": {
+                            "maximum": 1,
+                            "minimum": 0,
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "w",
+                          "h"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "fill": {
+                      "type": "object"
+                    },
+                    "strokes": {
+                      "items": {
+                        "type": "object"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "type": "object"
+                },
                 "type": "object"
               },
               "palette": {
@@ -649,9 +885,90 @@
         },
         "presets": {
           "additionalProperties": {
-            "description": "Style block (Palette, Stroke, Text, Effects).",
+            "description": "Style block (Palette, Stroke, Text, Effects, Faces).",
             "properties": {
               "effects": {
+                "type": "object"
+              },
+              "faces": {
+                "additionalProperties": {
+                  "properties": {
+                    "details": {
+                      "items": {
+                        "additionalProperties": false,
+                        "description": "Procedural face decoration. x+w and y+h must not exceed 1. Clipped to the actual face; does not change geometry or ports. Count defaults to 3 for slots. Zero strokeWidth uses 1; omit stroke to disable it.",
+                        "properties": {
+                          "count": {
+                            "maximum": 32,
+                            "minimum": 0,
+                            "type": "integer"
+                          },
+                          "fill": {
+                            "type": "string"
+                          },
+                          "h": {
+                            "exclusiveMinimum": 0,
+                            "maximum": 1,
+                            "type": "number"
+                          },
+                          "kind": {
+                            "enum": [
+                              "inset",
+                              "divider",
+                              "slots",
+                              "indicator"
+                            ],
+                            "type": "string"
+                          },
+                          "radius": {
+                            "maximum": 0.5,
+                            "minimum": 0,
+                            "type": "number"
+                          },
+                          "stroke": {
+                            "type": "string"
+                          },
+                          "strokeWidth": {
+                            "minimum": 0,
+                            "type": "number"
+                          },
+                          "w": {
+                            "exclusiveMinimum": 0,
+                            "maximum": 1,
+                            "type": "number"
+                          },
+                          "x": {
+                            "maximum": 1,
+                            "minimum": 0,
+                            "type": "number"
+                          },
+                          "y": {
+                            "maximum": 1,
+                            "minimum": 0,
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "w",
+                          "h"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "fill": {
+                      "type": "object"
+                    },
+                    "strokes": {
+                      "items": {
+                        "type": "object"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "type": "object"
+                },
                 "type": "object"
               },
               "palette": {
@@ -669,11 +986,243 @@
           "description": "Named design-system style presets. Parts reference them with `preset: \u003cname\u003e`; the preset merges between per-shape defaults and the part's own style.",
           "type": "object"
         },
-        "shapes": {
+        "roleGeoms": {
           "additionalProperties": {
-            "description": "Style block (Palette, Stroke, Text, Effects).",
+            "properties": {
+              "d": {
+                "description": "Iso world Y (depth) extent.",
+                "type": "number"
+              },
+              "h": {
+                "description": "Iso world Z (height) extrusion.",
+                "type": "number"
+              },
+              "sides": {
+                "description": "Polygon sides (polygon shape only).",
+                "type": "integer"
+              },
+              "w": {
+                "description": "Iso world X extent.",
+                "type": "number"
+              }
+            },
+            "type": "object"
+          },
+          "type": "object"
+        },
+        "roles": {
+          "additionalProperties": {
+            "description": "Style block (Palette, Stroke, Text, Effects, Faces).",
             "properties": {
               "effects": {
+                "type": "object"
+              },
+              "faces": {
+                "additionalProperties": {
+                  "properties": {
+                    "details": {
+                      "items": {
+                        "additionalProperties": false,
+                        "description": "Procedural face decoration. x+w and y+h must not exceed 1. Clipped to the actual face; does not change geometry or ports. Count defaults to 3 for slots. Zero strokeWidth uses 1; omit stroke to disable it.",
+                        "properties": {
+                          "count": {
+                            "maximum": 32,
+                            "minimum": 0,
+                            "type": "integer"
+                          },
+                          "fill": {
+                            "type": "string"
+                          },
+                          "h": {
+                            "exclusiveMinimum": 0,
+                            "maximum": 1,
+                            "type": "number"
+                          },
+                          "kind": {
+                            "enum": [
+                              "inset",
+                              "divider",
+                              "slots",
+                              "indicator"
+                            ],
+                            "type": "string"
+                          },
+                          "radius": {
+                            "maximum": 0.5,
+                            "minimum": 0,
+                            "type": "number"
+                          },
+                          "stroke": {
+                            "type": "string"
+                          },
+                          "strokeWidth": {
+                            "minimum": 0,
+                            "type": "number"
+                          },
+                          "w": {
+                            "exclusiveMinimum": 0,
+                            "maximum": 1,
+                            "type": "number"
+                          },
+                          "x": {
+                            "maximum": 1,
+                            "minimum": 0,
+                            "type": "number"
+                          },
+                          "y": {
+                            "maximum": 1,
+                            "minimum": 0,
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "w",
+                          "h"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "fill": {
+                      "type": "object"
+                    },
+                    "strokes": {
+                      "items": {
+                        "type": "object"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "type": "object"
+                },
+                "type": "object"
+              },
+              "palette": {
+                "type": "object"
+              },
+              "stroke": {
+                "type": "object"
+              },
+              "text": {
+                "type": "object"
+              }
+            },
+            "type": "object"
+          },
+          "type": "object"
+        },
+        "shapeGeoms": {
+          "additionalProperties": {
+            "properties": {
+              "d": {
+                "description": "Iso world Y (depth) extent.",
+                "type": "number"
+              },
+              "h": {
+                "description": "Iso world Z (height) extrusion.",
+                "type": "number"
+              },
+              "sides": {
+                "description": "Polygon sides (polygon shape only).",
+                "type": "integer"
+              },
+              "w": {
+                "description": "Iso world X extent.",
+                "type": "number"
+              }
+            },
+            "type": "object"
+          },
+          "description": "Geometry defaults per exact shape name. Authored node geometry and roleGeoms win; container sizes remain content-driven.",
+          "type": "object"
+        },
+        "shapes": {
+          "additionalProperties": {
+            "description": "Style block (Palette, Stroke, Text, Effects, Faces).",
+            "properties": {
+              "effects": {
+                "type": "object"
+              },
+              "faces": {
+                "additionalProperties": {
+                  "properties": {
+                    "details": {
+                      "items": {
+                        "additionalProperties": false,
+                        "description": "Procedural face decoration. x+w and y+h must not exceed 1. Clipped to the actual face; does not change geometry or ports. Count defaults to 3 for slots. Zero strokeWidth uses 1; omit stroke to disable it.",
+                        "properties": {
+                          "count": {
+                            "maximum": 32,
+                            "minimum": 0,
+                            "type": "integer"
+                          },
+                          "fill": {
+                            "type": "string"
+                          },
+                          "h": {
+                            "exclusiveMinimum": 0,
+                            "maximum": 1,
+                            "type": "number"
+                          },
+                          "kind": {
+                            "enum": [
+                              "inset",
+                              "divider",
+                              "slots",
+                              "indicator"
+                            ],
+                            "type": "string"
+                          },
+                          "radius": {
+                            "maximum": 0.5,
+                            "minimum": 0,
+                            "type": "number"
+                          },
+                          "stroke": {
+                            "type": "string"
+                          },
+                          "strokeWidth": {
+                            "minimum": 0,
+                            "type": "number"
+                          },
+                          "w": {
+                            "exclusiveMinimum": 0,
+                            "maximum": 1,
+                            "type": "number"
+                          },
+                          "x": {
+                            "maximum": 1,
+                            "minimum": 0,
+                            "type": "number"
+                          },
+                          "y": {
+                            "maximum": 1,
+                            "minimum": 0,
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "w",
+                          "h"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "fill": {
+                      "type": "object"
+                    },
+                    "strokes": {
+                      "items": {
+                        "type": "object"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "type": "object"
+                },
                 "type": "object"
               },
               "palette": {
@@ -732,6 +1281,17 @@
             }
           },
           "type": "object"
+        },
+        "use": {
+          "description": "Built-in art direction layered below authored theme values.",
+          "enum": [
+            "clean-light",
+            "clickhouse-dark",
+            "handdrawn-paper",
+            "navy-glass",
+            "technical"
+          ],
+          "type": "string"
         }
       },
       "type": "object"

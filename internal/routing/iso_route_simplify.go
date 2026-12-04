@@ -2,6 +2,7 @@ package routing
 
 import (
 	"math"
+	"sort"
 	"strings"
 
 	"github.com/NexusFox88/iso-topology/internal/geometry"
@@ -71,6 +72,7 @@ func (r *IsoRouter) simplifyAutomaticIso(ci int, c *model.Connector, original Is
 	}
 	bestVisible := clip(append([][2]float64(nil), original.Points...))
 	best := original
+	bestClear := clear(bestVisible)
 	bestBends, bestLength := isoSimpleMeasure(bestVisible)
 	others := append([][][2]float64(nil), r.placedVisible...)
 	others = append(others, r.referenceVisible[min(ci+1, len(r.referenceVisible)):]...)
@@ -89,7 +91,7 @@ func (r *IsoRouter) simplifyAutomaticIso(ci int, c *model.Connector, original Is
 		}
 		visible := clip(screen)
 		bends, length := isoSimpleMeasure(visible)
-		if length < 8 || bends > bestBends || (bends == bestBends && length >= bestLength-4) {
+		if length < 8 || bestClear && (bends > bestBends || (bends == bestBends && length >= bestLength-4)) {
 			return
 		}
 		if !clear(visible) {
@@ -112,7 +114,7 @@ func (r *IsoRouter) simplifyAutomaticIso(ci int, c *model.Connector, original Is
 				best.World3D = append(best.World3D, [3]float64{p[0], p[1], z})
 			}
 		}
-		bestBends, bestLength = bends, length
+		bestBends, bestLength, bestClear = bends, length, true
 	}
 	// Shared-axis corridors provide straight routes even when face centres differ.
 	for axis := 0; axis < 2; axis++ {
@@ -132,6 +134,29 @@ func (r *IsoRouter) simplifyAutomaticIso(ci int, c *model.Connector, original Is
 			e := [2]float64{tc[0] + to[0]*b.W, tc[1] + to[1]*b.D}
 			consider([][2]float64{s, {e[0], s[1]}, e})
 			consider([][2]float64{s, {s[0], e[1]}, e})
+		}
+	}
+
+	// A route that crosses a body needs an escape lane before it needs fewer
+	// bends. Offer bounded two-bend detours along actual obstacle margins.
+	// Only invoke this fallback when the original submitted route was blocked.
+	if !clear(bestVisible) {
+		ids := make([]string, 0, len(r.Anchors.ByID))
+		for id := range r.Anchors.ByID {
+			ids = append(ids, id)
+		}
+		sort.Strings(ids)
+		for _, id := range ids {
+			p := r.Anchors.ByID[id]
+			if p.IsSubstrate || id == c.From || id == c.To {
+				continue
+			}
+			for _, x := range []float64{p.OffWX - 24, p.OffWX + p.W + 24} {
+				consider([][2]float64{sc, {x, sc[1]}, {x, tc[1]}, tc})
+			}
+			for _, y := range []float64{p.OffWY - 24, p.OffWY + p.D + 24} {
+				consider([][2]float64{sc, {sc[0], y}, {tc[0], y}, tc})
+			}
 		}
 	}
 	return best

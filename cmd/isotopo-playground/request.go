@@ -13,19 +13,24 @@ const maxSource = 64 * 1024
 var externalAsset = regexp.MustCompile(`(?i)(https?://|file:|javascript:|data:)`)
 
 type request struct {
-	Source string      `json:"source"`
-	Op     *iso.EditOp `json:"op,omitempty"`
+	Source   string           `json:"source"`
+	Op       *iso.EditOp      `json:"op,omitempty"`
+	Previous *iso.LayoutState `json:"previous,omitempty"`
+	Reflow   bool             `json:"reflow,omitempty"`
+	Width    float64          `json:"width,omitempty"`
 }
 type node struct {
 	ID    string `json:"id"`
 	Label string `json:"label"`
 }
 type response struct {
-	Source string      `json:"source"`
-	SVG    string      `json:"svg,omitempty"`
-	Nodes  []node      `json:"nodes,omitempty"`
-	Issues []iso.Issue `json:"issues,omitempty"`
-	Error  string      `json:"error,omitempty"`
+	Source string            `json:"source"`
+	SVG    string            `json:"svg,omitempty"`
+	Nodes  []node            `json:"nodes,omitempty"`
+	Issues []iso.Issue       `json:"issues,omitempty"`
+	Error  string            `json:"error,omitempty"`
+	State  *iso.LayoutState  `json:"layout_state,omitempty"`
+	Report *iso.RenderReport `json:"report,omitempty"`
 }
 
 // process shares the CLI's parser, source-preserving edits and renderer.
@@ -72,6 +77,12 @@ func process(raw string) (result response) {
 			result.Error = "Unsupported playground edit."
 			return
 		}
+		if req.Op.Kind == "add" && req.Op.Fields["sizing"] == "" {
+			if req.Op.Fields == nil {
+				req.Op.Fields = map[string]string{}
+			}
+			req.Op.Fields["sizing"] = "auto"
+		}
 		edited, err := iso.ApplyOpText("yaml", src, *req.Op)
 		if err != nil {
 			result.Error = err.Error()
@@ -91,8 +102,15 @@ func process(raw string) (result response) {
 			return
 		}
 	}
-	iso.ApplyReadableProfile(doc)
-	result.SVG = iso.RenderScene(doc).SVG
+	designed, err := iso.DesignScene(doc, iso.DesignOptions{Previous: req.Previous, Reflow: req.Reflow, Width: req.Width})
+	if err != nil {
+		result.Error = err.Error()
+		return
+	}
+	result.SVG, result.State, result.Report = designed.Scene.SVG, &designed.State, &designed.Report
+	// Geometry warnings must describe the submitted design, not the unresolved
+	// architecture (whose omitted coordinates can all initially be zero).
+	result.Issues = append(designed.Issues, iso.UnknownKeyIssues(src)...)
 	if result.SVG == "" {
 		result.Error = "Add a scene with at least one node."
 		return

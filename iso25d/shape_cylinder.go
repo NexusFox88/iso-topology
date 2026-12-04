@@ -183,6 +183,9 @@ func renderIsoCylinder(o IsoCylinderOpts, fonts fontResources) string {
 		escapeAttr(rightFill),
 	)
 
+	emitCylinderWallDetails(&sb, "left", sx(0), sy(0), rx, ry, h, surfaceFor(o.FaceSurfaces, "left"))
+	emitCylinderWallDetails(&sb, "right", sx(0), sy(0), rx, ry, h, surfaceFor(o.FaceSurfaces, "right"))
+
 	// Body silhouette: left edge + full front-bottom arc + right edge.
 	// Open path (no Z) so no horizontal line is drawn across the top — the
 	// top ellipse drawn next provides the top silhouette via its own stroke.
@@ -202,6 +205,11 @@ func renderIsoCylinder(o IsoCylinderOpts, fonts fontResources) string {
 		`<ellipse data-face="top" cx="%.2f" cy="%.2f" rx="%.2f" ry="%.2f" fill="%s" stroke="%s" stroke-width="%.2f"/>`,
 		sx(topCx), sy(topCy), rx, ry, escapeAttr(topFill), escapeAttr(o.Stroke), o.StrokeWidth,
 	)
+	// A square in the top's world plane, clipped to the real ellipse.
+	// Its diagonal matches the ellipse diameter after projection.
+	detailSize := rx * math.Sqrt(2) / cos30
+	detailPath := fmt.Sprintf("M %.2f %.2f A %.2f %.2f 0 1 0 %.2f %.2f A %.2f %.2f 0 1 0 %.2f %.2f Z", sx(-rx), sy(0), rx, ry, sx(rx), sy(0), rx, ry, sx(-rx), sy(0))
+	emitFaceDetails(&sb, "top", detailPath, boxDetailFrame("top", detailSize, detailSize, sx(0), sy(0)-detailSize*sin30), detailSize, detailSize, surfaceFor(o.FaceSurfaces, "top"))
 	// v2.4 — texture overlay on the top ellipse.
 	{
 		var defs strings.Builder

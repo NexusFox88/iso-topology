@@ -27,6 +27,7 @@ type ReportDefect struct {
 
 // RenderReport is the single payload emitted by `render --report`.
 type RenderReport struct {
+	Display           *DisplayReport                 `json:"display,omitempty"`
 	Readability       ReadabilityReport              `json:"readability"`
 	Defects           []ReportDefect                 `json:"defects"`
 	ContentFits       []ContentFitObservation        `json:"content_fits,omitempty"`

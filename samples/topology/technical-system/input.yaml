@@ -1,0 +1,19 @@
+# Shapes carry architectural roles; geometry and material come from one system.
+# Add another rectangle/cylinder without copying coordinates or visual settings.
+theme: { use: technical }
+nodes:
+  scene:
+    shape: composite
+    layout: { mode: auto, gap: 1.5 }
+    parts:
+      - { id: gateway, shape: hexprism, label: Gateway }
+      - { id: orders, shape: rectangle, label: Orders, preset: instrument }
+      - { id: billing, shape: rectangle, label: Billing }
+      - { id: database, shape: cylinder, label: Database }
+      - { id: events, shape: queue, label: Events, preset: planned }
+    connectors:
+      - { from: gateway, to: orders, routing: orthogonal }
+      - { from: gateway, to: billing, routing: orthogonal }
+      - { from: orders, to: database, routing: orthogonal }
+      - { from: billing, to: database, routing: orthogonal }
+      - { from: orders, to: events, routing: orthogonal }

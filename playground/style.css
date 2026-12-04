@@ -130,3 +130,6 @@ textarea{padding:22px 24px;font-size:13px;line-height:1.8}
 .handoff p{margin:8px 0;font-size:14px}
 .handoff>div{grid-column:1/-1;justify-content:flex-start;margin-top:14px}
 @media(max-width:800px){header{padding:16px 18px;flex-wrap:wrap;gap:12px}header nav{flex-wrap:wrap}.intro{padding:24px 0}.workspace{border-radius:6px}.canvas{min-height:300px}.handoff{grid-template-columns:1fr;gap:8px}.handoff>div{gap:16px}.source-heading{padding:18px}.exports button,.file-button{min-height:40px}.view-switch button{min-height:32px}.drawing-bar{flex-wrap:wrap;padding:12px}.canvas-footer{flex-wrap:wrap;padding:12px}.inspector input,.inspector select,textarea{font-size:16px}.inspector button{min-height:40px}}
+
+#open-svg{font-size:12px;color:var(--ink);text-underline-offset:3px}
+#open-svg[aria-disabled="true"]{pointer-events:none;opacity:.45}

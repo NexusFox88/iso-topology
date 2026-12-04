@@ -120,6 +120,7 @@ func mergeThemes(base, over *model.Theme) *model.Theme {
 	out.Presets = mergeStyleMap(base.Presets, over.Presets)
 	out.Roles = mergeStyleMap(base.Roles, over.Roles)
 	out.RoleGeoms = mergeGeomMap(base.RoleGeoms, over.RoleGeoms)
+	out.ShapeGeoms = mergeGeomMap(base.ShapeGeoms, over.ShapeGeoms)
 	return out
 }
 
@@ -172,6 +173,28 @@ func ApplyRoleDefaults(doc *model.Document) {
 		return
 	}
 	theme := doc.Theme
+	geometry := func(shape, role string, authored *model.Geom) *model.Geom {
+		if authored != nil || model.IsContainerShape(shape) || shape == "composite" {
+			return authored
+		}
+		g := theme.RoleGeoms[role]
+		if g == nil {
+			g = theme.ShapeGeoms[shape]
+		}
+		if g == nil {
+			return nil
+		}
+		cp := *g
+		if g.Params != nil {
+			// Each node owns its parameter map; editing one node must not
+			// restyle every sibling through the shared theme definition.
+			cp.Params = make(map[string]any, len(g.Params))
+			for key, value := range g.Params {
+				cp.Params[key] = cloneThemeParam(value)
+			}
+		}
+		return &cp
+	}
 	canInfer := theme.Roles["chip"] != nil && theme.Roles["tray"] != nil
 	var walk func(parts []*model.CompositePart)
 	walk = func(parts []*model.CompositePart) {
@@ -203,30 +226,6 @@ func ApplyRoleDefaults(doc *model.Document) {
 						p.Shape = "rectangle"
 					}
 				}
-				if p.Geom == nil && !model.IsContainerShape(p.Shape) {
-					if g := theme.RoleGeoms[p.Role]; g != nil {
-						cp := *g
-						p.Geom = &cp
-					}
-				}
-				// Group captions are injected by the lowering pass from the part's
-				// RAW style (it has no theme access), so a container role's text
-				// color must be materialised onto the part for the caption to
-				// match the theme (default blue-grey captions on a paper theme —
-				// caught by the verification matrix).
-				if model.IsContainerShape(p.Shape) {
-					if rs := theme.Roles[p.Role]; rs != nil && rs.Text != nil && rs.Text.Color != "" {
-						if p.Style == nil {
-							p.Style = &model.Style{}
-						}
-						if p.Style.Text == nil {
-							p.Style.Text = &model.Text{}
-						}
-						if p.Style.Text.Color == "" {
-							p.Style.Text.Color = rs.Text.Color
-						}
-					}
-				}
 				if p.Icon != "" && builtinIconNoSuffix(p.Icon) {
 					eff := ResolveStyleWithRole(theme, p.Shape, p.Role, p.Preset, p.Style)
 					if lum, ok := LumOf(TopFillColor(eff)); ok && lum < 0.18 {
@@ -234,11 +233,36 @@ func ApplyRoleDefaults(doc *model.Document) {
 					}
 				}
 			}
+			// Layout/lowering have no theme lookup. Materialize the same
+			// resolved typography for reservation and emitted captions.
+			if model.IsContainerShape(p.Shape) {
+				eff := ResolveStyleWithRole(theme, p.Shape, p.Role, p.Preset, p.Style)
+				if eff != nil && eff.Text != nil {
+					if p.Style == nil {
+						p.Style = &model.Style{}
+					}
+					text := *eff.Text
+					p.Style.Text = &text
+				}
+			}
+
+			if p.Geom == nil {
+				p.Geom = geometry(p.Shape, p.Role, nil)
+				if p.Geom != nil && theme.RoleGeoms[p.Role] == nil {
+					growFamilyGeometry(&model.Node{Shape: p.Shape, Geom: p.Geom, Style: p.Style, Role: p.Role, Preset: p.Preset, Label: p.Label, Icon: p.Icon, Content: p.Content}, theme)
+				}
+			}
 			walk(p.Parts)
 		}
 	}
 	for _, n := range doc.Nodes {
 		if n != nil {
+			if len(theme.ShapeGeoms) > 0 && n.Geom == nil {
+				n.Geom = geometry(n.Shape, n.Role, nil)
+				if n.Geom != nil && theme.RoleGeoms[n.Role] == nil {
+					growFamilyGeometry(n, theme)
+				}
+			}
 			walk(n.Parts)
 		}
 	}
@@ -294,4 +318,25 @@ func ApplyTheme(doc *model.Document, name string) error {
 	ResolveThemeUse(doc)
 	ApplyRoleDefaults(doc)
 	return nil
+}
+
+// Parameters decoded from YAML/JSON may contain nested collections. Geometry
+// defaults belong to the theme; each materialized node owns its copy.
+func cloneThemeParam(v any) any {
+	switch x := v.(type) {
+	case map[string]any:
+		out := make(map[string]any, len(x))
+		for k, value := range x {
+			out[k] = cloneThemeParam(value)
+		}
+		return out
+	case []any:
+		out := make([]any, len(x))
+		for i, value := range x {
+			out[i] = cloneThemeParam(value)
+		}
+		return out
+	default:
+		return v
+	}
 }

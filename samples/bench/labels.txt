@@ -1,7 +1,9 @@
 # benchmark labels — good/bad per scene; the gate is: min(R over good) > max(R over bad)
 good good-flow.yaml
 good good-grid.yaml
-bad  bad-occlusion.yaml
+# Historical input unchanged: caption reservation now fixes it before repair.
+good bad-occlusion.yaml
+bad  bad-fixed-caption.yaml
 bad  bad-overlap.yaml
 bad  bad-both.yaml
 bad  bad-crossing.yaml

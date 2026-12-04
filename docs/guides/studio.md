@@ -5,7 +5,7 @@ description: "Edit diagrams in a local browser workbench with live source and ca
 
 Studio is the interactive page you get from `isotopo serve` (and, in a
 degraded static form, from every `isotopo render` output as
-`topology.html`). One file, one canvas, sub-second feedback: the YAML
+`topology.html`). One file, one canvas: the YAML
 on the right, the rendered isometric scene on the left, and a live
 bidirectional mapping between them — now with direct manipulation
 (drag to move, right-click to edit) on top.
@@ -21,6 +21,33 @@ The canvas is on the left, the YAML editor on the right. Hover a node
 to highlight its source; double-click (or right-click) to edit it; drag to move it.
 Everything below is that surface in detail.
 
+## Keep automatic layout through edits
+
+For a new architecture, create a portable project and open it in Studio:
+
+```bash
+isotopo design architecture.yaml out
+isotopo serve out/project.isotopo.json
+```
+
+You can also open a `.isotopo.json` downloaded from the browser playground.
+The source editor shows your architecture, while the project separately retains
+positions and locks. Dragging a node locks its new position without writing
+coordinates for unrelated nodes into the source. Undo/redo restores both parts
+of the project. Adding or duplicating a node retains the existing composition
+and uses the measured node family for the new object.
+
+**Recompose** explores a fresh composition for unlocked nodes; explicitly authored
+positions and saved locks still win. The Iso/Plan toggle only changes the preview.
+**Project** downloads source and layout together. **Source** downloads only the
+architecture. SVG/PNG and Project exports wait for the source and displayed
+layout to agree, so invalid source cannot be exported as a new successful drawing.
+
+Project autosave writes the source/state pair atomically after an accepted render;
+invalid source leaves the previous file intact. A project can contain YAML, JSON
+or D2 source; YAML supports the complete canvas editing workflow. As with ordinary
+source files, this is local file synchronization, not multi-writer collaboration.
+
 ## Reading the save indicator
 
 The header separates file persistence from rendering. **Saved locally** means the
@@ -35,11 +62,11 @@ Shift+Tab, and Escape, and return focus to the control that opened them.
 
 ## Before you edit
 
-**Serve mode automatically saves parseable, nonempty source changes to the bound file.** Keep a source copy or Git commit before experimenting. The Auto checkbox controls rendering, not saving. A document can parse and save while still having validation issues.
+**When serving a plain source file, Studio automatically saves parseable, nonempty source changes to the bound file.** Keep a source copy or Git commit before experimenting. The Auto checkbox controls rendering, not saving. A document can parse and save while still having validation issues.
 
 Use YAML for the complete direct-manipulation workflow. D2 and JSON can be edited as source and previewed; do not assume every YAML text-edit operation supports those formats. See [format selection](./choose-format.md).
 
-The first drag in an automatically arranged scope can freeze positions into explicit offsets. Undo restores the preceding source. [Source and layout](../concepts/source-and-layout.md) explains this transition and external-file synchronization.
+For a plain source file, the first drag in an automatically arranged scope can freeze positions into explicit offsets. A `.isotopo.json` project keeps automatic layout and drag locks in separate state. Undo restores the preceding source. [Source and layout](../concepts/source-and-layout.md) explains this transition and external-file synchronization.
 
 ## Why it exists
 
@@ -67,8 +94,7 @@ design positions:
 ## Direct manipulation
 
 Studio is not just a viewer — you can lay the diagram out and restyle
-it by hand, drawio-style, and every gesture writes back to the YAML
-(comment- and format-preserving) and re-renders.
+it by hand, drawio-style, and source-editing gestures preserve YAML comments and formatting. In project mode, position-only drags update layout state; other edits update the source and re-render.
 
 ### Move a node
 
@@ -266,6 +292,15 @@ directly instead of re-serializing JSON — see the **[API reference](../referen
 Studio separately uses `POST /api/save` to persist its current source, including
 automatic saving after a successful UI edit. Calling a render/edit endpoint
 alone does not invoke that save path.
+
+For a `.isotopo.json` project, POST bodies are JSON envelopes containing
+`source`, `previous` (the accepted layout state), optional `reflow`, and `width`.
+Responses include `layout_state` and the canonical design `report` alongside
+`svg`, interaction geometry and issues. `/api/source` returns the full project.
+The shared Go edit entry point is `ApplyDesignOpText`; `DesignResult.Preview`
+projects the selected geometry, and `DesignResult.Fields` exposes its effective
+style and measured dimensions. Every preview remains read-only with respect to
+the file. Only `/api/save` persists the pair.
 
 ## How it's built
 

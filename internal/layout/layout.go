@@ -7,6 +7,7 @@ import (
 
 	model "github.com/NexusFox88/iso-topology/internal/model"
 	scenepkg "github.com/NexusFox88/iso-topology/internal/scene"
+	"github.com/NexusFox88/iso-topology/textmetrics"
 )
 
 const defaultCellSize = 40.0
@@ -42,6 +43,7 @@ func ApplyLayout(n *model.Node, canvas *model.Canvas) []model.Issue {
 	// representation on return so render/edit callers do not add it twice.
 	defer scenepkg.IncludeGridOffsets(n.Parts, n.GridStep)()
 	cell := LayoutCell(n, canvas)
+	isoClearance := canvas == nil || canvas.Projection != "top"
 	var issues []model.Issue
 	// v4.2 (M6) — connector-driven auto-layout at the root: the engine
 	// positions every part from the connector graph (no place/coords),
@@ -51,60 +53,17 @@ func ApplyLayout(n *model.Node, canvas *model.Canvas) []model.Issue {
 	if n.Layout != nil && n.Layout.Mode == "auto" {
 		for i, p := range n.Parts {
 			if p != nil && model.IsContainerShape(p.Shape) && len(p.Parts) > 0 {
-				solveContainer(p.Parts, p.Layout, p, cell, fmt.Sprintf("nodes.scene.parts[%d]", i), &issues)
+				solveContainer(p.Parts, p.Layout, p, cell, fmt.Sprintf("nodes.scene.parts[%d]", i), &issues, isoClearance, n.Connectors)
 				p.Layout = nil
 			}
 		}
-		// v5 — opt-in engine dispatch: layout: {mode: auto, engine:
-		// elk|dagre} delegates the whole arrangement to d2's layered
-		// engines (layout_elk.go). On any failure it returns false
-		// (with a Warning already appended) and the built-in tiers
-		// below run exactly as before; engine == "" never enters here,
-		// so the default path stays byte-identical.
-		if n.Layout.Engine != "" {
-			if arrangeEngineAuto(n.Parts, n.Connectors, n.Layout, cell, "nodes.scene", &issues) {
-				checkSiblingOverlaps(n.Parts, "nodes.scene", &issues)
-				n.Layout = nil
-				return issues
-			}
-		}
-		// Graph-class adaptive, in three tiers:
-		//   - pure DAG                    → layered (Sugiyama-lite) as-is;
-		//   - mostly-DAG (back edges are  → break the cycles: reverse just the
-		//     a minority, fraction ≤ 1/3)   feedback arcs FOR RANKING and keep
-		//                                   the layered left-to-right narrative
-		//                                   (a pipeline with one retry edge is
-		//                                   a flow, not a mesh);
-		//   - dense/cyclic (fraction>1/3) → force-directed placer, which spreads
-		//                                   meshes to near-uniform distance so
-		//                                   edges stop tunnelling.
-		back := FeedbackEdges(n.Parts, n.Connectors)
-		switch {
-		case len(back) == 0:
-			arrangeAuto(n.Parts, n.Connectors, n.Layout, cell, "nodes.scene", &issues)
-		case HasReciprocalBackEdge(n.Connectors, back):
-			// A<->B pairs are bidirectional traffic (hub-and-spoke), not
-			// pipeline feedback — radial force spread reads best.
-			arrangeForce(n.Parts, n.Connectors, n.Layout, cell)
-		default:
-			// Long-cycle feedback in a flow: break the cycles (reverse the
-			// feedback arcs for RANKING only) and keep the layered
-			// left-to-right narrative. Judge the trial with the router's own
-			// capability — straight line-of-sight for flow edges, straight-or-
-			// elbow for the feedback arcs; if any edge has no clear route the
-			// graph is too dense for ranks, so roll back and spread instead.
-			saved := snapshotOffsets(n.Parts)
-			arrangeAuto(n.Parts, reversedForRanking(n.Connectors, back), n.Layout, cell, "nodes.scene", &issues)
-			if TrialTunnels(n.Parts, n.Connectors, back) > 0 {
-				restoreOffsets(n.Parts, saved)
-				arrangeForce(n.Parts, n.Connectors, n.Layout, cell)
-			}
-		}
+		arrangeScopedGraph(n.Parts, n.Connectors, n.Layout, cell, "nodes.scene", &issues)
+
 		checkSiblingOverlaps(n.Parts, "nodes.scene", &issues)
 		n.Layout = nil
 		return issues
 	}
-	solveContainer(n.Parts, n.Layout, nil, cell, "nodes.scene", &issues)
+	solveContainer(n.Parts, n.Layout, nil, cell, "nodes.scene", &issues, isoClearance, n.Connectors)
 	n.Layout = nil
 	return issues
 }
@@ -426,15 +385,47 @@ func resolveRank(ids []string, want []float64, fd map[string]float64, gapW float
 // first (depth-first) so their footprints are final before this level
 // arranges or places them. owner is the group that holds these parts
 // (nil at the composite root) — it is the auto-size target.
-func solveContainer(parts []*model.CompositePart, lay *model.Layout, owner *model.CompositePart, cell float64, path string, issues *[]model.Issue) {
+func solveContainer(parts []*model.CompositePart, lay *model.Layout, owner *model.CompositePart, cell float64, path string, issues *[]model.Issue, isoClearance bool, connectors []*model.Connector) {
 	for i, p := range parts {
 		if p != nil && model.IsContainerShape(p.Shape) && len(p.Parts) > 0 {
-			solveContainer(p.Parts, p.Layout, p, cell, fmt.Sprintf("%s.parts[%d]", path, i), issues)
+			solveContainer(p.Parts, p.Layout, p, cell, fmt.Sprintf("%s.parts[%d]", path, i), issues, isoClearance, connectors)
 			p.Layout = nil
 		}
 	}
-	if lay != nil {
-		arrangeContainer(parts, lay, owner, cell, path, issues)
+	scoped := scopeConnectors(parts, connectors)
+	if lay != nil && lay.Mode == "auto" && len(scoped) > 0 {
+		pinned := map[*model.CompositePart]bool{}
+		for _, p := range parts {
+			if p != nil && p.Offset != nil {
+				pinned[p] = true
+			}
+		}
+		arrangeScopedGraph(parts, scoped, lay, cell, path, issues)
+		pad := 40.0
+		if lay.Padding != nil {
+			pad = *lay.Padding * cell
+		}
+		maxX, maxY := 0.0, 0.0
+		for _, p := range parts {
+			if p == nil {
+				continue
+			}
+			if p.Offset == nil {
+				p.Offset = &model.WorldPoint{}
+			}
+			if !pinned[p] {
+				p.Offset.WX += pad
+				p.Offset.WY += pad
+			}
+			w, d := scenepkg.PartFootprint(p)
+			maxX = math.Max(maxX, p.Offset.WX+w)
+			maxY = math.Max(maxY, p.Offset.WY+d)
+		}
+		if owner != nil {
+			ensureGroupFootprint(owner, maxX+pad, maxY+pad, pad)
+		}
+	} else if lay != nil {
+		arrangeContainer(parts, lay, owner, cell, path, issues, isoClearance)
 	} else {
 		placed := placeSiblings(parts, cell, path, issues)
 		switch {
@@ -456,7 +447,7 @@ func solveContainer(parts []*model.CompositePart, lay *model.Layout, owner *mode
 // are degenerate grids (cols = n, cols = 1), which makes track packing
 // exact for them too: one child per column track means each column is
 // exactly that child's width.
-func arrangeContainer(parts []*model.CompositePart, lay *model.Layout, owner *model.CompositePart, cell float64, path string, issues *[]model.Issue) {
+func arrangeContainer(parts []*model.CompositePart, lay *model.Layout, owner *model.CompositePart, cell float64, path string, issues *[]model.Issue, isoClearance bool) {
 	kids := make([]*model.CompositePart, 0, len(parts))
 	for i, p := range parts {
 		if p == nil {
@@ -544,6 +535,24 @@ func arrangeContainer(parts []*model.CompositePart, lay *model.Layout, owner *mo
 		y += rowD[r] + gapW
 	}
 
+	extra := 0.0
+	if isoClearance {
+		xs, ys := make([]float64, len(kids)), make([]float64, len(kids))
+		for idx, k := range kids {
+			c, r := idx%cols, idx/cols
+			w, d := scenepkg.PartFootprint(k)
+			xs[idx] = colX[c] + alignSlack(align, colW[c]-w)
+			ys[idx] = rowY[r] + alignSlack(align, rowD[r]-d)
+		}
+		extra = projectedTrackClearance(kids, xs, ys, cols)
+		for c := range colX {
+			colX[c] += float64(c) * extra
+		}
+		for r := range rowY {
+			rowY[r] += float64(r) * extra
+		}
+	}
+
 	for idx, k := range kids {
 		c, r := idx%cols, idx/cols
 		w, d := scenepkg.PartFootprint(k)
@@ -553,14 +562,15 @@ func arrangeContainer(parts []*model.CompositePart, lay *model.Layout, owner *mo
 	}
 
 	if owner != nil {
-		contentW := padW*2 - gapW + sumPlusGaps(colW, gapW)
-		contentD := padW*2 - gapW + sumPlusGaps(rowD, gapW)
+		contentW := padW*2 - gapW + sumPlusGaps(colW, gapW) + float64(cols-1)*extra
+		contentD := padW*2 - gapW + sumPlusGaps(rowD, gapW) + float64(rows-1)*extra
 		ensureGroupFootprint(owner, contentW, contentD, padW)
 	}
 }
 
 // arrangeRing places kids[0] at the centre and kids[1..] on a circle
-// of radius (hubSpan + satSpan)/2 + gap around it, equally spaced,
+// with an initial radius (hubSpan + satSpan)/2 + gap, expanded as needed
+// to keep every measured footprint pair apart. Satellites are equally spaced,
 // first satellite at the back (-y). Positions are normalised so the
 // content bbox starts at padding, then the owner auto-sizes.
 func arrangeRing(kids []*model.CompositePart, gapW, padW float64, owner *model.CompositePart, path string, issues *[]model.Issue) {
@@ -581,7 +591,7 @@ func arrangeRing(kids []*model.CompositePart, gapW, padW float64, owner *model.C
 		w, d := scenepkg.PartFootprint(k)
 		maxSat = math.Max(maxSat, math.Max(w, d))
 	}
-	radius := (math.Max(hw, hd)+maxSat)/2 + gapW
+	radius := ringClearanceRadius(kids, (math.Max(hw, hd)+maxSat)/2+gapW, gapW)
 	n := len(kids) - 1
 
 	// Top-left positions relative to the hub centre at (0, 0).
@@ -662,26 +672,18 @@ func ensureGroupFootprint(owner *model.CompositePart, w, d, padW float64) {
 	ensureFootprint(owner, w, d)
 }
 
-// LabelReservedFootprint grows (w, d) so a populated group's caption fits.
-// groupLabelPart draws the label inset 14 from the front-left corner, running
-// +x as iso-text at ~size*0.62 per rune and anchored at WY = d-14-size; without
-// matching reservation a long caption overruns the right edge or shares the
-// front child row. Returns (w, d) unchanged when there is no caption or it
-// already fits, so short labels and roomy slabs are byte-identical as before.
+// LabelReservedFootprint reserves the same caption style and measured text
+// used by lowering and SVG, including explicit multiline and CJK captions.
 func LabelReservedFootprint(owner *model.CompositePart, w, d, padW float64) (float64, float64) {
 	if owner == nil || strings.TrimSpace(owner.Label) == "" || len(owner.Parts) == 0 {
 		return w, d
 	}
-	size := 11.0
-	if owner.Style != nil && owner.Style.Text != nil &&
-		owner.Style.Text.Size != nil && *owner.Style.Text.Size > 0 {
-		size = *owner.Style.Text.Size
-	}
-	runes := float64(len([]rune(strings.TrimSpace(owner.Label))))
-	if needW := 14 + runes*size*0.62 + 14; needW > w { // caption must fit L→R
+	text := scenepkg.GroupCaptionText(owner)
+	block := textmetrics.LayoutFreeText(owner.Label, text.Family, text.Weight, *text.Size)
+	if needW := 28 + block.MaxX - block.MinX; needW > w {
 		w = needW
 	}
-	if band := 14 + size; band > padW { // front strip must clear the caption row
+	if band := 14 + block.MaxY - block.MinY; band > padW {
 		d += band - padW
 	}
 	return w, d

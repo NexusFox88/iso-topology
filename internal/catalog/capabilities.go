@@ -19,6 +19,7 @@ import (
 // what the renderer actually accepts.
 type Capabilities struct {
 	Version    string          `json:"version"`
+	Workflows  []WorkflowCap   `json:"workflows"`
 	Inputs     []InputFormat   `json:"inputs"`
 	Layouts    []LayoutCap     `json:"layouts"`
 	Shapes     []ShapeCap      `json:"shapes"`
@@ -45,6 +46,17 @@ type Capabilities struct {
 	// active theme to style: hero = the focal element, tray = a category
 	// container, chip = a compact member tile.
 	Roles []string `json:"roles"`
+}
+
+// WorkflowCap describes a high-level entry point, distinct from DSL layout modes.
+type WorkflowCap struct {
+	Name           string `json:"name"`
+	CLI            string `json:"cli"`
+	MCP            string `json:"mcp"`
+	Go             string `json:"go"`
+	StateVersion   int    `json:"state_version"`
+	DefaultProfile string `json:"default_profile"`
+	Description    string `json:"description"`
 }
 
 // ThemeCap describes one built-in theme for discovery.
@@ -111,7 +123,8 @@ type StyleKeyGroup struct {
 // Pure function — no IO, no globals.
 func CapabilityReport() Capabilities {
 	return Capabilities{
-		Version: "0.4.5",
+		Version:   "0.5.0",
+		Workflows: []WorkflowCap{{Name: "design", CLI: "isotopo design", MCP: "iso_design", Go: "DesignScene", StateVersion: 1, DefaultProfile: "technical-v1", Description: "Architecture-first design: measured content, bounded routed candidates, final display-size observations and explicit layout history. Preserve source and layout_state together; pass previous for stable edits, reflow for unlocked recomposition. Explicit author constraints remain authoritative. Inspect residual issues and actual SVG; bounded search is not a global-optimum guarantee."}},
 		Inputs: []InputFormat{
 			{".yaml", "composite scenes with automatic layout, relative placement, or explicit coordinates", "manual"},
 			{".json", "same composition and layout features as .yaml, JSON-encoded", "manual"},
@@ -203,6 +216,7 @@ func buildShapeCaps() []ShapeCap {
 		}
 	}
 	notes := map[string]string{
+		"rectangle":   "box-family structured content: content.header replaces the top label; content.rows/rowColors render on the right face; content.cells/cellColors render a top grid below the header. Rounded boxes retain both. With inherited theme.shapeGeoms, dimensions grow before layout; authored geom remains fixed and overflow is reported",
 		"composite":   "container — holds parts: [] of CompositePart entries",
 		"person":      "human actor: sphere head fused onto a dome torso. Body halves take palette.left/right; palette.leftGradient/rightGradient shade the matching half, palette.topGradient shades BOTH halves as one body gradient (no drawn top face). effects.outline / dropShadow / backglow follow the true head+dome silhouette. style.faces and effects.pattern are ignored (validator warns)",
 		"group":       "v2 primitive — translucent labeled substrate wrapping nested parts",
@@ -388,9 +402,10 @@ func buildStyleKeyGroups() []StyleKeyGroup {
 		}},
 		{"stroke", []string{"color", "width", "dash"}},
 		{"faces (v3.3)", []string{
-			"map of face name → {fill, strokes}; names: top|left|right (box family), top|side0..sideN-1 (prisms), \"*\" wildcard; outranks palette",
+			"map of face name → {fill, strokes, details}; names: top|left|right (box family), top|side0..sideN-1 (prisms), \"*\" wildcard; outranks palette",
 			"fill {kind: solid|linearGradient|radialGradient|pattern, color, stops: [{offset 0..1, color}], angle (linear, degrees), cx/cy (radial 0..1), pattern {kind: hatch|dots, color, spacing, angle, projected}}",
 			"projected: true pins the pattern tile to the face's iso plane instead of screen space — on prisms (v3.12) each side0..sideN-1 wall gets its own edge-aligned plane matrix, so hatch/dots hug every wall, not just box left/right",
+			"details: [{kind: inset|divider|slots|indicator, x, y, w, h, fill, stroke, strokeWidth, radius, count}] — normalized face coordinates in [0,1], x+w/y+h <= 1; box top/left/right (rounded sides need faceSplit) and prism top/sideN; cylinder top/left/right (curved wall mapping); clipped, no geometry or port changes; count <= 32",
 			"strokes: [{color, width, dash, opacity}] — multiple re-traces per face, list order = paint order (put thin highlight lines after wide outlines)",
 			"note: a pattern fill REPLACES the base fill (transparent tile background); supported on the box family, prisms, and cylinders (top/left/right) — cloud/person/sphere keep palette only for now",
 		}},

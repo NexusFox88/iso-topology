@@ -96,6 +96,7 @@ func TestRoutingRepairPreservesDefectPairs(t *testing.T) {
 			for i := 0; i < 3; i++ {
 				n.Connectors = append(n.Connectors, &model.Connector{From: fmt.Sprintf("n%d", i*2), To: fmt.Sprintf("n%d", i*2+1), Routing: "orthogonal", Arrow: "triangle", Label: "request", LabelFontSize: 13, LabelFontFamily: family})
 			}
+			pinIsoFixtureFaces(doc)
 			before := diagnostics.SceneVisualDefects(n, nil, nil)
 			if before[quality.VisualDefect{Kind: "crossing", Edge: 1, Peer: 2}] != 1 || before[quality.VisualDefect{Kind: "tunnel", Edge: 0, A: "n3"}] != 1 {
 				t.Fatalf("fixture changed: %v", before)

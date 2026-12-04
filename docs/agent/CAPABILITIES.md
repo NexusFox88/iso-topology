@@ -3,12 +3,20 @@ title: Capabilities
 description: The generated contract for supported inputs, shapes, primitives, and styles.
 ---
 
-Capability report version: **0.4.5**.
+Capability report version: **0.5.0**.
 
 Generated from `CapabilityReport()`. Do not edit by hand — run
 `go run ./tools/gen-docs` to regenerate after a code change.
 
 Same content as `isotopo capabilities` JSON, but markdown for skim-reading.
+
+## Design workflow
+
+### design
+
+CLI: `isotopo design`; MCP: `iso_design`; Go: `DesignScene`. Default profile: `technical-v1`; layout state version: 1.
+
+Architecture-first design: measured content, bounded routed candidates, final display-size observations and explicit layout history. Preserve source and layout_state together; pass previous for stable edits, reflow for unlocked recomposition. Explicit author constraints remain authoritative. Inspect residual issues and actual SVG; bounded search is not a global-optimum guarantee.
 
 ## Input formats
 
@@ -50,7 +58,7 @@ override per-part via `geom.h`.
 | **octprism** | `octprism` | 1.0 | v3.2 — 8-gon prism: firewall (stop-sign) / decision-gate semantics. v3.12 — palette left/rightGradient shade the visible walls by normal (box left/right semantics); projected face fills pin to each wall's iso plane |
 | **person** | `c4-person`, `c4_person`, `person` | 1.2 | human actor: sphere head fused onto a dome torso. Body halves take palette.left/right; palette.leftGradient/rightGradient shade the matching half, palette.topGradient shades BOTH halves as one body gradient (no drawn top face). effects.outline / dropShadow / backglow follow the true head+dome silhouette. style.faces and effects.pattern are ignored (validator warns) |
 | **rack** | `rack` | 1.0 | v3.11 — server rack with slot shelves. params: slots (default 4). Semantic: physical server rack, blade chassis, equipment cabinet. |
-| **rectangle** | `callout`, `class`, `code`, `document`, `hierarchy`, `image`, `package`, `page`, `rectangle`, `sequence-diagram`, `sequence_diagram`, `sql-table`, `sql_table`, `square`, `step` | 1.0 |  |
+| **rectangle** | `callout`, `class`, `code`, `document`, `hierarchy`, `image`, `package`, `page`, `rectangle`, `sequence-diagram`, `sequence_diagram`, `sql-table`, `sql_table`, `square`, `step` | 1.0 | box-family structured content: content.header replaces the top label; content.rows/rowColors render on the right face; content.cells/cellColors render a top grid below the header. Rounded boxes retain both. With inherited theme.shapeGeoms, dimensions grow before layout; authored geom remains fixed and overflow is reported |
 | **triprism** | `triprism` | 1.0 | v3.2 — 3-gon prism: alert / one-way fan-out semantics. v3.12 — palette left/rightGradient shade the visible walls by normal (box left/right semantics); projected face fills pin to each wall's iso plane |
 | **wedge** | `wedge` | 0.7 | v3.10 — sloped prism: back edge raised to full height, front edge at z=0. Semantic: ramp, data ingestion pipeline, traffic escalation. |
 
@@ -213,7 +221,7 @@ Every field under each `style.*` sub-block.
 |---|---|
 | `palette` | `top`, `left`, `right`, `topGradient {from, to, dir}`, `leftGradient {from, to, dir}`, `rightGradient {from, to, dir}`, `note: on prisms (v3.12) left/rightGradient shade the visible side walls by normal dominance — +x-facing walls take right, +y-facing walls take left, matching the box's two-wall semantics` |
 | `stroke` | `color`, `width`, `dash` |
-| `faces (v3.3)` | `map of face name → {fill, strokes}; names: top\|left\|right (box family), top\|side0..sideN-1 (prisms), "*" wildcard; outranks palette`, `fill {kind: solid\|linearGradient\|radialGradient\|pattern, color, stops: [{offset 0..1, color}], angle (linear, degrees), cx/cy (radial 0..1), pattern {kind: hatch\|dots, color, spacing, angle, projected}}`, `projected: true pins the pattern tile to the face's iso plane instead of screen space — on prisms (v3.12) each side0..sideN-1 wall gets its own edge-aligned plane matrix, so hatch/dots hug every wall, not just box left/right`, `strokes: [{color, width, dash, opacity}] — multiple re-traces per face, list order = paint order (put thin highlight lines after wide outlines)`, `note: a pattern fill REPLACES the base fill (transparent tile background); supported on the box family, prisms, and cylinders (top/left/right) — cloud/person/sphere keep palette only for now` |
+| `faces (v3.3)` | `map of face name → {fill, strokes, details}; names: top\|left\|right (box family), top\|side0..sideN-1 (prisms), "*" wildcard; outranks palette`, `fill {kind: solid\|linearGradient\|radialGradient\|pattern, color, stops: [{offset 0..1, color}], angle (linear, degrees), cx/cy (radial 0..1), pattern {kind: hatch\|dots, color, spacing, angle, projected}}`, `projected: true pins the pattern tile to the face's iso plane instead of screen space — on prisms (v3.12) each side0..sideN-1 wall gets its own edge-aligned plane matrix, so hatch/dots hug every wall, not just box left/right`, `details: [{kind: inset\|divider\|slots\|indicator, x, y, w, h, fill, stroke, strokeWidth, radius, count}] — normalized face coordinates in [0,1], x+w/y+h <= 1; box top/left/right (rounded sides need faceSplit) and prism top/sideN; cylinder top/left/right (curved wall mapping); clipped, no geometry or port changes; count <= 32`, `strokes: [{color, width, dash, opacity}] — multiple re-traces per face, list order = paint order (put thin highlight lines after wide outlines)`, `note: a pattern fill REPLACES the base fill (transparent tile background); supported on the box family, prisms, and cylinders (top/left/right) — cloud/person/sphere keep palette only for now` |
 | `text` | `family`, `size (a MAXIMUM — top-face labels auto-wrap at word boundaries and auto-shrink so they never overflow the face; icons are clamped to the face too)`, `weight`, `color`, `orient`, `boxBg`, `boxBorder` |
 | `effects` | `opacity`, `margin`, `cornerRadius`, `dropShadow {dx, dy, blur, color}`, `backglow {color, radius, opacity}`, `blur (v3.7) — gaussian stdDev in px over the whole part; fog / ghost / de-emphasized layers`, `outline {color, width, dash, opacity} (v3.8) — accent ring along the part's full silhouette (selection / emphasis), distinct from per-face stroke; hugs the true outline of every shape`, `pattern {kind: hatch\|dots, color, spacing, angle}`, `wireframe (bool — line-art: strokes only, no fills; ghost parts are exempt from overlap warnings)`, `grain {intensity 0..1, scale} (film-grain noise on the faces)`, `faceSplit (bool — rounded boxes only: split the single wrap-around side band into independent left/right faces so a rounded cube shades per-face like a sharp one; needs cornerRadius>0, no-op otherwise)` |
 

@@ -20,6 +20,7 @@ import (
 )
 
 type Example struct {
+	Design bool     `json:"design,omitempty"`
 	Source string   `json:"source"`
 	SVG    string   `json:"svg"`
 	PNG    []string `json:"png"`
@@ -67,6 +68,13 @@ func renderExample(e Example) (string, []iso.ConnectorRoute, error) {
 		return "", nil, fmt.Errorf("no scene")
 	}
 	svg, routes := iso.RenderWithRouteInfo(d.Scene(), d.Theme, d.Canvas, d.Annotations)
+	if e.Design {
+		result, err := iso.DesignScene(d, iso.DesignOptions{Width: 960})
+		if err != nil {
+			return "", nil, err
+		}
+		svg, routes = result.Scene.SVG, result.Scene.Routes
+	}
 	if err := auditSVG(svg); err != nil {
 		return svg, routes, err
 	}
@@ -218,6 +226,15 @@ func reviewPlanExample(e Example, dir string, args []string) error {
 	}
 	d.Canvas.Projection = "top"
 	scene, report := iso.RenderSceneWithReport(d)
+	if e.Design {
+		d.Canvas.Projection = ""
+		result, err := iso.DesignScene(d, iso.DesignOptions{Width: 960})
+		if err != nil {
+			return err
+		}
+		scene = result.Preview("top")
+		report = result.Report
+	}
 	folder := filepath.Join(dir, strings.TrimSuffix(filepath.Base(e.SVG), ".svg"), "top")
 	write(filepath.Join(folder, "topology.svg"), []byte(scene.SVG))
 	for _, width := range []int{320, 576, 1600} {

@@ -137,6 +137,7 @@ nodes:
 // report patches today) across the corpus + real demos.
 func TestL2_PatchActionability(t *testing.T) {
 	scenes := []string{
+		"samples/bench/bad-fixed-caption.yaml",
 		"samples/bench/bad-occlusion.yaml",
 		"samples/bench/bad-both.yaml",
 		"samples/topology/langchain-app/input.yaml",
@@ -217,6 +218,27 @@ func TestBIC_HandledClassesZero(t *testing.T) {
 		if r.Occlusions != 0 || r.Overlaps != 0 {
 			t.Errorf("%s: not accepted after one repair (occl=%d overlap=%d) — BIC>0",
 				filepath.Base(filepath.Dir(f)), r.Occlusions, r.Overlaps)
+		}
+	}
+}
+
+// Keep the historical failing source unchanged. The caption fix belongs to
+// initial layout, so invoking report/repair is no longer necessary for this case.
+func TestGroupCaptionHistoricalCaseNeedsNoRepair(t *testing.T) {
+	data, err := os.ReadFile("samples/bench/bad-occlusion.yaml")
+	if err != nil {
+		t.Fatal(err)
+	}
+	doc, err := input.Parse(data)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if issues := diagnostics.LabelOcclusionIssues(doc); len(issues) > 0 {
+		t.Fatalf("default caption regressed: %+v", issues)
+	}
+	for _, defect := range engine.BuildRenderReport(doc).Defects {
+		if defect.Patch != nil {
+			t.Fatal("already-correct default layout received a patch")
 		}
 	}
 }

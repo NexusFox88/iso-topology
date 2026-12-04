@@ -40,29 +40,33 @@ description matches your task, imitate its structure, then check
 
 | Fixture | Demonstrates |
 |---|---|
-| [`ai-platform`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/ai-platform/input.yaml) | ai-platform v2 — flagship hero, reimagined with the v3.3 surface pipeline. |
+| [`ai-platform`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/ai-platform/input.yaml) | ai-platform: maintained architecture example with matte materials. |
 | [`auto-flow`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/auto-flow/input.yaml) | (no header comment) |
 | [`bodyocc-hidden-node`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/bodyocc-hidden-node/input.yaml) | WS-H demo — body-vs-body occlusion, the "node fully hidden" class. |
 | [`bodyocc-partial-shadow`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/bodyocc-partial-shadow/input.yaml) | WS-H demo — body-vs-body occlusion, the partial-burial class. |
 | [`cjk-screen-label`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/cjk-screen-label/input.yaml) | cjk-screen-label — regression golden for rune-aware text metrics. |
-| [`clickhouse-hub`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/clickhouse-hub/input.yaml) | ClickHouse — real-time data warehouse & database, hub-and-spoke ecosystem map. |
-| [`data-fabric`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/data-fabric/input.yaml) | data-fabric — connector-driven AUTO layout (v4.2). |
+| [`clickhouse-hub`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/clickhouse-hub/input.yaml) | clickhouse-hub: maintained architecture example with matte materials. |
+| [`data-fabric`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/data-fabric/input.yaml) | data-fabric: maintained architecture example with matte materials. |
 | [`depthsort-author-order`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/depthsort-author-order/input.yaml) | depthSort acceptance 2 — author order deliberately reversed. |
 | [`depthsort-cross-group`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/depthsort-cross-group/input.yaml) | depthSort acceptance 1 — cross-group projection overlap. |
-| [`devtool-pipeline`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/devtool-pipeline/input.yaml) | devtool-pipeline — CI/CD neon. |
+| [`devtool-pipeline`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/devtool-pipeline/input.yaml) | devtool-pipeline: maintained architecture example with matte materials. |
 | [`duckdb-handdrawn`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/duckdb-handdrawn/input.yaml) | DuckDB — classic hand-drawn data architecture (sketch / whiteboard feel). |
 | [`eval-route-mixed`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/eval-route-mixed/input.yaml) | eval-route-mixed — WS-E evaluation fixture: one scene that draws all three connector routings (orthogonal / straight / bezier). |
-| [`lakehouse-agent`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/lakehouse-agent/input.yaml) | lakehouse-agent — Databricks Lakehouse + LLM agent application architecture. |
-| [`langchain-app`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/langchain-app/input.yaml) | LangChain — typical agent application architecture, in the LangChain visual language: deep navy-black stage, ONE cool-blue glow accent, hairline-bordered … |
+| [`group-content`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/group-content/input.yaml) | (no header comment) |
+| [`lakehouse-agent`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/lakehouse-agent/input.yaml) | lakehouse-agent: maintained architecture example with matte materials. |
+| [`langchain-app`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/langchain-app/input.yaml) | langchain-app: maintained architecture example with matte materials. |
 | [`microservice`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/microservice/input.d2) | microservice — minimal .d2 auto-layout path: person → services → database. |
+| [`node-design-system`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/node-design-system/input.yaml) | A procedural design system. |
 | [`plan-view-2d`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/plan-view-2d/input.yaml) | 2D top-down (plan) view — projection declared in the scene's own canvas, so `isotopo render` and the golden test both render it flat. |
-| [`platform-board`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/platform-board/input.yaml) | platform-board — PCB / circuit-board hero shot, landing-page style. |
-| [`rag-pipeline`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/rag-pipeline/input.yaml) | rag-pipeline — a RAG system, now under connector-driven auto-layout. |
+| [`platform-board`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/platform-board/input.yaml) | platform-board: maintained architecture example with matte materials. |
+| [`rag-pipeline`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/rag-pipeline/input.yaml) | rag-pipeline: maintained architecture example with matte materials. |
 | [`repair-route-crossing`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/repair-route-crossing/input.yaml) | WS-G demo — the routing actuator's CROSSING class. |
-| [`repair-route-tunnel`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/repair-route-tunnel/input.yaml) | WS-G demo — the routing actuator's TUNNEL class. |
+| [`repair-route-tunnel`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/repair-route-tunnel/input.yaml) | Historical routing-repair demonstration. |
+| [`structured-nodes`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/structured-nodes/input.yaml) | Content supplies the dimensions; the engine chooses every position. |
+| [`technical-system`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/technical-system/input.yaml) | Shapes carry architectural roles; geometry and material come from one system. |
 | [`theme-clean-light`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/theme-clean-light/input.yaml) | (no header comment) |
 | [`theme-clickhouse-dark`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/theme-clickhouse-dark/input.yaml) | (no header comment) |
 | [`theme-handdrawn-paper`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/theme-handdrawn-paper/input.yaml) | (no header comment) |
 | [`theme-navy-glass`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/theme-navy-glass/input.yaml) | (no header comment) |
-| [`training-compute`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/training-compute/input.yaml) | training-compute — where the GPU hours of a training run go. |
+| [`training-compute`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/training-compute/input.yaml) | training-compute: maintained architecture example with matte materials. |
 | [`vpc-boundary`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/vpc-boundary/input.yaml) | (no header comment) |

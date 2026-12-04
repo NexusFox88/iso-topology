@@ -1,0 +1,14 @@
+# A procedural design system. All positions come from the layout engine;
+# proportions, materials and surface components come from the same theme.
+theme: {use: technical}
+nodes:
+  scene:
+    shape: composite
+    layout: {mode: grid, cols: 3, gap: 1.5}
+    parts:
+      - {id: service, shape: rectangle, preset: instrument, label: Service, icon: 'iso://glyph/code/43563F'}
+      - {id: compute, shape: square, preset: compute, label: Compute, icon: 'iso://glyph/cpu/43563F'}
+      - {id: database, shape: cylinder, label: Storage}
+      - {id: gateway, shape: hexprism, label: Gateway}
+      - {id: queue, shape: queue, label: Queue}
+      - {id: host, shape: rack, label: Host}

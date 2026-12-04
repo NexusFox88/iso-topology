@@ -1,6 +1,7 @@
 package iso25d
 
 import (
+	"fmt"
 	"math"
 	"strings"
 
@@ -140,6 +141,7 @@ type ProjectedContent struct {
 	Elements      []ContentElement
 	EstimatedText bool
 	Fit           ContentFitResult
+	SideFits      []ContentFitResult
 }
 
 // ShapeContent observes the same positions, wrapping and font shrink as the
@@ -231,7 +233,13 @@ func ShapeContent(shape string, o ConvertOpts) ProjectedContent {
 		switch shape {
 		case "iso_text", "title":
 			if text := strings.TrimSpace(b.Label); text != "" {
-				add(contentPlacement{Text: text, FontSize: b.FontSize}, 0, 0, true, 0, textmetrics.NarrowIsoText, "start")
+				if block, ok := measuredIsoText(b); ok {
+					for _, line := range block.Lines {
+						add(contentPlacement{Text: line.Text, Y: line.Baseline, FontSize: b.FontSize, Font: block.Font}, 0, 0, true, 0, textmetrics.NarrowIsoText, "start")
+					}
+				} else {
+					add(contentPlacement{Text: text, FontSize: b.FontSize}, 0, 0, true, 0, textmetrics.NarrowIsoText, "start")
+				}
 			}
 		case "triprism", "hexprism", "octprism", "custom_path":
 			var cr ContentRect
@@ -268,8 +276,62 @@ func ShapeContent(shape string, o ConvertOpts) ProjectedContent {
 				add(contentPlacement{Text: b.Label, FontSize: b.FontSize}, sx, sy, true, .35, textmetrics.NarrowTopFace, "middle")
 			}
 		default:
-			top(b, 0, -h, w, d)
+			if supportsStructuredRows(shape) && hasStructuredCells(b) {
+				table := layoutStructuredCells(b)
+				items := append([]contentPlacement(nil), table.Header...)
+				for i, cell := range table.Cells {
+					fit := measureTopContent(cell.W, cell.H, cell.Items, false, fillAlpha(b.FontColor).hi > 0)
+					fit.Face = fmt.Sprintf("top.cell[%d]", i)
+					for j := range fit.Items {
+						fit.Items[j].Element += len(items)
+					}
+					for j := range fit.Gaps {
+						fit.Gaps[j].Before += len(items)
+						fit.Gaps[j].After += len(items)
+					}
+					out.SideFits = append(out.SideFits, fit)
+					for _, p := range cell.Items {
+						p.X += cell.X
+						p.Y += cell.Y
+						items = append(items, p)
+					}
+				}
+				out.Fit = measureGridContent(w, d, items, fillAlpha(b.FontColor).hi > 0)
+				for _, p := range items {
+					add(p, 0, -h, true, .35, textmetrics.NarrowTopFace, "middle")
+				}
+			} else {
+				top(b, 0, -h, w, d)
+			}
 		}
+	}
+	if supportsStructuredRows(shape) && len(o.Rows) > 0 {
+		b := DefaultIsoBox()
+		applyBox(o, &b)
+		b.Width, b.Depth, b.Height = w, d, h
+		rows := layoutStructuredRows(b)
+		fit := measureFaceContent(d, h, rows.Items, false, fillAlpha(b.FontColor).hi > 0, "start")
+		fit.Face = "right"
+		for i := range fit.Items {
+			fit.Items[i].Element += len(out.Elements)
+		}
+		for i := range fit.Gaps {
+			fit.Gaps[i].Before += len(out.Elements)
+			fit.Gaps[i].After += len(out.Elements)
+		}
+		for _, p := range rows.Items {
+			x, y, rw, rh := contentLocalBounds(p, .35, textmetrics.NarrowTopFace, "start")
+			pts := [4][2]float64{{x, y}, {x + rw, y}, {x + rw, y + rh}, {x, y + rh}}
+			e := ContentElement{Kind: "text", Text: p.Text, FontSize: p.FontSize, DyEm: .35}
+			projectRow := func(x, y float64) [2]float64 { return [2]float64{(w-d)*cos30 + cos30*x, (w+d)*sin30 - h - sin30*x + y} }
+			e.Anchor = projectRow(p.X, p.Y)
+			for j, q := range pts {
+				e.Quad[j] = projectRow(q[0], q[1])
+			}
+			out.Elements = append(out.Elements, e)
+			out.EstimatedText = out.EstimatedText || p.Font == nil || !p.Font.Measure(p.Text).Known
+		}
+		out.SideFits = append(out.SideFits, fit)
 	}
 	if len(out.Elements) == 0 {
 		out.Fit = ContentFitResult{Status: "empty"}

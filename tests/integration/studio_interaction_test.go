@@ -92,7 +92,8 @@ func TestStudioProjectionAndDragTransform(t *testing.T) {
 func TestStudioMoveFailureAndReparentHistory(t *testing.T) {
 	vm := goja.New()
 	script := `var serverOK=true,srcEl={value:'original'},undoStack=[],redoStack=[],calls=0,ok=false,result=null,transportError=false,valid=true;
- var LANG='yaml',ORIGINAL='original',DRAFTKEY='test';
+ const DESIGN_MODE=false;var LANG='yaml',ORIGINAL='original',DRAFTKEY='test';
+ function snapshot(){return srcEl.value;}function persistDraft(){}
  var document={getElementById:()=>null};var window={interactionModel:[{id:'leaf',parentId:'group'}]};
  var zoomer={innerHTML:''};var localStorage={setItem:()=>{}};
  function projQS(){return '';}
@@ -100,7 +101,7 @@ func TestStudioMoveFailureAndReparentHistory(t *testing.T) {
  function setDirty(){} function updateModel(){} function buildMap(){} function paint(){} function pinnedRange(){}
  function wireHover(){} function wireDrag(){} function adaptStage(){} function markRendered(){}
  async function fetch(){calls++;if(transportError)throw Error('offline');return {ok:ok,json:async()=>valid?({yaml:'moved',svg:'<svg/>'}):({yaml:'partial'})};}
-	` + studioFunctions(t, "pushUndo", "commitMove", "reparentNode", "commitConnection")
+	` + studioFunctions(t, "studioFetch", "pushUndo", "commitMove", "reparentNode", "commitConnection")
 	if _, err := vm.RunString(script); err != nil {
 		t.Fatal(err)
 	}
@@ -166,7 +167,8 @@ func TestStudioMoveFailureAndReparentHistory(t *testing.T) {
 func TestStudioSegmentPreviewTransactions(t *testing.T) {
 	vm := goja.New()
 	script := `var srcEl={value:'original'},VIEWMODE='iso',edgeDrag=null,undoStack=[],redoStack=[],requests=[],installs=[],issues=[];
- var LANG='yaml',ORIGINAL='original',DRAFTKEY='test';var document={body:{style:{}}};
+ const DESIGN_MODE=false;var LANG='yaml',ORIGINAL='original',DRAFTKEY='test';
+ function snapshot(){return srcEl.value;}function persistDraft(){}var document={body:{style:{}}};
  var localStorage={setItem:()=>{}},AbortController=function(){this.signal={};this.abort=()=>{this.signal.aborted=true;}};
  function setTimeout(){return 1;}function clearTimeout(){}function setDirty(){}function updateModel(){}function markRendered(){}
  function showIssues(v){issues=v;}function L(v){return v;}
@@ -175,7 +177,7 @@ func TestStudioSegmentPreviewTransactions(t *testing.T) {
  function makeDrag(){edgeDrag={segmentEdit:true,ci:0,seg:{j:3},source:'original',projection:'iso',originalSvg:'original-svg',
  version:1,accepted:-1,desired:[20,-10],result:null,running:false,released:false,cancelled:false};return edgeDrag;}
  function reply(index,data,ok){requests[index].resolve({ok:ok!==false,json:async()=>data,text:async()=>'rejected'});}
- ` + studioFunctions(t, "pushUndo", "segmentDragCurrent", "cancelSegmentDrag", "finishSegmentDrag", "pumpSegmentPreview")
+ ` + studioFunctions(t, "studioFetch", "pushUndo", "segmentDragCurrent", "cancelSegmentDrag", "finishSegmentDrag", "pumpSegmentPreview")
 	if _, err := vm.RunString(script); err != nil {
 		t.Fatal(err)
 	}
@@ -291,4 +293,41 @@ func TestStudioVisibleEditIntervalsUseFinalCoverage(t *testing.T) {
 	if _, err := vm.RunString(script); err != nil {
 		t.Fatal(err)
 	}
+}
+
+func TestStudioProjectRequestAndHistoryOwnership(t *testing.T) {
+	vm := goja.New()
+	script := `const DESIGN_MODE=true;var srcEl={value:'source'},layoutState={version:1,positions:{api:{x:0}}},designRevision=0;
+ var undoStack=[],redoStack=[],requests=[],accepted=null,rejected=null;
+ function fetch(url,opts){return new Promise(resolve=>requests.push({url,opts,resolve}));}
+ ` + studioFunctions(t, "studioFetch", "stateKey", "snapshot", "restoreSnapshot", "pushUndo")
+	if _, err := vm.RunString(script); err != nil {
+		t.Fatal(err)
+	}
+	run := func(code string) {
+		t.Helper()
+		if _, err := vm.RunString(code); err != nil {
+			t.Fatal(err)
+		}
+	}
+	check := func(code string) {
+		t.Helper()
+		v, err := vm.RunString(code)
+		if err != nil || !v.ToBoolean() {
+			t.Fatal(code, err)
+		}
+	}
+	run(`pushUndo();layoutState.positions.api.x=30;`)
+	check(`undoStack[0].layout_state.positions.api.x===0`)
+	run(`restoreSnapshot(undoStack[0]);studioFetch('/api/move',{method:'POST',body:'source'}).then(r=>r.json()).then(v=>accepted=v).catch(e=>rejected=e.stale);`)
+	check(`JSON.parse(requests[0].opts.body).previous.positions.api.x===0&&JSON.parse(requests[0].opts.body).source==='source'`)
+	// A state-only edit supersedes the old response even though source is identical.
+	run(`layoutState={version:1,positions:{api:{x:40}}};requests[0].resolve({json:async()=>({yaml:'stale',layout_state:{}})});`)
+	check(`accepted===null&&rejected===true&&layoutState.positions.api.x===40`)
+	// Restoring an earlier snapshot increments a revision: ABA text/state values
+	// must not make an earlier request current again.
+	run(`accepted=null;rejected=null;studioFetch('/api/edit',{method:'POST',body:'source'}).then(r=>r.json()).then(v=>accepted=v).catch(e=>rejected=e.stale);var saved=snapshot();restoreSnapshot(saved);requests[1].resolve({json:async()=>({yaml:'stale'})});`)
+	check(`accepted===null&&rejected===true`)
+	run(`var document={getElementById:()=>({clientWidth:576})};accepted=null;studioFetch('/api/render',{method:'POST',body:'source'}).then(r=>r.json()).then(v=>accepted=v);requests[2].resolve({ok:true,json:async()=>({issues:[],report:{defects:[{kind:'connector-space',location:'edge:2'}],display:{recommended_width:1200}}})});`)
+	check(`accepted.issues.length===2&&accepted.issues[0].path==='nodes.scene.connectors[2]'&&accepted.issues[1].message.includes('1200px')`)
 }

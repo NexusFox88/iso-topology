@@ -6,6 +6,14 @@ description: "\u7528 YAML\u3001\u5e03\u5c40\u6a21\u5f0f\u3001\u5206\u7ec4\u3001\
 
 D2 适合简洁关系图；YAML 适合 Agent 修复和 Studio 编辑；JSON 适合程序生成。
 
+新图优先使用 `isotopo design input.yaml out` 或 MCP `iso_design`：只描述组件和关系，由引擎测量内容并比较实际布线后的布局。将生成的 `project.isotopo.json` 用 `isotopo serve out/project.isotopo.json` 打开，可保留布局状态、撤销和重开结果。
+
+![默认设计流程生成的等距图](/assets/default-design.svg)
+
+[完整尺寸](/assets/default-design.svg) · [完整图源](/assets/default-design.yaml)。图源没有手写坐标、尺寸或主题。
+
+[节点家族](/assets/node-design-system.svg)和[结构化节点](/assets/structured-nodes.svg)展示可复用的材质、面细节、标题、正文与表格。窄屏为概览；细读请打开完整 SVG。
+
 ## 从完整 YAML 开始
 
 下载[三节点示例](/assets/first-diagram.yaml)，保存为 `input.yaml`：
@@ -17,7 +25,7 @@ isotopo serve input.yaml
 
 修改一个标签，确认图更新和源文件保存，再逐步增加复杂度。
 
-文档样例统一展示等距图。全部 20 张维护样例已使用 [v0.17.2](https://github.com/NexusFox88/iso-topology/releases/tag/v0.17.2) 重新生成并校验；可在[样例库](/gallery)查看成图，在[图源记录](/assets/diagrams.json)核对源文件与图片的哈希。
+文档样例统一展示等距图。全部 23 张维护样例由仓库源码生成并校验；可在[样例库](/gallery)查看成图，在[图源记录](/assets/diagrams.json)核对源文件与图片的哈希。开发预览可能包含最新发行版之后的改动。
 
 ## 选择布局
 
@@ -37,7 +45,7 @@ isotopo serve input.yaml
 
 同一高度、使用自动端点的 `orthogonal` 连线会优先尝试畅通的直线或单次转弯路径，并检查等距投影中的实际组件轮廓和其他连线。无需手动添加路径点来启用；[微服务示例](/examples/microservices)展示了未修改 D2 图源的默认结果。显式端口、连接面、弯折和路径点仍保留作者意图，跨高度连线保留升降段。
 
-主题统一默认颜色与文字；preset 复用重复组件风格。选择一个强调色和一个视觉核心，不要让每个节点都发光。长文字使用注释或屏幕方向标签。
+主题统一默认颜色与文字；preset 复用重复组件风格。用轮廓、比例、面分区和克制的色彩表达真实差异；同级节点保持同等视觉权重，避免装饰性发光。长文字使用注释或屏幕方向标签。
 
 ## 检查后再发布
 

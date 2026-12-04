@@ -9,12 +9,20 @@ Source: https://iso-topology.mintlify.site/agent/CAPABILITIES
 
 The generated contract for supported inputs, shapes, primitives, and styles.
 
-Capability report version: **0.4.5**.
+Capability report version: **0.5.0**.
 
 Generated from `CapabilityReport()`. Do not edit by hand — run
 `go run ./tools/gen-docs` to regenerate after a code change.
 
 Same content as `isotopo capabilities` JSON, but markdown for skim-reading.
+
+## Design workflow
+
+### design
+
+CLI: `isotopo design`; MCP: `iso_design`; Go: `DesignScene`. Default profile: `technical-v1`; layout state version: 1.
+
+Architecture-first design: measured content, bounded routed candidates, final display-size observations and explicit layout history. Preserve source and layout_state together; pass previous for stable edits, reflow for unlocked recomposition. Explicit author constraints remain authoritative. Inspect residual issues and actual SVG; bounded search is not a global-optimum guarantee.
 
 ## Input formats
 
@@ -56,7 +64,7 @@ override per-part via `geom.h`.
 | **octprism** | `octprism` | 1.0 | v3.2 — 8-gon prism: firewall (stop-sign) / decision-gate semantics. v3.12 — palette left/rightGradient shade the visible walls by normal (box left/right semantics); projected face fills pin to each wall's iso plane |
 | **person** | `c4-person`, `c4_person`, `person` | 1.2 | human actor: sphere head fused onto a dome torso. Body halves take palette.left/right; palette.leftGradient/rightGradient shade the matching half, palette.topGradient shades BOTH halves as one body gradient (no drawn top face). effects.outline / dropShadow / backglow follow the true head+dome silhouette. style.faces and effects.pattern are ignored (validator warns) |
 | **rack** | `rack` | 1.0 | v3.11 — server rack with slot shelves. params: slots (default 4). Semantic: physical server rack, blade chassis, equipment cabinet. |
-| **rectangle** | `callout`, `class`, `code`, `document`, `hierarchy`, `image`, `package`, `page`, `rectangle`, `sequence-diagram`, `sequence_diagram`, `sql-table`, `sql_table`, `square`, `step` | 1.0 |  |
+| **rectangle** | `callout`, `class`, `code`, `document`, `hierarchy`, `image`, `package`, `page`, `rectangle`, `sequence-diagram`, `sequence_diagram`, `sql-table`, `sql_table`, `square`, `step` | 1.0 | box-family structured content: content.header replaces the top label; content.rows/rowColors render on the right face; content.cells/cellColors render a top grid below the header. Rounded boxes retain both. With inherited theme.shapeGeoms, dimensions grow before layout; authored geom remains fixed and overflow is reported |
 | **triprism** | `triprism` | 1.0 | v3.2 — 3-gon prism: alert / one-way fan-out semantics. v3.12 — palette left/rightGradient shade the visible walls by normal (box left/right semantics); projected face fills pin to each wall's iso plane |
 | **wedge** | `wedge` | 0.7 | v3.10 — sloped prism: back edge raised to full height, front edge at z=0. Semantic: ramp, data ingestion pipeline, traffic escalation. |
 
@@ -219,7 +227,7 @@ Every field under each `style.*` sub-block.
 |---|---|
 | `palette` | `top`, `left`, `right`, `topGradient {from, to, dir}`, `leftGradient {from, to, dir}`, `rightGradient {from, to, dir}`, `note: on prisms (v3.12) left/rightGradient shade the visible side walls by normal dominance — +x-facing walls take right, +y-facing walls take left, matching the box's two-wall semantics` |
 | `stroke` | `color`, `width`, `dash` |
-| `faces (v3.3)` | `map of face name → {fill, strokes}; names: top\|left\|right (box family), top\|side0..sideN-1 (prisms), "*" wildcard; outranks palette`, `fill {kind: solid\|linearGradient\|radialGradient\|pattern, color, stops: [{offset 0..1, color}], angle (linear, degrees), cx/cy (radial 0..1), pattern {kind: hatch\|dots, color, spacing, angle, projected}}`, `projected: true pins the pattern tile to the face's iso plane instead of screen space — on prisms (v3.12) each side0..sideN-1 wall gets its own edge-aligned plane matrix, so hatch/dots hug every wall, not just box left/right`, `strokes: [{color, width, dash, opacity}] — multiple re-traces per face, list order = paint order (put thin highlight lines after wide outlines)`, `note: a pattern fill REPLACES the base fill (transparent tile background); supported on the box family, prisms, and cylinders (top/left/right) — cloud/person/sphere keep palette only for now` |
+| `faces (v3.3)` | `map of face name → {fill, strokes, details}; names: top\|left\|right (box family), top\|side0..sideN-1 (prisms), "*" wildcard; outranks palette`, `fill {kind: solid\|linearGradient\|radialGradient\|pattern, color, stops: [{offset 0..1, color}], angle (linear, degrees), cx/cy (radial 0..1), pattern {kind: hatch\|dots, color, spacing, angle, projected}}`, `projected: true pins the pattern tile to the face's iso plane instead of screen space — on prisms (v3.12) each side0..sideN-1 wall gets its own edge-aligned plane matrix, so hatch/dots hug every wall, not just box left/right`, `details: [{kind: inset\|divider\|slots\|indicator, x, y, w, h, fill, stroke, strokeWidth, radius, count}] — normalized face coordinates in [0,1], x+w/y+h <= 1; box top/left/right (rounded sides need faceSplit) and prism top/sideN; cylinder top/left/right (curved wall mapping); clipped, no geometry or port changes; count <= 32`, `strokes: [{color, width, dash, opacity}] — multiple re-traces per face, list order = paint order (put thin highlight lines after wide outlines)`, `note: a pattern fill REPLACES the base fill (transparent tile background); supported on the box family, prisms, and cylinders (top/left/right) — cloud/person/sphere keep palette only for now` |
 | `text` | `family`, `size (a MAXIMUM — top-face labels auto-wrap at word boundaries and auto-shrink so they never overflow the face; icons are clamped to the face too)`, `weight`, `color`, `orient`, `boxBg`, `boxBorder` |
 | `effects` | `opacity`, `margin`, `cornerRadius`, `dropShadow {dx, dy, blur, color}`, `backglow {color, radius, opacity}`, `blur (v3.7) — gaussian stdDev in px over the whole part; fog / ghost / de-emphasized layers`, `outline {color, width, dash, opacity} (v3.8) — accent ring along the part's full silhouette (selection / emphasis), distinct from per-face stroke; hugs the true outline of every shape`, `pattern {kind: hatch\|dots, color, spacing, angle}`, `wireframe (bool — line-art: strokes only, no fills; ghost parts are exempt from overlap warnings)`, `grain {intensity 0..1, scale} (film-grain noise on the faces)`, `faceSplit (bool — rounded boxes only: split the single wrap-around side band into independent left/right faces so a rounded cube shades per-face like a sharp one; needs cornerRadius>0, no-op otherwise)` |
 
@@ -507,11 +515,24 @@ Source: https://iso-topology.mintlify.site/agent/MCP
 
 Generate editable architecture diagrams through seven local MCP tools. Connect Claude Code or Codex, keep YAML source, and inspect rendering diagnostics.
 
-Use **iso-topology as an MCP architecture diagram generator** when your agent needs editable YAML and local SVG output. `isotopo-mcp` exposes seven tools over stdio for discovery, validation, evaluation, repair, rendering and inspection. It supplies drawing tools, not an LLM or a hosted agent.
+Use **iso-topology as an MCP architecture diagram generator** when your agent needs editable YAML and local SVG output. `isotopo-mcp` exposes eight tools over stdio for discovery, automatic design, validation, evaluation, repair, rendering and inspection. It supplies drawing tools, not an LLM or a hosted agent.
 
 Claude Code and Codex CLI have been exercised in the [recorded workflows](./evaluation.md). Other stdio-compatible clients can use the generic configuration below; that is configuration guidance, not evidence of a tested end-to-end workflow in every client.
 
 New to the tool? Start with the [AI quickstart](../getting-started/00-onboarding.md). For the rationale and complete loop, see [the agent workflow](./workflow.md).
+
+## Architecture-first design
+
+For new diagrams, use `iso_design` with `dsl` and `format`. The result includes
+SVG/source/report paths, a portable `project.isotopo.json`, and `layout_state`. With the next source revision, pass
+that state as `previous`; use `reflow: true` to recompose unlocked nodes.
+Open the project with `isotopo serve <path>/project.isotopo.json` for local Studio editing. Save source/state pairs for undo and reopen. `width` is the intended display width
+in pixels (default 960). Explicit author placements and styles remain constraints.
+
+Inspect `readability`, `display`, final issues and the actual SVG. A successful
+call does not certify a perfect layout. The `display` report measures transformed
+font em size, not all aspects of legibility. The lower-level `iso_render` tool
+remains available for directly authored rendering without design-state selection.
 
 ## Install
 
@@ -678,7 +699,7 @@ Don't edit between the sentinels.
 You are an assistant that produces iso-topology DSL. iso-topology
 renders 2.5D isometric architecture diagrams from textual DSL.
 
-CAPABILITIES v0.4.5 (the only DSL you may emit):
+CAPABILITIES v0.5.0 (the only DSL you may emit):
 - Input formats: .yaml/.json (declarative layout or explicit coordinates) or .d2 (graph auto-layout).
 - Shapes: array1d, array2d, array3d, boundary, circle, cloud, composite, custom_path, cylinder, group, hexprism, iso_text, octprism, person, rack, rectangle, triprism, wedge.
   (d2 aliases like queue/stored_data/hexagon also accepted — see CAPABILITIES.md.)
@@ -695,21 +716,28 @@ CAPABILITIES v0.4.5 (the only DSL you may emit):
 - Style sub-blocks:
     palette:  top, left, right, topGradient {from, to, dir}, leftGradient {from, to, dir}, rightGradient {from, to, dir}, note: on prisms (v3.12) left/rightGradient shade the visible side walls by normal dominance — +x-facing walls take right, +y-facing walls take left, matching the box's two-wall semantics
     stroke:   color, width, dash
-    faces (v3.3): map of face name → {fill, strokes}; names: top|left|right (box family), top|side0..sideN-1 (prisms), "*" wildcard; outranks palette, fill {kind: solid|linearGradient|radialGradient|pattern, color, stops: [{offset 0..1, color}], angle (linear, degrees), cx/cy (radial 0..1), pattern {kind: hatch|dots, color, spacing, angle, projected}}, projected: true pins the pattern tile to the face's iso plane instead of screen space — on prisms (v3.12) each side0..sideN-1 wall gets its own edge-aligned plane matrix, so hatch/dots hug every wall, not just box left/right, strokes: [{color, width, dash, opacity}] — multiple re-traces per face, list order = paint order (put thin highlight lines after wide outlines), note: a pattern fill REPLACES the base fill (transparent tile background); supported on the box family, prisms, and cylinders (top/left/right) — cloud/person/sphere keep palette only for now
+    faces (v3.3): map of face name → {fill, strokes, details}; names: top|left|right (box family), top|side0..sideN-1 (prisms), "*" wildcard; outranks palette, fill {kind: solid|linearGradient|radialGradient|pattern, color, stops: [{offset 0..1, color}], angle (linear, degrees), cx/cy (radial 0..1), pattern {kind: hatch|dots, color, spacing, angle, projected}}, projected: true pins the pattern tile to the face's iso plane instead of screen space — on prisms (v3.12) each side0..sideN-1 wall gets its own edge-aligned plane matrix, so hatch/dots hug every wall, not just box left/right, details: [{kind: inset|divider|slots|indicator, x, y, w, h, fill, stroke, strokeWidth, radius, count}] — normalized face coordinates in [0,1], x+w/y+h <= 1; box top/left/right (rounded sides need faceSplit) and prism top/sideN; cylinder top/left/right (curved wall mapping); clipped, no geometry or port changes; count <= 32, strokes: [{color, width, dash, opacity}] — multiple re-traces per face, list order = paint order (put thin highlight lines after wide outlines), note: a pattern fill REPLACES the base fill (transparent tile background); supported on the box family, prisms, and cylinders (top/left/right) — cloud/person/sphere keep palette only for now
     text:     family, size (a MAXIMUM — top-face labels auto-wrap at word boundaries and auto-shrink so they never overflow the face; icons are clamped to the face too), weight, color, orient, boxBg, boxBorder
     effects:  opacity, margin, cornerRadius, dropShadow {dx, dy, blur, color}, backglow {color, radius, opacity}, blur (v3.7) — gaussian stdDev in px over the whole part; fog / ghost / de-emphasized layers, outline {color, width, dash, opacity} (v3.8) — accent ring along the part's full silhouette (selection / emphasis), distinct from per-face stroke; hugs the true outline of every shape, pattern {kind: hatch|dots, color, spacing, angle}, wireframe (bool — line-art: strokes only, no fills; ghost parts are exempt from overlap warnings), grain {intensity 0..1, scale} (film-grain noise on the faces), faceSplit (bool — rounded boxes only: split the single wrap-around side band into independent left/right faces so a rounded cube shades per-face like a sharp one; needs cornerRadius>0, no-op otherwise)
 
+DESIGN WORKFLOW:
+- For new diagrams, use isotopo design or MCP iso_design. Describe stable
+  node IDs, shapes, labels, groups and all requested relationships. Omit
+  coordinates, geometry and theme unless explicitly required.
+- Save source and layout_state together. Pass previous for stable edits;
+  reflow explicitly recomposes unlocked nodes. Check final report and SVG.
+
 POSITIONING RULES:
-- NEVER hand-compute coordinates. Pick ONE anchor part per scene and
-  chain everything else off it with place; arrange container children
-  with layout. All gaps/padding are in CELLS (1 cell = gridStep).
+- Automatic layout handles ordinary scenes. For authored composition,
+  arrange container children with layout or sibling-relative place.
+  All layout gaps/padding are in CELLS (1 cell = gridStep).
 - A stair = each tile {rightOf: prev, inFrontOf: prev}. A dashboard
   grid = one group with layout {mode: grid}. Region substrates with
   layout or place children auto-size — omit their geom.w/d.
 - offset is a fine-tune delta on top of a solved position. Reach for
   it last, never as the primary mechanism.
-- Sizes stay explicit and semantic: hero parts big (geom 200+),
-  supporting tiles small (60-130).
+- Leave dimensions unset for content-driven family sizing. Explicit geometry
+  is a constraint. Peers should read as peers; no mandatory hero or glow.
 
 OUTPUT CONTRACT:
 - Emit exactly one fenced code block containing valid YAML (or .d2).
@@ -732,9 +760,10 @@ WHEN UNSURE:
   scene needs composition (groups, stairs, stacks, styled boards).
 - Default shapes: rectangle = compute, cylinder = data, person =
   human actor, cloud = external system.
-- Default canvas: {background: "#FAFBFC", grid: iso, gridColor: "#E2E6EE", gridStep: 40}.
-- Connectors: ALWAYS routing orthogonal — every segment must ride the
-  iso grid. Style async links with dash, never with bezier/straight.
+- Omit canvas/theme for the versioned design defaults. Use deliberate,
+  restrained styling when a custom visual language is needed.
+- Orthogonal routing is useful for iso-axis relationships. Preserve explicit
+  ports, waypoints and routing choices. Never remove an edge to improve a score.
 
 <TASK>
 {user's actual prompt here}
@@ -1544,31 +1573,35 @@ description matches your task, imitate its structure, then check
 
 | Fixture | Demonstrates |
 |---|---|
-| [`ai-platform`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/ai-platform/input.yaml) | ai-platform v2 — flagship hero, reimagined with the v3.3 surface pipeline. |
+| [`ai-platform`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/ai-platform/input.yaml) | ai-platform: maintained architecture example with matte materials. |
 | [`auto-flow`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/auto-flow/input.yaml) | (no header comment) |
 | [`bodyocc-hidden-node`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/bodyocc-hidden-node/input.yaml) | WS-H demo — body-vs-body occlusion, the "node fully hidden" class. |
 | [`bodyocc-partial-shadow`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/bodyocc-partial-shadow/input.yaml) | WS-H demo — body-vs-body occlusion, the partial-burial class. |
 | [`cjk-screen-label`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/cjk-screen-label/input.yaml) | cjk-screen-label — regression golden for rune-aware text metrics. |
-| [`clickhouse-hub`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/clickhouse-hub/input.yaml) | ClickHouse — real-time data warehouse & database, hub-and-spoke ecosystem map. |
-| [`data-fabric`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/data-fabric/input.yaml) | data-fabric — connector-driven AUTO layout (v4.2). |
+| [`clickhouse-hub`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/clickhouse-hub/input.yaml) | clickhouse-hub: maintained architecture example with matte materials. |
+| [`data-fabric`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/data-fabric/input.yaml) | data-fabric: maintained architecture example with matte materials. |
 | [`depthsort-author-order`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/depthsort-author-order/input.yaml) | depthSort acceptance 2 — author order deliberately reversed. |
 | [`depthsort-cross-group`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/depthsort-cross-group/input.yaml) | depthSort acceptance 1 — cross-group projection overlap. |
-| [`devtool-pipeline`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/devtool-pipeline/input.yaml) | devtool-pipeline — CI/CD neon. |
+| [`devtool-pipeline`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/devtool-pipeline/input.yaml) | devtool-pipeline: maintained architecture example with matte materials. |
 | [`duckdb-handdrawn`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/duckdb-handdrawn/input.yaml) | DuckDB — classic hand-drawn data architecture (sketch / whiteboard feel). |
 | [`eval-route-mixed`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/eval-route-mixed/input.yaml) | eval-route-mixed — WS-E evaluation fixture: one scene that draws all three connector routings (orthogonal / straight / bezier). |
-| [`lakehouse-agent`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/lakehouse-agent/input.yaml) | lakehouse-agent — Databricks Lakehouse + LLM agent application architecture. |
-| [`langchain-app`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/langchain-app/input.yaml) | LangChain — typical agent application architecture, in the LangChain visual language: deep navy-black stage, ONE cool-blue glow accent, hairline-bordered … |
+| [`group-content`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/group-content/input.yaml) | (no header comment) |
+| [`lakehouse-agent`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/lakehouse-agent/input.yaml) | lakehouse-agent: maintained architecture example with matte materials. |
+| [`langchain-app`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/langchain-app/input.yaml) | langchain-app: maintained architecture example with matte materials. |
 | [`microservice`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/microservice/input.d2) | microservice — minimal .d2 auto-layout path: person → services → database. |
+| [`node-design-system`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/node-design-system/input.yaml) | A procedural design system. |
 | [`plan-view-2d`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/plan-view-2d/input.yaml) | 2D top-down (plan) view — projection declared in the scene's own canvas, so `isotopo render` and the golden test both render it flat. |
-| [`platform-board`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/platform-board/input.yaml) | platform-board — PCB / circuit-board hero shot, landing-page style. |
-| [`rag-pipeline`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/rag-pipeline/input.yaml) | rag-pipeline — a RAG system, now under connector-driven auto-layout. |
+| [`platform-board`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/platform-board/input.yaml) | platform-board: maintained architecture example with matte materials. |
+| [`rag-pipeline`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/rag-pipeline/input.yaml) | rag-pipeline: maintained architecture example with matte materials. |
 | [`repair-route-crossing`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/repair-route-crossing/input.yaml) | WS-G demo — the routing actuator's CROSSING class. |
-| [`repair-route-tunnel`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/repair-route-tunnel/input.yaml) | WS-G demo — the routing actuator's TUNNEL class. |
+| [`repair-route-tunnel`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/repair-route-tunnel/input.yaml) | Historical routing-repair demonstration. |
+| [`structured-nodes`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/structured-nodes/input.yaml) | Content supplies the dimensions; the engine chooses every position. |
+| [`technical-system`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/technical-system/input.yaml) | Shapes carry architectural roles; geometry and material come from one system. |
 | [`theme-clean-light`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/theme-clean-light/input.yaml) | (no header comment) |
 | [`theme-clickhouse-dark`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/theme-clickhouse-dark/input.yaml) | (no header comment) |
 | [`theme-handdrawn-paper`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/theme-handdrawn-paper/input.yaml) | (no header comment) |
 | [`theme-navy-glass`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/theme-navy-glass/input.yaml) | (no header comment) |
-| [`training-compute`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/training-compute/input.yaml) | training-compute — where the GPU hours of a training run go. |
+| [`training-compute`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/training-compute/input.yaml) | training-compute: maintained architecture example with matte materials. |
 | [`vpc-boundary`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/vpc-boundary/input.yaml) | (no header comment) |
 
 ---
@@ -2595,7 +2628,7 @@ A user reaches a gateway, which routes requests to services and storage. This is
 
 [Open the full-size SVG](../assets/microservice.svg) · [Download PNG](../assets/microservice.png) to inspect the connections and labels. The image is generated from the complete source below.
 
-The isometric image uses the default routing in [v0.17.2](https://github.com/NexusFox88/iso-topology/releases/tag/v0.17.2). The six relationships below require no manually placed ports or waypoints.
+The isometric image uses the default routing in [v0.18.0](https://github.com/NexusFox88/iso-topology/releases/tag/v0.18.0). The six relationships below require no manually placed ports or waypoints.
 
 ## Reproduce this diagram
 
@@ -2707,7 +2740,7 @@ Reproducible architecture diagrams for microservices, Kubernetes, ClickHouse, AI
 
 Choose the system closest to yours. Each worked example includes complete source, reproduction commands, and specific changes to try.
 
-The documentation examples use isometric views. All 20 maintained diagrams have been regenerated and checked with [v0.17.2](https://github.com/NexusFox88/iso-topology/releases/tag/v0.17.2). [Source and image hashes](/assets/diagrams.json) record the published assets.
+The documentation examples use isometric views. All 23 maintained diagrams are generated and checked against the repository source. [Source and image hashes](/assets/diagrams.json) record the published assets; development previews can include changes beyond the latest release.
 
 <div className="iso-gallery"><div className="iso-examples">
   <a className="iso-example" href="/examples/kubernetes-architecture"><div className="iso-example-image"><img src="/assets/kubernetes-request.svg" alt="Kubernetes: Requests & ownership" loading="lazy" /></div><div className="iso-gallery-caption"><span className="iso-eyebrow">YAML</span><h3>Kubernetes<span aria-hidden="true">↗</span></h3><p>Requests & ownership</p></div></a>
@@ -4384,152 +4417,113 @@ Confirm that the diagram tells the intended story, the current source is saved, 
 ## Design a scene
 Source: https://iso-topology.mintlify.site/guides/scene-design
 
-Choose layouts, hierarchy, colors, and connector styles for readable architectures.
+Design architecture diagrams through content, shape families, measured layout and repeatable edits.
 
-This is the visual style guide behind the
-[showcase gallery](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology). The DSL reference tells
-you what every field does; this guide tells you which fields to reach
-for so the output looks like a launch-post illustration instead of a
-clip-art collage. Humans and agents follow the same rules — the
-[agent skill](https://github.com/NexusFox88/iso-topology/blob/main/skills/draw-iso-diagram/SKILL.md) is a condensed
-version of this page.
+Start with architecture: components, groups and relationships. Use
+[`isotopo design`](../reference/cli.md)
+or MCP `iso_design` to let the engine measure content and compare routed layouts.
+Keep the returned layout state with the source for subsequent edits.
 
-## The five rules
+![An architecture-only three-node diagram using the default design workflow](../assets/default-design.svg)
 
-**1. One hero.** Every scene has exactly one visually dominant
-element: bigger footprint (150–220 vs 90–120), taller or haloed,
-gradient flanks. Everything else stays quiet. Two heroes read as
-noise; zero heroes read as a parts catalog.
+[Open at full size](../assets/default-design.svg) · [Complete source](../assets/default-design.yaml).
+Reproduce it with `isotopo design default-design.yaml out`. This source has no
+coordinates, geometry sizes, theme or layout tuning.
 
-**2. One accent.** Pick a single accent hue per scene and spend it
-on: the hero's flanks, the connectors, and icon tints. Neutrals
-(white tops, grey or near-black sides) carry everything else.
-Reference palettes:
+## Give every visual choice a job
 
-| Scene mood | Canvas | Neutral sides | Accent |
-|---|---|---|---|
-| light / product | `#F5F6F8` | `#E2E4EA` / `#EEF0F4` | violet `#7C3AED` |
-| light / data | `#FFFFFF` | `#D8DAE3` / `#E8EAF1` | indigo `#4F46E5` |
-| dark / infra | `#0A0A0B` + iso grid `#161619` | `#0E0E11` / `#141417` | cyan `#22D3EE` |
-| dark / green | `#0B0D0C` + iso grid `#151A17` | `#0D0F10` / `#111416` | emerald `#10B981` |
+**Silhouette conveys type.** Services can use low rectangular panels, storage a
+cylinder, gateways a prism and compute a rack. Use a shared family proportion;
+let the content measurer grow a node when it needs more room. A new label should
+not require manually tuning every width, depth or height.
 
-**3. Top faces are canvases.** A glyph plus a 1–3 word caption,
-nothing more (`icon: "iso://glyph/gpu"` + `label: "GPU Pool"` — the
-renderer centres them as one block, auto-wraps and auto-shrinks so
-nothing ever overflows the face). Paragraphs go to screen space:
-`style.text.orient: screen` puts the label under the part;
-`annotations` add callouts with leader lines.
+**Faces convey structure.** Top and side tones follow consistent lighting.
+Rounded and sharp nodes use the same material rules. Optional inset, divider,
+slots and indicator details use normalized coordinates on an actual face and
+clip to its contour. Reuse these details in presets rather than drawing decorative
+SVG over a node; the real silhouette still determines connection and selection.
 
-**4. Effects are a budget, not a default.** `backglow` — once per
-scene, on the hero. `dropShadow` — heroes and floating tiles, soft
-and colored with the accent at ~20% alpha. `pattern` — one texture
-panel or one data surface. `cornerRadius` — everywhere (8–14), it's
-what makes tiles read as designed objects.
+**Content takes priority.** A title, short body rows or a small table can live in
+the node. Use `content.header`, `content.rows` or `content.cells` where supported;
+rectangle and square are useful information panels. Group captions and horizontal
+screen labels serve different reading needs. Inspect long names, Chinese text and
+font fallback at the final display size. An explicit fixed box can still overflow.
 
-**5. Never compute coordinates.** Pick the composition pattern, let
-the solver do geometry (all gaps in cells):
+**Emphasis needs a reason.** Architecture does not require one oversized hero.
+Peers should read as peers. Use stroke weight, silhouette and a restrained accent
+for a real distinction; planned state can use dashed strokes as well as color.
+Neon, decorative glows, purple gradients and filler platforms are not defaults.
 
-| Composition | One-liner | Worked example |
-|---|---|---|
-| hub-and-spoke | `layout: {mode: ring, gap: 2.6}` — first child is the hub | [ai-platform](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/ai-platform/input.yaml) |
-| dashboard / board | `group` + `layout: {mode: grid, cols: N}` — substrate auto-sizes | [langchain-app](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/langchain-app/input.yaml) |
-| layered flow | anchor part + `place` chains (`rightOf`, `behind`) | [lakehouse-agent](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/lakehouse-agent/input.yaml) |
-| dual plane | two `layout: row` groups, the second `place: {inFrontOf: …}` | [rag-pipeline](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/rag-pipeline/input.yaml) |
-| metric bars + ghosts | bars in a `place` chain, ghosts `place: {above: <bar>}` | [training-compute](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/training-compute/input.yaml) |
-| exploded plate stack (PCB) | plates chained with `above` + a `wz` lift each | [platform-board](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/platform-board/input.yaml) |
-| stair | each tile `{rightOf: prev, inFrontOf: prev, gap: 0}` | [RECIPES § stair](../agent/RECIPES.md#i-want-a-staircase-climbing-the-iso-axis) |
+## Reuse a node family
 
-## Ship a design system with `theme.presets`
-
-Repeated style blocks are a smell. Name them once in the theme and
-reference by name — presets merge between the per-shape defaults and
-the part's own `style`, work in JSON as well as YAML (unlike `&`
-anchors), and validate with "did you mean" suggestions:
+The `technical` theme exposes `instrument`, `compute`, `planned` and `emphasis`
+presets. Its family dimensions are available through `theme.shapeGeoms`.
+Author dimensions take precedence over role dimensions, then family dimensions.
+Containers retain their content-driven sizing.
 
 ```yaml
-theme:
-  presets:
-    satellite:
-      palette: { top: "#FFFFFF", left: "#E2E4EA", right: "#EEF0F4" }
-      stroke:  { color: "#D6D9E0", width: 1 }
-      effects:
-        cornerRadius: 12
-        dropShadow: { dx: 0, dy: 7, blur: 10, color: "rgba(63,63,70,0.14)" }
-
+theme: {use: technical}
 nodes:
   scene:
     shape: composite
-    layout: { mode: ring, gap: 2.6 }
     parts:
-      - { id: core, ... }                                   # the hero, styled inline
-      - { id: llm,  preset: satellite, icon: "iso://glyph/chat",   label: "LLM Gateway" }
-      - { id: gpu,  preset: satellite, icon: "iso://glyph/gpu",    label: "GPU Pool" }
-      - { id: lake, preset: satellite, icon: "iso://glyph/lake",   label: "Data Lake" }
+      - {id: api, shape: rectangle, preset: instrument, label: API}
+      - {id: worker, shape: rectangle, preset: compute, label: Worker}
+      - {id: store, shape: cylinder, preset: planned, label: Storage}
+    connectors:
+      - {from: api, to: worker, routing: orthogonal}
+      - {from: worker, to: store, routing: orthogonal}
 ```
 
-A part can still override any field on top of its preset
-(`preset: satellite` + `style: {stroke: {color: "#F00"}}`).
-Typical systems need three presets: `hero`, `satellite`/`tile`,
-and `ghost` or `pedestal`.
+An explicit `technical` theme uses its authored theme defaults. Unthemed
+`isotopo design` uses the versioned `technical-v1` workflow profile, with compact
+solids and a larger text budget. They are intentionally distinct contracts.
 
-## Connector grammar
+![Six procedural node families](../assets/node-design-system.svg)
 
-- **`routing: orthogonal`, always.** Every segment must ride the iso
-  grid (±30° on screen) — a line that cuts across the 2.5D lattice
-  instantly breaks the illusion. When two anchors already share an
-  iso axis the route collapses to a single on-axis segment, so
-  "straight-looking" lines come from ALIGNED LAYOUT, not from
-  `routing: straight`.
-- Async / replication / background links: same orthogonal routing,
-  distinguished by `dash` — never by bezier curves.
-- Hairline widths: 1–1.2 for relationship spokes, 1.6–2 for primary
-  flow. Solid = synchronous path, dashed = async.
-- Arrows (`arrow: triangle`) only where direction carries meaning.
-- Pill labels sit at the route's midpoint and paint UNDER parts —
-  leave enough gap between connected parts for the label to land in
-  open canvas.
+[Inspect the node families at full size](../assets/node-design-system.svg).
+The gallery uses the shared technical theme; it has no hand-positioned nodes.
 
-## Depth tricks
+![Structured headers, rows and table cells on node faces](../assets/structured-nodes.svg)
 
-> These tricks are for **decorative** elements — ghosts, texture
-> panels, pedestals, backdrops — that carry **no connectors**.
-> Functional nodes that are wired together must share one ground
-> plane (tier): give a whole tier a single `wz`, never scatter peer
-> nodes at different heights, or their orthogonal connectors will
-> sprout vertical drop segments. Elevate by tier, not per node.
+[Read the structured nodes at full size](../assets/structured-nodes.svg).
+At narrow widths this is an overview; open the SVG for the body text. The same
+measured content determines the node dimensions before layout.
 
-- **Texture panel**: a large thin tile with
-  `pattern: {kind: dots}` floating `behind` the hero adds depth for
-  one part's worth of YAML.
-- **Replica stacks**: `stack: {count: 3}` on a cylinder or thin tile
-  reads instantly as "replicated".
-- **Ghost volumes**: a `place: {above: …}` box with
-  `palette: none` + dashed stroke shows capacity/budget headroom.
-- **Pedestals**: small flat neutral tiles scattered with `place`
-  diagonals fill negative space in marketing shots.
-- **Hatch-filled accent tiles**: `pattern: {kind: hatch}` in the
-  accent color on a near-white top reads as "circuit / blueprint"
-  (see platform-board's chips).
-- **Wireframe ghosts**: `effects.wireframe` + dashed stroke for
-  floating frames and dashed inset borders — exempt from overlap
-  warnings by design.
-- **Film grain**: `effects.grain` for the monochrome editorial
-  register — one strong texture style per scene, don't mix with
-  neon glows.
+## Preserve architecture while improving composition
 
-## Pre-ship checklist
+Use real `group` or `boundary` containers for declared modules. Omit their width
+and depth when they should wrap children. Use `auto` for graph-driven arrangement;
+choose row, column, grid or ring only when that structure conveys meaning.
+Never delete an edge or replace it with an invented group relationship to raise a
+quality score. A separate overview can simplify a graph if its scope is explicit.
 
-1. `isotopo validate` exits 0 — no overlap warnings you haven't
-   consciously accepted.
-2. Exactly one hero, one accent. Count your backglows: ≤ 1.
-   Adjacent nodes must be tonally separable — never the same fill on
-   touching or peer objects (use a tonal ladder in mono scenes).
-3. Every top face: glyph + short caption, long text in screen space.
-4. Connectors all orthogonal or deliberately bezier — no default
-   `straight` cutting across the grid by accident.
-5. Render and look once at `out/topology.html`: nothing clipped,
-   labels legible at 100% zoom, scene reads left-to-right or
-   hub-outward in under three seconds.
+Orthogonal routing provides a consistent isometric direction grammar. Straight
+and polyline routes remain useful when deliberately selected. Keep explicit ports,
+waypoints and elevation semantics; an apparent shortcut must not change what an
+edge connects to. Prefer a better layout to a long detour around misplaced nodes.
+
+## Check the artifact and the next edit
+
+1. Inspect `report.json` for hidden text, body occlusion, tunnels, overlaps,
+   crossings and excessive bends. `connector-space` identifies an arrow with too
+   little straight approach at the requested display width. It is a design
+   preference, separate from visibility checks; unresolved body coverage remains
+   explicit. Review the actual SVG too.
+2. Check the intended page width: 960px for detailed reading, 576px for narrow
+   documentation and 320px for overview. If labels become too small, offer a full
+   size view or split the information; do not claim the overview is fully readable.
+3. Add a node, lengthen a name and delete a node with the previous layout state.
+   An enlarged group may move to clear neighboring groups while keeping its
+   existing children in their local arrangement. Check that unrelated regions
+   remain stable and new routes do not cut through
+   existing objects. Save and reopen the source/state pair.
+4. Use explicit reflow when the structure needs recomposition. Locked placements
+   remain constraints; a successful command does not guarantee a global optimum.
+
+The [node gallery](https://github.com/NexusFox88/iso-topology/tree/main/samples/topology/node-design-system)
+and [structured-content example](https://github.com/NexusFox88/iso-topology/tree/main/samples/topology/structured-nodes)
+show reusable source. Their exact appearance also depends on the chosen display width.
 
 ---
 
@@ -4540,7 +4534,7 @@ Edit diagrams in a local browser workbench with live source and canvas interacti
 
 Studio is the interactive page you get from `isotopo serve` (and, in a
 degraded static form, from every `isotopo render` output as
-`topology.html`). One file, one canvas, sub-second feedback: the YAML
+`topology.html`). One file, one canvas: the YAML
 on the right, the rendered isometric scene on the left, and a live
 bidirectional mapping between them — now with direct manipulation
 (drag to move, right-click to edit) on top.
@@ -4556,6 +4550,33 @@ The canvas is on the left, the YAML editor on the right. Hover a node
 to highlight its source; double-click (or right-click) to edit it; drag to move it.
 Everything below is that surface in detail.
 
+## Keep automatic layout through edits
+
+For a new architecture, create a portable project and open it in Studio:
+
+```bash
+isotopo design architecture.yaml out
+isotopo serve out/project.isotopo.json
+```
+
+You can also open a `.isotopo.json` downloaded from the browser playground.
+The source editor shows your architecture, while the project separately retains
+positions and locks. Dragging a node locks its new position without writing
+coordinates for unrelated nodes into the source. Undo/redo restores both parts
+of the project. Adding or duplicating a node retains the existing composition
+and uses the measured node family for the new object.
+
+**Recompose** explores a fresh composition for unlocked nodes; explicitly authored
+positions and saved locks still win. The Iso/Plan toggle only changes the preview.
+**Project** downloads source and layout together. **Source** downloads only the
+architecture. SVG/PNG and Project exports wait for the source and displayed
+layout to agree, so invalid source cannot be exported as a new successful drawing.
+
+Project autosave writes the source/state pair atomically after an accepted render;
+invalid source leaves the previous file intact. A project can contain YAML, JSON
+or D2 source; YAML supports the complete canvas editing workflow. As with ordinary
+source files, this is local file synchronization, not multi-writer collaboration.
+
 ## Reading the save indicator
 
 The header separates file persistence from rendering. **Saved locally** means the
@@ -4570,11 +4591,11 @@ Shift+Tab, and Escape, and return focus to the control that opened them.
 
 ## Before you edit
 
-**Serve mode automatically saves parseable, nonempty source changes to the bound file.** Keep a source copy or Git commit before experimenting. The Auto checkbox controls rendering, not saving. A document can parse and save while still having validation issues.
+**When serving a plain source file, Studio automatically saves parseable, nonempty source changes to the bound file.** Keep a source copy or Git commit before experimenting. The Auto checkbox controls rendering, not saving. A document can parse and save while still having validation issues.
 
 Use YAML for the complete direct-manipulation workflow. D2 and JSON can be edited as source and previewed; do not assume every YAML text-edit operation supports those formats. See [format selection](./choose-format.md).
 
-The first drag in an automatically arranged scope can freeze positions into explicit offsets. Undo restores the preceding source. [Source and layout](../concepts/source-and-layout.md) explains this transition and external-file synchronization.
+For a plain source file, the first drag in an automatically arranged scope can freeze positions into explicit offsets. A `.isotopo.json` project keeps automatic layout and drag locks in separate state. Undo restores the preceding source. [Source and layout](../concepts/source-and-layout.md) explains this transition and external-file synchronization.
 
 ## Why it exists
 
@@ -4602,8 +4623,7 @@ design positions:
 ## Direct manipulation
 
 Studio is not just a viewer — you can lay the diagram out and restyle
-it by hand, drawio-style, and every gesture writes back to the YAML
-(comment- and format-preserving) and re-renders.
+it by hand, drawio-style, and source-editing gestures preserve YAML comments and formatting. In project mode, position-only drags update layout state; other edits update the source and re-render.
 
 ### Move a node
 
@@ -4801,6 +4821,15 @@ directly instead of re-serializing JSON — see the **[API reference](../referen
 Studio separately uses `POST /api/save` to persist its current source, including
 automatic saving after a successful UI edit. Calling a render/edit endpoint
 alone does not invoke that save path.
+
+For a `.isotopo.json` project, POST bodies are JSON envelopes containing
+`source`, `previous` (the accepted layout state), optional `reflow`, and `width`.
+Responses include `layout_state` and the canonical design `report` alongside
+`svg`, interaction geometry and issues. `/api/source` returns the full project.
+The shared Go edit entry point is `ApplyDesignOpText`; `DesignResult.Preview`
+projects the selected geometry, and `DesignResult.Fields` exposes its effective
+style and measured dimensions. Every preview remains read-only with respect to
+the file. Only `/api/save` persists the pair.
 
 ## How it's built
 
@@ -5511,6 +5540,63 @@ rendering pipeline.
 
 ## CLI
 
+### `isotopo design` — architecture-first drawing and stable edits
+
+```bash
+isotopo design [--state layout-state.json] [--width 960] [--reflow] <input> <output-dir>
+```
+
+Supply nodes and relationships in YAML, JSON or D2. The design workflow measures
+content, evaluates a bounded set of layouts after routing, and applies the
+`technical-v1` presentation when no theme is supplied. Explicit themes, dimensions,
+placements, layout rules, ports and waypoints remain authoritative.
+
+The output contains `topology.svg`, an unchanged `source.yaml` (or `.json` / `.d2`),
+`layout-state.json`, `report.json`, and `project.isotopo.json`. It does not rewrite the input. Unlike
+`render`, it does not produce node fragments or an HTML editor.
+
+```bash
+isotopo design architecture.yaml out
+# Edit architecture.yaml, retaining stable IDs, then reuse the accepted state:
+isotopo design --state out/layout-state.json architecture.yaml next
+# Deliberately recompose unlocked nodes:
+isotopo design --state next/layout-state.json --reflow architecture.yaml reflowed
+```
+
+The portable project contains the original source and its accepted layout state:
+
+```bash
+isotopo serve out/project.isotopo.json
+isotopo design out/project.isotopo.json reopened
+```
+
+Studio opens browser-downloaded `.isotopo.json` files too. In project mode,
+node drags update layout state, undo/redo restores both source and state, and
+Save now/autosave atomically writes the pair. New nodes continue using automatic
+layout. **Recompose** reorganizes unlocked nodes. Source export contains only
+the architecture; **Project** export retains the layout as well.
+
+Save the source and state together for undo or reopening. State version 1 records
+parent-local world positions and dimensions, keyed by escaped stable ID paths.
+A position's `locked: true` survives reflow; explicit newly authored coordinates
+take precedence. Locks do not freeze dimensions or a parent group's position.
+Duplicate or missing part IDs, unknown state versions and invalid geometry fail
+with an error. Stale state entries for deleted parts disappear on the next save.
+
+`--width` sets the intended display width (160–10000 pixels; default 960).
+`report.json` includes `display`: font em after submitted SVG transforms and
+viewport scaling, the smallest lines, and a recommended width against a 12px
+compressed-em design target. This measures size, not glyph ink, contrast, clipping
+or font fallback. Partial observations remain explicitly partial.
+
+Exit 0 means artifacts were generated, not that every visual issue is solved.
+Inspect the report and actual SVG. Bounded search may leave defects in crowded,
+constrained or complex graphs. Exit 1 means parsing, validation, state or I/O failed.
+The Go entry point is `DesignScene(doc, DesignOptions{Previous: &state})`; the MCP
+tool is `iso_design` with the previous `layout_state` passed as `previous`.
+The browser playground uses the same engine and exports a Project JSON containing
+source and layout state; opening that file restores its composition.
+
 ### `isotopo render` — produce SVG + embed assets
 
 ```
@@ -5576,6 +5662,7 @@ Emits a JSON document describing the live feature contract, including:
 | Key | Contents |
 |---|---|
 | `version` | capability contract version (not the CLI release version) |
+| `workflows` | high-level CLI/MCP/Go entry points, design profile and state version |
 | `inputs` | accepted file extensions and what they mean |
 | `layouts` | layout engines for `.d2` |
 | `shapes` | every shape name and its aliases |
@@ -5853,7 +5940,7 @@ their records; the scene and report returned together share the label slice.
 
 ### Observe content fitting
 
-`ContentFits(doc)` observes the final top-face content layout after resolving
+`ContentFits(doc)` observes the final supported face content layout after resolving
 layout, groups, replicas, style, wrapping and row/column selection. It returns
 deterministically ordered `ContentFitObservation` records without mutating
 the input. `Path` locates the authored part when its ID is unambiguous;
@@ -5864,7 +5951,12 @@ back to the owning node path and do not imply an automatic source patch.
 Each record's `Fit` has status `estimated-fit`, `estimated-overflow`,
 `unsupported`, or `empty`. Empty observations are omitted from `ContentFits`.
 The fit describes the preferred padding and supported ink-separation budgets
-in local face coordinates.
+in local face coordinates. Structured box bodies add `face: "right"`;
+tables add `face: "top.cell[n]"` observations in row-major order. The ordinary
+top observation contains the complete title/table. Each cell is also checked
+against its own padding, so text cannot pass only by fitting the larger face.
+Table gaps are checked in two dimensions; adjacent columns are not mistaken
+for vertically overlapping lines.
 `Items` contain final text, font size, text/image viewport bounds,
 and overflow on the left, top, right and bottom. `Manual` identifies retained
 authored icon placement. A budget violation can mean insufficient padding
@@ -6780,6 +6872,59 @@ effects:
   noise on the faces (the "print / risograph" texture). Intensity
   0..1; ~0.4–0.5 keeps dark fills dark. Box, rounded box, cylinder.
 
+### `faces`: reusable surface components
+
+`style.faces` maps a face name to a fill, layered strokes and optional
+`details`. Put reusable designs in `theme.shapes` or `theme.presets`; individual
+nodes can override them. A face entry replaces the inherited entry for that
+face, including its detail list. `"*"` supplies a fallback for unnamed faces;
+`top: {}` can deliberately leave the top undecorated.
+
+```yaml
+theme:
+  use: technical
+  presets:
+    controller:
+      effects: {cornerRadius: 6, faceSplit: true}
+      faces:
+        left:
+          details:
+            - {kind: slots, x: 0.12, y: 0.2, w: 0.7, h: 0.6, count: 3, fill: "#617A64"}
+        right:
+          details:
+            - {kind: indicator, x: 0.75, y: 0.3, w: 0.1, h: 0.4, fill: "#516E48"}
+nodes:
+  controller: {shape: rectangle, label: Controller, preset: controller}
+```
+
+| Component | Purpose |
+| --- | --- |
+| `inset` | An optional rounded panel with fill and outline |
+| `divider` | A line through the vertical center of its region |
+| `slots` | Repeated recessed strips; `count` defaults to 3, maximum 32 |
+| `indicator` | An elliptical status or connector mark |
+
+`x`, `y`, `w`, `h` use normalized coordinates on the face; `x+w` and `y+h`
+must stay within 1. `w` and `h` must be positive. `radius` is 0–0.5 of the
+smaller component dimension. `fill` and `stroke` default to `none`;
+`strokeWidth: 0` uses the default 1-unit width. These components resize with
+the node and are clipped to its actual surface. They add no hit targets and
+do not change connector anchors, layout bounds or source coordinates.
+
+Supported faces are `top/left/right` on boxes and cylinders and `top/sideN`
+on triangular, hexagonal and octagonal prisms. Rounded box side details need
+`effects.faceSplit: true`. Cylinder wall components follow the curved rim;
+their horizontal coordinate measures angular distance across each visible
+half. Other shapes report an unsupported-surface warning. Wireframe boxes
+and prisms omit details; cylinders retain their existing filled rendering.
+The node's label and icon are drawn above the details: leave a quiet content
+area instead of placing strong marks underneath text.
+
+The `technical` theme demonstrates matte materials, type-specific proportions,
+curved storage bands and inset service panels. It includes `instrument`,
+`compute`, `planned` and `emphasis` presets. A status mark is decorative;
+include its meaning in a label or legend when conveying architecture state.
+
 ## The Theme block
 
 A `Theme` is a `Style` plus optional per-shape-type overrides:
@@ -6801,6 +6946,33 @@ theme:
       palette: {top: "#FFFFFF", left: "#A5B8DC", right: "#C2CFE6"}
       stroke:  {color: "#5E6791"}
 ```
+
+Long code identifiers can wrap at CamelCase/acronym and underscore/hyphen
+boundaries without inserting spaces or dropping characters. Ordinary words and
+Unicode grapheme clusters keep their existing wrapping behavior.
+
+### Geometry defaults by family
+
+`theme.shapeGeoms` specifies dimensions by exact shape name. For example:
+
+```yaml
+theme:
+  shapeGeoms:
+    rectangle: {w: 168, d: 104, h: 18}
+    cylinder: {w: 120, d: 120, h: 64}
+```
+
+An authored node `geom` wins as a whole, followed by a matching `roleGeoms`
+entry, then `shapeGeoms`. Shape defaults are minimum dimensions: when a node
+has no authored geometry, the engine measures its label, icon, and structured content with the same
+layout used by SVG and expands the face if required to retain the configured
+font size. It chooses a compact result from a bounded set up to four times each
+base dimension. Body rows may also increase depth and height without shrinking
+their text; infeasible content remains visible to quality reports. Explicit
+role geometry and authored dimensions remain fixed. Container dimensions remain
+content-driven. Newly
+added nodes inherit the same proportions without copying coordinates or
+material settings. Documents without `shapeGeoms` retain their existing sizing.
 
 ## Three-layer cascade
 
@@ -6980,6 +7152,51 @@ nodes:
 A non-composite Node (just `shape: cylinder` etc.) renders a single
 iso element — convenient for sticker-sheet style outputs.
 
+Group captions use the resolved theme font, size and weight for both substrate
+reservation and drawing. Explicit newlines reserve a multiline front strip;
+long captions can widen an automatically sized substrate. Explicit `geom`
+remains an authored constraint. Bound Source Sans Pro captions embed the exact
+measured font; unsupported scripts and custom fonts use estimated bounds.
+
+## Structured node content
+
+Box-family nodes (including `rectangle`, `class`, `code`, and `sql-table`)
+can carry structured information. A title occupies the top face; body rows
+occupy the right face. A table occupies the top face below its title. Rounded
+corners retain both and clip ink to the real face.
+
+```yaml
+theme: {use: technical}
+nodes:
+  service:
+    shape: rectangle
+    content:
+      header: Order service
+      rows: [POST /orders, Publishes OrderCreated, 'Owner: Commerce']
+```
+
+`content.header` replaces the box's `label`. Use `rows` with optional
+`rowColors`, or `cells` with optional `cellColors` (`[row][column]`), or both:
+
+```yaml
+content:
+  header: Order schema
+  cells: [[Column, Type], [order_id, uuid], [status, string]]
+  cellColors: [['#DCE4D6', '#DCE4D6']]
+```
+
+Rows wrap at the body font size (85% of the title size, regular weight).
+Cells use regular weight at the configured size. Ragged tables retain empty
+column tracks. With inherited `theme.shapeGeoms`, measurement precedes layout:
+the body can grow deeper/taller and the top can expand to preserve text size.
+Explicit `geom` or `roleGeoms` remain fixed. Tables in fixed geometry can shrink
+their text; side rows remain at their requested size and report overflow.
+`ContentFits` identifies the right face and individual top cells. Unsupported
+shapes report a validation warning for rows/cells instead of promising a table.
+Decorative face details are independent: leave their content regions clear.
+
+See the generated [structured-node example](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/structured-nodes/input.yaml).
+
 ## CompositePart
 
 One entry inside `nodes.scene.parts`:
@@ -7093,6 +7310,13 @@ so its `geom.w/d` may be omitted:
 | `gap` | space between children, in cells (default 1) |
 | `padding` | content inset from the container edge, in cells (defaults to gap) |
 | `align` | cross-axis alignment within each track (default center) |
+
+Ring layout measures every child's footprint and expands its radius when needed
+to keep both the hub and neighbouring satellites separated by `gap`. Adding or
+resizing children recalculates that radius; it does not preserve their previous
+absolute positions. Explicit offsets remain additive fine-tuning and can override
+the automatic clearance. This spacing is measured in the world plane; review the
+final isometric view for projected text and body visibility.
 
 ### `group` — labeled translucent container
 
@@ -8264,6 +8488,14 @@ Source: https://iso-topology.mintlify.site/zh/guides/build
 
 D2 适合简洁关系图；YAML 适合 Agent 修复和 Studio 编辑；JSON 适合程序生成。
 
+新图优先使用 `isotopo design input.yaml out` 或 MCP `iso_design`：只描述组件和关系，由引擎测量内容并比较实际布线后的布局。将生成的 `project.isotopo.json` 用 `isotopo serve out/project.isotopo.json` 打开，可保留布局状态、撤销和重开结果。
+
+![默认设计流程生成的等距图](/assets/default-design.svg)
+
+[完整尺寸](/assets/default-design.svg) · [完整图源](/assets/default-design.yaml)。图源没有手写坐标、尺寸或主题。
+
+[节点家族](/assets/node-design-system.svg)和[结构化节点](/assets/structured-nodes.svg)展示可复用的材质、面细节、标题、正文与表格。窄屏为概览；细读请打开完整 SVG。
+
 ## 从完整 YAML 开始
 
 下载[三节点示例](/assets/first-diagram.yaml)，保存为 `input.yaml`：
@@ -8275,7 +8507,7 @@ isotopo serve input.yaml
 
 修改一个标签，确认图更新和源文件保存，再逐步增加复杂度。
 
-文档样例统一展示等距图。全部 20 张维护样例已使用 [v0.17.2](https://github.com/NexusFox88/iso-topology/releases/tag/v0.17.2) 重新生成并校验；可在[样例库](/gallery)查看成图，在[图源记录](/assets/diagrams.json)核对源文件与图片的哈希。
+文档样例统一展示等距图。全部 23 张维护样例由仓库源码生成并校验；可在[样例库](/gallery)查看成图，在[图源记录](/assets/diagrams.json)核对源文件与图片的哈希。开发预览可能包含最新发行版之后的改动。
 
 ## 选择布局
 
@@ -8295,7 +8527,7 @@ isotopo serve input.yaml
 
 同一高度、使用自动端点的 `orthogonal` 连线会优先尝试畅通的直线或单次转弯路径，并检查等距投影中的实际组件轮廓和其他连线。无需手动添加路径点来启用；[微服务示例](/examples/microservices)展示了未修改 D2 图源的默认结果。显式端口、连接面、弯折和路径点仍保留作者意图，跨高度连线保留升降段。
 
-主题统一默认颜色与文字；preset 复用重复组件风格。选择一个强调色和一个视觉核心，不要让每个节点都发光。长文字使用注释或屏幕方向标签。
+主题统一默认颜色与文字；preset 复用重复组件风格。用轮廓、比例、面分区和克制的色彩表达真实差异；同级节点保持同等视觉权重，避免装饰性发光。长文字使用注释或屏幕方向标签。
 
 ## 检查后再发布
 
@@ -8745,15 +8977,28 @@ isotopo serve input.yaml
 
 打开命令打印的 URL。D2 和 JSON 可用于源码编辑与预览，但不能假定全部 YAML 画布操作都支持这两种格式。
 
+## 保留自动构图的项目模式
+
+```bash
+isotopo design architecture.yaml out
+isotopo serve out/project.isotopo.json
+```
+
+也可以打开浏览器 Playground 下载的 `.isotopo.json`。项目文件同时保存原始架构描述和布局状态；源码编辑器只显示架构，拖动节点把位置和锁写入独立状态，不会把其他节点固化成手写坐标。撤销、重做和重新打开会恢复对应的源码与位置。新增和复制节点继续使用自动排布与统一的节点比例。
+
+“重新构图”会重新安排未锁定节点；明确写在源码里的位置和已有锁仍然有效。俯视/等距切换只改变预览。“项目”下载源码与状态，“Source”只下载架构描述。无效源码或尚未渲染的新修改会暂停 SVG、PNG 和项目导出，避免误交付旧图。
+
+项目自动保存会在渲染成功后将源码和状态一起原子写入；错误源码保留在编辑器中，不覆盖上一份可用项目。YAML 支持完整画布操作；JSON/D2 可编辑源码和预览，不保证每个 YAML 编辑操作都支持它们。
+
 ## 自动保存
 
-serve 模式会将可解析的非空编辑自动保存到绑定的文件。Auto render 控制自动渲染，不控制保存。源码能解析不代表没有校验问题；图可能显示最后一次成功渲染的结果。
+直接 serve 普通源码文件时，可解析的非空编辑会自动保存到绑定文件。Auto render 控制自动渲染，不控制保存。源码能解析不代表没有校验问题；图可能显示最后一次成功渲染的结果。
 
 修改前保留副本或 Git 版本。外部 Agent 修改文件后，Studio 会在本地内容已同步时读取更新。避免两个写入者同时修改；这不是实时协同合并系统。
 
 ## 拖拽与布局
 
-拖动自动布局中的节点时，相关布局可能固化为显式坐标，以保持手工位置。撤销可恢复前一份源码；也可从 Git 恢复布局声明。后续新增节点不一定继续触发原来的自动排布。
+直接编辑普通源码文件时，拖动自动布局中的节点可能将相关布局固化为显式坐标，以保持手工位置。撤销可恢复前一份源码；也可从 Git 恢复布局声明。后续新增节点不一定继续触发原来的自动排布。
 
 悬停节点可查看端口，从一个端口拖到另一个端口即可创建连接。等距视图支持拖动可辨识的连线段；俯视图暂不支持线段拖动。
 

@@ -107,6 +107,51 @@ nodes:
 A non-composite Node (just `shape: cylinder` etc.) renders a single
 iso element — convenient for sticker-sheet style outputs.
 
+Group captions use the resolved theme font, size and weight for both substrate
+reservation and drawing. Explicit newlines reserve a multiline front strip;
+long captions can widen an automatically sized substrate. Explicit `geom`
+remains an authored constraint. Bound Source Sans Pro captions embed the exact
+measured font; unsupported scripts and custom fonts use estimated bounds.
+
+## Structured node content
+
+Box-family nodes (including `rectangle`, `class`, `code`, and `sql-table`)
+can carry structured information. A title occupies the top face; body rows
+occupy the right face. A table occupies the top face below its title. Rounded
+corners retain both and clip ink to the real face.
+
+```yaml
+theme: {use: technical}
+nodes:
+  service:
+    shape: rectangle
+    content:
+      header: Order service
+      rows: [POST /orders, Publishes OrderCreated, 'Owner: Commerce']
+```
+
+`content.header` replaces the box's `label`. Use `rows` with optional
+`rowColors`, or `cells` with optional `cellColors` (`[row][column]`), or both:
+
+```yaml
+content:
+  header: Order schema
+  cells: [[Column, Type], [order_id, uuid], [status, string]]
+  cellColors: [['#DCE4D6', '#DCE4D6']]
+```
+
+Rows wrap at the body font size (85% of the title size, regular weight).
+Cells use regular weight at the configured size. Ragged tables retain empty
+column tracks. With inherited `theme.shapeGeoms`, measurement precedes layout:
+the body can grow deeper/taller and the top can expand to preserve text size.
+Explicit `geom` or `roleGeoms` remain fixed. Tables in fixed geometry can shrink
+their text; side rows remain at their requested size and report overflow.
+`ContentFits` identifies the right face and individual top cells. Unsupported
+shapes report a validation warning for rows/cells instead of promising a table.
+Decorative face details are independent: leave their content regions clear.
+
+See the generated [structured-node example](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/structured-nodes/input.yaml).
+
 ## CompositePart
 
 One entry inside `nodes.scene.parts`:
@@ -220,6 +265,13 @@ so its `geom.w/d` may be omitted:
 | `gap` | space between children, in cells (default 1) |
 | `padding` | content inset from the container edge, in cells (defaults to gap) |
 | `align` | cross-axis alignment within each track (default center) |
+
+Ring layout measures every child's footprint and expands its radius when needed
+to keep both the hub and neighbouring satellites separated by `gap`. Adding or
+resizing children recalculates that radius; it does not preserve their previous
+absolute positions. Explicit offsets remain additive fine-tuning and can override
+the automatic clearance. This spacing is measured in the world plane; review the
+final isometric view for projected text and body visibility.
 
 ### `group` — labeled translucent container
 

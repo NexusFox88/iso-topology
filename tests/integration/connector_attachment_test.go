@@ -47,7 +47,8 @@ func TestConnectorAttachmentsMatchSubmittedEndpoints(t *testing.T) {
 			}
 		}
 	})
-	if count != 168 {
+	if count != 178 { // includes five edges in technical-system
+
 		t.Fatalf("unexpected endpoint corpus: %d", count)
 	}
 	t.Logf("submitted endpoint contracts: %d", count)

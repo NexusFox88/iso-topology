@@ -1181,6 +1181,16 @@ func removeKeyInRange(src string, start, end int, key string) string {
 // parts: list. In an auto-layout scene it joins the layout; otherwise it
 // lands near the origin and the user drags it.
 func AddPart(src string) (string, bool) {
+	return addPart(src, false)
+}
+
+// AddAutoPart leaves geometry to the theme and measured content, for the design
+// workflow. AddPart retains its established manually sized default.
+func AddAutoPart(src string) (string, bool) {
+	return addPart(src, true)
+}
+
+func addPart(src string, automatic bool) (string, bool) {
 	lines := strings.Split(src, "\n")
 	partsLine, partsIndent := -1, 0
 	re := regexp.MustCompile(`^( *)parts:\s*$`)
@@ -1198,6 +1208,9 @@ func AddPart(src string) (string, bool) {
 	newID := uniquePartID(src, "node")
 	nl := strings.Repeat(" ", itemIndent) +
 		fmt.Sprintf(`- { id: %s, shape: rectangle, geom: { w: 80, d: 80, h: 30 }, label: "New" }`, newID)
+	if automatic {
+		nl = strings.Repeat(" ", itemIndent) + fmt.Sprintf(`- { id: %s, shape: rectangle, label: "New" }`, newID)
+	}
 	out := append(append(append([]string{}, lines[:end]...), nl), lines[end:]...)
 	return strings.Join(out, "\n"), true
 }

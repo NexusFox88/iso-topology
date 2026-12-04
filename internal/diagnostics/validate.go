@@ -21,6 +21,8 @@ func Validate(doc *model.Document) []model.Issue {
 	var issues []model.Issue
 
 	issues = append(issues, themeRoleIssues(doc)...)
+	issues = append(issues, faceDetailIssues(doc)...)
+	issues = append(issues, structuredContentIssues(doc)...)
 
 	// Build the universe of valid ids (every CompositePart in every
 	// scene, including nested-in-groups). Connector and annotation

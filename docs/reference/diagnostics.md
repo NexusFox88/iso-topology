@@ -67,7 +67,7 @@ their records; the scene and report returned together share the label slice.
 
 ### Observe content fitting
 
-`ContentFits(doc)` observes the final top-face content layout after resolving
+`ContentFits(doc)` observes the final supported face content layout after resolving
 layout, groups, replicas, style, wrapping and row/column selection. It returns
 deterministically ordered `ContentFitObservation` records without mutating
 the input. `Path` locates the authored part when its ID is unambiguous;
@@ -78,7 +78,12 @@ back to the owning node path and do not imply an automatic source patch.
 Each record's `Fit` has status `estimated-fit`, `estimated-overflow`,
 `unsupported`, or `empty`. Empty observations are omitted from `ContentFits`.
 The fit describes the preferred padding and supported ink-separation budgets
-in local face coordinates.
+in local face coordinates. Structured box bodies add `face: "right"`;
+tables add `face: "top.cell[n]"` observations in row-major order. The ordinary
+top observation contains the complete title/table. Each cell is also checked
+against its own padding, so text cannot pass only by fitting the larger face.
+Table gaps are checked in two dimensions; adjacent columns are not mistaken
+for vertically overlapping lines.
 `Items` contain final text, font size, text/image viewport bounds,
 and overflow on the left, top, right and bottom. `Manual` identifies retained
 authored icon placement. A budget violation can mean insufficient padding

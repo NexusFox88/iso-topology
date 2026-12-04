@@ -28,6 +28,7 @@
         <button onclick="exportSVG()" data-i18n="exp_svg" data-i18n-title="t_exp_svg" title="download exactly what the canvas shows (last good render if the source is broken)">&#8595; SVG</button>
         <button onclick="exportPNG()" data-i18n="exp_png" data-i18n-title="t_exp_png" title="download the current render as PNG (2x)">&#8595; PNG</button>
         <button onclick="downloadCopy()" data-i18n="exp_yaml" data-i18n-title="t_exp_yaml" title="download the current source file">&#8595; Source</button>
+        <button id="projectexport" hidden onclick="downloadProject()" data-i18n="exp_project">↓ Project</button>
       </div>
       <button id="overwrite" onclick="overwriteFile()" data-i18n="overwrite" data-i18n-title="t_overwrite" title="Save the current source now; serve mode also saves automatically">Save now</button>
     </div>
@@ -42,6 +43,7 @@
   <div class="side" id="source-panel">
     <div class="toolbar">
       <button id="render" onclick="rerender()" data-i18n="render" data-i18n-title="t_render" title="Cmd/Ctrl+Enter">Render</button>
+      <button id="recompose" hidden onclick="rerender(true)" data-i18n="recompose">Recompose</button>
       <button id="viewtoggle" onclick="toggleView()" data-i18n-title="t_viewtoggle" title="switch between 2.5D isometric and flat top-down plan view (preview only — does not change the source)">◳ Iso</button>
       <label class="auto"><input type="checkbox" id="auto" checked><span data-i18n="auto">Auto render</span></label>
       <label class="auto" data-i18n-title="t_snap" title="snap dragged nodes to the grid"><input type="checkbox" id="snap"><span data-i18n="snap">Snap</span></label>

@@ -39,7 +39,12 @@ func TestIsoDocumentationRoutingBenchmarks(t *testing.T) {
 	if err = json.Unmarshal(data, &cases); err != nil {
 		t.Fatal(err)
 	}
-	var manifest struct{ Examples []struct{ Source string } }
+	var manifest struct {
+		Examples []struct {
+			Source string
+			Design bool
+		}
+	}
 	data, err = os.ReadFile("tools/gen-doc-images/manifest.json")
 	if err != nil {
 		t.Fatal(err)
@@ -67,6 +72,17 @@ func TestIsoDocumentationRoutingBenchmarks(t *testing.T) {
 			saved, _ := json.Marshal(doc)
 			svg, routes := iso.RenderWithRouteInfo(doc.Scene(), doc.Theme, doc.Canvas, doc.Annotations)
 			again, repeat := iso.RenderWithRouteInfo(doc.Scene(), doc.Theme, doc.Canvas, doc.Annotations)
+			if manifest.Examples[i].Design {
+				first, err := iso.DesignScene(doc, iso.DesignOptions{})
+				if err != nil {
+					t.Fatal(err)
+				}
+				second, err := iso.DesignScene(doc, iso.DesignOptions{})
+				if err != nil {
+					t.Fatal(err)
+				}
+				svg, routes, again, repeat = first.Scene.SVG, first.Scene.Routes, second.Scene.SVG, second.Scene.Routes
+			}
 			if svg != again || !reflect.DeepEqual(routes, repeat) {
 				t.Fatal("nondeterministic rendering")
 			}

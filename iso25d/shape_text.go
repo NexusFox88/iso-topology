@@ -7,7 +7,9 @@ import (
 	"github.com/NexusFox88/iso-topology/textmetrics"
 )
 
-func RenderIsoText(o IsoBoxOpts) string {
+func RenderIsoText(o IsoBoxOpts) string { return renderIsoText(o, nil) }
+
+func renderIsoText(o IsoBoxOpts, fonts fontResources) string {
 	text := strings.TrimSpace(o.Label)
 	if text == "" {
 		var sb strings.Builder
@@ -34,6 +36,11 @@ func RenderIsoText(o IsoBoxOpts) string {
 	m := o.Margin
 	if m <= 0 {
 		m = 12
+	}
+
+	o.Label, o.FontSize, o.FontFamily, o.FontWeight, o.FontColor, o.Margin = text, fontSize, fontFamily, fontWeight, fontColor, m
+	if b, ok := measuredIsoText(o); ok {
+		return renderMeasuredIsoText(o, b, fonts)
 	}
 
 	// Approximate text width: monospace fudge factor (Inter-ish)

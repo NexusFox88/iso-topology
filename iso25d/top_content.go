@@ -6,6 +6,8 @@ package iso25d
 import (
 	"math"
 	"strings"
+	"unicode"
+	"unicode/utf8"
 
 	"github.com/NexusFox88/iso-topology/textmetrics"
 	"github.com/rivo/uniseg"
@@ -87,6 +89,32 @@ func wrapWords(line string) []string {
 	return append(words, line[start:])
 }
 
+// identifierChunks exposes natural breaks in source-code labels without
+// inserting spaces or dropping delimiters. CamelCase, HTTPServer acronyms and
+// snake/kebab names stay recognizable; grapheme clusters remain atomic.
+func identifierChunks(word string) []string {
+	clusters := textClusters(word)
+	if len(clusters) < 2 {
+		return []string{word}
+	}
+	first := func(s string) rune { r, _ := utf8.DecodeRuneInString(s); return r }
+	var out []string
+	start := 0
+	for i := 1; i < len(clusters); i++ {
+		prev, cur := first(clusters[i-1]), first(clusters[i])
+		split := prev == '_' || prev == '-' || (unicode.IsUpper(cur) && (unicode.IsLower(prev) || unicode.IsDigit(prev)))
+		if i+1 < len(clusters) && unicode.IsUpper(prev) && unicode.IsUpper(cur) && unicode.IsLower(first(clusters[i+1])) {
+			split = true
+		}
+		if split {
+			out = append(out, strings.Join(clusters[start:i], ""))
+			start = i
+		}
+	}
+	out = append(out, strings.Join(clusters[start:], ""))
+	return out
+}
+
 // wrapLine greedily wraps one logical line to maxW at fs. Splits on spaces
 // when possible; an over-long word falls back to grapheme clusters. A single
 // cluster wider than maxW remains intact, even when it cannot fit. Never
@@ -140,7 +168,16 @@ func wrapLine(line string, fs, maxW float64, metrics ...textWidth) []string {
 		default:
 			// Emergency breaks must not split accents, emoji or joiners.
 			flush(false)
-			for _, cluster := range textClusters(word) {
+			chunks := identifierChunks(word)
+			var units []string
+			for _, chunk := range chunks {
+				if len(chunks) > 1 && lineWidth(chunk, fs) <= maxW {
+					units = append(units, chunk)
+				} else {
+					units = append(units, textClusters(chunk)...)
+				}
+			}
+			for _, cluster := range units {
 				width := lineWidth(cluster, fs)
 				nextW := curW + width
 				if len(metrics) > 0 && metrics[0] != nil {
@@ -204,7 +241,9 @@ func longestUnbreakable(lines []string, fs float64, metrics ...textWidth) float6
 					w = math.Max(w, lineWidth(cluster, fs))
 				}
 			} else {
-				w = math.Max(w, lineWidth(word, fs))
+				for _, chunk := range identifierChunks(word) {
+					w = math.Max(w, lineWidth(chunk, fs))
+				}
 			}
 		}
 	}

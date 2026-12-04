@@ -89,6 +89,20 @@ func overrideAlpha(base alphaRange, surfaces map[string]*FaceSurface, name strin
 func ShapePaint(shape string, o ConvertOpts, minAlpha float64) ProjectedPaint {
 	shape = strings.ToLower(strings.TrimSpace(shape))
 	out := ProjectedPaint{}
+	if supportsStructuredRows(shape) && (len(o.Rows) > 0 || len(o.Cells) > 0) {
+		out.Uncertain = true
+	}
+	// Details are clipped inside the existing body. Their extra paint does not
+	// enlarge docking geometry, but may add opaque ink to a transparent face.
+	// Coverage remains a conservative lower bound until detail ink is included.
+	if !o.Wireframe || shape == "cylinder" || shape == "queue" || shape == "stored_data" {
+		for _, surface := range o.FaceSurfaces {
+			if surface != nil && len(surface.Details) > 0 {
+				out.Uncertain = true
+				break
+			}
+		}
+	}
 	opacity := 1.0
 	// Preserve current renderer semantics: 0 is an unset sentinel, not an
 	// explicit transparent group. A presence-aware opacity API is separate work.
@@ -271,6 +285,8 @@ func ShapePaint(shape string, o ConvertOpts, minAlpha float64) ProjectedPaint {
 				if b.RightGradient != nil && strings.TrimSpace(b.RightGradient.From) != "" {
 					ra = gradientAlpha("", b.RightGradient)
 				}
+				la = overrideAlpha(la, b.FaceSurfaces, "left")
+				ra = overrideAlpha(ra, b.FaceSurfaces, "right")
 				lp, rp := band(front[:k+1]), band(front[k:])
 				if avgTopX(pts, front, 0, k) > avgTopX(pts, front, k, len(front)-1) {
 					lp, rp = rp, lp

@@ -1,0 +1,11 @@
+# Architecture only. Render with `isotopo design default-design.yaml out`.
+nodes:
+  scene:
+    shape: composite
+    parts:
+      - {id: client, shape: rectangle, label: Client}
+      - {id: api, shape: rectangle, label: Public API}
+      - {id: database, shape: cylinder, label: Database}
+    connectors:
+      - {from: client, to: api, routing: orthogonal}
+      - {from: api, to: database, routing: orthogonal}

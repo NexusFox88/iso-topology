@@ -41,6 +41,8 @@ if 'Apache License' not in license_text or 'Version 2.0, January 2004' not in li
 output.mkdir(parents=True)
 shutil.copyfile(Path(__file__).with_name('launcher.cjs'), output / 'launcher.cjs')
 shutil.copyfile(source / 'LICENSE', output / 'LICENSE')
+if (source / 'LICENSES').is_dir():
+    shutil.copytree(source / 'LICENSES', output / 'LICENSES')
 manifest = {
     'manifest_version': '0.3', 'name': 'iso-topology',
     'display_name': 'iso-topology', 'version': version,

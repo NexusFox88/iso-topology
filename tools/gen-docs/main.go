@@ -65,7 +65,7 @@ func writeLLMsTxt() error {
 	b.WriteString("# iso-topology\n\n")
 	fmt.Fprintf(&b, "> iso-topology is an open-source Go CLI and library that renders a small text DSL into design-grade 2.5D isometric SVG architecture diagrams. It is a diagram-as-code tool built agent-first: an LLM can discover the DSL (`isotopo capabilities`), validate documents before render (JSONPath-located issues with fix suggestions; exit codes 0 clean / 2 warnings / 3 errors), and produce deterministic, git-diffable SVG. Capabilities v%s: %d iso shapes, %d composition primitives, declarative layout/place positioning (no hand-computed coordinates), %d built-in icons including real brand logos.\n\n",
 		cap.Version, len(cap.Shapes), len(cap.Primitives), len(iso25d.IconCatalog()))
-	b.WriteString("Install: `go install github.com/NexusFox88/iso-topology/cmd/isotopo@main` — local SVG rendering in a Go binary. Inputs: `.yaml` (declarative composition), `.d2` (auto-layout), `.json`. The MCP server (`isotopo-mcp`) exposes seven tools: capabilities, validate, evaluate, repair, render, snapshot, and preview. SVG rendering runs locally; PNG/PDF export needs an external rasterizer. These docs track main; @latest selects a tagged release.\n\n")
+	b.WriteString("Install: `go install github.com/NexusFox88/iso-topology/cmd/isotopo@main` — local SVG rendering in a Go binary. Inputs: `.yaml` (declarative composition), `.d2` (auto-layout), `.json`. The MCP server (`isotopo-mcp`) exposes eight tools: capabilities, design, validate, evaluate, repair, render, snapshot, and preview. SVG rendering runs locally; PNG/PDF export needs an external rasterizer. These docs track main; @latest selects a tagged release.\n\n")
 
 	b.WriteString("Official documentation: https://iso-topology.mintlify.site/ — for setup, examples and current feature limits.\n\n")
 	b.WriteString("## Agent integration\n\n")
@@ -238,17 +238,24 @@ func renderMinimalTemplate(cap isotopo.Capabilities) string {
 	}
 
 	b.WriteString(`
+DESIGN WORKFLOW:
+- For new diagrams, use isotopo design or MCP iso_design. Describe stable
+  node IDs, shapes, labels, groups and all requested relationships. Omit
+  coordinates, geometry and theme unless explicitly required.
+- Save source and layout_state together. Pass previous for stable edits;
+  reflow explicitly recomposes unlocked nodes. Check final report and SVG.
+
 POSITIONING RULES:
-- NEVER hand-compute coordinates. Pick ONE anchor part per scene and
-  chain everything else off it with place; arrange container children
-  with layout. All gaps/padding are in CELLS (1 cell = gridStep).
+- Automatic layout handles ordinary scenes. For authored composition,
+  arrange container children with layout or sibling-relative place.
+  All layout gaps/padding are in CELLS (1 cell = gridStep).
 - A stair = each tile {rightOf: prev, inFrontOf: prev}. A dashboard
   grid = one group with layout {mode: grid}. Region substrates with
   layout or place children auto-size — omit their geom.w/d.
 - offset is a fine-tune delta on top of a solved position. Reach for
   it last, never as the primary mechanism.
-- Sizes stay explicit and semantic: hero parts big (geom 200+),
-  supporting tiles small (60-130).
+- Leave dimensions unset for content-driven family sizing. Explicit geometry
+  is a constraint. Peers should read as peers; no mandatory hero or glow.
 
 OUTPUT CONTRACT:
 - Emit exactly one fenced code block containing valid YAML (or .d2).
@@ -271,9 +278,10 @@ WHEN UNSURE:
   scene needs composition (groups, stairs, stacks, styled boards).
 - Default shapes: rectangle = compute, cylinder = data, person =
   human actor, cloud = external system.
-- Default canvas: {background: "#FAFBFC", grid: iso, gridColor: "#E2E6EE", gridStep: 40}.
-- Connectors: ALWAYS routing orthogonal — every segment must ride the
-  iso grid. Style async links with dash, never with bezier/straight.
+- Omit canvas/theme for the versioned design defaults. Use deliberate,
+  restrained styling when a custom visual language is needed.
+- Orthogonal routing is useful for iso-axis relationships. Preserve explicit
+  ports, waypoints and routing choices. Never remove an edge to improve a score.
 
 <TASK>
 {user's actual prompt here}
@@ -379,6 +387,10 @@ func writeCapabilitiesMarkdown() error {
 	b.WriteString("Generated from `CapabilityReport()`. Do not edit by hand — run\n")
 	b.WriteString("`go run ./tools/gen-docs` to regenerate after a code change.\n\n")
 	b.WriteString("Same content as `isotopo capabilities` JSON, but markdown for skim-reading.\n\n")
+	b.WriteString("## Design workflow\n\n")
+	for _, w := range cap.Workflows {
+		fmt.Fprintf(&b, "### %s\n\nCLI: `%s`; MCP: `%s`; Go: `%s`. Default profile: `%s`; layout state version: %d.\n\n%s\n\n", markdownProse(w.Name), w.CLI, w.MCP, w.Go, w.DefaultProfile, w.StateVersion, markdownProse(w.Description))
+	}
 
 	b.WriteString("## Input formats\n\nThe legacy `manual` layout category means authored composition, not a lack of automatic layout. YAML and JSON support container layouts and relative placement as well as explicit coordinates. The capability report version is separate from the CLI release version.\n\n")
 	b.WriteString("| Extension | Layout | Description |\n|---|---|---|\n")
@@ -519,10 +531,14 @@ func themeSchema() map[string]any {
 		"type":        "object",
 		"description": "Document-wide default Style plus optional per-shape-type overrides.",
 		"properties": map[string]any{
-			"palette": styleBlockSchema("Face fills (top/left/right), each optionally a {from, to, dir} gradient via topGradient/leftGradient/rightGradient.", []string{"top", "left", "right", "topGradient", "leftGradient", "rightGradient"}),
-			"stroke":  styleBlockSchema("Silhouette stroke.", []string{"color", "width", "dash"}),
-			"text":    styleBlockSchema("Label typography.", []string{"family", "size", "weight", "color", "orient", "boxBg", "boxBorder"}),
-			"effects": styleBlockSchema("Visual modifiers. dropShadow {dx, dy, blur, color}; backglow {color, radius, opacity}; pattern {kind, color, spacing, angle}; wireframe (bool, line-art); grain {intensity, scale} (film-grain noise); faceSplit (bool — rounded boxes only: shade left/right faces independently, needs cornerRadius>0).", []string{"opacity", "margin", "cornerRadius", "dropShadow", "backglow", "pattern", "wireframe", "grain", "faceSplit"}),
+			"palette":    styleBlockSchema("Face fills (top/left/right), each optionally a {from, to, dir} gradient via topGradient/leftGradient/rightGradient.", []string{"top", "left", "right", "topGradient", "leftGradient", "rightGradient"}),
+			"use":        map[string]any{"type": "string", "enum": isotopo.ThemeNames(), "description": "Built-in art direction layered below authored theme values."},
+			"roles":      map[string]any{"type": "object", "additionalProperties": styleSchema()},
+			"roleGeoms":  map[string]any{"type": "object", "additionalProperties": geomSchema()},
+			"shapeGeoms": map[string]any{"type": "object", "additionalProperties": geomSchema(), "description": "Geometry defaults per exact shape name. Authored node geometry and roleGeoms win; container sizes remain content-driven."},
+			"stroke":     styleBlockSchema("Silhouette stroke.", []string{"color", "width", "dash"}),
+			"text":       styleBlockSchema("Label typography.", []string{"family", "size", "weight", "color", "orient", "boxBg", "boxBorder"}),
+			"effects":    styleBlockSchema("Visual modifiers. dropShadow {dx, dy, blur, color}; backglow {color, radius, opacity}; pattern {kind, color, spacing, angle}; wireframe (bool, line-art); grain {intensity, scale} (film-grain noise); faceSplit (bool — rounded boxes only: shade left/right faces independently, needs cornerRadius>0).", []string{"opacity", "margin", "cornerRadius", "dropShadow", "backglow", "pattern", "wireframe", "grain", "faceSplit"}),
 			"shapes": map[string]any{
 				"type":                 "object",
 				"description":          "Per-shape-type Style overrides. Keys are iso shape names (rectangle, cylinder, …).",
@@ -552,14 +568,42 @@ func styleBlockSchema(desc string, fields []string) map[string]any {
 func styleSchema() map[string]any {
 	return map[string]any{
 		"type":        "object",
-		"description": "Style block (Palette, Stroke, Text, Effects).",
+		"description": "Style block (Palette, Stroke, Text, Effects, Faces).",
 		"properties": map[string]any{
 			"palette": map[string]any{"type": "object"},
 			"stroke":  map[string]any{"type": "object"},
 			"text":    map[string]any{"type": "object"},
 			"effects": map[string]any{"type": "object"},
+			"faces":   faceStylesSchema(),
 		},
 	}
+}
+
+// Face components are normalized to the node surface, not SVG pixels.
+func faceStylesSchema() map[string]any {
+	unit := func() map[string]any { return map[string]any{"type": "number", "minimum": 0, "maximum": 1} }
+	detail := map[string]any{
+		"type": "object", "additionalProperties": false,
+		"required": []string{"kind", "w", "h"},
+		"properties": map[string]any{
+			"kind": map[string]any{"type": "string", "enum": []string{"inset", "divider", "slots", "indicator"}},
+			"x":    unit(), "y": unit(),
+			"w":    map[string]any{"type": "number", "exclusiveMinimum": 0, "maximum": 1},
+			"h":    map[string]any{"type": "number", "exclusiveMinimum": 0, "maximum": 1},
+			"fill": map[string]any{"type": "string"}, "stroke": map[string]any{"type": "string"},
+			"strokeWidth": map[string]any{"type": "number", "minimum": 0},
+			"radius":      map[string]any{"type": "number", "minimum": 0, "maximum": .5},
+			"count":       map[string]any{"type": "integer", "minimum": 0, "maximum": 32},
+		},
+		"description": "Procedural face decoration. x+w and y+h must not exceed 1. Clipped to the actual face; does not change geometry or ports. Count defaults to 3 for slots. Zero strokeWidth uses 1; omit stroke to disable it.",
+	}
+	return map[string]any{"type": "object", "additionalProperties": map[string]any{
+		"type": "object", "properties": map[string]any{
+			"fill":    map[string]any{"type": "object"},
+			"strokes": map[string]any{"type": "array", "items": map[string]any{"type": "object"}},
+			"details": map[string]any{"type": "array", "items": detail},
+		},
+	}}
 }
 
 func nodesMapSchema(shapeEnum []string) map[string]any {
@@ -568,6 +612,14 @@ func nodesMapSchema(shapeEnum []string) map[string]any {
 		"description":          "Map of node id → Node. The 'scene' node (or the single node if there's only one) is treated as the topology root and picks up Canvas + Annotations.",
 		"additionalProperties": nodeSchema(shapeEnum),
 	}
+}
+
+func contentSchema() map[string]any {
+	strings := map[string]any{"type": "array", "items": map[string]any{"type": "string"}}
+	grid := map[string]any{"type": "array", "items": strings}
+	return map[string]any{"type": "object", "additionalProperties": false, "description": "Structured box-family content. Header replaces the top label; rows occupy the right face; cells form a top-face grid below the header. Authored dimensions remain fixed; inherited shapeGeoms can grow.", "properties": map[string]any{
+		"header": map[string]any{"type": "string"}, "rows": strings, "rowColors": strings, "cells": grid, "cellColors": grid,
+	}}
 }
 
 func nodeSchema(shapeEnum []string) map[string]any {
@@ -581,7 +633,7 @@ func nodeSchema(shapeEnum []string) map[string]any {
 			"preset":     map[string]any{"type": "string", "description": "Name of a theme.presets entry to merge under this node's style."},
 			"label":      map[string]any{"type": "string"},
 			"icon":       map[string]any{"type": "string"},
-			"content":    map[string]any{"type": "object"},
+			"content":    contentSchema(),
 			"parts":      map[string]any{"type": "array", "items": compositePartSchema(shapeEnum), "description": "Children — only consulted when shape == composite or group."},
 			"connectors": map[string]any{"type": "array", "items": connectorSchema(), "description": "Directed lines between parts (composite only)."},
 			"gridStep":   map[string]any{"type": "number", "description": "Iso grid step for fossflow-style position: {i, j} placement; also the layout/place cell size."},
@@ -602,7 +654,7 @@ func compositePartSchema(shapeEnum []string) map[string]any {
 			"preset":   map[string]any{"type": "string", "description": "Name of a theme.presets entry to merge under this part's style."},
 			"label":    map[string]any{"type": "string"},
 			"icon":     map[string]any{"type": "string"},
-			"content":  map[string]any{"type": "object"},
+			"content":  contentSchema(),
 			"offset":   worldPointSchema(),
 			"position": map[string]any{"type": "object", "properties": map[string]any{"i": map[string]any{"type": "integer"}, "j": map[string]any{"type": "integer"}}},
 			"stack":    stackSchema(),
