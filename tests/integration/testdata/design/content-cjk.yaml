@@ -1,0 +1,16 @@
+nodes:
+  scene:
+    shape: composite
+    parts:
+      - id: api
+        shape: rectangle
+        content:
+          header: 订单服务
+          rows: [创建订单并校验库存, 发布订单创建事件, '负责人：交易平台']
+      - id: jobs
+        shape: rectangle
+        content:
+          header: 履约任务
+          rows: [处理待发货订单, 失败任务延迟重试]
+    connectors:
+      - {from: api, to: jobs, routing: orthogonal}

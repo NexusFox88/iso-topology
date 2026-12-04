@@ -1,0 +1,16 @@
+nodes:
+  scene:
+    shape: composite
+    parts:
+      - id: reconciliation
+        shape: rectangle
+        content:
+          header: Regional inventory reconciliation service
+          rows:
+            - Synchronizes warehouse reservation records
+            - Replays delayed stock adjustment messages
+      - id: warehouse
+        shape: cylinder
+        label: "Warehouse\nPostgreSQL"
+    connectors:
+      - {from: reconciliation, to: warehouse, routing: orthogonal}

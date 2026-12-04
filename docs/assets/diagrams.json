@@ -190,9 +190,9 @@
   },
   {
     "source": "samples/topology/structured-nodes/input.yaml",
-    "source_sha256": "95ab6a2fc51df9b24151e52c0811abf366078f785ce1fbd40c17f43fdef7d9b6",
+    "source_sha256": "38d28aa8cc9d2b616e8e7d09663cd289756577e15c1d0f6d80584ddb985b30ed",
     "files_sha256": {
-      "docs/assets/structured-nodes.svg": "326e5aa2921016842c49e3efcd7b41ee7b9d73c0bb2c545eeb4e14766bdbf327"
+      "docs/assets/structured-nodes.svg": "73fd7a6c515b5ee0a65131750eb06b2a7091a89c1409f6fac2f941da731794b5"
     },
     "connectors": 0
   },
@@ -212,6 +212,22 @@
       "docs/assets/readme-starter.svg": "bb92946a1e6580c54cf486912c73bd18c9e8e66e01437f4d3b935290ef2b8d7f"
     },
     "connectors": 2
+  },
+  {
+    "source": "docs/assets/content-services.yaml",
+    "source_sha256": "75b0ee6fd3ffcf562ec4be8b2e2ccf6bb40aa690332ac033aa6d228b51464bbd",
+    "files_sha256": {
+      "docs/assets/content-services.svg": "599bb7f3cfdaf9b8cc6dab6052092118d887a8c001193ef442c3af38f19ac6df"
+    },
+    "connectors": 1
+  },
+  {
+    "source": "docs/assets/content-table.yaml",
+    "source_sha256": "2a2ab03437a12260a1fd5f97ed7a656df3ba37b0132a6de2aa83c353f81a3189",
+    "files_sha256": {
+      "docs/assets/content-table.svg": "7a98204a2caf01d15ba002f46691ea27f9cfe6ea4c2853e687fcf16f7d55ed5b"
+    },
+    "connectors": 1
   },
   {
     "source": "docs/assets/service-with-cache.yaml",

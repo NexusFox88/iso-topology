@@ -12,14 +12,14 @@ import (
 func TestDesignToolParityAndStateHandoff(t *testing.T) {
 	source := "# preserve\nnodes:\n  scene:\n    shape: composite\n    parts:\n      - {id: api, shape: rectangle, label: API}\n      - {id: db, shape: cylinder, label: Database}\n    connectors: [{from: api, to: db, routing: orthogonal}]\n"
 	doc, _ := iso.ParseYAML([]byte(source))
-	direct, err := iso.DesignScene(doc, iso.DesignOptions{})
+	direct, err := iso.DesignScene(doc, iso.DesignOptions{Purpose: "explanation"})
 	if err != nil {
 		t.Fatal(err)
 	}
 	var previous *iso.LayoutState
 	for i := 0; i < 2; i++ {
 		out := t.TempDir()
-		args, _ := json.Marshal(map[string]any{"dsl": source, "output_dir": out, "previous": previous})
+		args, _ := json.Marshal(map[string]any{"dsl": source, "output_dir": out, "previous": previous, "purpose": "explanation"})
 		text, failed := callTool("iso_design", args)
 		if failed {
 			t.Fatal(text)
@@ -30,6 +30,9 @@ func TestDesignToolParityAndStateHandoff(t *testing.T) {
 		}
 		if err := json.Unmarshal([]byte(text), &result); err != nil {
 			t.Fatal(err)
+		}
+		if result.State.Purpose != "explanation" || result.State.DisplayWidth != 1280 {
+			t.Fatal("MCP lost purpose")
 		}
 		if result.Movement != 0 || len(result.State.Positions) != 2 {
 			t.Fatal("MCP lost stable state")

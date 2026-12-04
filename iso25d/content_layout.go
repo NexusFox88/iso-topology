@@ -12,6 +12,7 @@ import (
 // and projected content observation. Text Y is the SVG y before dy=.35em.
 type contentPlacement struct {
 	Text                 string
+	Weight               string
 	X, Y, W, H, FontSize float64
 	Font                 *textmetrics.BuiltinFont
 	Icon                 bool
@@ -276,7 +277,13 @@ func ShapeContent(shape string, o ConvertOpts) ProjectedContent {
 				add(contentPlacement{Text: b.Label, FontSize: b.FontSize}, sx, sy, true, .35, textmetrics.NarrowTopFace, "middle")
 			}
 		default:
-			if supportsStructuredRows(shape) && hasStructuredCells(b) {
+			if supportsStructuredRows(shape) && b.ContentLayout == "panel" && (len(b.Rows) > 0 || hasStructuredCells(b)) {
+				panel := layoutContentPanel(b)
+				out.Fit = measureContentWithGaps(w, d, panel.Items, b.Icon != "" && (b.IconAnchor != "" || b.IconOffX != 0 || b.IconOffY != 0), fillAlpha(b.FontColor).hi > 0, "start", gridInkGaps)
+				for _, p := range panel.Items {
+					add(p, 0, -h, true, .35, textmetrics.NarrowTopFace, "start")
+				}
+			} else if supportsStructuredRows(shape) && hasStructuredCells(b) {
 				table := layoutStructuredCells(b)
 				items := append([]contentPlacement(nil), table.Header...)
 				for i, cell := range table.Cells {
@@ -305,7 +312,7 @@ func ShapeContent(shape string, o ConvertOpts) ProjectedContent {
 			}
 		}
 	}
-	if supportsStructuredRows(shape) && len(o.Rows) > 0 {
+	if supportsStructuredRows(shape) && len(o.Rows) > 0 && o.ContentLayout != "panel" {
 		b := DefaultIsoBox()
 		applyBox(o, &b)
 		b.Width, b.Depth, b.Height = w, d, h

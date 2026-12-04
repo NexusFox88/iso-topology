@@ -13,6 +13,7 @@ const maxSource = 64 * 1024
 var externalAsset = regexp.MustCompile(`(?i)(https?://|file:|javascript:|data:)`)
 
 type request struct {
+	Purpose  string           `json:"purpose,omitempty"`
 	Source   string           `json:"source"`
 	Op       *iso.EditOp      `json:"op,omitempty"`
 	Previous *iso.LayoutState `json:"previous,omitempty"`
@@ -20,8 +21,9 @@ type request struct {
 	Width    float64          `json:"width,omitempty"`
 }
 type node struct {
-	ID    string `json:"id"`
-	Label string `json:"label"`
+	LabelField string `json:"label_field,omitempty"`
+	ID         string `json:"id"`
+	Label      string `json:"label"`
 }
 type response struct {
 	Source string            `json:"source"`
@@ -102,7 +104,7 @@ func process(raw string) (result response) {
 			return
 		}
 	}
-	designed, err := iso.DesignScene(doc, iso.DesignOptions{Previous: req.Previous, Reflow: req.Reflow, Width: req.Width})
+	designed, err := iso.DesignScene(doc, iso.DesignOptions{Previous: req.Previous, Reflow: req.Reflow, Width: req.Width, Purpose: req.Purpose})
 	if err != nil {
 		result.Error = err.Error()
 		return
@@ -118,6 +120,7 @@ func process(raw string) (result response) {
 	result.Source = string(src)
 	for _, id := range iso.PartIDs(doc) {
 		label := id
+		labelField := "label"
 		fields, e := iso.Fields("yaml", src, "node", id, 0)
 		if e == nil {
 			for _, f := range fields {
@@ -125,8 +128,14 @@ func process(raw string) (result response) {
 					label = f.Value
 				}
 			}
+			for _, f := range fields {
+				if f.Path == "content.header" && f.Value != "" {
+					label = f.Value
+					labelField = "content.header"
+				}
+			}
 		}
-		result.Nodes = append(result.Nodes, node{ID: id, Label: label})
+		result.Nodes = append(result.Nodes, node{ID: id, Label: label, LabelField: labelField})
 	}
 	return
 }

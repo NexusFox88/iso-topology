@@ -14,11 +14,22 @@ import (
 // Family dimensions are a minimum; content can expand them before layout sees
 // the node. The bounded search avoids inventing a second font/wrapping engine.
 func growFamilyGeometry(n *model.Node, theme *model.Theme) {
+	growFamilyGeometryForReading(n, theme, false)
+}
+
+func growFamilyGeometryForReading(n *model.Node, theme *model.Theme, preserveWords bool) {
 	if n.Geom == nil || theme.ShapeGeoms[n.Shape] == nil || (strings.TrimSpace(n.Label) == "" && n.Icon == "" && n.Content == nil) {
 		return
 	}
 	eff := ResolveStyleWithRole(theme, n.Shape, n.Role, n.Preset, n.Style)
 	shape, o := Flatten(n, theme)
+	if n.Content != nil && n.Content.Layout == "panel" && (len(n.Content.Rows) > 0 || len(n.Content.Cells) > 0) && BoxFamilyShape(shape) {
+		if o.Icon != "" && (o.IconAnchor != "" || o.IconOffX != 0 || o.IconOffY != 0) {
+			return
+		}
+		n.Geom.W, n.Geom.D = iso25d.ContentPanelSize(o)
+		return
+	}
 	if n.Content != nil && len(n.Content.Rows) > 0 && BoxFamilyShape(shape) {
 		depth, height := iso25d.StructuredContentSize(o)
 		if depth > n.Geom.D {
@@ -42,6 +53,9 @@ func growFamilyGeometry(n *model.Node, theme *model.Theme) {
 		return
 	}
 	fits := func(c iso25d.ProjectedContent) bool {
+		if preserveWords && fragmentedTitle(n, c) {
+			return false
+		}
 		if c.Fit.Status != "estimated-fit" && c.Fit.Status != "empty" {
 			return false
 		}
@@ -97,4 +111,37 @@ func growFamilyGeometry(n *model.Node, theme *model.Theme) {
 	}
 	// Infeasible content keeps the family's existing geometry and is exposed
 	// by the shared content/legibility reports. Never allocate unbounded space.
+}
+
+// A short identifier such as PostgreSQL should not become Postgre / SQL
+// merely because both fragments fit. This preference is design-only. Explicit
+// newlines remain authoritative and non-Latin word breaking stays estimated.
+func fragmentedTitle(n *model.Node, c iso25d.ProjectedContent) bool {
+	title := n.Label
+	if n.Content != nil && n.Content.Header != "" {
+		title = n.Content.Header
+	}
+	var rendered []string
+	for _, item := range c.Fit.Items {
+		if item.Kind == "text" {
+			rendered = append(rendered, item.Text)
+		}
+	}
+	joined := strings.Join(rendered, " ")
+	for _, word := range strings.Fields(title) {
+		if len(word) > 48 {
+			continue
+		}
+		ascii := true
+		for _, r := range word {
+			if r > 127 {
+				ascii = false
+				break
+			}
+		}
+		if ascii && !strings.Contains(joined, word) {
+			return true
+		}
+	}
+	return false
 }

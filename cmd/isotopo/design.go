@@ -18,7 +18,8 @@ import (
 func designCommand(args []string) error {
 	fs := flag.NewFlagSet("design", flag.ContinueOnError)
 	statePath := fs.String("state", "", "previous layout-state.json; saved separately from source")
-	width := fs.Float64("width", 960, "intended display width in pixels (160–10000)")
+	width := fs.Float64("width", 0, "intended display width in pixels (160–10000)")
+	purpose := fs.String("purpose", "", "overview, explanation or deployment; retained in saved projects")
 	reflow := fs.Bool("reflow", false, "recompose unlocked nodes")
 	if err := fs.Parse(args); err != nil {
 		return err
@@ -38,7 +39,7 @@ func designCommand(args []string) error {
 		return err
 	}
 	lang, ext := classifyInput(in)
-	opts := isotopo.DesignOptions{Width: *width, Reflow: *reflow}
+	opts := isotopo.DesignOptions{Width: *width, Reflow: *reflow, Purpose: *purpose}
 	if strings.HasSuffix(strings.ToLower(in), ".isotopo.json") {
 		project, err := isotopo.ParseDesignProject(data)
 		if err != nil {

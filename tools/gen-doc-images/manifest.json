@@ -165,6 +165,18 @@
       "design": true
     },
     {
+      "source": "docs/assets/content-services.yaml",
+      "svg": "docs/assets/content-services.svg",
+      "design": true,
+      "png": []
+    },
+    {
+      "source": "docs/assets/content-table.yaml",
+      "svg": "docs/assets/content-table.svg",
+      "design": true,
+      "png": []
+    },
+    {
       "design": true,
       "source": "docs/assets/service-with-cache.yaml",
       "svg": "docs/assets/service-with-cache.svg",

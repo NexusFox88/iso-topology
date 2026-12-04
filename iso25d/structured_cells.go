@@ -65,6 +65,10 @@ func hasStructuredCells(o IsoBoxOpts) bool {
 }
 
 func writeBoxTopContent(sb *strings.Builder, o IsoBoxOpts, ox, oy float64, clip string, fonts fontResources) {
+	if o.ContentLayout == "panel" && (len(o.Rows) > 0 || hasStructuredCells(o)) {
+		writeContentPanel(sb, o, ox, oy, clip, fonts)
+		return
+	}
 	if !hasStructuredCells(o) {
 		writeTopLabelAndIconV12(sb, ox, oy, o.Width, o.Depth, o.Label, o.LabelLines, o.Icon, o.IconScale, o.IconAnchor, o.IconOffX, o.IconOffY, o.FontFamily, o.FontSize, o.FontWeight, o.FontColor, fonts)
 		return

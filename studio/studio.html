@@ -43,6 +43,7 @@
   <div class="side" id="source-panel">
     <div class="toolbar">
       <button id="render" onclick="rerender()" data-i18n="render" data-i18n-title="t_render" title="Cmd/Ctrl+Enter">Render</button>
+      <label id="purpose-control" hidden><span data-i18n="purpose">Use</span> <select id="design-purpose" aria-label="Diagram use" onchange="rerender(false,this.value)"><option value="overview" data-i18n="purpose_overview">README overview</option><option value="explanation" data-i18n="purpose_explanation">Detailed explanation</option><option value="deployment" data-i18n="purpose_deployment">Deployment map</option></select></label>
       <button id="recompose" hidden onclick="rerender(true)" data-i18n="recompose">Recompose</button>
       <button id="viewtoggle" onclick="toggleView()" data-i18n-title="t_viewtoggle" title="switch between 2.5D isometric and flat top-down plan view (preview only — does not change the source)">◳ Iso</button>
       <label class="auto"><input type="checkbox" id="auto" checked><span data-i18n="auto">Auto render</span></label>

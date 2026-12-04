@@ -513,10 +513,12 @@ type Pattern struct {
 }
 
 // Content is the structural payload for shapes whose visual is composed of
-// rows or cells. Header lands on the top face; Rows are drawn on the
+// rows or cells. Layout panel puts all content on the top face. Otherwise,
+// Header lands on the top face; Rows are drawn on the
 // front-right face with one row per band. Cells (v1.3) is a 2D grid drawn
 // on the TOP face (iso-tilted via the top matrix).
 type Content struct {
+	Layout     string     `yaml:"layout,omitempty" json:"layout,omitempty"` // faces (legacy) or panel (top-face information panel)
 	Header     string     `yaml:"header,omitempty" json:"header,omitempty"`
 	Rows       []string   `yaml:"rows,omitempty" json:"rows,omitempty"`
 	RowColors  []string   `yaml:"rowColors,omitempty" json:"rowColors,omitempty"`

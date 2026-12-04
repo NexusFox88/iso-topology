@@ -10,6 +10,7 @@ import (
 
 // IsoBoxOpts captures every customisable parameter the POC exposes.
 type IsoBoxOpts struct {
+	ContentLayout string
 	// Geometry
 	Width, Depth, Height float64
 

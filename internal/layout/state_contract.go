@@ -2,6 +2,7 @@ package layout
 
 import (
 	"fmt"
+	"math"
 	"net/url"
 	"sort"
 	"strings"
@@ -34,6 +35,15 @@ func ValidateLayoutState(source *model.Node, state *LayoutState) error {
 	}
 	if state == nil {
 		return nil
+	}
+	if state.Presentation != "" && state.Presentation != "compact" && state.Presentation != "whole-words" {
+		return fmt.Errorf("invalid design presentation %q", state.Presentation)
+	}
+	if state.Purpose != "" && state.Purpose != "overview" && state.Purpose != "explanation" && state.Purpose != "deployment" {
+		return fmt.Errorf("invalid design purpose %q", state.Purpose)
+	}
+	if state.DisplayWidth != 0 && (state.DisplayWidth < 160 || state.DisplayWidth > 10000 || math.IsNaN(state.DisplayWidth) || math.IsInf(state.DisplayWidth, 0)) {
+		return fmt.Errorf("invalid design display width")
 	}
 	if state.Version != 1 {
 		return fmt.Errorf("unsupported layout state version %d", state.Version)

@@ -17,6 +17,7 @@ import (
 // DesignOptions describes the versioned new-diagram workflow. It is separate
 // from authored DSL; output coordinates belong to resolved state, not source.
 type DesignOptions struct {
+	Purpose  string              `json:"purpose,omitempty"`
 	Previous *layout.LayoutState `json:"previous,omitempty"`
 	Reflow   bool                `json:"reflow,omitempty"`
 	Width    float64             `json:"width,omitempty"`
@@ -33,14 +34,15 @@ type DesignResult struct {
 	Issues     []model.Issue            `json:"issues,omitempty"`
 }
 type designCandidate struct {
-	state    layout.LayoutState
-	movement float64
-	name     string
-	doc      *model.Document
-	scene    render.SceneResult
-	report   diagnostics.RenderReport
-	defects  quality.VisualDefects
-	space    map[int]float64
+	presentation string
+	state        layout.LayoutState
+	movement     float64
+	name         string
+	doc          *model.Document
+	scene        render.SceneResult
+	report       diagnostics.RenderReport
+	defects      quality.VisualDefects
+	space        map[int]float64
 }
 
 // DesignScene measures content before layout, evaluates a bounded candidate set
@@ -53,9 +55,24 @@ func DesignScene(doc *model.Document, opts DesignOptions, evaluate func(*model.D
 	if doc.Scene().Shape == "composite" && len(doc.Scene().Parts) == 0 {
 		return DesignResult{}, fmt.Errorf("design requires at least one part")
 	}
+	purpose := opts.Purpose
+	if purpose == "" && opts.Previous != nil {
+		purpose = opts.Previous.Purpose
+	}
+	if purpose == "" {
+		purpose = "overview"
+	}
+	defaults := map[string]float64{"overview": 960, "explanation": 1280, "deployment": 1600}
+	defaultWidth, ok := defaults[purpose]
+	if !ok {
+		return DesignResult{}, fmt.Errorf("design purpose must be overview, explanation or deployment")
+	}
 	width := opts.Width
+	if width == 0 && opts.Previous != nil && (opts.Purpose == "" || purpose == opts.Previous.Purpose) {
+		width = opts.Previous.DisplayWidth
+	}
 	if width == 0 {
-		width = 960
+		width = defaultWidth
 	}
 	if width < 160 || width > 10000 || math.IsNaN(width) || math.IsInf(width, 0) {
 		return DesignResult{}, fmt.Errorf("design width must be between 160 and 10000")
@@ -63,12 +80,17 @@ func DesignScene(doc *model.Document, opts DesignOptions, evaluate func(*model.D
 	if err := layout.ValidateLayoutState(doc.Scene(), opts.Previous); err != nil {
 		return DesignResult{}, err
 	}
-	base := designDefaults(doc)
+	preserveWords := opts.Previous != nil && !opts.Reflow && opts.Previous.Presentation == "whole-words"
+	base := designDefaults(doc, preserveWords)
+	readableBase := designDefaults(doc, true)
 	root := base.Scene()
 	if root.Shape == "composite" && root.Layout == nil {
 		root.Layout = &model.Layout{Mode: "auto"}
 	}
 	baseGap := 1.2
+	if purpose == "deployment" {
+		baseGap = 1.6
+	}
 	if root.Layout != nil && root.Layout.Gap != nil {
 		baseGap = math.Max(baseGap, *root.Layout.Gap)
 	}
@@ -128,14 +150,33 @@ func DesignScene(doc *model.Document, opts DesignOptions, evaluate func(*model.D
 			gap        float64
 		}{{"stable", "", 0, 0}}, specs...)
 	}
+	// Typography is a presentation candidate, never an unconditional resize.
+	// Only add the second set when measured geometry differs.
+	if (opts.Previous == nil || opts.Reflow) && designGeometryDiffers(base, readableBase) {
+		originals := len(specs)
+		for i := 0; i < originals; i++ {
+			spec := specs[i]
+			spec.name = "readable-" + spec.name
+			specs = append(specs, spec)
+		}
+	}
 	var best *designCandidate
 	var baseline quality.VisualDefects
 	extra := 0
 	for _, spec := range specs {
-		candidate := scene.CloneDocParts(base)
-		if strings.HasPrefix(spec.name, "group-") {
+		chosenBase := base
+		name := strings.TrimPrefix(spec.name, "readable-")
+		if name != spec.name {
+			chosenBase = readableBase
+		}
+		candidate := scene.CloneDocParts(chosenBase)
+		if candidate.Scene().Layout == nil && root.Layout != nil {
+			l := *root.Layout
+			candidate.Scene().Layout = &l
+		}
+		if strings.HasPrefix(name, "group-") {
 			mode := "grid"
-			if spec.name == "group-column" {
+			if name == "group-column" {
 				mode = "column"
 			}
 			designGroupLayout(candidate.Scene().Parts, mode)
@@ -148,7 +189,7 @@ func DesignScene(doc *model.Document, opts DesignOptions, evaluate func(*model.D
 		}
 		// Resolve once. Rendering and diagnostics consume this exact chosen geometry.
 		resolved := layout.ResolvedLayout(candidate.Scene(), candidate.Canvas)
-		if spec.name == "stable" {
+		if name == "stable" {
 			layout.StabilizeLayout(resolved, root, *opts.Previous)
 		}
 		layout.ApplyLayoutLocks(resolved, root, opts.Previous)
@@ -166,7 +207,11 @@ func DesignScene(doc *model.Document, opts DesignOptions, evaluate func(*model.D
 		if opts.Previous != nil && !opts.Reflow {
 			movement = layout.LayoutMovement(state, *opts.Previous)
 		}
-		current := &designCandidate{name: spec.name, doc: candidate, scene: drawn, report: report, defects: defects, state: state, movement: movement, space: space}
+		presentation := "compact"
+		if preserveWords || name != spec.name {
+			presentation = "whole-words"
+		}
+		current := &designCandidate{presentation: presentation, name: spec.name, doc: candidate, scene: drawn, report: report, defects: defects, state: state, movement: movement, space: space}
 		if spec.name == "stable" {
 			var count int
 			current, count = refineDesignInsertions(current, base, opts.Previous, width, evaluate)
@@ -186,9 +231,11 @@ func DesignScene(doc *model.Document, opts DesignOptions, evaluate func(*model.D
 			best = current
 		}
 	}
-	if !opts.Reflow && best.name != "stable" && best.name != "stable-refined" {
+	if !opts.Reflow && strings.TrimPrefix(best.name, "readable-") != "stable" && best.name != "stable-refined" {
 		best, extra = refineDesignInsertions(best, base, opts.Previous, width, evaluate)
 	}
+	best.state.Purpose, best.state.DisplayWidth = purpose, width
+	best.state.Presentation = best.presentation
 	layout.PreserveLayoutLocks(&best.state, opts.Previous)
 	best.scene.Model = render.BuildInteractionModel(best.doc)
 	profile := "technical-v1"
@@ -205,6 +252,18 @@ func designBetter(a, b *designCandidate, width float64) bool {
 	}
 	if critical(ar) != critical(br) {
 		return critical(ar) < critical(br)
+	}
+	captionHits := func(c *designCandidate) int {
+		n := 0
+		for k := range c.defects {
+			if k.Kind == "group-caption-route" {
+				n++
+			}
+		}
+		return n
+	}
+	if av, bv := captionHits(a), captionHits(b); av != bv {
+		return av < bv
 	}
 	if math.Abs(a.movement-b.movement) > .01 {
 		return a.movement < b.movement
@@ -239,13 +298,34 @@ func designBetter(a, b *designCandidate, width float64) bool {
 	if ar.Crossings != br.Crossings {
 		return ar.Crossings < br.Crossings
 	}
+	aspectPenalty := func(c *designCandidate) float64 {
+		if d := c.report.Display; d != nil && d.AspectRatio > 0 {
+			return math.Max(0, math.Max(d.AspectRatio, 1/d.AspectRatio)-3)
+		}
+		return 0
+	}
+	if av, bv := aspectPenalty(a), aspectPenalty(b); math.Abs(av-bv) > .1 {
+		return av < bv
+	}
+	wordBreaks := func(c *designCandidate) int {
+		n := 0
+		for _, o := range c.report.ContentFits {
+			if o.Composition != nil {
+				n += o.Composition.WordBreaks
+			}
+		}
+		return n
+	}
+	if av, bv := wordBreaks(a), wordBreaks(b); av != bv {
+		return av < bv
+	}
 	if ar.Bends != br.Bends {
 		return ar.Bends < br.Bends
 	}
 	return ar.Length < br.Length-.01
 }
 
-func designDefaults(doc *model.Document) *model.Document {
+func designDefaults(doc *model.Document, preserveWords bool) *model.Document {
 	out := scene.CloneDocParts(doc)
 	// Copy style records before materializing inherited typography/geometry.
 	var copyStyles func([]*model.CompositePart)
@@ -253,6 +333,11 @@ func designDefaults(doc *model.Document) *model.Document {
 		for _, p := range parts {
 			if p != nil {
 				p.Style = style.MergeStyle(nil, p.Style)
+				if automaticContentPanel(out.Theme, p.Shape, p.Geom, p.Content, p.Style) {
+					c := *p.Content
+					c.Layout = "panel"
+					p.Content = &c
+				}
 				if model.IsContainerShape(p.Shape) && len(p.Parts) > 0 && p.Layout == nil {
 					automatic := true
 					for _, child := range p.Parts {
@@ -271,6 +356,11 @@ func designDefaults(doc *model.Document) *model.Document {
 	}
 	for _, n := range out.Nodes {
 		if n != nil {
+			if automaticContentPanel(out.Theme, n.Shape, n.Geom, n.Content, n.Style) {
+				c := *n.Content
+				c.Layout = "panel"
+				n.Content = &c
+			}
 			copyStyles(n.Parts)
 			for _, c := range n.Connectors {
 				if c != nil && c.Arrow == "" {
@@ -279,7 +369,11 @@ func designDefaults(doc *model.Document) *model.Document {
 			}
 		}
 	}
-	style.ApplyDesignProfile(out)
+	if preserveWords {
+		style.ApplyReadableDesignProfile(out)
+	} else {
+		style.ApplyDesignProfile(out)
+	}
 	if out.Canvas == nil {
 		out.Canvas = &model.Canvas{Background: "#FCFCFA", Padding: 24}
 	}
@@ -313,6 +407,9 @@ func (r DesignResult) Fields(format string, src []byte, kind, id string, ci int)
 
 func observeDesignOutput(scene render.SceneResult, report *diagnostics.RenderReport, width float64) map[int]float64 {
 	report.Display = diagnostics.ObserveDisplayReadability(scene.SVG, width)
+	if d := report.Display; d != nil && d.AspectRatio > 0 && (d.AspectRatio > 3 || d.AspectRatio < 1.0/3) {
+		report.Defects = append(report.Defects, diagnostics.ReportDefect{Kind: "composition-aspect", Severity: "warning", Location: "canvas", Message: "The submitted viewport is more than 3:1; inspect the complete diagram at the intended display width or recompose unlocked nodes."})
+	}
 	svgWidth := 0.0
 	if report.Display != nil {
 		svgWidth = report.Display.SVGWidth
@@ -346,4 +443,48 @@ func designGroupLayout(parts []*model.CompositePart, mode string) {
 			p.Layout = &copy
 		}
 	}
+}
+
+// Presentation inference is confined to unset source choices. Legacy render,
+// custom theme geometry, screen labels and manual icons retain their contract.
+func automaticContentPanel(theme *model.Theme, shape string, geom *model.Geom, content *model.Content, styling *model.Style) bool {
+	if theme != nil || geom != nil || content == nil || content.Layout != "" || !style.BoxFamilyShape(shape) {
+		return false
+	}
+	if styling != nil && styling.Text != nil && styling.Text.Orient == "screen" {
+		return false
+	}
+	_, o := style.Flatten(&model.Node{Shape: shape, Style: styling}, theme)
+	return o.IconAnchor == "" && o.IconOffX == 0 && o.IconOffY == 0
+}
+
+func designGeometryDiffers(a, b *model.Document) bool {
+	var differs func([]*model.CompositePart, []*model.CompositePart) bool
+	differs = func(a, b []*model.CompositePart) bool {
+		for i, p := range a {
+			if p == nil {
+				continue
+			}
+			q := b[i]
+			w, d, h := scene.PartDimensions(p)
+			qw, qd, qh := scene.PartDimensions(q)
+			if w != qw || d != qd || h != qh || differs(p.Parts, q.Parts) {
+				return true
+			}
+		}
+		return false
+	}
+	for id, n := range a.Nodes {
+		if n == nil {
+			continue
+		}
+		m := b.Nodes[id]
+		if n.Geom != nil && m.Geom != nil && (n.Geom.W != m.Geom.W || n.Geom.D != m.Geom.D || n.Geom.H != m.Geom.H) {
+			return true
+		}
+		if differs(n.Parts, m.Parts) {
+			return true
+		}
+	}
+	return false
 }

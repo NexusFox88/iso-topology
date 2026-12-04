@@ -67,6 +67,9 @@ func layoutStructuredRows(o IsoBoxOpts) structuredRows {
 }
 
 func writeStructuredRows(sb *strings.Builder, o IsoBoxOpts, ox, oy float64, clipPath string, fonts fontResources) {
+	if o.ContentLayout == "panel" {
+		return
+	}
 	rows := layoutStructuredRows(o)
 	if len(rows.Items) == 0 {
 		return

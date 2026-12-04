@@ -23,7 +23,8 @@ func ParseDesignProject(data []byte) (DesignProject, error) {
 
 // DesignOptions controls the versioned architecture-first drawing workflow.
 // Persist Previous separately from source. Reflow releases soft position
-// preferences but retains locks. Width is the intended display width in pixels.
+// preferences but retains locks. Purpose selects a reading budget; Width
+// overrides it. Both persist in LayoutState for subsequent edits and reopen.
 type DesignOptions = engine.DesignOptions
 
 // DesignResult returns one selected drawing, its interaction model and observed

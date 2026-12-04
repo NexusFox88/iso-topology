@@ -36,6 +36,9 @@ func SceneVisualDefects(n *model.Node, theme *model.Theme, canvas *model.Canvas)
 			d[k] = v
 		}
 	}
+	for k, v := range GroupRouteDefects(n, theme, canvas, observed) {
+		d[k] = v
+	}
 	evaluateIsoWithDefects(n, theme, canvas, RouteSourceCollector, d)
 	AddContentFitDefects(d, contentFitsInNode(n, theme, canvas, "scene"))
 	for _, issue := range labelOcclusionComposite(n, theme, canvas, "scene") {

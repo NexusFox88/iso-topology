@@ -103,6 +103,32 @@ func TestBrowserDesignStateAndUndo(t *testing.T) {
 	}
 }
 
+func TestBrowserDesignPurposeAndContentHeader(t *testing.T) {
+	source := `nodes:
+  scene:
+    shape: composite
+    parts:
+      - id: api
+        shape: rectangle
+        content:
+          header: Orders
+          rows: [Creates orders, Publishes events]
+`
+	raw, _ := json.Marshal(request{Source: source, Purpose: "explanation"})
+	first := process(string(raw))
+	if first.Error != "" || first.State == nil || first.State.Purpose != "explanation" || first.State.DisplayWidth != 1280 {
+		t.Fatalf("purpose: %+v", first)
+	}
+	if len(first.Nodes) != 1 || first.Nodes[0].Label != "Orders" || first.Nodes[0].LabelField != "content.header" {
+		t.Fatal("editor cannot find visible title")
+	}
+	raw, _ = json.Marshal(request{Source: first.Source, Previous: first.State, Op: &iso.EditOp{Kind: "set-field", Target: "node", ID: "api", Fields: map[string]string{first.Nodes[0].LabelField: "Regional orders"}}})
+	next := process(string(raw))
+	if next.Error != "" || next.State.Purpose != "explanation" || next.Nodes[0].Label != "Regional orders" || !strings.Contains(next.SVG, "Regional orders") {
+		t.Fatal("body heading edit not preserved", next.Error)
+	}
+}
+
 // Exercise the actual portable handoff: browser source -> Studio move -> agent
 // source revision with previous state -> project serialization -> browser reopen.
 func TestBrowserDesignHumanAgentRoundTrip(t *testing.T) {

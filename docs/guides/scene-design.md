@@ -38,6 +38,51 @@ Peers should read as peers. Use stroke weight, silhouette and a restrained accen
 for a real distinction; planned state can use dashed strokes as well as color.
 Neon, decorative glows, purple gradients and filler platforms are not defaults.
 
+## Choose a reading use
+
+`isotopo design --purpose overview architecture.yaml out` targets a README at
+960px. `explanation` starts at 1280px; `deployment` starts at 1600px and gives
+automatic candidates more routing room. These are display budgets, not commands
+to invent or remove architecture. `--width` overrides the budget. Studio and the
+playground expose the same **Diagram use** choice; projects retain the use and
+width across edits, undo and reopening. Changing use does not imply reflow.
+
+## Give body content a readable surface
+
+Unthemed `design` chooses a shallow top information panel for box-family nodes
+with structured content and no authored geometry or content layout. Short labels,
+storage cylinders and queue silhouettes keep their own forms. The original
+`render` path and explicit `content.layout: faces` retain side-face rows.
+For an authored theme, request `content.layout: panel` explicitly:
+
+```yaml
+content:
+  layout: panel
+  header: Order service
+  rows:
+    - POST /orders
+    - Publishes OrderCreated
+    - 'Owner: Commerce'
+```
+
+The panel measures its title, rows, icons and content-proportional table columns
+before layout. Text keeps its requested size; inherited width and depth expand
+instead of silently shrinking the font. Authored line breaks and row/cell colors
+remain. Explicit geometry and manual icon positions remain constraints and can
+still overflow. Structured rows and tables require a box-family node: do not put
+body rows on a cylinder and assume they rendered; use a short storage label and
+an adjacent information node when detailed notes are needed.
+
+![Two services with measured information panels](../assets/content-services.svg)
+
+[Read at full size](../assets/content-services.svg) · [Architecture source](../assets/content-services.yaml).
+The source contains no dimensions or positions. At 576px and below, use the
+full-size view to read body text; a fitted overview is not a readability guarantee.
+
+![An API table and a distinct storage silhouette](../assets/content-table.svg)
+
+[Read at full size](../assets/content-table.svg) · [Architecture source](../assets/content-table.yaml).
+
 ## Reuse a node family
 
 The `technical` theme exposes `instrument`, `compute`, `planned` and `emphasis`
@@ -93,7 +138,12 @@ edge connects to. Prefer a better layout to a long detour around misplaced nodes
    crossings and excessive bends. `connector-space` identifies an arrow with too
    little straight approach at the requested display width. It is a design
    preference, separate from visibility checks; unresolved body coverage remains
-   explicit. Review the actual SVG too.
+   explicit. `content-word-break`, `content-fragmentation`, `content-tower`, `content-weight` and
+   `composition-aspect` identify reading/composition concerns. `content-missing`
+   flags unsupported or incomplete text output. These do not authorize dropping
+   information. `content_fits[].composition` records authored/rendered line counts;
+   `display` records the actual viewport aspect and final font scale. Review the
+   actual SVG too.
 2. Check the intended page width: 960px for detailed reading, 576px for narrow
    documentation and 320px for overview. If labels become too small, offer a full
    size view or split the information; do not claim the overview is fully readable.
@@ -108,3 +158,5 @@ edge connects to. Prefer a better layout to a long detour around misplaced nodes
 The [node gallery](https://github.com/NexusFox88/iso-topology/tree/main/samples/topology/node-design-system)
 and [structured-content example](https://github.com/NexusFox88/iso-topology/tree/main/samples/topology/structured-nodes)
 show reusable source. Their exact appearance also depends on the chosen display width.
+
+Grouped diagrams also report `group-caption-route` when a submitted polyline stroke crosses group caption ink outside known body-covered spans. Design candidates prefer to remove that conflict before optimizing movement or wire length. Curves and experimental depth clipping are outside this observation’s scope; visual review remains necessary.

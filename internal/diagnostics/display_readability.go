@@ -14,6 +14,8 @@ type DisplayReport struct {
 	Status           string          `json:"status"`
 	Scope            string          `json:"scope"`
 	Reason           string          `json:"reason,omitempty"`
+	SVGHeight        float64         `json:"svg_height,omitempty"`
+	AspectRatio      float64         `json:"aspect_ratio,omitempty"`
 	SVGWidth         float64         `json:"svg_width,omitempty"`
 	ReferenceEmPX    float64         `json:"reference_em_px"`
 	MeasuredText     int             `json:"measured_text"`
@@ -49,6 +51,10 @@ func ObserveDisplayReadability(svg string, widths ...float64) *DisplayReport {
 		return out
 	}
 	out.SVGWidth = observed.Width
+	out.SVGHeight = observed.Height
+	if observed.Height > 0 {
+		out.AspectRatio = roundDisplay(observed.Width / observed.Height)
+	}
 	out.MeasuredText = len(observed.Text)
 	out.UnmeasuredText = observed.Unmeasured
 	if observed.Unmeasured > 0 {

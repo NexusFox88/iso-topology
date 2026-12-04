@@ -20,11 +20,15 @@ func designTool(dslProps map[string]any) map[string]any {
 		"inputSchema": map[string]any{"type": "object", "required": []string{"dsl"}, "properties": map[string]any{
 			"dsl": dslProps["dsl"], "format": dslProps["format"],
 			"output_dir": map[string]any{"type": "string", "description": "Artifact directory; defaults to a fresh temporary directory."},
-			"width":      map[string]any{"type": "number", "minimum": 160, "maximum": 10000, "default": 960, "description": "Intended display width in pixels."},
+			"purpose":    map[string]any{"type": "string", "enum": []string{"overview", "explanation", "deployment"}, "description": "Display intent: overview 960px, explanation 1280px, deployment 1600px and more routing space. Explicit width overrides. Saved with layout state."},
+			"width":      map[string]any{"type": "number", "minimum": 160, "maximum": 10000, "description": "Intended display width in pixels."},
 			"reflow":     map[string]any{"type": "boolean", "default": false, "description": "Recompose unlocked nodes. Saved locks and explicit source placements remain constraints."},
 			"previous": map[string]any{"type": "object", "description": "Exact layout_state from the previous accepted source revision. Coordinates are parent-local.", "required": []string{"version", "positions"}, "properties": map[string]any{
-				"version":   map[string]any{"type": "integer", "enum": []int{1}},
-				"positions": map[string]any{"type": "object", "additionalProperties": map[string]any{"type": "object", "properties": position, "required": []string{"x", "y", "z", "w", "d", "h"}}},
+				"purpose":       map[string]any{"type": "string", "enum": []string{"overview", "explanation", "deployment"}},
+				"presentation":  map[string]any{"type": "string", "enum": []string{"compact", "whole-words"}},
+				"display_width": map[string]any{"type": "number", "minimum": 160, "maximum": 10000},
+				"version":       map[string]any{"type": "integer", "enum": []int{1}},
+				"positions":     map[string]any{"type": "object", "additionalProperties": map[string]any{"type": "object", "properties": position, "required": []string{"x", "y", "z", "w", "d", "h"}}},
 			}},
 		}},
 	}
@@ -85,7 +89,7 @@ func callDesign(args json.RawMessage) (string, bool) {
 		"files": paths, "layout_state": result.State, "profile": result.Profile,
 		"candidate": result.Candidate, "candidates": result.Candidates, "movement": result.Movement,
 		"readability": result.Report.Readability, "display": result.Report.Display,
-		"issues": result.Issues, "defects": result.Report.Defects,
+		"issues": result.Issues, "defects": result.Report.Defects, "content_fits": result.Report.ContentFits,
 	})
 	if err != nil {
 		return "design result: " + err.Error(), true

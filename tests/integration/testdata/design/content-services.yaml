@@ -1,0 +1,16 @@
+nodes:
+  scene:
+    shape: composite
+    parts:
+      - id: orders
+        shape: rectangle
+        content:
+          header: Order service
+          rows: [POST /orders, Publishes OrderCreated, 'Owner: Commerce']
+      - id: fulfillment
+        shape: rectangle
+        content:
+          header: Fulfillment
+          rows: [Consumes OrderCreated, Retries failed jobs]
+    connectors:
+      - {from: orders, to: fulfillment, routing: orthogonal}

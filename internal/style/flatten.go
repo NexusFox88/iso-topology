@@ -233,6 +233,7 @@ func Flatten(n *model.Node, theme *model.Theme) (string, iso25d.ConvertOpts) {
 
 	if c := n.Content; c != nil {
 		o.Header = c.Header
+		o.ContentLayout = c.Layout
 		o.Rows = append([]string(nil), c.Rows...)
 		o.RowColors = append([]string(nil), c.RowColors...)
 		for _, row := range c.Cells {

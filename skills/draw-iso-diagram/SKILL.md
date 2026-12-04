@@ -201,13 +201,20 @@ to role-meaningful names (`hero`, `satellite`, `ghost`) when you apply them.
 Start with stable IDs, node types, labels, groups and all requested relationships.
 Use `isotopo design scene.yaml out` or MCP `iso_design` for new drawings. Omit
 coordinates, dimensions and theme unless the user needs explicit constraints.
+Use `--purpose overview` for a README, `explanation` for detailed notes, or
+`deployment` for a larger deployment map. The purpose and display width are saved
+with layout state; `--width` explicitly overrides the reading budget.
 The engine measures content, chooses bounded routed candidates and supplies a
 restrained technical presentation. Do not invent a hero, glow or decorative
 platform. Peers should read as peers; emphasis must express a real distinction.
 
 Use silhouettes, family proportions, consistent face lighting and normalized
 face details for visual richness. `content.header`, `rows` and `cells` support
-information panels; check shape support in capabilities. Named theme presets
+information panels. Unthemed, unsized box-family content automatically uses a
+shallow measured top panel. `content.layout: panel` explicitly enables it with an
+authored theme; `faces` retains legacy side rows. Cylinders do not render body
+rows: keep their short labels and use a separate supported information node for
+detailed notes. Check shape support in capabilities. Named theme presets
 avoid duplicating styles. Never delete relationships or invent a representative
 edge to improve the score. A scoped overview must be labeled as an overview.
 
@@ -240,7 +247,14 @@ measurements must remain partial in the delivery explanation.
 Verify the target reading width, not only a huge full-resolution screenshot.
 Use 960/576px for reading and 320px for overview with a full-size access path.
 Small text, hidden arrows, unnecessary bends or unstable edits need attention.
-Keep architectural facts; report unresolved constraints honestly.
+Keep architectural facts; report unresolved constraints honestly. Check
+`content_fits[].composition` for extra/missing lines and located
+`content-word-break`, `content-fragmentation`, `content-tower`, `content-weight`, `content-missing` and
+`composition-aspect` warnings. Try one reflow at the same display target; another attempt needs a specific
+diagnosed constraint to change, not an identical rerun;
+never drop information to improve a score. Preserve the last accepted project
+when no safe improvement is found. Rename `content.header` rather than a hidden
+`label` when a structured node has an explicit heading.
 
 ## 5.5 · Look at it — mandatory visual self-review BEFORE you ship
 
