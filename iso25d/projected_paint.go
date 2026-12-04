@@ -89,6 +89,9 @@ func overrideAlpha(base alphaRange, surfaces map[string]*FaceSurface, name strin
 func ShapePaint(shape string, o ConvertOpts, minAlpha float64) ProjectedPaint {
 	shape = strings.ToLower(strings.TrimSpace(shape))
 	out := ProjectedPaint{}
+	if supportsStructuredRows(shape) && (len(o.Rows) > 0 || len(o.Cells) > 0) {
+		out.Uncertain = true
+	}
 	// Details are clipped inside the existing body. Their extra paint does not
 	// enlarge docking geometry, but may add opaque ink to a transparent face.
 	// Coverage remains a conservative lower bound until detail ink is included.

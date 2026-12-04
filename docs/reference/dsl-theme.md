@@ -285,10 +285,11 @@ theme:
 
 An authored node `geom` wins as a whole, followed by a matching `roleGeoms`
 entry, then `shapeGeoms`. Shape defaults are minimum dimensions: when a node
-has no authored geometry, the engine measures its label and icon with the same
+has no authored geometry, the engine measures its label, icon, and structured content with the same
 layout used by SVG and expands the face if required to retain the configured
 font size. It chooses a compact result from a bounded set up to four times each
-base dimension; infeasible content remains visible to quality reports. Explicit
+base dimension. Body rows may also increase depth and height without shrinking
+their text; infeasible content remains visible to quality reports. Explicit
 role geometry and authored dimensions remain fixed. Container dimensions remain
 content-driven. Newly
 added nodes inherit the same proportions without copying coordinates or

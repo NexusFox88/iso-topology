@@ -85,3 +85,20 @@ separate acceptance.
 Do not interpret a richer atlas as finished product quality. Full content hierarchy, final-width typography, graph/route/label joint evaluation, explicit
 incremental layout state, default new-graph integration, and complete online
 verification remain release requirements in the temporary work plan.
+
+## Structured information, not just surface decoration
+
+The shared renderer now consumes `Content.Header`, `Rows`, `RowColors`, `Cells`
+and `CellColors`; the previous primitive dispatch ignored rows, and flattening
+omitted cells entirely. Box titles occupy the top, rows the right wall, and cells
+a top-face grid below the title. Rounded faces use their actual outline clips.
+SVG text positions, projected content observations and fitting consume the same
+layouts. Cells receive separate padding observations; two-dimensional spacing
+avoids the old single-column diagnostic assumption. Source-owned dimensions
+stay fixed; shape-inherited geometry can grow before layout.
+
+`samples/topology/structured-nodes` supplies only content and row layout. It is
+reviewed at 960, 576 and 320 px. At 960 px the semantic hierarchy is visible;
+at 576 px side-row text is too small for comfortable reading, and at 320 px it
+is an overview only. This is a capability foundation, not final-size acceptance.
+The final-size/composition work must address that limitation before release.

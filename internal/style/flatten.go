@@ -235,6 +235,12 @@ func Flatten(n *model.Node, theme *model.Theme) (string, iso25d.ConvertOpts) {
 		o.Header = c.Header
 		o.Rows = append([]string(nil), c.Rows...)
 		o.RowColors = append([]string(nil), c.RowColors...)
+		for _, row := range c.Cells {
+			o.Cells = append(o.Cells, append([]string(nil), row...))
+		}
+		for _, row := range c.CellColors {
+			o.CellColors = append(o.CellColors, append([]string(nil), row...))
+		}
 	}
 
 	return n.Shape, o

@@ -14,14 +14,25 @@ import (
 // Family dimensions are a minimum; content can expand them before layout sees
 // the node. The bounded search avoids inventing a second font/wrapping engine.
 func growFamilyGeometry(n *model.Node, theme *model.Theme) {
-	if n.Geom == nil || n.Content != nil || theme.ShapeGeoms[n.Shape] == nil || (strings.TrimSpace(n.Label) == "" && n.Icon == "") {
+	if n.Geom == nil || theme.ShapeGeoms[n.Shape] == nil || (strings.TrimSpace(n.Label) == "" && n.Icon == "" && n.Content == nil) {
 		return
 	}
 	eff := ResolveStyleWithRole(theme, n.Shape, n.Role, n.Preset, n.Style)
+	shape, o := Flatten(n, theme)
+	if n.Content != nil && len(n.Content.Rows) > 0 && BoxFamilyShape(shape) {
+		depth, height := iso25d.StructuredContentSize(o)
+		if depth > n.Geom.D {
+			n.Geom.D = depth
+			o.Depth = depth
+		}
+		if height > n.Geom.H {
+			n.Geom.H = height
+			o.Height = height
+		}
+	}
 	if eff != nil && eff.Text != nil && eff.Text.Orient == "screen" {
 		return
 	}
-	shape, o := Flatten(n, theme)
 	requested := o.FontSize
 	if requested <= 0 {
 		requested = iso25d.DefaultIsoBox().FontSize
@@ -36,6 +47,11 @@ func growFamilyGeometry(n *model.Node, theme *model.Theme) {
 		}
 		for _, item := range c.Fit.Items {
 			if item.Kind == "text" && item.FontSize < requested-.01 {
+				return false
+			}
+		}
+		for _, fit := range c.SideFits {
+			if strings.HasPrefix(fit.Face, "top.cell") && fit.Status != "empty" && fit.Status != "estimated-fit" {
 				return false
 			}
 		}
@@ -67,6 +83,15 @@ func growFamilyGeometry(n *model.Node, theme *model.Theme) {
 		trial.Width, trial.Depth = choice.w, choice.d
 		if fits(iso25d.ShapeContent(shape, trial)) {
 			n.Geom.W, n.Geom.D = choice.w, choice.d
+			if n.Content != nil && len(n.Content.Rows) > 0 && BoxFamilyShape(shape) {
+				depth, height := iso25d.StructuredContentSize(trial)
+				if depth > n.Geom.D {
+					n.Geom.D = depth
+				}
+				if height > n.Geom.H {
+					n.Geom.H = height
+				}
+			}
 			return
 		}
 	}

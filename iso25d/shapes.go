@@ -228,9 +228,6 @@ func pickDim(v, defaultVal float64) float64 {
 	return defaultVal
 }
 
-// pickStructural lowers the DSL Header / Rows / RowColors into concrete
-// values for RenderIsoBoxWithDividers. Falls back to label / defaults when
-// the DSL didn't supply data.
 // ShapeMinDims returns the minimum world (w, d, h) a shape will actually be
 // DRAWN at, regardless of authored geom. Some silhouettes (the cloud) need a
 // floor size to read correctly, so the renderer clamps up to these values. It
@@ -248,6 +245,7 @@ func ShapeMinDims(shape string) (w, d, h float64) {
 }
 
 func applyBox(o ConvertOpts, b *IsoBoxOpts) {
+	b.Rows, b.RowColors = o.Rows, o.RowColors
 	if o.Width > 0 {
 		b.Width = o.Width
 	}
@@ -275,6 +273,7 @@ func applyBox(o ConvertOpts, b *IsoBoxOpts) {
 	if o.Label != "" {
 		b.Label = o.Label
 	}
+
 	if o.FontFamily != "" {
 		b.FontFamily = o.FontFamily
 	}
@@ -337,6 +336,10 @@ func applyBox(o ConvertOpts, b *IsoBoxOpts) {
 	b.PatternColor = o.PatternColor
 	b.PatternSpacing = o.PatternSpacing
 	b.PatternAngle = o.PatternAngle
+	if o.Header != "" {
+		b.Label = o.Header
+		b.LabelLines = strings.Split(o.Header, "\n")
+	}
 	b.Cells = o.Cells
 	b.CellColors = o.CellColors
 	b.Params = o.Params

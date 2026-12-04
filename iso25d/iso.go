@@ -33,6 +33,8 @@ type IsoBoxOpts struct {
 	// Top-face label
 	Label      string
 	LabelLines []string // multi-line override
+	Rows       []string
+	RowColors  []string
 	FontFamily string
 	FontSize   float64
 	FontColor  string
@@ -498,15 +500,9 @@ func renderIsoBox(o IsoBoxOpts, fonts fontResources) string {
 		sb.WriteString(`</g>`)
 	}
 
-	{
-		writeTopLabelAndIconV12(
-			&sb,
-			g.E[0], g.E[1], o.Width, o.Depth,
-			o.Label, o.LabelLines, o.Icon, o.IconScale, o.IconAnchor, o.IconOffX, o.IconOffY,
-			o.FontFamily, o.FontSize, o.FontWeight, o.FontColor,
-			fonts,
-		)
-	}
+	writeBoxTopContent(&sb, o, g.E[0], g.E[1], polygonDetailPath(pf["top"]), fonts)
+
+	writeStructuredRows(&sb, o, g.E[0], g.E[1], polygonDetailPath(pf["right"]), fonts)
 
 	if o.OutlineColor != "" && o.OutlineWidth > 0 {
 		sil := (BoxShapeProvider{}).Silhouette(o.Width, o.Depth, o.Height, nil)

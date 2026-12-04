@@ -602,6 +602,14 @@ func nodesMapSchema(shapeEnum []string) map[string]any {
 	}
 }
 
+func contentSchema() map[string]any {
+	strings := map[string]any{"type": "array", "items": map[string]any{"type": "string"}}
+	grid := map[string]any{"type": "array", "items": strings}
+	return map[string]any{"type": "object", "additionalProperties": false, "description": "Structured box-family content. Header replaces the top label; rows occupy the right face; cells form a top-face grid below the header. Authored dimensions remain fixed; inherited shapeGeoms can grow.", "properties": map[string]any{
+		"header": map[string]any{"type": "string"}, "rows": strings, "rowColors": strings, "cells": grid, "cellColors": grid,
+	}}
+}
+
 func nodeSchema(shapeEnum []string) map[string]any {
 	return map[string]any{
 		"type":     "object",
@@ -613,7 +621,7 @@ func nodeSchema(shapeEnum []string) map[string]any {
 			"preset":     map[string]any{"type": "string", "description": "Name of a theme.presets entry to merge under this node's style."},
 			"label":      map[string]any{"type": "string"},
 			"icon":       map[string]any{"type": "string"},
-			"content":    map[string]any{"type": "object"},
+			"content":    contentSchema(),
 			"parts":      map[string]any{"type": "array", "items": compositePartSchema(shapeEnum), "description": "Children — only consulted when shape == composite or group."},
 			"connectors": map[string]any{"type": "array", "items": connectorSchema(), "description": "Directed lines between parts (composite only)."},
 			"gridStep":   map[string]any{"type": "number", "description": "Iso grid step for fossflow-style position: {i, j} placement; also the layout/place cell size."},
@@ -634,7 +642,7 @@ func compositePartSchema(shapeEnum []string) map[string]any {
 			"preset":   map[string]any{"type": "string", "description": "Name of a theme.presets entry to merge under this part's style."},
 			"label":    map[string]any{"type": "string"},
 			"icon":     map[string]any{"type": "string"},
-			"content":  map[string]any{"type": "object"},
+			"content":  contentSchema(),
 			"offset":   worldPointSchema(),
 			"position": map[string]any{"type": "object", "properties": map[string]any{"i": map[string]any{"type": "integer"}, "j": map[string]any{"type": "integer"}}},
 			"stack":    stackSchema(),

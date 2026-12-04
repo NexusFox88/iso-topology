@@ -56,7 +56,7 @@ override per-part via `geom.h`.
 | **octprism** | `octprism` | 1.0 | v3.2 — 8-gon prism: firewall (stop-sign) / decision-gate semantics. v3.12 — palette left/rightGradient shade the visible walls by normal (box left/right semantics); projected face fills pin to each wall's iso plane |
 | **person** | `c4-person`, `c4_person`, `person` | 1.2 | human actor: sphere head fused onto a dome torso. Body halves take palette.left/right; palette.leftGradient/rightGradient shade the matching half, palette.topGradient shades BOTH halves as one body gradient (no drawn top face). effects.outline / dropShadow / backglow follow the true head+dome silhouette. style.faces and effects.pattern are ignored (validator warns) |
 | **rack** | `rack` | 1.0 | v3.11 — server rack with slot shelves. params: slots (default 4). Semantic: physical server rack, blade chassis, equipment cabinet. |
-| **rectangle** | `callout`, `class`, `code`, `document`, `hierarchy`, `image`, `package`, `page`, `rectangle`, `sequence-diagram`, `sequence_diagram`, `sql-table`, `sql_table`, `square`, `step` | 1.0 |  |
+| **rectangle** | `callout`, `class`, `code`, `document`, `hierarchy`, `image`, `package`, `page`, `rectangle`, `sequence-diagram`, `sequence_diagram`, `sql-table`, `sql_table`, `square`, `step` | 1.0 | box-family structured content: content.header replaces the top label; content.rows/rowColors render on the right face; content.cells/cellColors render a top grid below the header. Rounded boxes retain both. With inherited theme.shapeGeoms, dimensions grow before layout; authored geom remains fixed and overflow is reported |
 | **triprism** | `triprism` | 1.0 | v3.2 — 3-gon prism: alert / one-way fan-out semantics. v3.12 — palette left/rightGradient shade the visible walls by normal (box left/right semantics); projected face fills pin to each wall's iso plane |
 | **wedge** | `wedge` | 0.7 | v3.10 — sloped prism: back edge raised to full height, front edge at z=0. Semantic: ramp, data ingestion pipeline, traffic escalation. |
 
@@ -1565,6 +1565,7 @@ description matches your task, imitate its structure, then check
 | [`rag-pipeline`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/rag-pipeline/input.yaml) | rag-pipeline — a RAG system, now under connector-driven auto-layout. |
 | [`repair-route-crossing`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/repair-route-crossing/input.yaml) | WS-G demo — the routing actuator's CROSSING class. |
 | [`repair-route-tunnel`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/repair-route-tunnel/input.yaml) | WS-G demo — the routing actuator's TUNNEL class. |
+| [`structured-nodes`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/structured-nodes/input.yaml) | Content supplies the dimensions; the engine chooses every position. |
 | [`technical-system`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/technical-system/input.yaml) | Shapes carry architectural roles; geometry and material come from one system. |
 | [`theme-clean-light`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/theme-clean-light/input.yaml) | (no header comment) |
 | [`theme-clickhouse-dark`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/theme-clickhouse-dark/input.yaml) | (no header comment) |
@@ -5625,7 +5626,7 @@ their records; the scene and report returned together share the label slice.
 
 ### Observe content fitting
 
-`ContentFits(doc)` observes the final top-face content layout after resolving
+`ContentFits(doc)` observes the final supported face content layout after resolving
 layout, groups, replicas, style, wrapping and row/column selection. It returns
 deterministically ordered `ContentFitObservation` records without mutating
 the input. `Path` locates the authored part when its ID is unambiguous;
@@ -5636,7 +5637,12 @@ back to the owning node path and do not imply an automatic source patch.
 Each record's `Fit` has status `estimated-fit`, `estimated-overflow`,
 `unsupported`, or `empty`. Empty observations are omitted from `ContentFits`.
 The fit describes the preferred padding and supported ink-separation budgets
-in local face coordinates.
+in local face coordinates. Structured box bodies add `face: "right"`;
+tables add `face: "top.cell[n]"` observations in row-major order. The ordinary
+top observation contains the complete title/table. Each cell is also checked
+against its own padding, so text cannot pass only by fitting the larger face.
+Table gaps are checked in two dimensions; adjacent columns are not mistaken
+for vertically overlapping lines.
 `Items` contain final text, font size, text/image viewport bounds,
 and overflow on the left, top, right and bottom. `Manual` identifies retained
 authored icon placement. A budget violation can mean insufficient padding
@@ -6644,10 +6650,11 @@ theme:
 
 An authored node `geom` wins as a whole, followed by a matching `roleGeoms`
 entry, then `shapeGeoms`. Shape defaults are minimum dimensions: when a node
-has no authored geometry, the engine measures its label and icon with the same
+has no authored geometry, the engine measures its label, icon, and structured content with the same
 layout used by SVG and expands the face if required to retain the configured
 font size. It chooses a compact result from a bounded set up to four times each
-base dimension; infeasible content remains visible to quality reports. Explicit
+base dimension. Body rows may also increase depth and height without shrinking
+their text; infeasible content remains visible to quality reports. Explicit
 role geometry and authored dimensions remain fixed. Container dimensions remain
 content-driven. Newly
 added nodes inherit the same proportions without copying coordinates or
@@ -6830,6 +6837,45 @@ nodes:
 
 A non-composite Node (just `shape: cylinder` etc.) renders a single
 iso element — convenient for sticker-sheet style outputs.
+
+## Structured node content
+
+Box-family nodes (including `rectangle`, `class`, `code`, and `sql-table`)
+can carry structured information. A title occupies the top face; body rows
+occupy the right face. A table occupies the top face below its title. Rounded
+corners retain both and clip ink to the real face.
+
+```yaml
+theme: {use: technical}
+nodes:
+  service:
+    shape: rectangle
+    content:
+      header: Order service
+      rows: [POST /orders, Publishes OrderCreated, 'Owner: Commerce']
+```
+
+`content.header` replaces the box's `label`. Use `rows` with optional
+`rowColors`, or `cells` with optional `cellColors` (`[row][column]`), or both:
+
+```yaml
+content:
+  header: Order schema
+  cells: [[Column, Type], [order_id, uuid], [status, string]]
+  cellColors: [['#DCE4D6', '#DCE4D6']]
+```
+
+Rows wrap at the body font size (85% of the title size, regular weight).
+Cells use regular weight at the configured size. Ragged tables retain empty
+column tracks. With inherited `theme.shapeGeoms`, measurement precedes layout:
+the body can grow deeper/taller and the top can expand to preserve text size.
+Explicit `geom` or `roleGeoms` remain fixed. Tables in fixed geometry can shrink
+their text; side rows remain at their requested size and report overflow.
+`ContentFits` identifies the right face and individual top cells. Unsupported
+shapes report a validation warning for rows/cells instead of promising a table.
+Decorative face details are independent: leave their content regions clear.
+
+See the generated [structured-node example](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/structured-nodes/input.yaml).
 
 ## CompositePart
 

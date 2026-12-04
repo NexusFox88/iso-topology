@@ -1,7 +1,9 @@
 package integration_test
 
 import (
+	"encoding/xml"
 	"fmt"
+	"io"
 	"os"
 	"path/filepath"
 	"regexp"
@@ -89,8 +91,8 @@ var (
 // TestSVGIntegrity asserts structural sanity of every sample render.
 func TestSVGIntegrity(t *testing.T) {
 	forEachSample(t, func(t *testing.T, name, svg string) {
-		if strings.Contains(svg, "NaN") || strings.Contains(svg, "Inf") {
-			t.Fatalf("non-finite coordinate emitted")
+		if err := finiteSVGCoordinates(svg); err != nil {
+			t.Fatal(err)
 		}
 
 		m := viewBoxRe.FindStringSubmatch(svg)
@@ -183,3 +185,43 @@ func TestOuterDimsIntegral(t *testing.T) {
 
 // silence unused-import lint if fmt ends up unused in future edits
 var _ = fmt.Sprintf
+
+// Fonts and image payloads may contain the byte sequence NaN in base64. Check
+// actual coordinate-bearing attributes, not arbitrary text or asset contents.
+func finiteSVGCoordinates(svg string) error {
+	dec := xml.NewDecoder(strings.NewReader(svg))
+	for {
+		tok, err := dec.Token()
+		if err == io.EOF {
+			return nil
+		}
+		if err != nil {
+			return err
+		}
+		start, ok := tok.(xml.StartElement)
+		if !ok {
+			continue
+		}
+		for _, a := range start.Attr {
+			switch a.Name.Local {
+			case "x", "y", "x1", "y1", "x2", "y2", "cx", "cy", "r", "rx", "ry", "width", "height", "d", "points", "viewBox", "transform", "gradientTransform", "patternTransform", "stroke-width", "stroke-dasharray", "stroke-dashoffset", "font-size", "dx", "dy", "stdDeviation":
+				if strings.Contains(a.Value, "NaN") || strings.Contains(a.Value, "Inf") {
+					return fmt.Errorf("non-finite coordinate in <%s %s=%q>", start.Name.Local, a.Name.Local, a.Value)
+				}
+			}
+		}
+	}
+}
+
+func TestFiniteSVGCoordinatesIgnorePayloads(t *testing.T) {
+	for _, svg := range []string{`<svg><style>src:url(data:font/ttf;base64,AbNaNInf)</style><text>NaN Infrastructure</text></svg>`, `<svg><image href="data:image/png;base64,NaN"/></svg>`} {
+		if err := finiteSVGCoordinates(svg); err != nil {
+			t.Fatal(err)
+		}
+	}
+	for _, svg := range []string{`<svg><path d="MNaN 0L2 3"/></svg>`, `<svg><rect x="+Inf"/></svg>`, `<svg><g transform="matrix(1 0 0 1 0 -Inf)"/></svg>`} {
+		if finiteSVGCoordinates(svg) == nil {
+			t.Fatal("invalid geometry accepted")
+		}
+	}
+}

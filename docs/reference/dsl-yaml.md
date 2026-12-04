@@ -107,6 +107,45 @@ nodes:
 A non-composite Node (just `shape: cylinder` etc.) renders a single
 iso element — convenient for sticker-sheet style outputs.
 
+## Structured node content
+
+Box-family nodes (including `rectangle`, `class`, `code`, and `sql-table`)
+can carry structured information. A title occupies the top face; body rows
+occupy the right face. A table occupies the top face below its title. Rounded
+corners retain both and clip ink to the real face.
+
+```yaml
+theme: {use: technical}
+nodes:
+  service:
+    shape: rectangle
+    content:
+      header: Order service
+      rows: [POST /orders, Publishes OrderCreated, 'Owner: Commerce']
+```
+
+`content.header` replaces the box's `label`. Use `rows` with optional
+`rowColors`, or `cells` with optional `cellColors` (`[row][column]`), or both:
+
+```yaml
+content:
+  header: Order schema
+  cells: [[Column, Type], [order_id, uuid], [status, string]]
+  cellColors: [['#DCE4D6', '#DCE4D6']]
+```
+
+Rows wrap at the body font size (85% of the title size, regular weight).
+Cells use regular weight at the configured size. Ragged tables retain empty
+column tracks. With inherited `theme.shapeGeoms`, measurement precedes layout:
+the body can grow deeper/taller and the top can expand to preserve text size.
+Explicit `geom` or `roleGeoms` remain fixed. Tables in fixed geometry can shrink
+their text; side rows remain at their requested size and report overflow.
+`ContentFits` identifies the right face and individual top cells. Unsupported
+shapes report a validation warning for rows/cells instead of promising a table.
+Decorative face details are independent: leave their content regions clear.
+
+See the generated [structured-node example](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/structured-nodes/input.yaml).
+
 ## CompositePart
 
 One entry inside `nodes.scene.parts`:

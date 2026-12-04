@@ -157,8 +157,8 @@
     "source": "docs/assets/architecture-container-view.yaml",
     "source_sha256": "f7007bf70a64dcce30b334989a74a6db6ad5109b145a9637069b8adc2ae716a3",
     "files_sha256": {
-      "docs/assets/architecture-container-view.png": "0a4107d02b48b15eef5e47d2fe678a847ea4258cad7a3ff5fe7fc3a1c535f97f",
-      "docs/assets/architecture-container-view.svg": "6525666760b10c7ad217704c0efd4aad186c8543a621dcd336965339b5b23c2f"
+      "docs/assets/architecture-container-view.png": "405f4a13b1ed849d8a92f35baa6313aecd47eb63c4bc833e72463bdca399f1c6",
+      "docs/assets/architecture-container-view.svg": "0b0a7a6458a8914d23f5624537bdc3bb9205ce780731378f6e9ec0b07f2e69b9"
     },
     "connectors": 1
   },
@@ -166,8 +166,8 @@
     "source": "docs/assets/architecture-deployment-view.yaml",
     "source_sha256": "a549f6ffee1aa444af143840227be76fb164297069b5da388d1f8af0f055b403",
     "files_sha256": {
-      "docs/assets/architecture-deployment-view.png": "f2c098c92e66731dba1f63f7c73cc1dfcdb7ea5d7ad432327a86ea81d26de0d1",
-      "docs/assets/architecture-deployment-view.svg": "713d159491b2a41624018bf46df3824e1f326078904e9450728b85cabc199704"
+      "docs/assets/architecture-deployment-view.png": "e5ce04ec71a39755b3b58ccb72b2cb2d11f8824a20a1f68923cb4045541c39e0",
+      "docs/assets/architecture-deployment-view.svg": "eaa280b72115ab02aa7741ccce0615e38b340f2ed728db763e3231b628f94851"
     },
     "connectors": 1
   },

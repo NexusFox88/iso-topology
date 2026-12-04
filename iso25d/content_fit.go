@@ -12,6 +12,7 @@ import (
 // arbitrary fonts use estimates. It does not certify legibility or visibility.
 // Status is empty, estimated-fit, estimated-overflow, or unsupported.
 type ContentFitResult struct {
+	Face      string           `json:"face,omitempty"`
 	Status    string           `json:"status"`
 	Reason    string           `json:"reason,omitempty"`
 	FaceWidth float64          `json:"face_width,omitempty"`
@@ -77,6 +78,18 @@ func contentLocalBounds(p contentPlacement, dy, narrow float64, align string) (x
 }
 
 func measureTopContent(w, d float64, items []contentPlacement, manual, visibleText bool) ContentFitResult {
+	return measureFaceContent(w, d, items, manual, visibleText, "middle")
+}
+
+func measureFaceContent(w, d float64, items []contentPlacement, manual, visibleText bool, align string) ContentFitResult {
+	return measureContentWithGaps(w, d, items, manual, visibleText, align, contentInkGaps)
+}
+
+func measureGridContent(w, d float64, items []contentPlacement, visibleText bool) ContentFitResult {
+	return measureContentWithGaps(w, d, items, false, visibleText, "middle", gridInkGaps)
+}
+
+func measureContentWithGaps(w, d float64, items []contentPlacement, manual, visibleText bool, align string, gaps func([]ContentFitItem) []ContentFitGap) ContentFitResult {
 	finite := func(v float64) bool { return !math.IsNaN(v) && !math.IsInf(v, 0) }
 	if !finite(w) || !finite(d) || w <= 0 || d <= 0 {
 		return ContentFitResult{Status: "unsupported", Reason: "invalid content area"}
@@ -87,7 +100,7 @@ func measureTopContent(w, d float64, items []contentPlacement, manual, visibleTe
 		if !p.Icon && (!visibleText || strings.TrimSpace(p.Text) == "") {
 			continue
 		}
-		x, y, width, height := contentLocalBounds(p, .35, textmetrics.NarrowTopFace, "middle")
+		x, y, width, height := contentLocalBounds(p, .35, textmetrics.NarrowTopFace, align)
 		if !finite(x) || !finite(y) || !finite(width) || !finite(height) {
 			return ContentFitResult{Status: "unsupported", Reason: "non-finite content bounds", Manual: manual}
 		}
@@ -121,7 +134,7 @@ func measureTopContent(w, d float64, items []contentPlacement, manual, visibleTe
 		out.Reason = "preferred padding leaves no content area"
 	}
 
-	out.Gaps = contentInkGaps(out.Items)
+	out.Gaps = gaps(out.Items)
 	if len(out.Gaps) > 0 {
 		out.Status = "estimated-overflow"
 		if out.Reason != "" {
@@ -159,6 +172,30 @@ func contentInkGaps(items []ContentFitItem) []ContentFitGap {
 				dx := math.Max(a.Bounds.X-(b.Bounds.X+b.Bounds.W), b.Bounds.X-(a.Bounds.X+a.Bounds.W))
 				dy := math.Max(a.Bounds.Y-(b.Bounds.Y+b.Bounds.H), b.Bounds.Y-(a.Bounds.Y+a.Bounds.H))
 				add(b, a, "icon:text", iconLabelGap, math.Max(dx, dy))
+			}
+		}
+	}
+	return out
+}
+
+// Tables are two-dimensional: neighboring columns must not be tested as
+// consecutive lines. Check separation on either axis for every pair instead.
+func gridInkGaps(items []ContentFitItem) []ContentFitGap {
+	var out []ContentFitGap
+	for i, a := range items {
+		for _, b := range items[:i] {
+			if (a.Kind == "text" && a.TextMetrics != "shaped-ink") || (b.Kind == "text" && b.TextMetrics != "shaped-ink") {
+				continue
+			}
+			dx := math.Max(a.Bounds.X-b.Bounds.X-b.Bounds.W, b.Bounds.X-a.Bounds.X-a.Bounds.W)
+			dy := math.Max(a.Bounds.Y-b.Bounds.Y-b.Bounds.H, b.Bounds.Y-a.Bounds.Y-a.Bounds.H)
+			need := minInkLineGapEm * math.Max(a.FontSize, b.FontSize)
+			if a.Kind == "icon" || b.Kind == "icon" {
+				need = iconLabelGap
+			}
+			actual := math.Max(dx, dy)
+			if need-actual > .01 {
+				out = append(out, ContentFitGap{Before: b.Element, After: a.Element, Kind: b.Kind + ":" + a.Kind, Required: need, Actual: actual, Shortfall: need - actual})
 			}
 		}
 	}

@@ -315,13 +315,18 @@ func renderIsoBoxRounded(o IsoBoxOpts, fonts fontResources) string {
 	if grainID != "" {
 		sb.WriteString(`</g>`)
 	}
-	writeTopLabelAndIconV12(
-		&sb,
-		topOriginX, topOriginY, w, d,
-		o.Label, o.LabelLines, o.Icon, o.IconScale, o.IconAnchor, o.IconOffX, o.IconOffY,
-		o.FontFamily, o.FontSize, o.FontWeight, o.FontColor,
-		fonts,
-	)
+	writeBoxTopContent(&sb, o, topOriginX, topOriginY, perimeterPath(p, false), fonts)
+
+	if len(o.Rows) > 0 && len(frontIdx) >= 2 {
+		k := frontCornerSplit(p, frontIdx)
+		if k > 0 && k < len(frontIdx)-1 {
+			right := sideSubPath(p, frontIdx, k, len(frontIdx)-1)
+			if avgTopX(p, frontIdx, 0, k) > avgTopX(p, frontIdx, k, len(frontIdx)-1) {
+				right = sideSubPath(p, frontIdx, 0, k)
+			}
+			writeStructuredRows(&sb, o, topOriginX, topOriginY, right, fonts)
+		}
+	}
 
 	sb.WriteString(`</g>`)
 	if blurOn {

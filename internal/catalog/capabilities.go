@@ -203,6 +203,7 @@ func buildShapeCaps() []ShapeCap {
 		}
 	}
 	notes := map[string]string{
+		"rectangle":   "box-family structured content: content.header replaces the top label; content.rows/rowColors render on the right face; content.cells/cellColors render a top grid below the header. Rounded boxes retain both. With inherited theme.shapeGeoms, dimensions grow before layout; authored geom remains fixed and overflow is reported",
 		"composite":   "container — holds parts: [] of CompositePart entries",
 		"person":      "human actor: sphere head fused onto a dome torso. Body halves take palette.left/right; palette.leftGradient/rightGradient shade the matching half, palette.topGradient shades BOTH halves as one body gradient (no drawn top face). effects.outline / dropShadow / backglow follow the true head+dome silhouette. style.faces and effects.pattern are ignored (validator warns)",
 		"group":       "v2 primitive — translucent labeled substrate wrapping nested parts",
