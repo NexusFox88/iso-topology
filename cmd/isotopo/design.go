@@ -1,0 +1,92 @@
+package main
+
+import (
+	"context"
+	"encoding/json"
+	"flag"
+	"fmt"
+	"io"
+	"os"
+	"path/filepath"
+
+	isotopo "github.com/NexusFox88/iso-topology"
+)
+
+// designCommand keeps generated placement beside the untouched source. Explicit
+// --state makes replay independent of the current directory or process history.
+func designCommand(args []string) error {
+	fs := flag.NewFlagSet("design", flag.ContinueOnError)
+	statePath := fs.String("state", "", "previous layout-state.json; saved separately from source")
+	width := fs.Float64("width", 960, "intended display width in pixels (160–10000)")
+	reflow := fs.Bool("reflow", false, "recompose unlocked nodes")
+	if err := fs.Parse(args); err != nil {
+		return err
+	}
+	if fs.NArg() != 2 {
+		return fmt.Errorf("usage: isotopo design [--state file] [--width 960] [--reflow] <input.yaml|input.d2|-> <output-dir>")
+	}
+	in, out := fs.Arg(0), fs.Arg(1)
+	var data []byte
+	var err error
+	if in == "-" {
+		data, err = io.ReadAll(os.Stdin)
+	} else {
+		data, err = os.ReadFile(in)
+	}
+	if err != nil {
+		return err
+	}
+	lang, ext := classifyInput(in)
+	doc, err := isotopo.LoadInput(context.Background(), lang, data, isotopo.LayoutDagre)
+	if err != nil {
+		return err
+	}
+	opts := isotopo.DesignOptions{Width: *width, Reflow: *reflow}
+	if *statePath != "" {
+		encoded, err := os.ReadFile(*statePath)
+		if err != nil {
+			return fmt.Errorf("read layout state: %w", err)
+		}
+		opts.Previous = &isotopo.LayoutState{}
+		if err := json.Unmarshal(encoded, opts.Previous); err != nil {
+			return fmt.Errorf("parse layout state: %w", err)
+		}
+	}
+	result, err := isotopo.DesignScene(doc, opts)
+	if err != nil {
+		return err
+	}
+	issues := result.Issues
+	if lang != "d2" {
+		issues = append(issues, isotopo.UnknownKeyIssues(data)...)
+	}
+	for _, issue := range issues {
+		fmt.Fprintf(os.Stderr, "%s: %s: %s\n", issue.Severity, issue.Path, issue.Message)
+	}
+	state, err := json.MarshalIndent(result.State, "", "  ")
+	if err != nil {
+		return err
+	}
+	report, err := json.MarshalIndent(result.Report, "", "  ")
+	if err != nil {
+		return err
+	}
+	if err := os.MkdirAll(out, 0755); err != nil {
+		return err
+	}
+	for _, file := range []struct {
+		name string
+		data []byte
+	}{
+		{"topology.svg", []byte(result.Scene.SVG)},
+		{"source" + ext, data},
+		{"layout-state.json", state},
+		{"report.json", report},
+	} {
+		if err := writeFile(filepath.Join(out, file.name), file.data); err != nil {
+			return err
+		}
+	}
+	fmt.Fprintf(os.Stderr, "designed %s: %s, %d candidates, movement %.2f; inspect report.json and topology.svg\n", out, result.Candidate, result.Candidates, result.Movement)
+	return nil
+}

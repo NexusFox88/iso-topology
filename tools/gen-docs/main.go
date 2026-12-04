@@ -65,7 +65,7 @@ func writeLLMsTxt() error {
 	b.WriteString("# iso-topology\n\n")
 	fmt.Fprintf(&b, "> iso-topology is an open-source Go CLI and library that renders a small text DSL into design-grade 2.5D isometric SVG architecture diagrams. It is a diagram-as-code tool built agent-first: an LLM can discover the DSL (`isotopo capabilities`), validate documents before render (JSONPath-located issues with fix suggestions; exit codes 0 clean / 2 warnings / 3 errors), and produce deterministic, git-diffable SVG. Capabilities v%s: %d iso shapes, %d composition primitives, declarative layout/place positioning (no hand-computed coordinates), %d built-in icons including real brand logos.\n\n",
 		cap.Version, len(cap.Shapes), len(cap.Primitives), len(iso25d.IconCatalog()))
-	b.WriteString("Install: `go install github.com/NexusFox88/iso-topology/cmd/isotopo@main` — local SVG rendering in a Go binary. Inputs: `.yaml` (declarative composition), `.d2` (auto-layout), `.json`. The MCP server (`isotopo-mcp`) exposes seven tools: capabilities, validate, evaluate, repair, render, snapshot, and preview. SVG rendering runs locally; PNG/PDF export needs an external rasterizer. These docs track main; @latest selects a tagged release.\n\n")
+	b.WriteString("Install: `go install github.com/NexusFox88/iso-topology/cmd/isotopo@main` — local SVG rendering in a Go binary. Inputs: `.yaml` (declarative composition), `.d2` (auto-layout), `.json`. The MCP server (`isotopo-mcp`) exposes eight tools: capabilities, design, validate, evaluate, repair, render, snapshot, and preview. SVG rendering runs locally; PNG/PDF export needs an external rasterizer. These docs track main; @latest selects a tagged release.\n\n")
 
 	b.WriteString("Official documentation: https://iso-topology.mintlify.site/ — for setup, examples and current feature limits.\n\n")
 	b.WriteString("## Agent integration\n\n")
@@ -238,17 +238,24 @@ func renderMinimalTemplate(cap isotopo.Capabilities) string {
 	}
 
 	b.WriteString(`
+DESIGN WORKFLOW:
+- For new diagrams, use isotopo design or MCP iso_design. Describe stable
+  node IDs, shapes, labels, groups and all requested relationships. Omit
+  coordinates, geometry and theme unless explicitly required.
+- Save source and layout_state together. Pass previous for stable edits;
+  reflow explicitly recomposes unlocked nodes. Check final report and SVG.
+
 POSITIONING RULES:
-- NEVER hand-compute coordinates. Pick ONE anchor part per scene and
-  chain everything else off it with place; arrange container children
-  with layout. All gaps/padding are in CELLS (1 cell = gridStep).
+- Automatic layout handles ordinary scenes. For authored composition,
+  arrange container children with layout or sibling-relative place.
+  All layout gaps/padding are in CELLS (1 cell = gridStep).
 - A stair = each tile {rightOf: prev, inFrontOf: prev}. A dashboard
   grid = one group with layout {mode: grid}. Region substrates with
   layout or place children auto-size — omit their geom.w/d.
 - offset is a fine-tune delta on top of a solved position. Reach for
   it last, never as the primary mechanism.
-- Sizes stay explicit and semantic: hero parts big (geom 200+),
-  supporting tiles small (60-130).
+- Leave dimensions unset for content-driven family sizing. Explicit geometry
+  is a constraint. Peers should read as peers; no mandatory hero or glow.
 
 OUTPUT CONTRACT:
 - Emit exactly one fenced code block containing valid YAML (or .d2).
@@ -271,9 +278,10 @@ WHEN UNSURE:
   scene needs composition (groups, stairs, stacks, styled boards).
 - Default shapes: rectangle = compute, cylinder = data, person =
   human actor, cloud = external system.
-- Default canvas: {background: "#FAFBFC", grid: iso, gridColor: "#E2E6EE", gridStep: 40}.
-- Connectors: ALWAYS routing orthogonal — every segment must ride the
-  iso grid. Style async links with dash, never with bezier/straight.
+- Omit canvas/theme for the versioned design defaults. Use deliberate,
+  restrained styling when a custom visual language is needed.
+- Orthogonal routing is useful for iso-axis relationships. Preserve explicit
+  ports, waypoints and routing choices. Never remove an edge to improve a score.
 
 <TASK>
 {user's actual prompt here}
@@ -379,6 +387,10 @@ func writeCapabilitiesMarkdown() error {
 	b.WriteString("Generated from `CapabilityReport()`. Do not edit by hand — run\n")
 	b.WriteString("`go run ./tools/gen-docs` to regenerate after a code change.\n\n")
 	b.WriteString("Same content as `isotopo capabilities` JSON, but markdown for skim-reading.\n\n")
+	b.WriteString("## Design workflow\n\n")
+	for _, w := range cap.Workflows {
+		fmt.Fprintf(&b, "### %s\n\nCLI: `%s`; MCP: `%s`; Go: `%s`. Default profile: `%s`; layout state version: %d.\n\n%s\n\n", markdownProse(w.Name), w.CLI, w.MCP, w.Go, w.DefaultProfile, w.StateVersion, markdownProse(w.Description))
+	}
 
 	b.WriteString("## Input formats\n\nThe legacy `manual` layout category means authored composition, not a lack of automatic layout. YAML and JSON support container layouts and relative placement as well as explicit coordinates. The capability report version is separate from the CLI release version.\n\n")
 	b.WriteString("| Extension | Layout | Description |\n|---|---|---|\n")

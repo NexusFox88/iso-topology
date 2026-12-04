@@ -82,6 +82,7 @@ func parseFlags(argv []string) ([]string, error) {
 
 func usage() {
 	fmt.Fprintln(os.Stderr, `usage:
+  isotopo design [--state layout-state.json] [--width 960] [--reflow] <input.yaml|input.d2|-> <output-dir>
   isotopo render [--layout dagre|elk] [--projection iso|top] [--readable] [--no-repair] [--report] <input.yaml|input.d2|-> <output-dir>
   isotopo snapshot [--no-repair] [--report] <input> <output-dir>
   isotopo capabilities
@@ -105,6 +106,9 @@ flags:
                       as theme: { use: <name> }
 
 subcommands:
+  design         architecture-first design: measured content, bounded routed
+                 candidates, and explicit layout-state.json for stable edits.
+                 Leaves source unchanged; inspect report.json for residual issues.
   render         render an input file to <output-dir> (auto-repairs by default;
                  --no-repair opts out, --report writes report.json)
   snapshot       render + rasterize to a FAITHFUL deterministic topology.png

@@ -196,94 +196,51 @@ nodes:
 The preset names (`cubeA/B/C`) are internal to each style file — rename them
 to role-meaningful names (`hero`, `satellite`, `ghost`) when you apply them.
 
-## 3 · Design FIRST, then build
+## 3 · Describe architecture, then use the design workflow
 
-Decide these BEFORE writing any DSL — they are what separate "senior architect"
-from "auto-layout dump":
+Start with stable IDs, node types, labels, groups and all requested relationships.
+Use `isotopo design scene.yaml out` or MCP `iso_design` for new drawings. Omit
+coordinates, dimensions and theme unless the user needs explicit constraints.
+The engine measures content, chooses bounded routed candidates and supplies a
+restrained technical presentation. Do not invent a hero, glow or decorative
+platform. Peers should read as peers; emphasis must express a real distinction.
 
-1. **Palette, up front. ≤ 3 hues for the whole diagram** (+ optionally one
-   accent hue for the single most important node). Pick the domain's
-   conventional colours (AWS amber, cloud blue, data green, security red…). When
-   you have many tiers, separate sub-items by **light/dark shades of the SAME
-   hue** — never add a 4th hue. >3 hues reads as noise.
-2. **One hero, the rest quiet.** At most one node gets gradient flanks +
-   `backglow` + `dropShadow`. Everything else stays calm.
-3. **Group with real containers.** To draw a "zone/lane/module", use a `group`
-   with nested `parts:` and a `layout: { mode: row|column|grid }` — it arranges
-   its children AND its slab auto-wraps them (omit the group's `geom.w/d` so it
-   sizes to fit). `boundary` is the same but renders as a dashed outline-only
-   region (VPC / trust zone). (This is a real container — see the pitfall in §6
-   about NOT faking it with a bare rectangle.)
-4. **Keep connectors simple — wire at the group level.** When several nodes in
-   a group talk to the outside, route ONE representative/entry node out, not a
-   wire per node. And the same on the RECEIVING end: **an edge bound for a group
-   should land on that group (its representative/entry node), not dive into a
-   specific deep child** — inter-module links read as module→module, with
-   intra-group detail expressed by intra-group edges. Fewer, higher-level wires
-   = far more readable.
-5. **Aim for a near-square canvas.** Architecture diagrams should not be long
-   bars. Plan the module layout as a roughly square grid, not one long row.
+Use silhouettes, family proportions, consistent face lighting and normalized
+face details for visual richness. `content.header`, `rows` and `cells` support
+information panels; check shape support in capabilities. Named theme presets
+avoid duplicating styles. Never delete relationships or invent a representative
+edge to improve the score. A scoped overview must be labeled as an overview.
 
-For a big/vague request, divide and conquer: (a) sketch 2–6 modules with their
-members (6–12 meaningful nodes, not 3 toy boxes); (b) lock the palette + icon
-+ size conventions; (c) build one module at a time, `validate` each before the
-next; (d) wire cross-module edges, then `evaluate` + `render`. A single small
-diagram can skip the module loop.
+## 4 · Keep edits stable and source owned by the user
 
-## 4 · Positioning rules (hard requirements)
-
-- NEVER hand-compute coordinates. Pick ONE anchor part (no `place`); chain the
-  rest with `place: {rightOf|leftOf|above|inFrontOf|behind: <sibling-id>, gap: N}`.
-  `gap` is in CELLS (1 cell = canvas `gridStep`, default 40). Arrange a
-  container's children with `layout: {mode: row|column|grid|ring, gap: N}`.
-- **Dense DAG (15+ nodes, multi-layer fan-in/fan-out)?** Add an engine to the
-  auto container: `layout: { mode: auto, engine: elk }` (or `dagre`) — a real
-  layered layout replaces the built-in heuristic and typically eliminates most
-  crossings/tunnels. Offline and deterministic; falls back to the built-in
-  path (with a warning) if the engine can't handle the graph.
-- **Parts intentionally overlapping in projection** (stairs, stacked tiers,
-  dense boards) and something paints in the wrong order? Set
-  `canvas: { depthSort: true }` — parts then paint back-to-front by world
-  depth instead of authoring order.
-- A stair = each tile `{rightOf: prev, inFrontOf: prev}`. A board = one `group`
-  with `layout: {mode: grid}`, `geom.w/d` omitted (auto-sizes). A ring =
-  satellites on the anchor's four sides + four diagonals.
-- `offset` is a fine-tune delta only; `offset.wz` lifts a part (the one axis the
-  solver never sets). Sizes stay semantic: hero 150–220, standard ~90–120 with
-  h 30–60, thin tiles h 8–20.
-- Reuse styles with `theme.presets` (define `hero`/`tile`/`ghost` once, parts
-  say `preset: tile`) instead of repeating style blocks.
-
-Guides: `docs/guides/scene-design.md`, task→primitive `docs/agent/RECIPES.md`.
-
-## 5 · Self-check loop, then render
+Save `layout-state.json` alongside the unchanged source. For the next revision:
 
 ```bash
-isotopo validate scene.yaml     # legality — fix every error (exit 3) first
-isotopo evaluate scene.yaml     # layout quality — JSON scorecard (plan + real iso routes)
-isotopo render  scene.yaml ./out
+isotopo design --state out/layout-state.json scene.yaml next
 ```
 
-- `validate`: issues are JSONPath-located with a `suggest` — apply it, re-run.
-  Overlap warnings name the colliding pair → raise that `place` gap. **Never
-  render at exit 3.**
-- `evaluate`: aim for `crossings: 0` and `edges_through_nodes: 0`. A nonzero
-  count means a connector tunnels a node or two edges cross — fix by routing the
-  group's representative node (§3.4), nudging placement, switching the guilty
-  edge to `routing: orthogonal2` (§2), or — for a dense DAG — re-laying the
-  container with `layout: { mode: auto, engine: elk }` (§4). `render` also runs
-  a repair pass by default that escalates tunnelling/crossing edges to
-  `orthogonal2` on its own when that measurably improves the scene.
-  `evaluate scene.yaml ./out` also writes `plan.svg` marking the problems red.
-- **Aspect ratio:** read the rendered `topology.svg` `viewBox` (or `width`/
-  `height`). If w:h is more lopsided than ~2.2:1 (or 1:2.2), re-grid the modules
-  toward square before shipping.
-- If you can rasterize (headless Chrome at the SVG's viewBox size), take ONE
-  screenshot and check: nothing clipped, labels legible, one hero, on-grid
-  connectors. Cap at ~3 renders per round — don't spin.
+With MCP, pass the returned `layout_state` as `previous`. Preserve IDs when a label
+changes. Save source/state pairs for undo and reopen. `--reflow` explicitly
+recomposes unlocked nodes; saved locks and newly authored coordinates remain
+constraints. Do not write automatically resolved coordinates into source during
+preview. Explicit sizes, layouts, ports, waypoints and elevation are authoritative.
 
-Once `validate`/`evaluate` are clean, do the visual self-review in §5.5 BEFORE
-the §8 handoff — don't stop at a silent file write.
+For a deliberately authored composition, relative placement and row/column/grid/
+ring layouts remain supported. Use the lower-level `render` command when that
+workflow is intended; it does not replay a design state.
+
+## 5 · Inspect the submitted result
+
+`design` returns SVG, unchanged source, state and a report. Exit 0 only means
+artifacts were generated. Inspect final `readability`, located defects and
+`display` metrics, then inspect the actual SVG/PNG. The display metric measures
+transformed font em size, not glyph contrast or fallback quality. Partial
+measurements must remain partial in the delivery explanation.
+
+Verify the target reading width, not only a huge full-resolution screenshot.
+Use 960/576px for reading and 320px for overview with a full-size access path.
+Small text, hidden arrows, unnecessary bends or unstable edits need attention.
+Keep architectural facts; report unresolved constraints honestly.
 
 ## 5.5 · Look at it — mandatory visual self-review BEFORE you ship
 
@@ -307,8 +264,8 @@ not a ship. A diagram that fails either axis is not done.
 - **Tiles separate from their tray and the canvas** — a node must not melt into
   the slab it sits on or the background (the validator's contrast warnings catch
   the worst of this — but your eye is the final judge).
-- **One hero louder, the rest calm** — exactly one node carries the accent / glow;
-  the field is not a rainbow of equals.
+- **Meaningful hierarchy** — peers remain peers; use restrained accents only for
+  declared distinctions. Decorative glow and gradients are not defaults.
 
 **B · Composition sense — do the proportions and structure read?**
 - **Parent ⊃ child sizing is harmonious** — a group slab comfortably wraps its
@@ -396,9 +353,9 @@ Delete removes it — each as a single undo step; pan with alt- or middle-drag),
 **drag a node onto a group to move it in / onto the canvas to move it out**
 (the target group highlights), **right-click to restyle / edit details**,
 **toggle ◳ Iso / ◰ Plan**, **undo/redo**, and **export ↓ SVG / ↓ PNG / ↓ YAML**.
-Studio edits live in an in-browser copy (the file on disk is never written), so
-to keep changes they use **↓ YAML**. You can't drive Studio yourself — surfacing
-it is the handoff. Guide: `docs/guides/studio.md`.
+Studio previews use the browser copy; autosave and Save now write the served
+file. Check the save indicator and reread the file before another agent edit.
+Downloads create separate artifacts. Guide: `docs/guides/studio.md`.
 
 Speak in product terms ("your diagram's at out/topology.svg; I've opened the
 live editor at localhost:8731 — drag things around or restyle there, and hit
@@ -406,34 +363,17 @@ Download YAML to keep edits"), not engine internals.
 
 ## Minimal scene template
 
+Use this with `isotopo design` or `iso_design`:
+
 ```yaml
-canvas: { background: "#F5F6F8", grid: iso, gridColor: "#E8ECF2", gridStep: 40 }
-theme:
-  text: { family: "Inter, system-ui, sans-serif", size: 10, weight: "600", color: "#3F3F46" }
 nodes:
   scene:
     shape: composite
     parts:
-      - id: hero
-        shape: rectangle
-        geom: { w: 170, d: 170, h: 24 }
-        icon: "iso://glyph/sparkles/7C5CFC"
-        label: "Core"
-        style:
-          palette:
-            top: "#FFFFFF"
-            leftGradient:  { from: "#7C3AED", to: "#4C1D95", dir: "down" }
-            rightGradient: { from: "#8B5CF6", to: "#5B21B6", dir: "down" }
-          effects: { cornerRadius: 14, backglow: { color: "#A78BFA", radius: 46, opacity: 0.4 } }
-      - id: store
-        shape: cylinder
-        place: { rightOf: hero, gap: 2.5 }
-        geom: { w: 118, d: 118, h: 40 }
-        icon: "iso://glyph/database"
-        label: "Store"
-        style: { palette: { top: "#C084FC", left: "#9333EA", right: "#7E22CE" } }
+      - {id: api, shape: rectangle, label: API}
+      - {id: store, shape: cylinder, label: Storage}
     connectors:
-      - { from: hero, to: store, routing: orthogonal, arrow: triangle, stroke: { color: "#8B5CF6", width: 1.2 } }
+      - {from: api, to: store, routing: orthogonal}
 ```
 
 ## References (fetch on demand, don't preload)

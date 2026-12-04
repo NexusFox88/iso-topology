@@ -1,149 +1,88 @@
 ---
 title: "Design a scene"
-description: "Choose layouts, hierarchy, colors, and connector styles for readable architectures."
+description: "Design architecture diagrams through content, shape families, measured layout and repeatable edits."
 ---
 
-This is the visual style guide behind the
-[showcase gallery](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology). The DSL reference tells
-you what every field does; this guide tells you which fields to reach
-for so the output looks like a launch-post illustration instead of a
-clip-art collage. Humans and agents follow the same rules — the
-[agent skill](https://github.com/NexusFox88/iso-topology/blob/main/skills/draw-iso-diagram/SKILL.md) is a condensed
-version of this page.
+Start with architecture: components, groups and relationships. Use
+[`isotopo design`](../reference/cli.md#isotopo-design--architecture-first-drawing-and-stable-edits)
+or MCP `iso_design` to let the engine measure content and compare routed layouts.
+Keep the returned layout state with the source for subsequent edits.
 
-## The five rules
+## Give every visual choice a job
 
-**1. One hero.** Every scene has exactly one visually dominant
-element: bigger footprint (150–220 vs 90–120), taller or haloed,
-gradient flanks. Everything else stays quiet. Two heroes read as
-noise; zero heroes read as a parts catalog.
+**Silhouette conveys type.** Services can use low rectangular panels, storage a
+cylinder, gateways a prism and compute a rack. Use a shared family proportion;
+let the content measurer grow a node when it needs more room. A new label should
+not require manually tuning every width, depth or height.
 
-**2. One accent.** Pick a single accent hue per scene and spend it
-on: the hero's flanks, the connectors, and icon tints. Neutrals
-(white tops, grey or near-black sides) carry everything else.
-Reference palettes:
+**Faces convey structure.** Top and side tones follow consistent lighting.
+Rounded and sharp nodes use the same material rules. Optional inset, divider,
+slots and indicator details use normalized coordinates on an actual face and
+clip to its contour. Reuse these details in presets rather than drawing decorative
+SVG over a node; the real silhouette still determines connection and selection.
 
-| Scene mood | Canvas | Neutral sides | Accent |
-|---|---|---|---|
-| light / product | `#F5F6F8` | `#E2E4EA` / `#EEF0F4` | violet `#7C3AED` |
-| light / data | `#FFFFFF` | `#D8DAE3` / `#E8EAF1` | indigo `#4F46E5` |
-| dark / infra | `#0A0A0B` + iso grid `#161619` | `#0E0E11` / `#141417` | cyan `#22D3EE` |
-| dark / green | `#0B0D0C` + iso grid `#151A17` | `#0D0F10` / `#111416` | emerald `#10B981` |
+**Content takes priority.** A title, short body rows or a small table can live in
+the node. Use `content.header`, `content.rows` or `content.cells` where supported;
+rectangle and square are useful information panels. Group captions and horizontal
+screen labels serve different reading needs. Inspect long names, Chinese text and
+font fallback at the final display size. An explicit fixed box can still overflow.
 
-**3. Top faces are canvases.** A glyph plus a 1–3 word caption,
-nothing more (`icon: "iso://glyph/gpu"` + `label: "GPU Pool"` — the
-renderer centres them as one block, auto-wraps and auto-shrinks so
-nothing ever overflows the face). Paragraphs go to screen space:
-`style.text.orient: screen` puts the label under the part;
-`annotations` add callouts with leader lines.
+**Emphasis needs a reason.** Architecture does not require one oversized hero.
+Peers should read as peers. Use stroke weight, silhouette and a restrained accent
+for a real distinction; planned state can use dashed strokes as well as color.
+Neon, decorative glows, purple gradients and filler platforms are not defaults.
 
-**4. Effects are a budget, not a default.** `backglow` — once per
-scene, on the hero. `dropShadow` — heroes and floating tiles, soft
-and colored with the accent at ~20% alpha. `pattern` — one texture
-panel or one data surface. `cornerRadius` — everywhere (8–14), it's
-what makes tiles read as designed objects.
+## Reuse a node family
 
-**5. Never compute coordinates.** Pick the composition pattern, let
-the solver do geometry (all gaps in cells):
-
-| Composition | One-liner | Worked example |
-|---|---|---|
-| hub-and-spoke | `layout: {mode: ring, gap: 2.6}` — first child is the hub | [ai-platform](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/ai-platform/input.yaml) |
-| dashboard / board | `group` + `layout: {mode: grid, cols: N}` — substrate auto-sizes | [langchain-app](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/langchain-app/input.yaml) |
-| layered flow | anchor part + `place` chains (`rightOf`, `behind`) | [lakehouse-agent](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/lakehouse-agent/input.yaml) |
-| dual plane | two `layout: row` groups, the second `place: {inFrontOf: …}` | [rag-pipeline](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/rag-pipeline/input.yaml) |
-| metric bars + ghosts | bars in a `place` chain, ghosts `place: {above: <bar>}` | [training-compute](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/training-compute/input.yaml) |
-| exploded plate stack (PCB) | plates chained with `above` + a `wz` lift each | [platform-board](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/platform-board/input.yaml) |
-| stair | each tile `{rightOf: prev, inFrontOf: prev, gap: 0}` | [RECIPES § stair](../agent/RECIPES.md#i-want-a-staircase-climbing-the-iso-axis) |
-
-## Ship a design system with `theme.presets`
-
-Repeated style blocks are a smell. Name them once in the theme and
-reference by name — presets merge between the per-shape defaults and
-the part's own `style`, work in JSON as well as YAML (unlike `&`
-anchors), and validate with "did you mean" suggestions:
+The `technical` theme exposes `instrument`, `compute`, `planned` and `emphasis`
+presets. Its family dimensions are available through `theme.shapeGeoms`.
+Author dimensions take precedence over role dimensions, then family dimensions.
+Containers retain their content-driven sizing.
 
 ```yaml
-theme:
-  presets:
-    satellite:
-      palette: { top: "#FFFFFF", left: "#E2E4EA", right: "#EEF0F4" }
-      stroke:  { color: "#D6D9E0", width: 1 }
-      effects:
-        cornerRadius: 12
-        dropShadow: { dx: 0, dy: 7, blur: 10, color: "rgba(63,63,70,0.14)" }
-
+theme: {use: technical}
 nodes:
   scene:
     shape: composite
-    layout: { mode: ring, gap: 2.6 }
     parts:
-      - { id: core, ... }                                   # the hero, styled inline
-      - { id: llm,  preset: satellite, icon: "iso://glyph/chat",   label: "LLM Gateway" }
-      - { id: gpu,  preset: satellite, icon: "iso://glyph/gpu",    label: "GPU Pool" }
-      - { id: lake, preset: satellite, icon: "iso://glyph/lake",   label: "Data Lake" }
+      - {id: api, shape: rectangle, preset: instrument, label: API}
+      - {id: worker, shape: rectangle, preset: compute, label: Worker}
+      - {id: store, shape: cylinder, preset: planned, label: Storage}
+    connectors:
+      - {from: api, to: worker, routing: orthogonal}
+      - {from: worker, to: store, routing: orthogonal}
 ```
 
-A part can still override any field on top of its preset
-(`preset: satellite` + `style: {stroke: {color: "#F00"}}`).
-Typical systems need three presets: `hero`, `satellite`/`tile`,
-and `ghost` or `pedestal`.
+An explicit `technical` theme uses its authored theme defaults. Unthemed
+`isotopo design` uses the versioned `technical-v1` workflow profile, with compact
+solids and a larger text budget. They are intentionally distinct contracts.
 
-## Connector grammar
+## Preserve architecture while improving composition
 
-- **`routing: orthogonal`, always.** Every segment must ride the iso
-  grid (±30° on screen) — a line that cuts across the 2.5D lattice
-  instantly breaks the illusion. When two anchors already share an
-  iso axis the route collapses to a single on-axis segment, so
-  "straight-looking" lines come from ALIGNED LAYOUT, not from
-  `routing: straight`.
-- Async / replication / background links: same orthogonal routing,
-  distinguished by `dash` — never by bezier curves.
-- Hairline widths: 1–1.2 for relationship spokes, 1.6–2 for primary
-  flow. Solid = synchronous path, dashed = async.
-- Arrows (`arrow: triangle`) only where direction carries meaning.
-- Pill labels sit at the route's midpoint and paint UNDER parts —
-  leave enough gap between connected parts for the label to land in
-  open canvas.
+Use real `group` or `boundary` containers for declared modules. Omit their width
+and depth when they should wrap children. Use `auto` for graph-driven arrangement;
+choose row, column, grid or ring only when that structure conveys meaning.
+Never delete an edge or replace it with an invented group relationship to raise a
+quality score. A separate overview can simplify a graph if its scope is explicit.
 
-## Depth tricks
+Orthogonal routing provides a consistent isometric direction grammar. Straight
+and polyline routes remain useful when deliberately selected. Keep explicit ports,
+waypoints and elevation semantics; an apparent shortcut must not change what an
+edge connects to. Prefer a better layout to a long detour around misplaced nodes.
 
-> These tricks are for **decorative** elements — ghosts, texture
-> panels, pedestals, backdrops — that carry **no connectors**.
-> Functional nodes that are wired together must share one ground
-> plane (tier): give a whole tier a single `wz`, never scatter peer
-> nodes at different heights, or their orthogonal connectors will
-> sprout vertical drop segments. Elevate by tier, not per node.
+## Check the artifact and the next edit
 
-- **Texture panel**: a large thin tile with
-  `pattern: {kind: dots}` floating `behind` the hero adds depth for
-  one part's worth of YAML.
-- **Replica stacks**: `stack: {count: 3}` on a cylinder or thin tile
-  reads instantly as "replicated".
-- **Ghost volumes**: a `place: {above: …}` box with
-  `palette: none` + dashed stroke shows capacity/budget headroom.
-- **Pedestals**: small flat neutral tiles scattered with `place`
-  diagonals fill negative space in marketing shots.
-- **Hatch-filled accent tiles**: `pattern: {kind: hatch}` in the
-  accent color on a near-white top reads as "circuit / blueprint"
-  (see platform-board's chips).
-- **Wireframe ghosts**: `effects.wireframe` + dashed stroke for
-  floating frames and dashed inset borders — exempt from overlap
-  warnings by design.
-- **Film grain**: `effects.grain` for the monochrome editorial
-  register — one strong texture style per scene, don't mix with
-  neon glows.
+1. Inspect `report.json` for hidden text, body occlusion, tunnels, overlaps,
+   crossings and excessive bends. Review the actual SVG too.
+2. Check the intended page width: 960px for detailed reading, 576px for narrow
+   documentation and 320px for overview. If labels become too small, offer a full
+   size view or split the information; do not claim the overview is fully readable.
+3. Add a node, lengthen a name and delete a node with the previous layout state.
+   Check that unrelated regions remain stable and new routes do not cut through
+   existing objects. Save and reopen the source/state pair.
+4. Use explicit reflow when the structure needs recomposition. Locked placements
+   remain constraints; a successful command does not guarantee a global optimum.
 
-## Pre-ship checklist
-
-1. `isotopo validate` exits 0 — no overlap warnings you haven't
-   consciously accepted.
-2. Exactly one hero, one accent. Count your backglows: ≤ 1.
-   Adjacent nodes must be tonally separable — never the same fill on
-   touching or peer objects (use a tonal ladder in mono scenes).
-3. Every top face: glyph + short caption, long text in screen space.
-4. Connectors all orthogonal or deliberately bezier — no default
-   `straight` cutting across the grid by accident.
-5. Render and look once at `out/topology.html`: nothing clipped,
-   labels legible at 100% zoom, scene reads left-to-right or
-   hub-outward in under three seconds.
+The [node gallery](https://github.com/NexusFox88/iso-topology/tree/main/samples/topology/node-design-system)
+and [structured-content example](https://github.com/NexusFox88/iso-topology/tree/main/samples/topology/structured-nodes)
+show reusable source. Their exact appearance also depends on the chosen display width.

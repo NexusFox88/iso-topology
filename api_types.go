@@ -460,6 +460,15 @@ type RenderOpts = model.RenderOpts
 // RenderReport is the single payload emitted by `render --report`.
 type RenderReport = diagnostics.RenderReport
 
+// DisplayReport observes projected font em sizes at final display widths.
+type DisplayReport = diagnostics.DisplayReport
+
+// DisplayTarget describes the typography budget at one display width.
+type DisplayTarget = diagnostics.DisplayTarget
+
+// DisplayText locates one of the smallest submitted text lines.
+type DisplayText = diagnostics.DisplayText
+
 // RepairOptions selects which repair passes run beyond the always-on defect
 // loop. Compose additionally runs the composition pass (ComposeScene):
 // bounded alignment snapping of explicitly-offset parts onto their

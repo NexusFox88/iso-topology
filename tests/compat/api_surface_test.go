@@ -15,6 +15,7 @@ import (
 )
 
 var (
+	_ func(*isotopo.Document, isotopo.DesignOptions) (isotopo.DesignResult, error) = isotopo.DesignScene
 	_ *isotopo.AnchorPoint
 	_ *isotopo.Annotation
 	_ func(arg0 string, arg1 []byte, arg2 isotopo.EditOp) ([]byte, string, []isotopo.Issue, error) = isotopo.ApplyOp

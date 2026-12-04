@@ -13,8 +13,8 @@ core() {
 wasm() {
   GOOS=js GOARCH=wasm go build ./...
   env -i PATH="$PATH" HOME="$HOME" GOOS=js GOARCH=wasm \
-    go test -exec="$(go env GOROOT)/lib/wasm/go_js_wasm_exec" ./iso25d ./internal/style ./internal/geometry ./internal/layout ./internal/routing ./tests/integration \
-      -run 'TestFreeText|TestGroupCaption|TestStructured|TestIdentifierWrapping|TestProjectedTracks|TestFaceDetail|TestCylinderDetail|TestPrismDetail|TestShapeGeometry|TestRoundedSplitSurface|TestLayoutRing|TestSpatialPainterForegroundOrderWithoutRasterizer|TestSpatialClipParityAndOwnership|TestIsoRouteCrowding|TestRegion|TestIsoSimpleRoutes|TestIsoDocumentationRoutingBenchmarks|TestPlanSimpleRoutes|TestPlanDocumentationRoutingBenchmarks|TestPlanSubstrate' \
+    go test -exec="$(go env GOROOT)/lib/wasm/go_js_wasm_exec" ./iso25d ./internal/style ./internal/geometry ./internal/layout ./internal/routing ./internal/svgdoc ./cmd/isotopo-playground ./tests/integration \
+      -run 'TestDesign|TestDisplay|TestSubmitted|TestBrowserDesign|TestFreeText|TestGroupCaption|TestStructured|TestIdentifierWrapping|TestProjectedTracks|TestFaceDetail|TestCylinderDetail|TestPrismDetail|TestShapeGeometry|TestRoundedSplitSurface|TestLayoutRing|TestSpatialPainterForegroundOrderWithoutRasterizer|TestSpatialClipParityAndOwnership|TestIsoRouteCrowding|TestRegion|TestIsoSimpleRoutes|TestIsoDocumentationRoutingBenchmarks|TestPlanSimpleRoutes|TestPlanDocumentationRoutingBenchmarks|TestPlanSubstrate' \
       -count=1
 }
 

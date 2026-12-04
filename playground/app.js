@@ -1,9 +1,9 @@
 import {templates} from './templates.js';
 const $=id=>document.getElementById(id),source=$('source');
 const requested=new URLSearchParams(location.search).get('example');
-let worker,ready=false,serial=0,revision=0,current=null,scene=Object.hasOwn(templates,requested)?requested:'service',timer,deadline,blobURL,history=[];
-const actions=['node','label','apply','add','delete','from','to','connect','iso','top'];
-function lock(){for(const id of actions)$(id).disabled=true;$('download-svg').disabled=true;$('download-source').disabled=true;$('canvas').classList.add('stale');}
+let worker,ready=false,serial=0,revision=0,current=null,scene=Object.hasOwn(templates,requested)?requested:'service',timer,deadline,blobURL,history=[],redoHistory=[],layoutState=null;
+const actions=['node','label','apply','add','delete','from','to','connect','iso','top','reflow'];
+function lock(){for(const id of actions)$(id).disabled=true;$('download-svg').disabled=true;$('download-source').disabled=true;$('download-project').disabled=true;$('undo').disabled=true;$('redo').disabled=true;$('canvas').classList.add('stale');$('open-svg').removeAttribute('href');$('open-svg').setAttribute('aria-disabled','true');}
 function message(text){$('status').textContent=text;}
 function boot(){
  worker?.terminate();ready=false;lock();$('retry').hidden=true;message('Loading the local drawing engine…');
@@ -16,19 +16,21 @@ function boot(){
   if(!current||data.id!==current.id)return;
   clearTimeout(deadline);if(current.revision!==revision||current.source!==source.value)return;
   const result=data.result;
-  if(result.error){$('loading').hidden=true;message('Needs attention');$('diagnostics').textContent=[result.error,...(result.issues||[]).map(i=>`${i.path}: ${i.message}`)].join('\n');lock();return;}
-  if(result.source!==source.value){history.push(source.value);history=history.slice(-30);source.value=result.source;revision++;}
+  if(result.error){$('loading').hidden=true;message('Needs attention');$('diagnostics').textContent=[result.error,...(result.issues||[]).map(i=>`${i.path}: ${i.message}`)].join('\n');lock();$('undo').disabled=!history.length&&!(accepted&&accepted.source!==source.value);$('redo').disabled=!redoHistory.length;return;}
+  if(!current.history&&accepted&&accepted.source!==result.source){history.push({source:accepted.source,layout_state:accepted.layout_state});history=history.slice(-30);redoHistory=[];}
+  if(result.source!==source.value){source.value=result.source;revision++;}
+  layoutState=result.layout_state;
   const added=result.nodes?.find(n=>!accepted?.nodes?.some(old=>old.id===n.id));
   accepted=result;renderResult(result,current.op==='add'?added?.id:null);
  };
 }
 let accepted=null;
 function fatal(text){worker?.terminate();ready=false;clearTimeout(deadline);lock();$('loading').hidden=true;$('retry').hidden=false;message(text);}
-function request(op){
+function request(op,{reflow=false,history:restoring=false}={}){
  lock();if(!ready)return;clearTimeout(timer);clearTimeout(deadline);
- const id=++serial;current={id,revision,source:source.value,op:op?.kind};message('Rendering your source…');
- deadline=setTimeout(()=>fatal('This scene took too long. Simplify the source, then reload the engine.'),12000);
- worker.postMessage({id,request:{source:source.value,...(op?{op}: {})}});
+ const id=++serial;current={id,revision,source:source.value,op:op?.kind,history:restoring};message('Rendering your source…');
+ deadline=setTimeout(()=>fatal('This scene took too long. Simplify the source, then reload the engine.'),45000);
+ worker.postMessage({id,request:{source:source.value,previous:layoutState,reflow,width:Math.max(160,Math.min(10000,$('canvas').clientWidth||960)),...(op?{op}: {})}});
 }
 function renderResult(result,selectID){
  const previous=$('node').value;const nodes=result.nodes||[];
@@ -36,16 +38,20 @@ function renderResult(result,selectID){
  if(selectID)$('node').value=selectID;else if(!previous&&nodes.some(n=>n.id==='api'))$('node').value='api';
  if(nodes.length>1&&$('from').value===$('to').value)$('to').selectedIndex=1;
  updateLabel();
- const next=URL.createObjectURL(new Blob([result.svg],{type:'image/svg+xml'}));$('diagram').src=next;if(blobURL)URL.revokeObjectURL(blobURL);blobURL=next;
+ const next=URL.createObjectURL(new Blob([result.svg],{type:'image/svg+xml'}));$('diagram').src=next;if(blobURL)URL.revokeObjectURL(blobURL);blobURL=next;$('open-svg').href=next;$('open-svg').setAttribute('aria-disabled','false');
  $('diagram').hidden=false;$('loading').hidden=true;$('canvas').classList.remove('stale');
  for(const id of actions)$(id).disabled=false;$('delete').disabled=nodes.length<2;
- $('download-svg').disabled=false;$('download-source').disabled=false;$('undo').disabled=!history.length;
- $('diagnostics').textContent=(result.issues||[]).map(i=>`${i.severity} · ${i.path}: ${i.message}`).join('\n');
+ $('download-svg').disabled=false;$('download-source').disabled=false;$('download-project').disabled=false;$('undo').disabled=!history.length;$('redo').disabled=!redoHistory.length;
+ const notes=(result.issues||[]).map(i=>`${i.severity} · ${i.path}: ${i.message}`);
+ const quality=result.report?.readability,display=result.report?.display;
+ if(quality&&(quality.occlusions+quality.body_occlusions+quality.tunnels+quality.overlaps)>0)notes.push('Some content or routes still need attention. Inspect the diagram before exporting.');
+ if(display?.recommended_width>$('canvas').clientWidth)notes.push(`Small text: view at approximately ${display.recommended_width}px wide or use a smaller subgraph.`);
+ $('diagnostics').textContent=notes.join('\n');
  message(`${nodes.length} components · ${result.issues?.length||0} diagnostics · ready`);
  const top=/projection:\s*top\b/.test(result.source);$('iso').setAttribute('aria-pressed',String(!top));$('top').setAttribute('aria-pressed',String(top));
 }
 function updateLabel(){$('label').value=accepted?.nodes?.find(n=>n.id===$('node').value)?.label||'';}
-function replace(text,{remember=true}={}){if(remember)history.push(source.value);source.value=text;revision++;lock();request();}
+function replace(text,{remember=true,state=null}={}){if(remember){history.push({source:source.value,layout_state:layoutState});history=history.slice(-30);redoHistory=[];}source.value=text;layoutState=state;revision++;lock();request(null,{history:true});}
 function download(name,contents,type){if(!accepted||accepted.source!==source.value||$('canvas').classList.contains('stale'))return;const u=URL.createObjectURL(new Blob([contents],{type}));const a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);}
 source.addEventListener('input',()=>{revision++;lock();message('Source changed — updating preview…');clearTimeout(timer);timer=setTimeout(()=>request(),550);});
 $('node').addEventListener('change',updateLabel);
@@ -54,11 +60,14 @@ $('add').onclick=()=>request({kind:'add'});
 $('delete').onclick=()=>request({kind:'delete',target:'node',id:$('node').value});
 $('connect').onclick=()=>request({kind:'add-edge',fields:{from:$('from').value,to:$('to').value}});
 for(const id of ['iso','top'])$(id).onclick=()=>request({kind:'set-field',target:'canvas',fields:{projection:id}});
-$('undo').onclick=()=>{const prev=history.pop();if(prev!==undefined)replace(prev,{remember:false});};
+$('undo').onclick=()=>{const prev=$('canvas').classList.contains('stale')&&accepted&&accepted.source!==source.value?{source:accepted.source,layout_state:accepted.layout_state}:history.pop();if(prev){redoHistory.push({source:source.value,layout_state:layoutState});replace(prev.source,{remember:false,state:prev.layout_state});}};
+$('redo').onclick=()=>{const next=redoHistory.pop();if(next){history.push({source:source.value,layout_state:layoutState});replace(next.source,{remember:false,state:next.layout_state});}};
+$('reflow').onclick=()=>{history.push({source:source.value,layout_state:layoutState});redoHistory=[];request(null,{reflow:true,history:true});};
 $('reset').onclick=()=>{if(source.value===templates[scene].source||confirm('Reset to the example? Download your YAML first if you want to keep these edits.'))replace(templates[scene].source);};
 for(const button of document.querySelectorAll('[data-template]'))button.onclick=()=>{if(source.value!==templates[scene].source&&!confirm('Switch example? Download your YAML first to keep your changes.'))return;scene=button.dataset.template;for(const b of document.querySelectorAll('[data-template]'))b.setAttribute('aria-pressed',String(b===button));$('scene-name').textContent=templates[scene].name;replace(templates[scene].source);};
+$('download-project').onclick=()=>download('architecture.isotopo.json',JSON.stringify({version:1,source:accepted.source,layout_state:accepted.layout_state},null,2),'application/json');
 $('download-source').onclick=()=>download('architecture.yaml',accepted.source,'text/yaml');$('download-svg').onclick=()=>download('architecture.svg',accepted.svg,'image/svg+xml');
-$('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;if(f.size>65536){$('diagnostics').textContent='Choose a YAML file smaller than 64 KiB.';return;}replace(await f.text());e.target.value='';};
+$('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{if(f.size>196608)throw new Error('Choose a project under 192 KiB or YAML under 64 KiB.');const text=await f.text();if(f.name.endsWith('.json')){const project=JSON.parse(text);if(project.version!==1||typeof project.source!=='string'||!project.layout_state)throw new Error('Expected an iso-topology project with source and layout state.');replace(project.source,{state:project.layout_state});}else{if(f.size>65536)throw new Error('Choose YAML under 64 KiB.');replace(text);}}catch(error){$('diagnostics').textContent=error.message;}e.target.value='';};
 $('retry').onclick=boot;
 source.value=templates[scene].source;$('scene-name').textContent=templates[scene].name;for(const b of document.querySelectorAll('[data-template]'))b.setAttribute('aria-pressed',String(b.dataset.template===scene));boot();
 fetch('version.json').then(r=>r.json()).then(v=>{$('version').textContent=`Engine ${v.commit.slice(0,7)} · no model calls`;}).catch(()=>{});

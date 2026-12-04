@@ -13,6 +13,12 @@ import (
 
 func TestPublicStructFields(t *testing.T) {
 	types := map[string]reflect.Type{
+		"WorkflowCap":    reflect.TypeFor[isotopo.WorkflowCap](),
+		"DesignOptions":  reflect.TypeFor[isotopo.DesignOptions](),
+		"DesignResult":   reflect.TypeFor[isotopo.DesignResult](),
+		"LayoutState":    reflect.TypeFor[isotopo.LayoutState](),
+		"LayoutPosition": reflect.TypeFor[isotopo.LayoutPosition](),
+
 		"AnchorPoint":                 reflect.TypeFor[isotopo.AnchorPoint](),
 		"Annotation":                  reflect.TypeFor[isotopo.Annotation](),
 		"Backglow":                    reflect.TypeFor[isotopo.Backglow](),
@@ -91,6 +97,9 @@ func TestPublicStructFields(t *testing.T) {
 		"PrimitiveCap":                reflect.TypeFor[isotopo.PrimitiveCap](),
 		"ReadabilityReport":           reflect.TypeFor[isotopo.ReadabilityReport](),
 		"RenderOpts":                  reflect.TypeFor[isotopo.RenderOpts](),
+		"DisplayReport":               reflect.TypeFor[isotopo.DisplayReport](),
+		"DisplayTarget":               reflect.TypeFor[isotopo.DisplayTarget](),
+		"DisplayText":                 reflect.TypeFor[isotopo.DisplayText](),
 		"RenderReport":                reflect.TypeFor[isotopo.RenderReport](),
 		"RepairOptions":               reflect.TypeFor[isotopo.RepairOptions](),
 		"ReportDefect":                reflect.TypeFor[isotopo.ReportDefect](),

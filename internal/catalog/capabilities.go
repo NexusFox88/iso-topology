@@ -19,6 +19,7 @@ import (
 // what the renderer actually accepts.
 type Capabilities struct {
 	Version    string          `json:"version"`
+	Workflows  []WorkflowCap   `json:"workflows"`
 	Inputs     []InputFormat   `json:"inputs"`
 	Layouts    []LayoutCap     `json:"layouts"`
 	Shapes     []ShapeCap      `json:"shapes"`
@@ -45,6 +46,17 @@ type Capabilities struct {
 	// active theme to style: hero = the focal element, tray = a category
 	// container, chip = a compact member tile.
 	Roles []string `json:"roles"`
+}
+
+// WorkflowCap describes a high-level entry point, distinct from DSL layout modes.
+type WorkflowCap struct {
+	Name           string `json:"name"`
+	CLI            string `json:"cli"`
+	MCP            string `json:"mcp"`
+	Go             string `json:"go"`
+	StateVersion   int    `json:"state_version"`
+	DefaultProfile string `json:"default_profile"`
+	Description    string `json:"description"`
 }
 
 // ThemeCap describes one built-in theme for discovery.
@@ -111,7 +123,8 @@ type StyleKeyGroup struct {
 // Pure function — no IO, no globals.
 func CapabilityReport() Capabilities {
 	return Capabilities{
-		Version: "0.4.5",
+		Version:   "0.5.0",
+		Workflows: []WorkflowCap{{Name: "design", CLI: "isotopo design", MCP: "iso_design", Go: "DesignScene", StateVersion: 1, DefaultProfile: "technical-v1", Description: "Architecture-first design: measured content, bounded routed candidates, final display-size observations and explicit layout history. Preserve source and layout_state together; pass previous for stable edits, reflow for unlocked recomposition. Explicit author constraints remain authoritative. Inspect residual issues and actual SVG; bounded search is not a global-optimum guarantee."}},
 		Inputs: []InputFormat{
 			{".yaml", "composite scenes with automatic layout, relative placement, or explicit coordinates", "manual"},
 			{".json", "same composition and layout features as .yaml, JSON-encoded", "manual"},

@@ -3,12 +3,20 @@ title: Capabilities
 description: The generated contract for supported inputs, shapes, primitives, and styles.
 ---
 
-Capability report version: **0.4.5**.
+Capability report version: **0.5.0**.
 
 Generated from `CapabilityReport()`. Do not edit by hand — run
 `go run ./tools/gen-docs` to regenerate after a code change.
 
 Same content as `isotopo capabilities` JSON, but markdown for skim-reading.
+
+## Design workflow
+
+### design
+
+CLI: `isotopo design`; MCP: `iso_design`; Go: `DesignScene`. Default profile: `technical-v1`; layout state version: 1.
+
+Architecture-first design: measured content, bounded routed candidates, final display-size observations and explicit layout history. Preserve source and layout_state together; pass previous for stable edits, reflow for unlocked recomposition. Explicit author constraints remain authoritative. Inspect residual issues and actual SVG; bounded search is not a global-optimum guarantee.
 
 ## Input formats
 

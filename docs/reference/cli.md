@@ -9,6 +9,50 @@ rendering pipeline.
 
 ## CLI
 
+### `isotopo design` — architecture-first drawing and stable edits
+
+```bash
+isotopo design [--state layout-state.json] [--width 960] [--reflow] <input> <output-dir>
+```
+
+Supply nodes and relationships in YAML, JSON or D2. The design workflow measures
+content, evaluates a bounded set of layouts after routing, and applies the
+`technical-v1` presentation when no theme is supplied. Explicit themes, dimensions,
+placements, layout rules, ports and waypoints remain authoritative.
+
+The output contains `topology.svg`, an unchanged `source.yaml` (or `.json` / `.d2`),
+`layout-state.json`, and `report.json`. It does not rewrite the input. Unlike
+`render`, it does not produce node fragments or an HTML editor.
+
+```bash
+isotopo design architecture.yaml out
+# Edit architecture.yaml, retaining stable IDs, then reuse the accepted state:
+isotopo design --state out/layout-state.json architecture.yaml next
+# Deliberately recompose unlocked nodes:
+isotopo design --state next/layout-state.json --reflow architecture.yaml reflowed
+```
+
+Save the source and state together for undo or reopening. State version 1 records
+parent-local world positions and dimensions, keyed by escaped stable ID paths.
+A position's `locked: true` survives reflow; explicit newly authored coordinates
+take precedence. Locks do not freeze dimensions or a parent group's position.
+Duplicate or missing part IDs, unknown state versions and invalid geometry fail
+with an error. Stale state entries for deleted parts disappear on the next save.
+
+`--width` sets the intended display width (160–10000 pixels; default 960).
+`report.json` includes `display`: font em after submitted SVG transforms and
+viewport scaling, the smallest lines, and a recommended width against a 12px
+compressed-em design target. This measures size, not glyph ink, contrast, clipping
+or font fallback. Partial observations remain explicitly partial.
+
+Exit 0 means artifacts were generated, not that every visual issue is solved.
+Inspect the report and actual SVG. Bounded search may leave defects in crowded,
+constrained or complex graphs. Exit 1 means parsing, validation, state or I/O failed.
+The Go entry point is `DesignScene(doc, DesignOptions{Previous: &state})`; the MCP
+tool is `iso_design` with the previous `layout_state` passed as `previous`.
+The browser playground uses the same engine and exports a Project JSON containing
+source and layout state; opening that file restores its composition.
+
 ### `isotopo render` — produce SVG + embed assets
 
 ```
@@ -74,6 +118,7 @@ Emits a JSON document describing the live feature contract, including:
 | Key | Contents |
 |---|---|
 | `version` | capability contract version (not the CLI release version) |
+| `workflows` | high-level CLI/MCP/Go entry points, design profile and state version |
 | `inputs` | accepted file extensions and what they mean |
 | `layouts` | layout engines for `.d2` |
 | `shapes` | every shape name and its aliases |

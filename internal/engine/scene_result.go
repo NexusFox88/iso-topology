@@ -14,6 +14,7 @@ import (
 func RenderSceneWithReport(doc *model.Document) (render.SceneResult, diagnostics.RenderReport) {
 	scene := render.RenderSceneObserved(doc, true)
 	report := buildRenderReport(doc, scene.ScreenLabels)
+	report.Display = diagnostics.ObserveDisplayReadability(scene.SVG)
 	report.ConnectorLabels = scene.ConnectorLabels
 	report.PlanLabels = scene.PlanLabels
 	report.PlanRouteCrowding = scene.PlanRouteCrowding

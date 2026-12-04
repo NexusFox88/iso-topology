@@ -63,8 +63,42 @@ func TestProjectionIsPersistedForExport(t *testing.T) {
 	if e != nil || doc.Canvas.Projection != "top" {
 		t.Fatal("exported source lost projection")
 	}
-	iso.ApplyReadableProfile(doc)
-	if iso.RenderScene(doc).SVG != r.SVG {
+	designed, err := iso.DesignScene(doc, iso.DesignOptions{Previous: r.State})
+	if err != nil || designed.Scene.SVG != r.SVG {
 		t.Fatal("exported source does not reproduce the SVG")
+	}
+}
+
+func TestBrowserDesignStateAndUndo(t *testing.T) {
+	first := call(t, example, nil)
+	if first.Error != "" || first.State == nil || first.Report == nil {
+		t.Fatalf("missing design result: %s", first.Error)
+	}
+	apply := func(req request) response {
+		t.Helper()
+		b, _ := json.Marshal(req)
+		r := process(string(b))
+		if r.Error != "" {
+			t.Fatal(r.Error)
+		}
+		return r
+	}
+	second := apply(request{Source: first.Source, Previous: first.State, Op: &iso.EditOp{Kind: "add"}})
+	if strings.Contains(second.Source, "geom:") {
+		t.Fatal("new browser node bypassed automatic family sizing")
+	}
+	for id, old := range first.State.Positions {
+		p := second.State.Positions[id]
+		if old.X != p.X || old.Y != p.Y {
+			t.Fatalf("browser addition moved %s", id)
+		}
+	}
+	reopen := apply(request{Source: second.Source, Previous: second.State})
+	if reopen.SVG != second.SVG {
+		t.Fatal("browser save/reopen changed drawing")
+	}
+	undo := apply(request{Source: first.Source, Previous: first.State})
+	if undo.SVG != first.SVG {
+		t.Fatal("browser undo changed drawing")
 	}
 }

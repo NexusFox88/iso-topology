@@ -38,6 +38,7 @@
   ],
   "Capabilities": [
     {"Name": "Version", "Type": "string", "Tag": "json:\"version\"", "Anonymous": false},
+    {"Name": "Workflows", "Type": "[]WorkflowCap", "Tag": "json:\"workflows\"", "Anonymous": false},
     {"Name": "Inputs", "Type": "[]InputFormat", "Tag": "json:\"inputs\"", "Anonymous": false},
     {"Name": "Layouts", "Type": "[]LayoutCap", "Tag": "json:\"layouts\"", "Anonymous": false},
     {"Name": "Shapes", "Type": "[]ShapeCap", "Tag": "json:\"shapes\"", "Anonymous": false},
@@ -642,7 +643,30 @@
     {"Name": "FontColor", "Type": "string", "Tag": "", "Anonymous": false},
     {"Name": "FontSize", "Type": "float64", "Tag": "", "Anonymous": false}
   ],
+  "DisplayReport": [
+    {"Name": "Status", "Type": "string", "Tag": "json:\"status\"", "Anonymous": false},
+    {"Name": "Scope", "Type": "string", "Tag": "json:\"scope\"", "Anonymous": false},
+    {"Name": "Reason", "Type": "string", "Tag": "json:\"reason,omitempty\"", "Anonymous": false},
+    {"Name": "SVGWidth", "Type": "float64", "Tag": "json:\"svg_width,omitempty\"", "Anonymous": false},
+    {"Name": "ReferenceEmPX", "Type": "float64", "Tag": "json:\"reference_em_px\"", "Anonymous": false},
+    {"Name": "MeasuredText", "Type": "int", "Tag": "json:\"measured_text\"", "Anonymous": false},
+    {"Name": "UnmeasuredText", "Type": "int", "Tag": "json:\"unmeasured_text\"", "Anonymous": false},
+    {"Name": "RecommendedWidth", "Type": "float64", "Tag": "json:\"recommended_width,omitempty\"", "Anonymous": false},
+    {"Name": "Targets", "Type": "[]DisplayTarget", "Tag": "json:\"targets,omitempty\"", "Anonymous": false}
+  ],
+  "DisplayTarget": [
+    {"Name": "Width", "Type": "float64", "Tag": "json:\"width\"", "Anonymous": false},
+    {"Name": "MinimumEmPX", "Type": "float64", "Tag": "json:\"minimum_em_px\"", "Anonymous": false},
+    {"Name": "BelowReference", "Type": "int", "Tag": "json:\"below_reference\"", "Anonymous": false},
+    {"Name": "Smallest", "Type": "[]DisplayText", "Tag": "json:\"smallest,omitempty\"", "Anonymous": false}
+  ],
+  "DisplayText": [
+    {"Name": "ID", "Type": "string", "Tag": "json:\"id,omitempty\"", "Anonymous": false},
+    {"Name": "Text", "Type": "string", "Tag": "json:\"text\"", "Anonymous": false},
+    {"Name": "ProjectedEmPX", "Type": "float64", "Tag": "json:\"projected_em_px\"", "Anonymous": false}
+  ],
   "RenderReport": [
+    {"Name": "Display", "Type": "*DisplayReport", "Tag": "json:\"display,omitempty\"", "Anonymous": false},
     {"Name": "Readability", "Type": "ReadabilityReport", "Tag": "json:\"readability\"", "Anonymous": false},
     {"Name": "Defects", "Type": "[]ReportDefect", "Tag": "json:\"defects\"", "Anonymous": false},
     {"Name": "ContentFits", "Type": "[]ContentFitObservation", "Tag": "json:\"content_fits,omitempty\"", "Anonymous": false},
@@ -755,5 +779,42 @@
     {"Name": "WX", "Type": "float64", "Tag": "yaml:\"wx,omitempty\" json:\"wx,omitempty\"", "Anonymous": false},
     {"Name": "WY", "Type": "float64", "Tag": "yaml:\"wy,omitempty\" json:\"wy,omitempty\"", "Anonymous": false},
     {"Name": "WZ", "Type": "float64", "Tag": "yaml:\"wz,omitempty\" json:\"wz,omitempty\"", "Anonymous": false}
+  ],
+  "DesignOptions": [
+    {"Name": "Previous", "Type": "*LayoutState", "Tag": "json:\"previous,omitempty\"", "Anonymous": false},
+    {"Name": "Reflow", "Type": "bool", "Tag": "json:\"reflow,omitempty\"", "Anonymous": false},
+    {"Name": "Width", "Type": "float64", "Tag": "json:\"width,omitempty\"", "Anonymous": false}
+  ],
+  "DesignResult": [
+    {"Name": "State", "Type": "LayoutState", "Tag": "json:\"layout_state\"", "Anonymous": false},
+    {"Name": "Movement", "Type": "float64", "Tag": "json:\"movement\"", "Anonymous": false},
+    {"Name": "Scene", "Type": "SceneResult", "Tag": "json:\"scene\"", "Anonymous": false},
+    {"Name": "Report", "Type": "RenderReport", "Tag": "json:\"report\"", "Anonymous": false},
+    {"Name": "Candidate", "Type": "string", "Tag": "json:\"candidate\"", "Anonymous": false},
+    {"Name": "Candidates", "Type": "int", "Tag": "json:\"candidates\"", "Anonymous": false},
+    {"Name": "Profile", "Type": "string", "Tag": "json:\"profile\"", "Anonymous": false},
+    {"Name": "Issues", "Type": "[]Issue", "Tag": "json:\"issues,omitempty\"", "Anonymous": false}
+  ],
+  "LayoutState": [
+    {"Name": "Version", "Type": "int", "Tag": "json:\"version\"", "Anonymous": false},
+    {"Name": "Positions", "Type": "map[string]LayoutPosition", "Tag": "json:\"positions\"", "Anonymous": false}
+  ],
+  "LayoutPosition": [
+    {"Name": "X", "Type": "float64", "Tag": "json:\"x\"", "Anonymous": false},
+    {"Name": "Y", "Type": "float64", "Tag": "json:\"y\"", "Anonymous": false},
+    {"Name": "Z", "Type": "float64", "Tag": "json:\"z\"", "Anonymous": false},
+    {"Name": "W", "Type": "float64", "Tag": "json:\"w\"", "Anonymous": false},
+    {"Name": "D", "Type": "float64", "Tag": "json:\"d\"", "Anonymous": false},
+    {"Name": "H", "Type": "float64", "Tag": "json:\"h\"", "Anonymous": false},
+    {"Name": "Locked", "Type": "bool", "Tag": "json:\"locked,omitempty\"", "Anonymous": false}
+  ],
+  "WorkflowCap": [
+    {"Name": "Name", "Type": "string", "Tag": "json:\"name\"", "Anonymous": false},
+    {"Name": "CLI", "Type": "string", "Tag": "json:\"cli\"", "Anonymous": false},
+    {"Name": "MCP", "Type": "string", "Tag": "json:\"mcp\"", "Anonymous": false},
+    {"Name": "Go", "Type": "string", "Tag": "json:\"go\"", "Anonymous": false},
+    {"Name": "StateVersion", "Type": "int", "Tag": "json:\"state_version\"", "Anonymous": false},
+    {"Name": "DefaultProfile", "Type": "string", "Tag": "json:\"default_profile\"", "Anonymous": false},
+    {"Name": "Description", "Type": "string", "Tag": "json:\"description\"", "Anonymous": false}
   ]
 }
