@@ -16,6 +16,16 @@ func ResolvedLayout(n *model.Node, canvas *model.Canvas) *model.Node {
 	return n
 }
 
+// ResolvedModelGraph produces an opt-in composition candidate. It must be
+// evaluated against the normal resolved drawing before adoption: graph-aware
+// grouping and tighter slabs can improve one route while obstructing another.
+// It deliberately does not replace the renderer's default layout behavior.
+func ResolvedModelGraph(n *model.Node, canvas *model.Canvas) *model.Node {
+	n = scene.CloneSceneForEval(n)
+	applyLayout(n, canvas, scene.HasModelAppearance(n))
+	return n
+}
+
 // ResolvedPlanGeometry solves positions on a clone and collects plan footprints.
 func ResolvedPlanGeometry(n *model.Node, theme *model.Theme, canvas *model.Canvas) (*model.Node, []geometry.PlanRect) {
 	n = ResolvedLayout(n, canvas)

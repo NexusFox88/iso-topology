@@ -114,6 +114,18 @@ func DesignScene(doc *model.Document, opts DesignOptions, evaluate func(*model.D
 			cols       int
 			gap        float64
 		}{{"authored", "", 0, 0}, {"flow", "auto", 0, baseGap}, {"flow-open", "auto", 0, math.Max(2, baseGap)}, {"grid", "grid", int(math.Ceil(math.Sqrt(float64(len(root.Parts))))), baseGap}, {"grid-narrow", "grid", 2, baseGap}}
+		if scene.HasModelAppearance(root) {
+			specs = append(specs, struct {
+				name, mode string
+				cols       int
+				gap        float64
+			}{"model-graph", "", 0, 0},
+				struct {
+					name, mode string
+					cols       int
+					gap        float64
+				}{"model-graph-open", "auto", 0, math.Max(2, baseGap)})
+		}
 		grouped := false
 		for _, p := range root.Parts {
 			if p != nil && len(p.Parts) > 0 {
@@ -189,7 +201,12 @@ func DesignScene(doc *model.Document, opts DesignOptions, evaluate func(*model.D
 			candidate.Scene().Layout = &lay
 		}
 		// Resolve once. Rendering and diagnostics consume this exact chosen geometry.
-		resolved := layout.ResolvedLayout(candidate.Scene(), candidate.Canvas)
+		var resolved *model.Node
+		if strings.HasPrefix(name, "model-graph") {
+			resolved = layout.ResolvedModelGraph(candidate.Scene(), candidate.Canvas)
+		} else {
+			resolved = layout.ResolvedLayout(candidate.Scene(), candidate.Canvas)
+		}
 		if name == "stable" {
 			layout.StabilizeLayout(resolved, root, *opts.Previous)
 		}

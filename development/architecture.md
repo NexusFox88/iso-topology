@@ -226,3 +226,24 @@ the authoritative Go decoder and design operation. Generation snapshots the
 source revision, render serial and selected node; source edits, new render
 requests, selection changes and cancellation invalidate pending work. No LLM
 credentials or provider calls are embedded in the playground.
+
+### Automatic composition with optional model appearances
+
+Only a scene with an explicit node `appearance` is offered the model graph
+composition candidate in the design workflow. The existing per-object visual
+defect gate evaluates it against the normal drawing before adoption; smaller
+bounds or fewer aggregate crossings cannot buy a new obscured object. The
+renderer does not unconditionally switch algorithms. At the root, leaf
+relationships are projected onto their direct child containers for ranking; the authored connector endpoints stay unchanged.
+`layout.arrangeModelGraph` preserves authored pins across force-layout trials
+and separates colliding ground footprints using deterministic local moves.
+This is a ground-territory constraint, not a claim of complete projected-body
+or route clearance.
+
+Automatically sized, unpinned auto groups remove common leading child offsets
+before fitting their slab. Explicit footprints and pins retain their intent.
+Saved layout restoration runs afterward and expands containers to include the
+restored children, so reopening does not clip previously accepted positions.
+Ordinary scenes retain their established layout path. The Data + AI benchmark
+suite checks full connection output and incremental changes; passing these
+contracts does not imply visual acceptance of every composition.
