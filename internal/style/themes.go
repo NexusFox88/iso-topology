@@ -251,14 +251,22 @@ func ApplyRoleDefaults(doc *model.Document) {
 					}
 				}
 			}
-			p.Geom = geometry(p.Shape, p.Role, p.Geom)
+			if p.Geom == nil {
+				p.Geom = geometry(p.Shape, p.Role, nil)
+				if p.Geom != nil && theme.RoleGeoms[p.Role] == nil {
+					growFamilyGeometry(&model.Node{Shape: p.Shape, Geom: p.Geom, Style: p.Style, Role: p.Role, Preset: p.Preset, Label: p.Label, Icon: p.Icon, Content: p.Content}, theme)
+				}
+			}
 			walk(p.Parts)
 		}
 	}
 	for _, n := range doc.Nodes {
 		if n != nil {
-			if len(theme.ShapeGeoms) > 0 {
-				n.Geom = geometry(n.Shape, n.Role, n.Geom)
+			if len(theme.ShapeGeoms) > 0 && n.Geom == nil {
+				n.Geom = geometry(n.Shape, n.Role, nil)
+				if n.Geom != nil && theme.RoleGeoms[n.Role] == nil {
+					growFamilyGeometry(n, theme)
+				}
 			}
 			walk(n.Parts)
 		}

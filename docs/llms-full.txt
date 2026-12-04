@@ -6627,6 +6627,10 @@ theme:
       stroke:  {color: "#5E6791"}
 ```
 
+Long code identifiers can wrap at CamelCase/acronym and underscore/hyphen
+boundaries without inserting spaces or dropping characters. Ordinary words and
+Unicode grapheme clusters keep their existing wrapping behavior.
+
 ### Geometry defaults by family
 
 `theme.shapeGeoms` specifies dimensions by exact shape name. For example:
@@ -6639,7 +6643,13 @@ theme:
 ```
 
 An authored node `geom` wins as a whole, followed by a matching `roleGeoms`
-entry, then `shapeGeoms`. Container dimensions remain content-driven. Newly
+entry, then `shapeGeoms`. Shape defaults are minimum dimensions: when a node
+has no authored geometry, the engine measures its label and icon with the same
+layout used by SVG and expands the face if required to retain the configured
+font size. It chooses a compact result from a bounded set up to four times each
+base dimension; infeasible content remains visible to quality reports. Explicit
+role geometry and authored dimensions remain fixed. Container dimensions remain
+content-driven. Newly
 added nodes inherit the same proportions without copying coordinates or
 material settings. Documents without `shapeGeoms` retain their existing sizing.
 

@@ -138,3 +138,21 @@ func TestWrappedClustersMatchEmittedSVG(t *testing.T) {
 		})
 	}
 }
+
+func TestIdentifierWrappingPreservesSpelling(t *testing.T) {
+	for _, word := range []string{"InternationalSettlementCoordinator", "HTTPServerAPI", "read_replica-primary", "caféGateway", "RequestV2Handler"} {
+		lines := wrapLine(word, 16, 110)
+		if (lineWidth(word, 16) > 110 && len(lines) < 2) || strings.Join(lines, "") != word {
+			t.Fatalf("identifier lost source spelling: %q -> %v", word, lines)
+		}
+		for _, line := range lines {
+			if lineWidth(line, 16) > 110+.01 {
+				t.Fatal("identifier line overflow")
+			}
+		}
+	}
+	got := wrapLine("HTTPServerAPI", 16, 85)
+	if !reflect.DeepEqual(got, []string{"HTTP", "ServerAPI"}) {
+		t.Fatalf("unnatural acronym breaks: %v", got)
+	}
+}

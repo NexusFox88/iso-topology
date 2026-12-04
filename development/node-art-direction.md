@@ -14,7 +14,7 @@ slot never invents a service port, a status light never invents deployment state
 | Proportions | Shared dimensions for a family, without copying coordinates | `theme.shapeGeoms`; authored geom, then role geometry, then shape geometry |
 | Material | Fixed lighting direction and coherent face contrast | Theme palette and per-face fills/strokes; rounded split faces now honor both |
 | Surface composition | Panels, vents, bands, separators and indicators | Normalized `faces.*.details`; clipped SVG primitives, native and WASM |
-| Information | Label/icon hierarchy and legibility at delivery size | Existing top-face fitting and screen text; content-first sizing still needs integration |
+| Information | Label/icon hierarchy and legibility at delivery size | Shared top-face fitting/measurement; new family defaults grow before layout. Final-width constraints and structured content remain to integrate |
 | State | Meaning that survives color loss | Explicit label/legend plus authored dashed planned state or emphasis stroke |
 | Composition | Node quality survives neighboring nodes and edits | Measured ring clearance and projected track expansion; incremental composition remains separate work |
 
@@ -82,7 +82,6 @@ unchanged. This is conservative body separation, not a complete label/edge
 composition score; captions outside the body and nested tall children require
 separate acceptance.
 
-Do not interpret a richer atlas as finished product quality. Content-first
-sizing, final-width typography, graph/route/label joint evaluation, explicit
+Do not interpret a richer atlas as finished product quality. Full content hierarchy, final-width typography, graph/route/label joint evaluation, explicit
 incremental layout state, default new-graph integration, and complete online
 verification remain release requirements in the temporary work plan.
