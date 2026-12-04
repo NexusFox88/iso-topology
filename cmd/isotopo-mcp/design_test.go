@@ -34,6 +34,14 @@ func TestDesignToolParityAndStateHandoff(t *testing.T) {
 		if result.Movement != 0 || len(result.State.Positions) != 2 {
 			t.Fatal("MCP lost stable state")
 		}
+		bundle, e := os.ReadFile(filepath.Join(out, "project.isotopo.json"))
+		if e != nil {
+			t.Fatal(e)
+		}
+		project, e := iso.ParseDesignProject(bundle)
+		if e != nil || project.Source != source {
+			t.Fatal("missing portable source/state pair", e)
+		}
 		previous = &result.State
 		svg, err := os.ReadFile(filepath.Join(out, "topology.svg"))
 		if err != nil || string(svg) != direct.Scene.SVG {

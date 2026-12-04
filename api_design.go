@@ -2,12 +2,24 @@ package isotopo
 
 import (
 	"github.com/NexusFox88/iso-topology/internal/catalog"
+	"github.com/NexusFox88/iso-topology/internal/editing"
 	"github.com/NexusFox88/iso-topology/internal/engine"
 	"github.com/NexusFox88/iso-topology/internal/layout"
+	"github.com/NexusFox88/iso-topology/internal/render"
 )
 
 // WorkflowCap describes a supported high-level design workflow in capabilities.
 type WorkflowCap = catalog.WorkflowCap
+
+// DesignProject is a portable versioned source/state pair. Format defaults to
+// YAML for compatibility with browser exports that omit it. Serialize as JSON.
+type DesignProject = editing.DesignProject
+
+// ParseDesignProject reads an .isotopo.json project and validates its format,
+// version and state geometry. DesignScene validates the contained architecture.
+func ParseDesignProject(data []byte) (DesignProject, error) {
+	return editing.ParseDesignProject(data)
+}
 
 // DesignOptions controls the versioned architecture-first drawing workflow.
 // Persist Previous separately from source. Reflow releases soft position
@@ -35,4 +47,17 @@ type LayoutPosition = layout.LayoutPosition
 // existing parts stable; save source and state together for undo or reopen.
 func DesignScene(doc *Document, options DesignOptions) (DesignResult, error) {
 	return engine.DesignScene(doc, options)
+}
+
+// ApplyDesignOpText applies an edit against the design the user saw. Direct
+// node drags update explicit layout state instead of freezing every node into
+// source coordinates. Save the returned source and state together; errors return
+// the original source and no candidate to accept.
+func ApplyDesignOpText(format string, src []byte, op EditOp, options DesignOptions) ([]byte, DesignResult, error) {
+	return engine.ApplyDesignOpText(format, src, op, options)
+}
+
+// DesignTopologyHTML creates Studio markup for a portable source/state project.
+func DesignTopologyHTML(svg, sourceText, sourceLang, sourceFilename string, state LayoutState) string {
+	return render.DesignTopologyHTML(svg, sourceText, sourceLang, sourceFilename, state)
 }

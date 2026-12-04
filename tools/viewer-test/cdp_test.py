@@ -415,6 +415,74 @@ check("nodes-gallery-route", nodes_code, 200)
 with open("samples/topology/ai-platform/input.yaml") as f:
     check("original-untouched", "RENAMED_NODE" not in f.read())
 
+# ── portable design projects: explicit state, history and disk replay ───────
+project_source = os.path.join(workspace.name, "architecture.yaml")
+with open(project_source, "w") as f:
+    f.write("# architecture only\nnodes:\n  scene:\n    shape: composite\n    parts:\n      - {id: api, shape: rectangle, label: API}\n      - {id: db, shape: cylinder, label: Database}\n    connectors: [{from: api, to: db, routing: orthogonal}]\n")
+project_out = os.path.join(workspace.name, "design")
+subprocess.run([BIN, "design", project_source, project_out], capture_output=True, check=True)
+project_path = os.path.join(project_out, "project.isotopo.json")
+project_port = unused_port()
+project_server = launch([BIN, "serve", project_path], env={**os.environ, "ISOTOPO_PORT":str(project_port)},
+    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+for attempt in range(100):
+    try:
+        urllib.request.urlopen(f"http://localhost:{project_port}/api/ping", timeout=1).close()
+        break
+    except OSError:
+        time.sleep(.1)
+else:
+    raise RuntimeError("project Studio did not start")
+cdp("Page.navigate", {"url":f"http://localhost:{project_port}/"})
+for attempt in range(100):
+    if ev("typeof DESIGN_MODE!=='undefined'&&DESIGN_MODE&&window.interactionModel?.length===2") is True:
+        break
+    time.sleep(.1)
+check("project-bootstrap", ev("DESIGN_MODE&&document.getElementById('projectexport').hidden===false"))
+check("project-move-source-state", ev("""
+(async()=>{window.projectSource=srcEl.value;window.projectInitial=stateKey();
+window.projectBefore=window.interactionModel.map(p=>({...p}));
+const ok=await commitMove('node','api',-80,-40);
+window.projectMoved=stateKey();
+return ok&&srcEl.value===window.projectSource&&layoutState.positions.api.locked&&
+layoutState.positions.api.x===JSON.parse(window.projectInitial).positions.api.x-80&&
+layoutState.positions.db.x===JSON.parse(window.projectInitial).positions.db.x;})()
+"""))
+check("project-state-undo-redo", ev("""
+(async()=>{undo();for(let i=0;i<100&&!designIsCurrent();i++)await new Promise(r=>setTimeout(r,20));
+const restored=stateKey()===window.projectInitial;redo();
+for(let i=0;i<100&&!designIsCurrent();i++)await new Promise(r=>setTimeout(r,20));
+return restored&&stateKey()===window.projectMoved&&srcEl.value===window.projectSource;})()
+"""))
+check("project-save-pair", ev("""
+(async()=>{while(syncing)await new Promise(r=>setTimeout(r,20));await overwriteFile();
+const p=await(await fetch('/api/source')).json();return p.source===srcEl.value&&JSON.stringify(p.layout_state)===stateKey()&&!dirty;})()
+"""))
+with open(project_path) as f:
+    project_saved = json.load(f)
+check("project-disk-is-not-frozen", "offset:" not in project_saved["source"] and project_saved["layout_state"]["positions"]["api"]["locked"])
+check("project-error-blocks-stale-export", ev("""
+(async()=>{const source=srcEl.value;srcEl.value='nodes: [';srcEl.dispatchEvent(new Event('input'));
+clearTimeout(timer);await rerender();const blocked=document.getElementById('projectexport').disabled&&!designIsCurrent();
+srcEl.value=source;srcEl.dispatchEvent(new Event('input'));clearTimeout(timer);await rerender();return blocked&&designIsCurrent();})()
+"""))
+check("project-layout-poll-preserves-drag", ev("""
+(async()=>{while(syncing)await new Promise(r=>setTimeout(r,20));await overwriteFile();
+const originalFetch=window.fetch;let release,start;const waiting=new Promise(r=>start=r);
+window.fetch=async(...args)=>{if(args[0]==='/api/source'){start();await new Promise(r=>release=r);}return originalFetch(...args);};
+const reading=syncTick();await waiting;layoutState=JSON.parse(stateKey());layoutState.positions.api.x+=40;designRevision++;
+const kept=stateKey();setDirty(true);release();await reading;window.fetch=originalFetch;
+const safe=stateKey()===kept&&dirty;await rerender();return safe;})()
+"""))
+cdp("Page.reload")
+for attempt in range(100):
+    if ev("typeof DESIGN_MODE!=='undefined'&&DESIGN_MODE&&window.interactionModel?.length===2") is True:
+        break
+    time.sleep(.1)
+check("project-reopens-saved-lock", ev("layoutState.positions.api.locked&&srcEl.value.indexOf('offset:')<0"))
+check("project-mobile-no-overflow", ev("document.documentElement.scrollWidth<=390"))
+project_server.terminate()
+
 ws.close(); proc.terminate()
 
 # ── static-file degradation: no /api → Offline + Render disabled ───────────

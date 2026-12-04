@@ -19,6 +19,10 @@ import (
 // Fields reads authored and effective values into the schema for a node, edge,
 // or canvas. It does not change source text or resolved scene state.
 func Fields(format string, src []byte, kind, id string, ci int) ([]Field, error) {
+	return fieldsWithDocument(format, src, kind, id, ci, nil)
+}
+
+func fieldsWithDocument(format string, src []byte, kind, id string, ci int, resolved *model.Document) ([]Field, error) {
 	var root map[string]interface{}
 	if err := yaml.Unmarshal(src, &root); err != nil {
 		return nil, fmt.Errorf("parse source: %w", err)
@@ -65,7 +69,11 @@ func Fields(format string, src []byte, kind, id string, ci int) ([]Field, error)
 	// the lot — so EVERY tab reflects what the canvas paints (shown as an
 	// "inherits …" hint) rather than a blank that wrongly reads as "unset".
 	if kind == "node" {
-		if doc, err := input.LoadInput(context.Background(), format, src, d2input.LayoutDagre); err == nil {
+		doc, err := input.LoadInput(context.Background(), format, src, d2input.LayoutDagre)
+		if resolved != nil {
+			doc, err = resolved, nil
+		}
+		if err == nil {
 			if eff := style.ResolvePartStyle(doc, id); eff != nil {
 				shape := yamledit.ReadPath(subtree, "shape")
 				for i := range fields {

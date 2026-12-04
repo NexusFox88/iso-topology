@@ -21,7 +21,7 @@ content, evaluates a bounded set of layouts after routing, and applies the
 placements, layout rules, ports and waypoints remain authoritative.
 
 The output contains `topology.svg`, an unchanged `source.yaml` (or `.json` / `.d2`),
-`layout-state.json`, and `report.json`. It does not rewrite the input. Unlike
+`layout-state.json`, `report.json`, and `project.isotopo.json`. It does not rewrite the input. Unlike
 `render`, it does not produce node fragments or an HTML editor.
 
 ```bash
@@ -31,6 +31,19 @@ isotopo design --state out/layout-state.json architecture.yaml next
 # Deliberately recompose unlocked nodes:
 isotopo design --state next/layout-state.json --reflow architecture.yaml reflowed
 ```
+
+The portable project contains the original source and its accepted layout state:
+
+```bash
+isotopo serve out/project.isotopo.json
+isotopo design out/project.isotopo.json reopened
+```
+
+Studio opens browser-downloaded `.isotopo.json` files too. In project mode,
+node drags update layout state, undo/redo restores both source and state, and
+Save now/autosave atomically writes the pair. New nodes continue using automatic
+layout. **Recompose** reorganizes unlocked nodes. Source export contains only
+the architecture; **Project** export retains the layout as well.
 
 Save the source and state together for undo or reopening. State version 1 records
 parent-local world positions and dimensions, keyed by escaped stable ID paths.

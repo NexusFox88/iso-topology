@@ -12,9 +12,9 @@ New to the tool? Start with the [AI quickstart](../getting-started/00-onboarding
 ## Architecture-first design
 
 For new diagrams, use `iso_design` with `dsl` and `format`. The result includes
-SVG/source/report paths and `layout_state`. With the next source revision, pass
+SVG/source/report paths, a portable `project.isotopo.json`, and `layout_state`. With the next source revision, pass
 that state as `previous`; use `reflow: true` to recompose unlocked nodes.
-Save source/state pairs for undo and reopen. `width` is the intended display width
+Open the project with `isotopo serve <path>/project.isotopo.json` for local Studio editing. Save source/state pairs for undo and reopen. `width` is the intended display width
 in pixels (default 960). Explicit author placements and styles remain constraints.
 
 Inspect `readability`, `display`, final issues and the actual SVG. A successful

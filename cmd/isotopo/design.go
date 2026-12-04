@@ -8,6 +8,7 @@ import (
 	"io"
 	"os"
 	"path/filepath"
+	"strings"
 
 	isotopo "github.com/NexusFox88/iso-topology"
 )
@@ -37,11 +38,19 @@ func designCommand(args []string) error {
 		return err
 	}
 	lang, ext := classifyInput(in)
+	opts := isotopo.DesignOptions{Width: *width, Reflow: *reflow}
+	if strings.HasSuffix(strings.ToLower(in), ".isotopo.json") {
+		project, err := isotopo.ParseDesignProject(data)
+		if err != nil {
+			return err
+		}
+		lang, ext, data = project.Format, "."+project.Format, []byte(project.Source)
+		opts.Previous = &project.State
+	}
 	doc, err := isotopo.LoadInput(context.Background(), lang, data, isotopo.LayoutDagre)
 	if err != nil {
 		return err
 	}
-	opts := isotopo.DesignOptions{Width: *width, Reflow: *reflow}
 	if *statePath != "" {
 		encoded, err := os.ReadFile(*statePath)
 		if err != nil {
@@ -71,6 +80,10 @@ func designCommand(args []string) error {
 	if err != nil {
 		return err
 	}
+	project, err := json.MarshalIndent(isotopo.DesignProject{Version: 1, Format: lang, Source: string(data), State: result.State}, "", "  ")
+	if err != nil {
+		return err
+	}
 	if err := os.MkdirAll(out, 0755); err != nil {
 		return err
 	}
@@ -82,6 +95,7 @@ func designCommand(args []string) error {
 		{"source" + ext, data},
 		{"layout-state.json", state},
 		{"report.json", report},
+		{"project.isotopo.json", project},
 	} {
 		if err := writeFile(filepath.Join(out, file.name), file.data); err != nil {
 			return err

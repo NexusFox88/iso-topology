@@ -51,6 +51,16 @@ func TestDesignCommandSourceAndReplay(t *testing.T) {
 	if string(read(filepath.Join(dir, "reopened", "topology.svg"))) != direct.Scene.SVG {
 		t.Fatal("CLI save/reopen changed drawing")
 	}
+	project, err := iso.ParseDesignProject(read(filepath.Join(out, "project.isotopo.json")))
+	if err != nil || project.Source != source {
+		t.Fatal("missing portable project", err)
+	}
+	if err := designCommand([]string{filepath.Join(out, "project.isotopo.json"), filepath.Join(dir, "project-replay")}); err != nil {
+		t.Fatal(err)
+	}
+	if string(read(filepath.Join(dir, "project-replay", "topology.svg"))) != direct.Scene.SVG {
+		t.Fatal("project handoff changed SVG")
+	}
 	if err := designCommand([]string{"--width", "NaN", in, out}); err == nil {
 		t.Fatal("accepted invalid display target")
 	}

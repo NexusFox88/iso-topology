@@ -16,7 +16,7 @@ func designTool(dslProps map[string]any) map[string]any {
 	position["locked"] = map[string]any{"type": "boolean"}
 	return map[string]any{
 		"name":        "iso_design",
-		"description": "Create or update an architecture diagram using measured content, restrained technical styling and bounded layout candidates checked after real routing. Recommended for new diagrams. Returns SVG/source/state/report paths plus layout_state; pass that as previous with the next source revision to keep existing parts stable. Preserve source and state together for undo/reopen. Explicit styles, sizes, positions, ports and waypoints remain authoritative. Inspect report for remaining defects and LOOK at the SVG before delivering; success is not a quality guarantee.",
+		"description": "Create or update an architecture diagram using measured content, restrained technical styling and bounded layout candidates checked after real routing. Recommended for new diagrams. Returns SVG/source/state/report and portable project.isotopo.json paths plus layout_state; pass that as previous with the next source revision to keep existing parts stable. Preserve source and state together for undo/reopen. Explicit styles, sizes, positions, ports and waypoints remain authoritative. Inspect report for remaining defects and LOOK at the SVG before delivering; success is not a quality guarantee.",
 		"inputSchema": map[string]any{"type": "object", "required": []string{"dsl"}, "properties": map[string]any{
 			"dsl": dslProps["dsl"], "format": dslProps["format"],
 			"output_dir": map[string]any{"type": "string", "description": "Artifact directory; defaults to a fresh temporary directory."},
@@ -63,13 +63,17 @@ func callDesign(args json.RawMessage) (string, bool) {
 	if err != nil {
 		return "report: " + err.Error(), true
 	}
+	project, err := json.MarshalIndent(isotopo.DesignProject{Version: 1, Format: parsed.Format, Source: parsed.DSL, State: result.State}, "", "  ")
+	if err != nil {
+		return "project: " + err.Error(), true
+	}
 	var paths []string
 	for _, file := range []struct {
 		name string
 		data []byte
 	}{
 		{"topology.svg", []byte(result.Scene.SVG)}, {"source." + parsed.Format, []byte(parsed.DSL)},
-		{"layout-state.json", state}, {"report.json", report},
+		{"layout-state.json", state}, {"report.json", report}, {"project.isotopo.json", project},
 	} {
 		path := filepath.Join(out, file.name)
 		if err := os.WriteFile(path, file.data, 0644); err != nil {

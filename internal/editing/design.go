@@ -21,6 +21,7 @@ type DesignOptions struct {
 	Width    float64             `json:"width,omitempty"`
 }
 type DesignResult struct {
+	document   *model.Document          // request-owned geometry for edits; never serialized into source
 	State      layout.LayoutState       `json:"layout_state"`
 	Movement   float64                  `json:"movement"`
 	Scene      render.SceneResult       `json:"scene"`
@@ -159,7 +160,7 @@ func DesignScene(doc *model.Document, opts DesignOptions, evaluate func(*model.D
 	if doc.Theme != nil {
 		profile = "authored"
 	}
-	return DesignResult{State: best.state, Movement: best.movement, Scene: best.scene, Report: best.report, Candidate: best.name, Candidates: len(specs) + extra, Profile: profile, Issues: diagnostics.Validate(best.doc)}, nil
+	return DesignResult{document: best.doc, State: best.state, Movement: best.movement, Scene: best.scene, Report: best.report, Candidate: best.name, Candidates: len(specs) + extra, Profile: profile, Issues: diagnostics.Validate(best.doc)}, nil
 }
 
 func designBetter(a, b *designCandidate, width float64) bool {
@@ -238,4 +239,24 @@ func designDefaults(doc *model.Document) *model.Document {
 		out.Canvas.AspectRatio = -1
 	}
 	return out
+}
+
+// Preview projects the already chosen design; toggling view cannot recompose it.
+func (r DesignResult) Preview(projection string) render.SceneResult {
+	if r.document == nil || projection == "" {
+		return r.Scene
+	}
+	doc := scene.CloneDocParts(r.document)
+	cv := model.Canvas{}
+	if doc.Canvas != nil {
+		cv = *doc.Canvas
+	}
+	cv.Projection = projection
+	doc.Canvas = &cv
+	return render.RenderSceneWithInteraction(doc)
+}
+
+// Fields reads authored values and the effective presentation of this exact design.
+func (r DesignResult) Fields(format string, src []byte, kind, id string, ci int) ([]Field, error) {
+	return fieldsWithDocument(format, src, kind, id, ci, r.document)
 }

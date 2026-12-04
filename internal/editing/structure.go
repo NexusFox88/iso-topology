@@ -145,6 +145,25 @@ func childOrigin(doc *model.Document, lowered map[string]*model.CompositePart, s
 	return x, y, z + slabH
 }
 
+// For a chosen design all child offsets are already parent-local. Reading
+// authored offsets here would subtract a pre-normalization coordinate instead.
+func resolvedChildOrigin(doc *model.Document, lowered map[string]*model.CompositePart, targetID string) (x, y, z float64) {
+	if targetID == "" {
+		return 0, 0, 0
+	}
+	if parent := scenepkg.FindPart(doc, targetID); parent != nil {
+		for _, child := range parent.Parts {
+			if child == nil || lowered[child.ID] == nil {
+				continue
+			}
+			wx, wy, wz := scenepkg.WorldXYZ(lowered[child.ID])
+			lx, ly, lz := scenepkg.PartLocalOffset(child, doc.Scene().GridStep)
+			return wx - lx, wy - ly, wz - lz
+		}
+	}
+	return childOrigin(doc, lowered, "", targetID)
+}
+
 // applyReparent moves a node into another group (op.Target) or to the scene
 // root (op.Target == ""). It's the engine half of Studio's drag-into / drag-out
 // of a group. It is POSITION-PRESERVING into ANY container: the node keeps its
@@ -152,6 +171,10 @@ func childOrigin(doc *model.Document, lowered map[string]*model.CompositePart, s
 // resolver (resolveLowered), so the result can't drift from what's drawn and the
 // scene bbox/viewBox — hence every other node — is unaffected.
 func applyReparent(format string, src []byte, op EditOp) ([]byte, error) {
+	return applyReparentResolved(format, src, op, nil)
+}
+
+func applyReparentResolved(format string, src []byte, op EditOp, resolved *model.Document) ([]byte, error) {
 	doc, derr := input.LoadInput(context.Background(), format, src, d2input.LayoutDagre)
 	// Capture layout-ness of the source/target groups NOW, before resolveLowered
 	// runs applyLayout (which solves and clears the Layout field on the doc).
@@ -182,6 +205,12 @@ func applyReparent(format string, src []byte, op EditOp) ([]byte, error) {
 			}
 		}
 	}
+	if resolved != nil {
+		// The design workflow retains siblings in explicit state. Use the actual
+		// displayed geometry, without baking automatic positions into source.
+		doc = resolved
+		oldHasLayout, targetHasLayout = false, false
+	}
 	out, ok := yamledit.MovePart(string(src), op.ID, op.Target)
 	if !ok {
 		return src, fmt.Errorf("reparent: could not move %q into %q", op.ID, op.Target)
@@ -197,6 +226,9 @@ func applyReparent(format string, src []byte, op EditOp) ([]byte, error) {
 		if lowered := layout.ResolveLowered(doc); lowered[op.ID] != nil {
 			wx, wy, wz := scenepkg.WorldXYZ(lowered[op.ID])
 			cox, coy, coz := childOrigin(doc, lowered, string(src), op.Target)
+			if resolved != nil {
+				cox, coy, coz = resolvedChildOrigin(doc, lowered, op.Target)
+			}
 
 			// A layout-mode group (row/col/grid) on EITHER end re-arranges its
 			// children when membership changes, which would move every sibling.
@@ -233,6 +265,9 @@ func applyReparent(format string, src []byte, op EditOp) ([]byte, error) {
 				}
 				rx, ry, rz := scenepkg.WorldXYZ(lw)
 				rcox, rcoy, rcoz := childOrigin(doc, lowered, string(src), scenepkg.ParentOf(doc, ref))
+				if resolved != nil {
+					rcox, rcoy, rcoz = resolvedChildOrigin(doc, lowered, scenepkg.ParentOf(doc, ref))
+				}
 				out = yamledit.RemovePartKey(out, ref, "place")
 				if line := yamledit.FindPartIDLine(out, ref); line >= 0 {
 					gx, gy := scenepkg.PartGridOffset(scenepkg.FindPart(doc, ref), doc.Scene().GridStep)

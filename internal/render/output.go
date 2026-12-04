@@ -1,7 +1,9 @@
 package render
 
 import (
+	"encoding/json"
 	"fmt"
+	"github.com/NexusFox88/iso-topology/internal/layout"
 	"html"
 	"path/filepath"
 	"sort"
@@ -102,6 +104,13 @@ func TopologyHTML(svg, sourceText, sourceLang, sourceFilename string) string {
 		"{{PATHQ}}", fmt.Sprintf("%q", sourceFilename),
 		"{{FILE}}", html.EscapeString(base),
 	).Replace(page)
+}
+
+// DesignTopologyHTML bootstraps explicit state without inserting JSON into executable script.
+func DesignTopologyHTML(svg, sourceText, sourceLang, sourceFilename string, state layout.LayoutState) string {
+	data, _ := json.Marshal(state)
+	page := TopologyHTML(svg, sourceText, sourceLang, sourceFilename)
+	return strings.Replace(page, "<script>", `<script type="application/json" id="design-state">`+string(data)+`</script><script>`, 1)
 }
 
 // NodeHTML wraps a single per-part SVG with its embed snippet and DSL

@@ -15,7 +15,12 @@ import (
 )
 
 var (
-	_ func(*isotopo.Document, isotopo.DesignOptions) (isotopo.DesignResult, error) = isotopo.DesignScene
+	_ func(string, string, string, string, isotopo.LayoutState) string                                  = isotopo.DesignTopologyHTML
+	_ func(isotopo.DesignResult, string) isotopo.SceneResult                                            = isotopo.DesignResult.Preview
+	_ func(isotopo.DesignResult, string, []byte, string, string, int) ([]isotopo.Field, error)          = isotopo.DesignResult.Fields
+	_ func([]byte) (isotopo.DesignProject, error)                                                       = isotopo.ParseDesignProject
+	_ func(string, []byte, isotopo.EditOp, isotopo.DesignOptions) ([]byte, isotopo.DesignResult, error) = isotopo.ApplyDesignOpText
+	_ func(*isotopo.Document, isotopo.DesignOptions) (isotopo.DesignResult, error)                      = isotopo.DesignScene
 	_ *isotopo.AnchorPoint
 	_ *isotopo.Annotation
 	_ func(arg0 string, arg1 []byte, arg2 isotopo.EditOp) ([]byte, string, []isotopo.Issue, error) = isotopo.ApplyOp

@@ -4,6 +4,43 @@ const LANG={{LANGQ}}, PATH={{PATHQ}};
 const FILENAME=PATH.split('/').pop();
 const srcEl=document.getElementById('src'), hlEl=document.getElementById('hl'), gutEl=document.getElementById('gut');
 let ORIGINAL=srcEl.value; const DRAFTKEY='isotopo-draft:'+PATH;
+const designBootstrap=document.getElementById('design-state');
+const DESIGN_MODE=!!designBootstrap;
+let layoutState=DESIGN_MODE?JSON.parse(designBootstrap.textContent):null;
+let savedLayout=JSON.stringify(layoutState),lastSyncedLayout=savedLayout;
+let designRevision=0,designValid=!!document.querySelector('#zoomer svg');
+let acceptedDesignSource=srcEl.value,acceptedDesignLayout=savedLayout;
+function stateKey(){return JSON.stringify(layoutState);}
+function snapshot(){return DESIGN_MODE?{source:srcEl.value,layout_state:JSON.parse(stateKey())}:srcEl.value;}
+function restoreSnapshot(value){
+ designRevision++;
+ if(DESIGN_MODE&&value&&typeof value==='object'){srcEl.value=value.source;layoutState=value.layout_state;}
+ else srcEl.value=value;
+}
+function persistDraft(){
+ try{dirty?localStorage.setItem(DRAFTKEY,DESIGN_MODE?JSON.stringify(snapshot()):srcEl.value):localStorage.removeItem(DRAFTKEY);}catch(_){}
+}
+function designIsCurrent(){return !DESIGN_MODE||(designValid&&srcEl.value===acceptedDesignSource&&stateKey()===acceptedDesignLayout);}
+// All project requests submit history explicitly. Accept a response only while
+// both the editor and layout still match the snapshot it was requested for.
+async function studioFetch(url,init={}){
+ if(!DESIGN_MODE||init.method!=='POST')return fetch(url,init);
+ const source=srcEl.value,state=stateKey(),revision=designRevision;
+ const options={...init,body:JSON.stringify({source:init.body,previous:layoutState,reflow:!!init.reflow,width:960}),headers:{'Content-Type':'application/json'}};
+ const response=await fetch(url,options),decode=response.json.bind(response);
+ if(!response.ok&&!url.startsWith('/api/save')&&revision===designRevision&&srcEl.value===source&&stateKey()===state){
+  showIssues([{severity:'error',path:'$',message:await response.clone().text()}]);
+ }
+ response.json=async()=>{
+  const data=await decode();
+  if(!url.startsWith('/api/save')&&(srcEl.value!==source||stateKey()!==state||revision!==designRevision)){
+   const error=Error('Superseded by a newer edit');error.stale=true;throw error;
+  }
+  return data;
+ };
+ return response;
+}
+
 const staleEl=document.getElementById('stale');
 let dirty=false, saveState="saved", saveMessage="";
 // A divergent draft from a previous session, kept for one-click recovery. The
@@ -11,10 +48,12 @@ let dirty=false, saveState="saved", saveMessage="";
 // so external edits to the file are visible on reload instead of being shadowed.
 let pendingDraft=null;
 function setDirty(d){
-  dirty=d;
+  dirty=DESIGN_MODE?(srcEl.value!==ORIGINAL||stateKey()!==savedLayout):d;
+  d=dirty;
   saveState=d?"pending":"saved"; saveMessage="";
   updateSavePolicy();
   document.getElementById('discard').hidden=!d;
+  if(DESIGN_MODE)document.querySelectorAll('[onclick="exportSVG()"],[onclick="exportPNG()"],#projectexport').forEach(el=>el.disabled=!designIsCurrent());
   // any dirty-state change makes a leftover pending draft moot (a fresh edit
   // overwrote it; a revert/save resolved it) — drop the restore affordance.
   const r=document.getElementById('restore'); if(r) r.hidden=true;
@@ -25,14 +64,14 @@ function discardDraft(){
     try{history.replaceState(null,'',location.pathname+location.search);}catch(_){}
   }
   pendingDraft=null;
-  srcEl.value=ORIGINAL; setDirty(false);
+  designRevision++;srcEl.value=ORIGINAL; if(DESIGN_MODE)layoutState=JSON.parse(savedLayout); setDirty(false);
   buildMap(); paint(null);
   if(serverOK) rerender();
 }
 // Recover the previous-session draft the page chose NOT to auto-apply.
 function restoreDraft(){
   if(pendingDraft==null) return;
-  srcEl.value=pendingDraft; pendingDraft=null;
+  restoreSnapshot(pendingDraft); pendingDraft=null;
   setDirty(srcEl.value!==ORIGINAL);
   buildMap(); paint(null);
   if(serverOK) rerender();
@@ -46,6 +85,7 @@ function restoreDraft(){
    edits is never touched — this is chrome only. */
 const I18N={
   en:{
+    exp_project:"↓ Project", recompose:"Recompose",
     brand_sub:"isometric diagrams as code", save_policy:"Saved locally", save_static:"Static preview · no file sync", save_pending:"Unsaved changes", save_busy:"Saving…", save_error:"Not saved", save_offline:"Renderer offline", close:"Close", source_editor:"Diagram source", lang_title:"Language · 语言",
     stale:"showing last good render",
     exp_svg:"↓ SVG", t_exp_svg:"download exactly what the canvas shows (last good render if the source is broken)",
@@ -87,6 +127,7 @@ const I18N={
     df_clear:"Clear", df_browse:"Browse…"
   },
   zh:{
+    exp_project:"↓ 项目", recompose:"重新构图",
     brand_sub:"代码即等距架构图", save_policy:"已保存到本地", save_static:"静态预览 · 不同步文件", save_pending:"有未保存的修改", save_busy:"保存中…", save_error:"未保存", save_offline:"渲染器离线", close:"关闭", source_editor:"图形源码", lang_title:"Language · 语言",
     stale:"显示上一次成功的渲染",
     exp_svg:"↓ SVG", t_exp_svg:"下载画布当前所见(源码出错时为上次成功的渲染)",
@@ -390,6 +431,12 @@ let connTarget=null;     // id of the node the pointer is currently over
 window.interactionModel=null;
 window.screenLabels=null;
 function updateModel(data){
+ if(DESIGN_MODE&&data&&data.layout_state){
+  layoutState=data.layout_state;designRevision++;designValid=true;
+  acceptedDesignSource=srcEl.value;acceptedDesignLayout=stateKey();
+  setDirty(srcEl.value!==ORIGINAL);persistDraft();
+ }
+
  if(data&&data.model) window.interactionModel=data.model;
  window.screenLabels=data&&Array.isArray(data.screenLabels)?data.screenLabels:null;
  screenLabelCache=null;
@@ -649,13 +696,13 @@ async function commitConnection(fromId,fromAnchor,toId,toAnchor){
     let url='/api/op?op=add-edge&from='+encodeURIComponent(fromId)+'&to='+encodeURIComponent(toId)+'&format='+encodeURIComponent(LANG);
     if(fromAnchor) url+='&fanchor='+encodeURIComponent(fromAnchor);
     if(toAnchor)   url+='&tanchor='+encodeURIComponent(toAnchor);
-    const r=await fetch(url+projQS(),{method:'POST',body:srcEl.value});
+    const r=await studioFetch(url+projQS(),{method:'POST',body:srcEl.value});
     if(!r.ok) return false;
     const data=await r.json();
     if(!data.svg||typeof data.yaml!=='string')return false;
     const frame=captureSceneFrame();pushUndo();
     if(typeof data.yaml==='string'){ srcEl.value=data.yaml; setDirty(srcEl.value!==ORIGINAL);
-      try{localStorage.setItem(DRAFTKEY,srcEl.value);}catch(_){} }
+      persistDraft(); }
     if(data.svg){ updateModel(data); zoomer.innerHTML=data.svg; buildMap(); paint(pinnedRange()); wireHover(); wireDrag(); adaptStage(); markRendered(); }
     restoreSceneFrame(frame);
     showIssues(data.issues||[]);return true;
@@ -872,7 +919,7 @@ function finishSegmentDrag(d){
   if(data.yaml===d.source){cancelSegmentDrag();return;}
   edgeDrag=null;document.body.style.cursor='';
   pushUndo();srcEl.value=data.yaml;setDirty(srcEl.value!==ORIGINAL);
-  try{localStorage.setItem(DRAFTKEY,srcEl.value);}catch(_){}
+  persistDraft();
   updateModel(data);
   // Commit exactly the accepted preview response, without another solve.
   installSegmentSVG(data.svg,d.frame,true);markRendered();showIssues(data.issues||[]);
@@ -887,7 +934,7 @@ async function pumpSegmentPreview(d){
       const timeout=setTimeout(()=>d.controller.abort(),10000);
       let data;
       try{
-        const r=await fetch('/api/move?kind=edge&ci='+d.ci+'&segment='+d.seg.j+'&dwx='+delta[0]+'&dwy='+delta[1]+
+        const r=await studioFetch('/api/move?kind=edge&ci='+d.ci+'&segment='+d.seg.j+'&dwx='+delta[0]+'&dwy='+delta[1]+
           '&format='+encodeURIComponent(LANG)+'&projection='+encodeURIComponent(d.projection),
           {method:'POST',body:d.source,signal:d.controller.signal});
         if(!r.ok)throw Error(await r.text());
@@ -936,7 +983,7 @@ async function commitMove(kind,key,dwx,dwy,dropX,dropY,wp,ids){
   if(multi) qp='kind=node&ids='+encodeURIComponent(JSON.stringify(ids));
   if(wp) qp += '&wp='+encodeURIComponent(JSON.stringify(wp));
   try{
-    const r=await fetch('/api/move?'+qp+'&dwx='+dwx+'&dwy='+dwy+'&snap='+snap+'&format='+encodeURIComponent(LANG)+projQS(),
+    const r=await studioFetch('/api/move?'+qp+'&dwx='+dwx+'&dwy='+dwy+'&snap='+snap+'&format='+encodeURIComponent(LANG)+projQS(),
       {method:'POST',body:srcEl.value});
     if(!r.ok) return false;
     const data=await r.json();
@@ -946,7 +993,7 @@ async function commitMove(kind,key,dwx,dwy,dropX,dropY,wp,ids){
     // must not evict the oldest entry from a full undo history.
     pushUndo();
     if(typeof data.yaml==='string'){ srcEl.value=data.yaml; setDirty(srcEl.value!==ORIGINAL);
-      try{localStorage.setItem(DRAFTKEY,srcEl.value);}catch(_){} }
+      persistDraft(); }
     if(data.svg){
       updateModel(data);
       zoomer.innerHTML=data.svg;
@@ -1001,13 +1048,14 @@ document.getElementById('ctxdel').addEventListener('click',()=>{ if(ctxTarget) o
 async function opCommit(op,t){
   hideCtx();
   if(!serverOK) return;
-  pushUndo();
   try{
-    const r=await fetch('/api/op?op='+op+'&'+qpFor(t)+'&format='+encodeURIComponent(LANG)+projQS(),{method:'POST',body:srcEl.value});
+    const r=await studioFetch('/api/op?op='+op+'&'+qpFor(t)+'&format='+encodeURIComponent(LANG)+projQS(),{method:'POST',body:srcEl.value});
     if(!r.ok) return;
     const data=await r.json();
+    if(!data.svg||typeof data.yaml!=='string')return;
+    pushUndo();
     if(typeof data.yaml==='string'){ srcEl.value=data.yaml; setDirty(srcEl.value!==ORIGINAL);
-      try{localStorage.setItem(DRAFTKEY,srcEl.value);}catch(_){} }
+      persistDraft(); }
     if(data.svg){ updateModel(data); zoomer.innerHTML=data.svg; buildMap(); paint(pinnedRange()); wireHover(); wireDrag(); adaptStage(); markRendered(); }
     showIssues(data.issues||[]);
   }catch(_){}
@@ -1033,19 +1081,19 @@ function deletePinned(){
 // entry), so a partial delete can never be persisted or auto-saved.
 async function deleteSelection(ids){
   if(!serverOK||!ids.length) return;
-  pushUndo();
   let cur=srcEl.value, data=null;
   try{
     for(const id of ids){
-      const r=await fetch('/api/op?op=delete&kind=node&id='+encodeURIComponent(id)+'&format='+encodeURIComponent(LANG)+projQS(),{method:'POST',body:cur});
-      if(!r.ok){ undoStack.pop(); return; }
+      const r=await studioFetch('/api/op?op=delete&kind=node&id='+encodeURIComponent(id)+'&format='+encodeURIComponent(LANG)+projQS(),{method:'POST',body:cur});
+      if(!r.ok){ return; }
       data=await r.json();
       if(typeof data.yaml==='string') cur=data.yaml;
     }
-  }catch(_){ undoStack.pop(); return; }
+  }catch(_){ return; }
+  pushUndo();
   clearSelection(); pinId=null; pinCi=null;
   srcEl.value=cur; setDirty(srcEl.value!==ORIGINAL);
-  try{localStorage.setItem(DRAFTKEY,srcEl.value);}catch(_){}
+  persistDraft();
   if(data&&data.svg){ updateModel(data); zoomer.innerHTML=data.svg; buildMap(); paint(null); wireHover(); wireDrag(); adaptStage(); markRendered(); }
   showIssues((data&&data.issues)||[]);
 }
@@ -1059,15 +1107,15 @@ function inEditable(){
    Each commit snapshots the pre-change YAML; ⌘Z/⌘⇧Z restore it. Plain
    typing in the editor keeps the textarea's own native undo. ────────────── */
 let undoStack=[], redoStack=[];
-function pushUndo(){ undoStack.push(srcEl.value); if(undoStack.length>100) undoStack.shift(); redoStack=[]; }
+function pushUndo(){ undoStack.push(snapshot()); if(undoStack.length>100) undoStack.shift(); redoStack=[]; }
 function applyHistory(v){
   cancelSegmentDrag();
-  srcEl.value=v; setDirty(v!==ORIGINAL);
-  try{ v===ORIGINAL?localStorage.removeItem(DRAFTKEY):localStorage.setItem(DRAFTKEY,v); }catch(_){}
+  restoreSnapshot(v); setDirty(srcEl.value!==ORIGINAL);
+  persistDraft();
   buildMap(); paint(pinnedRange()); if(serverOK) rerender();
 }
-function undo(){ cancelSegmentDrag();if(!undoStack.length) return; redoStack.push(srcEl.value); applyHistory(undoStack.pop()); }
-function redo(){ cancelSegmentDrag();if(!redoStack.length) return; undoStack.push(srcEl.value); applyHistory(redoStack.pop()); }
+function undo(){ cancelSegmentDrag();if(!undoStack.length) return; redoStack.push(snapshot()); applyHistory(undoStack.pop()); }
+function redo(){ cancelSegmentDrag();if(!redoStack.length) return; undoStack.push(snapshot()); applyHistory(redoStack.pop()); }
 function qpFor(t){
   if(t.kind==='node') return 'kind=node&id='+encodeURIComponent(t.key);
   if(t.kind==='edge') return 'kind=edge&ci='+t.key;
@@ -1185,7 +1233,7 @@ function insertEdgeArrow(){
   inline.insertBefore(arrow, inline.children[1]);
 }
 function copyStyleFrom(srcId){
-  fetch('/api/fields?kind=node&id='+encodeURIComponent(srcId)+'&format='+encodeURIComponent(LANG)+'&uilang='+encodeURIComponent(UILANG),{method:'POST',body:srcEl.value})
+  studioFetch('/api/fields?kind=node&id='+encodeURIComponent(srcId)+'&format='+encodeURIComponent(LANG)+'&uilang='+encodeURIComponent(UILANG),{method:'POST',body:srcEl.value})
     .then(r=>r.ok?r.json():null).then(data=>{
       if(!data) return;
       (data.fields||[]).forEach(f=>{
@@ -1460,7 +1508,7 @@ async function openDetail(t){
   if(!serverOK) return;
   const qp = qpFor(t);
   try{
-    const r=await fetch('/api/fields?'+qp+'&format='+encodeURIComponent(LANG)+'&uilang='+encodeURIComponent(UILANG),{method:'POST',body:srcEl.value});
+    const r=await studioFetch('/api/fields?'+qp+'&format='+encodeURIComponent(LANG)+'&uilang='+encodeURIComponent(UILANG),{method:'POST',body:srcEl.value});
     if(!r.ok) return;
     const data=await r.json();
     detailTarget=t;
@@ -1495,15 +1543,16 @@ async function applyDetail(){
     if(v!==el.getAttribute('data-orig')) changes[el.getAttribute('data-key')]=v;
   });
   if(!Object.keys(changes).length){ closeDetail(); return; }
-  pushUndo();
   const qp = qpFor(t);
   try{
-    const r=await fetch('/api/edit?'+qp+'&f='+encodeURIComponent(JSON.stringify(changes))+'&format='+encodeURIComponent(LANG)+projQS(),
+    const r=await studioFetch('/api/edit?'+qp+'&f='+encodeURIComponent(JSON.stringify(changes))+'&format='+encodeURIComponent(LANG)+projQS(),
       {method:'POST',body:srcEl.value});
     if(!r.ok) return;
     const data=await r.json();
+    if(!data.svg||typeof data.yaml!=='string')return;
+    pushUndo();
     if(typeof data.yaml==='string'){ srcEl.value=data.yaml; setDirty(srcEl.value!==ORIGINAL);
-      try{localStorage.setItem(DRAFTKEY,srcEl.value);}catch(_){} }
+      persistDraft(); }
     if(data.svg){ updateModel(data); zoomer.innerHTML=data.svg; buildMap(); paint(pinnedRange()); wireHover(); wireDrag(); adaptStage(); markRendered(); }
     showIssues(data.issues||[]);
     closeDetail();
@@ -1819,12 +1868,12 @@ async function reparentNode(id, target, recordUndo=true){
   if(pm&&(pm.parentId||'')===target) return;
   const frame=captureSceneFrame();
   try{
-    const r=await fetch('/api/op?op=reparent&id='+encodeURIComponent(id)+'&target='+encodeURIComponent(target)+'&format='+encodeURIComponent(LANG)+projQS(),{method:'POST',body:srcEl.value});
+    const r=await studioFetch('/api/op?op=reparent&id='+encodeURIComponent(id)+'&target='+encodeURIComponent(target)+'&format='+encodeURIComponent(LANG)+projQS(),{method:'POST',body:srcEl.value});
     if(!r.ok) return;
     const data=await r.json();
     if(!data.svg||typeof data.yaml!=='string') return;
     if(recordUndo) pushUndo();
-    if(typeof data.yaml==='string'){ srcEl.value=data.yaml; setDirty(srcEl.value!==ORIGINAL); try{localStorage.setItem(DRAFTKEY,srcEl.value);}catch(_){} }
+    if(typeof data.yaml==='string'){ srcEl.value=data.yaml; setDirty(srcEl.value!==ORIGINAL); persistDraft(); }
     if(data.svg){ updateModel(data); zoomer.innerHTML=data.svg; buildMap(); paint(pinnedRange()); wireHover(); wireDrag(); adaptStage(); markRendered(); restoreSceneFrame(frame); }
   }catch(_){}
 }
@@ -2055,7 +2104,7 @@ async function probe(){
   }
   const was=serverOK;
   try{
-    const r=await fetch('/api/ping');
+    const r=await studioFetch('/api/ping');
     serverOK=r.ok;
   }catch(_){serverOK=false;}
   renderBtn.disabled=!serverOK; if(ovBtn) ovBtn.disabled=!serverOK; updateSavePolicy();
@@ -2071,34 +2120,40 @@ async function probe(){
 let VIEWMODE=isTopView()?'top':'iso',renderVersion=0;
 function projQS(){ return '&projection='+VIEWMODE; }
 function toggleView(){
+  designRevision++;
   cancelSegmentDrag();
   VIEWMODE = VIEWMODE==='top' ? 'iso' : 'top';
   const b=document.getElementById('viewtoggle');
   if(b){ b.textContent = VIEWMODE==='top' ? L('view_plan') : L('view_iso'); b.classList.toggle('on', VIEWMODE==='top'); }
   if(serverOK) rerender();
 }
-async function rerender(){
+async function rerender(reflow=false){
+  reflow=reflow===true;
   if(!serverOK) return;
   cancelSegmentDrag();
   const source=srcEl.value,projection=VIEWMODE,version=++renderVersion;
   renderBtn.textContent=L('rendering');
   setStatus('',L('rendering'),'');
   try{
-    const r=await fetch('/api/render?format='+encodeURIComponent(LANG)+projQS(),{method:'POST',body:source});
+    const r=await studioFetch('/api/render?format='+encodeURIComponent(LANG)+projQS(),{method:'POST',body:source,reflow});
     const data=await r.json();
     if(version!==renderVersion||source!==srcEl.value||projection!==VIEWMODE)return;
     showIssues(data.issues||[]);
     if(data.svg){
+      if(reflow)pushUndo();
       updateModel(data);
       zoomer.innerHTML=data.svg;
       buildMap(); paint(pinnedRange()); wireHover(); wireDrag(); adaptStage();
       staleEl.hidden=true;
       markRendered();
     }else{
+      if(DESIGN_MODE){designValid=false;setDirty(true);}
       staleEl.hidden=false;
       setStatus('err',L('render_failed'),L('t_render_failed'));
     }
   }catch(e){
+    if(e.stale)return;
+    if(DESIGN_MODE){designValid=false;setDirty(true);}
     showIssues([{severity:'error',path:'$',message:String(e)}]);
     staleEl.hidden=false;
     probe();
@@ -2116,15 +2171,13 @@ function showIssues(list){
   });
 }
 srcEl.addEventListener('input',()=>{
+  designRevision++;
   cancelSegmentDrag();
   buildMap(); paint(null);
   lastTypeTime=Date.now();   // debounce autosave while keystrokes are in flight
   const edited=srcEl.value!==ORIGINAL;
   setDirty(edited);
-  try{
-    if(edited) localStorage.setItem(DRAFTKEY,srcEl.value);
-    else localStorage.removeItem(DRAFTKEY);
-  }catch(_){}
+  persistDraft();
   if(document.getElementById('auto').checked && serverOK){
     clearTimeout(timer); timer=setTimeout(()=>{if(document.getElementById('auto').checked)rerender();},600);
   }
@@ -2139,16 +2192,18 @@ srcEl.addEventListener('input',()=>{
 let lastSynced=ORIGINAL, lastTypeTime=0, syncing=false;
 async function syncTick(){
   if(syncing || !serverOK || !location.protocol.startsWith('http')) return;
-  const cur=srcEl.value;
+  const cur=srcEl.value,curLayout=stateKey();
   syncing=true;
   try{
-    if(cur!==lastSynced){
+    if(cur!==lastSynced||(DESIGN_MODE&&curLayout!==lastSyncedLayout)){
       // local edits → write to disk, but wait out an in-flight burst of typing
-      if(Date.now()-lastTypeTime < 600) return;
+      if(Date.now()-lastTypeTime < 600 || !designIsCurrent()) return;
       if(saveState!=='error'){saveState='saving'; updateSavePolicy();}
-      const r=await fetch('/api/save?format='+encodeURIComponent(LANG),{method:'POST',body:cur});
+      const r=await studioFetch('/api/save?format='+encodeURIComponent(LANG),{method:'POST',body:cur});
       if(r.ok){
-        lastSynced=cur; ORIGINAL=cur; setDirty(srcEl.value!==cur);
+        lastSynced=cur; ORIGINAL=cur;
+        if(DESIGN_MODE){const data=await r.json();lastSyncedLayout=savedLayout=JSON.stringify(data.layout_state);}
+        setDirty(srcEl.value!==cur);
         if(!dirty){try{localStorage.removeItem(DRAFTKEY);}catch(_){}}
         setStatus('ok',L('saved')+' '+nowTime(),L('t_autosaved'));
       }else{
@@ -2157,10 +2212,12 @@ async function syncTick(){
       return;
     }
     // editor matches disk-as-we-know-it → poll the file for external changes
-    const r=await fetch('/api/source'); if(!r.ok) return;
-    const disk=await r.text();
-    if(srcEl.value!==cur) return; // Never replace text typed while the file read was in flight.
-    if(disk!==lastSynced){
+    const r=await studioFetch('/api/source'); if(!r.ok) return;
+    const raw=await r.text(),project=DESIGN_MODE?JSON.parse(raw):null;
+    const disk=DESIGN_MODE?project.source:raw,diskLayout=DESIGN_MODE?JSON.stringify(project.layout_state):curLayout;
+    if(srcEl.value!==cur||stateKey()!==curLayout) return; // Never replace text typed while the file read was in flight.
+    if(disk!==lastSynced||(DESIGN_MODE&&diskLayout!==lastSyncedLayout)){
+      if(DESIGN_MODE){layoutState=project.layout_state;savedLayout=lastSyncedLayout=diskLayout;undoStack=[];redoStack=[];}
       lastSynced=disk; ORIGINAL=disk; srcEl.value=disk; setDirty(false);
       pendingDraft=null; try{localStorage.removeItem(DRAFTKEY);}catch(_){}
       const r2=document.getElementById('restore'); if(r2) r2.hidden=true;
@@ -2349,10 +2406,12 @@ function downloadBlob(blob,name){
   setTimeout(()=>URL.revokeObjectURL(a.href),5000);
 }
 function exportSVG(){
+  if(!designIsCurrent())return;
   const sv=currentSVG(); if(!sv) return;
   downloadBlob(new Blob([sv],{type:'image/svg+xml'}),exportName('svg'));
 }
 function exportPNG(){
+  if(!designIsCurrent())return;
   const sv=currentSVG(); if(!sv) return;
   const url=URL.createObjectURL(new Blob([sv],{type:'image/svg+xml'}));
   const img=new Image();
@@ -2368,6 +2427,7 @@ function exportPNG(){
 
 /* ── misc ───────────────────────────────────────────────────────── */
 function downloadCopy(){
+  if(DESIGN_MODE){downloadBlob(new Blob([srcEl.value],{type:'text/plain'}),FILENAME.replace(/\.isotopo\.json$/i,'')+'.'+LANG);return;}
   const blob=new Blob([srcEl.value],{type:'text/plain'});
   const a=document.createElement('a');
   a.href=URL.createObjectURL(blob);
@@ -2381,13 +2441,15 @@ function downloadCopy(){
 async function overwriteFile(){
   if(!serverOK){ setStatus('err',L('offline'),L('t_offline_write')); return; }
   if(syncing) return;
+  if(DESIGN_MODE&&!designIsCurrent()){await rerender();if(!designIsCurrent())return;}
   syncing=true; const cur=srcEl.value; saveState='saving'; updateSavePolicy();
   const btn=document.getElementById('overwrite'); const prev=btn?btn.textContent:'';
   if(btn){ btn.disabled=true; btn.textContent=L('saving'); }
   try{
-    const r=await fetch('/api/save?format='+encodeURIComponent(LANG),{method:'POST',body:cur});
+    const r=await studioFetch('/api/save?format='+encodeURIComponent(LANG),{method:'POST',body:cur});
     if(!r.ok){ saveState='error'; saveMessage=(await r.text()).trim(); updateSavePolicy(); setStatus('err',L('not_saved'),saveMessage); return; }
-    lastSynced=cur; ORIGINAL=cur;                       // the file now matches the editor
+    lastSynced=cur; ORIGINAL=cur;
+    if(DESIGN_MODE){const data=await r.json();lastSyncedLayout=savedLayout=JSON.stringify(data.layout_state);}
     setDirty(srcEl.value!==cur);
     if(!dirty){try{localStorage.removeItem(DRAFTKEY);}catch(_){}}
     setStatus('ok',L('saved')+' '+nowTime(),L('wrote')+' '+PATH);
@@ -2418,7 +2480,7 @@ try{
   // exists, keep it and offer one-click "restore" — don't auto-apply it (that
   // used to hide external file changes and read as "no change on reload").
   const d=localStorage.getItem(DRAFTKEY);
-  if(d&&d!==ORIGINAL){ pendingDraft=d; const r=document.getElementById('restore'); if(r) r.hidden=false; }
+  if(d&&(DESIGN_MODE||d!==ORIGINAL)){ pendingDraft=DESIGN_MODE?JSON.parse(d):d; const r=document.getElementById('restore'); if(r) r.hidden=false; }
 }catch(_){}
 /* a #src= permalink outranks the draft — explicit intent wins */
 if(location.hash.indexOf('#src=')===0){
@@ -2428,6 +2490,12 @@ if(location.hash.indexOf('#src=')===0){
     if(serverOK) rerender();
   }).catch(()=>{});
 }
+function downloadProject(){
+ if(!DESIGN_MODE||!designIsCurrent())return;
+ downloadBlob(new Blob([JSON.stringify({version:1,format:LANG,source:srcEl.value,layout_state:layoutState},null,2)],{type:'application/json'}),FILENAME);
+}
+for(const id of ['projectexport','recompose']){const el=document.getElementById(id);if(el)el.hidden=!DESIGN_MODE;}
+if(DESIGN_MODE){const browse=document.querySelector('[data-i18n="foot_browse"]');if(browse)browse.hidden=true;}
 buildMap(); paint(null); wireHover(); wireDrag(); renderPath(); adaptStage();
 applyI18n();
 probe().then(()=>{if(serverOK)rerender();});

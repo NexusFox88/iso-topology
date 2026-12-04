@@ -816,5 +816,11 @@
     {"Name": "StateVersion", "Type": "int", "Tag": "json:\"state_version\"", "Anonymous": false},
     {"Name": "DefaultProfile", "Type": "string", "Tag": "json:\"default_profile\"", "Anonymous": false},
     {"Name": "Description", "Type": "string", "Tag": "json:\"description\"", "Anonymous": false}
+  ],
+  "DesignProject": [
+    {"Name": "Version", "Type": "int", "Tag": "json:\"version\"", "Anonymous": false},
+    {"Name": "Format", "Type": "string", "Tag": "json:\"format,omitempty\"", "Anonymous": false},
+    {"Name": "Source", "Type": "string", "Tag": "json:\"source\"", "Anonymous": false},
+    {"Name": "State", "Type": "LayoutState", "Tag": "json:\"layout_state\"", "Anonymous": false}
   ]
 }

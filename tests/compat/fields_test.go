@@ -13,6 +13,7 @@ import (
 
 func TestPublicStructFields(t *testing.T) {
 	types := map[string]reflect.Type{
+		"DesignProject":  reflect.TypeFor[isotopo.DesignProject](),
 		"WorkflowCap":    reflect.TypeFor[isotopo.WorkflowCap](),
 		"DesignOptions":  reflect.TypeFor[isotopo.DesignOptions](),
 		"DesignResult":   reflect.TypeFor[isotopo.DesignResult](),
