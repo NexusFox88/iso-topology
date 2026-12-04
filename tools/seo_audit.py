@@ -95,6 +95,23 @@ def navigation_pages(value):
 
 
 MAX_RESPONSE_BYTES = 8 * 1024 * 1024
+DISCOVERY_BOTS = ("Googlebot", "bingbot", "OAI-SearchBot", "PerplexityBot",
+                  "Claude-SearchBot", "ChatGPT-User", "Perplexity-User", "Claude-User")
+
+
+def markdown_errors(url, final, headers, body):
+    """Markdown is a retrieval surface, not a separate search landing page."""
+    errors = []
+    if normalized(final) != normalized(url):
+        errors.append(f"unexpected redirect to {final}")
+    content_type = header(headers, "content-type").split(";")[0].strip().lower()
+    if content_type not in {"text/markdown", "text/plain", "text/x-markdown"}:
+        errors.append("response is not Markdown/plain text")
+    if re.search(r"<!doctype\s+html|<html\b", body, re.I):
+        errors.append("HTML document returned for Markdown")
+    if not re.search(r"^#\s+\S", body, re.M):
+        errors.append("missing Markdown page heading")
+    return errors
 
 
 def fetch_bytes(url):
@@ -306,6 +323,7 @@ def audit(config, base, loader=fetch, download_loader=fetch_bytes, docs_root=Non
               "expected_pages": len(pages), "errors": [], "pages": []}
     errors = report["errors"]
     robots = None
+    markdown_urls = set()
     for path in ["/robots.txt", "/sitemap.xml", "/llms.txt", "/llms-full.txt"]:
         url = base + path
         try:
@@ -337,7 +355,13 @@ def audit(config, base, loader=fetch, download_loader=fetch_bytes, docs_root=Non
                         errors.append(f"{url}: wrong documentation origin: {link}")
                     if p.netloc == urlsplit(base).netloc:
                         page = p.path.removesuffix(".md")
-                        actual.add(normalized(base + (page.removesuffix("/index") or "/")))
+                        canonical = normalized(base + (page.removesuffix("/index") or "/"))
+                        actual.add(canonical)
+                        if path == "/llms.txt" and canonical in expected:
+                            if p.scheme != "https" or not p.path.endswith(".md") or p.query or p.fragment:
+                                errors.append(f"{url}: invalid Markdown entry: {link}")
+                            else:
+                                markdown_urls.add(link)
                 if not expected <= actual:
                     errors.append(f"{url}: index does not cover all navigation pages: {sorted(expected - actual)}")
         except Exception as exc:
@@ -349,7 +373,7 @@ def audit(config, base, loader=fetch, download_loader=fetch_bytes, docs_root=Non
             final, headers, body = loader(url)
             problems, meta = page_errors(url, final, headers, body)
             if robots:
-                for bot in ["Googlebot", "bingbot", "OAI-SearchBot"]:
+                for bot in DISCOVERY_BOTS:
                     if not robots.can_fetch(bot, url):
                         problems.append(f"robots.txt blocks {bot}")
             return {"url": url, "final": final, "title": meta.title,
@@ -361,6 +385,26 @@ def audit(config, base, loader=fetch, download_loader=fetch_bytes, docs_root=Non
         report["pages"] = list(pool.map(inspect, sorted(pages)))
     for page in report["pages"]:
         errors.extend(f"{page['url']}: {err}" for err in page["errors"])
+
+    def inspect_markdown(url):
+        try:
+            final, headers, body = loader(url)
+            problems = markdown_errors(url, final, headers, body)
+            if robots:
+                for bot in DISCOVERY_BOTS:
+                    if not robots.can_fetch(bot, url):
+                        problems.append(f"robots.txt blocks {bot}")
+            return {"url": url, "final": final, "content_type": header(headers, "content-type"),
+                    "bytes": len(body.encode("utf-8")), "errors": problems}
+        except Exception as exc:
+            return {"url": url, "errors": [f"{type(exc).__name__}: {exc}"]}
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
+        report["markdown"] = list(pool.map(inspect_markdown, sorted(markdown_urls)))
+    for page in report["markdown"]:
+        errors.extend(f"{page['url']}: {err}" for err in page["errors"])
+    report["probe_user_agent"] = "iso-topology-seo-audit/1.0"
+    report["analytics_note"] = "Active probes can count as agent views, especially Markdown requests. Capture historical analytics before running; this report does not establish historical bot coverage or failures."
     report["downloads"], download_errors = audit_downloads(report["pages"], base, docs_root, download_loader)
     errors.extend(download_errors)
     report["download_extensions"] = sorted(DOWNLOAD_SUFFIXES)

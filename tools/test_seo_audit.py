@@ -6,7 +6,7 @@ from pathlib import Path
 from unittest.mock import patch
 from urllib.error import HTTPError
 
-from seo_audit import audit, navigation_pages, page_errors, fetch_bytes, MAX_RESPONSE_BYTES
+from seo_audit import audit, navigation_pages, page_errors, fetch_bytes, MAX_RESPONSE_BYTES, markdown_errors, DISCOVERY_BOTS
 
 
 BASE = "https://iso-topology.mintlify.site"
@@ -28,6 +28,8 @@ def fixtures():
                         "".join(f"<url><loc>{u}</loc></url>" for u in urls) + "</urlset>",
         "/llms.txt": f"[Home]({BASE}/index.md)\n[Start]({BASE}/quickstart.md)",
         "/llms-full.txt": "\n".join("Source: " + u for u in urls),
+        "/index.md": "# Home\n\nWelcome to the documentation.",
+        "/quickstart.md": "# Quickstart\n\nCreate a diagram.",
         "/": html(urls[0]), "/quickstart": html(urls[1]),
     }
 
@@ -38,7 +40,7 @@ class AuditTest(unittest.TestCase):
             path = url.removeprefix(BASE)
             if path not in files:
                 raise HTTPError(url, 404, "Not Found", {}, None)
-            return url, {"Content-Type": "text/html"}, files[path]
+            return url, {"Content-Type": "text/markdown" if path.endswith(".md") else "text/html"}, files[path]
         return audit(CONFIG, BASE, loader)
 
     def test_language_indexes_and_routes(self):
@@ -50,6 +52,42 @@ class AuditTest(unittest.TestCase):
 
     def test_healthy_deployment(self):
         self.assertTrue(self.run_audit(fixtures())["passed"])
+
+    def test_missing_markdown_fails_even_when_html_and_index_are_healthy(self):
+        files = fixtures()
+        del files["/quickstart.md"]
+        report = self.run_audit(files)
+        self.assertTrue(all(not row["errors"] for row in report["pages"]))
+        self.assertFalse(report["passed"])
+        self.assertTrue(any("quickstart.md: HTTPError: HTTP Error 404" in e for e in report["errors"]))
+
+    def test_markdown_retrieval_failures(self):
+        url = BASE + "/quickstart.md"
+        for final, content_type, body, marker in [
+            (BASE + "/login", "text/markdown", "# Login", "redirect"),
+            (url, "text/html", html(url), "not Markdown"),
+            (url, "text/plain", html(url), "HTML document"),
+            (url, "text/markdown", "", "heading"),
+        ]:
+            with self.subTest(marker=marker):
+                errors = markdown_errors(url, final, {"Content-Type": content_type}, body)
+                self.assertTrue(any(marker in e for e in errors), errors)
+        self.assertEqual(markdown_errors(url, url,
+            {"Content-Type": "text/markdown; charset=utf-8", "X-Robots-Tag": "noindex"},
+            "# Quickstart\n\n<Card>Valid MDX component</Card>"), [])
+
+    def test_search_and_retrieval_bots_can_read_markdown(self):
+        for bot in DISCOVERY_BOTS:
+            with self.subTest(bot=bot):
+                files = fixtures()
+                files["/robots.txt"] += f"\nUser-agent: {bot}\nDisallow: /quickstart.md"
+                report = self.run_audit(files)
+                self.assertTrue(any(f"quickstart.md: robots.txt blocks {bot}" in e for e in report["errors"]))
+
+    def test_index_must_offer_markdown_not_only_html(self):
+        files = fixtures()
+        files["/llms.txt"] = files["/llms.txt"].replace("/quickstart.md", "/quickstart")
+        self.assertTrue(any("invalid Markdown entry" in e for e in self.run_audit(files)["errors"]))
 
     def test_current_alias_regression(self):
         files = {p: text.replace(BASE, "https://iso-topology.mintlify.app") for p, text in fixtures().items()}
@@ -116,7 +154,7 @@ class DownloadAuditTest(unittest.TestCase):
                 files[path] += markup
 
             def page_loader(url):
-                return url, {"Content-Type": "text/html"}, files[url.removeprefix(BASE)]
+                return url, {"Content-Type": "text/markdown" if url.endswith(".md") else "text/html"}, files[url.removeprefix(BASE)]
 
             def file_loader(url):
                 calls.append(url)

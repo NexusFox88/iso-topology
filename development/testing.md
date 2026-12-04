@@ -45,7 +45,22 @@ The manual **Published documentation audit** GitHub workflow runs the same
 read-only command. PR build validation checks local files and cannot prove that
 the hosting provider serves a particular attachment extension.
 
-The JSON report separates page metadata/discovery checks from `downloads`.
+The JSON report separates page metadata/discovery checks, `markdown`, and `downloads`.
+Every owned, navigable Markdown entry in `llms.txt` is fetched. Missing responses,
+unexpected redirects, HTML error documents, missing Markdown headings, and robots
+restrictions for search/retrieval bots fail the audit. Markdown may retain MDX
+components and use `noindex` to avoid competing with its HTML canonical page.
+Training crawler permissions are a separate policy, not a search readiness gate.
+
+Capture historical analytics **before** running this audit: Mintlify can count
+Markdown requests as Agent views even with the explicit `iso-topology-seo-audit/1.0`
+user agent. Record the probe window and exclude these checks where raw logs allow.
+HTML and Markdown paths must be considered together; `llms-full.txt` reads cannot
+be assigned as individual page reads. Dashboard Agent views are not a complete
+search/training crawler log, and counts without HTTP status cannot establish
+historical fetch failures. Keep private analytics and coverage tables in ignored
+`tmp/`; never treat missing data as zero or trigger an email-based export.
+
 For each owned download it records the referring pages, final URL, content type,
 byte count, source and response SHA-256, comparison mode, and errors. A missing file, HTTP failure,
 HTML error page, unexpected redirect, or changed content fails the audit.
