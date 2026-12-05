@@ -371,3 +371,20 @@ footer{background:#FCFDFC;border-top:1px solid var(--border);color:var(--muted)}
 .appearance-agent textarea{box-sizing:border-box;width:100%;font:inherit;line-height:1.5;border:1px solid var(--border);border-radius:4px;padding:8px;margin:8px 0;resize:vertical}
 
 .appearance-pane .df-desc{color:#596b66;line-height:1.6}
+
+/* Compact, persistent controls for the selected object. */
+.selection-editor{position:absolute;right:16px;top:60px;width:256px;max-height:calc(100% - 220px);overflow:auto;background:var(--panel);border:1px solid var(--border);border-radius:6px;padding:12px;z-index:5;box-shadow:var(--shadow);font-size:12px;}
+.selection-editor[hidden]{display:none;}
+.selection-heading{display:flex;align-items:center;gap:8px;justify-content:space-between;}
+.selection-heading strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.selection-heading button{padding:4px 6px;font-size:11px;flex:none;}
+.selection-hint{color:var(--muted);line-height:1.5;margin:10px 0;}
+.selection-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 8px;}
+.selection-fields label{display:flex;flex-direction:column;gap:4px;color:var(--muted);font-size:11px;}
+.selection-fields input,.selection-fields select{box-sizing:border-box;width:100%;min-width:0;border:1px solid var(--border);border-radius:3px;padding:6px 4px;background:var(--panel);color:var(--fg);font:12px ui-monospace,monospace;}
+.selection-fields label:has(select){grid-column:1 / -1;}
+.selection-fields input:focus-visible,.selection-fields select:focus-visible{outline:2px solid var(--accent);outline-offset:1px;}
+.selection-apply{grid-column:1 / -1;justify-self:end;}
+#viewport.pan-ready,#viewport.pan-ready *{cursor:grab!important;}
+#viewport.panning,#viewport.panning *{cursor:grabbing!important;}
+@media(max-width:640px){.selection-editor{top:auto;bottom:12px;left:12px;right:70px;width:auto;max-height:42%;}}

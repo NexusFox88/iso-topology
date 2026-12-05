@@ -4984,6 +4984,21 @@ The canvas is on the left, the YAML editor on the right. Hover a node
 to highlight its source; double-click (or right-click) to edit it; drag to move it.
 Everything below is that surface in detail.
 
+## Select and adjust an object
+
+Click a node to keep its size and position controls open. Set **Width**, **Depth**,
+**Height**, or relative **Offset X/Y/Z**, then choose **Apply**. Drag the node itself
+to move it on the canvas. Click a connection to edit its line width and **From → To**
+endpoints; its available segment handles remain visible after the pointer leaves.
+Drag a segment handle to adjust the route. **More settings** opens the complete
+property editor. Accepted edits support undo/redo and preserve source comments.
+
+Drag empty canvas to pan. **Shift + drag** adds nodes inside a selection rectangle;
+**Shift + click** adds or removes an individual node. Hold **Space** or **Alt**, or
+use the middle mouse button, to pan even when starting over an object. A pan keeps
+your selection; click empty canvas or press **Escape** to clear it. Scroll to zoom.
+
+
 ## Keep automatic layout through edits
 
 For a new architecture, create a portable project and open it in Studio:
@@ -9525,6 +9540,18 @@ isotopo serve input.yaml
 ```
 
 打开命令打印的 URL。D2 和 JSON 可用于源码编辑与预览，但不能假定全部 YAML 画布操作都支持这两种格式。
+
+## 选中后调整对象
+
+单击节点后，尺寸与位置面板会保持显示。修改**宽度、深度、高度**或相对**偏移 X/Y/Z**，
+点击**应用**即可；直接拖动节点则调整其画布位置。单击连线后可编辑线宽及**起点 → 终点**，
+鼠标移开后可用的线段手柄仍会保留，拖动手柄即可调整走线。**更多设置**打开完整属性编辑器。
+成功的修改支持撤销／重做，并保留源码注释。
+
+拖动空白画布即可平移；**Shift＋拖动**框选并追加节点，**Shift＋单击**增删单个选择。
+按住**空格**或 **Alt**，或使用鼠标中键，可以从节点或连线上开始平移。
+平移会保留当前选择；单击空白处或按 **Escape** 清除选择。滚轮用于缩放。
+
 
 ## 保留自动构图的项目模式
 

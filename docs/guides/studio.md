@@ -24,6 +24,21 @@ The canvas is on the left, the YAML editor on the right. Hover a node
 to highlight its source; double-click (or right-click) to edit it; drag to move it.
 Everything below is that surface in detail.
 
+## Select and adjust an object
+
+Click a node to keep its size and position controls open. Set **Width**, **Depth**,
+**Height**, or relative **Offset X/Y/Z**, then choose **Apply**. Drag the node itself
+to move it on the canvas. Click a connection to edit its line width and **From → To**
+endpoints; its available segment handles remain visible after the pointer leaves.
+Drag a segment handle to adjust the route. **More settings** opens the complete
+property editor. Accepted edits support undo/redo and preserve source comments.
+
+Drag empty canvas to pan. **Shift + drag** adds nodes inside a selection rectangle;
+**Shift + click** adds or removes an individual node. Hold **Space** or **Alt**, or
+use the middle mouse button, to pan even when starting over an object. A pan keeps
+your selection; click empty canvas or press **Escape** to clear it. Scroll to zoom.
+
+
 ## Keep automatic layout through edits
 
 For a new architecture, create a portable project and open it in Studio:

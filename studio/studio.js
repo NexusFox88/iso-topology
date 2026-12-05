@@ -120,8 +120,8 @@ const I18N={
     hk_jump:"Jump to an error", hk_jump_v:"click it in the issues panel", hk_delete:"Delete selected",
     ctx_add:"＋ Add node", ctx_edit:"✎ Edit details", ctx_dup:"⧉ Duplicate", ctx_del:"✕ Delete",
     detail_title:"Edit details", detail_cancel:"Cancel", detail_apply:"Update",
-    foot_hover:"Hover a node to jump to its source · click to pin · double-click or right-click to edit",
-    foot_zoom:"Scroll to zoom · drag empty canvas to box-select (shift+click adds) · alt-drag or middle-drag to pan · double-click empty canvas to reset",
+    foot_hover:"Click a node or connection to edit · drag canvas to pan · Shift+drag to select",
+    foot_zoom:"Scroll to zoom · drag canvas to pan · Shift+drag to select · double-click empty canvas to reset",
     foot_render:"render", foot_shortcuts:"Shortcuts",
     foot_origsvg:"Original SVG", foot_browse:"Browse nodes", foot_about:"Studio guide",
     // dynamic
@@ -162,8 +162,8 @@ const I18N={
     hk_jump:"跳转到错误", hk_jump_v:"在问题面板中点击它", hk_delete:"删除选中对象",
     ctx_add:"＋ 添加节点", ctx_edit:"✎ 编辑详情", ctx_dup:"⧉ 复制", ctx_del:"✕ 删除",
     detail_title:"编辑详情", detail_cancel:"取消", detail_apply:"更新",
-    foot_hover:"悬停节点跳转到源码 · 点击固定 · 双击或右键编辑",
-    foot_zoom:"滚轮缩放 · 空白处拖动框选(shift+点击增删) · alt 或中键拖动平移 · 双击空白画布重置",
+    foot_hover:"单击节点或连线编辑 · 拖动画布平移 · Shift+拖动框选",
+    foot_zoom:"滚轮缩放 · 拖动画布平移 · Shift+拖动框选 · 双击空白画布重置",
     foot_render:"渲染", foot_shortcuts:"全部快捷键",
     foot_origsvg:"原始 SVG", foot_browse:"浏览节点", foot_about:"关于 Studio",
     // dynamic
@@ -209,6 +209,7 @@ function toggleLang(){
   UILANG = UILANG==='zh'?'en':'zh';
   try{localStorage.setItem('isotopo-uilang',UILANG);}catch(_){ }
   applyI18n();
+  refreshSelectionEditor();
   // the detail modal's field labels are localized server-side at fetch time;
   // if it's open, re-fetch so they switch language too.
   if(typeof detailModal!=='undefined' && detailModal && !detailModal.hidden && detailTarget) openDetail(detailTarget);
@@ -631,7 +632,7 @@ function showHandles(g){
     c.addEventListener('mouseenter',()=>{cancelClear();c.setAttribute('fill',HANDLE_HOV);});
     c.addEventListener('mouseleave',()=>c.setAttribute('fill',HANDLE_COL));
     c.addEventListener('mousedown',ev=>{
-      if(ev.button!==0) return;
+      if(ev.button!==0||ev.altKey||spacePan) return;
       ev.preventDefault(); ev.stopPropagation();
       const line=document.createElementNS('http://www.w3.org/2000/svg','polyline');
       line.setAttribute('points',cx+','+cy+' '+cx+','+cy);
@@ -758,8 +759,9 @@ function wireHover(){
         if(!isContainerId(bid)) toggleSelect(bid);
         return;
       }
-      pinId = (pinId===id)?null:id; pinCi=null;   // pinning a node clears any edge pin
-      glowOnly(pinId); glowEdge(null);
+      if(marqueeJustEnded){marqueeJustEnded=false;return;}
+      pinId = id; pinCi=null;   // pinning a node clears any edge pin
+      glowOnly(pinId); glowEdge(null); refreshSelectionEditor();
       const pr=pinnedRange();
       paint(pr);
       if(pr) scrollToLine(pr[0]);
@@ -779,8 +781,9 @@ function wireHover(){
     });
     p.addEventListener('click',e=>{
       e.stopPropagation();
-      pinCi = (pinCi===ci)?null:ci; pinId=null;   // pinning an edge clears any node pin
-      glowOnly(null); glowEdge(pinCi);
+      if(marqueeJustEnded){marqueeJustEnded=false;return;}
+      pinCi = ci; pinId=null;   // pinning an edge clears any node pin
+      glowOnly(null); glowEdge(pinCi); refreshSelectionEditor();
       const pr=pinnedRange();
       paint(pr);
       if(pr) scrollToLine(pr[0]);
@@ -881,7 +884,12 @@ function nearestEditableSegment(p,cx,cy){
 
 function beginSegmentDrag(p,seg,e){
   if(!serverOK||nodeDrag||edgeDrag) return;
-  removeSegHandles(p);p.classList.remove('edge-hover');
+  // A segment handle is itself a selection target. It is removed for the
+  // preview, so selection cannot depend on a later click on that DOM node.
+  const ci=Number(p.getAttribute('data-connector')),changed=pinCi!==ci||pinId!==null;
+  pinCi=ci;pinId=null;glowOnly(null);glowEdge(pinCi);
+  if(changed)refreshSelectionEditor();
+  removeSegHandles(p,true);p.classList.remove('edge-hover');
   renderVersion++;
   const m=p.ownerSVGElement.getScreenCTM();if(!m)return;
   edgeDrag={segmentEdit:true,el:p,ci:+p.getAttribute('data-connector'),seg,x:e.clientX,y:e.clientY,
@@ -906,7 +914,8 @@ function requestSegmentPreview(d,e,release){
   const delta=segmentDragDelta(d,e);
   if(release)d.released=true;
   if(Math.abs(delta[0])<=2&&Math.abs(delta[1])<=2){
-    if(release){cancelSegmentDrag();return;}
+    if(release){marqueeJustEnded=true;cancelSegmentDrag();return;}
+    if(!d.desired)return;
     delta[0]=delta[1]=0;
   }
   if(!d.desired||d.desired[0]!==delta[0]||d.desired[1]!==delta[1]){
@@ -926,7 +935,10 @@ function cancelSegmentDrag(){
   document.body.style.cursor='';
   // The preview never changes source. Restore its original picture even when
   // typing invalidated the gesture; the normal stale/render UI handles typing.
-  installSegmentSVG(d.originalSvg,d.frame,true);
+  // A click must keep its original DOM target until the trailing click event.
+  // Replacing an unchanged SVG here used to swallow edge selection entirely.
+  if(d.previewInstalled)installSegmentSVG(d.originalSvg,d.frame,true);
+  else if(pinCi!=null)showSegHandles(d.el);
 }
 function finishSegmentDrag(d){
   if(!segmentDragCurrent(d)||!d.released||d.accepted!==d.version||!d.result)return;
@@ -963,7 +975,7 @@ async function pumpSegmentPreview(d){
       if(!segmentDragCurrent(d))return;
       if(version!==d.version)continue; // coalesce, never display stale answers
       d.result=data;d.accepted=version;
-      installSegmentSVG(data.svg,d.frame,false);
+      d.previewInstalled=true;installSegmentSVG(data.svg,d.frame,false);
     }
     finishSegmentDrag(d);
   }finally{d.running=false;}
@@ -1629,6 +1641,72 @@ async function applyDetail(){
   }catch(e){if(!e.stale&&generation===detailGeneration)showIssues([{severity:'error',path:'$',message:e.message}]);}
   finally{if(generation===detailGeneration){detailFields.inert=false;appearanceBusy=false;document.getElementById('detailApply').disabled=false;}}
 }
+// Selection exposes the existing source-preserving edit contract directly.
+// A response may only commit against the exact source and selection requested.
+let selectionVersion=0;
+const selectionEditor=document.getElementById('selection-editor');
+function selectedTarget(){return pinId?{kind:'node',key:pinId.replace(/~\d+$/,'')}:(pinCi!=null?{kind:'edge',key:String(pinCi)}:null);}
+function sameTarget(a,b){return a&&b&&a.kind===b.kind&&a.key===b.key;}
+async function refreshSelectionEditor(){
+  const version=++selectionVersion,t=selectedTarget();
+  zoomer.querySelectorAll('.seg-handle').forEach(h=>h.remove());
+  if(!selectionEditor)return;
+  selectionEditor.replaceChildren();selectionEditor.hidden=!t||!serverOK;
+  if(!t||!serverOK)return;
+  const zh=UILANG==='zh',source=srcEl.value;
+  const heading=document.createElement('strong');heading.textContent=t.kind==='node'?t.key:(zh?'连接 '+(Number(t.key)+1):'Connection '+(Number(t.key)+1));
+  const details=document.createElement('button');details.type='button';details.textContent=zh?'更多设置':'More settings';details.onclick=()=>openDetail(t);
+  const header=document.createElement('div');header.className='selection-heading';header.append(heading,details);selectionEditor.append(header);
+  if(t.kind==='edge'){
+    const path=zoomer.querySelector('path[data-connector="'+CSS.escape(t.key)+'"]');if(path)showSegHandles(path);
+  }
+  try{
+    const response=await studioFetch('/api/fields?'+qpFor(t)+'&format='+encodeURIComponent(LANG)+'&uilang='+encodeURIComponent(UILANG),{method:'POST',body:source});
+    if(!response.ok)throw Error(await response.text());
+    const data=await response.json();
+    if(version!==selectionVersion||srcEl.value!==source||!sameTarget(t,selectedTarget()))return;
+    const fields=data.fields||[],keys=t.kind==='node'?['geom.w','geom.d','geom.h','offset.wx','offset.wy','offset.wz']:['stroke.width','from','to'];
+    const form=document.createElement('form');form.className='selection-fields';
+    const pm=window.interactionModel?.find(p=>p.id===t.key);
+    for(const key of keys){
+      const f=fields.find(f=>f.key===key);if(!f)continue;
+      const label=document.createElement('label');label.textContent=key.startsWith('offset.')?(zh?'偏移 ':'Offset ')+key.slice(-1).toUpperCase():f.label;
+      let input;
+      if(key==='from'||key==='to'){
+        input=document.createElement('select');
+        for(const part of window.interactionModel||[]){const option=document.createElement('option');option.value=part.id;option.textContent=part.id;input.append(option);}
+      }else{input=document.createElement('input');input.type=f.type==='number'?'number':'text';if(input.type==='number'){input.step='any';if(key.startsWith('geom.')||key==='stroke.width')input.min='0';}}
+      input.name=key;input.setAttribute('aria-label',label.textContent);input.value=f.value||'';
+      input.dataset.original=input.value;
+      input.placeholder=String(f.eff??(key.startsWith('geom.')?pm?.[key.slice(-1)]:key.startsWith('offset.')?0:'' )??'');
+      label.append(input);form.append(label);
+    }
+    const hint=document.createElement('p');hint.className='selection-hint';
+    hint.textContent=t.kind==='node'?(zh?'拖动节点调整位置；下方设置尺寸与相对偏移。':'Drag the node to move it. Set size and relative offsets below.'):(zh?'拖动线段手柄调整走线；起点 → 终点决定方向。':'Drag a segment handle to reroute. From → To sets the direction.');
+    selectionEditor.append(hint);
+    if(!form.elements.length){hint.textContent=zh?'此源格式的几何编辑请使用源码。':'Use the source editor for geometry changes in this format.';return;}
+    const apply=document.createElement('button');apply.type='submit';apply.textContent=zh?'应用':'Apply';apply.className='selection-apply';form.append(apply);
+    form.onsubmit=async e=>{
+      e.preventDefault();if(!form.reportValidity())return;
+      const changes={};for(const input of form.elements){if(input.name&&input.value!==input.dataset.original)changes[input.name]=input.value;}
+      if(!Object.keys(changes).length)return;
+      if(srcEl.value!==source||!sameTarget(t,selectedTarget())){refreshSelectionEditor();return;}
+      form.inert=true;apply.disabled=true;
+      const frame=captureSceneFrame(), render=++renderVersion, projection=VIEWMODE;
+      try{
+        const r=await studioFetch('/api/edit?'+qpFor(t)+'&f='+encodeURIComponent(JSON.stringify(changes))+'&format='+encodeURIComponent(LANG)+projQS(),{method:'POST',body:source});
+        if(!r.ok)throw Error(await r.text());
+        const result=await r.json();
+        if(version!==selectionVersion||srcEl.value!==source||!sameTarget(t,selectedTarget())||render!==renderVersion||projection!==VIEWMODE)return;
+        if(!result.svg||typeof result.yaml!=='string')throw Error(L('render_failed'));
+        pushUndo();srcEl.value=result.yaml;setDirty(srcEl.value!==ORIGINAL);persistDraft();
+        updateModel(result);zoomer.innerHTML=result.svg;buildMap();paint(pinnedRange());wireHover();wireDrag();adaptStage();restoreSceneFrame(frame);markRendered();showIssues(result.issues||[]);
+      }catch(error){if(version===selectionVersion&&!error.stale){hint.textContent=String(error.message||error);form.inert=false;apply.disabled=false;}}
+    };
+    selectionEditor.append(form);
+  }catch(error){if(version===selectionVersion&&!error.stale){const p=document.createElement('p');p.textContent=String(error.message||error);selectionEditor.append(p);}}
+}
+
 function wireDrag(){
   zoomer.querySelectorAll('path[data-edge-hit]').forEach(p=>p.remove());
   // Attach unconditionally — probe() may not have resolved at first
@@ -1648,6 +1726,7 @@ function wireDrag(){
       if(pm&&pm.container) g.setAttribute('pointer-events','visiblePainted');
     }
     g.addEventListener('mousedown',e=>{
+      if(e.altKey||spacePan||e.button===1)return;
       if(e.button!==0) return;   // left-button drags only; right-click = context menu
       e.preventDefault();   // suppress the browser's native SVG image-drag
       e.stopPropagation();  // don't let the viewport start a pan
@@ -1709,6 +1788,7 @@ function wireDrag(){
     p.addEventListener('mousemove',e=>{ refreshEdgeCursor(e.clientX,e.clientY); });
     p.addEventListener('mouseleave',e=>{if(!edgeDrag&&!(e.relatedTarget&&e.relatedTarget.getAttribute&&e.relatedTarget.getAttribute('data-seg-handle')===p.getAttribute('data-connector')))removeSegHandles(p);});
     p.addEventListener('mousedown',e=>{
+      if(e.altKey||spacePan||e.button===1)return;
       if(e.button!==0) return;   // left-button drags only; right-click = context menu
       e.preventDefault();
       e.stopPropagation();
@@ -1734,6 +1814,7 @@ function wireDrag(){
       hit.addEventListener(type,e=>{
         if(type==='mouseenter')p.classList.add('edge-hover');
         if(type==='mouseleave')p.classList.remove('edge-hover');
+        if(type==='mousedown'&&(e.altKey||spacePan||e.button===1))return;
         e.stopPropagation();if(type==='mousedown'||type==='contextmenu')e.preventDefault();
         p.dispatchEvent(new MouseEvent(type,{clientX:e.clientX,clientY:e.clientY,button:e.button,buttons:e.buttons,
           shiftKey:e.shiftKey,altKey:e.altKey,ctrlKey:e.ctrlKey,metaKey:e.metaKey,relatedTarget:e.relatedTarget}));
@@ -1745,13 +1826,14 @@ function wireDrag(){
   // every re-render funnels through wireDrag — re-apply (and prune) the
   // multi-selection highlight onto the freshly replaced SVG elements.
   pruneSelection();
+  refreshSelectionEditor();
 }
 
 // showSegHandles / removeSegHandles: place small circle affordances at each
 // mapped, uncovered segment midpoint. Native hit testing suppresses handles
 // under labels, strokes and bodies outside the coverage model.
 function showSegHandles(p){
-  removeSegHandles(p);
+  removeSegHandles(p,true);
   if(edgeDrag||nodeDrag)return;
   const svg=p.ownerSVGElement,candidates=segmentHitCandidates(p);if(!svg||!candidates)return;
   const NS='http://www.w3.org/2000/svg';
@@ -1770,13 +1852,14 @@ function showSegHandles(p){
     c.setAttribute('data-seg-handle',p.getAttribute('data-connector')||'');c.classList.add('seg-handle');
     c.style.cursor=seg.axis===2?'move':seg.axis===0?'nesw-resize':'nwse-resize';
     c.addEventListener('mouseleave',e=>{if(!edgeDrag&&e.relatedTarget!==p&&!(e.relatedTarget&&e.relatedTarget.getAttribute&&e.relatedTarget.getAttribute('data-edge-hit')===p.getAttribute('data-connector')))removeSegHandles(p);});
-    c.addEventListener('mousedown',e=>{if(e.button!==0)return;e.preventDefault();e.stopPropagation();beginSegmentDrag(p,seg,e);});
+    c.addEventListener('mousedown',e=>{if(e.button!==0||e.altKey||spacePan)return;e.preventDefault();e.stopPropagation();beginSegmentDrag(p,seg,e);});
     // A handle lives above the path. Retain it when the pointer leaves the
     // path for this handle; ordinary canvas moves clear abandoned handles.
     svg.appendChild(c);requestAnimationFrame(()=>c.classList.add('visible'));
   }
 }
-function removeSegHandles(p){
+function removeSegHandles(p,force=false){
+  if(!force&&pinCi!=null&&String(pinCi)===p.getAttribute('data-connector'))return;
   const ci=p.getAttribute('data-connector')||'';
   const svg=p.ownerSVGElement; if(!svg) return;
   svg.querySelectorAll(`circle[data-seg-handle="${CSS.escape(ci)}"]`).forEach(c=>c.remove());
@@ -2001,30 +2084,31 @@ viewport.addEventListener('wheel',e=>{
   scale=Math.min(8,Math.max(0.2,scale*f)); apply();
 },{passive:false});
 /* ── empty-canvas gestures ─────────────────────────────────────────
-   plain left-drag  = marquee box selection (semi-transparent frame; a node
-                      is hit when its projected body/content region intersects the box;
-                      hold shift to ADD to the current selection)
-   alt/middle-drag  = pan (the old plain-drag pan, kept on a modifier)
+   plain left-drag = pan; Shift+drag = additive box selection
+   alt/space/middle-drag = pan, including when starting over a node or edge
    plain click      = clear pin + selection · double-click = reset view
    Node/edge/handle mousedowns stopPropagation, so these fire on bare canvas only. */
-let drag=null, marquee=null, marqueeJustEnded=false;
+let drag=null, marquee=null, marqueeJustEnded=false, spacePan=false;
+window.addEventListener('keydown',e=>{if(e.code==='Space'&&!inEditable()&&detailModal.hidden){spacePan=true;e.preventDefault();viewport.classList.add('pan-ready');}});
+window.addEventListener('keyup',e=>{if(e.code==='Space'){spacePan=false;viewport.classList.remove('pan-ready');}});
+window.addEventListener('blur',()=>{spacePan=false;drag=null;if(marquee?.el)marquee.el.remove();marquee=null;viewport.classList.remove('panning','pan-ready');});
 // The swallow-one-click guard protects against the TRAILING click of the
 // gesture that armed it — but that click can be eaten by a node handler's
 // stopPropagation and never reach the viewport. A fresh mousedown means a
 // NEW user gesture, so any stale guard must die with it.
 window.addEventListener('mousedown',e=>{if(edgeDrag&&edgeDrag.segmentEdit){e.preventDefault();e.stopImmediatePropagation();return;}marqueeJustEnded=false;},true);
 viewport.addEventListener('mousedown',e=>{
-  if(e.button===0 && !e.altKey){
+  if(e.button===0 && e.shiftKey && !e.altKey && !spacePan){
     marquee={x0:e.clientX,y0:e.clientY,el:null,rect:null,add:e.shiftKey};
     e.preventDefault();
     return;
   }
   if(e.button!==0 && e.button!==1) return;
   e.preventDefault();
-  drag={x:e.clientX-panX,y:e.clientY-panY};viewport.classList.add('panning');
+  drag={x:e.clientX-panX,y:e.clientY-panY,startX:e.clientX,startY:e.clientY};viewport.classList.add('panning');
 });
 window.addEventListener('mousemove',e=>{if(!drag)return;panX=e.clientX-drag.x;panY=e.clientY-drag.y;apply();});
-window.addEventListener('mouseup',()=>{drag=null;viewport.classList.remove('panning');});
+window.addEventListener('mouseup',e=>{if(drag&&Math.hypot(e.clientX-drag.startX,e.clientY-drag.startY)>3)marqueeJustEnded=true;drag=null;viewport.classList.remove('panning');});
 window.addEventListener('mousemove',e=>{
   if(!marquee) return;
   if(!marquee.el){
@@ -2069,6 +2153,7 @@ viewport.addEventListener('click',e=>{
   if(swallow) return;
   clearSelection();
   if(pinId!==null||pinCi!==null){pinId=null;pinCi=null;glowOnly(null);glowEdge(null);paint(null);}
+  refreshSelectionEditor();
 });
 // Right-click the empty canvas → edit the whole-image background/grid. Node
 // and edge contextmenu handlers stopPropagation, so this fires only on bare
@@ -2311,7 +2396,7 @@ window.addEventListener('keydown',e=>{
   if((e.metaKey||e.ctrlKey)&&(e.key==='='||e.key==='+')){e.preventDefault();zoomBy(1.25);return;}
   if((e.metaKey||e.ctrlKey)&&e.key==='-'){e.preventDefault();zoomBy(0.8);return;}
   if(e.key==='Escape'&&edgeDrag&&edgeDrag.segmentEdit){e.preventDefault();cancelSegmentDrag();return;}
-  if(e.key==='Escape'){hideDialog(document.getElementById('help'));hideCtx();closeDetail();clearSelection();return;}
+  if(e.key==='Escape'){hideDialog(document.getElementById('help'));hideCtx();closeDetail();clearSelection();pinId=null;pinCi=null;glowOnly(null);glowEdge(null);refreshSelectionEditor();return;}
   // Delete / Backspace removes the multi-selection (one atomic batch = one
   // undo step) when there is one, else the pinned object — but only when not
   // typing in a text field and no modal is open, so it never eats a backspace.

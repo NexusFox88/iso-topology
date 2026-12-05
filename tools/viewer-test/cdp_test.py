@@ -198,6 +198,58 @@ return JSON.stringify({pct:/%$/.test(document.getElementById('zpct').textContent
   changed:document.getElementById('zoomer').style.transform!==t0});})()
 """), lambda v: J(v) == {"pct": True, "changed": True})
 
+# Native press/release is essential: a synthetic click alone missed the SVG
+# replacement that swallowed selection at the end of a no-move edge gesture.
+ev("(async()=>{setPanel(false,false);sideEl.getBoundingClientRect();await Promise.all(sideEl.getAnimations().map(a=>a.finished));fitView();window._selectionBaseline=srcEl.value;})()")
+point = ev("""(()=>{const g=document.querySelector('g[data-part-id="gpu_pool"]'),r=g.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2};})()""")
+for kind in ['mouseMoved','mousePressed','mouseReleased']:
+    cdp('Input.dispatchMouseEvent', {'type':kind, **point, 'button':'left' if kind!='mouseMoved' else 'none', 'clickCount':1})
+check("selected-node-properties", ev("""(async()=>{
+ for(let i=0;i<80&&!document.querySelector('#selection-editor input[name="geom.w"]');i++)await new Promise(r=>setTimeout(r,25));
+ const input=document.querySelector('#selection-editor input[name="geom.w"]');if(!input)return false;
+ window._selectionWidth=window.interactionModel.find(p=>p.id==='gpu_pool').w;
+ input.value=String(window._selectionWidth+20.25);
+ document.querySelector('#selection-editor input[name="offset.wz"]').value='24.5';
+ document.querySelector('#selection-editor form').requestSubmit();
+ for(let i=0;i<100&&window.interactionModel.find(p=>p.id==='gpu_pool').w!==window._selectionWidth+20.25;i++)await new Promise(r=>setTimeout(r,25));
+ const p=window.interactionModel.find(p=>p.id==='gpu_pool');return p.w===window._selectionWidth+20.25&&p.z===24.5;
+})()"""))
+check("selected-node-undo", ev("""(async()=>{undo();for(let i=0;i<100&&window.interactionModel.find(p=>p.id==='gpu_pool').w!==window._selectionWidth;i++)await new Promise(r=>setTimeout(r,25));return srcEl.value===window._selectionBaseline&&window.interactionModel.find(p=>p.id==='gpu_pool').w===window._selectionWidth;})()"""))
+check("selection-edit-preserves-new-input", ev("""(async()=>{
+ while(syncing)await new Promise(r=>setTimeout(r,20));
+ for(let i=0;i<80&&!document.querySelector('#selection-editor input[name="geom.w"]');i++)await new Promise(r=>setTimeout(r,25));
+ const form=document.querySelector('#selection-editor form');if(!form)return false;
+ const before=srcEl.value,originalFetch=window.fetch;let release,start;const started=new Promise(r=>start=r);
+ window.fetch=async(...args)=>{if(String(args[0]).startsWith('/api/edit?')){start();await new Promise(r=>release=r);}return originalFetch(...args);};
+ try{form.querySelector('[name="geom.w"]').value=String(window._selectionWidth+40);
+ const applying=form.onsubmit({preventDefault(){}});await started;
+ const newer=before+'\\n# typed during selected property edit';srcEl.value=newer;setDirty(true);lastTypeTime=Date.now();
+ release();await applying;return srcEl.value===newer&&window.interactionModel.find(p=>p.id==='gpu_pool').w===window._selectionWidth;
+ }finally{window.fetch=originalFetch;srcEl.value=before;setDirty(true);await rerender();}
+})()"""))
+point = ev("""(()=>{fitView();const p=document.querySelector('path[data-connector="0"]');window._edgeClickSVG=p.ownerSVGElement;window._edgeClickSource=srcEl.value;for(let f=.2;f<.9;f+=.07){const q=p.getPointAtLength(p.getTotalLength()*f).matrixTransform(p.getScreenCTM()),h=document.elementFromPoint(q.x,q.y);if(h?.dataset.edgeHit==='0'||h===p)return {x:q.x,y:q.y};}return null;})()""")
+if point:
+    for kind in ['mouseMoved','mousePressed','mouseReleased']:
+        cdp('Input.dispatchMouseEvent', {'type':kind, **point, 'button':'left' if kind!='mouseMoved' else 'none', 'clickCount':1})
+check("native-edge-click-selects-without-render", ev("""(async()=>{for(let i=0;i<80&&!document.querySelector('#selection-editor input[name="stroke.width"]');i++)await new Promise(r=>setTimeout(r,25));return JSON.stringify({fields:!!document.querySelector('#selection-editor input[name="stroke.width"]'),selected:pinCi===0,sameSVG:document.querySelector('#zoomer svg')===window._edgeClickSVG,sameSource:srcEl.value===window._edgeClickSource,pinId,pinCi,drag:!!edgeDrag,html:selectionEditor.innerText});})()"""),lambda v: all(J(v)[k] is True for k in ["fields","selected","sameSVG","sameSource"]))
+cdp('Input.dispatchMouseEvent', {'type':'mouseMoved','x':30,'y':180})
+check("selected-edge-handles-persist", ev("document.querySelectorAll('.seg-handle[data-seg-handle=\"0\"]').length>0"))
+handle = ev("""(()=>{const h=document.querySelector('.seg-handle[data-seg-handle="0"]');if(!h)return null;const r=h.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2};})()""")
+if handle:
+    for kind in ['mouseMoved','mousePressed','mouseReleased']:
+        cdp('Input.dispatchMouseEvent', {'type':kind, **handle, 'button':'left' if kind!='mouseMoved' else 'none', 'clickCount':1})
+check("native-handle-click-retains-selection", ev("pinCi===0&&!selectionEditor.hidden&&srcEl.value===window._edgeClickSource"))
+check("selected-edge-width", ev("""(async()=>{const input=document.querySelector('#selection-editor input[name="stroke.width"]');if(!input)return false;input.value='4';document.querySelector('#selection-editor form').requestSubmit();for(let i=0;i<100&&Number(document.querySelector('path[data-connector="0"]').getAttribute('stroke-width'))!==4;i++)await new Promise(r=>setTimeout(r,25));return Number(document.querySelector('path[data-connector="0"]').getAttribute('stroke-width'))===4;})()"""))
+ev("window._panSource=srcEl.value;window._panBefore=[panX,panY];window._panPin=pinCi")
+for kind,x,y in [('mouseMoved',30,180),('mousePressed',30,180),('mouseMoved',82,213),('mouseReleased',82,213)]:
+    cdp('Input.dispatchMouseEvent', {'type':kind,'x':x,'y':y,'button':'left' if kind!='mouseMoved' else 'none','buttons':1 if kind=='mouseMoved' and x==82 else 0,'clickCount':1})
+check("plain-canvas-drag-pans-retains-selection", ev("panX===window._panBefore[0]+52&&panY===window._panBefore[1]+33&&pinCi===window._panPin&&srcEl.value===window._panSource"))
+ev("window._panBefore=[panX,panY]")
+for kind,x,y in [('mousePressed',30,180),('mouseMoved',180,240),('mouseReleased',180,240)]:
+    cdp('Input.dispatchMouseEvent', {'type':kind,'x':x,'y':y,'button':'left','buttons':1 if kind=='mouseMoved' else 0,'modifiers':8,'clickCount':1})
+check("shift-canvas-drag-selects-without-pan", ev("panX===window._panBefore[0]&&panY===window._panBefore[1]&&srcEl.value===window._panSource"))
+ev("""(async()=>{undo();for(let i=0;i<100&&srcEl.value!==window._selectionBaseline;i++)await new Promise(r=>setTimeout(r,25));clearSelection();pinId=null;pinCi=null;refreshSelectionEditor();setPanel(true,false);fitView();})()""")
+
 # ── edit → auto re-render (copy semantics) ─────────────────────────────────
 check("auto-rerender", ev("""
 (async()=>{const src=document.getElementById('src');
@@ -492,7 +544,7 @@ const drawn=applied.includes('appearance:')&&!!zoomer.querySelector('g[data-part
 undo();for(let i=0;i<100&&!designIsCurrent();i++)await new Promise(r=>setTimeout(r,20));
 const restored=srcEl.value===before;redo();
 for(let i=0;i<100&&!designIsCurrent();i++)await new Promise(r=>setTimeout(r,20));
-await overwriteFile();const saved=await(await fetch('/api/source')).json();
+while(syncing)await new Promise(r=>setTimeout(r,20));await overwriteFile();const saved=await(await fetch('/api/source')).json();
 return JSON.stringify({drawn,restored,current:srcEl.value===applied,saved:saved.source===applied,ready:designIsCurrent(),status:document.getElementById('live').textContent});})()
 """), lambda v: all(J(v)[key] is True for key in ["drawn", "restored", "current", "saved"]))
 check("appearance-invalid-is-atomic", ev("""
