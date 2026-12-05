@@ -4,7 +4,7 @@ sidebarTitle: "Mermaid to isometric diagrams"
 description: "Rebuild a Mermaid architecture graph as an editable isometric diagram. Compare service, RAG and DuckDB examples with matched colors, YAML templates and SVG exports."
 keywords: ["Mermaid isometric architecture diagram", "Mermaid architecture diagram layout", "editable architecture diagram template", "RAG architecture diagram", "DuckDB architecture diagram"]
 canonical: "https://iso-topology.mintlify.site/articles/mermaid-to-isometric-architecture-diagrams"
-"og:title": "Same architecture. A different dimension."
+"og:title": "Mermaid to isometric architecture diagrams: 3 editable examples"
 "og:description": "Three real Mermaid and iso-topology renders. Matching graphs and colors. Editable source included."
 "og:image": "https://iso-topology.mintlify.site/assets/articles/mermaid-isometric/01-service-comparison.png"
 "og:image:width": "2200"
