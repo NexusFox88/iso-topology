@@ -23,6 +23,7 @@ type DesignOptions struct {
 	Width    float64             `json:"width,omitempty"`
 }
 type DesignResult struct {
+	defects    quality.VisualDefects    // immutable acceptance baseline for local edits
 	document   *model.Document          // request-owned geometry for edits; never serialized into source
 	State      layout.LayoutState       `json:"layout_state"`
 	Movement   float64                  `json:"movement"`
@@ -49,6 +50,13 @@ type designCandidate struct {
 // using actual routed output, and returns one consistent drawing/report pair.
 // It never writes automatic positions or presentation defaults into the source.
 func DesignScene(doc *model.Document, opts DesignOptions, evaluate func(*model.Document) (render.SceneResult, diagnostics.RenderReport)) (DesignResult, error) {
+	return DesignSceneForEdit(doc, opts, evaluate, nil)
+}
+
+// DesignSceneForEdit can retain an established advanced composition when the
+// submitted edit introduces no new visual defect. It still renders and checks
+// the full result; insertion repair remains available for regressions.
+func DesignSceneForEdit(doc *model.Document, opts DesignOptions, evaluate func(*model.Document) (render.SceneResult, diagnostics.RenderReport), accepted *DesignResult) (DesignResult, error) {
 	if doc == nil || doc.Scene() == nil {
 		return DesignResult{}, fmt.Errorf("design requires one scene")
 	}
@@ -231,7 +239,7 @@ func DesignScene(doc *model.Document, opts DesignOptions, evaluate func(*model.D
 			continue
 		}
 		space := observeDesignOutput(drawn, &report, width)
-		defects := diagnostics.SceneVisualDefects(candidate.Scene(), candidate.Theme, candidate.Canvas)
+		defects := diagnostics.SceneVisualDefectsObserved(candidate.Scene(), candidate.Theme, candidate.Canvas, &drawn)
 		state := layout.CaptureLayoutState(resolved)
 		movement := 0.0
 		if opts.Previous != nil && !opts.Reflow {
@@ -242,7 +250,7 @@ func DesignScene(doc *model.Document, opts DesignOptions, evaluate func(*model.D
 			presentation = "whole-words"
 		}
 		current := &designCandidate{presentation: presentation, name: spec.name, doc: candidate, scene: drawn, report: report, defects: defects, state: state, movement: movement, space: space}
-		if spec.name == "stable" {
+		if spec.name == "stable" && !(accepted != nil && scene.HasModelAppearance(root) && accepted.defects != nil && defects.NoWorseThan(accepted.defects)) {
 			var count int
 			current, count = refineDesignInsertions(current, base, opts.Previous, width, evaluate)
 			extra += count
@@ -275,7 +283,7 @@ func DesignScene(doc *model.Document, opts DesignOptions, evaluate func(*model.D
 	if doc.Theme != nil {
 		profile = "authored"
 	}
-	return DesignResult{document: best.doc, State: best.state, Movement: best.movement, Scene: best.scene, Report: best.report, Candidate: best.name, Candidates: len(specs) + extra, Profile: profile, Issues: diagnostics.Validate(best.doc)}, nil
+	return DesignResult{defects: best.defects, document: best.doc, State: best.state, Movement: best.movement, Scene: best.scene, Report: best.report, Candidate: best.name, Candidates: len(specs) + extra, Profile: profile, Issues: diagnostics.Validate(best.doc)}, nil
 }
 
 func designBetter(a, b *designCandidate, width float64) bool {

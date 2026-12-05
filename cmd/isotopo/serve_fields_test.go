@@ -35,6 +35,9 @@ func TestStudioFieldSnapshotRequiresExactDisplayedRevision(t *testing.T) {
 		t.Fatal("empty snapshot matched")
 	}
 	snapshot.remember("yaml", source, design)
+	if _, hit := snapshot.design("yaml", source, options); !hit {
+		t.Fatal("matching edit missed displayed design")
+	}
 	for _, kind := range []string{"node", "edge", "canvas"} {
 		want, err := design.Fields("yaml", source, kind, "api", 0)
 		got, e, hit := snapshot.fields("yaml", source, options, kind, "api", 0)
@@ -70,6 +73,9 @@ func TestStudioFieldSnapshotRequiresExactDisplayedRevision(t *testing.T) {
 		{"yaml", source, iso.DesignOptions{Previous: &design.State, Purpose: "overview"}},
 		{"yaml", source, iso.DesignOptions{}},
 	} {
+		if _, hit := snapshot.design(tc.format, tc.source, tc.options); hit {
+			t.Fatal("edit reused another source/state revision")
+		}
 		if _, _, hit := snapshot.fields(tc.format, tc.source, tc.options, "node", "api", 0); hit {
 			t.Fatal("used another source/state revision")
 		}

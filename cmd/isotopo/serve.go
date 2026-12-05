@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"fmt"
 	isotopo "github.com/NexusFox88/iso-topology"
+	"github.com/NexusFox88/iso-topology/internal/engine"
 	"io"
 	"net/http"
 	"os"
@@ -114,7 +115,14 @@ func studioHandler(in string) (http.Handler, error) {
 
 	apply := func(lang string, body []byte, op isotopo.EditOp, r *http.Request) ([]byte, renderResult, error) {
 		if options := studioDesignOptions(r); options != nil {
-			out, design, e := isotopo.ApplyDesignOpText(lang, body, op, *options)
+			var out []byte
+			var design isotopo.DesignResult
+			var e error
+			if before, matched := fieldSnapshot.design(lang, body, *options); matched {
+				out, design, e = engine.ApplyDesignOpFromResult(lang, body, op, *options, before)
+			} else {
+				out, design, e = isotopo.ApplyDesignOpText(lang, body, op, *options)
+			}
 			if e != nil {
 				return body, renderResult{}, e
 			}

@@ -118,7 +118,7 @@ func refineDesignInsertions(best *designCandidate, source *model.Document, previ
 				if rr.Occlusions > before.Occlusions || rr.BodyOcclusions > before.BodyOcclusions || rr.Tunnels > before.Tunnels || rr.Overlaps > before.Overlaps || rr.Crossings > before.Crossings {
 					continue
 				}
-				defects := diagnostics.SceneVisualDefects(trial.Scene(), trial.Theme, trial.Canvas)
+				defects := diagnostics.SceneVisualDefectsObserved(trial.Scene(), trial.Theme, trial.Canvas, &drawn)
 				if !defects.NoWorseThan(best.defects) {
 					continue
 				}

@@ -4,8 +4,8 @@ import (
 	"github.com/NexusFox88/iso-topology/internal/diagnostics"
 	"github.com/NexusFox88/iso-topology/internal/editing"
 	model "github.com/NexusFox88/iso-topology/internal/model"
+	"github.com/NexusFox88/iso-topology/internal/render"
 	"github.com/NexusFox88/iso-topology/internal/scene"
-	"github.com/NexusFox88/iso-topology/internal/typography"
 )
 
 // BuildRenderReport assembles the report for the current scene state: R plus
@@ -17,8 +17,8 @@ func BuildRenderReport(doc *model.Document) diagnostics.RenderReport {
 	return report
 }
 
-func buildRenderReport(doc *model.Document, labels []typography.ScreenLabel) diagnostics.RenderReport {
-	rep := diagnostics.RenderReport{Readability: diagnostics.Readability(doc), ScreenLabels: labels}
+func buildRenderReport(doc *model.Document, observed render.SceneResult) diagnostics.RenderReport {
+	rep := diagnostics.RenderReport{Readability: diagnostics.ReadabilityObserved(doc, &observed), ScreenLabels: observed.ScreenLabels}
 	if doc == nil {
 		return rep
 	}

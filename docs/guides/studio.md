@@ -81,9 +81,15 @@ source files, this is local file synchronization, not multi-writer collaboration
 For a saved project that explicitly uses model appearances, ordinary edits keep
 its established composition and run local placement checks for new or resized
 nodes. They do not search whole-scene layout alternatives on every edit.
-Use **Recompose** when you want that broader search. Large model projects can
-still take time to validate a resize; the selection panel shows **Applying…**
-until the accepted result is ready.
+Use **Recompose** when you want that broader search. A local edit renders and
+checks the complete result. If it adds no visual defects, the established model
+composition is retained; otherwise local placement repair still runs. Ordinary
+node layout and styling defaults are unchanged.
+
+The selection panel shows **Applying…** until the accepted drawing is ready.
+Canvas panning and drag previews respond directly to pointer movement. Larger
+projects, new collisions and **Recompose** can take longer than a simple property
+edit; wait for the rendered and saved indicators before closing the page.
 
 ## Choose a node appearance
 
@@ -185,7 +191,7 @@ design positions:
 2. **Source and canvas are the same thing seen twice.** Hover a node
    or edge → its YAML block highlights and scrolls into view. Click it
    → the highlight pins (click again, or the empty canvas, to unpin).
-   Put the caret inside a block → the node glows. Click a validation
+   Put the caret inside a block → the node is outlined. Click a validation
    error → the offending line flashes. If you can see it, you can find
    it — in either direction.
 3. **Local-first, zero cloud.** Studio is a single self-contained HTML
@@ -258,7 +264,7 @@ still route through a body; this gesture does not promise obstacle avoidance.
 | Cursor / cue | Meaning |
 |---|---|
 | open hand (`grab`) | empty canvas — drag to pan |
-| 4-way (`move`) + glow | over a movable node or edge |
+| 4-way (`move`) + outline | over a movable node or edge |
 | closed hand (`grabbing`) | a drag is in progress |
 
 Toggle **Snap** in the toolbar to round dragged nodes to the grid (one

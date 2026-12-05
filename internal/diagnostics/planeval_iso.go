@@ -14,6 +14,7 @@ import (
 	model "github.com/NexusFox88/iso-topology/internal/model"
 	"github.com/NexusFox88/iso-topology/internal/quality"
 	"github.com/NexusFox88/iso-topology/internal/render"
+	"github.com/NexusFox88/iso-topology/internal/routing"
 	scenepkg "github.com/NexusFox88/iso-topology/internal/scene"
 )
 
@@ -112,6 +113,10 @@ func IsoCollectedRoutes(n *model.Node, theme *model.Theme, canvas *model.Canvas,
 	cv.Projection = "iso" // force iso even if the document asked for top
 	_, routes := render.RenderWithRouteObservation(n, theme, cv, nil, true)
 
+	return isoObservedRoutes(routes, orthoOnly)
+}
+
+func isoObservedRoutes(routes []routing.ConnectorRoute, orthoOnly bool) map[int][][2]float64 {
 	out := map[int][][2]float64{}
 	for _, r := range routes {
 		// orthogonal2 serializes data-route just like orthogonal, so it is
@@ -182,6 +187,10 @@ func EvaluateIsoWith(n *model.Node, theme *model.Theme, canvas *model.Canvas, sr
 }
 
 func evaluateIsoWithDefects(n *model.Node, theme *model.Theme, canvas *model.Canvas, src isoRouteSource, defects quality.VisualDefects) *IsoReport {
+	return evaluateIsoObserved(n, theme, canvas, src, defects, nil)
+}
+
+func evaluateIsoObserved(n *model.Node, theme *model.Theme, canvas *model.Canvas, src isoRouteSource, defects quality.VisualDefects, observed *render.SceneResult) *IsoReport {
 	// Evaluation must NOT mutate the caller's scene. buildPlanModel and the
 	// route renders both run applyLayout (which clears Layout/Place and writes
 	// Offsets) in place, so score a deep clone — otherwise callers like
@@ -193,13 +202,17 @@ func evaluateIsoWithDefects(n *model.Node, theme *model.Theme, canvas *model.Can
 	bodyOcc := len(BodyOcclusionsInNode(n, theme, canvas, BodyOcclusionThreshold))
 	rects, _, edges := render.BuildPlanModel(n, theme, canvas)
 	var real map[int][][2]float64
-	switch src {
-	case RouteSourceRegex:
-		real = IsoRealRoutes(n, theme, canvas)
-	case RouteSourceCollectorOrtho:
-		real = IsoCollectedRoutes(n, theme, canvas, true)
-	default:
-		real = IsoCollectedRoutes(n, theme, canvas, false)
+	if observed != nil && (canvas == nil || canvas.Projection != "top") {
+		real = isoObservedRoutes(observed.Routes, false)
+	} else {
+		switch src {
+		case RouteSourceRegex:
+			real = IsoRealRoutes(n, theme, canvas)
+		case RouteSourceCollectorOrtho:
+			real = IsoCollectedRoutes(n, theme, canvas, true)
+		default:
+			real = IsoCollectedRoutes(n, theme, canvas, false)
+		}
 	}
 	for i := range edges {
 		if r, ok := real[edges[i].Ci]; ok {

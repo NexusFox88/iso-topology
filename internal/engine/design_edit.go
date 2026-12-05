@@ -19,6 +19,13 @@ func ApplyDesignOpText(format string, src []byte, op editing.EditOp, options Des
 	if err != nil {
 		return src, DesignResult{}, err
 	}
+	return ApplyDesignOpFromResult(format, src, op, options, before)
+}
+
+// ApplyDesignOpFromResult edits the exact displayed design retained by a local
+// session. Callers must verify source, format, layout state and effective reading
+// options match; unmatched requests use ApplyDesignOpText. The result is read-only.
+func ApplyDesignOpFromResult(format string, src []byte, op editing.EditOp, options DesignOptions, before DesignResult) ([]byte, DesignResult, error) {
 	out, state, err := editing.ApplyDesignEdit(format, src, op, before)
 	if err != nil {
 		return src, DesignResult{}, err
@@ -28,7 +35,7 @@ func ApplyDesignOpText(format string, src []byte, op editing.EditOp, options Des
 		return src, DesignResult{}, err
 	}
 	options.Previous, options.Reflow = &state, false
-	after, err := DesignScene(afterDoc, options)
+	after, err := designSceneForEdit(afterDoc, options, &before)
 	if err != nil {
 		return src, DesignResult{}, err
 	}
