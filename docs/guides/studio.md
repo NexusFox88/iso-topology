@@ -6,27 +6,39 @@ description: "Edit diagrams in a local browser workbench with live source and ca
 For a complete example, [create and revise a service diagram with an agent](/guides/ai-architecture-diagram-workflow), then [keep manual layout edits across revisions](/guides/preserve-diagram-layout).
 
 
-Studio is the interactive page you get from `isotopo serve` (and, in a
-degraded static form, from every `isotopo render` output as
-`topology.html`). One file, one canvas: the YAML
-on the right, the rendered isometric scene on the left, and a live
-bidirectional mapping between them — now with direct manipulation
-(drag to move, right-click to edit) on top.
+Studio is the local workbench opened by `isotopo serve`. The canvas is the main
+workspace; a docked inspector holds **Properties** and **Source** tabs. Exported
+`topology.html` files provide a static preview with editing features that require
+a running server disabled.
 
 ```bash
 isotopo serve path/to/input.yaml     # → http://localhost:8731
 ISOTOPO_PORT=9000 isotopo serve …    # pick a port
 ```
 
-![Studio showing a ClickHouse diagram, editable YAML, export controls, and separate save and render status](../assets/studio.png)
+![Studio showing an AI platform, docked node properties, and the command bar](../assets/studio.png)
 
-The canvas is on the left, the YAML editor on the right. Hover a node
-to highlight its source; double-click (or right-click) to edit it; drag to move it.
-Everything below is that surface in detail.
+## Find the right control
+
+- The header identifies the bound file and separates save status from render status.
+- The command bar keeps **+ Node**, **Undo / Redo**, the **2.5D / Top view** toggle,
+  **Snap**, **Inspector**, **Save now**, and **Export** available outside the canvas.
+- **Properties** shows controls for the selected object. With no selection, it
+  offers canvas settings and a short gesture guide. **+ Node** selects the new node
+  so you can name and resize it immediately.
+- **Source** contains the source editor, automatic rendering, and project composition
+  controls. `⌘/Ctrl+E` opens Source, or closes it when already visible. Switching tabs
+  preserves your source and selection; merely hovering a node does not switch tabs.
+- **Export** groups SVG, PNG and source downloads; project mode also offers a portable
+  project file. Warnings appear in a collapsed **Review** section. Errors expand it
+  and reveal the inspector; activate an issue to open Source at the affected line.
+
+On narrow screens the inspector sits below the canvas. Tabs support arrow-key
+navigation. Closing the inspector removes its controls from keyboard navigation.
 
 ## Select and adjust an object
 
-Click a node to keep its size and position controls open. Set **Width**, **Depth**,
+Click a node to keep its label, size and position controls open. Set **Width**, **Depth**,
 **Height**, or relative **Offset X/Y/Z**, then choose **Apply**. Drag the node itself
 to move it on the canvas. Click a connection to edit its line width and **From → To**
 endpoints; its available segment handles remain visible after the pointer leaves.
@@ -56,7 +68,7 @@ of the project. Adding or duplicating a node retains the existing composition
 and uses the measured node family for the new object.
 
 **Recompose** explores a fresh composition for unlocked nodes; explicitly authored
-positions and saved locks still win. The Iso/Plan toggle only changes the preview.
+positions and saved locks still win. The 2.5D / Top view toggle only changes the preview.
 **Project** downloads source and layout together. **Source** downloads only the
 architecture. SVG/PNG and Project exports wait for the source and displayed
 layout to agree, so invalid source cannot be exported as a new successful drawing.
@@ -145,7 +157,7 @@ writes. **Not saved** means the write failed or the server rejected the source;
 hover the indicator for the reason. A successful render alone does not prove the
 source was saved. Static previews and an unreachable renderer are labeled separately.
 
-The source panel opens on a first desktop visit and remembers your choice. On
+The inspector opens on a first desktop visit and remembers whether it is open. On
 narrow screens it sits below the canvas. Help and property dialogs support Tab,
 Shift+Tab, and Escape, and return focus to the control that opened them.
 
