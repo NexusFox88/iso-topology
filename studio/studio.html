@@ -32,6 +32,13 @@
     <button aria-keyshortcuts="Meta+Z Control+Z" id="undo" disabled onclick="undo()" data-i18n-title="undo" title="Undo"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5-5 5 5 5M4 10h10a6 6 0 0 1 0 12"/></svg></button>
     <button aria-keyshortcuts="Meta+Shift+Z Control+Shift+Z" id="redo" disabled onclick="redo()" data-i18n-title="redo" title="Redo"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5 5 5-5 5m5-5H10a6 6 0 0 0 0 12"/></svg></button>
   </div>
+  <div class="view-control" role="group" aria-labelledby="view-label">
+    <span id="view-label" data-i18n="view_label">View</span>
+    <div class="view-options">
+      <button id="viewtoggle" aria-pressed="true" onclick="setView('iso')" data-i18n="view_iso" data-i18n-title="t_viewtoggle">2.5D Isometric</button>
+      <button id="view-top" aria-pressed="false" onclick="setView('top')" data-i18n="view_plan" data-i18n-title="t_viewtoggle">Top view</button>
+    </div>
+  </div>
   <span class="spacer"></span>
   <button id="paneltoggle" onclick="togglePanel()" title="show / hide editor (⌘E)"></button>
   <details class="export-menu" id="export-menu">
@@ -136,7 +143,6 @@
   <button id="review-status" onclick="showWorkspacePane('issues')" title="Inspect issues">No issues</button>
   <span class="spacer"></span>
   <div class="command-group" id="view-tools">
-    <button id="viewtoggle" onclick="toggleView()" data-i18n-title="t_viewtoggle" title="switch between 2.5D isometric and flat top-down plan view (preview only — does not change the source)">◳ Iso</button>
       <label class="auto" data-i18n-title="t_snap" title="snap dragged nodes to the grid"><input type="checkbox" id="snap"><span data-i18n="snap">Snap</span></label>
 </div>
     <div class="zoomctl">

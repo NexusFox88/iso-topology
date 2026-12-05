@@ -5142,7 +5142,8 @@ ISOTOPO_PORT=9000 isotopo serve …    # pick a port
   render status. Open the **file-name menu → Save now** to trigger a write manually;
   **Retry save** appears beside a failed save.
 - The command bar holds **Add node**, **Undo / Redo**, **Inspector** and **Export**.
-  The bottom view bar groups **2.5D / Top view**, **Snap**, fit and zoom.
+  Beside the editing commands, **View** shows both **2.5D Isometric** and **Top view**,
+  with the active view selected. The bottom bar keeps **Snap**, fit and zoom.
 - **Properties** edits the selected object. **Node ID** identifies it in the source;
   **Display name** is its visible label. **More settings** opens all existing fields
   and node appearance controls.
@@ -9747,7 +9748,7 @@ isotopo serve input.yaml
 ## 工作台入口
 
 - 页头显示绑定文件，并分别报告自动保存与渲染状态。点击**文件名菜单 → 立即保存**仍可手动写入；保存失败时显示**重试保存**。
-- 顶部工具栏集中放置**添加节点、撤销、重做、检查器和导出**；底栏集中放置**等距／俯视、吸附、适应窗口和缩放**。
+- 顶部工具栏集中放置**添加节点、撤销、重做、检查器和导出**；编辑操作旁的**视角**分组同时显示**2.5D 等距／俯视**两个选项，并标明当前选中项。底栏保留**吸附、适应窗口和缩放**。
 - **属性**区区分源码中的**节点 ID**和图上的**显示名称**；**更多设置**保留完整属性与高级节点造型操作。
 - **节点**页签按名称或 ID 搜索并定位画布对象；**打开独立节点浏览页**保留原来的独立节点浏览能力。
 - **源码**页签保留编辑器、自动渲染、项目用途与重新构图。`⌘/Ctrl+E` 打开源码，已经显示时关闭面板；切换页签保留源码与选择。
