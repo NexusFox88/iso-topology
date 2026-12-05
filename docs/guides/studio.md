@@ -20,18 +20,26 @@ ISOTOPO_PORT=9000 isotopo serve …    # pick a port
 
 ## Find the right control
 
-- The header identifies the bound file and separates save status from render status.
-- The command bar keeps **Add node**, **Undo / Redo**, the **2.5D / Top view** toggle,
-  **Snap**, **Inspector**, **Save now**, and **Export** available outside the canvas.
-- **Properties** shows controls for the selected object. With no selection, it
-  offers canvas settings and a short gesture guide. **Add node** selects the new node
-  so you can name and resize it immediately.
-- **Source** contains the source editor, automatic rendering, and project composition
-  controls. `⌘/Ctrl+E` opens Source, or closes it when already visible. Switching tabs
-  preserves your source and selection; merely hovering a node does not switch tabs.
-- **Export** groups SVG, PNG and source downloads; project mode also offers a portable
-  project file. Warnings appear in a collapsed **Review** section. Errors expand it
-  and reveal the inspector; activate an issue to open Source at the affected line.
+- The header identifies the bound file and separates automatic file-save status from
+  render status. Open the **file-name menu → Save now** to trigger a write manually;
+  **Retry save** appears beside a failed save.
+- The command bar holds **Add node**, **Undo / Redo**, **Inspector** and **Export**.
+  The bottom view bar groups **2.5D / Top view**, **Snap**, fit and zoom.
+- **Properties** edits the selected object. **Node ID** identifies it in the source;
+  **Display name** is its visible label. **More settings** opens all existing fields
+  and node appearance controls.
+- **Nodes** searches by name or ID and focuses the selected node on the canvas.
+  **Open node pages** retains the separate node browser.
+- **Source** contains the source editor, automatic rendering and composition controls.
+  `⌘/Ctrl+E` opens Source, or closes it when already visible. Switching tabs preserves
+  source and selection; merely hovering a node does not switch tabs.
+- **Issues** lists the actual messages. **Locate object** selects a known node or
+  connection; **View source** opens the affected source line. Document-level issues
+  provide source navigation without guessing an object. The bottom issue count opens
+  the same list, and errors reveal it automatically.
+- **Export** downloads the current canvas as SVG/PNG, the source, or a portable project.
+  **Original SVG** opens the SVG supplied by the server, separately from the current
+  canvas download. Gesture instructions remain available in **Shortcuts**.
 
 On narrow screens the inspector sits below the canvas. Tabs support arrow-key
 navigation. Closing the inspector removes its controls from keyboard navigation.
@@ -41,11 +49,21 @@ navigation. Closing the inspector removes its controls from keyboard navigation.
 Click a node to keep its label, size and position controls open. The inspector
 identifies the selected object and groups fields under **Label**, **Dimensions**
 and **Position**; connections use **Label**, **Stroke** and **Connection**. Set **Width**, **Depth**,
-**Height**, or relative **Offset X/Y/Z**, then choose **Apply**. Drag the node itself
+**Height**, or relative **Offset X/Y/Z**. Fields update automatically after a 300 ms
+pause; Enter or leaving a changed field submits immediately. Pending and updating
+states remain visible until the drawing is accepted. Invalid edits stay in the
+field with a retry/discard action, leaving the accepted drawing intact. Export
+waits for the property edit and refuses invalid drafts. Drag the node itself
 to move it on the canvas. Click a connection to edit its line width and **From → To**
 endpoints; its available segment handles remain visible after the pointer leaves.
 Drag a segment handle to adjust the route. **More settings** opens the complete
 property editor. Accepted edits support undo/redo and preserve source comments.
+
+Dimensions and offsets use **diagram units**, the logical coordinates before
+projection, rather than screen pixels. Connection width uses **SVG px** and scales
+with the view. **Ratio: on** changes width, depth and height together in one undoable
+edit; it is off by default. Advanced settings retain their explicit **Update**
+button so a multi-field or model change can be reviewed as one operation.
 
 Drag empty canvas to pan. **Shift + drag** adds nodes inside a selection rectangle;
 **Shift + click** adds or removes an individual node. Hold **Space** or **Alt**, or
@@ -88,7 +106,7 @@ checks the complete result. If it adds no visual defects, the established model
 composition is retained; otherwise local placement repair still runs. Ordinary
 node layout and styling defaults are unchanged.
 
-The selection panel shows **Applying…** until the accepted drawing is ready.
+The selection panel shows **Updating…** until the accepted drawing is ready.
 Canvas panning and drag previews respond directly to pointer movement. Larger
 projects, new collisions and **Recompose** can take longer than a simple property
 edit; wait for the rendered and saved indicators before closing the page.
@@ -159,7 +177,7 @@ rasterized within the SVG; labels and connectors remain vector elements.
 
 ## Reading the save indicator
 
-The header separates file persistence from rendering. **Saved locally** means the
+The header separates file persistence from rendering. **Auto-saved to file** means the
 bound source is synchronized; **Unsaved changes** and **Saving…** describe pending
 writes. **Not saved** means the write failed or the server rejected the source;
 hover the indicator for the reason. A successful render alone does not prove the

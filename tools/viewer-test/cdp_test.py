@@ -267,6 +267,63 @@ for kind,x,y in [('mousePressed',30,180),('mouseMoved',180,240),('mouseReleased'
 check("shift-canvas-drag-selects-without-pan", ev("panX===window._panBefore[0]&&panY===window._panBefore[1]&&srcEl.value===window._panSource"))
 ev("""(async()=>{undo();for(let i=0;i<100&&srcEl.value!==window._selectionBaseline;i++)await new Promise(r=>setTimeout(r,25));clearSelection();pinId=null;pinCi=null;refreshSelectionEditor();setPanel(true,false);fitView();})()""")
 
+# Direct property edits must preserve focus, newer keystrokes and atomic history.
+check("property-auto-update-and-focus", ev("""(async()=>{
+ await focusObject({kind:'node',key:'gpu_pool'});
+ const input=document.querySelector('[name="geom.w"]'),before=window.interactionModel.find(p=>p.id==='gpu_pool').w;
+ input.focus();input.value=String(before+7);input.dispatchEvent(new Event('input',{bubbles:true}));
+ for(let i=0;i<100&&window.interactionModel.find(p=>p.id==='gpu_pool').w!==before+7;i++)await new Promise(r=>setTimeout(r,25));
+ const result={before,width:window.interactionModel.find(p=>p.id==='gpu_pool').w,focus:document.activeElement===input,connected:input.isConnected,apply:!!document.querySelector('.selection-apply'),status:document.querySelector('.edit-feedback')?.innerText};
+ undo();await rerender();return JSON.stringify(result);
+})()"""),lambda v: J(v)["width"]==J(v)["before"]+7 and J(v)["focus"] and not J(v)["apply"])
+check("property-input-during-render-is-serialized", ev("""(async()=>{
+ await focusObject({kind:'node',key:'gpu_pool'});
+ const input=document.querySelector('[name="geom.w"]'),before=srcEl.value,original=window.fetch;let release,start,count=0;
+ const started=new Promise(r=>start=r);
+ window.fetch=async(...args)=>{if(String(args[0]).startsWith('/api/edit?')&&++count===1){start();await new Promise(r=>release=r);}return original(...args);};
+ try{
+  input.value='141';input.dispatchEvent(new Event('input',{bubbles:true}));await started;
+  input.value='153';input.dispatchEvent(new Event('input',{bubbles:true}));release();await selectionSession.flush();
+  return input.value==='153'&&input.dataset.original==='153'&&window.interactionModel.find(p=>p.id==='gpu_pool').w===153&&count===2;
+ }finally{window.fetch=original;selectionSession.cancel();srcEl.value=before;await rerender();}
+})()"""))
+check("property-proportions-one-undo", ev("""(async()=>{
+ await focusObject({kind:'node',key:'gpu_pool'});
+ const before=srcEl.value,p=window.interactionModel.find(p=>p.id==='gpu_pool'),dims=[p.w,p.d,p.h];
+ document.querySelector('.ratio-lock').click();
+ const input=document.querySelector('[name="geom.w"]');input.value=String(dims[0]*2);input.dispatchEvent(new Event('input',{bubbles:true}));await selectionSession.flush();
+ const after=window.interactionModel.find(p=>p.id==='gpu_pool'),ok=after.w===dims[0]*2&&after.d===dims[1]*2&&after.h===dims[2]*2;
+ undo();await rerender();return ok&&srcEl.value===before;
+})()"""))
+check("property-invalid-keeps-draft-blocks-export", ev("""(async()=>{
+ await focusObject({kind:'node',key:'gpu_pool'});
+ const before=srcEl.value,input=document.querySelector('[name="geom.w"]'),original=downloadBlob;let downloaded=false;
+ input.value='-1';input.dispatchEvent(new Event('input',{bubbles:true}));await selectionSession.flush();
+ showWorkspacePane('nodes');downloadBlob=()=>downloaded=true;try{await exportSVG();}finally{downloadBlob=original;}
+ await focusObject({kind:'node',key:'core'});
+ const ok=workspacePane==='properties'&&!downloaded&&srcEl.value===before&&pinId==='gpu_pool'&&input.value==='-1'&&document.querySelector('.edit-feedback').dataset.state==='error';
+ document.querySelector('.edit-feedback button:last-child').click();await focusObject({kind:'node',key:'core'});return ok&&pinId==='core';
+})()"""))
+check("node-finder-and-issue-focus", ev("""(async()=>{
+ showWorkspacePane('nodes');const filter=document.getElementById('node-filter');filter.value='gpu';refreshNodeList();
+ const only=document.querySelectorAll('.node-row').length===1;document.querySelector('.node-row').click();
+ for(let i=0;i<80&&pinId!=='gpu_pool';i++)await new Promise(r=>setTimeout(r,25));
+ const located=pinId==='gpu_pool';
+ showIssues([{severity:'warning',path:'nodes.core',message:'node fixture'}]);showWorkspacePane('issues');
+ document.querySelector('#issues button').click();for(let i=0;i<80&&pinId!=='core';i++)await new Promise(r=>setTimeout(r,25));
+ const ok=only&&located&&pinId==='core';filter.value='';showIssues([]);return ok;
+})()"""))
+check("save-retry-only-on-failure", ev("""(()=>{saveState='saved';updateSavePolicy();const normal=document.getElementById('save-retry').hidden;saveState='error';updateSavePolicy();const retry=!document.getElementById('save-retry').hidden;setDirty(srcEl.value!==ORIGINAL);return normal&&retry;})()"""))
+
+check("preserved-secondary-controls", ev("""(()=>{
+ const file=document.getElementById('file-menu');file.open=true;
+ const save=document.getElementById('overwrite').getBoundingClientRect().width>0&&!document.getElementById('overwrite').disabled;file.open=false;
+ const menu=document.getElementById('export-menu');menu.open=true;
+ const svg=!!menu.querySelector('a[href="./topology.svg"]');menu.open=false;
+ showWorkspacePane('nodes');const pages=!!document.querySelector('#nodes-content a[href="./nodes/_index.html"]');showWorkspacePane('properties');
+ return save&&svg&&pages&&!!document.querySelector('#help [data-i18n="guide_connect_detail"]');
+})()"""))
+
 # ── edit → auto re-render (copy semantics) ─────────────────────────────────
 check("auto-rerender", ev("""
 (async()=>{const src=document.getElementById('src');
@@ -438,7 +495,7 @@ srcEl.value=baseline;setDirty(false);return rejected&&disk===baseline;})()
 check("save-indicator-recovers", ev("""
 (async()=>{while(syncing) await new Promise(r=>setTimeout(r,20));
 srcEl.value=lastSynced;saveState='error';saveMessage='temporary connection failure';updateSavePolicy();
-await syncTick();return saveState==='saved'&&document.querySelector('.save-policy').textContent==='Saved locally';})()
+await syncTick();return saveState==='saved'&&document.querySelector('.save-policy').textContent==='Auto-saved to file';})()
 """))
 for action in ["overwriteFile", "syncTick"]:
     check("pending-edit-survives-"+action, ev("""

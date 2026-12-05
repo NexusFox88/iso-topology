@@ -5138,18 +5138,26 @@ ISOTOPO_PORT=9000 isotopo serve …    # pick a port
 
 ## Find the right control
 
-- The header identifies the bound file and separates save status from render status.
-- The command bar keeps **Add node**, **Undo / Redo**, the **2.5D / Top view** toggle,
-  **Snap**, **Inspector**, **Save now**, and **Export** available outside the canvas.
-- **Properties** shows controls for the selected object. With no selection, it
-  offers canvas settings and a short gesture guide. **Add node** selects the new node
-  so you can name and resize it immediately.
-- **Source** contains the source editor, automatic rendering, and project composition
-  controls. `⌘/Ctrl+E` opens Source, or closes it when already visible. Switching tabs
-  preserves your source and selection; merely hovering a node does not switch tabs.
-- **Export** groups SVG, PNG and source downloads; project mode also offers a portable
-  project file. Warnings appear in a collapsed **Review** section. Errors expand it
-  and reveal the inspector; activate an issue to open Source at the affected line.
+- The header identifies the bound file and separates automatic file-save status from
+  render status. Open the **file-name menu → Save now** to trigger a write manually;
+  **Retry save** appears beside a failed save.
+- The command bar holds **Add node**, **Undo / Redo**, **Inspector** and **Export**.
+  The bottom view bar groups **2.5D / Top view**, **Snap**, fit and zoom.
+- **Properties** edits the selected object. **Node ID** identifies it in the source;
+  **Display name** is its visible label. **More settings** opens all existing fields
+  and node appearance controls.
+- **Nodes** searches by name or ID and focuses the selected node on the canvas.
+  **Open node pages** retains the separate node browser.
+- **Source** contains the source editor, automatic rendering and composition controls.
+  `⌘/Ctrl+E` opens Source, or closes it when already visible. Switching tabs preserves
+  source and selection; merely hovering a node does not switch tabs.
+- **Issues** lists the actual messages. **Locate object** selects a known node or
+  connection; **View source** opens the affected source line. Document-level issues
+  provide source navigation without guessing an object. The bottom issue count opens
+  the same list, and errors reveal it automatically.
+- **Export** downloads the current canvas as SVG/PNG, the source, or a portable project.
+  **Original SVG** opens the SVG supplied by the server, separately from the current
+  canvas download. Gesture instructions remain available in **Shortcuts**.
 
 On narrow screens the inspector sits below the canvas. Tabs support arrow-key
 navigation. Closing the inspector removes its controls from keyboard navigation.
@@ -5159,11 +5167,21 @@ navigation. Closing the inspector removes its controls from keyboard navigation.
 Click a node to keep its label, size and position controls open. The inspector
 identifies the selected object and groups fields under **Label**, **Dimensions**
 and **Position**; connections use **Label**, **Stroke** and **Connection**. Set **Width**, **Depth**,
-**Height**, or relative **Offset X/Y/Z**, then choose **Apply**. Drag the node itself
+**Height**, or relative **Offset X/Y/Z**. Fields update automatically after a 300 ms
+pause; Enter or leaving a changed field submits immediately. Pending and updating
+states remain visible until the drawing is accepted. Invalid edits stay in the
+field with a retry/discard action, leaving the accepted drawing intact. Export
+waits for the property edit and refuses invalid drafts. Drag the node itself
 to move it on the canvas. Click a connection to edit its line width and **From → To**
 endpoints; its available segment handles remain visible after the pointer leaves.
 Drag a segment handle to adjust the route. **More settings** opens the complete
 property editor. Accepted edits support undo/redo and preserve source comments.
+
+Dimensions and offsets use **diagram units**, the logical coordinates before
+projection, rather than screen pixels. Connection width uses **SVG px** and scales
+with the view. **Ratio: on** changes width, depth and height together in one undoable
+edit; it is off by default. Advanced settings retain their explicit **Update**
+button so a multi-field or model change can be reviewed as one operation.
 
 Drag empty canvas to pan. **Shift + drag** adds nodes inside a selection rectangle;
 **Shift + click** adds or removes an individual node. Hold **Space** or **Alt**, or
@@ -5206,7 +5224,7 @@ checks the complete result. If it adds no visual defects, the established model
 composition is retained; otherwise local placement repair still runs. Ordinary
 node layout and styling defaults are unchanged.
 
-The selection panel shows **Applying…** until the accepted drawing is ready.
+The selection panel shows **Updating…** until the accepted drawing is ready.
 Canvas panning and drag previews respond directly to pointer movement. Larger
 projects, new collisions and **Recompose** can take longer than a simple property
 edit; wait for the rendered and saved indicators before closing the page.
@@ -5277,7 +5295,7 @@ rasterized within the SVG; labels and connectors remain vector elements.
 
 ## Reading the save indicator
 
-The header separates file persistence from rendering. **Saved locally** means the
+The header separates file persistence from rendering. **Auto-saved to file** means the
 bound source is synchronized; **Unsaved changes** and **Saving…** describe pending
 writes. **Not saved** means the write failed or the server rejected the source;
 hover the indicator for the reason. A successful render alone does not prove the
@@ -9728,20 +9746,24 @@ isotopo serve input.yaml
 
 ## 工作台入口
 
-- 页头显示当前文件，并分别报告保存状态与渲染状态。
-- 顶部工具栏始终提供 **添加节点、撤销、重做、等距／俯视、吸附、检查器和导出**。桌面端还提供「立即保存」。
-- 右侧检查器分为 **属性** 与 **源码**。选中对象后编辑标签、尺寸或连接方向；未选中时提供画布设置与操作提示。「添加节点」会自动选中新节点，方便立即命名与调整尺寸。
-- **源码**页签包含编辑器、自动渲染以及项目的用途／重新构图控制。`⌘/Ctrl+E` 打开源码，已经显示源码时则关闭面板。切换页签保留源码与当前选择，悬停对象不会自动切换页签。
-- **导出**集中提供 SVG、PNG、源码和项目文件（仅项目模式）。提醒默认折叠在「检查结果」中；出现错误会展开列表并显示检查器，点击条目可打开相应源码位置。
+- 页头显示绑定文件，并分别报告自动保存与渲染状态。点击**文件名菜单 → 立即保存**仍可手动写入；保存失败时显示**重试保存**。
+- 顶部工具栏集中放置**添加节点、撤销、重做、检查器和导出**；底栏集中放置**等距／俯视、吸附、适应窗口和缩放**。
+- **属性**区区分源码中的**节点 ID**和图上的**显示名称**；**更多设置**保留完整属性与高级节点造型操作。
+- **节点**页签按名称或 ID 搜索并定位画布对象；**打开独立节点浏览页**保留原来的独立节点浏览能力。
+- **源码**页签保留编辑器、自动渲染、项目用途与重新构图。`⌘/Ctrl+E` 打开源码，已经显示时关闭面板；切换页签保留源码与选择。
+- **问题**页签直接列出消息。能够识别对象的问题提供**定位对象**，同时保留**查看源码**；文档级问题不猜测对象位置。底栏的问题数打开同一列表，错误会自动显示列表。
+- **导出**保留当前画布 SVG／PNG、源码及项目文件。**原始 SVG**用于打开服务器提供的 SVG，与下载当前画布区分。手势操作说明集中到**快捷键**面板。
 
 窄屏时检查器位于画布下方。页签支持方向键切换；关闭检查器后，其隐藏控件不会继续进入 Tab 焦点顺序。
 
 ## 选中后调整对象
 
 单击节点后，检查器显示对象标识，并将控件分为**标签、尺寸、位置**；连线按**标签、线条、连接**分组。面板在选中期间保持显示。修改**宽度、深度、高度**或相对**偏移 X/Y/Z**，
-点击**应用**即可；直接拖动节点则调整其画布位置。单击连线后可编辑线宽及**起点 → 终点**，
+停止输入 300 毫秒后自动更新，按 Enter 或离开已修改的字段可立即提交；直接拖动节点则调整其画布位置。单击连线后可编辑线宽及**起点 → 终点**，
 鼠标移开后可用的线段手柄仍会保留，拖动手柄即可调整走线。**更多设置**打开完整属性编辑器。
-成功的修改支持撤销／重做，并保留源码注释。
+成功的修改支持撤销／重做，并保留源码注释。更新过程中继续输入不会被旧结果覆盖；失败时保留字段内容，可重试或取消，图形保留上次成功结果。导出会等待属性更新，无效输入不会被静默忽略。
+
+尺寸与偏移使用投影前的**图表单位**，不等于屏幕像素；线宽使用 **SVG px**，随视图缩放。**等比：开**让宽、深、高按比例一起变化，作为一次可撤销操作；默认关闭。完整属性弹窗仍保留**更新**按钮，用于一次提交多个属性或造型。
 
 拖动空白画布即可平移；**Shift＋拖动**框选并追加节点，**Shift＋单击**增删单个选择。
 按住**空格**或 **Alt**，或使用鼠标中键，可以从节点或连线上开始平移。
@@ -9763,7 +9785,7 @@ isotopo serve out/project.isotopo.json
 
 对于已保存、且明确使用模型造型的项目，日常编辑沿用现有构图，并对新增或尺寸变化的节点进行局部排布检查，不会每次都遍历整图布局候选。需要整体调整时使用“重新构图”。每次局部编辑仍会完整渲染并检查结果；没有新增视觉缺陷时保留已有模型构图，否则继续局部排布修复。普通节点的默认布局和样式保持不变。
 
-选择面板显示“应用中…”期间，正在等待通过检查的新图。画布平移和拖动预览直接响应鼠标；更大的项目、新增碰撞和“重新构图”可能比简单属性编辑耗时更长。关闭页面前，确认渲染与保存状态均已完成。
+选择面板显示“更新中…”期间，正在等待通过检查的新图。画布平移和拖动预览直接响应鼠标；更大的项目、新增碰撞和“重新构图”可能比简单属性编辑耗时更长。关闭页面前，确认渲染与保存状态均已完成。
 
 ## 节点造型
 
