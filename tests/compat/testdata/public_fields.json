@@ -260,6 +260,7 @@
   "ConnectorSpatialVisibility": [
     {"Name": "Mode", "Type": "string", "Tag": "json:\"mode\"", "Anonymous": false},
     {"Name": "Reason", "Type": "string", "Tag": "json:\"reason,omitempty\"", "Anonymous": false},
+    {"Name": "SurfaceError", "Type": "float64", "Tag": "json:\"surface_error,omitempty\"", "Anonymous": false},
     {"Name": "BoundaryError", "Type": "float64", "Tag": "json:\"boundary_error,omitempty\"", "Anonymous": false},
     {"Name": "Spans", "Type": "[]ConnectorDepthSpan", "Tag": "json:\"spans,omitempty\"", "Anonymous": false},
     {"Name": "ClipRegion", "Type": "screenRegion", "Tag": "json:\"clip_region,omitempty\"", "Anonymous": false},

@@ -59,7 +59,7 @@ func ApplyConnectorSpatial(svg string, rc *RouteCollector, scene routing.Connect
 		if err != nil {
 			return fallback(fmt.Sprintf("connector %d volume: %s", r.Index, err.Error()))
 		}
-		results[i] = solved{routing.ConnectorSpatialVisibility{Mode: "depth", BoundaryError: .04, Spans: routing.SpatialDepthSpans(lines, scene.Surfaces), ClipRegion: region, Penetrations: penetrations, SubmittedCollision: &collision, Arrow: arrow}, hit}
+		results[i] = solved{routing.ConnectorSpatialVisibility{Mode: "depth", BoundaryError: .04, SurfaceError: scene.SurfaceError, Spans: routing.SpatialDepthSpans(lines, scene.Surfaces), ClipRegion: region, Penetrations: penetrations, SubmittedCollision: &collision, Arrow: arrow}, hit}
 	}
 	const startTag = `<g data-layer="connectors">`
 	out := svg
@@ -132,6 +132,18 @@ func ApplyConnectorSpatial(svg string, rc *RouteCollector, scene routing.Connect
 	if ordered.fatal {
 		return fallback(ordered.reason)
 	}
+	// If depth ordering exhausts its budget, clipped connectors still paint
+	// before annotation ink. Annotation envelopes are never physical blockers.
+	clippedLayer := parts
+	if ordered.svg == "" {
+		var order []int
+		var why string
+		result, order, clippedLayer, why = spatialAnnotationsLast(result, rc, scene, parts)
+		if why != "" {
+			return fallback(why)
+		}
+		ordered.partOrder = order
+	}
 	composition := &routing.ConnectorCompositing{Mode: "clipped", Reason: ordered.reason, Guard: spatialPainterGuard}
 	if ordered.svg != "" {
 		result = ordered.svg
@@ -152,13 +164,17 @@ func ApplyConnectorSpatial(svg string, rc *RouteCollector, scene routing.Connect
 	for i := range rc.Routes {
 		d := rc.Routes[i].Drawing
 		d.Spatial = &results[i].visibility
-		d.PaintBeforePart = parts
+		d.PaintBeforePart = clippedLayer
 		c := *composition
 		c.LineClipOwners, c.ArrowClipOwners = ordered.lineClips[rc.Routes[i].Index], ordered.arrowClips[rc.Routes[i].Index]
 		if c.Mode == "painter" && (len(c.LineClipOwners) > 0 || len(c.ArrowClipOwners) > 0) {
 			c.Mode = "hybrid"
 		}
 		d.Spatial.Compositing = &c
+		if d.Spatial.Arrow != nil {
+			v := clippedLayer
+			d.Spatial.Arrow.PaintBeforePart = &v
+		}
 		if composition.Mode == "painter" {
 			d.PaintBeforePart = ordered.layers[rc.Routes[i].Index]
 			if d.Spatial.Arrow != nil {

@@ -45,7 +45,7 @@ func TestSpatialCapabilityBoundary(t *testing.T) {
 		{"transparent", "box", ConvertOpts{Opacity: .5}, false},
 		{"wireframe", "box", ConvertOpts{Wireframe: true}, false},
 		{"rounded", "box", ConvertOpts{CornerRadius: 10}, true},
-		{"curve", "cylinder", ConvertOpts{}, false},
+		{"curve", "cylinder", ConvertOpts{}, true},
 		{"open face", "box", ConvertOpts{TopFill: "none"}, false},
 		{"gradient alpha", "box", ConvertOpts{TopGradient: &FaceGradient{From: "red", To: "transparent"}}, false},
 		{"stroke alpha", "box", ConvertOpts{Stroke: "#0008"}, false},

@@ -29,19 +29,26 @@ type SpatialStroke struct {
 // compositor as a whole scene; callers must expose the reason rather than
 // silently reporting physical visibility for that fallback.
 type SpatialBody struct {
+	// Overlay is annotation ink, not a filled three-dimensional solid.
+	Overlay bool
 	// Model distinguishes a physical mesh from the bounding box used for framing.
 	Model          *meshasset.Mesh
 	PrismFootprint [][2]float64
-	Strokes        []SpatialStroke
-	Faces          []SpatialFace
-	Size           [3]float64
-	Reason         string
+	CylinderRadius float64
+	// SurfaceError bounds curve-to-facet distance in world units, not pixel visibility.
+	SurfaceError float64
+	Strokes      []SpatialStroke
+	Faces        []SpatialFace
+	Size         [3]float64
+	Reason       string
 }
 
 func ShapeSpatialBody(shape string, o ConvertOpts) SpatialBody {
 	out := SpatialBody{}
 	shape = strings.ToLower(strings.TrimSpace(shape))
 	switch shape {
+	case "iso_text", "title":
+		return SpatialBody{Overlay: true}
 	case "model":
 		surfaces, err := ModelSurfaces(o)
 		if err != nil {
@@ -55,7 +62,7 @@ func ShapeSpatialBody(shape string, o ConvertOpts) SpatialBody {
 			out.Faces = append(out.Faces, SpatialFace{Name: fmt.Sprintf("model-%d", i), World: [][3]float64{f.World[0], f.World[1], f.World[2]}})
 		}
 		return out
-	case "rectangle", "square", "box", "", "triprism", "hexprism", "octprism":
+	case "rectangle", "square", "box", "", "triprism", "hexprism", "octprism", "cylinder", "stored_data", "queue":
 	default:
 		out.Reason = "unsupported shape: " + shape
 		return out
@@ -75,6 +82,9 @@ func ShapeSpatialBody(shape string, o ConvertOpts) SpatialBody {
 	if w <= 0 || d <= 0 || h <= 0 || math.IsNaN(w+d+h) || math.IsInf(w+d+h, 0) {
 		out.Reason = "degenerate body"
 		return out
+	}
+	if shape == "cylinder" || shape == "stored_data" || shape == "queue" {
+		return cylinderSpatialBody(shape, o, w, d, h)
 	}
 	if shape == "triprism" || shape == "hexprism" || shape == "octprism" {
 		return prismSpatialBody(shape, b, w, d, h)

@@ -21,6 +21,7 @@ import (
 type ConnectorSpatialVisibility struct {
 	Mode               string                    `json:"mode"` // depth | legacy
 	Reason             string                    `json:"reason,omitempty"`
+	SurfaceError       float64                   `json:"surface_error,omitempty"` // maximum world-space curve tessellation error
 	BoundaryError      float64                   `json:"boundary_error,omitempty"`
 	Spans              []ConnectorDepthSpan      `json:"spans,omitempty"`
 	ClipRegion         geometry.ScreenRegion     `json:"clip_region,omitempty"`
@@ -47,9 +48,10 @@ type ConnectorPenetration struct {
 }
 
 type ConnectorSpatialScene struct {
-	Surfaces []geometry.SpatialPiece
-	Boxes    []geometry.SpatialBox
-	Reason   string
+	SurfaceError float64
+	Surfaces     []geometry.SpatialPiece
+	Boxes        []geometry.SpatialBox
+	Reason       string
 }
 
 const SpatialPieceBudget = 8192
@@ -68,7 +70,7 @@ func PrepareConnectorSpatial(parts []iso25d.CompositePart) ConnectorSpatialScene
 			return out
 		}
 		off := [3]float64{p.OffWX, p.OffWY, p.OffWZ}
-		box := geometry.SpatialBox{Id: id, Lo: off, Hi: [3]float64{off[0] + b.Size[0], off[1] + b.Size[1], off[2] + b.Size[2]}}
+		box := geometry.SpatialBox{NonSolid: b.Overlay, Id: id, Lo: off, Hi: [3]float64{off[0] + b.Size[0], off[1] + b.Size[1], off[2] + b.Size[2]}}
 		if b.Model != nil {
 			volume := volumes[b.Model]
 			if volume == nil {
@@ -95,6 +97,15 @@ func PrepareConnectorSpatial(parts []iso25d.CompositePart) ConnectorSpatialScene
 				return out
 			}
 		}
+		if b.CylinderRadius > 0 {
+			var err error
+			box, err = geometry.WithCylinderVolume(box, b.CylinderRadius)
+			if err != nil {
+				out.Reason = id + ": " + err.Error()
+				return out
+			}
+		}
+		out.SurfaceError = math.Max(out.SurfaceError, b.SurfaceError)
 		out.Boxes = append(out.Boxes, box)
 		for _, face := range b.Faces {
 			var points [][2]float64
@@ -318,6 +329,9 @@ func SpatialPenetrationsChecked(route [][3]float64, boxes []geometry.SpatialBox)
 	for j := 0; j+1 < len(route); j++ {
 		a, b := route[j], route[j+1]
 		for _, box := range boxes {
+			if box.NonSolid {
+				continue
+			}
 			if box.HasExactVolume() {
 				ranges, err := box.ExactIntervals(a, b)
 				if err != nil {

@@ -93,6 +93,9 @@ func SubmittedConnectorCollisions(d *ConnectorDrawing, boxes []geometry.SpatialB
 	// Validate the whole query before publishing any intervals. A thin but
 	// positive box remains a box; a fixed epsilon must not erase its interior.
 	for _, box := range boxes {
+		if box.NonSolid {
+			continue
+		}
 		for k := range box.Lo {
 			if !geometry.ConnectorFinite(box.Lo[k]) || !geometry.ConnectorFinite(box.Hi[k]) || box.Hi[k] <= box.Lo[k] {
 				out.Reason = "invalid or degenerate world box"
@@ -105,6 +108,9 @@ func SubmittedConnectorCollisions(d *ConnectorDrawing, boxes []geometry.SpatialB
 	for si, s := range segments {
 		a, b := s.World[0], s.World[1]
 		for _, box := range boxes {
+			if box.NonSolid {
+				continue
+			}
 			if box.HasExactVolume() {
 				intervals, err := box.ExactIntervals(a, b)
 				if err != nil {

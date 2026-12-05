@@ -50,10 +50,15 @@ func WithPrismVolume(box SpatialBox, outline [][2]float64) (SpatialBox, error) {
 	return box, nil
 }
 
-func (b SpatialBox) HasExactVolume() bool { return b.model != nil || b.prism != nil }
+func (b SpatialBox) HasExactVolume() bool {
+	return b.model != nil || b.prism != nil || b.cylinder != nil
+}
 func (b SpatialBox) ExactIntervals(a, c [3]float64) ([][2]float64, error) {
 	if b.model != nil {
 		return b.ModelIntervals(a, c)
+	}
+	if b.cylinder != nil {
+		return b.cylinder.intervals(a, c)
 	}
 	if b.prism == nil {
 		return nil, fmt.Errorf("body has no exact volume")

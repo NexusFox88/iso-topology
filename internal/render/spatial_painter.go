@@ -4,6 +4,7 @@ import (
 	"encoding/xml"
 	"fmt"
 	"io"
+	"math"
 	"sort"
 	"strconv"
 	"strings"
@@ -29,6 +30,7 @@ type PainterNode struct {
 	Start, End  int
 	Markup      string
 	Pieces      []PainterPiece
+	Overlay     bool // annotation ink paints after physical bodies and connectors
 	OrderLocked bool // emitted text/image ink lacks a certified surface depth
 }
 
@@ -95,7 +97,10 @@ func painterSubjectRelationTolerance(subject, body PainterNode, work *int, toler
 			if len(geometry.SpatialHalfPlane(overlap, h)) == 0 {
 				continue
 			}
-			cut := geometry.SpatialHalfPlane(q.Poly, h)
+			// Every remaining fragment is inside p. Restrict the cut to the
+			// already computed overlap, so a large curved face does not make
+			// each tiny connector fragment repeat the full outline subtraction.
+			cut := geometry.SpatialHalfPlane(overlap, h)
 			if len(cut) == 0 {
 				continue
 			}
@@ -331,6 +336,10 @@ func spatialPainterCompose(svg string, rc *RouteCollector, scene routing.Connect
 		var pieces []geometry.SpatialPiece
 		switch n.Kind {
 		case "part":
+			if scene.Boxes[n.Index].NonSolid {
+				n.Overlay = true
+				continue
+			}
 			pieces = byOwner[scene.Boxes[n.Index].Id]
 			if len(pieces) == 0 {
 				return painterResult{reason: "missing body depth pieces"}
@@ -368,6 +377,22 @@ func spatialPainterCompose(svg string, rc *RouteCollector, scene routing.Connect
 			n.Pieces = append(n.Pieces, PainterBounded(p))
 		}
 	}
+	// Cache whole-primitive bounds once. A separated route/body pair needs no
+	// repeated scan of hundreds of curved-face border fragments. Charge this
+	// broad phase and its inputs against the same bounded work budget.
+	bounds := make([]geometry.OccRect, len(nodes))
+	for i, n := range nodes {
+		b := geometry.OccRect{X0: math.Inf(1), Y0: math.Inf(1), X1: math.Inf(-1), Y1: math.Inf(-1)}
+		for _, p := range n.Pieces {
+			work--
+			if work < 0 {
+				return painterResult{reason: "painter bounds budget"}
+			}
+			b.X0, b.Y0 = math.Min(b.X0, p.Bounds.X0), math.Min(b.Y0, p.Bounds.Y0)
+			b.X1, b.Y1 = math.Max(b.X1, p.Bounds.X1), math.Max(b.Y1, p.Bounds.Y1)
+		}
+		bounds[i] = b
+	}
 	adj := make([]map[int]bool, len(nodes))
 	degree := make([]int, len(nodes))
 	add := func(a, b int) {
@@ -382,6 +407,14 @@ func spatialPainterCompose(svg string, rc *RouteCollector, scene routing.Connect
 	clipOwners := make([]map[string]bool, len(nodes))
 	for i := range nodes {
 		for j := i + 1; j < len(nodes); j++ {
+			if nodes[i].Overlay || nodes[j].Overlay {
+				if nodes[i].Overlay && !nodes[j].Overlay {
+					add(j, i)
+				} else {
+					add(i, j)
+				}
+				continue
+			}
 			if nodes[i].Kind == "part" && nodes[j].Kind == "part" {
 				rel, ok := PainterBodyRelation(nodes[i], nodes[j], &work)
 				if !ok {
@@ -395,6 +428,13 @@ func spatialPainterCompose(svg string, rc *RouteCollector, scene routing.Connect
 				} else if rel == 2 {
 					add(i, j)
 				}
+				continue
+			}
+			work--
+			if work < 0 {
+				return painterResult{reason: "painter comparison budget"}
+			}
+			if !geometry.PainterBoundsMeet(bounds[i], bounds[j]) {
 				continue
 			}
 			rel, ok := PainterRelation(nodes[i], nodes[j], &work)
@@ -530,4 +570,46 @@ func spatialPainterCompose(svg string, rc *RouteCollector, scene routing.Connect
 	}
 	result.svg = out[:at] + markup.String() + out[at:]
 	return result
+}
+
+// Retain complete annotation groups and original bytes in the clipped fallback.
+// Use renderer identities, never a guessed text rectangle or a regexp match.
+func spatialAnnotationsLast(svg string, rc *RouteCollector, scene routing.ConnectorSpatialScene, parts int) (string, []int, int, string) {
+	hasOverlay := false
+	for _, b := range scene.Boxes {
+		hasOverlay = hasOverlay || b.NonSolid
+	}
+	if !hasOverlay {
+		return svg, nil, parts, ""
+	}
+	nodes, why := PainterReadNodes(svg, rc, scene, parts)
+	if why != "" {
+		return svg, nil, parts, why
+	}
+	var order, annotations []int
+	var markup strings.Builder
+	for _, n := range nodes {
+		if n.Kind != "part" {
+			continue
+		}
+		if scene.Boxes[n.Index].NonSolid {
+			annotations = append(annotations, n.Index)
+			markup.WriteString(svg[n.Start:n.End])
+		} else {
+			order = append(order, n.Index)
+		}
+	}
+	out := svg
+	for i := len(nodes) - 1; i >= 0; i-- {
+		n := nodes[i]
+		if n.Kind == "part" && scene.Boxes[n.Index].NonSolid {
+			out = out[:n.Start] + out[n.End:]
+		}
+	}
+	at := strings.LastIndex(out, "</svg>")
+	if at < 0 {
+		return svg, nil, parts, "missing annotation insertion boundary"
+	}
+	layer := len(order)
+	return out[:at] + markup.String() + out[at:], append(order, annotations...), layer, ""
 }
