@@ -133,7 +133,7 @@ const I18N={
     offline:"Offline", t_offline:'renderer unreachable — is "isotopo serve" still running?',
     t_offline_write:'cannot write file — is "isotopo serve" still running?',
     rendering:"Rendering…", render_failed:"Render failed", t_render_failed:"the source has errors — see the issues panel",
-    view_iso:"2.5D", view_plan:"Top view",
+    view_label:"View", view_iso:"2.5D Isometric", view_plan:"Top view",
     saving:"Saving…", not_saved:"Not saved", saved:"Saved", wrote:"wrote", save_failed:"Save failed",
     t_autosaved:"auto-saved to the source file", updated_from_file:"Updated from file",
     no_fields:"No editable fields.", edit_node:"Edit node — ", edit_canvas:"Edit canvas & background", edit_edge:"Edit edge — ",
@@ -178,7 +178,7 @@ const I18N={
     offline:"离线", t_offline:'渲染器不可达 —— "isotopo serve" 还在运行吗?',
     t_offline_write:'无法写入文件 —— "isotopo serve" 还在运行吗?',
     rendering:"渲染中…", render_failed:"渲染失败", t_render_failed:"源码有错误 —— 见问题面板",
-    view_iso:"2.5D 等距", view_plan:"俯视",
+    view_label:"视角", view_iso:"2.5D 等距", view_plan:"俯视",
     saving:"保存中…", not_saved:"未保存", saved:"已保存", wrote:"已写入", save_failed:"保存失败",
     t_autosaved:"已自动保存到源文件", updated_from_file:"已从文件更新",
     no_fields:"无可编辑字段。", edit_node:"编辑节点 — ", edit_canvas:"编辑画布与背景", edit_edge:"编辑连线 — ",
@@ -204,7 +204,7 @@ function applyI18n(){
   document.documentElement.lang = UILANG==='zh'?'zh':'en';
   const lb=document.getElementById('langtoggle'); if(lb) lb.textContent = UILANG==='zh'?'中文':'EN';
   // state-dependent labels the static pass can't set on its own:
-  const vt=document.getElementById('viewtoggle'); if(vt&&typeof VIEWMODE!=='undefined') vt.textContent = VIEWMODE==='top'?L('view_plan'):L('view_iso');
+  if(typeof VIEWMODE!=='undefined')updateViewControls();
   const pt=document.getElementById('paneltoggle'); if(pt&&typeof panelOpen!=='undefined') pt.title = panelOpen?L('panel_hide'):L('panel_show');
   document.documentElement.lang=UILANG;
   srcEl.setAttribute("aria-label",L("source_editor"));
@@ -2458,16 +2458,26 @@ async function probe(){
 // View mode: 'iso' (2.5D, default) or 'top' (flat plan). It's a PREVIEW
 // override sent as ?projection= on every render/edit round-trip — the source
 // the editor holds is never rewritten, so toggling back is lossless.
-let VIEWMODE=isTopView()?'top':'iso',renderVersion=0;
+let VIEWMODE=isTopView()?'top':'iso',renderVersion=0,viewRequestVersion=0;
 function projQS(){ return '&projection='+VIEWMODE; }
-async function toggleView(){
-  if(selectionSession&&!await selectionSession.flush())return;
+function updateViewControls(){
+  for(const [id,mode] of [['viewtoggle','iso'],['view-top','top']]){
+    const button=document.getElementById(id);if(!button)continue;
+    button.setAttribute('aria-pressed',String(VIEWMODE===mode));
+  }
+}
+async function toggleView(){return setView(VIEWMODE==='top'?'iso':'top');}
+async function setView(mode){
+  if(!['iso','top'].includes(mode))return;
+  const request=++viewRequestVersion;
+  if(mode===VIEWMODE)return;
+  if(selectionSession&&!await selectionSession.flush()){showWorkspacePane('properties');return;}
+  if(request!==viewRequestVersion)return;
   designRevision++;
   cancelSegmentDrag();
-  VIEWMODE = VIEWMODE==='top' ? 'iso' : 'top';
-  const b=document.getElementById('viewtoggle');
-  if(b){ b.textContent = VIEWMODE==='top' ? L('view_plan') : L('view_iso'); b.classList.toggle('on', VIEWMODE==='top'); }
-  if(serverOK) rerender();
+  VIEWMODE=mode;
+  updateViewControls();
+  if(serverOK)await rerender();
 }
 async function rerender(reflow=false,purpose=""){
   reflow=reflow===true;

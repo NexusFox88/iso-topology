@@ -272,3 +272,20 @@ header .save-policy[data-state=error],header #live.err{color:#a14c3c}
 header #save-retry{border-color:#d5a295;background:#fff8f5;color:#9c4738}
 .file-menu>summary::after{color:#8c969f}
 @media(max-width:760px){header .workspace-file,header .save-policy,header #live{color:#687680}}
+/* View is a primary choice: both projections are visible beside editing tools. */
+.commandbar .view-control{display:flex;align-items:center;gap:9px;margin-left:12px;padding-left:18px;border-left:1px solid #dce1e6;flex:none}
+.view-control>span{font:500 12px var(--ui-sans);color:#5c6873}
+.view-options{display:flex;align-items:stretch;border:1px solid #cbd4dc;border-radius:4px;overflow:hidden;background:#fff}
+.commandbar .view-options button{height:30px;min-height:30px;padding:5px 12px;border:0;border-radius:0;background:transparent;box-shadow:none;font:500 12px var(--ui-sans);color:#5d6973;min-width:0}
+.commandbar .view-options button+button{border-left:1px solid #cbd4dc}
+.commandbar .view-options button[aria-pressed=true]{background:#e3ede7;color:#264f3c;font-weight:650;box-shadow:inset 0 -2px #5c806d}
+.commandbar .view-options button:hover{background:#edf2ef;color:#264f3c}
+.commandbar .view-options button:focus-visible{outline:2px solid #527761;outline-offset:-3px}
+.commandbar .view-options #viewtoggle::before{display:none}
+@media(max-width:760px){
+ .commandbar{height:auto;min-height:80px;flex-wrap:wrap;padding:6px 10px;row-gap:7px}
+ .commandbar .view-control{order:5;flex-basis:100%;border-left:0;border-top:1px solid #e2e6ea;margin:0;padding:7px 0 0;gap:10px}
+ .commandbar .view-options button{font-size:12px;padding:5px 14px;min-height:30px}
+}
+.commandbar .view-options #viewtoggle{background:transparent;color:#5d6973;box-shadow:none;min-width:0}
+.commandbar .view-options #viewtoggle[aria-pressed=true],.commandbar .view-options #view-top[aria-pressed=true]{background:#e3ede7;color:#264f3c;font-weight:650;box-shadow:inset 0 -2px #5c806d}

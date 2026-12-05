@@ -158,6 +158,21 @@ check("workspace-language-keeps-source", ev("""(()=>{const before=srcEl.value;sh
 check("workspace-export-dismiss", ev("""(()=>{const menu=document.getElementById('export-menu');menu.open=true;document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}));return !menu.open&&document.activeElement===menu.querySelector('summary');})()"""))
 check("workspace-add-select-undo", ev("""(async()=>{const before=srcEl.value;await addWorkspaceNode();const id=pinId;const added=id&&window.interactionModel.some(p=>p.id===id)&&!document.getElementById('undo').disabled;document.getElementById('undo').click();for(let i=0;i<100&&window.interactionModel.some(p=>p.id===id);i++)await new Promise(r=>setTimeout(r,25));return !!added&&srcEl.value===before&&!window.interactionModel.some(p=>p.id===id)&&pinId===null&&!document.getElementById('redo').disabled;})()"""))
 
+check("view-choice-visible-and-source-preserving", ev("""(async()=>{
+ const source=srcEl.value,iso=document.getElementById('viewtoggle'),top=document.getElementById('view-top');
+ const visible=iso.closest('.commandbar')&&top.closest('.commandbar')&&iso.getBoundingClientRect().width>0&&top.getBoundingClientRect().width>0;
+ await setView('top');const plan=isTopView()&&VIEWMODE==='top'&&top.getAttribute('aria-pressed')==='true'&&iso.getAttribute('aria-pressed')==='false';
+ const version=renderVersion;await setView('top');const noOp=renderVersion===version;
+ await setView('iso');return !!visible&&plan&&noOp&&!isTopView()&&getComputedStyle(iso).backgroundColor!==getComputedStyle(top).backgroundColor&&iso.getAttribute('aria-pressed')==='true'&&srcEl.value===source;
+})()"""))
+
+check("view-choice-latest-intent-during-field-commit", ev("""(async()=>{
+ await setView('iso');const original=selectionSession,version=renderVersion;let release;
+ const waiting=new Promise(r=>release=r);selectionSession={flush:()=>waiting};
+ try{const earlier=setView('top');await setView('iso');release(true);await earlier;return VIEWMODE==='iso'&&renderVersion===version&&document.getElementById('viewtoggle').getAttribute('aria-pressed')==='true';}
+ finally{selectionSession=original;}
+})()"""))
+
 # ── source ↔ canvas mapping ────────────────────────────────────────────────
 check("syntax-tokens", ev("""
 (()=>JSON.stringify({

@@ -24,7 +24,8 @@ ISOTOPO_PORT=9000 isotopo serve …    # pick a port
   render status. Open the **file-name menu → Save now** to trigger a write manually;
   **Retry save** appears beside a failed save.
 - The command bar holds **Add node**, **Undo / Redo**, **Inspector** and **Export**.
-  The bottom view bar groups **2.5D / Top view**, **Snap**, fit and zoom.
+  Beside the editing commands, **View** shows both **2.5D Isometric** and **Top view**,
+  with the active view selected. The bottom bar keeps **Snap**, fit and zoom.
 - **Properties** edits the selected object. **Node ID** identifies it in the source;
   **Display name** is its visible label. **More settings** opens all existing fields
   and node appearance controls.
