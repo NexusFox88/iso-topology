@@ -2458,7 +2458,7 @@ async function probe(){
 // View mode: 'iso' (2.5D, default) or 'top' (flat plan). It's a PREVIEW
 // override sent as ?projection= on every render/edit round-trip — the source
 // the editor holds is never rewritten, so toggling back is lossless.
-let VIEWMODE=isTopView()?'top':'iso',renderVersion=0;
+let VIEWMODE=isTopView()?'top':'iso',renderVersion=0,viewRequestVersion=0;
 function projQS(){ return '&projection='+VIEWMODE; }
 function updateViewControls(){
   for(const [id,mode] of [['viewtoggle','iso'],['view-top','top']]){
@@ -2468,8 +2468,11 @@ function updateViewControls(){
 }
 async function toggleView(){return setView(VIEWMODE==='top'?'iso':'top');}
 async function setView(mode){
-  if(!['iso','top'].includes(mode)||mode===VIEWMODE)return;
+  if(!['iso','top'].includes(mode))return;
+  const request=++viewRequestVersion;
+  if(mode===VIEWMODE)return;
   if(selectionSession&&!await selectionSession.flush()){showWorkspacePane('properties');return;}
+  if(request!==viewRequestVersion)return;
   designRevision++;
   cancelSegmentDrag();
   VIEWMODE=mode;

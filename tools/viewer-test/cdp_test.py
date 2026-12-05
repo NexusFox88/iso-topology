@@ -166,6 +166,13 @@ check("view-choice-visible-and-source-preserving", ev("""(async()=>{
  await setView('iso');return !!visible&&plan&&noOp&&!isTopView()&&getComputedStyle(iso).backgroundColor!==getComputedStyle(top).backgroundColor&&iso.getAttribute('aria-pressed')==='true'&&srcEl.value===source;
 })()"""))
 
+check("view-choice-latest-intent-during-field-commit", ev("""(async()=>{
+ await setView('iso');const original=selectionSession,version=renderVersion;let release;
+ const waiting=new Promise(r=>release=r);selectionSession={flush:()=>waiting};
+ try{const earlier=setView('top');await setView('iso');release(true);await earlier;return VIEWMODE==='iso'&&renderVersion===version&&document.getElementById('viewtoggle').getAttribute('aria-pressed')==='true';}
+ finally{selectionSession=original;}
+})()"""))
+
 # ── source ↔ canvas mapping ────────────────────────────────────────────────
 check("syntax-tokens", ev("""
 (()=>JSON.stringify({
