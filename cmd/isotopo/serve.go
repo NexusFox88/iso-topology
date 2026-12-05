@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"fmt"
 	isotopo "github.com/NexusFox88/iso-topology"
+	"github.com/NexusFox88/iso-topology/internal/editing"
 	"github.com/NexusFox88/iso-topology/internal/engine"
 	"io"
 	"net/http"
@@ -53,7 +54,7 @@ func studioHandler(in string) (http.Handler, error) {
 	}
 	var fieldSnapshot studioFieldSnapshot
 	fromDesign := func(design isotopo.DesignResult, projection string) renderResult {
-		scene := design.Preview(projection)
+		scene := editing.PreviewDesignObserved(design, projection)
 		return renderResult{svg: scene.SVG, model: scene.Model, routes: scene.Routes, screenLabels: scene.ScreenLabels, planLabels: scene.PlanLabels, issues: design.Issues, state: &design.State, report: &design.Report}
 	}
 	render := func(lang string, data []byte, projection string, options *isotopo.DesignOptions) (renderResult, error) {
@@ -247,7 +248,14 @@ func studioHandler(in string) (http.Handler, error) {
 			return
 		}
 		if options := studioDesignOptions(r); options != nil {
-			state, e := saveStudioProject(absIn, lang, body, *options)
+			var state isotopo.LayoutState
+			var e error
+			if accepted, matched := fieldSnapshot.design(lang, body, *options); matched {
+				state = accepted.State
+				e = writeStudioProject(absIn, lang, body, state)
+			} else {
+				state, e = saveStudioProject(absIn, lang, body, *options)
+			}
 			if e != nil {
 				http.Error(w, "not saved — "+e.Error(), 422)
 				return

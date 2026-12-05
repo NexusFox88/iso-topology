@@ -10,6 +10,7 @@ import (
 
 	iso "github.com/NexusFox88/iso-topology"
 	"github.com/NexusFox88/iso-topology/internal/diagnostics"
+	"github.com/NexusFox88/iso-topology/internal/editing"
 	"github.com/NexusFox88/iso-topology/internal/engine"
 	"github.com/NexusFox88/iso-topology/internal/render"
 )
@@ -101,6 +102,45 @@ func TestDisplayedDesignEditMatchesColdEdit(t *testing.T) {
 			now, _ := json.Marshal(before)
 			if string(now) != string(unchanged) {
 				t.Fatal("edit mutated retained drawing")
+			}
+		}
+	}
+}
+
+func TestObservedDesignPreviewKeepsSubmittedGeometry(t *testing.T) {
+	for _, model := range []bool{false, true} {
+		doc := portableModelDocument(t)
+		if !model {
+			doc.Scene().Parts[0].Appearance = nil
+		}
+		for _, projection := range []string{"iso", "top"} {
+			doc.Canvas = &iso.Canvas{Projection: projection}
+			encoded, err := json.Marshal(doc)
+			if err != nil {
+				t.Fatal(err)
+			}
+			bound, err := iso.ParseJSON(encoded)
+			if err != nil {
+				t.Fatal(err)
+			}
+			design, err := iso.DesignScene(bound, iso.DesignOptions{})
+			if err != nil {
+				t.Fatal(err)
+			}
+			for _, view := range []string{"", "iso", "top"} {
+				want := design.Preview(view)
+				got := editing.PreviewDesignObserved(design, view)
+				if got.SVG != want.SVG || !reflect.DeepEqual(got.Model, want.Model) || !reflect.DeepEqual(got.ScreenLabels, want.ScreenLabels) {
+					t.Fatalf("authored %s preview %s changed submitted drawing or selection", projection, view)
+				}
+				if len(got.Routes) != len(want.Routes) {
+					t.Fatal("lost routes")
+				}
+				for i := range got.Routes {
+					if !reflect.DeepEqual(got.Routes[i].World3D, want.Routes[i].World3D) {
+						t.Fatal("changed editable route")
+					}
+				}
 			}
 		}
 	}

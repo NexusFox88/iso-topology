@@ -444,6 +444,17 @@ func designDefaults(doc *model.Document, preserveWords bool) *model.Document {
 }
 
 // Preview projects the already chosen design; toggling view cannot recompose it.
+// PreviewDesignObserved reuses the submitted isometric drawing for internal
+// consumers that retain detailed observations. Public Preview keeps its existing
+// lightweight observation contract; alternate projections still render normally.
+func PreviewDesignObserved(r DesignResult, projection string) render.SceneResult {
+	if r.document != nil && r.Scene.SVG != "" && projection == "iso" &&
+		(r.document.Canvas == nil || r.document.Canvas.Projection != "top") {
+		return r.Scene
+	}
+	return r.Preview(projection)
+}
+
 func (r DesignResult) Preview(projection string) render.SceneResult {
 	if r.document == nil || projection == "" {
 		return r.Scene

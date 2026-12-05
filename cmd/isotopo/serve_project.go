@@ -88,14 +88,20 @@ func saveStudioProject(path, format string, source []byte, options iso.DesignOpt
 	if err != nil {
 		return iso.LayoutState{}, err
 	}
-	data, err := json.MarshalIndent(iso.DesignProject{Version: 1, Format: format, Source: string(source), State: design.State}, "", "  ")
-	if err != nil {
-		return iso.LayoutState{}, err
-	}
-	if err = atomicStudioWrite(path, data); err != nil {
+	if err := writeStudioProject(path, format, source, design.State); err != nil {
 		return iso.LayoutState{}, err
 	}
 	return design.State, nil
+}
+
+// Persist only a freshly validated design or the exact accepted source/state
+// retained by Studio. Unknown or stale revisions must use saveStudioProject.
+func writeStudioProject(path, format string, source []byte, state iso.LayoutState) error {
+	data, err := json.MarshalIndent(iso.DesignProject{Version: 1, Format: format, Source: string(source), State: state}, "", "  ")
+	if err != nil {
+		return err
+	}
+	return atomicStudioWrite(path, data)
 }
 func atomicStudioWrite(path string, data []byte) error {
 	info, err := os.Stat(path)
