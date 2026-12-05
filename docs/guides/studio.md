@@ -66,6 +66,13 @@ invalid source leaves the previous file intact. A project can contain YAML, JSON
 or D2 source; YAML supports the complete canvas editing workflow. As with ordinary
 source files, this is local file synchronization, not multi-writer collaboration.
 
+For a saved project that explicitly uses model appearances, ordinary edits keep
+its established composition and run local placement checks for new or resized
+nodes. They do not search whole-scene layout alternatives on every edit.
+Use **Recompose** when you want that broader search. Large model projects can
+still take time to validate a resize; the selection panel shows **Applying…**
+until the accepted result is ready.
+
 ## Choose a node appearance
 
 If a model cannot be rendered (for example, its geometry exceeds the render

@@ -119,3 +119,43 @@ func TestModelGraphDesignCanAcceptClearerCrossGroupFlow(t *testing.T) {
 		t.Fatalf("flow lost clarity or connections: %+v", r)
 	}
 }
+
+func TestModelDesignLocalEditKeepsEstablishedComposition(t *testing.T) {
+	doc := portableModelDocument(t)
+	if err := iso.ResolveModelAssets(doc); err != nil {
+		t.Fatal(err)
+	}
+	doc.Scene().Parts[1].Offset = nil
+	doc.Scene().Layout = &model.Layout{Mode: "auto"}
+	first, err := iso.DesignScene(doc, iso.DesignOptions{Width: 1600})
+	if err != nil {
+		t.Fatal(err)
+	}
+	source, _ := json.Marshal(doc)
+	again, err := iso.DesignScene(doc, iso.DesignOptions{Previous: &first.State})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if again.Candidates != 1 || again.Candidate != "stable" || again.Movement != 0 || len(again.Scene.Routes) != 1 {
+		t.Fatalf("reopen ran global search or lost topology: %s %d %g", again.Candidate, again.Candidates, again.Movement)
+	}
+	after, _ := json.Marshal(doc)
+	if string(after) != string(source) {
+		t.Fatal("stable preview wrote resolved positions to source")
+	}
+	// A local relationship edit must update actual SVG while keeping node layout.
+	doc.Scene().Connectors[0].Label = "updated request"
+	edited, err := iso.DesignScene(doc, iso.DesignOptions{Previous: &again.State})
+	if err != nil || edited.Candidates != 1 || edited.Movement != 0 || edited.Scene.SVG == again.Scene.SVG {
+		t.Fatal("local edit was skipped or recomposed", err)
+	}
+	reflow, err := iso.DesignScene(doc, iso.DesignOptions{Previous: &again.State, Reflow: true})
+	if err != nil || reflow.Candidates <= 1 {
+		t.Fatal("explicit recomposition lost global alternatives", err)
+	}
+	doc.Scene().Parts[0].Appearance = nil
+	ordinary, err := iso.DesignScene(doc, iso.DesignOptions{Previous: &again.State})
+	if err != nil || ordinary.Candidates <= 1 {
+		t.Fatal("ordinary design behavior changed", err)
+	}
+}

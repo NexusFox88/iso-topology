@@ -5026,6 +5026,13 @@ invalid source leaves the previous file intact. A project can contain YAML, JSON
 or D2 source; YAML supports the complete canvas editing workflow. As with ordinary
 source files, this is local file synchronization, not multi-writer collaboration.
 
+For a saved project that explicitly uses model appearances, ordinary edits keep
+its established composition and run local placement checks for new or resized
+nodes. They do not search whole-scene layout alternatives on every edit.
+Use **Recompose** when you want that broader search. Large model projects can
+still take time to validate a resize; the selection panel shows **Applying…**
+until the accepted result is ready.
+
 ## Choose a node appearance
 
 If a model cannot be rendered (for example, its geometry exceeds the render
@@ -9565,6 +9572,8 @@ isotopo serve out/project.isotopo.json
 “重新构图”会重新安排未锁定节点；明确写在源码里的位置和已有锁仍然有效。俯视/等距切换只改变预览。“项目”下载源码与状态，“Source”只下载架构描述。无效源码或尚未渲染的新修改会暂停 SVG、PNG 和项目导出，避免误交付旧图。
 
 项目自动保存会在渲染成功后将源码和状态一起原子写入；错误源码保留在编辑器中，不覆盖上一份可用项目。YAML 支持完整画布操作；JSON/D2 可编辑源码和预览，不保证每个 YAML 编辑操作都支持它们。
+
+对于已保存、且明确使用模型造型的项目，日常编辑沿用现有构图，并对新增或尺寸变化的节点进行局部排布检查，不会每次都遍历整图布局候选。需要整体调整时使用“重新构图”。复杂模型项目的尺寸检查仍可能需要等待，选择面板会显示“应用中…”，直到结果通过检查。
 
 ## 节点造型
 

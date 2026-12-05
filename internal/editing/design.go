@@ -161,6 +161,12 @@ func DesignScene(doc *model.Document, opts DesignOptions, evaluate func(*model.D
 			cols       int
 			gap        float64
 		}{{"stable", "", 0, 0}}, specs...)
+		if scene.HasModelAppearance(root) {
+			// Local edits in an established advanced-appearance project retain
+			// its composition. Stabilization and insertion repair still run;
+			// exhaustive whole-scene alternatives belong to explicit Reflow.
+			specs = specs[:1]
+		}
 	}
 	// Typography is a presentation candidate, never an unconditional resize.
 	// Only add the second set when measured geometry differs.

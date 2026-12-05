@@ -1678,7 +1678,9 @@ async function refreshSelectionEditor(){
       }else{input=document.createElement('input');input.type=f.type==='number'?'number':'text';if(input.type==='number'){input.step='any';if(key.startsWith('geom.')||key==='stroke.width')input.min='0';}}
       input.name=key;input.setAttribute('aria-label',label.textContent);input.value=f.value||'';
       input.dataset.original=input.value;
-      input.placeholder=String(f.eff??(key.startsWith('geom.')?pm?.[key.slice(-1)]:key.startsWith('offset.')?0:'' )??'');
+      const effective=f.eff??(key.startsWith('geom.')?pm?.[key.slice(-1)]:key.startsWith('offset.')?0:'')??'';
+      // Round only the hint; authored values and unchanged fields stay exact.
+      input.placeholder=effective!==''&&Number.isFinite(Number(effective))?String(Number(Number(effective).toFixed(3))):String(effective);
       label.append(input);form.append(label);
     }
     const hint=document.createElement('p');hint.className='selection-hint';
@@ -1691,7 +1693,7 @@ async function refreshSelectionEditor(){
       const changes={};for(const input of form.elements){if(input.name&&input.value!==input.dataset.original)changes[input.name]=input.value;}
       if(!Object.keys(changes).length)return;
       if(srcEl.value!==source||!sameTarget(t,selectedTarget())){refreshSelectionEditor();return;}
-      form.inert=true;apply.disabled=true;
+      form.inert=true;apply.disabled=true;apply.textContent=zh?'应用中…':'Applying…';
       const frame=captureSceneFrame(), render=++renderVersion, projection=VIEWMODE;
       try{
         const r=await studioFetch('/api/edit?'+qpFor(t)+'&f='+encodeURIComponent(JSON.stringify(changes))+'&format='+encodeURIComponent(LANG)+projQS(),{method:'POST',body:source});
@@ -1701,7 +1703,7 @@ async function refreshSelectionEditor(){
         if(!result.svg||typeof result.yaml!=='string')throw Error(L('render_failed'));
         pushUndo();srcEl.value=result.yaml;setDirty(srcEl.value!==ORIGINAL);persistDraft();
         updateModel(result);zoomer.innerHTML=result.svg;buildMap();paint(pinnedRange());wireHover();wireDrag();adaptStage();restoreSceneFrame(frame);markRendered();showIssues(result.issues||[]);
-      }catch(error){if(version===selectionVersion&&!error.stale){hint.textContent=String(error.message||error);form.inert=false;apply.disabled=false;}}
+      }catch(error){if(version===selectionVersion&&!error.stale){hint.textContent=String(error.message||error);form.inert=false;apply.disabled=false;apply.textContent=zh?'应用':'Apply';}}
     };
     selectionEditor.append(form);
   }catch(error){if(version===selectionVersion&&!error.stale){const p=document.createElement('p');p.textContent=String(error.message||error);selectionEditor.append(p);}}

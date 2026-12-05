@@ -166,13 +166,14 @@ func TestStudioMoveFailureAndReparentHistory(t *testing.T) {
 
 func TestStudioSegmentPreviewTransactions(t *testing.T) {
 	vm := goja.New()
-	script := `var srcEl={value:'original'},VIEWMODE='iso',edgeDrag=null,undoStack=[],redoStack=[],requests=[],installs=[],issues=[];
+	script := `var srcEl={value:'original'},VIEWMODE='iso',edgeDrag=null,pinCi=null,undoStack=[],redoStack=[],requests=[],installs=[],issues=[];
  const DESIGN_MODE=false;var LANG='yaml',ORIGINAL='original',DRAFTKEY='test';
  function snapshot(){return srcEl.value;}function persistDraft(){}var document={body:{style:{}}};
  var localStorage={setItem:()=>{}},AbortController=function(){this.signal={};this.abort=()=>{this.signal.aborted=true;}};
  function setTimeout(){return 1;}function clearTimeout(){}function setDirty(){}function updateModel(){}function markRendered(){}
  function showIssues(v){issues=v;}function L(v){return v;}
  function installSegmentSVG(svg){installs.push(svg);}
+ var restoredHandles=[];function showSegHandles(el){restoredHandles.push(el);}
  function fetch(url,opts){return new Promise((resolve,reject)=>requests.push({url,opts,resolve,reject}));}
  function makeDrag(){edgeDrag={segmentEdit:true,ci:0,seg:{j:3},source:'original',projection:'iso',originalSvg:'original-svg',
  version:1,accepted:-1,desired:[20,-10],result:null,running:false,released:false,cancelled:false};return edgeDrag;}
@@ -202,6 +203,9 @@ func TestStudioSegmentPreviewTransactions(t *testing.T) {
 	check(`requests.length===2&&installs.length===0&&srcEl.value==='original'`)
 	run(`reply(1,{yaml:'latest',svg:'latest-svg'});`)
 	check(`edgeDrag===null&&srcEl.value==='latest'&&undoStack.length===1&&undoStack[0]==='original'&&installs.every(s=>s==='latest-svg')`)
+	run(`srcEl.value='original';installs=[];pinCi=0;d=makeDrag();d.el='selected-path';cancelSegmentDrag();`)
+	check(`installs.length===0&&restoredHandles.length===1&&restoredHandles[0]==='selected-path'`)
+	run(`pinCi=null;`)
 	for _, failure := range []string{"http", "transport", "partial", "cancel", "source", "projection", "noop"} {
 		t.Run(failure, func(t *testing.T) {
 			run(`srcEl.value='original';VIEWMODE='iso';requests=[];installs=[];issues=[];
