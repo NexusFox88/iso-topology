@@ -1,0 +1,25 @@
+flowchart LR
+ subgraph sources["FILE SOURCES"]
+ csv@{ icon: "iso:csv", form: "rounded", label: "CSV files", pos: "b", h: 88 }
+ parquet@{ icon: "iso:parquet", form: "rounded", label: "Parquet", pos: "b", h: 88 }
+ end
+ duckdb@{ icon: "iso:duckdb", form: "circle", label: "DuckDB", pos: "b", h: 88 }
+ subgraph analysis["EXPLORE + SHARE"]
+ notebook@{ icon: "iso:notebook", form: "rounded", label: "Notebook", pos: "b", h: 88 }
+ dashboard@{ icon: "iso:dashboard", form: "rounded", label: "Dashboard", pos: "b", h: 88 }
+ end
+ export@{ icon: "iso:export", form: "rounded", label: "Parquet export", pos: "b", h: 88 }
+ csv --> duckdb
+ parquet --> duckdb
+ duckdb --> notebook
+ duckdb --> dashboard
+ duckdb --> export
+ style csv fill:#FFFDF4,stroke:#BBA782,stroke-width:1.3px,color:#46351E
+ style parquet fill:#FFFDF4,stroke:#BBA782,stroke-width:1.3px,color:#46351E
+ style sources fill:#EADFC7,stroke:#C7B38E,color:#816943
+ style duckdb fill:#FFD461,stroke:#BD8C2E,stroke-width:1.3px,color:#423214
+ style notebook fill:#D0E0DC,stroke:#9CB9AC,stroke-width:1.3px,color:#284B3F
+ style dashboard fill:#D0E0DC,stroke:#9CB9AC,stroke-width:1.3px,color:#284B3F
+ style analysis fill:#EADFC7,stroke:#C7B38E,color:#816943
+ style export fill:#FFFDF4,stroke:#BBA782,stroke-width:1.3px,color:#46351E
+ linkStyle default stroke:#9C7429,stroke-width:3.2px

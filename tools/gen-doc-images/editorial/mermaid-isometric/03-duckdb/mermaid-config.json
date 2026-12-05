@@ -1,0 +1,26 @@
+{
+  "startOnLoad": false,
+  "htmlLabels": false,
+  "theme": "base",
+  "look": "classic",
+  "securityLevel": "strict",
+  "flowchart": {
+    "htmlLabels": false,
+    "useMaxWidth": false,
+    "wrappingWidth": 240,
+    "nodeSpacing": 65,
+    "rankSpacing": 70,
+    "curve": "basis"
+  },
+  "fontFamily": "Source Sans Pro",
+  "themeVariables": {
+    "fontFamily": "Source Sans Pro",
+    "fontSize": "32px",
+    "lineColor": "#9C7429",
+    "textColor": "#46351E",
+    "background": "#F5EEDD",
+    "mainBkg": "#F5EEDD",
+    "nodeBorder": "#9C7429"
+  },
+  "themeCSS": "text {font-weight:600;}\n.label rect.background {fill:transparent !important;opacity:1 !important;fill-opacity:1 !important;}\n[id^=\"diagram-flowchart-csv-\"] .label text {fill:#46351E !important;}\n[id^=\"diagram-flowchart-csv-\"] .label rect.background {fill:#FFFDF4 !important;stroke:#BBA782 !important;stroke-width:1px !important;}\n[id^=\"diagram-flowchart-parquet-\"] .label text {fill:#46351E !important;}\n[id^=\"diagram-flowchart-parquet-\"] .label rect.background {fill:#FFFDF4 !important;stroke:#BBA782 !important;stroke-width:1px !important;}\n[id$=\"-sources\"] .cluster-label text {fill:#816943 !important;}\n[id^=\"diagram-flowchart-duckdb-\"] .label text {fill:#423214 !important;}\n[id^=\"diagram-flowchart-duckdb-\"] .label rect.background {fill:#FFD461 !important;stroke:#BD8C2E !important;stroke-width:1px !important;}\n[id^=\"diagram-flowchart-notebook-\"] .label text {fill:#284B3F !important;}\n[id^=\"diagram-flowchart-notebook-\"] .label rect.background {fill:#D0E0DC !important;stroke:#9CB9AC !important;stroke-width:1px !important;}\n[id^=\"diagram-flowchart-dashboard-\"] .label text {fill:#284B3F !important;}\n[id^=\"diagram-flowchart-dashboard-\"] .label rect.background {fill:#D0E0DC !important;stroke:#9CB9AC !important;stroke-width:1px !important;}\n[id$=\"-analysis\"] .cluster-label text {fill:#816943 !important;}\n[id^=\"diagram-flowchart-export-\"] .label text {fill:#46351E !important;}\n[id^=\"diagram-flowchart-export-\"] .label rect.background {fill:#FFFDF4 !important;stroke:#BBA782 !important;stroke-width:1px !important;}"
+}

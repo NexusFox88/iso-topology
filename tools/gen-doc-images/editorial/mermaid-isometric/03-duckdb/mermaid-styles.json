@@ -1,0 +1,143 @@
+{
+  "nodes": [
+    {
+      "id": "diagram-flowchart-csv-0",
+      "text": [
+        {
+          "label": "CSV files",
+          "fill": "rgb(70, 53, 30)",
+          "font": "\"Source Sans Pro\""
+        }
+      ],
+      "fills": [
+        "rgb(255, 253, 244)",
+        "none",
+        "rgb(244, 221, 255)",
+        "rgb(255, 253, 244)",
+        "rgba(0, 0, 0, 0)",
+        "none",
+        "none"
+      ]
+    },
+    {
+      "id": "diagram-flowchart-parquet-2",
+      "text": [
+        {
+          "label": "Parquet",
+          "fill": "rgb(70, 53, 30)",
+          "font": "\"Source Sans Pro\""
+        }
+      ],
+      "fills": [
+        "rgb(255, 253, 244)",
+        "none",
+        "rgb(244, 221, 255)",
+        "rgb(255, 253, 244)",
+        "rgba(0, 0, 0, 0)",
+        "none",
+        "none"
+      ]
+    },
+    {
+      "id": "diagram-flowchart-duckdb-4",
+      "text": [
+        {
+          "label": "DuckDB",
+          "fill": "rgb(66, 50, 20)",
+          "font": "\"Source Sans Pro\""
+        }
+      ],
+      "fills": [
+        "rgb(255, 212, 97)",
+        "none",
+        "rgb(244, 221, 255)",
+        "rgb(255, 212, 97)",
+        "rgb(66, 50, 20)",
+        "rgba(0, 0, 0, 0)"
+      ]
+    },
+    {
+      "id": "diagram-flowchart-notebook-6",
+      "text": [
+        {
+          "label": "Notebook",
+          "fill": "rgb(40, 75, 63)",
+          "font": "\"Source Sans Pro\""
+        }
+      ],
+      "fills": [
+        "rgb(208, 224, 220)",
+        "none",
+        "rgb(244, 221, 255)",
+        "rgb(208, 224, 220)",
+        "rgba(0, 0, 0, 0)",
+        "rgb(40, 75, 63)"
+      ]
+    },
+    {
+      "id": "diagram-flowchart-dashboard-8",
+      "text": [
+        {
+          "label": "Dashboard",
+          "fill": "rgb(40, 75, 63)",
+          "font": "\"Source Sans Pro\""
+        }
+      ],
+      "fills": [
+        "rgb(208, 224, 220)",
+        "none",
+        "rgb(244, 221, 255)",
+        "rgb(208, 224, 220)",
+        "rgba(0, 0, 0, 0)",
+        "none",
+        "none"
+      ]
+    },
+    {
+      "id": "diagram-flowchart-export-10",
+      "text": [
+        {
+          "label": "Parquet export",
+          "fill": "rgb(70, 53, 30)",
+          "font": "\"Source Sans Pro\""
+        }
+      ],
+      "fills": [
+        "rgb(255, 253, 244)",
+        "none",
+        "rgb(244, 221, 255)",
+        "rgb(255, 253, 244)",
+        "rgba(0, 0, 0, 0)",
+        "none",
+        "none"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "diagram-L_csv_duckdb_0",
+      "color": "rgb(156, 116, 41)",
+      "width": "3.2px"
+    },
+    {
+      "id": "diagram-L_parquet_duckdb_0",
+      "color": "rgb(156, 116, 41)",
+      "width": "3.2px"
+    },
+    {
+      "id": "diagram-L_duckdb_notebook_0",
+      "color": "rgb(156, 116, 41)",
+      "width": "3.2px"
+    },
+    {
+      "id": "diagram-L_duckdb_dashboard_0",
+      "color": "rgb(156, 116, 41)",
+      "width": "3.2px"
+    },
+    {
+      "id": "diagram-L_duckdb_export_0",
+      "color": "rgb(156, 116, 41)",
+      "width": "3.2px"
+    }
+  ]
+}

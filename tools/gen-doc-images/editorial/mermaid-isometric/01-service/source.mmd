@@ -1,0 +1,20 @@
+flowchart LR
+ client@{ icon: "iso:client", form: "rounded", label: "Client", pos: "b", h: 88 }
+ api("API")
+ queue@{ icon: "iso:queue", form: "rounded", label: "Queue", pos: "b", h: 88 }
+ worker@{ icon: "iso:worker", form: "rounded", label: "Worker", pos: "b", h: 88 }
+ db@{ icon: "iso:db", form: "circle", label: "Postgres", pos: "b", h: 88 }
+ cache@{ icon: "iso:cache", form: "circle", label: "Redis", pos: "b", h: 88 }
+ client --> api
+ api --> db
+ api --> cache
+ api --> queue
+ queue --> worker
+ worker --> db
+ style client fill:#263D50,stroke:#4D6B80,stroke-width:1.3px,color:#DCEBF2
+ style api fill:#B9F3DF,stroke:#96DCC7,stroke-width:1.3px,color:#103D36
+ style queue fill:#263D50,stroke:#4D6B80,stroke-width:1.3px,color:#DCEBF2
+ style worker fill:#263D50,stroke:#4D6B80,stroke-width:1.3px,color:#DCEBF2
+ style db fill:#92C4E8,stroke:#83B6D9,stroke-width:1.3px,color:#102E46
+ style cache fill:#92C4E8,stroke:#83B6D9,stroke-width:1.3px,color:#102E46
+ linkStyle default stroke:#7DD6CE,stroke-width:3.2px

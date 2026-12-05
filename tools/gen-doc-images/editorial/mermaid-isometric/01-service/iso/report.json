@@ -1,0 +1,445 @@
+{
+  "display": {
+    "status": "complete",
+    "scope": "submitted font em after SVG transforms and display-width scaling; excludes glyph ink, contrast, clipping and font fallback",
+    "svg_width": 1266,
+    "reference_em_px": 12,
+    "measured_text": 6,
+    "unmeasured_text": 0,
+    "recommended_width": 538,
+    "targets": [
+      {
+        "width": 576,
+        "minimum_em_px": 12.87,
+        "below_reference": 0,
+        "smallest": [
+          {
+            "id": "api",
+            "text": "API",
+            "projected_em_px": 12.87
+          },
+          {
+            "id": "client",
+            "text": "Client",
+            "projected_em_px": 14.56
+          },
+          {
+            "id": "queue",
+            "text": "Queue",
+            "projected_em_px": 14.56
+          },
+          {
+            "id": "worker",
+            "text": "Worker",
+            "projected_em_px": 14.56
+          },
+          {
+            "id": "db",
+            "text": "Postgres",
+            "projected_em_px": 14.56
+          },
+          {
+            "id": "cache",
+            "text": "Redis",
+            "projected_em_px": 14.56
+          }
+        ]
+      },
+      {
+        "width": 960,
+        "minimum_em_px": 21.45,
+        "below_reference": 0,
+        "smallest": [
+          {
+            "id": "api",
+            "text": "API",
+            "projected_em_px": 21.45
+          },
+          {
+            "id": "client",
+            "text": "Client",
+            "projected_em_px": 24.27
+          },
+          {
+            "id": "queue",
+            "text": "Queue",
+            "projected_em_px": 24.27
+          },
+          {
+            "id": "worker",
+            "text": "Worker",
+            "projected_em_px": 24.27
+          },
+          {
+            "id": "db",
+            "text": "Postgres",
+            "projected_em_px": 24.27
+          },
+          {
+            "id": "cache",
+            "text": "Redis",
+            "projected_em_px": 24.27
+          }
+        ]
+      }
+    ]
+  },
+  "readability": {
+    "occlusions": 0,
+    "body_occlusions": 0,
+    "crossings": 0,
+    "tunnels": 0,
+    "overlaps": 0,
+    "bends": 5,
+    "length": 1549.754,
+    "cost": 0.2549754,
+    "score": 0.796828368109845
+  },
+  "defects": [
+    {
+      "kind": "iso-route-clearance-unresolved",
+      "severity": "warning",
+      "location": "iso routes",
+      "message": "non-convex opaque body coverage"
+    }
+  ],
+  "content_fits": [
+    {
+      "node_id": "scene",
+      "part_id": "client",
+      "part_index": 0,
+      "path": "nodes.scene.parts[0]",
+      "fit": {
+        "status": "estimated-fit",
+        "face_width": 120,
+        "face_depth": 100,
+        "padding": 7.000000000000001,
+        "items": [
+          {
+            "element": 0,
+            "kind": "icon",
+            "bounds": {
+              "X": 24,
+              "Y": 14,
+              "W": 72,
+              "H": 72
+            },
+            "overflow": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "node_id": "scene",
+      "part_id": "api",
+      "part_index": 1,
+      "path": "nodes.scene.parts[1]",
+      "fit": {
+        "status": "estimated-fit",
+        "face_width": 170,
+        "face_depth": 130,
+        "padding": 9.100000000000001,
+        "items": [
+          {
+            "element": 0,
+            "kind": "text",
+            "text": "API",
+            "bounds": {
+              "X": 56.48,
+              "Y": 52.839999999999996,
+              "W": 53.64000000000001,
+              "H": 26.16
+            },
+            "font_size": 40,
+            "overflow": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "text_metrics": "shaped-ink",
+            "font_hash": "72bf9aa2e78b8c78444ae74b6be09411d5fb5bf0eb9bcdfd47082cc5d9b536df"
+          }
+        ]
+      }
+    },
+    {
+      "node_id": "scene",
+      "part_id": "queue",
+      "part_index": 2,
+      "path": "nodes.scene.parts[2]",
+      "fit": {
+        "status": "estimated-fit",
+        "face_width": 120,
+        "face_depth": 100,
+        "padding": 7.000000000000001,
+        "items": [
+          {
+            "element": 0,
+            "kind": "icon",
+            "bounds": {
+              "X": 24,
+              "Y": 14,
+              "W": 72,
+              "H": 72
+            },
+            "overflow": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "node_id": "scene",
+      "part_id": "worker",
+      "part_index": 3,
+      "path": "nodes.scene.parts[3]",
+      "fit": {
+        "status": "estimated-fit",
+        "face_width": 120,
+        "face_depth": 100,
+        "padding": 7.000000000000001,
+        "items": [
+          {
+            "element": 0,
+            "kind": "icon",
+            "bounds": {
+              "X": 24,
+              "Y": 14,
+              "W": 72,
+              "H": 72
+            },
+            "overflow": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "node_id": "scene",
+      "part_id": "db",
+      "part_index": 4,
+      "path": "nodes.scene.parts[4]",
+      "fit": {
+        "status": "estimated-fit",
+        "face_width": 103.92304845413263,
+        "face_depth": 103.92304845413263,
+        "padding": 7.274613391789284,
+        "items": [
+          {
+            "element": 0,
+            "kind": "icon",
+            "bounds": {
+              "X": 14.549226783578568,
+              "Y": 14.549226783578568,
+              "W": 74.82459488697549,
+              "H": 74.82459488697549
+            },
+            "overflow": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "node_id": "scene",
+      "part_id": "cache",
+      "part_index": 5,
+      "path": "nodes.scene.parts[5]",
+      "fit": {
+        "status": "estimated-fit",
+        "face_width": 69.28203230275508,
+        "face_depth": 69.28203230275508,
+        "padding": 6,
+        "items": [
+          {
+            "element": 0,
+            "kind": "icon",
+            "bounds": {
+              "X": 9.699484522385713,
+              "Y": 9.699484522385713,
+              "W": 49.88306325798366,
+              "H": 49.88306325798366
+            },
+            "overflow": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "screen_labels": [
+    {
+      "part_id": "client",
+      "part_index": 0,
+      "bounds": {
+        "x": 159.56,
+        "y": 157,
+        "width": 97.19,
+        "height": 42
+      },
+      "font_family": "Source Sans Pro",
+      "font_weight": "600",
+      "font_size": 32,
+      "text_metrics": "shaped-ink",
+      "font_hash": "72bf9aa2e78b8c78444ae74b6be09411d5fb5bf0eb9bcdfd47082cc5d9b536df",
+      "lines": [
+        {
+          "text": "Client",
+          "x": 208.15,
+          "baseline": 189.14,
+          "advance": 81.184,
+          "ink_bounds": {
+            "x": 169.126,
+            "y": 166.48399999999998,
+            "width": 79.13600000000001,
+            "height": 23.04
+          }
+        }
+      ]
+    },
+    {
+      "part_id": "queue",
+      "part_index": 2,
+      "bounds": {
+        "x": -103.6,
+        "y": 306.75,
+        "width": 105.6,
+        "height": 42
+      },
+      "font_family": "Source Sans Pro",
+      "font_weight": "600",
+      "font_size": 32,
+      "text_metrics": "shaped-ink",
+      "font_hash": "72bf9aa2e78b8c78444ae74b6be09411d5fb5bf0eb9bcdfd47082cc5d9b536df",
+      "lines": [
+        {
+          "text": "Queue",
+          "x": -50.8,
+          "baseline": 335.62,
+          "advance": 89.60000000000001,
+          "ink_bounds": {
+            "x": -94.03200000000001,
+            "y": 314.308,
+            "width": 86.848,
+            "height": 26.88
+          }
+        }
+      ]
+    },
+    {
+      "part_id": "worker",
+      "part_index": 3,
+      "bounds": {
+        "x": 454.44,
+        "y": 639,
+        "width": 115.37,
+        "height": 42
+      },
+      "font_family": "Source Sans Pro",
+      "font_weight": "600",
+      "font_size": 32,
+      "text_metrics": "shaped-ink",
+      "font_hash": "72bf9aa2e78b8c78444ae74b6be09411d5fb5bf0eb9bcdfd47082cc5d9b536df",
+      "lines": [
+        {
+          "text": "Worker",
+          "x": 512.13,
+          "baseline": 671.1,
+          "advance": 99.232,
+          "ink_bounds": {
+            "x": 463.09,
+            "y": 648.508,
+            "width": 98.72000000000001,
+            "height": 22.976
+          }
+        }
+      ]
+    },
+    {
+      "part_id": "db",
+      "part_index": 4,
+      "bounds": {
+        "x": 802.36,
+        "y": 475.25,
+        "width": 134.02,
+        "height": 42
+      },
+      "font_family": "Source Sans Pro",
+      "font_weight": "600",
+      "font_size": 32,
+      "text_metrics": "shaped-ink",
+      "font_hash": "72bf9aa2e78b8c78444ae74b6be09411d5fb5bf0eb9bcdfd47082cc5d9b536df",
+      "lines": [
+        {
+          "text": "Postgres",
+          "x": 869.37,
+          "baseline": 503.24,
+          "advance": 118.016,
+          "ink_bounds": {
+            "x": 813.018,
+            "y": 482.312,
+            "width": 114.4,
+            "height": 27.872
+          }
+        }
+      ]
+    },
+    {
+      "part_id": "cache",
+      "part_index": 5,
+      "bounds": {
+        "x": 974.63,
+        "y": 134.25,
+        "width": 91.08,
+        "height": 42
+      },
+      "font_family": "Source Sans Pro",
+      "font_weight": "600",
+      "font_size": 32,
+      "text_metrics": "shaped-ink",
+      "font_hash": "72bf9aa2e78b8c78444ae74b6be09411d5fb5bf0eb9bcdfd47082cc5d9b536df",
+      "lines": [
+        {
+          "text": "Redis",
+          "x": 1020.17,
+          "baseline": 166.39,
+          "advance": 75.072,
+          "ink_bounds": {
+            "x": 985.29,
+            "y": 143.73399999999998,
+            "width": 71.45599999999999,
+            "height": 23.04
+          }
+        }
+      ]
+    }
+  ],
+  "iso_route_crowding": {
+    "scope": "submitted-paint-visible-envelope,clearance-6,parallel-cos-0.98,overlap-length-12,triangle-marker,shared-world-dock",
+    "status": "unresolved",
+    "reason": "non-convex opaque body coverage",
+    "conflicts": []
+  }
+}

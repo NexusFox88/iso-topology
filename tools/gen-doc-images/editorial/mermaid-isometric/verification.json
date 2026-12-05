@@ -1,0 +1,110 @@
+[
+  {
+    "case": "01-service",
+    "node_count": 6,
+    "edge_count": 6,
+    "group_membership": {},
+    "graph_labels_palette_font_edge_width": "passed",
+    "isometric_axis_segments_verified": 13,
+    "native_readability": {
+      "occlusions": 0,
+      "body_occlusions": 0,
+      "crossings": 0,
+      "tunnels": 0,
+      "overlaps": 0,
+      "bends": 5,
+      "length": 1549.754,
+      "cost": 0.2549754,
+      "score": 0.796828368109845
+    },
+    "retained_warnings": [
+      {
+        "kind": "iso-route-clearance-unresolved",
+        "severity": "warning",
+        "location": "iso routes",
+        "message": "non-convex opaque body coverage"
+      }
+    ],
+    "hashes": {
+      "01-service/source.json": "e1552e0a4a34983c6e110ff47951ee55d1a5ee79b4664d714fbae986118eddf4",
+      "01-service/source.mmd": "dde7823288938c64307ece0cc6651dea41b6fa8831587c80abbcaeb2983e3717",
+      "01-service/mermaid.svg": "824449769417b368bc062df293422dae7ef3e3e334330ccc9c1dc7ecc7ecaa00",
+      "01-service/iso/topology.svg": "736308fea4802aa57c0e1748f17bce821ac5ab903b2a1da70dd6519225c0fab7"
+    }
+  },
+  {
+    "case": "02-rag",
+    "node_count": 7,
+    "edge_count": 6,
+    "group_membership": {},
+    "graph_labels_palette_font_edge_width": "passed",
+    "isometric_axis_segments_verified": 11,
+    "native_readability": {
+      "occlusions": 0,
+      "body_occlusions": 0,
+      "crossings": 0,
+      "tunnels": 0,
+      "overlaps": 0,
+      "bends": 3,
+      "length": 1373.1860000000001,
+      "cost": 0.1973186,
+      "score": 0.8351995868100605
+    },
+    "retained_warnings": [
+      {
+        "kind": "iso-route-clearance-unresolved",
+        "severity": "warning",
+        "location": "iso routes",
+        "message": "non-convex opaque body coverage"
+      }
+    ],
+    "hashes": {
+      "02-rag/source.json": "ea15a477072830cc0fe7e83f3e6d82a1c715f5bfdac86eef5037170221b80b59",
+      "02-rag/source.mmd": "43140ab5b9e90490bfbac87d2cb33a97aec04fc2bb6087e42f56d75eb2b1c07e",
+      "02-rag/mermaid.svg": "5c28ca1bea38cc30f8e0c316c3f6492c4f023e09b563d1d0f5fa53f2a0740b55",
+      "02-rag/iso/topology.svg": "2bae6ef81103e14944f0a3604fe5b4c05f63c030be93ecc0cc94a936740de35e"
+    }
+  },
+  {
+    "case": "03-duckdb",
+    "node_count": 6,
+    "edge_count": 5,
+    "group_membership": {
+      "sources": [
+        "csv",
+        "parquet"
+      ],
+      "analysis": [
+        "dashboard",
+        "notebook"
+      ]
+    },
+    "graph_labels_palette_font_edge_width": "passed",
+    "isometric_axis_segments_verified": 12,
+    "native_readability": {
+      "occlusions": 0,
+      "body_occlusions": 0,
+      "crossings": 0,
+      "tunnels": 0,
+      "overlaps": 0,
+      "bends": 4,
+      "length": 1391.674,
+      "cost": 0.2191674,
+      "score": 0.8202319058071927
+    },
+    "retained_warnings": [
+      {
+        "kind": "iso-route-clearance-unresolved",
+        "severity": "warning",
+        "location": "iso routes",
+        "message": "non-convex opaque body coverage"
+      }
+    ],
+    "hashes": {
+      "03-duckdb/source.json": "841a269e897c3e068275e225ee60c76cb4cbaed04a18c1019a7c2c9a8954beb0",
+      "03-duckdb/source.mmd": "c892aaad4756af850f2ef770dbbf5a358ce0644357027d767dd47c44c51441ce",
+      "03-duckdb/mermaid.svg": "2949287baab0891fd193ea8c6de3a884c7c9811cab800b7b0aa70e5f3d7a4a42",
+      "03-duckdb/iso/topology.svg": "967729bca60ffea0b72e87fa8239b8ebd312a8ab89bd6b5ef3e030c6f85a2f1a"
+    }
+  }
+]

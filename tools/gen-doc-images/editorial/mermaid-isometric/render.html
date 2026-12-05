@@ -1,0 +1,10 @@
+<!doctype html><html><head><meta charset="utf-8"><style>@font-face{font-family:"Source Sans Pro";src:url("font-0.ttf") format("truetype");font-weight:600}body{margin:0;background:white;font-family:Arial,sans-serif}#output{padding:20px}</style></head><body><div id="output"></div><script type="module">
+import mermaid from './node_modules/mermaid/dist/mermaid.esm.min.mjs';
+window.registerIcons=(icons)=>mermaid.registerIconPacks([{name:"iso",icons}]);window.renderDiagram=async(source,config)=>{mermaid.initialize(config);const result=await mermaid.render('diagram',source);document.getElementById('output').innerHTML=result.svg;return result.svg;};window.ready=true;
+const caseId=new URLSearchParams(location.search).get('case');
+if (caseId && ['01-service','02-rag','03-duckdb'].includes(caseId)) {
+  const [source,config,icons]=await Promise.all([fetch(caseId+'/source.mmd').then(r=>r.text()),fetch(caseId+'/mermaid-config.json').then(r=>r.json()),fetch(caseId+'/icons.json').then(r=>r.json())]);
+  await document.fonts.load('600 32px "Source Sans Pro"');
+  window.registerIcons(icons);window.rawSVG=await window.renderDiagram(source,config);
+}
+</script></body></html>

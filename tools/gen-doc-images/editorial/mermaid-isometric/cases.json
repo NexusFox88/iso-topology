@@ -1,0 +1,192 @@
+[
+  {
+    "id": "01-service",
+    "title": "A service, beyond the happy path.",
+    "subtitle": "Requests, cached reads and background work.",
+    "nodes": [
+      [
+        "client",
+        "Client",
+        "rectangle"
+      ],
+      [
+        "api",
+        "API",
+        "rectangle"
+      ],
+      [
+        "db",
+        "Postgres",
+        "cylinder"
+      ],
+      [
+        "cache",
+        "Redis",
+        "cylinder"
+      ],
+      [
+        "queue",
+        "Queue",
+        "rectangle"
+      ],
+      [
+        "worker",
+        "Worker",
+        "rectangle"
+      ]
+    ],
+    "edges": [
+      [
+        "client",
+        "api"
+      ],
+      [
+        "api",
+        "db"
+      ],
+      [
+        "api",
+        "cache"
+      ],
+      [
+        "api",
+        "queue"
+      ],
+      [
+        "queue",
+        "worker"
+      ],
+      [
+        "worker",
+        "db"
+      ]
+    ]
+  },
+  {
+    "id": "02-rag",
+    "title": "Two paths. One RAG system.",
+    "subtitle": "Document ingestion and retrieval in the same view.",
+    "nodes": [
+      [
+        "docs",
+        "Documents",
+        "rectangle"
+      ],
+      [
+        "etl",
+        "Chunker",
+        "rectangle"
+      ],
+      [
+        "embed",
+        "Embeddings",
+        "rectangle"
+      ],
+      [
+        "vector",
+        "Vector DB",
+        "cylinder"
+      ],
+      [
+        "app",
+        "App",
+        "rectangle"
+      ],
+      [
+        "retriever",
+        "Retriever",
+        "rectangle"
+      ],
+      [
+        "llm",
+        "LLM",
+        "rectangle"
+      ]
+    ],
+    "edges": [
+      [
+        "docs",
+        "etl"
+      ],
+      [
+        "etl",
+        "embed"
+      ],
+      [
+        "embed",
+        "vector"
+      ],
+      [
+        "app",
+        "retriever"
+      ],
+      [
+        "retriever",
+        "vector"
+      ],
+      [
+        "retriever",
+        "llm"
+      ]
+    ]
+  },
+  {
+    "id": "03-duckdb",
+    "title": "Small engine. Useful data flows.",
+    "subtitle": "An illustrative DuckDB analytics workflow.",
+    "nodes": [
+      [
+        "csv",
+        "CSV files",
+        "rectangle"
+      ],
+      [
+        "parquet",
+        "Parquet",
+        "rectangle"
+      ],
+      [
+        "duckdb",
+        "DuckDB",
+        "cylinder"
+      ],
+      [
+        "notebook",
+        "Notebook",
+        "rectangle"
+      ],
+      [
+        "dashboard",
+        "Dashboard",
+        "rectangle"
+      ],
+      [
+        "export",
+        "Parquet export",
+        "rectangle"
+      ]
+    ],
+    "edges": [
+      [
+        "csv",
+        "duckdb"
+      ],
+      [
+        "parquet",
+        "duckdb"
+      ],
+      [
+        "duckdb",
+        "notebook"
+      ],
+      [
+        "duckdb",
+        "dashboard"
+      ],
+      [
+        "duckdb",
+        "export"
+      ]
+    ]
+  }
+]

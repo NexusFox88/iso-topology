@@ -1,0 +1,539 @@
+{
+  "display": {
+    "status": "complete",
+    "scope": "submitted font em after SVG transforms and display-width scaling; excludes glyph ink, contrast, clipping and font fallback",
+    "svg_width": 1436,
+    "reference_em_px": 12,
+    "measured_text": 7,
+    "unmeasured_text": 0,
+    "recommended_width": 539,
+    "targets": [
+      {
+        "width": 576,
+        "minimum_em_px": 12.84,
+        "below_reference": 0,
+        "smallest": [
+          {
+            "id": "docs",
+            "text": "Documents",
+            "projected_em_px": 12.84
+          },
+          {
+            "id": "etl",
+            "text": "Chunker",
+            "projected_em_px": 12.84
+          },
+          {
+            "id": "embed",
+            "text": "Embeddings",
+            "projected_em_px": 12.84
+          },
+          {
+            "id": "app",
+            "text": "App",
+            "projected_em_px": 12.84
+          },
+          {
+            "id": "retriever",
+            "text": "Retriever",
+            "projected_em_px": 12.84
+          },
+          {
+            "id": "llm",
+            "text": "LLM",
+            "projected_em_px": 12.84
+          },
+          {
+            "id": "vector",
+            "text": "Vector DB",
+            "projected_em_px": 12.84
+          }
+        ]
+      },
+      {
+        "width": 960,
+        "minimum_em_px": 21.39,
+        "below_reference": 0,
+        "smallest": [
+          {
+            "id": "docs",
+            "text": "Documents",
+            "projected_em_px": 21.39
+          },
+          {
+            "id": "etl",
+            "text": "Chunker",
+            "projected_em_px": 21.39
+          },
+          {
+            "id": "embed",
+            "text": "Embeddings",
+            "projected_em_px": 21.39
+          },
+          {
+            "id": "app",
+            "text": "App",
+            "projected_em_px": 21.39
+          },
+          {
+            "id": "retriever",
+            "text": "Retriever",
+            "projected_em_px": 21.39
+          },
+          {
+            "id": "llm",
+            "text": "LLM",
+            "projected_em_px": 21.39
+          },
+          {
+            "id": "vector",
+            "text": "Vector DB",
+            "projected_em_px": 21.39
+          }
+        ]
+      }
+    ]
+  },
+  "readability": {
+    "occlusions": 0,
+    "body_occlusions": 0,
+    "crossings": 0,
+    "tunnels": 0,
+    "overlaps": 0,
+    "bends": 3,
+    "length": 1373.1860000000001,
+    "cost": 0.1973186,
+    "score": 0.8351995868100605
+  },
+  "defects": [
+    {
+      "kind": "iso-route-clearance-unresolved",
+      "severity": "warning",
+      "location": "iso routes",
+      "message": "non-convex opaque body coverage"
+    }
+  ],
+  "content_fits": [
+    {
+      "node_id": "scene",
+      "part_id": "docs",
+      "part_index": 0,
+      "path": "nodes.scene.parts[0]",
+      "fit": {
+        "status": "estimated-fit",
+        "face_width": 160,
+        "face_depth": 130,
+        "padding": 9.100000000000001,
+        "items": [
+          {
+            "element": 0,
+            "kind": "icon",
+            "bounds": {
+              "X": 33.2,
+              "Y": 18.200000000000003,
+              "W": 93.6,
+              "H": 93.6
+            },
+            "overflow": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "node_id": "scene",
+      "part_id": "etl",
+      "part_index": 1,
+      "path": "nodes.scene.parts[1]",
+      "fit": {
+        "status": "estimated-fit",
+        "face_width": 160,
+        "face_depth": 130,
+        "padding": 9.100000000000001,
+        "items": [
+          {
+            "element": 0,
+            "kind": "icon",
+            "bounds": {
+              "X": 33.2,
+              "Y": 18.200000000000003,
+              "W": 93.6,
+              "H": 93.6
+            },
+            "overflow": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "node_id": "scene",
+      "part_id": "embed",
+      "part_index": 2,
+      "path": "nodes.scene.parts[2]",
+      "fit": {
+        "status": "estimated-fit",
+        "face_width": 160,
+        "face_depth": 130,
+        "padding": 9.100000000000001,
+        "items": [
+          {
+            "element": 0,
+            "kind": "icon",
+            "bounds": {
+              "X": 33.2,
+              "Y": 18.200000000000003,
+              "W": 93.6,
+              "H": 93.6
+            },
+            "overflow": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "node_id": "scene",
+      "part_id": "app",
+      "part_index": 3,
+      "path": "nodes.scene.parts[3]",
+      "fit": {
+        "status": "estimated-fit",
+        "face_width": 160,
+        "face_depth": 130,
+        "padding": 9.100000000000001,
+        "items": [
+          {
+            "element": 0,
+            "kind": "icon",
+            "bounds": {
+              "X": 33.2,
+              "Y": 18.200000000000003,
+              "W": 93.6,
+              "H": 93.6
+            },
+            "overflow": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "node_id": "scene",
+      "part_id": "retriever",
+      "part_index": 4,
+      "path": "nodes.scene.parts[4]",
+      "fit": {
+        "status": "estimated-fit",
+        "face_width": 160,
+        "face_depth": 130,
+        "padding": 9.100000000000001,
+        "items": [
+          {
+            "element": 0,
+            "kind": "icon",
+            "bounds": {
+              "X": 33.2,
+              "Y": 18.200000000000003,
+              "W": 93.6,
+              "H": 93.6
+            },
+            "overflow": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "node_id": "scene",
+      "part_id": "llm",
+      "part_index": 5,
+      "path": "nodes.scene.parts[5]",
+      "fit": {
+        "status": "estimated-fit",
+        "face_width": 160,
+        "face_depth": 130,
+        "padding": 9.100000000000001,
+        "items": [
+          {
+            "element": 0,
+            "kind": "icon",
+            "bounds": {
+              "X": 33.2,
+              "Y": 18.200000000000003,
+              "W": 93.6,
+              "H": 93.6
+            },
+            "overflow": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "node_id": "scene",
+      "part_id": "vector",
+      "part_index": 6,
+      "path": "nodes.scene.parts[6]",
+      "fit": {
+        "status": "estimated-fit",
+        "face_width": 103.92304845413263,
+        "face_depth": 103.92304845413263,
+        "padding": 7.274613391789284,
+        "items": [
+          {
+            "element": 0,
+            "kind": "icon",
+            "bounds": {
+              "X": 14.549226783578568,
+              "Y": 14.549226783578568,
+              "W": 74.82459488697549,
+              "H": 74.82459488697549
+            },
+            "overflow": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "screen_labels": [
+    {
+      "part_id": "docs",
+      "part_index": 0,
+      "bounds": {
+        "x": 415.16,
+        "y": 216,
+        "width": 172.29,
+        "height": 42
+      },
+      "font_family": "Source Sans Pro",
+      "font_weight": "600",
+      "font_size": 32,
+      "text_metrics": "shaped-ink",
+      "font_hash": "72bf9aa2e78b8c78444ae74b6be09411d5fb5bf0eb9bcdfd47082cc5d9b536df",
+      "lines": [
+        {
+          "text": "Documents",
+          "x": 501.3,
+          "baseline": 247.27,
+          "advance": 156.288,
+          "ink_bounds": {
+            "x": 425.812,
+            "y": 226.342,
+            "width": 152.672,
+            "height": 21.312
+          }
+        }
+      ]
+    },
+    {
+      "part_id": "etl",
+      "part_index": 1,
+      "bounds": {
+        "x": 694.98,
+        "y": 110,
+        "width": 132.26,
+        "height": 42
+      },
+      "font_family": "Source Sans Pro",
+      "font_weight": "600",
+      "font_size": 32,
+      "text_metrics": "shaped-ink",
+      "font_hash": "72bf9aa2e78b8c78444ae74b6be09411d5fb5bf0eb9bcdfd47082cc5d9b536df",
+      "lines": [
+        {
+          "text": "Chunker",
+          "x": 761.11,
+          "baseline": 142.1,
+          "advance": 116.12800000000001,
+          "ink_bounds": {
+            "x": 704.614,
+            "y": 119.508,
+            "width": 114.62400000000001,
+            "height": 22.976
+          }
+        }
+      ]
+    },
+    {
+      "part_id": "embed",
+      "part_index": 2,
+      "bounds": {
+        "x": 1156.49,
+        "y": 376,
+        "width": 187.27,
+        "height": 42
+      },
+      "font_family": "Source Sans Pro",
+      "font_weight": "600",
+      "font_size": 32,
+      "text_metrics": "shaped-ink",
+      "font_hash": "72bf9aa2e78b8c78444ae74b6be09411d5fb5bf0eb9bcdfd47082cc5d9b536df",
+      "lines": [
+        {
+          "text": "Embeddings",
+          "x": 1250.13,
+          "baseline": 404.86,
+          "advance": 171.26399999999998,
+          "ink_bounds": {
+            "x": 1167.1540000000002,
+            "y": 382.204,
+            "width": 167.64799999999997,
+            "height": 29.599999999999998
+          }
+        }
+      ]
+    },
+    {
+      "part_id": "app",
+      "part_index": 3,
+      "bounds": {
+        "x": 102.53,
+        "y": 402,
+        "width": 70.08,
+        "height": 42
+      },
+      "font_family": "Source Sans Pro",
+      "font_weight": "600",
+      "font_size": 32,
+      "text_metrics": "shaped-ink",
+      "font_hash": "72bf9aa2e78b8c78444ae74b6be09411d5fb5bf0eb9bcdfd47082cc5d9b536df",
+      "lines": [
+        {
+          "text": "App",
+          "x": 137.57,
+          "baseline": 430.36,
+          "advance": 53.952,
+          "ink_bounds": {
+            "x": 110.53,
+            "y": 409.432,
+            "width": 52.63999999999999,
+            "height": 27.136
+          }
+        }
+      ]
+    },
+    {
+      "part_id": "retriever",
+      "part_index": 4,
+      "bounds": {
+        "x": 326.1,
+        "y": 576,
+        "width": 142.56,
+        "height": 42
+      },
+      "font_family": "Source Sans Pro",
+      "font_weight": "600",
+      "font_size": 32,
+      "text_metrics": "shaped-ink",
+      "font_hash": "72bf9aa2e78b8c78444ae74b6be09411d5fb5bf0eb9bcdfd47082cc5d9b536df",
+      "lines": [
+        {
+          "text": "Retriever",
+          "x": 397.38,
+          "baseline": 608.14,
+          "advance": 126.43200000000002,
+          "ink_bounds": {
+            "x": 336.82,
+            "y": 585.484,
+            "width": 123.84,
+            "height": 23.04
+          }
+        }
+      ]
+    },
+    {
+      "part_id": "llm",
+      "part_index": 5,
+      "bounds": {
+        "x": 621.2,
+        "y": 702,
+        "width": 71.97,
+        "height": 42
+      },
+      "font_family": "Source Sans Pro",
+      "font_weight": "600",
+      "font_size": 32,
+      "text_metrics": "shaped-ink",
+      "font_hash": "72bf9aa2e78b8c78444ae74b6be09411d5fb5bf0eb9bcdfd47082cc5d9b536df",
+      "lines": [
+        {
+          "text": "LLM",
+          "x": 657.19,
+          "baseline": 733.46,
+          "advance": 55.968,
+          "ink_bounds": {
+            "x": 631.8620000000001,
+            "y": 712.532,
+            "width": 50.656,
+            "height": 20.928
+          }
+        }
+      ]
+    },
+    {
+      "part_id": "vector",
+      "part_index": 6,
+      "bounds": {
+        "x": 1050.04,
+        "y": 744.5,
+        "width": 149.6,
+        "height": 42
+      },
+      "font_family": "Source Sans Pro",
+      "font_weight": "600",
+      "font_size": 32,
+      "text_metrics": "shaped-ink",
+      "font_hash": "72bf9aa2e78b8c78444ae74b6be09411d5fb5bf0eb9bcdfd47082cc5d9b536df",
+      "lines": [
+        {
+          "text": "Vector DB",
+          "x": 1124.84,
+          "baseline": 775.77,
+          "advance": 133.344,
+          "ink_bounds": {
+            "x": 1058.04,
+            "y": 754.842,
+            "width": 132.288,
+            "height": 21.312
+          }
+        }
+      ]
+    }
+  ],
+  "iso_route_crowding": {
+    "scope": "submitted-paint-visible-envelope,clearance-6,parallel-cos-0.98,overlap-length-12,triangle-marker,shared-world-dock",
+    "status": "unresolved",
+    "reason": "non-convex opaque body coverage",
+    "conflicts": []
+  }
+}

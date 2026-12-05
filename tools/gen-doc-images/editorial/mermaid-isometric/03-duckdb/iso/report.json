@@ -1,0 +1,508 @@
+{
+  "display": {
+    "status": "complete",
+    "scope": "submitted font em after SVG transforms and display-width scaling; excludes glyph ink, contrast, clipping and font fallback",
+    "svg_width": 1397,
+    "reference_em_px": 12,
+    "measured_text": 8,
+    "unmeasured_text": 0,
+    "recommended_width": 912,
+    "targets": [
+      {
+        "width": 576,
+        "minimum_em_px": 7.58,
+        "below_reference": 2,
+        "smallest": [
+          {
+            "id": "sources",
+            "text": "FILE SOURCES",
+            "projected_em_px": 7.58
+          },
+          {
+            "id": "analysis",
+            "text": "EXPLORE + SHARE",
+            "projected_em_px": 7.58
+          },
+          {
+            "id": "csv",
+            "text": "CSV files",
+            "projected_em_px": 13.19
+          },
+          {
+            "id": "parquet",
+            "text": "Parquet",
+            "projected_em_px": 13.19
+          },
+          {
+            "id": "duckdb",
+            "text": "DuckDB",
+            "projected_em_px": 13.19
+          },
+          {
+            "id": "notebook",
+            "text": "Notebook",
+            "projected_em_px": 13.19
+          },
+          {
+            "id": "dashboard",
+            "text": "Dashboard",
+            "projected_em_px": 13.19
+          },
+          {
+            "id": "export",
+            "text": "Parquet export",
+            "projected_em_px": 13.19
+          }
+        ]
+      },
+      {
+        "width": 960,
+        "minimum_em_px": 12.63,
+        "below_reference": 0,
+        "smallest": [
+          {
+            "id": "sources",
+            "text": "FILE SOURCES",
+            "projected_em_px": 12.63
+          },
+          {
+            "id": "analysis",
+            "text": "EXPLORE + SHARE",
+            "projected_em_px": 12.63
+          },
+          {
+            "id": "csv",
+            "text": "CSV files",
+            "projected_em_px": 21.99
+          },
+          {
+            "id": "parquet",
+            "text": "Parquet",
+            "projected_em_px": 21.99
+          },
+          {
+            "id": "duckdb",
+            "text": "DuckDB",
+            "projected_em_px": 21.99
+          },
+          {
+            "id": "notebook",
+            "text": "Notebook",
+            "projected_em_px": 21.99
+          },
+          {
+            "id": "dashboard",
+            "text": "Dashboard",
+            "projected_em_px": 21.99
+          },
+          {
+            "id": "export",
+            "text": "Parquet export",
+            "projected_em_px": 21.99
+          }
+        ]
+      }
+    ]
+  },
+  "readability": {
+    "occlusions": 0,
+    "body_occlusions": 0,
+    "crossings": 0,
+    "tunnels": 0,
+    "overlaps": 0,
+    "bends": 4,
+    "length": 1391.674,
+    "cost": 0.2191674,
+    "score": 0.8202319058071927
+  },
+  "defects": [
+    {
+      "kind": "iso-route-clearance-unresolved",
+      "severity": "warning",
+      "location": "iso routes",
+      "message": "non-convex opaque body coverage"
+    }
+  ],
+  "content_fits": [
+    {
+      "node_id": "scene",
+      "part_id": "csv",
+      "part_index": 1,
+      "path": "nodes.scene.parts[0].parts[0]",
+      "fit": {
+        "status": "estimated-fit",
+        "face_width": 120,
+        "face_depth": 100,
+        "padding": 7.000000000000001,
+        "items": [
+          {
+            "element": 0,
+            "kind": "icon",
+            "bounds": {
+              "X": 24,
+              "Y": 14,
+              "W": 72,
+              "H": 72
+            },
+            "overflow": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "node_id": "scene",
+      "part_id": "parquet",
+      "part_index": 2,
+      "path": "nodes.scene.parts[0].parts[1]",
+      "fit": {
+        "status": "estimated-fit",
+        "face_width": 120,
+        "face_depth": 100,
+        "padding": 7.000000000000001,
+        "items": [
+          {
+            "element": 0,
+            "kind": "icon",
+            "bounds": {
+              "X": 24,
+              "Y": 14,
+              "W": 72,
+              "H": 72
+            },
+            "overflow": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "node_id": "scene",
+      "part_index": 3,
+      "path": "nodes.scene",
+      "fit": {
+        "status": "unsupported",
+        "reason": "no bounded top-face layout"
+      }
+    },
+    {
+      "node_id": "scene",
+      "part_id": "duckdb",
+      "part_index": 4,
+      "path": "nodes.scene.parts[1]",
+      "fit": {
+        "status": "estimated-fit",
+        "face_width": 86.60254037844386,
+        "face_depth": 86.60254037844386,
+        "padding": 6.062177826491071,
+        "items": [
+          {
+            "element": 0,
+            "kind": "icon",
+            "bounds": {
+              "X": 12.124355652982143,
+              "Y": 12.124355652982143,
+              "W": 62.35382907247958,
+              "H": 62.35382907247958
+            },
+            "overflow": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "node_id": "scene",
+      "part_id": "notebook",
+      "part_index": 6,
+      "path": "nodes.scene.parts[2].parts[0]",
+      "fit": {
+        "status": "estimated-fit",
+        "face_width": 120,
+        "face_depth": 100,
+        "padding": 7.000000000000001,
+        "items": [
+          {
+            "element": 0,
+            "kind": "icon",
+            "bounds": {
+              "X": 24,
+              "Y": 14,
+              "W": 72,
+              "H": 72
+            },
+            "overflow": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "node_id": "scene",
+      "part_id": "dashboard",
+      "part_index": 7,
+      "path": "nodes.scene.parts[2].parts[1]",
+      "fit": {
+        "status": "estimated-fit",
+        "face_width": 120,
+        "face_depth": 100,
+        "padding": 7.000000000000001,
+        "items": [
+          {
+            "element": 0,
+            "kind": "icon",
+            "bounds": {
+              "X": 24,
+              "Y": 14,
+              "W": 72,
+              "H": 72
+            },
+            "overflow": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "node_id": "scene",
+      "part_index": 8,
+      "path": "nodes.scene",
+      "fit": {
+        "status": "unsupported",
+        "reason": "no bounded top-face layout"
+      }
+    },
+    {
+      "node_id": "scene",
+      "part_id": "export",
+      "part_index": 9,
+      "path": "nodes.scene.parts[3]",
+      "fit": {
+        "status": "estimated-fit",
+        "face_width": 120,
+        "face_depth": 100,
+        "padding": 7.000000000000001,
+        "items": [
+          {
+            "element": 0,
+            "kind": "icon",
+            "bounds": {
+              "X": 24,
+              "Y": 14,
+              "W": 72,
+              "H": 72
+            },
+            "overflow": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "screen_labels": [
+    {
+      "part_id": "csv",
+      "part_index": 2,
+      "bounds": {
+        "x": 265.06,
+        "y": -39,
+        "width": 131.81,
+        "height": 42
+      },
+      "font_family": "Source Sans Pro",
+      "font_weight": "600",
+      "font_size": 32,
+      "text_metrics": "shaped-ink",
+      "font_hash": "72bf9aa2e78b8c78444ae74b6be09411d5fb5bf0eb9bcdfd47082cc5d9b536df",
+      "lines": [
+        {
+          "text": "CSV files",
+          "x": 330.97,
+          "baseline": -6.7,
+          "advance": 115.808,
+          "ink_bounds": {
+            "x": 274.634,
+            "y": -29.676,
+            "width": 113.28000000000002,
+            "height": 23.36
+          }
+        }
+      ]
+    },
+    {
+      "part_id": "parquet",
+      "part_index": 3,
+      "bounds": {
+        "x": 102.27,
+        "y": 306,
+        "width": 124.84,
+        "height": 42
+      },
+      "font_family": "Source Sans Pro",
+      "font_weight": "600",
+      "font_size": 32,
+      "text_metrics": "shaped-ink",
+      "font_hash": "72bf9aa2e78b8c78444ae74b6be09411d5fb5bf0eb9bcdfd47082cc5d9b536df",
+      "lines": [
+        {
+          "text": "Parquet",
+          "x": 164.69,
+          "baseline": 334.36,
+          "advance": 108.832,
+          "ink_bounds": {
+            "x": 112.93,
+            "y": 313.432,
+            "width": 105.696,
+            "height": 27.136
+          }
+        }
+      ]
+    },
+    {
+      "part_id": "duckdb",
+      "part_index": 5,
+      "bounds": {
+        "x": 538.97,
+        "y": 38,
+        "width": 124.39,
+        "height": 42
+      },
+      "font_family": "Source Sans Pro",
+      "font_weight": "600",
+      "font_size": 32,
+      "text_metrics": "shaped-ink",
+      "font_hash": "72bf9aa2e78b8c78444ae74b6be09411d5fb5bf0eb9bcdfd47082cc5d9b536df",
+      "lines": [
+        {
+          "text": "DuckDB",
+          "x": 601.17,
+          "baseline": 70.1,
+          "advance": 108.384,
+          "ink_bounds": {
+            "x": 549.634,
+            "y": 47.507999999999996,
+            "width": 104.544,
+            "height": 22.976
+          }
+        }
+      ]
+    },
+    {
+      "part_id": "notebook",
+      "part_index": 6,
+      "bounds": {
+        "x": 1153.29,
+        "y": 231.75,
+        "width": 150.98,
+        "height": 42
+      },
+      "font_family": "Source Sans Pro",
+      "font_weight": "600",
+      "font_size": 32,
+      "text_metrics": "shaped-ink",
+      "font_hash": "72bf9aa2e78b8c78444ae74b6be09411d5fb5bf0eb9bcdfd47082cc5d9b536df",
+      "lines": [
+        {
+          "text": "Notebook",
+          "x": 1228.78,
+          "baseline": 263.85,
+          "advance": 134.976,
+          "ink_bounds": {
+            "x": 1163.9479999999999,
+            "y": 241.25800000000004,
+            "width": 132.064,
+            "height": 22.976
+          }
+        }
+      ]
+    },
+    {
+      "part_id": "dashboard",
+      "part_index": 7,
+      "bounds": {
+        "x": 672.98,
+        "y": 512.25,
+        "width": 165.54,
+        "height": 42
+      },
+      "font_family": "Source Sans Pro",
+      "font_weight": "600",
+      "font_size": 32,
+      "text_metrics": "shaped-ink",
+      "font_hash": "72bf9aa2e78b8c78444ae74b6be09411d5fb5bf0eb9bcdfd47082cc5d9b536df",
+      "lines": [
+        {
+          "text": "Dashboard",
+          "x": 755.75,
+          "baseline": 544.35,
+          "advance": 149.536,
+          "ink_bounds": {
+            "x": 683.638,
+            "y": 521.758,
+            "width": 144.544,
+            "height": 22.976
+          }
+        }
+      ]
+    },
+    {
+      "part_id": "export",
+      "part_index": 9,
+      "bounds": {
+        "x": 473.49,
+        "y": 572.25,
+        "width": 221.57,
+        "height": 42
+      },
+      "font_family": "Source Sans Pro",
+      "font_weight": "600",
+      "font_size": 32,
+      "text_metrics": "shaped-ink",
+      "font_hash": "72bf9aa2e78b8c78444ae74b6be09411d5fb5bf0eb9bcdfd47082cc5d9b536df",
+      "lines": [
+        {
+          "text": "Parquet export",
+          "x": 584.28,
+          "baseline": 600.61,
+          "advance": 205.568,
+          "ink_bounds": {
+            "x": 484.152,
+            "y": 579.682,
+            "width": 202.432,
+            "height": 27.136
+          }
+        }
+      ]
+    }
+  ],
+  "iso_route_crowding": {
+    "scope": "submitted-paint-visible-envelope,clearance-6,parallel-cos-0.98,overlap-length-12,triangle-marker,shared-world-dock",
+    "status": "unresolved",
+    "reason": "non-convex opaque body coverage",
+    "conflicts": []
+  }
+}

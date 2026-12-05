@@ -90,3 +90,5 @@ Before publishing your version, check:
 A successful `validate` command checks the diagram document; it cannot establish these system facts. An agent should preserve the selected view, cite the evidence it used, and leave unknown relationships unresolved rather than filling them with plausible-looking connections.
 
 [Compare open-source tools](./open-source-architecture-diagram-tools.md) · [Choose an input format](./choose-format.md) · [Draw from code evidence](./architecture-diagrams-from-code.md)
+
+Compare [three editable Mermaid and isometric architecture diagrams](/articles/mermaid-to-isometric-architecture-diagrams) with matching components, connections and colors. The worked examples cover an API service, RAG and a DuckDB workflow.

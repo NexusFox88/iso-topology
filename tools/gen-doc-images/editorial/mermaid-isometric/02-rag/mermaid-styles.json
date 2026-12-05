@@ -1,0 +1,167 @@
+{
+  "nodes": [
+    {
+      "id": "diagram-flowchart-docs-0",
+      "text": [
+        {
+          "label": "Documents",
+          "fill": "rgb(66, 45, 41)",
+          "font": "\"Source Sans Pro\""
+        }
+      ],
+      "fills": [
+        "rgb(255, 253, 246)",
+        "none",
+        "rgb(244, 221, 255)",
+        "rgb(255, 253, 246)",
+        "rgba(0, 0, 0, 0)",
+        "none",
+        "none"
+      ]
+    },
+    {
+      "id": "diagram-flowchart-etl-2",
+      "text": [
+        {
+          "label": "Chunker",
+          "fill": "rgb(66, 45, 41)",
+          "font": "\"Source Sans Pro\""
+        }
+      ],
+      "fills": [
+        "rgb(255, 253, 246)",
+        "none",
+        "rgb(244, 221, 255)",
+        "rgb(255, 253, 246)",
+        "rgba(0, 0, 0, 0)",
+        "none"
+      ]
+    },
+    {
+      "id": "diagram-flowchart-embed-4",
+      "text": [
+        {
+          "label": "Embeddings",
+          "fill": "rgb(71, 36, 27)",
+          "font": "\"Source Sans Pro\""
+        }
+      ],
+      "fills": [
+        "rgb(240, 145, 111)",
+        "none",
+        "rgb(244, 221, 255)",
+        "rgb(240, 145, 111)",
+        "rgba(0, 0, 0, 0)",
+        "none",
+        "none"
+      ]
+    },
+    {
+      "id": "diagram-flowchart-app-6",
+      "text": [
+        {
+          "label": "App",
+          "fill": "rgb(66, 45, 41)",
+          "font": "\"Source Sans Pro\""
+        }
+      ],
+      "fills": [
+        "rgb(255, 253, 246)",
+        "none",
+        "rgb(244, 221, 255)",
+        "rgb(255, 253, 246)",
+        "rgba(0, 0, 0, 0)",
+        "none",
+        "none"
+      ]
+    },
+    {
+      "id": "diagram-flowchart-retriever-8",
+      "text": [
+        {
+          "label": "Retriever",
+          "fill": "rgb(71, 36, 27)",
+          "font": "\"Source Sans Pro\""
+        }
+      ],
+      "fills": [
+        "rgb(240, 145, 111)",
+        "none",
+        "rgb(244, 221, 255)",
+        "rgb(240, 145, 111)",
+        "rgba(0, 0, 0, 0)",
+        "none",
+        "none"
+      ]
+    },
+    {
+      "id": "diagram-flowchart-llm-10",
+      "text": [
+        {
+          "label": "LLM",
+          "fill": "rgb(35, 72, 61)",
+          "font": "\"Source Sans Pro\""
+        }
+      ],
+      "fills": [
+        "rgb(198, 222, 216)",
+        "none",
+        "rgb(244, 221, 255)",
+        "rgb(198, 222, 216)",
+        "rgba(0, 0, 0, 0)",
+        "rgb(35, 72, 61)"
+      ]
+    },
+    {
+      "id": "diagram-flowchart-vector-12",
+      "text": [
+        {
+          "label": "Vector DB",
+          "fill": "rgb(35, 72, 61)",
+          "font": "\"Source Sans Pro\""
+        }
+      ],
+      "fills": [
+        "rgb(198, 222, 216)",
+        "none",
+        "rgb(244, 221, 255)",
+        "rgb(198, 222, 216)",
+        "none",
+        "none",
+        "rgba(0, 0, 0, 0)"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "diagram-L_docs_etl_0",
+      "color": "rgb(161, 95, 72)",
+      "width": "3.2px"
+    },
+    {
+      "id": "diagram-L_etl_embed_0",
+      "color": "rgb(161, 95, 72)",
+      "width": "3.2px"
+    },
+    {
+      "id": "diagram-L_embed_vector_0",
+      "color": "rgb(161, 95, 72)",
+      "width": "3.2px"
+    },
+    {
+      "id": "diagram-L_app_retriever_0",
+      "color": "rgb(161, 95, 72)",
+      "width": "3.2px"
+    },
+    {
+      "id": "diagram-L_retriever_vector_0",
+      "color": "rgb(161, 95, 72)",
+      "width": "3.2px"
+    },
+    {
+      "id": "diagram-L_retriever_llm_0",
+      "color": "rgb(161, 95, 72)",
+      "width": "3.2px"
+    }
+  ]
+}

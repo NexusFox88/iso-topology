@@ -1,0 +1,22 @@
+flowchart LR
+ docs@{ icon: "iso:docs", form: "rounded", label: "Documents", pos: "b", h: 88 }
+ etl@{ icon: "iso:etl", form: "rounded", label: "Chunker", pos: "b", h: 88 }
+ embed@{ icon: "iso:embed", form: "rounded", label: "Embeddings", pos: "b", h: 88 }
+ app@{ icon: "iso:app", form: "rounded", label: "App", pos: "b", h: 88 }
+ retriever@{ icon: "iso:retriever", form: "rounded", label: "Retriever", pos: "b", h: 88 }
+ llm@{ icon: "iso:llm", form: "rounded", label: "LLM", pos: "b", h: 88 }
+ vector@{ icon: "iso:vector", form: "circle", label: "Vector DB", pos: "b", h: 88 }
+ docs --> etl
+ etl --> embed
+ embed --> vector
+ app --> retriever
+ retriever --> vector
+ retriever --> llm
+ style docs fill:#FFFDF6,stroke:#BAAE9D,stroke-width:1.3px,color:#422D29
+ style etl fill:#FFFDF6,stroke:#BAAE9D,stroke-width:1.3px,color:#422D29
+ style embed fill:#F0916F,stroke:#C66045,stroke-width:1.3px,color:#47241B
+ style app fill:#FFFDF6,stroke:#BAAE9D,stroke-width:1.3px,color:#422D29
+ style retriever fill:#F0916F,stroke:#C66045,stroke-width:1.3px,color:#47241B
+ style llm fill:#C6DED8,stroke:#8EB1A6,stroke-width:1.3px,color:#23483D
+ style vector fill:#C6DED8,stroke:#8EB1A6,stroke-width:1.3px,color:#23483D
+ linkStyle default stroke:#A15F48,stroke-width:3.2px

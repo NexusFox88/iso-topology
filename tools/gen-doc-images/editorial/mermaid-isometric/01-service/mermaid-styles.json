@@ -1,0 +1,144 @@
+{
+  "nodes": [
+    {
+      "id": "diagram-flowchart-client-0",
+      "text": [
+        {
+          "label": "Client",
+          "fill": "rgb(220, 235, 242)",
+          "font": "\"Source Sans Pro\""
+        }
+      ],
+      "fills": [
+        "rgb(38, 61, 80)",
+        "none",
+        "rgb(244, 221, 255)",
+        "rgb(38, 61, 80)",
+        "rgba(0, 0, 0, 0)",
+        "none",
+        "none"
+      ]
+    },
+    {
+      "id": "diagram-flowchart-api-2",
+      "text": [
+        {
+          "label": "API",
+          "fill": "rgb(16, 61, 54)",
+          "font": "\"Source Sans Pro\""
+        }
+      ],
+      "fills": [
+        "rgb(185, 243, 223)",
+        "rgb(11, 20, 34)",
+        "rgb(185, 243, 223)"
+      ]
+    },
+    {
+      "id": "diagram-flowchart-queue-3",
+      "text": [
+        {
+          "label": "Queue",
+          "fill": "rgb(220, 235, 242)",
+          "font": "\"Source Sans Pro\""
+        }
+      ],
+      "fills": [
+        "rgb(38, 61, 80)",
+        "none",
+        "rgb(244, 221, 255)",
+        "rgb(38, 61, 80)",
+        "rgba(0, 0, 0, 0)",
+        "none"
+      ]
+    },
+    {
+      "id": "diagram-flowchart-worker-5",
+      "text": [
+        {
+          "label": "Worker",
+          "fill": "rgb(220, 235, 242)",
+          "font": "\"Source Sans Pro\""
+        }
+      ],
+      "fills": [
+        "rgb(38, 61, 80)",
+        "none",
+        "rgb(244, 221, 255)",
+        "rgb(38, 61, 80)",
+        "rgba(0, 0, 0, 0)",
+        "none",
+        "none",
+        "none"
+      ]
+    },
+    {
+      "id": "diagram-flowchart-db-7",
+      "text": [
+        {
+          "label": "Postgres",
+          "fill": "rgb(16, 46, 70)",
+          "font": "\"Source Sans Pro\""
+        }
+      ],
+      "fills": [
+        "rgb(146, 196, 232)",
+        "none",
+        "rgb(244, 221, 255)",
+        "rgb(146, 196, 232)",
+        "rgb(16, 46, 70)",
+        "rgba(0, 0, 0, 0)"
+      ]
+    },
+    {
+      "id": "diagram-flowchart-cache-9",
+      "text": [
+        {
+          "label": "Redis",
+          "fill": "rgb(16, 46, 70)",
+          "font": "\"Source Sans Pro\""
+        }
+      ],
+      "fills": [
+        "rgb(146, 196, 232)",
+        "none",
+        "rgb(244, 221, 255)",
+        "rgb(146, 196, 232)",
+        "rgb(16, 46, 70)",
+        "rgba(0, 0, 0, 0)"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "diagram-L_client_api_0",
+      "color": "rgb(125, 214, 206)",
+      "width": "3.2px"
+    },
+    {
+      "id": "diagram-L_api_db_0",
+      "color": "rgb(125, 214, 206)",
+      "width": "3.2px"
+    },
+    {
+      "id": "diagram-L_api_cache_0",
+      "color": "rgb(125, 214, 206)",
+      "width": "3.2px"
+    },
+    {
+      "id": "diagram-L_api_queue_0",
+      "color": "rgb(125, 214, 206)",
+      "width": "3.2px"
+    },
+    {
+      "id": "diagram-L_queue_worker_0",
+      "color": "rgb(125, 214, 206)",
+      "width": "3.2px"
+    },
+    {
+      "id": "diagram-L_worker_db_0",
+      "color": "rgb(125, 214, 206)",
+      "width": "3.2px"
+    }
+  ]
+}

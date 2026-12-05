@@ -218,6 +218,21 @@
     "articles/first-app/00-cover.png": "Editorial composition; source and export integrity checked by tools/gen-doc-images/editorial/first-app/check.py. Rebuild and visual review instructions are in that directory.",
     "articles/first-app/00-cover.svg": "Editorial composition; source and export integrity checked by tools/gen-doc-images/editorial/first-app/check.py. Rebuild and visual review instructions are in that directory.",
     "articles/first-app/02-text-to-diagram.svg": "Editorial composition; source and export integrity checked by tools/gen-doc-images/editorial/first-app/check.py. Rebuild and visual review instructions are in that directory.",
-    "articles/first-app/03-background-jobs.png": "Editorial composition; source and export integrity checked by tools/gen-doc-images/editorial/first-app/check.py. Rebuild and visual review instructions are in that directory."
+    "articles/first-app/03-background-jobs.png": "Editorial composition; source and export integrity checked by tools/gen-doc-images/editorial/first-app/check.py. Rebuild and visual review instructions are in that directory.",
+    "articles/mermaid-isometric/01-service-comparison.svg": "Reviewed comparison composition/native export; graph parity and source/export integrity checked by tools/gen-doc-images/editorial/mermaid-isometric/check.py.",
+    "articles/mermaid-isometric/02-rag-comparison.svg": "Reviewed comparison composition/native export; graph parity and source/export integrity checked by tools/gen-doc-images/editorial/mermaid-isometric/check.py.",
+    "articles/mermaid-isometric/02-rag-hero.svg": "Reviewed comparison composition/native export; graph parity and source/export integrity checked by tools/gen-doc-images/editorial/mermaid-isometric/check.py.",
+    "articles/mermaid-isometric/03-duckdb-hero.png": "Reviewed comparison composition/native export; graph parity and source/export integrity checked by tools/gen-doc-images/editorial/mermaid-isometric/check.py.",
+    "articles/mermaid-isometric/03-duckdb-hero.svg": "Reviewed comparison composition/native export; graph parity and source/export integrity checked by tools/gen-doc-images/editorial/mermaid-isometric/check.py.",
+    "articles/mermaid-isometric/02-rag-hero.png": "Reviewed comparison composition/native export; graph parity and source/export integrity checked by tools/gen-doc-images/editorial/mermaid-isometric/check.py.",
+    "articles/mermaid-isometric/02-rag-comparison.png": "Reviewed comparison composition/native export; graph parity and source/export integrity checked by tools/gen-doc-images/editorial/mermaid-isometric/check.py.",
+    "articles/mermaid-isometric/02-rag.svg": "Reviewed comparison composition/native export; graph parity and source/export integrity checked by tools/gen-doc-images/editorial/mermaid-isometric/check.py.",
+    "articles/mermaid-isometric/01-service-comparison.png": "Reviewed comparison composition/native export; graph parity and source/export integrity checked by tools/gen-doc-images/editorial/mermaid-isometric/check.py.",
+    "articles/mermaid-isometric/03-duckdb.svg": "Reviewed comparison composition/native export; graph parity and source/export integrity checked by tools/gen-doc-images/editorial/mermaid-isometric/check.py.",
+    "articles/mermaid-isometric/03-duckdb-comparison.png": "Reviewed comparison composition/native export; graph parity and source/export integrity checked by tools/gen-doc-images/editorial/mermaid-isometric/check.py.",
+    "articles/mermaid-isometric/01-service.svg": "Reviewed comparison composition/native export; graph parity and source/export integrity checked by tools/gen-doc-images/editorial/mermaid-isometric/check.py.",
+    "articles/mermaid-isometric/01-service-hero.png": "Reviewed comparison composition/native export; graph parity and source/export integrity checked by tools/gen-doc-images/editorial/mermaid-isometric/check.py.",
+    "articles/mermaid-isometric/01-service-hero.svg": "Reviewed comparison composition/native export; graph parity and source/export integrity checked by tools/gen-doc-images/editorial/mermaid-isometric/check.py.",
+    "articles/mermaid-isometric/03-duckdb-comparison.svg": "Reviewed comparison composition/native export; graph parity and source/export integrity checked by tools/gen-doc-images/editorial/mermaid-isometric/check.py."
   }
 }

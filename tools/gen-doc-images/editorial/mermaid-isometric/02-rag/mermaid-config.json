@@ -1,0 +1,26 @@
+{
+  "startOnLoad": false,
+  "htmlLabels": false,
+  "theme": "base",
+  "look": "classic",
+  "securityLevel": "strict",
+  "flowchart": {
+    "htmlLabels": false,
+    "useMaxWidth": false,
+    "wrappingWidth": 240,
+    "nodeSpacing": 65,
+    "rankSpacing": 70,
+    "curve": "basis"
+  },
+  "fontFamily": "Source Sans Pro",
+  "themeVariables": {
+    "fontFamily": "Source Sans Pro",
+    "fontSize": "32px",
+    "lineColor": "#A15F48",
+    "textColor": "#422D29",
+    "background": "#F4F0E9",
+    "mainBkg": "#F4F0E9",
+    "nodeBorder": "#A15F48"
+  },
+  "themeCSS": "text {font-weight:600;}\n.label rect.background {fill:transparent !important;opacity:1 !important;fill-opacity:1 !important;}\n[id^=\"diagram-flowchart-docs-\"] .label text {fill:#422D29 !important;}\n[id^=\"diagram-flowchart-docs-\"] .label rect.background {fill:#FFFDF6 !important;stroke:#BAAE9D !important;stroke-width:1px !important;}\n[id^=\"diagram-flowchart-etl-\"] .label text {fill:#422D29 !important;}\n[id^=\"diagram-flowchart-etl-\"] .label rect.background {fill:#FFFDF6 !important;stroke:#BAAE9D !important;stroke-width:1px !important;}\n[id^=\"diagram-flowchart-embed-\"] .label text {fill:#47241B !important;}\n[id^=\"diagram-flowchart-embed-\"] .label rect.background {fill:#F0916F !important;stroke:#C66045 !important;stroke-width:1px !important;}\n[id^=\"diagram-flowchart-app-\"] .label text {fill:#422D29 !important;}\n[id^=\"diagram-flowchart-app-\"] .label rect.background {fill:#FFFDF6 !important;stroke:#BAAE9D !important;stroke-width:1px !important;}\n[id^=\"diagram-flowchart-retriever-\"] .label text {fill:#47241B !important;}\n[id^=\"diagram-flowchart-retriever-\"] .label rect.background {fill:#F0916F !important;stroke:#C66045 !important;stroke-width:1px !important;}\n[id^=\"diagram-flowchart-llm-\"] .label text {fill:#23483D !important;}\n[id^=\"diagram-flowchart-llm-\"] .label rect.background {fill:#C6DED8 !important;stroke:#8EB1A6 !important;stroke-width:1px !important;}\n[id^=\"diagram-flowchart-vector-\"] .label text {fill:#23483D !important;}\n[id^=\"diagram-flowchart-vector-\"] .label rect.background {fill:#C6DED8 !important;stroke:#8EB1A6 !important;stroke-width:1px !important;}"
+}

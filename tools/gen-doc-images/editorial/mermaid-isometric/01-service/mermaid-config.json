@@ -1,0 +1,26 @@
+{
+  "startOnLoad": false,
+  "htmlLabels": false,
+  "theme": "base",
+  "look": "classic",
+  "securityLevel": "strict",
+  "flowchart": {
+    "htmlLabels": false,
+    "useMaxWidth": false,
+    "wrappingWidth": 240,
+    "nodeSpacing": 65,
+    "rankSpacing": 70,
+    "curve": "basis"
+  },
+  "fontFamily": "Source Sans Pro",
+  "themeVariables": {
+    "fontFamily": "Source Sans Pro",
+    "fontSize": "32px",
+    "lineColor": "#7DD6CE",
+    "textColor": "#DCEBF2",
+    "background": "#0B1422",
+    "mainBkg": "#0B1422",
+    "nodeBorder": "#7DD6CE"
+  },
+  "themeCSS": "text {font-weight:600;}\n.label rect.background {fill:transparent !important;opacity:1 !important;fill-opacity:1 !important;}\n[id^=\"diagram-flowchart-client-\"] .label text {fill:#DCEBF2 !important;}\n[id^=\"diagram-flowchart-client-\"] .label rect.background {fill:#263D50 !important;stroke:#4D6B80 !important;stroke-width:1px !important;}\n[id^=\"diagram-flowchart-api-\"] .label text {fill:#103D36 !important;}\n[id^=\"diagram-flowchart-api-\"] .label rect.background {fill:#B9F3DF !important;stroke:#96DCC7 !important;stroke-width:1px !important;}\n[id^=\"diagram-flowchart-queue-\"] .label text {fill:#DCEBF2 !important;}\n[id^=\"diagram-flowchart-queue-\"] .label rect.background {fill:#263D50 !important;stroke:#4D6B80 !important;stroke-width:1px !important;}\n[id^=\"diagram-flowchart-worker-\"] .label text {fill:#DCEBF2 !important;}\n[id^=\"diagram-flowchart-worker-\"] .label rect.background {fill:#263D50 !important;stroke:#4D6B80 !important;stroke-width:1px !important;}\n[id^=\"diagram-flowchart-db-\"] .label text {fill:#102E46 !important;}\n[id^=\"diagram-flowchart-db-\"] .label rect.background {fill:#92C4E8 !important;stroke:#83B6D9 !important;stroke-width:1px !important;}\n[id^=\"diagram-flowchart-cache-\"] .label text {fill:#102E46 !important;}\n[id^=\"diagram-flowchart-cache-\"] .label rect.background {fill:#92C4E8 !important;stroke:#83B6D9 !important;stroke-width:1px !important;}"
+}
