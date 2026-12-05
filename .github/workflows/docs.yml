@@ -50,6 +50,7 @@ jobs:
           go-version-file: go.mod
       - name: Check generated documentation
         run: |
+          python3 distribution/sync.py --check
           go run ./tools/gen-docs
           go run ./tools/gen-discovery
           git diff --exit-code -- docs/agent docs/assets/icons llms.txt

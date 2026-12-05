@@ -29,6 +29,23 @@ func main() {
 		os.Exit(2)
 	}
 	switch os.Args[1] {
+	case "version", "--version":
+		fmt.Println("isotopo " + versionString())
+	case "doctor":
+		if err := doctor(os.Stdout); err != nil {
+			fmt.Fprintln(os.Stderr, "error:", err)
+			os.Exit(1)
+		}
+	case "studio":
+		file, err := prepareStudio(os.Args[2:])
+		if err == nil {
+			err = serveFile(file)
+		}
+		if err != nil {
+			fmt.Fprintln(os.Stderr, "error:", err)
+			os.Exit(1)
+		}
+
 	case "appearance":
 		if err := appearanceCommand(os.Args[2:]); err != nil {
 			fmt.Fprintln(os.Stderr, "error:", err)

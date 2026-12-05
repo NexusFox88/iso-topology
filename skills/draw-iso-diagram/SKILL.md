@@ -19,11 +19,12 @@ tool even installed?" to a committed, professional diagram. Do them in order.
 isotopo capabilities >/dev/null 2>&1 && echo "isotopo: ready"
 ```
 
-If that prints nothing / errors, install it, in this order of preference:
+If that prints nothing / errors, use the verified native installer or npx launcher documented at https://iso-topology.mintlify.site/getting-started/01-install. No Go toolchain is required for those paths. If using Go or a source checkout, the existing alternatives are:
+
 
 ```bash
 # A) Go toolchain present → install the binary onto PATH
-go install github.com/NexusFox88/iso-topology/cmd/isotopo@main   # docs track main; pin a commit or tag for reproducibility
+go install github.com/NexusFox88/iso-topology/cmd/isotopo@latest   # stable release; pin a tag for reproducibility
 
 # B) Inside a clone of the repo, no install needed → prefix every command with:
 go run ./cmd/isotopo <args>

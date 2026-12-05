@@ -3,6 +3,69 @@ title: "Installation"
 description: "Install the CLI, build from source, or add the Go library to your project."
 ---
 
+{/* distribution:start */}
+## Install the stable release — v0.22.0
+
+No Go toolchain or model API key is required. Choose the entry point for your workflow.
+
+| Entry point | Method |
+| --- | --- |
+| Browser | [Playground](https://nexusfox88.github.io/iso-topology/) |
+| Local Studio / CLI | Use the native installer below |
+| Node / npx | Use the version-pinned npm package below |
+| Agent | [MCP + Skill](/agent/MCP) |
+| Application integration | Go library below; a JS/React SDK is not yet provided |
+
+### macOS / Linux
+
+```bash
+curl -fsSL https://github.com/NexusFox88/iso-topology/releases/download/v0.22.0/install.sh -o install-isotopo.sh
+sh install-isotopo.sh
+export PATH="$HOME/.local/bin:$PATH"
+isotopo doctor
+isotopo studio
+```
+
+The installer detects your CPU, verifies the archive SHA-256, and installs both executables into your user directory. It does not use sudo or edit your shell profile. Use `--dir` for a different directory or `--version` for another stable release.
+
+### Windows PowerShell
+
+```powershell
+Invoke-WebRequest https://github.com/NexusFox88/iso-topology/releases/download/v0.22.0/install.ps1 -OutFile install-isotopo.ps1
+./install-isotopo.ps1
+$env:Path = "$env:LOCALAPPDATA\iso-topology\bin;$env:Path"
+isotopo doctor
+isotopo studio
+```
+
+Use `-InstallDir` and `-Version` to customize. If your local policy blocks downloaded scripts, use the manual release archive below.
+
+### Node / npx
+
+Requires Node 20+ and system tar. This npm package is a CLI/MCP launcher, not a frontend rendering SDK.
+
+```bash
+npx --yes --package=https://github.com/NexusFox88/iso-topology/releases/download/v0.22.0/iso-topology-0.22.0.tgz isotopo studio
+```
+
+The first run downloads the matching native engine and verifies SHA-256 values pinned in the package. Later runs reuse the verified cache, including offline. There is no postinstall script.
+
+Replace `studio` with `doctor` to check the setup, or with `render input.yaml out` to render a diagram.
+
+### Edit, upgrade and uninstall
+
+`isotopo studio` creates a starter only when architecture.yaml does not exist in the current directory. Existing files are preserved. Use `isotopo studio existing.yaml` for your file. Open the URL printed in the terminal; accepted edits auto-save to source. Stop with Ctrl+C.
+
+Upgrade: stop Studio and rerun the installer for the desired version; with npx, use that version’s package URL. Uninstall: remove isotopo and isotopo-mcp from the install directory (.exe on Windows). The npm engine cache is ~/.cache/iso-topology and can be removed separately. Your diagram files are kept.
+
+### Manual download
+
+[Download v0.22.0 native archives, checksums and MCPB](https://github.com/NexusFox88/iso-topology/releases/tag/v0.22.0).
+
+macOS, Linux and Windows each have amd64 and arm64 builds. SVG needs no extra renderer; PNG needs an optional rasterizer.
+{/* distribution:end */}
+
+
 This is step 1 of 5. By the end of the series you'll have a real
 iso architecture diagram in your repo.
 
@@ -34,34 +97,7 @@ Source code and releases are maintained in [NexusFox88/iso-topology](https://git
 
 ## Prebuilt CLI and MCP server (no Go required)
 
-The [GitHub releases](https://github.com/NexusFox88/iso-topology/releases)
-provide both `isotopo` and `isotopo-mcp` for macOS, Linux and Windows, on
-amd64 and arm64. Download the archive matching your OS and architecture and
-the same release's `checksums.txt`. Verify the archive before extracting it.
-
-For example, for the verified `v0.16.0` macOS Apple Silicon release, download
-`isotopo_0.16.0_darwin_arm64.tar.gz` and `checksums.txt` from that release:
-
-```bash
-# Run in the download directory; this checks only the archive you downloaded.
-shasum -a 256 isotopo_0.16.0_darwin_arm64.tar.gz
-# Compare the complete digest with its line in checksums.txt, then:
-tar -xzf isotopo_0.16.0_darwin_arm64.tar.gz
-./isotopo capabilities
-printf 'a -> b -> c\n' > first.d2
-./isotopo render first.d2 ./out
-```
-
-On Linux use `sha256sum`; on Windows use `Get-FileHash -Algorithm SHA256`
-and extract the ZIP. Add the extracted directory to PATH, or use absolute
-binary paths in your [MCP client configuration](/agent/MCP).
-Do not use a macOS binary on Linux or an amd64 binary on arm64 without a
-compatible emulation environment.
-
-Release binaries implement the tagged version. These docs track `main`, so
-newer documented features can require a source build. SVG rendering works
-without a browser or rasterizer; optional PNG export needs one of the
-supported [rasterizers](/agent/MCP#tools).
+Use the stable installer above, or download your platform archive and `checksums.txt` from the same release. Verify the complete SHA-256 before extracting. Add both executables to PATH; use absolute paths in MCP clients that do not inherit shell PATH.
 
 ## Source and library install paths
 

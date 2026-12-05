@@ -18,7 +18,7 @@ builds:
     goos: [linux, darwin, windows]
     goarch: [amd64, arm64]
     ldflags:
-      - -s -w
+      - -s -w -X main.buildVersion={{.Version}}
   - id: isotopo-mcp
     main: ./cmd/isotopo-mcp
     binary: isotopo-mcp
@@ -27,7 +27,7 @@ builds:
     goos: [linux, darwin, windows]
     goarch: [amd64, arm64]
     ldflags:
-      - -s -w
+      - -s -w -X main.buildVersion={{.Version}}
 
 archives:
   - id: default

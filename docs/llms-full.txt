@@ -513,12 +513,12 @@ in `glyphDescs` — a unit test fails if you forget) or a row to
 ## Generate architecture diagrams with MCP
 Source: https://iso-topology.mintlify.site/agent/MCP
 
-Generate editable architecture diagrams through seven local MCP tools. Connect Claude Code or Codex, keep YAML source, and inspect rendering diagnostics.
+Generate editable architecture diagrams through local MCP tools. Connect Claude Code or Codex, keep YAML source, and inspect rendering diagnostics.
 
 For a complete example, [create and revise a service diagram with an agent](/guides/ai-architecture-diagram-workflow), then [keep manual layout edits across revisions](/guides/preserve-diagram-layout).
 
 
-Use **iso-topology as an MCP architecture diagram generator** when your agent needs editable YAML and local SVG output. `isotopo-mcp` exposes eight tools over stdio for discovery, automatic design, validation, evaluation, repair, rendering and inspection. It supplies drawing tools, not an LLM or a hosted agent.
+Use **iso-topology as an MCP architecture diagram generator** when your agent needs editable YAML and local SVG output. `isotopo-mcp` exposes nine tools over stdio for discovery, automatic design, validation, evaluation, repair, rendering and inspection. It supplies drawing tools, not an LLM or a hosted agent.
 
 Claude Code and Codex CLI have been exercised in the [recorded workflows](./evaluation.md). Other stdio-compatible clients can use the generic configuration below; that is configuration guidance, not evidence of a tested end-to-end workflow in every client.
 
@@ -537,38 +537,43 @@ call does not certify a perfect layout. The `display` report measures transforme
 font em size, not all aspects of legibility. The lower-level `iso_render` tool
 remains available for directly authored rendering without design-state selection.
 
-## Install
+{/* distribution:start */}
+## Install and check
+
+Install both native executables using [Installation](/getting-started/01-install), then run:
 
 ```bash
-go install github.com/NexusFox88/iso-topology/cmd/isotopo-mcp@main
+isotopo doctor
+claude mcp add --scope project isotopo -- isotopo-mcp
+# Alternatively, register with Codex:
+codex mcp add isotopo -- /absolute/path/to/isotopo-mcp
 ```
 
-Core SVG generation runs locally in Go. The optional PNG snapshot tool needs an external rasterizer such as resvg. These docs track `main`; pin a tested revision for repeatable results.
+`doctor` verifies local launch, MCP initialization and required tool discovery. It does not invoke a model or spend API credits. Client registration alone does not prove a model successfully called the tools; inspect the connected tools in your client.
 
-You can also use the `isotopo-mcp` executable from a verified
-[release archive](/getting-started/01-install#prebuilt-cli-and-mcp-server-no-go-required)
-without installing Go. Keep the binary version and documentation together.
+### Node / npx without a Go installation
 
-## MCPB bundle for compatible desktop hosts
+```bash
+claude mcp add --scope project isotopo -- npx --yes --package=https://github.com/NexusFox88/iso-topology/releases/download/v0.22.0/iso-topology-0.22.0.tgz isotopo-mcp
+codex mcp add isotopo -- npx --yes --package=https://github.com/NexusFox88/iso-topology/releases/download/v0.22.0/iso-topology-0.22.0.tgz isotopo-mcp
+```
 
-The [v0.16.0 MCPB bundle](https://github.com/NexusFox88/iso-topology/releases/download/v0.16.0/iso-topology-mcp-0.16.0.mcpb)
-packages the native stdio server for macOS, Linux and Windows on amd64/arm64.
-A thin Node launcher selects the executable; the MCPB host must supply Node 18+.
-No Go installation or executable download at startup is required. Verify the
-[separate bundle checksum](https://github.com/NexusFox88/iso-topology/releases/download/v0.16.0/mcpb-checksums.txt)
-before importing the local bundle through a compatible host's extension installer.
+Node 20+ and system tar are required. The first launch downloads the matching release and verifies pinned hashes; download messages go to stderr, leaving MCP stdout clean. Run the same package with `isotopo doctor` once before connecting a client with a short startup timeout.
 
-The unpacked manifest command was tested on macOS arm64 and Linux amd64 through initialization,
-tool discovery, validation and SVG rendering. The [Registry publishing workflow](https://github.com/NexusFox88/iso-topology/actions/runs/46832156053) verifies the public download and registered package on Linux. Other platforms are cross-compiled;
-a full desktop-host installation has not been verified. The direct client
-configurations below remain the tested paths for Claude Code and Codex CLI.
-Registry inclusion does not imply inclusion in every client's curated directory.
+### Agent skill
 
-This bundle contains **v0.16.0 source**, not current `main`. The optional
-`section: quickstart` capability response was added later; use the ordinary
-`iso_capabilities` call with v0.16.0. Keep the installed server version, documentation
-and any copied skill files together. The skill's update/install procedure is in
-[installation](/getting-started/01-install).
+```bash
+npx skills add NexusFox88/iso-topology --skill draw-iso-diagram
+```
+
+Choose your client and installation scope in the installer. To pin the skill to this release, download its source at tag `v0.22.0` and install the `skills/draw-iso-diagram` directory. The existing [copy/link installer](https://github.com/NexusFox88/iso-topology/blob/main/skills/README.md) remains available. A skill supplies instructions; it does not install the renderer or configure MCP.
+
+### MCPB desktop bundle
+
+[v0.22.0 MCPB bundle](https://github.com/NexusFox88/iso-topology/releases/download/v0.22.0/iso-topology-mcp-0.22.0.mcpb) · [SHA-256](https://github.com/NexusFox88/iso-topology/releases/download/v0.22.0/mcpb-checksums.txt) · [Registry metadata](https://github.com/NexusFox88/iso-topology/releases/download/v0.22.0/server.json)
+
+The bundle contains the same release's native stdio server for macOS, Linux and Windows on amd64/arm64. A compatible host supplies Node 18+. No Go toolchain or executable download at startup is required. Verify the bundle checksum before importing. The release pipeline verifies the unpacked manifest command and publishes matching Registry metadata; this does not certify installation in every desktop host or inclusion in its curated directory.
+{/* distribution:end */}
 
 ## Register
 
@@ -2976,14 +2981,16 @@ Use your coding agent to create **User → API Gateway → Database**, then add 
 
 Want to try a small editable scene first? [Open the browser playground](https://nexusfox88.github.io/iso-topology/). It needs no installation or account, accepts YAML, and exports SVG/source. It does not run an AI model; use the steps below to connect your own agent.
 
+For a no-Go installation, use the [native installer or npx package](/getting-started/01-install), then run `isotopo doctor`. For one-command client registration and Skill installation, see [MCP setup](/agent/MCP#install-and-check).
+
 ## 1. Install the local tools
 
 Without Go, download and verify the [prebuilt CLI and MCP binaries](./01-install.md#prebuilt-cli-and-mcp-server-no-go-required), then add their directory to PATH.
 For the current documented source version, use Go 1.25 or later:
 
 ```bash
-go install github.com/NexusFox88/iso-topology/cmd/isotopo@main
-go install github.com/NexusFox88/iso-topology/cmd/isotopo-mcp@main
+go install github.com/NexusFox88/iso-topology/cmd/isotopo@latest
+go install github.com/NexusFox88/iso-topology/cmd/isotopo-mcp@latest
 isotopo capabilities
 ```
 
@@ -3119,6 +3126,69 @@ Source: https://iso-topology.mintlify.site/getting-started/01-install
 
 Install the CLI, build from source, or add the Go library to your project.
 
+{/* distribution:start */}
+## Install the stable release — v0.22.0
+
+No Go toolchain or model API key is required. Choose the entry point for your workflow.
+
+| Entry point | Method |
+| --- | --- |
+| Browser | [Playground](https://nexusfox88.github.io/iso-topology/) |
+| Local Studio / CLI | Use the native installer below |
+| Node / npx | Use the version-pinned npm package below |
+| Agent | [MCP + Skill](/agent/MCP) |
+| Application integration | Go library below; a JS/React SDK is not yet provided |
+
+### macOS / Linux
+
+```bash
+curl -fsSL https://github.com/NexusFox88/iso-topology/releases/download/v0.22.0/install.sh -o install-isotopo.sh
+sh install-isotopo.sh
+export PATH="$HOME/.local/bin:$PATH"
+isotopo doctor
+isotopo studio
+```
+
+The installer detects your CPU, verifies the archive SHA-256, and installs both executables into your user directory. It does not use sudo or edit your shell profile. Use `--dir` for a different directory or `--version` for another stable release.
+
+### Windows PowerShell
+
+```powershell
+Invoke-WebRequest https://github.com/NexusFox88/iso-topology/releases/download/v0.22.0/install.ps1 -OutFile install-isotopo.ps1
+./install-isotopo.ps1
+$env:Path = "$env:LOCALAPPDATA\iso-topology\bin;$env:Path"
+isotopo doctor
+isotopo studio
+```
+
+Use `-InstallDir` and `-Version` to customize. If your local policy blocks downloaded scripts, use the manual release archive below.
+
+### Node / npx
+
+Requires Node 20+ and system tar. This npm package is a CLI/MCP launcher, not a frontend rendering SDK.
+
+```bash
+npx --yes --package=https://github.com/NexusFox88/iso-topology/releases/download/v0.22.0/iso-topology-0.22.0.tgz isotopo studio
+```
+
+The first run downloads the matching native engine and verifies SHA-256 values pinned in the package. Later runs reuse the verified cache, including offline. There is no postinstall script.
+
+Replace `studio` with `doctor` to check the setup, or with `render input.yaml out` to render a diagram.
+
+### Edit, upgrade and uninstall
+
+`isotopo studio` creates a starter only when architecture.yaml does not exist in the current directory. Existing files are preserved. Use `isotopo studio existing.yaml` for your file. Open the URL printed in the terminal; accepted edits auto-save to source. Stop with Ctrl+C.
+
+Upgrade: stop Studio and rerun the installer for the desired version; with npx, use that version’s package URL. Uninstall: remove isotopo and isotopo-mcp from the install directory (.exe on Windows). The npm engine cache is ~/.cache/iso-topology and can be removed separately. Your diagram files are kept.
+
+### Manual download
+
+[Download v0.22.0 native archives, checksums and MCPB](https://github.com/NexusFox88/iso-topology/releases/tag/v0.22.0).
+
+macOS, Linux and Windows each have amd64 and arm64 builds. SVG needs no extra renderer; PNG needs an optional rasterizer.
+{/* distribution:end */}
+
+
 This is step 1 of 5. By the end of the series you'll have a real
 iso architecture diagram in your repo.
 
@@ -3150,34 +3220,7 @@ Source code and releases are maintained in [NexusFox88/iso-topology](https://git
 
 ## Prebuilt CLI and MCP server (no Go required)
 
-The [GitHub releases](https://github.com/NexusFox88/iso-topology/releases)
-provide both `isotopo` and `isotopo-mcp` for macOS, Linux and Windows, on
-amd64 and arm64. Download the archive matching your OS and architecture and
-the same release's `checksums.txt`. Verify the archive before extracting it.
-
-For example, for the verified `v0.16.0` macOS Apple Silicon release, download
-`isotopo_0.16.0_darwin_arm64.tar.gz` and `checksums.txt` from that release:
-
-```bash
-# Run in the download directory; this checks only the archive you downloaded.
-shasum -a 256 isotopo_0.16.0_darwin_arm64.tar.gz
-# Compare the complete digest with its line in checksums.txt, then:
-tar -xzf isotopo_0.16.0_darwin_arm64.tar.gz
-./isotopo capabilities
-printf 'a -> b -> c\n' > first.d2
-./isotopo render first.d2 ./out
-```
-
-On Linux use `sha256sum`; on Windows use `Get-FileHash -Algorithm SHA256`
-and extract the ZIP. Add the extracted directory to PATH, or use absolute
-binary paths in your [MCP client configuration](/agent/MCP).
-Do not use a macOS binary on Linux or an amd64 binary on arm64 without a
-compatible emulation environment.
-
-Release binaries implement the tagged version. These docs track `main`, so
-newer documented features can require a source build. SVG rendering works
-without a browser or rasterizer; optional PNG export needs one of the
-supported [rasterizers](/agent/MCP#tools).
+Use the stable installer above, or download your platform archive and `checksums.txt` from the same release. Verify the complete SHA-256 before extracting. Add both executables to PATH; use absolute paths in MCP clients that do not inherit shell PATH.
 
 ## Source and library install paths
 
@@ -5870,7 +5913,7 @@ Create editable isometric and top-down architecture diagrams from D2, YAML or JS
   <section className="iso-reference"><div><p className="iso-eyebrow">Architecture field notes</p><h2>Choose how to tell the story.</h2><p>Compare the same architecture in Mermaid and an isometric view, or explore editable DuckDB, Databricks and Snowflake illustrations.</p></div><div className="iso-reference-links"><a href="/articles/mermaid-to-isometric-architecture-diagrams">Mermaid to isometric: three examples <span>↗</span></a><a href="/articles/editable-data-architecture">Explore data architecture illustrations <span>↗</span></a></div></section>
   <section className="iso-reference"><div><p className="iso-eyebrow">MAKE THE NEXT EDIT</p><h2>Keep the work you already did.</h2><p>Create a small service diagram with your agent, then add a cache without losing the source or your manual placement.</p></div><div className="iso-reference-links"><a href="/guides/ai-architecture-diagram-workflow">Create and revise a diagram <span>↗</span></a><a href="/guides/preserve-diagram-layout">Keep your layout <span>↗</span></a></div></section>
   <section className="iso-reference"><div><p className="iso-eyebrow">CLI & MCP</p><h2>Discover. Inspect. Revise.</h2><p>Schemas, located diagnostics and source-editing tools give agents a clear contract to work with.</p></div><div className="iso-reference-links"><a href="/agent/workflow">Agent workflow <span>↗</span></a><a href="/agent/MCP">MCP tool contracts <span>↗</span></a><a href="/llms.txt">Documentation index / llms.txt <span>↗</span></a></div></section>
-  <div className="iso-home-footer" role="contentinfo"><p>iso-topology <span>Apache-2.0</span></p><nav aria-label="Product resources"><a href="/guides/open-source-architecture-diagram-tools">Compare tools</a><a href="/guides/architecture-diagrams-from-code">From code to diagrams</a><a href="/guides/local-rendering-and-data">Local rendering & data</a><a href="https://github.com/NexusFox88/iso-topology">GitHub ↗</a></nav><p className="iso-limits">SVG renders locally; PNG snapshots need an external rasterizer. Studio is a local editor. <a href="/concepts/features-and-limits">Features & limits →</a></p></div>
+  <div className="iso-home-footer" role="contentinfo"><p>iso-topology <span>Apache-2.0</span></p><nav aria-label="Product resources"><a href="/getting-started/01-install">Install Studio & CLI</a><a href="/guides/open-source-architecture-diagram-tools">Compare tools</a><a href="/guides/architecture-diagrams-from-code">From code to diagrams</a><a href="/guides/local-rendering-and-data">Local rendering & data</a><a href="https://github.com/NexusFox88/iso-topology">GitHub ↗</a></nav><p className="iso-limits">SVG renders locally; PNG snapshots need an external rasterizer. Studio is a local editor. <a href="/concepts/features-and-limits">Features & limits →</a></p></div>
 </div>
 
 <link rel="alternate" hrefLang="en" href="https://iso-topology.mintlify.site/" />
@@ -5887,25 +5930,17 @@ Create an editable architecture diagram from a four-component service graph. Thi
 
 Want an image for your README before installing? [Edit a service template in your browser, export SVG and YAML, and add it to GitHub](/getting-started/05-publishing).
 
-You need **Go 1.25 or later** on macOS, Linux, or Windows. For the library install
-and build-from-source options, see [Installation](/getting-started/01-install).
+## 1. Install and check
 
-## 1. Install the CLI
+Use the [native installer or npx launcher](/getting-started/01-install) for macOS, Linux or Windows. No Go toolchain or model API key is required.
 
 ```bash
-go install github.com/NexusFox88/iso-topology/cmd/isotopo@main
+isotopo doctor
 ```
 
-Make sure your Go binary directory (`$GOBIN`, or `$(go env GOPATH)/bin` by default)
-is on your `PATH`. Run `isotopo capabilities` to verify the installation.
+For an immediate editable example, run `isotopo studio`. It creates `architecture.yaml` only if absent and prints the local editor URL. Existing files are preserved. To follow the D2 tutorial, continue below.
 
-<Note>
-  These docs track the `main` branch. Use `@main` for the features documented here,
-  or `@latest` for the newest tagged release, which may have fewer features.
-
-  Source code and releases are maintained in
-  [NexusFox88/iso-topology](https://github.com/NexusFox88/iso-topology).
-</Note>
+Go developers can instead install both binaries with `go install github.com/NexusFox88/iso-topology/cmd/isotopo@latest` and `go install github.com/NexusFox88/iso-topology/cmd/isotopo-mcp@latest`.
 
 ## 2. Describe a small architecture
 
@@ -9025,13 +9060,15 @@ Source: https://iso-topology.mintlify.site/zh/getting-started/00-onboarding
 
 从 User → API Gateway → Database 开始，再添加一个缓存。你最终应得到可打开的 SVG，以及能继续修改的 YAML。
 
+无需 Go 的安装方式见[安装指南](/zh/getting-started/01-install)，安装后运行 `isotopo doctor`；客户端与 Skill 接入见 [MCP 配置](/agent/MCP#install-and-check)。
+
 ## 1. 安装本地工具
 
 需要 Go 1.25 或更高版本：
 
 ```bash
-go install github.com/NexusFox88/iso-topology/cmd/isotopo@main
-go install github.com/NexusFox88/iso-topology/cmd/isotopo-mcp@main
+go install github.com/NexusFox88/iso-topology/cmd/isotopo@latest
+go install github.com/NexusFox88/iso-topology/cmd/isotopo-mcp@latest
 isotopo capabilities
 ```
 
@@ -9110,6 +9147,69 @@ Source: https://iso-topology.mintlify.site/zh/getting-started/01-install
 
 安装本地 CLI 和 MCP 服务，配置 Go 二进制路径，理解 main 与标签版本。
 
+{/* distribution:start */}
+## 安装稳定版 — v0.22.0
+
+无需 Go 或模型 API Key。选择与你当前工作流匹配的入口。
+
+| 入口 | 方式 |
+| --- | --- |
+| 在线试用 | [Playground](https://nexusfox88.github.io/iso-topology/) |
+| 本地 Studio / CLI | 使用下面的原生安装器 |
+| Node / npx | 使用下面的版本固定 npm 包 |
+| Agent | [MCP + Skill](/agent/MCP) |
+| 应用集成 | Go 库见本页后文；JS/React SDK 尚未提供 |
+
+### macOS / Linux
+
+```bash
+curl -fsSL https://github.com/NexusFox88/iso-topology/releases/download/v0.22.0/install.sh -o install-isotopo.sh
+sh install-isotopo.sh
+export PATH="$HOME/.local/bin:$PATH"
+isotopo doctor
+isotopo studio
+```
+
+安装器识别 CPU，校验发行包 SHA-256，将两个可执行文件安装到用户目录；不会执行 sudo 或修改 shell 配置。可用 `--dir` 选择目录、`--version` 固定其他稳定版本。
+
+### Windows PowerShell
+
+```powershell
+Invoke-WebRequest https://github.com/NexusFox88/iso-topology/releases/download/v0.22.0/install.ps1 -OutFile install-isotopo.ps1
+./install-isotopo.ps1
+$env:Path = "$env:LOCALAPPDATA\iso-topology\bin;$env:Path"
+isotopo doctor
+isotopo studio
+```
+
+也可使用 `-InstallDir` 和 `-Version`。若本机策略不允许运行下载脚本，请使用下方预编译包手动安装。
+
+### Node / npx
+
+需要 Node 20+ 和系统 tar。此 npm 包提供 CLI/MCP 启动器，不是前端渲染 SDK。
+
+```bash
+npx --yes --package=https://github.com/NexusFox88/iso-topology/releases/download/v0.22.0/iso-topology-0.22.0.tgz isotopo studio
+```
+
+首次运行下载同版本原生引擎，按包内固定的 SHA-256 校验；之后可离线复用缓存。无 postinstall 脚本。
+
+将末尾的 `studio` 换成 `doctor` 可自检，换成 `render input.yaml out` 可出图。
+
+### 开始编辑、升级和卸载
+
+`isotopo studio` 只在当前目录不存在 `architecture.yaml` 时创建示例；已有文件不会被覆盖。`isotopo studio existing.yaml` 编辑指定文件。打开终端打印的 URL；有效编辑自动保存到源文件，Ctrl+C 停止服务。
+
+升级：停止 Studio 后运行目标版本的安装器；npx 改用目标版本的包 URL。卸载：删除安装目录中的 `isotopo` 和 `isotopo-mcp`（Windows 带 `.exe`）。npm 缓存引擎位于 `~/.cache/iso-topology`，可单独删除；架构文件不会删除。
+
+### 手动下载
+
+[下载 v0.22.0 的原生包、校验文件与 MCPB](https://github.com/NexusFox88/iso-topology/releases/tag/v0.22.0).
+
+macOS / Linux / Windows 均提供 amd64 与 arm64；SVG 无额外渲染依赖，PNG 需要可选光栅化工具。
+{/* distribution:end */}
+
+
 构建工具需要 Go 1.25 或更高版本。核心 SVG 渲染不需要浏览器；Studio 需要浏览器，PNG 快照需要外部光栅化工具。
 
 ## 升级到 v0.17.0
@@ -9124,7 +9224,7 @@ v0.17.0 起，Go 模块路径统一为 `github.com/NexusFox88/iso-topology`。
 
 [GitHub Releases](https://github.com/NexusFox88/iso-topology/releases) 提供 macOS、Linux、Windows 的 amd64 / arm64 压缩包，每包包含 CLI `isotopo` 和 MCP 服务 `isotopo-mcp`。下载符合系统与架构的文件，并对照同一版本的 `checksums.txt` 校验 SHA-256 后解压。将解压目录加入 PATH，或在客户端配置中使用可执行文件的绝对路径。
 
-例如已验证的 `v0.16.0` Apple Silicon 文件为 `isotopo_0.16.0_darwin_arm64.tar.gz`。预编译版无需 Go；版本能力对应标签，可能落后于 main 文档。详见[校验与首次渲染命令](/getting-started/01-install#prebuilt-cli-and-mcp-server-no-go-required)。
+预编译版无需 Go；请使用上方稳定版入口，下载对应系统与 CPU 的包，并按同一发行版的 checksums.txt 校验。
 
 ## 从当前源码安装
 
@@ -9954,16 +10054,17 @@ Source: https://iso-topology.mintlify.site/zh/quickstart
 
 安装 isotopo，渲染一个完整 D2 场景，修改节点并保存结果。
 
-完成后，你将获得一张 SVG、HTML 预览和可继续修改的源文件。需要 Go 1.25 或更高版本；环境问题见[安装指南](/zh/getting-started/01-install)。
+完成后，你将获得一张 SVG、HTML 预览和可继续修改的源文件。
 
-## 1. 安装
+## 1. 安装并自检
+
+使用[原生安装器或 npx 启动器](/zh/getting-started/01-install)，无需 Go 或模型 API Key。
 
 ```bash
-go install github.com/NexusFox88/iso-topology/cmd/isotopo@main
-isotopo capabilities
+isotopo doctor
 ```
 
-第二条命令应输出 JSON。文档跟随 main；`@latest` 安装最新标签版本，可能缺少本文功能。
+想直接开始编辑，运行 `isotopo studio`：仅当当前目录没有 `architecture.yaml` 时创建示例，并打印本地 URL；不会覆盖已有文件。下面继续介绍 D2 工作流。
 
 ## 2. 保存完整源码
 

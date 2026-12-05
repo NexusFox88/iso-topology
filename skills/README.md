@@ -25,6 +25,15 @@ the two in sync with one of the two modes below, or they silently drift.
 
 ## Install
 
+For Claude Code, Codex and other supported agents, the standard Skills CLI can discover and install the skill:
+
+```bash
+npx skills add NexusFox88/iso-topology --skill draw-iso-diagram
+```
+
+Choose the client and project/global scope. This installs instructions, not the CLI or MCP server. Install the engine separately and run `isotopo doctor`. For a reproducible version, use the source checkout at your engine release tag and install the skill from that checkout.
+
+
 **Claude Code** — use the install script (`--link` for development, plain copy
 for distribution):
 

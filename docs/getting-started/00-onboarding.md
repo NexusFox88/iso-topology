@@ -10,14 +10,16 @@ Use your coding agent to create **User → API Gateway → Database**, then add 
 
 Want to try a small editable scene first? [Open the browser playground](https://nexusfox88.github.io/iso-topology/). It needs no installation or account, accepts YAML, and exports SVG/source. It does not run an AI model; use the steps below to connect your own agent.
 
+For a no-Go installation, use the [native installer or npx package](/getting-started/01-install), then run `isotopo doctor`. For one-command client registration and Skill installation, see [MCP setup](/agent/MCP#install-and-check).
+
 ## 1. Install the local tools
 
 Without Go, download and verify the [prebuilt CLI and MCP binaries](./01-install.md#prebuilt-cli-and-mcp-server-no-go-required), then add their directory to PATH.
 For the current documented source version, use Go 1.25 or later:
 
 ```bash
-go install github.com/NexusFox88/iso-topology/cmd/isotopo@main
-go install github.com/NexusFox88/iso-topology/cmd/isotopo-mcp@main
+go install github.com/NexusFox88/iso-topology/cmd/isotopo@latest
+go install github.com/NexusFox88/iso-topology/cmd/isotopo-mcp@latest
 isotopo capabilities
 ```
 

@@ -1,0 +1,37 @@
+name: Publish verified npm launcher
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag whose verified npm tarball should be published
+        required: true
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          registry-url: https://registry.npmjs.org
+      - name: Download exact release tarball
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          gh release download "$TAG" --pattern "iso-topology-${TAG#v}.tgz" --dir "$RUNNER_TEMP"
+          tar -xzf "$RUNNER_TEMP/iso-topology-${TAG#v}.tgz" -C "$RUNNER_TEMP"
+          node -e 'const p=require(process.env.RUNNER_TEMP+"/package/package.json"); if("v"+p.version!==process.env.TAG) process.exit(1)'
+      - name: Exercise downloaded package
+        env:
+          TAG: ${{ inputs.tag }}
+        run: |
+          python3 distribution/smoke.py --cli node "$RUNNER_TEMP/package/bin/isotopo.cjs" --mcp node "$RUNNER_TEMP/package/bin/isotopo-mcp.cjs" --version "${TAG#v}"
+      - name: Publish using configured npm trusted publisher
+        env:
+          TAG: ${{ inputs.tag }}
+        run: npm publish "$RUNNER_TEMP/iso-topology-${TAG#v}.tgz" --access public

@@ -4,13 +4,7 @@ The bundle wraps the existing Go stdio server with a small Node launcher that se
 macOS/Linux/Windows and amd64/arm64. MCPB hosts supply Node (18+); users do not need Go.
 The launcher does not download executables or translate the MCP protocol.
 
-The bundle's version is the exact stable Go source tag. The v0.19.0 bundle
-includes `iso_design`, portable source/layout projects, quality/display reports,
-content-aware panels, persistent reading purpose, and the concise `iso_capabilities` quickstart response. The bundle smoke test checks purpose, panel content and exact project replay. It includes the MIT
-notice for the adapted open-diagram ring-layout mechanism.
-From v0.17.0, the Go module uses `github.com/NexusFox88/iso-topology`.
-Earlier bundles remain tied to their original source tags; v0.16.0 does not
-contain these later features.
+Every release builds MCPB from the same verified native archives as CLI and npm. `distribution/release.json` is the intended release version. The release workflow uploads `server.json` with the generated bundle digest and publishes that exact metadata through GitHub OIDC. Installation tests run on macOS, Linux and Windows; desktop-host UI import is a separate compatibility check.
 
 ## Build and verify
 
@@ -19,12 +13,12 @@ that checkout. This script refuses mismatched tags or dirty sources.
 
 ```sh
 python3 distribution/mcpb/build.py \
-  --source /path/to/clean-release-checkout --tag v0.19.0 \
-  --output /path/to/staging/iso-topology-0.19.0
-mcpb validate /path/to/staging/iso-topology-0.19.0/manifest.json
-mcpb pack /path/to/staging/iso-topology-0.19.0 \
-  /path/to/artifacts/iso-topology-mcp-0.19.0.mcpb
-mcpb unpack /path/to/artifacts/iso-topology-mcp-0.19.0.mcpb /path/to/unpacked
+  --source /path/to/clean-release-checkout --tag "$RELEASE_TAG" \
+  --output /path/to/staging/iso-topology
+mcpb validate /path/to/staging/iso-topology/manifest.json
+mcpb pack /path/to/staging/iso-topology \
+  /path/to/artifacts/iso-topology.mcpb
+mcpb unpack /path/to/artifacts/iso-topology.mcpb /path/to/unpacked
 ```
 
 The initial package was validated/packed with `@anthropic-ai/mcpb@2.1.2`.
@@ -59,7 +53,7 @@ particular client's curated directory. This repository does not claim otherwise.
 ## Automated registry publication
 
 The manually dispatched `mcp-registry.yml` workflow runs only on this repository's
-`main` branch. It downloads the exact asset in the committed `server.json`, checks
+`main` branch. It downloads the exact asset in the release asset `server.json`, checks
 its SHA-256, exercises the Linux binary through the manifest, validates metadata,
 and authenticates with GitHub OIDC. No PAT or additional stored secret is needed.
 The workflow publishes metadata only; it cannot upload or replace release assets.

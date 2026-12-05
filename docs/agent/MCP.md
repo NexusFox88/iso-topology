@@ -1,12 +1,12 @@
 ---
 title: "Generate architecture diagrams with MCP"
-description: "Generate editable architecture diagrams through seven local MCP tools. Connect Claude Code or Codex, keep YAML source, and inspect rendering diagnostics."
+description: "Generate editable architecture diagrams through local MCP tools. Connect Claude Code or Codex, keep YAML source, and inspect rendering diagnostics."
 ---
 
 For a complete example, [create and revise a service diagram with an agent](/guides/ai-architecture-diagram-workflow), then [keep manual layout edits across revisions](/guides/preserve-diagram-layout).
 
 
-Use **iso-topology as an MCP architecture diagram generator** when your agent needs editable YAML and local SVG output. `isotopo-mcp` exposes eight tools over stdio for discovery, automatic design, validation, evaluation, repair, rendering and inspection. It supplies drawing tools, not an LLM or a hosted agent.
+Use **iso-topology as an MCP architecture diagram generator** when your agent needs editable YAML and local SVG output. `isotopo-mcp` exposes nine tools over stdio for discovery, automatic design, validation, evaluation, repair, rendering and inspection. It supplies drawing tools, not an LLM or a hosted agent.
 
 Claude Code and Codex CLI have been exercised in the [recorded workflows](./evaluation.md). Other stdio-compatible clients can use the generic configuration below; that is configuration guidance, not evidence of a tested end-to-end workflow in every client.
 
@@ -25,38 +25,43 @@ call does not certify a perfect layout. The `display` report measures transforme
 font em size, not all aspects of legibility. The lower-level `iso_render` tool
 remains available for directly authored rendering without design-state selection.
 
-## Install
+{/* distribution:start */}
+## Install and check
+
+Install both native executables using [Installation](/getting-started/01-install), then run:
 
 ```bash
-go install github.com/NexusFox88/iso-topology/cmd/isotopo-mcp@main
+isotopo doctor
+claude mcp add --scope project isotopo -- isotopo-mcp
+# Alternatively, register with Codex:
+codex mcp add isotopo -- /absolute/path/to/isotopo-mcp
 ```
 
-Core SVG generation runs locally in Go. The optional PNG snapshot tool needs an external rasterizer such as resvg. These docs track `main`; pin a tested revision for repeatable results.
+`doctor` verifies local launch, MCP initialization and required tool discovery. It does not invoke a model or spend API credits. Client registration alone does not prove a model successfully called the tools; inspect the connected tools in your client.
 
-You can also use the `isotopo-mcp` executable from a verified
-[release archive](/getting-started/01-install#prebuilt-cli-and-mcp-server-no-go-required)
-without installing Go. Keep the binary version and documentation together.
+### Node / npx without a Go installation
 
-## MCPB bundle for compatible desktop hosts
+```bash
+claude mcp add --scope project isotopo -- npx --yes --package=https://github.com/NexusFox88/iso-topology/releases/download/v0.22.0/iso-topology-0.22.0.tgz isotopo-mcp
+codex mcp add isotopo -- npx --yes --package=https://github.com/NexusFox88/iso-topology/releases/download/v0.22.0/iso-topology-0.22.0.tgz isotopo-mcp
+```
 
-The [v0.16.0 MCPB bundle](https://github.com/NexusFox88/iso-topology/releases/download/v0.16.0/iso-topology-mcp-0.16.0.mcpb)
-packages the native stdio server for macOS, Linux and Windows on amd64/arm64.
-A thin Node launcher selects the executable; the MCPB host must supply Node 18+.
-No Go installation or executable download at startup is required. Verify the
-[separate bundle checksum](https://github.com/NexusFox88/iso-topology/releases/download/v0.16.0/mcpb-checksums.txt)
-before importing the local bundle through a compatible host's extension installer.
+Node 20+ and system tar are required. The first launch downloads the matching release and verifies pinned hashes; download messages go to stderr, leaving MCP stdout clean. Run the same package with `isotopo doctor` once before connecting a client with a short startup timeout.
 
-The unpacked manifest command was tested on macOS arm64 and Linux amd64 through initialization,
-tool discovery, validation and SVG rendering. The [Registry publishing workflow](https://github.com/NexusFox88/iso-topology/actions/runs/46832156053) verifies the public download and registered package on Linux. Other platforms are cross-compiled;
-a full desktop-host installation has not been verified. The direct client
-configurations below remain the tested paths for Claude Code and Codex CLI.
-Registry inclusion does not imply inclusion in every client's curated directory.
+### Agent skill
 
-This bundle contains **v0.16.0 source**, not current `main`. The optional
-`section: quickstart` capability response was added later; use the ordinary
-`iso_capabilities` call with v0.16.0. Keep the installed server version, documentation
-and any copied skill files together. The skill's update/install procedure is in
-[installation](/getting-started/01-install).
+```bash
+npx skills add NexusFox88/iso-topology --skill draw-iso-diagram
+```
+
+Choose your client and installation scope in the installer. To pin the skill to this release, download its source at tag `v0.22.0` and install the `skills/draw-iso-diagram` directory. The existing [copy/link installer](https://github.com/NexusFox88/iso-topology/blob/main/skills/README.md) remains available. A skill supplies instructions; it does not install the renderer or configure MCP.
+
+### MCPB desktop bundle
+
+[v0.22.0 MCPB bundle](https://github.com/NexusFox88/iso-topology/releases/download/v0.22.0/iso-topology-mcp-0.22.0.mcpb) · [SHA-256](https://github.com/NexusFox88/iso-topology/releases/download/v0.22.0/mcpb-checksums.txt) · [Registry metadata](https://github.com/NexusFox88/iso-topology/releases/download/v0.22.0/server.json)
+
+The bundle contains the same release's native stdio server for macOS, Linux and Windows on amd64/arm64. A compatible host supplies Node 18+. No Go toolchain or executable download at startup is required. Verify the bundle checksum before importing. The release pipeline verifies the unpacked manifest command and publishes matching Registry metadata; this does not certify installation in every desktop host or inclusion in its curated directory.
+{/* distribution:end */}
 
 ## Register
 

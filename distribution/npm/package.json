@@ -1,0 +1,28 @@
+{
+  "name": "@nexusfox88/iso-topology",
+  "version": "0.22.0",
+  "description": "Local architecture diagrams, Studio and MCP powered by the iso-topology Go engine",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/NexusFox88/iso-topology.git"
+  },
+  "homepage": "https://iso-topology.mintlify.site/getting-started/01-install",
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "isotopo": "bin/isotopo.cjs",
+    "isotopo-mcp": "bin/isotopo-mcp.cjs"
+  },
+  "files": [
+    "bin",
+    "release.json",
+    "LICENSE",
+    "LICENSES",
+    "README.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
+}
