@@ -59,7 +59,7 @@ Studio creates a starter only if `architecture.yaml` is absent. Open the printed
 ## Start with your agent
 
 Use an MCP-capable client and either the [prebuilt CLI/MCP binaries](https://iso-topology.mintlify.site/getting-started/01-install#prebuilt-cli-and-mcp-server-no-go-required)
-(no Go required), or build the current documented version with **Go 1.25+**:
+(no Go required), or install the stable release with **Go 1.25+**:
 
 ```bash
 go install github.com/NexusFox88/iso-topology/cmd/isotopo@latest

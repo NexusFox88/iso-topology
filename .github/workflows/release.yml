@@ -27,11 +27,13 @@ jobs:
           python3 distribution/sync.py --check
           python3 -c 'import json,os; assert os.environ["RELEASE_TAG"] == "v"+json.load(open("distribution/release.json"))["version"]'
       - name: Create and push tag
+        env:
+          RELEASE_TAG: ${{ inputs.tag }}
         run: |
           git config user.email "actions@github.com"
           git config user.name "GitHub Actions"
-          git tag ${{ github.event.inputs.tag }}
-          git push origin ${{ github.event.inputs.tag }}
+          git tag "$RELEASE_TAG"
+          git push origin "$RELEASE_TAG"
       - uses: actions/setup-go@v5
         with:
           go-version: '1.25'
