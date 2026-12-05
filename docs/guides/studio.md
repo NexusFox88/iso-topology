@@ -21,10 +21,10 @@ ISOTOPO_PORT=9000 isotopo serve …    # pick a port
 ## Find the right control
 
 - The header identifies the bound file and separates save status from render status.
-- The command bar keeps **+ Node**, **Undo / Redo**, the **2.5D / Top view** toggle,
+- The command bar keeps **Add node**, **Undo / Redo**, the **2.5D / Top view** toggle,
   **Snap**, **Inspector**, **Save now**, and **Export** available outside the canvas.
 - **Properties** shows controls for the selected object. With no selection, it
-  offers canvas settings and a short gesture guide. **+ Node** selects the new node
+  offers canvas settings and a short gesture guide. **Add node** selects the new node
   so you can name and resize it immediately.
 - **Source** contains the source editor, automatic rendering, and project composition
   controls. `⌘/Ctrl+E` opens Source, or closes it when already visible. Switching tabs
@@ -38,7 +38,9 @@ navigation. Closing the inspector removes its controls from keyboard navigation.
 
 ## Select and adjust an object
 
-Click a node to keep its label, size and position controls open. Set **Width**, **Depth**,
+Click a node to keep its label, size and position controls open. The inspector
+identifies the selected object and groups fields under **Label**, **Dimensions**
+and **Position**; connections use **Label**, **Stroke** and **Connection**. Set **Width**, **Depth**,
 **Height**, or relative **Offset X/Y/Z**, then choose **Apply**. Drag the node itself
 to move it on the canvas. Click a connection to edit its line width and **From → To**
 endpoints; its available segment handles remain visible after the pointer leaves.

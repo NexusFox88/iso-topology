@@ -8,12 +8,12 @@ import (
 
 func TestStudioScreenLabelRecordsAndLiveTransform(t *testing.T) {
 	vm := goja.New()
-	script := `const DESIGN_MODE=false;var window={},screenLabelCache=null,srcEl={value:'source'},bcrCalls=0,queryCalls=0;
+	script := `const DESIGN_MODE=false;const document={getElementById:()=>null};var window={},screenLabelCache=null,srcEl={value:'source'},bcrCalls=0,queryCalls=0;
  var matrix={a:2,b:.25,c:-.1,d:1.5,e:100,f:50};
  var groups=[{getAttribute:()=> 'node',getScreenCTM:()=>matrix,getBoundingClientRect:()=>{bcrCalls++;return {left:900,top:900,right:950,bottom:950,width:50,height:50};}}];
  var svg={querySelectorAll:()=>{queryCalls++;return groups;}};
  var records=[{part_id:'node',text_metrics:'shaped-ink',bounds:{x:10,y:20,width:40,height:30}}];
- ` + studioFunctions(t, "screenLabelRegions", "updateModel")
+ ` + studioFunctions(t, "screenLabelRegions", "updateModel", "updateSceneCounts")
 	if _, err := vm.RunString(script); err != nil {
 		t.Fatal(err)
 	}

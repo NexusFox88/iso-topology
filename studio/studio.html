@@ -21,7 +21,7 @@
 </header>
 <nav class="commandbar" aria-label="Diagram tools">
   <div class="command-group">
-    <button id="add-node" disabled onclick="addWorkspaceNode()" data-i18n="add_node">+ Node</button>
+    <button id="add-node" data-i18n-title="add_node" disabled onclick="addWorkspaceNode()" data-i18n="add_node">+ Node</button>
     <button id="undo" disabled onclick="undo()" data-i18n-title="undo" title="Undo"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5-5 5 5 5M4 10h10a6 6 0 0 1 0 12"/></svg></button>
     <button id="redo" disabled onclick="redo()" data-i18n-title="redo" title="Redo"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5 5 5-5 5m5-5H10a6 6 0 0 0 0 12"/></svg></button>
   </div>
@@ -44,6 +44,7 @@
 </nav>
 <div class="grid" id="grid">
   <div class="stage-wrap" id="stage">
+    <div class="canvas-meta" aria-hidden="true"><span class="canvas-label" data-i18n="canvas_workspace">Canvas</span><span id="scene-counts"></span></div>
     <div id="viewport"><div id="zoomer">{{SVG}}</div></div>
     <div id="stale" class="stale" hidden data-i18n="stale">showing last good render</div>
     <div class="zoomctl">
@@ -62,6 +63,7 @@
     </div>
     <section id="properties-content" role="tabpanel" aria-labelledby="properties-tab">
       <div id="selection-empty" class="selection-empty">
+        <div class="empty-mark" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></svg></div>
         <h2 data-i18n="canvas_title">Your diagram</h2>
         <p data-i18n="selection_empty">Select a node or connection to edit its properties.</p>
         <button onclick="openDetail({kind:'canvas',key:''})" data-i18n="canvas_settings">Canvas & background</button>

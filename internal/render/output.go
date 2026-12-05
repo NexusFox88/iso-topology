@@ -86,7 +86,7 @@ func PartIDs(doc *model.Document) []string {
 // the topology without losing fidelity to what produced this SVG.
 var studioShell = studioAsset("studio.html")
 
-var studioCSS = studioAsset("studio.css")
+var studioCSS = studioAsset("font.css") + "\n" + studioAsset("studio.css") + "\n" + studioAsset("workbench.css")
 
 var StudioJS = studioAsset("studio.js")
 
