@@ -92,7 +92,7 @@ func TestStudioProjectionAndDragTransform(t *testing.T) {
 func TestStudioMoveFailureAndReparentHistory(t *testing.T) {
 	vm := goja.New()
 	script := `var serverOK=true,srcEl={value:'original'},undoStack=[],redoStack=[],calls=0,ok=false,result=null,transportError=false,valid=true;
- const DESIGN_MODE=false;var LANG='yaml',ORIGINAL='original',DRAFTKEY='test';
+ const DESIGN_MODE=false;var selectionSession=null,LANG='yaml',ORIGINAL='original',DRAFTKEY='test';
  function snapshot(){return srcEl.value;}function persistDraft(){}
  var document={getElementById:()=>null};var window={interactionModel:[{id:'leaf',parentId:'group'}]};
  var zoomer={innerHTML:''};var localStorage={setItem:()=>{}};
@@ -167,7 +167,7 @@ func TestStudioMoveFailureAndReparentHistory(t *testing.T) {
 func TestStudioSegmentPreviewTransactions(t *testing.T) {
 	vm := goja.New()
 	script := `var srcEl={value:'original'},VIEWMODE='iso',edgeDrag=null,pinCi=null,undoStack=[],redoStack=[],requests=[],installs=[],issues=[];
- const DESIGN_MODE=false;var LANG='yaml',ORIGINAL='original',DRAFTKEY='test';
+ const DESIGN_MODE=false;var selectionSession=null,LANG='yaml',ORIGINAL='original',DRAFTKEY='test';
  function snapshot(){return srcEl.value;}function persistDraft(){}var document={body:{style:{}}};
  var localStorage={setItem:()=>{}},AbortController=function(){this.signal={};this.abort=()=>{this.signal.aborted=true;}};
  function setTimeout(){return 1;}function clearTimeout(){}function setDirty(){}function updateModel(){}function markRendered(){}

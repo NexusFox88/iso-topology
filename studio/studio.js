@@ -100,16 +100,16 @@ function restoreDraft(){
    edits is never touched — this is chrome only. */
 const I18N={
   en:{
-    properties:"Properties", source:"Source", inspector:"Inspector", export:"Export", add_node:"Add node", canvas_workspace:"Canvas", undo:"Undo (⌘Z)", redo:"Redo (⌘⇧Z)",
+    nodes:"Nodes", issues:"Issues", no_issues:"No issues in the current render.", properties:"Properties", source:"Source", inspector:"Inspector", export:"Export", add_node:"Add node", canvas_workspace:"Canvas", undo:"Undo (⌘Z)", redo:"Redo (⌘⇧Z)",
     canvas_title:"Your diagram", selection_empty:"Select a node or connection to edit its properties.", canvas_settings:"Canvas & background",
     guide_move:"Move around", guide_move_detail:"Drag empty canvas to pan. Scroll to zoom.", guide_edit:"Edit an object", guide_edit_detail:"Select to resize or change direction. Double-click for all settings.", guide_connect:"Connect nodes", guide_connect_detail:"Hover a node, then drag its connection handle to another node.",
     exp_project:"Project file", recompose:"Recompose", purpose:"Use", purpose_overview:"README overview", purpose_explanation:"Detailed explanation", purpose_deployment:"Deployment map",
-    brand_sub:"isometric diagrams as code", save_policy:"Saved locally", save_static:"Static preview · no file sync", save_pending:"Unsaved changes", save_busy:"Saving…", save_error:"Not saved", save_offline:"Renderer offline", close:"Close", source_editor:"Diagram source", lang_title:"Language · 语言",
+    brand_sub:"isometric diagrams as code", save_policy:"Auto-saved to file", save_static:"Static preview · no file sync", save_pending:"Unsaved changes", save_busy:"Saving…", save_error:"Not saved", save_offline:"Renderer offline", close:"Close", source_editor:"Diagram source", lang_title:"Language · 语言",
     stale:"showing last good render",
     exp_svg:"SVG image", t_exp_svg:"download exactly what the canvas shows (last good render if the source is broken)",
     exp_png:"PNG image · 2×", t_exp_png:"download the current render as PNG (2x)",
     exp_yaml:"Source file", t_exp_yaml:"download the current source file",
-    overwrite:"Save now", t_overwrite:"save the current source now; serve mode also saves automatically",
+    overwrite:"Save now", retry_save:"Retry save", file_sync_note:"Changes auto-save to this file. Save now forces an immediate write.", node_pages:"Open node pages ↗", t_original_svg:"Open the server SVG; use SVG download above for the current canvas.", t_overwrite:"write the current source to the bound file now",
     t_zoom_in:"zoom in (⌘+)", t_zoom_out:"zoom out (⌘−)", t_zoom_fit:"fit to window (⌘0)", t_zoom_reset:"reset to 100%",
     t_splitter:"drag to resize the editor",
     render:"Render", t_render:"Cmd/Ctrl+Enter",
@@ -145,16 +145,16 @@ const I18N={
     df_clear:"Clear", df_browse:"Browse…"
   },
   zh:{
-    properties:"属性", source:"源码", inspector:"检查器", export:"导出", add_node:"添加节点", canvas_workspace:"画布", undo:"撤销 (⌘Z)", redo:"重做 (⌘⇧Z)",
+    nodes:"节点", issues:"问题", no_issues:"当前图形未发现问题。", properties:"属性", source:"源码", inspector:"检查器", export:"导出", add_node:"添加节点", canvas_workspace:"画布", undo:"撤销 (⌘Z)", redo:"重做 (⌘⇧Z)",
     canvas_title:"图形设置", selection_empty:"选中节点或连线，即可编辑它的属性。", canvas_settings:"画布与背景",
     guide_move:"浏览画布", guide_move_detail:"拖动空白区域平移，滚轮缩放。", guide_edit:"编辑对象", guide_edit_detail:"选中后调整尺寸或方向，双击打开全部设置。", guide_connect:"连接节点", guide_connect_detail:"悬停节点，将连线手柄拖到另一个节点。",
     exp_project:"项目文件", recompose:"重新构图", purpose:"用途", purpose_overview:"README 概览", purpose_explanation:"详细说明", purpose_deployment:"部署视图",
-    brand_sub:"代码即等距架构图", save_policy:"已保存到本地", save_static:"静态预览 · 不同步文件", save_pending:"有未保存的修改", save_busy:"保存中…", save_error:"未保存", save_offline:"渲染器离线", close:"关闭", source_editor:"图形源码", lang_title:"Language · 语言",
+    brand_sub:"代码即等距架构图", save_policy:"已自动保存到文件", save_static:"静态预览 · 不同步文件", save_pending:"有未保存的修改", save_busy:"保存中…", save_error:"未保存", save_offline:"渲染器离线", close:"关闭", source_editor:"图形源码", lang_title:"Language · 语言",
     stale:"显示上一次成功的渲染",
     exp_svg:"SVG image", t_exp_svg:"下载画布当前所见(源码出错时为上次成功的渲染)",
     exp_png:"PNG image · 2×", t_exp_png:"以 PNG 下载当前渲染(2 倍)",
     exp_yaml:"源码文件", t_exp_yaml:"下载当前格式的源码",
-    overwrite:"立即保存", t_overwrite:"立即保存当前源码；serve 模式也会自动保存",
+    overwrite:"立即保存", retry_save:"重试保存", file_sync_note:"修改会自动保存到此文件；立即保存可手动触发写入。", node_pages:"打开独立节点浏览页 ↗", t_original_svg:"打开服务器提供的 SVG；下载当前画布请用上方 SVG 导出。", t_overwrite:"立即将当前源码写入绑定文件",
     t_zoom_in:"放大 (⌘+)", t_zoom_out:"缩小 (⌘−)", t_zoom_fit:"适应窗口 (⌘0)", t_zoom_reset:"重置为 100%",
     t_splitter:"拖动以调整编辑器宽度",
     render:"渲染", t_render:"Cmd/Ctrl+Enter",
@@ -728,6 +728,7 @@ window.addEventListener('mouseup',async ev=>{
 },true);
 
 async function commitConnection(fromId,fromAnchor,toId,toAnchor){
+  if(selectionSession&&!await selectionSession.flush())return false;
   if(!serverOK)return false;
   try{
     let url='/api/op?op=add-edge&from='+encodeURIComponent(fromId)+'&to='+encodeURIComponent(toId)+'&format='+encodeURIComponent(LANG);
@@ -1023,6 +1024,7 @@ const SNAP_STEP=40;   // one grid cell (world units)
 // delta to every id atomically in ONE round-trip (/api/move&ids=…), so the
 // batch is a single UNDO step and can never half-apply.
 async function commitMove(kind,key,dwx,dwy,dropX,dropY,wp,ids){
+  if(selectionSession&&!await selectionSession.flush())return false;
   if(!serverOK) return false;
   const snapEl=document.getElementById('snap');
   const snap=(kind==='node' && snapEl && snapEl.checked) ? SNAP_STEP : 0;
@@ -1094,6 +1096,7 @@ document.getElementById('ctxdup').addEventListener('click',()=>{ if(ctxTarget) o
 document.getElementById('ctxdel').addEventListener('click',()=>{ if(ctxTarget) opCommit('delete',ctxTarget); });
 // Structural op (delete/duplicate): same write-back shape as commitMove.
 async function opCommit(op,t){
+  if(selectionSession&&!await selectionSession.flush())return;
   hideCtx();
   if(!serverOK) return;
   try{
@@ -1128,6 +1131,7 @@ function deletePinned(){
 // succeeded — a mid-batch failure discards the whole batch (and its undo
 // entry), so a partial delete can never be persisted or auto-saved.
 async function deleteSelection(ids){
+  if(selectionSession&&!await selectionSession.flush())return;
   if(!serverOK||!ids.length) return;
   let cur=srcEl.value, data=null;
   try{
@@ -1161,6 +1165,7 @@ function refreshHistoryControls(){
 }
 let workspaceAdding=false;
 async function addWorkspaceNode(){
+  if(selectionSession&&!await selectionSession.flush())return;
   if(workspaceAdding||!serverOK)return;
   const button=document.getElementById('add-node'),before=new Set((window.interactionModel||[]).map(p=>p.id));
   workspaceAdding=true;button.disabled=true;
@@ -1180,8 +1185,10 @@ function applyHistory(v){
   persistDraft();
   buildMap(); paint(pinnedRange()); if(serverOK) rerender();
 }
-function undo(){ cancelSegmentDrag();if(!undoStack.length) return; redoStack.push(snapshot()); applyHistory(undoStack.pop()); if(typeof refreshHistoryControls==='function')refreshHistoryControls(); }
-function redo(){ cancelSegmentDrag();if(!redoStack.length) return; undoStack.push(snapshot()); applyHistory(redoStack.pop()); if(typeof refreshHistoryControls==='function')refreshHistoryControls(); }
+function undo(){
+  selectionSession?.cancel(); cancelSegmentDrag();if(!undoStack.length) return; redoStack.push(snapshot()); applyHistory(undoStack.pop()); if(typeof refreshHistoryControls==='function')refreshHistoryControls(); }
+function redo(){
+  selectionSession?.cancel(); cancelSegmentDrag();if(!redoStack.length) return; undoStack.push(snapshot()); applyHistory(redoStack.pop()); if(typeof refreshHistoryControls==='function')refreshHistoryControls(); }
 function qpFor(t){
   if(t.kind==='node') return 'kind=node&id='+encodeURIComponent(t.key);
   if(t.kind==='edge') return 'kind=edge&ci='+t.key;
@@ -1570,6 +1577,7 @@ function boolHTML(f,id,key,orig){
   return '<input class="df-bool" type="checkbox" id="'+id+'" data-key="'+key+'" data-orig="'+orig+'"'+on+'>';
 }
 async function openDetail(t){
+  if(selectionSession&&!await selectionSession.flush())return;
   hideCtx();
   if(!serverOK) return;
   const qp = qpFor(t), generation=++detailGeneration;
@@ -1682,15 +1690,30 @@ async function applyDetail(){
 }
 // Selection exposes the existing source-preserving edit contract directly.
 // A response may only commit against the exact source and selection requested.
-let selectionVersion=0;
+let selectionVersion=0,selectionSession=null;
 const selectionEditor=document.getElementById('selection-editor');
 function selectedTarget(){return pinId?{kind:'node',key:pinId.replace(/~\d+$/,'')}:(pinCi!=null?{kind:'edge',key:String(pinCi)}:null);}
 function sameTarget(a,b){return a&&b&&a.kind===b.kind&&a.key===b.key;}
 async function refreshSelectionEditor(){
+  // Re-selecting the same current object must not destroy a live field/caret.
+  if(selectionSession?.current()&&selectionSession.lang===UILANG&&sameTarget(selectionSession.target,selectedTarget())&&selectionSession.form.isConnected)return;
+  const version=++selectionVersion,previous=selectionSession;
+  // Finish a field edit before replacing its editor on a selection change.
+  // External source/undo changes invalidate the session instead of rebasing it.
+  if(previous){
+    const accepted=await previous.flush();
+    if(version!==selectionVersion)return;
+    if(!accepted&&previous.current()){
+      pinId=previous.target.kind==='node'?previous.target.key:null;pinCi=previous.target.kind==='edge'?Number(previous.target.key):null;
+      glowOnly(pinId);glowEdge(pinCi);return;
+    }
+  }
+  if(version!==selectionVersion)return;
+  selectionSession=null;
   // Undo or a source edit can remove the currently inspected object.
   if(pinId&&!zoomer.querySelector('g[data-part-id="'+CSS.escape(pinId)+'"]'))pinId=null;
   if(pinCi!=null&&!zoomer.querySelector('path[data-connector="'+CSS.escape(String(pinCi))+'"]'))pinCi=null;
-  const version=++selectionVersion,t=selectedTarget();
+  const t=selectedTarget();
   zoomer.querySelectorAll('.seg-handle').forEach(h=>h.remove());
   if(!selectionEditor)return;
   selectionEditor.replaceChildren();selectionEditor.hidden=!t||!serverOK;
@@ -1704,7 +1727,7 @@ async function refreshSelectionEditor(){
   const mark=document.createElement('span');mark.className='object-mark';mark.setAttribute('aria-hidden','true');
   mark.innerHTML=t.kind==='node'?'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></svg>':'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="5" height="5" rx="1"/><rect x="16" y="16" width="5" height="5" rx="1"/><path d="M5.5 8v7a3 3 0 0 0 3 3H16"/></svg>';
   const identity=document.createElement('div');identity.className='object-identity';
-  const kind=document.createElement('span');kind.className='object-kind';kind.textContent=t.kind==='node'?(zh?'节点':'Node'):(zh?'连线':'Connection');identity.append(kind,heading);
+  const kind=document.createElement('span');kind.className='object-kind';kind.textContent=t.kind==='node'?(zh?'节点 ID':'Node ID'):(zh?'连线':'Connection');identity.append(kind,heading);
   header.append(mark,identity,details);selectionEditor.append(header);
   if(t.kind==='edge'){
     const path=zoomer.querySelector('path[data-connector="'+CSS.escape(t.key)+'"]');if(path)showSegHandles(path);
@@ -1730,7 +1753,7 @@ async function refreshSelectionEditor(){
     const pm=window.interactionModel?.find(p=>p.id===t.key);
     for(const key of keys){
       const f=fields.find(f=>f.key===key);if(!f)continue;
-      const label=document.createElement('label');if(key==='label'||key==='content.header')label.className='selection-name';label.textContent=key.startsWith('offset.')?(zh?'偏移 ':'Offset ')+key.slice(-1).toUpperCase():f.label;
+      const label=document.createElement('label');if(key==='label'||key==='content.header')label.className='selection-name';label.textContent=key===nameKey?(zh?'显示名称':'Display name'):key.startsWith('offset.')?(zh?'偏移 ':'Offset ')+key.slice(-1).toUpperCase():f.label;
       let input;
       if(key==='from'||key==='to'){
         input=document.createElement('select');
@@ -1743,35 +1766,90 @@ async function refreshSelectionEditor(){
       input.placeholder=effective!==''&&Number.isFinite(Number(effective))?String(Number(Number(effective).toFixed(3))):String(effective);
       label.append(input);fieldSection(key).append(label);
     }
-    const hint=document.createElement('p');hint.className='selection-hint';
-    hint.textContent=t.kind==='node'?(zh?'拖动节点调整位置；下方设置尺寸与相对偏移。':'Drag the node to move it. Set size and relative offsets below.'):(zh?'拖动线段手柄调整走线；起点 → 终点决定方向。':'Drag a segment handle to reroute. From → To sets the direction.');
-    selectionEditor.append(hint);
-    if(!form.elements.length){hint.textContent=zh?'此源格式的几何编辑请使用源码。':'Use the source editor for geometry changes in this format.';return;}
-    const apply=document.createElement('button');apply.type='submit';apply.textContent=zh?'应用':'Apply';apply.className='selection-apply';
-    const actions=document.createElement('div');actions.className='selection-actions';
-    const note=document.createElement('span');note.className='edit-note';note.textContent=zh?'更改可撤销':'Changes can be undone';actions.append(note,apply);form.append(actions);
-    form.onsubmit=async e=>{
-      e.preventDefault();if(!form.reportValidity())return;
-      const changes={};for(const input of form.elements){if(input.name&&input.value!==input.dataset.original)changes[input.name]=input.value;}
-      if(!Object.keys(changes).length)return;
-      if(srcEl.value!==source||!sameTarget(t,selectedTarget())){refreshSelectionEditor();return;}
-      form.inert=true;apply.disabled=true;apply.textContent=zh?'应用中…':'Applying…';
-      const frame=captureSceneFrame(), render=++renderVersion, projection=VIEWMODE;
-      try{
-        const r=await studioFetch('/api/edit?'+qpFor(t)+'&f='+encodeURIComponent(JSON.stringify(changes))+'&format='+encodeURIComponent(LANG)+projQS(),{method:'POST',body:source});
-        if(!r.ok)throw Error(await r.text());
-        const result=await r.json();
-        if(version!==selectionVersion||srcEl.value!==source||!sameTarget(t,selectedTarget())||render!==renderVersion||projection!==VIEWMODE)return;
-        if(!result.svg||typeof result.yaml!=='string')throw Error(L('render_failed'));
-        pushUndo();srcEl.value=result.yaml;setDirty(srcEl.value!==ORIGINAL);persistDraft();
-        updateModel(result);zoomer.innerHTML=result.svg;buildMap();paint(pinnedRange());wireHover();wireDrag();adaptStage();restoreSceneFrame(frame);markRendered();showIssues(result.issues||[]);
-      }catch(error){if(version===selectionVersion&&!error.stale){hint.textContent=String(error.message||error);form.inert=false;apply.disabled=false;apply.textContent=zh?'应用':'Apply';}}
+    if(!form.querySelector('input,select')){
+      const note=document.createElement('p');note.textContent=zh?'请在源码中编辑此对象。':'Edit this object in Source.';selectionEditor.append(note);return;
+    }
+    let baseSource=source,baseProjection=VIEWMODE,inFlight=null,debounce=null,locked=false,cancelled=false;
+    const controls=()=>[...form.querySelectorAll('input[name],select[name]')];
+    const changesNow=()=>Object.fromEntries(controls().filter(i=>i.value!==i.dataset.original).map(i=>[i.name,i.value]));
+    const feedback=document.createElement('div');feedback.className='edit-feedback';feedback.setAttribute('role','status');feedback.setAttribute('aria-live','polite');
+    const status=document.createElement('span');feedback.append(status);
+    const retry=document.createElement('button');retry.type='button';retry.hidden=true;retry.textContent=zh?'重试':'Retry';feedback.append(retry);
+    const revert=document.createElement('button');revert.type='button';revert.hidden=true;revert.textContent=zh?'取消修改':'Discard edit';feedback.append(revert);
+    const inform=(state,text)=>{feedback.dataset.state=state;status.textContent=text;retry.hidden=revert.hidden=state!=='error';};
+    inform('idle',zh?'编辑后自动更新':'Edits update automatically');
+    const dimensions=['geom.w','geom.d','geom.h'];
+    const currentDimension=key=>{const i=form.elements.namedItem(key);return Number(i?.value||i?.placeholder||0);};
+    const dimensionsSection=form.querySelector('[data-section="dimensions"]');
+    if(dimensionsSection&&dimensions.every(key=>form.elements.namedItem(key))){
+      const lock=document.createElement('button');lock.type='button';lock.className='ratio-lock';lock.setAttribute('aria-pressed','false');
+      lock.textContent=zh?'等比：关':'Ratio: off';lock.title=zh?'锁定宽、深、高的比例':'Keep width, depth and height in proportion';
+      lock.onclick=()=>{locked=!locked;lock.setAttribute('aria-pressed',String(locked));lock.textContent=zh?(locked?'等比：开':'等比：关'):(locked?'Ratio: on':'Ratio: off');};
+      dimensionsSection.querySelector('legend').append(lock);
+    }
+    for(const name of ['dimensions','position','stroke']){
+      const group=form.querySelector('[data-section="'+name+'"]');if(!group)continue;
+      const unit=document.createElement('span');unit.className='field-unit';
+      unit.textContent=name==='stroke'?'SVG px':(zh?'图表单位':'diagram units');
+      unit.title=name==='stroke'?(zh?'SVG 中的线宽；随画布缩放':'Stroke width in SVG coordinates; scales with the canvas'):(zh?'投影前的逻辑坐标，随视图缩放；不是屏幕像素':'Logical coordinates before projection; not screen pixels');
+      group.querySelector('legend').append(unit);
+    }
+    let ratioBase=Object.fromEntries(dimensions.map(k=>[k,currentDimension(k)]));
+    const commit=async()=>{
+      clearTimeout(debounce);
+      if(inFlight){await inFlight;return commit();}
+      if(cancelled)return true;
+      if(baseSource!==srcEl.value||baseProjection!==VIEWMODE){cancelled=true;return true;}
+      const changes=changesNow();if(!Object.keys(changes).length)return true;
+      if(!form.checkValidity()){
+        inform('error',zh?'数值无效，图形未更新':'Invalid value. Drawing unchanged.');return false;
+      }
+      const submitted=Object.fromEntries(controls().map(i=>[i.name,i.value]));
+      const frame=captureSceneFrame(),render=++renderVersion,requestSource=baseSource;
+      inform('busy',zh?'更新中…':'Updating…');
+      inFlight=(async()=>{
+        try{
+          const r=await studioFetch('/api/edit?'+qpFor(t)+'&f='+encodeURIComponent(JSON.stringify(changes))+'&format='+encodeURIComponent(LANG)+projQS(),{method:'POST',body:requestSource});
+          if(!r.ok)throw Error(await r.text());
+          const result=await r.json();
+          if(cancelled||srcEl.value!==requestSource||render!==renderVersion||baseProjection!==VIEWMODE){cancelled=true;return false;}
+          if(!result.svg||typeof result.yaml!=='string')throw Error(L('render_failed'));
+          pushUndo();srcEl.value=result.yaml;baseSource=result.yaml;setDirty(srcEl.value!==ORIGINAL);persistDraft();
+          // Keep the form (and its caret/newer values) alive during accepted redraws.
+          for(const input of controls())input.dataset.original=submitted[input.name];
+          updateModel(result);zoomer.innerHTML=result.svg;buildMap();paint(pinnedRange());wireHover();wireDrag(true);adaptStage();restoreSceneFrame(frame);markRendered();showIssues(result.issues||[]);
+          inform('saved',zh?'已更新':'Updated');return true;
+        }catch(error){
+          if(error.stale)cancelled=true;else inform('error',String(error.message||error));
+          return false;
+        }
+      })();
+      const ok=await inFlight;inFlight=null;
+      if(!ok)return false;
+      // New keystrokes arriving during rendering become the next serialized edit.
+      if(Object.keys(changesNow()).length)return commit();
+      return true;
     };
+    retry.onclick=commit;
+    revert.onclick=()=>{clearTimeout(debounce);for(const input of controls())input.value=input.dataset.original;inform('idle',zh?'修改已取消':'Edit discarded');};
+    selectionSession={target:t,form,lang:UILANG,current:()=>!cancelled&&baseSource===srcEl.value&&baseProjection===VIEWMODE,cancel:()=>{cancelled=true;clearTimeout(debounce);},flush:commit,pending:()=>!cancelled&&(!!inFlight||Object.keys(changesNow()).length>0)};
+    form.addEventListener('input',e=>{
+      const input=e.target;
+      if(locked&&dimensions.includes(input.name)&&input.value!==''&&input.validity.valid){
+        const old=ratioBase[input.name],value=Number(input.value);
+        if(old>0&&value>0)for(const key of dimensions)if(key!==input.name)form.elements.namedItem(key).value=String(Number((ratioBase[key]*value/old).toFixed(4)));
+      }
+      ratioBase=Object.fromEntries(dimensions.map(k=>[k,currentDimension(k)]));
+      inform('pending',zh?'等待更新…':'Pending update…');clearTimeout(debounce);debounce=setTimeout(commit,300);
+    });
+    form.addEventListener('change',()=>{clearTimeout(debounce);commit();});
+    form.onsubmit=e=>{e.preventDefault();return commit();};
+    form.append(feedback);
     selectionEditor.append(form);
   }catch(error){if(version===selectionVersion&&!error.stale){const p=document.createElement('p');p.textContent=String(error.message||error);selectionEditor.append(p);}}
 }
 
-function wireDrag(){
+function wireDrag(preserveInspector=false){
   zoomer.querySelectorAll('path[data-edge-hit]').forEach(p=>p.remove());
   // Attach unconditionally — probe() may not have resolved at first
   // paint; commitMove() guards on serverOK at drop time instead.
@@ -1890,7 +1968,8 @@ function wireDrag(){
   // every re-render funnels through wireDrag — re-apply (and prune) the
   // multi-selection highlight onto the freshly replaced SVG elements.
   pruneSelection();
-  refreshSelectionEditor();
+  if(!preserveInspector)refreshSelectionEditor();
+  refreshNodeList();
   glowOnly(pinId);glowEdge(pinCi);
 }
 
@@ -2140,7 +2219,7 @@ function fitView(){
   const w=parseFloat(svg.getAttribute('width'))||svg.viewBox.baseVal.width;
   const h=parseFloat(svg.getAttribute('height'))||svg.viewBox.baseVal.height;
   if(!w||!h) return;
-  const s=Math.min((r.width-72)/w,(r.height-72)/h);
+  const s=Math.min((r.width-32)/w,(r.height-32)/h);
   scale=Math.min(4,Math.max(0.2,s));
   panX=w*(1-scale)/2; panY=h*(1-scale)/2;
   apply();
@@ -2251,16 +2330,50 @@ function adaptStage(){
   if(!rgb){st.style.removeProperty('--stage-bg');st.style.removeProperty('--stage-dot');return;}
   const lum=(0.2126*rgb[0]+0.7152*rgb[1]+0.0722*rgb[2])/255;
   if(lum<0.45){
-    const mix=rgb.map(v=>Math.round(v*0.82));
+    const mix=rgb;
     st.style.setProperty('--stage-bg','rgb('+mix.join(',')+')');
     st.style.setProperty('--stage-dot','rgba(255,255,255,.07)');
   }else{
-    const mix=rgb.map(v=>Math.round(v*0.96));
+    const mix=rgb;
     st.style.setProperty('--stage-bg','rgb('+mix.join(',')+')');
     st.style.setProperty('--stage-dot','rgba(15,23,42,.08)');
   }
 }
 
+// Object navigation uses the rendered identity, never guessed source offsets.
+function refreshNodeList(){
+  const list=document.getElementById('node-list');if(!list)return;
+  const search=document.getElementById('node-filter');search.placeholder=UILANG==='zh'?'按名称或 ID 查找':'Find by name or ID';
+  const query=search.value.trim().toLowerCase();list.replaceChildren();
+  const seen=new Set();
+  for(const g of zoomer.querySelectorAll('g[data-part-id]')){
+    const id=baseId(g);if(seen.has(id))continue;seen.add(id);
+    const text=[...g.querySelectorAll('text')].filter(t=>t.closest('g[data-part-id]')===g).map(t=>t.textContent).join(' ').trim()||id;
+    if(!(id+' '+text).toLowerCase().includes(query))continue;
+    const button=document.createElement('button');button.type='button';button.className='node-row';button.dataset.node=id;
+    button.setAttribute('aria-current',String(pinId===id));
+    const name=document.createElement('span');name.textContent=text;
+    const key=document.createElement('code');key.textContent=id;button.append(name,key);
+    button.onclick=()=>focusObject({kind:'node',key:id});list.append(button);
+  }
+  if(!list.children.length){const p=document.createElement('p');p.textContent=UILANG==='zh'?'没有匹配的节点':'No matching nodes';list.append(p);}
+}
+async function focusObject(target){
+  if(selectionSession&&!await selectionSession.flush()){showWorkspacePane('properties');return;}
+  pinId=target.kind==='node'?target.key:null;pinCi=target.kind==='edge'?Number(target.key):null;
+  showWorkspacePane('properties');await refreshSelectionEditor();glowOnly(pinId);glowEdge(pinCi);paint(pinnedRange());
+  const el=pinId?zoomer.querySelector('g[data-part-id="'+CSS.escape(pinId)+'"]'):zoomer.querySelector('path[data-connector="'+pinCi+'"]');
+  if(el){const v=viewport.getBoundingClientRect(),r=el.getBoundingClientRect();panX+=v.left+v.width/2-r.left-r.width/2;panY+=v.top+v.height/2-r.top-r.height/2;apply();}
+}
+function issueTarget(path){
+  if(!path||path==='$')return null;
+  // Connector indices use the same authored order as the rendered hit regions.
+  const edge=String(path).match(/connectors\[(\d+)\]/);
+  if(edge&&zoomer.querySelector('path[data-connector="'+edge[1]+'"]'))return {kind:'edge',key:edge[1]};
+  const ids=(window.interactionModel||[]).map(p=>p.id).sort((a,b)=>b.length-a.length);
+  for(const id of ids)if(String(path).split(/[.\[\]"']/).includes(id))return {kind:'node',key:id};
+  return null;
+}
 /* ── issues → source navigation ─────────────────────────────────── */
 function pathToLine(path){
   const segs=String(path||'').replace(/\[(\d+)\]/g,'.$1').split('.').filter(Boolean);
@@ -2320,6 +2433,7 @@ function updateSavePolicy(){
   const key=!location.protocol.startsWith('http')?"save_static":!serverOK?"save_offline":
     ({saved:"save_policy",pending:"save_pending",saving:"save_busy",error:"save_error"}[saveState]);
   el.textContent=L(key); el.dataset.state=serverOK?saveState:"offline";
+  const retry=document.getElementById('save-retry');if(retry)retry.hidden=saveState!=='error'||!serverOK;
   el.title=saveMessage || (serverOK?L('t_autosaved')+' · '+PATH:L('t_static'));
 
 }
@@ -2346,7 +2460,8 @@ async function probe(){
 // the editor holds is never rewritten, so toggling back is lossless.
 let VIEWMODE=isTopView()?'top':'iso',renderVersion=0;
 function projQS(){ return '&projection='+VIEWMODE; }
-function toggleView(){
+async function toggleView(){
+  if(selectionSession&&!await selectionSession.flush())return;
   designRevision++;
   cancelSegmentDrag();
   VIEWMODE = VIEWMODE==='top' ? 'iso' : 'top';
@@ -2394,14 +2509,26 @@ function showIssues(list){
   panel.hidden=!list.length;
   document.getElementById('issues-summary').textContent=UILANG==='zh'?('检查结果 · '+errors+' 个错误 / '+warnings+' 个提醒'):('Review · '+errors+' error'+(errors===1?'':'s')+' / '+warnings+' warning'+(warnings===1?'':'s'));
   panel.classList.toggle('has-errors',errors>0);
-  if(errors){panel.open=true;setPanel(true,false);}
+  const review=document.getElementById('review-status');
+  review.textContent=errors?(UILANG==='zh'?errors+' 个错误':errors+(errors===1?' error':' errors')):warnings?(UILANG==='zh'?warnings+' 个提醒':warnings+(warnings===1?' warning':' warnings')):(UILANG==='zh'?'无问题':'No issues');
+  review.dataset.state=errors?'error':warnings?'warning':'clear';
+  review.title=list.length?list[0].message:L('no_issues');
+  document.getElementById('issues-empty').hidden=!!list.length;
+  document.getElementById('issues-tab').textContent=L('issues')+(list.length?' · '+list.length:'');
+  if(errors){panel.open=true;showWorkspacePane('issues');}
   if(!list.length){el.classList.remove('show');el.innerHTML='';return;}
   el.classList.add('show');
-  el.innerHTML=list.map(i=>'<button type="button" class="'+(i.severity==='error'?'err':'warn')+'" data-path="'+esc(i.path||'')+'" title="'+esc(L('t_jump'))+'">'+
-    esc(i.severity+' '+(i.path||'')+' — '+i.message+(i.suggest?' (did you mean '+i.suggest+'?)':''))+'</button>').join('');
-  el.querySelectorAll('[data-path]').forEach(d=>{
-    d.addEventListener('click',()=>jumpToIssue(d.getAttribute('data-path')));
-  });
+  el.replaceChildren();
+  for(const issue of list){
+    const row=document.createElement('div');row.className='issue-row '+(issue.severity==='error'?'err':'warn');
+    const text=document.createElement('p');text.textContent=issue.message+(issue.suggest?' ('+issue.suggest+')':'');row.append(text);
+    const actions=document.createElement('div');actions.className='issue-actions';
+    const target=issueTarget(issue.path);
+    if(target){const locate=document.createElement('button');locate.type='button';locate.textContent=UILANG==='zh'?'定位对象':'Locate object';locate.onclick=()=>focusObject(target);actions.append(locate);}
+    const source=document.createElement('button');source.type='button';source.dataset.path=issue.path||'';
+    source.textContent=UILANG==='zh'?'查看源码':'View source';source.title=issue.path||'$';source.onclick=()=>jumpToIssue(issue.path);actions.append(source);
+    row.append(actions);el.append(row);
+  }
 }
 srcEl.addEventListener('input',()=>{
   designRevision++;
@@ -2424,7 +2551,7 @@ srcEl.addEventListener('input',()=>{
    comparing against it makes our own saves not read as external changes. */
 let lastSynced=ORIGINAL, lastTypeTime=0, syncing=false;
 async function syncTick(){
-  if(syncing || !serverOK || !location.protocol.startsWith('http')) return;
+  if(syncing || !serverOK || !location.protocol.startsWith('http') || selectionSession?.pending()) return;
   const cur=srcEl.value,curLayout=stateKey(),revision=designRevision;
   syncing=true;
   try{
@@ -2438,7 +2565,7 @@ async function syncTick(){
         if(DESIGN_MODE){const data=await r.json();lastSyncedLayout=savedLayout=JSON.stringify(data.layout_state);}
         setDirty(srcEl.value!==cur);
         if(!dirty){try{localStorage.removeItem(DRAFTKEY);}catch(_){}}
-        setStatus('ok',L('saved')+' '+nowTime(),L('t_autosaved'));
+        // Saving does not change the canvas render timestamp.
       }else{
         saveState='error'; saveMessage=(await r.text()).trim(); updateSavePolicy();
       } // Rejected saves leave the file untouched and the draft visible.
@@ -2558,12 +2685,14 @@ function updateToggleIcon(){
 }
 function showWorkspacePane(pane){
   workspacePane=pane;
-  for(const name of ['properties','source']){
+  for(const name of ['properties','source','nodes','issues']){
     const selected=name===pane,tab=document.getElementById(name+'-tab');
     tab.setAttribute('aria-selected',String(selected));tab.tabIndex=selected?0:-1;
     document.getElementById(name+'-content').hidden=!selected;
   }
   setPanel(true,true);
+  if(pane==='nodes')refreshNodeList();
+  if(pane==='issues')document.getElementById('issues-panel').open=true;
   renderPath();
   if(pane==='source'){paint(pinnedRange());const range=pinnedRange();if(range)scrollToLine(range[0]);}
 }
@@ -2575,13 +2704,18 @@ function updateWorkspaceAvailability(){
 document.querySelector('.inspector-tabs').addEventListener('keydown',e=>{
   if(e.target.getAttribute('role')!=='tab'||!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;
   e.preventDefault();
-  const pane=e.key==='Home'?'properties':e.key==='End'?'source':workspacePane==='source'?'properties':'source';
+  const panes=['properties','source','nodes','issues'],index=panes.indexOf(workspacePane);
+  const pane=panes[e.key==='Home'?0:e.key==='End'?3:(index+(e.key==='ArrowRight'?1:3))%4];
   showWorkspacePane(pane);document.getElementById(pane+'-tab').focus();
 });
 const exportMenu=document.getElementById('export-menu');
 document.addEventListener('pointerdown',e=>{if(!exportMenu.contains(e.target))exportMenu.open=false;});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&exportMenu.open){e.preventDefault();e.stopPropagation();exportMenu.open=false;exportMenu.querySelector('summary').focus();}});
 exportMenu.addEventListener('click',e=>{if(e.target.closest('button')&&!e.target.closest('button').disabled)exportMenu.open=false;});
+const fileMenu=document.getElementById('file-menu');
+document.addEventListener('pointerdown',e=>{if(!fileMenu.contains(e.target))fileMenu.open=false;});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&fileMenu.open){fileMenu.open=false;fileMenu.querySelector('summary').focus();}});
+fileMenu.addEventListener('click',e=>{if(e.target.closest('button')&&!e.target.closest('button').disabled)fileMenu.open=false;});
 function setPanel(open,save){
   panelOpen=open;
   if(!open&&sideEl.contains(document.activeElement))toggleBtn.focus();
@@ -2664,12 +2798,14 @@ function downloadBlob(blob,name){
   a.href=URL.createObjectURL(blob); a.download=name; a.click();
   setTimeout(()=>URL.revokeObjectURL(a.href),5000);
 }
-function exportSVG(){
+async function exportSVG(){
+  if(selectionSession&&!await selectionSession.flush()){showWorkspacePane('properties');return;}
   if(!designIsCurrent())return;
   const sv=currentSVG(); if(!sv) return;
   downloadBlob(new Blob([sv],{type:'image/svg+xml'}),exportName('svg'));
 }
-function exportPNG(){
+async function exportPNG(){
+  if(selectionSession&&!await selectionSession.flush()){showWorkspacePane('properties');return;}
   if(!designIsCurrent())return;
   const sv=currentSVG(); if(!sv) return;
   const url=URL.createObjectURL(new Blob([sv],{type:'image/svg+xml'}));
@@ -2685,7 +2821,8 @@ function exportPNG(){
 }
 
 /* ── misc ───────────────────────────────────────────────────────── */
-function downloadCopy(){
+async function downloadCopy(){
+  if(selectionSession&&!await selectionSession.flush()){showWorkspacePane('properties');return;}
   if(DESIGN_MODE){downloadBlob(new Blob([srcEl.value],{type:'text/plain'}),FILENAME.replace(/\.isotopo\.json$/i,'')+'.'+LANG);return;}
   const blob=new Blob([srcEl.value],{type:'text/plain'});
   const a=document.createElement('a');
@@ -2698,6 +2835,7 @@ function downloadCopy(){
 // baseline (so the dirty flag clears and "revert" reverts to it) and the local
 // draft is dropped. The server parse-guards, so a broken doc never clobbers.
 async function overwriteFile(){
+  if(selectionSession&&!await selectionSession.flush())return;
   if(!serverOK){ setStatus('err',L('offline'),L('t_offline_write')); return; }
   if(syncing) return;
   if(DESIGN_MODE&&!designIsCurrent()){await rerender();if(!designIsCurrent())return;}
@@ -2711,7 +2849,7 @@ async function overwriteFile(){
     if(DESIGN_MODE){const data=await r.json();lastSyncedLayout=savedLayout=JSON.stringify(data.layout_state);}
     setDirty(srcEl.value!==cur);
     if(!dirty){try{localStorage.removeItem(DRAFTKEY);}catch(_){}}
-    setStatus('ok',L('saved')+' '+nowTime(),L('wrote')+' '+PATH);
+    // Persistence is reported by the file indicator, independently of rendering.
   }catch(e){ saveState='error'; saveMessage=String(e); updateSavePolicy(); setStatus('err',L('save_failed'),String(e)); }
   finally{ syncing=false; if(btn){ btn.disabled=false; btn.textContent=prev||L('overwrite'); } }
 }
@@ -2749,7 +2887,8 @@ if(location.hash.indexOf('#src=')===0){
     if(serverOK) rerender();
   }).catch(()=>{});
 }
-function downloadProject(){
+async function downloadProject(){
+  if(selectionSession&&!await selectionSession.flush()){showWorkspacePane('properties');return;}
  if(!DESIGN_MODE||!designIsCurrent())return;
  downloadBlob(new Blob([JSON.stringify({version:1,format:LANG,source:srcEl.value,layout_state:layoutState},null,2)],{type:'application/json'}),FILENAME);
 }
