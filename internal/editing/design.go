@@ -23,6 +23,7 @@ type DesignOptions struct {
 	Width    float64             `json:"width,omitempty"`
 }
 type DesignResult struct {
+	defects    quality.VisualDefects    // immutable acceptance baseline for local edits
 	document   *model.Document          // request-owned geometry for edits; never serialized into source
 	State      layout.LayoutState       `json:"layout_state"`
 	Movement   float64                  `json:"movement"`
@@ -49,6 +50,13 @@ type designCandidate struct {
 // using actual routed output, and returns one consistent drawing/report pair.
 // It never writes automatic positions or presentation defaults into the source.
 func DesignScene(doc *model.Document, opts DesignOptions, evaluate func(*model.Document) (render.SceneResult, diagnostics.RenderReport)) (DesignResult, error) {
+	return DesignSceneForEdit(doc, opts, evaluate, nil)
+}
+
+// DesignSceneForEdit can retain an established advanced composition when the
+// submitted edit introduces no new visual defect. It still renders and checks
+// the full result; insertion repair remains available for regressions.
+func DesignSceneForEdit(doc *model.Document, opts DesignOptions, evaluate func(*model.Document) (render.SceneResult, diagnostics.RenderReport), accepted *DesignResult) (DesignResult, error) {
 	if doc == nil || doc.Scene() == nil {
 		return DesignResult{}, fmt.Errorf("design requires one scene")
 	}
@@ -114,6 +122,18 @@ func DesignScene(doc *model.Document, opts DesignOptions, evaluate func(*model.D
 			cols       int
 			gap        float64
 		}{{"authored", "", 0, 0}, {"flow", "auto", 0, baseGap}, {"flow-open", "auto", 0, math.Max(2, baseGap)}, {"grid", "grid", int(math.Ceil(math.Sqrt(float64(len(root.Parts))))), baseGap}, {"grid-narrow", "grid", 2, baseGap}}
+		if scene.HasModelAppearance(root) {
+			specs = append(specs, struct {
+				name, mode string
+				cols       int
+				gap        float64
+			}{"model-graph", "", 0, 0},
+				struct {
+					name, mode string
+					cols       int
+					gap        float64
+				}{"model-graph-open", "auto", 0, math.Max(2, baseGap)})
+		}
 		grouped := false
 		for _, p := range root.Parts {
 			if p != nil && len(p.Parts) > 0 {
@@ -149,6 +169,12 @@ func DesignScene(doc *model.Document, opts DesignOptions, evaluate func(*model.D
 			cols       int
 			gap        float64
 		}{{"stable", "", 0, 0}}, specs...)
+		if scene.HasModelAppearance(root) {
+			// Local edits in an established advanced-appearance project retain
+			// its composition. Stabilization and insertion repair still run;
+			// exhaustive whole-scene alternatives belong to explicit Reflow.
+			specs = specs[:1]
+		}
 	}
 	// Typography is a presentation candidate, never an unconditional resize.
 	// Only add the second set when measured geometry differs.
@@ -161,6 +187,7 @@ func DesignScene(doc *model.Document, opts DesignOptions, evaluate func(*model.D
 		}
 	}
 	var best *designCandidate
+	var renderFailure error
 	var baseline quality.VisualDefects
 	extra := 0
 	for _, spec := range specs {
@@ -188,7 +215,12 @@ func DesignScene(doc *model.Document, opts DesignOptions, evaluate func(*model.D
 			candidate.Scene().Layout = &lay
 		}
 		// Resolve once. Rendering and diagnostics consume this exact chosen geometry.
-		resolved := layout.ResolvedLayout(candidate.Scene(), candidate.Canvas)
+		var resolved *model.Node
+		if strings.HasPrefix(name, "model-graph") {
+			resolved = layout.ResolvedModelGraph(candidate.Scene(), candidate.Canvas)
+		} else {
+			resolved = layout.ResolvedLayout(candidate.Scene(), candidate.Canvas)
+		}
 		if name == "stable" {
 			layout.StabilizeLayout(resolved, root, *opts.Previous)
 		}
@@ -200,8 +232,14 @@ func DesignScene(doc *model.Document, opts DesignOptions, evaluate func(*model.D
 			}
 		}
 		drawn, report := evaluate(candidate)
+		if len(drawn.Errors) > 0 {
+			if renderFailure == nil {
+				renderFailure = fmt.Errorf("design render failed: %s", drawn.Errors[0].Message)
+			}
+			continue
+		}
 		space := observeDesignOutput(drawn, &report, width)
-		defects := diagnostics.SceneVisualDefects(candidate.Scene(), candidate.Theme, candidate.Canvas)
+		defects := diagnostics.SceneVisualDefectsObserved(candidate.Scene(), candidate.Theme, candidate.Canvas, &drawn)
 		state := layout.CaptureLayoutState(resolved)
 		movement := 0.0
 		if opts.Previous != nil && !opts.Reflow {
@@ -212,7 +250,7 @@ func DesignScene(doc *model.Document, opts DesignOptions, evaluate func(*model.D
 			presentation = "whole-words"
 		}
 		current := &designCandidate{presentation: presentation, name: spec.name, doc: candidate, scene: drawn, report: report, defects: defects, state: state, movement: movement, space: space}
-		if spec.name == "stable" {
+		if spec.name == "stable" && !(accepted != nil && scene.HasModelAppearance(root) && accepted.defects != nil && defects.NoWorseThan(accepted.defects)) {
 			var count int
 			current, count = refineDesignInsertions(current, base, opts.Previous, width, evaluate)
 			extra += count
@@ -231,6 +269,9 @@ func DesignScene(doc *model.Document, opts DesignOptions, evaluate func(*model.D
 			best = current
 		}
 	}
+	if best == nil {
+		return DesignResult{}, renderFailure
+	}
 	if !opts.Reflow && strings.TrimPrefix(best.name, "readable-") != "stable" && best.name != "stable-refined" {
 		best, extra = refineDesignInsertions(best, base, opts.Previous, width, evaluate)
 	}
@@ -242,7 +283,7 @@ func DesignScene(doc *model.Document, opts DesignOptions, evaluate func(*model.D
 	if doc.Theme != nil {
 		profile = "authored"
 	}
-	return DesignResult{document: best.doc, State: best.state, Movement: best.movement, Scene: best.scene, Report: best.report, Candidate: best.name, Candidates: len(specs) + extra, Profile: profile, Issues: diagnostics.Validate(best.doc)}, nil
+	return DesignResult{defects: best.defects, document: best.doc, State: best.state, Movement: best.movement, Scene: best.scene, Report: best.report, Candidate: best.name, Candidates: len(specs) + extra, Profile: profile, Issues: diagnostics.Validate(best.doc)}, nil
 }
 
 func designBetter(a, b *designCandidate, width float64) bool {
@@ -264,6 +305,22 @@ func designBetter(a, b *designCandidate, width float64) bool {
 	}
 	if av, bv := captionHits(a), captionHits(b); av != bv {
 		return av < bv
+	}
+	// The advanced-appearance workflow needs this extra ranking criterion.
+	// Keep ordinary diagrams on the pre-integration ordering.
+	blockedLabels := func(c *designCandidate) int {
+		n := 0
+		for k := range c.defects {
+			if k.Kind == "connector-label-blocked" || k.Kind == "connector-label-missing" {
+				n++
+			}
+		}
+		return n
+	}
+	if a.doc != nil && b.doc != nil && scene.HasModelAppearance(a.doc.Scene()) && scene.HasModelAppearance(b.doc.Scene()) {
+		if av, bv := blockedLabels(a), blockedLabels(b); av != bv {
+			return av < bv
+		}
 	}
 	if math.Abs(a.movement-b.movement) > .01 {
 		return a.movement < b.movement
@@ -362,6 +419,7 @@ func designDefaults(doc *model.Document, preserveWords bool) *model.Document {
 				n.Content = &c
 			}
 			copyStyles(n.Parts)
+			n.Connectors = scene.ModelConnectors(n)
 			for _, c := range n.Connectors {
 				if c != nil && c.Arrow == "" {
 					c.Arrow = "triangle"
@@ -386,6 +444,17 @@ func designDefaults(doc *model.Document, preserveWords bool) *model.Document {
 }
 
 // Preview projects the already chosen design; toggling view cannot recompose it.
+// PreviewDesignObserved reuses the submitted isometric drawing for internal
+// consumers that retain detailed observations. Public Preview keeps its existing
+// lightweight observation contract; alternate projections still render normally.
+func PreviewDesignObserved(r DesignResult, projection string) render.SceneResult {
+	if r.document != nil && r.Scene.SVG != "" && projection == "iso" &&
+		(r.document.Canvas == nil || r.document.Canvas.Projection != "top") {
+		return r.Scene
+	}
+	return r.Preview(projection)
+}
+
 func (r DesignResult) Preview(projection string) render.SceneResult {
 	if r.document == nil || projection == "" {
 		return r.Scene

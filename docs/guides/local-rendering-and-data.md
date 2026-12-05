@@ -34,7 +34,7 @@ isotopo render architecture.yaml ./out
 
 Core SVG rendering does not require a browser. [PNG snapshots](../getting-started/05-publishing.md) require a supported external rasterizer, and PDF conversion uses external tooling. Fonts and the destination SVG viewer can affect appearance, so check the actual output you plan to deliver.
 
-The hosted playground is an installation-free trial, not a guaranteed offline-installed application. Its initial compressed engine download is approximately 9 MB, and it supports YAML up to 40 nodes / 64 KiB. Do not rely on a browser cache as an offline deployment contract.
+The hosted playground is an installation-free trial, not a guaranteed offline-installed application. Its initial compressed engine download is approximately 9 MB, and it supports YAML up to 40 nodes / 2 MiB. Do not rely on a browser cache as an offline deployment contract.
 
 ## What should I retain or share?
 

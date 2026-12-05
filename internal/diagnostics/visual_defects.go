@@ -7,12 +7,19 @@ import (
 	"github.com/NexusFox88/iso-topology/internal/quality"
 	"github.com/NexusFox88/iso-topology/internal/render"
 	"github.com/NexusFox88/iso-topology/internal/routing"
+	scenepkg "github.com/NexusFox88/iso-topology/internal/scene"
 )
 
 // SceneVisualDefects observes the current evaluator's supported geometry. It
 // is a conservative candidate gate, not a proof of arbitrary 3-D visibility.
 // Keep defect identity and severity so fixing one pair cannot buy a new pair.
 func SceneVisualDefects(n *model.Node, theme *model.Theme, canvas *model.Canvas) quality.VisualDefects {
+	return SceneVisualDefectsObserved(n, theme, canvas, nil)
+}
+
+// SceneVisualDefectsObserved reuses a detailed render of exactly this scene.
+// It never changes routes or omits checks; callers own the observation.
+func SceneVisualDefectsObserved(n *model.Node, theme *model.Theme, canvas *model.Canvas, observed *render.SceneResult) quality.VisualDefects {
 	if canvas != nil && canvas.Projection == "top" {
 		// The top projection uses its own router. Testing its moves against
 		// iso routes could accept a crossing the user actually sees in plan.
@@ -25,8 +32,7 @@ func SceneVisualDefects(n *model.Node, theme *model.Theme, canvas *model.Canvas)
 		}
 		return d
 	}
-	var observed *render.SceneResult
-	if n != nil && len(n.Connectors) >= 2 {
+	if observed == nil && n != nil && len(n.Connectors) >= 2 {
 		s := render.RenderSceneObserved(&model.Document{Nodes: map[string]*model.Node{"scene": n}, Theme: theme, Canvas: canvas}, true)
 		observed = &s
 	}
@@ -39,7 +45,7 @@ func SceneVisualDefects(n *model.Node, theme *model.Theme, canvas *model.Canvas)
 	for k, v := range GroupRouteDefects(n, theme, canvas, observed) {
 		d[k] = v
 	}
-	evaluateIsoWithDefects(n, theme, canvas, RouteSourceCollector, d)
+	evaluateIsoObserved(n, theme, canvas, RouteSourceCollector, d, observed)
 	AddContentFitDefects(d, contentFitsInNode(n, theme, canvas, "scene"))
 	for _, issue := range labelOcclusionComposite(n, theme, canvas, "scene") {
 		d.Add(quality.VisualDefect{Kind: "label", A: issue.Path, B: issue.Message})
@@ -71,7 +77,7 @@ func connectorLabelDefectsObserved(n *model.Node, theme *model.Theme, canvas *mo
 		size = 10
 	}
 	measured := map[int]bool{}
-	for i, c := range n.Connectors {
+	for i, c := range scenepkg.ModelConnectors(n) {
 		if c != nil && c.LabelFontFamily != "" && strings.TrimSpace(c.Label) != "" && routing.LayoutConnectorText(c, size).Font != nil {
 			measured[i] = true
 		}

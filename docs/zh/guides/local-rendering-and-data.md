@@ -34,7 +34,7 @@ isotopo render architecture.yaml ./out
 
 核心 SVG 渲染不要求浏览器。PNG snapshot 需要支持的外部栅格化工具，PDF 转换使用外部工具；字体与 SVG 查看器也可能影响显示。具体命令见[导出与发布](../../getting-started/05-publishing.md)。
 
-在线 playground 是免安装试用入口，不是承诺可离线安装的应用。首次压缩引擎下载约 9 MB，支持最多 40 个节点、64 KiB 的 YAML 图源；不能把浏览器缓存当作可靠离线部署方式。
+在线 playground 是免安装试用入口，不是承诺可离线安装的应用。首次压缩引擎下载约 9 MB，支持最多 40 个节点、2 MiB 的 YAML 图源；不能把浏览器缓存当作可靠离线部署方式。
 
 ## 编辑后留下什么，分享前检查什么？
 

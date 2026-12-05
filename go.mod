@@ -1,12 +1,13 @@
 module github.com/NexusFox88/iso-topology
 
-go 1.25
+go 1.25.0
 
 require (
 	github.com/dop251/goja v0.0.0-20240927123429-241b342198c2
 	github.com/go-text/typesetting v0.3.6-0.20260922200230-e8da365e472d
 	github.com/mazznoer/csscolorparser v0.1.5
 	github.com/rivo/uniseg v0.4.7
+	github.com/tetratelabs/wazero v1.12.0
 	golang.org/x/image v0.23.0
 	gopkg.in/yaml.v3 v3.0.1
 	oss.terrastruct.com/d2 v0.7.1
@@ -25,6 +26,7 @@ require (
 	github.com/yuin/goldmark v1.7.4 // indirect
 	golang.org/x/exp v0.0.0-20240909161429-701f63a606c0 // indirect
 	golang.org/x/net v0.35.0 // indirect
+	golang.org/x/sys v0.44.0 // indirect
 	golang.org/x/text v0.22.0 // indirect
 	golang.org/x/xerrors v0.0.0-20240903120638-7835f813f4da // indirect
 	oss.terrastruct.com/util-go v0.0.0-20250213174338-243d8661088a // indirect

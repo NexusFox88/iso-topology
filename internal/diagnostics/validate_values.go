@@ -147,14 +147,13 @@ func validatePart(p *model.CompositePart, path string, validShapes []string, iss
 // when the part id itself resolves (otherwise the id error already covers it),
 // so the agent never gets two errors for one bad ref.
 func checkAnchor(ref, path string, allIDs map[string]struct{}, issues *[]model.Issue) {
-	dot := strings.Index(ref, ".")
-	if dot < 0 {
+	id, suffix, explicit := model.SplitConnectorRef(ref)
+	if !explicit {
 		return
 	}
-	if _, ok := allIDs[ref[:dot]]; !ok {
+	if _, ok := allIDs[id]; !ok {
 		return
 	}
-	suffix := ref[dot+1:]
 	if model.Contains(model.AnchorNames, suffix) {
 		return
 	}
@@ -163,7 +162,7 @@ func checkAnchor(ref, path string, allIDs map[string]struct{}, issues *[]model.I
 		// shouldn't blank the whole diagram — surface it without killing render.
 		Severity: model.SeverityWarning,
 		Path:     path,
-		Message:  fmt.Sprintf("unknown anchor %q on %q — renders at top-mid; valid anchors: top/bottom/left/right/front/back (+ -mid), port-left/port-back/port-right/port-front", suffix, ref[:dot]),
+		Message:  fmt.Sprintf("unknown anchor %q on %q — renders at top-mid; valid anchors: top/bottom/left/right/front/back (+ -mid), port-left/port-back/port-right/port-front", suffix, id),
 		Suggest:  model.Nearest(suffix, model.AnchorNames),
 	})
 }

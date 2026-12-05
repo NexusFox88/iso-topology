@@ -35,6 +35,10 @@ func LayoutCell(n *model.Node, canvas *model.Canvas) float64 {
 // node, mutating part Offsets in place. Returned issues are advisory
 // for render callers (Validate surfaces the same issues to agents).
 func ApplyLayout(n *model.Node, canvas *model.Canvas) []model.Issue {
+	return applyLayout(n, canvas, false)
+}
+
+func applyLayout(n *model.Node, canvas *model.Canvas, modelAppearance bool) []model.Issue {
 	if n == nil || n.Shape != "composite" {
 		return nil
 	}
@@ -53,17 +57,25 @@ func ApplyLayout(n *model.Node, canvas *model.Canvas) []model.Issue {
 	if n.Layout != nil && n.Layout.Mode == "auto" {
 		for i, p := range n.Parts {
 			if p != nil && model.IsContainerShape(p.Shape) && len(p.Parts) > 0 {
-				solveContainer(p.Parts, p.Layout, p, cell, fmt.Sprintf("nodes.scene.parts[%d]", i), &issues, isoClearance, n.Connectors)
+				solveContainer(p.Parts, p.Layout, p, cell, fmt.Sprintf("nodes.scene.parts[%d]", i), &issues, isoClearance, n.Connectors, modelAppearance)
 				p.Layout = nil
 			}
 		}
-		arrangeScopedGraph(n.Parts, n.Connectors, n.Layout, cell, "nodes.scene", &issues)
+		connectors := n.Connectors
+		if modelAppearance {
+			connectors = scopeConnectors(n.Parts, n.Connectors)
+		}
+		if modelAppearance {
+			arrangeModelGraph(n.Parts, connectors, n.Layout, cell, "nodes.scene", &issues)
+		} else {
+			arrangeScopedGraph(n.Parts, connectors, n.Layout, cell, "nodes.scene", &issues)
+		}
 
 		checkSiblingOverlaps(n.Parts, "nodes.scene", &issues)
 		n.Layout = nil
 		return issues
 	}
-	solveContainer(n.Parts, n.Layout, nil, cell, "nodes.scene", &issues, isoClearance, n.Connectors)
+	solveContainer(n.Parts, n.Layout, nil, cell, "nodes.scene", &issues, isoClearance, n.Connectors, modelAppearance)
 	n.Layout = nil
 	return issues
 }
@@ -104,10 +116,7 @@ func arrangeAuto(parts []*model.CompositePart, conns []*model.Connector, lay *mo
 	}
 
 	target := func(ref string) string {
-		if d := strings.IndexByte(ref, '.'); d >= 0 {
-			return ref[:d]
-		}
-		return ref
+		return model.ConnectorTarget(ref)
 	}
 	indeg := map[string]int{}
 	adj := map[string][]string{}
@@ -385,10 +394,10 @@ func resolveRank(ids []string, want []float64, fd map[string]float64, gapW float
 // first (depth-first) so their footprints are final before this level
 // arranges or places them. owner is the group that holds these parts
 // (nil at the composite root) — it is the auto-size target.
-func solveContainer(parts []*model.CompositePart, lay *model.Layout, owner *model.CompositePart, cell float64, path string, issues *[]model.Issue, isoClearance bool, connectors []*model.Connector) {
+func solveContainer(parts []*model.CompositePart, lay *model.Layout, owner *model.CompositePart, cell float64, path string, issues *[]model.Issue, isoClearance bool, connectors []*model.Connector, modelAppearance bool) {
 	for i, p := range parts {
 		if p != nil && model.IsContainerShape(p.Shape) && len(p.Parts) > 0 {
-			solveContainer(p.Parts, p.Layout, p, cell, fmt.Sprintf("%s.parts[%d]", path, i), issues, isoClearance, connectors)
+			solveContainer(p.Parts, p.Layout, p, cell, fmt.Sprintf("%s.parts[%d]", path, i), issues, isoClearance, connectors, modelAppearance)
 			p.Layout = nil
 		}
 	}
@@ -400,7 +409,32 @@ func solveContainer(parts []*model.CompositePart, lay *model.Layout, owner *mode
 				pinned[p] = true
 			}
 		}
-		arrangeScopedGraph(parts, scoped, lay, cell, path, issues)
+		if modelAppearance {
+			arrangeModelGraph(parts, scoped, lay, cell, path, issues)
+		} else {
+			arrangeScopedGraph(parts, scoped, lay, cell, path, issues)
+		}
+		// Automatic rank alignment can leave all children shifted away from
+		// the origin. Remove only that shared empty margin in opt-in model
+		// scenes. Authored pins and explicit group footprints remain authoritative.
+		if modelAppearance && owner != nil && len(pinned) == 0 &&
+			(owner.Geom == nil || owner.Geom.W <= 0 && owner.Geom.D <= 0) {
+			minX, minY := math.Inf(1), math.Inf(1)
+			for _, p := range parts {
+				if p != nil && p.Offset != nil {
+					minX = math.Min(minX, p.Offset.WX)
+					minY = math.Min(minY, p.Offset.WY)
+				}
+			}
+			if !math.IsInf(minX, 1) {
+				for _, p := range parts {
+					if p != nil && p.Offset != nil {
+						p.Offset.WX -= minX
+						p.Offset.WY -= minY
+					}
+				}
+			}
+		}
 		pad := 40.0
 		if lay.Padding != nil {
 			pad = *lay.Padding * cell

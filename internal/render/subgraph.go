@@ -147,7 +147,11 @@ func RenderSubgraph(doc *model.Document, ids []string) (string, error) {
 		GridStep:   scene.GridStep,
 		Anchors:    scene.Anchors,
 	}
-	svg := RenderWithCanvas(sub, doc.Theme, doc.Canvas, nil)
+	result := RenderScene(&model.Document{Nodes: map[string]*model.Node{"scene": sub}, Theme: doc.Theme, Canvas: doc.Canvas})
+	if len(result.Errors) > 0 {
+		return "", fmt.Errorf("preview render failed: %s", result.Errors[0].Message)
+	}
+	svg := result.SVG
 	if svg == "" {
 		return "", fmt.Errorf("subgraph: selection rendered no scene")
 	}
@@ -157,10 +161,7 @@ func RenderSubgraph(doc *model.Document, ids []string) (string, error) {
 // connectorEndpoint strips a "partID.anchor" connector reference down to the
 // bare partID (mirrors the target() helper in arrangeAuto).
 func connectorEndpoint(ref string) string {
-	if d := strings.IndexByte(ref, '.'); d >= 0 {
-		return ref[:d]
-	}
-	return ref
+	return model.ConnectorTarget(ref)
 }
 
 // findPartByID returns the first part with the given id anywhere in the

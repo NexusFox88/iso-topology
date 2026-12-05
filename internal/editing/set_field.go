@@ -61,11 +61,11 @@ func checkEditEndpoint(doc *model.Document, ref, anchor string) error {
 			return fmt.Errorf("add-edge: instance %q not found", id)
 		}
 	}
-	if i := strings.IndexByte(ref, '.'); i >= 0 {
+	if _, suffix, explicit := model.SplitConnectorRef(ref); explicit {
 		if anchor != "" {
 			return fmt.Errorf("add-edge: endpoint %q already specifies an anchor", ref)
 		}
-		anchor = ref[i+1:]
+		anchor = suffix
 	}
 	if anchor != "" && !model.Contains(model.AnchorNames, anchor) {
 		return fmt.Errorf("add-edge: unknown anchor %q", anchor)

@@ -6,7 +6,7 @@ import (
 )
 
 func TestSpatialFacesMatchActualSVG(t *testing.T) {
-	for _, shape := range []string{"rectangle", "square", "box", ""} {
+	for _, shape := range []string{"rectangle", "square", "box", "", "triprism", "hexprism", "octprism"} {
 		for _, o := range []ConvertOpts{{}, {Width: 45, Depth: 90, Height: 17}, {Width: 213, Depth: 52, Height: 118, Margin: 31, StrokeWidth: 4}, {Width: -5, Depth: 1, Height: 1}} {
 			sp := ShapeSpatialBody(shape, o)
 			if sp.Reason != "" {
@@ -44,8 +44,8 @@ func TestSpatialCapabilityBoundary(t *testing.T) {
 		{"opacity sentinel", "box", ConvertOpts{Opacity: 0}, true},
 		{"transparent", "box", ConvertOpts{Opacity: .5}, false},
 		{"wireframe", "box", ConvertOpts{Wireframe: true}, false},
-		{"rounded", "box", ConvertOpts{CornerRadius: 10}, false},
-		{"curve", "cylinder", ConvertOpts{}, false},
+		{"rounded", "box", ConvertOpts{CornerRadius: 10}, true},
+		{"curve", "cylinder", ConvertOpts{}, true},
 		{"open face", "box", ConvertOpts{TopFill: "none"}, false},
 		{"gradient alpha", "box", ConvertOpts{TopGradient: &FaceGradient{From: "red", To: "transparent"}}, false},
 		{"stroke alpha", "box", ConvertOpts{Stroke: "#0008"}, false},

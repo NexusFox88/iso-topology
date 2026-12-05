@@ -1,0 +1,5 @@
+base = box(3.2, 2.3, 0.2, z0=0) | bevel(all, 0.05, segs=3) | mat("base", color=(0.38, 0.44, 0.47), metallic=0.25, roughness=0.6)
+body = box(3.0, 2.1, 0.65, z0=0.2) | bevel(all, 0.08, segs=3) | mat("metal", color=(0.67, 0.73, 0.76), metallic=0.35, roughness=0.55)
+lid = box(2.6, 1.7, 0.07, z0=0.85) | bevel(vertical, 0.15, segs=3) | mat("lid", color=(0.84, 0.87, 0.87), metallic=0.2, roughness=0.65)
+label = box(1.0, 0.7, 0.015, z0=0.92) | move(-0.3, -0.1, 0) | mat("label", color=(0.71, 0.78, 0.69), roughness=0.9)
+connector = box(1.1, 0.08, 0.18, z0=0.35) | move(0, 1.08, 0) | mat("socket", color=(0.21, 0.27, 0.29), roughness=0.7)

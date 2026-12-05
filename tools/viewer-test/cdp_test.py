@@ -149,6 +149,15 @@ check("export-trio", ev("[...document.querySelectorAll('.exportctl button')].map
 check("no-share-or-copy-toolbar",
       ev("!document.getElementById('share') && !document.getElementById('copybtn')"))
 
+# Workspace navigation must not obscure the canvas or strand hidden keyboard controls.
+check("workspace-docked-inspector", ev("""(()=>{setPanel(true,false);const rail=sideEl.getBoundingClientRect(),canvas=document.getElementById('stage').getBoundingClientRect();return rail.left>=canvas.right&&getComputedStyle(selectionEditor).position==='static';})()"""))
+check("workspace-source-tab-keyboard", ev("""(()=>{showWorkspacePane('properties');const tab=document.getElementById('properties-tab');tab.focus();tab.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true}));return !document.getElementById('source-content').hidden&&document.getElementById('source-tab')===document.activeElement&&document.getElementById('properties-tab').tabIndex===-1;})()"""))
+check("workspace-collapse-inert", ev("""(()=>{setPanel(false,false);const ok=sideEl.inert&&document.getElementById('viewtoggle').getBoundingClientRect().width>0;showWorkspacePane('properties');return ok&&!sideEl.inert;})()"""))
+check("workspace-diagnostics-disclosure", ev("""(()=>{const p=document.getElementById('issues-panel');p.open=false;showIssues([{severity:'warning',path:'parts[0]',message:'review fixture'}]);const quiet=!p.hidden&&!p.open;setPanel(false,false);showIssues([{severity:'error',path:'parts[0]',message:'error fixture'}]);const surfaced=p.open&&panelOpen;document.querySelector('#issues button').click();const sourceVisible=!document.getElementById('source-content').hidden;showIssues([]);showWorkspacePane('properties');return quiet&&surfaced&&sourceVisible&&p.hidden;})()"""))
+check("workspace-language-keeps-source", ev("""(()=>{const before=srcEl.value;showIssues([{severity:'warning',path:'parts[0]',message:'fixture'}]);const lang=UILANG;toggleLang();const translated=document.getElementById('issues-summary').textContent.includes(UILANG==='zh'?'检查结果':'Review');toggleLang();showIssues([]);return translated&&UILANG===lang&&srcEl.value===before;})()"""))
+check("workspace-export-dismiss", ev("""(()=>{const menu=document.getElementById('export-menu');menu.open=true;document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}));return !menu.open&&document.activeElement===menu.querySelector('summary');})()"""))
+check("workspace-add-select-undo", ev("""(async()=>{const before=srcEl.value;await addWorkspaceNode();const id=pinId;const added=id&&window.interactionModel.some(p=>p.id===id)&&!document.getElementById('undo').disabled;document.getElementById('undo').click();for(let i=0;i<100&&window.interactionModel.some(p=>p.id===id);i++)await new Promise(r=>setTimeout(r,25));return !!added&&srcEl.value===before&&!window.interactionModel.some(p=>p.id===id)&&pinId===null&&!document.getElementById('redo').disabled;})()"""))
+
 # ── source ↔ canvas mapping ────────────────────────────────────────────────
 check("syntax-tokens", ev("""
 (()=>JSON.stringify({
@@ -198,6 +207,66 @@ return JSON.stringify({pct:/%$/.test(document.getElementById('zpct').textContent
   changed:document.getElementById('zoomer').style.transform!==t0});})()
 """), lambda v: J(v) == {"pct": True, "changed": True})
 
+# Native press/release is essential: a synthetic click alone missed the SVG
+# replacement that swallowed selection at the end of a no-move edge gesture.
+ev("(async()=>{setPanel(false,false);sideEl.getBoundingClientRect();await Promise.all(sideEl.getAnimations().map(a=>a.finished));fitView();window._selectionBaseline=srcEl.value;})()")
+point = ev("""(()=>{const g=document.querySelector('g[data-part-id="gpu_pool"]'),r=g.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2};})()""")
+for kind in ['mouseMoved','mousePressed','mouseReleased']:
+    cdp('Input.dispatchMouseEvent', {'type':kind, **point, 'button':'left' if kind!='mouseMoved' else 'none', 'clickCount':1})
+check("selected-node-properties", ev("""(async()=>{
+ for(let i=0;i<80&&!document.querySelector('#selection-editor input[name="geom.w"]');i++)await new Promise(r=>setTimeout(r,25));
+ const input=document.querySelector('#selection-editor input[name="geom.w"]');if(!input)return false;
+ window._selectionWidth=window.interactionModel.find(p=>p.id==='gpu_pool').w;
+ input.value=String(window._selectionWidth+20.25);
+ document.querySelector('#selection-editor input[name="offset.wz"]').value='24.5';
+ document.querySelector('#selection-editor form').requestSubmit();
+ for(let i=0;i<100&&window.interactionModel.find(p=>p.id==='gpu_pool').w!==window._selectionWidth+20.25;i++)await new Promise(r=>setTimeout(r,25));
+ const p=window.interactionModel.find(p=>p.id==='gpu_pool');return p.w===window._selectionWidth+20.25&&p.z===24.5;
+})()"""))
+check("selected-node-undo", ev("""(async()=>{undo();for(let i=0;i<100&&window.interactionModel.find(p=>p.id==='gpu_pool').w!==window._selectionWidth;i++)await new Promise(r=>setTimeout(r,25));return srcEl.value===window._selectionBaseline&&window.interactionModel.find(p=>p.id==='gpu_pool').w===window._selectionWidth;})()"""))
+check("selection-edit-preserves-new-input", ev("""(async()=>{
+ while(syncing)await new Promise(r=>setTimeout(r,20));
+ for(let i=0;i<80&&!document.querySelector('#selection-editor input[name="geom.w"]');i++)await new Promise(r=>setTimeout(r,25));
+ const form=document.querySelector('#selection-editor form');if(!form)return false;
+ const before=srcEl.value,originalFetch=window.fetch;let release,start;const started=new Promise(r=>start=r);
+ window.fetch=async(...args)=>{if(String(args[0]).startsWith('/api/edit?')){start();await new Promise(r=>release=r);}return originalFetch(...args);};
+ try{form.querySelector('[name="geom.w"]').value=String(window._selectionWidth+40);
+ const applying=form.onsubmit({preventDefault(){}});await started;
+ const newer=before+'\\n# typed during selected property edit';srcEl.value=newer;setDirty(true);lastTypeTime=Date.now();
+ release();await applying;return srcEl.value===newer&&window.interactionModel.find(p=>p.id==='gpu_pool').w===window._selectionWidth;
+ }finally{window.fetch=originalFetch;srcEl.value=before;setDirty(true);await rerender();}
+})()"""))
+check("workspace-export-cleans-selection", ev("""(()=>{const svg=zoomer.querySelector('svg'),g=zoomer.querySelector('g[data-part-id]');g.classList.add('selected-node','sel');const layer=handleLayer(),handle=document.createElementNS('http://www.w3.org/2000/svg','circle');handle.setAttribute('class','conn-handle');layer.append(handle);const clean=new DOMParser().parseFromString(currentSVG(),'image/svg+xml');return !clean.querySelector('#conn-handles,.conn-handle,.selected-node,.sel,.seg-handle,[data-edge-hit],.pinned')&&!!svg.querySelector('.conn-handle');})()"""))
+check("workspace-field-undo-is-native", ev("""(async()=>{for(let i=0;i<80&&!document.querySelector('#selection-editor input[name="geom.w"]');i++)await new Promise(r=>setTimeout(r,25));const input=document.querySelector('#selection-editor input[name="geom.w"]');if(!input)return false;const history=undoStack.length;input.focus();const event=new KeyboardEvent('keydown',{key:'z',ctrlKey:true,bubbles:true,cancelable:true});input.dispatchEvent(event);document.getElementById('properties-tab').focus();return !event.defaultPrevented&&undoStack.length===history;})()"""))
+point = ev("""(()=>{fitView();const p=document.querySelector('path[data-connector="0"]');window._edgeClickSVG=p.ownerSVGElement;window._edgeClickSource=srcEl.value;for(let f=.2;f<.9;f+=.07){const q=p.getPointAtLength(p.getTotalLength()*f).matrixTransform(p.getScreenCTM()),h=document.elementFromPoint(q.x,q.y);if(h?.dataset.edgeHit==='0'||h===p)return {x:q.x,y:q.y};}return null;})()""")
+if point:
+    for kind in ['mouseMoved','mousePressed','mouseReleased']:
+        cdp('Input.dispatchMouseEvent', {'type':kind, **point, 'button':'left' if kind!='mouseMoved' else 'none', 'clickCount':1})
+check("native-edge-click-selects-without-render", ev("""(async()=>{for(let i=0;i<80&&!document.querySelector('#selection-editor input[name="stroke.width"]');i++)await new Promise(r=>setTimeout(r,25));return JSON.stringify({fields:!!document.querySelector('#selection-editor input[name="stroke.width"]'),selected:pinCi===0,sameSVG:document.querySelector('#zoomer svg')===window._edgeClickSVG,sameSource:srcEl.value===window._edgeClickSource,pinId,pinCi,drag:!!edgeDrag,html:selectionEditor.innerText});})()"""),lambda v: all(J(v)[k] is True for k in ["fields","selected","sameSVG","sameSource"]))
+cdp('Input.dispatchMouseEvent', {'type':'mouseMoved','x':30,'y':180})
+check("selected-edge-handles-persist", ev("document.querySelectorAll('.seg-handle[data-seg-handle=\"0\"]').length>0"))
+check("selected-edge-handle-screen-size", ev("""
+(()=>{const before=srcEl.value,oldScale=scale;let ok=true;
+for(const factor of [.8,1.25]){zoomBy(factor);const h=document.querySelector('.seg-handle[data-seg-handle="0"]');
+ if(!h){ok=false;continue;}const r=h.getBoundingClientRect();ok=ok&&Math.abs(r.width-10)<.2&&Math.abs(r.height-10)<.2;}
+return ok&&srcEl.value===before&&Math.abs(scale-oldScale)<1e-6;})()
+"""))
+handle = ev("""(()=>{const h=document.querySelector('.seg-handle[data-seg-handle="0"]');if(!h)return null;const r=h.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2};})()""")
+if handle:
+    for kind in ['mouseMoved','mousePressed','mouseReleased']:
+        cdp('Input.dispatchMouseEvent', {'type':kind, **handle, 'button':'left' if kind!='mouseMoved' else 'none', 'clickCount':1})
+check("native-handle-click-retains-selection", ev("pinCi===0&&!selectionEditor.hidden&&srcEl.value===window._edgeClickSource"))
+check("selected-edge-width", ev("""(async()=>{const input=document.querySelector('#selection-editor input[name="stroke.width"]');if(!input)return false;input.value='4';document.querySelector('#selection-editor form').requestSubmit();for(let i=0;i<100&&Number(document.querySelector('path[data-connector="0"]').getAttribute('stroke-width'))!==4;i++)await new Promise(r=>setTimeout(r,25));return Number(document.querySelector('path[data-connector="0"]').getAttribute('stroke-width'))===4;})()"""))
+ev("window._panSource=srcEl.value;window._panBefore=[panX,panY];window._panPin=pinCi")
+for kind,x,y in [('mouseMoved',30,180),('mousePressed',30,180),('mouseMoved',82,213),('mouseReleased',82,213)]:
+    cdp('Input.dispatchMouseEvent', {'type':kind,'x':x,'y':y,'button':'left' if kind!='mouseMoved' else 'none','buttons':1 if kind=='mouseMoved' and x==82 else 0,'clickCount':1})
+check("plain-canvas-drag-pans-retains-selection", ev("panX===window._panBefore[0]+52&&panY===window._panBefore[1]+33&&pinCi===window._panPin&&srcEl.value===window._panSource"))
+ev("window._panBefore=[panX,panY]")
+for kind,x,y in [('mousePressed',30,180),('mouseMoved',180,240),('mouseReleased',180,240)]:
+    cdp('Input.dispatchMouseEvent', {'type':kind,'x':x,'y':y,'button':'left','buttons':1 if kind=='mouseMoved' else 0,'modifiers':8,'clickCount':1})
+check("shift-canvas-drag-selects-without-pan", ev("panX===window._panBefore[0]&&panY===window._panBefore[1]&&srcEl.value===window._panSource"))
+ev("""(async()=>{undo();for(let i=0;i<100&&srcEl.value!==window._selectionBaseline;i++)await new Promise(r=>setTimeout(r,25));clearSelection();pinId=null;pinCi=null;refreshSelectionEditor();setPanel(true,false);fitView();})()""")
+
 # ── edit → auto re-render (copy semantics) ─────────────────────────────────
 check("auto-rerender", ev("""
 (async()=>{const src=document.getElementById('src');
@@ -240,7 +309,7 @@ await new Promise(r=>setTimeout(r,1500));})()""")
 
 # ── dirty / export ─────────────────────────────────────────────────────────
 ev("(async()=>{await syncTick();})()")
-check("autosave-clears-dirty", ev("document.getElementById('discard').hidden"))
+check("autosave-clears-dirty", ev("JSON.stringify({cleared:document.getElementById('discard').hidden,dirty,syncing,status:document.getElementById('live').textContent})"), lambda v: J(v)["cleared"] is True)
 with open(fixture_path) as f:
     check("autosave-persists-edited-source", "GPU FARM 42" in f.read())
 check("export-edited", ev("""
@@ -481,6 +550,84 @@ for attempt in range(100):
     time.sleep(.1)
 check("project-reopens-saved-lock", ev("layoutState.positions.api.locked&&srcEl.value.indexOf('offset:')<0"))
 check("project-mobile-no-overflow", ev("document.documentElement.scrollWidth<=390"))
+check("project-poll-preserves-undo-revision", ev("""
+(async()=>{while(syncing)await new Promise(r=>setTimeout(r,20));await overwriteFile();
+ const before=snapshot(),originalFetch=window.fetch;let release,start;const waiting=new Promise(r=>start=r);
+ const history=JSON.stringify([undoStack,redoStack]);
+ window.fetch=async(...args)=>{if(args[0]==='/api/source'){start();await new Promise(r=>release=r);return new Response(JSON.stringify({version:1,format:LANG,source:before.source+'\\n# delayed file revision',layout_state:before.layout_state}),{status:200});}return originalFetch(...args);};
+ try{const reading=syncTick();await waiting;restoreSnapshot(before);release();await reading;
+ return srcEl.value===before.source&&stateKey()===JSON.stringify(before.layout_state)&&JSON.stringify([undoStack,redoStack])===history;
+ }finally{window.fetch=originalFetch;}})()
+"""))
+# Appearance changes follow the same source/state transaction as ordinary edits.
+check("appearance-preset-undo-reopen", ev("""
+(async()=>{while(syncing)await new Promise(r=>setTimeout(r,20));
+const before=srcEl.value;await openDetail({kind:'node',key:'api'});
+for(let i=0;i<100&&!detailFields.querySelector('[data-preset=gateway]');i++)await new Promise(r=>setTimeout(r,20));
+const pick=detailFields.querySelector('[data-preset=gateway]');if(!pick)return false;
+pick.click();await applyDetail();const applied=srcEl.value;
+const drawn=applied.includes('appearance:')&&!!zoomer.querySelector('g[data-part-id=api] image');
+undo();for(let i=0;i<100&&!designIsCurrent();i++)await new Promise(r=>setTimeout(r,20));
+const restored=srcEl.value===before;redo();
+for(let i=0;i<100&&!designIsCurrent();i++)await new Promise(r=>setTimeout(r,20));
+while(syncing)await new Promise(r=>setTimeout(r,20));await overwriteFile();const saved=await(await fetch('/api/source')).json();
+return JSON.stringify({drawn,restored,current:srcEl.value===applied,saved:saved.source===applied,ready:designIsCurrent(),status:document.getElementById('live').textContent});})()
+"""), lambda v: all(J(v)[key] is True for key in ["drawn", "restored", "current", "saved"]))
+check("appearance-invalid-is-atomic", ev("""
+(async()=>{const before=srcEl.value;await openDetail({kind:'node',key:'api'});
+detailAppearance={glb:btoa('invalid model'),name:'invalid.glb'};await applyDetail();
+const kept=!detailModal.hidden&&srcEl.value===before&&!document.getElementById('detailApply').disabled&&detailFields.querySelector('.appearance-status').textContent.includes('invalid');
+closeDetail();return kept;})()
+"""))
+check("appearance-response-preserves-new-input", ev("""
+(async()=>{while(syncing)await new Promise(r=>setTimeout(r,20));
+const before=srcEl.value;await openDetail({kind:'node',key:'api'});detailAppearance={preset:'service'};
+const originalFetch=window.fetch;let release,start;const started=new Promise(r=>start=r);
+window.fetch=async(...args)=>{if(String(args[0]).startsWith('/api/appearance')){start();await new Promise(r=>release=r);}return originalFetch(...args);};
+try{const request=applyDetail();await started;const newer=before+'\\n# typed during appearance request';srcEl.value=newer;setDirty(true);lastTypeTime=Date.now();
+release();await request;return srcEl.value===newer&&!document.getElementById('detailApply').disabled;}
+finally{window.fetch=originalFetch;closeDetail();srcEl.value=before;setDirty(true);await rerender();}})()
+"""))
+
+# D2 appearance operations use the same dialog without unsupported YAML fields.
+d2_path = os.path.join(workspace.name, "appearance.d2")
+d2_source = "# preserve D2 architecture\napi: API\ndb: {shape: cylinder}\napi -> db: query\n"
+with open(d2_path, "w") as f:
+    f.write(d2_source)
+d2_port = unused_port()
+d2_server = launch([BIN, "serve", d2_path], env={**os.environ, "ISOTOPO_PORT":str(d2_port)}, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+for attempt in range(100):
+    try:
+        urllib.request.urlopen(f"http://localhost:{d2_port}/api/ping", timeout=1).close()
+        break
+    except OSError:
+        time.sleep(.1)
+cdp("Page.navigate", {"url":f"http://localhost:{d2_port}/"})
+for attempt in range(100):
+    if ev("typeof LANG!=='undefined'&&LANG==='d2'&&serverOK&&window.interactionModel?.length===2") is True:
+        break
+    time.sleep(.1)
+check("d2-appearance-apply-undo-save", ev("""
+(async()=>{while(syncing)await new Promise(r=>setTimeout(r,20));
+const before=srcEl.value;await openDetail({kind:'node',key:'api'});
+for(let i=0;i<100&&!detailFields.querySelector('[data-preset=gateway]');i++)await new Promise(r=>setTimeout(r,20));
+const pick=detailFields.querySelector('[data-preset=gateway]');if(!pick)return false;
+const onlySupported=detailFields.querySelectorAll('[data-key]').length===0&&!detailFields.querySelector('.appearance-pane').hidden;
+pick.click();await applyDetail();const applied=srcEl.value;
+const drawn=applied.endsWith(before)&&!!zoomer.querySelector('g[data-part-id=api] image');
+undo();for(let i=0;i<100&&srcEl.value!==before;i++)await new Promise(r=>setTimeout(r,20));
+const restored=srcEl.value===before;redo();
+for(let i=0;i<100&&srcEl.value!==applied;i++)await new Promise(r=>setTimeout(r,20));
+await overwriteFile();return onlySupported&&drawn&&restored&&srcEl.value===applied;})()
+"""))
+cdp("Page.reload")
+for attempt in range(100):
+    if ev("typeof LANG!=='undefined'&&LANG==='d2'&&!!document.querySelector('g[data-part-id=api] image')") is True:
+        break
+    time.sleep(.1)
+check("d2-appearance-reopen", ev("srcEl.value.startsWith('# isotopo-node-appearances: ')&&!!document.querySelector('g[data-part-id=api] image')"))
+d2_server.terminate()
+
 project_server.terminate()
 
 ws.close(); proc.terminate()

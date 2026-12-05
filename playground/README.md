@@ -11,7 +11,7 @@ the same toolchain that builds the module. Build artifacts are ignored.
 The source/preview revision guard disables both exports until the current source
 has rendered successfully. A failed edit leaves the original source intact.
 Workers have a render timeout and an explicit reload action; source text remains
-available after a failure. Imported scenes are limited to 64 KiB and 40 nodes,
+available after a failure. Imported scenes are limited to 2 MiB and 40 nodes,
 and external asset URLs are not supported. Templates are logical examples,
 not deployments or third-party adoption claims.
 
@@ -34,3 +34,32 @@ from `templates.service.source`. The docs gate checks parity, and the image
 manifest renders its preview. Rebuild both after changing the service starter.
 The end-to-end smoke test opens this task, edits, downloads both artifacts,
 checks README markup, and reopens the exported YAML before making another edit.
+
+
+## Optional node appearance worker
+
+`appearance-client.js` exposes `generateNodeAppearance(request, {signal})` and
+`appearanceEdit(nodeID, result)` for the custom-appearance integration. A request
+contains an Agent-authored `recipe`, optional `name` and original `brief`; this
+is a modelling runtime adapter, not a natural-language model or a public recipe
+editor. The main playground UI does not yet offer a generation button.
+
+Generation runs in a disposable module Worker, with a 15-second deadline and
+at most two active workers per page. The downloaded program is pinned by
+revision and SHA-256. Before instantiation the host sets its one defined linear
+memory's maximum to 2,048 pages (128 MiB); all other module sections are kept
+unchanged. Imports, shared/memory64 declarations and extra memories are rejected.
+This bounds guest linear memory, not the browser process's total memory.
+
+The caller must reject stale source/node revisions before applying the returned
+operation. The drawing worker validates generated GLB geometry, material and
+aggregate resource budgets through the same Go decoder as native Studio.
+Neither generation nor a failed edit mutates an accepted project. Geometry and
+recipe metadata persist in the source, so subsequent rendering needs no generator.
+The 2 MiB source / 6 MiB request limits still apply to portable projects.
+
+Run `node tools/test-node-appearance-browser.mjs` for bounded-memory and worker
+controls. Set `ISOTOPO_NODE_RUNTIME` to the verified program to additionally
+compare actual browser-host output against the native-generated catalog.
+The optional runtime retains its upstream GPL-3.0-or-later license; release
+packaging and corresponding-source delivery remain a separate release gate.

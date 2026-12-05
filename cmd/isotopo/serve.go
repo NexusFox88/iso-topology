@@ -1,9 +1,12 @@
 package main
 
 import (
+	"context"
 	"encoding/json"
 	"fmt"
 	isotopo "github.com/NexusFox88/iso-topology"
+	"github.com/NexusFox88/iso-topology/internal/editing"
+	"github.com/NexusFox88/iso-topology/internal/engine"
 	"io"
 	"net/http"
 	"os"
@@ -49,8 +52,9 @@ func studioHandler(in string) (http.Handler, error) {
 		state        *isotopo.LayoutState
 		report       *isotopo.RenderReport
 	}
+	var fieldSnapshot studioFieldSnapshot
 	fromDesign := func(design isotopo.DesignResult, projection string) renderResult {
-		scene := design.Preview(projection)
+		scene := editing.PreviewDesignObserved(design, projection)
 		return renderResult{svg: scene.SVG, model: scene.Model, routes: scene.Routes, screenLabels: scene.ScreenLabels, planLabels: scene.PlanLabels, issues: design.Issues, state: &design.State, report: &design.Report}
 	}
 	render := func(lang string, data []byte, projection string, options *isotopo.DesignOptions) (renderResult, error) {
@@ -63,6 +67,7 @@ func studioHandler(in string) (http.Handler, error) {
 			if e != nil {
 				return renderResult{issues: []isotopo.Issue{{Severity: isotopo.SeverityError, Path: "$", Message: e.Error()}}}, nil
 			}
+			fieldSnapshot.remember(lang, data, design)
 			result := fromDesign(design, projection)
 			if lang != "d2" {
 				result.issues = append(result.issues, isotopo.UnknownKeyIssues(data)...)
@@ -93,6 +98,9 @@ func studioHandler(in string) (http.Handler, error) {
 			doc.Canvas.Projection = flagProjection
 		}
 		scene := isotopo.RenderSceneWithInteraction(doc)
+		if len(scene.Errors) > 0 {
+			return renderResult{issues: append(issues, scene.Errors...)}, fmt.Errorf("node appearance render failed: %s", scene.Errors[0].Message)
+		}
 		svg := scene.SVG
 		if svg == "" {
 			issues = append(issues, isotopo.Issue{
@@ -108,10 +116,18 @@ func studioHandler(in string) (http.Handler, error) {
 
 	apply := func(lang string, body []byte, op isotopo.EditOp, r *http.Request) ([]byte, renderResult, error) {
 		if options := studioDesignOptions(r); options != nil {
-			out, design, e := isotopo.ApplyDesignOpText(lang, body, op, *options)
+			var out []byte
+			var design isotopo.DesignResult
+			var e error
+			if before, matched := fieldSnapshot.design(lang, body, *options); matched {
+				out, design, e = engine.ApplyDesignOpFromResult(lang, body, op, *options, before)
+			} else {
+				out, design, e = isotopo.ApplyDesignOpText(lang, body, op, *options)
+			}
 			if e != nil {
 				return body, renderResult{}, e
 			}
+			fieldSnapshot.remember(lang, out, design)
 			return out, fromDesign(design, r.URL.Query().Get("projection")), nil
 		}
 		out, e := isotopo.ApplyOpText(lang, body, op)
@@ -122,6 +138,58 @@ func studioHandler(in string) (http.Handler, error) {
 		return out, res, e
 	}
 	mux := http.NewServeMux()
+	mux.HandleFunc("GET /api/appearances", studioAppearanceCatalog)
+	mux.HandleFunc("POST /api/appearance", func(w http.ResponseWriter, r *http.Request) {
+		var request struct {
+			Source     string               `json:"source"`
+			Appearance appearanceChange     `json:"appearance"`
+			Previous   *isotopo.LayoutState `json:"previous"`
+		}
+		decoder := json.NewDecoder(http.MaxBytesReader(w, r.Body, studioSourceLimit))
+		if e := decoder.Decode(&request); e != nil {
+			http.Error(w, e.Error(), 400)
+			return
+		}
+		var trailing any
+		if e := decoder.Decode(&trailing); e != io.EOF {
+			http.Error(w, "expected one appearance request", 400)
+			return
+		}
+		if projectMode && request.Previous == nil {
+			http.Error(w, "project request requires layout state", 400)
+			return
+		}
+		if request.Previous != nil {
+			r = r.WithContext(context.WithValue(r.Context(), studioDesignKey{}, &isotopo.DesignOptions{Previous: request.Previous}))
+		}
+		op, e := request.Appearance.operation()
+		if e != nil {
+			http.Error(w, e.Error(), 422)
+			return
+		}
+		body := []byte(request.Source)
+		if len(request.Appearance.Fields) > 0 {
+			body, e = isotopo.ApplyOpText(sourceLang, body, isotopo.EditOp{Kind: "set-field", Target: "node", ID: op.ID, Fields: request.Appearance.Fields})
+			if e != nil {
+				http.Error(w, e.Error(), 422)
+				return
+			}
+			if renamed := request.Appearance.Fields["id"]; renamed != "" {
+				op.ID = renamed
+			}
+		}
+		out, res, e := apply(sourceLang, body, op, r)
+		if e != nil {
+			http.Error(w, e.Error(), 422)
+			return
+		}
+		if res.svg == "" {
+			http.Error(w, "node appearance could not be rendered", 422)
+			return
+		}
+		w.Header().Set("Content-Type", "application/json")
+		json.NewEncoder(w).Encode(map[string]any{"yaml": string(out), "svg": res.svg, "issues": res.issues, "model": res.model, "routes": res.routes, "screenLabels": res.screenLabels, "planLabels": res.planLabels, "layout_state": res.state, "report": res.report})
+	})
 	mux.HandleFunc("GET /api/ping", func(w http.ResponseWriter, r *http.Request) {
 		w.Write([]byte("ok"))
 	})
@@ -139,7 +207,7 @@ func studioHandler(in string) (http.Handler, error) {
 		w.Write(data)
 	})
 	mux.HandleFunc("POST /api/render", func(w http.ResponseWriter, r *http.Request) {
-		body, err := io.ReadAll(io.LimitReader(r.Body, 4<<20))
+		body, err := readStudioBody(w, r)
 		if err != nil {
 			http.Error(w, err.Error(), 400)
 			return
@@ -162,7 +230,7 @@ func studioHandler(in string) (http.Handler, error) {
 	// a blank or unparseable document can never clobber the file (warnings are
 	// fine — only a hard load error blocks the write).
 	mux.HandleFunc("POST /api/save", func(w http.ResponseWriter, r *http.Request) {
-		body, err := io.ReadAll(io.LimitReader(r.Body, 4<<20))
+		body, err := readStudioBody(w, r)
 		if err != nil {
 			http.Error(w, err.Error(), 400)
 			return
@@ -180,7 +248,14 @@ func studioHandler(in string) (http.Handler, error) {
 			return
 		}
 		if options := studioDesignOptions(r); options != nil {
-			state, e := saveStudioProject(absIn, lang, body, *options)
+			var state isotopo.LayoutState
+			var e error
+			if accepted, matched := fieldSnapshot.design(lang, body, *options); matched {
+				state = accepted.State
+				e = writeStudioProject(absIn, lang, body, state)
+			} else {
+				state, e = saveStudioProject(absIn, lang, body, *options)
+			}
 			if e != nil {
 				http.Error(w, "not saved — "+e.Error(), 422)
 				return
@@ -202,7 +277,7 @@ func studioHandler(in string) (http.Handler, error) {
 	// writes a bend delta on the ci-th connector. Returns {yaml, svg,
 	// issues} so Studio updates editor AND canvas in one round-trip.
 	mux.HandleFunc("POST /api/move", func(w http.ResponseWriter, r *http.Request) {
-		body, err := io.ReadAll(io.LimitReader(r.Body, 4<<20))
+		body, err := readStudioBody(w, r)
 		if err != nil {
 			http.Error(w, err.Error(), 400)
 			return
@@ -274,26 +349,38 @@ func studioHandler(in string) (http.Handler, error) {
 	// right-click "edit details" modal. /api/edit writes the user's changes
 	// back (comment-preserving) and re-renders.
 	mux.HandleFunc("POST /api/fields", func(w http.ResponseWriter, r *http.Request) {
-		body, err := io.ReadAll(io.LimitReader(r.Body, 4<<20))
+		body, err := readStudioBody(w, r)
 		if err != nil {
 			http.Error(w, err.Error(), 400)
 			return
 		}
 		q := r.URL.Query()
 		ci, _ := strconv.Atoi(q.Get("ci"))
-		fields, ferr := isotopo.Fields(sourceLang, body, q.Get("kind"), q.Get("id"), ci)
+		if sourceLang == "d2" && q.Get("kind") == "node" {
+			studioD2AppearanceFields(w, body, q.Get("id"))
+			return
+		}
+		var fields []isotopo.Field
+		var ferr error
 		if options := studioDesignOptions(r); options != nil {
-			doc, e := loadDocument(sourceLang, body)
-			if e != nil {
-				ferr = e
-			} else {
-				design, e := isotopo.DesignScene(doc, *options)
+			var hit bool
+			fields, ferr, hit = fieldSnapshot.fields(sourceLang, body, *options, q.Get("kind"), q.Get("id"), ci)
+			if !hit {
+				doc, e := loadDocument(sourceLang, body)
 				if e != nil {
 					ferr = e
 				} else {
-					fields, ferr = design.Fields(sourceLang, body, q.Get("kind"), q.Get("id"), ci)
+					design, e := isotopo.DesignScene(doc, *options)
+					if e != nil {
+						ferr = e
+					} else {
+						fields, ferr = design.Fields(sourceLang, body, q.Get("kind"), q.Get("id"), ci)
+						fieldSnapshot.remember(sourceLang, body, design)
+					}
 				}
 			}
+		} else {
+			fields, ferr = isotopo.Fields(sourceLang, body, q.Get("kind"), q.Get("id"), ci)
 		}
 		if ferr != nil {
 			http.Error(w, ferr.Error(), 422)
@@ -301,10 +388,40 @@ func studioHandler(in string) (http.Handler, error) {
 		}
 		fields = isotopo.LocalizeFields(fields, q.Get("uilang"))
 		w.Header().Set("Content-Type", "application/json")
-		json.NewEncoder(w).Encode(map[string]any{"fields": fields})
+		var appearance any
+		if q.Get("kind") == "node" {
+			if doc, e := loadDocument(sourceLang, body); e == nil {
+				var assetID string
+				var walk func([]*isotopo.CompositePart)
+				walk = func(parts []*isotopo.CompositePart) {
+					for _, p := range parts {
+						if p == nil {
+							continue
+						}
+						if p.ID == q.Get("id") && p.Appearance != nil {
+							assetID = p.Appearance.Asset
+						}
+						walk(p.Parts)
+					}
+				}
+				for id, n := range doc.Nodes {
+					if n == nil {
+						continue
+					}
+					if id == q.Get("id") && n.Appearance != nil {
+						assetID = n.Appearance.Asset
+					}
+					walk(n.Parts)
+				}
+				if a, ok := doc.Assets[assetID]; ok {
+					appearance = studioAppearanceSummary(a)
+				}
+			}
+		}
+		json.NewEncoder(w).Encode(map[string]any{"fields": fields, "appearance": appearance})
 	})
 	mux.HandleFunc("POST /api/edit", func(w http.ResponseWriter, r *http.Request) {
-		body, err := io.ReadAll(io.LimitReader(r.Body, 4<<20))
+		body, err := readStudioBody(w, r)
 		if err != nil {
 			http.Error(w, err.Error(), 400)
 			return
@@ -336,7 +453,7 @@ func studioHandler(in string) (http.Handler, error) {
 	// v4.8 — structural ops: delete a node (+its connectors) or edge, or
 	// duplicate a node. Comment-preserving text surgery on the posted source.
 	mux.HandleFunc("POST /api/op", func(w http.ResponseWriter, r *http.Request) {
-		body, err := io.ReadAll(io.LimitReader(r.Body, 4<<20))
+		body, err := readStudioBody(w, r)
 		if err != nil {
 			http.Error(w, err.Error(), 400)
 			return

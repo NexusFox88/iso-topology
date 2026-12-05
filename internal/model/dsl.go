@@ -1,16 +1,19 @@
 package isotopo
 
+import "github.com/NexusFox88/iso-topology/meshasset"
+
 // Node is the public DSL root for a single 2.5D shape.
 type Node struct {
-	Shape     string     `yaml:"shape" json:"shape"`
-	Geom      *Geom      `yaml:"geom,omitempty" json:"geom,omitempty"`
-	Style     *Style     `yaml:"style,omitempty" json:"style,omitempty"`
-	Role      string     `yaml:"role,omitempty" json:"role,omitempty"`     // semantic slot: theme.roles lookup
-	Preset    string     `yaml:"preset,omitempty" json:"preset,omitempty"` // v2.5 — theme.presets reference
-	Label     string     `yaml:"label,omitempty" json:"label,omitempty"`
-	Icon      string     `yaml:"icon,omitempty" json:"icon,omitempty"`
-	Content   *Content   `yaml:"content,omitempty" json:"content,omitempty"`
-	Direction *Direction `yaml:"direction,omitempty" json:"direction,omitempty"`
+	Appearance *Appearance `yaml:"appearance,omitempty" json:"appearance,omitempty"`
+	Shape      string      `yaml:"shape" json:"shape"`
+	Geom       *Geom       `yaml:"geom,omitempty" json:"geom,omitempty"`
+	Style      *Style      `yaml:"style,omitempty" json:"style,omitempty"`
+	Role       string      `yaml:"role,omitempty" json:"role,omitempty"`     // semantic slot: theme.roles lookup
+	Preset     string      `yaml:"preset,omitempty" json:"preset,omitempty"` // v2.5 — theme.presets reference
+	Label      string      `yaml:"label,omitempty" json:"label,omitempty"`
+	Icon       string      `yaml:"icon,omitempty" json:"icon,omitempty"`
+	Content    *Content    `yaml:"content,omitempty" json:"content,omitempty"`
+	Direction  *Direction  `yaml:"direction,omitempty" json:"direction,omitempty"`
 
 	// v1.3 — composite multi-element nodes. When Shape == "composite", Parts
 	// is the painter-ordered list of sub-elements stacked at iso-world offsets.
@@ -111,8 +114,9 @@ var (
 
 // CompositePart is one sub-element of a composite node.
 type CompositePart struct {
-	ID    string `yaml:"id,omitempty" json:"id,omitempty"` // v1.4 — referenced by Connectors
-	Shape string `yaml:"shape" json:"shape"`
+	Appearance *Appearance `yaml:"appearance,omitempty" json:"appearance,omitempty"`
+	ID         string      `yaml:"id,omitempty" json:"id,omitempty"` // v1.4 — referenced by Connectors
+	Shape      string      `yaml:"shape" json:"shape"`
 	// groupLabel marks the iso_text the lowering pass emits for a group's name
 	// (internal; never parsed). The occlusion pass repaints these last so an
 	// upper-layer node can't cover a lane label. Unexported → not serialised.
@@ -631,10 +635,11 @@ type Annotation struct {
 // Document bundles a Canvas + Theme + Nodes. This is the canonical
 // top-level shape of a NodeDSL .yaml or .json file.
 type Document struct {
-	Canvas      *Canvas          `yaml:"canvas,omitempty" json:"canvas,omitempty"`
-	Theme       *Theme           `yaml:"theme,omitempty" json:"theme,omitempty"`
-	Nodes       map[string]*Node `yaml:"nodes" json:"nodes"`
-	Annotations []*Annotation    `yaml:"annotations,omitempty" json:"annotations,omitempty"`
+	Assets      meshasset.Library `yaml:"assets,omitempty" json:"assets,omitempty"`
+	Canvas      *Canvas           `yaml:"canvas,omitempty" json:"canvas,omitempty"`
+	Theme       *Theme            `yaml:"theme,omitempty" json:"theme,omitempty"`
+	Nodes       map[string]*Node  `yaml:"nodes" json:"nodes"`
+	Annotations []*Annotation     `yaml:"annotations,omitempty" json:"annotations,omitempty"`
 }
 
 // Scene returns the document-level composite node that should pick up

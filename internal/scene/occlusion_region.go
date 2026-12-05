@@ -24,7 +24,7 @@ func OccPaintRegions(flat []*model.CompositePart, theme *model.Theme) occPaintOb
 		if p == nil || (*model.CompositePartGroupLabel(p)) || (*model.CompositePartIsSubstrate(p)) || model.IsContainerShape(p.Shape) {
 			continue
 		}
-		shape, o := style.Flatten(&model.Node{Shape: p.Shape, Geom: p.Geom, Style: p.Style, Preset: p.Preset, Role: p.Role}, theme)
+		shape, o := style.Flatten(&model.Node{Shape: p.Shape, Appearance: p.Appearance, Geom: p.Geom, Style: p.Style, Preset: p.Preset, Role: p.Role}, theme)
 		coverage := iso25d.ShapePaint(shape, o, .5)
 		uncertain = uncertain || coverage.Uncertain
 		if coverage.Uncertain {

@@ -1,0 +1,7 @@
+base = box(3.8, 2.6, 0.18, z0=0) | bevel(all, 0.04, segs=2) | mat("base", color=(0.28, 0.37, 0.44), roughness=0.8)
+partition_0 = box(0.82, 1.85, 1.0, z0=0.18) | move(-1.2, 0, 0) | bevel(all, 0.05, segs=2) | mat("partition", color=(0.49, 0.66, 0.73), roughness=0.7)
+index_0 = box(0.62, 0.12, 0.18, z0=0.65) | move(-1.2, -0.94, 0) | mat("index", color=(0.83, 0.86, 0.76), roughness=0.8)
+partition_1 = box(0.82, 1.85, 1.2, z0=0.18) | move(0, 0, 0) | bevel(all, 0.05, segs=2) | mat("partition", color=(0.49, 0.66, 0.73), roughness=0.7)
+index_1 = box(0.62, 0.12, 0.18, z0=0.65) | move(0, -0.94, 0) | mat("index", color=(0.83, 0.86, 0.76), roughness=0.8)
+partition_2 = box(0.82, 1.85, 1.4, z0=0.18) | move(1.2, 0, 0) | bevel(all, 0.05, segs=2) | mat("partition", color=(0.49, 0.66, 0.73), roughness=0.7)
+index_2 = box(0.62, 0.12, 0.18, z0=0.65) | move(1.2, -0.94, 0) | mat("index", color=(0.83, 0.86, 0.76), roughness=0.8)

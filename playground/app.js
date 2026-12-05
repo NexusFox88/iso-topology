@@ -1,3 +1,5 @@
+import {generateNodeAppearance,appearanceEdit} from './appearance-client.js';
+import {parseAppearanceDesign,appearanceDesignRequest} from './appearance-design.js';
 import {templates} from './templates.js';
 const $=id=>document.getElementById(id),source=$('source');
 const params=new URLSearchParams(location.search),requested=params.get('example');
@@ -7,8 +9,8 @@ function projectRevision(){return JSON.stringify({source:source.value,layout_sta
 function hasChanges(){return initialRevision===null?source.value!==templates[scene].source:projectRevision()!==initialRevision;}
 function renderedRevision(){return accepted&&accepted.source===source.value&&!$('canvas').classList.contains('stale')?JSON.stringify({source:accepted.source,layout_state:accepted.layout_state}):null;}
 let worker,ready=false,serial=0,revision=0,current=null,scene=Object.hasOwn(templates,requested)?requested:'service',timer,deadline,blobURL,history=[],redoHistory=[],layoutState=null;
-const actions=['node','label','apply','add','delete','from','to','connect','iso','top','reflow','purpose'];
-function lock(){for(const id of actions)$(id).disabled=true;$('download-svg').disabled=true;$('download-source').disabled=true;$('download-project').disabled=true;$('undo').disabled=true;$('redo').disabled=true;$('canvas').classList.add('stale');$('open-svg').removeAttribute('href');$('open-svg').setAttribute('aria-disabled','true');updateExportProgress();}
+const actions=['node','label','apply','add','delete','from','to','connect','iso','top','reflow','purpose','appearance-brief','appearance-copy','appearance-file','appearance-reset'];
+function lock(){cancelAppearance('The diagram changed. Generate again when the preview is ready.');$('appearance-generate').disabled=true;for(const id of actions)$(id).disabled=true;$('download-svg').disabled=true;$('download-source').disabled=true;$('download-project').disabled=true;$('undo').disabled=true;$('redo').disabled=true;$('canvas').classList.add('stale');$('open-svg').removeAttribute('href');$('open-svg').setAttribute('aria-disabled','true');updateExportProgress();}
 function message(text){$('status').textContent=text;}
 function boot(){
  worker?.terminate();ready=false;lock();$('retry').hidden=true;message('Loading the local drawing engine…');
@@ -21,13 +23,14 @@ function boot(){
   if(!current||data.id!==current.id)return;
   clearTimeout(deadline);if(current.revision!==revision||current.source!==source.value)return;
   const result=data.result;
+  if(result.error&&current.op&&accepted?.source===source.value){renderResult(accepted);message('Edit not applied');$('diagnostics').textContent=result.error;if(current.op==='set-appearance')$('appearance-status').textContent='Appearance not applied: '+result.error;return;}
   if(result.error){$('loading').hidden=true;message('Needs attention');$('diagnostics').textContent=[result.error,...(result.issues||[]).map(i=>`${i.path}: ${i.message}`)].join('\n');lock();$('undo').disabled=!history.length&&!(accepted&&accepted.source!==source.value);$('redo').disabled=!redoHistory.length;return;}
   if(!current.history&&accepted&&accepted.source!==result.source){history.push({source:accepted.source,layout_state:accepted.layout_state});history=history.slice(-30);redoHistory=[];}
   if(result.source!==source.value){source.value=result.source;revision++;}
   layoutState=result.layout_state;
   if(initialRevision===null&&source.value===templates[scene].source)initialRevision=projectRevision();
   const added=result.nodes?.find(n=>!accepted?.nodes?.some(old=>old.id===n.id));
-  accepted=result;renderResult(result,current.op==='add'?added?.id:null);
+  accepted=result;renderResult(result,current.op==='add'?added?.id:null);if(current.op==='set-appearance')$('appearance-status').textContent='Appearance applied. Save the project to keep this geometry.';
  };
 }
 let accepted=null;
@@ -44,10 +47,10 @@ function renderResult(result,selectID){
  for(const id of ['node','from','to']){const select=$(id),old=select.value;select.replaceChildren(...nodes.map(n=>{const o=document.createElement('option');o.value=n.id;o.textContent=`${n.label||n.id} · ${n.id}`;return o;}));if(nodes.some(n=>n.id===old))select.value=old;}
  if(selectID)$('node').value=selectID;else if(!previous&&nodes.some(n=>n.id==='api'))$('node').value='api';
  if(nodes.length>1&&$('from').value===$('to').value)$('to').selectedIndex=1;
- updateLabel();
+ restoreAppearance();updateLabel();
  const next=URL.createObjectURL(new Blob([result.svg],{type:'image/svg+xml'}));$('diagram').src=next;if(blobURL)URL.revokeObjectURL(blobURL);blobURL=next;$('open-svg').href=next;$('open-svg').setAttribute('aria-disabled','false');
  $('diagram').hidden=false;$('loading').hidden=true;$('canvas').classList.remove('stale');
- for(const id of actions)$(id).disabled=false;$('delete').disabled=nodes.length<2;
+ for(const id of actions)$(id).disabled=false;syncAppearance();$('delete').disabled=nodes.length<2;
  $('download-svg').disabled=false;$('download-source').disabled=false;$('download-project').disabled=false;$('undo').disabled=!history.length;$('redo').disabled=!redoHistory.length;
  const notes=(result.issues||[]).map(i=>`${i.severity} · ${i.path}: ${i.message}`);
  const quality=result.report?.readability,display=result.report?.display;
@@ -59,11 +62,11 @@ function renderResult(result,selectID){
  message(`${nodes.length} components · ${notes.length} diagnostics · ready`);
  const top=/projection:\s*top\b/.test(result.source);$('iso').setAttribute('aria-pressed',String(!top));$('top').setAttribute('aria-pressed',String(top));
 }
-function updateLabel(){$('label').value=accepted?.nodes?.find(n=>n.id===$('node').value)?.label||'';}
+function updateLabel(){$('label').value=accepted?.nodes?.find(n=>n.id===$('node').value)?.label||'';syncAppearance();}
 function replace(text,{remember=true,state=null}={}){if(remember){history.push({source:source.value,layout_state:layoutState});history=history.slice(-30);redoHistory=[];}source.value=text;layoutState=state;revision++;lock();request(null,{history:true});}
 function download(name,contents,type){if(!accepted||accepted.source!==source.value||$('canvas').classList.contains('stale'))return;const u=URL.createObjectURL(new Blob([contents],{type}));const a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);return true;}
 source.addEventListener('input',()=>{revision++;lock();message('Source changed — updating preview…');clearTimeout(timer);timer=setTimeout(()=>request(),550);});
-$('node').addEventListener('change',updateLabel);
+$('node').addEventListener('change',()=>{cancelAppearance('');appearanceDesign=null;$('appearance-design').hidden=true;$('appearance-generate').disabled=true;$('appearance-status').textContent='';restoreAppearance();updateLabel();});
 $('rename').addEventListener('submit',e=>{e.preventDefault();request({kind:'set-field',target:'node',id:$('node').value,fields:{[accepted?.nodes?.find(n=>n.id===$('node').value)?.label_field||'label']:$('label').value}});});
 $('add').onclick=()=>request({kind:'add'});
 $('delete').onclick=()=>request({kind:'delete',target:'node',id:$('node').value});
@@ -93,7 +96,43 @@ if(readmeTask){
  $('readme-task').hidden=false;$('readme-handoff').hidden=false;
  const next=document.querySelector('.intro .next');next.href='#readme-handoff';next.textContent='Add it to your README ↓';
 }
-$('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{if(f.size>196608)throw new Error('Choose a project under 192 KiB or YAML under 64 KiB.');const text=await f.text();if(f.name.endsWith('.json')){const project=JSON.parse(text);if(project.format&&project.format!=='yaml'&&project.format!=='json')throw new Error('Open D2 projects in local Studio; this playground edits YAML and JSON.');if(project.version!==1||typeof project.source!=='string'||!project.layout_state)throw new Error('Expected an iso-topology project with source and layout state.');replace(project.source,{state:project.layout_state});}else{if(f.size>65536)throw new Error('Choose YAML under 64 KiB.');replace(text);}}catch(error){$('diagnostics').textContent=error.message;}e.target.value='';};
+$('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{if(f.size>6*1024*1024)throw new Error('Choose a project under 6 MiB or YAML under 2 MiB.');const text=await f.text();if(f.name.endsWith('.json')){const project=JSON.parse(text);if(project.format&&project.format!=='yaml'&&project.format!=='json')throw new Error('Open D2 projects in local Studio; this playground edits YAML and JSON.');if(project.version!==1||typeof project.source!=='string'||!project.layout_state)throw new Error('Expected an iso-topology project with source and layout state.');replace(project.source,{state:project.layout_state});}else{if(f.size>2*1024*1024)throw new Error('Choose YAML under 2 MiB.');replace(text);}}catch(error){$('diagnostics').textContent=error.message;}e.target.value='';};
+
+let appearanceJob=null,appearanceDesign=null,appearanceRead=0;
+function appearanceKey(){return JSON.stringify([revision,serial,$('node').value,source.value]);}
+function cancelAppearance(text){
+ appearanceRead++;$('appearance-error').hidden=true;
+ if(!appearanceJob)return;
+ appearanceJob.abort();appearanceJob=null;$('appearance-cancel').hidden=true;
+ $('appearance-status').textContent=text;
+}
+function restoreAppearance(){const current=accepted?.nodes?.find(n=>n.id===$('node').value)?.appearance;$('appearance-current').textContent=current?('Current: '+(current.name||'Custom appearance')):'Basic shape';$('appearance-brief').value=current?.brief||'';}
+function syncAppearance(){$('appearance-generate').disabled=!appearanceDesign||$('appearance-brief').value!==appearanceDesign.brief||Boolean(appearanceJob)||$('canvas').classList.contains('stale');}
+$('appearance-brief').addEventListener('input',()=>{cancelAppearance('');syncAppearance();if(appearanceDesign&&$('appearance-brief').value!==appearanceDesign.brief)$('appearance-status').textContent='Description changed. Copy the request to your Agent and open its revised design.';});
+$('appearance-copy').onclick=async()=>{
+ try{const text=appearanceDesignRequest({node:$('node').value,label:$('label').value,brief:$('appearance-brief').value,source:source.value});await navigator.clipboard.writeText(text);$('appearance-status').textContent='Copied. Give this to your Agent, then open the returned design file here.';}
+ catch(error){$('appearance-status').textContent=error.message;}
+};
+$('appearance-file').onchange=async e=>{
+ cancelAppearance('');appearanceDesign=null;$('appearance-design').hidden=true;syncAppearance();
+ const file=e.target.files[0],token=appearanceRead,key=appearanceKey();if(!file)return;
+ try{if(file.size>128*1024)throw Error('Choose a node appearance design under 128 KiB.');const design=parseAppearanceDesign(await file.text());if(token!==appearanceRead||key!==appearanceKey())return;
+ appearanceDesign=design;$('appearance-name').textContent=design.name||'Custom node appearance';$('appearance-description').textContent=design.brief;$('appearance-brief').value=design.brief;$('appearance-design').hidden=false;$('appearance-status').textContent='Design ready. Generate to apply it to the selected component.';syncAppearance();
+ }catch(error){if(token===appearanceRead)$('appearance-status').textContent=error.message;}finally{e.target.value='';}
+};
+$('appearance-generate').onclick=async()=>{
+ if(!appearanceDesign||$('appearance-brief').value!==appearanceDesign.brief||$('canvas').classList.contains('stale'))return;
+ cancelAppearance('');const job=new AbortController();appearanceJob=job;const key=appearanceKey(),node=$('node').value;
+ $('appearance-generate').disabled=true;$('appearance-cancel').hidden=false;$('appearance-status').textContent='Generating the node appearance locally…';
+ try{const result=await generateNodeAppearance(appearanceDesign,{signal:job.signal});const op=await appearanceEdit(node,result);
+ if(job.signal.aborted||appearanceJob!==job||key!==appearanceKey())return;
+ appearanceJob=null;$('appearance-cancel').hidden=true;$('appearance-status').textContent='Geometry generated. Checking the updated diagram…';request(op);
+ }catch(error){if(appearanceJob===job){$('appearance-status').textContent='The design could not be built. Your diagram is unchanged. Share the details with your Agent to revise it.';$('appearance-error').hidden=false;$('appearance-error').querySelector('pre').textContent=error.message;}}
+ finally{if(appearanceJob===job){appearanceJob=null;$('appearance-cancel').hidden=true;syncAppearance();}}
+};
+$('appearance-cancel').onclick=()=>{cancelAppearance('Generation cancelled. Your diagram is unchanged.');syncAppearance();};
+$('appearance-reset').onclick=()=>request({kind:'set-appearance',target:'node',id:$('node').value,fields:{asset:''}});
+
 $('retry').onclick=boot;
 source.value=templates[scene].source;$('scene-name').textContent=templates[scene].name;for(const b of document.querySelectorAll('[data-template]'))b.setAttribute('aria-pressed',String(b.dataset.template===scene));boot();
 fetch('version.json').then(r=>r.json()).then(v=>{$('version').textContent=`Engine ${v.commit.slice(0,7)} · no model calls`;}).catch(()=>{});

@@ -244,6 +244,10 @@ func Flatten(n *model.Node, theme *model.Theme) (string, iso25d.ConvertOpts) {
 		}
 	}
 
+	if n.Appearance != nil {
+		o.Model = model.AppearanceMesh(n.Appearance)
+		return "model", o
+	}
 	return n.Shape, o
 }
 

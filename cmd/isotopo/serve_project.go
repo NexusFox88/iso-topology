@@ -25,10 +25,11 @@ func isStudioProject(path string) bool {
 }
 
 // Project requests carry their own source and history. There is no mutable
-// server-side layout cache; parallel previews cannot contaminate one another.
+// authoritative server-side layout state; parallel previews cannot contaminate
+// one another. Field reads may reuse an exact source/state snapshot of a drawing.
 func studioProjectRequests(next http.Handler, format string) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		if r.Method != http.MethodPost {
+		if r.Method != http.MethodPost || r.URL.Path == "/api/appearance" {
 			next.ServeHTTP(w, r)
 			return
 		}
@@ -43,7 +44,7 @@ func studioProjectRequests(next http.Handler, format string) http.Handler {
 			Reflow   bool             `json:"reflow"`
 			Width    float64          `json:"width"`
 		}
-		decoder := json.NewDecoder(http.MaxBytesReader(w, r.Body, 4<<20))
+		decoder := json.NewDecoder(http.MaxBytesReader(w, r.Body, studioSourceLimit))
 		if err := decoder.Decode(&request); err != nil {
 			http.Error(w, err.Error(), 400)
 			return
@@ -87,14 +88,20 @@ func saveStudioProject(path, format string, source []byte, options iso.DesignOpt
 	if err != nil {
 		return iso.LayoutState{}, err
 	}
-	data, err := json.MarshalIndent(iso.DesignProject{Version: 1, Format: format, Source: string(source), State: design.State}, "", "  ")
-	if err != nil {
-		return iso.LayoutState{}, err
-	}
-	if err = atomicStudioWrite(path, data); err != nil {
+	if err := writeStudioProject(path, format, source, design.State); err != nil {
 		return iso.LayoutState{}, err
 	}
 	return design.State, nil
+}
+
+// Persist only a freshly validated design or the exact accepted source/state
+// retained by Studio. Unknown or stale revisions must use saveStudioProject.
+func writeStudioProject(path, format string, source []byte, state iso.LayoutState) error {
+	data, err := json.MarshalIndent(iso.DesignProject{Version: 1, Format: format, Source: string(source), State: state}, "", "  ")
+	if err != nil {
+		return err
+	}
+	return atomicStudioWrite(path, data)
 }
 func atomicStudioWrite(path string, data []byte) error {
 	info, err := os.Stat(path)

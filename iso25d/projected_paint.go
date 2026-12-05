@@ -87,6 +87,10 @@ func overrideAlpha(base alphaRange, surfaces map[string]*FaceSurface, name strin
 // particular Wireframe and faces are currently implemented only by selected
 // renderers; intent alone must never erase pixels that are still emitted.
 func ShapePaint(shape string, o ConvertOpts, minAlpha float64) ProjectedPaint {
+	if strings.EqualFold(strings.TrimSpace(shape), "model") {
+		// Raster sample coverage is not yet certified for spatial clipping.
+		return ProjectedPaint{Uncertain: true}
+	}
 	shape = strings.ToLower(strings.TrimSpace(shape))
 	out := ProjectedPaint{}
 	if supportsStructuredRows(shape) && (len(o.Rows) > 0 || len(o.Cells) > 0) {

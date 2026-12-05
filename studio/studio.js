@@ -24,9 +24,10 @@ function designIsCurrent(){return !DESIGN_MODE||(designValid&&srcEl.value===acce
 // All project requests submit history explicitly. Accept a response only while
 // both the editor and layout still match the snapshot it was requested for.
 async function studioFetch(url,init={}){
- if(!DESIGN_MODE||init.method!=='POST')return fetch(url,init);
+ if(init.method!=='POST'||(!DESIGN_MODE&&!init.appearance))return fetch(url,init);
  const source=srcEl.value,state=stateKey(),revision=designRevision;
- const options={...init,body:JSON.stringify({source:init.body,previous:layoutState,reflow:!!init.reflow,purpose:init.purpose}),headers:{'Content-Type':'application/json'}};
+ const options={...init,body:JSON.stringify({source:init.body,previous:DESIGN_MODE?layoutState:undefined,appearance:init.appearance,reflow:!!init.reflow,purpose:init.purpose}),headers:{'Content-Type':'application/json'}};
+ delete options.appearance;
  const response=await fetch(url,options),decode=response.json.bind(response);
  if(!response.ok&&!url.startsWith('/api/save')&&revision===designRevision&&srcEl.value===source&&stateKey()===state){
   showIssues([{severity:'error',path:'$',message:await response.clone().text()}]);
@@ -99,12 +100,15 @@ function restoreDraft(){
    edits is never touched — this is chrome only. */
 const I18N={
   en:{
-    exp_project:"↓ Project", recompose:"Recompose", purpose:"Use", purpose_overview:"README overview", purpose_explanation:"Detailed explanation", purpose_deployment:"Deployment map",
+    properties:"Properties", source:"Source", inspector:"Inspector", export:"Export", add_node:"+ Node", undo:"Undo (⌘Z)", redo:"Redo (⌘⇧Z)",
+    canvas_title:"Your diagram", selection_empty:"Select a node or connection to edit its properties.", canvas_settings:"Canvas & background",
+    guide_move:"Move around", guide_move_detail:"Drag empty canvas to pan. Scroll to zoom.", guide_edit:"Edit an object", guide_edit_detail:"Select to resize or change direction. Double-click for all settings.", guide_connect:"Connect nodes", guide_connect_detail:"Hover a node, then drag its connection handle to another node.",
+    exp_project:"Project file", recompose:"Recompose", purpose:"Use", purpose_overview:"README overview", purpose_explanation:"Detailed explanation", purpose_deployment:"Deployment map",
     brand_sub:"isometric diagrams as code", save_policy:"Saved locally", save_static:"Static preview · no file sync", save_pending:"Unsaved changes", save_busy:"Saving…", save_error:"Not saved", save_offline:"Renderer offline", close:"Close", source_editor:"Diagram source", lang_title:"Language · 语言",
     stale:"showing last good render",
-    exp_svg:"↓ SVG", t_exp_svg:"download exactly what the canvas shows (last good render if the source is broken)",
-    exp_png:"↓ PNG", t_exp_png:"download the current render as PNG (2x)",
-    exp_yaml:"↓ Source", t_exp_yaml:"download the current source file",
+    exp_svg:"SVG image", t_exp_svg:"download exactly what the canvas shows (last good render if the source is broken)",
+    exp_png:"PNG image · 2×", t_exp_png:"download the current render as PNG (2x)",
+    exp_yaml:"Source file", t_exp_yaml:"download the current source file",
     overwrite:"Save now", t_overwrite:"save the current source now; serve mode also saves automatically",
     t_zoom_in:"zoom in (⌘+)", t_zoom_out:"zoom out (⌘−)", t_zoom_fit:"fit to window (⌘0)", t_zoom_reset:"reset to 100%",
     t_splitter:"drag to resize the editor",
@@ -119,8 +123,8 @@ const I18N={
     hk_jump:"Jump to an error", hk_jump_v:"click it in the issues panel", hk_delete:"Delete selected",
     ctx_add:"＋ Add node", ctx_edit:"✎ Edit details", ctx_dup:"⧉ Duplicate", ctx_del:"✕ Delete",
     detail_title:"Edit details", detail_cancel:"Cancel", detail_apply:"Update",
-    foot_hover:"Hover a node to jump to its source · click to pin · double-click or right-click to edit",
-    foot_zoom:"Scroll to zoom · drag empty canvas to box-select (shift+click adds) · alt-drag or middle-drag to pan · double-click empty canvas to reset",
+    foot_hover:"Click a node or connection to edit · drag canvas to pan · Shift+drag to select",
+    foot_zoom:"Scroll to zoom · drag canvas to pan · Shift+drag to select · double-click empty canvas to reset",
     foot_render:"render", foot_shortcuts:"Shortcuts",
     foot_origsvg:"Original SVG", foot_browse:"Browse nodes", foot_about:"Studio guide",
     // dynamic
@@ -129,24 +133,27 @@ const I18N={
     offline:"Offline", t_offline:'renderer unreachable — is "isotopo serve" still running?',
     t_offline_write:'cannot write file — is "isotopo serve" still running?',
     rendering:"Rendering…", render_failed:"Render failed", t_render_failed:"the source has errors — see the issues panel",
-    view_iso:"◳ Iso", view_plan:"◰ Plan",
+    view_iso:"2.5D", view_plan:"Top view",
     saving:"Saving…", not_saved:"Not saved", saved:"Saved", wrote:"wrote", save_failed:"Save failed",
     t_autosaved:"auto-saved to the source file", updated_from_file:"Updated from file",
     no_fields:"No editable fields.", edit_node:"Edit node — ", edit_canvas:"Edit canvas & background", edit_edge:"Edit edge — ",
     copy_from:"Copy style from", copy_pick:"Pick a node…", dd_none:"(none)", code:"Code",
-    t_jump:"click to jump to this line", panel_hide:"hide editor (⌘E)", panel_show:"show editor (⌘E)",
+    t_jump:"click to jump to this line", panel_hide:"Hide inspector", panel_show:"Show inspector",
     eff_auto:"auto", eff_inherits:"inherits", eff_default:"default", df_unset:"unset",
     opt_solid:"Solid", opt_dashed:"Dashed", opt_dotted:"Dotted", opt_none:"(none)",
     df_embedded:"Embedded image", df_replace:"Replace…", df_icon_ph:"iso://… or pick a file",
     df_clear:"Clear", df_browse:"Browse…"
   },
   zh:{
-    exp_project:"↓ 项目", recompose:"重新构图", purpose:"用途", purpose_overview:"README 概览", purpose_explanation:"详细说明", purpose_deployment:"部署视图",
+    properties:"属性", source:"源码", inspector:"检查器", export:"导出", add_node:"+ 节点", undo:"撤销 (⌘Z)", redo:"重做 (⌘⇧Z)",
+    canvas_title:"图形设置", selection_empty:"选中节点或连线，即可编辑它的属性。", canvas_settings:"画布与背景",
+    guide_move:"浏览画布", guide_move_detail:"拖动空白区域平移，滚轮缩放。", guide_edit:"编辑对象", guide_edit_detail:"选中后调整尺寸或方向，双击打开全部设置。", guide_connect:"连接节点", guide_connect_detail:"悬停节点，将连线手柄拖到另一个节点。",
+    exp_project:"项目文件", recompose:"重新构图", purpose:"用途", purpose_overview:"README 概览", purpose_explanation:"详细说明", purpose_deployment:"部署视图",
     brand_sub:"代码即等距架构图", save_policy:"已保存到本地", save_static:"静态预览 · 不同步文件", save_pending:"有未保存的修改", save_busy:"保存中…", save_error:"未保存", save_offline:"渲染器离线", close:"关闭", source_editor:"图形源码", lang_title:"Language · 语言",
     stale:"显示上一次成功的渲染",
-    exp_svg:"↓ SVG", t_exp_svg:"下载画布当前所见(源码出错时为上次成功的渲染)",
-    exp_png:"↓ PNG", t_exp_png:"以 PNG 下载当前渲染(2 倍)",
-    exp_yaml:"↓ 源码", t_exp_yaml:"下载当前格式的源码",
+    exp_svg:"SVG image", t_exp_svg:"下载画布当前所见(源码出错时为上次成功的渲染)",
+    exp_png:"PNG image · 2×", t_exp_png:"以 PNG 下载当前渲染(2 倍)",
+    exp_yaml:"源码文件", t_exp_yaml:"下载当前格式的源码",
     overwrite:"立即保存", t_overwrite:"立即保存当前源码；serve 模式也会自动保存",
     t_zoom_in:"放大 (⌘+)", t_zoom_out:"缩小 (⌘−)", t_zoom_fit:"适应窗口 (⌘0)", t_zoom_reset:"重置为 100%",
     t_splitter:"拖动以调整编辑器宽度",
@@ -161,8 +168,8 @@ const I18N={
     hk_jump:"跳转到错误", hk_jump_v:"在问题面板中点击它", hk_delete:"删除选中对象",
     ctx_add:"＋ 添加节点", ctx_edit:"✎ 编辑详情", ctx_dup:"⧉ 复制", ctx_del:"✕ 删除",
     detail_title:"编辑详情", detail_cancel:"取消", detail_apply:"更新",
-    foot_hover:"悬停节点跳转到源码 · 点击固定 · 双击或右键编辑",
-    foot_zoom:"滚轮缩放 · 空白处拖动框选(shift+点击增删) · alt 或中键拖动平移 · 双击空白画布重置",
+    foot_hover:"单击节点或连线编辑 · 拖动画布平移 · Shift+拖动框选",
+    foot_zoom:"滚轮缩放 · 拖动画布平移 · Shift+拖动框选 · 双击空白画布重置",
     foot_render:"渲染", foot_shortcuts:"全部快捷键",
     foot_origsvg:"原始 SVG", foot_browse:"浏览节点", foot_about:"关于 Studio",
     // dynamic
@@ -171,12 +178,12 @@ const I18N={
     offline:"离线", t_offline:'渲染器不可达 —— "isotopo serve" 还在运行吗?',
     t_offline_write:'无法写入文件 —— "isotopo serve" 还在运行吗?',
     rendering:"渲染中…", render_failed:"渲染失败", t_render_failed:"源码有错误 —— 见问题面板",
-    view_iso:"◳ 等距", view_plan:"◰ 平面",
+    view_iso:"2.5D 等距", view_plan:"俯视",
     saving:"保存中…", not_saved:"未保存", saved:"已保存", wrote:"已写入", save_failed:"保存失败",
     t_autosaved:"已自动保存到源文件", updated_from_file:"已从文件更新",
     no_fields:"无可编辑字段。", edit_node:"编辑节点 — ", edit_canvas:"编辑画布与背景", edit_edge:"编辑连线 — ",
     copy_from:"复制样式自", copy_pick:"选择节点…", dd_none:"(无)", code:"代码",
-    t_jump:"点击跳转到该行", panel_hide:"隐藏编辑器 (⌘E)", panel_show:"显示编辑器 (⌘E)",
+    t_jump:"点击跳转到该行", panel_hide:"隐藏检查器", panel_show:"显示检查器",
     eff_auto:"自动", eff_inherits:"继承", eff_default:"默认", df_unset:"未设置",
     opt_solid:"实线", opt_dashed:"虚线", opt_dotted:"点线", opt_none:"(无)",
     df_embedded:"内嵌图片", df_replace:"替换…", df_icon_ph:"iso://… 或选择文件",
@@ -202,12 +209,15 @@ function applyI18n(){
   document.documentElement.lang=UILANG;
   srcEl.setAttribute("aria-label",L("source_editor"));
   refreshStatusText();
+  updateToggleIcon();
   updateSavePolicy();
 }
 function toggleLang(){
   UILANG = UILANG==='zh'?'en':'zh';
   try{localStorage.setItem('isotopo-uilang',UILANG);}catch(_){ }
   applyI18n();
+  showIssues(currentIssues);
+  refreshSelectionEditor();
   // the detail modal's field labels are localized server-side at fetch time;
   // if it's open, re-fetch so they switch language too.
   if(typeof detailModal!=='undefined' && detailModal && !detailModal.hidden && detailTarget) openDetail(detailTarget);
@@ -322,6 +332,7 @@ function glowOnly(id){
   zoomer.querySelectorAll('g[data-part-id]').forEach(g=>{
     const gid=g.getAttribute('data-part-id');
     g.classList.toggle('hi', gid===id || (id!==null && gid.replace(/~\d+$/,'')===id));
+    g.classList.toggle('selected-node',pinId!==null&&(gid===pinId||gid.replace(/~\d+$/,'')===pinId));
   });
 }
 
@@ -526,8 +537,9 @@ function userPxScale(){
 // Re-size existing handles after a zoom changes the user→px ratio (pan leaves
 // it unchanged, so this is a cheap no-op then).
 function rescaleHandles(){
-  const l=zoomer.querySelector('#conn-handles'); if(!l) return;
   const s=userPxScale();
+  zoomer.querySelectorAll('.seg-handle').forEach(c=>{c.style.setProperty('--handle-unit',String(s));c.setAttribute('r',5*s);c.setAttribute('stroke-width',1.5*s);});
+  const l=zoomer.querySelector('#conn-handles'); if(!l) return;
   l.querySelectorAll('.conn-handle').forEach(c=>{ c.setAttribute('r',HANDLE_R*s); c.setAttribute('stroke-width',1.5*s); });
   const rb=l.querySelector('#conn-rubber'); if(rb) rb.setAttribute('stroke-width',1.8*s);
 }
@@ -630,7 +642,7 @@ function showHandles(g){
     c.addEventListener('mouseenter',()=>{cancelClear();c.setAttribute('fill',HANDLE_HOV);});
     c.addEventListener('mouseleave',()=>c.setAttribute('fill',HANDLE_COL));
     c.addEventListener('mousedown',ev=>{
-      if(ev.button!==0) return;
+      if(ev.button!==0||ev.altKey||spacePan) return;
       ev.preventDefault(); ev.stopPropagation();
       const line=document.createElementNS('http://www.w3.org/2000/svg','polyline');
       line.setAttribute('points',cx+','+cy+' '+cx+','+cy);
@@ -688,7 +700,7 @@ window.addEventListener('mousemove',ev=>{
     // Sweep stray node highlight: a node keeps .hi when the pointer slips off it
     // onto an in-SVG connection handle (which suppresses the node's mouseleave
     // clear). On open canvas, clear any non-pinned highlight left behind.
-    zoomer.querySelectorAll('g[data-part-id].hi').forEach(g=>{ if(pinId!==g.getAttribute('data-part-id')) g.classList.remove('hi'); });
+    zoomer.querySelectorAll('g[data-part-id].hi').forEach(g=>{ if(pinId!==g.getAttribute('data-part-id')) g.classList.remove('hi','selected-node','sel','dragging','drop-target'); });
   }
 },true);
 
@@ -744,7 +756,7 @@ function wireHover(){
       // the <g> when the pointer enters an overlaid element.
       if(ev.relatedTarget && ev.relatedTarget.classList && ev.relatedTarget.classList.contains('conn-handle')) return;
       clearHandles();
-      if(pinId!==id) g.classList.remove('hi');
+      if(pinId!==id) g.classList.remove('hi','selected-node','sel','dragging','drop-target');
       paint(pinnedRange());
     });
     g.addEventListener('click',e=>{
@@ -757,8 +769,9 @@ function wireHover(){
         if(!isContainerId(bid)) toggleSelect(bid);
         return;
       }
-      pinId = (pinId===id)?null:id; pinCi=null;   // pinning a node clears any edge pin
-      glowOnly(pinId); glowEdge(null);
+      if(marqueeJustEnded){marqueeJustEnded=false;return;}
+      pinId = id; pinCi=null;   // pinning a node clears any edge pin
+      glowOnly(pinId); glowEdge(null); refreshSelectionEditor();
       const pr=pinnedRange();
       paint(pr);
       if(pr) scrollToLine(pr[0]);
@@ -778,8 +791,9 @@ function wireHover(){
     });
     p.addEventListener('click',e=>{
       e.stopPropagation();
-      pinCi = (pinCi===ci)?null:ci; pinId=null;   // pinning an edge clears any node pin
-      glowOnly(null); glowEdge(pinCi);
+      if(marqueeJustEnded){marqueeJustEnded=false;return;}
+      pinCi = ci; pinId=null;   // pinning an edge clears any node pin
+      glowOnly(null); glowEdge(pinCi); refreshSelectionEditor();
       const pr=pinnedRange();
       paint(pr);
       if(pr) scrollToLine(pr[0]);
@@ -880,7 +894,12 @@ function nearestEditableSegment(p,cx,cy){
 
 function beginSegmentDrag(p,seg,e){
   if(!serverOK||nodeDrag||edgeDrag) return;
-  removeSegHandles(p);p.classList.remove('edge-hover');
+  // A segment handle is itself a selection target. It is removed for the
+  // preview, so selection cannot depend on a later click on that DOM node.
+  const ci=Number(p.getAttribute('data-connector')),changed=pinCi!==ci||pinId!==null;
+  pinCi=ci;pinId=null;glowOnly(null);glowEdge(pinCi);
+  if(changed)refreshSelectionEditor();
+  removeSegHandles(p,true);p.classList.remove('edge-hover');
   renderVersion++;
   const m=p.ownerSVGElement.getScreenCTM();if(!m)return;
   edgeDrag={segmentEdit:true,el:p,ci:+p.getAttribute('data-connector'),seg,x:e.clientX,y:e.clientY,
@@ -905,7 +924,8 @@ function requestSegmentPreview(d,e,release){
   const delta=segmentDragDelta(d,e);
   if(release)d.released=true;
   if(Math.abs(delta[0])<=2&&Math.abs(delta[1])<=2){
-    if(release){cancelSegmentDrag();return;}
+    if(release){marqueeJustEnded=true;cancelSegmentDrag();return;}
+    if(!d.desired)return;
     delta[0]=delta[1]=0;
   }
   if(!d.desired||d.desired[0]!==delta[0]||d.desired[1]!==delta[1]){
@@ -925,7 +945,10 @@ function cancelSegmentDrag(){
   document.body.style.cursor='';
   // The preview never changes source. Restore its original picture even when
   // typing invalidated the gesture; the normal stale/render UI handles typing.
-  installSegmentSVG(d.originalSvg,d.frame,true);
+  // A click must keep its original DOM target until the trailing click event.
+  // Replacing an unchanged SVG here used to swallow edge selection entirely.
+  if(d.previewInstalled)installSegmentSVG(d.originalSvg,d.frame,true);
+  else if(pinCi!=null)showSegHandles(d.el);
 }
 function finishSegmentDrag(d){
   if(!segmentDragCurrent(d)||!d.released||d.accepted!==d.version||!d.result)return;
@@ -962,7 +985,7 @@ async function pumpSegmentPreview(d){
       if(!segmentDragCurrent(d))return;
       if(version!==d.version)continue; // coalesce, never display stale answers
       d.result=data;d.accepted=version;
-      installSegmentSVG(data.svg,d.frame,false);
+      d.previewInstalled=true;installSegmentSVG(data.svg,d.frame,false);
     }
     finishSegmentDrag(d);
   }finally{d.running=false;}
@@ -1024,7 +1047,7 @@ const ctxmenu=document.getElementById('ctxmenu');
 const detailModal=document.getElementById('detailModal');
 const detailFields=document.getElementById('detailFields');
 const detailTitle=document.getElementById('detailTitle');
-let ctxTarget=null, detailTarget=null;
+let ctxTarget=null, detailTarget=null, detailAppearance=null, appearanceRead=0, detailGeneration=0, appearanceBusy=false;
 function escAttr(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');}
 // A part is a container (group/boundary/composite lane) if its source block
 // holds a nested `parts:` key. Containers can't be duplicated (children would
@@ -1064,15 +1087,15 @@ async function opCommit(op,t){
   if(!serverOK) return;
   try{
     const r=await studioFetch('/api/op?op='+op+'&'+qpFor(t)+'&format='+encodeURIComponent(LANG)+projQS(),{method:'POST',body:srcEl.value});
-    if(!r.ok) return;
+    if(!r.ok)throw Error(await r.text());
     const data=await r.json();
-    if(!data.svg||typeof data.yaml!=='string')return;
+    if(!data.svg||typeof data.yaml!=='string')throw Error(L('render_failed'));
     pushUndo();
     if(typeof data.yaml==='string'){ srcEl.value=data.yaml; setDirty(srcEl.value!==ORIGINAL);
       persistDraft(); }
     if(data.svg){ updateModel(data); zoomer.innerHTML=data.svg; buildMap(); paint(pinnedRange()); wireHover(); wireDrag(); adaptStage(); markRendered(); }
     showIssues(data.issues||[]);
-  }catch(_){}
+  }catch(error){if(!error.stale)showIssues([{severity:'error',path:'$',message:String(error.message||error)}]);}
 }
 // deletePinned removes the currently pinned node/edge via the same op as the
 // right-click Delete. Containers (group/boundary lanes) are protected, matching
@@ -1121,15 +1144,33 @@ function inEditable(){
    Each commit snapshots the pre-change YAML; ⌘Z/⌘⇧Z restore it. Plain
    typing in the editor keeps the textarea's own native undo. ────────────── */
 let undoStack=[], redoStack=[];
-function pushUndo(){ undoStack.push(snapshot()); if(undoStack.length>100) undoStack.shift(); redoStack=[]; }
+function refreshHistoryControls(){
+  document.getElementById('undo').disabled=!undoStack.length||!serverOK;
+  document.getElementById('redo').disabled=!redoStack.length||!serverOK;
+}
+let workspaceAdding=false;
+async function addWorkspaceNode(){
+  if(workspaceAdding||!serverOK)return;
+  const button=document.getElementById('add-node'),before=new Set((window.interactionModel||[]).map(p=>p.id));
+  workspaceAdding=true;button.disabled=true;
+  try{
+    await opCommit('add',{kind:'node',key:''});
+    const added=(window.interactionModel||[]).find(p=>!before.has(p.id));
+    if(added){
+      clearSelection();pinId=added.id;pinCi=null;
+      showWorkspacePane('properties');paint(pinnedRange());glowOnly(pinId);refreshSelectionEditor();fitView();
+    }
+  }finally{workspaceAdding=false;button.disabled=!serverOK;}
+}
+function pushUndo(){ undoStack.push(snapshot()); if(undoStack.length>100) undoStack.shift(); redoStack=[]; if(typeof refreshHistoryControls==='function')refreshHistoryControls(); }
 function applyHistory(v){
   cancelSegmentDrag();
   restoreSnapshot(v); setDirty(srcEl.value!==ORIGINAL);
   persistDraft();
   buildMap(); paint(pinnedRange()); if(serverOK) rerender();
 }
-function undo(){ cancelSegmentDrag();if(!undoStack.length) return; redoStack.push(snapshot()); applyHistory(undoStack.pop()); }
-function redo(){ cancelSegmentDrag();if(!redoStack.length) return; undoStack.push(snapshot()); applyHistory(redoStack.pop()); }
+function undo(){ cancelSegmentDrag();if(!undoStack.length) return; redoStack.push(snapshot()); applyHistory(undoStack.pop()); if(typeof refreshHistoryControls==='function')refreshHistoryControls(); }
+function redo(){ cancelSegmentDrag();if(!redoStack.length) return; undoStack.push(snapshot()); applyHistory(redoStack.pop()); if(typeof refreshHistoryControls==='function')refreshHistoryControls(); }
 function qpFor(t){
   if(t.kind==='node') return 'kind=node&id='+encodeURIComponent(t.key);
   if(t.kind==='edge') return 'kind=edge&ci='+t.key;
@@ -1520,12 +1561,13 @@ function boolHTML(f,id,key,orig){
 async function openDetail(t){
   hideCtx();
   if(!serverOK) return;
-  const qp = qpFor(t);
+  const qp = qpFor(t), generation=++detailGeneration;
   try{
     const r=await studioFetch('/api/fields?'+qp+'&format='+encodeURIComponent(LANG)+'&uilang='+encodeURIComponent(UILANG),{method:'POST',body:srcEl.value});
     if(!r.ok) return;
     const data=await r.json();
-    detailTarget=t;
+    if(generation!==detailGeneration)return;
+    detailFields.inert=false; detailTarget=t; detailAppearance=null; appearanceRead++; appearanceBusy=false; document.getElementById('detailApply').disabled=false;
     const fields=data.fields||[];
     if(t.kind==='node'){
       detailTitle.textContent=L('edit_node')+t.key;
@@ -1535,43 +1577,172 @@ async function openDetail(t){
       const fv=k=>{const f=fields.find(x=>x.key===k);return f?f.value:'';};
       detailTitle.textContent=L('edit_edge')+(fv('from')||'?')+' → '+(fv('to')||'?');
     }
-    if(!fields.length){
+    if(LANG==='d2'&&data.appearance_editable){
+      detailFields.innerHTML='<div class="df-tabs df-single-pane"><div class="df-rail"></div><div class="df-panes"></div></div>';
+      insertAppearancePane(data.appearance,generation);
+      const pane=detailFields.querySelector('.appearance-pane'),tab=detailFields.querySelector('[data-tab="appearance"]');
+      pane.hidden=false;tab.classList.add('active');
+      wireDetailInputs();
+    }else if(!fields.length){
       detailFields.innerHTML='<div class="df-desc" style="padding:8px 0">'+L('no_fields')+'</div>';
     }else{
       detailFields.innerHTML=renderFields(fields);
       if(t.kind==='node') prependCopyFrom(t.key);
       if(t.kind==='edge') insertEdgeArrow();
+      if(t.kind==='node'&&LANG!=='d2'&&!['group','boundary','composite','iso_text','title'].includes(fields.find(f=>f.key==='shape')?.value)) insertAppearancePane(data.appearance,generation);
       wireDetailInputs();
     }
     showDialog(detailModal);
   }catch(_){}
 }
-function closeDetail(){hideDialog(detailModal); detailTarget=null;}
+// Appearance is a portable node resource. Presets and imported files are staged
+// in this dialog and committed with all other fields as one undoable edit.
+function insertAppearancePane(current,generation){
+ const rail=detailFields.querySelector('.df-rail'),panes=detailFields.querySelector('.df-panes');
+ if(!rail||!panes)return;
+ const zh=UILANG==='zh',label=zh?'节点造型':'Node appearance';
+ rail.insertAdjacentHTML('beforeend','<button type="button" class="df-tab" data-tab="appearance">'+label+'</button>');
+ const pane=document.createElement('div');pane.className='df-pane appearance-pane';pane.dataset.pane='appearance';pane.hidden=true;
+ pane.innerHTML='<h3>'+label+'</h3><p class="df-desc">'+(zh?'为当前节点描述造型，或选择现成模型。资源随图保存。':'Describe a shape for this node, or use a ready-made model. Resources travel with your diagram.')+'</p><p class="appearance-current"></p><div class="appearance-grid" aria-label="'+label+'"></div><div class="appearance-actions"><label class="appearance-import">'+(zh?'导入 GLB 模型':'Import GLB model')+'<input type="file" accept=".glb,model/gltf-binary" aria-label="'+(zh?'导入 GLB 模型':'Import GLB model')+'"></label><button type="button" class="appearance-reset">'+(zh?'恢复基础形状':'Use basic shape')+'</button></div><p class="appearance-status" role="status" aria-live="polite"></p><details class="appearance-agent"><summary>'+(zh?'描述自定义造型':'Describe a custom shape')+'</summary><p class="df-desc">'+(zh?'将要求复制给已连接 iso-topology 的 Agent，由它创建并应用造型。':'Copy your request to an Agent connected to iso-topology to create and apply the shape.')+'</p><textarea rows="3" aria-label="'+(zh?'造型描述':'Appearance description')+'" placeholder="'+(zh?'例如：低矮的金属机箱，深蓝侧板，三个网络接口。':'A low metal enclosure, navy side panels, three network ports.')+'"></textarea><button type="button" class="appearance-copy">'+(zh?'复制给 Agent':'Copy request for Agent')+'</button></details>';
+ // A custom design request is the primary path; the offline library remains
+ // an optional starting point. The Agent handles modeling, never the user.
+ const agent=pane.querySelector('.appearance-agent');
+ agent.open=true;
+ pane.insertBefore(agent,pane.querySelector('.appearance-grid'));
+ const libraryHeading=document.createElement('h4');libraryHeading.className='appearance-library-heading';libraryHeading.textContent=zh?'现成造型':'Ready-made shapes';
+ pane.insertBefore(libraryHeading,pane.querySelector('.appearance-grid'));
+ pane.querySelector('textarea').value=current?.brief||'';
+ panes.appendChild(pane);
+ const status=pane.querySelector('.appearance-status'),grid=pane.querySelector('.appearance-grid');
+ pane.querySelector('.appearance-current').textContent=(zh?'当前：':'Current: ')+(current?.name||(current? (zh?'自定义模型':'Custom model'):(zh?'基础形状':'Basic shape')));
+ function stage(value,message){appearanceBusy=false;document.getElementById('detailApply').disabled=false;detailAppearance=value;appearanceRead++;status.textContent=message;grid.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.preset===value.preset)));}
+ pane.querySelector('.appearance-reset').onclick=()=>stage({reset:true},zh?'应用后恢复基础形状。':'The basic shape will be restored when you apply.');
+ pane.querySelector('input[type=file]').onchange=async e=>{
+  const file=e.target.files[0];if(!file)return;
+  const token=++appearanceRead;detailAppearance=null;appearanceBusy=false;document.getElementById('detailApply').disabled=false;
+  if(file.size>8*1024*1024){status.textContent=zh?'模型不能超过 8 MiB。':'Models must be 8 MiB or smaller.';return;}
+  appearanceBusy=true;document.getElementById('detailApply').disabled=true;
+  status.textContent=zh?'正在读取模型…':'Reading model…';
+  try{const bytes=new Uint8Array(await file.arrayBuffer());let binary='';for(let i=0;i<bytes.length;i+=8192)binary+=String.fromCharCode(...bytes.subarray(i,i+8192));
+   if(token!==appearanceRead||generation!==detailGeneration)return;
+   stage({glb:btoa(binary),name:file.name},(zh?'待应用：':'Ready to apply: ')+file.name);
+  }catch(_){if(token===appearanceRead){appearanceBusy=false;document.getElementById('detailApply').disabled=false;status.textContent=zh?'无法读取模型。':'Could not read the model.';}}
+ };
+ pane.querySelector('.appearance-copy').onclick=async()=>{
+  const description=pane.querySelector('textarea').value.trim();if(!description){status.textContent=zh?'请先描述需要的造型。':'Describe the shape first.';return;}
+  const request='Use iso-topology to create and apply a node appearance. Project: '+PATH+'; node: '+detailTarget.key+'. Desired appearance: '+description+'. Use iso_node_appearance action inspect to read this node, its neighbors and any saved recipe first. Create or revise a custom recipe that fits this architecture; preserve the existing material language unless requested otherwise. Save this desired appearance as the brief. Preserve all architecture, connections, labels, authored constraints and existing layout state. Apply only to the selected node and save the portable project. Do not replace it with a fixed preset unless that meets the requested design.';
+  try{await navigator.clipboard.writeText(request);status.textContent=zh?'已复制，可粘贴给 Agent。':'Copied. Paste this into your Agent.';}catch(_){status.textContent=zh?'无法访问剪贴板。':'Clipboard is unavailable.';}
+ };
+ fetch('/api/appearances').then(r=>{if(!r.ok)throw Error();return r.json();}).then(rows=>{
+  if(generation!==detailGeneration)return;
+  rows.forEach(row=>{const b=document.createElement('button');b.type='button';b.dataset.preset=row.id;b.setAttribute('aria-pressed',String(row.asset_id===current?.asset_id));
+   const img=document.createElement('img');img.src=row.thumbnail;img.alt='';img.width=140;img.height=94;const text=document.createElement('span');text.textContent=zh?row.name_zh:row.name;b.append(img,text);
+   b.onclick=()=>stage({preset:row.id},(zh?'待应用：':'Ready to apply: ')+text.textContent);grid.appendChild(b);
+  });
+ }).catch(()=>{if(generation===detailGeneration)status.textContent=zh?'造型库加载失败，请重新打开。':'Could not load shapes. Reopen this dialog to retry.';});
+}
+function closeDetail(){hideDialog(detailModal); detailTarget=null; detailAppearance=null; appearanceRead++; detailGeneration++;}
 detailModal.addEventListener('mousedown',e=>{ if(e.target===detailModal) closeDetail(); });
 async function applyDetail(){
-  if(!detailTarget||!serverOK) return;
-  const t=detailTarget, changes={};
+  if(!detailTarget||!serverOK||appearanceBusy) return;
+  const t=detailTarget, generation=detailGeneration, changes={};
   detailFields.querySelectorAll('[data-key]').forEach(el=>{
     if(el.disabled) return;
     const v=fieldVal(el);
     if(v!==el.getAttribute('data-orig')) changes[el.getAttribute('data-key')]=v;
   });
-  if(!Object.keys(changes).length){ closeDetail(); return; }
+  if(!Object.keys(changes).length&&!detailAppearance){ closeDetail(); return; }
   const qp = qpFor(t);
+  appearanceBusy=true;detailFields.inert=true;document.getElementById('detailApply').disabled=true;
   try{
-    const r=await studioFetch('/api/edit?'+qp+'&f='+encodeURIComponent(JSON.stringify(changes))+'&format='+encodeURIComponent(LANG)+projQS(),
-      {method:'POST',body:srcEl.value});
-    if(!r.ok) return;
+    const url=detailAppearance?'/api/appearance?format='+encodeURIComponent(LANG)+projQS():'/api/edit?'+qp+'&f='+encodeURIComponent(JSON.stringify(changes))+'&format='+encodeURIComponent(LANG)+projQS();
+    const r=await studioFetch(url,{method:'POST',body:srcEl.value,appearance:detailAppearance?{...detailAppearance,node:t.key,fields:changes}:undefined});
+    if(!r.ok){const message=await r.text();showIssues([{severity:'error',path:'$',message}]);const status=detailFields.querySelector('.appearance-status');if(status)status.textContent=message;return;}
     const data=await r.json();
-    if(!data.svg||typeof data.yaml!=='string')return;
+    if(generation!==detailGeneration||!data.svg||typeof data.yaml!=='string')return;
     pushUndo();
     if(typeof data.yaml==='string'){ srcEl.value=data.yaml; setDirty(srcEl.value!==ORIGINAL);
       persistDraft(); }
     if(data.svg){ updateModel(data); zoomer.innerHTML=data.svg; buildMap(); paint(pinnedRange()); wireHover(); wireDrag(); adaptStage(); markRendered(); }
     showIssues(data.issues||[]);
     closeDetail();
-  }catch(_){}
+  }catch(e){if(!e.stale&&generation===detailGeneration)showIssues([{severity:'error',path:'$',message:e.message}]);}
+  finally{if(generation===detailGeneration){detailFields.inert=false;appearanceBusy=false;document.getElementById('detailApply').disabled=false;}}
 }
+// Selection exposes the existing source-preserving edit contract directly.
+// A response may only commit against the exact source and selection requested.
+let selectionVersion=0;
+const selectionEditor=document.getElementById('selection-editor');
+function selectedTarget(){return pinId?{kind:'node',key:pinId.replace(/~\d+$/,'')}:(pinCi!=null?{kind:'edge',key:String(pinCi)}:null);}
+function sameTarget(a,b){return a&&b&&a.kind===b.kind&&a.key===b.key;}
+async function refreshSelectionEditor(){
+  // Undo or a source edit can remove the currently inspected object.
+  if(pinId&&!zoomer.querySelector('g[data-part-id="'+CSS.escape(pinId)+'"]'))pinId=null;
+  if(pinCi!=null&&!zoomer.querySelector('path[data-connector="'+CSS.escape(String(pinCi))+'"]'))pinCi=null;
+  const version=++selectionVersion,t=selectedTarget();
+  zoomer.querySelectorAll('.seg-handle').forEach(h=>h.remove());
+  if(!selectionEditor)return;
+  selectionEditor.replaceChildren();selectionEditor.hidden=!t||!serverOK;
+  document.getElementById('selection-empty').hidden=!!t&&serverOK;
+  if(t&&serverOK&&!panelOpen)showWorkspacePane('properties');
+  if(!t||!serverOK)return;
+  const zh=UILANG==='zh',source=srcEl.value;
+  const heading=document.createElement('strong');heading.textContent=t.kind==='node'?t.key:(zh?'连接 '+(Number(t.key)+1):'Connection '+(Number(t.key)+1));
+  const details=document.createElement('button');details.type='button';details.textContent=zh?'更多设置':'More settings';details.onclick=()=>openDetail(t);
+  const header=document.createElement('div');header.className='selection-heading';header.append(heading,details);selectionEditor.append(header);
+  if(t.kind==='edge'){
+    const path=zoomer.querySelector('path[data-connector="'+CSS.escape(t.key)+'"]');if(path)showSegHandles(path);
+  }
+  try{
+    const response=await studioFetch('/api/fields?'+qpFor(t)+'&format='+encodeURIComponent(LANG)+'&uilang='+encodeURIComponent(UILANG),{method:'POST',body:source});
+    if(!response.ok)throw Error(await response.text());
+    const data=await response.json();
+    if(version!==selectionVersion||srcEl.value!==source||!sameTarget(t,selectedTarget()))return;
+    const fields=data.fields||[],nameKey=fields.some(f=>f.key==='content.header'&&f.value)?'content.header':'label';
+    const keys=t.kind==='node'?[nameKey,'geom.w','geom.d','geom.h','offset.wx','offset.wy','offset.wz']:['label','stroke.width','from','to'];
+    const form=document.createElement('form');form.className='selection-fields';
+    const pm=window.interactionModel?.find(p=>p.id===t.key);
+    for(const key of keys){
+      const f=fields.find(f=>f.key===key);if(!f)continue;
+      const label=document.createElement('label');if(key==='label'||key==='content.header')label.className='selection-name';label.textContent=key.startsWith('offset.')?(zh?'偏移 ':'Offset ')+key.slice(-1).toUpperCase():f.label;
+      let input;
+      if(key==='from'||key==='to'){
+        input=document.createElement('select');
+        for(const part of window.interactionModel||[]){const option=document.createElement('option');option.value=part.id;option.textContent=part.id;input.append(option);}
+      }else{input=document.createElement('input');input.type=f.type==='number'?'number':'text';if(input.type==='number'){input.step='any';if(key.startsWith('geom.')||key==='stroke.width')input.min='0';}}
+      input.name=key;input.setAttribute('aria-label',label.textContent);input.value=f.value||'';
+      input.dataset.original=input.value;
+      const effective=f.eff??(key.startsWith('geom.')?pm?.[key.slice(-1)]:key.startsWith('offset.')?0:'')??'';
+      // Round only the hint; authored values and unchanged fields stay exact.
+      input.placeholder=effective!==''&&Number.isFinite(Number(effective))?String(Number(Number(effective).toFixed(3))):String(effective);
+      label.append(input);form.append(label);
+    }
+    const hint=document.createElement('p');hint.className='selection-hint';
+    hint.textContent=t.kind==='node'?(zh?'拖动节点调整位置；下方设置尺寸与相对偏移。':'Drag the node to move it. Set size and relative offsets below.'):(zh?'拖动线段手柄调整走线；起点 → 终点决定方向。':'Drag a segment handle to reroute. From → To sets the direction.');
+    selectionEditor.append(hint);
+    if(!form.elements.length){hint.textContent=zh?'此源格式的几何编辑请使用源码。':'Use the source editor for geometry changes in this format.';return;}
+    const apply=document.createElement('button');apply.type='submit';apply.textContent=zh?'应用':'Apply';apply.className='selection-apply';form.append(apply);
+    form.onsubmit=async e=>{
+      e.preventDefault();if(!form.reportValidity())return;
+      const changes={};for(const input of form.elements){if(input.name&&input.value!==input.dataset.original)changes[input.name]=input.value;}
+      if(!Object.keys(changes).length)return;
+      if(srcEl.value!==source||!sameTarget(t,selectedTarget())){refreshSelectionEditor();return;}
+      form.inert=true;apply.disabled=true;apply.textContent=zh?'应用中…':'Applying…';
+      const frame=captureSceneFrame(), render=++renderVersion, projection=VIEWMODE;
+      try{
+        const r=await studioFetch('/api/edit?'+qpFor(t)+'&f='+encodeURIComponent(JSON.stringify(changes))+'&format='+encodeURIComponent(LANG)+projQS(),{method:'POST',body:source});
+        if(!r.ok)throw Error(await r.text());
+        const result=await r.json();
+        if(version!==selectionVersion||srcEl.value!==source||!sameTarget(t,selectedTarget())||render!==renderVersion||projection!==VIEWMODE)return;
+        if(!result.svg||typeof result.yaml!=='string')throw Error(L('render_failed'));
+        pushUndo();srcEl.value=result.yaml;setDirty(srcEl.value!==ORIGINAL);persistDraft();
+        updateModel(result);zoomer.innerHTML=result.svg;buildMap();paint(pinnedRange());wireHover();wireDrag();adaptStage();restoreSceneFrame(frame);markRendered();showIssues(result.issues||[]);
+      }catch(error){if(version===selectionVersion&&!error.stale){hint.textContent=String(error.message||error);form.inert=false;apply.disabled=false;apply.textContent=zh?'应用':'Apply';}}
+    };
+    selectionEditor.append(form);
+  }catch(error){if(version===selectionVersion&&!error.stale){const p=document.createElement('p');p.textContent=String(error.message||error);selectionEditor.append(p);}}
+}
+
 function wireDrag(){
   zoomer.querySelectorAll('path[data-edge-hit]').forEach(p=>p.remove());
   // Attach unconditionally — probe() may not have resolved at first
@@ -1591,6 +1762,7 @@ function wireDrag(){
       if(pm&&pm.container) g.setAttribute('pointer-events','visiblePainted');
     }
     g.addEventListener('mousedown',e=>{
+      if(e.altKey||spacePan||e.button===1)return;
       if(e.button!==0) return;   // left-button drags only; right-click = context menu
       e.preventDefault();   // suppress the browser's native SVG image-drag
       e.stopPropagation();  // don't let the viewport start a pan
@@ -1652,6 +1824,7 @@ function wireDrag(){
     p.addEventListener('mousemove',e=>{ refreshEdgeCursor(e.clientX,e.clientY); });
     p.addEventListener('mouseleave',e=>{if(!edgeDrag&&!(e.relatedTarget&&e.relatedTarget.getAttribute&&e.relatedTarget.getAttribute('data-seg-handle')===p.getAttribute('data-connector')))removeSegHandles(p);});
     p.addEventListener('mousedown',e=>{
+      if(e.altKey||spacePan||e.button===1)return;
       if(e.button!==0) return;   // left-button drags only; right-click = context menu
       e.preventDefault();
       e.stopPropagation();
@@ -1677,6 +1850,7 @@ function wireDrag(){
       hit.addEventListener(type,e=>{
         if(type==='mouseenter')p.classList.add('edge-hover');
         if(type==='mouseleave')p.classList.remove('edge-hover');
+        if(type==='mousedown'&&(e.altKey||spacePan||e.button===1))return;
         e.stopPropagation();if(type==='mousedown'||type==='contextmenu')e.preventDefault();
         p.dispatchEvent(new MouseEvent(type,{clientX:e.clientX,clientY:e.clientY,button:e.button,buttons:e.buttons,
           shiftKey:e.shiftKey,altKey:e.altKey,ctrlKey:e.ctrlKey,metaKey:e.metaKey,relatedTarget:e.relatedTarget}));
@@ -1688,13 +1862,15 @@ function wireDrag(){
   // every re-render funnels through wireDrag — re-apply (and prune) the
   // multi-selection highlight onto the freshly replaced SVG elements.
   pruneSelection();
+  refreshSelectionEditor();
+  glowOnly(pinId);glowEdge(pinCi);
 }
 
 // showSegHandles / removeSegHandles: place small circle affordances at each
 // mapped, uncovered segment midpoint. Native hit testing suppresses handles
 // under labels, strokes and bodies outside the coverage model.
 function showSegHandles(p){
-  removeSegHandles(p);
+  removeSegHandles(p,true);
   if(edgeDrag||nodeDrag)return;
   const svg=p.ownerSVGElement,candidates=segmentHitCandidates(p);if(!svg||!candidates)return;
   const NS='http://www.w3.org/2000/svg';
@@ -1708,18 +1884,20 @@ function showSegHandles(p){
     const hit=document.elementFromPoint(q.x,q.y);
     if(hit!==p&&(!hit||hit.getAttribute('data-edge-hit')!==p.getAttribute('data-connector')))continue; // native painter/overlay hit
     const c=document.createElementNS(NS,'circle');
-    c.setAttribute('cx',mx);c.setAttribute('cy',my);c.setAttribute('r','5');
-    c.setAttribute('fill',accent);c.setAttribute('stroke','#fff');c.setAttribute('stroke-width','1.5');
+    c.style.setProperty('--handle-unit',String(userPxScale()));
+    c.setAttribute('cx',mx);c.setAttribute('cy',my);c.setAttribute('r',String(5*userPxScale()));
+    c.setAttribute('fill',accent);c.setAttribute('stroke','#fff');c.setAttribute('stroke-width',String(1.5*userPxScale()));
     c.setAttribute('data-seg-handle',p.getAttribute('data-connector')||'');c.classList.add('seg-handle');
     c.style.cursor=seg.axis===2?'move':seg.axis===0?'nesw-resize':'nwse-resize';
     c.addEventListener('mouseleave',e=>{if(!edgeDrag&&e.relatedTarget!==p&&!(e.relatedTarget&&e.relatedTarget.getAttribute&&e.relatedTarget.getAttribute('data-edge-hit')===p.getAttribute('data-connector')))removeSegHandles(p);});
-    c.addEventListener('mousedown',e=>{if(e.button!==0)return;e.preventDefault();e.stopPropagation();beginSegmentDrag(p,seg,e);});
+    c.addEventListener('mousedown',e=>{if(e.button!==0||e.altKey||spacePan)return;e.preventDefault();e.stopPropagation();beginSegmentDrag(p,seg,e);});
     // A handle lives above the path. Retain it when the pointer leaves the
     // path for this handle; ordinary canvas moves clear abandoned handles.
     svg.appendChild(c);requestAnimationFrame(()=>c.classList.add('visible'));
   }
 }
-function removeSegHandles(p){
+function removeSegHandles(p,force=false){
+  if(!force&&pinCi!=null&&String(pinCi)===p.getAttribute('data-connector'))return;
   const ci=p.getAttribute('data-connector')||'';
   const svg=p.ownerSVGElement; if(!svg) return;
   svg.querySelectorAll(`circle[data-seg-handle="${CSS.escape(ci)}"]`).forEach(c=>c.remove());
@@ -1914,6 +2092,10 @@ function apply(){
   // Handles live inside the SVG, so pan/zoom moves them with the nodes for
   // free; only their on-screen SIZE needs correcting after a zoom.
   rescaleHandles();
+  if(pinCi!=null&&!edgeDrag&&!nodeDrag){
+    const path=zoomer.querySelector('path[data-connector="'+CSS.escape(String(pinCi))+'"]');
+    if(path)showSegHandles(path);
+  }
 }
 function zoomBy(f){
   const r=viewport.getBoundingClientRect();
@@ -1944,30 +2126,31 @@ viewport.addEventListener('wheel',e=>{
   scale=Math.min(8,Math.max(0.2,scale*f)); apply();
 },{passive:false});
 /* ── empty-canvas gestures ─────────────────────────────────────────
-   plain left-drag  = marquee box selection (semi-transparent frame; a node
-                      is hit when its projected body/content region intersects the box;
-                      hold shift to ADD to the current selection)
-   alt/middle-drag  = pan (the old plain-drag pan, kept on a modifier)
+   plain left-drag = pan; Shift+drag = additive box selection
+   alt/space/middle-drag = pan, including when starting over a node or edge
    plain click      = clear pin + selection · double-click = reset view
    Node/edge/handle mousedowns stopPropagation, so these fire on bare canvas only. */
-let drag=null, marquee=null, marqueeJustEnded=false;
+let drag=null, marquee=null, marqueeJustEnded=false, spacePan=false;
+window.addEventListener('keydown',e=>{if(e.code==='Space'&&!inEditable()&&detailModal.hidden){spacePan=true;e.preventDefault();viewport.classList.add('pan-ready');}});
+window.addEventListener('keyup',e=>{if(e.code==='Space'){spacePan=false;viewport.classList.remove('pan-ready');}});
+window.addEventListener('blur',()=>{spacePan=false;drag=null;if(marquee?.el)marquee.el.remove();marquee=null;viewport.classList.remove('panning','pan-ready');});
 // The swallow-one-click guard protects against the TRAILING click of the
 // gesture that armed it — but that click can be eaten by a node handler's
 // stopPropagation and never reach the viewport. A fresh mousedown means a
 // NEW user gesture, so any stale guard must die with it.
 window.addEventListener('mousedown',e=>{if(edgeDrag&&edgeDrag.segmentEdit){e.preventDefault();e.stopImmediatePropagation();return;}marqueeJustEnded=false;},true);
 viewport.addEventListener('mousedown',e=>{
-  if(e.button===0 && !e.altKey){
+  if(e.button===0 && e.shiftKey && !e.altKey && !spacePan){
     marquee={x0:e.clientX,y0:e.clientY,el:null,rect:null,add:e.shiftKey};
     e.preventDefault();
     return;
   }
   if(e.button!==0 && e.button!==1) return;
   e.preventDefault();
-  drag={x:e.clientX-panX,y:e.clientY-panY};viewport.classList.add('panning');
+  drag={x:e.clientX-panX,y:e.clientY-panY,startX:e.clientX,startY:e.clientY};viewport.classList.add('panning');
 });
 window.addEventListener('mousemove',e=>{if(!drag)return;panX=e.clientX-drag.x;panY=e.clientY-drag.y;apply();});
-window.addEventListener('mouseup',()=>{drag=null;viewport.classList.remove('panning');});
+window.addEventListener('mouseup',e=>{if(drag&&Math.hypot(e.clientX-drag.startX,e.clientY-drag.startY)>3)marqueeJustEnded=true;drag=null;viewport.classList.remove('panning');});
 window.addEventListener('mousemove',e=>{
   if(!marquee) return;
   if(!marquee.el){
@@ -2012,6 +2195,7 @@ viewport.addEventListener('click',e=>{
   if(swallow) return;
   clearSelection();
   if(pinId!==null||pinCi!==null){pinId=null;pinCi=null;glowOnly(null);glowEdge(null);paint(null);}
+  refreshSelectionEditor();
 });
 // Right-click the empty canvas → edit the whole-image background/grid. Node
 // and edge contextmenu handlers stopPropagation, so this fires only on bare
@@ -2081,6 +2265,7 @@ function pathToLine(path){
   return pos;
 }
 function jumpToIssue(path){
+  showWorkspacePane('source');
   const ln=pathToLine(path);
   flashLine=ln;
   paint(pinnedRange());
@@ -2093,7 +2278,7 @@ const liveEl=document.getElementById('live'), renderBtn=document.getElementById(
 document.getElementById('auto').addEventListener('change',e=>{
   if(!e.target.checked) clearTimeout(timer);
 });
-let serverOK=false, timer=null;
+let serverOK=false, timer=null, currentIssues=[];
 // One consolidated status (top-right). It replaces the old renderer pill AND
 // the file-tab dirty dot: it reports connection + freshness in one place,
 // stamping the time of the last successful render so the user can see how
@@ -2114,14 +2299,14 @@ async function probe(){
   const ovBtn=document.getElementById('overwrite');
   if(!location.protocol.startsWith('http')){
     setStatus('',L('static_file'),L('t_static'));
-    renderBtn.disabled=true; if(ovBtn) ovBtn.disabled=true; updateSavePolicy(); return;
+    renderBtn.disabled=true; if(ovBtn) ovBtn.disabled=true; updateWorkspaceAvailability(); updateSavePolicy(); return;
   }
   const was=serverOK;
   try{
     const r=await studioFetch('/api/ping');
     serverOK=r.ok;
   }catch(_){serverOK=false;}
-  renderBtn.disabled=!serverOK; if(ovBtn) ovBtn.disabled=!serverOK; updateSavePolicy();
+  renderBtn.disabled=!serverOK; if(ovBtn) ovBtn.disabled=!serverOK; updateWorkspaceAvailability(); updateSavePolicy();
   if(!serverOK){
     setStatus('err',L('offline'),L('t_offline'));
   }else if(!was){
@@ -2175,11 +2360,17 @@ async function rerender(reflow=false,purpose=""){
   renderBtn.textContent=L('render');
 }
 function showIssues(list){
-  const el=document.getElementById('issues');
+  currentIssues=list;
+  const el=document.getElementById('issues'),panel=document.getElementById('issues-panel');
+  const errors=list.filter(i=>i.severity==='error').length,warnings=list.length-errors;
+  panel.hidden=!list.length;
+  document.getElementById('issues-summary').textContent=UILANG==='zh'?('检查结果 · '+errors+' 个错误 / '+warnings+' 个提醒'):('Review · '+errors+' error'+(errors===1?'':'s')+' / '+warnings+' warning'+(warnings===1?'':'s'));
+  panel.classList.toggle('has-errors',errors>0);
+  if(errors){panel.open=true;setPanel(true,false);}
   if(!list.length){el.classList.remove('show');el.innerHTML='';return;}
   el.classList.add('show');
-  el.innerHTML=list.map(i=>'<div class="'+(i.severity==='error'?'err':'warn')+'" data-path="'+esc(i.path||'')+'" title="'+esc(L('t_jump'))+'">'+
-    esc(i.severity+' '+(i.path||'')+' — '+i.message+(i.suggest?' (did you mean '+i.suggest+'?)':''))+'</div>').join('');
+  el.innerHTML=list.map(i=>'<button type="button" class="'+(i.severity==='error'?'err':'warn')+'" data-path="'+esc(i.path||'')+'" title="'+esc(L('t_jump'))+'">'+
+    esc(i.severity+' '+(i.path||'')+' — '+i.message+(i.suggest?' (did you mean '+i.suggest+'?)':''))+'</button>').join('');
   el.querySelectorAll('[data-path]').forEach(d=>{
     d.addEventListener('click',()=>jumpToIssue(d.getAttribute('data-path')));
   });
@@ -2206,7 +2397,7 @@ srcEl.addEventListener('input',()=>{
 let lastSynced=ORIGINAL, lastTypeTime=0, syncing=false;
 async function syncTick(){
   if(syncing || !serverOK || !location.protocol.startsWith('http')) return;
-  const cur=srcEl.value,curLayout=stateKey();
+  const cur=srcEl.value,curLayout=stateKey(),revision=designRevision;
   syncing=true;
   try{
     if(cur!==lastSynced||(DESIGN_MODE&&curLayout!==lastSyncedLayout)){
@@ -2229,9 +2420,9 @@ async function syncTick(){
     const r=await studioFetch('/api/source'); if(!r.ok) return;
     const raw=await r.text(),project=DESIGN_MODE?JSON.parse(raw):null;
     const disk=DESIGN_MODE?project.source:raw,diskLayout=DESIGN_MODE?JSON.stringify(project.layout_state):curLayout;
-    if(srcEl.value!==cur||stateKey()!==curLayout) return; // Never replace text typed while the file read was in flight.
+    if(srcEl.value!==cur||stateKey()!==curLayout||designRevision!==revision) return; // Includes undo/redo back to the same source/state while this read was in flight.
     if(disk!==lastSynced||(DESIGN_MODE&&diskLayout!==lastSyncedLayout)){
-      if(DESIGN_MODE){layoutState=project.layout_state;savedLayout=lastSyncedLayout=diskLayout;undoStack=[];redoStack=[];}
+      if(DESIGN_MODE){layoutState=project.layout_state;savedLayout=lastSyncedLayout=diskLayout;undoStack=[];redoStack=[];refreshHistoryControls();}
       lastSynced=disk; ORIGINAL=disk; srcEl.value=disk; setDirty(false);
       pendingDraft=null; try{localStorage.removeItem(DRAFTKEY);}catch(_){}
       const r2=document.getElementById('restore'); if(r2) r2.hidden=true;
@@ -2246,7 +2437,7 @@ setInterval(syncTick,1000);
 window.addEventListener('keydown',e=>{
   // ⌘Z / ⌘⇧Z undo-redo of structural edits — only when not typing in the
   // editor (the textarea keeps its own native text undo).
-  if((e.metaKey||e.ctrlKey)&&(e.key==='z'||e.key==='Z')&&document.activeElement!==srcEl){
+  if((e.metaKey||e.ctrlKey)&&(e.key==='z'||e.key==='Z')&&!inEditable()){
     e.preventDefault(); e.shiftKey?redo():undo(); return;
   }
   if((e.metaKey||e.ctrlKey)&&e.key==='Enter'){e.preventDefault();rerender();return;}
@@ -2254,7 +2445,7 @@ window.addEventListener('keydown',e=>{
   if((e.metaKey||e.ctrlKey)&&(e.key==='='||e.key==='+')){e.preventDefault();zoomBy(1.25);return;}
   if((e.metaKey||e.ctrlKey)&&e.key==='-'){e.preventDefault();zoomBy(0.8);return;}
   if(e.key==='Escape'&&edgeDrag&&edgeDrag.segmentEdit){e.preventDefault();cancelSegmentDrag();return;}
-  if(e.key==='Escape'){hideDialog(document.getElementById('help'));hideCtx();closeDetail();clearSelection();return;}
+  if(e.key==='Escape'){hideDialog(document.getElementById('help'));hideCtx();closeDetail();clearSelection();pinId=null;pinCi=null;glowOnly(null);glowEdge(null);refreshSelectionEditor();return;}
   // Delete / Backspace removes the multi-selection (one atomic batch = one
   // undo step) when there is one, else the pinned object — but only when not
   // typing in a text field and no modal is open, so it never eats a backspace.
@@ -2329,18 +2520,44 @@ window.addEventListener('resize',renderPath);
 const gridEl=document.getElementById('grid');
 const sideEl=document.querySelector('.side'), splitEl=document.getElementById('split');
 const toggleBtn=document.getElementById('paneltoggle');
-let panelOpen=false;
+let panelOpen=false,workspacePane='properties';
 function updateToggleIcon(){
-  // A labeled toggle, not a bare arrow: shows what it controls (the code editor)
-  // and whether it's on. "</>" glyph + word + a chevron that reflects state.
-  toggleBtn.innerHTML='<span class="pt-ico">&lt;/&gt;</span><span class="pt-txt">'+esc(L('code'))+'</span><span class="pt-chev">'+(panelOpen?'▸':'◂')+'</span>';
+  toggleBtn.textContent=L('inspector');
   toggleBtn.classList.toggle('on',panelOpen);
   toggleBtn.setAttribute('aria-expanded',String(panelOpen));
   toggleBtn.setAttribute('aria-controls','source-panel');
   toggleBtn.title=panelOpen?L('panel_hide'):L('panel_show');
 }
+function showWorkspacePane(pane){
+  workspacePane=pane;
+  for(const name of ['properties','source']){
+    const selected=name===pane,tab=document.getElementById(name+'-tab');
+    tab.setAttribute('aria-selected',String(selected));tab.tabIndex=selected?0:-1;
+    document.getElementById(name+'-content').hidden=!selected;
+  }
+  setPanel(true,true);
+  renderPath();
+  if(pane==='source'){paint(pinnedRange());const range=pinnedRange();if(range)scrollToLine(range[0]);}
+}
+function updateWorkspaceAvailability(){
+  document.getElementById('add-node').disabled=!serverOK||workspaceAdding;
+  document.querySelector('[data-i18n="canvas_settings"]').disabled=!serverOK;
+  refreshHistoryControls();
+}
+document.querySelector('.inspector-tabs').addEventListener('keydown',e=>{
+  if(e.target.getAttribute('role')!=='tab'||!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;
+  e.preventDefault();
+  const pane=e.key==='Home'?'properties':e.key==='End'?'source':workspacePane==='source'?'properties':'source';
+  showWorkspacePane(pane);document.getElementById(pane+'-tab').focus();
+});
+const exportMenu=document.getElementById('export-menu');
+document.addEventListener('pointerdown',e=>{if(!exportMenu.contains(e.target))exportMenu.open=false;});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&exportMenu.open){e.preventDefault();e.stopPropagation();exportMenu.open=false;exportMenu.querySelector('summary').focus();}});
+exportMenu.addEventListener('click',e=>{if(e.target.closest('button')&&!e.target.closest('button').disabled)exportMenu.open=false;});
 function setPanel(open,save){
   panelOpen=open;
+  if(!open&&sideEl.contains(document.activeElement))toggleBtn.focus();
+  sideEl.inert=!open;
   sideEl.classList.toggle('collapsed',!open);
   splitEl.style.display=open?'':'none';
   gridEl.classList.toggle('collapsed',!open);
@@ -2349,7 +2566,7 @@ function setPanel(open,save){
 }
 function togglePanel(){setPanel(!panelOpen,true);}
 window.addEventListener('keydown',e=>{
-  if((e.metaKey||e.ctrlKey)&&e.key==='e'){e.preventDefault();togglePanel();}
+  if((e.metaKey||e.ctrlKey)&&e.key==='e'){e.preventDefault();if(panelOpen&&workspacePane==='source')setPanel(false,true);else showWorkspacePane('source');}
 });
 (function(){
   let v=window.innerWidth>=1000?'1':'0';
@@ -2401,10 +2618,10 @@ async function copyPath(){
 function currentSVG(){
   const el=zoomer.querySelector('svg'); if(!el) return '';
   const c=el.cloneNode(true);
-  c.querySelectorAll('[data-edge-hit],[data-seg-handle]').forEach(el=>el.remove());
-  c.querySelectorAll('path[data-connector]').forEach(p=>{p.classList.remove('edge-hover');p.style.removeProperty('cursor');});
+  c.querySelectorAll('[data-edge-hit],[data-seg-handle],#conn-handles,#conn-rubber').forEach(el=>el.remove());
+  c.querySelectorAll('path[data-connector]').forEach(p=>{p.classList.remove('edge-hover','pinned','dragging');p.style.removeProperty('cursor');if(!p.getAttribute('class'))p.removeAttribute('class');if(!p.getAttribute('style'))p.removeAttribute('style');});
   c.querySelectorAll('[data-part-id]').forEach(g=>{
-    g.classList.remove('hi');
+    g.classList.remove('hi','selected-node','sel','dragging','drop-target');
     if(!g.getAttribute('class')) g.removeAttribute('class');
     g.style.removeProperty('cursor');
     if(!g.getAttribute('style')) g.removeAttribute('style');

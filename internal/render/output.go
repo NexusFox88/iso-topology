@@ -26,12 +26,12 @@ func PartFragments(doc *model.Document) map[string]*model.Document {
 	out := make(map[string]*model.Document)
 	for id, n := range doc.Nodes {
 		if n.Shape != "composite" {
-			out[id] = &model.Document{Theme: doc.Theme, Nodes: map[string]*model.Node{id: n}}
+			out[id] = &model.Document{Assets: doc.Assets, Theme: doc.Theme, Nodes: map[string]*model.Node{id: n}}
 			continue
 		}
 		scene.WalkAtomicParts(n.Parts, func(p *model.CompositePart) {
 			sub := &model.Node{
-				Shape:   p.Shape,
+				Shape: p.Shape, Appearance: p.Appearance,
 				Geom:    p.Geom,
 				Style:   p.Style,
 				Label:   p.Label,
@@ -39,8 +39,9 @@ func PartFragments(doc *model.Document) map[string]*model.Document {
 				Content: p.Content,
 			}
 			out[p.ID] = &model.Document{
-				Theme: doc.Theme,
-				Nodes: map[string]*model.Node{p.ID: sub},
+				Assets: doc.Assets,
+				Theme:  doc.Theme,
+				Nodes:  map[string]*model.Node{p.ID: sub},
 			}
 		})
 	}

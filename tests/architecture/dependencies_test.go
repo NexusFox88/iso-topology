@@ -21,6 +21,7 @@ func TestInternalDependencyDirection(t *testing.T) {
 		"typography":  "",
 		"d2input":     "",
 		"raster":      "",
+		"nodecraft":   "",
 		"style":       "model geometry",
 		"scene":       "model geometry typography style",
 		"input":       "model style d2input",

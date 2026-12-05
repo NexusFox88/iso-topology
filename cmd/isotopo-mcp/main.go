@@ -172,6 +172,7 @@ func toolList() []map[string]any {
 		},
 	}
 	return []map[string]any{
+		appearanceTool(),
 		designTool(dslProps),
 		{
 			"name":        "iso_capabilities",
@@ -246,6 +247,8 @@ func toolList() []map[string]any {
 
 func callTool(name string, args json.RawMessage) (text string, isError bool) {
 	switch name {
+	case "iso_node_appearance":
+		return callAppearance(args)
 	case "iso_design":
 		return callDesign(args)
 	case "iso_capabilities":
@@ -454,6 +457,10 @@ func loadFromArgs(raw json.RawMessage) (*isotopo.Document, *toolArgs, string) {
 // renderAll mirrors `isotopo render`: topology.svg + topology.html +
 // source copy + per-element nodes/<id>.{svg,yaml,html}.
 func renderAll(doc *isotopo.Document, a *toolArgs, outDir string) ([]string, error) {
+	result := isotopo.RenderScene(doc)
+	if len(result.Errors) > 0 {
+		return nil, fmt.Errorf("render failed: %s", result.Errors[0].Message)
+	}
 	nodesDir := filepath.Join(outDir, "nodes")
 	if err := os.MkdirAll(nodesDir, 0o755); err != nil {
 		return nil, err
@@ -468,7 +475,7 @@ func renderAll(doc *isotopo.Document, a *toolArgs, outDir string) ([]string, err
 		return nil
 	}
 
-	svg := isotopo.RenderWithCanvas(doc.Scene(), doc.Theme, doc.Canvas, doc.Annotations)
+	svg := result.SVG
 	if err := write("topology.svg", []byte(svg)); err != nil {
 		return nil, err
 	}

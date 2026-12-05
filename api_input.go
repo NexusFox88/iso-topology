@@ -109,3 +109,8 @@ func ThemeNames() []string { return style.ThemeNames() }
 func Translate(diagram *d2target.Diagram, opts *RenderOpts) *Document {
 	return input.Translate(diagram, opts)
 }
+
+// ResolveModelAssets validates and binds embedded model resources in a document
+// built through the Go API. Parse/ParseYAML/ParseJSON already do this. Call it
+// again after changing asset references or the resource library. It performs no I/O.
+func ResolveModelAssets(doc *Document) error { return input.ResolveAssets(doc) }

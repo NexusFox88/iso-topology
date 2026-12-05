@@ -251,6 +251,9 @@ func InjectCompositeConnectors(svg string, conns []*model.Connector, infos []sce
 			labelObstacles = append(labelObstacles, routing.ConnectorTextStrokeObstacles(ci, submittedPoints, curved, geometry.SvgCoord(width))...)
 		}
 		if protection != nil {
+			if protection.ModelPrecise {
+				protection.ModelStrokes = append(protection.ModelStrokes, routing.ConnectorTextStrokes(ci, submittedPoints, curved, geometry.SvgCoord(width)+6)...)
+			}
 			if curved {
 				b := ConnectorStrokeBounds(submittedPoints, true, geometry.SvgCoord(width))
 				protection.Rects = append(protection.Rects, geometry.ScreenRect{X0: b.MinX, Y0: b.MinY, X1: b.MaxX, Y1: b.MaxY})
@@ -356,6 +359,7 @@ func InjectCompositeConnectors(svg string, conns []*model.Connector, infos []sce
 			}
 			if protection != nil {
 				protection.Rects = append(protection.Rects, arrowBounds)
+				protection.ModelRects = append(protection.ModelRects, arrowBounds)
 			}
 			if collected != nil && !rc.PreClipOnly {
 				collected.Drawing.Arrow = arrowPoints
@@ -482,6 +486,13 @@ func InjectCompositeConnectors(svg string, conns []*model.Connector, infos []sce
 		refined = routing.RefineConnectorTextBodies(placements, measuredLabels, placedPills, labelObstacles, labelStrokes, bodySource)
 	}
 	routing.RefineConnectorTextJoint(placements, measuredLabels, bodyRects, placedPills, labelObstacles, labelStrokes, bodySource)
+	modelRefined := routing.RefineModelConnectorText(placements, measuredLabels, placedPills, labelObstacles, labelStrokes, bodySource)
+	if len(refined) == 0 {
+		refined = make([]bool, len(placements))
+	}
+	for i, changed := range modelRefined {
+		refined[i] = refined[i] || changed
+	}
 	for i, req := range measuredLabels {
 		bg, ink := req.C.LabelBg, req.C.LabelColor
 		if bg == "" {
@@ -501,6 +512,7 @@ func InjectCompositeConnectors(svg string, conns []*model.Connector, infos []sce
 		segRects = append(segRects, r)
 		if protection != nil {
 			protection.Rects = append(protection.Rects, r)
+			protection.ModelRects = append(protection.ModelRects, r)
 			protection.Uncertain = protection.Uncertain || label.Typography.Placement == "blocked"
 		}
 		trackPt(r.X0, r.Y0)

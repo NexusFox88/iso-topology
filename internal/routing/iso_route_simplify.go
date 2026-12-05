@@ -54,6 +54,7 @@ func (r *IsoRouter) simplifyAutomaticIso(ci int, c *model.Connector, original Is
 			paint = append(paint, ConnectorPaintPart{Id: p.Id, Region: region})
 		}
 	}
+	coverageParts := prepareCoverage(paint)
 	clip := func(points [][2]float64) [][2]float64 {
 		points = ClipRouteEndRegion(points, target, 2)
 		return ClipRouteStartRegion(points, source, 1)
@@ -62,7 +63,7 @@ func (r *IsoRouter) simplifyAutomaticIso(ci int, c *model.Connector, original Is
 		if len(points) < 2 {
 			return false
 		}
-		coverage := ObserveConnectorCoverage(&ConnectorDrawing{Kind: "polyline", Points: points}, paint)
+		coverage := observePreparedCoverage(&ConnectorDrawing{Kind: "polyline", Points: points}, coverageParts)
 		for _, s := range coverage.Spans {
 			if len(s.OpaqueParts) > 0 && s.T1-s.T0 > 1e-5 {
 				return false

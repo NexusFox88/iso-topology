@@ -6,23 +6,50 @@ description: "Edit diagrams in a local browser workbench with live source and ca
 For a complete example, [create and revise a service diagram with an agent](/guides/ai-architecture-diagram-workflow), then [keep manual layout edits across revisions](/guides/preserve-diagram-layout).
 
 
-Studio is the interactive page you get from `isotopo serve` (and, in a
-degraded static form, from every `isotopo render` output as
-`topology.html`). One file, one canvas: the YAML
-on the right, the rendered isometric scene on the left, and a live
-bidirectional mapping between them — now with direct manipulation
-(drag to move, right-click to edit) on top.
+Studio is the local workbench opened by `isotopo serve`. The canvas is the main
+workspace; a docked inspector holds **Properties** and **Source** tabs. Exported
+`topology.html` files provide a static preview with editing features that require
+a running server disabled.
 
 ```bash
 isotopo serve path/to/input.yaml     # → http://localhost:8731
 ISOTOPO_PORT=9000 isotopo serve …    # pick a port
 ```
 
-![Studio showing a ClickHouse diagram, editable YAML, export controls, and separate save and render status](../assets/studio.png)
+![Studio showing an AI platform, docked node properties, and the command bar](../assets/studio.png)
 
-The canvas is on the left, the YAML editor on the right. Hover a node
-to highlight its source; double-click (or right-click) to edit it; drag to move it.
-Everything below is that surface in detail.
+## Find the right control
+
+- The header identifies the bound file and separates save status from render status.
+- The command bar keeps **+ Node**, **Undo / Redo**, the **2.5D / Top view** toggle,
+  **Snap**, **Inspector**, **Save now**, and **Export** available outside the canvas.
+- **Properties** shows controls for the selected object. With no selection, it
+  offers canvas settings and a short gesture guide. **+ Node** selects the new node
+  so you can name and resize it immediately.
+- **Source** contains the source editor, automatic rendering, and project composition
+  controls. `⌘/Ctrl+E` opens Source, or closes it when already visible. Switching tabs
+  preserves your source and selection; merely hovering a node does not switch tabs.
+- **Export** groups SVG, PNG and source downloads; project mode also offers a portable
+  project file. Warnings appear in a collapsed **Review** section. Errors expand it
+  and reveal the inspector; activate an issue to open Source at the affected line.
+
+On narrow screens the inspector sits below the canvas. Tabs support arrow-key
+navigation. Closing the inspector removes its controls from keyboard navigation.
+
+## Select and adjust an object
+
+Click a node to keep its label, size and position controls open. Set **Width**, **Depth**,
+**Height**, or relative **Offset X/Y/Z**, then choose **Apply**. Drag the node itself
+to move it on the canvas. Click a connection to edit its line width and **From → To**
+endpoints; its available segment handles remain visible after the pointer leaves.
+Drag a segment handle to adjust the route. **More settings** opens the complete
+property editor. Accepted edits support undo/redo and preserve source comments.
+
+Drag empty canvas to pan. **Shift + drag** adds nodes inside a selection rectangle;
+**Shift + click** adds or removes an individual node. Hold **Space** or **Alt**, or
+use the middle mouse button, to pan even when starting over an object. A pan keeps
+your selection; click empty canvas or press **Escape** to clear it. Scroll to zoom.
+
 
 ## Keep automatic layout through edits
 
@@ -41,7 +68,7 @@ of the project. Adding or duplicating a node retains the existing composition
 and uses the measured node family for the new object.
 
 **Recompose** explores a fresh composition for unlocked nodes; explicitly authored
-positions and saved locks still win. The Iso/Plan toggle only changes the preview.
+positions and saved locks still win. The 2.5D / Top view toggle only changes the preview.
 **Project** downloads source and layout together. **Source** downloads only the
 architecture. SVG/PNG and Project exports wait for the source and displayed
 layout to agree, so invalid source cannot be exported as a new successful drawing.
@@ -51,6 +78,83 @@ invalid source leaves the previous file intact. A project can contain YAML, JSON
 or D2 source; YAML supports the complete canvas editing workflow. As with ordinary
 source files, this is local file synchronization, not multi-writer collaboration.
 
+For a saved project that explicitly uses model appearances, ordinary edits keep
+its established composition and run local placement checks for new or resized
+nodes. They do not search whole-scene layout alternatives on every edit.
+Use **Recompose** when you want that broader search. A local edit renders and
+checks the complete result. If it adds no visual defects, the established model
+composition is retained; otherwise local placement repair still runs. Ordinary
+node layout and styling defaults are unchanged.
+
+The selection panel shows **Applying…** until the accepted drawing is ready.
+Canvas panning and drag previews respond directly to pointer movement. Larger
+projects, new collisions and **Recompose** can take longer than a simple property
+edit; wait for the rendered and saved indicators before closing the page.
+
+## Choose a node appearance
+
+If a model cannot be rendered (for example, its geometry exceeds the render
+budget), Studio rejects the update and reports the affected node and reason.
+It does not accept a partial diagram with that node missing.
+
+In local Studio, double-click a node and open **Node appearance**. Choose a
+built-in model, or use **Import GLB model** for a self-contained static model
+(up to 8 MiB). Press **Update** to apply the appearance together with any other
+property edits. An invalid model leaves the previous diagram intact.
+
+The model resource is embedded in the diagram source and travels with a
+portable project. Reopening and rendering saved models work offline. Undo/redo
+restores the corresponding appearance; **Use basic shape** restores the node's
+ordinary shape without deleting resources used by other nodes. Labels and
+connections remain diagram elements rather than text or arrows baked into a model.
+Appearance selection supports YAML, JSON and D2 atomic nodes. Containers keep
+their ordinary group rendering. In D2, the dialog offers appearance operations;
+edit architecture labels and relationships in the D2 source editor. Resources
+are stored in a leading D2 comment, leaving the authored architecture unchanged.
+Keep that comment when copying the complete source; other D2 tools ignore the
+resources and show the basic shapes.
+
+For a custom shape, use **Describe a custom shape** and copy the request to
+an Agent connected to iso-topology. The Agent handles the modeling recipe through
+`iso_node_appearance`; Studio does not call an AI provider from this text field.
+You do not need to install or learn a separate modeling application.
+
+Newly generated shapes keep their modeling recipe and original description with
+the saved resource. The Agent can use `iso_node_appearance` with `action: inspect`
+to read that recipe, the selected node, its group and connected neighbors before
+redesigning it. Imported GLB files and older projects remain usable even without
+a recipe. Opening, inspecting and rendering a saved project do not regenerate
+models. Ordinary node styles remain unchanged until you explicitly apply a model.
+
+### Creating a custom shape in the browser playground
+
+Select a component and expand **Node appearance**. Describe the shape and use
+**Copy request for Agent**. The request includes the selected node and current
+architecture; paste it into your Agent and ask it to return the design JSON file.
+Choose **Open design from Agent**, review its name and description, then choose
+**Generate and apply**. Opening the design alone does not modify the diagram.
+The playground constructs the actual geometry in a local worker; it does not
+send the description to an AI provider or select a fixed model for you.
+
+First use downloads a pinned, integrity-checked modeling runtime. Generation can
+be cancelled. Changing source or selecting another component cancels a pending
+generation; an old result cannot overwrite the new revision. Invalid designs or
+failed renders retain the accepted diagram. **Use basic shape** removes the
+selected appearance; Undo restores it. Save a project to keep the generated
+geometry, editable design and layout together. Reopening it needs no generation.
+
+The same offline preset can be applied from the command line:
+
+```bash
+isotopo appearance list
+isotopo appearance apply --node api --preset gateway --output styled.yaml architecture.yaml
+isotopo design styled.yaml out
+```
+
+Imported models must contain their own geometry and solid materials. External
+resources, textures, transparency and animation are rejected. Model bodies are
+rasterized within the SVG; labels and connectors remain vector elements.
+
 ## Reading the save indicator
 
 The header separates file persistence from rendering. **Saved locally** means the
@@ -59,7 +163,7 @@ writes. **Not saved** means the write failed or the server rejected the source;
 hover the indicator for the reason. A successful render alone does not prove the
 source was saved. Static previews and an unreachable renderer are labeled separately.
 
-The source panel opens on a first desktop visit and remembers your choice. On
+The inspector opens on a first desktop visit and remembers whether it is open. On
 narrow screens it sits below the canvas. Help and property dialogs support Tab,
 Shift+Tab, and Escape, and return focus to the control that opened them.
 
@@ -87,7 +191,7 @@ design positions:
 2. **Source and canvas are the same thing seen twice.** Hover a node
    or edge → its YAML block highlights and scrolls into view. Click it
    → the highlight pins (click again, or the empty canvas, to unpin).
-   Put the caret inside a block → the node glows. Click a validation
+   Put the caret inside a block → the node is outlined. Click a validation
    error → the offending line flashes. If you can see it, you can find
    it — in either direction.
 3. **Local-first, zero cloud.** Studio is a single self-contained HTML
@@ -160,7 +264,7 @@ still route through a body; this gesture does not promise obstacle avoidance.
 | Cursor / cue | Meaning |
 |---|---|
 | open hand (`grab`) | empty canvas — drag to pan |
-| 4-way (`move`) + glow | over a movable node or edge |
+| 4-way (`move`) + outline | over a movable node or edge |
 | closed hand (`grabbing`) | a drag is in progress |
 
 Toggle **Snap** in the toolbar to round dragged nodes to the grid (one

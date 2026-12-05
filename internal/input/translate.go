@@ -250,8 +250,8 @@ func Translate(diagram *d2target.Diagram, opts *model.RenderOpts) *model.Documen
 	connectors := make([]*model.Connector, 0, len(diagram.Connections))
 	for _, c := range diagram.Connections {
 		conn := &model.Connector{
-			From:    c.Src,
-			To:      c.Dst,
+			From:    model.ConnectorRef(c.Src, ""),
+			To:      model.ConnectorRef(c.Dst, ""),
 			Label:   c.Label,
 			Routing: "orthogonal",
 		}

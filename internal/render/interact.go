@@ -164,7 +164,7 @@ func BuildInteractionModelResolved(doc *modelpkg.Document, plan *resolvedPlanSce
 		if !ok {
 			continue
 		}
-		shape, opts := style.Flatten(&modelpkg.Node{Shape: p.Shape, Geom: p.Geom, Style: p.Style, Preset: p.Preset, Role: p.Role, Label: p.Label, Icon: p.Icon, Content: p.Content}, doc.Theme)
+		shape, opts := style.Flatten(&modelpkg.Node{Shape: p.Shape, Appearance: p.Appearance, Geom: p.Geom, Style: p.Style, Preset: p.Preset, Role: p.Role, Label: p.Label, Icon: p.Icon, Content: p.Content}, doc.Theme)
 		body := iso25d.ShapeBody(shape, opts)
 		w, d, h := iso25d.ShapeDimensions(shape, opts)
 		info := scenepkg.PartInfo{Id: p.ID, Shape: shape, Body: &body, W: w, D: d, H: h}

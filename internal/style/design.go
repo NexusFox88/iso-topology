@@ -23,7 +23,7 @@ func applyDesignProfile(doc *model.Document, preserveWords bool) {
 			if p == nil {
 				continue
 			}
-			if p.Geom == nil {
+			if p.Geom == nil && p.Appearance == nil {
 				parts = append(parts, p)
 			}
 			collect(p.Parts)
@@ -31,7 +31,7 @@ func applyDesignProfile(doc *model.Document, preserveWords bool) {
 	}
 	for _, n := range doc.Nodes {
 		if n != nil {
-			if n.Geom == nil {
+			if n.Geom == nil && n.Appearance == nil {
 				unsized = append(unsized, n)
 			}
 			collect(n.Parts)
@@ -69,6 +69,6 @@ func applyDesignProfile(doc *model.Document, preserveWords bool) {
 		growFamilyGeometryForReading(n, doc.Theme, true)
 	}
 	for _, p := range parts {
-		growFamilyGeometryForReading(&model.Node{Shape: p.Shape, Geom: p.Geom, Style: p.Style, Role: p.Role, Preset: p.Preset, Label: p.Label, Icon: p.Icon, Content: p.Content}, doc.Theme, true)
+		growFamilyGeometryForReading(&model.Node{Shape: p.Shape, Appearance: p.Appearance, Geom: p.Geom, Style: p.Style, Role: p.Role, Preset: p.Preset, Label: p.Label, Icon: p.Icon, Content: p.Content}, doc.Theme, true)
 	}
 }

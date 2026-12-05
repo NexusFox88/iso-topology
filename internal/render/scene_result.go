@@ -12,6 +12,9 @@ import (
 // budget or isometric world interaction resolvers. Empty ScreenLabels is authoritative
 // for this layer; the plan renderer has no isometric screen-label layer.
 type SceneResult struct {
+	// Errors are fatal producer failures. When nonempty, SVG and interaction
+	// records are absent; callers must retain their previous accepted drawing.
+	Errors            []model.Issue                  `json:"errors,omitempty"`
 	SVG               string                         `json:"svg"`
 	Routes            []routing.ConnectorRoute       `json:"routes"`
 	ScreenLabels      []typography.ScreenLabel       `json:"screen_labels"`
@@ -50,9 +53,15 @@ func renderSceneResolved(doc *model.Document, labelConflicts, interaction bool) 
 		return out
 	}
 	n := doc.Scene()
+	if n.Appearance != nil {
+		n = standaloneModelScene(n)
+	}
 	if doc.Canvas != nil && doc.Canvas.Projection == "top" {
 		plan := ResolvePlanScene(n, doc.Theme, doc.Canvas, true, labelConflicts)
-		out.SVG = RenderResolvedPlan(plan, doc.Canvas, nil, &out.ConnectorLabels, &out.PlanLabels)
+		out.SVG = renderResolvedPlan(plan, doc.Canvas, nil, &out.ConnectorLabels, &out.PlanLabels, &out.Errors)
+		if len(out.Errors) > 0 {
+			return SceneResult{Errors: out.Errors}
+		}
 		if labelConflicts {
 			out.PlanRouteCrowding = plan.Crowding
 		}
@@ -61,15 +70,21 @@ func renderSceneResolved(doc *model.Document, labelConflicts, interaction bool) 
 		}
 		return out
 	}
-	if interaction {
-		out.Model = BuildInteractionModel(doc)
-	}
 	if n.Shape != "composite" {
 		out.SVG = RenderWithCanvas(n, doc.Theme, doc.Canvas, doc.Annotations)
+		if interaction {
+			out.Model = BuildInteractionModel(doc)
+		}
 		return out
 	}
 	rc := &RouteCollector{ScreenLabels: &out.ScreenLabels, LabelConflicts: labelConflicts}
 	out.SVG = RenderComposite(n, doc.Theme, doc.Canvas, doc.Annotations, rc)
+	if len(rc.Errors) > 0 {
+		return SceneResult{Errors: rc.Errors}
+	}
+	if interaction {
+		out.Model = BuildInteractionModel(doc)
+	}
 	out.Routes = rc.Routes
 	if labelConflicts {
 		out.IsoRouteCrowding = routing.ObserveIsoRouteCrowding(rc.Routes, rc.Paint)

@@ -180,6 +180,11 @@ func SpatialRibbon(a, b [2]float64, da, db, r float64) ([]SpatialPiece, bool) {
 type DepthPlane = depthPlane
 
 type SpatialBox struct {
-	Id     string
-	Lo, Hi [3]float64
+	// NonSolid retains a painter identity for annotation ink; it is never a volume.
+	NonSolid bool
+	model    *modelVolume
+	prism    *prismVolume
+	cylinder *cylinderVolume
+	Id       string
+	Lo, Hi   [3]float64
 }

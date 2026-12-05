@@ -65,7 +65,7 @@ Checked on December 2, 2026. These docs follow `main`; the existing stable bundl
 
 | Question | Answer and evidence |
 |---|---|
-| Can I try without installing? | The [browser playground](https://nexusfox88.github.io/iso-topology/) renders YAML in a local Web Worker. It supports up to 40 nodes / 64 KiB and bundled icons, with no model calls or source upload. |
+| Can I try without installing? | The [browser playground](https://nexusfox88.github.io/iso-topology/) renders YAML in a local Web Worker. It supports up to 40 nodes / 2 MiB and bundled icons, with no model calls or source upload. |
 | Is the playground the full Studio? | No. It offers basic node/connection/source edits and downloads. Local Studio provides the broader visual workflow and file autosave. |
 | Which formats have source repair? | YAML supports the source-preserving repair workflow. D2/JSON rendering support does not imply every visual edit or repair operation is available in those formats. |
 | Does the stable MCP bundle include compact discovery? | v0.16.0 uses ordinary `iso_capabilities`. The optional `section: quickstart` response was added later on main. |

@@ -13,9 +13,13 @@ import (
 // optional compaction pass. Unmeasured text prevents compaction; its estimated
 // rectangle is not a safe claim about what the browser will paint.
 type ScreenLabelProtection struct {
-	Rects     []geometry.ScreenRect
-	Uncertain bool
-	Prepare   func(*ScreenLabelProtection)
+	ModelPrecise   bool
+	ModelUncertain bool
+	ModelStrokes   []ConnectorTextStroke
+	ModelRects     []geometry.ScreenRect
+	Rects          []geometry.ScreenRect
+	Uncertain      bool
+	Prepare        func(*ScreenLabelProtection)
 }
 
 type ScreenLabelPlacement struct {
@@ -35,15 +39,35 @@ func (p ScreenLabelPlacement) Rect() geometry.ScreenRect {
 
 func ProtectScreenLabelContent(parts []iso25d.CompositePart, infos []scene.PartInfo, protection *ScreenLabelProtection) {
 	tx, ty := scene.PartsScreenOrigin(infos)
-	for _, p := range parts {
+	partRects := PartScreenRects(infos)
+	for index, p := range parts {
 		o := p.Opts
 		// These surfaces contain unmeasured text or unbounded visual effects.
 		// Keep the established layout until those producers supply envelopes.
 		if len(o.Rows) > 0 || o.Header != "" || o.Blur > 0 || len(o.FaceSurfaces) > 0 || o.ShadowColor != "" || o.BackglowColor != "" {
 			protection.Uncertain = true
 		}
+		// Procedural face details and fills are clipped to their body's faces.
+		// Extra stroke layers can extend outside that geometry; keep those,
+		// unbounded effects and structured content on the conservative path.
+		modelUnknown := len(o.Rows) > 0 || o.Header != "" || o.Blur > 0 || o.ShadowColor != "" || o.BackglowColor != ""
+		for _, surface := range o.FaceSurfaces {
+			modelUnknown = modelUnknown || surface != nil && len(surface.Strokes) > 0
+		}
+		protection.ModelUncertain = protection.ModelUncertain || modelUnknown
 		content := iso25d.ShapeContent(p.Shape, o)
 		protection.Uncertain = protection.Uncertain || content.EstimatedText
+		// Keep an unbound-font producer's conservative envelope locally.
+		// It must not turn an unrelated, text-free tray or long connector
+		// into a full rectangular obstacle for every model caption.
+		// Missing producer geometry still requires the global fallback.
+		if content.EstimatedText {
+			if index < len(partRects) {
+				protection.ModelRects = append(protection.ModelRects, partRects[index])
+			} else {
+				protection.ModelUncertain = true
+			}
+		}
 		ox, oy := geometry.ProjectIso(p.OffWX, p.OffWY, p.OffWZ)
 		add := func(points [][2]float64, margin float64) {
 			if len(points) == 0 {
@@ -64,6 +88,7 @@ func ProtectScreenLabelContent(parts []iso25d.CompositePart, infos []scene.PartI
 		}
 		for _, element := range content.Elements {
 			add(element.Quad[:], .03)
+			protection.ModelRects = append(protection.ModelRects, protection.Rects[len(protection.Rects)-1])
 		}
 	}
 }

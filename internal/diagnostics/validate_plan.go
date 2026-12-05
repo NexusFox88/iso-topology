@@ -67,6 +67,9 @@ func planFootprintComposite(n *model.Node, canvas *model.Canvas, nodeID string) 
 			x, y, _ := scene.PartLocalOffset(p, clone.GridStep)
 			x, y = x+ox, y+oy
 			w, d, _ := scene.PlanDims(p.Shape, p.Geom)
+			if p.Appearance != nil {
+				w, d, _ = scene.PartDimensions(p)
+			}
 			container := model.IsContainerShape(p.Shape) || len(p.Parts) > 0
 
 			path := ancPath + ".parts[]"

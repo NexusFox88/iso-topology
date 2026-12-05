@@ -197,3 +197,53 @@ Migrated fixture suites use a package `TestMain` to set only the test process's
 working directory to the repository root, preserving sample paths and golden
 update destinations. Production code never changes directory. All original
 regression entry points are retained; sample and golden baselines are unchanged.
+
+
+### Fatal node appearance rendering failures
+
+`SceneResult.Errors` contains fatal producer issues. A nonempty list means that
+no SVG or interaction geometry is published for that render. Low-level
+`iso25d.RenderCompositeChecked` reports a model failure with its part ID; the
+legacy string-only compositor returns an empty string on the same failure.
+The plan renderer follows the same all-or-nothing output contract.
+
+`RenderSceneWithReport` reports `node-appearance-render` as an error without
+computing readability or suggesting layout repairs for missing geometry.
+Design rejects failed render candidates and refinement retains its previous
+accepted result. Studio rejects the operation; CLI render exits 3 without
+overwriting the previous topology SVG; MCP export returns an error before
+writing output. Source-only APIs retain their existing parse/edit contracts.
+
+
+### Browser appearance handoff
+
+The playground accepts a small JSON object containing the existing portable
+asset `name` and `recipe` fields (`node-craft-v1`, code, pinned runtime digest,
+brief). `appearance-design.js` bounds and validates it without executing it.
+The component inspector stages the design until explicit generation. The
+bounded module worker builds the geometry and `appearanceEdit` submits it to
+the authoritative Go decoder and design operation. Generation snapshots the
+source revision, render serial and selected node; source edits, new render
+requests, selection changes and cancellation invalidate pending work. No LLM
+credentials or provider calls are embedded in the playground.
+
+### Automatic composition with optional model appearances
+
+Only a scene with an explicit node `appearance` is offered the model graph
+composition candidate in the design workflow. The existing per-object visual
+defect gate evaluates it against the normal drawing before adoption; smaller
+bounds or fewer aggregate crossings cannot buy a new obscured object. The
+renderer does not unconditionally switch algorithms. At the root, leaf
+relationships are projected onto their direct child containers for ranking; the authored connector endpoints stay unchanged.
+`layout.arrangeModelGraph` preserves authored pins across force-layout trials
+and separates colliding ground footprints using deterministic local moves.
+This is a ground-territory constraint, not a claim of complete projected-body
+or route clearance.
+
+Automatically sized, unpinned auto groups remove common leading child offsets
+before fitting their slab. Explicit footprints and pins retain their intent.
+Saved layout restoration runs afterward and expands containers to include the
+restored children, so reopening does not clip previously accepted positions.
+Ordinary scenes retain their established layout path. The Data + AI benchmark
+suite checks full connection output and incremental changes; passing these
+contracts does not imply visual acceptance of every composition.

@@ -12,6 +12,8 @@ import (
 func ShapeDimensions(shape string, o ConvertOpts) (w, d, h float64) {
 	shape = strings.ToLower(strings.TrimSpace(shape))
 	switch shape {
+	case "model":
+		return modelDimensions(o)
 	case "iso_text", "title":
 		return o.Width, o.Depth, o.Height
 	case "cylinder", "stored_data", "queue":

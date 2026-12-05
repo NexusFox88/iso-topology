@@ -1,0 +1,92 @@
+# Conceptual reference architecture, not a claim about a vendor deployment.
+# No authored coordinates, port anchors or edge waypoints.
+canvas: {background: "#FAFAF7", padding: 52}
+theme: {use: technical}
+nodes:
+  scene:
+    shape: composite
+    layout: {mode: auto}
+    parts:
+      - id: capture
+        shape: group
+        label: "01 / Capture"
+        layout: {mode: auto, gap: 1.4, padding: 1.2}
+        style:
+          palette: {top: "#E8EDEB", left: "#D2D9D5", right: "#DEE3DF"}
+        parts:
+          - {id: cdc, shape: rectangle, label: "Database CDC"}
+          - {id: telemetry, shape: rectangle, label: "Event telemetry"}
+          - {id: bus, shape: array1d, label: "Durable event log"}
+          - {id: schema, shape: cylinder, label: "Schema registry"}
+      - id: compute
+        shape: group
+        label: "02 / Stream processing"
+        layout: {mode: auto, gap: 1.4, padding: 1.2}
+        style:
+          palette: {top: "#E7EBF0", left: "#D2D9D5", right: "#DEE3DF"}
+        parts:
+          - {id: normalize, shape: rectangle, label: "Normalize"}
+          - {id: window, shape: rectangle, label: "Window aggregates"}
+          - {id: quality, shape: hexprism, label: "Quality checks"}
+          - {id: deadletter, shape: cylinder, label: "Quarantine"}
+      - id: lake
+        shape: group
+        label: "03 / Governed lakehouse"
+        layout: {mode: auto, gap: 1.4, padding: 1.2}
+        style:
+          palette: {top: "#F0ECE3", left: "#D2D9D5", right: "#DEE3DF"}
+        parts:
+          - {id: bronze, shape: cylinder, label: "Raw tables"}
+          - {id: silver, shape: cylinder, label: "Curated tables"}
+          - {id: gold, shape: cylinder, label: "Serving tables"}
+          - {id: catalog, shape: cylinder, label: "Catalog + lineage"}
+      - id: features
+        shape: group
+        label: "04 / Feature layer"
+        layout: {mode: auto, gap: 1.4, padding: 1.2}
+        style:
+          palette: {top: "#E8EEE8", left: "#D2D9D5", right: "#DEE3DF"}
+        parts:
+          - {id: offline, shape: cylinder, label: "Offline features"}
+          - {id: online, shape: cylinder, label: "Online features"}
+          - {id: freshness, shape: rectangle, label: "Freshness monitor"}
+      - id: ml
+        shape: group
+        label: "05 / ML lifecycle"
+        layout: {mode: auto, gap: 1.4, padding: 1.2}
+        style:
+          palette: {top: "#ECE9E5", left: "#D2D9D5", right: "#DEE3DF"}
+        parts:
+          - {id: train, shape: rectangle, label: "Training jobs"}
+          - {id: registry, shape: cylinder, label: "Model registry"}
+          - {id: serve, shape: rectangle, label: "Online scoring"}
+          - {id: app, shape: rectangle, label: "Product API"}
+          - {id: monitor, shape: rectangle, label: "Drift monitor"}
+    connectors:
+      - {from: cdc, to: bus, routing: orthogonal, arrow: triangle}
+      - {from: telemetry, to: bus, routing: orthogonal, arrow: triangle}
+      - {from: schema, to: normalize, routing: orthogonal, arrow: triangle}
+      - {from: bus, to: normalize, routing: orthogonal, arrow: triangle, label: "events"}
+      - {from: normalize, to: window, routing: orthogonal, arrow: triangle}
+      - {from: normalize, to: bronze, routing: orthogonal, arrow: triangle}
+      - {from: window, to: quality, routing: orthogonal, arrow: triangle}
+      - {from: quality, to: deadletter, routing: orthogonal, arrow: triangle, label: "reject"}
+      - {from: quality, to: silver, routing: orthogonal, arrow: triangle}
+      - {from: bronze, to: silver, routing: orthogonal, arrow: triangle, label: "backfill"}
+      - {from: silver, to: gold, routing: orthogonal, arrow: triangle}
+      - {from: catalog, to: bronze, routing: orthogonal, arrow: triangle}
+      - {from: catalog, to: silver, routing: orthogonal, arrow: triangle}
+      - {from: catalog, to: gold, routing: orthogonal, arrow: triangle}
+      - {from: gold, to: offline, routing: orthogonal, arrow: triangle}
+      - {from: window, to: online, routing: orthogonal, arrow: triangle, label: "low latency"}
+      - {from: online, to: freshness, routing: orthogonal, arrow: triangle}
+      - {from: offline, to: freshness, routing: orthogonal, arrow: triangle}
+      - {from: offline, to: train, routing: orthogonal, arrow: triangle}
+      - {from: train, to: registry, routing: orthogonal, arrow: triangle}
+      - {from: registry, to: serve, routing: orthogonal, arrow: triangle, label: "approved model"}
+      - {from: online, to: serve, routing: orthogonal, arrow: triangle}
+      - {from: app, to: serve, routing: orthogonal, arrow: triangle, label: "features + score"}
+      - {from: serve, to: monitor, routing: orthogonal, arrow: triangle}
+      - {from: freshness, to: monitor, routing: orthogonal, arrow: triangle}
+      - {from: monitor, to: train, routing: orthogonal, arrow: triangle, label: "retrain", stroke: {color: "#887357", width: 1.3, dash: "5 4"}}
+      - {from: serve, to: app, routing: orthogonal, arrow: triangle, label: "prediction", stroke: {color: "#887357", width: 1.3, dash: "5 4"}}

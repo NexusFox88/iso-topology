@@ -590,6 +590,32 @@ func buildChain(keys []string, v string, bare bool) string {
 	return "{ " + keys[0] + ": " + buildChain(keys[1:], v, bare) + " }"
 }
 
+// flowEntryColon skips colons inside quoted keys, such as content digests.
+func flowEntryColon(s string) int {
+	var quote byte
+	for i := 0; i < len(s); i++ {
+		c := s[i]
+		if quote != 0 {
+			if quote == '"' && c == '\\' {
+				i++
+				continue
+			}
+			if c == quote {
+				if quote == '\'' && i+1 < len(s) && s[i+1] == quote {
+					i++
+					continue
+				}
+				quote = 0
+			}
+		} else if c == '"' || c == '\'' {
+			quote = c
+		} else if c == ':' {
+			return i
+		}
+	}
+	return -1
+}
+
 // setInInlineMap sets a (possibly nested) path inside a YAML flow map string
 // "{ … }", creating intermediate maps as needed; empty value removes the leaf.
 func setInInlineMap(s string, path []string, value string, bare bool) string {
@@ -603,8 +629,12 @@ func setInInlineMap(s string, path []string, value string, bare bool) string {
 	entries := splitTopCommas(inner)
 	idx := -1
 	for i, e := range entries {
-		k := strings.TrimSpace(strings.SplitN(e, ":", 2)[0])
-		if k == path[0] {
+		colon := flowEntryColon(e)
+		if colon < 0 {
+			continue
+		}
+		k := strings.TrimSpace(e[:colon])
+		if unquoteYAML(k) == unquoteYAML(path[0]) {
 			idx = i
 			break
 		}
@@ -617,7 +647,7 @@ func setInInlineMap(s string, path []string, value string, bare bool) string {
 				entries[idx] = path[0] + ": " + scalarOf(value, bare)
 			}
 		} else {
-			cur := strings.TrimSpace(strings.SplitN(entries[idx], ":", 2)[1])
+			cur := strings.TrimSpace(entries[idx][flowEntryColon(entries[idx])+1:])
 			if strings.HasPrefix(cur, "{") {
 				entries[idx] = path[0] + ": " + setInInlineMap(cur, path[1:], value, bare)
 			} else {

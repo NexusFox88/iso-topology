@@ -181,6 +181,9 @@ func ShapeContent(shape string, o ConvertOpts) ProjectedContent {
 	}
 	w, d, h := ShapeDimensions(shape, o)
 	switch shape {
+	case "model":
+		out.Fit.Reason = "model captions are laid out in screen space"
+		return out
 	case "composite":
 		return out
 	case "person":

@@ -29,6 +29,9 @@ func RenderWithCanvas(n *model.Node, theme *model.Theme, canvas *model.Canvas, a
 	if n == nil {
 		return ""
 	}
+	if n.Appearance != nil {
+		n = standaloneModelScene(n)
+	}
 	// v0.8 — flat top-down plan view is a separate renderer (planview.go);
 	// it shares the layout solver and style cascade but never touches the
 	// isometric path, so iso output is byte-for-byte unchanged.
@@ -95,6 +98,7 @@ func RenderCompositeWithVisibility(n *model.Node, theme *model.Theme, canvas *mo
 	depthSorted := canvas != nil && canvas.DepthSort
 
 	infos := make([]scenepkg.PartInfo, len(flat))
+	captionTree := &model.Document{Nodes: map[string]*model.Node{"scene": n}}
 	glowPad := 0.0
 
 	parts := make([]iso25d.CompositePart, 0, len(flat))
@@ -114,7 +118,11 @@ func RenderCompositeWithVisibility(n *model.Node, theme *model.Theme, canvas *mo
 		var screenLabel, labelBg, labelBorder, labelColor string
 		var labelFamily, labelWeight string
 		var labelSize float64 = 13
-		if mergedForLabel != nil && mergedForLabel.Text != nil && mergedForLabel.Text.Orient == "screen" {
+		labelText := &model.Text{}
+		if mergedForLabel != nil && mergedForLabel.Text != nil {
+			labelText = mergedForLabel.Text
+		}
+		if p.Appearance != nil || labelText.Orient == "screen" {
 			screenLabel = p.Label
 			// v3.1 — stack clones (id~1, id~2, …) repeat the base part's
 			// label; one screen label per stack, on the base copy only.
@@ -122,17 +130,20 @@ func RenderCompositeWithVisibility(n *model.Node, theme *model.Theme, canvas *mo
 				screenLabel = ""
 			}
 			isoLabel = ""
-			labelBg = mergedForLabel.Text.BoxBg
-			labelBorder = mergedForLabel.Text.BoxBorder
-			labelColor = mergedForLabel.Text.Color
-			labelFamily = mergedForLabel.Text.Family
-			labelWeight = mergedForLabel.Text.Weight
-			if mergedForLabel.Text.Size != nil && *mergedForLabel.Text.Size > 0 {
-				labelSize = *mergedForLabel.Text.Size
+			labelBg = labelText.BoxBg
+			labelBorder = labelText.BoxBorder
+			labelColor = labelText.Color
+			labelFamily = labelText.Family
+			if p.Appearance != nil && labelFamily == "" {
+				labelFamily = "Source Sans Pro"
+			}
+			labelWeight = labelText.Weight
+			if labelText.Size != nil && *labelText.Size > 0 {
+				labelSize = *labelText.Size
 			}
 		}
 		sub := &model.Node{
-			Shape:   p.Shape,
+			Shape: p.Shape, Appearance: p.Appearance,
 			Geom:    p.Geom,
 			Style:   p.Style,
 			Preset:  p.Preset,
@@ -187,7 +198,7 @@ func RenderCompositeWithVisibility(n *model.Node, theme *model.Theme, canvas *mo
 			body = &resolvedBody
 		}
 		infos[i] = scenepkg.PartInfo{
-			Id: infoID, Shape: strings.ToLower(strings.TrimSpace(shape)),
+			Id: infoID, ParentID: scenepkg.ParentOf(captionTree, strings.Split(infoID, "~")[0]), Shape: strings.ToLower(strings.TrimSpace(shape)),
 			W: w, D: d, H: h, OffWX: ox, OffWY: oy, OffWZ: oz,
 			ScreenLabel: screenLabel, LabelBg: labelBg, LabelBorder: labelBorder,
 			LabelColor: labelColor, LabelFamily: labelFamily, LabelWeight: labelWeight,
@@ -198,7 +209,13 @@ func RenderCompositeWithVisibility(n *model.Node, theme *model.Theme, canvas *mo
 		}
 	}
 
-	svg := iso25d.RenderComposite(parts)
+	svg, renderErr := iso25d.RenderCompositeChecked(parts)
+	if renderErr != nil {
+		if rc != nil {
+			rc.Errors = append(rc.Errors, model.Issue{Severity: model.SeverityError, Path: "nodes.scene", Message: renderErr.Error()})
+		}
+		return ""
+	}
 	// Paint order matters: each "insert after <svg>" call pushes the
 	// previous insertion deeper into the body, so the LAST call ends up
 	// first (= behind everything). Connectors must paint UNDER parts but
@@ -208,7 +225,7 @@ func RenderCompositeWithVisibility(n *model.Node, theme *model.Theme, canvas *mo
 	//   2. canvas-bg last  (will end up at the very top of doc order
 	//                       = painted first = furthest back)
 	var connRects []geometry.ScreenRect
-	protection := routing.ScreenLabelProtection{Uncertain: len(anns) > 0 || len(n.Annotations) > 0}
+	protection := routing.ScreenLabelProtection{ModelPrecise: scenepkg.HasModelAppearance(n), ModelUncertain: len(anns) > 0 || len(n.Annotations) > 0, Uncertain: len(anns) > 0 || len(n.Annotations) > 0}
 	var labelProtection *routing.ScreenLabelProtection
 	for _, p := range infos {
 		if p.ScreenLabel != "" {
@@ -216,7 +233,7 @@ func RenderCompositeWithVisibility(n *model.Node, theme *model.Theme, canvas *mo
 			break
 		}
 	}
-	if labelProtection != nil && !protection.Uncertain {
+	if labelProtection != nil && (!protection.Uncertain || protection.ModelPrecise) {
 		protection.Prepare = func(p *routing.ScreenLabelProtection) { routing.ProtectScreenLabelContent(parts, infos, p) }
 	}
 	if len(n.Connectors) > 0 {
@@ -235,9 +252,10 @@ func RenderCompositeWithVisibility(n *model.Node, theme *model.Theme, canvas *mo
 			if len(anns) > 0 || len(n.Annotations) > 0 {
 				return routing.ConnectorTextBodies{}, false
 			}
-			return routing.ConnectorTextBodyRegions(parts, infos)
+			return routing.ModelSceneTextBodyRegions(parts, infos)
 		}
-		svg, connRects = InjectCompositeConnectors(svg, n.Connectors, infos, n.Parts, nSubstrates, workRC, depthSorted, labelProtection, bodySource)
+		conns := scenepkg.ModelConnectors(n)
+		svg, connRects = InjectCompositeConnectors(svg, conns, infos, n.Parts, nSubstrates, workRC, depthSorted, labelProtection, bodySource)
 		if depthSorted && spatialVisibility {
 			svg = ApplyConnectorSpatial(svg, workRC, spatial, len(parts))
 		}
@@ -329,7 +347,7 @@ func RenderParts(doc *model.Document) map[string]string {
 		}
 		scenepkg.WalkAtomicParts(n.Parts, func(p *model.CompositePart) {
 			sub := &model.Node{
-				Shape:   p.Shape,
+				Shape: p.Shape, Appearance: p.Appearance,
 				Geom:    p.Geom,
 				Style:   p.Style,
 				Preset:  p.Preset,

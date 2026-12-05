@@ -4,6 +4,7 @@ import (
 	"strings"
 
 	model "github.com/NexusFox88/iso-topology/internal/model"
+	"github.com/NexusFox88/iso-topology/internal/render"
 )
 
 // ReadabilityReport is the per-scene breakdown plus the scalar score R∈[0,1].
@@ -49,13 +50,19 @@ const (
 // Readability scores a parsed document. It is safe on a raw (unsolved) doc: the
 // sub-calls each solve layout on a clone, matching what the renderer paints.
 func Readability(doc *model.Document) ReadabilityReport {
+	return ReadabilityObserved(doc, nil)
+}
+
+// ReadabilityObserved consumes routes from the same submitted document. A nil
+// observation retains the standalone evaluator; top views retain iso scoring.
+func ReadabilityObserved(doc *model.Document, observed *render.SceneResult) ReadabilityReport {
 	var r ReadabilityReport
 	if doc == nil {
 		r.Score = 1
 		return r
 	}
 	if scene := doc.Scene(); scene != nil {
-		if ev := EvaluateIsoReport(scene, doc.Theme, doc.Canvas); ev != nil {
+		if ev := evaluateIsoObserved(scene, doc.Theme, doc.Canvas, RouteSourceCollector, nil, observed); ev != nil {
 			r.Crossings = ev.Crossings
 			r.Tunnels = ev.EdgesThroughNodes
 			r.Overlaps = ev.NodeOverlaps

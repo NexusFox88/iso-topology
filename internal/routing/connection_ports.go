@@ -12,7 +12,8 @@ import (
 // Fixed contour ports are distinct from legacy world-face anchors. A port is
 // an explicit visible attachment: fan-out and endpoint clipping must not move
 // it. Its world position is the inverse projection at the instance's base Z;
-// this does not assert a physical point on a 3D face.
+// this does not assert a physical point on a 3D face. Imported model bodies
+// supply surface triangles and resolve the actual foremost surface instead.
 var FixedPortNames = []string{"port-left", "port-back", "port-right", "port-front"}
 
 func HasPortBody(shape string) bool {
@@ -36,11 +37,8 @@ func FixedPortSide(name string) (string, bool) {
 }
 
 func IsFixedPortRef(ref string) bool {
-	i := strings.IndexByte(ref, '.')
-	if i < 0 {
-		return false
-	}
-	_, ok := FixedPortSide(ref[i+1:])
+	_, anchor, _ := model.SplitConnectorRef(ref)
+	_, ok := FixedPortSide(anchor)
 	return ok
 }
 
@@ -61,6 +59,14 @@ func PortDirection(side string) (float64, float64) {
 // The centre may be in a concave gap. When the line misses every lobe, the
 // furthest support vertex is still on the body and has a clear outward ray.
 func contourPort(p scene.PartInfo, side string) (wx, wy, wz float64, ok bool) {
+	// Keep mesh boundary intersection in model-local coordinates. Adding a large
+	// instance translation and subtracting it again loses the bits needed by
+	// narrow triangles at the silhouette.
+	modelSurface := p.Body != nil && len(p.Body.SurfaceTriangles) > 0
+	offset := [3]float64{p.OffWX, p.OffWY, p.OffWZ}
+	if modelSurface {
+		p.OffWX, p.OffWY, p.OffWZ = 0, 0, 0
+	}
 	r := PartBodyRegion(p, 0, 0)
 	if len(r) == 0 {
 		return 0, 0, 0, false
@@ -83,6 +89,10 @@ func contourPort(p scene.PartInfo, side string) (wx, wy, wz float64, ok bool) {
 			if u >= -1e-9 && u <= 1+1e-9 && t > best {
 				best = t
 				x, y = cx+t*sx, cy+t*sy
+				if modelSurface {
+					u = math.Max(0, math.Min(1, u))
+					x, y = a[0]+u*ex, a[1]+u*ey
+				}
 			}
 		}
 	}
@@ -98,6 +108,14 @@ func contourPort(p scene.PartInfo, side string) (wx, wy, wz float64, ok bool) {
 	}
 	if math.IsInf(best, -1) {
 		return 0, 0, 0, false
+	}
+	if p.Body != nil && len(p.Body.SurfaceTriangles) > 0 {
+		ox, oy := geometry.ProjectIso(p.OffWX, p.OffWY, p.OffWZ)
+		point, hit := p.Body.SurfacePoint(x-ox, y-oy)
+		if !hit {
+			return 0, 0, 0, false
+		}
+		return point[0] + offset[0], point[1] + offset[1], point[2] + offset[2], true
 	}
 	wz = p.OffWZ
 	wx, wy = geometry.IsoUnproject(x, y, wz)
@@ -146,8 +164,8 @@ func PlanPort(r geometry.PlanRect, name string) (ConnectionPort, bool) {
 }
 
 func PlanConnectionPort(r, other geometry.PlanRect, ref string) ConnectionPort {
-	if i := strings.IndexByte(ref, '.'); i >= 0 {
-		if p, ok := PlanPort(r, ref[i+1:]); ok {
+	if _, anchor, _ := model.SplitConnectorRef(ref); anchor != "" {
+		if p, ok := PlanPort(r, anchor); ok {
 			return p
 		}
 	}

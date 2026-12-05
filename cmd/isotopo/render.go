@@ -147,9 +147,11 @@ func renderFile(in, outDir string) (int, error) {
 	}
 	// Report screen labels come from the same emission as topology.svg.
 	var topologySVG string
+	var renderErrors []isotopo.Issue
 	if flagReport {
 		scene, report := isotopo.RenderSceneWithReport(doc)
 		topologySVG = scene.SVG
+		renderErrors = scene.Errors
 		js, _ := json.MarshalIndent(report, "", "  ")
 		if err := os.MkdirAll(outDir, 0o755); err != nil {
 			return 1, err
@@ -183,7 +185,14 @@ func renderFile(in, outDir string) (int, error) {
 	}
 
 	if !flagReport {
-		topologySVG = renderTopologySVG(doc)
+		scene := isotopo.RenderScene(doc)
+		topologySVG, renderErrors = scene.SVG, scene.Errors
+	}
+	if len(renderErrors) > 0 {
+		for _, issue := range renderErrors {
+			fmt.Fprintf(os.Stderr, "error: %s — %s\n", issue.Path, issue.Message)
+		}
+		return 3, nil
 	}
 	// An empty topology SVG means the document resolved to no renderable
 	// scene (no scene node, or a scene with no parts). Writing a 0-byte

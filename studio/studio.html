@@ -13,41 +13,72 @@
     </div>
   </div>
   <span class="studio">STUDIO</span>
+  <span class="workspace-file" title="{{FILE}}">{{FILE}}</span>
   <span class="save-policy" role="status" aria-live="polite">Local file · auto-save</span>
   <span class="spacer"></span>
   <button id="langtoggle" class="langbtn" onclick="toggleLang()" data-i18n-title="lang_title" title="Language · 语言">EN</button>
   <span id="live">checking renderer…</span>
 </header>
+<nav class="commandbar" aria-label="Diagram tools">
+  <div class="command-group">
+    <button id="add-node" disabled onclick="addWorkspaceNode()" data-i18n="add_node">+ Node</button>
+    <button id="undo" disabled onclick="undo()" data-i18n-title="undo" title="Undo"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5-5 5 5 5M4 10h10a6 6 0 0 1 0 12"/></svg></button>
+    <button id="redo" disabled onclick="redo()" data-i18n-title="redo" title="Redo"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5 5 5-5 5m5-5H10a6 6 0 0 0 0 12"/></svg></button>
+  </div>
+  <div class="command-group" id="view-tools">
+    <button id="viewtoggle" onclick="toggleView()" data-i18n-title="t_viewtoggle" title="switch between 2.5D isometric and flat top-down plan view (preview only — does not change the source)">◳ Iso</button>
+      <label class="auto" data-i18n-title="t_snap" title="snap dragged nodes to the grid"><input type="checkbox" id="snap"><span data-i18n="snap">Snap</span></label>
+</div>
+  <span class="spacer"></span>
+  <button id="paneltoggle" onclick="togglePanel()" title="show / hide editor (⌘E)"></button>
+  <button id="overwrite" onclick="overwriteFile()" data-i18n="overwrite" data-i18n-title="t_overwrite">Save now</button>
+  <details class="export-menu" id="export-menu">
+    <summary data-i18n="export">Export</summary>
+      <div class="exportctl" id="export-options">
+        <button onclick="exportSVG()" data-i18n="exp_svg" data-i18n-title="t_exp_svg" title="download exactly what the canvas shows (last good render if the source is broken)">SVG</button>
+        <button onclick="exportPNG()" data-i18n="exp_png" data-i18n-title="t_exp_png" title="download the current render as PNG (2x)">PNG</button>
+        <button onclick="downloadCopy()" data-i18n="exp_yaml" data-i18n-title="t_exp_yaml" title="download the current source file">Source</button>
+        <button id="projectexport" hidden onclick="downloadProject()" data-i18n="exp_project">Project</button>
+      </div>
+  </details>
+</nav>
 <div class="grid" id="grid">
   <div class="stage-wrap" id="stage">
     <div id="viewport"><div id="zoomer">{{SVG}}</div></div>
     <div id="stale" class="stale" hidden data-i18n="stale">showing last good render</div>
-    <div class="topctl">
-      <button id="paneltoggle" onclick="togglePanel()" title="show / hide editor (⌘E)"></button>
-      <div class="exportctl">
-        <button onclick="exportSVG()" data-i18n="exp_svg" data-i18n-title="t_exp_svg" title="download exactly what the canvas shows (last good render if the source is broken)">&#8595; SVG</button>
-        <button onclick="exportPNG()" data-i18n="exp_png" data-i18n-title="t_exp_png" title="download the current render as PNG (2x)">&#8595; PNG</button>
-        <button onclick="downloadCopy()" data-i18n="exp_yaml" data-i18n-title="t_exp_yaml" title="download the current source file">&#8595; Source</button>
-        <button id="projectexport" hidden onclick="downloadProject()" data-i18n="exp_project">↓ Project</button>
-      </div>
-      <button id="overwrite" onclick="overwriteFile()" data-i18n="overwrite" data-i18n-title="t_overwrite" title="Save the current source now; serve mode also saves automatically">Save now</button>
-    </div>
     <div class="zoomctl">
       <button onclick="zoomBy(1.25)" data-i18n-title="t_zoom_in" title="zoom in (⌘+)">+</button>
       <button onclick="zoomBy(0.8)" data-i18n-title="t_zoom_out" title="zoom out (⌘−)">−</button>
-      <button id="zfit" onclick="fitView()" data-i18n-title="t_zoom_fit" title="fit to window (⌘0)">⤢</button>
+      <button id="zfit" onclick="fitView()" data-i18n-title="t_zoom_fit" title="fit to window (⌘0)"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg></button>
       <button id="zpct" onclick="resetView()" data-i18n-title="t_zoom_reset" title="reset to 100%">100%</button>
     </div>
   </div>
   <div class="splitter" id="split" data-i18n-title="t_splitter" title="drag to resize the editor"></div>
-  <div class="side" id="source-panel">
+  <aside class="side" id="source-panel" aria-label="Inspector">
+    <div class="inspector-tabs" role="tablist" aria-label="Inspector">
+      <button id="properties-tab" role="tab" aria-controls="properties-content" aria-selected="true" onclick="showWorkspacePane('properties')" data-i18n="properties">Properties</button>
+      <button id="source-tab" role="tab" aria-controls="source-content" aria-selected="false" tabindex="-1" onclick="showWorkspacePane('source')" data-i18n="source">Source</button>
+      <button class="rail-close" onclick="setPanel(false,true)" data-i18n-title="close" title="Close">×</button>
+    </div>
+    <section id="properties-content" role="tabpanel" aria-labelledby="properties-tab">
+      <div id="selection-empty" class="selection-empty">
+        <h2 data-i18n="canvas_title">Your diagram</h2>
+        <p data-i18n="selection_empty">Select a node or connection to edit its properties.</p>
+        <button onclick="openDetail({kind:'canvas',key:''})" data-i18n="canvas_settings">Canvas & background</button>
+        <dl class="canvas-guide">
+          <dt data-i18n="guide_move">Move around</dt><dd data-i18n="guide_move_detail">Drag empty canvas to pan. Scroll to zoom.</dd>
+          <dt data-i18n="guide_edit">Edit an object</dt><dd data-i18n="guide_edit_detail">Select to resize or change direction. Double-click for all settings.</dd>
+          <dt data-i18n="guide_connect">Connect nodes</dt><dd data-i18n="guide_connect_detail">Hover a node, then drag its connection handle to another node.</dd>
+        </dl>
+      </div>
+      <div id="selection-editor" class="selection-editor" aria-label="Selection properties" hidden></div>
+    </section>
+    <section id="source-content" role="tabpanel" aria-labelledby="source-tab" hidden>
     <div class="toolbar">
       <button id="render" onclick="rerender()" data-i18n="render" data-i18n-title="t_render" title="Cmd/Ctrl+Enter">Render</button>
       <label id="purpose-control" hidden><span data-i18n="purpose">Use</span> <select id="design-purpose" aria-label="Diagram use" onchange="rerender(false,this.value)"><option value="overview" data-i18n="purpose_overview">README overview</option><option value="explanation" data-i18n="purpose_explanation">Detailed explanation</option><option value="deployment" data-i18n="purpose_deployment">Deployment map</option></select></label>
       <button id="recompose" hidden onclick="rerender(true)" data-i18n="recompose">Recompose</button>
-      <button id="viewtoggle" onclick="toggleView()" data-i18n-title="t_viewtoggle" title="switch between 2.5D isometric and flat top-down plan view (preview only — does not change the source)">◳ Iso</button>
       <label class="auto"><input type="checkbox" id="auto" checked><span data-i18n="auto">Auto render</span></label>
-      <label class="auto" data-i18n-title="t_snap" title="snap dragged nodes to the grid"><input type="checkbox" id="snap"><span data-i18n="snap">Snap</span></label>
       <span class="spacer" style="flex:1"></span>
     </div>
     <div class="filetab"><span class="path" id="fpath"></span><b>{{FILE}}</b><button class="iconbtn" id="cppath" onclick="copyPath()" data-i18n-title="t_copypath" title="copy full path"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button><span class="spacer" style="flex:1"></span><button class="text-button" id="restore" hidden onclick="restoreDraft()" data-i18n="restore_draft" title="load the unsaved draft from your last session">restore draft</button><button class="text-button" id="discard" hidden onclick="discardDraft()" data-i18n="revert">revert</button></div>
@@ -56,8 +87,12 @@
       <div class="gutter" id="gut"></div>
       <textarea id="src" spellcheck="false" aria-label="Diagram source">{{SRC}}</textarea>
     </div>
-    <div id="issues"></div>
-  </div>
+    </section>
+    <details id="issues-panel" class="issues-panel" hidden>
+      <summary id="issues-summary"></summary>
+      <div id="issues"></div>
+    </details>
+  </aside>
 </div>
 <div id="help" role="dialog" aria-modal="true" aria-labelledby="help-title" hidden>
   <div class="help-card">

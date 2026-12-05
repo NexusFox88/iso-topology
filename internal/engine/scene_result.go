@@ -13,7 +13,14 @@ import (
 // the report. Other report diagnostics retain their existing resolvers.
 func RenderSceneWithReport(doc *model.Document) (render.SceneResult, diagnostics.RenderReport) {
 	scene := render.RenderSceneObserved(doc, true)
-	report := buildRenderReport(doc, scene.ScreenLabels)
+	if len(scene.Errors) > 0 {
+		report := diagnostics.RenderReport{}
+		for _, issue := range scene.Errors {
+			report.Defects = append(report.Defects, diagnostics.ReportDefect{Kind: "node-appearance-render", Severity: string(issue.Severity), Location: issue.Path, Message: issue.Message})
+		}
+		return scene, report
+	}
+	report := buildRenderReport(doc, scene)
 	report.Display = diagnostics.ObserveDisplayReadability(scene.SVG)
 	if doc != nil {
 		report.Defects = append(report.Defects, diagnostics.GroupRouteReport(doc.Scene(), doc.Theme, doc.Canvas, &scene)...)

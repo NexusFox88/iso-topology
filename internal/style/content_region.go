@@ -14,5 +14,5 @@ func FlattenCompositeContent(p *model.CompositePart, theme *model.Theme) (string
 	if merged := ResolveStyleWithRole(theme, p.Shape, p.Role, p.Preset, p.Style); merged != nil && merged.Text != nil && merged.Text.Orient == "screen" {
 		label = ""
 	}
-	return Flatten(&model.Node{Shape: p.Shape, Geom: p.Geom, Style: p.Style, Preset: p.Preset, Role: p.Role, Label: label, Icon: p.Icon, Content: p.Content}, theme)
+	return Flatten(&model.Node{Shape: p.Shape, Appearance: p.Appearance, Geom: p.Geom, Style: p.Style, Preset: p.Preset, Role: p.Role, Label: label, Icon: p.Icon, Content: p.Content}, theme)
 }
