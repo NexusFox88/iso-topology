@@ -234,6 +234,12 @@ if point:
 check("native-edge-click-selects-without-render", ev("""(async()=>{for(let i=0;i<80&&!document.querySelector('#selection-editor input[name="stroke.width"]');i++)await new Promise(r=>setTimeout(r,25));return JSON.stringify({fields:!!document.querySelector('#selection-editor input[name="stroke.width"]'),selected:pinCi===0,sameSVG:document.querySelector('#zoomer svg')===window._edgeClickSVG,sameSource:srcEl.value===window._edgeClickSource,pinId,pinCi,drag:!!edgeDrag,html:selectionEditor.innerText});})()"""),lambda v: all(J(v)[k] is True for k in ["fields","selected","sameSVG","sameSource"]))
 cdp('Input.dispatchMouseEvent', {'type':'mouseMoved','x':30,'y':180})
 check("selected-edge-handles-persist", ev("document.querySelectorAll('.seg-handle[data-seg-handle=\"0\"]').length>0"))
+check("selected-edge-handle-screen-size", ev("""
+(()=>{const before=srcEl.value,oldScale=scale;let ok=true;
+for(const factor of [.8,1.25]){zoomBy(factor);const h=document.querySelector('.seg-handle[data-seg-handle="0"]');
+ if(!h){ok=false;continue;}const r=h.getBoundingClientRect();ok=ok&&Math.abs(r.width-10)<.2&&Math.abs(r.height-10)<.2;}
+return ok&&srcEl.value===before&&Math.abs(scale-oldScale)<1e-6;})()
+"""))
 handle = ev("""(()=>{const h=document.querySelector('.seg-handle[data-seg-handle="0"]');if(!h)return null;const r=h.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2};})()""")
 if handle:
     for kind in ['mouseMoved','mousePressed','mouseReleased']:
@@ -533,6 +539,15 @@ for attempt in range(100):
     time.sleep(.1)
 check("project-reopens-saved-lock", ev("layoutState.positions.api.locked&&srcEl.value.indexOf('offset:')<0"))
 check("project-mobile-no-overflow", ev("document.documentElement.scrollWidth<=390"))
+check("project-poll-preserves-undo-revision", ev("""
+(async()=>{while(syncing)await new Promise(r=>setTimeout(r,20));await overwriteFile();
+ const before=snapshot(),originalFetch=window.fetch;let release,start;const waiting=new Promise(r=>start=r);
+ const history=JSON.stringify([undoStack,redoStack]);
+ window.fetch=async(...args)=>{if(args[0]==='/api/source'){start();await new Promise(r=>release=r);return new Response(JSON.stringify({version:1,format:LANG,source:before.source+'\\n# delayed file revision',layout_state:before.layout_state}),{status:200});}return originalFetch(...args);};
+ try{const reading=syncTick();await waiting;restoreSnapshot(before);release();await reading;
+ return srcEl.value===before.source&&stateKey()===JSON.stringify(before.layout_state)&&JSON.stringify([undoStack,redoStack])===history;
+ }finally{window.fetch=originalFetch;}})()
+"""))
 # Appearance changes follow the same source/state transaction as ordinary edits.
 check("appearance-preset-undo-reopen", ev("""
 (async()=>{while(syncing)await new Promise(r=>setTimeout(r,20));

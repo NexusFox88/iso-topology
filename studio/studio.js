@@ -528,8 +528,9 @@ function userPxScale(){
 // Re-size existing handles after a zoom changes the user→px ratio (pan leaves
 // it unchanged, so this is a cheap no-op then).
 function rescaleHandles(){
-  const l=zoomer.querySelector('#conn-handles'); if(!l) return;
   const s=userPxScale();
+  zoomer.querySelectorAll('.seg-handle').forEach(c=>{c.style.setProperty('--handle-unit',String(s));c.setAttribute('r',5*s);c.setAttribute('stroke-width',1.5*s);});
+  const l=zoomer.querySelector('#conn-handles'); if(!l) return;
   l.querySelectorAll('.conn-handle').forEach(c=>{ c.setAttribute('r',HANDLE_R*s); c.setAttribute('stroke-width',1.5*s); });
   const rb=l.querySelector('#conn-rubber'); if(rb) rb.setAttribute('stroke-width',1.8*s);
 }
@@ -1849,8 +1850,9 @@ function showSegHandles(p){
     const hit=document.elementFromPoint(q.x,q.y);
     if(hit!==p&&(!hit||hit.getAttribute('data-edge-hit')!==p.getAttribute('data-connector')))continue; // native painter/overlay hit
     const c=document.createElementNS(NS,'circle');
-    c.setAttribute('cx',mx);c.setAttribute('cy',my);c.setAttribute('r','5');
-    c.setAttribute('fill',accent);c.setAttribute('stroke','#fff');c.setAttribute('stroke-width','1.5');
+    c.style.setProperty('--handle-unit',String(userPxScale()));
+    c.setAttribute('cx',mx);c.setAttribute('cy',my);c.setAttribute('r',String(5*userPxScale()));
+    c.setAttribute('fill',accent);c.setAttribute('stroke','#fff');c.setAttribute('stroke-width',String(1.5*userPxScale()));
     c.setAttribute('data-seg-handle',p.getAttribute('data-connector')||'');c.classList.add('seg-handle');
     c.style.cursor=seg.axis===2?'move':seg.axis===0?'nesw-resize':'nwse-resize';
     c.addEventListener('mouseleave',e=>{if(!edgeDrag&&e.relatedTarget!==p&&!(e.relatedTarget&&e.relatedTarget.getAttribute&&e.relatedTarget.getAttribute('data-edge-hit')===p.getAttribute('data-connector')))removeSegHandles(p);});
@@ -2056,6 +2058,10 @@ function apply(){
   // Handles live inside the SVG, so pan/zoom moves them with the nodes for
   // free; only their on-screen SIZE needs correcting after a zoom.
   rescaleHandles();
+  if(pinCi!=null&&!edgeDrag&&!nodeDrag){
+    const path=zoomer.querySelector('path[data-connector="'+CSS.escape(String(pinCi))+'"]');
+    if(path)showSegHandles(path);
+  }
 }
 function zoomBy(f){
   const r=viewport.getBoundingClientRect();
@@ -2350,7 +2356,7 @@ srcEl.addEventListener('input',()=>{
 let lastSynced=ORIGINAL, lastTypeTime=0, syncing=false;
 async function syncTick(){
   if(syncing || !serverOK || !location.protocol.startsWith('http')) return;
-  const cur=srcEl.value,curLayout=stateKey();
+  const cur=srcEl.value,curLayout=stateKey(),revision=designRevision;
   syncing=true;
   try{
     if(cur!==lastSynced||(DESIGN_MODE&&curLayout!==lastSyncedLayout)){
@@ -2373,7 +2379,7 @@ async function syncTick(){
     const r=await studioFetch('/api/source'); if(!r.ok) return;
     const raw=await r.text(),project=DESIGN_MODE?JSON.parse(raw):null;
     const disk=DESIGN_MODE?project.source:raw,diskLayout=DESIGN_MODE?JSON.stringify(project.layout_state):curLayout;
-    if(srcEl.value!==cur||stateKey()!==curLayout) return; // Never replace text typed while the file read was in flight.
+    if(srcEl.value!==cur||stateKey()!==curLayout||designRevision!==revision) return; // Includes undo/redo back to the same source/state while this read was in flight.
     if(disk!==lastSynced||(DESIGN_MODE&&diskLayout!==lastSyncedLayout)){
       if(DESIGN_MODE){layoutState=project.layout_state;savedLayout=lastSyncedLayout=diskLayout;undoStack=[];redoStack=[];}
       lastSynced=disk; ORIGINAL=disk; srcEl.value=disk; setDirty(false);
