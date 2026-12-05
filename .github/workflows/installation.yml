@@ -35,6 +35,7 @@ jobs:
       - name: Version consistency
         run: python distribution/sync.py --check
       - name: Packaged launcher and Agent smoke tests
+        shell: bash
         run: python distribution/test-local.py
       - name: Published native installer (POSIX)
         if: inputs.tag != '' && runner.os != 'Windows'
