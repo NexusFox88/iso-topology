@@ -3,7 +3,7 @@ title: "Installation"
 description: "Install the CLI, build from source, or add the Go library to your project."
 ---
 
-<!-- distribution:start -->
+{/* distribution:start */}
 ## Install the stable release — v0.22.0
 
 No Go toolchain or model API key is required. Choose the entry point for your workflow.
@@ -63,7 +63,7 @@ Upgrade: stop Studio and rerun the installer for the desired version; with npx, 
 [Download v0.22.0 native archives, checksums and MCPB](https://github.com/NexusFox88/iso-topology/releases/tag/v0.22.0).
 
 macOS, Linux and Windows each have amd64 and arm64 builds. SVG needs no extra renderer; PNG needs an optional rasterizer.
-<!-- distribution:end -->
+{/* distribution:end */}
 
 
 This is step 1 of 5. By the end of the series you'll have a real

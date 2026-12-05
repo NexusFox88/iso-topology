@@ -4,7 +4,7 @@ sidebarTitle: "\u5b89\u88c5\u4e0e\u7248\u672c"
 description: "\u5b89\u88c5\u672c\u5730 CLI \u548c MCP \u670d\u52a1\uff0c\u914d\u7f6e Go \u4e8c\u8fdb\u5236\u8def\u5f84\uff0c\u7406\u89e3 main \u4e0e\u6807\u7b7e\u7248\u672c\u3002"
 ---
 
-<!-- distribution:start -->
+{/* distribution:start */}
 ## 安装稳定版 — v0.22.0
 
 无需 Go 或模型 API Key。选择与你当前工作流匹配的入口。
@@ -64,7 +64,7 @@ npx --yes --package=https://github.com/NexusFox88/iso-topology/releases/download
 [下载 v0.22.0 的原生包、校验文件与 MCPB](https://github.com/NexusFox88/iso-topology/releases/tag/v0.22.0).
 
 macOS / Linux / Windows 均提供 amd64 与 arm64；SVG 无额外渲染依赖，PNG 需要可选光栅化工具。
-<!-- distribution:end -->
+{/* distribution:end */}
 
 
 构建工具需要 Go 1.25 或更高版本。核心 SVG 渲染不需要浏览器；Studio 需要浏览器，PNG 快照需要外部光栅化工具。

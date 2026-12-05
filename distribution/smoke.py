@@ -19,10 +19,10 @@ with tempfile.TemporaryDirectory(prefix='isotopo-install-smoke-') as wd:
     if proc.poll() is not None:log.seek(0);raise RuntimeError(log.read())
     time.sleep(.1)
   else:raise RuntimeError('Studio did not start')
-  source=(root/'architecture.yaml').read_text()
+  source=(root/'architecture.yaml').read_text(encoding='utf-8')
  finally:proc.terminate();proc.wait(timeout=15);log.close()
  cli('render','architecture.yaml','out')
- assert 'Database' in (root/'out/topology.svg').read_text()
+ assert 'Database' in (root/'out/topology.svg').read_text(encoding='utf-8')
  requests=[{'jsonrpc':'2.0','id':1,'method':'initialize','params':{'protocolVersion':'2024-11-05','capabilities':{},'clientInfo':{'name':'distribution-smoke','version':'1'}}},
  {'jsonrpc':'2.0','method':'notifications/initialized'},
  {'jsonrpc':'2.0','id':2,'method':'tools/list','params':{}},
@@ -33,6 +33,6 @@ with tempfile.TemporaryDirectory(prefix='isotopo-install-smoke-') as wd:
  assert [x['id'] for x in responses]==[1,2,3],responses
  assert all('error' not in x and not x['result'].get('isError') for x in responses),responses
  assert {'iso_design','iso_render','iso_validate'}<={x['name'] for x in responses[1]['result']['tools']}
- assert 'Database' in (root/'mcp-out/topology.svg').read_text()
- assert (root/'architecture.yaml').read_text()==source
+ assert 'Database' in (root/'mcp-out/topology.svg').read_text(encoding='utf-8')
+ assert (root/'architecture.yaml').read_text(encoding='utf-8')==source
  print('PASS: version, doctor, fresh Studio starter/HTTP, CLI SVG, MCP initialize/tools/render, protocol-only stdout, source preserved')

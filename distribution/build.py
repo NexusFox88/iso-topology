@@ -3,10 +3,10 @@
 import argparse, hashlib, json, pathlib, shutil, subprocess, tarfile, zipfile
 p=argparse.ArgumentParser();p.add_argument('--archives',type=pathlib.Path,required=True);p.add_argument('--output',type=pathlib.Path,required=True);a=p.parse_args()
 root=pathlib.Path(__file__).resolve().parent.parent
-config=json.loads((root/'distribution/release.json').read_text());version=config['version']
+config=json.loads((root/'distribution/release.json').read_text(encoding='utf-8'));version=config['version']
 out=a.output.resolve();out.mkdir(parents=True,exist_ok=True)
 def sha(data): return hashlib.sha256(data).hexdigest()
-checks={line.split()[1]:line.split()[0] for line in (a.archives/'checksums.txt').read_text().splitlines()}
+checks={line.split()[1]:line.split()[0] for line in (a.archives/'checksums.txt').read_text(encoding='utf-8').splitlines()}
 manifest={'version':version,'platforms':{}}
 bundle=out/'mcpb';bundle.mkdir(exist_ok=True)
 shutil.copy(root/'distribution/mcpb/launcher.cjs',bundle/'launcher.cjs')
@@ -34,7 +34,7 @@ artifact=out/f'iso-topology-mcp-{version}.mcpb'
 with zipfile.ZipFile(artifact,'w',zipfile.ZIP_DEFLATED) as z:
  for f in sorted(bundle.rglob('*')):
   if f.is_file(): z.write(f,str(f.relative_to(bundle)))
-metadata=json.loads((root/'distribution/mcpb/server.template.json').read_text())
+metadata=json.loads((root/'distribution/mcpb/server.template.json').read_text(encoding='utf-8'))
 metadata['version']=version;metadata['packages']=[{'registryType':'mcpb','identifier':f'https://github.com/NexusFox88/iso-topology/releases/download/v{version}/{artifact.name}','fileSha256':sha(artifact.read_bytes()),'transport':{'type':'stdio'}}]
 (out/'server.json').write_text(json.dumps(metadata,indent=2)+'\n')
 (out/'distribution.json').write_text(json.dumps(manifest,indent=2)+'\n')
@@ -42,7 +42,7 @@ metadata['version']=version;metadata['packages']=[{'registryType':'mcpb','identi
 npm=out/'npm';shutil.copytree(root/'distribution/npm',npm,dirs_exist_ok=True)
 (npm/'release.json').write_text(json.dumps(manifest,indent=2)+'\n')
 shutil.copy(root/'LICENSE',npm/'LICENSE');shutil.copytree(root/'LICENSES',npm/'LICENSES',dirs_exist_ok=True)
-package=json.loads((npm/'package.json').read_text());assert package['version']==version and package['name']==config['npmName']
+package=json.loads((npm/'package.json').read_text(encoding='utf-8'));assert package['version']==version and package['name']==config['npmName']
 packed=json.loads(subprocess.check_output(['npm','pack','--json','--ignore-scripts'],cwd=npm,text=True))[0]['filename']
 shutil.move(npm/packed,out/f'iso-topology-{version}.tgz')
 for name in ['install.sh','install.ps1']: shutil.copy(root/'scripts'/name,out/name)

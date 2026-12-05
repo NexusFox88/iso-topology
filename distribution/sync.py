@@ -3,22 +3,22 @@
 import argparse,json,pathlib,re
 p=argparse.ArgumentParser();p.add_argument('--check',action='store_true');a=p.parse_args()
 root=pathlib.Path(__file__).resolve().parent.parent
-cfg=json.loads((root/'distribution/release.json').read_text());v=cfg['version']
+cfg=json.loads((root/'distribution/release.json').read_text(encoding='utf-8'));v=cfg['version']
 assert re.fullmatch(r'\d+\.\d+\.\d+',v)
 base=f'https://github.com/NexusFox88/iso-topology/releases/download/v{v}'
-start='<!-- distribution:start -->';end='<!-- distribution:end -->'
+start='{/* distribution:start */}';end='{/* distribution:end */}'
 failed=[]
 def write(file,text):
- path=root/file;old=path.read_text()
+ path=root/file;old=path.read_text(encoding='utf-8')
  if old!=text:
   if a.check: failed.append(file)
-  else:path.write_text(text)
+  else:path.write_text(text,encoding='utf-8')
 def block(file,text):
- path=root/file;s=path.read_text();assert start in s and end in s,file
+ path=root/file;s=path.read_text(encoding='utf-8');assert start in s and end in s,file
  write(file,s[:s.index(start)]+start+'\n'+text.rstrip()+'\n'+s[s.index(end):])
 for file in ['scripts/install.sh','scripts/install.ps1']:
- s=(root/file).read_text();s=re.sub(r"'\d+\.\d+\.\d+'(,? # release-version)","'"+v+"'"+r'\1',s);write(file,s)
-pkg=json.loads((root/'distribution/npm/package.json').read_text());pkg.update(name=cfg['npmName'],version=v)
+ s=(root/file).read_text(encoding='utf-8');s=re.sub(r"'\d+\.\d+\.\d+'(,? # release-version)","'"+v+"'"+r'\1',s);write(file,s)
+pkg=json.loads((root/'distribution/npm/package.json').read_text(encoding='utf-8'));pkg.update(name=cfg['npmName'],version=v)
 write('distribution/npm/package.json',json.dumps(pkg,indent=2)+'\n')
 for lang,file in [('en','docs/getting-started/01-install.md'),('zh','docs/zh/getting-started/01-install.md')]:
  zh=lang=='zh'

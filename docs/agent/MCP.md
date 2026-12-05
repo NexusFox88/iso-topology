@@ -25,7 +25,7 @@ call does not certify a perfect layout. The `display` report measures transforme
 font em size, not all aspects of legibility. The lower-level `iso_render` tool
 remains available for directly authored rendering without design-state selection.
 
-<!-- distribution:start -->
+{/* distribution:start */}
 ## Install and check
 
 Install both native executables using [Installation](/getting-started/01-install), then run:
@@ -61,7 +61,7 @@ Choose your client and installation scope in the installer. To pin the skill to 
 [v0.22.0 MCPB bundle](https://github.com/NexusFox88/iso-topology/releases/download/v0.22.0/iso-topology-mcp-0.22.0.mcpb) · [SHA-256](https://github.com/NexusFox88/iso-topology/releases/download/v0.22.0/mcpb-checksums.txt) · [Registry metadata](https://github.com/NexusFox88/iso-topology/releases/download/v0.22.0/server.json)
 
 The bundle contains the same release's native stdio server for macOS, Linux and Windows on amd64/arm64. A compatible host supplies Node 18+. No Go toolchain or executable download at startup is required. Verify the bundle checksum before importing. The release pipeline verifies the unpacked manifest command and publishes matching Registry metadata; this does not certify installation in every desktop host or inclusion in its curated directory.
-<!-- distribution:end -->
+{/* distribution:end */}
 
 ## Register
 

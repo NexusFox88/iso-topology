@@ -2,7 +2,7 @@
 """Build a real host fixture, pack/install the npm launcher, exercise offline cache and integrity."""
 import hashlib,json,os,pathlib,platform,shutil,subprocess,sys,tarfile,tempfile,zipfile
 repo=pathlib.Path(__file__).resolve().parent.parent
-version=json.loads((repo/'distribution/release.json').read_text())['version']
+version=json.loads((repo/'distribution/release.json').read_text(encoding='utf-8'))['version']
 system={'Darwin':'darwin','Linux':'linux','Windows':'windows'}[platform.system()]
 arch='arm64' if platform.machine().lower() in ('arm64','aarch64') else 'amd64'
 with tempfile.TemporaryDirectory(prefix='isotopo-package-test-') as wd:
@@ -36,7 +36,7 @@ with tempfile.TemporaryDirectory(prefix='isotopo-package-test-') as wd:
  npm='npm.cmd' if system=='windows' else 'npm'
  packed=json.loads(subprocess.check_output([npm,'pack','--json','--ignore-scripts'],cwd=package,text=True))[0]['filename']
  prefix=root/'installed';subprocess.run([npm,'install','--prefix',str(prefix),'--ignore-scripts','--no-audit','--no-fund',str(package/packed)],check=True)
- pkg=json.loads((package/'package.json').read_text())['name'];installed=prefix/'node_modules'/pkg
+ pkg=json.loads((package/'package.json').read_text(encoding='utf-8'))['name'];installed=prefix/'node_modules'/pkg
  # Only the test process replaces fetch; production has no URL/mirror bypass.
  loader=root/'fixture.cjs';loader.write_text("global.fetch=async()=>({ok:true,arrayBuffer:async()=>require('node:fs').readFileSync("+json.dumps(str(archive))+ ")});")
  env={**os.environ,'ISOTOPO_CACHE_DIR':str(root/'cache'),'NODE_OPTIONS':'--require '+json.dumps(str(loader))}
