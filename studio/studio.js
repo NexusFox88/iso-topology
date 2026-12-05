@@ -100,7 +100,7 @@ function restoreDraft(){
    edits is never touched — this is chrome only. */
 const I18N={
   en:{
-    properties:"Properties", source:"Source", inspector:"Inspector", export:"Export", add_node:"+ Node", undo:"Undo (⌘Z)", redo:"Redo (⌘⇧Z)",
+    properties:"Properties", source:"Source", inspector:"Inspector", export:"Export", add_node:"Add node", canvas_workspace:"Canvas", undo:"Undo (⌘Z)", redo:"Redo (⌘⇧Z)",
     canvas_title:"Your diagram", selection_empty:"Select a node or connection to edit its properties.", canvas_settings:"Canvas & background",
     guide_move:"Move around", guide_move_detail:"Drag empty canvas to pan. Scroll to zoom.", guide_edit:"Edit an object", guide_edit_detail:"Select to resize or change direction. Double-click for all settings.", guide_connect:"Connect nodes", guide_connect_detail:"Hover a node, then drag its connection handle to another node.",
     exp_project:"Project file", recompose:"Recompose", purpose:"Use", purpose_overview:"README overview", purpose_explanation:"Detailed explanation", purpose_deployment:"Deployment map",
@@ -145,7 +145,7 @@ const I18N={
     df_clear:"Clear", df_browse:"Browse…"
   },
   zh:{
-    properties:"属性", source:"源码", inspector:"检查器", export:"导出", add_node:"+ 节点", undo:"撤销 (⌘Z)", redo:"重做 (⌘⇧Z)",
+    properties:"属性", source:"源码", inspector:"检查器", export:"导出", add_node:"添加节点", canvas_workspace:"画布", undo:"撤销 (⌘Z)", redo:"重做 (⌘⇧Z)",
     canvas_title:"图形设置", selection_empty:"选中节点或连线，即可编辑它的属性。", canvas_settings:"画布与背景",
     guide_move:"浏览画布", guide_move_detail:"拖动空白区域平移，滚轮缩放。", guide_edit:"编辑对象", guide_edit_detail:"选中后调整尺寸或方向，双击打开全部设置。", guide_connect:"连接节点", guide_connect_detail:"悬停节点，将连线手柄拖到另一个节点。",
     exp_project:"项目文件", recompose:"重新构图", purpose:"用途", purpose_overview:"README 概览", purpose_explanation:"详细说明", purpose_deployment:"部署视图",
@@ -211,6 +211,7 @@ function applyI18n(){
   refreshStatusText();
   updateToggleIcon();
   updateSavePolicy();
+  updateSceneCounts();
 }
 function toggleLang(){
   UILANG = UILANG==='zh'?'en':'zh';
@@ -467,9 +468,19 @@ function updateModel(data){
  screenLabelCache=null;
  window.connectorRoutes=data&&data.routes||[];
  window.connectorRouteSource=srcEl.value;
+ updateSceneCounts();
 }
 
-const HANDLE_R=5, HANDLE_COL='#2563EB', HANDLE_HOV='#1D4ED8';
+// A compact, read-only overview of the actual submitted scene.
+function updateSceneCounts(){
+ const el=document.getElementById('scene-counts');if(!el)return;
+ const parts=window.interactionModel;
+ if(!parts){el.textContent='';return;}
+ const count=parts.filter(p=>!p.container).length,edges=(window.connectorRoutes||[]).length;
+ el.textContent=UILANG==='zh'?count+' 个节点'+(edges?' · '+edges+' 条连线':''):count+' nodes'+(edges?' · '+edges+' connections':'');
+}
+
+const HANDLE_R=5, HANDLE_COL='#357d70', HANDLE_HOV='#235f55';
 
 // Connection handles live INSIDE the rendered SVG, in the SAME coordinate
 // system as the nodes. The zoomer's pan/zoom transform therefore moves
@@ -1689,7 +1700,12 @@ async function refreshSelectionEditor(){
   const zh=UILANG==='zh',source=srcEl.value;
   const heading=document.createElement('strong');heading.textContent=t.kind==='node'?t.key:(zh?'连接 '+(Number(t.key)+1):'Connection '+(Number(t.key)+1));
   const details=document.createElement('button');details.type='button';details.textContent=zh?'更多设置':'More settings';details.onclick=()=>openDetail(t);
-  const header=document.createElement('div');header.className='selection-heading';header.append(heading,details);selectionEditor.append(header);
+  const header=document.createElement('div');header.className='selection-heading';
+  const mark=document.createElement('span');mark.className='object-mark';mark.setAttribute('aria-hidden','true');
+  mark.innerHTML=t.kind==='node'?'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></svg>':'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="5" height="5" rx="1"/><rect x="16" y="16" width="5" height="5" rx="1"/><path d="M5.5 8v7a3 3 0 0 0 3 3H16"/></svg>';
+  const identity=document.createElement('div');identity.className='object-identity';
+  const kind=document.createElement('span');kind.className='object-kind';kind.textContent=t.kind==='node'?(zh?'节点':'Node'):(zh?'连线':'Connection');identity.append(kind,heading);
+  header.append(mark,identity,details);selectionEditor.append(header);
   if(t.kind==='edge'){
     const path=zoomer.querySelector('path[data-connector="'+CSS.escape(t.key)+'"]');if(path)showSegHandles(path);
   }
@@ -1701,6 +1717,16 @@ async function refreshSelectionEditor(){
     const fields=data.fields||[],nameKey=fields.some(f=>f.key==='content.header'&&f.value)?'content.header':'label';
     const keys=t.kind==='node'?[nameKey,'geom.w','geom.d','geom.h','offset.wx','offset.wy','offset.wz']:['label','stroke.width','from','to'];
     const form=document.createElement('form');form.className='selection-fields';
+    const sections=new Map();
+    const fieldSection=key=>{
+      const name=key.startsWith('geom.')?'dimensions':key.startsWith('offset.')?'position':(key==='from'||key==='to')?'connection':key==='stroke.width'?'stroke':'label';
+      if(sections.has(name))return sections.get(name);
+      const group=document.createElement('fieldset');group.className='selection-section';group.dataset.section=name;
+      const legend=document.createElement('legend');
+      const titles={label:zh?'标签':'Label',dimensions:zh?'尺寸':'Dimensions',position:zh?'位置':'Position',connection:zh?'连接关系':'Connection',stroke:zh?'线条':'Stroke'};
+      legend.textContent=titles[name];
+      const content=document.createElement('div');content.className='section-fields';group.append(legend,content);form.append(group);sections.set(name,content);return content;
+    };
     const pm=window.interactionModel?.find(p=>p.id===t.key);
     for(const key of keys){
       const f=fields.find(f=>f.key===key);if(!f)continue;
@@ -1715,13 +1741,15 @@ async function refreshSelectionEditor(){
       const effective=f.eff??(key.startsWith('geom.')?pm?.[key.slice(-1)]:key.startsWith('offset.')?0:'')??'';
       // Round only the hint; authored values and unchanged fields stay exact.
       input.placeholder=effective!==''&&Number.isFinite(Number(effective))?String(Number(Number(effective).toFixed(3))):String(effective);
-      label.append(input);form.append(label);
+      label.append(input);fieldSection(key).append(label);
     }
     const hint=document.createElement('p');hint.className='selection-hint';
     hint.textContent=t.kind==='node'?(zh?'拖动节点调整位置；下方设置尺寸与相对偏移。':'Drag the node to move it. Set size and relative offsets below.'):(zh?'拖动线段手柄调整走线；起点 → 终点决定方向。':'Drag a segment handle to reroute. From → To sets the direction.');
     selectionEditor.append(hint);
     if(!form.elements.length){hint.textContent=zh?'此源格式的几何编辑请使用源码。':'Use the source editor for geometry changes in this format.';return;}
-    const apply=document.createElement('button');apply.type='submit';apply.textContent=zh?'应用':'Apply';apply.className='selection-apply';form.append(apply);
+    const apply=document.createElement('button');apply.type='submit';apply.textContent=zh?'应用':'Apply';apply.className='selection-apply';
+    const actions=document.createElement('div');actions.className='selection-actions';
+    const note=document.createElement('span');note.className='edit-note';note.textContent=zh?'更改可撤销':'Changes can be undone';actions.append(note,apply);form.append(actions);
     form.onsubmit=async e=>{
       e.preventDefault();if(!form.reportValidity())return;
       const changes={};for(const input of form.elements){if(input.name&&input.value!==input.dataset.original)changes[input.name]=input.value;}
