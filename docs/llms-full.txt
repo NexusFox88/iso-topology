@@ -554,8 +554,8 @@ codex mcp add isotopo -- /absolute/path/to/isotopo-mcp
 ### Node / npx without a Go installation
 
 ```bash
-claude mcp add --scope project isotopo -- npx --yes --package=https://github.com/NexusFox88/iso-topology/releases/download/v0.22.0/iso-topology-0.22.0.tgz isotopo-mcp
-codex mcp add isotopo -- npx --yes --package=https://github.com/NexusFox88/iso-topology/releases/download/v0.22.0/iso-topology-0.22.0.tgz isotopo-mcp
+claude mcp add --scope project isotopo -- npx --yes --package=https://github.com/NexusFox88/iso-topology/releases/download/v0.22.1/iso-topology-0.22.1.tgz isotopo-mcp
+codex mcp add isotopo -- npx --yes --package=https://github.com/NexusFox88/iso-topology/releases/download/v0.22.1/iso-topology-0.22.1.tgz isotopo-mcp
 ```
 
 Node 20+ and system tar are required. The first launch downloads the matching release and verifies pinned hashes; download messages go to stderr, leaving MCP stdout clean. Run the same package with `isotopo doctor` once before connecting a client with a short startup timeout.
@@ -566,11 +566,11 @@ Node 20+ and system tar are required. The first launch downloads the matching re
 npx skills add NexusFox88/iso-topology --skill draw-iso-diagram
 ```
 
-Choose your client and installation scope in the installer. To pin the skill to this release, download its source at tag `v0.22.0` and install the `skills/draw-iso-diagram` directory. The existing [copy/link installer](https://github.com/NexusFox88/iso-topology/blob/main/skills/README.md) remains available. A skill supplies instructions; it does not install the renderer or configure MCP.
+Choose your client and installation scope in the installer. To pin the skill to this release, download its source at tag `v0.22.1` and install the `skills/draw-iso-diagram` directory. The existing [copy/link installer](https://github.com/NexusFox88/iso-topology/blob/main/skills/README.md) remains available. A skill supplies instructions; it does not install the renderer or configure MCP.
 
 ### MCPB desktop bundle
 
-[v0.22.0 MCPB bundle](https://github.com/NexusFox88/iso-topology/releases/download/v0.22.0/iso-topology-mcp-0.22.0.mcpb) · [SHA-256](https://github.com/NexusFox88/iso-topology/releases/download/v0.22.0/mcpb-checksums.txt) · [Registry metadata](https://github.com/NexusFox88/iso-topology/releases/download/v0.22.0/server.json)
+[v0.22.1 MCPB bundle](https://github.com/NexusFox88/iso-topology/releases/download/v0.22.1/iso-topology-mcp-0.22.1.mcpb) · [SHA-256](https://github.com/NexusFox88/iso-topology/releases/download/v0.22.1/mcpb-checksums.txt) · [Registry metadata](https://github.com/NexusFox88/iso-topology/releases/download/v0.22.1/server.json)
 
 The bundle contains the same release's native stdio server for macOS, Linux and Windows on amd64/arm64. A compatible host supplies Node 18+. No Go toolchain or executable download at startup is required. Verify the bundle checksum before importing. The release pipeline verifies the unpacked manifest command and publishes matching Registry metadata; this does not certify installation in every desktop host or inclusion in its curated directory.
 {/* distribution:end */}
@@ -3127,7 +3127,7 @@ Source: https://iso-topology.mintlify.site/getting-started/01-install
 Install the CLI, build from source, or add the Go library to your project.
 
 {/* distribution:start */}
-## Install the stable release — v0.22.0
+## Install the stable release — v0.22.1
 
 No Go toolchain or model API key is required. Choose the entry point for your workflow.
 
@@ -3142,7 +3142,7 @@ No Go toolchain or model API key is required. Choose the entry point for your wo
 ### macOS / Linux
 
 ```bash
-curl -fsSL https://github.com/NexusFox88/iso-topology/releases/download/v0.22.0/install.sh -o install-isotopo.sh
+curl -fsSL https://github.com/NexusFox88/iso-topology/releases/download/v0.22.1/install.sh -o install-isotopo.sh
 sh install-isotopo.sh
 export PATH="$HOME/.local/bin:$PATH"
 isotopo doctor
@@ -3154,7 +3154,7 @@ The installer detects your CPU, verifies the archive SHA-256, and installs both 
 ### Windows PowerShell
 
 ```powershell
-Invoke-WebRequest https://github.com/NexusFox88/iso-topology/releases/download/v0.22.0/install.ps1 -OutFile install-isotopo.ps1
+Invoke-WebRequest https://github.com/NexusFox88/iso-topology/releases/download/v0.22.1/install.ps1 -OutFile install-isotopo.ps1
 ./install-isotopo.ps1
 $env:Path = "$env:LOCALAPPDATA\iso-topology\bin;$env:Path"
 isotopo doctor
@@ -3168,7 +3168,7 @@ Use `-InstallDir` and `-Version` to customize. If your local policy blocks downl
 Requires Node 20+ and system tar. This npm package is a CLI/MCP launcher, not a frontend rendering SDK.
 
 ```bash
-npx --yes --package=https://github.com/NexusFox88/iso-topology/releases/download/v0.22.0/iso-topology-0.22.0.tgz isotopo studio
+npx --yes --package=https://github.com/NexusFox88/iso-topology/releases/download/v0.22.1/iso-topology-0.22.1.tgz isotopo studio
 ```
 
 The first run downloads the matching native engine and verifies SHA-256 values pinned in the package. Later runs reuse the verified cache, including offline. There is no postinstall script.
@@ -3183,7 +3183,7 @@ Upgrade: stop Studio and rerun the installer for the desired version; with npx, 
 
 ### Manual download
 
-[Download v0.22.0 native archives, checksums and MCPB](https://github.com/NexusFox88/iso-topology/releases/tag/v0.22.0).
+[Download v0.22.1 native archives, checksums and MCPB](https://github.com/NexusFox88/iso-topology/releases/tag/v0.22.1).
 
 macOS, Linux and Windows each have amd64 and arm64 builds. SVG needs no extra renderer; PNG needs an optional rasterizer.
 {/* distribution:end */}
@@ -3214,8 +3214,8 @@ formats are unchanged. Earlier release tags keep their original module identity.
 
 ## Which version to install
 
-These docs track `main`. Install `@main` to use the current documented feature
-set, or `@latest` for the newest tagged release. Releases can lag behind `main`.
+Use the stable release above for ordinary use. Go users can use `@latest` for
+the newest tag; use `@main` only when deliberately testing unreleased source.
 Source code and releases are maintained in [NexusFox88/iso-topology](https://github.com/NexusFox88/iso-topology).
 
 ## Prebuilt CLI and MCP server (no Go required)
@@ -3224,10 +3224,10 @@ Use the stable installer above, or download your platform archive and `checksums
 
 ## Source and library install paths
 
-### A. `go install` (recommended for CLI users)
+### A. `go install` (for Go users)
 
 ```bash
-go install github.com/NexusFox88/iso-topology/cmd/isotopo@main
+go install github.com/NexusFox88/iso-topology/cmd/isotopo@latest
 ```
 
 Go installs into `go env GOBIN` when set; otherwise it uses the `bin` directory
@@ -3253,7 +3253,7 @@ Add the same directory to your user PATH in Windows settings for future sessions
 The verification command should print a JSON capability description. If it is
 not found, check `go env GOBIN GOPATH` and add the actual binary directory.
 
-For reproducible builds, replace `@main` with a verified commit or release tag.
+For reproducible builds, replace `@latest` with a verified commit or release tag.
 Keep the source and documentation version together; a tag may predate these docs.
 
 ### B. Clone & build (for hacking on the renderer)
@@ -9148,7 +9148,7 @@ Source: https://iso-topology.mintlify.site/zh/getting-started/01-install
 安装本地 CLI 和 MCP 服务，配置 Go 二进制路径，理解 main 与标签版本。
 
 {/* distribution:start */}
-## 安装稳定版 — v0.22.0
+## 安装稳定版 — v0.22.1
 
 无需 Go 或模型 API Key。选择与你当前工作流匹配的入口。
 
@@ -9163,7 +9163,7 @@ Source: https://iso-topology.mintlify.site/zh/getting-started/01-install
 ### macOS / Linux
 
 ```bash
-curl -fsSL https://github.com/NexusFox88/iso-topology/releases/download/v0.22.0/install.sh -o install-isotopo.sh
+curl -fsSL https://github.com/NexusFox88/iso-topology/releases/download/v0.22.1/install.sh -o install-isotopo.sh
 sh install-isotopo.sh
 export PATH="$HOME/.local/bin:$PATH"
 isotopo doctor
@@ -9175,7 +9175,7 @@ isotopo studio
 ### Windows PowerShell
 
 ```powershell
-Invoke-WebRequest https://github.com/NexusFox88/iso-topology/releases/download/v0.22.0/install.ps1 -OutFile install-isotopo.ps1
+Invoke-WebRequest https://github.com/NexusFox88/iso-topology/releases/download/v0.22.1/install.ps1 -OutFile install-isotopo.ps1
 ./install-isotopo.ps1
 $env:Path = "$env:LOCALAPPDATA\iso-topology\bin;$env:Path"
 isotopo doctor
@@ -9189,7 +9189,7 @@ isotopo studio
 需要 Node 20+ 和系统 tar。此 npm 包提供 CLI/MCP 启动器，不是前端渲染 SDK。
 
 ```bash
-npx --yes --package=https://github.com/NexusFox88/iso-topology/releases/download/v0.22.0/iso-topology-0.22.0.tgz isotopo studio
+npx --yes --package=https://github.com/NexusFox88/iso-topology/releases/download/v0.22.1/iso-topology-0.22.1.tgz isotopo studio
 ```
 
 首次运行下载同版本原生引擎，按包内固定的 SHA-256 校验；之后可离线复用缓存。无 postinstall 脚本。
@@ -9204,7 +9204,7 @@ npx --yes --package=https://github.com/NexusFox88/iso-topology/releases/download
 
 ### 手动下载
 
-[下载 v0.22.0 的原生包、校验文件与 MCPB](https://github.com/NexusFox88/iso-topology/releases/tag/v0.22.0).
+[下载 v0.22.1 的原生包、校验文件与 MCPB](https://github.com/NexusFox88/iso-topology/releases/tag/v0.22.1).
 
 macOS / Linux / Windows 均提供 amd64 与 arm64；SVG 无额外渲染依赖，PNG 需要可选光栅化工具。
 {/* distribution:end */}

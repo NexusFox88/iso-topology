@@ -45,7 +45,12 @@ async function ensureBinary() {
     if (digest(archive) !== entry.sha256) throw new Error('Archive checksum mismatch; refusing to execute.');
     const file = path.join(temp, entry.asset);
     await fs.writeFile(file, archive);
-    const result = spawnSync('tar', ['-xf', file, '-C', temp, ...Object.keys(entry.binaries)], {encoding:'utf8'});
+    // Git Bash may put GNU tar first on PATH; it treats drive letters as remote
+    // hosts and cannot unpack ZIP. Windows ships a ZIP-capable BSD tar.
+    const tar = process.platform==='win32'
+      ? path.join(process.env.SystemRoot || 'C:\\Windows', 'System32', 'tar.exe')
+      : 'tar';
+    const result = spawnSync(tar, ['-xf', entry.asset, ...Object.keys(entry.binaries)], {cwd:temp,encoding:'utf8'});
     if (result.error || result.status !== 0) throw new Error(`Cannot extract release (tar is required): ${result.error?.message || result.stderr}`);
     for (const name of Object.keys(entry.binaries)) await fs.chmod(path.join(temp,name),0o755);
     if (!await valid(temp, entry)) throw new Error('Executable checksum mismatch; refusing to execute.');

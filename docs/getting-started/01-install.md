@@ -4,7 +4,7 @@ description: "Install the CLI, build from source, or add the Go library to your 
 ---
 
 {/* distribution:start */}
-## Install the stable release — v0.22.0
+## Install the stable release — v0.22.1
 
 No Go toolchain or model API key is required. Choose the entry point for your workflow.
 
@@ -19,7 +19,7 @@ No Go toolchain or model API key is required. Choose the entry point for your wo
 ### macOS / Linux
 
 ```bash
-curl -fsSL https://github.com/NexusFox88/iso-topology/releases/download/v0.22.0/install.sh -o install-isotopo.sh
+curl -fsSL https://github.com/NexusFox88/iso-topology/releases/download/v0.22.1/install.sh -o install-isotopo.sh
 sh install-isotopo.sh
 export PATH="$HOME/.local/bin:$PATH"
 isotopo doctor
@@ -31,7 +31,7 @@ The installer detects your CPU, verifies the archive SHA-256, and installs both 
 ### Windows PowerShell
 
 ```powershell
-Invoke-WebRequest https://github.com/NexusFox88/iso-topology/releases/download/v0.22.0/install.ps1 -OutFile install-isotopo.ps1
+Invoke-WebRequest https://github.com/NexusFox88/iso-topology/releases/download/v0.22.1/install.ps1 -OutFile install-isotopo.ps1
 ./install-isotopo.ps1
 $env:Path = "$env:LOCALAPPDATA\iso-topology\bin;$env:Path"
 isotopo doctor
@@ -45,7 +45,7 @@ Use `-InstallDir` and `-Version` to customize. If your local policy blocks downl
 Requires Node 20+ and system tar. This npm package is a CLI/MCP launcher, not a frontend rendering SDK.
 
 ```bash
-npx --yes --package=https://github.com/NexusFox88/iso-topology/releases/download/v0.22.0/iso-topology-0.22.0.tgz isotopo studio
+npx --yes --package=https://github.com/NexusFox88/iso-topology/releases/download/v0.22.1/iso-topology-0.22.1.tgz isotopo studio
 ```
 
 The first run downloads the matching native engine and verifies SHA-256 values pinned in the package. Later runs reuse the verified cache, including offline. There is no postinstall script.
@@ -60,7 +60,7 @@ Upgrade: stop Studio and rerun the installer for the desired version; with npx, 
 
 ### Manual download
 
-[Download v0.22.0 native archives, checksums and MCPB](https://github.com/NexusFox88/iso-topology/releases/tag/v0.22.0).
+[Download v0.22.1 native archives, checksums and MCPB](https://github.com/NexusFox88/iso-topology/releases/tag/v0.22.1).
 
 macOS, Linux and Windows each have amd64 and arm64 builds. SVG needs no extra renderer; PNG needs an optional rasterizer.
 {/* distribution:end */}
@@ -91,8 +91,8 @@ formats are unchanged. Earlier release tags keep their original module identity.
 
 ## Which version to install
 
-These docs track `main`. Install `@main` to use the current documented feature
-set, or `@latest` for the newest tagged release. Releases can lag behind `main`.
+Use the stable release above for ordinary use. Go users can use `@latest` for
+the newest tag; use `@main` only when deliberately testing unreleased source.
 Source code and releases are maintained in [NexusFox88/iso-topology](https://github.com/NexusFox88/iso-topology).
 
 ## Prebuilt CLI and MCP server (no Go required)
@@ -101,10 +101,10 @@ Use the stable installer above, or download your platform archive and `checksums
 
 ## Source and library install paths
 
-### A. `go install` (recommended for CLI users)
+### A. `go install` (for Go users)
 
 ```bash
-go install github.com/NexusFox88/iso-topology/cmd/isotopo@main
+go install github.com/NexusFox88/iso-topology/cmd/isotopo@latest
 ```
 
 Go installs into `go env GOBIN` when set; otherwise it uses the `bin` directory
@@ -130,7 +130,7 @@ Add the same directory to your user PATH in Windows settings for future sessions
 The verification command should print a JSON capability description. If it is
 not found, check `go env GOBIN GOPATH` and add the actual binary directory.
 
-For reproducible builds, replace `@main` with a verified commit or release tag.
+For reproducible builds, replace `@latest` with a verified commit or release tag.
 Keep the source and documentation version together; a tag may predate these docs.
 
 ### B. Clone & build (for hacking on the renderer)
