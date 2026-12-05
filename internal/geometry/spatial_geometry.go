@@ -181,6 +181,7 @@ type DepthPlane = depthPlane
 
 type SpatialBox struct {
 	model  *modelVolume
+	prism  *prismVolume
 	Id     string
 	Lo, Hi [3]float64
 }

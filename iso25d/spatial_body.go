@@ -17,16 +17,25 @@ type SpatialFace struct {
 	StrokeWidth float64
 }
 
+// SpatialStroke is an actually painted round border, independent of any
+// internal subdivision used to describe the body's depth surfaces.
+type SpatialStroke struct {
+	World [2][3]float64
+	Width float64
+}
+
 // SpatialBody is deliberately capability-bearing. A semantic envelope is not
 // a depth surface. Unsupported material/effect combinations retain their old
 // compositor as a whole scene; callers must expose the reason rather than
 // silently reporting physical visibility for that fallback.
 type SpatialBody struct {
 	// Model distinguishes a physical mesh from the bounding box used for framing.
-	Model  *meshasset.Mesh
-	Faces  []SpatialFace
-	Size   [3]float64
-	Reason string
+	Model          *meshasset.Mesh
+	PrismFootprint [][2]float64
+	Strokes        []SpatialStroke
+	Faces          []SpatialFace
+	Size           [3]float64
+	Reason         string
 }
 
 func ShapeSpatialBody(shape string, o ConvertOpts) SpatialBody {
@@ -46,13 +55,9 @@ func ShapeSpatialBody(shape string, o ConvertOpts) SpatialBody {
 			out.Faces = append(out.Faces, SpatialFace{Name: fmt.Sprintf("model-%d", i), World: [][3]float64{f.World[0], f.World[1], f.World[2]}})
 		}
 		return out
-	case "rectangle", "square", "box", "":
+	case "rectangle", "square", "box", "", "triprism", "hexprism", "octprism":
 	default:
 		out.Reason = "unsupported shape: " + shape
-		return out
-	}
-	if o.CornerRadius > 0 {
-		out.Reason = "rounded surface"
 		return out
 	}
 	if o.Wireframe || (o.Opacity > 0 && o.Opacity < 1) {
@@ -70,6 +75,12 @@ func ShapeSpatialBody(shape string, o ConvertOpts) SpatialBody {
 	if w <= 0 || d <= 0 || h <= 0 || math.IsNaN(w+d+h) || math.IsInf(w+d+h, 0) {
 		out.Reason = "degenerate body"
 		return out
+	}
+	if shape == "triprism" || shape == "hexprism" || shape == "octprism" {
+		return prismSpatialBody(shape, b, w, d, h)
+	}
+	if o.CornerRadius > 0 {
+		return roundedSpatialBody(shape, o, b, w, d, h)
 	}
 	candidates := []struct {
 		name   string

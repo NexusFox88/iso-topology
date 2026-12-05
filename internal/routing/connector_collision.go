@@ -105,8 +105,8 @@ func SubmittedConnectorCollisions(d *ConnectorDrawing, boxes []geometry.SpatialB
 	for si, s := range segments {
 		a, b := s.World[0], s.World[1]
 		for _, box := range boxes {
-			if box.HasModelVolume() {
-				intervals, err := box.ModelIntervals(a, b)
+			if box.HasExactVolume() {
+				intervals, err := box.ExactIntervals(a, b)
 				if err != nil {
 					out.Status = "unresolved"
 					out.Reason = err.Error()

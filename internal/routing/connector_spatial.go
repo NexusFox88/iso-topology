@@ -87,6 +87,14 @@ func PrepareConnectorSpatial(parts []iso25d.CompositePart) ConnectorSpatialScene
 				return out
 			}
 		}
+		if b.PrismFootprint != nil {
+			var err error
+			box, err = geometry.WithPrismVolume(box, b.PrismFootprint)
+			if err != nil {
+				out.Reason = id + ": " + err.Error()
+				return out
+			}
+		}
 		out.Boxes = append(out.Boxes, box)
 		for _, face := range b.Faces {
 			var points [][2]float64
@@ -99,7 +107,18 @@ func PrepareConnectorSpatial(parts []iso25d.CompositePart) ConnectorSpatialScene
 				points = append(points, [2]float64{sx, sy})
 				depths = append(depths, w[0]+w[1]+w[2])
 			}
-			plane, ok := geometry.PlaneThrough(points[0], points[1], points[2], depths[0], depths[1], depths[2])
+			// Long sampled outlines contain collinear runs. Projection rounding
+			// can make their first three points appear barely non-collinear and
+			// produce an unrelated depth plane. Use the best-conditioned triangle.
+			best, area := 1, 0.0
+			for k := 1; k+1 < len(points); k++ {
+				a, b, c := points[0], points[k], points[k+1]
+				det := math.Abs((b[0]-a[0])*(c[1]-a[1]) - (b[1]-a[1])*(c[0]-a[0]))
+				if det > area {
+					best, area = k, det
+				}
+			}
+			plane, ok := geometry.PlaneThrough(points[0], points[best], points[best+1], depths[0], depths[best], depths[best+1])
 			if !ok {
 				out.Reason = id + ": degenerate projected face"
 				return out
@@ -120,6 +139,25 @@ func PrepareConnectorSpatial(parts []iso25d.CompositePart) ConnectorSpatialScene
 				}
 			}
 		}
+		for _, stroke := range b.Strokes {
+			a, z := stroke.World[0], stroke.World[1]
+			for k := range a {
+				a[k] += off[k]
+				z[k] += off[k]
+			}
+			ax, ay := geometry.ProjectIso(a[0], a[1], a[2])
+			zx, zy := geometry.ProjectIso(z[0], z[1], z[2])
+			pieces, ok := geometry.SpatialRibbon([2]float64{ax, ay}, [2]float64{zx, zy}, a[0]+a[1]+a[2], z[0]+z[1]+z[2], stroke.Width/2)
+			if !ok {
+				out.Reason = id + ": stroke approximation budget"
+				return out
+			}
+			for _, piece := range pieces {
+				piece.Owner = id
+				out.Surfaces = append(out.Surfaces, piece)
+			}
+		}
+
 	}
 	return out
 }
@@ -280,8 +318,8 @@ func SpatialPenetrationsChecked(route [][3]float64, boxes []geometry.SpatialBox)
 	for j := 0; j+1 < len(route); j++ {
 		a, b := route[j], route[j+1]
 		for _, box := range boxes {
-			if box.HasModelVolume() {
-				ranges, err := box.ModelIntervals(a, b)
+			if box.HasExactVolume() {
+				ranges, err := box.ExactIntervals(a, b)
 				if err != nil {
 					return nil, err
 				}
