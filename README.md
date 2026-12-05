@@ -24,7 +24,7 @@
 **iso-topology is an open-source architecture diagram tool that turns D2, YAML,
 or JSON into isometric and top-down SVG.** Write the source yourself or with an
 agent, refine YAML in local Studio, and commit it alongside your code. A Go CLI,
-library, browser playground and seven MCP tools share the same rendering engine.
+library, browser playground and MCP tools share the same rendering engine.
 
 - **A source you own.** Text files, local SVG rendering, and reviewable changes in Git.
 - **An agent that can inspect its work.** Discoverable capabilities, structured diagnostics, source repair, and visual previews.
@@ -45,14 +45,25 @@ The browser playground supports YAML up to 40 nodes / 64 KiB and downloads an
 approximately 9 MB compressed engine on first use. For broader editing use local
 Studio. [Local rendering and data boundaries](https://iso-topology.mintlify.site/guides/local-rendering-and-data).
 
+## Install and open Studio
+
+Use the [native installer or version-pinned npx package](https://iso-topology.mintlify.site/getting-started/01-install). No Go toolchain or model API key required.
+
+```bash
+isotopo doctor
+isotopo studio
+```
+
+Studio creates a starter only if `architecture.yaml` is absent. Open the printed local URL; accepted edits save to that file. CLI, Studio, MCP and the desktop bundle are built from the same release. Go developers can still use `go install ...@latest`.
+
 ## Start with your agent
 
 Use an MCP-capable client and either the [prebuilt CLI/MCP binaries](https://iso-topology.mintlify.site/getting-started/01-install#prebuilt-cli-and-mcp-server-no-go-required)
 (no Go required), or build the current documented version with **Go 1.25+**:
 
 ```bash
-go install github.com/NexusFox88/iso-topology/cmd/isotopo@main
-go install github.com/NexusFox88/iso-topology/cmd/isotopo-mcp@main
+go install github.com/NexusFox88/iso-topology/cmd/isotopo@latest
+go install github.com/NexusFox88/iso-topology/cmd/isotopo-mcp@latest
 ```
 
 For Claude Code:

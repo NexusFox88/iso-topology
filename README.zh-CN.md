@@ -48,8 +48,8 @@ Go CLI、库、浏览器演示和七个 MCP 工具共用同一套渲染引擎。
 使用支持 MCP 的客户端，配合[预编译 CLI/MCP 二进制](https://iso-topology.mintlify.site/getting-started/01-install#prebuilt-cli-and-mcp-server-no-go-required)（无需 Go），或用 **Go 1.25+** 构建当前文档版本：
 
 ```bash
-go install github.com/NexusFox88/iso-topology/cmd/isotopo@main
-go install github.com/NexusFox88/iso-topology/cmd/isotopo-mcp@main
+go install github.com/NexusFox88/iso-topology/cmd/isotopo@latest
+go install github.com/NexusFox88/iso-topology/cmd/isotopo-mcp@latest
 ```
 
 Claude Code 可运行：
@@ -156,3 +156,7 @@ Agent 接手前应重新读取已保存的文件。
 [开发指南](CONTRIBUTING.md) · [报告问题](https://github.com/NexusFox88/iso-topology/issues) · [中文文档](https://iso-topology.mintlify.site/zh)
 
 Apache-2.0 · [许可证](LICENSE)。第三方素材与品牌标识遵守各自适用条款。
+
+## 安装与启动
+
+[原生安装器与 npx 入口](https://iso-topology.mintlify.site/zh/getting-started/01-install)无需 Go 或模型 API Key。安装后运行 `isotopo doctor` 自检，运行 `isotopo studio` 打开本地编辑器；已有架构文件不会被覆盖。

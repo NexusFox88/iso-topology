@@ -1,0 +1,9 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.NexusFox88/iso-topology",
+  "description": "Local architecture diagrams with editable YAML, SVG export, validation and repair.",
+  "repository": {
+    "url": "https://github.com/NexusFox88/iso-topology",
+    "source": "github"
+  }
+}

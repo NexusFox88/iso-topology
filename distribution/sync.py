@@ -1,0 +1,122 @@
+#!/usr/bin/env python3
+"""Regenerate versioned onboarding blocks from one release configuration."""
+import argparse,json,pathlib,re
+p=argparse.ArgumentParser();p.add_argument('--check',action='store_true');a=p.parse_args()
+root=pathlib.Path(__file__).resolve().parent.parent
+cfg=json.loads((root/'distribution/release.json').read_text());v=cfg['version']
+assert re.fullmatch(r'\d+\.\d+\.\d+',v)
+base=f'https://github.com/NexusFox88/iso-topology/releases/download/v{v}'
+start='<!-- distribution:start -->';end='<!-- distribution:end -->'
+failed=[]
+def write(file,text):
+ path=root/file;old=path.read_text()
+ if old!=text:
+  if a.check: failed.append(file)
+  else:path.write_text(text)
+def block(file,text):
+ path=root/file;s=path.read_text();assert start in s and end in s,file
+ write(file,s[:s.index(start)]+start+'\n'+text.rstrip()+'\n'+s[s.index(end):])
+for file in ['scripts/install.sh','scripts/install.ps1']:
+ s=(root/file).read_text();s=re.sub(r"'\d+\.\d+\.\d+'(,? # release-version)","'"+v+"'"+r'\1',s);write(file,s)
+pkg=json.loads((root/'distribution/npm/package.json').read_text());pkg.update(name=cfg['npmName'],version=v)
+write('distribution/npm/package.json',json.dumps(pkg,indent=2)+'\n')
+for lang,file in [('en','docs/getting-started/01-install.md'),('zh','docs/zh/getting-started/01-install.md')]:
+ zh=lang=='zh'
+ block(file,f'''## {'安装稳定版' if zh else 'Install the stable release'} — v{v}
+
+{'无需 Go 或模型 API Key。选择与你当前工作流匹配的入口。' if zh else 'No Go toolchain or model API key is required. Choose the entry point for your workflow.'}
+
+| {'入口 | 方式' if zh else 'Entry point | Method'} |
+| --- | --- |
+| {'在线试用' if zh else 'Browser'} | [Playground](https://nexusfox88.github.io/iso-topology/) |
+| {'本地 Studio / CLI' if zh else 'Local Studio / CLI'} | {'使用下面的原生安装器' if zh else 'Use the native installer below'} |
+| Node / npx | {'使用下面的版本固定 npm 包' if zh else 'Use the version-pinned npm package below'} |
+| Agent | [MCP + Skill](/agent/MCP) |
+| {'应用集成' if zh else 'Application integration'} | {'Go 库见本页后文；JS/React SDK 尚未提供' if zh else 'Go library below; a JS/React SDK is not yet provided'} |
+
+### macOS / Linux
+
+```bash
+curl -fsSL {base}/install.sh -o install-isotopo.sh
+sh install-isotopo.sh
+export PATH="$HOME/.local/bin:$PATH"
+isotopo doctor
+isotopo studio
+```
+
+{'安装器识别 CPU，校验发行包 SHA-256，将两个可执行文件安装到用户目录；不会执行 sudo 或修改 shell 配置。可用 `--dir` 选择目录、`--version` 固定其他稳定版本。' if zh else 'The installer detects your CPU, verifies the archive SHA-256, and installs both executables into your user directory. It does not use sudo or edit your shell profile. Use `--dir` for a different directory or `--version` for another stable release.'}
+
+### Windows PowerShell
+
+```powershell
+Invoke-WebRequest {base}/install.ps1 -OutFile install-isotopo.ps1
+./install-isotopo.ps1
+$env:Path = "$env:LOCALAPPDATA\\iso-topology\\bin;$env:Path"
+isotopo doctor
+isotopo studio
+```
+
+{'也可使用 `-InstallDir` 和 `-Version`。若本机策略不允许运行下载脚本，请使用下方预编译包手动安装。' if zh else 'Use `-InstallDir` and `-Version` to customize. If your local policy blocks downloaded scripts, use the manual release archive below.'}
+
+### Node / npx
+
+{'需要 Node 20+ 和系统 tar。此 npm 包提供 CLI/MCP 启动器，不是前端渲染 SDK。' if zh else 'Requires Node 20+ and system tar. This npm package is a CLI/MCP launcher, not a frontend rendering SDK.'}
+
+```bash
+npx --yes --package={base}/iso-topology-{v}.tgz isotopo studio
+```
+
+{'首次运行下载同版本原生引擎，按包内固定的 SHA-256 校验；之后可离线复用缓存。无 postinstall 脚本。' if zh else 'The first run downloads the matching native engine and verifies SHA-256 values pinned in the package. Later runs reuse the verified cache, including offline. There is no postinstall script.'}
+
+{'将末尾的 `studio` 换成 `doctor` 可自检，换成 `render input.yaml out` 可出图。' if zh else 'Replace `studio` with `doctor` to check the setup, or with `render input.yaml out` to render a diagram.'}
+
+### {'开始编辑、升级和卸载' if zh else 'Edit, upgrade and uninstall'}
+
+{'`isotopo studio` 只在当前目录不存在 `architecture.yaml` 时创建示例；已有文件不会被覆盖。`isotopo studio existing.yaml` 编辑指定文件。打开终端打印的 URL；有效编辑自动保存到源文件，Ctrl+C 停止服务。' if zh else '`isotopo studio` creates a starter only when architecture.yaml does not exist in the current directory. Existing files are preserved. Use `isotopo studio existing.yaml` for your file. Open the URL printed in the terminal; accepted edits auto-save to source. Stop with Ctrl+C.'}
+
+{'升级：停止 Studio 后运行目标版本的安装器；npx 改用目标版本的包 URL。卸载：删除安装目录中的 `isotopo` 和 `isotopo-mcp`（Windows 带 `.exe`）。npm 缓存引擎位于 `~/.cache/iso-topology`，可单独删除；架构文件不会删除。' if zh else 'Upgrade: stop Studio and rerun the installer for the desired version; with npx, use that version’s package URL. Uninstall: remove isotopo and isotopo-mcp from the install directory (.exe on Windows). The npm engine cache is ~/.cache/iso-topology and can be removed separately. Your diagram files are kept.'}
+
+### {'手动下载' if zh else 'Manual download'}
+
+[{'下载 v'+v+' 的原生包、校验文件与 MCPB' if zh else 'Download v'+v+' native archives, checksums and MCPB'}](https://github.com/NexusFox88/iso-topology/releases/tag/v{v}).
+
+{'macOS / Linux / Windows 均提供 amd64 与 arm64；SVG 无额外渲染依赖，PNG 需要可选光栅化工具。' if zh else 'macOS, Linux and Windows each have amd64 and arm64 builds. SVG needs no extra renderer; PNG needs an optional rasterizer.'}
+''')
+block('docs/agent/MCP.md',f'''## Install and check
+
+Install both native executables using [Installation](/getting-started/01-install), then run:
+
+```bash
+isotopo doctor
+claude mcp add --scope project isotopo -- isotopo-mcp
+# Alternatively, register with Codex:
+codex mcp add isotopo -- /absolute/path/to/isotopo-mcp
+```
+
+`doctor` verifies local launch, MCP initialization and required tool discovery. It does not invoke a model or spend API credits. Client registration alone does not prove a model successfully called the tools; inspect the connected tools in your client.
+
+### Node / npx without a Go installation
+
+```bash
+claude mcp add --scope project isotopo -- npx --yes --package={base}/iso-topology-{v}.tgz isotopo-mcp
+codex mcp add isotopo -- npx --yes --package={base}/iso-topology-{v}.tgz isotopo-mcp
+```
+
+Node 20+ and system tar are required. The first launch downloads the matching release and verifies pinned hashes; download messages go to stderr, leaving MCP stdout clean. Run the same package with `isotopo doctor` once before connecting a client with a short startup timeout.
+
+### Agent skill
+
+```bash
+npx skills add NexusFox88/iso-topology --skill draw-iso-diagram
+```
+
+Choose your client and installation scope in the installer. To pin the skill to this release, download its source at tag `v{v}` and install the `skills/draw-iso-diagram` directory. The existing [copy/link installer](https://github.com/NexusFox88/iso-topology/blob/main/skills/README.md) remains available. A skill supplies instructions; it does not install the renderer or configure MCP.
+
+### MCPB desktop bundle
+
+[v{v} MCPB bundle]({base}/iso-topology-mcp-{v}.mcpb) · [SHA-256]({base}/mcpb-checksums.txt) · [Registry metadata]({base}/server.json)
+
+The bundle contains the same release's native stdio server for macOS, Linux and Windows on amd64/arm64. A compatible host supplies Node 18+. No Go toolchain or executable download at startup is required. Verify the bundle checksum before importing. The release pipeline verifies the unpacked manifest command and publishes matching Registry metadata; this does not certify installation in every desktop host or inclusion in its curated directory.
+''')
+if failed:raise SystemExit('Distribution drift: '+', '.join(failed)+'; run python3 distribution/sync.py')
+print('Distribution version and onboarding blocks synchronized:',v)

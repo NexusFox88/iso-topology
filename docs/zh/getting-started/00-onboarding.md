@@ -6,13 +6,15 @@ description: "\u901a\u8fc7 MCP \u8fde\u63a5\u672c\u5730\u7ed8\u56fe\u5f15\u64ce\
 
 从 User → API Gateway → Database 开始，再添加一个缓存。你最终应得到可打开的 SVG，以及能继续修改的 YAML。
 
+无需 Go 的安装方式见[安装指南](/zh/getting-started/01-install)，安装后运行 `isotopo doctor`；客户端与 Skill 接入见 [MCP 配置](/agent/MCP#install-and-check)。
+
 ## 1. 安装本地工具
 
 需要 Go 1.25 或更高版本：
 
 ```bash
-go install github.com/NexusFox88/iso-topology/cmd/isotopo@main
-go install github.com/NexusFox88/iso-topology/cmd/isotopo-mcp@main
+go install github.com/NexusFox88/iso-topology/cmd/isotopo@latest
+go install github.com/NexusFox88/iso-topology/cmd/isotopo-mcp@latest
 isotopo capabilities
 ```
 

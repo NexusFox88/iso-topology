@@ -2,6 +2,15 @@ name: Publish verified MCP bundle to Registry
 
 on:
   workflow_dispatch:
+    inputs:
+      tag:
+        description: Stable release tag containing server.json and MCPB
+        required: true
+  workflow_call:
+    inputs:
+      tag:
+        type: string
+        required: true
 
 permissions:
   contents: read
@@ -19,7 +28,15 @@ jobs:
       id-token: write
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-      - name: Download and verify the committed release artifact
+      - name: Download version-matched Registry metadata
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.tag }}
+        run: |
+          [[ "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          gh release download "$RELEASE_TAG" --pattern server.json --dir distribution/mcpb
+          python3 -c 'import json,os; assert "v"+json.load(open("distribution/mcpb/server.json"))["version"] == os.environ["RELEASE_TAG"]'
+      - name: Download and verify the release artifact
         run: |
           python3 - <<'PY'
           import hashlib, json, os, pathlib, urllib.request, zipfile

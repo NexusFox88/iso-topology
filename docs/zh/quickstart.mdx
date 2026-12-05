@@ -4,16 +4,17 @@ sidebarTitle: "CLI \u5feb\u901f\u5f00\u59cb"
 description: "\u5b89\u88c5 isotopo\uff0c\u6e32\u67d3\u4e00\u4e2a\u5b8c\u6574 D2 \u573a\u666f\uff0c\u4fee\u6539\u8282\u70b9\u5e76\u4fdd\u5b58\u7ed3\u679c\u3002"
 ---
 
-完成后，你将获得一张 SVG、HTML 预览和可继续修改的源文件。需要 Go 1.25 或更高版本；环境问题见[安装指南](/zh/getting-started/01-install)。
+完成后，你将获得一张 SVG、HTML 预览和可继续修改的源文件。
 
-## 1. 安装
+## 1. 安装并自检
+
+使用[原生安装器或 npx 启动器](/zh/getting-started/01-install)，无需 Go 或模型 API Key。
 
 ```bash
-go install github.com/NexusFox88/iso-topology/cmd/isotopo@main
-isotopo capabilities
+isotopo doctor
 ```
 
-第二条命令应输出 JSON。文档跟随 main；`@latest` 安装最新标签版本，可能缺少本文功能。
+想直接开始编辑，运行 `isotopo studio`：仅当当前目录没有 `architecture.yaml` 时创建示例，并打印本地 URL；不会覆盖已有文件。下面继续介绍 D2 工作流。
 
 ## 2. 保存完整源码
 

@@ -1,0 +1,65 @@
+name: Installation and Agent entry points
+on:
+  pull_request:
+  workflow_call:
+    inputs:
+      tag:
+        type: string
+        required: true
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Published release to exercise
+        required: true
+permissions:
+  contents: read
+jobs:
+  install:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Version consistency
+        run: python distribution/sync.py --check
+      - name: Packaged launcher and Agent smoke tests
+        run: python distribution/test-local.py
+      - name: Published native installer (POSIX)
+        if: inputs.tag != '' && runner.os != 'Windows'
+        env:
+          TAG: ${{ inputs.tag }}
+        run: |
+          curl -fsSL "https://github.com/NexusFox88/iso-topology/releases/download/$TAG/install.sh" -o "$RUNNER_TEMP/install.sh"
+          sh "$RUNNER_TEMP/install.sh" --version "$TAG" --dir "$RUNNER_TEMP/native"
+          python distribution/smoke.py --cli "$RUNNER_TEMP/native/isotopo" --mcp "$RUNNER_TEMP/native/isotopo-mcp" --version "${TAG#v}"
+      - name: Published native installer (Windows)
+        if: inputs.tag != '' && runner.os == 'Windows'
+        env:
+          TAG: ${{ inputs.tag }}
+        run: |
+          Invoke-WebRequest "https://github.com/NexusFox88/iso-topology/releases/download/$env:TAG/install.ps1" -OutFile "$env:RUNNER_TEMP/install.ps1"
+          & "$env:RUNNER_TEMP/install.ps1" -Version $env:TAG -InstallDir "$env:RUNNER_TEMP/native"
+          python distribution/smoke.py --cli "$env:RUNNER_TEMP/native/isotopo.exe" --mcp "$env:RUNNER_TEMP/native/isotopo-mcp.exe" --version $env:TAG.TrimStart('v')
+      - name: Published npm tarball with real download
+        if: inputs.tag != ''
+        env:
+          TAG: ${{ inputs.tag }}
+          ISOTOPO_CACHE_DIR: ${{ runner.temp }}/public-npm-cache
+        shell: bash
+        run: |
+          version="${TAG#v}"
+          npm install --prefix "$RUNNER_TEMP/npm-public" --ignore-scripts --no-audit --no-fund "https://github.com/NexusFox88/iso-topology/releases/download/$TAG/iso-topology-$version.tgz"
+          package=$(node -p "require('./distribution/release.json').npmName")
+          python distribution/smoke.py --cli node "$RUNNER_TEMP/npm-public/node_modules/$package/bin/isotopo.cjs" --mcp node "$RUNNER_TEMP/npm-public/node_modules/$package/bin/isotopo-mcp.cjs" --version "$version"
