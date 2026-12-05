@@ -10,6 +10,8 @@ Use this when a diagram is already close to what you want: you have positioned a
 
 [Try the editable service](https://nexusfox88.github.io/iso-topology/?example=service) · [Download its YAML](../assets/readme-starter.yaml) · [Create the first version with an agent](./ai-architecture-diagram-workflow.md)
 
+For installation and a first SVG, start with the [architecture diagram quickstart](/quickstart). For a deliberately authored composition, the [Mermaid-to-isometric examples](../articles/mermaid-to-isometric-architecture-diagrams.md) include YAML with explicit placement; keep those authored positions in the source when adapting a template.
+
 ## Source and layout have different jobs
 
 | File | What it keeps | When to use it |

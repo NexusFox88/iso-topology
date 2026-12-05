@@ -100,6 +100,8 @@ Thin platforms mark the same two groups represented in the Mermaid source: file 
 
 ## Render and edit one of these templates
 
+First time using iso-topology? Follow the [architecture diagram quickstart](/quickstart) for the CLI setup, output files and Studio editing loop. Then use one of the matching templates below.
+
 With [Go 1.25 or later installed](/getting-started/01-install), install the CLI and download the service source:
 
 ```bash

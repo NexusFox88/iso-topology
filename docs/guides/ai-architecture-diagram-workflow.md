@@ -10,6 +10,8 @@ This worked example starts with **Client → API → Database**, then adds **API
 
 [Open the editable starter](https://nexusfox88.github.io/iso-topology/?example=service) · [Download starter YAML](../assets/readme-starter.yaml) · [Download the cache revision](../assets/service-with-cache.yaml) · [Edit the cache template](https://nexusfox88.github.io/iso-topology/?example=cache)
 
+New to the CLI? The [architecture diagram quickstart](/quickstart) covers installation, your first render and a local Studio edit. If you already have a Mermaid graph, use the [three Mermaid-to-isometric examples](../articles/mermaid-to-isometric-architecture-diagrams.md) to re-author its nodes and connections before starting this revision workflow.
+
 ## What you will make
 
 ![A small service with a Client, API and Database, rendered from the downloadable starter](/assets/readme-starter.svg)

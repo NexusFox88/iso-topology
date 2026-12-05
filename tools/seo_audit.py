@@ -98,6 +98,75 @@ MAX_RESPONSE_BYTES = 8 * 1024 * 1024
 DISCOVERY_BOTS = ("Googlebot", "bingbot", "OAI-SearchBot", "PerplexityBot",
                   "Claude-SearchBot", "ChatGPT-User", "Perplexity-User", "Claude-User")
 
+# Editorial entry points, deliberately checked in the article body rather than
+# the navigation shell. A healthy metadata response alone can hide an empty page.
+AGENT_GUIDE = "/guides/ai-architecture-diagram-workflow"
+LAYOUT_GUIDE = "/guides/preserve-diagram-layout"
+COMPARISON = "/articles/mermaid-to-isometric-architecture-diagrams"
+CORE_PAGE_LINKS = {
+    "/": {"/quickstart", AGENT_GUIDE, LAYOUT_GUIDE, COMPARISON},
+    "/quickstart": {AGENT_GUIDE, LAYOUT_GUIDE, COMPARISON},
+    AGENT_GUIDE: {"/quickstart", LAYOUT_GUIDE, COMPARISON},
+    LAYOUT_GUIDE: {"/quickstart", AGENT_GUIDE, COMPARISON},
+    COMPARISON: {"/quickstart", AGENT_GUIDE, LAYOUT_GUIDE},
+}
+
+
+class ArticleContent(HTMLParser):
+    """Read Mintlify's server-rendered article, excluding shell/hidden markup.
+
+    This is a crawlability check, not a browser visibility or ranking score.
+    The host's content wrapper is intentional: fail if it disappears, so a
+    provider markup change cannot silently turn this into a navigation check.
+    """
+    VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input",
+            "link", "meta", "param", "source", "track", "wbr"}
+
+    def __init__(self):
+        super().__init__()
+        self.stack = []
+        self.text = []
+        self.links = set()
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        inside, excluded = self.stack[-1][1:] if self.stack else (False, False)
+        inside = inside or (tag == "div" and attrs.get("id") == "content")
+        excluded = (excluded or tag in {"script", "style", "template", "svg", "nav"}
+                    or "hidden" in attrs or attrs.get("aria-hidden") == "true")
+        if inside and not excluded and tag == "a" and attrs.get("href"):
+            if "nofollow" not in attrs.get("rel", "").lower().split():
+                self.links.add(attrs["href"])
+        if tag not in self.VOID:
+            self.stack.append((tag, inside, excluded))
+
+    def handle_startendtag(self, tag, attrs):
+        self.handle_starttag(tag, attrs)
+        self.handle_endtag(tag)
+
+    def handle_endtag(self, tag):
+        for i in range(len(self.stack) - 1, -1, -1):
+            if self.stack[i][0] == tag:
+                del self.stack[i:]
+                break
+
+    def handle_data(self, data):
+        if self.stack and self.stack[-1][1] and not self.stack[-1][2]:
+            self.text.append(data)
+
+
+def core_page_errors(url, body, required_links):
+    content = ArticleContent()
+    content.feed(body)
+    errors = []
+    if not "".join(content.text).strip():
+        errors.append("missing server-rendered article text")
+    actual = {normalized(urljoin(url, href)) for href in content.links}
+    for path in sorted(required_links):
+        if normalized(urljoin(url, path)) not in actual:
+            errors.append(f"missing crawlable article link to {path}")
+    return errors
+
 
 def markdown_errors(url, final, headers, body):
     """Markdown is a retrieval surface, not a separate search landing page."""
@@ -313,7 +382,7 @@ def audit_downloads(pages, base, docs_root, loader):
     return rows, errors
 
 
-def audit(config, base, loader=fetch, download_loader=fetch_bytes, docs_root=None):
+def audit(config, base, loader=fetch, download_loader=fetch_bytes, docs_root=None, core_links=None):
     docs_root = Path(docs_root) if docs_root is not None else Path(__file__).resolve().parents[1] / "docs"
     pages = navigation_pages(config["navigation"])
     if not pages:
@@ -322,6 +391,9 @@ def audit(config, base, loader=fetch, download_loader=fetch_bytes, docs_root=Non
     report = {"checked_at": datetime.now(timezone.utc).isoformat(), "base": base,
               "expected_pages": len(pages), "errors": [], "pages": []}
     errors = report["errors"]
+    core_links = core_links or {}
+    for path in sorted(core_links.keys() - pages):
+        errors.append(f"core page missing from navigation: {path}")
     robots = None
     markdown_urls = set()
     for path in ["/robots.txt", "/sitemap.xml", "/llms.txt", "/llms-full.txt"]:
@@ -372,6 +444,8 @@ def audit(config, base, loader=fetch, download_loader=fetch_bytes, docs_root=Non
         try:
             final, headers, body = loader(url)
             problems, meta = page_errors(url, final, headers, body)
+            if path in core_links:
+                problems.extend(core_page_errors(url, body, core_links[path]))
             if robots:
                 for bot in DISCOVERY_BOTS:
                     if not robots.can_fetch(bot, url):
@@ -422,7 +496,7 @@ def main():
     base = config["seo"]["metatags"]["canonical"].rstrip("/")
     if urlsplit(base).scheme != "https":
         parser.error("canonical must be an HTTPS URL")
-    report = audit(config, base, docs_root=args.config.parent)
+    report = audit(config, base, docs_root=args.config.parent, core_links=CORE_PAGE_LINKS)
     text = json.dumps(report, indent=2, ensure_ascii=False) + "\n"
     if args.output:
         args.output.parent.mkdir(parents=True, exist_ok=True)

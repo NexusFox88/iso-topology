@@ -150,6 +150,31 @@ ownership-verification tags, not account credentials. Keep them after verificati
 Submit the canonical `/sitemap.xml` to each service and use their URL inspection
 tools to distinguish a crawl issue from a page that has not yet been indexed.
 
+### Core landing pages and indexing acceptance
+
+Keep the homepage, Quickstart, AI revision guide, layout-preservation guide and
+Mermaid comparison connected through descriptive links in their page bodies.
+`CORE_PAGE_LINKS` in `tools/seo_audit.py` records these user journeys. The
+published audit requires their navigation entries, server-rendered article text,
+and ordinary followable `<a href>` links inside Mintlify's `#content` wrapper.
+Sidebar links and script payloads do not satisfy that check. Reassess the wrapper
+if the hosting markup changes; do not weaken the check to count the whole shell.
+
+After deployment, inspect these five canonical URLs in Google Search Console.
+Record the inspection time, indexed status, last crawl, crawl/index permissions,
+fetch result and selected canonical. A successful live test establishes current
+fetchability, not inclusion in the index. Submit one indexing request per changed
+core URL and record the actual response, including quota or verification blocks.
+Verify that the canonical sitemap was read successfully and contains all five;
+resubmit it when its contents change. Keep dated observations under ignored
+`tmp/`, rather than publishing transient analytics as product documentation.
+
+“Crawled - currently not indexed” does not identify a single engineering fault.
+Do not invent a robots/canonical fix when those checks pass, repeatedly submit
+the same unchanged URL, or report an indexing request as completed indexing.
+See Google's [recrawl guidance](https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl)
+and [crawlable link guidance](https://developers.google.com/search/docs/crawling-indexing/links-crawlable).
+
 ## Generated discovery endpoints
 
 Run `go run ./tools/gen-discovery` after `go run ./tools/gen-docs` whenever

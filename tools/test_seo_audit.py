@@ -6,7 +6,7 @@ from pathlib import Path
 from unittest.mock import patch
 from urllib.error import HTTPError
 
-from seo_audit import audit, navigation_pages, page_errors, fetch_bytes, MAX_RESPONSE_BYTES, markdown_errors, DISCOVERY_BOTS
+from seo_audit import audit, navigation_pages, page_errors, fetch_bytes, MAX_RESPONSE_BYTES, markdown_errors, DISCOVERY_BOTS, core_page_errors
 
 
 BASE = "https://iso-topology.mintlify.site"
@@ -135,6 +135,48 @@ class AuditTest(unittest.TestCase):
         config = copy.deepcopy(CONFIG)
         config["navigation"]["tabs"].append({"tab": "News", "href": "https://example.com"})
         self.assertEqual(navigation_pages(config["navigation"]), {"/", "/quickstart"})
+
+
+class CoreDiscoveryTest(unittest.TestCase):
+    def test_shell_and_script_cannot_substitute_for_an_article(self):
+        body = html(BASE) + '''<nav><a href="/quickstart">Start</a></nav>
+        <script>self.data={"body":"Rendered later","href":"/quickstart"}</script>'''
+        problems = core_page_errors(BASE + "/", body, {"/quickstart"})
+        self.assertIn("missing server-rendered article text", problems)
+        self.assertIn("missing crawlable article link to /quickstart", problems)
+
+    def test_article_links_resolve_relative_paths_and_fragments(self):
+        body = '''<div id="content"><p>Create your first diagram.</p>
+        <img src="/example.svg"/><a href="../quickstart#install">CLI quickstart</a>
+        <div><a href="https://iso-topology.mintlify.site/guides/layout">Layout</a></div>
+        </div>'''
+        self.assertEqual(core_page_errors(BASE + "/guides/agent", body,
+                         {"/quickstart", "/guides/layout"}), [])
+
+    def test_hidden_nofollow_and_navigation_links_do_not_pass(self):
+        for markup in [
+            '<div hidden><a href="/quickstart">Start</a></div>',
+            '<div aria-hidden="true"><a href="/quickstart">Start</a></div>',
+            '<template><a href="/quickstart">Start</a></template>',
+            '<nav><a href="/quickstart">Start</a></nav>',
+            '<a rel="nofollow" href="/quickstart">Start</a>',
+            '<a onclick="navigate(\'/quickstart\')">Start</a>',
+            '<a href="https://another.example/quickstart">Start</a>',
+        ]:
+            with self.subTest(markup=markup):
+                body = '<div id="content"><p>Visible body</p>' + markup + '</div>'
+                self.assertEqual(core_page_errors(BASE + "/", body, {"/quickstart"}),
+                                 ["missing crawlable article link to /quickstart"])
+
+    def test_core_checks_fail_the_deployment_not_just_an_auxiliary_report(self):
+        files = fixtures()
+        def loader(url):
+            path = url.removeprefix(BASE)
+            return url, {"Content-Type": "text/markdown" if path.endswith(".md") else "text/html"}, files[path]
+        report = audit(CONFIG, BASE, loader, core_links={"/": {"/quickstart"}, "/missing": set()})
+        self.assertFalse(report["passed"])
+        self.assertIn("core page missing from navigation: /missing", report["errors"])
+        self.assertTrue(any("missing crawlable article link" in e for e in report["errors"]))
 
 
 class DownloadAuditTest(unittest.TestCase):
