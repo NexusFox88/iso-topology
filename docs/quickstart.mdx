@@ -1,113 +1,51 @@
 ---
-title: "Architecture diagram quickstart"
-sidebarTitle: "CLI quickstart"
-description: "Install iso-topology, turn a small D2 service graph into an architecture SVG, edit it in local Studio, and publish the diagram in your README."
+title: "Create your first architecture diagram"
+sidebarTitle: "Quickstart"
+description: "Open a ready-made diagram, change a label, and download an SVG and an editable project. No installation or account required."
 ---
 
-Create an editable architecture diagram from a four-component service graph. This quickstart takes you from a text file to an SVG, a local Studio edit, and an image you can commit with your code.
+Start with **Client → API → Database**. You will rename a service, download the image, and save a project you can reopen. You do not need a terminal, an AI assistant, or knowledge of a diagram language.
 
-Want an image for your README before installing? [Edit a service template in your browser, export SVG and YAML, and add it to GitHub](/getting-started/05-publishing).
+## 1. Open the example
 
-## 1. Install and check
+[Open the three-component service diagram →](https://nexusfox88.github.io/iso-topology/?example=service&task=readme)
 
-Use the [native installer or npx launcher](/getting-started/01-install) for macOS, Linux or Windows. No Go toolchain or model API key is required.
+Keep this guide open alongside the playground. On the first visit, wait for **Loading the local drawing engine…** to finish. You should see three connected components: **Client**, **API**, and **Database**. The playground runs in your browser; there is nothing to install or sign in to.
 
-```bash
-isotopo doctor
-```
+## 2. Make one change
 
-For an immediate editable example, run `isotopo studio`. It creates `architecture.yaml` only if absent and prints the local editor URL. Existing files are preserved. To follow the D2 tutorial, continue below.
+In the **Components** panel:
 
-Go developers can instead install both binaries with `go install github.com/NexusFox88/iso-topology/cmd/isotopo@latest` and `go install github.com/NexusFox88/iso-topology/cmd/isotopo-mcp@latest`.
+1. Select **API · api** from **Component**.
+2. Replace **API** in **Label** with **Public API**.
+3. Click **Apply label**.
 
-## 2. Describe a small architecture
+The diagram should now show **Public API**, with its connections to Client and Database still present. You have edited your first architecture diagram. You do not need to open the YAML source panel for this step.
 
-Create a file called `services.d2`:
+## 3. Download and keep your work
 
-```d2 services.d2
-user: User { shape: person }
-api: API Gateway
-worker: Worker
-db: Database { shape: cylinder }
+Below the preview, click **Download SVG ↓**. Open the downloaded `architecture.svg` to check that **Public API** appears. SVG is the image you can use in documentation.
 
-user -> api: HTTPS
-api -> worker: enqueue
-worker -> db: write
-```
+Then scroll to **YAML source** and click **Save project ↓**. Keep the downloaded `architecture.isotopo.json`: it contains the editable source and layout, so you can continue later. You do not need to understand or edit this file by hand.
 
-D2 computes the layout from the graph. The renderer turns the nodes into
-isometric shapes and draws their connections.
+<Note>
+  The playground does not write files into your repository. Download your work before leaving. After another edit, export again to update your saved image and project. Export is unavailable while a preview is still rendering or the source is invalid.
+</Note>
 
-## 3. Render it
+## 4. Reopen your project
 
-```bash
-isotopo render services.d2 ./out
-```
+Under **YAML source**, use **Open file** to select `architecture.isotopo.json`. Confirm that **Public API** and the saved layout return. This is the file to keep for your next editing session.
 
-Open `out/topology.html` in your browser to inspect the diagram. Use
-`out/topology.svg` wherever you need a vector image.
+**Save editable YAML ↓** is an additional source export for text editing, Git, or an Agent. YAML retains the architecture; the project file also retains layout state. An exported SVG alone cannot restore the editable project.
 
-<Tip>
-  To inspect the same architecture from above, run
-  `isotopo render --projection top services.d2 ./out-plan`.
-</Tip>
+## Where to go next
 
-## 4. Edit and preview the source
+- **Put the image in a README:** [Add the exported diagram to your repository](/getting-started/05-publishing#3-add-the-diagram-to-your-readme).
+- **Use the full local editor:** [Use the native installer](/getting-started/01-install), then run `isotopo studio` in the folder where you want to keep your diagram. It creates an editable `architecture.yaml` example if none exists; open the URL printed in the terminal. See [Studio](/guides/studio) for dragging nodes, editing connections, and saving files.
+- **Describe an architecture to an Agent:** [Set up Agent access](/getting-started/00-onboarding). This is optional; the steps above make no model calls.
+- **Write a graph and render from the terminal:** [Follow the D2 / CLI tutorial](/guides/cli-quickstart).
 
-```bash
-isotopo serve services.d2
-```
-
-Open [http://localhost:8731](http://localhost:8731). Studio provides live source editing and preview. For the full canvas-editing workflow, use YAML; see [Choose a format](/guides/choose-format). Parseable source edits automatically save to the bound file. See the [Studio guide](/guides/studio)
-for the supported editing operations and save behavior.
-
-Change `API Gateway` to `Public API` in the source editor and check that the label updates. You have now completed the first edit-and-render loop.
-
-## 5. Check and share
-
-Stop the server with Ctrl+C or open another terminal in the same directory.
-After reviewing validation results, render again to update the exported files;
-Studio saves your source but does not refresh an earlier `./out` export.
-
-```bash
-isotopo validate services.d2
-```
-
-Validation returns structured issues with paths and suggestions. Exit code `0`
-means clean, `2` means warnings, and `3` means errors. A diagram can render with
-warnings; inspect those warnings before publishing it.
-
-```bash
-isotopo render services.d2 ./out
-```
-
-Keep `services.d2` in version control. Embed the generated SVG in your README:
-
-```markdown
-![Service architecture](./out/topology.svg)
-```
-
-<CardGroup cols={2}>
-  <Card title="Add groups and boundaries" icon="object-group" href="/getting-started/03-grouping">
-    Continue the tutorial with nested services and labeled containers.
-  </Card>
-  <Card title="Browse example sources" icon="code" href="/agent/SAMPLES">
-    Start from an existing scene, then adapt it to your architecture.
-  </Card>
-</CardGroup>
-
-## Choose your next workflow
-
-- [Create and revise an architecture diagram with an AI agent](/guides/ai-architecture-diagram-workflow): start with a service, add a cache, and keep the source and placement for the next revision.
-- [Edit a diagram without losing your layout](/guides/preserve-diagram-layout): save a Studio project and carry manual placement into an agent edit.
-- [Rebuild a Mermaid graph as an isometric diagram](/articles/mermaid-to-isometric-architecture-diagrams): compare three matching graphs and download the authored YAML scenes.
-
-## Worked architecture examples
-
-- [Turn a small app into an architecture diagram](/articles/architecture-diagram-from-text): a visual walkthrough from first source to the next change.
-
-- [ClickHouse analytics diagram](/examples/clickhouse-architecture)
-- [LangChain agent diagram](/examples/langchain-agent-architecture)
+The browser playground accepts YAML scenes up to 40 nodes / 2 MiB. Its controls differ from local Studio; use Studio when you need the full canvas-editing workflow.
 
 [简体中文](/zh/quickstart)
 

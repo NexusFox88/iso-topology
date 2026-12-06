@@ -1,70 +1,51 @@
 ---
-title: "\u7528\u547d\u4ee4\u884c\u753b\u7b2c\u4e00\u5f20\u56fe"
-sidebarTitle: "CLI \u5feb\u901f\u5f00\u59cb"
-description: "\u5b89\u88c5 isotopo\uff0c\u6e32\u67d3\u4e00\u4e2a\u5b8c\u6574 D2 \u573a\u666f\uff0c\u4fee\u6539\u8282\u70b9\u5e76\u4fdd\u5b58\u7ed3\u679c\u3002"
+title: "画出你的第一张架构图"
+sidebarTitle: "快速开始"
+description: "打开现成图，修改一个名称，下载 SVG 和可继续编辑的项目。无需安装或注册。"
 ---
 
-完成后，你将获得一张 SVG、HTML 预览和可继续修改的源文件。
+从 **Client → API → Database** 开始。你将修改一个服务名称，下载图片，再保存一个下次能继续编辑的项目。无需终端、AI 助手，也不用先学习图表语言。
 
-## 1. 安装并自检
+## 1. 打开示例
 
-使用[原生安装器或 npx 启动器](/zh/getting-started/01-install)，无需 Go 或模型 API Key。
+[打开三个组件的服务架构图 →](https://nexusfox88.github.io/iso-topology/?example=service&task=readme)
 
-```bash
-isotopo doctor
-```
+把本教程和在线画布分别打开，方便对照。第一次访问时，等待 **Loading the local drawing engine…**（正在加载绘图引擎）结束。画布会显示 **Client、API、Database** 三个相连的组件。整个过程在浏览器中完成，无需安装或登录。
 
-想直接开始编辑，运行 `isotopo studio`：仅当当前目录没有 `architecture.yaml` 时创建示例，并打印本地 URL；不会覆盖已有文件。下面继续介绍 D2 工作流。
+## 2. 做一次修改
 
-## 2. 保存完整源码
+在 **Components**（组件）面板中：
 
-创建 `services.d2`：
+1. 在 **Component** 下拉框中选择 **API · api**。
+2. 把 **Label**（显示名称）中的 **API** 改成 **Public API**。
+3. 点击 **Apply label**（应用名称）。
 
-```d2
-user: User { shape: person }
-api: API Gateway
-db: Database { shape: cylinder }
-user -> api: HTTPS
-api -> db: query
-```
+确认画布上出现 **Public API**，它与 Client、Database 的连线仍然存在。到这里，你已经完成第一次架构图修改；这一步不用打开 YAML 源码面板。
 
-## 3. 渲染
+## 3. 下载并保存
 
-```bash
-isotopo render services.d2 ./out
-```
+在预览图下方点击 **Download SVG ↓**（下载 SVG）。打开下载的 `architecture.svg`，确认图片包含 **Public API**。SVG 就是可以放进文档的图片。
 
-打开 `out/topology.html` 检查结果。`out/topology.svg` 是可用于文档的矢量图。
+然后向下找到 **YAML source**（YAML 源码），点击 **Save project ↓**（保存项目）。保留下载的 `architecture.isotopo.json`：它同时保存可编辑源码和布局，方便下次接着修改。你不需要手动阅读或修改这个文件。
 
-## 4. 做一次修改
+<Note>
+  在线画布不会直接把文件写进你的代码仓库。离开前请下载保存；再次修改后，需要重新导出图片和项目。预览仍在生成或源码无效时，导出暂不可用。
+</Note>
 
-```bash
-isotopo serve services.d2
-```
+## 4. 验证下次还能继续
 
-打开打印的本地 URL，将源码中的 `API Gateway` 改为 `Public API`，确认画布更新。serve 模式自动保存可解析的非空源码。完整画布拖拽流程推荐使用 YAML；D2 先使用源码编辑和预览。
+在 **YAML source** 下点击 **Open file**（打开文件），选择刚保存的 `architecture.isotopo.json`。确认 **Public API** 和保存的布局重新出现。下次编辑时，打开这个项目文件即可。
 
-## 5. 检查并发布
+**Save editable YAML ↓** 是另一种源码导出，适合文本编辑、Git 管理或交给 Agent。YAML 保留架构，项目文件还保留布局状态。只保存 SVG 图片，无法恢复可编辑项目。
 
-按 Ctrl+C 停止服务器，或在同一目录另开终端。Studio 会保存源码，但不会更新之前的 `./out` 导出目录。
+## 接下来按需要选择
 
-```bash
-isotopo validate services.d2
-```
+- **把图片放进 README：**[了解图片引用和源码保存（英文）](/getting-started/05-publishing#3-add-the-diagram-to-your-readme)。
+- **使用完整的本地编辑器：**先用[原生安装器安装 iso-topology](/zh/getting-started/01-install)，然后在准备存放图的目录运行 `isotopo studio`。目录中没有 `architecture.yaml` 时会创建可编辑示例；打开终端打印的 URL 即可。拖动节点、编辑连线和保存方式见 [Studio 使用指南](/zh/guides/studio)。
+- **直接向 Agent 描述架构：**[配置 Agent 接入](/zh/getting-started/00-onboarding)。这是可选路径，上述步骤不调用模型。
+- **编写图源并用终端出图：**继续 [D2 / CLI 教程](/zh/guides/cli-quickstart)。
 
-退出码 0 表示没有问题，2 表示警告，3 表示错误。检查诊断后重新导出，以包含刚才的修改：
-
-```bash
-isotopo render services.d2 ./out
-```
-
-检查最新图像后，在 Markdown 引用：
-
-```markdown
-![服务架构](./out/topology.svg)
-```
-
-[继续学习布局](/zh/guides/build) · [让 Agent 修改图](/zh/getting-started/00-onboarding)
+在线画布支持最多 40 个节点、2 MiB 的 YAML 场景。它与本地 Studio 的控件不同；需要完整画布编辑操作时，使用 Studio。
 
 [English](/quickstart)
 

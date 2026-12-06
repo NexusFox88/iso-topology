@@ -37,6 +37,7 @@
 - [Architecture diagrams from code: an evidence-first workflow](https://iso-topology.mintlify.site/guides/architecture-diagrams-from-code.md): Turn repository evidence into an editable architecture diagram. Separate code analysis, architectural decisions, and rendering instead of assuming automatic reverse engineering.
 - [C4, deployment, or request-flow diagram?](https://iso-topology.mintlify.site/guides/choose-architecture-view.md): Choose a system context, container, deployment, or request-flow view. Compare two editable Report service sketches and understand where iso-topology fits alongside Structurizr and Mermaid.
 - [Choose D2, YAML, or JSON](https://iso-topology.mintlify.site/guides/choose-format.md): Choose a source format for graph authoring, visual editing, programmatic generation, and the agent repair loop.
+- [Render a D2 diagram with the CLI](https://iso-topology.mintlify.site/guides/cli-quickstart.md): Install iso-topology, turn a small D2 service graph into an architecture SVG, edit it in local Studio, and publish the diagram in your README.
 - [Connect nodes, ports, and routes](https://iso-topology.mintlify.site/guides/connections.md): Choose connector routing, add labels and ports, and understand explicit waypoint constraints.
 - [Current vs target architecture diagrams](https://iso-topology.mintlify.site/guides/current-and-target-architecture.md): Compare an illustrative current architecture with a proposed target using editable YAML, stable component IDs, a change-record template, and explicit migration questions.
 - [Keep editing an AI-generated architecture diagram](https://iso-topology.mintlify.site/guides/edit-ai-generated-diagrams.md): Watch an actual agent-to-editor-to-agent source handoff, download all four YAML stages, and reproduce the next edit without losing a label change.
@@ -53,7 +54,7 @@
 - [Style labels, icons, and themes](https://iso-topology.mintlify.site/guides/styling.md): Create a coherent diagram with a shared palette, reusable presets, and readable labels.
 - [Troubleshooting](https://iso-topology.mintlify.site/guides/troubleshooting.md): Resolve installation, rendering, validation, and output-quality issues.
 - [Editable architecture diagrams as code](https://iso-topology.mintlify.site/index.md): Create editable isometric and top-down architecture diagrams from D2, YAML or JSON. Try in your browser, use local Studio, or connect an agent.
-- [Architecture diagram quickstart](https://iso-topology.mintlify.site/quickstart.md): Install iso-topology, turn a small D2 service graph into an architecture SVG, edit it in local Studio, and publish the diagram in your README.
+- [Create your first architecture diagram](https://iso-topology.mintlify.site/quickstart.md): Open a ready-made diagram, change a label, and download an SVG and an editable project. No installation or account required.
 - [Go library and APIs](https://iso-topology.mintlify.site/reference/api.md): Parse, render, validate, and edit diagrams through the programmable interfaces.
 - [CLI reference](https://iso-topology.mintlify.site/reference/cli.md): Commands, flags, output files, and exit codes for isotopo.
 - [Render results and diagnostic scopes](https://iso-topology.mintlify.site/reference/diagnostics.md): Detailed contracts for emitted scene geometry, label measurements, route clearance, and conservative repair.
@@ -69,6 +70,7 @@
 - [从代码生成架构图：先找依据，再建立可编辑模型](https://iso-topology.mintlify.site/zh/guides/architecture-diagrams-from-code.md): 区分代码分析、架构建模和图像渲染，用文件与符号依据指导 Agent 生成可维护的架构图，避免把渲染工具误当自动反向工程工具。
 - [选择格式、安排布局并检查结果](https://iso-topology.mintlify.site/zh/guides/build.md): 用 YAML、布局模式、分组、端口和主题完成常见架构图任务。
 - [C4 容器图、部署图、请求流程图，该画哪一种？](https://iso-topology.mintlify.site/zh/guides/choose-architecture-view.md): 按问题选择系统上下文、容器、部署或请求交互视图，用两份可编辑 Report 服务图源理解逻辑元素与部署实例，并明确 iso-topology 的适用边界。
+- [用命令行画第一张图](https://iso-topology.mintlify.site/zh/guides/cli-quickstart.md): 安装 isotopo，渲染一个完整 D2 场景，修改节点并保存结果。
 - [当前架构与目标架构怎么画](https://iso-topology.mintlify.site/zh/guides/current-and-target-architecture.md): 用可编辑 YAML 对照当前架构与提议目标，保留组件 ID，记录事实依据、决策状态和迁移待验证项，附图源与变更记录模板。
 - [AI 画完的架构图，怎样继续手动编辑和交给 Agent 修改？](https://iso-topology.mintlify.site/zh/guides/edit-ai-generated-diagrams.md): 用真实 Agent 与浏览器操作展示四阶段图源交接：生成、加缓存、界面改名、Agent 加 Worker。附视频、YAML 下载和复现步骤。
 - [多张架构图如何保持一致：共享清单与 CI 生成](https://iso-topology.mintlify.site/zh/guides/keep-diagram-views-consistent.md): 用同一份组件清单生成请求图和管理关系图，检测图源漂移，再通过 GitHub Actions 更新两张 SVG。附可运行示例与编辑边界。
@@ -77,4 +79,4 @@
 - [在 Studio 中编辑与保存](https://iso-topology.mintlify.site/zh/guides/studio.md): 理解本地 Studio 的源码同步、自动保存、节点拖拽和静态导出。
 - [常见问题与排错](https://iso-topology.mintlify.site/zh/guides/troubleshooting.md): 解决命令找不到、版本不一致、布局遮挡、自动保存和导出失败。
 - [开源架构图工具，让 Agent 与你持续编辑](https://iso-topology.mintlify.site/zh/index.md): 将 D2、YAML 或 JSON 转为可编辑的等距与俯视架构图。在浏览器试用，连接 Agent，或使用本地 Studio。
-- [用命令行画第一张图](https://iso-topology.mintlify.site/zh/quickstart.md): 安装 isotopo，渲染一个完整 D2 场景，修改节点并保存结果。
+- [画出你的第一张架构图](https://iso-topology.mintlify.site/zh/quickstart.md): 打开现成图，修改一个名称，下载 SVG 和可继续编辑的项目。无需安装或注册。
