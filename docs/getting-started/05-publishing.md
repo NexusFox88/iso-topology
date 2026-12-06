@@ -31,7 +31,7 @@ The **2.5D Isometric / Top view** control changes the preview. Choose the view t
 
 ## 2. Export the image and its source
 
-Choose **Export → SVG**. Save or rename the download as `architecture.svg`. Keep the current `architecture.yaml` beside it. For a portable source-and-layout copy, also use **Export → Project**.
+Choose **Export → SVG image**. Save or rename the download as `architecture.svg`. Keep the current `architecture.yaml` beside it. For a portable source-and-layout copy, follow [the Studio project workflow](/guides/studio#keep-automatic-layout-through-edits); **Export → Project file** is available when a project is open.
 
 After another edit, export the SVG again. Saving source does not update an earlier exported image. Exports wait for the latest accepted preview; fix an invalid draft before publishing.
 

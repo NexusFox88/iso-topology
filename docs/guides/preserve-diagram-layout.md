@@ -42,7 +42,7 @@ In Studio, rename **API** to **Public API**, drag that component to a useful pos
 
 Reopen the saved `.isotopo.json` file once. Verify that the label and placement survived before handing it to an agent. The [Studio guide](./studio.md) explains its saving behavior; saving the project and publishing an updated SVG are separate actions.
 
-Use **Export → Project** to keep a portable copy. Reopen it with `isotopo studio path/to/project.isotopo.json`. Source-only exports are useful for text editing, but retain the project when placement matters.
+Use **Export → Project file** to keep a portable copy. Reopen it with `isotopo studio path/to/project.isotopo.json`. Source-only exports are useful for text editing, but retain the project when placement matters.
 
 ## 3. Tell the agent what must survive
 

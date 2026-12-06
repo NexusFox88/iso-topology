@@ -3710,7 +3710,7 @@ The **2.5D Isometric / Top view** control changes the preview. Choose the view t
 
 ## 2. Export the image and its source
 
-Choose **Export → SVG**. Save or rename the download as `architecture.svg`. Keep the current `architecture.yaml` beside it. For a portable source-and-layout copy, also use **Export → Project**.
+Choose **Export → SVG image**. Save or rename the download as `architecture.svg`. Keep the current `architecture.yaml` beside it. For a portable source-and-layout copy, follow [the Studio project workflow](/guides/studio#keep-automatic-layout-through-edits); **Export → Project file** is available when a project is open.
 
 After another edit, export the SVG again. Saving source does not update an earlier exported image. Exports wait for the latest accepted preview; fix an invalid draft before publishing.
 
@@ -4967,7 +4967,7 @@ In Studio, rename **API** to **Public API**, drag that component to a useful pos
 
 Reopen the saved `.isotopo.json` file once. Verify that the label and placement survived before handing it to an agent. The [Studio guide](./studio.md) explains its saving behavior; saving the project and publishing an updated SVG are separate actions.
 
-Use **Export → Project** to keep a portable copy. Reopen it with `isotopo studio path/to/project.isotopo.json`. Source-only exports are useful for text editing, but retain the project when placement matters.
+Use **Export → Project file** to keep a portable copy. Reopen it with `isotopo studio path/to/project.isotopo.json`. Source-only exports are useful for text editing, but retain the project when placement matters.
 
 ## 3. Tell the agent what must survive
 
@@ -6072,9 +6072,9 @@ Accepted edits automatically save to `website.yaml`. Check that the header says 
 
 ## 5. Export and continue later
 
-Open **Export → SVG** and save the downloaded image. Open it to check that it shows **My website**. This image can go into documentation, a presentation, or your README.
+Open **Export → SVG image** and save the downloaded image. Open it to check that it shows **My website**. This image can go into documentation, a presentation, or your README.
 
-Keep `website.yaml` too: it is the editable source. To continue another day, open a terminal in this folder and run `isotopo studio website.yaml` again. **Export → Project** also downloads a portable project containing source and layout state; [the Studio guide](/guides/studio) explains project files.
+Keep `website.yaml` too: it is the editable source. To continue another day, open a terminal in this folder and run `isotopo studio website.yaml` again. For a portable project with separate layout state, follow [the project workflow in the Studio guide](/guides/studio#keep-automatic-layout-through-edits).
 
 Press **Ctrl+C** in the terminal when you are finished. This stops the local editor; your saved files remain. After another edit, export a new SVG—the previous image will not update itself.
 
@@ -10247,9 +10247,9 @@ isotopo studio website.yaml
 
 ## 5. 导出图片，下次继续编辑
 
-打开 **Export → SVG（导出 → SVG）**，保存下载的图片，再打开它确认包含 **My website**。这张图片可以放入文档、演示稿或 README。
+打开 **Export → SVG image（导出 → SVG 图片）**，保存下载的图片，再打开它确认包含 **My website**。这张图片可以放入文档、演示稿或 README。
 
-同时保留 `website.yaml`，它是可继续编辑的源文件。下次在这个文件夹打开终端，再运行 `isotopo studio website.yaml` 即可。**Export → Project（导出 → 项目）** 还能下载包含源码和布局状态的便携项目，详见 [Studio 使用指南](/zh/guides/studio)。
+同时保留 `website.yaml`，它是可继续编辑的源文件。下次在这个文件夹打开终端，再运行 `isotopo studio website.yaml` 即可。需要把源码和独立布局状态打包为便携项目时，按 [Studio 使用指南](/zh/guides/studio) 的项目工作流操作。
 
 结束后，在终端按 **Ctrl+C** 停止本地编辑器；保存的文件仍然保留。下次修改后需要重新导出 SVG，旧图片不会自动更新。
 
