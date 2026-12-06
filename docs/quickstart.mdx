@@ -1,16 +1,41 @@
 ---
 title: "Describe it. See it. Keep refining."
 sidebarTitle: "Quickstart"
-description: "Connect your coding agent once. Describe an architecture, get a diagram, and keep improving it through conversation or local Studio."
+description: "Install iso-topology, connect your coding agent, and describe your first diagram. Keep improving it through conversation or local Studio."
 ---
 
 **Tell your agent what to draw. iso-topology gives it the tools to create the diagram and keep it editable.** You do not need to write YAML, choose coordinates, or learn rendering commands.
 
-Use your existing **agent with local tool access**—Codex, Claude Code, Cursor, Gemini CLI, Copilot, or another harness. Your agent uses its existing model account; iso-topology has no separate AI account or API key. Normal client tool approvals still apply.
+## 1. Install and connect your agent
 
-## 1. Connect once
+Open a terminal in your project folder. Choose your operating system and run the installation commands below. Already installed? [Connect your agent](#connect-your-agent).
 
-After installing iso-topology, run **one command** for your client:
+{/* distribution:start */}
+<Tabs>
+  <Tab title="macOS / Linux">
+```bash
+curl -fsSL https://github.com/NexusFox88/iso-topology/releases/download/v0.23.0/install.sh -o install-isotopo.sh
+sh install-isotopo.sh
+export PATH="$HOME/.local/bin:$PATH"
+isotopo version
+```
+  </Tab>
+  <Tab title="Windows PowerShell">
+```powershell
+Invoke-WebRequest https://github.com/NexusFox88/iso-topology/releases/download/v0.23.0/install.ps1 -OutFile install-isotopo.ps1
+./install-isotopo.ps1
+$env:Path = "$env:LOCALAPPDATA\iso-topology\bin;$env:Path"
+isotopo version
+```
+  </Tab>
+</Tabs>
+{/* distribution:end */}
+
+The last command displays the installed version. [Installation details and alternatives](/getting-started/01-install).
+
+### Connect your agent
+
+Keep using the same terminal. Choose the client you already use and run its setup command:
 
 <Tabs>
   <Tab title="Codex">
@@ -42,33 +67,11 @@ The first command lists integrations; the second prints local stdio MCP configur
   </Tab>
 </Tabs>
 
+Your agent uses its existing model account; iso-topology has no separate AI account or API key. The agent needs local tool access.
+
 Automatic setup checks the renderer and registers an absolute executable path. Generic setup prints configuration for import. Start a **new agent session in your project folder**, check MCP status, and approve tools if asked. No separate skill installation is required.
 
 [All integrations and clients without MCP](/agent/clients): Copilot / VS Code, OpenCode, Kiro, Antigravity, Claude Desktop, Roo Code, Cline and Windsurf.
-
-<Accordion title="First time? Install iso-topology">
-{/* distribution:start */}
-<Tabs>
-  <Tab title="macOS / Linux">
-```bash
-curl -fsSL https://github.com/NexusFox88/iso-topology/releases/download/v0.23.0/install.sh -o install-isotopo.sh
-sh install-isotopo.sh
-export PATH="$HOME/.local/bin:$PATH"
-isotopo version
-```
-  </Tab>
-  <Tab title="Windows PowerShell">
-```powershell
-Invoke-WebRequest https://github.com/NexusFox88/iso-topology/releases/download/v0.23.0/install.ps1 -OutFile install-isotopo.ps1
-./install-isotopo.ps1
-$env:Path = "$env:LOCALAPPDATA\iso-topology\bin;$env:Path"
-isotopo version
-```
-  </Tab>
-</Tabs>
-{/* distribution:end */}
-Keep using this terminal, then run the setup command above. [Installation details and alternatives](/getting-started/01-install).
-</Accordion>
 
 ## 2. Say what you want to see
 

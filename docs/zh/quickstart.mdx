@@ -1,16 +1,41 @@
 ---
 title: "说出架构，看见图，再接着改"
 sidebarTitle: "快速开始"
-description: "一次接入你正在用的 Agent。用自然语言出图，继续对话修改，需要时打开本地 Studio 微调。"
+description: "安装 iso-topology，接入你正在用的 Agent，用自然语言得到第一张图，再通过对话或本地 Studio 继续修改。"
 ---
 
 **你描述想画什么，Agent 用 iso-topology 出图并保留可编辑项目。** 不用手写 YAML、计算坐标，也不用先学渲染命令。
 
-沿用你已经在用、具备本地工具权限的 **Agent**：Codex、Claude Code、Cursor、Gemini CLI、Copilot，或其他 harness。沿用 Agent 现有的模型账号，iso-topology 不需要另一份 AI 账号或 API Key；客户端正常的工具授权仍需按提示完成。
+## 1. 安装并接入 Agent
 
-## 1. 一次接入
+在项目文件夹中打开终端，选择你的操作系统，运行下面的安装命令。已经安装？[直接接入 Agent](#接入你的-agent)。
 
-安装 iso-topology 后，按你使用的客户端运行**一条命令**：
+{/* distribution:start */}
+<Tabs>
+  <Tab title="macOS / Linux">
+```bash
+curl -fsSL https://github.com/NexusFox88/iso-topology/releases/download/v0.23.0/install.sh -o install-isotopo.sh
+sh install-isotopo.sh
+export PATH="$HOME/.local/bin:$PATH"
+isotopo version
+```
+  </Tab>
+  <Tab title="Windows PowerShell">
+```powershell
+Invoke-WebRequest https://github.com/NexusFox88/iso-topology/releases/download/v0.23.0/install.ps1 -OutFile install-isotopo.ps1
+./install-isotopo.ps1
+$env:Path = "$env:LOCALAPPDATA\iso-topology\bin;$env:Path"
+isotopo version
+```
+  </Tab>
+</Tabs>
+{/* distribution:end */}
+
+最后一条命令会显示已安装的版本。[其他安装方式与说明](/zh/getting-started/01-install)。
+
+### 接入你的 Agent
+
+继续在同一个终端，选择你正在使用的客户端，运行对应的接入命令：
 
 <Tabs>
   <Tab title="Codex">
@@ -42,33 +67,11 @@ isotopo setup generic
   </Tab>
 </Tabs>
 
+沿用 Agent 现有的模型账号，iso-topology 不需要另一份 AI 账号或 API Key。Agent 需要具备本地工具权限。
+
 自动接入会检查渲染器并注册可执行文件的绝对路径；通用方式输出配置供你导入。在项目文件夹中**新开 Agent 会话**，检查 MCP 状态，按提示允许本地工具。无需额外安装 Skill。
 
 [所有接入方式与不支持 MCP 的 Agent](/zh/guides/agent-clients)：Copilot / VS Code、OpenCode、Kiro、Antigravity、Claude Desktop、Roo Code、Cline、Windsurf。
-
-<Accordion title="还没安装 iso-topology？展开安装命令">
-{/* distribution:start */}
-<Tabs>
-  <Tab title="macOS / Linux">
-```bash
-curl -fsSL https://github.com/NexusFox88/iso-topology/releases/download/v0.23.0/install.sh -o install-isotopo.sh
-sh install-isotopo.sh
-export PATH="$HOME/.local/bin:$PATH"
-isotopo version
-```
-  </Tab>
-  <Tab title="Windows PowerShell">
-```powershell
-Invoke-WebRequest https://github.com/NexusFox88/iso-topology/releases/download/v0.23.0/install.ps1 -OutFile install-isotopo.ps1
-./install-isotopo.ps1
-$env:Path = "$env:LOCALAPPDATA\iso-topology\bin;$env:Path"
-isotopo version
-```
-  </Tab>
-</Tabs>
-{/* distribution:end */}
-继续在这个终端执行上面的接入命令。[其他安装方式与说明](/zh/getting-started/01-install)。
-</Accordion>
 
 ## 2. 说出你想看的图
 
