@@ -1,51 +1,91 @@
 ---
-title: "画出你的第一张架构图"
+title: "在本地画出第一张图"
 sidebarTitle: "快速开始"
-description: "打开现成图，修改一个名称，下载 SVG 和可继续编辑的项目。无需安装或注册。"
+description: "安装 iso-topology，在本地 Studio 打开示例、修改名称并导出图片。无需账号或 API Key。"
 ---
 
-从 **Client → API → Database** 开始。你将修改一个服务名称，下载图片，再保存一个下次能继续编辑的项目。无需终端、AI 助手，也不用先学习图表语言。
+iso-topology 在你的电脑上绘制架构图。画图无需注册账号、配置 API Key，也不需要先部署任何应用。
 
-## 1. 打开示例
+本教程带你在本地可视化编辑器 **Studio** 中打开一张网站示意图，修改名称并导出 SVG。图中的 **Visitor（访客）**、**Website（网站）**、**Content library（内容库）** 只是示例对象，不需要安装或搭建这些服务。
 
-[打开三个组件的服务架构图 →](https://nexusfox88.github.io/iso-topology/?example=service&task=readme)
+## 1. 安装
 
-把本教程和在线画布分别打开，方便对照。第一次访问时，等待 **Loading the local drawing engine…**（正在加载绘图引擎）结束。画布会显示 **Client、API、Database** 三个相连的组件。整个过程在浏览器中完成，无需安装或登录。
+新建一个存放本次示例的文件夹，在这个文件夹中打开终端。选择你的操作系统，执行下面的命令。安装时需要联网；完成后，本例的绘图和编辑都在本地运行。
 
-## 2. 做一次修改
+{/* distribution:start */}
+<Tabs>
+  <Tab title="macOS / Linux">
+```bash
+curl -fsSL https://github.com/NexusFox88/iso-topology/releases/download/v0.22.1/install.sh -o install-isotopo.sh
+sh install-isotopo.sh
+export PATH="$HOME/.local/bin:$PATH"
+isotopo version
+```
+  </Tab>
+  <Tab title="Windows PowerShell">
+```powershell
+Invoke-WebRequest https://github.com/NexusFox88/iso-topology/releases/download/v0.22.1/install.ps1 -OutFile install-isotopo.ps1
+./install-isotopo.ps1
+$env:Path = "$env:LOCALAPPDATA\iso-topology\bin;$env:Path"
+isotopo version
+```
+  </Tab>
+</Tabs>
+{/* distribution:end */}
 
-在 **Components**（组件）面板中：
+最后一条命令应打印安装版本。保留这个终端，继续下面的步骤。上述 PATH 设置只作用于当前终端；永久设置和其他安装方式见[安装文档](/zh/getting-started/01-install)。如果 Windows 策略阻止运行下载脚本，请按该页面的说明手动安装发行包。
 
-1. 在 **Component** 下拉框中选择 **API · api**。
-2. 把 **Label**（显示名称）中的 **API** 改成 **Public API**。
-3. 点击 **Apply label**（应用名称）。
+## 2. 保存示例文件
 
-确认画布上出现 **Public API**，它与 Client、Database 的连线仍然存在。到这里，你已经完成第一次架构图修改；这一步不用打开 YAML 源码面板。
+在同一个文件夹中新建纯文本文件 **website.yaml**，复制下面的完整内容。注意文件名不要变成 `website.yaml.txt`。直接复制即可，开始使用编辑器前不用先学习 YAML。
 
-## 3. 下载并保存
+```yaml website.yaml
+nodes:
+  scene:
+    shape: composite
+    layout: {mode: auto, gap: 2.5}
+    parts:
+      - {id: visitor, shape: rectangle, label: Visitor, geom: {w: 120, d: 90, h: 28}}
+      - {id: website, shape: rectangle, label: Website, geom: {w: 120, d: 90, h: 28}}
+      - {id: content, shape: cylinder, label: Content library, geom: {w: 90, d: 90, h: 50}}
+    connectors:
+      - {from: visitor, to: website, routing: orthogonal, arrow: triangle}
+      - {from: website, to: content, routing: orthogonal, arrow: triangle}
 
-在预览图下方点击 **Download SVG ↓**（下载 SVG）。打开下载的 `architecture.svg`，确认图片包含 **Public API**。SVG 就是可以放进文档的图片。
+```
 
-然后向下找到 **YAML source**（YAML 源码），点击 **Save project ↓**（保存项目）。保留下载的 `architecture.isotopo.json`：它同时保存可编辑源码和布局，方便下次接着修改。你不需要手动阅读或修改这个文件。
+## 3. 打开本地 Studio
 
-<Note>
-  在线画布不会直接把文件写进你的代码仓库。离开前请下载保存；再次修改后，需要重新导出图片和项目。预览仍在生成或源码无效时，导出暂不可用。
-</Note>
+回到终端，运行：
 
-## 4. 验证下次还能继续
+```bash
+isotopo studio website.yaml
+```
 
-在 **YAML source** 下点击 **Open file**（打开文件），选择刚保存的 `architecture.isotopo.json`。确认 **Public API** 和保存的布局重新出现。下次编辑时，打开这个项目文件即可。
+在浏览器中打开**终端打印的 URL**。地址以 `http://localhost:` 开头，访问的是你电脑上运行的编辑器。编辑期间请保持终端运行。
 
-**Save editable YAML ↓** 是另一种源码导出，适合文本编辑、Git 管理或交给 Agent。YAML 保留架构，项目文件还保留布局状态。只保存 SVG 图片，无法恢复可编辑项目。
+画布中应出现三个相连的对象：**访客 → 网站 → 内容库**，对应英文名称 **Visitor、Website、Content library**。如果命令提示找不到文件，检查终端是否位于 `website.yaml` 所在文件夹。
 
-## 接下来按需要选择
+## 4. 修改一个名称
 
-- **把图片放进 README：**[了解图片引用和源码保存（英文）](/getting-started/05-publishing#3-add-the-diagram-to-your-readme)。
-- **使用完整的本地编辑器：**先用[原生安装器安装 iso-topology](/zh/getting-started/01-install)，然后在准备存放图的目录运行 `isotopo studio`。目录中没有 `architecture.yaml` 时会创建可编辑示例；打开终端打印的 URL 即可。拖动节点、编辑连线和保存方式见 [Studio 使用指南](/zh/guides/studio)。
-- **直接向 Agent 描述架构：**[配置 Agent 接入](/zh/getting-started/00-onboarding)。这是可选路径，上述步骤不调用模型。
-- **编写图源并用终端出图：**继续 [D2 / CLI 教程](/zh/guides/cli-quickstart)。
+点击图中的 **Website**。在 **Properties（属性）** 中，将 **Display name（显示名称）** 改为 **My website**，按 Enter。确认画布中的名称随即更新。也可以直接拖动节点调整位置；需要恢复时使用 Undo（撤销）。
 
-在线画布支持最多 40 个节点、2 MiB 的 YAML 场景。它与本地 Studio 的控件不同；需要完整画布编辑操作时，使用 Studio。
+有效编辑会自动保存到 `website.yaml`。关闭前确认顶部显示 **Auto-saved to file（已自动保存到文件）**。如果保存失败，保持编辑器打开并使用重试操作。
+
+## 5. 导出图片，下次继续编辑
+
+打开 **Export → SVG（导出 → SVG）**，保存下载的图片，再打开它确认包含 **My website**。这张图片可以放入文档、演示稿或 README。
+
+同时保留 `website.yaml`，它是可继续编辑的源文件。下次在这个文件夹打开终端，再运行 `isotopo studio website.yaml` 即可。**Export → Project（导出 → 项目）** 还能下载包含源码和布局状态的便携项目，详见 [Studio 使用指南](/zh/guides/studio)。
+
+结束后，在终端按 **Ctrl+C** 停止本地编辑器；保存的文件仍然保留。下次修改后需要重新导出 SVG，旧图片不会自动更新。
+
+## 接下来
+
+- [使用 Studio 的节点、连线和画布控件](/zh/guides/studio)。
+- [让 Agent 创建和修改图](/zh/getting-started/00-onboarding)：可选步骤，本教程不调用模型。
+- [编写 D2 并从命令行出图](/zh/guides/cli-quickstart)。
+- [查看架构图示例（英文）](/gallery)。
 
 [English](/quickstart)
 

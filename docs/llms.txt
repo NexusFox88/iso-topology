@@ -54,7 +54,7 @@
 - [Style labels, icons, and themes](https://iso-topology.mintlify.site/guides/styling.md): Create a coherent diagram with a shared palette, reusable presets, and readable labels.
 - [Troubleshooting](https://iso-topology.mintlify.site/guides/troubleshooting.md): Resolve installation, rendering, validation, and output-quality issues.
 - [Editable architecture diagrams as code](https://iso-topology.mintlify.site/index.md): Create editable isometric and top-down architecture diagrams from D2, YAML or JSON. Try in your browser, use local Studio, or connect an agent.
-- [Create your first architecture diagram](https://iso-topology.mintlify.site/quickstart.md): Open a ready-made diagram, change a label, and download an SVG and an editable project. No installation or account required.
+- [Create your first diagram locally](https://iso-topology.mintlify.site/quickstart.md): Install iso-topology, open a small example in local Studio, edit it, and export an image. No account or API key required.
 - [Go library and APIs](https://iso-topology.mintlify.site/reference/api.md): Parse, render, validate, and edit diagrams through the programmable interfaces.
 - [CLI reference](https://iso-topology.mintlify.site/reference/cli.md): Commands, flags, output files, and exit codes for isotopo.
 - [Render results and diagnostic scopes](https://iso-topology.mintlify.site/reference/diagnostics.md): Detailed contracts for emitted scene geometry, label measurements, route clearance, and conservative repair.
@@ -79,4 +79,4 @@
 - [在 Studio 中编辑与保存](https://iso-topology.mintlify.site/zh/guides/studio.md): 理解本地 Studio 的源码同步、自动保存、节点拖拽和静态导出。
 - [常见问题与排错](https://iso-topology.mintlify.site/zh/guides/troubleshooting.md): 解决命令找不到、版本不一致、布局遮挡、自动保存和导出失败。
 - [开源架构图工具，让 Agent 与你持续编辑](https://iso-topology.mintlify.site/zh/index.md): 将 D2、YAML 或 JSON 转为可编辑的等距与俯视架构图。在浏览器试用，连接 Agent，或使用本地 Studio。
-- [画出你的第一张架构图](https://iso-topology.mintlify.site/zh/quickstart.md): 打开现成图，修改一个名称，下载 SVG 和可继续编辑的项目。无需安装或注册。
+- [在本地画出第一张图](https://iso-topology.mintlify.site/zh/quickstart.md): 安装 iso-topology，在本地 Studio 打开示例、修改名称并导出图片。无需账号或 API Key。

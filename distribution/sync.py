@@ -118,5 +118,26 @@ Choose your client and installation scope in the installer. To pin the skill to 
 
 The bundle contains the same release's native stdio server for macOS, Linux and Windows on amd64/arm64. A compatible host supplies Node 18+. No Go toolchain or executable download at startup is required. Verify the bundle checksum before importing. The release pipeline verifies the unpacked manifest command and publishes matching Registry metadata; this does not certify installation in every desktop host or inclusion in its curated directory.
 ''')
+# Quickstart keeps installation self-contained and version-matched.
+for file in ['docs/quickstart.mdx', 'docs/zh/quickstart.mdx']:
+ block(file,f'''<Tabs>
+  <Tab title="macOS / Linux">
+```bash
+curl -fsSL {base}/install.sh -o install-isotopo.sh
+sh install-isotopo.sh
+export PATH="$HOME/.local/bin:$PATH"
+isotopo version
+```
+  </Tab>
+  <Tab title="Windows PowerShell">
+```powershell
+Invoke-WebRequest {base}/install.ps1 -OutFile install-isotopo.ps1
+./install-isotopo.ps1
+$env:Path = "$env:LOCALAPPDATA\\iso-topology\\bin;$env:Path"
+isotopo version
+```
+  </Tab>
+</Tabs>
+''')
 if failed:raise SystemExit('Distribution drift: '+', '.join(failed)+'; run python3 distribution/sync.py')
 print('Distribution version and onboarding blocks synchronized:',v)
