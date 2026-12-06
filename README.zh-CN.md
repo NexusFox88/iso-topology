@@ -7,12 +7,11 @@
 
 <h1 align="center">说出你的架构。<br>让 Agent 画出来。</h1>
 
-<p align="center">开源架构图工具，图源随代码维护。<br>等距或俯视，让 Agent 与你继续编辑。</p>
+<p align="center">给现有 Agent 一段提示词，完成安装并看到架构图。<br>接着对话修改，或打开 Studio 微调。</p>
 
 <p align="center">
-  <a href="https://iso-topology.mintlify.site/zh/quickstart"><strong>自然语言快速开始</strong></a> ·
-  <a href="https://iso-topology.mintlify.site/zh/getting-started/00-onboarding">从 AI Agent 开始</a> ·
-  <a href="https://iso-topology.mintlify.site/zh/guides/cli-quickstart">使用命令行</a> ·
+  <a href="#让-agent-安装并出图"><strong>复制安装出图提示词</strong></a> ·
+  <a href="https://iso-topology.mintlify.site/zh/quickstart#first-time-install-iso-topology">手动安装与接入</a> ·
   <a href="https://iso-topology.mintlify.site/gallery">浏览案例</a> ·
   <a href="README.md">English</a>
 </p>
@@ -21,46 +20,47 @@
 
 <p align="center"><sub>ClickHouse 分析架构 · 由 iso-topology 渲染 · <a href="samples/topology/clickhouse-hub/input.yaml">完整源码</a></sub></p>
 
-**iso-topology 给你的 Agent 一套本地架构图工具：描述需求，看到图，接着对话修改。**
-Agent 负责图源、布局和检查；你可随时打开 Studio 微调，再让 Agent 沿着保存的成果继续。
-等距与俯视 SVG、可编辑项目留在本地，便于随代码维护。
+**iso-topology 是为现有 Coding Agent 提供本地绘图能力的开源架构图工具。** Agent 完成安装、创建图源并出图；你描述需求，看到图，再接着改。可编辑项目和 SVG 留在本地，便于随代码维护。
 
-- **源码属于你。** 文本文件、本地 SVG 渲染，以及可在 Git 中审查的修改。
-- **Agent 能检查自己的结果。** 查询能力、读取结构化诊断、修复源码、查看整图和局部预览。
-- **细节可以继续打磨。** 自动布局生成初稿，分组、主题、路由和可视化编辑完成后续调整。
+## 让 Agent 安装并出图
 
-[观看 65 秒图源交接演示](https://iso-topology.mintlify.site/zh/guides/edit-ai-generated-diagrams)：实际 Agent 运行与浏览器截图，附四个阶段的 YAML 下载。
+在本地项目或放图的文件夹里，把下面这段发到 **Agent 的聊天框**。它需要能运行本地命令和保存文件；你可以替换其中的架构需求。
 
-## 一句需求，看到图，再接着改
-
-先安装[原生 CLI 与 MCP 服务](https://iso-topology.mintlify.site/zh/getting-started/01-install)，再用一条命令接入你现有的 Agent：
-
-```bash
-isotopo setup codex       # 或：isotopo setup claude-code
+```text
+请在这台电脑上安装 iso-topology，并用它帮我画一张知识库问答架构图：
+文档导入、分块、向量索引；用户提问后检索相关内容，生成带引用的回答。
+官方安装说明：https://iso-topology.mintlify.site/getting-started/01-install
+请你完成安装检查、绘图和检查结果，把图片与可编辑项目保存在当前文件夹，
+给我能直接打开的图片链接。不要只返回安装说明或源码。
 ```
 
-在项目里开启新的 Agent 会话，直接说：
+**你应得到可打开的图片链接和可编辑项目。** 无需先配置 MCP 或手写 YAML；第一张图可以由 Agent 直接调用 CLI 完成。沿用现有 Agent 的模型账号，按客户端提示允许本地操作即可。例子中的组件只是画图对象，无需部署。
 
-> 用 isotopo 画一张知识库问答架构图：文档导入、分块、向量索引，用户提问后检索相关内容，生成带引用的回答。让我看到图，并在这里保存可编辑项目。
+[完整快速开始](https://iso-topology.mintlify.site/zh/quickstart) · [希望自己安装？](https://iso-topology.mintlify.site/zh/quickstart#first-time-install-iso-topology)
 
-然后接着说：
+## 在同一个项目上继续改
 
-> 加一个回答缓存，保留已有组件，更新刚才的图。
+在同一段对话里接着说：
 
-Agent 负责创建图源、调用渲染器，交付图片和可编辑项目。你不用写 YAML 或计算坐标。想亲手微调时，让它打开本地 Studio；调完后，让 Agent 重新读取保存的项目再继续。
+> 加一个回答缓存，画清楚缓存命中时如何跳过检索。保留已有组件，更新刚才保存的图。
 
-沿用现有 Agent 的模型账号；iso-topology 不要求另一份模型 API Key。按客户端提示允许工具即可。[完整快速开始](https://iso-topology.mintlify.site/zh/quickstart)。
+想亲手微调时：
 
-## 沿用你正在使用的 Agent
+> 把这张图在本地 Studio 打开，我想自己微调一下。
 
-`setup` 还提供 Cursor、Gemini CLI、Copilot / VS Code、OpenCode、Kiro、Antigravity、Claude Desktop、Roo Code、Cline 和 Windsurf 的接入方式。查看全部选项，或直接生成不预设客户端的配置：
+打开 Agent 返回的本地链接，拖节点、改名称或调整连线。等待 **Auto-saved to file（已自动保存）** 后，回到 Agent：
 
-```bash
-isotopo setup --list
-isotopo setup generic
-```
+> 重新读取 Studio 刚保存的项目。保留我改的名称和位置，再补一个可观测性组件，更新图片。
 
-支持本地 stdio MCP 的客户端可导入配置；只有终端工具的 Agent 可直接调用 CLI。[完整接入说明](https://iso-topology.mintlify.site/zh/guides/agent-clients)。
+[观看 65 秒图源交接演示](https://iso-topology.mintlify.site/zh/guides/edit-ai-generated-diagrams)：实际 Agent 运行与浏览器截图，附四个阶段的图源下载。
+
+## 手动安装与接入
+
+不想让 Agent 安装？打开 **[手动安装与接入](https://iso-topology.mintlify.site/zh/quickstart#first-time-install-iso-topology)**，先运行 macOS / Linux 或 Windows 安装命令，再连接你现有的 Agent。原生安装无需 Go。
+
+- **沿用现有客户端：** Codex、Claude Code、Cursor、Gemini CLI 等都有接入说明；也提供不预设客户端的通用本地 MCP 配置，以及无需 MCP 的 CLI 路径。[全部接入方式](https://iso-topology.mintlify.site/zh/guides/agent-clients)。
+- **选择其他安装方式：** [原生压缩包、版本固定的 npx 包与 Go 安装](https://iso-topology.mintlify.site/zh/getting-started/01-install)。
+- **只想使用 Studio：** 安装后运行 `isotopo studio`。它只在当前目录缺少 `architecture.yaml` 时创建示例，不覆盖已有文件。
 
 ## 也可以从五行代码开始
 
@@ -74,7 +74,7 @@ user -> api: HTTPS
 api -> db: query
 ```
 
-安装上面的 CLI 后运行：
+通过上面的手动入口安装 CLI 后运行：
 
 ```bash
 isotopo render scene.d2 ./out
@@ -147,7 +147,3 @@ Agent 接手前应重新读取已保存的文件。
 [开发指南](CONTRIBUTING.md) · [报告问题](https://github.com/NexusFox88/iso-topology/issues) · [中文文档](https://iso-topology.mintlify.site/zh)
 
 Apache-2.0 · [许可证](LICENSE)。第三方素材与品牌标识遵守各自适用条款。
-
-## 安装与启动
-
-[原生安装器与 npx 入口](https://iso-topology.mintlify.site/zh/getting-started/01-install)无需 Go 或模型 API Key。安装后运行 `isotopo doctor` 自检，运行 `isotopo studio` 打开本地编辑器；已有架构文件不会被覆盖。

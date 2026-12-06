@@ -5865,15 +5865,15 @@ For the remaining 20%, file an issue with:
 ## Editable architecture diagrams as code
 Source: https://iso-topology.mintlify.site/
 
-Describe your architecture to your coding agent. Get an editable diagram, keep revising it through conversation, and refine in local Studio.
+Give your existing coding agent one prompt to install iso-topology and draw. Keep iterating in chat or fine-tune in Studio. Manual installation is also available.
 
 <div className="iso-home" data-home-path="/" lang="en">
   <section className="iso-hero" aria-labelledby="iso-home-title">
     <div className="iso-hero-copy">
       <p className="iso-eyebrow">OPEN-SOURCE ARCHITECTURE DIAGRAMS / APACHE-2.0</p>
       <h1 id="iso-home-title">Describe your system.<br />Let your agent draw it.</h1>
-      <p className="iso-description">Get a diagram from a conversation. Ask for the next change without starting over. When you want a hands-on adjustment, open the same project in Studio.</p>
-      <div className="iso-actions"><a className="iso-primary" href="/quickstart">Connect your agent<span aria-hidden="true">↗</span></a><a className="iso-secondary" href="/gallery">Explore examples<span aria-hidden="true">→</span></a></div>
+      <p className="iso-description">Give your coding agent one prompt. It installs iso-topology, draws your architecture, and saves a project. Keep iterating in chat, or fine-tune in Studio.</p>
+      <div className="iso-actions"><a className="iso-primary" href="#start-with-your-agent">Get the install-and-draw prompt<span aria-hidden="true">↗</span></a><a className="iso-secondary" href="/quickstart#first-time-install-iso-topology">Install manually<span aria-hidden="true">→</span></a></div>
       <p className="iso-proof">Your existing agent. Local rendering. An editable project.</p>
     </div>
     <div className="iso-hero-figure" role="group" aria-label="Architecture example">
@@ -5882,13 +5882,31 @@ Describe your architecture to your coding agent. Get an editable diagram, keep r
       <div className="iso-figure-caption"><span>product-workflow.yaml</span><a href="/assets/product-workflow.yaml">Download source ↓</a></div>
     </div>
   </section>
-  <div className="iso-format-strip"><span>DESCRIBE → SEE → REFINE</span><span>Natural language <span aria-hidden="true">/</span> Saved project</span><span className="iso-strip-end">Local rendering · Isometric & top-down</span></div>
+  <div className="iso-format-strip"><span>ONE PROMPT → INSTALL & DRAW → REFINE</span><span>Natural language <span aria-hidden="true">/</span> Saved project</span><span className="iso-strip-end">Local rendering · Isometric & top-down</span></div>
+  <section id="start-with-your-agent" className="iso-section iso-start" aria-labelledby="iso-start-title">
+    <div className="iso-start-copy"><p className="iso-eyebrow">START HERE</p><h2 id="iso-start-title">Send this to your agent.</h2><p>Start in a local project and replace the architecture with your own. Your agent needs access to local commands and files.</p><div className="iso-start-links"><a href="/quickstart#first-time-install-iso-topology">Install and connect manually →</a><a href="/quickstart">Complete quickstart →</a></div></div>
+    <div className="iso-start-prompt">
+
+```text wrap
+Install iso-topology on this computer and use it to draw a document
+Q&A system: import documents, chunk and index them; retrieve relevant
+content for a user's question and produce an answer with citations.
+Official installation guide:
+https://iso-topology.mintlify.site/getting-started/01-install
+Complete the installation checks, draw and inspect the result, and
+save the image and editable project in this folder. Give me an image
+link I can open. Do not stop at installation instructions or source code.
+```
+
+      <p className="iso-proof">Get an image you can open and an editable project. No YAML to write. Follow your client’s normal local-tool approvals.</p>
+    </div>
+  </section>
   <section className="iso-section" aria-labelledby="iso-workflow-title">
-    <div className="iso-section-heading"><p className="iso-eyebrow">WORKFLOW</p><h2 id="iso-workflow-title">One source. Every revision.</h2><p>A diagram that stays useful long after the first draft.</p></div>
+    <div className="iso-section-heading"><p className="iso-eyebrow">WORKFLOW</p><h2 id="iso-workflow-title">See it. Change it. Keep going.</h2><p>Conversation and hands-on editing share the same project.</p></div>
     <div className="iso-workflow-grid">
-    <a className="iso-workflow-item" href="/quickstart"><span className="iso-index">01</span><h3>Describe the system</h3><p>Tell your agent what belongs in the diagram. It creates the source, renders it, and returns an image you can open.</p><span className="iso-text-link">Get your first diagram <span aria-hidden="true">↗</span></span></a>
-    <a className="iso-workflow-item" href="/getting-started/00-onboarding"><span className="iso-index">02</span><h3>Keep the conversation going</h3><p>Add a cache, rename a service, or change the emphasis. Your agent reads the saved project and updates the diagram.</p><span className="iso-text-link">Make the next change <span aria-hidden="true">↗</span></span></a>
-    <a className="iso-workflow-item" href="/getting-started/05-publishing#keep-a-readme-diagram-current-with-ci"><span className="iso-index">03</span><h3>Keep it in the project</h3><p>Publish the SVG, commit the source, and start the next change from the current version.</p><span className="iso-text-link">See the CI workflow <span aria-hidden="true">↗</span></span></a>
+    <a className="iso-workflow-item" href="#start-with-your-agent"><span className="iso-index">01</span><h3>Install and see the diagram</h3><p>One request asks your agent to install the tool, draw, and inspect the result. You get an image and an editable project.</p><span className="iso-text-link">Get the prompt <span aria-hidden="true">↗</span></span></a>
+    <a className="iso-workflow-item" href="/quickstart#keep-refining-through-conversation"><span className="iso-index">02</span><h3>Keep the conversation going</h3><p>“Add an answer cache. Keep the existing components.” Your agent reads the saved project and updates the same diagram.</p><span className="iso-text-link">Make the next change <span aria-hidden="true">↗</span></span></a>
+    <a className="iso-workflow-item" href="/quickstart#fine-tune-in-studio"><span className="iso-index">03</span><h3>Fine-tune in Studio</h3><p>“Open this diagram in local Studio.” Move nodes, edit names, and adjust connections. Save, then have your agent continue from your edits.</p><span className="iso-text-link">Open Studio <span aria-hidden="true">↗</span></span></a>
     </div>
   </section>
   <section className="iso-section" aria-labelledby="iso-examples-title">
@@ -10106,15 +10124,15 @@ validate 的退出码 0 表示无问题，2 表示警告，3 表示错误。rend
 ## 开源架构图工具，让 Agent 与你持续编辑
 Source: https://iso-topology.mintlify.site/zh
 
-描述架构，让你现有的 Agent 出图并持续修改；想亲手调整时，在本地 Studio 打开同一个项目。
+给已有 Coding Agent 一段提示词，完成 iso-topology 安装并看到架构图；继续对话迭代，或在 Studio 微调。也可手动安装。
 
 <div className="iso-home" data-home-path="/zh" lang="zh">
   <section className="iso-hero" aria-labelledby="iso-home-title">
     <div className="iso-hero-copy">
       <p className="iso-eyebrow">开源架构图工具 / APACHE-2.0</p>
       <h1 id="iso-home-title">说出你的架构，<br />让 Agent 画出来。</h1>
-      <p className="iso-description">一句需求，看到架构图。接着对话修改，不必从头再来。想亲手调时，在 Studio 打开同一个项目。</p>
-      <div className="iso-actions"><a className="iso-primary" href="/zh/quickstart">接入你的 Agent<span aria-hidden="true">↗</span></a><a className="iso-secondary" href="/gallery">浏览示例<span aria-hidden="true">→</span></a></div>
+      <p className="iso-description">把一段提示词交给现有 Coding Agent，它完成安装、绘图并保存项目。之后继续对话修改，或在 Studio 中亲手微调。</p>
+      <div className="iso-actions"><a className="iso-primary" href="#start-with-your-agent">获取安装出图提示词<span aria-hidden="true">↗</span></a><a className="iso-secondary" href="/zh/quickstart#first-time-install-iso-topology">手动安装<span aria-hidden="true">→</span></a></div>
       <p className="iso-proof">沿用你的 Agent · 本地出图 · 项目可继续编辑</p>
     </div>
     <div className="iso-hero-figure" role="group" aria-label="Architecture example">
@@ -10123,13 +10141,28 @@ Source: https://iso-topology.mintlify.site/zh
       <div className="iso-figure-caption"><span>product-workflow.yaml</span><a href="/assets/product-workflow.yaml">下载图源 ↓</a></div>
     </div>
   </section>
-  <div className="iso-format-strip"><span>描述需求 → 看到图 → 接着改</span><span>自然语言 <span aria-hidden="true">/</span> 可编辑项目</span><span className="iso-strip-end">本地渲染 · 等距与俯视</span></div>
+  <div className="iso-format-strip"><span>一段提示词 → 安装出图 → 持续修改</span><span>自然语言 <span aria-hidden="true">/</span> 可编辑项目</span><span className="iso-strip-end">本地渲染 · 等距与俯视</span></div>
+  <section id="start-with-your-agent" className="iso-section iso-start" aria-labelledby="iso-start-title">
+    <div className="iso-start-copy"><p className="iso-eyebrow">从这里开始</p><h2 id="iso-start-title">把这段发给你的 Agent。</h2><p>在本地项目里开始，换成你自己的架构需求。Agent 需要能运行命令和保存文件。</p><div className="iso-start-links"><a href="/zh/quickstart#first-time-install-iso-topology">手动安装与接入 →</a><a href="/zh/quickstart">完整快速开始 →</a></div></div>
+    <div className="iso-start-prompt">
+
+```text wrap
+请在这台电脑上安装 iso-topology，并用它帮我画一张知识库问答架构图：
+文档导入、分块、向量索引；用户提问后检索相关内容，生成带引用的回答。
+官方安装说明：https://iso-topology.mintlify.site/getting-started/01-install
+请你完成安装检查、绘图和检查结果，把图片与可编辑项目保存在当前文件夹，
+给我能直接打开的图片链接。不要只返回安装说明或源码。
+```
+
+      <p className="iso-proof">得到可打开的图片与可编辑项目，无需手写 YAML。按客户端提示允许本地操作即可。</p>
+    </div>
+  </section>
   <section className="iso-section" aria-labelledby="iso-workflow-title">
-    <div className="iso-section-heading"><p className="iso-eyebrow">工作流</p><h2 id="iso-workflow-title">一份图源，贯穿每次修改。</h2><p>让图与项目一起维护，而不是画完就结束。</p></div>
+    <div className="iso-section-heading"><p className="iso-eyebrow">工作流</p><h2 id="iso-workflow-title">看到图，然后接着改。</h2><p>对话与手动编辑，共用同一个项目。</p></div>
     <div className="iso-workflow-grid">
-    <a className="iso-workflow-item" href="/zh/quickstart"><span className="iso-index">01</span><h3>描述结构</h3><p>说清图里有哪些组件、如何关联。Agent 负责图源与出图，返回可以直接打开的图片。</p><span className="iso-text-link">得到第一张图 <span aria-hidden="true">↗</span></span></a>
-    <a className="iso-workflow-item" href="/zh/getting-started/00-onboarding"><span className="iso-index">02</span><h3>接着说怎么改</h3><p>加缓存、改名称、突出关键路径。Agent 读取最新项目，沿着已有成果继续修改。</p><span className="iso-text-link">连接 Agent <span aria-hidden="true">↗</span></span></a>
-    <a className="iso-workflow-item" href="/getting-started/05-publishing#keep-a-readme-diagram-current-with-ci"><span className="iso-index">03</span><h3>随代码演进</h3><p>将 SVG 放进文档，把图源交给 Git。架构变化时，从现有版本继续。</p><span className="iso-text-link">查看 CI 工作流 <span aria-hidden="true">↗</span></span></a>
+    <a className="iso-workflow-item" href="#start-with-your-agent"><span className="iso-index">01</span><h3>安装并看到图</h3><p>一段提示词，让 Agent 安装工具、绘图、检查结果。交付图片和可继续编辑的项目。</p><span className="iso-text-link">获取提示词 <span aria-hidden="true">↗</span></span></a>
+    <a className="iso-workflow-item" href="/zh/quickstart#继续对话修改"><span className="iso-index">02</span><h3>继续对话修改</h3><p>“加一个回答缓存，保留已有组件。”Agent 读取刚才的项目，更新同一张图。</p><span className="iso-text-link">继续迭代 <span aria-hidden="true">↗</span></span></a>
+    <a className="iso-workflow-item" href="/zh/quickstart#在-studio-中微调"><span className="iso-index">03</span><h3>在 Studio 中微调</h3><p>“在本地 Studio 打开这张图。”拖节点、改名称、调连线；保存后交回 Agent，沿着你的修改继续。</p><span className="iso-text-link">打开 Studio <span aria-hidden="true">↗</span></span></a>
     </div>
   </section>
   <section className="iso-section" aria-labelledby="iso-examples-title">
@@ -10141,7 +10174,7 @@ Source: https://iso-topology.mintlify.site/zh
     </div>
   </section>
   <section className="iso-reference"><div><p className="iso-eyebrow">CLI 与 MCP</p><h2>Agent 能发现、检查，再修改。</h2><p>Schema、可定位诊断与源码编辑工具，让 Agent 在清晰的接口约定下工作。</p></div><div className="iso-reference-links"><a href="/agent/workflow">Agent 工作流 <span>↗</span></a><a href="/agent/MCP">MCP 工具 <span>↗</span></a><a href="/llms.txt">文档索引 / llms.txt <span>↗</span></a></div></section>
-  <div className="iso-home-footer" role="contentinfo"><p>iso-topology <span>Apache-2.0</span></p><nav aria-label="产品资源"><a href="/zh/guides/open-source-architecture-diagram-tools">工具选型</a><a href="/zh/guides/architecture-diagrams-from-code">从代码到架构图</a><a href="/zh/guides/local-rendering-and-data">本地渲染与数据</a><a href="https://github.com/NexusFox88/iso-topology">GitHub ↗</a></nav><p className="iso-limits">SVG 在本地渲染；PNG 快照需要额外光栅化工具。Studio 为本地编辑器。 <a href="/concepts/features-and-limits">功能与边界 →</a></p></div>
+  <div className="iso-home-footer" role="contentinfo"><p>iso-topology <span>Apache-2.0</span></p><nav aria-label="产品资源"><a href="/zh/quickstart#first-time-install-iso-topology">手动安装</a><a href="/getting-started/05-publishing#keep-a-readme-diagram-current-with-ci">随代码持续出图</a><a href="/zh/guides/open-source-architecture-diagram-tools">工具选型</a><a href="/zh/guides/architecture-diagrams-from-code">从代码到架构图</a><a href="/zh/guides/local-rendering-and-data">本地渲染与数据</a><a href="https://github.com/NexusFox88/iso-topology">GitHub ↗</a></nav><p className="iso-limits">SVG 在本地渲染；PNG 快照需要额外光栅化工具。Studio 为本地编辑器。 <a href="/concepts/features-and-limits">功能与边界 →</a></p></div>
 </div>
 
 <link rel="alternate" hrefLang="en" href="https://iso-topology.mintlify.site/" />

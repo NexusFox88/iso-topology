@@ -120,3 +120,16 @@
 
 /* Allow resource labels to wrap even at 320px. */
 .iso-reference-links a{min-width:0;gap:12px;flex-wrap:wrap;overflow-wrap:anywhere}
+
+/* A usable prompt and a visible manual route, before the deeper walkthrough. */
+.iso-start{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:48px;scroll-margin-top:150px}
+.iso-start-copy>p:not(.iso-eyebrow){font-size:14px;line-height:1.8;color:var(--iso-muted)}
+.iso-start-links{display:flex;flex-direction:column;align-items:flex-start;gap:14px;margin-top:24px}
+.iso-start-links a{font-size:13px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--iso-line)}
+.iso-start-links a:hover{color:var(--iso-brand);text-decoration-color:currentColor}
+.iso-start-prompt{min-width:0}
+.iso-start-prompt .code-block{border-radius:4px}
+.iso-start-prompt [data-floating-buttons]{opacity:1;z-index:1}
+.iso-start-prompt pre{white-space:pre-wrap;overflow-wrap:anywhere;padding-right:52px}
+.iso-start-prompt .iso-proof{margin-top:14px}
+@media(max-width:760px){.iso-start{grid-template-columns:minmax(0,1fr);gap:24px}.iso-start-links{margin-top:18px}}
