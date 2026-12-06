@@ -1,7 +1,7 @@
 ---
 title: "Editable architecture diagrams as code"
 sidebarTitle: "Overview"
-description: "Describe your architecture to your coding agent. Get an editable diagram, keep revising it through conversation, and refine in local Studio."
+description: "Give your existing coding agent one prompt to install iso-topology and draw. Keep iterating in chat or fine-tune in Studio. Manual installation is also available."
 mode: "custom"
 ---
 
@@ -10,8 +10,8 @@ mode: "custom"
     <div className="iso-hero-copy">
       <p className="iso-eyebrow">OPEN-SOURCE ARCHITECTURE DIAGRAMS / APACHE-2.0</p>
       <h1 id="iso-home-title">Describe your system.<br />Let your agent draw it.</h1>
-      <p className="iso-description">Get a diagram from a conversation. Ask for the next change without starting over. When you want a hands-on adjustment, open the same project in Studio.</p>
-      <div className="iso-actions"><a className="iso-primary" href="/quickstart">Connect your agent<span aria-hidden="true">↗</span></a><a className="iso-secondary" href="/gallery">Explore examples<span aria-hidden="true">→</span></a></div>
+      <p className="iso-description">Give your coding agent one prompt. It installs iso-topology, draws your architecture, and saves a project. Keep iterating in chat, or fine-tune in Studio.</p>
+      <div className="iso-actions"><a className="iso-primary" href="#start-with-your-agent">Get the install-and-draw prompt<span aria-hidden="true">↗</span></a><a className="iso-secondary" href="/quickstart#first-time-install-iso-topology">Install manually<span aria-hidden="true">→</span></a></div>
       <p className="iso-proof">Your existing agent. Local rendering. An editable project.</p>
     </div>
     <div className="iso-hero-figure" role="group" aria-label="Architecture example">
@@ -20,13 +20,31 @@ mode: "custom"
       <div className="iso-figure-caption"><span>product-workflow.yaml</span><a href="/assets/product-workflow.yaml">Download source ↓</a></div>
     </div>
   </section>
-  <div className="iso-format-strip"><span>DESCRIBE → SEE → REFINE</span><span>Natural language <span aria-hidden="true">/</span> Saved project</span><span className="iso-strip-end">Local rendering · Isometric & top-down</span></div>
+  <div className="iso-format-strip"><span>ONE PROMPT → INSTALL & DRAW → REFINE</span><span>Natural language <span aria-hidden="true">/</span> Saved project</span><span className="iso-strip-end">Local rendering · Isometric & top-down</span></div>
+  <section id="start-with-your-agent" className="iso-section iso-start" aria-labelledby="iso-start-title">
+    <div className="iso-start-copy"><p className="iso-eyebrow">START HERE</p><h2 id="iso-start-title">Send this to your agent.</h2><p>Start in a local project and replace the architecture with your own. Your agent needs access to local commands and files.</p><div className="iso-start-links"><a href="/quickstart#first-time-install-iso-topology">Install and connect manually →</a><a href="/quickstart">Complete quickstart →</a></div></div>
+    <div className="iso-start-prompt">
+
+```text wrap
+Install iso-topology on this computer and use it to draw a document
+Q&A system: import documents, chunk and index them; retrieve relevant
+content for a user's question and produce an answer with citations.
+Official installation guide:
+https://iso-topology.mintlify.site/getting-started/01-install
+Complete the installation checks, draw and inspect the result, and
+save the image and editable project in this folder. Give me an image
+link I can open. Do not stop at installation instructions or source code.
+```
+
+      <p className="iso-proof">Get an image you can open and an editable project. No YAML to write. Follow your client’s normal local-tool approvals.</p>
+    </div>
+  </section>
   <section className="iso-section" aria-labelledby="iso-workflow-title">
-    <div className="iso-section-heading"><p className="iso-eyebrow">WORKFLOW</p><h2 id="iso-workflow-title">One source. Every revision.</h2><p>A diagram that stays useful long after the first draft.</p></div>
+    <div className="iso-section-heading"><p className="iso-eyebrow">WORKFLOW</p><h2 id="iso-workflow-title">See it. Change it. Keep going.</h2><p>Conversation and hands-on editing share the same project.</p></div>
     <div className="iso-workflow-grid">
-    <a className="iso-workflow-item" href="/quickstart"><span className="iso-index">01</span><h3>Describe the system</h3><p>Tell your agent what belongs in the diagram. It creates the source, renders it, and returns an image you can open.</p><span className="iso-text-link">Get your first diagram <span aria-hidden="true">↗</span></span></a>
-    <a className="iso-workflow-item" href="/getting-started/00-onboarding"><span className="iso-index">02</span><h3>Keep the conversation going</h3><p>Add a cache, rename a service, or change the emphasis. Your agent reads the saved project and updates the diagram.</p><span className="iso-text-link">Make the next change <span aria-hidden="true">↗</span></span></a>
-    <a className="iso-workflow-item" href="/getting-started/05-publishing#keep-a-readme-diagram-current-with-ci"><span className="iso-index">03</span><h3>Keep it in the project</h3><p>Publish the SVG, commit the source, and start the next change from the current version.</p><span className="iso-text-link">See the CI workflow <span aria-hidden="true">↗</span></span></a>
+    <a className="iso-workflow-item" href="#start-with-your-agent"><span className="iso-index">01</span><h3>Install and see the diagram</h3><p>One request asks your agent to install the tool, draw, and inspect the result. You get an image and an editable project.</p><span className="iso-text-link">Get the prompt <span aria-hidden="true">↗</span></span></a>
+    <a className="iso-workflow-item" href="/quickstart#keep-refining-through-conversation"><span className="iso-index">02</span><h3>Keep the conversation going</h3><p>“Add an answer cache. Keep the existing components.” Your agent reads the saved project and updates the same diagram.</p><span className="iso-text-link">Make the next change <span aria-hidden="true">↗</span></span></a>
+    <a className="iso-workflow-item" href="/quickstart#fine-tune-in-studio"><span className="iso-index">03</span><h3>Fine-tune in Studio</h3><p>“Open this diagram in local Studio.” Move nodes, edit names, and adjust connections. Save, then have your agent continue from your edits.</p><span className="iso-text-link">Open Studio <span aria-hidden="true">↗</span></span></a>
     </div>
   </section>
   <section className="iso-section" aria-labelledby="iso-examples-title">

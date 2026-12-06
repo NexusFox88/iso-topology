@@ -1,7 +1,7 @@
 ---
 title: "开源架构图工具，让 Agent 与你持续编辑"
 sidebarTitle: "概览"
-description: "描述架构，让你现有的 Agent 出图并持续修改；想亲手调整时，在本地 Studio 打开同一个项目。"
+description: "给已有 Coding Agent 一段提示词，完成 iso-topology 安装并看到架构图；继续对话迭代，或在 Studio 微调。也可手动安装。"
 mode: "custom"
 ---
 
@@ -10,8 +10,8 @@ mode: "custom"
     <div className="iso-hero-copy">
       <p className="iso-eyebrow">开源架构图工具 / APACHE-2.0</p>
       <h1 id="iso-home-title">说出你的架构，<br />让 Agent 画出来。</h1>
-      <p className="iso-description">一句需求，看到架构图。接着对话修改，不必从头再来。想亲手调时，在 Studio 打开同一个项目。</p>
-      <div className="iso-actions"><a className="iso-primary" href="/zh/quickstart">接入你的 Agent<span aria-hidden="true">↗</span></a><a className="iso-secondary" href="/gallery">浏览示例<span aria-hidden="true">→</span></a></div>
+      <p className="iso-description">把一段提示词交给现有 Coding Agent，它完成安装、绘图并保存项目。之后继续对话修改，或在 Studio 中亲手微调。</p>
+      <div className="iso-actions"><a className="iso-primary" href="#start-with-your-agent">获取安装出图提示词<span aria-hidden="true">↗</span></a><a className="iso-secondary" href="/zh/quickstart#first-time-install-iso-topology">手动安装<span aria-hidden="true">→</span></a></div>
       <p className="iso-proof">沿用你的 Agent · 本地出图 · 项目可继续编辑</p>
     </div>
     <div className="iso-hero-figure" role="group" aria-label="Architecture example">
@@ -20,13 +20,28 @@ mode: "custom"
       <div className="iso-figure-caption"><span>product-workflow.yaml</span><a href="/assets/product-workflow.yaml">下载图源 ↓</a></div>
     </div>
   </section>
-  <div className="iso-format-strip"><span>描述需求 → 看到图 → 接着改</span><span>自然语言 <span aria-hidden="true">/</span> 可编辑项目</span><span className="iso-strip-end">本地渲染 · 等距与俯视</span></div>
+  <div className="iso-format-strip"><span>一段提示词 → 安装出图 → 持续修改</span><span>自然语言 <span aria-hidden="true">/</span> 可编辑项目</span><span className="iso-strip-end">本地渲染 · 等距与俯视</span></div>
+  <section id="start-with-your-agent" className="iso-section iso-start" aria-labelledby="iso-start-title">
+    <div className="iso-start-copy"><p className="iso-eyebrow">从这里开始</p><h2 id="iso-start-title">把这段发给你的 Agent。</h2><p>在本地项目里开始，换成你自己的架构需求。Agent 需要能运行命令和保存文件。</p><div className="iso-start-links"><a href="/zh/quickstart#first-time-install-iso-topology">手动安装与接入 →</a><a href="/zh/quickstart">完整快速开始 →</a></div></div>
+    <div className="iso-start-prompt">
+
+```text wrap
+请在这台电脑上安装 iso-topology，并用它帮我画一张知识库问答架构图：
+文档导入、分块、向量索引；用户提问后检索相关内容，生成带引用的回答。
+官方安装说明：https://iso-topology.mintlify.site/getting-started/01-install
+请你完成安装检查、绘图和检查结果，把图片与可编辑项目保存在当前文件夹，
+给我能直接打开的图片链接。不要只返回安装说明或源码。
+```
+
+      <p className="iso-proof">得到可打开的图片与可编辑项目，无需手写 YAML。按客户端提示允许本地操作即可。</p>
+    </div>
+  </section>
   <section className="iso-section" aria-labelledby="iso-workflow-title">
-    <div className="iso-section-heading"><p className="iso-eyebrow">工作流</p><h2 id="iso-workflow-title">一份图源，贯穿每次修改。</h2><p>让图与项目一起维护，而不是画完就结束。</p></div>
+    <div className="iso-section-heading"><p className="iso-eyebrow">工作流</p><h2 id="iso-workflow-title">看到图，然后接着改。</h2><p>对话与手动编辑，共用同一个项目。</p></div>
     <div className="iso-workflow-grid">
-    <a className="iso-workflow-item" href="/zh/quickstart"><span className="iso-index">01</span><h3>描述结构</h3><p>说清图里有哪些组件、如何关联。Agent 负责图源与出图，返回可以直接打开的图片。</p><span className="iso-text-link">得到第一张图 <span aria-hidden="true">↗</span></span></a>
-    <a className="iso-workflow-item" href="/zh/getting-started/00-onboarding"><span className="iso-index">02</span><h3>接着说怎么改</h3><p>加缓存、改名称、突出关键路径。Agent 读取最新项目，沿着已有成果继续修改。</p><span className="iso-text-link">连接 Agent <span aria-hidden="true">↗</span></span></a>
-    <a className="iso-workflow-item" href="/getting-started/05-publishing#keep-a-readme-diagram-current-with-ci"><span className="iso-index">03</span><h3>随代码演进</h3><p>将 SVG 放进文档，把图源交给 Git。架构变化时，从现有版本继续。</p><span className="iso-text-link">查看 CI 工作流 <span aria-hidden="true">↗</span></span></a>
+    <a className="iso-workflow-item" href="#start-with-your-agent"><span className="iso-index">01</span><h3>安装并看到图</h3><p>一段提示词，让 Agent 安装工具、绘图、检查结果。交付图片和可继续编辑的项目。</p><span className="iso-text-link">获取提示词 <span aria-hidden="true">↗</span></span></a>
+    <a className="iso-workflow-item" href="/zh/quickstart#继续对话修改"><span className="iso-index">02</span><h3>继续对话修改</h3><p>“加一个回答缓存，保留已有组件。”Agent 读取刚才的项目，更新同一张图。</p><span className="iso-text-link">继续迭代 <span aria-hidden="true">↗</span></span></a>
+    <a className="iso-workflow-item" href="/zh/quickstart#在-studio-中微调"><span className="iso-index">03</span><h3>在 Studio 中微调</h3><p>“在本地 Studio 打开这张图。”拖节点、改名称、调连线；保存后交回 Agent，沿着你的修改继续。</p><span className="iso-text-link">打开 Studio <span aria-hidden="true">↗</span></span></a>
     </div>
   </section>
   <section className="iso-section" aria-labelledby="iso-examples-title">
@@ -38,7 +53,7 @@ mode: "custom"
     </div>
   </section>
   <section className="iso-reference"><div><p className="iso-eyebrow">CLI 与 MCP</p><h2>Agent 能发现、检查，再修改。</h2><p>Schema、可定位诊断与源码编辑工具，让 Agent 在清晰的接口约定下工作。</p></div><div className="iso-reference-links"><a href="/agent/workflow">Agent 工作流 <span>↗</span></a><a href="/agent/MCP">MCP 工具 <span>↗</span></a><a href="/llms.txt">文档索引 / llms.txt <span>↗</span></a></div></section>
-  <div className="iso-home-footer" role="contentinfo"><p>iso-topology <span>Apache-2.0</span></p><nav aria-label="产品资源"><a href="/zh/guides/open-source-architecture-diagram-tools">工具选型</a><a href="/zh/guides/architecture-diagrams-from-code">从代码到架构图</a><a href="/zh/guides/local-rendering-and-data">本地渲染与数据</a><a href="https://github.com/NexusFox88/iso-topology">GitHub ↗</a></nav><p className="iso-limits">SVG 在本地渲染；PNG 快照需要额外光栅化工具。Studio 为本地编辑器。 <a href="/concepts/features-and-limits">功能与边界 →</a></p></div>
+  <div className="iso-home-footer" role="contentinfo"><p>iso-topology <span>Apache-2.0</span></p><nav aria-label="产品资源"><a href="/zh/quickstart#first-time-install-iso-topology">手动安装</a><a href="/getting-started/05-publishing#keep-a-readme-diagram-current-with-ci">随代码持续出图</a><a href="/zh/guides/open-source-architecture-diagram-tools">工具选型</a><a href="/zh/guides/architecture-diagrams-from-code">从代码到架构图</a><a href="/zh/guides/local-rendering-and-data">本地渲染与数据</a><a href="https://github.com/NexusFox88/iso-topology">GitHub ↗</a></nav><p className="iso-limits">SVG 在本地渲染；PNG 快照需要额外光栅化工具。Studio 为本地编辑器。 <a href="/concepts/features-and-limits">功能与边界 →</a></p></div>
 </div>
 
 <link rel="alternate" hrefLang="en" href="https://iso-topology.mintlify.site/" />
