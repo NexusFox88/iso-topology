@@ -4451,8 +4451,8 @@ Need to retain **manual placement** as well as labels? Use the current [source-a
 
 <video controls crossOrigin="anonymous" playsInline preload="metadata" width="100%" poster="/assets/evidence/2026-12-02/source-handoff/poster.png" aria-label="Edited walkthrough of an agent and browser editor sharing editable diagram source">
   <source src="/assets/evidence/2026-12-02/source-handoff/walkthrough.mp4" type="video/mp4" />
-  <track kind="captions" src="/assets/handoff-captions-en.vtt" srcLang="en" label="English" />
-  <track kind="captions" src="/assets/handoff-captions-zh.vtt" srcLang="zh" label="简体中文" />
+  <track kind="captions" src="https://raw.githubusercontent.com/NexusFox88/iso-topology/20a095b7a0081f8cfd03a190470ec99ee3498cc8/docs/assets/handoff-captions-en.vtt" srcLang="en" label="English" />
+  <track kind="captions" src="https://raw.githubusercontent.com/NexusFox88/iso-topology/20a095b7a0081f8cfd03a190470ec99ee3498cc8/docs/assets/handoff-captions-zh.vtt" srcLang="zh" label="简体中文" />
 </video>
 
 [Download the video](../assets/evidence/2026-12-02/source-handoff/walkthrough.mp4) or use the step-by-step transcript below.
@@ -9745,8 +9745,8 @@ Source: https://iso-topology.mintlify.site/zh/guides/edit-ai-generated-diagrams
 
 <video controls crossOrigin="anonymous" playsInline preload="metadata" width="100%" poster="/assets/evidence/2026-12-02/source-handoff/poster.png" aria-label="Agent 与浏览器编辑器交接图源的实际截图剪辑">
   <source src="/assets/evidence/2026-12-02/source-handoff/walkthrough.mp4" type="video/mp4" />
-  <track kind="captions" src="/assets/handoff-captions-en.vtt" srcLang="en" label="English" />
-  <track kind="captions" src="/assets/handoff-captions-zh.vtt" srcLang="zh" label="简体中文" />
+  <track kind="captions" src="https://raw.githubusercontent.com/NexusFox88/iso-topology/20a095b7a0081f8cfd03a190470ec99ee3498cc8/docs/assets/handoff-captions-en.vtt" srcLang="en" label="English" />
+  <track kind="captions" src="https://raw.githubusercontent.com/NexusFox88/iso-topology/20a095b7a0081f8cfd03a190470ec99ee3498cc8/docs/assets/handoff-captions-zh.vtt" srcLang="zh" label="简体中文" />
 </video>
 
 [下载视频](../../assets/evidence/2026-12-02/source-handoff/walkthrough.mp4)，或阅读下方的中文步骤。视频内有英文字幕，也可选择中文字幕轨道。
