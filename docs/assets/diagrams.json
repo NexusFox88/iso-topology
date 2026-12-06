@@ -237,5 +237,23 @@
       "docs/assets/service-with-cache.svg": "8313b8f165dd50cc31b131210e9165664ad276ddecf0edc2976bf67c2242f09f"
     },
     "connectors": 3
+  },
+  {
+    "source": "docs/assets/articles/queue-edit/before.yaml",
+    "source_sha256": "75df2766841aecfac2f900a546f5df1f19d21fbc8c794402ac3088a2323cad55",
+    "files_sha256": {
+      "docs/assets/articles/queue-edit/before.png": "ec43d2606b0bc2db515b15a578c9ea469b57e388f20698613524cd853f2ad975",
+      "docs/assets/articles/queue-edit/before.svg": "b6ee967c069487bb59827d519e8291a9dcc3b8341f5922dad7d4daf0f305b209"
+    },
+    "connectors": 5
+  },
+  {
+    "source": "docs/assets/articles/queue-edit/after.yaml",
+    "source_sha256": "994009c6dfb90b871cf98cfa9ce2a40f743592535ad21f8b383eca5a0c889b82",
+    "files_sha256": {
+      "docs/assets/articles/queue-edit/after.png": "a59275c2195395c96340ffc943f0b26c0c2cd0d81b513be3cab9429914057c06",
+      "docs/assets/articles/queue-edit/after.svg": "736308fea4802aa57c0e1748f17bce821ac5ab903b2a1da70dd6519225c0fab7"
+    },
+    "connectors": 6
   }
 ]

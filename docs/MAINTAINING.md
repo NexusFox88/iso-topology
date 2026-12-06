@@ -297,3 +297,11 @@ updating provenance. Keep the D2 example in the article identical to its source.
 ### Editable comparison downloads
 
 `python3 tools/check_editable_comparison_projects.py --write` rebuilds the three `.isotopo.json` downloads from the reviewed comparison YAML. The docs gate runs it without `--write`, checks exact SVG replay, and exercises a source rename followed by reopen. Keep these downloads distinct from the immutable historical comparison evidence.
+
+## Queue edit workflow
+
+Run `python3 tools/queue-edit/build.py --write` to reproduce the before/after
+projects, source diff and comparison frame. The source fixture and inserted
+fragments live in `tools/queue-edit/`. The no-write mode is part of the docs gate.
+Run `go run ./tools/gen-doc-images -review tmp/docs-images` for the native
+SVG/PNG variants and inspect 320/576/1600px reviews before committing.

@@ -111,3 +111,5 @@ No. Studio runs locally and saves accepted edits to its bound file. Keep that fi
 [Create and revise with an agent](./ai-architecture-diagram-workflow.md) · [Watch the earlier source-only handoff](./edit-ai-generated-diagrams.mdx) · [Publish a README diagram](../getting-started/05-publishing.md)
 
 For a more detailed authored composition, [open the six-component service project and repeat a checked rename–render–reopen cycle](/articles/mermaid-to-isometric-architecture-diagrams#try-a-second-edit-then-reopen-it). The same page includes editable RAG and DuckDB projects.
+
+Try a structural revision next: [add a queue to an existing architecture diagram](/articles/edit-architecture-diagrams-with-ai), with before/after projects, the exact source diff and a checked reopen workflow.

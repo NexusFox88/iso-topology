@@ -183,6 +183,22 @@
       "png": [
         "docs/assets/service-with-cache.png"
       ]
+    },
+    {
+      "source": "docs/assets/articles/queue-edit/before.yaml",
+      "design": true,
+      "svg": "docs/assets/articles/queue-edit/before.svg",
+      "png": [
+        "docs/assets/articles/queue-edit/before.png"
+      ]
+    },
+    {
+      "source": "docs/assets/articles/queue-edit/after.yaml",
+      "design": true,
+      "svg": "docs/assets/articles/queue-edit/after.svg",
+      "png": [
+        "docs/assets/articles/queue-edit/after.png"
+      ]
     }
   ],
   "excluded": {
@@ -233,6 +249,8 @@
     "articles/mermaid-isometric/01-service.svg": "Reviewed comparison composition/native export; graph parity and source/export integrity checked by tools/gen-doc-images/editorial/mermaid-isometric/check.py.",
     "articles/mermaid-isometric/01-service-hero.png": "Reviewed comparison composition/native export; graph parity and source/export integrity checked by tools/gen-doc-images/editorial/mermaid-isometric/check.py.",
     "articles/mermaid-isometric/01-service-hero.svg": "Reviewed comparison composition/native export; graph parity and source/export integrity checked by tools/gen-doc-images/editorial/mermaid-isometric/check.py.",
-    "articles/mermaid-isometric/03-duckdb-comparison.svg": "Reviewed comparison composition/native export; graph parity and source/export integrity checked by tools/gen-doc-images/editorial/mermaid-isometric/check.py."
+    "articles/mermaid-isometric/03-duckdb-comparison.svg": "Reviewed comparison composition/native export; graph parity and source/export integrity checked by tools/gen-doc-images/editorial/mermaid-isometric/check.py.",
+    "articles/queue-edit/comparison.svg": "Editorial before/after frame embedding native SVGs. Reproduced and checked by tools/queue-edit/build.py.",
+    "articles/queue-edit/comparison.png": "Raster of the reproduced editorial frame; checked by tools/queue-edit/build.py."
   }
 }

@@ -118,7 +118,8 @@
                 "pages": [
                   "articles/architecture-diagram-from-text",
                   "articles/mermaid-to-isometric-architecture-diagrams",
-                  "articles/editable-data-architecture"
+                  "articles/editable-data-architecture",
+                  "articles/edit-architecture-diagrams-with-ai"
                 ]
               }
             ]

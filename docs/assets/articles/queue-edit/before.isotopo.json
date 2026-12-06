@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "format": "yaml",
+  "source": "# Example: synchronous background job dispatch.\ncanvas:\n  background: '#0B1422'\n  padding: 28\ntheme:\n  text:\n    family: Source Sans Pro\n    size: 18\n    weight: '600'\n    color: '#DCEBF2'\nnodes:\n  scene:\n    shape: composite\n    parts:\n    - id: client\n      label: Client\n      shape: rectangle\n      icon: iso://glyph/user/DCEBF2\n      geom:\n        w: 120\n        d: 100\n        h: 25\n      style:\n        palette:\n          top: '#263D50'\n          left: '#142636'\n          right: '#1B3042'\n        stroke:\n          color: '#4D6B80'\n          width: 1.3\n        text:\n          family: Source Sans Pro\n          size: 32\n          weight: '600'\n          color: '#DCEBF2'\n          orient: screen\n          boxBg: '#263D50'\n          boxBorder: '#4D6B80'\n        effects:\n          cornerRadius: 9\n          dropShadow:\n            dx: 0\n            dy: 5\n            blur: 8\n            color: '#00000026'\n          faceSplit: true\n      offset:\n        wx: -370.0\n        wy: -56.5\n        wz: 8\n    - id: api\n      label: API\n      shape: rectangle\n      geom:\n        w: 170\n        d: 130\n        h: 38\n      style:\n        palette:\n          top: '#B9F3DF'\n          left: '#3F927D'\n          right: '#75BFA7'\n        stroke:\n          color: '#96DCC7'\n          width: 1.3\n        text:\n          family: Source Sans Pro\n          size: 40\n          weight: '600'\n          color: '#103D36'\n          orient: iso\n          boxBg: '#B9F3DF'\n          boxBorder: '#96DCC7'\n        effects:\n          cornerRadius: 9\n          dropShadow:\n            dx: 0\n            dy: 5\n            blur: 8\n            color: '#00000026'\n          backglow:\n            color: '#B9F3DF'\n            radius: 55\n            opacity: 0.22\n          faceSplit: true\n      offset:\n        wx: -85.0\n        wy: -65.0\n        wz: 8\n    - id: worker\n      label: Worker\n      shape: rectangle\n      icon: iso://glyph/cpu/DCEBF2\n      geom:\n        w: 120\n        d: 100\n        h: 25\n      style:\n        palette:\n          top: '#263D50'\n          left: '#142636'\n          right: '#1B3042'\n        stroke:\n          color: '#4D6B80'\n          width: 1.3\n        text:\n          family: Source Sans Pro\n          size: 32\n          weight: '600'\n          color: '#DCEBF2'\n          orient: screen\n          boxBg: '#263D50'\n          boxBorder: '#4D6B80'\n        effects:\n          cornerRadius: 9\n          dropShadow:\n            dx: 0\n            dy: 5\n            blur: 8\n            color: '#00000026'\n          faceSplit: true\n      offset:\n        wx: 287.5\n        wy: 250.0\n        wz: 8\n    - id: db\n      label: Postgres\n      shape: cylinder\n      icon: iso://si/postgresql/102E46\n      geom:\n        w: 180\n        d: 160\n        h: 50\n      style:\n        palette:\n          top: '#92C4E8'\n          left: '#396585'\n          right: '#608CAD'\n        stroke:\n          color: '#83B6D9'\n          width: 1.3\n        text:\n          family: Source Sans Pro\n          size: 32\n          weight: '600'\n          color: '#102E46'\n          orient: screen\n          boxBg: '#92C4E8'\n          boxBorder: '#83B6D9'\n        effects:\n          cornerRadius: 9\n          dropShadow:\n            dx: 0\n            dy: 5\n            blur: 8\n            color: '#00000026'\n      offset:\n        wx: 270\n        wy: -180\n        wz: 8\n    - id: cache\n      label: Redis\n      shape: cylinder\n      icon: iso://si/redis/102E46\n      geom:\n        w: 120\n        d: 100\n        h: 50\n      style:\n        palette:\n          top: '#92C4E8'\n          left: '#396585'\n          right: '#608CAD'\n        stroke:\n          color: '#83B6D9'\n          width: 1.3\n        text:\n          family: Source Sans Pro\n          size: 32\n          weight: '600'\n          color: '#102E46'\n          orient: screen\n          boxBg: '#92C4E8'\n          boxBorder: '#83B6D9'\n        effects:\n          cornerRadius: 9\n          dropShadow:\n            dx: 0\n            dy: 5\n            blur: 8\n            color: '#00000026'\n      offset:\n        wx: 100.0\n        wy: -350.0\n        wz: 8\n    connectors:\n    - from: client.port-right\n      to: api.port-left\n      routing: orthogonal\n      arrow: triangle\n      stroke:\n        color: '#7DD6CE'\n        width: 3.2\n    - from: api.port-right\n      to: db.port-left\n      routing: orthogonal\n      arrow: triangle\n      stroke:\n        color: '#7DD6CE'\n        width: 3.2\n      waypoints:\n      - wx: 180\n        wy: -19\n      - wx: 180\n        wy: -125\n    - from: api.port-back\n      to: cache.port-left\n      routing: orthogonal\n      arrow: triangle\n      stroke:\n        color: '#7DD6CE'\n        width: 3.2\n      elbow: yFirst\n    - from: api.port-front\n      to: worker.port-left\n      routing: orthogonal\n      arrow: triangle\n      stroke:\n        color: '#7DD6CE'\n        width: 3.2\n      waypoints:\n      - wx: -19\n        wy: 297.5\n    - from: worker.port-back\n      to: db.port-front\n      routing: orthogonal\n      arrow: triangle\n      stroke:\n        color: '#7DD6CE'\n        width: 3.2\n",
+  "layout_state": {
+    "presentation": "compact",
+    "purpose": "overview",
+    "display_width": 960,
+    "version": 1,
+    "positions": {
+      "api": {
+        "x": -85,
+        "y": -65,
+        "z": 8,
+        "w": 170,
+        "d": 130,
+        "h": 38
+      },
+      "cache": {
+        "x": 100,
+        "y": -350,
+        "z": 8,
+        "w": 120,
+        "d": 100,
+        "h": 50
+      },
+      "client": {
+        "x": -370,
+        "y": -56.5,
+        "z": 8,
+        "w": 120,
+        "d": 100,
+        "h": 25
+      },
+      "db": {
+        "x": 270,
+        "y": -180,
+        "z": 8,
+        "w": 180,
+        "d": 160,
+        "h": 50
+      },
+      "worker": {
+        "x": 287.5,
+        "y": 250,
+        "z": 8,
+        "w": 120,
+        "d": 100,
+        "h": 25
+      }
+    }
+  }
+}

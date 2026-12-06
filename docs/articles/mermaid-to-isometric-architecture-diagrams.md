@@ -201,3 +201,5 @@ Use the YAML as the working document. The SVG is the rendered output; it is not 
 No. They are small illustrative graphs for explaining layout and presentation. Adapt their components and relationships to the system you actually run.
 
 Article prepared with AI assistance. The comparison images are generated from the linked diagram sources, not generated bitmap artwork.
+
+Try a structural revision next: [add a queue to an existing architecture diagram](/articles/edit-architecture-diagrams-with-ai), with before/after projects, the exact source diff and a checked reopen workflow.
