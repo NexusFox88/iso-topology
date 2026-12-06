@@ -54,7 +54,7 @@
 - [Style labels, icons, and themes](https://iso-topology.mintlify.site/guides/styling.md): Create a coherent diagram with a shared palette, reusable presets, and readable labels.
 - [Troubleshooting](https://iso-topology.mintlify.site/guides/troubleshooting.md): Resolve installation, rendering, validation, and output-quality issues.
 - [Editable architecture diagrams as code](https://iso-topology.mintlify.site/index.md): Describe your architecture to your coding agent. Get an editable diagram, keep revising it through conversation, and refine in local Studio.
-- [Describe it. See it. Keep refining.](https://iso-topology.mintlify.site/quickstart.md): Install iso-topology, connect your coding agent, and describe your first diagram. Keep improving it through conversation or local Studio.
+- [Your first diagram, from a fresh start](https://iso-topology.mintlify.site/quickstart.md): Nothing installed yet? Start with a local AI assistant, ask it to install iso-topology and draw your architecture, then keep refining the same diagram.
 - [Go library and APIs](https://iso-topology.mintlify.site/reference/api.md): Parse, render, validate, and edit diagrams through the programmable interfaces.
 - [CLI reference](https://iso-topology.mintlify.site/reference/cli.md): Commands, flags, output files, and exit codes for isotopo.
 - [Render results and diagnostic scopes](https://iso-topology.mintlify.site/reference/diagnostics.md): Detailed contracts for emitted scene geometry, label measurements, route clearance, and conservative repair.
@@ -79,4 +79,4 @@
 - [在 Studio 中编辑与保存](https://iso-topology.mintlify.site/zh/guides/studio.md): 理解本地 Studio 的源码同步、自动保存、节点拖拽和静态导出。
 - [常见问题与排错](https://iso-topology.mintlify.site/zh/guides/troubleshooting.md): 解决命令找不到、版本不一致、布局遮挡、自动保存和导出失败。
 - [开源架构图工具，让 Agent 与你持续编辑](https://iso-topology.mintlify.site/zh/index.md): 描述架构，让你现有的 Agent 出图并持续修改；想亲手调整时，在本地 Studio 打开同一个项目。
-- [说出架构，看见图，再接着改](https://iso-topology.mintlify.site/zh/quickstart.md): 安装 iso-topology，接入你正在用的 Agent，用自然语言得到第一张图，再通过对话或本地 Studio 继续修改。
+- [从零开始，得到第一张架构图](https://iso-topology.mintlify.site/zh/quickstart.md): 还没装任何工具？从安装本地 AI 助手开始，让它完成 iso-topology 的安装和绘图，再通过对话或 Studio 继续修改。
