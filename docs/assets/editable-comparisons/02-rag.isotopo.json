@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "format": "yaml",
+  "source": "canvas:\n  background: '#F4F0E9'\n  padding: 28\ntheme:\n  text:\n    family: Source Sans Pro\n    size: 18\n    weight: '600'\n    color: '#422D29'\nnodes:\n  scene:\n    shape: composite\n    parts:\n    - id: docs\n      label: Documents\n      shape: rectangle\n      icon: iso://glyph/table/422D29\n      geom:\n        w: 160\n        d: 130\n        h: 25\n      style:\n        palette:\n          top: '#FFFDF6'\n          left: '#CEC5B6'\n          right: '#E6DDCE'\n        stroke:\n          color: '#BAAE9D'\n          width: 1.3\n        text:\n          family: Source Sans Pro\n          size: 32\n          weight: '600'\n          color: '#422D29'\n          orient: screen\n          boxBg: '#FFFDF6'\n          boxBorder: '#BAAE9D'\n        effects:\n          cornerRadius: 9\n          dropShadow:\n            dx: 0\n            dy: 5\n            blur: 8\n            color: '#00000026'\n          faceSplit: true\n      offset:\n        wx: -380.0\n        wy: -65.0\n        wz: 8\n    - id: etl\n      label: Chunker\n      shape: rectangle\n      icon: iso://glyph/etl/422D29\n      geom:\n        w: 160\n        d: 130\n        h: 25\n      style:\n        palette:\n          top: '#FFFDF6'\n          left: '#CEC5B6'\n          right: '#E6DDCE'\n        stroke:\n          color: '#BAAE9D'\n          width: 1.3\n        text:\n          family: Source Sans Pro\n          size: 32\n          weight: '600'\n          color: '#422D29'\n          orient: screen\n          boxBg: '#FFFDF6'\n          boxBorder: '#BAAE9D'\n        effects:\n          cornerRadius: 9\n          dropShadow:\n            dx: 0\n            dy: 5\n            blur: 8\n            color: '#00000026'\n          faceSplit: true\n      offset:\n        wx: -80.0\n        wy: -65.0\n        wz: 8\n    - id: embed\n      label: Embeddings\n      shape: rectangle\n      icon: iso://glyph/vector/47241B\n      geom:\n        w: 160\n        d: 130\n        h: 25\n      style:\n        palette:\n          top: '#F0916F'\n          left: '#B34F37'\n          right: '#D86B4D'\n        stroke:\n          color: '#C66045'\n          width: 1.3\n        text:\n          family: Source Sans Pro\n          size: 32\n          weight: '600'\n          color: '#47241B'\n          orient: screen\n          boxBg: '#F0916F'\n          boxBorder: '#C66045'\n        effects:\n          cornerRadius: 9\n          dropShadow:\n            dx: 0\n            dy: 5\n            blur: 8\n            color: '#00000026'\n          faceSplit: true\n      offset:\n        wx: 220.0\n        wy: -65.0\n        wz: 8\n    - id: app\n      label: App\n      shape: rectangle\n      icon: iso://glyph/browser/422D29\n      geom:\n        w: 160\n        d: 130\n        h: 25\n      style:\n        palette:\n          top: '#FFFDF6'\n          left: '#CEC5B6'\n          right: '#E6DDCE'\n        stroke:\n          color: '#BAAE9D'\n          width: 1.3\n        text:\n          family: Source Sans Pro\n          size: 32\n          weight: '600'\n          color: '#422D29'\n          orient: screen\n          boxBg: '#FFFDF6'\n          boxBorder: '#BAAE9D'\n        effects:\n          cornerRadius: 9\n          dropShadow:\n            dx: 0\n            dy: 5\n            blur: 8\n            color: '#00000026'\n          faceSplit: true\n      offset:\n        wx: -380.0\n        wy: 355.0\n        wz: 8\n    - id: retriever\n      label: Retriever\n      shape: rectangle\n      icon: iso://glyph/search/47241B\n      geom:\n        w: 160\n        d: 130\n        h: 25\n      style:\n        palette:\n          top: '#F0916F'\n          left: '#B34F37'\n          right: '#D86B4D'\n        stroke:\n          color: '#C66045'\n          width: 1.3\n        text:\n          family: Source Sans Pro\n          size: 32\n          weight: '600'\n          color: '#47241B'\n          orient: screen\n          boxBg: '#F0916F'\n          boxBorder: '#C66045'\n        effects:\n          cornerRadius: 9\n          dropShadow:\n            dx: 0\n            dy: 5\n            blur: 8\n            color: '#00000026'\n          faceSplit: true\n      offset:\n        wx: -80.0\n        wy: 355.0\n        wz: 8\n    - id: llm\n      label: LLM\n      shape: rectangle\n      icon: iso://si/openai/23483D\n      geom:\n        w: 160\n        d: 130\n        h: 25\n      style:\n        palette:\n          top: '#C6DED8'\n          left: '#6F9C91'\n          right: '#98BDB1'\n        stroke:\n          color: '#8EB1A6'\n          width: 1.3\n        text:\n          family: Source Sans Pro\n          size: 32\n          weight: '600'\n          color: '#23483D'\n          orient: screen\n          boxBg: '#C6DED8'\n          boxBorder: '#8EB1A6'\n        effects:\n          cornerRadius: 9\n          dropShadow:\n            dx: 0\n            dy: 5\n            blur: 8\n            color: '#00000026'\n          faceSplit: true\n      offset:\n        wx: 220.0\n        wy: 355.0\n        wz: 8\n    - id: vector\n      label: Vector DB\n      shape: cylinder\n      icon: iso://glyph/database/23483D\n      geom:\n        w: 180\n        d: 160\n        h: 65\n      style:\n        palette:\n          top: '#C6DED8'\n          left: '#6F9C91'\n          right: '#98BDB1'\n        stroke:\n          color: '#8EB1A6'\n          width: 1.3\n        text:\n          family: Source Sans Pro\n          size: 32\n          weight: '600'\n          color: '#23483D'\n          orient: screen\n          boxBg: '#C6DED8'\n          boxBorder: '#8EB1A6'\n        effects:\n          cornerRadius: 9\n          dropShadow:\n            dx: 0\n            dy: 5\n            blur: 8\n            color: '#00000026'\n          backglow:\n            color: '#C6DED8'\n            radius: 55\n            opacity: 0.22\n      offset:\n        wx: 510.0\n        wy: 100.0\n        wz: 8\n    connectors:\n    - from: docs.port-right\n      to: etl.port-left\n      routing: orthogonal\n      arrow: triangle\n      stroke:\n        color: '#A15F48'\n        width: 3.2\n    - from: etl.port-right\n      to: embed.port-left\n      routing: orthogonal\n      arrow: triangle\n      stroke:\n        color: '#A15F48'\n        width: 3.2\n    - from: embed.port-right\n      to: vector.port-back\n      routing: orthogonal\n      arrow: triangle\n      stroke:\n        color: '#A15F48'\n        width: 3.2\n      elbow: xFirst\n    - from: app.port-right\n      to: retriever.port-left\n      routing: orthogonal\n      arrow: triangle\n      stroke:\n        color: '#A15F48'\n        width: 3.2\n    - from: retriever.port-back\n      to: vector.port-front\n      routing: orthogonal\n      arrow: triangle\n      stroke:\n        color: '#A15F48'\n        width: 3.2\n      waypoints:\n      - wx: -12.5\n        wy: 280\n      - wx: 567.5\n        wy: 280\n    - from: retriever.port-right\n      to: llm.port-left\n      routing: orthogonal\n      arrow: triangle\n      stroke:\n        color: '#A15F48'\n        width: 3.2\n",
+  "layout_state": {
+    "presentation": "compact",
+    "purpose": "overview",
+    "display_width": 960,
+    "version": 1,
+    "positions": {
+      "app": {
+        "x": -380,
+        "y": 355,
+        "z": 8,
+        "w": 160,
+        "d": 130,
+        "h": 25
+      },
+      "docs": {
+        "x": -380,
+        "y": -65,
+        "z": 8,
+        "w": 160,
+        "d": 130,
+        "h": 25
+      },
+      "embed": {
+        "x": 220,
+        "y": -65,
+        "z": 8,
+        "w": 160,
+        "d": 130,
+        "h": 25
+      },
+      "etl": {
+        "x": -80,
+        "y": -65,
+        "z": 8,
+        "w": 160,
+        "d": 130,
+        "h": 25
+      },
+      "llm": {
+        "x": 220,
+        "y": 355,
+        "z": 8,
+        "w": 160,
+        "d": 130,
+        "h": 25
+      },
+      "retriever": {
+        "x": -80,
+        "y": 355,
+        "z": 8,
+        "w": 160,
+        "d": 130,
+        "h": 25
+      },
+      "vector": {
+        "x": 510,
+        "y": 100,
+        "z": 8,
+        "w": 180,
+        "d": 160,
+        "h": 65
+      }
+    }
+  }
+}

@@ -125,3 +125,5 @@ The agent can read code and author a model; iso-topology does not automatically 
 No. It checks properties of the supplied drawing and source. A person still needs to confirm the architecture and inspect the output. [Recorded agent evaluations](../agent/evaluation.md) document specific runs and limitations, not a guarantee for your model or repository.
 
 [Keep manual layout edits](./preserve-diagram-layout.md) · [Studio guide](./studio.md) · [CLI design contract](../reference/cli.md)
+
+For a more detailed authored composition, [open the six-component service project and repeat a checked rename–render–reopen cycle](/articles/mermaid-to-isometric-architecture-diagrams#try-a-second-edit-then-reopen-it). The same page includes editable RAG and DuckDB projects.

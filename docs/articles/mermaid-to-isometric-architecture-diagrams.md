@@ -1,8 +1,8 @@
 ---
-title: "From Mermaid to isometric architecture diagrams: 3 editable examples"
+title: "Architecture diagrams as code: 3 editable Mermaid and isometric examples"
 sidebarTitle: "Mermaid to isometric diagrams"
 description: "Rebuild a Mermaid architecture graph as an editable isometric diagram. Compare service, RAG and DuckDB examples with matched colors, YAML templates and SVG exports."
-keywords: ["Mermaid isometric architecture diagram", "Mermaid architecture diagram layout", "editable architecture diagram template", "RAG architecture diagram", "DuckDB architecture diagram"]
+keywords: ["architecture diagrams as code", "Mermaid alternative for architecture diagrams", "isometric diagrams as code", "Mermaid isometric architecture diagram", "Mermaid architecture diagram layout", "editable architecture diagram template", "RAG architecture diagram", "DuckDB architecture diagram"]
 canonical: "https://iso-topology.mintlify.site/articles/mermaid-to-isometric-architecture-diagrams"
 "og:title": "Mermaid to isometric architecture diagrams: 3 editable examples"
 "og:description": "Three real Mermaid and iso-topology renders. Matching graphs and colors. Editable source included."
@@ -10,6 +10,8 @@ canonical: "https://iso-topology.mintlify.site/articles/mermaid-to-isometric-arc
 "og:image:width": "2200"
 "og:image:height": "1240"
 ---
+
+**Architecture diagrams as code can be readable enough for a design review and still remain editable text in Git.** This guide compares three small systems in Mermaid and iso-topology, with matching graphs and colors, downloadable sources, and projects you can reopen for the next edit.
 
 You have a Mermaid diagram that explains the system. Now you need a version for a README, a design review or a presentation, with more deliberate composition and visual hierarchy.
 
@@ -98,6 +100,16 @@ Thin platforms mark the same two groups represented in the Mermaid source: file 
 
 [Editable YAML](/assets/articles/mermaid-isometric/03-duckdb.yaml) · [Mermaid source](/assets/articles/mermaid-isometric/03-duckdb.mmd) · [Native SVG](/assets/articles/mermaid-isometric/03-duckdb.svg) · [Full-size comparison](/assets/articles/mermaid-isometric/03-duckdb-comparison.svg)
 
+## Choose a template and keep its editable project
+
+| Your task | Preview | Reopen in Studio | Review the source |
+| --- | --- | --- | --- |
+| Explain an API and its background jobs | [Service SVG](/assets/articles/mermaid-isometric/01-service.svg) | [Service project](/assets/editable-comparisons/01-service.isotopo.json) | [YAML](/assets/articles/mermaid-isometric/01-service.yaml) |
+| Separate RAG ingestion and retrieval | [RAG SVG](/assets/articles/mermaid-isometric/02-rag.svg) | [RAG project](/assets/editable-comparisons/02-rag.isotopo.json) | [YAML](/assets/articles/mermaid-isometric/02-rag.yaml) |
+| Explain a DuckDB file-analysis workflow | [DuckDB SVG](/assets/articles/mermaid-isometric/03-duckdb.svg) | [DuckDB project](/assets/editable-comparisons/03-duckdb.isotopo.json) | [YAML](/assets/articles/mermaid-isometric/03-duckdb.yaml) |
+
+A project contains the source and matching layout state. The SVG is the published picture. These project downloads reproduce the reviewed native SVGs; they are not screenshots embedded in an editor.
+
 ## Render and edit one of these templates
 
 First time using iso-topology? Follow the [architecture diagram quickstart](/quickstart) for the CLI setup, output files and Studio editing loop. Then use one of the matching templates below.
@@ -116,6 +128,39 @@ The render writes `out/topology.svg`. Studio opens at `http://localhost:8731` by
 Start with one edit: change the API label to your service name. Render again, inspect the label and all six connections, then export the accepted revision. For the other templates, replace `01-service.yaml` with `02-rag.yaml` or `03-duckdb.yaml` in the download URL.
 
 For installation and a first edit, follow the [local quickstart](/quickstart). Then use the sources and commands above for these complete compositions. The [README export walkthrough](/getting-started/05-publishing) explains keeping the image and editable source together.
+
+## Try a second edit, then reopen it
+
+Download the service project and open it locally:
+
+```bash
+curl -fL https://iso-topology.mintlify.site/assets/editable-comparisons/01-service.isotopo.json -o service.isotopo.json
+isotopo serve service.isotopo.json
+```
+
+Rename **API** to **App** in Studio and save the project. Keep the component ID `api`; the name a reader sees is different from the ID that keeps connections attached. Regenerate the exported picture from that saved project:
+
+```bash
+isotopo design service.isotopo.json ./revised
+isotopo serve revised/project.isotopo.json
+```
+
+Stop the first local server before starting the second one on the same port. Check that App appears, all six connections remain, and the saved placement is present. Longer labels can change the space a node needs, so inspect your own revision at its intended display size.
+
+An agent can perform the same bounded revision. Give it the latest saved project, not an earlier source snippet:
+
+```text
+Read service.isotopo.json from disk. Change the api component's label
+from API to App. Keep every ID, connection, icon, color and authored
+position. Keep the current layout_state as the input to the next design.
+Save a new project, render it, and reopen the returned project.
+Check that the SVG contains the new label and that the six connections
+and existing positions remain. Return the files and remaining issues.
+```
+
+The [maintained project check](https://github.com/NexusFox88/iso-topology/blob/main/tools/check_editable_comparison_projects.py) exercises this rename through the actual CLI: it checks unchanged positions, retained edited source, a changed SVG, and an exact replay after reopening. This is a deterministic file-workflow check, not an LLM success-rate measurement or a recorded human editing session. The source already contains explicit placement; for manually dragged automatic layouts, follow [the layout-preservation workflow](/guides/preserve-diagram-layout).
+
+For a diagram inferred from your own application, start with [code evidence and a bounded agent task](/guides/architecture-diagrams-from-code). For a proposed redesign, keep [current and target architecture](/guides/current-and-target-architecture) distinct. A diagram renderer cannot establish that the architecture matches running software.
 
 ## How to keep isometric connectors readable
 

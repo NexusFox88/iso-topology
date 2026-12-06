@@ -293,3 +293,7 @@ That directory contains the exact D2 tutorial and updated example, styled scene
 sources, a standard-library build script, and an integrity check in both docs
 gates. Follow its README to rebuild and review 320/576/1600px exports before
 updating provenance. Keep the D2 example in the article identical to its source.
+
+### Editable comparison downloads
+
+`python3 tools/check_editable_comparison_projects.py --write` rebuilds the three `.isotopo.json` downloads from the reviewed comparison YAML. The docs gate runs it without `--write`, checks exact SVG replay, and exercises a source rename followed by reopen. Keep these downloads distinct from the immutable historical comparison evidence.

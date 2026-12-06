@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "format": "yaml",
+  "source": "canvas:\n  background: '#F5EEDD'\n  padding: 28\ntheme:\n  text:\n    family: Source Sans Pro\n    size: 18\n    weight: '600'\n    color: '#46351E'\nnodes:\n  scene:\n    shape: composite\n    parts:\n    - id: sources\n      shape: group\n      label: FILE SOURCES\n      offset:\n        wx: -227.5\n        wy: 52.0\n      geom:\n        h: 8\n      layout:\n        mode: grid\n        cols: 1\n        gap: 2.3\n        padding: 0.65\n      parts:\n      - id: csv\n        label: CSV files\n        shape: rectangle\n        icon: iso://glyph/table/46351E\n        geom:\n          w: 120\n          d: 100\n          h: 25\n        style:\n          palette:\n            top: '#FFFDF4'\n            left: '#D6C7A7'\n            right: '#E9DEC4'\n          stroke:\n            color: '#BBA782'\n            width: 1.3\n          text:\n            family: Source Sans Pro\n            size: 32\n            weight: '600'\n            color: '#46351E'\n            orient: screen\n            boxBg: '#FFFDF4'\n            boxBorder: '#BBA782'\n          effects:\n            cornerRadius: 9\n            dropShadow:\n              dx: 0\n              dy: 5\n              blur: 8\n              color: '#00000026'\n            faceSplit: true\n      - id: parquet\n        label: Parquet\n        shape: rectangle\n        icon: iso://glyph/layers/46351E\n        geom:\n          w: 120\n          d: 100\n          h: 25\n        style:\n          palette:\n            top: '#FFFDF4'\n            left: '#D6C7A7'\n            right: '#E9DEC4'\n          stroke:\n            color: '#BBA782'\n            width: 1.3\n          text:\n            family: Source Sans Pro\n            size: 32\n            weight: '600'\n            color: '#46351E'\n            orient: screen\n            boxBg: '#FFFDF4'\n            boxBorder: '#BBA782'\n          effects:\n            cornerRadius: 9\n            dropShadow:\n              dx: 0\n              dy: 5\n              blur: 8\n              color: '#00000026'\n            faceSplit: true\n      style:\n        palette:\n          top: '#EADFC7'\n          left: '#C9B38A'\n          right: '#DDCBA8'\n        stroke:\n          color: '#C7B38E'\n          width: 1.3\n        text:\n          family: Source Sans Pro\n          size: 26\n          weight: '600'\n          color: '#816943'\n          orient: iso\n          boxBg: '#F5EEDD'\n          boxBorder: transparent\n        effects:\n          cornerRadius: 9\n          dropShadow:\n            dx: 0\n            dy: 5\n            blur: 8\n            color: '#00000026'\n          faceSplit: true\n    - id: duckdb\n      label: DuckDB\n      shape: cylinder\n      icon: iso://si/duckdb/423214\n      geom:\n        w: 150\n        d: 130\n        h: 65\n      style:\n        palette:\n          top: '#FFD461'\n          left: '#C28D28'\n          right: '#EAAE3E'\n        stroke:\n          color: '#BD8C2E'\n          width: 1.3\n        text:\n          family: Source Sans Pro\n          size: 32\n          weight: '600'\n          color: '#423214'\n          orient: screen\n          boxBg: '#FFD461'\n          boxBorder: '#BD8C2E'\n        effects:\n          cornerRadius: 9\n          dropShadow:\n            dx: 0\n            dy: 5\n            blur: 8\n            color: '#00000026'\n          backglow:\n            color: '#FFD461'\n            radius: 55\n            opacity: 0.22\n      offset:\n        wx: 71.5\n        wy: 39.0\n        wz: 8\n    - id: analysis\n      shape: group\n      label: EXPLORE + SHARE\n      offset:\n        wx: 286.0\n        wy: -117.0\n      geom:\n        h: 8\n      layout:\n        mode: grid\n        cols: 1\n        gap: 2.3\n        padding: 0.65\n      parts:\n      - id: notebook\n        label: Notebook\n        shape: rectangle\n        icon: iso://si/jupyter/284B3F\n        geom:\n          w: 120\n          d: 100\n          h: 25\n        style:\n          palette:\n            top: '#D0E0DC'\n            left: '#7B9E92'\n            right: '#ADC6BC'\n          stroke:\n            color: '#9CB9AC'\n            width: 1.3\n          text:\n            family: Source Sans Pro\n            size: 32\n            weight: '600'\n            color: '#284B3F'\n            orient: screen\n            boxBg: '#D0E0DC'\n            boxBorder: '#9CB9AC'\n          effects:\n            cornerRadius: 9\n            dropShadow:\n              dx: 0\n              dy: 5\n              blur: 8\n              color: '#00000026'\n            faceSplit: true\n      - id: dashboard\n        label: Dashboard\n        shape: rectangle\n        icon: iso://glyph/chart/284B3F\n        geom:\n          w: 120\n          d: 100\n          h: 25\n        style:\n          palette:\n            top: '#D0E0DC'\n            left: '#7B9E92'\n            right: '#ADC6BC'\n          stroke:\n            color: '#9CB9AC'\n            width: 1.3\n          text:\n            family: Source Sans Pro\n            size: 32\n            weight: '600'\n            color: '#284B3F'\n            orient: screen\n            boxBg: '#D0E0DC'\n            boxBorder: '#9CB9AC'\n          effects:\n            cornerRadius: 9\n            dropShadow:\n              dx: 0\n              dy: 5\n              blur: 8\n              color: '#00000026'\n            faceSplit: true\n      style:\n        palette:\n          top: '#EADFC7'\n          left: '#C9B38A'\n          right: '#DDCBA8'\n        stroke:\n          color: '#C7B38E'\n          width: 1.3\n        text:\n          family: Source Sans Pro\n          size: 26\n          weight: '600'\n          color: '#816943'\n          orient: iso\n          boxBg: '#F5EEDD'\n          boxBorder: transparent\n        effects:\n          cornerRadius: 9\n          dropShadow:\n            dx: 0\n            dy: 5\n            blur: 8\n            color: '#00000026'\n          faceSplit: true\n    - id: export\n      label: Parquet export\n      shape: rectangle\n      icon: iso://glyph/table/46351E\n      geom:\n        w: 120\n        d: 100\n        h: 25\n      style:\n        palette:\n          top: '#FFFDF4'\n          left: '#D6C7A7'\n          right: '#E9DEC4'\n        stroke:\n          color: '#BBA782'\n          width: 1.3\n        text:\n          family: Source Sans Pro\n          size: 32\n          weight: '600'\n          color: '#46351E'\n          orient: screen\n          boxBg: '#FFFDF4'\n          boxBorder: '#BBA782'\n        effects:\n          cornerRadius: 9\n          dropShadow:\n            dx: 0\n            dy: 5\n            blur: 8\n            color: '#00000026'\n          faceSplit: true\n      offset:\n        wx: 273.0\n        wy: 260.0\n        wz: 8\n    connectors:\n    - from: csv\n      to: duckdb\n      routing: orthogonal\n      arrow: triangle\n      stroke:\n        color: '#9C7429'\n        width: 3.2\n    - from: parquet\n      to: duckdb\n      routing: orthogonal\n      arrow: triangle\n      stroke:\n        color: '#9C7429'\n        width: 3.2\n    - from: duckdb\n      to: notebook\n      routing: orthogonal\n      arrow: triangle\n      stroke:\n        color: '#9C7429'\n        width: 3.2\n    - from: duckdb\n      to: dashboard\n      routing: orthogonal\n      arrow: triangle\n      stroke:\n        color: '#9C7429'\n        width: 3.2\n    - from: duckdb.port-front\n      to: export.port-left\n      routing: orthogonal\n      arrow: triangle\n      stroke:\n        color: '#9C7429'\n        width: 3.2\n      elbow: yFirst\n",
+  "layout_state": {
+    "presentation": "compact",
+    "purpose": "overview",
+    "display_width": 960,
+    "version": 1,
+    "positions": {
+      "analysis": {
+        "x": 286,
+        "y": -117,
+        "z": 0,
+        "w": 241.044,
+        "d": 358.312,
+        "h": 8
+      },
+      "analysis/dashboard": {
+        "x": 26,
+        "y": 218,
+        "z": 0,
+        "w": 120,
+        "d": 100,
+        "h": 25
+      },
+      "analysis/notebook": {
+        "x": 26,
+        "y": 26,
+        "z": 0,
+        "w": 120,
+        "d": 100,
+        "h": 25
+      },
+      "duckdb": {
+        "x": 71.5,
+        "y": 39,
+        "z": 8,
+        "w": 150,
+        "d": 130,
+        "h": 65
+      },
+      "export": {
+        "x": 273,
+        "y": 260,
+        "z": 8,
+        "w": 120,
+        "d": 100,
+        "h": 25
+      },
+      "sources": {
+        "x": -227.5,
+        "y": 52,
+        "z": 0,
+        "w": 200.146,
+        "d": 358.312,
+        "h": 8
+      },
+      "sources/csv": {
+        "x": 26,
+        "y": 26,
+        "z": 0,
+        "w": 120,
+        "d": 100,
+        "h": 25
+      },
+      "sources/parquet": {
+        "x": 26,
+        "y": 218,
+        "z": 0,
+        "w": 120,
+        "d": 100,
+        "h": 25
+      }
+    }
+  }
+}
