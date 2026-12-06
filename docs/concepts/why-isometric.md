@@ -4,9 +4,6 @@ sidebarTitle: "Why isometric?"
 description: "When to use isometric diagrams as code, how D2 and YAML layouts differ, and the tradeoffs of the renderer."
 ---
 
-[What is iso-topology? CLI, MCP and Studio](/concepts/what-is-iso-topology) · [Draw editable 2.5D cloud diagrams with an agent](/guides/agent-isometric-cloud-architecture)
-
-
 Isometric architecture diagrams use depth to distinguish groups, replicas and
 layers. iso-topology generates these diagrams from version-controlled text, so
 you can revise the architecture without redrawing every shape.
@@ -64,3 +61,5 @@ feedback, not a guarantee that an architecture is correct or every diagram is re
   uses additional rendering tools, described in [publishing](../getting-started/05-publishing.md).
 
 For the current interfaces and limitations, see [Features and limits](./features-and-limits.md).
+
+[Getting to know iso-topology](/concepts/what-is-iso-topology) · [Cloud architecture walkthrough](/guides/agent-isometric-cloud-architecture)

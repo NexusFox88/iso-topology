@@ -4,9 +4,6 @@ sidebarTitle: "Choose a diagram tool"
 description: "Compare visual canvases, diagrams as code, C4 modeling, and editable isometric diagrams. Choose by the next change you need to make."
 ---
 
-[What is iso-topology? CLI, MCP and Studio](/concepts/what-is-iso-topology) · [Draw editable 2.5D cloud diagrams with an agent](/guides/agent-isometric-cloud-architecture)
-
-
 Open-source architecture diagram tools include draw.io and Excalidraw for visual authoring; Mermaid, D2 and PlantUML for text-driven diagrams; Diagrams for Python-defined infrastructure; Structurizr DSL for C4 models; and iso-topology for editable isometric or top-down architecture scenes. Choose by the document you want to maintain and the next change you need to make.
 
 This guide is written by the iso-topology maintainers. The descriptions below are based on the linked official documentation, checked December 3, 2026. This is a workflow guide, not a performance ranking or a hands-on benchmark of every listed tool. [Read in Chinese](../zh/guides/open-source-architecture-diagram-tools.md).
@@ -60,3 +57,5 @@ For a README, [edit a three-component service and export it into your repository
 For complete source examples, use [RAG](../examples/rag-pipeline.md), [ClickHouse](../examples/clickhouse-architecture.md) or [LangChain](../examples/langchain-agent-architecture.md). To keep the resulting diagram current, follow the [source-to-CI publishing workflow](../getting-started/05-publishing.md).
 
 Before choosing a renderer, [choose the architecture view](./choose-architecture-view.md): context, logical containers, deployment instances, or a request scenario answer different questions.
+
+[Getting to know iso-topology](/concepts/what-is-iso-topology) · [Cloud architecture walkthrough](/guides/agent-isometric-cloud-architecture)

@@ -515,9 +515,6 @@ Source: https://iso-topology.mintlify.site/agent/MCP
 
 Generate editable architecture diagrams through local MCP tools. Connect your existing agent, keep editable projects, and inspect rendering diagnostics.
 
-[What is iso-topology? CLI, MCP and Studio](/concepts/what-is-iso-topology) · [Draw editable 2.5D cloud diagrams with an agent](/guides/agent-isometric-cloud-architecture)
-
-
 For a complete example, [create and revise a service diagram with an agent](/guides/ai-architecture-diagram-workflow), then [keep manual layout edits across revisions](/guides/preserve-diagram-layout).
 
 
@@ -658,6 +655,8 @@ source, inspect each repair, and use the returned source for subsequent calls.
 If the server cannot be found, configure its absolute executable path. If a
 command or field is missing, check whether the installed tag differs from the
 `main` version of these docs. See [features and limits](../concepts/features-and-limits.md).
+
+[Getting to know iso-topology](/concepts/what-is-iso-topology) · [Cloud architecture walkthrough](/guides/agent-isometric-cloud-architecture)
 
 ---
 
@@ -2126,7 +2125,7 @@ Imagine a service that calls a worker directly. You want the API to enqueue work
 
 The direct API-to-Worker edge is removed. Client-to-API, API-to-Redis, API-to-Postgres and Worker-to-Postgres remain unchanged. The new queue uses the same visual language as the worker, so the comparison emphasizes topology rather than a restyling.
 
-**This starting layout has space reserved for the queue.** That is a useful demonstration condition, not a promise that every crowded diagram can accept a new component without moving its neighbors. The positions here are explicitly authored; this example does not benchmark automatic layout locks or an LLM's success rate.
+**The starting layout reserves space for the queue and uses explicit positions.** In a crowded diagram, make room for the new component before routing its connections.
 
 ## 1. Open the existing editable project
 
@@ -2216,7 +2215,7 @@ isotopo design out/queue-edit/project.isotopo.json out/renamed
 isotopo serve out/renamed/project.isotopo.json
 ```
 
-Check that Jobs appears, the queue remains connected, and the other components retain their positions. The point is not that renaming is difficult. It is that the next participant must receive the latest source and layout state, not a screenshot or yesterday's project.
+Check that Jobs appears, the queue remains connected, and the other components retain their positions. Hand this latest project to the next participant so they continue from your saved changes.
 
 For manually dragged diagrams and the distinction between source coordinates and saved layout state, read [preserving diagram layout](/guides/preserve-diagram-layout).
 
@@ -2233,7 +2232,7 @@ The checks verify that:
 - A follow-up Worker-to-Jobs source edit updates the SVG, preserves positions and survives another reopen.
 - The downloadable files and comparison frame match the reproducible output.
 
-The documentation image checks also inspect routed output and generate review images at 320, 576 and 1600 pixels. These are checks of this fixture and workflow, not a general guarantee that arbitrary agent edits are correct. An agent prepared this example; the deterministic reproduction does not run a fresh LLM on every test.
+The checks run against this example with the real CLI. They do not invoke an LLM. Image reviews cover 320, 576 and 1600 pixels; inspect your own diagram at its intended display size as well.
 
 ## Common questions
 
@@ -2686,72 +2685,65 @@ Choosing between tools first? See [open-source architecture diagram workflows](.
 
 ---
 
-## What is iso-topology? CLI, MCP server and Studio explained
+## Create an architecture diagram, then keep editing
 Source: https://iso-topology.mintlify.site/concepts/what-is-iso-topology
 
-iso-topology is the Apache-2.0 project NexusFox88/iso-topology: a local Go renderer, isotopo CLI, isotopo-mcp server and Studio editor for editable 2.5D architecture diagrams.
+Create architecture diagrams with your agent, refine them in local Studio, and keep editable projects with your code. Explore the iso-topology workflow.
 
-**iso-topology is the specific open-source project [NexusFox88/iso-topology](https://github.com/NexusFox88/iso-topology), an Apache-2.0 architecture-diagram renderer written in Go.** Its CLI is `isotopo`, its local MCP server is `isotopo-mcp`, and its browser editor is Studio. It renders D2, YAML or JSON descriptions into fixed isometric (2.5D) or top-down diagrams and keeps editable source for subsequent changes.
+iso-topology is an open-source architecture diagram tool. Describe a system to your coding agent, get an isometric diagram, then open it in local Studio to adjust nodes, labels and connections.
 
-This name identifies a maintained software project, not a generic category of isometric visualization techniques. [中文说明](/zh/concepts/what-is-iso-topology)
+Save the project and continue from it when the architecture changes. Your agent can add a service or replace a connection; you can move a node or rename a component. The project keeps the source and layout state together.
 
-## Product identity at a glance
+[Draw your first diagram](/quickstart) · [Try adding a queue](/articles/edit-architecture-diagrams-with-ai) · [中文](/zh/concepts/what-is-iso-topology)
 
-| Fact | Official identity or behavior |
+![An existing service diagram before and after adding a queue](/assets/articles/queue-edit/comparison.svg)
+
+## Start with your agent
+
+Describe the system in your existing coding agent. Tell it who the drawing is for and which relationships matter. The agent writes the source, runs the local renderer and saves an image plus an editable project. You can start with a small system without writing YAML yourself.
+
+For example: “Draw an API that sends jobs to a queue, a worker that processes them, and a database for the results. Give me the image and editable project.”
+
+The [quickstart](/quickstart) includes an installation-and-drawing prompt. For service tiers, clusters and cloud resources, follow the [cloud architecture guide](/guides/agent-isometric-cloud-architecture).
+
+## Refine it in Studio
+
+Studio runs in your local browser. Use it to edit labels, move nodes, adjust supported connection properties or edit the source directly. YAML supports the complete visual-edit workflow.
+
+```bash
+isotopo serve project.isotopo.json
+```
+
+Wait for the save confirmation before handing the file back to your agent. When taking turns, let one participant save at a time so changes do not overwrite each other. [Explore Studio](/guides/studio).
+
+## Keep the drawing with your project
+
+Use the SVG in a README, technical document or design review. Keep the `.isotopo.json` project for its source and layout state. Commit both to Git to review changes and reproduce a drawing from a saved revision.
+
+The [queue example](/articles/edit-architecture-diagrams-with-ai) replaces API → Worker with API → Queue → Worker. Download the before and after projects, inspect the diff, and make your own next edit.
+
+## Choose an interface
+
+| Interface | Use it for |
 | --- | --- |
-| Project and repository | [NexusFox88/iso-topology](https://github.com/NexusFox88/iso-topology) |
-| License | [Apache-2.0](https://github.com/NexusFox88/iso-topology/blob/main/LICENSE) |
-| Go module | `github.com/NexusFox88/iso-topology` |
-| CLI executable | `isotopo` |
-| MCP executable | `isotopo-mcp`, local stdio transport |
-| Visual editor | Studio, opened locally with `isotopo serve` or `isotopo studio` |
-| Source formats | D2, YAML and JSON; YAML supports the complete source-preserving visual-edit workflow |
-| Portable editable project | `.isotopo.json`, containing source and layout state |
-| Diagram views | Fixed isometric projection and top-down plan view |
-| Main outputs | SVG and HTML preview; PNG snapshot needs an external rasterizer |
+| CLI: `isotopo` | Generate, inspect and export diagrams from a terminal, script or agent |
+| MCP: `isotopo-mcp` | Let an MCP-compatible agent discover capabilities and call structured drawing tools |
+| Studio | Inspect, adjust and save a project in your local browser |
+| Go library | Embed parsing, rendering and supported editing operations in your application |
 
-These pages describe current `main`. Use the [installation guide](/getting-started/01-install) for the supported distribution and version checks. A historical evaluation or older bundle does not establish the capabilities of every release.
+An agent can use the CLI directly or [connect through MCP](/agent/MCP). Your agent supplies the model; rendering happens locally. Source formats include D2, YAML and JSON. See [choosing a format](/guides/choose-format).
 
-## What do CLI, MCP and Studio each do?
+## When is it a good fit?
 
-| Interface | What you do with it | What it does not supply |
-| --- | --- | --- |
-| CLI | Run `design` to produce a diagram and project; `render` for lower-level rendering; `validate`, `evaluate`, `repair` and `snapshot` for inspection and export workflows | A built-in language model or automatic understanding of an arbitrary repository |
-| MCP server | Give an existing agent structured discovery, design, validation, evaluation, repair, rendering, preview, snapshot and node-appearance tools | A hosted agent, cloud account scanner or promise of correct architecture |
-| Studio | Inspect the result, edit source and properties, move nodes, adjust connections, save and export the current project | A multi-user hosted whiteboard or a complete editor embedded inside an exported SVG |
-| Go library | Embed parsing, rendering and supported editing operations in another Go application | A separate hosted rendering service |
+Isometric views help explain groups, layers and replicas. Top-down views help with dense connections. Both work as static documentation images. The depth comes from a fixed isometric projection; there is no freely rotating 3D camera.
 
-The current MCP implementation registers nine tools: `iso_capabilities`, `iso_design`, `iso_validate`, `iso_evaluate`, `iso_repair`, `iso_render`, `iso_snapshot`, `iso_preview` and `iso_node_appearance`. Use the [MCP contracts](/agent/MCP) and the installed server's tool discovery for arguments and version-specific availability.
+Large systems often benefit from several smaller diagrams. Decide what each view should explain, then inspect the labels and arrows at the intended display size. [Choose an architecture view](/guides/choose-architecture-view).
 
-An agent can use the CLI directly; MCP is an alternative structured interface, not a prerequisite for drawing. Claude Code and Codex have [recorded workflow evidence](/agent/evaluation). Configuration guidance for other [clients](/agent/clients) should not be read as a comparative reliability benchmark.
+## About the project
 
-## What does “2.5D” mean here?
+iso-topology is maintained at [NexusFox88/iso-topology](https://github.com/NexusFox88/iso-topology) under Apache-2.0. Its Go module is `github.com/NexusFox88/iso-topology`.
 
-The rendered diagram has visible depth, height, faces and layering through a fixed isometric projection. It is an SVG scene, not a freely rotatable WebGL environment. Switching to top-down changes the projection; zooming and panning do not turn it into a free-camera 3D editor.
-
-The authored geometry can include world coordinates and height. It is inaccurate to describe the entire product as only a two-dimensional grid. Automatic layouts and relative placement are also available, so agents need not manually calculate every coordinate. See [source and layout](/concepts/source-and-layout) and [why isometric](/concepts/why-isometric).
-
-Some geometry can come from supported imported model assets; that does not change the fixed-projection output contract. Do not infer camera orbit, a live 3D simulation or an infrastructure monitoring system from the appearance of the diagram.
-
-## Can people edit an agent's diagram?
-
-Yes. Open the generated project in Studio, edit supported properties or source, move nodes and save. Keep source and layout state together for the next agent revision. YAML has the complete direct-manipulation workflow; support for rendering D2 or JSON does not imply identical visual-edit operations for every format.
-
-[The queue-edit walkthrough](/articles/edit-architecture-diagrams-with-ai) includes downloadable before/after projects, a source diff and a runnable reopen check. It preserves existing positions in a fixture with explicit coordinates and available space. It is evidence of that workflow, not proof that all edits preserve layout automatically.
-
-## Does it read Terraform, Kubernetes or cloud accounts automatically?
-
-The diagram renderer accepts the supported diagram formats. An external coding agent can inspect Terraform, Kubernetes manifests or application code and author the diagram source. That is an agent-driven interpretation step, not a built-in universal infrastructure importer or live cloud discovery service. Keep an [evidence table](/guides/architecture-diagrams-from-code) and mark unknown relationships rather than inventing them.
-
-Cloud and brand icons are available through supported catalogs and URI schemes. A branded icon does not imply provider-certified architecture, a semantically validated cloud resource or a 3D model for every service. Discover actual assets in the [icon catalog](/agent/ICONS); do not guess icon names or copy stale counts.
-
-## What can be claimed about reliability?
-
-Validation checks defined source rules. Diagnostics inspect supported geometry cases. Repair is bounded and may leave warnings. The author still checks the actual image, directions, labels and architectural meaning.
-
-There is no substantiated universal “highest agent success rate” or “orders of magnitude fewer errors” claim. Use the [maintainer-run evaluation](/agent/evaluation) within its stated scope, and reproduce the task that matters to you.
-
-**Start here:** [first diagram](/quickstart) · [agent-generated cloud architecture](/guides/agent-isometric-cloud-architecture) · [Studio](/guides/studio) · [features and limits](/concepts/features-and-limits).
+[Install](/getting-started/01-install) · [MCP reference](/agent/MCP) · [Features and limits](/concepts/features-and-limits)
 
 ---
 
@@ -2759,9 +2751,6 @@ There is no substantiated universal “highest agent success rate” or “order
 Source: https://iso-topology.mintlify.site/concepts/why-isometric
 
 When to use isometric diagrams as code, how D2 and YAML layouts differ, and the tradeoffs of the renderer.
-
-[What is iso-topology? CLI, MCP and Studio](/concepts/what-is-iso-topology) · [Draw editable 2.5D cloud diagrams with an agent](/guides/agent-isometric-cloud-architecture)
-
 
 Isometric architecture diagrams use depth to distinguish groups, replicas and
 layers. iso-topology generates these diagrams from version-controlled text, so
@@ -2820,6 +2809,8 @@ feedback, not a guarantee that an architecture is correct or every diagram is re
   uses additional rendering tools, described in [publishing](../getting-started/05-publishing.md).
 
 For the current interfaces and limitations, see [Features and limits](./features-and-limits.md).
+
+[Getting to know iso-topology](/concepts/what-is-iso-topology) · [Cloud architecture walkthrough](/guides/agent-isometric-cloud-architecture)
 
 ---
 
@@ -4053,7 +4044,7 @@ Use iso-topology with a coding agent to author cloud architecture source, render
 | Rotate around a 3D data center | Outside the fixed-projection output contract |
 | Discover a live AWS/Azure/GCP account automatically | Requires a separate evidence-gathering workflow; the renderer does not supply universal cloud discovery |
 
-This is a suitability guide for iso-topology, not a measured ranking of competing agents or renderers. For other workflow categories, see [choosing an open-source diagram tool](/guides/open-source-architecture-diagram-tools).
+For a broader view of diagramming workflows, see [choosing an open-source diagram tool](/guides/open-source-architecture-diagram-tools).
 
 ## Start from a concrete cloud diagram
 
@@ -4099,7 +4090,7 @@ isotopo serve out/cloud/project.isotopo.json
 
 With MCP, connect the installed `isotopo-mcp` server using the [client setup](/agent/MCP). Start with capability discovery, then supply the authored `dsl` and `format` to `iso_design`. For the next revision, pass the current `layout_state` as `previous`. Tools and argument availability follow the installed version.
 
-CLI and MCP reach the same product workflow. Neither inherently proves that the agent interpreted your infrastructure correctly.
+Use whichever interface fits your agent. Review the resulting architecture against your source files before publishing.
 
 ## Keep cloud facts separate from visual choices
 
@@ -4107,7 +4098,7 @@ When drawing an existing deployment, ask the agent to read the relevant files an
 
 Specify which view you need: logical service relationships, deployment boundaries, or a request path. A box labeled VPC is an authored group, not validation that its contents have correct networking or IAM configuration. [Choose the architecture view](/guides/choose-architecture-view) before adding detail.
 
-Use catalog-supported icons and styles. Do not ask the agent to invent URI names, assume every vendor service has a dedicated 3D asset, or mix an unverified icon count into its instructions.
+Choose icons from the [icon catalog](/agent/ICONS), then reuse a consistent style across the diagram.
 
 ## Test the second edit
 
@@ -4117,7 +4108,7 @@ Download the [queue-edit before project](/assets/articles/queue-edit/before.isot
 
 Check the graph diff, render the changed source, reopen the exported project, and confirm the new relationship remains. Then change a label in Studio and reopen again. Keep the latest project as the handoff; an exported screenshot cannot preserve source and layout state.
 
-The fixture has space reserved for the queue. Dense cloud diagrams may require local repositioning, smaller views or a top-down projection. “Editable” means there is a supported revision path, not that every added node fits without adjustment.
+The example reserves space for the queue. For a denser diagram, make room locally or split the architecture into smaller views.
 
 ## Frequently asked questions
 
@@ -4132,10 +4123,6 @@ Both paths are supported. Start with the CLI if your agent already runs commands
 ### Can I import any Terraform repository directly?
 
 This workflow asks an external agent to interpret evidence and author supported diagram source. It does not claim a universal native Terraform importer. See [diagrams from code](/guides/architecture-diagrams-from-code).
-
-### Is it more reliable than a draw.io skill or a custom Three.js template?
-
-This page does not establish that ranking. Evaluate the same task, source fidelity, editing handoff, export and visual checks for each candidate. iso-topology's differentiator here is its combination of structured source, local rendering, fixed isometric output and a portable Studio project.
 
 ### Will validation catch every overlapping line?
 
@@ -5185,9 +5172,6 @@ Source: https://iso-topology.mintlify.site/guides/open-source-architecture-diagr
 
 Compare visual canvases, diagrams as code, C4 modeling, and editable isometric diagrams. Choose by the next change you need to make.
 
-[What is iso-topology? CLI, MCP and Studio](/concepts/what-is-iso-topology) · [Draw editable 2.5D cloud diagrams with an agent](/guides/agent-isometric-cloud-architecture)
-
-
 Open-source architecture diagram tools include draw.io and Excalidraw for visual authoring; Mermaid, D2 and PlantUML for text-driven diagrams; Diagrams for Python-defined infrastructure; Structurizr DSL for C4 models; and iso-topology for editable isometric or top-down architecture scenes. Choose by the document you want to maintain and the next change you need to make.
 
 This guide is written by the iso-topology maintainers. The descriptions below are based on the linked official documentation, checked December 3, 2026. This is a workflow guide, not a performance ranking or a hands-on benchmark of every listed tool. [Read in Chinese](../zh/guides/open-source-architecture-diagram-tools.md).
@@ -5241,6 +5225,8 @@ For a README, [edit a three-component service and export it into your repository
 For complete source examples, use [RAG](../examples/rag-pipeline.md), [ClickHouse](../examples/clickhouse-architecture.md) or [LangChain](../examples/langchain-agent-architecture.md). To keep the resulting diagram current, follow the [source-to-CI publishing workflow](../getting-started/05-publishing.md).
 
 Before choosing a renderer, [choose the architecture view](./choose-architecture-view.md): context, logical containers, deployment instances, or a request scenario answer different questions.
+
+[Getting to know iso-topology](/concepts/what-is-iso-topology) · [Cloud architecture walkthrough](/guides/agent-isometric-cloud-architecture)
 
 ---
 
@@ -5584,9 +5570,6 @@ Grouped diagrams also report `group-caption-route` when a submitted polyline str
 Source: https://iso-topology.mintlify.site/guides/studio
 
 Edit diagrams in a local browser workbench with live source and canvas interactions.
-
-[What is iso-topology? CLI, MCP and Studio](/concepts/what-is-iso-topology) · [Draw editable 2.5D cloud diagrams with an agent](/guides/agent-isometric-cloud-architecture)
-
 
 For a complete example, [create and revise a service diagram with an agent](/guides/ai-architecture-diagram-workflow), then [keep manual layout edits across revisions](/guides/preserve-diagram-layout).
 
@@ -6029,6 +6012,8 @@ python3 tools/viewer-test/cdp_test.py
 <link rel="alternate" hrefLang="en" href="https://iso-topology.mintlify.site/guides/studio" />
 <link rel="alternate" hrefLang="zh" href="https://iso-topology.mintlify.site/zh/guides/studio" />
 
+[Getting to know iso-topology](/concepts/what-is-iso-topology) · [Cloud architecture walkthrough](/guides/agent-isometric-cloud-architecture)
+
 ---
 
 ## Style labels, icons, and themes
@@ -6294,7 +6279,6 @@ Give your existing coding agent one prompt to install iso-topology and draw. Kee
       <div className="iso-figure-caption"><span>product-workflow.yaml</span><a href="/assets/product-workflow.yaml">Download source ↓</a></div>
     </div>
   </section>
-  <p className="iso-description">iso-topology is the Apache-2.0 project NexusFox88/iso-topology: a local renderer, CLI, MCP server and Studio editor for editable isometric and top-down architecture diagrams.</p>
   <div className="iso-format-strip"><span>ONE PROMPT → INSTALL & DRAW → REFINE</span><span>Natural language <span aria-hidden="true">/</span> Saved project</span><span className="iso-strip-end">Local rendering · Isometric & top-down</span></div>
   <section id="start-with-your-agent" className="iso-section iso-start" aria-labelledby="iso-start-title">
     <div className="iso-start-copy"><p className="iso-eyebrow">START HERE</p><h2 id="iso-start-title">Send this to your agent.</h2><p>Start in a local project and replace the architecture with your own. Your agent needs access to local commands and files.</p><div className="iso-start-links"><a href="/quickstart#first-time-install-iso-topology">Install and connect manually →</a><a href="/quickstart">Complete quickstart →</a></div></div>
@@ -6347,9 +6331,6 @@ link I can open. Do not stop at installation instructions or source code.
 Source: https://iso-topology.mintlify.site/quickstart
 
 Use your installed coding agent: ask it to install iso-topology and draw, or install manually. Keep refining through conversation and local Studio.
-
-[What is iso-topology? CLI, MCP and Studio](/concepts/what-is-iso-topology) · [Draw editable 2.5D cloud diagrams with an agent](/guides/agent-isometric-cloud-architecture)
-
 
 **Use the coding agent you already have to describe, see, and refine your architecture.** Start in a local project or diagram folder where your agent can run commands and save files.
 
@@ -6500,6 +6481,8 @@ When you finish editing, ask the agent to stop the Studio service it started; cl
 
 <link rel="alternate" hrefLang="en" href="https://iso-topology.mintlify.site/quickstart" />
 <link rel="alternate" hrefLang="zh" href="https://iso-topology.mintlify.site/zh/quickstart" />
+
+[Getting to know iso-topology](/concepts/what-is-iso-topology) · [Cloud architecture walkthrough](/guides/agent-isometric-cloud-architecture)
 
 ---
 
@@ -9436,64 +9419,65 @@ nodes:
 
 ---
 
-## iso-topology 是什么？CLI、MCP、Studio 与 2.5D 能力边界
+## 用 iso-topology 画图，然后接着改
 Source: https://iso-topology.mintlify.site/zh/concepts/what-is-iso-topology
 
-明确识别 NexusFox88/iso-topology：Apache-2.0 开源 Go 架构图工具，提供 isotopo CLI、isotopo-mcp 和本地 Studio，输出可编辑的等距与俯视架构图。
+用 Agent 创建架构图，在本地 Studio 调整，保存可编辑项目并随代码维护。了解 iso-topology 的绘图、编辑与导出工作流。
 
-**iso-topology 指的是具体开源项目 [NexusFox88/iso-topology](https://github.com/NexusFox88/iso-topology)，不是“等距拓扑方案”的泛称。** 它是采用 Apache-2.0 协议的 Go 架构图渲染器，提供 `isotopo` CLI、`isotopo-mcp` 本地 MCP 服务和 Studio 浏览器编辑器。从 D2、YAML 或 JSON 图源生成固定等距视角（2.5D）或俯视图，保留源文件供后续修改。
+iso-topology 是一个开源架构图工具。你可以把系统描述交给 Coding Agent，让它生成带有立体层次的架构图，再到本地 Studio 里调整节点、标签和连接。
 
-[English product facts](/concepts/what-is-iso-topology)
+保存项目后，下次架构变化就可以接着改：让 Agent 增加一个服务、替换一条连接，或者自己打开项目调整布局。图源和布局状态会随项目一起保留。
 
-## 项目身份
+[开始画第一张图](/zh/quickstart) · [看一个增加队列的例子](/articles/edit-architecture-diagrams-with-ai) · [English](/concepts/what-is-iso-topology)
 
-| 项目 | 准确信息 |
+![同一张架构图增加队列前后的变化](/assets/articles/queue-edit/comparison.svg)
+
+## 先让 Agent 画出来
+
+在你已有的 Coding Agent 中描述系统，说明这张图是给谁看的、需要讲清哪条路径。Agent 编写图源，调用本地渲染器，生成图片和可编辑项目。你可以先从一个小系统开始，不必手写 YAML。
+
+例如：“画一个 API 接收请求、把任务交给队列、由 Worker 处理并写入数据库的系统。给我图片和可编辑项目。”
+
+[快速开始](/zh/quickstart)包含安装出图提示词。如果需要云服务分层、集群或数据库分组，继续看[云架构图指南](/zh/guides/agent-isometric-cloud-architecture)。
+
+## 在 Studio 里调整
+
+Studio 是运行在本地浏览器中的编辑器。打开项目后，可以改标签、移动节点、调整支持的连接属性，也可以直接编辑图源。YAML 支持完整的可视化编辑流程。
+
+```bash
+isotopo serve project.isotopo.json
+```
+
+修改后等待保存确认，再把最新项目交给 Agent 继续处理。多人接续修改时，一次由一方保存文件，避免覆盖对方的改动。[了解 Studio](/guides/studio)。
+
+## 把图和项目一起留下
+
+SVG 用于 README、文档和方案评审；`.isotopo.json` 项目保留图源和布局状态。把它们放进 Git，就能查看架构修改前后的差异，也能从某个版本重新出图。
+
+在[增加队列的示例](/articles/edit-architecture-diagrams-with-ai)里，API 直连 Worker 被改为 API → Queue → Worker。页面提供修改前后的项目和源文件 diff，你可以下载后继续编辑。
+
+## 选择顺手的入口
+
+| 入口 | 适合怎么用 |
 | --- | --- |
-| GitHub 仓库 | [NexusFox88/iso-topology](https://github.com/NexusFox88/iso-topology) |
-| 开源协议 | [Apache-2.0](https://github.com/NexusFox88/iso-topology/blob/main/LICENSE) |
-| Go module | `github.com/NexusFox88/iso-topology` |
-| 命令行程序 | `isotopo` |
-| MCP 服务 | `isotopo-mcp`，本地 stdio 通信 |
-| 可视化编辑器 | Studio，通过 `isotopo serve` 或 `isotopo studio` 启动 |
-| 可移交项目 | `.isotopo.json`，同时保存图源和布局状态 |
-| 主要输出 | SVG、HTML 预览；PNG 快照需要外部栅格化工具 |
+| CLI：`isotopo` | 在终端、脚本或 Agent 中生成、检查和导出图表 |
+| MCP：`isotopo-mcp` | 让支持 MCP 的 Agent 通过结构化工具发现能力、绘图和检查结果 |
+| Studio | 在本地浏览器中看图、调整和保存项目 |
+| Go 库 | 将解析、渲染和支持的编辑操作集成到自己的应用 |
 
-官网文档跟随当前 `main`。安装版本、历史评测和旧版扩展包可能不同，请以[安装说明](/getting-started/01-install)和已安装程序的能力发现结果为准。
+Agent 可以直接用 CLI，也可以[接入 MCP](/agent/MCP)。模型由你使用的 Agent 提供，绘图在本地执行。支持的图源格式包括 D2、YAML 和 JSON；选择依据见[格式指南](/guides/choose-format)。
 
-## CLI、MCP 和 Studio 分别解决什么问题？
+## 什么时候适合用它？
 
-- **CLI：**通过 `design` 生成图片、报告和项目；也提供 `render`、`validate`、`evaluate`、`repair`、`snapshot` 等工作流。它本身不包含语言模型。
-- **MCP：**向已有 Agent 暴露结构化工具，让 Agent 发现图源规范、提交设计、验证、检查、修复和导出。它不是一个托管 Agent，也不是云账号扫描器。
-- **Studio：**在本地浏览器里看图、编辑源文件和属性、移动节点、调整连接并保存项目。它不是多人在线白板，导出的 SVG 也不携带完整编辑器。
-- **Go 库：**供其他 Go 应用嵌入解析、渲染和支持的编辑操作。
+等距视图适合表达分组、层次和多个实例，俯视图有助于阅读密集连接。两者都能用于静态文档。图中的立体感来自固定等距投影，无法像 3D 场景那样自由旋转摄像机。
 
-当前 MCP 实现注册 9 个工具：`iso_capabilities`、`iso_design`、`iso_validate`、`iso_evaluate`、`iso_repair`、`iso_render`、`iso_snapshot`、`iso_preview`、`iso_node_appearance`。参数和版本边界见 [MCP 文档](/agent/MCP)。Agent 也可以直接调用 CLI，不需要先配置 MCP 才能绘图。
+复杂架构通常需要拆成几张图。先决定每张图要解释什么，再选择布局；出图后检查目标尺寸下的文字和箭头。[了解视图选择](/guides/choose-architecture-view)。
 
-Claude Code 和 Codex 有[已记录的工作流证据](/agent/evaluation)。其他客户端的配置示例不等于已经在每个客户端上完成可靠性评测。
+## 项目信息
 
-## 2.5D 是否等于真 3D？
+iso-topology 使用 Apache-2.0 协议，由 [NexusFox88/iso-topology](https://github.com/NexusFox88/iso-topology) 仓库维护。Go module 为 `github.com/NexusFox88/iso-topology`。
 
-这里的 2.5D 是通过固定等距投影表现深度、高度、立体表面和层次，最终输出 SVG。**不提供自由旋转的 3D 摄像机。** 缩放、平移和切换俯视图不等于可以绕着场景旋转观察。
-
-图源可以包含世界坐标和高度，因此“只是二维网格”也不是完整描述。工具还提供自动布局和相对位置，Agent 不必手算每个坐标。支持的模型资产可以参与场景表达，但不改变固定投影的输出边界。详见[布局与图源](/concepts/source-and-layout)。
-
-## Agent 画完后，人能接着修改吗？
-
-能。在 Studio 打开项目，修改支持的属性、源文件和节点位置，再保存给 Agent。YAML 支持完整的直接编辑流程；D2 和 JSON 的渲染支持不意味着每一种可视化修改操作都同样适用。
-
-[增加队列的真实流程](/articles/edit-architecture-diagrams-with-ai)提供修改前后项目、源文件 diff 和可重复执行的重开检查。示例使用显式位置并预留空间，不能据此保证所有新节点都能在不移动邻居的情况下加入。
-
-## 能直接扫描 Terraform、Kubernetes 或云账号吗？
-
-渲染器接收支持的图源格式。外部 Coding Agent 可以阅读 Terraform、Kubernetes manifests 或代码，再编写图源；这是 Agent 的证据分析步骤，不等于产品内置了通用基础设施导入器或实时云发现服务。为节点和连接保留[代码证据](/guides/architecture-diagrams-from-code)，不要补画未经确认的资源。
-
-云厂商和品牌图标应从[实际图标目录](/agent/ICONS)发现。图标不代表官方认证的架构，也不意味着每一种云服务都有专用立体模型。
-
-## 是否可以说它“Agent 成功率最高”？
-
-不能从现有材料推出这样的通用排名，也没有“错误率低几个数量级”的测试依据。校验、诊断和修复都有明确范围，仍须查看真实图片和架构语义。[维护者评测](/agent/evaluation)应在其样本、环境和版本范围内解读。
-
-下一步：[用 Agent 画立体云架构图](/zh/guides/agent-isometric-cloud-architecture) · [快速开始](/zh/quickstart) · [Studio](/guides/studio)。
+[安装](/getting-started/01-install) · [MCP 工具参考](/agent/MCP) · [功能与边界](/concepts/features-and-limits)
 
 ---
 
@@ -9857,9 +9841,9 @@ isotopo serve out/cloud/project.isotopo.json
 
 ## 从代码画图时，不要把推测当事实
 
-让 Agent 阅读 Terraform、Kubernetes manifests 或应用代码，并为节点和连接记录证据。渲染器不提供通用 Terraform 原生导入或云账号扫描。一个标为 VPC 的组也不能证明网络、安全组或 IAM 配置正确。
+让 Agent 阅读 Terraform、Kubernetes manifests 或应用代码，再整理组件与连接。检查每条关系来自哪个文件，把尚未确认的部分标出来。目前这一步由 Agent 完成；渲染器接收整理后的图源。
 
-图标从[支持目录](/agent/ICONS)查找，不要编造 URI，或默认每个云资源都有专用 3D 模型。详见[从代码生成架构图](/guides/architecture-diagrams-from-code)。
+从[图标目录](/agent/ICONS)选择组件，并保持整张图的风格一致。代码与连接的核对方法见[从代码生成架构图](/guides/architecture-diagrams-from-code)。
 
 ## 用第二次修改验证工作流
 
@@ -9874,10 +9858,6 @@ isotopo serve out/cloud/project.isotopo.json
 ### 能自由旋转 3D 视角吗？
 
 不能。这里是固定等距投影和俯视图，不是自由摄像机的 3D 场景编辑器。
-
-### 对 Agent 最友好吗？
-
-目前没有足以支持通用“最好”或“成功率最高”排名的证据。可以用同一个任务比较配置成本、图源准确性、后续编辑、保存重开与视觉效果。iso-topology 在这里提供的是结构化图源、本地渲染、固定等距输出和 Studio 项目之间的完整路径。
 
 ### 校验通过就不会遮挡、断线吗？
 
@@ -10714,7 +10694,6 @@ Source: https://iso-topology.mintlify.site/zh
       <div className="iso-figure-caption"><span>product-workflow.yaml</span><a href="/assets/product-workflow.yaml">下载图源 ↓</a></div>
     </div>
   </section>
-  <p className="iso-description">iso-topology 是 NexusFox88/iso-topology 开源项目，提供本地渲染器、CLI、MCP 服务和 Studio 编辑器，生成可持续修改的等距与俯视架构图。</p>
   <div className="iso-format-strip"><span>一段提示词 → 安装出图 → 持续修改</span><span>自然语言 <span aria-hidden="true">/</span> 可编辑项目</span><span className="iso-strip-end">本地渲染 · 等距与俯视</span></div>
   <section id="start-with-your-agent" className="iso-section iso-start" aria-labelledby="iso-start-title">
     <div className="iso-start-copy"><p className="iso-eyebrow">从这里开始</p><h2 id="iso-start-title">把这段发给你的 Agent。</h2><p>在本地项目里开始，换成你自己的架构需求。Agent 需要能运行命令和保存文件。</p><div className="iso-start-links"><a href="/zh/quickstart#first-time-install-iso-topology">手动安装与接入 →</a><a href="/zh/quickstart">完整快速开始 →</a></div></div>

@@ -62,9 +62,9 @@ isotopo serve out/cloud/project.isotopo.json
 
 ## 从代码画图时，不要把推测当事实
 
-让 Agent 阅读 Terraform、Kubernetes manifests 或应用代码，并为节点和连接记录证据。渲染器不提供通用 Terraform 原生导入或云账号扫描。一个标为 VPC 的组也不能证明网络、安全组或 IAM 配置正确。
+让 Agent 阅读 Terraform、Kubernetes manifests 或应用代码，再整理组件与连接。检查每条关系来自哪个文件，把尚未确认的部分标出来。目前这一步由 Agent 完成；渲染器接收整理后的图源。
 
-图标从[支持目录](/agent/ICONS)查找，不要编造 URI，或默认每个云资源都有专用 3D 模型。详见[从代码生成架构图](/guides/architecture-diagrams-from-code)。
+从[图标目录](/agent/ICONS)选择组件，并保持整张图的风格一致。代码与连接的核对方法见[从代码生成架构图](/guides/architecture-diagrams-from-code)。
 
 ## 用第二次修改验证工作流
 
@@ -79,10 +79,6 @@ isotopo serve out/cloud/project.isotopo.json
 ### 能自由旋转 3D 视角吗？
 
 不能。这里是固定等距投影和俯视图，不是自由摄像机的 3D 场景编辑器。
-
-### 对 Agent 最友好吗？
-
-目前没有足以支持通用“最好”或“成功率最高”排名的证据。可以用同一个任务比较配置成本、图源准确性、后续编辑、保存重开与视觉效果。iso-topology 在这里提供的是结构化图源、本地渲染、固定等距输出和 Studio 项目之间的完整路径。
 
 ### 校验通过就不会遮挡、断线吗？
 

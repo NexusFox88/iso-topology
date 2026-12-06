@@ -28,7 +28,7 @@ Imagine a service that calls a worker directly. You want the API to enqueue work
 
 The direct API-to-Worker edge is removed. Client-to-API, API-to-Redis, API-to-Postgres and Worker-to-Postgres remain unchanged. The new queue uses the same visual language as the worker, so the comparison emphasizes topology rather than a restyling.
 
-**This starting layout has space reserved for the queue.** That is a useful demonstration condition, not a promise that every crowded diagram can accept a new component without moving its neighbors. The positions here are explicitly authored; this example does not benchmark automatic layout locks or an LLM's success rate.
+**The starting layout reserves space for the queue and uses explicit positions.** In a crowded diagram, make room for the new component before routing its connections.
 
 ## 1. Open the existing editable project
 
@@ -118,7 +118,7 @@ isotopo design out/queue-edit/project.isotopo.json out/renamed
 isotopo serve out/renamed/project.isotopo.json
 ```
 
-Check that Jobs appears, the queue remains connected, and the other components retain their positions. The point is not that renaming is difficult. It is that the next participant must receive the latest source and layout state, not a screenshot or yesterday's project.
+Check that Jobs appears, the queue remains connected, and the other components retain their positions. Hand this latest project to the next participant so they continue from your saved changes.
 
 For manually dragged diagrams and the distinction between source coordinates and saved layout state, read [preserving diagram layout](/guides/preserve-diagram-layout).
 
@@ -135,7 +135,7 @@ The checks verify that:
 - A follow-up Worker-to-Jobs source edit updates the SVG, preserves positions and survives another reopen.
 - The downloadable files and comparison frame match the reproducible output.
 
-The documentation image checks also inspect routed output and generate review images at 320, 576 and 1600 pixels. These are checks of this fixture and workflow, not a general guarantee that arbitrary agent edits are correct. An agent prepared this example; the deterministic reproduction does not run a fresh LLM on every test.
+The checks run against this example with the real CLI. They do not invoke an LLM. Image reviews cover 320, 576 and 1600 pixels; inspect your own diagram at its intended display size as well.
 
 ## Common questions
 

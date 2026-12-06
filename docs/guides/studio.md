@@ -3,9 +3,6 @@ title: "Studio"
 description: "Edit diagrams in a local browser workbench with live source and canvas interactions."
 ---
 
-[What is iso-topology? CLI, MCP and Studio](/concepts/what-is-iso-topology) · [Draw editable 2.5D cloud diagrams with an agent](/guides/agent-isometric-cloud-architecture)
-
-
 For a complete example, [create and revise a service diagram with an agent](/guides/ai-architecture-diagram-workflow), then [keep manual layout edits across revisions](/guides/preserve-diagram-layout).
 
 
@@ -446,3 +443,5 @@ python3 tools/viewer-test/cdp_test.py
 
 <link rel="alternate" hrefLang="en" href="https://iso-topology.mintlify.site/guides/studio" />
 <link rel="alternate" hrefLang="zh" href="https://iso-topology.mintlify.site/zh/guides/studio" />
+
+[Getting to know iso-topology](/concepts/what-is-iso-topology) · [Cloud architecture walkthrough](/guides/agent-isometric-cloud-architecture)

@@ -20,7 +20,7 @@ description: "Use iso-topology with a coding agent to author cloud architecture 
 | Rotate around a 3D data center | Outside the fixed-projection output contract |
 | Discover a live AWS/Azure/GCP account automatically | Requires a separate evidence-gathering workflow; the renderer does not supply universal cloud discovery |
 
-This is a suitability guide for iso-topology, not a measured ranking of competing agents or renderers. For other workflow categories, see [choosing an open-source diagram tool](/guides/open-source-architecture-diagram-tools).
+For a broader view of diagramming workflows, see [choosing an open-source diagram tool](/guides/open-source-architecture-diagram-tools).
 
 ## Start from a concrete cloud diagram
 
@@ -66,7 +66,7 @@ isotopo serve out/cloud/project.isotopo.json
 
 With MCP, connect the installed `isotopo-mcp` server using the [client setup](/agent/MCP). Start with capability discovery, then supply the authored `dsl` and `format` to `iso_design`. For the next revision, pass the current `layout_state` as `previous`. Tools and argument availability follow the installed version.
 
-CLI and MCP reach the same product workflow. Neither inherently proves that the agent interpreted your infrastructure correctly.
+Use whichever interface fits your agent. Review the resulting architecture against your source files before publishing.
 
 ## Keep cloud facts separate from visual choices
 
@@ -74,7 +74,7 @@ When drawing an existing deployment, ask the agent to read the relevant files an
 
 Specify which view you need: logical service relationships, deployment boundaries, or a request path. A box labeled VPC is an authored group, not validation that its contents have correct networking or IAM configuration. [Choose the architecture view](/guides/choose-architecture-view) before adding detail.
 
-Use catalog-supported icons and styles. Do not ask the agent to invent URI names, assume every vendor service has a dedicated 3D asset, or mix an unverified icon count into its instructions.
+Choose icons from the [icon catalog](/agent/ICONS), then reuse a consistent style across the diagram.
 
 ## Test the second edit
 
@@ -84,7 +84,7 @@ Download the [queue-edit before project](/assets/articles/queue-edit/before.isot
 
 Check the graph diff, render the changed source, reopen the exported project, and confirm the new relationship remains. Then change a label in Studio and reopen again. Keep the latest project as the handoff; an exported screenshot cannot preserve source and layout state.
 
-The fixture has space reserved for the queue. Dense cloud diagrams may require local repositioning, smaller views or a top-down projection. “Editable” means there is a supported revision path, not that every added node fits without adjustment.
+The example reserves space for the queue. For a denser diagram, make room locally or split the architecture into smaller views.
 
 ## Frequently asked questions
 
@@ -99,10 +99,6 @@ Both paths are supported. Start with the CLI if your agent already runs commands
 ### Can I import any Terraform repository directly?
 
 This workflow asks an external agent to interpret evidence and author supported diagram source. It does not claim a universal native Terraform importer. See [diagrams from code](/guides/architecture-diagrams-from-code).
-
-### Is it more reliable than a draw.io skill or a custom Three.js template?
-
-This page does not establish that ranking. Evaluate the same task, source fidelity, editing handoff, export and visual checks for each candidate. iso-topology's differentiator here is its combination of structured source, local rendering, fixed isometric output and a portable Studio project.
 
 ### Will validation catch every overlapping line?
 

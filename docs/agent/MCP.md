@@ -3,9 +3,6 @@ title: "Generate architecture diagrams with MCP"
 description: "Generate editable architecture diagrams through local MCP tools. Connect your existing agent, keep editable projects, and inspect rendering diagnostics."
 ---
 
-[What is iso-topology? CLI, MCP and Studio](/concepts/what-is-iso-topology) · [Draw editable 2.5D cloud diagrams with an agent](/guides/agent-isometric-cloud-architecture)
-
-
 For a complete example, [create and revise a service diagram with an agent](/guides/ai-architecture-diagram-workflow), then [keep manual layout edits across revisions](/guides/preserve-diagram-layout).
 
 
@@ -146,3 +143,5 @@ source, inspect each repair, and use the returned source for subsequent calls.
 If the server cannot be found, configure its absolute executable path. If a
 command or field is missing, check whether the installed tag differs from the
 `main` version of these docs. See [features and limits](../concepts/features-and-limits.md).
+
+[Getting to know iso-topology](/concepts/what-is-iso-topology) · [Cloud architecture walkthrough](/guides/agent-isometric-cloud-architecture)
