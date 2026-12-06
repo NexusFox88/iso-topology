@@ -3,9 +3,7 @@ title: "Go library and APIs"
 description: "Parse, render, validate, and edit diagrams through the programmable interfaces."
 ---
 
-The single entry point for every programmable surface of iso-topology. Pick the
-surface you need — each row links to its authoritative contract; nothing is
-documented in two places.
+Use this reference to embed parsing, rendering and source editing in your application. The table below links to the relevant interfaces.
 
 | Surface | What it is | Contract |
 |---|---|---|
@@ -226,7 +224,7 @@ svg := iso25d.Convert2DTo25D("cylinder", iso25d.ConvertOpts{
 ### Browser / WASM
 
 The engine compiles for `GOOS=js GOARCH=wasm`, so `RenderSource` and
-`ApplyOp`/`ApplyOpText` can run **client-side** (zero-latency edit + preview). The
+`ApplyOp`/`ApplyOpText` can run **client-side** for local editing and preview. The
 only filesystem touch — inlining a local-file icon — is build-tagged off in the
 js build and degrades to passing the reference through, so a wasm build never
 fails on a local icon. Inline local icons as `data:` URIs before handing the DSL

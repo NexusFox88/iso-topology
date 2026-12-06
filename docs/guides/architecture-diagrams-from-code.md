@@ -1,15 +1,12 @@
 ---
-title: "Architecture diagrams from code: an evidence-first workflow"
+title: "Draw an architecture diagram from your repository"
 sidebarTitle: "From repository to diagram"
-description: "Turn repository evidence into an editable architecture diagram. Separate code analysis, architectural decisions, and rendering instead of assuming automatic reverse engineering."
+description: "Turn repository evidence into an editable architecture diagram. Trace a request, record the relevant files, and keep the drawing up to date."
 ---
 
-For a complete example, [create and revise a service diagram with an agent](/guides/ai-architecture-diagram-workflow), then [keep manual layout edits across revisions](/guides/preserve-diagram-layout).
+Ask your agent to trace one request through your repository, then turn the components and calls into an editable diagram. Keep a short note of the files it used so you can update the diagram when the code changes.
 
-
-You can use an agent to read a repository and author an architecture diagram, then use iso-topology to validate, edit and render that diagram. **iso-topology does not itself crawl a repository or infer its architecture.** Its input is a diagram document, not an arbitrary source-code directory.
-
-This distinction matters when searching for an open-source code-to-architecture tool: rendering a supplied model, extracting dependencies and deciding what a diagram should communicate are different jobs. [Read in Chinese](../zh/guides/architecture-diagrams-from-code.md).
+The agent reads the code and writes diagram source; iso-topology validates and renders that source. Start with a subsystem you know well enough to review. [Read in Chinese](../zh/guides/architecture-diagrams-from-code.md).
 
 ## Decide which question the diagram answers
 
@@ -38,7 +35,7 @@ Component or edge | Evidence path/symbol | Observation | Open question
 
 Replace the placeholders with real observations. Distinguish an implemented path from a configured deployment, and label proposed components as proposed. If the repository does not show an external system's internals, represent the boundary rather than inventing its implementation.
 
-Keep this note outside the diagram DSL. A documentation convention is not an extra schema field, and adding arbitrary evidence fields to YAML can cause validation errors.
+Save this note as a separate Markdown file beside `architecture.yaml`.
 
 ## Give an agent a bounded task
 
@@ -56,7 +53,7 @@ Report what the code supports and what still needs human confirmation.
 For later changes, read the latest authoring file before editing it.
 ```
 
-The agent supplies code-reading and reasoning abilities. iso-topology supplies a diagram contract and drawing tools. Neither an attractive image nor a clean validation result proves that the inferred architecture is correct.
+Review the proposed components and connections against the files in your note before rendering.
 
 ## Render the confirmed model
 
@@ -72,9 +69,11 @@ Inspect validation output before continuing: the CLI returns 0 for clean input, 
 
 For a language-independent example of the finished source-to-image workflow, use the [CI reference repository](https://github.com/NexusFox88/iso-topology-diagrams-example). It renders an authored model; it does not automatically extract that model from application code.
 
-## Keep it current without inventing automatic synchronization
+<span id="keep-it-current-without-inventing-automatic-synchronization" />
 
-When code changes, update the evidence note and the affected diagram source in the same review. CI can regenerate the image from YAML, but this only synchronizes **diagram source to image**. It does not establish that application code and diagram source still agree.
+## Update the diagram with the code
+
+When code changes, update the diagram source and its file references in the same review. CI then regenerates the image from that source.
 
 Use a reviewer who understands the changed subsystem to check that relationship. Retain the source revision and unresolved questions so the next contributor can repeat the reasoning.
 

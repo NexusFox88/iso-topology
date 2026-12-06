@@ -36,7 +36,7 @@ font fallback at the final display size. An explicit fixed box can still overflo
 **Emphasis needs a reason.** Architecture does not require one oversized hero.
 Peers should read as peers. Use stroke weight, silhouette and a restrained accent
 for a real distinction; planned state can use dashed strokes as well as color.
-Neon, decorative glows, purple gradients and filler platforms are not defaults.
+Reuse a small palette so emphasis stays consistent across the scene.
 
 ## Choose a reading use
 
@@ -77,7 +77,7 @@ an adjacent information node when detailed notes are needed.
 
 [Read at full size](../assets/content-services.svg) · [Architecture source](../assets/content-services.yaml).
 The source contains no dimensions or positions. At 576px and below, use the
-full-size view to read body text; a fitted overview is not a readability guarantee.
+full-size view to read body text.
 
 ![An API table and a distinct storage silhouette](../assets/content-table.svg)
 

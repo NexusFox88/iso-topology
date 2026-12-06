@@ -41,10 +41,7 @@ The DSL is the editable record. Commit it alongside the project; optionally comm
 SVG output too. Generated SVG lets readers view the diagram without installing the
 renderer, while the source lets reviewers inspect changes to nodes and relationships.
 
-[Studio](../guides/studio.md) provides a local visual editor for source and canvas
-adjustments. [MCP tools](../agent/MCP.md) let an agent discover supported fields,
-validate a candidate, evaluate its layout and render it. These tools provide
-feedback, not a guarantee that an architecture is correct or every diagram is readable.
+Use [Studio](../guides/studio.md) for canvas and source adjustments, or [MCP tools](../agent/MCP.md) to let your agent validate and revise the drawing. To try a layered system, follow the [cloud architecture walkthrough](/guides/agent-isometric-cloud-architecture).
 
 ## Tradeoffs
 
@@ -61,5 +58,3 @@ feedback, not a guarantee that an architecture is correct or every diagram is re
   uses additional rendering tools, described in [publishing](../getting-started/05-publishing.md).
 
 For the current interfaces and limitations, see [Features and limits](./features-and-limits.md).
-
-[Getting to know iso-topology](/concepts/what-is-iso-topology) · [Cloud architecture walkthrough](/guides/agent-isometric-cloud-architecture)

@@ -1,12 +1,12 @@
 ---
 title: "C4 容器图、部署图、请求流程图，该画哪一种？"
 sidebarTitle: "选择架构视图"
-description: "按问题选择系统上下文、容器、部署或请求交互视图，用两份可编辑 Report 服务图源理解逻辑元素与部署实例，并明确 iso-topology 的适用边界。"
+description: "按问题选择系统上下文、容器、部署或请求交互视图，用两份可编辑 Report 服务图源理解逻辑元素与部署实例。"
 ---
 
 先确定这张架构图要回答什么问题：系统上下文图解释使用者与相邻系统，容器图解释应用和数据存储，部署图解释某个环境中的实例放在哪里，动态或时序视图解释一次具体交互的顺序。**等距和俯视是画面的呈现方式，不决定这些语义。** [English](../../guides/choose-architecture-view.md)。
 
-iso-topology 可以将 D2、YAML 或 JSON 中的结构渲染为可编辑架构草图，支持本地和 Agent 修改。它不导入 Structurizr DSL，也不校验 C4 模型语义。若核心需求是维护可复用的 C4 架构模型，可先评估以此为目标的 [Structurizr DSL](https://docs.structurizr.com/dsl)。
+下面用两份 YAML 分别画逻辑应用和部署实例。如果你需要让多张视图共享一个 C4 模型，可以使用 [Structurizr DSL](https://docs.structurizr.com/dsl)；本例的两张图由作者分别维护。
 
 ## 让一个视图回答一个主要问题
 
@@ -39,7 +39,7 @@ iso-topology 可以将 D2、YAML 或 JSON 中的结构渲染为可编辑架构�
 
 [可编辑 YAML](../../assets/architecture-deployment-view.yaml) · [完整 SVG](../../assets/architecture-deployment-view.svg) · [PNG](../../assets/architecture-deployment-view.png)
 
-这次虚线边界表示虚拟机，内部方块和圆柱表示实例。箭头继续表示应用依赖关系。仅凭这张图不能推导出网络安全、TLS 配置、高可用或复制保障。
+这次虚线边界表示虚拟机，内部方块和圆柱表示实例。箭头继续表示应用依赖关系。
 
 | 第一份图源的逻辑元素 | 第二份图源的实例 | 本例的部署位置 |
 | --- | --- | --- |
@@ -77,7 +77,7 @@ go build -o isotopo ./cmd/isotopo
 
 ## 先审语义，再审外观
 
-C4 的[记法说明](https://c4model.com/diagrams/notation)允许不同视觉样式，同时强调标题、元素类型、职责、技术和关系需要清楚。这里两张图是原创教学草图，不是完整 C4 合规性的证明。
+按 C4 的[记法说明](https://c4model.com/diagrams/notation)，写清元素类型、职责、技术和关系，帮助读者理解这张图。
 
 发布自己的版本前检查：
 
@@ -87,6 +87,6 @@ C4 的[记法说明](https://c4model.com/diagrams/notation)允许不同视觉样
 - 标签与说明能否在不依赖颜色的情况下解释结构？
 - 哪些代码、配置或观测支持这些关系？哪些仍是假设？
 
-`validate` 成功说明图表文档通过检查，不能证明这些系统事实。要求 Agent 保持选定视图、引用依据，并将未知关系保留为待核实，而不是补上看似合理的连线。
+让 Agent 起草时，要求它列出待核实的关系，留给评审确认。
 
 [比较开源工具](./open-source-architecture-diagram-tools.md) · [构图、样式与导出](./build.md) · [从代码依据到架构图](./architecture-diagrams-from-code.md)

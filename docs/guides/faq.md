@@ -35,7 +35,7 @@ Usually you can start with automatic layouts or relative placement. Explicit off
 
 ## Why did automatic layout stop after a drag?
 
-The visual edit freezes relevant positions into offsets. Undo or restore the source layout declarations to return to declarative placement. [Source and layout](../concepts/source-and-layout.md).
+In a plain YAML file, a drag can replace the affected layout with explicit offsets. Undo or restore the layout declarations to resume automatic placement. Use a saved project to keep drag locks separate from source. [Source and layout](../concepts/source-and-layout.md).
 
 ## Does Studio save automatically?
 

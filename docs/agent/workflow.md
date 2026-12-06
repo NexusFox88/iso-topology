@@ -1,13 +1,10 @@
 ---
 title: "An agent can discover, repair, and inspect its diagram"
 sidebarTitle: "Agent workflow"
-description: "A concrete agent workflow with eight MCP tools, structured feedback, source continuity, and visual verification."
+description: "A concrete agent workflow with MCP tools, structured feedback, source continuity, and visual verification."
 ---
 
 iso-topology gives an agent the information needed for its **next action**: supported fields before writing, located diagnostics after validation, revised YAML after repair, and visual artifacts before delivery.
-
-For measured task results, raw source/SVG artifacts and limitations, see the
-[workflow evidence](/agent/evaluation).
 
 For code-derived diagrams, start with the [repository evidence workflow](../guides/architecture-diagrams-from-code.md). For client and model boundaries, read [local rendering and data](../guides/local-rendering-and-data.md).
 
@@ -53,6 +50,7 @@ flowchart LR
 | Stage | MCP tool | Useful feedback |
 | --- | --- | --- |
 | Design and continue | `iso_design` | Drawing, current source, layout state and project for the next revision. |
+| Customize a node | `iso_node_appearance` | Discover and edit supported node appearance fields. |
 | Discover | `iso_capabilities` | Shapes, primitives, fields, enums and themes from the engine. |
 | Check | `iso_validate` | Issue severity, source path and suggestions where available. |
 | Assess | `iso_evaluate` | Layout and composition observations to guide the next edit. |

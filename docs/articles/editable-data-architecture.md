@@ -73,7 +73,7 @@ A reliable workflow rereads the saved source, renders it into a fresh output dir
 
 A source file and an SVG are different representations, so a literal text diff between them is not a useful equivalence test. Instead, regenerate the expected artifact from the saved source with a pinned renderer and configuration. Compare that generated result with the artifact being committed. Review a semantic source diff alongside structural and visual output checks.
 
-Byte equality can be useful in a fixed environment. Pixel checks can catch clipping and lost connectors. Neither proves that the proposed architecture is correct. Those are complementary checks on the change and its representation.
+Use byte comparisons in a fixed build environment to spot unexpected changes, and inspect the rendered image for clipping and lost connectors.
 
 New to diagrams as code? [Start with a small app](/articles/architecture-diagram-from-text) for a short, illustrated introduction.
 
@@ -83,7 +83,7 @@ New to diagrams as code? [Start with a small app](/articles/architecture-diagram
 
 For this article, iso-topology rendered the topology geometry from JSON scenes. A separate, linked composition script arranged titles, captions, and the before/after layout; resvg produced the PNGs. Reproducing the final editorial images therefore requires the scenes and that script, along with the renderer and fonts.
 
-A fresh rebuild of the five SVGs and five PNGs matched the preceding outputs byte-for-byte in the same local environment. That is a narrow reproducibility check, not a promise of identical rendering across operating systems, font installations, or future renderer versions.
+The [source directory](https://github.com/NexusFox88/iso-topology/tree/main/tools/gen-doc-images/editorial/room-to-dream) records the renderer, fonts and rebuild commands used for these images.
 
 The three visual languages serve the explanation: warm paper for DuckDB’s exploratory workflow, layered engineering platforms for Databricks, and clear blue consumption paths for Snowflake. The underlying aim is the same: give the next question a shape that other people can review.
 
@@ -98,4 +98,3 @@ A polished diagram can still hold an unfinished idea. Share its source, and some
 [Download all five illustrations and sources](https://raw.githubusercontent.com/NexusFox88/iso-topology/bedffa850a22ff3cbcef006b15bdf9f8f7877d65/docs/assets/articles/room-to-dream/sources.zip) · [Browse the scene JSON and composition script](https://github.com/NexusFox88/iso-topology/tree/main/tools/gen-doc-images/editorial/room-to-dream) · [Open the local editing workflow](/guides/studio)
 
 The source directory records the renderer revision, font requirements, rebuild command, and the scope of the reproducibility check.
-

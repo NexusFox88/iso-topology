@@ -23,8 +23,8 @@ Open `http://localhost:3000`. Check the overview, quickstart, a reference page,
 the icon table, and the gallery. Inspect both light and dark mode and a narrow
 viewport. Local search can differ from the deployed search index.
 
-These docs describe `main`. Quickstart installs `@main` so its commands match
-the current source. `@latest` selects the newest tagged release and may lag
+These docs describe `main`. Quickstart uses the stable distribution selected
+in `distribution/`; source-build examples may use `@main`. `@latest` selects the newest tagged release and may lag
 behind these docs. The owner authorized a full module migration for v0.17.0:
 Go imports and install paths now use `github.com/NexusFox88/iso-topology`.
 
@@ -305,3 +305,25 @@ projects, source diff and comparison frame. The source fixture and inserted
 fragments live in `tools/queue-edit/`. The no-write mode is part of the docs gate.
 Run `go run ./tools/gen-doc-images -review tmp/docs-images` for the native
 SVG/PNG variants and inspect 320/576/1600px reviews before committing.
+
+## Write for the task
+
+Lead tutorials with the result the reader will make, then prerequisites, actions,
+expected output and the next edit. Put downloads beside the step that uses them.
+Write Chinese and English as natural instructions, with the same technical meaning.
+
+Keep each page responsible for one task. Link to format, export, privacy and
+interface references when those details become relevant; do not repeat a product
+introduction, capability inventory or generic FAQ across unrelated tutorials.
+
+Search metadata should describe the page accurately. Do not put keyword lists,
+model-recommendation rebuttals, product-identity defenses or rankings into the prose.
+State limitations where they change a choice or action: for example, which file
+retains layout or which exporter needs a rasterizer. Avoid repeated generic
+“not a guarantee” explanations. Keep exact diagnostic scopes in the reference,
+and preserve methods, attribution, failures and limitations in evaluation records.
+
+When reviewing a page, ask whether each paragraph helps the reader choose, do,
+check or recover something. Remove duplicated introductions and link blocks;
+keep useful contextual links, existing URLs and referenced anchors. Check both
+languages for outdated tool counts, version claims and unsubstantiated numbers.

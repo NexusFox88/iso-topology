@@ -16,8 +16,6 @@ keywords: ["architecture diagram from text", "isometric architecture diagram", "
 "twitter:image:height": "672"
 ---
 
-For a complete example, [create and revise a service diagram with an agent](/guides/ai-architecture-diagram-workflow), then [keep manual layout edits across revisions](/guides/preserve-diagram-layout).
-
 
 You know how your app works. Explaining it to someone else usually takes a drawing.
 
@@ -91,7 +89,7 @@ api -> queue -> worker -> db
 
 Run the same render command again. D2 recomputes the layout; the styled illustration above shows the intended flow with YAML placement. The useful part is that the architecture change lives in a small text edit you can review and keep in Git.
 
-It is still your description of the system. The tool does not scan your application and keep the diagram synchronized automatically. See [what “diagrams from code” means here](/guides/architecture-diagrams-from-code) and [how to keep README diagrams current](/getting-started/05-publishing#keep-a-readme-diagram-current-with-ci).
+When the app changes, update `app.d2` and render it again. To automate that last step, [regenerate the README image in CI](/getting-started/05-publishing#keep-a-readme-diagram-current-with-ci).
 
 ## Prefer editing in a browser?
 
@@ -136,5 +134,3 @@ Not necessarily. D2 recalculates layout as the graph changes. Use YAML when you 
 - [Get this article’s scene sources and build script](https://github.com/NexusFox88/iso-topology/tree/main/tools/gen-doc-images/editorial/first-app) to reproduce the styled figures.
 
 *The examples were rendered and visually checked locally. Illustration headings were added around the generated SVGs. Article prepared with AI assistance.*
-
-Compare [three editable Mermaid and isometric architecture diagrams](/articles/mermaid-to-isometric-architecture-diagrams) with matching components, connections and colors. The worked examples cover an API service, RAG and a DuckDB workflow.

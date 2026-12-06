@@ -6,7 +6,7 @@ description: "Choose a system context, container, deployment, or request-flow vi
 
 Choose an architecture view by the question it answers. Use a system context view for people and neighboring systems, a container view for applications and data stores, a deployment view for instances in a named environment, and a dynamic or sequence view for one ordered interaction scenario. **Isometric and top-down describe presentation, not these meanings.** [中文](../zh/guides/choose-architecture-view.md).
 
-iso-topology can render authored architecture sketches from D2, YAML or JSON and let you revise them locally or through an agent. It does not import Structurizr DSL or validate C4 model semantics. If your central requirement is a reusable C4 model, evaluate [Structurizr DSL](https://docs.structurizr.com/dsl), which explicitly represents that model.
+Use the examples below to separate logical applications from their deployment instances. If you need a shared C4 model across many views, [Structurizr DSL](https://docs.structurizr.com/dsl) provides that model; these examples use independently authored YAML.
 
 ## Start with one question
 
@@ -39,7 +39,7 @@ Now ask a different question: where do the same logical elements run? This examp
 
 [Editable YAML](../assets/architecture-deployment-view.yaml) · [Full SVG](../assets/architecture-deployment-view.svg) · [PNG](../assets/architecture-deployment-view.png)
 
-Here each dashed boundary means a VM. The contained block or cylinder is a deployed instance. The arrow retains the application dependency meaning from the first view. No network security, TLS configuration, availability or replication guarantees are implied by this drawing.
+Here each dashed boundary means a VM. The contained block or cylinder is a deployed instance. The arrow retains the application dependency meaning from the first view.
 
 | Logical element in the first source | Instance in the second source | Placement in this example |
 | --- | --- | --- |
@@ -77,7 +77,7 @@ Try moving the data-store instance into the App host boundary. That changes the 
 
 ## Review meaning before appearance
 
-C4's [notation guidance](https://c4model.com/diagrams/notation) allows different visual styles while emphasizing understandable titles, element types, responsibilities, technologies and relationships. Our two drawings are original teaching sketches, not an assertion of complete C4 conformance.
+Use C4’s [notation guidance](https://c4model.com/diagrams/notation) to label element types, responsibilities, technologies and relationships clearly.
 
 Before publishing your version, check:
 
@@ -87,8 +87,6 @@ Before publishing your version, check:
 - Do labels and the caption explain the view without relying on color alone?
 - Which code, configuration or observation supports each statement? Which parts remain assumptions?
 
-A successful `validate` command checks the diagram document; it cannot establish these system facts. An agent should preserve the selected view, cite the evidence it used, and leave unknown relationships unresolved rather than filling them with plausible-looking connections.
+When an agent drafts the diagram, ask it to list unresolved relationships for review.
 
 [Compare open-source tools](./open-source-architecture-diagram-tools.md) · [Choose an input format](./choose-format.md) · [Draw from code evidence](./architecture-diagrams-from-code.md)
-
-Compare [three editable Mermaid and isometric architecture diagrams](/articles/mermaid-to-isometric-architecture-diagrams) with matching components, connections and colors. The worked examples cover an API service, RAG and a DuckDB workflow.

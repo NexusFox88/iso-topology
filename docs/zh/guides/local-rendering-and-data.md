@@ -4,7 +4,7 @@ sidebarTitle: "本地渲染与数据"
 description: "说明 CLI、Studio 和本地 MCP 分别如何处理图源，以及模型客户端、外部图片、导出和公开分享的数据边界。"
 ---
 
-iso-topology 可以在本地渲染架构图，不需要账号或模型 API Key。但安装工具、使用外部图片、调用云端模型，都可能产生独立的网络活动。**本地绘图工具不等于整个 Agent 工作流都离线。** [English](../../guides/local-rendering-and-data.md)。
+CLI 和 Studio 在本地处理图源和内置图标。离线使用前，先安装工具并下载外部素材；使用云端 Coding Agent 时，另行确认客户端如何处理你提供的图源。[English](../../guides/local-rendering-and-data.md)。
 
 ## 图源在哪处理？
 
@@ -14,8 +14,6 @@ iso-topology 可以在本地渲染架构图，不需要账号或模型 API Key�
 | `isotopo serve` | 本地服务与浏览器编辑器 | 服务绑定 `localhost`；可解析修改会保存到绑定文件 |
 | 本地 MCP | 通过标准输入输出接受工具调用的本地进程 | AI 客户端自行决定向模型服务发送哪些上下文和工具结果 |
 | 导出的图片与图源 | 你选择的保存或发布位置 | 公开仓库、文章和反馈 issue 会向相应读者暴露提交内容 |
-
-这些是产品实现的处理边界，不是合规认证，也不替第三方客户端、浏览器扩展或托管服务作承诺。
 
 ## 没有模型 API Key 能用吗？
 

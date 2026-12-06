@@ -20,7 +20,7 @@ Read each issue's severity, path and suggested correction. Exit 0 means no issue
 isotopo evaluate input.yaml
 ```
 
-Review crossings, overlaps, tunnelling and composition findings. A lower cost or higher composition score does not prove that every label is visible or the architecture is correct.
+Review crossings, overlaps, tunnelling and composition findings. Open the affected region in the rendered image to decide whether it needs more room, a different route or a shorter label.
 
 ## 3. Repair supported defects
 

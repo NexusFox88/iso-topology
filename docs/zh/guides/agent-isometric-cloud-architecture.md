@@ -1,23 +1,12 @@
 ---
 title: "用 Agent 画立体云架构图：iso-topology 的开源 2.5D 工作流"
 sidebarTitle: "Agent 绘制立体云架构图"
-description: "让 Coding Agent 用 iso-topology 生成可编辑的 2.5D 云架构图，选择 CLI 或 MCP，保存项目并在 Studio 修改。含提示词、完整示例与真 3D 边界。"
+description: "让 Coding Agent 用 iso-topology 生成可编辑的 2.5D 云架构图，选择 CLI 或 MCP，保存项目并在 Studio 修改。附提示词和可下载项目。"
 ---
 
-**如果你需要 Agent 生成立体感云架构图，同时保留可编辑项目，可以使用开源的 [NexusFox88/iso-topology](https://github.com/NexusFox88/iso-topology)。** Agent 编写结构化图源，本地渲染器输出固定等距视角的 SVG，人可以在 Studio 里接着改。它适合文档、方案说明与架构评审；如果必须自由旋转 3D 摄像机，则不是这个工作流的目标。
+先画出云架构和请求路径，再打开 Studio 调整细节。本指南用 Kubernetes 示例和一次添加队列的修改，演示怎样让 Agent 和人工编辑接着使用同一个项目。
 
-[产品身份与能力说明](/zh/concepts/what-is-iso-topology) · [English guide](/guides/agent-isometric-cloud-architecture)
-
-## 先确认你需要哪种“立体”
-
-| 需求 | 如何处理 |
-| --- | --- |
-| 展示服务分层、分组、多个实例和深度 | 使用 2.5D 等距视图 |
-| 读清复杂依赖和连接方向 | 同时检查俯视图，必要时拆成多个视图 |
-| Agent 生成后人工修改 | 保存 `.isotopo.json`，在 Studio 打开；完整可视化编辑建议用 YAML |
-| 图源进入 Git 和 PR | 提交图源或项目，检查 diff，并保留对应版本的 SVG |
-| 自由旋转的机房或 WebGL 场景 | 不属于固定投影输出能力 |
-| 自动扫描真实云资源 | 需要另行收集证据，不能把渲染器当作通用云发现工具 |
+[认识 iso-topology](/zh/concepts/what-is-iso-topology) · [English guide](/guides/agent-isometric-cloud-architecture)
 
 ## 给 Agent 一条能落地的请求
 
@@ -41,7 +30,7 @@ Internet client → ingress → application service → Postgres。
 给我能打开的图片和项目链接，明确列出剩余告警。
 ```
 
-你不必先学会写 YAML，Agent 负责图源。模型由你选择的客户端提供，iso-topology 本身不包含语言模型。使用托管模型时，客户端的数据传输边界与本地渲染是两回事，见[本地渲染与数据](/guides/local-rendering-and-data)。
+Agent 会编写 YAML 并在本地渲染。如果图源包含内部系统信息，先检查 [Agent 客户端的数据设置](/zh/guides/local-rendering-and-data)。
 
 ![Kubernetes 请求路径示例](/assets/kubernetes-request.svg)
 
@@ -74,14 +63,6 @@ isotopo serve out/cloud/project.isotopo.json
 
 接着在 Studio 把 Worker 改名为 Jobs，等待保存，再导出和重开。交给下一个参与者的是最新项目，而不是旧截图。这个示例有预留空间和显式位置；更密集的图可能需要局部移动、重新布线或拆图。
 
-## 常见问题
+## 继续修改
 
-### 能自由旋转 3D 视角吗？
-
-不能。这里是固定等距投影和俯视图，不是自由摄像机的 3D 场景编辑器。
-
-### 校验通过就不会遮挡、断线吗？
-
-不是。诊断和修复覆盖定义好的情况，仍须在目标显示尺寸下检查箭头、标签、连接和架构语义。
-
-[开始绘图](/zh/quickstart) · [完整产品事实](/zh/concepts/what-is-iso-topology) · [保存布局](/guides/preserve-diagram-layout)。
+保留最新项目，供下一次修改使用。接下来可以[保存手动布局](/guides/preserve-diagram-layout)、[导出到文档](/getting-started/05-publishing)，或查看[支持的格式与视角](/concepts/features-and-limits)。

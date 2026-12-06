@@ -3,12 +3,9 @@ title: "Generate architecture diagrams with MCP"
 description: "Generate editable architecture diagrams through local MCP tools. Connect your existing agent, keep editable projects, and inspect rendering diagnostics."
 ---
 
-For a complete example, [create and revise a service diagram with an agent](/guides/ai-architecture-diagram-workflow), then [keep manual layout edits across revisions](/guides/preserve-diagram-layout).
+Connect `isotopo-mcp` to let your agent create diagrams, inspect them and continue editing saved projects. The local stdio server exposes nine tools. Start with the setup below, then follow the [create-and-revise example](/guides/ai-architecture-diagram-workflow).
 
-
-Use **iso-topology as an MCP architecture diagram generator** when your agent needs editable YAML and local SVG output. `isotopo-mcp` exposes nine tools over stdio for discovery, automatic design, validation, evaluation, repair, rendering and inspection. It supplies drawing tools, not an LLM or a hosted agent.
-
-Claude Code and Codex CLI have been exercised in the [recorded workflows](./evaluation.md). Other stdio-compatible clients can use the generic configuration below; that is configuration guidance, not evidence of a tested end-to-end workflow in every client.
+For supported setup commands, see [agent integrations](/agent/clients). For recorded client runs, see [workflow evaluation](./evaluation.md).
 
 New to the tool? Start with the [AI quickstart](../getting-started/00-onboarding.md). For the rationale and complete loop, see [the agent workflow](./workflow.md).
 
@@ -36,7 +33,7 @@ isotopo setup --list
 isotopo setup generic
 ```
 
-`isotopo setup <client>` registers supported clients or prints their import configuration; see [all integrations](/agent/clients). Automatic registration runs `doctor` first to verify local launch, MCP initialization and required tool discovery. It does not invoke a model or spend API credits. Client registration alone does not prove a model successfully called the tools; inspect the connected tools in your client.
+`isotopo setup <client>` registers supported clients or prints their import configuration; see [all integrations](/agent/clients). Automatic registration runs `doctor` first to verify local launch, MCP initialization and required tool discovery. It does not invoke a model or spend API credits. After setup, start a new chat and check that the connected tools appear in your client.
 
 ### Node / npx without a Go installation
 
@@ -59,7 +56,7 @@ Choose your client and installation scope in the installer. To pin the skill to 
 
 [v0.23.0 MCPB bundle](https://github.com/NexusFox88/iso-topology/releases/download/v0.23.0/iso-topology-mcp-0.23.0.mcpb) · [SHA-256](https://github.com/NexusFox88/iso-topology/releases/download/v0.23.0/mcpb-checksums.txt) · [Registry metadata](https://github.com/NexusFox88/iso-topology/releases/download/v0.23.0/server.json)
 
-The bundle contains the same release's native stdio server for macOS, Linux and Windows on amd64/arm64. A compatible host supplies Node 18+. No Go toolchain or executable download at startup is required. Verify the bundle checksum before importing. The release pipeline verifies the unpacked manifest command and publishes matching Registry metadata; this does not certify installation in every desktop host or inclusion in its curated directory.
+The bundle contains the same release's native stdio server for macOS, Linux and Windows on amd64/arm64. A compatible host supplies Node 18+. No Go toolchain or executable download at startup is required. Verify the bundle checksum before importing. Import the bundle through your host’s local-extension installer, then check that the tools appear in a new chat.
 {/* distribution:end */}
 
 ## Register any local MCP client
@@ -119,8 +116,8 @@ is deliberately tools-only for now.
 After registration, ask your client:
 
 > Use isotopo to draw User → API Gateway → Database. First inspect the capabilities,
-> validate the source, then render an SVG. Report any remaining diagnostics and
-> the output path. Do not assume a successful render means the diagram is defect-free.
+> validate the source, then render an SVG. Inspect the image and report remaining diagnostics and
+> the output path.
 
 The client can submit this exact payload to `iso_validate`, then `iso_render`:
 
@@ -143,5 +140,3 @@ source, inspect each repair, and use the returned source for subsequent calls.
 If the server cannot be found, configure its absolute executable path. If a
 command or field is missing, check whether the installed tag differs from the
 `main` version of these docs. See [features and limits](../concepts/features-and-limits.md).
-
-[Getting to know iso-topology](/concepts/what-is-iso-topology) · [Cloud architecture walkthrough](/guides/agent-isometric-cloud-architecture)

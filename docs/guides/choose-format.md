@@ -15,7 +15,7 @@ Start with **D2** for a small relationship graph. Choose **YAML** when an agent 
 | Source repair | No | Yes | No |
 | Studio visual-edit workflow | Prefer source editing | Recommended | Prefer source editing |
 
-Visual edit operations use YAML-aware text transformations. Do not assume that rendering support means every canvas edit works in every source dialect. D2 and JSON remain useful for source editing and preview.
+Use YAML for canvas editing and source repair. For D2 and JSON, edit the source and use Studio to preview the result.
 
 ## A relationship graph
 
@@ -37,6 +37,6 @@ YAML and JSON share the `canvas`, `theme`, and `nodes` model. They support `layo
 
 ## Moving between formats
 
-There is no general lossless D2-to-YAML command documented here. Re-author the scene using the composition model, preserving node identities and connections, then inspect the output. A matching graph does not imply identical geometry or styling.
+To move a D2 graph into YAML, re-author its nodes and connections using the composition model. Keep node IDs and inspect the resulting layout and styles; there is no lossless D2-to-YAML conversion command.
 
-[CLI quickstart](../quickstart.mdx) · [YAML reference](../reference/dsl-yaml.md) · [D2 mapping](../reference/dsl-d2.md)
+[CLI quickstart](./cli-quickstart.md) · [YAML reference](../reference/dsl-yaml.md) · [D2 mapping](../reference/dsl-d2.md)

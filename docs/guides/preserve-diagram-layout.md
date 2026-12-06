@@ -10,7 +10,7 @@ Use this when a diagram is already close to what you want: you have positioned a
 
 [Start in local Studio](/quickstart) · [Download its YAML](../assets/readme-starter.yaml) · [Create the first version with an agent](./ai-architecture-diagram-workflow.md)
 
-For installation and a first SVG, start with the [architecture diagram quickstart](/quickstart). For a deliberately authored composition, the [Mermaid-to-isometric examples](../articles/mermaid-to-isometric-architecture-diagrams.md) include YAML with explicit placement; keep those authored positions in the source when adapting a template.
+For a scene with hand-authored positions, try the [service template](../articles/mermaid-to-isometric-architecture-diagrams.md#try-a-second-edit-then-reopen-it); its placement is stored in the source.
 
 ## Source and layout have different jobs
 
@@ -21,7 +21,7 @@ For installation and a first SVG, start with the [architecture diagram quickstar
 | `project.isotopo.json` | Source and matching layout state in one versioned file | Human–agent handoff, reopening and rollback |
 | `topology.svg` | The published drawing | READMEs, design reviews and presentations |
 
-Keep the SVG and editable files from the same revision. A successful export of yesterday's diagram does not cover changes made today.
+Export the SVG again after editing, and keep it with the matching project revision.
 
 ## 1. Create a small project
 
@@ -78,8 +78,6 @@ For MCP, pass the current project source as `dsl` and its `layout_state` as `pre
 | Reopen the final project | The latest source and placement appear together |
 | Try an invalid source edit | Correct or undo it; do not publish an earlier preview as the new result |
 
-The repository's browser-engine regression exercises a Studio-style move, an agent-style source revision, project serialization and reopening. It checks source continuity, the manual lock and SVG replay. This is a deterministic tool-contract test, not a measurement of an LLM's success rate.
-
 ## What preservation means—and its limits
 
 - **Stable IDs identify existing components.** A rename of `label` can preserve identity; replacing `id` breaks that correspondence.
@@ -110,6 +108,4 @@ No. Studio runs locally and saves accepted edits to its bound file. Keep that fi
 
 [Create and revise with an agent](./ai-architecture-diagram-workflow.md) · [Watch the earlier source-only handoff](./edit-ai-generated-diagrams.mdx) · [Publish a README diagram](../getting-started/05-publishing.md)
 
-For a more detailed authored composition, [open the six-component service project and repeat a checked rename–render–reopen cycle](/articles/mermaid-to-isometric-architecture-diagrams#try-a-second-edit-then-reopen-it). The same page includes editable RAG and DuckDB projects.
-
-Try a structural revision next: [add a queue to an existing architecture diagram](/articles/edit-architecture-diagrams-with-ai), with before/after projects, the exact source diff and a checked reopen workflow.
+Next, [add a queue between API and Worker](/articles/edit-architecture-diagrams-with-ai). Download both projects and compare the source changes.

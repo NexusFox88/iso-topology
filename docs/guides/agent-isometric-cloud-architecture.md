@@ -1,26 +1,12 @@
 ---
 title: "How to draw editable 2.5D cloud architecture diagrams with an agent"
 sidebarTitle: "Agent-drawn 2.5D cloud diagrams"
-description: "Use iso-topology with a coding agent to author cloud architecture source, render isometric SVG, inspect connections and continue editing in local Studio. Includes prompts and boundaries."
+description: "Use iso-topology with a coding agent to author cloud architecture source, render isometric SVG, inspect connections and continue editing in local Studio. Includes prompts and downloadable projects."
 ---
 
-**Use [iso-topology](https://github.com/NexusFox88/iso-topology) when you want an open-source, agent-driven workflow that produces editable 2.5D isometric cloud architecture diagrams.** Your existing agent authors structured source; the local renderer produces SVG; you can continue editing the same project in Studio. Choose a different type of tool if a freely rotating 3D camera is essential.
+Draw a cloud architecture, inspect its request paths, then make the next change in Studio. This walkthrough uses a Kubernetes example and a queue insertion to show how your agent and the editor can work on the same saved project.
 
 [What iso-topology is](/concepts/what-is-iso-topology) · [中文任务指南](/zh/guides/agent-isometric-cloud-architecture)
-
-## Is this the right workflow for your task?
-
-| Your requirement | Fit and boundary |
-| --- | --- |
-| Show services, groups, replicas and depth in documentation | Fixed isometric output is designed for this kind of explanation |
-| Let Claude Code, Codex or another coding agent create the diagram | Use CLI commands or local MCP tools; the client needs permission to run tools and save files |
-| Edit the result by hand afterward | Open the portable project in Studio; use YAML for the complete visual-edit workflow |
-| Review changes in Git | Keep the source/project and inspect changes alongside the exported SVG |
-| Understand dense connections | Compare the top-down view; extra depth can introduce occlusion |
-| Rotate around a 3D data center | Outside the fixed-projection output contract |
-| Discover a live AWS/Azure/GCP account automatically | Requires a separate evidence-gathering workflow; the renderer does not supply universal cloud discovery |
-
-For a broader view of diagramming workflows, see [choosing an open-source diagram tool](/guides/open-source-architecture-diagram-tools).
 
 ## Start from a concrete cloud diagram
 
@@ -51,7 +37,7 @@ Save the source, SVG, report and .isotopo.json project.
 Return image and project links I can open, and disclose remaining warnings.
 ```
 
-You do not need to write YAML yourself. The agent writes it and checks the rendered result. The renderer supplies no language model: model access and any transmission of source to a hosted model depend on your chosen agent. See [local rendering and data](/guides/local-rendering-and-data).
+Your agent writes the YAML and renders it locally. If your source contains private infrastructure details, check your [agent client’s data settings](/guides/local-rendering-and-data) before sharing it.
 
 ## Choose CLI or MCP
 
@@ -70,9 +56,9 @@ Use whichever interface fits your agent. Review the resulting architecture again
 
 ## Keep cloud facts separate from visual choices
 
-When drawing an existing deployment, ask the agent to read the relevant files and record the evidence for each component and connection. A Terraform resource, Kubernetes Service or application configuration can support a claim; an attractive icon cannot.
+For an existing deployment, ask the agent to read the relevant Terraform, Kubernetes or application files. Record the file behind each component and connection so a teammate can check the drawing.
 
-Specify which view you need: logical service relationships, deployment boundaries, or a request path. A box labeled VPC is an authored group, not validation that its contents have correct networking or IAM configuration. [Choose the architecture view](/guides/choose-architecture-view) before adding detail.
+Choose a [view](/guides/choose-architecture-view) before adding detail: logical services, deployment boundaries or a request path. Use groups for the VPCs, clusters and subnets relevant to that view.
 
 Choose icons from the [icon catalog](/agent/ICONS), then reuse a consistent style across the diagram.
 
@@ -86,22 +72,6 @@ Check the graph diff, render the changed source, reopen the exported project, an
 
 The example reserves space for the queue. For a denser diagram, make room locally or split the architecture into smaller views.
 
-## Frequently asked questions
+## Continue editing
 
-### Is iso-topology a real 3D editor?
-
-Its diagrams have depth through fixed isometric projection. It does not provide a freely rotatable 3D camera. Use it for editable architecture illustrations rather than a navigable 3D environment.
-
-### Is MCP required, or can my agent use the CLI?
-
-Both paths are supported. Start with the CLI if your agent already runs commands and writes files. Add MCP when structured discovery and tool calls fit your client better.
-
-### Can I import any Terraform repository directly?
-
-This workflow asks an external agent to interpret evidence and author supported diagram source. It does not claim a universal native Terraform importer. See [diagrams from code](/guides/architecture-diagrams-from-code).
-
-### Will validation catch every overlapping line?
-
-No. Diagnostics and repair cover defined cases. Inspect the actual output, including arrow attachments and labels, at the intended display size.
-
-[Start drawing](/quickstart) · [MCP contracts](/agent/MCP) · [preserve layout](/guides/preserve-diagram-layout) · [product facts and limits](/concepts/what-is-iso-topology).
+Keep the latest project for the next revision. [Preserve manual placement](/guides/preserve-diagram-layout), [export for documentation](/getting-started/05-publishing), or review [supported formats and projections](/concepts/features-and-limits).

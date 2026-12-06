@@ -73,7 +73,7 @@ Studio 会把接受的源码修改保存到绑定文件。修改后重新渲染�
 2. 增加具有独立位置的 `pod_c` 和 Service 连线。如果两张图描述同一状态，也在管理视图中增加该副本。
 3. 单独画滚动更新视图，说明新旧副本，而不是无说明地把它们全部塞进请求概览。
 
-在实际展示尺寸下检查图像。渲染器能够检查 ID、连线和部分视觉问题，不能证明 selector、拥有关系或真实集群状态正确。评审时把两份图源与范围说明放在一起。
+在实际展示尺寸下检查标签和连线，并按集群里的 selector 与 ownerReferences 核对关系。评审时把两份图源与范围说明放在一起。
 
 [开源工具选型](../guides/open-source-architecture-diagram-tools.md) · [从代码生成架构图](../guides/architecture-diagrams-from-code.md) · [微服务示例](../../examples/microservices.md) · [发布图像](../../getting-started/05-publishing.md)
 

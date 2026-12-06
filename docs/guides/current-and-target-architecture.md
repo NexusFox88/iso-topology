@@ -4,9 +4,9 @@ sidebarTitle: "Current and target states"
 description: "Compare an illustrative current architecture with a proposed target using editable YAML, stable component IDs, a change-record template, and explicit migration questions."
 ---
 
-Use separate diagrams for the architecture you have evidence for and the architecture you propose. Put the state in the image as well as the surrounding text, keep shared component IDs stable, and record the evidence that would let you call the target implemented. A target diagram alone is not a migration plan. [中文](../zh/guides/current-and-target-architecture.md).
+Use separate diagrams for the architecture you have evidence for and the architecture you propose. Put the state in the image as well as the surrounding text, keep shared component IDs stable, and record the evidence that would let you call the target implemented. Use the transition questions below to plan the rollout. [中文](../zh/guides/current-and-target-architecture.md).
 
-This example moves job execution from an API process into a proposed queue-and-worker path. **Both drawings are teaching models, not observations of a running system or a completed migration.** The baseline represents the example's assumed starting state. No performance improvement has been measured.
+This example explores moving job execution from the API into a queue-and-worker path. The two diagrams represent an assumed starting point and a proposed design.
 
 ## Baseline: the API performs the job
 
@@ -14,7 +14,7 @@ This example moves job execution from an API process into a proposed queue-and-w
 
 [Editable YAML](../assets/architecture-current.yaml) · [Full SVG](../assets/architecture-current.svg) · [PNG](../assets/architecture-current.png)
 
-The API accepts the job request, performs its work, and writes a result. Arrows show the **forward job-work path**. Response messages, result reads, authentication and infrastructure details are outside this view. For a real baseline, cite the code or observed deployment that supports these relationships; do not call a drawing current merely because it is the oldest file.
+The API accepts the job request, performs its work, and writes a result. Arrows show the **forward job-work path**. Response messages, result reads, authentication and infrastructure details are outside this view. For a real baseline, cite the code or observed deployment that supports these relationships.
 
 ## Target: a proposed queue and worker
 
@@ -24,7 +24,7 @@ The API accepts the job request, performs its work, and writes a result. Arrows 
 
 The proposal changes the forward path to Client → API → Queue → Worker → Results. The API hands work off; the worker performs it and writes the result. The queue-to-worker edge shows the direction of work delivery, not a claim about whether a particular broker uses push or polling.
 
-This proposal changes the interaction contract: accepting a job and finishing it become separate events. How clients obtain status or results is an open design question in this small view. Adding a queue does not by itself demonstrate better performance, reliable retries, or safe migration.
+This proposal changes the interaction contract: accepting a job and finishing it become separate events. How clients obtain status or results is an open design question in this small view. Decide how to handle retries and measure completion latency before adopting this design.
 
 | Comparison | Baseline model | Proposed target |
 | --- | --- | --- |
@@ -73,6 +73,6 @@ go build -o isotopo ./cmd/isotopo
 
 Record the revision. On Windows, build and run `isotopo.exe`. Each output directory contains `topology.svg` and an HTML preview. Copy a source before editing it; `isotopo serve your-copy.yaml` binds Studio to the copy and saves accepted source changes. Re-render to update the exported image.
 
-Change a component label while retaining its ID, add your own evidence to the change record, and replace the proposed work path with the actual design under review. The renderer checks the diagram document and geometry, not whether the depicted architecture has been deployed.
+Change a component label while retaining its ID, add your own evidence to the change record, and replace the proposed work path with the actual design under review.
 
 [Keep multiple views consistent](./keep-diagram-views-consistent.md) · [Architecture from code evidence](./architecture-diagrams-from-code.md) · [Publishing diagrams](../getting-started/05-publishing.md)

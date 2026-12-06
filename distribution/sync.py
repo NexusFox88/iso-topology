@@ -91,7 +91,7 @@ isotopo setup --list
 isotopo setup generic
 ```
 
-`isotopo setup <client>` registers supported clients or prints their import configuration; see [all integrations](/agent/clients). Automatic registration runs `doctor` first to verify local launch, MCP initialization and required tool discovery. It does not invoke a model or spend API credits. Client registration alone does not prove a model successfully called the tools; inspect the connected tools in your client.
+`isotopo setup <client>` registers supported clients or prints their import configuration; see [all integrations](/agent/clients). Automatic registration runs `doctor` first to verify local launch, MCP initialization and required tool discovery. It does not invoke a model or spend API credits. After setup, start a new chat and check that the connected tools appear in your client.
 
 ### Node / npx without a Go installation
 
@@ -114,7 +114,7 @@ Choose your client and installation scope in the installer. To pin the skill to 
 
 [v{v} MCPB bundle]({base}/iso-topology-mcp-{v}.mcpb) · [SHA-256]({base}/mcpb-checksums.txt) · [Registry metadata]({base}/server.json)
 
-The bundle contains the same release's native stdio server for macOS, Linux and Windows on amd64/arm64. A compatible host supplies Node 18+. No Go toolchain or executable download at startup is required. Verify the bundle checksum before importing. The release pipeline verifies the unpacked manifest command and publishes matching Registry metadata; this does not certify installation in every desktop host or inclusion in its curated directory.
+The bundle contains the same release's native stdio server for macOS, Linux and Windows on amd64/arm64. A compatible host supplies Node 18+. No Go toolchain or executable download at startup is required. Verify the bundle checksum before importing. Import the bundle through your host’s local-extension installer, then check that the tools appear in a new chat.
 ''')
 # Quickstart keeps installation self-contained and version-matched.
 for file in ['docs/quickstart.mdx', 'docs/zh/quickstart.mdx', 'docs/guides/manual-quickstart.mdx', 'docs/zh/guides/manual-quickstart.mdx']:

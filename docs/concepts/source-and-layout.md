@@ -4,8 +4,6 @@ sidebarTitle: "Source and layout"
 description: "Understand which file owns the diagram, when Studio saves, and what dragging changes."
 ---
 
-For a complete example, [create and revise a service diagram with an agent](/guides/ai-architecture-diagram-workflow), then [keep manual layout edits across revisions](/guides/preserve-diagram-layout).
-
 
 The DSL source is the editable document. Rendering computes a view of that document; Studio connects source edits and visual edits to the same file.
 
@@ -15,9 +13,9 @@ The DSL source is the editable document. Rendering computes a view of that docum
 
 ## A drag expresses a chosen position
 
-When you first move a node in an automatically arranged scope, Studio freezes relevant layout into explicit offsets. A nested group can be frozen independently; root layout may also need freezing to keep it stable.
+When editing a plain YAML file, the first drag in an automatically arranged scope replaces the relevant layout with explicit offsets. A nested group can be frozen independently. A `.isotopo.json` project instead stores the drag as a lock in its separate layout state; adding new nodes can still use automatic layout.
 
-The next render now respects those coordinates. This is why changing a label or adding a node after dragging does not necessarily rearrange the whole scene. Undo restores the preceding source; otherwise restore the relevant `layout` or `place` declarations from a saved version and remove conflicting offsets deliberately.
+For plain YAML, undo restores the preceding source. You can also restore `layout` or `place` declarations from a saved version and remove the conflicting offsets. For projects, use **Recompose** to rearrange unlocked nodes while retaining manual locks. [Try the project workflow](../guides/preserve-diagram-layout.md).
 
 ## Saving is separate from rendering
 
@@ -29,7 +27,7 @@ The next render now respects those coordinates. This is why changing a label or 
 | Stateless render/edit API | Returns a result; saving is a separate `/api/save` operation. |
 | `repair --write` | Explicitly writes the repaired YAML to the input file. |
 
-A parsed document can still contain validation issues. Autosave is not a guarantee that a diagram is ready to publish. Studio can retain the last good rendered image while the current source needs correction.
+Check both save and render status before exporting. Studio can save a parseable source while showing the last successful preview; fix any rendering errors to refresh the image.
 
 ## Working with an agent and Studio
 

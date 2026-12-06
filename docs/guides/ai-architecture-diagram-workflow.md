@@ -4,13 +4,13 @@ sidebarTitle: "Create a diagram with an agent"
 description: "A runnable CLI and MCP workflow: create a service diagram, add a cache, preserve current source and layout, inspect the result, and export an editable project."
 ---
 
-**Give the agent a small architecture model, then keep the returned source and layout state for every revision.** iso-topology renders and edits that model locally. Your coding agent supplies the reasoning; the renderer does not call a model or infer a system from a prompt by itself.
+Create a service diagram, add a cache, then refine it in Studio. Keep the saved project between steps so each change starts from the latest source and layout.
 
-This worked example starts with **Client → API → Database**, then adds **API → Cache**. It is an illustrative service, not a claim about your application's architecture. For a real repository, first [collect evidence for each component and connection](./architecture-diagrams-from-code.md).
+Start with **Client → API → Database**, then add **API → Cache**. To adapt the example to your application, [trace the components and connections in your repository](./architecture-diagrams-from-code.md).
 
 [Install and open Studio](/quickstart) · [Download starter YAML](../assets/readme-starter.yaml) · [Download the cache revision](../assets/service-with-cache.yaml)
 
-New to the CLI? The [architecture diagram quickstart](/quickstart) covers installation, your first render and a local Studio edit. If you already have a Mermaid graph, use the [three Mermaid-to-isometric examples](../articles/mermaid-to-isometric-architecture-diagrams.md) to re-author its nodes and connections before starting this revision workflow.
+Already have a graph in Mermaid? [Use a matching editable template](../articles/mermaid-to-isometric-architecture-diagrams.md) as your starting project.
 
 ## What you will make
 
@@ -79,7 +79,7 @@ The illustrations show fresh compositions of the two downloadable templates. A s
 
 In the maintained small-example check, this command retains the existing positions and reopening the resulting project reproduces its SVG. The report can still include `iso-route-clearance-unresolved` with the message `non-convex opaque body coverage`; inspect the actual routes rather than treating a completed render as a clean report.
 
-Keep `user`, `api` and `db` as IDs. Changing a label is an edit to the same component; changing an ID makes it a different layout identity. The engine can preserve earlier positions while finding space for the new component, but a successful render is not a promise that every larger graph is readable.
+Keep `user`, `api` and `db` as IDs so the engine can reuse their placement. Rename a component through its label. After adding Cache, inspect its routes and leave enough room for its label.
 
 ## 3. Make a human edit, then continue
 
@@ -110,7 +110,7 @@ Follow the [publishing guide](../getting-started/05-publishing.md) for CI render
 
 ### Can I use Codex or Claude Code?
 
-Yes, through terminal commands or an MCP configuration supported by your client. The renderer has no built-in LLM. See the [tested client setup and tool contracts](../agent/MCP.md); client behavior and model quality are separate from diagram rendering.
+Yes. Use terminal commands or [connect through MCP](../agent/MCP.md), then follow the same project handoff between revisions.
 
 ### Why did the second version lose my changes?
 
@@ -120,12 +120,6 @@ Check which source and state the agent read. Reusing the original prompt or an e
 
 The agent can read code and author a model; iso-topology does not automatically reverse-engineer the repository. Use the [code-to-diagram evidence workflow](./architecture-diagrams-from-code.md) to avoid plausible-looking invented connections.
 
-### Does a valid report mean the architecture is correct?
-
-No. It checks properties of the supplied drawing and source. A person still needs to confirm the architecture and inspect the output. [Recorded agent evaluations](../agent/evaluation.md) document specific runs and limitations, not a guarantee for your model or repository.
-
 [Keep manual layout edits](./preserve-diagram-layout.md) · [Studio guide](./studio.md) · [CLI design contract](../reference/cli.md)
 
-For a more detailed authored composition, [open the six-component service project and repeat a checked rename–render–reopen cycle](/articles/mermaid-to-isometric-architecture-diagrams#try-a-second-edit-then-reopen-it). The same page includes editable RAG and DuckDB projects.
-
-Try a structural revision next: [add a queue to an existing architecture diagram](/articles/edit-architecture-diagrams-with-ai), with before/after projects, the exact source diff and a checked reopen workflow.
+Next, [add a queue between API and Worker](/articles/edit-architecture-diagrams-with-ai). Download both projects and compare the source changes.

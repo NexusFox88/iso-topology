@@ -11,8 +11,6 @@ canonical: "https://iso-topology.mintlify.site/articles/mermaid-to-isometric-arc
 "og:image:height": "1240"
 ---
 
-**Architecture diagrams as code can be readable enough for a design review and still remain editable text in Git.** This guide compares three small systems in Mermaid and iso-topology, with matching graphs and colors, downloadable sources, and projects you can reopen for the next edit.
-
 You have a Mermaid diagram that explains the system. Now you need a version for a README, a design review or a presentation, with more deliberate composition and visual hierarchy.
 
 **To make an isometric version, preserve the components and directed connections, re-author their placement in iso-topology YAML, then render an SVG.** iso-topology does not import Mermaid syntax directly. The examples below include both source formats, so you can inspect exactly what changed and start from an editable scene.
@@ -108,7 +106,7 @@ Thin platforms mark the same two groups represented in the Mermaid source: file 
 | Separate RAG ingestion and retrieval | [RAG SVG](/assets/articles/mermaid-isometric/02-rag.svg) | [RAG project](/assets/editable-comparisons/02-rag.isotopo.json) | [YAML](/assets/articles/mermaid-isometric/02-rag.yaml) |
 | Explain a DuckDB file-analysis workflow | [DuckDB SVG](/assets/articles/mermaid-isometric/03-duckdb.svg) | [DuckDB project](/assets/editable-comparisons/03-duckdb.isotopo.json) | [YAML](/assets/articles/mermaid-isometric/03-duckdb.yaml) |
 
-A project contains the source and matching layout state. The SVG is the published picture. These project downloads reproduce the reviewed native SVGs; they are not screenshots embedded in an editor.
+A project contains source and matching layout state. Download it to continue editing; use the SVG in your document.
 
 ## Render and edit one of these templates
 
@@ -127,7 +125,7 @@ The render writes `out/topology.svg`. Studio opens at `http://localhost:8731` by
 
 Start with one edit: change the API label to your service name. Render again, inspect the label and all six connections, then export the accepted revision. For the other templates, replace `01-service.yaml` with `02-rag.yaml` or `03-duckdb.yaml` in the download URL.
 
-For installation and a first edit, follow the [local quickstart](/quickstart). Then use the sources and commands above for these complete compositions. The [README export walkthrough](/getting-started/05-publishing) explains keeping the image and editable source together.
+The [README export walkthrough](/getting-started/05-publishing) explains how to keep the image and editable source together.
 
 ## Try a second edit, then reopen it
 
@@ -158,9 +156,9 @@ Check that the SVG contains the new label and that the six connections
 and existing positions remain. Return the files and remaining issues.
 ```
 
-The [maintained project check](https://github.com/NexusFox88/iso-topology/blob/main/tools/check_editable_comparison_projects.py) exercises this rename through the actual CLI: it checks unchanged positions, retained edited source, a changed SVG, and an exact replay after reopening. This is a deterministic file-workflow check, not an LLM success-rate measurement or a recorded human editing session. The source already contains explicit placement; for manually dragged automatic layouts, follow [the layout-preservation workflow](/guides/preserve-diagram-layout).
+These templates use explicit placement. If you start from an automatic layout and drag nodes in Studio, follow [the layout-preservation workflow](/guides/preserve-diagram-layout) to carry those changes into the next agent edit.
 
-For a diagram inferred from your own application, start with [code evidence and a bounded agent task](/guides/architecture-diagrams-from-code). For a proposed redesign, keep [current and target architecture](/guides/current-and-target-architecture) distinct. A diagram renderer cannot establish that the architecture matches running software.
+To draw your application, [trace its components and calls](/guides/architecture-diagrams-from-code). To discuss a redesign, use separate [current and target views](/guides/current-and-target-architecture).
 
 ## How to keep isometric connectors readable
 
@@ -190,7 +188,7 @@ No. There is no native Mermaid importer in this workflow. Recreate the component
 
 ### Do I need an AI agent to create the diagram?
 
-No. The CLI renders locally, and the templates can be edited directly. An agent can help author or revise the source through [the MCP workflow](/guides/ai-architecture-diagram-workflow), but the finished examples here are not evidence of unattended one-prompt generation.
+No. Edit the templates directly and render them with the CLI, or ask your agent to [revise the saved project](/guides/ai-architecture-diagram-workflow).
 
 ### Can I edit the exported SVG in Studio?
 

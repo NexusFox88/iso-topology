@@ -17,8 +17,7 @@ that every displayed integration is configured in a real system.
 
 The [complete YAML](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/clickhouse-hub/input.yaml)
 is the maintained source for this example. It includes all presets, parts and
-connectors; no hidden configuration is required. This tutorial uses the current
-`main` source, not a guarantee of feature parity with an older release.
+connectors. Build from the same checkout to reproduce it.
 
 With Go 1.25 or later and Git installed:
 
@@ -67,13 +66,7 @@ Open the local Studio URL printed by the command. Parseable source edits automat
 ./isotopo render my-architecture.yaml ./out-custom
 ```
 
-Validation uses exit code 0 for clean, 2 for warnings and 3 for errors. Read the
-reported findings; a generated SVG is not a guarantee that every detail is readable.
-Explicit routes and dense labels can still need manual adjustment.
-
-For the unedited example, the committed source and `expected.svg` form a
-byte-level rendering regression fixture. This checks reproducibility, not that
-all visual defects have been eliminated.
+Validation returns 0 for clean input, 2 for warnings and 3 for errors. Review the findings and inspect labels and routes at the size you plan to publish.
 
 If resvg is installed, create a PNG for a presentation or visual review:
 
@@ -81,10 +74,7 @@ If resvg is installed, create a PNG for a presentation or visual review:
 resvg --width 1400 out-custom/topology.svg out-custom/topology.png
 ```
 
-The SVG on this page is generated from the linked sample with the current
-renderer. PNG exports and pixel checks use a pinned resvg build and bundled fonts. Core SVG rendering does not require resvg. See
-[features and limits](../concepts/features-and-limits.md) for font, export and
-repair constraints.
+See the [export guide](../getting-started/05-publishing.md) for rasterizer setup and output formats.
 
 ## Continue
 

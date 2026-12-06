@@ -16,9 +16,7 @@ experiment and is not counted again in the cross-tool totals.
 for the protocol, prompts, event logs, sources, SVGs, verification results and hashes.
 Local machine paths are redacted consistently; client-state stderr is omitted.
 
-## Use the evidence to choose a workflow
-
-Choose by the task you need to maintain: a native isometric scene, a concise flat diagram, or a familiar text format in existing documentation. All three tools passed the graph checks in this sample; that does not remove their interface, layout and environment differences. [Edit a small scene in local Studio](/quickstart) and compare its next edit with your current workflow. This current workflow does not rerun the historical experiment below.
+<span id="use-the-evidence-to-choose-a-workflow-1" />
 
 ## Cross-tool task results
 

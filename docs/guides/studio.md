@@ -3,8 +3,6 @@ title: "Studio"
 description: "Edit diagrams in a local browser workbench with live source and canvas interactions."
 ---
 
-For a complete example, [create and revise a service diagram with an agent](/guides/ai-architecture-diagram-workflow), then [keep manual layout edits across revisions](/guides/preserve-diagram-layout).
-
 
 Studio is the local workbench opened by `isotopo serve`. The canvas is the main
 workspace; a docked inspector holds **Properties** and **Source** tabs. Exported
@@ -114,14 +112,10 @@ edit; wait for the rendered and saved indicators before closing the page.
 
 ## Choose a node appearance
 
-If a model cannot be rendered (for example, its geometry exceeds the render
-budget), Studio rejects the update and reports the affected node and reason.
-It does not accept a partial diagram with that node missing.
-
 In local Studio, double-click a node and open **Node appearance**. Choose a
 built-in model, or use **Import GLB model** for a self-contained static model
 (up to 8 MiB). Press **Update** to apply the appearance together with any other
-property edits. An invalid model leaves the previous diagram intact.
+property edits. If a model is invalid or exceeds the render budget, Studio reports the node and reason and keeps the previous diagram.
 
 The model resource is embedded in the diagram source and travels with a
 portable project. Reopening and rendering saved models work offline. Undo/redo
@@ -181,33 +175,11 @@ Use YAML for the complete direct-manipulation workflow. D2 and JSON can be edite
 
 For a plain source file, the first drag in an automatically arranged scope can freeze positions into explicit offsets. A `.isotopo.json` project keeps automatic layout and drag locks in separate state. Undo restores the preceding source. [Source and layout](../concepts/source-and-layout.md) explains this transition and external-file synchronization.
 
-## Why it exists
-
-iso-topology is agent-first: most diagrams here are *written by a
-coding agent* against the DSL contract. But the loop only closes when
-a human can look at the result, point at a node, and say "make this
-one violet". Studio is that pointing device. It grew out of three
-design positions:
-
-1. **Accepted source is the persistent document.** In `serve` mode,
-   accepted edits auto-save to the bound local file; external file changes
-   reload in the editor. A segment-drag preview does not change the editor
-   source, disk file or undo history. Static `topology.html` keeps a local
-   draft and requires a running server for direct manipulation.
-2. **Source and canvas are the same thing seen twice.** Hover a node
-   or edge → its YAML block highlights and scrolls into view. Click it
-   → the highlight pins (click again, or the empty canvas, to unpin).
-   Put the caret inside a block → the node is outlined. Click a validation
-   error → the offending line flashes. If you can see it, you can find
-   it — in either direction.
-3. **Local-first, zero cloud.** Studio is a single self-contained HTML
-   page served by the same static binary that renders your diagrams.
-   No accounts, no telemetry, no build step.
+<span id="why-it-exists" />
 
 ## Direct manipulation
 
-Studio is not just a viewer — you can lay the diagram out and restyle
-it by hand, drawio-style, and source-editing gestures preserve YAML comments and formatting. In project mode, position-only drags update layout state; other edits update the source and re-render.
+Move nodes, adjust routes and change styles directly on the canvas. Source edits preserve YAML comments and formatting. In project mode, position-only drags update layout state; other edits update the source and re-render.
 
 ### Move a node
 
@@ -216,11 +188,7 @@ while dragging; connectors docked to that node **follow it live** so
 the line never lags behind the gesture. On release the node lands
 exactly under the cursor.
 
-The **first** manual drag freezes the scene into explicit coordinates
-and drops auto-layout — the drawio model. From then on the engine
-never re-decides positions: every node sits where you put it, and you
-own the layout. (Until that first drag, the diagram is whatever the
-layout engine produced.)
+In a `.isotopo.json` project, dragging locks that node in the saved layout state. In a plain YAML file, the first drag can replace the affected automatic layout with explicit offsets. Undo restores the previous version. See [source and layout](../concepts/source-and-layout.md) before switching between those workflows.
 
 ### Connect specific ports
 
@@ -368,7 +336,7 @@ Keyboard map lives behind `?` (or the "all shortcuts" footer link).
 
 ## Static degradation
 
-`isotopo render out/` writes the same page as `out/topology.html`.
+`isotopo render input.yaml out/` writes the same page as `out/topology.html`.
 Opened as a file it keeps everything except live operations — the
 status reads "Static file" and Render/move/edit are disabled until you
 point `isotopo serve` at the source. Exports still work.
@@ -415,33 +383,12 @@ projects the selected geometry, and `DesignResult.Fields` exposes its effective
 style and measured dimensions. Every preview remains read-only with respect to
 the file. Only `/api/save` persists the pair.
 
-## How it's built
+<span id="how-its-built" />
+<span id="how-its-tested" />
 
-The page is assembled at compile time from three embedded assets, so
-the binary stays single-file while the front-end is ordinary, lintable
-code:
-
-```
-studio/studio.html   page shell ({{CSS}}/{{JS}} + data placeholders)
-studio/studio.css    all styles
-studio/studio.js     all behaviour (zoom/pan, render, code mapping,
-                     drag-to-edit, detail editor, context menu)
-output.go            //go:embed + a two-pass replacer → the final page
-```
-
-## How it's tested
-
-`tools/viewer-test/cdp_test.py` drives headless Chrome over CDP and
-asserts the surface end-to-end. Run it whenever the `studio/` assets or
-the serve handlers change:
-
-```bash
-python3 tools/viewer-test/cdp_test.py
-```
+For implementation and browser tests, see the [development guide](https://github.com/NexusFox88/iso-topology/blob/main/development/testing.md).
 
 [简体中文](/zh/guides/studio)
 
 <link rel="alternate" hrefLang="en" href="https://iso-topology.mintlify.site/guides/studio" />
 <link rel="alternate" hrefLang="zh" href="https://iso-topology.mintlify.site/zh/guides/studio" />
-
-[Getting to know iso-topology](/concepts/what-is-iso-topology) · [Cloud architecture walkthrough](/guides/agent-isometric-cloud-architecture)

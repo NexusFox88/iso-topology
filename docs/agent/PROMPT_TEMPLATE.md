@@ -3,9 +3,7 @@ title: "Prompt template"
 description: "A reusable prompt with a generated capability contract for diagram-authoring agents."
 ---
 
-Drop-in system prompt for an LLM that emits iso-topology DSL. Tested
-with Claude, GPT-4-class, and small local models. Customize the
-`<TASK>` section for your use case.
+Use this template when your agent needs instructions for writing diagram source. Replace `<TASK>` with your drawing request, then validate the result with your installed renderer.
 
 ## Minimal template
 
@@ -157,20 +155,16 @@ nodes:
 
 Render with `isotopo render scene.yaml ./out`.
 
-## Things to tell the model NOT to do
+<span id="things-to-tell-the-model-not-to-do" />
 
-- Don't hand-compute coordinates. `offset:` in generated DSL is a
-  smell — if the model emits more than the occasional fine-tune
-  delta, repeat the POSITIONING RULES section.
-- Don't invent shape names. Stick to the enum in CAPABILITIES.md.
-- Don't emit prose around the YAML — exactly one fenced code block.
-- Don't reach for `group` for two-element groups — place them as
-  siblings instead. Groups are for 3+ elements that share a semantic
-  boundary (and then give the group a `layout`, not offsets).
-- Don't set `geom.h` higher than 80 for a single element unless it's
-  the scene's hero — visually reads as a billboard, not a service.
-- Don't use `stack` for fewer than 3 replicas — at N=1 it's a no-op
-  and at N=2 it reads as a layered cake.
+## Review the generated source
+
+- Keep the requested components and relationships, using stable IDs.
+- Query capabilities for supported shapes and fields.
+- Start with automatic layout or relative placement; use explicit coordinates when the composition calls for them.
+- Group components that share a meaningful boundary, regardless of how many there are.
+- Set replica counts from the system being described.
+- Inspect text and routes at the intended display size before adjusting heights or adding emphasis.
 
 ## Token budget
 

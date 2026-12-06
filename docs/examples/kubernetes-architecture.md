@@ -73,7 +73,7 @@ Try these changes:
 2. Add `pod_c` with a new position and a Service edge. Add the same replica to the ownership view if both views describe the same state.
 3. Split a rollout into its own diagram rather than mixing old/new replicas into the request overview without explanation.
 
-Check the result at its actual display size. A renderer can validate IDs and routes; it cannot establish that your Service selector, owner references, or live cluster state are correct. Keep the two source files and their scope notes together in review.
+Check labels and routes at the actual display size, then compare selectors and owner references with your cluster. Keep the two source files and their scope notes together in review.
 
 [Open-source tool selection](../guides/open-source-architecture-diagram-tools.md) · [Diagrams from code](../guides/architecture-diagrams-from-code.md) · [Microservices example](./microservices.md) · [Publish diagrams](../getting-started/05-publishing.md)
 

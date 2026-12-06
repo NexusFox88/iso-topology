@@ -5,9 +5,9 @@ description: "A reproducible architecture-diagram edit: insert a queue between A
 keywords: "edit architecture diagrams with AI, editable AI architecture diagrams, architecture diagram MCP, version control architecture diagrams"
 ---
 
-**To update an architecture diagram with an agent, give it the current source and layout state together, describe the exact graph change, and validate the exported project after reopening it.** Keeping the component IDs stable lets you review an architectural change without also renaming everything in the drawing.
+Add a queue between API and Worker while keeping the rest of the drawing in place. Start from the saved project, change the two connections, and reopen the result for another edit.
 
-Here is a small, reproducible example with iso-topology: replace a direct API-to-Worker connection with API → Queue → Worker. Keep the client, API, Redis, Postgres and worker in their existing positions. Then make another edit to the saved project.
+The before and after projects below contain the same client, API, Redis, Postgres and worker. Download them to follow along or compare the source diff.
 
 ![Before and after adding a queue, with matched scale, colors and existing node positions](/assets/articles/queue-edit/comparison.svg)
 
@@ -15,7 +15,7 @@ Here is a small, reproducible example with iso-topology: replace a direct API-to
 
 ## What changes, and what stays the same?
 
-Imagine a service that calls a worker directly. You want the API to enqueue work instead, with a worker consuming it later. This diagram illustrates that proposed change; it does not implement a queue or prove the application's delivery guarantees.
+The proposed change moves job dispatch from a direct API-to-Worker call to API → Queue → Worker. The worker consumes queued work and keeps its existing database connection.
 
 | Property | Before | After |
 | --- | --- | --- |
@@ -68,7 +68,7 @@ Reopen the exported project and check that it reproduces the revised SVG.
 Report any residual warnings instead of claiming the result is warning-free.
 ```
 
-The agent authors the change; iso-topology renders the submitted description. A working drawing is not evidence that a queue exists in your deployed application. If your source of truth is code or infrastructure configuration, [record the evidence for each component and connection](/guides/architecture-diagrams-from-code).
+To adapt this proposal to your service, [trace the existing job path in your code](/guides/architecture-diagrams-from-code) before changing the drawing.
 
 For an [MCP client](/agent/MCP), pass the edited source as `dsl` and the current `layout_state` as `previous` to `iso_design`. Carry forward the newly returned source/state pair. Do not feed the original project back into a later turn after somebody has edited the saved revision.
 
@@ -91,8 +91,6 @@ Review three things independently:
 1. **Graph:** the direct edge disappeared and both replacement edges exist. There is exactly one new component.
 2. **Unrelated content:** existing IDs, labels, styles and positions stayed intact. No invented infrastructure appeared.
 3. **Drawing:** arrows reach the intended components; the queue label is readable; new routes do not hide behind unrelated objects.
-
-A successful parse checks syntax and structure. It does not replace looking at the output or reviewing whether the architecture itself makes sense.
 
 ## 4. Render and reopen the revised project
 

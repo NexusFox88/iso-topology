@@ -180,8 +180,7 @@ sometimes spill off. Fix options:
 
 ## Still stuck?
 
-`isotopo validate` catches ~80% of structural problems before render.
-For the remaining 20%, file an issue with:
+Run `isotopo validate` and include its output when [opening an issue](https://github.com/NexusFox88/iso-topology/issues). Include:
 
 - Your DSL input (yaml or d2)
 - The `isotopo --version` / commit

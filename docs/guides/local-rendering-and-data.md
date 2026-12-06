@@ -4,7 +4,7 @@ sidebarTitle: "Local rendering and data"
 description: "Understand what stays local in the CLI, Studio and MCP workflow, including external assets, model clients and exported files."
 ---
 
-iso-topology renders diagram source locally without an account or model API key. That does not make every surrounding workflow offline: downloading tools, using external image URLs, or calling a hosted model introduces separate network activity. [Read in Chinese](../zh/guides/local-rendering-and-data.md).
+Render locally with the CLI or Studio, using your source files and bundled icons. To work offline, install the tools and download any external assets first. If you use a hosted coding agent, check how that client handles the source you give it. [Read in Chinese](../zh/guides/local-rendering-and-data.md).
 
 ## Which part handles the source?
 
@@ -14,8 +14,6 @@ iso-topology renders diagram source locally without an account or model API key.
 | `isotopo serve` | The local server and browser provide Studio. | The server binds to `localhost`; parseable edits save to the bound input file. Do not treat the editing session as a temporary preview. |
 | Local MCP server | A local process receives tool calls through standard input/output. | The AI client chooses what context and tool results it sends to its model provider. Local MCP transport does not determine that client's policy. |
 | Published SVG, YAML or feedback | Wherever you deliberately publish or send the files. | A public repository, article or GitHub issue makes the submitted material available to its readers. |
-
-These are implementation boundaries, not a compliance certification or a promise about third-party clients, browser extensions or hosting providers.
 
 ## Can I draw without an LLM API key?
 

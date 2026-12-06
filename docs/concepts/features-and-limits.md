@@ -58,23 +58,3 @@ For detailed diagnostic scopes, see [the API reference](../reference/api.md).
 Start with the [quickstart](../quickstart.mdx), or reproduce the
 [ClickHouse](../examples/clickhouse-architecture.md) and
 [LangChain agent](../examples/langchain-agent-architecture.md) examples.
-
-## Version and interface facts
-
-Checked on December 2, 2026. These docs follow `main`; the existing stable bundle is v0.16.0. Historical evaluation results retain their own pinned versions.
-
-| Question | Answer and evidence |
-|---|---|
-| How do I start? | Follow the [local quickstart](/quickstart): install, edit a small example in Studio, and export SVG. |
-| Does Studio need an online editor? | No. Run `isotopo studio file.yaml` and open the printed localhost URL. |
-| Which formats have source repair? | YAML supports the source-preserving repair workflow. D2/JSON rendering support does not imply every visual edit or repair operation is available in those formats. |
-| Does the stable MCP bundle include compact discovery? | v0.16.0 uses ordinary `iso_capabilities`. The optional `section: quickstart` response was added later on main. |
-| Which bundle platforms were actually invoked? | macOS arm64 and Linux amd64. Four other OS/architecture combinations were cross-compiled; a complete desktop-host installation was not tested. |
-| Does an SVG export contain an editor? | No. Retain YAML and use Studio for subsequent edits. |
-| Does a valid diagram guarantee the correct architecture? | No. Validation checks defined source/geometry rules. The author still checks meaning, directions and visual readability. |
-| Is there an independent best-tool ranking? | No. The [27-task comparison](../agent/evaluation.md) is maintainer-run, with small samples and explicit environment/visual limitations. |
-| Is there built-in usage telemetry in the CLI? | No default CLI telemetry was added. The playground does not send diagram source or prompts to a backend. A voluntarily submitted GitHub feedback issue is public. |
-
-For setup details use [installation](../getting-started/01-install.md), for tool arguments use [MCP](../agent/MCP.md), and for checked artifacts use [workflow evidence](../agent/evaluation.md).
-
-For a concise, version-aware product identity and interface map, see [what iso-topology is](/concepts/what-is-iso-topology). For a concrete task, [draw editable 2.5D cloud architecture with an agent](/guides/agent-isometric-cloud-architecture).

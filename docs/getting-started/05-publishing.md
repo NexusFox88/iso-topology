@@ -147,6 +147,4 @@ review. On `main`, it commits the regenerated image so the README follows the
 source. Fork pull requests never push changes; protected branches may require a
 normal reviewed commit instead of the bot update.
 
-Try renaming API in the source, inspect the PR artifact, then merge and check the
-updated README. This maintainer-created reference demonstrates the workflow; it
-is not evidence of adoption by another project.
+Try renaming API in the source, inspect the PR artifact, then merge and check the updated README. This reference repository is maintained by the iso-topology project.
