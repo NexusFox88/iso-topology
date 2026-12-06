@@ -5,14 +5,14 @@
   </picture>
 </div>
 
-<h1 align="center">说出你的架构。<br>让 Agent 画出来。</h1>
+<h1 align="center">架构变了，图也能接着改。</h1>
 
-<p align="center">给现有 Agent 一段提示词，完成安装并看到架构图。<br>接着对话修改，或打开 Studio 微调。</p>
+<p align="center">把系统描述变成有层次的架构图。<br>让 Agent 继续修改，或在 Studio 亲手调整，把项目和代码一起留下。</p>
 
 <p align="center">
-  <a href="#让-agent-安装并出图"><strong>复制安装出图提示词</strong></a> ·
-  <a href="https://iso-topology.mintlify.site/zh/quickstart#first-time-install-iso-topology">手动安装与接入</a> ·
-  <a href="https://iso-topology.mintlify.site/gallery">浏览案例</a> ·
+  <a href="#让-agent-安装并出图"><strong>画第一张图</strong></a> ·
+  <a href="https://iso-topology.mintlify.site/zh/getting-started/01-install">安装</a> ·
+  <a href="https://iso-topology.mintlify.site/gallery">示例</a> ·
   <a href="README.md">English</a>
 </p>
 
@@ -20,47 +20,62 @@
 
 <p align="center"><sub>ClickHouse 分析架构 · 由 iso-topology 渲染 · <a href="samples/topology/clickhouse-hub/input.yaml">完整源码</a></sub></p>
 
-**iso-topology 是为现有 Coding Agent 提供本地绘图能力的开源架构图工具。** Agent 完成安装、创建图源并出图；你描述需求，看到图，再接着改。可编辑项目和 SVG 留在本地，便于随代码维护。
+**iso-topology 把 D2、YAML 和 JSON 转成可编辑的 2.5D 架构图。** 用它为 README 配图、讨论设计方案，或向同事讲清系统如何工作。工具在本地运行，提供 CLI、供 Coding Agent 调用的 MCP 工具、浏览器中的 Studio 编辑器，以及 Go 库。
+
+- **讲清结构。** 用等距或俯视视图展示服务、分组和多个实例。
+- **接着修改。** 让 Agent 增加队列，在 Studio 移动节点，再从保存的项目继续。
+- **随代码维护。** 把图源放进 Git 一起评审，导出 SVG 放进文档。
 
 ## 让 Agent 安装并出图
 
-在本地项目或放图的文件夹里，把下面这段发到 **Agent 的聊天框**。它需要能运行本地命令和保存文件；你可以替换其中的架构需求。
+在本地项目文件夹中打开 Coding Agent。它需要能运行命令、读写文件。把下面这段发给它，也可以换成你自己的系统：
 
 ```text
-请在这台电脑上安装 iso-topology，并用它帮我画一张知识库问答架构图：
-文档导入、分块、向量索引；用户提问后检索相关内容，生成带引用的回答。
-官方安装说明：https://iso-topology.mintlify.site/getting-started/01-install
-请你完成安装检查、绘图和检查结果，把图片与可编辑项目保存在当前文件夹，
-给我能直接打开的图片链接。不要只返回安装说明或源码。
+请按官方说明安装 iso-topology：
+https://iso-topology.mintlify.site/zh/getting-started/01-install
+
+画一张知识库问答架构图：文档导入、分块、建立索引；
+用户提问后检索相关内容，生成带引用的回答。
+检查成图，把 SVG 和可编辑的 .isotopo.json 项目保存到当前文件夹，
+给我这两个文件的链接。
 ```
 
-**你应得到可打开的图片链接和可编辑项目。** 无需先配置 MCP 或手写 YAML；第一张图可以由 Agent 直接调用 CLI 完成。沿用现有 Agent 的模型账号，按客户端提示允许本地操作即可。例子中的组件只是画图对象，无需部署。
+打开返回的 SVG 查看结果，保留项目供下一次修改。Agent 可以直接调用 CLI；支持 MCP 的客户端也可以按[接入说明](https://iso-topology.mintlify.site/zh/guides/agent-clients)配置工具。
 
-[完整快速开始](https://iso-topology.mintlify.site/zh/quickstart) · [希望自己安装？](https://iso-topology.mintlify.site/zh/quickstart#first-time-install-iso-topology)
+[完整快速开始](https://iso-topology.mintlify.site/zh/quickstart)
+
+<a id="在-studio-完成最后的调整"></a>
 
 ## 在同一个项目上继续改
 
 在同一段对话里接着说：
 
-> 加一个回答缓存，画清楚缓存命中时如何跳过检索。保留已有组件，更新刚才保存的图。
+> 加一个回答缓存，画清楚缓存命中时如何跳过检索，保留已有组件。
 
-想亲手微调时：
+接着在 Studio 打开保存的项目：
 
-> 把这张图在本地 Studio 打开，我想自己微调一下。
+```bash
+isotopo studio path/to/project.isotopo.json
+```
 
-打开 Agent 返回的本地链接，拖节点、改名称或调整连线。等待 **Auto-saved to file（已自动保存）** 后，回到 Agent：
+![Studio 中的架构图、可编辑源码和本地保存状态](docs/assets/studio.png)
 
-> 重新读取 Studio 刚保存的项目。保留我改的名称和位置，再补一个可观测性组件，更新图片。
+打开终端打印的本地 URL。移动节点、修改名称、调整连线，等待保存确认。让 Agent 接手时，先请它读取刚保存的项目；准备分享时，再导出最新的 SVG。
 
-[观看 65 秒图源交接演示](https://iso-topology.mintlify.site/zh/guides/edit-ai-generated-diagrams)：实际 Agent 运行与浏览器截图，附四个阶段的图源下载。
+[Studio 使用指南](https://iso-topology.mintlify.site/zh/guides/studio) · [保留手动布局（英文）](https://iso-topology.mintlify.site/guides/preserve-diagram-layout) · [试着增加队列（英文）](https://iso-topology.mintlify.site/articles/edit-architecture-diagrams-with-ai)
 
 ## 手动安装与接入
 
-不想让 Agent 安装？打开 **[手动安装与接入](https://iso-topology.mintlify.site/zh/quickstart#first-time-install-iso-topology)**，先运行 macOS / Linux 或 Windows 安装命令，再连接你现有的 Agent。原生安装无需 Go。
+在 macOS、Linux 或 Windows 上[安装原生 CLI](https://iso-topology.mintlify.site/zh/getting-started/01-install)，然后运行：
 
-- **沿用现有客户端：** Codex、Claude Code、Cursor、Gemini CLI 等都有接入说明；也提供不预设客户端的通用本地 MCP 配置，以及无需 MCP 的 CLI 路径。[全部接入方式](https://iso-topology.mintlify.site/zh/guides/agent-clients)。
-- **选择其他安装方式：** [原生压缩包、版本固定的 npx 包与 Go 安装](https://iso-topology.mintlify.site/zh/getting-started/01-install)。
-- **只想使用 Studio：** 安装后运行 `isotopo studio`。它只在当前目录缺少 `architecture.yaml` 时创建示例，不覆盖已有文件。
+```bash
+isotopo doctor
+isotopo studio
+```
+
+打开终端打印的本地 URL，开始编辑入门示例。如果当前文件夹已有 `architecture.yaml`，Studio 会使用这个文件。
+
+安装指南也提供 **npx** 和 **Go** 安装方式。连接 Codex、Claude Code、Cursor 等 Agent 时，按[客户端接入说明](https://iso-topology.mintlify.site/zh/guides/agent-clients)操作。
 
 ## 也可以从五行代码开始
 
@@ -74,36 +89,16 @@ user -> api: HTTPS
 api -> db: query
 ```
 
-通过上面的手动入口安装 CLI 后运行：
+用已安装的 CLI 渲染：
 
 ```bash
 isotopo render scene.d2 ./out
 isotopo serve scene.d2
 ```
 
-打开 `out/topology.svg` 查看结果，或访问 `serve` 打印的本地 URL，编辑源码并预览修改。
-D2 适合快速描述关系；完整的可视化编辑和自动修复流程使用 YAML。
+图片位于 `out/topology.svg`。打开 `serve` 打印的本地 URL，可以编辑源码并预览修改。D2 适合简洁地描述关系；需要完整画布编辑时，使用 YAML。
 
-README 和文档跟随 `main`；`@latest` 安装最新标签，可能落后于文档。
-需要可复现构建时固定已验证的提交。[安装与 PATH 帮助](https://iso-topology.mintlify.site/zh/getting-started/01-install)。
-
-## 在 Studio 完成最后的调整
-
-```bash
-isotopo serve diagrams/architecture/input.yaml
-```
-
-![Studio 中的架构图、可编辑源码和本地保存状态](docs/assets/studio.png)
-
-移动节点、修改标签与样式、调整连线，并对比等距和俯视视图。
-交回 Agent 的仍然是同一份源码。
-
-**本地编辑会自动保存。** Studio 将可解析的非空修改写入绑定文件。
-实验前保留 Git 版本；要更新已有导出目录，需要再次渲染。
-Agent 接手前应重新读取已保存的文件。
-
-[Studio 使用指南](https://iso-topology.mintlify.site/zh/guides/studio) ·
-[源码与保存机制（英文）](https://iso-topology.mintlify.site/concepts/source-and-layout)
+[格式与布局](https://iso-topology.mintlify.site/zh/guides/build) · [发布到 README（英文）](https://iso-topology.mintlify.site/getting-started/05-publishing)
 
 ## 一套引擎，多种视觉表达
 
@@ -118,15 +113,9 @@ Agent 接手前应重新读取已保存的文件。
   </tr>
 </table>
 
-用形状、分组、相对定位和自动布局组织结构，再用主题、语义角色、图标、逐面填色与连线路径调整表现。
-当复杂图需要更清晰的关系表达时，可以切换为俯视投影。
+用分组和层次讲清归属，用图标标识服务，用统一主题保持风格。连线密集时，可以切换为俯视图。
 
-[完整图库（英文）](https://iso-topology.mintlify.site/gallery) ·
-[格式与布局](https://iso-topology.mintlify.site/zh/guides/build) ·
-[能力与限制（英文）](https://iso-topology.mintlify.site/concepts/features-and-limits)
-
-核心 SVG 渲染在本地运行，不需要浏览器；PNG 快照和 PDF 转换需要外部工具。
-诊断可以帮助改善图形，但不能证明系统架构正确。发布前请检查实际结果。
+[浏览图库（英文）](https://iso-topology.mintlify.site/gallery) · [构图与样式](https://iso-topology.mintlify.site/zh/guides/build) · [导出 SVG、PNG 或 PDF（英文）](https://iso-topology.mintlify.site/getting-started/05-publishing)
 
 ## 接入你的工作流
 

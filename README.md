@@ -5,14 +5,14 @@
   </picture>
 </div>
 
-<h1 align="center">Describe your architecture.<br>Let your agent draw it.</h1>
+<h1 align="center">Architecture diagrams you can keep editing.</h1>
 
-<p align="center">Give your coding agent one prompt to install and draw.<br>Keep iterating in chat, or fine-tune in Studio.</p>
+<p align="center">Turn a system description into an isometric diagram.<br>Refine it with your agent or in Studio, then keep the project with your code.</p>
 
 <p align="center">
-  <a href="#let-your-agent-install-and-draw"><strong>Get the install-and-draw prompt</strong></a> ·
-  <a href="https://iso-topology.mintlify.site/quickstart#first-time-install-iso-topology">Install manually</a> ·
-  <a href="https://iso-topology.mintlify.site/gallery">Explore examples</a> ·
+  <a href="#let-your-agent-install-and-draw"><strong>Draw your first diagram</strong></a> ·
+  <a href="https://iso-topology.mintlify.site/getting-started/01-install">Install</a> ·
+  <a href="https://iso-topology.mintlify.site/gallery">Examples</a> ·
   <a href="README.zh-CN.md">简体中文</a>
 </p>
 
@@ -20,50 +20,62 @@
 
 <p align="center"><sub>ClickHouse analytics · Rendered by iso-topology · <a href="samples/topology/clickhouse-hub/input.yaml">Complete source</a></sub></p>
 
-**iso-topology is an open-source architecture-diagram tool for your existing coding agent.** The agent installs the tool, creates the source, and renders the result. You describe the system, see a diagram, and keep refining it. Editable projects and SVG stay beside your code.
+**iso-topology turns D2, YAML and JSON into editable 2.5D architecture diagrams.** Use it for a README, a design review or a walkthrough of how your system works. It runs locally, with a CLI, MCP tools for coding agents, a browser-based Studio editor and a Go library.
+
+- **Explain the structure.** Show services, groups and replicas in isometric or top-down views.
+- **Make the next change.** Add a queue with your agent, move a node in Studio, and continue from the saved project.
+- **Keep it in Git.** Review the source alongside your code and export SVG for your docs.
 
 ## Let your agent install and draw
 
-In a local project or diagram folder, send this request in **your agent’s chat**. It needs access to local commands and files. Replace the architecture description with your own.
+Open your coding agent in a local project folder. It needs terminal and file access. Send this request, replacing the system with your own:
 
 ```text
-Install iso-topology on this computer and use it to draw a document
-Q&A system: import documents, chunk and index them; retrieve relevant
-content for a user's question and produce an answer with citations.
-Official installation guide:
+Install iso-topology using the official guide:
 https://iso-topology.mintlify.site/getting-started/01-install
-Complete the installation checks, draw and inspect the result, and
-save the image and editable project in this folder. Give me an image
-link I can open. Do not stop at installation instructions or source code.
+
+Draw a document Q&A system: document import, chunking and indexing;
+then retrieval and an answer with citations for each user question.
+Inspect the diagram and save an SVG plus an editable .isotopo.json
+project in this folder. Give me links to both files.
 ```
 
-**Expect an image link you can open, plus an editable project.** You do not need to configure MCP or write YAML first; the agent can use the CLI directly. Use your existing agent’s model account and its normal local-tool approvals. The example components are drawing subjects, not services you need to deploy.
+Open the returned SVG to see the diagram. Keep the project for your next edit. Your agent can use the CLI directly; [MCP setup](https://iso-topology.mintlify.site/agent/clients) is available for clients that support it.
 
-[Complete quickstart](https://iso-topology.mintlify.site/quickstart) · [Prefer to install it yourself?](https://iso-topology.mintlify.site/quickstart#first-time-install-iso-topology)
+[Step-by-step quickstart](https://iso-topology.mintlify.site/quickstart)
+
+<a id="the-last-mile-in-studio"></a>
 
 ## Keep refining the same project
 
 Continue in the same chat:
 
-> Add an answer cache and show where cache hits bypass retrieval. Keep the existing components and update the saved diagram.
+> Add an answer cache. Show where cache hits bypass retrieval, and keep the existing components.
 
-For a hands-on adjustment:
+Then open the saved project in Studio:
 
-> Open this diagram in local Studio so I can adjust it myself.
+```bash
+isotopo studio path/to/project.isotopo.json
+```
 
-Open the local link your agent returns. Drag nodes, edit names, or adjust connections. Wait for **Auto-saved to file**, then return to your agent:
+![Studio with a diagram, editable source, and local save status](docs/assets/studio.png)
 
-> Read the project saved by Studio again. Keep my name and position changes, then add an observability component and update the image.
+Open the local URL printed in your terminal. Move nodes, rename components and adjust connections. Wait for the save confirmation, then ask your agent to read the saved project before making another change. Export a fresh SVG when you are ready to share it.
 
-[Watch the 65-second source handoff](https://iso-topology.mintlify.site/guides/edit-ai-generated-diagrams) — actual agent runs and browser captures, with all four source stages to download.
+[Studio guide](https://iso-topology.mintlify.site/guides/studio) · [Keep manual placement](https://iso-topology.mintlify.site/guides/preserve-diagram-layout) · [Try adding a queue](https://iso-topology.mintlify.site/articles/edit-architecture-diagrams-with-ai)
 
 ## Install and connect manually
 
-Prefer to run the commands yourself? Follow **[manual installation and setup](https://iso-topology.mintlify.site/quickstart#first-time-install-iso-topology)**: run the macOS / Linux or Windows installer, then connect your existing agent. Native installation needs no Go toolchain.
+[Install the native CLI](https://iso-topology.mintlify.site/getting-started/01-install) on macOS, Linux or Windows, then run:
 
-- **Keep your client:** Codex, Claude Code, Cursor, Gemini CLI and more have setup instructions. A generic local MCP configuration and a CLI path cover other agents. [All integrations](https://iso-topology.mintlify.site/agent/clients).
-- **Choose another installation method:** [Native archives, version-pinned npx package, and Go installation](https://iso-topology.mintlify.site/getting-started/01-install).
-- **Use Studio on its own:** after installation, run `isotopo studio`. It creates a starter only when `architecture.yaml` is absent and preserves existing files.
+```bash
+isotopo doctor
+isotopo studio
+```
+
+Open the local URL printed in your terminal to edit the starter diagram. If `architecture.yaml` already exists in the current folder, Studio uses that file instead.
+
+The installation guide also covers **npx** and **Go**. To connect Codex, Claude Code, Cursor or another agent, follow [client setup](https://iso-topology.mintlify.site/agent/clients).
 
 ## Or start with five lines
 
@@ -77,37 +89,16 @@ user -> api: HTTPS
 api -> db: query
 ```
 
-After installing the CLI through the manual route above:
+Render it with the installed CLI:
 
 ```bash
 isotopo render scene.d2 ./out
 isotopo serve scene.d2
 ```
 
-Open `out/topology.svg` for the result, or the local URL printed by `serve` to
-edit the source and preview changes. D2 is a concise starting point; choose YAML
-for the full visual-editing and repair workflow.
+The image is `out/topology.svg`. Open the local URL from `serve` to edit the source and preview changes. D2 is compact for relationships; use YAML for the full canvas-editing workflow.
 
-The README and docs follow `main`; `@latest` selects the newest tag and may lag.
-Pin a tested revision for repeatable builds. [Installation and PATH help](https://iso-topology.mintlify.site/getting-started/01-install).
-
-## The last mile, in Studio
-
-```bash
-isotopo serve diagrams/architecture/input.yaml
-```
-
-![Studio with a diagram, editable source, and local save status](docs/assets/studio.png)
-
-Move nodes, edit labels and styles, adjust connections, and compare isometric
-and top-down views. The source remains the document you take back to your agent.
-
-**Local edits auto-save.** Studio saves parseable, nonempty changes to the bound
-file. Keep a Git checkpoint before experimenting, and render again to refresh an
-existing export. Ask your agent to reread the saved file before its next edit.
-
-[Studio guide](https://iso-topology.mintlify.site/guides/studio) ·
-[Source and save behavior](https://iso-topology.mintlify.site/concepts/source-and-layout)
+[Choose a format](https://iso-topology.mintlify.site/guides/choose-format) · [Publish to a README](https://iso-topology.mintlify.site/getting-started/05-publishing)
 
 ## One engine, different visual languages
 
@@ -122,17 +113,9 @@ existing export. Ask your agent to reread the saved file before its next edit.
   </tr>
 </table>
 
-Compose with shapes, groups, relative placement, and automatic layouts. Style with
-themes, semantic roles, icons, per-face fills, and explicit connector routes.
-Switch to a top-down projection when a dense diagram needs a clearer view.
+Use groups and layers to explain ownership, icons to identify services, and a shared theme to keep the diagram consistent. Switch to a top-down view for dense connections.
 
-[Browse the gallery](https://iso-topology.mintlify.site/gallery) ·
-[Choose a format](https://iso-topology.mintlify.site/guides/choose-format) ·
-[Features and limits](https://iso-topology.mintlify.site/concepts/features-and-limits)
-
-SVG rendering runs locally without a browser. PNG snapshots and PDF conversion
-need external tools. Diagnostics help improve a drawing; they do not certify the
-system's architecture. Inspect the result before publishing.
+[Explore the gallery](https://iso-topology.mintlify.site/gallery) · [Style a diagram](https://iso-topology.mintlify.site/guides/styling) · [Export SVG, PNG or PDF](https://iso-topology.mintlify.site/getting-started/05-publishing)
 
 ## Build with it
 
