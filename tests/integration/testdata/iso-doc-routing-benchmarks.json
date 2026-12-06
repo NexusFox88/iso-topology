@@ -363,5 +363,41 @@
       0,
       1
     ]
+  },
+  {
+    "before": [
+      0,
+      2,
+      1,
+      2,
+      0
+    ],
+    "max_bends": [
+      0,
+      2,
+      1,
+      2,
+      0
+    ],
+    "source": "docs/assets/articles/queue-edit/before.yaml"
+  },
+  {
+    "before": [
+      0,
+      2,
+      1,
+      2,
+      0,
+      0
+    ],
+    "max_bends": [
+      0,
+      2,
+      1,
+      2,
+      0,
+      0
+    ],
+    "source": "docs/assets/articles/queue-edit/after.yaml"
   }
 ]
