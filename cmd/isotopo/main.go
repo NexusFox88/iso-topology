@@ -42,11 +42,7 @@ func main() {
 			os.Exit(1)
 		}
 	case "studio":
-		file, err := prepareStudio(os.Args[2:])
-		if err == nil {
-			err = serveFile(file)
-		}
-		if err != nil {
+		if err := studioCommand(os.Args[2:], os.Stdout); err != nil {
 			fmt.Fprintln(os.Stderr, "error:", err)
 			os.Exit(1)
 		}

@@ -21,7 +21,7 @@ new diagram and keep `out/project.isotopo.json` as the canonical source/layout
 pair. Deliver the SVG as an image or file link. For each follow-up, read the latest
 project from disk, edit its source while preserving unrelated IDs and fields,
 and run design with that project's saved state. After a Studio edit, reread the
-project before continuing. Start `isotopo studio path/to/project.isotopo.json`
+project before continuing. Start `isotopo studio --background path/to/project.isotopo.json`
 when the user wants manual refinement and provide the printed localhost URL.
 Use the installed agent account; iso-topology needs no separate model API key.
 

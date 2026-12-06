@@ -529,7 +529,7 @@ New to the tool? Start with the [AI quickstart](../getting-started/00-onboarding
 For new diagrams, use `iso_design` with `dsl` and `format`. The result includes
 SVG/source/report paths, a portable `project.isotopo.json`, and `layout_state`. With the next source revision, pass
 that state as `previous`; use `reflow: true` to recompose unlocked nodes.
-Open the project with `isotopo serve <path>/project.isotopo.json` for local Studio editing. Save source/state pairs for undo and reopen. `width` is the intended display width
+Open the project with `isotopo studio --background <path>/project.isotopo.json` for local Studio editing. Save source/state pairs for undo and reopen. `width` is the intended display width
 in pixels (default 960). Explicit author placements and styles remain constraints.
 
 Inspect `readability`, `display`, final issues and the actual SVG. A successful
@@ -1663,7 +1663,7 @@ for the supported format. Create and check the source yourself;
 show me the picture and save an editable project for later changes.
 ```
 
-For a new project the agent uses `isotopo design`; for manual refinement it uses `isotopo studio` on the saved project. The optional [agent skill](/agent/MCP#agent-skill) gives terminal agents more workflow guidance. A client without local tools or filesystem access needs a local agent/runtime to perform this workflow.
+For a new project the agent uses `isotopo design`; for manual refinement it uses `isotopo studio --background` on the saved project. The optional [agent skill](/agent/MCP#agent-skill) gives terminal agents more workflow guidance. A client without local tools or filesystem access needs a local agent/runtime to perform this workflow.
 
 ## Verify the connection
 
@@ -6013,7 +6013,7 @@ The agent should read the current project, revise it and return the updated imag
 Open this diagram in local Studio so I can adjust it myself.
 ```
 
-With terminal access, the agent starts Studio and gives you a `localhost` link. Drag nodes, edit labels or adjust connections there. Wait for **Auto-saved to file**. If the client cannot keep a server running, use the exact Studio command it returns.
+With terminal access, the agent runs `isotopo studio --background` and gives you a local link plus a stop command. Studio stays running after the reply; closing its browser tab does not stop it. Drag nodes, edit labels or adjust connections there. Wait for **Auto-saved to file**. If the client cannot keep a server running, use the exact Studio command it returns.
 
 After your manual change, tell the agent:
 
@@ -9254,7 +9254,7 @@ Agent 只要能使用终端和读写本地文件，就可以调用同一套引�
 由你创建和检查图源，给我看到图片，并保存可编辑项目以便后续修改。
 ```
 
-Agent 用 `isotopo design` 创建项目；你想亲手调整时，用 `isotopo studio` 打开保存的项目。[可选 Skill](/agent/MCP#agent-skill) 提供更完整的工作流。没有本地工具或文件权限的客户端，需要配合本地 Agent 运行环境。
+Agent 用 `isotopo design` 创建项目；你想亲手调整时，用 `isotopo studio --background` 打开保存的项目。[可选 Skill](/agent/MCP#agent-skill) 提供更完整的工作流。没有本地工具或文件权限的客户端，需要配合本地 Agent 运行环境。
 
 ## 确认价值已经交付
 
@@ -10217,7 +10217,7 @@ Agent 应读取当前项目、修改它，并交回更新后的图片。改名�
 把这张图在本地 Studio 打开，我想自己微调一下。
 ```
 
-Agent 有终端权限时，会启动 Studio 并返回 `localhost` 链接。在里面拖节点、改名称、调整连线；完成后确认顶部显示 **Auto-saved to file（已自动保存）**。如果客户端不能保持服务运行，执行它返回的 Studio 命令即可。
+Agent 有终端权限时，会用 `isotopo studio --background` 启动 Studio，返回本地链接和停止命令。回复结束后服务继续运行；关闭浏览器标签不会停止它。在里面拖节点、改名称、调整连线；完成后确认顶部显示 **Auto-saved to file（已自动保存）**。如果客户端不能保持服务运行，执行它返回的 Studio 命令即可。
 
 手动调整后，继续对 Agent 说：
 

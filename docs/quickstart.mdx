@@ -100,7 +100,7 @@ The agent should read the current project, revise it and return the updated imag
 Open this diagram in local Studio so I can adjust it myself.
 ```
 
-With terminal access, the agent starts Studio and gives you a `localhost` link. Drag nodes, edit labels or adjust connections there. Wait for **Auto-saved to file**. If the client cannot keep a server running, use the exact Studio command it returns.
+With terminal access, the agent runs `isotopo studio --background` and gives you a local link plus a stop command. Studio stays running after the reply; closing its browser tab does not stop it. Drag nodes, edit labels or adjust connections there. Wait for **Auto-saved to file**. If the client cannot keep a server running, use the exact Studio command it returns.
 
 After your manual change, tell the agent:
 
