@@ -1,51 +1,91 @@
 ---
-title: "Create your first architecture diagram"
+title: "Create your first diagram locally"
 sidebarTitle: "Quickstart"
-description: "Open a ready-made diagram, change a label, and download an SVG and an editable project. No installation or account required."
+description: "Install iso-topology, open a small example in local Studio, edit it, and export an image. No account or API key required."
 ---
 
-Start with **Client → API → Database**. You will rename a service, download the image, and save a project you can reopen. You do not need a terminal, an AI assistant, or knowledge of a diagram language.
+iso-topology draws architecture diagrams on your computer. You do not need an account, an API key, or a running application to draw one.
 
-## 1. Open the example
+In this guide, you will open a sample website diagram in **Studio**, the local visual editor, change a name, and export an SVG. **Visitor**, **Website**, and **Content library** are objects in the example drawing; you do not need to set up those services.
 
-[Open the three-component service diagram →](https://nexusfox88.github.io/iso-topology/?example=service&task=readme)
+## 1. Install
 
-Keep this guide open alongside the playground. On the first visit, wait for **Loading the local drawing engine…** to finish. You should see three connected components: **Client**, **API**, and **Database**. The playground runs in your browser; there is nothing to install or sign in to.
+Open a terminal in a new folder where you want to keep this example. Choose your operating system and run the commands below. Installation needs an internet connection; drawing and editing this example run locally afterward.
 
-## 2. Make one change
+{/* distribution:start */}
+<Tabs>
+  <Tab title="macOS / Linux">
+```bash
+curl -fsSL https://github.com/NexusFox88/iso-topology/releases/download/v0.22.1/install.sh -o install-isotopo.sh
+sh install-isotopo.sh
+export PATH="$HOME/.local/bin:$PATH"
+isotopo version
+```
+  </Tab>
+  <Tab title="Windows PowerShell">
+```powershell
+Invoke-WebRequest https://github.com/NexusFox88/iso-topology/releases/download/v0.22.1/install.ps1 -OutFile install-isotopo.ps1
+./install-isotopo.ps1
+$env:Path = "$env:LOCALAPPDATA\iso-topology\bin;$env:Path"
+isotopo version
+```
+  </Tab>
+</Tabs>
+{/* distribution:end */}
 
-In the **Components** panel:
+The last command should print the installed version. Keep this terminal open for the next steps. The PATH setting applies to this terminal session; [Installation](/getting-started/01-install) explains permanent setup and other installation methods. If Windows blocks downloaded scripts, use the manual archive instructions on that page.
 
-1. Select **API · api** from **Component**.
-2. Replace **API** in **Label** with **Public API**.
-3. Click **Apply label**.
+## 2. Save the example
 
-The diagram should now show **Public API**, with its connections to Client and Database still present. You have edited your first architecture diagram. You do not need to open the YAML source panel for this step.
+In the same folder, create a plain-text file named **website.yaml** and paste this complete example. Make sure the filename is not `website.yaml.txt`. You can copy it as-is; you do not need to learn YAML before using the editor.
 
-## 3. Download and keep your work
+```yaml website.yaml
+nodes:
+  scene:
+    shape: composite
+    layout: {mode: auto, gap: 2.5}
+    parts:
+      - {id: visitor, shape: rectangle, label: Visitor, geom: {w: 120, d: 90, h: 28}}
+      - {id: website, shape: rectangle, label: Website, geom: {w: 120, d: 90, h: 28}}
+      - {id: content, shape: cylinder, label: Content library, geom: {w: 90, d: 90, h: 50}}
+    connectors:
+      - {from: visitor, to: website, routing: orthogonal, arrow: triangle}
+      - {from: website, to: content, routing: orthogonal, arrow: triangle}
 
-Below the preview, click **Download SVG ↓**. Open the downloaded `architecture.svg` to check that **Public API** appears. SVG is the image you can use in documentation.
+```
 
-Then scroll to **YAML source** and click **Save project ↓**. Keep the downloaded `architecture.isotopo.json`: it contains the editable source and layout, so you can continue later. You do not need to understand or edit this file by hand.
+## 3. Open local Studio
 
-<Note>
-  The playground does not write files into your repository. Download your work before leaving. After another edit, export again to update your saved image and project. Export is unavailable while a preview is still rendering or the source is invalid.
-</Note>
+In the terminal, run:
 
-## 4. Reopen your project
+```bash
+isotopo studio website.yaml
+```
 
-Under **YAML source**, use **Open file** to select `architecture.isotopo.json`. Confirm that **Public API** and the saved layout return. This is the file to keep for your next editing session.
+Open the **URL printed in the terminal** in your browser. The address starts with `http://localhost:`; this opens the editor running on your own computer. Keep the terminal running while you edit.
 
-**Save editable YAML ↓** is an additional source export for text editing, Git, or an Agent. YAML retains the architecture; the project file also retains layout state. An exported SVG alone cannot restore the editable project.
+You should see three connected objects: **Visitor → Website → Content library**. If the command cannot find the file, check that your terminal is in the folder containing `website.yaml`.
 
-## Where to go next
+## 4. Change a name
 
-- **Put the image in a README:** [Add the exported diagram to your repository](/getting-started/05-publishing#3-add-the-diagram-to-your-readme).
-- **Use the full local editor:** [Use the native installer](/getting-started/01-install), then run `isotopo studio` in the folder where you want to keep your diagram. It creates an editable `architecture.yaml` example if none exists; open the URL printed in the terminal. See [Studio](/guides/studio) for dragging nodes, editing connections, and saving files.
-- **Describe an architecture to an Agent:** [Set up Agent access](/getting-started/00-onboarding). This is optional; the steps above make no model calls.
-- **Write a graph and render from the terminal:** [Follow the D2 / CLI tutorial](/guides/cli-quickstart).
+Click **Website** in the drawing. In **Properties**, change **Display name** to **My website** and press Enter. The label on the canvas should update immediately. You can also drag the node to reposition it; use Undo if you want to restore the earlier position.
 
-The browser playground accepts YAML scenes up to 40 nodes / 2 MiB. Its controls differ from local Studio; use Studio when you need the full canvas-editing workflow.
+Accepted edits automatically save to `website.yaml`. Check that the header says **Auto-saved to file** before closing Studio. If saving fails, keep the editor open and use its retry action.
+
+## 5. Export and continue later
+
+Open **Export → SVG image** and save the downloaded image. Open it to check that it shows **My website**. This image can go into documentation, a presentation, or your README.
+
+Keep `website.yaml` too: it is the editable source. To continue another day, open a terminal in this folder and run `isotopo studio website.yaml` again. For a portable project with separate layout state, follow [the project workflow in the Studio guide](/guides/studio#keep-automatic-layout-through-edits).
+
+Press **Ctrl+C** in the terminal when you are finished. This stops the local editor; your saved files remain. After another edit, export a new SVG—the previous image will not update itself.
+
+## Next steps
+
+- [Use Studio's node, connection, and canvas controls](/guides/studio).
+- [Let an Agent create and revise diagrams](/getting-started/00-onboarding)—optional; this tutorial does not call a model.
+- [Write D2 and render from the command line](/guides/cli-quickstart).
+- [Explore architecture examples](/gallery).
 
 [简体中文](/zh/quickstart)
 

@@ -8,7 +8,7 @@ Use your coding agent to create **User → API Gateway → Database**, then add 
 
 <span id="set-up-the-toolchain" />
 
-Want to try a small editable scene first? [Open the browser playground](https://nexusfox88.github.io/iso-topology/). It needs no installation or account, accepts YAML, and exports SVG/source. It does not run an AI model; use the steps below to connect your own agent.
+Want to draw manually first? Follow the [local Studio quickstart](/quickstart). It requires no account or model API key. Use the steps below when you want to connect your own agent.
 
 For a no-Go installation, use the [native installer or npx package](/getting-started/01-install), then run `isotopo doctor`. For one-command client registration and Skill installation, see [MCP setup](/agent/MCP#install-and-check).
 

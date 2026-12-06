@@ -1,10 +1,10 @@
 ---
 title: "本地画架构图：离线依赖、数据上传与 Agent 的边界"
 sidebarTitle: "本地渲染与数据"
-description: "说明 CLI、Studio、浏览器演示和本地 MCP 分别如何处理图源，以及模型客户端、外部图片、导出和公开分享的数据边界。"
+description: "说明 CLI、Studio 和本地 MCP 分别如何处理图源，以及模型客户端、外部图片、导出和公开分享的数据边界。"
 ---
 
-iso-topology 可以在本地渲染架构图，不需要账号或模型 API Key。但安装工具、加载在线演示、使用外部图片、调用云端模型，都可能产生独立的网络活动。**本地绘图工具不等于整个 Agent 工作流都离线。** [English](../../guides/local-rendering-and-data.md)。
+iso-topology 可以在本地渲染架构图，不需要账号或模型 API Key。但安装工具、使用外部图片、调用云端模型，都可能产生独立的网络活动。**本地绘图工具不等于整个 Agent 工作流都离线。** [English](../../guides/local-rendering-and-data.md)。
 
 ## 图源在哪处理？
 
@@ -12,7 +12,6 @@ iso-topology 可以在本地渲染架构图，不需要账号或模型 API Key�
 |---|---|---|
 | `isotopo render` | 本地 Go 进程解析和渲染 | 先安装工具；自定义 HTTP 图片可能需要外部访问 |
 | `isotopo serve` | 本地服务与浏览器编辑器 | 服务绑定 `localhost`；可解析修改会保存到绑定文件 |
-| 在线 playground | 当前标签页中的 Go/WASM Worker | 浏览器需要下载应用和引擎；playground 不上传图源，仅支持内置资源；用下载文件保留作品 |
 | 本地 MCP | 通过标准输入输出接受工具调用的本地进程 | AI 客户端自行决定向模型服务发送哪些上下文和工具结果 |
 | 导出的图片与图源 | 你选择的保存或发布位置 | 公开仓库、文章和反馈 issue 会向相应读者暴露提交内容 |
 
@@ -20,7 +19,7 @@ iso-topology 可以在本地渲染架构图，不需要账号或模型 API Key�
 
 ## 没有模型 API Key 能用吗？
 
-可以。自己写图源、在 Studio 中编辑，或使用[浏览器演示](https://nexusfox88.github.io/iso-topology/)，都不要求调用模型。解析、渲染和几何诊断不依赖 LLM 推理。
+可以。自己写图源或在[本地 Studio](/zh/quickstart) 中编辑，都不要求调用模型。解析、渲染和几何诊断不依赖 LLM 推理。
 
 如果让 Agent 阅读代码、编写或修改图源，模型凭证与数据处理方式取决于 Agent 环境。若需求是代码不得发送到云端模型，应在代码读取环境和客户端配置层面解决；仅连接本地 MCP 服务不能保证这一点。
 
@@ -34,7 +33,6 @@ isotopo render architecture.yaml ./out
 
 核心 SVG 渲染不要求浏览器。PNG snapshot 需要支持的外部栅格化工具，PDF 转换使用外部工具；字体与 SVG 查看器也可能影响显示。具体命令见[导出与发布](../../getting-started/05-publishing.md)。
 
-在线 playground 是免安装试用入口，不是承诺可离线安装的应用。首次压缩引擎下载约 9 MB，支持最多 40 个节点、2 MiB 的 YAML 图源；不能把浏览器缓存当作可靠离线部署方式。
 
 ## 编辑后留下什么，分享前检查什么？
 

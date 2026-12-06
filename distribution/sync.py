@@ -28,7 +28,6 @@ for lang,file in [('en','docs/getting-started/01-install.md'),('zh','docs/zh/get
 
 | {'入口 | 方式' if zh else 'Entry point | Method'} |
 | --- | --- |
-| {'在线试用' if zh else 'Browser'} | [Playground](https://nexusfox88.github.io/iso-topology/) |
 | {'本地 Studio / CLI' if zh else 'Local Studio / CLI'} | {'使用下面的原生安装器' if zh else 'Use the native installer below'} |
 | Node / npx | {'使用下面的版本固定 npm 包' if zh else 'Use the version-pinned npm package below'} |
 | Agent | [MCP + Skill](/agent/MCP) |
@@ -117,6 +116,27 @@ Choose your client and installation scope in the installer. To pin the skill to 
 [v{v} MCPB bundle]({base}/iso-topology-mcp-{v}.mcpb) · [SHA-256]({base}/mcpb-checksums.txt) · [Registry metadata]({base}/server.json)
 
 The bundle contains the same release's native stdio server for macOS, Linux and Windows on amd64/arm64. A compatible host supplies Node 18+. No Go toolchain or executable download at startup is required. Verify the bundle checksum before importing. The release pipeline verifies the unpacked manifest command and publishes matching Registry metadata; this does not certify installation in every desktop host or inclusion in its curated directory.
+''')
+# Quickstart keeps installation self-contained and version-matched.
+for file in ['docs/quickstart.mdx', 'docs/zh/quickstart.mdx']:
+ block(file,f'''<Tabs>
+  <Tab title="macOS / Linux">
+```bash
+curl -fsSL {base}/install.sh -o install-isotopo.sh
+sh install-isotopo.sh
+export PATH="$HOME/.local/bin:$PATH"
+isotopo version
+```
+  </Tab>
+  <Tab title="Windows PowerShell">
+```powershell
+Invoke-WebRequest {base}/install.ps1 -OutFile install-isotopo.ps1
+./install-isotopo.ps1
+$env:Path = "$env:LOCALAPPDATA\\iso-topology\\bin;$env:Path"
+isotopo version
+```
+  </Tab>
+</Tabs>
 ''')
 if failed:raise SystemExit('Distribution drift: '+', '.join(failed)+'; run python3 distribution/sync.py')
 print('Distribution version and onboarding blocks synchronized:',v)

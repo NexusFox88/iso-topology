@@ -65,7 +65,7 @@ cp docs/assets/kubernetes-request.yaml my-request.yaml
 ./isotopo serve my-request.yaml
 ```
 
-Studio saves accepted source changes to that file. After editing, render the copy again to update its exported SVG. You can also import the YAML into the [browser playground](https://nexusfox88.github.io/iso-topology/) for a small diagram without installing the CLI; export your edited source before leaving.
+Studio saves accepted source changes to that file. After editing, render the copy again to update its exported SVG. Use [local Studio](/guides/studio) to continue editing the downloaded YAML.
 
 Try these changes:
 

@@ -96,6 +96,6 @@ repair constraints.
 
 Open your copied YAML in local Studio, select the `pg` node and change its label to **Operational Postgres**. Keep its ID unchanged so existing connectors still reference the same component. Render the saved file again and check that the new label appears in both the isometric and top-down output, with the same incoming and outgoing relationships. Run `isotopo validate my-architecture.yaml` and inspect any warnings before publishing.
 
-For a smaller no-install introduction, [try the browser playground](https://nexusfox88.github.io/iso-topology/?example=service). Its starter scene is deliberately simpler than the full diagram on this page. Use the local path above for this complete sample.
+New to the editor? Follow the [local quickstart](/quickstart), then use the commands above to open this complete sample in Studio.
 
 The project-authored diagram source is available under [Apache-2.0](https://github.com/NexusFox88/iso-topology/blob/main/LICENSE). When reusing it, retain applicable license and notice requirements. A helpful attribution is “Adapted from iso-topology — clickhouse-architecture”; attribution does not imply endorsement by the depicted products. Third-party logos and names retain their respective rights.

@@ -44,7 +44,7 @@ Neon, decorative glows, purple gradients and filler platforms are not defaults.
 960px. `explanation` starts at 1280px; `deployment` starts at 1600px and gives
 automatic candidates more routing room. These are display budgets, not commands
 to invent or remove architecture. `--width` overrides the budget. Studio and the
-playground expose the same **Diagram use** choice; projects retain the use and
+[locally built browser editor](/guides/local-browser-build) expose the same **Diagram use** choice; projects retain the use and
 width across edits, undo and reopening. Changing use does not imply reflow.
 
 ## Give body content a readable surface

@@ -10,7 +10,6 @@ No Go toolchain or model API key is required. Choose the entry point for your wo
 
 | Entry point | Method |
 | --- | --- |
-| Browser | [Playground](https://nexusfox88.github.io/iso-topology/) |
 | Local Studio / CLI | Use the native installer below |
 | Node / npx | Use the version-pinned npm package below |
 | Agent | [MCP + Skill](/agent/MCP) |

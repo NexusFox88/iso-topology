@@ -47,7 +47,7 @@ description: "对比可视化画布、代码即图表、C4 建模和等距架构
 
 ## 直接试一张可继续编辑的图
 
-[打开免安装演示](https://nexusfox88.github.io/iso-topology/)，从 Go 服务、RAG 或 MCP 样例开始，修改标签、添加节点与连接，再下载 YAML 和 SVG。渲染在当前浏览器标签页内完成，不调用模型、不上传图源；范围是最多 40 个节点、2 MiB YAML 和内置素材。首次压缩引擎下载约 9 MB，完整本地 Studio 提供更广的编辑能力。
+从[本地 Studio 快速开始](/zh/quickstart) 打开示例、修改节点并导出 SVG。CLI 与编辑器在你的电脑上运行，不调用模型；教程包含安装和保存步骤。
 
 如果你已有具体任务，可以继续查看 [RAG](../../examples/rag-pipeline.md)、[ClickHouse](../../examples/clickhouse-architecture.md)、[LangChain](../../examples/langchain-agent-architecture.md)的完整图源与修改任务，或通过 [CI 发布流程](../../getting-started/05-publishing.md)让文档随源码更新。
 

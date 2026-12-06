@@ -115,7 +115,7 @@ The render writes `out/topology.svg`. Studio opens at `http://localhost:8731` by
 
 Start with one edit: change the API label to your service name. Render again, inspect the label and all six connections, then export the accepted revision. For the other templates, replace `01-service.yaml` with `02-rag.yaml` or `03-duckdb.yaml` in the download URL.
 
-Prefer to try the product before installing? [Open the browser playground](https://nexusfox88.github.io/iso-topology/?example=service&task=readme&utm_source=docs&utm_medium=article&utm_campaign=mermaid-isometric). It opens a smaller three-component service starter, **not the six-component composition above**. Follow the [README export walkthrough](/getting-started/05-publishing) to save both SVG and editable YAML.
+For installation and a first edit, follow the [local quickstart](/quickstart). Then use the sources and commands above for these complete compositions. The [README export walkthrough](/getting-started/05-publishing) explains keeping the image and editable source together.
 
 ## How to keep isometric connectors readable
 

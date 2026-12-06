@@ -65,12 +65,12 @@ Checked on December 2, 2026. These docs follow `main`; the existing stable bundl
 
 | Question | Answer and evidence |
 |---|---|
-| Can I try without installing? | The [browser playground](https://nexusfox88.github.io/iso-topology/) renders YAML in a local Web Worker. It supports up to 40 nodes / 2 MiB and bundled icons, with no model calls or source upload. |
-| Is the playground the full Studio? | No. It offers basic node/connection/source edits and downloads. Local Studio provides the broader visual workflow and file autosave. |
+| How do I start? | Follow the [local quickstart](/quickstart): install, edit a small example in Studio, and export SVG. |
+| Does Studio need an online editor? | No. Run `isotopo studio file.yaml` and open the printed localhost URL. |
 | Which formats have source repair? | YAML supports the source-preserving repair workflow. D2/JSON rendering support does not imply every visual edit or repair operation is available in those formats. |
 | Does the stable MCP bundle include compact discovery? | v0.16.0 uses ordinary `iso_capabilities`. The optional `section: quickstart` response was added later on main. |
 | Which bundle platforms were actually invoked? | macOS arm64 and Linux amd64. Four other OS/architecture combinations were cross-compiled; a complete desktop-host installation was not tested. |
-| Does an SVG export contain an editor? | No. Retain YAML and use the playground or Studio for subsequent edits. |
+| Does an SVG export contain an editor? | No. Retain YAML and use Studio for subsequent edits. |
 | Does a valid diagram guarantee the correct architecture? | No. Validation checks defined source/geometry rules. The author still checks meaning, directions and visual readability. |
 | Is there an independent best-tool ranking? | No. The [27-task comparison](../agent/evaluation.md) is maintainer-run, with small samples and explicit environment/visual limitations. |
 | Is there built-in usage telemetry in the CLI? | No default CLI telemetry was added. The playground does not send diagram source or prompts to a backend. A voluntarily submitted GitHub feedback issue is public. |

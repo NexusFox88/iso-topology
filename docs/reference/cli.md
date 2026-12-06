@@ -70,7 +70,7 @@ Inspect the report and actual SVG. Bounded search may leave defects in crowded,
 constrained or complex graphs. Exit 1 means parsing, validation, state or I/O failed.
 The Go entry point is `DesignScene(doc, DesignOptions{Previous: &state})`; the MCP
 tool is `iso_design` with the previous `layout_state` passed as `previous`.
-The browser playground uses the same engine and exports a Project JSON containing
+The [locally built browser editor](/guides/local-browser-build) uses the same engine and exports a Project JSON containing
 source and layout state; opening that file restores its composition.
 
 ### `isotopo render` — produce SVG + embed assets

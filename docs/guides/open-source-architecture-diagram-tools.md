@@ -52,7 +52,7 @@ Compare [three editable Mermaid and isometric architecture diagrams](/articles/m
 
 For a README, [edit a three-component service and export it into your repository](../getting-started/05-publishing.md). The worked task includes the exact YAML template, SVG preview, Markdown image path, and the next-edit workflow.
 
-[Open the browser playground](https://nexusfox88.github.io/iso-topology/) to edit a Go service, RAG pipeline or MCP starter without installing. It runs the drawing engine locally in the tab, supports YAML up to 40 nodes / 2 MiB, and exports both source and SVG. It makes no model calls. The initial compressed engine download is about 9 MB; the full local Studio offers a broader editing workflow.
+[Start with local Studio](/quickstart) to open a sample, edit a node and export SVG. The CLI and editor run on your computer without model calls; the quickstart includes installation and save instructions.
 
 For complete source examples, use [RAG](../examples/rag-pipeline.md), [ClickHouse](../examples/clickhouse-architecture.md) or [LangChain](../examples/langchain-agent-architecture.md). To keep the resulting diagram current, follow the [source-to-CI publishing workflow](../getting-started/05-publishing.md).
 

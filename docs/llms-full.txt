@@ -1633,7 +1633,7 @@ Local machine paths are redacted consistently; client-state stderr is omitted.
 
 ## Use the evidence to choose a workflow
 
-Choose by the task you need to maintain: a native isometric scene, a concise flat diagram, or a familiar text format in existing documentation. All three tools passed the graph checks in this sample; that does not remove their interface, layout and environment differences. [Try a small editable iso-topology scene](https://nexusfox88.github.io/iso-topology/) and compare its next edit with your current workflow. The playground is a current product surface, not a rerun of the historical experiment below.
+Choose by the task you need to maintain: a native isometric scene, a concise flat diagram, or a familiar text format in existing documentation. All three tools passed the graph checks in this sample; that does not remove their interface, layout and environment differences. [Edit a small scene in local Studio](/quickstart) and compare its next edit with your current workflow. This current workflow does not rerun the historical experiment below.
 
 ## Cross-tool task results
 
@@ -1995,7 +1995,7 @@ If you already use Claude Code or Codex, there is also an optional **MCP server*
 
 ## Try it on something you know
 
-[Make a README diagram without installing anything](/getting-started/05-publishing): open the service template, rename a component, and download the SVG with its editable YAML.
+[Make a README diagram in local Studio](/getting-started/05-publishing): open the saved source, rename a component, and export the SVG while keeping its editable YAML.
 
 Pick a small part of your own app: a user, an API, and whatever the API depends on. Draw that first. If someone can understand the request path without a tour of the repository, the diagram is doing useful work.
 
@@ -2235,7 +2235,7 @@ The render writes `out/topology.svg`. Studio opens at `http://localhost:8731` by
 
 Start with one edit: change the API label to your service name. Render again, inspect the label and all six connections, then export the accepted revision. For the other templates, replace `01-service.yaml` with `02-rag.yaml` or `03-duckdb.yaml` in the download URL.
 
-Prefer to try the product before installing? [Open the browser playground](https://nexusfox88.github.io/iso-topology/?example=service&task=readme&utm_source=docs&utm_medium=article&utm_campaign=mermaid-isometric). It opens a smaller three-component service starter, **not the six-component composition above**. Follow the [README export walkthrough](/getting-started/05-publishing) to save both SVG and editable YAML.
+For installation and a first edit, follow the [local quickstart](/quickstart). Then use the sources and commands above for these complete compositions. The [README export walkthrough](/getting-started/05-publishing) explains keeping the image and editable source together.
 
 ## How to keep isometric connectors readable
 
@@ -2346,12 +2346,12 @@ Checked on December 2, 2026. These docs follow `main`; the existing stable bundl
 
 | Question | Answer and evidence |
 |---|---|
-| Can I try without installing? | The [browser playground](https://nexusfox88.github.io/iso-topology/) renders YAML in a local Web Worker. It supports up to 40 nodes / 2 MiB and bundled icons, with no model calls or source upload. |
-| Is the playground the full Studio? | No. It offers basic node/connection/source edits and downloads. Local Studio provides the broader visual workflow and file autosave. |
+| How do I start? | Follow the [local quickstart](/quickstart): install, edit a small example in Studio, and export SVG. |
+| Does Studio need an online editor? | No. Run `isotopo studio file.yaml` and open the printed localhost URL. |
 | Which formats have source repair? | YAML supports the source-preserving repair workflow. D2/JSON rendering support does not imply every visual edit or repair operation is available in those formats. |
 | Does the stable MCP bundle include compact discovery? | v0.16.0 uses ordinary `iso_capabilities`. The optional `section: quickstart` response was added later on main. |
 | Which bundle platforms were actually invoked? | macOS arm64 and Linux amd64. Four other OS/architecture combinations were cross-compiled; a complete desktop-host installation was not tested. |
-| Does an SVG export contain an editor? | No. Retain YAML and use the playground or Studio for subsequent edits. |
+| Does an SVG export contain an editor? | No. Retain YAML and use Studio for subsequent edits. |
 | Does a valid diagram guarantee the correct architecture? | No. Validation checks defined source/geometry rules. The author still checks meaning, directions and visual readability. |
 | Is there an independent best-tool ranking? | No. The [27-task comparison](../agent/evaluation.md) is maintainer-run, with small samples and explicit environment/visual limitations. |
 | Is there built-in usage telemetry in the CLI? | No default CLI telemetry was added. The playground does not send diagram source or prompts to a backend. A voluntarily submitted GitHub feedback issue is public. |
@@ -2570,7 +2570,7 @@ repair constraints.
 
 Open your copied YAML in local Studio, select the `pg` node and change its label to **Operational Postgres**. Keep its ID unchanged so existing connectors still reference the same component. Render the saved file again and check that the new label appears in both the isometric and top-down output, with the same incoming and outgoing relationships. Run `isotopo validate my-architecture.yaml` and inspect any warnings before publishing.
 
-For a smaller no-install introduction, [try the browser playground](https://nexusfox88.github.io/iso-topology/?example=service). Its starter scene is deliberately simpler than the full diagram on this page. Use the local path above for this complete sample.
+New to the editor? Follow the [local quickstart](/quickstart), then use the commands above to open this complete sample in Studio.
 
 The project-authored diagram source is available under [Apache-2.0](https://github.com/NexusFox88/iso-topology/blob/main/LICENSE). When reusing it, retain applicable license and notice requirements. A helpful attribution is “Adapted from iso-topology — clickhouse-architecture”; attribution does not imply endorsement by the depicted products. Third-party logos and names retain their respective rights.
 
@@ -2642,7 +2642,7 @@ cp docs/assets/kubernetes-request.yaml my-request.yaml
 ./isotopo serve my-request.yaml
 ```
 
-Studio saves accepted source changes to that file. After editing, render the copy again to update its exported SVG. You can also import the YAML into the [browser playground](https://nexusfox88.github.io/iso-topology/) for a small diagram without installing the CLI; export your edited source before leaving.
+Studio saves accepted source changes to that file. After editing, render the copy again to update its exported SVG. Use [local Studio](/guides/studio) to continue editing the downloaded YAML.
 
 Try these changes:
 
@@ -2759,7 +2759,7 @@ larger image or simplify that group before embedding it in a narrow document.
 
 Open your copied YAML in local Studio, select the `agent` node and change its label to **Support Agent**. Keep its ID unchanged so existing connectors still reference the same component. Render the saved file again and check that the new label appears in both the isometric and top-down output, with the same incoming and outgoing relationships. Run `isotopo validate my-architecture.yaml` and inspect any warnings before publishing.
 
-For a smaller no-install introduction, [try the browser playground](https://nexusfox88.github.io/iso-topology/?example=mcp). Its starter scene is deliberately simpler than the full diagram on this page. Use the local path above for this complete sample.
+New to the editor? Follow the [local quickstart](/quickstart), then use the commands above to open this complete sample in Studio.
 
 The project-authored diagram source is available under [Apache-2.0](https://github.com/NexusFox88/iso-topology/blob/main/LICENSE). When reusing it, retain applicable license and notice requirements. A helpful attribution is “Adapted from iso-topology — langchain-agent-architecture”; attribution does not imply endorsement by the depicted products. Third-party logos and names retain their respective rights.
 
@@ -2927,7 +2927,7 @@ For your edited copy, substitute its path. Compare the top-down and isometric vi
 
 Open your copied YAML in local Studio, select the `retriever` node and change its label to **Hybrid Retriever**. Keep its ID unchanged so existing connectors still reference the same component. Render the saved file again and check that the new label appears in both the isometric and top-down output, with the same incoming and outgoing relationships. Run `isotopo validate my-architecture.yaml` and inspect any warnings before publishing.
 
-For a smaller no-install introduction, [try the browser playground](https://nexusfox88.github.io/iso-topology/?example=rag). Its starter scene is deliberately simpler than the full diagram on this page. Use the local path above for this complete sample.
+New to the editor? Follow the [local quickstart](/quickstart), then use the commands above to open this complete sample in Studio.
 
 The project-authored diagram source is available under [Apache-2.0](https://github.com/NexusFox88/iso-topology/blob/main/LICENSE). When reusing it, retain applicable license and notice requirements. A helpful attribution is “Adapted from iso-topology — rag-pipeline”; attribution does not imply endorsement by the depicted products. Third-party logos and names retain their respective rights.
 
@@ -2979,7 +2979,7 @@ Use your coding agent to create **User → API Gateway → Database**, then add 
 
 <span id="set-up-the-toolchain" />
 
-Want to try a small editable scene first? [Open the browser playground](https://nexusfox88.github.io/iso-topology/). It needs no installation or account, accepts YAML, and exports SVG/source. It does not run an AI model; use the steps below to connect your own agent.
+Want to draw manually first? Follow the [local Studio quickstart](/quickstart). It requires no account or model API key. Use the steps below when you want to connect your own agent.
 
 For a no-Go installation, use the [native installer or npx package](/getting-started/01-install), then run `isotopo doctor`. For one-command client registration and Skill installation, see [MCP setup](/agent/MCP#install-and-check).
 
@@ -3133,7 +3133,6 @@ No Go toolchain or model API key is required. Choose the entry point for your wo
 
 | Entry point | Method |
 | --- | --- |
-| Browser | [Playground](https://nexusfox88.github.io/iso-topology/) |
 | Local Studio / CLI | Use the native installer below |
 | Node / npx | Use the version-pinned npm package below |
 | Agent | [MCP + Skill](/agent/MCP) |
@@ -3687,43 +3686,37 @@ slides, or LLM context.
 ## Add an architecture diagram to your GitHub README
 Source: https://iso-topology.mintlify.site/getting-started/05-publishing
 
-Create a GitHub README architecture diagram without installing anything. Edit a service template, download SVG and YAML, and keep the diagram current in Git.
+Edit a local diagram in Studio, export SVG, and keep its source beside the image in Git.
 
-Give someone a map of your project before asking them to read the code. Start with
-**Client → API → Database**, replace the names with yours, and put the result in
-your README. You keep both the image and its editable source.
+Keep a picture of your architecture beside its editable source. This workflow uses the installed CLI and local Studio. If this is your first diagram, complete the [local quickstart](/quickstart) first.
 
-<Card title="Make your README diagram" icon="arrow-up-right-from-square" href="https://nexusfox88.github.io/iso-topology/?example=service&task=readme&utm_source=docs&utm_medium=task&utm_campaign=readme-first-export">
-  Open the service template in your browser. No account, installation, or AI assistant required.
-</Card>
+[Download the service example YAML](/assets/readme-starter.yaml) · [View its SVG](/assets/readme-starter.svg)
 
-![A small service architecture: Client sends a request to API, and API connects to Database.](/assets/readme-starter.png)
+The optional example depicts a client, an application API and a database. These are objects in the drawing, not services or API credentials needed to use iso-topology. You can instead use your own saved YAML.
 
-[Get the editable YAML](/assets/readme-starter.yaml) · [View the full-size SVG](/assets/readme-starter.svg)
+![A sample service with three connected components.](/assets/readme-starter.png)
 
 ## 1. Make the example yours
 
-The playground opens the same three-component service as the template above.
-Select **API** under **Component**, change **Label** to your service name, and
-choose **Apply label**. Check that the preview shows your new name and that both
-arrows still express the relationships you intend.
+Save the downloaded source as `architecture.yaml` in your working folder. With the [CLI installed](/getting-started/01-install), run:
 
-Try **Top-down** if that view is clearer for your README. This is a small logical
-example, not a diagram discovered from your repository. Remove or change any
-component that does not belong to your system.
+```bash
+isotopo studio architecture.yaml
+```
+
+Open the local URL printed in the terminal. Select a node and change **Display name** in **Properties**; press Enter to apply it. Check the label and connections. Accepted edits save back to `architecture.yaml`; confirm **Auto-saved to file** before continuing.
+
+The **2.5D Isometric / Top view** control changes the preview. Choose the view that suits your documentation, and review the diagram before exporting.
 
 ## 2. Export the image and its source
 
-Under the preview, choose **Download SVG** and **Save editable YAML**. Your browser
-downloads `architecture.svg` and `architecture.yaml`.
+Choose **Export → SVG image**. Save or rename the download as `architecture.svg`. Keep the current `architecture.yaml` beside it. For a portable source-and-layout copy, follow [the Studio project workflow](/guides/studio#keep-automatic-layout-through-edits); **Export → Project file** is available when a project is open.
 
-Both exports use the current successfully rendered source. If you edit again,
-export both files again; the earlier downloads do not update themselves. The
-playground disables exports while the preview is stale or the source is invalid.
+After another edit, export the SVG again. Saving source does not update an earlier exported image. Exports wait for the latest accepted preview; fix an invalid draft before publishing.
 
 ## 3. Add the diagram to your README
 
-Put both files in a `docs/` folder at the root of your repository:
+Put the source and SVG in a `docs/` folder at the root of your repository:
 
 ```text
 README.md
@@ -3732,54 +3725,35 @@ docs/
   architecture.yaml
 ```
 
-Add this to the root `README.md`, or use **Copy Markdown** in the playground:
+Add this to the root `README.md`:
 
 ```markdown
 ![Service architecture](docs/architecture.svg)
 ```
 
-Replace the alt text with a short description of your system. Commit the README,
-SVG, and YAML together, then open the README on GitHub and check the image.
-If your README lives in another folder, adjust the relative image path accordingly.
+Replace the alt text with a description of your system. Commit the README, SVG and YAML together, then check the image on GitHub. If the README lives elsewhere, adjust the relative image path.
 
 ## 4. Keep the next change editable
 
-Return to the playground, choose **Open file**, and select your saved
-`architecture.yaml`. Change a label or connection, export again, and replace the
-two files in your repository. Keeping the YAML is what makes the next revision
-editable; uploading the SVG alone does not restore the source. YAML stores the
-architecture. To preserve the current layout as well, choose **Save project** in
-the source panel and keep `architecture.isotopo.json`; use **Open file** to reopen
-that project. A fresh layout from YAML can differ from a saved project.
-
-For a local editor, [install the CLI](/getting-started/01-install), then run:
+From the repository root, reopen the saved source:
 
 ```bash
-isotopo serve docs/architecture.yaml
+isotopo studio docs/architecture.yaml
 ```
 
-To create a fresh designed SVG from the same architecture source:
+Make the next edit and export a new SVG to replace `docs/architecture.svg`. Retain a project file if you want to carry its layout state into the next session; open it with `isotopo studio path/to/project.isotopo.json`. SVG alone cannot restore an editable project.
+
+To create a fresh designed SVG from the source instead:
 
 ```bash
 isotopo design docs/architecture.yaml ./out
 ```
 
-Copy `out/topology.svg` to `docs/architecture.svg`. For ongoing maintenance,
-[automate the render in GitHub Actions](#keep-a-readme-diagram-current-with-ci).
-CI can keep your YAML and SVG aligned; a reviewer still needs to check whether the
-YAML describes the application correctly.
+Copy `out/topology.svg` to `docs/architecture.svg`. A fresh design can differ from a manually edited composition. [Automate the render in GitHub Actions](#keep-a-readme-diagram-current-with-ci) when the source should drive publication; still review the meaning of the architecture and the exported drawing.
 
 ## Is this the right tool for your README?
 
-Use this workflow when you want an isometric or top-down illustration and an
-editable source file in Git. If a simple diagram rendered directly from a Markdown
-code block already meets your needs, that may be less work. [Compare the available
-diagram workflows](/guides/open-source-architecture-diagram-tools).
-
-The browser playground runs locally in the tab and makes no model calls. The engine is downloaded once when the workspace opens. It accepts YAML up to 40 nodes /
-2 MiB and does not support external image URLs. Use [local Studio](/guides/studio)
-for the broader editing workflow. A diagram is not saved into your repository
-until you download and commit it.
+Use this workflow for an isometric or top-down drawing with editable source in Git. If a Markdown diagram already meets your needs, [compare the available workflows](/guides/open-source-architecture-diagram-tools). Studio runs locally; publishing to GitHub is a separate action that you control.
 
 ## Other export formats and destinations
 
@@ -3867,7 +3841,7 @@ A runnable CLI and MCP workflow: create a service diagram, add a cache, preserve
 
 This worked example starts with **Client → API → Database**, then adds **API → Cache**. It is an illustrative service, not a claim about your application's architecture. For a real repository, first [collect evidence for each component and connection](./architecture-diagrams-from-code.md).
 
-[Open the editable starter](https://nexusfox88.github.io/iso-topology/?example=service) · [Download starter YAML](../assets/readme-starter.yaml) · [Download the cache revision](../assets/service-with-cache.yaml) · [Edit the cache template](https://nexusfox88.github.io/iso-topology/?example=cache)
+[Install and open Studio](/quickstart) · [Download starter YAML](../assets/readme-starter.yaml) · [Download the cache revision](../assets/service-with-cache.yaml)
 
 New to the CLI? The [architecture diagram quickstart](/quickstart) covers installation, your first render and a local Studio edit. If you already have a Mermaid graph, use the [three Mermaid-to-isometric examples](../articles/mermaid-to-isometric-architecture-diagrams.md) to re-author its nodes and connections before starting this revision workflow.
 
@@ -3948,14 +3922,14 @@ isotopo serve out/cache/project.isotopo.json
 
 Open the URL printed by the command. Rename API to **Public API**, drag it if needed, and save the project in Studio. Then ask the agent to **read that saved project**, retain its current source and `layout_state`, and make the next change. Do not feed it the stale YAML from before your Studio edit.
 
-For a full drag → agent revision → reopen procedure, use [preserve a diagram's layout](./preserve-diagram-layout.md). The browser playground supports source and label edits and project import/export; use local Studio for direct dragging.
+For a full drag → agent revision → reopen procedure, use [preserve a diagram's layout](./preserve-diagram-layout.md).
 
 ## 4. Check and publish the same revision
 
 - **Meaning:** does each arrow represent a verified request, dependency or data transfer? The renderer cannot verify application behavior.
 - **Source:** do labels, comments and IDs still contain the human edits?
 - **Drawing:** can you follow every connector and read labels at the intended display width? Inspect the SVG as well as the report.
-- **Reopen:** open the saved project in Studio or the playground before handing it off. It should contain the latest source and placement.
+- **Reopen:** open the saved project in Studio before handing it off. It should contain the latest source and placement.
 
 Copy the final `topology.svg` to `docs/architecture.svg` in your application repository, keep its source/state or project beside it, and add:
 
@@ -4469,7 +4443,7 @@ Watch an actual agent-to-editor-to-agent source handoff, download all four YAML 
 
 An AI-generated architecture diagram remains editable when you retain its authoring document and give the next editor the current version. This demonstration follows one YAML file through generation, a cache addition, a browser label edit and another agent change.
 
-[Try the browser playground](https://nexusfox88.github.io/iso-topology/) · [中文说明](../zh/guides/edit-ai-generated-diagrams.mdx)
+[Start in local Studio](/quickstart) · [中文说明](../zh/guides/edit-ai-generated-diagrams.mdx)
 
 Need to retain **manual placement** as well as labels? Use the current [source-and-layout handoff](./preserve-diagram-layout.md). The recorded walkthrough below demonstrates source continuity; its YAML downloads do not include project layout state.
 
@@ -4477,8 +4451,8 @@ Need to retain **manual placement** as well as labels? Use the current [source-a
 
 <video controls crossOrigin="anonymous" playsInline preload="metadata" width="100%" poster="/assets/evidence/2026-12-02/source-handoff/poster.png" aria-label="Edited walkthrough of an agent and browser editor sharing editable diagram source">
   <source src="/assets/evidence/2026-12-02/source-handoff/walkthrough.mp4" type="video/mp4" />
-  <track kind="captions" src="https://nexusfox88.github.io/iso-topology/handoff-captions-en.vtt" srcLang="en" label="English" />
-  <track kind="captions" src="https://nexusfox88.github.io/iso-topology/handoff-captions-zh.vtt" srcLang="zh" label="简体中文" />
+  <track kind="captions" src="/assets/handoff-captions-en.vtt" srcLang="en" label="English" />
+  <track kind="captions" src="/assets/handoff-captions-zh.vtt" srcLang="zh" label="简体中文" />
 </video>
 
 [Download the video](../assets/evidence/2026-12-02/source-handoff/walkthrough.mp4) or use the step-by-step transcript below.
@@ -4498,9 +4472,9 @@ The UI-edited snapshot differs from the cache version only in the label value. T
 
 ## Reproduce the handoff
 
-1. Download `cache.yaml`, open the playground, and use **Open file** to import it.
-2. Select the API component, change its label to `Public API`, and apply the label.
-3. Download YAML and save it as your authoring file, for example `architecture.yaml`.
+1. [Install the CLI](/getting-started/01-install), download `cache.yaml` as `architecture.yaml`, and run `isotopo studio architecture.yaml`. Open the printed local URL.
+2. Select API, set **Display name** to `Public API` in Properties, and press Enter.
+3. Wait for **Auto-saved to file**. The current `architecture.yaml` is the authoring file for the next step.
 4. Give your agent this task, with access to that file and the renderer:
 
 ```text
@@ -4514,7 +4488,7 @@ and SVG paths, plus any remaining issues.
 
 5. Inspect the resulting file and image. Compare the relevant changes with `handoff.yaml`; a new agent run need not produce identical formatting, styling or placement.
 
-If no agent is available, load the supplied final file to inspect the result. That exercises the viewer and source import, but does not repeat the agent step. The playground makes no model calls itself.
+If no agent is available, load the supplied final file to inspect the result. That exercises the viewer and source import, but does not repeat the agent step. Studio makes no model calls itself.
 
 For local rendering with the CLI installed:
 
@@ -4845,9 +4819,9 @@ Dragging a node in Studio can replace relevant layout declarations with explicit
 ## Local architecture diagrams: offline use and data boundaries
 Source: https://iso-topology.mintlify.site/guides/local-rendering-and-data
 
-Understand what stays local in the CLI, Studio, browser playground and MCP workflow, including external assets, model clients and exported files.
+Understand what stays local in the CLI, Studio and MCP workflow, including external assets, model clients and exported files.
 
-iso-topology renders diagram source locally without an account or model API key. That does not make every surrounding workflow offline: downloading tools, loading the hosted playground, using external image URLs, or calling a hosted model introduces separate network activity. [Read in Chinese](../zh/guides/local-rendering-and-data.md).
+iso-topology renders diagram source locally without an account or model API key. That does not make every surrounding workflow offline: downloading tools, using external image URLs, or calling a hosted model introduces separate network activity. [Read in Chinese](../zh/guides/local-rendering-and-data.md).
 
 ## Which part handles the source?
 
@@ -4855,7 +4829,6 @@ iso-topology renders diagram source locally without an account or model API key.
 |---|---|---|
 | `isotopo render` | The local Go process parses and renders the supplied document. | Install the binary and required resources first. Custom HTTP images can introduce external requests. |
 | `isotopo serve` | The local server and browser provide Studio. | The server binds to `localhost`; parseable edits save to the bound input file. Do not treat the editing session as a temporary preview. |
-| Hosted browser playground | A Web Worker runs the Go/WASM engine in the tab. | The browser downloads the app and engine. Diagram source is not uploaded by the playground; supported assets are bundled. Export files to retain your work. |
 | Local MCP server | A local process receives tool calls through standard input/output. | The AI client chooses what context and tool results it sends to its model provider. Local MCP transport does not determine that client's policy. |
 | Published SVG, YAML or feedback | Wherever you deliberately publish or send the files. | A public repository, article or GitHub issue makes the submitted material available to its readers. |
 
@@ -4863,7 +4836,7 @@ These are implementation boundaries, not a compliance certification or a promise
 
 ## Can I draw without an LLM API key?
 
-Yes. Write the source yourself, use Studio, or try the [browser playground](https://nexusfox88.github.io/iso-topology/). Rendering, source validation and geometric diagnostics do not require model inference. An optional agent can author or modify the source, but its credentials and hosting belong to the selected agent environment.
+Yes. Write the source yourself or use [local Studio](/quickstart). Rendering, source validation and geometric diagnostics do not require model inference. An optional agent can author or modify the source, but its credentials and hosting belong to the selected agent environment.
 
 If your requirement is that application code never reaches a hosted model, choose and configure the code-reading environment accordingly. Connecting a local drawing tool to a cloud model does not by itself meet that requirement.
 
@@ -4877,7 +4850,6 @@ isotopo render architecture.yaml ./out
 
 Core SVG rendering does not require a browser. [PNG snapshots](../getting-started/05-publishing.md) require a supported external rasterizer, and PDF conversion uses external tooling. Fonts and the destination SVG viewer can affect appearance, so check the actual output you plan to deliver.
 
-The hosted playground is an installation-free trial, not a guaranteed offline-installed application. Its initial compressed engine download is approximately 9 MB, and it supports YAML up to 40 nodes / 2 MiB. Do not rely on a browser cache as an offline deployment contract.
 
 ## What should I retain or share?
 
@@ -4944,7 +4916,7 @@ Compare [three editable Mermaid and isometric architecture diagrams](/articles/m
 
 For a README, [edit a three-component service and export it into your repository](../getting-started/05-publishing.md). The worked task includes the exact YAML template, SVG preview, Markdown image path, and the next-edit workflow.
 
-[Open the browser playground](https://nexusfox88.github.io/iso-topology/) to edit a Go service, RAG pipeline or MCP starter without installing. It runs the drawing engine locally in the tab, supports YAML up to 40 nodes / 2 MiB, and exports both source and SVG. It makes no model calls. The initial compressed engine download is about 9 MB; the full local Studio offers a broader editing workflow.
+[Start with local Studio](/quickstart) to open a sample, edit a node and export SVG. The CLI and editor run on your computer without model calls; the quickstart includes installation and save instructions.
 
 For complete source examples, use [RAG](../examples/rag-pipeline.md), [ClickHouse](../examples/clickhouse-architecture.md) or [LangChain](../examples/langchain-agent-architecture.md). To keep the resulting diagram current, follow the [source-to-CI publishing workflow](../getting-started/05-publishing.md).
 
@@ -4961,7 +4933,7 @@ Preserve manual diagram placement across AI revisions with stable IDs, saved lay
 
 Use this when a diagram is already close to what you want: you have positioned a component, clarified a label, and want an agent to add one service without starting the drawing over.
 
-[Try the editable service](https://nexusfox88.github.io/iso-topology/?example=service) · [Download its YAML](../assets/readme-starter.yaml) · [Create the first version with an agent](./ai-architecture-diagram-workflow.md)
+[Start in local Studio](/quickstart) · [Download its YAML](../assets/readme-starter.yaml) · [Create the first version with an agent](./ai-architecture-diagram-workflow.md)
 
 For installation and a first SVG, start with the [architecture diagram quickstart](/quickstart). For a deliberately authored composition, the [Mermaid-to-isometric examples](../articles/mermaid-to-isometric-architecture-diagrams.md) include YAML with explicit placement; keep those authored positions in the source when adapting a template.
 
@@ -4995,7 +4967,7 @@ In Studio, rename **API** to **Public API**, drag that component to a useful pos
 
 Reopen the saved `.isotopo.json` file once. Verify that the label and placement survived before handing it to an agent. The [Studio guide](./studio.md) explains its saving behavior; saving the project and publishing an updated SVG are separate actions.
 
-For a no-install source-edit trial, open the browser playground, rename API, click **Save project**, then use **Open file** to reopen that download. Use local Studio for direct dragging. **Save editable YAML** is useful for source editing, but it is not a replacement for the project when placement matters.
+Use **Export → Project file** to keep a portable copy. Reopen it with `isotopo studio path/to/project.isotopo.json`. Source-only exports are useful for text editing, but retain the project when placement matters.
 
 ## 3. Tell the agent what must survive
 
@@ -5057,9 +5029,9 @@ It likely used a stale source revision. Have it read the saved project from disk
 
 This workflow needs iso-topology's source model and layout state. It does not reconstruct arbitrary screenshots or reverse-engineer another tool's SVG into a project.
 
-### Is the browser playground a shared persistent workspace?
+### Is Studio a shared cloud workspace?
 
-No. It works in the tab and does not provide account storage or collaboration. Download a project before leaving. The editor warns about unsaved source or layout changes, but a warning does not save the file for you.
+No. Studio runs locally and saves accepted edits to its bound file. Keep that file or export a project before handing the diagram to someone else; it does not provide account storage or collaboration.
 
 [Create and revise with an agent](./ai-architecture-diagram-workflow.md) · [Watch the earlier source-only handoff](./edit-ai-generated-diagrams.mdx) · [Publish a README diagram](../getting-started/05-publishing.md)
 
@@ -5165,7 +5137,7 @@ Neon, decorative glows, purple gradients and filler platforms are not defaults.
 960px. `explanation` starts at 1280px; `deployment` starts at 1600px and gives
 automatic candidates more routing room. These are display budgets, not commands
 to invent or remove architecture. `--width` overrides the budget. Studio and the
-playground expose the same **Diagram use** choice; projects retain the use and
+[locally built browser editor](/guides/local-browser-build) expose the same **Diagram use** choice; projects retain the use and
 width across edits, undo and reopening. Changing use does not imply reflow.
 
 ## Give body content a readable surface
@@ -5367,7 +5339,7 @@ isotopo design architecture.yaml out
 isotopo serve out/project.isotopo.json
 ```
 
-You can also open a `.isotopo.json` downloaded from the browser playground.
+You can also reopen a `.isotopo.json` exported from an earlier editing session.
 The source editor shows your architecture, while the project separately retains
 positions and locks. Dragging a node locks its new position without writing
 coordinates for unrelated nodes into the source. Undo/redo restores both parts
@@ -5433,22 +5405,7 @@ redesigning it. Imported GLB files and older projects remain usable even without
 a recipe. Opening, inspecting and rendering a saved project do not regenerate
 models. Ordinary node styles remain unchanged until you explicitly apply a model.
 
-### Creating a custom shape in the browser playground
-
-Select a component and expand **Node appearance**. Describe the shape and use
-**Copy request for Agent**. The request includes the selected node and current
-architecture; paste it into your Agent and ask it to return the design JSON file.
-Choose **Open design from Agent**, review its name and description, then choose
-**Generate and apply**. Opening the design alone does not modify the diagram.
-The playground constructs the actual geometry in a local worker; it does not
-send the description to an AI provider or select a fixed model for you.
-
-First use downloads a pinned, integrity-checked modeling runtime. Generation can
-be cancelled. Changing source or selecting another component cancels a pending
-generation; an old result cannot overwrite the new revision. Invalid designs or
-failed renders retain the accepted diagram. **Use basic shape** removes the
-selected appearance; Undo restores it. Save a project to keep the generated
-geometry, editable design and layout together. Reopening it needs no generation.
+For the optional browser editor, see [build and run it locally](./local-browser-build.md).
 
 The same offline preset can be applied from the command line:
 
@@ -6001,8 +5958,8 @@ Create editable isometric and top-down architecture diagrams from D2, YAML or JS
       <p className="iso-eyebrow">OPEN-SOURCE ARCHITECTURE DIAGRAMS / APACHE-2.0</p>
       <h1 id="iso-home-title">Architecture diagrams.<br />Editable source.</h1>
       <p className="iso-description">iso-topology turns D2, YAML or JSON into isometric and top-down SVG. Draft with an agent, refine in Studio, and keep the editable source in your project.</p>
-      <div className="iso-actions"><a className="iso-primary" href="https://nexusfox88.github.io/iso-topology/">Open the playground<span aria-hidden="true">↗</span></a><a className="iso-secondary" href="/quickstart">Read the quickstart<span aria-hidden="true">→</span></a></div>
-      <p className="iso-proof">No account. No installation. Your source to keep.</p>
+      <div className="iso-actions"><a className="iso-primary" href="/quickstart">Start locally<span aria-hidden="true">↗</span></a><a className="iso-secondary" href="/gallery">Explore examples<span aria-hidden="true">→</span></a></div>
+      <p className="iso-proof">Local editing. No account. Your source to keep.</p>
     </div>
     <div className="iso-hero-figure" role="group" aria-label="Architecture example">
 
@@ -6040,53 +5997,93 @@ Create editable isometric and top-down architecture diagrams from D2, YAML or JS
 
 ---
 
-## Create your first architecture diagram
+## Create your first diagram locally
 Source: https://iso-topology.mintlify.site/quickstart
 
-Open a ready-made diagram, change a label, and download an SVG and an editable project. No installation or account required.
+Install iso-topology, open a small example in local Studio, edit it, and export an image. No account or API key required.
 
-Start with **Client → API → Database**. You will rename a service, download the image, and save a project you can reopen. You do not need a terminal, an AI assistant, or knowledge of a diagram language.
+iso-topology draws architecture diagrams on your computer. You do not need an account, an API key, or a running application to draw one.
 
-## 1. Open the example
+In this guide, you will open a sample website diagram in **Studio**, the local visual editor, change a name, and export an SVG. **Visitor**, **Website**, and **Content library** are objects in the example drawing; you do not need to set up those services.
 
-[Open the three-component service diagram →](https://nexusfox88.github.io/iso-topology/?example=service&task=readme)
+## 1. Install
 
-Keep this guide open alongside the playground. On the first visit, wait for **Loading the local drawing engine…** to finish. You should see three connected components: **Client**, **API**, and **Database**. The playground runs in your browser; there is nothing to install or sign in to.
+Open a terminal in a new folder where you want to keep this example. Choose your operating system and run the commands below. Installation needs an internet connection; drawing and editing this example run locally afterward.
 
-## 2. Make one change
+{/* distribution:start */}
+<Tabs>
+  <Tab title="macOS / Linux">
+```bash
+curl -fsSL https://github.com/NexusFox88/iso-topology/releases/download/v0.22.1/install.sh -o install-isotopo.sh
+sh install-isotopo.sh
+export PATH="$HOME/.local/bin:$PATH"
+isotopo version
+```
+  </Tab>
+  <Tab title="Windows PowerShell">
+```powershell
+Invoke-WebRequest https://github.com/NexusFox88/iso-topology/releases/download/v0.22.1/install.ps1 -OutFile install-isotopo.ps1
+./install-isotopo.ps1
+$env:Path = "$env:LOCALAPPDATA\iso-topology\bin;$env:Path"
+isotopo version
+```
+  </Tab>
+</Tabs>
+{/* distribution:end */}
 
-In the **Components** panel:
+The last command should print the installed version. Keep this terminal open for the next steps. The PATH setting applies to this terminal session; [Installation](/getting-started/01-install) explains permanent setup and other installation methods. If Windows blocks downloaded scripts, use the manual archive instructions on that page.
 
-1. Select **API · api** from **Component**.
-2. Replace **API** in **Label** with **Public API**.
-3. Click **Apply label**.
+## 2. Save the example
 
-The diagram should now show **Public API**, with its connections to Client and Database still present. You have edited your first architecture diagram. You do not need to open the YAML source panel for this step.
+In the same folder, create a plain-text file named **website.yaml** and paste this complete example. Make sure the filename is not `website.yaml.txt`. You can copy it as-is; you do not need to learn YAML before using the editor.
 
-## 3. Download and keep your work
+```yaml website.yaml
+nodes:
+  scene:
+    shape: composite
+    layout: {mode: auto, gap: 2.5}
+    parts:
+      - {id: visitor, shape: rectangle, label: Visitor, geom: {w: 120, d: 90, h: 28}}
+      - {id: website, shape: rectangle, label: Website, geom: {w: 120, d: 90, h: 28}}
+      - {id: content, shape: cylinder, label: Content library, geom: {w: 90, d: 90, h: 50}}
+    connectors:
+      - {from: visitor, to: website, routing: orthogonal, arrow: triangle}
+      - {from: website, to: content, routing: orthogonal, arrow: triangle}
 
-Below the preview, click **Download SVG ↓**. Open the downloaded `architecture.svg` to check that **Public API** appears. SVG is the image you can use in documentation.
+```
 
-Then scroll to **YAML source** and click **Save project ↓**. Keep the downloaded `architecture.isotopo.json`: it contains the editable source and layout, so you can continue later. You do not need to understand or edit this file by hand.
+## 3. Open local Studio
 
-<Note>
-  The playground does not write files into your repository. Download your work before leaving. After another edit, export again to update your saved image and project. Export is unavailable while a preview is still rendering or the source is invalid.
-</Note>
+In the terminal, run:
 
-## 4. Reopen your project
+```bash
+isotopo studio website.yaml
+```
 
-Under **YAML source**, use **Open file** to select `architecture.isotopo.json`. Confirm that **Public API** and the saved layout return. This is the file to keep for your next editing session.
+Open the **URL printed in the terminal** in your browser. The address starts with `http://localhost:`; this opens the editor running on your own computer. Keep the terminal running while you edit.
 
-**Save editable YAML ↓** is an additional source export for text editing, Git, or an Agent. YAML retains the architecture; the project file also retains layout state. An exported SVG alone cannot restore the editable project.
+You should see three connected objects: **Visitor → Website → Content library**. If the command cannot find the file, check that your terminal is in the folder containing `website.yaml`.
 
-## Where to go next
+## 4. Change a name
 
-- **Put the image in a README:** [Add the exported diagram to your repository](/getting-started/05-publishing#3-add-the-diagram-to-your-readme).
-- **Use the full local editor:** [Use the native installer](/getting-started/01-install), then run `isotopo studio` in the folder where you want to keep your diagram. It creates an editable `architecture.yaml` example if none exists; open the URL printed in the terminal. See [Studio](/guides/studio) for dragging nodes, editing connections, and saving files.
-- **Describe an architecture to an Agent:** [Set up Agent access](/getting-started/00-onboarding). This is optional; the steps above make no model calls.
-- **Write a graph and render from the terminal:** [Follow the D2 / CLI tutorial](/guides/cli-quickstart).
+Click **Website** in the drawing. In **Properties**, change **Display name** to **My website** and press Enter. The label on the canvas should update immediately. You can also drag the node to reposition it; use Undo if you want to restore the earlier position.
 
-The browser playground accepts YAML scenes up to 40 nodes / 2 MiB. Its controls differ from local Studio; use Studio when you need the full canvas-editing workflow.
+Accepted edits automatically save to `website.yaml`. Check that the header says **Auto-saved to file** before closing Studio. If saving fails, keep the editor open and use its retry action.
+
+## 5. Export and continue later
+
+Open **Export → SVG image** and save the downloaded image. Open it to check that it shows **My website**. This image can go into documentation, a presentation, or your README.
+
+Keep `website.yaml` too: it is the editable source. To continue another day, open a terminal in this folder and run `isotopo studio website.yaml` again. For a portable project with separate layout state, follow [the project workflow in the Studio guide](/guides/studio#keep-automatic-layout-through-edits).
+
+Press **Ctrl+C** in the terminal when you are finished. This stops the local editor; your saved files remain. After another edit, export a new SVG—the previous image will not update itself.
+
+## Next steps
+
+- [Use Studio's node, connection, and canvas controls](/guides/studio).
+- [Let an Agent create and revise diagrams](/getting-started/00-onboarding)—optional; this tutorial does not call a model.
+- [Write D2 and render from the command line](/guides/cli-quickstart).
+- [Explore architecture examples](/gallery).
 
 [简体中文](/zh/quickstart)
 
@@ -6428,7 +6425,7 @@ Inspect the report and actual SVG. Bounded search may leave defects in crowded,
 constrained or complex graphs. Exit 1 means parsing, validation, state or I/O failed.
 The Go entry point is `DesignScene(doc, DesignOptions{Previous: &state})`; the MCP
 tool is `iso_design` with the previous `layout_state` passed as `previous`.
-The browser playground uses the same engine and exports a Project JSON containing
+The [locally built browser editor](/guides/local-browser-build) uses the same engine and exports a Project JSON containing
 source and layout state; opening that file restores its composition.
 
 ### `isotopo render` — produce SVG + embed assets
@@ -9094,7 +9091,7 @@ cp docs/assets/kubernetes-request.yaml my-request.yaml
 ./isotopo serve my-request.yaml
 ```
 
-Studio 会把接受的源码修改保存到绑定文件。修改后重新渲染副本，才能更新导出的 SVG。也可以在[浏览器演示](https://nexusfox88.github.io/iso-topology/)中导入 YAML，免安装修改小图；离开前导出自己的图源。
+Studio 会把接受的源码修改保存到绑定文件。修改后重新渲染副本，才能更新导出的 SVG。下载的 YAML 可以继续在[本地 Studio](/zh/guides/studio) 中编辑。
 
 可以依次尝试：
 
@@ -9211,7 +9208,6 @@ Source: https://iso-topology.mintlify.site/zh/getting-started/01-install
 
 | 入口 | 方式 |
 | --- | --- |
-| 在线试用 | [Playground](https://nexusfox88.github.io/iso-topology/) |
 | 本地 Studio / CLI | 使用下面的原生安装器 |
 | Node / npx | 使用下面的版本固定 npm 包 |
 | Agent | [MCP + Skill](/agent/MCP) |
@@ -9468,7 +9464,7 @@ SVG 用于支持矢量的文档；PNG 用于需要位图的场景。PDF 需要�
 
 `isotopo design --purpose overview architecture.yaml out` 面向 960px 的 README；
 `explanation` 使用 1280px，`deployment` 使用 1600px 并增加自动候选的连线空间。
-`--width` 可指定目标宽度。Studio 和免安装试用中的用途选择使用同一引擎，
+`--width` 可指定目标宽度。Studio 和[本地浏览器构建](/guides/local-browser-build)中的用途选择使用同一引擎，
 项目文件保存用途与宽度，后续编辑、撤销和重开都保留它们。用途不会删减架构。
 
 未指定主题、尺寸和内容布局的矩形正文节点默认采用浅层信息面板。
@@ -9743,14 +9739,14 @@ Source: https://iso-topology.mintlify.site/zh/guides/edit-ai-generated-diagrams
 
 保留可编辑图源，并让下一位编辑者读取它的最新版本，AI 生成的架构图就可以继续修改。这个例子让一份 YAML 依次经历生成、添加缓存、浏览器改名，再交给 Agent 增加节点。
 
-[打开浏览器演示](https://nexusfox88.github.io/iso-topology/) · [English](../../guides/edit-ai-generated-diagrams.mdx)
+[在本地 Studio 开始](/zh/quickstart) · [English](../../guides/edit-ai-generated-diagrams.mdx)
 
 ## 观看 65 秒交接演示
 
 <video controls crossOrigin="anonymous" playsInline preload="metadata" width="100%" poster="/assets/evidence/2026-12-02/source-handoff/poster.png" aria-label="Agent 与浏览器编辑器交接图源的实际截图剪辑">
   <source src="/assets/evidence/2026-12-02/source-handoff/walkthrough.mp4" type="video/mp4" />
-  <track kind="captions" src="https://nexusfox88.github.io/iso-topology/handoff-captions-en.vtt" srcLang="en" label="English" />
-  <track kind="captions" src="https://nexusfox88.github.io/iso-topology/handoff-captions-zh.vtt" srcLang="zh" label="简体中文" />
+  <track kind="captions" src="/assets/handoff-captions-en.vtt" srcLang="en" label="English" />
+  <track kind="captions" src="/assets/handoff-captions-zh.vtt" srcLang="zh" label="简体中文" />
 </video>
 
 [下载视频](../../assets/evidence/2026-12-02/source-handoff/walkthrough.mp4)，或阅读下方的中文步骤。视频内有英文字幕，也可选择中文字幕轨道。
@@ -9770,9 +9766,9 @@ Source: https://iso-topology.mintlify.site/zh/guides/edit-ai-generated-diagrams
 
 ## 自己走一遍
 
-1. 下载 `cache.yaml`，在浏览器演示中用 **Open YAML** 导入。
-2. 选择 API 组件，将标签改为 `Public API` 并应用。
-3. 下载 YAML，保存为自己的编辑文件，例如 `architecture.yaml`。
+1. [安装 CLI](/zh/getting-started/01-install)，把 `cache.yaml` 下载为 `architecture.yaml`，运行 `isotopo studio architecture.yaml`，打开终端打印的本地 URL。
+2. 选择 API 组件，在属性的 **Display name** 中改为 `Public API` 并按 Enter。
+3. 等待顶部显示 **Auto-saved to file**，下一步使用当前的 `architecture.yaml`。
 4. 让能读取这个文件并使用渲染器的 Agent 执行：
 
 ```text
@@ -9784,7 +9780,7 @@ Source: https://iso-topology.mintlify.site/zh/guides/edit-ai-generated-diagrams
 
 5. 检查返回文件与图片，对照 `handoff.yaml` 确认关键修改。新一次 Agent 运行不保证生成完全相同的排版、样式或文件格式。
 
-没有 Agent 时，也可以导入最终文件查看结果。这只复现查看与导入步骤，不等于复现 Agent 续改；playground 自身不会调用模型。
+没有 Agent 时，也可以导入最终文件查看结果。这只复现查看与导入步骤，不等于复现 Agent 续改；Studio 自身不会调用模型。
 
 本地安装 CLI 后可以运行：
 
@@ -9877,9 +9873,9 @@ PR 只提供产物，不回推生成文件。只修改清单的提交合入 main
 ## 本地画架构图：离线依赖、数据上传与 Agent 的边界
 Source: https://iso-topology.mintlify.site/zh/guides/local-rendering-and-data
 
-说明 CLI、Studio、浏览器演示和本地 MCP 分别如何处理图源，以及模型客户端、外部图片、导出和公开分享的数据边界。
+说明 CLI、Studio 和本地 MCP 分别如何处理图源，以及模型客户端、外部图片、导出和公开分享的数据边界。
 
-iso-topology 可以在本地渲染架构图，不需要账号或模型 API Key。但安装工具、加载在线演示、使用外部图片、调用云端模型，都可能产生独立的网络活动。**本地绘图工具不等于整个 Agent 工作流都离线。** [English](../../guides/local-rendering-and-data.md)。
+iso-topology 可以在本地渲染架构图，不需要账号或模型 API Key。但安装工具、使用外部图片、调用云端模型，都可能产生独立的网络活动。**本地绘图工具不等于整个 Agent 工作流都离线。** [English](../../guides/local-rendering-and-data.md)。
 
 ## 图源在哪处理？
 
@@ -9887,7 +9883,6 @@ iso-topology 可以在本地渲染架构图，不需要账号或模型 API Key�
 |---|---|---|
 | `isotopo render` | 本地 Go 进程解析和渲染 | 先安装工具；自定义 HTTP 图片可能需要外部访问 |
 | `isotopo serve` | 本地服务与浏览器编辑器 | 服务绑定 `localhost`；可解析修改会保存到绑定文件 |
-| 在线 playground | 当前标签页中的 Go/WASM Worker | 浏览器需要下载应用和引擎；playground 不上传图源，仅支持内置资源；用下载文件保留作品 |
 | 本地 MCP | 通过标准输入输出接受工具调用的本地进程 | AI 客户端自行决定向模型服务发送哪些上下文和工具结果 |
 | 导出的图片与图源 | 你选择的保存或发布位置 | 公开仓库、文章和反馈 issue 会向相应读者暴露提交内容 |
 
@@ -9895,7 +9890,7 @@ iso-topology 可以在本地渲染架构图，不需要账号或模型 API Key�
 
 ## 没有模型 API Key 能用吗？
 
-可以。自己写图源、在 Studio 中编辑，或使用[浏览器演示](https://nexusfox88.github.io/iso-topology/)，都不要求调用模型。解析、渲染和几何诊断不依赖 LLM 推理。
+可以。自己写图源或在[本地 Studio](/zh/quickstart) 中编辑，都不要求调用模型。解析、渲染和几何诊断不依赖 LLM 推理。
 
 如果让 Agent 阅读代码、编写或修改图源，模型凭证与数据处理方式取决于 Agent 环境。若需求是代码不得发送到云端模型，应在代码读取环境和客户端配置层面解决；仅连接本地 MCP 服务不能保证这一点。
 
@@ -9909,7 +9904,6 @@ isotopo render architecture.yaml ./out
 
 核心 SVG 渲染不要求浏览器。PNG snapshot 需要支持的外部栅格化工具，PDF 转换使用外部工具；字体与 SVG 查看器也可能影响显示。具体命令见[导出与发布](../../getting-started/05-publishing.md)。
 
-在线 playground 是免安装试用入口，不是承诺可离线安装的应用。首次压缩引擎下载约 9 MB，支持最多 40 个节点、2 MiB 的 YAML 图源；不能把浏览器缓存当作可靠离线部署方式。
 
 ## 编辑后留下什么，分享前检查什么？
 
@@ -9971,7 +9965,7 @@ Source: https://iso-topology.mintlify.site/zh/guides/open-source-architecture-di
 
 ## 直接试一张可继续编辑的图
 
-[打开免安装演示](https://nexusfox88.github.io/iso-topology/)，从 Go 服务、RAG 或 MCP 样例开始，修改标签、添加节点与连接，再下载 YAML 和 SVG。渲染在当前浏览器标签页内完成，不调用模型、不上传图源；范围是最多 40 个节点、2 MiB YAML 和内置素材。首次压缩引擎下载约 9 MB，完整本地 Studio 提供更广的编辑能力。
+从[本地 Studio 快速开始](/zh/quickstart) 打开示例、修改节点并导出 SVG。CLI 与编辑器在你的电脑上运行，不调用模型；教程包含安装和保存步骤。
 
 如果你已有具体任务，可以继续查看 [RAG](../../examples/rag-pipeline.md)、[ClickHouse](../../examples/clickhouse-architecture.md)、[LangChain](../../examples/langchain-agent-architecture.md)的完整图源与修改任务，或通过 [CI 发布流程](../../getting-started/05-publishing.md)让文档随源码更新。
 
@@ -10025,7 +10019,7 @@ isotopo design architecture.yaml out
 isotopo serve out/project.isotopo.json
 ```
 
-也可以打开浏览器 Playground 下载的 `.isotopo.json`。项目文件同时保存原始架构描述和布局状态；源码编辑器只显示架构，拖动节点把位置和锁写入独立状态，不会把其他节点固化成手写坐标。撤销、重做和重新打开会恢复对应的源码与位置。新增和复制节点继续使用自动排布与统一的节点比例。
+也可以打开之前导出的 `.isotopo.json`。项目文件同时保存原始架构描述和布局状态；源码编辑器只显示架构，拖动节点把位置和锁写入独立状态，不会把其他节点固化成手写坐标。撤销、重做和重新打开会恢复对应的源码与位置。新增和复制节点继续使用自动排布与统一的节点比例。
 
 “重新构图”会重新安排未锁定节点；明确写在源码里的位置和已有锁仍然有效。俯视/等距切换只改变预览。“项目”下载源码与状态，“Source”只下载架构描述。无效源码或尚未渲染的新修改会暂停 SVG、PNG 和项目导出，避免误交付旧图。
 
@@ -10047,11 +10041,7 @@ isotopo serve out/project.isotopo.json
 
 新生成的造型会把建模方案与原始描述一起保存在资源里。Agent 可通过 `iso_node_appearance` 的 `inspect` 操作读取已有方案、当前节点、所属分组和相邻节点，再继续设计。导入的 GLB 和旧项目没有方案也能正常使用。打开、读取和渲染已保存的项目不会重新生成模型；普通节点只有在明确应用模型后才改变外观。
 
-### 在浏览器 Playground 中创建定制造型
-
-选择组件并展开 **Node appearance**，描述外观后点 **Copy request for Agent**。请求包含当前节点与架构；把它交给 Agent，得到设计 JSON 文件后，通过 **Open design from Agent** 打开。确认名称与描述，再点 **Generate and apply**。仅打开设计文件不会修改图。浏览器在本地 worker 中构建实际几何，不会把描述发给 AI 服务，也不会自动选用固定模型。
-
-首次使用会下载固定版本并校验摘要的建模运行时。生成过程可以取消；编辑源码或切换组件会取消待完成的生成，旧结果不能覆盖新版本。无效方案或渲染失败会保留原图。**Use basic shape** 恢复基础形状，Undo 可以撤销。保存项目后，生成几何、可编辑方案及布局一同保留，重开无需生成。
+可选的浏览器编辑器可从源码在本地构建，见[本地运行说明（英文）](/guides/local-browser-build)。
 
 也可以通过命令行离线应用预设：
 
@@ -10147,8 +10137,8 @@ Source: https://iso-topology.mintlify.site/zh
       <p className="iso-eyebrow">开源架构图工具 / APACHE-2.0</p>
       <h1 id="iso-home-title">架构图，<br />随代码演进。</h1>
       <p className="iso-description">从 D2、YAML 或 JSON 到等距与俯视 SVG。让 Agent 起稿，在 Studio 中打磨，把可编辑图源留在项目里。</p>
-      <div className="iso-actions"><a className="iso-primary" href="https://nexusfox88.github.io/iso-topology/">打开在线画布<span aria-hidden="true">↗</span></a><a className="iso-secondary" href="/zh/quickstart">阅读快速开始<span aria-hidden="true">→</span></a></div>
-      <p className="iso-proof">无需账号 · 无需安装 · 图源可带走</p>
+      <div className="iso-actions"><a className="iso-primary" href="/zh/quickstart">在本地开始<span aria-hidden="true">↗</span></a><a className="iso-secondary" href="/gallery">浏览示例<span aria-hidden="true">→</span></a></div>
+      <p className="iso-proof">本地编辑 · 无需账号 · 图源可带走</p>
     </div>
     <div className="iso-hero-figure" role="group" aria-label="Architecture example">
 
@@ -10182,53 +10172,93 @@ Source: https://iso-topology.mintlify.site/zh
 
 ---
 
-## 画出你的第一张架构图
+## 在本地画出第一张图
 Source: https://iso-topology.mintlify.site/zh/quickstart
 
-打开现成图，修改一个名称，下载 SVG 和可继续编辑的项目。无需安装或注册。
+安装 iso-topology，在本地 Studio 打开示例、修改名称并导出图片。无需账号或 API Key。
 
-从 **Client → API → Database** 开始。你将修改一个服务名称，下载图片，再保存一个下次能继续编辑的项目。无需终端、AI 助手，也不用先学习图表语言。
+iso-topology 在你的电脑上绘制架构图。画图无需注册账号、配置 API Key，也不需要先部署任何应用。
 
-## 1. 打开示例
+本教程带你在本地可视化编辑器 **Studio** 中打开一张网站示意图，修改名称并导出 SVG。图中的 **Visitor（访客）**、**Website（网站）**、**Content library（内容库）** 只是示例对象，不需要安装或搭建这些服务。
 
-[打开三个组件的服务架构图 →](https://nexusfox88.github.io/iso-topology/?example=service&task=readme)
+## 1. 安装
 
-把本教程和在线画布分别打开，方便对照。第一次访问时，等待 **Loading the local drawing engine…**（正在加载绘图引擎）结束。画布会显示 **Client、API、Database** 三个相连的组件。整个过程在浏览器中完成，无需安装或登录。
+新建一个存放本次示例的文件夹，在这个文件夹中打开终端。选择你的操作系统，执行下面的命令。安装时需要联网；完成后，本例的绘图和编辑都在本地运行。
 
-## 2. 做一次修改
+{/* distribution:start */}
+<Tabs>
+  <Tab title="macOS / Linux">
+```bash
+curl -fsSL https://github.com/NexusFox88/iso-topology/releases/download/v0.22.1/install.sh -o install-isotopo.sh
+sh install-isotopo.sh
+export PATH="$HOME/.local/bin:$PATH"
+isotopo version
+```
+  </Tab>
+  <Tab title="Windows PowerShell">
+```powershell
+Invoke-WebRequest https://github.com/NexusFox88/iso-topology/releases/download/v0.22.1/install.ps1 -OutFile install-isotopo.ps1
+./install-isotopo.ps1
+$env:Path = "$env:LOCALAPPDATA\iso-topology\bin;$env:Path"
+isotopo version
+```
+  </Tab>
+</Tabs>
+{/* distribution:end */}
 
-在 **Components**（组件）面板中：
+最后一条命令应打印安装版本。保留这个终端，继续下面的步骤。上述 PATH 设置只作用于当前终端；永久设置和其他安装方式见[安装文档](/zh/getting-started/01-install)。如果 Windows 策略阻止运行下载脚本，请按该页面的说明手动安装发行包。
 
-1. 在 **Component** 下拉框中选择 **API · api**。
-2. 把 **Label**（显示名称）中的 **API** 改成 **Public API**。
-3. 点击 **Apply label**（应用名称）。
+## 2. 保存示例文件
 
-确认画布上出现 **Public API**，它与 Client、Database 的连线仍然存在。到这里，你已经完成第一次架构图修改；这一步不用打开 YAML 源码面板。
+在同一个文件夹中新建纯文本文件 **website.yaml**，复制下面的完整内容。注意文件名不要变成 `website.yaml.txt`。直接复制即可，开始使用编辑器前不用先学习 YAML。
 
-## 3. 下载并保存
+```yaml website.yaml
+nodes:
+  scene:
+    shape: composite
+    layout: {mode: auto, gap: 2.5}
+    parts:
+      - {id: visitor, shape: rectangle, label: Visitor, geom: {w: 120, d: 90, h: 28}}
+      - {id: website, shape: rectangle, label: Website, geom: {w: 120, d: 90, h: 28}}
+      - {id: content, shape: cylinder, label: Content library, geom: {w: 90, d: 90, h: 50}}
+    connectors:
+      - {from: visitor, to: website, routing: orthogonal, arrow: triangle}
+      - {from: website, to: content, routing: orthogonal, arrow: triangle}
 
-在预览图下方点击 **Download SVG ↓**（下载 SVG）。打开下载的 `architecture.svg`，确认图片包含 **Public API**。SVG 就是可以放进文档的图片。
+```
 
-然后向下找到 **YAML source**（YAML 源码），点击 **Save project ↓**（保存项目）。保留下载的 `architecture.isotopo.json`：它同时保存可编辑源码和布局，方便下次接着修改。你不需要手动阅读或修改这个文件。
+## 3. 打开本地 Studio
 
-<Note>
-  在线画布不会直接把文件写进你的代码仓库。离开前请下载保存；再次修改后，需要重新导出图片和项目。预览仍在生成或源码无效时，导出暂不可用。
-</Note>
+回到终端，运行：
 
-## 4. 验证下次还能继续
+```bash
+isotopo studio website.yaml
+```
 
-在 **YAML source** 下点击 **Open file**（打开文件），选择刚保存的 `architecture.isotopo.json`。确认 **Public API** 和保存的布局重新出现。下次编辑时，打开这个项目文件即可。
+在浏览器中打开**终端打印的 URL**。地址以 `http://localhost:` 开头，访问的是你电脑上运行的编辑器。编辑期间请保持终端运行。
 
-**Save editable YAML ↓** 是另一种源码导出，适合文本编辑、Git 管理或交给 Agent。YAML 保留架构，项目文件还保留布局状态。只保存 SVG 图片，无法恢复可编辑项目。
+画布中应出现三个相连的对象：**访客 → 网站 → 内容库**，对应英文名称 **Visitor、Website、Content library**。如果命令提示找不到文件，检查终端是否位于 `website.yaml` 所在文件夹。
 
-## 接下来按需要选择
+## 4. 修改一个名称
 
-- **把图片放进 README：**[了解图片引用和源码保存（英文）](/getting-started/05-publishing#3-add-the-diagram-to-your-readme)。
-- **使用完整的本地编辑器：**先用[原生安装器安装 iso-topology](/zh/getting-started/01-install)，然后在准备存放图的目录运行 `isotopo studio`。目录中没有 `architecture.yaml` 时会创建可编辑示例；打开终端打印的 URL 即可。拖动节点、编辑连线和保存方式见 [Studio 使用指南](/zh/guides/studio)。
-- **直接向 Agent 描述架构：**[配置 Agent 接入](/zh/getting-started/00-onboarding)。这是可选路径，上述步骤不调用模型。
-- **编写图源并用终端出图：**继续 [D2 / CLI 教程](/zh/guides/cli-quickstart)。
+点击图中的 **Website**。在 **Properties（属性）** 中，将 **Display name（显示名称）** 改为 **My website**，按 Enter。确认画布中的名称随即更新。也可以直接拖动节点调整位置；需要恢复时使用 Undo（撤销）。
 
-在线画布支持最多 40 个节点、2 MiB 的 YAML 场景。它与本地 Studio 的控件不同；需要完整画布编辑操作时，使用 Studio。
+有效编辑会自动保存到 `website.yaml`。关闭前确认顶部显示 **Auto-saved to file（已自动保存到文件）**。如果保存失败，保持编辑器打开并使用重试操作。
+
+## 5. 导出图片，下次继续编辑
+
+打开 **Export → SVG image（导出 → SVG 图片）**，保存下载的图片，再打开它确认包含 **My website**。这张图片可以放入文档、演示稿或 README。
+
+同时保留 `website.yaml`，它是可继续编辑的源文件。下次在这个文件夹打开终端，再运行 `isotopo studio website.yaml` 即可。需要把源码和独立布局状态打包为便携项目时，按 [Studio 使用指南](/zh/guides/studio) 的项目工作流操作。
+
+结束后，在终端按 **Ctrl+C** 停止本地编辑器；保存的文件仍然保留。下次修改后需要重新导出 SVG，旧图片不会自动更新。
+
+## 接下来
+
+- [使用 Studio 的节点、连线和画布控件](/zh/guides/studio)。
+- [让 Agent 创建和修改图](/zh/getting-started/00-onboarding)：可选步骤，本教程不调用模型。
+- [编写 D2 并从命令行出图](/zh/guides/cli-quickstart)。
+- [查看架构图示例（英文）](/gallery)。
 
 [English](/quickstart)
 
