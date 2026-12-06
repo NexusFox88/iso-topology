@@ -4,6 +4,9 @@ sidebarTitle: "选择架构图工具"
 description: "对比可视化画布、代码即图表、C4 建模和等距架构图，按真实编辑、Git 维护和 Agent 协作需求选择工具。"
 ---
 
+[iso-topology 是什么](/zh/concepts/what-is-iso-topology) · [用 Agent 画立体云架构图](/zh/guides/agent-isometric-cloud-architecture)
+
+
 画架构图的开源工具包括用于可视化编辑的 draw.io、Excalidraw，用于文本绘图的 Mermaid、D2、PlantUML，用 Python 描述基础设施的 Diagrams，围绕 C4 建模的 Structurizr DSL，以及支持等距与俯视架构场景的 iso-topology。选择时，先确定要维护的是画布、文本、架构模型还是可编辑的空间场景。
 
 本文由 iso-topology 维护者编写。其他工具的说明依据所链接的官方文档，核对日期为 2026 年 12 月 3 日；这是工作流选型指南，不是对所有工具做过实测的性能排行榜。[English version](../../guides/open-source-architecture-diagram-tools.md)。

@@ -46,6 +46,9 @@
     <loc>https://iso-topology.mintlify.site/concepts/source-and-layout</loc>
   </url>
   <url>
+    <loc>https://iso-topology.mintlify.site/concepts/what-is-iso-topology</loc>
+  </url>
+  <url>
     <loc>https://iso-topology.mintlify.site/concepts/why-isometric</loc>
   </url>
   <url>
@@ -83,6 +86,9 @@
   </url>
   <url>
     <loc>https://iso-topology.mintlify.site/getting-started/05-publishing</loc>
+  </url>
+  <url>
+    <loc>https://iso-topology.mintlify.site/guides/agent-isometric-cloud-architecture</loc>
   </url>
   <url>
     <loc>https://iso-topology.mintlify.site/guides/ai-architecture-diagram-workflow</loc>
@@ -178,6 +184,9 @@
     <loc>https://iso-topology.mintlify.site/reference/shapes-geometry</loc>
   </url>
   <url>
+    <loc>https://iso-topology.mintlify.site/zh/concepts/what-is-iso-topology</loc>
+  </url>
+  <url>
     <loc>https://iso-topology.mintlify.site/zh/examples/kubernetes-architecture</loc>
   </url>
   <url>
@@ -185,6 +194,9 @@
   </url>
   <url>
     <loc>https://iso-topology.mintlify.site/zh/guides/agent-clients</loc>
+  </url>
+  <url>
+    <loc>https://iso-topology.mintlify.site/zh/guides/agent-isometric-cloud-architecture</loc>
   </url>
   <url>
     <loc>https://iso-topology.mintlify.site/zh/guides/architecture-diagrams-from-code</loc>

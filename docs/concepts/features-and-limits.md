@@ -14,7 +14,7 @@ the MCP server executable is `isotopo-mcp`.
 | Describe nodes and edges | D2 with Dagre or ELK layout |
 | Compose groups, replicas and styles | YAML or JSON with automatic layout, relative placement or explicit coordinates |
 | Edit visually | Local Studio, started by `isotopo serve input.yaml` |
-| Generate with an agent | Seven stdio MCP tools for discovery, validation, evaluation, repair, rendering, snapshots and previews |
+| Generate with an agent | Local stdio MCP tools for discovery, design, node appearances, validation, evaluation, repair, rendering, snapshots and previews |
 | Embed in an application | Go library: parse, validate, render and apply source edits |
 | Publish | Static SVG and HTML preview; optional PNG snapshot and PDF export paths |
 
@@ -76,3 +76,5 @@ Checked on December 2, 2026. These docs follow `main`; the existing stable bundl
 | Is there built-in usage telemetry in the CLI? | No default CLI telemetry was added. The playground does not send diagram source or prompts to a backend. A voluntarily submitted GitHub feedback issue is public. |
 
 For setup details use [installation](../getting-started/01-install.md), for tool arguments use [MCP](../agent/MCP.md), and for checked artifacts use [workflow evidence](../agent/evaluation.md).
+
+For a concise, version-aware product identity and interface map, see [what iso-topology is](/concepts/what-is-iso-topology). For a concrete task, [draw editable 2.5D cloud architecture with an agent](/guides/agent-isometric-cloud-architecture).

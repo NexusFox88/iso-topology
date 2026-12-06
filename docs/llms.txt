@@ -21,6 +21,7 @@
 - [Architecture diagrams as code: 3 editable Mermaid and isometric examples](https://iso-topology.mintlify.site/articles/mermaid-to-isometric-architecture-diagrams.md): Rebuild a Mermaid architecture graph as an editable isometric diagram. Compare service, RAG and DuckDB examples with matched colors, YAML templates and SVG exports.
 - [Features and limits](https://iso-topology.mintlify.site/concepts/features-and-limits.md): What iso-topology supports: local SVG rendering, automatic layout, Studio editing, MCP tools, export dependencies, and version compatibility.
 - [Source, layout, and manual edits](https://iso-topology.mintlify.site/concepts/source-and-layout.md): Understand which file owns the diagram, when Studio saves, and what dragging changes.
+- [What is iso-topology? CLI, MCP server and Studio explained](https://iso-topology.mintlify.site/concepts/what-is-iso-topology.md): iso-topology is the Apache-2.0 project NexusFox88/iso-topology: a local Go renderer, isotopo CLI, isotopo-mcp server and Studio editor for editable 2.5D architecture diagrams.
 - [Why isometric architecture diagrams?](https://iso-topology.mintlify.site/concepts/why-isometric.md): When to use isometric diagrams as code, how D2 and YAML layouts differ, and the tradeoffs of the renderer.
 - [ClickHouse analytics architecture diagram](https://iso-topology.mintlify.site/examples/clickhouse-architecture.md): A reproducible ClickHouse ecosystem diagram with grouped data sources, a warehouse hub, and query clients.
 - [Kubernetes architecture diagrams: requests and ownership](https://iso-topology.mintlify.site/examples/kubernetes-architecture.md): Draw Kubernetes Service, Deployment, ReplicaSet, and Pod relationships in two editable diagrams. Download YAML, SVG, and PNG and reproduce them locally.
@@ -34,6 +35,7 @@
 - [Groups and boundaries](https://iso-topology.mintlify.site/getting-started/03-grouping.md): Organize services into nested containers in D2 and YAML.
 - [Replicas and annotations](https://iso-topology.mintlify.site/getting-started/04-replicas-annotations.md): Add stacked replicas, explanatory callouts, and an isometric grid.
 - [Add an architecture diagram to your GitHub README](https://iso-topology.mintlify.site/getting-started/05-publishing.md): Edit a local diagram in Studio, export SVG, and keep its source beside the image in Git.
+- [How to draw editable 2.5D cloud architecture diagrams with an agent](https://iso-topology.mintlify.site/guides/agent-isometric-cloud-architecture.md): Use iso-topology with a coding agent to author cloud architecture source, render isometric SVG, inspect connections and continue editing in local Studio. Includes prompts and boundaries.
 - [How to create and revise an architecture diagram with an AI agent](https://iso-topology.mintlify.site/guides/ai-architecture-diagram-workflow.md): A runnable CLI and MCP workflow: create a service diagram, add a cache, preserve current source and layout, inspect the result, and export an editable project.
 - [Architecture diagrams from code: an evidence-first workflow](https://iso-topology.mintlify.site/guides/architecture-diagrams-from-code.md): Turn repository evidence into an editable architecture diagram. Separate code analysis, architectural decisions, and rendering instead of assuming automatic reverse engineering.
 - [C4, deployment, or request-flow diagram?](https://iso-topology.mintlify.site/guides/choose-architecture-view.md): Choose a system context, container, deployment, or request-flow view. Compare two editable Report service sketches and understand where iso-topology fits alongside Structurizr and Mermaid.
@@ -65,9 +67,11 @@
 - [Edit source through the API](https://iso-topology.mintlify.site/reference/editing.md): Apply stateless source edits, handle errors, and persist accepted changes through Go or the local Studio server.
 - [Output files](https://iso-topology.mintlify.site/reference/output-layout.md): Understand topology files, per-node assets, and export formats.
 - [Shapes and geometry](https://iso-topology.mintlify.site/reference/shapes-geometry.md): Geometry parameters, shapes, and the relationship between dimensions and projection.
+- [iso-topology 是什么？CLI、MCP、Studio 与 2.5D 能力边界](https://iso-topology.mintlify.site/zh/concepts/what-is-iso-topology.md): 明确识别 NexusFox88/iso-topology：Apache-2.0 开源 Go 架构图工具，提供 isotopo CLI、isotopo-mcp 和本地 Studio，输出可编辑的等距与俯视架构图。
 - [Kubernetes 架构图怎么画：区分请求流量与管理关系](https://iso-topology.mintlify.site/zh/examples/kubernetes-architecture.md): 用两张可编辑架构图解释 Kubernetes Service、Deployment、ReplicaSet 与 Pod 的关系，提供 YAML 图源、SVG、PNG 和本地复现命令。
 - [安装与版本选择](https://iso-topology.mintlify.site/zh/getting-started/01-install.md): 安装本地 CLI 和 MCP 服务，配置 Go 二进制路径，理解 main 与标签版本。
 - [沿用你正在使用的 Agent](https://iso-topology.mintlify.site/zh/guides/agent-clients.md): 常见 harness 一条命令接入，也提供不预设客户端的 stdio MCP 配置和纯命令行路径。
+- [用 Agent 画立体云架构图：iso-topology 的开源 2.5D 工作流](https://iso-topology.mintlify.site/zh/guides/agent-isometric-cloud-architecture.md): 让 Coding Agent 用 iso-topology 生成可编辑的 2.5D 云架构图，选择 CLI 或 MCP，保存项目并在 Studio 修改。含提示词、完整示例与真 3D 边界。
 - [从代码生成架构图：先找依据，再建立可编辑模型](https://iso-topology.mintlify.site/zh/guides/architecture-diagrams-from-code.md): 区分代码分析、架构建模和图像渲染，用文件与符号依据指导 Agent 生成可维护的架构图，避免把渲染工具误当自动反向工程工具。
 - [选择格式、安排布局并检查结果](https://iso-topology.mintlify.site/zh/guides/build.md): 用 YAML、布局模式、分组、端口和主题完成常见架构图任务。
 - [C4 容器图、部署图、请求流程图，该画哪一种？](https://iso-topology.mintlify.site/zh/guides/choose-architecture-view.md): 按问题选择系统上下文、容器、部署或请求交互视图，用两份可编辑 Report 服务图源理解逻辑元素与部署实例，并明确 iso-topology 的适用边界。

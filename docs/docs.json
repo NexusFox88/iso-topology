@@ -51,6 +51,8 @@
                 "group": "Start here",
                 "pages": [
                   "quickstart",
+                  "concepts/what-is-iso-topology",
+                  "guides/agent-isometric-cloud-architecture",
                   "guides/open-source-architecture-diagram-tools",
                   "agent/clients",
                   "getting-started/01-install",
@@ -185,6 +187,8 @@
                 "group": "从这里开始",
                 "pages": [
                   "zh/quickstart",
+                  "zh/concepts/what-is-iso-topology",
+                  "zh/guides/agent-isometric-cloud-architecture",
                   "zh/guides/open-source-architecture-diagram-tools",
                   "zh/guides/agent-clients",
                   "zh/getting-started/01-install"
