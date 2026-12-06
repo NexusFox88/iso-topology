@@ -60,6 +60,7 @@
               {
                 "group": "Build your diagram",
                 "pages": [
+                  "guides/cli-quickstart",
                   "guides/choose-format",
                   "getting-started/02-first-scene",
                   "getting-started/03-grouping",
@@ -191,6 +192,7 @@
               {
                 "group": "完成常见任务",
                 "pages": [
+                  "zh/guides/cli-quickstart",
                   "zh/guides/build",
                   "zh/guides/studio",
                   "zh/guides/troubleshooting",
