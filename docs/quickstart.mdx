@@ -12,7 +12,7 @@ You will use an **AI assistant** to do the work on your computer. **iso-topology
 
 Already use a local assistant that can run commands and save files? [Go to your first request](#2-say-what-you-want-to-see).
 
-1. **Download one assistant.** For example, follow the [ChatGPT desktop installation guide](https://learn.chatgpt.com/docs/quickstart) and choose **Codex** in the app, or [download Cursor](https://cursor.com/download) and use its **Agent** view. Choose the download for your operating system; you only need one assistant. [Other supported assistants](/agent/clients) work too.
+1. **Download one assistant.** For example, follow the [ChatGPT desktop installation guide](https://learn.chatgpt.com/docs/quickstart) and choose **Codex** in the app, or [download Cursor](https://cursor.com/download) and use its **Agent** view. Choose the download for your operating system; you only need one assistant. [Other assistants with local command access](/agent/clients) work too.
 2. **Install, open, and sign in.** Create an account if you do not have one. The assistant's own account, usage limits and subscription rules apply. iso-topology is open source and does not require another AI account or API key.
 3. **Create a folder for your diagrams.** In Finder on macOS or File Explorer on Windows, create a folder called `iso-diagrams` somewhere easy to find, such as Documents. On Linux, use your file manager. This is an ordinary folder; no code project or Git repository is needed.
 4. **Open that folder in the assistant.** Choose it as the local project or working folder, then start a chat with local file and command access. In Codex, use a regular local project chat; in Cursor, use the [Agent view](https://cursor.com/docs/get-started/quickstart).
@@ -70,7 +70,7 @@ changes, then add an observability component and update the image.
 
 The assistant should use your saved changes. To end the editing session, ask it to stop the Studio service it started; closing the browser tab alone does not stop that service.
 
-<span id="first-time-install-iso-topology" />
+<span id="first-time-install-iso-topology" style={{ display: "block", scrollMarginTop: "152px" }} />
 
 ## Manual installation and Agent setup
 
@@ -112,10 +112,11 @@ isotopo version
 Choose the assistant you installed in step 1 and run its setup command in the **same terminal**:
 
 <Tabs>
-  <Tab title="Codex">
+  <Tab title="Codex CLI">
 ```bash
 isotopo setup codex
 ```
+This command requires Codex CLI. If you only installed the desktop app, use Other / generic and ask your assistant to add the printed configuration to its local MCP settings.
   </Tab>
   <Tab title="Claude Code">
 ```bash
