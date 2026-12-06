@@ -367,6 +367,23 @@ func arrangeForce(parts []*model.CompositePart, conns []*model.Connector, lay *m
 		avg += (w + d) / 2
 	}
 	avg /= float64(n)
+	// Authored offsets are hard constraints, including Studio edits. Keep them
+	// fixed throughout the force solve, not just after it, so neighbours see the
+	// real obstacles. With no pins the historical circular layout is unchanged.
+	pinned := make([]bool, n)
+	anchorX, anchorY, pinCount := 0.0, 0.0, 0
+	for i, id := range order {
+		if offset := parts[idx[id]].Offset; offset != nil {
+			pinned[i] = true
+			anchorX += offset.WX + fw[i]/2
+			anchorY += offset.WY + fd[i]/2
+			pinCount++
+		}
+	}
+	if pinCount > 0 {
+		anchorX /= float64(pinCount)
+		anchorY /= float64(pinCount)
+	}
 
 	type edge struct{ a, b int }
 	var edges []edge
@@ -403,7 +420,11 @@ func arrangeForce(parts []*model.CompositePart, conns []*model.Connector, lay *m
 		radius := k * float64(n) / (2 * math.Pi)
 		for i := range order { // deterministic circle init
 			a := 2 * math.Pi * float64(i) / float64(n)
-			px[i], py[i] = radius*math.Cos(a), radius*math.Sin(a)
+			px[i], py[i] = anchorX+radius*math.Cos(a), anchorY+radius*math.Sin(a)
+			if pinned[i] {
+				offset := parts[idx[order[i]]].Offset
+				px[i], py[i] = offset.WX+fw[i]/2, offset.WY+fd[i]/2
+			}
 		}
 		const iters = 240
 		temp := radius / 2
@@ -443,6 +464,9 @@ func arrangeForce(parts []*model.CompositePart, conns []*model.Connector, lay *m
 				dy[e.b] += uy * f
 			}
 			for i := 0; i < n; i++ { // apply, capped by cooling temperature
+				if pinned[i] {
+					continue
+				}
 				d := math.Hypot(dx[i], dy[i])
 				if d < 0.01 {
 					continue
@@ -489,8 +513,16 @@ func arrangeForce(parts []*model.CompositePart, conns []*model.Connector, lay *m
 		minx = math.Min(minx, px[i]-fw[i]/2)
 		miny = math.Min(miny, py[i]-fd[i]/2)
 	}
+	// Normalizing the entire graph would translate every authored pin. In a
+	// pinned scene the source coordinate system remains authoritative.
+	if pinCount > 0 {
+		minx, miny = 0, 0
+	}
 	snap := func(v float64) float64 { return math.Round(v/cell) * cell }
 	for i, id := range order {
+		if pinned[i] {
+			continue
+		}
 		p := parts[idx[id]]
 		if p.Offset == nil {
 			p.Offset = &model.WorldPoint{}

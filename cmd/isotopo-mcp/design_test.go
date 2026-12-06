@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 
 	iso "github.com/NexusFox88/iso-topology"
@@ -58,5 +59,60 @@ func TestDesignToolParityAndStateHandoff(t *testing.T) {
 	args, _ := json.Marshal(map[string]any{"dsl": source, "previous": map[string]any{"version": 99}})
 	if _, failed := callTool("iso_design", args); !failed {
 		t.Fatal("MCP accepted unknown state version")
+	}
+}
+
+func TestDesignCacheFollowupKeepsStudioOffset(t *testing.T) {
+	// A real onboarding handoff: the human renamed and moved a node, then an
+	// agent added reciprocal cache traffic. The force fallback must keep the edit.
+	source := `nodes:
+  scene:
+    shape: composite
+    parts:
+      - {id: documents, shape: rectangle, label: Knowledge documents, offset: {wx: 24}}
+      - {id: chunks, shape: rectangle, label: Chunk}
+      - {id: index, shape: cylinder, label: Vector index}
+      - {id: user, shape: person, label: User}
+      - {id: retrieve, shape: rectangle, label: Retrieve}
+      - {id: model, shape: rectangle, label: Model}
+      - {id: answer, shape: rectangle, label: Answer}
+    connectors:
+      - {from: documents, to: chunks}
+      - {from: chunks, to: index}
+      - {from: user, to: retrieve}
+      - {from: index, to: retrieve}
+      - {from: retrieve, to: model}
+      - {from: model, to: answer}
+`
+	doc, err := iso.ParseYAML([]byte(source))
+	if err != nil {
+		t.Fatal(err)
+	}
+	before, err := iso.DesignScene(doc, iso.DesignOptions{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	revised := strings.Replace(source, "      - {id: retrieve", "      - {id: cache, shape: cylinder, label: Answer cache}\n      - {id: retrieve", 1)
+	revised = strings.Replace(revised, "{from: user, to: retrieve}", "{from: user, to: cache}", 1) + "      - {from: cache, to: answer}\n      - {from: answer, to: cache}\n      - {from: cache, to: retrieve}\n"
+	out := t.TempDir()
+	args, _ := json.Marshal(map[string]any{"dsl": revised, "previous": before.State, "output_dir": out})
+	text, failed := callTool("iso_design", args)
+	if failed {
+		t.Fatal(text)
+	}
+	var result struct {
+		State iso.LayoutState `json:"layout_state"`
+	}
+	if err := json.Unmarshal([]byte(text), &result); err != nil {
+		t.Fatal(err)
+	}
+	got := result.State.Positions["documents"]
+	if got.X != 24 || got.Y != 0 || got.Z != 0 {
+		t.Fatalf("cache follow-up moved the Studio edit: %+v", got)
+	}
+	bundle, _ := os.ReadFile(filepath.Join(out, "project.isotopo.json"))
+	project, err := iso.ParseDesignProject(bundle)
+	if err != nil || project.Source != revised {
+		t.Fatal("source/state handoff materialized layout or lost authored edits", err)
 	}
 }

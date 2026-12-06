@@ -49,3 +49,40 @@ func TestNestedAutoRanksRelationshipsAndPreservesPins(t *testing.T) {
 		}
 	}
 }
+
+func TestCyclicAutoLayoutPreservesAuthoredPins(t *testing.T) {
+	for _, nested := range []bool{false, true} {
+		a := &model.CompositePart{ID: "a", Shape: "rectangle", Offset: &model.WorldPoint{WX: 24, WY: 40, WZ: 7}, Geom: &model.Geom{W: 128, D: 80, H: 16}}
+		b := &model.CompositePart{ID: "b", Shape: "rectangle", Geom: &model.Geom{W: 128, D: 80, H: 16}}
+		c := &model.CompositePart{ID: "c", Shape: "cylinder", Geom: &model.Geom{W: 100, D: 100, H: 30}}
+		parts := []*model.CompositePart{a, b, c}
+		root := &model.Node{Shape: "composite", Layout: &model.Layout{Mode: "auto"}, Parts: parts, Connectors: []*model.Connector{{From: "a", To: "b"}, {From: "b", To: "c"}, {From: "c", To: "b"}}}
+		if nested {
+			root.Parts = []*model.CompositePart{{ID: "group", Shape: "group", Layout: &model.Layout{Mode: "auto"}, Parts: parts}}
+		}
+		before, _ := json.Marshal(root)
+		solved := ResolvedLayout(root, nil)
+		got := solved.Parts
+		if nested {
+			got = got[0].Parts
+		}
+		if *got[0].Offset != *a.Offset {
+			t.Fatalf("nested=%v: force moved authored pin: %+v", nested, got[0].Offset)
+		}
+		again := ResolvedLayout(root, nil)
+		one, _ := json.Marshal(solved)
+		two, _ := json.Marshal(again)
+		if string(one) != string(two) {
+			t.Fatal("force solve is not deterministic")
+		}
+		after, _ := json.Marshal(root)
+		if string(before) != string(after) {
+			t.Fatal("preview mutated authored coordinates")
+		}
+		for _, p := range got[1:] {
+			if p.Offset == nil {
+				t.Fatal("unfixed node was not laid out")
+			}
+		}
+	}
+}
