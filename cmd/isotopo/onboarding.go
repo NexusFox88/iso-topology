@@ -7,7 +7,6 @@ import (
 	"io"
 	"os"
 	"os/exec"
-	"path/filepath"
 	"runtime"
 	"runtime/debug"
 	"time"
@@ -67,25 +66,14 @@ func prepareStudio(args []string) (string, error) {
 }
 
 func doctor(out io.Writer) error {
-	fmt.Fprintf(out, "iso-topology %s · %s/%s\n", versionString(), runtime.GOOS, runtime.GOARCH)
 	self, err := os.Executable()
 	if err != nil {
 		return err
 	}
-	self, err = filepath.EvalSymlinks(self)
+	fmt.Fprintf(out, "iso-topology %s · %s/%s\n", versionString(), runtime.GOOS, runtime.GOARCH)
+	server, err := mcpExecutable()
 	if err != nil {
 		return err
-	}
-	binary := "isotopo-mcp"
-	if runtime.GOOS == "windows" {
-		binary += ".exe"
-	}
-	server := filepath.Join(filepath.Dir(self), binary)
-	if _, err := os.Stat(server); err != nil {
-		server, err = exec.LookPath(binary)
-		if err != nil {
-			return fmt.Errorf("MCP server missing: install both isotopo and isotopo-mcp from the same release")
-		}
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Second)
 	defer cancel()

@@ -128,3 +128,16 @@ UI calls this capability “node appearance”; users need not understand Forma.
 Use demanding Data + AI architectures with cross-group dependencies, fan-out,
 fan-in, feedback cycles and incremental edits as visual acceptance cases. Small
 smoke tests remain useful but do not establish visual quality.
+
+## Agent-first product entry
+
+The primary promise is saving user time: install/connect, describe the architecture,
+see a rendered diagram, then iterate on the saved project. Quickstart, README and
+homepage must not require users to author YAML or learn rendering internals before
+the first result. The agent authors/checks source; Studio is optional refinement.
+Verify this with real client tool calls and source/state handoff, not only install
+smoke tests. Maintained docs must not depend on the hosted GitHub Pages editor.
+
+Agent setup must not assume a particular harness. Provide current, documented
+client integrations plus a portable local stdio MCP configuration and a CLI path.
+Distinguish configuration compatibility from real model-driven acceptance.

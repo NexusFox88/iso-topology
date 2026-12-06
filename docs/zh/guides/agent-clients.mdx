@@ -1,0 +1,87 @@
+---
+title: "沿用你正在使用的 Agent"
+sidebarTitle: "Agent 接入"
+description: "常见 harness 一条命令接入，也提供不预设客户端的 stdio MCP 配置和纯命令行路径。"
+---
+
+先[安装 iso-topology](/zh/getting-started/01-install)，再接入现有 Agent。沿用它的模型账号；渲染器本身不要求模型 API Key。
+
+## 选择接入方式
+
+```bash
+isotopo setup --list
+```
+
+| Harness | 命令 | 执行内容 |
+| --- | --- | --- |
+| Codex | `isotopo setup codex` | 调用客户端 MCP 注册命令，用户级配置 |
+| Claude Code | `isotopo setup claude-code` | 调用客户端 MCP 注册命令，用户级配置 |
+| Cursor | `isotopo setup cursor` | 合并到 `~/.cursor/mcp.json` |
+| Gemini CLI | `isotopo setup gemini` | 调用 `gemini mcp add --scope user` |
+| GitHub Copilot CLI | `isotopo setup copilot` | 合并到 `$COPILOT_HOME/mcp-config.json`，未设置时用 `~/.copilot/mcp-config.json` |
+| VS Code / Copilot | `isotopo setup vscode` | 使用同一份 Copilot 原生配置；会话里选择 Copilot |
+| OpenCode v2 | `isotopo setup opencode` | 调用 `opencode mcp add --global`；v1 配置格式不同 |
+| Kiro | `isotopo setup kiro` | 合并到 `~/.kiro/settings/mcp.json` |
+| Antigravity CLI | `isotopo setup antigravity` | 调用 `agy mcp add` |
+| Claude Desktop | `isotopo setup claude-desktop` | 合并到当前系统的 `claude_desktop_config.json` |
+| Roo Code | `isotopo setup roo` | 合并到当前项目的 `.roo/mcp.json` |
+| Cline | `isotopo setup cline` | 输出配置，在 **MCP Servers → Configure → Configure MCP Servers** 导入 |
+| Windsurf / Devin Local | `isotopo setup windsurf` | 输出配置，在客户端 MCP 配置 / raw config 中合并 |
+
+自动接入先检查本地服务。直接修改配置文件时保留其他服务与字段、备份原文件；遇到已有不同的 isotopo 配置或带注释的 JSON 会保持原文件并提示手动合并。配置文件类型的客户端还可用 `--config PATH` 指定目标。不会修改模型账号，也不会自动批准全部工具。
+
+新开会话，确认 isotopo 工具可用，然后[直接描述第一张图](/zh/quickstart)。注册成功只说明本地连接配置完成；不等于模型已完成出图。Codex 已进行真实自然语言出图与续改验收；其余配置适配不代表所有客户端和版本均已完成模型端到端测试。
+
+## 先看配置，再决定如何导入
+
+```bash
+isotopo setup cursor --print
+```
+
+所有命名接入均支持 `--print`，只输出配置，不修改客户端。Cline 与 Windsurf 默认使用导入方式，因为活动配置位置可能随宿主、版本变化。OpenCode 输出针对 v2 的 `mcp.servers`；v1 应按对应版本文档，把同一个 local 服务对象放在 `mcp` 下。
+
+## 通用方式：不指定 harness
+
+```bash
+isotopo setup generic
+# 等价写法：
+isotopo setup --print
+```
+
+命令自动找到已安装的服务，打印包含绝对路径的配置。例如：
+
+```json
+{
+  "mcpServers": {
+    "isotopo": {
+      "command": "/absolute/path/to/isotopo-mcp",
+      "args": []
+    }
+  }
+}
+```
+
+使用你本机实际打印的路径。如果客户端使用表单，填 **transport = stdio**、**command = 该路径**，参数和环境变量留空。`mcpServers` 是常见配置外层，并非 MCP 协议规定；其他客户端按自己的格式导入。Windows 路径会自动进行 JSON 转义。
+
+进程由客户端启动，不需要另开后台服务或填写 URL。渲染器应安装在 Agent 实际运行的主机或容器上。仅支持远程 HTTP 连接的云端客户端不能直接启动本地 stdio 服务。
+
+## 不支持 MCP，也能用命令行
+
+Agent 只要能使用终端和读写本地文件，就可以调用同一套引擎。安装后告诉它：
+
+```text
+用已安装的 isotopo CLI 画知识库问答架构：文档导入、索引、检索，
+再生成带引用的回答。先读 isotopo capabilities 获取能力，
+由你创建和检查图源，给我看到图片，并保存可编辑项目以便后续修改。
+```
+
+Agent 用 `isotopo design` 创建项目；你想亲手调整时，用 `isotopo studio` 打开保存的项目。[可选 Skill](/agent/MCP#agent-skill) 提供更完整的工作流。没有本地工具或文件权限的客户端，需要配合本地 Agent 运行环境。
+
+## 确认价值已经交付
+
+1. `isotopo doctor` 检查本地可执行文件和 MCP 工具，不调用模型。
+2. 客户端 MCP 面板确认连接，按正常流程授权。
+3. 用自然语言要求出图，打开返回的 SVG，并确认项目已保存。
+4. 再要求一次修改，确认图片和项目同步更新。想亲手调时[转到 Studio](/zh/quickstart)。
+
+[官方配置依据与英文说明](/agent/clients#client-configuration-references)

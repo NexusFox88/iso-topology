@@ -5,12 +5,12 @@
   </picture>
 </div>
 
-<h1 align="center">架构看得见。<br>源码留得住。</h1>
+<h1 align="center">说出你的架构。<br>让 Agent 画出来。</h1>
 
 <p align="center">开源架构图工具，图源随代码维护。<br>等距或俯视，让 Agent 与你继续编辑。</p>
 
 <p align="center">
-  <a href="https://iso-topology.mintlify.site/zh/quickstart"><strong>本地快速开始</strong></a> ·
+  <a href="https://iso-topology.mintlify.site/zh/quickstart"><strong>自然语言快速开始</strong></a> ·
   <a href="https://iso-topology.mintlify.site/zh/getting-started/00-onboarding">从 AI Agent 开始</a> ·
   <a href="https://iso-topology.mintlify.site/zh/guides/cli-quickstart">使用命令行</a> ·
   <a href="https://iso-topology.mintlify.site/gallery">浏览案例</a> ·
@@ -21,9 +21,9 @@
 
 <p align="center"><sub>ClickHouse 分析架构 · 由 iso-topology 渲染 · <a href="samples/topology/clickhouse-hub/input.yaml">完整源码</a></sub></p>
 
-**iso-topology 是开源架构图工具，可将 D2、YAML 或 JSON 转为等距或俯视 SVG。**
-自己编写图源，或让 Agent 起稿，再用本地 Studio 调整 YAML，与项目代码一起维护。
-Go CLI、库、浏览器演示和七个 MCP 工具共用同一套渲染引擎。
+**iso-topology 给你的 Agent 一套本地架构图工具：描述需求，看到图，接着对话修改。**
+Agent 负责图源、布局和检查；你可随时打开 Studio 微调，再让 Agent 沿着保存的成果继续。
+等距与俯视 SVG、可编辑项目留在本地，便于随代码维护。
 
 - **源码属于你。** 文本文件、本地 SVG 渲染，以及可在 Git 中审查的修改。
 - **Agent 能检查自己的结果。** 查询能力、读取结构化诊断、修复源码、查看整图和局部预览。
@@ -31,44 +31,36 @@ Go CLI、库、浏览器演示和七个 MCP 工具共用同一套渲染引擎。
 
 [观看 65 秒图源交接演示](https://iso-topology.mintlify.site/zh/guides/edit-ai-generated-diagrams)：实际 Agent 运行与浏览器截图，附四个阶段的 YAML 下载。
 
-## 从你的任务开始
+## 一句需求，看到图，再接着改
 
-| 你想做什么 | 入口 |
-| --- | --- |
-| 画出第一张图 | [本地快速开始](https://iso-topology.mintlify.site/zh/quickstart)：安装后在 Studio 编辑并导出，无需账号或模型 API Key |
-| 选择合适的开源架构图工具 | [工作流选型指南](https://iso-topology.mintlify.site/zh/guides/open-source-architecture-diagram-tools)：画布、文本图与 C4 模型的区别 |
-| 根据代码仓库整理架构图 | [从代码到架构图](https://iso-topology.mintlify.site/zh/guides/architecture-diagrams-from-code)：先确认依据，再建模和渲染 |
-| 让 README 图片跟随图源更新 | [可运行的 CI 示例](https://github.com/NexusFox88/iso-topology-diagrams-example)：修改图源、审阅 SVG、合并后更新 |
-
-完整编辑流程使用本地 Studio。[本地渲染与数据边界](https://iso-topology.mintlify.site/zh/guides/local-rendering-and-data)。
-
-## 从 Agent 开始
-
-使用支持 MCP 的客户端，配合[预编译 CLI/MCP 二进制](https://iso-topology.mintlify.site/getting-started/01-install#prebuilt-cli-and-mcp-server-no-go-required)（无需 Go），或用 **Go 1.25+** 构建当前文档版本：
+先安装[原生 CLI 与 MCP 服务](https://iso-topology.mintlify.site/zh/getting-started/01-install)，再用一条命令接入你现有的 Agent：
 
 ```bash
-go install github.com/NexusFox88/iso-topology/cmd/isotopo@latest
-go install github.com/NexusFox88/iso-topology/cmd/isotopo-mcp@latest
+isotopo setup codex       # 或：isotopo setup claude-code
 ```
 
-Claude Code 可运行：
+在项目里开启新的 Agent 会话，直接说：
+
+> 用 isotopo 画一张知识库问答架构图：文档导入、分块、向量索引，用户提问后检索相关内容，生成带引用的回答。让我看到图，并在这里保存可编辑项目。
+
+然后接着说：
+
+> 加一个回答缓存，保留已有组件，更新刚才的图。
+
+Agent 负责创建图源、调用渲染器，交付图片和可编辑项目。你不用写 YAML 或计算坐标。想亲手微调时，让它打开本地 Studio；调完后，让 Agent 重新读取保存的项目再继续。
+
+沿用现有 Agent 的模型账号；iso-topology 不要求另一份模型 API Key。按客户端提示允许工具即可。[完整快速开始](https://iso-topology.mintlify.site/zh/quickstart)。
+
+## 沿用你正在使用的 Agent
+
+`setup` 还提供 Cursor、Gemini CLI、Copilot / VS Code、OpenCode、Kiro、Antigravity、Claude Desktop、Roo Code、Cline 和 Windsurf 的接入方式。查看全部选项，或直接生成不预设客户端的配置：
 
 ```bash
-claude mcp add isotopo -- isotopo-mcp
+isotopo setup --list
+isotopo setup generic
 ```
 
-然后给 Agent 一个具体任务：
-
-> 用浅色风格和 YAML 画 User → API Gateway → Database。先读取 iso_capabilities，
-> 校验源码并检查结果。将源码保存为 diagrams/architecture/input.yaml，
-> 渲染到 diagrams/architecture。返回 SVG、源码路径和未解决的问题。
-
-接着说“在网关旁边加一个缓存”。Agent 修改同一份源码，检查后重新渲染。
-自动修复支持 YAML；修复后的工具调用应继续使用返回的新源码。
-
-[客户端连接与第一张图](https://iso-topology.mintlify.site/zh/getting-started/00-onboarding) ·
-[七工具工作流（英文）](https://iso-topology.mintlify.site/agent/workflow) ·
-[提供给 Agent 的文档索引](https://iso-topology.mintlify.site/llms.txt)
+支持本地 stdio MCP 的客户端可导入配置；只有终端工具的 Agent 可直接调用 CLI。[完整接入说明](https://iso-topology.mintlify.site/zh/guides/agent-clients)。
 
 ## 也可以从五行代码开始
 

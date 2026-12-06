@@ -52,7 +52,7 @@
                 "pages": [
                   "quickstart",
                   "guides/open-source-architecture-diagram-tools",
-                  "getting-started/00-onboarding",
+                  "agent/clients",
                   "getting-started/01-install",
                   "concepts/features-and-limits"
                 ]
@@ -185,7 +185,7 @@
                 "pages": [
                   "zh/quickstart",
                   "zh/guides/open-source-architecture-diagram-tools",
-                  "zh/getting-started/00-onboarding",
+                  "zh/guides/agent-clients",
                   "zh/getting-started/01-install"
                 ]
               },

@@ -13,6 +13,18 @@ compute coordinates — you declare *relations* and the solver does the geometry
 Assume **zero prior knowledge**: the four steps below take you from "is this
 tool even installed?" to a committed, professional diagram. Do them in order.
 
+## First result and every revision
+
+The user describes the architecture; you author the source. Do not ask them to
+write YAML or learn CLI internals. Prefer `isotopo design source.yaml out` for a
+new diagram and keep `out/project.isotopo.json` as the canonical source/layout
+pair. Deliver the SVG as an image or file link. For each follow-up, read the latest
+project from disk, edit its source while preserving unrelated IDs and fields,
+and run design with that project's saved state. After a Studio edit, reread the
+project before continuing. Start `isotopo studio path/to/project.isotopo.json`
+when the user wants manual refinement and provide the printed localhost URL.
+Use the installed agent account; iso-topology needs no separate model API key.
+
 ## 0 · Preflight — is the tool installed?
 
 ```bash

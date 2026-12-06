@@ -1,22 +1,57 @@
 ---
-title: "Create your first diagram locally"
+title: "Describe it. See it. Keep refining."
 sidebarTitle: "Quickstart"
-description: "Install iso-topology, open a small example in local Studio, edit it, and export an image. No account or API key required."
+description: "Connect your coding agent once. Describe an architecture, get a diagram, and keep improving it through conversation or local Studio."
 ---
 
-iso-topology draws architecture diagrams on your computer. You do not need an account, an API key, or a running application to draw one.
+**Tell your agent what to draw. iso-topology gives it the tools to create the diagram and keep it editable.** You do not need to write YAML, choose coordinates, or learn rendering commands.
 
-In this guide, you will open a sample website diagram in **Studio**, the local visual editor, change a name, and export an SVG. **Visitor**, **Website**, and **Content library** are objects in the example drawing; you do not need to set up those services.
+Use your existing **agent with local tool access**—Codex, Claude Code, Cursor, Gemini CLI, Copilot, or another harness. Your agent uses its existing model account; iso-topology has no separate AI account or API key. Normal client tool approvals still apply.
 
-## 1. Install
+## 1. Connect once
 
-Open a terminal in a new folder where you want to keep this example. Choose your operating system and run the commands below. Installation needs an internet connection; drawing and editing this example run locally afterward.
+After installing iso-topology, run **one command** for your client:
 
+<Tabs>
+  <Tab title="Codex">
+```bash
+isotopo setup codex
+```
+  </Tab>
+  <Tab title="Claude Code">
+```bash
+isotopo setup claude-code
+```
+  </Tab>
+  <Tab title="Cursor">
+```bash
+isotopo setup cursor
+```
+  </Tab>
+  <Tab title="Gemini CLI">
+```bash
+isotopo setup gemini
+```
+  </Tab>
+  <Tab title="Other / generic">
+```bash
+isotopo setup --list
+isotopo setup generic
+```
+The first command lists integrations; the second prints local stdio MCP configuration. Add a local MCP server in your client using the returned command and args. Keep the agent you already use.
+  </Tab>
+</Tabs>
+
+Automatic setup checks the renderer and registers an absolute executable path. Generic setup prints configuration for import. Start a **new agent session in your project folder**, check MCP status, and approve tools if asked. No separate skill installation is required.
+
+[All integrations and clients without MCP](/agent/clients): Copilot / VS Code, OpenCode, Kiro, Antigravity, Claude Desktop, Roo Code, Cline and Windsurf.
+
+<Accordion title="First time? Install iso-topology">
 {/* distribution:start */}
 <Tabs>
   <Tab title="macOS / Linux">
 ```bash
-curl -fsSL https://github.com/NexusFox88/iso-topology/releases/download/v0.22.1/install.sh -o install-isotopo.sh
+curl -fsSL https://github.com/NexusFox88/iso-topology/releases/download/v0.23.0/install.sh -o install-isotopo.sh
 sh install-isotopo.sh
 export PATH="$HOME/.local/bin:$PATH"
 isotopo version
@@ -24,7 +59,7 @@ isotopo version
   </Tab>
   <Tab title="Windows PowerShell">
 ```powershell
-Invoke-WebRequest https://github.com/NexusFox88/iso-topology/releases/download/v0.22.1/install.ps1 -OutFile install-isotopo.ps1
+Invoke-WebRequest https://github.com/NexusFox88/iso-topology/releases/download/v0.23.0/install.ps1 -OutFile install-isotopo.ps1
 ./install-isotopo.ps1
 $env:Path = "$env:LOCALAPPDATA\iso-topology\bin;$env:Path"
 isotopo version
@@ -32,62 +67,57 @@ isotopo version
   </Tab>
 </Tabs>
 {/* distribution:end */}
+Keep using this terminal, then run the setup command above. [Installation details and alternatives](/getting-started/01-install).
+</Accordion>
 
-The last command should print the installed version. Keep this terminal open for the next steps. The PATH setting applies to this terminal session; [Installation](/getting-started/01-install) explains permanent setup and other installation methods. If Windows blocks downloaded scripts, use the manual archive instructions on that page.
+## 2. Say what you want to see
 
-## 2. Save the example
+Paste this into your agent:
 
-In the same folder, create a plain-text file named **website.yaml** and paste this complete example. Make sure the filename is not `website.yaml.txt`. You can copy it as-is; you do not need to learn YAML before using the editor.
-
-```yaml website.yaml
-nodes:
-  scene:
-    shape: composite
-    layout: {mode: auto, gap: 2.5}
-    parts:
-      - {id: visitor, shape: rectangle, label: Visitor, geom: {w: 120, d: 90, h: 28}}
-      - {id: website, shape: rectangle, label: Website, geom: {w: 120, d: 90, h: 28}}
-      - {id: content, shape: cylinder, label: Content library, geom: {w: 90, d: 90, h: 50}}
-    connectors:
-      - {from: visitor, to: website, routing: orthogonal, arrow: triangle}
-      - {from: website, to: content, routing: orthogonal, arrow: triangle}
-
+```text
+Use isotopo to draw a document Q&A system: documents are imported,
+chunked and indexed. A user's question retrieves relevant content;
+a model produces an answer with citations. Show me the diagram
+and keep an editable project in this folder.
 ```
 
-## 3. Open local Studio
+The agent writes the source, renders the diagram, and returns an SVG preview or file link plus the saved project. Open the image to see the result. The model in this example is an object in the drawing—you do not need to deploy that system.
 
-In the terminal, run:
+**Your first result should be a picture you can open, not a YAML listing or an installation explanation.** If the client cannot display SVG inline, open its returned SVG link. Rendering the SVG does not require a PNG converter.
 
-```bash
-isotopo studio website.yaml
+## 3. Keep talking to the same diagram
+
+```text
+Add an answer cache and show where cache hits bypass retrieval.
+Keep the existing components and update the saved diagram.
 ```
 
-Open the **URL printed in the terminal** in your browser. The address starts with `http://localhost:`; this opens the editor running on your own computer. Keep the terminal running while you edit.
+The agent should read the current project, revise it and return the updated image. You can ask for different names, boundaries or emphasis the same way. Keep the editable project with your code so later changes start from the current version.
 
-You should see three connected objects: **Visitor → Website → Content library**. If the command cannot find the file, check that your terminal is in the folder containing `website.yaml`.
+## 4. Fine-tune only when you want to
 
-## 4. Change a name
+```text
+Open this diagram in local Studio so I can adjust it myself.
+```
 
-Click **Website** in the drawing. In **Properties**, change **Display name** to **My website** and press Enter. The label on the canvas should update immediately. You can also drag the node to reposition it; use Undo if you want to restore the earlier position.
+With terminal access, the agent starts Studio and gives you a `localhost` link. Drag nodes, edit labels or adjust connections there. Wait for **Auto-saved to file**. If the client cannot keep a server running, use the exact Studio command it returns.
 
-Accepted edits automatically save to `website.yaml`. Check that the header says **Auto-saved to file** before closing Studio. If saving fails, keep the editor open and use its retry action.
+After your manual change, tell the agent:
 
-## 5. Export and continue later
+```text
+Read the project saved by Studio again. Keep my name and position
+changes, then add an observability component and update the image.
+```
 
-Open **Export → SVG image** and save the downloaded image. Open it to check that it shows **My website**. This image can go into documentation, a presentation, or your README.
+The saved project is the handoff. Earlier chat text or an old SVG is not the latest source. Studio saves edits; export or ask your agent to render again when you need an updated image.
 
-Keep `website.yaml` too: it is the editable source. To continue another day, open a terminal in this folder and run `isotopo studio website.yaml` again. For a portable project with separate layout state, follow [the project workflow in the Studio guide](/guides/studio#keep-automatic-layout-through-edits).
+## If the first result does not appear
 
-Press **Ctrl+C** in the terminal when you are finished. This stops the local editor; your saved files remain. After another edit, export a new SVG—the previous image will not update itself.
+- **No isotopo tools:** start a new client session, check its MCP status and normal approval prompts, then run `isotopo doctor` if needed.
+- **Only prose or source:** ask “Use the connected isotopo tools to generate the image and return its file link.”
+- **A drawing warning:** have the agent explain and inspect it. A completed render does not certify the architecture or guarantee a flawless layout.
 
-## Next steps
-
-- [Use Studio's node, connection, and canvas controls](/guides/studio).
-- [Let an Agent create and revise diagrams](/getting-started/00-onboarding)—optional; this tutorial does not call a model.
-- [Write D2 and render from the command line](/guides/cli-quickstart).
-- [Explore architecture examples](/gallery).
-
-[简体中文](/zh/quickstart)
+[Other MCP clients](/agent/MCP) · [Studio controls](/guides/studio) · [Manual workflow](/guides/manual-quickstart) · [简体中文](/zh/quickstart)
 
 <link rel="alternate" hrefLang="en" href="https://iso-topology.mintlify.site/quickstart" />
 <link rel="alternate" hrefLang="zh" href="https://iso-topology.mintlify.site/zh/quickstart" />

@@ -513,7 +513,7 @@ in `glyphDescs` — a unit test fails if you forget) or a row to
 ## Generate architecture diagrams with MCP
 Source: https://iso-topology.mintlify.site/agent/MCP
 
-Generate editable architecture diagrams through local MCP tools. Connect Claude Code or Codex, keep YAML source, and inspect rendering diagnostics.
+Generate editable architecture diagrams through local MCP tools. Connect your existing agent, keep editable projects, and inspect rendering diagnostics.
 
 For a complete example, [create and revise a service diagram with an agent](/guides/ai-architecture-diagram-workflow), then [keep manual layout edits across revisions](/guides/preserve-diagram-layout).
 
@@ -543,19 +543,18 @@ remains available for directly authored rendering without design-state selection
 Install both native executables using [Installation](/getting-started/01-install), then run:
 
 ```bash
-isotopo doctor
-claude mcp add --scope project isotopo -- isotopo-mcp
-# Alternatively, register with Codex:
-codex mcp add isotopo -- /absolute/path/to/isotopo-mcp
+isotopo setup --list
+# No client assumption: print portable stdio MCP configuration
+isotopo setup generic
 ```
 
-`doctor` verifies local launch, MCP initialization and required tool discovery. It does not invoke a model or spend API credits. Client registration alone does not prove a model successfully called the tools; inspect the connected tools in your client.
+`isotopo setup <client>` registers supported clients or prints their import configuration; see [all integrations](/agent/clients). Automatic registration runs `doctor` first to verify local launch, MCP initialization and required tool discovery. It does not invoke a model or spend API credits. Client registration alone does not prove a model successfully called the tools; inspect the connected tools in your client.
 
 ### Node / npx without a Go installation
 
 ```bash
-claude mcp add --scope project isotopo -- npx --yes --package=https://github.com/NexusFox88/iso-topology/releases/download/v0.22.1/iso-topology-0.22.1.tgz isotopo-mcp
-codex mcp add isotopo -- npx --yes --package=https://github.com/NexusFox88/iso-topology/releases/download/v0.22.1/iso-topology-0.22.1.tgz isotopo-mcp
+claude mcp add --scope project isotopo -- npx --yes --package=https://github.com/NexusFox88/iso-topology/releases/download/v0.23.0/iso-topology-0.23.0.tgz isotopo-mcp
+codex mcp add isotopo -- npx --yes --package=https://github.com/NexusFox88/iso-topology/releases/download/v0.23.0/iso-topology-0.23.0.tgz isotopo-mcp
 ```
 
 Node 20+ and system tar are required. The first launch downloads the matching release and verifies pinned hashes; download messages go to stderr, leaving MCP stdout clean. Run the same package with `isotopo doctor` once before connecting a client with a short startup timeout.
@@ -566,54 +565,26 @@ Node 20+ and system tar are required. The first launch downloads the matching re
 npx skills add NexusFox88/iso-topology --skill draw-iso-diagram
 ```
 
-Choose your client and installation scope in the installer. To pin the skill to this release, download its source at tag `v0.22.1` and install the `skills/draw-iso-diagram` directory. The existing [copy/link installer](https://github.com/NexusFox88/iso-topology/blob/main/skills/README.md) remains available. A skill supplies instructions; it does not install the renderer or configure MCP.
+Choose your client and installation scope in the installer. To pin the skill to this release, download its source at tag `v0.23.0` and install the `skills/draw-iso-diagram` directory. The existing [copy/link installer](https://github.com/NexusFox88/iso-topology/blob/main/skills/README.md) remains available. A skill supplies instructions; it does not install the renderer or configure MCP.
 
 ### MCPB desktop bundle
 
-[v0.22.1 MCPB bundle](https://github.com/NexusFox88/iso-topology/releases/download/v0.22.1/iso-topology-mcp-0.22.1.mcpb) · [SHA-256](https://github.com/NexusFox88/iso-topology/releases/download/v0.22.1/mcpb-checksums.txt) · [Registry metadata](https://github.com/NexusFox88/iso-topology/releases/download/v0.22.1/server.json)
+[v0.23.0 MCPB bundle](https://github.com/NexusFox88/iso-topology/releases/download/v0.23.0/iso-topology-mcp-0.23.0.mcpb) · [SHA-256](https://github.com/NexusFox88/iso-topology/releases/download/v0.23.0/mcpb-checksums.txt) · [Registry metadata](https://github.com/NexusFox88/iso-topology/releases/download/v0.23.0/server.json)
 
 The bundle contains the same release's native stdio server for macOS, Linux and Windows on amd64/arm64. A compatible host supplies Node 18+. No Go toolchain or executable download at startup is required. Verify the bundle checksum before importing. The release pipeline verifies the unpacked manifest command and publishes matching Registry metadata; this does not certify installation in every desktop host or inclusion in its curated directory.
 {/* distribution:end */}
 
-## Register
+## Register any local MCP client
 
-**Claude Code:**
-
-```bash
-claude mcp add isotopo -- isotopo-mcp
-```
-
-**Codex CLI:**
+Use [client setup](/agent/clients) for automatic registration, client-specific import steps, or a terminal-only workflow. The server is **local stdio**; it is not a hosted HTTP endpoint.
 
 ```bash
-codex mcp add isotopo -- /absolute/path/to/isotopo-mcp
+isotopo setup generic
 ```
 
-Approve the local server's tool calls when the client requests permission.
-For unattended tests, configure the client's normal approval workflow first:
-a session that denies every approval cannot complete MCP calls. Do not disable
-the sandbox to work around a client configuration error.
+This prints the installed executable's absolute path in a portable `mcpServers` object. Import the entry using your client's configuration editor; configuration wrappers differ across clients. The underlying transport is always stdio, the command is `isotopo-mcp`, and no arguments or environment variables are required.
 
-The agent also needs a working local file-writing tool to save the authored
-source. Verify the tools actually exposed by your client version; naming a
-tool in a launch argument does not prove it is available. A source file and
-an SVG exported from different revisions are not a successful handoff.
-
-**Claude Desktop / generic MCP client** — add to the client's MCP
-config (e.g. `claude_desktop_config.json`):
-
-```json
-{
-  "mcpServers": {
-    "isotopo": {
-      "command": "isotopo-mcp"
-    }
-  }
-}
-```
-
-(Use the absolute path from `which isotopo-mcp` if your client
-doesn't inherit `$GOPATH/bin` on PATH.)
+Initialization supplies the agent with the create → inspect → show → revise → Studio handoff workflow. Use the client's normal approvals. File-reading access is needed to continue from saved projects; terminal access is needed to start Studio for the user. Clients without those tools can render with MCP, but need an explicit file/server handoff.
 
 ## Tools
 
@@ -1611,6 +1582,101 @@ description matches your task, imitate its structure, then check
 | [`theme-navy-glass`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/theme-navy-glass/input.yaml) | (no header comment) |
 | [`training-compute`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/training-compute/input.yaml) | training-compute: maintained architecture example with matte materials. |
 | [`vpc-boundary`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/vpc-boundary/input.yaml) | (no header comment) |
+
+---
+
+## Connect the agent you already use
+Source: https://iso-topology.mintlify.site/agent/clients
+
+One-command setup for common coding agents, portable stdio MCP configuration, and a terminal-only path without assuming a harness.
+
+Install [iso-topology](/getting-started/01-install) once. Keep your existing agent and model account. The renderer needs no model API key; the agent handles the conversation and invokes local tools.
+
+## Choose your connection
+
+```bash
+isotopo setup --list
+```
+
+| Harness | Command | What it does |
+| --- | --- | --- |
+| Codex | `isotopo setup codex` | Calls `codex mcp add`; user configuration |
+| Claude Code | `isotopo setup claude-code` | Calls `claude mcp add --scope user` |
+| Cursor | `isotopo setup cursor` | Merges into `~/.cursor/mcp.json` |
+| Gemini CLI | `isotopo setup gemini` | Calls `gemini mcp add --scope user` |
+| GitHub Copilot CLI | `isotopo setup copilot` | Merges into `$COPILOT_HOME/mcp-config.json`, or `~/.copilot/mcp-config.json` |
+| VS Code with Copilot | `isotopo setup vscode` | Same native Copilot configuration; select Copilot in your session |
+| OpenCode v2 | `isotopo setup opencode` | Calls `opencode mcp add --global`; v1 needs its own config format |
+| Kiro | `isotopo setup kiro` | Merges into `~/.kiro/settings/mcp.json` |
+| Antigravity CLI | `isotopo setup antigravity` | Calls `agy mcp add` |
+| Claude Desktop | `isotopo setup claude-desktop` | Merges into the platform's `claude_desktop_config.json` |
+| Roo Code | `isotopo setup roo` | Merges into `.roo/mcp.json` in the current project |
+| Cline | `isotopo setup cline` | Prints configuration; import in **MCP Servers → Configure → Configure MCP Servers** |
+| Windsurf / Devin Local | `isotopo setup windsurf` | Prints configuration; open the client's MCP config / raw config and merge it there |
+
+Automatic registration verifies the local server first. For configuration-file clients it preserves other servers and settings, backs up the original file, and leaves conflicting entries or commented JSON untouched. `--config PATH` can select an explicit JSON configuration file for those clients. It does not grant blanket tool approval or change model credentials.
+
+Start a new session, check that isotopo's tools appear, and [ask for your first diagram](/quickstart#2-say-what-you-want-to-see). Setup confirms local launch/configuration, not a model's ability to complete the task. Codex has been exercised through natural-language creation and follow-up editing; the remaining integrations should not be read as model-run certifications for every client/version.
+
+### Review before changing configuration
+
+```bash
+isotopo setup cursor --print
+```
+
+Every named client supports `--print`. It only emits the appropriate configuration. Cline and Windsurf use this import workflow by default because their active configuration can vary by host/version. OpenCode output targets v2's `mcp.servers`; for v1 put the same local server object directly under `mcp` according to that version's docs.
+
+## No harness assumption: local stdio MCP
+
+```bash
+isotopo setup generic
+# Equivalent:
+isotopo setup --print
+```
+
+The command discovers your installed MCP executable and prints an absolute path. A typical result is:
+
+```json
+{
+  "mcpServers": {
+    "isotopo": {
+      "command": "/absolute/path/to/isotopo-mcp",
+      "args": []
+    }
+  }
+}
+```
+
+Use the path actually printed on your machine. In a form-based client, set **transport = stdio**, **command = that path**, **arguments = empty**, **environment = empty**. The `mcpServers` wrapper is a common configuration format, not part of the MCP protocol; use your client's wrapper if different. Windows paths are JSON-escaped for you.
+
+The client starts the process; you do not run a separate background service or supply a URL. Install on the host/container where the agent runs. A cloud client that accepts only remote HTTP servers cannot launch this local stdio server.
+
+## No MCP support: let your agent use the CLI
+
+An agent with terminal and file access can use the same engine without MCP registration. After installation, send:
+
+```text
+Use the installed isotopo CLI to draw our document Q&A architecture:
+import documents, index them, retrieve relevant content, and return
+an answer with citations. Read `isotopo capabilities`
+for the supported format. Create and check the source yourself;
+show me the picture and save an editable project for later changes.
+```
+
+For a new project the agent uses `isotopo design`; for manual refinement it uses `isotopo studio` on the saved project. The optional [agent skill](/agent/MCP#agent-skill) gives terminal agents more workflow guidance. A client without local tools or filesystem access needs a local agent/runtime to perform this workflow.
+
+## Verify the connection
+
+1. Run `isotopo doctor` for executable launch and MCP tool discovery. This does not call a model.
+2. Check the server in the client's MCP panel and complete its normal approval prompts.
+3. Ask for a diagram, open the returned SVG, and confirm the editable project exists.
+4. Ask for one change; confirm the image and project update. [Continue in Studio](/quickstart#4-fine-tune-only-when-you-want-to).
+
+## Client configuration references
+
+These are version-specific client formats, checked against their official documentation: [Cursor](https://cursor.com/docs/context/mcp), [Gemini CLI](https://geminicli.com/docs/tools/mcp-server/), [Copilot / VS Code](https://code.visualstudio.com/docs/agents/reference/mcp-configuration), [OpenCode](https://opencode.ai/docs/mcp-servers/), [Kiro](https://kiro.dev/docs/mcp/configuration/), [Antigravity](https://antigravity.google/docs/mcp/), [Claude Desktop](https://modelcontextprotocol.io/docs/2026-07-28/develop/connect-local-servers), [Roo Code](https://docs.roocode.com/features/mcp/using-mcp-in-roo), [Cline](https://docs.cline.bot/mcp/mcp-overview), [Windsurf / Devin Local](https://docs.windsurf.com/windsurf/cascade/mcp).
+
+[简体中文](/zh/guides/agent-clients)
 
 ---
 
@@ -2970,164 +3036,13 @@ These are illustrative architectures and rendered snapshots. Confirm the relatio
 
 ---
 
-## Your first diagram with an AI agent
-Source: https://iso-topology.mintlify.site/getting-started/00-onboarding
-
-Connect an MCP client, generate an editable YAML diagram, and make your first change with structured feedback.
-
-Use your coding agent to create **User → API Gateway → Database**, then add a cache. You will finish with a YAML source and an SVG on the machine running the tools.
-
-<span id="set-up-the-toolchain" />
-
-Want to draw manually first? Follow the [local Studio quickstart](/quickstart). It requires no account or model API key. Use the steps below when you want to connect your own agent.
-
-For a no-Go installation, use the [native installer or npx package](/getting-started/01-install), then run `isotopo doctor`. For one-command client registration and Skill installation, see [MCP setup](/agent/MCP#install-and-check).
-
-## 1. Install the local tools
-
-Without Go, download and verify the [prebuilt CLI and MCP binaries](./01-install.md#prebuilt-cli-and-mcp-server-no-go-required), then add their directory to PATH.
-For the current documented source version, use Go 1.25 or later:
-
-```bash
-go install github.com/NexusFox88/iso-topology/cmd/isotopo@latest
-go install github.com/NexusFox88/iso-topology/cmd/isotopo-mcp@latest
-isotopo capabilities
-```
-
-The final command prints JSON. If a command is missing, fix your Go binary directory's `PATH` using [Installation](./01-install.md). These docs follow `main`; use a tested revision for repeatable builds.
-
-## 2. Connect your agent
-
-For Claude Code, register the stdio server:
-
-```bash
-claude mcp add isotopo -- isotopo-mcp
-```
-
-For Codex CLI, use `codex mcp add isotopo -- /absolute/path/to/isotopo-mcp`.
-Allow the local server's tool calls through the client's normal approval flow.
-
-For a client that accepts `mcpServers` configuration:
-
-```json
-{
-  "mcpServers": {
-    "isotopo": {"command": "isotopo-mcp"}
-  }
-}
-```
-
-Use the executable's absolute path if the client does not inherit your shell PATH. Restart or reload the client as required, then ask it to list the isotopo tools. You should see `iso_capabilities`, `iso_validate`, `iso_evaluate`, `iso_repair`, `iso_render`, `iso_snapshot`, and `iso_preview`.
-
-The engine runs locally. Your chosen AI client's handling of prompts and source files depends on that client. [MCP reference](../agent/MCP.md) describes tool arguments and failure behavior.
-
-<span id="how-to-ask-for-a-diagram" />
-
-## 3. Ask for your first diagram
-
-Copy this request:
-
-```text
-Use isotopo to draw User → API Gateway → Database in a light theme.
-Use YAML so the source supports repair and visual editing.
-Read iso_capabilities with section=quickstart before choosing fields.
-Validate the source and inspect any repairs before continuing. If layout
-feedback is needed, evaluate once and make at most two focused corrections.
-Render into ./diagrams/first-architecture. Keep the authored YAML
-as ./diagrams/first-architecture/input.yaml and return its path.
-If a snapshot rasterizer is available, inspect the PNG too.
-Report unresolved issues and the SVG path; do not call it checked
-unless you inspected the result.
-```
-
-The prompt above uses the compact capability response on current `main`. With the **v0.16.0 release or MCPB bundle**, omit `section=quickstart` and call `iso_capabilities` without arguments. Do not assume a tagged binary includes features described for `main`.
-
-The agent needs file-writing access to save `input.yaml`; MCP rendering also writes a source copy as `topology.yaml`. Explicitly choose an output directory so the result does not disappear into a temporary folder.
-
-If you want a known starting point, provide this [complete YAML](../assets/first-diagram.yaml). For a shell-only agent, the [CLI workflow](../agent/workflow.md) offers the same stages without MCP registration.
-
-<span id="where-results-live-how-to-iterate" />
-
-## 4. Make one change
-
-Ask:
-
-> Add a Cache node beside the API Gateway. Connect the gateway to it with a dashed line. Keep the existing node IDs and save the updated source in the same folder.
-
-The agent should edit the existing YAML, repeat the checks, and return the updated files. After `iso_repair`, subsequent calls must use its returned `dsl` rather than the earlier source.
-
-Warnings do not block SVG output. Keep requested components and relationships,
-and report remaining warnings instead of repeatedly optimizing a score.
-
-## 5. Inspect and continue in Studio
-
-```bash
-isotopo serve diagrams/first-architecture/input.yaml
-```
-
-Open the printed local URL. Change a label in the editor and confirm the canvas updates. **In serve mode, parseable nonempty source edits automatically save to the bound file.** Keep a copy or Git commit before experimenting. See [Studio](../guides/studio.md) for dragging, undo, and layout changes.
-
-To hand control back, ask your agent to reread that same file from disk,
-preserve your new label, existing IDs, relationships and comments, add one
-component, and validate/render the saved result. Do not pass an older source
-copy from before the Studio edit.
-
-## 6. Publish the latest edit
-
-Studio saves `input.yaml`, but it does not update the earlier exported SVG.
-Stop the server with Ctrl+C, or open another terminal in the project directory,
-and render the saved source again:
-
-```bash
-isotopo render diagrams/first-architecture/input.yaml ./diagrams/first-architecture
-```
-
-Open `diagrams/first-architecture/topology.svg` and confirm your last label change
-appears. Keep `input.yaml` as the source you edit; `topology.yaml` is the copy
-written by rendering. Do not alternate between these files as competing originals.
-
-When returning to the agent, ask it to read `input.yaml` from disk before editing.
-Its earlier conversation may contain a version from before your Studio changes.
-
-You are done when the exported SVG reflects your latest change and you can locate
-the source for the next edit. SVG is the static deliverable; YAML is the editable record.
-
-<span id="give-your-agent-the-documentation" />
-
-## Give the agent more context
-
-- [Documentation index](https://iso-topology.mintlify.site/llms.txt) helps it find the right page; [full text](https://iso-topology.mintlify.site/llms-full.txt) is available when needed.
-- [JSON Schema](../agent/schema/dsl.schema.json), [capabilities](../agent/CAPABILITIES.md), and [recipes](../agent/RECIPES.md) describe supported fields.
-- [Prompt template](../agent/PROMPT_TEMPLATE.md) and the [drawing skill](https://github.com/NexusFox88/iso-topology/tree/main/skills) capture the longer workflow.
-
-<span id="when-something-looks-wrong" />
-
-## If setup stalls
-
-| Symptom | Next check |
-| --- | --- |
-| Server not found | Configure the absolute `isotopo-mcp` executable path. |
-| Tools missing | Reload the client and inspect its MCP server error log. |
-| Repair rejects the input | Repair accepts YAML; D2 and JSON can still be rendered. |
-| Snapshot fails | Install a supported rasterizer, or inspect the SVG manually. |
-| Diagram is saved somewhere unexpected | Use an explicit `output_dir` on the server machine. |
-
-Continue with [the agent workflow](../agent/workflow.md) or [a worked example](../gallery.mdx).
-
-[简体中文](/zh/getting-started/00-onboarding)
-
-<link rel="alternate" hrefLang="en" href="https://iso-topology.mintlify.site/getting-started/00-onboarding" />
-<link rel="alternate" hrefLang="zh" href="https://iso-topology.mintlify.site/zh/getting-started/00-onboarding" />
-
----
-
 ## Installation
 Source: https://iso-topology.mintlify.site/getting-started/01-install
 
 Install the CLI, build from source, or add the Go library to your project.
 
 {/* distribution:start */}
-## Install the stable release — v0.22.1
+## Install the stable release — v0.23.0
 
 No Go toolchain or model API key is required. Choose the entry point for your workflow.
 
@@ -3141,7 +3056,7 @@ No Go toolchain or model API key is required. Choose the entry point for your wo
 ### macOS / Linux
 
 ```bash
-curl -fsSL https://github.com/NexusFox88/iso-topology/releases/download/v0.22.1/install.sh -o install-isotopo.sh
+curl -fsSL https://github.com/NexusFox88/iso-topology/releases/download/v0.23.0/install.sh -o install-isotopo.sh
 sh install-isotopo.sh
 export PATH="$HOME/.local/bin:$PATH"
 isotopo doctor
@@ -3153,7 +3068,7 @@ The installer detects your CPU, verifies the archive SHA-256, and installs both 
 ### Windows PowerShell
 
 ```powershell
-Invoke-WebRequest https://github.com/NexusFox88/iso-topology/releases/download/v0.22.1/install.ps1 -OutFile install-isotopo.ps1
+Invoke-WebRequest https://github.com/NexusFox88/iso-topology/releases/download/v0.23.0/install.ps1 -OutFile install-isotopo.ps1
 ./install-isotopo.ps1
 $env:Path = "$env:LOCALAPPDATA\iso-topology\bin;$env:Path"
 isotopo doctor
@@ -3167,7 +3082,7 @@ Use `-InstallDir` and `-Version` to customize. If your local policy blocks downl
 Requires Node 20+ and system tar. This npm package is a CLI/MCP launcher, not a frontend rendering SDK.
 
 ```bash
-npx --yes --package=https://github.com/NexusFox88/iso-topology/releases/download/v0.22.1/iso-topology-0.22.1.tgz isotopo studio
+npx --yes --package=https://github.com/NexusFox88/iso-topology/releases/download/v0.23.0/iso-topology-0.23.0.tgz isotopo studio
 ```
 
 The first run downloads the matching native engine and verifies SHA-256 values pinned in the package. Later runs reuse the verified cache, including offline. There is no postinstall script.
@@ -3182,7 +3097,7 @@ Upgrade: stop Studio and rerun the installer for the desired version; with npx, 
 
 ### Manual download
 
-[Download v0.22.1 native archives, checksums and MCPB](https://github.com/NexusFox88/iso-topology/releases/tag/v0.22.1).
+[Download v0.23.0 native archives, checksums and MCPB](https://github.com/NexusFox88/iso-topology/releases/tag/v0.23.0).
 
 macOS, Linux and Windows each have amd64 and arm64 builds. SVG needs no extra renderer; PNG needs an optional rasterizer.
 {/* distribution:end */}
@@ -5950,16 +5865,16 @@ For the remaining 20%, file an issue with:
 ## Editable architecture diagrams as code
 Source: https://iso-topology.mintlify.site/
 
-Create editable isometric and top-down architecture diagrams from D2, YAML or JSON. Try in your browser, use local Studio, or connect an agent.
+Describe your architecture to your coding agent. Get an editable diagram, keep revising it through conversation, and refine in local Studio.
 
 <div className="iso-home" data-home-path="/" lang="en">
   <section className="iso-hero" aria-labelledby="iso-home-title">
     <div className="iso-hero-copy">
       <p className="iso-eyebrow">OPEN-SOURCE ARCHITECTURE DIAGRAMS / APACHE-2.0</p>
-      <h1 id="iso-home-title">Architecture diagrams.<br />Editable source.</h1>
-      <p className="iso-description">iso-topology turns D2, YAML or JSON into isometric and top-down SVG. Draft with an agent, refine in Studio, and keep the editable source in your project.</p>
-      <div className="iso-actions"><a className="iso-primary" href="/quickstart">Start locally<span aria-hidden="true">↗</span></a><a className="iso-secondary" href="/gallery">Explore examples<span aria-hidden="true">→</span></a></div>
-      <p className="iso-proof">Local editing. No account. Your source to keep.</p>
+      <h1 id="iso-home-title">Describe your system.<br />Let your agent draw it.</h1>
+      <p className="iso-description">Get a diagram from a conversation. Ask for the next change without starting over. When you want a hands-on adjustment, open the same project in Studio.</p>
+      <div className="iso-actions"><a className="iso-primary" href="/quickstart">Connect your agent<span aria-hidden="true">↗</span></a><a className="iso-secondary" href="/gallery">Explore examples<span aria-hidden="true">→</span></a></div>
+      <p className="iso-proof">Your existing agent. Local rendering. An editable project.</p>
     </div>
     <div className="iso-hero-figure" role="group" aria-label="Architecture example">
 
@@ -5967,12 +5882,12 @@ Create editable isometric and top-down architecture diagrams from D2, YAML or JS
       <div className="iso-figure-caption"><span>product-workflow.yaml</span><a href="/assets/product-workflow.yaml">Download source ↓</a></div>
     </div>
   </section>
-  <div className="iso-format-strip"><span>FROM SOURCE TO DIAGRAM</span><span>D2 <span aria-hidden="true">/</span> YAML <span aria-hidden="true">/</span> JSON</span><span className="iso-strip-end">Local rendering · Isometric & top-down</span></div>
+  <div className="iso-format-strip"><span>DESCRIBE → SEE → REFINE</span><span>Natural language <span aria-hidden="true">/</span> Saved project</span><span className="iso-strip-end">Local rendering · Isometric & top-down</span></div>
   <section className="iso-section" aria-labelledby="iso-workflow-title">
     <div className="iso-section-heading"><p className="iso-eyebrow">WORKFLOW</p><h2 id="iso-workflow-title">One source. Every revision.</h2><p>A diagram that stays useful long after the first draft.</p></div>
     <div className="iso-workflow-grid">
-    <a className="iso-workflow-item" href="/guides/choose-format"><span className="iso-index">01</span><h3>Describe the system</h3><p>Start with relationships in D2, or control the details with YAML.</p><span className="iso-text-link">Choose a format <span aria-hidden="true">↗</span></span></a>
-    <a className="iso-workflow-item" href="/getting-started/00-onboarding"><span className="iso-index">02</span><h3>Refine together</h3><p>Let an agent inspect and revise through structured tools. Make the final adjustments in local Studio.</p><span className="iso-text-link">Connect an agent <span aria-hidden="true">↗</span></span></a>
+    <a className="iso-workflow-item" href="/quickstart"><span className="iso-index">01</span><h3>Describe the system</h3><p>Tell your agent what belongs in the diagram. It creates the source, renders it, and returns an image you can open.</p><span className="iso-text-link">Get your first diagram <span aria-hidden="true">↗</span></span></a>
+    <a className="iso-workflow-item" href="/getting-started/00-onboarding"><span className="iso-index">02</span><h3>Keep the conversation going</h3><p>Add a cache, rename a service, or change the emphasis. Your agent reads the saved project and updates the diagram.</p><span className="iso-text-link">Make the next change <span aria-hidden="true">↗</span></span></a>
     <a className="iso-workflow-item" href="/getting-started/05-publishing#keep-a-readme-diagram-current-with-ci"><span className="iso-index">03</span><h3>Keep it in the project</h3><p>Publish the SVG, commit the source, and start the next change from the current version.</p><span className="iso-text-link">See the CI workflow <span aria-hidden="true">↗</span></span></a>
     </div>
   </section>
@@ -5984,8 +5899,8 @@ Create editable isometric and top-down architecture diagrams from D2, YAML or JS
     <a className="iso-example" href="/examples/kubernetes-architecture"><div className="iso-example-image"><img src="/assets/kubernetes-request.svg" alt="Kubernetes: Request paths & ownership" loading="lazy" /></div><div><h3>Kubernetes<span aria-hidden="true">↗</span></h3><p>Request paths & ownership</p></div></a>
     </div>
   </section>
-  <section className="iso-reference"><div><p className="iso-eyebrow">FOR YOUR NEXT README</p><h2>Give your code a map.</h2><p>Start with a service template, make it yours, and take an SVG plus editable YAML into your repository.</p></div><div className="iso-reference-links"><a href="/getting-started/05-publishing">Create a README diagram <span>↗</span></a></div></section>
-  <section className="iso-reference"><div><p className="iso-eyebrow">New to iso-topology?</p><h2>Your app, explained.</h2><p>See how a small text file becomes an architecture diagram, then update it as the design changes.</p></div><div className="iso-reference-links"><a href="/articles/architecture-diagram-from-text">Make your first system map <span>↗</span></a></div></section>
+  <section className="iso-reference"><div><p className="iso-eyebrow">FOR YOUR NEXT README</p><h2>Give your code a map.</h2><p>Ask your agent for a diagram of your project. Keep the SVG in your README and the editable project beside your code.</p></div><div className="iso-reference-links"><a href="/getting-started/05-publishing">Create a README diagram <span>↗</span></a></div></section>
+  <section className="iso-reference"><div><p className="iso-eyebrow">New to iso-topology?</p><h2>Your app, explained.</h2><p>Describe the system once, see the result, and keep improving the same diagram.</p></div><div className="iso-reference-links"><a href="/articles/architecture-diagram-from-text">Make your first system map <span>↗</span></a></div></section>
   <section className="iso-reference"><div><p className="iso-eyebrow">Architecture field notes</p><h2>Choose how to tell the story.</h2><p>Compare the same architecture in Mermaid and an isometric view, or explore editable DuckDB, Databricks and Snowflake illustrations.</p></div><div className="iso-reference-links"><a href="/articles/mermaid-to-isometric-architecture-diagrams">Mermaid to isometric: three examples <span>↗</span></a><a href="/articles/editable-data-architecture">Explore data architecture illustrations <span>↗</span></a></div></section>
   <section className="iso-reference"><div><p className="iso-eyebrow">MAKE THE NEXT EDIT</p><h2>Keep the work you already did.</h2><p>Create a small service diagram with your agent, then add a cache without losing the source or your manual placement.</p></div><div className="iso-reference-links"><a href="/guides/ai-architecture-diagram-workflow">Create and revise a diagram <span>↗</span></a><a href="/guides/preserve-diagram-layout">Keep your layout <span>↗</span></a></div></section>
   <section className="iso-reference"><div><p className="iso-eyebrow">CLI & MCP</p><h2>Discover. Inspect. Revise.</h2><p>Schemas, located diagnostics and source-editing tools give agents a clear contract to work with.</p></div><div className="iso-reference-links"><a href="/agent/workflow">Agent workflow <span>↗</span></a><a href="/agent/MCP">MCP tool contracts <span>↗</span></a><a href="/llms.txt">Documentation index / llms.txt <span>↗</span></a></div></section>
@@ -5997,24 +5912,59 @@ Create editable isometric and top-down architecture diagrams from D2, YAML or JS
 
 ---
 
-## Create your first diagram locally
+## Describe it. See it. Keep refining.
 Source: https://iso-topology.mintlify.site/quickstart
 
-Install iso-topology, open a small example in local Studio, edit it, and export an image. No account or API key required.
+Connect your coding agent once. Describe an architecture, get a diagram, and keep improving it through conversation or local Studio.
 
-iso-topology draws architecture diagrams on your computer. You do not need an account, an API key, or a running application to draw one.
+**Tell your agent what to draw. iso-topology gives it the tools to create the diagram and keep it editable.** You do not need to write YAML, choose coordinates, or learn rendering commands.
 
-In this guide, you will open a sample website diagram in **Studio**, the local visual editor, change a name, and export an SVG. **Visitor**, **Website**, and **Content library** are objects in the example drawing; you do not need to set up those services.
+Use your existing **agent with local tool access**—Codex, Claude Code, Cursor, Gemini CLI, Copilot, or another harness. Your agent uses its existing model account; iso-topology has no separate AI account or API key. Normal client tool approvals still apply.
 
-## 1. Install
+## 1. Connect once
 
-Open a terminal in a new folder where you want to keep this example. Choose your operating system and run the commands below. Installation needs an internet connection; drawing and editing this example run locally afterward.
+After installing iso-topology, run **one command** for your client:
 
+<Tabs>
+  <Tab title="Codex">
+```bash
+isotopo setup codex
+```
+  </Tab>
+  <Tab title="Claude Code">
+```bash
+isotopo setup claude-code
+```
+  </Tab>
+  <Tab title="Cursor">
+```bash
+isotopo setup cursor
+```
+  </Tab>
+  <Tab title="Gemini CLI">
+```bash
+isotopo setup gemini
+```
+  </Tab>
+  <Tab title="Other / generic">
+```bash
+isotopo setup --list
+isotopo setup generic
+```
+The first command lists integrations; the second prints local stdio MCP configuration. Add a local MCP server in your client using the returned command and args. Keep the agent you already use.
+  </Tab>
+</Tabs>
+
+Automatic setup checks the renderer and registers an absolute executable path. Generic setup prints configuration for import. Start a **new agent session in your project folder**, check MCP status, and approve tools if asked. No separate skill installation is required.
+
+[All integrations and clients without MCP](/agent/clients): Copilot / VS Code, OpenCode, Kiro, Antigravity, Claude Desktop, Roo Code, Cline and Windsurf.
+
+<Accordion title="First time? Install iso-topology">
 {/* distribution:start */}
 <Tabs>
   <Tab title="macOS / Linux">
 ```bash
-curl -fsSL https://github.com/NexusFox88/iso-topology/releases/download/v0.22.1/install.sh -o install-isotopo.sh
+curl -fsSL https://github.com/NexusFox88/iso-topology/releases/download/v0.23.0/install.sh -o install-isotopo.sh
 sh install-isotopo.sh
 export PATH="$HOME/.local/bin:$PATH"
 isotopo version
@@ -6022,7 +5972,7 @@ isotopo version
   </Tab>
   <Tab title="Windows PowerShell">
 ```powershell
-Invoke-WebRequest https://github.com/NexusFox88/iso-topology/releases/download/v0.22.1/install.ps1 -OutFile install-isotopo.ps1
+Invoke-WebRequest https://github.com/NexusFox88/iso-topology/releases/download/v0.23.0/install.ps1 -OutFile install-isotopo.ps1
 ./install-isotopo.ps1
 $env:Path = "$env:LOCALAPPDATA\iso-topology\bin;$env:Path"
 isotopo version
@@ -6030,62 +5980,57 @@ isotopo version
   </Tab>
 </Tabs>
 {/* distribution:end */}
+Keep using this terminal, then run the setup command above. [Installation details and alternatives](/getting-started/01-install).
+</Accordion>
 
-The last command should print the installed version. Keep this terminal open for the next steps. The PATH setting applies to this terminal session; [Installation](/getting-started/01-install) explains permanent setup and other installation methods. If Windows blocks downloaded scripts, use the manual archive instructions on that page.
+## 2. Say what you want to see
 
-## 2. Save the example
+Paste this into your agent:
 
-In the same folder, create a plain-text file named **website.yaml** and paste this complete example. Make sure the filename is not `website.yaml.txt`. You can copy it as-is; you do not need to learn YAML before using the editor.
-
-```yaml website.yaml
-nodes:
-  scene:
-    shape: composite
-    layout: {mode: auto, gap: 2.5}
-    parts:
-      - {id: visitor, shape: rectangle, label: Visitor, geom: {w: 120, d: 90, h: 28}}
-      - {id: website, shape: rectangle, label: Website, geom: {w: 120, d: 90, h: 28}}
-      - {id: content, shape: cylinder, label: Content library, geom: {w: 90, d: 90, h: 50}}
-    connectors:
-      - {from: visitor, to: website, routing: orthogonal, arrow: triangle}
-      - {from: website, to: content, routing: orthogonal, arrow: triangle}
-
+```text
+Use isotopo to draw a document Q&A system: documents are imported,
+chunked and indexed. A user's question retrieves relevant content;
+a model produces an answer with citations. Show me the diagram
+and keep an editable project in this folder.
 ```
 
-## 3. Open local Studio
+The agent writes the source, renders the diagram, and returns an SVG preview or file link plus the saved project. Open the image to see the result. The model in this example is an object in the drawing—you do not need to deploy that system.
 
-In the terminal, run:
+**Your first result should be a picture you can open, not a YAML listing or an installation explanation.** If the client cannot display SVG inline, open its returned SVG link. Rendering the SVG does not require a PNG converter.
 
-```bash
-isotopo studio website.yaml
+## 3. Keep talking to the same diagram
+
+```text
+Add an answer cache and show where cache hits bypass retrieval.
+Keep the existing components and update the saved diagram.
 ```
 
-Open the **URL printed in the terminal** in your browser. The address starts with `http://localhost:`; this opens the editor running on your own computer. Keep the terminal running while you edit.
+The agent should read the current project, revise it and return the updated image. You can ask for different names, boundaries or emphasis the same way. Keep the editable project with your code so later changes start from the current version.
 
-You should see three connected objects: **Visitor → Website → Content library**. If the command cannot find the file, check that your terminal is in the folder containing `website.yaml`.
+## 4. Fine-tune only when you want to
 
-## 4. Change a name
+```text
+Open this diagram in local Studio so I can adjust it myself.
+```
 
-Click **Website** in the drawing. In **Properties**, change **Display name** to **My website** and press Enter. The label on the canvas should update immediately. You can also drag the node to reposition it; use Undo if you want to restore the earlier position.
+With terminal access, the agent starts Studio and gives you a `localhost` link. Drag nodes, edit labels or adjust connections there. Wait for **Auto-saved to file**. If the client cannot keep a server running, use the exact Studio command it returns.
 
-Accepted edits automatically save to `website.yaml`. Check that the header says **Auto-saved to file** before closing Studio. If saving fails, keep the editor open and use its retry action.
+After your manual change, tell the agent:
 
-## 5. Export and continue later
+```text
+Read the project saved by Studio again. Keep my name and position
+changes, then add an observability component and update the image.
+```
 
-Open **Export → SVG image** and save the downloaded image. Open it to check that it shows **My website**. This image can go into documentation, a presentation, or your README.
+The saved project is the handoff. Earlier chat text or an old SVG is not the latest source. Studio saves edits; export or ask your agent to render again when you need an updated image.
 
-Keep `website.yaml` too: it is the editable source. To continue another day, open a terminal in this folder and run `isotopo studio website.yaml` again. For a portable project with separate layout state, follow [the project workflow in the Studio guide](/guides/studio#keep-automatic-layout-through-edits).
+## If the first result does not appear
 
-Press **Ctrl+C** in the terminal when you are finished. This stops the local editor; your saved files remain. After another edit, export a new SVG—the previous image will not update itself.
+- **No isotopo tools:** start a new client session, check its MCP status and normal approval prompts, then run `isotopo doctor` if needed.
+- **Only prose or source:** ask “Use the connected isotopo tools to generate the image and return its file link.”
+- **A drawing warning:** have the agent explain and inspect it. A completed render does not certify the architecture or guarantee a flawless layout.
 
-## Next steps
-
-- [Use Studio's node, connection, and canvas controls](/guides/studio).
-- [Let an Agent create and revise diagrams](/getting-started/00-onboarding)—optional; this tutorial does not call a model.
-- [Write D2 and render from the command line](/guides/cli-quickstart).
-- [Explore architecture examples](/gallery).
-
-[简体中文](/zh/quickstart)
+[Other MCP clients](/agent/MCP) · [Studio controls](/guides/studio) · [Manual workflow](/guides/manual-quickstart) · [简体中文](/zh/quickstart)
 
 <link rel="alternate" hrefLang="en" href="https://iso-topology.mintlify.site/quickstart" />
 <link rel="alternate" hrefLang="zh" href="https://iso-topology.mintlify.site/zh/quickstart" />
@@ -9107,102 +9052,13 @@ Studio 会把接受的源码修改保存到绑定文件。修改后重新渲染�
 
 ---
 
-## 让 AI Agent 画第一张图
-Source: https://iso-topology.mintlify.site/zh/getting-started/00-onboarding
-
-通过 MCP 连接本地绘图引擎，让 Agent 生成、校验和修改可维护的 YAML 架构图。
-
-从 User → API Gateway → Database 开始，再添加一个缓存。你最终应得到可打开的 SVG，以及能继续修改的 YAML。
-
-无需 Go 的安装方式见[安装指南](/zh/getting-started/01-install)，安装后运行 `isotopo doctor`；客户端与 Skill 接入见 [MCP 配置](/agent/MCP#install-and-check)。
-
-## 1. 安装本地工具
-
-需要 Go 1.25 或更高版本：
-
-```bash
-go install github.com/NexusFox88/iso-topology/cmd/isotopo@latest
-go install github.com/NexusFox88/iso-topology/cmd/isotopo-mcp@latest
-isotopo capabilities
-```
-
-最后一条命令输出 JSON。找不到命令时，先检查[安装与 PATH](/zh/getting-started/01-install)。
-
-## 2. 连接客户端
-
-Claude Code 可运行：
-
-```bash
-claude mcp add isotopo -- isotopo-mcp
-```
-
-支持 `mcpServers` 的客户端可采用：
-
-```json
-{"mcpServers":{"isotopo":{"command":"isotopo-mcp"}}}
-```
-
-客户端没有继承 PATH 时，填写 `isotopo-mcp` 的绝对路径。重新加载客户端，确认它能看到七个 `iso_` 工具。工具运行在本地；所选 AI 客户端如何处理源码和提示词，取决于该客户端。
-
-## 3. 复制这条需求
-
-```text
-使用 isotopo 画 User → API Gateway → Database，采用浅色风格。
-请使用 YAML，先读取 iso_capabilities，再生成并校验源码。
-根据布局诊断决定是否需要 repair；如果修复，后续使用返回的 dsl。
-把输出放到 ./diagrams/first-architecture，并把作者源码保存为
-该目录的 input.yaml。返回源码与 SVG 路径。
-如果已安装快照工具，请检查 PNG；说明尚未解决的问题。
-没有实际检查图片时，不要宣称已完成视觉检查。
-```
-
-保存 `input.yaml` 需要 Agent 的文件写入能力；render 另会输出 `topology.yaml` 源码副本。显式指定目录，避免结果只存入临时目录。
-
-## 4. 提出修改
-
-> 在 API Gateway 旁边添加 Cache，用虚线连接。保留原来的节点 ID，更新同一份源文件并重新检查。
-
-自动修复只接受 YAML。D2 和 JSON 支持渲染，不应默认拥有相同的源码修复能力。
-
-## 5. 人工检查
-
-```bash
-isotopo serve diagrams/first-architecture/input.yaml
-```
-
-打开打印的 URL，确认图与修改正确。**serve 模式会自动保存可解析的非空源码。** 在实验性修改前保留副本或 Git 版本。
-
-## 6. 发布最新修改
-
-Studio 保存的是 `input.yaml`，不会更新之前导出的 SVG。按 Ctrl+C 停止服务器，或在项目目录另开终端，重新渲染：
-
-```bash
-isotopo render diagrams/first-architecture/input.yaml ./diagrams/first-architecture
-```
-
-打开 `diagrams/first-architecture/topology.svg`，确认最后一次标签修改已经包含在内。
-继续编辑时使用 `input.yaml`；`topology.yaml` 是渲染生成的源码副本，避免把两份文件交替当作原件。
-
-回到 Agent 时，要求它先从磁盘重新读取 `input.yaml`。聊天中的旧源码可能还没有包含你在 Studio 里的修改。
-
-完成标准：最新 SVG 包含最后一次修改，且你能找到下一次继续编辑的源文件。
-
-[Studio 使用与保存](/zh/guides/studio) · [完整工具参数（英文）](/agent/MCP) · [提供给 Agent 的文档索引](https://iso-topology.mintlify.site/llms.txt)
-
-[English](/getting-started/00-onboarding)
-
-<link rel="alternate" hrefLang="en" href="https://iso-topology.mintlify.site/getting-started/00-onboarding" />
-<link rel="alternate" hrefLang="zh" href="https://iso-topology.mintlify.site/zh/getting-started/00-onboarding" />
-
----
-
 ## 安装与版本选择
 Source: https://iso-topology.mintlify.site/zh/getting-started/01-install
 
 安装本地 CLI 和 MCP 服务，配置 Go 二进制路径，理解 main 与标签版本。
 
 {/* distribution:start */}
-## 安装稳定版 — v0.22.1
+## 安装稳定版 — v0.23.0
 
 无需 Go 或模型 API Key。选择与你当前工作流匹配的入口。
 
@@ -9216,7 +9072,7 @@ Source: https://iso-topology.mintlify.site/zh/getting-started/01-install
 ### macOS / Linux
 
 ```bash
-curl -fsSL https://github.com/NexusFox88/iso-topology/releases/download/v0.22.1/install.sh -o install-isotopo.sh
+curl -fsSL https://github.com/NexusFox88/iso-topology/releases/download/v0.23.0/install.sh -o install-isotopo.sh
 sh install-isotopo.sh
 export PATH="$HOME/.local/bin:$PATH"
 isotopo doctor
@@ -9228,7 +9084,7 @@ isotopo studio
 ### Windows PowerShell
 
 ```powershell
-Invoke-WebRequest https://github.com/NexusFox88/iso-topology/releases/download/v0.22.1/install.ps1 -OutFile install-isotopo.ps1
+Invoke-WebRequest https://github.com/NexusFox88/iso-topology/releases/download/v0.23.0/install.ps1 -OutFile install-isotopo.ps1
 ./install-isotopo.ps1
 $env:Path = "$env:LOCALAPPDATA\iso-topology\bin;$env:Path"
 isotopo doctor
@@ -9242,7 +9098,7 @@ isotopo studio
 需要 Node 20+ 和系统 tar。此 npm 包提供 CLI/MCP 启动器，不是前端渲染 SDK。
 
 ```bash
-npx --yes --package=https://github.com/NexusFox88/iso-topology/releases/download/v0.22.1/iso-topology-0.22.1.tgz isotopo studio
+npx --yes --package=https://github.com/NexusFox88/iso-topology/releases/download/v0.23.0/iso-topology-0.23.0.tgz isotopo studio
 ```
 
 首次运行下载同版本原生引擎，按包内固定的 SHA-256 校验；之后可离线复用缓存。无 postinstall 脚本。
@@ -9257,7 +9113,7 @@ npx --yes --package=https://github.com/NexusFox88/iso-topology/releases/download
 
 ### 手动下载
 
-[下载 v0.22.1 的原生包、校验文件与 MCPB](https://github.com/NexusFox88/iso-topology/releases/tag/v0.22.1).
+[下载 v0.23.0 的原生包、校验文件与 MCPB](https://github.com/NexusFox88/iso-topology/releases/tag/v0.23.0).
 
 macOS / Linux / Windows 均提供 amd64 与 arm64；SVG 无额外渲染依赖，PNG 需要可选光栅化工具。
 {/* distribution:end */}
@@ -9319,6 +9175,95 @@ Windows 可使用 `go build -o isotopo.exe ./cmd/isotopo`。记录提交以复�
 
 <link rel="alternate" hrefLang="en" href="https://iso-topology.mintlify.site/getting-started/01-install" />
 <link rel="alternate" hrefLang="zh" href="https://iso-topology.mintlify.site/zh/getting-started/01-install" />
+
+---
+
+## 沿用你正在使用的 Agent
+Source: https://iso-topology.mintlify.site/zh/guides/agent-clients
+
+常见 harness 一条命令接入，也提供不预设客户端的 stdio MCP 配置和纯命令行路径。
+
+先[安装 iso-topology](/zh/getting-started/01-install)，再接入现有 Agent。沿用它的模型账号；渲染器本身不要求模型 API Key。
+
+## 选择接入方式
+
+```bash
+isotopo setup --list
+```
+
+| Harness | 命令 | 执行内容 |
+| --- | --- | --- |
+| Codex | `isotopo setup codex` | 调用客户端 MCP 注册命令，用户级配置 |
+| Claude Code | `isotopo setup claude-code` | 调用客户端 MCP 注册命令，用户级配置 |
+| Cursor | `isotopo setup cursor` | 合并到 `~/.cursor/mcp.json` |
+| Gemini CLI | `isotopo setup gemini` | 调用 `gemini mcp add --scope user` |
+| GitHub Copilot CLI | `isotopo setup copilot` | 合并到 `$COPILOT_HOME/mcp-config.json`，未设置时用 `~/.copilot/mcp-config.json` |
+| VS Code / Copilot | `isotopo setup vscode` | 使用同一份 Copilot 原生配置；会话里选择 Copilot |
+| OpenCode v2 | `isotopo setup opencode` | 调用 `opencode mcp add --global`；v1 配置格式不同 |
+| Kiro | `isotopo setup kiro` | 合并到 `~/.kiro/settings/mcp.json` |
+| Antigravity CLI | `isotopo setup antigravity` | 调用 `agy mcp add` |
+| Claude Desktop | `isotopo setup claude-desktop` | 合并到当前系统的 `claude_desktop_config.json` |
+| Roo Code | `isotopo setup roo` | 合并到当前项目的 `.roo/mcp.json` |
+| Cline | `isotopo setup cline` | 输出配置，在 **MCP Servers → Configure → Configure MCP Servers** 导入 |
+| Windsurf / Devin Local | `isotopo setup windsurf` | 输出配置，在客户端 MCP 配置 / raw config 中合并 |
+
+自动接入先检查本地服务。直接修改配置文件时保留其他服务与字段、备份原文件；遇到已有不同的 isotopo 配置或带注释的 JSON 会保持原文件并提示手动合并。配置文件类型的客户端还可用 `--config PATH` 指定目标。不会修改模型账号，也不会自动批准全部工具。
+
+新开会话，确认 isotopo 工具可用，然后[直接描述第一张图](/zh/quickstart)。注册成功只说明本地连接配置完成；不等于模型已完成出图。Codex 已进行真实自然语言出图与续改验收；其余配置适配不代表所有客户端和版本均已完成模型端到端测试。
+
+## 先看配置，再决定如何导入
+
+```bash
+isotopo setup cursor --print
+```
+
+所有命名接入均支持 `--print`，只输出配置，不修改客户端。Cline 与 Windsurf 默认使用导入方式，因为活动配置位置可能随宿主、版本变化。OpenCode 输出针对 v2 的 `mcp.servers`；v1 应按对应版本文档，把同一个 local 服务对象放在 `mcp` 下。
+
+## 通用方式：不指定 harness
+
+```bash
+isotopo setup generic
+# 等价写法：
+isotopo setup --print
+```
+
+命令自动找到已安装的服务，打印包含绝对路径的配置。例如：
+
+```json
+{
+  "mcpServers": {
+    "isotopo": {
+      "command": "/absolute/path/to/isotopo-mcp",
+      "args": []
+    }
+  }
+}
+```
+
+使用你本机实际打印的路径。如果客户端使用表单，填 **transport = stdio**、**command = 该路径**，参数和环境变量留空。`mcpServers` 是常见配置外层，并非 MCP 协议规定；其他客户端按自己的格式导入。Windows 路径会自动进行 JSON 转义。
+
+进程由客户端启动，不需要另开后台服务或填写 URL。渲染器应安装在 Agent 实际运行的主机或容器上。仅支持远程 HTTP 连接的云端客户端不能直接启动本地 stdio 服务。
+
+## 不支持 MCP，也能用命令行
+
+Agent 只要能使用终端和读写本地文件，就可以调用同一套引擎。安装后告诉它：
+
+```text
+用已安装的 isotopo CLI 画知识库问答架构：文档导入、索引、检索，
+再生成带引用的回答。先读 isotopo capabilities 获取能力，
+由你创建和检查图源，给我看到图片，并保存可编辑项目以便后续修改。
+```
+
+Agent 用 `isotopo design` 创建项目；你想亲手调整时，用 `isotopo studio` 打开保存的项目。[可选 Skill](/agent/MCP#agent-skill) 提供更完整的工作流。没有本地工具或文件权限的客户端，需要配合本地 Agent 运行环境。
+
+## 确认价值已经交付
+
+1. `isotopo doctor` 检查本地可执行文件和 MCP 工具，不调用模型。
+2. 客户端 MCP 面板确认连接，按正常流程授权。
+3. 用自然语言要求出图，打开返回的 SVG，并确认项目已保存。
+4. 再要求一次修改，确认图片和项目同步更新。想亲手调时[转到 Studio](/zh/quickstart)。
+
+[官方配置依据与英文说明](/agent/clients#client-configuration-references)
 
 ---
 
@@ -10129,16 +10074,16 @@ validate 的退出码 0 表示无问题，2 表示警告，3 表示错误。rend
 ## 开源架构图工具，让 Agent 与你持续编辑
 Source: https://iso-topology.mintlify.site/zh
 
-将 D2、YAML 或 JSON 转为可编辑的等距与俯视架构图。在浏览器试用，连接 Agent，或使用本地 Studio。
+描述架构，让你现有的 Agent 出图并持续修改；想亲手调整时，在本地 Studio 打开同一个项目。
 
 <div className="iso-home" data-home-path="/zh" lang="zh">
   <section className="iso-hero" aria-labelledby="iso-home-title">
     <div className="iso-hero-copy">
       <p className="iso-eyebrow">开源架构图工具 / APACHE-2.0</p>
-      <h1 id="iso-home-title">架构图，<br />随代码演进。</h1>
-      <p className="iso-description">从 D2、YAML 或 JSON 到等距与俯视 SVG。让 Agent 起稿，在 Studio 中打磨，把可编辑图源留在项目里。</p>
-      <div className="iso-actions"><a className="iso-primary" href="/zh/quickstart">在本地开始<span aria-hidden="true">↗</span></a><a className="iso-secondary" href="/gallery">浏览示例<span aria-hidden="true">→</span></a></div>
-      <p className="iso-proof">本地编辑 · 无需账号 · 图源可带走</p>
+      <h1 id="iso-home-title">说出你的架构，<br />让 Agent 画出来。</h1>
+      <p className="iso-description">一句需求，看到架构图。接着对话修改，不必从头再来。想亲手调时，在 Studio 打开同一个项目。</p>
+      <div className="iso-actions"><a className="iso-primary" href="/zh/quickstart">接入你的 Agent<span aria-hidden="true">↗</span></a><a className="iso-secondary" href="/gallery">浏览示例<span aria-hidden="true">→</span></a></div>
+      <p className="iso-proof">沿用你的 Agent · 本地出图 · 项目可继续编辑</p>
     </div>
     <div className="iso-hero-figure" role="group" aria-label="Architecture example">
 
@@ -10146,12 +10091,12 @@ Source: https://iso-topology.mintlify.site/zh
       <div className="iso-figure-caption"><span>product-workflow.yaml</span><a href="/assets/product-workflow.yaml">下载图源 ↓</a></div>
     </div>
   </section>
-  <div className="iso-format-strip"><span>从图源到成图</span><span>D2 <span aria-hidden="true">/</span> YAML <span aria-hidden="true">/</span> JSON</span><span className="iso-strip-end">本地渲染 · 等距与俯视</span></div>
+  <div className="iso-format-strip"><span>描述需求 → 看到图 → 接着改</span><span>自然语言 <span aria-hidden="true">/</span> 可编辑项目</span><span className="iso-strip-end">本地渲染 · 等距与俯视</span></div>
   <section className="iso-section" aria-labelledby="iso-workflow-title">
     <div className="iso-section-heading"><p className="iso-eyebrow">工作流</p><h2 id="iso-workflow-title">一份图源，贯穿每次修改。</h2><p>让图与项目一起维护，而不是画完就结束。</p></div>
     <div className="iso-workflow-grid">
-    <a className="iso-workflow-item" href="/zh/guides/build"><span className="iso-index">01</span><h3>描述结构</h3><p>用简洁的 D2 定义关系，或用 YAML 精细控制布局与样式。</p><span className="iso-text-link">选择图源格式 <span aria-hidden="true">↗</span></span></a>
-    <a className="iso-workflow-item" href="/zh/getting-started/00-onboarding"><span className="iso-index">02</span><h3>一起修改</h3><p>Agent 通过结构化工具检查与修改。你在本地 Studio 中完成最后调整。</p><span className="iso-text-link">连接 Agent <span aria-hidden="true">↗</span></span></a>
+    <a className="iso-workflow-item" href="/zh/quickstart"><span className="iso-index">01</span><h3>描述结构</h3><p>说清图里有哪些组件、如何关联。Agent 负责图源与出图，返回可以直接打开的图片。</p><span className="iso-text-link">得到第一张图 <span aria-hidden="true">↗</span></span></a>
+    <a className="iso-workflow-item" href="/zh/getting-started/00-onboarding"><span className="iso-index">02</span><h3>接着说怎么改</h3><p>加缓存、改名称、突出关键路径。Agent 读取最新项目，沿着已有成果继续修改。</p><span className="iso-text-link">连接 Agent <span aria-hidden="true">↗</span></span></a>
     <a className="iso-workflow-item" href="/getting-started/05-publishing#keep-a-readme-diagram-current-with-ci"><span className="iso-index">03</span><h3>随代码演进</h3><p>将 SVG 放进文档，把图源交给 Git。架构变化时，从现有版本继续。</p><span className="iso-text-link">查看 CI 工作流 <span aria-hidden="true">↗</span></span></a>
     </div>
   </section>
@@ -10163,7 +10108,7 @@ Source: https://iso-topology.mintlify.site/zh
     <a className="iso-example" href="/examples/kubernetes-architecture"><div className="iso-example-image"><img src="/assets/kubernetes-request.svg" alt="Kubernetes: 请求路径与资源归属" loading="lazy" /></div><div><h3>Kubernetes<span aria-hidden="true">↗</span></h3><p>请求路径与资源归属</p></div></a>
     </div>
   </section>
-  <section className="iso-reference"><div><p className="iso-eyebrow">CLI 与 MCP</p><h2>Agent 能发现、检查，再修改。</h2><p>Schema、可定位诊断与源码编辑工具，让 Agent 在清晰的接口约定下工作。</p></div><div className="iso-reference-links"><a href="/agent/workflow">Agent 工作流 <span>↗</span></a><a href="/agent/MCP">七个 MCP 工具 <span>↗</span></a><a href="/llms.txt">文档索引 / llms.txt <span>↗</span></a></div></section>
+  <section className="iso-reference"><div><p className="iso-eyebrow">CLI 与 MCP</p><h2>Agent 能发现、检查，再修改。</h2><p>Schema、可定位诊断与源码编辑工具，让 Agent 在清晰的接口约定下工作。</p></div><div className="iso-reference-links"><a href="/agent/workflow">Agent 工作流 <span>↗</span></a><a href="/agent/MCP">MCP 工具 <span>↗</span></a><a href="/llms.txt">文档索引 / llms.txt <span>↗</span></a></div></section>
   <div className="iso-home-footer" role="contentinfo"><p>iso-topology <span>Apache-2.0</span></p><nav aria-label="产品资源"><a href="/zh/guides/open-source-architecture-diagram-tools">工具选型</a><a href="/zh/guides/architecture-diagrams-from-code">从代码到架构图</a><a href="/zh/guides/local-rendering-and-data">本地渲染与数据</a><a href="https://github.com/NexusFox88/iso-topology">GitHub ↗</a></nav><p className="iso-limits">SVG 在本地渲染；PNG 快照需要额外光栅化工具。Studio 为本地编辑器。 <a href="/concepts/features-and-limits">功能与边界 →</a></p></div>
 </div>
 
@@ -10172,24 +10117,59 @@ Source: https://iso-topology.mintlify.site/zh
 
 ---
 
-## 在本地画出第一张图
+## 说出架构，看见图，再接着改
 Source: https://iso-topology.mintlify.site/zh/quickstart
 
-安装 iso-topology，在本地 Studio 打开示例、修改名称并导出图片。无需账号或 API Key。
+一次接入你正在用的 Agent。用自然语言出图，继续对话修改，需要时打开本地 Studio 微调。
 
-iso-topology 在你的电脑上绘制架构图。画图无需注册账号、配置 API Key，也不需要先部署任何应用。
+**你描述想画什么，Agent 用 iso-topology 出图并保留可编辑项目。** 不用手写 YAML、计算坐标，也不用先学渲染命令。
 
-本教程带你在本地可视化编辑器 **Studio** 中打开一张网站示意图，修改名称并导出 SVG。图中的 **Visitor（访客）**、**Website（网站）**、**Content library（内容库）** 只是示例对象，不需要安装或搭建这些服务。
+沿用你已经在用、具备本地工具权限的 **Agent**：Codex、Claude Code、Cursor、Gemini CLI、Copilot，或其他 harness。沿用 Agent 现有的模型账号，iso-topology 不需要另一份 AI 账号或 API Key；客户端正常的工具授权仍需按提示完成。
 
-## 1. 安装
+## 1. 一次接入
 
-新建一个存放本次示例的文件夹，在这个文件夹中打开终端。选择你的操作系统，执行下面的命令。安装时需要联网；完成后，本例的绘图和编辑都在本地运行。
+安装 iso-topology 后，按你使用的客户端运行**一条命令**：
 
+<Tabs>
+  <Tab title="Codex">
+```bash
+isotopo setup codex
+```
+  </Tab>
+  <Tab title="Claude Code">
+```bash
+isotopo setup claude-code
+```
+  </Tab>
+  <Tab title="Cursor">
+```bash
+isotopo setup cursor
+```
+  </Tab>
+  <Tab title="Gemini CLI">
+```bash
+isotopo setup gemini
+```
+  </Tab>
+  <Tab title="其他 / 通用">
+```bash
+isotopo setup --list
+isotopo setup generic
+```
+第一条列出接入方式；第二条输出本机的通用 stdio MCP 配置。在你的客户端添加本地 MCP 服务，使用输出中的 command 与 args。无需更换 Agent。
+  </Tab>
+</Tabs>
+
+自动接入会检查渲染器并注册可执行文件的绝对路径；通用方式输出配置供你导入。在项目文件夹中**新开 Agent 会话**，检查 MCP 状态，按提示允许本地工具。无需额外安装 Skill。
+
+[所有接入方式与不支持 MCP 的 Agent](/zh/guides/agent-clients)：Copilot / VS Code、OpenCode、Kiro、Antigravity、Claude Desktop、Roo Code、Cline、Windsurf。
+
+<Accordion title="还没安装 iso-topology？展开安装命令">
 {/* distribution:start */}
 <Tabs>
   <Tab title="macOS / Linux">
 ```bash
-curl -fsSL https://github.com/NexusFox88/iso-topology/releases/download/v0.22.1/install.sh -o install-isotopo.sh
+curl -fsSL https://github.com/NexusFox88/iso-topology/releases/download/v0.23.0/install.sh -o install-isotopo.sh
 sh install-isotopo.sh
 export PATH="$HOME/.local/bin:$PATH"
 isotopo version
@@ -10197,7 +10177,7 @@ isotopo version
   </Tab>
   <Tab title="Windows PowerShell">
 ```powershell
-Invoke-WebRequest https://github.com/NexusFox88/iso-topology/releases/download/v0.22.1/install.ps1 -OutFile install-isotopo.ps1
+Invoke-WebRequest https://github.com/NexusFox88/iso-topology/releases/download/v0.23.0/install.ps1 -OutFile install-isotopo.ps1
 ./install-isotopo.ps1
 $env:Path = "$env:LOCALAPPDATA\iso-topology\bin;$env:Path"
 isotopo version
@@ -10205,62 +10185,56 @@ isotopo version
   </Tab>
 </Tabs>
 {/* distribution:end */}
+继续在这个终端执行上面的接入命令。[其他安装方式与说明](/zh/getting-started/01-install)。
+</Accordion>
 
-最后一条命令应打印安装版本。保留这个终端，继续下面的步骤。上述 PATH 设置只作用于当前终端；永久设置和其他安装方式见[安装文档](/zh/getting-started/01-install)。如果 Windows 策略阻止运行下载脚本，请按该页面的说明手动安装发行包。
+## 2. 说出你想看的图
 
-## 2. 保存示例文件
+把这句话发给 Agent：
 
-在同一个文件夹中新建纯文本文件 **website.yaml**，复制下面的完整内容。注意文件名不要变成 `website.yaml.txt`。直接复制即可，开始使用编辑器前不用先学习 YAML。
-
-```yaml website.yaml
-nodes:
-  scene:
-    shape: composite
-    layout: {mode: auto, gap: 2.5}
-    parts:
-      - {id: visitor, shape: rectangle, label: Visitor, geom: {w: 120, d: 90, h: 28}}
-      - {id: website, shape: rectangle, label: Website, geom: {w: 120, d: 90, h: 28}}
-      - {id: content, shape: cylinder, label: Content library, geom: {w: 90, d: 90, h: 50}}
-    connectors:
-      - {from: visitor, to: website, routing: orthogonal, arrow: triangle}
-      - {from: website, to: content, routing: orthogonal, arrow: triangle}
-
+```text
+用 isotopo 帮我画一张知识库问答架构图：文档导入、分块、向量索引；
+用户提问后检索相关内容，交给模型生成带引用的回答。
+把图和可编辑项目保存在当前目录，让我直接看到结果。
 ```
 
-## 3. 打开本地 Studio
+Agent 负责创建图源和绘图，并返回 SVG 预览或文件链接，以及保存的项目。打开图片就能看到结果。这里的模型、索引等都是画图对象，不需要你实际部署这些服务。
 
-回到终端，运行：
+**第一次交付应该是一张能打开的图，而不是一段 YAML 或安装说明。** 客户端不能直接显示 SVG 时，打开它返回的 SVG 文件链接即可；不需要为了看图再安装 PNG 转换器。
 
-```bash
-isotopo studio website.yaml
+## 3. 直接接着说怎么改
+
+```text
+加一个回答缓存，画清楚缓存命中时如何跳过检索。
+保留已有组件，更新刚才保存的图。
 ```
 
-在浏览器中打开**终端打印的 URL**。地址以 `http://localhost:` 开头，访问的是你电脑上运行的编辑器。编辑期间请保持终端运行。
+Agent 应读取当前项目、修改它，并交回更新后的图片。改名字、补边界、突出关键路径都可以这样说。把可编辑项目和代码放在一起，后续修改就从已有成果继续。
 
-画布中应出现三个相连的对象：**访客 → 网站 → 内容库**，对应英文名称 **Visitor、Website、Content library**。如果命令提示找不到文件，检查终端是否位于 `website.yaml` 所在文件夹。
+## 4. 想亲手调时，再打开 Studio
 
-## 4. 修改一个名称
+```text
+把这张图在本地 Studio 打开，我想自己微调一下。
+```
 
-点击图中的 **Website**。在 **Properties（属性）** 中，将 **Display name（显示名称）** 改为 **My website**，按 Enter。确认画布中的名称随即更新。也可以直接拖动节点调整位置；需要恢复时使用 Undo（撤销）。
+Agent 有终端权限时，会启动 Studio 并返回 `localhost` 链接。在里面拖节点、改名称、调整连线；完成后确认顶部显示 **Auto-saved to file（已自动保存）**。如果客户端不能保持服务运行，执行它返回的 Studio 命令即可。
 
-有效编辑会自动保存到 `website.yaml`。关闭前确认顶部显示 **Auto-saved to file（已自动保存到文件）**。如果保存失败，保持编辑器打开并使用重试操作。
+手动调整后，继续对 Agent 说：
 
-## 5. 导出图片，下次继续编辑
+```text
+重新读取 Studio 刚保存的项目。保留我改的名称和位置，
+再补一个可观测性组件，更新图片。
+```
 
-打开 **Export → SVG image（导出 → SVG 图片）**，保存下载的图片，再打开它确认包含 **My website**。这张图片可以放入文档、演示稿或 README。
+保存的项目是交接依据；旧对话中的图源或旧 SVG 不能代表最新修改。Studio 保存编辑后，需要重新导出或让 Agent 生成最新图片。
 
-同时保留 `website.yaml`，它是可继续编辑的源文件。下次在这个文件夹打开终端，再运行 `isotopo studio website.yaml` 即可。需要把源码和独立布局状态打包为便携项目时，按 [Studio 使用指南](/zh/guides/studio) 的项目工作流操作。
+## 没看到结果时
 
-结束后，在终端按 **Ctrl+C** 停止本地编辑器；保存的文件仍然保留。下次修改后需要重新导出 SVG，旧图片不会自动更新。
+- **找不到 isotopo 工具：**新开客户端会话，检查 MCP 状态及授权提示；需要时运行 `isotopo doctor`。
+- **只回复解释或源码：**告诉它“调用已连接的 isotopo 工具生成图片，并给我文件链接”。
+- **图里有诊断警告：**让 Agent 解释并检查。生成成功不等于架构语义正确或布局完美。
 
-## 接下来
-
-- [使用 Studio 的节点、连线和画布控件](/zh/guides/studio)。
-- [让 Agent 创建和修改图](/zh/getting-started/00-onboarding)：可选步骤，本教程不调用模型。
-- [编写 D2 并从命令行出图](/zh/guides/cli-quickstart)。
-- [查看架构图示例（英文）](/gallery)。
-
-[English](/quickstart)
+[其他 MCP 客户端](/agent/MCP) · [Studio 控件说明](/zh/guides/studio) · [手动编辑流程](/zh/guides/manual-quickstart) · [English](/quickstart)
 
 <link rel="alternate" hrefLang="en" href="https://iso-topology.mintlify.site/quickstart" />
 <link rel="alternate" hrefLang="zh" href="https://iso-topology.mintlify.site/zh/quickstart" />

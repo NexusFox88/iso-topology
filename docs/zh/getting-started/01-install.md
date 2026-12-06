@@ -5,7 +5,7 @@ description: "\u5b89\u88c5\u672c\u5730 CLI \u548c MCP \u670d\u52a1\uff0c\u914d\u
 ---
 
 {/* distribution:start */}
-## 安装稳定版 — v0.22.1
+## 安装稳定版 — v0.23.0
 
 无需 Go 或模型 API Key。选择与你当前工作流匹配的入口。
 
@@ -19,7 +19,7 @@ description: "\u5b89\u88c5\u672c\u5730 CLI \u548c MCP \u670d\u52a1\uff0c\u914d\u
 ### macOS / Linux
 
 ```bash
-curl -fsSL https://github.com/NexusFox88/iso-topology/releases/download/v0.22.1/install.sh -o install-isotopo.sh
+curl -fsSL https://github.com/NexusFox88/iso-topology/releases/download/v0.23.0/install.sh -o install-isotopo.sh
 sh install-isotopo.sh
 export PATH="$HOME/.local/bin:$PATH"
 isotopo doctor
@@ -31,7 +31,7 @@ isotopo studio
 ### Windows PowerShell
 
 ```powershell
-Invoke-WebRequest https://github.com/NexusFox88/iso-topology/releases/download/v0.22.1/install.ps1 -OutFile install-isotopo.ps1
+Invoke-WebRequest https://github.com/NexusFox88/iso-topology/releases/download/v0.23.0/install.ps1 -OutFile install-isotopo.ps1
 ./install-isotopo.ps1
 $env:Path = "$env:LOCALAPPDATA\iso-topology\bin;$env:Path"
 isotopo doctor
@@ -45,7 +45,7 @@ isotopo studio
 需要 Node 20+ 和系统 tar。此 npm 包提供 CLI/MCP 启动器，不是前端渲染 SDK。
 
 ```bash
-npx --yes --package=https://github.com/NexusFox88/iso-topology/releases/download/v0.22.1/iso-topology-0.22.1.tgz isotopo studio
+npx --yes --package=https://github.com/NexusFox88/iso-topology/releases/download/v0.23.0/iso-topology-0.23.0.tgz isotopo studio
 ```
 
 首次运行下载同版本原生引擎，按包内固定的 SHA-256 校验；之后可离线复用缓存。无 postinstall 脚本。
@@ -60,7 +60,7 @@ npx --yes --package=https://github.com/NexusFox88/iso-topology/releases/download
 
 ### 手动下载
 
-[下载 v0.22.1 的原生包、校验文件与 MCPB](https://github.com/NexusFox88/iso-topology/releases/tag/v0.22.1).
+[下载 v0.23.0 的原生包、校验文件与 MCPB](https://github.com/NexusFox88/iso-topology/releases/tag/v0.23.0).
 
 macOS / Linux / Windows 均提供 amd64 与 arm64；SVG 无额外渲染依赖，PNG 需要可选光栅化工具。
 {/* distribution:end */}

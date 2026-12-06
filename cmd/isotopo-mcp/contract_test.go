@@ -2,6 +2,7 @@ package main
 
 import (
 	"reflect"
+	"strings"
 	"testing"
 )
 
@@ -19,4 +20,20 @@ func TestRepairSchemaAdvertisesOnlySupportedFormat(t *testing.T) {
 		return
 	}
 	t.Fatal("iso_repair is missing from tools/list")
+}
+
+func TestInitializationIncludesAgentHandoff(t *testing.T) {
+	result, err := dispatch(&rpcRequest{Method: "initialize"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	instructions, ok := result.(map[string]any)["instructions"].(string)
+	if !ok {
+		t.Fatal("missing MCP initialization instructions")
+	}
+	for _, part := range []string{"iso_design", "project.isotopo.json", "layout_state", "reread", "clickable file link", "Studio"} {
+		if !strings.Contains(instructions, part) {
+			t.Errorf("missing handoff requirement: %s", part)
+		}
+	}
 }

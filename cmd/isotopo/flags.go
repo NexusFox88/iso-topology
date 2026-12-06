@@ -83,6 +83,8 @@ func parseFlags(argv []string) ([]string, error) {
 func usage() {
 	fmt.Fprintln(os.Stderr, `usage:
   isotopo studio [file.yaml|file.d2|project.isotopo.json]
+  isotopo setup <client> [--print] [--config PATH]
+  isotopo setup --list
   isotopo doctor
   isotopo version
   isotopo design [--state layout-state.json] [--width 960] [--reflow] <input.yaml|input.d2|-> <output-dir>

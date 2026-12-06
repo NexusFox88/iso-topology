@@ -1,7 +1,7 @@
 ---
 title: "Editable architecture diagrams as code"
 sidebarTitle: "Overview"
-description: "Create editable isometric and top-down architecture diagrams from D2, YAML or JSON. Try in your browser, use local Studio, or connect an agent."
+description: "Describe your architecture to your coding agent. Get an editable diagram, keep revising it through conversation, and refine in local Studio."
 mode: "custom"
 ---
 
@@ -9,10 +9,10 @@ mode: "custom"
   <section className="iso-hero" aria-labelledby="iso-home-title">
     <div className="iso-hero-copy">
       <p className="iso-eyebrow">OPEN-SOURCE ARCHITECTURE DIAGRAMS / APACHE-2.0</p>
-      <h1 id="iso-home-title">Architecture diagrams.<br />Editable source.</h1>
-      <p className="iso-description">iso-topology turns D2, YAML or JSON into isometric and top-down SVG. Draft with an agent, refine in Studio, and keep the editable source in your project.</p>
-      <div className="iso-actions"><a className="iso-primary" href="/quickstart">Start locally<span aria-hidden="true">↗</span></a><a className="iso-secondary" href="/gallery">Explore examples<span aria-hidden="true">→</span></a></div>
-      <p className="iso-proof">Local editing. No account. Your source to keep.</p>
+      <h1 id="iso-home-title">Describe your system.<br />Let your agent draw it.</h1>
+      <p className="iso-description">Get a diagram from a conversation. Ask for the next change without starting over. When you want a hands-on adjustment, open the same project in Studio.</p>
+      <div className="iso-actions"><a className="iso-primary" href="/quickstart">Connect your agent<span aria-hidden="true">↗</span></a><a className="iso-secondary" href="/gallery">Explore examples<span aria-hidden="true">→</span></a></div>
+      <p className="iso-proof">Your existing agent. Local rendering. An editable project.</p>
     </div>
     <div className="iso-hero-figure" role="group" aria-label="Architecture example">
 
@@ -20,12 +20,12 @@ mode: "custom"
       <div className="iso-figure-caption"><span>product-workflow.yaml</span><a href="/assets/product-workflow.yaml">Download source ↓</a></div>
     </div>
   </section>
-  <div className="iso-format-strip"><span>FROM SOURCE TO DIAGRAM</span><span>D2 <span aria-hidden="true">/</span> YAML <span aria-hidden="true">/</span> JSON</span><span className="iso-strip-end">Local rendering · Isometric & top-down</span></div>
+  <div className="iso-format-strip"><span>DESCRIBE → SEE → REFINE</span><span>Natural language <span aria-hidden="true">/</span> Saved project</span><span className="iso-strip-end">Local rendering · Isometric & top-down</span></div>
   <section className="iso-section" aria-labelledby="iso-workflow-title">
     <div className="iso-section-heading"><p className="iso-eyebrow">WORKFLOW</p><h2 id="iso-workflow-title">One source. Every revision.</h2><p>A diagram that stays useful long after the first draft.</p></div>
     <div className="iso-workflow-grid">
-    <a className="iso-workflow-item" href="/guides/choose-format"><span className="iso-index">01</span><h3>Describe the system</h3><p>Start with relationships in D2, or control the details with YAML.</p><span className="iso-text-link">Choose a format <span aria-hidden="true">↗</span></span></a>
-    <a className="iso-workflow-item" href="/getting-started/00-onboarding"><span className="iso-index">02</span><h3>Refine together</h3><p>Let an agent inspect and revise through structured tools. Make the final adjustments in local Studio.</p><span className="iso-text-link">Connect an agent <span aria-hidden="true">↗</span></span></a>
+    <a className="iso-workflow-item" href="/quickstart"><span className="iso-index">01</span><h3>Describe the system</h3><p>Tell your agent what belongs in the diagram. It creates the source, renders it, and returns an image you can open.</p><span className="iso-text-link">Get your first diagram <span aria-hidden="true">↗</span></span></a>
+    <a className="iso-workflow-item" href="/getting-started/00-onboarding"><span className="iso-index">02</span><h3>Keep the conversation going</h3><p>Add a cache, rename a service, or change the emphasis. Your agent reads the saved project and updates the diagram.</p><span className="iso-text-link">Make the next change <span aria-hidden="true">↗</span></span></a>
     <a className="iso-workflow-item" href="/getting-started/05-publishing#keep-a-readme-diagram-current-with-ci"><span className="iso-index">03</span><h3>Keep it in the project</h3><p>Publish the SVG, commit the source, and start the next change from the current version.</p><span className="iso-text-link">See the CI workflow <span aria-hidden="true">↗</span></span></a>
     </div>
   </section>
@@ -37,8 +37,8 @@ mode: "custom"
     <a className="iso-example" href="/examples/kubernetes-architecture"><div className="iso-example-image"><img src="/assets/kubernetes-request.svg" alt="Kubernetes: Request paths & ownership" loading="lazy" /></div><div><h3>Kubernetes<span aria-hidden="true">↗</span></h3><p>Request paths & ownership</p></div></a>
     </div>
   </section>
-  <section className="iso-reference"><div><p className="iso-eyebrow">FOR YOUR NEXT README</p><h2>Give your code a map.</h2><p>Start with a service template, make it yours, and take an SVG plus editable YAML into your repository.</p></div><div className="iso-reference-links"><a href="/getting-started/05-publishing">Create a README diagram <span>↗</span></a></div></section>
-  <section className="iso-reference"><div><p className="iso-eyebrow">New to iso-topology?</p><h2>Your app, explained.</h2><p>See how a small text file becomes an architecture diagram, then update it as the design changes.</p></div><div className="iso-reference-links"><a href="/articles/architecture-diagram-from-text">Make your first system map <span>↗</span></a></div></section>
+  <section className="iso-reference"><div><p className="iso-eyebrow">FOR YOUR NEXT README</p><h2>Give your code a map.</h2><p>Ask your agent for a diagram of your project. Keep the SVG in your README and the editable project beside your code.</p></div><div className="iso-reference-links"><a href="/getting-started/05-publishing">Create a README diagram <span>↗</span></a></div></section>
+  <section className="iso-reference"><div><p className="iso-eyebrow">New to iso-topology?</p><h2>Your app, explained.</h2><p>Describe the system once, see the result, and keep improving the same diagram.</p></div><div className="iso-reference-links"><a href="/articles/architecture-diagram-from-text">Make your first system map <span>↗</span></a></div></section>
   <section className="iso-reference"><div><p className="iso-eyebrow">Architecture field notes</p><h2>Choose how to tell the story.</h2><p>Compare the same architecture in Mermaid and an isometric view, or explore editable DuckDB, Databricks and Snowflake illustrations.</p></div><div className="iso-reference-links"><a href="/articles/mermaid-to-isometric-architecture-diagrams">Mermaid to isometric: three examples <span>↗</span></a><a href="/articles/editable-data-architecture">Explore data architecture illustrations <span>↗</span></a></div></section>
   <section className="iso-reference"><div><p className="iso-eyebrow">MAKE THE NEXT EDIT</p><h2>Keep the work you already did.</h2><p>Create a small service diagram with your agent, then add a cache without losing the source or your manual placement.</p></div><div className="iso-reference-links"><a href="/guides/ai-architecture-diagram-workflow">Create and revise a diagram <span>↗</span></a><a href="/guides/preserve-diagram-layout">Keep your layout <span>↗</span></a></div></section>
   <section className="iso-reference"><div><p className="iso-eyebrow">CLI & MCP</p><h2>Discover. Inspect. Revise.</h2><p>Schemas, located diagnostics and source-editing tools give agents a clear contract to work with.</p></div><div className="iso-reference-links"><a href="/agent/workflow">Agent workflow <span>↗</span></a><a href="/agent/MCP">MCP tool contracts <span>↗</span></a><a href="/llms.txt">Documentation index / llms.txt <span>↗</span></a></div></section>

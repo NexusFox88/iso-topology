@@ -19,6 +19,9 @@
     <loc>https://iso-topology.mintlify.site/agent/SAMPLES</loc>
   </url>
   <url>
+    <loc>https://iso-topology.mintlify.site/agent/clients</loc>
+  </url>
+  <url>
     <loc>https://iso-topology.mintlify.site/agent/evaluation</loc>
   </url>
   <url>
@@ -62,9 +65,6 @@
   </url>
   <url>
     <loc>https://iso-topology.mintlify.site/gallery</loc>
-  </url>
-  <url>
-    <loc>https://iso-topology.mintlify.site/getting-started/00-onboarding</loc>
   </url>
   <url>
     <loc>https://iso-topology.mintlify.site/getting-started/01-install</loc>
@@ -178,10 +178,10 @@
     <loc>https://iso-topology.mintlify.site/zh/examples/kubernetes-architecture</loc>
   </url>
   <url>
-    <loc>https://iso-topology.mintlify.site/zh/getting-started/00-onboarding</loc>
+    <loc>https://iso-topology.mintlify.site/zh/getting-started/01-install</loc>
   </url>
   <url>
-    <loc>https://iso-topology.mintlify.site/zh/getting-started/01-install</loc>
+    <loc>https://iso-topology.mintlify.site/zh/guides/agent-clients</loc>
   </url>
   <url>
     <loc>https://iso-topology.mintlify.site/zh/guides/architecture-diagrams-from-code</loc>
