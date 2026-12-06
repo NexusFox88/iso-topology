@@ -136,11 +136,12 @@ see a rendered diagram, then iterate on the saved project. Quickstart, README an
 homepage must not require users to author YAML or learn rendering internals before
 the first result. First-time installation commands must be visible before setup
 commands; do not hide required installation in a collapsed section or assume it
-has already happened. Assume first-time readers have no AI assistant installed and
-do not know terminals or project folders: explain client installation/sign-in, where
-to paste each command or prompt, and the visible success result. Prefer a complete
-request the agent can execute through installation and drawing, with manual setup
-available as an explicit alternative. The agent authors/checks source; Studio is optional refinement.
+has already happened. Quickstart assumes readers already have a coding agent;
+do not repeat assistant installation, account signup, or login instructions.
+Make both iso-topology installation routes visible at the start: a complete request
+for the agent to install and draw, and an explicit manual installation/setup path.
+Explain where to paste commands or prompts and what successful output looks like.
+The agent authors/checks source; Studio is optional refinement.
 Verify this with real client tool calls and source/state handoff, not only install
 smoke tests. Maintained docs must not depend on the hosted GitHub Pages editor.
 
