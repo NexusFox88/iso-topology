@@ -134,7 +134,13 @@ smoke tests remain useful but do not establish visual quality.
 The primary promise is saving user time: install/connect, describe the architecture,
 see a rendered diagram, then iterate on the saved project. Quickstart, README and
 homepage must not require users to author YAML or learn rendering internals before
-the first result. The agent authors/checks source; Studio is optional refinement.
+the first result. First-time installation commands must be visible before setup
+commands; do not hide required installation in a collapsed section or assume it
+has already happened. Assume first-time readers have no AI assistant installed and
+do not know terminals or project folders: explain client installation/sign-in, where
+to paste each command or prompt, and the visible success result. Prefer a complete
+request the agent can execute through installation and drawing, with manual setup
+available as an explicit alternative. The agent authors/checks source; Studio is optional refinement.
 Verify this with real client tool calls and source/state handoff, not only install
 smoke tests. Maintained docs must not depend on the hosted GitHub Pages editor.
 

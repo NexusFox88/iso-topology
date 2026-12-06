@@ -1,22 +1,122 @@
 ---
-title: "Describe it. See it. Keep refining."
+title: "Your first diagram, from a fresh start"
 sidebarTitle: "Quickstart"
-description: "Connect your coding agent once. Describe an architecture, get a diagram, and keep improving it through conversation or local Studio."
+description: "Nothing installed yet? Start with a local AI assistant, ask it to install iso-topology and draw your architecture, then keep refining the same diagram."
 ---
 
-**Tell your agent what to draw. iso-topology gives it the tools to create the diagram and keep it editable.** You do not need to write YAML, choose coordinates, or learn rendering commands.
+**Describe what you want to draw. Get a picture you can open and keep editing.** This guide starts with no iso-topology or AI coding tools installed. You do not need to know programming, YAML, or terminal commands.
 
-Use your existing **agent with local tool access**—Codex, Claude Code, Cursor, Gemini CLI, Copilot, or another harness. Your agent uses its existing model account; iso-topology has no separate AI account or API key. Normal client tool approvals still apply.
+You will use an **AI assistant** to do the work on your computer. **iso-topology** is the drawing tool it installs and uses. **Studio** is the visual editor you can open later to make adjustments yourself.
 
-## 1. Connect once
+## 1. Open an AI assistant on your computer
 
-After installing iso-topology, run **one command** for your client:
+Already use a local assistant that can run commands and save files? [Go to your first request](#2-say-what-you-want-to-see).
+
+1. **Download one assistant.** For example, follow the [ChatGPT desktop installation guide](https://learn.chatgpt.com/docs/quickstart) and choose **Codex** in the app, or [download Cursor](https://cursor.com/download) and use its **Agent** view. Choose the download for your operating system; you only need one assistant. [Other assistants with local command access](/agent/clients) work too.
+2. **Install, open, and sign in.** Create an account if you do not have one. The assistant's own account, usage limits and subscription rules apply. iso-topology is open source and does not require another AI account or API key.
+3. **Create a folder for your diagrams.** In Finder on macOS or File Explorer on Windows, create a folder called `iso-diagrams` somewhere easy to find, such as Documents. On Linux, use your file manager. This is an ordinary folder; no code project or Git repository is needed.
+4. **Open that folder in the assistant.** Choose it as the local project or working folder, then start a chat with local file and command access. In Codex, use a regular local project chat; in Cursor, use the [Agent view](https://cursor.com/docs/get-started/quickstart).
+
+**Ready:** you can see the assistant's message box with your folder selected. Paste the next request into that message box.
+
+## 2. Say what you want to see
+
+Copy this whole request into the **AI assistant's chat** and send it:
+
+```text
+Install iso-topology on this computer and use it to draw a document
+Q&A system: import documents, chunk and index them; retrieve relevant
+content for a user's question and produce an answer with citations.
+Official installation guide:
+https://iso-topology.mintlify.site/getting-started/01-install
+Complete the installation checks, draw and inspect the result, and
+save the image and editable project in this folder. Give me an image
+link I can open. Do not stop at installation instructions or source code.
+```
+
+The assistant downloads the official tool, runs the installation checks, writes the diagram source, and renders the image. Follow its normal approval prompts for downloads, local commands and file changes. The components in the example are drawing subjects; you do not need to deploy a Q&A service.
+
+**Success:** the reply contains an image or an image link, plus a saved editable project. Click the image link. If an SVG does not preview in your assistant, open that file in your web browser. The project file keeps the diagram editable; you do not need to edit its contents yourself.
+
+If the assistant only explains what to do, reply: **“Please run the local tools and finish creating the image for me.”** If it has no local tool access, return to step 1 and open a local project chat.
+
+This first diagram can use the command-line tool directly. You do not have to configure MCP first. For explicit tool registration, or if you prefer to install yourself, use the [manual installation and Agent setup](#first-time-install-iso-topology) below.
+
+## 3. Keep talking to the same diagram
+
+Send this in the **same chat**:
+
+```text
+Add an answer cache and show where cache hits bypass retrieval.
+Keep the existing components and update the saved diagram.
+```
+
+**Success:** you receive an updated picture and project, with the new cache added. You can ask for different names, boundaries or emphasis the same way. Keep the `iso-diagrams` folder; it holds the work you will continue later.
+
+## 4. Fine-tune only when you want to
+
+```text
+Open this diagram in local Studio so I can adjust it myself.
+```
+
+The assistant should return a link starting with `http://127.0.0.1:`. Open it on the same computer: this is your local editor. Drag nodes, edit names or adjust connections. Wait for **Auto-saved to file** before returning to the assistant.
+
+Then say:
+
+```text
+Read the project saved by Studio again. Keep my name and position
+changes, then add an observability component and update the image.
+```
+
+The assistant should use your saved changes. To end the editing session, ask it to stop the Studio service it started; closing the browser tab alone does not stop that service.
+
+<span id="first-time-install-iso-topology" style={{ display: "block", scrollMarginTop: "152px" }} />
+
+## Manual installation and Agent setup
+
+Use this route if you want to install the tool yourself. If the assistant already installed it and returned a diagram, you can skip to [connecting your agent](#connect-your-agent).
+
+A **terminal** is the app where you paste commands for your computer to run:
+
+- **macOS:** press `Command + Space`, type `Terminal`, and press Return.
+- **Windows:** open Start, type `PowerShell`, and open Windows PowerShell.
+- **Linux:** open the Terminal app from your applications menu.
+
+Choose your operating system below. Copy the commands into that terminal and run them in order. These are terminal commands; the drawing requests above go in the assistant's chat.
+
+{/* distribution:start */}
+<Tabs>
+  <Tab title="macOS / Linux">
+```bash
+curl -fsSL https://github.com/NexusFox88/iso-topology/releases/download/v0.23.0/install.sh -o install-isotopo.sh
+sh install-isotopo.sh
+export PATH="$HOME/.local/bin:$PATH"
+isotopo version
+```
+  </Tab>
+  <Tab title="Windows PowerShell">
+```powershell
+Invoke-WebRequest https://github.com/NexusFox88/iso-topology/releases/download/v0.23.0/install.ps1 -OutFile install-isotopo.ps1
+./install-isotopo.ps1
+$env:Path = "$env:LOCALAPPDATA\iso-topology\bin;$env:Path"
+isotopo version
+```
+  </Tab>
+</Tabs>
+{/* distribution:end */}
+
+**Success:** the last command prints the installed version, such as `isotopo 0.23.0`. Keep this terminal open. [Other installation methods](/getting-started/01-install).
+
+### Connect your agent
+
+Choose the assistant you installed in step 1 and run its setup command in the **same terminal**:
 
 <Tabs>
-  <Tab title="Codex">
+  <Tab title="Codex CLI">
 ```bash
 isotopo setup codex
 ```
+This command requires Codex CLI. If you only installed the desktop app, use Other / generic and ask your assistant to add the printed configuration to its local MCP settings.
   </Tab>
   <Tab title="Claude Code">
 ```bash
@@ -42,82 +142,21 @@ The first command lists integrations; the second prints local stdio MCP configur
   </Tab>
 </Tabs>
 
-Automatic setup checks the renderer and registers an absolute executable path. Generic setup prints configuration for import. Start a **new agent session in your project folder**, check MCP status, and approve tools if asked. No separate skill installation is required.
+Automatic setup checks the renderer and registers its installed location. Generic setup prints configuration to import in your client's local MCP settings. MCP is the connection that lets the assistant discover iso-topology's drawing tools; you do not need to learn the protocol.
 
-[All integrations and clients without MCP](/agent/clients): Copilot / VS Code, OpenCode, Kiro, Antigravity, Claude Desktop, Roo Code, Cline and Windsurf.
+Start a **new chat in the same diagram folder** and send the request in step 2. Complete normal tool approvals if asked. No separate Skill installation is required. [All integrations, configuration steps and clients without MCP](/agent/clients).
 
-<Accordion title="First time? Install iso-topology">
-{/* distribution:start */}
-<Tabs>
-  <Tab title="macOS / Linux">
-```bash
-curl -fsSL https://github.com/NexusFox88/iso-topology/releases/download/v0.23.0/install.sh -o install-isotopo.sh
-sh install-isotopo.sh
-export PATH="$HOME/.local/bin:$PATH"
-isotopo version
-```
-  </Tab>
-  <Tab title="Windows PowerShell">
-```powershell
-Invoke-WebRequest https://github.com/NexusFox88/iso-topology/releases/download/v0.23.0/install.ps1 -OutFile install-isotopo.ps1
-./install-isotopo.ps1
-$env:Path = "$env:LOCALAPPDATA\iso-topology\bin;$env:Path"
-isotopo version
-```
-  </Tab>
-</Tabs>
-{/* distribution:end */}
-Keep using this terminal, then run the setup command above. [Installation details and alternatives](/getting-started/01-install).
-</Accordion>
+## If you get stuck
 
-## 2. Say what you want to see
+| What you see | What to do |
+| --- | --- |
+| A login, subscription or usage-limit message | Complete the assistant's account setup; iso-topology does not provide model access. |
+| `isotopo` or a client command is not found | Copy the error into your assistant and ask it to finish installation using the official guide. If installing manually, keep using the terminal where you ran the PATH line. |
+| A download or script is blocked | Send the exact error to your assistant. The [installation guide](/getting-started/01-install) also provides native archives. |
+| Only text or YAML, with no image | Ask the assistant to run the tool and return an image file link. |
+| A drawing warning | Ask the assistant to inspect it and explain any remaining limitation. |
 
-Paste this into your agent:
-
-```text
-Use isotopo to draw a document Q&A system: documents are imported,
-chunked and indexed. A user's question retrieves relevant content;
-a model produces an answer with citations. Show me the diagram
-and keep an editable project in this folder.
-```
-
-The agent writes the source, renders the diagram, and returns an SVG preview or file link plus the saved project. Open the image to see the result. The model in this example is an object in the drawing—you do not need to deploy that system.
-
-**Your first result should be a picture you can open, not a YAML listing or an installation explanation.** If the client cannot display SVG inline, open its returned SVG link. Rendering the SVG does not require a PNG converter.
-
-## 3. Keep talking to the same diagram
-
-```text
-Add an answer cache and show where cache hits bypass retrieval.
-Keep the existing components and update the saved diagram.
-```
-
-The agent should read the current project, revise it and return the updated image. You can ask for different names, boundaries or emphasis the same way. Keep the editable project with your code so later changes start from the current version.
-
-## 4. Fine-tune only when you want to
-
-```text
-Open this diagram in local Studio so I can adjust it myself.
-```
-
-With terminal access, the agent runs `isotopo studio --background` and gives you a local link plus a stop command. Studio stays running after the reply; closing its browser tab does not stop it. Drag nodes, edit labels or adjust connections there. Wait for **Auto-saved to file**. If the client cannot keep a server running, use the exact Studio command it returns.
-
-After your manual change, tell the agent:
-
-```text
-Read the project saved by Studio again. Keep my name and position
-changes, then add an observability component and update the image.
-```
-
-The saved project is the handoff. Earlier chat text or an old SVG is not the latest source. Studio saves edits; export or ask your agent to render again when you need an updated image.
-
-## If the first result does not appear
-
-- **No isotopo tools:** start a new client session, check its MCP status and normal approval prompts, then run `isotopo doctor` if needed.
-- **Only prose or source:** ask “Use the connected isotopo tools to generate the image and return its file link.”
-- **A drawing warning:** have the agent explain and inspect it. A completed render does not certify the architecture or guarantee a flawless layout.
-
-[Other MCP clients](/agent/MCP) · [Studio controls](/guides/studio) · [Manual workflow](/guides/manual-quickstart) · [简体中文](/zh/quickstart)
+[Studio controls](/guides/studio) · [Manual source workflow](/guides/manual-quickstart) · [简体中文](/zh/quickstart)
 
 <link rel="alternate" hrefLang="en" href="https://iso-topology.mintlify.site/quickstart" />
 <link rel="alternate" hrefLang="zh" href="https://iso-topology.mintlify.site/zh/quickstart" />

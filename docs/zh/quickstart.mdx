@@ -1,22 +1,119 @@
 ---
-title: "说出架构，看见图，再接着改"
+title: "从零开始，得到第一张架构图"
 sidebarTitle: "快速开始"
-description: "一次接入你正在用的 Agent。用自然语言出图，继续对话修改，需要时打开本地 Studio 微调。"
+description: "还没装任何工具？从安装本地 AI 助手开始，让它完成 iso-topology 的安装和绘图，再通过对话或 Studio 继续修改。"
 ---
 
-**你描述想画什么，Agent 用 iso-topology 出图并保留可编辑项目。** 不用手写 YAML、计算坐标，也不用先学渲染命令。
+**说出你想画什么，得到一张能打开、能继续修改的图。** 本教程从电脑上还没装 iso-topology、也没装 AI 编程工具开始。你不需要会编程、写 YAML 或使用终端。
 
-沿用你已经在用、具备本地工具权限的 **Agent**：Codex、Claude Code、Cursor、Gemini CLI、Copilot，或其他 harness。沿用 Agent 现有的模型账号，iso-topology 不需要另一份 AI 账号或 API Key；客户端正常的工具授权仍需按提示完成。
+你会用一个 **AI 助手**在电脑上替你完成操作；**iso-topology** 是它安装和调用的画图工具；**Studio** 是之后可以亲手微调的可视化编辑器。
 
-## 1. 一次接入
+## 1. 在电脑上打开一个 AI 助手
 
-安装 iso-topology 后，按你使用的客户端运行**一条命令**：
+已经在用能运行本地命令、保存文件的 AI 助手？[直接发送画图需求](#2-说出你想看的图)。
+
+1. **下载一个助手。** 例如按 [ChatGPT 桌面应用官方指南](https://learn.chatgpt.com/docs/quickstart)安装，在应用里选择 **Codex**；也可以[下载 Cursor](https://cursor.com/download)，使用它的 **Agent** 界面。选择对应电脑系统的下载版本，只需安装其中一个。[其他具备本地命令权限的助手](/zh/guides/agent-clients)也可以使用。
+2. **安装、打开并登录。** 没有账号就按提示注册。助手自身的账号、用量和订阅要求仍然适用；iso-topology 是开源工具，不需要另一份 AI 账号或 API Key。
+3. **创建一个放图的文件夹。** macOS 打开 Finder（访达），Windows 打开文件资源管理器，在“文稿”或“文档”等容易找到的位置新建 `iso-diagrams` 文件夹。Linux 使用文件管理器即可。这只是普通文件夹，不需要已有代码或 Git 仓库。
+4. **在助手里打开这个文件夹。** 将它选作本地项目或工作目录，开始一个能操作本地文件和命令的对话。Codex 使用普通的本地项目会话；Cursor 使用 [Agent 界面](https://cursor.com/docs/get-started/quickstart)。
+
+**准备好了的标志：** 你能看到助手的聊天输入框，并且选中了刚创建的文件夹。下一步的文字就发在这里。
+
+## 2. 说出你想看的图
+
+把下面这段完整复制到 **AI 助手的聊天输入框**，发送：
+
+```text
+请在这台电脑上安装 iso-topology，并用它帮我画一张知识库问答架构图：
+文档导入、分块、向量索引；用户提问后检索相关内容，生成带引用的回答。
+官方安装说明：https://iso-topology.mintlify.site/getting-started/01-install
+请你完成安装检查、绘图和检查结果，把图片与可编辑项目保存在当前文件夹，
+给我能直接打开的图片链接。不要只返回安装说明或源码。
+```
+
+助手负责下载官方工具、检查安装、编写图源并绘图。遇到下载、运行本地命令或保存文件的正常授权提示时，按客户端提示完成。例子里的模型、索引等只是画图对象，不需要你实际部署知识库服务。
+
+**成功的标志：** 回复里出现图片或图片链接，以及保存好的可编辑项目。点击图片链接查看；助手不能预览 SVG 时，用电脑上的浏览器打开这个文件即可。项目文件用于后续修改，不需要你自己编辑其内容。
+
+如果助手只给了操作说明，回复：**“请直接调用本地工具，帮我把图片生成出来。”** 如果它没有本地工具权限，返回第一步，打开本地项目会话。
+
+第一张图可以直接由助手调用命令行工具完成，无需先配置 MCP。想明确注册工具，或希望自己安装，可以使用下方的[手动安装与 Agent 接入](#first-time-install-iso-topology)。
+
+## 3. 直接接着说怎么改
+
+在**同一个对话**里继续发送：
+
+```text
+加一个回答缓存，画清楚缓存命中时如何跳过检索。
+保留已有组件，更新刚才保存的图。
+```
+
+**成功的标志：** 收到包含新缓存的图片，项目也同步更新。改名字、补边界、突出关键路径都可以这样说。保留 `iso-diagrams` 文件夹，之后从已有成果继续。
+
+## 4. 想亲手调时，再打开 Studio
+
+```text
+把这张图在本地 Studio 打开，我想自己微调一下。
+```
+
+助手应返回以 `http://127.0.0.1:` 开头的链接。在同一台电脑上打开它，就进入本地编辑器。拖节点、改名称、调整连线，完成后等待顶部显示 **Auto-saved to file（已自动保存）**，再回到助手。
+
+手动调整后，继续说：
+
+```text
+重新读取 Studio 刚保存的项目。保留我改的名称和位置，
+再补一个可观测性组件，更新图片。
+```
+
+助手应保留你刚保存的修改。不再编辑时，可以让助手停止它启动的 Studio 服务；单独关闭浏览器标签不会停止服务。
+
+<span id="first-time-install-iso-topology" style={{ display: "block", scrollMarginTop: "152px" }} />
+
+## 手动安装与 Agent 接入
+
+希望自己安装时使用这条路径。助手已经安装并画出图的话，可以直接看[接入你的 Agent](#接入你的-agent)。
+
+**终端**是用来粘贴命令、让电脑执行操作的应用：
+
+- **macOS：** 按 `Command + 空格`，输入 `Terminal` 或“终端”，按回车打开。
+- **Windows：** 打开开始菜单，输入 `PowerShell`，打开 Windows PowerShell。
+- **Linux：** 从应用菜单打开“终端”。
+
+选择下方对应的操作系统，把命令复制到终端，按顺序执行。这里的命令放在终端里；上面的画图需求放在 AI 助手的聊天框里。
+
+{/* distribution:start */}
+<Tabs>
+  <Tab title="macOS / Linux">
+```bash
+curl -fsSL https://github.com/NexusFox88/iso-topology/releases/download/v0.23.0/install.sh -o install-isotopo.sh
+sh install-isotopo.sh
+export PATH="$HOME/.local/bin:$PATH"
+isotopo version
+```
+  </Tab>
+  <Tab title="Windows PowerShell">
+```powershell
+Invoke-WebRequest https://github.com/NexusFox88/iso-topology/releases/download/v0.23.0/install.ps1 -OutFile install-isotopo.ps1
+./install-isotopo.ps1
+$env:Path = "$env:LOCALAPPDATA\iso-topology\bin;$env:Path"
+isotopo version
+```
+  </Tab>
+</Tabs>
+{/* distribution:end */}
+
+**成功的标志：** 最后一条命令打印已安装的版本，例如 `isotopo 0.23.0`。保持这个终端打开。[其他安装方式与说明](/zh/getting-started/01-install)。
+
+### 接入你的 Agent
+
+选择第一步安装的助手，在**同一个终端**执行对应的接入命令：
 
 <Tabs>
-  <Tab title="Codex">
+  <Tab title="Codex CLI">
 ```bash
 isotopo setup codex
 ```
+这条命令用于已经安装 Codex CLI 的用户。如果只安装了桌面应用，请使用“其他 / 通用”，让助手把打印的配置加入本地 MCP 设置。
   </Tab>
   <Tab title="Claude Code">
 ```bash
@@ -42,81 +139,21 @@ isotopo setup generic
   </Tab>
 </Tabs>
 
-自动接入会检查渲染器并注册可执行文件的绝对路径；通用方式输出配置供你导入。在项目文件夹中**新开 Agent 会话**，检查 MCP 状态，按提示允许本地工具。无需额外安装 Skill。
+自动接入会检查渲染器并登记安装位置；通用方式会打印配置，供你导入客户端的本地 MCP 设置。MCP 就是让助手发现并调用这些画图工具的连接方式，不需要先学习协议。
 
-[所有接入方式与不支持 MCP 的 Agent](/zh/guides/agent-clients)：Copilot / VS Code、OpenCode、Kiro、Antigravity、Claude Desktop、Roo Code、Cline、Windsurf。
+在同一个放图文件夹中**新开助手对话**，发送第二步的需求，按客户端提示完成正常的工具授权。无需另外安装 Skill。[所有接入方式、配置步骤与不支持 MCP 的助手](/zh/guides/agent-clients)。
 
-<Accordion title="还没安装 iso-topology？展开安装命令">
-{/* distribution:start */}
-<Tabs>
-  <Tab title="macOS / Linux">
-```bash
-curl -fsSL https://github.com/NexusFox88/iso-topology/releases/download/v0.23.0/install.sh -o install-isotopo.sh
-sh install-isotopo.sh
-export PATH="$HOME/.local/bin:$PATH"
-isotopo version
-```
-  </Tab>
-  <Tab title="Windows PowerShell">
-```powershell
-Invoke-WebRequest https://github.com/NexusFox88/iso-topology/releases/download/v0.23.0/install.ps1 -OutFile install-isotopo.ps1
-./install-isotopo.ps1
-$env:Path = "$env:LOCALAPPDATA\iso-topology\bin;$env:Path"
-isotopo version
-```
-  </Tab>
-</Tabs>
-{/* distribution:end */}
-继续在这个终端执行上面的接入命令。[其他安装方式与说明](/zh/getting-started/01-install)。
-</Accordion>
+## 遇到问题怎么办
 
-## 2. 说出你想看的图
+| 你看到的情况 | 下一步 |
+| --- | --- |
+| 提示登录、订阅或用量不足 | 完成 AI 助手的账号设置；iso-topology 不提供模型账号或用量。 |
+| 提示找不到 `isotopo` 或客户端命令 | 把完整报错发给助手，让它按官方指南完成安装。手动操作时，继续使用执行过 PATH 那一行的终端。 |
+| 下载失败或脚本被系统阻止 | 把完整报错发给助手；[安装说明](/zh/getting-started/01-install)也提供原生压缩包。 |
+| 只有文字或 YAML，没有图 | 让助手实际调用工具，并返回图片文件链接。 |
+| 图有诊断警告 | 让助手检查，并说明仍然存在的限制。 |
 
-把这句话发给 Agent：
-
-```text
-用 isotopo 帮我画一张知识库问答架构图：文档导入、分块、向量索引；
-用户提问后检索相关内容，交给模型生成带引用的回答。
-把图和可编辑项目保存在当前目录，让我直接看到结果。
-```
-
-Agent 负责创建图源和绘图，并返回 SVG 预览或文件链接，以及保存的项目。打开图片就能看到结果。这里的模型、索引等都是画图对象，不需要你实际部署这些服务。
-
-**第一次交付应该是一张能打开的图，而不是一段 YAML 或安装说明。** 客户端不能直接显示 SVG 时，打开它返回的 SVG 文件链接即可；不需要为了看图再安装 PNG 转换器。
-
-## 3. 直接接着说怎么改
-
-```text
-加一个回答缓存，画清楚缓存命中时如何跳过检索。
-保留已有组件，更新刚才保存的图。
-```
-
-Agent 应读取当前项目、修改它，并交回更新后的图片。改名字、补边界、突出关键路径都可以这样说。把可编辑项目和代码放在一起，后续修改就从已有成果继续。
-
-## 4. 想亲手调时，再打开 Studio
-
-```text
-把这张图在本地 Studio 打开，我想自己微调一下。
-```
-
-Agent 有终端权限时，会用 `isotopo studio --background` 启动 Studio，返回本地链接和停止命令。回复结束后服务继续运行；关闭浏览器标签不会停止它。在里面拖节点、改名称、调整连线；完成后确认顶部显示 **Auto-saved to file（已自动保存）**。如果客户端不能保持服务运行，执行它返回的 Studio 命令即可。
-
-手动调整后，继续对 Agent 说：
-
-```text
-重新读取 Studio 刚保存的项目。保留我改的名称和位置，
-再补一个可观测性组件，更新图片。
-```
-
-保存的项目是交接依据；旧对话中的图源或旧 SVG 不能代表最新修改。Studio 保存编辑后，需要重新导出或让 Agent 生成最新图片。
-
-## 没看到结果时
-
-- **找不到 isotopo 工具：**新开客户端会话，检查 MCP 状态及授权提示；需要时运行 `isotopo doctor`。
-- **只回复解释或源码：**告诉它“调用已连接的 isotopo 工具生成图片，并给我文件链接”。
-- **图里有诊断警告：**让 Agent 解释并检查。生成成功不等于架构语义正确或布局完美。
-
-[其他 MCP 客户端](/agent/MCP) · [Studio 控件说明](/zh/guides/studio) · [手动编辑流程](/zh/guides/manual-quickstart) · [English](/quickstart)
+[Studio 控件说明](/zh/guides/studio) · [手动编辑图源](/zh/guides/manual-quickstart) · [English](/quickstart)
 
 <link rel="alternate" hrefLang="en" href="https://iso-topology.mintlify.site/quickstart" />
 <link rel="alternate" hrefLang="zh" href="https://iso-topology.mintlify.site/zh/quickstart" />
