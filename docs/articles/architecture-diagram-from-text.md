@@ -107,7 +107,7 @@ If you already use Claude Code or Codex, there is also an optional **MCP server*
 
 ## Try it on something you know
 
-[Make a README diagram without installing anything](/getting-started/05-publishing): open the service template, rename a component, and download the SVG with its editable YAML.
+[Make a README diagram in local Studio](/getting-started/05-publishing): open the saved source, rename a component, and export the SVG while keeping its editable YAML.
 
 Pick a small part of your own app: a user, an API, and whatever the API depends on. Draw that first. If someone can understand the request path without a tour of the repository, the diagram is doing useful work.
 

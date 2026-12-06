@@ -8,7 +8,7 @@ description: "Preserve manual diagram placement across AI revisions with stable 
 
 Use this when a diagram is already close to what you want: you have positioned a component, clarified a label, and want an agent to add one service without starting the drawing over.
 
-[Try the editable service](https://nexusfox88.github.io/iso-topology/?example=service) · [Download its YAML](../assets/readme-starter.yaml) · [Create the first version with an agent](./ai-architecture-diagram-workflow.md)
+[Start in local Studio](/quickstart) · [Download its YAML](../assets/readme-starter.yaml) · [Create the first version with an agent](./ai-architecture-diagram-workflow.md)
 
 For installation and a first SVG, start with the [architecture diagram quickstart](/quickstart). For a deliberately authored composition, the [Mermaid-to-isometric examples](../articles/mermaid-to-isometric-architecture-diagrams.md) include YAML with explicit placement; keep those authored positions in the source when adapting a template.
 
@@ -42,7 +42,7 @@ In Studio, rename **API** to **Public API**, drag that component to a useful pos
 
 Reopen the saved `.isotopo.json` file once. Verify that the label and placement survived before handing it to an agent. The [Studio guide](./studio.md) explains its saving behavior; saving the project and publishing an updated SVG are separate actions.
 
-For a no-install source-edit trial, open the browser playground, rename API, click **Save project**, then use **Open file** to reopen that download. Use local Studio for direct dragging. **Save editable YAML** is useful for source editing, but it is not a replacement for the project when placement matters.
+Use **Export → Project** to keep a portable copy. Reopen it with `isotopo studio path/to/project.isotopo.json`. Source-only exports are useful for text editing, but retain the project when placement matters.
 
 ## 3. Tell the agent what must survive
 
@@ -104,8 +104,8 @@ It likely used a stale source revision. Have it read the saved project from disk
 
 This workflow needs iso-topology's source model and layout state. It does not reconstruct arbitrary screenshots or reverse-engineer another tool's SVG into a project.
 
-### Is the browser playground a shared persistent workspace?
+### Is Studio a shared cloud workspace?
 
-No. It works in the tab and does not provide account storage or collaboration. Download a project before leaving. The editor warns about unsaved source or layout changes, but a warning does not save the file for you.
+No. Studio runs locally and saves accepted edits to its bound file. Keep that file or export a project before handing the diagram to someone else; it does not provide account storage or collaboration.
 
 [Create and revise with an agent](./ai-architecture-diagram-workflow.md) · [Watch the earlier source-only handoff](./edit-ai-generated-diagrams.mdx) · [Publish a README diagram](../getting-started/05-publishing.md)

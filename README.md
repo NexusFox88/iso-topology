@@ -10,9 +10,9 @@
 <p align="center">Open-source architecture diagrams as code.<br>Isometric or top-down. Editable by agents and you.</p>
 
 <p align="center">
-  <a href="https://nexusfox88.github.io/iso-topology/"><strong>Try in your browser</strong></a> ·
+  <a href="https://iso-topology.mintlify.site/quickstart"><strong>Start locally</strong></a> ·
   <a href="https://iso-topology.mintlify.site/getting-started/00-onboarding">Start with an agent</a> ·
-  <a href="https://iso-topology.mintlify.site/quickstart">Use the CLI</a> ·
+  <a href="https://iso-topology.mintlify.site/guides/cli-quickstart">Use the CLI</a> ·
   <a href="https://iso-topology.mintlify.site/gallery">Explore examples</a> ·
   <a href="README.zh-CN.md">简体中文</a>
 </p>
@@ -36,14 +36,12 @@ library, browser playground and MCP tools share the same rendering engine.
 
 | What you want to do | Start here |
 | --- | --- |
-| Try a diagram without installing | [Browser playground](https://nexusfox88.github.io/iso-topology/) — edit a starter and download YAML + SVG; no account or model API key |
+| Create your first diagram | [Local quickstart](https://iso-topology.mintlify.site/quickstart) — install, edit in Studio, and export SVG; no account or model API key |
 | Choose an architecture diagram tool | [Workflow-based selection guide](https://iso-topology.mintlify.site/guides/open-source-architecture-diagram-tools) — canvases, text diagrams and C4 models |
 | Build a diagram from repository evidence | [Code-to-diagram guide](https://iso-topology.mintlify.site/guides/architecture-diagrams-from-code) — separate code analysis from rendering |
 | Keep a README diagram current | [Working CI example](https://github.com/NexusFox88/iso-topology-diagrams-example) — source changes produce a reviewable SVG |
 
-The browser playground supports YAML up to 40 nodes / 64 KiB and downloads an
-approximately 9 MB compressed engine on first use. For broader editing use local
-Studio. [Local rendering and data boundaries](https://iso-topology.mintlify.site/guides/local-rendering-and-data).
+Studio runs on your computer and saves accepted edits to your source file. [Local rendering and data boundaries](https://iso-topology.mintlify.site/guides/local-rendering-and-data).
 
 ## Install and open Studio
 

@@ -65,7 +65,7 @@ cp docs/assets/kubernetes-request.yaml my-request.yaml
 ./isotopo serve my-request.yaml
 ```
 
-Studio 会把接受的源码修改保存到绑定文件。修改后重新渲染副本，才能更新导出的 SVG。也可以在[浏览器演示](https://nexusfox88.github.io/iso-topology/)中导入 YAML，免安装修改小图；离开前导出自己的图源。
+Studio 会把接受的源码修改保存到绑定文件。修改后重新渲染副本，才能更新导出的 SVG。下载的 YAML 可以继续在[本地 Studio](/zh/guides/studio) 中编辑。
 
 可以依次尝试：
 

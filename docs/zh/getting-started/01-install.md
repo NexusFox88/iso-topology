@@ -11,7 +11,6 @@ description: "\u5b89\u88c5\u672c\u5730 CLI \u548c MCP \u670d\u52a1\uff0c\u914d\u
 
 | 入口 | 方式 |
 | --- | --- |
-| 在线试用 | [Playground](https://nexusfox88.github.io/iso-topology/) |
 | 本地 Studio / CLI | 使用下面的原生安装器 |
 | Node / npx | 使用下面的版本固定 npm 包 |
 | Agent | [MCP + Skill](/agent/MCP) |

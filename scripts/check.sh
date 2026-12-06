@@ -23,6 +23,7 @@ studio() {
 }
 
 docs() {
+  python3 tools/check_doc_entrypoints.py
   python3 distribution/sync.py --check
   node tools/gen-playground-docs.mjs --check
   python3 tools/gen-doc-images/editorial/room-to-dream/check.py

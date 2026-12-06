@@ -8,7 +8,7 @@ description: "A runnable CLI and MCP workflow: create a service diagram, add a c
 
 This worked example starts with **Client → API → Database**, then adds **API → Cache**. It is an illustrative service, not a claim about your application's architecture. For a real repository, first [collect evidence for each component and connection](./architecture-diagrams-from-code.md).
 
-[Open the editable starter](https://nexusfox88.github.io/iso-topology/?example=service) · [Download starter YAML](../assets/readme-starter.yaml) · [Download the cache revision](../assets/service-with-cache.yaml) · [Edit the cache template](https://nexusfox88.github.io/iso-topology/?example=cache)
+[Install and open Studio](/quickstart) · [Download starter YAML](../assets/readme-starter.yaml) · [Download the cache revision](../assets/service-with-cache.yaml)
 
 New to the CLI? The [architecture diagram quickstart](/quickstart) covers installation, your first render and a local Studio edit. If you already have a Mermaid graph, use the [three Mermaid-to-isometric examples](../articles/mermaid-to-isometric-architecture-diagrams.md) to re-author its nodes and connections before starting this revision workflow.
 
@@ -89,14 +89,14 @@ isotopo serve out/cache/project.isotopo.json
 
 Open the URL printed by the command. Rename API to **Public API**, drag it if needed, and save the project in Studio. Then ask the agent to **read that saved project**, retain its current source and `layout_state`, and make the next change. Do not feed it the stale YAML from before your Studio edit.
 
-For a full drag → agent revision → reopen procedure, use [preserve a diagram's layout](./preserve-diagram-layout.md). The browser playground supports source and label edits and project import/export; use local Studio for direct dragging.
+For a full drag → agent revision → reopen procedure, use [preserve a diagram's layout](./preserve-diagram-layout.md).
 
 ## 4. Check and publish the same revision
 
 - **Meaning:** does each arrow represent a verified request, dependency or data transfer? The renderer cannot verify application behavior.
 - **Source:** do labels, comments and IDs still contain the human edits?
 - **Drawing:** can you follow every connector and read labels at the intended display width? Inspect the SVG as well as the report.
-- **Reopen:** open the saved project in Studio or the playground before handing it off. It should contain the latest source and placement.
+- **Reopen:** open the saved project in Studio before handing it off. It should contain the latest source and placement.
 
 Copy the final `topology.svg` to `docs/architecture.svg` in your application repository, keep its source/state or project beside it, and add:
 

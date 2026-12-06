@@ -10,9 +10,9 @@
 <p align="center">开源架构图工具，图源随代码维护。<br>等距或俯视，让 Agent 与你继续编辑。</p>
 
 <p align="center">
-  <a href="https://nexusfox88.github.io/iso-topology/"><strong>免安装试用</strong></a> ·
+  <a href="https://iso-topology.mintlify.site/zh/quickstart"><strong>本地快速开始</strong></a> ·
   <a href="https://iso-topology.mintlify.site/zh/getting-started/00-onboarding">从 AI Agent 开始</a> ·
-  <a href="https://iso-topology.mintlify.site/zh/quickstart">使用命令行</a> ·
+  <a href="https://iso-topology.mintlify.site/zh/guides/cli-quickstart">使用命令行</a> ·
   <a href="https://iso-topology.mintlify.site/gallery">浏览案例</a> ·
   <a href="README.md">English</a>
 </p>
@@ -35,12 +35,11 @@ Go CLI、库、浏览器演示和七个 MCP 工具共用同一套渲染引擎。
 
 | 你想做什么 | 入口 |
 | --- | --- |
-| 不安装软件，先改一张图 | [浏览器演示](https://nexusfox88.github.io/iso-topology/)：修改模板，下载 YAML 与 SVG；无需账号或模型 API Key |
+| 画出第一张图 | [本地快速开始](https://iso-topology.mintlify.site/zh/quickstart)：安装后在 Studio 编辑并导出，无需账号或模型 API Key |
 | 选择合适的开源架构图工具 | [工作流选型指南](https://iso-topology.mintlify.site/zh/guides/open-source-architecture-diagram-tools)：画布、文本图与 C4 模型的区别 |
 | 根据代码仓库整理架构图 | [从代码到架构图](https://iso-topology.mintlify.site/zh/guides/architecture-diagrams-from-code)：先确认依据，再建模和渲染 |
 | 让 README 图片跟随图源更新 | [可运行的 CI 示例](https://github.com/NexusFox88/iso-topology-diagrams-example)：修改图源、审阅 SVG、合并后更新 |
 
-浏览器演示支持最多 40 个节点、64 KiB 的 YAML 图源，首次压缩引擎下载约 9 MB。
 完整编辑流程使用本地 Studio。[本地渲染与数据边界](https://iso-topology.mintlify.site/zh/guides/local-rendering-and-data)。
 
 ## 从 Agent 开始

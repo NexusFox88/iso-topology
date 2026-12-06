@@ -1,49 +1,43 @@
 ---
 title: "Add an architecture diagram to your GitHub README"
 sidebarTitle: "README diagrams & export"
-description: "Create a GitHub README architecture diagram without installing anything. Edit a service template, download SVG and YAML, and keep the diagram current in Git."
+description: "Edit a local diagram in Studio, export SVG, and keep its source beside the image in Git."
 keywords: ["GitHub README architecture diagram", "editable architecture diagram template", "SVG diagram for README", "architecture diagram YAML"]
 canonical: "https://iso-topology.mintlify.site/getting-started/05-publishing"
 "og:title": "A system map for your README — iso-topology"
-"og:description": "Open a template, make one edit, and take an SVG plus editable source into your repository. No account or installation."
+"og:description": "Edit in local Studio and keep an SVG plus editable source in your repository."
 "og:image": "https://iso-topology.mintlify.site/assets/readme-starter.png"
 ---
 
-Give someone a map of your project before asking them to read the code. Start with
-**Client → API → Database**, replace the names with yours, and put the result in
-your README. You keep both the image and its editable source.
+Keep a picture of your architecture beside its editable source. This workflow uses the installed CLI and local Studio. If this is your first diagram, complete the [local quickstart](/quickstart) first.
 
-<Card title="Make your README diagram" icon="arrow-up-right-from-square" href="https://nexusfox88.github.io/iso-topology/?example=service&task=readme&utm_source=docs&utm_medium=task&utm_campaign=readme-first-export">
-  Open the service template in your browser. No account, installation, or AI assistant required.
-</Card>
+[Download the service example YAML](/assets/readme-starter.yaml) · [View its SVG](/assets/readme-starter.svg)
 
-![A small service architecture: Client sends a request to API, and API connects to Database.](/assets/readme-starter.png)
+The optional example depicts a client, an application API and a database. These are objects in the drawing, not services or API credentials needed to use iso-topology. You can instead use your own saved YAML.
 
-[Get the editable YAML](/assets/readme-starter.yaml) · [View the full-size SVG](/assets/readme-starter.svg)
+![A sample service with three connected components.](/assets/readme-starter.png)
 
 ## 1. Make the example yours
 
-The playground opens the same three-component service as the template above.
-Select **API** under **Component**, change **Label** to your service name, and
-choose **Apply label**. Check that the preview shows your new name and that both
-arrows still express the relationships you intend.
+Save the downloaded source as `architecture.yaml` in your working folder. With the [CLI installed](/getting-started/01-install), run:
 
-Try **Top-down** if that view is clearer for your README. This is a small logical
-example, not a diagram discovered from your repository. Remove or change any
-component that does not belong to your system.
+```bash
+isotopo studio architecture.yaml
+```
+
+Open the local URL printed in the terminal. Select a node and change **Display name** in **Properties**; press Enter to apply it. Check the label and connections. Accepted edits save back to `architecture.yaml`; confirm **Auto-saved to file** before continuing.
+
+The **2.5D Isometric / Top view** control changes the preview. Choose the view that suits your documentation, and review the diagram before exporting.
 
 ## 2. Export the image and its source
 
-Under the preview, choose **Download SVG** and **Save editable YAML**. Your browser
-downloads `architecture.svg` and `architecture.yaml`.
+Choose **Export → SVG**. Save or rename the download as `architecture.svg`. Keep the current `architecture.yaml` beside it. For a portable source-and-layout copy, also use **Export → Project**.
 
-Both exports use the current successfully rendered source. If you edit again,
-export both files again; the earlier downloads do not update themselves. The
-playground disables exports while the preview is stale or the source is invalid.
+After another edit, export the SVG again. Saving source does not update an earlier exported image. Exports wait for the latest accepted preview; fix an invalid draft before publishing.
 
 ## 3. Add the diagram to your README
 
-Put both files in a `docs/` folder at the root of your repository:
+Put the source and SVG in a `docs/` folder at the root of your repository:
 
 ```text
 README.md
@@ -52,54 +46,35 @@ docs/
   architecture.yaml
 ```
 
-Add this to the root `README.md`, or use **Copy Markdown** in the playground:
+Add this to the root `README.md`:
 
 ```markdown
 ![Service architecture](docs/architecture.svg)
 ```
 
-Replace the alt text with a short description of your system. Commit the README,
-SVG, and YAML together, then open the README on GitHub and check the image.
-If your README lives in another folder, adjust the relative image path accordingly.
+Replace the alt text with a description of your system. Commit the README, SVG and YAML together, then check the image on GitHub. If the README lives elsewhere, adjust the relative image path.
 
 ## 4. Keep the next change editable
 
-Return to the playground, choose **Open file**, and select your saved
-`architecture.yaml`. Change a label or connection, export again, and replace the
-two files in your repository. Keeping the YAML is what makes the next revision
-editable; uploading the SVG alone does not restore the source. YAML stores the
-architecture. To preserve the current layout as well, choose **Save project** in
-the source panel and keep `architecture.isotopo.json`; use **Open file** to reopen
-that project. A fresh layout from YAML can differ from a saved project.
-
-For a local editor, [install the CLI](/getting-started/01-install), then run:
+From the repository root, reopen the saved source:
 
 ```bash
-isotopo serve docs/architecture.yaml
+isotopo studio docs/architecture.yaml
 ```
 
-To create a fresh designed SVG from the same architecture source:
+Make the next edit and export a new SVG to replace `docs/architecture.svg`. Retain a project file if you want to carry its layout state into the next session; open it with `isotopo studio path/to/project.isotopo.json`. SVG alone cannot restore an editable project.
+
+To create a fresh designed SVG from the source instead:
 
 ```bash
 isotopo design docs/architecture.yaml ./out
 ```
 
-Copy `out/topology.svg` to `docs/architecture.svg`. For ongoing maintenance,
-[automate the render in GitHub Actions](#keep-a-readme-diagram-current-with-ci).
-CI can keep your YAML and SVG aligned; a reviewer still needs to check whether the
-YAML describes the application correctly.
+Copy `out/topology.svg` to `docs/architecture.svg`. A fresh design can differ from a manually edited composition. [Automate the render in GitHub Actions](#keep-a-readme-diagram-current-with-ci) when the source should drive publication; still review the meaning of the architecture and the exported drawing.
 
 ## Is this the right tool for your README?
 
-Use this workflow when you want an isometric or top-down illustration and an
-editable source file in Git. If a simple diagram rendered directly from a Markdown
-code block already meets your needs, that may be less work. [Compare the available
-diagram workflows](/guides/open-source-architecture-diagram-tools).
-
-The browser playground runs locally in the tab and makes no model calls. The engine is downloaded once when the workspace opens. It accepts YAML up to 40 nodes /
-2 MiB and does not support external image URLs. Use [local Studio](/guides/studio)
-for the broader editing workflow. A diagram is not saved into your repository
-until you download and commit it.
+Use this workflow for an isometric or top-down drawing with editable source in Git. If a Markdown diagram already meets your needs, [compare the available workflows](/guides/open-source-architecture-diagram-tools). Studio runs locally; publishing to GitHub is a separate action that you control.
 
 ## Other export formats and destinations
 

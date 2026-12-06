@@ -13,6 +13,9 @@ on:
       - 'playground/templates.js'
       - 'tools/gen-doc-images/**'
       - 'scripts/check.sh'
+      - 'tools/check_doc_entrypoints.py'
+      - 'distribution/**'
+      - 'README*.md'
       - 'go.mod'
       - 'go.sum'
       - '.github/workflows/docs.yml'
@@ -27,6 +30,9 @@ on:
       - 'playground/templates.js'
       - 'tools/gen-doc-images/**'
       - 'scripts/check.sh'
+      - 'tools/check_doc_entrypoints.py'
+      - 'distribution/**'
+      - 'README*.md'
       - 'go.mod'
       - 'go.sum'
       - '.github/workflows/docs.yml'
@@ -51,6 +57,7 @@ jobs:
       - name: Check generated documentation
         run: |
           python3 distribution/sync.py --check
+          python3 tools/check_doc_entrypoints.py
           go run ./tools/gen-docs
           go run ./tools/gen-discovery
           git diff --exit-code -- docs/agent docs/assets/icons llms.txt

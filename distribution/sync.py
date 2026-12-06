@@ -28,7 +28,6 @@ for lang,file in [('en','docs/getting-started/01-install.md'),('zh','docs/zh/get
 
 | {'入口 | 方式' if zh else 'Entry point | Method'} |
 | --- | --- |
-| {'在线试用' if zh else 'Browser'} | [Playground](https://nexusfox88.github.io/iso-topology/) |
 | {'本地 Studio / CLI' if zh else 'Local Studio / CLI'} | {'使用下面的原生安装器' if zh else 'Use the native installer below'} |
 | Node / npx | {'使用下面的版本固定 npm 包' if zh else 'Use the version-pinned npm package below'} |
 | Agent | [MCP + Skill](/agent/MCP) |

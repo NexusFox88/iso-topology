@@ -67,7 +67,7 @@ SVG 用于支持矢量的文档；PNG 用于需要位图的场景。PDF 需要�
 
 `isotopo design --purpose overview architecture.yaml out` 面向 960px 的 README；
 `explanation` 使用 1280px，`deployment` 使用 1600px 并增加自动候选的连线空间。
-`--width` 可指定目标宽度。Studio 和免安装试用中的用途选择使用同一引擎，
+`--width` 可指定目标宽度。Studio 和[本地浏览器构建](/guides/local-browser-build)中的用途选择使用同一引擎，
 项目文件保存用途与宽度，后续编辑、撤销和重开都保留它们。用途不会删减架构。
 
 未指定主题、尺寸和内容布局的矩形正文节点默认采用浅层信息面板。

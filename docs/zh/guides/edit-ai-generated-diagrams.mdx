@@ -6,14 +6,14 @@ description: "用真实 Agent 与浏览器操作展示四阶段图源交接：�
 
 保留可编辑图源，并让下一位编辑者读取它的最新版本，AI 生成的架构图就可以继续修改。这个例子让一份 YAML 依次经历生成、添加缓存、浏览器改名，再交给 Agent 增加节点。
 
-[打开浏览器演示](https://nexusfox88.github.io/iso-topology/) · [English](../../guides/edit-ai-generated-diagrams.mdx)
+[在本地 Studio 开始](/zh/quickstart) · [English](../../guides/edit-ai-generated-diagrams.mdx)
 
 ## 观看 65 秒交接演示
 
 <video controls crossOrigin="anonymous" playsInline preload="metadata" width="100%" poster="/assets/evidence/2026-12-02/source-handoff/poster.png" aria-label="Agent 与浏览器编辑器交接图源的实际截图剪辑">
   <source src="/assets/evidence/2026-12-02/source-handoff/walkthrough.mp4" type="video/mp4" />
-  <track kind="captions" src="https://nexusfox88.github.io/iso-topology/handoff-captions-en.vtt" srcLang="en" label="English" />
-  <track kind="captions" src="https://nexusfox88.github.io/iso-topology/handoff-captions-zh.vtt" srcLang="zh" label="简体中文" />
+  <track kind="captions" src="/assets/handoff-captions-en.vtt" srcLang="en" label="English" />
+  <track kind="captions" src="/assets/handoff-captions-zh.vtt" srcLang="zh" label="简体中文" />
 </video>
 
 [下载视频](../../assets/evidence/2026-12-02/source-handoff/walkthrough.mp4)，或阅读下方的中文步骤。视频内有英文字幕，也可选择中文字幕轨道。
@@ -33,9 +33,9 @@ description: "用真实 Agent 与浏览器操作展示四阶段图源交接：�
 
 ## 自己走一遍
 
-1. 下载 `cache.yaml`，在浏览器演示中用 **Open YAML** 导入。
-2. 选择 API 组件，将标签改为 `Public API` 并应用。
-3. 下载 YAML，保存为自己的编辑文件，例如 `architecture.yaml`。
+1. [安装 CLI](/zh/getting-started/01-install)，把 `cache.yaml` 下载为 `architecture.yaml`，运行 `isotopo studio architecture.yaml`，打开终端打印的本地 URL。
+2. 选择 API 组件，在属性的 **Display name** 中改为 `Public API` 并按 Enter。
+3. 等待顶部显示 **Auto-saved to file**，下一步使用当前的 `architecture.yaml`。
 4. 让能读取这个文件并使用渲染器的 Agent 执行：
 
 ```text
@@ -47,7 +47,7 @@ description: "用真实 Agent 与浏览器操作展示四阶段图源交接：�
 
 5. 检查返回文件与图片，对照 `handoff.yaml` 确认关键修改。新一次 Agent 运行不保证生成完全相同的排版、样式或文件格式。
 
-没有 Agent 时，也可以导入最终文件查看结果。这只复现查看与导入步骤，不等于复现 Agent 续改；playground 自身不会调用模型。
+没有 Agent 时，也可以导入最终文件查看结果。这只复现查看与导入步骤，不等于复现 Agent 续改；Studio 自身不会调用模型。
 
 本地安装 CLI 后可以运行：
 
