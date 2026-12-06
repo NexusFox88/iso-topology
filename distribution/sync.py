@@ -86,13 +86,12 @@ block('docs/agent/MCP.md',f'''## Install and check
 Install both native executables using [Installation](/getting-started/01-install), then run:
 
 ```bash
-isotopo doctor
-claude mcp add --scope project isotopo -- isotopo-mcp
-# Alternatively, register with Codex:
-codex mcp add isotopo -- /absolute/path/to/isotopo-mcp
+isotopo setup --list
+# No client assumption: print portable stdio MCP configuration
+isotopo setup generic
 ```
 
-`doctor` verifies local launch, MCP initialization and required tool discovery. It does not invoke a model or spend API credits. Client registration alone does not prove a model successfully called the tools; inspect the connected tools in your client.
+`isotopo setup <client>` registers supported clients or prints their import configuration; see [all integrations](/agent/clients). Automatic registration runs `doctor` first to verify local launch, MCP initialization and required tool discovery. It does not invoke a model or spend API credits. Client registration alone does not prove a model successfully called the tools; inspect the connected tools in your client.
 
 ### Node / npx without a Go installation
 
@@ -118,7 +117,7 @@ Choose your client and installation scope in the installer. To pin the skill to 
 The bundle contains the same release's native stdio server for macOS, Linux and Windows on amd64/arm64. A compatible host supplies Node 18+. No Go toolchain or executable download at startup is required. Verify the bundle checksum before importing. The release pipeline verifies the unpacked manifest command and publishes matching Registry metadata; this does not certify installation in every desktop host or inclusion in its curated directory.
 ''')
 # Quickstart keeps installation self-contained and version-matched.
-for file in ['docs/quickstart.mdx', 'docs/zh/quickstart.mdx']:
+for file in ['docs/quickstart.mdx', 'docs/zh/quickstart.mdx', 'docs/guides/manual-quickstart.mdx', 'docs/zh/guides/manual-quickstart.mdx']:
  block(file,f'''<Tabs>
   <Tab title="macOS / Linux">
 ```bash

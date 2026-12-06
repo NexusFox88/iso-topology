@@ -5,12 +5,12 @@
   </picture>
 </div>
 
-<h1 align="center">Architecture you can see.<br>Source you can keep.</h1>
+<h1 align="center">Describe your architecture.<br>Let your agent draw it.</h1>
 
 <p align="center">Open-source architecture diagrams as code.<br>Isometric or top-down. Editable by agents and you.</p>
 
 <p align="center">
-  <a href="https://iso-topology.mintlify.site/quickstart"><strong>Start locally</strong></a> ·
+  <a href="https://iso-topology.mintlify.site/quickstart"><strong>Start with your agent</strong></a> ·
   <a href="https://iso-topology.mintlify.site/getting-started/00-onboarding">Start with an agent</a> ·
   <a href="https://iso-topology.mintlify.site/guides/cli-quickstart">Use the CLI</a> ·
   <a href="https://iso-topology.mintlify.site/gallery">Explore examples</a> ·
@@ -21,10 +21,9 @@
 
 <p align="center"><sub>ClickHouse analytics · Rendered by iso-topology · <a href="samples/topology/clickhouse-hub/input.yaml">Complete source</a></sub></p>
 
-**iso-topology is an open-source architecture diagram tool that turns D2, YAML,
-or JSON into isometric and top-down SVG.** Write the source yourself or with an
-agent, refine YAML in local Studio, and commit it alongside your code. A Go CLI,
-library, browser playground and MCP tools share the same rendering engine.
+**iso-topology gives your agent local architecture-diagram tools: describe a system, see the result, and keep revising it through conversation.**
+Your agent handles source, layout and checks. Open the same project in Studio when you want a hands-on adjustment, then let the agent continue from your saved edits.
+Keep isometric or top-down SVG and editable projects beside your code.
 
 - **A source you own.** Text files, local SVG rendering, and reviewable changes in Git.
 - **An agent that can inspect its work.** Discoverable capabilities, structured diagnostics, source repair, and visual previews.
@@ -32,16 +31,25 @@ library, browser playground and MCP tools share the same rendering engine.
 
 [Watch the 65-second source handoff](https://iso-topology.mintlify.site/guides/edit-ai-generated-diagrams) — actual agent runs and browser captures, with all four YAML stages to download.
 
-## Choose a starting point
+## From a request to a diagram
 
-| What you want to do | Start here |
-| --- | --- |
-| Create your first diagram | [Local quickstart](https://iso-topology.mintlify.site/quickstart) — install, edit in Studio, and export SVG; no account or model API key |
-| Choose an architecture diagram tool | [Workflow-based selection guide](https://iso-topology.mintlify.site/guides/open-source-architecture-diagram-tools) — canvases, text diagrams and C4 models |
-| Build a diagram from repository evidence | [Code-to-diagram guide](https://iso-topology.mintlify.site/guides/architecture-diagrams-from-code) — separate code analysis from rendering |
-| Keep a README diagram current | [Working CI example](https://github.com/NexusFox88/iso-topology-diagrams-example) — source changes produce a reviewable SVG |
+Install the [native CLI and MCP server](https://iso-topology.mintlify.site/getting-started/01-install), then connect your existing agent with one command:
 
-Studio runs on your computer and saves accepted edits to your source file. [Local rendering and data boundaries](https://iso-topology.mintlify.site/guides/local-rendering-and-data).
+```bash
+isotopo setup codex       # or: isotopo setup claude-code
+```
+
+Start a new agent session in your project and say:
+
+> Use isotopo to draw a document Q&A system: import documents, index them, retrieve relevant content, and generate an answer with citations. Show me the diagram and keep an editable project here.
+
+Then keep talking:
+
+> Add an answer cache. Keep the existing components and update the diagram.
+
+Your agent creates the source, uses the renderer, and returns an image plus an editable project. You do not write YAML or calculate coordinates. For manual refinement, ask it to open that project in local Studio. After your edit, have the agent reread the saved project before continuing.
+
+Uses your existing agent’s model account. iso-topology needs no separate model API key; normal client tool approvals apply. [Complete quickstart](https://iso-topology.mintlify.site/quickstart).
 
 ## Install and open Studio
 
@@ -54,37 +62,16 @@ isotopo studio
 
 Studio creates a starter only if `architecture.yaml` is absent. Open the printed local URL; accepted edits save to that file. CLI, Studio, MCP and the desktop bundle are built from the same release. Go developers can still use `go install ...@latest`.
 
-## Start with your agent
+## Keep the agent you already use
 
-Use an MCP-capable client and either the [prebuilt CLI/MCP binaries](https://iso-topology.mintlify.site/getting-started/01-install#prebuilt-cli-and-mcp-server-no-go-required)
-(no Go required), or install the stable release with **Go 1.25+**:
-
-```bash
-go install github.com/NexusFox88/iso-topology/cmd/isotopo@latest
-go install github.com/NexusFox88/iso-topology/cmd/isotopo-mcp@latest
-```
-
-For Claude Code:
+Setup also covers Cursor, Gemini CLI, Copilot / VS Code, OpenCode, Kiro, Antigravity, Claude Desktop, Roo Code, Cline and Windsurf. List integrations, or generate configuration without choosing a client:
 
 ```bash
-claude mcp add isotopo -- isotopo-mcp
+isotopo setup --list
+isotopo setup generic
 ```
 
-Then give your agent a concrete first task:
-
-> Draw User → API Gateway → Database in a light theme using YAML. Read
-> iso_capabilities, validate the source, and inspect the result. Save the source
-> as diagrams/architecture/input.yaml and render into diagrams/architecture.
-> Return the SVG and source paths, along with any unresolved issues.
-
-Continue with “Add a cache beside the gateway.” The agent edits the same source,
-checks the result, and renders again. YAML supports automatic repair; after a
-repair, the agent continues with the returned source.
-
-[Client setup and first diagram](https://iso-topology.mintlify.site/getting-started/00-onboarding) ·
-[Seven-tool workflow](https://iso-topology.mintlify.site/agent/workflow) ·
-[Measured workflow evidence](https://iso-topology.mintlify.site/agent/evaluation) ·
-[Documentation index for agents](https://iso-topology.mintlify.site/llms.txt)
+Local stdio MCP clients can import the configuration. Terminal-capable agents can use the CLI directly. [All integrations and generic setup](https://iso-topology.mintlify.site/agent/clients).
 
 ## Or start with five lines
 

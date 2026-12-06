@@ -1,7 +1,7 @@
 ---
 title: "开源架构图工具，让 Agent 与你持续编辑"
 sidebarTitle: "概览"
-description: "将 D2、YAML 或 JSON 转为可编辑的等距与俯视架构图。在浏览器试用，连接 Agent，或使用本地 Studio。"
+description: "描述架构，让你现有的 Agent 出图并持续修改；想亲手调整时，在本地 Studio 打开同一个项目。"
 mode: "custom"
 ---
 
@@ -9,10 +9,10 @@ mode: "custom"
   <section className="iso-hero" aria-labelledby="iso-home-title">
     <div className="iso-hero-copy">
       <p className="iso-eyebrow">开源架构图工具 / APACHE-2.0</p>
-      <h1 id="iso-home-title">架构图，<br />随代码演进。</h1>
-      <p className="iso-description">从 D2、YAML 或 JSON 到等距与俯视 SVG。让 Agent 起稿，在 Studio 中打磨，把可编辑图源留在项目里。</p>
-      <div className="iso-actions"><a className="iso-primary" href="/zh/quickstart">在本地开始<span aria-hidden="true">↗</span></a><a className="iso-secondary" href="/gallery">浏览示例<span aria-hidden="true">→</span></a></div>
-      <p className="iso-proof">本地编辑 · 无需账号 · 图源可带走</p>
+      <h1 id="iso-home-title">说出你的架构，<br />让 Agent 画出来。</h1>
+      <p className="iso-description">一句需求，看到架构图。接着对话修改，不必从头再来。想亲手调时，在 Studio 打开同一个项目。</p>
+      <div className="iso-actions"><a className="iso-primary" href="/zh/quickstart">接入你的 Agent<span aria-hidden="true">↗</span></a><a className="iso-secondary" href="/gallery">浏览示例<span aria-hidden="true">→</span></a></div>
+      <p className="iso-proof">沿用你的 Agent · 本地出图 · 项目可继续编辑</p>
     </div>
     <div className="iso-hero-figure" role="group" aria-label="Architecture example">
 
@@ -20,12 +20,12 @@ mode: "custom"
       <div className="iso-figure-caption"><span>product-workflow.yaml</span><a href="/assets/product-workflow.yaml">下载图源 ↓</a></div>
     </div>
   </section>
-  <div className="iso-format-strip"><span>从图源到成图</span><span>D2 <span aria-hidden="true">/</span> YAML <span aria-hidden="true">/</span> JSON</span><span className="iso-strip-end">本地渲染 · 等距与俯视</span></div>
+  <div className="iso-format-strip"><span>描述需求 → 看到图 → 接着改</span><span>自然语言 <span aria-hidden="true">/</span> 可编辑项目</span><span className="iso-strip-end">本地渲染 · 等距与俯视</span></div>
   <section className="iso-section" aria-labelledby="iso-workflow-title">
     <div className="iso-section-heading"><p className="iso-eyebrow">工作流</p><h2 id="iso-workflow-title">一份图源，贯穿每次修改。</h2><p>让图与项目一起维护，而不是画完就结束。</p></div>
     <div className="iso-workflow-grid">
-    <a className="iso-workflow-item" href="/zh/guides/build"><span className="iso-index">01</span><h3>描述结构</h3><p>用简洁的 D2 定义关系，或用 YAML 精细控制布局与样式。</p><span className="iso-text-link">选择图源格式 <span aria-hidden="true">↗</span></span></a>
-    <a className="iso-workflow-item" href="/zh/getting-started/00-onboarding"><span className="iso-index">02</span><h3>一起修改</h3><p>Agent 通过结构化工具检查与修改。你在本地 Studio 中完成最后调整。</p><span className="iso-text-link">连接 Agent <span aria-hidden="true">↗</span></span></a>
+    <a className="iso-workflow-item" href="/zh/quickstart"><span className="iso-index">01</span><h3>描述结构</h3><p>说清图里有哪些组件、如何关联。Agent 负责图源与出图，返回可以直接打开的图片。</p><span className="iso-text-link">得到第一张图 <span aria-hidden="true">↗</span></span></a>
+    <a className="iso-workflow-item" href="/zh/getting-started/00-onboarding"><span className="iso-index">02</span><h3>接着说怎么改</h3><p>加缓存、改名称、突出关键路径。Agent 读取最新项目，沿着已有成果继续修改。</p><span className="iso-text-link">连接 Agent <span aria-hidden="true">↗</span></span></a>
     <a className="iso-workflow-item" href="/getting-started/05-publishing#keep-a-readme-diagram-current-with-ci"><span className="iso-index">03</span><h3>随代码演进</h3><p>将 SVG 放进文档，把图源交给 Git。架构变化时，从现有版本继续。</p><span className="iso-text-link">查看 CI 工作流 <span aria-hidden="true">↗</span></span></a>
     </div>
   </section>
@@ -37,7 +37,7 @@ mode: "custom"
     <a className="iso-example" href="/examples/kubernetes-architecture"><div className="iso-example-image"><img src="/assets/kubernetes-request.svg" alt="Kubernetes: 请求路径与资源归属" loading="lazy" /></div><div><h3>Kubernetes<span aria-hidden="true">↗</span></h3><p>请求路径与资源归属</p></div></a>
     </div>
   </section>
-  <section className="iso-reference"><div><p className="iso-eyebrow">CLI 与 MCP</p><h2>Agent 能发现、检查，再修改。</h2><p>Schema、可定位诊断与源码编辑工具，让 Agent 在清晰的接口约定下工作。</p></div><div className="iso-reference-links"><a href="/agent/workflow">Agent 工作流 <span>↗</span></a><a href="/agent/MCP">七个 MCP 工具 <span>↗</span></a><a href="/llms.txt">文档索引 / llms.txt <span>↗</span></a></div></section>
+  <section className="iso-reference"><div><p className="iso-eyebrow">CLI 与 MCP</p><h2>Agent 能发现、检查，再修改。</h2><p>Schema、可定位诊断与源码编辑工具，让 Agent 在清晰的接口约定下工作。</p></div><div className="iso-reference-links"><a href="/agent/workflow">Agent 工作流 <span>↗</span></a><a href="/agent/MCP">MCP 工具 <span>↗</span></a><a href="/llms.txt">文档索引 / llms.txt <span>↗</span></a></div></section>
   <div className="iso-home-footer" role="contentinfo"><p>iso-topology <span>Apache-2.0</span></p><nav aria-label="产品资源"><a href="/zh/guides/open-source-architecture-diagram-tools">工具选型</a><a href="/zh/guides/architecture-diagrams-from-code">从代码到架构图</a><a href="/zh/guides/local-rendering-and-data">本地渲染与数据</a><a href="https://github.com/NexusFox88/iso-topology">GitHub ↗</a></nav><p className="iso-limits">SVG 在本地渲染；PNG 快照需要额外光栅化工具。Studio 为本地编辑器。 <a href="/concepts/features-and-limits">功能与边界 →</a></p></div>
 </div>
 

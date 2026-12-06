@@ -97,6 +97,7 @@ func dispatch(req *rpcRequest) (any, *rpcError) {
 		return map[string]any{
 			"protocolVersion": p.ProtocolVersion,
 			"capabilities":    map[string]any{"tools": map[string]any{}},
+			"instructions":    initializationInstructions(),
 			"serverInfo": map[string]any{
 				"name":    "isotopo",
 				"version": serverVersion,

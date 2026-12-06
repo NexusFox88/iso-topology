@@ -1,0 +1,93 @@
+---
+title: "在本地画出第一张图"
+sidebarTitle: "手动编辑入门"
+description: "安装 iso-topology，在本地 Studio 打开示例、修改名称并导出图片。无需账号或 API Key。"
+---
+
+iso-topology 在你的电脑上绘制架构图。画图无需注册账号、配置 API Key，也不需要先部署任何应用。
+
+本教程带你在本地可视化编辑器 **Studio** 中打开一张网站示意图，修改名称并导出 SVG。图中的 **Visitor（访客）**、**Website（网站）**、**Content library（内容库）** 只是示例对象，不需要安装或搭建这些服务。
+
+## 1. 安装
+
+新建一个存放本次示例的文件夹，在这个文件夹中打开终端。选择你的操作系统，执行下面的命令。安装时需要联网；完成后，本例的绘图和编辑都在本地运行。
+
+{/* distribution:start */}
+<Tabs>
+  <Tab title="macOS / Linux">
+```bash
+curl -fsSL https://github.com/NexusFox88/iso-topology/releases/download/v0.23.0/install.sh -o install-isotopo.sh
+sh install-isotopo.sh
+export PATH="$HOME/.local/bin:$PATH"
+isotopo version
+```
+  </Tab>
+  <Tab title="Windows PowerShell">
+```powershell
+Invoke-WebRequest https://github.com/NexusFox88/iso-topology/releases/download/v0.23.0/install.ps1 -OutFile install-isotopo.ps1
+./install-isotopo.ps1
+$env:Path = "$env:LOCALAPPDATA\iso-topology\bin;$env:Path"
+isotopo version
+```
+  </Tab>
+</Tabs>
+{/* distribution:end */}
+
+最后一条命令应打印安装版本。保留这个终端，继续下面的步骤。上述 PATH 设置只作用于当前终端；永久设置和其他安装方式见[安装文档](/zh/getting-started/01-install)。如果 Windows 策略阻止运行下载脚本，请按该页面的说明手动安装发行包。
+
+## 2. 保存示例文件
+
+在同一个文件夹中新建纯文本文件 **website.yaml**，复制下面的完整内容。注意文件名不要变成 `website.yaml.txt`。直接复制即可，开始使用编辑器前不用先学习 YAML。
+
+```yaml website.yaml
+nodes:
+  scene:
+    shape: composite
+    layout: {mode: auto, gap: 2.5}
+    parts:
+      - {id: visitor, shape: rectangle, label: Visitor, geom: {w: 120, d: 90, h: 28}}
+      - {id: website, shape: rectangle, label: Website, geom: {w: 120, d: 90, h: 28}}
+      - {id: content, shape: cylinder, label: Content library, geom: {w: 90, d: 90, h: 50}}
+    connectors:
+      - {from: visitor, to: website, routing: orthogonal, arrow: triangle}
+      - {from: website, to: content, routing: orthogonal, arrow: triangle}
+
+```
+
+## 3. 打开本地 Studio
+
+回到终端，运行：
+
+```bash
+isotopo studio website.yaml
+```
+
+在浏览器中打开**终端打印的 URL**。地址以 `http://localhost:` 开头，访问的是你电脑上运行的编辑器。编辑期间请保持终端运行。
+
+画布中应出现三个相连的对象：**访客 → 网站 → 内容库**，对应英文名称 **Visitor、Website、Content library**。如果命令提示找不到文件，检查终端是否位于 `website.yaml` 所在文件夹。
+
+## 4. 修改一个名称
+
+点击图中的 **Website**。在 **Properties（属性）** 中，将 **Display name（显示名称）** 改为 **My website**，按 Enter。确认画布中的名称随即更新。也可以直接拖动节点调整位置；需要恢复时使用 Undo（撤销）。
+
+有效编辑会自动保存到 `website.yaml`。关闭前确认顶部显示 **Auto-saved to file（已自动保存到文件）**。如果保存失败，保持编辑器打开并使用重试操作。
+
+## 5. 导出图片，下次继续编辑
+
+打开 **Export → SVG image（导出 → SVG 图片）**，保存下载的图片，再打开它确认包含 **My website**。这张图片可以放入文档、演示稿或 README。
+
+同时保留 `website.yaml`，它是可继续编辑的源文件。下次在这个文件夹打开终端，再运行 `isotopo studio website.yaml` 即可。需要把源码和独立布局状态打包为便携项目时，按 [Studio 使用指南](/zh/guides/studio) 的项目工作流操作。
+
+结束后，在终端按 **Ctrl+C** 停止本地编辑器；保存的文件仍然保留。下次修改后需要重新导出 SVG，旧图片不会自动更新。
+
+## 接下来
+
+- [使用 Studio 的节点、连线和画布控件](/zh/guides/studio)。
+- [让 Agent 创建和修改图](/zh/getting-started/00-onboarding)：可选步骤，本教程不调用模型。
+- [编写 D2 并从命令行出图](/zh/guides/cli-quickstart)。
+- [查看架构图示例（英文）](/gallery)。
+
+[English](/guides/manual-quickstart)
+
+<link rel="alternate" hrefLang="en" href="https://iso-topology.mintlify.site/guides/manual-quickstart" />
+<link rel="alternate" hrefLang="zh" href="https://iso-topology.mintlify.site/zh/guides/manual-quickstart" />

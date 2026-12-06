@@ -1,5 +1,5 @@
 param(
-  [string]$Version = '0.22.1', # release-version
+  [string]$Version = '0.23.0', # release-version
   [string]$InstallDir = (Join-Path $env:LOCALAPPDATA 'iso-topology\bin')
 )
 $ErrorActionPreference = 'Stop'
@@ -29,7 +29,8 @@ try {
   Write-Host "Installed iso-topology $Version to $InstallDir"
   Write-Host 'For this PowerShell session:'
   Write-Host ('$env:Path = "' + $InstallDir + ';$env:Path"')
-  Write-Host "Run: & `"$InstallDir\isotopo.exe`" doctor"
-  Write-Host "Then: & `"$InstallDir\isotopo.exe`" studio"
+  Write-Host "Connect your agent: & `"$InstallDir\isotopo.exe`" setup --list"
+  Write-Host "Generic MCP configuration: & `"$InstallDir\isotopo.exe`" setup generic"
+  Write-Host 'Then ask your agent to draw your architecture: https://iso-topology.mintlify.site/quickstart'
   Write-Host 'Upgrade: rerun the installer after stopping Studio. Uninstall: remove the two executables; your diagrams are kept.'
 } finally { Remove-Item $work -Recurse -Force }

@@ -8,6 +8,7 @@ import (
 	"github.com/NexusFox88/iso-topology/internal/editing"
 	"github.com/NexusFox88/iso-topology/internal/engine"
 	"io"
+	"net"
 	"net/http"
 	"os"
 	"path/filepath"
@@ -609,6 +610,25 @@ func serveFile(in string) error {
 	if port == "" {
 		port = "8731"
 	}
+	listener, err := net.Listen("tcp", "localhost:"+port)
+	if err != nil {
+		return err
+	}
+	defer listener.Close()
+	if readyPath := os.Getenv(studioReadyEnv); readyPath != "" {
+		source, err := filepath.Abs(in)
+		if err != nil {
+			return err
+		}
+		ready := studioReady{PID: os.Getpid(), URL: "http://" + listener.Addr().String(), Source: source}
+		data, err := json.Marshal(ready)
+		if err != nil {
+			return err
+		}
+		if err := os.WriteFile(readyPath, data, 0600); err != nil {
+			return err
+		}
+	}
 	fmt.Printf("isotopo Studio · %s\nopen:  http://localhost:%s\nlive editing — UI changes auto-save to %s, and external edits to it reload in the UI\n", in, port, in)
-	return http.ListenAndServe("localhost:"+port, handler)
+	return http.Serve(listener, handler)
 }

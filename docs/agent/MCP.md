@@ -1,6 +1,6 @@
 ---
 title: "Generate architecture diagrams with MCP"
-description: "Generate editable architecture diagrams through local MCP tools. Connect Claude Code or Codex, keep YAML source, and inspect rendering diagnostics."
+description: "Generate editable architecture diagrams through local MCP tools. Connect your existing agent, keep editable projects, and inspect rendering diagnostics."
 ---
 
 For a complete example, [create and revise a service diagram with an agent](/guides/ai-architecture-diagram-workflow), then [keep manual layout edits across revisions](/guides/preserve-diagram-layout).
@@ -17,7 +17,7 @@ New to the tool? Start with the [AI quickstart](../getting-started/00-onboarding
 For new diagrams, use `iso_design` with `dsl` and `format`. The result includes
 SVG/source/report paths, a portable `project.isotopo.json`, and `layout_state`. With the next source revision, pass
 that state as `previous`; use `reflow: true` to recompose unlocked nodes.
-Open the project with `isotopo serve <path>/project.isotopo.json` for local Studio editing. Save source/state pairs for undo and reopen. `width` is the intended display width
+Open the project with `isotopo studio --background <path>/project.isotopo.json` for local Studio editing. Save source/state pairs for undo and reopen. `width` is the intended display width
 in pixels (default 960). Explicit author placements and styles remain constraints.
 
 Inspect `readability`, `display`, final issues and the actual SVG. A successful
@@ -31,19 +31,18 @@ remains available for directly authored rendering without design-state selection
 Install both native executables using [Installation](/getting-started/01-install), then run:
 
 ```bash
-isotopo doctor
-claude mcp add --scope project isotopo -- isotopo-mcp
-# Alternatively, register with Codex:
-codex mcp add isotopo -- /absolute/path/to/isotopo-mcp
+isotopo setup --list
+# No client assumption: print portable stdio MCP configuration
+isotopo setup generic
 ```
 
-`doctor` verifies local launch, MCP initialization and required tool discovery. It does not invoke a model or spend API credits. Client registration alone does not prove a model successfully called the tools; inspect the connected tools in your client.
+`isotopo setup <client>` registers supported clients or prints their import configuration; see [all integrations](/agent/clients). Automatic registration runs `doctor` first to verify local launch, MCP initialization and required tool discovery. It does not invoke a model or spend API credits. Client registration alone does not prove a model successfully called the tools; inspect the connected tools in your client.
 
 ### Node / npx without a Go installation
 
 ```bash
-claude mcp add --scope project isotopo -- npx --yes --package=https://github.com/NexusFox88/iso-topology/releases/download/v0.22.1/iso-topology-0.22.1.tgz isotopo-mcp
-codex mcp add isotopo -- npx --yes --package=https://github.com/NexusFox88/iso-topology/releases/download/v0.22.1/iso-topology-0.22.1.tgz isotopo-mcp
+claude mcp add --scope project isotopo -- npx --yes --package=https://github.com/NexusFox88/iso-topology/releases/download/v0.23.0/iso-topology-0.23.0.tgz isotopo-mcp
+codex mcp add isotopo -- npx --yes --package=https://github.com/NexusFox88/iso-topology/releases/download/v0.23.0/iso-topology-0.23.0.tgz isotopo-mcp
 ```
 
 Node 20+ and system tar are required. The first launch downloads the matching release and verifies pinned hashes; download messages go to stderr, leaving MCP stdout clean. Run the same package with `isotopo doctor` once before connecting a client with a short startup timeout.
@@ -54,54 +53,26 @@ Node 20+ and system tar are required. The first launch downloads the matching re
 npx skills add NexusFox88/iso-topology --skill draw-iso-diagram
 ```
 
-Choose your client and installation scope in the installer. To pin the skill to this release, download its source at tag `v0.22.1` and install the `skills/draw-iso-diagram` directory. The existing [copy/link installer](https://github.com/NexusFox88/iso-topology/blob/main/skills/README.md) remains available. A skill supplies instructions; it does not install the renderer or configure MCP.
+Choose your client and installation scope in the installer. To pin the skill to this release, download its source at tag `v0.23.0` and install the `skills/draw-iso-diagram` directory. The existing [copy/link installer](https://github.com/NexusFox88/iso-topology/blob/main/skills/README.md) remains available. A skill supplies instructions; it does not install the renderer or configure MCP.
 
 ### MCPB desktop bundle
 
-[v0.22.1 MCPB bundle](https://github.com/NexusFox88/iso-topology/releases/download/v0.22.1/iso-topology-mcp-0.22.1.mcpb) · [SHA-256](https://github.com/NexusFox88/iso-topology/releases/download/v0.22.1/mcpb-checksums.txt) · [Registry metadata](https://github.com/NexusFox88/iso-topology/releases/download/v0.22.1/server.json)
+[v0.23.0 MCPB bundle](https://github.com/NexusFox88/iso-topology/releases/download/v0.23.0/iso-topology-mcp-0.23.0.mcpb) · [SHA-256](https://github.com/NexusFox88/iso-topology/releases/download/v0.23.0/mcpb-checksums.txt) · [Registry metadata](https://github.com/NexusFox88/iso-topology/releases/download/v0.23.0/server.json)
 
 The bundle contains the same release's native stdio server for macOS, Linux and Windows on amd64/arm64. A compatible host supplies Node 18+. No Go toolchain or executable download at startup is required. Verify the bundle checksum before importing. The release pipeline verifies the unpacked manifest command and publishes matching Registry metadata; this does not certify installation in every desktop host or inclusion in its curated directory.
 {/* distribution:end */}
 
-## Register
+## Register any local MCP client
 
-**Claude Code:**
-
-```bash
-claude mcp add isotopo -- isotopo-mcp
-```
-
-**Codex CLI:**
+Use [client setup](/agent/clients) for automatic registration, client-specific import steps, or a terminal-only workflow. The server is **local stdio**; it is not a hosted HTTP endpoint.
 
 ```bash
-codex mcp add isotopo -- /absolute/path/to/isotopo-mcp
+isotopo setup generic
 ```
 
-Approve the local server's tool calls when the client requests permission.
-For unattended tests, configure the client's normal approval workflow first:
-a session that denies every approval cannot complete MCP calls. Do not disable
-the sandbox to work around a client configuration error.
+This prints the installed executable's absolute path in a portable `mcpServers` object. Import the entry using your client's configuration editor; configuration wrappers differ across clients. The underlying transport is always stdio, the command is `isotopo-mcp`, and no arguments or environment variables are required.
 
-The agent also needs a working local file-writing tool to save the authored
-source. Verify the tools actually exposed by your client version; naming a
-tool in a launch argument does not prove it is available. A source file and
-an SVG exported from different revisions are not a successful handoff.
-
-**Claude Desktop / generic MCP client** — add to the client's MCP
-config (e.g. `claude_desktop_config.json`):
-
-```json
-{
-  "mcpServers": {
-    "isotopo": {
-      "command": "isotopo-mcp"
-    }
-  }
-}
-```
-
-(Use the absolute path from `which isotopo-mcp` if your client
-doesn't inherit `$GOPATH/bin` on PATH.)
+Initialization supplies the agent with the create → inspect → show → revise → Studio handoff workflow. Use the client's normal approvals. File-reading access is needed to continue from saved projects; terminal access is needed to start Studio for the user. Clients without those tools can render with MCP, but need an explicit file/server handoff.
 
 ## Tools
 

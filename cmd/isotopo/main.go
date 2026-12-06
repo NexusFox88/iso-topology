@@ -31,17 +31,18 @@ func main() {
 	switch os.Args[1] {
 	case "version", "--version":
 		fmt.Println("isotopo " + versionString())
+	case "setup":
+		if err := setupAgent(os.Args[2:], os.Stdout, os.Stderr); err != nil {
+			fmt.Fprintln(os.Stderr, "error:", err)
+			os.Exit(1)
+		}
 	case "doctor":
 		if err := doctor(os.Stdout); err != nil {
 			fmt.Fprintln(os.Stderr, "error:", err)
 			os.Exit(1)
 		}
 	case "studio":
-		file, err := prepareStudio(os.Args[2:])
-		if err == nil {
-			err = serveFile(file)
-		}
-		if err != nil {
+		if err := studioCommand(os.Args[2:], os.Stdout); err != nil {
 			fmt.Fprintln(os.Stderr, "error:", err)
 			os.Exit(1)
 		}
