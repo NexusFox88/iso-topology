@@ -5133,7 +5133,7 @@ The [maintainer-run comparison](../agent/evaluation.md) records specific iso-top
 
 - [Make a README diagram](../getting-started/05-publishing.md): edit a three-component service and export it into your repository.
 - [Compare Mermaid and isometric views](/articles/mermaid-to-isometric-architecture-diagrams): the same components, connections and colors in three worked examples.
-- [Draw a cloud architecture with your agent](/guides/agent-isometric-cloud-architecture): start from Kubernetes, save a project, then make another edit.
+- [Draw a cloud architecture with your agent](/guides/agent-isometric-cloud-architecture): start from an AWS application, save a project, then insert SQS.
 
 ---
 
@@ -10356,6 +10356,8 @@ Source: https://iso-topology.mintlify.site/zh/guides/open-source-architecture-di
 ## 直接试一张可继续编辑的图
 
 从[本地 Studio 快速开始](/zh/quickstart) 打开示例、修改节点并导出 SVG。CLI 与编辑器在你的电脑上运行，不调用模型；教程包含安装和保存步骤。
+
+想先试一次完整修改，可以[绘制 AWS 应用并加入 SQS](/zh/guides/agent-isometric-cloud-architecture)，下载修改前后项目并继续编辑。
 
 如果你已有具体任务，可以继续查看 [RAG](../../examples/rag-pipeline.md)、[ClickHouse](../../examples/clickhouse-architecture.md)、[LangChain](../../examples/langchain-agent-architecture.md)的完整图源与修改任务，或通过 [CI 发布流程](../../getting-started/05-publishing.md)让文档随源码更新。
 

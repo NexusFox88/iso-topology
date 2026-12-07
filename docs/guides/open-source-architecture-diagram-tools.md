@@ -47,4 +47,4 @@ The [maintainer-run comparison](../agent/evaluation.md) records specific iso-top
 
 - [Make a README diagram](../getting-started/05-publishing.md): edit a three-component service and export it into your repository.
 - [Compare Mermaid and isometric views](/articles/mermaid-to-isometric-architecture-diagrams): the same components, connections and colors in three worked examples.
-- [Draw a cloud architecture with your agent](/guides/agent-isometric-cloud-architecture): start from Kubernetes, save a project, then make another edit.
+- [Draw a cloud architecture with your agent](/guides/agent-isometric-cloud-architecture): start from an AWS application, save a project, then insert SQS.

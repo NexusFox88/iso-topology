@@ -48,6 +48,8 @@ description: "对比可视化画布、代码即图表、C4 建模和等距架构
 
 从[本地 Studio 快速开始](/zh/quickstart) 打开示例、修改节点并导出 SVG。CLI 与编辑器在你的电脑上运行，不调用模型；教程包含安装和保存步骤。
 
+想先试一次完整修改，可以[绘制 AWS 应用并加入 SQS](/zh/guides/agent-isometric-cloud-architecture)，下载修改前后项目并继续编辑。
+
 如果你已有具体任务，可以继续查看 [RAG](../../examples/rag-pipeline.md)、[ClickHouse](../../examples/clickhouse-architecture.md)、[LangChain](../../examples/langchain-agent-architecture.md)的完整图源与修改任务，或通过 [CI 发布流程](../../getting-started/05-publishing.md)让文档随源码更新。
 
 选择绘图工具前，先[确定架构视图](./choose-architecture-view.md)：系统上下文、逻辑容器、部署实例和请求场景回答不同问题。
