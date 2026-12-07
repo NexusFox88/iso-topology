@@ -1,10 +1,11 @@
-// isotopo-mcp is a Model Context Protocol (MCP) server exposing the
-// iso-topology agent loop as seven tools — iso_capabilities,
-// iso_validate, iso_evaluate, iso_repair, iso_render, iso_preview,
-// iso_snapshot — over the stdio
-// transport, so MCP clients (Claude Code, Claude Desktop, Cursor, …)
-// can draw and self-correct isometric diagrams without shelling out to
-// the CLI.
+// isotopo-mcp is a local Model Context Protocol (MCP) server for creating,
+// editing, validating, and rendering architecture diagrams. Clients connect
+// over stdio and discover the available tools through tools/list.
+//
+// iso_design saves editable projects and renders isometric (2.5D) or top-down
+// views. The other tools expose capabilities, validation, evaluation, repair,
+// rendering, previews, PNG snapshots, and optional node appearances. Projects
+// can also be opened in the local Studio editor with the isotopo CLI.
 //
 // The implementation is a deliberately minimal, dependency-free
 // JSON-RPC 2.0 loop (newline-delimited messages per the MCP stdio
@@ -12,7 +13,7 @@
 // and ignores notifications. Anything fancier (resources, prompts)
 // belongs in a future revision.
 //
-// Setup: docs/agent/MCP.md.
+// Setup: https://iso-topology.mintlify.site/agent/MCP.
 package main
 
 import (
