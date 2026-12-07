@@ -1,6 +1,6 @@
 {
   "name": "@nexusfox88/iso-topology",
-  "version": "0.23.0",
+  "version": "0.23.1",
   "description": "Local architecture diagrams, Studio and MCP powered by the iso-topology Go engine",
   "license": "Apache-2.0",
   "repository": {
