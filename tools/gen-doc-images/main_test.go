@@ -1,13 +1,45 @@
 package main
 
 import (
+	"bytes"
 	iso "github.com/NexusFox88/iso-topology"
 	"image"
 	"image/color"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"testing"
 )
+
+func TestReviewRetainsSameNamedImagesFromDifferentArticles(t *testing.T) {
+	if _, err := exec.LookPath("resvg"); err != nil {
+		t.Skip("resvg required")
+	}
+	dir := t.TempDir()
+	args := fontArgs(t.TempDir())
+	for _, tc := range []struct{ path, color string }{
+		{"articles/queue-edit/before", "red"}, {"aws-agent/before", "blue"},
+	} {
+		e := Example{SVG: "docs/assets/" + tc.path + ".svg"}
+		svg := `<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 10 10"><rect width="10" height="10" fill="` + tc.color + `"/></svg>`
+		if err := reviewExample(e, svg, nil, dir, args); err != nil {
+			t.Fatal(err)
+		}
+	}
+	for _, size := range []string{"320.png", "576.png", "1600.png"} {
+		first, err := os.ReadFile(filepath.Join(dir, "articles/queue-edit/before", size))
+		if err != nil {
+			t.Fatal(err)
+		}
+		second, err := os.ReadFile(filepath.Join(dir, "aws-agent/before", size))
+		if err != nil {
+			t.Fatal(err)
+		}
+		if bytes.Equal(first, second) {
+			t.Fatal("one review overwrote the other")
+		}
+	}
+}
 
 func healthyRoute() iso.ConnectorRoute {
 	return iso.ConnectorRoute{Index: 0, Drawing: &iso.ConnectorDrawing{

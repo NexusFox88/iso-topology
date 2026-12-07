@@ -235,7 +235,7 @@ func reviewPlanExample(e Example, dir string, args []string) error {
 		scene = result.Preview("top")
 		report = result.Report
 	}
-	folder := filepath.Join(dir, strings.TrimSuffix(filepath.Base(e.SVG), ".svg"), "top")
+	folder := filepath.Join(reviewFolder(e, dir), "top")
 	write(filepath.Join(folder, "topology.svg"), []byte(scene.SVG))
 	for _, width := range []int{320, 576, 1600} {
 		if err := raster(scene.SVG, filepath.Join(folder, fmt.Sprintf("%d.png", width)), width, args); err != nil {

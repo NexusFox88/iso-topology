@@ -296,6 +296,26 @@ class DownloadAuditTest(unittest.TestCase):
         self.assertTrue(report["passed"], report["errors"])
         self.assertEqual(calls, [url])
 
+    def test_diff_download_is_not_skipped_when_host_returns_404(self):
+        for extension in ["diff", "patch"]:
+            with self.subTest(extension=extension):
+                path = f"assets/change.{extension}"
+                url = BASE + "/" + path
+                source = b"--- before\n+++ after\n@@ -1 +1 @@\n-old\n+new\n"
+                report, calls = self.run_downloads(f'<a href="/{path}">Changes</a>',
+                    {"docs/" + path: source},
+                    {url: HTTPError(url, 404, "Not Found", {}, None)})
+                self.assertFalse(report["passed"])
+                self.assertEqual(calls, [url])
+                self.assertIn("404", report["errors"][0])
+
+                pinned = "https://raw.githubusercontent.com/NexusFox88/iso-topology/" + "a" * 40 + "/docs/" + path
+                report, calls = self.run_downloads(f'<a href="{pinned}">Changes</a>',
+                    {"docs/" + path: source},
+                    {pinned: (pinned, {"Content-Type": "text/plain"}, source)})
+                self.assertTrue(report["passed"], report["errors"])
+                self.assertEqual(calls, [pinned])
+
     def test_pinned_cdn_caption_content_type_cors_and_source(self):
         url = "https://cdn.jsdelivr.net/gh/NexusFox88/iso-topology@" + "a" * 40 + "/docs/assets/captions.vtt"
         source = b"WEBVTT\n\n00:00.000 --> 00:01.000\nHello\n"

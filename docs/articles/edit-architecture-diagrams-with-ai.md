@@ -11,7 +11,7 @@ The before and after projects below contain the same client, API, Redis, Postgre
 
 ![Before and after adding a queue, with matched scale, colors and existing node positions](/assets/articles/queue-edit/comparison.svg)
 
-[Full-size comparison](/assets/articles/queue-edit/comparison.png) · [Before project](/assets/articles/queue-edit/before.isotopo.json) · [After project](/assets/articles/queue-edit/after.isotopo.json) · [Exact source diff](/assets/articles/queue-edit/change.diff)
+[Full-size comparison](/assets/articles/queue-edit/comparison.png) · [Before project](/assets/articles/queue-edit/before.isotopo.json) · [After project](/assets/articles/queue-edit/after.isotopo.json) · [Exact source diff](https://raw.githubusercontent.com/NexusFox88/iso-topology/bbec870957a27d18668f72e692ed937d98d6370b/docs/assets/articles/queue-edit/change.diff)
 
 ## Try it with your agent
 
@@ -97,7 +97,7 @@ For an [MCP client](/agent/MCP), pass the edited source as `dsl` and the current
 
 ## 3. Review the source change before the picture
 
-Download the [before YAML](/assets/articles/queue-edit/before.yaml), [after YAML](/assets/articles/queue-edit/after.yaml) and [full diff](/assets/articles/queue-edit/change.diff).
+Download the [before YAML](/assets/articles/queue-edit/before.yaml), [after YAML](/assets/articles/queue-edit/after.yaml) and [full diff](https://raw.githubusercontent.com/NexusFox88/iso-topology/bbec870957a27d18668f72e692ed937d98d6370b/docs/assets/articles/queue-edit/change.diff).
 
 The logical edge change is:
 

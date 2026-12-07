@@ -125,8 +125,15 @@ func pixelCoverage(full, without image.Image, d *iso.ConnectorDrawing, origin [2
 	}
 	return float64(seen) / float64(total), maxGap
 }
+func reviewFolder(e Example, dir string) string {
+	// Keep the asset's directory: separate tutorials often use before.svg and
+	// after.svg. A basename-only directory silently overwrites earlier reviews.
+	name := strings.TrimPrefix(filepath.ToSlash(e.SVG), "docs/assets/")
+	return filepath.Join(dir, filepath.FromSlash(strings.TrimSuffix(name, ".svg")))
+}
+
 func reviewExample(e Example, svg string, routes []iso.ConnectorRoute, dir string, args []string) error {
-	name := strings.TrimSuffix(filepath.Base(e.SVG), ".svg")
+	name := e.SVG
 	m := viewbox.FindStringSubmatch(svg)
 	if m == nil {
 		return fmt.Errorf("missing viewBox")
@@ -136,7 +143,7 @@ func reviewExample(e Example, svg string, routes []iso.ConnectorRoute, dir strin
 	if w <= 0 || h <= 0 {
 		return fmt.Errorf("invalid viewBox")
 	}
-	folder := filepath.Join(dir, name)
+	folder := reviewFolder(e, dir)
 	if err := os.MkdirAll(folder, 0755); err != nil {
 		return err
 	}

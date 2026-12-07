@@ -254,7 +254,7 @@ def page_errors(url, final, headers, body):
 
 
 
-DOWNLOAD_SUFFIXES = {".yaml", ".yml", ".d2", ".json", ".txt", ".vtt", ".svg", ".png", ".mp4", ".pdf", ".zip"}
+DOWNLOAD_SUFFIXES = {".yaml", ".yml", ".d2", ".json", ".txt", ".diff", ".patch", ".vtt", ".svg", ".png", ".mp4", ".pdf", ".zip"}
 RAW_DOCS = re.compile(r"^/NexusFox88/iso-topology/[0-9a-f]{40}/docs/(.+)$")
 DOWNLOAD_MIME = {".svg": "image/svg+xml", ".png": "image/png", ".mp4": "video/mp4",
                  ".vtt": "text/vtt", ".pdf": "application/pdf"}

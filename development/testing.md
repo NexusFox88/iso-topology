@@ -93,7 +93,7 @@ path-data whitespace. SVG comparison retains text whitespace, styles, attributes
 and path commands; both raw hashes and `bytes_match` remain in the report. Cross-origin caption tracks also need `text/vtt` and a matching CORS
 header. Repeated links are fetched once; binary data is not decoded as text.
 
-Recognized file extensions are YAML/YML, D2, JSON, TXT, VTT, SVG, PNG, MP4, PDF,
+Recognized file extensions are YAML/YML, D2, JSON, TXT, DIFF/PATCH, VTT, SVG, PNG, MP4, PDF,
 and ZIP; the report lists them in `download_extensions`. Download coverage
 includes explicit links under the documentation `assets/` and
 `agent/schema/` paths, commit-pinned raw files from this repository's `docs/`, and

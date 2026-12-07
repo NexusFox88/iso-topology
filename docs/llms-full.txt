@@ -2090,7 +2090,7 @@ The before and after projects below contain the same client, API, Redis, Postgre
 
 ![Before and after adding a queue, with matched scale, colors and existing node positions](/assets/articles/queue-edit/comparison.svg)
 
-[Full-size comparison](/assets/articles/queue-edit/comparison.png) · [Before project](/assets/articles/queue-edit/before.isotopo.json) · [After project](/assets/articles/queue-edit/after.isotopo.json) · [Exact source diff](/assets/articles/queue-edit/change.diff)
+[Full-size comparison](/assets/articles/queue-edit/comparison.png) · [Before project](/assets/articles/queue-edit/before.isotopo.json) · [After project](/assets/articles/queue-edit/after.isotopo.json) · [Exact source diff](https://raw.githubusercontent.com/NexusFox88/iso-topology/bbec870957a27d18668f72e692ed937d98d6370b/docs/assets/articles/queue-edit/change.diff)
 
 ## Try it with your agent
 
@@ -2176,7 +2176,7 @@ For an [MCP client](/agent/MCP), pass the edited source as `dsl` and the current
 
 ## 3. Review the source change before the picture
 
-Download the [before YAML](/assets/articles/queue-edit/before.yaml), [after YAML](/assets/articles/queue-edit/after.yaml) and [full diff](/assets/articles/queue-edit/change.diff).
+Download the [before YAML](/assets/articles/queue-edit/before.yaml), [after YAML](/assets/articles/queue-edit/after.yaml) and [full diff](https://raw.githubusercontent.com/NexusFox88/iso-topology/bbec870957a27d18668f72e692ed937d98d6370b/docs/assets/articles/queue-edit/change.diff).
 
 The logical edge change is:
 
@@ -4031,7 +4031,7 @@ Save the updated project and reopen it to check that the edit survives.
 
 The API now submits jobs to SQS, and the worker consumes them. The database and cache paths stay in place. These arrows show job flow; the worker polls SQS to receive messages.
 
-[Open the full-size result](/assets/aws-agent/after.svg) · [Download the revised project](/assets/aws-agent/after.isotopo.json) · [Inspect the source diff](/assets/aws-agent/change.diff.txt)
+[Open the full-size result](/assets/aws-agent/after.svg) · [Download the revised project](/assets/aws-agent/after.isotopo.json) · [Inspect the source diff](https://raw.githubusercontent.com/NexusFox88/iso-topology/bbec870957a27d18668f72e692ed937d98d6370b/docs/assets/aws-agent/change.diff.txt)
 
 The example reserves room for SQS. Both versions keep the six original nodes at the same coordinates. Reopening each saved project reproduces its SVG; a later Worker label edit also survives reopening. In a crowded diagram, ask your agent to make room around the changed path before adding another component.
 
@@ -9685,7 +9685,7 @@ https://iso-topology.mintlify.site/assets/aws-agent/after.isotopo.json
 
 API 现在把任务提交到 SQS，由 Worker 消费。数据库和缓存的连接保持原样。这里的箭头表示任务流向；实际接收消息时，由 Worker 轮询 SQS。
 
-[查看修改后的完整 SVG](/assets/aws-agent/after.svg) · [下载修改后的项目](/assets/aws-agent/after.isotopo.json) · [查看图源差异](/assets/aws-agent/change.diff.txt)
+[查看修改后的完整 SVG](/assets/aws-agent/after.svg) · [下载修改后的项目](/assets/aws-agent/after.isotopo.json) · [查看图源差异](https://raw.githubusercontent.com/NexusFox88/iso-topology/bbec870957a27d18668f72e692ed937d98d6370b/docs/assets/aws-agent/change.diff.txt)
 
 示例为 SQS 留出了空间，修改前后六个原有节点的坐标一致。两份项目重新打开都能重现对应的 SVG，后续修改 Worker 名称也能保存并重开。图比较拥挤时，可以先让 Agent 给这条路径腾出空间，再加入组件。
 
