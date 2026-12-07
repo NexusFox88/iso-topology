@@ -48,6 +48,7 @@ func DesignConnectorSpace(scene render.SceneResult, width, svgWidth float64) (ma
 				break
 			}
 			cut := 0.0
+			endpointTrim := 0.0
 			if d.Spatial != nil && d.Spatial.Mode == "depth" {
 				for _, span := range d.Spatial.Spans {
 					if span.Segment == segment && len(span.Occluders) > 0 {
@@ -57,11 +58,23 @@ func DesignConnectorSpace(scene render.SceneResult, width, svgWidth float64) (ma
 			} else {
 				for _, span := range d.Coverage.Spans {
 					if span.Segment == segment && len(span.OpaqueParts) > 0 {
+						// Submitted SVG coordinates are rounded. At a contour dock,
+						// that can put a few thousandths of a pixel inside the body.
+						// Deduct that uncertain endpoint length rather than treating
+						// it as a body hiding the entire approach. Interior coverage
+						// and coverage beyond the serialization tolerance still cut
+						// the lead, including on the final segment.
+						tail := l * (1 - span.T0)
+						if segment == last && span.T1 == 1 && tail >= 0 &&
+							tail <= math.Min(.03, d.Coverage.BoundaryError) {
+							endpointTrim = math.Max(endpointTrim, tail)
+							continue
+						}
 						cut = math.Max(cut, span.T1)
 					}
 				}
 			}
-			visible += l * (1 - math.Min(1, math.Max(0, cut)))
+			visible += math.Max(0, l*(1-math.Min(1, math.Max(0, cut)))-endpointTrim)
 			if cut > 0 {
 				break
 			}

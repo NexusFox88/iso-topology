@@ -1,0 +1,19 @@
+    - from: api.port-front
+      to: queue.port-back
+      routing: orthogonal
+      arrow: triangle
+      stroke:
+        color: '#545B64'
+        width: 3.2
+      waypoints:
+      - wx: -12
+        wy: 145
+      - wx: -132
+        wy: 145
+    - from: queue.port-right
+      to: worker.port-left
+      routing: orthogonal
+      arrow: triangle
+      stroke:
+        color: '#545B64'
+        width: 3.2

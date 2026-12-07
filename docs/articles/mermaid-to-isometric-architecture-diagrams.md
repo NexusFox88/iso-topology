@@ -201,3 +201,5 @@ No. They are small illustrative graphs for explaining layout and presentation. A
 Article prepared with AI assistance. The comparison images are generated from the linked diagram sources, not generated bitmap artwork.
 
 Try a structural revision next: [add a queue to an existing architecture diagram](/articles/edit-architecture-diagrams-with-ai), with before/after projects, the exact source diff and a checked reopen workflow.
+
+For an AWS application with official service icons, [start from the editable AWS example and add SQS](/guides/agent-isometric-cloud-architecture). The walkthrough includes both saved projects and the source diff.

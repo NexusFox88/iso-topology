@@ -199,6 +199,22 @@
       "png": [
         "docs/assets/articles/queue-edit/after.png"
       ]
+    },
+    {
+      "source": "docs/assets/aws-agent/before.yaml",
+      "design": true,
+      "svg": "docs/assets/aws-agent/before.svg",
+      "png": [
+        "docs/assets/aws-agent/before.png"
+      ]
+    },
+    {
+      "source": "docs/assets/aws-agent/after.yaml",
+      "design": true,
+      "svg": "docs/assets/aws-agent/after.svg",
+      "png": [
+        "docs/assets/aws-agent/after.png"
+      ]
     }
   ],
   "excluded": {

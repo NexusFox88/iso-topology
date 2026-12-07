@@ -255,5 +255,23 @@
       "docs/assets/articles/queue-edit/after.svg": "736308fea4802aa57c0e1748f17bce821ac5ab903b2a1da70dd6519225c0fab7"
     },
     "connectors": 6
+  },
+  {
+    "source": "docs/assets/aws-agent/before.yaml",
+    "source_sha256": "1f45a84efb4a4473b52b3f2c5b8658118b93339f495fda5ef9ce6b376623464d",
+    "files_sha256": {
+      "docs/assets/aws-agent/before.png": "5ddf8a92ba4485c487625180bd7fdbe2f485068705e06b4a77e87290e7492e92",
+      "docs/assets/aws-agent/before.svg": "a7e1c345f2af3809e4f5b4ab98968922aafc88a8216e4b841cca351bb97d7ea2"
+    },
+    "connectors": 6
+  },
+  {
+    "source": "docs/assets/aws-agent/after.yaml",
+    "source_sha256": "7c7e94f383021d2a61ec8d6983a049aaeb23e8e58b91f100c55d06a570d8b164",
+    "files_sha256": {
+      "docs/assets/aws-agent/after.png": "f24872213859862b0c2e7a6724be58851c9f4c48a03507f768ff8f9ee7316b7c",
+      "docs/assets/aws-agent/after.svg": "a2589496455fbc3abd15b843689ab3dd7b43a23b509b9390d950b9272b739b70"
+    },
+    "connectors": 7
   }
 ]

@@ -1,77 +1,83 @@
 ---
-title: "How to draw editable 2.5D cloud architecture diagrams with an agent"
-sidebarTitle: "Agent-drawn 2.5D cloud diagrams"
-description: "Use iso-topology with a coding agent to author cloud architecture source, render isometric SVG, inspect connections and continue editing in local Studio. Includes prompts and downloadable projects."
+title: "Draw an AWS architecture with your agent"
+sidebarTitle: "Draw an AWS architecture"
+description: "Create an editable AWS diagram, then add SQS without moving the existing services. Includes official AWS icons, before-and-after projects, and local Studio steps."
 ---
 
-Draw a cloud architecture, inspect its request paths, then make the next change in Studio. This walkthrough uses a Kubernetes example and a queue insertion to show how your agent and the editor can work on the same saved project.
+Describe your application to your coding agent and get a diagram you can keep editing. This example starts with an API and a background worker running on ECS, then adds an SQS queue between them.
 
-[What iso-topology is](/concepts/what-is-iso-topology) · [中文任务指南](/zh/guides/agent-isometric-cloud-architecture)
+![AWS application: a client reaches an ECS API through an ALB; the API uses ElastiCache and RDS and calls an ECS worker](/assets/aws-agent/before.svg)
 
-## Start from a concrete cloud diagram
+[Open the full-size SVG](/assets/aws-agent/before.svg) · [Download the editable project](/assets/aws-agent/before.isotopo.json) · [中文](/zh/guides/agent-isometric-cloud-architecture)
 
-![Kubernetes request-path example with editable source](/assets/kubernetes-request.svg)
+The services use [AWS's architecture icons](https://aws.amazon.com/architecture/icons/) and their original category colors. The white isometric bases keep the diagram readable on a document page. This view shows application relationships; use a separate deployment view when you need VPCs, subnets and availability zones.
 
-The [Kubernetes example](/examples/kubernetes-architecture) distinguishes request paths from ownership and provides source. Adapt the infrastructure actually present in your system instead of treating every icon in an example as a required component.
+## Ask your agent to draw it
 
-Send your agent this request, replacing the system description with your own:
+Paste this into your coding agent's chat, in a folder where it can save files:
 
 ```text
-Use the open-source project NexusFox88/iso-topology to draw an editable
-2.5D architecture diagram. Official setup:
+Install iso-topology if needed, using its official installation guide:
 https://iso-topology.mintlify.site/getting-started/01-install
 
-Illustrate this proposed system:
-Internet client → ingress → application service → Postgres.
-The application also sends background jobs to a queue; a worker consumes
-those jobs. Group the application and worker as the application tier.
-Show the database as the data tier. This is a proposal, not a discovered
-production deployment; do not invent cloud resources or availability zones.
+Draw this proposed AWS application:
+Client → Application Load Balancer → API on Amazon ECS.
+The API uses Amazon RDS for PostgreSQL and Amazon ElastiCache.
+The API calls a worker on ECS; the worker writes results to RDS.
 
-Discover the installed tool's supported schema and icons first.
-Use YAML for the editable scene. Prefer automatic or relative placement,
-then make focused adjustments if the routes or labels are unclear.
-Use consistent node/edge styles and inspect arrows at document size.
-
-Save the source, SVG, report and .isotopo.json project.
-Return image and project links I can open, and disclose remaining warnings.
+Use this editable example as the starting point:
+https://iso-topology.mintlify.site/assets/aws-agent/before.isotopo.json
+Keep its official AWS icons, white background and gray connectors.
+Save the project locally, render it, and inspect its labels and arrows.
+Give me the SVG and editable project links, not just the source text.
 ```
 
-Your agent writes the YAML and renders it locally. If your source contains private infrastructure details, check your [agent client’s data settings](/guides/local-rendering-and-data) before sharing it.
+Your agent downloads the project and renders it locally. You should receive a picture or a link to `topology.svg`, plus `project.isotopo.json`. The project carries the source, layout state and embedded icons, so the next edit can start from the same drawing.
 
-## Choose CLI or MCP
+Prefer to install manually? Follow the [Quickstart installation steps](/quickstart#first-time-install-iso-topology), then send the same request. Agents with shell access can use the CLI immediately; [MCP setup](/agent/clients) is available for clients that use structured tool calls.
 
-After [installation](/getting-started/01-install), an agent with shell access can run:
+## Make the next change
+
+Continue in the same chat:
+
+```text
+Open the saved AWS diagram. Insert Amazon SQS between the API and worker:
+API → SQS → Worker. Keep the other relationships and existing node positions.
+Use the SQS icon and matching style from this example:
+https://iso-topology.mintlify.site/assets/aws-agent/after.isotopo.json
+
+Edit my saved project, render the result, and show what changed.
+Save the updated project and reopen it to check that the edit survives.
+```
+
+![The same AWS application after inserting SQS between the API and ECS worker; existing services retain their positions](/assets/aws-agent/after.svg)
+
+The API now submits jobs to SQS, and the worker consumes them. The database and cache paths stay in place. These arrows show job flow; the worker polls SQS to receive messages.
+
+[Open the full-size result](/assets/aws-agent/after.svg) · [Download the revised project](/assets/aws-agent/after.isotopo.json) · [Inspect the source diff](/assets/aws-agent/change.diff.txt)
+
+The example reserves room for SQS. Both versions keep the six original nodes at the same coordinates. Reopening each saved project reproduces its SVG; a later Worker label edit also survives reopening. In a crowded diagram, ask your agent to make room around the changed path before adding another component.
+
+## Adjust it in Studio
+
+Ask your agent to open the saved project in local Studio, or run this in a terminal from the folder containing the downloaded file:
 
 ```bash
-isotopo design architecture.yaml out/cloud
-isotopo serve out/cloud/project.isotopo.json
+isotopo serve before.isotopo.json
 ```
 
-`design` writes the source/state project and render artifacts; `serve` opens the local editing workflow. Inspect `report.json` and `topology.svg` before publishing. SVG generation does not require a rasterizer. PNG snapshots do; follow [export instructions](/getting-started/05-publishing).
+Open the local address printed by the command. Rename a component or adjust its placement, save, and give your agent the latest project for the next revision. For details on preserving manual changes, see [keep your layout when editing](/guides/preserve-diagram-layout).
 
-With MCP, connect the installed `isotopo-mcp` server using the [client setup](/agent/MCP). Start with capability discovery, then supply the authored `dsl` and `format` to `iso_design`. For the next revision, pass the current `layout_state` as `previous`. Tools and argument availability follow the installed version.
+To render the downloaded project without opening Studio:
 
-Use whichever interface fits your agent. Review the resulting architecture against your source files before publishing.
+```bash
+isotopo design before.isotopo.json out/aws
+```
 
-## Keep cloud facts separate from visual choices
+The SVG is at `out/aws/topology.svg`; the saved project is at `out/aws/project.isotopo.json`. Use the SVG in documentation, or follow [PNG export](/getting-started/05-publishing) when a publishing platform needs a raster image. On a phone, open the full-size SVG and zoom to read service names.
 
-For an existing deployment, ask the agent to read the relevant Terraform, Kubernetes or application files. Record the file behind each component and connection so a teammate can check the drawing.
+## Draw your own application
 
-Choose a [view](/guides/choose-architecture-view) before adding detail: logical services, deployment boundaries or a request path. Use groups for the VPCs, clusters and subnets relevant to that view.
+Replace the sample's services and relationships with your system. For an existing deployment, let your agent read the relevant Terraform, Kubernetes or application files and identify the source of each connection. [From code to an architecture diagram](/guides/architecture-diagrams-from-code) walks through that review.
 
-Choose icons from the [icon catalog](/agent/ICONS), then reuse a consistent style across the diagram.
-
-## Test the second edit
-
-Download the [queue-edit before project](/assets/articles/queue-edit/before.isotopo.json), ask the agent to insert Queue between API and Worker, and compare its result with the [worked example](/articles/edit-architecture-diagrams-with-ai).
-
-![Actual queue insertion with unchanged existing positions and matched visual style](/assets/articles/queue-edit/comparison.svg)
-
-Check the graph diff, render the changed source, reopen the exported project, and confirm the new relationship remains. Then change a label in Studio and reopen again. Keep the latest project as the handoff; an exported screenshot cannot preserve source and layout state.
-
-The example reserves space for the queue. For a denser diagram, make room locally or split the architecture into smaller views.
-
-## Continue editing
-
-Keep the latest project for the next revision. [Preserve manual placement](/guides/preserve-diagram-layout), [export for documentation](/getting-started/05-publishing), or review [supported formats and projections](/concepts/features-and-limits).
+For a more detailed edit walkthrough, see [add a queue to an existing diagram](/articles/edit-architecture-diagrams-with-ai). If you are choosing how to present the system first, compare [architecture views](/guides/choose-architecture-view) or the [Mermaid and isometric examples](/articles/mermaid-to-isometric-architecture-diagrams).

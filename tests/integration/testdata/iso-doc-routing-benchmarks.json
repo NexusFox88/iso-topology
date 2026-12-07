@@ -399,5 +399,45 @@
       0
     ],
     "source": "docs/assets/articles/queue-edit/after.yaml"
+  },
+  {
+    "source": "docs/assets/aws-agent/before.yaml",
+    "before": [
+      0,
+      0,
+      2,
+      1,
+      1,
+      0
+    ],
+    "max_bends": [
+      0,
+      0,
+      2,
+      1,
+      1,
+      0
+    ]
+  },
+  {
+    "source": "docs/assets/aws-agent/after.yaml",
+    "before": [
+      0,
+      0,
+      2,
+      1,
+      2,
+      0,
+      0
+    ],
+    "max_bends": [
+      0,
+      0,
+      2,
+      1,
+      2,
+      0,
+      0
+    ]
   }
 ]

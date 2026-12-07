@@ -25,6 +25,7 @@ studio() {
 docs() {
   python3 tools/check_doc_entrypoints.py
   python3 tools/queue-edit/build.py
+  python3 tools/aws-example/build.py --check --output tmp/aws-example-review
   python3 tools/check_editable_comparison_projects.py
   python3 distribution/sync.py --check
   node tools/gen-playground-docs.mjs --check

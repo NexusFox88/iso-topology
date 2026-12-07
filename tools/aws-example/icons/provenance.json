@@ -1,0 +1,12 @@
+{
+  "source": "https://aws.amazon.com/architecture/icons/",
+  "package": "Icon-package_07312026",
+  "package_sha256": "d2d166c453526471749d520e0db022c459abef759d2946cf2dd1d1c992dc6526",
+  "files": {
+    "alb": "27bea44fffd83cc42ce68411e659761a114d41d6b89efc556afef969f96414aa",
+    "ecs": "768688ef725e0e02c5817b218d2cb9dda45c1b76921872f607253da91d881552",
+    "rds": "1b24caf4baf274a12164053f05bf0cba331f4d5e30fdd4164000702c1ec192a6",
+    "cache": "d7f3d85f54a818a33d0772c56688cdd0453558295a39ec9894f4d107ea7ebef5",
+    "sqs": "bbab2545dccba2e11aff74e42c7f8078a9051b14b16114e539da1c4b09bdbdcd"
+  }
+}

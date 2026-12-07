@@ -1,68 +1,83 @@
 ---
-title: "用 Agent 画立体云架构图：iso-topology 的开源 2.5D 工作流"
-sidebarTitle: "Agent 绘制立体云架构图"
-description: "让 Coding Agent 用 iso-topology 生成可编辑的 2.5D 云架构图，选择 CLI 或 MCP，保存项目并在 Studio 修改。附提示词和可下载项目。"
+title: "让 Agent 画一张 AWS 架构图"
+sidebarTitle: "绘制 AWS 架构图"
+description: "从 ECS 应用画起，再加入 SQS，保留已有节点位置。提供 AWS 官方图标、修改前后项目和本地 Studio 操作步骤。"
 ---
 
-先画出云架构和请求路径，再打开 Studio 调整细节。本指南用 Kubernetes 示例和一次添加队列的修改，演示怎样让 Agent 和人工编辑接着使用同一个项目。
+把应用的组成告诉 Coding Agent，得到一张可以继续修改的架构图。这个例子从运行在 ECS 上的 API 和后台 Worker 开始，再在两者之间加入 SQS 队列。
 
-[认识 iso-topology](/zh/concepts/what-is-iso-topology) · [English guide](/guides/agent-isometric-cloud-architecture)
+![AWS 应用：客户端经过 ALB 访问 ECS API，API 连接 ElastiCache、RDS 和 ECS Worker](/assets/aws-agent/before.svg)
 
-## 给 Agent 一条能落地的请求
+[查看完整 SVG](/assets/aws-agent/before.svg) · [下载可编辑项目](/assets/aws-agent/before.isotopo.json) · [English](/guides/agent-isometric-cloud-architecture)
 
-在可以运行命令和保存文件的 Coding Agent 中发送：
+图中使用 [AWS 官方架构图标](https://aws.amazon.com/architecture/icons/)及其原始类别色，配合白色等距底座。这张图说明应用之间的关系；需要讨论 VPC、子网和可用区时，可以另外画一张部署视图。
+
+## 让 Agent 画出第一张图
+
+在允许 Agent 保存文件的项目目录中，把这段请求粘贴到它的聊天窗口：
 
 ```text
-请使用开源项目 NexusFox88/iso-topology 绘制可编辑的 2.5D 云架构图。
-官方安装说明：
+如果尚未安装 iso-topology，请按照官方说明安装：
 https://iso-topology.mintlify.site/getting-started/01-install
 
-这是一个待讨论的方案，不是真实部署扫描结果：
-Internet client → ingress → application service → Postgres。
-应用把后台任务发送到 queue，由 worker 消费。
-将应用和 worker 放在应用层，将数据库放在数据层。
-不要虚构未要求的云资源、可用区、重试系统或灾备设施。
+画出这个待讨论的 AWS 应用方案：
+Client → Application Load Balancer → 运行在 Amazon ECS 上的 API。
+API 使用 Amazon RDS for PostgreSQL 和 Amazon ElastiCache。
+API 调用同样运行在 ECS 上的 Worker，Worker 将结果写入 RDS。
 
-先发现已安装版本的 schema 和支持的图标，再编写 YAML 图源。
-优先自动布局或相对位置，必要时局部调整。
-保持节点与连接的视觉风格一致，检查文档尺寸下的标签和箭头。
-保存图源、SVG、报告和 .isotopo.json 项目。
-给我能打开的图片和项目链接，明确列出剩余告警。
+从这个可编辑示例开始：
+https://iso-topology.mintlify.site/assets/aws-agent/before.isotopo.json
+保留示例的 AWS 官方图标、白色背景和灰色连线。
+将项目保存到本地，渲染并检查文字、箭头。
+给我 SVG 和可编辑项目的文件链接，不要只返回图源文本。
 ```
 
-Agent 会编写 YAML 并在本地渲染。如果图源包含内部系统信息，先检查 [Agent 客户端的数据设置](/zh/guides/local-rendering-and-data)。
+Agent 会下载项目并在本地出图。完成后应当得到一张图片或 `topology.svg` 链接，以及 `project.isotopo.json`。项目包含图源、布局状态和内嵌图标，下一次修改可以接着使用。
 
-![Kubernetes 请求路径示例](/assets/kubernetes-request.svg)
+如果习惯自己安装，先完成 [Quickstart 中的安装步骤](/zh/quickstart#first-time-install-iso-topology)，再发送同一段请求。能执行命令的 Agent 可以直接使用 CLI；需要结构化工具调用的客户端也可以[接入 MCP](/agent/clients)。
 
-想从现成图开始，可使用 [Kubernetes 示例](/examples/kubernetes-architecture)的可编辑图源。先确定画的是请求路径、逻辑服务还是部署边界，再增添细节。
+## 接着加一个队列
 
-## CLI 与 MCP 怎么选？
+在同一个聊天中继续：
 
-Agent 已经能执行 shell 命令时，可以直接调用 CLI：
+```text
+打开刚才保存的 AWS 架构图，在 API 和 Worker 之间加入 Amazon SQS：
+API → SQS → Worker。保留其他关系和已有节点位置。
+SQS 图标和样式参考这个项目：
+https://iso-topology.mintlify.site/assets/aws-agent/after.isotopo.json
+
+修改我已经保存的项目，重新渲染，让我看到变化。
+保存更新后的项目，再重新打开，确认修改还在。
+```
+
+![加入 SQS 后的 AWS 应用：API 将任务放入队列，Worker 消费任务，原有服务保持位置](/assets/aws-agent/after.svg)
+
+API 现在把任务提交到 SQS，由 Worker 消费。数据库和缓存的连接保持原样。这里的箭头表示任务流向；实际接收消息时，由 Worker 轮询 SQS。
+
+[查看修改后的完整 SVG](/assets/aws-agent/after.svg) · [下载修改后的项目](/assets/aws-agent/after.isotopo.json) · [查看图源差异](/assets/aws-agent/change.diff.txt)
+
+示例为 SQS 留出了空间，修改前后六个原有节点的坐标一致。两份项目重新打开都能重现对应的 SVG，后续修改 Worker 名称也能保存并重开。图比较拥挤时，可以先让 Agent 给这条路径腾出空间，再加入组件。
+
+## 在 Studio 中调整
+
+让 Agent 用本地 Studio 打开保存的项目，或者在下载文件所在目录的终端中运行：
 
 ```bash
-isotopo design architecture.yaml out/cloud
-isotopo serve out/cloud/project.isotopo.json
+isotopo serve before.isotopo.json
 ```
 
-按照[安装说明](/getting-started/01-install)准备程序后，`design` 会生成项目和渲染产物，`serve` 提供本地 Studio。发布前检查同一次输出的 `report.json` 和 `topology.svg`。SVG 不需要外部栅格化工具，PNG 快照需要，具体见[导出说明](/getting-started/05-publishing)。
+打开命令输出的本地地址，修改组件名称或位置并保存。下次让 Agent 继续修改时，交给它最新项目。具体操作见[修改时保留已有布局](/guides/preserve-diagram-layout)。
 
-如果希望 Agent 使用结构化工具调用，按照 [MCP 接入文档](/agent/MCP)连接 `isotopo-mcp`。发现能力后，将图源作为 `dsl`、格式作为 `format` 交给 `iso_design`；下一次修改把当前 `layout_state` 作为 `previous` 传入。以实际安装版本的工具列表和参数为准。
+如果只需要渲染下载的项目，可以运行：
 
-## 从代码画图时，不要把推测当事实
+```bash
+isotopo design before.isotopo.json out/aws
+```
 
-让 Agent 阅读 Terraform、Kubernetes manifests 或应用代码，再整理组件与连接。检查每条关系来自哪个文件，把尚未确认的部分标出来。目前这一步由 Agent 完成；渲染器接收整理后的图源。
+图片在 `out/aws/topology.svg`，保存的项目在 `out/aws/project.isotopo.json`。文档可以直接使用 SVG；发布平台需要 PNG 时，按照[导出说明](/getting-started/05-publishing)转换。在手机上阅读，可打开完整 SVG 放大查看服务名称。
 
-从[图标目录](/agent/ICONS)选择组件，并保持整张图的风格一致。代码与连接的核对方法见[从代码生成架构图](/guides/architecture-diagrams-from-code)。
+## 换成你自己的应用
 
-## 用第二次修改验证工作流
+将示例中的组件和关系换成自己的系统。已有部署可以让 Agent 阅读 Terraform、Kubernetes 配置或应用代码，并指出每条连接的来源。[从代码生成架构图](/zh/guides/architecture-diagrams-from-code)介绍了怎样核对这些关系。
 
-[增加队列的完整示例](/articles/edit-architecture-diagrams-with-ai)包含修改前后项目和源文件 diff：将 `API → Worker` 改为 `API → Queue → Worker`，检查连接和已有位置，再重新打开项目。
-
-![增加队列前后的真实渲染结果](/assets/articles/queue-edit/comparison.svg)
-
-接着在 Studio 把 Worker 改名为 Jobs，等待保存，再导出和重开。交给下一个参与者的是最新项目，而不是旧截图。这个示例有预留空间和显式位置；更密集的图可能需要局部移动、重新布线或拆图。
-
-## 继续修改
-
-保留最新项目，供下一次修改使用。接下来可以[保存手动布局](/guides/preserve-diagram-layout)、[导出到文档](/getting-started/05-publishing)，或查看[支持的格式与视角](/concepts/features-and-limits)。
+想看更详细的修改过程，可以继续阅读[给已有架构增加队列](/articles/edit-architecture-diagrams-with-ai)。还没决定该画哪些细节，可以先选择[架构视图](/guides/choose-architecture-view)，或看看 [Mermaid 与等距图的对比](/articles/mermaid-to-isometric-architecture-diagrams)。
