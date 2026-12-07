@@ -1,0 +1,89 @@
+---
+title: "给架构图增加队列，保留已有布局"
+sidebarTitle: "增加队列，继续修改"
+description: "从保存的项目出发，在 API 与 Worker 之间加入队列，检查源码差异，并在 Studio 中继续修改和保存。附前后图与可编辑文件。"
+---
+
+在 API 和 Worker 之间加一个队列，其他组件留在原处。这个例子从已有项目开始，完成连线调整、导出和重新打开，最后再做一次人工改名。
+
+![增加队列前后：原有组件位置、颜色和图片比例一致](/assets/articles/queue-edit/comparison.svg)
+
+[完整对比图](/assets/articles/queue-edit/comparison.png) · [修改前项目](/assets/articles/queue-edit/before.isotopo.json) · [修改后项目](/assets/articles/queue-edit/after.isotopo.json) · [源码差异](https://raw.githubusercontent.com/NexusFox88/iso-topology/bbec870957a27d18668f72e692ed937d98d6370b/docs/assets/articles/queue-edit/change.diff)
+
+[English](/articles/edit-architecture-diagrams-with-ai)
+
+## 让 Agent 完成第一次修改
+
+在本地项目文件夹打开能够使用终端、读写文件的 coding agent，发送：
+
+```text
+如果尚未安装 iso-topology，请按官方指南安装：
+https://iso-topology.mintlify.site/zh/getting-started/01-install
+
+下载这个可编辑项目，保存为当前目录的 before.isotopo.json：
+https://iso-topology.mintlify.site/assets/articles/queue-edit/before.isotopo.json
+
+在 API 和 Worker 之间的空白区域加入 Queue。
+把 API → Worker 改为 API → Queue → Worker。
+保留其他组件、连线、位置、颜色及现有节点 ID。
+
+将修改保存为新项目，导出 SVG，再重新打开项目验证结果。
+给我前后图片、可编辑文件路径，以及仍需检查的问题。
+```
+
+完成后，你会得到新版 SVG 和 `.isotopo.json` 项目。后续修改从这份项目继续；原文件保留作对照。
+
+## 这次架构变化是什么？
+
+原来由 API 直接向 Worker 分派任务，现在改为经过 Queue。Worker 原有的数据库连接保留。
+
+| 内容 | 修改前 | 修改后 |
+|---|---|---|
+| 组件 | Client、API、Redis、Postgres、Worker | 原五个组件，加 Queue |
+| 任务路径 | API → Worker | API → Queue → Worker |
+| 连线数 | 5 | 6 |
+| 原组件 ID、位置和样式 | 已在图源中指定 | 保留 |
+
+起始布局为队列留有空白。自己的图如果已经很拥挤，可以先调整这一段的空间，再连接新组件。箭头表达任务流向；实际系统的消费、确认和重试方式仍由应用设计决定。
+
+## 检查差异，再打开图片
+
+[修改前 YAML](/assets/articles/queue-edit/before.yaml)、[修改后 YAML](/assets/articles/queue-edit/after.yaml)和完整差异都可以下载。关键关系变化只有：
+
+```diff
+- API → Worker
++ API → Queue
++ Queue → Worker
+```
+
+完整差异还包括 Queue 的图标、位置和连线路径。检查原来的直接连接是否已删除、两条新连接是否存在，以及无关节点是否保持原样。随后打开 SVG，沿箭头看一遍实际数据流，在文档展示尺寸下检查文字。
+
+![加入 Queue 后的应用架构图](/assets/articles/queue-edit/after.svg)
+
+## 在 Studio 中继续改名
+
+[安装 CLI](/zh/getting-started/01-install)，把修改后项目下载为 `after.isotopo.json`，在所在文件夹的终端运行：
+
+```bash
+isotopo design after.isotopo.json out/queue-edit
+isotopo serve out/queue-edit/project.isotopo.json
+```
+
+打开终端打印的本地地址，选择 Worker，将显示名称改成 Jobs，保留节点 ID `worker`。等待保存确认。通过 **Export → Project file** 可以下载完整项目供交接。
+
+如果继续使用服务器保存的文件，先用 Ctrl+C 停止服务，再运行：
+
+```bash
+isotopo design out/queue-edit/project.isotopo.json out/renamed
+isotopo serve out/renamed/project.isotopo.json
+```
+
+检查 Jobs 名称、队列连接和其他组件的位置。下一次交给 Agent 时，使用最新保存的项目；让本地服务器与外部 Agent 依次编辑，避免同时写入同一文件。
+
+## 如何重现这组示例
+
+仓库中的 `tools/queue-edit/build.py` 使用真实 CLI 生成前后项目。它检查原有节点源片段和坐标、五到六的连线数量变化、项目重开后的 SVG 一致性，以及 Worker 改名为 Jobs 后的再次保存和重开。文档图片检查覆盖 320、576、1600px。
+
+这些是固定示例的渲染和保存检查；你运行的 Agent 会自己完成修改，因此仍需要检查它返回的文件和图片。
+
+要试 AWS 组件，可以继续[绘制 AWS 应用并加入 SQS](/zh/guides/agent-isometric-cloud-architecture)。要比较不同工具的交接方式，可以阅读[按工作流选择架构图工具](/zh/guides/open-source-architecture-diagram-tools)。

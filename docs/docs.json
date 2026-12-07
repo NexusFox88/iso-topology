@@ -217,7 +217,8 @@
                 "group": "实战示例",
                 "pages": [
                   "zh/examples/kubernetes-architecture",
-                  "zh/guides/edit-ai-generated-diagrams"
+                  "zh/guides/edit-ai-generated-diagrams",
+                  "zh/articles/edit-architecture-diagrams-with-ai"
                 ]
               }
             ]

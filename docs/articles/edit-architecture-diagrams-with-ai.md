@@ -13,6 +13,8 @@ The before and after projects below contain the same client, API, Redis, Postgre
 
 [Full-size comparison](/assets/articles/queue-edit/comparison.png) · [Before project](/assets/articles/queue-edit/before.isotopo.json) · [After project](/assets/articles/queue-edit/after.isotopo.json) · [Exact source diff](https://raw.githubusercontent.com/NexusFox88/iso-topology/bbec870957a27d18668f72e692ed937d98d6370b/docs/assets/articles/queue-edit/change.diff)
 
+[中文](/zh/articles/edit-architecture-diagrams-with-ai)
+
 ## Try it with your agent
 
 Open your coding agent in a local project folder with terminal and file access.
