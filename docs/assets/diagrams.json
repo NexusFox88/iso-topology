@@ -312,7 +312,7 @@
   },
   {
     "source": "docs/assets/cases/aws-failure-domains-top.json",
-    "source_sha256": "c0c3af800d338ba69bd4ac2b6e3bde79991aeceec8ab751e28d08d7ba6fd250f",
+    "source_sha256": "836f57093ffa1f173527dbdf13eb849e8af201c33cf1ee6237cbff901d8ed393",
     "files_sha256": {
       "docs/assets/cases/aws-failure-domains-top.png": "bbd994b688472a6b7d6fe8e6b93b13f38a29095f18b24670ec87d069c4d565f2",
       "docs/assets/cases/aws-failure-domains-top.svg": "2c38f659bf3ef9d46a1f860914c9a41550df6011c47058577e5d7a7dce19b4b3"
@@ -321,55 +321,55 @@
   },
   {
     "source": "docs/assets/cases/aws-failure-domains.json",
-    "source_sha256": "36a662709a4919a551a058c186c33ea6c0722b15f86626dafdf71c6bb72363f6",
+    "source_sha256": "5348cdc46532d93d1541b160a668f32c92093c51f6d0502eb05db2efa4849a22",
     "files_sha256": {
-      "docs/assets/cases/aws-failure-domains.png": "368f827409f6d9e8ea96282ec0db02d093107725ef7871f7dfc05686c9a408eb",
-      "docs/assets/cases/aws-failure-domains.svg": "bc62733c819fdf29b8da6378be6ca9a7a3b5d7e3a784091c91556dd93ee24204"
+      "docs/assets/cases/aws-failure-domains.png": "2e3c2b4e0539bc4edfe35d2e762a221b7b93b87c20793a72352def30d658c1ca",
+      "docs/assets/cases/aws-failure-domains.svg": "f231d66d913991002467d9b57e7bc6958d1f0d70bdc132cc58a059cec2d095fc"
     },
     "connectors": 4
   },
   {
     "source": "docs/assets/cases/azure-private-deployment.json",
-    "source_sha256": "46ed9c90b8d535852e8a36fe8e620b134490b639f8735e3b9e7d5b41cdd8bc6a",
+    "source_sha256": "1ab90d13f8e1343766e493b16ee0c8778678f469003875222899902a822c72ab",
     "files_sha256": {
-      "docs/assets/cases/azure-private-deployment.png": "7f07cc89a1085af15127dfebfe7bbab9a0f2e82e80e068d09efc856527a14863",
-      "docs/assets/cases/azure-private-deployment.svg": "4cf6557b60086654d9fef621839fad51eb6abf746599a9506c2e745331e2d0bf"
+      "docs/assets/cases/azure-private-deployment.png": "5e6dfa4935e87a46f349ee1b9ac3ffed96ee42acaf677e1ed2182c90d0f5278c",
+      "docs/assets/cases/azure-private-deployment.svg": "ba9acc17cbea0feaccad407d648b728449d42df3f1a2dc9730e72e5ac4792576"
     },
     "connectors": 3
   },
   {
     "source": "docs/assets/cases/azure-private-runtime.json",
-    "source_sha256": "5363c7fddb3fac54122b04be2597bab107838e642eeca76bf2b2d99b568a87bc",
+    "source_sha256": "fe441947a7961ff3f01a237965f1e7173b3d6422308e94256828b862f74e5172",
     "files_sha256": {
-      "docs/assets/cases/azure-private-runtime.png": "ddd6d60a4def8e02d9e858d1607a93ad59fb9865108480d7399163e61f31faf3",
-      "docs/assets/cases/azure-private-runtime.svg": "c70f8fe993bf0550ca7cba56772e93024f12d96ffdea266b033e06e38c6ad242"
+      "docs/assets/cases/azure-private-runtime.png": "5c73537d0d78597014f788403d4efe21d84ce3fc25952deaba7872aa26708687",
+      "docs/assets/cases/azure-private-runtime.svg": "114959bebfccef57b96b8c0563108b9c75c02b03009613e98a50afeb71aaaba2"
     },
     "connectors": 5
   },
   {
     "source": "docs/assets/cases/migration-current.json",
-    "source_sha256": "78ae4205209fbccddbed4250336319d41cfa6aeaed01d9f8eae6813c3f619c26",
+    "source_sha256": "9c78d2d2d92e30ac6aeb488db57bd6c046eafdb23d8d5c704fbc97cc8a423eba",
     "files_sha256": {
-      "docs/assets/cases/migration-current.png": "a2b4c22a2951225ce2780a194523e54075955df44ed9359bfee13837475ff90b",
-      "docs/assets/cases/migration-current.svg": "95aded517d81ed49c3bd7e45dfc839557ded0c8f4b216ee1313e0665e976a14d"
+      "docs/assets/cases/migration-current.png": "f62b14decc8ef15ea84a224b1d137c00631b8b5a42a374be79bb6a5464e37c90",
+      "docs/assets/cases/migration-current.svg": "0b87d58f15ad1d383c61c696d13af9c56529749500f78808877effbc0cacea3a"
     },
     "connectors": 3
   },
   {
     "source": "docs/assets/cases/migration-target.json",
-    "source_sha256": "a7f9dfcf6b506f76c086788fe4b827097dad6854198bb143502cffa2f261e031",
+    "source_sha256": "8366b9944c11fb72fa742d49e5fe9d7aca2b37e50f70a3e80c440633c5307d68",
     "files_sha256": {
-      "docs/assets/cases/migration-target.png": "0b2ea8e71d27d60c716f947f0c1d231539c6c907968b51098c3eb9d72a0b0f96",
-      "docs/assets/cases/migration-target.svg": "10a9a3ef31959ca27d26e74cd3baebd7c458cbe536ccfdb329381a05c2c56615"
+      "docs/assets/cases/migration-target.png": "1d68c2dcd1f90bac5f969fdde932632054971174c274646871c449554baa29e8",
+      "docs/assets/cases/migration-target.svg": "40721d13ec20e6b0fadb2c080d4163d50140cde4fd900cf0ea59aff3f6ba8a8b"
     },
     "connectors": 5
   },
   {
     "source": "docs/assets/cases/migration-transition.json",
-    "source_sha256": "2d0895fd29235c20b0d3c1f8c7ae9f814f757c7c4960bd144c1f1f80b64a3eeb",
+    "source_sha256": "20ad3432afbf507782f6a2e7a88e9b754f5f16f5d9ce359b782c67de3f4e79b9",
     "files_sha256": {
-      "docs/assets/cases/migration-transition.png": "055689a8da87d096ad60b22f2bb61d7c7b97ae485d03a1dcc8505281e6991512",
-      "docs/assets/cases/migration-transition.svg": "a15a4d686e1277fd6d77af4167b562c3c30cf8562b1bad713bc42fa7f2b26dfc"
+      "docs/assets/cases/migration-transition.png": "15a823882d45984150d294fa8d5a6ac8afbc629c162a48b893e45bfd2180eafc",
+      "docs/assets/cases/migration-transition.svg": "8adcc0ebe6b5c1b1f800b1f678723855c598825d88d1429031b7b3a94cd5b9f0"
     },
     "connectors": 5
   }

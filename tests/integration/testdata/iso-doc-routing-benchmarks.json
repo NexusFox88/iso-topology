@@ -502,14 +502,14 @@
   },
   {
     "before": [
-      3,
-      4,
+      1,
+      1,
       0,
       0
     ],
     "max_bends": [
-      3,
-      4,
+      1,
+      1,
       0,
       0
     ],
@@ -517,14 +517,14 @@
   },
   {
     "before": [
-      3,
-      4,
+      1,
+      1,
       0,
       0
     ],
     "max_bends": [
-      3,
-      4,
+      1,
+      1,
       0,
       0
     ],
@@ -533,42 +533,42 @@
   {
     "before": [
       0,
-      2,
+      0,
       0
     ],
     "max_bends": [
       0,
-      2,
+      0,
       0
     ],
     "source": "docs/assets/cases/azure-private-deployment.json"
   },
   {
     "before": [
-      3,
-      2,
-      3,
       0,
-      4
+      0,
+      0,
+      0,
+      0
     ],
     "max_bends": [
-      3,
-      2,
-      3,
       0,
-      4
+      0,
+      0,
+      0,
+      0
     ],
     "source": "docs/assets/cases/azure-private-runtime.json"
   },
   {
     "before": [
       0,
-      3,
+      0,
       0
     ],
     "max_bends": [
       0,
-      3,
+      0,
       0
     ],
     "source": "docs/assets/cases/migration-current.json"
@@ -576,16 +576,16 @@
   {
     "before": [
       0,
-      3,
       0,
-      4,
+      0,
+      1,
       0
     ],
     "max_bends": [
       0,
-      3,
       0,
-      4,
+      0,
+      1,
       0
     ],
     "source": "docs/assets/cases/migration-target.json"
@@ -593,16 +593,16 @@
   {
     "before": [
       0,
-      3,
       0,
-      4,
+      0,
+      1,
       0
     ],
     "max_bends": [
       0,
-      3,
       0,
-      4,
+      0,
+      1,
       0
     ],
     "source": "docs/assets/cases/migration-transition.json"

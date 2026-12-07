@@ -28,7 +28,7 @@
           "offset": {
             "wx": -600,
             "wy": 0,
-            "wz": 12
+            "wz": 24
           },
           "icon": "iso://glyph/browser/A05A35",
           "style": {
@@ -66,7 +66,7 @@
           "offset": {
             "wx": -300,
             "wy": 0,
-            "wz": 12
+            "wz": 24
           },
           "icon": "iso://glyph/graph/A05A35",
           "style": {
@@ -195,7 +195,7 @@
               "family": "Source Sans Pro",
               "size": 24,
               "weight": "600",
-              "color": "#8B6251"
+              "color": "#162638"
             },
             "effects": {
               "cornerRadius": 12
@@ -305,7 +305,7 @@
               "family": "Source Sans Pro",
               "size": 24,
               "weight": "600",
-              "color": "#1C7464"
+              "color": "#162638"
             },
             "effects": {
               "cornerRadius": 12

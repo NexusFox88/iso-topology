@@ -136,3 +136,13 @@ func TestAzureViewsKeepAppIdentityAndEndpointPlacement(t *testing.T) {
 		t.Fatal("deployment view changed the app's visual identity")
 	}
 }
+
+func TestEditorialCasesValidateWithoutWarnings(t *testing.T) {
+	for _, name := range []string{"aws-failure-domains", "aws-failure-domains-top", "azure-private-runtime", "azure-private-deployment", "migration-current", "migration-transition", "migration-target"} {
+		t.Run(name, func(t *testing.T) {
+			if issues := iso.Validate(loadEditorialCase(t, name)); len(issues) != 0 {
+				t.Fatalf("downloaded example produces validation issues: %+v", issues)
+			}
+		})
+	}
+}
