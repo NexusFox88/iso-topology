@@ -8,6 +8,8 @@ description: "用可编辑 YAML 对照当前架构与提议目标，保留组件
 
 本例把任务执行从 API 进程移到队列与 Worker 路径。两张图分别表示假设的起点和待讨论的方案。
 
+系统还没开始实施时，可以先用[从需求到方案的流程](./design-architecture-before-terraform.md)比较两种设计、落实评审意见，再建立观测基线。
+
 ## 基线：API 自己执行任务
 
 ![教学基线：Client 向 API 提交任务，API 执行并写入 Results](../../assets/architecture-current.svg)

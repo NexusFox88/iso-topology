@@ -8,6 +8,8 @@ Choose an architecture view by the question it answers. Use a system context vie
 
 Use the examples below to separate logical applications from their deployment instances. If you need a shared C4 model across many views, [Structurizr DSL](https://docs.structurizr.com/dsl) provides that model; these examples use independently authored YAML.
 
+Choosing a view and choosing its projection are separate decisions. [Compare the same model in top-down and isometric views](../concepts/why-isometric.md) after deciding what it should explain.
+
 ## Start with one question
 
 | Question the reader needs answered | Useful view | Leave out until needed |

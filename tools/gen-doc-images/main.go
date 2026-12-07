@@ -78,6 +78,11 @@ func renderExample(e Example) (string, []iso.ConnectorRoute, error) {
 	if err := auditSVG(svg); err != nil {
 		return svg, routes, err
 	}
+	if d.Canvas != nil && d.Canvas.Projection == "top" {
+		// The public iso route collector intentionally does not report plan
+		// routes. Inspect the submitted plan strokes for this asset audit.
+		return planExampleRoutes(svg, d.Scene().Connectors)
+	}
 	if len(routes) != len(d.Scene().Connectors) {
 		return svg, routes, fmt.Errorf("lost connectors: got %d, want %d", len(routes), len(d.Scene().Connectors))
 	}

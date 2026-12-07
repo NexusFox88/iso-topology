@@ -215,6 +215,34 @@
       "png": [
         "docs/assets/aws-agent/after.png"
       ]
+    },
+    {
+      "source": "docs/assets/proposal-sync.yaml",
+      "svg": "docs/assets/proposal-sync.svg",
+      "png": [
+        "docs/assets/proposal-sync.png"
+      ]
+    },
+    {
+      "source": "docs/assets/proposal-queue.yaml",
+      "svg": "docs/assets/proposal-queue.svg",
+      "png": [
+        "docs/assets/proposal-queue.png"
+      ]
+    },
+    {
+      "source": "docs/assets/proposal-queue-reviewed.yaml",
+      "svg": "docs/assets/proposal-queue-reviewed.svg",
+      "png": [
+        "docs/assets/proposal-queue-reviewed.png"
+      ]
+    },
+    {
+      "source": "docs/assets/proposal-queue-reviewed-top.yaml",
+      "svg": "docs/assets/proposal-queue-reviewed-top.svg",
+      "png": [
+        "docs/assets/proposal-queue-reviewed-top.png"
+      ]
     }
   ],
   "excluded": {

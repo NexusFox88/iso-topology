@@ -1,0 +1,81 @@
+package main
+
+import (
+	"context"
+	"os"
+	"os/exec"
+	"reflect"
+	"strings"
+	"testing"
+
+	iso "github.com/NexusFox88/iso-topology"
+)
+
+func TestPlanReviewRejectsMissingOrUnsupportedStrokes(t *testing.T) {
+	base := `<svg data-projection="top"><path d="M10.00 20.00 L90.00 20.00" stroke-width="2" marker-end="url(#planarrow)"/></svg>`
+	connectors := []*iso.Connector{{Arrow: "triangle"}}
+	_, routes, err := planExampleRoutes(base, connectors)
+	if err != nil || len(routes) != 1 || len(routes[0].Drawing.Points) != 2 {
+		t.Fatalf("valid stroke: %v %v", routes, err)
+	}
+	for name, bad := range map[string]string{
+		"missing arrow": strings.Replace(base, ` marker-end="url(#planarrow)"`, "", 1),
+		"curve":         strings.Replace(base, "L90.00 20.00", "Q40.00 10.00 90.00 20.00", 1),
+		"zero terminal": strings.Replace(base, "L90.00 20.00", "L10.00 20.00", 1),
+		"extra stroke":  strings.Replace(base, "</svg>", `<path d="M0 0 L5 5" marker-end="url(#planarrow)"/></svg>`, 1),
+	} {
+		t.Run(name, func(t *testing.T) {
+			if _, _, err := planExampleRoutes(bad, connectors); err == nil {
+				t.Fatal("accepted broken plan")
+			}
+		})
+	}
+}
+
+func TestPlanReviewDetectsCoveredArrowPixels(t *testing.T) {
+	if _, err := exec.LookPath("resvg"); err != nil {
+		t.Skip("resvg required")
+	}
+	base := `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 60" data-projection="top"><rect width="140" height="60" fill="white"/><defs><marker id="planarrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="black"/></marker></defs><path d="M10.00 30.00 L110.00 30.00" fill="none" stroke="black" stroke-width="2" marker-end="url(#planarrow)"/></svg>`
+	_, routes, err := planExampleRoutes(base, []*iso.Connector{{Arrow: "triangle"}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	args := fontArgs(t.TempDir())
+	e := Example{SVG: "docs/assets/plan-test.svg"}
+	if err := reviewExample(e, base, routes, t.TempDir(), args); err != nil {
+		t.Fatal(err)
+	}
+	covered := strings.Replace(base, "</svg>", `<rect x="80" y="10" width="50" height="40" fill="white"/></svg>`, 1)
+	if err := reviewExample(e, covered, routes, t.TempDir(), args); err == nil || !strings.Contains(err.Error(), "plan arrow has no visible ink") {
+		t.Fatalf("covered arrow should fail independently of line: %v", err)
+	}
+}
+
+func TestProposalComparisonPreservesItsControls(t *testing.T) {
+	load := func(name string) *iso.Document {
+		b, err := os.ReadFile("../../docs/assets/" + name + ".yaml")
+		if err != nil {
+			t.Fatal(err)
+		}
+		d, err := iso.LoadInput(context.Background(), "yaml", b, iso.LayoutDagre)
+		if err != nil {
+			t.Fatal(err)
+		}
+		return d
+	}
+	before, after, top := load("proposal-queue"), load("proposal-queue-reviewed"), load("proposal-queue-reviewed-top")
+	if len(after.Scene().Parts) != len(before.Scene().Parts)+1 || len(after.Scene().Connectors) != len(before.Scene().Connectors)+1 {
+		t.Fatal("review must add exactly one component and edge")
+	}
+	if !reflect.DeepEqual(before.Scene().Parts, after.Scene().Parts[:len(before.Scene().Parts)]) || !reflect.DeepEqual(before.Scene().Connectors, after.Scene().Connectors[:len(before.Scene().Connectors)]) {
+		t.Fatal("review changed existing components or edges")
+	}
+	if top.Canvas.Projection != "top" || after.Canvas.Projection != "iso" {
+		t.Fatal("comparison must exercise different projections")
+	}
+	top.Canvas.Projection = "iso"
+	if !reflect.DeepEqual(after, top) {
+		t.Fatal("projection comparison changed more than the projection")
+	}
+}

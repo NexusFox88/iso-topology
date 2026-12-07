@@ -187,6 +187,14 @@ func reviewExample(e Example, svg string, routes []iso.ConnectorRoute, dir strin
 		}
 		for _, r := range routes {
 			re := regexp.MustCompile(fmt.Sprintf(`<path\b[^>]*data-connector="%d"[^>]*/>`, r.Index))
+			plan := strings.Contains(svg, `data-projection="top"`)
+			if plan {
+				var err error
+				re, err = planStrokePattern(svg, r.Index)
+				if err != nil {
+					return err
+				}
+			}
 			if len(re.FindAllStringIndex(svg, -1)) != 1 {
 				return fmt.Errorf("%s connector %d: missing or duplicate SVG stroke", name, r.Index)
 			}
@@ -195,6 +203,24 @@ func reviewExample(e Example, svg string, routes []iso.ConnectorRoute, dir strin
 			// matching submitted polygon as well, so that overlap is measured
 			// as visible connector ink instead of a false terminal gap.
 			arrowPixels := 0
+			if plan {
+				noArrowSVG, window, err := planArrowProbe(svg, re.FindString(svg), r.Drawing.Points)
+				if err != nil {
+					return err
+				}
+				arrowPath := filepath.Join(folder, "without-arrow.png")
+				if err := raster(noArrowSVG, arrowPath, width, args); err != nil {
+					return err
+				}
+				noArrow, err := decodePNG(arrowPath)
+				if err != nil {
+					return err
+				}
+				arrowPixels = arrowInk(full, noArrow, window, [2]float64{x, y}, float64(width)/w)
+				if arrowPixels == 0 {
+					return fmt.Errorf("%s at %dpx, connector %d: plan arrow has no visible ink", name, width, r.Index)
+				}
+			}
 			if a := r.Drawing.Arrow; len(a) == 3 {
 				points := fmt.Sprintf("%.2f,%.2f %.2f,%.2f %.2f,%.2f", a[0][0], a[0][1], a[1][0], a[1][1], a[2][0], a[2][1])
 				arrow := regexp.MustCompile(`<polygon points="` + regexp.QuoteMeta(points) + `"[^>]*/>`)

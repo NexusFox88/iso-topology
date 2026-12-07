@@ -273,5 +273,41 @@
       "docs/assets/aws-agent/after.svg": "a2589496455fbc3abd15b843689ab3dd7b43a23b509b9390d950b9272b739b70"
     },
     "connectors": 7
+  },
+  {
+    "source": "docs/assets/proposal-sync.yaml",
+    "source_sha256": "e71e4c981e144929baf8494b759ad7dd572180e847a40a5dde83bfcbecbf3c3d",
+    "files_sha256": {
+      "docs/assets/proposal-sync.png": "b948a2fabe8a52634eee4b15078b6e9e2b58b27f79d0aea4210cf72523888bcc",
+      "docs/assets/proposal-sync.svg": "f4bfe2d2d8cf7a3be4d8198dab7d545500be0e1856cfa6cadc4a7db3cf7f69bc"
+    },
+    "connectors": 2
+  },
+  {
+    "source": "docs/assets/proposal-queue.yaml",
+    "source_sha256": "8ff365f38fcd9e9c4064ce9dee72af8cdfd88d61552cd4819b725df61da62e74",
+    "files_sha256": {
+      "docs/assets/proposal-queue.png": "68843324b18cd4ae3ed518ff00130626c895a4e9260175cb789ec59a24cbe863",
+      "docs/assets/proposal-queue.svg": "9c6331fbf2b157e6868eb1a9c9f62191af14c842c4a1d671afc8d406642a926f"
+    },
+    "connectors": 4
+  },
+  {
+    "source": "docs/assets/proposal-queue-reviewed.yaml",
+    "source_sha256": "9aecab30ffa4bba89a8ee3fe1cb864a784e9ce4518d3b12ff337260d04811ee0",
+    "files_sha256": {
+      "docs/assets/proposal-queue-reviewed.png": "bdc02471850f3240290db37c9a207a1dec7bc38f22807d87b628d081737ab167",
+      "docs/assets/proposal-queue-reviewed.svg": "7a4ac57d2e1805877834a994c04e6f626bb35313838185e6adae7990cae8e464"
+    },
+    "connectors": 5
+  },
+  {
+    "source": "docs/assets/proposal-queue-reviewed-top.yaml",
+    "source_sha256": "2b9389aa20e3e165488b53e3b701a55bc12067f93ba34db74cc66143d1dc6fe1",
+    "files_sha256": {
+      "docs/assets/proposal-queue-reviewed-top.png": "596ae972dc07d755ed198ed01d727593b1926b348244daa66f5e415573ef9f0a",
+      "docs/assets/proposal-queue-reviewed-top.svg": "a7cbfdaedf7ab9069c0de9d08d0e6331eab29d993e7456c4b2bc086062039e99"
+    },
+    "connectors": 5
   }
 ]

@@ -2737,14 +2737,77 @@ iso-topology is maintained at [NexusFox88/iso-topology](https://github.com/Nexus
 
 ---
 
-## Why isometric architecture diagrams?
+## Top-down or isometric: choose by what readers need to see
 Source: https://iso-topology.mintlify.site/concepts/why-isometric
 
-When to use isometric diagrams as code, how D2 and YAML layouts differ, and the tradeoffs of the renderer.
+Compare the same editable report-service model in top-down and isometric views. Check the work path, failure branch, labels and boundaries before choosing a projection.
 
-Isometric architecture diagrams use depth to distinguish groups, replicas and
-layers. iso-topology generates these diagrams from version-controlled text, so
-you can revise the architecture without redrawing every shape.
+Choose a projection after deciding what the reader needs to find. A top-down
+view can make a path easy to follow; an isometric view can distinguish platforms
+and layers. Both need readable labels and unambiguous arrows. [中文](../zh/concepts/why-isometric.md).
+
+## Compare the same model
+
+These two drawings use the reviewed report-service proposal from
+[designing before Terraform](../guides/design-architecture-before-terraform.md).
+Their sources contain the same six components, five edges, labels, colors and authored
+positions. Only `canvas.projection` changes, from `iso` to `top`. The projected
+shapes, routes and output bounds consequently differ. The current plan renderer
+uses flat boxes, shared dark arrowheads and its own label sizing; it also omits
+the isometric annotation above Client. Both drawings remain **unimplemented
+proposals**. This compares native projections with identical source settings,
+not pixel-identical typography or arrow shapes.
+
+### Top-down
+
+![Top-down view of the report proposal, with a normal work path and a failed-jobs branch](../assets/proposal-queue-reviewed-top.svg)
+
+[Editable source](../assets/proposal-queue-reviewed-top.yaml) · [Full SVG](../assets/proposal-queue-reviewed-top.svg) · [PNG](../assets/proposal-queue-reviewed-top.png)
+
+### Isometric
+
+![Isometric view of the same report proposal, with identical components and relationships](../assets/proposal-queue-reviewed.svg)
+
+[Editable source](../assets/proposal-queue-reviewed.yaml) · [Full SVG](../assets/proposal-queue-reviewed.svg) · [PNG](../assets/proposal-queue-reviewed.png)
+
+## Try three reading tasks
+
+View both at the size you will use in a document or slide. Ask a colleague to
+answer these without your explanation:
+
+At 320px wide, the plan preview's labels are too small for comfortable reading.
+Open the full SVG for inspection; use a larger figure or a more focused view in
+the final document. A visible arrow alone is not a readability pass.
+
+| Task | Correct answer in both views | What to inspect |
+| --- | --- | --- |
+| Follow a successful job | Client → Report API → Queue → Worker → Reports | Every arrowhead and label stays visible along the path |
+| Locate work that still fails after retries | Worker → Failed jobs, the orange branch | The branch is distinguishable and its destination is readable without relying on color alone |
+| Find the API's VPC or the worker's availability zone | Those boundaries are not specified | Neither depth nor proximity should be mistaken for an infrastructure boundary |
+
+The retry condition comes from the accompanying proposal, not from arrow
+geometry. This small example has no platforms or stacked replicas, so it gives
+isometric depth little additional information to convey. If the top-down view
+is easier for your readers to follow, use it. These are inspection tasks, not
+results from a timed user study or evidence that one projection is universally
+faster to read.
+
+For a deployment question, start with a [deployment view](../guides/choose-architecture-view.md)
+that actually models hosts and instances. For a sequence question, show ordered
+interactions. Changing a camera angle adds neither of those meanings.
+
+## Make the choice on your own project
+
+Open the latest saved project in [Studio](../guides/studio.md) and use the
+**Iso / Plan** switch to inspect both projections. Ask your agent to export
+both versions with identical content and styling. Keep a project copy before
+changing the saved projection.
+
+Check at the intended display size: can you read the labels, trace each path,
+and identify the modeled boundaries? If both views are crowded, separate the
+questions into focused views before trying more decoration. If one view has a
+hidden arrow or ambiguous crossing, adjust placement or routing and inspect
+both exports again.
 
 ## When the extra dimension helps
 
@@ -4291,6 +4354,8 @@ Choose an architecture view by the question it answers. Use a system context vie
 
 Use the examples below to separate logical applications from their deployment instances. If you need a shared C4 model across many views, [Structurizr DSL](https://docs.structurizr.com/dsl) provides that model; these examples use independently authored YAML.
 
+Choosing a view and choosing its projection are separate decisions. [Compare the same model in top-down and isometric views](../concepts/why-isometric.md) after deciding what it should explain.
+
 ## Start with one question
 
 | Question the reader needs answered | Useful view | Leave out until needed |
@@ -4599,6 +4664,8 @@ Use separate diagrams for the architecture you have evidence for and the archite
 
 This example explores moving job execution from the API into a queue-and-worker path. The two diagrams represent an assumed starting point and a proposed design.
 
+If the system has not been built yet, use the [brief-to-proposal walkthrough](./design-architecture-before-terraform.md) to compare two designs and apply a review comment before creating a baseline.
+
 ## Baseline: the API performs the job
 
 ![Illustrative baseline: Client sends work to API plus job execution, which writes Results](../assets/architecture-current.svg)
@@ -4667,6 +4734,105 @@ Record the revision. On Windows, build and run `isotopo.exe`. Each output direct
 Change a component label while retaining its ID, add your own evidence to the change record, and replace the proposed work path with the actual design under review.
 
 [Keep multiple views consistent](./keep-diagram-views-consistent.md) · [Architecture from code evidence](./architecture-diagrams-from-code.md) · [Publishing diagrams](../getting-started/05-publishing.md)
+
+---
+
+## Draw and review an architecture before writing Terraform
+Source: https://iso-topology.mintlify.site/guides/design-architecture-before-terraform
+
+Turn a short report-service brief into two editable proposals, review the tradeoffs, and revise the queue design to show failed work. Includes sources and rendered examples.
+
+Start with the decision you need to make. For a report service, that might be whether the API should finish each report during the request or hand it to a worker. You can compare those options before choosing cloud resources or writing Terraform. [中文](../zh/guides/design-architecture-before-terraform.md).
+
+This walkthrough uses a fictional brief and three editable drawings. The diagrams describe proposals; the requirements below are inputs to the exercise.
+
+## Give the agent a brief
+
+If this is your first diagram, follow the [installation and agent setup](/quickstart). Then paste this into your connected coding agent:
+
+```text
+Use iso-topology to help review this proposed report service.
+
+Users request a report and retrieve it later. Some reports take several minutes.
+Requests can arrive in bursts. Reports must survive a process restart.
+Operations needs to find failed jobs and decide whether to retry them.
+We have not chosen a cloud provider or written Terraform.
+
+Draw two proposals: A, the API performs the work; B, the API submits work
+to a queue and a worker writes the report. Keep shared component IDs and
+colors consistent. Show only the forward work path in these first views.
+Label both as proposals, not deployed systems.
+
+List unresolved decisions separately: status/result retrieval, storage,
+job identity, retries, duplicate execution, and access control.
+Save each editable project and export its SVG. Check the diagrams, then
+explain what evidence would make us choose one option over the other.
+```
+
+The agent authors the diagram source. You review whether it expresses the brief. Save the assumptions beside the project; a diagram renderer can check the drawing, but job durability and retry correctness need implementation evidence.
+
+## Compare the two forward paths
+
+### Option A: execute inside the API
+
+![Proposed synchronous report service: Client sends work to Report API plus job execution, which writes Reports](../assets/proposal-sync.svg)
+
+[Editable source](../assets/proposal-sync.yaml) · [PNG](../assets/proposal-sync.png)
+
+This keeps the execution path small. It also leaves long-running work inside the API process. Discuss request timeouts, cancellation, and what happens if that process restarts. A short diagram does not establish that this option meets the durability requirement.
+
+### Option B: queue the work
+
+![Proposed queued report service: Client, Report API, Queue, Worker and Reports](../assets/proposal-queue.svg)
+
+[Editable source](../assets/proposal-queue.yaml) · [PNG](../assets/proposal-queue.png)
+
+Here the API accepts work separately from its completion. A queue may absorb bursts, subject to capacity and worker throughput. The drawing does not specify a queue product or its delivery guarantees. Its Queue → Worker arrow means work delivery, including a worker polling a broker.
+
+| Review question | Option A | Option B |
+| --- | --- | --- |
+| Where does a report run? | In the API process | In a worker |
+| What does the caller wait for? | Decide whether the request waits for completion | Define an acceptance response and a way to retrieve status/results |
+| What happens during a burst? | Check API capacity and admission limits | Check queue limits, backlog age and worker capacity |
+| What survives a restart? | Define where accepted work and progress are persisted | Verify the chosen queue, worker and result-store behavior |
+| What must the team operate? | API execution and storage | API, queue, worker and storage |
+
+Neither drawing includes status reads or response messages. Add a separate interaction view before agreeing the client contract. Keep those omissions visible in the review notes.
+
+## Apply a concrete review comment
+
+The reviewer says: “We need a place to inspect work that still fails after retries.” Ask the agent to revise **Option B's saved project**:
+
+```text
+Read the latest Option B project. Add Failed jobs and a work-delivery edge
+from Worker to Failed jobs. Keep existing IDs, colors and placements.
+This edge represents the application's exhausted-retry handoff; do not
+assume a specific broker's automatic dead-letter behavior.
+Record the retry limit, failure metadata, replay owner and idempotency
+policy as decisions still to make. Export and reopen the revised project.
+```
+
+![Reviewed queue proposal adds a Failed jobs destination next to Worker; existing components keep their positions](../assets/proposal-queue-reviewed.svg)
+
+[Reviewed source](../assets/proposal-queue-reviewed.yaml) · [PNG](../assets/proposal-queue-reviewed.png)
+
+In the downloadable example, the revision adds `failed_jobs` and one Worker → Failed jobs edge. The five existing components retain their IDs, labels, colors and authored positions. The orange branch distinguishes failed-work delivery from the normal path. Its retry condition is recorded in the review text, not encoded as a workflow engine rule.
+
+Reopen the saved project and check both paths. If you moved components by hand, retain the project's layout state as described in [preserving manual placement](./preserve-diagram-layout.md). Record the decision as “proposed” until the reviewer accepts it; acceptance still does not mean it has been implemented.
+
+## Open the supplied examples locally
+
+To inspect these exact drawings, download a source above, then ask your agent to validate it, render it and open it in local Studio. With an [installed CLI](../getting-started/01-install.md), the equivalent commands for the reviewed file are:
+
+```bash
+isotopo validate proposal-queue-reviewed.yaml
+isotopo render proposal-queue-reviewed.yaml ./out-reviewed
+isotopo serve proposal-queue-reviewed.yaml
+```
+
+The render directory contains `topology.svg` and an HTML preview. Studio edits the served file. These particular examples store placement in their YAML; use **Export → Project file** when continuing with a project that also needs saved layout state.
+
+When implementation begins, map each accepted component and relationship to code or infrastructure evidence. Keep the proposal in history and publish a separate [current-state diagram](./current-and-target-architecture.md). For choosing how to display the same model, compare [top-down and isometric views](../concepts/why-isometric.md).
 
 ---
 
@@ -9442,6 +9608,69 @@ iso-topology 使用 Apache-2.0 协议，由 [NexusFox88/iso-topology](https://gi
 
 ---
 
+## 俯视图还是等距图：按读者要找的信息来选
+Source: https://iso-topology.mintlify.site/zh/concepts/why-isometric
+
+用同一份报表服务模型比较俯视与等距视图，检查任务路径、失败分支、文字和边界。附配色与内容一致的可编辑示例。
+
+先明确读者需要找到什么，再选择投影。俯视图适合检查路径，等距图可以用平台和层次区分分组。两者都需要清楚的文字和箭头。[English](../../concepts/why-isometric.md)。
+
+## 用同一个模型比较
+
+下面两张图来自[先设计，再写 Terraform](../guides/design-architecture-before-terraform.md)中的报表服务评审。源文件中的六个组件、五条边、标签、配色和编写的位置完全一致。唯一变化是 `canvas.projection` 从 `iso` 改为 `top`，投影后的形状、路线与画布范围会相应变化。
+
+当前俯视渲染器使用平面方框、统一的深色箭头和自己的字号，也不显示 Client 上方的等距注释。两张图仍然都是**尚未实施的提案**。这里比较的是相同源设置下的原生投影，文字排版和箭头形状并非逐像素一致。
+
+### 俯视图
+
+![报表提案的俯视图，展示正常任务路径和失败任务分支](../../assets/proposal-queue-reviewed-top.svg)
+
+[可编辑图源](../../assets/proposal-queue-reviewed-top.yaml) · [完整 SVG](../../assets/proposal-queue-reviewed-top.svg) · [PNG](../../assets/proposal-queue-reviewed-top.png)
+
+### 等距图
+
+![相同报表提案的等距图，组件与关系保持一致](../../assets/proposal-queue-reviewed.svg)
+
+[可编辑图源](../../assets/proposal-queue-reviewed.yaml) · [完整 SVG](../../assets/proposal-queue-reviewed.svg) · [PNG](../../assets/proposal-queue-reviewed.png)
+
+## 让读者试着回答三个问题
+
+按文档或幻灯片中的实际显示尺寸打开图，请一位同事在没有口头解释的情况下回答：
+
+缩到 320px 宽时，俯视预览的文字太小，阅读不够舒适。检查时打开完整 SVG，正式文档中使用更大的图或范围更集中的视图。箭头可见，不等于可读性已经过关。
+
+| 阅读任务 | 两张图都应得出的答案 | 需要检查什么 |
+| --- | --- | --- |
+| 一个成功任务经过哪里？ | Client → Report API → Queue → Worker → Reports | 路径上每个箭头和标签都可见 |
+| 重试后仍失败的工作去哪里？ | Worker → Failed jobs，橙色分支 | 分支可区分，不仅靠颜色也能读出目的地 |
+| API 在哪个 VPC，Worker 在哪个可用区？ | 这两张图没有指定这些边界 | 不能把立体感或位置接近误读成基础设施边界 |
+
+重试条件来自提案说明，不能仅凭箭头形状判断。本例没有平台分组和堆叠副本，深度能承载的额外信息有限。如果读者更容易顺着俯视图找到路径，就用俯视图。这是一套检查方法，不是计时用户研究，也不能据此断言某种投影总是更易读。
+
+需要回答部署问题时，先画出包含主机与实例的[部署视图](../guides/choose-architecture-view.md)。需要解释时序时，展示有顺序的交互。切换视角本身不会增加这些语义。
+
+## 在自己的项目里选择
+
+在 [Studio](../guides/studio.md) 打开最新项目，用 **Iso / Plan** 切换检查。让 Agent 保持内容和样式一致，分别导出两种投影。更改保存的投影之前，保留项目副本。
+
+按最终展示尺寸检查：文字能否读清、路径能否跟踪、建模的边界能否识别？两种视图都拥挤时，先按问题拆出更集中的视图。某个视图有遮挡或交叉歧义时，调整位置或连线后，重新检查两种导出结果。
+
+## 什么时候深度有帮助
+
+- **分组：** 共同的平台可以表达集群、服务边界或数据层，含义要在标签和说明里明确。
+- **副本：** 堆叠形状可以展示多个实例，但应保留清楚的数量或身份说明。
+- **展示：** 图标、面色和复用样式有助于建立统一的视觉表达。
+
+深度也会带来遮挡。高节点可能挡住别的节点或连线，因此要结合诊断与实际图片检查。
+
+## 保存与交接
+
+Agent 可以通过 CLI 或 MCP 修改模型，Studio 用于人工调整。把可编辑源文件和需要保留的布局状态放在一起，详见[人工布局的保存与再次修改](../../guides/preserve-diagram-layout.md)。SVG 用于展示，后续编辑仍应从保存的项目继续。
+
+等距输出使用固定投影，并非可自由旋转的三维场景。PNG 和 PDF 的转换依赖外部工具；字体、查看器和最终显示尺寸也值得检查。参见[导出与发布](../../getting-started/05-publishing.md)及[功能与边界](../../concepts/features-and-limits.md)。
+
+---
+
 ## Kubernetes 架构图怎么画：区分请求流量与管理关系
 Source: https://iso-topology.mintlify.site/zh/examples/kubernetes-architecture
 
@@ -9994,6 +10223,8 @@ Source: https://iso-topology.mintlify.site/zh/guides/choose-architecture-view
 
 下面用两份 YAML 分别画逻辑应用和部署实例。如果你需要让多张视图共享一个 C4 模型，可以使用 [Structurizr DSL](https://docs.structurizr.com/dsl)；本例的两张图由作者分别维护。
 
+先确定图要回答的问题，再决定呈现方式。可以用[同一模型的俯视与等距对照](../concepts/why-isometric.md)检查路径、文字和边界是否清楚。
+
 ## 让一个视图回答一个主要问题
 
 | 读者的问题 | 适合的视图 | 暂时不混入的细节 |
@@ -10164,6 +10395,8 @@ Source: https://iso-topology.mintlify.site/zh/guides/current-and-target-architec
 
 本例把任务执行从 API 进程移到队列与 Worker 路径。两张图分别表示假设的起点和待讨论的方案。
 
+系统还没开始实施时，可以先用[从需求到方案的流程](./design-architecture-before-terraform.md)比较两种设计、落实评审意见，再建立观测基线。
+
 ## 基线：API 自己执行任务
 
 ![教学基线：Client 向 API 提交任务，API 执行并写入 Results](../../assets/architecture-current.svg)
@@ -10232,6 +10465,103 @@ go build -o isotopo ./cmd/isotopo
 可以先保留 ID 改一个组件标签，再填写自己的事实依据，最后把提议的任务路径换成正在评审的设计。渲染器检查图表文档和几何关系，不会确认图片中的系统已经部署。
 
 [保持多视图一致](./keep-diagram-views-consistent.md) · [从代码提取架构依据](./architecture-diagrams-from-code.md) · [发布图像](../../getting-started/05-publishing.md)
+
+---
+
+## 还没写 Terraform，先把架构方案画出来并完成评审
+Source: https://iso-topology.mintlify.site/zh/guides/design-architecture-before-terraform
+
+从一份报表服务需求比较同步执行和队列方案，根据评审增加失败任务分支。附可编辑源文件、效果图和下一次修改的方法。
+
+先明确要做的决策。例如，报表应该由 API 在请求期间生成，还是交给 Worker？在选择云资源、编写 Terraform 之前，就可以画出这两个方案来讨论。[English](../../guides/design-architecture-before-terraform.md)。
+
+本例使用虚构的需求和三张可编辑图。图中都是提案，下方需求是这次练习的输入。
+
+## 把需求交给 Agent
+
+第一次使用时，先完成[安装和 Agent 配置](/zh/quickstart)，然后把下面这段话粘贴给已连接的编程 Agent：
+
+```text
+用 iso-topology 帮我评审一个报表服务方案。
+
+用户提交报表请求，稍后取回结果。有些报表需要几分钟。
+请求可能集中到达。进程重启后，报表不能丢失。
+运维需要找到失败的任务，并决定是否重试。
+目前还没有选择云厂商，也没有 Terraform。
+
+画两个方案：A，由 API 执行工作；B，API 把工作交给队列，
+Worker 生成并保存报表。相同组件保持 ID 和配色一致。
+这两张图先只展示任务向前传递的路径，都标明“提案，尚未部署”。
+
+单独列出待定事项：状态与结果查询、存储、任务标识、重试、
+重复执行和访问控制。保存两个可编辑项目并导出 SVG。
+检查图后，说明需要什么依据才能在两个方案中做出选择。
+```
+
+Agent 编写图源，你检查图是否表达了需求。把假设保存在项目旁。渲染器能检查图本身，任务持久性和重试正确性仍需要实现层面的证据。
+
+## 比较两条任务路径
+
+### 方案 A：在 API 内执行
+
+![同步报表提案：Client 提交工作给 Report API，API 执行并写入 Reports](../../assets/proposal-sync.svg)
+
+[可编辑图源](../../assets/proposal-sync.yaml) · [PNG](../../assets/proposal-sync.png)
+
+执行路径比较短，但耗时任务仍在 API 进程中。评审时需要讨论请求超时、取消和进程重启后的处理。图上的组件少，并不能证明它满足持久性要求。
+
+### 方案 B：通过队列交给 Worker
+
+![队列报表提案：Client、Report API、Queue、Worker 和 Reports](../../assets/proposal-queue.svg)
+
+[可编辑图源](../../assets/proposal-queue.yaml) · [PNG](../../assets/proposal-queue.png)
+
+接受请求与完成任务在这里分开。队列能否承接突发流量，取决于容量与 Worker 的处理速度。图中没有指定消息产品或交付保证；Queue → Worker 表示工作交付，也适用于 Worker 轮询队列的实现。
+
+| 评审问题 | 方案 A | 方案 B |
+| --- | --- | --- |
+| 报表在哪里执行？ | API 进程 | Worker |
+| 调用方等待什么？ | 确定是否一直等到执行完成 | 定义接受响应，以及查询状态、结果的方式 |
+| 请求集中到达怎么办？ | 检查 API 容量与准入限制 | 检查队列限制、积压时长和 Worker 容量 |
+| 重启后保留什么？ | 明确已接受任务与进度保存在哪里 | 验证所选队列、Worker 与结果存储的行为 |
+| 团队需要运维什么？ | API 执行与存储 | API、队列、Worker 与存储 |
+
+两张图都省略了状态查询与响应消息。确认客户端约定之前，还需要补充交互视图，并在评审记录中保留这些省略项。
+
+## 落实一条具体评审意见
+
+评审者提出：“重试后仍然失败的任务，需要有地方查看。”让 Agent 读取**方案 B 最新保存的项目**：
+
+```text
+读取方案 B 的最新项目。新增 Failed jobs，并从 Worker 连到它。
+保留现有组件的 ID、配色和位置。
+这条边表示应用在重试耗尽后交出失败任务，不假定某种消息系统
+会自动完成死信转移。
+把重试次数、失败元数据、重放负责人和幂等策略记为待定事项。
+导出结果，并重新打开修改后的项目。
+```
+
+![评审后的方案在 Worker 旁增加 Failed jobs，已有组件保留位置](../../assets/proposal-queue-reviewed.svg)
+
+[修改后的图源](../../assets/proposal-queue-reviewed.yaml) · [PNG](../../assets/proposal-queue-reviewed.png)
+
+下载示例中的这次修改只增加 `failed_jobs` 和 Worker → Failed jobs 连线。原有五个组件的 ID、标签、配色和编写的位置都保留。橙色分支区分失败任务与正常路径；重试条件写在评审说明中，图源本身不是工作流执行规则。
+
+重新打开项目，检查正常与失败两条路径。手动移动过组件时，按[保留人工布局的流程](../../guides/preserve-diagram-layout.md)保存项目的布局状态。评审接受之前，决策保持“提议”；接受之后也仍需跟踪实施状态。
+
+## 在本地打开这些示例
+
+下载上面的图源，让 Agent 校验、渲染并在本地 Studio 打开。已经[安装 CLI](../getting-started/01-install.md)时，也可以对修改后的文件运行：
+
+```bash
+isotopo validate proposal-queue-reviewed.yaml
+isotopo render proposal-queue-reviewed.yaml ./out-reviewed
+isotopo serve proposal-queue-reviewed.yaml
+```
+
+输出目录包含 `topology.svg` 和 HTML 预览。Studio 修改的是提供给它的文件。这几个示例将位置直接保存在 YAML 中；项目还包含布局状态时，通过 **Export → Project file** 保留完整交接文件。
+
+进入实施阶段后，把已经接受的组件和关系对应到代码或基础设施证据。保留提案历史，再发布独立的[当前状态图](./current-and-target-architecture.md)。同一模型的呈现方式，可以继续比较[俯视图与等距视图](../concepts/why-isometric.md)。
 
 ---
 

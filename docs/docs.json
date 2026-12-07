@@ -84,6 +84,7 @@
                   "guides/preserve-diagram-layout",
                   "guides/keep-diagram-views-consistent",
                   "guides/current-and-target-architecture",
+                  "guides/design-architecture-before-terraform",
                   "guides/local-rendering-and-data",
                   "guides/troubleshooting",
                   "guides/faq",
@@ -202,9 +203,11 @@
                   "zh/guides/studio",
                   "zh/guides/troubleshooting",
                   "zh/guides/choose-architecture-view",
+                  "zh/concepts/why-isometric",
                   "zh/guides/architecture-diagrams-from-code",
                   "zh/guides/keep-diagram-views-consistent",
                   "zh/guides/current-and-target-architecture",
+                  "zh/guides/design-architecture-before-terraform",
                   "zh/guides/local-rendering-and-data"
                 ]
               }

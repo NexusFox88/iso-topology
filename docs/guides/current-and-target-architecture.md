@@ -8,6 +8,8 @@ Use separate diagrams for the architecture you have evidence for and the archite
 
 This example explores moving job execution from the API into a queue-and-worker path. The two diagrams represent an assumed starting point and a proposed design.
 
+If the system has not been built yet, use the [brief-to-proposal walkthrough](./design-architecture-before-terraform.md) to compare two designs and apply a review comment before creating a baseline.
+
 ## Baseline: the API performs the job
 
 ![Illustrative baseline: Client sends work to API plus job execution, which writes Results](../assets/architecture-current.svg)

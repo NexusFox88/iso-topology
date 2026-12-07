@@ -112,6 +112,9 @@
     <loc>https://iso-topology.mintlify.site/guides/current-and-target-architecture</loc>
   </url>
   <url>
+    <loc>https://iso-topology.mintlify.site/guides/design-architecture-before-terraform</loc>
+  </url>
+  <url>
     <loc>https://iso-topology.mintlify.site/guides/edit-ai-generated-diagrams</loc>
   </url>
   <url>
@@ -190,6 +193,9 @@
     <loc>https://iso-topology.mintlify.site/zh/concepts/what-is-iso-topology</loc>
   </url>
   <url>
+    <loc>https://iso-topology.mintlify.site/zh/concepts/why-isometric</loc>
+  </url>
+  <url>
     <loc>https://iso-topology.mintlify.site/zh/examples/kubernetes-architecture</loc>
   </url>
   <url>
@@ -215,6 +221,9 @@
   </url>
   <url>
     <loc>https://iso-topology.mintlify.site/zh/guides/current-and-target-architecture</loc>
+  </url>
+  <url>
+    <loc>https://iso-topology.mintlify.site/zh/guides/design-architecture-before-terraform</loc>
   </url>
   <url>
     <loc>https://iso-topology.mintlify.site/zh/guides/edit-ai-generated-diagrams</loc>
