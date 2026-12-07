@@ -2737,128 +2737,61 @@ iso-topology is maintained at [NexusFox88/iso-topology](https://github.com/Nexus
 
 ---
 
-## Top-down or isometric: choose by what readers need to see
+## Top-down or isometric? Compare an AWS failure-domain view
 Source: https://iso-topology.mintlify.site/concepts/why-isometric
 
-Compare the same editable report-service model in top-down and isometric views. Check the work path, failure branch, labels and boundaries before choosing a projection.
+Compare identical AWS components, availability-zone groups and connections in top-down and isometric projections. Choose the view that makes failure boundaries easier to review.
 
-Choose a projection after deciding what the reader needs to find. A top-down
-view can make a path easy to follow; an isometric view can distinguish platforms
-and layers. Both need readable labels and unambiguous arrows. [中文](../zh/concepts/why-isometric.md).
+An architecture view earns its space when readers can answer a question from it. For this example, the question is: **if Availability Zone A goes away, which application components share that failure boundary?** [中文](../zh/concepts/why-isometric.md).
 
-## Compare the same model
+Questions such as [which failures an Availability Zone boundary covers](https://www.reddit.com/r/aws/comments/1976hyr/) are a useful starting point for this view. The example below is a teaching model.
 
-These two drawings use the reviewed report-service proposal from
-[designing before Terraform](../guides/design-architecture-before-terraform.md).
-Their sources contain the same six components, five edges, labels, colors and authored
-positions. Only `canvas.projection` changes, from `iso` to `top`. The projected
-shapes, routes and output bounds consequently differ. The current plan renderer
-uses flat boxes, shared dark arrowheads and its own label sizing; it also omits
-the isometric annotation above Client. Both drawings remain **unimplemented
-proposals**. This compares native projections with identical source settings,
-not pixel-identical typography or arrow shapes.
+The two drawings use the same Application Load Balancer, checkout and pricing components, four relationships, colors, groups and authored positions. Only `canvas.projection` changes. The renderer calculates each projection's shapes, routes and labels.
 
-### Top-down
+## Start with the top-down view
 
-![Top-down view of the report proposal, with a normal work path and a failed-jobs branch](../assets/proposal-queue-reviewed-top.svg)
+![Top-down AWS example: a shared load balancer connects to checkout in each of two availability zones; each checkout calls its local pricing component](../assets/cases/aws-failure-domains-top.svg)
 
-[Editable source](../assets/proposal-queue-reviewed-top.yaml) · [Full SVG](../assets/proposal-queue-reviewed-top.svg) · [PNG](../assets/proposal-queue-reviewed-top.png)
+[Editable JSON](../assets/cases/aws-failure-domains-top.json) · [Full SVG](../assets/cases/aws-failure-domains-top.svg) · [PNG](../assets/cases/aws-failure-domains-top.png)
 
-### Isometric
+The grouped boxes make the zone membership explicit. Follow one request path from the load balancer through Checkout A to Pricing A, then follow the corresponding B path.
 
-![Isometric view of the same report proposal, with identical components and relationships](../assets/proposal-queue-reviewed.svg)
+## Give the groups a physical surface
 
-[Editable source](../assets/proposal-queue-reviewed.yaml) · [Full SVG](../assets/proposal-queue-reviewed.svg) · [PNG](../assets/proposal-queue-reviewed.png)
+![Isometric view of the identical AWS example: two separate availability-zone platforms carry their checkout and pricing components](../assets/cases/aws-failure-domains.svg)
 
-## Try three reading tasks
+[Editable JSON](../assets/cases/aws-failure-domains.json) · [Full SVG](../assets/cases/aws-failure-domains.svg) · [PNG](../assets/cases/aws-failure-domains.png)
 
-View both at the size you will use in a document or slide. Ask a colleague to
-answer these without your explanation:
+Here each zone becomes a platform. White service faces and neutral connectors keep the AWS service icons recognizable; the lightly tinted platforms carry the grouping. Depth communicates membership rather than adding an unrelated layer of decoration.
 
-At 320px wide, the plan preview's labels are too small for comfortable reading.
-Open the full SVG for inspection; use a larger figure or a more focused view in
-the final document. A visible arrow alone is not a readability pass.
+This is a focused application placement view. The load balancer tile represents the shared regional service; its [per-zone routing and target health](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html), subnets, security rules and data stores are not expanded here. AWS describes [subnets as belonging to one Availability Zone](https://docs.aws.amazon.com/vpc/latest/userguide/configure-subnets.html). A production review should include those placements in a more detailed network view.
 
-| Task | Correct answer in both views | What to inspect |
+## Test the view with three questions
+
+| Ask the reader | Answer in this model | What the drawing helps assess |
 | --- | --- | --- |
-| Follow a successful job | Client → Report API → Queue → Worker → Reports | Every arrowhead and label stays visible along the path |
-| Locate work that still fails after retries | Worker → Failed jobs, the orange branch | The branch is distinguishable and its destination is readable without relying on color alone |
-| Find the API's VPC or the worker's availability zone | Those boundaries are not specified | Neither depth nor proximity should be mistaken for an infrastructure boundary |
+| What is inside Zone A? | Checkout A and Pricing A | Both tiles belong to the same labeled platform or box |
+| Does Checkout B depend on Pricing A? | No such edge is modeled; its shown dependency is Pricing B | The local dependency stays within the B group |
+| Does two-zone placement prove failover works? | No; it shows placement and intended request paths | Review health checks, surviving capacity and state dependencies separately |
 
-The retry condition comes from the accompanying proposal, not from arrow
-geometry. This small example has no platforms or stacked replicas, so it gives
-isometric depth little additional information to convey. If the top-down view
-is easier for your readers to follow, use it. These are inspection tasks, not
-results from a timed user study or evidence that one projection is universally
-faster to read.
+Use the size at which the figure will actually appear. At phone width, open the full SVG to read service labels; keep the surrounding question visible so the reader knows what to inspect. Choose a top-down view for a dense routing review if it is easier to trace. Choose isometric when the group surfaces make ownership or placement clearer for your audience.
 
-For a deployment question, start with a [deployment view](../guides/choose-architecture-view.md)
-that actually models hosts and instances. For a sequence question, show ordered
-interactions. Changing a camera angle adds neither of those meanings.
+## Try the comparison on your own model
 
-## Make the choice on your own project
+After [connecting an agent](/quickstart), ask:
 
-Open the latest saved project in [Studio](../guides/studio.md) and use the
-**Iso / Plan** switch to inspect both projections. Ask your agent to export
-both versions with identical content and styling. Keep a project copy before
-changing the saved projection.
+```text
+Open aws-failure-domains.json in iso-topology.
+Export both isometric and top-down versions of the same source.
+Keep IDs, labels, groups, colors and edges identical; change only projection.
+Inspect both images. Can a reviewer identify the two availability zones,
+follow each checkout-to-pricing path and distinguish the shared load balancer?
+Save both editable sources and full-resolution SVG exports.
+```
 
-Check at the intended display size: can you read the labels, trace each path,
-and identify the modeled boundaries? If both views are crowded, separate the
-questions into focused views before trying more decoration. If one view has a
-hidden arrow or ambiguous crossing, adjust placement or routing and inspect
-both exports again.
+In [Studio](../guides/studio.md), use **Iso / Plan** to inspect the alternatives. Native projections can use different label placement, icon treatment and arrow styling even when their authored settings match. If either view is crowded, split the question into a more focused diagram before adding nodes.
 
-## When the extra dimension helps
-
-- **Groups:** a shared platform can represent a cluster, service boundary or data tier.
-- **Replicas:** stacked shapes make multiple instances visible.
-- **Presentation:** face colors, icons and reusable styles provide a visual vocabulary
-  for documentation and design reviews.
-
-Depth also creates occlusion. A tall node can hide another node or a connector.
-Use validation, visual inspection and the optional top-down projection to check
-that the result communicates the relationships you intended.
-
-## Choose a source format
-
-| Input | How placement works | When to use it |
-|---|---|---|
-| D2 | Dagre or ELK lays out a graph before translation | Start with nodes and edges |
-| YAML | Automatic container layouts, relative placement, or explicit world coordinates | Control groups, geometry, themes and connectors |
-| JSON | The same composition model as YAML | Generate scenes from another program |
-
-YAML and JSON support `layout` modes such as `auto`, `row`, `column`, `grid` and
-`ring`. Relative `place` constraints describe relationships between parts.
-Explicit coordinates and connector waypoints remain available when you need them.
-See [YAML and JSON](../reference/dsl-yaml.md) for the exact fields.
-
-All three inputs become a shared document model. The isometric and top-down
-renderers use the scene's layout and styles, but produce different projections.
-
-## Keep the source with the architecture
-
-The DSL is the editable record. Commit it alongside the project; optionally commit
-SVG output too. Generated SVG lets readers view the diagram without installing the
-renderer, while the source lets reviewers inspect changes to nodes and relationships.
-
-Use [Studio](../guides/studio.md) for canvas and source adjustments, or [MCP tools](../agent/MCP.md) to let your agent validate and revise the drawing. To try a layered system, follow the [cloud architecture walkthrough](/guides/agent-isometric-cloud-architecture).
-
-## Tradeoffs
-
-- **Fixed projection:** this is 2.5D isometric or top-down output, not a freely
-  navigable 3D scene with perspective.
-- **A defined geometry model:** built-in shapes and parameterized custom polygon
-  paths cover supported cases. See the generated [capabilities](../agent/CAPABILITIES.md)
-  for the current catalog; adding a new rendering behavior may require Go changes.
-- **Static deliverables:** exported SVG is a static diagram. Studio's editing
-  interactions are separate from the exported image.
-- **Bounded automatic repair:** explicit routing intent is protected, and some
-  geometric observations remain unresolved. Inspect output before publishing.
-- **Runtime dependencies:** core SVG generation is local Go code. PNG/PDF export
-  uses additional rendering tools, described in [publishing](../getting-started/05-publishing.md).
-
-For the current interfaces and limitations, see [Features and limits](./features-and-limits.md).
+The AWS ALB and ECS icons are unmodified assets from the AWS Architecture Icons package; the surrounding isometric scene is an iso-topology example. For another kind of boundary, see the [Azure private-access proposal](../guides/design-architecture-before-terraform.md). For stages rather than placement, see [a current-to-target migration](../guides/current-and-target-architecture.md).
 
 ---
 
@@ -4655,184 +4588,156 @@ Manual paths can still intersect bodies. After moving nodes or groups, inspect a
 
 ---
 
-## Current vs target architecture diagrams
+## Show a migration in three architecture views
 Source: https://iso-topology.mintlify.site/guides/current-and-target-architecture
 
-Compare an illustrative current architecture with a proposed target using editable YAML, stable component IDs, a change-record template, and explicit migration questions.
+Use a commerce catalog migration to explain current, canary and target states. Includes editable diagrams, stable component identities, rollout gates and rollback questions.
 
-Use separate diagrams for the architecture you have evidence for and the architecture you propose. Put the state in the image as well as the surrounding text, keep shared component IDs stable, and record the evidence that would let you call the target implemented. Use the transition questions below to plan the rollout. [中文](../zh/guides/current-and-target-architecture.md).
+“Current” and “target” tell a reviewer where you are going. The middle drawing explains how you intend to get there. This example moves **catalog reads** out of a commerce application while orders and writes stay with the existing system. [中文](../zh/guides/current-and-target-architecture.md).
 
-This example explores moving job execution from the API into a queue-and-worker path. The two diagrams represent an assumed starting point and a proposed design.
+A [roadmapping discussion](https://www.reddit.com/r/EnterpriseArchitect/comments/1sq0p2x/templates_for_target_architectures_and_roadmapping/) asked for target-architecture views that management could use without learning a modeling notation. The three-stage teaching case below gives that audience a concrete decision at each step: what stays, what changes, and what evidence permits the next move.
 
-If the system has not been built yet, use the [brief-to-proposal walkthrough](./design-architecture-before-terraform.md) to compare two designs and apply a review comment before creating a baseline.
+## 1. Current: one path owns the work
 
-## Baseline: the API performs the job
+![Current teaching baseline: storefront passes all requests through the route policy to the existing commerce core and catalog/orders database](../assets/cases/migration-current.svg)
 
-![Illustrative baseline: Client sends work to API plus job execution, which writes Results](../assets/architecture-current.svg)
+[Editable JSON](../assets/cases/migration-current.json) · [Full SVG](../assets/cases/migration-current.svg) · [PNG](../assets/cases/migration-current.png)
 
-[Editable YAML](../assets/architecture-current.yaml) · [Full SVG](../assets/architecture-current.svg) · [PNG](../assets/architecture-current.png)
+The storefront sends all requests to the commerce core. The route-policy tile is the logical routing responsibility at the application entry point. In this assumed baseline, it forwards everything to the existing application.
 
-The API accepts the job request, performs its work, and writes a result. Arrows show the **forward job-work path**. Response messages, result reads, authentication and infrastructure details are outside this view. For a real baseline, cite the code or observed deployment that supports these relationships.
+For your own current-state drawing, attach the repository revision, deployment or trace that supports each relationship. Warm brown marks the existing capability throughout all three views.
 
-## Target: a proposed queue and worker
+## 2. Transition: try a small read-only slice
 
-![Proposed target, not deployed: Client sends work to API, then Queue, Worker and Results](../assets/architecture-target.svg)
+![Canary proposal: five percent of catalog reads use a new catalog read API and snapshot; orders, writes and other catalog reads remain on the existing path](../assets/cases/migration-transition.svg)
 
-[Editable YAML](../assets/architecture-target.yaml) · [Full SVG](../assets/architecture-target.svg) · [PNG](../assets/architecture-target.png)
+[Editable JSON](../assets/cases/migration-transition.json) · [Full SVG](../assets/cases/migration-transition.svg) · [PNG](../assets/cases/migration-transition.png)
 
-The proposal changes the forward path to Client → API → Queue → Worker → Results. The API hands work off; the worker performs it and writes the result. The queue-to-worker edge shows the direction of work delivery, not a claim about whether a particular broker uses push or polling.
+The green branch introduces a catalog read API and a catalog snapshot. Route **5% of eligible catalog reads** to this path. The old branch still receives orders, all writes and the remaining catalog reads. Existing components keep their IDs, placement and color, so reviewers can focus on the added capability.
 
-This proposal changes the interaction contract: accepting a job and finishing it become separate events. How clients obtain status or results is an open design question in this small view. Decide how to handle retries and measure completion latency before adopting this design.
+For this exercise, take a verified catalog snapshot and freeze catalog updates during the trial. Order writes continue in the existing system. If the trial needs live catalog updates, add an explicit refresh or change-capture design and freshness checks before rollout. The figure shows request routing, not the snapshot's population mechanism.
 
-| Comparison | Baseline model | Proposed target |
+Microsoft's [Strangler Fig pattern](https://learn.microsoft.com/en-us/azure/architecture/patterns/strangler-fig) describes incremental replacement through a routing facade. The useful planning question here is narrower: can this read path safely leave the old application?
+
+## 3. Target: move catalog reads, keep write ownership
+
+![Target proposal: all eligible catalog reads use the new read API; orders and catalog writes remain in the commerce core](../assets/cases/migration-target.svg)
+
+[Editable JSON](../assets/cases/migration-target.json) · [Full SVG](../assets/cases/migration-target.svg) · [PNG](../assets/cases/migration-target.png)
+
+The proposed target sends all eligible catalog reads to the new capability. Orders and catalog writes still belong to the commerce core. The legacy platform remains prominent because this migration has not retired it.
+
+The canary and target use the same components and edges; only the traffic-policy labels change. A frozen snapshot can demonstrate this routing transition. An ongoing production target needs an agreed freshness mechanism before catalog updates resume.
+
+## Put a gate between each picture
+
+| Move | Evidence needed | Rollback decision |
 | --- | --- | --- |
-| Shared IDs | `client`, `api`, `results` | Same IDs and authored positions |
-| Job execution | API process | New `worker` component |
-| Forward work path | API → Results | API → Queue → Worker → Results |
-| Additional responsibility | No queue in this model | Queue operation and worker lifecycle |
-| Evidence status | Assumed teaching baseline | Unimplemented teaching proposal |
+| Current → 5% canary | Snapshot provenance; agreed update freeze; representative response comparisons; named routing owner | Send reads back to the core if correctness or availability checks fail |
+| 5% → all eligible reads | Error and latency results at the intended load; acceptable data freshness; support owner | Retain the old read path until the rollback window closes |
+| Resume catalog updates | Validated refresh mechanism, lag limits and reconciliation checks | Pause expansion if the read model becomes stale |
 
-The API label changes from `API + job` to `API` because its role changes. Stable identity helps a reviewer see that change; it does not imply identical behavior. Keeping a similar layout makes comparisons easier, but you can move components when the target needs more space.
+Choose actual thresholds with the team and record them beside the diagram. “5%” is an illustrative policy, not a measured rollout result. During a read-only trial, reverting request routing does not require migrating new writes back from the read API; verify caches, sessions and any side effects before relying on that property.
 
-## Record the decision and implementation separately
+Use the [change-record template](../assets/architecture-change-record.txt) to retain the baseline evidence, decision status, rollout owner and test results. Mark the second and third views as proposed until those results exist.
 
-An architecture decision record captures a decision's context and consequences. Michael Nygard's [original ADR description](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions) distinguishes proposed and accepted decisions and retains superseded records. Acceptance of a proposal is different from evidence that its implementation is running.
+## Adapt the three-stage project
 
-Use the [change-record template](https://raw.githubusercontent.com/NexusFox88/iso-topology/7cfbd37f7aaab11a9dc023de4d692616b72607eb/docs/assets/architecture-change-record.txt) beside your sources. It includes baseline evidence, decision status, implementation status, transition questions and actual validation results. It is a fill-in template, not part of the diagram schema.
+After [agent setup](/quickstart), describe the capability you want to extract:
 
-For this example, leave implementation status as **not started**. Expected benefits remain hypotheses until supported by results. In a real project, record the source revision or deployment identifier, observation date, and links to the evidence behind each baseline. After validating a migration, publish a new observed baseline and retain the earlier state and proposal in history.
-
-## Describe the transition before calling it a plan
-
-The two endpoint diagrams intentionally do not specify a rollout mechanism. Before implementing this example in a real system, answer:
-
-- Which requests or jobs take the old path and which take the new path during transition?
-- What happens to work already accepted when the path changes or a worker fails?
-- How are retries, duplicate work and result ownership handled for the chosen implementation?
-- What client-contract changes need compatibility handling?
-- What evidence determines whether to continue or roll back, and what happens to already-queued work on rollback?
-
-Document those answers in a transition view or runbook appropriate to the system. Do not put both sets of arrows on one unlabeled picture and leave readers to guess whether both paths are active.
-
-## Reproduce and adapt the example
-
-Use an [installed CLI](../getting-started/01-install.md) or build from the repository with Go 1.25 or later and Git:
-
-```bash
-git clone https://github.com/NexusFox88/iso-topology
-cd iso-topology
-git rev-parse HEAD
-go build -o isotopo ./cmd/isotopo
-./isotopo validate docs/assets/architecture-current.yaml
-./isotopo validate docs/assets/architecture-target.yaml
-./isotopo render docs/assets/architecture-current.yaml ./out-current
-./isotopo render docs/assets/architecture-target.yaml ./out-target
+```text
+Use iso-topology to adapt the three commerce migration sources.
+Keep shared component IDs, positions and styling across all stages.
+Replace the catalog-read example with our actual capability and its owner.
+Show current, limited rollout and target as separate views.
+Label traffic policies explicitly. Keep writes and data ownership visible.
+Export the three SVGs and save editable projects for the review.
+List the evidence and rollback decision required between stages.
 ```
 
-Record the revision. On Windows, build and run `isotopo.exe`. Each output directory contains `topology.svg` and an HTML preview. Copy a source before editing it; `isotopo serve your-copy.yaml` binds Studio to the copy and saves accepted source changes. Re-render to update the exported image.
+To open the supplied transition locally with the [CLI](../getting-started/01-install.md):
 
-Change a component label while retaining its ID, add your own evidence to the change record, and replace the proposed work path with the actual design under review.
+```bash
+isotopo validate migration-transition.json
+isotopo render migration-transition.json ./out-transition
+isotopo serve migration-transition.json
+```
 
-[Keep multiple views consistent](./keep-diagram-views-consistent.md) · [Architecture from code evidence](./architecture-diagrams-from-code.md) · [Publishing diagrams](../getting-started/05-publishing.md)
+Use SVG in documents or PNG in a slide deck. Keep each stage next to its rollout gate, rather than shrinking all three diagrams onto one unreadable slide. For a system still at the proposal stage, start with [designing before Terraform](./design-architecture-before-terraform.md); for maintaining shared identities, use [consistent diagram views](./keep-diagram-views-consistent.md).
 
 ---
 
-## Draw and review an architecture before writing Terraform
+## Review an Azure private app before writing Terraform
 Source: https://iso-topology.mintlify.site/guides/design-architecture-before-terraform
 
-Turn a short report-service brief into two editable proposals, review the tradeoffs, and revise the queue design to show failed work. Includes sources and rendered examples.
+Draw the inbound, outbound and deployment paths of a private Azure App Service proposal. Review subnet placement, private DNS and CI access before implementation.
 
-Start with the decision you need to make. For a report service, that might be whether the API should finish each report during the request or hand it to a worker. You can compare those options before choosing cloud resources or writing Terraform. [中文](../zh/guides/design-architecture-before-terraform.md).
+A private database connection is only one part of a private web app. Your reviewer also needs to see how staff reach the app and how a build reaches its deployment endpoint. Draw those paths before choosing Terraform resources. [中文](../zh/guides/design-architecture-before-terraform.md).
 
-This walkthrough uses a fictional brief and three editable drawings. The diagrams describe proposals; the requirements below are inputs to the exercise.
+In [this Azure design discussion](https://www.reddit.com/r/AZURE/comments/1wcvtz7/built_a_secure_azure_web_app_with_private/), reviewers spotted an easy mistake: VNet Integration was being read as private inbound access. They also asked how deployment would work once public access was disabled. The two drawings below are a new teaching proposal built around those questions.
 
-## Give the agent a brief
+## Start with the access paths
 
-If this is your first diagram, follow the [installation and agent setup](/quickstart). Then paste this into your connected coding agent:
+![Azure runtime proposal: staff reach an app private endpoint; App Service reaches a SQL private endpoint through VNet Integration](../assets/cases/azure-private-runtime.svg)
 
-```text
-Use iso-topology to help review this proposed report service.
+[Editable JSON](../assets/cases/azure-private-runtime.json) · [Full SVG](../assets/cases/azure-private-runtime.svg) · [PNG](../assets/cases/azure-private-runtime.png)
 
-Users request a report and retrieve it later. Some reports take several minutes.
-Requests can arrive in bursts. Reports must survive a process restart.
-Operations needs to find failed jobs and decide whether to retry them.
-We have not chosen a cloud provider or written Terraform.
+Read the blue path first: staff with connectivity to the network reach **App Service through its private endpoint**. Read the teal path next: the app uses **VNet Integration for outbound access**, then reaches SQL through the SQL private endpoint. The arrows describe access direction; responses are omitted.
 
-Draw two proposals: A, the API performs the work; B, the API submits work
-to a queue and a worker writes the report. Keep shared component IDs and
-colors consistent. Show only the forward work path in these first views.
-Label both as proposals, not deployed systems.
+The three subnet platforms belong to one proposed VNet. The App Service and Azure SQL service tiles sit outside them; the endpoint interfaces sit inside the endpoint subnets. This placement matters more than adding another cloud icon.
 
-List unresolved decisions separately: status/result retrieval, storage,
-job identity, retries, duplicate execution, and access control.
-Save each editable project and export its SVG. Check the diagrams, then
-explain what evidence would make us choose one option over the other.
-```
+Microsoft documents [private endpoints as inbound access](https://learn.microsoft.com/en-us/azure/app-service/overview-private-endpoint) and [VNet Integration as outbound connectivity](https://learn.microsoft.com/en-us/azure/app-service/overview-vnet-integration). App Service's private endpoint and VNet Integration need different subnets. Review private DNS and public-network-access settings alongside the diagram.
 
-The agent authors the diagram source. You review whether it expresses the brief. Save the assumptions beside the project; a diagram renderer can check the drawing, but job durability and retry correctness need implementation evidence.
+## Give the agent the review brief
 
-## Compare the two forward paths
-
-### Option A: execute inside the API
-
-![Proposed synchronous report service: Client sends work to Report API plus job execution, which writes Reports](../assets/proposal-sync.svg)
-
-[Editable source](../assets/proposal-sync.yaml) · [PNG](../assets/proposal-sync.png)
-
-This keeps the execution path small. It also leaves long-running work inside the API process. Discuss request timeouts, cancellation, and what happens if that process restarts. A short diagram does not establish that this option meets the durability requirement.
-
-### Option B: queue the work
-
-![Proposed queued report service: Client, Report API, Queue, Worker and Reports](../assets/proposal-queue.svg)
-
-[Editable source](../assets/proposal-queue.yaml) · [PNG](../assets/proposal-queue.png)
-
-Here the API accepts work separately from its completion. A queue may absorb bursts, subject to capacity and worker throughput. The drawing does not specify a queue product or its delivery guarantees. Its Queue → Worker arrow means work delivery, including a worker polling a broker.
-
-| Review question | Option A | Option B |
-| --- | --- | --- |
-| Where does a report run? | In the API process | In a worker |
-| What does the caller wait for? | Decide whether the request waits for completion | Define an acceptance response and a way to retrieve status/results |
-| What happens during a burst? | Check API capacity and admission limits | Check queue limits, backlog age and worker capacity |
-| What survives a restart? | Define where accepted work and progress are persisted | Verify the chosen queue, worker and result-store behavior |
-| What must the team operate? | API execution and storage | API, queue, worker and storage |
-
-Neither drawing includes status reads or response messages. Add a separate interaction view before agreeing the client contract. Keep those omissions visible in the review notes.
-
-## Apply a concrete review comment
-
-The reviewer says: “We need a place to inspect work that still fails after retries.” Ask the agent to revise **Option B's saved project**:
+Follow [agent setup](/quickstart), then ask:
 
 ```text
-Read the latest Option B project. Add Failed jobs and a work-delivery edge
-from Worker to Failed jobs. Keep existing IDs, colors and placements.
-This edge represents the application's exhausted-retry handoff; do not
-assume a specific broker's automatic dead-letter behavior.
-Record the retry limit, failure metadata, replay owner and idempotency
-policy as decisions still to make. Export and reopen the revised project.
+Use iso-topology to draw a proposed internal Azure web app.
+Staff connect through our corporate VPN. App Service reads Azure SQL.
+Show staff → app private endpoint → App Service in blue.
+Show App Service → VNet Integration → SQL private endpoint → SQL in teal.
+Put endpoint interfaces inside labeled subnet groups. Keep managed-service
+resources outside the subnet groups. Keep integration in a separate subnet.
+Use a light background, horizontal labels and orthogonal connectors.
+Save an editable project, export SVG, and inspect every arrow.
+Record private DNS, public access settings and VPN connectivity as review items.
 ```
 
-![Reviewed queue proposal adds a Failed jobs destination next to Worker; existing components keep their positions](../assets/proposal-queue-reviewed.svg)
+The supplied JSON already contains this layout. Open it locally to adapt the proposal, or let the agent create a version for your own environment.
 
-[Reviewed source](../assets/proposal-queue-reviewed.yaml) · [PNG](../assets/proposal-queue-reviewed.png)
+## Add the missing deployment view
 
-In the downloadable example, the revision adds `failed_jobs` and one Worker → Failed jobs edge. The five existing components retain their IDs, labels, colors and authored positions. The orange branch distinguishes failed-work delivery from the normal path. Its retry condition is recorded in the review text, not encoded as a workflow engine rule.
+A reviewer now asks: **“Where does the build runner connect after we disable public access?”** Give that path its own figure.
 
-Reopen the saved project and check both paths. If you moved components by hand, retain the project's layout state as described in [preserving manual placement](./preserve-diagram-layout.md). Record the decision as “proposed” until the reviewer accepts it; acceptance still does not mean it has been implemented.
+![Deployment proposal: a network-connected build runner reaches the app private endpoint and SCM deployment endpoint, then deploys the app](../assets/cases/azure-private-deployment.svg)
 
-## Open the supplied examples locally
+[Editable JSON](../assets/cases/azure-private-deployment.json) · [Full SVG](../assets/cases/azure-private-deployment.svg) · [PNG](../assets/cases/azure-private-deployment.png)
 
-To inspect these exact drawings, download a source above, then ask your agent to validate it, render it and open it in local Studio. With an [installed CLI](../getting-started/01-install.md), the equivalent commands for the reviewed file are:
+This proposal uses a runner with network connectivity to the private endpoint. The SCM tile represents the app's deployment endpoint, not another application or a requirement for a second private endpoint. Its name must resolve correctly from the runner; Microsoft's [SCM DNS guidance](https://learn.microsoft.com/en-us/azure/app-service/overview-private-endpoint#kuduscm-endpoint) covers the additional hostname.
+
+Ask the agent to create this second view while retaining the `app` identity. Keep build credentials and release permissions in the deployment checklist, where reviewers can inspect them separately from network reachability.
+
+| Review question | Evidence to collect before implementation approval |
+| --- | --- |
+| Can staff reach only the intended entry point? | DNS result and connectivity test from the intended client network; public access settings |
+| Can the app reach SQL privately? | Integration subnet, SQL endpoint and DNS configuration; a connection test from the app |
+| Can the runner deploy? | Runner network route, SCM DNS resolution, endpoint access and deployment credentials |
+| What is still undecided? | VPN design, DNS ownership, subnet sizing and release permissions |
+
+## Open and revise the drawings
+
+Download either JSON source and ask your agent to open it in local Studio. With the [CLI installed](../getting-started/01-install.md):
 
 ```bash
-isotopo validate proposal-queue-reviewed.yaml
-isotopo render proposal-queue-reviewed.yaml ./out-reviewed
-isotopo serve proposal-queue-reviewed.yaml
+isotopo validate azure-private-runtime.json
+isotopo render azure-private-runtime.json ./out-runtime
+isotopo serve azure-private-runtime.json
 ```
 
-The render directory contains `topology.svg` and an HTML preview. Studio edits the served file. These particular examples store placement in their YAML; use **Export → Project file** when continuing with a project that also needs saved layout state.
+Studio saves edits to the served source. For a project with saved layout state, use **Export → Project file** to continue editing later. Review the exported SVG as well as the source before sharing the proposal.
 
-When implementation begins, map each accepted component and relationship to code or infrastructure evidence. Keep the proposal in history and publish a separate [current-state diagram](./current-and-target-architecture.md). For choosing how to display the same model, compare [top-down and isometric views](../concepts/why-isometric.md).
+Once the design is agreed, create the infrastructure and attach actual test results to the review. Use [current and target states](./current-and-target-architecture.md) when implementation will happen in stages, and [multiple views](./keep-diagram-views-consistent.md) when runtime and deployment drawings share components.
 
 ---
 
@@ -9608,66 +9513,60 @@ iso-topology 使用 Apache-2.0 协议，由 [NexusFox88/iso-topology](https://gi
 
 ---
 
-## 俯视图还是等距图：按读者要找的信息来选
+## 俯视还是等距？用 AWS 故障范围做一次对照
 Source: https://iso-topology.mintlify.site/zh/concepts/why-isometric
 
-用同一份报表服务模型比较俯视与等距视图，检查任务路径、失败分支、文字和边界。附配色与内容一致的可编辑示例。
+用相同 AWS 组件、可用区分组和连线对照俯视与等距图，检查节点归属、区内依赖和共享入口，选择适合评审问题的视图。
 
-先明确读者需要找到什么，再选择投影。俯视图适合检查路径，等距图可以用平台和层次区分分组。两者都需要清楚的文字和箭头。[English](../../concepts/why-isometric.md)。
+一张架构图应该让读者回答一个具体问题。本例的问题是：**如果可用区 A 不可用，哪些应用组件处于同一个故障范围？** [English](../../concepts/why-isometric.md)。
 
-## 用同一个模型比较
+像[可用区边界覆盖哪些故障](https://www.reddit.com/r/aws/comments/1976hyr/)这样的实际疑问，很适合用来决定图中要展示什么。下面是为此设计的教学模型。
 
-下面两张图来自[先设计，再写 Terraform](../guides/design-architecture-before-terraform.md)中的报表服务评审。源文件中的六个组件、五条边、标签、配色和编写的位置完全一致。唯一变化是 `canvas.projection` 从 `iso` 改为 `top`，投影后的形状、路线与画布范围会相应变化。
+下面两张图使用相同的 Application Load Balancer、Checkout 与 Pricing 组件，以及四条关系。颜色、分组、标签和编写位置完全相同，只改 `canvas.projection`。渲染器分别计算形状、布线和标签位置。
 
-当前俯视渲染器使用平面方框、统一的深色箭头和自己的字号，也不显示 Client 上方的等距注释。两张图仍然都是**尚未实施的提案**。这里比较的是相同源设置下的原生投影，文字排版和箭头形状并非逐像素一致。
+## 先看俯视图
 
-### 俯视图
+![AWS 俯视图：共享负载均衡器分别连接两个可用区的 Checkout，Checkout 调用本区 Pricing](../../assets/cases/aws-failure-domains-top.svg)
 
-![报表提案的俯视图，展示正常任务路径和失败任务分支](../../assets/proposal-queue-reviewed-top.svg)
+[可编辑 JSON](../../assets/cases/aws-failure-domains-top.json) · [完整 SVG](../../assets/cases/aws-failure-domains-top.svg) · [PNG](../../assets/cases/aws-failure-domains-top.png)
 
-[可编辑图源](../../assets/proposal-queue-reviewed-top.yaml) · [完整 SVG](../../assets/proposal-queue-reviewed-top.svg) · [PNG](../../assets/proposal-queue-reviewed-top.png)
+分组框明确表达可用区归属。沿一条请求路径从负载均衡器读到 Checkout A，再到 Pricing A；然后检查 B 区对应的路径。
 
-### 等距图
+## 再给分组一个立体底座
 
-![相同报表提案的等距图，组件与关系保持一致](../../assets/proposal-queue-reviewed.svg)
+![同一 AWS 模型的等距图：两个独立可用区底座分别承载各自的 Checkout 与 Pricing](../../assets/cases/aws-failure-domains.svg)
 
-[可编辑图源](../../assets/proposal-queue-reviewed.yaml) · [完整 SVG](../../assets/proposal-queue-reviewed.svg) · [PNG](../../assets/proposal-queue-reviewed.png)
+[可编辑 JSON](../../assets/cases/aws-failure-domains.json) · [完整 SVG](../../assets/cases/aws-failure-domains.svg) · [PNG](../../assets/cases/aws-failure-domains.png)
 
-## 让读者试着回答三个问题
+每个可用区变成一块底座。白色服务面、灰色连线保留 AWS 服务图标的辨识度，浅色底座负责表达归属。立体感在这里承担分组含义。
 
-按文档或幻灯片中的实际显示尺寸打开图，请一位同事在没有口头解释的情况下回答：
+这是应用部署位置视图。负载均衡器方块代表共享的区域级服务，没有展开其各可用区节点、子网、安全规则与数据存储。AWS 文档说明了[一个子网属于一个可用区](https://docs.aws.amazon.com/vpc/latest/userguide/configure-subnets.html)。生产网络评审需要进一步画出这些部署关系。
 
-缩到 320px 宽时，俯视预览的文字太小，阅读不够舒适。检查时打开完整 SVG，正式文档中使用更大的图或范围更集中的视图。箭头可见，不等于可读性已经过关。
+## 用三个问题验收
 
-| 阅读任务 | 两张图都应得出的答案 | 需要检查什么 |
+| 问读者 | 本模型中的答案 | 检查什么 |
 | --- | --- | --- |
-| 一个成功任务经过哪里？ | Client → Report API → Queue → Worker → Reports | 路径上每个箭头和标签都可见 |
-| 重试后仍失败的工作去哪里？ | Worker → Failed jobs，橙色分支 | 分支可区分，不仅靠颜色也能读出目的地 |
-| API 在哪个 VPC，Worker 在哪个可用区？ | 这两张图没有指定这些边界 | 不能把立体感或位置接近误读成基础设施边界 |
+| A 区包含哪些组件？ | Checkout A、Pricing A | 两个组件明确属于同一个带名称的底座或分组框 |
+| Checkout B 是否依赖 Pricing A？ | 图中没有这条关系，展示的是依赖 Pricing B | 区内依赖容易跟踪，不误读成跨区调用 |
+| 放了两个可用区就证明故障切换可用吗？ | 这里只展示位置和预期请求路径 | 健康检查、剩余容量和有状态依赖仍需评审 |
 
-重试条件来自提案说明，不能仅凭箭头形状判断。本例没有平台分组和堆叠副本，深度能承载的额外信息有限。如果读者更容易顺着俯视图找到路径，就用俯视图。这是一套检查方法，不是计时用户研究，也不能据此断言某种投影总是更易读。
+按文章或幻灯片中的实际尺寸检查。手机宽度下，打开完整 SVG 阅读服务标签；正文保留要解决的问题，帮助读者知道看哪里。密集布线评审可以选更容易追踪的俯视图；当底座让归属和部署位置更明确时，可以选等距图。
 
-需要回答部署问题时，先画出包含主机与实例的[部署视图](../guides/choose-architecture-view.md)。需要解释时序时，展示有顺序的交互。切换视角本身不会增加这些语义。
+## 在自己的模型上对照
 
-## 在自己的项目里选择
+[连接 Agent](/zh/quickstart) 后，可以这样要求：
 
-在 [Studio](../guides/studio.md) 打开最新项目，用 **Iso / Plan** 切换检查。让 Agent 保持内容和样式一致，分别导出两种投影。更改保存的投影之前，保留项目副本。
+```text
+在 iso-topology 中打开 aws-failure-domains.json。
+分别导出等距和俯视版本。
+保持 ID、标签、分组、颜色和边不变，只切换投影。
+检查两张图：能否认出两个可用区，追踪各自的 Checkout → Pricing，
+并看出共享负载均衡器？保存两份可编辑源文件与完整 SVG。
+```
 
-按最终展示尺寸检查：文字能否读清、路径能否跟踪、建模的边界能否识别？两种视图都拥挤时，先按问题拆出更集中的视图。某个视图有遮挡或交叉歧义时，调整位置或连线后，重新检查两种导出结果。
+在 [Studio](../guides/studio.md) 中使用 **Iso / Plan** 切换。原生投影对标签位置、图标和箭头的处理可能不同。若两张图都拥挤，先把问题拆成更聚焦的视图。
 
-## 什么时候深度有帮助
-
-- **分组：** 共同的平台可以表达集群、服务边界或数据层，含义要在标签和说明里明确。
-- **副本：** 堆叠形状可以展示多个实例，但应保留清楚的数量或身份说明。
-- **展示：** 图标、面色和复用样式有助于建立统一的视觉表达。
-
-深度也会带来遮挡。高节点可能挡住别的节点或连线，因此要结合诊断与实际图片检查。
-
-## 保存与交接
-
-Agent 可以通过 CLI 或 MCP 修改模型，Studio 用于人工调整。把可编辑源文件和需要保留的布局状态放在一起，详见[人工布局的保存与再次修改](../../guides/preserve-diagram-layout.md)。SVG 用于展示，后续编辑仍应从保存的项目继续。
-
-等距输出使用固定投影，并非可自由旋转的三维场景。PNG 和 PDF 的转换依赖外部工具；字体、查看器和最终显示尺寸也值得检查。参见[导出与发布](../../getting-started/05-publishing.md)及[功能与边界](../../concepts/features-and-limits.md)。
+图中的 ALB 与 ECS 图标来自 AWS Architecture Icons 原始素材，周围的等距场景由 iso-topology 绘制。访问边界可以看 [Azure 私网方案](../guides/design-architecture-before-terraform.md)；迁移阶段可以看[当前到目标的三阶段案例](../guides/current-and-target-architecture.md)。
 
 ---
 
@@ -10386,182 +10285,155 @@ isotopo render services.d2 ./out
 
 ---
 
-## 当前架构与目标架构怎么画
+## 用三张架构图讲清一次迁移
 Source: https://iso-topology.mintlify.site/zh/guides/current-and-target-architecture
 
-用可编辑 YAML 对照当前架构与提议目标，保留组件 ID，记录事实依据、决策状态和迁移待验证项，附图源与变更记录模板。
+用商品目录读取迁移展示当前、灰度与目标阶段，保留组件身份，明确流量切换、数据归属、验收门槛和回滚决策，附可编辑图源。
 
-把有事实依据的当前架构与提议的目标架构分别画出来。状态既要写在正文，也要写进图片；相同组件保留稳定 ID，并记录什么证据才能证明目标已经实现。用下方的过渡问题继续制定迁移步骤。[English](../../guides/current-and-target-architecture.md)。
+“当前”和“目标”告诉评审者要去哪里，中间那张图解释怎么过去。本例逐步把**商品目录读取**移出电商应用，订单与写入继续由原系统负责。[English](../../guides/current-and-target-architecture.md)。
 
-本例把任务执行从 API 进程移到队列与 Worker 路径。两张图分别表示假设的起点和待讨论的方案。
+在[这次架构路线图讨论](https://www.reddit.com/r/EnterpriseArchitect/comments/1sq0p2x/templates_for_target_architectures_and_roadmapping/)中，提问者希望管理层无需学习建模符号，也能理解目标架构。下面为这类沟通设计一个三阶段教学案例：每一步保留什么、改变什么，以及什么证据允许继续推进。
 
-系统还没开始实施时，可以先用[从需求到方案的流程](./design-architecture-before-terraform.md)比较两种设计、落实评审意见，再建立观测基线。
+## 1. 当前：所有请求走原路径
 
-## 基线：API 自己执行任务
+![教学基线：Storefront 经 Route policy 把所有请求交给 Commerce core，后者访问商品目录与订单数据库](../../assets/cases/migration-current.svg)
 
-![教学基线：Client 向 API 提交任务，API 执行并写入 Results](../../assets/architecture-current.svg)
+[可编辑 JSON](../../assets/cases/migration-current.json) · [完整 SVG](../../assets/cases/migration-current.svg) · [PNG](../../assets/cases/migration-current.png)
 
-[下载 YAML](../../assets/architecture-current.yaml) · [打开 SVG](../../assets/architecture-current.svg) · [下载 PNG](../../assets/architecture-current.png)
+前台把所有请求交给 Commerce core。Route policy 表示应用入口的逻辑路由职责，在这个假设基线里全部转发给原系统。
 
-API 接受任务请求、执行工作并保存结果。箭头表示**任务向前传递的路径**，本视图省略响应消息、结果查询、身份认证和基础设施细节。用于真实项目时，要提供支持这些关系的代码或部署依据。
+换成自己的当前架构时，为这些关系附上仓库版本、部署记录或调用追踪。暖棕色在三张图中始终表示已有能力。
 
-## 目标：提议增加队列和 Worker
+## 2. 过渡：先切一小部分只读请求
 
-![提议目标，尚未部署：Client 经 API、Queue、Worker 把结果写入 Results](../../assets/architecture-target.svg)
+![灰度提案：5% 的商品目录读取进入新的读取 API 与快照，其余目录读取、订单和全部写入保留在原系统](../../assets/cases/migration-transition.svg)
 
-[下载 YAML](../../assets/architecture-target.yaml) · [打开 SVG](../../assets/architecture-target.svg) · [下载 PNG](../../assets/architecture-target.png)
+[可编辑 JSON](../../assets/cases/migration-transition.json) · [完整 SVG](../../assets/cases/migration-transition.svg) · [PNG](../../assets/cases/migration-transition.png)
 
-提案把向前路径改成 Client → API → Queue → Worker → Results。API 交出任务，Worker 执行并写入结果。Queue 到 Worker 的箭头表示任务交付方向，不指定某种消息系统采用推送还是轮询。
+绿色分支新增目录读取 API 与目录快照。把 **5% 符合条件的目录读取**切到这条路径。订单、全部写入和剩余目录读取仍走旧路径。已有组件保持 ID、位置和颜色，评审者可以集中看新增能力。
 
-这也改变了交互约定：接受任务与完成任务成为两个不同事件。客户端怎样查询状态或结果，是这张简图尚未展开的问题。实施前还要确定重试策略，并测量任务完成延迟。
+本练习使用经过校验的目录快照，并在试验期间冻结目录更新；订单写入继续留在原系统。如果试验必须同时支持目录实时更新，需要先设计刷新或变更捕获路径，并增加新鲜度检查。图中展示请求路由，快照填充机制单独评审。
 
-| 对照项 | 基线模型 | 提议目标 |
+微软的 [Strangler Fig 模式](https://learn.microsoft.com/en-us/azure/architecture/patterns/strangler-fig)介绍了通过路由门面逐步替换功能。这里先解决一个小问题：目录读取能否安全地离开原应用？
+
+## 3. 目标：迁移读取，保留写入归属
+
+![目标提案：全部符合条件的商品目录读取进入新 API，订单和目录写入继续由 Commerce core 负责](../../assets/cases/migration-target.svg)
+
+[可编辑 JSON](../../assets/cases/migration-target.json) · [完整 SVG](../../assets/cases/migration-target.svg) · [PNG](../../assets/cases/migration-target.png)
+
+提议目标把符合条件的目录读取全部交给新能力。订单与目录写入仍属于 Commerce core，因此旧系统底座继续保留。
+
+灰度图和目标图使用同样的组件与边，只改变流量策略标签。冻结的快照可以验证路由切换；恢复目录更新前，持续运行的生产目标还需要验证数据刷新机制。
+
+## 两张图之间放一个验收门槛
+
+| 推进步骤 | 需要的证据 | 回滚决策 |
 | --- | --- | --- |
-| 共同组件 ID | `client`、`api`、`results` | 保留 ID 和编写的位置 |
-| 任务执行位置 | API 进程 | 新增 `worker` |
-| 向前路径 | API → Results | API → Queue → Worker → Results |
-| 新增责任 | 本模型没有队列 | 队列运行与 Worker 生命周期 |
-| 事实状态 | 假设的教学基线 | 尚未实现的教学提案 |
+| 当前 → 5% 灰度 | 快照来源；约定的更新冻结；代表性响应对比；明确的路由负责人 | 正确性或可用性检查失败时，把读取切回原系统 |
+| 5% → 全部符合条件的读取 | 目标负载下的错误与延迟结果；可接受的数据新鲜度；运维负责人 | 回滚窗口结束前保留原读取路径 |
+| 恢复目录更新 | 验证过的刷新机制、延迟上限与对账检查 | 读取模型过期时暂停扩大范围 |
 
-API 的标签从 `API + job` 改成 `API`，因为职责发生变化。稳定 ID 帮助读者识别这次变化，不代表行为完全一样。相近布局有利于对照；目标图需要更多空间时，仍可调整位置。
+和团队一起设定具体阈值，并写在图旁。“5%”是教学策略，不是实测发布结果。只读试验期间，回退请求路由不需要从新 API 迁回写入；依赖这个性质前，仍需检查缓存、会话和副作用。
 
-## 分开记录决策状态和实施状态
+用[变更记录模板](../../assets/architecture-change-record.txt)保留基线证据、决策状态、发布负责人和测试结果。第二、三张图在获得实施证据前保持“提案”状态。
 
-架构决策记录用于保留决策背景与后果。Michael Nygard 的 [ADR 原始介绍](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions)区分了提议与接受等决策状态，并保留被替代的记录。“方案已接受”与“有证据证明实现已运行”是两件事。
+## 改成自己的三阶段方案
 
-把[变更记录模板](https://raw.githubusercontent.com/NexusFox88/iso-topology/7cfbd37f7aaab11a9dc023de4d692616b72607eb/docs/assets/architecture-change-record.txt)放在图源旁，填写基线依据、决策状态、实施状态、迁移问题和实际验证结果。它是待填写的记录模板，不属于图表 DSL。
+完成 [Agent 配置](/zh/quickstart) 后，描述你要迁移的能力：
 
-本例的实施状态应保持为“尚未开始”，预期收益在得到结果支持前仍是假设。真实项目还应保留源码版本或部署标识、观察日期和证据链接。迁移验证完成后发布新的观测基线，同时在历史中保留旧状态和提案。
-
-## 补齐过渡过程，才形成迁移计划
-
-这两张端点图没有规定发布机制。真实实施前还需要回答：
-
-- 过渡期间，哪些请求或任务走旧路径，哪些走新路径？
-- 切换路径或 Worker 失败时，已经接受的工作怎么办？
-- 所选实现如何处理重试、重复工作和结果归属？
-- 客户端约定的变化需要怎样兼容？
-- 用什么证据决定继续或回滚，回滚时已经排队的任务怎么办？
-
-根据系统实际情况，用过渡视图或操作说明记录答案。不要把两套箭头放进同一张无标注的图，让读者猜测两条路径是否同时启用。
-
-## 复现并修改
-
-使用[已安装的 CLI](../getting-started/01-install.md)，或准备 Go 1.25 及以上版本和 Git，从仓库构建：
-
-```bash
-git clone https://github.com/NexusFox88/iso-topology
-cd iso-topology
-git rev-parse HEAD
-go build -o isotopo ./cmd/isotopo
-./isotopo validate docs/assets/architecture-current.yaml
-./isotopo validate docs/assets/architecture-target.yaml
-./isotopo render docs/assets/architecture-current.yaml ./out-current
-./isotopo render docs/assets/architecture-target.yaml ./out-target
+```text
+用 iso-topology 修改三份电商迁移图源。
+各阶段保留共同组件的 ID、位置和样式。
+把目录读取替换成我们的真实能力及其负责人。
+分别画当前、小范围发布和目标，明确标出流量策略。
+保持写入与数据归属可见。
+导出三张 SVG，保存可编辑项目用于评审。
+列出每次推进需要的证据与回滚决策。
 ```
 
-保留执行时的 commit。Windows 下构建并调用 `isotopo.exe`。两个输出目录都包含 `topology.svg` 和 HTML 预览。先复制图源再修改；`isotopo serve your-copy.yaml` 将 Studio 绑定到副本，并保存接受的源码变化。要更新导出图片，需要重新渲染。
+用 [CLI](../getting-started/01-install.md) 打开过渡案例：
 
-可以先保留 ID 改一个组件标签，再填写自己的事实依据，最后把提议的任务路径换成正在评审的设计。渲染器检查图表文档和几何关系，不会确认图片中的系统已经部署。
+```bash
+isotopo validate migration-transition.json
+isotopo render migration-transition.json ./out-transition
+isotopo serve migration-transition.json
+```
 
-[保持多视图一致](./keep-diagram-views-consistent.md) · [从代码提取架构依据](./architecture-diagrams-from-code.md) · [发布图像](../../getting-started/05-publishing.md)
+文档可以用 SVG，幻灯片可以用 PNG。让每个阶段紧邻它的验收门槛，避免把三张图一起缩成难以阅读的小图。尚未实施的系统可以先[从需求设计方案](./design-architecture-before-terraform.md)；共享身份的维护方式见[保持多个视图一致](./keep-diagram-views-consistent.md)。
 
 ---
 
-## 还没写 Terraform，先把架构方案画出来并完成评审
+## 写 Terraform 前，先评审 Azure 私网应用的三条路径
 Source: https://iso-topology.mintlify.site/zh/guides/design-architecture-before-terraform
 
-从一份报表服务需求比较同步执行和队列方案，根据评审增加失败任务分支。附可编辑源文件、效果图和下一次修改的方法。
+用 Azure App Service 案例分别画清用户入站、应用出站和 CI 部署路径，检查子网、私有 DNS 与部署入口，附可编辑图源。
 
-先明确要做的决策。例如，报表应该由 API 在请求期间生成，还是交给 Worker？在选择云资源、编写 Terraform 之前，就可以画出这两个方案来讨论。[English](../../guides/design-architecture-before-terraform.md)。
+数据库能走私网，只回答了一个问题。评审者还需要知道：员工怎么进入应用，构建产物又怎么部署进去。先把这些路径画清楚，再选择 Terraform 资源。[English](../../guides/design-architecture-before-terraform.md)。
 
-本例使用虚构的需求和三张可编辑图。图中都是提案，下方需求是这次练习的输入。
+在[这次 Azure 设计讨论](https://www.reddit.com/r/AZURE/comments/1wcvtz7/built_a_secure_azure_web_app_with_private/)中，评审者指出了一个常见误读：把 VNet Integration 当成私网入站访问；另一个追问是，关闭公网后 CI 如何部署。下面围绕这两个问题重新设计一个教学方案。
 
-## 把需求交给 Agent
+## 先看用户访问与应用出站
 
-第一次使用时，先完成[安装和 Agent 配置](/zh/quickstart)，然后把下面这段话粘贴给已连接的编程 Agent：
+![Azure 运行路径：员工通过应用私有终结点访问 App Service，应用通过 VNet Integration 和 SQL 私有终结点访问数据库](../../assets/cases/azure-private-runtime.svg)
 
-```text
-用 iso-topology 帮我评审一个报表服务方案。
+[可编辑 JSON](../../assets/cases/azure-private-runtime.json) · [完整 SVG](../../assets/cases/azure-private-runtime.svg) · [PNG](../../assets/cases/azure-private-runtime.png)
 
-用户提交报表请求，稍后取回结果。有些报表需要几分钟。
-请求可能集中到达。进程重启后，报表不能丢失。
-运维需要找到失败的任务，并决定是否重试。
-目前还没有选择云厂商，也没有 Terraform。
+先沿蓝线读：具备网络连通性的员工，通过**应用私有终结点进入 App Service**。再沿青色线读：应用通过 **VNet Integration 出站**，经 SQL 私有终结点访问数据库。箭头表示访问方向，响应路径省略。
 
-画两个方案：A，由 API 执行工作；B，API 把工作交给队列，
-Worker 生成并保存报表。相同组件保持 ID 和配色一致。
-这两张图先只展示任务向前传递的路径，都标明“提案，尚未部署”。
+三个子网底座属于同一个提议中的 VNet。App Service 和 Azure SQL 服务本身放在底座外，私有终结点接口放在子网内。这个位置关系比多放几个云图标更有用。
 
-单独列出待定事项：状态与结果查询、存储、任务标识、重试、
-重复执行和访问控制。保存两个可编辑项目并导出 SVG。
-检查图后，说明需要什么依据才能在两个方案中做出选择。
-```
+微软文档分别说明了[私有终结点的入站用途](https://learn.microsoft.com/en-us/azure/app-service/overview-private-endpoint)和 [VNet Integration 的出站用途](https://learn.microsoft.com/en-us/azure/app-service/overview-vnet-integration)。App Service 私有终结点和 VNet Integration 需要不同子网。评审时同时检查私有 DNS 与公网访问设置。
 
-Agent 编写图源，你检查图是否表达了需求。把假设保存在项目旁。渲染器能检查图本身，任务持久性和重试正确性仍需要实现层面的证据。
+## 把评审问题交给 Agent
 
-## 比较两条任务路径
-
-### 方案 A：在 API 内执行
-
-![同步报表提案：Client 提交工作给 Report API，API 执行并写入 Reports](../../assets/proposal-sync.svg)
-
-[可编辑图源](../../assets/proposal-sync.yaml) · [PNG](../../assets/proposal-sync.png)
-
-执行路径比较短，但耗时任务仍在 API 进程中。评审时需要讨论请求超时、取消和进程重启后的处理。图上的组件少，并不能证明它满足持久性要求。
-
-### 方案 B：通过队列交给 Worker
-
-![队列报表提案：Client、Report API、Queue、Worker 和 Reports](../../assets/proposal-queue.svg)
-
-[可编辑图源](../../assets/proposal-queue.yaml) · [PNG](../../assets/proposal-queue.png)
-
-接受请求与完成任务在这里分开。队列能否承接突发流量，取决于容量与 Worker 的处理速度。图中没有指定消息产品或交付保证；Queue → Worker 表示工作交付，也适用于 Worker 轮询队列的实现。
-
-| 评审问题 | 方案 A | 方案 B |
-| --- | --- | --- |
-| 报表在哪里执行？ | API 进程 | Worker |
-| 调用方等待什么？ | 确定是否一直等到执行完成 | 定义接受响应，以及查询状态、结果的方式 |
-| 请求集中到达怎么办？ | 检查 API 容量与准入限制 | 检查队列限制、积压时长和 Worker 容量 |
-| 重启后保留什么？ | 明确已接受任务与进度保存在哪里 | 验证所选队列、Worker 与结果存储的行为 |
-| 团队需要运维什么？ | API 执行与存储 | API、队列、Worker 与存储 |
-
-两张图都省略了状态查询与响应消息。确认客户端约定之前，还需要补充交互视图，并在评审记录中保留这些省略项。
-
-## 落实一条具体评审意见
-
-评审者提出：“重试后仍然失败的任务，需要有地方查看。”让 Agent 读取**方案 B 最新保存的项目**：
+完成 [Agent 配置](/zh/quickstart)后，可以这样描述需求：
 
 ```text
-读取方案 B 的最新项目。新增 Failed jobs，并从 Worker 连到它。
-保留现有组件的 ID、配色和位置。
-这条边表示应用在重试耗尽后交出失败任务，不假定某种消息系统
-会自动完成死信转移。
-把重试次数、失败元数据、重放负责人和幂等策略记为待定事项。
-导出结果，并重新打开修改后的项目。
+用 iso-topology 画一个内部 Azure Web 应用方案。
+员工通过公司 VPN 接入，App Service 读取 Azure SQL。
+蓝线表示：员工 → 应用私有终结点 → App Service。
+青色线表示：App Service → VNet Integration → SQL 私有终结点 → SQL。
+把终结点接口放进标明名称的子网分组；托管服务放在子网分组外。
+集成子网单独画。用浅色背景、水平标签和折线连线。
+保存可编辑项目，导出 SVG，检查每一个箭头。
+把私有 DNS、公网访问设置和 VPN 连通性列为待评审项。
 ```
 
-![评审后的方案在 Worker 旁增加 Failed jobs，已有组件保留位置](../../assets/proposal-queue-reviewed.svg)
+下载的 JSON 已经包含这个布局。可以直接在本地修改，也可以让 Agent 根据你的环境另建一份。
 
-[修改后的图源](../../assets/proposal-queue-reviewed.yaml) · [PNG](../../assets/proposal-queue-reviewed.png)
+## 补上容易漏掉的部署路径
 
-下载示例中的这次修改只增加 `failed_jobs` 和 Worker → Failed jobs 连线。原有五个组件的 ID、标签、配色和编写的位置都保留。橙色分支区分失败任务与正常路径；重试条件写在评审说明中，图源本身不是工作流执行规则。
+评审者接着问：**“关掉公网之后，构建 Runner 连到哪里部署？”** 把这条路径单独画出来。
 
-重新打开项目，检查正常与失败两条路径。手动移动过组件时，按[保留人工布局的流程](../../guides/preserve-diagram-layout.md)保存项目的布局状态。评审接受之前，决策保持“提议”；接受之后也仍需跟踪实施状态。
+![部署方案：有私网连通性的 Runner 经应用私有终结点访问 SCM 部署入口，再部署应用](../../assets/cases/azure-private-deployment.svg)
 
-## 在本地打开这些示例
+[可编辑 JSON](../../assets/cases/azure-private-deployment.json) · [完整 SVG](../../assets/cases/azure-private-deployment.svg) · [PNG](../../assets/cases/azure-private-deployment.png)
 
-下载上面的图源，让 Agent 校验、渲染并在本地 Studio 打开。已经[安装 CLI](../getting-started/01-install.md)时，也可以对修改后的文件运行：
+本方案使用能连通私有终结点的 Runner。SCM 方块代表同一个应用的部署入口，并不要求创建第二个应用或另一个私有终结点。Runner 还必须正确解析 SCM 域名；微软的 [SCM DNS 说明](https://learn.microsoft.com/en-us/azure/app-service/overview-private-endpoint#kuduscm-endpoint)介绍了这个额外主机名。
+
+让 Agent 创建第二个视图，并保留 `app` 的身份。部署凭据与发布权限放进检查表，分别确认网络能到达、身份有权限。
+
+| 评审问题 | 实施批准前需要的证据 |
+| --- | --- |
+| 员工能否从指定入口访问？ | 目标客户端网络的 DNS 与连通性测试；公网访问设置 |
+| 应用能否私网访问 SQL？ | 集成子网、SQL 终结点和 DNS 配置；应用内连接测试 |
+| Runner 能否部署？ | Runner 路由、SCM DNS 解析、终结点访问和部署凭据 |
+| 还有哪些设计没定？ | VPN 方案、DNS 负责人、子网容量、发布权限 |
+
+## 本地打开并修改
+
+下载任一 JSON，让 Agent 在本地 Studio 打开。安装 [CLI](../getting-started/01-install.md) 后，也可以运行：
 
 ```bash
-isotopo validate proposal-queue-reviewed.yaml
-isotopo render proposal-queue-reviewed.yaml ./out-reviewed
-isotopo serve proposal-queue-reviewed.yaml
+isotopo validate azure-private-runtime.json
+isotopo render azure-private-runtime.json ./out-runtime
+isotopo serve azure-private-runtime.json
 ```
 
-输出目录包含 `topology.svg` 和 HTML 预览。Studio 修改的是提供给它的文件。这几个示例将位置直接保存在 YAML 中；项目还包含布局状态时，通过 **Export → Project file** 保留完整交接文件。
+Studio 把修改保存到所服务的源文件。需要保留项目布局状态时，使用 **Export → Project file**，便于下次继续编辑。分享前同时检查源文件与导出的 SVG。
 
-进入实施阶段后，把已经接受的组件和关系对应到代码或基础设施证据。保留提案历史，再发布独立的[当前状态图](./current-and-target-architecture.md)。同一模型的呈现方式，可以继续比较[俯视图与等距视图](../concepts/why-isometric.md)。
+设计通过后再创建基础设施，把实际测试结果附到评审记录。分阶段实施可以使用[当前、过渡与目标视图](./current-and-target-architecture.md)；运行和部署图共享组件时，参考[保持多个视图一致](./keep-diagram-views-consistent.md)。
 
 ---
 

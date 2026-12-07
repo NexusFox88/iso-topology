@@ -1,61 +1,55 @@
 ---
-title: "俯视图还是等距图：按读者要找的信息来选"
-sidebarTitle: "如何选择投影"
-description: "用同一份报表服务模型比较俯视与等距视图，检查任务路径、失败分支、文字和边界。附配色与内容一致的可编辑示例。"
+title: "俯视还是等距？用 AWS 故障范围做一次对照"
+sidebarTitle: "为什么使用等距视图？"
+description: "用相同 AWS 组件、可用区分组和连线对照俯视与等距图，检查节点归属、区内依赖和共享入口，选择适合评审问题的视图。"
 ---
 
-先明确读者需要找到什么，再选择投影。俯视图适合检查路径，等距图可以用平台和层次区分分组。两者都需要清楚的文字和箭头。[English](../../concepts/why-isometric.md)。
+一张架构图应该让读者回答一个具体问题。本例的问题是：**如果可用区 A 不可用，哪些应用组件处于同一个故障范围？** [English](../../concepts/why-isometric.md)。
 
-## 用同一个模型比较
+像[可用区边界覆盖哪些故障](https://www.reddit.com/r/aws/comments/1976hyr/)这样的实际疑问，很适合用来决定图中要展示什么。下面是为此设计的教学模型。
 
-下面两张图来自[先设计，再写 Terraform](../guides/design-architecture-before-terraform.md)中的报表服务评审。源文件中的六个组件、五条边、标签、配色和编写的位置完全一致。唯一变化是 `canvas.projection` 从 `iso` 改为 `top`，投影后的形状、路线与画布范围会相应变化。
+下面两张图使用相同的 Application Load Balancer、Checkout 与 Pricing 组件，以及四条关系。颜色、分组、标签和编写位置完全相同，只改 `canvas.projection`。渲染器分别计算形状、布线和标签位置。
 
-当前俯视渲染器使用平面方框、统一的深色箭头和自己的字号，也不显示 Client 上方的等距注释。两张图仍然都是**尚未实施的提案**。这里比较的是相同源设置下的原生投影，文字排版和箭头形状并非逐像素一致。
+## 先看俯视图
 
-### 俯视图
+![AWS 俯视图：共享负载均衡器分别连接两个可用区的 Checkout，Checkout 调用本区 Pricing](../../assets/cases/aws-failure-domains-top.svg)
 
-![报表提案的俯视图，展示正常任务路径和失败任务分支](../../assets/proposal-queue-reviewed-top.svg)
+[可编辑 JSON](../../assets/cases/aws-failure-domains-top.json) · [完整 SVG](../../assets/cases/aws-failure-domains-top.svg) · [PNG](../../assets/cases/aws-failure-domains-top.png)
 
-[可编辑图源](../../assets/proposal-queue-reviewed-top.yaml) · [完整 SVG](../../assets/proposal-queue-reviewed-top.svg) · [PNG](../../assets/proposal-queue-reviewed-top.png)
+分组框明确表达可用区归属。沿一条请求路径从负载均衡器读到 Checkout A，再到 Pricing A；然后检查 B 区对应的路径。
 
-### 等距图
+## 再给分组一个立体底座
 
-![相同报表提案的等距图，组件与关系保持一致](../../assets/proposal-queue-reviewed.svg)
+![同一 AWS 模型的等距图：两个独立可用区底座分别承载各自的 Checkout 与 Pricing](../../assets/cases/aws-failure-domains.svg)
 
-[可编辑图源](../../assets/proposal-queue-reviewed.yaml) · [完整 SVG](../../assets/proposal-queue-reviewed.svg) · [PNG](../../assets/proposal-queue-reviewed.png)
+[可编辑 JSON](../../assets/cases/aws-failure-domains.json) · [完整 SVG](../../assets/cases/aws-failure-domains.svg) · [PNG](../../assets/cases/aws-failure-domains.png)
 
-## 让读者试着回答三个问题
+每个可用区变成一块底座。白色服务面、灰色连线保留 AWS 服务图标的辨识度，浅色底座负责表达归属。立体感在这里承担分组含义。
 
-按文档或幻灯片中的实际显示尺寸打开图，请一位同事在没有口头解释的情况下回答：
+这是应用部署位置视图。负载均衡器方块代表共享的区域级服务，没有展开其各可用区节点、子网、安全规则与数据存储。AWS 文档说明了[一个子网属于一个可用区](https://docs.aws.amazon.com/vpc/latest/userguide/configure-subnets.html)。生产网络评审需要进一步画出这些部署关系。
 
-缩到 320px 宽时，俯视预览的文字太小，阅读不够舒适。检查时打开完整 SVG，正式文档中使用更大的图或范围更集中的视图。箭头可见，不等于可读性已经过关。
+## 用三个问题验收
 
-| 阅读任务 | 两张图都应得出的答案 | 需要检查什么 |
+| 问读者 | 本模型中的答案 | 检查什么 |
 | --- | --- | --- |
-| 一个成功任务经过哪里？ | Client → Report API → Queue → Worker → Reports | 路径上每个箭头和标签都可见 |
-| 重试后仍失败的工作去哪里？ | Worker → Failed jobs，橙色分支 | 分支可区分，不仅靠颜色也能读出目的地 |
-| API 在哪个 VPC，Worker 在哪个可用区？ | 这两张图没有指定这些边界 | 不能把立体感或位置接近误读成基础设施边界 |
+| A 区包含哪些组件？ | Checkout A、Pricing A | 两个组件明确属于同一个带名称的底座或分组框 |
+| Checkout B 是否依赖 Pricing A？ | 图中没有这条关系，展示的是依赖 Pricing B | 区内依赖容易跟踪，不误读成跨区调用 |
+| 放了两个可用区就证明故障切换可用吗？ | 这里只展示位置和预期请求路径 | 健康检查、剩余容量和有状态依赖仍需评审 |
 
-重试条件来自提案说明，不能仅凭箭头形状判断。本例没有平台分组和堆叠副本，深度能承载的额外信息有限。如果读者更容易顺着俯视图找到路径，就用俯视图。这是一套检查方法，不是计时用户研究，也不能据此断言某种投影总是更易读。
+按文章或幻灯片中的实际尺寸检查。手机宽度下，打开完整 SVG 阅读服务标签；正文保留要解决的问题，帮助读者知道看哪里。密集布线评审可以选更容易追踪的俯视图；当底座让归属和部署位置更明确时，可以选等距图。
 
-需要回答部署问题时，先画出包含主机与实例的[部署视图](../guides/choose-architecture-view.md)。需要解释时序时，展示有顺序的交互。切换视角本身不会增加这些语义。
+## 在自己的模型上对照
 
-## 在自己的项目里选择
+[连接 Agent](/zh/quickstart) 后，可以这样要求：
 
-在 [Studio](../guides/studio.md) 打开最新项目，用 **Iso / Plan** 切换检查。让 Agent 保持内容和样式一致，分别导出两种投影。更改保存的投影之前，保留项目副本。
+```text
+在 iso-topology 中打开 aws-failure-domains.json。
+分别导出等距和俯视版本。
+保持 ID、标签、分组、颜色和边不变，只切换投影。
+检查两张图：能否认出两个可用区，追踪各自的 Checkout → Pricing，
+并看出共享负载均衡器？保存两份可编辑源文件与完整 SVG。
+```
 
-按最终展示尺寸检查：文字能否读清、路径能否跟踪、建模的边界能否识别？两种视图都拥挤时，先按问题拆出更集中的视图。某个视图有遮挡或交叉歧义时，调整位置或连线后，重新检查两种导出结果。
+在 [Studio](../guides/studio.md) 中使用 **Iso / Plan** 切换。原生投影对标签位置、图标和箭头的处理可能不同。若两张图都拥挤，先把问题拆成更聚焦的视图。
 
-## 什么时候深度有帮助
-
-- **分组：** 共同的平台可以表达集群、服务边界或数据层，含义要在标签和说明里明确。
-- **副本：** 堆叠形状可以展示多个实例，但应保留清楚的数量或身份说明。
-- **展示：** 图标、面色和复用样式有助于建立统一的视觉表达。
-
-深度也会带来遮挡。高节点可能挡住别的节点或连线，因此要结合诊断与实际图片检查。
-
-## 保存与交接
-
-Agent 可以通过 CLI 或 MCP 修改模型，Studio 用于人工调整。把可编辑源文件和需要保留的布局状态放在一起，详见[人工布局的保存与再次修改](../../guides/preserve-diagram-layout.md)。SVG 用于展示，后续编辑仍应从保存的项目继续。
-
-等距输出使用固定投影，并非可自由旋转的三维场景。PNG 和 PDF 的转换依赖外部工具；字体、查看器和最终显示尺寸也值得检查。参见[导出与发布](../../getting-started/05-publishing.md)及[功能与边界](../../concepts/features-and-limits.md)。
+图中的 ALB 与 ECS 图标来自 AWS Architecture Icons 原始素材，周围的等距场景由 iso-topology 绘制。访问边界可以看 [Azure 私网方案](../guides/design-architecture-before-terraform.md)；迁移阶段可以看[当前到目标的三阶段案例](../guides/current-and-target-architecture.md)。

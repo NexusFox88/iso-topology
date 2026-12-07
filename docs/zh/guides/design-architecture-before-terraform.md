@@ -1,95 +1,71 @@
 ---
-title: "还没写 Terraform，先把架构方案画出来并完成评审"
+title: "写 Terraform 前，先评审 Azure 私网应用的三条路径"
 sidebarTitle: "先设计，再写 Terraform"
-description: "从一份报表服务需求比较同步执行和队列方案，根据评审增加失败任务分支。附可编辑源文件、效果图和下一次修改的方法。"
+description: "用 Azure App Service 案例分别画清用户入站、应用出站和 CI 部署路径，检查子网、私有 DNS 与部署入口，附可编辑图源。"
 ---
 
-先明确要做的决策。例如，报表应该由 API 在请求期间生成，还是交给 Worker？在选择云资源、编写 Terraform 之前，就可以画出这两个方案来讨论。[English](../../guides/design-architecture-before-terraform.md)。
+数据库能走私网，只回答了一个问题。评审者还需要知道：员工怎么进入应用，构建产物又怎么部署进去。先把这些路径画清楚，再选择 Terraform 资源。[English](../../guides/design-architecture-before-terraform.md)。
 
-本例使用虚构的需求和三张可编辑图。图中都是提案，下方需求是这次练习的输入。
+在[这次 Azure 设计讨论](https://www.reddit.com/r/AZURE/comments/1wcvtz7/built_a_secure_azure_web_app_with_private/)中，评审者指出了一个常见误读：把 VNet Integration 当成私网入站访问；另一个追问是，关闭公网后 CI 如何部署。下面围绕这两个问题重新设计一个教学方案。
 
-## 把需求交给 Agent
+## 先看用户访问与应用出站
 
-第一次使用时，先完成[安装和 Agent 配置](/zh/quickstart)，然后把下面这段话粘贴给已连接的编程 Agent：
+![Azure 运行路径：员工通过应用私有终结点访问 App Service，应用通过 VNet Integration 和 SQL 私有终结点访问数据库](../../assets/cases/azure-private-runtime.svg)
 
-```text
-用 iso-topology 帮我评审一个报表服务方案。
+[可编辑 JSON](../../assets/cases/azure-private-runtime.json) · [完整 SVG](../../assets/cases/azure-private-runtime.svg) · [PNG](../../assets/cases/azure-private-runtime.png)
 
-用户提交报表请求，稍后取回结果。有些报表需要几分钟。
-请求可能集中到达。进程重启后，报表不能丢失。
-运维需要找到失败的任务，并决定是否重试。
-目前还没有选择云厂商，也没有 Terraform。
+先沿蓝线读：具备网络连通性的员工，通过**应用私有终结点进入 App Service**。再沿青色线读：应用通过 **VNet Integration 出站**，经 SQL 私有终结点访问数据库。箭头表示访问方向，响应路径省略。
 
-画两个方案：A，由 API 执行工作；B，API 把工作交给队列，
-Worker 生成并保存报表。相同组件保持 ID 和配色一致。
-这两张图先只展示任务向前传递的路径，都标明“提案，尚未部署”。
+三个子网底座属于同一个提议中的 VNet。App Service 和 Azure SQL 服务本身放在底座外，私有终结点接口放在子网内。这个位置关系比多放几个云图标更有用。
 
-单独列出待定事项：状态与结果查询、存储、任务标识、重试、
-重复执行和访问控制。保存两个可编辑项目并导出 SVG。
-检查图后，说明需要什么依据才能在两个方案中做出选择。
-```
+微软文档分别说明了[私有终结点的入站用途](https://learn.microsoft.com/en-us/azure/app-service/overview-private-endpoint)和 [VNet Integration 的出站用途](https://learn.microsoft.com/en-us/azure/app-service/overview-vnet-integration)。App Service 私有终结点和 VNet Integration 需要不同子网。评审时同时检查私有 DNS 与公网访问设置。
 
-Agent 编写图源，你检查图是否表达了需求。把假设保存在项目旁。渲染器能检查图本身，任务持久性和重试正确性仍需要实现层面的证据。
+## 把评审问题交给 Agent
 
-## 比较两条任务路径
-
-### 方案 A：在 API 内执行
-
-![同步报表提案：Client 提交工作给 Report API，API 执行并写入 Reports](../../assets/proposal-sync.svg)
-
-[可编辑图源](../../assets/proposal-sync.yaml) · [PNG](../../assets/proposal-sync.png)
-
-执行路径比较短，但耗时任务仍在 API 进程中。评审时需要讨论请求超时、取消和进程重启后的处理。图上的组件少，并不能证明它满足持久性要求。
-
-### 方案 B：通过队列交给 Worker
-
-![队列报表提案：Client、Report API、Queue、Worker 和 Reports](../../assets/proposal-queue.svg)
-
-[可编辑图源](../../assets/proposal-queue.yaml) · [PNG](../../assets/proposal-queue.png)
-
-接受请求与完成任务在这里分开。队列能否承接突发流量，取决于容量与 Worker 的处理速度。图中没有指定消息产品或交付保证；Queue → Worker 表示工作交付，也适用于 Worker 轮询队列的实现。
-
-| 评审问题 | 方案 A | 方案 B |
-| --- | --- | --- |
-| 报表在哪里执行？ | API 进程 | Worker |
-| 调用方等待什么？ | 确定是否一直等到执行完成 | 定义接受响应，以及查询状态、结果的方式 |
-| 请求集中到达怎么办？ | 检查 API 容量与准入限制 | 检查队列限制、积压时长和 Worker 容量 |
-| 重启后保留什么？ | 明确已接受任务与进度保存在哪里 | 验证所选队列、Worker 与结果存储的行为 |
-| 团队需要运维什么？ | API 执行与存储 | API、队列、Worker 与存储 |
-
-两张图都省略了状态查询与响应消息。确认客户端约定之前，还需要补充交互视图，并在评审记录中保留这些省略项。
-
-## 落实一条具体评审意见
-
-评审者提出：“重试后仍然失败的任务，需要有地方查看。”让 Agent 读取**方案 B 最新保存的项目**：
+完成 [Agent 配置](/zh/quickstart)后，可以这样描述需求：
 
 ```text
-读取方案 B 的最新项目。新增 Failed jobs，并从 Worker 连到它。
-保留现有组件的 ID、配色和位置。
-这条边表示应用在重试耗尽后交出失败任务，不假定某种消息系统
-会自动完成死信转移。
-把重试次数、失败元数据、重放负责人和幂等策略记为待定事项。
-导出结果，并重新打开修改后的项目。
+用 iso-topology 画一个内部 Azure Web 应用方案。
+员工通过公司 VPN 接入，App Service 读取 Azure SQL。
+蓝线表示：员工 → 应用私有终结点 → App Service。
+青色线表示：App Service → VNet Integration → SQL 私有终结点 → SQL。
+把终结点接口放进标明名称的子网分组；托管服务放在子网分组外。
+集成子网单独画。用浅色背景、水平标签和折线连线。
+保存可编辑项目，导出 SVG，检查每一个箭头。
+把私有 DNS、公网访问设置和 VPN 连通性列为待评审项。
 ```
 
-![评审后的方案在 Worker 旁增加 Failed jobs，已有组件保留位置](../../assets/proposal-queue-reviewed.svg)
+下载的 JSON 已经包含这个布局。可以直接在本地修改，也可以让 Agent 根据你的环境另建一份。
 
-[修改后的图源](../../assets/proposal-queue-reviewed.yaml) · [PNG](../../assets/proposal-queue-reviewed.png)
+## 补上容易漏掉的部署路径
 
-下载示例中的这次修改只增加 `failed_jobs` 和 Worker → Failed jobs 连线。原有五个组件的 ID、标签、配色和编写的位置都保留。橙色分支区分失败任务与正常路径；重试条件写在评审说明中，图源本身不是工作流执行规则。
+评审者接着问：**“关掉公网之后，构建 Runner 连到哪里部署？”** 把这条路径单独画出来。
 
-重新打开项目，检查正常与失败两条路径。手动移动过组件时，按[保留人工布局的流程](../../guides/preserve-diagram-layout.md)保存项目的布局状态。评审接受之前，决策保持“提议”；接受之后也仍需跟踪实施状态。
+![部署方案：有私网连通性的 Runner 经应用私有终结点访问 SCM 部署入口，再部署应用](../../assets/cases/azure-private-deployment.svg)
 
-## 在本地打开这些示例
+[可编辑 JSON](../../assets/cases/azure-private-deployment.json) · [完整 SVG](../../assets/cases/azure-private-deployment.svg) · [PNG](../../assets/cases/azure-private-deployment.png)
 
-下载上面的图源，让 Agent 校验、渲染并在本地 Studio 打开。已经[安装 CLI](../getting-started/01-install.md)时，也可以对修改后的文件运行：
+本方案使用能连通私有终结点的 Runner。SCM 方块代表同一个应用的部署入口，并不要求创建第二个应用或另一个私有终结点。Runner 还必须正确解析 SCM 域名；微软的 [SCM DNS 说明](https://learn.microsoft.com/en-us/azure/app-service/overview-private-endpoint#kuduscm-endpoint)介绍了这个额外主机名。
+
+让 Agent 创建第二个视图，并保留 `app` 的身份。部署凭据与发布权限放进检查表，分别确认网络能到达、身份有权限。
+
+| 评审问题 | 实施批准前需要的证据 |
+| --- | --- |
+| 员工能否从指定入口访问？ | 目标客户端网络的 DNS 与连通性测试；公网访问设置 |
+| 应用能否私网访问 SQL？ | 集成子网、SQL 终结点和 DNS 配置；应用内连接测试 |
+| Runner 能否部署？ | Runner 路由、SCM DNS 解析、终结点访问和部署凭据 |
+| 还有哪些设计没定？ | VPN 方案、DNS 负责人、子网容量、发布权限 |
+
+## 本地打开并修改
+
+下载任一 JSON，让 Agent 在本地 Studio 打开。安装 [CLI](../getting-started/01-install.md) 后，也可以运行：
 
 ```bash
-isotopo validate proposal-queue-reviewed.yaml
-isotopo render proposal-queue-reviewed.yaml ./out-reviewed
-isotopo serve proposal-queue-reviewed.yaml
+isotopo validate azure-private-runtime.json
+isotopo render azure-private-runtime.json ./out-runtime
+isotopo serve azure-private-runtime.json
 ```
 
-输出目录包含 `topology.svg` 和 HTML 预览。Studio 修改的是提供给它的文件。这几个示例将位置直接保存在 YAML 中；项目还包含布局状态时，通过 **Export → Project file** 保留完整交接文件。
+Studio 把修改保存到所服务的源文件。需要保留项目布局状态时，使用 **Export → Project file**，便于下次继续编辑。分享前同时检查源文件与导出的 SVG。
 
-进入实施阶段后，把已经接受的组件和关系对应到代码或基础设施证据。保留提案历史，再发布独立的[当前状态图](./current-and-target-architecture.md)。同一模型的呈现方式，可以继续比较[俯视图与等距视图](../concepts/why-isometric.md)。
+设计通过后再创建基础设施，把实际测试结果附到评审记录。分阶段实施可以使用[当前、过渡与目标视图](./current-and-target-architecture.md)；运行和部署图共享组件时，参考[保持多个视图一致](./keep-diagram-views-consistent.md)。

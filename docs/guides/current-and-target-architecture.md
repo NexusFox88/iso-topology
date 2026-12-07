@@ -1,80 +1,77 @@
 ---
-title: "Current vs target architecture diagrams"
+title: "Show a migration in three architecture views"
 sidebarTitle: "Current and target states"
-description: "Compare an illustrative current architecture with a proposed target using editable YAML, stable component IDs, a change-record template, and explicit migration questions."
+description: "Use a commerce catalog migration to explain current, canary and target states. Includes editable diagrams, stable component identities, rollout gates and rollback questions."
 ---
 
-Use separate diagrams for the architecture you have evidence for and the architecture you propose. Put the state in the image as well as the surrounding text, keep shared component IDs stable, and record the evidence that would let you call the target implemented. Use the transition questions below to plan the rollout. [中文](../zh/guides/current-and-target-architecture.md).
+“Current” and “target” tell a reviewer where you are going. The middle drawing explains how you intend to get there. This example moves **catalog reads** out of a commerce application while orders and writes stay with the existing system. [中文](../zh/guides/current-and-target-architecture.md).
 
-This example explores moving job execution from the API into a queue-and-worker path. The two diagrams represent an assumed starting point and a proposed design.
+A [roadmapping discussion](https://www.reddit.com/r/EnterpriseArchitect/comments/1sq0p2x/templates_for_target_architectures_and_roadmapping/) asked for target-architecture views that management could use without learning a modeling notation. The three-stage teaching case below gives that audience a concrete decision at each step: what stays, what changes, and what evidence permits the next move.
 
-If the system has not been built yet, use the [brief-to-proposal walkthrough](./design-architecture-before-terraform.md) to compare two designs and apply a review comment before creating a baseline.
+## 1. Current: one path owns the work
 
-## Baseline: the API performs the job
+![Current teaching baseline: storefront passes all requests through the route policy to the existing commerce core and catalog/orders database](../assets/cases/migration-current.svg)
 
-![Illustrative baseline: Client sends work to API plus job execution, which writes Results](../assets/architecture-current.svg)
+[Editable JSON](../assets/cases/migration-current.json) · [Full SVG](../assets/cases/migration-current.svg) · [PNG](../assets/cases/migration-current.png)
 
-[Editable YAML](../assets/architecture-current.yaml) · [Full SVG](../assets/architecture-current.svg) · [PNG](../assets/architecture-current.png)
+The storefront sends all requests to the commerce core. The route-policy tile is the logical routing responsibility at the application entry point. In this assumed baseline, it forwards everything to the existing application.
 
-The API accepts the job request, performs its work, and writes a result. Arrows show the **forward job-work path**. Response messages, result reads, authentication and infrastructure details are outside this view. For a real baseline, cite the code or observed deployment that supports these relationships.
+For your own current-state drawing, attach the repository revision, deployment or trace that supports each relationship. Warm brown marks the existing capability throughout all three views.
 
-## Target: a proposed queue and worker
+## 2. Transition: try a small read-only slice
 
-![Proposed target, not deployed: Client sends work to API, then Queue, Worker and Results](../assets/architecture-target.svg)
+![Canary proposal: five percent of catalog reads use a new catalog read API and snapshot; orders, writes and other catalog reads remain on the existing path](../assets/cases/migration-transition.svg)
 
-[Editable YAML](../assets/architecture-target.yaml) · [Full SVG](../assets/architecture-target.svg) · [PNG](../assets/architecture-target.png)
+[Editable JSON](../assets/cases/migration-transition.json) · [Full SVG](../assets/cases/migration-transition.svg) · [PNG](../assets/cases/migration-transition.png)
 
-The proposal changes the forward path to Client → API → Queue → Worker → Results. The API hands work off; the worker performs it and writes the result. The queue-to-worker edge shows the direction of work delivery, not a claim about whether a particular broker uses push or polling.
+The green branch introduces a catalog read API and a catalog snapshot. Route **5% of eligible catalog reads** to this path. The old branch still receives orders, all writes and the remaining catalog reads. Existing components keep their IDs, placement and color, so reviewers can focus on the added capability.
 
-This proposal changes the interaction contract: accepting a job and finishing it become separate events. How clients obtain status or results is an open design question in this small view. Decide how to handle retries and measure completion latency before adopting this design.
+For this exercise, take a verified catalog snapshot and freeze catalog updates during the trial. Order writes continue in the existing system. If the trial needs live catalog updates, add an explicit refresh or change-capture design and freshness checks before rollout. The figure shows request routing, not the snapshot's population mechanism.
 
-| Comparison | Baseline model | Proposed target |
+Microsoft's [Strangler Fig pattern](https://learn.microsoft.com/en-us/azure/architecture/patterns/strangler-fig) describes incremental replacement through a routing facade. The useful planning question here is narrower: can this read path safely leave the old application?
+
+## 3. Target: move catalog reads, keep write ownership
+
+![Target proposal: all eligible catalog reads use the new read API; orders and catalog writes remain in the commerce core](../assets/cases/migration-target.svg)
+
+[Editable JSON](../assets/cases/migration-target.json) · [Full SVG](../assets/cases/migration-target.svg) · [PNG](../assets/cases/migration-target.png)
+
+The proposed target sends all eligible catalog reads to the new capability. Orders and catalog writes still belong to the commerce core. The legacy platform remains prominent because this migration has not retired it.
+
+The canary and target use the same components and edges; only the traffic-policy labels change. A frozen snapshot can demonstrate this routing transition. An ongoing production target needs an agreed freshness mechanism before catalog updates resume.
+
+## Put a gate between each picture
+
+| Move | Evidence needed | Rollback decision |
 | --- | --- | --- |
-| Shared IDs | `client`, `api`, `results` | Same IDs and authored positions |
-| Job execution | API process | New `worker` component |
-| Forward work path | API → Results | API → Queue → Worker → Results |
-| Additional responsibility | No queue in this model | Queue operation and worker lifecycle |
-| Evidence status | Assumed teaching baseline | Unimplemented teaching proposal |
+| Current → 5% canary | Snapshot provenance; agreed update freeze; representative response comparisons; named routing owner | Send reads back to the core if correctness or availability checks fail |
+| 5% → all eligible reads | Error and latency results at the intended load; acceptable data freshness; support owner | Retain the old read path until the rollback window closes |
+| Resume catalog updates | Validated refresh mechanism, lag limits and reconciliation checks | Pause expansion if the read model becomes stale |
 
-The API label changes from `API + job` to `API` because its role changes. Stable identity helps a reviewer see that change; it does not imply identical behavior. Keeping a similar layout makes comparisons easier, but you can move components when the target needs more space.
+Choose actual thresholds with the team and record them beside the diagram. “5%” is an illustrative policy, not a measured rollout result. During a read-only trial, reverting request routing does not require migrating new writes back from the read API; verify caches, sessions and any side effects before relying on that property.
 
-## Record the decision and implementation separately
+Use the [change-record template](../assets/architecture-change-record.txt) to retain the baseline evidence, decision status, rollout owner and test results. Mark the second and third views as proposed until those results exist.
 
-An architecture decision record captures a decision's context and consequences. Michael Nygard's [original ADR description](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions) distinguishes proposed and accepted decisions and retains superseded records. Acceptance of a proposal is different from evidence that its implementation is running.
+## Adapt the three-stage project
 
-Use the [change-record template](https://raw.githubusercontent.com/NexusFox88/iso-topology/7cfbd37f7aaab11a9dc023de4d692616b72607eb/docs/assets/architecture-change-record.txt) beside your sources. It includes baseline evidence, decision status, implementation status, transition questions and actual validation results. It is a fill-in template, not part of the diagram schema.
+After [agent setup](/quickstart), describe the capability you want to extract:
 
-For this example, leave implementation status as **not started**. Expected benefits remain hypotheses until supported by results. In a real project, record the source revision or deployment identifier, observation date, and links to the evidence behind each baseline. After validating a migration, publish a new observed baseline and retain the earlier state and proposal in history.
-
-## Describe the transition before calling it a plan
-
-The two endpoint diagrams intentionally do not specify a rollout mechanism. Before implementing this example in a real system, answer:
-
-- Which requests or jobs take the old path and which take the new path during transition?
-- What happens to work already accepted when the path changes or a worker fails?
-- How are retries, duplicate work and result ownership handled for the chosen implementation?
-- What client-contract changes need compatibility handling?
-- What evidence determines whether to continue or roll back, and what happens to already-queued work on rollback?
-
-Document those answers in a transition view or runbook appropriate to the system. Do not put both sets of arrows on one unlabeled picture and leave readers to guess whether both paths are active.
-
-## Reproduce and adapt the example
-
-Use an [installed CLI](../getting-started/01-install.md) or build from the repository with Go 1.25 or later and Git:
-
-```bash
-git clone https://github.com/NexusFox88/iso-topology
-cd iso-topology
-git rev-parse HEAD
-go build -o isotopo ./cmd/isotopo
-./isotopo validate docs/assets/architecture-current.yaml
-./isotopo validate docs/assets/architecture-target.yaml
-./isotopo render docs/assets/architecture-current.yaml ./out-current
-./isotopo render docs/assets/architecture-target.yaml ./out-target
+```text
+Use iso-topology to adapt the three commerce migration sources.
+Keep shared component IDs, positions and styling across all stages.
+Replace the catalog-read example with our actual capability and its owner.
+Show current, limited rollout and target as separate views.
+Label traffic policies explicitly. Keep writes and data ownership visible.
+Export the three SVGs and save editable projects for the review.
+List the evidence and rollback decision required between stages.
 ```
 
-Record the revision. On Windows, build and run `isotopo.exe`. Each output directory contains `topology.svg` and an HTML preview. Copy a source before editing it; `isotopo serve your-copy.yaml` binds Studio to the copy and saves accepted source changes. Re-render to update the exported image.
+To open the supplied transition locally with the [CLI](../getting-started/01-install.md):
 
-Change a component label while retaining its ID, add your own evidence to the change record, and replace the proposed work path with the actual design under review.
+```bash
+isotopo validate migration-transition.json
+isotopo render migration-transition.json ./out-transition
+isotopo serve migration-transition.json
+```
 
-[Keep multiple views consistent](./keep-diagram-views-consistent.md) · [Architecture from code evidence](./architecture-diagrams-from-code.md) · [Publishing diagrams](../getting-started/05-publishing.md)
+Use SVG in documents or PNG in a slide deck. Keep each stage next to its rollout gate, rather than shrinking all three diagrams onto one unreadable slide. For a system still at the proposal stage, start with [designing before Terraform](./design-architecture-before-terraform.md); for maintaining shared identities, use [consistent diagram views](./keep-diagram-views-consistent.md).

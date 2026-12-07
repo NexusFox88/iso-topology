@@ -1,0 +1,392 @@
+{
+  "canvas": {
+    "background": "#FAF7F0",
+    "padding": 44,
+    "projection": "iso",
+    "aspectRatio": 1
+  },
+  "theme": {
+    "text": {
+      "family": "Source Sans Pro",
+      "size": 20,
+      "color": "#172B3A"
+    }
+  },
+  "nodes": {
+    "scene": {
+      "shape": "composite",
+      "parts": [
+        {
+          "id": "shopper",
+          "label": "Storefront",
+          "shape": "rectangle",
+          "geom": {
+            "w": 150,
+            "d": 110,
+            "h": 30
+          },
+          "offset": {
+            "wx": -600,
+            "wy": 0,
+            "wz": 12
+          },
+          "icon": "iso://glyph/browser/A05A35",
+          "style": {
+            "palette": {
+              "top": "#FFFDF7",
+              "left": "#D7E0E8",
+              "right": "#E8EEF3"
+            },
+            "stroke": {
+              "color": "#A05A35",
+              "width": 1.4
+            },
+            "text": {
+              "family": "Source Sans Pro",
+              "size": 30,
+              "weight": "600",
+              "color": "#162638",
+              "orient": "screen",
+              "boxBg": "#FFFDF7"
+            },
+            "effects": {
+              "cornerRadius": 8
+            }
+          }
+        },
+        {
+          "id": "router",
+          "label": "Route policy",
+          "shape": "rectangle",
+          "geom": {
+            "w": 160,
+            "d": 110,
+            "h": 30
+          },
+          "offset": {
+            "wx": -300,
+            "wy": 0,
+            "wz": 12
+          },
+          "icon": "iso://glyph/graph/A05A35",
+          "style": {
+            "palette": {
+              "top": "#FFFDF7",
+              "left": "#D7E0E8",
+              "right": "#E8EEF3"
+            },
+            "stroke": {
+              "color": "#A05A35",
+              "width": 1.4
+            },
+            "text": {
+              "family": "Source Sans Pro",
+              "size": 30,
+              "weight": "600",
+              "color": "#162638",
+              "orient": "screen",
+              "boxBg": "#FFFDF7"
+            },
+            "effects": {
+              "cornerRadius": 8
+            }
+          }
+        },
+        {
+          "id": "legacy",
+          "label": "Existing commerce",
+          "shape": "group",
+          "offset": {
+            "wx": 230,
+            "wy": 0
+          },
+          "geom": {
+            "h": 12
+          },
+          "parts": [
+            {
+              "id": "monolith",
+              "label": "Commerce core",
+              "shape": "rectangle",
+              "geom": {
+                "w": 190,
+                "d": 150,
+                "h": 50
+              },
+              "offset": {
+                "wx": 20,
+                "wy": 30,
+                "wz": 12
+              },
+              "icon": "iso://glyph/code/8B6251",
+              "style": {
+                "palette": {
+                  "top": "#F3E8DC",
+                  "left": "#C4AA98",
+                  "right": "#DFCCBC"
+                },
+                "stroke": {
+                  "color": "#8B6251",
+                  "width": 1.4
+                },
+                "text": {
+                  "family": "Source Sans Pro",
+                  "size": 30,
+                  "weight": "600",
+                  "color": "#162638",
+                  "orient": "iso",
+                  "boxBg": "#F3E8DC"
+                },
+                "effects": {
+                  "cornerRadius": 8
+                }
+              }
+            },
+            {
+              "id": "legacy_db",
+              "label": "Catalog / orders",
+              "shape": "cylinder",
+              "geom": {
+                "w": 150,
+                "d": 120,
+                "h": 45
+              },
+              "offset": {
+                "wx": 330,
+                "wy": 30,
+                "wz": 12
+              },
+              "icon": "iso://glyph/database/8B6251",
+              "style": {
+                "palette": {
+                  "top": "#F3E8DC",
+                  "left": "#C4AA98",
+                  "right": "#DFCCBC"
+                },
+                "stroke": {
+                  "color": "#8B6251",
+                  "width": 1.4
+                },
+                "text": {
+                  "family": "Source Sans Pro",
+                  "size": 30,
+                  "weight": "600",
+                  "color": "#162638",
+                  "orient": "screen",
+                  "boxBg": "#F3E8DC"
+                },
+                "effects": {
+                  "cornerRadius": 8
+                }
+              }
+            }
+          ],
+          "style": {
+            "palette": {
+              "top": "#EEE4D6",
+              "left": "#EEE4D6",
+              "right": "#EEE4D6"
+            },
+            "stroke": {
+              "color": "#8B6251",
+              "width": 1.4
+            },
+            "text": {
+              "family": "Source Sans Pro",
+              "size": 24,
+              "weight": "600",
+              "color": "#8B6251"
+            },
+            "effects": {
+              "cornerRadius": 12
+            }
+          }
+        },
+        {
+          "id": "new_read",
+          "label": "New read capability",
+          "shape": "group",
+          "offset": {
+            "wx": 230,
+            "wy": 450
+          },
+          "geom": {
+            "h": 12
+          },
+          "parts": [
+            {
+              "id": "catalog",
+              "label": "Catalog read API",
+              "shape": "rectangle",
+              "geom": {
+                "w": 190,
+                "d": 150,
+                "h": 40
+              },
+              "offset": {
+                "wx": 20,
+                "wy": 30,
+                "wz": 12
+              },
+              "icon": "iso://glyph/search/1C7464",
+              "style": {
+                "palette": {
+                  "top": "#E2F1E9",
+                  "left": "#78A997",
+                  "right": "#ACCEBE"
+                },
+                "stroke": {
+                  "color": "#1C7464",
+                  "width": 1.4
+                },
+                "text": {
+                  "family": "Source Sans Pro",
+                  "size": 30,
+                  "weight": "600",
+                  "color": "#162638",
+                  "orient": "iso",
+                  "boxBg": "#E2F1E9"
+                },
+                "effects": {
+                  "cornerRadius": 8
+                }
+              }
+            },
+            {
+              "id": "read_store",
+              "label": "Catalog snapshot",
+              "shape": "cylinder",
+              "geom": {
+                "w": 150,
+                "d": 120,
+                "h": 45
+              },
+              "offset": {
+                "wx": 330,
+                "wy": 30,
+                "wz": 12
+              },
+              "icon": "iso://glyph/database/1C7464",
+              "style": {
+                "palette": {
+                  "top": "#E2F1E9",
+                  "left": "#78A997",
+                  "right": "#ACCEBE"
+                },
+                "stroke": {
+                  "color": "#1C7464",
+                  "width": 1.4
+                },
+                "text": {
+                  "family": "Source Sans Pro",
+                  "size": 30,
+                  "weight": "600",
+                  "color": "#162638",
+                  "orient": "screen",
+                  "boxBg": "#E2F1E9"
+                },
+                "effects": {
+                  "cornerRadius": 8
+                }
+              }
+            }
+          ],
+          "style": {
+            "palette": {
+              "top": "#DFEEE4",
+              "left": "#DFEEE4",
+              "right": "#DFEEE4"
+            },
+            "stroke": {
+              "color": "#1C7464",
+              "width": 1.4
+            },
+            "text": {
+              "family": "Source Sans Pro",
+              "size": 24,
+              "weight": "600",
+              "color": "#1C7464"
+            },
+            "effects": {
+              "cornerRadius": 12
+            }
+          }
+        }
+      ],
+      "connectors": [
+        {
+          "from": "shopper",
+          "to": "router",
+          "routing": "orthogonal",
+          "arrow": "triangle",
+          "stroke": {
+            "color": "#A05A35",
+            "width": 3
+          }
+        },
+        {
+          "from": "router",
+          "to": "monolith",
+          "routing": "orthogonal",
+          "arrow": "triangle",
+          "stroke": {
+            "color": "#8B6251",
+            "width": 3
+          },
+          "label": "Orders + writes / 95% reads",
+          "labelFontFamily": "Source Sans Pro",
+          "labelFontSize": 18,
+          "labelBg": "#FFFFFF",
+          "labelColor": "#8B6251"
+        },
+        {
+          "from": "monolith",
+          "to": "legacy_db",
+          "routing": "orthogonal",
+          "arrow": "triangle",
+          "stroke": {
+            "color": "#8B6251",
+            "width": 3
+          }
+        },
+        {
+          "from": "router",
+          "to": "catalog",
+          "routing": "orthogonal",
+          "arrow": "triangle",
+          "stroke": {
+            "color": "#1C7464",
+            "width": 3
+          },
+          "label": "5% catalog reads",
+          "labelFontFamily": "Source Sans Pro",
+          "labelFontSize": 18,
+          "labelBg": "#FFFFFF",
+          "labelColor": "#1C7464"
+        },
+        {
+          "from": "catalog",
+          "to": "read_store",
+          "routing": "orthogonal",
+          "arrow": "triangle",
+          "stroke": {
+            "color": "#1C7464",
+            "width": 3
+          }
+        }
+      ]
+    }
+  },
+  "annotations": [
+    {
+      "anchor": "shopper",
+      "side": "top",
+      "distance": 44,
+      "text": "02 / Canary \u00b7 proposal",
+      "fontSize": 22,
+      "bg": "#FAF7F0",
+      "border": "#A58C74",
+      "color": "#594535"
+    }
+  ]
+}

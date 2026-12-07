@@ -1,80 +1,77 @@
 ---
-title: "当前架构与目标架构怎么画"
+title: "用三张架构图讲清一次迁移"
 sidebarTitle: "当前与目标状态"
-description: "用可编辑 YAML 对照当前架构与提议目标，保留组件 ID，记录事实依据、决策状态和迁移待验证项，附图源与变更记录模板。"
+description: "用商品目录读取迁移展示当前、灰度与目标阶段，保留组件身份，明确流量切换、数据归属、验收门槛和回滚决策，附可编辑图源。"
 ---
 
-把有事实依据的当前架构与提议的目标架构分别画出来。状态既要写在正文，也要写进图片；相同组件保留稳定 ID，并记录什么证据才能证明目标已经实现。用下方的过渡问题继续制定迁移步骤。[English](../../guides/current-and-target-architecture.md)。
+“当前”和“目标”告诉评审者要去哪里，中间那张图解释怎么过去。本例逐步把**商品目录读取**移出电商应用，订单与写入继续由原系统负责。[English](../../guides/current-and-target-architecture.md)。
 
-本例把任务执行从 API 进程移到队列与 Worker 路径。两张图分别表示假设的起点和待讨论的方案。
+在[这次架构路线图讨论](https://www.reddit.com/r/EnterpriseArchitect/comments/1sq0p2x/templates_for_target_architectures_and_roadmapping/)中，提问者希望管理层无需学习建模符号，也能理解目标架构。下面为这类沟通设计一个三阶段教学案例：每一步保留什么、改变什么，以及什么证据允许继续推进。
 
-系统还没开始实施时，可以先用[从需求到方案的流程](./design-architecture-before-terraform.md)比较两种设计、落实评审意见，再建立观测基线。
+## 1. 当前：所有请求走原路径
 
-## 基线：API 自己执行任务
+![教学基线：Storefront 经 Route policy 把所有请求交给 Commerce core，后者访问商品目录与订单数据库](../../assets/cases/migration-current.svg)
 
-![教学基线：Client 向 API 提交任务，API 执行并写入 Results](../../assets/architecture-current.svg)
+[可编辑 JSON](../../assets/cases/migration-current.json) · [完整 SVG](../../assets/cases/migration-current.svg) · [PNG](../../assets/cases/migration-current.png)
 
-[下载 YAML](../../assets/architecture-current.yaml) · [打开 SVG](../../assets/architecture-current.svg) · [下载 PNG](../../assets/architecture-current.png)
+前台把所有请求交给 Commerce core。Route policy 表示应用入口的逻辑路由职责，在这个假设基线里全部转发给原系统。
 
-API 接受任务请求、执行工作并保存结果。箭头表示**任务向前传递的路径**，本视图省略响应消息、结果查询、身份认证和基础设施细节。用于真实项目时，要提供支持这些关系的代码或部署依据。
+换成自己的当前架构时，为这些关系附上仓库版本、部署记录或调用追踪。暖棕色在三张图中始终表示已有能力。
 
-## 目标：提议增加队列和 Worker
+## 2. 过渡：先切一小部分只读请求
 
-![提议目标，尚未部署：Client 经 API、Queue、Worker 把结果写入 Results](../../assets/architecture-target.svg)
+![灰度提案：5% 的商品目录读取进入新的读取 API 与快照，其余目录读取、订单和全部写入保留在原系统](../../assets/cases/migration-transition.svg)
 
-[下载 YAML](../../assets/architecture-target.yaml) · [打开 SVG](../../assets/architecture-target.svg) · [下载 PNG](../../assets/architecture-target.png)
+[可编辑 JSON](../../assets/cases/migration-transition.json) · [完整 SVG](../../assets/cases/migration-transition.svg) · [PNG](../../assets/cases/migration-transition.png)
 
-提案把向前路径改成 Client → API → Queue → Worker → Results。API 交出任务，Worker 执行并写入结果。Queue 到 Worker 的箭头表示任务交付方向，不指定某种消息系统采用推送还是轮询。
+绿色分支新增目录读取 API 与目录快照。把 **5% 符合条件的目录读取**切到这条路径。订单、全部写入和剩余目录读取仍走旧路径。已有组件保持 ID、位置和颜色，评审者可以集中看新增能力。
 
-这也改变了交互约定：接受任务与完成任务成为两个不同事件。客户端怎样查询状态或结果，是这张简图尚未展开的问题。实施前还要确定重试策略，并测量任务完成延迟。
+本练习使用经过校验的目录快照，并在试验期间冻结目录更新；订单写入继续留在原系统。如果试验必须同时支持目录实时更新，需要先设计刷新或变更捕获路径，并增加新鲜度检查。图中展示请求路由，快照填充机制单独评审。
 
-| 对照项 | 基线模型 | 提议目标 |
+微软的 [Strangler Fig 模式](https://learn.microsoft.com/en-us/azure/architecture/patterns/strangler-fig)介绍了通过路由门面逐步替换功能。这里先解决一个小问题：目录读取能否安全地离开原应用？
+
+## 3. 目标：迁移读取，保留写入归属
+
+![目标提案：全部符合条件的商品目录读取进入新 API，订单和目录写入继续由 Commerce core 负责](../../assets/cases/migration-target.svg)
+
+[可编辑 JSON](../../assets/cases/migration-target.json) · [完整 SVG](../../assets/cases/migration-target.svg) · [PNG](../../assets/cases/migration-target.png)
+
+提议目标把符合条件的目录读取全部交给新能力。订单与目录写入仍属于 Commerce core，因此旧系统底座继续保留。
+
+灰度图和目标图使用同样的组件与边，只改变流量策略标签。冻结的快照可以验证路由切换；恢复目录更新前，持续运行的生产目标还需要验证数据刷新机制。
+
+## 两张图之间放一个验收门槛
+
+| 推进步骤 | 需要的证据 | 回滚决策 |
 | --- | --- | --- |
-| 共同组件 ID | `client`、`api`、`results` | 保留 ID 和编写的位置 |
-| 任务执行位置 | API 进程 | 新增 `worker` |
-| 向前路径 | API → Results | API → Queue → Worker → Results |
-| 新增责任 | 本模型没有队列 | 队列运行与 Worker 生命周期 |
-| 事实状态 | 假设的教学基线 | 尚未实现的教学提案 |
+| 当前 → 5% 灰度 | 快照来源；约定的更新冻结；代表性响应对比；明确的路由负责人 | 正确性或可用性检查失败时，把读取切回原系统 |
+| 5% → 全部符合条件的读取 | 目标负载下的错误与延迟结果；可接受的数据新鲜度；运维负责人 | 回滚窗口结束前保留原读取路径 |
+| 恢复目录更新 | 验证过的刷新机制、延迟上限与对账检查 | 读取模型过期时暂停扩大范围 |
 
-API 的标签从 `API + job` 改成 `API`，因为职责发生变化。稳定 ID 帮助读者识别这次变化，不代表行为完全一样。相近布局有利于对照；目标图需要更多空间时，仍可调整位置。
+和团队一起设定具体阈值，并写在图旁。“5%”是教学策略，不是实测发布结果。只读试验期间，回退请求路由不需要从新 API 迁回写入；依赖这个性质前，仍需检查缓存、会话和副作用。
 
-## 分开记录决策状态和实施状态
+用[变更记录模板](../../assets/architecture-change-record.txt)保留基线证据、决策状态、发布负责人和测试结果。第二、三张图在获得实施证据前保持“提案”状态。
 
-架构决策记录用于保留决策背景与后果。Michael Nygard 的 [ADR 原始介绍](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions)区分了提议与接受等决策状态，并保留被替代的记录。“方案已接受”与“有证据证明实现已运行”是两件事。
+## 改成自己的三阶段方案
 
-把[变更记录模板](https://raw.githubusercontent.com/NexusFox88/iso-topology/7cfbd37f7aaab11a9dc023de4d692616b72607eb/docs/assets/architecture-change-record.txt)放在图源旁，填写基线依据、决策状态、实施状态、迁移问题和实际验证结果。它是待填写的记录模板，不属于图表 DSL。
+完成 [Agent 配置](/zh/quickstart) 后，描述你要迁移的能力：
 
-本例的实施状态应保持为“尚未开始”，预期收益在得到结果支持前仍是假设。真实项目还应保留源码版本或部署标识、观察日期和证据链接。迁移验证完成后发布新的观测基线，同时在历史中保留旧状态和提案。
-
-## 补齐过渡过程，才形成迁移计划
-
-这两张端点图没有规定发布机制。真实实施前还需要回答：
-
-- 过渡期间，哪些请求或任务走旧路径，哪些走新路径？
-- 切换路径或 Worker 失败时，已经接受的工作怎么办？
-- 所选实现如何处理重试、重复工作和结果归属？
-- 客户端约定的变化需要怎样兼容？
-- 用什么证据决定继续或回滚，回滚时已经排队的任务怎么办？
-
-根据系统实际情况，用过渡视图或操作说明记录答案。不要把两套箭头放进同一张无标注的图，让读者猜测两条路径是否同时启用。
-
-## 复现并修改
-
-使用[已安装的 CLI](../getting-started/01-install.md)，或准备 Go 1.25 及以上版本和 Git，从仓库构建：
-
-```bash
-git clone https://github.com/NexusFox88/iso-topology
-cd iso-topology
-git rev-parse HEAD
-go build -o isotopo ./cmd/isotopo
-./isotopo validate docs/assets/architecture-current.yaml
-./isotopo validate docs/assets/architecture-target.yaml
-./isotopo render docs/assets/architecture-current.yaml ./out-current
-./isotopo render docs/assets/architecture-target.yaml ./out-target
+```text
+用 iso-topology 修改三份电商迁移图源。
+各阶段保留共同组件的 ID、位置和样式。
+把目录读取替换成我们的真实能力及其负责人。
+分别画当前、小范围发布和目标，明确标出流量策略。
+保持写入与数据归属可见。
+导出三张 SVG，保存可编辑项目用于评审。
+列出每次推进需要的证据与回滚决策。
 ```
 
-保留执行时的 commit。Windows 下构建并调用 `isotopo.exe`。两个输出目录都包含 `topology.svg` 和 HTML 预览。先复制图源再修改；`isotopo serve your-copy.yaml` 将 Studio 绑定到副本，并保存接受的源码变化。要更新导出图片，需要重新渲染。
+用 [CLI](../getting-started/01-install.md) 打开过渡案例：
 
-可以先保留 ID 改一个组件标签，再填写自己的事实依据，最后把提议的任务路径换成正在评审的设计。渲染器检查图表文档和几何关系，不会确认图片中的系统已经部署。
+```bash
+isotopo validate migration-transition.json
+isotopo render migration-transition.json ./out-transition
+isotopo serve migration-transition.json
+```
 
-[保持多视图一致](./keep-diagram-views-consistent.md) · [从代码提取架构依据](./architecture-diagrams-from-code.md) · [发布图像](../../getting-started/05-publishing.md)
+文档可以用 SVG，幻灯片可以用 PNG。让每个阶段紧邻它的验收门槛，避免把三张图一起缩成难以阅读的小图。尚未实施的系统可以先[从需求设计方案](./design-architecture-before-terraform.md)；共享身份的维护方式见[保持多个视图一致](./keep-diagram-views-consistent.md)。

@@ -1,123 +1,56 @@
 ---
-title: "Top-down or isometric: choose by what readers need to see"
+title: "Top-down or isometric? Compare an AWS failure-domain view"
 sidebarTitle: "Why isometric?"
-description: "Compare the same editable report-service model in top-down and isometric views. Check the work path, failure branch, labels and boundaries before choosing a projection."
+description: "Compare identical AWS components, availability-zone groups and connections in top-down and isometric projections. Choose the view that makes failure boundaries easier to review."
 ---
 
-Choose a projection after deciding what the reader needs to find. A top-down
-view can make a path easy to follow; an isometric view can distinguish platforms
-and layers. Both need readable labels and unambiguous arrows. [中文](../zh/concepts/why-isometric.md).
+An architecture view earns its space when readers can answer a question from it. For this example, the question is: **if Availability Zone A goes away, which application components share that failure boundary?** [中文](../zh/concepts/why-isometric.md).
 
-## Compare the same model
+Questions such as [which failures an Availability Zone boundary covers](https://www.reddit.com/r/aws/comments/1976hyr/) are a useful starting point for this view. The example below is a teaching model.
 
-These two drawings use the reviewed report-service proposal from
-[designing before Terraform](../guides/design-architecture-before-terraform.md).
-Their sources contain the same six components, five edges, labels, colors and authored
-positions. Only `canvas.projection` changes, from `iso` to `top`. The projected
-shapes, routes and output bounds consequently differ. The current plan renderer
-uses flat boxes, shared dark arrowheads and its own label sizing; it also omits
-the isometric annotation above Client. Both drawings remain **unimplemented
-proposals**. This compares native projections with identical source settings,
-not pixel-identical typography or arrow shapes.
+The two drawings use the same Application Load Balancer, checkout and pricing components, four relationships, colors, groups and authored positions. Only `canvas.projection` changes. The renderer calculates each projection's shapes, routes and labels.
 
-### Top-down
+## Start with the top-down view
 
-![Top-down view of the report proposal, with a normal work path and a failed-jobs branch](../assets/proposal-queue-reviewed-top.svg)
+![Top-down AWS example: a shared load balancer connects to checkout in each of two availability zones; each checkout calls its local pricing component](../assets/cases/aws-failure-domains-top.svg)
 
-[Editable source](../assets/proposal-queue-reviewed-top.yaml) · [Full SVG](../assets/proposal-queue-reviewed-top.svg) · [PNG](../assets/proposal-queue-reviewed-top.png)
+[Editable JSON](../assets/cases/aws-failure-domains-top.json) · [Full SVG](../assets/cases/aws-failure-domains-top.svg) · [PNG](../assets/cases/aws-failure-domains-top.png)
 
-### Isometric
+The grouped boxes make the zone membership explicit. Follow one request path from the load balancer through Checkout A to Pricing A, then follow the corresponding B path.
 
-![Isometric view of the same report proposal, with identical components and relationships](../assets/proposal-queue-reviewed.svg)
+## Give the groups a physical surface
 
-[Editable source](../assets/proposal-queue-reviewed.yaml) · [Full SVG](../assets/proposal-queue-reviewed.svg) · [PNG](../assets/proposal-queue-reviewed.png)
+![Isometric view of the identical AWS example: two separate availability-zone platforms carry their checkout and pricing components](../assets/cases/aws-failure-domains.svg)
 
-## Try three reading tasks
+[Editable JSON](../assets/cases/aws-failure-domains.json) · [Full SVG](../assets/cases/aws-failure-domains.svg) · [PNG](../assets/cases/aws-failure-domains.png)
 
-View both at the size you will use in a document or slide. Ask a colleague to
-answer these without your explanation:
+Here each zone becomes a platform. White service faces and neutral connectors keep the AWS service icons recognizable; the lightly tinted platforms carry the grouping. Depth communicates membership rather than adding an unrelated layer of decoration.
 
-At 320px wide, the plan preview's labels are too small for comfortable reading.
-Open the full SVG for inspection; use a larger figure or a more focused view in
-the final document. A visible arrow alone is not a readability pass.
+This is a focused application placement view. The load balancer tile represents the shared regional service; its [per-zone routing and target health](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html), subnets, security rules and data stores are not expanded here. AWS describes [subnets as belonging to one Availability Zone](https://docs.aws.amazon.com/vpc/latest/userguide/configure-subnets.html). A production review should include those placements in a more detailed network view.
 
-| Task | Correct answer in both views | What to inspect |
+## Test the view with three questions
+
+| Ask the reader | Answer in this model | What the drawing helps assess |
 | --- | --- | --- |
-| Follow a successful job | Client → Report API → Queue → Worker → Reports | Every arrowhead and label stays visible along the path |
-| Locate work that still fails after retries | Worker → Failed jobs, the orange branch | The branch is distinguishable and its destination is readable without relying on color alone |
-| Find the API's VPC or the worker's availability zone | Those boundaries are not specified | Neither depth nor proximity should be mistaken for an infrastructure boundary |
+| What is inside Zone A? | Checkout A and Pricing A | Both tiles belong to the same labeled platform or box |
+| Does Checkout B depend on Pricing A? | No such edge is modeled; its shown dependency is Pricing B | The local dependency stays within the B group |
+| Does two-zone placement prove failover works? | No; it shows placement and intended request paths | Review health checks, surviving capacity and state dependencies separately |
 
-The retry condition comes from the accompanying proposal, not from arrow
-geometry. This small example has no platforms or stacked replicas, so it gives
-isometric depth little additional information to convey. If the top-down view
-is easier for your readers to follow, use it. These are inspection tasks, not
-results from a timed user study or evidence that one projection is universally
-faster to read.
+Use the size at which the figure will actually appear. At phone width, open the full SVG to read service labels; keep the surrounding question visible so the reader knows what to inspect. Choose a top-down view for a dense routing review if it is easier to trace. Choose isometric when the group surfaces make ownership or placement clearer for your audience.
 
-For a deployment question, start with a [deployment view](../guides/choose-architecture-view.md)
-that actually models hosts and instances. For a sequence question, show ordered
-interactions. Changing a camera angle adds neither of those meanings.
+## Try the comparison on your own model
 
-## Make the choice on your own project
+After [connecting an agent](/quickstart), ask:
 
-Open the latest saved project in [Studio](../guides/studio.md) and use the
-**Iso / Plan** switch to inspect both projections. Ask your agent to export
-both versions with identical content and styling. Keep a project copy before
-changing the saved projection.
+```text
+Open aws-failure-domains.json in iso-topology.
+Export both isometric and top-down versions of the same source.
+Keep IDs, labels, groups, colors and edges identical; change only projection.
+Inspect both images. Can a reviewer identify the two availability zones,
+follow each checkout-to-pricing path and distinguish the shared load balancer?
+Save both editable sources and full-resolution SVG exports.
+```
 
-Check at the intended display size: can you read the labels, trace each path,
-and identify the modeled boundaries? If both views are crowded, separate the
-questions into focused views before trying more decoration. If one view has a
-hidden arrow or ambiguous crossing, adjust placement or routing and inspect
-both exports again.
+In [Studio](../guides/studio.md), use **Iso / Plan** to inspect the alternatives. Native projections can use different label placement, icon treatment and arrow styling even when their authored settings match. If either view is crowded, split the question into a more focused diagram before adding nodes.
 
-## When the extra dimension helps
-
-- **Groups:** a shared platform can represent a cluster, service boundary or data tier.
-- **Replicas:** stacked shapes make multiple instances visible.
-- **Presentation:** face colors, icons and reusable styles provide a visual vocabulary
-  for documentation and design reviews.
-
-Depth also creates occlusion. A tall node can hide another node or a connector.
-Use validation, visual inspection and the optional top-down projection to check
-that the result communicates the relationships you intended.
-
-## Choose a source format
-
-| Input | How placement works | When to use it |
-|---|---|---|
-| D2 | Dagre or ELK lays out a graph before translation | Start with nodes and edges |
-| YAML | Automatic container layouts, relative placement, or explicit world coordinates | Control groups, geometry, themes and connectors |
-| JSON | The same composition model as YAML | Generate scenes from another program |
-
-YAML and JSON support `layout` modes such as `auto`, `row`, `column`, `grid` and
-`ring`. Relative `place` constraints describe relationships between parts.
-Explicit coordinates and connector waypoints remain available when you need them.
-See [YAML and JSON](../reference/dsl-yaml.md) for the exact fields.
-
-All three inputs become a shared document model. The isometric and top-down
-renderers use the scene's layout and styles, but produce different projections.
-
-## Keep the source with the architecture
-
-The DSL is the editable record. Commit it alongside the project; optionally commit
-SVG output too. Generated SVG lets readers view the diagram without installing the
-renderer, while the source lets reviewers inspect changes to nodes and relationships.
-
-Use [Studio](../guides/studio.md) for canvas and source adjustments, or [MCP tools](../agent/MCP.md) to let your agent validate and revise the drawing. To try a layered system, follow the [cloud architecture walkthrough](/guides/agent-isometric-cloud-architecture).
-
-## Tradeoffs
-
-- **Fixed projection:** this is 2.5D isometric or top-down output, not a freely
-  navigable 3D scene with perspective.
-- **A defined geometry model:** built-in shapes and parameterized custom polygon
-  paths cover supported cases. See the generated [capabilities](../agent/CAPABILITIES.md)
-  for the current catalog; adding a new rendering behavior may require Go changes.
-- **Static deliverables:** exported SVG is a static diagram. Studio's editing
-  interactions are separate from the exported image.
-- **Bounded automatic repair:** explicit routing intent is protected, and some
-  geometric observations remain unresolved. Inspect output before publishing.
-- **Runtime dependencies:** core SVG generation is local Go code. PNG/PDF export
-  uses additional rendering tools, described in [publishing](../getting-started/05-publishing.md).
-
-For the current interfaces and limitations, see [Features and limits](./features-and-limits.md).
+The AWS ALB and ECS icons are unmodified assets from the AWS Architecture Icons package; the surrounding isometric scene is an iso-topology example. For another kind of boundary, see the [Azure private-access proposal](../guides/design-architecture-before-terraform.md). For stages rather than placement, see [a current-to-target migration](../guides/current-and-target-architecture.md).

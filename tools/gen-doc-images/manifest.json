@@ -243,6 +243,55 @@
       "png": [
         "docs/assets/proposal-queue-reviewed-top.png"
       ]
+    },
+    {
+      "source": "docs/assets/cases/aws-failure-domains-top.json",
+      "svg": "docs/assets/cases/aws-failure-domains-top.svg",
+      "png": [
+        "docs/assets/cases/aws-failure-domains-top.png"
+      ]
+    },
+    {
+      "source": "docs/assets/cases/aws-failure-domains.json",
+      "svg": "docs/assets/cases/aws-failure-domains.svg",
+      "png": [
+        "docs/assets/cases/aws-failure-domains.png"
+      ]
+    },
+    {
+      "source": "docs/assets/cases/azure-private-deployment.json",
+      "svg": "docs/assets/cases/azure-private-deployment.svg",
+      "png": [
+        "docs/assets/cases/azure-private-deployment.png"
+      ]
+    },
+    {
+      "source": "docs/assets/cases/azure-private-runtime.json",
+      "svg": "docs/assets/cases/azure-private-runtime.svg",
+      "png": [
+        "docs/assets/cases/azure-private-runtime.png"
+      ]
+    },
+    {
+      "source": "docs/assets/cases/migration-current.json",
+      "svg": "docs/assets/cases/migration-current.svg",
+      "png": [
+        "docs/assets/cases/migration-current.png"
+      ]
+    },
+    {
+      "source": "docs/assets/cases/migration-target.json",
+      "svg": "docs/assets/cases/migration-target.svg",
+      "png": [
+        "docs/assets/cases/migration-target.png"
+      ]
+    },
+    {
+      "source": "docs/assets/cases/migration-transition.json",
+      "svg": "docs/assets/cases/migration-transition.svg",
+      "png": [
+        "docs/assets/cases/migration-transition.png"
+      ]
     }
   ],
   "excluded": {

@@ -71,7 +71,7 @@ func renderResolvedPlan(p *resolvedPlanScene, canvas *model.Canvas, hl *quality.
 	// light-halo pair stays legible on every background the route crosses —
 	// the iso author stroke colours, tuned for 3D faces, would vanish on one.
 	edgeInk := "#27364b"
-	fmt.Fprintf(&sb, `<rect x="0" y="0" width="%.2f" height="%.2f" fill="%s"/>`, W, H, svgdoc.PlanEsc(bg))
+	fmt.Fprintf(&sb, `<rect x="0" y="0" width="%.2f" height="%.2f" fill="%s" stroke="none"/>`, W, H, svgdoc.PlanEsc(bg))
 	fmt.Fprintf(&sb, `<defs><marker id="planarrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="%s"/></marker></defs>`, edgeInk)
 
 	models := map[string]*model.Appearance{}

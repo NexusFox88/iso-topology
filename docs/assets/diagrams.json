@@ -306,7 +306,70 @@
     "source_sha256": "2b9389aa20e3e165488b53e3b701a55bc12067f93ba34db74cc66143d1dc6fe1",
     "files_sha256": {
       "docs/assets/proposal-queue-reviewed-top.png": "596ae972dc07d755ed198ed01d727593b1926b348244daa66f5e415573ef9f0a",
-      "docs/assets/proposal-queue-reviewed-top.svg": "a7cbfdaedf7ab9069c0de9d08d0e6331eab29d993e7456c4b2bc086062039e99"
+      "docs/assets/proposal-queue-reviewed-top.svg": "79876158906954f238c05c372c7df0b331e2dce64c41d461ec8977e46946fb53"
+    },
+    "connectors": 5
+  },
+  {
+    "source": "docs/assets/cases/aws-failure-domains-top.json",
+    "source_sha256": "c0c3af800d338ba69bd4ac2b6e3bde79991aeceec8ab751e28d08d7ba6fd250f",
+    "files_sha256": {
+      "docs/assets/cases/aws-failure-domains-top.png": "bbd994b688472a6b7d6fe8e6b93b13f38a29095f18b24670ec87d069c4d565f2",
+      "docs/assets/cases/aws-failure-domains-top.svg": "2c38f659bf3ef9d46a1f860914c9a41550df6011c47058577e5d7a7dce19b4b3"
+    },
+    "connectors": 4
+  },
+  {
+    "source": "docs/assets/cases/aws-failure-domains.json",
+    "source_sha256": "36a662709a4919a551a058c186c33ea6c0722b15f86626dafdf71c6bb72363f6",
+    "files_sha256": {
+      "docs/assets/cases/aws-failure-domains.png": "368f827409f6d9e8ea96282ec0db02d093107725ef7871f7dfc05686c9a408eb",
+      "docs/assets/cases/aws-failure-domains.svg": "bc62733c819fdf29b8da6378be6ca9a7a3b5d7e3a784091c91556dd93ee24204"
+    },
+    "connectors": 4
+  },
+  {
+    "source": "docs/assets/cases/azure-private-deployment.json",
+    "source_sha256": "46ed9c90b8d535852e8a36fe8e620b134490b639f8735e3b9e7d5b41cdd8bc6a",
+    "files_sha256": {
+      "docs/assets/cases/azure-private-deployment.png": "7f07cc89a1085af15127dfebfe7bbab9a0f2e82e80e068d09efc856527a14863",
+      "docs/assets/cases/azure-private-deployment.svg": "4cf6557b60086654d9fef621839fad51eb6abf746599a9506c2e745331e2d0bf"
+    },
+    "connectors": 3
+  },
+  {
+    "source": "docs/assets/cases/azure-private-runtime.json",
+    "source_sha256": "5363c7fddb3fac54122b04be2597bab107838e642eeca76bf2b2d99b568a87bc",
+    "files_sha256": {
+      "docs/assets/cases/azure-private-runtime.png": "ddd6d60a4def8e02d9e858d1607a93ad59fb9865108480d7399163e61f31faf3",
+      "docs/assets/cases/azure-private-runtime.svg": "c70f8fe993bf0550ca7cba56772e93024f12d96ffdea266b033e06e38c6ad242"
+    },
+    "connectors": 5
+  },
+  {
+    "source": "docs/assets/cases/migration-current.json",
+    "source_sha256": "78ae4205209fbccddbed4250336319d41cfa6aeaed01d9f8eae6813c3f619c26",
+    "files_sha256": {
+      "docs/assets/cases/migration-current.png": "a2b4c22a2951225ce2780a194523e54075955df44ed9359bfee13837475ff90b",
+      "docs/assets/cases/migration-current.svg": "95aded517d81ed49c3bd7e45dfc839557ded0c8f4b216ee1313e0665e976a14d"
+    },
+    "connectors": 3
+  },
+  {
+    "source": "docs/assets/cases/migration-target.json",
+    "source_sha256": "a7f9dfcf6b506f76c086788fe4b827097dad6854198bb143502cffa2f261e031",
+    "files_sha256": {
+      "docs/assets/cases/migration-target.png": "0b2ea8e71d27d60c716f947f0c1d231539c6c907968b51098c3eb9d72a0b0f96",
+      "docs/assets/cases/migration-target.svg": "10a9a3ef31959ca27d26e74cd3baebd7c458cbe536ccfdb329381a05c2c56615"
+    },
+    "connectors": 5
+  },
+  {
+    "source": "docs/assets/cases/migration-transition.json",
+    "source_sha256": "2d0895fd29235c20b0d3c1f8c7ae9f814f757c7c4960bd144c1f1f80b64a3eeb",
+    "files_sha256": {
+      "docs/assets/cases/migration-transition.png": "055689a8da87d096ad60b22f2bb61d7c7b97ae485d03a1dcc8505281e6991512",
+      "docs/assets/cases/migration-transition.svg": "a15a4d686e1277fd6d77af4167b562c3c30cf8562b1bad713bc42fa7f2b26dfc"
     },
     "connectors": 5
   }

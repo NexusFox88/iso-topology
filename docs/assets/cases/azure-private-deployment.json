@@ -1,0 +1,239 @@
+{
+  "canvas": {
+    "background": "#F5FAFE",
+    "padding": 44,
+    "projection": "iso"
+  },
+  "theme": {
+    "text": {
+      "family": "Source Sans Pro",
+      "size": 20,
+      "color": "#172B3A"
+    }
+  },
+  "nodes": {
+    "scene": {
+      "shape": "composite",
+      "parts": [
+        {
+          "id": "build_net",
+          "label": "Deployment network",
+          "shape": "group",
+          "offset": {
+            "wx": 0,
+            "wy": 0
+          },
+          "geom": {
+            "h": 12
+          },
+          "parts": [
+            {
+              "id": "runner",
+              "label": "Build runner",
+              "shape": "rectangle",
+              "geom": {
+                "w": 150,
+                "d": 110,
+                "h": 30
+              },
+              "offset": {
+                "wx": 20,
+                "wy": 30,
+                "wz": 12
+              },
+              "icon": "iso://glyph/terminal/0078D4",
+              "style": {
+                "palette": {
+                  "top": "#FFFFFF",
+                  "left": "#D7E0E8",
+                  "right": "#E8EEF3"
+                },
+                "stroke": {
+                  "color": "#0078D4",
+                  "width": 1.4
+                },
+                "text": {
+                  "family": "Source Sans Pro",
+                  "size": 24,
+                  "weight": "600",
+                  "color": "#162638",
+                  "orient": "screen",
+                  "boxBg": "#FFFFFF"
+                },
+                "effects": {
+                  "cornerRadius": 8
+                }
+              }
+            },
+            {
+              "id": "app_pe",
+              "label": "Private endpoint",
+              "shape": "rectangle",
+              "geom": {
+                "w": 150,
+                "d": 110,
+                "h": 30
+              },
+              "offset": {
+                "wx": 330,
+                "wy": 30,
+                "wz": 12
+              },
+              "icon": "iso://glyph/lock/0078D4",
+              "style": {
+                "palette": {
+                  "top": "#FFFFFF",
+                  "left": "#D7E0E8",
+                  "right": "#E8EEF3"
+                },
+                "stroke": {
+                  "color": "#0078D4",
+                  "width": 1.4
+                },
+                "text": {
+                  "family": "Source Sans Pro",
+                  "size": 24,
+                  "weight": "600",
+                  "color": "#162638",
+                  "orient": "screen",
+                  "boxBg": "#FFFFFF"
+                },
+                "effects": {
+                  "cornerRadius": 8
+                }
+              }
+            }
+          ],
+          "style": {
+            "palette": {
+              "top": "#E6F3FC",
+              "left": "#E6F3FC",
+              "right": "#E6F3FC"
+            },
+            "stroke": {
+              "color": "#0078D4",
+              "width": 1.4
+            },
+            "text": {
+              "family": "Source Sans Pro",
+              "size": 21,
+              "weight": "600",
+              "color": "#0078D4"
+            },
+            "effects": {
+              "cornerRadius": 12
+            }
+          }
+        },
+        {
+          "id": "scm",
+          "label": "SCM / deployment",
+          "shape": "rectangle",
+          "geom": {
+            "w": 200,
+            "d": 135,
+            "h": 42
+          },
+          "offset": {
+            "wx": 790,
+            "wy": 0,
+            "wz": 12
+          },
+          "icon": "iso://glyph/rocket/0078D4",
+          "style": {
+            "palette": {
+              "top": "#FFFFFF",
+              "left": "#D7E0E8",
+              "right": "#E8EEF3"
+            },
+            "stroke": {
+              "color": "#0078D4",
+              "width": 1.4
+            },
+            "text": {
+              "family": "Source Sans Pro",
+              "size": 24,
+              "weight": "600",
+              "color": "#162638",
+              "orient": "screen",
+              "boxBg": "#FFFFFF"
+            },
+            "effects": {
+              "cornerRadius": 8
+            }
+          }
+        },
+        {
+          "id": "app",
+          "label": "App Service",
+          "shape": "rectangle",
+          "geom": {
+            "w": 180,
+            "d": 125,
+            "h": 42
+          },
+          "offset": {
+            "wx": 1130,
+            "wy": 0,
+            "wz": 12
+          },
+          "icon": "iso://glyph/browser/0078D4",
+          "style": {
+            "palette": {
+              "top": "#FFFFFF",
+              "left": "#D7E0E8",
+              "right": "#E8EEF3"
+            },
+            "stroke": {
+              "color": "#0078D4",
+              "width": 1.4
+            },
+            "text": {
+              "family": "Source Sans Pro",
+              "size": 24,
+              "weight": "600",
+              "color": "#162638",
+              "orient": "screen",
+              "boxBg": "#FFFFFF"
+            },
+            "effects": {
+              "cornerRadius": 8
+            }
+          }
+        }
+      ],
+      "connectors": [
+        {
+          "from": "runner",
+          "to": "app_pe",
+          "routing": "orthogonal",
+          "arrow": "triangle",
+          "stroke": {
+            "color": "#0078D4",
+            "width": 3
+          }
+        },
+        {
+          "from": "app_pe",
+          "to": "scm",
+          "routing": "orthogonal",
+          "arrow": "triangle",
+          "stroke": {
+            "color": "#0078D4",
+            "width": 3
+          }
+        },
+        {
+          "from": "scm",
+          "to": "app",
+          "routing": "orthogonal",
+          "arrow": "triangle",
+          "stroke": {
+            "color": "#007C91",
+            "width": 3
+          }
+        }
+      ]
+    }
+  }
+}
