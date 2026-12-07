@@ -69,6 +69,12 @@ func TestIsoDocumentationRoutingBenchmarks(t *testing.T) {
 			if err != nil {
 				t.Fatal(err)
 			}
+			// Like the plan benchmark, exercise this projection for every
+			// maintained source, including assets published as top-down views.
+			if doc.Canvas == nil {
+				doc.Canvas = &iso.Canvas{}
+			}
+			doc.Canvas.Projection = "iso"
 			saved, _ := json.Marshal(doc)
 			svg, routes := iso.RenderWithRouteInfo(doc.Scene(), doc.Theme, doc.Canvas, doc.Annotations)
 			again, repeat := iso.RenderWithRouteInfo(doc.Scene(), doc.Theme, doc.Canvas, doc.Annotations)

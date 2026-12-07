@@ -439,5 +439,65 @@
       0,
       0
     ]
+  },
+  {
+    "source": "docs/assets/proposal-sync.yaml",
+    "before": [
+      0,
+      1
+    ],
+    "max_bends": [
+      0,
+      1
+    ]
+  },
+  {
+    "source": "docs/assets/proposal-queue.yaml",
+    "before": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "max_bends": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "source": "docs/assets/proposal-queue-reviewed.yaml",
+    "before": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "max_bends": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "source": "docs/assets/proposal-queue-reviewed-top.yaml",
+    "before": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "max_bends": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
   }
 ]
