@@ -2462,38 +2462,46 @@ Thin platforms mark the same two groups represented in the Mermaid source: file 
 
 A project contains source and matching layout state. Download it to continue editing; use the SVG in your document.
 
-## Render and edit one of these templates
+## Open a template and make it yours
 
-First time using iso-topology? Follow the [architecture diagram quickstart](/quickstart) for the CLI setup, output files and Studio editing loop. Then use one of the matching templates below.
+Paste this request into your coding agent. It installs iso-topology if needed, opens the service project and produces an SVG you can use in your document:
 
-With [Go 1.25 or later installed](/getting-started/01-install), install the CLI and download the service source:
+```text
+Install iso-topology if needed using the official guide:
+https://iso-topology.mintlify.site/getting-started/01-install
 
-```bash
-go install github.com/NexusFox88/iso-topology/cmd/isotopo@main
-curl -fL https://iso-topology.mintlify.site/assets/articles/mermaid-isometric/01-service.yaml -o architecture.yaml
-isotopo render --report architecture.yaml ./out
-isotopo serve architecture.yaml
+Download this editable project into the current folder as service.isotopo.json:
+https://iso-topology.mintlify.site/assets/editable-comparisons/01-service.isotopo.json
+
+Use isotopo design to write the SVG and saved project into ./out.
+Inspect the labels and connections.
+Keep the saved component positions, colors and routes.
+Give me links to the SVG and editable project, and open the project in
+local Studio on out/project.isotopo.json so I can rename the API component.
 ```
 
-The render writes `out/topology.svg`. Studio opens at `http://localhost:8731` by default. Use the downloaded YAML for visual editing; retain it alongside the exported SVG. For exact historical reproduction, build the revision recorded above rather than the evolving `main` branch.
+The [quickstart](/quickstart) walks through the first result and how to continue with your agent. For manual setup, use the [native installer or CLI package](/getting-started/01-install); neither requires Go.
 
-Start with one edit: change the API label to your service name. Render again, inspect the label and all six connections, then export the accepted revision. For the other templates, replace `01-service.yaml` with `02-rag.yaml` or `03-duckdb.yaml` in the download URL.
+With the CLI installed, run these commands in your terminal:
+
+```bash
+curl -fL https://iso-topology.mintlify.site/assets/editable-comparisons/01-service.isotopo.json -o service.isotopo.json
+isotopo design service.isotopo.json ./out
+isotopo serve out/project.isotopo.json
+```
+
+The design command writes `out/topology.svg` and `out/project.isotopo.json`. Open the local address printed by `serve`. Keep the project for the next edit and use the SVG in your README or presentation. For the other templates, download the matching RAG or DuckDB project from the table above.
+
+The comparison images record the historical revision noted at the beginning of this article. Use that revision and the [reproduction package](https://github.com/NexusFox88/iso-topology/tree/main/tools/gen-doc-images/editorial/mermaid-isometric) when you need to reproduce those exact comparison files.
 
 The [README export walkthrough](/getting-started/05-publishing) explains how to keep the image and editable source together.
 
 ## Try a second edit, then reopen it
 
-Download the service project and open it locally:
+In the Studio session opened above, rename **API** to **App** and save the project. Keep the component ID `api`; the name a reader sees is different from the ID that keeps connections attached. Regenerate the exported picture from that saved project:
 
 ```bash
-curl -fL https://iso-topology.mintlify.site/assets/editable-comparisons/01-service.isotopo.json -o service.isotopo.json
-isotopo serve service.isotopo.json
-```
-
-Rename **API** to **App** in Studio and save the project. Keep the component ID `api`; the name a reader sees is different from the ID that keeps connections attached. Regenerate the exported picture from that saved project:
-
-```bash
-isotopo design service.isotopo.json ./revised
+isotopo design out/project.isotopo.json ./revised
 isotopo serve revised/project.isotopo.json
 ```
 
@@ -2502,7 +2510,7 @@ Stop the first local server before starting the second one on the same port. Che
 An agent can perform the same bounded revision. Give it the latest saved project, not an earlier source snippet:
 
 ```text
-Read service.isotopo.json from disk. Change the api component's label
+Read out/project.isotopo.json from disk. Change the api component's label
 from API to App. Keep every ID, connection, icon, color and authored
 position. Keep the current layout_state as the input to the next design.
 Save a new project, render it, and reopen the returned project.
@@ -2546,7 +2554,7 @@ No. Edit the templates directly and render them with the CLI, or ask your agent 
 
 ### Can I edit the exported SVG in Studio?
 
-Use the YAML as the working document. The SVG is the rendered output; it is not the complete editable Studio source. Commit the source and export together so the next revision remains reproducible.
+Open the saved `.isotopo.json` project in Studio to continue with its source and layout state. YAML can also be opened directly. The exported SVG is the picture for your document; it does not contain the complete editable project. Keep the project alongside the export for later changes.
 
 ### Are these vendor reference architectures?
 
