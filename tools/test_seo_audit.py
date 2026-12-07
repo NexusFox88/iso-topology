@@ -43,6 +43,14 @@ class AuditTest(unittest.TestCase):
             return url, {"Content-Type": "text/markdown" if path.endswith(".md") else "text/html"}, files[path]
         return audit(CONFIG, BASE, loader)
 
+    def test_caption_tracks_must_survive_page_rendering(self):
+        for path in ("/guides/edit-ai-generated-diagrams", "/zh/guides/edit-ai-generated-diagrams"):
+            url = BASE + path
+            for languages, passed in [([], False), (["en"], False), (["en", "en"], False), (["en", "zh"], True)]:
+                body = html(url) + "".join(f'<track kind="captions" srclang="{lang}" src="https://example.test/{lang}.vtt" />' for lang in languages)
+                errors, _ = page_errors(url, url, {"Content-Type": "text/html"}, body)
+                self.assertEqual(not errors, passed, errors)
+
     def test_language_indexes_and_routes(self):
         nav = {"languages": [
             {"language": "zh", "pages": ["zh/index", "zh/quickstart"]},
@@ -287,6 +295,22 @@ class DownloadAuditTest(unittest.TestCase):
             {"docs/assets/template.txt": data}, {url: (url, {"Content-Type": "text/plain"}, data)})
         self.assertTrue(report["passed"], report["errors"])
         self.assertEqual(calls, [url])
+
+    def test_pinned_cdn_caption_content_type_cors_and_source(self):
+        url = "https://cdn.jsdelivr.net/gh/NexusFox88/iso-topology@" + "a" * 40 + "/docs/assets/captions.vtt"
+        source = b"WEBVTT\n\n00:00.000 --> 00:01.000\nHello\n"
+        for mime, cors, body, passed in [
+            ("text/vtt; charset=utf-8", "*", source, True),
+            ("text/plain", "*", source, False),
+            ("text/vtt", "", source, False),
+            ("text/vtt", "*", b"WEBVTT\nchanged", False),
+        ]:
+            with self.subTest(mime=mime, cors=cors, body=body):
+                report, calls = self.run_downloads(f'<track src="{url}" />',
+                    {"docs/assets/captions.vtt": source},
+                    {url: (url, {"Content-Type": mime, "Access-Control-Allow-Origin": cors}, body)})
+                self.assertEqual(report["passed"], passed, report)
+                self.assertEqual(calls, [url])
 
     def test_cross_origin_caption_type_and_cors(self):
         url = "https://nexusfox88.github.io/iso-topology/captions.vtt"

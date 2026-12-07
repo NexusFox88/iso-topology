@@ -35,6 +35,7 @@ class Metadata(HTMLParser):
         self.structured = []
         self.in_json = False
         self.download_links = []
+        self.caption_languages = []
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
@@ -43,6 +44,8 @@ class Metadata(HTMLParser):
         attribute = "href" if tag == "a" else "src" if tag in {"video", "audio", "source", "track"} else None
         if attribute and attrs.get(attribute):
             self.download_links.append((tag, attrs[attribute]))
+        if tag == "track" and attrs.get("kind") == "captions":
+            self.caption_languages.append(attrs.get("srclang", ""))
         if tag == "title":
             self.in_title = True
         elif tag == "h1":
@@ -224,6 +227,10 @@ def page_errors(url, final, headers, body):
         errors.append("missing title")
     if not any(s.strip() for s in meta.meta.get("description", [])):
         errors.append("missing description")
+    if urlsplit(url).path.rstrip("/") in {
+        "/guides/edit-ai-generated-diagrams", "/zh/guides/edit-ai-generated-diagrams"
+    } and sorted(meta.caption_languages) != ["en", "zh"]:
+        errors.append("missing or duplicate English/Chinese video caption tracks")
     if meta.h1 != 1:
         errors.append(f"expected one H1, found {meta.h1}")
     directives = ",".join(meta.meta.get("robots", []) + meta.meta.get("googlebot", []) +
@@ -253,6 +260,9 @@ DOWNLOAD_MIME = {".svg": "image/svg+xml", ".png": "image/png", ".mp4": "video/mp
                  ".vtt": "text/vtt", ".pdf": "application/pdf"}
 
 
+JSDELIVR_DOCS = re.compile(r"^/gh/NexusFox88/iso-topology@[0-9a-f]{40}/docs/(.+)$")
+
+
 def download_source(address, base, docs_root):
     """Map only owned, explicit public file locations to a checkout source.
 
@@ -269,6 +279,8 @@ def download_source(address, base, docs_root):
         root, relative = docs_root, path.lstrip("/")
     elif u.scheme == "https" and u.netloc.lower() == "raw.githubusercontent.com" and RAW_DOCS.fullmatch(path):
         root, relative = docs_root, RAW_DOCS.fullmatch(path).group(1)
+    elif u.scheme == "https" and u.netloc.lower() == "cdn.jsdelivr.net" and JSDELIVR_DOCS.fullmatch(path):
+        root, relative = docs_root, JSDELIVR_DOCS.fullmatch(path).group(1)
     elif u.scheme == "https" and u.netloc.lower() == "nexusfox88.github.io" and path.startswith("/iso-topology/"):
         root, relative = docs_root.parent / "playground", path.removeprefix("/iso-topology/")
     else:
@@ -482,7 +494,7 @@ def audit(config, base, loader=fetch, download_loader=fetch_bytes, docs_root=Non
     report["downloads"], download_errors = audit_downloads(report["pages"], base, docs_root, download_loader)
     errors.extend(download_errors)
     report["download_extensions"] = sorted(DOWNLOAD_SUFFIXES)
-    report["download_scope"] = "Explicit file links and media sources under documentation assets/schema, commit-pinned raw docs, and project GitHub Pages; excludes arbitrary third-party links and image-only references."
+    report["download_scope"] = "Explicit file links and media sources under documentation assets/schema, commit-pinned GitHub Raw/jsDelivr docs, and project GitHub Pages; excludes arbitrary third-party links and image-only references."
     report["passed"] = not errors
     return report
 

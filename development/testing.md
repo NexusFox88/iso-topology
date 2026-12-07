@@ -213,3 +213,6 @@ layout-only unsaved changes, cancelled resets, project exports and undo.
 The service and cache downloads are generated from `playground/templates.js`
 by `node tools/gen-playground-docs.mjs`; documentation images are maintained
 through the image manifest and its 320/576/1600px review gate.
+
+For deployed page, indexing and subtitle acceptance, see
+[documentation delivery](documentation-delivery.md).
