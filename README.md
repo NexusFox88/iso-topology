@@ -123,7 +123,7 @@ Use groups and layers to explain ownership, icons to identify services, and a sh
 | --- | --- |
 | Integrate rendering or editing | [Go API](https://iso-topology.mintlify.site/reference/api) · [Go reference](https://pkg.go.dev/github.com/NexusFox88/iso-topology) |
 | Automate a diagram pipeline | [CLI reference](https://iso-topology.mintlify.site/reference/cli) |
-| Connect an agent | [MCP reference](https://iso-topology.mintlify.site/agent/MCP) · [Agent skills](skills/README.md) |
+| Connect an agent | [MCP reference](https://iso-topology.mintlify.site/agent/MCP) · [Agent skills](skills/README.md) · [MCP listing on Glama](https://glama.ai/mcp/servers/NexusFox88/iso-topology) |
 | Learn the scene format | [YAML reference](https://iso-topology.mintlify.site/reference/dsl-yaml) · [Recipes](https://iso-topology.mintlify.site/agent/RECIPES) |
 
 ## Contribute

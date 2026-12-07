@@ -123,7 +123,7 @@ isotopo serve scene.d2
 | --- | --- |
 | 在应用中嵌入渲染与编辑 | [Go API](https://iso-topology.mintlify.site/reference/api) · [Go Reference](https://pkg.go.dev/github.com/NexusFox88/iso-topology) |
 | 自动化生成架构图 | [CLI 参考](https://iso-topology.mintlify.site/reference/cli) |
-| 连接 Agent | [MCP 参考](https://iso-topology.mintlify.site/agent/MCP) · [Agent Skills](skills/README.md) |
+| 连接 Agent | [MCP 参考](https://iso-topology.mintlify.site/agent/MCP) · [Agent Skills](skills/README.md) · [Glama 工具目录](https://glama.ai/mcp/servers/NexusFox88/iso-topology) |
 | 掌握场景格式 | [YAML 参考](https://iso-topology.mintlify.site/reference/dsl-yaml) · [Recipes](https://iso-topology.mintlify.site/agent/RECIPES) |
 
 上表中的深入参考目前为英文。
