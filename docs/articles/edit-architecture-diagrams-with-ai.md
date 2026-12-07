@@ -13,6 +13,29 @@ The before and after projects below contain the same client, API, Redis, Postgre
 
 [Full-size comparison](/assets/articles/queue-edit/comparison.png) · [Before project](/assets/articles/queue-edit/before.isotopo.json) · [After project](/assets/articles/queue-edit/after.isotopo.json) · [Exact source diff](/assets/articles/queue-edit/change.diff)
 
+## Try it with your agent
+
+Open your coding agent in a local project folder with terminal and file access.
+Paste this request; the agent can handle installation, the download and the edit:
+
+```text
+Install iso-topology if needed using the official guide:
+https://iso-topology.mintlify.site/getting-started/01-install
+
+Download this editable project into the current folder as before.isotopo.json:
+https://iso-topology.mintlify.site/assets/articles/queue-edit/before.isotopo.json
+
+Add a Queue between API and Worker in the available space. Replace the direct
+API-to-Worker connection with API-to-Queue and Queue-to-Worker. Keep the other
+components, connections, positions and colors. Save the revised project to a
+new file, export an SVG, and reopen the project to check the saved result.
+Show me the before and after images, links to the files, and any remaining warnings.
+```
+
+You should receive the revised SVG and an editable `.isotopo.json` project.
+Ask for another change in the same chat, or open that project in [Studio](/guides/studio).
+The walkthrough below explains how to inspect the change and run the commands yourself.
+
 ## What changes, and what stays the same?
 
 The proposed change moves job dispatch from a direct API-to-Worker call to API → Queue → Worker. The worker consumes queued work and keeps its existing database connection.
@@ -32,7 +55,7 @@ The direct API-to-Worker edge is removed. Client-to-API, API-to-Redis, API-to-Po
 
 ## 1. Open the existing editable project
 
-[Install the CLI](/getting-started/01-install), download the [before project](/assets/articles/queue-edit/before.isotopo.json), and run:
+[Install the CLI](/getting-started/01-install), then save the [before project](/assets/articles/queue-edit/before.isotopo.json) into your working folder as `before.isotopo.json`. If your browser displays JSON, use **Save As** and keep the `.isotopo.json` extension. Open a terminal in that folder and run:
 
 ```bash
 isotopo serve before.isotopo.json

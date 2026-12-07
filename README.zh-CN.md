@@ -133,6 +133,6 @@ isotopo serve scene.d2
 欢迎提交问题、可复现的场景和 Pull Request。报告视觉问题时，请附上源码、预期结果和截图。
 提交代码前运行 `go test ./...`；Golden SVG 样例用于检测渲染变化。
 
-[开发指南](CONTRIBUTING.md) · [报告问题](https://github.com/NexusFox88/iso-topology/issues) · [中文文档](https://iso-topology.mintlify.site/zh)
+[开发指南](CONTRIBUTING.md) · [测试覆盖率](development/testing.md#public-statement-coverage) · [报告问题](https://github.com/NexusFox88/iso-topology/issues) · [中文文档](https://iso-topology.mintlify.site/zh)
 
 Apache-2.0 · [许可证](LICENSE)。第三方素材与品牌标识遵守各自适用条款。

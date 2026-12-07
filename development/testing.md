@@ -33,6 +33,30 @@ Review and stage regenerated artifacts before the docs gate's `git diff` check.
 The gate compares generated working files against the index, so unexpected
 regeneration fails. Site source and discovery output belong in the same commit.
 
+## Public statement coverage
+
+[Current main coverage](https://nexusfox88.github.io/iso-topology/coverage/) includes
+per-package totals, source highlighting, a raw profile, and the exact commit.
+The Browser playground workflow publishes it with the existing GitHub Pages
+site after the full test suite passes. Pull requests build the same report as
+an Actions artifact without publishing it. Every main push refreshes the report.
+
+To reproduce locally:
+
+```sh
+mkdir -p tmp
+go test ./... -coverpkg=./... -coverprofile=tmp/coverage.out
+python3 tools/coverage_report.py tmp/coverage.out tmp/coverage-report
+```
+
+Cross-package instrumentation matters: integration tests live outside the packages
+they exercise. The report merges repeated source blocks across test binaries,
+counts each statement once, and includes all instrumented packages without
+exclusions. Packages without executable statements do not appear. Platform-specific
+code and optional dependency availability can affect the result; the public report
+records the Go version and platform. Coverage does not replace assertions or visual
+acceptance, and an overall percentage does not imply the same coverage in every package.
+
 ## Published documentation audit
 
 After Mintlify deploys the intended commit, run from that checkout:

@@ -2,9 +2,8 @@ name: Browser playground
 on:
   push:
     branches: [main]
-    paths: ['playground/**', 'cmd/isotopo-playground/**', '**/*.go', 'go.mod', 'go.sum', 'scripts/build-playground.sh', 'tools/test-node-appearance-browser.mjs', 'tools/playground_smoke.py', '.github/workflows/playground.yml']
   pull_request:
-    paths: ['playground/**', 'cmd/isotopo-playground/**', 'scripts/build-playground.sh', 'tools/test-node-appearance-browser.mjs', 'tools/playground_smoke.py', '.github/workflows/playground.yml']
+    paths: ['playground/**', '**/*.go', 'go.mod', 'go.sum', 'tools/*coverage_report.py', 'scripts/build-playground.sh', 'tools/test-node-appearance-browser.mjs', 'tools/playground_smoke.py', '.github/workflows/playground.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -14,6 +13,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
@@ -22,13 +22,22 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: go test ./cmd/isotopo-playground
       - run: |
           node --check playground/app.js
           node --check playground/worker.js
           node --check playground/templates.js
           node tools/test-node-appearance-browser.mjs
           scripts/build-playground.sh
+      - name: Generate public coverage report
+        run: |
+          python3 -m unittest discover -s tools -p 'test_coverage_report.py'
+          mkdir -p tmp
+          go test ./... -coverpkg=./... -coverprofile=tmp/coverage.out
+          python3 tools/coverage_report.py tmp/coverage.out dist/playground/coverage
+      - uses: actions/upload-artifact@v4
+        with:
+          name: coverage-${{ github.sha }}
+          path: dist/playground/coverage
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist/playground

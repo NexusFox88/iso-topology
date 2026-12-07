@@ -132,6 +132,6 @@ Issues, reproducible scenes, and pull requests are welcome. Include the source,
 expected result, and a screenshot when reporting a visual problem. Run
 `go test ./...` before submitting code; golden SVG fixtures detect rendering changes.
 
-[Development guide](CONTRIBUTING.md) · [Report an issue](https://github.com/NexusFox88/iso-topology/issues) · [Documentation](https://iso-topology.mintlify.site/)
+[Development guide](CONTRIBUTING.md) · [Test coverage](development/testing.md#public-statement-coverage) · [Report an issue](https://github.com/NexusFox88/iso-topology/issues) · [Documentation](https://iso-topology.mintlify.site/)
 
 Apache-2.0 · [License](LICENSE). Third-party assets and brand marks retain their applicable terms.
