@@ -20,7 +20,8 @@ class HomePrompts(unittest.TestCase):
                     entry = bundle[case]
                     self.assertTrue(entry['summary_zh'])
                     self.assertLess(len(entry['summary']), 110)
-                    self.assertIn(entry['summary'], entry['prompt'])
+                    self.assertTrue(entry['prompt'].startswith(entry['summary']))
+                    self.assertTrue(entry['prompt_zh'].startswith(entry['summary_zh']))
                     self.assertIn('Install iso-topology', entry['prompt'])
                     self.assertIn('安装 iso-topology', entry['prompt_zh'])
                     for key in ('prompt', 'prompt_zh'):

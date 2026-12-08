@@ -25,6 +25,8 @@
   if (matchMedia('(min-width:1000px) and (min-height:720px)').matches) {
     assert(panel.closest('.iso-dev-intro'), 'Prompt is missing from the desktop introduction');
     assert(panel.getBoundingClientRect().bottom <= viewportHeight, 'Desktop prompt fell below the first screen');
+    const gap = panel.getBoundingClientRect().top - document.querySelector('.iso-dev-intro-right').getBoundingClientRect().bottom;
+    assert(gap >= 12 && gap <= 28, 'Prompt is detached from the primary actions');
   } else {
     assert(panel.previousElementSibling === hero, 'Small screens must show artwork before the prompt');
   }
@@ -45,6 +47,14 @@
     assert(panel.querySelector('.iso-agent-prompt-text').textContent === (zh ? entry.prompt_zh : entry.prompt), 'Wrong localized task');
     assert(entry.prompt.includes(`/guides/start-from-gallery#${id}`), 'Prompt links the wrong template');
     assert(panel.querySelector('pre > code'), 'Prompt lost its code block');
+    const code = panel.querySelector('code');
+    assert(code.textContent.startsWith(zh ? entry.summary_zh : entry.summary), 'Setup displaced the edit task');
+    const pre = panel.querySelector('pre');
+    assert(pre.clientHeight - code.getBoundingClientRect().height <= 30, 'Fixed-height code block added empty space');
+    if (panel.closest('.iso-dev-intro')) {
+      assert(panel.getBoundingClientRect().bottom <= viewportHeight, 'Current prompt fell below the first screen');
+      assert(pre.scrollHeight <= pre.clientHeight + 1, 'Desktop prompt needs internal scrolling');
+    }
     assert(panel.querySelector('code').textContent.includes(zh ? '安装' : 'Install iso-topology'), 'Visible prompt omits installation');
     if (i) {
       const source = works[i - 1];
