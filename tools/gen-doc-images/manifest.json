@@ -470,6 +470,7 @@
     "isotopo-icon.png": "Brand asset; not a rendered topology example.",
     "studio.png": "Studio UI screenshot; captured and reviewed separately from diagram exports.",
     "favicon.svg": "Brand asset; not a rendered topology example.",
+    "mcp-icon.png": "Brand asset generated from favicon.svg with resvg at 400x400; not a topology example.",
     "app-icon.svg": "Brand asset; not a rendered topology example.",
     "wordmark-dark.svg": "Brand asset; not a rendered topology example.",
     "mark.svg": "Brand asset; not a rendered topology example.",

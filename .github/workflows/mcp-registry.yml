@@ -64,6 +64,26 @@ jobs:
           PY
       - name: Exercise the downloaded Linux bundle
         run: python3 distribution/mcpb/smoke.py "$RUNNER_TEMP/mcpb"
+      - name: Verify the npm package exists before advertising it
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.tag }}
+        run: |
+          gh release download "$RELEASE_TAG" --pattern "iso-topology-${RELEASE_TAG#v}.tgz" --dir "$RUNNER_TEMP"
+          python3 distribution/verify-npm.py --tarball "$RUNNER_TEMP/iso-topology-${RELEASE_TAG#v}.tgz" --version "${RELEASE_TAG#v}"
+          python3 - <<'PY'
+          import json, pathlib, subprocess, sys
+          metadata = json.loads(pathlib.Path('distribution/mcpb/server.json').read_text())
+          package, = [p for p in metadata['packages'] if p['registryType'] == 'npm']
+          assert package['identifier'] == '@nexusfox88/iso-topology'
+          assert package['version'] == metadata['version']
+          assert package['runtimeHint'] == 'npx'
+          assert package['runtimeArguments'] == [{'type': 'named', 'name': '--yes'}]
+          spec = package['identifier'] + '@' + package['version']
+          subprocess.run([sys.executable, 'distribution/smoke.py', '--version', metadata['version'],
+              '--cli-json', json.dumps(['npx', '--yes', '--package=' + spec, 'isotopo']),
+              '--mcp-json', json.dumps(['npx', '--yes', spec])], check=True)
+          PY
       - name: Download pinned official publisher
         run: |
           set -euo pipefail
@@ -90,7 +110,8 @@ jobs:
                          if entry['server']['name'] == expected['name']
                          and entry['server']['version'] == expected['version']]
               if matches:
-                  assert matches[0]['packages'] == expected['packages']
+                  for field in ('name', 'title', 'description', 'version', 'websiteUrl', 'packages'):
+                      assert matches[0][field] == expected[field], field
                   print(json.dumps({'verified_public_record': matches[0]}, indent=2))
                   break
               if attempt == 4:

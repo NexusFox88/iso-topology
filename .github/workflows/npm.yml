@@ -5,11 +5,20 @@ on:
       tag:
         description: Release tag whose verified npm tarball should be published
         required: true
+  workflow_call:
+    inputs:
+      tag:
+        type: string
+        required: true
 permissions:
   contents: read
   id-token: write
+concurrency:
+  group: npm-publish
+  cancel-in-progress: false
 jobs:
   publish:
+    if: github.repository == 'NexusFox88/iso-topology' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -24,6 +33,8 @@ jobs:
         run: |
           [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
           gh release download "$TAG" --pattern "iso-topology-${TAG#v}.tgz" --dir "$RUNNER_TEMP"
+          gh release download "$TAG" --pattern npm-checksums.txt --dir "$RUNNER_TEMP"
+          (cd "$RUNNER_TEMP" && sha256sum --check npm-checksums.txt)
           tar -xzf "$RUNNER_TEMP/iso-topology-${TAG#v}.tgz" -C "$RUNNER_TEMP"
           node -e 'const p=require(process.env.RUNNER_TEMP+"/package/package.json"); if("v"+p.version!==process.env.TAG) process.exit(1)'
       - name: Exercise downloaded package
@@ -31,7 +42,17 @@ jobs:
           TAG: ${{ inputs.tag }}
         run: |
           python3 distribution/smoke.py --cli node "$RUNNER_TEMP/package/bin/isotopo.cjs" --mcp node "$RUNNER_TEMP/package/bin/isotopo-mcp.cjs" --version "${TAG#v}"
+      - name: Check for an identical already-published version
+        id: public
+        env:
+          TAG: ${{ inputs.tag }}
+        run: python3 distribution/verify-npm.py --tarball "$RUNNER_TEMP/iso-topology-${TAG#v}.tgz" --version "${TAG#v}" --allow-missing --output "$GITHUB_OUTPUT"
       - name: Publish using configured npm trusted publisher
+        if: steps.public.outputs.exists != 'true'
         env:
           TAG: ${{ inputs.tag }}
         run: npm publish "$RUNNER_TEMP/iso-topology-${TAG#v}.tgz" --access public
+      - name: Verify the public package matches the release
+        env:
+          TAG: ${{ inputs.tag }}
+        run: python3 distribution/verify-npm.py --tarball "$RUNNER_TEMP/iso-topology-${TAG#v}.tgz" --version "${TAG#v}" --wait

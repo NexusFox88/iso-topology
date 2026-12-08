@@ -1,7 +1,7 @@
 {
   "name": "@nexusfox88/iso-topology",
-  "version": "0.23.1",
-  "description": "Local architecture diagrams, Studio and MCP powered by the iso-topology Go engine",
+  "version": "0.23.2",
+  "description": "Create and edit architecture diagrams with coding agents; render locally and refine in Studio.",
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
@@ -13,7 +13,8 @@
   },
   "bin": {
     "isotopo": "bin/isotopo.cjs",
-    "isotopo-mcp": "bin/isotopo-mcp.cjs"
+    "isotopo-mcp": "bin/isotopo-mcp.cjs",
+    "iso-topology": "bin/isotopo-mcp.cjs"
   },
   "files": [
     "bin",
@@ -24,5 +25,14 @@
   ],
   "publishConfig": {
     "access": "public"
-  }
+  },
+  "mcpName": "io.github.NexusFox88/iso-topology",
+  "keywords": [
+    "mcp",
+    "architecture",
+    "diagrams",
+    "isometric",
+    "coding-agents",
+    "studio"
+  ]
 }

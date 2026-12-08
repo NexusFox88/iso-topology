@@ -42,7 +42,7 @@ project in this folder. Give me links to both files.
 
 Open the returned SVG to see the diagram. Keep the project for your next edit. Your agent can use the CLI directly; [MCP setup](https://iso-topology.mintlify.site/agent/clients) is available for clients that support it.
 
-[Step-by-step quickstart](https://iso-topology.mintlify.site/quickstart)
+[Step-by-step quickstart](https://iso-topology.mintlify.site/quickstart) · [Agent installation instructions](llms-install.md)
 
 <a id="the-last-mile-in-studio"></a>
 

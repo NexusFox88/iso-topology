@@ -38,11 +38,28 @@ isotopo setup generic
 ### Node / npx without a Go installation
 
 ```bash
-claude mcp add --scope project isotopo -- npx --yes --package=https://github.com/NexusFox88/iso-topology/releases/download/v0.23.1/iso-topology-0.23.1.tgz isotopo-mcp
-codex mcp add isotopo -- npx --yes --package=https://github.com/NexusFox88/iso-topology/releases/download/v0.23.1/iso-topology-0.23.1.tgz isotopo-mcp
+claude mcp add --scope project isotopo -- npx --yes @nexusfox88/iso-topology@0.23.2
+codex mcp add isotopo -- npx --yes @nexusfox88/iso-topology@0.23.2
 ```
 
 Node 20+ and system tar are required. The first launch downloads the matching release and verifies pinned hashes; download messages go to stderr, leaving MCP stdout clean. Run the same package with `isotopo doctor` once before connecting a client with a short startup timeout.
+
+For another local stdio client, merge this entry into its MCP configuration, preserving existing servers:
+
+```json
+{
+  "mcpServers": {
+    "isotopo": {
+      "command": "npx",
+      "args": ["--yes", "@nexusfox88/iso-topology@0.23.2"]
+    }
+  }
+}
+```
+
+[Download this configuration](https://github.com/NexusFox88/iso-topology/releases/download/v0.23.2/mcp-config.json). On Windows, use `npx.cmd` if the host cannot resolve `npx`. If the host does not inherit your shell PATH, use the absolute path to that executable. This starts a local process; it is not a remote HTTP endpoint.
+
+The package default starts the MCP server. Use `npx --yes --package=@nexusfox88/iso-topology@0.23.2 isotopo doctor` for a health check, or replace `doctor` with `studio` to open the editor. The [release tarball](https://github.com/NexusFox88/iso-topology/releases/download/v0.23.2/iso-topology-0.23.2.tgz) and native setup remain available.
 
 ### Agent skill
 
@@ -50,11 +67,11 @@ Node 20+ and system tar are required. The first launch downloads the matching re
 npx skills add NexusFox88/iso-topology --skill draw-iso-diagram
 ```
 
-Choose your client and installation scope in the installer. To pin the skill to this release, download its source at tag `v0.23.1` and install the `skills/draw-iso-diagram` directory. The existing [copy/link installer](https://github.com/NexusFox88/iso-topology/blob/main/skills/README.md) remains available. A skill supplies instructions; it does not install the renderer or configure MCP.
+Choose your client and installation scope in the installer. To pin the skill to this release, download its source at tag `v0.23.2` and install the `skills/draw-iso-diagram` directory. The existing [copy/link installer](https://github.com/NexusFox88/iso-topology/blob/main/skills/README.md) remains available. A skill supplies instructions; it does not install the renderer or configure MCP.
 
 ### MCPB desktop bundle
 
-[v0.23.1 MCPB bundle](https://github.com/NexusFox88/iso-topology/releases/download/v0.23.1/iso-topology-mcp-0.23.1.mcpb) · [SHA-256](https://github.com/NexusFox88/iso-topology/releases/download/v0.23.1/mcpb-checksums.txt) · [Registry metadata](https://github.com/NexusFox88/iso-topology/releases/download/v0.23.1/server.json)
+[v0.23.2 MCPB bundle](https://github.com/NexusFox88/iso-topology/releases/download/v0.23.2/iso-topology-mcp-0.23.2.mcpb) · [SHA-256](https://github.com/NexusFox88/iso-topology/releases/download/v0.23.2/mcpb-checksums.txt) · [Registry metadata](https://github.com/NexusFox88/iso-topology/releases/download/v0.23.2/server.json)
 
 The bundle contains the same release's native stdio server for macOS, Linux and Windows on amd64/arm64. A compatible host supplies Node 18+. No Go toolchain or executable download at startup is required. Verify the bundle checksum before importing. Import the bundle through your host’s local-extension installer, then check that the tools appear in a new chat.
 {/* distribution:end */}

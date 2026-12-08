@@ -6,6 +6,7 @@ root=pathlib.Path(__file__).resolve().parent.parent
 cfg=json.loads((root/'distribution/release.json').read_text(encoding='utf-8'));v=cfg['version']
 assert re.fullmatch(r'\d+\.\d+\.\d+',v)
 base=f'https://github.com/NexusFox88/iso-topology/releases/download/v{v}'
+npm_spec=cfg['npmName']+'@'+v
 start='{/* distribution:start */}';end='{/* distribution:end */}'
 failed=[]
 def write(file,text):
@@ -62,12 +63,20 @@ isotopo studio
 {'需要 Node 20+ 和系统 tar。此 npm 包提供 CLI/MCP 启动器，不是前端渲染 SDK。' if zh else 'Requires Node 20+ and system tar. This npm package is a CLI/MCP launcher, not a frontend rendering SDK.'}
 
 ```bash
-npx --yes --package={base}/iso-topology-{v}.tgz isotopo studio
+npx --yes --package={npm_spec} isotopo studio
 ```
 
 {'首次运行下载同版本原生引擎，按包内固定的 SHA-256 校验；之后可离线复用缓存。无 postinstall 脚本。' if zh else 'The first run downloads the matching native engine and verifies SHA-256 values pinned in the package. Later runs reuse the verified cache, including offline. There is no postinstall script.'}
 
 {'将末尾的 `studio` 换成 `doctor` 可自检，换成 `render input.yaml out` 可出图。' if zh else 'Replace `studio` with `doctor` to check the setup, or with `render input.yaml out` to render a diagram.'}
+
+{'MCP 客户端使用 `npx --yes '+npm_spec+'`；包名的默认命令启动 MCP，Studio/CLI 使用上方明确的 `isotopo` 入口。' if zh else 'MCP clients use `npx --yes '+npm_spec+'`; the package default starts MCP. Studio/CLI use the explicit `isotopo` entry above.'}
+
+{'若 npm 注册表不可用，同一版本的发布包仍可安装：' if zh else 'If the npm registry is unavailable, the same versioned release package remains available:'}
+
+```bash
+npx --yes --package={base}/iso-topology-{v}.tgz isotopo studio
+```
 
 ### {'开始编辑、升级和卸载' if zh else 'Edit, upgrade and uninstall'}
 
@@ -96,11 +105,28 @@ isotopo setup generic
 ### Node / npx without a Go installation
 
 ```bash
-claude mcp add --scope project isotopo -- npx --yes --package={base}/iso-topology-{v}.tgz isotopo-mcp
-codex mcp add isotopo -- npx --yes --package={base}/iso-topology-{v}.tgz isotopo-mcp
+claude mcp add --scope project isotopo -- npx --yes {npm_spec}
+codex mcp add isotopo -- npx --yes {npm_spec}
 ```
 
 Node 20+ and system tar are required. The first launch downloads the matching release and verifies pinned hashes; download messages go to stderr, leaving MCP stdout clean. Run the same package with `isotopo doctor` once before connecting a client with a short startup timeout.
+
+For another local stdio client, merge this entry into its MCP configuration, preserving existing servers:
+
+```json
+{{
+  "mcpServers": {{
+    "isotopo": {{
+      "command": "npx",
+      "args": ["--yes", "{npm_spec}"]
+    }}
+  }}
+}}
+```
+
+[Download this configuration]({base}/mcp-config.json). On Windows, use `npx.cmd` if the host cannot resolve `npx`. If the host does not inherit your shell PATH, use the absolute path to that executable. This starts a local process; it is not a remote HTTP endpoint.
+
+The package default starts the MCP server. Use `npx --yes --package={npm_spec} isotopo doctor` for a health check, or replace `doctor` with `studio` to open the editor. The [release tarball]({base}/iso-topology-{v}.tgz) and native setup remain available.
 
 ### Agent skill
 
