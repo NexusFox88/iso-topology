@@ -1,10 +1,5 @@
 name: Publish verified npm launcher
 on:
-  workflow_dispatch:
-    inputs:
-      tag:
-        description: Release tag whose verified npm tarball should be published
-        required: true
   workflow_call:
     inputs:
       tag:

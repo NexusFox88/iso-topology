@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Run installed CLI, Studio and MCP without an LLM or paid API."""
-import argparse,json,os,pathlib,socket,subprocess,tempfile,time,urllib.request
+import argparse,json,os,pathlib,signal,socket,subprocess,tempfile,time,urllib.request
 p=argparse.ArgumentParser()
 for name in ('cli','mcp'):
  group=p.add_mutually_exclusive_group(required=True)
@@ -20,7 +20,7 @@ with tempfile.TemporaryDirectory(prefix='isotopo-install-smoke-') as wd:
  assert 'MCP handshake' in cli('doctor')
  with socket.socket() as sock:sock.bind(('127.0.0.1',0));port=sock.getsockname()[1]
  log=open(root/'server.log','w+')
- proc=subprocess.Popen([*a.cli,'studio'],cwd=wd,env={**os.environ,'ISOTOPO_PORT':str(port)},stdout=log,stderr=log)
+ proc=subprocess.Popen([*a.cli,'studio'],cwd=wd,env={**os.environ,'ISOTOPO_PORT':str(port)},stdout=log,stderr=log,start_new_session=os.name!='nt')
  try:
   for _ in range(100):
    try:
@@ -31,7 +31,16 @@ with tempfile.TemporaryDirectory(prefix='isotopo-install-smoke-') as wd:
     time.sleep(.1)
   else:raise RuntimeError('Studio did not start')
   source=(root/'architecture.yaml').read_text(encoding='utf-8')
- finally:proc.terminate();proc.wait(timeout=15);log.close()
+ finally:
+  # npx adds launcher processes. Stop the whole owned tree before removing files.
+  if os.name=='nt':
+   if proc.poll() is None:
+    subprocess.run(['taskkill','/PID',str(proc.pid),'/T','/F'],check=True,stdout=subprocess.DEVNULL)
+  else:
+   try:os.killpg(proc.pid,signal.SIGTERM)
+   except ProcessLookupError:pass
+  proc.wait(timeout=15)
+  log.close()
  cli('render','architecture.yaml','out')
  assert 'Database' in (root/'out/topology.svg').read_text(encoding='utf-8')
  requests=[{'jsonrpc':'2.0','id':1,'method':'initialize','params':{'protocolVersion':'2024-11-05','capabilities':{},'clientInfo':{'name':'distribution-smoke','version':'1'}}},

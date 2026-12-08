@@ -13,7 +13,10 @@ write YAML, configure a model for iso-topology, or learn its schema first.
 3. For MCP, follow the [client guide](https://iso-topology.mintlify.site/agent/clients)
    or merge the [portable stdio configuration](https://iso-topology.mintlify.site/agent/MCP)
    into the client's existing settings without replacing other servers. For
-   Cline, use MCP Servers → Configure → Configure MCP Servers. On Windows use
+   Cline in VS Code, use MCP Servers → Configure → Configure MCP Servers. Cline
+   CLI also supports `cline mcp install isotopo -- /absolute/path/to/isotopo-mcp`
+   after native installation, or the version-pinned npx command in the client
+   guide. Start a new session after registration. On Windows use
    `npx.cmd` or the absolute executable path when the host needs it. Reload the
    connection and confirm the `iso_` tools are available. If this client cannot
    use local MCP, the installed CLI remains available; state which path you used.

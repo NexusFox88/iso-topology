@@ -1,6 +1,6 @@
 {
   "name": "@nexusfox88/iso-topology",
-  "version": "0.23.2",
+  "version": "0.23.3",
   "description": "Create and edit architecture diagrams with coding agents; render locally and refine in Studio.",
   "license": "Apache-2.0",
   "repository": {

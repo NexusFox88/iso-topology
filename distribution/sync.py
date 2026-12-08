@@ -107,6 +107,8 @@ isotopo setup generic
 ```bash
 claude mcp add --scope project isotopo -- npx --yes {npm_spec}
 codex mcp add isotopo -- npx --yes {npm_spec}
+# Cline CLI (VS Code extension uses its MCP settings panel)
+cline mcp install isotopo -- npx --yes {npm_spec}
 ```
 
 Node 20+ and system tar are required. The first launch downloads the matching release and verifies pinned hashes; download messages go to stderr, leaving MCP stdout clean. Run the same package with `isotopo doctor` once before connecting a client with a short startup timeout.

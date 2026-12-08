@@ -6,15 +6,20 @@ on:
       tag:
         description: 'Version tag (e.g. v0.13.0)'
         required: true
+      existing_release:
+        description: 'Retry distribution of an existing immutable GitHub release'
+        type: boolean
+        default: false
       body:
-        description: 'Release notes (markdown)'
-        required: true
+        description: 'Release notes (markdown; required for a new release)'
+        required: false
 
 permissions:
   contents: write
 
 jobs:
   release:
+    if: ${{ !inputs.existing_release }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -23,7 +28,9 @@ jobs:
       - name: Check release version
         env:
           RELEASE_TAG: ${{ inputs.tag }}
+          RELEASE_NOTES: ${{ inputs.body }}
         run: |
+          test -n "$RELEASE_NOTES"
           python3 distribution/sync.py --check
           python3 -c 'import json,os; assert os.environ["RELEASE_TAG"] == "v"+json.load(open("distribution/release.json"))["version"]'
       - name: Create and push tag
@@ -63,6 +70,7 @@ jobs:
         run: |
           gh release upload "$RELEASE_TAG" "$RUNNER_TEMP/distribution/"*.mcpb "$RUNNER_TEMP/distribution/"*.tgz "$RUNNER_TEMP/distribution/"*.txt "$RUNNER_TEMP/distribution/"*.json "$RUNNER_TEMP/distribution/"install.*
   npm:
+    if: ${{ always() && (needs.release.result == 'success' || (inputs.existing_release && needs.release.result == 'skipped')) }}
     needs: release
     uses: ./.github/workflows/npm.yml
     with:
