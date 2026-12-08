@@ -47,8 +47,8 @@ class PublicPackageVerification(unittest.TestCase):
                 runpy.run_path(str(pathlib.Path(__file__).with_name('verify-npm.py')), run_name='__main__')
         return clock[0]
 
-    def test_registry_can_take_two_minutes_after_accepting_upload(self):
-        self.assertEqual(self.exercise(120), 120)
+    def test_registry_can_take_ten_minutes_after_accepting_upload(self):
+        self.assertEqual(self.exercise(600), 600)
 
     def test_missing_version_eventually_fails(self):
         with self.assertRaises(urllib.error.HTTPError):

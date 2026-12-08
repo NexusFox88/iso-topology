@@ -27,7 +27,7 @@ expected = 'sha512-' + base64.b64encode(hashlib.sha512(args.tarball.read_bytes()
 url = 'https://registry.npmjs.org/' + urllib.parse.quote(package['name'], safe='') + '/' + args.version
 published = None
 # npm acknowledges uploads before its asynchronous processing makes them readable.
-deadline = time.monotonic() + 300 if args.wait else None
+deadline = time.monotonic() + 900 if args.wait else None
 while True:
     try:
         with urllib.request.urlopen(url, timeout=20) as response:
