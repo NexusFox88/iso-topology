@@ -6,7 +6,7 @@ description: "An editable snowflake dimensional model using the same order-line 
 
 Keep the same order-line facts and measures as the [star example](/examples/star-schema), but move repeated category and geography attributes into their own dimensions. This is a **snowflake dimensional model**; it does not depend on a particular database vendor.
 
-[Use with your agent](/guides/start-from-gallery#snowflake-schema) · [Editable template](/assets/gallery/snowflake-schema.yaml) · [Full SVG](/assets/cases/snowflake-schema.svg) · [Runnable SQL](/assets/cases/snowflake-schema.sql)
+[Use with your agent](/guides/start-from-gallery#snowflake-schema) · [Editable template](/assets/gallery/snowflake-schema.yaml) · [Full SVG](/assets/cases/snowflake-schema.svg) · [Runnable SQL](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/cases/snowflake-schema.sql)
 
 ![Snowflake schema expands the product dimension into category and the store dimension into city and region while preserving fact_sales](/assets/cases/snowflake-schema.svg)
 
@@ -22,7 +22,7 @@ Every arrow points to a unique referenced key. Category and geography can be mai
 
 ## Compare the query with the star
 
-Load the [SQL example](/assets/cases/snowflake-schema.sql) into a separate empty SQLite database. The fact rows match the star dataset. Category reporting now has an additional join:
+Load the [SQL example](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/cases/snowflake-schema.sql) into a separate empty SQLite database. The fact rows match the star dataset. Category reporting now has an additional join:
 
 ```sql
 SELECT c.category_name, SUM(f.net_amount) AS sales

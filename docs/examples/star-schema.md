@@ -6,7 +6,7 @@ description: "An editable order-line star schema with date, product, customer an
 
 Start with the grain: **one row in `fact_sales` represents one order line**. Date, product, customer and store describe that sale. The fact holds the measures you aggregate: quantity and net amount.
 
-[Use with your agent](/guides/start-from-gallery#star-schema) · [Editable template](/assets/gallery/star-schema.yaml) · [Full SVG](/assets/cases/star-schema.svg) · [Runnable SQL](/assets/cases/star-schema.sql)
+[Use with your agent](/guides/start-from-gallery#star-schema) · [Editable template](/assets/gallery/star-schema.yaml) · [Full SVG](/assets/cases/star-schema.svg) · [Runnable SQL](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/cases/star-schema.sql)
 
 ![Star schema with fact_sales at the center and direct foreign-key references to date, product, customer and store dimensions](/assets/cases/star-schema.svg)
 
@@ -18,7 +18,7 @@ Product category lives inside `dim_product`. City and region live inside `dim_st
 
 ## Run a small reporting query
 
-Load the [SQL example](/assets/cases/star-schema.sql) into an empty SQLite database. It creates the five tables and two order lines. Then group sales by product category:
+Load the [SQL example](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/cases/star-schema.sql) into an empty SQLite database. It creates the five tables and two order lines. Then group sales by product category:
 
 ```sql
 SELECT p.category_name, SUM(f.net_amount) AS sales
