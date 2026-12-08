@@ -53,7 +53,7 @@ The canary and target use the same components and edges; only the traffic-policy
 
 Choose actual thresholds with the team and record them beside the diagram. “5%” is an illustrative policy, not a measured rollout result. During a read-only trial, reverting request routing does not require migrating new writes back from the read API; verify caches, sessions and any side effects before relying on that property.
 
-Use the [change-record template](../assets/architecture-change-record.txt) to retain the baseline evidence, decision status, rollout owner and test results. Mark the second and third views as proposed until those results exist.
+Use the [change-record template](https://raw.githubusercontent.com/NexusFox88/iso-topology/7cfbd37f7aaab11a9dc023de4d692616b72607eb/docs/assets/architecture-change-record.txt) to retain the baseline evidence, decision status, rollout owner and test results. Mark the second and third views as proposed until those results exist.
 
 ## Adapt the three-stage project
 

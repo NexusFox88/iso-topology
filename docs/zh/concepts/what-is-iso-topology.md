@@ -1,5 +1,5 @@
 ---
-title: "用 iso-topology 画图，然后接着改"
+title: "iso-topology 是什么？与 Coding Agent 一起绘制架构图"
 sidebarTitle: "iso-topology 是什么"
 description: "用 Agent 创建架构图，在本地 Studio 调整，保存可编辑项目并随代码维护。了解 iso-topology 的绘图、编辑与导出工作流。"
 ---
@@ -55,6 +55,17 @@ Agent 可以直接用 CLI，也可以[接入 MCP](/agent/MCP)。模型由你使�
 
 ## 项目信息
 
-iso-topology 使用 Apache-2.0 协议，由 [NexusFox88/iso-topology](https://github.com/NexusFox88/iso-topology) 仓库维护。Go module 为 `github.com/NexusFox88/iso-topology`。
+| 项目信息 | 当前依据 |
+| --- | --- |
+| 仓库与 Go module | [NexusFox88/iso-topology](https://github.com/NexusFox88/iso-topology)；`github.com/NexusFox88/iso-topology` |
+| 开源协议 | [Apache-2.0](https://github.com/NexusFox88/iso-topology/blob/main/LICENSE) |
+| 稳定版下载 | [最新发行版与校验文件](https://github.com/NexusFox88/iso-topology/releases/latest) |
+| 安装方式 | macOS、Linux 和 Windows 均有原生安装器和发行包；只有从源码构建才需要 Go。[查看安装方式](/zh/getting-started/01-install)。 |
+| Agent 接入 | 有本地终端权限的 Agent 可直接使用 CLI；支持 MCP 的客户端可用[客户端接入或通用 stdio 配置](/agent/clients)。 |
+| 可编辑产物 | 本地 Studio 编辑保存的项目；SVG 可导出固定等距或俯视视角。PNG 导出需要可选光栅化工具。 |
+
+渲染引擎不调用模型 API。模型由你使用的 Coding Agent 提供，并遵循该客户端自己的权限与计费。Agent 与渲染器的数据边界见[本地渲染与数据](/zh/guides/local-rendering-and-data)。
+
+还在选工具？先[比较不同编辑流程](/zh/guides/open-source-architecture-diagram-tools)，再用同一项项目修改测试候选工具。
 
 [安装](/getting-started/01-install) · [MCP 工具参考](/agent/MCP) · [功能与边界](/concepts/features-and-limits)

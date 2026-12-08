@@ -1,5 +1,5 @@
 ---
-title: "Create an architecture diagram, then keep editing"
+title: "What is iso-topology? Architecture diagrams for coding agents"
 sidebarTitle: "What is iso-topology?"
 description: "Create architecture diagrams with your agent, refine them in local Studio, and keep editable projects with your code. Explore the iso-topology workflow."
 ---
@@ -55,6 +55,17 @@ Large systems often benefit from several smaller diagrams. Decide what each view
 
 ## About the project
 
-iso-topology is maintained at [NexusFox88/iso-topology](https://github.com/NexusFox88/iso-topology) under Apache-2.0. Its Go module is `github.com/NexusFox88/iso-topology`.
+| Project fact | Current source |
+| --- | --- |
+| Repository and Go module | [NexusFox88/iso-topology](https://github.com/NexusFox88/iso-topology); `github.com/NexusFox88/iso-topology` |
+| License | [Apache-2.0](https://github.com/NexusFox88/iso-topology/blob/main/LICENSE) |
+| Stable downloads | [Latest release and checksums](https://github.com/NexusFox88/iso-topology/releases/latest) |
+| Installation | Native installers and archives for macOS, Linux and Windows; Go is only needed to build from source. [All methods](/getting-started/01-install). |
+| Agent connection | CLI for agents with local shell access; [client setup and portable stdio MCP configuration](/agent/clients) for MCP clients. |
+| Editable output | Local Studio edits the saved project; SVG exports support fixed isometric and top-down views. PNG export needs an optional rasterizer. |
+
+The rendering engine does not call a model API. Your coding agent supplies the model and follows its own permissions and billing. See [local rendering and data](/guides/local-rendering-and-data) for the boundary between the agent and renderer.
+
+Choosing between diagram tools? [Compare editing workflows](/guides/open-source-architecture-diagram-tools), then try the same saved-project change with your shortlist.
 
 [Install](/getting-started/01-install) · [MCP reference](/agent/MCP) · [Features and limits](/concepts/features-and-limits)

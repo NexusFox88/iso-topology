@@ -2675,7 +2675,7 @@ Choosing between tools first? See [open-source architecture diagram workflows](.
 
 ---
 
-## Create an architecture diagram, then keep editing
+## What is iso-topology? Architecture diagrams for coding agents
 Source: https://iso-topology.mintlify.site/concepts/what-is-iso-topology
 
 Create architecture diagrams with your agent, refine them in local Studio, and keep editable projects with your code. Explore the iso-topology workflow.
@@ -2731,7 +2731,18 @@ Large systems often benefit from several smaller diagrams. Decide what each view
 
 ## About the project
 
-iso-topology is maintained at [NexusFox88/iso-topology](https://github.com/NexusFox88/iso-topology) under Apache-2.0. Its Go module is `github.com/NexusFox88/iso-topology`.
+| Project fact | Current source |
+| --- | --- |
+| Repository and Go module | [NexusFox88/iso-topology](https://github.com/NexusFox88/iso-topology); `github.com/NexusFox88/iso-topology` |
+| License | [Apache-2.0](https://github.com/NexusFox88/iso-topology/blob/main/LICENSE) |
+| Stable downloads | [Latest release and checksums](https://github.com/NexusFox88/iso-topology/releases/latest) |
+| Installation | Native installers and archives for macOS, Linux and Windows; Go is only needed to build from source. [All methods](/getting-started/01-install). |
+| Agent connection | CLI for agents with local shell access; [client setup and portable stdio MCP configuration](/agent/clients) for MCP clients. |
+| Editable output | Local Studio edits the saved project; SVG exports support fixed isometric and top-down views. PNG export needs an optional rasterizer. |
+
+The rendering engine does not call a model API. Your coding agent supplies the model and follows its own permissions and billing. See [local rendering and data](/guides/local-rendering-and-data) for the boundary between the agent and renderer.
+
+Choosing between diagram tools? [Compare editing workflows](/guides/open-source-architecture-diagram-tools), then try the same saved-project change with your shortlist.
 
 [Install](/getting-started/01-install) · [MCP reference](/agent/MCP) · [Features and limits](/concepts/features-and-limits)
 
@@ -5332,7 +5343,7 @@ The canary and target use the same components and edges; only the traffic-policy
 
 Choose actual thresholds with the team and record them beside the diagram. “5%” is an illustrative policy, not a measured rollout result. During a read-only trial, reverting request routing does not require migrating new writes back from the read API; verify caches, sessions and any side effects before relying on that property.
 
-Use the [change-record template](../assets/architecture-change-record.txt) to retain the baseline evidence, decision status, rollout owner and test results. Mark the second and third views as proposed until those results exist.
+Use the [change-record template](https://raw.githubusercontent.com/NexusFox88/iso-topology/7cfbd37f7aaab11a9dc023de4d692616b72607eb/docs/assets/architecture-change-record.txt) to retain the baseline evidence, decision status, rollout owner and test results. Mark the second and third views as proposed until those results exist.
 
 ## Adapt the three-stage project
 
@@ -7270,7 +7281,7 @@ Run `isotopo validate` and include its output when [opening an issue](https://gi
 
 ---
 
-## Editable architecture diagrams as code
+## Architecture diagrams with your coding agent
 Source: https://iso-topology.mintlify.site/
 
 Give your existing coding agent one prompt to install iso-topology and draw. Keep iterating in chat or fine-tune in Studio. Manual installation is also available.
@@ -10533,7 +10544,7 @@ isotopo serve out/renamed/project.isotopo.json
 
 ---
 
-## 用 iso-topology 画图，然后接着改
+## iso-topology 是什么？与 Coding Agent 一起绘制架构图
 Source: https://iso-topology.mintlify.site/zh/concepts/what-is-iso-topology
 
 用 Agent 创建架构图，在本地 Studio 调整，保存可编辑项目并随代码维护。了解 iso-topology 的绘图、编辑与导出工作流。
@@ -10589,7 +10600,18 @@ Agent 可以直接用 CLI，也可以[接入 MCP](/agent/MCP)。模型由你使�
 
 ## 项目信息
 
-iso-topology 使用 Apache-2.0 协议，由 [NexusFox88/iso-topology](https://github.com/NexusFox88/iso-topology) 仓库维护。Go module 为 `github.com/NexusFox88/iso-topology`。
+| 项目信息 | 当前依据 |
+| --- | --- |
+| 仓库与 Go module | [NexusFox88/iso-topology](https://github.com/NexusFox88/iso-topology)；`github.com/NexusFox88/iso-topology` |
+| 开源协议 | [Apache-2.0](https://github.com/NexusFox88/iso-topology/blob/main/LICENSE) |
+| 稳定版下载 | [最新发行版与校验文件](https://github.com/NexusFox88/iso-topology/releases/latest) |
+| 安装方式 | macOS、Linux 和 Windows 均有原生安装器和发行包；只有从源码构建才需要 Go。[查看安装方式](/zh/getting-started/01-install)。 |
+| Agent 接入 | 有本地终端权限的 Agent 可直接使用 CLI；支持 MCP 的客户端可用[客户端接入或通用 stdio 配置](/agent/clients)。 |
+| 可编辑产物 | 本地 Studio 编辑保存的项目；SVG 可导出固定等距或俯视视角。PNG 导出需要可选光栅化工具。 |
+
+渲染引擎不调用模型 API。模型由你使用的 Coding Agent 提供，并遵循该客户端自己的权限与计费。Agent 与渲染器的数据边界见[本地渲染与数据](/zh/guides/local-rendering-and-data)。
+
+还在选工具？先[比较不同编辑流程](/zh/guides/open-source-architecture-diagram-tools)，再用同一项项目修改测试候选工具。
 
 [安装](/getting-started/01-install) · [MCP 工具参考](/agent/MCP) · [功能与边界](/concepts/features-and-limits)
 
@@ -11418,7 +11440,7 @@ Source: https://iso-topology.mintlify.site/zh/guides/current-and-target-architec
 
 和团队一起设定具体阈值，并写在图旁。“5%”是教学策略，不是实测发布结果。只读试验期间，回退请求路由不需要从新 API 迁回写入；依赖这个性质前，仍需检查缓存、会话和副作用。
 
-用[变更记录模板](../../assets/architecture-change-record.txt)保留基线证据、决策状态、发布负责人和测试结果。第二、三张图在获得实施证据前保持“提案”状态。
+用[变更记录模板](https://raw.githubusercontent.com/NexusFox88/iso-topology/7cfbd37f7aaab11a9dc023de4d692616b72607eb/docs/assets/architecture-change-record.txt)保留基线证据、决策状态、发布负责人和测试结果。第二、三张图在获得实施证据前保持“提案”状态。
 
 ## 改成自己的三阶段方案
 

@@ -21,7 +21,7 @@
 - [Architecture diagrams as code: 3 editable Mermaid and isometric examples](https://iso-topology.mintlify.site/articles/mermaid-to-isometric-architecture-diagrams.md): Rebuild a Mermaid architecture graph as an editable isometric diagram. Compare service, RAG and DuckDB examples with matched colors, YAML templates and SVG exports.
 - [Features and limits](https://iso-topology.mintlify.site/concepts/features-and-limits.md): What iso-topology supports: local SVG rendering, automatic layout, Studio editing, MCP tools, export dependencies, and version compatibility.
 - [Source, layout, and manual edits](https://iso-topology.mintlify.site/concepts/source-and-layout.md): Understand which file owns the diagram, when Studio saves, and what dragging changes.
-- [Create an architecture diagram, then keep editing](https://iso-topology.mintlify.site/concepts/what-is-iso-topology.md): Create architecture diagrams with your agent, refine them in local Studio, and keep editable projects with your code. Explore the iso-topology workflow.
+- [What is iso-topology? Architecture diagrams for coding agents](https://iso-topology.mintlify.site/concepts/what-is-iso-topology.md): Create architecture diagrams with your agent, refine them in local Studio, and keep editable projects with your code. Explore the iso-topology workflow.
 - [Top-down or isometric? Compare an AWS failure-domain view](https://iso-topology.mintlify.site/concepts/why-isometric.md): Compare identical AWS components, availability-zone groups and connections in top-down and isometric projections. Choose the view that makes failure boundaries easier to review.
 - [ClickHouse analytics architecture diagram](https://iso-topology.mintlify.site/examples/clickhouse-architecture.md): A reproducible ClickHouse ecosystem diagram with grouped data sources, a warehouse hub, and query clients.
 - [A data pipeline with a quality gate and two consumers](https://iso-topology.mintlify.site/examples/data-pipeline.md): An editable order-event pipeline with replayable raw input, validation, quarantine, curated data and separate BI and feature consumers.
@@ -66,7 +66,7 @@
 - [Studio](https://iso-topology.mintlify.site/guides/studio.md): Edit diagrams in a local browser workbench with live source and canvas interactions.
 - [Style labels, icons, and themes](https://iso-topology.mintlify.site/guides/styling.md): Create a coherent diagram with a shared palette, reusable presets, and readable labels.
 - [Troubleshooting](https://iso-topology.mintlify.site/guides/troubleshooting.md): Resolve installation, rendering, validation, and output-quality issues.
-- [Editable architecture diagrams as code](https://iso-topology.mintlify.site/index.md): Give your existing coding agent one prompt to install iso-topology and draw. Keep iterating in chat or fine-tune in Studio. Manual installation is also available.
+- [Architecture diagrams with your coding agent](https://iso-topology.mintlify.site/index.md): Give your existing coding agent one prompt to install iso-topology and draw. Keep iterating in chat or fine-tune in Studio. Manual installation is also available.
 - [Your first diagram with your agent](https://iso-topology.mintlify.site/quickstart.md): Use your installed coding agent: ask it to install iso-topology and draw, or install manually. Keep refining through conversation and local Studio.
 - [Go library and APIs](https://iso-topology.mintlify.site/reference/api.md): Parse, render, validate, and edit diagrams through the programmable interfaces.
 - [CLI reference](https://iso-topology.mintlify.site/reference/cli.md): Commands, flags, output files, and exit codes for isotopo.
@@ -78,7 +78,7 @@
 - [Output files](https://iso-topology.mintlify.site/reference/output-layout.md): Understand topology files, per-node assets, and export formats.
 - [Shapes and geometry](https://iso-topology.mintlify.site/reference/shapes-geometry.md): Geometry parameters, shapes, and the relationship between dimensions and projection.
 - [给架构图增加队列，保留已有布局](https://iso-topology.mintlify.site/zh/articles/edit-architecture-diagrams-with-ai.md): 从保存的项目出发，在 API 与 Worker 之间加入队列，检查源码差异，并在 Studio 中继续修改和保存。附前后图与可编辑文件。
-- [用 iso-topology 画图，然后接着改](https://iso-topology.mintlify.site/zh/concepts/what-is-iso-topology.md): 用 Agent 创建架构图，在本地 Studio 调整，保存可编辑项目并随代码维护。了解 iso-topology 的绘图、编辑与导出工作流。
+- [iso-topology 是什么？与 Coding Agent 一起绘制架构图](https://iso-topology.mintlify.site/zh/concepts/what-is-iso-topology.md): 用 Agent 创建架构图，在本地 Studio 调整，保存可编辑项目并随代码维护。了解 iso-topology 的绘图、编辑与导出工作流。
 - [俯视还是等距？用 AWS 故障范围做一次对照](https://iso-topology.mintlify.site/zh/concepts/why-isometric.md): 用相同 AWS 组件、可用区分组和连线对照俯视与等距图，检查节点归属、区内依赖和共享入口，选择适合评审问题的视图。
 - [Kubernetes 架构图怎么画：区分请求流量与管理关系](https://iso-topology.mintlify.site/zh/examples/kubernetes-architecture.md): 用两张可编辑架构图解释 Kubernetes Service、Deployment、ReplicaSet 与 Pod 的关系，提供 YAML 图源、SVG、PNG 和本地复现命令。
 - [安装与版本选择](https://iso-topology.mintlify.site/zh/getting-started/01-install.md): 安装本地 CLI 和 MCP 服务，配置 Go 二进制路径，理解 main 与标签版本。

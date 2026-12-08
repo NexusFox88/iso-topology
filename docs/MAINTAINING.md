@@ -152,20 +152,21 @@ tools to distinguish a crawl issue from a page that has not yet been indexed.
 
 ### Core landing pages and indexing acceptance
 
-Keep the homepage, Quickstart, AI revision guide, layout-preservation guide and
-Mermaid comparison connected through descriptive links in their page bodies.
+Keep the homepage, Quickstart, product overview, tool-selection guide, AWS
+walkthrough, AI revision guides, layout-preservation guide and Mermaid comparison
+connected through descriptive links in their page bodies.
 `CORE_PAGE_LINKS` in `tools/seo_audit.py` records these user journeys. The
 published audit requires their navigation entries, server-rendered article text,
 and ordinary followable `<a href>` links inside Mintlify's `#content` wrapper.
 Sidebar links and script payloads do not satisfy that check. Reassess the wrapper
 if the hosting markup changes; do not weaken the check to count the whole shell.
 
-After deployment, inspect these five canonical URLs in Google Search Console.
+After deployment, inspect changed core canonical URLs in Google Search Console.
 Record the inspection time, indexed status, last crawl, crawl/index permissions,
 fetch result and selected canonical. A successful live test establishes current
 fetchability, not inclusion in the index. Submit one indexing request per changed
 core URL and record the actual response, including quota or verification blocks.
-Verify that the canonical sitemap was read successfully and contains all five;
+Verify that the canonical sitemap was read successfully and contains the core URLs;
 resubmit it when its contents change. Keep dated observations under ignored
 `tmp/`, rather than publishing transient analytics as product documentation.
 
@@ -295,6 +296,13 @@ gates. Follow its README to rebuild and review 320/576/1600px exports before
 updating provenance. Keep the D2 example in the article identical to its source.
 
 ### Editable comparison downloads
+
+Mintlify also returned 404 for `assets/architecture-change-record.txt`. Both
+language versions link to the byte-verified file at its immutable repository
+revision, and `docs.json` redirects the former asset URL. Check both the article
+download and the legacy URL after deployment; a local file's existence does not
+prove the host serves its extension. The published download audit verifies the
+linked bytes against the source file.
 
 `python3 tools/check_editable_comparison_projects.py --write` rebuilds the three `.isotopo.json` downloads from the reviewed comparison YAML. The docs gate runs it without `--write`, checks exact SVG replay, and exercises a source rename followed by reopen. Keep these downloads distinct from the immutable historical comparison evidence.
 
