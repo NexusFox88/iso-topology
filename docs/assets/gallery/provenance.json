@@ -66,7 +66,7 @@
     "id": "microservices",
     "source": "docs/assets/cases/microservices-pop.json",
     "template": "/assets/gallery/microservices.yaml",
-    "source_sha256": "01b9663fa51b0a1add876ab852953d6a9ccc8950f68996d377df256f7cb9123c",
+    "source_sha256": "8d192f2be7c481baf26eea02bba15e454ba1e33de3f706eea0ea86790a4277c4",
     "image": "/assets/cases/microservices-pop.png",
     "svg": "/assets/cases/microservices-pop.svg",
     "page": "/examples/microservices"

@@ -243,7 +243,7 @@ nodes:
             - from: user
               to: api
               arrow: triangle
-              routing: orthogonal
+              routing: straight
               stroke:
                 color: '#282435'
                 width: 4.5

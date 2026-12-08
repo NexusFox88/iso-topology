@@ -411,10 +411,10 @@
   },
   {
     "source": "docs/assets/cases/microservices-pop.json",
-    "source_sha256": "01b9663fa51b0a1add876ab852953d6a9ccc8950f68996d377df256f7cb9123c",
+    "source_sha256": "8d192f2be7c481baf26eea02bba15e454ba1e33de3f706eea0ea86790a4277c4",
     "files_sha256": {
-      "docs/assets/cases/microservices-pop.png": "852a7369aae033db854fda00e85c147d11b8ca110dad3e6e384177faac26a585",
-      "docs/assets/cases/microservices-pop.svg": "e67d3763d814b29b223a5f5b6afd40f3d58dfd5d52fa20acc55fbcc48f9e1f7f"
+      "docs/assets/cases/microservices-pop.png": "2c817947ed0b6fbdfeb1a243013e86e5e076a2d498305b1499e8cd5e87a18136",
+      "docs/assets/cases/microservices-pop.svg": "31003b210658fc53293f2f0731db5730bccc9bfe95a0483a923aa009bfbd1b42"
     },
     "connectors": 6
   },
