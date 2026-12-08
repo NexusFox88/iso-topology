@@ -58,6 +58,8 @@ Then open the saved project in Studio:
 isotopo studio path/to/project.isotopo.json
 ```
 
+This command assumes native or global npm installation. If your agent used npx, use the full launch command it returns, or follow manual installation below.
+
 ![Studio with a diagram, editable source, and local save status](docs/assets/studio.png)
 
 Open the local URL printed in your terminal. Move nodes, rename components and adjust connections. Wait for the save confirmation, then ask your agent to read the saved project before making another change. Export a fresh SVG when you are ready to share it.

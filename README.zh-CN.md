@@ -58,6 +58,8 @@ https://iso-topology.mintlify.site/zh/getting-started/01-install
 isotopo studio path/to/project.isotopo.json
 ```
 
+此命令适用于原生或 npm 全局安装；若 Agent 使用 npx，请使用它返回的完整启动命令，或参照下方手动安装。
+
 ![Studio 中的架构图、可编辑源码和本地保存状态](docs/assets/studio.png)
 
 打开终端打印的本地 URL。移动节点、修改名称、调整连线，等待保存确认。让 Agent 接手时，先请它读取刚保存的项目；准备分享时，再导出最新的 SVG。
