@@ -7281,7 +7281,7 @@ Give your existing coding agent one prompt to install iso-topology and draw. Kee
       <p className="iso-eyebrow"><span className="iso-live-dot" aria-hidden="true"></span>OPEN SOURCE / BUILT FOR YOUR AGENT</p>
       <h1 id="iso-home-title">Architecture.<br /><em>With dimension.</em></h1>
       <p className="iso-description">Describe your system to your coding agent. Get an editable 2.5D diagram, then shape it together in chat or Studio.</p>
-      <div className="iso-actions"><a className="iso-primary" href="#start-with-your-agent">Draw your first system<span aria-hidden="true">↗</span></a><a className="iso-secondary" href="/gallery">Explore the gallery<span aria-hidden="true">→</span></a></div>
+      <div className="iso-actions"><a className="iso-primary" href="#start-with-your-agent">Start drawing<span aria-hidden="true">↗</span></a><a className="iso-secondary" href="/gallery">Explore the gallery<span aria-hidden="true">→</span></a></div>
       <p className="iso-front-manual"><a href="/quickstart#first-time-install-iso-topology">Prefer the CLI? Install manually <span aria-hidden="true">↗</span></a></p>
     </div>
     <div className="iso-front-art" role="group" aria-label="Rendered architecture example">
@@ -11926,7 +11926,7 @@ Source: https://iso-topology.mintlify.site/zh
       <p className="iso-eyebrow"><span className="iso-live-dot" aria-hidden="true"></span>开源 / 与你的 Agent 一起绘图</p>
       <h1 id="iso-home-title">让架构<br /><em>有形、有层次。</em></h1>
       <p className="iso-description">向 Coding Agent 描述你的系统，得到可编辑的 2.5D 架构图。在对话中继续修改，也能在 Studio 亲手调整。</p>
-      <div className="iso-actions"><a className="iso-primary" href="#start-with-your-agent">画出你的第一个系统<span aria-hidden="true">↗</span></a><a className="iso-secondary" href="/gallery">浏览精选案例<span aria-hidden="true">→</span></a></div>
+      <div className="iso-actions"><a className="iso-primary" href="#start-with-your-agent">开始绘图<span aria-hidden="true">↗</span></a><a className="iso-secondary" href="/gallery">浏览精选案例<span aria-hidden="true">→</span></a></div>
       <p className="iso-front-manual"><a href="/zh/quickstart#first-time-install-iso-topology">习惯命令行？手动安装 <span aria-hidden="true">↗</span></a></p>
     </div>
     <div className="iso-front-art" role="group" aria-label="Rendered architecture example">
