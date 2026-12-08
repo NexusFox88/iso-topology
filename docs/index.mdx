@@ -5,22 +5,38 @@ description: "Give your existing coding agent one prompt to install iso-topology
 mode: "custom"
 ---
 
-<div className="iso-home" data-home-path="/" lang="en">
-  <section className="iso-hero" aria-labelledby="iso-home-title">
-    <div className="iso-hero-copy">
-      <p className="iso-eyebrow">OPEN-SOURCE ARCHITECTURE DIAGRAMS / APACHE-2.0</p>
-      <h1 id="iso-home-title">Describe your system.<br />Let your agent draw it.</h1>
-      <p className="iso-description">Give your coding agent one prompt. It installs iso-topology, draws your architecture, and saves a project. Keep iterating in chat, or fine-tune in Studio.</p>
-      <div className="iso-actions"><a className="iso-primary" href="#start-with-your-agent">Get the install-and-draw prompt<span aria-hidden="true">↗</span></a><a className="iso-secondary" href="/quickstart#first-time-install-iso-topology">Install manually<span aria-hidden="true">→</span></a></div>
-      <p className="iso-proof">Your existing agent. Local rendering. An editable project.</p>
+<div className="iso-home iso-showroom" data-home-path="/" lang="en">
+  <section className="iso-front-hero" aria-labelledby="iso-home-title">
+    <div className="iso-front-copy">
+      <p className="iso-eyebrow"><span className="iso-live-dot" aria-hidden="true"></span>OPEN SOURCE / BUILT FOR YOUR AGENT</p>
+      <h1 id="iso-home-title">Architecture.<br /><em>With dimension.</em></h1>
+      <p className="iso-description">Describe your system to your coding agent. Get an editable 2.5D diagram, then shape it together in chat or Studio.</p>
+      <div className="iso-actions"><a className="iso-primary" href="#start-with-your-agent">Start drawing<span aria-hidden="true">↗</span></a><a className="iso-secondary" href="/gallery">Explore the gallery<span aria-hidden="true">→</span></a></div>
+      <p className="iso-front-manual"><a href="/quickstart#first-time-install-iso-topology">Prefer the CLI? Install manually <span aria-hidden="true">↗</span></a></p>
     </div>
-    <div className="iso-hero-figure" role="group" aria-label="Architecture example">
-
-      <div className="iso-figure-canvas"><img src="/assets/product-workflow.svg" alt="Illustrative job pipeline: API sends work to Queue, Worker processes it and stores Results" width="720" height="460" fetchPriority="high" /></div>
-      <div className="iso-figure-caption"><span>product-workflow.yaml</span><a href="/assets/product-workflow.yaml">Download source ↓</a></div>
+    <div className="iso-front-art" role="group" aria-label="Rendered architecture example">
+      <a href="/examples/rag-pipeline" aria-label="Explore the editable glass RAG architecture"><img src="/assets/cases/rag-glass.svg" alt="Glass-like cyan and rose platforms separate document indexing from the answer path, connected through a vector index" width="1600" height="995" fetchPriority="high" /></a>
+      <div className="iso-front-caption"><span>01 / KNOWLEDGE ASSISTANT<small>Glass surfaces · Two connected flows</small></span><a href="/assets/gallery/rag-two-paths.yaml">Editable source <span aria-hidden="true">↓</span></a></div>
+    </div>
+    <div className="iso-front-foot"><span>Rendered with iso-topology. Yours to edit.</span><span>CLI <i>/</i> MCP <i>/</i> Studio</span><span>Apache-2.0 <i>·</i> Local rendering</span></div>
+  </section>
+  <section className="iso-showcase" aria-labelledby="iso-examples-title">
+    <div className="iso-showcase-heading"><div><p className="iso-eyebrow">DIFFERENT SYSTEMS. DIFFERENT STORIES.</p><h2 id="iso-examples-title">Find your visual language.</h2></div><a className="iso-text-link" href="/gallery">Explore all 15 cases <span aria-hidden="true">↗</span></a></div>
+    <div className="iso-showcase-grid">
+      <div className="iso-feature-work iso-work-bold">
+        <a className="iso-work-art" href="/examples/microservices" aria-label="Explore asynchronous report generation"><img src="/assets/cases/report-generation.svg" alt="A coral PDF builder surrounded by a yellow job queue, blue source data, green job records and paper-like report files" loading="lazy" width="1600" height="1125" /></a>
+        <div className="iso-work-info"><span className="iso-work-number">02 / BOLD & GRAPHIC</span><h3><a href="/examples/microservices">Make the handoffs visible. <span aria-hidden="true">↗</span></a></h3><p>A background report, from queued work to a file ready to download.</p><div className="iso-work-links"><a href="/examples/microservices">Explore the system →</a><a href="/guides/start-from-gallery#microservices">Make it yours ↗</a></div></div>
+      </div>
+      <div className="iso-feature-work iso-work-models">
+        <div className="iso-model-pair"><a href="/examples/star-schema" aria-label="Explore the isometric star schema"><img src="/assets/cases/star-schema.svg" alt="Isometric star schema: one fact table, four direct dimensions" loading="lazy" width="1600" height="1067" /><span>Star schema ↗</span></a><a href="/examples/snowflake-schema" aria-label="Explore the isometric snowflake schema"><img src="/assets/cases/snowflake-schema.svg" alt="Isometric snowflake schema with normalized dimension branches" loading="lazy" width="1600" height="1067" /><span>Snowflake schema ↗</span></a></div>
+        <div className="iso-work-info"><span className="iso-work-number">03 / STRUCTURE & SPACE</span><h3>Give relationships room.</h3><p>The same sales facts. Two ways to organize the dimensions.</p></div>
+      </div>
+      <div className="iso-feature-work iso-work-cloud">
+        <a className="iso-work-art" href="/concepts/why-isometric" aria-label="Explore AWS failure domains"><img src="/assets/cases/aws-failure-domains.svg" alt="AWS architecture separates checkout and pricing into two availability-zone platforms" loading="lazy" width="1600" height="1000" /></a>
+        <div className="iso-work-info"><span className="iso-work-number">04 / CLOUD & BOUNDARIES</span><h3><a href="/concepts/why-isometric">See where things belong. <span aria-hidden="true">↗</span></a></h3><p>Two availability zones. Clear ownership and local dependencies.</p></div>
+      </div>
     </div>
   </section>
-  <div className="iso-format-strip"><span>ONE PROMPT → INSTALL & DRAW → REFINE</span><span>Natural language <span aria-hidden="true">/</span> Saved project</span><span className="iso-strip-end">Local rendering · Isometric & top-down</span></div>
   <section id="start-with-your-agent" className="iso-section iso-start" aria-labelledby="iso-start-title">
     <div className="iso-start-copy"><p className="iso-eyebrow">START HERE</p><h2 id="iso-start-title">Send this to your agent.</h2><p>Start in a local project and replace the architecture with your own. Your agent needs access to local commands and files.</p><div className="iso-start-links"><a href="/quickstart#first-time-install-iso-topology">Install and connect manually →</a><a href="/quickstart">Complete quickstart →</a></div></div>
     <div className="iso-start-prompt">
@@ -39,27 +55,19 @@ link I can open. Do not stop at installation instructions or source code.
       <p className="iso-proof">Get an image you can open and an editable project. No YAML to write. Follow your client’s normal local-tool approvals.</p>
     </div>
   </section>
-  <section className="iso-section" aria-labelledby="iso-workflow-title">
-    <div className="iso-section-heading"><p className="iso-eyebrow">WORKFLOW</p><h2 id="iso-workflow-title">See it. Change it. Keep going.</h2><p>Conversation and hands-on editing share the same project.</p></div>
+  <section className="iso-section iso-making" aria-labelledby="iso-workflow-title">
+    <div className="iso-section-heading"><p className="iso-eyebrow">THE NEXT REVISION</p><h2 id="iso-workflow-title">A diagram you can keep working on.</h2></div>
     <div className="iso-workflow-grid">
-    <a className="iso-workflow-item" href="#start-with-your-agent"><span className="iso-index">01</span><h3>Install and see the diagram</h3><p>One request asks your agent to install the tool, draw, and inspect the result. You get an image and an editable project.</p><span className="iso-text-link">Get the prompt <span aria-hidden="true">↗</span></span></a>
-    <a className="iso-workflow-item" href="/quickstart#keep-refining-through-conversation"><span className="iso-index">02</span><h3>Keep the conversation going</h3><p>“Add an answer cache. Keep the existing components.” Your agent reads the saved project and updates the same diagram.</p><span className="iso-text-link">Make the next change <span aria-hidden="true">↗</span></span></a>
-    <a className="iso-workflow-item" href="/quickstart#fine-tune-in-studio"><span className="iso-index">03</span><h3>Fine-tune in Studio</h3><p>“Open this diagram in local Studio.” Move nodes, edit names, and adjust connections. Save, then have your agent continue from your edits.</p><span className="iso-text-link">Open Studio <span aria-hidden="true">↗</span></span></a>
+      <a className="iso-workflow-item" href="#start-with-your-agent"><span className="iso-index">01</span><h3>Describe the system</h3><p>Your agent installs the tool, draws the architecture and saves an editable project.</p><span className="iso-text-link">Start with a prompt ↗</span></a>
+      <a className="iso-workflow-item" href="/quickstart#keep-refining-through-conversation"><span className="iso-index">02</span><h3>Make the next change</h3><p>“Add a cache. Keep the existing layout.” Continue from the saved project.</p><span className="iso-text-link">Continue in chat ↗</span></a>
+      <a className="iso-workflow-item" href="/quickstart#fine-tune-in-studio"><span className="iso-index">03</span><h3>Get hands-on</h3><p>Open local Studio to move nodes and refine connections. Save, then hand it back to your agent.</p><span className="iso-text-link">Meet Studio ↗</span></a>
     </div>
   </section>
-  <section className="iso-section" aria-labelledby="iso-examples-title">
-    <div className="iso-section-heading iso-section-heading-row"><div><p className="iso-eyebrow">EXAMPLES</p><h2 id="iso-examples-title">Familiar systems. Editable starting points.</h2></div><a className="iso-text-link" href="/gallery">All examples →</a></div>
-    <div className="iso-examples">
-    <a className="iso-example" href="/examples/microservices"><div className="iso-example-image"><img src="/assets/microservice.svg" alt="Microservices: Gateway, services & storage" loading="lazy" /></div><div><h3>Microservices<span aria-hidden="true">↗</span></h3><p>Gateway, services & storage</p></div></a>
-    <a className="iso-example" href="/examples/rag-pipeline"><div className="iso-example-image"><img src="/assets/rag-pipeline.svg" alt="RAG pipeline: Indexing, retrieval & vectors" loading="lazy" /></div><div><h3>RAG pipeline<span aria-hidden="true">↗</span></h3><p>Indexing, retrieval & vectors</p></div></a>
-    <a className="iso-example" href="/examples/kubernetes-architecture"><div className="iso-example-image"><img src="/assets/kubernetes-request.svg" alt="Kubernetes: Request paths & ownership" loading="lazy" /></div><div><h3>Kubernetes<span aria-hidden="true">↗</span></h3><p>Request paths & ownership</p></div></a>
-    </div>
+  <section className="iso-home-paths" aria-label="More ways to use iso-topology">
+    <a href="/articles/mermaid-to-isometric-architecture-diagrams"><span>01</span><strong>From Mermaid to another perspective</strong><small>Compare the same systems</small><b aria-hidden="true">↗</b></a>
+    <a href="/getting-started/05-publishing"><span>02</span><strong>Give your README a system map</strong><small>Export and keep it with your code</small><b aria-hidden="true">↗</b></a>
+    <a href="/agent/workflow"><span>03</span><strong>Connect your agent</strong><small>CLI / MCP / saved projects</small><b aria-hidden="true">↗</b></a>
   </section>
-  <section className="iso-reference"><div><p className="iso-eyebrow">FOR YOUR NEXT README</p><h2>Give your code a map.</h2><p>Ask your agent for a diagram of your project. Keep the SVG in your README and the editable project beside your code.</p></div><div className="iso-reference-links"><a href="/getting-started/05-publishing">Create a README diagram <span>↗</span></a></div></section>
-  <section className="iso-reference"><div><p className="iso-eyebrow">New to iso-topology?</p><h2>Your app, explained.</h2><p>Describe the system once, see the result, and keep improving the same diagram.</p></div><div className="iso-reference-links"><a href="/articles/architecture-diagram-from-text">Make your first system map <span>↗</span></a></div></section>
-  <section className="iso-reference"><div><p className="iso-eyebrow">Architecture field notes</p><h2>Choose how to tell the story.</h2><p>Compare the same architecture in Mermaid and an isometric view, or explore editable DuckDB, Databricks and Snowflake illustrations.</p></div><div className="iso-reference-links"><a href="/articles/mermaid-to-isometric-architecture-diagrams">Mermaid to isometric: three examples <span>↗</span></a><a href="/articles/editable-data-architecture">Explore data architecture illustrations <span>↗</span></a></div></section>
-  <section className="iso-reference"><div><p className="iso-eyebrow">MAKE THE NEXT EDIT</p><h2>Keep the work you already did.</h2><p>Create a small service diagram with your agent, then add a cache without losing the source or your manual placement.</p></div><div className="iso-reference-links"><a href="/guides/ai-architecture-diagram-workflow">Create and revise a diagram <span>↗</span></a><a href="/guides/preserve-diagram-layout">Keep your layout <span>↗</span></a></div></section>
-  <section className="iso-reference"><div><p className="iso-eyebrow">CLI & MCP</p><h2>Discover. Inspect. Revise.</h2><p>Schemas, located diagnostics and source-editing tools give agents a clear contract to work with.</p></div><div className="iso-reference-links"><a href="/agent/workflow">Agent workflow <span>↗</span></a><a href="/agent/MCP">MCP tool contracts <span>↗</span></a><a href="/llms.txt">Documentation index / llms.txt <span>↗</span></a></div></section>
   <div className="iso-home-footer" role="contentinfo"><p>iso-topology <span>Apache-2.0</span></p><nav aria-label="Product resources"><a href="/concepts/what-is-iso-topology">What is iso-topology?</a><a href="/guides/agent-isometric-cloud-architecture">Draw an AWS architecture</a><a href="/getting-started/01-install">Install Studio & CLI</a><a href="/guides/open-source-architecture-diagram-tools">Compare tools</a><a href="/guides/architecture-diagrams-from-code">From code to diagrams</a><a href="/guides/local-rendering-and-data">Local rendering & data</a><a href="https://github.com/NexusFox88/iso-topology">GitHub ↗</a></nav><p className="iso-limits">SVG renders locally; PNG snapshots need an external rasterizer. Studio is a local editor. <a href="/concepts/features-and-limits">Features & limits →</a></p></div>
 </div>
 

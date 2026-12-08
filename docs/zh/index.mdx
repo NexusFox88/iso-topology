@@ -5,22 +5,38 @@ description: "给已有 Coding Agent 一段提示词，完成 iso-topology 安�
 mode: "custom"
 ---
 
-<div className="iso-home" data-home-path="/zh" lang="zh">
-  <section className="iso-hero" aria-labelledby="iso-home-title">
-    <div className="iso-hero-copy">
-      <p className="iso-eyebrow">开源架构图工具 / APACHE-2.0</p>
-      <h1 id="iso-home-title">说出你的架构，<br />让 Agent 画出来。</h1>
-      <p className="iso-description">把一段提示词交给现有 Coding Agent，它完成安装、绘图并保存项目。之后继续对话修改，或在 Studio 中亲手微调。</p>
-      <div className="iso-actions"><a className="iso-primary" href="#start-with-your-agent">获取安装出图提示词<span aria-hidden="true">↗</span></a><a className="iso-secondary" href="/zh/quickstart#first-time-install-iso-topology">手动安装<span aria-hidden="true">→</span></a></div>
-      <p className="iso-proof">沿用你的 Agent · 本地出图 · 项目可继续编辑</p>
+<div className="iso-home iso-showroom" data-home-path="/zh" lang="zh">
+  <section className="iso-front-hero" aria-labelledby="iso-home-title">
+    <div className="iso-front-copy">
+      <p className="iso-eyebrow"><span className="iso-live-dot" aria-hidden="true"></span>开源 / 与你的 Agent 一起绘图</p>
+      <h1 id="iso-home-title">让架构<br /><em>有形、有层次。</em></h1>
+      <p className="iso-description">向 Coding Agent 描述你的系统，得到可编辑的 2.5D 架构图。在对话中继续修改，也能在 Studio 亲手调整。</p>
+      <div className="iso-actions"><a className="iso-primary" href="#start-with-your-agent">开始绘图<span aria-hidden="true">↗</span></a><a className="iso-secondary" href="/gallery">浏览精选案例<span aria-hidden="true">→</span></a></div>
+      <p className="iso-front-manual"><a href="/zh/quickstart#first-time-install-iso-topology">习惯命令行？手动安装 <span aria-hidden="true">↗</span></a></p>
     </div>
-    <div className="iso-hero-figure" role="group" aria-label="Architecture example">
-
-      <div className="iso-figure-canvas"><img src="/assets/product-workflow.svg" alt="任务流水线示意：API 将任务交给 Queue，由 Worker 处理并写入 Results" width="720" height="460" fetchPriority="high" /></div>
-      <div className="iso-figure-caption"><span>product-workflow.yaml</span><a href="/assets/product-workflow.yaml">下载图源 ↓</a></div>
+    <div className="iso-front-art" role="group" aria-label="Rendered architecture example">
+      <a href="/examples/rag-pipeline" aria-label="查看可编辑的玻璃质感 RAG 架构"><img src="/assets/cases/rag-glass.svg" alt="青色与玫瑰色玻璃底座分别承载文档索引和问答路径，通过向量索引连接" width="1600" height="995" fetchPriority="high" /></a>
+      <div className="iso-front-caption"><span>01 / 知识库问答<small>玻璃质感 · 两条关联路径</small></span><a href="/assets/gallery/rag-two-paths.yaml">可编辑图源 <span aria-hidden="true">↓</span></a></div>
+    </div>
+    <div className="iso-front-foot"><span>由 iso-topology 渲染，交给你继续创作。</span><span>CLI <i>/</i> MCP <i>/</i> Studio</span><span>Apache-2.0 <i>·</i> 本地渲染</span></div>
+  </section>
+  <section className="iso-showcase" aria-labelledby="iso-examples-title">
+    <div className="iso-showcase-heading"><div><p className="iso-eyebrow">不同系统，各有表达。</p><h2 id="iso-examples-title">找到适合你的视觉语言。</h2></div><a className="iso-text-link" href="/gallery">查看全部 15 个案例 <span aria-hidden="true">↗</span></a></div>
+    <div className="iso-showcase-grid">
+      <div className="iso-feature-work iso-work-bold">
+        <a className="iso-work-art" href="/examples/microservices" aria-label="查看异步报表生成案例"><img src="/assets/cases/report-generation.svg" alt="珊瑚色 PDF 生成器连接黄色队列、蓝色数据源、绿色任务记录和纸张式报表文件" loading="lazy" width="1600" height="1125" /></a>
+        <div className="iso-work-info"><span className="iso-work-number">02 / 鲜明配色</span><h3><a href="/examples/microservices">把每一次交接画清楚。 <span aria-hidden="true">↗</span></a></h3><p>从排队的任务，到可下载的报表。</p><div className="iso-work-links"><a href="/examples/microservices">探索这个系统 →</a><a href="/guides/start-from-gallery#microservices">让 Agent 帮你改 ↗</a></div></div>
+      </div>
+      <div className="iso-feature-work iso-work-models">
+        <div className="iso-model-pair"><a href="/examples/star-schema" aria-label="查看等距星型模型"><img src="/assets/cases/star-schema.svg" alt="等距星型模型：一个事实表，四个直接维度" loading="lazy" width="1600" height="1067" /><span>Star schema ↗</span></a><a href="/examples/snowflake-schema" aria-label="查看等距雪花型模型"><img src="/assets/cases/snowflake-schema.svg" alt="等距雪花型模型，展示维度继续拆分的分支" loading="lazy" width="1600" height="1067" /><span>Snowflake schema ↗</span></a></div>
+        <div className="iso-work-info"><span className="iso-work-number">03 / 结构与空间</span><h3>让关系在空间中展开。</h3><p>同一份销售事实，两种组织维度的方式。</p></div>
+      </div>
+      <div className="iso-feature-work iso-work-cloud">
+        <a className="iso-work-art" href="/concepts/why-isometric" aria-label="查看 AWS 故障域案例"><img src="/assets/cases/aws-failure-domains.svg" alt="AWS 架构将 Checkout 与 Pricing 分别放在两个可用区底座上" loading="lazy" width="1600" height="1000" /></a>
+        <div className="iso-work-info"><span className="iso-work-number">04 / 云架构与边界</span><h3><a href="/concepts/why-isometric">看见组件的归属。 <span aria-hidden="true">↗</span></a></h3><p>两个可用区，清晰的归属与本区依赖。</p></div>
+      </div>
     </div>
   </section>
-  <div className="iso-format-strip"><span>一段提示词 → 安装出图 → 持续修改</span><span>自然语言 <span aria-hidden="true">/</span> 可编辑项目</span><span className="iso-strip-end">本地渲染 · 等距与俯视</span></div>
   <section id="start-with-your-agent" className="iso-section iso-start" aria-labelledby="iso-start-title">
     <div className="iso-start-copy"><p className="iso-eyebrow">从这里开始</p><h2 id="iso-start-title">把这段发给你的 Agent。</h2><p>在本地项目里开始，换成你自己的架构需求。Agent 需要能运行命令和保存文件。</p><div className="iso-start-links"><a href="/zh/quickstart#first-time-install-iso-topology">手动安装与接入 →</a><a href="/zh/quickstart">完整快速开始 →</a></div></div>
     <div className="iso-start-prompt">
@@ -36,23 +52,19 @@ mode: "custom"
       <p className="iso-proof">得到可打开的图片与可编辑项目，无需手写 YAML。按客户端提示允许本地操作即可。</p>
     </div>
   </section>
-  <section className="iso-section" aria-labelledby="iso-workflow-title">
-    <div className="iso-section-heading"><p className="iso-eyebrow">工作流</p><h2 id="iso-workflow-title">看到图，然后接着改。</h2><p>对话与手动编辑，共用同一个项目。</p></div>
+  <section className="iso-section iso-making" aria-labelledby="iso-workflow-title">
+    <div className="iso-section-heading"><p className="iso-eyebrow">接着修改</p><h2 id="iso-workflow-title">这张图，可以一直改下去。</h2></div>
     <div className="iso-workflow-grid">
-    <a className="iso-workflow-item" href="#start-with-your-agent"><span className="iso-index">01</span><h3>安装并看到图</h3><p>一段提示词，让 Agent 安装工具、绘图、检查结果。交付图片和可继续编辑的项目。</p><span className="iso-text-link">获取提示词 <span aria-hidden="true">↗</span></span></a>
-    <a className="iso-workflow-item" href="/zh/quickstart#继续对话修改"><span className="iso-index">02</span><h3>继续对话修改</h3><p>“加一个回答缓存，保留已有组件。”Agent 读取刚才的项目，更新同一张图。</p><span className="iso-text-link">继续迭代 <span aria-hidden="true">↗</span></span></a>
-    <a className="iso-workflow-item" href="/zh/quickstart#在-studio-中微调"><span className="iso-index">03</span><h3>在 Studio 中微调</h3><p>“在本地 Studio 打开这张图。”拖节点、改名称、调连线；保存后交回 Agent，沿着你的修改继续。</p><span className="iso-text-link">打开 Studio <span aria-hidden="true">↗</span></span></a>
+      <a className="iso-workflow-item" href="#start-with-your-agent"><span className="iso-index">01</span><h3>描述系统</h3><p>Agent 完成安装、绘图，并保存可编辑项目。</p><span className="iso-text-link">从一段提示词开始 ↗</span></a>
+      <a className="iso-workflow-item" href="/zh/quickstart#继续对话修改"><span className="iso-index">02</span><h3>提出下一处修改</h3><p>“加一个缓存，保留现有布局。”沿着保存的项目继续。</p><span className="iso-text-link">继续对话 ↗</span></a>
+      <a className="iso-workflow-item" href="/zh/quickstart#在-studio-中微调"><span className="iso-index">03</span><h3>亲手微调</h3><p>在本地 Studio 中移动节点、调整连线。保存后，交回 Agent 接着改。</p><span className="iso-text-link">了解 Studio ↗</span></a>
     </div>
   </section>
-  <section className="iso-section" aria-labelledby="iso-examples-title">
-    <div className="iso-section-heading iso-section-heading-row"><div><p className="iso-eyebrow">示例</p><h2 id="iso-examples-title">熟悉的架构，可编辑的起点。</h2></div><a className="iso-text-link" href="/gallery">全部案例 →</a></div>
-    <div className="iso-examples">
-    <a className="iso-example" href="/examples/microservices"><div className="iso-example-image"><img src="/assets/microservice.svg" alt="微服务: 网关、服务与存储" loading="lazy" /></div><div><h3>微服务<span aria-hidden="true">↗</span></h3><p>网关、服务与存储</p></div></a>
-    <a className="iso-example" href="/examples/rag-pipeline"><div className="iso-example-image"><img src="/assets/rag-pipeline.svg" alt="RAG 流水线: 索引、检索与向量数据库" loading="lazy" /></div><div><h3>RAG 流水线<span aria-hidden="true">↗</span></h3><p>索引、检索与向量数据库</p></div></a>
-    <a className="iso-example" href="/examples/kubernetes-architecture"><div className="iso-example-image"><img src="/assets/kubernetes-request.svg" alt="Kubernetes: 请求路径与资源归属" loading="lazy" /></div><div><h3>Kubernetes<span aria-hidden="true">↗</span></h3><p>请求路径与资源归属</p></div></a>
-    </div>
+  <section className="iso-home-paths" aria-label="更多使用方式">
+    <a href="/articles/mermaid-to-isometric-architecture-diagrams"><span>01</span><strong>给 Mermaid 换个视角</strong><small>对照同一套系统</small><b aria-hidden="true">↗</b></a>
+    <a href="/getting-started/05-publishing"><span>02</span><strong>给 README 一张系统地图</strong><small>导出图片，与代码一起维护</small><b aria-hidden="true">↗</b></a>
+    <a href="/agent/workflow"><span>03</span><strong>接入你的 Agent</strong><small>CLI / MCP / 可编辑项目</small><b aria-hidden="true">↗</b></a>
   </section>
-  <section className="iso-reference"><div><p className="iso-eyebrow">CLI 与 MCP</p><h2>Agent 能发现、检查，再修改。</h2><p>Schema、可定位诊断与源码编辑工具，让 Agent 在清晰的接口约定下工作。</p></div><div className="iso-reference-links"><a href="/agent/workflow">Agent 工作流 <span>↗</span></a><a href="/agent/MCP">MCP 工具 <span>↗</span></a><a href="/llms.txt">文档索引 / llms.txt <span>↗</span></a></div></section>
   <div className="iso-home-footer" role="contentinfo"><p>iso-topology <span>Apache-2.0</span></p><nav aria-label="产品资源"><a href="/zh/concepts/what-is-iso-topology">iso-topology 是什么？</a><a href="/zh/guides/agent-isometric-cloud-architecture">绘制 AWS 架构图</a><a href="/zh/quickstart#first-time-install-iso-topology">手动安装</a><a href="/getting-started/05-publishing#keep-a-readme-diagram-current-with-ci">随代码持续出图</a><a href="/zh/guides/open-source-architecture-diagram-tools">工具选型</a><a href="/zh/guides/architecture-diagrams-from-code">从代码到架构图</a><a href="/zh/guides/local-rendering-and-data">本地渲染与数据</a><a href="https://github.com/NexusFox88/iso-topology">GitHub ↗</a></nav><p className="iso-limits">SVG 在本地渲染；PNG 快照需要额外光栅化工具。Studio 为本地编辑器。 <a href="/concepts/features-and-limits">功能与边界 →</a></p></div>
 </div>
 
