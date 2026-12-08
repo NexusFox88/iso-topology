@@ -6,11 +6,18 @@ on:
       tag:
         type: string
         required: true
+      npm_registry:
+        type: boolean
+        default: false
   workflow_dispatch:
     inputs:
       tag:
         description: Published release to exercise
         required: true
+      npm_registry:
+        description: Also exercise the package from the public npm registry
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -64,3 +71,20 @@ jobs:
           npm install --prefix "$RUNNER_TEMP/npm-public" --ignore-scripts --no-audit --no-fund "https://github.com/NexusFox88/iso-topology/releases/download/$TAG/iso-topology-$version.tgz"
           package=$(node -p "require('./distribution/release.json').npmName")
           python distribution/smoke.py --cli node "$RUNNER_TEMP/npm-public/node_modules/$package/bin/isotopo.cjs" --mcp node "$RUNNER_TEMP/npm-public/node_modules/$package/bin/isotopo-mcp.cjs" --version "$version"
+      - name: Public npm CLI and default MCP executable
+        if: inputs.npm_registry
+        env:
+          TAG: ${{ inputs.tag }}
+          ISOTOPO_CACHE_DIR: ${{ runner.temp }}/registry-engine-cache
+          npm_config_cache: ${{ runner.temp }}/registry-npm-cache
+        shell: bash
+        run: |
+          python - <<'PY'
+          import json, os, subprocess, sys
+          version = os.environ['TAG'].removeprefix('v')
+          spec = json.load(open('distribution/release.json'))['npmName'] + '@' + version
+          npx = 'npx.cmd' if sys.platform == 'win32' else 'npx'
+          subprocess.run([sys.executable, 'distribution/smoke.py', '--version', version,
+              '--cli-json', json.dumps([npx, '--yes', '--package=' + spec, 'isotopo']),
+              '--mcp-json', json.dumps([npx, '--yes', spec])], check=True)
+          PY

@@ -1,5 +1,27 @@
 # iso-topology
 
+Describe an architecture to your coding agent, see an SVG, then keep editing the
+same project with the agent or in local Studio. This package starts the local
+MCP server by default; it also provides the explicit CLI commands below.
+
+## Connect your agent
+
+Use the version-pinned command and portable MCP configuration in the
+[MCP guide](https://iso-topology.mintlify.site/agent/MCP). The runtime is `npx`
+with arguments `--yes` and `@nexusfox88/iso-topology@<version>`.
+
+Ask your agent to draw your architecture, inspect the result, and return links
+to the SVG and editable `.isotopo.json` project. For the next change, ask it to
+read and edit that saved project. You do not need to write YAML.
+
+## Open Studio or use the CLI
+
+Select the CLI explicitly:
+
+```bash
+npx --yes --package=@nexusfox88/iso-topology isotopo studio
+```
+
 The official Node launcher for the native iso-topology engine. Node 20+ and
 `tar` (included in current macOS, Linux and Windows) are required. No Go toolchain
 or model API key is needed. This is a CLI/MCP launcher, not a JavaScript renderer.
@@ -9,6 +31,7 @@ or model API key is needed. This is a CLI/MCP launcher, not a JavaScript rendere
 - `isotopo doctor`: check the local engine and MCP handshake/tool discovery.
 - `isotopo render source.yaml out`: export SVG and editable source.
 - `isotopo-mcp`: start the stdio MCP server for an agent client.
+- `iso-topology`: the package-name alias for `isotopo-mcp`, used by directory-generated npx commands.
 
 The first command downloads this package's exact GitHub release. Archive and
 executable SHA-256 values are pinned inside the npm package. Later runs verify

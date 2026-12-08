@@ -62,8 +62,16 @@ jobs:
           RELEASE_TAG: ${{ inputs.tag }}
         run: |
           gh release upload "$RELEASE_TAG" "$RUNNER_TEMP/distribution/"*.mcpb "$RUNNER_TEMP/distribution/"*.tgz "$RUNNER_TEMP/distribution/"*.txt "$RUNNER_TEMP/distribution/"*.json "$RUNNER_TEMP/distribution/"install.*
-  registry:
+  npm:
     needs: release
+    uses: ./.github/workflows/npm.yml
+    with:
+      tag: ${{ inputs.tag }}
+    permissions:
+      contents: read
+      id-token: write
+  registry:
+    needs: npm
     uses: ./.github/workflows/mcp-registry.yml
     with:
       tag: ${{ inputs.tag }}
@@ -71,7 +79,8 @@ jobs:
       contents: read
       id-token: write
   installation:
-    needs: release
+    needs: npm
     uses: ./.github/workflows/installation.yml
     with:
       tag: ${{ inputs.tag }}
+      npm_registry: true

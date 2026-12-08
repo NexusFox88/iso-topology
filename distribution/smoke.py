@@ -1,7 +1,18 @@
 #!/usr/bin/env python3
 """Run installed CLI, Studio and MCP without an LLM or paid API."""
 import argparse,json,os,pathlib,socket,subprocess,tempfile,time,urllib.request
-p=argparse.ArgumentParser();p.add_argument('--cli',nargs='+',required=True);p.add_argument('--mcp',nargs='+',required=True);p.add_argument('--version',required=True);a=p.parse_args()
+p=argparse.ArgumentParser()
+for name in ('cli','mcp'):
+ group=p.add_mutually_exclusive_group(required=True)
+ group.add_argument('--'+name,nargs='+')
+ group.add_argument('--'+name+'-json',help='JSON argv array, including runtime flags such as npx --yes')
+p.add_argument('--version',required=True);a=p.parse_args()
+for name in ('cli','mcp'):
+ value=getattr(a,name+'_json')
+ if value is not None:
+  command=json.loads(value)
+  if not isinstance(command,list) or not command or not all(isinstance(x,str) and x for x in command):p.error(name+' must be a nonempty JSON string array')
+  setattr(a,name,command)
 with tempfile.TemporaryDirectory(prefix='isotopo-install-smoke-') as wd:
  root=pathlib.Path(wd)
  def cli(*args):return subprocess.check_output([*a.cli,*args],cwd=wd,text=True,timeout=40)

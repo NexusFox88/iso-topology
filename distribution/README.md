@@ -10,18 +10,26 @@
 GoReleaser publishes six native archives. `build.py` reads and checks those exact
 archives, embeds their hashes in the npm package, and bundles the same MCP binaries
 in MCPB. The workflow uploads installers, distribution.json, npm tarball, MCPB,
-MCPB checksum and Registry server.json. It automatically runs published installer
-and npm-download tests on Linux, macOS and Windows, and publishes Registry metadata
-with GitHub OIDC. Review every downstream job before declaring success.
+checksums, portable mcp-config.json and Registry server.json. It then publishes
+the exact npm tarball, checks that its public SHA-512 integrity matches the
+release, and only then publishes Registry metadata with GitHub OIDC. Published
+installer and npm registry tests run on Linux, macOS and Windows. Review every
+downstream job before declaring success.
 
 The version-pinned npm tarball can be used directly with npx even before npm registry
 publication. To publish the registry package initially, an authorized maintainer
-uses npm login and npm publish on the tested release tarball. Then configure that
-package's trusted publisher as GitHub repository NexusFox88/iso-topology and
-workflow npm.yml. The Publish verified npm launcher workflow requires that setup;
-it stores no npm token. Registry publication is a separate channel and must be
-verified explicitly. Never claim npm registry availability solely because a
-GitHub tarball exists.
+uses `npm login --registry=https://registry.npmjs.org` and
+`npm publish <tested-release-tarball> --registry=https://registry.npmjs.org`.
+The package also pins its publish registry so a local download mirror cannot
+redirect publication. Then configure that
+package's trusted publisher as GitHub repository NexusFox88/iso-topology with
+workflow release.yml (the calling workflow for regular releases). Add npm.yml
+as a second trusted publisher for standalone recovery runs. The workflows store
+no npm token. On the initial release, npm publication may wait for this bootstrap;
+after manually publishing the reviewed tarball, rerun failed jobs. An existing
+version is accepted only when its metadata and bytes match exactly. Registry
+publication is a separate channel and must be verified explicitly. Never claim
+npm registry availability solely because a GitHub tarball exists.
 
 A failed channel can be retried for the same immutable bytes; do not overwrite
 published package bytes. Code/packaging fixes require a new version.
@@ -31,3 +39,7 @@ fixture replaces fetch only inside its test process; production always uses the
 pinned GitHub release and embedded SHA-256. Published checks use real downloads.
 No model API key is required; MCP protocol validation is separate from paid model
 end-to-end evaluation or a desktop host's extension installation UI.
+
+The directory icon is generated from the existing brand SVG with
+`resvg docs/assets/favicon.svg docs/assets/mcp-icon.png --width 400 --height 400`.
+Regenerate it if the source logo changes.

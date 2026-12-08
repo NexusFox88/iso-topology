@@ -1,9 +1,34 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.NexusFox88/iso-topology",
-  "description": "Local architecture diagrams with editable YAML, SVG export, validation and repair.",
+  "description": "Create and edit architecture diagrams with coding agents; render locally and refine in Studio.",
   "repository": {
     "url": "https://github.com/NexusFox88/iso-topology",
     "source": "github"
-  }
+  },
+  "title": "iso-topology",
+  "websiteUrl": "https://iso-topology.mintlify.site/quickstart",
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "license": "Apache-2.0",
+      "documentation": "https://iso-topology.mintlify.site/agent/MCP",
+      "support": "https://github.com/NexusFox88/iso-topology/issues",
+      "keywords": [
+        "architecture diagrams",
+        "coding agents",
+        "isometric",
+        "local rendering",
+        "Studio"
+      ]
+    }
+  },
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/mcp-icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "400x400"
+      ]
+    }
+  ]
 }
