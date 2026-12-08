@@ -125,7 +125,7 @@
     "image": "/assets/clickhouse-hub.png",
     "svg": "/assets/clickhouse-hub.svg",
     "page": "/examples/clickhouse-architecture",
-    "edit_node": "hub",
+    "edit_node": "chhead",
     "request": "Replace the ingestion sources and query clients with ours. Keep the central ClickHouse role, distinguish ingestion from reads, and label the actual protocols where known.",
     "featured": false
   },
