@@ -18,6 +18,16 @@
       'Desktop headline is squeezed into more than two lines');
   }
   assert(hero.getBoundingClientRect().bottom <= viewportHeight, 'Player needs vertical scrolling on first load');
+  const panel = document.querySelector('.iso-agent-prompt');
+  const promptCopy = panel.querySelector('button');
+  const zh = document.querySelector('.iso-home').lang === 'zh';
+  assert(panel && window.isoHomepagePrompts, 'Case prompts did not load');
+  if (matchMedia('(min-width:1000px) and (min-height:680px)').matches) {
+    assert(panel.closest('.iso-dev-intro'), 'Prompt is missing from the desktop introduction');
+    assert(panel.getBoundingClientRect().bottom <= viewportHeight, 'Desktop prompt fell below the first screen');
+  } else {
+    assert(panel.previousElementSibling === hero, 'Small screens must show artwork before the prompt');
+  }
   const heights = [];
   for (let i = 0; i < buttons.length; i++) {
     buttons[i].click();
@@ -29,6 +39,11 @@
       'Slide controls fell below the viewport');
     assert(image.getBoundingClientRect().height > 80, 'Artwork collapsed to make the player fit');
     heights.push(hero.querySelector('.iso-system-art').getBoundingClientRect().height);
+    const id = new URL(hero.querySelector('.iso-carousel-edit').href).hash.slice(1);
+    const entry = window.isoHomepagePrompts[id];
+    assert(entry && !promptCopy.disabled && panel.dataset.case === id, 'Prompt does not follow selected artwork');
+    assert(panel.querySelector('.iso-agent-prompt-text').textContent === (zh ? entry.summary_zh : entry.summary), 'Wrong localized task');
+    assert(entry.prompt.includes(`/assets/gallery/${id}.yaml`), 'Prompt downloads the wrong template');
     if (i) {
       const source = works[i - 1];
       assert(image.src === source.querySelector('img').src, 'Image does not match selected case');
@@ -55,6 +70,30 @@
   document.removeEventListener('click', trap);
   assert(!bubbled, 'Current link bubbled to stale framework navigation');
   key('Home');
+  // Exercise both clipboard outcomes without changing the user's clipboard.
+  const descriptor = Object.getOwnPropertyDescriptor(navigator, 'clipboard');
+  let copied;
+  try {
+    Object.defineProperty(navigator, 'clipboard', {configurable: true, value: {writeText: async text => { copied = text; }}});
+    promptCopy.click(); await new Promise(resolve => setTimeout(resolve, 0));
+    const entry = window.isoHomepagePrompts[panel.dataset.case];
+    assert(copied === (zh ? '请用中文说明执行结果。\n\n' : '') + entry.prompt, 'Copied request lost context or changed the task');
+    assert(promptCopy.textContent.includes('✓'), 'Copy completion is missing');
+    assert(hero.querySelector('.iso-carousel-play').textContent === '▷', 'Copying did not pause the slideshow');
+    navigator.clipboard.writeText = async () => { throw new Error('Clipboard denied'); };
+    promptCopy.click(); await new Promise(resolve => setTimeout(resolve, 0));
+    const fallback = panel.querySelector('textarea');
+    assert(!fallback.hidden && fallback.value === copied, 'Clipboard failure lost the full request');
+    assert(!promptCopy.textContent.includes('✓'), 'Clipboard denial still claims successful copying');
+    assert(fallback.selectionEnd === copied.length, 'Manual-copy fallback is not selected');
+    key('ArrowRight');
+    assert(fallback.hidden && !fallback.value, 'Stale fallback survived a slide change');
+  } finally {
+    if (descriptor) Object.defineProperty(navigator, 'clipboard', descriptor);
+    else delete navigator.clipboard;
+    key('Home');
+    document.activeElement?.blur(); window.scrollTo({top: 0, behavior: 'instant'});
+  }
   assert(document.documentElement.scrollWidth <= innerWidth, 'Horizontal page overflow');
-  return {slides: buttons.length, links: (buttons.length - 1) * 4, stableStage: true, keyboard: true, nativeLinks: true};
+  return {slides: buttons.length, links: (buttons.length - 1) * 4, stableStage: true, keyboard: true, nativeLinks: true, prompts: true, clipboardFallback: true};
 })();

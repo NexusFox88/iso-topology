@@ -10,7 +10,8 @@
     "page": "/examples/posthog-event-factory",
     "edit_node": "cdp",
     "request": "Adapt the event sources to our application. Keep analytics ingestion, replay storage and feature-flag evaluation as distinct paths. Retain the coral, yellow and lavender blocks, dark outlines and hard shadows.",
-    "featured": true
+    "featured": true,
+    "request_summary_zh": "把事件来源换成我们的应用。"
   },
   {
     "id": "langchain-agent-loop",
@@ -23,7 +24,8 @@
     "page": "/examples/langchain-agent-loop",
     "edit_node": "model",
     "request": "Add a retrieval tool to this LangChain application. Keep the LangGraph execution loop, thread state and persistence boundary. Preserve the emerald glass floor and violet external modules.",
-    "featured": true
+    "featured": true,
+    "request_summary_zh": "给这个 LangChain 应用加一个检索工具。"
   },
   {
     "id": "microservices",
@@ -36,7 +38,8 @@
     "page": "/examples/microservices",
     "edit_node": "worker",
     "request": "Adapt this PDF generation workflow to our report. Keep durable submission, background generation and result retrieval as separate views. Publish the file before marking its job ready. Preserve job identity and describe idempotent retries; keep the bold print-like visual treatment.",
-    "featured": false
+    "featured": false,
+    "request_summary_zh": "把这个 PDF 生成流程改成我们的报表流程。"
   },
   {
     "id": "tenant-isolation",
@@ -88,7 +91,8 @@
     "page": "/concepts/why-isometric",
     "edit_node": "alb",
     "request": "Rename Checkout and Pricing to our services. Keep the two availability-zone boundaries and original AWS icons. Export an isometric and a top-down view of the same graph.",
-    "featured": false
+    "featured": false,
+    "request_summary_zh": "把 Checkout 和 Pricing 换成我们的服务。"
   },
   {
     "id": "kubernetes-routing",
@@ -153,7 +157,8 @@
     "page": "/examples/clickhouse-architecture",
     "edit_node": "chhead",
     "request": "Replace the ingestion sources and query clients with ours. Keep the central ClickHouse role, distinguish ingestion from reads, and label the actual protocols where known.",
-    "featured": false
+    "featured": false,
+    "request_summary_zh": "把采集源和查询客户端换成我们的。"
   },
   {
     "id": "rag-two-paths",
@@ -166,7 +171,8 @@
     "page": "/examples/rag-pipeline",
     "edit_node": "retriever",
     "request": "Adapt this RAG diagram to our document sources. Show indexing separately from query-time retrieval. Rename the retriever to Hybrid Retriever and preserve its incoming and outgoing relationships. Keep the translucent gradients, bright face edges and separate indexing/query colors.",
-    "featured": false
+    "featured": false,
+    "request_summary_zh": "把这个 RAG 架构改为使用我们的文档来源。"
   },
   {
     "id": "lakehouse-serving",
@@ -192,7 +198,8 @@
     "page": "/examples/star-schema",
     "edit_node": "fact_sales",
     "request": "Add a sales-channel dimension to this order-line star schema. Keep the fact grain, measures and existing dimension keys. Update the diagram and matching SQL example; verify a dimension join does not duplicate facts. Preserve the isometric projection, horizontal captions and existing base table positions. Keep the field-reference view and SQL consistent with any relationship changes.",
-    "featured": false
+    "featured": false,
+    "request_summary_zh": "给这个订单明细星型模型加一个销售渠道维度。"
   },
   {
     "id": "snowflake-schema",
@@ -205,7 +212,8 @@
     "page": "/examples/snowflake-schema",
     "edit_node": "fact_sales",
     "request": "Adapt this normalized dimensional schema to our catalog and store geography. Preserve the order-line grain and fact measures; keep every foreign key pointing to a unique dimension key. Compare the query path with the star schema. Preserve the isometric projection, horizontal captions and existing base table positions. Keep the field-reference view and SQL consistent with any relationship changes.",
-    "featured": false
+    "featured": false,
+    "request_summary_zh": "把这个雪花模型改成我们的商品目录和门店地域结构。"
   },
   {
     "id": "data-pipeline",
@@ -218,7 +226,8 @@
     "page": "/examples/data-pipeline",
     "edit_node": "checks",
     "request": "Adapt this order-event pipeline to our data. Preserve the replayable raw input, quality gate, quarantine branch and two downstream consumers. Add a schema-version check and explain how corrected rejected records re-enter validation.",
-    "featured": false
+    "featured": false,
+    "request_summary_zh": "把这个订单事件管道改成处理我们的数据。"
   },
   {
     "id": "duckdb-workbench",
@@ -231,7 +240,8 @@
     "page": "/examples/duckdb-workbench",
     "edit_node": "duckdb",
     "request": "Replace the input files with our Parquet datasets. Keep DuckDB inside the Python process and preserve result exports. Retain the warm yellow instrument-like body, layered files and blue result modules.",
-    "featured": false
+    "featured": false,
+    "request_summary_zh": "把输入文件换成我们的 Parquet 数据集。"
   },
   {
     "id": "e2b-code-lab",
@@ -244,7 +254,8 @@
     "page": "/examples/e2b-code-lab",
     "edit_node": "code",
     "request": "Add a dataset upload and a generated chart to this E2B workflow. Keep agent orchestration outside the sandbox and code, packages, shell and working files inside. Preserve the amber glass containment floor.",
-    "featured": false
+    "featured": false,
+    "request_summary_zh": "给这个 E2B 工作流加上数据集上传和图表生成。"
   },
   {
     "id": "daytona-dev-workspace",
@@ -257,7 +268,8 @@
     "page": "/examples/daytona-dev-workspace",
     "edit_node": "exec",
     "request": "Adapt the workspace to our repository and development command. Keep process execution, tests, artifacts and a signed preview as separate operations. Retain the pale cyan ceramic surfaces and warm external modules.",
-    "featured": false
+    "featured": false,
+    "request_summary_zh": "把工作区改成我们的代码仓库和开发命令。"
   },
   {
     "id": "deepseek-tool-loop",
@@ -270,6 +282,7 @@
     "page": "/examples/deepseek-tool-loop",
     "edit_node": "orchestrator",
     "request": "Replace the Search tool with our retrieval service. Keep DeepSeek API calls separate from host-executed tools and preserve the messages that carry tool results into the next call. Retain the cobalt glass and violet tool platform.",
-    "featured": false
+    "featured": false,
+    "request_summary_zh": "把 Search 工具换成我们的检索服务。"
   }
 ]

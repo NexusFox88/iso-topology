@@ -63,6 +63,58 @@
     hero.classList.add('iso-carousel');
     hero.setAttribute('aria-roledescription', zh ? '轮播' : 'carousel');
     hero.setAttribute('aria-label', zh ? '架构图作品精选' : 'Selected architecture diagrams');
+    const intro = home.querySelector('.iso-dev-intro');
+    const promptPanel = element('section', 'iso-agent-prompt');
+    promptPanel.setAttribute('aria-label', zh ? '用 Agent 修改当前作品' : 'Edit this example with your agent');
+    const promptLabel = element('p', 'iso-agent-prompt-label', zh ? '发给你的 Agent' : 'Ask your agent');
+    const promptText = element('p', 'iso-agent-prompt-text');
+    const copy = button(zh ? '复制提示词' : 'Copy prompt', zh ? '复制提示词' : 'Copy prompt');
+    const promptHelp = element('span', 'iso-agent-prompt-help', zh ? '含安装说明和当前模板' : 'Setup + this template included');
+    const promptActions = element('div', 'iso-agent-prompt-actions');
+    promptActions.append(copy, promptHelp);
+    const promptStatus = element('span', 'iso-carousel-status');
+    promptStatus.setAttribute('aria-live', 'polite');
+    const fallback = element('textarea', 'iso-agent-prompt-fallback');
+    fallback.readOnly = true; fallback.hidden = true;
+    fallback.setAttribute('aria-label', zh ? '选择并复制完整提示词' : 'Select and copy the full prompt');
+    promptPanel.append(promptLabel, promptText, promptActions, fallback, promptStatus);
+    const roomy = window.matchMedia('(min-width: 1000px) and (min-height: 680px)');
+    const placePrompt = () => { if (roomy.matches) intro.append(promptPanel); else hero.after(promptPanel); };
+    on(roomy, 'change', placePrompt); placePrompt();
+    let prompts = window.isoHomepagePrompts || {};
+    function updatePrompt() {
+      const slide = slides[current];
+      const id = new URL(slide.edit).hash.slice(1);
+      const entry = prompts[id];
+      promptPanel.dataset.case = id;
+      promptText.textContent = entry ? (zh ? entry.summary_zh || entry.summary : entry.summary)
+        : (zh ? '打开“改这张图”，获取当前模板的提示词。' : 'Open “Edit this diagram” for this template’s prompt.');
+      copy.disabled = !entry;
+      copy.textContent = zh ? '复制提示词' : 'Copy prompt';
+      promptStatus.textContent = ''; fallback.hidden = true; fallback.value = '';
+    }
+    on(window, 'iso-home-prompts-ready', () => { prompts = window.isoHomepagePrompts || {}; updatePrompt(); });
+    on(copy, 'click', async () => {
+      auto = false; schedule();
+      const id = promptPanel.dataset.case;
+      const entry = prompts[id];
+      if (!entry) return;
+      const text = (zh ? '请用中文说明执行结果。\n\n' : '') + entry.prompt;
+      try {
+        await navigator.clipboard.writeText(text);
+        if (abort.signal.aborted || promptPanel.dataset.case !== id) return;
+        copy.textContent = zh ? '已复制 ✓' : 'Copied ✓';
+        promptStatus.textContent = zh ? '完整提示词已复制，可以粘贴给 Agent。' : 'Full prompt copied. Paste it into your agent.';
+      } catch {
+        if (abort.signal.aborted || promptPanel.dataset.case !== id) return;
+        copy.textContent = zh ? '请手动复制' : 'Copy manually';
+        fallback.value = text; fallback.hidden = false; fallback.focus(); fallback.select();
+        promptStatus.textContent = zh ? '未能访问剪贴板，请手动复制已选中的提示词。' : 'Clipboard unavailable. Copy the selected prompt manually.';
+      }
+    });
+    on(promptPanel, 'focusin', () => { auto = false; schedule(); });
+    on(promptPanel, 'mouseenter', () => { promptHover = true; schedule(); });
+    on(promptPanel, 'mouseleave', () => { promptHover = false; schedule(); });
     // Size the entire player, including its controls, inside the initial viewport.
     // Document coordinates keep scrolling from changing the artwork's size.
     const fit = () => {
@@ -82,12 +134,12 @@
     document.fonts.ready.then(fit);
     fit();
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    let current = 0, auto = !motion.matches, hover = hero.matches(':hover'), visible = false, timer;
+    let current = 0, auto = !motion.matches, hover = hero.matches(':hover'), visible = false, promptHover = false, timer;
     function schedule() {
       clearTimeout(timer);
       play.textContent = auto ? 'Ⅱ' : '▷';
       play.setAttribute('aria-label', auto ? (zh ? '暂停自动轮播' : 'Pause slideshow') : (zh ? '播放作品轮播' : 'Play slideshow'));
-      if (auto && !hover && visible && !document.hidden) {
+      if (auto && !hover && !promptHover && visible && !document.hidden) {
         timer = setTimeout(() => {
           if (image.complete && image.naturalWidth) select(current + 1, false);
           else schedule();
@@ -98,6 +150,7 @@
       current = (index + slides.length) % slides.length;
       if (manual) auto = false;
       const slide = slides[current];
+      updatePrompt();
       title.textContent = slide.title;
       image.src = slide.src; image.removeAttribute('srcset'); image.alt = slide.alt;
       art.href = slide.href; art.style.background = slide.color;
