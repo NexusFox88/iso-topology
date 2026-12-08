@@ -1,56 +1,137 @@
 # iso-topology
 
-Describe an architecture to your coding agent, see an SVG, then keep editing the
-same project with the agent or in local Studio. This package starts the local
-MCP server by default; it also provides the explicit CLI commands below.
+**Create, edit and check 2.5D isometric architecture diagrams with your coding agent.**
+
+iso-topology is an open-source architecture diagram tool with a local CLI, MCP
+server and Studio editor. Describe a system to your agent, export an SVG, and keep
+the editable project for the next change. Source and layout stay in local files.
+Apache-2.0 licensed; no separate model API key is required by the renderer.
+
+![A real 2.5D isometric architecture diagram showing a client, API, Redis, Postgres and background worker](https://raw.githubusercontent.com/NexusFox88/iso-topology/482d4e7941d0c9b4e346e88097964e2c8c69248e/docs/assets/articles/queue-edit/before.png)
+
+A background-job system rendered by iso-topology. These services are the subject
+of the drawing; you do not need to deploy them to create the diagram.
+
+[View SVG](https://raw.githubusercontent.com/NexusFox88/iso-topology/482d4e7941d0c9b4e346e88097964e2c8c69248e/docs/assets/articles/queue-edit/before.svg) · [Download editable project](https://raw.githubusercontent.com/NexusFox88/iso-topology/482d4e7941d0c9b4e346e88097964e2c8c69248e/docs/assets/articles/queue-edit/before.isotopo.json) · [View source](https://github.com/NexusFox88/iso-topology/blob/482d4e7941d0c9b4e346e88097964e2c8c69248e/docs/assets/articles/queue-edit/before.yaml)
 
 ## Connect your agent
 
-Use the latest command and portable MCP configuration in the
-[MCP guide](https://iso-topology.mintlify.site/agent/MCP). The runtime is `npx`
-with arguments `--yes` and `@nexusfox88/iso-topology@latest`.
+Already have a coding agent with terminal and file access? Paste this into its chat:
 
-Ask your agent to draw your architecture, inspect the result, and return links
-to the SVG and editable `.isotopo.json` project. For the next change, ask it to
-read and edit that saved project. You do not need to write YAML.
-
-## Open Studio or use the CLI
-
-Without a global install, select the CLI explicitly:
-
-```bash
-npx --yes --package=@nexusfox88/iso-topology@latest isotopo studio
+```text
+Install iso-topology using the official guide:
+https://iso-topology.mintlify.site/getting-started/01-install
+Connect it to this agent if local MCP is supported; otherwise use its CLI.
+Draw my architecture, inspect the result, and save an SVG and an editable
+.isotopo.json project. Give me links to both files and the command to open
+that project in local Studio. Ask me what system to draw if I have not said.
 ```
 
-Or install globally, then use the bare commands below:
+To configure local MCP yourself, use Node.js 20+ and system `tar`. First run this
+in your terminal to download and check the engine before the client's startup timeout:
+
+```bash
+npx --yes --package=@nexusfox88/iso-topology@latest isotopo doctor
+```
+
+Merge the following entry into your client's **local stdio MCP server settings**,
+preserving other servers. This is client configuration, not diagram source:
+
+```json
+{
+  "mcpServers": {
+    "isotopo": {
+      "command": "npx",
+      "args": ["--yes", "@nexusfox88/iso-topology@latest"]
+    }
+  }
+}
+```
+
+On Windows, use `npx.cmd` if your client cannot resolve `npx`. Use its absolute
+path if the client does not inherit your shell PATH. Restart the MCP connection
+or start a new chat, then confirm the `iso_` tools are available. Clients with a
+different configuration format can use the same command and arguments.
+
+[Client-specific setup](https://iso-topology.mintlify.site/agent/clients) · [Native installation without Node](https://iso-topology.mintlify.site/getting-started/01-install) · [MCPB desktop bundle](https://github.com/NexusFox88/iso-topology/releases/latest)
+
+## Draw a diagram
+
+Describe the system in your agent's chat:
+
+```text
+Draw a 2.5D isometric architecture diagram with a client, API, Redis cache,
+Postgres database and background worker. The API uses Redis and Postgres,
+sends jobs to the worker, and the worker writes results to Postgres.
+Save the SVG and editable .isotopo.json project in this folder.
+Inspect the diagram and tell me about any remaining layout warnings.
+```
+
+Open the returned SVG. Keep the project: it contains diagram source and layout
+state for the next edit. Your agent authors the source; you do not need to write
+YAML. D2, YAML and JSON are supported, and diagrams can also use a top-down view.
+
+## Edit the same project
+
+Continue the conversation:
+
+```text
+Read the saved project. Add a queue between the API and worker, keeping
+all existing node IDs and positions. Save a revised SVG and project,
+check the result, and explain what changed.
+```
+
+![Before and after a queue is inserted between the API and worker, with the original five nodes in the same positions](https://raw.githubusercontent.com/NexusFox88/iso-topology/482d4e7941d0c9b4e346e88097964e2c8c69248e/docs/assets/articles/queue-edit/comparison.png)
+
+This reproducible example reserves room in its starting layout. The edit adds one
+node and replaces the API-to-worker connection with two connections:
+
+```diff
+- API → Worker
++ API → Queue
++ Queue → Worker
+```
+
+The relationship summary above is not the full YAML patch. The recorded checks
+confirm that all **five existing node positions are unchanged** and reopening the
+saved project produces identical SVG. The report records zero node overlaps and
+connector crossings, with one unresolved route-clearance warning retained.
+
+[Full source diff](https://github.com/NexusFox88/iso-topology/blob/482d4e7941d0c9b4e346e88097964e2c8c69248e/docs/assets/articles/queue-edit/change.diff) · [Revised SVG](https://raw.githubusercontent.com/NexusFox88/iso-topology/482d4e7941d0c9b4e346e88097964e2c8c69248e/docs/assets/articles/queue-edit/after.svg) · [Revised project](https://raw.githubusercontent.com/NexusFox88/iso-topology/482d4e7941d0c9b4e346e88097964e2c8c69248e/docs/assets/articles/queue-edit/after.isotopo.json) · [Verification results](https://github.com/NexusFox88/iso-topology/blob/482d4e7941d0c9b4e346e88097964e2c8c69248e/docs/assets/articles/queue-edit/verification.json) · [Reproduce the example](https://iso-topology.mintlify.site/articles/edit-architecture-diagrams-with-ai)
+
+## Adjust it in Studio
+
+Open the project returned by your agent, replacing the path below with your file:
+
+```bash
+npx --yes --package=@nexusfox88/iso-topology@latest isotopo studio path/to/project.isotopo.json
+```
+
+Open the local URL printed in the terminal. Move and resize nodes, edit labels
+and connections, and switch between isometric and top-down views. Wait for the
+save confirmation, then ask your agent to read the saved project before the next
+change. Export a fresh SVG to share the revised diagram.
+
+Prefer a global install? It provides the bare `isotopo` and `isotopo-mcp` commands:
 
 ```bash
 npm install -g @nexusfox88/iso-topology@latest
 isotopo doctor
+isotopo studio path/to/project.isotopo.json
 ```
 
-Keep npm's global executable directory on PATH. For npx, prefix each CLI command with `npx --yes --package=@nexusfox88/iso-topology@latest`.
+Keep npm's global executable directory on PATH. With npx, keep the full
+`npx --yes --package=@nexusfox88/iso-topology@latest isotopo` prefix for CLI commands.
 
-The official Node launcher for the native iso-topology engine. Node 20+ and
-`tar` (included in current macOS, Linux and Windows) are required. No Go toolchain
-or model API key is needed. This is a CLI/MCP launcher, not a JavaScript renderer.
+## Requirements and runtime details
 
-- `isotopo studio`: open a local editor; creates `architecture.yaml` only if absent.
-- `isotopo studio existing.yaml`: edit your source with automatic file saving.
-- `isotopo doctor`: check the local engine and MCP handshake/tool discovery.
-- `isotopo render source.yaml out`: export SVG and editable source.
-- `isotopo-mcp`: start the stdio MCP server for an agent client.
-- `iso-topology`: the package-name alias for `isotopo-mcp`, used by directory-generated npx commands.
+- **Runtime:** Node.js 20+ and system `tar`; native installers are available without Node or Go.
+- **Package type:** a launcher for the native CLI and MCP server, not a JavaScript rendering library. The package-name default starts MCP; the explicit `isotopo` executable runs CLI commands.
+- **Local rendering:** SVG and Studio need no additional model API key. Your coding agent has its own model provider and data policy. Optional PNG export needs a supported rasterizer.
+- **First launch:** downloads the matching GitHub release and verifies pinned archive and executable SHA-256 hashes. Later launches verify and reuse the native cache. There is no postinstall script; downloads and errors use stderr, leaving MCP stdout for protocol messages.
+- **Offline use:** an already-installed native engine can render locally. npx may still need npm metadata; do not assume a fresh npx launch works offline.
+- **Cache:** `~/.cache/iso-topology/<version>/<platform>`, overridable with `ISOTOPO_CACHE_DIR`. Removing it does not delete diagrams.
+- **Upgrade:** use `@latest`, restart npx-based MCP connections, and rerun `isotopo setup <client>` after upgrading a global/native install if the client stores the engine's absolute path.
+- **Uninstall:** `npm uninstall -g @nexusfox88/iso-topology` removes the global launcher. Remove the native cache separately if desired; keep your diagram projects.
 
-The first command downloads this package's exact GitHub release. Archive and
-executable SHA-256 values are pinned inside the npm package. Later runs verify
-and reuse the cache, including offline. Downloads and errors use stderr; MCP
-stdout remains protocol-only. There is no postinstall script.
-
-Cache: `~/.cache/iso-topology/<version>/<platform>`; override with
-`ISOTOPO_CACHE_DIR`. Removing this cache does not delete diagrams. Install a new
-package version to upgrade. Uninstall using `npm uninstall -g @nexusfox88/iso-topology`;
-remove the cache separately if desired.
-
-See https://iso-topology.mintlify.site/getting-started/01-install for native
-installers, exact npx commands, Agent setup and release downloads.
+[Website](https://iso-topology.mintlify.site/) · [Installation guide](https://iso-topology.mintlify.site/getting-started/01-install) · [GitHub](https://github.com/NexusFox88/iso-topology) · [Apache-2.0 license](https://github.com/NexusFox88/iso-topology/blob/main/LICENSE)
