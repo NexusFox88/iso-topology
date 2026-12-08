@@ -56,3 +56,11 @@ guide URL, the requested edit and save/export requirements. Copy exactly the
 visible code text. Keep the block below the player on phones and short screens.
 Browser acceptance checks all 13 localized requests, code-block semantics,
 installation visibility, clipboard parity, denied access and placement.
+
+The lead artwork is the LangChain example; ClickHouse remains in the collection.
+Keep the original wide artwork stage. On desktop, copying the visible setup/edit
+request is the primary action; native start links remain available without scripts
+or when prompt data is unavailable. On mobile, Get started scrolls to the nearby
+request. Manual setup and the real queue-edit proof are secondary links, and that
+proof appears before the full gallery. Copy success is announced visibly as well
+as to assistive technology.

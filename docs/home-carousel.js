@@ -14,7 +14,7 @@
     const links = [...hero.querySelectorAll('.iso-system-caption > div > a')];
     const slides = [{title: title.textContent, src: image.src,
       alt: image.alt, href: art.href, description: caption.textContent,
-      page: links[0].href, source: links[2].href, edit: edit.href, color: '#0B0B0E'},
+      page: links[0].href, source: links[2].href, edit: edit.href, color: art.style.background || '#0B0B0E'},
       ...works.map(work => ({
         title: work.querySelector('h3 a').textContent.replace('↗', '').trim(),
         src: work.querySelector('img').src, alt: work.querySelector('img').alt,
@@ -43,7 +43,7 @@
     controls.append(count, previous, play, next);
     hero.querySelector('.iso-system-bar').append(controls);
     edit.classList.add('iso-carousel-edit');
-    edit.textContent = zh ? '改这张图 →' : 'Edit this diagram →';
+    edit.textContent = zh ? '模板说明 ↗' : 'Template guide ↗';
     hero.querySelector('.iso-system-caption > div').append(edit);
     links[0].textContent = zh ? '架构说明' : 'Details';
     links[1].textContent = zh ? '看大图 ↗' : 'Full size ↗';
@@ -65,8 +65,9 @@
     hero.setAttribute('aria-label', zh ? '架构图作品精选' : 'Selected architecture diagrams');
     const intro = home.querySelector('.iso-dev-intro');
     const promptPanel = element('section', 'iso-agent-prompt');
+    promptPanel.id = 'home-agent-prompt';
     promptPanel.setAttribute('aria-label', zh ? '用 Agent 修改当前作品' : 'Edit this example with your agent');
-    const promptLabel = element('span', 'iso-agent-prompt-label', zh ? '发给你的 Agent' : 'Agent prompt');
+    const promptLabel = element('span', 'iso-agent-prompt-label', zh ? '用你的 Agent 试一试' : 'Try with your agent');
     const promptCode = element('pre', 'iso-agent-prompt-code');
     const promptText = element('code', 'iso-agent-prompt-text');
     promptCode.tabIndex = 0;
@@ -75,12 +76,25 @@
     const copy = button(zh ? '复制提示词' : 'Copy prompt', zh ? '复制提示词' : 'Copy prompt');
     const promptActions = element('div', 'iso-agent-prompt-actions');
     promptActions.append(promptLabel, copy);
-    const promptStatus = element('span', 'iso-carousel-status');
+    const promptStatus = element('span', 'iso-agent-prompt-status');
     promptStatus.setAttribute('aria-live', 'polite');
     const fallback = element('textarea', 'iso-agent-prompt-fallback');
     fallback.readOnly = true; fallback.hidden = true;
     fallback.setAttribute('aria-label', zh ? '选择并复制完整提示词' : 'Select and copy the full prompt');
-    promptPanel.append(promptActions, promptCode, fallback, promptStatus);
+    const promptFooter = element('div', 'iso-agent-prompt-footer');
+    const manual = element('a', '', zh ? '手动安装 ↗' : 'Manual setup ↗');
+    manual.href = intro.querySelector('.iso-dev-manual').href;
+    const proof = element('a', '', zh ? '看一次真实编辑 →' : 'See a real edit →');
+    proof.href = '#iso-edit-title';
+    promptFooter.append(manual, proof);
+    promptPanel.append(promptActions, promptCode, fallback, promptStatus, promptFooter);
+    const start = intro.querySelector('.iso-primary');
+    on(start, 'click', event => {
+      if (!home.classList.contains('iso-home-has-prompt')) return;
+      event.preventDefault(); event.stopPropagation();
+      auto = false; schedule();
+      promptPanel.scrollIntoView({block: 'center', behavior: 'instant'}); promptCode.focus({preventScroll: true});
+    }, {capture: true});
     const roomy = window.matchMedia('(min-width: 1000px) and (min-height: 720px)');
     const placePrompt = () => { if (roomy.matches) intro.append(promptPanel); else hero.after(promptPanel); };
     on(roomy, 'change', placePrompt); placePrompt();
@@ -90,8 +104,9 @@
       const id = new URL(slide.edit).hash.slice(1);
       const entry = prompts[id];
       promptPanel.dataset.case = id;
+      home.classList.toggle('iso-home-has-prompt', !!entry);
       promptText.textContent = entry ? (zh ? entry.prompt_zh : entry.prompt)
-        : (zh ? '打开“改这张图”，获取当前模板的提示词。' : 'Open “Edit this diagram” for this template’s prompt.');
+        : (zh ? '打开“模板说明”，获取当前模板的提示词。' : 'Open “Template guide” for this template’s prompt.');
       const text = promptText.textContent;
       const url = text.match(/https:\/\/\S+/);
       if (url) {

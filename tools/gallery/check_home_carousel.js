@@ -26,10 +26,12 @@
     assert(panel.closest('.iso-dev-intro'), 'Prompt is missing from the desktop introduction');
     assert(panel.getBoundingClientRect().bottom <= viewportHeight, 'Desktop prompt fell below the first screen');
     const gap = panel.getBoundingClientRect().top - document.querySelector('.iso-dev-intro-right').getBoundingClientRect().bottom;
-    assert(gap >= 12 && gap <= 28, 'Prompt is detached from the primary actions');
+    assert(gap >= 12 && gap <= 30, 'Prompt is detached from the primary actions');
   } else {
     assert(panel.previousElementSibling === hero, 'Small screens must show artwork before the prompt');
   }
+  assert(document.querySelector('.iso-edit-demo').compareDocumentPosition(document.querySelector('#architecture-collection')) & Node.DOCUMENT_POSITION_FOLLOWING, 'Real edit demonstration is buried below the gallery');
+  if (matchMedia('(min-width:1000px) and (min-height:720px)').matches) assert(getComputedStyle(document.querySelector('.iso-dev-intro .iso-actions')).display === 'none', 'Duplicate primary action in the introduction');
   const heights = [];
   for (let i = 0; i < buttons.length; i++) {
     buttons[i].click();
@@ -91,6 +93,7 @@
     const entry = window.isoHomepagePrompts[panel.dataset.case];
     assert(copied === panel.querySelector('code').textContent, 'Copied request lost context or changed the task');
     assert(promptCopy.textContent.includes('✓'), 'Copy completion is missing');
+    assert(panel.querySelector('.iso-agent-prompt-status').getBoundingClientRect().height > 0, 'Copy feedback is not visible');
     assert(hero.querySelector('.iso-carousel-play').textContent === '▷', 'Copying did not pause the slideshow');
     navigator.clipboard.writeText = async () => { throw new Error('Clipboard denied'); };
     promptCopy.click(); await new Promise(resolve => setTimeout(resolve, 0));
@@ -106,6 +109,23 @@
     key('Home');
     document.activeElement?.blur(); window.scrollTo({top: 0, behavior: 'instant'});
   }
+  const start = document.querySelector('.iso-dev-intro .iso-primary');
+  if (getComputedStyle(document.querySelector('.iso-dev-intro .iso-actions')).display !== 'none') {
+    start.click();
+    assert(document.activeElement === panel.querySelector('pre'), 'Start action does not reach the current prompt');
+    document.activeElement.blur(); window.scrollTo({top: 0, behavior: 'instant'});
+  }
+  const bundle = window.isoHomepagePrompts;
+  try {
+    window.isoHomepagePrompts = {};
+    window.dispatchEvent(new Event('iso-home-prompts-ready'));
+    assert(promptCopy.disabled, 'Missing prompt data leaves a broken copy action enabled');
+    assert(getComputedStyle(document.querySelector('.iso-dev-intro .iso-actions')).display !== 'none', 'Missing prompt data hides the fallback start action');
+  } finally {
+    window.isoHomepagePrompts = bundle;
+    window.dispatchEvent(new Event('iso-home-prompts-ready'));
+  }
+  await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
   assert(document.documentElement.scrollWidth <= innerWidth, 'Horizontal page overflow');
   return {slides: buttons.length, links: (buttons.length - 1) * 4, stableStage: true, keyboard: true, nativeLinks: true, prompts: true, clipboardFallback: true};
 })();

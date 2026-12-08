@@ -7824,25 +7824,51 @@ Give your existing coding agent one prompt to install iso-topology and draw. Kee
 
 <div className="iso-home iso-engineering" data-home-path="/" lang="en">
   <section className="iso-dev-intro" aria-labelledby="iso-home-title">
-    <div><p className="iso-dev-meta">iso-topology <span>/</span> Open source · Apache-2.0</p><h1 id="iso-home-title">Draw and edit diagrams<br /> with your agent.</h1></div>
+    <div><p className="iso-dev-meta">Open source · Apache-2.0</p><h1 id="iso-home-title">Draw and edit diagrams<br /> with your agent.</h1></div>
     <div className="iso-dev-intro-right"><p>2.5D architecture diagrams and editable projects, saved locally.</p><div className="iso-actions"><a className="iso-primary" href="#start-with-your-agent">Get started <span aria-hidden="true">→</span></a><a className="iso-secondary" href="https://github.com/NexusFox88/iso-topology">GitHub <span aria-hidden="true">↗</span></a></div><a className="iso-dev-manual" href="/quickstart#first-time-install-iso-topology">Manual installation →</a></div>
   </section>
-  <section className="iso-system-hero" aria-label="ClickHouse analytics ecosystem">
-    <div className="iso-system-bar"><span><strong>ClickHouse</strong><span className="iso-system-type"> / Analytics ecosystem</span></span><a href="/guides/start-from-gallery#clickhouse-analytics">Use this template <span aria-hidden="true">↗</span></a></div>
-    <a className="iso-system-art" href="/assets/clickhouse-hub.svg" aria-label="Open the complete ClickHouse architecture diagram"><img src="/assets/clickhouse-hub.svg" alt="A layered ClickHouse warehouse connects database sources, streaming pipelines and object storage to visualization tools and application clients." width="1600" height="971" fetchPriority="high" /></a>
-    <div className="iso-system-caption"><p>Database sources → ingestion → ClickHouse → query clients</p><div><a href="/examples/clickhouse-architecture">Walk through the architecture →</a><a href="/assets/clickhouse-hub.svg">Full-size SVG ↗</a><a href="/assets/gallery/clickhouse-analytics.yaml">Editable source ↓</a></div></div>
+  <section className="iso-system-hero" aria-label="LangChain / LangGraph agent execution">
+    <div className="iso-system-bar"><span><strong>LangChain / LangGraph</strong><span className="iso-system-type"> / Agent execution</span></span><a href="/guides/start-from-gallery#langchain-agent-loop">Use this template <span aria-hidden="true">↗</span></a></div>
+    <a className="iso-system-art" style={{ background: "#071e1b" }} href="/assets/cases/langchain-agent-loop.svg" aria-label="Open the complete LangChain / LangGraph architecture diagram"><img src="/assets/cases/langchain-agent-loop.svg" alt="Follow the model, tools and checkpoints through one execution loop." width="2373" height="1199" fetchPriority="high" /></a>
+    <div className="iso-system-caption"><p>Follow the model, tools and checkpoints through one execution loop.</p><div><a href="/examples/langchain-agent-loop">Walk through the architecture →</a><a href="/assets/cases/langchain-agent-loop.svg">Full-size SVG ↗</a><a href="/assets/gallery/langchain-agent-loop.yaml">Editable source ↓</a></div></div>
   </section>
   <div className="iso-dev-tools" aria-label="Product interfaces">
     <a href="/agent/workflow"><strong>MCP</strong><span>Connect your coding agent</span><b aria-hidden="true">↗</b></a>
     <a href="/reference/cli"><strong>CLI</strong><span>Render from your terminal</span><b aria-hidden="true">↗</b></a>
     <a href="/guides/studio"><strong>Studio</strong><span>Edit the saved project</span><b aria-hidden="true">↗</b></a>
   </div>
+  <section className="iso-edit-demo" aria-labelledby="iso-edit-title">
+    <div className="iso-dev-section-head"><div><h2 id="iso-edit-title">Add a queue to an existing diagram.</h2><p>Switch between the two saved revisions. The original nodes stay in place.</p></div></div>
+  <section className="iso-project" aria-label="Editable architecture example">
+    <div className="iso-project-bar"><span><b aria-hidden="true">◇</b> EXAMPLE PROJECT <span className="iso-project-path">/ background-jobs</span></span><a href="/assets/articles/queue-edit/after.isotopo.json">Get the project <span aria-hidden="true">↓</span></a></div>
+    <div className="iso-project-body">
+      <div className="iso-change-panel">
+        <p className="iso-panel-label">THE CHANGE</p>
+        <p className="iso-change-description">Insert a Queue between API and Worker. Keep the other components, connections and colors.</p>
+        <div className="iso-edge-diff" aria-label="Connection changes"><span className="iso-diff-remove">− API → Worker</span><span className="iso-diff-add">+ API → Queue</span><span className="iso-diff-add">+ Queue → Worker</span></div>
+        <div className="iso-change-facts"><p>5 existing positions preserved</p><p>1 node added · 2 replacement edges</p></div>
+        <a className="iso-project-guide" href="/articles/edit-architecture-diagrams-with-ai">Reproduce this edit <span aria-hidden="true">→</span></a>
+      </div>
+      <div className="iso-preview-tabs">
+        <Tabs>
+          <Tab title="After">
+            <a className="iso-preview-image" href="/assets/articles/queue-edit/after.svg" aria-label="Open the revised architecture at full size"><img src="/assets/articles/queue-edit/after.svg" alt="API dispatches work through a new queue; Client, Redis, Postgres and Worker retain their positions" width="1600" height="980" loading="lazy" /></a>
+          </Tab>
+          <Tab title="Before">
+            <a className="iso-preview-image" href="/assets/articles/queue-edit/before.svg" aria-label="Open the original architecture at full size"><img src="/assets/articles/queue-edit/before.svg" alt="The original five-component architecture with a direct API-to-Worker connection" width="1600" height="980" loading="lazy" /></a>
+          </Tab>
+        </Tabs>
+      </div>
+    </div>
+    <div className="iso-project-footer"><span>Rendered by iso-topology <span className="iso-foot-divider">/</span> SVG + .isotopo.json</span><a href="/articles/edit-architecture-diagrams-with-ai#3-review-the-source-change-before-the-picture">View the source change →</a></div>
+  </section>
+  </section>
   <section id="architecture-collection" className="iso-collection" aria-labelledby="iso-collection-title">
     <div className="iso-dev-section-head"><div><h2 id="iso-collection-title">Examples</h2><p>Open a diagram, download its source, or ask your agent to adapt it.</p></div><a href="/gallery">All 21 examples →</a></div>
     <div className="iso-collection-grid">
-      <div className="iso-work iso-work-wide" id="work-langchain-agent-loop" data-work="langchain-agent-loop">
-        <a className="iso-work-art" href="/assets/cases/langchain-agent-loop.svg" style={{ background: "#071e1b" }} aria-label="LangChain / LangGraph: open full-size diagram"><img src="/assets/cases/langchain-agent-loop.svg" alt="LangChain / LangGraph: Follow the model, tools and checkpoints through one execution loop." width="2373" height="1199" loading="lazy" /></a>
-        <div className="iso-work-copy"><h3><a href="/examples/langchain-agent-loop">LangChain / LangGraph <span aria-hidden="true">↗</span></a></h3><p>Follow the model, tools and checkpoints through one execution loop.</p><div className="iso-work-actions"><a href="/assets/cases/langchain-agent-loop.svg">Full-size SVG ↗</a><a href="/assets/gallery/langchain-agent-loop.yaml">Editable source ↓</a><a href="/guides/start-from-gallery#langchain-agent-loop">Edit with your agent →</a></div></div>
+      <div className="iso-work iso-work-wide" id="work-clickhouse-analytics" data-work="clickhouse-analytics">
+        <a className="iso-work-art" href="/assets/clickhouse-hub.svg" style={{ background: "#0b0b0e" }} aria-label="ClickHouse: open full-size diagram"><img src="/assets/clickhouse-hub.svg" alt="ClickHouse: Database sources → ingestion → ClickHouse → query clients" width="1600" height="971" loading="lazy" /></a>
+        <div className="iso-work-copy"><h3><a href="/examples/clickhouse-architecture">ClickHouse <span aria-hidden="true">↗</span></a></h3><p>Database sources → ingestion → ClickHouse → query clients</p><div className="iso-work-actions"><a href="/assets/clickhouse-hub.svg">Full-size SVG ↗</a><a href="/assets/gallery/clickhouse-analytics.yaml">Editable source ↓</a><a href="/guides/start-from-gallery#clickhouse-analytics">Edit with your agent →</a></div></div>
       </div>
       <div className="iso-work" id="work-duckdb-workbench" data-work="duckdb-workbench">
         <a className="iso-work-art" href="/assets/cases/duckdb-workbench.svg" style={{ background: "#f7f1dc" }} aria-label="DuckDB: open full-size diagram"><img src="/assets/cases/duckdb-workbench.svg" alt="DuckDB: Files in, SQL in-process, results out." width="1992" height="1276" loading="lazy" /></a>
@@ -7889,32 +7915,6 @@ Give your existing coding agent one prompt to install iso-topology and draw. Kee
         <div className="iso-work-copy"><h3><a href="/examples/snowflake-schema">Snowflake schema <span aria-hidden="true">↗</span></a></h3><p>Follow dimension hierarchies beyond the central fact table.</p><div className="iso-work-actions"><a href="/assets/cases/snowflake-schema.svg">Full-size SVG ↗</a><a href="/assets/gallery/snowflake-schema.yaml">Editable source ↓</a><a href="/guides/start-from-gallery#snowflake-schema">Edit with your agent →</a></div></div>
       </div>
     </div>
-  </section>
-  <section className="iso-edit-demo" aria-labelledby="iso-edit-title">
-    <div className="iso-dev-section-head"><div><h2 id="iso-edit-title">Add a queue to an existing diagram.</h2><p>Switch between the two saved revisions. The original nodes stay in place.</p></div></div>
-  <section className="iso-project" aria-label="Editable architecture example">
-    <div className="iso-project-bar"><span><b aria-hidden="true">◇</b> EXAMPLE PROJECT <span className="iso-project-path">/ background-jobs</span></span><a href="/assets/articles/queue-edit/after.isotopo.json">Get the project <span aria-hidden="true">↓</span></a></div>
-    <div className="iso-project-body">
-      <div className="iso-change-panel">
-        <p className="iso-panel-label">THE CHANGE</p>
-        <p className="iso-change-description">Insert a Queue between API and Worker. Keep the other components, connections and colors.</p>
-        <div className="iso-edge-diff" aria-label="Connection changes"><span className="iso-diff-remove">− API → Worker</span><span className="iso-diff-add">+ API → Queue</span><span className="iso-diff-add">+ Queue → Worker</span></div>
-        <div className="iso-change-facts"><p>5 existing positions preserved</p><p>1 node added · 2 replacement edges</p></div>
-        <a className="iso-project-guide" href="/articles/edit-architecture-diagrams-with-ai">Reproduce this edit <span aria-hidden="true">→</span></a>
-      </div>
-      <div className="iso-preview-tabs">
-        <Tabs>
-          <Tab title="After">
-            <a className="iso-preview-image" href="/assets/articles/queue-edit/after.svg" aria-label="Open the revised architecture at full size"><img src="/assets/articles/queue-edit/after.svg" alt="API dispatches work through a new queue; Client, Redis, Postgres and Worker retain their positions" width="1600" height="980" loading="lazy" /></a>
-          </Tab>
-          <Tab title="Before">
-            <a className="iso-preview-image" href="/assets/articles/queue-edit/before.svg" aria-label="Open the original architecture at full size"><img src="/assets/articles/queue-edit/before.svg" alt="The original five-component architecture with a direct API-to-Worker connection" width="1600" height="980" loading="lazy" /></a>
-          </Tab>
-        </Tabs>
-      </div>
-    </div>
-    <div className="iso-project-footer"><span>Rendered by iso-topology <span className="iso-foot-divider">/</span> SVG + .isotopo.json</span><a href="/articles/edit-architecture-diagrams-with-ai#3-review-the-source-change-before-the-picture">View the source change →</a></div>
-  </section>
   </section>
   <section id="start-with-your-agent" className="iso-section iso-start" aria-labelledby="iso-start-title">
     <div className="iso-start-copy"><p className="iso-eyebrow">GET STARTED</p><h2 id="iso-start-title">Draw your first diagram.</h2><p>Paste this into your coding agent, in a local project folder. Replace the example with your system. The agent needs terminal and file access.</p><div className="iso-start-links"><a href="/quickstart#first-time-install-iso-topology">Install and connect manually →</a><a href="/quickstart">Complete quickstart →</a><a href="/articles/mermaid-to-isometric-architecture-diagrams">Compare with Mermaid →</a></div></div>
@@ -12529,25 +12529,51 @@ Source: https://iso-topology.mintlify.site/zh
 
 <div className="iso-home iso-engineering" data-home-path="/zh" lang="zh">
   <section className="iso-dev-intro" aria-labelledby="iso-home-title">
-    <div><p className="iso-dev-meta">iso-topology <span>/</span> 开源 · Apache-2.0</p><h1 id="iso-home-title">让 Agent 画图，<br />也帮你改图。</h1></div>
+    <div><p className="iso-dev-meta">开源 · Apache-2.0</p><h1 id="iso-home-title">让 Agent 画图，<br />也帮你改图。</h1></div>
     <div className="iso-dev-intro-right"><p>2.5D 架构图与可编辑项目，一起保存在本地。</p><div className="iso-actions"><a className="iso-primary" href="#start-with-your-agent">开始绘图 <span aria-hidden="true">→</span></a><a className="iso-secondary" href="https://github.com/NexusFox88/iso-topology">GitHub <span aria-hidden="true">↗</span></a></div><a className="iso-dev-manual" href="/zh/quickstart#first-time-install-iso-topology">手动安装 →</a></div>
   </section>
-  <section className="iso-system-hero" aria-label="ClickHouse 分析生态架构">
-    <div className="iso-system-bar"><span><strong>ClickHouse</strong><span className="iso-system-type"> / 分析生态架构</span></span><a href="/guides/start-from-gallery#clickhouse-analytics">使用这个模板 <span aria-hidden="true">↗</span></a></div>
-    <a className="iso-system-art" href="/assets/clickhouse-hub.svg" aria-label="打开完整 ClickHouse 架构图"><img src="/assets/clickhouse-hub.svg" alt="分层的 ClickHouse 仓库连接数据库、流式管道和对象存储，以及可视化工具和应用客户端。" width="1600" height="971" fetchPriority="high" /></a>
-    <div className="iso-system-caption"><p>数据库源 → 数据接入 → ClickHouse → 查询客户端</p><div><a href="/examples/clickhouse-architecture">查看架构说明 →</a><a href="/assets/clickhouse-hub.svg">放大架构图 ↗</a><a href="/assets/gallery/clickhouse-analytics.yaml">可编辑图源 ↓</a></div></div>
+  <section className="iso-system-hero" aria-label="LangChain / LangGraph Agent 执行流程">
+    <div className="iso-system-bar"><span><strong>LangChain / LangGraph</strong><span className="iso-system-type"> / Agent 执行流程</span></span><a href="/guides/start-from-gallery#langchain-agent-loop">使用这个模板 <span aria-hidden="true">↗</span></a></div>
+    <a className="iso-system-art" style={{ background: "#071e1b" }} href="/assets/cases/langchain-agent-loop.svg" aria-label="打开完整 LangChain / LangGraph 架构图"><img src="/assets/cases/langchain-agent-loop.svg" alt="沿模型、工具和检查点，看一次 Agent 执行。" width="2373" height="1199" fetchPriority="high" /></a>
+    <div className="iso-system-caption"><p>沿模型、工具和检查点，看一次 Agent 执行。</p><div><a href="/examples/langchain-agent-loop">查看架构说明 →</a><a href="/assets/cases/langchain-agent-loop.svg">放大架构图 ↗</a><a href="/assets/gallery/langchain-agent-loop.yaml">可编辑图源 ↓</a></div></div>
   </section>
   <div className="iso-dev-tools" aria-label="产品入口">
     <a href="/agent/workflow"><strong>MCP</strong><span>接入 Coding Agent</span><b aria-hidden="true">↗</b></a>
     <a href="/reference/cli"><strong>CLI</strong><span>在终端生成图片</span><b aria-hidden="true">↗</b></a>
     <a href="/guides/studio"><strong>Studio</strong><span>编辑已保存的项目</span><b aria-hidden="true">↗</b></a>
   </div>
+  <section className="iso-edit-demo" aria-labelledby="iso-edit-title">
+    <div className="iso-dev-section-head"><div><h2 id="iso-edit-title">在现有架构图中，加一个队列。</h2><p>切换查看两次保存的结果，原有节点保持在原来的位置。</p></div></div>
+  <section className="iso-project" aria-label="可编辑架构示例">
+    <div className="iso-project-bar"><span><b aria-hidden="true">◇</b> 示例项目 <span className="iso-project-path">/ background-jobs</span></span><a href="/assets/articles/queue-edit/after.isotopo.json">获取可编辑项目 <span aria-hidden="true">↓</span></a></div>
+    <div className="iso-project-body">
+      <div className="iso-change-panel">
+        <p className="iso-panel-label">本次修改</p>
+        <p className="iso-change-description">在 API 和 Worker 之间插入 Queue。保留其他组件、连接与配色。</p>
+        <div className="iso-edge-diff" aria-label="连接变化"><span className="iso-diff-remove">− API → Worker</span><span className="iso-diff-add">+ API → Queue</span><span className="iso-diff-add">+ Queue → Worker</span></div>
+        <div className="iso-change-facts"><p>保留 5 个原有节点的位置</p><p>新增 1 个节点 · 替换为 2 条连接</p></div>
+        <a className="iso-project-guide" href="/zh/articles/edit-architecture-diagrams-with-ai">复现这次修改 <span aria-hidden="true">→</span></a>
+      </div>
+      <div className="iso-preview-tabs">
+        <Tabs>
+          <Tab title="修改后">
+            <a className="iso-preview-image" href="/assets/articles/queue-edit/after.svg" aria-label="打开完整的修改后架构图"><img src="/assets/articles/queue-edit/after.svg" alt="API 通过新队列分发任务，Client、Redis、Postgres 和 Worker 保持原有位置" width="1600" height="980" loading="lazy" /></a>
+          </Tab>
+          <Tab title="修改前">
+            <a className="iso-preview-image" href="/assets/articles/queue-edit/before.svg" aria-label="打开完整的原始架构图"><img src="/assets/articles/queue-edit/before.svg" alt="原始五组件架构，API 直接连接 Worker" width="1600" height="980" loading="lazy" /></a>
+          </Tab>
+        </Tabs>
+      </div>
+    </div>
+    <div className="iso-project-footer"><span>由 iso-topology 渲染 <span className="iso-foot-divider">/</span> SVG + .isotopo.json</span><a href="/articles/edit-architecture-diagrams-with-ai#3-review-the-source-change-before-the-picture">查看源文件变化 →</a></div>
+  </section>
+  </section>
   <section id="architecture-collection" className="iso-collection" aria-labelledby="iso-collection-title">
     <div className="iso-dev-section-head"><div><h2 id="iso-collection-title">架构示例</h2><p>选一张图，下载图源，或让 Agent 按你的系统修改。</p></div><a href="/gallery">全部 21 个案例 →</a></div>
     <div className="iso-collection-grid">
-      <div className="iso-work iso-work-wide" id="work-langchain-agent-loop" data-work="langchain-agent-loop">
-        <a className="iso-work-art" href="/assets/cases/langchain-agent-loop.svg" style={{ background: "#071e1b" }} aria-label="LangChain / LangGraph：打开大图"><img src="/assets/cases/langchain-agent-loop.svg" alt="LangChain / LangGraph: 沿模型、工具和检查点，看一次 Agent 执行。" width="2373" height="1199" loading="lazy" /></a>
-        <div className="iso-work-copy"><h3><a href="/examples/langchain-agent-loop">LangChain / LangGraph <span aria-hidden="true">↗</span></a></h3><p>沿模型、工具和检查点，看一次 Agent 执行。</p><div className="iso-work-actions"><a href="/assets/cases/langchain-agent-loop.svg">打开大图 ↗</a><a href="/assets/gallery/langchain-agent-loop.yaml">可编辑图源 ↓</a><a href="/guides/start-from-gallery#langchain-agent-loop">用 Agent 改这张图 →</a></div></div>
+      <div className="iso-work iso-work-wide" id="work-clickhouse-analytics" data-work="clickhouse-analytics">
+        <a className="iso-work-art" href="/assets/clickhouse-hub.svg" style={{ background: "#0b0b0e" }} aria-label="ClickHouse：打开大图"><img src="/assets/clickhouse-hub.svg" alt="ClickHouse: 数据库源 → 数据接入 → ClickHouse → 查询客户端" width="1600" height="971" loading="lazy" /></a>
+        <div className="iso-work-copy"><h3><a href="/examples/clickhouse-architecture">ClickHouse <span aria-hidden="true">↗</span></a></h3><p>数据库源 → 数据接入 → ClickHouse → 查询客户端</p><div className="iso-work-actions"><a href="/assets/clickhouse-hub.svg">打开大图 ↗</a><a href="/assets/gallery/clickhouse-analytics.yaml">可编辑图源 ↓</a><a href="/guides/start-from-gallery#clickhouse-analytics">用 Agent 改这张图 →</a></div></div>
       </div>
       <div className="iso-work" id="work-duckdb-workbench" data-work="duckdb-workbench">
         <a className="iso-work-art" href="/assets/cases/duckdb-workbench.svg" style={{ background: "#f7f1dc" }} aria-label="DuckDB：打开大图"><img src="/assets/cases/duckdb-workbench.svg" alt="DuckDB: 从文件读取数据，在进程内运行 SQL，输出分析结果。" width="1992" height="1276" loading="lazy" /></a>
@@ -12594,32 +12620,6 @@ Source: https://iso-topology.mintlify.site/zh
         <div className="iso-work-copy"><h3><a href="/examples/snowflake-schema">Snowflake schema <span aria-hidden="true">↗</span></a></h3><p>从中心事实表，展开维度的层级关系。</p><div className="iso-work-actions"><a href="/assets/cases/snowflake-schema.svg">打开大图 ↗</a><a href="/assets/gallery/snowflake-schema.yaml">可编辑图源 ↓</a><a href="/guides/start-from-gallery#snowflake-schema">用 Agent 改这张图 →</a></div></div>
       </div>
     </div>
-  </section>
-  <section className="iso-edit-demo" aria-labelledby="iso-edit-title">
-    <div className="iso-dev-section-head"><div><h2 id="iso-edit-title">在现有架构图中，加一个队列。</h2><p>切换查看两次保存的结果，原有节点保持在原来的位置。</p></div></div>
-  <section className="iso-project" aria-label="可编辑架构示例">
-    <div className="iso-project-bar"><span><b aria-hidden="true">◇</b> 示例项目 <span className="iso-project-path">/ background-jobs</span></span><a href="/assets/articles/queue-edit/after.isotopo.json">获取可编辑项目 <span aria-hidden="true">↓</span></a></div>
-    <div className="iso-project-body">
-      <div className="iso-change-panel">
-        <p className="iso-panel-label">本次修改</p>
-        <p className="iso-change-description">在 API 和 Worker 之间插入 Queue。保留其他组件、连接与配色。</p>
-        <div className="iso-edge-diff" aria-label="连接变化"><span className="iso-diff-remove">− API → Worker</span><span className="iso-diff-add">+ API → Queue</span><span className="iso-diff-add">+ Queue → Worker</span></div>
-        <div className="iso-change-facts"><p>保留 5 个原有节点的位置</p><p>新增 1 个节点 · 替换为 2 条连接</p></div>
-        <a className="iso-project-guide" href="/zh/articles/edit-architecture-diagrams-with-ai">复现这次修改 <span aria-hidden="true">→</span></a>
-      </div>
-      <div className="iso-preview-tabs">
-        <Tabs>
-          <Tab title="修改后">
-            <a className="iso-preview-image" href="/assets/articles/queue-edit/after.svg" aria-label="打开完整的修改后架构图"><img src="/assets/articles/queue-edit/after.svg" alt="API 通过新队列分发任务，Client、Redis、Postgres 和 Worker 保持原有位置" width="1600" height="980" loading="lazy" /></a>
-          </Tab>
-          <Tab title="修改前">
-            <a className="iso-preview-image" href="/assets/articles/queue-edit/before.svg" aria-label="打开完整的原始架构图"><img src="/assets/articles/queue-edit/before.svg" alt="原始五组件架构，API 直接连接 Worker" width="1600" height="980" loading="lazy" /></a>
-          </Tab>
-        </Tabs>
-      </div>
-    </div>
-    <div className="iso-project-footer"><span>由 iso-topology 渲染 <span className="iso-foot-divider">/</span> SVG + .isotopo.json</span><a href="/articles/edit-architecture-diagrams-with-ai#3-review-the-source-change-before-the-picture">查看源文件变化 →</a></div>
-  </section>
   </section>
   <section id="start-with-your-agent" className="iso-section iso-start" aria-labelledby="iso-start-title">
     <div className="iso-start-copy"><p className="iso-eyebrow">开始使用</p><h2 id="iso-start-title">把你的系统画出来。</h2><p>在本地项目中，把右侧指令发给 Coding Agent，换成你自己的架构需求。Agent 需要能运行命令和保存文件。</p><div className="iso-start-links"><a href="/zh/quickstart#first-time-install-iso-topology">手动安装与接入 →</a><a href="/zh/quickstart">完整快速开始 →</a><a href="/articles/mermaid-to-isometric-architecture-diagrams">与 Mermaid 对比 →</a></div></div>
