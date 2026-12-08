@@ -1054,7 +1054,7 @@ nodes:
                 color: '#CAB3FF'
                 width: 3.4
                 dash: 9 7
-              label: checkpoint
+              label: ""
               labelFontSize: 32
               labelFontFamily: Source Sans Pro
               labelFontWeight: "600"

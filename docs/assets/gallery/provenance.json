@@ -12,7 +12,7 @@
     "id": "langchain-agent-loop",
     "source": "docs/assets/cases/langchain-agent-loop.json",
     "template": "/assets/gallery/langchain-agent-loop.yaml",
-    "source_sha256": "7f6d9c7db5b35417478611ff8e2eed252cc7bce7e30ac25b8566f0b3cdd36c37",
+    "source_sha256": "65ec076e411c04d53c2b034277a92e3db21a910f5e87b0eb1eb9b0b78189709f",
     "image": "/assets/cases/langchain-agent-loop.png",
     "svg": "/assets/cases/langchain-agent-loop.svg",
     "page": "/examples/langchain-agent-loop"
@@ -165,7 +165,7 @@
     "id": "e2b-code-lab",
     "source": "docs/assets/cases/e2b-code-lab.json",
     "template": "/assets/gallery/e2b-code-lab.yaml",
-    "source_sha256": "be14858479ed4c32815a00da0898508cb1603f61ffe292c9ca352d1597367966",
+    "source_sha256": "ba417cd2864ef193a2291e832fdc53ed25f63621d2bb023147be95d307786daa",
     "image": "/assets/cases/e2b-code-lab.png",
     "svg": "/assets/cases/e2b-code-lab.svg",
     "page": "/examples/e2b-code-lab"

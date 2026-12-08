@@ -510,10 +510,10 @@
   },
   {
     "source": "docs/assets/cases/langchain-agent-loop.json",
-    "source_sha256": "7f6d9c7db5b35417478611ff8e2eed252cc7bce7e30ac25b8566f0b3cdd36c37",
+    "source_sha256": "65ec076e411c04d53c2b034277a92e3db21a910f5e87b0eb1eb9b0b78189709f",
     "files_sha256": {
-      "docs/assets/cases/langchain-agent-loop.png": "23b58d2b142e861d34b88dc2bae789b5c9a7fb175baa8c795494bccbc1a38e90",
-      "docs/assets/cases/langchain-agent-loop.svg": "ac95ae19d709bc2457111141f66ad0c6990d1537222a0f87c7d46213c4dc90e6"
+      "docs/assets/cases/langchain-agent-loop.png": "4c8ddc40a2c049edeb6cdd54875cdffec8edd61b876e82f6dae8aac27ff68688",
+      "docs/assets/cases/langchain-agent-loop.svg": "30002fc75d8750ee760c9cf9db41384310f69b4473a70a57baa9ff7e52861748"
     },
     "connectors": 7
   },
@@ -528,10 +528,10 @@
   },
   {
     "source": "docs/assets/cases/e2b-code-lab.json",
-    "source_sha256": "be14858479ed4c32815a00da0898508cb1603f61ffe292c9ca352d1597367966",
+    "source_sha256": "ba417cd2864ef193a2291e832fdc53ed25f63621d2bb023147be95d307786daa",
     "files_sha256": {
-      "docs/assets/cases/e2b-code-lab.png": "3b153ac540fa844562b05c54a878fbe7485a1993ef00b1c255de36c469874bd2",
-      "docs/assets/cases/e2b-code-lab.svg": "b49a2d6a2e67ca44d916563e5077b9c9b0d5c39c234a6ac0a13e3b87d33cf6b8"
+      "docs/assets/cases/e2b-code-lab.png": "12c285cdd4d085f4cb08f1c9fae8c816a540500da2ad5d5b82f3de2933c52922",
+      "docs/assets/cases/e2b-code-lab.svg": "70927405e8922edd2e2c01106b27ea5792766683ad2a89c9ad1f9073b1514fc1"
     },
     "connectors": 3
   },

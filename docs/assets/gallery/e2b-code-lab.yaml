@@ -503,7 +503,7 @@ nodes:
                 h: 45
               offset:
                 wx: -570
-                wy: 25
+                wy: -30
                 wz: 44
               style:
                 palette:
@@ -988,7 +988,7 @@ nodes:
               stroke:
                 color: '#B1DFF7'
                 width: 3.4
-              label: execute
+              label: ""
               labelFontSize: 32
               labelFontFamily: Source Sans Pro
               labelFontWeight: "600"
