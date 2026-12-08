@@ -73,7 +73,7 @@ If the npm registry is unavailable, the same versioned release package remains a
 
 `isotopo studio` creates a starter only when architecture.yaml does not exist in the current directory. Existing files are preserved. Use `isotopo studio existing.yaml` for your file. Open the URL printed in the terminal; accepted edits auto-save to source. Stop with Ctrl+C.
 
-Upgrade: stop Studio and rerun the installer for the desired version; rerun `npm install -g @nexusfox88/iso-topology@latest` for a global npm install, or use `@latest` with npx; restart your MCP client to load the update. Uninstall: for global npm run `npm uninstall -g @nexusfox88/iso-topology`; for native installation remove isotopo and isotopo-mcp from the install directory (.exe on Windows). The npm engine cache is ~/.cache/iso-topology and can be removed separately. Your diagram files are kept.
+Upgrade: stop Studio and rerun the installer for the desired version; rerun `npm install -g @nexusfox88/iso-topology@latest` for a global npm install, or use `@latest` with npx; rerun `isotopo setup <client>` for native-path configurations, or restart npx-based MCP connections to load the update. Uninstall: for global npm run `npm uninstall -g @nexusfox88/iso-topology`; for native installation remove isotopo and isotopo-mcp from the install directory (.exe on Windows). The npm engine cache is ~/.cache/iso-topology and can be removed separately. Your diagram files are kept.
 
 ### Manual download
 
