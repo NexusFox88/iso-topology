@@ -53,7 +53,7 @@ separately because availability and rate limits can make them intermittent.
 
 ## Hosting and deployment
 
-Use Mintlify's free **Starter** plan and its assigned free subdomain. A paid
+Use Mintlify's **Free** plan and its assigned free subdomain. A paid
 plan, custom domain, and credit card are not needed for the initial site.
 Confirm the current plan in the dashboard before completing onboarding.
 
@@ -83,16 +83,16 @@ For each published change:
    [schema download](https://iso-topology.mintlify.site/agent/schema/dsl.schema.json), and sample links on
    the public URL. Check search after indexing completes.
 3. Verify that the deployment corresponds to the intended Git commit.
-4. Verify that the plan remains Starter and no paid add-on is enabled.
+4. Verify that the plan remains Free and no paid add-on is enabled.
 
 The first hosted deployment succeeded on **2026-10-12**, using documentation
 from commit `756ea0c9a3b4e0adfa7802ad3a9ead73032bcc4d`. The 27 navigation pages,
 `sitemap.xml`, `llms.txt`, and `llms-full.txt` are publicly accessible. The root
 READMEs link to the official site.
 
-The dashboard's current plan is **Starter ($0/month)**. An existing promotional
-Pro trial is separate from the site's hosting requirement; do not upgrade or
-make the documentation depend on trial-only features.
+The dashboard showed **Free ($0/month)** on 2026-12-08. Older notes called the
+free tier Starter; the current Starter tier is paid. Do not upgrade or make the
+documentation depend on paid or trial-only features.
 
 ## Recovery and later changes
 
@@ -299,10 +299,13 @@ updating provenance. Keep the D2 example in the article identical to its source.
 
 Mintlify also returned 404 for `assets/architecture-change-record.txt`. Both
 language versions link to the byte-verified file at its immutable repository
-revision, and `docs.json` redirects the former asset URL. Check both the article
-download and the legacy URL after deployment; a local file's existence does not
-prove the host serves its extension. The published download audit verifies the
-linked bytes against the source file.
+revision. A legacy redirect is configured in `docs.json`, but production still
+returned 404 for that static path on 2026-12-08, including an uncached request.
+Do not claim the old URL is restored until an HTTP check confirms it; maintained
+pages use the verified raw download directly. Check both the article download
+and the legacy URL after deployment. A local file's existence does not prove the
+host serves its extension. The published download audit verifies the linked
+bytes against the source file.
 
 `python3 tools/check_editable_comparison_projects.py --write` rebuilds the three `.isotopo.json` downloads from the reviewed comparison YAML. The docs gate runs it without `--write`, checks exact SVG replay, and exercises a source rename followed by reopen. Keep these downloads distinct from the immutable historical comparison evidence.
 
