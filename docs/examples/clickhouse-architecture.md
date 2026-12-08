@@ -16,6 +16,17 @@ that every displayed integration is configured in a real system.
 
 [Open the full-size SVG](../assets/clickhouse-hub.svg) · [Download PNG](../assets/clickhouse-hub.png) to inspect the connections and labels. The image is generated from the complete source below.
 
+The group names and warehouse features use larger text on their own surfaces.
+The surrounding tiles identify integrations by logo; their names are listed below.
+
+| Group | Components shown |
+| --- | --- |
+| Databases | PostgreSQL, Snowflake, MariaDB, MySQL, MongoDB, SQLite |
+| Streams & logs | Kafka, Pulsar, Spark, Flink, Prometheus, Sentry |
+| Query tools | Grafana, Kibana, Jupyter, a generic BI client |
+| App clients | Python, Java, .NET, Rust, Go, Node.js |
+| Lakes & storage | Databricks, Hadoop, Google Cloud, MinIO |
+
 ## Get the complete source
 
 The [complete YAML](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/clickhouse-hub/input.yaml)
@@ -42,8 +53,8 @@ For a pinned build, check out a tested tag or commit before building.
 The `hub` group contains the ClickHouse header, integration tiles and database
 features. The surrounding groups organize logos by role. Reusable presets set
 the dark faces and yellow accent; `place` relationships arrange groups.
-Some connectors have explicit waypoints, so this example is not entirely
-coordinate-free.
+The core feature tiles reserve room for their labels. Fixed contour ports keep
+the query and storage links attached to the warehouse boundary.
 
 ## Adapt it to your system
 
@@ -60,7 +71,7 @@ Open the local Studio URL printed by the command. Parseable source edits automat
 2. Change `theme.presets.chYellow` to adjust the accent style consistently.
 3. Remove unused parts together with any connectors that reference them.
 4. Re-render and inspect the Ingest / Query paths. When moving groups, review
-   explicit connector waypoints; they may still reflect the original layout.
+   connector ports and the space reserved for labels.
 
 ## Validate and publish
 

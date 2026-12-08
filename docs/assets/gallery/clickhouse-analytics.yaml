@@ -2,7 +2,7 @@
 # Relationships, geometry and authored routing constraints remain explicit.
 canvas: {background: "#0B0B0E", grid: "", padding: 80}
 theme:
-  text: {family: "Inter, system-ui, sans-serif", size: 10, weight: "600", color: "#AEB9D6"}
+  text: {family: "Source Sans Pro", size: 34, weight: "600", color: "#AEB9D6"}
   presets:
     # ---- ClickHouse yellow action GLASS (Integrations / ClickPipes) ----
     chYellow:
@@ -13,7 +13,7 @@ theme:
         left: {fill: {"kind": "solid", "color": "#8E9220"}}
         right: {fill: {"kind": "solid", "color": "#9DA22A"}}
       effects: {cornerRadius: 16, faceSplit: true, opacity: 0.86}
-      text: {color: "#2A2200"}
+      text: {size: 34, color: "#202300"}
     # ---- internal neutral feature GLASS (Dictionaries / Projections / Mat views) ----
     grey:
       stroke: {color: "#ADADB4", width: 1}
@@ -23,7 +23,7 @@ theme:
         left: {fill: {"kind": "solid", "color": "#4C4C52"}}
         right: {fill: {"kind": "solid", "color": "#404045"}}
       effects: {cornerRadius: 14, faceSplit: true, opacity: 0.80}
-      text: {color: "#F4F4F6"}
+      text: {size: 34, color: "#FFFFFF"}
     # ---- dark brand-logo GLASS chip (neutral charcoal) ----
     chip:
       stroke: {color: "#5C5D67", width: 1}
@@ -43,7 +43,7 @@ theme:
         left: {fill: {"kind": "solid", "color": "#18181C"}}
         right: {fill: {"kind": "solid", "color": "#131316"}}
       effects: {cornerRadius: 16, faceSplit: true, opacity: 0.88}
-      text: {color: "#FBFF81"}
+      text: {size: 36, color: "#FBFF81"}
     trayInner:
       stroke: {color: "#44454D", width: 1}
       palette: {left: "#0F0F12", right: "#1C1C20"}
@@ -62,7 +62,7 @@ theme:
         left: {fill: {"kind": "solid", "color": "#161618"}}
         right: {fill: {"kind": "solid", "color": "#111113"}}
       effects: {cornerRadius: 18, faceSplit: true, opacity: 0.62}
-      text: {color: "#C5CB66"}
+      text: {size: 36, color: "#EFF2BC"}
     trayHub:
       stroke: {color: "#FBFF81", width: 1.8}
       palette: {left: "#0E0E10", right: "#1C1C20"}
@@ -71,7 +71,7 @@ theme:
         left: {fill: {"kind": "solid", "color": "#1C1C20"}}
         right: {fill: {"kind": "solid", "color": "#161618"}}
       effects: {cornerRadius: 22, faceSplit: true, opacity: 0.66}
-      text: {color: "#FBFF81"}
+      text: {size: 36, color: "#FBFF81"}
 nodes:
   scene:
     shape: composite
@@ -81,48 +81,48 @@ nodes:
         offset: {wx: -294, wy: -38}
         shape: iso_text
         geom: {w: 560, d: 26, h: 4}
-        label: "ClickHouse — Real-Time Data Warehouse & Database"
+        label: "ClickHouse analytics ecosystem"
         style:
           palette: {top: "#0B0B0E"}
-          text: {orient: screen, size: 23, weight: "700", color: "#FBFF81"}
+          text: {orient: screen, size: 34, weight: "700", color: "#FBFF81"}
       # ============ HERO: the ClickHouse hub ============
       - id: hub
-        geom: {d: 460}
+        geom: {w: 670, d: 500}
         preset: trayHub
         shape: group
-        label: "ClickHouse"
+        label: ""
         parts:
           - id: chhead
             offset: {wx: 65, wy: 24}
             preset: chHead
             shape: rectangle
-            geom: {w: 360, d: 60, h: 18}
+            geom: {w: 540, d: 90, h: 18}
             icon: "iso://si/clickhouse/FBFF81"
-            label: "REAL-TIME DATA WAREHOUSE & DATABASE"
+            label: "ClickHouse"
           - id: actions
-            offset: {wx: 63, wy: 108}
+            offset: {wx: 65, wy: 145}
             shape: group
             preset: trayInner
             layout: {mode: row, gap: 0.7}
             parts:
-              - {id: integ, preset: chYellow, shape: rectangle, geom: {w: 140, d: 70, h: 24}, icon: "iso://glyph/etl", label: "Integrations"}
-              - {id: pipes, preset: chYellow, shape: rectangle, geom: {w: 140, d: 70, h: 24}, icon: "iso://glyph/bolt", label: "ClickPipes"}
+              - {id: integ, preset: chYellow, shape: rectangle, geom: {w: 230, d: 100, h: 24}, label: "Integrations"}
+              - {id: pipes, preset: chYellow, shape: rectangle, geom: {w: 230, d: 100, h: 24}, label: "ClickPipes"}
           - id: feats
-            offset: {wx: 24, wy: 265}
+            offset: {wx: 24, wy: 310}
             shape: group
             preset: trayInner
             layout: {mode: row, gap: 0.7}
             parts:
-              - {id: dict, preset: grey, shape: rectangle, geom: {w: 110, d: 66, h: 22}, icon: "iso://glyph/database/light", label: "Dictionaries"}
-              - {id: proj, preset: grey, shape: rectangle, geom: {w: 110, d: 66, h: 22}, icon: "iso://glyph/table/light", label: "Projections"}
-              - {id: matv, preset: grey, shape: rectangle, geom: {w: 110, d: 66, h: 22}, icon: "iso://glyph/bolt/light", label: "Materialized views"}
+              - {id: dict, preset: grey, shape: rectangle, geom: {w: 190, d: 100, h: 22}, label: "Dictionaries"}
+              - {id: proj, preset: grey, shape: rectangle, geom: {w: 190, d: 100, h: 22}, label: "Projections"}
+              - {id: matv, preset: grey, shape: rectangle, geom: {w: 190, d: 100, h: 22}, label: "Materialized\nviews"}
       # ============ Top-left: Databases & data warehouses ============
       - id: dbs
         geom: {d: 220}
         offset: {wx: -449, wy: 207}
         preset: tray
         shape: group
-        label: "Databases & data warehouses"
+        label: "Databases"
         layout: {mode: grid, cols: 3, gap: 0.6}
         parts:
           - {id: pg, preset: chip, shape: rectangle, geom: {w: 66, d: 60, h: 18}, icon: "iso://si/postgresql/light"}
@@ -134,10 +134,10 @@ nodes:
       # ============ Bottom-left: Streams, logs & analytics ============
       - id: streams
         geom: {d: 220}
-        offset: {wx: 200, wy: 765}
+        offset: {wx: 180, wy: 850}
         preset: tray
         shape: group
-        label: "Streams, logs & analytics"
+        label: "Streams & logs"
         layout: {mode: grid, cols: 3, gap: 0.6}
         parts:
           - {id: kafka, preset: chip, shape: rectangle, geom: {w: 66, d: 60, h: 18}, icon: "iso://si/apachekafka/light"}
@@ -148,11 +148,11 @@ nodes:
           - {id: sentry, preset: chip, shape: rectangle, geom: {w: 66, d: 60, h: 18}, icon: "iso://si/sentry/light"}
       # ============ Top-right: Tooling & visualization ============
       - id: tooling
-        geom: {d: 230}
-        offset: {wx: 166, wy: -360}
+        geom: {w: 240, d: 230}
+        offset: {wx: 215, wy: -500}
         preset: tray
         shape: group
-        label: "Tooling & visualization"
+        label: "Query tools"
         parts:
           - {offset: {wx: 24, wy: 24}, id: graf, preset: chip, shape: rectangle, geom: {w: 66, d: 60, h: 18}, icon: "iso://si/grafana/light"}
           - {offset: {wx: 114, wy: 24}, id: kib, preset: chip, shape: rectangle, geom: {w: 66, d: 60, h: 18}, icon: "iso://si/kibana/light"}
@@ -161,10 +161,10 @@ nodes:
       # ============ Bottom-right: Apps & language clients ============
       - id: apps
         geom: {d: 220}
-        offset: {wx: 707, wy: -192}
+        offset: {wx: 950, wy: -250}
         preset: tray
         shape: group
-        label: "Apps & language clients"
+        label: "App clients"
         layout: {mode: grid, cols: 3, gap: 0.6}
         parts:
           - {id: py, preset: chip, shape: rectangle, geom: {w: 66, d: 60, h: 18}, icon: "iso://si/python/light"}
@@ -176,10 +176,10 @@ nodes:
       # ============ Bottom-center: Data lakes & object storage ============
       - id: lakes
         geom: {d: 130}
-        offset: {wx: 464, wy: 566}
+        offset: {wx: 650, wy: 730}
         preset: tray
         shape: group
-        label: "Data lakes & object storage"
+        label: "Lakes & storage"
         layout: {mode: row, gap: 0.6}
         parts:
           - {id: dbx, preset: chip, shape: rectangle, geom: {w: 66, d: 60, h: 18}, icon: "iso://si/databricks/light"}
@@ -188,10 +188,10 @@ nodes:
           - {id: minio, preset: chip, shape: rectangle, geom: {w: 66, d: 60, h: 18}, icon: "iso://si/minio/light"}
     connectors:
       # left categories -> hub (Ingest)
-      - {from: dbs, to: hub, routing: orthogonal, arrow: triangle, stroke: {color: "#8E9220", width: 3, dash: "9 7", gradient: {from: "#8E9220", to: "#FBFF81"}}, label: "Ingest"}
-      - {waypoints: [{wx: 263, wy: 765}, {wx: 263, wy: 590}, {wx: 267, wy: 590}, {wx: 267, wy: 493}, {wx: 268, wy: 493}], from: streams, to: hub, routing: orthogonal, arrow: triangle, stroke: {color: "#8E9220", width: 3, dash: "9 7", gradient: {from: "#8E9220", to: "#FBFF81"}}, label: "Ingest"}
-      # hub -> right categories (Query)
-      - {waypoints: [{wx: 268, wy: -122}, {wx: 268, wy: -122}, {wx: 268, wy: -24}], from: tooling, to: hub, routing: orthogonal, arrow: triangle, stroke: {color: "#8E9220", width: 3, dash: "9 7", gradient: {from: "#8E9220", to: "#FBFF81"}}, label: "Query"}
-      - {waypoints: [{wx: 605, wy: -82}, {wx: 605, wy: 154}, {wx: 490, wy: 154}], from: apps, to: hub, routing: orthogonal, arrow: triangle, stroke: {color: "#8E9220", width: 3, dash: "9 7", gradient: {from: "#8E9220", to: "#FBFF81"}}, label: "Query"}
-      # data lakes <-> hub (ingest + query as external sources)
-      - {waypoints: [{wx: 606, wy: 535}, {wx: 606, wy: 256}, {wx: 490, wy: 256}], from: lakes, to: hub, routing: orthogonal, arrow: triangle, stroke: {color: "#8E9220", width: 3, dash: "9 7", gradient: {from: "#8E9220", to: "#FBFF81"}}, label: "Ingest / external"}
+      - {from: dbs, to: hub, routing: orthogonal, arrow: triangle, stroke: {color: "#8E9220", width: 3, dash: "9 7", gradient: {from: "#8E9220", to: "#FBFF81"}}, labelFontSize: 30, labelFontFamily: "Source Sans Pro", labelFontWeight: "600", label: "Ingest"}
+      - {from: streams, to: hub, routing: orthogonal, arrow: triangle, stroke: {color: "#8E9220", width: 3, dash: "9 7", gradient: {from: "#8E9220", to: "#FBFF81"}}, labelFontSize: 30, labelFontFamily: "Source Sans Pro", labelFontWeight: "600", label: "Ingest"}
+      # Query clients -> hub (Query)
+      - {from: tooling.port-front, to: hub.port-back, routing: orthogonal, arrow: triangle, stroke: {color: "#8E9220", width: 3, dash: "9 7", gradient: {from: "#8E9220", to: "#FBFF81"}}, labelFontSize: 30, labelFontFamily: "Source Sans Pro", labelFontWeight: "600", label: "Query"}
+      - {from: apps, to: hub, routing: orthogonal, arrow: triangle, stroke: {color: "#8E9220", width: 3, dash: "9 7", gradient: {from: "#8E9220", to: "#FBFF81"}}, labelFontSize: 30, labelFontFamily: "Source Sans Pro", labelFontWeight: "600", label: "Query"}
+      # Data lakes -> hub (ingest / external sources)
+      - {from: lakes.port-back, to: hub.port-right, routing: orthogonal, arrow: triangle, stroke: {color: "#8E9220", width: 3, dash: "9 7", gradient: {from: "#8E9220", to: "#FBFF81"}}, labelFontSize: 30, labelFontFamily: "Source Sans Pro", labelFontWeight: "600", label: "Ingest / external"}

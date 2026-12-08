@@ -96,5 +96,5 @@
 - [有哪些开源架构图工具？按工作流选择](https://iso-topology.mintlify.site/zh/guides/open-source-architecture-diagram-tools.md): 按可编辑云架构图、Terraform 视图、Agent 与画布协作、等距插图选择工具，用一次保存后的修改检验是否适合团队。
 - [在 Studio 中编辑与保存](https://iso-topology.mintlify.site/zh/guides/studio.md): 理解本地 Studio 的源码同步、自动保存、节点拖拽和静态导出。
 - [常见问题与排错](https://iso-topology.mintlify.site/zh/guides/troubleshooting.md): 解决命令找不到、版本不一致、布局遮挡、自动保存和导出失败。
-- [开源架构图工具，让 Agent 与你持续编辑](https://iso-topology.mintlify.site/zh/index.md): 给已有 Coding Agent 一段提示词，完成 iso-topology 安装并看到架构图；继续对话迭代，或在 Studio 微调。也可手动安装。
+- [可编辑的 2.5D 架构图](https://iso-topology.mintlify.site/zh/index.md): 给已有 Coding Agent 一段提示词，完成 iso-topology 安装并看到架构图；继续对话迭代，或在 Studio 微调。也可手动安装。
 - [用 Agent 画出第一张架构图](https://iso-topology.mintlify.site/zh/quickstart.md): 沿用已安装的 Coding Agent：让它安装 iso-topology 并直接出图，或选择手动安装，再通过对话和 Studio 持续修改。

@@ -84,7 +84,7 @@
     "id": "clickhouse-analytics",
     "source": "samples/topology/clickhouse-hub/input.yaml",
     "template": "/assets/gallery/clickhouse-analytics.yaml",
-    "source_sha256": "f1959a5b0f073b11f4ae97dca856e4ef5c0dc6c5ca4511208aa427402f0c4a19",
+    "source_sha256": "268283acd1cc83aeda2d5f76f9b644c2b32f74669b550b188e48507666890505",
     "image": "/assets/clickhouse-hub.png",
     "svg": "/assets/clickhouse-hub.svg",
     "page": "/examples/clickhouse-architecture"

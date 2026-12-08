@@ -19,11 +19,11 @@
   },
   {
     "source": "samples/topology/clickhouse-hub/input.yaml",
-    "source_sha256": "f1959a5b0f073b11f4ae97dca856e4ef5c0dc6c5ca4511208aa427402f0c4a19",
+    "source_sha256": "268283acd1cc83aeda2d5f76f9b644c2b32f74669b550b188e48507666890505",
     "files_sha256": {
-      "docs/assets/clickhouse-hub.png": "89e799184a00f3079179e00f5af1fa0101ac2b21ba6fb081385d4c071ca4b532",
-      "docs/assets/clickhouse-hub.svg": "09160fc28d766957f604f01a6266b9a638f1387c214772fe03085ab17ed9a374",
-      "docs/assets/examples/clickhouse-hub.png": "89e799184a00f3079179e00f5af1fa0101ac2b21ba6fb081385d4c071ca4b532"
+      "docs/assets/clickhouse-hub.png": "1c66f99b747cd1ad500cd101f1c4296cd0bb18ed0b63877255b9cbf735dc36fd",
+      "docs/assets/clickhouse-hub.svg": "f76ec125335b871fc28bed1ab11017c9c0e88e96ef814c441bac971c13e81bed",
+      "docs/assets/examples/clickhouse-hub.png": "1c66f99b747cd1ad500cd101f1c4296cd0bb18ed0b63877255b9cbf735dc36fd"
     },
     "connectors": 5
   },
