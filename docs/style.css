@@ -289,7 +289,7 @@
 @media(max-width:760px){.iso-collection{padding-top:32px}.iso-collection-grid{grid-template-columns:1fr;gap:24px}.iso-work-art{aspect-ratio:auto}.iso-work-art img{height:auto}.iso-work-copy{padding:16px 0 8px}.iso-work-actions{gap:0 18px}.iso-work-wide{grid-column:auto}}
 
 /* Artwork leads; the player adds only navigation and direct actions. */
-.iso-carousel{border:0;border-radius:0;background:transparent}
+.iso-carousel{border:0;border-radius:0;background:transparent;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;height:var(--iso-player-height,calc(100svh - 140px));min-width:0;align-self:start}
 .iso-carousel .iso-system-bar{padding:10px 0;background:transparent;border:0;gap:16px;font-family:inherit}
 .iso-carousel .iso-system-bar>span{min-width:0;margin-right:auto}
 .iso-carousel .iso-system-bar strong{color:var(--iso-ink);font-size:16px;line-height:1.4;font-weight:550}
@@ -298,7 +298,7 @@
 .iso-carousel-count{color:var(--iso-muted);min-width:60px;text-align:center}
 .iso-carousel-controls button{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border:0;border-radius:3px;color:var(--iso-ink);background:transparent;font:inherit;font-size:16px;cursor:pointer}
 .iso-carousel-controls button:hover{background:var(--iso-hover)}
-.iso-carousel .iso-system-art{padding:0;aspect-ratio:1600/1000;display:flex;align-items:center;justify-content:center;touch-action:pan-y;border-radius:3px;overflow:hidden}
+.iso-carousel .iso-system-art{padding:0;aspect-ratio:auto;min-height:0;display:flex;align-items:center;justify-content:center;touch-action:pan-y;border-radius:3px;overflow:hidden}
 .iso-carousel .iso-system-art img{height:100%;width:100%;object-fit:contain}
 .iso-carousel .iso-system-caption{min-height:68px;align-items:center;border:0;padding:12px 0;font-size:12px}
 .iso-carousel .iso-system-caption>p{max-width:55ch}
@@ -318,3 +318,73 @@
 .dark{--iso-diff-minus:#E3A7A4;--iso-diff-plus:#9DE1C5}
 
 .iso-work a:focus-visible{outline:2px solid var(--iso-brand);outline-offset:-3px}
+
+/* Share the first screen between the introduction and the complete player. */
+@media(min-width:1000px){
+ .iso-home.iso-engineering{display:grid;grid-template-columns:360px minmax(0,1fr);column-gap:32px}
+ .iso-home.iso-engineering> *{grid-column:1/-1}
+ .iso-home.iso-engineering>.iso-dev-intro{grid-column:1;grid-row:1;display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:22px;padding:24px 0}
+ .iso-home.iso-engineering>.iso-system-hero{grid-column:2;grid-row:1}
+ .iso-engineering h1,.iso-engineering[lang="zh"] h1{font-size:34px;line-height:1.18;margin-top:16px}
+ .iso-dev-intro-right{justify-self:auto;max-width:none}
+ .iso-dev-intro-right>p{font-size:14px;line-height:1.65}
+ .iso-dev-meta{font-size:10px}.iso-dev-meta span{padding:0 5px}
+ .iso-engineering .iso-actions{gap:20px}
+ .iso-carousel .iso-system-caption{display:block;min-height:0;padding:8px 0}
+ .iso-carousel .iso-system-caption>p{max-width:none}
+ .iso-carousel .iso-system-caption>div{gap:16px}
+ .iso-carousel-picker img{height:46px}
+ .iso-carousel-picker button{flex-basis:92px;padding-bottom:5px}
+ .iso-carousel-picker span{font-size:11px;padding-top:5px}
+}
+@media(max-width:999px){
+ .iso-dev-intro{display:block;padding:14px 0 8px}
+ .iso-engineering h1,.iso-engineering[lang="zh"] h1{font-size:26px;line-height:1.15;margin:6px 0 8px}
+ .iso-engineering h1 br{display:none}
+ .iso-dev-intro-right{max-width:none}
+ .iso-dev-intro-right>p{font-size:12px;line-height:1.5}
+ .iso-engineering .iso-actions{display:inline-flex;margin:10px 18px 0 0;gap:18px;vertical-align:middle}
+ .iso-engineering .iso-actions a{font-size:12px;min-height:34px}
+ .iso-dev-manual{font-size:11px;min-height:30px;vertical-align:middle}
+ .iso-carousel .iso-system-caption{min-height:0;padding:6px 0;font-size:11px}
+ .iso-carousel .iso-system-caption>div{margin-top:0;gap:0 16px}
+ .iso-carousel-picker{padding-bottom:6px;gap:10px}
+ .iso-carousel-picker img{height:38px}
+ .iso-carousel-picker button{padding-bottom:4px;flex-basis:78px}
+ .iso-carousel-picker span{font-size:10px;padding-top:4px}
+}
+@media(max-height:740px){
+ .iso-carousel .iso-system-caption>p{display:none}
+ .iso-carousel-picker img{display:none}
+ .iso-carousel-picker button{flex-basis:auto;padding:8px 4px}
+ .iso-carousel-picker span{font-size:11px;padding:0}
+}
+/* Reserve the same caption space for every slide so artwork never jumps. */
+.iso-carousel .iso-system-caption{height:76px;display:block}
+.iso-carousel .iso-system-caption>p{height:32px}
+.iso-carousel .iso-system-caption>div{gap:12px}
+@media(max-width:999px){.iso-carousel .iso-system-caption{height:78px}.iso-carousel .iso-system-caption>p{height:38px}.iso-carousel .iso-system-caption>div{font-size:10px}}
+@media(max-height:740px){.iso-carousel .iso-system-caption{height:40px}}
+
+@media(min-width:1000px){
+ .iso-carousel .iso-system-caption{height:52px;display:flex;padding:6px 0}
+ .iso-carousel .iso-system-caption>p{height:auto;max-width:45%}
+ .iso-carousel-picker{padding-bottom:4px}
+ .iso-carousel-picker img{height:34px}
+ .iso-carousel-picker button{padding-bottom:3px}
+ .iso-carousel-picker span{font-size:10px;padding-top:4px}
+}
+@media(min-width:1000px) and (max-height:740px){.iso-carousel .iso-system-caption{height:40px}}
+@media(max-width:760px){.iso-dev-intro .iso-secondary{display:none}}
+@media(max-width:760px) and (max-height:650px){.iso-dev-meta,.iso-dev-intro-right>p{display:none}}
+@media(min-width:760px) and (max-width:999px) and (max-height:600px){
+ .iso-home.iso-engineering{display:grid;grid-template-columns:240px minmax(0,1fr);column-gap:24px}
+ .iso-home.iso-engineering> *{grid-column:1/-1}
+ .iso-home.iso-engineering>.iso-dev-intro{grid-column:1;grid-row:1;align-self:center;padding:12px 0}
+ .iso-home.iso-engineering>.iso-system-hero{grid-column:2;grid-row:1}
+ .iso-engineering h1,.iso-engineering[lang="zh"] h1{font-size:24px}
+ .iso-dev-meta{display:none}
+ .iso-dev-intro .iso-secondary{display:none}
+}
+
+@media(min-width:1000px) and (max-width:1100px){.iso-carousel .iso-system-caption>p{display:none}}

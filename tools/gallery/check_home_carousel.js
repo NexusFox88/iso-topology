@@ -8,6 +8,16 @@
   const works = [...document.querySelectorAll('.iso-work')];
   assert(buttons.length === works.length + 1, 'Missing artwork');
   const image = hero.querySelector('.iso-system-art img');
+  await document.fonts.ready;
+  window.scrollTo({top: 0, behavior: 'instant'});
+  await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+  const viewportHeight = window.visualViewport?.height || innerHeight;
+  const headline = document.querySelector('.iso-dev-intro h1');
+  if (innerWidth >= 1000) {
+    assert(headline.getBoundingClientRect().height <= parseFloat(getComputedStyle(headline).lineHeight) * 2 + 1,
+      'Desktop headline is squeezed into more than two lines');
+  }
+  assert(hero.getBoundingClientRect().bottom <= viewportHeight, 'Player needs vertical scrolling on first load');
   const heights = [];
   for (let i = 0; i < buttons.length; i++) {
     buttons[i].click();
@@ -15,6 +25,9 @@
     assert(hero.querySelectorAll('[aria-pressed="true"]').length === 1, 'Ambiguous selection');
     assert(buttons[i].getAttribute('aria-pressed') === 'true', 'Wrong thumbnail selected');
     assert(hero.querySelector('.iso-carousel-count').textContent.startsWith(String(i + 1).padStart(2, '0')), 'Wrong count');
+    assert(hero.querySelector('.iso-carousel-picker').getBoundingClientRect().bottom <= viewportHeight,
+      'Slide controls fell below the viewport');
+    assert(image.getBoundingClientRect().height > 80, 'Artwork collapsed to make the player fit');
     heights.push(hero.querySelector('.iso-system-art').getBoundingClientRect().height);
     if (i) {
       const source = works[i - 1];

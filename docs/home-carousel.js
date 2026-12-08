@@ -63,6 +63,24 @@
     hero.classList.add('iso-carousel');
     hero.setAttribute('aria-roledescription', zh ? '轮播' : 'carousel');
     hero.setAttribute('aria-label', zh ? '架构图作品精选' : 'Selected architecture diagrams');
+    // Size the entire player, including its controls, inside the initial viewport.
+    // Document coordinates keep scrolling from changing the artwork's size.
+    const fit = () => {
+      if (!hero.isConnected) return;
+      const viewport = window.visualViewport?.height || window.innerHeight;
+      const top = hero.getBoundingClientRect().top + window.scrollY;
+      const height = Math.max(0, Math.floor(viewport - top - 16));
+      const value = `${height}px`;
+      if (hero.style.getPropertyValue('--iso-player-height') !== value) {
+        hero.style.setProperty('--iso-player-height', value);
+      }
+    };
+    const resize = new ResizeObserver(fit);
+    resize.observe(home.querySelector('.iso-dev-intro'));
+    on(window, 'resize', fit);
+    if (window.visualViewport) on(window.visualViewport, 'resize', fit);
+    document.fonts.ready.then(fit);
+    fit();
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
     let current = 0, auto = !motion.matches, hover = hero.matches(':hover'), visible = false, timer;
     function schedule() {
@@ -131,7 +149,7 @@
     on(motion, 'change', () => { if (motion.matches) auto = false; schedule(); });
     const observer = new IntersectionObserver(entries => { visible = entries[0].isIntersecting; schedule(); }, {threshold: 0.15});
     observer.observe(hero);
-    mounted.set(home, () => { clearTimeout(timer); abort.abort(); observer.disconnect(); });
+    mounted.set(home, () => { clearTimeout(timer); abort.abort(); observer.disconnect(); resize.disconnect(); });
     select(0, false);
   }
   function scan() {
