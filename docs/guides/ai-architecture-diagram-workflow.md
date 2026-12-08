@@ -23,7 +23,7 @@ You will keep three things: the architectural description, its current placement
 Install the current CLI if you do not have it:
 
 ```bash
-go install github.com/NexusFox88/iso-topology/cmd/isotopo@main
+go install github.com/NexusFox88/iso-topology/cmd/isotopo@latest
 ```
 
 This requires Go and its binary directory on your PATH; see [installation](../getting-started/01-install.md) for alternatives. For repeatable team builds, record the engine revision and use the same binary for subsequent renders.

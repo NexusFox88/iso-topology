@@ -5,7 +5,7 @@ description: "\u5b89\u88c5\u672c\u5730 CLI \u548c MCP \u670d\u52a1\uff0c\u914d\u
 ---
 
 {/* distribution:start */}
-## 安装稳定版 — v0.23.3
+## 安装稳定版 — v0.23.4
 
 无需 Go 或模型 API Key。选择与你当前工作流匹配的入口。
 
@@ -78,7 +78,7 @@ MCP 客户端使用 `npx --yes @nexusfox88/iso-topology@latest`；包名的默�
 
 ### 手动下载
 
-[下载 v0.23.3 的原生包、校验文件与 MCPB](https://github.com/NexusFox88/iso-topology/releases/tag/v0.23.3).
+[下载 v0.23.4 的原生包、校验文件与 MCPB](https://github.com/NexusFox88/iso-topology/releases/tag/v0.23.4).
 
 macOS / Linux / Windows 均提供 amd64 与 arm64；SVG 无额外渲染依赖，PNG 需要可选光栅化工具。
 {/* distribution:end */}
@@ -103,8 +103,8 @@ v0.17.0 起，Go 模块路径统一为 `github.com/NexusFox88/iso-topology`。
 ## 从当前源码安装
 
 ```bash
-go install github.com/NexusFox88/iso-topology/cmd/isotopo@main
-go install github.com/NexusFox88/iso-topology/cmd/isotopo-mcp@main
+go install github.com/NexusFox88/iso-topology/cmd/isotopo@latest
+go install github.com/NexusFox88/iso-topology/cmd/isotopo-mcp@latest
 ```
 
 文档对应 main；`@latest` 对应最新标签版本。需要可复现构建时，固定已验证的标签或提交。源码与发行版统一在 [NexusFox88/iso-topology](https://github.com/NexusFox88/iso-topology) 维护。

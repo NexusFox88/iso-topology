@@ -23,7 +23,7 @@ Stop using `@v0.2.0` — that release was broken (`.gitignore` excluded
 the CLI source from the zip). Use the revision matching these docs:
 
 ```bash
-go install github.com/NexusFox88/iso-topology/cmd/isotopo@main
+go install github.com/NexusFox88/iso-topology/cmd/isotopo@latest
 ```
 
 ### `go install` says "command not found: isotopo"

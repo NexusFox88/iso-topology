@@ -42,7 +42,7 @@ The quickest starting point is D2, a text format where `a -> b` means “draw a 
 With Go 1.25 or later installed, run:
 
 ```bash
-go install github.com/NexusFox88/iso-topology/cmd/isotopo@main
+go install github.com/NexusFox88/iso-topology/cmd/isotopo@latest
 ```
 
 Make sure your Go binary directory is on your `PATH`. If you prefer a prebuilt binary, use the [installation guide](/getting-started/01-install).
