@@ -1,6 +1,6 @@
 # Curated gallery
 
-`catalog.json` owns the fifteen selected cases, their questions, image sources,
+`catalog.json` owns the 21 selected cases, their questions, image sources,
 article links and first Agent edits. The gallery is a collection of distinct
 systems, not theme variants of one diagram.
 
@@ -25,3 +25,18 @@ visibility checks and visual inspection at 320, 576 and 1600 px. Cards should
 explain different questions; alternative projections and recovery states belong
 inside the case. Task prompts must link installation, source and context, ask for
 a concrete change, and request source plus layout-state project persistence.
+
+## Homepage carousel
+
+`docs/home-carousel.js` progressively enhances the existing homepage hero, reading
+slide images and destinations from the static collection in each language. Keep
+those sources useful without JavaScript. The frame uses shared light/dark tokens;
+exported artwork keeps its authored colors.
+
+For browser acceptance, run `mint dev` from `docs/`, then evaluate
+`tools/gallery/check_home_carousel.js` in the rendered homepage. Run it for English
+and Chinese at desktop and phone widths. It checks every slide and its four links,
+constant artwork bounds, keyboard wraparound and isolation from Mintlify's stale
+React link handlers. Also click an Agent entry after switching slides and confirm
+the actual destination. Inspect both themes, exercise a real touch swipe, and
+verify autoplay pauses on hover, user interaction, hidden pages and reduced motion.
