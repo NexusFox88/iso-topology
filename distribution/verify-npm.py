@@ -26,7 +26,9 @@ assert package['bin'][package['name'].split('/')[-1]] == 'bin/isotopo-mcp.cjs'
 expected = 'sha512-' + base64.b64encode(hashlib.sha512(args.tarball.read_bytes()).digest()).decode()
 url = 'https://registry.npmjs.org/' + urllib.parse.quote(package['name'], safe='') + '/' + args.version
 published = None
-for attempt in range(5 if args.wait else 1):
+# npm acknowledges uploads before its asynchronous processing makes them readable.
+deadline = time.monotonic() + 900 if args.wait else None
+while True:
     try:
         with urllib.request.urlopen(url, timeout=20) as response:
             published = json.load(response)
@@ -36,9 +38,10 @@ for attempt in range(5 if args.wait else 1):
             raise
         if args.allow_missing:
             break
-        if not args.wait or attempt == 4:
+        if deadline is None or time.monotonic() >= deadline:
             raise
-        time.sleep(2)
+        print('npm is still processing this version; waiting for public metadata...', flush=True)
+        time.sleep(min(5, max(0, deadline - time.monotonic())))
 if published is not None:
     for field in ('name', 'version', 'mcpName', 'bin'):
         assert published[field] == package[field], field + ' differs from the release'
