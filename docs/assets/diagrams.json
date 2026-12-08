@@ -456,19 +456,19 @@
   },
   {
     "source": "docs/assets/cases/star-schema.json",
-    "source_sha256": "076c0ee7f57696a4bdef1156a3d17e794e9c1328dc711ba0e7cb4aa886d17687",
+    "source_sha256": "61666f34b4a91a6f3075a62b3aae48f1c54b97d0382ed28e367b91f5da95a8cd",
     "files_sha256": {
-      "docs/assets/cases/star-schema.png": "9b283ff28a587d0370c54a3ebeb1fcb305894f2eafb2846910be4e4a3ae9a54d",
-      "docs/assets/cases/star-schema.svg": "bed26323f7760310cc57b32ff49ffbdbb8436f01fd93630c4b5e1083ff1e437b"
+      "docs/assets/cases/star-schema.png": "1a28306546342bf3af1f1658d09cf6971298794f21b54fc3823fb5d1a5194153",
+      "docs/assets/cases/star-schema.svg": "cee415a295f63f36cda85035f489ee844fe23bbf3c862e659291ef588a7df93e"
     },
     "connectors": 4
   },
   {
     "source": "docs/assets/cases/snowflake-schema.json",
-    "source_sha256": "abb517b173101281975068d08e6936ec12b393eb0eebd86206196635b7f8c5e9",
+    "source_sha256": "37851ee1e616ad8df05b514fcc72108538f11be9087c5fea6a42321ff3fa5dcb",
     "files_sha256": {
-      "docs/assets/cases/snowflake-schema.png": "3ebd87f1741e808a315065344eeb0f68e164a6d697db41d05d854077e6bc5be4",
-      "docs/assets/cases/snowflake-schema.svg": "bda99e2fcddd483d105bae68cbbdcbd6a518c5802461854959d5b5d2800f850b"
+      "docs/assets/cases/snowflake-schema.png": "e267a5f47bec1c0036abb4cf93a30defb5feba11974f7df05215c58ade7c16c9",
+      "docs/assets/cases/snowflake-schema.svg": "34a9e7b2591aaf9aca462ace8f28a74daf9ab13ef1ea817df2d541a928b62f23"
     },
     "connectors": 7
   },
@@ -480,5 +480,23 @@
       "docs/assets/cases/data-pipeline.svg": "55bff5414fb3f364158eeb0c33141a9eb6f67899a827dc2cc4cce2790974ba9b"
     },
     "connectors": 6
+  },
+  {
+    "source": "docs/assets/cases/star-schema-logical.json",
+    "source_sha256": "076c0ee7f57696a4bdef1156a3d17e794e9c1328dc711ba0e7cb4aa886d17687",
+    "files_sha256": {
+      "docs/assets/cases/star-schema-logical.png": "9b283ff28a587d0370c54a3ebeb1fcb305894f2eafb2846910be4e4a3ae9a54d",
+      "docs/assets/cases/star-schema-logical.svg": "bed26323f7760310cc57b32ff49ffbdbb8436f01fd93630c4b5e1083ff1e437b"
+    },
+    "connectors": 4
+  },
+  {
+    "source": "docs/assets/cases/snowflake-schema-logical.json",
+    "source_sha256": "abb517b173101281975068d08e6936ec12b393eb0eebd86206196635b7f8c5e9",
+    "files_sha256": {
+      "docs/assets/cases/snowflake-schema-logical.png": "3ebd87f1741e808a315065344eeb0f68e164a6d697db41d05d854077e6bc5be4",
+      "docs/assets/cases/snowflake-schema-logical.svg": "bda99e2fcddd483d105bae68cbbdcbd6a518c5802461854959d5b5d2800f850b"
+    },
+    "connectors": 7
   }
 ]

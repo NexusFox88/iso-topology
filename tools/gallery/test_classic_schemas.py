@@ -48,3 +48,22 @@ class ClassicSchemas(unittest.TestCase):
         self.assertEqual(submit, {('api','jobs'),('jobs','relay'),('relay','queue')})
         retrieve = {(e['from'],e['to']) for e in scenes['report-retrieve']['connectors']}
         self.assertEqual(retrieve, {('ui','api'),('api','jobs'),('ui','files')})
+
+    def test_isometric_hero_and_field_reference_keep_the_same_model(self):
+        models = {}
+        for name in ('star-schema', 'snowflake-schema'):
+            hero = json.loads((ASSETS / (name + '.json')).read_text())
+            reference = json.loads((ASSETS / (name + '-logical.json')).read_text())
+            self.assertEqual(hero['canvas']['projection'], 'iso')
+            self.assertEqual(reference['canvas']['projection'], 'top')
+            a, b = hero['nodes']['scene'], reference['nodes']['scene']
+            models[name] = {n['id']: n for n in a['parts']}
+            self.assertEqual(set(models[name]), {n['id'] for n in b['parts']})
+            relationship = lambda scene: {(e['from'], e['to'], e['label']) for e in scene['connectors']}
+            self.assertEqual(relationship(a), relationship(b))
+            self.assertTrue(all(n['style']['text']['orient'] == 'screen' for n in a['parts']))
+        # A reader can compare normalization without first relearning the layout.
+        for key, star in models['star-schema'].items():
+            snow = models['snowflake-schema'][key]
+            for field in ('offset', 'geom', 'style', 'label'):
+                self.assertEqual(star[field], snow[field], (key, field))

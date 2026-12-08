@@ -1,5 +1,6 @@
 ---
 title: "Star schema: one sales fact, four dimensions"
+mode: "wide"
 sidebarTitle: "Star schema"
 description: "An editable order-line star schema with date, product, customer and store dimensions. Includes foreign keys, a runnable SQL dataset and a comparison with a snowflake schema."
 ---
@@ -8,13 +9,21 @@ Start with the grain: **one row in `fact_sales` represents one order line**. Dat
 
 [Use with your agent](/guides/start-from-gallery#star-schema) · [Editable template](/assets/gallery/star-schema.yaml) · [Full SVG](/assets/cases/star-schema.svg) · [Runnable SQL](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/cases/star-schema.sql)
 
-![Star schema with fact_sales at the center and direct foreign-key references to date, product, customer and store dimensions](/assets/cases/star-schema.svg)
+![Isometric star schema with a peach fact table surrounded by four blue dimension cards; horizontal captions and direct foreign-key relationships](/assets/cases/star-schema.svg)
 
 ## Read the star
 
 The peach center is the fact table. Each blue dimension is directly reachable from it. Arrows point from a foreign key to the referenced dimension; they describe **many fact rows referencing one dimension row**, not data moving through a pipeline. `PK` and `FK` identify primary and foreign keys.
 
 Product category lives inside `dim_product`. City and region live inside `dim_store`. This keeps the diagram and common reporting joins short. The picture shows selected columns; the SQL also records `order_id` and `line_number` and enforces their combination as unique.
+
+## Field reference
+
+The field reference below expands the same five tables. `PK` marks the referenced primary key; `FK` marks a foreign key in the fact table.
+
+![Logical field reference for the star schema, showing primary and foreign keys](/assets/cases/star-schema-logical.svg)
+
+[Open field reference SVG](/assets/cases/star-schema-logical.svg) · [Editable field reference](/assets/cases/star-schema-logical.json)
 
 ## Run a small reporting query
 
@@ -33,6 +42,6 @@ The result is `Stationery | 35`. `net_amount` is already the line amount; do not
 
 Ask your agent to add a sales-channel dimension while keeping the order-line grain. It should add a unique channel key, the fact's foreign key and a new radial relationship, then update the SQL and verify that the join does not multiply fact rows.
 
-The source uses a top-down view so table names, keys and the radial structure stay easy to read. It remains an editable iso-topology document; the [CLI](/reference/cli) can also export an isometric view.
+The main template opens in the isometric view. Table names and relationship labels stay horizontal; the peach fact card and four blue dimension cards make the one-hop structure visible.
 
 Compare the same sales facts in the [snowflake schema](/examples/snowflake-schema), where category and geography become separate dimension tables. To show how records arrive and are checked, use the [data pipeline](/examples/data-pipeline). [Back to Gallery](/gallery).

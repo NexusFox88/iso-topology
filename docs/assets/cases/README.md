@@ -70,7 +70,11 @@ Task-specific compositions:
   rejection and processing outcomes without adding deployment geometry.
 - `star-schema`, `snowflake-schema`: the same order-line facts, with four direct
   dimensions versus normalized category and geography branches. Accompanying
-  SQLite datasets enforce keys and support an equal-totals regression.
+  SQLite datasets enforce keys and support an equal-totals regression. The main
+  sources use isometric table cards with horizontal captions; `*-logical`
+  sources retain the complete field reference in a top-down view. The five base
+  tables keep identical geometry, placement and styling across both hero views.
+  Face dividers are a table motif, not an encoded row or column count.
 - `data-pipeline`: ordered transformation with a quarantine branch and two serving
   consumers. Its arrows carry data rather than foreign-key relationships.
 

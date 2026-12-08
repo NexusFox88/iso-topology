@@ -165,7 +165,7 @@
     "svg": "/assets/cases/star-schema.svg",
     "page": "/examples/star-schema",
     "edit_node": "fact_sales",
-    "request": "Add a sales-channel dimension to this order-line star schema. Keep the fact grain, measures and existing dimension keys. Update the diagram and matching SQL example; verify a dimension join does not duplicate facts.",
+    "request": "Add a sales-channel dimension to this order-line star schema. Keep the fact grain, measures and existing dimension keys. Update the diagram and matching SQL example; verify a dimension join does not duplicate facts. Preserve the isometric projection, horizontal captions and existing base table positions. Keep the field-reference view and SQL consistent with any relationship changes.",
     "featured": false
   },
   {
@@ -178,7 +178,7 @@
     "svg": "/assets/cases/snowflake-schema.svg",
     "page": "/examples/snowflake-schema",
     "edit_node": "fact_sales",
-    "request": "Adapt this normalized dimensional schema to our catalog and store geography. Preserve the order-line grain and fact measures; keep every foreign key pointing to a unique dimension key. Compare the query path with the star schema.",
+    "request": "Adapt this normalized dimensional schema to our catalog and store geography. Preserve the order-line grain and fact measures; keep every foreign key pointing to a unique dimension key. Compare the query path with the star schema. Preserve the isometric projection, horizontal captions and existing base table positions. Keep the field-reference view and SQL consistent with any relationship changes.",
     "featured": false
   },
   {

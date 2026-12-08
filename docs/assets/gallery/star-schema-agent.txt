@@ -6,7 +6,7 @@ https://iso-topology.mintlify.site/assets/gallery/star-schema.yaml
 Read the example's scope and relationships:
 https://iso-topology.mintlify.site/examples/star-schema
 
-Add a sales-channel dimension to this order-line star schema. Keep the fact grain, measures and existing dimension keys. Update the diagram and matching SQL example; verify a dimension join does not duplicate facts.
+Add a sales-channel dimension to this order-line star schema. Keep the fact grain, measures and existing dimension keys. Update the diagram and matching SQL example; verify a dimension join does not duplicate facts. Preserve the isometric projection, horizontal captions and existing base table positions. Keep the field-reference view and SQL consistent with any relationship changes.
 
 Author the changes for me; do not ask me to write the diagram source.
 Validate the result and inspect labels, routes and arrowheads.

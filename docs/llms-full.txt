@@ -3471,7 +3471,7 @@ Keep the same order-line facts and measures as the [star example](/examples/star
 
 [Use with your agent](/guides/start-from-gallery#snowflake-schema) · [Editable template](/assets/gallery/snowflake-schema.yaml) · [Full SVG](/assets/cases/snowflake-schema.svg) · [Runnable SQL](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/cases/snowflake-schema.sql)
 
-![Snowflake schema expands the product dimension into category and the store dimension into city and region while preserving fact_sales](/assets/cases/snowflake-schema.svg)
+![Isometric snowflake schema keeps the peach fact and blue dimensions in the same positions as the star, then extends green category and geography branches](/assets/cases/snowflake-schema.svg)
 
 ## Follow the extra joins
 
@@ -3482,6 +3482,14 @@ The fact still references date, product, customer and store. Green tables extend
 - `dim_city.region_key` references `dim_region`.
 
 Every arrow points to a unique referenced key. Category and geography can be maintained in one place, while reports traverse more relationships. Normalization does not automatically make a model faster or smaller overall; the workload and database determine that tradeoff.
+
+## Field reference
+
+The field reference expands the same eight tables and foreign keys. Compare the product and store branches with the star model.
+
+![Logical field reference for the snowflake schema, showing primary and foreign keys](/assets/cases/snowflake-schema-logical.svg)
+
+[Open field reference SVG](/assets/cases/snowflake-schema-logical.svg) · [Editable field reference](/assets/cases/snowflake-schema-logical.json)
 
 ## Compare the query with the star
 
@@ -3501,7 +3509,7 @@ The result remains `Stationery | 35`. A different total would indicate a changed
 
 Ask your agent to adapt the product hierarchy or store geography, keeping the fact grain unchanged. Have it update both the diagram and SQL, verify foreign keys, and compare totals before and after the additional joins.
 
-The top-down composition keeps the first ring of dimensions close to the fact and extends normalized branches outward. For the compact alternative, return to the [star schema](/examples/star-schema). For processing order and rejected records, see the [data pipeline](/examples/data-pipeline). [Back to Gallery](/gallery).
+The isometric view preserves the star example's five base positions and colors. Green cards extend the normalized branches. Card height provides visual emphasis; it does not encode row counts or query cost. For the compact alternative, return to the [star schema](/examples/star-schema). For processing order and rejected records, see the [data pipeline](/examples/data-pipeline). [Back to Gallery](/gallery).
 
 ---
 
@@ -3514,13 +3522,21 @@ Start with the grain: **one row in `fact_sales` represents one order line**. Dat
 
 [Use with your agent](/guides/start-from-gallery#star-schema) · [Editable template](/assets/gallery/star-schema.yaml) · [Full SVG](/assets/cases/star-schema.svg) · [Runnable SQL](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/cases/star-schema.sql)
 
-![Star schema with fact_sales at the center and direct foreign-key references to date, product, customer and store dimensions](/assets/cases/star-schema.svg)
+![Isometric star schema with a peach fact table surrounded by four blue dimension cards; horizontal captions and direct foreign-key relationships](/assets/cases/star-schema.svg)
 
 ## Read the star
 
 The peach center is the fact table. Each blue dimension is directly reachable from it. Arrows point from a foreign key to the referenced dimension; they describe **many fact rows referencing one dimension row**, not data moving through a pipeline. `PK` and `FK` identify primary and foreign keys.
 
 Product category lives inside `dim_product`. City and region live inside `dim_store`. This keeps the diagram and common reporting joins short. The picture shows selected columns; the SQL also records `order_id` and `line_number` and enforces their combination as unique.
+
+## Field reference
+
+The field reference below expands the same five tables. `PK` marks the referenced primary key; `FK` marks a foreign key in the fact table.
+
+![Logical field reference for the star schema, showing primary and foreign keys](/assets/cases/star-schema-logical.svg)
+
+[Open field reference SVG](/assets/cases/star-schema-logical.svg) · [Editable field reference](/assets/cases/star-schema-logical.json)
 
 ## Run a small reporting query
 
@@ -3539,7 +3555,7 @@ The result is `Stationery | 35`. `net_amount` is already the line amount; do not
 
 Ask your agent to add a sales-channel dimension while keeping the order-line grain. It should add a unique channel key, the fact's foreign key and a new radial relationship, then update the SQL and verify that the join does not multiply fact rows.
 
-The source uses a top-down view so table names, keys and the radial structure stay easy to read. It remains an editable iso-topology document; the [CLI](/reference/cli) can also export an isometric view.
+The main template opens in the isometric view. Table names and relationship labels stay horizontal; the peach fact card and four blue dimension cards make the one-hop structure visible.
 
 Compare the same sales facts in the [snowflake schema](/examples/snowflake-schema), where category and geography become separate dimension tables. To show how records arrive and are checked, use the [data pipeline](/examples/data-pipeline). [Back to Gallery](/gallery).
 
@@ -6559,7 +6575,7 @@ https://iso-topology.mintlify.site/assets/gallery/star-schema.yaml
 Read the example's scope and relationships:
 https://iso-topology.mintlify.site/examples/star-schema
 
-Add a sales-channel dimension to this order-line star schema. Keep the fact grain, measures and existing dimension keys. Update the diagram and matching SQL example; verify a dimension join does not duplicate facts.
+Add a sales-channel dimension to this order-line star schema. Keep the fact grain, measures and existing dimension keys. Update the diagram and matching SQL example; verify a dimension join does not duplicate facts. Preserve the isometric projection, horizontal captions and existing base table positions. Keep the field-reference view and SQL consistent with any relationship changes.
 
 Author the changes for me; do not ask me to write the diagram source.
 Validate the result and inspect labels, routes and arrowheads.
@@ -6582,7 +6598,7 @@ https://iso-topology.mintlify.site/assets/gallery/snowflake-schema.yaml
 Read the example's scope and relationships:
 https://iso-topology.mintlify.site/examples/snowflake-schema
 
-Adapt this normalized dimensional schema to our catalog and store geography. Preserve the order-line grain and fact measures; keep every foreign key pointing to a unique dimension key. Compare the query path with the star schema.
+Adapt this normalized dimensional schema to our catalog and store geography. Preserve the order-line grain and fact measures; keep every foreign key pointing to a unique dimension key. Compare the query path with the star schema. Preserve the isometric projection, horizontal captions and existing base table positions. Keep the field-reference view and SQL consistent with any relationship changes.
 
 Author the changes for me; do not ask me to write the diagram source.
 Validate the result and inspect labels, routes and arrowheads.

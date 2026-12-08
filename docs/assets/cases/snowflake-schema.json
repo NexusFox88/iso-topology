@@ -1,9 +1,10 @@
 {
   "canvas": {
     "background": "#FAFCFD",
-    "padding": 65,
-    "projection": "top",
-    "aspectRatio": 1.5
+    "padding": 80,
+    "projection": "iso",
+    "aspectRatio": 1.5,
+    "depthSort": true
   },
   "theme": {
     "text": {
@@ -21,14 +22,14 @@
           "id": "fact_sales",
           "shape": "rectangle",
           "offset": {
-            "wx": 550,
-            "wy": 330,
-            "wz": 20
+            "wx": 0,
+            "wy": 0,
+            "wz": 0
           },
           "geom": {
-            "w": 320,
-            "d": 314,
-            "h": 32
+            "w": 270,
+            "d": 180,
+            "h": 38
           },
           "style": {
             "palette": {
@@ -42,35 +43,105 @@
             },
             "text": {
               "family": "Source Sans Pro",
-              "size": 22,
-              "weight": "400",
+              "size": 28,
+              "weight": "600",
               "color": "#272123",
-              "orient": "iso"
+              "orient": "screen",
+              "boxBg": "#FAFCFD",
+              "boxBorder": "none"
             },
             "effects": {
               "cornerRadius": 8,
               "dropShadow": {
-                "dx": 3,
-                "dy": 3,
-                "blur": 0,
-                "color": "#272123"
+                "dx": 0,
+                "dy": 8,
+                "blur": 12,
+                "color": "#34516422"
+              }
+            },
+            "faces": {
+              "top": {
+                "details": [
+                  {
+                    "kind": "inset",
+                    "x": 0.13,
+                    "y": 0.16,
+                    "w": 0.74,
+                    "h": 0.17,
+                    "fill": "#D6987A",
+                    "radius": 0.025
+                  },
+                  {
+                    "kind": "divider",
+                    "x": 0.13,
+                    "y": 0.47,
+                    "w": 0.74,
+                    "h": 0.012,
+                    "fill": "#D6987A",
+                    "stroke": "#D6987A",
+                    "strokeWidth": 1.8
+                  },
+                  {
+                    "kind": "divider",
+                    "x": 0.13,
+                    "y": 0.63,
+                    "w": 0.74,
+                    "h": 0.012,
+                    "fill": "#D6987A",
+                    "stroke": "#D6987A",
+                    "strokeWidth": 1.8
+                  },
+                  {
+                    "kind": "divider",
+                    "x": 0.13,
+                    "y": 0.79,
+                    "w": 0.74,
+                    "h": 0.012,
+                    "fill": "#D6987A",
+                    "stroke": "#D6987A",
+                    "strokeWidth": 1.8
+                  },
+                  {
+                    "kind": "inset",
+                    "x": 0.3,
+                    "y": 0.34,
+                    "w": 0.006,
+                    "h": 0.47,
+                    "fill": "#D6987A"
+                  }
+                ],
+                "fill": {
+                  "kind": "linearGradient",
+                  "angle": 90,
+                  "projected": true,
+                  "stops": [
+                    {
+                      "offset": 0,
+                      "color": "#FFFFFF"
+                    },
+                    {
+                      "offset": 1,
+                      "color": "#FFD4BA"
+                    }
+                  ]
+                }
               }
             }
           },
-          "label": "fact_sales\nsales_key  PK\ndate_key  FK\nproduct_key  FK\ncustomer_key  FK\nstore_key  FK\nquantity\nnet_amount"
+          "label": "fact_sales\nquantity \u00b7 net_amount"
         },
         {
           "id": "dim_date",
           "shape": "rectangle",
           "offset": {
-            "wx": 550,
-            "wy": -120,
-            "wz": 20
+            "wx": 0,
+            "wy": -440,
+            "wz": 0
           },
           "geom": {
-            "w": 280,
-            "d": 186,
-            "h": 32
+            "w": 230,
+            "d": 160,
+            "h": 24
           },
           "style": {
             "palette": {
@@ -84,35 +155,105 @@
             },
             "text": {
               "family": "Source Sans Pro",
-              "size": 22,
-              "weight": "400",
+              "size": 28,
+              "weight": "600",
               "color": "#272123",
-              "orient": "iso"
+              "orient": "screen",
+              "boxBg": "#FAFCFD",
+              "boxBorder": "none"
             },
             "effects": {
               "cornerRadius": 8,
               "dropShadow": {
-                "dx": 3,
-                "dy": 3,
-                "blur": 0,
-                "color": "#272123"
+                "dx": 0,
+                "dy": 8,
+                "blur": 12,
+                "color": "#34516422"
+              }
+            },
+            "faces": {
+              "top": {
+                "details": [
+                  {
+                    "kind": "inset",
+                    "x": 0.13,
+                    "y": 0.16,
+                    "w": 0.74,
+                    "h": 0.17,
+                    "fill": "#9FB7CC",
+                    "radius": 0.025
+                  },
+                  {
+                    "kind": "divider",
+                    "x": 0.13,
+                    "y": 0.47,
+                    "w": 0.74,
+                    "h": 0.012,
+                    "fill": "#9FB7CC",
+                    "stroke": "#9FB7CC",
+                    "strokeWidth": 1.8
+                  },
+                  {
+                    "kind": "divider",
+                    "x": 0.13,
+                    "y": 0.63,
+                    "w": 0.74,
+                    "h": 0.012,
+                    "fill": "#9FB7CC",
+                    "stroke": "#9FB7CC",
+                    "strokeWidth": 1.8
+                  },
+                  {
+                    "kind": "divider",
+                    "x": 0.13,
+                    "y": 0.79,
+                    "w": 0.74,
+                    "h": 0.012,
+                    "fill": "#9FB7CC",
+                    "stroke": "#9FB7CC",
+                    "strokeWidth": 1.8
+                  },
+                  {
+                    "kind": "inset",
+                    "x": 0.3,
+                    "y": 0.34,
+                    "w": 0.006,
+                    "h": 0.47,
+                    "fill": "#9FB7CC"
+                  }
+                ],
+                "fill": {
+                  "kind": "linearGradient",
+                  "angle": 90,
+                  "projected": true,
+                  "stops": [
+                    {
+                      "offset": 0,
+                      "color": "#FFFFFF"
+                    },
+                    {
+                      "offset": 1,
+                      "color": "#E0ECF5"
+                    }
+                  ]
+                }
               }
             }
           },
-          "label": "dim_date\ndate_key  PK\ncalendar_date\nmonth / year"
+          "label": "dim_date"
         },
         {
           "id": "dim_product",
           "shape": "rectangle",
           "offset": {
-            "wx": 1070,
-            "wy": 330,
-            "wz": 20
+            "wx": 460,
+            "wy": 0,
+            "wz": 0
           },
           "geom": {
-            "w": 280,
-            "d": 186,
-            "h": 32
+            "w": 230,
+            "d": 160,
+            "h": 24
           },
           "style": {
             "palette": {
@@ -126,35 +267,105 @@
             },
             "text": {
               "family": "Source Sans Pro",
-              "size": 22,
-              "weight": "400",
+              "size": 28,
+              "weight": "600",
               "color": "#272123",
-              "orient": "iso"
+              "orient": "screen",
+              "boxBg": "#FAFCFD",
+              "boxBorder": "none"
             },
             "effects": {
               "cornerRadius": 8,
               "dropShadow": {
-                "dx": 3,
-                "dy": 3,
-                "blur": 0,
-                "color": "#272123"
+                "dx": 0,
+                "dy": 8,
+                "blur": 12,
+                "color": "#34516422"
+              }
+            },
+            "faces": {
+              "top": {
+                "details": [
+                  {
+                    "kind": "inset",
+                    "x": 0.13,
+                    "y": 0.16,
+                    "w": 0.74,
+                    "h": 0.17,
+                    "fill": "#9FB7CC",
+                    "radius": 0.025
+                  },
+                  {
+                    "kind": "divider",
+                    "x": 0.13,
+                    "y": 0.47,
+                    "w": 0.74,
+                    "h": 0.012,
+                    "fill": "#9FB7CC",
+                    "stroke": "#9FB7CC",
+                    "strokeWidth": 1.8
+                  },
+                  {
+                    "kind": "divider",
+                    "x": 0.13,
+                    "y": 0.63,
+                    "w": 0.74,
+                    "h": 0.012,
+                    "fill": "#9FB7CC",
+                    "stroke": "#9FB7CC",
+                    "strokeWidth": 1.8
+                  },
+                  {
+                    "kind": "divider",
+                    "x": 0.13,
+                    "y": 0.79,
+                    "w": 0.74,
+                    "h": 0.012,
+                    "fill": "#9FB7CC",
+                    "stroke": "#9FB7CC",
+                    "strokeWidth": 1.8
+                  },
+                  {
+                    "kind": "inset",
+                    "x": 0.3,
+                    "y": 0.34,
+                    "w": 0.006,
+                    "h": 0.47,
+                    "fill": "#9FB7CC"
+                  }
+                ],
+                "fill": {
+                  "kind": "linearGradient",
+                  "angle": 90,
+                  "projected": true,
+                  "stops": [
+                    {
+                      "offset": 0,
+                      "color": "#FFFFFF"
+                    },
+                    {
+                      "offset": 1,
+                      "color": "#E0ECF5"
+                    }
+                  ]
+                }
               }
             }
           },
-          "label": "dim_product\nproduct_key  PK\nproduct_name\ncategory_key  FK"
+          "label": "dim_product"
         },
         {
           "id": "dim_customer",
           "shape": "rectangle",
           "offset": {
-            "wx": 0,
-            "wy": 320,
-            "wz": 20
+            "wx": -460,
+            "wy": 0,
+            "wz": 0
           },
           "geom": {
-            "w": 280,
-            "d": 186,
-            "h": 32
+            "w": 230,
+            "d": 160,
+            "h": 24
           },
           "style": {
             "palette": {
@@ -168,35 +379,105 @@
             },
             "text": {
               "family": "Source Sans Pro",
-              "size": 22,
-              "weight": "400",
+              "size": 28,
+              "weight": "600",
               "color": "#272123",
-              "orient": "iso"
+              "orient": "screen",
+              "boxBg": "#FAFCFD",
+              "boxBorder": "none"
             },
             "effects": {
               "cornerRadius": 8,
               "dropShadow": {
-                "dx": 3,
-                "dy": 3,
-                "blur": 0,
-                "color": "#272123"
+                "dx": 0,
+                "dy": 8,
+                "blur": 12,
+                "color": "#34516422"
+              }
+            },
+            "faces": {
+              "top": {
+                "details": [
+                  {
+                    "kind": "inset",
+                    "x": 0.13,
+                    "y": 0.16,
+                    "w": 0.74,
+                    "h": 0.17,
+                    "fill": "#9FB7CC",
+                    "radius": 0.025
+                  },
+                  {
+                    "kind": "divider",
+                    "x": 0.13,
+                    "y": 0.47,
+                    "w": 0.74,
+                    "h": 0.012,
+                    "fill": "#9FB7CC",
+                    "stroke": "#9FB7CC",
+                    "strokeWidth": 1.8
+                  },
+                  {
+                    "kind": "divider",
+                    "x": 0.13,
+                    "y": 0.63,
+                    "w": 0.74,
+                    "h": 0.012,
+                    "fill": "#9FB7CC",
+                    "stroke": "#9FB7CC",
+                    "strokeWidth": 1.8
+                  },
+                  {
+                    "kind": "divider",
+                    "x": 0.13,
+                    "y": 0.79,
+                    "w": 0.74,
+                    "h": 0.012,
+                    "fill": "#9FB7CC",
+                    "stroke": "#9FB7CC",
+                    "strokeWidth": 1.8
+                  },
+                  {
+                    "kind": "inset",
+                    "x": 0.3,
+                    "y": 0.34,
+                    "w": 0.006,
+                    "h": 0.47,
+                    "fill": "#9FB7CC"
+                  }
+                ],
+                "fill": {
+                  "kind": "linearGradient",
+                  "angle": 90,
+                  "projected": true,
+                  "stops": [
+                    {
+                      "offset": 0,
+                      "color": "#FFFFFF"
+                    },
+                    {
+                      "offset": 1,
+                      "color": "#E0ECF5"
+                    }
+                  ]
+                }
               }
             }
           },
-          "label": "dim_customer\ncustomer_key  PK\ncustomer_name\nsegment"
+          "label": "dim_customer"
         },
         {
           "id": "dim_store",
           "shape": "rectangle",
           "offset": {
-            "wx": 550,
-            "wy": 930,
-            "wz": 20
+            "wx": 0,
+            "wy": 460,
+            "wz": 0
           },
           "geom": {
-            "w": 280,
-            "d": 218,
-            "h": 32
+            "w": 230,
+            "d": 160,
+            "h": 24
           },
           "style": {
             "palette": {
@@ -210,35 +491,105 @@
             },
             "text": {
               "family": "Source Sans Pro",
-              "size": 22,
-              "weight": "400",
+              "size": 28,
+              "weight": "600",
               "color": "#272123",
-              "orient": "iso"
+              "orient": "screen",
+              "boxBg": "#FAFCFD",
+              "boxBorder": "none"
             },
             "effects": {
               "cornerRadius": 8,
               "dropShadow": {
-                "dx": 3,
-                "dy": 3,
-                "blur": 0,
-                "color": "#272123"
+                "dx": 0,
+                "dy": 8,
+                "blur": 12,
+                "color": "#34516422"
+              }
+            },
+            "faces": {
+              "top": {
+                "details": [
+                  {
+                    "kind": "inset",
+                    "x": 0.13,
+                    "y": 0.16,
+                    "w": 0.74,
+                    "h": 0.17,
+                    "fill": "#9FB7CC",
+                    "radius": 0.025
+                  },
+                  {
+                    "kind": "divider",
+                    "x": 0.13,
+                    "y": 0.47,
+                    "w": 0.74,
+                    "h": 0.012,
+                    "fill": "#9FB7CC",
+                    "stroke": "#9FB7CC",
+                    "strokeWidth": 1.8
+                  },
+                  {
+                    "kind": "divider",
+                    "x": 0.13,
+                    "y": 0.63,
+                    "w": 0.74,
+                    "h": 0.012,
+                    "fill": "#9FB7CC",
+                    "stroke": "#9FB7CC",
+                    "strokeWidth": 1.8
+                  },
+                  {
+                    "kind": "divider",
+                    "x": 0.13,
+                    "y": 0.79,
+                    "w": 0.74,
+                    "h": 0.012,
+                    "fill": "#9FB7CC",
+                    "stroke": "#9FB7CC",
+                    "strokeWidth": 1.8
+                  },
+                  {
+                    "kind": "inset",
+                    "x": 0.3,
+                    "y": 0.34,
+                    "w": 0.006,
+                    "h": 0.47,
+                    "fill": "#9FB7CC"
+                  }
+                ],
+                "fill": {
+                  "kind": "linearGradient",
+                  "angle": 90,
+                  "projected": true,
+                  "stops": [
+                    {
+                      "offset": 0,
+                      "color": "#FFFFFF"
+                    },
+                    {
+                      "offset": 1,
+                      "color": "#E0ECF5"
+                    }
+                  ]
+                }
               }
             }
           },
-          "label": "dim_store\nstore_key  PK\nstore_name\ncity_key  FK"
+          "label": "dim_store"
         },
         {
           "id": "dim_category",
           "shape": "rectangle",
           "offset": {
-            "wx": 1510,
-            "wy": 0,
-            "wz": 20
+            "wx": 460,
+            "wy": -440,
+            "wz": 0
           },
           "geom": {
-            "w": 280,
-            "d": 154,
-            "h": 32
+            "w": 230,
+            "d": 160,
+            "h": 24
           },
           "style": {
             "palette": {
@@ -252,35 +603,105 @@
             },
             "text": {
               "family": "Source Sans Pro",
-              "size": 22,
-              "weight": "400",
+              "size": 28,
+              "weight": "600",
               "color": "#272123",
-              "orient": "iso"
+              "orient": "screen",
+              "boxBg": "#FAFCFD",
+              "boxBorder": "none"
             },
             "effects": {
               "cornerRadius": 8,
               "dropShadow": {
-                "dx": 3,
-                "dy": 3,
-                "blur": 0,
-                "color": "#272123"
+                "dx": 0,
+                "dy": 8,
+                "blur": 12,
+                "color": "#34516422"
+              }
+            },
+            "faces": {
+              "top": {
+                "details": [
+                  {
+                    "kind": "inset",
+                    "x": 0.13,
+                    "y": 0.16,
+                    "w": 0.74,
+                    "h": 0.17,
+                    "fill": "#9BB994",
+                    "radius": 0.025
+                  },
+                  {
+                    "kind": "divider",
+                    "x": 0.13,
+                    "y": 0.47,
+                    "w": 0.74,
+                    "h": 0.012,
+                    "fill": "#9BB994",
+                    "stroke": "#9BB994",
+                    "strokeWidth": 1.8
+                  },
+                  {
+                    "kind": "divider",
+                    "x": 0.13,
+                    "y": 0.63,
+                    "w": 0.74,
+                    "h": 0.012,
+                    "fill": "#9BB994",
+                    "stroke": "#9BB994",
+                    "strokeWidth": 1.8
+                  },
+                  {
+                    "kind": "divider",
+                    "x": 0.13,
+                    "y": 0.79,
+                    "w": 0.74,
+                    "h": 0.012,
+                    "fill": "#9BB994",
+                    "stroke": "#9BB994",
+                    "strokeWidth": 1.8
+                  },
+                  {
+                    "kind": "inset",
+                    "x": 0.3,
+                    "y": 0.34,
+                    "w": 0.006,
+                    "h": 0.47,
+                    "fill": "#9BB994"
+                  }
+                ],
+                "fill": {
+                  "kind": "linearGradient",
+                  "angle": 90,
+                  "projected": true,
+                  "stops": [
+                    {
+                      "offset": 0,
+                      "color": "#FFFFFF"
+                    },
+                    {
+                      "offset": 1,
+                      "color": "#DBEAD8"
+                    }
+                  ]
+                }
               }
             }
           },
-          "label": "dim_category\ncategory_key  PK\ncategory_name"
+          "label": "dim_category"
         },
         {
           "id": "dim_city",
           "shape": "rectangle",
           "offset": {
-            "wx": 1070,
-            "wy": 930,
-            "wz": 20
+            "wx": 460,
+            "wy": 460,
+            "wz": 0
           },
           "geom": {
-            "w": 280,
-            "d": 186,
-            "h": 32
+            "w": 230,
+            "d": 160,
+            "h": 24
           },
           "style": {
             "palette": {
@@ -294,35 +715,105 @@
             },
             "text": {
               "family": "Source Sans Pro",
-              "size": 22,
-              "weight": "400",
+              "size": 28,
+              "weight": "600",
               "color": "#272123",
-              "orient": "iso"
+              "orient": "screen",
+              "boxBg": "#FAFCFD",
+              "boxBorder": "none"
             },
             "effects": {
               "cornerRadius": 8,
               "dropShadow": {
-                "dx": 3,
-                "dy": 3,
-                "blur": 0,
-                "color": "#272123"
+                "dx": 0,
+                "dy": 8,
+                "blur": 12,
+                "color": "#34516422"
+              }
+            },
+            "faces": {
+              "top": {
+                "details": [
+                  {
+                    "kind": "inset",
+                    "x": 0.13,
+                    "y": 0.16,
+                    "w": 0.74,
+                    "h": 0.17,
+                    "fill": "#9BB994",
+                    "radius": 0.025
+                  },
+                  {
+                    "kind": "divider",
+                    "x": 0.13,
+                    "y": 0.47,
+                    "w": 0.74,
+                    "h": 0.012,
+                    "fill": "#9BB994",
+                    "stroke": "#9BB994",
+                    "strokeWidth": 1.8
+                  },
+                  {
+                    "kind": "divider",
+                    "x": 0.13,
+                    "y": 0.63,
+                    "w": 0.74,
+                    "h": 0.012,
+                    "fill": "#9BB994",
+                    "stroke": "#9BB994",
+                    "strokeWidth": 1.8
+                  },
+                  {
+                    "kind": "divider",
+                    "x": 0.13,
+                    "y": 0.79,
+                    "w": 0.74,
+                    "h": 0.012,
+                    "fill": "#9BB994",
+                    "stroke": "#9BB994",
+                    "strokeWidth": 1.8
+                  },
+                  {
+                    "kind": "inset",
+                    "x": 0.3,
+                    "y": 0.34,
+                    "w": 0.006,
+                    "h": 0.47,
+                    "fill": "#9BB994"
+                  }
+                ],
+                "fill": {
+                  "kind": "linearGradient",
+                  "angle": 90,
+                  "projected": true,
+                  "stops": [
+                    {
+                      "offset": 0,
+                      "color": "#FFFFFF"
+                    },
+                    {
+                      "offset": 1,
+                      "color": "#DBEAD8"
+                    }
+                  ]
+                }
               }
             }
           },
-          "label": "dim_city\ncity_key  PK\ncity_name\nregion_key  FK"
+          "label": "dim_city"
         },
         {
           "id": "dim_region",
           "shape": "rectangle",
           "offset": {
-            "wx": 1510,
-            "wy": 930,
-            "wz": 20
+            "wx": 920,
+            "wy": 460,
+            "wz": 0
           },
           "geom": {
-            "w": 280,
-            "d": 154,
-            "h": 32
+            "w": 230,
+            "d": 160,
+            "h": 24
           },
           "style": {
             "palette": {
@@ -336,22 +827,92 @@
             },
             "text": {
               "family": "Source Sans Pro",
-              "size": 22,
-              "weight": "400",
+              "size": 28,
+              "weight": "600",
               "color": "#272123",
-              "orient": "iso"
+              "orient": "screen",
+              "boxBg": "#FAFCFD",
+              "boxBorder": "none"
             },
             "effects": {
               "cornerRadius": 8,
               "dropShadow": {
-                "dx": 3,
-                "dy": 3,
-                "blur": 0,
-                "color": "#272123"
+                "dx": 0,
+                "dy": 8,
+                "blur": 12,
+                "color": "#34516422"
+              }
+            },
+            "faces": {
+              "top": {
+                "details": [
+                  {
+                    "kind": "inset",
+                    "x": 0.13,
+                    "y": 0.16,
+                    "w": 0.74,
+                    "h": 0.17,
+                    "fill": "#9BB994",
+                    "radius": 0.025
+                  },
+                  {
+                    "kind": "divider",
+                    "x": 0.13,
+                    "y": 0.47,
+                    "w": 0.74,
+                    "h": 0.012,
+                    "fill": "#9BB994",
+                    "stroke": "#9BB994",
+                    "strokeWidth": 1.8
+                  },
+                  {
+                    "kind": "divider",
+                    "x": 0.13,
+                    "y": 0.63,
+                    "w": 0.74,
+                    "h": 0.012,
+                    "fill": "#9BB994",
+                    "stroke": "#9BB994",
+                    "strokeWidth": 1.8
+                  },
+                  {
+                    "kind": "divider",
+                    "x": 0.13,
+                    "y": 0.79,
+                    "w": 0.74,
+                    "h": 0.012,
+                    "fill": "#9BB994",
+                    "stroke": "#9BB994",
+                    "strokeWidth": 1.8
+                  },
+                  {
+                    "kind": "inset",
+                    "x": 0.3,
+                    "y": 0.34,
+                    "w": 0.006,
+                    "h": 0.47,
+                    "fill": "#9BB994"
+                  }
+                ],
+                "fill": {
+                  "kind": "linearGradient",
+                  "angle": 90,
+                  "projected": true,
+                  "stops": [
+                    {
+                      "offset": 0,
+                      "color": "#FFFFFF"
+                    },
+                    {
+                      "offset": 1,
+                      "color": "#DBEAD8"
+                    }
+                  ]
+                }
               }
             }
           },
-          "label": "dim_region\nregion_key  PK\nregion_name"
+          "label": "dim_region"
         }
       ],
       "connectors": [
@@ -366,7 +927,7 @@
             "width": 3.5
           },
           "labelFontFamily": "Source Sans Pro",
-          "labelFontSize": 20,
+          "labelFontSize": 21,
           "labelFontWeight": "600",
           "labelColor": "#272123",
           "labelBg": "#FAFCFD"
@@ -382,7 +943,7 @@
             "width": 3.5
           },
           "labelFontFamily": "Source Sans Pro",
-          "labelFontSize": 20,
+          "labelFontSize": 21,
           "labelFontWeight": "600",
           "labelColor": "#272123",
           "labelBg": "#FAFCFD"
@@ -398,7 +959,7 @@
             "width": 3.5
           },
           "labelFontFamily": "Source Sans Pro",
-          "labelFontSize": 20,
+          "labelFontSize": 21,
           "labelFontWeight": "600",
           "labelColor": "#272123",
           "labelBg": "#FAFCFD"
@@ -414,7 +975,7 @@
             "width": 3.5
           },
           "labelFontFamily": "Source Sans Pro",
-          "labelFontSize": 20,
+          "labelFontSize": 21,
           "labelFontWeight": "600",
           "labelColor": "#272123",
           "labelBg": "#FAFCFD"
@@ -430,7 +991,7 @@
             "width": 3.5
           },
           "labelFontFamily": "Source Sans Pro",
-          "labelFontSize": 20,
+          "labelFontSize": 21,
           "labelFontWeight": "600",
           "labelColor": "#272123",
           "labelBg": "#FAFCFD"
@@ -446,7 +1007,7 @@
             "width": 3.5
           },
           "labelFontFamily": "Source Sans Pro",
-          "labelFontSize": 20,
+          "labelFontSize": 21,
           "labelFontWeight": "600",
           "labelColor": "#272123",
           "labelBg": "#FAFCFD"
@@ -462,7 +1023,7 @@
             "width": 3.5
           },
           "labelFontFamily": "Source Sans Pro",
-          "labelFontSize": 20,
+          "labelFontSize": 21,
           "labelFontWeight": "600",
           "labelColor": "#272123",
           "labelBg": "#FAFCFD"

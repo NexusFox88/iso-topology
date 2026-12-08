@@ -111,7 +111,7 @@
     "id": "star-schema",
     "source": "docs/assets/cases/star-schema.json",
     "template": "/assets/gallery/star-schema.yaml",
-    "source_sha256": "076c0ee7f57696a4bdef1156a3d17e794e9c1328dc711ba0e7cb4aa886d17687",
+    "source_sha256": "61666f34b4a91a6f3075a62b3aae48f1c54b97d0382ed28e367b91f5da95a8cd",
     "image": "/assets/cases/star-schema.png",
     "svg": "/assets/cases/star-schema.svg",
     "page": "/examples/star-schema"
@@ -120,7 +120,7 @@
     "id": "snowflake-schema",
     "source": "docs/assets/cases/snowflake-schema.json",
     "template": "/assets/gallery/snowflake-schema.yaml",
-    "source_sha256": "abb517b173101281975068d08e6936ec12b393eb0eebd86206196635b7f8c5e9",
+    "source_sha256": "37851ee1e616ad8df05b514fcc72108538f11be9087c5fea6a42321ff3fa5dcb",
     "image": "/assets/cases/snowflake-schema.png",
     "svg": "/assets/cases/snowflake-schema.svg",
     "page": "/examples/snowflake-schema"

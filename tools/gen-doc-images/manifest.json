@@ -395,6 +395,22 @@
         "docs/assets/cases/data-pipeline.png"
       ],
       "portable": true
+    },
+    {
+      "source": "docs/assets/cases/star-schema-logical.json",
+      "svg": "docs/assets/cases/star-schema-logical.svg",
+      "png": [
+        "docs/assets/cases/star-schema-logical.png"
+      ],
+      "portable": true
+    },
+    {
+      "source": "docs/assets/cases/snowflake-schema-logical.json",
+      "svg": "docs/assets/cases/snowflake-schema-logical.svg",
+      "png": [
+        "docs/assets/cases/snowflake-schema-logical.png"
+      ],
+      "portable": true
     }
   ],
   "excluded": {
