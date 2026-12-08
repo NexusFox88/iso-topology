@@ -547,13 +547,13 @@ isotopo setup generic
 
 `isotopo setup <client>` registers supported clients or prints their import configuration; see [all integrations](/agent/clients). Automatic registration runs `doctor` first to verify local launch, MCP initialization and required tool discovery. It does not invoke a model or spend API credits. After setup, start a new chat and check that the connected tools appear in your client.
 
-### Node / npx without a Go installation
+### Node / npx without global installation
 
 ```bash
-claude mcp add --scope project isotopo -- npx --yes @nexusfox88/iso-topology@0.23.3
-codex mcp add isotopo -- npx --yes @nexusfox88/iso-topology@0.23.3
+claude mcp add --scope project isotopo -- npx --yes @nexusfox88/iso-topology@latest
+codex mcp add isotopo -- npx --yes @nexusfox88/iso-topology@latest
 # Cline CLI (VS Code extension uses its MCP settings panel)
-cline mcp install isotopo -- npx --yes @nexusfox88/iso-topology@0.23.3
+cline mcp install isotopo -- npx --yes @nexusfox88/iso-topology@latest
 ```
 
 Node 20+ and system tar are required. The first launch downloads the matching release and verifies pinned hashes; download messages go to stderr, leaving MCP stdout clean. Run the same package with `isotopo doctor` once before connecting a client with a short startup timeout.
@@ -565,15 +565,15 @@ For another local stdio client, merge this entry into its MCP configuration, pre
   "mcpServers": {
     "isotopo": {
       "command": "npx",
-      "args": ["--yes", "@nexusfox88/iso-topology@0.23.3"]
+      "args": ["--yes", "@nexusfox88/iso-topology@latest"]
     }
   }
 }
 ```
 
-[Download this configuration](https://github.com/NexusFox88/iso-topology/releases/download/v0.23.3/mcp-config.json). On Windows, use `npx.cmd` if the host cannot resolve `npx`. If the host does not inherit your shell PATH, use the absolute path to that executable. This starts a local process; it is not a remote HTTP endpoint.
+The configuration above follows `latest`. [Download a release-pinned configuration](https://github.com/NexusFox88/iso-topology/releases/latest/download/mcp-config.json) when reproducibility is required. On Windows, use `npx.cmd` if the host cannot resolve `npx`. If the host does not inherit your shell PATH, use the absolute path to that executable. This starts a local process; it is not a remote HTTP endpoint.
 
-The package default starts the MCP server. Use `npx --yes --package=@nexusfox88/iso-topology@0.23.3 isotopo doctor` for a health check, or replace `doctor` with `studio` to open the editor. The [release tarball](https://github.com/NexusFox88/iso-topology/releases/download/v0.23.3/iso-topology-0.23.3.tgz) and native setup remain available.
+The package default starts the MCP server. Use `npx --yes --package=@nexusfox88/iso-topology@latest isotopo doctor` for a health check, or replace `doctor` with `studio` to open the editor. The [release tarball](https://github.com/NexusFox88/iso-topology/releases/download/v0.23.3/iso-topology-0.23.3.tgz) and native setup remain available.
 
 ### Agent skill
 
@@ -1646,7 +1646,7 @@ After native installation, register the executable path printed by `isotopo setu
 cline mcp install isotopo -- /absolute/path/to/isotopo-mcp
 ```
 
-The [version-pinned npx alternative](/agent/MCP) needs no global installation. Start a new Cline session after registration so it discovers the tools. This CLI path was tested with Cline 3.0.76; the VS Code extension uses the MCP panel described above. Keep the client's normal approval settings.
+The [latest npx alternative](/agent/MCP) needs no global installation. Start a new Cline session after registration so it discovers the tools. This CLI path was tested with Cline 3.0.76; the VS Code extension uses the MCP panel described above. Keep the client's normal approval settings.
 
 ## No harness assumption: local stdio MCP
 
@@ -4409,14 +4409,14 @@ No Go toolchain or model API key is required. Choose the entry point for your wo
 | Entry point | Method |
 | --- | --- |
 | Local Studio / CLI | Use the native installer below |
-| Node / npx | Use the version-pinned npm package below |
+| Node / npx | Use the latest npm package below |
 | Agent | [MCP + Skill](/agent/MCP) |
 | Application integration | Go library below; a JS/React SDK is not yet provided |
 
 ### macOS / Linux
 
 ```bash
-curl -fsSL https://github.com/NexusFox88/iso-topology/releases/download/v0.23.3/install.sh -o install-isotopo.sh
+curl -fsSL https://github.com/NexusFox88/iso-topology/releases/latest/download/install.sh -o install-isotopo.sh
 sh install-isotopo.sh
 export PATH="$HOME/.local/bin:$PATH"
 isotopo doctor
@@ -4428,7 +4428,7 @@ The installer detects your CPU, verifies the archive SHA-256, and installs both 
 ### Windows PowerShell
 
 ```powershell
-Invoke-WebRequest https://github.com/NexusFox88/iso-topology/releases/download/v0.23.3/install.ps1 -OutFile install-isotopo.ps1
+Invoke-WebRequest https://github.com/NexusFox88/iso-topology/releases/latest/download/install.ps1 -OutFile install-isotopo.ps1
 ./install-isotopo.ps1
 $env:Path = "$env:LOCALAPPDATA\iso-topology\bin;$env:Path"
 isotopo doctor
@@ -4437,31 +4437,41 @@ isotopo studio
 
 Use `-InstallDir` and `-Version` to customize. If your local policy blocks downloaded scripts, use the manual release archive below.
 
+### Node / npm
+
+With Node 20+ and system tar already available, install in your terminal. Otherwise use the native installer above.
+
+```bash
+npm install -g @nexusfox88/iso-topology@latest
+isotopo doctor
+isotopo studio
+```
+
+This provides isotopo and isotopo-mcp commands. If they are not found, add the npm global executable directory to PATH, or use npx below without global installation permissions.
+
 ### Node / npx
 
 Requires Node 20+ and system tar. This npm package is a CLI/MCP launcher, not a frontend rendering SDK.
 
 ```bash
-npx --yes --package=@nexusfox88/iso-topology@0.23.3 isotopo studio
+npx --yes --package=@nexusfox88/iso-topology@latest isotopo studio
 ```
 
 The first run downloads the matching native engine and verifies SHA-256 values pinned in the package. Later runs reuse the verified cache, including offline. There is no postinstall script.
 
 Replace `studio` with `doctor` to check the setup, or with `render input.yaml out` to render a diagram.
 
-MCP clients use `npx --yes @nexusfox88/iso-topology@0.23.3`; the package default starts MCP. Studio/CLI use the explicit `isotopo` entry above.
+MCP clients use `npx --yes @nexusfox88/iso-topology@latest`; the package default starts MCP. Studio/CLI use the explicit `isotopo` entry above.
 
 If the npm registry is unavailable, the same versioned release package remains available:
 
-```bash
-npx --yes --package=https://github.com/NexusFox88/iso-topology/releases/download/v0.23.3/iso-topology-0.23.3.tgz isotopo studio
-```
+[Open the latest release to download the npm tarball or native installer](https://github.com/NexusFox88/iso-topology/releases/latest).
 
 ### Edit, upgrade and uninstall
 
 `isotopo studio` creates a starter only when architecture.yaml does not exist in the current directory. Existing files are preserved. Use `isotopo studio existing.yaml` for your file. Open the URL printed in the terminal; accepted edits auto-save to source. Stop with Ctrl+C.
 
-Upgrade: stop Studio and rerun the installer for the desired version; with npx, use that version’s package URL. Uninstall: remove isotopo and isotopo-mcp from the install directory (.exe on Windows). The npm engine cache is ~/.cache/iso-topology and can be removed separately. Your diagram files are kept.
+Upgrade: stop Studio and rerun the installer for the desired version; rerun `npm install -g @nexusfox88/iso-topology@latest` for a global npm install, or use `@latest` with npx; restart your MCP client to load the update. Uninstall: for global npm run `npm uninstall -g @nexusfox88/iso-topology`; for native installation remove isotopo and isotopo-mcp from the install directory (.exe on Windows). The npm engine cache is ~/.cache/iso-topology and can be removed separately. Your diagram files are kept.
 
 ### Manual download
 
@@ -5558,7 +5568,7 @@ Create an editable architecture diagram from a four-component service graph. Thi
 
 Want an image for your README before installing? [Edit a service template in your browser, export SVG and YAML, and add it to GitHub](/getting-started/05-publishing).
 
-Before starting, complete the [native installation](/getting-started/01-install) and make sure `isotopo` is available in your terminal. The standalone commands below assume a native installation; npx does not add `isotopo` to PATH. New to the product? [Start with the agent quickstart](/quickstart).
+Before starting, complete the [native or global npm installation](/getting-started/01-install) and make sure `isotopo` is available in your terminal. The standalone commands below assume native or global npm installation; npx does not add `isotopo` to PATH. New to the product? [Start with the agent quickstart](/quickstart).
 
 ## 1. Install and check
 
@@ -7984,7 +7994,7 @@ Give your existing coding agent one prompt to install iso-topology and draw. Kee
     </div>
   </section>
   <section id="start-with-your-agent" className="iso-section iso-start" aria-labelledby="iso-start-title">
-    <div className="iso-start-copy"><h2 id="iso-start-title">Draw your first diagram.</h2><p>Paste this into your coding agent, in a local project folder. Describe your system when it asks. The agent needs terminal and file access.</p><div className="iso-start-links"><a href="/quickstart#first-time-install-iso-topology">Install and connect manually →</a><a href="/quickstart">Complete quickstart →</a><a href="/articles/mermaid-to-isometric-architecture-diagrams">Compare with Mermaid →</a></div></div>
+    <div className="iso-start-copy"><h2 id="iso-start-title">Draw your first diagram.</h2><p>Paste this into your coding agent, in a local project folder. Describe your system when it asks. The agent needs terminal and file access.</p><p>Manual installation: npm latest or a native installer. No service deployment required.</p><div className="iso-start-links"><a href="/quickstart#first-time-install-iso-topology">Install and connect manually →</a><a href="/quickstart">Complete quickstart →</a><a href="/articles/mermaid-to-isometric-architecture-diagrams">Compare with Mermaid →</a></div></div>
     <div className="iso-start-prompt">
 
 <div className="iso-home-prompt-source">
@@ -8021,7 +8031,7 @@ Use your installed coding agent: ask it to install iso-topology and draw, or ins
 Choose one way to install iso-topology:
 
 - **[Let your agent install and draw](#let-your-agent-install-and-draw):** paste one request; the agent handles installation, checks, and rendering.
-- **[Install and connect manually](#first-time-install-iso-topology):** run the macOS / Linux or Windows installer, then connect your existing agent.
+- **[Install and connect manually](#first-time-install-iso-topology):** use npm or the macOS / Linux or Windows installer, then connect your existing agent.
 
 <span id="2-say-what-you-want-to-see" style={{ display: "block", scrollMarginTop: "152px" }} />
 
@@ -8052,11 +8062,19 @@ Already have the picture? [Keep refining it](#keep-refining-through-conversation
 
 Use this alternative if you prefer to install the tool yourself. Run the commands for your operating system in a local **terminal**:
 
+Choose Node / npm if Node 20+ and system tar are available; otherwise choose your native installer. Both provide the `isotopo` commands used below. The npm global executable directory must be on PATH. Without global installation permissions, use the [npx path](/agent/MCP).
+
 {/* distribution:start */}
 <Tabs>
+  <Tab title="Node / npm">
+```bash
+npm install -g @nexusfox88/iso-topology@latest
+isotopo doctor
+```
+  </Tab>
   <Tab title="macOS / Linux">
 ```bash
-curl -fsSL https://github.com/NexusFox88/iso-topology/releases/download/v0.23.3/install.sh -o install-isotopo.sh
+curl -fsSL https://github.com/NexusFox88/iso-topology/releases/latest/download/install.sh -o install-isotopo.sh
 sh install-isotopo.sh
 export PATH="$HOME/.local/bin:$PATH"
 isotopo version
@@ -8064,7 +8082,7 @@ isotopo version
   </Tab>
   <Tab title="Windows PowerShell">
 ```powershell
-Invoke-WebRequest https://github.com/NexusFox88/iso-topology/releases/download/v0.23.3/install.ps1 -OutFile install-isotopo.ps1
+Invoke-WebRequest https://github.com/NexusFox88/iso-topology/releases/latest/download/install.ps1 -OutFile install-isotopo.ps1
 ./install-isotopo.ps1
 $env:Path = "$env:LOCALAPPDATA\iso-topology\bin;$env:Path"
 isotopo version
@@ -11423,14 +11441,14 @@ Source: https://iso-topology.mintlify.site/zh/getting-started/01-install
 | 入口 | 方式 |
 | --- | --- |
 | 本地 Studio / CLI | 使用下面的原生安装器 |
-| Node / npx | 使用下面的版本固定 npm 包 |
+| Node / npx | 使用下面的 latest npm 包 |
 | Agent | [MCP + Skill](/agent/MCP) |
 | 应用集成 | Go 库见本页后文；JS/React SDK 尚未提供 |
 
 ### macOS / Linux
 
 ```bash
-curl -fsSL https://github.com/NexusFox88/iso-topology/releases/download/v0.23.3/install.sh -o install-isotopo.sh
+curl -fsSL https://github.com/NexusFox88/iso-topology/releases/latest/download/install.sh -o install-isotopo.sh
 sh install-isotopo.sh
 export PATH="$HOME/.local/bin:$PATH"
 isotopo doctor
@@ -11442,7 +11460,7 @@ isotopo studio
 ### Windows PowerShell
 
 ```powershell
-Invoke-WebRequest https://github.com/NexusFox88/iso-topology/releases/download/v0.23.3/install.ps1 -OutFile install-isotopo.ps1
+Invoke-WebRequest https://github.com/NexusFox88/iso-topology/releases/latest/download/install.ps1 -OutFile install-isotopo.ps1
 ./install-isotopo.ps1
 $env:Path = "$env:LOCALAPPDATA\iso-topology\bin;$env:Path"
 isotopo doctor
@@ -11451,31 +11469,41 @@ isotopo studio
 
 也可使用 `-InstallDir` 和 `-Version`。若本机策略不允许运行下载脚本，请使用下方预编译包手动安装。
 
+### Node / npm
+
+已有 Node 20+ 和系统 tar 时，在终端安装；没有 Node 时使用上方原生安装器即可。
+
+```bash
+npm install -g @nexusfox88/iso-topology@latest
+isotopo doctor
+isotopo studio
+```
+
+这会提供 `isotopo` 和 `isotopo-mcp` 命令。若找不到命令，将 npm 全局可执行目录加入 PATH；也可使用下面的 npx 方式，无需全局安装权限。
+
 ### Node / npx
 
 需要 Node 20+ 和系统 tar。此 npm 包提供 CLI/MCP 启动器，不是前端渲染 SDK。
 
 ```bash
-npx --yes --package=@nexusfox88/iso-topology@0.23.3 isotopo studio
+npx --yes --package=@nexusfox88/iso-topology@latest isotopo studio
 ```
 
 首次运行下载同版本原生引擎，按包内固定的 SHA-256 校验；之后可离线复用缓存。无 postinstall 脚本。
 
 将末尾的 `studio` 换成 `doctor` 可自检，换成 `render input.yaml out` 可出图。
 
-MCP 客户端使用 `npx --yes @nexusfox88/iso-topology@0.23.3`；包名的默认命令启动 MCP，Studio/CLI 使用上方明确的 `isotopo` 入口。
+MCP 客户端使用 `npx --yes @nexusfox88/iso-topology@latest`；包名的默认命令启动 MCP，Studio/CLI 使用上方明确的 `isotopo` 入口。
 
 若 npm 注册表不可用，同一版本的发布包仍可安装：
 
-```bash
-npx --yes --package=https://github.com/NexusFox88/iso-topology/releases/download/v0.23.3/iso-topology-0.23.3.tgz isotopo studio
-```
+[打开最新发布页下载 npm tarball 或原生安装器](https://github.com/NexusFox88/iso-topology/releases/latest).
 
 ### 开始编辑、升级和卸载
 
 `isotopo studio` 只在当前目录不存在 `architecture.yaml` 时创建示例；已有文件不会被覆盖。`isotopo studio existing.yaml` 编辑指定文件。打开终端打印的 URL；有效编辑自动保存到源文件，Ctrl+C 停止服务。
 
-升级：停止 Studio 后运行目标版本的安装器；npx 改用目标版本的包 URL。卸载：删除安装目录中的 `isotopo` 和 `isotopo-mcp`（Windows 带 `.exe`）。npm 缓存引擎位于 `~/.cache/iso-topology`，可单独删除；架构文件不会删除。
+升级：停止 Studio 后运行目标版本的安装器；npm 全局安装重新运行 `npm install -g @nexusfox88/iso-topology@latest`；npx 继续使用 `@latest`，重启 MCP 客户端以加载更新。卸载：npm 全局安装运行 `npm uninstall -g @nexusfox88/iso-topology`；原生安装删除安装目录中的 `isotopo` 和 `isotopo-mcp`（Windows 带 `.exe`）。npm 缓存引擎位于 `~/.cache/iso-topology`，可单独删除；架构文件不会删除。
 
 ### 手动下载
 
@@ -11593,7 +11621,7 @@ isotopo setup cursor --print
 cline mcp install isotopo -- /absolute/path/to/isotopo-mcp
 ```
 
-也可使用[版本固定的 npx 命令](/agent/MCP)，无需全局安装。注册后新开 Cline 会话，让客户端发现工具。此 CLI 路径已用 Cline 3.0.76 验证；VS Code 扩展使用上文的 MCP 面板。沿用客户端正常的工具审批设置。
+也可使用[latest npx 命令](/agent/MCP)，无需全局安装。注册后新开 Cline 会话，让客户端发现工具。此 CLI 路径已用 Cline 3.0.76 验证；VS Code 扩展使用上文的 MCP 面板。沿用客户端正常的工具审批设置。
 
 ## 通用方式：不指定 harness
 
@@ -11992,7 +12020,7 @@ Source: https://iso-topology.mintlify.site/zh/guides/cli-quickstart
 
 完成后，你将获得一张 SVG、HTML 预览和可继续修改的源文件。
 
-开始前先完成[原生安装](/zh/getting-started/01-install)，确认终端能找到 `isotopo`。下方独立命令以原生安装为前提；npx 不会把 `isotopo` 加入 PATH。第一次使用？先看[快速开始](/zh/quickstart)。
+开始前先完成[原生或 npm 全局安装](/zh/getting-started/01-install)，确认终端能找到 `isotopo`。下方独立命令以原生或 npm 全局安装为前提；npx 不会把 `isotopo` 加入 PATH。第一次使用？先看[快速开始](/zh/quickstart)。
 
 ## 1. 安装并自检
 
@@ -12739,7 +12767,7 @@ Source: https://iso-topology.mintlify.site/zh
     </div>
   </section>
   <section id="start-with-your-agent" className="iso-section iso-start" aria-labelledby="iso-start-title">
-    <div className="iso-start-copy"><h2 id="iso-start-title">把你的系统画出来。</h2><p>在本地项目中，把这段指令发给 Coding Agent，再告诉它你的架构需求。Agent 需要能运行命令和保存文件。</p><div className="iso-start-links"><a href="/zh/quickstart#first-time-install-iso-topology">手动安装与接入 →</a><a href="/zh/quickstart">完整快速开始 →</a><a href="/articles/mermaid-to-isometric-architecture-diagrams">与 Mermaid 对比 →</a></div></div>
+    <div className="iso-start-copy"><h2 id="iso-start-title">把你的系统画出来。</h2><p>在本地项目中，把这段指令发给 Coding Agent，再告诉它你的架构需求。Agent 需要能运行命令和保存文件。</p><p>手动安装可选 npm latest 或原生安装器；无需部署服务。</p><div className="iso-start-links"><a href="/zh/quickstart#first-time-install-iso-topology">手动安装与接入 →</a><a href="/zh/quickstart">完整快速开始 →</a><a href="/articles/mermaid-to-isometric-architecture-diagrams">与 Mermaid 对比 →</a></div></div>
     <div className="iso-start-prompt">
 
 <div className="iso-home-prompt-source">
@@ -12778,7 +12806,7 @@ Source: https://iso-topology.mintlify.site/zh/quickstart
 选择一种 iso-topology 安装方式：
 
 - **[让 Agent 安装并出图](#让-agent-安装并出图)：** 复制一段需求，Agent 完成安装、检查和绘图。
-- **[手动安装与接入](#first-time-install-iso-topology)：** 自己运行 macOS / Linux 或 Windows 安装命令，再连接现有 Agent。
+- **[手动安装与接入](#first-time-install-iso-topology)：** 通过 npm 或 macOS / Linux、Windows 原生安装器安装，再连接现有 Agent。
 
 <span id="2-说出你想看的图" style={{ display: "block", scrollMarginTop: "152px" }} />
 
@@ -12806,11 +12834,19 @@ Source: https://iso-topology.mintlify.site/zh/quickstart
 
 这是提示词安装之外的可选路径。在本机**终端**选择对应系统执行：
 
+已有 Node 20+ 和系统 tar 时选 Node / npm；否则选对应系统的原生安装器。两种安装都提供后文使用的 `isotopo` 命令。npm 全局目录须在 PATH 中；无全局安装权限时，使用[无需全局安装的 npx 路径](/agent/MCP)。
+
 {/* distribution:start */}
 <Tabs>
+  <Tab title="Node / npm">
+```bash
+npm install -g @nexusfox88/iso-topology@latest
+isotopo doctor
+```
+  </Tab>
   <Tab title="macOS / Linux">
 ```bash
-curl -fsSL https://github.com/NexusFox88/iso-topology/releases/download/v0.23.3/install.sh -o install-isotopo.sh
+curl -fsSL https://github.com/NexusFox88/iso-topology/releases/latest/download/install.sh -o install-isotopo.sh
 sh install-isotopo.sh
 export PATH="$HOME/.local/bin:$PATH"
 isotopo version
@@ -12818,7 +12854,7 @@ isotopo version
   </Tab>
   <Tab title="Windows PowerShell">
 ```powershell
-Invoke-WebRequest https://github.com/NexusFox88/iso-topology/releases/download/v0.23.3/install.ps1 -OutFile install-isotopo.ps1
+Invoke-WebRequest https://github.com/NexusFox88/iso-topology/releases/latest/download/install.ps1 -OutFile install-isotopo.ps1
 ./install-isotopo.ps1
 $env:Path = "$env:LOCALAPPDATA\iso-topology\bin;$env:Path"
 isotopo version

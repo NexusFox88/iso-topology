@@ -66,6 +66,15 @@ isotopo studio path/to/project.isotopo.json
 
 ## 手动安装与接入
 
+已有 Node 20+ 和系统 tar？在终端安装最新版本：
+
+```bash
+npm install -g @nexusfox88/iso-topology@latest
+isotopo doctor
+```
+
+之后可直接运行本文的 `isotopo` 命令。不想全局安装时，使用 `npx --yes --package=@nexusfox88/iso-topology@latest isotopo studio path/to/project.isotopo.json` 打开 Agent 保存的项目。没有 Node 时选择下面的原生安装。
+
 在 macOS、Linux 或 Windows 上[安装原生 CLI](https://iso-topology.mintlify.site/zh/getting-started/01-install)，然后运行：
 
 ```bash

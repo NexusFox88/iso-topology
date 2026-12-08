@@ -9,7 +9,7 @@ description: "Use your installed coding agent: ask it to install iso-topology an
 Choose one way to install iso-topology:
 
 - **[Let your agent install and draw](#let-your-agent-install-and-draw):** paste one request; the agent handles installation, checks, and rendering.
-- **[Install and connect manually](#first-time-install-iso-topology):** run the macOS / Linux or Windows installer, then connect your existing agent.
+- **[Install and connect manually](#first-time-install-iso-topology):** use npm or the macOS / Linux or Windows installer, then connect your existing agent.
 
 <span id="2-say-what-you-want-to-see" style={{ display: "block", scrollMarginTop: "152px" }} />
 
@@ -40,11 +40,19 @@ Already have the picture? [Keep refining it](#keep-refining-through-conversation
 
 Use this alternative if you prefer to install the tool yourself. Run the commands for your operating system in a local **terminal**:
 
+Choose Node / npm if Node 20+ and system tar are available; otherwise choose your native installer. Both provide the `isotopo` commands used below. The npm global executable directory must be on PATH. Without global installation permissions, use the [npx path](/agent/MCP).
+
 {/* distribution:start */}
 <Tabs>
+  <Tab title="Node / npm">
+```bash
+npm install -g @nexusfox88/iso-topology@latest
+isotopo doctor
+```
+  </Tab>
   <Tab title="macOS / Linux">
 ```bash
-curl -fsSL https://github.com/NexusFox88/iso-topology/releases/download/v0.23.3/install.sh -o install-isotopo.sh
+curl -fsSL https://github.com/NexusFox88/iso-topology/releases/latest/download/install.sh -o install-isotopo.sh
 sh install-isotopo.sh
 export PATH="$HOME/.local/bin:$PATH"
 isotopo version
@@ -52,7 +60,7 @@ isotopo version
   </Tab>
   <Tab title="Windows PowerShell">
 ```powershell
-Invoke-WebRequest https://github.com/NexusFox88/iso-topology/releases/download/v0.23.3/install.ps1 -OutFile install-isotopo.ps1
+Invoke-WebRequest https://github.com/NexusFox88/iso-topology/releases/latest/download/install.ps1 -OutFile install-isotopo.ps1
 ./install-isotopo.ps1
 $env:Path = "$env:LOCALAPPDATA\iso-topology\bin;$env:Path"
 isotopo version

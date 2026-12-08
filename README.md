@@ -66,6 +66,15 @@ Open the local URL printed in your terminal. Move nodes, rename components and a
 
 ## Install and connect manually
 
+Already have Node 20+ and system tar? Install the latest version in your terminal:
+
+```bash
+npm install -g @nexusfox88/iso-topology@latest
+isotopo doctor
+```
+
+Then use the `isotopo` commands on this page. Without a global installation, open the agent’s project with `npx --yes --package=@nexusfox88/iso-topology@latest isotopo studio path/to/project.isotopo.json`. Without Node, choose the native installation below.
+
 [Install the native CLI](https://iso-topology.mintlify.site/getting-started/01-install) on macOS, Linux or Windows, then run:
 
 ```bash

@@ -5,9 +5,15 @@ architecture; you create and check the diagram source. Do not ask the human to
 write YAML, configure a model for iso-topology, or learn its schema first.
 
 1. Read the current [installation guide](https://iso-topology.mintlify.site/getting-started/01-install).
-   Use its stable native installer, or its version-pinned npm command if Node 20+
+   Use its stable native installer, or its latest npm command if Node 20+
    and system tar are available. No npm account or Go toolchain is needed to use
    the published package. Respect the client's normal command approval settings.
+   Prefer `npm install -g @nexusfox88/iso-topology@latest` when Node 20+ and
+   system tar are available, or the native installer at the guide's latest URL.
+   If global npm installation is unsuitable, use `npx --yes
+   --package=@nexusfox88/iso-topology@latest isotopo <command>` throughout.
+   npx does not put a standalone isotopo command on PATH. Verify which executable
+   you are running; do not silently reuse an older native installation.
 2. Run the installed CLI's `doctor`. It checks the native engine, MCP handshake
    and tool discovery; this alone is not a completed diagram task.
 3. For MCP, follow the [client guide](https://iso-topology.mintlify.site/agent/clients)
@@ -15,7 +21,7 @@ write YAML, configure a model for iso-topology, or learn its schema first.
    into the client's existing settings without replacing other servers. For
    Cline in VS Code, use MCP Servers → Configure → Configure MCP Servers. Cline
    CLI also supports `cline mcp install isotopo -- /absolute/path/to/isotopo-mcp`
-   after native installation, or the version-pinned npx command in the client
+   after native installation, or the latest npx command in the client
    guide. Start a new session after registration. On Windows use
    `npx.cmd` or the absolute executable path when the host needs it. Reload the
    connection and confirm the `iso_` tools are available. If this client cannot
@@ -29,6 +35,9 @@ write YAML, configure a model for iso-topology, or learn its schema first.
    existing IDs and deliberate manual placement. The human can open
    `isotopo studio path/to/project.isotopo.json` for visual refinement; wait for
    its save confirmation and reload that project before the next agent edit.
+   For npx, open it with `npx --yes --package=@nexusfox88/iso-topology@latest
+   isotopo studio path/to/project.isotopo.json`. Return the exact working command
+   to the human, matching the installation route you actually used.
 
 SVG rendering runs locally. The user's coding agent may have its own model
 service and data policy. No additional model API key is required by the renderer.

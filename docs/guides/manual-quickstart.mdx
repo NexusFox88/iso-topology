@@ -12,11 +12,19 @@ In this guide, you will open a sample website diagram in **Studio**, the local v
 
 Open a terminal in a new folder where you want to keep this example. Choose your operating system and run the commands below. Installation needs an internet connection; drawing and editing this example run locally afterward.
 
+Choose Node / npm if Node 20+ and system tar are available; otherwise choose your native installer. Both provide the `isotopo` commands used below. The npm global executable directory must be on PATH. Without global installation permissions, use the [npx path](/agent/MCP).
+
 {/* distribution:start */}
 <Tabs>
+  <Tab title="Node / npm">
+```bash
+npm install -g @nexusfox88/iso-topology@latest
+isotopo doctor
+```
+  </Tab>
   <Tab title="macOS / Linux">
 ```bash
-curl -fsSL https://github.com/NexusFox88/iso-topology/releases/download/v0.23.3/install.sh -o install-isotopo.sh
+curl -fsSL https://github.com/NexusFox88/iso-topology/releases/latest/download/install.sh -o install-isotopo.sh
 sh install-isotopo.sh
 export PATH="$HOME/.local/bin:$PATH"
 isotopo version
@@ -24,7 +32,7 @@ isotopo version
   </Tab>
   <Tab title="Windows PowerShell">
 ```powershell
-Invoke-WebRequest https://github.com/NexusFox88/iso-topology/releases/download/v0.23.3/install.ps1 -OutFile install-isotopo.ps1
+Invoke-WebRequest https://github.com/NexusFox88/iso-topology/releases/latest/download/install.ps1 -OutFile install-isotopo.ps1
 ./install-isotopo.ps1
 $env:Path = "$env:LOCALAPPDATA\iso-topology\bin;$env:Path"
 isotopo version

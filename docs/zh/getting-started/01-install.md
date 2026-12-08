@@ -12,14 +12,14 @@ description: "\u5b89\u88c5\u672c\u5730 CLI \u548c MCP \u670d\u52a1\uff0c\u914d\u
 | 入口 | 方式 |
 | --- | --- |
 | 本地 Studio / CLI | 使用下面的原生安装器 |
-| Node / npx | 使用下面的版本固定 npm 包 |
+| Node / npx | 使用下面的 latest npm 包 |
 | Agent | [MCP + Skill](/agent/MCP) |
 | 应用集成 | Go 库见本页后文；JS/React SDK 尚未提供 |
 
 ### macOS / Linux
 
 ```bash
-curl -fsSL https://github.com/NexusFox88/iso-topology/releases/download/v0.23.3/install.sh -o install-isotopo.sh
+curl -fsSL https://github.com/NexusFox88/iso-topology/releases/latest/download/install.sh -o install-isotopo.sh
 sh install-isotopo.sh
 export PATH="$HOME/.local/bin:$PATH"
 isotopo doctor
@@ -31,7 +31,7 @@ isotopo studio
 ### Windows PowerShell
 
 ```powershell
-Invoke-WebRequest https://github.com/NexusFox88/iso-topology/releases/download/v0.23.3/install.ps1 -OutFile install-isotopo.ps1
+Invoke-WebRequest https://github.com/NexusFox88/iso-topology/releases/latest/download/install.ps1 -OutFile install-isotopo.ps1
 ./install-isotopo.ps1
 $env:Path = "$env:LOCALAPPDATA\iso-topology\bin;$env:Path"
 isotopo doctor
@@ -40,31 +40,41 @@ isotopo studio
 
 也可使用 `-InstallDir` 和 `-Version`。若本机策略不允许运行下载脚本，请使用下方预编译包手动安装。
 
+### Node / npm
+
+已有 Node 20+ 和系统 tar 时，在终端安装；没有 Node 时使用上方原生安装器即可。
+
+```bash
+npm install -g @nexusfox88/iso-topology@latest
+isotopo doctor
+isotopo studio
+```
+
+这会提供 `isotopo` 和 `isotopo-mcp` 命令。若找不到命令，将 npm 全局可执行目录加入 PATH；也可使用下面的 npx 方式，无需全局安装权限。
+
 ### Node / npx
 
 需要 Node 20+ 和系统 tar。此 npm 包提供 CLI/MCP 启动器，不是前端渲染 SDK。
 
 ```bash
-npx --yes --package=@nexusfox88/iso-topology@0.23.3 isotopo studio
+npx --yes --package=@nexusfox88/iso-topology@latest isotopo studio
 ```
 
 首次运行下载同版本原生引擎，按包内固定的 SHA-256 校验；之后可离线复用缓存。无 postinstall 脚本。
 
 将末尾的 `studio` 换成 `doctor` 可自检，换成 `render input.yaml out` 可出图。
 
-MCP 客户端使用 `npx --yes @nexusfox88/iso-topology@0.23.3`；包名的默认命令启动 MCP，Studio/CLI 使用上方明确的 `isotopo` 入口。
+MCP 客户端使用 `npx --yes @nexusfox88/iso-topology@latest`；包名的默认命令启动 MCP，Studio/CLI 使用上方明确的 `isotopo` 入口。
 
 若 npm 注册表不可用，同一版本的发布包仍可安装：
 
-```bash
-npx --yes --package=https://github.com/NexusFox88/iso-topology/releases/download/v0.23.3/iso-topology-0.23.3.tgz isotopo studio
-```
+[打开最新发布页下载 npm tarball 或原生安装器](https://github.com/NexusFox88/iso-topology/releases/latest).
 
 ### 开始编辑、升级和卸载
 
 `isotopo studio` 只在当前目录不存在 `architecture.yaml` 时创建示例；已有文件不会被覆盖。`isotopo studio existing.yaml` 编辑指定文件。打开终端打印的 URL；有效编辑自动保存到源文件，Ctrl+C 停止服务。
 
-升级：停止 Studio 后运行目标版本的安装器；npx 改用目标版本的包 URL。卸载：删除安装目录中的 `isotopo` 和 `isotopo-mcp`（Windows 带 `.exe`）。npm 缓存引擎位于 `~/.cache/iso-topology`，可单独删除；架构文件不会删除。
+升级：停止 Studio 后运行目标版本的安装器；npm 全局安装重新运行 `npm install -g @nexusfox88/iso-topology@latest`；npx 继续使用 `@latest`，重启 MCP 客户端以加载更新。卸载：npm 全局安装运行 `npm uninstall -g @nexusfox88/iso-topology`；原生安装删除安装目录中的 `isotopo` 和 `isotopo-mcp`（Windows 带 `.exe`）。npm 缓存引擎位于 `~/.cache/iso-topology`，可单独删除；架构文件不会删除。
 
 ### 手动下载
 

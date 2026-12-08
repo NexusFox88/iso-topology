@@ -12,11 +12,19 @@ iso-topology 在你的电脑上绘制架构图。画图无需注册账号、配�
 
 新建一个存放本次示例的文件夹，在这个文件夹中打开终端。选择你的操作系统，执行下面的命令。安装时需要联网；完成后，本例的绘图和编辑都在本地运行。
 
+已有 Node 20+ 和系统 tar 时选 Node / npm；否则选对应系统的原生安装器。两种安装都提供后文使用的 `isotopo` 命令。npm 全局目录须在 PATH 中；无全局安装权限时，使用[无需全局安装的 npx 路径](/agent/MCP)。
+
 {/* distribution:start */}
 <Tabs>
+  <Tab title="Node / npm">
+```bash
+npm install -g @nexusfox88/iso-topology@latest
+isotopo doctor
+```
+  </Tab>
   <Tab title="macOS / Linux">
 ```bash
-curl -fsSL https://github.com/NexusFox88/iso-topology/releases/download/v0.23.3/install.sh -o install-isotopo.sh
+curl -fsSL https://github.com/NexusFox88/iso-topology/releases/latest/download/install.sh -o install-isotopo.sh
 sh install-isotopo.sh
 export PATH="$HOME/.local/bin:$PATH"
 isotopo version
@@ -24,7 +32,7 @@ isotopo version
   </Tab>
   <Tab title="Windows PowerShell">
 ```powershell
-Invoke-WebRequest https://github.com/NexusFox88/iso-topology/releases/download/v0.23.3/install.ps1 -OutFile install-isotopo.ps1
+Invoke-WebRequest https://github.com/NexusFox88/iso-topology/releases/latest/download/install.ps1 -OutFile install-isotopo.ps1
 ./install-isotopo.ps1
 $env:Path = "$env:LOCALAPPDATA\iso-topology\bin;$env:Path"
 isotopo version
