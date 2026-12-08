@@ -79,3 +79,19 @@ func TestProposalComparisonPreservesItsControls(t *testing.T) {
 		t.Fatal("projection comparison changed more than the projection")
 	}
 }
+
+func TestPlanLabelMaskBelongsOnlyToItsOwnConnector(t *testing.T) {
+	svg := `<svg><path d="M0 10 L100 10" marker-end="url(#planarrow)"/><path d="M0 40 L100 40" marker-end="url(#planarrow)"/><g data-connector-label="1"><rect x="30" y="32" width="40" height="16"/></g></svg>`
+	_, routes, err := planExampleRoutes(svg, []*iso.Connector{{Arrow: "triangle"}, {Arrow: "triangle"}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if routes[0].Drawing.Label != nil || routes[1].Drawing.Label == nil || routes[1].Drawing.Label.Rect != [4]float64{30, 32, 40, 16} {
+		t.Fatal("label mask leaked to a neighboring route", routes)
+	}
+	for _, bad := range []string{strings.Replace(svg, `data-connector-label="1"`, `data-connector-label="2"`, 1), strings.Replace(svg, `width="40"`, `width="NaN"`, 1)} {
+		if _, _, err := planExampleRoutes(bad, []*iso.Connector{{Arrow: "triangle"}, {Arrow: "triangle"}}); err == nil {
+			t.Fatal("accepted invalid mask")
+		}
+	}
+}

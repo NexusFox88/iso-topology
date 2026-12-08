@@ -249,91 +249,152 @@
       "svg": "docs/assets/cases/aws-failure-domains-top.svg",
       "png": [
         "docs/assets/cases/aws-failure-domains-top.png"
-      ]
+      ],
+      "portable": true
     },
     {
       "source": "docs/assets/cases/aws-failure-domains.json",
       "svg": "docs/assets/cases/aws-failure-domains.svg",
       "png": [
         "docs/assets/cases/aws-failure-domains.png"
-      ]
+      ],
+      "portable": true
     },
     {
       "source": "docs/assets/cases/azure-private-deployment.json",
       "svg": "docs/assets/cases/azure-private-deployment.svg",
       "png": [
         "docs/assets/cases/azure-private-deployment.png"
-      ]
+      ],
+      "portable": true
     },
     {
       "source": "docs/assets/cases/azure-private-runtime.json",
       "svg": "docs/assets/cases/azure-private-runtime.svg",
       "png": [
         "docs/assets/cases/azure-private-runtime.png"
-      ]
+      ],
+      "portable": true
     },
     {
       "source": "docs/assets/cases/migration-current.json",
       "svg": "docs/assets/cases/migration-current.svg",
       "png": [
         "docs/assets/cases/migration-current.png"
-      ]
+      ],
+      "portable": true
     },
     {
       "source": "docs/assets/cases/migration-target.json",
       "svg": "docs/assets/cases/migration-target.svg",
       "png": [
         "docs/assets/cases/migration-target.png"
-      ]
+      ],
+      "portable": true
     },
     {
       "source": "docs/assets/cases/migration-transition.json",
       "svg": "docs/assets/cases/migration-transition.svg",
       "png": [
         "docs/assets/cases/migration-transition.png"
-      ]
+      ],
+      "portable": true
     },
     {
       "source": "docs/assets/cases/regional-recovery-failover.json",
       "svg": "docs/assets/cases/regional-recovery-failover.svg",
       "png": [
         "docs/assets/cases/regional-recovery-failover.png"
-      ]
+      ],
+      "portable": true
     },
     {
       "source": "docs/assets/cases/regional-recovery-normal.json",
       "svg": "docs/assets/cases/regional-recovery-normal.svg",
       "png": [
         "docs/assets/cases/regional-recovery-normal.png"
-      ]
+      ],
+      "portable": true
     },
     {
       "source": "docs/assets/cases/saas-tenant-isolation.json",
       "svg": "docs/assets/cases/saas-tenant-isolation.svg",
       "png": [
         "docs/assets/cases/saas-tenant-isolation.png"
-      ]
+      ],
+      "portable": true
     },
     {
       "source": "docs/assets/cases/webhook-failure-handling.json",
       "svg": "docs/assets/cases/webhook-failure-handling.svg",
       "png": [
         "docs/assets/cases/webhook-failure-handling.png"
-      ]
+      ],
+      "portable": true
     },
     {
       "source": "docs/assets/cases/microservices-pop.json",
       "svg": "docs/assets/cases/microservices-pop.svg",
       "png": [
         "docs/assets/cases/microservices-pop.png"
-      ]
+      ],
+      "portable": true
     },
     {
       "source": "docs/assets/cases/rag-glass.json",
       "svg": "docs/assets/cases/rag-glass.svg",
       "png": [
         "docs/assets/cases/rag-glass.png"
-      ]
+      ],
+      "portable": true
+    },
+    {
+      "source": "docs/assets/cases/report-generation.json",
+      "svg": "docs/assets/cases/report-generation.svg",
+      "png": [
+        "docs/assets/cases/report-generation.png"
+      ],
+      "portable": true
+    },
+    {
+      "source": "docs/assets/cases/report-submit.json",
+      "svg": "docs/assets/cases/report-submit.svg",
+      "png": [
+        "docs/assets/cases/report-submit.png"
+      ],
+      "portable": true
+    },
+    {
+      "source": "docs/assets/cases/report-retrieve.json",
+      "svg": "docs/assets/cases/report-retrieve.svg",
+      "png": [
+        "docs/assets/cases/report-retrieve.png"
+      ],
+      "portable": true
+    },
+    {
+      "source": "docs/assets/cases/star-schema.json",
+      "svg": "docs/assets/cases/star-schema.svg",
+      "png": [
+        "docs/assets/cases/star-schema.png"
+      ],
+      "portable": true
+    },
+    {
+      "source": "docs/assets/cases/snowflake-schema.json",
+      "svg": "docs/assets/cases/snowflake-schema.svg",
+      "png": [
+        "docs/assets/cases/snowflake-schema.png"
+      ],
+      "portable": true
+    },
+    {
+      "source": "docs/assets/cases/data-pipeline.json",
+      "svg": "docs/assets/cases/data-pipeline.svg",
+      "png": [
+        "docs/assets/cases/data-pipeline.png"
+      ],
+      "portable": true
     }
   ],
   "excluded": {

@@ -1,5 +1,18 @@
 [
   {
+    "id": "microservices",
+    "title": "Asynchronous report generation",
+    "question": "Store the report before marking the job ready.",
+    "category": "applications",
+    "source": "docs/assets/cases/report-generation.json",
+    "image": "/assets/cases/report-generation.png",
+    "svg": "/assets/cases/report-generation.svg",
+    "page": "/examples/microservices",
+    "edit_node": "worker",
+    "request": "Adapt this PDF generation workflow to our report. Keep durable submission, background generation and result retrieval as separate views. Publish the file before marking its job ready. Preserve job identity and describe idempotent retries; keep the bold print-like visual treatment.",
+    "featured": true
+  },
+  {
     "id": "tenant-isolation",
     "title": "Multi-tenant SaaS",
     "question": "What is shared, and what belongs to each tenant?",
@@ -80,7 +93,7 @@
   {
     "id": "webhook-recovery",
     "title": "Webhook failure handling",
-    "question": "Distinguish rejection, durable receipt and exhausted retries.",
+    "question": "Trace acceptance, rejection and exhausted retries.",
     "category": "applications",
     "source": "docs/assets/cases/webhook-failure-handling.json",
     "image": "/assets/cases/webhook-failure-handling.png",
@@ -89,19 +102,6 @@
     "edit_node": "worker",
     "request": "Adapt this to our event provider. Keep signature rejection separate from processing failure, acknowledge only after durable receipt, and show the exhausted-retry destination. Record deduplication and safe replay as implementation decisions.",
     "featured": false
-  },
-  {
-    "id": "microservices",
-    "title": "Service dependencies",
-    "question": "Follow a gateway request through services and storage.",
-    "category": "applications",
-    "source": "docs/assets/cases/microservices-pop.json",
-    "image": "/assets/cases/microservices-pop.png",
-    "svg": "/assets/cases/microservices-pop.svg",
-    "page": "/examples/microservices",
-    "edit_node": "api",
-    "request": "Rename the gateway and services for our application. Preserve the dependency directions. Add only relationships supported by our description, then inspect the rendered routes. Keep the bold outlines, hard shadows and distinct node silhouettes.",
-    "featured": true
   },
   {
     "id": "catalog-migration",
@@ -153,6 +153,45 @@
     "page": "/examples/lakehouse-model-serving",
     "edit_node": "lakehouse",
     "request": "Replace the sample ingestion and serving components with ours. Preserve the lakehouse, model-serving and agent-application boundaries. Explain which arrows carry data and which invoke a model.",
+    "featured": false
+  },
+  {
+    "id": "star-schema",
+    "title": "Star schema",
+    "question": "Start with the grain, then connect four dimensions.",
+    "category": "data",
+    "source": "docs/assets/cases/star-schema.json",
+    "image": "/assets/cases/star-schema.png",
+    "svg": "/assets/cases/star-schema.svg",
+    "page": "/examples/star-schema",
+    "edit_node": "fact_sales",
+    "request": "Add a sales-channel dimension to this order-line star schema. Keep the fact grain, measures and existing dimension keys. Update the diagram and matching SQL example; verify a dimension join does not duplicate facts.",
+    "featured": false
+  },
+  {
+    "id": "snowflake-schema",
+    "title": "Snowflake schema",
+    "question": "Follow category and geography beyond the first join.",
+    "category": "data",
+    "source": "docs/assets/cases/snowflake-schema.json",
+    "image": "/assets/cases/snowflake-schema.png",
+    "svg": "/assets/cases/snowflake-schema.svg",
+    "page": "/examples/snowflake-schema",
+    "edit_node": "fact_sales",
+    "request": "Adapt this normalized dimensional schema to our catalog and store geography. Preserve the order-line grain and fact measures; keep every foreign key pointing to a unique dimension key. Compare the query path with the star schema.",
+    "featured": false
+  },
+  {
+    "id": "data-pipeline",
+    "title": "Data pipeline",
+    "question": "Separate accepted data, quarantine and serving branches.",
+    "category": "data",
+    "source": "docs/assets/cases/data-pipeline.json",
+    "image": "/assets/cases/data-pipeline.png",
+    "svg": "/assets/cases/data-pipeline.svg",
+    "page": "/examples/data-pipeline",
+    "edit_node": "checks",
+    "request": "Adapt this order-event pipeline to our data. Preserve the replayable raw input, quality gate, quarantine branch and two downstream consumers. Add a schema-version check and explain how corrected rejected records re-enter validation.",
     "featured": false
   }
 ]

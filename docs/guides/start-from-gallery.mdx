@@ -22,6 +22,30 @@ Open the local Studio URL printed in the terminal. Studio saves accepted edits t
 
 The templates are diagram documents. They do not deploy cloud resources or process real events.
 
+<span id="microservices" />
+
+## Asynchronous report generation
+
+Store the report before marking the job ready. [Read the case](/examples/microservices) · [Download template](/assets/gallery/microservices.yaml) · [Plain-text request](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/gallery/microservices-agent.txt)
+
+```text
+Use iso-topology to adapt the Asynchronous report generation example.
+If iso-topology is missing, install it following:
+https://iso-topology.mintlify.site/getting-started/01-install
+Download this editable source into the current project folder:
+https://iso-topology.mintlify.site/assets/gallery/microservices.yaml
+Read the example's scope and relationships:
+https://iso-topology.mintlify.site/examples/microservices
+
+Adapt this PDF generation workflow to our report. Keep durable submission, background generation and result retrieval as separate views. Publish the file before marking its job ready. Preserve job identity and describe idempotent retries; keep the bold print-like visual treatment.
+
+Author the changes for me; do not ask me to write the diagram source.
+Validate the result and inspect labels, routes and arrowheads.
+Save the edited source and a project with its layout state.
+Export SVG, reopen the saved project, and confirm the export matches.
+Give me the image and local file paths so I can keep editing.
+```
+
 <span id="tenant-isolation" />
 
 ## Multi-tenant SaaS
@@ -168,7 +192,7 @@ Give me the image and local file paths so I can keep editing.
 
 ## Webhook failure handling
 
-Distinguish rejection, durable receipt and exhausted retries. [Read the case](/examples/webhook-failure-handling) · [Download template](/assets/gallery/webhook-recovery.yaml) · [Plain-text request](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/gallery/webhook-recovery-agent.txt)
+Trace acceptance, rejection and exhausted retries. [Read the case](/examples/webhook-failure-handling) · [Download template](/assets/gallery/webhook-recovery.yaml) · [Plain-text request](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/gallery/webhook-recovery-agent.txt)
 
 ```text
 Use iso-topology to adapt the Webhook failure handling example.
@@ -180,30 +204,6 @@ Read the example's scope and relationships:
 https://iso-topology.mintlify.site/examples/webhook-failure-handling
 
 Adapt this to our event provider. Keep signature rejection separate from processing failure, acknowledge only after durable receipt, and show the exhausted-retry destination. Record deduplication and safe replay as implementation decisions.
-
-Author the changes for me; do not ask me to write the diagram source.
-Validate the result and inspect labels, routes and arrowheads.
-Save the edited source and a project with its layout state.
-Export SVG, reopen the saved project, and confirm the export matches.
-Give me the image and local file paths so I can keep editing.
-```
-
-<span id="microservices" />
-
-## Service dependencies
-
-Follow a gateway request through services and storage. [Read the case](/examples/microservices) · [Download template](/assets/gallery/microservices.yaml) · [Plain-text request](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/gallery/microservices-agent.txt)
-
-```text
-Use iso-topology to adapt the Service dependencies example.
-If iso-topology is missing, install it following:
-https://iso-topology.mintlify.site/getting-started/01-install
-Download this editable source into the current project folder:
-https://iso-topology.mintlify.site/assets/gallery/microservices.yaml
-Read the example's scope and relationships:
-https://iso-topology.mintlify.site/examples/microservices
-
-Rename the gateway and services for our application. Preserve the dependency directions. Add only relationships supported by our description, then inspect the rendered routes. Keep the bold outlines, hard shadows and distinct node silhouettes.
 
 Author the changes for me; do not ask me to write the diagram source.
 Validate the result and inspect labels, routes and arrowheads.
@@ -298,6 +298,75 @@ Read the example's scope and relationships:
 https://iso-topology.mintlify.site/examples/lakehouse-model-serving
 
 Replace the sample ingestion and serving components with ours. Preserve the lakehouse, model-serving and agent-application boundaries. Explain which arrows carry data and which invoke a model.
+
+Author the changes for me; do not ask me to write the diagram source.
+Validate the result and inspect labels, routes and arrowheads.
+Save the edited source and a project with its layout state.
+Export SVG, reopen the saved project, and confirm the export matches.
+Give me the image and local file paths so I can keep editing.
+```
+
+
+## Star schema
+
+Start with the grain, then connect four dimensions. [Read the case](/examples/star-schema) · [Download template](/assets/gallery/star-schema.yaml) · [Plain-text request](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/gallery/star-schema-agent.txt)
+
+```text
+Use iso-topology to adapt the Star schema example.
+If iso-topology is missing, install it following:
+https://iso-topology.mintlify.site/getting-started/01-install
+Download this editable source into the current project folder:
+https://iso-topology.mintlify.site/assets/gallery/star-schema.yaml
+Read the example's scope and relationships:
+https://iso-topology.mintlify.site/examples/star-schema
+
+Add a sales-channel dimension to this order-line star schema. Keep the fact grain, measures and existing dimension keys. Update the diagram and matching SQL example; verify a dimension join does not duplicate facts.
+
+Author the changes for me; do not ask me to write the diagram source.
+Validate the result and inspect labels, routes and arrowheads.
+Save the edited source and a project with its layout state.
+Export SVG, reopen the saved project, and confirm the export matches.
+Give me the image and local file paths so I can keep editing.
+```
+
+
+## Snowflake schema
+
+Follow category and geography beyond the first join. [Read the case](/examples/snowflake-schema) · [Download template](/assets/gallery/snowflake-schema.yaml) · [Plain-text request](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/gallery/snowflake-schema-agent.txt)
+
+```text
+Use iso-topology to adapt the Snowflake schema example.
+If iso-topology is missing, install it following:
+https://iso-topology.mintlify.site/getting-started/01-install
+Download this editable source into the current project folder:
+https://iso-topology.mintlify.site/assets/gallery/snowflake-schema.yaml
+Read the example's scope and relationships:
+https://iso-topology.mintlify.site/examples/snowflake-schema
+
+Adapt this normalized dimensional schema to our catalog and store geography. Preserve the order-line grain and fact measures; keep every foreign key pointing to a unique dimension key. Compare the query path with the star schema.
+
+Author the changes for me; do not ask me to write the diagram source.
+Validate the result and inspect labels, routes and arrowheads.
+Save the edited source and a project with its layout state.
+Export SVG, reopen the saved project, and confirm the export matches.
+Give me the image and local file paths so I can keep editing.
+```
+
+
+## Data pipeline
+
+Separate accepted data, quarantine and serving branches. [Read the case](/examples/data-pipeline) · [Download template](/assets/gallery/data-pipeline.yaml) · [Plain-text request](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/gallery/data-pipeline-agent.txt)
+
+```text
+Use iso-topology to adapt the Data pipeline example.
+If iso-topology is missing, install it following:
+https://iso-topology.mintlify.site/getting-started/01-install
+Download this editable source into the current project folder:
+https://iso-topology.mintlify.site/assets/gallery/data-pipeline.yaml
+Read the example's scope and relationships:
+https://iso-topology.mintlify.site/examples/data-pipeline
+
+Adapt this order-event pipeline to our data. Preserve the replayable raw input, quality gate, quarantine branch and two downstream consumers. Add a schema-version check and explain how corrected rejected records re-enter validation.
 
 Author the changes for me; do not ask me to write the diagram source.
 Validate the result and inspect labels, routes and arrowheads.

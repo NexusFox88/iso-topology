@@ -59,3 +59,21 @@ Use the downloadable YAML aliases to edit either study in Studio. The native
 renderer generates every surface and effect; neither case relies on an edited
 raster image or a post-render SVG overlay. Review shadow/connector intersections
 as well as text contrast when adjusting these materials.
+
+Task-specific compositions:
+
+- `report-generation`, `report-submit`, `report-retrieve`: one asynchronous
+  reporting system shown as processing, durable handoff and result access views.
+  The worker publishes the file before marking the job ready. The legacy
+  `microservices` Gallery route/template ID now opens this concrete example.
+- `webhook-failure-handling`: orthographic decision branches distinguish receipt,
+  rejection and processing outcomes without adding deployment geometry.
+- `star-schema`, `snowflake-schema`: the same order-line facts, with four direct
+  dimensions versus normalized category and geography branches. Accompanying
+  SQLite datasets enforce keys and support an equal-totals regression.
+- `data-pipeline`: ordered transformation with a quarantine branch and two serving
+  consumers. Its arrows carry data rather than foreign-key relationships.
+
+Manifest entries marked `portable` inline embedded SVG icon geometry for the
+standalone documentation response's restrictive CSP. The CLI/library output is
+unchanged; the publishing adapter namespaces IDs and preserves icon placement.

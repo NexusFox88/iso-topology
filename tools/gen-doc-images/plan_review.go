@@ -1,6 +1,7 @@
 package main
 
 import (
+	"encoding/xml"
 	"fmt"
 	"math"
 	"regexp"
@@ -42,6 +43,48 @@ func planExampleRoutes(svg string, connectors []*iso.Connector) (string, []iso.C
 			return svg, nil, fmt.Errorf("plan connector %d has no terminal direction", i)
 		}
 		routes = append(routes, iso.ConnectorRoute{Index: i, Drawing: &iso.ConnectorDrawing{Kind: "polyline", Points: pts}})
+	}
+
+	// Connector pills intentionally cover their own line. Recover the rendered
+	// rectangle by connector index, matching the isometric audit contract. Other
+	// pills and arbitrary occluders remain visible failures.
+	var root svgElement
+	if err := xml.Unmarshal([]byte(svg), &root); err != nil {
+		return svg, nil, err
+	}
+	var visit func(svgElement) error
+	visit = func(e svgElement) error {
+		if key := e.attr("data-connector-label"); key != "" {
+			index, err := strconv.Atoi(key)
+			if err != nil || index < 0 || index >= len(routes) || routes[index].Drawing.Label != nil {
+				return fmt.Errorf("invalid plan label index %q", key)
+			}
+			for _, child := range e.Children {
+				if child.XMLName.Local == "rect" {
+					var r [4]float64
+					for j, name := range []string{"x", "y", "width", "height"} {
+						r[j], err = strconv.ParseFloat(child.attr(name), 64)
+						if err != nil || math.IsNaN(r[j]) || math.IsInf(r[j], 0) {
+							return fmt.Errorf("invalid plan label bounds")
+						}
+					}
+					if r[2] <= 0 || r[3] <= 0 {
+						return fmt.Errorf("empty plan label")
+					}
+					routes[index].Drawing.Label = &iso.ConnectorLabel{Rect: r}
+					break
+				}
+			}
+		}
+		for _, child := range e.Children {
+			if err := visit(child); err != nil {
+				return err
+			}
+		}
+		return nil
+	}
+	if err := visit(root); err != nil {
+		return svg, nil, err
 	}
 	return svg, routes, nil
 }

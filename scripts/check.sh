@@ -26,6 +26,7 @@ studio() {
 
 docs() {
   python3 tools/gallery/build.py --check
+  python3 -m unittest discover -s tools/gallery -p 'test_*.py'
   python3 tools/check_doc_entrypoints.py
   python3 tools/queue-edit/build.py
   python3 tools/aws-example/build.py --check --output tmp/aws-example-review

@@ -55,6 +55,9 @@
     <loc>https://iso-topology.mintlify.site/examples/clickhouse-architecture</loc>
   </url>
   <url>
+    <loc>https://iso-topology.mintlify.site/examples/data-pipeline</loc>
+  </url>
+  <url>
     <loc>https://iso-topology.mintlify.site/examples/duckdb-file-analysis</loc>
   </url>
   <url>
@@ -80,6 +83,12 @@
   </url>
   <url>
     <loc>https://iso-topology.mintlify.site/examples/regional-disaster-recovery</loc>
+  </url>
+  <url>
+    <loc>https://iso-topology.mintlify.site/examples/snowflake-schema</loc>
+  </url>
+  <url>
+    <loc>https://iso-topology.mintlify.site/examples/star-schema</loc>
   </url>
   <url>
     <loc>https://iso-topology.mintlify.site/examples/webhook-failure-handling</loc>

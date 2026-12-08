@@ -656,7 +656,7 @@
       0,
       0,
       0,
-      1,
+      0,
       0
     ],
     "max_bends": [
@@ -664,7 +664,7 @@
       0,
       0,
       0,
-      1,
+      0,
       0
     ],
     "source": "docs/assets/cases/webhook-failure-handling.json"
@@ -706,5 +706,101 @@
       1
     ],
     "source": "docs/assets/cases/rag-glass.json"
+  },
+  {
+    "before": [
+      0,
+      0,
+      1,
+      0
+    ],
+    "max_bends": [
+      0,
+      0,
+      1,
+      0
+    ],
+    "source": "docs/assets/cases/report-generation.json"
+  },
+  {
+    "before": [
+      0,
+      0,
+      2
+    ],
+    "max_bends": [
+      0,
+      0,
+      2
+    ],
+    "source": "docs/assets/cases/report-submit.json"
+  },
+  {
+    "before": [
+      1,
+      0,
+      2
+    ],
+    "max_bends": [
+      1,
+      0,
+      2
+    ],
+    "source": "docs/assets/cases/report-retrieve.json"
+  },
+  {
+    "before": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "max_bends": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "source": "docs/assets/cases/star-schema.json"
+  },
+  {
+    "before": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    "max_bends": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    "source": "docs/assets/cases/snowflake-schema.json"
+  },
+  {
+    "before": [
+      0,
+      0,
+      0,
+      1,
+      1,
+      0
+    ],
+    "max_bends": [
+      0,
+      0,
+      0,
+      1,
+      1,
+      0
+    ],
+    "source": "docs/assets/cases/data-pipeline.json"
   }
 ]

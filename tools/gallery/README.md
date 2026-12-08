@@ -1,6 +1,6 @@
 # Curated gallery
 
-`catalog.json` owns the twelve selected cases, their questions, image sources,
+`catalog.json` owns the fifteen selected cases, their questions, image sources,
 article links and first Agent edits. The gallery is a collection of distinct
 systems, not theme variants of one diagram.
 

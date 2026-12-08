@@ -20,10 +20,11 @@ import (
 )
 
 type Example struct {
-	Design bool     `json:"design,omitempty"`
-	Source string   `json:"source"`
-	SVG    string   `json:"svg"`
-	PNG    []string `json:"png"`
+	Design   bool     `json:"design,omitempty"`
+	Portable bool     `json:"portable,omitempty"`
+	Source   string   `json:"source"`
+	SVG      string   `json:"svg"`
+	PNG      []string `json:"png"`
 }
 type Inventory struct {
 	Examples []Example         `json:"examples"`
@@ -74,6 +75,12 @@ func renderExample(e Example) (string, []iso.ConnectorRoute, error) {
 			return "", nil, err
 		}
 		svg, routes = result.Scene.SVG, result.Scene.Routes
+	}
+	if e.Portable {
+		svg, err = portableSVG(svg)
+		if err != nil {
+			return "", nil, err
+		}
 	}
 	if err := auditSVG(svg); err != nil {
 		return svg, routes, err

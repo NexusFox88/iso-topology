@@ -1,0 +1,246 @@
+{
+  "canvas": {
+    "background": "#FFFAEC",
+    "padding": 65,
+    "projection": "top",
+    "aspectRatio": 3.4
+  },
+  "theme": {
+    "text": {
+      "family": "Source Sans Pro",
+      "size": 28,
+      "weight": "600",
+      "color": "#272123"
+    }
+  },
+  "nodes": {
+    "scene": {
+      "shape": "composite",
+      "parts": [
+        {
+          "id": "api",
+          "label": "Reports API",
+          "shape": "rectangle",
+          "offset": {
+            "wx": 0,
+            "wy": 0,
+            "wz": 20
+          },
+          "geom": {
+            "w": 200,
+            "d": 150,
+            "h": 40
+          },
+          "style": {
+            "palette": {
+              "top": "#FF775A",
+              "left": "#CE4532",
+              "right": "#FFAB91"
+            },
+            "stroke": {
+              "color": "#272123",
+              "width": 3
+            },
+            "text": {
+              "family": "Source Sans Pro",
+              "size": 30,
+              "weight": "700",
+              "color": "#272123",
+              "orient": "iso"
+            },
+            "effects": {
+              "cornerRadius": 8,
+              "dropShadow": {
+                "dx": 3,
+                "dy": 3,
+                "blur": 0,
+                "color": "#272123"
+              }
+            }
+          }
+        },
+        {
+          "id": "jobs",
+          "label": "Jobs + outbox",
+          "shape": "cylinder",
+          "offset": {
+            "wx": 500,
+            "wy": 0,
+            "wz": 20
+          },
+          "geom": {
+            "w": 200,
+            "d": 150,
+            "h": 40
+          },
+          "style": {
+            "palette": {
+              "top": "#B9DDA3",
+              "left": "#86B671",
+              "right": "#D9ECCB"
+            },
+            "stroke": {
+              "color": "#272123",
+              "width": 3
+            },
+            "text": {
+              "family": "Source Sans Pro",
+              "size": 30,
+              "weight": "700",
+              "color": "#272123",
+              "orient": "iso"
+            },
+            "effects": {
+              "cornerRadius": 8,
+              "dropShadow": {
+                "dx": 3,
+                "dy": 3,
+                "blur": 0,
+                "color": "#272123"
+              }
+            }
+          }
+        },
+        {
+          "id": "relay",
+          "label": "Outbox relay",
+          "shape": "rectangle",
+          "offset": {
+            "wx": 1000,
+            "wy": 0,
+            "wz": 20
+          },
+          "geom": {
+            "w": 200,
+            "d": 150,
+            "h": 40
+          },
+          "style": {
+            "palette": {
+              "top": "#FFFDF7",
+              "left": "#CCC6B8",
+              "right": "#E7E0D1"
+            },
+            "stroke": {
+              "color": "#272123",
+              "width": 3
+            },
+            "text": {
+              "family": "Source Sans Pro",
+              "size": 30,
+              "weight": "700",
+              "color": "#272123",
+              "orient": "iso"
+            },
+            "effects": {
+              "cornerRadius": 8,
+              "dropShadow": {
+                "dx": 3,
+                "dy": 3,
+                "blur": 0,
+                "color": "#272123"
+              }
+            }
+          }
+        },
+        {
+          "id": "queue",
+          "label": "Job queue",
+          "shape": "rectangle",
+          "offset": {
+            "wx": 1500,
+            "wy": 0,
+            "wz": 20
+          },
+          "geom": {
+            "w": 200,
+            "d": 150,
+            "h": 22
+          },
+          "style": {
+            "palette": {
+              "top": "#F9CB40",
+              "left": "#C7991A",
+              "right": "#FFDF76"
+            },
+            "stroke": {
+              "color": "#272123",
+              "width": 3
+            },
+            "text": {
+              "family": "Source Sans Pro",
+              "size": 30,
+              "weight": "700",
+              "color": "#272123",
+              "orient": "iso"
+            },
+            "effects": {
+              "cornerRadius": 8,
+              "dropShadow": {
+                "dx": 3,
+                "dy": 3,
+                "blur": 0,
+                "color": "#272123"
+              }
+            }
+          },
+          "icon": "iso://glyph/queue/272123",
+          "stack": {
+            "count": 3,
+            "gap": 9
+          }
+        }
+      ],
+      "connectors": [
+        {
+          "from": "api",
+          "to": "jobs",
+          "label": "commit job + event",
+          "arrow": "triangle",
+          "routing": "orthogonal",
+          "stroke": {
+            "color": "#272123",
+            "width": 3.5
+          },
+          "labelFontFamily": "Source Sans Pro",
+          "labelFontSize": 22,
+          "labelFontWeight": "600",
+          "labelColor": "#272123",
+          "labelBg": "#FFFAEC"
+        },
+        {
+          "from": "jobs",
+          "to": "relay",
+          "label": "pending events",
+          "arrow": "triangle",
+          "routing": "orthogonal",
+          "stroke": {
+            "color": "#272123",
+            "width": 3.5
+          },
+          "labelFontFamily": "Source Sans Pro",
+          "labelFontSize": 22,
+          "labelFontWeight": "600",
+          "labelColor": "#272123",
+          "labelBg": "#FFFAEC"
+        },
+        {
+          "from": "relay",
+          "to": "queue",
+          "label": "publish job ID",
+          "arrow": "triangle",
+          "routing": "orthogonal",
+          "stroke": {
+            "color": "#272123",
+            "width": 3.5
+          },
+          "labelFontFamily": "Source Sans Pro",
+          "labelFontSize": 22,
+          "labelFontWeight": "600",
+          "labelColor": "#272123",
+          "labelBg": "#FFFAEC"
+        }
+      ]
+    }
+  }
+}

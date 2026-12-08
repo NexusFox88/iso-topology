@@ -1,0 +1,421 @@
+{
+  "canvas": {
+    "background": "#F4F1E9",
+    "padding": 65,
+    "projection": "iso",
+    "aspectRatio": 1.8
+  },
+  "theme": {
+    "text": {
+      "family": "Source Sans Pro",
+      "size": 28,
+      "weight": "600",
+      "color": "#272123"
+    }
+  },
+  "nodes": {
+    "scene": {
+      "shape": "composite",
+      "parts": [
+        {
+          "id": "events",
+          "label": "Order events",
+          "shape": "cloud",
+          "offset": {
+            "wx": -360,
+            "wy": 0,
+            "wz": 20
+          },
+          "geom": {
+            "w": 180,
+            "d": 130,
+            "h": 45
+          },
+          "style": {
+            "palette": {
+              "top": "#FFFDF7",
+              "left": "#CCC6B8"
+            },
+            "stroke": {
+              "color": "#272123",
+              "width": 3
+            },
+            "text": {
+              "family": "Source Sans Pro",
+              "size": 30,
+              "weight": "700",
+              "color": "#272123",
+              "orient": "iso"
+            },
+            "effects": {
+              "cornerRadius": 8,
+              "dropShadow": {
+                "dx": 3,
+                "dy": 3,
+                "blur": 0,
+                "color": "#272123"
+              }
+            }
+          },
+          "icon": "iso://glyph/cloud/272123"
+        },
+        {
+          "id": "raw",
+          "label": "Raw log",
+          "shape": "cylinder",
+          "offset": {
+            "wx": 0,
+            "wy": 0,
+            "wz": 20
+          },
+          "geom": {
+            "w": 180,
+            "d": 180,
+            "h": 90
+          },
+          "style": {
+            "palette": {
+              "top": "#F9CB40",
+              "left": "#C7991A",
+              "right": "#FFDF76"
+            },
+            "stroke": {
+              "color": "#272123",
+              "width": 3
+            },
+            "text": {
+              "family": "Source Sans Pro",
+              "size": 30,
+              "weight": "700",
+              "color": "#272123",
+              "orient": "iso"
+            },
+            "effects": {
+              "cornerRadius": 8,
+              "dropShadow": {
+                "dx": 3,
+                "dy": 3,
+                "blur": 0,
+                "color": "#272123"
+              }
+            }
+          },
+          "icon": "iso://glyph/database/272123"
+        },
+        {
+          "id": "checks",
+          "label": "Quality gate",
+          "shape": "wedge",
+          "offset": {
+            "wx": 400,
+            "wy": 0,
+            "wz": 20
+          },
+          "geom": {
+            "w": 220,
+            "d": 160,
+            "h": 60
+          },
+          "style": {
+            "palette": {
+              "top": "#8DB9EE",
+              "left": "#547DA9",
+              "right": "#B5D4F8"
+            },
+            "stroke": {
+              "color": "#272123",
+              "width": 3
+            },
+            "text": {
+              "family": "Source Sans Pro",
+              "size": 30,
+              "weight": "700",
+              "color": "#272123",
+              "orient": "iso"
+            },
+            "effects": {
+              "cornerRadius": 8,
+              "dropShadow": {
+                "dx": 3,
+                "dy": 3,
+                "blur": 0,
+                "color": "#272123"
+              }
+            }
+          },
+          "icon": "iso://glyph/search/272123"
+        },
+        {
+          "id": "curated",
+          "label": "Curated orders",
+          "shape": "rectangle",
+          "offset": {
+            "wx": 850,
+            "wy": 0,
+            "wz": 20
+          },
+          "geom": {
+            "w": 230,
+            "d": 165,
+            "h": 30
+          },
+          "style": {
+            "palette": {
+              "top": "#B9DDA3",
+              "left": "#86B671",
+              "right": "#D9ECCB"
+            },
+            "stroke": {
+              "color": "#272123",
+              "width": 3
+            },
+            "text": {
+              "family": "Source Sans Pro",
+              "size": 30,
+              "weight": "700",
+              "color": "#272123",
+              "orient": "iso"
+            },
+            "effects": {
+              "cornerRadius": 8,
+              "dropShadow": {
+                "dx": 3,
+                "dy": 3,
+                "blur": 0,
+                "color": "#272123"
+              }
+            }
+          },
+          "icon": "iso://glyph/doc/272123"
+        },
+        {
+          "id": "dashboard",
+          "label": "Revenue BI",
+          "shape": "rectangle",
+          "offset": {
+            "wx": 1300,
+            "wy": -230,
+            "wz": 20
+          },
+          "geom": {
+            "w": 200,
+            "d": 145,
+            "h": 40
+          },
+          "style": {
+            "palette": {
+              "top": "#B9DDA3",
+              "left": "#86B671",
+              "right": "#D9ECCB"
+            },
+            "stroke": {
+              "color": "#272123",
+              "width": 3
+            },
+            "text": {
+              "family": "Source Sans Pro",
+              "size": 30,
+              "weight": "700",
+              "color": "#272123",
+              "orient": "iso"
+            },
+            "effects": {
+              "cornerRadius": 8,
+              "dropShadow": {
+                "dx": 3,
+                "dy": 3,
+                "blur": 0,
+                "color": "#272123"
+              }
+            }
+          },
+          "icon": "iso://glyph/browser/272123"
+        },
+        {
+          "id": "features",
+          "label": "Risk features",
+          "shape": "hexprism",
+          "offset": {
+            "wx": 1300,
+            "wy": 250,
+            "wz": 20
+          },
+          "geom": {
+            "w": 200,
+            "d": 180,
+            "h": 50
+          },
+          "style": {
+            "palette": {
+              "top": "#8DB9EE",
+              "left": "#547DA9",
+              "right": "#B5D4F8"
+            },
+            "stroke": {
+              "color": "#272123",
+              "width": 3
+            },
+            "text": {
+              "family": "Source Sans Pro",
+              "size": 30,
+              "weight": "700",
+              "color": "#272123",
+              "orient": "iso"
+            },
+            "effects": {
+              "cornerRadius": 8,
+              "dropShadow": {
+                "dx": 3,
+                "dy": 3,
+                "blur": 0,
+                "color": "#272123"
+              }
+            }
+          },
+          "icon": "iso://glyph/cpu/272123"
+        },
+        {
+          "id": "quarantine",
+          "label": "Quarantine",
+          "shape": "rectangle",
+          "offset": {
+            "wx": 400,
+            "wy": 540,
+            "wz": 20
+          },
+          "geom": {
+            "w": 220,
+            "d": 170,
+            "h": 18
+          },
+          "style": {
+            "palette": {
+              "top": "#FF775A",
+              "left": "#CE4532",
+              "right": "#FFAB91"
+            },
+            "stroke": {
+              "color": "#272123",
+              "width": 3
+            },
+            "text": {
+              "family": "Source Sans Pro",
+              "size": 30,
+              "weight": "700",
+              "color": "#272123",
+              "orient": "iso"
+            },
+            "effects": {
+              "cornerRadius": 8,
+              "dropShadow": {
+                "dx": 3,
+                "dy": 3,
+                "blur": 0,
+                "color": "#272123"
+              }
+            }
+          },
+          "icon": "iso://glyph/queue/272123"
+        }
+      ],
+      "connectors": [
+        {
+          "from": "events",
+          "to": "raw",
+          "label": "append",
+          "arrow": "triangle",
+          "routing": "orthogonal",
+          "stroke": {
+            "color": "#272123",
+            "width": 3.5
+          },
+          "labelFontFamily": "Source Sans Pro",
+          "labelFontSize": 22,
+          "labelFontWeight": "600",
+          "labelColor": "#272123",
+          "labelBg": "#F4F1E9"
+        },
+        {
+          "from": "raw",
+          "to": "checks",
+          "label": "replayable input",
+          "arrow": "triangle",
+          "routing": "orthogonal",
+          "stroke": {
+            "color": "#272123",
+            "width": 3.5
+          },
+          "labelFontFamily": "Source Sans Pro",
+          "labelFontSize": 22,
+          "labelFontWeight": "600",
+          "labelColor": "#272123",
+          "labelBg": "#F4F1E9"
+        },
+        {
+          "from": "checks",
+          "to": "curated",
+          "label": "pass",
+          "arrow": "triangle",
+          "routing": "orthogonal",
+          "stroke": {
+            "color": "#272123",
+            "width": 3.5
+          },
+          "labelFontFamily": "Source Sans Pro",
+          "labelFontSize": 22,
+          "labelFontWeight": "600",
+          "labelColor": "#272123",
+          "labelBg": "#F4F1E9"
+        },
+        {
+          "from": "curated",
+          "to": "dashboard",
+          "label": "aggregate",
+          "arrow": "triangle",
+          "routing": "orthogonal",
+          "stroke": {
+            "color": "#272123",
+            "width": 3.5
+          },
+          "labelFontFamily": "Source Sans Pro",
+          "labelFontSize": 22,
+          "labelFontWeight": "600",
+          "labelColor": "#272123",
+          "labelBg": "#F4F1E9"
+        },
+        {
+          "from": "curated",
+          "to": "features",
+          "label": "derive features",
+          "arrow": "triangle",
+          "routing": "orthogonal",
+          "stroke": {
+            "color": "#272123",
+            "width": 3.5
+          },
+          "labelFontFamily": "Source Sans Pro",
+          "labelFontSize": 22,
+          "labelFontWeight": "600",
+          "labelColor": "#272123",
+          "labelBg": "#F4F1E9"
+        },
+        {
+          "from": "checks",
+          "to": "quarantine",
+          "label": "reject + reason",
+          "arrow": "triangle",
+          "routing": "orthogonal",
+          "stroke": {
+            "color": "#BD4D36",
+            "width": 3.5
+          },
+          "labelFontFamily": "Source Sans Pro",
+          "labelFontSize": 22,
+          "labelFontWeight": "600",
+          "labelColor": "#272123",
+          "labelBg": "#F4F1E9"
+        }
+      ]
+    }
+  }
+}

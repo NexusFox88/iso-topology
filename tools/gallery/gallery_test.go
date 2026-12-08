@@ -71,10 +71,10 @@ func label(d *iso.Document, id string) string {
 	walk(d.Scene().Parts)
 	return found
 }
-func TestGalleryHasTwelveDistinctWorkingEntries(t *testing.T) {
+func TestGalleryHasFifteenDistinctWorkingEntries(t *testing.T) {
 	cs := cases(t)
-	if len(cs) != 12 {
-		t.Fatalf("want 12 curated cases, got %d", len(cs))
+	if len(cs) != 15 {
+		t.Fatalf("want 15 curated cases, got %d", len(cs))
 	}
 	seen := map[string]bool{}
 	category := map[string]int{}
@@ -108,7 +108,11 @@ func TestGalleryHasTwelveDistinctWorkingEntries(t *testing.T) {
 		}
 	}
 	for _, name := range []string{"cloud", "applications", "data"} {
-		if category[name] != 4 || featured[name] != 1 {
+		want := 4
+		if name == "data" {
+			want = 7
+		}
+		if category[name] != want || featured[name] != 1 {
 			t.Fatal("unbalanced collection", category, featured)
 		}
 	}

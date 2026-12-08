@@ -1,5 +1,14 @@
 [
   {
+    "id": "microservices",
+    "source": "docs/assets/cases/report-generation.json",
+    "template": "/assets/gallery/microservices.yaml",
+    "source_sha256": "bc4331512dec066c24a68325991e3fe5419ffc49825f5b60cea5168fa446b485",
+    "image": "/assets/cases/report-generation.png",
+    "svg": "/assets/cases/report-generation.svg",
+    "page": "/examples/microservices"
+  },
+  {
     "id": "tenant-isolation",
     "source": "docs/assets/cases/saas-tenant-isolation.json",
     "template": "/assets/gallery/tenant-isolation.yaml",
@@ -57,19 +66,10 @@
     "id": "webhook-recovery",
     "source": "docs/assets/cases/webhook-failure-handling.json",
     "template": "/assets/gallery/webhook-recovery.yaml",
-    "source_sha256": "282fe474797daeeb73d857264305a5a6a0b0bacf932ee9a466ad60114f13f936",
+    "source_sha256": "51e172e51e4a770f6c2603d9ddb5dbb1e891e6aec4864e783f03867466253594",
     "image": "/assets/cases/webhook-failure-handling.png",
     "svg": "/assets/cases/webhook-failure-handling.svg",
     "page": "/examples/webhook-failure-handling"
-  },
-  {
-    "id": "microservices",
-    "source": "docs/assets/cases/microservices-pop.json",
-    "template": "/assets/gallery/microservices.yaml",
-    "source_sha256": "8d192f2be7c481baf26eea02bba15e454ba1e33de3f706eea0ea86790a4277c4",
-    "image": "/assets/cases/microservices-pop.png",
-    "svg": "/assets/cases/microservices-pop.svg",
-    "page": "/examples/microservices"
   },
   {
     "id": "catalog-migration",
@@ -106,5 +106,32 @@
     "image": "/assets/lakehouse-agent.png",
     "svg": "/assets/lakehouse-agent.svg",
     "page": "/examples/lakehouse-model-serving"
+  },
+  {
+    "id": "star-schema",
+    "source": "docs/assets/cases/star-schema.json",
+    "template": "/assets/gallery/star-schema.yaml",
+    "source_sha256": "076c0ee7f57696a4bdef1156a3d17e794e9c1328dc711ba0e7cb4aa886d17687",
+    "image": "/assets/cases/star-schema.png",
+    "svg": "/assets/cases/star-schema.svg",
+    "page": "/examples/star-schema"
+  },
+  {
+    "id": "snowflake-schema",
+    "source": "docs/assets/cases/snowflake-schema.json",
+    "template": "/assets/gallery/snowflake-schema.yaml",
+    "source_sha256": "abb517b173101281975068d08e6936ec12b393eb0eebd86206196635b7f8c5e9",
+    "image": "/assets/cases/snowflake-schema.png",
+    "svg": "/assets/cases/snowflake-schema.svg",
+    "page": "/examples/snowflake-schema"
+  },
+  {
+    "id": "data-pipeline",
+    "source": "docs/assets/cases/data-pipeline.json",
+    "template": "/assets/gallery/data-pipeline.yaml",
+    "source_sha256": "5df62c69760f19e31b3bf5a811d2f88b165d82baee57eecb6cdcecce83c71a3c",
+    "image": "/assets/cases/data-pipeline.png",
+    "svg": "/assets/cases/data-pipeline.svg",
+    "page": "/examples/data-pipeline"
   }
 ]

@@ -128,7 +128,10 @@
                   "examples/duckdb-file-analysis",
                   "examples/clickhouse-architecture",
                   "examples/rag-pipeline",
-                  "examples/lakehouse-model-serving"
+                  "examples/lakehouse-model-serving",
+                  "examples/star-schema",
+                  "examples/snowflake-schema",
+                  "examples/data-pipeline"
                 ]
               },
               {
@@ -195,10 +198,10 @@
         "language": "zh",
         "tabs": [
           {
-            "tab": "\u6982\u89c8",
+            "tab": "概览",
             "groups": [
               {
-                "group": "\u6982\u89c8",
+                "group": "概览",
                 "pages": [
                   "zh/index"
                 ]
@@ -206,10 +209,10 @@
             ]
           },
           {
-            "tab": "\u6587\u6863",
+            "tab": "文档",
             "groups": [
               {
-                "group": "\u4ece\u8fd9\u91cc\u5f00\u59cb",
+                "group": "从这里开始",
                 "pages": [
                   "zh/quickstart",
                   "zh/concepts/what-is-iso-topology",
@@ -220,7 +223,7 @@
                 ]
               },
               {
-                "group": "\u5b8c\u6210\u5e38\u89c1\u4efb\u52a1",
+                "group": "完成常见任务",
                 "pages": [
                   "zh/guides/cli-quickstart",
                   "zh/guides/build",
@@ -238,10 +241,10 @@
             ]
           },
           {
-            "tab": "\u793a\u4f8b",
+            "tab": "示例",
             "groups": [
               {
-                "group": "\u5b9e\u6218\u793a\u4f8b",
+                "group": "实战示例",
                 "pages": [
                   "zh/examples/kubernetes-architecture",
                   "zh/guides/edit-ai-generated-diagrams",

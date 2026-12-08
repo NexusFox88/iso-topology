@@ -9,7 +9,7 @@ CATEGORIES={'cloud':('Cloud & deployment','Review access paths, placement and re
 
 def generate():
  cases=json.loads((HERE/'catalog.json').read_text())
- assert len(cases)==12 and len({c['id'] for c in cases})==12
+ assert len(cases)==15 and len({c['id'] for c in cases})==15
  assert sum(c['featured'] for c in cases)==3
  outputs={}; records=[]
  templates=json.loads(subprocess.check_output(['go','run','./tools/gallery/export'],cwd=ROOT))
@@ -46,7 +46,7 @@ Give me the image and local file paths so I can keep editing.'''
  intro='''---
 title: "Start with a system like yours"
 sidebarTitle: "Gallery"
-description: "Twelve systems to explore, edit and make your own."
+description: "Fifteen systems to explore, edit and make your own."
 mode: "wide"
 ---
 
@@ -122,5 +122,5 @@ def main():
  actual={str(p.relative_to(ROOT)) for p in (ROOT/'docs/assets/gallery').iterdir() if p.is_file()}
  expected={p for p in outputs if p.startswith('docs/assets/gallery/')}
  assert actual==expected,f'Untracked gallery exports: {actual^expected}'
- print('Gallery: 12 cases, editable YAML templates and task-specific agent requests verified.')
+ print('Gallery: 15 cases, editable YAML templates and task-specific agent requests verified.')
 if __name__=='__main__':main()

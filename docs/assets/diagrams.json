@@ -323,8 +323,8 @@
     "source": "docs/assets/cases/aws-failure-domains.json",
     "source_sha256": "5348cdc46532d93d1541b160a668f32c92093c51f6d0502eb05db2efa4849a22",
     "files_sha256": {
-      "docs/assets/cases/aws-failure-domains.png": "2e3c2b4e0539bc4edfe35d2e762a221b7b93b87c20793a72352def30d658c1ca",
-      "docs/assets/cases/aws-failure-domains.svg": "f231d66d913991002467d9b57e7bc6958d1f0d70bdc132cc58a059cec2d095fc"
+      "docs/assets/cases/aws-failure-domains.png": "2f88677e48e4e25f58d6308b0092bd20da95baca467e68c6ca70330a03ac100e",
+      "docs/assets/cases/aws-failure-domains.svg": "3ceef77a07015d6b8f67115857fd61dfd90b51ef3419cdacbfd1cd56cc82a9cf"
     },
     "connectors": 4
   },
@@ -332,8 +332,8 @@
     "source": "docs/assets/cases/azure-private-deployment.json",
     "source_sha256": "1ab90d13f8e1343766e493b16ee0c8778678f469003875222899902a822c72ab",
     "files_sha256": {
-      "docs/assets/cases/azure-private-deployment.png": "5e6dfa4935e87a46f349ee1b9ac3ffed96ee42acaf677e1ed2182c90d0f5278c",
-      "docs/assets/cases/azure-private-deployment.svg": "ba9acc17cbea0feaccad407d648b728449d42df3f1a2dc9730e72e5ac4792576"
+      "docs/assets/cases/azure-private-deployment.png": "85a4a7f44ac4315b6740bbe97b9317abc35a03951dec15f46b3285ff928174c6",
+      "docs/assets/cases/azure-private-deployment.svg": "502412fe0bc623e03190e885cea488d5692b81d357aef3f657d89a318a56f1ad"
     },
     "connectors": 3
   },
@@ -341,8 +341,8 @@
     "source": "docs/assets/cases/azure-private-runtime.json",
     "source_sha256": "fe441947a7961ff3f01a237965f1e7173b3d6422308e94256828b862f74e5172",
     "files_sha256": {
-      "docs/assets/cases/azure-private-runtime.png": "5c73537d0d78597014f788403d4efe21d84ce3fc25952deaba7872aa26708687",
-      "docs/assets/cases/azure-private-runtime.svg": "114959bebfccef57b96b8c0563108b9c75c02b03009613e98a50afeb71aaaba2"
+      "docs/assets/cases/azure-private-runtime.png": "77feb20e7bb4fa0b25fe5c669a7a75ac6954956ae452204645d3be25bf666d99",
+      "docs/assets/cases/azure-private-runtime.svg": "fc42badd740b6777d493ada2475fbc9e4dcc8dab432d1b9908a4918680768797"
     },
     "connectors": 5
   },
@@ -351,7 +351,7 @@
     "source_sha256": "9c78d2d2d92e30ac6aeb488db57bd6c046eafdb23d8d5c704fbc97cc8a423eba",
     "files_sha256": {
       "docs/assets/cases/migration-current.png": "f62b14decc8ef15ea84a224b1d137c00631b8b5a42a374be79bb6a5464e37c90",
-      "docs/assets/cases/migration-current.svg": "0b87d58f15ad1d383c61c696d13af9c56529749500f78808877effbc0cacea3a"
+      "docs/assets/cases/migration-current.svg": "23b7280c3593aa5e1510db2d4957af9d8fa5c5772a6f8cdb254997e333d0c41d"
     },
     "connectors": 3
   },
@@ -359,8 +359,8 @@
     "source": "docs/assets/cases/migration-target.json",
     "source_sha256": "8366b9944c11fb72fa742d49e5fe9d7aca2b37e50f70a3e80c440633c5307d68",
     "files_sha256": {
-      "docs/assets/cases/migration-target.png": "1d68c2dcd1f90bac5f969fdde932632054971174c274646871c449554baa29e8",
-      "docs/assets/cases/migration-target.svg": "40721d13ec20e6b0fadb2c080d4163d50140cde4fd900cf0ea59aff3f6ba8a8b"
+      "docs/assets/cases/migration-target.png": "f798e2ec7ea5ed6e2713b8c1bb4ba350d92c441d10e8dca015d270d7df2d19e8",
+      "docs/assets/cases/migration-target.svg": "7a5df959b62774a961d501082079a9cf9fbda99fcdca386d069d7851f2b0c63d"
     },
     "connectors": 5
   },
@@ -368,8 +368,8 @@
     "source": "docs/assets/cases/migration-transition.json",
     "source_sha256": "20ad3432afbf507782f6a2e7a88e9b754f5f16f5d9ce359b782c67de3f4e79b9",
     "files_sha256": {
-      "docs/assets/cases/migration-transition.png": "15a823882d45984150d294fa8d5a6ac8afbc629c162a48b893e45bfd2180eafc",
-      "docs/assets/cases/migration-transition.svg": "8adcc0ebe6b5c1b1f800b1f678723855c598825d88d1429031b7b3a94cd5b9f0"
+      "docs/assets/cases/migration-transition.png": "f5f1a9ad49de6ca7479c40beabd32d49ea1f70cf1b56988b1ff5aa8247176059",
+      "docs/assets/cases/migration-transition.svg": "d0ced66a8c1fc3867170c7bd689656d0025405751d90037d762fd3e129709906"
     },
     "connectors": 5
   },
@@ -377,8 +377,8 @@
     "source": "docs/assets/cases/regional-recovery-failover.json",
     "source_sha256": "19db7248f401359096c686cbc79571b89770b643863edd70d6b7cc891ed8d586",
     "files_sha256": {
-      "docs/assets/cases/regional-recovery-failover.png": "2c7573bfdcfadbd887149b941d999d5e6e40da92ded5934f4da681ac8ba6f0a3",
-      "docs/assets/cases/regional-recovery-failover.svg": "ba96450d136979501c8ce6ef741097758e1cac700f8452e1407022eb00ca648b"
+      "docs/assets/cases/regional-recovery-failover.png": "48573cb5010da55df16407fed170cdcc1a771259e7bbc39c03cc0286fc8dd7c3",
+      "docs/assets/cases/regional-recovery-failover.svg": "991cf1e12606a2795ecfb9cf9769be36dee29ce86a950d7af22f54874bb0ef12"
     },
     "connectors": 2
   },
@@ -387,7 +387,7 @@
     "source_sha256": "e9468d1682e81779a4e0fe52ed38ba9e01301fbcfec0882fed1cc08b04fcb33b",
     "files_sha256": {
       "docs/assets/cases/regional-recovery-normal.png": "9b86563d421d0bf296766a11366ab3b9085833a0fca613cfc029908dd34a9d67",
-      "docs/assets/cases/regional-recovery-normal.svg": "a97f5f8dbd9175abe4dc68ba14452678b86021b4c43fd8e9506dfcabfcd60292"
+      "docs/assets/cases/regional-recovery-normal.svg": "c7348194986ef1d47cb5b078a6fb1782ec7c8e37ccb9f142e28a15725751b01c"
     },
     "connectors": 3
   },
@@ -395,17 +395,17 @@
     "source": "docs/assets/cases/saas-tenant-isolation.json",
     "source_sha256": "4db7e6a73dc07f9e5737927cc07ed597f555da6c9722ef0f63468777c41d14ef",
     "files_sha256": {
-      "docs/assets/cases/saas-tenant-isolation.png": "82211ade86ccc7f95bdb50eb7c80a5f0824fe3568082888c9f887173a0dbcaf1",
-      "docs/assets/cases/saas-tenant-isolation.svg": "2b33a6806c2055ea631fb4217c8c09a0b473ba5ee0eedb6fa0f8da7bb84e9680"
+      "docs/assets/cases/saas-tenant-isolation.png": "c570ad630e262842f4725240faa41335e81152a836f729c09c05a05174a5ce68",
+      "docs/assets/cases/saas-tenant-isolation.svg": "a0e2f2850c3bb341e4a2448569a517db560e442fb8e6034d2d1931dfda30253c"
     },
     "connectors": 6
   },
   {
     "source": "docs/assets/cases/webhook-failure-handling.json",
-    "source_sha256": "282fe474797daeeb73d857264305a5a6a0b0bacf932ee9a466ad60114f13f936",
+    "source_sha256": "51e172e51e4a770f6c2603d9ddb5dbb1e891e6aec4864e783f03867466253594",
     "files_sha256": {
-      "docs/assets/cases/webhook-failure-handling.png": "16c86ed7915bc526245a8b91f75253db289c017aeb3b0ccc166de80772fb78bb",
-      "docs/assets/cases/webhook-failure-handling.svg": "2a0693be4bed358f57b495375ed14656770e57d2a0bdfd3dab906676d25be506"
+      "docs/assets/cases/webhook-failure-handling.png": "68e9dfed6947f07f9548bb2e8d730043840183d3fbd988e6b24bb4c423e68cb5",
+      "docs/assets/cases/webhook-failure-handling.svg": "52fff24da752f8faac411466218be65a45ec8912ff828379f3dd8a537d40d2af"
     },
     "connectors": 6
   },
@@ -413,8 +413,8 @@
     "source": "docs/assets/cases/microservices-pop.json",
     "source_sha256": "8d192f2be7c481baf26eea02bba15e454ba1e33de3f706eea0ea86790a4277c4",
     "files_sha256": {
-      "docs/assets/cases/microservices-pop.png": "2c817947ed0b6fbdfeb1a243013e86e5e076a2d498305b1499e8cd5e87a18136",
-      "docs/assets/cases/microservices-pop.svg": "31003b210658fc53293f2f0731db5730bccc9bfe95a0483a923aa009bfbd1b42"
+      "docs/assets/cases/microservices-pop.png": "b830ae58dc67c4840ce5e887202535f6f37914c145c4e13f774f11d540f8e8d3",
+      "docs/assets/cases/microservices-pop.svg": "1c02b6e575b6344c13f31fb92885cf0f93fa6e556c722c3462aba81cceedb215"
     },
     "connectors": 6
   },
@@ -422,8 +422,62 @@
     "source": "docs/assets/cases/rag-glass.json",
     "source_sha256": "dc6381efe29dcfa7066e436d1337139a3d5585cc0b30434ed893df1a5f50af89",
     "files_sha256": {
-      "docs/assets/cases/rag-glass.png": "5f21ba6be115f7ab8e7177e86d4fe99227bb788cf2225823711e2136d9b30efb",
-      "docs/assets/cases/rag-glass.svg": "3cc6c5fe7986502d10a1e92f8ea805bad6ae973825280b474fad57a2a6679a99"
+      "docs/assets/cases/rag-glass.png": "df42ac5ef957d35d76d952c7fe9f100aed60e775c2ff7da7ee17adfe64c3394c",
+      "docs/assets/cases/rag-glass.svg": "2d56fbf9444da7c1739e849ebb24410586a6d53561f512292de78ba9e2988e37"
+    },
+    "connectors": 6
+  },
+  {
+    "source": "docs/assets/cases/report-generation.json",
+    "source_sha256": "bc4331512dec066c24a68325991e3fe5419ffc49825f5b60cea5168fa446b485",
+    "files_sha256": {
+      "docs/assets/cases/report-generation.png": "edaf5348704a8d2f5202b0b60bb0950eb7a61d317aa9d8c2ecb6b3fcaad8d0f0",
+      "docs/assets/cases/report-generation.svg": "f034d2c8d5d1f2bd2eb30cd2d5533f67c89463f62e7be08c530fee94b6baa98d"
+    },
+    "connectors": 4
+  },
+  {
+    "source": "docs/assets/cases/report-submit.json",
+    "source_sha256": "74fc031768a1e47463e2937995efdd49628455e9d9cfb5aaf9abfbc6537ddcd6",
+    "files_sha256": {
+      "docs/assets/cases/report-submit.png": "bc670ad3250f139476382019b42c73657381600aa05ed1733f8ab46547a4b880",
+      "docs/assets/cases/report-submit.svg": "3e5350d018927ceffec4e4e46f95840dd71596d3f22e9438b340e3f62ae19b7e"
+    },
+    "connectors": 3
+  },
+  {
+    "source": "docs/assets/cases/report-retrieve.json",
+    "source_sha256": "54b6d535d3abf7c39741eba95f69a9bbdb0e20ea6df2221df4e076cbbfd4ea8c",
+    "files_sha256": {
+      "docs/assets/cases/report-retrieve.png": "2793a1055ba7c4cc1f2ce1f218bdf8aa20df39e56de6df98579e579c4ad3ae37",
+      "docs/assets/cases/report-retrieve.svg": "1b2dde7fd311e876c8e71b74c0f54985a7e6fd328551ce0c94fd6494d03555ac"
+    },
+    "connectors": 3
+  },
+  {
+    "source": "docs/assets/cases/star-schema.json",
+    "source_sha256": "076c0ee7f57696a4bdef1156a3d17e794e9c1328dc711ba0e7cb4aa886d17687",
+    "files_sha256": {
+      "docs/assets/cases/star-schema.png": "9b283ff28a587d0370c54a3ebeb1fcb305894f2eafb2846910be4e4a3ae9a54d",
+      "docs/assets/cases/star-schema.svg": "bed26323f7760310cc57b32ff49ffbdbb8436f01fd93630c4b5e1083ff1e437b"
+    },
+    "connectors": 4
+  },
+  {
+    "source": "docs/assets/cases/snowflake-schema.json",
+    "source_sha256": "abb517b173101281975068d08e6936ec12b393eb0eebd86206196635b7f8c5e9",
+    "files_sha256": {
+      "docs/assets/cases/snowflake-schema.png": "3ebd87f1741e808a315065344eeb0f68e164a6d697db41d05d854077e6bc5be4",
+      "docs/assets/cases/snowflake-schema.svg": "bda99e2fcddd483d105bae68cbbdcbd6a518c5802461854959d5b5d2800f850b"
+    },
+    "connectors": 7
+  },
+  {
+    "source": "docs/assets/cases/data-pipeline.json",
+    "source_sha256": "5df62c69760f19e31b3bf5a811d2f88b165d82baee57eecb6cdcecce83c71a3c",
+    "files_sha256": {
+      "docs/assets/cases/data-pipeline.png": "b1f9bf3625d3e5346b2dd84d31455322bf7a93fb6b2fc73b383dbdb9b5651988",
+      "docs/assets/cases/data-pipeline.svg": "55bff5414fb3f364158eeb0c33141a9eb6f67899a827dc2cc4cce2790974ba9b"
     },
     "connectors": 6
   }

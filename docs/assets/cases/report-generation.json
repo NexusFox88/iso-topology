@@ -1,0 +1,318 @@
+{
+  "canvas": {
+    "background": "#FFFAEC",
+    "padding": 65,
+    "projection": "iso",
+    "aspectRatio": 1.25
+  },
+  "theme": {
+    "text": {
+      "family": "Source Sans Pro",
+      "size": 28,
+      "weight": "600",
+      "color": "#272123"
+    }
+  },
+  "nodes": {
+    "scene": {
+      "shape": "composite",
+      "parts": [
+        {
+          "id": "queue",
+          "label": "Job queue",
+          "shape": "rectangle",
+          "offset": {
+            "wx": -170,
+            "wy": 300,
+            "wz": 20
+          },
+          "geom": {
+            "w": 200,
+            "d": 150,
+            "h": 22
+          },
+          "style": {
+            "palette": {
+              "top": "#F9CB40",
+              "left": "#C7991A",
+              "right": "#FFDF76"
+            },
+            "stroke": {
+              "color": "#272123",
+              "width": 3
+            },
+            "text": {
+              "family": "Source Sans Pro",
+              "size": 30,
+              "weight": "700",
+              "color": "#272123",
+              "orient": "iso"
+            },
+            "effects": {
+              "cornerRadius": 8,
+              "dropShadow": {
+                "dx": 3,
+                "dy": 3,
+                "blur": 0,
+                "color": "#272123"
+              }
+            }
+          },
+          "icon": "iso://glyph/queue/272123",
+          "stack": {
+            "count": 3,
+            "gap": 9
+          }
+        },
+        {
+          "id": "warehouse",
+          "label": "Report data",
+          "shape": "cylinder",
+          "offset": {
+            "wx": 300,
+            "wy": -170,
+            "wz": 20
+          },
+          "geom": {
+            "w": 170,
+            "d": 170,
+            "h": 100
+          },
+          "style": {
+            "palette": {
+              "top": "#8DB9EE",
+              "left": "#547DA9",
+              "right": "#B5D4F8"
+            },
+            "stroke": {
+              "color": "#272123",
+              "width": 3
+            },
+            "text": {
+              "family": "Source Sans Pro",
+              "size": 30,
+              "weight": "700",
+              "color": "#272123",
+              "orient": "iso"
+            },
+            "effects": {
+              "cornerRadius": 8,
+              "dropShadow": {
+                "dx": 3,
+                "dy": 3,
+                "blur": 0,
+                "color": "#272123"
+              }
+            }
+          },
+          "icon": "iso://glyph/database/272123"
+        },
+        {
+          "id": "worker",
+          "label": "PDF builder",
+          "shape": "hexprism",
+          "offset": {
+            "wx": 300,
+            "wy": 300,
+            "wz": 20
+          },
+          "geom": {
+            "w": 260,
+            "d": 220,
+            "h": 65
+          },
+          "style": {
+            "palette": {
+              "top": "#FF775A",
+              "left": "#CE4532",
+              "right": "#FFAB91"
+            },
+            "stroke": {
+              "color": "#272123",
+              "width": 3
+            },
+            "text": {
+              "family": "Source Sans Pro",
+              "size": 30,
+              "weight": "700",
+              "color": "#272123",
+              "orient": "iso"
+            },
+            "effects": {
+              "cornerRadius": 8,
+              "dropShadow": {
+                "dx": 3,
+                "dy": 3,
+                "blur": 0,
+                "color": "#272123"
+              }
+            }
+          },
+          "icon": "iso://glyph/cpu/272123"
+        },
+        {
+          "id": "files",
+          "label": "Report files",
+          "shape": "rectangle",
+          "offset": {
+            "wx": 790,
+            "wy": 300,
+            "wz": 20
+          },
+          "geom": {
+            "w": 210,
+            "d": 170,
+            "h": 10
+          },
+          "style": {
+            "palette": {
+              "top": "#FFFDF7",
+              "left": "#CCC6B8",
+              "right": "#E7E0D1"
+            },
+            "stroke": {
+              "color": "#272123",
+              "width": 3
+            },
+            "text": {
+              "family": "Source Sans Pro",
+              "size": 30,
+              "weight": "700",
+              "color": "#272123",
+              "orient": "iso"
+            },
+            "effects": {
+              "cornerRadius": 8,
+              "dropShadow": {
+                "dx": 3,
+                "dy": 3,
+                "blur": 0,
+                "color": "#272123"
+              }
+            }
+          },
+          "icon": "iso://glyph/doc/272123",
+          "stack": {
+            "count": 3,
+            "gap": 12
+          }
+        },
+        {
+          "id": "jobs",
+          "shape": "rectangle",
+          "offset": {
+            "wx": 300,
+            "wy": 800,
+            "wz": 20
+          },
+          "geom": {
+            "w": 230,
+            "d": 165,
+            "h": 28
+          },
+          "style": {
+            "palette": {
+              "top": "#B9DDA3",
+              "left": "#86B671",
+              "right": "#D9ECCB"
+            },
+            "stroke": {
+              "color": "#272123",
+              "width": 3
+            },
+            "text": {
+              "family": "Source Sans Pro",
+              "size": 24,
+              "weight": "700",
+              "color": "#272123",
+              "orient": "iso"
+            },
+            "effects": {
+              "cornerRadius": 8,
+              "dropShadow": {
+                "dx": 3,
+                "dy": 3,
+                "blur": 0,
+                "color": "#272123"
+              }
+            }
+          },
+          "content": {
+            "layout": "panel",
+            "header": "Job records",
+            "rows": [
+              "job_id   status",
+              "rpt_42   ready"
+            ]
+          }
+        }
+      ],
+      "connectors": [
+        {
+          "from": "queue",
+          "to": "worker",
+          "label": "lease job",
+          "arrow": "triangle",
+          "routing": "orthogonal",
+          "stroke": {
+            "color": "#272123",
+            "width": 3.5
+          },
+          "labelFontFamily": "Source Sans Pro",
+          "labelFontSize": 22,
+          "labelFontWeight": "600",
+          "labelColor": "#272123",
+          "labelBg": "#FFFAEC"
+        },
+        {
+          "from": "warehouse",
+          "to": "worker",
+          "label": "snapshot rows",
+          "arrow": "triangle",
+          "routing": "orthogonal",
+          "stroke": {
+            "color": "#272123",
+            "width": 3.5
+          },
+          "labelFontFamily": "Source Sans Pro",
+          "labelFontSize": 22,
+          "labelFontWeight": "600",
+          "labelColor": "#272123",
+          "labelBg": "#FFFAEC"
+        },
+        {
+          "from": "worker",
+          "to": "files",
+          "label": "1  store PDF",
+          "arrow": "triangle",
+          "routing": "orthogonal",
+          "stroke": {
+            "color": "#272123",
+            "width": 3.5
+          },
+          "labelFontFamily": "Source Sans Pro",
+          "labelFontSize": 22,
+          "labelFontWeight": "600",
+          "labelColor": "#272123",
+          "labelBg": "#FFFAEC"
+        },
+        {
+          "from": "worker",
+          "to": "jobs",
+          "label": "2  mark ready",
+          "arrow": "triangle",
+          "routing": "orthogonal",
+          "stroke": {
+            "color": "#272123",
+            "width": 3.5
+          },
+          "labelFontFamily": "Source Sans Pro",
+          "labelFontSize": 22,
+          "labelFontWeight": "600",
+          "labelColor": "#272123",
+          "labelBg": "#FFFAEC"
+        }
+      ]
+    }
+  }
+}

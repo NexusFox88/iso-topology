@@ -837,7 +837,9 @@ func upsertScalar(src string, startLine int, key, value string, bare bool) (stri
 	// in place; never removed (it holds the item together).
 	if m := regexp.MustCompile(`^(\s*-\s*)` + regexp.QuoteMeta(key) + `:`).FindStringSubmatch(lines[startLine]); m != nil {
 		if !remove {
-			lines[startLine] = m[1] + key + ": " + scalarOf(value, bare)
+			end, comment := blockScalarTail(lines, startLine, len(lines), len(m[1]))
+			lines[startLine] = m[1] + key + ": " + scalarOf(value, bare) + comment
+			lines = append(lines[:startLine+1], lines[end:]...)
 		}
 		return strings.Join(lines, "\n"), true
 	}
@@ -857,9 +859,13 @@ func upsertScalar(src string, startLine int, key, value string, bare bool) (stri
 		if indentOf(lines[i]) == childIndent && keyRe.MatchString(lines[i]) {
 			out := append([]string{}, lines[:i]...)
 			if !remove {
-				out = append(out, newLine)
+				_, comment := blockScalarTail(lines, i, blockEnd, childIndent)
+				out = append(out, newLine+comment)
+			} else if _, comment := blockScalarTail(lines, i, blockEnd, childIndent); comment != "" {
+				out = append(out, strings.Repeat(" ", childIndent)+strings.TrimSpace(comment))
 			}
-			out = append(out, lines[i+1:]...)
+			end, _ := blockScalarTail(lines, i, blockEnd, childIndent)
+			out = append(out, lines[end:]...)
 			return strings.Join(out, "\n"), true
 		}
 	}
@@ -1767,4 +1773,31 @@ func mustParse(src string) map[string]interface{} {
 	var m map[string]interface{}
 	_ = yaml.Unmarshal([]byte(src), &m)
 	return m
+}
+
+// A block scalar occupies its header and indented content. Replacing only the
+// header leaves literal text behind as malformed YAML. Blank lines after the
+// last content line and sibling comments belong to the surrounding source.
+var blockScalarHeader = regexp.MustCompile(`:\s*[|>](?:[1-9][+-]?|[+-][1-9]?|)([ \t]*(?:#.*)?)$`)
+
+func blockScalarTail(lines []string, line, limit, keyIndent int) (int, string) {
+	match := blockScalarHeader.FindStringSubmatch(lines[line])
+	if match == nil {
+		return line + 1, ""
+	}
+	end := line + 1
+	for i := line + 1; i < limit; i++ {
+		if strings.TrimSpace(lines[i]) == "" {
+			continue
+		}
+		if indentOf(lines[i]) <= keyIndent {
+			break
+		}
+		end = i + 1
+	}
+	comment := match[1]
+	if !strings.Contains(comment, "#") {
+		comment = ""
+	}
+	return end, comment
 }

@@ -2895,6 +2895,54 @@ The project-authored diagram source is available under [Apache-2.0](https://gith
 
 ---
 
+## A data pipeline with a quality gate and two consumers
+Source: https://iso-topology.mintlify.site/examples/data-pipeline
+
+An editable order-event pipeline with replayable raw input, validation, quarantine, curated data and separate BI and feature consumers.
+
+An order event should not reach a revenue dashboard or risk feature job until it passes the checks both consumers rely on. Preserve the raw input, put the quality gate before the shared curated dataset, and give rejected records a visible destination.
+
+[Use with your agent](/guides/start-from-gallery#data-pipeline) · [Editable template](/assets/gallery/data-pipeline.yaml) · [Full SVG](/assets/cases/data-pipeline.svg) · [PNG](/assets/cases/data-pipeline.png)
+
+![Order events flow through a replayable raw log and quality gate; passing records feed curated orders, BI and risk features while rejected records enter quarantine](/assets/cases/data-pipeline.svg)
+
+## Read it from input to consumers
+
+The main diagonal shows processing order. The quality gate's red branch exits to quarantine. The far end splits into two consumers with different outputs. Arrows mean data transfer; unlike a [schema diagram](/examples/star-schema), they do not mean foreign-key references.
+
+| Stage | What it keeps or produces |
+| --- | --- |
+| Raw log | Original event, event ID, source and schema version; retained long enough for the intended replay window |
+| Quality gate | Schema, required fields and domain checks, with an explicit rejection reason |
+| Quarantine | Original record reference, failed check and correction or replay decision |
+| Curated orders | Validated records with a defined grain and duplicate-handling rule |
+| Revenue BI | Aggregates appropriate for reporting |
+| Risk features | Derived features with their own freshness and correctness requirements |
+
+The two consumers branch after shared validation. They may still need additional checks specific to their use. Retaining raw input enables replay; it does not make downstream writes idempotent by itself.
+
+## Recover without bypassing validation
+
+Corrected records re-enter the quality gate using their stable event identity. The replay path is a deliberate operator action, omitted from this intake overview. It should not write directly from quarantine into a dashboard or the curated dataset. Record whether a replay replaces, corrects or duplicates an existing output.
+
+If a consumer is unavailable, decide how much lag it may accumulate and where its replay position is stored. These operational decisions belong beside the pipeline rather than in an unexplained extra arrow.
+
+## Make the next change
+
+Ask your agent to replace the order source and add a schema-version check. Keep the reject branch separate from successful processing, preserve both consumers, and add a second view for the operator's replay procedure if needed.
+
+With the [CLI installed](/getting-started/01-install):
+
+```bash
+isotopo validate data-pipeline.yaml
+isotopo render data-pipeline.yaml ./out-pipeline
+isotopo serve data-pipeline.yaml
+```
+
+Use the [star schema](/examples/star-schema) or [snowflake schema](/examples/snowflake-schema) to describe a downstream analytical model. For an HTTP receipt boundary, see [webhook failure handling](/examples/webhook-failure-handling). [Back to Gallery](/gallery).
+
+---
+
 ## DuckDB: files to an analysis result
 Source: https://iso-topology.mintlify.site/examples/duckdb-file-analysis
 
@@ -3207,63 +3255,60 @@ For your edited copy, substitute its path. Compare the top-down and isometric vi
 
 ---
 
-## Service dependencies with bold shapes and color
+## Generate a report without holding the request open
 Source: https://iso-topology.mintlify.site/examples/microservices
 
-An editable service diagram using a cartoon-inspired palette, thick outlines, hard shadows and distinct silhouettes for the user, gateway, queue, worker and storage.
+An editable asynchronous report workflow: durable job submission, a PDF worker, publication ordering, status polling and signed downloads. Three views with reusable source.
 
-A gateway can respond through a cache while background work travels through a queue. This six-node example keeps both paths visible with a bold, cartoon-inspired visual language.
+A customer requests a monthly report. Generating it takes longer than an HTTP request should stay open. Give the customer a job ID, build the file in the background, and offer a download only when it is ready.
 
-[Use with your agent](/guides/start-from-gallery#microservices) · [Download editable template](/assets/gallery/microservices.yaml) · [Full SVG](/assets/cases/microservices-pop.svg) · [PNG](/assets/cases/microservices-pop.png)
+[Use with your agent](/guides/start-from-gallery#microservices) · [Get the worker template](/assets/gallery/microservices.yaml) · [Full SVG](/assets/cases/report-generation.svg) · [PNG](/assets/cases/report-generation.png)
 
-![Bold service architecture on cream paper: a pink user, blue hexagonal gateway, stacked yellow queue, purple worker rack and two colored data stores](/assets/cases/microservices-pop.svg)
+![A central PDF builder consumes a queued job and snapshot rows, writes the report file, then marks the job record ready](/assets/cases/report-generation.svg)
 
-## Read the relationships
+The warm red builder is the focus of the processing view. Yellow brings in work, blue brings in data, white holds the generated files, and green records completion. **Arrows show the main job, data and result transfers.** Numbers on the outputs specify publication order. The stacked sheets represent queue and file collections, not replica counts.
 
-The user sends a request to the API gateway. The gateway looks up cached data or enqueues work. The worker consumes queued work, writes to the database and updates the cache.
+## 01 — Accept the job durably
 
-| Shape | Role in this view |
-| --- | --- |
-| Person | The user initiating the request |
-| Hexagonal prism | The API gateway |
-| Stacked tiles | One job queue |
-| Rack | The worker's execution tier |
-| Cylinders | Database and cache, distinguished by label and color |
+![Reports API commits a job and outbox event together, then an outbox relay publishes the job ID to the queue](/assets/cases/report-submit.svg)
 
-Queue tiles and rack shelves are visual details within their nodes. They do not specify replica counts or a physical deployment. To review deployment placement, use the [AWS zone example](/concepts/why-isometric) or [Kubernetes views](/examples/kubernetes-architecture).
+The Reports API authenticates the request, checks the report scope and creates a job with an idempotency key. It commits the job and an outbox event in the same database transaction, then returns `202 Accepted` with the job ID. The relay publishes pending events to the queue; a temporary broker failure leaves work available for retry.
 
-## Keep the graphic treatment coherent
+Publishing can be repeated if the relay crashes before recording success. The worker therefore claims work by job ID and handles duplicate delivery. The outbox closes the database-to-broker handoff gap; it does not make processing exactly once.
 
-The source uses solid pastel colors, thick dark contours and offset shadows with zero blur. Corners and extrusion give each object a toy-like shape. Connections use the same dark ink as the outlines, and the cream background keeps the composition light.
+[Edit submission view](/assets/cases/report-submit.json) · [Open submission SVG](/assets/cases/report-submit.svg)
 
-To adapt the style:
+## 02 — Build, publish, then mark ready
 
-- Change each node's `style.palette` while keeping a shared outline color.
-- Adjust `style.stroke.width` and `style.effects.dropShadow` together so the drawing retains its visual weight.
-- Keep connector labels clear of silhouettes and route corners.
-- Preserve the different shapes when renaming components; the diagram should remain recognizable at thumbnail size.
+The worker consumes a job, reads the requested data snapshot and builds the PDF. It writes the completed file to object storage **before** updating the job to `ready` with its object key. A user must never see a ready job whose file has not been published.
 
-For translucent surfaces and gradients, compare the [glass RAG diagram](/examples/rag-pipeline).
+Use a stable object key or a controlled version per job. A crash after upload but before the status update can leave an unreferenced object; retry should reconcile that state rather than create another visible report. Acknowledge the queue message after the durable completion update. Bound retry attempts and expose terminal failure as a job state.
 
-## Make the next change
+The diagram's `rpt_42` row is an example record. The source data, generated files and job records are separate stores with different responsibilities. An application cache is not needed to explain this workflow.
 
-Use the [Agent request](/guides/start-from-gallery#microservices) to substitute your service names while preserving dependency directions. The request asks the agent to keep the outlines, hard shadows and node silhouettes.
+## 03 — Poll status, then download the file
 
-With the [CLI installed](/getting-started/01-install):
+![Reports UI polls the Reports API, which reads job state; when ready, the UI downloads the file using an authorized signed URL](/assets/cases/report-retrieve.svg)
+
+The UI polls the Reports API. The API checks ownership on every status request and reads the job record. While pending, it returns progress or a retry hint. When ready, it returns a short-lived signed download URL for the recorded object key. The browser downloads the PDF directly from object storage. Responses are omitted from the picture; the download path is available only after the ready response.
+
+[Edit retrieval view](/assets/cases/report-retrieve.json) · [Open retrieval SVG](/assets/cases/report-retrieve.svg)
+
+## Make it your report
+
+Paste the [case request](/guides/start-from-gallery#microservices) into your coding agent. Describe the report, data source and completion requirements. Ask it to adapt all three views and retain the job ID across them.
+
+With the [CLI installed](/getting-started/01-install), open the worker template locally:
 
 ```bash
 isotopo validate microservices.yaml
-isotopo render microservices.yaml ./out-services
+isotopo render microservices.yaml ./out-report
 isotopo serve microservices.yaml
 ```
 
-Change a label in Studio, save the result and reopen the file. For a dependency review, also export the same graph from above:
+The three views deliberately use different compositions: a central builder for processing, a left-to-right handoff for submission, and a split path for status versus file transfer. They describe one example system, not three different deployments.
 
-```bash
-isotopo render --projection top microservices.yaml ./out-services-plan
-```
-
-The maintained [JSON source](https://github.com/NexusFox88/iso-topology/blob/main/docs/assets/cases/microservices-pop.json) generates this figure and its YAML template. The earlier [D2 source](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/microservice/input.d2) remains available for the compact auto-layout example. [Back to the Gallery](/gallery).
+For incoming events and exhausted retries, see [webhook failure handling](/examples/webhook-failure-handling). For a quality gate with multiple consumers, see the [data pipeline](/examples/data-pipeline). [Back to Gallery](/gallery).
 
 ---
 
@@ -3417,6 +3462,89 @@ Plan failback separately: establish a new replication direction and recovery poi
 
 ---
 
+## Snowflake schema: normalize category and geography
+Source: https://iso-topology.mintlify.site/examples/snowflake-schema
+
+An editable snowflake dimensional model using the same order-line facts as the star example. Follow product-to-category and store-to-city-to-region joins with runnable SQL.
+
+Keep the same order-line facts and measures as the [star example](/examples/star-schema), but move repeated category and geography attributes into their own dimensions. This is a **snowflake dimensional model**; it does not depend on a particular database vendor.
+
+[Use with your agent](/guides/start-from-gallery#snowflake-schema) · [Editable template](/assets/gallery/snowflake-schema.yaml) · [Full SVG](/assets/cases/snowflake-schema.svg) · [Runnable SQL](/assets/cases/snowflake-schema.sql)
+
+![Snowflake schema expands the product dimension into category and the store dimension into city and region while preserving fact_sales](/assets/cases/snowflake-schema.svg)
+
+## Follow the extra joins
+
+The fact still references date, product, customer and store. Green tables extend two of those branches:
+
+- `dim_product.category_key` references `dim_category`.
+- `dim_store.city_key` references `dim_city`.
+- `dim_city.region_key` references `dim_region`.
+
+Every arrow points to a unique referenced key. Category and geography can be maintained in one place, while reports traverse more relationships. Normalization does not automatically make a model faster or smaller overall; the workload and database determine that tradeoff.
+
+## Compare the query with the star
+
+Load the [SQL example](/assets/cases/snowflake-schema.sql) into a separate empty SQLite database. The fact rows match the star dataset. Category reporting now has an additional join:
+
+```sql
+SELECT c.category_name, SUM(f.net_amount) AS sales
+FROM fact_sales AS f
+JOIN dim_product AS p ON p.product_key = f.product_key
+JOIN dim_category AS c ON c.category_key = p.category_key
+GROUP BY c.category_name;
+```
+
+The result remains `Stationery | 35`. A different total would indicate a changed fact set, a missing relationship or a join that duplicates rows. The example assumes one currency and current dimension attributes; it does not implement slowly changing dimensions.
+
+## Make the next change
+
+Ask your agent to adapt the product hierarchy or store geography, keeping the fact grain unchanged. Have it update both the diagram and SQL, verify foreign keys, and compare totals before and after the additional joins.
+
+The top-down composition keeps the first ring of dimensions close to the fact and extends normalized branches outward. For the compact alternative, return to the [star schema](/examples/star-schema). For processing order and rejected records, see the [data pipeline](/examples/data-pipeline). [Back to Gallery](/gallery).
+
+---
+
+## Star schema: one sales fact, four dimensions
+Source: https://iso-topology.mintlify.site/examples/star-schema
+
+An editable order-line star schema with date, product, customer and store dimensions. Includes foreign keys, a runnable SQL dataset and a comparison with a snowflake schema.
+
+Start with the grain: **one row in `fact_sales` represents one order line**. Date, product, customer and store describe that sale. The fact holds the measures you aggregate: quantity and net amount.
+
+[Use with your agent](/guides/start-from-gallery#star-schema) · [Editable template](/assets/gallery/star-schema.yaml) · [Full SVG](/assets/cases/star-schema.svg) · [Runnable SQL](/assets/cases/star-schema.sql)
+
+![Star schema with fact_sales at the center and direct foreign-key references to date, product, customer and store dimensions](/assets/cases/star-schema.svg)
+
+## Read the star
+
+The peach center is the fact table. Each blue dimension is directly reachable from it. Arrows point from a foreign key to the referenced dimension; they describe **many fact rows referencing one dimension row**, not data moving through a pipeline. `PK` and `FK` identify primary and foreign keys.
+
+Product category lives inside `dim_product`. City and region live inside `dim_store`. This keeps the diagram and common reporting joins short. The picture shows selected columns; the SQL also records `order_id` and `line_number` and enforces their combination as unique.
+
+## Run a small reporting query
+
+Load the [SQL example](/assets/cases/star-schema.sql) into an empty SQLite database. It creates the five tables and two order lines. Then group sales by product category:
+
+```sql
+SELECT p.category_name, SUM(f.net_amount) AS sales
+FROM fact_sales AS f
+JOIN dim_product AS p ON p.product_key = f.product_key
+GROUP BY p.category_name;
+```
+
+The result is `Stationery | 35`. `net_amount` is already the line amount; do not multiply it by quantity again. This example uses one currency. A real model must define currency conversion and historical dimension handling before treating monetary measures as additive.
+
+## Make the next change
+
+Ask your agent to add a sales-channel dimension while keeping the order-line grain. It should add a unique channel key, the fact's foreign key and a new radial relationship, then update the SQL and verify that the join does not multiply fact rows.
+
+The source uses a top-down view so table names, keys and the radial structure stay easy to read. It remains an editable iso-topology document; the [CLI](/reference/cli) can also export an isometric view.
+
+Compare the same sales facts in the [snowflake schema](/examples/snowflake-schema), where category and geography become separate dimension tables. To show how records arrive and are checked, use the [data pipeline](/examples/data-pipeline). [Back to Gallery](/gallery).
+
+---
+
 ## Webhook failure handling: receipt, retries and parked events
 Source: https://iso-topology.mintlify.site/examples/webhook-failure-handling
 
@@ -3426,11 +3554,11 @@ A webhook can fail before your application accepts it, or after the event is saf
 
 [Use this with your agent](/guides/start-from-gallery#webhook-recovery) · [Download template](/assets/gallery/webhook-recovery.yaml) · [Full SVG](/assets/cases/webhook-failure-handling.svg) · [PNG](/assets/cases/webhook-failure-handling.png)
 
-![Dark webhook diagram separates the mint processing path, amber invalid-signature rejection and coral exhausted-retry destination](/assets/cases/webhook-failure-handling.svg)
+![Orthographic webhook decision diagram separates accepted work, invalid-signature rejection, successful effects and exhausted retries](/assets/cases/webhook-failure-handling.svg)
 
 ## Follow the receipt boundary
 
-The sender delivers an event to signature verification. Valid events are persisted in a durable inbox. A worker processes accepted work and applies the effect. Amber marks invalid-signature rejection; coral marks processing that has exhausted its retry budget.
+The sender delivers an event to signature verification. Valid events are persisted in a durable inbox. A worker processes accepted work and applies the effect. Amber marks invalid-signature rejection; coral marks processing that has exhausted its retry budget. The top-down composition makes each branch and terminal outcome explicit; the source can also be exported isometrically.
 
 The diagram is a provider-neutral teaching design. Its arrows represent event handling, not every HTTP response. **A successful HTTP acknowledgement follows durable receipt**, before asynchronous business processing finishes. If persistence fails, do not report successful receipt. Stripe's [webhook guidance](https://docs.stripe.com/webhooks) covers signature checks, duplicate deliveries and asynchronous processing for Stripe integrations.
 
@@ -3469,7 +3597,7 @@ For an incremental source-edit example, see [adding a queue while keeping the dr
 ## Start with a system like yours
 Source: https://iso-topology.mintlify.site/gallery
 
-Twelve systems to explore, edit and make your own.
+Fifteen systems to explore, edit and make your own.
 
 <div className="iso-collection">
 
@@ -3487,6 +3615,24 @@ Twelve systems to explore, edit and make your own.
 
 <div className="iso-spotlights" aria-label="Featured architecture examples">
 
+<div className="iso-case" data-case="microservices">
+
+  <a className="iso-case-art" href="/examples/microservices" aria-label="View Asynchronous report generation"><img src="/assets/cases/report-generation.png" alt="Store the report before marking the job ready." loading="eager" decoding="async" /></a>
+
+<div className="iso-case-copy">
+
+<span className="iso-case-kicker">APPLICATIONS / CHANGE</span><h3><a href="/examples/microservices">Asynchronous report generation<span aria-hidden="true">↗</span></a></h3><p>Store the report before marking the job ready.</p>
+
+</div>
+
+<div className="iso-case-actions">
+
+<a href="/examples/microservices">Explore case</a><a href="/assets/gallery/microservices.yaml" download>Get template</a><a href="/guides/start-from-gallery#microservices">Use with agent<span aria-hidden="true"> ↗</span></a>
+
+</div>
+
+</div>
+
 <div className="iso-case" data-case="azure-private-app">
 
   <a className="iso-case-art" href="/guides/design-architecture-before-terraform" aria-label="View Azure private app"><img src="/assets/cases/azure-private-runtime.png" alt="Trace user access, app egress and private deployment." loading="eager" decoding="async" /></a>
@@ -3500,24 +3646,6 @@ Twelve systems to explore, edit and make your own.
 <div className="iso-case-actions">
 
 <a href="/guides/design-architecture-before-terraform">Explore case</a><a href="/assets/gallery/azure-private-app.yaml" download>Get template</a><a href="/guides/start-from-gallery#azure-private-app">Use with agent<span aria-hidden="true"> ↗</span></a>
-
-</div>
-
-</div>
-
-<div className="iso-case" data-case="microservices">
-
-  <a className="iso-case-art" href="/examples/microservices" aria-label="View Service dependencies"><img src="/assets/cases/microservices-pop.png" alt="Follow a gateway request through services and storage." loading="eager" decoding="async" /></a>
-
-<div className="iso-case-copy">
-
-<span className="iso-case-kicker">APPLICATIONS / CHANGE</span><h3><a href="/examples/microservices">Service dependencies<span aria-hidden="true">↗</span></a></h3><p>Follow a gateway request through services and storage.</p>
-
-</div>
-
-<div className="iso-case-actions">
-
-<a href="/examples/microservices">Explore case</a><a href="/assets/gallery/microservices.yaml" download>Get template</a><a href="/guides/start-from-gallery#microservices">Use with agent<span aria-hidden="true"> ↗</span></a>
 
 </div>
 
@@ -3641,11 +3769,11 @@ Twelve systems to explore, edit and make your own.
 
 <div className="iso-case" data-case="webhook-recovery">
 
-  <a className="iso-case-art" href="/examples/webhook-failure-handling" aria-label="View Webhook failure handling"><img src="/assets/cases/webhook-failure-handling.png" alt="Distinguish rejection, durable receipt and exhausted retries." loading="lazy" decoding="async" /></a>
+  <a className="iso-case-art" href="/examples/webhook-failure-handling" aria-label="View Webhook failure handling"><img src="/assets/cases/webhook-failure-handling.png" alt="Trace acceptance, rejection and exhausted retries." loading="lazy" decoding="async" /></a>
 
 <div className="iso-case-copy">
 
-<span className="iso-case-kicker">APPLICATIONS / CHANGE</span><h3><a href="/examples/webhook-failure-handling">Webhook failure handling<span aria-hidden="true">↗</span></a></h3><p>Distinguish rejection, durable receipt and exhausted retries.</p>
+<span className="iso-case-kicker">APPLICATIONS / CHANGE</span><h3><a href="/examples/webhook-failure-handling">Webhook failure handling<span aria-hidden="true">↗</span></a></h3><p>Trace acceptance, rejection and exhausted retries.</p>
 
 </div>
 
@@ -3738,6 +3866,60 @@ Twelve systems to explore, edit and make your own.
 <div className="iso-case-actions">
 
 <a href="/examples/lakehouse-model-serving">Explore case</a><a href="/assets/gallery/lakehouse-serving.yaml" download>Get template</a><a href="/guides/start-from-gallery#lakehouse-serving">Use with agent<span aria-hidden="true"> ↗</span></a>
+
+</div>
+
+</div>
+
+<div className="iso-case" data-case="star-schema">
+
+  <a className="iso-case-art" href="/examples/star-schema" aria-label="View Star schema"><img src="/assets/cases/star-schema.png" alt="Start with the grain, then connect four dimensions." loading="lazy" decoding="async" /></a>
+
+<div className="iso-case-copy">
+
+<span className="iso-case-kicker">AI / DATA</span><h3><a href="/examples/star-schema">Star schema<span aria-hidden="true">↗</span></a></h3><p>Start with the grain, then connect four dimensions.</p>
+
+</div>
+
+<div className="iso-case-actions">
+
+<a href="/examples/star-schema">Explore case</a><a href="/assets/gallery/star-schema.yaml" download>Get template</a><a href="/guides/start-from-gallery#star-schema">Use with agent<span aria-hidden="true"> ↗</span></a>
+
+</div>
+
+</div>
+
+<div className="iso-case" data-case="snowflake-schema">
+
+  <a className="iso-case-art" href="/examples/snowflake-schema" aria-label="View Snowflake schema"><img src="/assets/cases/snowflake-schema.png" alt="Follow category and geography beyond the first join." loading="lazy" decoding="async" /></a>
+
+<div className="iso-case-copy">
+
+<span className="iso-case-kicker">AI / DATA</span><h3><a href="/examples/snowflake-schema">Snowflake schema<span aria-hidden="true">↗</span></a></h3><p>Follow category and geography beyond the first join.</p>
+
+</div>
+
+<div className="iso-case-actions">
+
+<a href="/examples/snowflake-schema">Explore case</a><a href="/assets/gallery/snowflake-schema.yaml" download>Get template</a><a href="/guides/start-from-gallery#snowflake-schema">Use with agent<span aria-hidden="true"> ↗</span></a>
+
+</div>
+
+</div>
+
+<div className="iso-case" data-case="data-pipeline">
+
+  <a className="iso-case-art" href="/examples/data-pipeline" aria-label="View Data pipeline"><img src="/assets/cases/data-pipeline.png" alt="Separate accepted data, quarantine and serving branches." loading="lazy" decoding="async" /></a>
+
+<div className="iso-case-copy">
+
+<span className="iso-case-kicker">AI / DATA</span><h3><a href="/examples/data-pipeline">Data pipeline<span aria-hidden="true">↗</span></a></h3><p>Separate accepted data, quarantine and serving branches.</p>
+
+</div>
+
+<div className="iso-case-actions">
+
+<a href="/examples/data-pipeline">Explore case</a><a href="/assets/gallery/data-pipeline.yaml" download>Get template</a><a href="/guides/start-from-gallery#data-pipeline">Use with agent<span aria-hidden="true"> ↗</span></a>
 
 </div>
 
@@ -6079,6 +6261,30 @@ Open the local Studio URL printed in the terminal. Studio saves accepted edits t
 
 The templates are diagram documents. They do not deploy cloud resources or process real events.
 
+<span id="microservices" />
+
+## Asynchronous report generation
+
+Store the report before marking the job ready. [Read the case](/examples/microservices) · [Download template](/assets/gallery/microservices.yaml) · [Plain-text request](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/gallery/microservices-agent.txt)
+
+```text
+Use iso-topology to adapt the Asynchronous report generation example.
+If iso-topology is missing, install it following:
+https://iso-topology.mintlify.site/getting-started/01-install
+Download this editable source into the current project folder:
+https://iso-topology.mintlify.site/assets/gallery/microservices.yaml
+Read the example's scope and relationships:
+https://iso-topology.mintlify.site/examples/microservices
+
+Adapt this PDF generation workflow to our report. Keep durable submission, background generation and result retrieval as separate views. Publish the file before marking its job ready. Preserve job identity and describe idempotent retries; keep the bold print-like visual treatment.
+
+Author the changes for me; do not ask me to write the diagram source.
+Validate the result and inspect labels, routes and arrowheads.
+Save the edited source and a project with its layout state.
+Export SVG, reopen the saved project, and confirm the export matches.
+Give me the image and local file paths so I can keep editing.
+```
+
 <span id="tenant-isolation" />
 
 ## Multi-tenant SaaS
@@ -6225,7 +6431,7 @@ Give me the image and local file paths so I can keep editing.
 
 ## Webhook failure handling
 
-Distinguish rejection, durable receipt and exhausted retries. [Read the case](/examples/webhook-failure-handling) · [Download template](/assets/gallery/webhook-recovery.yaml) · [Plain-text request](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/gallery/webhook-recovery-agent.txt)
+Trace acceptance, rejection and exhausted retries. [Read the case](/examples/webhook-failure-handling) · [Download template](/assets/gallery/webhook-recovery.yaml) · [Plain-text request](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/gallery/webhook-recovery-agent.txt)
 
 ```text
 Use iso-topology to adapt the Webhook failure handling example.
@@ -6237,30 +6443,6 @@ Read the example's scope and relationships:
 https://iso-topology.mintlify.site/examples/webhook-failure-handling
 
 Adapt this to our event provider. Keep signature rejection separate from processing failure, acknowledge only after durable receipt, and show the exhausted-retry destination. Record deduplication and safe replay as implementation decisions.
-
-Author the changes for me; do not ask me to write the diagram source.
-Validate the result and inspect labels, routes and arrowheads.
-Save the edited source and a project with its layout state.
-Export SVG, reopen the saved project, and confirm the export matches.
-Give me the image and local file paths so I can keep editing.
-```
-
-<span id="microservices" />
-
-## Service dependencies
-
-Follow a gateway request through services and storage. [Read the case](/examples/microservices) · [Download template](/assets/gallery/microservices.yaml) · [Plain-text request](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/gallery/microservices-agent.txt)
-
-```text
-Use iso-topology to adapt the Service dependencies example.
-If iso-topology is missing, install it following:
-https://iso-topology.mintlify.site/getting-started/01-install
-Download this editable source into the current project folder:
-https://iso-topology.mintlify.site/assets/gallery/microservices.yaml
-Read the example's scope and relationships:
-https://iso-topology.mintlify.site/examples/microservices
-
-Rename the gateway and services for our application. Preserve the dependency directions. Add only relationships supported by our description, then inspect the rendered routes. Keep the bold outlines, hard shadows and distinct node silhouettes.
 
 Author the changes for me; do not ask me to write the diagram source.
 Validate the result and inspect labels, routes and arrowheads.
@@ -6355,6 +6537,75 @@ Read the example's scope and relationships:
 https://iso-topology.mintlify.site/examples/lakehouse-model-serving
 
 Replace the sample ingestion and serving components with ours. Preserve the lakehouse, model-serving and agent-application boundaries. Explain which arrows carry data and which invoke a model.
+
+Author the changes for me; do not ask me to write the diagram source.
+Validate the result and inspect labels, routes and arrowheads.
+Save the edited source and a project with its layout state.
+Export SVG, reopen the saved project, and confirm the export matches.
+Give me the image and local file paths so I can keep editing.
+```
+
+
+## Star schema
+
+Start with the grain, then connect four dimensions. [Read the case](/examples/star-schema) · [Download template](/assets/gallery/star-schema.yaml) · [Plain-text request](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/gallery/star-schema-agent.txt)
+
+```text
+Use iso-topology to adapt the Star schema example.
+If iso-topology is missing, install it following:
+https://iso-topology.mintlify.site/getting-started/01-install
+Download this editable source into the current project folder:
+https://iso-topology.mintlify.site/assets/gallery/star-schema.yaml
+Read the example's scope and relationships:
+https://iso-topology.mintlify.site/examples/star-schema
+
+Add a sales-channel dimension to this order-line star schema. Keep the fact grain, measures and existing dimension keys. Update the diagram and matching SQL example; verify a dimension join does not duplicate facts.
+
+Author the changes for me; do not ask me to write the diagram source.
+Validate the result and inspect labels, routes and arrowheads.
+Save the edited source and a project with its layout state.
+Export SVG, reopen the saved project, and confirm the export matches.
+Give me the image and local file paths so I can keep editing.
+```
+
+
+## Snowflake schema
+
+Follow category and geography beyond the first join. [Read the case](/examples/snowflake-schema) · [Download template](/assets/gallery/snowflake-schema.yaml) · [Plain-text request](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/gallery/snowflake-schema-agent.txt)
+
+```text
+Use iso-topology to adapt the Snowflake schema example.
+If iso-topology is missing, install it following:
+https://iso-topology.mintlify.site/getting-started/01-install
+Download this editable source into the current project folder:
+https://iso-topology.mintlify.site/assets/gallery/snowflake-schema.yaml
+Read the example's scope and relationships:
+https://iso-topology.mintlify.site/examples/snowflake-schema
+
+Adapt this normalized dimensional schema to our catalog and store geography. Preserve the order-line grain and fact measures; keep every foreign key pointing to a unique dimension key. Compare the query path with the star schema.
+
+Author the changes for me; do not ask me to write the diagram source.
+Validate the result and inspect labels, routes and arrowheads.
+Save the edited source and a project with its layout state.
+Export SVG, reopen the saved project, and confirm the export matches.
+Give me the image and local file paths so I can keep editing.
+```
+
+
+## Data pipeline
+
+Separate accepted data, quarantine and serving branches. [Read the case](/examples/data-pipeline) · [Download template](/assets/gallery/data-pipeline.yaml) · [Plain-text request](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/gallery/data-pipeline-agent.txt)
+
+```text
+Use iso-topology to adapt the Data pipeline example.
+If iso-topology is missing, install it following:
+https://iso-topology.mintlify.site/getting-started/01-install
+Download this editable source into the current project folder:
+https://iso-topology.mintlify.site/assets/gallery/data-pipeline.yaml
+Read the example's scope and relationships:
+https://iso-topology.mintlify.site/examples/data-pipeline
+
+Adapt this order-event pipeline to our data. Preserve the replayable raw input, quality gate, quarantine branch and two downstream consumers. Add a schema-version check and explain how corrected rejected records re-enter validation.
 
 Author the changes for me; do not ask me to write the diagram source.
 Validate the result and inspect labels, routes and arrowheads.

@@ -1,4 +1,4 @@
-Use iso-topology to adapt the Service dependencies example.
+Use iso-topology to adapt the Asynchronous report generation example.
 If iso-topology is missing, install it following:
 https://iso-topology.mintlify.site/getting-started/01-install
 Download this editable source into the current project folder:
@@ -6,7 +6,7 @@ https://iso-topology.mintlify.site/assets/gallery/microservices.yaml
 Read the example's scope and relationships:
 https://iso-topology.mintlify.site/examples/microservices
 
-Rename the gateway and services for our application. Preserve the dependency directions. Add only relationships supported by our description, then inspect the rendered routes. Keep the bold outlines, hard shadows and distinct node silhouettes.
+Adapt this PDF generation workflow to our report. Keep durable submission, background generation and result retrieval as separate views. Publish the file before marking its job ready. Preserve job identity and describe idempotent retries; keep the bold print-like visual treatment.
 
 Author the changes for me; do not ask me to write the diagram source.
 Validate the result and inspect labels, routes and arrowheads.

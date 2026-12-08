@@ -8,11 +8,11 @@ A webhook can fail before your application accepts it, or after the event is saf
 
 [Use this with your agent](/guides/start-from-gallery#webhook-recovery) · [Download template](/assets/gallery/webhook-recovery.yaml) · [Full SVG](/assets/cases/webhook-failure-handling.svg) · [PNG](/assets/cases/webhook-failure-handling.png)
 
-![Dark webhook diagram separates the mint processing path, amber invalid-signature rejection and coral exhausted-retry destination](/assets/cases/webhook-failure-handling.svg)
+![Orthographic webhook decision diagram separates accepted work, invalid-signature rejection, successful effects and exhausted retries](/assets/cases/webhook-failure-handling.svg)
 
 ## Follow the receipt boundary
 
-The sender delivers an event to signature verification. Valid events are persisted in a durable inbox. A worker processes accepted work and applies the effect. Amber marks invalid-signature rejection; coral marks processing that has exhausted its retry budget.
+The sender delivers an event to signature verification. Valid events are persisted in a durable inbox. A worker processes accepted work and applies the effect. Amber marks invalid-signature rejection; coral marks processing that has exhausted its retry budget. The top-down composition makes each branch and terminal outcome explicit; the source can also be exported isometrically.
 
 The diagram is a provider-neutral teaching design. Its arrows represent event handling, not every HTTP response. **A successful HTTP acknowledgement follows durable receipt**, before asynchronous business processing finishes. If persistence fails, do not report successful receipt. Stripe's [webhook guidance](https://docs.stripe.com/webhooks) covers signature checks, duplicate deliveries and asynchronous processing for Stripe integrations.
 

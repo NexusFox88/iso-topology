@@ -174,4 +174,10 @@
 @media(prefers-reduced-motion:reduce){.iso-collection *{transition:none!important}.iso-case-art:hover img{transform:none}}
 /* Keep each material study's canvas continuous around its uncropped preview. */
 .iso-case[data-case="rag-two-paths"] .iso-case-art{background:#0A182A}
-.iso-case[data-case="microservices"] .iso-case-art{background:#FFF3D5}
+.iso-case[data-case="microservices"] .iso-case-art{background:#FFFAEC}
+.iso-case[data-case="webhook-recovery"] .iso-case-art{background:#F0F5F7}
+.iso-case[data-case="star-schema"] .iso-case-art,.iso-case[data-case="snowflake-schema"] .iso-case-art{background:#FAFCFD}
+.iso-case[data-case="data-pipeline"] .iso-case-art{background:#F4F1E9}
+
+/* The lead story gets room to read; the two companion studies stay compact. */
+@media(min-width:1101px){.iso-spotlights{grid-template-columns:1.4fr 1fr}.iso-spotlights>.iso-case:first-child{grid-row:span 2}.iso-spotlights>.iso-case:first-child .iso-case-art{aspect-ratio:1.1}.iso-spotlights>.iso-case:not(:first-child){display:grid;grid-template-columns:1fr 1fr;gap:0 16px}.iso-spotlights>.iso-case:not(:first-child) .iso-case-art{grid-row:span 2;aspect-ratio:1}.iso-spotlights>.iso-case:not(:first-child) .iso-case-copy{padding:0 0 10px}.iso-spotlights>.iso-case:not(:first-child) .iso-case-actions{gap:7px}}

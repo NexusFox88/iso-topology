@@ -1,9 +1,9 @@
 {
   "canvas": {
-    "background": "#101B24",
-    "padding": 44,
-    "projection": "iso",
-    "aspectRatio": 1.1
+    "background": "#F0F5F7",
+    "padding": 48,
+    "projection": "top",
+    "aspectRatio": 1.6
   },
   "theme": {
     "text": {
@@ -21,31 +21,31 @@
           "label": "Event sender",
           "shape": "rectangle",
           "geom": {
-            "w": 180,
-            "d": 120,
+            "w": 210,
+            "d": 125,
             "h": 34
           },
           "offset": {
-            "wx": -370,
+            "wx": 0,
             "wy": 0,
             "wz": 24
           },
           "icon": "iso://glyph/cloud/E9F2F6",
           "style": {
             "palette": {
-              "top": "#233845",
+              "top": "#FFFFFF",
               "left": "#12232E",
               "right": "#1A2D39"
             },
             "stroke": {
-              "color": "#7DD6BA",
+              "color": "#476E80",
               "width": 1.5
             },
             "text": {
               "family": "Source Sans Pro",
-              "size": 28,
+              "size": 25,
               "weight": "600",
-              "color": "#E9F2F6",
+              "color": "#18323E",
               "orient": "screen",
               "boxBg": "#233845"
             },
@@ -59,31 +59,31 @@
           "label": "Verify signature",
           "shape": "rectangle",
           "geom": {
-            "w": 180,
-            "d": 120,
+            "w": 210,
+            "d": 125,
             "h": 34
           },
           "offset": {
-            "wx": 0,
+            "wx": 420,
             "wy": 0,
             "wz": 24
           },
           "icon": "iso://glyph/lock/E9F2F6",
           "style": {
             "palette": {
-              "top": "#233845",
+              "top": "#FFFFFF",
               "left": "#12232E",
               "right": "#1A2D39"
             },
             "stroke": {
-              "color": "#7DD6BA",
+              "color": "#476E80",
               "width": 1.5
             },
             "text": {
               "family": "Source Sans Pro",
-              "size": 28,
+              "size": 25,
               "weight": "600",
-              "color": "#E9F2F6",
+              "color": "#18323E",
               "orient": "iso",
               "boxBg": "#233845"
             },
@@ -97,31 +97,31 @@
           "label": "Durable inbox",
           "shape": "cylinder",
           "geom": {
-            "w": 180,
-            "d": 120,
+            "w": 210,
+            "d": 125,
             "h": 34
           },
           "offset": {
-            "wx": 370,
+            "wx": 840,
             "wy": 0,
             "wz": 24
           },
           "icon": "iso://glyph/database/E9F2F6",
           "style": {
             "palette": {
-              "top": "#233845",
+              "top": "#FFFFFF",
               "left": "#12232E",
               "right": "#1A2D39"
             },
             "stroke": {
-              "color": "#7DD6BA",
+              "color": "#476E80",
               "width": 1.5
             },
             "text": {
               "family": "Source Sans Pro",
-              "size": 28,
+              "size": 25,
               "weight": "600",
-              "color": "#E9F2F6",
+              "color": "#18323E",
               "orient": "screen",
               "boxBg": "#233845"
             },
@@ -135,31 +135,31 @@
           "label": "Worker / retries",
           "shape": "rectangle",
           "geom": {
-            "w": 180,
-            "d": 120,
+            "w": 210,
+            "d": 125,
             "h": 34
           },
           "offset": {
-            "wx": 370,
-            "wy": 390,
+            "wx": 840,
+            "wy": 360,
             "wz": 24
           },
           "icon": "iso://glyph/cpu/E9F2F6",
           "style": {
             "palette": {
-              "top": "#233845",
+              "top": "#FFFFFF",
               "left": "#12232E",
               "right": "#1A2D39"
             },
             "stroke": {
-              "color": "#7DD6BA",
+              "color": "#476E80",
               "width": 1.5
             },
             "text": {
               "family": "Source Sans Pro",
-              "size": 28,
+              "size": 25,
               "weight": "600",
-              "color": "#E9F2F6",
+              "color": "#18323E",
               "orient": "iso",
               "boxBg": "#233845"
             },
@@ -173,31 +173,31 @@
           "label": "Applied effect",
           "shape": "rectangle",
           "geom": {
-            "w": 180,
-            "d": 120,
+            "w": 210,
+            "d": 125,
             "h": 34
           },
           "offset": {
-            "wx": 760,
-            "wy": 390,
+            "wx": 1260,
+            "wy": 360,
             "wz": 24
           },
           "icon": "iso://glyph/code/E9F2F6",
           "style": {
             "palette": {
-              "top": "#233845",
+              "top": "#C6E7DC",
               "left": "#12232E",
               "right": "#1A2D39"
             },
             "stroke": {
-              "color": "#7DD6BA",
+              "color": "#476E80",
               "width": 1.5
             },
             "text": {
               "family": "Source Sans Pro",
-              "size": 28,
+              "size": 25,
               "weight": "600",
-              "color": "#E9F2F6",
+              "color": "#18323E",
               "orient": "iso",
               "boxBg": "#233845"
             },
@@ -211,31 +211,31 @@
           "label": "Parked events",
           "shape": "cylinder",
           "geom": {
-            "w": 180,
-            "d": 120,
+            "w": 210,
+            "d": 125,
             "h": 34
           },
           "offset": {
-            "wx": 760,
-            "wy": 790,
+            "wx": 840,
+            "wy": 720,
             "wz": 24
           },
           "icon": "iso://glyph/database/E9F2F6",
           "style": {
             "palette": {
-              "top": "#233845",
+              "top": "#F8CDD3",
               "left": "#12232E",
               "right": "#1A2D39"
             },
             "stroke": {
-              "color": "#F18C80",
+              "color": "#476E80",
               "width": 1.5
             },
             "text": {
               "family": "Source Sans Pro",
-              "size": 28,
+              "size": 25,
               "weight": "600",
-              "color": "#E9F2F6",
+              "color": "#18323E",
               "orient": "screen",
               "boxBg": "#233845"
             },
@@ -249,31 +249,31 @@
           "label": "Rejected",
           "shape": "rectangle",
           "geom": {
-            "w": 180,
-            "d": 120,
+            "w": 210,
+            "d": 125,
             "h": 34
           },
           "offset": {
-            "wx": 0,
-            "wy": 790,
+            "wx": 420,
+            "wy": 360,
             "wz": 24
           },
           "icon": "iso://glyph/lock/E9F2F6",
           "style": {
             "palette": {
-              "top": "#233845",
+              "top": "#FFE3B9",
               "left": "#12232E",
               "right": "#1A2D39"
             },
             "stroke": {
-              "color": "#F2BC69",
+              "color": "#476E80",
               "width": 1.5
             },
             "text": {
               "family": "Source Sans Pro",
-              "size": 28,
+              "size": 25,
               "weight": "600",
-              "color": "#E9F2F6",
+              "color": "#18323E",
               "orient": "iso",
               "boxBg": "#233845"
             },
@@ -290,9 +290,13 @@
           "routing": "orthogonal",
           "arrow": "triangle",
           "stroke": {
-            "color": "#7DD6BA",
+            "color": "#476E80",
             "width": 3
-          }
+          },
+          "labelFontSize": 21,
+          "labelFontFamily": "Source Sans Pro",
+          "labelColor": "#18323E",
+          "labelBg": "#F0F5F7"
         },
         {
           "from": "verify",
@@ -300,9 +304,14 @@
           "routing": "orthogonal",
           "arrow": "triangle",
           "stroke": {
-            "color": "#7DD6BA",
+            "color": "#476E80",
             "width": 3
-          }
+          },
+          "labelFontSize": 21,
+          "labelFontFamily": "Source Sans Pro",
+          "labelColor": "#18323E",
+          "labelBg": "#F0F5F7",
+          "label": "valid: persist"
         },
         {
           "from": "inbox",
@@ -310,9 +319,14 @@
           "routing": "orthogonal",
           "arrow": "triangle",
           "stroke": {
-            "color": "#7DD6BA",
+            "color": "#476E80",
             "width": 3
-          }
+          },
+          "labelFontSize": 21,
+          "labelFontFamily": "Source Sans Pro",
+          "labelColor": "#18323E",
+          "labelBg": "#F0F5F7",
+          "label": "accepted work"
         },
         {
           "from": "worker",
@@ -320,9 +334,14 @@
           "routing": "orthogonal",
           "arrow": "triangle",
           "stroke": {
-            "color": "#7DD6BA",
+            "color": "#287761",
             "width": 3
-          }
+          },
+          "labelFontSize": 21,
+          "labelFontFamily": "Source Sans Pro",
+          "labelColor": "#18323E",
+          "labelBg": "#F0F5F7",
+          "label": "success"
         },
         {
           "from": "worker",
@@ -330,14 +349,14 @@
           "routing": "orthogonal",
           "arrow": "triangle",
           "stroke": {
-            "color": "#F18C80",
+            "color": "#B84B61",
             "width": 3
           },
           "label": "Budget exhausted",
           "labelFontFamily": "Source Sans Pro",
-          "labelFontSize": 20,
-          "labelColor": "#F18C80",
-          "labelBg": "#101B24"
+          "labelFontSize": 21,
+          "labelColor": "#18323E",
+          "labelBg": "#F0F5F7"
         },
         {
           "from": "verify",
@@ -345,14 +364,14 @@
           "routing": "orthogonal",
           "arrow": "triangle",
           "stroke": {
-            "color": "#F2BC69",
+            "color": "#AA6B14",
             "width": 3
           },
           "label": "Invalid signature",
           "labelFontFamily": "Source Sans Pro",
-          "labelFontSize": 20,
-          "labelColor": "#F2BC69",
-          "labelBg": "#101B24"
+          "labelFontSize": 21,
+          "labelColor": "#18323E",
+          "labelBg": "#F0F5F7"
         }
       ]
     }

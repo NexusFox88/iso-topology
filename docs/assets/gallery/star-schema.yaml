@@ -1,0 +1,253 @@
+canvas:
+    background: '#FAFCFD'
+    padding: 65
+    projection: top
+    aspectRatio: 1.15
+theme:
+    text:
+        family: Source Sans Pro
+        size: 28
+        weight: "600"
+        color: '#272123'
+nodes:
+    scene:
+        shape: composite
+        parts:
+            - id: fact_sales
+              shape: rectangle
+              offset:
+                wx: 500
+                wy: 320
+                wz: 20
+              geom:
+                w: 320
+                d: 314
+                h: 32
+              style:
+                palette:
+                    top: '#FFD4BA'
+                    left: '#D6987A'
+                    right: '#E8B99D'
+                stroke:
+                    color: '#345164'
+                    width: 1.5
+                text:
+                    family: Source Sans Pro
+                    size: 22
+                    weight: "400"
+                    color: '#272123'
+                    orient: iso
+                effects:
+                    cornerRadius: 8
+                    dropShadow:
+                        dx: 3
+                        dy: 3
+                        blur: 0
+                        color: '#272123'
+              label: |-
+                fact_sales
+                sales_key  PK
+                date_key  FK
+                product_key  FK
+                customer_key  FK
+                store_key  FK
+                quantity
+                net_amount
+            - id: dim_date
+              shape: rectangle
+              offset:
+                wx: 500
+                wy: -100
+                wz: 20
+              geom:
+                w: 280
+                d: 186
+                h: 32
+              style:
+                palette:
+                    top: '#E0ECF5'
+                    left: '#9FB7CC'
+                    right: '#C3D5E4'
+                stroke:
+                    color: '#345164'
+                    width: 1.5
+                text:
+                    family: Source Sans Pro
+                    size: 22
+                    weight: "400"
+                    color: '#272123'
+                    orient: iso
+                effects:
+                    cornerRadius: 8
+                    dropShadow:
+                        dx: 3
+                        dy: 3
+                        blur: 0
+                        color: '#272123'
+              label: |-
+                dim_date
+                date_key  PK
+                calendar_date
+                month / year
+            - id: dim_product
+              shape: rectangle
+              offset:
+                wx: 1000
+                wy: 320
+                wz: 20
+              geom:
+                w: 280
+                d: 186
+                h: 32
+              style:
+                palette:
+                    top: '#E0ECF5'
+                    left: '#9FB7CC'
+                    right: '#C3D5E4'
+                stroke:
+                    color: '#345164'
+                    width: 1.5
+                text:
+                    family: Source Sans Pro
+                    size: 22
+                    weight: "400"
+                    color: '#272123'
+                    orient: iso
+                effects:
+                    cornerRadius: 8
+                    dropShadow:
+                        dx: 3
+                        dy: 3
+                        blur: 0
+                        color: '#272123'
+              label: |-
+                dim_product
+                product_key  PK
+                product_name
+                category_name
+            - id: dim_customer
+              shape: rectangle
+              offset:
+                wx: 0
+                wy: 320
+                wz: 20
+              geom:
+                w: 280
+                d: 186
+                h: 32
+              style:
+                palette:
+                    top: '#E0ECF5'
+                    left: '#9FB7CC'
+                    right: '#C3D5E4'
+                stroke:
+                    color: '#345164'
+                    width: 1.5
+                text:
+                    family: Source Sans Pro
+                    size: 22
+                    weight: "400"
+                    color: '#272123'
+                    orient: iso
+                effects:
+                    cornerRadius: 8
+                    dropShadow:
+                        dx: 3
+                        dy: 3
+                        blur: 0
+                        color: '#272123'
+              label: |-
+                dim_customer
+                customer_key  PK
+                customer_name
+                segment
+            - id: dim_store
+              shape: rectangle
+              offset:
+                wx: 500
+                wy: 920
+                wz: 20
+              geom:
+                w: 280
+                d: 218
+                h: 32
+              style:
+                palette:
+                    top: '#E0ECF5'
+                    left: '#9FB7CC'
+                    right: '#C3D5E4'
+                stroke:
+                    color: '#345164'
+                    width: 1.5
+                text:
+                    family: Source Sans Pro
+                    size: 22
+                    weight: "400"
+                    color: '#272123'
+                    orient: iso
+                effects:
+                    cornerRadius: 8
+                    dropShadow:
+                        dx: 3
+                        dy: 3
+                        blur: 0
+                        color: '#272123'
+              label: |-
+                dim_store
+                store_key  PK
+                store_name
+                city_name
+                region_name
+        connectors:
+            - from: fact_sales
+              to: dim_date
+              label: date_key
+              arrow: triangle
+              routing: orthogonal
+              stroke:
+                color: '#476479'
+                width: 3.5
+              labelFontFamily: Source Sans Pro
+              labelFontSize: 20
+              labelFontWeight: "600"
+              labelColor: '#272123'
+              labelBg: '#FAFCFD'
+            - from: fact_sales
+              to: dim_product
+              label: product_key
+              arrow: triangle
+              routing: orthogonal
+              stroke:
+                color: '#476479'
+                width: 3.5
+              labelFontFamily: Source Sans Pro
+              labelFontSize: 20
+              labelFontWeight: "600"
+              labelColor: '#272123'
+              labelBg: '#FAFCFD'
+            - from: fact_sales
+              to: dim_customer
+              label: customer_key
+              arrow: triangle
+              routing: orthogonal
+              stroke:
+                color: '#476479'
+                width: 3.5
+              labelFontFamily: Source Sans Pro
+              labelFontSize: 20
+              labelFontWeight: "600"
+              labelColor: '#272123'
+              labelBg: '#FAFCFD'
+            - from: fact_sales
+              to: dim_store
+              label: store_key
+              arrow: triangle
+              routing: orthogonal
+              stroke:
+                color: '#476479'
+                width: 3.5
+              labelFontFamily: Source Sans Pro
+              labelFontSize: 20
+              labelFontWeight: "600"
+              labelColor: '#272123'
+              labelBg: '#FAFCFD'
