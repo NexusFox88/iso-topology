@@ -13,6 +13,18 @@
   await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
   const viewportHeight = window.visualViewport?.height || innerHeight;
   const headline = document.querySelector('.iso-dev-intro h1');
+  const home = document.querySelector('.iso-home');
+  const navAnchor = innerWidth >= 1024 ? document.querySelector('#navbar .nav-tabs-item') : document.querySelector('#navbar a.select-none');
+  assert(navAnchor && Math.abs(headline.getBoundingClientRect().left - navAnchor.getBoundingClientRect().left) < 1,
+    'Homepage left edge is not aligned with navigation');
+  const homeStyle = getComputedStyle(home);
+  const navContainer = document.querySelector('#navbar > .mx-auto');
+  const rightInset = innerWidth >= 1024 ? 48 : 16;
+  assert(Math.abs(home.getBoundingClientRect().right - parseFloat(homeStyle.paddingRight) - (navContainer.getBoundingClientRect().right - rightInset)) < 1,
+    'Homepage right edge is not aligned with navigation');
+  assert([...home.querySelectorAll('button,.iso-primary')].every(el => getComputedStyle(el).borderRadius === '0px'),
+    'Homepage actions must have square corners');
+
   if (innerWidth >= 1000) {
     assert(headline.getBoundingClientRect().height <= parseFloat(getComputedStyle(headline).lineHeight) * 2 + 1,
       'Desktop headline is squeezed into more than two lines');

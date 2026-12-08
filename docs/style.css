@@ -180,7 +180,7 @@
 @media(min-width:1101px){.iso-spotlights{grid-template-columns:1.4fr 1fr}.iso-spotlights>.iso-case:first-child{grid-row:span 2}.iso-spotlights>.iso-case:first-child .iso-case-art{aspect-ratio:1.1}.iso-spotlights>.iso-case:not(:first-child){display:grid;grid-template-columns:1fr 1fr;gap:0 16px}.iso-spotlights>.iso-case:not(:first-child) .iso-case-art{grid-row:span 2;aspect-ratio:1}.iso-spotlights>.iso-case:not(:first-child) .iso-case-copy{padding:0 0 10px}.iso-spotlights>.iso-case:not(:first-child) .iso-case-actions{gap:7px}}
 
 /* Homepage: real project revisions and direct developer entry points. */
-.iso-home.iso-engineering{max-width:1360px;padding:0 40px}
+.iso-home.iso-engineering{max-width:1472px;padding:0 16px}
 .iso-dev-intro{display:grid;grid-template-columns:1.2fr 1fr;gap:72px;align-items:end;padding:44px 0 34px}
 .iso-dev-meta{font:12px/1.5 "IBM Plex Mono",monospace;color:var(--iso-muted)}
 .iso-dev-meta span{padding:0 10px;color:#9BA5A3}
@@ -243,7 +243,7 @@
 .iso-engineering .iso-start{padding:44px 0;gap:60px;border-bottom:0}
 .iso-engineering .iso-start h2{font-size:27px;letter-spacing:-.03em;margin:12px 0 16px}
 .iso-engineering .iso-home-footer{padding:24px 0 32px}
-@media(max-width:1100px){.iso-home.iso-engineering{padding:0 24px}.iso-dev-intro{gap:32px}.iso-project-body{grid-template-columns:230px minmax(0,1fr)}.iso-change-panel{padding:24px 18px}.iso-engineering .iso-change-panel h2{font-size:21px}.iso-dev-tools>a{gap:10px;padding:4px 16px}.iso-dev-tools span{font-size:11px}.iso-dev-case-grid{gap:18px}.iso-engineering .iso-start{gap:32px}}
+@media(max-width:1100px){.iso-home.iso-engineering{padding:0 16px}.iso-dev-intro{gap:32px}.iso-project-body{grid-template-columns:230px minmax(0,1fr)}.iso-change-panel{padding:24px 18px}.iso-engineering .iso-change-panel h2{font-size:21px}.iso-dev-tools>a{gap:10px;padding:4px 16px}.iso-dev-tools span{font-size:11px}.iso-dev-case-grid{gap:18px}.iso-engineering .iso-start{gap:32px}}
 @media(max-width:760px){.iso-home.iso-engineering{padding:0 16px}.iso-dev-intro{grid-template-columns:1fr;gap:20px;padding:28px 0}.iso-engineering h1{font-size:38px;line-height:1.14;margin-top:16px}.iso-engineering[lang="zh"] h1{font-size:36px}.iso-dev-intro-right{justify-self:start;max-width:500px}.iso-dev-intro-right>p{font-size:14px}.iso-dev-meta{font-size:11px}.iso-project-body{grid-template-columns:1fr}.iso-change-panel{border-right:0;border-top:1px solid var(--iso-line);order:2;padding:20px}.iso-panel-label{font-size:10px}.iso-engineering .iso-change-panel h2{font-size:21px;margin:8px 0}.iso-change-panel h2 br{display:none}.iso-change-description{font-size:12px;max-width:480px}.iso-edge-diff{margin:16px 0 12px}.iso-project-guide{margin-top:8px;padding-top:8px}.iso-preview-tabs{padding:0 12px 8px}.iso-preview-image{padding:10px 0 0}.iso-project-path{display:none}.iso-project-bar{padding:10px 14px;font-size:10px}.iso-project-footer{padding:10px 14px;flex-wrap:wrap;gap:4px;font-size:9px}.iso-project-footer a{min-height:32px}.iso-dev-tools{padding:12px 0;grid-template-columns:1fr}.iso-dev-tools>a{padding:9px 0!important;border-left:0;grid-template-columns:70px 1fr auto;gap:14px}.iso-dev-tools span{font-size:12px}.iso-dev-section-head{align-items:start;flex-direction:column;gap:10px;margin-bottom:18px}.iso-engineering .iso-dev-section-head h2{font-size:24px}.iso-dev-examples{padding:32px 0}.iso-dev-case-grid{grid-template-columns:1fr;gap:26px}.iso-dev-case-art{aspect-ratio:1.45}.iso-engineering .iso-dev-case h3{font-size:16px}.iso-engineering .iso-start{grid-template-columns:1fr;gap:20px;padding:32px 0}.iso-engineering .iso-start h2{font-size:26px}.iso-dev-manual{min-height:32px}}
 @media(max-width:370px){.iso-engineering h1{font-size:33px}.iso-engineering[lang="zh"] h1{font-size:33px}.iso-dev-meta{font-size:10px}.iso-project-bar{font-size:9px;gap:8px}.iso-project-bar b{margin-right:5px}.iso-dev-intro{padding-top:24px}}
 /* The lead is the complete warehouse scene; the bounded edit is a separate demo. */
@@ -395,11 +395,11 @@
 .iso-agent-prompt{border:0;border-radius:0;background:transparent;margin:20px 0;min-width:0}
 .iso-agent-prompt-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:0 0 12px;border:0}
 .iso-agent-prompt-label{font:500 13px/1.5 "IBM Plex Sans",sans-serif;color:var(--iso-ink)}
-.iso-agent-prompt-actions button{font-family:inherit;font-size:12px;font-weight:500;line-height:1.4;color:var(--iso-panel);background:var(--iso-ink);border:1px solid var(--iso-ink);border-radius:6px;padding:8px 12px;cursor:pointer;min-height:36px}
+.iso-agent-prompt-actions button{font-family:inherit;font-size:12px;font-weight:500;line-height:1.4;color:var(--iso-panel);background:var(--iso-ink);border:1px solid var(--iso-ink);border-radius:0;padding:8px 12px;cursor:pointer;min-height:36px}
 .iso-agent-prompt-actions button:hover{opacity:.85}
 .iso-agent-prompt-actions button:disabled{opacity:.5;cursor:wait}
 .iso-agent-prompt :focus-visible{outline:2px solid var(--iso-brand);outline-offset:3px}
-.iso-agent-prompt .iso-agent-prompt-code{margin:0!important;padding:14px!important;border:1px solid var(--iso-line)!important;border-radius:6px!important;background:var(--iso-frame)!important;white-space:pre-wrap;overflow-wrap:anywhere;max-height:300px;overflow:auto;scrollbar-width:thin}
+.iso-agent-prompt .iso-agent-prompt-code{margin:0!important;padding:14px!important;border:1px solid var(--iso-line)!important;border-radius:0!important;background:var(--iso-frame)!important;white-space:pre-wrap;overflow-wrap:anywhere;max-height:300px;overflow:auto;scrollbar-width:thin}
 .iso-agent-prompt .iso-agent-prompt-text{display:block;font:12.5px/1.6 "IBM Plex Mono",monospace!important;color:var(--iso-ink);background:transparent!important;padding:0!important;border:0!important;white-space:inherit}
 .iso-agent-prompt-fallback{width:100%;height:88px;margin:12px 0;font:12px/1.5 monospace;color:var(--iso-ink);background:transparent;border:1px solid var(--iso-line);padding:8px;resize:none}
 .iso-agent-prompt-url{word-break:break-all;color:var(--iso-muted);font-size:11px}
@@ -407,3 +407,7 @@
 .iso-agent-prompt-footer{display:flex;gap:20px;margin-top:12px;font-size:12px;line-height:1.5;color:var(--iso-muted)}
 @media(min-width:1000px) and (min-height:720px){.iso-home-has-prompt .iso-dev-intro .iso-actions{display:none}}
 @media(min-width:1000px) and (min-height:720px){.iso-dev-intro>.iso-agent-prompt{margin:4px 0 0;flex-shrink:0}}
+
+/* Use the same outer grid as Mintlify navigation (max-w-8xl / lg:px-12). */
+@media(min-width:1024px){.iso-home.iso-engineering{padding-inline:48px}}
+.iso-home.iso-engineering :is(button,.iso-primary){border-radius:0}

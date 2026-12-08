@@ -64,3 +64,7 @@ or when prompt data is unavailable. On mobile, Get started scrolls to the nearby
 request. Manual setup and the real queue-edit proof are secondary links, and that
 proof appears before the full gallery. Copy success is announced visibly as well
 as to assistive technology.
+
+Homepage content shares the navigation width and gutters, including tablet and
+wide desktop layouts. Actions use square corners. Browser acceptance compares
+both content edges with the live navigation and checks action corner radii.
