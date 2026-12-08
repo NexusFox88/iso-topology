@@ -18,7 +18,10 @@ downstream job before declaring success.
 
 The version-pinned npm tarball can be used directly with npx even before npm registry
 publication. To publish the registry package initially, an authorized maintainer
-uses npm login and npm publish on the tested release tarball. Then configure that
+uses `npm login --registry=https://registry.npmjs.org` and
+`npm publish <tested-release-tarball> --registry=https://registry.npmjs.org`.
+The package also pins its publish registry so a local download mirror cannot
+redirect publication. Then configure that
 package's trusted publisher as GitHub repository NexusFox88/iso-topology with
 workflow release.yml (the calling workflow for regular releases). Add npm.yml
 as a second trusted publisher for standalone recovery runs. The workflows store
