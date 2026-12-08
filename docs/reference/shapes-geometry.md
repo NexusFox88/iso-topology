@@ -29,7 +29,7 @@ patterns, effects).
 
 ## Prism family (`triprism`, `hexprism`, `octprism`)
 
-A regular n-gon extruded vertically. Each alias fixes the side count.
+A polygon extruded vertically. Each alias fixes the side count. Use equal `w` and `d` for a regular base; unequal values stretch the polygon before projection. For a substantial six-sided module, start with `w: 150, d: 150, h: 44` and increase the whole footprint when a label needs more room.
 
 ```yaml
 nodes:

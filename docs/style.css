@@ -265,3 +265,11 @@
 .iso-preview-tabs [data-component-part="tab-button"][data-active="true"]{color:#B9F3DF!important;border-color:#B9F3DF!important}
 .iso-preview-tabs [role="tab"]{padding:0!important}
 @media(max-width:760px){.iso-system-bar{padding:10px 14px;gap:10px;font-size:10px}.iso-system-type{display:none}.iso-system-art{padding:8px 0}.iso-system-caption{padding:12px 14px;display:block;font-size:10px}.iso-system-caption>div{margin-top:8px;gap:18px}.iso-edit-demo{padding-top:32px}.iso-edit-demo .iso-project-body{grid-template-columns:1fr}.iso-preview-image img{max-height:none}}
+
+/* Match the image mat to each product scene, including wide thumbnails. */
+.iso-case[data-case="duckdb-workbench"] .iso-case-art { background: #f7f1dc; }
+.iso-case[data-case="langchain-agent-loop"] .iso-case-art { background: #071e1b; }
+.iso-case[data-case="posthog-event-factory"] .iso-case-art { background: #fff6e7; }
+.iso-case[data-case="e2b-code-lab"] .iso-case-art { background: #16141d; }
+.iso-case[data-case="daytona-dev-workspace"] .iso-case-art { background: #eaf3f4; }
+.iso-case[data-case="deepseek-tool-loop"] .iso-case-art { background: #0c1427; }

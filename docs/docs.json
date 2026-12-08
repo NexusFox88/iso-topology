@@ -119,7 +119,10 @@
                   "examples/multi-tenant-saas",
                   "examples/webhook-failure-handling",
                   "examples/microservices",
-                  "guides/current-and-target-architecture"
+                  "guides/current-and-target-architecture",
+                  "examples/posthog-event-factory",
+                  "examples/e2b-code-lab",
+                  "examples/daytona-dev-workspace"
                 ]
               },
               {
@@ -131,7 +134,10 @@
                   "examples/lakehouse-model-serving",
                   "examples/star-schema",
                   "examples/snowflake-schema",
-                  "examples/data-pipeline"
+                  "examples/data-pipeline",
+                  "examples/duckdb-workbench",
+                  "examples/langchain-agent-loop",
+                  "examples/deepseek-tool-loop"
                 ]
               },
               {
@@ -198,10 +204,10 @@
         "language": "zh",
         "tabs": [
           {
-            "tab": "概览",
+            "tab": "\u6982\u89c8",
             "groups": [
               {
-                "group": "概览",
+                "group": "\u6982\u89c8",
                 "pages": [
                   "zh/index"
                 ]
@@ -209,10 +215,10 @@
             ]
           },
           {
-            "tab": "文档",
+            "tab": "\u6587\u6863",
             "groups": [
               {
-                "group": "从这里开始",
+                "group": "\u4ece\u8fd9\u91cc\u5f00\u59cb",
                 "pages": [
                   "zh/quickstart",
                   "zh/concepts/what-is-iso-topology",
@@ -223,7 +229,7 @@
                 ]
               },
               {
-                "group": "完成常见任务",
+                "group": "\u5b8c\u6210\u5e38\u89c1\u4efb\u52a1",
                 "pages": [
                   "zh/guides/cli-quickstart",
                   "zh/guides/build",
@@ -241,10 +247,10 @@
             ]
           },
           {
-            "tab": "示例",
+            "tab": "\u793a\u4f8b",
             "groups": [
               {
-                "group": "实战示例",
+                "group": "\u5b9e\u6218\u793a\u4f8b",
                 "pages": [
                   "zh/examples/kubernetes-architecture",
                   "zh/guides/edit-ai-generated-diagrams",

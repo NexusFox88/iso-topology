@@ -838,5 +838,111 @@
       0
     ],
     "source": "docs/assets/cases/snowflake-schema-logical.json"
+  },
+  {
+    "before": [
+      2,
+      2,
+      0,
+      2
+    ],
+    "max_bends": [
+      2,
+      2,
+      0,
+      2
+    ],
+    "source": "docs/assets/cases/duckdb-workbench.json"
+  },
+  {
+    "before": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2
+    ],
+    "max_bends": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2
+    ],
+    "source": "docs/assets/cases/langchain-agent-loop.json"
+  },
+  {
+    "before": [
+      0,
+      0,
+      0,
+      2,
+      0
+    ],
+    "max_bends": [
+      0,
+      0,
+      0,
+      2,
+      0
+    ],
+    "source": "docs/assets/cases/posthog-event-factory.json"
+  },
+  {
+    "before": [
+      2,
+      3,
+      2
+    ],
+    "max_bends": [
+      2,
+      3,
+      2
+    ],
+    "source": "docs/assets/cases/e2b-code-lab.json"
+  },
+  {
+    "before": [
+      3,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "max_bends": [
+      3,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "source": "docs/assets/cases/daytona-dev-workspace.json"
+  },
+  {
+    "before": [
+      0,
+      0,
+      0,
+      0,
+      2,
+      3
+    ],
+    "max_bends": [
+      0,
+      0,
+      0,
+      0,
+      2,
+      3
+    ],
+    "source": "docs/assets/cases/deepseek-tool-loop.json"
   }
 ]

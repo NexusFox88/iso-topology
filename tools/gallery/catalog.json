@@ -1,5 +1,31 @@
 [
   {
+    "id": "posthog-event-factory",
+    "title": "PostHog event factory",
+    "question": "Separate analytics events, replay storage and feature flags.",
+    "category": "applications",
+    "source": "docs/assets/cases/posthog-event-factory.json",
+    "image": "/assets/cases/posthog-event-factory.png",
+    "svg": "/assets/cases/posthog-event-factory.svg",
+    "page": "/examples/posthog-event-factory",
+    "edit_node": "cdp",
+    "request": "Adapt the event sources to our application. Keep analytics ingestion, replay storage and feature-flag evaluation as distinct paths. Retain the coral, yellow and lavender blocks, dark outlines and hard shadows.",
+    "featured": true
+  },
+  {
+    "id": "langchain-agent-loop",
+    "title": "LangChain agent with checkpoints",
+    "question": "Follow the model/tool loop and its saved state.",
+    "category": "data",
+    "source": "docs/assets/cases/langchain-agent-loop.json",
+    "image": "/assets/cases/langchain-agent-loop.png",
+    "svg": "/assets/cases/langchain-agent-loop.svg",
+    "page": "/examples/langchain-agent-loop",
+    "edit_node": "model",
+    "request": "Add a retrieval tool to this LangChain application. Keep the LangGraph execution loop, thread state and persistence boundary. Preserve the emerald glass floor and violet external modules.",
+    "featured": true
+  },
+  {
     "id": "microservices",
     "title": "Asynchronous report generation",
     "question": "Store the report before marking the job ready.",
@@ -10,7 +36,7 @@
     "page": "/examples/microservices",
     "edit_node": "worker",
     "request": "Adapt this PDF generation workflow to our report. Keep durable submission, background generation and result retrieval as separate views. Publish the file before marking its job ready. Preserve job identity and describe idempotent retries; keep the bold print-like visual treatment.",
-    "featured": true
+    "featured": false
   },
   {
     "id": "tenant-isolation",
@@ -140,7 +166,7 @@
     "page": "/examples/rag-pipeline",
     "edit_node": "retriever",
     "request": "Adapt this RAG diagram to our document sources. Show indexing separately from query-time retrieval. Rename the retriever to Hybrid Retriever and preserve its incoming and outgoing relationships. Keep the translucent gradients, bright face edges and separate indexing/query colors.",
-    "featured": true
+    "featured": false
   },
   {
     "id": "lakehouse-serving",
@@ -192,6 +218,58 @@
     "page": "/examples/data-pipeline",
     "edit_node": "checks",
     "request": "Adapt this order-event pipeline to our data. Preserve the replayable raw input, quality gate, quarantine branch and two downstream consumers. Add a schema-version check and explain how corrected rejected records re-enter validation.",
+    "featured": false
+  },
+  {
+    "id": "duckdb-workbench",
+    "title": "DuckDB analytical workbench",
+    "question": "Read local files and object storage in one Python process.",
+    "category": "data",
+    "source": "docs/assets/cases/duckdb-workbench.json",
+    "image": "/assets/cases/duckdb-workbench.png",
+    "svg": "/assets/cases/duckdb-workbench.svg",
+    "page": "/examples/duckdb-workbench",
+    "edit_node": "duckdb",
+    "request": "Replace the input files with our Parquet datasets. Keep DuckDB inside the Python process and preserve result exports. Retain the warm yellow instrument-like body, layered files and blue result modules.",
+    "featured": false
+  },
+  {
+    "id": "e2b-code-lab",
+    "title": "E2B code execution lab",
+    "question": "Run agent code inside a sandbox and collect results.",
+    "category": "applications",
+    "source": "docs/assets/cases/e2b-code-lab.json",
+    "image": "/assets/cases/e2b-code-lab.png",
+    "svg": "/assets/cases/e2b-code-lab.svg",
+    "page": "/examples/e2b-code-lab",
+    "edit_node": "code",
+    "request": "Add a dataset upload and a generated chart to this E2B workflow. Keep agent orchestration outside the sandbox and code, packages, shell and working files inside. Preserve the amber glass containment floor.",
+    "featured": false
+  },
+  {
+    "id": "daytona-dev-workspace",
+    "title": "Daytona development workspace",
+    "question": "Restore a workspace, run a process and share a preview.",
+    "category": "applications",
+    "source": "docs/assets/cases/daytona-dev-workspace.json",
+    "image": "/assets/cases/daytona-dev-workspace.png",
+    "svg": "/assets/cases/daytona-dev-workspace.svg",
+    "page": "/examples/daytona-dev-workspace",
+    "edit_node": "exec",
+    "request": "Adapt the workspace to our repository and development command. Keep process execution, tests, artifacts and a signed preview as separate operations. Retain the pale cyan ceramic surfaces and warm external modules.",
+    "featured": false
+  },
+  {
+    "id": "deepseek-tool-loop",
+    "title": "DeepSeek host-executed tool loop",
+    "question": "Keep tool execution in the host and return its results to the model.",
+    "category": "data",
+    "source": "docs/assets/cases/deepseek-tool-loop.json",
+    "image": "/assets/cases/deepseek-tool-loop.png",
+    "svg": "/assets/cases/deepseek-tool-loop.svg",
+    "page": "/examples/deepseek-tool-loop",
+    "edit_node": "orchestrator",
+    "request": "Replace the Search tool with our retrieval service. Keep DeepSeek API calls separate from host-executed tools and preserve the messages that carry tool results into the next call. Retain the cobalt glass and violet tool platform.",
     "featured": false
   }
 ]

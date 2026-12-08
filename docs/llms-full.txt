@@ -2965,6 +2965,96 @@ Use the [star schema](/examples/star-schema) or [snowflake schema](/examples/sno
 
 ---
 
+## Daytona development workspace
+Source: https://iso-topology.mintlify.site/examples/daytona-dev-workspace
+
+Restore a workspace, run a process and share a preview.
+
+[Use with your agent](/guides/start-from-gallery#daytona-dev-workspace) · [Editable template](/assets/gallery/daytona-dev-workspace.yaml) · [Full SVG](/assets/cases/daytona-dev-workspace.svg) · [PNG](/assets/cases/daytona-dev-workspace.png)
+
+![Daytona development workspace: Restore a workspace, run a process and share a preview.](/assets/cases/daytona-dev-workspace.svg)
+
+## Read the architecture
+
+A snapshot supplies the starting workspace. The agent uses the SDK to manage files and processes; the repository feeds a process session and tests. A running app exposes port 3000. A signed preview gives a reviewer access to that port, while test artifacts are collected separately.
+
+Use a signed preview for sharing access: it is port-specific and expires. The standard preview token is sandbox-wide and should stay with the application that manages the sandbox. The diagram shows a development workflow, rather than Daytona's internal control plane.
+
+Source: [Daytona preview URLs](https://www.daytona.io/docs/en/preview/). This example was reviewed against the public documentation on December 8, 2026.
+
+## Visual construction
+
+Pale ceramic surfaces, dark captions and cyan side faces give this workspace a brighter industrial treatment. Warm modules mark lifecycle inputs and external outputs. The hexagonal test module and raised process body make the two branches easy to distinguish.
+
+The figure is rendered from editable source with iso-topology. See [materials and themes](/reference/dsl-theme) and [node geometry](/reference/shapes-geometry) to adapt the treatment.
+
+## Make the next change
+
+Paste the [case-specific request](/guides/start-from-gallery#daytona-dev-workspace) into your coding agent. It includes installation, the source download and a concrete edit:
+
+> Adapt the workspace to our repository and development command. Keep process execution, tests, artifacts and a signed preview as separate operations. Retain the pale cyan ceramic surfaces and warm external modules.
+
+Or [install the CLI](/getting-started/01-install), download the template above and run:
+
+```bash
+isotopo validate daytona-dev-workspace.yaml
+isotopo render daytona-dev-workspace.yaml ./out-daytona-dev-workspace
+isotopo serve daytona-dev-workspace.yaml
+```
+
+Review the SVG, save the edited source and reopen the project before exporting your final image. [Studio editing](/guides/studio) explains how to continue with the saved file.
+
+[Explore code execution and chart results with E2B](/examples/e2b-code-lab).
+
+[Explore all architecture cases](/gallery) · [Start from a template](/guides/start-from-gallery)
+
+---
+
+## DeepSeek host-executed tool loop
+Source: https://iso-topology.mintlify.site/examples/deepseek-tool-loop
+
+Keep tool execution in the host and return its results to the model.
+
+[Use with your agent](/guides/start-from-gallery#deepseek-tool-loop) · [Editable template](/assets/gallery/deepseek-tool-loop.yaml) · [Full SVG](/assets/cases/deepseek-tool-loop.svg) · [PNG](/assets/cases/deepseek-tool-loop.png)
+
+![DeepSeek host-executed tool loop: Keep tool execution in the host and return its results to the model.](/assets/cases/deepseek-tool-loop.svg)
+
+## Read the architecture
+
+The user talks to your application. Its orchestrator sends messages to the DeepSeek API, receives a tool call or a reply, and updates the conversation. When a tool call is returned, the host executes the requested tool and adds its result to the next model request.
+
+The dashed return follows the database branch; search results re-enter the same message history. Search and database access belong to the host-executed tool platform. They are not model internals. With thinking-mode tool calls, preserve the response fields required by the API, including reasoning content where specified. The model version and tool permissions belong in the implementation, not in a decorative architecture label.
+
+Source: [DeepSeek thinking mode and tool calls](https://api-docs.deepseek.com/guides/thinking_mode/). This example was reviewed against the public documentation on December 8, 2026.
+
+## Visual construction
+
+Two cobalt platforms separate the application from the model API; a lower violet platform holds tools. Distinct outbound and return routes keep the tool loop readable. The model is a regular-footprint six-sided prism with enough height to read as a volume.
+
+The figure is rendered from editable source with iso-topology. See [materials and themes](/reference/dsl-theme) and [node geometry](/reference/shapes-geometry) to adapt the treatment.
+
+## Make the next change
+
+Paste the [case-specific request](/guides/start-from-gallery#deepseek-tool-loop) into your coding agent. It includes installation, the source download and a concrete edit:
+
+> Replace the Search tool with our retrieval service. Keep DeepSeek API calls separate from host-executed tools and preserve the messages that carry tool results into the next call. Retain the cobalt glass and violet tool platform.
+
+Or [install the CLI](/getting-started/01-install), download the template above and run:
+
+```bash
+isotopo validate deepseek-tool-loop.yaml
+isotopo render deepseek-tool-loop.yaml ./out-deepseek-tool-loop
+isotopo serve deepseek-tool-loop.yaml
+```
+
+Review the SVG, save the edited source and reopen the project before exporting your final image. [Studio editing](/guides/studio) explains how to continue with the saved file.
+
+[Add runtime state and checkpoints with LangGraph](/examples/langchain-agent-loop).
+
+[Explore all architecture cases](/gallery) · [Start from a template](/guides/start-from-gallery)
+
+---
+
 ## DuckDB: files to an analysis result
 Source: https://iso-topology.mintlify.site/examples/duckdb-file-analysis
 
@@ -3001,6 +3091,98 @@ isotopo serve duckdb-analysis.yaml
 ```
 
 The [Agent request](/guides/start-from-gallery#duckdb-analysis) supplies installation guidance and the exact source. For a controlled visual comparison of this model, see [Mermaid and isometric diagrams](/articles/mermaid-to-isometric-architecture-diagrams). For a larger data platform, see [lakehouse to model serving](/examples/lakehouse-model-serving). [Back to the Gallery](/gallery).
+
+For a closer view of this workflow, open the [DuckDB analytical workbench](/examples/duckdb-workbench) and its editable template.
+
+---
+
+## DuckDB analytical workbench
+Source: https://iso-topology.mintlify.site/examples/duckdb-workbench
+
+Read local files and object storage in one Python process.
+
+[Use with your agent](/guides/start-from-gallery#duckdb-workbench) · [Editable template](/assets/gallery/duckdb-workbench.yaml) · [Full SVG](/assets/cases/duckdb-workbench.svg) · [PNG](/assets/cases/duckdb-workbench.png)
+
+![DuckDB analytical workbench: Read local files and object storage in one Python process.](/assets/cases/duckdb-workbench.svg)
+
+## Read the architecture
+
+Start with the files on the left. DuckDB reads them from the Python process in the middle; the blue cylinder is a separate object-storage source. The SQL module represents the query issued by the application. Arrow is the exported result representation, and the report is a downstream consumer on the same results platform.
+
+This example uses an embedded engine. There is no database server between the Python application and DuckDB. Add an actual remote service only if your application uses one.
+
+Source: [DuckDB Python client](https://duckdb.org/docs/current/clients/python/overview). This example was reviewed against the public documentation on December 8, 2026.
+
+## Visual construction
+
+Yellow marks the query workbench; blue marks storage and result surfaces. File stacks have shallow repeated edges, while the engine has a tall body with recessed side details. Opaque label surfaces keep stacked captions from showing through.
+
+The figure is rendered from editable source with iso-topology. See [materials and themes](/reference/dsl-theme) and [node geometry](/reference/shapes-geometry) to adapt the treatment.
+
+## Make the next change
+
+Paste the [case-specific request](/guides/start-from-gallery#duckdb-workbench) into your coding agent. It includes installation, the source download and a concrete edit:
+
+> Replace the input files with our Parquet datasets. Keep DuckDB inside the Python process and preserve result exports. Retain the warm yellow instrument-like body, layered files and blue result modules.
+
+Or [install the CLI](/getting-started/01-install), download the template above and run:
+
+```bash
+isotopo validate duckdb-workbench.yaml
+isotopo render duckdb-workbench.yaml ./out-duckdb-workbench
+isotopo serve duckdb-workbench.yaml
+```
+
+Review the SVG, save the edited source and reopen the project before exporting your final image. [Studio editing](/guides/studio) explains how to continue with the saved file.
+
+[Compare the compact file-analysis example](/examples/duckdb-file-analysis).
+
+[Explore all architecture cases](/gallery) · [Start from a template](/guides/start-from-gallery)
+
+---
+
+## E2B code execution lab
+Source: https://iso-topology.mintlify.site/examples/e2b-code-lab
+
+Run agent code inside a sandbox and collect results.
+
+[Use with your agent](/guides/start-from-gallery#e2b-code-lab) · [Editable template](/assets/gallery/e2b-code-lab.yaml) · [Full SVG](/assets/cases/e2b-code-lab.svg) · [PNG](/assets/cases/e2b-code-lab.png)
+
+![E2B code execution lab: Run agent code inside a sandbox and collect results.](/assets/cases/e2b-code-lab.svg)
+
+## Read the architecture
+
+The host agent calls the Code Interpreter SDK. Code executes inside the E2B sandbox, using its packages and working files. The template determines the starting environment. The result platform contains returned charts and files that the host can collect.
+
+The sandbox boundary is the important division: the host selects work, the sandbox executes it, and the host handles results. Package tiles represent an environment, not independently deployed workers. Define the sandbox lifecycle and any file upload/download operations when adapting this view.
+
+Source: [E2B documentation](https://docs.e2b.dev/). This example was reviewed against the public documentation on December 8, 2026.
+
+## Visual construction
+
+An amber translucent floor encloses a tall execution module, a package array and layered files. Cool blue host and result modules sit outside it. Only side faces and the enclosure use transparency on file stacks, keeping their top captions crisp.
+
+The figure is rendered from editable source with iso-topology. See [materials and themes](/reference/dsl-theme) and [node geometry](/reference/shapes-geometry) to adapt the treatment.
+
+## Make the next change
+
+Paste the [case-specific request](/guides/start-from-gallery#e2b-code-lab) into your coding agent. It includes installation, the source download and a concrete edit:
+
+> Add a dataset upload and a generated chart to this E2B workflow. Keep agent orchestration outside the sandbox and code, packages, shell and working files inside. Preserve the amber glass containment floor.
+
+Or [install the CLI](/getting-started/01-install), download the template above and run:
+
+```bash
+isotopo validate e2b-code-lab.yaml
+isotopo render e2b-code-lab.yaml ./out-e2b-code-lab
+isotopo serve e2b-code-lab.yaml
+```
+
+Review the SVG, save the edited source and reopen the project before exporting your final image. [Studio editing](/guides/studio) explains how to continue with the saved file.
+
+[Explore a repository-to-preview workflow with Daytona](/examples/daytona-dev-workspace).
+
+[Explore all architecture cases](/gallery) · [Start from a template](/guides/start-from-gallery)
 
 ---
 
@@ -3223,6 +3405,53 @@ New to the editor? Follow the [local quickstart](/quickstart), then use the comm
 
 The project-authored diagram source is available under [Apache-2.0](https://github.com/NexusFox88/iso-topology/blob/main/LICENSE). When reusing it, retain applicable license and notice requirements. A helpful attribution is “Adapted from iso-topology — langchain-agent-architecture”; attribution does not imply endorsement by the depicted products. Third-party logos and names retain their respective rights.
 
+For a closer view of this workflow, open the [LangChain agent loop with checkpoints](/examples/langchain-agent-loop) and its editable template.
+
+---
+
+## LangChain agent with checkpoints
+Source: https://iso-topology.mintlify.site/examples/langchain-agent-loop
+
+Follow the model/tool loop and its saved state.
+
+[Use with your agent](/guides/start-from-gallery#langchain-agent-loop) · [Editable template](/assets/gallery/langchain-agent-loop.yaml) · [Full SVG](/assets/cases/langchain-agent-loop.svg) · [PNG](/assets/cases/langchain-agent-loop.png)
+
+![LangChain agent with checkpoints: Follow the model/tool loop and its saved state.](/assets/cases/langchain-agent-loop.svg)
+
+## Read the architecture
+
+The emerald platform is a LangGraph runtime used by a LangChain application. A request reaches the model, tool calls execute, and their results update thread state. The next-step decision either continues the loop or returns an answer. A direct model answer can also finish without a tool call; this view follows the tool-using turn.
+
+The violet platform collects persistence and human review. Its dashed line describes the runtime integration, rather than an extra model-execution stage. Checkpoints support resuming a thread; an interrupt can pause the graph for review. LangSmith tracing can be added as a separate observation path.
+
+Source: [LangGraph overview](https://docs.langchain.com/oss/python/langgraph/overview). This example was reviewed against the public documentation on December 8, 2026.
+
+## Visual construction
+
+A four-corner loop makes control flow visible around an open center. Emerald glass surfaces distinguish execution from the violet persistence rail. The tool module uses a regular-footprint hexagonal prism; the decision ramp has a dark caption for contrast.
+
+The figure is rendered from editable source with iso-topology. See [materials and themes](/reference/dsl-theme) and [node geometry](/reference/shapes-geometry) to adapt the treatment.
+
+## Make the next change
+
+Paste the [case-specific request](/guides/start-from-gallery#langchain-agent-loop) into your coding agent. It includes installation, the source download and a concrete edit:
+
+> Add a retrieval tool to this LangChain application. Keep the LangGraph execution loop, thread state and persistence boundary. Preserve the emerald glass floor and violet external modules.
+
+Or [install the CLI](/getting-started/01-install), download the template above and run:
+
+```bash
+isotopo validate langchain-agent-loop.yaml
+isotopo render langchain-agent-loop.yaml ./out-langchain-agent-loop
+isotopo serve langchain-agent-loop.yaml
+```
+
+Review the SVG, save the edited source and reopen the project before exporting your final image. [Studio editing](/guides/studio) explains how to continue with the saved file.
+
+[Follow a host-executed tool call through the DeepSeek API](/examples/deepseek-tool-loop).
+
+[Explore all architecture cases](/gallery) · [Start from a template](/guides/start-from-gallery)
+
 ---
 
 ## Layered infrastructure diagram
@@ -3376,6 +3605,51 @@ isotopo serve tenant-isolation.yaml
 ```
 
 Use the [local installation guide](/getting-started/01-install) first if the command is unavailable. For shared identities across several diagrams, see [keeping views consistent](/guides/keep-diagram-views-consistent). [Back to the Gallery](/gallery).
+
+---
+
+## PostHog event factory
+Source: https://iso-topology.mintlify.site/examples/posthog-event-factory
+
+Separate analytics events, replay storage and feature flags.
+
+[Use with your agent](/guides/start-from-gallery#posthog-event-factory) · [Editable template](/assets/gallery/posthog-event-factory.yaml) · [Full SVG](/assets/cases/posthog-event-factory.svg) · [PNG](/assets/cases/posthog-event-factory.png)
+
+![PostHog event factory: Separate analytics events, replay storage and feature flags.](/assets/cases/posthog-event-factory.svg)
+
+## Read the architecture
+
+Coral capture modules feed analytics and replay paths. Analytics events pass through Kafka and processing before landing in ClickHouse. PostHog uses Kafka again between processing and warehouse ingestion; that second topic hop is folded into the processing module here. Replay has a separate blob-storage destination; its buffering and replay workers are omitted from this overview.
+
+The feature-flag strip is independent: evaluation reads configuration from Postgres. It does not wait for a ClickHouse query. This is a compact product-flow view; use the official architecture below when drawing a deployment inventory.
+
+Source: [How PostHog works](https://posthog.com/docs/how-posthog-works). This example was reviewed against the public documentation on December 8, 2026.
+
+## Visual construction
+
+The event factory uses opaque pastel blocks, thick ink outlines and offset hard shadows. A tall six-sided processing module separates compute from the cylindrical stores. Routing colors follow the analytics, replay and flag paths.
+
+The figure is rendered from editable source with iso-topology. See [materials and themes](/reference/dsl-theme) and [node geometry](/reference/shapes-geometry) to adapt the treatment.
+
+## Make the next change
+
+Paste the [case-specific request](/guides/start-from-gallery#posthog-event-factory) into your coding agent. It includes installation, the source download and a concrete edit:
+
+> Adapt the event sources to our application. Keep analytics ingestion, replay storage and feature-flag evaluation as distinct paths. Retain the coral, yellow and lavender blocks, dark outlines and hard shadows.
+
+Or [install the CLI](/getting-started/01-install), download the template above and run:
+
+```bash
+isotopo validate posthog-event-factory.yaml
+isotopo render posthog-event-factory.yaml ./out-posthog-event-factory
+isotopo serve posthog-event-factory.yaml
+```
+
+Review the SVG, save the edited source and reopen the project before exporting your final image. [Studio editing](/guides/studio) explains how to continue with the saved file.
+
+[Explore ingestion and query clients around ClickHouse](/examples/clickhouse-architecture).
+
+[Explore all architecture cases](/gallery) · [Start from a template](/guides/start-from-gallery)
 
 ---
 
@@ -3635,7 +3909,7 @@ For an incremental source-edit example, see [adding a queue while keeping the dr
 ## Start with a system like yours
 Source: https://iso-topology.mintlify.site/gallery
 
-Fifteen systems to explore, edit and make your own.
+Explore systems, visual styles and editable architecture templates.
 
 <div className="iso-collection">
 
@@ -3653,19 +3927,37 @@ Fifteen systems to explore, edit and make your own.
 
 <div className="iso-spotlights" aria-label="Featured architecture examples">
 
-<div className="iso-case" data-case="microservices">
+<div className="iso-case" data-case="posthog-event-factory">
 
-  <a className="iso-case-art" href="/examples/microservices" aria-label="View Asynchronous report generation"><img src="/assets/cases/report-generation.png" alt="Store the report before marking the job ready." loading="eager" decoding="async" /></a>
+  <a className="iso-case-art" href="/examples/posthog-event-factory" aria-label="View PostHog event factory"><img src="/assets/cases/posthog-event-factory.png" alt="Separate analytics events, replay storage and feature flags." loading="eager" decoding="async" /></a>
 
 <div className="iso-case-copy">
 
-<span className="iso-case-kicker">APPLICATIONS / CHANGE</span><h3><a href="/examples/microservices">Asynchronous report generation<span aria-hidden="true">↗</span></a></h3><p>Store the report before marking the job ready.</p>
+<span className="iso-case-kicker">APPLICATIONS / CHANGE</span><h3><a href="/examples/posthog-event-factory">PostHog event factory<span aria-hidden="true">↗</span></a></h3><p>Separate analytics events, replay storage and feature flags.</p>
 
 </div>
 
 <div className="iso-case-actions">
 
-<a href="/examples/microservices">Explore case</a><a href="/assets/gallery/microservices.yaml" download>Get template</a><a href="/guides/start-from-gallery#microservices">Use with agent<span aria-hidden="true"> ↗</span></a>
+<a href="/examples/posthog-event-factory">Explore case</a><a href="/assets/gallery/posthog-event-factory.yaml" download>Get template</a><a href="/guides/start-from-gallery#posthog-event-factory">Use with agent<span aria-hidden="true"> ↗</span></a>
+
+</div>
+
+</div>
+
+<div className="iso-case" data-case="langchain-agent-loop">
+
+  <a className="iso-case-art" href="/examples/langchain-agent-loop" aria-label="View LangChain agent with checkpoints"><img src="/assets/cases/langchain-agent-loop.png" alt="Follow the model/tool loop and its saved state." loading="eager" decoding="async" /></a>
+
+<div className="iso-case-copy">
+
+<span className="iso-case-kicker">AI / DATA</span><h3><a href="/examples/langchain-agent-loop">LangChain agent with checkpoints<span aria-hidden="true">↗</span></a></h3><p>Follow the model/tool loop and its saved state.</p>
+
+</div>
+
+<div className="iso-case-actions">
+
+<a href="/examples/langchain-agent-loop">Explore case</a><a href="/assets/gallery/langchain-agent-loop.yaml" download>Get template</a><a href="/guides/start-from-gallery#langchain-agent-loop">Use with agent<span aria-hidden="true"> ↗</span></a>
 
 </div>
 
@@ -3684,24 +3976,6 @@ Fifteen systems to explore, edit and make your own.
 <div className="iso-case-actions">
 
 <a href="/guides/design-architecture-before-terraform">Explore case</a><a href="/assets/gallery/azure-private-app.yaml" download>Get template</a><a href="/guides/start-from-gallery#azure-private-app">Use with agent<span aria-hidden="true"> ↗</span></a>
-
-</div>
-
-</div>
-
-<div className="iso-case" data-case="rag-two-paths">
-
-  <a className="iso-case-art" href="/examples/rag-pipeline" aria-label="View RAG: index and answer"><img src="/assets/cases/rag-glass.png" alt="Keep document updates distinct from live retrieval." loading="eager" decoding="async" /></a>
-
-<div className="iso-case-copy">
-
-<span className="iso-case-kicker">AI / DATA</span><h3><a href="/examples/rag-pipeline">RAG: index and answer<span aria-hidden="true">↗</span></a></h3><p>Keep document updates distinct from live retrieval.</p>
-
-</div>
-
-<div className="iso-case-actions">
-
-<a href="/examples/rag-pipeline">Explore case</a><a href="/assets/gallery/rag-two-paths.yaml" download>Get template</a><a href="/guides/start-from-gallery#rag-two-paths">Use with agent<span aria-hidden="true"> ↗</span></a>
 
 </div>
 
@@ -3787,6 +4061,24 @@ Fifteen systems to explore, edit and make your own.
 
 <div className="iso-case-grid">
 
+<div className="iso-case" data-case="microservices">
+
+  <a className="iso-case-art" href="/examples/microservices" aria-label="View Asynchronous report generation"><img src="/assets/cases/report-generation.png" alt="Store the report before marking the job ready." loading="lazy" decoding="async" /></a>
+
+<div className="iso-case-copy">
+
+<span className="iso-case-kicker">APPLICATIONS / CHANGE</span><h3><a href="/examples/microservices">Asynchronous report generation<span aria-hidden="true">↗</span></a></h3><p>Store the report before marking the job ready.</p>
+
+</div>
+
+<div className="iso-case-actions">
+
+<a href="/examples/microservices">Explore case</a><a href="/assets/gallery/microservices.yaml" download>Get template</a><a href="/guides/start-from-gallery#microservices">Use with agent<span aria-hidden="true"> ↗</span></a>
+
+</div>
+
+</div>
+
 <div className="iso-case" data-case="tenant-isolation">
 
   <a className="iso-case-art" href="/examples/multi-tenant-saas" aria-label="View Multi-tenant SaaS"><img src="/assets/cases/saas-tenant-isolation.png" alt="What is shared, and what belongs to each tenant?" loading="lazy" decoding="async" /></a>
@@ -3841,6 +4133,42 @@ Fifteen systems to explore, edit and make your own.
 
 </div>
 
+<div className="iso-case" data-case="e2b-code-lab">
+
+  <a className="iso-case-art" href="/examples/e2b-code-lab" aria-label="View E2B code execution lab"><img src="/assets/cases/e2b-code-lab.png" alt="Run agent code inside a sandbox and collect results." loading="lazy" decoding="async" /></a>
+
+<div className="iso-case-copy">
+
+<span className="iso-case-kicker">APPLICATIONS / CHANGE</span><h3><a href="/examples/e2b-code-lab">E2B code execution lab<span aria-hidden="true">↗</span></a></h3><p>Run agent code inside a sandbox and collect results.</p>
+
+</div>
+
+<div className="iso-case-actions">
+
+<a href="/examples/e2b-code-lab">Explore case</a><a href="/assets/gallery/e2b-code-lab.yaml" download>Get template</a><a href="/guides/start-from-gallery#e2b-code-lab">Use with agent<span aria-hidden="true"> ↗</span></a>
+
+</div>
+
+</div>
+
+<div className="iso-case" data-case="daytona-dev-workspace">
+
+  <a className="iso-case-art" href="/examples/daytona-dev-workspace" aria-label="View Daytona development workspace"><img src="/assets/cases/daytona-dev-workspace.png" alt="Restore a workspace, run a process and share a preview." loading="lazy" decoding="async" /></a>
+
+<div className="iso-case-copy">
+
+<span className="iso-case-kicker">APPLICATIONS / CHANGE</span><h3><a href="/examples/daytona-dev-workspace">Daytona development workspace<span aria-hidden="true">↗</span></a></h3><p>Restore a workspace, run a process and share a preview.</p>
+
+</div>
+
+<div className="iso-case-actions">
+
+<a href="/examples/daytona-dev-workspace">Explore case</a><a href="/assets/gallery/daytona-dev-workspace.yaml" download>Get template</a><a href="/guides/start-from-gallery#daytona-dev-workspace">Use with agent<span aria-hidden="true"> ↗</span></a>
+
+</div>
+
+</div>
+
 </div>
 
 </section>
@@ -3886,6 +4214,24 @@ Fifteen systems to explore, edit and make your own.
 <div className="iso-case-actions">
 
 <a href="/examples/clickhouse-architecture">Explore case</a><a href="/assets/gallery/clickhouse-analytics.yaml" download>Get template</a><a href="/guides/start-from-gallery#clickhouse-analytics">Use with agent<span aria-hidden="true"> ↗</span></a>
+
+</div>
+
+</div>
+
+<div className="iso-case" data-case="rag-two-paths">
+
+  <a className="iso-case-art" href="/examples/rag-pipeline" aria-label="View RAG: index and answer"><img src="/assets/cases/rag-glass.png" alt="Keep document updates distinct from live retrieval." loading="lazy" decoding="async" /></a>
+
+<div className="iso-case-copy">
+
+<span className="iso-case-kicker">AI / DATA</span><h3><a href="/examples/rag-pipeline">RAG: index and answer<span aria-hidden="true">↗</span></a></h3><p>Keep document updates distinct from live retrieval.</p>
+
+</div>
+
+<div className="iso-case-actions">
+
+<a href="/examples/rag-pipeline">Explore case</a><a href="/assets/gallery/rag-two-paths.yaml" download>Get template</a><a href="/guides/start-from-gallery#rag-two-paths">Use with agent<span aria-hidden="true"> ↗</span></a>
 
 </div>
 
@@ -3958,6 +4304,42 @@ Fifteen systems to explore, edit and make your own.
 <div className="iso-case-actions">
 
 <a href="/examples/data-pipeline">Explore case</a><a href="/assets/gallery/data-pipeline.yaml" download>Get template</a><a href="/guides/start-from-gallery#data-pipeline">Use with agent<span aria-hidden="true"> ↗</span></a>
+
+</div>
+
+</div>
+
+<div className="iso-case" data-case="duckdb-workbench">
+
+  <a className="iso-case-art" href="/examples/duckdb-workbench" aria-label="View DuckDB analytical workbench"><img src="/assets/cases/duckdb-workbench.png" alt="Read local files and object storage in one Python process." loading="lazy" decoding="async" /></a>
+
+<div className="iso-case-copy">
+
+<span className="iso-case-kicker">AI / DATA</span><h3><a href="/examples/duckdb-workbench">DuckDB analytical workbench<span aria-hidden="true">↗</span></a></h3><p>Read local files and object storage in one Python process.</p>
+
+</div>
+
+<div className="iso-case-actions">
+
+<a href="/examples/duckdb-workbench">Explore case</a><a href="/assets/gallery/duckdb-workbench.yaml" download>Get template</a><a href="/guides/start-from-gallery#duckdb-workbench">Use with agent<span aria-hidden="true"> ↗</span></a>
+
+</div>
+
+</div>
+
+<div className="iso-case" data-case="deepseek-tool-loop">
+
+  <a className="iso-case-art" href="/examples/deepseek-tool-loop" aria-label="View DeepSeek host-executed tool loop"><img src="/assets/cases/deepseek-tool-loop.png" alt="Keep tool execution in the host and return its results to the model." loading="lazy" decoding="async" /></a>
+
+<div className="iso-case-copy">
+
+<span className="iso-case-kicker">AI / DATA</span><h3><a href="/examples/deepseek-tool-loop">DeepSeek host-executed tool loop<span aria-hidden="true">↗</span></a></h3><p>Keep tool execution in the host and return its results to the model.</p>
+
+</div>
+
+<div className="iso-case-actions">
+
+<a href="/examples/deepseek-tool-loop">Explore case</a><a href="/assets/gallery/deepseek-tool-loop.yaml" download>Get template</a><a href="/guides/start-from-gallery#deepseek-tool-loop">Use with agent<span aria-hidden="true"> ↗</span></a>
 
 </div>
 
@@ -6299,6 +6681,53 @@ Open the local Studio URL printed in the terminal. Studio saves accepted edits t
 
 The templates are diagram documents. They do not deploy cloud resources or process real events.
 
+
+## PostHog event factory
+
+Separate analytics events, replay storage and feature flags. [Read the case](/examples/posthog-event-factory) · [Download template](/assets/gallery/posthog-event-factory.yaml) · [Plain-text request](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/gallery/posthog-event-factory-agent.txt)
+
+```text
+Use iso-topology to adapt the PostHog event factory example.
+If iso-topology is missing, install it following:
+https://iso-topology.mintlify.site/getting-started/01-install
+Download this editable source into the current project folder:
+https://iso-topology.mintlify.site/assets/gallery/posthog-event-factory.yaml
+Read the example's scope and relationships:
+https://iso-topology.mintlify.site/examples/posthog-event-factory
+
+Adapt the event sources to our application. Keep analytics ingestion, replay storage and feature-flag evaluation as distinct paths. Retain the coral, yellow and lavender blocks, dark outlines and hard shadows.
+
+Author the changes for me; do not ask me to write the diagram source.
+Validate the result and inspect labels, routes and arrowheads.
+Save the edited source and a project with its layout state.
+Export SVG, reopen the saved project, and confirm the export matches.
+Give me the image and local file paths so I can keep editing.
+```
+
+<span id="langchain-agent-loop" />
+
+## LangChain agent with checkpoints
+
+Follow the model/tool loop and its saved state. [Read the case](/examples/langchain-agent-loop) · [Download template](/assets/gallery/langchain-agent-loop.yaml) · [Plain-text request](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/gallery/langchain-agent-loop-agent.txt)
+
+```text
+Use iso-topology to adapt the LangChain agent with checkpoints example.
+If iso-topology is missing, install it following:
+https://iso-topology.mintlify.site/getting-started/01-install
+Download this editable source into the current project folder:
+https://iso-topology.mintlify.site/assets/gallery/langchain-agent-loop.yaml
+Read the example's scope and relationships:
+https://iso-topology.mintlify.site/examples/langchain-agent-loop
+
+Add a retrieval tool to this LangChain application. Keep the LangGraph execution loop, thread state and persistence boundary. Preserve the emerald glass floor and violet external modules.
+
+Author the changes for me; do not ask me to write the diagram source.
+Validate the result and inspect labels, routes and arrowheads.
+Save the edited source and a project with its layout state.
+Export SVG, reopen the saved project, and confirm the export matches.
+Give me the image and local file paths so I can keep editing.
+```
+
 <span id="microservices" />
 
 ## Asynchronous report generation
@@ -6644,6 +7073,102 @@ Read the example's scope and relationships:
 https://iso-topology.mintlify.site/examples/data-pipeline
 
 Adapt this order-event pipeline to our data. Preserve the replayable raw input, quality gate, quarantine branch and two downstream consumers. Add a schema-version check and explain how corrected rejected records re-enter validation.
+
+Author the changes for me; do not ask me to write the diagram source.
+Validate the result and inspect labels, routes and arrowheads.
+Save the edited source and a project with its layout state.
+Export SVG, reopen the saved project, and confirm the export matches.
+Give me the image and local file paths so I can keep editing.
+```
+
+<span id="duckdb-workbench" />
+
+## DuckDB analytical workbench
+
+Read local files and object storage in one Python process. [Read the case](/examples/duckdb-workbench) · [Download template](/assets/gallery/duckdb-workbench.yaml) · [Plain-text request](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/gallery/duckdb-workbench-agent.txt)
+
+```text
+Use iso-topology to adapt the DuckDB analytical workbench example.
+If iso-topology is missing, install it following:
+https://iso-topology.mintlify.site/getting-started/01-install
+Download this editable source into the current project folder:
+https://iso-topology.mintlify.site/assets/gallery/duckdb-workbench.yaml
+Read the example's scope and relationships:
+https://iso-topology.mintlify.site/examples/duckdb-workbench
+
+Replace the input files with our Parquet datasets. Keep DuckDB inside the Python process and preserve result exports. Retain the warm yellow instrument-like body, layered files and blue result modules.
+
+Author the changes for me; do not ask me to write the diagram source.
+Validate the result and inspect labels, routes and arrowheads.
+Save the edited source and a project with its layout state.
+Export SVG, reopen the saved project, and confirm the export matches.
+Give me the image and local file paths so I can keep editing.
+```
+
+<span id="e2b-code-lab" />
+
+## E2B code execution lab
+
+Run agent code inside a sandbox and collect results. [Read the case](/examples/e2b-code-lab) · [Download template](/assets/gallery/e2b-code-lab.yaml) · [Plain-text request](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/gallery/e2b-code-lab-agent.txt)
+
+```text
+Use iso-topology to adapt the E2B code execution lab example.
+If iso-topology is missing, install it following:
+https://iso-topology.mintlify.site/getting-started/01-install
+Download this editable source into the current project folder:
+https://iso-topology.mintlify.site/assets/gallery/e2b-code-lab.yaml
+Read the example's scope and relationships:
+https://iso-topology.mintlify.site/examples/e2b-code-lab
+
+Add a dataset upload and a generated chart to this E2B workflow. Keep agent orchestration outside the sandbox and code, packages, shell and working files inside. Preserve the amber glass containment floor.
+
+Author the changes for me; do not ask me to write the diagram source.
+Validate the result and inspect labels, routes and arrowheads.
+Save the edited source and a project with its layout state.
+Export SVG, reopen the saved project, and confirm the export matches.
+Give me the image and local file paths so I can keep editing.
+```
+
+<span id="daytona-dev-workspace" />
+
+## Daytona development workspace
+
+Restore a workspace, run a process and share a preview. [Read the case](/examples/daytona-dev-workspace) · [Download template](/assets/gallery/daytona-dev-workspace.yaml) · [Plain-text request](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/gallery/daytona-dev-workspace-agent.txt)
+
+```text
+Use iso-topology to adapt the Daytona development workspace example.
+If iso-topology is missing, install it following:
+https://iso-topology.mintlify.site/getting-started/01-install
+Download this editable source into the current project folder:
+https://iso-topology.mintlify.site/assets/gallery/daytona-dev-workspace.yaml
+Read the example's scope and relationships:
+https://iso-topology.mintlify.site/examples/daytona-dev-workspace
+
+Adapt the workspace to our repository and development command. Keep process execution, tests, artifacts and a signed preview as separate operations. Retain the pale cyan ceramic surfaces and warm external modules.
+
+Author the changes for me; do not ask me to write the diagram source.
+Validate the result and inspect labels, routes and arrowheads.
+Save the edited source and a project with its layout state.
+Export SVG, reopen the saved project, and confirm the export matches.
+Give me the image and local file paths so I can keep editing.
+```
+
+<span id="deepseek-tool-loop" />
+
+## DeepSeek host-executed tool loop
+
+Keep tool execution in the host and return its results to the model. [Read the case](/examples/deepseek-tool-loop) · [Download template](/assets/gallery/deepseek-tool-loop.yaml) · [Plain-text request](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/gallery/deepseek-tool-loop-agent.txt)
+
+```text
+Use iso-topology to adapt the DeepSeek host-executed tool loop example.
+If iso-topology is missing, install it following:
+https://iso-topology.mintlify.site/getting-started/01-install
+Download this editable source into the current project folder:
+https://iso-topology.mintlify.site/assets/gallery/deepseek-tool-loop.yaml
+Read the example's scope and relationships:
+https://iso-topology.mintlify.site/examples/deepseek-tool-loop
+
+Replace the Search tool with our retrieval service. Keep DeepSeek API calls separate from host-executed tools and preserve the messages that carry tool results into the next call. Retain the cobalt glass and violet tool platform.
 
 Author the changes for me; do not ask me to write the diagram source.
 Validate the result and inspect labels, routes and arrowheads.
@@ -10231,7 +10756,7 @@ patterns, effects).
 
 ## Prism family (`triprism`, `hexprism`, `octprism`)
 
-A regular n-gon extruded vertically. Each alias fixes the side count.
+A polygon extruded vertically. Each alias fixes the side count. Use equal `w` and `d` for a regular base; unequal values stretch the polygon before projection. For a substantial six-sided module, start with `w: 150, d: 150, h: 44` and increase the whole footprint when a label needs more room.
 
 ```yaml
 nodes:

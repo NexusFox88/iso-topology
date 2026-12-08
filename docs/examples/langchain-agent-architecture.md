@@ -92,3 +92,5 @@ Open your copied YAML in local Studio, select the `agent` node and change its la
 New to the editor? Follow the [local quickstart](/quickstart), then use the commands above to open this complete sample in Studio.
 
 The project-authored diagram source is available under [Apache-2.0](https://github.com/NexusFox88/iso-topology/blob/main/LICENSE). When reusing it, retain applicable license and notice requirements. A helpful attribution is “Adapted from iso-topology — langchain-agent-architecture”; attribution does not imply endorsement by the depicted products. Third-party logos and names retain their respective rights.
+
+For a closer view of this workflow, open the [LangChain agent loop with checkpoints](/examples/langchain-agent-loop) and its editable template.

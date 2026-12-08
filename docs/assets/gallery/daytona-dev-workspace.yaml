@@ -1,0 +1,915 @@
+canvas:
+    background: '#EAF3F4'
+    padding: 70
+    projection: iso
+    aspectRatio: 1.4
+theme:
+    text:
+        family: Source Sans Pro
+        size: 36
+        weight: "600"
+nodes:
+    scene:
+        shape: composite
+        parts:
+            - id: sandbox
+              label: DAYTONA WORKSPACE
+              shape: group
+              geom:
+                h: 20
+              offset:
+                wx: 0
+                wy: 0
+              style:
+                palette:
+                    top: '#67DCDD'
+                    left: '#235F75'
+                    right: '#399AA8'
+                stroke:
+                    color: '#328B98'
+                    width: 1.6
+                text:
+                    family: Source Sans Pro
+                    size: 36
+                    weight: "600"
+                    color: '#173B49'
+                    orient: iso
+                effects:
+                    cornerRadius: 18
+                    faceSplit: true
+                    dropShadow:
+                        dx: 0
+                        dy: 8
+                        blur: 8
+                        color: '#18424C25'
+                faces:
+                    top:
+                        fill:
+                            kind: linearGradient
+                            angle: 135
+                            stops:
+                                - offset: 0
+                                  color: '#EEFFFF'
+                                - offset: 1
+                                  color: '#A7D8DE'
+                    left:
+                        fill:
+                            kind: linearGradient
+                            angle: 135
+                            stops:
+                                - offset: 0
+                                  color: '#235F7588'
+                                - offset: 1
+                                  color: '#235F7522'
+                        strokes:
+                            - color: '#67DCDD'
+                              width: 1.4
+                              opacity: 0.8
+                    right:
+                        fill:
+                            kind: linearGradient
+                            angle: 135
+                            stops:
+                                - offset: 0
+                                  color: '#399AA8AA'
+                                - offset: 1
+                                  color: '#235F7533'
+                        strokes:
+                            - color: '#67DCDD'
+                              width: 1.4
+                              opacity: 0.8
+              parts:
+                - id: repo
+                  label: Repository
+                  shape: rectangle
+                  geom:
+                    w: 250
+                    d: 180
+                    h: 45
+                  offset:
+                    wx: 0
+                    wy: 0
+                    wz: 24
+                  style:
+                    palette:
+                        top: '#67DCDD'
+                        left: '#235F75'
+                        right: '#399AA8'
+                    stroke:
+                        color: '#328B98'
+                        width: 1.6
+                    text:
+                        family: Source Sans Pro
+                        size: 36
+                        weight: "600"
+                        color: '#173B49'
+                        orient: iso
+                    effects:
+                        cornerRadius: 18
+                        faceSplit: true
+                        dropShadow:
+                            dx: 0
+                            dy: 8
+                            blur: 8
+                            color: '#18424C25'
+                    faces:
+                        top:
+                            fill:
+                                kind: linearGradient
+                                angle: 135
+                                stops:
+                                    - offset: 0
+                                      color: '#EEFFFF'
+                                    - offset: 1
+                                      color: '#A7D8DE'
+                        left:
+                            fill:
+                                kind: linearGradient
+                                angle: 135
+                                stops:
+                                    - offset: 0
+                                      color: '#235F7588'
+                                    - offset: 1
+                                      color: '#235F7522'
+                            strokes:
+                                - color: '#67DCDD'
+                                  width: 1.4
+                                  opacity: 0.8
+                            details:
+                                - kind: inset
+                                  x: 0.07
+                                  y: 0.32
+                                  w: 0.035
+                                  h: 0.38
+                                  fill: '#F1FFFF'
+                                  strokeWidth: 0
+                                - kind: inset
+                                  x: 0.16
+                                  y: 0.32
+                                  w: 0.035
+                                  h: 0.38
+                                  fill: '#F1FFFF'
+                                  strokeWidth: 0
+                                - kind: inset
+                                  x: 0.25
+                                  y: 0.32
+                                  w: 0.035
+                                  h: 0.38
+                                  fill: '#F1FFFF'
+                                  strokeWidth: 0
+                                - kind: inset
+                                  x: 0.34
+                                  y: 0.32
+                                  w: 0.035
+                                  h: 0.38
+                                  fill: '#F1FFFF'
+                                  strokeWidth: 0
+                                - kind: inset
+                                  x: 0.43
+                                  y: 0.32
+                                  w: 0.035
+                                  h: 0.38
+                                  fill: '#F1FFFF'
+                                  strokeWidth: 0
+                        right:
+                            fill:
+                                kind: linearGradient
+                                angle: 135
+                                stops:
+                                    - offset: 0
+                                      color: '#399AA8AA'
+                                    - offset: 1
+                                      color: '#235F7533'
+                            strokes:
+                                - color: '#67DCDD'
+                                  width: 1.4
+                                  opacity: 0.8
+                  icon: iso://glyph/code/173B49
+                - id: exec
+                  label: Process session
+                  shape: rectangle
+                  geom:
+                    w: 300
+                    d: 200
+                    h: 75
+                  offset:
+                    wx: 400
+                    wy: 0
+                    wz: 24
+                  style:
+                    palette:
+                        top: '#67DCDD'
+                        left: '#235F75'
+                        right: '#399AA8'
+                    stroke:
+                        color: '#328B98'
+                        width: 1.6
+                    text:
+                        family: Source Sans Pro
+                        size: 36
+                        weight: "600"
+                        color: '#173B49'
+                        orient: iso
+                    effects:
+                        cornerRadius: 18
+                        faceSplit: true
+                        dropShadow:
+                            dx: 0
+                            dy: 8
+                            blur: 8
+                            color: '#18424C25'
+                    faces:
+                        top:
+                            fill:
+                                kind: linearGradient
+                                angle: 135
+                                stops:
+                                    - offset: 0
+                                      color: '#EEFFFF'
+                                    - offset: 1
+                                      color: '#A7D8DE'
+                        left:
+                            fill:
+                                kind: linearGradient
+                                angle: 135
+                                stops:
+                                    - offset: 0
+                                      color: '#235F7588'
+                                    - offset: 1
+                                      color: '#235F7522'
+                            strokes:
+                                - color: '#67DCDD'
+                                  width: 1.4
+                                  opacity: 0.8
+                            details:
+                                - kind: inset
+                                  x: 0.07
+                                  y: 0.32
+                                  w: 0.035
+                                  h: 0.38
+                                  fill: '#F1FFFF'
+                                  strokeWidth: 0
+                                - kind: inset
+                                  x: 0.16
+                                  y: 0.32
+                                  w: 0.035
+                                  h: 0.38
+                                  fill: '#F1FFFF'
+                                  strokeWidth: 0
+                                - kind: inset
+                                  x: 0.25
+                                  y: 0.32
+                                  w: 0.035
+                                  h: 0.38
+                                  fill: '#F1FFFF'
+                                  strokeWidth: 0
+                                - kind: inset
+                                  x: 0.34
+                                  y: 0.32
+                                  w: 0.035
+                                  h: 0.38
+                                  fill: '#F1FFFF'
+                                  strokeWidth: 0
+                                - kind: inset
+                                  x: 0.43
+                                  y: 0.32
+                                  w: 0.035
+                                  h: 0.38
+                                  fill: '#F1FFFF'
+                                  strokeWidth: 0
+                        right:
+                            fill:
+                                kind: linearGradient
+                                angle: 135
+                                stops:
+                                    - offset: 0
+                                      color: '#399AA8AA'
+                                    - offset: 1
+                                      color: '#235F7533'
+                            strokes:
+                                - color: '#67DCDD'
+                                  width: 1.4
+                                  opacity: 0.8
+                  icon: iso://glyph/terminal/173B49
+                - id: app
+                  label: App :3000
+                  shape: rectangle
+                  geom:
+                    w: 300
+                    d: 180
+                    h: 65
+                  offset:
+                    wx: 400
+                    wy: 360
+                    wz: 24
+                  style:
+                    palette:
+                        top: '#67DCDD'
+                        left: '#235F75'
+                        right: '#399AA8'
+                    stroke:
+                        color: '#328B98'
+                        width: 1.6
+                    text:
+                        family: Source Sans Pro
+                        size: 36
+                        weight: "600"
+                        color: '#173B49'
+                        orient: iso
+                    effects:
+                        cornerRadius: 18
+                        faceSplit: true
+                        dropShadow:
+                            dx: 0
+                            dy: 8
+                            blur: 8
+                            color: '#18424C25'
+                    faces:
+                        top:
+                            fill:
+                                kind: linearGradient
+                                angle: 135
+                                stops:
+                                    - offset: 0
+                                      color: '#EEFFFF'
+                                    - offset: 1
+                                      color: '#A7D8DE'
+                        left:
+                            fill:
+                                kind: linearGradient
+                                angle: 135
+                                stops:
+                                    - offset: 0
+                                      color: '#235F7588'
+                                    - offset: 1
+                                      color: '#235F7522'
+                            strokes:
+                                - color: '#67DCDD'
+                                  width: 1.4
+                                  opacity: 0.8
+                            details:
+                                - kind: inset
+                                  x: 0.07
+                                  y: 0.32
+                                  w: 0.035
+                                  h: 0.38
+                                  fill: '#F1FFFF'
+                                  strokeWidth: 0
+                                - kind: inset
+                                  x: 0.16
+                                  y: 0.32
+                                  w: 0.035
+                                  h: 0.38
+                                  fill: '#F1FFFF'
+                                  strokeWidth: 0
+                                - kind: inset
+                                  x: 0.25
+                                  y: 0.32
+                                  w: 0.035
+                                  h: 0.38
+                                  fill: '#F1FFFF'
+                                  strokeWidth: 0
+                                - kind: inset
+                                  x: 0.34
+                                  y: 0.32
+                                  w: 0.035
+                                  h: 0.38
+                                  fill: '#F1FFFF'
+                                  strokeWidth: 0
+                                - kind: inset
+                                  x: 0.43
+                                  y: 0.32
+                                  w: 0.035
+                                  h: 0.38
+                                  fill: '#F1FFFF'
+                                  strokeWidth: 0
+                        right:
+                            fill:
+                                kind: linearGradient
+                                angle: 135
+                                stops:
+                                    - offset: 0
+                                      color: '#399AA8AA'
+                                    - offset: 1
+                                      color: '#235F7533'
+                            strokes:
+                                - color: '#67DCDD'
+                                  width: 1.4
+                                  opacity: 0.8
+                  icon: iso://glyph/cloud/173B49
+                - id: tests
+                  label: Tests
+                  shape: hexprism
+                  geom:
+                    w: 280
+                    d: 280
+                    h: 85
+                  offset:
+                    wx: 0
+                    wy: 360
+                    wz: 24
+                  style:
+                    palette:
+                        top: '#67DCDD'
+                        left: '#235F75'
+                        right: '#399AA8'
+                    stroke:
+                        color: '#328B98'
+                        width: 1.6
+                    text:
+                        family: Source Sans Pro
+                        size: 36
+                        weight: "600"
+                        color: '#173B49'
+                        orient: iso
+                    effects:
+                        cornerRadius: 18
+                        dropShadow:
+                            dx: 0
+                            dy: 8
+                            blur: 8
+                            color: '#18424C25'
+                    faces:
+                        top:
+                            fill:
+                                kind: linearGradient
+                                angle: 135
+                                stops:
+                                    - offset: 0
+                                      color: '#EEFFFF'
+                                    - offset: 1
+                                      color: '#A7D8DE'
+                        left:
+                            fill:
+                                kind: linearGradient
+                                angle: 135
+                                stops:
+                                    - offset: 0
+                                      color: '#235F7588'
+                                    - offset: 1
+                                      color: '#235F7522'
+                            strokes:
+                                - color: '#67DCDD'
+                                  width: 1.4
+                                  opacity: 0.8
+                        right:
+                            fill:
+                                kind: linearGradient
+                                angle: 135
+                                stops:
+                                    - offset: 0
+                                      color: '#399AA8AA'
+                                    - offset: 1
+                                      color: '#235F7533'
+                            strokes:
+                                - color: '#67DCDD'
+                                  width: 1.4
+                                  opacity: 0.8
+                  icon: iso://glyph/shield/173B49
+            - id: snapshot
+              label: Snapshot
+              shape: rectangle
+              geom:
+                w: 250
+                d: 180
+                h: 14
+              offset:
+                wx: -550
+                wy: -340
+                wz: 44
+              style:
+                palette:
+                    top: '#FFB386'
+                    left: '#91583E'
+                    right: '#C18155'
+                stroke:
+                    color: '#328B98'
+                    width: 1.6
+                text:
+                    family: Source Sans Pro
+                    size: 36
+                    weight: "600"
+                    color: '#173B49'
+                    orient: iso
+                effects:
+                    cornerRadius: 18
+                    faceSplit: true
+                    dropShadow:
+                        dx: 0
+                        dy: 8
+                        blur: 8
+                        color: '#18424C25'
+                faces:
+                    top:
+                        fill:
+                            kind: linearGradient
+                            angle: 135
+                            stops:
+                                - offset: 0
+                                  color: '#EEFFFF'
+                                - offset: 1
+                                  color: '#F9C5A6'
+                    left:
+                        fill:
+                            kind: linearGradient
+                            angle: 135
+                            stops:
+                                - offset: 0
+                                  color: '#91583E88'
+                                - offset: 1
+                                  color: '#91583E22'
+                        strokes:
+                            - color: '#FFB386'
+                              width: 1.4
+                              opacity: 0.8
+                    right:
+                        fill:
+                            kind: linearGradient
+                            angle: 135
+                            stops:
+                                - offset: 0
+                                  color: '#C18155AA'
+                                - offset: 1
+                                  color: '#91583E33'
+                        strokes:
+                            - color: '#FFB386'
+                              width: 1.4
+                              opacity: 0.8
+              icon: iso://glyph/layers/173B49
+              stack:
+                count: 3
+                gap: 12
+            - id: sdk
+              label: Agent + SDK
+              shape: rectangle
+              geom:
+                w: 280
+                d: 180
+                h: 45
+              offset:
+                wx: -550
+                wy: 200
+                wz: 44
+              style:
+                palette:
+                    top: '#FFB386'
+                    left: '#91583E'
+                    right: '#C18155'
+                stroke:
+                    color: '#328B98'
+                    width: 1.6
+                text:
+                    family: Source Sans Pro
+                    size: 36
+                    weight: "600"
+                    color: '#173B49'
+                    orient: iso
+                effects:
+                    cornerRadius: 18
+                    faceSplit: true
+                    dropShadow:
+                        dx: 0
+                        dy: 8
+                        blur: 8
+                        color: '#18424C25'
+                faces:
+                    top:
+                        fill:
+                            kind: linearGradient
+                            angle: 135
+                            stops:
+                                - offset: 0
+                                  color: '#EEFFFF'
+                                - offset: 1
+                                  color: '#F9C5A6'
+                    left:
+                        fill:
+                            kind: linearGradient
+                            angle: 135
+                            stops:
+                                - offset: 0
+                                  color: '#91583E88'
+                                - offset: 1
+                                  color: '#91583E22'
+                        strokes:
+                            - color: '#FFB386'
+                              width: 1.4
+                              opacity: 0.8
+                        details:
+                            - kind: inset
+                              x: 0.07
+                              y: 0.32
+                              w: 0.035
+                              h: 0.38
+                              fill: '#FFF5E9'
+                              strokeWidth: 0
+                            - kind: inset
+                              x: 0.16
+                              y: 0.32
+                              w: 0.035
+                              h: 0.38
+                              fill: '#FFF5E9'
+                              strokeWidth: 0
+                            - kind: inset
+                              x: 0.25
+                              y: 0.32
+                              w: 0.035
+                              h: 0.38
+                              fill: '#FFF5E9'
+                              strokeWidth: 0
+                            - kind: inset
+                              x: 0.34
+                              y: 0.32
+                              w: 0.035
+                              h: 0.38
+                              fill: '#FFF5E9'
+                              strokeWidth: 0
+                            - kind: inset
+                              x: 0.43
+                              y: 0.32
+                              w: 0.035
+                              h: 0.38
+                              fill: '#FFF5E9'
+                              strokeWidth: 0
+                    right:
+                        fill:
+                            kind: linearGradient
+                            angle: 135
+                            stops:
+                                - offset: 0
+                                  color: '#C18155AA'
+                                - offset: 1
+                                  color: '#91583E33'
+                        strokes:
+                            - color: '#FFB386'
+                              width: 1.4
+                              opacity: 0.8
+              icon: iso://glyph/agent/173B49
+            - id: preview
+              label: Signed preview
+              shape: rectangle
+              geom:
+                w: 310
+                d: 200
+                h: 45
+              offset:
+                wx: 1000
+                wy: 360
+                wz: 44
+              style:
+                palette:
+                    top: '#FFB386'
+                    left: '#91583E'
+                    right: '#C18155'
+                stroke:
+                    color: '#328B98'
+                    width: 1.6
+                text:
+                    family: Source Sans Pro
+                    size: 36
+                    weight: "600"
+                    color: '#173B49'
+                    orient: iso
+                effects:
+                    cornerRadius: 18
+                    faceSplit: true
+                    dropShadow:
+                        dx: 0
+                        dy: 8
+                        blur: 8
+                        color: '#18424C25'
+                faces:
+                    top:
+                        fill:
+                            kind: linearGradient
+                            angle: 135
+                            stops:
+                                - offset: 0
+                                  color: '#EEFFFF'
+                                - offset: 1
+                                  color: '#F9C5A6'
+                    left:
+                        fill:
+                            kind: linearGradient
+                            angle: 135
+                            stops:
+                                - offset: 0
+                                  color: '#91583E88'
+                                - offset: 1
+                                  color: '#91583E22'
+                        strokes:
+                            - color: '#FFB386'
+                              width: 1.4
+                              opacity: 0.8
+                        details:
+                            - kind: inset
+                              x: 0.07
+                              y: 0.32
+                              w: 0.035
+                              h: 0.38
+                              fill: '#FFF5E9'
+                              strokeWidth: 0
+                            - kind: inset
+                              x: 0.16
+                              y: 0.32
+                              w: 0.035
+                              h: 0.38
+                              fill: '#FFF5E9'
+                              strokeWidth: 0
+                            - kind: inset
+                              x: 0.25
+                              y: 0.32
+                              w: 0.035
+                              h: 0.38
+                              fill: '#FFF5E9'
+                              strokeWidth: 0
+                            - kind: inset
+                              x: 0.34
+                              y: 0.32
+                              w: 0.035
+                              h: 0.38
+                              fill: '#FFF5E9'
+                              strokeWidth: 0
+                            - kind: inset
+                              x: 0.43
+                              y: 0.32
+                              w: 0.035
+                              h: 0.38
+                              fill: '#FFF5E9'
+                              strokeWidth: 0
+                    right:
+                        fill:
+                            kind: linearGradient
+                            angle: 135
+                            stops:
+                                - offset: 0
+                                  color: '#C18155AA'
+                                - offset: 1
+                                  color: '#91583E33'
+                        strokes:
+                            - color: '#FFB386'
+                              width: 1.4
+                              opacity: 0.8
+              icon: iso://glyph/browser/173B49
+            - id: artifacts
+              label: Artifacts
+              shape: rectangle
+              geom:
+                w: 250
+                d: 180
+                h: 35
+              offset:
+                wx: 0
+                wy: 850
+                wz: 44
+              style:
+                palette:
+                    top: '#FFB386'
+                    left: '#91583E'
+                    right: '#C18155'
+                stroke:
+                    color: '#328B98'
+                    width: 1.6
+                text:
+                    family: Source Sans Pro
+                    size: 36
+                    weight: "600"
+                    color: '#173B49'
+                    orient: iso
+                effects:
+                    cornerRadius: 18
+                    faceSplit: true
+                    dropShadow:
+                        dx: 0
+                        dy: 8
+                        blur: 8
+                        color: '#18424C25'
+                faces:
+                    top:
+                        fill:
+                            kind: linearGradient
+                            angle: 135
+                            stops:
+                                - offset: 0
+                                  color: '#EEFFFF'
+                                - offset: 1
+                                  color: '#F9C5A6'
+                    left:
+                        fill:
+                            kind: linearGradient
+                            angle: 135
+                            stops:
+                                - offset: 0
+                                  color: '#91583E88'
+                                - offset: 1
+                                  color: '#91583E22'
+                        strokes:
+                            - color: '#FFB386'
+                              width: 1.4
+                              opacity: 0.8
+                    right:
+                        fill:
+                            kind: linearGradient
+                            angle: 135
+                            stops:
+                                - offset: 0
+                                  color: '#C18155AA'
+                                - offset: 1
+                                  color: '#91583E33'
+                        strokes:
+                            - color: '#FFB386'
+                              width: 1.4
+                              opacity: 0.8
+              icon: iso://glyph/doc/173B49
+        connectors:
+            - from: snapshot
+              to: repo.port-back
+              routing: orthogonal
+              arrow: triangle
+              stroke:
+                color: '#A45D31'
+                width: 3.4
+              label: restore
+              labelFontSize: 32
+              labelFontFamily: Source Sans Pro
+              labelFontWeight: "600"
+              labelBg: '#EAF3F4'
+              labelColor: '#173B49'
+            - from: sdk
+              to: repo.port-left
+              routing: orthogonal
+              arrow: triangle
+              stroke:
+                color: '#A45D31'
+                width: 3.4
+              label: control
+              labelFontSize: 32
+              labelFontFamily: Source Sans Pro
+              labelFontWeight: "600"
+              labelBg: '#EAF3F4'
+              labelColor: '#173B49'
+            - from: repo
+              to: exec
+              routing: orthogonal
+              arrow: triangle
+              stroke:
+                color: '#247A87'
+                width: 3.4
+              label: ""
+              labelFontSize: 32
+              labelFontFamily: Source Sans Pro
+              labelFontWeight: "600"
+              labelBg: '#EAF3F4'
+              labelColor: '#173B49'
+            - from: exec
+              to: app
+              routing: orthogonal
+              arrow: triangle
+              stroke:
+                color: '#247A87'
+                width: 3.4
+              label: ""
+              labelFontSize: 32
+              labelFontFamily: Source Sans Pro
+              labelFontWeight: "600"
+              labelBg: '#EAF3F4'
+              labelColor: '#173B49'
+            - from: repo
+              to: tests
+              routing: orthogonal
+              arrow: triangle
+              stroke:
+                color: '#247A87'
+                width: 3.4
+              label: ""
+              labelFontSize: 32
+              labelFontFamily: Source Sans Pro
+              labelFontWeight: "600"
+              labelBg: '#EAF3F4'
+              labelColor: '#173B49'
+            - from: app
+              to: preview
+              routing: orthogonal
+              arrow: triangle
+              stroke:
+                color: '#A45D31'
+                width: 3.4
+              label: share
+              labelFontSize: 32
+              labelFontFamily: Source Sans Pro
+              labelFontWeight: "600"
+              labelBg: '#EAF3F4'
+              labelColor: '#173B49'
+            - from: tests
+              to: artifacts
+              routing: orthogonal
+              arrow: triangle
+              stroke:
+                color: '#A45D31'
+                width: 3.4
+              label: ""
+              labelFontSize: 32
+              labelFontFamily: Source Sans Pro
+              labelFontWeight: "600"
+              labelBg: '#EAF3F4'
+              labelColor: '#173B49'

@@ -1,0 +1,905 @@
+{
+  "canvas": {
+    "background": "#FFF6E7",
+    "padding": 70,
+    "projection": "iso",
+    "aspectRatio": 1.3
+  },
+  "theme": {
+    "text": {
+      "family": "Source Sans Pro",
+      "size": 36,
+      "weight": "600"
+    }
+  },
+  "nodes": {
+    "scene": {
+      "shape": "composite",
+      "parts": [
+        {
+          "id": "capture",
+          "label": "CAPTURE",
+          "shape": "group",
+          "geom": {
+            "h": 20
+          },
+          "offset": {
+            "wx": -560,
+            "wy": 0
+          },
+          "style": {
+            "palette": {
+              "top": "#FFF9EB",
+              "left": "#D9CDB5",
+              "right": "#EDE0C8"
+            },
+            "stroke": {
+              "color": "#29242B",
+              "width": 3
+            },
+            "text": {
+              "family": "Source Sans Pro",
+              "size": 36,
+              "weight": "600",
+              "color": "#29242B",
+              "orient": "iso"
+            },
+            "effects": {
+              "cornerRadius": 10,
+              "faceSplit": true,
+              "dropShadow": {
+                "dx": 7,
+                "dy": 9,
+                "blur": 0,
+                "color": "#26222A"
+              }
+            },
+            "faces": {
+              "top": {
+                "details": [
+                  {
+                    "kind": "inset",
+                    "x": 0.94,
+                    "y": 0.12,
+                    "w": 0.018,
+                    "h": 0.018,
+                    "fill": "#29242B",
+                    "radius": 0.01
+                  },
+                  {
+                    "kind": "inset",
+                    "x": 0.94,
+                    "y": 0.2,
+                    "w": 0.018,
+                    "h": 0.018,
+                    "fill": "#29242B",
+                    "radius": 0.01
+                  },
+                  {
+                    "kind": "inset",
+                    "x": 0.94,
+                    "y": 0.28,
+                    "w": 0.018,
+                    "h": 0.018,
+                    "fill": "#29242B",
+                    "radius": 0.01
+                  }
+                ]
+              }
+            }
+          },
+          "parts": [
+            {
+              "id": "events",
+              "label": "Events",
+              "shape": "rectangle",
+              "geom": {
+                "w": 250,
+                "d": 180,
+                "h": 45
+              },
+              "offset": {
+                "wx": 0,
+                "wy": 0,
+                "wz": 24
+              },
+              "style": {
+                "palette": {
+                  "top": "#FF917C",
+                  "left": "#C9524A",
+                  "right": "#E97460"
+                },
+                "stroke": {
+                  "color": "#29242B",
+                  "width": 3
+                },
+                "text": {
+                  "family": "Source Sans Pro",
+                  "size": 36,
+                  "weight": "600",
+                  "color": "#29242B",
+                  "orient": "iso"
+                },
+                "effects": {
+                  "cornerRadius": 10,
+                  "faceSplit": true,
+                  "dropShadow": {
+                    "dx": 7,
+                    "dy": 9,
+                    "blur": 0,
+                    "color": "#26222A"
+                  }
+                },
+                "faces": {
+                  "left": {
+                    "details": [
+                      {
+                        "kind": "inset",
+                        "x": 0.07,
+                        "y": 0.32,
+                        "w": 0.035,
+                        "h": 0.38,
+                        "fill": "#29242B",
+                        "strokeWidth": 0
+                      },
+                      {
+                        "kind": "inset",
+                        "x": 0.16,
+                        "y": 0.32,
+                        "w": 0.035,
+                        "h": 0.38,
+                        "fill": "#29242B",
+                        "strokeWidth": 0
+                      },
+                      {
+                        "kind": "inset",
+                        "x": 0.25,
+                        "y": 0.32,
+                        "w": 0.035,
+                        "h": 0.38,
+                        "fill": "#29242B",
+                        "strokeWidth": 0
+                      },
+                      {
+                        "kind": "inset",
+                        "x": 0.34,
+                        "y": 0.32,
+                        "w": 0.035,
+                        "h": 0.38,
+                        "fill": "#29242B",
+                        "strokeWidth": 0
+                      },
+                      {
+                        "kind": "inset",
+                        "x": 0.43,
+                        "y": 0.32,
+                        "w": 0.035,
+                        "h": 0.38,
+                        "fill": "#29242B",
+                        "strokeWidth": 0
+                      }
+                    ]
+                  }
+                }
+              },
+              "icon": "iso://glyph/bolt/29242B"
+            },
+            {
+              "id": "replay",
+              "label": "Replay",
+              "shape": "rectangle",
+              "geom": {
+                "w": 250,
+                "d": 180,
+                "h": 45
+              },
+              "offset": {
+                "wx": 0,
+                "wy": 300,
+                "wz": 24
+              },
+              "style": {
+                "palette": {
+                  "top": "#FF917C",
+                  "left": "#C9524A",
+                  "right": "#E97460"
+                },
+                "stroke": {
+                  "color": "#29242B",
+                  "width": 3
+                },
+                "text": {
+                  "family": "Source Sans Pro",
+                  "size": 36,
+                  "weight": "600",
+                  "color": "#29242B",
+                  "orient": "iso"
+                },
+                "effects": {
+                  "cornerRadius": 10,
+                  "faceSplit": true,
+                  "dropShadow": {
+                    "dx": 7,
+                    "dy": 9,
+                    "blur": 0,
+                    "color": "#26222A"
+                  }
+                },
+                "faces": {
+                  "left": {
+                    "details": [
+                      {
+                        "kind": "inset",
+                        "x": 0.07,
+                        "y": 0.32,
+                        "w": 0.035,
+                        "h": 0.38,
+                        "fill": "#29242B",
+                        "strokeWidth": 0
+                      },
+                      {
+                        "kind": "inset",
+                        "x": 0.16,
+                        "y": 0.32,
+                        "w": 0.035,
+                        "h": 0.38,
+                        "fill": "#29242B",
+                        "strokeWidth": 0
+                      },
+                      {
+                        "kind": "inset",
+                        "x": 0.25,
+                        "y": 0.32,
+                        "w": 0.035,
+                        "h": 0.38,
+                        "fill": "#29242B",
+                        "strokeWidth": 0
+                      },
+                      {
+                        "kind": "inset",
+                        "x": 0.34,
+                        "y": 0.32,
+                        "w": 0.035,
+                        "h": 0.38,
+                        "fill": "#29242B",
+                        "strokeWidth": 0
+                      },
+                      {
+                        "kind": "inset",
+                        "x": 0.43,
+                        "y": 0.32,
+                        "w": 0.035,
+                        "h": 0.38,
+                        "fill": "#29242B",
+                        "strokeWidth": 0
+                      }
+                    ]
+                  }
+                }
+              },
+              "icon": "iso://glyph/browser/29242B"
+            }
+          ]
+        },
+        {
+          "id": "pipeline",
+          "label": "EVENT PIPELINE",
+          "shape": "group",
+          "geom": {
+            "h": 20
+          },
+          "offset": {
+            "wx": 0,
+            "wy": 0
+          },
+          "style": {
+            "palette": {
+              "top": "#FFE36A",
+              "left": "#C6A02F",
+              "right": "#F0CA4C"
+            },
+            "stroke": {
+              "color": "#29242B",
+              "width": 3
+            },
+            "text": {
+              "family": "Source Sans Pro",
+              "size": 36,
+              "weight": "600",
+              "color": "#29242B",
+              "orient": "iso"
+            },
+            "effects": {
+              "cornerRadius": 10,
+              "faceSplit": true,
+              "dropShadow": {
+                "dx": 7,
+                "dy": 9,
+                "blur": 0,
+                "color": "#26222A"
+              }
+            },
+            "faces": {
+              "top": {
+                "details": [
+                  {
+                    "kind": "inset",
+                    "x": 0.94,
+                    "y": 0.12,
+                    "w": 0.018,
+                    "h": 0.018,
+                    "fill": "#29242B",
+                    "radius": 0.01
+                  },
+                  {
+                    "kind": "inset",
+                    "x": 0.94,
+                    "y": 0.2,
+                    "w": 0.018,
+                    "h": 0.018,
+                    "fill": "#29242B",
+                    "radius": 0.01
+                  },
+                  {
+                    "kind": "inset",
+                    "x": 0.94,
+                    "y": 0.28,
+                    "w": 0.018,
+                    "h": 0.018,
+                    "fill": "#29242B",
+                    "radius": 0.01
+                  }
+                ]
+              }
+            }
+          },
+          "parts": [
+            {
+              "id": "kafka",
+              "label": "Kafka",
+              "shape": "rectangle",
+              "geom": {
+                "w": 250,
+                "d": 180,
+                "h": 75
+              },
+              "offset": {
+                "wx": 0,
+                "wy": 0,
+                "wz": 24
+              },
+              "style": {
+                "palette": {
+                  "top": "#FFE36A",
+                  "left": "#C6A02F",
+                  "right": "#F0CA4C"
+                },
+                "stroke": {
+                  "color": "#29242B",
+                  "width": 3
+                },
+                "text": {
+                  "family": "Source Sans Pro",
+                  "size": 36,
+                  "weight": "600",
+                  "color": "#29242B",
+                  "orient": "iso"
+                },
+                "effects": {
+                  "cornerRadius": 10,
+                  "faceSplit": true,
+                  "dropShadow": {
+                    "dx": 7,
+                    "dy": 9,
+                    "blur": 0,
+                    "color": "#26222A"
+                  }
+                }
+              },
+              "icon": "iso://glyph/queue/29242B"
+            },
+            {
+              "id": "cdp",
+              "label": "Processing",
+              "shape": "hexprism",
+              "geom": {
+                "w": 280,
+                "d": 280,
+                "h": 85
+              },
+              "offset": {
+                "wx": 0,
+                "wy": 300,
+                "wz": 24
+              },
+              "style": {
+                "palette": {
+                  "top": "#FFE36A",
+                  "left": "#C6A02F",
+                  "right": "#F0CA4C"
+                },
+                "stroke": {
+                  "color": "#29242B",
+                  "width": 3
+                },
+                "text": {
+                  "family": "Source Sans Pro",
+                  "size": 36,
+                  "weight": "600",
+                  "color": "#29242B",
+                  "orient": "iso"
+                },
+                "effects": {
+                  "cornerRadius": 10,
+                  "dropShadow": {
+                    "dx": 7,
+                    "dy": 9,
+                    "blur": 0,
+                    "color": "#26222A"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "data",
+          "label": "STORAGE",
+          "shape": "group",
+          "geom": {
+            "h": 20
+          },
+          "offset": {
+            "wx": 570,
+            "wy": 0
+          },
+          "style": {
+            "palette": {
+              "top": "#FFF9EB",
+              "left": "#D9CDB5",
+              "right": "#EDE0C8"
+            },
+            "stroke": {
+              "color": "#29242B",
+              "width": 3
+            },
+            "text": {
+              "family": "Source Sans Pro",
+              "size": 36,
+              "weight": "600",
+              "color": "#29242B",
+              "orient": "iso"
+            },
+            "effects": {
+              "cornerRadius": 10,
+              "faceSplit": true,
+              "dropShadow": {
+                "dx": 7,
+                "dy": 9,
+                "blur": 0,
+                "color": "#26222A"
+              }
+            },
+            "faces": {
+              "top": {
+                "details": [
+                  {
+                    "kind": "inset",
+                    "x": 0.94,
+                    "y": 0.12,
+                    "w": 0.018,
+                    "h": 0.018,
+                    "fill": "#29242B",
+                    "radius": 0.01
+                  },
+                  {
+                    "kind": "inset",
+                    "x": 0.94,
+                    "y": 0.2,
+                    "w": 0.018,
+                    "h": 0.018,
+                    "fill": "#29242B",
+                    "radius": 0.01
+                  },
+                  {
+                    "kind": "inset",
+                    "x": 0.94,
+                    "y": 0.28,
+                    "w": 0.018,
+                    "h": 0.018,
+                    "fill": "#29242B",
+                    "radius": 0.01
+                  }
+                ]
+              }
+            }
+          },
+          "parts": [
+            {
+              "id": "warehouse",
+              "label": "ClickHouse",
+              "shape": "cylinder",
+              "geom": {
+                "w": 320,
+                "d": 300,
+                "h": 100
+              },
+              "offset": {
+                "wx": 0,
+                "wy": 0,
+                "wz": 24
+              },
+              "style": {
+                "palette": {
+                  "top": "#C6B4F6",
+                  "left": "#8974B8",
+                  "right": "#AD97DB"
+                },
+                "stroke": {
+                  "color": "#29242B",
+                  "width": 3
+                },
+                "text": {
+                  "family": "Source Sans Pro",
+                  "size": 32,
+                  "weight": "600",
+                  "color": "#29242B",
+                  "orient": "iso"
+                },
+                "effects": {
+                  "cornerRadius": 10,
+                  "dropShadow": {
+                    "dx": 7,
+                    "dy": 9,
+                    "blur": 0,
+                    "color": "#26222A"
+                  }
+                }
+              }
+            },
+            {
+              "id": "blob",
+              "label": "Replay blobs",
+              "shape": "rectangle",
+              "geom": {
+                "w": 250,
+                "d": 180,
+                "h": 16
+              },
+              "offset": {
+                "wx": 0,
+                "wy": 300,
+                "wz": 24
+              },
+              "style": {
+                "palette": {
+                  "top": "#C6B4F6",
+                  "left": "#8974B8",
+                  "right": "#AD97DB"
+                },
+                "stroke": {
+                  "color": "#29242B",
+                  "width": 3
+                },
+                "text": {
+                  "family": "Source Sans Pro",
+                  "size": 36,
+                  "weight": "600",
+                  "color": "#29242B",
+                  "orient": "iso"
+                },
+                "effects": {
+                  "cornerRadius": 10,
+                  "faceSplit": true,
+                  "dropShadow": {
+                    "dx": 7,
+                    "dy": 9,
+                    "blur": 0,
+                    "color": "#26222A"
+                  }
+                }
+              },
+              "stack": {
+                "count": 3,
+                "gap": 12
+              }
+            }
+          ]
+        },
+        {
+          "id": "flags",
+          "label": "FEATURE FLAGS",
+          "shape": "group",
+          "geom": {
+            "h": 20
+          },
+          "offset": {
+            "wx": 0,
+            "wy": 860
+          },
+          "style": {
+            "palette": {
+              "top": "#FFF9EB",
+              "left": "#D9CDB5",
+              "right": "#EDE0C8"
+            },
+            "stroke": {
+              "color": "#29242B",
+              "width": 3
+            },
+            "text": {
+              "family": "Source Sans Pro",
+              "size": 36,
+              "weight": "600",
+              "color": "#29242B",
+              "orient": "iso"
+            },
+            "effects": {
+              "cornerRadius": 10,
+              "faceSplit": true,
+              "dropShadow": {
+                "dx": 7,
+                "dy": 9,
+                "blur": 0,
+                "color": "#26222A"
+              }
+            },
+            "faces": {
+              "top": {
+                "details": [
+                  {
+                    "kind": "inset",
+                    "x": 0.94,
+                    "y": 0.12,
+                    "w": 0.018,
+                    "h": 0.018,
+                    "fill": "#29242B",
+                    "radius": 0.01
+                  },
+                  {
+                    "kind": "inset",
+                    "x": 0.94,
+                    "y": 0.2,
+                    "w": 0.018,
+                    "h": 0.018,
+                    "fill": "#29242B",
+                    "radius": 0.01
+                  },
+                  {
+                    "kind": "inset",
+                    "x": 0.94,
+                    "y": 0.28,
+                    "w": 0.018,
+                    "h": 0.018,
+                    "fill": "#29242B",
+                    "radius": 0.01
+                  }
+                ]
+              }
+            }
+          },
+          "parts": [
+            {
+              "id": "evaluate",
+              "label": "Evaluate",
+              "shape": "rectangle",
+              "geom": {
+                "w": 250,
+                "d": 180,
+                "h": 45
+              },
+              "offset": {
+                "wx": 0,
+                "wy": 0,
+                "wz": 24
+              },
+              "style": {
+                "palette": {
+                  "top": "#FF917C",
+                  "left": "#C9524A",
+                  "right": "#E97460"
+                },
+                "stroke": {
+                  "color": "#29242B",
+                  "width": 3
+                },
+                "text": {
+                  "family": "Source Sans Pro",
+                  "size": 36,
+                  "weight": "600",
+                  "color": "#29242B",
+                  "orient": "iso"
+                },
+                "effects": {
+                  "cornerRadius": 10,
+                  "faceSplit": true,
+                  "dropShadow": {
+                    "dx": 7,
+                    "dy": 9,
+                    "blur": 0,
+                    "color": "#26222A"
+                  }
+                },
+                "faces": {
+                  "left": {
+                    "details": [
+                      {
+                        "kind": "inset",
+                        "x": 0.07,
+                        "y": 0.32,
+                        "w": 0.035,
+                        "h": 0.38,
+                        "fill": "#29242B",
+                        "strokeWidth": 0
+                      },
+                      {
+                        "kind": "inset",
+                        "x": 0.16,
+                        "y": 0.32,
+                        "w": 0.035,
+                        "h": 0.38,
+                        "fill": "#29242B",
+                        "strokeWidth": 0
+                      },
+                      {
+                        "kind": "inset",
+                        "x": 0.25,
+                        "y": 0.32,
+                        "w": 0.035,
+                        "h": 0.38,
+                        "fill": "#29242B",
+                        "strokeWidth": 0
+                      },
+                      {
+                        "kind": "inset",
+                        "x": 0.34,
+                        "y": 0.32,
+                        "w": 0.035,
+                        "h": 0.38,
+                        "fill": "#29242B",
+                        "strokeWidth": 0
+                      },
+                      {
+                        "kind": "inset",
+                        "x": 0.43,
+                        "y": 0.32,
+                        "w": 0.035,
+                        "h": 0.38,
+                        "fill": "#29242B",
+                        "strokeWidth": 0
+                      }
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "id": "postgres",
+              "label": "Postgres",
+              "shape": "cylinder",
+              "geom": {
+                "w": 250,
+                "d": 180,
+                "h": 85
+              },
+              "offset": {
+                "wx": 570,
+                "wy": 0,
+                "wz": 24
+              },
+              "style": {
+                "palette": {
+                  "top": "#C6B4F6",
+                  "left": "#8974B8",
+                  "right": "#AD97DB"
+                },
+                "stroke": {
+                  "color": "#29242B",
+                  "width": 3
+                },
+                "text": {
+                  "family": "Source Sans Pro",
+                  "size": 36,
+                  "weight": "600",
+                  "color": "#29242B",
+                  "orient": "iso"
+                },
+                "effects": {
+                  "cornerRadius": 10,
+                  "dropShadow": {
+                    "dx": 7,
+                    "dy": 9,
+                    "blur": 0,
+                    "color": "#26222A"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "connectors": [
+        {
+          "from": "events",
+          "to": "kafka",
+          "routing": "orthogonal",
+          "arrow": "triangle",
+          "stroke": {
+            "color": "#A77D12",
+            "width": 3.4
+          },
+          "label": "",
+          "labelFontSize": 32,
+          "labelFontFamily": "Source Sans Pro",
+          "labelFontWeight": "600",
+          "labelBg": "#FFF6E7",
+          "labelColor": "#272123"
+        },
+        {
+          "from": "kafka",
+          "to": "cdp",
+          "routing": "orthogonal",
+          "arrow": "triangle",
+          "stroke": {
+            "color": "#A77D12",
+            "width": 3.4
+          },
+          "label": "",
+          "labelFontSize": 32,
+          "labelFontFamily": "Source Sans Pro",
+          "labelFontWeight": "600",
+          "labelBg": "#FFF6E7",
+          "labelColor": "#272123"
+        },
+        {
+          "from": "cdp",
+          "to": "warehouse",
+          "routing": "orthogonal",
+          "arrow": "triangle",
+          "stroke": {
+            "color": "#7952A1",
+            "width": 3.4
+          },
+          "label": "events",
+          "labelFontSize": 32,
+          "labelFontFamily": "Source Sans Pro",
+          "labelFontWeight": "600",
+          "labelBg": "#FFF6E7",
+          "labelColor": "#272123"
+        },
+        {
+          "from": "replay",
+          "to": "blob",
+          "routing": "orthogonal",
+          "arrow": "triangle",
+          "stroke": {
+            "color": "#CF6151",
+            "width": 3.4
+          },
+          "label": "replay",
+          "labelFontSize": 32,
+          "labelFontFamily": "Source Sans Pro",
+          "labelFontWeight": "600",
+          "labelBg": "#FFF6E7",
+          "labelColor": "#272123"
+        },
+        {
+          "from": "evaluate",
+          "to": "postgres",
+          "routing": "orthogonal",
+          "arrow": "triangle",
+          "stroke": {
+            "color": "#7952A1",
+            "width": 3.4
+          },
+          "label": "read",
+          "labelFontSize": 32,
+          "labelFontFamily": "Source Sans Pro",
+          "labelFontWeight": "600",
+          "labelBg": "#FFF6E7",
+          "labelColor": "#272123"
+        }
+      ]
+    }
+  }
+}

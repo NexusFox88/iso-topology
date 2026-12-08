@@ -1,0 +1,1543 @@
+{
+  "canvas": {
+    "background": "#0C1427",
+    "padding": 70,
+    "projection": "iso",
+    "aspectRatio": 1.25
+  },
+  "theme": {
+    "text": {
+      "family": "Source Sans Pro",
+      "size": 36,
+      "weight": "600"
+    }
+  },
+  "nodes": {
+    "scene": {
+      "shape": "composite",
+      "parts": [
+        {
+          "id": "host",
+          "label": "YOUR APPLICATION",
+          "shape": "group",
+          "geom": {
+            "h": 20
+          },
+          "offset": {
+            "wx": 0,
+            "wy": 0
+          },
+          "style": {
+            "palette": {
+              "top": "#91C8FF",
+              "left": "#234EAF",
+              "right": "#4C87DF"
+            },
+            "stroke": {
+              "color": "#91C8FF",
+              "width": 1.6
+            },
+            "text": {
+              "family": "Source Sans Pro",
+              "size": 36,
+              "weight": "600",
+              "color": "#F0F7FF",
+              "orient": "iso"
+            },
+            "effects": {
+              "cornerRadius": 18,
+              "faceSplit": true,
+              "dropShadow": {
+                "dx": 0,
+                "dy": 16,
+                "blur": 20,
+                "color": "#00000040"
+              },
+              "backglow": {
+                "color": "#91C8FF",
+                "radius": 35,
+                "opacity": 0.12
+              }
+            },
+            "faces": {
+              "top": {
+                "fill": {
+                  "kind": "linearGradient",
+                  "angle": 135,
+                  "stops": [
+                    {
+                      "offset": 0,
+                      "color": "#91C8FF35"
+                    },
+                    {
+                      "offset": 1,
+                      "color": "#4C87DF18"
+                    }
+                  ]
+                },
+                "strokes": [
+                  {
+                    "color": "#91C8FF",
+                    "width": 1.4,
+                    "opacity": 0.8
+                  }
+                ],
+                "details": [
+                  {
+                    "kind": "inset",
+                    "x": 0.94,
+                    "y": 0.12,
+                    "w": 0.018,
+                    "h": 0.018,
+                    "fill": "#F0F7FF",
+                    "radius": 0.01
+                  },
+                  {
+                    "kind": "inset",
+                    "x": 0.94,
+                    "y": 0.2,
+                    "w": 0.018,
+                    "h": 0.018,
+                    "fill": "#F0F7FF",
+                    "radius": 0.01
+                  },
+                  {
+                    "kind": "inset",
+                    "x": 0.94,
+                    "y": 0.28,
+                    "w": 0.018,
+                    "h": 0.018,
+                    "fill": "#F0F7FF",
+                    "radius": 0.01
+                  }
+                ]
+              },
+              "left": {
+                "fill": {
+                  "kind": "linearGradient",
+                  "angle": 135,
+                  "stops": [
+                    {
+                      "offset": 0,
+                      "color": "#234EAF88"
+                    },
+                    {
+                      "offset": 1,
+                      "color": "#234EAF22"
+                    }
+                  ]
+                },
+                "strokes": [
+                  {
+                    "color": "#91C8FF",
+                    "width": 1.4,
+                    "opacity": 0.8
+                  }
+                ]
+              },
+              "right": {
+                "fill": {
+                  "kind": "linearGradient",
+                  "angle": 135,
+                  "stops": [
+                    {
+                      "offset": 0,
+                      "color": "#4C87DFAA"
+                    },
+                    {
+                      "offset": 1,
+                      "color": "#234EAF33"
+                    }
+                  ]
+                },
+                "strokes": [
+                  {
+                    "color": "#91C8FF",
+                    "width": 1.4,
+                    "opacity": 0.8
+                  }
+                ]
+              }
+            }
+          },
+          "parts": [
+            {
+              "id": "orchestrator",
+              "label": "Orchestrator",
+              "shape": "rectangle",
+              "geom": {
+                "w": 300,
+                "d": 180,
+                "h": 45
+              },
+              "offset": {
+                "wx": 0,
+                "wy": 0,
+                "wz": 24
+              },
+              "style": {
+                "palette": {
+                  "top": "#91C8FF",
+                  "left": "#234EAF",
+                  "right": "#4C87DF"
+                },
+                "stroke": {
+                  "color": "#91C8FF",
+                  "width": 1.6
+                },
+                "text": {
+                  "family": "Source Sans Pro",
+                  "size": 36,
+                  "weight": "600",
+                  "color": "#F0F7FF",
+                  "orient": "iso"
+                },
+                "effects": {
+                  "cornerRadius": 18,
+                  "faceSplit": true,
+                  "dropShadow": {
+                    "dx": 0,
+                    "dy": 16,
+                    "blur": 20,
+                    "color": "#00000040"
+                  },
+                  "backglow": {
+                    "color": "#91C8FF",
+                    "radius": 35,
+                    "opacity": 0.12
+                  }
+                },
+                "faces": {
+                  "top": {
+                    "fill": {
+                      "kind": "linearGradient",
+                      "angle": 135,
+                      "stops": [
+                        {
+                          "offset": 0,
+                          "color": "#91C8FFD0"
+                        },
+                        {
+                          "offset": 1,
+                          "color": "#4C87DF66"
+                        }
+                      ]
+                    },
+                    "strokes": [
+                      {
+                        "color": "#91C8FF",
+                        "width": 1.4,
+                        "opacity": 0.8
+                      }
+                    ]
+                  },
+                  "left": {
+                    "fill": {
+                      "kind": "linearGradient",
+                      "angle": 135,
+                      "stops": [
+                        {
+                          "offset": 0,
+                          "color": "#234EAF88"
+                        },
+                        {
+                          "offset": 1,
+                          "color": "#234EAF22"
+                        }
+                      ]
+                    },
+                    "strokes": [
+                      {
+                        "color": "#91C8FF",
+                        "width": 1.4,
+                        "opacity": 0.8
+                      }
+                    ],
+                    "details": [
+                      {
+                        "kind": "inset",
+                        "x": 0.07,
+                        "y": 0.32,
+                        "w": 0.035,
+                        "h": 0.38,
+                        "fill": "#F0F7FF",
+                        "strokeWidth": 0
+                      },
+                      {
+                        "kind": "inset",
+                        "x": 0.16,
+                        "y": 0.32,
+                        "w": 0.035,
+                        "h": 0.38,
+                        "fill": "#F0F7FF",
+                        "strokeWidth": 0
+                      },
+                      {
+                        "kind": "inset",
+                        "x": 0.25,
+                        "y": 0.32,
+                        "w": 0.035,
+                        "h": 0.38,
+                        "fill": "#F0F7FF",
+                        "strokeWidth": 0
+                      },
+                      {
+                        "kind": "inset",
+                        "x": 0.34,
+                        "y": 0.32,
+                        "w": 0.035,
+                        "h": 0.38,
+                        "fill": "#F0F7FF",
+                        "strokeWidth": 0
+                      },
+                      {
+                        "kind": "inset",
+                        "x": 0.43,
+                        "y": 0.32,
+                        "w": 0.035,
+                        "h": 0.38,
+                        "fill": "#F0F7FF",
+                        "strokeWidth": 0
+                      }
+                    ]
+                  },
+                  "right": {
+                    "fill": {
+                      "kind": "linearGradient",
+                      "angle": 135,
+                      "stops": [
+                        {
+                          "offset": 0,
+                          "color": "#4C87DFAA"
+                        },
+                        {
+                          "offset": 1,
+                          "color": "#234EAF33"
+                        }
+                      ]
+                    },
+                    "strokes": [
+                      {
+                        "color": "#91C8FF",
+                        "width": 1.4,
+                        "opacity": 0.8
+                      }
+                    ]
+                  }
+                }
+              },
+              "icon": "iso://glyph/gear/F0F7FF"
+            },
+            {
+              "id": "messages",
+              "label": "Messages",
+              "shape": "rectangle",
+              "geom": {
+                "w": 300,
+                "d": 180,
+                "h": 16
+              },
+              "offset": {
+                "wx": 0,
+                "wy": 340,
+                "wz": 24
+              },
+              "style": {
+                "palette": {
+                  "top": "#91C8FF",
+                  "left": "#234EAF",
+                  "right": "#4C87DF"
+                },
+                "stroke": {
+                  "color": "#91C8FF",
+                  "width": 1.6
+                },
+                "text": {
+                  "family": "Source Sans Pro",
+                  "size": 36,
+                  "weight": "600",
+                  "color": "#F0F7FF",
+                  "orient": "iso"
+                },
+                "effects": {
+                  "cornerRadius": 18,
+                  "faceSplit": true,
+                  "dropShadow": {
+                    "dx": 0,
+                    "dy": 16,
+                    "blur": 20,
+                    "color": "#00000040"
+                  },
+                  "backglow": {
+                    "color": "#91C8FF",
+                    "radius": 35,
+                    "opacity": 0.12
+                  }
+                },
+                "faces": {
+                  "top": {
+                    "fill": {
+                      "kind": "linearGradient",
+                      "angle": 135,
+                      "stops": [
+                        {
+                          "offset": 0,
+                          "color": "#234EAF"
+                        },
+                        {
+                          "offset": 1,
+                          "color": "#4C87DF"
+                        }
+                      ]
+                    },
+                    "strokes": [
+                      {
+                        "color": "#91C8FF",
+                        "width": 1.4,
+                        "opacity": 0.8
+                      }
+                    ]
+                  },
+                  "left": {
+                    "fill": {
+                      "kind": "linearGradient",
+                      "angle": 135,
+                      "stops": [
+                        {
+                          "offset": 0,
+                          "color": "#234EAF88"
+                        },
+                        {
+                          "offset": 1,
+                          "color": "#234EAF22"
+                        }
+                      ]
+                    },
+                    "strokes": [
+                      {
+                        "color": "#91C8FF",
+                        "width": 1.4,
+                        "opacity": 0.8
+                      }
+                    ]
+                  },
+                  "right": {
+                    "fill": {
+                      "kind": "linearGradient",
+                      "angle": 135,
+                      "stops": [
+                        {
+                          "offset": 0,
+                          "color": "#4C87DFAA"
+                        },
+                        {
+                          "offset": 1,
+                          "color": "#234EAF33"
+                        }
+                      ]
+                    },
+                    "strokes": [
+                      {
+                        "color": "#91C8FF",
+                        "width": 1.4,
+                        "opacity": 0.8
+                      }
+                    ]
+                  }
+                }
+              },
+              "icon": "iso://glyph/chat/F0F7FF",
+              "stack": {
+                "count": 3,
+                "gap": 12
+              }
+            }
+          ]
+        },
+        {
+          "id": "api",
+          "label": "DEEPSEEK API",
+          "shape": "group",
+          "geom": {
+            "h": 20
+          },
+          "offset": {
+            "wx": 650,
+            "wy": -180
+          },
+          "style": {
+            "palette": {
+              "top": "#91C8FF",
+              "left": "#234EAF",
+              "right": "#4C87DF"
+            },
+            "stroke": {
+              "color": "#91C8FF",
+              "width": 1.6
+            },
+            "text": {
+              "family": "Source Sans Pro",
+              "size": 36,
+              "weight": "600",
+              "color": "#F0F7FF",
+              "orient": "iso"
+            },
+            "effects": {
+              "cornerRadius": 18,
+              "faceSplit": true,
+              "dropShadow": {
+                "dx": 0,
+                "dy": 16,
+                "blur": 20,
+                "color": "#00000040"
+              },
+              "backglow": {
+                "color": "#91C8FF",
+                "radius": 35,
+                "opacity": 0.12
+              }
+            },
+            "faces": {
+              "top": {
+                "fill": {
+                  "kind": "linearGradient",
+                  "angle": 135,
+                  "stops": [
+                    {
+                      "offset": 0,
+                      "color": "#91C8FF35"
+                    },
+                    {
+                      "offset": 1,
+                      "color": "#4C87DF18"
+                    }
+                  ]
+                },
+                "strokes": [
+                  {
+                    "color": "#91C8FF",
+                    "width": 1.4,
+                    "opacity": 0.8
+                  }
+                ],
+                "details": [
+                  {
+                    "kind": "inset",
+                    "x": 0.94,
+                    "y": 0.12,
+                    "w": 0.018,
+                    "h": 0.018,
+                    "fill": "#F0F7FF",
+                    "radius": 0.01
+                  },
+                  {
+                    "kind": "inset",
+                    "x": 0.94,
+                    "y": 0.2,
+                    "w": 0.018,
+                    "h": 0.018,
+                    "fill": "#F0F7FF",
+                    "radius": 0.01
+                  },
+                  {
+                    "kind": "inset",
+                    "x": 0.94,
+                    "y": 0.28,
+                    "w": 0.018,
+                    "h": 0.018,
+                    "fill": "#F0F7FF",
+                    "radius": 0.01
+                  }
+                ]
+              },
+              "left": {
+                "fill": {
+                  "kind": "linearGradient",
+                  "angle": 135,
+                  "stops": [
+                    {
+                      "offset": 0,
+                      "color": "#234EAF88"
+                    },
+                    {
+                      "offset": 1,
+                      "color": "#234EAF22"
+                    }
+                  ]
+                },
+                "strokes": [
+                  {
+                    "color": "#91C8FF",
+                    "width": 1.4,
+                    "opacity": 0.8
+                  }
+                ]
+              },
+              "right": {
+                "fill": {
+                  "kind": "linearGradient",
+                  "angle": 135,
+                  "stops": [
+                    {
+                      "offset": 0,
+                      "color": "#4C87DFAA"
+                    },
+                    {
+                      "offset": 1,
+                      "color": "#234EAF33"
+                    }
+                  ]
+                },
+                "strokes": [
+                  {
+                    "color": "#91C8FF",
+                    "width": 1.4,
+                    "opacity": 0.8
+                  }
+                ]
+              }
+            }
+          },
+          "parts": [
+            {
+              "id": "model",
+              "label": "Model",
+              "shape": "hexprism",
+              "geom": {
+                "w": 280,
+                "d": 280,
+                "h": 85
+              },
+              "offset": {
+                "wx": 0,
+                "wy": 0,
+                "wz": 24
+              },
+              "style": {
+                "palette": {
+                  "top": "#91C8FF",
+                  "left": "#234EAF",
+                  "right": "#4C87DF"
+                },
+                "stroke": {
+                  "color": "#91C8FF",
+                  "width": 1.6
+                },
+                "text": {
+                  "family": "Source Sans Pro",
+                  "size": 36,
+                  "weight": "600",
+                  "color": "#F0F7FF",
+                  "orient": "iso"
+                },
+                "effects": {
+                  "cornerRadius": 18,
+                  "dropShadow": {
+                    "dx": 0,
+                    "dy": 16,
+                    "blur": 20,
+                    "color": "#00000040"
+                  },
+                  "backglow": {
+                    "color": "#91C8FF",
+                    "radius": 35,
+                    "opacity": 0.12
+                  }
+                },
+                "faces": {
+                  "top": {
+                    "fill": {
+                      "kind": "linearGradient",
+                      "angle": 135,
+                      "stops": [
+                        {
+                          "offset": 0,
+                          "color": "#91C8FFD0"
+                        },
+                        {
+                          "offset": 1,
+                          "color": "#4C87DF66"
+                        }
+                      ]
+                    },
+                    "strokes": [
+                      {
+                        "color": "#91C8FF",
+                        "width": 1.4,
+                        "opacity": 0.8
+                      }
+                    ]
+                  },
+                  "left": {
+                    "fill": {
+                      "kind": "linearGradient",
+                      "angle": 135,
+                      "stops": [
+                        {
+                          "offset": 0,
+                          "color": "#234EAF88"
+                        },
+                        {
+                          "offset": 1,
+                          "color": "#234EAF22"
+                        }
+                      ]
+                    },
+                    "strokes": [
+                      {
+                        "color": "#91C8FF",
+                        "width": 1.4,
+                        "opacity": 0.8
+                      }
+                    ]
+                  },
+                  "right": {
+                    "fill": {
+                      "kind": "linearGradient",
+                      "angle": 135,
+                      "stops": [
+                        {
+                          "offset": 0,
+                          "color": "#4C87DFAA"
+                        },
+                        {
+                          "offset": 1,
+                          "color": "#234EAF33"
+                        }
+                      ]
+                    },
+                    "strokes": [
+                      {
+                        "color": "#91C8FF",
+                        "width": 1.4,
+                        "opacity": 0.8
+                      }
+                    ]
+                  }
+                }
+              },
+              "icon": "iso://glyph/agent/F0F7FF"
+            },
+            {
+              "id": "response",
+              "label": "Tool call / reply",
+              "shape": "rectangle",
+              "geom": {
+                "w": 330,
+                "d": 180,
+                "h": 28
+              },
+              "offset": {
+                "wx": 0,
+                "wy": 360,
+                "wz": 24
+              },
+              "style": {
+                "palette": {
+                  "top": "#91C8FF",
+                  "left": "#234EAF",
+                  "right": "#4C87DF"
+                },
+                "stroke": {
+                  "color": "#91C8FF",
+                  "width": 1.6
+                },
+                "text": {
+                  "family": "Source Sans Pro",
+                  "size": 36,
+                  "weight": "600",
+                  "color": "#F0F7FF",
+                  "orient": "iso"
+                },
+                "effects": {
+                  "cornerRadius": 18,
+                  "faceSplit": true,
+                  "dropShadow": {
+                    "dx": 0,
+                    "dy": 16,
+                    "blur": 20,
+                    "color": "#00000040"
+                  },
+                  "backglow": {
+                    "color": "#91C8FF",
+                    "radius": 35,
+                    "opacity": 0.12
+                  }
+                },
+                "faces": {
+                  "top": {
+                    "fill": {
+                      "kind": "linearGradient",
+                      "angle": 135,
+                      "stops": [
+                        {
+                          "offset": 0,
+                          "color": "#91C8FFD0"
+                        },
+                        {
+                          "offset": 1,
+                          "color": "#4C87DF66"
+                        }
+                      ]
+                    },
+                    "strokes": [
+                      {
+                        "color": "#91C8FF",
+                        "width": 1.4,
+                        "opacity": 0.8
+                      }
+                    ]
+                  },
+                  "left": {
+                    "fill": {
+                      "kind": "linearGradient",
+                      "angle": 135,
+                      "stops": [
+                        {
+                          "offset": 0,
+                          "color": "#234EAF88"
+                        },
+                        {
+                          "offset": 1,
+                          "color": "#234EAF22"
+                        }
+                      ]
+                    },
+                    "strokes": [
+                      {
+                        "color": "#91C8FF",
+                        "width": 1.4,
+                        "opacity": 0.8
+                      }
+                    ]
+                  },
+                  "right": {
+                    "fill": {
+                      "kind": "linearGradient",
+                      "angle": 135,
+                      "stops": [
+                        {
+                          "offset": 0,
+                          "color": "#4C87DFAA"
+                        },
+                        {
+                          "offset": 1,
+                          "color": "#234EAF33"
+                        }
+                      ]
+                    },
+                    "strokes": [
+                      {
+                        "color": "#91C8FF",
+                        "width": 1.4,
+                        "opacity": 0.8
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "tools",
+          "label": "HOST-EXECUTED TOOLS",
+          "shape": "group",
+          "geom": {
+            "h": 20
+          },
+          "offset": {
+            "wx": 350,
+            "wy": 900
+          },
+          "style": {
+            "palette": {
+              "top": "#F1BBF4",
+              "left": "#9256A5",
+              "right": "#B681C9"
+            },
+            "stroke": {
+              "color": "#F1BBF4",
+              "width": 1.6
+            },
+            "text": {
+              "family": "Source Sans Pro",
+              "size": 36,
+              "weight": "600",
+              "color": "#FFF1FF",
+              "orient": "iso"
+            },
+            "effects": {
+              "cornerRadius": 18,
+              "faceSplit": true,
+              "dropShadow": {
+                "dx": 0,
+                "dy": 16,
+                "blur": 20,
+                "color": "#00000040"
+              },
+              "backglow": {
+                "color": "#F1BBF4",
+                "radius": 35,
+                "opacity": 0.12
+              }
+            },
+            "faces": {
+              "top": {
+                "fill": {
+                  "kind": "linearGradient",
+                  "angle": 135,
+                  "stops": [
+                    {
+                      "offset": 0,
+                      "color": "#F1BBF435"
+                    },
+                    {
+                      "offset": 1,
+                      "color": "#B681C918"
+                    }
+                  ]
+                },
+                "strokes": [
+                  {
+                    "color": "#F1BBF4",
+                    "width": 1.4,
+                    "opacity": 0.8
+                  }
+                ],
+                "details": [
+                  {
+                    "kind": "inset",
+                    "x": 0.94,
+                    "y": 0.12,
+                    "w": 0.018,
+                    "h": 0.018,
+                    "fill": "#FFF1FF",
+                    "radius": 0.01
+                  },
+                  {
+                    "kind": "inset",
+                    "x": 0.94,
+                    "y": 0.2,
+                    "w": 0.018,
+                    "h": 0.018,
+                    "fill": "#FFF1FF",
+                    "radius": 0.01
+                  },
+                  {
+                    "kind": "inset",
+                    "x": 0.94,
+                    "y": 0.28,
+                    "w": 0.018,
+                    "h": 0.018,
+                    "fill": "#FFF1FF",
+                    "radius": 0.01
+                  }
+                ]
+              },
+              "left": {
+                "fill": {
+                  "kind": "linearGradient",
+                  "angle": 135,
+                  "stops": [
+                    {
+                      "offset": 0,
+                      "color": "#9256A588"
+                    },
+                    {
+                      "offset": 1,
+                      "color": "#9256A522"
+                    }
+                  ]
+                },
+                "strokes": [
+                  {
+                    "color": "#F1BBF4",
+                    "width": 1.4,
+                    "opacity": 0.8
+                  }
+                ]
+              },
+              "right": {
+                "fill": {
+                  "kind": "linearGradient",
+                  "angle": 135,
+                  "stops": [
+                    {
+                      "offset": 0,
+                      "color": "#B681C9AA"
+                    },
+                    {
+                      "offset": 1,
+                      "color": "#9256A533"
+                    }
+                  ]
+                },
+                "strokes": [
+                  {
+                    "color": "#F1BBF4",
+                    "width": 1.4,
+                    "opacity": 0.8
+                  }
+                ]
+              }
+            }
+          },
+          "parts": [
+            {
+              "id": "search",
+              "label": "Search",
+              "shape": "rectangle",
+              "geom": {
+                "w": 250,
+                "d": 180,
+                "h": 45
+              },
+              "offset": {
+                "wx": 0,
+                "wy": 0,
+                "wz": 24
+              },
+              "style": {
+                "palette": {
+                  "top": "#F1BBF4",
+                  "left": "#9256A5",
+                  "right": "#B681C9"
+                },
+                "stroke": {
+                  "color": "#F1BBF4",
+                  "width": 1.6
+                },
+                "text": {
+                  "family": "Source Sans Pro",
+                  "size": 36,
+                  "weight": "600",
+                  "color": "#FFF1FF",
+                  "orient": "iso"
+                },
+                "effects": {
+                  "cornerRadius": 18,
+                  "faceSplit": true,
+                  "dropShadow": {
+                    "dx": 0,
+                    "dy": 16,
+                    "blur": 20,
+                    "color": "#00000040"
+                  },
+                  "backglow": {
+                    "color": "#F1BBF4",
+                    "radius": 35,
+                    "opacity": 0.12
+                  }
+                },
+                "faces": {
+                  "top": {
+                    "fill": {
+                      "kind": "linearGradient",
+                      "angle": 135,
+                      "stops": [
+                        {
+                          "offset": 0,
+                          "color": "#F1BBF4D0"
+                        },
+                        {
+                          "offset": 1,
+                          "color": "#B681C966"
+                        }
+                      ]
+                    },
+                    "strokes": [
+                      {
+                        "color": "#F1BBF4",
+                        "width": 1.4,
+                        "opacity": 0.8
+                      }
+                    ]
+                  },
+                  "left": {
+                    "fill": {
+                      "kind": "linearGradient",
+                      "angle": 135,
+                      "stops": [
+                        {
+                          "offset": 0,
+                          "color": "#9256A588"
+                        },
+                        {
+                          "offset": 1,
+                          "color": "#9256A522"
+                        }
+                      ]
+                    },
+                    "strokes": [
+                      {
+                        "color": "#F1BBF4",
+                        "width": 1.4,
+                        "opacity": 0.8
+                      }
+                    ],
+                    "details": [
+                      {
+                        "kind": "inset",
+                        "x": 0.07,
+                        "y": 0.32,
+                        "w": 0.035,
+                        "h": 0.38,
+                        "fill": "#FFF1FF",
+                        "strokeWidth": 0
+                      },
+                      {
+                        "kind": "inset",
+                        "x": 0.16,
+                        "y": 0.32,
+                        "w": 0.035,
+                        "h": 0.38,
+                        "fill": "#FFF1FF",
+                        "strokeWidth": 0
+                      },
+                      {
+                        "kind": "inset",
+                        "x": 0.25,
+                        "y": 0.32,
+                        "w": 0.035,
+                        "h": 0.38,
+                        "fill": "#FFF1FF",
+                        "strokeWidth": 0
+                      },
+                      {
+                        "kind": "inset",
+                        "x": 0.34,
+                        "y": 0.32,
+                        "w": 0.035,
+                        "h": 0.38,
+                        "fill": "#FFF1FF",
+                        "strokeWidth": 0
+                      },
+                      {
+                        "kind": "inset",
+                        "x": 0.43,
+                        "y": 0.32,
+                        "w": 0.035,
+                        "h": 0.38,
+                        "fill": "#FFF1FF",
+                        "strokeWidth": 0
+                      }
+                    ]
+                  },
+                  "right": {
+                    "fill": {
+                      "kind": "linearGradient",
+                      "angle": 135,
+                      "stops": [
+                        {
+                          "offset": 0,
+                          "color": "#B681C9AA"
+                        },
+                        {
+                          "offset": 1,
+                          "color": "#9256A533"
+                        }
+                      ]
+                    },
+                    "strokes": [
+                      {
+                        "color": "#F1BBF4",
+                        "width": 1.4,
+                        "opacity": 0.8
+                      }
+                    ]
+                  }
+                }
+              },
+              "icon": "iso://glyph/search/FFF1FF"
+            },
+            {
+              "id": "database",
+              "label": "Database",
+              "shape": "cylinder",
+              "geom": {
+                "w": 250,
+                "d": 180,
+                "h": 100
+              },
+              "offset": {
+                "wx": 400,
+                "wy": 0,
+                "wz": 24
+              },
+              "style": {
+                "palette": {
+                  "top": "#F1BBF4",
+                  "left": "#9256A5",
+                  "right": "#B681C9"
+                },
+                "stroke": {
+                  "color": "#F1BBF4",
+                  "width": 1.6
+                },
+                "text": {
+                  "family": "Source Sans Pro",
+                  "size": 36,
+                  "weight": "600",
+                  "color": "#FFF1FF",
+                  "orient": "iso"
+                },
+                "effects": {
+                  "cornerRadius": 18,
+                  "dropShadow": {
+                    "dx": 0,
+                    "dy": 16,
+                    "blur": 20,
+                    "color": "#00000040"
+                  },
+                  "backglow": {
+                    "color": "#F1BBF4",
+                    "radius": 35,
+                    "opacity": 0.12
+                  }
+                },
+                "faces": {
+                  "top": {
+                    "fill": {
+                      "kind": "linearGradient",
+                      "angle": 135,
+                      "stops": [
+                        {
+                          "offset": 0,
+                          "color": "#F1BBF4D0"
+                        },
+                        {
+                          "offset": 1,
+                          "color": "#B681C966"
+                        }
+                      ]
+                    },
+                    "strokes": [
+                      {
+                        "color": "#F1BBF4",
+                        "width": 1.4,
+                        "opacity": 0.8
+                      }
+                    ]
+                  },
+                  "left": {
+                    "fill": {
+                      "kind": "linearGradient",
+                      "angle": 135,
+                      "stops": [
+                        {
+                          "offset": 0,
+                          "color": "#9256A588"
+                        },
+                        {
+                          "offset": 1,
+                          "color": "#9256A522"
+                        }
+                      ]
+                    },
+                    "strokes": [
+                      {
+                        "color": "#F1BBF4",
+                        "width": 1.4,
+                        "opacity": 0.8
+                      }
+                    ]
+                  },
+                  "right": {
+                    "fill": {
+                      "kind": "linearGradient",
+                      "angle": 135,
+                      "stops": [
+                        {
+                          "offset": 0,
+                          "color": "#B681C9AA"
+                        },
+                        {
+                          "offset": 1,
+                          "color": "#9256A533"
+                        }
+                      ]
+                    },
+                    "strokes": [
+                      {
+                        "color": "#F1BBF4",
+                        "width": 1.4,
+                        "opacity": 0.8
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "user",
+          "label": "User",
+          "shape": "rectangle",
+          "geom": {
+            "w": 250,
+            "d": 180,
+            "h": 45
+          },
+          "offset": {
+            "wx": -550,
+            "wy": 100,
+            "wz": 44
+          },
+          "style": {
+            "palette": {
+              "top": "#F1BBF4",
+              "left": "#9256A5",
+              "right": "#B681C9"
+            },
+            "stroke": {
+              "color": "#F1BBF4",
+              "width": 1.6
+            },
+            "text": {
+              "family": "Source Sans Pro",
+              "size": 36,
+              "weight": "600",
+              "color": "#FFF1FF",
+              "orient": "iso"
+            },
+            "effects": {
+              "cornerRadius": 18,
+              "faceSplit": true,
+              "dropShadow": {
+                "dx": 0,
+                "dy": 16,
+                "blur": 20,
+                "color": "#00000040"
+              },
+              "backglow": {
+                "color": "#F1BBF4",
+                "radius": 35,
+                "opacity": 0.12
+              }
+            },
+            "faces": {
+              "top": {
+                "fill": {
+                  "kind": "linearGradient",
+                  "angle": 135,
+                  "stops": [
+                    {
+                      "offset": 0,
+                      "color": "#F1BBF4D0"
+                    },
+                    {
+                      "offset": 1,
+                      "color": "#B681C966"
+                    }
+                  ]
+                },
+                "strokes": [
+                  {
+                    "color": "#F1BBF4",
+                    "width": 1.4,
+                    "opacity": 0.8
+                  }
+                ]
+              },
+              "left": {
+                "fill": {
+                  "kind": "linearGradient",
+                  "angle": 135,
+                  "stops": [
+                    {
+                      "offset": 0,
+                      "color": "#9256A588"
+                    },
+                    {
+                      "offset": 1,
+                      "color": "#9256A522"
+                    }
+                  ]
+                },
+                "strokes": [
+                  {
+                    "color": "#F1BBF4",
+                    "width": 1.4,
+                    "opacity": 0.8
+                  }
+                ],
+                "details": [
+                  {
+                    "kind": "inset",
+                    "x": 0.07,
+                    "y": 0.32,
+                    "w": 0.035,
+                    "h": 0.38,
+                    "fill": "#FFF1FF",
+                    "strokeWidth": 0
+                  },
+                  {
+                    "kind": "inset",
+                    "x": 0.16,
+                    "y": 0.32,
+                    "w": 0.035,
+                    "h": 0.38,
+                    "fill": "#FFF1FF",
+                    "strokeWidth": 0
+                  },
+                  {
+                    "kind": "inset",
+                    "x": 0.25,
+                    "y": 0.32,
+                    "w": 0.035,
+                    "h": 0.38,
+                    "fill": "#FFF1FF",
+                    "strokeWidth": 0
+                  },
+                  {
+                    "kind": "inset",
+                    "x": 0.34,
+                    "y": 0.32,
+                    "w": 0.035,
+                    "h": 0.38,
+                    "fill": "#FFF1FF",
+                    "strokeWidth": 0
+                  },
+                  {
+                    "kind": "inset",
+                    "x": 0.43,
+                    "y": 0.32,
+                    "w": 0.035,
+                    "h": 0.38,
+                    "fill": "#FFF1FF",
+                    "strokeWidth": 0
+                  }
+                ]
+              },
+              "right": {
+                "fill": {
+                  "kind": "linearGradient",
+                  "angle": 135,
+                  "stops": [
+                    {
+                      "offset": 0,
+                      "color": "#B681C9AA"
+                    },
+                    {
+                      "offset": 1,
+                      "color": "#9256A533"
+                    }
+                  ]
+                },
+                "strokes": [
+                  {
+                    "color": "#F1BBF4",
+                    "width": 1.4,
+                    "opacity": 0.8
+                  }
+                ]
+              }
+            }
+          },
+          "icon": "iso://glyph/user/FFF1FF"
+        }
+      ],
+      "connectors": [
+        {
+          "from": "user",
+          "to": "orchestrator",
+          "routing": "orthogonal",
+          "arrow": "triangle",
+          "stroke": {
+            "color": "#F1BBF4",
+            "width": 3.4
+          },
+          "label": "ask",
+          "labelFontSize": 32,
+          "labelFontFamily": "Source Sans Pro",
+          "labelFontWeight": "600",
+          "labelBg": "#0C1427",
+          "labelColor": "#F3F7FA"
+        },
+        {
+          "from": "orchestrator",
+          "to": "model",
+          "routing": "orthogonal",
+          "arrow": "triangle",
+          "stroke": {
+            "color": "#91C8FF",
+            "width": 3.4
+          },
+          "label": "messages",
+          "labelFontSize": 32,
+          "labelFontFamily": "Source Sans Pro",
+          "labelFontWeight": "600",
+          "labelBg": "#0C1427",
+          "labelColor": "#F3F7FA"
+        },
+        {
+          "from": "model",
+          "to": "response",
+          "routing": "orthogonal",
+          "arrow": "triangle",
+          "stroke": {
+            "color": "#91C8FF",
+            "width": 3.4
+          },
+          "label": "",
+          "labelFontSize": 32,
+          "labelFontFamily": "Source Sans Pro",
+          "labelFontWeight": "600",
+          "labelBg": "#0C1427",
+          "labelColor": "#F3F7FA"
+        },
+        {
+          "from": "response",
+          "to": "messages",
+          "routing": "orthogonal",
+          "arrow": "triangle",
+          "stroke": {
+            "color": "#91C8FF",
+            "width": 3.4
+          },
+          "label": "response",
+          "labelFontSize": 32,
+          "labelFontFamily": "Source Sans Pro",
+          "labelFontWeight": "600",
+          "labelBg": "#0C1427",
+          "labelColor": "#F3F7FA"
+        },
+        {
+          "from": "host.port-front",
+          "to": "tools.port-back",
+          "routing": "orthogonal",
+          "arrow": "triangle",
+          "stroke": {
+            "color": "#F1BBF4",
+            "width": 3.4
+          },
+          "label": "execute",
+          "labelFontSize": 32,
+          "labelFontFamily": "Source Sans Pro",
+          "labelFontWeight": "600",
+          "labelBg": "#0C1427",
+          "labelColor": "#F3F7FA"
+        },
+        {
+          "from": "database.port-back",
+          "to": "messages.port-right",
+          "routing": "orthogonal",
+          "arrow": "triangle",
+          "stroke": {
+            "color": "#F1BBF4",
+            "width": 3.4,
+            "dash": "9 7"
+          },
+          "label": "tool result",
+          "labelFontSize": 32,
+          "labelFontFamily": "Source Sans Pro",
+          "labelFontWeight": "600",
+          "labelBg": "#0C1427",
+          "labelColor": "#F3F7FA"
+        }
+      ]
+    }
+  }
+}

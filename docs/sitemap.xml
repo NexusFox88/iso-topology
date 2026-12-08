@@ -58,7 +58,19 @@
     <loc>https://iso-topology.mintlify.site/examples/data-pipeline</loc>
   </url>
   <url>
+    <loc>https://iso-topology.mintlify.site/examples/daytona-dev-workspace</loc>
+  </url>
+  <url>
+    <loc>https://iso-topology.mintlify.site/examples/deepseek-tool-loop</loc>
+  </url>
+  <url>
     <loc>https://iso-topology.mintlify.site/examples/duckdb-file-analysis</loc>
+  </url>
+  <url>
+    <loc>https://iso-topology.mintlify.site/examples/duckdb-workbench</loc>
+  </url>
+  <url>
+    <loc>https://iso-topology.mintlify.site/examples/e2b-code-lab</loc>
   </url>
   <url>
     <loc>https://iso-topology.mintlify.site/examples/kubernetes-architecture</loc>
@@ -70,6 +82,9 @@
     <loc>https://iso-topology.mintlify.site/examples/langchain-agent-architecture</loc>
   </url>
   <url>
+    <loc>https://iso-topology.mintlify.site/examples/langchain-agent-loop</loc>
+  </url>
+  <url>
     <loc>https://iso-topology.mintlify.site/examples/layered-platform</loc>
   </url>
   <url>
@@ -77,6 +92,9 @@
   </url>
   <url>
     <loc>https://iso-topology.mintlify.site/examples/multi-tenant-saas</loc>
+  </url>
+  <url>
+    <loc>https://iso-topology.mintlify.site/examples/posthog-event-factory</loc>
   </url>
   <url>
     <loc>https://iso-topology.mintlify.site/examples/rag-pipeline</loc>

@@ -411,6 +411,54 @@
         "docs/assets/cases/snowflake-schema-logical.png"
       ],
       "portable": true
+    },
+    {
+      "source": "docs/assets/cases/duckdb-workbench.json",
+      "svg": "docs/assets/cases/duckdb-workbench.svg",
+      "png": [
+        "docs/assets/cases/duckdb-workbench.png"
+      ],
+      "portable": true
+    },
+    {
+      "source": "docs/assets/cases/langchain-agent-loop.json",
+      "svg": "docs/assets/cases/langchain-agent-loop.svg",
+      "png": [
+        "docs/assets/cases/langchain-agent-loop.png"
+      ],
+      "portable": true
+    },
+    {
+      "source": "docs/assets/cases/posthog-event-factory.json",
+      "svg": "docs/assets/cases/posthog-event-factory.svg",
+      "png": [
+        "docs/assets/cases/posthog-event-factory.png"
+      ],
+      "portable": true
+    },
+    {
+      "source": "docs/assets/cases/e2b-code-lab.json",
+      "svg": "docs/assets/cases/e2b-code-lab.svg",
+      "png": [
+        "docs/assets/cases/e2b-code-lab.png"
+      ],
+      "portable": true
+    },
+    {
+      "source": "docs/assets/cases/daytona-dev-workspace.json",
+      "svg": "docs/assets/cases/daytona-dev-workspace.svg",
+      "png": [
+        "docs/assets/cases/daytona-dev-workspace.png"
+      ],
+      "portable": true
+    },
+    {
+      "source": "docs/assets/cases/deepseek-tool-loop.json",
+      "svg": "docs/assets/cases/deepseek-tool-loop.svg",
+      "png": [
+        "docs/assets/cases/deepseek-tool-loop.png"
+      ],
+      "portable": true
     }
   ],
   "excluded": {

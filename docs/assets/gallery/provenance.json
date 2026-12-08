@@ -1,5 +1,23 @@
 [
   {
+    "id": "posthog-event-factory",
+    "source": "docs/assets/cases/posthog-event-factory.json",
+    "template": "/assets/gallery/posthog-event-factory.yaml",
+    "source_sha256": "f60c824554cb3f2f30c6d73a9d5106e8100c5070a429c6a80518dc32e1ae0f81",
+    "image": "/assets/cases/posthog-event-factory.png",
+    "svg": "/assets/cases/posthog-event-factory.svg",
+    "page": "/examples/posthog-event-factory"
+  },
+  {
+    "id": "langchain-agent-loop",
+    "source": "docs/assets/cases/langchain-agent-loop.json",
+    "template": "/assets/gallery/langchain-agent-loop.yaml",
+    "source_sha256": "7f6d9c7db5b35417478611ff8e2eed252cc7bce7e30ac25b8566f0b3cdd36c37",
+    "image": "/assets/cases/langchain-agent-loop.png",
+    "svg": "/assets/cases/langchain-agent-loop.svg",
+    "page": "/examples/langchain-agent-loop"
+  },
+  {
     "id": "microservices",
     "source": "docs/assets/cases/report-generation.json",
     "template": "/assets/gallery/microservices.yaml",
@@ -133,5 +151,41 @@
     "image": "/assets/cases/data-pipeline.png",
     "svg": "/assets/cases/data-pipeline.svg",
     "page": "/examples/data-pipeline"
+  },
+  {
+    "id": "duckdb-workbench",
+    "source": "docs/assets/cases/duckdb-workbench.json",
+    "template": "/assets/gallery/duckdb-workbench.yaml",
+    "source_sha256": "b1f615fef5edeb52ea1f1ef82618b1429ff2df217fa085b0c8070b27be7003e6",
+    "image": "/assets/cases/duckdb-workbench.png",
+    "svg": "/assets/cases/duckdb-workbench.svg",
+    "page": "/examples/duckdb-workbench"
+  },
+  {
+    "id": "e2b-code-lab",
+    "source": "docs/assets/cases/e2b-code-lab.json",
+    "template": "/assets/gallery/e2b-code-lab.yaml",
+    "source_sha256": "be14858479ed4c32815a00da0898508cb1603f61ffe292c9ca352d1597367966",
+    "image": "/assets/cases/e2b-code-lab.png",
+    "svg": "/assets/cases/e2b-code-lab.svg",
+    "page": "/examples/e2b-code-lab"
+  },
+  {
+    "id": "daytona-dev-workspace",
+    "source": "docs/assets/cases/daytona-dev-workspace.json",
+    "template": "/assets/gallery/daytona-dev-workspace.yaml",
+    "source_sha256": "16d982fd58804c49d8bf7207d835ef748f75714bfe10f0c28a1948e24e22e927",
+    "image": "/assets/cases/daytona-dev-workspace.png",
+    "svg": "/assets/cases/daytona-dev-workspace.svg",
+    "page": "/examples/daytona-dev-workspace"
+  },
+  {
+    "id": "deepseek-tool-loop",
+    "source": "docs/assets/cases/deepseek-tool-loop.json",
+    "template": "/assets/gallery/deepseek-tool-loop.yaml",
+    "source_sha256": "a9fff61808101acd226b0389e4afe74aaf6588dc275f1f7accbb42a16c98af57",
+    "image": "/assets/cases/deepseek-tool-loop.png",
+    "svg": "/assets/cases/deepseek-tool-loop.svg",
+    "page": "/examples/deepseek-tool-loop"
   }
 ]

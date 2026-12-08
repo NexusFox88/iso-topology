@@ -498,5 +498,59 @@
       "docs/assets/cases/snowflake-schema-logical.svg": "bda99e2fcddd483d105bae68cbbdcbd6a518c5802461854959d5b5d2800f850b"
     },
     "connectors": 7
+  },
+  {
+    "source": "docs/assets/cases/duckdb-workbench.json",
+    "source_sha256": "b1f615fef5edeb52ea1f1ef82618b1429ff2df217fa085b0c8070b27be7003e6",
+    "files_sha256": {
+      "docs/assets/cases/duckdb-workbench.png": "1bd545850b3c8ab98bd55b3d23bc85d1f8f567a9a9a778a2d442e44902cd074e",
+      "docs/assets/cases/duckdb-workbench.svg": "c0fbb970062f89f866e50150b869dfefc79d912b103671786357645eab438e45"
+    },
+    "connectors": 4
+  },
+  {
+    "source": "docs/assets/cases/langchain-agent-loop.json",
+    "source_sha256": "7f6d9c7db5b35417478611ff8e2eed252cc7bce7e30ac25b8566f0b3cdd36c37",
+    "files_sha256": {
+      "docs/assets/cases/langchain-agent-loop.png": "23b58d2b142e861d34b88dc2bae789b5c9a7fb175baa8c795494bccbc1a38e90",
+      "docs/assets/cases/langchain-agent-loop.svg": "ac95ae19d709bc2457111141f66ad0c6990d1537222a0f87c7d46213c4dc90e6"
+    },
+    "connectors": 7
+  },
+  {
+    "source": "docs/assets/cases/posthog-event-factory.json",
+    "source_sha256": "f60c824554cb3f2f30c6d73a9d5106e8100c5070a429c6a80518dc32e1ae0f81",
+    "files_sha256": {
+      "docs/assets/cases/posthog-event-factory.png": "078819836b988bfab1d85d3c3d77ba6890446113125745cc96df761de45912c5",
+      "docs/assets/cases/posthog-event-factory.svg": "abb8d938e96a2efb0091279e34099e4fbabb683416f3af7edd20354cf7923db1"
+    },
+    "connectors": 5
+  },
+  {
+    "source": "docs/assets/cases/e2b-code-lab.json",
+    "source_sha256": "be14858479ed4c32815a00da0898508cb1603f61ffe292c9ca352d1597367966",
+    "files_sha256": {
+      "docs/assets/cases/e2b-code-lab.png": "3b153ac540fa844562b05c54a878fbe7485a1993ef00b1c255de36c469874bd2",
+      "docs/assets/cases/e2b-code-lab.svg": "b49a2d6a2e67ca44d916563e5077b9c9b0d5c39c234a6ac0a13e3b87d33cf6b8"
+    },
+    "connectors": 3
+  },
+  {
+    "source": "docs/assets/cases/daytona-dev-workspace.json",
+    "source_sha256": "16d982fd58804c49d8bf7207d835ef748f75714bfe10f0c28a1948e24e22e927",
+    "files_sha256": {
+      "docs/assets/cases/daytona-dev-workspace.png": "d9d093d87723c74c9c73044883fdfacbcd4821b831c5346a05d2da91b0465337",
+      "docs/assets/cases/daytona-dev-workspace.svg": "038976708ca24f072cd5d0aa3b7d0a1c237e89a4adfe52a321d03f1d8858b530"
+    },
+    "connectors": 7
+  },
+  {
+    "source": "docs/assets/cases/deepseek-tool-loop.json",
+    "source_sha256": "a9fff61808101acd226b0389e4afe74aaf6588dc275f1f7accbb42a16c98af57",
+    "files_sha256": {
+      "docs/assets/cases/deepseek-tool-loop.png": "bb7fd02b7c9aad1e43285e8c254c4bd2debdee25c5610782f0ac9dc8825d29fc",
+      "docs/assets/cases/deepseek-tool-loop.svg": "d035186b408caddf31692365a483d3ff9f1409b2c828d7b76ca9102ec2f1397b"
+    },
+    "connectors": 6
   }
 ]

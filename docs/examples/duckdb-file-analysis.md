@@ -35,3 +35,5 @@ isotopo serve duckdb-analysis.yaml
 ```
 
 The [Agent request](/guides/start-from-gallery#duckdb-analysis) supplies installation guidance and the exact source. For a controlled visual comparison of this model, see [Mermaid and isometric diagrams](/articles/mermaid-to-isometric-architecture-diagrams). For a larger data platform, see [lakehouse to model serving](/examples/lakehouse-model-serving). [Back to the Gallery](/gallery).
+
+For a closer view of this workflow, open the [DuckDB analytical workbench](/examples/duckdb-workbench) and its editable template.
