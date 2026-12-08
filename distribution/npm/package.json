@@ -1,13 +1,13 @@
 {
   "name": "@nexusfox88/iso-topology",
-  "version": "0.23.4",
-  "description": "Create and edit architecture diagrams with coding agents; render locally and refine in Studio.",
+  "version": "0.23.5",
+  "description": "Create and edit 2.5D isometric architecture diagrams with coding agents, using a local CLI, MCP server, and Studio editor.",
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/NexusFox88/iso-topology.git"
   },
-  "homepage": "https://iso-topology.mintlify.site/getting-started/01-install",
+  "homepage": "https://iso-topology.mintlify.site/",
   "engines": {
     "node": ">=20"
   },
@@ -29,11 +29,16 @@
   },
   "mcpName": "io.github.NexusFox88/iso-topology",
   "keywords": [
-    "mcp",
-    "architecture",
-    "diagrams",
+    "architecture-diagram",
+    "cloud-architecture",
+    "diagrams-as-code",
     "isometric",
+    "2.5d",
+    "mcp",
+    "mcp-server",
     "coding-agents",
-    "studio"
+    "cli",
+    "svg",
+    "yaml"
   ]
 }
