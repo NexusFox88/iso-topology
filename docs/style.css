@@ -411,3 +411,5 @@
 /* Use the same outer grid as Mintlify navigation (max-w-8xl / lg:px-12). */
 @media(min-width:1024px){.iso-home.iso-engineering{padding-inline:48px}}
 .iso-home.iso-engineering :is(button,.iso-primary){border-radius:0}
+
+.iso-start-prompt .iso-home-prompt-source pre{white-space:pre-wrap;overflow-wrap:anywhere;border-radius:0}

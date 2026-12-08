@@ -1,5 +1,4 @@
-"""Keep the homepage's short tasks and copied Gallery requests together."""
-import json
+"""The landing-page request starts from the user's system, not a gallery case."""
 from pathlib import Path
 import re
 import unittest
@@ -8,23 +7,15 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 class HomePrompts(unittest.TestCase):
-    def test_every_homepage_case_has_setup_and_its_template_guide(self):
-        script = (ROOT / 'docs/home-prompts.js').read_text()
-        bundle = json.loads(script.split('window.isoHomepagePrompts = ', 1)[1].rsplit(';\nwindow.dispatchEvent', 1)[0])
+    def test_localized_onboarding_is_self_contained(self):
         for language in ('index.mdx', 'zh/index.mdx'):
-            page = (ROOT / 'docs' / language).read_text()
-            cases = set(re.findall(r'/guides/start-from-gallery#([a-z0-9-]+)', page))
-            self.assertEqual(cases, set(bundle), language)
-            for case in cases:
-                with self.subTest(language=language, case=case):
-                    entry = bundle[case]
-                    self.assertTrue(entry['summary_zh'])
-                    self.assertLess(len(entry['summary']), 110)
-                    self.assertTrue(entry['prompt'].startswith(entry['summary']))
-                    self.assertTrue(entry['prompt_zh'].startswith(entry['summary_zh']))
-                    self.assertIn('Install iso-topology', entry['prompt'])
-                    self.assertIn('安装 iso-topology', entry['prompt_zh'])
-                    for key in ('prompt', 'prompt_zh'):
-                        self.assertIn(f'/guides/start-from-gallery#{case}', entry[key])
-                        self.assertIn('SVG', entry[key])
-                    self.assertIn(f'#{case}', page)
+            with self.subTest(language=language):
+                page = (ROOT / 'docs' / language).read_text()
+                prompt = re.search(r'```text wrap\n(.*?)\n```', page, re.S).group(1)
+                self.assertIn('/getting-started/01-install', prompt)
+                self.assertIn('iso-topology', prompt)
+                self.assertIn('2.5D', prompt)
+                self.assertIn('SVG', prompt)
+                self.assertNotIn('start-from-gallery', prompt)
+                self.assertIn('editable project' if language == 'index.mdx' else '可编辑项目', prompt)
+                self.assertIn('Ask me' if language == 'index.mdx' else '先问我', prompt)

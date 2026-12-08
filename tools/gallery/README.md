@@ -49,21 +49,18 @@ the player into view to pass. Check image bounds after font loading and resize.
 Short viewports use named slide selectors without thumbnail images to preserve
 space for the artwork; full-size SVG remains available for reading small labels.
 
-The intro's code block follows the selected artwork. `home-prompts.js` is
-generated from the catalog's first task sentence and `request_summary_zh`.
-Both languages show the installation instruction, the case's setup/template
-guide URL, the requested edit and save/export requirements. Copy exactly the
-visible code text. Keep the block below the player on phones and short screens.
-Browser acceptance checks all 13 localized requests, code-block semantics,
-installation visibility, clipboard parity, denied access and placement.
+The homepage's installation/drawing request is independent of the carousel.
+`docs/home-agent.js` reads the localized static prompt from `index.mdx` or
+`zh/index.mdx`; the same request remains usable without JavaScript. It asks the
+agent to install, learn what the user wants to diagram, and save the SVG and
+editable project. Case-specific requests belong in the template guide.
 
-The lead artwork is the LangChain example; ClickHouse remains in the collection.
-Keep the original wide artwork stage. On desktop, copying the visible setup/edit
-request is the primary action; native start links remain available without scripts
-or when prompt data is unavailable. On mobile, Get started scrolls to the nearby
-request. Manual setup and the real queue-edit proof are secondary links, and that
-proof appears before the full gallery. Copy success is announced visibly as well
-as to assistive technology.
+Keep the prompt below the player on phones and short screens. Browser acceptance
+checks that all 13 slides leave its text, copy feedback and manual-copy fallback
+unchanged, along with code-block semantics, installation visibility and clipboard
+parity. Keep the original wide artwork stage. On desktop, copying the request is
+the primary action; on mobile, Get started scrolls to it. Manual setup and the
+real queue-edit proof are secondary links, with that proof before the gallery.
 
 Homepage content shares the navigation width and gutters, including tablet and
 wide desktop layouts. Actions use square corners. Browser acceptance compares

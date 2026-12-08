@@ -7917,19 +7917,21 @@ Give your existing coding agent one prompt to install iso-topology and draw. Kee
     </div>
   </section>
   <section id="start-with-your-agent" className="iso-section iso-start" aria-labelledby="iso-start-title">
-    <div className="iso-start-copy"><p className="iso-eyebrow">GET STARTED</p><h2 id="iso-start-title">Draw your first diagram.</h2><p>Paste this into your coding agent, in a local project folder. Replace the example with your system. The agent needs terminal and file access.</p><div className="iso-start-links"><a href="/quickstart#first-time-install-iso-topology">Install and connect manually →</a><a href="/quickstart">Complete quickstart →</a><a href="/articles/mermaid-to-isometric-architecture-diagrams">Compare with Mermaid →</a></div></div>
+    <div className="iso-start-copy"><p className="iso-eyebrow">GET STARTED</p><h2 id="iso-start-title">Draw your first diagram.</h2><p>Paste this into your coding agent, in a local project folder. Describe your system when it asks. The agent needs terminal and file access.</p><div className="iso-start-links"><a href="/quickstart#first-time-install-iso-topology">Install and connect manually →</a><a href="/quickstart">Complete quickstart →</a><a href="/articles/mermaid-to-isometric-architecture-diagrams">Compare with Mermaid →</a></div></div>
     <div className="iso-start-prompt">
 
+<div className="iso-home-prompt-source">
+
 ```text wrap
-Install iso-topology on this computer and use it to draw a document
-Q&A system: import documents, chunk and index them; retrieve relevant
-content for a user's question and produce an answer with citations.
-Official installation guide:
+Install iso-topology if needed:
 https://iso-topology.mintlify.site/getting-started/01-install
-Complete the installation checks, draw and inspect the result, and
-save the image and editable project in this folder. Give me an image
-link I can open. Do not stop at installation instructions or source code.
+
+Ask me what system I want to diagram.
+Create a 2.5D architecture diagram and check it.
+Show me the result; save the SVG and editable project in this folder.
 ```
+
+</div>
 
       <p className="iso-proof">Your agent saves the image and editable project in your local folder.</p>
     </div>
@@ -12622,16 +12624,20 @@ Source: https://iso-topology.mintlify.site/zh
     </div>
   </section>
   <section id="start-with-your-agent" className="iso-section iso-start" aria-labelledby="iso-start-title">
-    <div className="iso-start-copy"><p className="iso-eyebrow">开始使用</p><h2 id="iso-start-title">把你的系统画出来。</h2><p>在本地项目中，把右侧指令发给 Coding Agent，换成你自己的架构需求。Agent 需要能运行命令和保存文件。</p><div className="iso-start-links"><a href="/zh/quickstart#first-time-install-iso-topology">手动安装与接入 →</a><a href="/zh/quickstart">完整快速开始 →</a><a href="/articles/mermaid-to-isometric-architecture-diagrams">与 Mermaid 对比 →</a></div></div>
+    <div className="iso-start-copy"><p className="iso-eyebrow">开始使用</p><h2 id="iso-start-title">把你的系统画出来。</h2><p>在本地项目中，把这段指令发给 Coding Agent，再告诉它你的架构需求。Agent 需要能运行命令和保存文件。</p><div className="iso-start-links"><a href="/zh/quickstart#first-time-install-iso-topology">手动安装与接入 →</a><a href="/zh/quickstart">完整快速开始 →</a><a href="/articles/mermaid-to-isometric-architecture-diagrams">与 Mermaid 对比 →</a></div></div>
     <div className="iso-start-prompt">
 
+<div className="iso-home-prompt-source">
+
 ```text wrap
-请在这台电脑上安装 iso-topology，并用它帮我画一张知识库问答架构图：
-文档导入、分块、向量索引；用户提问后检索相关内容，生成带引用的回答。
-官方安装说明：https://iso-topology.mintlify.site/getting-started/01-install
-请你完成安装检查、绘图和检查结果，把图片与可编辑项目保存在当前文件夹，
-给我能直接打开的图片链接。不要只返回安装说明或源码。
+按官方指南安装 iso-topology（如未安装）：
+https://iso-topology.mintlify.site/getting-started/01-install
+
+先问我想画什么系统，再帮我生成 2.5D 架构图。
+检查并展示结果，把 SVG 和可编辑项目保存在当前文件夹。
 ```
+
+</div>
 
       <p className="iso-proof">Agent 会把图片与可编辑项目保存在你的本地文件夹中。</p>
     </div>
