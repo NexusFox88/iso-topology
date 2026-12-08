@@ -12,7 +12,7 @@ description: "沿用已安装的 Coding Agent：让它安装 iso-topology 并直
 选择一种 iso-topology 安装方式：
 
 - **[让 Agent 安装并出图](#让-agent-安装并出图)：** 复制一段需求，Agent 完成安装、检查和绘图。
-- **[手动安装与接入](#first-time-install-iso-topology)：** 自己运行 macOS / Linux 或 Windows 安装命令，再连接现有 Agent。
+- **[手动安装与接入](#first-time-install-iso-topology)：** 通过 npm 或 macOS / Linux、Windows 原生安装器安装，再连接现有 Agent。
 
 <span id="2-说出你想看的图" style={{ display: "block", scrollMarginTop: "152px" }} />
 
@@ -40,11 +40,19 @@ description: "沿用已安装的 Coding Agent：让它安装 iso-topology 并直
 
 这是提示词安装之外的可选路径。在本机**终端**选择对应系统执行：
 
+已有 Node 20+ 和系统 tar 时选 Node / npm；否则选对应系统的原生安装器。两种安装都提供后文使用的 `isotopo` 命令。npm 全局目录须在 PATH 中；无全局安装权限时，使用[无需全局安装的 npx 路径](/agent/MCP)。
+
 {/* distribution:start */}
 <Tabs>
+  <Tab title="Node / npm">
+```bash
+npm install -g @nexusfox88/iso-topology@latest
+isotopo doctor
+```
+  </Tab>
   <Tab title="macOS / Linux">
 ```bash
-curl -fsSL https://github.com/NexusFox88/iso-topology/releases/download/v0.23.3/install.sh -o install-isotopo.sh
+curl -fsSL https://github.com/NexusFox88/iso-topology/releases/latest/download/install.sh -o install-isotopo.sh
 sh install-isotopo.sh
 export PATH="$HOME/.local/bin:$PATH"
 isotopo version
@@ -52,7 +60,7 @@ isotopo version
   </Tab>
   <Tab title="Windows PowerShell">
 ```powershell
-Invoke-WebRequest https://github.com/NexusFox88/iso-topology/releases/download/v0.23.3/install.ps1 -OutFile install-isotopo.ps1
+Invoke-WebRequest https://github.com/NexusFox88/iso-topology/releases/latest/download/install.ps1 -OutFile install-isotopo.ps1
 ./install-isotopo.ps1
 $env:Path = "$env:LOCALAPPDATA\iso-topology\bin;$env:Path"
 isotopo version
@@ -61,7 +69,7 @@ isotopo version
 </Tabs>
 {/* distribution:end */}
 
-最后一条命令会打印已安装的版本。保持这个终端打开，继续接入你的 Agent。[其他安装方式](/zh/getting-started/01-install)。
+最后一条命令会检查安装结果。保持这个终端打开，继续接入你的 Agent。[其他安装方式](/zh/getting-started/01-install)。
 
 ### 接入你的 Agent
 

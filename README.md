@@ -58,6 +58,8 @@ Then open the saved project in Studio:
 isotopo studio path/to/project.isotopo.json
 ```
 
+This command assumes native or global npm installation. If your agent used npx, use the full launch command it returns, or follow manual installation below.
+
 ![Studio with a diagram, editable source, and local save status](docs/assets/studio.png)
 
 Open the local URL printed in your terminal. Move nodes, rename components and adjust connections. Wait for the save confirmation, then ask your agent to read the saved project before making another change. Export a fresh SVG when you are ready to share it.
@@ -65,6 +67,15 @@ Open the local URL printed in your terminal. Move nodes, rename components and a
 [Studio guide](https://iso-topology.mintlify.site/guides/studio) · [Keep manual placement](https://iso-topology.mintlify.site/guides/preserve-diagram-layout) · [Try adding a queue](https://iso-topology.mintlify.site/articles/edit-architecture-diagrams-with-ai)
 
 ## Install and connect manually
+
+Already have Node 20+ and system tar? Install the latest version in your terminal:
+
+```bash
+npm install -g @nexusfox88/iso-topology@latest
+isotopo doctor
+```
+
+Then use the `isotopo` commands on this page. Without a global installation, open the agent’s project with `npx --yes --package=@nexusfox88/iso-topology@latest isotopo studio path/to/project.isotopo.json`. Without Node, choose the native installation below.
 
 [Install the native CLI](https://iso-topology.mintlify.site/getting-started/01-install) on macOS, Linux or Windows, then run:
 

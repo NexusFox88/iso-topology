@@ -6,7 +6,8 @@ root=pathlib.Path(__file__).resolve().parent.parent
 cfg=json.loads((root/'distribution/release.json').read_text(encoding='utf-8'));v=cfg['version']
 assert re.fullmatch(r'\d+\.\d+\.\d+',v)
 base=f'https://github.com/NexusFox88/iso-topology/releases/download/v{v}'
-npm_spec=cfg['npmName']+'@'+v
+npm_spec=cfg['npmName']+'@latest'
+latest='https://github.com/NexusFox88/iso-topology/releases/latest/download'
 start='{/* distribution:start */}';end='{/* distribution:end */}'
 failed=[]
 def write(file,text):
@@ -30,14 +31,14 @@ for lang,file in [('en','docs/getting-started/01-install.md'),('zh','docs/zh/get
 | {'入口 | 方式' if zh else 'Entry point | Method'} |
 | --- | --- |
 | {'本地 Studio / CLI' if zh else 'Local Studio / CLI'} | {'使用下面的原生安装器' if zh else 'Use the native installer below'} |
-| Node / npx | {'使用下面的版本固定 npm 包' if zh else 'Use the version-pinned npm package below'} |
+| Node / npx | {'使用下面的 latest npm 包' if zh else 'Use the latest npm package below'} |
 | Agent | [MCP + Skill](/agent/MCP) |
 | {'应用集成' if zh else 'Application integration'} | {'Go 库见本页后文；JS/React SDK 尚未提供' if zh else 'Go library below; a JS/React SDK is not yet provided'} |
 
 ### macOS / Linux
 
 ```bash
-curl -fsSL {base}/install.sh -o install-isotopo.sh
+curl -fsSL {latest}/install.sh -o install-isotopo.sh
 sh install-isotopo.sh
 export PATH="$HOME/.local/bin:$PATH"
 isotopo doctor
@@ -49,7 +50,7 @@ isotopo studio
 ### Windows PowerShell
 
 ```powershell
-Invoke-WebRequest {base}/install.ps1 -OutFile install-isotopo.ps1
+Invoke-WebRequest {latest}/install.ps1 -OutFile install-isotopo.ps1
 ./install-isotopo.ps1
 $env:Path = "$env:LOCALAPPDATA\\iso-topology\\bin;$env:Path"
 isotopo doctor
@@ -57,6 +58,18 @@ isotopo studio
 ```
 
 {'也可使用 `-InstallDir` 和 `-Version`。若本机策略不允许运行下载脚本，请使用下方预编译包手动安装。' if zh else 'Use `-InstallDir` and `-Version` to customize. If your local policy blocks downloaded scripts, use the manual release archive below.'}
+
+### Node / npm
+
+{'已有 Node 20+ 和系统 tar 时，在终端安装；没有 Node 时使用上方原生安装器即可。' if zh else 'With Node 20+ and system tar already available, install in your terminal. Otherwise use the native installer above.'}
+
+```bash
+npm install -g {npm_spec}
+isotopo doctor
+isotopo studio
+```
+
+{'这会提供 `isotopo` 和 `isotopo-mcp` 命令。若找不到命令，将 npm 全局可执行目录加入 PATH；也可使用下面的 npx 方式，无需全局安装权限。' if zh else 'This provides isotopo and isotopo-mcp commands. If they are not found, add the npm global executable directory to PATH, or use npx below without global installation permissions.'}
 
 ### Node / npx
 
@@ -74,15 +87,13 @@ npx --yes --package={npm_spec} isotopo studio
 
 {'若 npm 注册表不可用，同一版本的发布包仍可安装：' if zh else 'If the npm registry is unavailable, the same versioned release package remains available:'}
 
-```bash
-npx --yes --package={base}/iso-topology-{v}.tgz isotopo studio
-```
+[{'打开最新发布页下载 npm tarball 或原生安装器' if zh else 'Open the latest release to download the npm tarball or native installer'}](https://github.com/NexusFox88/iso-topology/releases/latest).
 
 ### {'开始编辑、升级和卸载' if zh else 'Edit, upgrade and uninstall'}
 
 {'`isotopo studio` 只在当前目录不存在 `architecture.yaml` 时创建示例；已有文件不会被覆盖。`isotopo studio existing.yaml` 编辑指定文件。打开终端打印的 URL；有效编辑自动保存到源文件，Ctrl+C 停止服务。' if zh else '`isotopo studio` creates a starter only when architecture.yaml does not exist in the current directory. Existing files are preserved. Use `isotopo studio existing.yaml` for your file. Open the URL printed in the terminal; accepted edits auto-save to source. Stop with Ctrl+C.'}
 
-{'升级：停止 Studio 后运行目标版本的安装器；npx 改用目标版本的包 URL。卸载：删除安装目录中的 `isotopo` 和 `isotopo-mcp`（Windows 带 `.exe`）。npm 缓存引擎位于 `~/.cache/iso-topology`，可单独删除；架构文件不会删除。' if zh else 'Upgrade: stop Studio and rerun the installer for the desired version; with npx, use that version’s package URL. Uninstall: remove isotopo and isotopo-mcp from the install directory (.exe on Windows). The npm engine cache is ~/.cache/iso-topology and can be removed separately. Your diagram files are kept.'}
+{'升级：停止 Studio 后运行目标版本的安装器；npm 全局安装重新运行 `npm install -g @nexusfox88/iso-topology@latest`；npx 继续使用 `@latest`，重新运行 `isotopo setup <client>` 更新原生路径配置，或重启使用 npx 的 MCP 客户端以加载更新。卸载：npm 全局安装运行 `npm uninstall -g @nexusfox88/iso-topology`；原生安装删除安装目录中的 `isotopo` 和 `isotopo-mcp`（Windows 带 `.exe`）。npm 缓存引擎位于 `~/.cache/iso-topology`，可单独删除；架构文件不会删除。' if zh else 'Upgrade: stop Studio and rerun the installer for the desired version; rerun `npm install -g @nexusfox88/iso-topology@latest` for a global npm install, or use `@latest` with npx; rerun `isotopo setup <client>` for native-path configurations, or restart npx-based MCP connections to load the update. Uninstall: for global npm run `npm uninstall -g @nexusfox88/iso-topology`; for native installation remove isotopo and isotopo-mcp from the install directory (.exe on Windows). The npm engine cache is ~/.cache/iso-topology and can be removed separately. Your diagram files are kept.'}
 
 ### {'手动下载' if zh else 'Manual download'}
 
@@ -102,7 +113,7 @@ isotopo setup generic
 
 `isotopo setup <client>` registers supported clients or prints their import configuration; see [all integrations](/agent/clients). Automatic registration runs `doctor` first to verify local launch, MCP initialization and required tool discovery. It does not invoke a model or spend API credits. After setup, start a new chat and check that the connected tools appear in your client.
 
-### Node / npx without a Go installation
+### Node / npx without global installation
 
 ```bash
 claude mcp add --scope project isotopo -- npx --yes {npm_spec}
@@ -126,14 +137,14 @@ For another local stdio client, merge this entry into its MCP configuration, pre
 }}
 ```
 
-[Download this configuration]({base}/mcp-config.json). On Windows, use `npx.cmd` if the host cannot resolve `npx`. If the host does not inherit your shell PATH, use the absolute path to that executable. This starts a local process; it is not a remote HTTP endpoint.
+The configuration above follows `latest`. [Download a release-pinned configuration]({latest}/mcp-config.json) when reproducibility is required. On Windows, use `npx.cmd` if the host cannot resolve `npx`. If the host does not inherit your shell PATH, use the absolute path to that executable. This starts a local process; it is not a remote HTTP endpoint.
 
 The package default starts the MCP server. Use `npx --yes --package={npm_spec} isotopo doctor` for a health check, or replace `doctor` with `studio` to open the editor. The [release tarball]({base}/iso-topology-{v}.tgz) and native setup remain available.
 
 ### Agent skill
 
 ```bash
-npx skills add NexusFox88/iso-topology --skill draw-iso-diagram
+npx --yes skills@latest add NexusFox88/iso-topology --skill draw-iso-diagram
 ```
 
 Choose your client and installation scope in the installer. To pin the skill to this release, download its source at tag `v{v}` and install the `skills/draw-iso-diagram` directory. The existing [copy/link installer](https://github.com/NexusFox88/iso-topology/blob/main/skills/README.md) remains available. A skill supplies instructions; it does not install the renderer or configure MCP.
@@ -144,12 +155,18 @@ Choose your client and installation scope in the installer. To pin the skill to 
 
 The bundle contains the same release's native stdio server for macOS, Linux and Windows on amd64/arm64. A compatible host supplies Node 18+. No Go toolchain or executable download at startup is required. Verify the bundle checksum before importing. Import the bundle through your host’s local-extension installer, then check that the tools appear in a new chat.
 ''')
-# Quickstart keeps installation self-contained and version-matched.
+# Quickstart exposes latest installation; immutable artifacts retain exact versions.
 for file in ['docs/quickstart.mdx', 'docs/zh/quickstart.mdx', 'docs/guides/manual-quickstart.mdx', 'docs/zh/guides/manual-quickstart.mdx']:
  block(file,f'''<Tabs>
+  <Tab title="Node / npm">
+```bash
+npm install -g {npm_spec}
+isotopo doctor
+```
+  </Tab>
   <Tab title="macOS / Linux">
 ```bash
-curl -fsSL {base}/install.sh -o install-isotopo.sh
+curl -fsSL {latest}/install.sh -o install-isotopo.sh
 sh install-isotopo.sh
 export PATH="$HOME/.local/bin:$PATH"
 isotopo version
@@ -157,7 +174,7 @@ isotopo version
   </Tab>
   <Tab title="Windows PowerShell">
 ```powershell
-Invoke-WebRequest {base}/install.ps1 -OutFile install-isotopo.ps1
+Invoke-WebRequest {latest}/install.ps1 -OutFile install-isotopo.ps1
 ./install-isotopo.ps1
 $env:Path = "$env:LOCALAPPDATA\\iso-topology\\bin;$env:Path"
 isotopo version

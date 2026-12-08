@@ -6,9 +6,9 @@ MCP server by default; it also provides the explicit CLI commands below.
 
 ## Connect your agent
 
-Use the version-pinned command and portable MCP configuration in the
+Use the latest command and portable MCP configuration in the
 [MCP guide](https://iso-topology.mintlify.site/agent/MCP). The runtime is `npx`
-with arguments `--yes` and `@nexusfox88/iso-topology@<version>`.
+with arguments `--yes` and `@nexusfox88/iso-topology@latest`.
 
 Ask your agent to draw your architecture, inspect the result, and return links
 to the SVG and editable `.isotopo.json` project. For the next change, ask it to
@@ -16,11 +16,20 @@ read and edit that saved project. You do not need to write YAML.
 
 ## Open Studio or use the CLI
 
-Select the CLI explicitly:
+Without a global install, select the CLI explicitly:
 
 ```bash
-npx --yes --package=@nexusfox88/iso-topology isotopo studio
+npx --yes --package=@nexusfox88/iso-topology@latest isotopo studio
 ```
+
+Or install globally, then use the bare commands below:
+
+```bash
+npm install -g @nexusfox88/iso-topology@latest
+isotopo doctor
+```
+
+Keep npm's global executable directory on PATH. For npx, prefix each CLI command with `npx --yes --package=@nexusfox88/iso-topology@latest`.
 
 The official Node launcher for the native iso-topology engine. Node 20+ and
 `tar` (included in current macOS, Linux and Windows) are required. No Go toolchain
@@ -40,7 +49,7 @@ stdout remains protocol-only. There is no postinstall script.
 
 Cache: `~/.cache/iso-topology/<version>/<platform>`; override with
 `ISOTOPO_CACHE_DIR`. Removing this cache does not delete diagrams. Install a new
-package version to upgrade. Uninstall using `npm uninstall -g <package-name>`;
+package version to upgrade. Uninstall using `npm uninstall -g @nexusfox88/iso-topology`;
 remove the cache separately if desired.
 
 See https://iso-topology.mintlify.site/getting-started/01-install for native

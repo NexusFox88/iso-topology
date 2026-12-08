@@ -16,24 +16,35 @@ release, and only then publishes Registry metadata with GitHub OIDC. Published
 installer and npm registry tests run on Linux, macOS and Windows. Review every
 downstream job before declaring success.
 
-The version-pinned npm tarball can be used directly with npx even before npm registry
-publication. To publish the registry package initially, an authorized maintainer
-uses `npm login --registry=https://registry.npmjs.org` and
-`npm publish <tested-release-tarball> --registry=https://registry.npmjs.org`.
-The package also pins its publish registry so a local download mirror cannot
-redirect publication. Then configure that
-package's trusted publisher as GitHub repository NexusFox88/iso-topology with
-workflow release.yml (the calling workflow for regular releases and recovery).
-For recovery, dispatch Release with existing_release=true and the existing tag;
-it skips the build and uses the exact published artifacts through the same trust. The workflows store
-no npm token. On the initial release, npm publication may wait for this bootstrap;
-after manually publishing the reviewed tarball, rerun failed jobs. A new trusted
-publisher must complete a successful publish within two days or npm expires it;
-verify its status after the next patch release. A skipped duplicate publish does
-not validate a new trust connection. An existing
-version is accepted only when its metadata and bytes match exactly. Registry
-publication is a separate channel and must be verified explicitly. Never claim
-npm registry availability solely because a GitHub tarball exists.
+## Normal publishing and recovery
+
+The public npm package is live and the GitHub trusted publisher for
+NexusFox88/iso-topology's `release.yml` is validated. Normal releases use OIDC;
+maintainers do not need npm login or an npm token for each release. Check npm,
+Registry and all three platform jobs before declaring completion. npm processing
+can delay public visibility; verification waits up to fifteen minutes and still
+rejects mismatched bytes.
+
+For recovery, dispatch Release with `existing_release=true` and the existing tag.
+It skips rebuilding and uses the immutable published artifacts. Identical npm
+and Registry versions are retained; differing metadata or hashes fail closed.
+
+## First-time setup for a new package
+
+Only a new package or replacement trust needs bootstrap: authenticate its owner,
+publish the reviewed release tarball, then configure the GitHub trusted publisher
+for the calling workflow `release.yml`. Complete npm-required 2FA manually.
+Verify the first actual OIDC publication and the trust's Valid status; skipping
+an already-published version does not validate a new connection.
+
+## User-facing installation documentation
+
+Installation commands use `@latest` and native `/releases/latest/download/`
+installer URLs. `distribution/sync.py` generates the shared onboarding blocks.
+Release archives, checksums and official Registry metadata retain exact versions
+for integrity and reproducibility. Never replace those records with `latest`.
+Global npm and native installation expose bare CLI commands; npx instructions
+must retain the explicit package/CLI prefix through doctor, render and Studio.
 
 A failed channel can be retried for the same immutable bytes; do not overwrite
 published package bytes. Code/packaging fixes require a new version.

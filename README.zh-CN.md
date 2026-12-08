@@ -58,6 +58,8 @@ https://iso-topology.mintlify.site/zh/getting-started/01-install
 isotopo studio path/to/project.isotopo.json
 ```
 
+此命令适用于原生或 npm 全局安装；若 Agent 使用 npx，请使用它返回的完整启动命令，或参照下方手动安装。
+
 ![Studio 中的架构图、可编辑源码和本地保存状态](docs/assets/studio.png)
 
 打开终端打印的本地 URL。移动节点、修改名称、调整连线，等待保存确认。让 Agent 接手时，先请它读取刚保存的项目；准备分享时，再导出最新的 SVG。
@@ -65,6 +67,15 @@ isotopo studio path/to/project.isotopo.json
 [Studio 使用指南](https://iso-topology.mintlify.site/zh/guides/studio) · [保留手动布局（英文）](https://iso-topology.mintlify.site/guides/preserve-diagram-layout) · [试着增加队列（英文）](https://iso-topology.mintlify.site/articles/edit-architecture-diagrams-with-ai)
 
 ## 手动安装与接入
+
+已有 Node 20+ 和系统 tar？在终端安装最新版本：
+
+```bash
+npm install -g @nexusfox88/iso-topology@latest
+isotopo doctor
+```
+
+之后可直接运行本文的 `isotopo` 命令。不想全局安装时，使用 `npx --yes --package=@nexusfox88/iso-topology@latest isotopo studio path/to/project.isotopo.json` 打开 Agent 保存的项目。没有 Node 时选择下面的原生安装。
 
 在 macOS、Linux 或 Windows 上[安装原生 CLI](https://iso-topology.mintlify.site/zh/getting-started/01-install)，然后运行：
 

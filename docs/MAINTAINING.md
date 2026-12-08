@@ -24,7 +24,7 @@ the icon table, and the gallery. Inspect both light and dark mode and a narrow
 viewport. Local search can differ from the deployed search index.
 
 These docs describe `main`. Quickstart uses the stable distribution selected
-in `distribution/`; source-build examples may use `@main`. `@latest` selects the newest tagged release and may lag
+in `distribution/`; user-facing installation examples use `@latest`; unreleased development instructions may explicitly use `@main`. `@latest` selects the newest tagged release and may lag
 behind these docs. The owner authorized a full module migration for v0.17.0:
 Go imports and install paths now use `github.com/NexusFox88/iso-topology`.
 

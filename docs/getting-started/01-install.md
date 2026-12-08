@@ -4,21 +4,21 @@ description: "Install the CLI, build from source, or add the Go library to your 
 ---
 
 {/* distribution:start */}
-## Install the stable release — v0.23.3
+## Install the stable release — v0.23.4
 
 No Go toolchain or model API key is required. Choose the entry point for your workflow.
 
 | Entry point | Method |
 | --- | --- |
 | Local Studio / CLI | Use the native installer below |
-| Node / npx | Use the version-pinned npm package below |
+| Node / npx | Use the latest npm package below |
 | Agent | [MCP + Skill](/agent/MCP) |
 | Application integration | Go library below; a JS/React SDK is not yet provided |
 
 ### macOS / Linux
 
 ```bash
-curl -fsSL https://github.com/NexusFox88/iso-topology/releases/download/v0.23.3/install.sh -o install-isotopo.sh
+curl -fsSL https://github.com/NexusFox88/iso-topology/releases/latest/download/install.sh -o install-isotopo.sh
 sh install-isotopo.sh
 export PATH="$HOME/.local/bin:$PATH"
 isotopo doctor
@@ -30,7 +30,7 @@ The installer detects your CPU, verifies the archive SHA-256, and installs both 
 ### Windows PowerShell
 
 ```powershell
-Invoke-WebRequest https://github.com/NexusFox88/iso-topology/releases/download/v0.23.3/install.ps1 -OutFile install-isotopo.ps1
+Invoke-WebRequest https://github.com/NexusFox88/iso-topology/releases/latest/download/install.ps1 -OutFile install-isotopo.ps1
 ./install-isotopo.ps1
 $env:Path = "$env:LOCALAPPDATA\iso-topology\bin;$env:Path"
 isotopo doctor
@@ -39,35 +39,45 @@ isotopo studio
 
 Use `-InstallDir` and `-Version` to customize. If your local policy blocks downloaded scripts, use the manual release archive below.
 
+### Node / npm
+
+With Node 20+ and system tar already available, install in your terminal. Otherwise use the native installer above.
+
+```bash
+npm install -g @nexusfox88/iso-topology@latest
+isotopo doctor
+isotopo studio
+```
+
+This provides isotopo and isotopo-mcp commands. If they are not found, add the npm global executable directory to PATH, or use npx below without global installation permissions.
+
 ### Node / npx
 
 Requires Node 20+ and system tar. This npm package is a CLI/MCP launcher, not a frontend rendering SDK.
 
 ```bash
-npx --yes --package=@nexusfox88/iso-topology@0.23.3 isotopo studio
+npx --yes --package=@nexusfox88/iso-topology@latest isotopo studio
 ```
 
 The first run downloads the matching native engine and verifies SHA-256 values pinned in the package. Later runs reuse the verified cache, including offline. There is no postinstall script.
 
 Replace `studio` with `doctor` to check the setup, or with `render input.yaml out` to render a diagram.
 
-MCP clients use `npx --yes @nexusfox88/iso-topology@0.23.3`; the package default starts MCP. Studio/CLI use the explicit `isotopo` entry above.
+MCP clients use `npx --yes @nexusfox88/iso-topology@latest`; the package default starts MCP. Studio/CLI use the explicit `isotopo` entry above.
 
 If the npm registry is unavailable, the same versioned release package remains available:
 
-```bash
-npx --yes --package=https://github.com/NexusFox88/iso-topology/releases/download/v0.23.3/iso-topology-0.23.3.tgz isotopo studio
-```
+[Open the latest release to download the npm tarball or native installer](https://github.com/NexusFox88/iso-topology/releases/latest).
 
 ### Edit, upgrade and uninstall
 
 `isotopo studio` creates a starter only when architecture.yaml does not exist in the current directory. Existing files are preserved. Use `isotopo studio existing.yaml` for your file. Open the URL printed in the terminal; accepted edits auto-save to source. Stop with Ctrl+C.
 
-Upgrade: stop Studio and rerun the installer for the desired version; with npx, use that version’s package URL. Uninstall: remove isotopo and isotopo-mcp from the install directory (.exe on Windows). The npm engine cache is ~/.cache/iso-topology and can be removed separately. Your diagram files are kept.
+Upgrade: stop Studio and rerun the installer for the desired version; rerun `npm install -g @nexusfox88/iso-topology@latest` for a global npm install, or use `@latest` with npx; rerun `isotopo setup <client>` for native-path configurations, or restart npx-based MCP connections to load the update. Uninstall: for global npm run `npm uninstall -g @nexusfox88/iso-topology`; for native installation remove isotopo and isotopo-mcp from the install directory (.exe on Windows). The npm engine cache is ~/.cache/iso-topology and can be removed separately. Your diagram files are kept.
 
 ### Manual download
 
-[Download v0.23.3 native archives, checksums and MCPB](https://github.com/NexusFox88/iso-topology/releases/tag/v0.23.3).
+[Download v0.23.4 native archives, checksums and MCPB](https://github.com/NexusFox88/iso-topology/releases/tag/v0.23.4).
 
 macOS, Linux and Windows each have amd64 and arm64 builds. SVG needs no extra renderer; PNG needs an optional rasterizer.
 {/* distribution:end */}
@@ -163,7 +173,7 @@ Runtime depends on the machine and available cache.
 In another Go project:
 
 ```bash
-go get github.com/NexusFox88/iso-topology@main
+go get github.com/NexusFox88/iso-topology@latest
 ```
 
 ```go
