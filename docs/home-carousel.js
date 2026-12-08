@@ -9,16 +9,14 @@
     const art = hero.querySelector('.iso-system-art');
     const image = art.querySelector('img');
     const title = hero.querySelector('.iso-system-bar strong');
-    const type = hero.querySelector('.iso-system-type');
     const edit = hero.querySelector('.iso-system-bar > a');
     const caption = hero.querySelector('.iso-system-caption > p');
     const links = [...hero.querySelectorAll('.iso-system-caption > div > a')];
-    const slides = [{title: title.textContent, type: type.textContent, src: image.src,
+    const slides = [{title: title.textContent, src: image.src,
       alt: image.alt, href: art.href, description: caption.textContent,
       page: links[0].href, source: links[2].href, edit: edit.href, color: '#0B0B0E'},
       ...works.map(work => ({
         title: work.querySelector('h3 a').textContent.replace('↗', '').trim(),
-        type: ' / ' + work.querySelector('.iso-work-bar > span:last-child').textContent,
         src: work.querySelector('img').src, alt: work.querySelector('img').alt,
         href: work.querySelector('.iso-work-art').href,
         description: work.querySelector('.iso-work-copy > p').textContent,
@@ -38,12 +36,18 @@
       const el = element('button', '', text); el.type = 'button'; el.setAttribute('aria-label', label); return el;
     };
     const controls = element('div', 'iso-carousel-controls');
-    const heading = element('span', 'iso-carousel-label', zh ? '作品精选' : 'SELECTED WORK');
     const count = element('span', 'iso-carousel-count');
     const previous = button(zh ? '上一张作品' : 'Previous diagram', '←');
     const next = button(zh ? '下一张作品' : 'Next diagram', '→');
     const play = button('', ''); play.className = 'iso-carousel-play';
-    controls.append(heading, count, play, previous, next); hero.prepend(controls);
+    controls.append(count, previous, play, next);
+    hero.querySelector('.iso-system-bar').append(controls);
+    edit.classList.add('iso-carousel-edit');
+    edit.textContent = zh ? '改这张图 →' : 'Edit this diagram →';
+    hero.querySelector('.iso-system-caption > div').append(edit);
+    links[0].textContent = zh ? '架构说明' : 'Details';
+    links[1].textContent = zh ? '看大图 ↗' : 'Full size ↗';
+    links[2].textContent = zh ? '下载图源 ↓' : 'Source ↓';
     const picker = element('div', 'iso-carousel-picker');
     picker.setAttribute('role', 'group'); picker.setAttribute('aria-label', zh ? '选择作品' : 'Choose a diagram');
     const thumbs = slides.map((slide, i) => {
@@ -63,7 +67,7 @@
     let current = 0, auto = !motion.matches, hover = hero.matches(':hover'), visible = false, timer;
     function schedule() {
       clearTimeout(timer);
-      play.textContent = auto ? (zh ? 'Ⅱ 暂停' : 'Ⅱ Pause') : (zh ? '▷ 播放' : '▷ Play');
+      play.textContent = auto ? 'Ⅱ' : '▷';
       play.setAttribute('aria-label', auto ? (zh ? '暂停自动轮播' : 'Pause slideshow') : (zh ? '播放作品轮播' : 'Play slideshow'));
       if (auto && !hover && visible && !document.hidden) {
         timer = setTimeout(() => {
@@ -76,7 +80,7 @@
       current = (index + slides.length) % slides.length;
       if (manual) auto = false;
       const slide = slides[current];
-      title.textContent = slide.title; type.textContent = slide.type;
+      title.textContent = slide.title;
       image.src = slide.src; image.removeAttribute('srcset'); image.alt = slide.alt;
       art.href = slide.href; art.style.background = slide.color;
       art.setAttribute('aria-label', (zh ? '打开大图：' : 'Open full-size diagram: ') + slide.title);

@@ -10,7 +10,6 @@ mode: "custom"
     <div><p className="iso-dev-meta">iso-topology <span>/</span> 开源 · Apache-2.0</p><h1 id="iso-home-title">架构变了，<br />图也能接着改。</h1></div>
     <div className="iso-dev-intro-right"><p>向 Coding Agent 描述系统，生成 2.5D 架构图。继续对话修改，或在 Studio 中调整。</p><div className="iso-actions"><a className="iso-primary" href="#start-with-your-agent">开始绘图 <span aria-hidden="true">→</span></a><a className="iso-secondary" href="https://github.com/NexusFox88/iso-topology">GitHub <span aria-hidden="true">↗</span></a></div><a className="iso-dev-manual" href="/zh/quickstart#first-time-install-iso-topology">手动安装 →</a></div>
   </section>
-  <div className="iso-collection-nav" aria-label="作品导航"><a href="#architecture-collection">浏览 13 张作品 ↓</a><span>ClickHouse / DuckDB / LangChain / PostHog / E2B / Daytona / DeepSeek</span></div>
   <section className="iso-system-hero" aria-label="ClickHouse 分析生态架构">
     <div className="iso-system-bar"><span><strong>ClickHouse</strong><span className="iso-system-type"> / 分析生态架构</span></span><a href="/guides/start-from-gallery#clickhouse-analytics">使用这个模板 <span aria-hidden="true">↗</span></a></div>
     <a className="iso-system-art" href="/assets/clickhouse-hub.svg" aria-label="打开完整 ClickHouse 架构图"><img src="/assets/clickhouse-hub.svg" alt="分层的 ClickHouse 仓库连接数据库、流式管道和对象存储，以及可视化工具和应用客户端。" width="1600" height="971" fetchPriority="high" /></a>
@@ -22,65 +21,53 @@ mode: "custom"
     <a href="/guides/studio"><strong>Studio</strong><span>编辑已保存的项目</span><b aria-hidden="true">↗</b></a>
   </div>
   <section id="architecture-collection" className="iso-collection" aria-labelledby="iso-collection-title">
-    <div className="iso-dev-section-head"><div><p className="iso-collection-kicker">SELECTED WORK / 13</p><h2 id="iso-collection-title">同一个工具，不同的架构表达。</h2><p>玻璃、陶瓷、积木、云资源分层。选一张，带着自己的系统继续画。</p></div><a href="/gallery">全部 21 个案例 →</a></div>
+    <div className="iso-dev-section-head"><div><h2 id="iso-collection-title">架构示例</h2><p>选一张图，下载图源，或让 Agent 按你的系统修改。</p></div><a href="/gallery">全部 21 个案例 →</a></div>
     <div className="iso-collection-grid">
       <div className="iso-work iso-work-wide" id="work-langchain-agent-loop" data-work="langchain-agent-loop">
-        <div className="iso-work-bar"><span>02 / LangChain / LangGraph</span><span>翡翠玻璃 · Agent 执行循环</span></div>
         <a className="iso-work-art" href="/assets/cases/langchain-agent-loop.svg" style={{ background: "#071e1b" }} aria-label="LangChain / LangGraph：打开大图"><img src="/assets/cases/langchain-agent-loop.svg" alt="LangChain / LangGraph: 沿模型、工具和检查点，看一次 Agent 执行。" width="2373" height="1199" loading="lazy" /></a>
         <div className="iso-work-copy"><h3><a href="/examples/langchain-agent-loop">LangChain / LangGraph <span aria-hidden="true">↗</span></a></h3><p>沿模型、工具和检查点，看一次 Agent 执行。</p><div className="iso-work-actions"><a href="/assets/cases/langchain-agent-loop.svg">打开大图 ↗</a><a href="/assets/gallery/langchain-agent-loop.yaml">可编辑图源 ↓</a><a href="/guides/start-from-gallery#langchain-agent-loop">用 Agent 改这张图 →</a></div></div>
       </div>
       <div className="iso-work" id="work-duckdb-workbench" data-work="duckdb-workbench">
-        <div className="iso-work-bar"><span>03 / DuckDB</span><span>明黄工作台 · 嵌入式分析</span></div>
         <a className="iso-work-art" href="/assets/cases/duckdb-workbench.svg" style={{ background: "#f7f1dc" }} aria-label="DuckDB：打开大图"><img src="/assets/cases/duckdb-workbench.svg" alt="DuckDB: 从文件读取数据，在进程内运行 SQL，输出分析结果。" width="1992" height="1276" loading="lazy" /></a>
         <div className="iso-work-copy"><h3><a href="/examples/duckdb-workbench">DuckDB <span aria-hidden="true">↗</span></a></h3><p>从文件读取数据，在进程内运行 SQL，输出分析结果。</p><div className="iso-work-actions"><a href="/assets/cases/duckdb-workbench.svg">打开大图 ↗</a><a href="/assets/gallery/duckdb-workbench.yaml">可编辑图源 ↓</a><a href="/guides/start-from-gallery#duckdb-workbench">用 Agent 改这张图 →</a></div></div>
       </div>
       <div className="iso-work" id="work-posthog-event-factory" data-work="posthog-event-factory">
-        <div className="iso-work-bar"><span>04 / PostHog</span><span>彩色积木 · 事件处理</span></div>
         <a className="iso-work-art" href="/assets/cases/posthog-event-factory.svg" style={{ background: "#fff6e7" }} aria-label="PostHog：打开大图"><img src="/assets/cases/posthog-event-factory.svg" alt="PostHog: 分析事件、会话回放和功能开关，各走各的路径。" width="2009" height="1540" loading="lazy" /></a>
         <div className="iso-work-copy"><h3><a href="/examples/posthog-event-factory">PostHog <span aria-hidden="true">↗</span></a></h3><p>分析事件、会话回放和功能开关，各走各的路径。</p><div className="iso-work-actions"><a href="/assets/cases/posthog-event-factory.svg">打开大图 ↗</a><a href="/assets/gallery/posthog-event-factory.yaml">可编辑图源 ↓</a><a href="/guides/start-from-gallery#posthog-event-factory">用 Agent 改这张图 →</a></div></div>
       </div>
       <div className="iso-work" id="work-e2b-code-lab" data-work="e2b-code-lab">
-        <div className="iso-work-bar"><span>05 / E2B</span><span>琥珀玻璃 · 隔离执行</span></div>
         <a className="iso-work-art" href="/assets/cases/e2b-code-lab.svg" style={{ background: "#16141d" }} aria-label="E2B：打开大图"><img src="/assets/cases/e2b-code-lab.svg" alt="E2B: Agent 将代码送入沙箱，再取回文件和运行结果。" width="2487" height="1604" loading="lazy" /></a>
         <div className="iso-work-copy"><h3><a href="/examples/e2b-code-lab">E2B <span aria-hidden="true">↗</span></a></h3><p>Agent 将代码送入沙箱，再取回文件和运行结果。</p><div className="iso-work-actions"><a href="/assets/cases/e2b-code-lab.svg">打开大图 ↗</a><a href="/assets/gallery/e2b-code-lab.yaml">可编辑图源 ↓</a><a href="/guides/start-from-gallery#e2b-code-lab">用 Agent 改这张图 →</a></div></div>
       </div>
       <div className="iso-work" id="work-daytona-dev-workspace" data-work="daytona-dev-workspace">
-        <div className="iso-work-bar"><span>06 / Daytona</span><span>陶瓷质感 · 开发工作区</span></div>
         <a className="iso-work-art" href="/assets/cases/daytona-dev-workspace.svg" style={{ background: "#eaf3f4" }} aria-label="Daytona：打开大图"><img src="/assets/cases/daytona-dev-workspace.svg" alt="Daytona: 从仓库到开发环境、测试、应用和预览。" width="2251" height="1608" loading="lazy" /></a>
         <div className="iso-work-copy"><h3><a href="/examples/daytona-dev-workspace">Daytona <span aria-hidden="true">↗</span></a></h3><p>从仓库到开发环境、测试、应用和预览。</p><div className="iso-work-actions"><a href="/assets/cases/daytona-dev-workspace.svg">打开大图 ↗</a><a href="/assets/gallery/daytona-dev-workspace.yaml">可编辑图源 ↓</a><a href="/guides/start-from-gallery#daytona-dev-workspace">用 Agent 改这张图 →</a></div></div>
       </div>
       <div className="iso-work iso-work-wide" id="work-deepseek-tool-loop" data-work="deepseek-tool-loop">
-        <div className="iso-work-bar"><span>07 / DeepSeek</span><span>钴蓝玻璃 · 工具调用</span></div>
         <a className="iso-work-art" href="/assets/cases/deepseek-tool-loop.svg" style={{ background: "#0c1427" }} aria-label="DeepSeek：打开大图"><img src="/assets/cases/deepseek-tool-loop.svg" alt="DeepSeek: 模型请求调用工具，应用执行后将结果返回。" width="1987" height="1589" loading="lazy" /></a>
         <div className="iso-work-copy"><h3><a href="/examples/deepseek-tool-loop">DeepSeek <span aria-hidden="true">↗</span></a></h3><p>模型请求调用工具，应用执行后将结果返回。</p><div className="iso-work-actions"><a href="/assets/cases/deepseek-tool-loop.svg">打开大图 ↗</a><a href="/assets/gallery/deepseek-tool-loop.yaml">可编辑图源 ↓</a><a href="/guides/start-from-gallery#deepseek-tool-loop">用 Agent 改这张图 →</a></div></div>
       </div>
       <div className="iso-work" id="work-rag-two-paths" data-work="rag-two-paths">
-        <div className="iso-work-bar"><span>08 / RAG</span><span>透明分层 · 检索增强</span></div>
         <a className="iso-work-art" href="/assets/cases/rag-glass.svg" style={{ background: "#0a182a" }} aria-label="RAG：打开大图"><img src="/assets/cases/rag-glass.svg" alt="RAG: 文档索引和问答检索，共用一个向量库。" width="1961" height="1219" loading="lazy" /></a>
         <div className="iso-work-copy"><h3><a href="/examples/rag-pipeline">RAG <span aria-hidden="true">↗</span></a></h3><p>文档索引和问答检索，共用一个向量库。</p><div className="iso-work-actions"><a href="/assets/cases/rag-glass.svg">打开大图 ↗</a><a href="/assets/gallery/rag-two-paths.yaml">可编辑图源 ↓</a><a href="/guides/start-from-gallery#rag-two-paths">用 Agent 改这张图 →</a></div></div>
       </div>
       <div className="iso-work" id="work-aws-two-az" data-work="aws-two-az">
-        <div className="iso-work-bar"><span>09 / AWS</span><span>云资源分层 · 故障域</span></div>
         <a className="iso-work-art" href="/assets/cases/aws-failure-domains.svg" style={{ background: "#f4f7fa" }} aria-label="AWS：打开大图"><img src="/assets/cases/aws-failure-domains.svg" alt="AWS: 区分可用区内流量与跨可用区依赖。" width="1435" height="897" loading="lazy" /></a>
         <div className="iso-work-copy"><h3><a href="/concepts/why-isometric">AWS <span aria-hidden="true">↗</span></a></h3><p>区分可用区内流量与跨可用区依赖。</p><div className="iso-work-actions"><a href="/assets/cases/aws-failure-domains.svg">打开大图 ↗</a><a href="/assets/gallery/aws-two-az.yaml">可编辑图源 ↓</a><a href="/guides/start-from-gallery#aws-two-az">用 Agent 改这张图 →</a></div></div>
       </div>
       <div className="iso-work" id="work-microservices" data-work="microservices">
-        <div className="iso-work-bar"><span>10 / Background jobs</span><span>版画积木 · 异步报表</span></div>
         <a className="iso-work-art" href="/assets/cases/report-generation.svg" style={{ background: "#fffaec" }} aria-label="Background jobs：打开大图"><img src="/assets/cases/report-generation.svg" alt="Background jobs: 提交任务、生成报表，再获取已发布的文件。" width="1365" height="959" loading="lazy" /></a>
         <div className="iso-work-copy"><h3><a href="/examples/microservices">Background jobs <span aria-hidden="true">↗</span></a></h3><p>提交任务、生成报表，再获取已发布的文件。</p><div className="iso-work-actions"><a href="/assets/cases/report-generation.svg">打开大图 ↗</a><a href="/assets/gallery/microservices.yaml">可编辑图源 ↓</a><a href="/guides/start-from-gallery#microservices">用 Agent 改这张图 →</a></div></div>
       </div>
       <div className="iso-work" id="work-data-pipeline" data-work="data-pipeline">
-        <div className="iso-work-bar"><span>11 / Data pipeline</span><span>阶梯层次 · 数据处理</span></div>
         <a className="iso-work-art" href="/assets/cases/data-pipeline.svg" style={{ background: "#f4f1e9" }} aria-label="Data pipeline：打开大图"><img src="/assets/cases/data-pipeline.svg" alt="Data pipeline: 沿数据接入、转换到服务，查看处理过程。" width="2463" height="1368" loading="lazy" /></a>
         <div className="iso-work-copy"><h3><a href="/examples/data-pipeline">Data pipeline <span aria-hidden="true">↗</span></a></h3><p>沿数据接入、转换到服务，查看处理过程。</p><div className="iso-work-actions"><a href="/assets/cases/data-pipeline.svg">打开大图 ↗</a><a href="/assets/gallery/data-pipeline.yaml">可编辑图源 ↓</a><a href="/guides/start-from-gallery#data-pipeline">用 Agent 改这张图 →</a></div></div>
       </div>
       <div className="iso-work" id="work-star-schema" data-work="star-schema">
-        <div className="iso-work-bar"><span>12 / Star schema</span><span>放射构图 · 维度建模</span></div>
         <a className="iso-work-art" href="/assets/cases/star-schema.svg" style={{ background: "#f4f1e9" }} aria-label="Star schema：打开大图"><img src="/assets/cases/star-schema.svg" alt="Star schema: 事实表位于中心，直接连接各个维度。" width="1382" height="921" loading="lazy" /></a>
         <div className="iso-work-copy"><h3><a href="/examples/star-schema">Star schema <span aria-hidden="true">↗</span></a></h3><p>事实表位于中心，直接连接各个维度。</p><div className="iso-work-actions"><a href="/assets/cases/star-schema.svg">打开大图 ↗</a><a href="/assets/gallery/star-schema.yaml">可编辑图源 ↓</a><a href="/guides/start-from-gallery#star-schema">用 Agent 改这张图 →</a></div></div>
       </div>
       <div className="iso-work" id="work-snowflake-schema" data-work="snowflake-schema">
-        <div className="iso-work-bar"><span>13 / Snowflake schema</span><span>分支构图 · 规范化维度</span></div>
         <a className="iso-work-art" href="/assets/cases/snowflake-schema.svg" style={{ background: "#f4f1e9" }} aria-label="Snowflake schema：打开大图"><img src="/assets/cases/snowflake-schema.svg" alt="Snowflake schema: 从中心事实表，展开维度的层级关系。" width="2072" height="1381" loading="lazy" /></a>
         <div className="iso-work-copy"><h3><a href="/examples/snowflake-schema">Snowflake schema <span aria-hidden="true">↗</span></a></h3><p>从中心事实表，展开维度的层级关系。</p><div className="iso-work-actions"><a href="/assets/cases/snowflake-schema.svg">打开大图 ↗</a><a href="/assets/gallery/snowflake-schema.yaml">可编辑图源 ↓</a><a href="/guides/start-from-gallery#snowflake-schema">用 Agent 改这张图 →</a></div></div>
       </div>

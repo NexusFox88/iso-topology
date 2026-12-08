@@ -19,7 +19,7 @@
     if (i) {
       const source = works[i - 1];
       assert(image.src === source.querySelector('img').src, 'Image does not match selected case');
-      assert(hero.querySelector('.iso-system-bar > a').href === source.querySelector('.iso-work-actions a:nth-child(3)').href, 'Stale Agent entry');
+      assert(hero.querySelector('.iso-carousel-edit').href === source.querySelector('.iso-work-actions a:nth-child(3)').href, 'Stale Agent entry');
       const links = hero.querySelectorAll('.iso-system-caption > div > a');
       assert(links[0].href === source.querySelector('h3 a').href, 'Stale article');
       assert(links[1].href === source.querySelector('.iso-work-art').href, 'Stale image link');
@@ -36,7 +36,7 @@
   let bubbled = false;
   const trap = () => { bubbled = true; };
   document.addEventListener('click', trap);
-  const link = hero.querySelector('.iso-system-bar > a');
+  const link = hero.querySelector('.iso-carousel-edit');
   const event = new MouseEvent('click', {bubbles: true, cancelable: true});
   event.preventDefault(); link.dispatchEvent(event);
   document.removeEventListener('click', trap);
