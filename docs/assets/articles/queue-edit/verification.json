@@ -1,0 +1,28 @@
+{
+  "existing_positions_preserved": 5,
+  "reopened_svg_identical": true,
+  "readability": {
+    "occlusions": 0,
+    "body_occlusions": 0,
+    "crossings": 0,
+    "tunnels": 0,
+    "overlaps": 0,
+    "bends": 5,
+    "length": 1549.754,
+    "cost": 0.2549754,
+    "score": 0.796828368109845
+  },
+  "defects": [
+    {
+      "kind": "iso-route-clearance-unresolved",
+      "severity": "warning",
+      "location": "iso routes",
+      "message": "non-convex opaque body coverage"
+    }
+  ],
+  "excerpts": {
+    "api": "- id: api\n  label: API\n  shape: rectangle\n  geom:\n    w: 170\n    d: 130\n    h: 38",
+    "queue": "- id: queue\n  label: Queue\n  shape: rectangle\n  icon: iso://glyph/queue/DCEBF2\n  geom:\n    w: 120\n    d: 100\n    h: 25",
+    "worker": "- id: worker\n  label: Worker\n  shape: rectangle\n  icon: iso://glyph/cpu/DCEBF2\n  geom:\n    w: 120\n    d: 100\n    h: 25"
+  }
+}

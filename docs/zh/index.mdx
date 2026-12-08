@@ -20,34 +20,42 @@ mode: "custom"
     <a href="/reference/cli"><strong>CLI</strong><span>在终端生成图片</span><b aria-hidden="true">↗</b></a>
     <a href="/guides/studio"><strong>Studio</strong><span>编辑已保存的项目</span><b aria-hidden="true">↗</b></a>
   </div>
-  <section className="iso-edit-demo" aria-labelledby="iso-edit-title">
-    <div className="iso-dev-section-head"><div><h2 id="iso-edit-title">在现有架构图中，加一个队列。</h2><p>切换查看两次保存的结果，原有节点保持在原来的位置。</p></div></div>
-  <section className="iso-project" aria-label="可编辑架构示例">
-    <div className="iso-project-bar"><span><b aria-hidden="true">◇</b> 示例项目 <span className="iso-project-path">/ background-jobs</span></span><a href="/assets/articles/queue-edit/after.isotopo.json">获取可编辑项目 <span aria-hidden="true">↓</span></a></div>
-    <div className="iso-project-body">
-      <div className="iso-change-panel">
-        <p className="iso-panel-label">本次修改</p>
-        <p className="iso-change-description">在 API 和 Worker 之间插入 Queue。保留其他组件、连接与配色。</p>
-        <div className="iso-edge-diff" aria-label="连接变化"><span className="iso-diff-remove">− API → Worker</span><span className="iso-diff-add">+ API → Queue</span><span className="iso-diff-add">+ Queue → Worker</span></div>
-        <div className="iso-change-facts"><p>保留 5 个原有节点的位置</p><p>新增 1 个节点 · 替换为 2 条连接</p></div>
-        <a className="iso-project-guide" href="/zh/articles/edit-architecture-diagrams-with-ai">复现这次修改 <span aria-hidden="true">→</span></a>
+
+  <section className="iso-workflow-section iso-source-demo" aria-labelledby="iso-source-title">
+    <div className="iso-feature-heading"><div><p className="iso-feature-kicker">01 / DIAGRAM AS CODE</p><h2 id="iso-source-title">架构图，<br />和代码一起维护。</h2></div><div><p>Agent 编写源文件，你把它和代码一起保存在项目里。系统变了，修改源文件、审查差异，再次出图。</p><a href="/zh/guides/architecture-diagrams-from-code">从源文件到架构图 ↗</a></div></div>
+    <div className="iso-source-pair">
+      <div className="iso-source-editor">
+        <div className="iso-file-heading"><span>architecture.yaml</span><span>YAML</span></div>
+        <div className="iso-source-picker" role="group" aria-label="查看节点"><button type="button" data-source-id="api" aria-pressed="false">API</button><button type="button" data-source-id="queue" aria-pressed="true">Queue</button><button type="button" data-source-id="worker" aria-pressed="false">Worker</button></div>
+        <pre className="iso-source-excerpt"><code>- id: queue<br />  label: Queue<br />  shape: rectangle<br />  icon: iso://glyph/queue/DCEBF2<br />  geom:<br />    w: 120<br />    d: 100<br />    h: 25</code></pre>
+        <p className="iso-source-note">这里展示真实项目中的节点片段。选择名称，查看它在图中的对应位置。</p>
+        <div className="iso-feature-links"><a href="https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/articles/queue-edit/after.yaml">完整源文件 ↓</a><a href="https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/articles/queue-edit/after.isotopo.json">可编辑项目 ↓</a></div>
       </div>
-      <div className="iso-preview-tabs">
-        <Tabs>
-          <Tab title="修改后">
-            <a className="iso-preview-image" href="/assets/articles/queue-edit/after.svg" aria-label="打开完整的修改后架构图"><img src="/assets/articles/queue-edit/after.svg" alt="API 通过新队列分发任务，Client、Redis、Postgres 和 Worker 保持原有位置" width="1600" height="980" loading="lazy" /></a>
-          </Tab>
-          <Tab title="修改前">
-            <a className="iso-preview-image" href="/assets/articles/queue-edit/before.svg" aria-label="打开完整的原始架构图"><img src="/assets/articles/queue-edit/before.svg" alt="原始五组件架构，API 直接连接 Worker" width="1600" height="980" loading="lazy" /></a>
-          </Tab>
-        </Tabs>
-      </div>
+      <div className="iso-source-canvas" aria-label="与源文件对应的架构图预览"><img src="/assets/articles/queue-edit/after.svg" alt="API 通过 Queue 向 Worker 分发任务，并连接 Redis 和 Postgres。" width="1266" height="775" loading="lazy" /></div>
     </div>
-    <div className="iso-project-footer"><span>由 iso-topology 渲染 <span className="iso-foot-divider">/</span> SVG + .isotopo.json</span><a href="/articles/edit-architecture-diagrams-with-ai#3-review-the-source-change-before-the-picture">查看源文件变化 →</a></div>
   </section>
+  <section className="iso-workflow-section iso-edit-demo" aria-labelledby="iso-edit-title">
+    <div className="iso-feature-heading"><div><p className="iso-feature-kicker">02 / EDIT + VERIFY</p><h2 id="iso-edit-title">加一个队列，<br />看清每处变化。</h2></div><div><p>“在 API 和 Worker 之间增加队列。”查看源文件差异、对比修改前后的图，再检查报告，决定是否接受这次修改。</p><a href="/articles/edit-architecture-diagrams-with-ai">复现这次修改 ↗</a></div></div>
+    <div className="iso-revision-pair">
+      <div className="iso-revision-diff"><div className="iso-file-heading"><span>architecture.yaml</span><a href="https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/articles/queue-edit/change.diff">完整 diff ↗</a></div><p className="iso-diff-label">连线变更</p><pre><code><span className="iso-diff-remove">− API → Worker</span><span className="iso-diff-add">+ API → Queue</span><span className="iso-diff-add">+ Queue → Worker</span></code></pre><p>增加一个节点，将一条连线替换为两条。原有五个节点的位置保持不变。</p></div>
+      <div className="iso-revision-preview"><div className="iso-revision-toolbar"><div role="group" aria-label="对比版本"><button type="button" data-revision="before" aria-pressed="false">修改前</button><button type="button" data-revision="after" aria-pressed="true">修改后</button></div><a data-revision-project="true" href="https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/articles/queue-edit/after.isotopo.json">下载此版本 ↓</a></div><img src="/assets/articles/queue-edit/after.svg" alt="修改后：API → Queue → Worker。" width="1266" height="775" loading="lazy" /></div>
+    </div>
+    <div className="iso-verification" aria-label="实际修改检查结果"><div><strong>5 / 5</strong><span>原有节点位置保留</span></div><div><strong>0</strong><span>检测到的连线交叉</span></div><div><strong>SVG = SVG</strong><span>重新打开后，导出结果一致</span></div></div>
+    <div className="iso-review-warning"><p className="iso-warning-label">1 条路由警告需要人工复核</p><p><code>iso-route-clearance-unresolved</code> — 报告提示“non-convex opaque body coverage”。请在实际图中复核非凸形状附近的连线覆盖范围。</p><a href="https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/articles/queue-edit/report.json">查看渲染报告 ↗</a><a href="https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/articles/queue-edit/verification.json">查看修改检查记录 ↗</a></div>
+  </section>
+  <section className="iso-workflow-section iso-studio-demo" aria-labelledby="iso-studio-title">
+    <div className="iso-feature-heading"><div><p className="iso-feature-kicker">03 / HUMAN IN STUDIO</p><h2 id="iso-studio-title">轮到你，<br />把细节调到位。</h2></div><div><p>在 Studio 打开刚保存的项目。移动节点、修改标签，把源文件和布局一起保存，下次从这里继续。</p><a href="/zh/guides/studio">在 Studio 打开项目 ↗</a></div></div>
+    <div className="iso-studio-recording" role="figure">
+<video controls playsInline preload="none" poster="/assets/home-workflow/studio-poster.png" aria-label="Studio 操作：移动 Queue 节点并改名为 Job queue">
+<source src="/assets/home-workflow/studio-edit.mp4" type="video/mp4" />
+<track kind="captions" src="https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/home-workflow/studio-en.vtt" srcLang="en" label="English" />
+<track kind="captions" src="https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/home-workflow/studio-zh.vtt" srcLang="zh" label="中文" />
+</video>
+<div className="iso-studio-caption"><span>本地 Studio 实录 · 移动 → 改名 → 保存</span><a href="https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/home-workflow/studio-project.isotopo.json">下载调整后的项目 ↓</a></div>
+</div>
   </section>
   <section id="architecture-collection" className="iso-collection" aria-labelledby="iso-collection-title">
-    <div className="iso-dev-section-head"><div><h2 id="iso-collection-title">架构示例</h2><p>选一张图，下载图源，或让 Agent 按你的系统修改。</p></div><a href="/gallery">全部 21 个案例 →</a></div>
+    <div className="iso-dev-section-head"><div><h2 id="iso-collection-title">不同系统，各有表达。</h2><p>选一个起点，再把它变成你的架构。</p></div><a href="/gallery">全部 21 个案例 →</a></div>
     <div className="iso-collection-grid">
       <div className="iso-work iso-work-wide" id="work-clickhouse-analytics" data-work="clickhouse-analytics">
         <a className="iso-work-art" href="/assets/clickhouse-hub.svg" style={{ background: "#0b0b0e" }} aria-label="ClickHouse：打开大图"><img src="/assets/clickhouse-hub.svg" alt="ClickHouse: 数据库源 → 数据接入 → ClickHouse → 查询客户端" width="1600" height="971" loading="lazy" /></a>

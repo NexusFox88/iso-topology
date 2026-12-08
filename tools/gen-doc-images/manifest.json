@@ -511,6 +511,7 @@
     "articles/mermaid-isometric/01-service-hero.svg": "Reviewed comparison composition/native export; graph parity and source/export integrity checked by tools/gen-doc-images/editorial/mermaid-isometric/check.py.",
     "articles/mermaid-isometric/03-duckdb-comparison.svg": "Reviewed comparison composition/native export; graph parity and source/export integrity checked by tools/gen-doc-images/editorial/mermaid-isometric/check.py.",
     "articles/queue-edit/comparison.svg": "Editorial before/after frame embedding native SVGs. Reproduced and checked by tools/queue-edit/build.py.",
-    "articles/queue-edit/comparison.png": "Raster of the reproduced editorial frame; checked by tools/queue-edit/build.py."
+    "articles/queue-edit/comparison.png": "Raster of the reproduced editorial frame; checked by tools/queue-edit/build.py.",
+    "home-workflow/studio-poster.png": "Real Studio UI screenshot from the queue refinement session. Capture and replay evidence: tools/home-workflow/README.md."
   }
 }

@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00.000 --> 00:02.000
+Open the saved project in Studio.
+
+00:02.000 --> 00:03.440
+Drag Queue to adjust its position.
+
+00:03.440 --> 00:05.440
+The canvas updates the saved layout.
+
+00:05.440 --> 00:08.440
+Rename Queue to Job queue.
+
+00:08.440 --> 00:11.480
+Reopen the project: the label and position are preserved.

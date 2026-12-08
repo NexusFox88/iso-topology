@@ -20,34 +20,42 @@ mode: "custom"
     <a href="/reference/cli"><strong>CLI</strong><span>Render from your terminal</span><b aria-hidden="true">↗</b></a>
     <a href="/guides/studio"><strong>Studio</strong><span>Edit the saved project</span><b aria-hidden="true">↗</b></a>
   </div>
-  <section className="iso-edit-demo" aria-labelledby="iso-edit-title">
-    <div className="iso-dev-section-head"><div><h2 id="iso-edit-title">Add a queue to an existing diagram.</h2><p>Switch between the two saved revisions. The original nodes stay in place.</p></div></div>
-  <section className="iso-project" aria-label="Editable architecture example">
-    <div className="iso-project-bar"><span><b aria-hidden="true">◇</b> EXAMPLE PROJECT <span className="iso-project-path">/ background-jobs</span></span><a href="/assets/articles/queue-edit/after.isotopo.json">Get the project <span aria-hidden="true">↓</span></a></div>
-    <div className="iso-project-body">
-      <div className="iso-change-panel">
-        <p className="iso-panel-label">THE CHANGE</p>
-        <p className="iso-change-description">Insert a Queue between API and Worker. Keep the other components, connections and colors.</p>
-        <div className="iso-edge-diff" aria-label="Connection changes"><span className="iso-diff-remove">− API → Worker</span><span className="iso-diff-add">+ API → Queue</span><span className="iso-diff-add">+ Queue → Worker</span></div>
-        <div className="iso-change-facts"><p>5 existing positions preserved</p><p>1 node added · 2 replacement edges</p></div>
-        <a className="iso-project-guide" href="/articles/edit-architecture-diagrams-with-ai">Reproduce this edit <span aria-hidden="true">→</span></a>
+
+  <section className="iso-workflow-section iso-source-demo" aria-labelledby="iso-source-title">
+    <div className="iso-feature-heading"><div><p className="iso-feature-kicker">01 / DIAGRAM AS CODE</p><h2 id="iso-source-title">A diagram that lives<br />in your repo.</h2></div><div><p>Your agent writes the source. Keep it alongside your code, review the changes, and render it again when your system changes.</p><a href="/guides/architecture-diagrams-from-code">From source to diagram ↗</a></div></div>
+    <div className="iso-source-pair">
+      <div className="iso-source-editor">
+        <div className="iso-file-heading"><span>architecture.yaml</span><span>YAML</span></div>
+        <div className="iso-source-picker" role="group" aria-label="Inspect a node"><button type="button" data-source-id="api" aria-pressed="false">API</button><button type="button" data-source-id="queue" aria-pressed="true">Queue</button><button type="button" data-source-id="worker" aria-pressed="false">Worker</button></div>
+        <pre className="iso-source-excerpt"><code>- id: queue<br />  label: Queue<br />  shape: rectangle<br />  icon: iso://glyph/queue/DCEBF2<br />  geom:<br />    w: 120<br />    d: 100<br />    h: 25</code></pre>
+        <p className="iso-source-note">A node excerpt from the actual project. Select a name to locate it in the drawing.</p>
+        <div className="iso-feature-links"><a href="https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/articles/queue-edit/after.yaml">Full source ↓</a><a href="https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/articles/queue-edit/after.isotopo.json">Editable project ↓</a></div>
       </div>
-      <div className="iso-preview-tabs">
-        <Tabs>
-          <Tab title="After">
-            <a className="iso-preview-image" href="/assets/articles/queue-edit/after.svg" aria-label="Open the revised architecture at full size"><img src="/assets/articles/queue-edit/after.svg" alt="API dispatches work through a new queue; Client, Redis, Postgres and Worker retain their positions" width="1600" height="980" loading="lazy" /></a>
-          </Tab>
-          <Tab title="Before">
-            <a className="iso-preview-image" href="/assets/articles/queue-edit/before.svg" aria-label="Open the original architecture at full size"><img src="/assets/articles/queue-edit/before.svg" alt="The original five-component architecture with a direct API-to-Worker connection" width="1600" height="980" loading="lazy" /></a>
-          </Tab>
-        </Tabs>
-      </div>
+      <div className="iso-source-canvas" aria-label="Source-linked diagram preview"><img src="/assets/articles/queue-edit/after.svg" alt="API sends work through Queue to Worker, alongside Redis and Postgres." width="1266" height="775" loading="lazy" /></div>
     </div>
-    <div className="iso-project-footer"><span>Rendered by iso-topology <span className="iso-foot-divider">/</span> SVG + .isotopo.json</span><a href="/articles/edit-architecture-diagrams-with-ai#3-review-the-source-change-before-the-picture">View the source change →</a></div>
   </section>
+  <section className="iso-workflow-section iso-edit-demo" aria-labelledby="iso-edit-title">
+    <div className="iso-feature-heading"><div><p className="iso-feature-kicker">02 / EDIT + VERIFY</p><h2 id="iso-edit-title">Make a change.<br />Check the result.</h2></div><div><p>“Add a queue between API and Worker.” Review the source diff, compare the drawings, and inspect the report before accepting the revision.</p><a href="/articles/edit-architecture-diagrams-with-ai">Reproduce this edit ↗</a></div></div>
+    <div className="iso-revision-pair">
+      <div className="iso-revision-diff"><div className="iso-file-heading"><span>architecture.yaml</span><a href="https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/articles/queue-edit/change.diff">Full diff ↗</a></div><p className="iso-diff-label">CONNECTION CHANGE</p><pre><code><span className="iso-diff-remove">− API → Worker</span><span className="iso-diff-add">+ API → Queue</span><span className="iso-diff-add">+ Queue → Worker</span></code></pre><p>One node added. One connection replaced by two. The five existing node positions stay put.</p></div>
+      <div className="iso-revision-preview"><div className="iso-revision-toolbar"><div role="group" aria-label="Compare revisions"><button type="button" data-revision="before" aria-pressed="false">Before</button><button type="button" data-revision="after" aria-pressed="true">After</button></div><a data-revision-project="true" href="https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/articles/queue-edit/after.isotopo.json">Get this project ↓</a></div><img src="/assets/articles/queue-edit/after.svg" alt="Revised diagram with API → Queue → Worker." width="1266" height="775" loading="lazy" /></div>
+    </div>
+    <div className="iso-verification" aria-label="Measured revision checks"><div><strong>5 / 5</strong><span>existing positions preserved</span></div><div><strong>0</strong><span>detected connector crossings</span></div><div><strong>SVG = SVG</strong><span>identical export after reopening</span></div></div>
+    <div className="iso-review-warning"><p className="iso-warning-label">1 routing warning to inspect</p><p><code>iso-route-clearance-unresolved</code> — The report flags “non-convex opaque body coverage”. Review non-convex body coverage in the rendered drawing.</p><a href="https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/articles/queue-edit/report.json">Read the renderer report ↗</a><a href="https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/articles/queue-edit/verification.json">Read the revision checks ↗</a></div>
+  </section>
+  <section className="iso-workflow-section iso-studio-demo" aria-labelledby="iso-studio-title">
+    <div className="iso-feature-heading"><div><p className="iso-feature-kicker">03 / HUMAN IN STUDIO</p><h2 id="iso-studio-title">Your turn.<br />Move it into place.</h2></div><div><p>Open the saved project in Studio. Move a node, change its label, and save the source and layout together. Your next edit starts here.</p><a href="/guides/studio">Open a project in Studio ↗</a></div></div>
+    <div className="iso-studio-recording" role="figure">
+<video controls playsInline preload="none" poster="/assets/home-workflow/studio-poster.png" aria-label="Studio session: reposition Queue and rename it Job queue">
+<source src="/assets/home-workflow/studio-edit.mp4" type="video/mp4" />
+<track kind="captions" src="https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/home-workflow/studio-en.vtt" srcLang="en" label="English" />
+<track kind="captions" src="https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/home-workflow/studio-zh.vtt" srcLang="zh" label="中文" />
+</video>
+<div className="iso-studio-caption"><span>Captured in local Studio · move → rename → save</span><a href="https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/home-workflow/studio-project.isotopo.json">Download the saved project ↓</a></div>
+</div>
   </section>
   <section id="architecture-collection" className="iso-collection" aria-labelledby="iso-collection-title">
-    <div className="iso-dev-section-head"><div><h2 id="iso-collection-title">Examples</h2><p>Open a diagram, download its source, or ask your agent to adapt it.</p></div><a href="/gallery">All 21 examples →</a></div>
+    <div className="iso-dev-section-head"><div><h2 id="iso-collection-title">Different systems. Different ways to show them.</h2><p>Choose a starting point, then make it yours.</p></div><a href="/gallery">All 21 examples →</a></div>
     <div className="iso-collection-grid">
       <div className="iso-work iso-work-wide" id="work-clickhouse-analytics" data-work="clickhouse-analytics">
         <a className="iso-work-art" href="/assets/clickhouse-hub.svg" style={{ background: "#0b0b0e" }} aria-label="ClickHouse: open full-size diagram"><img src="/assets/clickhouse-hub.svg" alt="ClickHouse: Database sources → ingestion → ClickHouse → query clients" width="1600" height="971" loading="lazy" /></a>
