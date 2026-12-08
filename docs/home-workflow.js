@@ -4,13 +4,70 @@
   function mount(home) {
     const source = home.querySelector('.iso-source-demo');
     const revision = home.querySelector('.iso-revision-preview');
-    if (!source || !revision || !window.isoWorkflowEvidence || !home.querySelector('.iso-studio-recording video') || mounted.has(home)) return;
+    const bench = home.querySelector('.iso-workbench');
+    if (!source || !revision || !bench?.querySelector('.iso-workbench-tabs') || !window.isoWorkflowEvidence || !home.querySelector('.iso-studio-recording video') || mounted.has(home)) return;
     const evidence = window.isoWorkflowEvidence;
     const checks = evidence.checks;
     const urls = [];
     const abort = new AbortController();
-    const on = (el, name, fn) => el.addEventListener(name, fn, {signal: abort.signal});
+    const on = (el, name, fn, options = {}) => el.addEventListener(name, fn, {...options, signal: abort.signal});
     const zh = home.lang === 'zh';
+    const tabs = [...bench.querySelectorAll('[data-workflow-tab]')];
+    const panels = [...bench.querySelectorAll('[data-workflow-panel]')];
+    const video = home.querySelector('.iso-studio-recording video');
+    const tablist = bench.querySelector('.iso-workbench-tabs');
+    tablist.setAttribute('role', 'tablist');
+    function showPanel(name, focus = false) {
+      if (!panels.some(p => p.dataset.workflowPanel === name)) return;
+      panels.forEach(p => {
+        const active = p.dataset.workflowPanel === name;
+        p.hidden = !active;
+        p.setAttribute('role', 'tabpanel');
+        p.setAttribute('aria-labelledby', `workflow-tab-${p.dataset.workflowPanel}`);
+      });
+      tabs.forEach(t => {
+        const active = t.dataset.workflowTab === name;
+        t.id = `workflow-tab-${t.dataset.workflowTab}`;
+        t.setAttribute('role', 'tab');
+        t.setAttribute('aria-controls', `iso-${t.dataset.workflowTab}-panel`);
+        t.setAttribute('aria-selected', String(active));
+        t.tabIndex = active ? 0 : -1;
+        if (active && focus) t.focus({preventScroll: true});
+      });
+      bench.dataset.panel = name;
+      if (name !== 'studio') video.pause();
+    }
+    tabs.forEach((tab, i) => {
+      on(tab, 'click', event => {
+        event.preventDefault(); event.stopPropagation();
+        showPanel(tab.dataset.workflowTab);
+      });
+      on(tab, 'keydown', event => {
+        if (event.key === ' ' || event.key === 'Enter') {
+          event.preventDefault(); showPanel(tab.dataset.workflowTab, true); return;
+        }
+        const index = {ArrowRight: (i + 1) % tabs.length, ArrowLeft: (i + tabs.length - 1) % tabs.length, Home: 0, End: tabs.length - 1}[event.key];
+        if (index === undefined) return;
+        event.preventDefault(); showPanel(tabs[index].dataset.workflowTab, true);
+      });
+    });
+    // Keep old section URLs and native fallback links useful after enhancement.
+    const hashPanel = () => location.hash.match(/^#iso-(source|edit|studio)-(title|panel)$/)?.[1];
+    on(home, 'click', event => {
+      const link = event.target.closest('a');
+      if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const name = link.dataset.workflowLink || link.getAttribute('href')?.match(/^#iso-(source|edit|studio)-(title|panel)$/)?.[1];
+      if (!name || link.hasAttribute('data-workflow-tab')) return;
+      event.preventDefault(); event.stopPropagation();
+      showPanel(name, true);
+      history.replaceState(null, '', `#iso-${name}-title`);
+      bench.scrollIntoView({block: 'start', behavior: 'instant'});
+    }, {capture: true});
+    on(window, 'hashchange', () => {
+      const name = hashPanel();
+      if (name) { showPanel(name); bench.scrollIntoView({block: 'start', behavior: 'instant'}); }
+    });
+    showPanel(hashPanel() || 'source');
     const canvas = source.querySelector('.iso-source-canvas');
     const choices = [...source.querySelectorAll('[data-source-id]')];
     choices.forEach(b => { b.disabled = true; });
@@ -62,7 +119,6 @@
         document.body.append(download); download.click(); download.remove();
       }, {capture: true, signal: abort.signal});
     });
-    const video = home.querySelector('.iso-studio-recording video');
     video.querySelectorAll('track').forEach(track => track.remove());
     for (const [lang, text] of Object.entries(evidence.captions)) {
       const track = document.createElement('track');

@@ -7832,14 +7832,29 @@ Give your existing coding agent one prompt to install iso-topology and draw. Kee
     <a className="iso-system-art" style={{ background: "#071e1b" }} href="/assets/cases/langchain-agent-loop.svg" aria-label="Open the complete LangChain / LangGraph architecture diagram"><img src="/assets/cases/langchain-agent-loop.svg" alt="Follow the model, tools and checkpoints through one execution loop." width="2373" height="1199" fetchPriority="high" /></a>
     <div className="iso-system-caption"><p>Follow the model, tools and checkpoints through one execution loop.</p><div><a href="/examples/langchain-agent-loop">Walk through the architecture →</a><a href="/assets/cases/langchain-agent-loop.svg">Full-size SVG ↗</a><a href="/assets/gallery/langchain-agent-loop.yaml">Editable source ↓</a></div></div>
   </section>
-  <div className="iso-dev-tools" aria-label="Product interfaces">
-    <a href="/agent/workflow"><strong>MCP</strong><span>Connect your coding agent</span><b aria-hidden="true">↗</b></a>
-    <a href="/reference/cli"><strong>CLI</strong><span>Render from your terminal</span><b aria-hidden="true">↗</b></a>
-    <a href="/guides/studio"><strong>Studio</strong><span>Edit the saved project</span><b aria-hidden="true">↗</b></a>
-  </div>
+  <section className="iso-capabilities" aria-label="Working with a diagram">
+    <a className="iso-capability" href="#iso-source-panel" data-workflow-link="source">
+      <div className="iso-capability-visual iso-capability-code"><span className="iso-mini-file">architecture.yaml</span><div className="iso-mini-code"><span>- id: queue</span><span>  label: Queue</span><span>  shape: rectangle</span></div><span className="iso-mini-foot">YAML → SVG</span></div>
+      <h2>Diagrams as code</h2><p>Your agent writes the YAML. Keep it in Git and render the same source from the CLI or MCP.</p><span className="iso-capability-link">Inspect the source →</span>
+    </a>
+    <a className="iso-capability" href="#iso-edit-panel" data-workflow-link="edit">
+      <div className="iso-capability-visual iso-capability-diff"><span className="iso-mini-file">change.diff</span><div className="iso-mini-code"><span className="iso-diff-remove">− API → Worker</span><span className="iso-diff-add">+ API → Queue</span><span className="iso-diff-add">+ Queue → Worker</span></div><span className="iso-mini-foot">+1 node · +2 / −1 connections</span></div>
+      <h2>Review what changed</h2><p>Add a queue without starting over. Compare the drawings, source diff and renderer report.</p><span className="iso-capability-link">Compare a revision →</span>
+    </a>
+    <a className="iso-capability" href="#iso-studio-panel" data-workflow-link="studio">
+      <div className="iso-capability-visual iso-capability-studio"><img src="/assets/home-workflow/studio-poster.png" alt="Queue selected in the local Studio editor" width="1280" height="800" loading="lazy" /><span className="iso-mini-foot">Studio · 00:11</span><span className="iso-mini-play" aria-hidden="true">▷</span></div>
+      <h2>Adjust it in Studio</h2><p>Drag a node, change a label, save. The source and layout stay together for the next edit.</p><span className="iso-capability-link">Watch the edit →</span>
+    </a>
+  </section>
+  <div className="iso-workbench" id="diagram-workflow">
+    <div className="iso-workbench-heading"><h2>Edit an architecture diagram</h2><p>A small API, a new queue, and the files behind the drawing.</p></div>
+    <div role="navigation" className="iso-workbench-tabs" aria-label="Explore the editing workflow"><a href="#iso-source-panel" data-workflow-tab="source">Source</a><a href="#iso-edit-panel" data-workflow-tab="edit">Edit & verify</a><a href="#iso-studio-panel" data-workflow-tab="studio">Studio</a></div>
 
-  <section className="iso-workflow-section iso-source-demo" aria-labelledby="iso-source-title">
-    <div className="iso-feature-heading"><div><p className="iso-feature-kicker">01 / DIAGRAM AS CODE</p><h2 id="iso-source-title">A diagram that lives<br />in your repo.</h2></div><div><p>Your agent writes the source. Keep it alongside your code, review the changes, and render it again when your system changes.</p><a href="/guides/architecture-diagrams-from-code">From source to diagram ↗</a></div></div>
+  <section className="iso-workflow-section iso-source-demo" data-workflow-panel="source" id="iso-source-panel" aria-labelledby="iso-source-title">
+    <div className="iso-feature-heading">
+      <h3 id="iso-source-title">Select a node to inspect its YAML.</h3>
+      <a href="/guides/architecture-diagrams-from-code">Source guide ↗</a>
+    </div>
     <div className="iso-source-pair">
       <div className="iso-source-editor">
         <div className="iso-file-heading"><span>architecture.yaml</span><span>YAML</span></div>
@@ -7851,8 +7866,11 @@ Give your existing coding agent one prompt to install iso-topology and draw. Kee
       <div className="iso-source-canvas" aria-label="Source-linked diagram preview"><img src="/assets/articles/queue-edit/after.svg" alt="API sends work through Queue to Worker, alongside Redis and Postgres." width="1266" height="775" loading="lazy" /></div>
     </div>
   </section>
-  <section className="iso-workflow-section iso-edit-demo" aria-labelledby="iso-edit-title">
-    <div className="iso-feature-heading"><div><p className="iso-feature-kicker">02 / EDIT + VERIFY</p><h2 id="iso-edit-title">Make a change.<br />Check the result.</h2></div><div><p>“Add a queue between API and Worker.” Review the source diff, compare the drawings, and inspect the report before accepting the revision.</p><a href="/articles/edit-architecture-diagrams-with-ai">Reproduce this edit ↗</a></div></div>
+  <section className="iso-workflow-section iso-edit-demo" data-workflow-panel="edit" id="iso-edit-panel" aria-labelledby="iso-edit-title">
+    <div className="iso-feature-heading">
+      <h3 id="iso-edit-title">Add a queue between API and Worker.</h3>
+      <a href="/articles/edit-architecture-diagrams-with-ai">Reproduce this edit ↗</a>
+    </div>
     <div className="iso-revision-pair">
       <div className="iso-revision-diff"><div className="iso-file-heading"><span>architecture.yaml</span><a href="https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/articles/queue-edit/change.diff">Full diff ↗</a></div><p className="iso-diff-label">CONNECTION CHANGE</p><pre><code><span className="iso-diff-remove">− API → Worker</span><span className="iso-diff-add">+ API → Queue</span><span className="iso-diff-add">+ Queue → Worker</span></code></pre><p>One node added. One connection replaced by two. The five existing node positions stay put.</p></div>
       <div className="iso-revision-preview"><div className="iso-revision-toolbar"><div role="group" aria-label="Compare revisions"><button type="button" data-revision="before" aria-pressed="false">Before</button><button type="button" data-revision="after" aria-pressed="true">After</button></div><a data-revision-project="true" href="https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/articles/queue-edit/after.isotopo.json">Get this project ↓</a></div><img src="/assets/articles/queue-edit/after.svg" alt="Revised diagram with API → Queue → Worker." width="1266" height="775" loading="lazy" /></div>
@@ -7860,8 +7878,11 @@ Give your existing coding agent one prompt to install iso-topology and draw. Kee
     <div className="iso-verification" aria-label="Measured revision checks"><div><strong>5 / 5</strong><span>existing positions preserved</span></div><div><strong>0</strong><span>detected connector crossings</span></div><div><strong>SVG = SVG</strong><span>identical export after reopening</span></div></div>
     <div className="iso-review-warning"><p className="iso-warning-label">1 routing warning to inspect</p><p><code>iso-route-clearance-unresolved</code> — The report flags “non-convex opaque body coverage”. Review non-convex body coverage in the rendered drawing.</p><a href="https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/articles/queue-edit/report.json">Read the renderer report ↗</a><a href="https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/articles/queue-edit/verification.json">Read the revision checks ↗</a></div>
   </section>
-  <section className="iso-workflow-section iso-studio-demo" aria-labelledby="iso-studio-title">
-    <div className="iso-feature-heading"><div><p className="iso-feature-kicker">03 / HUMAN IN STUDIO</p><h2 id="iso-studio-title">Your turn.<br />Move it into place.</h2></div><div><p>Open the saved project in Studio. Move a node, change its label, and save the source and layout together. Your next edit starts here.</p><a href="/guides/studio">Open a project in Studio ↗</a></div></div>
+  <section className="iso-workflow-section iso-studio-demo" data-workflow-panel="studio" id="iso-studio-panel" aria-labelledby="iso-studio-title">
+    <div className="iso-feature-heading">
+      <h3 id="iso-studio-title">Move Queue, rename it Job queue, then reopen it.</h3>
+      <a href="/guides/studio">Studio guide ↗</a>
+    </div>
     <div className="iso-studio-recording" role="figure">
 <video controls playsInline preload="none" poster="/assets/home-workflow/studio-poster.png" aria-label="Studio session: reposition Queue and rename it Job queue">
 <source src="/assets/home-workflow/studio-edit.mp4" type="video/mp4" />
@@ -7871,8 +7892,9 @@ Give your existing coding agent one prompt to install iso-topology and draw. Kee
 <div className="iso-studio-caption"><span>Captured in local Studio · move → rename → save</span><a href="https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/home-workflow/studio-project.isotopo.json">Download the saved project ↓</a></div>
 </div>
   </section>
+  </div>
   <section id="architecture-collection" className="iso-collection" aria-labelledby="iso-collection-title">
-    <div className="iso-dev-section-head"><div><h2 id="iso-collection-title">Different systems. Different ways to show them.</h2><p>Choose a starting point, then make it yours.</p></div><a href="/gallery">All 21 examples →</a></div>
+    <div className="iso-dev-section-head"><div><h2 id="iso-collection-title">Start from an example</h2><p>Download a project and adapt it with your agent.</p></div><a href="/gallery">All 21 examples →</a></div>
     <div className="iso-collection-grid">
       <div className="iso-work iso-work-wide" id="work-clickhouse-analytics" data-work="clickhouse-analytics">
         <a className="iso-work-art" href="/assets/clickhouse-hub.svg" style={{ background: "#0b0b0e" }} aria-label="ClickHouse: open full-size diagram"><img src="/assets/clickhouse-hub.svg" alt="ClickHouse: Database sources → ingestion → ClickHouse → query clients" width="1600" height="971" loading="lazy" /></a>
@@ -7925,7 +7947,7 @@ Give your existing coding agent one prompt to install iso-topology and draw. Kee
     </div>
   </section>
   <section id="start-with-your-agent" className="iso-section iso-start" aria-labelledby="iso-start-title">
-    <div className="iso-start-copy"><p className="iso-eyebrow">GET STARTED</p><h2 id="iso-start-title">Draw your first diagram.</h2><p>Paste this into your coding agent, in a local project folder. Describe your system when it asks. The agent needs terminal and file access.</p><div className="iso-start-links"><a href="/quickstart#first-time-install-iso-topology">Install and connect manually →</a><a href="/quickstart">Complete quickstart →</a><a href="/articles/mermaid-to-isometric-architecture-diagrams">Compare with Mermaid →</a></div></div>
+    <div className="iso-start-copy"><h2 id="iso-start-title">Draw your first diagram.</h2><p>Paste this into your coding agent, in a local project folder. Describe your system when it asks. The agent needs terminal and file access.</p><div className="iso-start-links"><a href="/quickstart#first-time-install-iso-topology">Install and connect manually →</a><a href="/quickstart">Complete quickstart →</a><a href="/articles/mermaid-to-isometric-architecture-diagrams">Compare with Mermaid →</a></div></div>
     <div className="iso-start-prompt">
 
 <div className="iso-home-prompt-source">
@@ -12547,14 +12569,29 @@ Source: https://iso-topology.mintlify.site/zh
     <a className="iso-system-art" style={{ background: "#071e1b" }} href="/assets/cases/langchain-agent-loop.svg" aria-label="打开完整 LangChain / LangGraph 架构图"><img src="/assets/cases/langchain-agent-loop.svg" alt="沿模型、工具和检查点，看一次 Agent 执行。" width="2373" height="1199" fetchPriority="high" /></a>
     <div className="iso-system-caption"><p>沿模型、工具和检查点，看一次 Agent 执行。</p><div><a href="/examples/langchain-agent-loop">查看架构说明 →</a><a href="/assets/cases/langchain-agent-loop.svg">放大架构图 ↗</a><a href="/assets/gallery/langchain-agent-loop.yaml">可编辑图源 ↓</a></div></div>
   </section>
-  <div className="iso-dev-tools" aria-label="产品入口">
-    <a href="/agent/workflow"><strong>MCP</strong><span>接入 Coding Agent</span><b aria-hidden="true">↗</b></a>
-    <a href="/reference/cli"><strong>CLI</strong><span>在终端生成图片</span><b aria-hidden="true">↗</b></a>
-    <a href="/guides/studio"><strong>Studio</strong><span>编辑已保存的项目</span><b aria-hidden="true">↗</b></a>
-  </div>
+  <section className="iso-capabilities" aria-label="架构图工作流">
+    <a className="iso-capability" href="#iso-source-panel" data-workflow-link="source">
+      <div className="iso-capability-visual iso-capability-code"><span className="iso-mini-file">architecture.yaml</span><div className="iso-mini-code"><span>- id: queue</span><span>  label: Queue</span><span>  shape: rectangle</span></div><span className="iso-mini-foot">YAML → SVG</span></div>
+      <h2>用代码维护架构图</h2><p>Agent 编写 YAML，你把源文件放进 Git，通过 CLI 或 MCP 随时重新出图。</p><span className="iso-capability-link">查看源文件 →</span>
+    </a>
+    <a className="iso-capability" href="#iso-edit-panel" data-workflow-link="edit">
+      <div className="iso-capability-visual iso-capability-diff"><span className="iso-mini-file">change.diff</span><div className="iso-mini-code"><span className="iso-diff-remove">− API → Worker</span><span className="iso-diff-add">+ API → Queue</span><span className="iso-diff-add">+ Queue → Worker</span></div><span className="iso-mini-foot">+1 node · +2 / −1 connections</span></div>
+      <h2>看清每次修改</h2><p>增加队列，不必重新画。对比前后两张图、源文件差异和渲染报告。</p><span className="iso-capability-link">对比一次修改 →</span>
+    </a>
+    <a className="iso-capability" href="#iso-studio-panel" data-workflow-link="studio">
+      <div className="iso-capability-visual iso-capability-studio"><img src="/assets/home-workflow/studio-poster.png" alt="在本地 Studio 中选中 Queue 节点" width="1280" height="800" loading="lazy" /><span className="iso-mini-foot">Studio · 00:11</span><span className="iso-mini-play" aria-hidden="true">▷</span></div>
+      <h2>在 Studio 手动调整</h2><p>拖动节点、修改标签、保存。源文件和布局一起保留，下次接着改。</p><span className="iso-capability-link">观看操作 →</span>
+    </a>
+  </section>
+  <div className="iso-workbench" id="diagram-workflow">
+    <div className="iso-workbench-heading"><h2>试着修改一张架构图</h2><p>一个 API、一个新增队列，以及这张图的源文件。</p></div>
+    <div role="navigation" className="iso-workbench-tabs" aria-label="查看编辑流程"><a href="#iso-source-panel" data-workflow-tab="source">源文件</a><a href="#iso-edit-panel" data-workflow-tab="edit">修改与检查</a><a href="#iso-studio-panel" data-workflow-tab="studio">Studio</a></div>
 
-  <section className="iso-workflow-section iso-source-demo" aria-labelledby="iso-source-title">
-    <div className="iso-feature-heading"><div><p className="iso-feature-kicker">01 / DIAGRAM AS CODE</p><h2 id="iso-source-title">架构图，<br />和代码一起维护。</h2></div><div><p>Agent 编写源文件，你把它和代码一起保存在项目里。系统变了，修改源文件、审查差异，再次出图。</p><a href="/zh/guides/architecture-diagrams-from-code">从源文件到架构图 ↗</a></div></div>
+  <section className="iso-workflow-section iso-source-demo" data-workflow-panel="source" id="iso-source-panel" aria-labelledby="iso-source-title">
+    <div className="iso-feature-heading">
+      <h3 id="iso-source-title">点击节点，查看对应的 YAML。</h3>
+      <a href="/zh/guides/architecture-diagrams-from-code">源文件用法 ↗</a>
+    </div>
     <div className="iso-source-pair">
       <div className="iso-source-editor">
         <div className="iso-file-heading"><span>architecture.yaml</span><span>YAML</span></div>
@@ -12566,8 +12603,11 @@ Source: https://iso-topology.mintlify.site/zh
       <div className="iso-source-canvas" aria-label="与源文件对应的架构图预览"><img src="/assets/articles/queue-edit/after.svg" alt="API 通过 Queue 向 Worker 分发任务，并连接 Redis 和 Postgres。" width="1266" height="775" loading="lazy" /></div>
     </div>
   </section>
-  <section className="iso-workflow-section iso-edit-demo" aria-labelledby="iso-edit-title">
-    <div className="iso-feature-heading"><div><p className="iso-feature-kicker">02 / EDIT + VERIFY</p><h2 id="iso-edit-title">加一个队列，<br />看清每处变化。</h2></div><div><p>“在 API 和 Worker 之间增加队列。”查看源文件差异、对比修改前后的图，再检查报告，决定是否接受这次修改。</p><a href="/articles/edit-architecture-diagrams-with-ai">复现这次修改 ↗</a></div></div>
+  <section className="iso-workflow-section iso-edit-demo" data-workflow-panel="edit" id="iso-edit-panel" aria-labelledby="iso-edit-title">
+    <div className="iso-feature-heading">
+      <h3 id="iso-edit-title">在 API 和 Worker 之间增加队列。</h3>
+      <a href="/articles/edit-architecture-diagrams-with-ai">复现这次修改 ↗</a>
+    </div>
     <div className="iso-revision-pair">
       <div className="iso-revision-diff"><div className="iso-file-heading"><span>architecture.yaml</span><a href="https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/articles/queue-edit/change.diff">完整 diff ↗</a></div><p className="iso-diff-label">连线变更</p><pre><code><span className="iso-diff-remove">− API → Worker</span><span className="iso-diff-add">+ API → Queue</span><span className="iso-diff-add">+ Queue → Worker</span></code></pre><p>增加一个节点，将一条连线替换为两条。原有五个节点的位置保持不变。</p></div>
       <div className="iso-revision-preview"><div className="iso-revision-toolbar"><div role="group" aria-label="对比版本"><button type="button" data-revision="before" aria-pressed="false">修改前</button><button type="button" data-revision="after" aria-pressed="true">修改后</button></div><a data-revision-project="true" href="https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/articles/queue-edit/after.isotopo.json">下载此版本 ↓</a></div><img src="/assets/articles/queue-edit/after.svg" alt="修改后：API → Queue → Worker。" width="1266" height="775" loading="lazy" /></div>
@@ -12575,8 +12615,11 @@ Source: https://iso-topology.mintlify.site/zh
     <div className="iso-verification" aria-label="实际修改检查结果"><div><strong>5 / 5</strong><span>原有节点位置保留</span></div><div><strong>0</strong><span>检测到的连线交叉</span></div><div><strong>SVG = SVG</strong><span>重新打开后，导出结果一致</span></div></div>
     <div className="iso-review-warning"><p className="iso-warning-label">1 条路由警告需要人工复核</p><p><code>iso-route-clearance-unresolved</code> — 报告提示“non-convex opaque body coverage”。请在实际图中复核非凸形状附近的连线覆盖范围。</p><a href="https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/articles/queue-edit/report.json">查看渲染报告 ↗</a><a href="https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/articles/queue-edit/verification.json">查看修改检查记录 ↗</a></div>
   </section>
-  <section className="iso-workflow-section iso-studio-demo" aria-labelledby="iso-studio-title">
-    <div className="iso-feature-heading"><div><p className="iso-feature-kicker">03 / HUMAN IN STUDIO</p><h2 id="iso-studio-title">轮到你，<br />把细节调到位。</h2></div><div><p>在 Studio 打开刚保存的项目。移动节点、修改标签，把源文件和布局一起保存，下次从这里继续。</p><a href="/zh/guides/studio">在 Studio 打开项目 ↗</a></div></div>
+  <section className="iso-workflow-section iso-studio-demo" data-workflow-panel="studio" id="iso-studio-panel" aria-labelledby="iso-studio-title">
+    <div className="iso-feature-heading">
+      <h3 id="iso-studio-title">移动 Queue，改名为 Job queue，再重新打开。</h3>
+      <a href="/zh/guides/studio">Studio 用法 ↗</a>
+    </div>
     <div className="iso-studio-recording" role="figure">
 <video controls playsInline preload="none" poster="/assets/home-workflow/studio-poster.png" aria-label="Studio 操作：移动 Queue 节点并改名为 Job queue">
 <source src="/assets/home-workflow/studio-edit.mp4" type="video/mp4" />
@@ -12586,8 +12629,9 @@ Source: https://iso-topology.mintlify.site/zh
 <div className="iso-studio-caption"><span>本地 Studio 实录 · 移动 → 改名 → 保存</span><a href="https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/home-workflow/studio-project.isotopo.json">下载调整后的项目 ↓</a></div>
 </div>
   </section>
+  </div>
   <section id="architecture-collection" className="iso-collection" aria-labelledby="iso-collection-title">
-    <div className="iso-dev-section-head"><div><h2 id="iso-collection-title">不同系统，各有表达。</h2><p>选一个起点，再把它变成你的架构。</p></div><a href="/gallery">全部 21 个案例 →</a></div>
+    <div className="iso-dev-section-head"><div><h2 id="iso-collection-title">从现成的架构开始</h2><p>下载项目，让 Agent 按你的系统修改。</p></div><a href="/gallery">全部 21 个案例 →</a></div>
     <div className="iso-collection-grid">
       <div className="iso-work iso-work-wide" id="work-clickhouse-analytics" data-work="clickhouse-analytics">
         <a className="iso-work-art" href="/assets/clickhouse-hub.svg" style={{ background: "#0b0b0e" }} aria-label="ClickHouse：打开大图"><img src="/assets/clickhouse-hub.svg" alt="ClickHouse: 数据库源 → 数据接入 → ClickHouse → 查询客户端" width="1600" height="971" loading="lazy" /></a>
@@ -12640,7 +12684,7 @@ Source: https://iso-topology.mintlify.site/zh
     </div>
   </section>
   <section id="start-with-your-agent" className="iso-section iso-start" aria-labelledby="iso-start-title">
-    <div className="iso-start-copy"><p className="iso-eyebrow">开始使用</p><h2 id="iso-start-title">把你的系统画出来。</h2><p>在本地项目中，把这段指令发给 Coding Agent，再告诉它你的架构需求。Agent 需要能运行命令和保存文件。</p><div className="iso-start-links"><a href="/zh/quickstart#first-time-install-iso-topology">手动安装与接入 →</a><a href="/zh/quickstart">完整快速开始 →</a><a href="/articles/mermaid-to-isometric-architecture-diagrams">与 Mermaid 对比 →</a></div></div>
+    <div className="iso-start-copy"><h2 id="iso-start-title">把你的系统画出来。</h2><p>在本地项目中，把这段指令发给 Coding Agent，再告诉它你的架构需求。Agent 需要能运行命令和保存文件。</p><div className="iso-start-links"><a href="/zh/quickstart#first-time-install-iso-topology">手动安装与接入 →</a><a href="/zh/quickstart">完整快速开始 →</a><a href="/articles/mermaid-to-isometric-architecture-diagrams">与 Mermaid 对比 →</a></div></div>
     <div className="iso-start-prompt">
 
 <div className="iso-home-prompt-source">

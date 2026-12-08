@@ -32,3 +32,11 @@ Mintlify does not reliably serve arbitrary JSON/YAML/VTT files. The generated
 The page uses native Blob downloads and `text/vtt` Blob tracks, while links keep
 raw GitHub fallback URLs. Test an actual downloaded file against its repository
 source, and load both caption tracks; DOM presence alone is not acceptance.
+
+The homepage now groups these demonstrations in one progressively enhanced
+workbench. Source / Edit & verify / Studio are keyboard-accessible tabs; the
+three feature links and existing section hashes open the matching panel. Leaving
+Studio pauses playback. Without JavaScript, the native sections and links remain
+readable in document order. Keep the general installation prompt independent.
+The display font is Funnel Display, self-hosted with its SIL Open Font License
+in `docs/assets/fonts/`; documentation typography and product colors are unchanged.
