@@ -21,6 +21,8 @@ jobs:
         with:
           node-version: '24'
           registry-url: https://registry.npmjs.org
+      - name: Test asynchronous registry visibility and integrity checks
+        run: python3 -m unittest discover -s distribution -p test_verify_npm.py
       - name: Download exact release tarball
         env:
           GH_TOKEN: ${{ github.token }}
