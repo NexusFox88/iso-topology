@@ -45,7 +45,7 @@ with tempfile.TemporaryDirectory(prefix='isotopo-package-test-') as wd:
  # Exercise npm's executable inference, not just the known launcher file. Registry
  # consumers use npx <package>; a package with two unmatched bin names fails here.
  npx='npx.cmd' if system=='windows' else 'npx'
- subprocess.run([sys.executable,str(repo/'distribution/smoke.py'),'--cli',*cli,'--mcp-json',json.dumps([npx,'--yes','file:'+str(package/packed)]),'--version',version],env={**env,'npm_config_cache':str(root/'npm-cache')},check=True)
+ subprocess.run([sys.executable,str(repo/'distribution/smoke.py'),'--cli-json',json.dumps([npx,'--yes','--package=file:'+str(package/packed),'isotopo']),'--mcp-json',json.dumps([npx,'--yes','file:'+str(package/packed)]),'--version',version],env={**env,'npm_config_cache':str(root/'npm-cache')},check=True)
  loader.write_text("global.fetch=async()=>{throw new Error('offline')};")
  subprocess.run([*cli,'doctor'],env=env,check=True) # Verified cache must work offline.
  binary=root/'cache'/version/f'{system}-{arch}'/names[0];binary.write_text('corrupted')

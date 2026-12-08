@@ -40,6 +40,16 @@ isotopo setup cursor --print
 
 所有命名接入均支持 `--print`，只输出配置，不修改客户端。Cline 与 Windsurf 默认使用导入方式，因为活动配置位置可能随宿主、版本变化。OpenCode 输出针对 v2 的 `mcp.servers`；v1 应按对应版本文档，把同一个 local 服务对象放在 `mcp` 下。
 
+## Cline CLI
+
+原生安装后，用 `isotopo setup cline` 输出的实际可执行文件路径注册：
+
+```bash
+cline mcp install isotopo -- /absolute/path/to/isotopo-mcp
+```
+
+也可使用[版本固定的 npx 命令](/agent/MCP)，无需全局安装。注册后新开 Cline 会话，让客户端发现工具。此 CLI 路径已用 Cline 3.0.76 验证；VS Code 扩展使用上文的 MCP 面板。沿用客户端正常的工具审批设置。
+
 ## 通用方式：不指定 harness
 
 ```bash

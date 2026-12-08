@@ -40,6 +40,16 @@ isotopo setup cursor --print
 
 Every named client supports `--print`. It only emits the appropriate configuration. Cline and Windsurf use this import workflow by default because their active configuration can vary by host/version. OpenCode output targets v2's `mcp.servers`; for v1 put the same local server object directly under `mcp` according to that version's docs.
 
+### Cline CLI
+
+After native installation, register the executable path printed by `isotopo setup cline`:
+
+```bash
+cline mcp install isotopo -- /absolute/path/to/isotopo-mcp
+```
+
+The [version-pinned npx alternative](/agent/MCP) needs no global installation. Start a new Cline session after registration so it discovers the tools. This CLI path was tested with Cline 3.0.76; the VS Code extension uses the MCP panel described above. Keep the client's normal approval settings.
+
 ## No harness assumption: local stdio MCP
 
 ```bash

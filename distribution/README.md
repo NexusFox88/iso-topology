@@ -23,10 +23,14 @@ uses `npm login --registry=https://registry.npmjs.org` and
 The package also pins its publish registry so a local download mirror cannot
 redirect publication. Then configure that
 package's trusted publisher as GitHub repository NexusFox88/iso-topology with
-workflow release.yml (the calling workflow for regular releases). Add npm.yml
-as a second trusted publisher for standalone recovery runs. The workflows store
+workflow release.yml (the calling workflow for regular releases and recovery).
+For recovery, dispatch Release with existing_release=true and the existing tag;
+it skips the build and uses the exact published artifacts through the same trust. The workflows store
 no npm token. On the initial release, npm publication may wait for this bootstrap;
-after manually publishing the reviewed tarball, rerun failed jobs. An existing
+after manually publishing the reviewed tarball, rerun failed jobs. A new trusted
+publisher must complete a successful publish within two days or npm expires it;
+verify its status after the next patch release. A skipped duplicate publish does
+not validate a new trust connection. An existing
 version is accepted only when its metadata and bytes match exactly. Registry
 publication is a separate channel and must be verified explicitly. Never claim
 npm registry availability solely because a GitHub tarball exists.

@@ -93,9 +93,32 @@ jobs:
           tar -xzf "$RUNNER_TEMP/publisher.tar.gz" -C "$RUNNER_TEMP" mcp-publisher
       - name: Validate metadata
         run: '"$RUNNER_TEMP/mcp-publisher" validate distribution/mcpb/server.json'
+      - name: Check for an identical existing Registry version
+        id: existing
+        run: |
+          python3 - <<'PYTHON'
+          import json, os, pathlib, urllib.error, urllib.parse, urllib.request
+          expected = json.loads(pathlib.Path('distribution/mcpb/server.json').read_text())
+          url = 'https://registry.modelcontextprotocol.io/v0.1/servers/' + urllib.parse.quote(expected['name'], safe='') + '/versions/' + expected['version']
+          exists = False
+          try:
+              actual = json.load(urllib.request.urlopen(url, timeout=20))['server']
+          except urllib.error.HTTPError as error:
+              if error.code != 404:
+                  raise
+          else:
+              for field in ('name', 'title', 'description', 'version', 'websiteUrl', 'repository', 'packages', 'icons', '_meta'):
+                  assert actual.get(field) == expected.get(field), 'Existing Registry metadata differs: ' + field
+              exists = True
+              print('Identical Registry version already exists; retaining immutable metadata.')
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
+              output.write('exists=' + str(exists).lower() + '\n')
+          PYTHON
       - name: Authenticate with repository OIDC identity
+        if: steps.existing.outputs.exists != 'true'
         run: '"$RUNNER_TEMP/mcp-publisher" login github-oidc'
       - name: Publish verified metadata
+        if: steps.existing.outputs.exists != 'true'
         working-directory: distribution/mcpb
         run: '"$RUNNER_TEMP/mcp-publisher" publish'
       - name: Verify the public registry record and invoke its package
@@ -103,12 +126,10 @@ jobs:
           python3 - <<'PY'
           import json, pathlib, time, urllib.parse, urllib.request
           expected = json.loads(pathlib.Path('distribution/mcpb/server.json').read_text())
-          url = 'https://registry.modelcontextprotocol.io/v0.1/servers?search=' + urllib.parse.quote(expected['name'], safe='')
+          url = 'https://registry.modelcontextprotocol.io/v0.1/servers/' + urllib.parse.quote(expected['name'], safe='') + '/versions/' + expected['version']
           for attempt in range(5):
               response = json.load(urllib.request.urlopen(url, timeout=20))
-              matches = [entry['server'] for entry in response['servers']
-                         if entry['server']['name'] == expected['name']
-                         and entry['server']['version'] == expected['version']]
+              matches = [response['server']] if response.get('server', {}).get('version') == expected['version'] else []
               if matches:
                   for field in ('name', 'title', 'description', 'version', 'websiteUrl', 'packages'):
                       assert matches[0][field] == expected[field], field
