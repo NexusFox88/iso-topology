@@ -66,19 +66,22 @@
     const intro = home.querySelector('.iso-dev-intro');
     const promptPanel = element('section', 'iso-agent-prompt');
     promptPanel.setAttribute('aria-label', zh ? '用 Agent 修改当前作品' : 'Edit this example with your agent');
-    const promptLabel = element('p', 'iso-agent-prompt-label', zh ? '发给你的 Agent' : 'Ask your agent');
-    const promptText = element('p', 'iso-agent-prompt-text');
+    const promptLabel = element('span', 'iso-agent-prompt-label', zh ? '发给你的 Agent' : 'Agent prompt');
+    const promptCode = element('pre', 'iso-agent-prompt-code');
+    const promptText = element('code', 'iso-agent-prompt-text');
+    promptCode.tabIndex = 0;
+    promptCode.setAttribute('aria-label', zh ? '可复制的完整提示词' : 'Full prompt to copy');
+    promptCode.append(promptText);
     const copy = button(zh ? '复制提示词' : 'Copy prompt', zh ? '复制提示词' : 'Copy prompt');
-    const promptHelp = element('span', 'iso-agent-prompt-help', zh ? '含安装说明和当前模板' : 'Setup + this template included');
     const promptActions = element('div', 'iso-agent-prompt-actions');
-    promptActions.append(copy, promptHelp);
+    promptActions.append(promptLabel, copy);
     const promptStatus = element('span', 'iso-carousel-status');
     promptStatus.setAttribute('aria-live', 'polite');
     const fallback = element('textarea', 'iso-agent-prompt-fallback');
     fallback.readOnly = true; fallback.hidden = true;
     fallback.setAttribute('aria-label', zh ? '选择并复制完整提示词' : 'Select and copy the full prompt');
-    promptPanel.append(promptLabel, promptText, promptActions, fallback, promptStatus);
-    const roomy = window.matchMedia('(min-width: 1000px) and (min-height: 680px)');
+    promptPanel.append(promptActions, promptCode, fallback, promptStatus);
+    const roomy = window.matchMedia('(min-width: 1000px) and (min-height: 720px)');
     const placePrompt = () => { if (roomy.matches) intro.append(promptPanel); else hero.after(promptPanel); };
     on(roomy, 'change', placePrompt); placePrompt();
     let prompts = window.isoHomepagePrompts || {};
@@ -87,8 +90,16 @@
       const id = new URL(slide.edit).hash.slice(1);
       const entry = prompts[id];
       promptPanel.dataset.case = id;
-      promptText.textContent = entry ? (zh ? entry.summary_zh || entry.summary : entry.summary)
+      promptText.textContent = entry ? (zh ? entry.prompt_zh : entry.prompt)
         : (zh ? '打开“改这张图”，获取当前模板的提示词。' : 'Open “Edit this diagram” for this template’s prompt.');
+      const text = promptText.textContent;
+      const url = text.match(/https:\/\/\S+/);
+      if (url) {
+        promptText.replaceChildren(document.createTextNode(text.slice(0, url.index)),
+          element('span', 'iso-agent-prompt-url', url[0]),
+          document.createTextNode(text.slice(url.index + url[0].length)));
+      }
+      promptCode.scrollTop = 0;
       copy.disabled = !entry;
       copy.textContent = zh ? '复制提示词' : 'Copy prompt';
       promptStatus.textContent = ''; fallback.hidden = true; fallback.value = '';
@@ -99,7 +110,7 @@
       const id = promptPanel.dataset.case;
       const entry = prompts[id];
       if (!entry) return;
-      const text = (zh ? '请用中文说明执行结果。\n\n' : '') + entry.prompt;
+      const text = promptText.textContent;
       try {
         await navigator.clipboard.writeText(text);
         if (abort.signal.aborted || promptPanel.dataset.case !== id) return;

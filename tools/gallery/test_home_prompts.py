@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 class HomePrompts(unittest.TestCase):
-    def test_every_homepage_case_has_the_same_full_request_as_the_guide(self):
+    def test_every_homepage_case_has_setup_and_its_template_guide(self):
         script = (ROOT / 'docs/home-prompts.js').read_text()
         bundle = json.loads(script.split('window.isoHomepagePrompts = ', 1)[1].rsplit(';\nwindow.dispatchEvent', 1)[0])
         for language in ('index.mdx', 'zh/index.mdx'):
@@ -21,5 +21,9 @@ class HomePrompts(unittest.TestCase):
                     self.assertTrue(entry['summary_zh'])
                     self.assertLess(len(entry['summary']), 110)
                     self.assertIn(entry['summary'], entry['prompt'])
-                    self.assertEqual(entry['prompt'] + '\n',
-                                     (ROOT / f'docs/assets/gallery/{case}-agent.txt').read_text())
+                    self.assertIn('Install iso-topology', entry['prompt'])
+                    self.assertIn('安装 iso-topology', entry['prompt_zh'])
+                    for key in ('prompt', 'prompt_zh'):
+                        self.assertIn(f'/guides/start-from-gallery#{case}', entry[key])
+                        self.assertIn('SVG', entry[key])
+                    self.assertIn(f'#{case}', page)

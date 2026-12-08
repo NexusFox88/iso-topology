@@ -22,7 +22,7 @@
   const promptCopy = panel.querySelector('button');
   const zh = document.querySelector('.iso-home').lang === 'zh';
   assert(panel && window.isoHomepagePrompts, 'Case prompts did not load');
-  if (matchMedia('(min-width:1000px) and (min-height:680px)').matches) {
+  if (matchMedia('(min-width:1000px) and (min-height:720px)').matches) {
     assert(panel.closest('.iso-dev-intro'), 'Prompt is missing from the desktop introduction');
     assert(panel.getBoundingClientRect().bottom <= viewportHeight, 'Desktop prompt fell below the first screen');
   } else {
@@ -42,8 +42,10 @@
     const id = new URL(hero.querySelector('.iso-carousel-edit').href).hash.slice(1);
     const entry = window.isoHomepagePrompts[id];
     assert(entry && !promptCopy.disabled && panel.dataset.case === id, 'Prompt does not follow selected artwork');
-    assert(panel.querySelector('.iso-agent-prompt-text').textContent === (zh ? entry.summary_zh : entry.summary), 'Wrong localized task');
-    assert(entry.prompt.includes(`/assets/gallery/${id}.yaml`), 'Prompt downloads the wrong template');
+    assert(panel.querySelector('.iso-agent-prompt-text').textContent === (zh ? entry.prompt_zh : entry.prompt), 'Wrong localized task');
+    assert(entry.prompt.includes(`/guides/start-from-gallery#${id}`), 'Prompt links the wrong template');
+    assert(panel.querySelector('pre > code'), 'Prompt lost its code block');
+    assert(panel.querySelector('code').textContent.includes(zh ? '安装' : 'Install iso-topology'), 'Visible prompt omits installation');
     if (i) {
       const source = works[i - 1];
       assert(image.src === source.querySelector('img').src, 'Image does not match selected case');
@@ -77,7 +79,7 @@
     Object.defineProperty(navigator, 'clipboard', {configurable: true, value: {writeText: async text => { copied = text; }}});
     promptCopy.click(); await new Promise(resolve => setTimeout(resolve, 0));
     const entry = window.isoHomepagePrompts[panel.dataset.case];
-    assert(copied === (zh ? '请用中文说明执行结果。\n\n' : '') + entry.prompt, 'Copied request lost context or changed the task');
+    assert(copied === panel.querySelector('code').textContent, 'Copied request lost context or changed the task');
     assert(promptCopy.textContent.includes('✓'), 'Copy completion is missing');
     assert(hero.querySelector('.iso-carousel-play').textContent === '▷', 'Copying did not pause the slideshow');
     navigator.clipboard.writeText = async () => { throw new Error('Clipboard denied'); };

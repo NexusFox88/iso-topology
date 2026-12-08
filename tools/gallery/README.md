@@ -49,10 +49,10 @@ the player into view to pass. Check image bounds after font loading and resize.
 Short viewports use named slide selectors without thumbnail images to preserve
 space for the artwork; full-size SVG remains available for reading small labels.
 
-The intro's short edit request follows the selected artwork. `home-prompts.js`
-is generated from the same catalog requests as the Gallery guide; the Chinese
-preview lives in `request_summary_zh`. Copying includes setup, source, the full
-edit task and save/export instructions. The native script works with either
-Mintlify custom-script load order, without an extra asset fetch. Keep the prompt
-below the player on phones and short screens. Browser acceptance also checks all
-13 localized requests, copied payloads, denied clipboard access and placement.
+The intro's code block follows the selected artwork. `home-prompts.js` is
+generated from the catalog's first task sentence and `request_summary_zh`.
+Both languages show the installation instruction, the case's setup/template
+guide URL, the requested edit and save/export requirements. Copy exactly the
+visible code text. Keep the block below the player on phones and short screens.
+Browser acceptance checks all 13 localized requests, code-block semantics,
+installation visibility, clipboard parity, denied access and placement.
