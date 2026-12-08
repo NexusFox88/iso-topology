@@ -4,6 +4,9 @@ sidebarTitle: "Kubernetes: two views"
 description: "Draw Kubernetes Service, Deployment, ReplicaSet, and Pod relationships in two editable diagrams. Download YAML, SVG, and PNG and reproduce them locally."
 ---
 
+[Use this template with your agent](/guides/start-from-gallery#kubernetes-routing) · [Download editable source](/assets/gallery/kubernetes-routing.yaml) · [Gallery](/gallery)
+
+
 Draw a Kubernetes architecture diagram around one question at a time: **where can a request go, or which object manages these Pods?** Keeping those views separate avoids drawing a Deployment as a network hop. This tutorial provides two small, editable diagrams of the same illustrative application. [中文](../zh/examples/kubernetes-architecture.md).
 
 The example assumes one ordinary selector-based Service and a Deployment with two Pod replicas in one namespace. It is an authored teaching model, not a cluster scan or an observed production deployment. The YAML downloads are **iso-topology diagram documents, not Kubernetes manifests**; do not pass them to `kubectl apply`.

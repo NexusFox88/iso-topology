@@ -1,0 +1,53 @@
+// export emits editable YAML templates from the gallery's maintained sources.
+package main
+
+import (
+	"context"
+	"encoding/json"
+	"fmt"
+	iso "github.com/NexusFox88/iso-topology"
+	"gopkg.in/yaml.v3"
+	"os"
+	"path/filepath"
+)
+
+func main() {
+	var cases []struct{ ID, Source string }
+	b, err := os.ReadFile("tools/gallery/catalog.json")
+	must(err)
+	must(json.Unmarshal(b, &cases))
+	out := map[string]string{}
+	for _, c := range cases {
+		src, err := os.ReadFile(c.Source)
+		must(err)
+		ext := filepath.Ext(c.Source)
+		if ext == ".json" {
+			var tree yaml.Node
+			must(yaml.Unmarshal(src, &tree))
+			var block func(*yaml.Node)
+			block = func(n *yaml.Node) {
+				n.Style = 0
+				for _, child := range n.Content {
+					block(child)
+				}
+			}
+			block(&tree)
+			src, err = yaml.Marshal(&tree)
+			must(err)
+		} else if ext == ".d2" {
+			doc, err := iso.LoadInput(context.Background(), "d2", src, iso.LayoutDagre)
+			must(err)
+			src, err = yaml.Marshal(doc)
+			must(err)
+		}
+		out[c.ID] = string(src)
+	}
+	b, err = json.Marshal(out)
+	must(err)
+	fmt.Println(string(b))
+}
+func must(err error) {
+	if err != nil {
+		panic(err)
+	}
+}

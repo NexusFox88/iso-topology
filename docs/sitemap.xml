@@ -55,7 +55,13 @@
     <loc>https://iso-topology.mintlify.site/examples/clickhouse-architecture</loc>
   </url>
   <url>
+    <loc>https://iso-topology.mintlify.site/examples/duckdb-file-analysis</loc>
+  </url>
+  <url>
     <loc>https://iso-topology.mintlify.site/examples/kubernetes-architecture</loc>
+  </url>
+  <url>
+    <loc>https://iso-topology.mintlify.site/examples/lakehouse-model-serving</loc>
   </url>
   <url>
     <loc>https://iso-topology.mintlify.site/examples/langchain-agent-architecture</loc>
@@ -67,7 +73,16 @@
     <loc>https://iso-topology.mintlify.site/examples/microservices</loc>
   </url>
   <url>
+    <loc>https://iso-topology.mintlify.site/examples/multi-tenant-saas</loc>
+  </url>
+  <url>
     <loc>https://iso-topology.mintlify.site/examples/rag-pipeline</loc>
+  </url>
+  <url>
+    <loc>https://iso-topology.mintlify.site/examples/regional-disaster-recovery</loc>
+  </url>
+  <url>
+    <loc>https://iso-topology.mintlify.site/examples/webhook-failure-handling</loc>
   </url>
   <url>
     <loc>https://iso-topology.mintlify.site/gallery</loc>
@@ -143,6 +158,9 @@
   </url>
   <url>
     <loc>https://iso-topology.mintlify.site/guides/scene-design</loc>
+  </url>
+  <url>
+    <loc>https://iso-topology.mintlify.site/guides/start-from-gallery</loc>
   </url>
   <url>
     <loc>https://iso-topology.mintlify.site/guides/studio</loc>

@@ -1,0 +1,151 @@
+canvas:
+    background: '#FAFBFC'
+    grid: iso
+    gridColor: '#E2E6EE'
+    gridStep: 40
+nodes:
+    scene:
+        shape: composite
+        parts:
+            - id: api
+              shape: rectangle
+              geom:
+                w: 136
+                d: 66
+                h: 30
+              style:
+                palette:
+                    top: '#F7F8FE'
+                stroke:
+                    color: '#0D32B2'
+                    width: 2
+              label: API Gateway
+              offset:
+                wx: 81
+                wy: 187
+            - id: cache
+              shape: cylinder
+              geom:
+                w: 88
+                d: 118
+                h: 30
+              style:
+                palette:
+                    top: '#EDF0FD'
+                stroke:
+                    color: '#0D32B2'
+                    width: 2
+              label: Cache
+              offset:
+                wx: 185
+                wy: 748
+            - id: db
+              shape: cylinder
+              geom:
+                w: 110
+                d: 118
+                h: 30
+              style:
+                palette:
+                    top: '#EDF0FD'
+                stroke:
+                    color: '#0D32B2'
+                    width: 2
+              label: Database
+              offset:
+                wx: 1
+                wy: 748
+            - id: queue
+              shape: cylinder
+              geom:
+                w: 172
+                d: 66
+                h: 30
+              style:
+                palette:
+                    top: '#DEE1EB'
+                stroke:
+                    color: '#0D32B2'
+                    width: 2
+              label: Job Queue
+              offset:
+                wy: 374
+            - id: user
+              shape: person
+              geom:
+                w: 48
+                d: 66
+                h: 36
+              style:
+                palette:
+                    top: '#E3E9FD'
+                stroke:
+                    color: '#0D32B2'
+                    width: 2
+              label: User
+              offset:
+                wx: 125
+            - id: worker
+              shape: rectangle
+              geom:
+                w: 98
+                d: 66
+                h: 30
+              style:
+                palette:
+                    top: '#F7F8FE'
+                stroke:
+                    color: '#0D32B2'
+                    width: 2
+              label: Worker
+              offset:
+                wx: 37
+                wy: 561
+        connectors:
+            - from: user
+              to: api
+              stroke:
+                color: '#0D32B2'
+                width: 2
+              arrow: triangle
+              label: request
+              routing: orthogonal
+            - from: api
+              to: queue
+              stroke:
+                color: '#0D32B2'
+                width: 2
+              arrow: triangle
+              label: enqueue
+              routing: orthogonal
+            - from: api
+              to: cache
+              stroke:
+                color: '#0D32B2'
+                width: 2
+              arrow: triangle
+              label: lookup
+              routing: orthogonal
+            - from: queue
+              to: worker
+              stroke:
+                color: '#0D32B2'
+                width: 2
+              arrow: triangle
+              routing: orthogonal
+            - from: worker
+              to: db
+              stroke:
+                color: '#0D32B2'
+                width: 2
+              arrow: triangle
+              label: write
+              routing: orthogonal
+            - from: worker
+              to: cache
+              stroke:
+                color: '#0D32B2'
+                width: 2
+              arrow: triangle
+              label: update
+              routing: orthogonal

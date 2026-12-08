@@ -1,0 +1,15 @@
+Use iso-topology to adapt the AWS across two zones example.
+If iso-topology is missing, install it following:
+https://iso-topology.mintlify.site/getting-started/01-install
+Download this editable source into the current project folder:
+https://iso-topology.mintlify.site/assets/gallery/aws-two-az.yaml
+Read the example's scope and relationships:
+https://iso-topology.mintlify.site/concepts/why-isometric
+
+Rename Checkout and Pricing to our services. Keep the two availability-zone boundaries and original AWS icons. Export an isometric and a top-down view of the same graph.
+
+Author the changes for me; do not ask me to write the diagram source.
+Validate the result and inspect labels, routes and arrowheads.
+Save the edited source and a project with its layout state.
+Export SVG, reopen the saved project, and confirm the export matches.
+Give me the image and local file paths so I can keep editing.

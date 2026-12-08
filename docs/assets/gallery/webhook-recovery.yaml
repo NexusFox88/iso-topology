@@ -1,0 +1,270 @@
+canvas:
+    background: '#101B24'
+    padding: 44
+    projection: iso
+    aspectRatio: 1.1
+theme:
+    text:
+        family: Source Sans Pro
+        size: 22
+        color: '#172D3D'
+nodes:
+    scene:
+        shape: composite
+        parts:
+            - id: sender
+              label: Event sender
+              shape: rectangle
+              geom:
+                w: 180
+                d: 120
+                h: 34
+              offset:
+                wx: -370
+                wy: 0
+                wz: 24
+              icon: iso://glyph/cloud/E9F2F6
+              style:
+                palette:
+                    top: '#233845'
+                    left: '#12232E'
+                    right: '#1A2D39'
+                stroke:
+                    color: '#7DD6BA'
+                    width: 1.5
+                text:
+                    family: Source Sans Pro
+                    size: 28
+                    weight: "600"
+                    color: '#E9F2F6'
+                    orient: screen
+                    boxBg: '#233845'
+                effects:
+                    cornerRadius: 8
+            - id: verify
+              label: Verify signature
+              shape: rectangle
+              geom:
+                w: 180
+                d: 120
+                h: 34
+              offset:
+                wx: 0
+                wy: 0
+                wz: 24
+              icon: iso://glyph/lock/E9F2F6
+              style:
+                palette:
+                    top: '#233845'
+                    left: '#12232E'
+                    right: '#1A2D39'
+                stroke:
+                    color: '#7DD6BA'
+                    width: 1.5
+                text:
+                    family: Source Sans Pro
+                    size: 28
+                    weight: "600"
+                    color: '#E9F2F6'
+                    orient: iso
+                    boxBg: '#233845'
+                effects:
+                    cornerRadius: 8
+            - id: inbox
+              label: Durable inbox
+              shape: cylinder
+              geom:
+                w: 180
+                d: 120
+                h: 34
+              offset:
+                wx: 370
+                wy: 0
+                wz: 24
+              icon: iso://glyph/database/E9F2F6
+              style:
+                palette:
+                    top: '#233845'
+                    left: '#12232E'
+                    right: '#1A2D39'
+                stroke:
+                    color: '#7DD6BA'
+                    width: 1.5
+                text:
+                    family: Source Sans Pro
+                    size: 28
+                    weight: "600"
+                    color: '#E9F2F6'
+                    orient: screen
+                    boxBg: '#233845'
+                effects:
+                    cornerRadius: 8
+            - id: worker
+              label: Worker / retries
+              shape: rectangle
+              geom:
+                w: 180
+                d: 120
+                h: 34
+              offset:
+                wx: 370
+                wy: 390
+                wz: 24
+              icon: iso://glyph/cpu/E9F2F6
+              style:
+                palette:
+                    top: '#233845'
+                    left: '#12232E'
+                    right: '#1A2D39'
+                stroke:
+                    color: '#7DD6BA'
+                    width: 1.5
+                text:
+                    family: Source Sans Pro
+                    size: 28
+                    weight: "600"
+                    color: '#E9F2F6'
+                    orient: iso
+                    boxBg: '#233845'
+                effects:
+                    cornerRadius: 8
+            - id: applied
+              label: Applied effect
+              shape: rectangle
+              geom:
+                w: 180
+                d: 120
+                h: 34
+              offset:
+                wx: 760
+                wy: 390
+                wz: 24
+              icon: iso://glyph/code/E9F2F6
+              style:
+                palette:
+                    top: '#233845'
+                    left: '#12232E'
+                    right: '#1A2D39'
+                stroke:
+                    color: '#7DD6BA'
+                    width: 1.5
+                text:
+                    family: Source Sans Pro
+                    size: 28
+                    weight: "600"
+                    color: '#E9F2F6'
+                    orient: iso
+                    boxBg: '#233845'
+                effects:
+                    cornerRadius: 8
+            - id: parked
+              label: Parked events
+              shape: cylinder
+              geom:
+                w: 180
+                d: 120
+                h: 34
+              offset:
+                wx: 760
+                wy: 790
+                wz: 24
+              icon: iso://glyph/database/E9F2F6
+              style:
+                palette:
+                    top: '#233845'
+                    left: '#12232E'
+                    right: '#1A2D39'
+                stroke:
+                    color: '#F18C80'
+                    width: 1.5
+                text:
+                    family: Source Sans Pro
+                    size: 28
+                    weight: "600"
+                    color: '#E9F2F6'
+                    orient: screen
+                    boxBg: '#233845'
+                effects:
+                    cornerRadius: 8
+            - id: rejected
+              label: Rejected
+              shape: rectangle
+              geom:
+                w: 180
+                d: 120
+                h: 34
+              offset:
+                wx: 0
+                wy: 790
+                wz: 24
+              icon: iso://glyph/lock/E9F2F6
+              style:
+                palette:
+                    top: '#233845'
+                    left: '#12232E'
+                    right: '#1A2D39'
+                stroke:
+                    color: '#F2BC69'
+                    width: 1.5
+                text:
+                    family: Source Sans Pro
+                    size: 28
+                    weight: "600"
+                    color: '#E9F2F6'
+                    orient: iso
+                    boxBg: '#233845'
+                effects:
+                    cornerRadius: 8
+        connectors:
+            - from: sender
+              to: verify
+              routing: orthogonal
+              arrow: triangle
+              stroke:
+                color: '#7DD6BA'
+                width: 3
+            - from: verify
+              to: inbox
+              routing: orthogonal
+              arrow: triangle
+              stroke:
+                color: '#7DD6BA'
+                width: 3
+            - from: inbox
+              to: worker
+              routing: orthogonal
+              arrow: triangle
+              stroke:
+                color: '#7DD6BA'
+                width: 3
+            - from: worker
+              to: applied
+              routing: orthogonal
+              arrow: triangle
+              stroke:
+                color: '#7DD6BA'
+                width: 3
+            - from: worker
+              to: parked
+              routing: orthogonal
+              arrow: triangle
+              stroke:
+                color: '#F18C80'
+                width: 3
+              label: Budget exhausted
+              labelFontFamily: Source Sans Pro
+              labelFontSize: 20
+              labelColor: '#F18C80'
+              labelBg: '#101B24'
+            - from: verify
+              to: rejected
+              routing: orthogonal
+              arrow: triangle
+              stroke:
+                color: '#F2BC69'
+                width: 3
+              label: Invalid signature
+              labelFontFamily: Source Sans Pro
+              labelFontSize: 20
+              labelColor: '#F2BC69'
+              labelBg: '#101B24'

@@ -372,5 +372,41 @@
       "docs/assets/cases/migration-transition.svg": "8adcc0ebe6b5c1b1f800b1f678723855c598825d88d1429031b7b3a94cd5b9f0"
     },
     "connectors": 5
+  },
+  {
+    "source": "docs/assets/cases/regional-recovery-failover.json",
+    "source_sha256": "19db7248f401359096c686cbc79571b89770b643863edd70d6b7cc891ed8d586",
+    "files_sha256": {
+      "docs/assets/cases/regional-recovery-failover.png": "2c7573bfdcfadbd887149b941d999d5e6e40da92ded5934f4da681ac8ba6f0a3",
+      "docs/assets/cases/regional-recovery-failover.svg": "ba96450d136979501c8ce6ef741097758e1cac700f8452e1407022eb00ca648b"
+    },
+    "connectors": 2
+  },
+  {
+    "source": "docs/assets/cases/regional-recovery-normal.json",
+    "source_sha256": "e9468d1682e81779a4e0fe52ed38ba9e01301fbcfec0882fed1cc08b04fcb33b",
+    "files_sha256": {
+      "docs/assets/cases/regional-recovery-normal.png": "9b86563d421d0bf296766a11366ab3b9085833a0fca613cfc029908dd34a9d67",
+      "docs/assets/cases/regional-recovery-normal.svg": "a97f5f8dbd9175abe4dc68ba14452678b86021b4c43fd8e9506dfcabfcd60292"
+    },
+    "connectors": 3
+  },
+  {
+    "source": "docs/assets/cases/saas-tenant-isolation.json",
+    "source_sha256": "4db7e6a73dc07f9e5737927cc07ed597f555da6c9722ef0f63468777c41d14ef",
+    "files_sha256": {
+      "docs/assets/cases/saas-tenant-isolation.png": "82211ade86ccc7f95bdb50eb7c80a5f0824fe3568082888c9f887173a0dbcaf1",
+      "docs/assets/cases/saas-tenant-isolation.svg": "2b33a6806c2055ea631fb4217c8c09a0b473ba5ee0eedb6fa0f8da7bb84e9680"
+    },
+    "connectors": 6
+  },
+  {
+    "source": "docs/assets/cases/webhook-failure-handling.json",
+    "source_sha256": "282fe474797daeeb73d857264305a5a6a0b0bacf932ee9a466ad60114f13f936",
+    "files_sha256": {
+      "docs/assets/cases/webhook-failure-handling.png": "16c86ed7915bc526245a8b91f75253db289c017aeb3b0ccc166de80772fb78bb",
+      "docs/assets/cases/webhook-failure-handling.svg": "2a0693be4bed358f57b495375ed14656770e57d2a0bdfd3dab906676d25be506"
+    },
+    "connectors": 6
   }
 ]

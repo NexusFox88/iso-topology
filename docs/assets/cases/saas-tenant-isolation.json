@@ -1,0 +1,423 @@
+{
+  "canvas": {
+    "background": "#F5F7FA",
+    "padding": 44,
+    "projection": "iso",
+    "aspectRatio": 1.35
+  },
+  "theme": {
+    "text": {
+      "family": "Source Sans Pro",
+      "size": 22,
+      "color": "#172D3D"
+    }
+  },
+  "nodes": {
+    "scene": {
+      "shape": "composite",
+      "parts": [
+        {
+          "id": "client",
+          "label": "Requests",
+          "shape": "rectangle",
+          "geom": {
+            "w": 165,
+            "d": 120,
+            "h": 34
+          },
+          "offset": {
+            "wx": -650,
+            "wy": 40,
+            "wz": 24
+          },
+          "icon": "iso://glyph/browser/172D3D",
+          "style": {
+            "palette": {
+              "top": "#FFFFFF",
+              "left": "#C9D6DF",
+              "right": "#E0E9EE"
+            },
+            "stroke": {
+              "color": "#315C7A",
+              "width": 1.5
+            },
+            "text": {
+              "family": "Source Sans Pro",
+              "size": 28,
+              "weight": "600",
+              "color": "#172D3D",
+              "orient": "screen",
+              "boxBg": "#FFFFFF"
+            },
+            "effects": {
+              "cornerRadius": 8
+            }
+          }
+        },
+        {
+          "id": "gateway",
+          "label": "Tenant gateway",
+          "shape": "rectangle",
+          "geom": {
+            "w": 200,
+            "d": 145,
+            "h": 34
+          },
+          "offset": {
+            "wx": -320,
+            "wy": 40,
+            "wz": 24
+          },
+          "icon": "iso://glyph/code/172D3D",
+          "style": {
+            "palette": {
+              "top": "#FFFFFF",
+              "left": "#C9D6DF",
+              "right": "#E0E9EE"
+            },
+            "stroke": {
+              "color": "#315C7A",
+              "width": 1.5
+            },
+            "text": {
+              "family": "Source Sans Pro",
+              "size": 28,
+              "weight": "600",
+              "color": "#172D3D",
+              "orient": "iso",
+              "boxBg": "#FFFFFF"
+            },
+            "effects": {
+              "cornerRadius": 8
+            }
+          }
+        },
+        {
+          "id": "identity",
+          "label": "Identity",
+          "shape": "rectangle",
+          "geom": {
+            "w": 165,
+            "d": 120,
+            "h": 34
+          },
+          "offset": {
+            "wx": -320,
+            "wy": -300,
+            "wz": 24
+          },
+          "icon": "iso://glyph/lock/172D3D",
+          "style": {
+            "palette": {
+              "top": "#FFFFFF",
+              "left": "#C9D6DF",
+              "right": "#E0E9EE"
+            },
+            "stroke": {
+              "color": "#315C7A",
+              "width": 1.5
+            },
+            "text": {
+              "family": "Source Sans Pro",
+              "size": 28,
+              "weight": "600",
+              "color": "#172D3D",
+              "orient": "screen",
+              "boxBg": "#FFFFFF"
+            },
+            "effects": {
+              "cornerRadius": 8
+            }
+          }
+        },
+        {
+          "id": "tenant_a",
+          "label": "Tenant A / dedicated data",
+          "shape": "group",
+          "offset": {
+            "wx": 80,
+            "wy": 0
+          },
+          "geom": {
+            "h": 12
+          },
+          "parts": [
+            {
+              "id": "app_a",
+              "label": "Workload A",
+              "shape": "rectangle",
+              "geom": {
+                "w": 165,
+                "d": 120,
+                "h": 34
+              },
+              "offset": {
+                "wx": 20,
+                "wy": 40,
+                "wz": 12
+              },
+              "icon": "iso://glyph/code/172D3D",
+              "style": {
+                "palette": {
+                  "top": "#E0F0E9",
+                  "left": "#86B5A7",
+                  "right": "#B5D4C7"
+                },
+                "stroke": {
+                  "color": "#2A726A",
+                  "width": 1.5
+                },
+                "text": {
+                  "family": "Source Sans Pro",
+                  "size": 28,
+                  "weight": "600",
+                  "color": "#172D3D",
+                  "orient": "iso",
+                  "boxBg": "#E0F0E9"
+                },
+                "effects": {
+                  "cornerRadius": 8
+                }
+              }
+            },
+            {
+              "id": "data_a",
+              "label": "Data A",
+              "shape": "cylinder",
+              "geom": {
+                "w": 165,
+                "d": 120,
+                "h": 50
+              },
+              "offset": {
+                "wx": 350,
+                "wy": 40,
+                "wz": 12
+              },
+              "icon": "iso://glyph/database/172D3D",
+              "style": {
+                "palette": {
+                  "top": "#E0F0E9",
+                  "left": "#86B5A7",
+                  "right": "#B5D4C7"
+                },
+                "stroke": {
+                  "color": "#2A726A",
+                  "width": 1.5
+                },
+                "text": {
+                  "family": "Source Sans Pro",
+                  "size": 28,
+                  "weight": "600",
+                  "color": "#172D3D",
+                  "orient": "screen",
+                  "boxBg": "#E0F0E9"
+                },
+                "effects": {
+                  "cornerRadius": 8
+                }
+              }
+            }
+          ],
+          "style": {
+            "palette": {
+              "top": "#EEF6F2",
+              "left": "#EEF6F2",
+              "right": "#EEF6F2"
+            },
+            "stroke": {
+              "color": "#2A726A",
+              "width": 1.3
+            },
+            "text": {
+              "family": "Source Sans Pro",
+              "size": 24,
+              "weight": "600",
+              "color": "#172D3D"
+            },
+            "effects": {
+              "cornerRadius": 12
+            }
+          }
+        },
+        {
+          "id": "tenant_b",
+          "label": "Tenant B / dedicated data",
+          "shape": "group",
+          "offset": {
+            "wx": 80,
+            "wy": 500
+          },
+          "geom": {
+            "h": 12
+          },
+          "parts": [
+            {
+              "id": "app_b",
+              "label": "Workload B",
+              "shape": "rectangle",
+              "geom": {
+                "w": 165,
+                "d": 120,
+                "h": 34
+              },
+              "offset": {
+                "wx": 20,
+                "wy": 40,
+                "wz": 12
+              },
+              "icon": "iso://glyph/code/172D3D",
+              "style": {
+                "palette": {
+                  "top": "#F3E5DD",
+                  "left": "#BF9880",
+                  "right": "#DBC1AF"
+                },
+                "stroke": {
+                  "color": "#A16249",
+                  "width": 1.5
+                },
+                "text": {
+                  "family": "Source Sans Pro",
+                  "size": 28,
+                  "weight": "600",
+                  "color": "#172D3D",
+                  "orient": "iso",
+                  "boxBg": "#F3E5DD"
+                },
+                "effects": {
+                  "cornerRadius": 8
+                }
+              }
+            },
+            {
+              "id": "data_b",
+              "label": "Data B",
+              "shape": "cylinder",
+              "geom": {
+                "w": 165,
+                "d": 120,
+                "h": 50
+              },
+              "offset": {
+                "wx": 350,
+                "wy": 40,
+                "wz": 12
+              },
+              "icon": "iso://glyph/database/172D3D",
+              "style": {
+                "palette": {
+                  "top": "#F3E5DD",
+                  "left": "#BF9880",
+                  "right": "#DBC1AF"
+                },
+                "stroke": {
+                  "color": "#A16249",
+                  "width": 1.5
+                },
+                "text": {
+                  "family": "Source Sans Pro",
+                  "size": 28,
+                  "weight": "600",
+                  "color": "#172D3D",
+                  "orient": "screen",
+                  "boxBg": "#F3E5DD"
+                },
+                "effects": {
+                  "cornerRadius": 8
+                }
+              }
+            }
+          ],
+          "style": {
+            "palette": {
+              "top": "#FAF1EB",
+              "left": "#FAF1EB",
+              "right": "#FAF1EB"
+            },
+            "stroke": {
+              "color": "#A16249",
+              "width": 1.3
+            },
+            "text": {
+              "family": "Source Sans Pro",
+              "size": 24,
+              "weight": "600",
+              "color": "#172D3D"
+            },
+            "effects": {
+              "cornerRadius": 12
+            }
+          }
+        }
+      ],
+      "connectors": [
+        {
+          "from": "client",
+          "to": "gateway",
+          "routing": "orthogonal",
+          "arrow": "triangle",
+          "stroke": {
+            "color": "#315C7A",
+            "width": 3
+          }
+        },
+        {
+          "from": "gateway",
+          "to": "identity",
+          "routing": "orthogonal",
+          "arrow": "triangle",
+          "stroke": {
+            "color": "#315C7A",
+            "width": 3
+          },
+          "label": "Verify tenant",
+          "labelFontFamily": "Source Sans Pro",
+          "labelFontSize": 20,
+          "labelColor": "#315C7A",
+          "labelBg": "#FFFFFF"
+        },
+        {
+          "from": "gateway",
+          "to": "app_a",
+          "routing": "orthogonal",
+          "arrow": "triangle",
+          "stroke": {
+            "color": "#2A726A",
+            "width": 3
+          }
+        },
+        {
+          "from": "gateway",
+          "to": "app_b",
+          "routing": "orthogonal",
+          "arrow": "triangle",
+          "stroke": {
+            "color": "#A16249",
+            "width": 3
+          }
+        },
+        {
+          "from": "app_a",
+          "to": "data_a",
+          "routing": "orthogonal",
+          "arrow": "triangle",
+          "stroke": {
+            "color": "#2A726A",
+            "width": 3
+          }
+        },
+        {
+          "from": "app_b",
+          "to": "data_b",
+          "routing": "orthogonal",
+          "arrow": "triangle",
+          "stroke": {
+            "color": "#A16249",
+            "width": 3
+          }
+        }
+      ]
+    }
+  }
+}

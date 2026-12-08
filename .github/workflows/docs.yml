@@ -12,6 +12,7 @@ on:
       - 'tools/gen-playground-docs.mjs'
       - 'playground/templates.js'
       - 'tools/gen-doc-images/**'
+      - 'tools/gallery/**'
       - 'scripts/check.sh'
       - 'tools/check_doc_entrypoints.py'
       - 'distribution/**'
@@ -29,6 +30,7 @@ on:
       - 'tools/gen-playground-docs.mjs'
       - 'playground/templates.js'
       - 'tools/gen-doc-images/**'
+      - 'tools/gallery/**'
       - 'scripts/check.sh'
       - 'tools/check_doc_entrypoints.py'
       - 'distribution/**'
@@ -56,6 +58,7 @@ jobs:
           go-version-file: go.mod
       - name: Check generated documentation
         run: |
+          python3 tools/gallery/build.py --check
           python3 distribution/sync.py --check
           python3 tools/check_doc_entrypoints.py
           go run ./tools/gen-docs

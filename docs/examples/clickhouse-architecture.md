@@ -3,6 +3,9 @@ title: "ClickHouse analytics architecture diagram"
 description: "A reproducible ClickHouse ecosystem diagram with grouped data sources, a warehouse hub, and query clients."
 ---
 
+[Use this template with your agent](/guides/start-from-gallery#clickhouse-analytics) · [Download editable source](/assets/gallery/clickhouse-analytics.yaml) · [Gallery](/gallery)
+
+
 This example draws ClickHouse as a central warehouse with five surrounding
 groups: databases, streams/logs, query tools, application clients, and object
 storage. The connectors are labeled Ingest, Query, or Ingest / external.

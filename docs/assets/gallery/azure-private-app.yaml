@@ -1,0 +1,296 @@
+canvas:
+    background: '#F5FAFE'
+    padding: 44
+    projection: iso
+    aspectRatio: 1
+theme:
+    text:
+        family: Source Sans Pro
+        size: 20
+        color: '#172B3A'
+nodes:
+    scene:
+        shape: composite
+        parts:
+            - id: staff
+              label: Staff / VPN
+              shape: rectangle
+              geom:
+                w: 150
+                d: 110
+                h: 30
+              offset:
+                wx: -300
+                wy: 0
+                wz: 24
+              icon: iso://glyph/user/0078D4
+              style:
+                palette:
+                    top: '#FFFFFF'
+                    left: '#D7E0E8'
+                    right: '#E8EEF3'
+                stroke:
+                    color: '#0078D4'
+                    width: 1.4
+                text:
+                    family: Source Sans Pro
+                    size: 24
+                    weight: "600"
+                    color: '#162638'
+                    orient: screen
+                    boxBg: '#FFFFFF'
+                effects:
+                    cornerRadius: 8
+            - id: inbound
+              label: Inbound subnet
+              shape: group
+              offset:
+                wx: 0
+                wy: 0
+              geom:
+                h: 12
+              parts:
+                - id: app_pe
+                  label: App endpoint
+                  shape: rectangle
+                  geom:
+                    w: 150
+                    d: 110
+                    h: 30
+                  offset:
+                    wx: 20
+                    wy: 30
+                    wz: 12
+                  icon: iso://glyph/lock/0078D4
+                  style:
+                    palette:
+                        top: '#FFFFFF'
+                        left: '#D7E0E8'
+                        right: '#E8EEF3'
+                    stroke:
+                        color: '#0078D4'
+                        width: 1.4
+                    text:
+                        family: Source Sans Pro
+                        size: 24
+                        weight: "600"
+                        color: '#162638'
+                        orient: screen
+                        boxBg: '#FFFFFF'
+                    effects:
+                        cornerRadius: 8
+              style:
+                palette:
+                    top: '#E6F3FC'
+                    left: '#E6F3FC'
+                    right: '#E6F3FC'
+                stroke:
+                    color: '#0078D4'
+                    width: 1.4
+                text:
+                    family: Source Sans Pro
+                    size: 21
+                    weight: "600"
+                    color: '#162638'
+                effects:
+                    cornerRadius: 12
+            - id: app
+              label: App Service
+              shape: rectangle
+              geom:
+                w: 180
+                d: 125
+                h: 42
+              offset:
+                wx: 390
+                wy: 0
+                wz: 24
+              icon: iso://glyph/browser/0078D4
+              style:
+                palette:
+                    top: '#FFFFFF'
+                    left: '#D7E0E8'
+                    right: '#E8EEF3'
+                stroke:
+                    color: '#0078D4'
+                    width: 1.4
+                text:
+                    family: Source Sans Pro
+                    size: 24
+                    weight: "600"
+                    color: '#162638'
+                    orient: screen
+                    boxBg: '#FFFFFF'
+                effects:
+                    cornerRadius: 8
+            - id: outbound
+              label: Integration subnet
+              shape: group
+              offset:
+                wx: 390
+                wy: 330
+              geom:
+                h: 12
+              parts:
+                - id: integration
+                  label: Outbound path
+                  shape: rectangle
+                  geom:
+                    w: 150
+                    d: 110
+                    h: 30
+                  offset:
+                    wx: 20
+                    wy: 30
+                    wz: 12
+                  icon: iso://glyph/graph/007C91
+                  style:
+                    palette:
+                        top: '#FFFFFF'
+                        left: '#D7E0E8'
+                        right: '#E8EEF3'
+                    stroke:
+                        color: '#007C91'
+                        width: 1.4
+                    text:
+                        family: Source Sans Pro
+                        size: 24
+                        weight: "600"
+                        color: '#162638'
+                        orient: screen
+                        boxBg: '#FFFFFF'
+                    effects:
+                        cornerRadius: 8
+              style:
+                palette:
+                    top: '#E5F4F3'
+                    left: '#E5F4F3'
+                    right: '#E5F4F3'
+                stroke:
+                    color: '#007C91'
+                    width: 1.4
+                text:
+                    family: Source Sans Pro
+                    size: 21
+                    weight: "600"
+                    color: '#162638'
+                effects:
+                    cornerRadius: 12
+            - id: data_net
+              label: Data endpoint subnet
+              shape: group
+              offset:
+                wx: 790
+                wy: 330
+              geom:
+                h: 12
+              parts:
+                - id: sql_pe
+                  label: SQL endpoint
+                  shape: rectangle
+                  geom:
+                    w: 150
+                    d: 110
+                    h: 30
+                  offset:
+                    wx: 20
+                    wy: 30
+                    wz: 12
+                  icon: iso://glyph/lock/007C91
+                  style:
+                    palette:
+                        top: '#FFFFFF'
+                        left: '#D7E0E8'
+                        right: '#E8EEF3'
+                    stroke:
+                        color: '#007C91'
+                        width: 1.4
+                    text:
+                        family: Source Sans Pro
+                        size: 24
+                        weight: "600"
+                        color: '#162638'
+                        orient: screen
+                        boxBg: '#FFFFFF'
+                    effects:
+                        cornerRadius: 8
+              style:
+                palette:
+                    top: '#E5F4F3'
+                    left: '#E5F4F3'
+                    right: '#E5F4F3'
+                stroke:
+                    color: '#007C91'
+                    width: 1.4
+                text:
+                    family: Source Sans Pro
+                    size: 21
+                    weight: "600"
+                    color: '#162638'
+                effects:
+                    cornerRadius: 12
+            - id: sql
+              label: Azure SQL
+              shape: cylinder
+              geom:
+                w: 150
+                d: 110
+                h: 50
+              offset:
+                wx: 1190
+                wy: 330
+                wz: 24
+              icon: iso://glyph/database/007C91
+              style:
+                palette:
+                    top: '#FFFFFF'
+                    left: '#D7E0E8'
+                    right: '#E8EEF3'
+                stroke:
+                    color: '#007C91'
+                    width: 1.4
+                text:
+                    family: Source Sans Pro
+                    size: 24
+                    weight: "600"
+                    color: '#162638'
+                    orient: screen
+                    boxBg: '#FFFFFF'
+                effects:
+                    cornerRadius: 8
+        connectors:
+            - from: staff
+              to: app_pe
+              routing: orthogonal
+              arrow: triangle
+              stroke:
+                color: '#0078D4'
+                width: 3
+            - from: app_pe
+              to: app
+              routing: orthogonal
+              arrow: triangle
+              stroke:
+                color: '#0078D4'
+                width: 3
+            - from: app
+              to: integration
+              routing: orthogonal
+              arrow: triangle
+              stroke:
+                color: '#007C91'
+                width: 3
+            - from: integration
+              to: sql_pe
+              routing: orthogonal
+              arrow: triangle
+              stroke:
+                color: '#007C91'
+                width: 3
+            - from: sql_pe
+              to: sql
+              routing: orthogonal
+              arrow: triangle
+              stroke:
+                color: '#007C91'
+                width: 3

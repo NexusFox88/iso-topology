@@ -3,6 +3,9 @@ title: "Microservices architecture diagram"
 description: "A reproducible microservices architecture diagram with complete source, rendering commands, and practical modifications."
 ---
 
+[Use this template with your agent](/guides/start-from-gallery#microservices) · [Download editable source](/assets/gallery/microservices.yaml) · [Gallery](/gallery)
+
+
 A user reaches a gateway, which routes requests to services and storage. This is a relationship overview, not a deployment specification.
 
 ![Microservices architecture diagram rendered from the linked complete source](../assets/microservice.svg)

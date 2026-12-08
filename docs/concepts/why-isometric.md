@@ -4,6 +4,9 @@ sidebarTitle: "Why isometric?"
 description: "Compare identical AWS components, availability-zone groups and connections in top-down and isometric projections. Choose the view that makes failure boundaries easier to review."
 ---
 
+[Use this template with your agent](/guides/start-from-gallery#aws-two-az) · [Download editable source](/assets/gallery/aws-two-az.yaml) · [Gallery](/gallery)
+
+
 An architecture view earns its space when readers can answer a question from it. For this example, the question is: **if Availability Zone A goes away, which application components share that failure boundary?** [中文](../zh/concepts/why-isometric.md).
 
 Questions such as [which failures an Availability Zone boundary covers](https://www.reddit.com/r/aws/comments/1976hyr/) are a useful starting point for this view. The example below is a teaching model.

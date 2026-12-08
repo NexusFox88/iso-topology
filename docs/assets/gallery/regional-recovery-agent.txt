@@ -1,0 +1,15 @@
+Use iso-topology to adapt the Regional recovery example.
+If iso-topology is missing, install it following:
+https://iso-topology.mintlify.site/getting-started/01-install
+Download this editable source into the current project folder:
+https://iso-topology.mintlify.site/assets/gallery/regional-recovery.yaml
+Read the example's scope and relationships:
+https://iso-topology.mintlify.site/examples/regional-disaster-recovery
+
+Rename the regions to our deployment regions. Preserve asynchronous replication in the normal view. Create a second view that fences the old writer, promotes the replica, and redirects traffic only after health and capacity checks.
+
+Author the changes for me; do not ask me to write the diagram source.
+Validate the result and inspect labels, routes and arrowheads.
+Save the edited source and a project with its layout state.
+Export SVG, reopen the saved project, and confirm the export matches.
+Give me the image and local file paths so I can keep editing.

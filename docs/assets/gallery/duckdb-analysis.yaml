@@ -1,0 +1,329 @@
+canvas:
+  background: '#F5EEDD'
+  padding: 28
+theme:
+  text:
+    family: Source Sans Pro
+    size: 18
+    weight: '600'
+    color: '#46351E'
+nodes:
+  scene:
+    shape: composite
+    parts:
+    - id: sources
+      shape: group
+      label: FILE SOURCES
+      offset:
+        wx: -227.5
+        wy: 52.0
+      geom:
+        h: 8
+      layout:
+        mode: grid
+        cols: 1
+        gap: 2.3
+        padding: 0.65
+      parts:
+      - id: csv
+        label: CSV files
+        shape: rectangle
+        icon: iso://glyph/table/46351E
+        geom:
+          w: 120
+          d: 100
+          h: 25
+        style:
+          palette:
+            top: '#FFFDF4'
+            left: '#D6C7A7'
+            right: '#E9DEC4'
+          stroke:
+            color: '#BBA782'
+            width: 1.3
+          text:
+            family: Source Sans Pro
+            size: 32
+            weight: '600'
+            color: '#46351E'
+            orient: screen
+            boxBg: '#FFFDF4'
+            boxBorder: '#BBA782'
+          effects:
+            cornerRadius: 9
+            dropShadow:
+              dx: 0
+              dy: 5
+              blur: 8
+              color: '#00000026'
+            faceSplit: true
+      - id: parquet
+        label: Parquet
+        shape: rectangle
+        icon: iso://glyph/layers/46351E
+        geom:
+          w: 120
+          d: 100
+          h: 25
+        style:
+          palette:
+            top: '#FFFDF4'
+            left: '#D6C7A7'
+            right: '#E9DEC4'
+          stroke:
+            color: '#BBA782'
+            width: 1.3
+          text:
+            family: Source Sans Pro
+            size: 32
+            weight: '600'
+            color: '#46351E'
+            orient: screen
+            boxBg: '#FFFDF4'
+            boxBorder: '#BBA782'
+          effects:
+            cornerRadius: 9
+            dropShadow:
+              dx: 0
+              dy: 5
+              blur: 8
+              color: '#00000026'
+            faceSplit: true
+      style:
+        palette:
+          top: '#EADFC7'
+          left: '#C9B38A'
+          right: '#DDCBA8'
+        stroke:
+          color: '#C7B38E'
+          width: 1.3
+        text:
+          family: Source Sans Pro
+          size: 26
+          weight: '600'
+          color: '#816943'
+          orient: iso
+          boxBg: '#F5EEDD'
+          boxBorder: transparent
+        effects:
+          cornerRadius: 9
+          dropShadow:
+            dx: 0
+            dy: 5
+            blur: 8
+            color: '#00000026'
+          faceSplit: true
+    - id: duckdb
+      label: DuckDB
+      shape: cylinder
+      icon: iso://si/duckdb/423214
+      geom:
+        w: 150
+        d: 130
+        h: 65
+      style:
+        palette:
+          top: '#FFD461'
+          left: '#C28D28'
+          right: '#EAAE3E'
+        stroke:
+          color: '#BD8C2E'
+          width: 1.3
+        text:
+          family: Source Sans Pro
+          size: 32
+          weight: '600'
+          color: '#423214'
+          orient: screen
+          boxBg: '#FFD461'
+          boxBorder: '#BD8C2E'
+        effects:
+          cornerRadius: 9
+          dropShadow:
+            dx: 0
+            dy: 5
+            blur: 8
+            color: '#00000026'
+          backglow:
+            color: '#FFD461'
+            radius: 55
+            opacity: 0.22
+      offset:
+        wx: 71.5
+        wy: 39.0
+        wz: 8
+    - id: analysis
+      shape: group
+      label: EXPLORE + SHARE
+      offset:
+        wx: 286.0
+        wy: -117.0
+      geom:
+        h: 8
+      layout:
+        mode: grid
+        cols: 1
+        gap: 2.3
+        padding: 0.65
+      parts:
+      - id: notebook
+        label: Notebook
+        shape: rectangle
+        icon: iso://si/jupyter/284B3F
+        geom:
+          w: 120
+          d: 100
+          h: 25
+        style:
+          palette:
+            top: '#D0E0DC'
+            left: '#7B9E92'
+            right: '#ADC6BC'
+          stroke:
+            color: '#9CB9AC'
+            width: 1.3
+          text:
+            family: Source Sans Pro
+            size: 32
+            weight: '600'
+            color: '#284B3F'
+            orient: screen
+            boxBg: '#D0E0DC'
+            boxBorder: '#9CB9AC'
+          effects:
+            cornerRadius: 9
+            dropShadow:
+              dx: 0
+              dy: 5
+              blur: 8
+              color: '#00000026'
+            faceSplit: true
+      - id: dashboard
+        label: Dashboard
+        shape: rectangle
+        icon: iso://glyph/chart/284B3F
+        geom:
+          w: 120
+          d: 100
+          h: 25
+        style:
+          palette:
+            top: '#D0E0DC'
+            left: '#7B9E92'
+            right: '#ADC6BC'
+          stroke:
+            color: '#9CB9AC'
+            width: 1.3
+          text:
+            family: Source Sans Pro
+            size: 32
+            weight: '600'
+            color: '#284B3F'
+            orient: screen
+            boxBg: '#D0E0DC'
+            boxBorder: '#9CB9AC'
+          effects:
+            cornerRadius: 9
+            dropShadow:
+              dx: 0
+              dy: 5
+              blur: 8
+              color: '#00000026'
+            faceSplit: true
+      style:
+        palette:
+          top: '#EADFC7'
+          left: '#C9B38A'
+          right: '#DDCBA8'
+        stroke:
+          color: '#C7B38E'
+          width: 1.3
+        text:
+          family: Source Sans Pro
+          size: 26
+          weight: '600'
+          color: '#816943'
+          orient: iso
+          boxBg: '#F5EEDD'
+          boxBorder: transparent
+        effects:
+          cornerRadius: 9
+          dropShadow:
+            dx: 0
+            dy: 5
+            blur: 8
+            color: '#00000026'
+          faceSplit: true
+    - id: export
+      label: Parquet export
+      shape: rectangle
+      icon: iso://glyph/table/46351E
+      geom:
+        w: 120
+        d: 100
+        h: 25
+      style:
+        palette:
+          top: '#FFFDF4'
+          left: '#D6C7A7'
+          right: '#E9DEC4'
+        stroke:
+          color: '#BBA782'
+          width: 1.3
+        text:
+          family: Source Sans Pro
+          size: 32
+          weight: '600'
+          color: '#46351E'
+          orient: screen
+          boxBg: '#FFFDF4'
+          boxBorder: '#BBA782'
+        effects:
+          cornerRadius: 9
+          dropShadow:
+            dx: 0
+            dy: 5
+            blur: 8
+            color: '#00000026'
+          faceSplit: true
+      offset:
+        wx: 273.0
+        wy: 260.0
+        wz: 8
+    connectors:
+    - from: csv
+      to: duckdb
+      routing: orthogonal
+      arrow: triangle
+      stroke:
+        color: '#9C7429'
+        width: 3.2
+    - from: parquet
+      to: duckdb
+      routing: orthogonal
+      arrow: triangle
+      stroke:
+        color: '#9C7429'
+        width: 3.2
+    - from: duckdb
+      to: notebook
+      routing: orthogonal
+      arrow: triangle
+      stroke:
+        color: '#9C7429'
+        width: 3.2
+    - from: duckdb
+      to: dashboard
+      routing: orthogonal
+      arrow: triangle
+      stroke:
+        color: '#9C7429'
+        width: 3.2
+    - from: duckdb.port-front
+      to: export.port-left
+      routing: orthogonal
+      arrow: triangle
+      stroke:
+        color: '#9C7429'
+        width: 3.2
+      elbow: yFirst

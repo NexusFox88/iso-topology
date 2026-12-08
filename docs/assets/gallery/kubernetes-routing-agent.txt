@@ -1,0 +1,15 @@
+Use iso-topology to adapt the Kubernetes request paths example.
+If iso-topology is missing, install it following:
+https://iso-topology.mintlify.site/getting-started/01-install
+Download this editable source into the current project folder:
+https://iso-topology.mintlify.site/assets/gallery/kubernetes-routing.yaml
+Read the example's scope and relationships:
+https://iso-topology.mintlify.site/examples/kubernetes-architecture
+
+Add a third Pod behind the Service. Keep request routing separate from Deployment and ReplicaSet ownership; create an ownership view if needed.
+
+Author the changes for me; do not ask me to write the diagram source.
+Validate the result and inspect labels, routes and arrowheads.
+Save the edited source and a project with its layout state.
+Export SVG, reopen the saved project, and confirm the export matches.
+Give me the image and local file paths so I can keep editing.

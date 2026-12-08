@@ -1,0 +1,319 @@
+{
+  "canvas": {
+    "background": "#F4F8FA",
+    "padding": 44,
+    "projection": "iso",
+    "aspectRatio": 1.35
+  },
+  "theme": {
+    "text": {
+      "family": "Source Sans Pro",
+      "size": 22,
+      "color": "#172D3D"
+    }
+  },
+  "nodes": {
+    "scene": {
+      "shape": "composite",
+      "parts": [
+        {
+          "id": "entry",
+          "label": "Traffic policy",
+          "shape": "rectangle",
+          "geom": {
+            "w": 190,
+            "d": 140,
+            "h": 34
+          },
+          "offset": {
+            "wx": -380,
+            "wy": 250,
+            "wz": 24
+          },
+          "icon": "iso://glyph/graph/172D3D",
+          "style": {
+            "palette": {
+              "top": "#FFFFFF",
+              "left": "#C9D6DF",
+              "right": "#E0E9EE"
+            },
+            "stroke": {
+              "color": "#346E98",
+              "width": 1.5
+            },
+            "text": {
+              "family": "Source Sans Pro",
+              "size": 28,
+              "weight": "600",
+              "color": "#172D3D",
+              "orient": "screen",
+              "boxBg": "#FFFFFF"
+            },
+            "effects": {
+              "cornerRadius": 8
+            }
+          }
+        },
+        {
+          "id": "region_a",
+          "label": "Region A / fenced",
+          "shape": "group",
+          "offset": {
+            "wx": 0,
+            "wy": 0
+          },
+          "geom": {
+            "h": 12
+          },
+          "parts": [
+            {
+              "id": "app_a",
+              "label": "Fenced app",
+              "shape": "rectangle",
+              "geom": {
+                "w": 165,
+                "d": 120,
+                "h": 34
+              },
+              "offset": {
+                "wx": 25,
+                "wy": 40,
+                "wz": 12
+              },
+              "icon": "iso://glyph/code/172D3D",
+              "style": {
+                "palette": {
+                  "top": "#E8E4DF",
+                  "left": "#BFB7AD",
+                  "right": "#D6CFC6"
+                },
+                "stroke": {
+                  "color": "#99826C",
+                  "width": 1.5
+                },
+                "text": {
+                  "family": "Source Sans Pro",
+                  "size": 28,
+                  "weight": "600",
+                  "color": "#172D3D",
+                  "orient": "iso",
+                  "boxBg": "#FFFFFF"
+                },
+                "effects": {
+                  "cornerRadius": 8
+                }
+              }
+            },
+            {
+              "id": "db_a",
+              "label": "Fenced writer",
+              "shape": "cylinder",
+              "geom": {
+                "w": 165,
+                "d": 120,
+                "h": 50
+              },
+              "offset": {
+                "wx": 365,
+                "wy": 40,
+                "wz": 12
+              },
+              "icon": "iso://glyph/database/172D3D",
+              "style": {
+                "palette": {
+                  "top": "#E8E4DF",
+                  "left": "#BFB7AD",
+                  "right": "#D6CFC6"
+                },
+                "stroke": {
+                  "color": "#99826C",
+                  "width": 1.5
+                },
+                "text": {
+                  "family": "Source Sans Pro",
+                  "size": 28,
+                  "weight": "600",
+                  "color": "#172D3D",
+                  "orient": "screen",
+                  "boxBg": "#FFFFFF"
+                },
+                "effects": {
+                  "cornerRadius": 8
+                }
+              }
+            }
+          ],
+          "style": {
+            "palette": {
+              "top": "#F0ECE7",
+              "left": "#F0ECE7",
+              "right": "#F0ECE7"
+            },
+            "stroke": {
+              "color": "#99826C",
+              "width": 1.3
+            },
+            "text": {
+              "family": "Source Sans Pro",
+              "size": 24,
+              "weight": "600",
+              "color": "#172D3D"
+            },
+            "effects": {
+              "cornerRadius": 12
+            }
+          }
+        },
+        {
+          "id": "region_b",
+          "label": "Region B / serving",
+          "shape": "group",
+          "offset": {
+            "wx": 0,
+            "wy": 520
+          },
+          "geom": {
+            "h": 12
+          },
+          "parts": [
+            {
+              "id": "app_b",
+              "label": "Serving app",
+              "shape": "rectangle",
+              "geom": {
+                "w": 165,
+                "d": 120,
+                "h": 34
+              },
+              "offset": {
+                "wx": 25,
+                "wy": 40,
+                "wz": 12
+              },
+              "icon": "iso://glyph/code/172D3D",
+              "style": {
+                "palette": {
+                  "top": "#E0F0EA",
+                  "left": "#92BAAF",
+                  "right": "#BCD8CF"
+                },
+                "stroke": {
+                  "color": "#247B6B",
+                  "width": 1.5
+                },
+                "text": {
+                  "family": "Source Sans Pro",
+                  "size": 28,
+                  "weight": "600",
+                  "color": "#172D3D",
+                  "orient": "iso",
+                  "boxBg": "#E0F0EA"
+                },
+                "effects": {
+                  "cornerRadius": 8
+                }
+              }
+            },
+            {
+              "id": "db_b",
+              "label": "Promoted writer",
+              "shape": "cylinder",
+              "geom": {
+                "w": 165,
+                "d": 120,
+                "h": 50
+              },
+              "offset": {
+                "wx": 365,
+                "wy": 40,
+                "wz": 12
+              },
+              "icon": "iso://glyph/database/172D3D",
+              "style": {
+                "palette": {
+                  "top": "#E0F0EA",
+                  "left": "#92BAAF",
+                  "right": "#BCD8CF"
+                },
+                "stroke": {
+                  "color": "#247B6B",
+                  "width": 1.5
+                },
+                "text": {
+                  "family": "Source Sans Pro",
+                  "size": 28,
+                  "weight": "600",
+                  "color": "#172D3D",
+                  "orient": "screen",
+                  "boxBg": "#E0F0EA"
+                },
+                "effects": {
+                  "cornerRadius": 8
+                }
+              }
+            }
+          ],
+          "style": {
+            "palette": {
+              "top": "#ECF5F0",
+              "left": "#ECF5F0",
+              "right": "#ECF5F0"
+            },
+            "stroke": {
+              "color": "#247B6B",
+              "width": 1.3
+            },
+            "text": {
+              "family": "Source Sans Pro",
+              "size": 24,
+              "weight": "600",
+              "color": "#172D3D"
+            },
+            "effects": {
+              "cornerRadius": 12
+            }
+          }
+        }
+      ],
+      "connectors": [
+        {
+          "from": "entry",
+          "to": "app_b",
+          "routing": "orthogonal",
+          "arrow": "triangle",
+          "stroke": {
+            "color": "#247B6B",
+            "width": 3
+          },
+          "label": "Redirect traffic",
+          "labelFontFamily": "Source Sans Pro",
+          "labelFontSize": 20,
+          "labelColor": "#247B6B",
+          "labelBg": "#FFFFFF"
+        },
+        {
+          "from": "app_b",
+          "to": "db_b",
+          "routing": "orthogonal",
+          "arrow": "triangle",
+          "stroke": {
+            "color": "#247B6B",
+            "width": 3
+          }
+        }
+      ]
+    }
+  },
+  "annotations": [
+    {
+      "anchor": "entry",
+      "side": "top",
+      "distance": 44,
+      "text": "02 / Recovery after fencing",
+      "fontSize": 22,
+      "bg": "#F4F8FA",
+      "border": "#346E98",
+      "color": "#172D3D"
+    }
+  ]
+}

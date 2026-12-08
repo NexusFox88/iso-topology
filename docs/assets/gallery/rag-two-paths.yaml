@@ -1,0 +1,121 @@
+# rag-pipeline: maintained architecture example with matte materials.
+# Relationships, geometry and authored routing constraints remain explicit.
+canvas:
+  background: "#0B0D0C"
+  grid: iso
+  gridColor: "#151A17"
+  gridStep: 40
+theme:
+  text:
+    family: "Inter, system-ui, sans-serif"
+    size: 10
+    weight: "600"
+    color: "#1F2937"
+  stroke:
+    color: "#2E3833"
+    width: 1
+nodes:
+  scene:
+    shape: composite
+    layout: {mode: auto}
+    parts:
+      # ── Ingest & index plane (back substrate) ────────────────────
+      - id: ingest_plane
+        shape: group
+        geom: {h: 14}
+        label: "Ingest & Index"
+        layout: {mode: row, gap: 1.4}
+        style: &plane
+          palette: {top: "#15191B", left: "#0D0F10", right: "#111416"}
+          stroke: {color: "#2E3833", width: 1}
+          text: {color: "#86EFAC", weight: "600", size: 11}
+          effects: {cornerRadius: 14}
+        parts:
+          - id: docs
+            shape: rectangle
+            geom: {w: 96, d: 96, h: 22}
+            icon: "iso://glyph/doc"
+            label: "Docs"
+            style: &tile
+              palette:
+                top: "#FFFFFF"
+                left: "#10B981"
+                right: "#34D399"
+              stroke: {color: "#065F46", width: 1.1}
+              effects:
+                cornerRadius: 8
+          - id: etl
+            shape: rectangle
+            geom: {w: 96, d: 96, h: 22}
+            icon: "iso://glyph/etl"
+            label: "ETL"
+            style: *tile
+          - id: embedder
+            shape: rectangle
+            geom: {w: 96, d: 96, h: 22}
+            icon: "iso://glyph/vector"
+            label: "Embeddings"
+            style: *tile
+      # ── The shared vector DB, standing between the planes ────────
+      - id: vector_db
+        shape: cylinder
+        geom: {w: 96, d: 96, h: 30}
+        label: "Vector DB"
+        style:
+          palette: {top: "#ECFDF5", left: "#065F46", right: "#10B981"}
+          stroke: {color: "#0B0D0C", width: 1.1}
+          text: {color: "#065F46", size: 9, weight: "700"}
+        stack: {count: 3, gap: 6}
+      # ── Serve plane (front substrate) ────────────────────────────
+      - id: serve_plane
+        shape: group
+        geom: {h: 14}
+        label: "Serve"
+        layout: {mode: row, gap: 1.4}
+        style: *plane
+        parts:
+          - id: app
+            shape: rectangle
+            geom: {w: 96, d: 96, h: 22}
+            icon: "iso://glyph/user"
+            label: "App"
+            style: *tile
+          - id: retriever
+            shape: rectangle
+            geom: {w: 96, d: 96, h: 22}
+            icon: "iso://glyph/search"
+            label: "Retriever"
+            style: *tile
+          - id: llm
+            shape: rectangle
+            geom: {w: 96, d: 96, h: 36}
+            icon: "iso://glyph/cpu"
+            label: "LLM"
+            style: *tile
+    connectors:
+      # Index path (back plane, left to right).
+      - {from: docs, to: etl, arrow: triangle, routing: orthogonal, stroke: {color: "#34D399", width: 2.2}}
+      - {from: etl, to: embedder, arrow: triangle, routing: orthogonal, stroke: {color: "#34D399", width: 2.2}}
+      - {from: embedder, to: vector_db, arrow: triangle, routing: orthogonal, stroke: {color: "#34D399", width: 2.2}}
+      # Serve path (front plane).
+      - {from: app, to: retriever, arrow: triangle, routing: orthogonal, stroke: {color: "#34D399", width: 2.2}}
+      - {from: retriever, to: llm, arrow: triangle, routing: orthogonal, stroke: {color: "#34D399", width: 2.2}}
+      # The vector query: dashed grid-aligned route up to the DB stack.
+      - {from: retriever, to: vector_db, arrow: triangle, routing: orthogonal, stroke: {color: "#ECFDF5", width: 2.2, dash: "3 5"}}
+annotations:
+  - anchor: embedder
+    side: top
+    distance: 95
+    text: "Nightly batch\nre-index"
+    bg: "#15191B"
+    border: "#2E3833"
+    color: "#D1FAE5"
+    fontSize: 13
+  - anchor: vector_db~2
+    side: right
+    distance: 85
+    text: "ANN search\np95 < 12 ms"
+    bg: "#15191B"
+    border: "#2E3833"
+    color: "#D1FAE5"
+    fontSize: 13

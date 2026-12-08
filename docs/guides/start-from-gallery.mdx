@@ -1,0 +1,307 @@
+---
+title: "Make a gallery template your own"
+sidebarTitle: "Use a gallery template"
+description: "Pick a complete architecture template, paste a task-specific request into your coding agent, and get an edited diagram plus a saved project. Includes a local Studio path."
+---
+
+Choose a case in the [Gallery](/gallery), then copy its request below into your coding agent's chat. Work in a local folder where the agent can run tools and save files. Each request includes installation guidance and the exact template URL.
+
+**Expect an updated picture, editable source and a saved project.** Review the result, then describe the next change in the same chat. You do not need to learn the diagram format first.
+
+## Open a template yourself
+
+[Install iso-topology](/getting-started/01-install), download a template, and open a terminal in its download folder. For example:
+
+```bash
+isotopo validate tenant-isolation.yaml
+isotopo render tenant-isolation.yaml ./out-saas
+isotopo serve tenant-isolation.yaml
+```
+
+Open the local Studio URL printed in the terminal. Studio saves accepted edits to that file. If the agent produces a `.isotopo.json` project, serve that project to keep its saved layout state. See [Studio](/guides/studio) for source and project handling.
+
+The templates are diagram documents. They do not deploy cloud resources or process real events.
+
+<span id="tenant-isolation" />
+
+## Multi-tenant SaaS
+
+What is shared, and what belongs to each tenant? [Read the case](/examples/multi-tenant-saas) · [Download template](/assets/gallery/tenant-isolation.yaml) · [Plain-text request](/assets/gallery/tenant-isolation-agent.txt)
+
+```text
+Use iso-topology to adapt the Multi-tenant SaaS example.
+If iso-topology is missing, install it following:
+https://iso-topology.mintlify.site/getting-started/01-install
+Download this editable source into the current project folder:
+https://iso-topology.mintlify.site/assets/gallery/tenant-isolation.yaml
+Read the example's scope and relationships:
+https://iso-topology.mintlify.site/examples/multi-tenant-saas
+
+Add Tenant C with its own workload and database. Keep the shared gateway and identity service. Preserve Tenant A and B, and show no cross-tenant data access.
+
+Author the changes for me; do not ask me to write the diagram source.
+Validate the result and inspect labels, routes and arrowheads.
+Save the edited source and a project with its layout state.
+Export SVG, reopen the saved project, and confirm the export matches.
+Give me the image and local file paths so I can keep editing.
+```
+
+
+## Azure private app
+
+Trace user access, app egress and private deployment. [Read the case](/guides/design-architecture-before-terraform) · [Download template](/assets/gallery/azure-private-app.yaml) · [Plain-text request](/assets/gallery/azure-private-app-agent.txt)
+
+```text
+Use iso-topology to adapt the Azure private app example.
+If iso-topology is missing, install it following:
+https://iso-topology.mintlify.site/getting-started/01-install
+Download this editable source into the current project folder:
+https://iso-topology.mintlify.site/assets/gallery/azure-private-app.yaml
+Read the example's scope and relationships:
+https://iso-topology.mintlify.site/guides/design-architecture-before-terraform
+
+Replace App Service with the name of our internal app. Preserve inbound and outbound paths, then create a separate CI deployment view with the same app identity.
+
+Author the changes for me; do not ask me to write the diagram source.
+Validate the result and inspect labels, routes and arrowheads.
+Save the edited source and a project with its layout state.
+Export SVG, reopen the saved project, and confirm the export matches.
+Give me the image and local file paths so I can keep editing.
+```
+
+<span id="duckdb-analysis" />
+
+## DuckDB file analysis
+
+Follow files through an embedded SQL analysis workflow. [Read the case](/examples/duckdb-file-analysis) · [Download template](/assets/gallery/duckdb-analysis.yaml) · [Plain-text request](/assets/gallery/duckdb-analysis-agent.txt)
+
+```text
+Use iso-topology to adapt the DuckDB file analysis example.
+If iso-topology is missing, install it following:
+https://iso-topology.mintlify.site/getting-started/01-install
+Download this editable source into the current project folder:
+https://iso-topology.mintlify.site/assets/gallery/duckdb-analysis.yaml
+Read the example's scope and relationships:
+https://iso-topology.mintlify.site/examples/duckdb-file-analysis
+
+Adapt the CSV and Parquet inputs to our files. Keep DuckDB as an embedded analysis engine, preserve file-to-query relationships, and show the result consumer we actually use.
+
+Author the changes for me; do not ask me to write the diagram source.
+Validate the result and inspect labels, routes and arrowheads.
+Save the edited source and a project with its layout state.
+Export SVG, reopen the saved project, and confirm the export matches.
+Give me the image and local file paths so I can keep editing.
+```
+
+<span id="aws-two-az" />
+
+## AWS across two zones
+
+Review zone membership and local dependencies. [Read the case](/concepts/why-isometric) · [Download template](/assets/gallery/aws-two-az.yaml) · [Plain-text request](/assets/gallery/aws-two-az-agent.txt)
+
+```text
+Use iso-topology to adapt the AWS across two zones example.
+If iso-topology is missing, install it following:
+https://iso-topology.mintlify.site/getting-started/01-install
+Download this editable source into the current project folder:
+https://iso-topology.mintlify.site/assets/gallery/aws-two-az.yaml
+Read the example's scope and relationships:
+https://iso-topology.mintlify.site/concepts/why-isometric
+
+Rename Checkout and Pricing to our services. Keep the two availability-zone boundaries and original AWS icons. Export an isometric and a top-down view of the same graph.
+
+Author the changes for me; do not ask me to write the diagram source.
+Validate the result and inspect labels, routes and arrowheads.
+Save the edited source and a project with its layout state.
+Export SVG, reopen the saved project, and confirm the export matches.
+Give me the image and local file paths so I can keep editing.
+```
+
+<span id="kubernetes-routing" />
+
+## Kubernetes request paths
+
+Separate request routing from controller ownership. [Read the case](/examples/kubernetes-architecture) · [Download template](/assets/gallery/kubernetes-routing.yaml) · [Plain-text request](/assets/gallery/kubernetes-routing-agent.txt)
+
+```text
+Use iso-topology to adapt the Kubernetes request paths example.
+If iso-topology is missing, install it following:
+https://iso-topology.mintlify.site/getting-started/01-install
+Download this editable source into the current project folder:
+https://iso-topology.mintlify.site/assets/gallery/kubernetes-routing.yaml
+Read the example's scope and relationships:
+https://iso-topology.mintlify.site/examples/kubernetes-architecture
+
+Add a third Pod behind the Service. Keep request routing separate from Deployment and ReplicaSet ownership; create an ownership view if needed.
+
+Author the changes for me; do not ask me to write the diagram source.
+Validate the result and inspect labels, routes and arrowheads.
+Save the edited source and a project with its layout state.
+Export SVG, reopen the saved project, and confirm the export matches.
+Give me the image and local file paths so I can keep editing.
+```
+
+
+## Regional recovery
+
+Compare normal operation with a fenced failover. [Read the case](/examples/regional-disaster-recovery) · [Download template](/assets/gallery/regional-recovery.yaml) · [Plain-text request](/assets/gallery/regional-recovery-agent.txt)
+
+```text
+Use iso-topology to adapt the Regional recovery example.
+If iso-topology is missing, install it following:
+https://iso-topology.mintlify.site/getting-started/01-install
+Download this editable source into the current project folder:
+https://iso-topology.mintlify.site/assets/gallery/regional-recovery.yaml
+Read the example's scope and relationships:
+https://iso-topology.mintlify.site/examples/regional-disaster-recovery
+
+Rename the regions to our deployment regions. Preserve asynchronous replication in the normal view. Create a second view that fences the old writer, promotes the replica, and redirects traffic only after health and capacity checks.
+
+Author the changes for me; do not ask me to write the diagram source.
+Validate the result and inspect labels, routes and arrowheads.
+Save the edited source and a project with its layout state.
+Export SVG, reopen the saved project, and confirm the export matches.
+Give me the image and local file paths so I can keep editing.
+```
+
+<span id="webhook-recovery" />
+
+## Webhook failure handling
+
+Distinguish rejection, durable receipt and exhausted retries. [Read the case](/examples/webhook-failure-handling) · [Download template](/assets/gallery/webhook-recovery.yaml) · [Plain-text request](/assets/gallery/webhook-recovery-agent.txt)
+
+```text
+Use iso-topology to adapt the Webhook failure handling example.
+If iso-topology is missing, install it following:
+https://iso-topology.mintlify.site/getting-started/01-install
+Download this editable source into the current project folder:
+https://iso-topology.mintlify.site/assets/gallery/webhook-recovery.yaml
+Read the example's scope and relationships:
+https://iso-topology.mintlify.site/examples/webhook-failure-handling
+
+Adapt this to our event provider. Keep signature rejection separate from processing failure, acknowledge only after durable receipt, and show the exhausted-retry destination. Record deduplication and safe replay as implementation decisions.
+
+Author the changes for me; do not ask me to write the diagram source.
+Validate the result and inspect labels, routes and arrowheads.
+Save the edited source and a project with its layout state.
+Export SVG, reopen the saved project, and confirm the export matches.
+Give me the image and local file paths so I can keep editing.
+```
+
+<span id="microservices" />
+
+## Service dependencies
+
+Follow a gateway request through services and storage. [Read the case](/examples/microservices) · [Download template](/assets/gallery/microservices.yaml) · [Plain-text request](/assets/gallery/microservices-agent.txt)
+
+```text
+Use iso-topology to adapt the Service dependencies example.
+If iso-topology is missing, install it following:
+https://iso-topology.mintlify.site/getting-started/01-install
+Download this editable source into the current project folder:
+https://iso-topology.mintlify.site/assets/gallery/microservices.yaml
+Read the example's scope and relationships:
+https://iso-topology.mintlify.site/examples/microservices
+
+Rename the gateway and services for our application. Preserve the dependency directions. Add only relationships supported by our description, then inspect the rendered routes.
+
+Author the changes for me; do not ask me to write the diagram source.
+Validate the result and inspect labels, routes and arrowheads.
+Save the edited source and a project with its layout state.
+Export SVG, reopen the saved project, and confirm the export matches.
+Give me the image and local file paths so I can keep editing.
+```
+
+
+## Catalog migration
+
+Show the 5% canary between current and target. [Read the case](/guides/current-and-target-architecture) · [Download template](/assets/gallery/catalog-migration.yaml) · [Plain-text request](/assets/gallery/catalog-migration-agent.txt)
+
+```text
+Use iso-topology to adapt the Catalog migration example.
+If iso-topology is missing, install it following:
+https://iso-topology.mintlify.site/getting-started/01-install
+Download this editable source into the current project folder:
+https://iso-topology.mintlify.site/assets/gallery/catalog-migration.yaml
+Read the example's scope and relationships:
+https://iso-topology.mintlify.site/guides/current-and-target-architecture
+
+Adapt the catalog-read canary to our application. Keep orders and writes with the old system. Preserve shared component IDs and positions across current, canary and target views; record data freshness and rollback gates.
+
+Author the changes for me; do not ask me to write the diagram source.
+Validate the result and inspect labels, routes and arrowheads.
+Save the edited source and a project with its layout state.
+Export SVG, reopen the saved project, and confirm the export matches.
+Give me the image and local file paths so I can keep editing.
+```
+
+
+## ClickHouse analytics
+
+Connect ingestion sources with query clients. [Read the case](/examples/clickhouse-architecture) · [Download template](/assets/gallery/clickhouse-analytics.yaml) · [Plain-text request](/assets/gallery/clickhouse-analytics-agent.txt)
+
+```text
+Use iso-topology to adapt the ClickHouse analytics example.
+If iso-topology is missing, install it following:
+https://iso-topology.mintlify.site/getting-started/01-install
+Download this editable source into the current project folder:
+https://iso-topology.mintlify.site/assets/gallery/clickhouse-analytics.yaml
+Read the example's scope and relationships:
+https://iso-topology.mintlify.site/examples/clickhouse-architecture
+
+Replace the ingestion sources and query clients with ours. Keep the central ClickHouse role, distinguish ingestion from reads, and label the actual protocols where known.
+
+Author the changes for me; do not ask me to write the diagram source.
+Validate the result and inspect labels, routes and arrowheads.
+Save the edited source and a project with its layout state.
+Export SVG, reopen the saved project, and confirm the export matches.
+Give me the image and local file paths so I can keep editing.
+```
+
+<span id="rag-two-paths" />
+
+## RAG: index and answer
+
+Keep document updates distinct from live retrieval. [Read the case](/examples/rag-pipeline) · [Download template](/assets/gallery/rag-two-paths.yaml) · [Plain-text request](/assets/gallery/rag-two-paths-agent.txt)
+
+```text
+Use iso-topology to adapt the RAG: index and answer example.
+If iso-topology is missing, install it following:
+https://iso-topology.mintlify.site/getting-started/01-install
+Download this editable source into the current project folder:
+https://iso-topology.mintlify.site/assets/gallery/rag-two-paths.yaml
+Read the example's scope and relationships:
+https://iso-topology.mintlify.site/examples/rag-pipeline
+
+Adapt this RAG diagram to our document sources. Show indexing separately from query-time retrieval. Rename the retriever to Hybrid Retriever and preserve its incoming and outgoing relationships.
+
+Author the changes for me; do not ask me to write the diagram source.
+Validate the result and inspect labels, routes and arrowheads.
+Save the edited source and a project with its layout state.
+Export SVG, reopen the saved project, and confirm the export matches.
+Give me the image and local file paths so I can keep editing.
+```
+
+<span id="lakehouse-serving" />
+
+## Lakehouse to model serving
+
+Connect ingestion, the lakehouse and an agent application. [Read the case](/examples/lakehouse-model-serving) · [Download template](/assets/gallery/lakehouse-serving.yaml) · [Plain-text request](/assets/gallery/lakehouse-serving-agent.txt)
+
+```text
+Use iso-topology to adapt the Lakehouse to model serving example.
+If iso-topology is missing, install it following:
+https://iso-topology.mintlify.site/getting-started/01-install
+Download this editable source into the current project folder:
+https://iso-topology.mintlify.site/assets/gallery/lakehouse-serving.yaml
+Read the example's scope and relationships:
+https://iso-topology.mintlify.site/examples/lakehouse-model-serving
+
+Replace the sample ingestion and serving components with ours. Preserve the lakehouse, model-serving and agent-application boundaries. Explain which arrows carry data and which invoke a model.
+
+Author the changes for me; do not ask me to write the diagram source.
+Validate the result and inspect labels, routes and arrowheads.
+Save the edited source and a project with its layout state.
+Export SVG, reopen the saved project, and confirm the export matches.
+Give me the image and local file paths so I can keep editing.
+```

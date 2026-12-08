@@ -1,36 +1,298 @@
 ---
-title: "Start with an architecture, make it yours"
+title: "Start with a system like yours"
 sidebarTitle: "Gallery"
-description: "Reproducible architecture diagrams for microservices, Kubernetes, ClickHouse, AI agents, RAG, and layered infrastructure. Every example includes editable source."
+description: "Twelve systems to explore, edit and make your own."
 mode: "wide"
 ---
 
-Choose the system closest to yours. Each worked example includes complete source, reproduction commands, and specific changes to try.
+<div className="iso-collection">
 
-Download a source file, change the components you need, then render your version. The [source manifest](/assets/diagrams.json) records how these images were generated.
+<div className="iso-collection-intro">
 
-Need a small map for your repository? [Make a README architecture diagram](/getting-started/05-publishing) starts with an editable Client → API → Database template.
+<p>Choose a question. Explore the system. Make your next change.</p><a href="/guides/start-from-gallery">How to use a template <span aria-hidden="true">↗</span></a>
 
-<div className="iso-gallery"><div className="iso-examples">
-  <a className="iso-example" href="/examples/kubernetes-architecture"><div className="iso-example-image"><img src="/assets/kubernetes-request.svg" alt="Kubernetes: Requests & ownership" loading="lazy" /></div><div className="iso-gallery-caption"><span className="iso-eyebrow">YAML</span><h3>Kubernetes<span aria-hidden="true">↗</span></h3><p>Requests & ownership</p></div></a>
-  <a className="iso-example" href="/examples/microservices"><div className="iso-example-image"><img src="/assets/microservice.svg" alt="Microservices: Gateway, services & storage" loading="lazy" /></div><div className="iso-gallery-caption"><span className="iso-eyebrow">D2</span><h3>Microservices<span aria-hidden="true">↗</span></h3><p>Gateway, services & storage</p></div></a>
-  <a className="iso-example" href="/examples/clickhouse-architecture"><div className="iso-example-image"><img src="/assets/clickhouse-hub.svg" alt="ClickHouse analytics: Ingestion & query clients" loading="lazy" /></div><div className="iso-gallery-caption"><span className="iso-eyebrow">YAML</span><h3>ClickHouse analytics<span aria-hidden="true">↗</span></h3><p>Ingestion & query clients</p></div></a>
-  <a className="iso-example" href="/examples/langchain-agent-architecture"><div className="iso-example-image"><img src="/assets/langchain-app.svg" alt="LangChain agent: Runtime, retrieval & tools" loading="lazy" /></div><div className="iso-gallery-caption"><span className="iso-eyebrow">YAML</span><h3>LangChain agent<span aria-hidden="true">↗</span></h3><p>Runtime, retrieval & tools</p></div></a>
-  <a className="iso-example" href="/examples/rag-pipeline"><div className="iso-example-image"><img src="/assets/rag-pipeline.svg" alt="RAG pipeline: Indexing & retrieval" loading="lazy" /></div><div className="iso-gallery-caption"><span className="iso-eyebrow">YAML</span><h3>RAG pipeline<span aria-hidden="true">↗</span></h3><p>Indexing & retrieval</p></div></a>
-  <a className="iso-example" href="/examples/layered-platform"><div className="iso-example-image"><img src="/assets/platform-board.svg" alt="Layered infrastructure: Platform layers & separation" loading="lazy" /></div><div className="iso-gallery-caption"><span className="iso-eyebrow">YAML</span><h3>Layered infrastructure<span aria-hidden="true">↗</span></h3><p>Platform layers & separation</p></div></a>
-  <a className="iso-example" href="/guides/current-and-target-architecture"><div className="iso-example-image"><img src="/assets/architecture-target.svg" alt="Proposed architecture with a queue and worker, explicitly marked not deployed" loading="lazy" /></div><div className="iso-gallery-caption"><span className="iso-eyebrow">YAML</span><h3>Current &amp; target states<span aria-hidden="true">↗</span></h3><p>Compare a baseline with an unimplemented proposal</p></div></a>
-</div></div>
+</div>
 
-## Give a reference to your agent
+<div role="navigation" className="iso-collection-nav" aria-label="Browse architecture cases">
 
-Ask: “Start from the RAG example, replace the indexing components with mine, and keep the ingestion and query paths distinct.” Provide the complete source, then ask the agent to validate and inspect its changes.
+<a href="#cloud">Cloud &amp; deployment</a><a href="#applications">Applications &amp; change</a><a href="#data">AI &amp; data</a>
 
-[Start with an agent](/getting-started/00-onboarding) · [All sample sources](/agent/SAMPLES) · [Scene design guide](/guides/scene-design)
+</div>
 
-These are illustrative architectures and rendered snapshots. Confirm the relationships for your system; the source revision and renderer affect exact output.
+<div className="iso-spotlights" aria-label="Featured architecture examples">
 
-## Architecture field notes
+<div className="iso-case" data-case="tenant-isolation">
 
-[Your app, explained](/articles/architecture-diagram-from-text) starts with a small AI app and shows how text becomes a diagram you can update.
+  <a className="iso-case-art" href="/examples/multi-tenant-saas" aria-label="View Multi-tenant SaaS"><img src="/assets/cases/saas-tenant-isolation.png" alt="What is shared, and what belongs to each tenant?" loading="eager" decoding="async" /></a>
 
-[Architecture with room to dream](/articles/editable-data-architecture) explores DuckDB, Databricks, and Snowflake through distinct visual styles, with editable sources and a source-to-render review workflow.
+<div className="iso-case-copy">
+
+<span className="iso-case-kicker">APPLICATIONS / CHANGE</span><h3><a href="/examples/multi-tenant-saas">Multi-tenant SaaS<span aria-hidden="true">↗</span></a></h3><p>What is shared, and what belongs to each tenant?</p>
+
+</div>
+
+<div className="iso-case-actions">
+
+<a href="/examples/multi-tenant-saas">Explore case</a><a href="/assets/gallery/tenant-isolation.yaml" download>Get template</a><a href="/guides/start-from-gallery#tenant-isolation">Use with agent<span aria-hidden="true"> ↗</span></a>
+
+</div>
+
+</div>
+
+<div className="iso-case" data-case="azure-private-app">
+
+  <a className="iso-case-art" href="/guides/design-architecture-before-terraform" aria-label="View Azure private app"><img src="/assets/cases/azure-private-runtime.png" alt="Trace user access, app egress and private deployment." loading="eager" decoding="async" /></a>
+
+<div className="iso-case-copy">
+
+<span className="iso-case-kicker">CLOUD / DEPLOYMENT</span><h3><a href="/guides/design-architecture-before-terraform">Azure private app<span aria-hidden="true">↗</span></a></h3><p>Trace user access, app egress and private deployment.</p>
+
+</div>
+
+<div className="iso-case-actions">
+
+<a href="/guides/design-architecture-before-terraform">Explore case</a><a href="/assets/gallery/azure-private-app.yaml" download>Get template</a><a href="/guides/start-from-gallery#azure-private-app">Use with agent<span aria-hidden="true"> ↗</span></a>
+
+</div>
+
+</div>
+
+<div className="iso-case" data-case="duckdb-analysis">
+
+  <a className="iso-case-art" href="/examples/duckdb-file-analysis" aria-label="View DuckDB file analysis"><img src="/assets/articles/mermaid-isometric/03-duckdb-hero.png" alt="Follow files through an embedded SQL analysis workflow." loading="eager" decoding="async" /></a>
+
+<div className="iso-case-copy">
+
+<span className="iso-case-kicker">AI / DATA</span><h3><a href="/examples/duckdb-file-analysis">DuckDB file analysis<span aria-hidden="true">↗</span></a></h3><p>Follow files through an embedded SQL analysis workflow.</p>
+
+</div>
+
+<div className="iso-case-actions">
+
+<a href="/examples/duckdb-file-analysis">Explore case</a><a href="/assets/gallery/duckdb-analysis.yaml" download>Get template</a><a href="/guides/start-from-gallery#duckdb-analysis">Use with agent<span aria-hidden="true"> ↗</span></a>
+
+</div>
+
+</div>
+
+</div>
+
+<section id="cloud" className="iso-collection-section" aria-label="Cloud &amp; deployment">
+
+<div className="iso-collection-heading">
+
+<h2>Cloud &amp; deployment</h2><p>Review access paths, placement and recovery.</p>
+
+</div>
+
+<div className="iso-case-grid">
+
+<div className="iso-case" data-case="aws-two-az">
+
+  <a className="iso-case-art" href="/concepts/why-isometric" aria-label="View AWS across two zones"><img src="/assets/cases/aws-failure-domains.png" alt="Review zone membership and local dependencies." loading="lazy" decoding="async" /></a>
+
+<div className="iso-case-copy">
+
+<span className="iso-case-kicker">CLOUD / DEPLOYMENT</span><h3><a href="/concepts/why-isometric">AWS across two zones<span aria-hidden="true">↗</span></a></h3><p>Review zone membership and local dependencies.</p>
+
+</div>
+
+<div className="iso-case-actions">
+
+<a href="/concepts/why-isometric">Explore case</a><a href="/assets/gallery/aws-two-az.yaml" download>Get template</a><a href="/guides/start-from-gallery#aws-two-az">Use with agent<span aria-hidden="true"> ↗</span></a>
+
+</div>
+
+</div>
+
+<div className="iso-case" data-case="kubernetes-routing">
+
+  <a className="iso-case-art" href="/examples/kubernetes-architecture" aria-label="View Kubernetes request paths"><img src="/assets/kubernetes-request.png" alt="Separate request routing from controller ownership." loading="lazy" decoding="async" /></a>
+
+<div className="iso-case-copy">
+
+<span className="iso-case-kicker">CLOUD / DEPLOYMENT</span><h3><a href="/examples/kubernetes-architecture">Kubernetes request paths<span aria-hidden="true">↗</span></a></h3><p>Separate request routing from controller ownership.</p>
+
+</div>
+
+<div className="iso-case-actions">
+
+<a href="/examples/kubernetes-architecture">Explore case</a><a href="/assets/gallery/kubernetes-routing.yaml" download>Get template</a><a href="/guides/start-from-gallery#kubernetes-routing">Use with agent<span aria-hidden="true"> ↗</span></a>
+
+</div>
+
+</div>
+
+<div className="iso-case" data-case="regional-recovery">
+
+  <a className="iso-case-art" href="/examples/regional-disaster-recovery" aria-label="View Regional recovery"><img src="/assets/cases/regional-recovery-normal.png" alt="Compare normal operation with a fenced failover." loading="lazy" decoding="async" /></a>
+
+<div className="iso-case-copy">
+
+<span className="iso-case-kicker">CLOUD / DEPLOYMENT</span><h3><a href="/examples/regional-disaster-recovery">Regional recovery<span aria-hidden="true">↗</span></a></h3><p>Compare normal operation with a fenced failover.</p>
+
+</div>
+
+<div className="iso-case-actions">
+
+<a href="/examples/regional-disaster-recovery">Explore case</a><a href="/assets/gallery/regional-recovery.yaml" download>Get template</a><a href="/guides/start-from-gallery#regional-recovery">Use with agent<span aria-hidden="true"> ↗</span></a>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="applications" className="iso-collection-section" aria-label="Applications &amp; change">
+
+<div className="iso-collection-heading">
+
+<h2>Applications &amp; change</h2><p>Explain ownership, failure handling and the next revision.</p>
+
+</div>
+
+<div className="iso-case-grid">
+
+<div className="iso-case" data-case="webhook-recovery">
+
+  <a className="iso-case-art" href="/examples/webhook-failure-handling" aria-label="View Webhook failure handling"><img src="/assets/cases/webhook-failure-handling.png" alt="Distinguish rejection, durable receipt and exhausted retries." loading="lazy" decoding="async" /></a>
+
+<div className="iso-case-copy">
+
+<span className="iso-case-kicker">APPLICATIONS / CHANGE</span><h3><a href="/examples/webhook-failure-handling">Webhook failure handling<span aria-hidden="true">↗</span></a></h3><p>Distinguish rejection, durable receipt and exhausted retries.</p>
+
+</div>
+
+<div className="iso-case-actions">
+
+<a href="/examples/webhook-failure-handling">Explore case</a><a href="/assets/gallery/webhook-recovery.yaml" download>Get template</a><a href="/guides/start-from-gallery#webhook-recovery">Use with agent<span aria-hidden="true"> ↗</span></a>
+
+</div>
+
+</div>
+
+<div className="iso-case" data-case="microservices">
+
+  <a className="iso-case-art" href="/examples/microservices" aria-label="View Service dependencies"><img src="/assets/microservice.png" alt="Follow a gateway request through services and storage." loading="lazy" decoding="async" /></a>
+
+<div className="iso-case-copy">
+
+<span className="iso-case-kicker">APPLICATIONS / CHANGE</span><h3><a href="/examples/microservices">Service dependencies<span aria-hidden="true">↗</span></a></h3><p>Follow a gateway request through services and storage.</p>
+
+</div>
+
+<div className="iso-case-actions">
+
+<a href="/examples/microservices">Explore case</a><a href="/assets/gallery/microservices.yaml" download>Get template</a><a href="/guides/start-from-gallery#microservices">Use with agent<span aria-hidden="true"> ↗</span></a>
+
+</div>
+
+</div>
+
+<div className="iso-case" data-case="catalog-migration">
+
+  <a className="iso-case-art" href="/guides/current-and-target-architecture" aria-label="View Catalog migration"><img src="/assets/cases/migration-transition.png" alt="Show the 5% canary between current and target." loading="lazy" decoding="async" /></a>
+
+<div className="iso-case-copy">
+
+<span className="iso-case-kicker">APPLICATIONS / CHANGE</span><h3><a href="/guides/current-and-target-architecture">Catalog migration<span aria-hidden="true">↗</span></a></h3><p>Show the 5% canary between current and target.</p>
+
+</div>
+
+<div className="iso-case-actions">
+
+<a href="/guides/current-and-target-architecture">Explore case</a><a href="/assets/gallery/catalog-migration.yaml" download>Get template</a><a href="/guides/start-from-gallery#catalog-migration">Use with agent<span aria-hidden="true"> ↗</span></a>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="data" className="iso-collection-section" aria-label="AI &amp; data">
+
+<div className="iso-collection-heading">
+
+<h2>AI &amp; data</h2><p>Follow ingestion, analysis and serving through distinct systems.</p>
+
+</div>
+
+<div className="iso-case-grid">
+
+<div className="iso-case" data-case="clickhouse-analytics">
+
+  <a className="iso-case-art" href="/examples/clickhouse-architecture" aria-label="View ClickHouse analytics"><img src="/assets/clickhouse-hub.png" alt="Connect ingestion sources with query clients." loading="lazy" decoding="async" /></a>
+
+<div className="iso-case-copy">
+
+<span className="iso-case-kicker">AI / DATA</span><h3><a href="/examples/clickhouse-architecture">ClickHouse analytics<span aria-hidden="true">↗</span></a></h3><p>Connect ingestion sources with query clients.</p>
+
+</div>
+
+<div className="iso-case-actions">
+
+<a href="/examples/clickhouse-architecture">Explore case</a><a href="/assets/gallery/clickhouse-analytics.yaml" download>Get template</a><a href="/guides/start-from-gallery#clickhouse-analytics">Use with agent<span aria-hidden="true"> ↗</span></a>
+
+</div>
+
+</div>
+
+<div className="iso-case" data-case="rag-two-paths">
+
+  <a className="iso-case-art" href="/examples/rag-pipeline" aria-label="View RAG: index and answer"><img src="/assets/rag-pipeline.png" alt="Keep document updates distinct from live retrieval." loading="lazy" decoding="async" /></a>
+
+<div className="iso-case-copy">
+
+<span className="iso-case-kicker">AI / DATA</span><h3><a href="/examples/rag-pipeline">RAG: index and answer<span aria-hidden="true">↗</span></a></h3><p>Keep document updates distinct from live retrieval.</p>
+
+</div>
+
+<div className="iso-case-actions">
+
+<a href="/examples/rag-pipeline">Explore case</a><a href="/assets/gallery/rag-two-paths.yaml" download>Get template</a><a href="/guides/start-from-gallery#rag-two-paths">Use with agent<span aria-hidden="true"> ↗</span></a>
+
+</div>
+
+</div>
+
+<div className="iso-case" data-case="lakehouse-serving">
+
+  <a className="iso-case-art" href="/examples/lakehouse-model-serving" aria-label="View Lakehouse to model serving"><img src="/assets/lakehouse-agent.png" alt="Connect ingestion, the lakehouse and an agent application." loading="lazy" decoding="async" /></a>
+
+<div className="iso-case-copy">
+
+<span className="iso-case-kicker">AI / DATA</span><h3><a href="/examples/lakehouse-model-serving">Lakehouse to model serving<span aria-hidden="true">↗</span></a></h3><p>Connect ingestion, the lakehouse and an agent application.</p>
+
+</div>
+
+<div className="iso-case-actions">
+
+<a href="/examples/lakehouse-model-serving">Explore case</a><a href="/assets/gallery/lakehouse-serving.yaml" download>Get template</a><a href="/guides/start-from-gallery#lakehouse-serving">Use with agent<span aria-hidden="true"> ↗</span></a>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<div className="iso-collection-footer">
+
+<div>
+
+<h2>Your system is the next example.</h2><p>Start with the closest case, describe the differences, and keep refining the saved project.</p>
+
+</div>
+
+<a href="/quickstart">Start with your agent ↗</a>
+
+</div>
+
+</div>
+
+Every case includes editable source. These are teaching architectures; adapt the relationships to your system. [More sample sources](/agent/SAMPLES) · [How to design a scene](/guides/scene-design)

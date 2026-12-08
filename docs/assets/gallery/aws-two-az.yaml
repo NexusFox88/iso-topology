@@ -1,0 +1,235 @@
+canvas:
+    background: '#FFFFFF'
+    padding: 44
+    projection: iso
+theme:
+    text:
+        family: Source Sans Pro
+        size: 20
+        color: '#172B3A'
+nodes:
+    scene:
+        shape: composite
+        parts:
+            - id: alb
+              label: Application LB
+              shape: rectangle
+              geom:
+                w: 160
+                d: 135
+                h: 28
+              offset:
+                wx: -350
+                wy: 220
+                wz: 24
+              icon: data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB3aWR0aD0iNDhweCIgaGVpZ2h0PSI0OHB4IiB2aWV3Qm94PSIwIDAgNDggNDgiIHZlcnNpb249IjEuMSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayI+CiAgICA8dGl0bGU+SWNvbi1SZXNvdXJjZS9OZXR3b3JraW5nLWFuZC1Db250ZW50LURlbGl2ZXJ5L1Jlc19FbGFzdGljLUxvYWQtQmFsYW5jaW5nX0FwcGxpY2F0aW9uLUxvYWQtQmFsYW5jZXJfNDg8L3RpdGxlPgogICAgPGcgaWQ9Ikljb24tUmVzb3VyY2UvTmV0d29ya2luZy1hbmQtQ29udGVudC1EZWxpdmVyeS9SZXNfRWxhc3RpYy1Mb2FkLUJhbGFuY2luZ19BcHBsaWNhdGlvbi1Mb2FkLUJhbGFuY2VyXzQ4IiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMSIgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIj4KICAgICAgICA8cGF0aCBkPSJNMzMuNjksMzQuMzc1IEwzNi4wMzUsMzQuMzc1IEwzNi4wMzUsMzIgTDMzLjY5LDMyIEwzMy42OSwzNC4zNzUgWiBNMjYuNzUxLDM0LjM3NSBMMjkuMTI2LDM0LjM3NSBMMjkuMTI2LDMyIEwyNi43NTEsMzIgTDI2Ljc1MSwzNC4zNzUgWiBNMTguODc2LDM0LjM3NSBMMjEuMjUxLDM0LjM3NSBMMjEuMjUxLDMyIEwxOC44NzYsMzIgTDE4Ljg3NiwzNC4zNzUgWiBNMTEuOTY2LDM0LjM3NSBMMTQuMjUxLDM0LjM3NSBMMTQuMjUxLDMyIEwxMS45NjYsMzIgTDExLjk2NiwzNC4zNzUgWiBNMTguMDAxLDE2Ljg3NSBMMzAuMDAxLDE2Ljg3NSBMMzAuMDAxLDExIEwxOC4wMDEsMTEgTDE4LjAwMSwxNi44NzUgWiBNMzcuMDM1LDMwIEwzNS41MDEsMzAgTDM1LjUwMSwyNi42MjUgQzM1LjUwMSwyNi4wNzIgMzUuMDUzLDI1LjYyNSAzNC41MDEsMjUuNjI1IEwzMi4wMDEsMjUuNjI1IEwzMi4wMDEsMjIuMjUgQzMyLjAwMSwyMS42OTcgMzEuNTUzLDIxLjI1IDMxLjAwMSwyMS4yNSBMMjUuMDAxLDIxLjI1IEwyNS4wMDEsMTguODc1IEwzMS4wMDEsMTguODc1IEMzMS41NTMsMTguODc1IDMyLjAwMSwxOC40MjggMzIuMDAxLDE3Ljg3NSBMMzIuMDAxLDEwIEMzMi4wMDEsOS40NDcgMzEuNTUzLDkgMzEuMDAxLDkgTDE3LjAwMSw5IEMxNi40NDgsOSAxNi4wMDEsOS40NDcgMTYuMDAxLDEwIEwxNi4wMDEsMTcuODc1IEMxNi4wMDEsMTguNDI4IDE2LjQ0OCwxOC44NzUgMTcuMDAxLDE4Ljg3NSBMMjMuMDAxLDE4Ljg3NSBMMjMuMDAxLDIxLjI1IEwxNy4wMDEsMjEuMjUgQzE2LjQ0OCwyMS4yNSAxNi4wMDEsMjEuNjk3IDE2LjAwMSwyMi4yNSBMMTYuMDAxLDI1LjYyNSBMMTMuNTAxLDI1LjYyNSBDMTIuOTQ4LDI1LjYyNSAxMi41MDEsMjYuMDcyIDEyLjUwMSwyNi42MjUgTDEyLjUwMSwzMCBMMTAuOTY1LDMwIEMxMC40MTMsMzAgOS45NjUsMzAuNDQ3IDkuOTY1LDMxIEw5Ljk2NSwzNS4zNzUgQzkuOTY1LDM1LjkyOCAxMC40MTMsMzYuMzc1IDEwLjk2NSwzNi4zNzUgTDE1LjI1MSwzNi4zNzUgQzE1LjgwMywzNi4zNzUgMTYuMjUxLDM1LjkyOCAxNi4yNTEsMzUuMzc1IEwxNi4yNTEsMzEgQzE2LjI1MSwzMC40NDcgMTUuODAzLDMwIDE1LjI1MSwzMCBMMTQuNTAxLDMwIEwxNC41MDEsMjcuNjI1IEwxOC42MjYsMjcuNjI1IEwxOC42MjYsMzAgTDE3Ljg3NiwzMCBDMTcuMzIzLDMwIDE2Ljg3NiwzMC40NDcgMTYuODc2LDMxIEwxNi44NzYsMzUuMzc1IEMxNi44NzYsMzUuOTI4IDE3LjMyMywzNi4zNzUgMTcuODc2LDM2LjM3NSBMMjIuMjUxLDM2LjM3NSBDMjIuODAzLDM2LjM3NSAyMy4yNTEsMzUuOTI4IDIzLjI1MSwzNS4zNzUgTDIzLjI1MSwzMSBDMjMuMjUxLDMwLjQ0NyAyMi44MDMsMzAgMjIuMjUxLDMwIEwyMC42MjYsMzAgTDIwLjYyNiwyNi42MjUgQzIwLjYyNiwyNi4wNzIgMjAuMTc4LDI1LjYyNSAxOS42MjYsMjUuNjI1IEwxOC4wMDEsMjUuNjI1IEwxOC4wMDEsMjMuMjUgTDMwLjAwMSwyMy4yNSBMMzAuMDAxLDI1LjYyNSBMMjguMzc2LDI1LjYyNSBDMjcuODIzLDI1LjYyNSAyNy4zNzYsMjYuMDcyIDI3LjM3NiwyNi42MjUgTDI3LjM3NiwzMCBMMjUuNzUxLDMwIEMyNS4xOTgsMzAgMjQuNzUxLDMwLjQ0NyAyNC43NTEsMzEgTDI0Ljc1MSwzNS4zNzUgQzI0Ljc1MSwzNS45MjggMjUuMTk4LDM2LjM3NSAyNS43NTEsMzYuMzc1IEwzMC4xMjYsMzYuMzc1IEMzMC42NzgsMzYuMzc1IDMxLjEyNiwzNS45MjggMzEuMTI2LDM1LjM3NSBMMzEuMTI2LDMxIEMzMS4xMjYsMzAuNDQ3IDMwLjY3OCwzMCAzMC4xMjYsMzAgTDI5LjM3NiwzMCBMMjkuMzc2LDI3LjYyNSBMMzMuNTAxLDI3LjYyNSBMMzMuNTAxLDMwIEwzMi42OSwzMCBDMzIuMTM3LDMwIDMxLjY5LDMwLjQ0NyAzMS42OSwzMSBMMzEuNjksMzUuMzc1IEMzMS42OSwzNS45MjggMzIuMTM3LDM2LjM3NSAzMi42OSwzNi4zNzUgTDM3LjAzNSwzNi4zNzUgQzM3LjU4NywzNi4zNzUgMzguMDM1LDM1LjkyOCAzOC4wMzUsMzUuMzc1IEwzOC4wMzUsMzEgQzM4LjAzNSwzMC40NDcgMzcuNTg3LDMwIDM3LjAzNSwzMCBMMzcuMDM1LDMwIFogTTI0LjAwMSw0NCBDMTIuOTcyLDQ0IDQsMzUuMDI4IDQsMjQgQzQsMTIuOTcyIDEyLjk3Miw0IDI0LjAwMSw0IEMzNS4wMjksNCA0NC4wMDEsMTIuOTcyIDQ0LjAwMSwyNCBDNDQuMDAxLDM1LjAyOCAzNS4wMjksNDQgMjQuMDAxLDQ0IEwyNC4wMDEsNDQgWiBNMjQuMDAxLDIgQzExLjg2OSwyIDIsMTEuODY5IDIsMjQgQzIsMzYuMTMxIDExLjg2OSw0NiAyNC4wMDEsNDYgQzM2LjEzMSw0NiA0Ni4wMDEsMzYuMTMxIDQ2LjAwMSwyNCBDNDYuMDAxLDExLjg2OSAzNi4xMzEsMiAyNC4wMDEsMiBMMjQuMDAxLDIgWiIgaWQ9IkFXUy1FbGFzdGljLUxvYWQtQmFsYW5jaW5nXy1BcHBsaWNhdGlvbi1Mb2FkLUJhbGFuY2VyX1Jlc291cmNlLUljb25fbGlnaHQtYmciIGZpbGw9IiM4QzRGRkYiPjwvcGF0aD4KICAgIDwvZz4KPC9zdmc+
+              style:
+                palette:
+                    top: '#FFFFFF'
+                    left: '#D7E0E8'
+                    right: '#E8EEF3'
+                stroke:
+                    color: '#879196'
+                    width: 1.4
+                text:
+                    family: Source Sans Pro
+                    size: 24
+                    weight: "600"
+                    color: '#232F3E'
+                    orient: screen
+                    boxBg: '#FFFFFF'
+                effects:
+                    cornerRadius: 0
+            - id: az_a
+              label: Availability Zone A
+              shape: group
+              offset:
+                wx: 0
+                wy: 0
+              geom:
+                h: 12
+              parts:
+                - id: api_a
+                  label: Checkout A
+                  shape: rectangle
+                  geom:
+                    w: 160
+                    d: 135
+                    h: 28
+                  offset:
+                    wx: 30
+                    wy: 45
+                    wz: 12
+                  icon: data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB3aWR0aD0iODBweCIgaGVpZ2h0PSI4MHB4IiB2aWV3Qm94PSIwIDAgODAgODAiIHZlcnNpb249IjEuMSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayI+CiAgICA8dGl0bGU+SWNvbi1BcmNoaXRlY3R1cmUvNjQvQXJjaF9BbWF6b24tRWxhc3RpYy1Db250YWluZXItU2VydmljZV82NDwvdGl0bGU+CiAgICA8ZyBpZD0iSWNvbi1BcmNoaXRlY3R1cmUvNjQvQXJjaF9BbWF6b24tRWxhc3RpYy1Db250YWluZXItU2VydmljZV82NCIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjEiIGZpbGw9Im5vbmUiIGZpbGwtcnVsZT0iZXZlbm9kZCI+CiAgICAgICAgPGcgaWQ9Ikljb24tQXJjaGl0ZWN0dXJlLUJHLzY0L0NvbXB1dGUiIGZpbGw9IiNFRDcxMDAiPgogICAgICAgICAgICA8cmVjdCBpZD0iUmVjdGFuZ2xlIiB4PSIwIiB5PSIwIiB3aWR0aD0iODAiIGhlaWdodD0iODAiPjwvcmVjdD4KICAgICAgICA8L2c+CiAgICAgICAgPHBhdGggZD0iTTY0LDQ4LjIzNDAwOTUgTDU2LDQzLjQzMzAxMTcgTDU2LDMyLjAwMDAxNjkgQzU2LDMxLjY0NDAxNzEgNTUuODEyLDMxLjMxNTAxNzIgNTUuNTA0LDMxLjEzNjAxNzMgTDQ0LDI0LjQyNjAyMDQgTDQ0LDE0Ljc1MjAyNDggTDY0LDI2LjU3MTAxOTQgTDY0LDQ4LjIzNDAwOTUgWiBNNjUuNTA5LDI1LjEzOTAyIEw0My41MDksMTIuMTM5MDI2IEM0My4xOTksMTEuOTU2MDI2MSA0Mi44MTgsMTEuOTU0MDI2MSA0Mi41MDQsMTIuMTMxMDI2IEM0Mi4xOTMsMTIuMzA5MDI1OSA0MiwxMi42NDEwMjU3IDQyLDEzLjAwMDAyNTYgTDQyLDI1LjAwMDAyMDEgQzQyLDI1LjM1NTAxOTkgNDIuMTg5LDI1LjY4NDAxOTggNDIuNDk2LDI1Ljg2NDAxOTcgTDU0LDMyLjU3NDAxNjYgTDU0LDQ0LjAwMDAxMTQgQzU0LDQ0LjM1MTAxMTMgNTQuMTg1LDQ0LjY3NzAxMTEgNTQuNDg2LDQ0Ljg1NzAxMSBMNjQuNDg2LDUwLjg1NzAwODMgQzY0LjY0NCw1MC45NTIwMDgyIDY0LjgyMiw1MSA2NSw1MSBDNjUuMTcsNTEgNjUuMzQsNTAuOTU3MDA4MiA2NS40OTMsNTAuODcwMDA4MyBDNjUuODA3LDUwLjY5MzAwODQgNjYsNTAuMzYwMDA4NSA2Niw1MCBMNjYsMjYuMDAwMDE5NiBDNjYsMjUuNjQ2MDE5OCA2NS44MTQsMjUuMzE5MDIgNjUuNTA5LDI1LjEzOTAyIEw2NS41MDksMjUuMTM5MDIgWiBNNDAuNDQ1LDY2Ljg2MzAwMSBMMTcsNTQuMzk5MDA2NyBMMTcsMjYuNTcxMDE5NCBMMzcsMTQuNzUyMDI0OCBMMzcsMjQuNDUxMDIwNCBMMjYuNDYzLDMxLjE1NjAxNzMgQzI2LjE3NSwzMS4zNDAwMTcyIDI2LDMxLjY1ODAxNzEgMjYsMzIuMDAwMDE2OSBMMjYsNDkuMDAwMDA5MSBDMjYsNDkuMzczMDA5IDI2LjIwOCw0OS43MTUwMDg4IDI2LjUzOCw0OS44ODcwMDg3IEwzOS45OTEsNTYuODg3MDA1NSBDNDAuMjgsNTcuMDM3MDA1NSA0MC42MjQsNTcuMDM4MDA1NSA0MC45MTIsNTYuODg4MDA1NSBMNTMuOTY0LDUwLjE0NDAwODYgTDYxLjk5Niw1NC45NjQwMDY0IEw0MC40NDUsNjYuODYzMDAxIFogTTY0LjUxNSw1NC4xNDIwMDY4IEw1NC41MTUsNDguMTQyMDA5NSBDNTQuMjE3LDQ3Ljk2NDAwOTYgNTMuODQ5LDQ3Ljk1MjAwOTYgNTMuNTQxLDQ4LjExMjAwOTUgTDQwLjQ1NSw1NC44NzMwMDY1IEwyOCw0OC4zOTMwMDk0IEwyOCwzMi41NDkwMTY3IEwzOC41MzcsMjUuODQ0MDE5NyBDMzguODI1LDI1LjY2MDAxOTggMzksMjUuMzQyMDE5OSAzOSwyNS4wMDAwMjAxIEwzOSwxMy4wMDAwMjU2IEMzOSwxMi42NDEwMjU3IDM4LjgwOCwxMi4zMDkwMjU5IDM4LjQ5NiwxMi4xMzEwMjYgQzM4LjE4NCwxMS45NTQwMjYxIDM3LjgwMiwxMS45NTYwMjYxIDM3LjQ5MSwxMi4xMzkwMjYgTDE1LjQ5MSwyNS4xMzkwMiBDMTUuMTg3LDI1LjMxOTAyIDE1LDI1LjY0NjAxOTggMTUsMjYuMDAwMDE5NiBMMTUsNTUgQzE1LDU1LjM2OTAwNjIgMTUuMjA0LDU1LjcwOTAwNjEgMTUuNTMsNTUuODgzMDA2IEwzOS45ODQsNjguODgzMDAwMSBDNDAuMTMxLDY4Ljk2MSA0MC4yOTIsNjkgNDAuNDUzLDY5IEM0MC42Miw2OSA0MC43ODYsNjguOTU4IDQwLjkzNyw2OC44NzUwMDAxIEw2NC40ODQsNTUuODc1MDA2IEM2NC43OTcsNTUuNzAyMDA2MSA2NC45OTMsNTUuMzc1MDA2MiA2NS4wMDAxNDE2LDU1LjAxODAwNjQgQzY1LjAwNiw1NC42NjAwMDY2IDY0LjgyMSw1NC4zMjYwMDY3IDY0LjUxNSw1NC4xNDIwMDY4IEw2NC41MTUsNTQuMTQyMDA2OCBaIiBpZD0iQW1hem9uLUVsYXN0aWMtQ29udGFpbmVyLVNlcnZpY2VfSWNvbl82NF9TcXVpZCIgZmlsbD0iI0ZGRkZGRiI+PC9wYXRoPgogICAgPC9nPgo8L3N2Zz4=
+                  style:
+                    palette:
+                        top: '#FFFFFF'
+                        left: '#D7E0E8'
+                        right: '#E8EEF3'
+                    stroke:
+                        color: '#879196'
+                        width: 1.4
+                    text:
+                        family: Source Sans Pro
+                        size: 24
+                        weight: "600"
+                        color: '#232F3E'
+                        orient: screen
+                        boxBg: '#FFFFFF'
+                    effects:
+                        cornerRadius: 0
+                - id: worker_a
+                  label: Pricing A
+                  shape: rectangle
+                  geom:
+                    w: 160
+                    d: 135
+                    h: 28
+                  offset:
+                    wx: 340
+                    wy: 45
+                    wz: 12
+                  icon: data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB3aWR0aD0iODBweCIgaGVpZ2h0PSI4MHB4IiB2aWV3Qm94PSIwIDAgODAgODAiIHZlcnNpb249IjEuMSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayI+CiAgICA8dGl0bGU+SWNvbi1BcmNoaXRlY3R1cmUvNjQvQXJjaF9BbWF6b24tRWxhc3RpYy1Db250YWluZXItU2VydmljZV82NDwvdGl0bGU+CiAgICA8ZyBpZD0iSWNvbi1BcmNoaXRlY3R1cmUvNjQvQXJjaF9BbWF6b24tRWxhc3RpYy1Db250YWluZXItU2VydmljZV82NCIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjEiIGZpbGw9Im5vbmUiIGZpbGwtcnVsZT0iZXZlbm9kZCI+CiAgICAgICAgPGcgaWQ9Ikljb24tQXJjaGl0ZWN0dXJlLUJHLzY0L0NvbXB1dGUiIGZpbGw9IiNFRDcxMDAiPgogICAgICAgICAgICA8cmVjdCBpZD0iUmVjdGFuZ2xlIiB4PSIwIiB5PSIwIiB3aWR0aD0iODAiIGhlaWdodD0iODAiPjwvcmVjdD4KICAgICAgICA8L2c+CiAgICAgICAgPHBhdGggZD0iTTY0LDQ4LjIzNDAwOTUgTDU2LDQzLjQzMzAxMTcgTDU2LDMyLjAwMDAxNjkgQzU2LDMxLjY0NDAxNzEgNTUuODEyLDMxLjMxNTAxNzIgNTUuNTA0LDMxLjEzNjAxNzMgTDQ0LDI0LjQyNjAyMDQgTDQ0LDE0Ljc1MjAyNDggTDY0LDI2LjU3MTAxOTQgTDY0LDQ4LjIzNDAwOTUgWiBNNjUuNTA5LDI1LjEzOTAyIEw0My41MDksMTIuMTM5MDI2IEM0My4xOTksMTEuOTU2MDI2MSA0Mi44MTgsMTEuOTU0MDI2MSA0Mi41MDQsMTIuMTMxMDI2IEM0Mi4xOTMsMTIuMzA5MDI1OSA0MiwxMi42NDEwMjU3IDQyLDEzLjAwMDAyNTYgTDQyLDI1LjAwMDAyMDEgQzQyLDI1LjM1NTAxOTkgNDIuMTg5LDI1LjY4NDAxOTggNDIuNDk2LDI1Ljg2NDAxOTcgTDU0LDMyLjU3NDAxNjYgTDU0LDQ0LjAwMDAxMTQgQzU0LDQ0LjM1MTAxMTMgNTQuMTg1LDQ0LjY3NzAxMTEgNTQuNDg2LDQ0Ljg1NzAxMSBMNjQuNDg2LDUwLjg1NzAwODMgQzY0LjY0NCw1MC45NTIwMDgyIDY0LjgyMiw1MSA2NSw1MSBDNjUuMTcsNTEgNjUuMzQsNTAuOTU3MDA4MiA2NS40OTMsNTAuODcwMDA4MyBDNjUuODA3LDUwLjY5MzAwODQgNjYsNTAuMzYwMDA4NSA2Niw1MCBMNjYsMjYuMDAwMDE5NiBDNjYsMjUuNjQ2MDE5OCA2NS44MTQsMjUuMzE5MDIgNjUuNTA5LDI1LjEzOTAyIEw2NS41MDksMjUuMTM5MDIgWiBNNDAuNDQ1LDY2Ljg2MzAwMSBMMTcsNTQuMzk5MDA2NyBMMTcsMjYuNTcxMDE5NCBMMzcsMTQuNzUyMDI0OCBMMzcsMjQuNDUxMDIwNCBMMjYuNDYzLDMxLjE1NjAxNzMgQzI2LjE3NSwzMS4zNDAwMTcyIDI2LDMxLjY1ODAxNzEgMjYsMzIuMDAwMDE2OSBMMjYsNDkuMDAwMDA5MSBDMjYsNDkuMzczMDA5IDI2LjIwOCw0OS43MTUwMDg4IDI2LjUzOCw0OS44ODcwMDg3IEwzOS45OTEsNTYuODg3MDA1NSBDNDAuMjgsNTcuMDM3MDA1NSA0MC42MjQsNTcuMDM4MDA1NSA0MC45MTIsNTYuODg4MDA1NSBMNTMuOTY0LDUwLjE0NDAwODYgTDYxLjk5Niw1NC45NjQwMDY0IEw0MC40NDUsNjYuODYzMDAxIFogTTY0LjUxNSw1NC4xNDIwMDY4IEw1NC41MTUsNDguMTQyMDA5NSBDNTQuMjE3LDQ3Ljk2NDAwOTYgNTMuODQ5LDQ3Ljk1MjAwOTYgNTMuNTQxLDQ4LjExMjAwOTUgTDQwLjQ1NSw1NC44NzMwMDY1IEwyOCw0OC4zOTMwMDk0IEwyOCwzMi41NDkwMTY3IEwzOC41MzcsMjUuODQ0MDE5NyBDMzguODI1LDI1LjY2MDAxOTggMzksMjUuMzQyMDE5OSAzOSwyNS4wMDAwMjAxIEwzOSwxMy4wMDAwMjU2IEMzOSwxMi42NDEwMjU3IDM4LjgwOCwxMi4zMDkwMjU5IDM4LjQ5NiwxMi4xMzEwMjYgQzM4LjE4NCwxMS45NTQwMjYxIDM3LjgwMiwxMS45NTYwMjYxIDM3LjQ5MSwxMi4xMzkwMjYgTDE1LjQ5MSwyNS4xMzkwMiBDMTUuMTg3LDI1LjMxOTAyIDE1LDI1LjY0NjAxOTggMTUsMjYuMDAwMDE5NiBMMTUsNTUgQzE1LDU1LjM2OTAwNjIgMTUuMjA0LDU1LjcwOTAwNjEgMTUuNTMsNTUuODgzMDA2IEwzOS45ODQsNjguODgzMDAwMSBDNDAuMTMxLDY4Ljk2MSA0MC4yOTIsNjkgNDAuNDUzLDY5IEM0MC42Miw2OSA0MC43ODYsNjguOTU4IDQwLjkzNyw2OC44NzUwMDAxIEw2NC40ODQsNTUuODc1MDA2IEM2NC43OTcsNTUuNzAyMDA2MSA2NC45OTMsNTUuMzc1MDA2MiA2NS4wMDAxNDE2LDU1LjAxODAwNjQgQzY1LjAwNiw1NC42NjAwMDY2IDY0LjgyMSw1NC4zMjYwMDY3IDY0LjUxNSw1NC4xNDIwMDY4IEw2NC41MTUsNTQuMTQyMDA2OCBaIiBpZD0iQW1hem9uLUVsYXN0aWMtQ29udGFpbmVyLVNlcnZpY2VfSWNvbl82NF9TcXVpZCIgZmlsbD0iI0ZGRkZGRiI+PC9wYXRoPgogICAgPC9nPgo8L3N2Zz4=
+                  style:
+                    palette:
+                        top: '#FFFFFF'
+                        left: '#D7E0E8'
+                        right: '#E8EEF3'
+                    stroke:
+                        color: '#879196'
+                        width: 1.4
+                    text:
+                        family: Source Sans Pro
+                        size: 24
+                        weight: "600"
+                        color: '#232F3E'
+                        orient: screen
+                        boxBg: '#FFFFFF'
+                    effects:
+                        cornerRadius: 0
+              style:
+                palette:
+                    top: '#FFF4E5'
+                    left: '#FFF4E5'
+                    right: '#FFF4E5'
+                stroke:
+                    color: '#C26D00'
+                    width: 1.4
+                text:
+                    family: Source Sans Pro
+                    size: 21
+                    weight: "600"
+                    color: '#C26D00'
+                effects:
+                    cornerRadius: 12
+            - id: az_b
+              label: Availability Zone B
+              shape: group
+              offset:
+                wx: 0
+                wy: 470
+              geom:
+                h: 12
+              parts:
+                - id: api_b
+                  label: Checkout B
+                  shape: rectangle
+                  geom:
+                    w: 160
+                    d: 135
+                    h: 28
+                  offset:
+                    wx: 30
+                    wy: 45
+                    wz: 12
+                  icon: data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB3aWR0aD0iODBweCIgaGVpZ2h0PSI4MHB4IiB2aWV3Qm94PSIwIDAgODAgODAiIHZlcnNpb249IjEuMSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayI+CiAgICA8dGl0bGU+SWNvbi1BcmNoaXRlY3R1cmUvNjQvQXJjaF9BbWF6b24tRWxhc3RpYy1Db250YWluZXItU2VydmljZV82NDwvdGl0bGU+CiAgICA8ZyBpZD0iSWNvbi1BcmNoaXRlY3R1cmUvNjQvQXJjaF9BbWF6b24tRWxhc3RpYy1Db250YWluZXItU2VydmljZV82NCIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjEiIGZpbGw9Im5vbmUiIGZpbGwtcnVsZT0iZXZlbm9kZCI+CiAgICAgICAgPGcgaWQ9Ikljb24tQXJjaGl0ZWN0dXJlLUJHLzY0L0NvbXB1dGUiIGZpbGw9IiNFRDcxMDAiPgogICAgICAgICAgICA8cmVjdCBpZD0iUmVjdGFuZ2xlIiB4PSIwIiB5PSIwIiB3aWR0aD0iODAiIGhlaWdodD0iODAiPjwvcmVjdD4KICAgICAgICA8L2c+CiAgICAgICAgPHBhdGggZD0iTTY0LDQ4LjIzNDAwOTUgTDU2LDQzLjQzMzAxMTcgTDU2LDMyLjAwMDAxNjkgQzU2LDMxLjY0NDAxNzEgNTUuODEyLDMxLjMxNTAxNzIgNTUuNTA0LDMxLjEzNjAxNzMgTDQ0LDI0LjQyNjAyMDQgTDQ0LDE0Ljc1MjAyNDggTDY0LDI2LjU3MTAxOTQgTDY0LDQ4LjIzNDAwOTUgWiBNNjUuNTA5LDI1LjEzOTAyIEw0My41MDksMTIuMTM5MDI2IEM0My4xOTksMTEuOTU2MDI2MSA0Mi44MTgsMTEuOTU0MDI2MSA0Mi41MDQsMTIuMTMxMDI2IEM0Mi4xOTMsMTIuMzA5MDI1OSA0MiwxMi42NDEwMjU3IDQyLDEzLjAwMDAyNTYgTDQyLDI1LjAwMDAyMDEgQzQyLDI1LjM1NTAxOTkgNDIuMTg5LDI1LjY4NDAxOTggNDIuNDk2LDI1Ljg2NDAxOTcgTDU0LDMyLjU3NDAxNjYgTDU0LDQ0LjAwMDAxMTQgQzU0LDQ0LjM1MTAxMTMgNTQuMTg1LDQ0LjY3NzAxMTEgNTQuNDg2LDQ0Ljg1NzAxMSBMNjQuNDg2LDUwLjg1NzAwODMgQzY0LjY0NCw1MC45NTIwMDgyIDY0LjgyMiw1MSA2NSw1MSBDNjUuMTcsNTEgNjUuMzQsNTAuOTU3MDA4MiA2NS40OTMsNTAuODcwMDA4MyBDNjUuODA3LDUwLjY5MzAwODQgNjYsNTAuMzYwMDA4NSA2Niw1MCBMNjYsMjYuMDAwMDE5NiBDNjYsMjUuNjQ2MDE5OCA2NS44MTQsMjUuMzE5MDIgNjUuNTA5LDI1LjEzOTAyIEw2NS41MDksMjUuMTM5MDIgWiBNNDAuNDQ1LDY2Ljg2MzAwMSBMMTcsNTQuMzk5MDA2NyBMMTcsMjYuNTcxMDE5NCBMMzcsMTQuNzUyMDI0OCBMMzcsMjQuNDUxMDIwNCBMMjYuNDYzLDMxLjE1NjAxNzMgQzI2LjE3NSwzMS4zNDAwMTcyIDI2LDMxLjY1ODAxNzEgMjYsMzIuMDAwMDE2OSBMMjYsNDkuMDAwMDA5MSBDMjYsNDkuMzczMDA5IDI2LjIwOCw0OS43MTUwMDg4IDI2LjUzOCw0OS44ODcwMDg3IEwzOS45OTEsNTYuODg3MDA1NSBDNDAuMjgsNTcuMDM3MDA1NSA0MC42MjQsNTcuMDM4MDA1NSA0MC45MTIsNTYuODg4MDA1NSBMNTMuOTY0LDUwLjE0NDAwODYgTDYxLjk5Niw1NC45NjQwMDY0IEw0MC40NDUsNjYuODYzMDAxIFogTTY0LjUxNSw1NC4xNDIwMDY4IEw1NC41MTUsNDguMTQyMDA5NSBDNTQuMjE3LDQ3Ljk2NDAwOTYgNTMuODQ5LDQ3Ljk1MjAwOTYgNTMuNTQxLDQ4LjExMjAwOTUgTDQwLjQ1NSw1NC44NzMwMDY1IEwyOCw0OC4zOTMwMDk0IEwyOCwzMi41NDkwMTY3IEwzOC41MzcsMjUuODQ0MDE5NyBDMzguODI1LDI1LjY2MDAxOTggMzksMjUuMzQyMDE5OSAzOSwyNS4wMDAwMjAxIEwzOSwxMy4wMDAwMjU2IEMzOSwxMi42NDEwMjU3IDM4LjgwOCwxMi4zMDkwMjU5IDM4LjQ5NiwxMi4xMzEwMjYgQzM4LjE4NCwxMS45NTQwMjYxIDM3LjgwMiwxMS45NTYwMjYxIDM3LjQ5MSwxMi4xMzkwMjYgTDE1LjQ5MSwyNS4xMzkwMiBDMTUuMTg3LDI1LjMxOTAyIDE1LDI1LjY0NjAxOTggMTUsMjYuMDAwMDE5NiBMMTUsNTUgQzE1LDU1LjM2OTAwNjIgMTUuMjA0LDU1LjcwOTAwNjEgMTUuNTMsNTUuODgzMDA2IEwzOS45ODQsNjguODgzMDAwMSBDNDAuMTMxLDY4Ljk2MSA0MC4yOTIsNjkgNDAuNDUzLDY5IEM0MC42Miw2OSA0MC43ODYsNjguOTU4IDQwLjkzNyw2OC44NzUwMDAxIEw2NC40ODQsNTUuODc1MDA2IEM2NC43OTcsNTUuNzAyMDA2MSA2NC45OTMsNTUuMzc1MDA2MiA2NS4wMDAxNDE2LDU1LjAxODAwNjQgQzY1LjAwNiw1NC42NjAwMDY2IDY0LjgyMSw1NC4zMjYwMDY3IDY0LjUxNSw1NC4xNDIwMDY4IEw2NC41MTUsNTQuMTQyMDA2OCBaIiBpZD0iQW1hem9uLUVsYXN0aWMtQ29udGFpbmVyLVNlcnZpY2VfSWNvbl82NF9TcXVpZCIgZmlsbD0iI0ZGRkZGRiI+PC9wYXRoPgogICAgPC9nPgo8L3N2Zz4=
+                  style:
+                    palette:
+                        top: '#FFFFFF'
+                        left: '#D7E0E8'
+                        right: '#E8EEF3'
+                    stroke:
+                        color: '#879196'
+                        width: 1.4
+                    text:
+                        family: Source Sans Pro
+                        size: 24
+                        weight: "600"
+                        color: '#232F3E'
+                        orient: screen
+                        boxBg: '#FFFFFF'
+                    effects:
+                        cornerRadius: 0
+                - id: worker_b
+                  label: Pricing B
+                  shape: rectangle
+                  geom:
+                    w: 160
+                    d: 135
+                    h: 28
+                  offset:
+                    wx: 340
+                    wy: 45
+                    wz: 12
+                  icon: data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB3aWR0aD0iODBweCIgaGVpZ2h0PSI4MHB4IiB2aWV3Qm94PSIwIDAgODAgODAiIHZlcnNpb249IjEuMSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayI+CiAgICA8dGl0bGU+SWNvbi1BcmNoaXRlY3R1cmUvNjQvQXJjaF9BbWF6b24tRWxhc3RpYy1Db250YWluZXItU2VydmljZV82NDwvdGl0bGU+CiAgICA8ZyBpZD0iSWNvbi1BcmNoaXRlY3R1cmUvNjQvQXJjaF9BbWF6b24tRWxhc3RpYy1Db250YWluZXItU2VydmljZV82NCIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjEiIGZpbGw9Im5vbmUiIGZpbGwtcnVsZT0iZXZlbm9kZCI+CiAgICAgICAgPGcgaWQ9Ikljb24tQXJjaGl0ZWN0dXJlLUJHLzY0L0NvbXB1dGUiIGZpbGw9IiNFRDcxMDAiPgogICAgICAgICAgICA8cmVjdCBpZD0iUmVjdGFuZ2xlIiB4PSIwIiB5PSIwIiB3aWR0aD0iODAiIGhlaWdodD0iODAiPjwvcmVjdD4KICAgICAgICA8L2c+CiAgICAgICAgPHBhdGggZD0iTTY0LDQ4LjIzNDAwOTUgTDU2LDQzLjQzMzAxMTcgTDU2LDMyLjAwMDAxNjkgQzU2LDMxLjY0NDAxNzEgNTUuODEyLDMxLjMxNTAxNzIgNTUuNTA0LDMxLjEzNjAxNzMgTDQ0LDI0LjQyNjAyMDQgTDQ0LDE0Ljc1MjAyNDggTDY0LDI2LjU3MTAxOTQgTDY0LDQ4LjIzNDAwOTUgWiBNNjUuNTA5LDI1LjEzOTAyIEw0My41MDksMTIuMTM5MDI2IEM0My4xOTksMTEuOTU2MDI2MSA0Mi44MTgsMTEuOTU0MDI2MSA0Mi41MDQsMTIuMTMxMDI2IEM0Mi4xOTMsMTIuMzA5MDI1OSA0MiwxMi42NDEwMjU3IDQyLDEzLjAwMDAyNTYgTDQyLDI1LjAwMDAyMDEgQzQyLDI1LjM1NTAxOTkgNDIuMTg5LDI1LjY4NDAxOTggNDIuNDk2LDI1Ljg2NDAxOTcgTDU0LDMyLjU3NDAxNjYgTDU0LDQ0LjAwMDAxMTQgQzU0LDQ0LjM1MTAxMTMgNTQuMTg1LDQ0LjY3NzAxMTEgNTQuNDg2LDQ0Ljg1NzAxMSBMNjQuNDg2LDUwLjg1NzAwODMgQzY0LjY0NCw1MC45NTIwMDgyIDY0LjgyMiw1MSA2NSw1MSBDNjUuMTcsNTEgNjUuMzQsNTAuOTU3MDA4MiA2NS40OTMsNTAuODcwMDA4MyBDNjUuODA3LDUwLjY5MzAwODQgNjYsNTAuMzYwMDA4NSA2Niw1MCBMNjYsMjYuMDAwMDE5NiBDNjYsMjUuNjQ2MDE5OCA2NS44MTQsMjUuMzE5MDIgNjUuNTA5LDI1LjEzOTAyIEw2NS41MDksMjUuMTM5MDIgWiBNNDAuNDQ1LDY2Ljg2MzAwMSBMMTcsNTQuMzk5MDA2NyBMMTcsMjYuNTcxMDE5NCBMMzcsMTQuNzUyMDI0OCBMMzcsMjQuNDUxMDIwNCBMMjYuNDYzLDMxLjE1NjAxNzMgQzI2LjE3NSwzMS4zNDAwMTcyIDI2LDMxLjY1ODAxNzEgMjYsMzIuMDAwMDE2OSBMMjYsNDkuMDAwMDA5MSBDMjYsNDkuMzczMDA5IDI2LjIwOCw0OS43MTUwMDg4IDI2LjUzOCw0OS44ODcwMDg3IEwzOS45OTEsNTYuODg3MDA1NSBDNDAuMjgsNTcuMDM3MDA1NSA0MC42MjQsNTcuMDM4MDA1NSA0MC45MTIsNTYuODg4MDA1NSBMNTMuOTY0LDUwLjE0NDAwODYgTDYxLjk5Niw1NC45NjQwMDY0IEw0MC40NDUsNjYuODYzMDAxIFogTTY0LjUxNSw1NC4xNDIwMDY4IEw1NC41MTUsNDguMTQyMDA5NSBDNTQuMjE3LDQ3Ljk2NDAwOTYgNTMuODQ5LDQ3Ljk1MjAwOTYgNTMuNTQxLDQ4LjExMjAwOTUgTDQwLjQ1NSw1NC44NzMwMDY1IEwyOCw0OC4zOTMwMDk0IEwyOCwzMi41NDkwMTY3IEwzOC41MzcsMjUuODQ0MDE5NyBDMzguODI1LDI1LjY2MDAxOTggMzksMjUuMzQyMDE5OSAzOSwyNS4wMDAwMjAxIEwzOSwxMy4wMDAwMjU2IEMzOSwxMi42NDEwMjU3IDM4LjgwOCwxMi4zMDkwMjU5IDM4LjQ5NiwxMi4xMzEwMjYgQzM4LjE4NCwxMS45NTQwMjYxIDM3LjgwMiwxMS45NTYwMjYxIDM3LjQ5MSwxMi4xMzkwMjYgTDE1LjQ5MSwyNS4xMzkwMiBDMTUuMTg3LDI1LjMxOTAyIDE1LDI1LjY0NjAxOTggMTUsMjYuMDAwMDE5NiBMMTUsNTUgQzE1LDU1LjM2OTAwNjIgMTUuMjA0LDU1LjcwOTAwNjEgMTUuNTMsNTUuODgzMDA2IEwzOS45ODQsNjguODgzMDAwMSBDNDAuMTMxLDY4Ljk2MSA0MC4yOTIsNjkgNDAuNDUzLDY5IEM0MC42Miw2OSA0MC43ODYsNjguOTU4IDQwLjkzNyw2OC44NzUwMDAxIEw2NC40ODQsNTUuODc1MDA2IEM2NC43OTcsNTUuNzAyMDA2MSA2NC45OTMsNTUuMzc1MDA2MiA2NS4wMDAxNDE2LDU1LjAxODAwNjQgQzY1LjAwNiw1NC42NjAwMDY2IDY0LjgyMSw1NC4zMjYwMDY3IDY0LjUxNSw1NC4xNDIwMDY4IEw2NC41MTUsNTQuMTQyMDA2OCBaIiBpZD0iQW1hem9uLUVsYXN0aWMtQ29udGFpbmVyLVNlcnZpY2VfSWNvbl82NF9TcXVpZCIgZmlsbD0iI0ZGRkZGRiI+PC9wYXRoPgogICAgPC9nPgo8L3N2Zz4=
+                  style:
+                    palette:
+                        top: '#FFFFFF'
+                        left: '#D7E0E8'
+                        right: '#E8EEF3'
+                    stroke:
+                        color: '#879196'
+                        width: 1.4
+                    text:
+                        family: Source Sans Pro
+                        size: 24
+                        weight: "600"
+                        color: '#232F3E'
+                        orient: screen
+                        boxBg: '#FFFFFF'
+                    effects:
+                        cornerRadius: 0
+              style:
+                palette:
+                    top: '#FFF4E5'
+                    left: '#FFF4E5'
+                    right: '#FFF4E5'
+                stroke:
+                    color: '#C26D00'
+                    width: 1.4
+                text:
+                    family: Source Sans Pro
+                    size: 21
+                    weight: "600"
+                    color: '#C26D00'
+                effects:
+                    cornerRadius: 12
+        connectors:
+            - from: alb
+              to: api_a
+              routing: orthogonal
+              arrow: triangle
+              stroke:
+                color: '#545B64'
+                width: 3
+            - from: alb
+              to: api_b
+              routing: orthogonal
+              arrow: triangle
+              stroke:
+                color: '#545B64'
+                width: 3
+            - from: api_a
+              to: worker_a
+              routing: orthogonal
+              arrow: triangle
+              stroke:
+                color: '#545B64'
+                width: 3
+            - from: api_b
+              to: worker_b
+              routing: orthogonal
+              arrow: triangle
+              stroke:
+                color: '#545B64'
+                width: 3

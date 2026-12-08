@@ -606,5 +606,67 @@
       0
     ],
     "source": "docs/assets/cases/migration-transition.json"
+  },
+  {
+    "before": [
+      1,
+      0
+    ],
+    "max_bends": [
+      1,
+      0
+    ],
+    "source": "docs/assets/cases/regional-recovery-failover.json"
+  },
+  {
+    "before": [
+      1,
+      0,
+      0
+    ],
+    "max_bends": [
+      1,
+      0,
+      0
+    ],
+    "source": "docs/assets/cases/regional-recovery-normal.json"
+  },
+  {
+    "before": [
+      0,
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    "max_bends": [
+      0,
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    "source": "docs/assets/cases/saas-tenant-isolation.json"
+  },
+  {
+    "before": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    "max_bends": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    "source": "docs/assets/cases/webhook-failure-handling.json"
   }
 ]

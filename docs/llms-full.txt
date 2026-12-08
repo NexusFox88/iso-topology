@@ -2742,6 +2742,9 @@ Source: https://iso-topology.mintlify.site/concepts/why-isometric
 
 Compare identical AWS components, availability-zone groups and connections in top-down and isometric projections. Choose the view that makes failure boundaries easier to review.
 
+[Use this template with your agent](/guides/start-from-gallery#aws-two-az) · [Download editable source](/assets/gallery/aws-two-az.yaml) · [Gallery](/gallery)
+
+
 An architecture view earns its space when readers can answer a question from it. For this example, the question is: **if Availability Zone A goes away, which application components share that failure boundary?** [中文](../zh/concepts/why-isometric.md).
 
 Questions such as [which failures an Availability Zone boundary covers](https://www.reddit.com/r/aws/comments/1976hyr/) are a useful starting point for this view. The example below is a teaching model.
@@ -2799,6 +2802,9 @@ The AWS ALB and ECS icons are unmodified assets from the AWS Architecture Icons 
 Source: https://iso-topology.mintlify.site/examples/clickhouse-architecture
 
 A reproducible ClickHouse ecosystem diagram with grouped data sources, a warehouse hub, and query clients.
+
+[Use this template with your agent](/guides/start-from-gallery#clickhouse-analytics) · [Download editable source](/assets/gallery/clickhouse-analytics.yaml) · [Gallery](/gallery)
+
 
 This example draws ClickHouse as a central warehouse with five surrounding
 groups: databases, streams/logs, query tools, application clients, and object
@@ -2889,10 +2895,52 @@ The project-authored diagram source is available under [Apache-2.0](https://gith
 
 ---
 
+## DuckDB: files to an analysis result
+Source: https://iso-topology.mintlify.site/examples/duckdb-file-analysis
+
+An editable file-analysis architecture with CSV, Parquet, an embedded DuckDB engine and output consumers. Adapt the inputs and hand the source to your agent.
+
+Use this view when a teammate needs to understand where an analysis reads data and where its results go. File inputs, the embedded DuckDB engine and output consumers have separate visual roles.
+
+[Use this with your agent](/guides/start-from-gallery#duckdb-analysis) · [Download template](/assets/gallery/duckdb-analysis.yaml) · [Full SVG](/assets/articles/mermaid-isometric/03-duckdb.svg)
+
+![DuckDB file-analysis architecture with warm paper surfaces and separate source and result groups](/assets/articles/mermaid-isometric/03-duckdb.svg)
+
+The warm paper palette gives this small analytical workflow a different visual language from the cloud deployment cases. Read the arrows as the relationships authored in the example, then replace them with your actual inputs and consumers.
+
+## Choose the process boundary
+
+Record which process embeds DuckDB, which files it can access and how results leave that process. DuckDB documents its [in-process architecture](https://duckdb.org/docs/stable/why_duckdb). Adding a DuckDB tile to a diagram does not specify a separately operated database server.
+
+For an analysis review, ask:
+
+- Which CSV or Parquet files are inputs, and who produces them?
+- Are inputs immutable snapshots or files that can change during a run?
+- Which transformations run in the analysis process?
+- Are outputs files, query results, or inputs to another application?
+
+## Make the next change
+
+Ask your agent to substitute your actual file sources and result consumer, while preserving the separation between inputs, computation and outputs. Add storage locations or scheduling only when they help explain the workflow.
+
+With the [CLI installed](/getting-started/01-install):
+
+```bash
+isotopo validate duckdb-analysis.yaml
+isotopo serve duckdb-analysis.yaml
+```
+
+The [Agent request](/guides/start-from-gallery#duckdb-analysis) supplies installation guidance and the exact source. For a controlled visual comparison of this model, see [Mermaid and isometric diagrams](/articles/mermaid-to-isometric-architecture-diagrams). For a larger data platform, see [lakehouse to model serving](/examples/lakehouse-model-serving). [Back to the Gallery](/gallery).
+
+---
+
 ## Kubernetes architecture diagrams: requests and ownership
 Source: https://iso-topology.mintlify.site/examples/kubernetes-architecture
 
 Draw Kubernetes Service, Deployment, ReplicaSet, and Pod relationships in two editable diagrams. Download YAML, SVG, and PNG and reproduce them locally.
+
+[Use this template with your agent](/guides/start-from-gallery#kubernetes-routing) · [Download editable source](/assets/gallery/kubernetes-routing.yaml) · [Gallery](/gallery)
+
 
 Draw a Kubernetes architecture diagram around one question at a time: **where can a request go, or which object manages these Pods?** Keeping those views separate avoids drawing a Deployment as a network hop. This tutorial provides two small, editable diagrams of the same illustrative application. [中文](../zh/examples/kubernetes-architecture.md).
 
@@ -2968,6 +3016,45 @@ Check labels and routes at the actual display size, then compare selectors and o
 [Open-source tool selection](../guides/open-source-architecture-diagram-tools.md) · [Diagrams from code](../guides/architecture-diagrams-from-code.md) · [Microservices example](./microservices.md) · [Publish diagrams](../getting-started/05-publishing.md)
 
 To share the replica inventory and update both views through CI, use the [view-consistency example](../guides/keep-diagram-views-consistent.md).
+
+---
+
+## From lakehouse ingestion to model serving
+Source: https://iso-topology.mintlify.site/examples/lakehouse-model-serving
+
+An editable data-and-AI architecture separating source ingestion, a lakehouse, model serving and an agent application. Adapt its components and review the data versus inference paths.
+
+A data platform diagram can answer where data enters, where it is prepared and how an application uses the resulting models or data. This example uses four platforms to keep those responsibilities visible.
+
+[Use this with your agent](/guides/start-from-gallery#lakehouse-serving) · [Download template](/assets/gallery/lakehouse-serving.yaml) · [Full SVG](/assets/lakehouse-agent.svg) · [PNG](/assets/lakehouse-agent.png)
+
+![Lakehouse architecture with slate ingestion, a coral lakehouse, blue serving and a dark agent-application platform](/assets/lakehouse-agent.svg)
+
+Slate introduces the data sources. Coral makes the lakehouse the center of the composition. The blue serving platform and darker application platform show the next responsibilities without giving every component the same visual weight.
+
+## Read one responsibility at a time
+
+| Platform | Question for your implementation |
+| --- | --- |
+| Sources and ingestion | What arrives in batches, through change capture, or as a stream? |
+| Lakehouse | Where are preparation, storage and model-related artifacts managed? |
+| Serving | What is deployed for inference, and how is it invoked? |
+| Agent application | Which requests call serving, retrieve data or use another model? |
+
+The source is a teaching composition using named products. Check the roles and edge meanings against your actual stack before presenting it as a deployment view. The figure does not specify every job, credential, freshness constraint or service boundary.
+
+## Make the next change
+
+Use the [Agent request](/guides/start-from-gallery#lakehouse-serving) to replace the source systems and serving components with yours. Label data-transfer edges separately from inference calls. If the question is model release or rollback, create a second view focused on the deployment process rather than adding every transition to this overview.
+
+With the [CLI installed](/getting-started/01-install):
+
+```bash
+isotopo validate lakehouse-serving.yaml
+isotopo serve lakehouse-serving.yaml
+```
+
+Save your edited source and export a project if you also need layout history. For a smaller workflow, use [DuckDB file analysis](/examples/duckdb-file-analysis); for a retrieval-specific system, use [RAG indexing and queries](/examples/rag-pipeline). [Back to the Gallery](/gallery).
 
 ---
 
@@ -3125,6 +3212,9 @@ Source: https://iso-topology.mintlify.site/examples/microservices
 
 A reproducible microservices architecture diagram with complete source, rendering commands, and practical modifications.
 
+[Use this template with your agent](/guides/start-from-gallery#microservices) · [Download editable source](/assets/gallery/microservices.yaml) · [Gallery](/gallery)
+
+
 A user reaches a gateway, which routes requests to services and storage. This is a relationship overview, not a deployment specification.
 
 ![Microservices architecture diagram rendered from the linked complete source](../assets/microservice.svg)
@@ -3176,10 +3266,58 @@ For Kubernetes workloads, use the [two-view Kubernetes example](./kubernetes-arc
 
 ---
 
+## Multi-tenant SaaS: shared entry, separate tenant data
+Source: https://iso-topology.mintlify.site/examples/multi-tenant-saas
+
+An editable SaaS architecture with a shared identity and routing layer, dedicated tenant workloads and databases, and concrete cross-tenant access checks.
+
+Which parts of your SaaS are shared, and which belong to one tenant? Start with that question before drawing another application box. This example gives two tenants a shared gateway and identity service, with separate workload and data groups.
+
+[Use this with your agent](/guides/start-from-gallery#tenant-isolation) · [Download template](/assets/gallery/tenant-isolation.yaml) · [Full SVG](/assets/cases/saas-tenant-isolation.svg) · [PNG](/assets/cases/saas-tenant-isolation.png)
+
+![Shared requests and identity lead to two independent tenant workloads and databases](/assets/cases/saas-tenant-isolation.svg)
+
+## Read the boundaries
+
+The gateway checks identity and tenant context, then selects the authorized workload. Teal and clay platforms identify Tenant A and Tenant B. Each workload accesses its own database. Arrows show logical calls; token exchange and response messages are outside this view.
+
+The platforms represent intended application and data ownership. They do not establish that network policies, database credentials or authorization code enforce that ownership. A real implementation needs those checks at every tenant-sensitive operation.
+
+AWS's [targeted isolation guidance](https://docs.aws.amazon.com/wellarchitected/latest/saas-lens/targeted-isolation.html) describes combining shared and isolated parts of a SaaS. This teaching model uses that distinction without prescribing a cloud provider.
+
+## Review the uncomfortable requests
+
+| Request | Expected handling | Evidence to collect |
+| --- | --- | --- |
+| Tenant A asks for its own record | A's workload uses A's data credentials | Tenant context and data-access trace |
+| Tenant A changes a URL to a B record ID | Authorization denies access | A test with an authenticated A user and a B identifier |
+| Background work resumes later | The job retains validated tenant context | Job payload, execution identity and tenant-scoped credentials |
+| A user belongs to multiple tenants | The selected tenant must be in their authorized membership | Membership and active-tenant checks |
+
+Choose where tenant context is established, how it is propagated and which layer enforces each boundary. Keep quota and noisy-neighbor concerns in the review even when storage is separate.
+
+## Make the next change
+
+Ask your agent to add Tenant C with its own workload and database, preserving the shared gateway and the existing tenant positions. Inspect the new branch: it should terminate in C's resources without creating an edge to A or B's data.
+
+The [ready-to-paste request](/guides/start-from-gallery#tenant-isolation) includes installation and the template URL. To open the downloaded template locally:
+
+```bash
+isotopo validate tenant-isolation.yaml
+isotopo serve tenant-isolation.yaml
+```
+
+Use the [local installation guide](/getting-started/01-install) first if the command is unavailable. For shared identities across several diagrams, see [keeping views consistent](/guides/keep-diagram-views-consistent). [Back to the Gallery](/gallery).
+
+---
+
 ## RAG pipeline architecture diagram
 Source: https://iso-topology.mintlify.site/examples/rag-pipeline
 
 A reproducible rag pipeline architecture diagram with complete source, rendering commands, and practical modifications.
+
+[Use this template with your agent](/guides/start-from-gallery#rag-two-paths) · [Download editable source](/assets/gallery/rag-two-paths.yaml) · [Gallery](/gallery)
+
 
 This example separates document ingestion and indexing from the query-serving path. A vector database connects the two responsibilities.
 
@@ -3236,40 +3374,404 @@ The project-authored diagram source is available under [Apache-2.0](https://gith
 
 ---
 
-## Start with an architecture, make it yours
+## Regional recovery: draw the normal and failover states
+Source: https://iso-topology.mintlify.site/examples/regional-disaster-recovery
+
+Compare a primary region and warm standby before and after a fenced failover. Editable diagrams show asynchronous replication, writer promotion and traffic redirection.
+
+A recovery diagram should show which region accepts traffic and which database may accept writes. Keep those roles explicit in both the normal and recovery states.
+
+[Use this with your agent](/guides/start-from-gallery#regional-recovery) · [Normal template](/assets/gallery/regional-recovery.yaml) · [Recovery template](/assets/cases/regional-recovery-failover.json)
+
+## Normal: one writer, a replicated standby
+
+![Region A serves traffic and writes; its database asynchronously replicates to a read-only replica in warm standby Region B](/assets/cases/regional-recovery-normal.svg)
+
+[Full SVG](/assets/cases/regional-recovery-normal.svg) · [PNG](/assets/cases/regional-recovery-normal.png)
+
+Region A serves application traffic. Its database is the primary writer and asynchronously replicates to Region B. The standby application is deployed, but no production request path to it is shown. The replication arrow shows direction, not a guarantee that all acknowledged writes have arrived.
+
+AWS's [disaster recovery guide](https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html) distinguishes warm standby from backup-and-restore and active/active approaches. This provider-neutral example uses a warm-standby model; it leaves product-specific replication and traffic controls to the implementation.
+
+## Recovery: fence, promote, then redirect
+
+![After fencing Region A, Region B serves traffic with a promoted writer; old production and replication paths are absent](/assets/cases/regional-recovery-failover.svg)
+
+[Full SVG](/assets/cases/regional-recovery-failover.svg) · [PNG](/assets/cases/regional-recovery-failover.png)
+
+The two views preserve component IDs and authored positions. The recovery view marks Region A as fenced, promotes B's replica, and redirects traffic to B. The old traffic and replication edges are removed because they are not active in this modeled state.
+
+This is the state **after** the recovery gates below, not an instruction to perform all steps simultaneously.
+
+| Gate | What must be established |
+| --- | --- |
+| Fence the old writer | The old region cannot keep accepting writes, including during a network partition |
+| Assess the recovery point | Last replicated position and potentially lost writes are understood and accepted |
+| Promote and prepare | The new writer is ready; application configuration, dependencies and capacity are sufficient |
+| Redirect and observe | Traffic control changes are effective; application and data checks pass |
+
+RPO is the acceptable data-loss window; RTO is the recovery-time objective. Set both from business needs and measure them in exercises. Asynchronous replication alone establishes neither zero data loss nor a tested recovery time.
+
+## Make the next change
+
+Use the [Agent request](/guides/start-from-gallery#regional-recovery) to name your actual regions and dependencies. Add a separate recovery-control view if DNS, health checks or credentials are the review question. Keep the two operational-state diagrams focused on traffic and data roles.
+
+With the [CLI installed](/getting-started/01-install):
+
+```bash
+isotopo validate regional-recovery.yaml
+isotopo serve regional-recovery.yaml
+```
+
+Plan failback separately: establish a new replication direction and recovery point before returning traffic. For a smaller failure boundary, compare the [two-zone AWS example](/concepts/why-isometric). [Back to the Gallery](/gallery).
+
+---
+
+## Webhook failure handling: receipt, retries and parked events
+Source: https://iso-topology.mintlify.site/examples/webhook-failure-handling
+
+An editable webhook architecture separating invalid signatures, durable receipt, retryable processing and exhausted retries. Includes deduplication and replay review questions.
+
+A webhook can fail before your application accepts it, or after the event is safely stored. Draw those two moments separately so the team knows who retries the work.
+
+[Use this with your agent](/guides/start-from-gallery#webhook-recovery) · [Download template](/assets/gallery/webhook-recovery.yaml) · [Full SVG](/assets/cases/webhook-failure-handling.svg) · [PNG](/assets/cases/webhook-failure-handling.png)
+
+![Dark webhook diagram separates the mint processing path, amber invalid-signature rejection and coral exhausted-retry destination](/assets/cases/webhook-failure-handling.svg)
+
+## Follow the receipt boundary
+
+The sender delivers an event to signature verification. Valid events are persisted in a durable inbox. A worker processes accepted work and applies the effect. Amber marks invalid-signature rejection; coral marks processing that has exhausted its retry budget.
+
+The diagram is a provider-neutral teaching design. Its arrows represent event handling, not every HTTP response. **A successful HTTP acknowledgement follows durable receipt**, before asynchronous business processing finishes. If persistence fails, do not report successful receipt. Stripe's [webhook guidance](https://docs.stripe.com/webhooks) covers signature checks, duplicate deliveries and asynchronous processing for Stripe integrations.
+
+## Keep two retry responsibilities distinct
+
+| Failure | Who owns the next action? | What to retain |
+| --- | --- | --- |
+| Invalid signature | Reject and investigate configuration or source | Safe diagnostic metadata; never bypass verification |
+| Receipt cannot be persisted | Sender may retry according to its delivery policy | Delivery identifier and receipt failure |
+| Transient processing failure | Application worker applies a bounded backoff policy | Attempt count, next-attempt time and error class |
+| Retry budget exhausted | Operator reviews the parked event | Original event reference, failure history and replay decision |
+
+The worker's retry policy is represented by its label. The picture does not prescribe a broker or draw a separate retry queue. Decide the backoff, maximum attempts, time budget and non-retryable error classes for your application.
+
+## Make duplicate delivery safe
+
+Use a durable receipt key with the provider or account scope and event identity. A duplicate receipt should find the existing processing state. Also make the business effect idempotent: a receipt table alone cannot prevent a crash between applying an external effect and recording completion.
+
+Record ordering assumptions. If a later event can arrive first, decide whether to reconcile from current provider state, reject an invalid transition, or defer the event. Keep manual replay subject to the same deduplication and authorization rules.
+
+## Make the next change
+
+Use the [Agent request](/guides/start-from-gallery#webhook-recovery) to adapt the sender and effect to your integration. Then ask for a replay review view showing who selects a parked event and how it returns to the same safe processing path. Preserve the intake view for readers who only need delivery semantics.
+
+With the [CLI installed](/getting-started/01-install):
+
+```bash
+isotopo validate webhook-recovery.yaml
+isotopo serve webhook-recovery.yaml
+```
+
+For an incremental source-edit example, see [adding a queue while keeping the drawing](/articles/edit-architecture-diagrams-with-ai). [Back to the Gallery](/gallery).
+
+---
+
+## Start with a system like yours
 Source: https://iso-topology.mintlify.site/gallery
 
-Reproducible architecture diagrams for microservices, Kubernetes, ClickHouse, AI agents, RAG, and layered infrastructure. Every example includes editable source.
+Twelve systems to explore, edit and make your own.
 
-Choose the system closest to yours. Each worked example includes complete source, reproduction commands, and specific changes to try.
+<div className="iso-collection">
 
-Download a source file, change the components you need, then render your version. The [source manifest](/assets/diagrams.json) records how these images were generated.
+<div className="iso-collection-intro">
 
-Need a small map for your repository? [Make a README architecture diagram](/getting-started/05-publishing) starts with an editable Client → API → Database template.
+<p>Choose a question. Explore the system. Make your next change.</p><a href="/guides/start-from-gallery">How to use a template <span aria-hidden="true">↗</span></a>
 
-<div className="iso-gallery"><div className="iso-examples">
-  <a className="iso-example" href="/examples/kubernetes-architecture"><div className="iso-example-image"><img src="/assets/kubernetes-request.svg" alt="Kubernetes: Requests & ownership" loading="lazy" /></div><div className="iso-gallery-caption"><span className="iso-eyebrow">YAML</span><h3>Kubernetes<span aria-hidden="true">↗</span></h3><p>Requests & ownership</p></div></a>
-  <a className="iso-example" href="/examples/microservices"><div className="iso-example-image"><img src="/assets/microservice.svg" alt="Microservices: Gateway, services & storage" loading="lazy" /></div><div className="iso-gallery-caption"><span className="iso-eyebrow">D2</span><h3>Microservices<span aria-hidden="true">↗</span></h3><p>Gateway, services & storage</p></div></a>
-  <a className="iso-example" href="/examples/clickhouse-architecture"><div className="iso-example-image"><img src="/assets/clickhouse-hub.svg" alt="ClickHouse analytics: Ingestion & query clients" loading="lazy" /></div><div className="iso-gallery-caption"><span className="iso-eyebrow">YAML</span><h3>ClickHouse analytics<span aria-hidden="true">↗</span></h3><p>Ingestion & query clients</p></div></a>
-  <a className="iso-example" href="/examples/langchain-agent-architecture"><div className="iso-example-image"><img src="/assets/langchain-app.svg" alt="LangChain agent: Runtime, retrieval & tools" loading="lazy" /></div><div className="iso-gallery-caption"><span className="iso-eyebrow">YAML</span><h3>LangChain agent<span aria-hidden="true">↗</span></h3><p>Runtime, retrieval & tools</p></div></a>
-  <a className="iso-example" href="/examples/rag-pipeline"><div className="iso-example-image"><img src="/assets/rag-pipeline.svg" alt="RAG pipeline: Indexing & retrieval" loading="lazy" /></div><div className="iso-gallery-caption"><span className="iso-eyebrow">YAML</span><h3>RAG pipeline<span aria-hidden="true">↗</span></h3><p>Indexing & retrieval</p></div></a>
-  <a className="iso-example" href="/examples/layered-platform"><div className="iso-example-image"><img src="/assets/platform-board.svg" alt="Layered infrastructure: Platform layers & separation" loading="lazy" /></div><div className="iso-gallery-caption"><span className="iso-eyebrow">YAML</span><h3>Layered infrastructure<span aria-hidden="true">↗</span></h3><p>Platform layers & separation</p></div></a>
-  <a className="iso-example" href="/guides/current-and-target-architecture"><div className="iso-example-image"><img src="/assets/architecture-target.svg" alt="Proposed architecture with a queue and worker, explicitly marked not deployed" loading="lazy" /></div><div className="iso-gallery-caption"><span className="iso-eyebrow">YAML</span><h3>Current &amp; target states<span aria-hidden="true">↗</span></h3><p>Compare a baseline with an unimplemented proposal</p></div></a>
-</div></div>
+</div>
 
-## Give a reference to your agent
+<div role="navigation" className="iso-collection-nav" aria-label="Browse architecture cases">
 
-Ask: “Start from the RAG example, replace the indexing components with mine, and keep the ingestion and query paths distinct.” Provide the complete source, then ask the agent to validate and inspect its changes.
+<a href="#cloud">Cloud &amp; deployment</a><a href="#applications">Applications &amp; change</a><a href="#data">AI &amp; data</a>
 
-[Start with an agent](/getting-started/00-onboarding) · [All sample sources](/agent/SAMPLES) · [Scene design guide](/guides/scene-design)
+</div>
 
-These are illustrative architectures and rendered snapshots. Confirm the relationships for your system; the source revision and renderer affect exact output.
+<div className="iso-spotlights" aria-label="Featured architecture examples">
 
-## Architecture field notes
+<div className="iso-case" data-case="tenant-isolation">
 
-[Your app, explained](/articles/architecture-diagram-from-text) starts with a small AI app and shows how text becomes a diagram you can update.
+  <a className="iso-case-art" href="/examples/multi-tenant-saas" aria-label="View Multi-tenant SaaS"><img src="/assets/cases/saas-tenant-isolation.png" alt="What is shared, and what belongs to each tenant?" loading="eager" decoding="async" /></a>
 
-[Architecture with room to dream](/articles/editable-data-architecture) explores DuckDB, Databricks, and Snowflake through distinct visual styles, with editable sources and a source-to-render review workflow.
+<div className="iso-case-copy">
+
+<span className="iso-case-kicker">APPLICATIONS / CHANGE</span><h3><a href="/examples/multi-tenant-saas">Multi-tenant SaaS<span aria-hidden="true">↗</span></a></h3><p>What is shared, and what belongs to each tenant?</p>
+
+</div>
+
+<div className="iso-case-actions">
+
+<a href="/examples/multi-tenant-saas">Explore case</a><a href="/assets/gallery/tenant-isolation.yaml" download>Get template</a><a href="/guides/start-from-gallery#tenant-isolation">Use with agent<span aria-hidden="true"> ↗</span></a>
+
+</div>
+
+</div>
+
+<div className="iso-case" data-case="azure-private-app">
+
+  <a className="iso-case-art" href="/guides/design-architecture-before-terraform" aria-label="View Azure private app"><img src="/assets/cases/azure-private-runtime.png" alt="Trace user access, app egress and private deployment." loading="eager" decoding="async" /></a>
+
+<div className="iso-case-copy">
+
+<span className="iso-case-kicker">CLOUD / DEPLOYMENT</span><h3><a href="/guides/design-architecture-before-terraform">Azure private app<span aria-hidden="true">↗</span></a></h3><p>Trace user access, app egress and private deployment.</p>
+
+</div>
+
+<div className="iso-case-actions">
+
+<a href="/guides/design-architecture-before-terraform">Explore case</a><a href="/assets/gallery/azure-private-app.yaml" download>Get template</a><a href="/guides/start-from-gallery#azure-private-app">Use with agent<span aria-hidden="true"> ↗</span></a>
+
+</div>
+
+</div>
+
+<div className="iso-case" data-case="duckdb-analysis">
+
+  <a className="iso-case-art" href="/examples/duckdb-file-analysis" aria-label="View DuckDB file analysis"><img src="/assets/articles/mermaid-isometric/03-duckdb-hero.png" alt="Follow files through an embedded SQL analysis workflow." loading="eager" decoding="async" /></a>
+
+<div className="iso-case-copy">
+
+<span className="iso-case-kicker">AI / DATA</span><h3><a href="/examples/duckdb-file-analysis">DuckDB file analysis<span aria-hidden="true">↗</span></a></h3><p>Follow files through an embedded SQL analysis workflow.</p>
+
+</div>
+
+<div className="iso-case-actions">
+
+<a href="/examples/duckdb-file-analysis">Explore case</a><a href="/assets/gallery/duckdb-analysis.yaml" download>Get template</a><a href="/guides/start-from-gallery#duckdb-analysis">Use with agent<span aria-hidden="true"> ↗</span></a>
+
+</div>
+
+</div>
+
+</div>
+
+<section id="cloud" className="iso-collection-section" aria-label="Cloud &amp; deployment">
+
+<div className="iso-collection-heading">
+
+<h2>Cloud &amp; deployment</h2><p>Review access paths, placement and recovery.</p>
+
+</div>
+
+<div className="iso-case-grid">
+
+<div className="iso-case" data-case="aws-two-az">
+
+  <a className="iso-case-art" href="/concepts/why-isometric" aria-label="View AWS across two zones"><img src="/assets/cases/aws-failure-domains.png" alt="Review zone membership and local dependencies." loading="lazy" decoding="async" /></a>
+
+<div className="iso-case-copy">
+
+<span className="iso-case-kicker">CLOUD / DEPLOYMENT</span><h3><a href="/concepts/why-isometric">AWS across two zones<span aria-hidden="true">↗</span></a></h3><p>Review zone membership and local dependencies.</p>
+
+</div>
+
+<div className="iso-case-actions">
+
+<a href="/concepts/why-isometric">Explore case</a><a href="/assets/gallery/aws-two-az.yaml" download>Get template</a><a href="/guides/start-from-gallery#aws-two-az">Use with agent<span aria-hidden="true"> ↗</span></a>
+
+</div>
+
+</div>
+
+<div className="iso-case" data-case="kubernetes-routing">
+
+  <a className="iso-case-art" href="/examples/kubernetes-architecture" aria-label="View Kubernetes request paths"><img src="/assets/kubernetes-request.png" alt="Separate request routing from controller ownership." loading="lazy" decoding="async" /></a>
+
+<div className="iso-case-copy">
+
+<span className="iso-case-kicker">CLOUD / DEPLOYMENT</span><h3><a href="/examples/kubernetes-architecture">Kubernetes request paths<span aria-hidden="true">↗</span></a></h3><p>Separate request routing from controller ownership.</p>
+
+</div>
+
+<div className="iso-case-actions">
+
+<a href="/examples/kubernetes-architecture">Explore case</a><a href="/assets/gallery/kubernetes-routing.yaml" download>Get template</a><a href="/guides/start-from-gallery#kubernetes-routing">Use with agent<span aria-hidden="true"> ↗</span></a>
+
+</div>
+
+</div>
+
+<div className="iso-case" data-case="regional-recovery">
+
+  <a className="iso-case-art" href="/examples/regional-disaster-recovery" aria-label="View Regional recovery"><img src="/assets/cases/regional-recovery-normal.png" alt="Compare normal operation with a fenced failover." loading="lazy" decoding="async" /></a>
+
+<div className="iso-case-copy">
+
+<span className="iso-case-kicker">CLOUD / DEPLOYMENT</span><h3><a href="/examples/regional-disaster-recovery">Regional recovery<span aria-hidden="true">↗</span></a></h3><p>Compare normal operation with a fenced failover.</p>
+
+</div>
+
+<div className="iso-case-actions">
+
+<a href="/examples/regional-disaster-recovery">Explore case</a><a href="/assets/gallery/regional-recovery.yaml" download>Get template</a><a href="/guides/start-from-gallery#regional-recovery">Use with agent<span aria-hidden="true"> ↗</span></a>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="applications" className="iso-collection-section" aria-label="Applications &amp; change">
+
+<div className="iso-collection-heading">
+
+<h2>Applications &amp; change</h2><p>Explain ownership, failure handling and the next revision.</p>
+
+</div>
+
+<div className="iso-case-grid">
+
+<div className="iso-case" data-case="webhook-recovery">
+
+  <a className="iso-case-art" href="/examples/webhook-failure-handling" aria-label="View Webhook failure handling"><img src="/assets/cases/webhook-failure-handling.png" alt="Distinguish rejection, durable receipt and exhausted retries." loading="lazy" decoding="async" /></a>
+
+<div className="iso-case-copy">
+
+<span className="iso-case-kicker">APPLICATIONS / CHANGE</span><h3><a href="/examples/webhook-failure-handling">Webhook failure handling<span aria-hidden="true">↗</span></a></h3><p>Distinguish rejection, durable receipt and exhausted retries.</p>
+
+</div>
+
+<div className="iso-case-actions">
+
+<a href="/examples/webhook-failure-handling">Explore case</a><a href="/assets/gallery/webhook-recovery.yaml" download>Get template</a><a href="/guides/start-from-gallery#webhook-recovery">Use with agent<span aria-hidden="true"> ↗</span></a>
+
+</div>
+
+</div>
+
+<div className="iso-case" data-case="microservices">
+
+  <a className="iso-case-art" href="/examples/microservices" aria-label="View Service dependencies"><img src="/assets/microservice.png" alt="Follow a gateway request through services and storage." loading="lazy" decoding="async" /></a>
+
+<div className="iso-case-copy">
+
+<span className="iso-case-kicker">APPLICATIONS / CHANGE</span><h3><a href="/examples/microservices">Service dependencies<span aria-hidden="true">↗</span></a></h3><p>Follow a gateway request through services and storage.</p>
+
+</div>
+
+<div className="iso-case-actions">
+
+<a href="/examples/microservices">Explore case</a><a href="/assets/gallery/microservices.yaml" download>Get template</a><a href="/guides/start-from-gallery#microservices">Use with agent<span aria-hidden="true"> ↗</span></a>
+
+</div>
+
+</div>
+
+<div className="iso-case" data-case="catalog-migration">
+
+  <a className="iso-case-art" href="/guides/current-and-target-architecture" aria-label="View Catalog migration"><img src="/assets/cases/migration-transition.png" alt="Show the 5% canary between current and target." loading="lazy" decoding="async" /></a>
+
+<div className="iso-case-copy">
+
+<span className="iso-case-kicker">APPLICATIONS / CHANGE</span><h3><a href="/guides/current-and-target-architecture">Catalog migration<span aria-hidden="true">↗</span></a></h3><p>Show the 5% canary between current and target.</p>
+
+</div>
+
+<div className="iso-case-actions">
+
+<a href="/guides/current-and-target-architecture">Explore case</a><a href="/assets/gallery/catalog-migration.yaml" download>Get template</a><a href="/guides/start-from-gallery#catalog-migration">Use with agent<span aria-hidden="true"> ↗</span></a>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="data" className="iso-collection-section" aria-label="AI &amp; data">
+
+<div className="iso-collection-heading">
+
+<h2>AI &amp; data</h2><p>Follow ingestion, analysis and serving through distinct systems.</p>
+
+</div>
+
+<div className="iso-case-grid">
+
+<div className="iso-case" data-case="clickhouse-analytics">
+
+  <a className="iso-case-art" href="/examples/clickhouse-architecture" aria-label="View ClickHouse analytics"><img src="/assets/clickhouse-hub.png" alt="Connect ingestion sources with query clients." loading="lazy" decoding="async" /></a>
+
+<div className="iso-case-copy">
+
+<span className="iso-case-kicker">AI / DATA</span><h3><a href="/examples/clickhouse-architecture">ClickHouse analytics<span aria-hidden="true">↗</span></a></h3><p>Connect ingestion sources with query clients.</p>
+
+</div>
+
+<div className="iso-case-actions">
+
+<a href="/examples/clickhouse-architecture">Explore case</a><a href="/assets/gallery/clickhouse-analytics.yaml" download>Get template</a><a href="/guides/start-from-gallery#clickhouse-analytics">Use with agent<span aria-hidden="true"> ↗</span></a>
+
+</div>
+
+</div>
+
+<div className="iso-case" data-case="rag-two-paths">
+
+  <a className="iso-case-art" href="/examples/rag-pipeline" aria-label="View RAG: index and answer"><img src="/assets/rag-pipeline.png" alt="Keep document updates distinct from live retrieval." loading="lazy" decoding="async" /></a>
+
+<div className="iso-case-copy">
+
+<span className="iso-case-kicker">AI / DATA</span><h3><a href="/examples/rag-pipeline">RAG: index and answer<span aria-hidden="true">↗</span></a></h3><p>Keep document updates distinct from live retrieval.</p>
+
+</div>
+
+<div className="iso-case-actions">
+
+<a href="/examples/rag-pipeline">Explore case</a><a href="/assets/gallery/rag-two-paths.yaml" download>Get template</a><a href="/guides/start-from-gallery#rag-two-paths">Use with agent<span aria-hidden="true"> ↗</span></a>
+
+</div>
+
+</div>
+
+<div className="iso-case" data-case="lakehouse-serving">
+
+  <a className="iso-case-art" href="/examples/lakehouse-model-serving" aria-label="View Lakehouse to model serving"><img src="/assets/lakehouse-agent.png" alt="Connect ingestion, the lakehouse and an agent application." loading="lazy" decoding="async" /></a>
+
+<div className="iso-case-copy">
+
+<span className="iso-case-kicker">AI / DATA</span><h3><a href="/examples/lakehouse-model-serving">Lakehouse to model serving<span aria-hidden="true">↗</span></a></h3><p>Connect ingestion, the lakehouse and an agent application.</p>
+
+</div>
+
+<div className="iso-case-actions">
+
+<a href="/examples/lakehouse-model-serving">Explore case</a><a href="/assets/gallery/lakehouse-serving.yaml" download>Get template</a><a href="/guides/start-from-gallery#lakehouse-serving">Use with agent<span aria-hidden="true"> ↗</span></a>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<div className="iso-collection-footer">
+
+<div>
+
+<h2>Your system is the next example.</h2><p>Start with the closest case, describe the differences, and keep refining the saved project.</p>
+
+</div>
+
+<a href="/quickstart">Start with your agent ↗</a>
+
+</div>
+
+</div>
+
+Every case includes editable source. These are teaching architectures; adapt the relationships to your system. [More sample sources](/agent/SAMPLES) · [How to design a scene](/guides/scene-design)
 
 ---
 
@@ -4593,6 +5095,9 @@ Source: https://iso-topology.mintlify.site/guides/current-and-target-architectur
 
 Use a commerce catalog migration to explain current, canary and target states. Includes editable diagrams, stable component identities, rollout gates and rollback questions.
 
+[Use this template with your agent](/guides/start-from-gallery#catalog-migration) · [Download editable source](/assets/gallery/catalog-migration.yaml) · [Gallery](/gallery)
+
+
 “Current” and “target” tell a reviewer where you are going. The middle drawing explains how you intend to get there. This example moves **catalog reads** out of a commerce application while orders and writes stay with the existing system. [中文](../zh/guides/current-and-target-architecture.md).
 
 A [roadmapping discussion](https://www.reddit.com/r/EnterpriseArchitect/comments/1sq0p2x/templates_for_target_architectures_and_roadmapping/) asked for target-architecture views that management could use without learning a modeling notation. The three-stage teaching case below gives that audience a concrete decision at each step: what stays, what changes, and what evidence permits the next move.
@@ -4671,6 +5176,9 @@ Use SVG in documents or PNG in a slide deck. Keep each stage next to its rollout
 Source: https://iso-topology.mintlify.site/guides/design-architecture-before-terraform
 
 Draw the inbound, outbound and deployment paths of a private Azure App Service proposal. Review subnet placement, private DNS and CI access before implementation.
+
+[Use this template with your agent](/guides/start-from-gallery#azure-private-app) · [Download editable source](/assets/gallery/azure-private-app.yaml) · [Gallery](/gallery)
+
 
 A private database connection is only one part of a private web app. Your reviewer also needs to see how staff reach the app and how a build reaches its deployment endpoint. Draw those paths before choosing Terraform resources. [中文](../zh/guides/design-architecture-before-terraform.md).
 
@@ -5555,6 +6063,315 @@ and [structured-content example](https://github.com/NexusFox88/iso-topology/tree
 show reusable source. Their exact appearance also depends on the chosen display width.
 
 Grouped diagrams also report `group-caption-route` when a submitted polyline stroke crosses group caption ink outside known body-covered spans. Design candidates prefer to remove that conflict before optimizing movement or wire length. Curves and experimental depth clipping are outside this observation’s scope; visual review remains necessary.
+
+---
+
+## Make a gallery template your own
+Source: https://iso-topology.mintlify.site/guides/start-from-gallery
+
+Pick a complete architecture template, paste a task-specific request into your coding agent, and get an edited diagram plus a saved project. Includes a local Studio path.
+
+Choose a case in the [Gallery](/gallery), then copy its request below into your coding agent's chat. Work in a local folder where the agent can run tools and save files. Each request includes installation guidance and the exact template URL.
+
+**Expect an updated picture, editable source and a saved project.** Review the result, then describe the next change in the same chat. You do not need to learn the diagram format first.
+
+## Open a template yourself
+
+[Install iso-topology](/getting-started/01-install), download a template, and open a terminal in its download folder. For example:
+
+```bash
+isotopo validate tenant-isolation.yaml
+isotopo render tenant-isolation.yaml ./out-saas
+isotopo serve tenant-isolation.yaml
+```
+
+Open the local Studio URL printed in the terminal. Studio saves accepted edits to that file. If the agent produces a `.isotopo.json` project, serve that project to keep its saved layout state. See [Studio](/guides/studio) for source and project handling.
+
+The templates are diagram documents. They do not deploy cloud resources or process real events.
+
+<span id="tenant-isolation" />
+
+## Multi-tenant SaaS
+
+What is shared, and what belongs to each tenant? [Read the case](/examples/multi-tenant-saas) · [Download template](/assets/gallery/tenant-isolation.yaml) · [Plain-text request](/assets/gallery/tenant-isolation-agent.txt)
+
+```text
+Use iso-topology to adapt the Multi-tenant SaaS example.
+If iso-topology is missing, install it following:
+https://iso-topology.mintlify.site/getting-started/01-install
+Download this editable source into the current project folder:
+https://iso-topology.mintlify.site/assets/gallery/tenant-isolation.yaml
+Read the example's scope and relationships:
+https://iso-topology.mintlify.site/examples/multi-tenant-saas
+
+Add Tenant C with its own workload and database. Keep the shared gateway and identity service. Preserve Tenant A and B, and show no cross-tenant data access.
+
+Author the changes for me; do not ask me to write the diagram source.
+Validate the result and inspect labels, routes and arrowheads.
+Save the edited source and a project with its layout state.
+Export SVG, reopen the saved project, and confirm the export matches.
+Give me the image and local file paths so I can keep editing.
+```
+
+
+## Azure private app
+
+Trace user access, app egress and private deployment. [Read the case](/guides/design-architecture-before-terraform) · [Download template](/assets/gallery/azure-private-app.yaml) · [Plain-text request](/assets/gallery/azure-private-app-agent.txt)
+
+```text
+Use iso-topology to adapt the Azure private app example.
+If iso-topology is missing, install it following:
+https://iso-topology.mintlify.site/getting-started/01-install
+Download this editable source into the current project folder:
+https://iso-topology.mintlify.site/assets/gallery/azure-private-app.yaml
+Read the example's scope and relationships:
+https://iso-topology.mintlify.site/guides/design-architecture-before-terraform
+
+Replace App Service with the name of our internal app. Preserve inbound and outbound paths, then create a separate CI deployment view with the same app identity.
+
+Author the changes for me; do not ask me to write the diagram source.
+Validate the result and inspect labels, routes and arrowheads.
+Save the edited source and a project with its layout state.
+Export SVG, reopen the saved project, and confirm the export matches.
+Give me the image and local file paths so I can keep editing.
+```
+
+<span id="duckdb-analysis" />
+
+## DuckDB file analysis
+
+Follow files through an embedded SQL analysis workflow. [Read the case](/examples/duckdb-file-analysis) · [Download template](/assets/gallery/duckdb-analysis.yaml) · [Plain-text request](/assets/gallery/duckdb-analysis-agent.txt)
+
+```text
+Use iso-topology to adapt the DuckDB file analysis example.
+If iso-topology is missing, install it following:
+https://iso-topology.mintlify.site/getting-started/01-install
+Download this editable source into the current project folder:
+https://iso-topology.mintlify.site/assets/gallery/duckdb-analysis.yaml
+Read the example's scope and relationships:
+https://iso-topology.mintlify.site/examples/duckdb-file-analysis
+
+Adapt the CSV and Parquet inputs to our files. Keep DuckDB as an embedded analysis engine, preserve file-to-query relationships, and show the result consumer we actually use.
+
+Author the changes for me; do not ask me to write the diagram source.
+Validate the result and inspect labels, routes and arrowheads.
+Save the edited source and a project with its layout state.
+Export SVG, reopen the saved project, and confirm the export matches.
+Give me the image and local file paths so I can keep editing.
+```
+
+<span id="aws-two-az" />
+
+## AWS across two zones
+
+Review zone membership and local dependencies. [Read the case](/concepts/why-isometric) · [Download template](/assets/gallery/aws-two-az.yaml) · [Plain-text request](/assets/gallery/aws-two-az-agent.txt)
+
+```text
+Use iso-topology to adapt the AWS across two zones example.
+If iso-topology is missing, install it following:
+https://iso-topology.mintlify.site/getting-started/01-install
+Download this editable source into the current project folder:
+https://iso-topology.mintlify.site/assets/gallery/aws-two-az.yaml
+Read the example's scope and relationships:
+https://iso-topology.mintlify.site/concepts/why-isometric
+
+Rename Checkout and Pricing to our services. Keep the two availability-zone boundaries and original AWS icons. Export an isometric and a top-down view of the same graph.
+
+Author the changes for me; do not ask me to write the diagram source.
+Validate the result and inspect labels, routes and arrowheads.
+Save the edited source and a project with its layout state.
+Export SVG, reopen the saved project, and confirm the export matches.
+Give me the image and local file paths so I can keep editing.
+```
+
+<span id="kubernetes-routing" />
+
+## Kubernetes request paths
+
+Separate request routing from controller ownership. [Read the case](/examples/kubernetes-architecture) · [Download template](/assets/gallery/kubernetes-routing.yaml) · [Plain-text request](/assets/gallery/kubernetes-routing-agent.txt)
+
+```text
+Use iso-topology to adapt the Kubernetes request paths example.
+If iso-topology is missing, install it following:
+https://iso-topology.mintlify.site/getting-started/01-install
+Download this editable source into the current project folder:
+https://iso-topology.mintlify.site/assets/gallery/kubernetes-routing.yaml
+Read the example's scope and relationships:
+https://iso-topology.mintlify.site/examples/kubernetes-architecture
+
+Add a third Pod behind the Service. Keep request routing separate from Deployment and ReplicaSet ownership; create an ownership view if needed.
+
+Author the changes for me; do not ask me to write the diagram source.
+Validate the result and inspect labels, routes and arrowheads.
+Save the edited source and a project with its layout state.
+Export SVG, reopen the saved project, and confirm the export matches.
+Give me the image and local file paths so I can keep editing.
+```
+
+
+## Regional recovery
+
+Compare normal operation with a fenced failover. [Read the case](/examples/regional-disaster-recovery) · [Download template](/assets/gallery/regional-recovery.yaml) · [Plain-text request](/assets/gallery/regional-recovery-agent.txt)
+
+```text
+Use iso-topology to adapt the Regional recovery example.
+If iso-topology is missing, install it following:
+https://iso-topology.mintlify.site/getting-started/01-install
+Download this editable source into the current project folder:
+https://iso-topology.mintlify.site/assets/gallery/regional-recovery.yaml
+Read the example's scope and relationships:
+https://iso-topology.mintlify.site/examples/regional-disaster-recovery
+
+Rename the regions to our deployment regions. Preserve asynchronous replication in the normal view. Create a second view that fences the old writer, promotes the replica, and redirects traffic only after health and capacity checks.
+
+Author the changes for me; do not ask me to write the diagram source.
+Validate the result and inspect labels, routes and arrowheads.
+Save the edited source and a project with its layout state.
+Export SVG, reopen the saved project, and confirm the export matches.
+Give me the image and local file paths so I can keep editing.
+```
+
+<span id="webhook-recovery" />
+
+## Webhook failure handling
+
+Distinguish rejection, durable receipt and exhausted retries. [Read the case](/examples/webhook-failure-handling) · [Download template](/assets/gallery/webhook-recovery.yaml) · [Plain-text request](/assets/gallery/webhook-recovery-agent.txt)
+
+```text
+Use iso-topology to adapt the Webhook failure handling example.
+If iso-topology is missing, install it following:
+https://iso-topology.mintlify.site/getting-started/01-install
+Download this editable source into the current project folder:
+https://iso-topology.mintlify.site/assets/gallery/webhook-recovery.yaml
+Read the example's scope and relationships:
+https://iso-topology.mintlify.site/examples/webhook-failure-handling
+
+Adapt this to our event provider. Keep signature rejection separate from processing failure, acknowledge only after durable receipt, and show the exhausted-retry destination. Record deduplication and safe replay as implementation decisions.
+
+Author the changes for me; do not ask me to write the diagram source.
+Validate the result and inspect labels, routes and arrowheads.
+Save the edited source and a project with its layout state.
+Export SVG, reopen the saved project, and confirm the export matches.
+Give me the image and local file paths so I can keep editing.
+```
+
+<span id="microservices" />
+
+## Service dependencies
+
+Follow a gateway request through services and storage. [Read the case](/examples/microservices) · [Download template](/assets/gallery/microservices.yaml) · [Plain-text request](/assets/gallery/microservices-agent.txt)
+
+```text
+Use iso-topology to adapt the Service dependencies example.
+If iso-topology is missing, install it following:
+https://iso-topology.mintlify.site/getting-started/01-install
+Download this editable source into the current project folder:
+https://iso-topology.mintlify.site/assets/gallery/microservices.yaml
+Read the example's scope and relationships:
+https://iso-topology.mintlify.site/examples/microservices
+
+Rename the gateway and services for our application. Preserve the dependency directions. Add only relationships supported by our description, then inspect the rendered routes.
+
+Author the changes for me; do not ask me to write the diagram source.
+Validate the result and inspect labels, routes and arrowheads.
+Save the edited source and a project with its layout state.
+Export SVG, reopen the saved project, and confirm the export matches.
+Give me the image and local file paths so I can keep editing.
+```
+
+
+## Catalog migration
+
+Show the 5% canary between current and target. [Read the case](/guides/current-and-target-architecture) · [Download template](/assets/gallery/catalog-migration.yaml) · [Plain-text request](/assets/gallery/catalog-migration-agent.txt)
+
+```text
+Use iso-topology to adapt the Catalog migration example.
+If iso-topology is missing, install it following:
+https://iso-topology.mintlify.site/getting-started/01-install
+Download this editable source into the current project folder:
+https://iso-topology.mintlify.site/assets/gallery/catalog-migration.yaml
+Read the example's scope and relationships:
+https://iso-topology.mintlify.site/guides/current-and-target-architecture
+
+Adapt the catalog-read canary to our application. Keep orders and writes with the old system. Preserve shared component IDs and positions across current, canary and target views; record data freshness and rollback gates.
+
+Author the changes for me; do not ask me to write the diagram source.
+Validate the result and inspect labels, routes and arrowheads.
+Save the edited source and a project with its layout state.
+Export SVG, reopen the saved project, and confirm the export matches.
+Give me the image and local file paths so I can keep editing.
+```
+
+
+## ClickHouse analytics
+
+Connect ingestion sources with query clients. [Read the case](/examples/clickhouse-architecture) · [Download template](/assets/gallery/clickhouse-analytics.yaml) · [Plain-text request](/assets/gallery/clickhouse-analytics-agent.txt)
+
+```text
+Use iso-topology to adapt the ClickHouse analytics example.
+If iso-topology is missing, install it following:
+https://iso-topology.mintlify.site/getting-started/01-install
+Download this editable source into the current project folder:
+https://iso-topology.mintlify.site/assets/gallery/clickhouse-analytics.yaml
+Read the example's scope and relationships:
+https://iso-topology.mintlify.site/examples/clickhouse-architecture
+
+Replace the ingestion sources and query clients with ours. Keep the central ClickHouse role, distinguish ingestion from reads, and label the actual protocols where known.
+
+Author the changes for me; do not ask me to write the diagram source.
+Validate the result and inspect labels, routes and arrowheads.
+Save the edited source and a project with its layout state.
+Export SVG, reopen the saved project, and confirm the export matches.
+Give me the image and local file paths so I can keep editing.
+```
+
+<span id="rag-two-paths" />
+
+## RAG: index and answer
+
+Keep document updates distinct from live retrieval. [Read the case](/examples/rag-pipeline) · [Download template](/assets/gallery/rag-two-paths.yaml) · [Plain-text request](/assets/gallery/rag-two-paths-agent.txt)
+
+```text
+Use iso-topology to adapt the RAG: index and answer example.
+If iso-topology is missing, install it following:
+https://iso-topology.mintlify.site/getting-started/01-install
+Download this editable source into the current project folder:
+https://iso-topology.mintlify.site/assets/gallery/rag-two-paths.yaml
+Read the example's scope and relationships:
+https://iso-topology.mintlify.site/examples/rag-pipeline
+
+Adapt this RAG diagram to our document sources. Show indexing separately from query-time retrieval. Rename the retriever to Hybrid Retriever and preserve its incoming and outgoing relationships.
+
+Author the changes for me; do not ask me to write the diagram source.
+Validate the result and inspect labels, routes and arrowheads.
+Save the edited source and a project with its layout state.
+Export SVG, reopen the saved project, and confirm the export matches.
+Give me the image and local file paths so I can keep editing.
+```
+
+<span id="lakehouse-serving" />
+
+## Lakehouse to model serving
+
+Connect ingestion, the lakehouse and an agent application. [Read the case](/examples/lakehouse-model-serving) · [Download template](/assets/gallery/lakehouse-serving.yaml) · [Plain-text request](/assets/gallery/lakehouse-serving-agent.txt)
+
+```text
+Use iso-topology to adapt the Lakehouse to model serving example.
+If iso-topology is missing, install it following:
+https://iso-topology.mintlify.site/getting-started/01-install
+Download this editable source into the current project folder:
+https://iso-topology.mintlify.site/assets/gallery/lakehouse-serving.yaml
+Read the example's scope and relationships:
+https://iso-topology.mintlify.site/examples/lakehouse-model-serving
+
+Replace the sample ingestion and serving components with ours. Preserve the lakehouse, model-serving and agent-application boundaries. Explain which arrows carry data and which invoke a model.
+
+Author the changes for me; do not ask me to write the diagram source.
+Validate the result and inspect labels, routes and arrowheads.
+Save the edited source and a project with its layout state.
+Export SVG, reopen the saved project, and confirm the export matches.
+Give me the image and local file paths so I can keep editing.
+```
 
 ---
 

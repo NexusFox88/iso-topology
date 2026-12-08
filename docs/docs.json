@@ -98,20 +98,44 @@
             "tab": "Examples",
             "groups": [
               {
-                "group": "Start from a real diagram",
+                "group": "Choose a starting point",
                 "pages": [
                   "gallery",
-                  "examples/microservices",
-                  "examples/kubernetes-architecture",
-                  "examples/clickhouse-architecture",
-                  "examples/langchain-agent-architecture",
-                  "examples/rag-pipeline",
-                  "examples/layered-platform"
+                  "guides/start-from-gallery"
                 ]
               },
               {
-                "group": "Design your own",
+                "group": "Cloud & deployment",
                 "pages": [
+                  "concepts/why-isometric",
+                  "guides/design-architecture-before-terraform",
+                  "examples/kubernetes-architecture",
+                  "examples/regional-disaster-recovery"
+                ]
+              },
+              {
+                "group": "Applications & change",
+                "pages": [
+                  "examples/multi-tenant-saas",
+                  "examples/webhook-failure-handling",
+                  "examples/microservices",
+                  "guides/current-and-target-architecture"
+                ]
+              },
+              {
+                "group": "AI & data",
+                "pages": [
+                  "examples/duckdb-file-analysis",
+                  "examples/clickhouse-architecture",
+                  "examples/rag-pipeline",
+                  "examples/lakehouse-model-serving"
+                ]
+              },
+              {
+                "group": "More examples & sources",
+                "pages": [
+                  "examples/langchain-agent-architecture",
+                  "examples/layered-platform",
                   "guides/scene-design",
                   "agent/SAMPLES"
                 ]
@@ -171,10 +195,10 @@
         "language": "zh",
         "tabs": [
           {
-            "tab": "概览",
+            "tab": "\u6982\u89c8",
             "groups": [
               {
-                "group": "概览",
+                "group": "\u6982\u89c8",
                 "pages": [
                   "zh/index"
                 ]
@@ -182,10 +206,10 @@
             ]
           },
           {
-            "tab": "文档",
+            "tab": "\u6587\u6863",
             "groups": [
               {
-                "group": "从这里开始",
+                "group": "\u4ece\u8fd9\u91cc\u5f00\u59cb",
                 "pages": [
                   "zh/quickstart",
                   "zh/concepts/what-is-iso-topology",
@@ -196,7 +220,7 @@
                 ]
               },
               {
-                "group": "完成常见任务",
+                "group": "\u5b8c\u6210\u5e38\u89c1\u4efb\u52a1",
                 "pages": [
                   "zh/guides/cli-quickstart",
                   "zh/guides/build",
@@ -214,10 +238,10 @@
             ]
           },
           {
-            "tab": "示例",
+            "tab": "\u793a\u4f8b",
             "groups": [
               {
-                "group": "实战示例",
+                "group": "\u5b9e\u6218\u793a\u4f8b",
                 "pages": [
                   "zh/examples/kubernetes-architecture",
                   "zh/guides/edit-ai-generated-diagrams",

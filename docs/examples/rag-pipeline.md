@@ -3,6 +3,9 @@ title: "RAG pipeline architecture diagram"
 description: "A reproducible rag pipeline architecture diagram with complete source, rendering commands, and practical modifications."
 ---
 
+[Use this template with your agent](/guides/start-from-gallery#rag-two-paths) · [Download editable source](/assets/gallery/rag-two-paths.yaml) · [Gallery](/gallery)
+
+
 This example separates document ingestion and indexing from the query-serving path. A vector database connects the two responsibilities.
 
 ![RAG pipeline architecture diagram rendered from the linked complete source](../assets/rag-pipeline.svg)

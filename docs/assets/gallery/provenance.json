@@ -1,0 +1,110 @@
+[
+  {
+    "id": "tenant-isolation",
+    "source": "docs/assets/cases/saas-tenant-isolation.json",
+    "template": "/assets/gallery/tenant-isolation.yaml",
+    "source_sha256": "4db7e6a73dc07f9e5737927cc07ed597f555da6c9722ef0f63468777c41d14ef",
+    "image": "/assets/cases/saas-tenant-isolation.png",
+    "svg": "/assets/cases/saas-tenant-isolation.svg",
+    "page": "/examples/multi-tenant-saas"
+  },
+  {
+    "id": "azure-private-app",
+    "source": "docs/assets/cases/azure-private-runtime.json",
+    "template": "/assets/gallery/azure-private-app.yaml",
+    "source_sha256": "fe441947a7961ff3f01a237965f1e7173b3d6422308e94256828b862f74e5172",
+    "image": "/assets/cases/azure-private-runtime.png",
+    "svg": "/assets/cases/azure-private-runtime.svg",
+    "page": "/guides/design-architecture-before-terraform"
+  },
+  {
+    "id": "duckdb-analysis",
+    "source": "docs/assets/articles/mermaid-isometric/03-duckdb.yaml",
+    "template": "/assets/gallery/duckdb-analysis.yaml",
+    "source_sha256": "81d8a7dcec851c42f0a7b45d3567a547611956c40feb57a84713f48c2c04ce85",
+    "image": "/assets/articles/mermaid-isometric/03-duckdb-hero.png",
+    "svg": "/assets/articles/mermaid-isometric/03-duckdb.svg",
+    "page": "/examples/duckdb-file-analysis"
+  },
+  {
+    "id": "aws-two-az",
+    "source": "docs/assets/cases/aws-failure-domains.json",
+    "template": "/assets/gallery/aws-two-az.yaml",
+    "source_sha256": "5348cdc46532d93d1541b160a668f32c92093c51f6d0502eb05db2efa4849a22",
+    "image": "/assets/cases/aws-failure-domains.png",
+    "svg": "/assets/cases/aws-failure-domains.svg",
+    "page": "/concepts/why-isometric"
+  },
+  {
+    "id": "kubernetes-routing",
+    "source": "docs/assets/kubernetes-request.yaml",
+    "template": "/assets/gallery/kubernetes-routing.yaml",
+    "source_sha256": "7b81647a343f9fe300232fffd261f3a2d3e5b3c96d75ea73eee1a879624a4266",
+    "image": "/assets/kubernetes-request.png",
+    "svg": "/assets/kubernetes-request.svg",
+    "page": "/examples/kubernetes-architecture"
+  },
+  {
+    "id": "regional-recovery",
+    "source": "docs/assets/cases/regional-recovery-normal.json",
+    "template": "/assets/gallery/regional-recovery.yaml",
+    "source_sha256": "e9468d1682e81779a4e0fe52ed38ba9e01301fbcfec0882fed1cc08b04fcb33b",
+    "image": "/assets/cases/regional-recovery-normal.png",
+    "svg": "/assets/cases/regional-recovery-normal.svg",
+    "page": "/examples/regional-disaster-recovery"
+  },
+  {
+    "id": "webhook-recovery",
+    "source": "docs/assets/cases/webhook-failure-handling.json",
+    "template": "/assets/gallery/webhook-recovery.yaml",
+    "source_sha256": "282fe474797daeeb73d857264305a5a6a0b0bacf932ee9a466ad60114f13f936",
+    "image": "/assets/cases/webhook-failure-handling.png",
+    "svg": "/assets/cases/webhook-failure-handling.svg",
+    "page": "/examples/webhook-failure-handling"
+  },
+  {
+    "id": "microservices",
+    "source": "samples/topology/microservice/input.d2",
+    "template": "/assets/gallery/microservices.yaml",
+    "source_sha256": "5e3153ddbed10631373eb4a8a3662e7b5116c50e24c6d726b33f156bea2ad7cc",
+    "image": "/assets/microservice.png",
+    "svg": "/assets/microservice.svg",
+    "page": "/examples/microservices"
+  },
+  {
+    "id": "catalog-migration",
+    "source": "docs/assets/cases/migration-transition.json",
+    "template": "/assets/gallery/catalog-migration.yaml",
+    "source_sha256": "20ad3432afbf507782f6a2e7a88e9b754f5f16f5d9ce359b782c67de3f4e79b9",
+    "image": "/assets/cases/migration-transition.png",
+    "svg": "/assets/cases/migration-transition.svg",
+    "page": "/guides/current-and-target-architecture"
+  },
+  {
+    "id": "clickhouse-analytics",
+    "source": "samples/topology/clickhouse-hub/input.yaml",
+    "template": "/assets/gallery/clickhouse-analytics.yaml",
+    "source_sha256": "f1959a5b0f073b11f4ae97dca856e4ef5c0dc6c5ca4511208aa427402f0c4a19",
+    "image": "/assets/clickhouse-hub.png",
+    "svg": "/assets/clickhouse-hub.svg",
+    "page": "/examples/clickhouse-architecture"
+  },
+  {
+    "id": "rag-two-paths",
+    "source": "samples/topology/rag-pipeline/input.yaml",
+    "template": "/assets/gallery/rag-two-paths.yaml",
+    "source_sha256": "8cf62439353a327277ab9796e7b0501cd29820612674b54c22a91af3f6dc83a3",
+    "image": "/assets/rag-pipeline.png",
+    "svg": "/assets/rag-pipeline.svg",
+    "page": "/examples/rag-pipeline"
+  },
+  {
+    "id": "lakehouse-serving",
+    "source": "samples/topology/lakehouse-agent/input.yaml",
+    "template": "/assets/gallery/lakehouse-serving.yaml",
+    "source_sha256": "149d515ed4558f0d16be1f31b672a1ddc6ef2143a86f93192a75f114494c182e",
+    "image": "/assets/lakehouse-agent.png",
+    "svg": "/assets/lakehouse-agent.svg",
+    "page": "/examples/lakehouse-model-serving"
+  }
+]

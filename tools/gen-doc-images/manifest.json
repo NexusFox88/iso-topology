@@ -292,6 +292,34 @@
       "png": [
         "docs/assets/cases/migration-transition.png"
       ]
+    },
+    {
+      "source": "docs/assets/cases/regional-recovery-failover.json",
+      "svg": "docs/assets/cases/regional-recovery-failover.svg",
+      "png": [
+        "docs/assets/cases/regional-recovery-failover.png"
+      ]
+    },
+    {
+      "source": "docs/assets/cases/regional-recovery-normal.json",
+      "svg": "docs/assets/cases/regional-recovery-normal.svg",
+      "png": [
+        "docs/assets/cases/regional-recovery-normal.png"
+      ]
+    },
+    {
+      "source": "docs/assets/cases/saas-tenant-isolation.json",
+      "svg": "docs/assets/cases/saas-tenant-isolation.svg",
+      "png": [
+        "docs/assets/cases/saas-tenant-isolation.png"
+      ]
+    },
+    {
+      "source": "docs/assets/cases/webhook-failure-handling.json",
+      "svg": "docs/assets/cases/webhook-failure-handling.svg",
+      "png": [
+        "docs/assets/cases/webhook-failure-handling.png"
+      ]
     }
   ],
   "excluded": {

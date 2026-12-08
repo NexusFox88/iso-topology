@@ -4,6 +4,9 @@ sidebarTitle: "Design before Terraform"
 description: "Draw the inbound, outbound and deployment paths of a private Azure App Service proposal. Review subnet placement, private DNS and CI access before implementation."
 ---
 
+[Use this template with your agent](/guides/start-from-gallery#azure-private-app) · [Download editable source](/assets/gallery/azure-private-app.yaml) · [Gallery](/gallery)
+
+
 A private database connection is only one part of a private web app. Your reviewer also needs to see how staff reach the app and how a build reaches its deployment endpoint. Draw those paths before choosing Terraform resources. [中文](../zh/guides/design-architecture-before-terraform.md).
 
 In [this Azure design discussion](https://www.reddit.com/r/AZURE/comments/1wcvtz7/built_a_secure_azure_web_app_with_private/), reviewers spotted an easy mistake: VNet Integration was being read as private inbound access. They also asked how deployment would work once public access was disabled. The two drawings below are a new teaching proposal built around those questions.
