@@ -100,7 +100,7 @@ The templates are diagram documents. They do not deploy cloud resources or proce
   guide+=f'''{anchor}
 ## {c['title']}
 
-{c['question']} [Read the case]({c['page']}) · [Download template]({c['template']}) · [Plain-text request](/assets/gallery/{c['id']}-agent.txt)
+{c['question']} [Read the case]({c['page']}) · [Download template]({c['template']}) · [Plain-text request](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/gallery/{c['id']}-agent.txt)
 
 ```text
 {c['prompt']}

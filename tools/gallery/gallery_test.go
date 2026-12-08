@@ -95,6 +95,9 @@ func TestGalleryHasTwelveDistinctWorkingEntries(t *testing.T) {
 		if !strings.Contains(gallery, "/guides/start-from-gallery#"+c.ID) || !(strings.Contains(guide, `id="`+c.ID+`"`) || (strings.ReplaceAll(strings.ToLower(c.Title), " ", "-") == c.ID && strings.Contains(guide, "## "+c.Title))) {
 			t.Fatal("missing agent entry", c.ID)
 		}
+		if !strings.Contains(guide, "https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/gallery/"+c.ID+"-agent.txt") {
+			t.Fatal("plain-text request must use the published raw source URL", c.ID)
+		}
 		prompt := string(read(t, "docs/assets/gallery/"+c.ID+"-agent.txt"))
 		if !strings.Contains(prompt, "/getting-started/01-install") || !strings.Contains(prompt, "/assets/gallery/"+c.ID) {
 			t.Fatal("first-use task missing installation or source", c.ID)
