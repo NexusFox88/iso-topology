@@ -106,12 +106,23 @@ DISCOVERY_BOTS = ("Googlebot", "bingbot", "OAI-SearchBot", "PerplexityBot",
 AGENT_GUIDE = "/guides/ai-architecture-diagram-workflow"
 LAYOUT_GUIDE = "/guides/preserve-diagram-layout"
 COMPARISON = "/articles/mermaid-to-isometric-architecture-diagrams"
+PRODUCT = "/concepts/what-is-iso-topology"
+CLOUD_GUIDE = "/guides/agent-isometric-cloud-architecture"
+TOOL_SELECTION = "/guides/open-source-architecture-diagram-tools"
+EDIT_GUIDE = "/articles/edit-architecture-diagrams-with-ai"
 CORE_PAGE_LINKS = {
-    "/": {"/quickstart", AGENT_GUIDE, LAYOUT_GUIDE, COMPARISON},
-    "/quickstart": {AGENT_GUIDE, LAYOUT_GUIDE, COMPARISON},
+    # Follow actual reader journeys. The showroom links to onboarding and the
+    # comparison; its footer navigation is not a substitute for article links.
+    "/": {"/quickstart", "/agent/workflow", COMPARISON},
+    "/quickstart": {AGENT_GUIDE, LAYOUT_GUIDE, COMPARISON, CLOUD_GUIDE},
     AGENT_GUIDE: {"/quickstart", LAYOUT_GUIDE, COMPARISON},
     LAYOUT_GUIDE: {"/quickstart", AGENT_GUIDE, COMPARISON},
     COMPARISON: {"/quickstart", AGENT_GUIDE, LAYOUT_GUIDE},
+    PRODUCT: {"/quickstart", CLOUD_GUIDE, EDIT_GUIDE, TOOL_SELECTION},
+    CLOUD_GUIDE: {"/quickstart", EDIT_GUIDE, LAYOUT_GUIDE},
+    TOOL_SELECTION: {CLOUD_GUIDE, EDIT_GUIDE},
+    EDIT_GUIDE: {"/getting-started/01-install", "/guides/studio"},
+    "/zh" + PRODUCT: {"/zh/quickstart", "/zh" + CLOUD_GUIDE, EDIT_GUIDE, "/zh" + TOOL_SELECTION},
 }
 
 

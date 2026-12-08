@@ -280,6 +280,10 @@
     {
       "source": "/introduction",
       "destination": "/"
+    },
+    {
+      "source": "/assets/architecture-change-record.txt",
+      "destination": "https://raw.githubusercontent.com/NexusFox88/iso-topology/7cfbd37f7aaab11a9dc023de4d692616b72607eb/docs/assets/architecture-change-record.txt"
     }
   ],
   "background": {

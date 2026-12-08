@@ -50,7 +50,7 @@ description: "用商品目录读取迁移展示当前、灰度与目标阶段，
 
 和团队一起设定具体阈值，并写在图旁。“5%”是教学策略，不是实测发布结果。只读试验期间，回退请求路由不需要从新 API 迁回写入；依赖这个性质前，仍需检查缓存、会话和副作用。
 
-用[变更记录模板](../../assets/architecture-change-record.txt)保留基线证据、决策状态、发布负责人和测试结果。第二、三张图在获得实施证据前保持“提案”状态。
+用[变更记录模板](https://raw.githubusercontent.com/NexusFox88/iso-topology/7cfbd37f7aaab11a9dc023de4d692616b72607eb/docs/assets/architecture-change-record.txt)保留基线证据、决策状态、发布负责人和测试结果。第二、三张图在获得实施证据前保持“提案”状态。
 
 ## 改成自己的三阶段方案
 
