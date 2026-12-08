@@ -668,5 +668,43 @@
       0
     ],
     "source": "docs/assets/cases/webhook-failure-handling.json"
+  },
+  {
+    "before": [
+      0,
+      0,
+      2,
+      0,
+      0,
+      3
+    ],
+    "max_bends": [
+      0,
+      0,
+      2,
+      0,
+      0,
+      3
+    ],
+    "source": "docs/assets/cases/microservices-pop.json"
+  },
+  {
+    "before": [
+      0,
+      0,
+      1,
+      0,
+      0,
+      1
+    ],
+    "max_bends": [
+      0,
+      0,
+      1,
+      0,
+      0,
+      1
+    ],
+    "source": "docs/assets/cases/rag-glass.json"
   }
 ]

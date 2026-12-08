@@ -320,6 +320,20 @@
       "png": [
         "docs/assets/cases/webhook-failure-handling.png"
       ]
+    },
+    {
+      "source": "docs/assets/cases/microservices-pop.json",
+      "svg": "docs/assets/cases/microservices-pop.svg",
+      "png": [
+        "docs/assets/cases/microservices-pop.png"
+      ]
+    },
+    {
+      "source": "docs/assets/cases/rag-glass.json",
+      "svg": "docs/assets/cases/rag-glass.svg",
+      "png": [
+        "docs/assets/cases/rag-glass.png"
+      ]
     }
   ],
   "excluded": {

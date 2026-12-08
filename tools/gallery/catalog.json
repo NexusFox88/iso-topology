@@ -10,7 +10,7 @@
     "page": "/examples/multi-tenant-saas",
     "edit_node": "gateway",
     "request": "Add Tenant C with its own workload and database. Keep the shared gateway and identity service. Preserve Tenant A and B, and show no cross-tenant data access.",
-    "featured": true
+    "featured": false
   },
   {
     "id": "azure-private-app",
@@ -36,7 +36,7 @@
     "page": "/examples/duckdb-file-analysis",
     "edit_node": "duckdb",
     "request": "Adapt the CSV and Parquet inputs to our files. Keep DuckDB as an embedded analysis engine, preserve file-to-query relationships, and show the result consumer we actually use.",
-    "featured": true
+    "featured": false
   },
   {
     "id": "aws-two-az",
@@ -95,13 +95,13 @@
     "title": "Service dependencies",
     "question": "Follow a gateway request through services and storage.",
     "category": "applications",
-    "source": "samples/topology/microservice/input.d2",
-    "image": "/assets/microservice.png",
-    "svg": "/assets/microservice.svg",
+    "source": "docs/assets/cases/microservices-pop.json",
+    "image": "/assets/cases/microservices-pop.png",
+    "svg": "/assets/cases/microservices-pop.svg",
     "page": "/examples/microservices",
     "edit_node": "api",
-    "request": "Rename the gateway and services for our application. Preserve the dependency directions. Add only relationships supported by our description, then inspect the rendered routes.",
-    "featured": false
+    "request": "Rename the gateway and services for our application. Preserve the dependency directions. Add only relationships supported by our description, then inspect the rendered routes. Keep the bold outlines, hard shadows and distinct node silhouettes.",
+    "featured": true
   },
   {
     "id": "catalog-migration",
@@ -134,13 +134,13 @@
     "title": "RAG: index and answer",
     "question": "Keep document updates distinct from live retrieval.",
     "category": "data",
-    "source": "samples/topology/rag-pipeline/input.yaml",
-    "image": "/assets/rag-pipeline.png",
-    "svg": "/assets/rag-pipeline.svg",
+    "source": "docs/assets/cases/rag-glass.json",
+    "image": "/assets/cases/rag-glass.png",
+    "svg": "/assets/cases/rag-glass.svg",
     "page": "/examples/rag-pipeline",
     "edit_node": "retriever",
-    "request": "Adapt this RAG diagram to our document sources. Show indexing separately from query-time retrieval. Rename the retriever to Hybrid Retriever and preserve its incoming and outgoing relationships.",
-    "featured": false
+    "request": "Adapt this RAG diagram to our document sources. Show indexing separately from query-time retrieval. Rename the retriever to Hybrid Retriever and preserve its incoming and outgoing relationships. Keep the translucent gradients, bright face edges and separate indexing/query colors.",
+    "featured": true
   },
   {
     "id": "lakehouse-serving",

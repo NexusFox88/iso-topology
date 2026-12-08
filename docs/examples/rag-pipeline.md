@@ -1,60 +1,50 @@
 ---
-title: "RAG pipeline architecture diagram"
-description: "A reproducible rag pipeline architecture diagram with complete source, rendering commands, and practical modifications."
+title: "RAG: indexing and answering in two glass layers"
+sidebarTitle: "RAG: index and answer"
+description: "An editable RAG diagram with separate indexing and query paths, translucent gradient surfaces, a preparation ramp and an embedding array."
 ---
 
-[Use this template with your agent](/guides/start-from-gallery#rag-two-paths) · [Download editable source](/assets/gallery/rag-two-paths.yaml) · [Gallery](/gallery)
+Document updates and user questions take different paths through a RAG system. This view separates those paths into two glass layers, connected by a shared vector index.
 
+[Use with your agent](/guides/start-from-gallery#rag-two-paths) · [Download editable template](/assets/gallery/rag-two-paths.yaml) · [Full SVG](/assets/cases/rag-glass.svg) · [PNG](/assets/cases/rag-glass.png)
 
-This example separates document ingestion and indexing from the query-serving path. A vector database connects the two responsibilities.
+![Translucent cyan indexing layer and rose query layer, with a preparation ramp, embedding array and shared vector index](/assets/cases/rag-glass.svg)
 
-![RAG pipeline architecture diagram rendered from the linked complete source](../assets/rag-pipeline.svg)
+## Follow the two paths
 
-[Open the full-size SVG](../assets/rag-pipeline.svg) · [Download PNG](../assets/rag-pipeline.png) to inspect the connections and labels. The image is generated from the complete source below.
+The **cyan path** prepares documents, produces embeddings and updates the vector index. The **rose path** carries an application request through the retriever to the language model. The dashed connection shows the retriever querying the index; returned context is included in the subsequent model call.
 
-## Reproduce this diagram
+The preparation ramp and embedding array give the stages different silhouettes. The array represents one embedding component, not eight independently deployed services. The vector index is one cylindrical storage node. Arrows describe the main dependencies; response messages are omitted from this overview.
 
-You need Go 1.25 or later and Git. The complete source is [`samples/topology/rag-pipeline/input.yaml`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/rag-pipeline/input.yaml).
+## Work with the glass material
 
-```bash
-git clone https://github.com/NexusFox88/iso-topology
-cd iso-topology
-git rev-parse HEAD
-go build -o isotopo ./cmd/isotopo
-./isotopo render samples/topology/rag-pipeline/input.yaml ./out-rag-pipeline
-```
+The source combines translucent face fills, diagonal gradients, bright edge strokes and a soft glow. Labels stay opaque, so reducing a surface's opacity does not fade its name. Each path keeps one accent color across its nodes and connections.
 
-On Windows, build `isotopo.exe` and invoke that executable. Open `out-rag-pipeline/topology.html`. Record the revision before adapting the source; the published SVG is regenerated from this source when the renderer or sample changes.
+Change the shared visual treatment while keeping the graph intact:
+
+- Adjust the gradient stops in `style.faces` to change the surface color and transparency.
+- Use `style.palette` for the array cells and `style.faces.slope` for the preparation ramp.
+- Keep the connection strokes and text brighter than the background.
+- Check both the diagram thumbnail and full-size export after changing transparency or glow.
+
+The [shape reference](/reference/shapes-geometry) and [theme guide](/reference/dsl-theme) explain the available controls.
 
 ## Make it your own
 
-Copy the source to a separate file before editing. Open the copy with `isotopo serve my-architecture.yaml`. Parseable edits automatically save to that file.
+Copy the [Agent request](/guides/start-from-gallery#rag-two-paths) to replace the document source and rename the retriever to **Hybrid Retriever**. Keep the `retriever` ID and its incoming and outgoing connections. Ask the agent to retain the glass material and save the source together with a layout-state project.
 
-### Change the sources
-
-Rename the Docs component and adapt the ingestion nodes to the actual indexing process.
-
-### Make the query path explicit
-
-Review the retriever, model and database edges; label them with the traffic they represent.
-
-### Adapt the visual language
-
-Change shared theme and part styles consistently. Inspect contrast on both the dark substrate and light tile faces.
-
-## Verify and publish
+With the [CLI installed](/getting-started/01-install), open the downloaded template:
 
 ```bash
-./isotopo validate samples/topology/rag-pipeline/input.yaml
-./isotopo render --projection top samples/topology/rag-pipeline/input.yaml ./out-plan
+isotopo validate rag-two-paths.yaml
+isotopo render rag-two-paths.yaml ./out-rag
+isotopo serve rag-two-paths.yaml
 ```
 
-For your edited copy, substitute its path. Compare the top-down and isometric views, inspect remaining diagnostics, and verify the intended relationship directions. See [quality checks](../guides/quality.md) and [publishing](../getting-started/05-publishing.md).
+Then export a top-down view if the review focuses on dependency directions:
 
-## A five-minute editing task
+```bash
+isotopo render --projection top rag-two-paths.yaml ./out-rag-plan
+```
 
-Open your copied YAML in local Studio, select the `retriever` node and change its label to **Hybrid Retriever**. Keep its ID unchanged so existing connectors still reference the same component. Render the saved file again and check that the new label appears in both the isometric and top-down output, with the same incoming and outgoing relationships. Run `isotopo validate my-architecture.yaml` and inspect any warnings before publishing.
-
-New to the editor? Follow the [local quickstart](/quickstart), then use the commands above to open this complete sample in Studio.
-
-The project-authored diagram source is available under [Apache-2.0](https://github.com/NexusFox88/iso-topology/blob/main/LICENSE). When reusing it, retain applicable license and notice requirements. A helpful attribution is “Adapted from iso-topology — rag-pipeline”; attribution does not imply endorsement by the depicted products. Third-party logos and names retain their respective rights.
+The maintained [JSON source](https://github.com/NexusFox88/iso-topology/blob/main/docs/assets/cases/rag-glass.json) generates the figure and downloadable YAML. The earlier [compact RAG sample](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/rag-pipeline/input.yaml) remains available. For a different visual treatment, explore the [bold service diagram](/examples/microservices) or [return to the Gallery](/gallery).

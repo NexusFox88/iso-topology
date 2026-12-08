@@ -64,11 +64,11 @@
   },
   {
     "id": "microservices",
-    "source": "samples/topology/microservice/input.d2",
+    "source": "docs/assets/cases/microservices-pop.json",
     "template": "/assets/gallery/microservices.yaml",
-    "source_sha256": "5e3153ddbed10631373eb4a8a3662e7b5116c50e24c6d726b33f156bea2ad7cc",
-    "image": "/assets/microservice.png",
-    "svg": "/assets/microservice.svg",
+    "source_sha256": "01b9663fa51b0a1add876ab852953d6a9ccc8950f68996d377df256f7cb9123c",
+    "image": "/assets/cases/microservices-pop.png",
+    "svg": "/assets/cases/microservices-pop.svg",
     "page": "/examples/microservices"
   },
   {
@@ -91,11 +91,11 @@
   },
   {
     "id": "rag-two-paths",
-    "source": "samples/topology/rag-pipeline/input.yaml",
+    "source": "docs/assets/cases/rag-glass.json",
     "template": "/assets/gallery/rag-two-paths.yaml",
-    "source_sha256": "8cf62439353a327277ab9796e7b0501cd29820612674b54c22a91af3f6dc83a3",
-    "image": "/assets/rag-pipeline.png",
-    "svg": "/assets/rag-pipeline.svg",
+    "source_sha256": "dc6381efe29dcfa7066e436d1337139a3d5585cc0b30434ed893df1a5f50af89",
+    "image": "/assets/cases/rag-glass.png",
+    "svg": "/assets/cases/rag-glass.svg",
     "page": "/examples/rag-pipeline"
   },
   {

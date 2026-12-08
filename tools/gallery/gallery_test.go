@@ -3,10 +3,14 @@ package gallery
 import (
 	"context"
 	"encoding/json"
+	"encoding/xml"
 	iso "github.com/NexusFox88/iso-topology"
+	"io"
 	"os"
 	"path/filepath"
 	"reflect"
+	"sort"
+	"strconv"
 	"strings"
 	"testing"
 )
@@ -214,4 +218,89 @@ func TestNewCaseSemanticsAndValidation(t *testing.T) {
 		}
 	}
 	compare(normal.Scene().Parts, recovery.Scene().Parts)
+}
+
+// Material studies must retain their logical graphs while exercising different
+// native materials and silhouettes. Appearance stays in source, not PNG overlays.
+func TestMaterialStudiesKeepTheirGraphs(t *testing.T) {
+	pairs := []struct{ source, original, format string }{
+		{"docs/assets/cases/rag-glass.json", "samples/topology/rag-pipeline/input.yaml", "yaml"},
+		{"docs/assets/cases/microservices-pop.json", "samples/topology/microservice/input.d2", "d2"},
+	}
+	for _, pair := range pairs {
+		t.Run(pair.source, func(t *testing.T) {
+			src := read(t, pair.source)
+			d := load(t, "json", src)
+			old := load(t, pair.format, read(t, pair.original))
+			edges := func(doc *iso.Document) []string {
+				out := []string{}
+				for _, e := range doc.Scene().Connectors {
+					out = append(out, e.From+"->"+e.To)
+				}
+				sort.Strings(out)
+				return out
+			}
+			if !reflect.DeepEqual(edges(d), edges(old)) {
+				t.Fatal("visual study changed relationships")
+			}
+			svg, issues, err := iso.RenderSource("json", src)
+			if err != nil || svg == "" {
+				t.Fatal(err)
+			}
+			for _, issue := range issues {
+				if issue.Severity == iso.SeverityError {
+					t.Fatal(issue)
+				}
+			}
+			if strings.Contains(pair.source, "rag-glass") {
+				if !strings.Contains(svg, "linearGradient") || !hasTranslucentGradient(t, svg) {
+					t.Fatal("glass lost native gradient transparency")
+				}
+				for _, shape := range []string{`"shape": "wedge"`, `"shape": "array3d"`, `"shape": "cylinder"`} {
+					if !strings.Contains(string(src), shape) {
+						t.Fatal("missing silhouette", shape)
+					}
+				}
+			} else {
+				for _, shape := range []string{`"shape": "person"`, `"shape": "hexprism"`, `"shape": "rack"`, `"shape": "cylinder"`} {
+					if !strings.Contains(string(src), shape) {
+						t.Fatal("missing silhouette", shape)
+					}
+				}
+				if !strings.Contains(svg, "feOffset") {
+					t.Fatal("hard shadow missing")
+				}
+			}
+		})
+	}
+}
+
+// Inspect the rendered stops, accepting both SVG opacity encodings.
+func hasTranslucentGradient(t *testing.T, svg string) bool {
+	t.Helper()
+	decoder := xml.NewDecoder(strings.NewReader(svg))
+	translucent := false
+	for {
+		token, err := decoder.Token()
+		if err == io.EOF {
+			return translucent
+		}
+		if err != nil {
+			t.Fatal(err)
+		}
+		start, ok := token.(xml.StartElement)
+		if !ok || start.Name.Local != "stop" {
+			continue
+		}
+		for _, attr := range start.Attr {
+			if attr.Name.Local == "stop-color" && strings.HasPrefix(attr.Value, "#") && len(attr.Value) == 9 {
+				alpha, err := strconv.ParseUint(attr.Value[7:], 16, 8)
+				translucent = translucent || (err == nil && alpha > 0 && alpha < 255)
+			}
+			if attr.Name.Local == "stop-opacity" {
+				alpha, err := strconv.ParseFloat(attr.Value, 64)
+				translucent = translucent || (err == nil && alpha > 0 && alpha < 1)
+			}
+		}
+	}
 }

@@ -3207,62 +3207,63 @@ For your edited copy, substitute its path. Compare the top-down and isometric vi
 
 ---
 
-## Microservices architecture diagram
+## Service dependencies with bold shapes and color
 Source: https://iso-topology.mintlify.site/examples/microservices
 
-A reproducible microservices architecture diagram with complete source, rendering commands, and practical modifications.
+An editable service diagram using a cartoon-inspired palette, thick outlines, hard shadows and distinct silhouettes for the user, gateway, queue, worker and storage.
 
-[Use this template with your agent](/guides/start-from-gallery#microservices) · [Download editable source](/assets/gallery/microservices.yaml) · [Gallery](/gallery)
+A gateway can respond through a cache while background work travels through a queue. This six-node example keeps both paths visible with a bold, cartoon-inspired visual language.
 
+[Use with your agent](/guides/start-from-gallery#microservices) · [Download editable template](/assets/gallery/microservices.yaml) · [Full SVG](/assets/cases/microservices-pop.svg) · [PNG](/assets/cases/microservices-pop.png)
 
-A user reaches a gateway, which routes requests to services and storage. This is a relationship overview, not a deployment specification.
+![Bold service architecture on cream paper: a pink user, blue hexagonal gateway, stacked yellow queue, purple worker rack and two colored data stores](/assets/cases/microservices-pop.svg)
 
-![Microservices architecture diagram rendered from the linked complete source](../assets/microservice.svg)
+## Read the relationships
 
-[Open the full-size SVG](../assets/microservice.svg) · [Download PNG](../assets/microservice.png) to inspect the connections and labels. The image is generated from the complete source below.
+The user sends a request to the API gateway. The gateway looks up cached data or enqueues work. The worker consumes queued work, writes to the database and updates the cache.
 
-The isometric image uses the default routing in [v0.18.0](https://github.com/NexusFox88/iso-topology/releases/tag/v0.18.0). The six relationships below require no manually placed ports or waypoints.
+| Shape | Role in this view |
+| --- | --- |
+| Person | The user initiating the request |
+| Hexagonal prism | The API gateway |
+| Stacked tiles | One job queue |
+| Rack | The worker's execution tier |
+| Cylinders | Database and cache, distinguished by label and color |
 
-## Reproduce this diagram
+Queue tiles and rack shelves are visual details within their nodes. They do not specify replica counts or a physical deployment. To review deployment placement, use the [AWS zone example](/concepts/why-isometric) or [Kubernetes views](/examples/kubernetes-architecture).
 
-You need Go 1.25 or later and Git. The complete source is [`samples/topology/microservice/input.d2`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/microservice/input.d2).
+## Keep the graphic treatment coherent
 
-```bash
-git clone https://github.com/NexusFox88/iso-topology
-cd iso-topology
-git rev-parse HEAD
-go build -o isotopo ./cmd/isotopo
-./isotopo render samples/topology/microservice/input.d2 ./out-microservice
-```
+The source uses solid pastel colors, thick dark contours and offset shadows with zero blur. Corners and extrusion give each object a toy-like shape. Connections use the same dark ink as the outlines, and the cream background keeps the composition light.
 
-On Windows, build `isotopo.exe` and invoke that executable. Open `out-microservice/topology.html`. Record the revision before adapting the source; the published SVG is regenerated from this source when the renderer or sample changes.
+To adapt the style:
 
-## Make it your own
+- Change each node's `style.palette` while keeping a shared outline color.
+- Adjust `style.stroke.width` and `style.effects.dropShadow` together so the drawing retains its visual weight.
+- Keep connector labels clear of silhouettes and route corners.
+- Preserve the different shapes when renaming components; the diagram should remain recognizable at thumbnail size.
 
-Copy the source to a separate file before editing. Use a text editor for D2 changes; Studio can preview the result.
+For translucent surfaces and gradients, compare the [glass RAG diagram](/examples/rag-pipeline).
 
-### Rename a service
+## Make the next change
 
-Change a node label while keeping its ID so its edges remain connected.
+Use the [Agent request](/guides/start-from-gallery#microservices) to substitute your service names while preserving dependency directions. The request asks the agent to keep the outlines, hard shadows and node silhouettes.
 
-### Add a dependency
-
-Add a node and an edge in D2, then render again to recompute graph layout.
-
-### Inspect a different layout
-
-Render with `--layout elk` and compare the resulting routes; the best arrangement depends on your graph.
-
-## Verify and publish
+With the [CLI installed](/getting-started/01-install):
 
 ```bash
-./isotopo validate samples/topology/microservice/input.d2
-./isotopo render --projection top samples/topology/microservice/input.d2 ./out-plan
+isotopo validate microservices.yaml
+isotopo render microservices.yaml ./out-services
+isotopo serve microservices.yaml
 ```
 
-For your edited copy, substitute its path. Compare the top-down and isometric views, inspect remaining diagnostics, and verify the intended relationship directions. See [quality checks](../guides/quality.md) and [publishing](../getting-started/05-publishing.md).
+Change a label in Studio, save the result and reopen the file. For a dependency review, also export the same graph from above:
 
-For Kubernetes workloads, use the [two-view Kubernetes example](./kubernetes-architecture.md) to separate request routing from controller ownership.
+```bash
+isotopo render --projection top microservices.yaml ./out-services-plan
+```
+
+The maintained [JSON source](https://github.com/NexusFox88/iso-topology/blob/main/docs/assets/cases/microservices-pop.json) generates this figure and its YAML template. The earlier [D2 source](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/microservice/input.d2) remains available for the compact auto-layout example. [Back to the Gallery](/gallery).
 
 ---
 
@@ -3311,66 +3312,55 @@ Use the [local installation guide](/getting-started/01-install) first if the com
 
 ---
 
-## RAG pipeline architecture diagram
+## RAG: indexing and answering in two glass layers
 Source: https://iso-topology.mintlify.site/examples/rag-pipeline
 
-A reproducible rag pipeline architecture diagram with complete source, rendering commands, and practical modifications.
+An editable RAG diagram with separate indexing and query paths, translucent gradient surfaces, a preparation ramp and an embedding array.
 
-[Use this template with your agent](/guides/start-from-gallery#rag-two-paths) · [Download editable source](/assets/gallery/rag-two-paths.yaml) · [Gallery](/gallery)
+Document updates and user questions take different paths through a RAG system. This view separates those paths into two glass layers, connected by a shared vector index.
 
+[Use with your agent](/guides/start-from-gallery#rag-two-paths) · [Download editable template](/assets/gallery/rag-two-paths.yaml) · [Full SVG](/assets/cases/rag-glass.svg) · [PNG](/assets/cases/rag-glass.png)
 
-This example separates document ingestion and indexing from the query-serving path. A vector database connects the two responsibilities.
+![Translucent cyan indexing layer and rose query layer, with a preparation ramp, embedding array and shared vector index](/assets/cases/rag-glass.svg)
 
-![RAG pipeline architecture diagram rendered from the linked complete source](../assets/rag-pipeline.svg)
+## Follow the two paths
 
-[Open the full-size SVG](../assets/rag-pipeline.svg) · [Download PNG](../assets/rag-pipeline.png) to inspect the connections and labels. The image is generated from the complete source below.
+The **cyan path** prepares documents, produces embeddings and updates the vector index. The **rose path** carries an application request through the retriever to the language model. The dashed connection shows the retriever querying the index; returned context is included in the subsequent model call.
 
-## Reproduce this diagram
+The preparation ramp and embedding array give the stages different silhouettes. The array represents one embedding component, not eight independently deployed services. The vector index is one cylindrical storage node. Arrows describe the main dependencies; response messages are omitted from this overview.
 
-You need Go 1.25 or later and Git. The complete source is [`samples/topology/rag-pipeline/input.yaml`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/rag-pipeline/input.yaml).
+## Work with the glass material
 
-```bash
-git clone https://github.com/NexusFox88/iso-topology
-cd iso-topology
-git rev-parse HEAD
-go build -o isotopo ./cmd/isotopo
-./isotopo render samples/topology/rag-pipeline/input.yaml ./out-rag-pipeline
-```
+The source combines translucent face fills, diagonal gradients, bright edge strokes and a soft glow. Labels stay opaque, so reducing a surface's opacity does not fade its name. Each path keeps one accent color across its nodes and connections.
 
-On Windows, build `isotopo.exe` and invoke that executable. Open `out-rag-pipeline/topology.html`. Record the revision before adapting the source; the published SVG is regenerated from this source when the renderer or sample changes.
+Change the shared visual treatment while keeping the graph intact:
+
+- Adjust the gradient stops in `style.faces` to change the surface color and transparency.
+- Use `style.palette` for the array cells and `style.faces.slope` for the preparation ramp.
+- Keep the connection strokes and text brighter than the background.
+- Check both the diagram thumbnail and full-size export after changing transparency or glow.
+
+The [shape reference](/reference/shapes-geometry) and [theme guide](/reference/dsl-theme) explain the available controls.
 
 ## Make it your own
 
-Copy the source to a separate file before editing. Open the copy with `isotopo serve my-architecture.yaml`. Parseable edits automatically save to that file.
+Copy the [Agent request](/guides/start-from-gallery#rag-two-paths) to replace the document source and rename the retriever to **Hybrid Retriever**. Keep the `retriever` ID and its incoming and outgoing connections. Ask the agent to retain the glass material and save the source together with a layout-state project.
 
-### Change the sources
-
-Rename the Docs component and adapt the ingestion nodes to the actual indexing process.
-
-### Make the query path explicit
-
-Review the retriever, model and database edges; label them with the traffic they represent.
-
-### Adapt the visual language
-
-Change shared theme and part styles consistently. Inspect contrast on both the dark substrate and light tile faces.
-
-## Verify and publish
+With the [CLI installed](/getting-started/01-install), open the downloaded template:
 
 ```bash
-./isotopo validate samples/topology/rag-pipeline/input.yaml
-./isotopo render --projection top samples/topology/rag-pipeline/input.yaml ./out-plan
+isotopo validate rag-two-paths.yaml
+isotopo render rag-two-paths.yaml ./out-rag
+isotopo serve rag-two-paths.yaml
 ```
 
-For your edited copy, substitute its path. Compare the top-down and isometric views, inspect remaining diagnostics, and verify the intended relationship directions. See [quality checks](../guides/quality.md) and [publishing](../getting-started/05-publishing.md).
+Then export a top-down view if the review focuses on dependency directions:
 
-## A five-minute editing task
+```bash
+isotopo render --projection top rag-two-paths.yaml ./out-rag-plan
+```
 
-Open your copied YAML in local Studio, select the `retriever` node and change its label to **Hybrid Retriever**. Keep its ID unchanged so existing connectors still reference the same component. Render the saved file again and check that the new label appears in both the isometric and top-down output, with the same incoming and outgoing relationships. Run `isotopo validate my-architecture.yaml` and inspect any warnings before publishing.
-
-New to the editor? Follow the [local quickstart](/quickstart), then use the commands above to open this complete sample in Studio.
-
-The project-authored diagram source is available under [Apache-2.0](https://github.com/NexusFox88/iso-topology/blob/main/LICENSE). When reusing it, retain applicable license and notice requirements. A helpful attribution is “Adapted from iso-topology — rag-pipeline”; attribution does not imply endorsement by the depicted products. Third-party logos and names retain their respective rights.
+The maintained [JSON source](https://github.com/NexusFox88/iso-topology/blob/main/docs/assets/cases/rag-glass.json) generates the figure and downloadable YAML. The earlier [compact RAG sample](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/rag-pipeline/input.yaml) remains available. For a different visual treatment, explore the [bold service diagram](/examples/microservices) or [return to the Gallery](/gallery).
 
 ---
 
@@ -3497,24 +3487,6 @@ Twelve systems to explore, edit and make your own.
 
 <div className="iso-spotlights" aria-label="Featured architecture examples">
 
-<div className="iso-case" data-case="tenant-isolation">
-
-  <a className="iso-case-art" href="/examples/multi-tenant-saas" aria-label="View Multi-tenant SaaS"><img src="/assets/cases/saas-tenant-isolation.png" alt="What is shared, and what belongs to each tenant?" loading="eager" decoding="async" /></a>
-
-<div className="iso-case-copy">
-
-<span className="iso-case-kicker">APPLICATIONS / CHANGE</span><h3><a href="/examples/multi-tenant-saas">Multi-tenant SaaS<span aria-hidden="true">↗</span></a></h3><p>What is shared, and what belongs to each tenant?</p>
-
-</div>
-
-<div className="iso-case-actions">
-
-<a href="/examples/multi-tenant-saas">Explore case</a><a href="/assets/gallery/tenant-isolation.yaml" download>Get template</a><a href="/guides/start-from-gallery#tenant-isolation">Use with agent<span aria-hidden="true"> ↗</span></a>
-
-</div>
-
-</div>
-
 <div className="iso-case" data-case="azure-private-app">
 
   <a className="iso-case-art" href="/guides/design-architecture-before-terraform" aria-label="View Azure private app"><img src="/assets/cases/azure-private-runtime.png" alt="Trace user access, app egress and private deployment." loading="eager" decoding="async" /></a>
@@ -3533,19 +3505,37 @@ Twelve systems to explore, edit and make your own.
 
 </div>
 
-<div className="iso-case" data-case="duckdb-analysis">
+<div className="iso-case" data-case="microservices">
 
-  <a className="iso-case-art" href="/examples/duckdb-file-analysis" aria-label="View DuckDB file analysis"><img src="/assets/articles/mermaid-isometric/03-duckdb-hero.png" alt="Follow files through an embedded SQL analysis workflow." loading="eager" decoding="async" /></a>
+  <a className="iso-case-art" href="/examples/microservices" aria-label="View Service dependencies"><img src="/assets/cases/microservices-pop.png" alt="Follow a gateway request through services and storage." loading="eager" decoding="async" /></a>
 
 <div className="iso-case-copy">
 
-<span className="iso-case-kicker">AI / DATA</span><h3><a href="/examples/duckdb-file-analysis">DuckDB file analysis<span aria-hidden="true">↗</span></a></h3><p>Follow files through an embedded SQL analysis workflow.</p>
+<span className="iso-case-kicker">APPLICATIONS / CHANGE</span><h3><a href="/examples/microservices">Service dependencies<span aria-hidden="true">↗</span></a></h3><p>Follow a gateway request through services and storage.</p>
 
 </div>
 
 <div className="iso-case-actions">
 
-<a href="/examples/duckdb-file-analysis">Explore case</a><a href="/assets/gallery/duckdb-analysis.yaml" download>Get template</a><a href="/guides/start-from-gallery#duckdb-analysis">Use with agent<span aria-hidden="true"> ↗</span></a>
+<a href="/examples/microservices">Explore case</a><a href="/assets/gallery/microservices.yaml" download>Get template</a><a href="/guides/start-from-gallery#microservices">Use with agent<span aria-hidden="true"> ↗</span></a>
+
+</div>
+
+</div>
+
+<div className="iso-case" data-case="rag-two-paths">
+
+  <a className="iso-case-art" href="/examples/rag-pipeline" aria-label="View RAG: index and answer"><img src="/assets/cases/rag-glass.png" alt="Keep document updates distinct from live retrieval." loading="eager" decoding="async" /></a>
+
+<div className="iso-case-copy">
+
+<span className="iso-case-kicker">AI / DATA</span><h3><a href="/examples/rag-pipeline">RAG: index and answer<span aria-hidden="true">↗</span></a></h3><p>Keep document updates distinct from live retrieval.</p>
+
+</div>
+
+<div className="iso-case-actions">
+
+<a href="/examples/rag-pipeline">Explore case</a><a href="/assets/gallery/rag-two-paths.yaml" download>Get template</a><a href="/guides/start-from-gallery#rag-two-paths">Use with agent<span aria-hidden="true"> ↗</span></a>
 
 </div>
 
@@ -3631,6 +3621,24 @@ Twelve systems to explore, edit and make your own.
 
 <div className="iso-case-grid">
 
+<div className="iso-case" data-case="tenant-isolation">
+
+  <a className="iso-case-art" href="/examples/multi-tenant-saas" aria-label="View Multi-tenant SaaS"><img src="/assets/cases/saas-tenant-isolation.png" alt="What is shared, and what belongs to each tenant?" loading="lazy" decoding="async" /></a>
+
+<div className="iso-case-copy">
+
+<span className="iso-case-kicker">APPLICATIONS / CHANGE</span><h3><a href="/examples/multi-tenant-saas">Multi-tenant SaaS<span aria-hidden="true">↗</span></a></h3><p>What is shared, and what belongs to each tenant?</p>
+
+</div>
+
+<div className="iso-case-actions">
+
+<a href="/examples/multi-tenant-saas">Explore case</a><a href="/assets/gallery/tenant-isolation.yaml" download>Get template</a><a href="/guides/start-from-gallery#tenant-isolation">Use with agent<span aria-hidden="true"> ↗</span></a>
+
+</div>
+
+</div>
+
 <div className="iso-case" data-case="webhook-recovery">
 
   <a className="iso-case-art" href="/examples/webhook-failure-handling" aria-label="View Webhook failure handling"><img src="/assets/cases/webhook-failure-handling.png" alt="Distinguish rejection, durable receipt and exhausted retries." loading="lazy" decoding="async" /></a>
@@ -3644,24 +3652,6 @@ Twelve systems to explore, edit and make your own.
 <div className="iso-case-actions">
 
 <a href="/examples/webhook-failure-handling">Explore case</a><a href="/assets/gallery/webhook-recovery.yaml" download>Get template</a><a href="/guides/start-from-gallery#webhook-recovery">Use with agent<span aria-hidden="true"> ↗</span></a>
-
-</div>
-
-</div>
-
-<div className="iso-case" data-case="microservices">
-
-  <a className="iso-case-art" href="/examples/microservices" aria-label="View Service dependencies"><img src="/assets/microservice.png" alt="Follow a gateway request through services and storage." loading="lazy" decoding="async" /></a>
-
-<div className="iso-case-copy">
-
-<span className="iso-case-kicker">APPLICATIONS / CHANGE</span><h3><a href="/examples/microservices">Service dependencies<span aria-hidden="true">↗</span></a></h3><p>Follow a gateway request through services and storage.</p>
-
-</div>
-
-<div className="iso-case-actions">
-
-<a href="/examples/microservices">Explore case</a><a href="/assets/gallery/microservices.yaml" download>Get template</a><a href="/guides/start-from-gallery#microservices">Use with agent<span aria-hidden="true"> ↗</span></a>
 
 </div>
 
@@ -3699,6 +3689,24 @@ Twelve systems to explore, edit and make your own.
 
 <div className="iso-case-grid">
 
+<div className="iso-case" data-case="duckdb-analysis">
+
+  <a className="iso-case-art" href="/examples/duckdb-file-analysis" aria-label="View DuckDB file analysis"><img src="/assets/articles/mermaid-isometric/03-duckdb-hero.png" alt="Follow files through an embedded SQL analysis workflow." loading="lazy" decoding="async" /></a>
+
+<div className="iso-case-copy">
+
+<span className="iso-case-kicker">AI / DATA</span><h3><a href="/examples/duckdb-file-analysis">DuckDB file analysis<span aria-hidden="true">↗</span></a></h3><p>Follow files through an embedded SQL analysis workflow.</p>
+
+</div>
+
+<div className="iso-case-actions">
+
+<a href="/examples/duckdb-file-analysis">Explore case</a><a href="/assets/gallery/duckdb-analysis.yaml" download>Get template</a><a href="/guides/start-from-gallery#duckdb-analysis">Use with agent<span aria-hidden="true"> ↗</span></a>
+
+</div>
+
+</div>
+
 <div className="iso-case" data-case="clickhouse-analytics">
 
   <a className="iso-case-art" href="/examples/clickhouse-architecture" aria-label="View ClickHouse analytics"><img src="/assets/clickhouse-hub.png" alt="Connect ingestion sources with query clients." loading="lazy" decoding="async" /></a>
@@ -3712,24 +3720,6 @@ Twelve systems to explore, edit and make your own.
 <div className="iso-case-actions">
 
 <a href="/examples/clickhouse-architecture">Explore case</a><a href="/assets/gallery/clickhouse-analytics.yaml" download>Get template</a><a href="/guides/start-from-gallery#clickhouse-analytics">Use with agent<span aria-hidden="true"> ↗</span></a>
-
-</div>
-
-</div>
-
-<div className="iso-case" data-case="rag-two-paths">
-
-  <a className="iso-case-art" href="/examples/rag-pipeline" aria-label="View RAG: index and answer"><img src="/assets/rag-pipeline.png" alt="Keep document updates distinct from live retrieval." loading="lazy" decoding="async" /></a>
-
-<div className="iso-case-copy">
-
-<span className="iso-case-kicker">AI / DATA</span><h3><a href="/examples/rag-pipeline">RAG: index and answer<span aria-hidden="true">↗</span></a></h3><p>Keep document updates distinct from live retrieval.</p>
-
-</div>
-
-<div className="iso-case-actions">
-
-<a href="/examples/rag-pipeline">Explore case</a><a href="/assets/gallery/rag-two-paths.yaml" download>Get template</a><a href="/guides/start-from-gallery#rag-two-paths">Use with agent<span aria-hidden="true"> ↗</span></a>
 
 </div>
 
@@ -6270,7 +6260,7 @@ https://iso-topology.mintlify.site/assets/gallery/microservices.yaml
 Read the example's scope and relationships:
 https://iso-topology.mintlify.site/examples/microservices
 
-Rename the gateway and services for our application. Preserve the dependency directions. Add only relationships supported by our description, then inspect the rendered routes.
+Rename the gateway and services for our application. Preserve the dependency directions. Add only relationships supported by our description, then inspect the rendered routes. Keep the bold outlines, hard shadows and distinct node silhouettes.
 
 Author the changes for me; do not ask me to write the diagram source.
 Validate the result and inspect labels, routes and arrowheads.
@@ -6340,7 +6330,7 @@ https://iso-topology.mintlify.site/assets/gallery/rag-two-paths.yaml
 Read the example's scope and relationships:
 https://iso-topology.mintlify.site/examples/rag-pipeline
 
-Adapt this RAG diagram to our document sources. Show indexing separately from query-time retrieval. Rename the retriever to Hybrid Retriever and preserve its incoming and outgoing relationships.
+Adapt this RAG diagram to our document sources. Show indexing separately from query-time retrieval. Rename the retriever to Hybrid Retriever and preserve its incoming and outgoing relationships. Keep the translucent gradients, bright face edges and separate indexing/query colors.
 
 Author the changes for me; do not ask me to write the diagram source.
 Validate the result and inspect labels, routes and arrowheads.

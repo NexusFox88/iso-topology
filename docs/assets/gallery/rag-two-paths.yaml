@@ -1,121 +1,736 @@
-# rag-pipeline: maintained architecture example with matte materials.
-# Relationships, geometry and authored routing constraints remain explicit.
 canvas:
-  background: "#0B0D0C"
-  grid: iso
-  gridColor: "#151A17"
-  gridStep: 40
+    background: '#0A182A'
+    padding: 85
+    projection: iso
+    aspectRatio: 1.3
 theme:
-  text:
-    family: "Inter, system-ui, sans-serif"
-    size: 10
-    weight: "600"
-    color: "#1F2937"
-  stroke:
-    color: "#2E3833"
-    width: 1
+    text:
+        family: Source Sans Pro
+        size: 28
+        weight: "600"
+        color: '#EFFAFF'
 nodes:
-  scene:
-    shape: composite
-    layout: {mode: auto}
-    parts:
-      # ── Ingest & index plane (back substrate) ────────────────────
-      - id: ingest_plane
-        shape: group
-        geom: {h: 14}
-        label: "Ingest & Index"
-        layout: {mode: row, gap: 1.4}
-        style: &plane
-          palette: {top: "#15191B", left: "#0D0F10", right: "#111416"}
-          stroke: {color: "#2E3833", width: 1}
-          text: {color: "#86EFAC", weight: "600", size: 11}
-          effects: {cornerRadius: 14}
+    scene:
+        shape: composite
         parts:
-          - id: docs
-            shape: rectangle
-            geom: {w: 96, d: 96, h: 22}
-            icon: "iso://glyph/doc"
-            label: "Docs"
-            style: &tile
-              palette:
-                top: "#FFFFFF"
-                left: "#10B981"
-                right: "#34D399"
-              stroke: {color: "#065F46", width: 1.1}
-              effects:
-                cornerRadius: 8
-          - id: etl
-            shape: rectangle
-            geom: {w: 96, d: 96, h: 22}
-            icon: "iso://glyph/etl"
-            label: "ETL"
-            style: *tile
-          - id: embedder
-            shape: rectangle
-            geom: {w: 96, d: 96, h: 22}
-            icon: "iso://glyph/vector"
-            label: "Embeddings"
-            style: *tile
-      # ── The shared vector DB, standing between the planes ────────
-      - id: vector_db
-        shape: cylinder
-        geom: {w: 96, d: 96, h: 30}
-        label: "Vector DB"
-        style:
-          palette: {top: "#ECFDF5", left: "#065F46", right: "#10B981"}
-          stroke: {color: "#0B0D0C", width: 1.1}
-          text: {color: "#065F46", size: 9, weight: "700"}
-        stack: {count: 3, gap: 6}
-      # ── Serve plane (front substrate) ────────────────────────────
-      - id: serve_plane
-        shape: group
-        geom: {h: 14}
-        label: "Serve"
-        layout: {mode: row, gap: 1.4}
-        style: *plane
-        parts:
-          - id: app
-            shape: rectangle
-            geom: {w: 96, d: 96, h: 22}
-            icon: "iso://glyph/user"
-            label: "App"
-            style: *tile
-          - id: retriever
-            shape: rectangle
-            geom: {w: 96, d: 96, h: 22}
-            icon: "iso://glyph/search"
-            label: "Retriever"
-            style: *tile
-          - id: llm
-            shape: rectangle
-            geom: {w: 96, d: 96, h: 36}
-            icon: "iso://glyph/cpu"
-            label: "LLM"
-            style: *tile
-    connectors:
-      # Index path (back plane, left to right).
-      - {from: docs, to: etl, arrow: triangle, routing: orthogonal, stroke: {color: "#34D399", width: 2.2}}
-      - {from: etl, to: embedder, arrow: triangle, routing: orthogonal, stroke: {color: "#34D399", width: 2.2}}
-      - {from: embedder, to: vector_db, arrow: triangle, routing: orthogonal, stroke: {color: "#34D399", width: 2.2}}
-      # Serve path (front plane).
-      - {from: app, to: retriever, arrow: triangle, routing: orthogonal, stroke: {color: "#34D399", width: 2.2}}
-      - {from: retriever, to: llm, arrow: triangle, routing: orthogonal, stroke: {color: "#34D399", width: 2.2}}
-      # The vector query: dashed grid-aligned route up to the DB stack.
-      - {from: retriever, to: vector_db, arrow: triangle, routing: orthogonal, stroke: {color: "#ECFDF5", width: 2.2, dash: "3 5"}}
-annotations:
-  - anchor: embedder
-    side: top
-    distance: 95
-    text: "Nightly batch\nre-index"
-    bg: "#15191B"
-    border: "#2E3833"
-    color: "#D1FAE5"
-    fontSize: 13
-  - anchor: vector_db~2
-    side: right
-    distance: 85
-    text: "ANN search\np95 < 12 ms"
-    bg: "#15191B"
-    border: "#2E3833"
-    color: "#D1FAE5"
-    fontSize: 13
+            - id: ingest_plane
+              label: 01 / INDEX
+              shape: group
+              geom:
+                h: 16
+              offset:
+                wx: 0
+                wy: 0
+              style:
+                palette:
+                    top: '#224765'
+                    left: '#183653'
+                    right: '#20384D'
+                faces:
+                    top:
+                        fill:
+                            kind: linearGradient
+                            angle: 135
+                            stops:
+                                - offset: 0
+                                  color: '#7298D02A'
+                                - offset: 1
+                                  color: '#349BC71A'
+                        strokes:
+                            - color: '#9EEAFF'
+                              width: 1.7
+                              opacity: 0.9
+                            - color: '#FFFFFF'
+                              width: 0.5
+                              opacity: 0.8
+                    left:
+                        fill:
+                            kind: linearGradient
+                            angle: 90
+                            stops:
+                                - offset: 0
+                                  color: '#66D6FF55'
+                                - offset: 1
+                                  color: '#36437415'
+                    right:
+                        fill:
+                            kind: linearGradient
+                            angle: 90
+                            stops:
+                                - offset: 0
+                                  color: '#82AEFF77'
+                                - offset: 1
+                                  color: '#2D456E22'
+                stroke:
+                    color: '#9EEAFF'
+                    width: 1.2
+                text:
+                    family: Source Sans Pro
+                    size: 30
+                    weight: "600"
+                    color: '#F1FAFF'
+                    orient: iso
+                    boxBg: '#0A182A'
+                effects:
+                    cornerRadius: 18
+                    faceSplit: true
+                    dropShadow:
+                        dx: 0
+                        dy: 18
+                        blur: 18
+                        color: '#00000070'
+                    backglow:
+                        color: '#22BBDD'
+                        radius: 55
+                        opacity: 0.12
+              parts:
+                - id: docs
+                  label: Documents
+                  shape: rectangle
+                  geom:
+                    w: 180
+                    d: 145
+                    h: 55
+                  offset:
+                    wx: 0
+                    wy: 0
+                    wz: 16
+                  icon: iso://glyph/doc/EAF9FF
+                  style:
+                    palette:
+                        top: '#224765'
+                        left: '#183653'
+                        right: '#20384D'
+                    faces:
+                        top:
+                            fill:
+                                kind: linearGradient
+                                angle: 135
+                                stops:
+                                    - offset: 0
+                                      color: '#D1FCFFC4'
+                                    - offset: 1
+                                      color: '#276FD33D'
+                            strokes:
+                                - color: '#9EEAFF'
+                                  width: 1.7
+                                  opacity: 0.9
+                                - color: '#FFFFFF'
+                                  width: 0.5
+                                  opacity: 0.8
+                        left:
+                            fill:
+                                kind: linearGradient
+                                angle: 90
+                                stops:
+                                    - offset: 0
+                                      color: '#66D6FF55'
+                                    - offset: 1
+                                      color: '#36437415'
+                        right:
+                            fill:
+                                kind: linearGradient
+                                angle: 90
+                                stops:
+                                    - offset: 0
+                                      color: '#82AEFF77'
+                                    - offset: 1
+                                      color: '#2D456E22'
+                    stroke:
+                        color: '#9EEAFF'
+                        width: 1.2
+                    text:
+                        family: Source Sans Pro
+                        size: 28
+                        weight: "600"
+                        color: '#F1FAFF'
+                        orient: iso
+                        boxBg: '#0A182A'
+                    effects:
+                        cornerRadius: 18
+                        faceSplit: true
+                        dropShadow:
+                            dx: 0
+                            dy: 18
+                            blur: 18
+                            color: '#00000070'
+                        backglow:
+                            color: '#22BBDD'
+                            radius: 55
+                            opacity: 0.25
+                - id: etl
+                  label: Prepare
+                  shape: wedge
+                  geom:
+                    w: 180
+                    d: 145
+                    h: 55
+                  offset:
+                    wx: 350
+                    wy: 0
+                    wz: 16
+                  icon: iso://glyph/etl/EAF9FF
+                  style:
+                    palette:
+                        top: '#224765'
+                        left: '#183653'
+                        right: '#20384D'
+                    faces:
+                        top:
+                            fill:
+                                kind: linearGradient
+                                angle: 135
+                                stops:
+                                    - offset: 0
+                                      color: '#D1FCFFC4'
+                                    - offset: 1
+                                      color: '#276FD33D'
+                            strokes:
+                                - color: '#9EEAFF'
+                                  width: 1.7
+                                  opacity: 0.9
+                                - color: '#FFFFFF'
+                                  width: 0.5
+                                  opacity: 0.8
+                        left:
+                            fill:
+                                kind: linearGradient
+                                angle: 90
+                                stops:
+                                    - offset: 0
+                                      color: '#66D6FF55'
+                                    - offset: 1
+                                      color: '#36437415'
+                        right:
+                            fill:
+                                kind: linearGradient
+                                angle: 90
+                                stops:
+                                    - offset: 0
+                                      color: '#82AEFF77'
+                                    - offset: 1
+                                      color: '#2D456E22'
+                        slope:
+                            fill:
+                                kind: linearGradient
+                                angle: 135
+                                stops:
+                                    - offset: 0
+                                      color: '#D1FCFFC4'
+                                    - offset: 1
+                                      color: '#276FD33D'
+                            strokes:
+                                - color: '#9EEAFF'
+                                  width: 1.7
+                                  opacity: 0.9
+                                - color: '#FFFFFF'
+                                  width: 0.5
+                                  opacity: 0.8
+                    stroke:
+                        color: '#9EEAFF'
+                        width: 1.2
+                    text:
+                        family: Source Sans Pro
+                        size: 28
+                        weight: "600"
+                        color: '#F1FAFF'
+                        orient: iso
+                        boxBg: '#0A182A'
+                    effects:
+                        cornerRadius: 18
+                        dropShadow:
+                            dx: 0
+                            dy: 18
+                            blur: 18
+                            color: '#00000070'
+                        backglow:
+                            color: '#22BBDD'
+                            radius: 55
+                            opacity: 0.25
+                - id: embedder
+                  label: Embeddings
+                  shape: array3d
+                  geom:
+                    w: 180
+                    d: 145
+                    h: 85
+                    params:
+                        countX: 2
+                        countY: 2
+                        countZ: 2
+                        gap: 10
+                  offset:
+                    wx: 700
+                    wy: 0
+                    wz: 16
+                  style:
+                    palette:
+                        top: '#89DCF9A8'
+                        left: '#286D9955'
+                        right: '#738AF088'
+                    faces:
+                        top:
+                            fill:
+                                kind: linearGradient
+                                angle: 135
+                                stops:
+                                    - offset: 0
+                                      color: '#D1FCFFC4'
+                                    - offset: 1
+                                      color: '#276FD33D'
+                            strokes:
+                                - color: '#9EEAFF'
+                                  width: 1.7
+                                  opacity: 0.9
+                                - color: '#FFFFFF'
+                                  width: 0.5
+                                  opacity: 0.8
+                        left:
+                            fill:
+                                kind: linearGradient
+                                angle: 90
+                                stops:
+                                    - offset: 0
+                                      color: '#66D6FF55'
+                                    - offset: 1
+                                      color: '#36437415'
+                        right:
+                            fill:
+                                kind: linearGradient
+                                angle: 90
+                                stops:
+                                    - offset: 0
+                                      color: '#82AEFF77'
+                                    - offset: 1
+                                      color: '#2D456E22'
+                    stroke:
+                        color: '#9EEAFF'
+                        width: 1.2
+                    text:
+                        family: Source Sans Pro
+                        size: 28
+                        weight: "600"
+                        color: '#F1FAFF'
+                        orient: screen
+                        boxBg: '#0A182A'
+                    effects:
+                        cornerRadius: 18
+                        dropShadow:
+                            dx: 0
+                            dy: 18
+                            blur: 18
+                            color: '#00000070'
+                        backglow:
+                            color: '#22BBDD'
+                            radius: 55
+                            opacity: 0.25
+            - id: serve_plane
+              label: 02 / ANSWER
+              shape: group
+              geom:
+                h: 16
+              offset:
+                wx: 0
+                wy: 620
+              style:
+                palette:
+                    top: '#224765'
+                    left: '#183653'
+                    right: '#20384D'
+                faces:
+                    top:
+                        fill:
+                            kind: linearGradient
+                            angle: 135
+                            stops:
+                                - offset: 0
+                                  color: '#7298D02A'
+                                - offset: 1
+                                  color: '#349BC71A'
+                        strokes:
+                            - color: '#F4B2E8'
+                              width: 1.7
+                              opacity: 0.9
+                            - color: '#FFFFFF'
+                              width: 0.5
+                              opacity: 0.8
+                    left:
+                        fill:
+                            kind: linearGradient
+                            angle: 90
+                            stops:
+                                - offset: 0
+                                  color: '#E2A1ED55'
+                                - offset: 1
+                                  color: '#36437415'
+                    right:
+                        fill:
+                            kind: linearGradient
+                            angle: 90
+                            stops:
+                                - offset: 0
+                                  color: '#9A7BEE77'
+                                - offset: 1
+                                  color: '#2D456E22'
+                stroke:
+                    color: '#F4B2E8'
+                    width: 1.2
+                text:
+                    family: Source Sans Pro
+                    size: 30
+                    weight: "600"
+                    color: '#F1FAFF'
+                    orient: iso
+                    boxBg: '#0A182A'
+                effects:
+                    cornerRadius: 18
+                    faceSplit: true
+                    dropShadow:
+                        dx: 0
+                        dy: 18
+                        blur: 18
+                        color: '#00000070'
+                    backglow:
+                        color: '#D071CE'
+                        radius: 55
+                        opacity: 0.12
+              parts:
+                - id: app
+                  label: Application
+                  shape: rectangle
+                  geom:
+                    w: 180
+                    d: 145
+                    h: 55
+                  offset:
+                    wx: 0
+                    wy: 0
+                    wz: 16
+                  icon: iso://glyph/browser/EAF9FF
+                  style:
+                    palette:
+                        top: '#224765'
+                        left: '#183653'
+                        right: '#20384D'
+                    faces:
+                        top:
+                            fill:
+                                kind: linearGradient
+                                angle: 135
+                                stops:
+                                    - offset: 0
+                                      color: '#FFDCF5A8'
+                                    - offset: 1
+                                      color: '#B747B03B'
+                            strokes:
+                                - color: '#F4B2E8'
+                                  width: 1.7
+                                  opacity: 0.9
+                                - color: '#FFFFFF'
+                                  width: 0.5
+                                  opacity: 0.8
+                        left:
+                            fill:
+                                kind: linearGradient
+                                angle: 90
+                                stops:
+                                    - offset: 0
+                                      color: '#E2A1ED55'
+                                    - offset: 1
+                                      color: '#36437415'
+                        right:
+                            fill:
+                                kind: linearGradient
+                                angle: 90
+                                stops:
+                                    - offset: 0
+                                      color: '#9A7BEE77'
+                                    - offset: 1
+                                      color: '#2D456E22'
+                    stroke:
+                        color: '#F4B2E8'
+                        width: 1.2
+                    text:
+                        family: Source Sans Pro
+                        size: 28
+                        weight: "600"
+                        color: '#F1FAFF'
+                        orient: iso
+                        boxBg: '#0A182A'
+                    effects:
+                        cornerRadius: 18
+                        faceSplit: true
+                        dropShadow:
+                            dx: 0
+                            dy: 18
+                            blur: 18
+                            color: '#00000070'
+                        backglow:
+                            color: '#D071CE'
+                            radius: 55
+                            opacity: 0.25
+                - id: retriever
+                  label: Retriever
+                  shape: rectangle
+                  geom:
+                    w: 180
+                    d: 145
+                    h: 55
+                  offset:
+                    wx: 350
+                    wy: 0
+                    wz: 16
+                  icon: iso://glyph/search/EAF9FF
+                  style:
+                    palette:
+                        top: '#224765'
+                        left: '#183653'
+                        right: '#20384D'
+                    faces:
+                        top:
+                            fill:
+                                kind: linearGradient
+                                angle: 135
+                                stops:
+                                    - offset: 0
+                                      color: '#FFDCF5A8'
+                                    - offset: 1
+                                      color: '#B747B03B'
+                            strokes:
+                                - color: '#F4B2E8'
+                                  width: 1.7
+                                  opacity: 0.9
+                                - color: '#FFFFFF'
+                                  width: 0.5
+                                  opacity: 0.8
+                        left:
+                            fill:
+                                kind: linearGradient
+                                angle: 90
+                                stops:
+                                    - offset: 0
+                                      color: '#E2A1ED55'
+                                    - offset: 1
+                                      color: '#36437415'
+                        right:
+                            fill:
+                                kind: linearGradient
+                                angle: 90
+                                stops:
+                                    - offset: 0
+                                      color: '#9A7BEE77'
+                                    - offset: 1
+                                      color: '#2D456E22'
+                    stroke:
+                        color: '#F4B2E8'
+                        width: 1.2
+                    text:
+                        family: Source Sans Pro
+                        size: 28
+                        weight: "600"
+                        color: '#F1FAFF'
+                        orient: iso
+                        boxBg: '#0A182A'
+                    effects:
+                        cornerRadius: 18
+                        faceSplit: true
+                        dropShadow:
+                            dx: 0
+                            dy: 18
+                            blur: 18
+                            color: '#00000070'
+                        backglow:
+                            color: '#D071CE'
+                            radius: 55
+                            opacity: 0.25
+                - id: llm
+                  label: Language model
+                  shape: rectangle
+                  geom:
+                    w: 180
+                    d: 145
+                    h: 55
+                  offset:
+                    wx: 700
+                    wy: 0
+                    wz: 16
+                  icon: iso://glyph/cpu/EAF9FF
+                  style:
+                    palette:
+                        top: '#224765'
+                        left: '#183653'
+                        right: '#20384D'
+                    faces:
+                        top:
+                            fill:
+                                kind: linearGradient
+                                angle: 135
+                                stops:
+                                    - offset: 0
+                                      color: '#FFDCF5A8'
+                                    - offset: 1
+                                      color: '#B747B03B'
+                            strokes:
+                                - color: '#F4B2E8'
+                                  width: 1.7
+                                  opacity: 0.9
+                                - color: '#FFFFFF'
+                                  width: 0.5
+                                  opacity: 0.8
+                        left:
+                            fill:
+                                kind: linearGradient
+                                angle: 90
+                                stops:
+                                    - offset: 0
+                                      color: '#E2A1ED55'
+                                    - offset: 1
+                                      color: '#36437415'
+                        right:
+                            fill:
+                                kind: linearGradient
+                                angle: 90
+                                stops:
+                                    - offset: 0
+                                      color: '#9A7BEE77'
+                                    - offset: 1
+                                      color: '#2D456E22'
+                    stroke:
+                        color: '#F4B2E8'
+                        width: 1.2
+                    text:
+                        family: Source Sans Pro
+                        size: 28
+                        weight: "600"
+                        color: '#F1FAFF'
+                        orient: iso
+                        boxBg: '#0A182A'
+                    effects:
+                        cornerRadius: 18
+                        faceSplit: true
+                        dropShadow:
+                            dx: 0
+                            dy: 18
+                            blur: 18
+                            color: '#00000070'
+                        backglow:
+                            color: '#D071CE'
+                            radius: 55
+                            opacity: 0.25
+            - id: vector_db
+              label: Vector index
+              shape: cylinder
+              geom:
+                w: 180
+                d: 180
+                h: 85
+              offset:
+                wx: 1160
+                wy: 310
+                wz: 32
+              icon: iso://glyph/database/EAF9FF
+              style:
+                palette:
+                    top: '#224765'
+                    left: '#183653'
+                    right: '#20384D'
+                faces:
+                    top:
+                        fill:
+                            kind: linearGradient
+                            angle: 135
+                            stops:
+                                - offset: 0
+                                  color: '#D1FCFFC4'
+                                - offset: 1
+                                  color: '#276FD33D'
+                        strokes:
+                            - color: '#9EEAFF'
+                              width: 1.7
+                              opacity: 0.9
+                            - color: '#FFFFFF'
+                              width: 0.5
+                              opacity: 0.8
+                    left:
+                        fill:
+                            kind: linearGradient
+                            angle: 90
+                            stops:
+                                - offset: 0
+                                  color: '#66D6FF55'
+                                - offset: 1
+                                  color: '#36437415'
+                    right:
+                        fill:
+                            kind: linearGradient
+                            angle: 90
+                            stops:
+                                - offset: 0
+                                  color: '#82AEFF77'
+                                - offset: 1
+                                  color: '#2D456E22'
+                stroke:
+                    color: '#9EEAFF'
+                    width: 1.2
+                text:
+                    family: Source Sans Pro
+                    size: 28
+                    weight: "600"
+                    color: '#F1FAFF'
+                    orient: screen
+                    boxBg: '#0A182A'
+                effects:
+                    cornerRadius: 18
+                    dropShadow:
+                        dx: 0
+                        dy: 18
+                        blur: 18
+                        color: '#00000070'
+                    backglow:
+                        color: '#22BBDD'
+                        radius: 55
+                        opacity: 0.25
+        connectors:
+            - from: docs
+              to: etl
+              arrow: triangle
+              routing: orthogonal
+              stroke:
+                color: '#8BE8FF'
+                width: 3.5
+            - from: etl
+              to: embedder
+              arrow: triangle
+              routing: orthogonal
+              stroke:
+                color: '#8BE8FF'
+                width: 3.5
+            - from: embedder
+              to: vector_db
+              arrow: triangle
+              routing: orthogonal
+              stroke:
+                color: '#8BE8FF'
+                width: 3.5
+            - from: app
+              to: retriever
+              arrow: triangle
+              routing: orthogonal
+              stroke:
+                color: '#F3A8DA'
+                width: 3.5
+            - from: retriever
+              to: llm
+              arrow: triangle
+              routing: orthogonal
+              stroke:
+                color: '#F3A8DA'
+                width: 3.5
+            - from: retriever
+              to: vector_db
+              arrow: triangle
+              routing: orthogonal
+              stroke:
+                color: '#D0E7FF'
+                width: 3.5
+                dash: 7 6

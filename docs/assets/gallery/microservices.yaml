@@ -1,151 +1,317 @@
 canvas:
-    background: '#FAFBFC'
-    grid: iso
-    gridColor: '#E2E6EE'
-    gridStep: 40
+    background: '#FFF3D5'
+    padding: 85
+    projection: iso
+    aspectRatio: 1.3
+theme:
+    text:
+        family: Source Sans Pro
+        size: 28
+        weight: "600"
+        color: '#282435'
 nodes:
     scene:
         shape: composite
         parts:
-            - id: api
-              shape: rectangle
-              geom:
-                w: 136
-                d: 66
-                h: 30
-              style:
-                palette:
-                    top: '#F7F8FE'
-                stroke:
-                    color: '#0D32B2'
-                    width: 2
-              label: API Gateway
-              offset:
-                wx: 81
-                wy: 187
-            - id: cache
-              shape: cylinder
-              geom:
-                w: 88
-                d: 118
-                h: 30
-              style:
-                palette:
-                    top: '#EDF0FD'
-                stroke:
-                    color: '#0D32B2'
-                    width: 2
-              label: Cache
-              offset:
-                wx: 185
-                wy: 748
-            - id: db
-              shape: cylinder
-              geom:
-                w: 110
-                d: 118
-                h: 30
-              style:
-                palette:
-                    top: '#EDF0FD'
-                stroke:
-                    color: '#0D32B2'
-                    width: 2
-              label: Database
-              offset:
-                wx: 1
-                wy: 748
-            - id: queue
-              shape: cylinder
-              geom:
-                w: 172
-                d: 66
-                h: 30
-              style:
-                palette:
-                    top: '#DEE1EB'
-                stroke:
-                    color: '#0D32B2'
-                    width: 2
-              label: Job Queue
-              offset:
-                wy: 374
             - id: user
+              label: User
               shape: person
               geom:
-                w: 48
-                d: 66
-                h: 36
+                w: 110
+                d: 110
+                h: 150
+              offset:
+                wx: -390
+                wy: 0
+                wz: 24
               style:
                 palette:
-                    top: '#E3E9FD'
+                    top: '#FF96BC'
+                    left: '#D76391'
+                    right: '#FFB7CC'
                 stroke:
-                    color: '#0D32B2'
-                    width: 2
-              label: User
+                    color: '#282435'
+                    width: 4
+                text:
+                    family: Source Sans Pro
+                    size: 32
+                    weight: "700"
+                    color: '#282435'
+                    orient: screen
+                    boxBg: '#FFF3D5'
+                effects:
+                    cornerRadius: 4
+                    dropShadow:
+                        dx: 3
+                        dy: 3
+                        blur: 0
+                        color: '#282435'
+                    outline:
+                        color: '#282435'
+                        width: 2.5
+            - id: api
+              label: API gateway
+              shape: hexprism
+              geom:
+                w: 220
+                d: 180
+                h: 65
               offset:
-                wx: 125
-            - id: worker
+                wx: 0
+                wy: 0
+                wz: 24
+              icon: iso://glyph/graph/282435
+              style:
+                palette:
+                    top: '#849EFF'
+                    left: '#4C66BA'
+                    right: '#B3C1FF'
+                stroke:
+                    color: '#282435'
+                    width: 4
+                text:
+                    family: Source Sans Pro
+                    size: 32
+                    weight: "700"
+                    color: '#282435'
+                    orient: iso
+                    boxBg: '#FFF3D5'
+                effects:
+                    cornerRadius: 4
+                    dropShadow:
+                        dx: 3
+                        dy: 3
+                        blur: 0
+                        color: '#282435'
+                    outline:
+                        color: '#282435'
+                        width: 2.5
+            - id: queue
+              label: Job queue
               shape: rectangle
               geom:
-                w: 98
-                d: 66
-                h: 30
+                w: 170
+                d: 135
+                h: 25
+              offset:
+                wx: 440
+                wy: 0
+                wz: 24
+              icon: iso://glyph/queue/282435
+              stack:
+                count: 3
+                gap: 18
               style:
                 palette:
-                    top: '#F7F8FE'
+                    top: '#FFD65C'
+                    left: '#D19A30'
+                    right: '#FFE69B'
                 stroke:
-                    color: '#0D32B2'
-                    width: 2
+                    color: '#282435'
+                    width: 4
+                text:
+                    family: Source Sans Pro
+                    size: 32
+                    weight: "700"
+                    color: '#282435'
+                    orient: iso
+                    boxBg: '#FFF3D5'
+                effects:
+                    cornerRadius: 4
+                    faceSplit: true
+                    dropShadow:
+                        dx: 3
+                        dy: 3
+                        blur: 0
+                        color: '#282435'
+                    outline:
+                        color: '#282435'
+                        width: 2.5
+            - id: worker
               label: Worker
+              shape: rack
+              geom:
+                w: 175
+                d: 135
+                h: 165
+                params:
+                    slots: 3
               offset:
-                wx: 37
-                wy: 561
+                wx: 880
+                wy: 0
+                wz: 24
+              style:
+                palette:
+                    top: '#B79AF0'
+                    left: '#8263BF'
+                    right: '#D6C1FF'
+                stroke:
+                    color: '#282435'
+                    width: 4
+                text:
+                    family: Source Sans Pro
+                    size: 32
+                    weight: "700"
+                    color: '#282435'
+                    orient: screen
+                    boxBg: '#FFF3D5'
+                effects:
+                    cornerRadius: 4
+                    dropShadow:
+                        dx: 3
+                        dy: 3
+                        blur: 0
+                        color: '#282435'
+                    outline:
+                        color: '#282435'
+                        width: 2.5
+            - id: db
+              label: Database
+              shape: cylinder
+              geom:
+                w: 175
+                d: 175
+                h: 85
+              offset:
+                wx: 880
+                wy: 510
+                wz: 24
+              icon: iso://glyph/database/282435
+              style:
+                palette:
+                    top: '#6CD4BC'
+                    left: '#3A9F8B'
+                    right: '#A4E5D4'
+                stroke:
+                    color: '#282435'
+                    width: 4
+                text:
+                    family: Source Sans Pro
+                    size: 32
+                    weight: "700"
+                    color: '#282435'
+                    orient: screen
+                    boxBg: '#FFF3D5'
+                effects:
+                    cornerRadius: 4
+                    dropShadow:
+                        dx: 3
+                        dy: 3
+                        blur: 0
+                        color: '#282435'
+                    outline:
+                        color: '#282435'
+                        width: 2.5
+            - id: cache
+              label: Cache
+              shape: cylinder
+              geom:
+                w: 175
+                d: 175
+                h: 65
+              offset:
+                wx: 400
+                wy: 510
+                wz: 24
+              icon: iso://glyph/database/282435
+              style:
+                palette:
+                    top: '#FF9E6F'
+                    left: '#D36F47'
+                    right: '#FFC29D'
+                stroke:
+                    color: '#282435'
+                    width: 4
+                text:
+                    family: Source Sans Pro
+                    size: 32
+                    weight: "700"
+                    color: '#282435'
+                    orient: screen
+                    boxBg: '#FFF3D5'
+                effects:
+                    cornerRadius: 4
+                    dropShadow:
+                        dx: 3
+                        dy: 3
+                        blur: 0
+                        color: '#282435'
+                    outline:
+                        color: '#282435'
+                        width: 2.5
         connectors:
             - from: user
               to: api
-              stroke:
-                color: '#0D32B2'
-                width: 2
               arrow: triangle
-              label: request
               routing: orthogonal
+              stroke:
+                color: '#282435'
+                width: 4.5
+              label: request
+              labelFontFamily: Source Sans Pro
+              labelFontSize: 24
+              labelColor: '#282435'
+              labelBg: '#FFF3D5'
             - from: api
               to: queue
-              stroke:
-                color: '#0D32B2'
-                width: 2
               arrow: triangle
-              label: enqueue
               routing: orthogonal
+              stroke:
+                color: '#282435'
+                width: 4.5
+              label: enqueue
+              labelFontFamily: Source Sans Pro
+              labelFontSize: 24
+              labelColor: '#282435'
+              labelBg: '#FFF3D5'
             - from: api
               to: cache
-              stroke:
-                color: '#0D32B2'
-                width: 2
               arrow: triangle
-              label: lookup
               routing: orthogonal
+              stroke:
+                color: '#282435'
+                width: 4.5
+              label: lookup
+              labelFontFamily: Source Sans Pro
+              labelFontSize: 24
+              labelColor: '#282435'
+              labelBg: '#FFF3D5'
+              waypoints:
+                - wx: 80
+                  wy: 585
             - from: queue
               to: worker
-              stroke:
-                color: '#0D32B2'
-                width: 2
               arrow: triangle
               routing: orthogonal
+              stroke:
+                color: '#282435'
+                width: 4.5
             - from: worker
               to: db
-              stroke:
-                color: '#0D32B2'
-                width: 2
               arrow: triangle
-              label: write
               routing: orthogonal
+              stroke:
+                color: '#282435'
+                width: 4.5
+              label: write
+              labelFontFamily: Source Sans Pro
+              labelFontSize: 24
+              labelColor: '#282435'
+              labelBg: '#FFF3D5'
             - from: worker
               to: cache
-              stroke:
-                color: '#0D32B2'
-                width: 2
               arrow: triangle
-              label: update
               routing: orthogonal
+              stroke:
+                color: '#282435'
+                width: 4.5
+              label: update
+              labelFontFamily: Source Sans Pro
+              labelFontSize: 24
+              labelColor: '#282435'
+              labelBg: '#FFF3D5'
+              waypoints:
+                - wx: 730
+                  wy: 260
+                - wx: 480
+                  wy: 260

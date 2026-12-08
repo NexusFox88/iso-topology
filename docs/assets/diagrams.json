@@ -408,5 +408,23 @@
       "docs/assets/cases/webhook-failure-handling.svg": "2a0693be4bed358f57b495375ed14656770e57d2a0bdfd3dab906676d25be506"
     },
     "connectors": 6
+  },
+  {
+    "source": "docs/assets/cases/microservices-pop.json",
+    "source_sha256": "01b9663fa51b0a1add876ab852953d6a9ccc8950f68996d377df256f7cb9123c",
+    "files_sha256": {
+      "docs/assets/cases/microservices-pop.png": "852a7369aae033db854fda00e85c147d11b8ca110dad3e6e384177faac26a585",
+      "docs/assets/cases/microservices-pop.svg": "e67d3763d814b29b223a5f5b6afd40f3d58dfd5d52fa20acc55fbcc48f9e1f7f"
+    },
+    "connectors": 6
+  },
+  {
+    "source": "docs/assets/cases/rag-glass.json",
+    "source_sha256": "dc6381efe29dcfa7066e436d1337139a3d5585cc0b30434ed893df1a5f50af89",
+    "files_sha256": {
+      "docs/assets/cases/rag-glass.png": "5f21ba6be115f7ab8e7177e86d4fe99227bb788cf2225823711e2136d9b30efb",
+      "docs/assets/cases/rag-glass.svg": "3cc6c5fe7986502d10a1e92f8ea805bad6ae973825280b474fad57a2a6679a99"
+    },
+    "connectors": 6
   }
 ]
