@@ -27,6 +27,7 @@
 - [A data pipeline with a quality gate and two consumers](https://iso-topology.mintlify.site/examples/data-pipeline.md): An editable order-event pipeline with replayable raw input, validation, quarantine, curated data and separate BI and feature consumers.
 - [Daytona development workspace](https://iso-topology.mintlify.site/examples/daytona-dev-workspace.md): Restore a workspace, run a process and share a preview.
 - [DeepSeek host-executed tool loop](https://iso-topology.mintlify.site/examples/deepseek-tool-loop.md): Keep tool execution in the host and return its results to the model.
+- [DuckDB analytics ecosystem diagram](https://iso-topology.mintlify.site/examples/duckdb-analytics-ecosystem.md): An editable isometric DuckDB architecture example with readable component labels, grouped services and orthogonal connections.
 - [DuckDB: files to an analysis result](https://iso-topology.mintlify.site/examples/duckdb-file-analysis.md): An editable file-analysis architecture with CSV, Parquet, an embedded DuckDB engine and output consumers. Adapt the inputs and hand the source to your agent.
 - [DuckDB analytical workbench](https://iso-topology.mintlify.site/examples/duckdb-workbench.md): Read local files and object storage in one Python process.
 - [E2B code execution lab](https://iso-topology.mintlify.site/examples/e2b-code-lab.md): Run agent code inside a sandbox and collect results.

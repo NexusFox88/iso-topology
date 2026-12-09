@@ -38,8 +38,10 @@ For a pinned build, check out a tested tag or commit before building.
 
 The `runtime` group contains the agent and memory tiles. Other groups use
 container layouts for models, retrieval and tools. The `heroBlue` and `trayHero`
-presets distinguish the runtime from supporting components. Some connectors use
-explicit waypoints; changing group placement may require updating those routes.
+presets distinguish the runtime from supporting components. The layout uses two
+columns with larger node faces and 26-unit base text. Connections retain
+isometric orthogonal routing; selected side anchors separate the tool, retrieval
+and observability attachments. Review those attachments when moving groups.
 
 ## Adapt it to your system
 
@@ -56,7 +58,7 @@ Open the local Studio URL printed by the command. Parseable source edits automat
 2. Remove model providers you do not use from the `models` group.
 3. Rename retrieval and tool tiles to match your application boundaries.
 4. Change the `heroBlue` preset to adjust runtime styling, then re-render.
-5. Inspect labels and explicit routes after each structural edit.
+5. Inspect labels and orthogonal routes after each structural edit.
 
 ## Validate and publish
 
@@ -75,9 +77,14 @@ resvg --width 1400 out-custom/topology.svg out-custom/topology.png
 
 See the [export guide](../getting-started/05-publishing.md) for rasterizer setup and output formats.
 
-The dense LangSmith group in this sample has a caption close to its tracing and
-evaluation tiles. At small display sizes these can be hard to distinguish; use a
-larger image or simplify that group before embedding it in a narrow document.
+The illustration is designed for a full-width documentation column. Labels were
+reviewed at approximately 900px width, with 320px, 576px and 1600px exports also
+inspected. A 320px thumbnail communicates the overall structure; open the SVG
+to read every component. Larger authored text does not guarantee legibility at
+arbitrarily small embedding sizes.
+
+For the same approach in a light, textured style, see the
+[DuckDB analytics ecosystem](duckdb-analytics-ecosystem.md).
 
 ## Continue
 

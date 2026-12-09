@@ -144,6 +144,7 @@
                 "group": "More examples & sources",
                 "pages": [
                   "examples/langchain-agent-architecture",
+                  "examples/duckdb-analytics-ecosystem",
                   "examples/layered-platform",
                   "guides/scene-design",
                   "agent/SAMPLES"

@@ -5,92 +5,132 @@
   </picture>
 </div>
 
-<h1 align="center">Architecture diagrams you can keep editing.</h1>
+<h1 align="center">Your architecture. In perspective.</h1>
 
-<p align="center">Turn a system description into an isometric diagram.<br>Refine it with your agent or in Studio, then keep the project with your code.</p>
+<p align="center">Describe the system. See it in 2.5D. Keep it evolving.<br>Create and refine architecture diagrams with your coding agent, then take the controls in local Studio.</p>
+
+<p align="center"><strong>Open source · CLI + MCP · Local Studio · Editable source + SVG</strong></p>
 
 <p align="center">
-  <a href="#let-your-agent-install-and-draw"><strong>Draw your first diagram</strong></a> ·
-  <a href="https://iso-topology.mintlify.site/getting-started/01-install">Install</a> ·
-  <a href="https://iso-topology.mintlify.site/gallery">Examples</a> ·
+  <a href="#let-your-agent-draw"><strong>Draw your first diagram</strong></a> ·
+  <a href="#install-it-yourself">Manual install</a> ·
+  <a href="https://iso-topology.mintlify.site/gallery">Gallery</a> ·
+  <a href="https://iso-topology.mintlify.site/">Documentation</a> ·
   <a href="README.zh-CN.md">简体中文</a>
 </p>
 
-[![ClickHouse analytics architecture, rendered from editable YAML](docs/assets/clickhouse-hub.svg)](samples/topology/clickhouse-hub/input.yaml)
+[![A 2.5D knowledge-system architecture with horizontal labels for document ingestion and live retrieval](docs/assets/articles/mermaid-isometric/02-rag-hero.svg)](docs/assets/articles/mermaid-isometric/02-rag.svg)
 
-<p align="center"><sub>ClickHouse analytics · Rendered by iso-topology · <a href="samples/topology/clickhouse-hub/input.yaml">Complete source</a></sub></p>
+<p align="center"><sub>Document ingestion + live retrieval · An authored example with an editorial frame<br><a href="docs/assets/articles/mermaid-isometric/02-rag.svg">View rendered SVG</a> · <a href="docs/assets/articles/mermaid-isometric/02-rag.yaml">Explore the source</a></sub></p>
 
-**iso-topology turns D2, YAML and JSON into editable 2.5D architecture diagrams.** Use it for a README, a design review or a walkthrough of how your system works. It runs locally, with a CLI, MCP tools for coding agents, a browser-based Studio editor and a Go library.
+**iso-topology is an open-source tool for creating, checking and editing 2.5D isometric architecture diagrams.** Turn a system description into a diagram for your README, a design review or a teammate's first day. Keep the source and layout in an editable project, ready for the next change.
 
-- **Explain the structure.** Show services, groups and replicas in isometric or top-down views.
-- **Make the next change.** Add a queue with your agent, move a node in Studio, and continue from the saved project.
-- **Keep it in Git.** Review the source alongside your code and export SVG for your docs.
+Your agent authors the diagram. The local engine renders it. You can refine it through conversation or open Studio to adjust it yourself.
 
-## Let your agent install and draw
+<a id="let-your-agent-install-and-draw"></a>
 
-Open your coding agent in a local project folder. It needs terminal and file access. Send this request, replacing the system with your own:
+## Let your agent draw
+
+Open your coding agent in a local project folder and paste this. It needs terminal and file access; you do not need to write diagram source.
 
 ```text
 Install iso-topology using the official guide:
 https://iso-topology.mintlify.site/getting-started/01-install
 
-Draw a document Q&A system: document import, chunking and indexing;
-then retrieval and an answer with citations for each user question.
-Inspect the diagram and save an SVG plus an editable .isotopo.json
-project in this folder. Give me links to both files.
+Draw a 2.5D architecture diagram of a background-job system:
+a client calls an API; the API uses Redis and Postgres and sends jobs
+to a worker; the worker writes results to Postgres.
+Inspect the result and tell me about any remaining layout warnings.
+Save an SVG and an editable .isotopo.json project in this folder.
+Give me links to both, plus the command to open the project in Studio.
 ```
 
-Open the returned SVG to see the diagram. Keep the project for your next edit. Your agent can use the CLI directly; [MCP setup](https://iso-topology.mintlify.site/agent/clients) is available for clients that support it.
+**Open the SVG. Keep the project.** Replace the system description with your own. Your agent can use the CLI directly or connect through local MCP; the renderer needs no separate model API key.
 
-[Step-by-step quickstart](https://iso-topology.mintlify.site/quickstart) · [Agent installation instructions](llms-install.md)
+[Quickstart](https://iso-topology.mintlify.site/quickstart) · [Connect your agent](https://iso-topology.mintlify.site/agent/clients) · [Agent-readable installation guide](llms-install.md)
 
-<a id="the-last-mile-in-studio"></a>
+### Install it yourself
 
-## Keep refining the same project
-
-Continue in the same chat:
-
-> Add an answer cache. Show where cache hits bypass retrieval, and keep the existing components.
-
-Then open the saved project in Studio:
-
-```bash
-isotopo studio path/to/project.isotopo.json
-```
-
-This command assumes native or global npm installation. If your agent used npx, use the full launch command it returns, or follow manual installation below.
-
-![Studio with a diagram, editable source, and local save status](docs/assets/studio.png)
-
-Open the local URL printed in your terminal. Move nodes, rename components and adjust connections. Wait for the save confirmation, then ask your agent to read the saved project before making another change. Export a fresh SVG when you are ready to share it.
-
-[Studio guide](https://iso-topology.mintlify.site/guides/studio) · [Keep manual placement](https://iso-topology.mintlify.site/guides/preserve-diagram-layout) · [Try adding a queue](https://iso-topology.mintlify.site/articles/edit-architecture-diagrams-with-ai)
-
-## Install and connect manually
-
-Already have Node 20+ and system tar? Install the latest version in your terminal:
+With Node.js 20+ and system `tar`, run this in your terminal:
 
 ```bash
 npm install -g @nexusfox88/iso-topology@latest
 isotopo doctor
 ```
 
-Then use the `isotopo` commands on this page. Without a global installation, open the agent’s project with `npx --yes --package=@nexusfox88/iso-topology@latest isotopo studio path/to/project.isotopo.json`. Without Node, choose the native installation below.
+Then send the drawing request above to your agent. Without Node, use the [native installer for macOS, Linux or Windows](https://iso-topology.mintlify.site/getting-started/01-install). For local stdio MCP settings, the portable command is `npx --yes @nexusfox88/iso-topology@latest`; see [client configuration](https://iso-topology.mintlify.site/agent/clients).
 
-[Install the native CLI](https://iso-topology.mintlify.site/getting-started/01-install) on macOS, Linux or Windows, then run:
+## The second edit is part of the workflow
+
+The first diagram starts the conversation. Continue from the saved project:
+
+> Add a queue between the API and worker. Keep the existing node IDs and positions, save the revised SVG and project, and explain what changed.
+
+[![Before and after adding a queue, retaining the original five node positions](docs/assets/articles/queue-edit/comparison.png)](docs/assets/articles/queue-edit/comparison.png)
+
+This checked example starts with space reserved for the queue. The edit adds one node and replaces one connection with two. All five original positions stay unchanged; reopening the saved project reproduces the SVG. The report retains one route-clearance warning. It is a reproducible edit, not a promise that every insertion fits without rearranging.
+
+[Before project](docs/assets/articles/queue-edit/before.isotopo.json) · [After project](docs/assets/articles/queue-edit/after.isotopo.json) · [Source diff](docs/assets/articles/queue-edit/change.diff) · [Verification](docs/assets/articles/queue-edit/verification.json) · [Reproduce it](https://iso-topology.mintlify.site/articles/edit-architecture-diagrams-with-ai)
+
+<a id="the-last-mile-in-studio"></a>
+
+## Take the controls when the details matter
+
+Open your saved project in the local Studio editor:
 
 ```bash
-isotopo doctor
-isotopo studio
+isotopo studio path/to/project.isotopo.json
 ```
 
-Open the local URL printed in your terminal to edit the starter diagram. If `architecture.yaml` already exists in the current folder, Studio uses that file instead.
+With npx instead of a native or global installation:
 
-The installation guide also covers **npx** and **Go**. To connect Codex, Claude Code, Cursor or another agent, follow [client setup](https://iso-topology.mintlify.site/agent/clients).
+```bash
+npx --yes --package=@nexusfox88/iso-topology@latest isotopo studio path/to/project.isotopo.json
+```
 
-## Or start with five lines
+![Local Studio showing the canvas, view switch, inspector, source and issue controls](docs/assets/studio.png)
 
-Save as `scene.d2`:
+Move and resize nodes. Edit labels and connections. Pan the canvas and switch between isometric and top-down views. Wait for the save confirmation, then have your agent read the saved project before the next edit. Export a fresh SVG when it is ready to share.
+
+You can also run `isotopo studio` to start with the built-in diagram; if `architecture.yaml` exists in the current folder, Studio opens that file instead.
+
+[Studio guide](https://iso-topology.mintlify.site/guides/studio) · [Preserve manual placement](https://iso-topology.mintlify.site/guides/preserve-diagram-layout)
+
+## Give the system a visual structure
+
+Use layers and groups to make the boundaries visible. Use icons and a shared theme to make the components recognizable. These are maintained examples with editable sources, not mockups of future features.
+
+### An agent application, component by component
+
+[![LangChain architecture with enlarged component labels across the client, models, runtime, tools, retrieval and observability groups](docs/assets/langchain-app.svg)](docs/assets/langchain-app.svg)
+
+Follow the client into the LangGraph runtime, then out to models, tools and retrieval. LangSmith's observability group is connected by a separate dashed line. The larger node faces give every service name room to be read.
+
+[View SVG](docs/assets/langchain-app.svg) · [Editable source](samples/topology/langchain-app/input.yaml) · [Explore a lakehouse architecture](docs/assets/lakehouse-agent.svg)
+
+### A data warehouse with a different visual voice
+
+[![DuckDB data warehouse with enlarged source, ingestion, transformation, BI and AI component labels](docs/assets/duckdb-handdrawn.svg)](docs/assets/duckdb-handdrawn.svg)
+
+The DuckDB example retains paper textures and hand-drawn styling, with larger labels and distinct groups for sources, ingestion, transformation, business intelligence and AI. Themes change the presentation; the architecture remains editable.
+
+[View SVG](docs/assets/duckdb-handdrawn.svg) · [Editable source](samples/topology/duckdb-handdrawn/input.yaml) · [ClickHouse ecosystem](docs/assets/clickhouse-hub.svg) · [Style a diagram](https://iso-topology.mintlify.site/guides/styling)
+
+## Keep the diagram with the work
+
+| What you keep | What it is for |
+| --- | --- |
+| **SVG** | A diagram for READMEs, documentation and design reviews. |
+| **Editable `.isotopo.json` project** | Source and layout state for the next Agent or Studio session. |
+| **D2, YAML or JSON source** | Text you can inspect, version and review alongside code. YAML supports the full canvas-editing workflow. |
+| **Diagnostics** | Observations about the rendered diagram to guide review and further edits. They do not certify the architecture itself. |
+
+Rendering and Studio run locally. Your coding agent has its own model provider and data policy. PNG export uses an optional rasterizer; see [export options](https://iso-topology.mintlify.site/getting-started/05-publishing).
+
+<details>
+<summary><strong>Prefer diagrams as code? Start with five lines of D2.</strong></summary>
+
+Save this as `scene.d2`:
 
 ```d2
 user: User { shape: person }
@@ -100,49 +140,32 @@ user -> api: HTTPS
 api -> db: query
 ```
 
-Render it with the installed CLI:
+With the CLI installed:
 
 ```bash
 isotopo render scene.d2 ./out
 isotopo serve scene.d2
 ```
 
-The image is `out/topology.svg`. Open the local URL from `serve` to edit the source and preview changes. D2 is compact for relationships; use YAML for the full canvas-editing workflow.
+Open `out/topology.svg`, or the local URL printed by `serve` to edit the source and preview changes. These services describe the drawing; they are not installation dependencies.
 
-[Choose a format](https://iso-topology.mintlify.site/guides/choose-format) · [Publish to a README](https://iso-topology.mintlify.site/getting-started/05-publishing)
+[Choose a format](https://iso-topology.mintlify.site/guides/choose-format)
 
-## One engine, different visual languages
+</details>
 
-<table>
-  <tr>
-    <td width="50%"><a href="samples/topology/duckdb-handdrawn/input.yaml"><img src="docs/assets/duckdb-handdrawn.svg" alt="DuckDB architecture with paper textures and hand-drawn styling"></a></td>
-    <td width="50%"><a href="samples/topology/lakehouse-agent/input.yaml"><img src="docs/assets/lakehouse-agent.svg" alt="Lakehouse and AI agent architecture with layered groups"></a></td>
-  </tr>
-  <tr>
-    <td><strong>DuckDB · Paper & ink</strong><br><a href="samples/topology/duckdb-handdrawn/input.yaml">Explore the source →</a></td>
-    <td><strong>Lakehouse · Layers & systems</strong><br><a href="samples/topology/lakehouse-agent/input.yaml">Explore the source →</a></td>
-  </tr>
-</table>
+## Build it into your workflow
 
-Use groups and layers to explain ownership, icons to identify services, and a shared theme to keep the diagram consistent. Switch to a top-down view for dense connections.
-
-[Explore the gallery](https://iso-topology.mintlify.site/gallery) · [Style a diagram](https://iso-topology.mintlify.site/guides/styling) · [Export SVG, PNG or PDF](https://iso-topology.mintlify.site/getting-started/05-publishing)
-
-## Build with it
-
-| You want to… | Start here |
+| Workflow | Entry point |
 | --- | --- |
-| Integrate rendering or editing | [Go API](https://iso-topology.mintlify.site/reference/api) · [Go reference](https://pkg.go.dev/github.com/NexusFox88/iso-topology) |
-| Automate a diagram pipeline | [CLI reference](https://iso-topology.mintlify.site/reference/cli) |
-| Connect an agent | [MCP reference](https://iso-topology.mintlify.site/agent/MCP) · [Agent skills](skills/README.md) · [MCP listing on Glama](https://glama.ai/mcp/servers/NexusFox88/iso-topology) |
-| Learn the scene format | [YAML reference](https://iso-topology.mintlify.site/reference/dsl-yaml) · [Recipes](https://iso-topology.mintlify.site/agent/RECIPES) |
+| Give a coding agent diagram tools | [Client setup](https://iso-topology.mintlify.site/agent/clients) · [MCP reference](https://iso-topology.mintlify.site/agent/MCP) · [Agent skills](skills/README.md) |
+| Render diagrams from scripts | [CLI reference](https://iso-topology.mintlify.site/reference/cli) |
+| Embed rendering and editing in Go | [Go API](https://iso-topology.mintlify.site/reference/api) · [Package reference](https://pkg.go.dev/github.com/NexusFox88/iso-topology) |
+| Author the full scene | [YAML reference](https://iso-topology.mintlify.site/reference/dsl-yaml) · [Agent recipes](https://iso-topology.mintlify.site/agent/RECIPES) |
 
-## Contribute
+## Build with us
 
-Issues, reproducible scenes, and pull requests are welcome. Include the source,
-expected result, and a screenshot when reporting a visual problem. Run
-`go test ./...` before submitting code; golden SVG fixtures detect rendering changes.
+Bring a real system, a reproducible scene or a visual problem worth solving. For a rendering issue, include the source, expected result and a screenshot.
 
-[Development guide](CONTRIBUTING.md) · [Test coverage](development/testing.md#public-statement-coverage) · [Report an issue](https://github.com/NexusFox88/iso-topology/issues) · [Documentation](https://iso-topology.mintlify.site/)
+[Contributing](CONTRIBUTING.md) · [Architecture](development/architecture.md) · [Testing](development/testing.md) · [Report an issue](https://github.com/NexusFox88/iso-topology/issues)
 
 Apache-2.0 · [License](LICENSE). Third-party assets and brand marks retain their applicable terms.
