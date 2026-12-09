@@ -5,90 +5,130 @@
   </picture>
 </div>
 
-<h1 align="center">架构变了，图也能接着改。</h1>
+<h1 align="center">让架构看得清，也改得动。</h1>
 
-<p align="center">把系统描述变成有层次的架构图。<br>让 Agent 继续修改，或在 Studio 亲手调整，把项目和代码一起留下。</p>
+<p align="center">描述你的系统，看到 2.5D 架构图，继续把它完善。<br>让 Coding Agent 起稿和修改，也能随时在本地 Studio 接手。</p>
+
+<p align="center"><strong>开源 · CLI + MCP · 本地 Studio · 可编辑图源 + SVG</strong></p>
 
 <p align="center">
-  <a href="#让-agent-安装并出图"><strong>画第一张图</strong></a> ·
-  <a href="https://iso-topology.mintlify.site/zh/getting-started/01-install">安装</a> ·
-  <a href="https://iso-topology.mintlify.site/gallery">示例</a> ·
+  <a href="#让-agent-画第一张图"><strong>画第一张图</strong></a> ·
+  <a href="#手动安装">手动安装</a> ·
+  <a href="https://iso-topology.mintlify.site/gallery">作品示例</a> ·
+  <a href="https://iso-topology.mintlify.site/zh/index">文档</a> ·
   <a href="README.md">English</a>
 </p>
 
-[![从可编辑 YAML 渲染的 ClickHouse 分析架构](docs/assets/clickhouse-hub.svg)](samples/topology/clickhouse-hub/input.yaml)
+[![用横向标签清晰标出文档摄取与实时检索路径的 2.5D 知识系统架构](docs/assets/articles/mermaid-isometric/02-rag-hero.svg)](docs/assets/articles/mermaid-isometric/02-rag.svg)
 
-<p align="center"><sub>ClickHouse 分析架构 · 由 iso-topology 渲染 · <a href="samples/topology/clickhouse-hub/input.yaml">完整源码</a></sub></p>
+<p align="center"><sub>文档摄取 + 实时检索 · 已编写的样例，配有文章展示排版<br><a href="docs/assets/articles/mermaid-isometric/02-rag.svg">查看渲染的 SVG</a> · <a href="docs/assets/articles/mermaid-isometric/02-rag.yaml">查看图源</a></sub></p>
 
-**iso-topology 把 D2、YAML 和 JSON 转成可编辑的 2.5D 架构图。** 用它为 README 配图、讨论设计方案，或向同事讲清系统如何工作。工具在本地运行，提供 CLI、供 Coding Agent 调用的 MCP 工具、浏览器中的 Studio 编辑器，以及 Go 库。
+**iso-topology 是用于创建、检查和持续编辑 2.5D 等距架构图的开源工具。** 把系统描述变成一张图，用于 README、设计评审，或帮助新同事理解项目。把图源和布局保存在可编辑项目里，留给下一次变化。
 
-- **讲清结构。** 用等距或俯视视图展示服务、分组和多个实例。
-- **接着修改。** 让 Agent 增加队列，在 Studio 移动节点，再从保存的项目继续。
-- **随代码维护。** 把图源放进 Git 一起评审，导出 SVG 放进文档。
+Agent 编写图源，本地引擎负责渲染。你可以继续对话修改，也可以打开 Studio 亲手调整。
 
-## 让 Agent 安装并出图
+<a id="让-agent-安装并出图"></a>
 
-在本地项目文件夹中打开 Coding Agent。它需要能运行命令、读写文件。把下面这段发给它，也可以换成你自己的系统：
+## 让 Agent 画第一张图
+
+在本地项目文件夹中打开 Coding Agent，把下面这段发给它。Agent 需要能运行命令、读写文件；你不需要编写图源。
 
 ```text
 请按官方说明安装 iso-topology：
 https://iso-topology.mintlify.site/zh/getting-started/01-install
 
-画一张知识库问答架构图：文档导入、分块、建立索引；
-用户提问后检索相关内容，生成带引用的回答。
-检查成图，把 SVG 和可编辑的 .isotopo.json 项目保存到当前文件夹，
-给我这两个文件的链接。
+画一张后台任务系统的 2.5D 架构图：客户端调用 API；
+API 使用 Redis 和 Postgres，并把任务交给 Worker；
+Worker 把结果写入 Postgres。
+检查成图，说明仍然存在的布局警告。
+把 SVG 和可编辑的 .isotopo.json 项目保存到当前文件夹，
+给我这两个文件的链接，以及在 Studio 打开项目的命令。
 ```
 
-打开返回的 SVG 查看结果，保留项目供下一次修改。Agent 可以直接调用 CLI；支持 MCP 的客户端也可以按[接入说明](https://iso-topology.mintlify.site/zh/guides/agent-clients)配置工具。
+**打开 SVG 看结果，保留项目接着改。** 把系统描述换成你自己的即可。Agent 可以直接调用 CLI，也可以通过本地 MCP 接入；渲染器不需要额外的模型 API Key。
 
-[完整快速开始](https://iso-topology.mintlify.site/zh/quickstart)
+[快速开始](https://iso-topology.mintlify.site/zh/quickstart) · [连接 Agent](https://iso-topology.mintlify.site/zh/guides/agent-clients) · [供 Agent 阅读的安装指引](llms-install.md)
 
-<a id="在-studio-完成最后的调整"></a>
+### 手动安装
 
-## 在同一个项目上继续改
-
-在同一段对话里接着说：
-
-> 加一个回答缓存，画清楚缓存命中时如何跳过检索，保留已有组件。
-
-接着在 Studio 打开保存的项目：
-
-```bash
-isotopo studio path/to/project.isotopo.json
-```
-
-此命令适用于原生或 npm 全局安装；若 Agent 使用 npx，请使用它返回的完整启动命令，或参照下方手动安装。
-
-![Studio 中的架构图、可编辑源码和本地保存状态](docs/assets/studio.png)
-
-打开终端打印的本地 URL。移动节点、修改名称、调整连线，等待保存确认。让 Agent 接手时，先请它读取刚保存的项目；准备分享时，再导出最新的 SVG。
-
-[Studio 使用指南](https://iso-topology.mintlify.site/zh/guides/studio) · [保留手动布局（英文）](https://iso-topology.mintlify.site/guides/preserve-diagram-layout) · [试着增加队列（英文）](https://iso-topology.mintlify.site/articles/edit-architecture-diagrams-with-ai)
-
-## 手动安装与接入
-
-已有 Node 20+ 和系统 tar？在终端安装最新版本：
+已有 Node.js 20+ 和系统 `tar` 时，在终端运行：
 
 ```bash
 npm install -g @nexusfox88/iso-topology@latest
 isotopo doctor
 ```
 
-之后可直接运行本文的 `isotopo` 命令。不想全局安装时，使用 `npx --yes --package=@nexusfox88/iso-topology@latest isotopo studio path/to/project.isotopo.json` 打开 Agent 保存的项目。没有 Node 时选择下面的原生安装。
+然后把上面的画图需求发给 Agent。没有 Node 时，使用 [macOS、Linux 或 Windows 原生安装方式](https://iso-topology.mintlify.site/zh/getting-started/01-install)。本地 stdio MCP 的通用启动命令为 `npx --yes @nexusfox88/iso-topology@latest`；具体配置见 [Agent 接入说明](https://iso-topology.mintlify.site/zh/guides/agent-clients)。
 
-在 macOS、Linux 或 Windows 上[安装原生 CLI](https://iso-topology.mintlify.site/zh/getting-started/01-install)，然后运行：
+## 第一张图之后，继续推进设计
+
+让 Agent 读取保存的项目，再接着说：
+
+> 在 API 和 Worker 之间加一个队列。保留已有节点的 ID 和位置，保存修改后的 SVG 和项目，说明这次改了什么。
+
+[![添加队列前后的对照，原有五个节点保持原位置](docs/assets/articles/queue-edit/comparison.png)](docs/assets/articles/queue-edit/comparison.png)
+
+这个可复现案例的起始布局为队列预留了空间。修改增加一个节点，把一条连线替换为两条；原有五个节点的位置不变，重新打开项目可以生成相同 SVG。报告仍保留一条布线净空警告。这是一次经过验证的编辑，不代表任意插入都无需重新安排布局。
+
+[修改前项目](docs/assets/articles/queue-edit/before.isotopo.json) · [修改后项目](docs/assets/articles/queue-edit/after.isotopo.json) · [图源差异](docs/assets/articles/queue-edit/change.diff) · [验证记录](docs/assets/articles/queue-edit/verification.json) · [复现方法](https://iso-topology.mintlify.site/articles/edit-architecture-diagrams-with-ai)
+
+<a id="在-studio-完成最后的调整"></a>
+
+## 需要精调时，亲手接管画布
+
+在本地 Studio 中打开保存的项目：
 
 ```bash
-isotopo doctor
-isotopo studio
+isotopo studio path/to/project.isotopo.json
 ```
 
-打开终端打印的本地 URL，开始编辑入门示例。如果当前文件夹已有 `architecture.yaml`，Studio 会使用这个文件。
+如果使用 npx，而非原生或 npm 全局安装：
 
-安装指南也提供 **npx** 和 **Go** 安装方式。连接 Codex、Claude Code、Cursor 等 Agent 时，按[客户端接入说明](https://iso-topology.mintlify.site/zh/guides/agent-clients)操作。
+```bash
+npx --yes --package=@nexusfox88/iso-topology@latest isotopo studio path/to/project.isotopo.json
+```
 
-## 也可以从五行代码开始
+![本地 Studio 的画布、视角切换、属性面板、图源和问题检查入口](docs/assets/studio.png)
+
+移动节点、调整尺寸、修改标签和连线。拖动画布，在等距与俯视视角之间切换。等待保存确认，再让 Agent 读取最新项目继续修改。准备分享时，导出新的 SVG。
+
+也可以直接运行 `isotopo studio`，从内置图开始；如果当前目录已有 `architecture.yaml`，Studio 会打开该文件。
+
+[Studio 使用指南](https://iso-topology.mintlify.site/guides/studio) · [保留手动布局](https://iso-topology.mintlify.site/guides/preserve-diagram-layout)
+
+## 让视觉结构解释系统结构
+
+用层级和分组表达边界，用图标和统一主题识别组件。以下均为有可编辑图源的现有样例。
+
+### 逐个看清 Agent 应用的组成
+
+[![放大组件标签的 LangChain 架构，包含客户端、模型、运行时、工具、检索和可观测性分组](docs/assets/langchain-app.svg)](docs/assets/langchain-app.svg)
+
+从客户端进入 LangGraph 运行时，再连接模型、工具和检索。LangSmith 的可观测性分组通过单独的虚线相连。更大的节点表面为每个服务名称留出了阅读空间。
+
+[查看 SVG](docs/assets/langchain-app.svg) · [可编辑图源](samples/topology/langchain-app/input.yaml) · [查看湖仓架构](docs/assets/lakehouse-agent.svg)
+
+### 同样可编辑，另一种视觉表达
+
+[![重新绘制并放大标签的 DuckDB 数据仓库架构，保留数据源、摄取、转换、BI 和 AI 分组](docs/assets/duckdb-handdrawn.svg)](docs/assets/duckdb-handdrawn.svg)
+
+DuckDB 样例保留纸张纹理和手绘风格，用更大的标签和清晰分组展示数据来源、摄取、转换、商业智能与 AI。主题改变表达方式，架构仍然可以继续编辑。
+
+[查看 SVG](docs/assets/duckdb-handdrawn.svg) · [可编辑图源](samples/topology/duckdb-handdrawn/input.yaml) · [ClickHouse 分析生态](docs/assets/clickhouse-hub.svg) · [调整图的风格](https://iso-topology.mintlify.site/guides/styling)
+
+## 把架构图留在工作流里
+
+| 保留下来的内容 | 用途 |
+| --- | --- |
+| **SVG** | 放进 README、文档和设计评审。 |
+| **可编辑的 `.isotopo.json` 项目** | 保存图源与布局状态，交给下一次 Agent 或 Studio 会话。 |
+| **D2、YAML 或 JSON 图源** | 与代码一起检查、版本管理和评审；完整画布编辑流程使用 YAML。 |
+| **诊断结果** | 根据渲染结果辅助检查和修改，不代表对架构设计本身的正确性认证。 |
+
+渲染与 Studio 在本地运行。Coding Agent 使用自己的模型服务和数据策略。PNG 导出需要可选的栅格化工具，详见[导出说明](https://iso-topology.mintlify.site/getting-started/05-publishing)。
+
+<details>
+<summary><strong>更喜欢直接写图源？从五行 D2 开始。</strong></summary>
 
 保存为 `scene.d2`：
 
@@ -100,50 +140,32 @@ user -> api: HTTPS
 api -> db: query
 ```
 
-用已安装的 CLI 渲染：
+安装 CLI 后运行：
 
 ```bash
 isotopo render scene.d2 ./out
 isotopo serve scene.d2
 ```
 
-图片位于 `out/topology.svg`。打开 `serve` 打印的本地 URL，可以编辑源码并预览修改。D2 适合简洁地描述关系；需要完整画布编辑时，使用 YAML。
+打开 `out/topology.svg`，或打开 `serve` 打印的本地 URL 编辑图源并预览。这些服务是图中的内容，不是安装依赖。
 
-[格式与布局](https://iso-topology.mintlify.site/zh/guides/build) · [发布到 README（英文）](https://iso-topology.mintlify.site/getting-started/05-publishing)
+[选择图源格式](https://iso-topology.mintlify.site/guides/choose-format)
 
-## 一套引擎，多种视觉表达
+</details>
 
-<table>
-  <tr>
-    <td width="50%"><a href="samples/topology/duckdb-handdrawn/input.yaml"><img src="docs/assets/duckdb-handdrawn.svg" alt="纸张质感与手绘风格的 DuckDB 架构"></a></td>
-    <td width="50%"><a href="samples/topology/lakehouse-agent/input.yaml"><img src="docs/assets/lakehouse-agent.svg" alt="以分层分组表达的湖仓与 AI Agent 架构"></a></td>
-  </tr>
-  <tr>
-    <td><strong>DuckDB · 纸与墨</strong><br><a href="samples/topology/duckdb-handdrawn/input.yaml">查看源码 →</a></td>
-    <td><strong>Lakehouse · 层次与系统</strong><br><a href="samples/topology/lakehouse-agent/input.yaml">查看源码 →</a></td>
-  </tr>
-</table>
+## 接入你的工程流程
 
-用分组和层次讲清归属，用图标标识服务，用统一主题保持风格。连线密集时，可以切换为俯视图。
-
-[浏览图库（英文）](https://iso-topology.mintlify.site/gallery) · [构图与样式](https://iso-topology.mintlify.site/zh/guides/build) · [导出 SVG、PNG 或 PDF（英文）](https://iso-topology.mintlify.site/getting-started/05-publishing)
-
-## 接入你的工作流
-
-| 你的任务 | 从这里开始 |
+| 工作方式 | 入口 |
 | --- | --- |
-| 在应用中嵌入渲染与编辑 | [Go API](https://iso-topology.mintlify.site/reference/api) · [Go Reference](https://pkg.go.dev/github.com/NexusFox88/iso-topology) |
-| 自动化生成架构图 | [CLI 参考](https://iso-topology.mintlify.site/reference/cli) |
-| 连接 Agent | [MCP 参考](https://iso-topology.mintlify.site/agent/MCP) · [Agent Skills](skills/README.md) · [Glama 工具目录](https://glama.ai/mcp/servers/NexusFox88/iso-topology) |
-| 掌握场景格式 | [YAML 参考](https://iso-topology.mintlify.site/reference/dsl-yaml) · [Recipes](https://iso-topology.mintlify.site/agent/RECIPES) |
+| 给 Coding Agent 配置画图工具 | [客户端接入](https://iso-topology.mintlify.site/zh/guides/agent-clients) · [MCP 参考](https://iso-topology.mintlify.site/agent/MCP) · [Agent Skills](skills/README.md) |
+| 在脚本中自动出图 | [CLI 参考](https://iso-topology.mintlify.site/reference/cli) |
+| 在 Go 中集成渲染与编辑 | [Go API](https://iso-topology.mintlify.site/reference/api) · [包参考](https://pkg.go.dev/github.com/NexusFox88/iso-topology) |
+| 编写完整场景 | [YAML 参考](https://iso-topology.mintlify.site/reference/dsl-yaml) · [Agent 配方](https://iso-topology.mintlify.site/agent/RECIPES) |
 
-上表中的深入参考目前为英文。
+## 一起打磨它
 
-## 参与项目
+带来一个真实系统、一份可复现的图源，或一个值得解决的视觉问题。反馈渲染问题时，请附上图源、预期效果和截图。
 
-欢迎提交问题、可复现的场景和 Pull Request。报告视觉问题时，请附上源码、预期结果和截图。
-提交代码前运行 `go test ./...`；Golden SVG 样例用于检测渲染变化。
+[贡献指南](CONTRIBUTING.md) · [工程架构](development/architecture.md) · [测试说明](development/testing.md) · [报告问题](https://github.com/NexusFox88/iso-topology/issues)
 
-[开发指南](CONTRIBUTING.md) · [测试覆盖率](development/testing.md#public-statement-coverage) · [报告问题](https://github.com/NexusFox88/iso-topology/issues) · [中文文档](https://iso-topology.mintlify.site/zh)
-
-Apache-2.0 · [许可证](LICENSE)。第三方素材与品牌标识遵守各自适用条款。
+Apache-2.0 · [许可证](LICENSE)。第三方素材与品牌标识保留各自适用条款。

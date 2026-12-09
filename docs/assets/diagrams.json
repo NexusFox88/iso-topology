@@ -47,10 +47,10 @@
   },
   {
     "source": "samples/topology/duckdb-handdrawn/input.yaml",
-    "source_sha256": "39dd81da0da259bf60bfa65e8a711356898e536b73c6c3f183223d74b3608680",
+    "source_sha256": "15a284065da151817067e6cfad56694d285518d5e37850a73ae2488d0c454b75",
     "files_sha256": {
-      "docs/assets/duckdb-handdrawn.png": "4fcd9645076764ac62a756e66d6b39ed5abdaff9171e1c8fa47c12034053c729",
-      "docs/assets/duckdb-handdrawn.svg": "56a7c02fe6afecb85e1b71aca26a9160bbe1cc0bb34e5f44adb0fc9a4d247fbd"
+      "docs/assets/duckdb-handdrawn.png": "9de9fc4b82cd09310a013e0bceb1a780284f752a0dcc27f3a09f51a8dccb36f7",
+      "docs/assets/duckdb-handdrawn.svg": "aeab52e717132c92e4e2512a343236dc08e62f97587cde18708013ab36240cdf"
     },
     "connectors": 5
   },
@@ -65,11 +65,11 @@
   },
   {
     "source": "samples/topology/langchain-app/input.yaml",
-    "source_sha256": "2b64095fc9e7cb61afb906ac729b95ee2cafa19e5fbf425448b1d79197147ef9",
+    "source_sha256": "0013bd26d0b2f02282e3370f1145bda17c4d08fbd1eb314c95150c7a051f9453",
     "files_sha256": {
-      "docs/assets/examples/langchain-app.png": "fb232f7c1bc95e87f702ed5c94040834838a4a29c4e58dfd57d9af2448f1ccbb",
-      "docs/assets/langchain-app.png": "fb232f7c1bc95e87f702ed5c94040834838a4a29c4e58dfd57d9af2448f1ccbb",
-      "docs/assets/langchain-app.svg": "f2f6956e5668150200f78cd8898b55d0abd7c7c7078ff6d08b3b1fd3b52b641a"
+      "docs/assets/examples/langchain-app.png": "32cabb68e4f81a0310329c56dae49855a140b4012d25a13b23c2465912733b69",
+      "docs/assets/langchain-app.png": "32cabb68e4f81a0310329c56dae49855a140b4012d25a13b23c2465912733b69",
+      "docs/assets/langchain-app.svg": "8a15bedd76a61b87379cd7dc630b235dbe9394304bd01589a98cfdef63e81f15"
     },
     "connectors": 5
   },

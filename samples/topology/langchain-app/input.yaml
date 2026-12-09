@@ -1,8 +1,8 @@
 # langchain-app: maintained architecture example with matte materials.
 # Relationships, geometry and authored routing constraints remain explicit.
-canvas: {background: "#070B12", grid: "", padding: 80}
+canvas: {aspectRatio: -1,background: "#070B12", grid: "", padding: 80}
 theme:
-  text: {family: "ui-monospace, 'JetBrains Mono', SFMono-Regular, Menlo, monospace", size: 10, weight: "500", color: "#9AA4B4"}
+  text: {family: "Source Sans Pro", size: 26, weight: "600", color: "#9AA4B4"}
   presets:
     heroBlue:
       stroke: {color: "#6FA8E0", width: 1.6}
@@ -34,7 +34,7 @@ theme:
       faces:
         top: {fill: {"kind": "solid", "color": "#0D131D"}}
       effects: {cornerRadius: 12, faceSplit: true, opacity: 0.6}
-      text: {color: "#7E93B8"}
+      text: {color: "#C5D8F1", size: 28}
     trayHero:
       stroke: {color: "#5E8FD0", width: 1.5}
       palette: {left: "#080E18", right: "#0C1422"}
@@ -48,84 +48,84 @@ nodes:
     parts:
       # ============ Title ============
       - id: title
-        offset: {wx: -380, wy: -138}
+        offset: {wx: 130, wy: -390}
         shape: iso_text
-        geom: {w: 540, d: 26, h: 4}
+        geom: {w: 40, d: 4, h: 1}
         label: "LangChain — Agent Application Architecture"
         style:
           palette: {top: "#070B12"}
-          text: {orient: screen, size: 19, weight: "600", color: "#8FBEEF"}
+          text: {orient: screen, size: 32, weight: "600", color: "#8FBEEF"}
       # ============ HERO: LangGraph agent runtime ============
       - id: runtime
-        geom: {d: 260}
+        offset: {wx: 440.00, wy: 440.00}
         preset: trayHero
         shape: group
         label: "LangGraph · Agent Runtime"
         layout: {mode: column, gap: 0.7}
         parts:
-          - {id: agent, preset: heroBlue, shape: rectangle, geom: {w: 196, d: 86, h: 28}, icon: "iso://si/langchain/8FBEEF", label: "LangGraph Agent"}
-          - {id: memory, preset: mem, shape: rectangle, geom: {w: 196, d: 72, h: 22}, icon: "iso://glyph/database/9DC3F0", label: "Memory · State"}
+          - {id: agent, preset: heroBlue, shape: rectangle, geom: { w: 196, d: 132, h: 28 }, icon: "iso://si/langchain/8FBEEF", label: "LangGraph Agent"}
+          - {id: memory, preset: mem, shape: rectangle, geom: { w: 196, d: 132, h: 22 }, icon: "iso://glyph/database/9DC3F0", label: "Memory · State"}
       # ============ Client (top-left) ============
       - id: client
-        offset: {wx: -311, wy: 15}
+        offset: {wx: 0.00, wy: 0.00}
         preset: tray
         shape: group
         label: "Client"
         layout: {mode: column, gap: 0.8, padding: 1.3}
         parts:
-          - {id: chatui, preset: chip, shape: rectangle, geom: {w: 104, d: 66, h: 18}, icon: "iso://glyph/chat/light", label: "Chat UI"}
-          - {id: api, preset: chip, shape: rectangle, geom: {w: 104, d: 66, h: 18}, icon: "iso://si/fastapi/light", label: "API · FastAPI"}
+          - {id: chatui, preset: chip, shape: rectangle, geom: { w: 160, d: 132, h: 18 }, icon: "iso://glyph/chat/light", label: "Chat UI"}
+          - {id: api, preset: chip, shape: rectangle, geom: { w: 160, d: 132, h: 18 }, icon: "iso://si/fastapi/light", label: "API · FastAPI"}
       # ============ Models (top-right) ============
       - id: models
-        offset: {wx: 7, wy: -425}
+        offset: {wx: 445.28, wy: -445.28}
         preset: tray
         shape: group
         label: "Models"
         layout: {mode: grid, cols: 2, gap: 0.7, padding: 1.2}
         parts:
-          - {id: openai, preset: chip, shape: rectangle, geom: {w: 96, d: 64, h: 18}, icon: "iso://si/openai/light", label: "OpenAI"}
-          - {id: claude, preset: chip, shape: rectangle, geom: {w: 96, d: 64, h: 18}, icon: "iso://si/anthropic/light", label: "Anthropic"}
-          - {id: ollama, preset: chip, shape: rectangle, geom: {w: 96, d: 64, h: 18}, icon: "iso://si/ollama/light", label: "Ollama"}
-          - {id: hf, preset: chip, shape: rectangle, geom: {w: 96, d: 64, h: 18}, icon: "iso://si/huggingface/light", label: "Hugging Face"}
+          - {id: openai, preset: chip, shape: rectangle, geom: { w: 160, d: 132, h: 18 }, icon: "iso://si/openai/light", label: "OpenAI"}
+          - {id: claude, preset: chip, shape: rectangle, geom: { w: 160, d: 132, h: 18 }, icon: "iso://si/anthropic/light", label: "Anthropic"}
+          - {id: ollama, preset: chip, shape: rectangle, geom: { w: 160, d: 132, h: 18 }, icon: "iso://si/ollama/light", label: "Ollama"}
+          - {id: hf, preset: chip, shape: rectangle, geom: { w: 160, d: 132, h: 18 }, icon: "iso://si/huggingface/light", label: "Hugging Face"}
       # ============ Retrieval / RAG (bottom-left) ============
       - id: retrieval
-        offset: {wx: 69, wy: 429}
+        offset: {wx: 900.00, wy: 900.00}
         preset: tray
         shape: group
         label: "Retrieval · RAG"
         layout: {mode: grid, cols: 2, gap: 0.7, padding: 1.2}
         parts:
-          - {id: vstore, preset: chip, shape: rectangle, geom: {w: 100, d: 64, h: 18}, icon: "iso://glyph/vector/light", label: "Vector store"}
-          - {id: pgv, preset: chip, shape: rectangle, geom: {w: 100, d: 64, h: 18}, icon: "iso://si/postgresql/light", label: "pgvector"}
-          - {id: embed, preset: chip, shape: rectangle, geom: {w: 100, d: 64, h: 18}, icon: "iso://glyph/model/light", label: "Embeddings"}
-          - {id: loaders, preset: chip, shape: rectangle, geom: {w: 100, d: 64, h: 18}, icon: "iso://glyph/doc/light", label: "Loaders"}
+          - {id: vstore, preset: chip, shape: rectangle, geom: { w: 160, d: 132, h: 18 }, icon: "iso://glyph/vector/light", label: "Vector store"}
+          - {id: pgv, preset: chip, shape: rectangle, geom: { w: 160, d: 132, h: 18 }, icon: "iso://si/postgresql/light", label: "pgvector"}
+          - {id: embed, preset: chip, shape: rectangle, geom: { w: 160, d: 132, h: 18 }, icon: "iso://glyph/model/light", label: "Embeddings"}
+          - {id: loaders, preset: chip, shape: rectangle, geom: { w: 160, d: 132, h: 18 }, icon: "iso://glyph/doc/light", label: "Loaders"}
       # ============ Tools & MCP (bottom-right) ============
       - id: tools
-        offset: {wx: 422, wy: -205}
+        offset: {wx: 885.28, wy: -5.28}
         preset: tray
         shape: group
         label: "Tools · MCP"
         layout: {mode: grid, cols: 2, gap: 0.7, padding: 1.2}
         parts:
-          - {id: tool, preset: chip, shape: rectangle, geom: {w: 100, d: 64, h: 18}, icon: "iso://glyph/bolt/light", label: "Tools"}
-          - {id: mcp, preset: chip, shape: rectangle, geom: {w: 100, d: 64, h: 18}, icon: "iso://glyph/code/light", label: "MCP servers"}
-          - {id: search, preset: chip, shape: rectangle, geom: {w: 100, d: 64, h: 18}, icon: "iso://glyph/search/light", label: "Search APIs"}
-          - {id: cache, preset: chip, shape: rectangle, geom: {w: 100, d: 64, h: 18}, icon: "iso://si/redis/light", label: "Redis cache"}
+          - {id: tool, preset: chip, shape: rectangle, geom: { w: 160, d: 132, h: 18 }, icon: "iso://glyph/bolt/light", label: "Tools"}
+          - {id: mcp, preset: chip, shape: rectangle, geom: { w: 160, d: 132, h: 18 }, icon: "iso://glyph/code/light", label: "MCP servers"}
+          - {id: search, preset: chip, shape: rectangle, geom: { w: 160, d: 132, h: 18 }, icon: "iso://glyph/search/light", label: "Search APIs"}
+          - {id: cache, preset: chip, shape: rectangle, geom: { w: 160, d: 132, h: 18 }, icon: "iso://si/redis/light", label: "Redis cache"}
       # ============ LangSmith — observability (front-centre, cross-cutting) ============
       - id: langsmith
-        offset: {wx: 397, wy: 252}
+        offset: {wx: 1375.28, wy: 484.72}
         preset: tray
         shape: group
         label: "LangSmith · Observability"
-        layout: {mode: row, gap: 0.8}
+        layout: {mode: grid, cols: 2, gap: 0.8}
         parts:
-          - {id: trace, preset: chip, shape: rectangle, geom: {w: 96, d: 62, h: 18}, icon: "iso://glyph/gauge/light", label: "Tracing"}
-          - {id: eval, preset: chip, shape: rectangle, geom: {w: 96, d: 62, h: 18}, icon: "iso://glyph/graph/light", label: "Eval"}
-          - {id: mon, preset: chip, shape: rectangle, geom: {w: 96, d: 62, h: 18}, icon: "iso://glyph/chart/light", label: "Monitor"}
+          - {id: trace, preset: chip, shape: rectangle, geom: { w: 160, d: 132, h: 18 }, icon: "iso://glyph/gauge/light", label: "Tracing"}
+          - {id: eval, preset: chip, shape: rectangle, geom: { w: 160, d: 132, h: 18 }, icon: "iso://glyph/graph/light", label: "Eval"}
+          - {id: mon, preset: chip, shape: rectangle, geom: { w: 160, d: 132, h: 18 }, icon: "iso://glyph/chart/light", label: "Monitor"}
     connectors:
       - {from: client, to: runtime, routing: orthogonal, arrow: triangle, stroke: {color: "#5E9AE0", width: 2.4, gradient: {from: "#3B6FD4", to: "#8FBEEF"}}}
       - {from: runtime, to: models, routing: orthogonal, arrow: triangle, stroke: {color: "#5E9AE0", width: 2.4, gradient: {from: "#3B6FD4", to: "#8FBEEF"}}}
-      - {waypoints: [{wx: 126, wy: 266}, {wx: 123, wy: 266}, {wx: 123, wy: 573}], from: runtime, to: retrieval, routing: orthogonal, arrow: triangle, stroke: {color: "#5E9AE0", width: 2.4, gradient: {from: "#3B6FD4", to: "#8FBEEF"}}}
-      - {waypoints: [{wx: 276, wy: -126}, {wx: 596, wy: -126}, {wx: 596, wy: -94}], from: runtime, to: tools, routing: orthogonal, arrow: triangle, stroke: {color: "#5E9AE0", width: 2.4, gradient: {from: "#3B6FD4", to: "#8FBEEF"}}}
+      - {from: runtime.front, to: retrieval.back, routing: orthogonal, arrow: triangle, stroke: {color: "#5E9AE0", width: 2.4, gradient: {from: "#3B6FD4", to: "#8FBEEF"}}}
+      - {from: runtime.right, to: tools.left, routing: orthogonal, arrow: triangle, stroke: {color: "#5E9AE0", width: 2.4, gradient: {from: "#3B6FD4", to: "#8FBEEF"}}}
       # LangSmith observes the runtime (dashed control / telemetry plane)
-      - {from: langsmith, to: runtime, routing: orthogonal, arrow: none, stroke: {color: "#4E6E9E", width: 2.2, dash: "5 5"}}
+      - {from: langsmith.left, to: runtime.right, routing: orthogonal, arrow: none, stroke: {color: "#4E6E9E", width: 2.2, dash: "5 5"}}
