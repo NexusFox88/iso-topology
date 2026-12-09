@@ -71,7 +71,7 @@ observations about the drawing, not a certification of the architecture.
 
 ## Continue
 
-- [LangChain agent architecture](langchain-agent-architecture.md)
+- [LangChain agent architecture](/examples/langchain-agent-architecture)
 - [Styling and text](../guides/styling.md)
 - [Local Studio](../guides/studio.md)
 - [Export and publish](../getting-started/05-publishing.md)

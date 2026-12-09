@@ -84,7 +84,7 @@ to read every component. Larger authored text does not guarantee legibility at
 arbitrarily small embedding sizes.
 
 For the same approach in a light, textured style, see the
-[DuckDB analytics ecosystem](duckdb-analytics-ecosystem.md).
+[DuckDB analytics ecosystem](/examples/duckdb-analytics-ecosystem).
 
 ## Continue
 

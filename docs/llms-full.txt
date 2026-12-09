@@ -3157,7 +3157,7 @@ observations about the drawing, not a certification of the architecture.
 
 ## Continue
 
-- [LangChain agent architecture](langchain-agent-architecture.md)
+- [LangChain agent architecture](/examples/langchain-agent-architecture)
 - [Styling and text](../guides/styling.md)
 - [Local Studio](../guides/studio.md)
 - [Export and publish](../getting-started/05-publishing.md)
@@ -3508,7 +3508,7 @@ to read every component. Larger authored text does not guarantee legibility at
 arbitrarily small embedding sizes.
 
 For the same approach in a light, textured style, see the
-[DuckDB analytics ecosystem](duckdb-analytics-ecosystem.md).
+[DuckDB analytics ecosystem](/examples/duckdb-analytics-ecosystem).
 
 ## Continue
 
