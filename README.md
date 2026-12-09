@@ -5,11 +5,11 @@
   </picture>
 </div>
 
-<h1 align="center">Your architecture. In perspective.</h1>
+<h1 align="center">Beautiful isometric diagrams.<br>Built for agents. Built to evolve.</h1>
 
-<p align="center">Describe the system. See it in 2.5D. Keep it evolving.<br>Create and refine architecture diagrams with your coding agent, then take the controls in local Studio.</p>
+<p align="center"><strong>Editable 2.5D architecture diagrams, from your first prompt to your next change.</strong><br>Describe your system. Let your coding agent draw, inspect and revise it.<br>Keep refining through conversation, or take the controls in local Studio.</p>
 
-<p align="center"><strong>Open source · CLI + MCP · Local Studio · Editable source + SVG</strong></p>
+<p align="center"><strong>Agentic workflow · 2.5D isometric · Editable projects · Open source</strong></p>
 
 <p align="center">
   <a href="#let-your-agent-draw"><strong>Draw your first diagram</strong></a> ·
@@ -23,7 +23,7 @@
 
 <p align="center"><sub>Document ingestion + live retrieval · An authored example with an editorial frame<br><a href="docs/assets/articles/mermaid-isometric/02-rag.svg">View rendered SVG</a> · <a href="docs/assets/articles/mermaid-isometric/02-rag.yaml">Explore the source</a></sub></p>
 
-**iso-topology is an open-source tool for creating, checking and editing 2.5D isometric architecture diagrams.** Turn a system description into a diagram for your README, a design review or a teammate's first day. Keep the source and layout in an editable project, ready for the next change.
+**iso-topology is an open-source diagramming tool built for agentic workflows: create, inspect and continuously edit 2.5D isometric architecture diagrams through a local CLI, MCP server and Studio editor.** Turn a system description into a diagram for your README, a design review or a teammate's first day. Keep the source and layout in an editable project, ready for the next change.
 
 Your agent authors the diagram. The local engine renders it. You can refine it through conversation or open Studio to adjust it yourself.
 
