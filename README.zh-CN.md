@@ -5,11 +5,11 @@
   </picture>
 </div>
 
-<h1 align="center">让架构看得清，也改得动。</h1>
+<h1 align="center">让 Agent 画出漂亮的等距架构图。<br>随架构演进，持续编辑。</h1>
 
-<p align="center">描述你的系统，看到 2.5D 架构图，继续把它完善。<br>让 Coding Agent 起稿和修改，也能随时在本地 Studio 接手。</p>
+<p align="center"><strong>可编辑的 2.5D 架构图，从第一段提示词，到每一次架构变化。</strong><br>描述你的系统，让 Coding Agent 绘制、检查和修改。<br>继续对话迭代，也能随时在本地 Studio 接手微调。</p>
 
-<p align="center"><strong>开源 · CLI + MCP · 本地 Studio · 可编辑图源 + SVG</strong></p>
+<p align="center"><strong>Agent 驱动 · 2.5D 等距 · 可编辑项目 · 开源</strong></p>
 
 <p align="center">
   <a href="#让-agent-画第一张图"><strong>画第一张图</strong></a> ·
@@ -23,7 +23,7 @@
 
 <p align="center"><sub>文档摄取 + 实时检索 · 已编写的样例，配有文章展示排版<br><a href="docs/assets/articles/mermaid-isometric/02-rag.svg">查看渲染的 SVG</a> · <a href="docs/assets/articles/mermaid-isometric/02-rag.yaml">查看图源</a></sub></p>
 
-**iso-topology 是用于创建、检查和持续编辑 2.5D 等距架构图的开源工具。** 把系统描述变成一张图，用于 README、设计评审，或帮助新同事理解项目。把图源和布局保存在可编辑项目里，留给下一次变化。
+**iso-topology 是为 Agent 工作流设计的开源绘图工具，通过本地 CLI、MCP server 和 Studio 编辑器，创建、检查和持续编辑 2.5D 等距架构图。** 把系统描述变成一张图，用于 README、设计评审，或帮助新同事理解项目。把图源和布局保存在可编辑项目里，留给下一次变化。
 
 Agent 编写图源，本地引擎负责渲染。你可以继续对话修改，也可以打开 Studio 亲手调整。
 
