@@ -12,7 +12,8 @@
 <p align="center"><strong>Agentic workflow · 2.5D isometric · Editable projects · Open source</strong></p>
 
 <p align="center">
-  <a href="#let-your-agent-draw"><strong>Draw your first diagram</strong></a> ·
+  <a href="#give-your-agent-a-diagramming-skill"><strong>Install the skill</strong></a> ·
+  <a href="#let-your-agent-draw">Draw your first diagram</a> ·
   <a href="#install-it-yourself">Manual install</a> ·
   <a href="https://iso-topology.mintlify.site/gallery">Gallery</a> ·
   <a href="https://iso-topology.mintlify.site/">Documentation</a> ·
@@ -28,6 +29,31 @@
 Your agent authors the diagram. The local engine renders it. You can refine it through conversation or open Studio to adjust it yourself.
 
 <a id="let-your-agent-install-and-draw"></a>
+
+## Give your agent a diagramming skill
+
+`draw-iso-diagram` teaches your agent to create, inspect and continuously edit 2.5D isometric architecture diagrams. Paste this into your existing coding agent:
+
+```text
+Install the draw-iso-diagram skill and its complete references from:
+https://github.com/NexusFox88/iso-topology/tree/main/skills/draw-iso-diagram
+Use it to draw a 2.5D document Q&A system: import documents, chunk and
+index them; retrieve passages and generate answers with citations.
+Inspect the drawing. Save an SVG and an editable project in this folder,
+and give me links to both plus the command to open the project in Studio.
+```
+
+**Manual skill installation:** with Node.js and npm available, run this in your project folder:
+
+```bash
+npx --yes skills@latest add NexusFox88/iso-topology --skill draw-iso-diagram
+```
+
+Choose your agent and installation scope, then start a new session. Send the drawing request below with “Use draw-iso-diagram.” The skill reuses connected MCP tools or a local CLI and guides the agent through renderer installation when needed. You do not need to write YAML or configure MCP first.
+
+[Skill installation and your first edit](https://iso-topology.mintlify.site/agent/skill) · [Read the open skill](skills/draw-iso-diagram/SKILL.md)
+
+Without npm, or if you prefer not to install a skill, use the prompt below; your agent can use the native installer directly.
 
 ## Let your agent draw
 

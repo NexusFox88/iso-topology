@@ -4,6 +4,8 @@ For coding agents with local terminal and file access. The human describes the
 architecture; you create and check the diagram source. Do not ask the human to
 write YAML, configure a model for iso-topology, or learn its schema first.
 
+For an installable drawing workflow, use the complete [draw-iso-diagram skill](https://github.com/NexusFox88/iso-topology/tree/main/skills/draw-iso-diagram). Follow the [skill installation guide](https://iso-topology.mintlify.site/agent/skill), preserve its references, and verify client discovery. Installing the skill and installing the renderer are separate steps; reuse a working engine.
+
 1. Read the current [installation guide](https://iso-topology.mintlify.site/getting-started/01-install).
    Use its stable native installer, or its latest npm command if Node 20+
    and system tar are available. No npm account or Go toolchain is needed to use

@@ -8,7 +8,7 @@ mode: "custom"
 <div className="iso-home iso-engineering" data-home-path="/" lang="en">
   <section className="iso-dev-intro" aria-labelledby="iso-home-title">
     <div><p className="iso-dev-meta">Open source · Apache-2.0</p><h1 id="iso-home-title">Draw and edit diagrams<br /> with your agent.</h1></div>
-    <div className="iso-dev-intro-right"><p>2.5D architecture diagrams and editable projects, saved locally.</p><div className="iso-actions"><a className="iso-primary" href="#start-with-your-agent">Get started <span aria-hidden="true">→</span></a><a className="iso-secondary" href="https://github.com/NexusFox88/iso-topology">GitHub <span aria-hidden="true">↗</span></a></div><a className="iso-dev-manual" href="/quickstart#first-time-install-iso-topology">Manual installation →</a></div>
+    <div className="iso-dev-intro-right"><p>2.5D architecture diagrams and editable projects, saved locally.</p><div className="iso-actions"><a className="iso-primary" href="https://github.com/NexusFox88/iso-topology/tree/main/skills/draw-iso-diagram">Install the skill <span aria-hidden="true">→</span></a><a className="iso-secondary" href="https://github.com/NexusFox88/iso-topology">GitHub <span aria-hidden="true">↗</span></a></div><a className="iso-dev-manual" href="/quickstart#first-time-install-iso-topology">Manual installation →</a></div>
   </section>
   <section className="iso-system-hero" aria-label="LangChain / LangGraph agent execution">
     <div className="iso-system-bar"><span><strong>LangChain / LangGraph</strong><span className="iso-system-type"> / Agent execution</span></span><a href="/guides/start-from-gallery#langchain-agent-loop">Use this template <span aria-hidden="true">↗</span></a></div>
@@ -130,14 +130,16 @@ mode: "custom"
     </div>
   </section>
   <section id="start-with-your-agent" className="iso-section iso-start" aria-labelledby="iso-start-title">
-    <div className="iso-start-copy"><h2 id="iso-start-title">Draw your first diagram.</h2><p>Paste this into your coding agent, in a local project folder. Describe your system when it asks. The agent needs terminal and file access.</p><p>Manual installation: npm latest or a native installer. No service deployment required.</p><div className="iso-start-links"><a href="/quickstart#first-time-install-iso-topology">Install and connect manually →</a><a href="/quickstart">Complete quickstart →</a><a href="/articles/mermaid-to-isometric-architecture-diagrams">Compare with Mermaid →</a></div></div>
+    <div className="iso-start-copy"><h2 id="iso-start-title">Give your agent a diagramming skill.</h2><p>Paste this into your coding agent, in a local project folder. Describe your system when it asks. The agent needs terminal and file access.</p><p>Manual installation: npm latest or a native installer. No service deployment required.</p><div className="iso-start-links"><a href="/agent/skill">Skill install command & workflow →</a><a href="/quickstart#first-time-install-iso-topology">Install and connect manually →</a><a href="/quickstart">Complete quickstart →</a><a href="/articles/mermaid-to-isometric-architecture-diagrams">Compare with Mermaid →</a></div></div>
     <div className="iso-start-prompt">
 
 <div className="iso-home-prompt-source">
 
 ```text wrap
-Install iso-topology if needed:
-https://iso-topology.mintlify.site/getting-started/01-install
+Install draw-iso-diagram from the GitHub repository NexusFox88/iso-topology:
+https://github.com/NexusFox88/iso-topology/tree/main/skills/draw-iso-diagram
+Install the complete skill folder for this client.
+Follow the skill to prepare the renderer if needed.
 
 Ask me what system I want to diagram.
 Create a 2.5D architecture diagram and check it.
@@ -149,7 +151,7 @@ Show me the result; save the SVG and editable project in this folder.
       <p className="iso-proof">Your agent saves the image and editable project in your local folder.</p>
     </div>
   </section>
-  <div className="iso-home-footer" role="contentinfo"><p>iso-topology <span>Apache-2.0</span></p><nav aria-label="Product resources"><a href="/concepts/what-is-iso-topology">What is iso-topology?</a><a href="/guides/agent-isometric-cloud-architecture">Draw an AWS architecture</a><a href="/getting-started/01-install">Install Studio & CLI</a><a href="/guides/open-source-architecture-diagram-tools">Compare tools</a><a href="/guides/architecture-diagrams-from-code">From code to diagrams</a><a href="/guides/local-rendering-and-data">Local rendering & data</a><a href="https://github.com/NexusFox88/iso-topology">GitHub ↗</a></nav><p className="iso-limits">SVG renders locally; PNG snapshots need an external rasterizer. Studio is a local editor. <a href="/concepts/features-and-limits">Features & limits →</a></p></div>
+  <div className="iso-home-footer" role="contentinfo"><p>iso-topology <span>Apache-2.0</span></p><nav aria-label="Product resources"><a href="/agent/skill">Diagramming skill</a><a href="/concepts/what-is-iso-topology">What is iso-topology?</a><a href="/guides/agent-isometric-cloud-architecture">Draw an AWS architecture</a><a href="/getting-started/01-install">Install Studio & CLI</a><a href="/guides/open-source-architecture-diagram-tools">Compare tools</a><a href="/guides/architecture-diagrams-from-code">From code to diagrams</a><a href="/guides/local-rendering-and-data">Local rendering & data</a><a href="https://github.com/NexusFox88/iso-topology">GitHub ↗</a></nav><p className="iso-limits">SVG renders locally; PNG snapshots need an external rasterizer. Studio is a local editor. <a href="/concepts/features-and-limits">Features & limits →</a></p></div>
 </div>
 
 <link rel="alternate" hrefLang="en" href="https://iso-topology.mintlify.site/" />

@@ -66,11 +66,12 @@ func writeLLMsTxt() error {
 	b.WriteString("# iso-topology\n\n")
 	fmt.Fprintf(&b, "> iso-topology is an open-source Go CLI and library that renders a small text DSL into design-grade 2.5D isometric SVG architecture diagrams. It is a diagram-as-code tool built agent-first: an LLM can discover the DSL (`isotopo capabilities`), validate documents before render (JSONPath-located issues with fix suggestions; exit codes 0 clean / 2 warnings / 3 errors), and produce deterministic, git-diffable SVG. Capabilities v%s: %d iso shapes, %d composition primitives, declarative layout/place positioning (no hand-computed coordinates), %d built-in icons including real brand logos.\n\n",
 		cap.Version, len(cap.Shapes), len(cap.Primitives), len(iso25d.IconCatalog()))
-	b.WriteString("Install: `go install github.com/NexusFox88/iso-topology/cmd/isotopo@main` — local SVG rendering in a Go binary. Inputs: `.yaml` (declarative composition), `.d2` (auto-layout), `.json`. The MCP server (`isotopo-mcp`) exposes eight tools: capabilities, design, validate, evaluate, repair, render, snapshot, and preview. SVG rendering runs locally; PNG/PDF export needs an external rasterizer. These docs track main; @latest selects a tagged release.\n\n")
+	b.WriteString("Install the skill: `npx --yes skills@latest add NexusFox88/iso-topology --skill draw-iso-diagram`. It teaches a coding agent to create, inspect and continuously edit diagrams. Install the renderer separately when needed: `npm install -g @nexusfox88/iso-topology@latest`, or use the native installer without Node or Go. The local CLI, MCP server and Studio share the engine. The MCP server (`isotopo-mcp`) exposes nine tools: capabilities, design, node appearance, validate, evaluate, repair, render, snapshot, and preview. Inputs: `.yaml`, `.d2`, `.json`; saved `.isotopo.json` projects retain source and layout for the next edit. SVG rendering runs locally; PNG/PDF export needs an external rasterizer.\n\n")
 
 	b.WriteString("Official documentation: https://iso-topology.mintlify.site/ — for setup, examples and current feature limits.\n\n")
 	b.WriteString("## Agent integration\n\n")
-	b.WriteString("- [AI quickstart](https://iso-topology.mintlify.site/getting-started/00-onboarding): connect MCP, generate YAML, and revise the same source\n")
+	b.WriteString("- [Install the diagramming skill](https://iso-topology.mintlify.site/agent/skill): prompt-first installation, first diagram and continuous editing\n")
+	b.WriteString("- [AI quickstart](https://iso-topology.mintlify.site/quickstart): describe your system, let the agent install and draw, then edit the saved project\n")
 	b.WriteString("- [Agent workflow](https://iso-topology.mintlify.site/agent/workflow): discover, validate, evaluate, repair YAML, inspect, and deliver source plus SVG\n")
 	b.WriteString("- [Capabilities inventory](" + base + "docs/agent/CAPABILITIES.md): generated DSL reference — shapes, primitives, style keys\n")
 	b.WriteString("- [JSON Schema](" + base + "docs/agent/schema/dsl.schema.json): lint candidate DSL locally before calling the CLI\n")
@@ -79,7 +80,7 @@ func writeLLMsTxt() error {
 	b.WriteString("- [Recipes](" + base + "docs/agent/RECIPES.md): task → DSL primitive mapping\n")
 	b.WriteString("- [Icon index](" + base + "docs/agent/ICONS.md): every built-in glyph and brand badge with previews\n")
 	b.WriteString("- [MCP server setup](" + base + "docs/agent/MCP.md): use from Claude / any MCP client without shelling out\n")
-	b.WriteString("- [Agent skill](" + base + "skills/draw-iso-diagram/SKILL.md): installable Claude Code skill for drawing iso diagrams\n")
+	b.WriteString("- [Agent skill](" + base + "skills/draw-iso-diagram/SKILL.md): portable coding-agent skill for creating, inspecting and continuously editing 2.5D architecture diagrams\n")
 	b.WriteString("- [Studio guide](" + base + "docs/guides/studio.md): `isotopo serve <file>` opens a browser workbench (drag to lay out, right-click to restyle) — a visual editor for source and canvas adjustments\n")
 
 	b.WriteString("\n## Reference\n\n")

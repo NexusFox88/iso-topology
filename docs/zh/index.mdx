@@ -8,7 +8,7 @@ mode: "custom"
 <div className="iso-home iso-engineering" data-home-path="/zh" lang="zh">
   <section className="iso-dev-intro" aria-labelledby="iso-home-title">
     <div><p className="iso-dev-meta">开源 · Apache-2.0</p><h1 id="iso-home-title">让 Agent 画图，<br />也帮你改图。</h1></div>
-    <div className="iso-dev-intro-right"><p>2.5D 架构图与可编辑项目，一起保存在本地。</p><div className="iso-actions"><a className="iso-primary" href="#start-with-your-agent">开始绘图 <span aria-hidden="true">→</span></a><a className="iso-secondary" href="https://github.com/NexusFox88/iso-topology">GitHub <span aria-hidden="true">↗</span></a></div><a className="iso-dev-manual" href="/zh/quickstart#first-time-install-iso-topology">手动安装 →</a></div>
+    <div className="iso-dev-intro-right"><p>2.5D 架构图与可编辑项目，一起保存在本地。</p><div className="iso-actions"><a className="iso-primary" href="https://github.com/NexusFox88/iso-topology/tree/main/skills/draw-iso-diagram">安装绘图 Skill <span aria-hidden="true">→</span></a><a className="iso-secondary" href="https://github.com/NexusFox88/iso-topology">GitHub <span aria-hidden="true">↗</span></a></div><a className="iso-dev-manual" href="/zh/quickstart#first-time-install-iso-topology">手动安装 →</a></div>
   </section>
   <section className="iso-system-hero" aria-label="LangChain / LangGraph Agent 执行流程">
     <div className="iso-system-bar"><span><strong>LangChain / LangGraph</strong><span className="iso-system-type"> / Agent 执行流程</span></span><a href="/guides/start-from-gallery#langchain-agent-loop">使用这个模板 <span aria-hidden="true">↗</span></a></div>
@@ -130,14 +130,15 @@ mode: "custom"
     </div>
   </section>
   <section id="start-with-your-agent" className="iso-section iso-start" aria-labelledby="iso-start-title">
-    <div className="iso-start-copy"><h2 id="iso-start-title">把你的系统画出来。</h2><p>在本地项目中，把这段指令发给 Coding Agent，再告诉它你的架构需求。Agent 需要能运行命令和保存文件。</p><p>手动安装可选 npm latest 或原生安装器；无需部署服务。</p><div className="iso-start-links"><a href="/zh/quickstart#first-time-install-iso-topology">手动安装与接入 →</a><a href="/zh/quickstart">完整快速开始 →</a><a href="/articles/mermaid-to-isometric-architecture-diagrams">与 Mermaid 对比 →</a></div></div>
+    <div className="iso-start-copy"><h2 id="iso-start-title">给 Agent 装上绘图能力。</h2><p>在本地项目中，把这段指令发给 Coding Agent，再告诉它你的架构需求。Agent 需要能运行命令和保存文件。</p><p>手动安装可选 npm latest 或原生安装器；无需部署服务。</p><div className="iso-start-links"><a href="/zh/agent/skill">Skill 安装命令与使用方法 →</a><a href="/zh/quickstart#first-time-install-iso-topology">手动安装与接入 →</a><a href="/zh/quickstart">完整快速开始 →</a><a href="/articles/mermaid-to-isometric-architecture-diagrams">与 Mermaid 对比 →</a></div></div>
     <div className="iso-start-prompt">
 
 <div className="iso-home-prompt-source">
 
 ```text wrap
-按官方指南安装 iso-topology（如未安装）：
-https://iso-topology.mintlify.site/getting-started/01-install
+请从 GitHub 仓库 NexusFox88/iso-topology 安装 draw-iso-diagram Skill：
+https://github.com/NexusFox88/iso-topology/tree/main/skills/draw-iso-diagram
+为当前客户端安装完整 Skill 目录，并按 Skill 指引准备渲染器。
 
 先问我想画什么系统，再帮我生成 2.5D 架构图。
 检查并展示结果，把 SVG 和可编辑项目保存在当前文件夹。
@@ -148,7 +149,7 @@ https://iso-topology.mintlify.site/getting-started/01-install
       <p className="iso-proof">Agent 会把图片与可编辑项目保存在你的本地文件夹中。</p>
     </div>
   </section>
-  <div className="iso-home-footer" role="contentinfo"><p>iso-topology <span>Apache-2.0</span></p><nav aria-label="产品资源"><a href="/zh/concepts/what-is-iso-topology">iso-topology 是什么？</a><a href="/zh/guides/agent-isometric-cloud-architecture">绘制 AWS 架构图</a><a href="/zh/quickstart#first-time-install-iso-topology">手动安装</a><a href="/getting-started/05-publishing#keep-a-readme-diagram-current-with-ci">随代码持续出图</a><a href="/zh/guides/open-source-architecture-diagram-tools">工具选型</a><a href="/zh/guides/architecture-diagrams-from-code">从代码到架构图</a><a href="/zh/guides/local-rendering-and-data">本地渲染与数据</a><a href="https://github.com/NexusFox88/iso-topology">GitHub ↗</a></nav><p className="iso-limits">SVG 在本地渲染；PNG 快照需要额外光栅化工具。Studio 为本地编辑器。 <a href="/concepts/features-and-limits">功能与边界 →</a></p></div>
+  <div className="iso-home-footer" role="contentinfo"><p>iso-topology <span>Apache-2.0</span></p><nav aria-label="产品资源"><a href="/zh/agent/skill">绘图 Skill</a><a href="/zh/concepts/what-is-iso-topology">iso-topology 是什么？</a><a href="/zh/guides/agent-isometric-cloud-architecture">绘制 AWS 架构图</a><a href="/zh/quickstart#first-time-install-iso-topology">手动安装</a><a href="/getting-started/05-publishing#keep-a-readme-diagram-current-with-ci">随代码持续出图</a><a href="/zh/guides/open-source-architecture-diagram-tools">工具选型</a><a href="/zh/guides/architecture-diagrams-from-code">从代码到架构图</a><a href="/zh/guides/local-rendering-and-data">本地渲染与数据</a><a href="https://github.com/NexusFox88/iso-topology">GitHub ↗</a></nav><p className="iso-limits">SVG 在本地渲染；PNG 快照需要额外光栅化工具。Studio 为本地编辑器。 <a href="/concepts/features-and-limits">功能与边界 →</a></p></div>
 </div>
 
 <link rel="alternate" hrefLang="en" href="https://iso-topology.mintlify.site/" />

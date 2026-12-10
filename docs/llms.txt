@@ -14,6 +14,7 @@
 - [Sample sources](https://iso-topology.mintlify.site/agent/SAMPLES.md): Find example scenes and individual shapes in the golden-tested fixture collection.
 - [Connect the agent you already use](https://iso-topology.mintlify.site/agent/clients.md): One-command setup for common coding agents, portable stdio MCP configuration, and a terminal-only path without assuming a harness.
 - [Agent diagram benchmark: iso-topology, D2 and Mermaid](https://iso-topology.mintlify.site/agent/evaluation.md): A maintainer-run, 27-task comparison with source, SVGs, event logs, edit-preservation checks and explicit limitations.
+- [A diagramming skill for your coding agent](https://iso-topology.mintlify.site/agent/skill.md): Install draw-iso-diagram to create, inspect and continuously edit 2.5D isometric architecture diagrams with your coding agent. Open source, local SVG and editable projects.
 - [An agent can discover, repair, and inspect its diagram](https://iso-topology.mintlify.site/agent/workflow.md): A concrete agent workflow with MCP tools, structured feedback, source continuity, and visual verification.
 - [Turn a Small App into an Isometric Architecture Diagram](https://iso-topology.mintlify.site/articles/architecture-diagram-from-text.md): Create an editable architecture diagram from a short text file. Follow a small AI app, render an SVG, and update the diagram when the design changes.
 - [How to edit architecture diagrams with AI without starting over](https://iso-topology.mintlify.site/articles/edit-architecture-diagrams-with-ai.md): A reproducible architecture-diagram edit: insert a queue between API and Worker, preserve existing positions, inspect the source diff, and reopen the editable project.
@@ -84,6 +85,7 @@
 - [Edit source through the API](https://iso-topology.mintlify.site/reference/editing.md): Apply stateless source edits, handle errors, and persist accepted changes through Go or the local Studio server.
 - [Output files](https://iso-topology.mintlify.site/reference/output-layout.md): Understand topology files, per-node assets, and export formats.
 - [Shapes and geometry](https://iso-topology.mintlify.site/reference/shapes-geometry.md): Geometry parameters, shapes, and the relationship between dimensions and projection.
+- [给你的 Agent 安装绘图 Skill](https://iso-topology.mintlify.site/zh/agent/skill.md): 安装 draw-iso-diagram，让 Coding Agent 创建、检查和持续编辑 2.5D 等距架构图。开源、本地 SVG、可编辑项目，支持 Studio 微调。
 - [给架构图增加队列，保留已有布局](https://iso-topology.mintlify.site/zh/articles/edit-architecture-diagrams-with-ai.md): 从保存的项目出发，在 API 与 Worker 之间加入队列，检查源码差异，并在 Studio 中继续修改和保存。附前后图与可编辑文件。
 - [iso-topology 是什么？与 Coding Agent 一起绘制架构图](https://iso-topology.mintlify.site/zh/concepts/what-is-iso-topology.md): 用 Agent 创建架构图，在本地 Studio 调整，保存可编辑项目并随代码维护。了解 iso-topology 的绘图、编辑与导出工作流。
 - [俯视还是等距？用 AWS 故障范围做一次对照](https://iso-topology.mintlify.site/zh/concepts/why-isometric.md): 用相同 AWS 组件、可用区分组和连线对照俯视与等距图，检查节点归属、区内依赖和共享入口，选择适合评审问题的视图。

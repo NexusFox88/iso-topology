@@ -30,3 +30,13 @@ A narrow copy edit needs proportional checks. Runtime or project-handoff changes
 need the corresponding real cases above. Structural validation of frontmatter
 cannot replace behavior tests. Do not refresh all rendering goldens to accommodate
 a skill failure.
+
+## Marketplace distributions
+
+The source of truth remains `skills/draw-iso-diagram/`. Generate upload artifacts
+with `python3 tools/package_skill.py --output tmp/skill-marketplace`. The ZIP
+preserves the whole folder. For a marketplace that only accepts one Markdown
+file, the generated Markdown includes all four references and rewrites local
+links to section anchors. Never publish the entrypoint alone with broken links.
+Record the source commit and uploaded artifact digest in ignored release notes.
+Do not hand-maintain a second workflow in a marketplace editor.
