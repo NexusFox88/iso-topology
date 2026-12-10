@@ -6,10 +6,45 @@ description: "Use your installed coding agent: ask it to install iso-topology an
 
 **Use the coding agent you already have to describe, see, and refine your architecture.** Start in a local project or diagram folder where your agent can run commands and save files.
 
-Choose one way to install iso-topology:
+Choose a starting point:
+
+- **[Install the diagramming skill](#install-the-diagramming-skill):** give your agent a reusable drawing and editing workflow.
 
 - **[Let your agent install and draw](#let-your-agent-install-and-draw):** paste one request; the agent handles installation, checks, and rendering.
 - **[Install and connect manually](#first-time-install-iso-topology):** use npm or the macOS / Linux or Windows installer, then connect your existing agent.
+
+## Install the diagramming skill
+
+`draw-iso-diagram` teaches your agent to create, inspect and continuously edit 2.5D isometric architecture diagrams. Paste this into your existing coding agent:
+
+```text
+Install the draw-iso-diagram skill and its complete references from:
+https://github.com/NexusFox88/iso-topology/tree/main/skills/draw-iso-diagram
+Follow https://iso-topology.mintlify.site/agent/skill for installation.
+Use it to draw a 2.5D document Q&A system: import documents, chunk and
+index them; retrieve passages and generate answers with citations.
+Inspect the drawing. Save an SVG and an editable project in this folder,
+and give me links to both plus the command to open the project in Studio.
+```
+
+**Manual skill installation:** with Node.js and npm available, run this in your project folder:
+
+```bash
+npx --yes skills@latest add NexusFox88/iso-topology --skill draw-iso-diagram
+```
+
+Choose your agent and installation scope, then open a new session. Confirm the client can find `draw-iso-diagram` and say:
+
+```text
+Use draw-iso-diagram to draw a 2.5D isometric document Q&A system:
+import documents, chunk and index them; retrieve relevant content for
+questions and generate answers with citations. Inspect the result.
+Save an SVG and an editable project and give me links I can open.
+```
+
+The skill installs the workflow; on first use your agent reuses or installs the local renderer. Separate MCP setup is optional. Once you have the picture, [continue editing it](#keep-refining-through-conversation). See the [complete skill guide](/agent/skill) for installation details.
+
+Without npm, use the prompt below; your agent can choose the native installer that needs no Node runtime.
 
 <span id="2-say-what-you-want-to-see" style={{ display: "block", scrollMarginTop: "152px" }} />
 

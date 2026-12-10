@@ -51,6 +51,7 @@
                 "group": "Start here",
                 "pages": [
                   "quickstart",
+                  "agent/skill",
                   "concepts/what-is-iso-topology",
                   "guides/agent-isometric-cloud-architecture",
                   "guides/open-source-architecture-diagram-tools",
@@ -222,6 +223,7 @@
                 "group": "\u4ece\u8fd9\u91cc\u5f00\u59cb",
                 "pages": [
                   "zh/quickstart",
+                  "zh/agent/skill",
                   "zh/concepts/what-is-iso-topology",
                   "zh/guides/agent-isometric-cloud-architecture",
                   "zh/guides/open-source-architecture-diagram-tools",

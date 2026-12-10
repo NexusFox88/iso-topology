@@ -1,10 +1,12 @@
-# Architecture diagram skill
+# draw-iso-diagram — the iso-topology skill
 
 [`draw-iso-diagram`](draw-iso-diagram/SKILL.md) teaches a coding agent to create,
 inspect and continuously edit 2.5D isometric architecture diagrams. It covers
 architecture descriptions, repository maps, visual corrections and local Studio
 handoff. Users describe a system; the agent authors the source and returns an SVG
 plus an editable project.
+
+[Public guide and first edit](https://iso-topology.mintlify.site/agent/skill) · [中文](https://iso-topology.mintlify.site/zh/agent/skill)
 
 ## Install the skill
 

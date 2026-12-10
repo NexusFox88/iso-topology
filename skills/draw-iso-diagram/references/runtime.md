@@ -16,6 +16,22 @@ assume every MCP parameter has an identically named CLI flag.
 
 ## Missing runtime
 
+The official npm package is `@nexusfox88/iso-topology`, maintained in
+[NexusFox88/iso-topology](https://github.com/NexusFox88/iso-topology/tree/main/distribution/npm).
+Before its first installation, inspect the package identity and resolved version:
+
+```bash
+npm view @nexusfox88/iso-topology@latest name version repository.url dist.integrity mcpName --json
+```
+
+Check that the repository is `NexusFox88/iso-topology` and the MCP name is
+`io.github.NexusFox88/iso-topology`. Stop on an unexpected identity. The published
+launcher verifies downloaded archives and extracted executables against the
+SHA-256 manifest bundled with that exact package; never bypass an integrity
+failure. This checks release integrity, not an independent security endorsement.
+`@latest` resolves the current release on first use; record the resulting version
+and reuse the working installation for the task rather than upgrading mid-edit.
+
 With Node.js 20+ and system `tar`, run CLI commands without a global install:
 
 ```bash

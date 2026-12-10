@@ -25,6 +25,9 @@
     <loc>https://iso-topology.mintlify.site/agent/evaluation</loc>
   </url>
   <url>
+    <loc>https://iso-topology.mintlify.site/agent/skill</loc>
+  </url>
+  <url>
     <loc>https://iso-topology.mintlify.site/agent/workflow</loc>
   </url>
   <url>
@@ -233,6 +236,9 @@
   </url>
   <url>
     <loc>https://iso-topology.mintlify.site/reference/shapes-geometry</loc>
+  </url>
+  <url>
+    <loc>https://iso-topology.mintlify.site/zh/agent/skill</loc>
   </url>
   <url>
     <loc>https://iso-topology.mintlify.site/zh/articles/edit-architecture-diagrams-with-ai</loc>

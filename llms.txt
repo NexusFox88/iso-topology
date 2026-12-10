@@ -2,13 +2,14 @@
 
 > iso-topology is an open-source Go CLI and library that renders a small text DSL into design-grade 2.5D isometric SVG architecture diagrams. It is a diagram-as-code tool built agent-first: an LLM can discover the DSL (`isotopo capabilities`), validate documents before render (JSONPath-located issues with fix suggestions; exit codes 0 clean / 2 warnings / 3 errors), and produce deterministic, git-diffable SVG. Capabilities v0.5.0: 18 iso shapes, 9 composition primitives, declarative layout/place positioning (no hand-computed coordinates), 203 built-in icons including real brand logos.
 
-Install: `go install github.com/NexusFox88/iso-topology/cmd/isotopo@main` — local SVG rendering in a Go binary. Inputs: `.yaml` (declarative composition), `.d2` (auto-layout), `.json`. The MCP server (`isotopo-mcp`) exposes eight tools: capabilities, design, validate, evaluate, repair, render, snapshot, and preview. SVG rendering runs locally; PNG/PDF export needs an external rasterizer. These docs track main; @latest selects a tagged release.
+Install the skill: `npx --yes skills@latest add NexusFox88/iso-topology --skill draw-iso-diagram`. It teaches a coding agent to create, inspect and continuously edit diagrams. Install the renderer separately when needed: `npm install -g @nexusfox88/iso-topology@latest`, or use the native installer without Node or Go. The local CLI, MCP server and Studio share the engine. The MCP server (`isotopo-mcp`) exposes nine tools: capabilities, design, node appearance, validate, evaluate, repair, render, snapshot, and preview. Inputs: `.yaml`, `.d2`, `.json`; saved `.isotopo.json` projects retain source and layout for the next edit. SVG rendering runs locally; PNG/PDF export needs an external rasterizer.
 
 Official documentation: https://iso-topology.mintlify.site/ — for setup, examples and current feature limits.
 
 ## Agent integration
 
-- [AI quickstart](https://iso-topology.mintlify.site/getting-started/00-onboarding): connect MCP, generate YAML, and revise the same source
+- [Install the diagramming skill](https://iso-topology.mintlify.site/agent/skill): prompt-first installation, first diagram and continuous editing
+- [AI quickstart](https://iso-topology.mintlify.site/quickstart): describe your system, let the agent install and draw, then edit the saved project
 - [Agent workflow](https://iso-topology.mintlify.site/agent/workflow): discover, validate, evaluate, repair YAML, inspect, and deliver source plus SVG
 - [Capabilities inventory](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/agent/CAPABILITIES.md): generated DSL reference — shapes, primitives, style keys
 - [JSON Schema](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/agent/schema/dsl.schema.json): lint candidate DSL locally before calling the CLI
@@ -17,7 +18,7 @@ Official documentation: https://iso-topology.mintlify.site/ — for setup, examp
 - [Recipes](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/agent/RECIPES.md): task → DSL primitive mapping
 - [Icon index](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/agent/ICONS.md): every built-in glyph and brand badge with previews
 - [MCP server setup](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/agent/MCP.md): use from Claude / any MCP client without shelling out
-- [Agent skill](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/skills/draw-iso-diagram/SKILL.md): installable Claude Code skill for drawing iso diagrams
+- [Agent skill](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/skills/draw-iso-diagram/SKILL.md): portable coding-agent skill for creating, inspecting and continuously editing 2.5D architecture diagrams
 - [Studio guide](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/guides/studio.md): `isotopo serve <file>` opens a browser workbench (drag to lay out, right-click to restyle) — a visual editor for source and canvas adjustments
 
 ## Reference

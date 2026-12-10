@@ -9,10 +9,43 @@ description: "沿用已安装的 Coding Agent：让它安装 iso-topology 并直
 
 **用你已安装的 Coding Agent，描述架构、看到图，再接着改。** 在本地项目或放图的文件夹中开始，Agent 需要能运行本地命令和保存文件。
 
-选择一种 iso-topology 安装方式：
+选择一种开始方式：
+
+- **[安装绘图 Skill](#安装绘图-skill)：** 给 Agent 一套可复用的绘图与持续编辑工作流。
 
 - **[让 Agent 安装并出图](#让-agent-安装并出图)：** 复制一段需求，Agent 完成安装、检查和绘图。
 - **[手动安装与接入](#first-time-install-iso-topology)：** 通过 npm 或 macOS / Linux、Windows 原生安装器安装，再连接现有 Agent。
+
+## 安装绘图 Skill
+
+`draw-iso-diagram` 让 Agent 创建、检查和持续编辑 2.5D 等距架构图。把下面这段发到现有 Coding Agent 的聊天框：
+
+```text
+请安装 draw-iso-diagram Skill，包含完整参考文件：
+https://github.com/NexusFox88/iso-topology/tree/main/skills/draw-iso-diagram
+按 https://iso-topology.mintlify.site/zh/agent/skill 完成安装。
+用它画一张知识库问答系统的 2.5D 等距架构图：文档导入、分块、索引；
+用户提问后检索相关内容，生成带引用的回答。检查成图，
+把 SVG 和可编辑项目保存在当前文件夹，给我文件链接和 Studio 打开命令。
+```
+
+**手动安装 Skill：** 已有 Node.js 和 npm 时，在项目文件夹的终端运行：
+
+```bash
+npx --yes skills@latest add NexusFox88/iso-topology --skill draw-iso-diagram
+```
+
+选择你的 Agent 和安装范围，再打开新会话。确认客户端能找到 `draw-iso-diagram`，然后在聊天框说：
+
+```text
+使用 draw-iso-diagram，画一张知识库问答系统的 2.5D 等距架构图：
+文档导入、分块、向量索引；用户提问后检索相关内容并生成带引用的回答。
+检查结果，保存 SVG 和可编辑项目，给我能打开的链接。
+```
+
+Skill 安装的是绘图工作流；首次绘图时 Agent 会复用或安装本地渲染器。无需另行配置 MCP。完成后[继续修改同一张图](#继续对话修改)，或查看[完整 Skill 指引](/zh/agent/skill)。
+
+没有 npm？使用下面的提示词安装路径，Agent 可以选择不依赖 Node 的原生安装器。
 
 <span id="2-说出你想看的图" style={{ display: "block", scrollMarginTop: "152px" }} />
 
