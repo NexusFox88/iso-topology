@@ -1,88 +1,71 @@
-# Agent skills
+# Architecture diagram skill
 
-Installable skills that teach coding agents how to drive iso-topology
-well — the distilled version of the agent docs, in the format agent
-harnesses load natively.
+[`draw-iso-diagram`](draw-iso-diagram/SKILL.md) teaches a coding agent to create,
+inspect and continuously edit 2.5D isometric architecture diagrams. It covers
+architecture descriptions, repository maps, visual corrections and local Studio
+handoff. Users describe a system; the agent authors the source and returns an SVG
+plus an editable project.
 
-| Skill | What it does |
-|---|---|
-| [`draw-iso-diagram`](draw-iso-diagram/SKILL.md) | end-to-end workflow: discover capabilities → imitate a sample → author coordinate-free YAML → validate loop → render & verify, plus the visual-quality rules the showcase gallery follows |
-
-This repo ships **exactly one skill**, `draw-iso-diagram`. There is no skill
-nested inside another — `skills/` is just the folder that holds skill
-directories, one level deep.
-
-## Source vs. installed — read this first
-
-A harness (Claude Code, etc.) loads the **installed** copy from a skills
-directory (`~/.claude/skills/draw-iso-diagram/` globally, or
-`.claude/skills/...` project-local). The `skills/draw-iso-diagram/` folder **in
-this repo is the source** — it is **inert at runtime** until you install it.
-
-Consequence: **editing the repo source changes nothing at runtime until you
-re-install** (and editing the installed copy directly never reaches git). Keep
-the two in sync with one of the two modes below, or they silently drift.
-
-## Install
-
-For Claude Code, Codex and other supported agents, the standard Skills CLI can discover and install the skill:
+## Install the skill
 
 ```bash
 npx --yes skills@latest add NexusFox88/iso-topology --skill draw-iso-diagram
 ```
 
-Choose the client and project/global scope. This installs instructions, not the CLI or MCP server. Install the engine separately and run `isotopo doctor`. For a reproducible version, use the source checkout at your engine release tag and install the skill from that checkout.
+Choose the client and project/global scope. Install the **whole skill directory**,
+including `references/` and `agents/`; copying only `SKILL.md` loses the task
+instructions it links to. Client discovery behavior varies. Verify that your
+client lists the skill; start a fresh session if it has not refreshed its catalog.
 
+The skill installer installs instructions, not the renderer. On first use the
+agent reuses connected MCP tools or an installed CLI. If neither exists, it uses
+the npm or native installation path in the bundled runtime reference. A coding
+agent with terminal access can draw without configuring MCP.
 
-**Claude Code** — use the install script (`--link` for development, plain copy
-for distribution):
+Then ask:
+
+> Use draw-iso-diagram to explain this project's architecture as a readable 2.5D
+> diagram. Inspect it and save the editable project. Mark anything inferred from
+> the code rather than established by it.
+
+Continue with a concrete change, or ask to open the project in local Studio.
+The agent must reread the saved project after your manual edits.
+
+## Local development installation
+
+From a source checkout, the existing installer supports a selected skill root:
 
 ```bash
-# DEV: symlink the install back to this repo — edits to the source are LIVE,
-# no reinstall ever needed (one file, zero drift). Local-machine only.
-scripts/install-skill.sh --link
+# Codex: install the whole skill folder into the local skill catalog.
+scripts/install-skill.sh --dest "$HOME/.codex/skills"
 
-# DISTRIBUTE: copy into ~/.claude/skills — portable, but you must RE-RUN this
-# after every edit to skills/draw-iso-diagram/SKILL.md for it to take effect.
+# Claude Code (the installer's default destination).
 scripts/install-skill.sh
-
-# project-local install (checked into a consuming repo) — copy or link:
-scripts/install-skill.sh --dest .claude/skills          # copy
-scripts/install-skill.sh --link --dest .claude/skills   # live link
 ```
 
-Claude Code discovers the skill automatically; it triggers when you
-ask for an architecture diagram / isometric visual, or invoke it
-explicitly with `/draw-iso-diagram`.
+The installer replaces the target skill directory. Preserve any local changes
+before reinstalling. Use `--link --dest <skill-root>` only for a development
+checkout that will remain at that path; distributed copies must be self-contained.
+Do not change the default destination to infer a user's preferred client.
 
-**Other harnesses (Cursor, custom agents)** — `SKILL.md` is plain
-markdown with YAML frontmatter; paste its body into your system
-prompt or rules file, or point your agent at the raw URL:
+Check the entire installed folder, including references, after an update:
 
+```bash
+diff -r skills/draw-iso-diagram "$HOME/.codex/skills/draw-iso-diagram"
 ```
-https://raw.githubusercontent.com/NexusFox88/iso-topology/main/skills/draw-iso-diagram/SKILL.md
-```
 
-**MCP instead of CLI** — if your agent speaks MCP, prefer
-[`isotopo-mcp`](../docs/agent/MCP.md): the same loop without shelling
-out.
+A matching copy establishes installation integrity, not automatic activation in
+an already running conversation. Test a fresh client session and inspect which
+skill it loaded. Record the CLI version separately; a working MCP connection is
+not a complete drawing/editing acceptance test.
 
-## Keeping skills honest
+## Maintainer acceptance
 
-Two kinds of drift to watch:
+Use [the workflow cases](../development/skill-acceptance.md) when changing this
+skill. Test from a consuming directory without this repository's samples or docs.
+Check the actual source, SVG, saved project and state after each change. Keep raw
+runs and screenshots under ignored `tmp/`, and distinguish automated/structural
+checks from visual and client-model acceptance.
 
-1. **Skill vs. DSL contract.** Skills restate the DSL, so they can fall behind
-   the code. The source of truth is always `isotopo capabilities` /
-   [CAPABILITIES.md](../docs/agent/CAPABILITIES.md) (generated from code); the
-   skill tells the agent to read it at session start, so a stale skill degrades
-   gracefully rather than teaching wrong DSL.
-
-2. **Source vs. installed copy.** If you `cp`-install and later edit the repo
-   source without re-installing (or edit the installed copy without committing
-   back), the running skill diverges from git — the agent then follows
-   instructions you can no longer see. Prefer `scripts/install-skill.sh --link`
-   on a dev machine so there is only one file. To check for drift:
-
-   ```bash
-   diff skills/draw-iso-diagram/SKILL.md ~/.claude/skills/draw-iso-diagram/SKILL.md
-   ```
+Capabilities and CLI help are the live grammar contract. The skill explains
+workflow and decisions; it does not duplicate an exhaustive DSL or icon catalog.
