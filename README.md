@@ -12,7 +12,7 @@
 <p align="center"><strong>Agentic workflow · 2.5D isometric · Editable projects · Open source</strong></p>
 
 <p align="center">
-  <a href="https://iso-topology.mintlify.site/agent/skill"><strong>Install the skill</strong></a> ·
+  <a href="#give-your-agent-a-diagramming-skill"><strong>Install the skill</strong></a> ·
   <a href="#let-your-agent-draw">Draw your first diagram</a> ·
   <a href="#install-it-yourself">Manual install</a> ·
   <a href="https://iso-topology.mintlify.site/gallery">Gallery</a> ·
@@ -37,7 +37,6 @@ Your agent authors the diagram. The local engine renders it. You can refine it t
 ```text
 Install the draw-iso-diagram skill and its complete references from:
 https://github.com/NexusFox88/iso-topology/tree/main/skills/draw-iso-diagram
-Follow https://iso-topology.mintlify.site/agent/skill for installation.
 Use it to draw a 2.5D document Q&A system: import documents, chunk and
 index them; retrieve passages and generate answers with citations.
 Inspect the drawing. Save an SVG and an editable project in this folder,

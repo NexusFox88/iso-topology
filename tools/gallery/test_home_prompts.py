@@ -12,7 +12,10 @@ class HomePrompts(unittest.TestCase):
             with self.subTest(language=language):
                 page = (ROOT / 'docs' / language).read_text()
                 prompt = re.search(r'```text wrap\n(.*?)\n```', page, re.S).group(1)
-                self.assertIn('/getting-started/01-install', prompt)
+                self.assertIn('https://github.com/NexusFox88/iso-topology/tree/main/skills/draw-iso-diagram', prompt)
+                self.assertIn('draw-iso-diagram', prompt)
+                self.assertNotIn('mintlify.site/agent/skill', prompt)
+                self.assertNotIn('mintlify.site/zh/agent/skill', prompt)
                 self.assertIn('iso-topology', prompt)
                 self.assertIn('2.5D', prompt)
                 self.assertIn('SVG', prompt)

@@ -12,7 +12,7 @@
 <p align="center"><strong>Agent 驱动 · 2.5D 等距 · 可编辑项目 · 开源</strong></p>
 
 <p align="center">
-  <a href="https://iso-topology.mintlify.site/zh/agent/skill"><strong>安装绘图 Skill</strong></a> ·
+  <a href="#给-agent-安装绘图-skill"><strong>安装绘图 Skill</strong></a> ·
   <a href="#让-agent-画第一张图">画第一张图</a> ·
   <a href="#手动安装">手动安装</a> ·
   <a href="https://iso-topology.mintlify.site/gallery">作品示例</a> ·
@@ -37,7 +37,6 @@ Agent 编写图源，本地引擎负责渲染。你可以继续对话修改，�
 ```text
 请安装 draw-iso-diagram Skill，包含完整参考文件：
 https://github.com/NexusFox88/iso-topology/tree/main/skills/draw-iso-diagram
-按 https://iso-topology.mintlify.site/zh/agent/skill 完成安装。
 用它画一张知识库问答系统的 2.5D 等距架构图：文档导入、分块、索引；
 用户提问后检索相关内容，生成带引用的回答。检查成图，
 把 SVG 和可编辑项目保存在当前文件夹，给我文件链接和 Studio 打开命令。
