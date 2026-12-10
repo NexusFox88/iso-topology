@@ -581,7 +581,7 @@ The package default starts the MCP server. Use `npx --yes --package=@nexusfox88/
 npx --yes skills@latest add NexusFox88/iso-topology --skill draw-iso-diagram
 ```
 
-Choose your client and installation scope in the installer. To pin the skill to this release, download its source at tag `v0.23.5` and install the `skills/draw-iso-diagram` directory. The existing [copy/link installer](https://github.com/NexusFox88/iso-topology/blob/main/skills/README.md) remains available. A skill supplies instructions; it does not install the renderer or configure MCP.
+Choose your client and installation scope in the installer. For a reproducible skill revision, install the complete `skills/draw-iso-diagram` directory from a chosen repository commit. Skill instructions can change independently of engine releases. The existing [copy/link installer](https://github.com/NexusFox88/iso-topology/blob/main/skills/README.md) remains available. The installer adds the complete skill folder, including its task references. The skill guides your agent through drawing, repository mapping, continued edits and Studio handoff. It reuses connected MCP tools or an installed CLI; if neither is available, its first-use instructions cover npm and native installation. Installing the skill itself does not install the renderer or configure MCP.
 
 ### MCPB desktop bundle
 

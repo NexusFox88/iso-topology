@@ -1,0 +1,39 @@
+#!/usr/bin/env python3
+"""Check the distributable skill's links and full-folder copy installation."""
+from pathlib import Path
+import re
+import subprocess
+import tempfile
+
+ROOT = Path(__file__).resolve().parents[1]
+SOURCE = ROOT / 'skills' / 'draw-iso-diagram'
+
+
+def inventory(root):
+    return {p.relative_to(root).as_posix(): p.read_bytes()
+            for p in root.rglob('*') if p.is_file()}
+
+
+def main():
+    content = (SOURCE / 'SKILL.md').read_text()
+    assert content.startswith('---\n'), 'missing frontmatter'
+    frontmatter = content.split('---', 2)[1]
+    assert re.search(r'^name: draw-iso-diagram$', frontmatter, re.M)
+    assert re.search(r'^description: .+', frontmatter, re.M)
+    for page in SOURCE.rglob('*.md'):
+        for target in re.findall(r'\]\(([^\s)]+)\)', page.read_text()):
+            if '://' in target or target.startswith('#'):
+                continue
+            dest = (page.parent / target.split('#')[0]).resolve()
+            assert SOURCE.resolve() in dest.parents, f'non-portable reference: {page}: {target}'
+            assert dest.is_file(), f'missing reference: {page}: {target}'
+    with tempfile.TemporaryDirectory(prefix='isotopo-skill-') as scratch:
+        subprocess.run(['bash', str(ROOT / 'scripts/install-skill.sh'), '--dest', scratch],
+                       cwd=ROOT, check=True, capture_output=True)
+        installed = Path(scratch) / SOURCE.name
+        assert inventory(installed) == inventory(SOURCE), 'copy installation lost or changed files'
+    print('Skill links are portable; whole-folder installation matches source.')
+
+
+if __name__ == '__main__':
+    main()

@@ -17,6 +17,10 @@ on:
       - 'tools/check_doc_entrypoints.py'
       - 'distribution/**'
       - 'README*.md'
+      - 'skills/**'
+      - 'scripts/install-skill.sh'
+      - 'tools/check_skill.py'
+      - 'development/skill-acceptance.md'
       - 'go.mod'
       - 'go.sum'
       - '.github/workflows/docs.yml'
@@ -35,6 +39,10 @@ on:
       - 'tools/check_doc_entrypoints.py'
       - 'distribution/**'
       - 'README*.md'
+      - 'skills/**'
+      - 'scripts/install-skill.sh'
+      - 'tools/check_skill.py'
+      - 'development/skill-acceptance.md'
       - 'go.mod'
       - 'go.sum'
       - '.github/workflows/docs.yml'
@@ -58,6 +66,7 @@ jobs:
           go-version-file: go.mod
       - name: Check generated documentation
         run: |
+          python3 tools/check_skill.py
           python3 tools/gallery/build.py --check
           python3 -m unittest discover -s tools/gallery -p 'test_*.py'
           python3 distribution/sync.py --check

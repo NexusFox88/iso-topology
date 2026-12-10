@@ -1,0 +1,4 @@
+interface:
+  display_name: "iso-topology architecture diagrams"
+  short_description: "Create and evolve editable 2.5D architecture diagrams"
+  default_prompt: "Use $draw-iso-diagram to draw my architecture, inspect the result, and save an editable project for the next change."
