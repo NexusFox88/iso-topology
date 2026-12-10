@@ -1,0 +1,56 @@
+# Acceptance: event ingestion and retrieval-augmented agent service.
+nodes:
+  scene:
+    shape: composite
+    parts:
+      - id: ingest
+        shape: group
+        label: Ingestion
+        parts:
+          - {id: events, shape: rectangle, label: Events}
+          - {id: batch, shape: rectangle, label: Batch files}
+          - {id: parse, shape: rectangle, label: Parse}
+          - {id: embed, shape: rectangle, label: Embed}
+          - {id: vectors, shape: cylinder, label: Vector DB}
+          - {id: lake, shape: cylinder, label: Lakehouse}
+      - id: online
+        shape: group
+        label: Agent service
+        parts:
+          - {id: app, shape: rectangle, label: App}
+          - {id: api, shape: rectangle, label: API}
+          - {id: agent, shape: rectangle, label: Agent}
+          - {id: retrieve, shape: rectangle, label: Retrieval}
+          - {id: rerank, shape: rectangle, label: Rerank}
+          - {id: model, shape: rectangle, label: Model}
+          - {id: tools, shape: rectangle, label: Tool calls}
+          - {id: cache, shape: cylinder, label: Cache}
+      - id: operations
+        shape: group
+        label: Evaluation
+        parts:
+          - {id: traces, shape: cylinder, label: Traces}
+          - {id: eval, shape: rectangle, label: Eval jobs}
+          - {id: feedback, shape: rectangle, label: Feedback}
+          - {id: registry, shape: cylinder, label: Registry}
+    connectors:
+      - {from: events, to: parse, routing: orthogonal, arrow: triangle}
+      - {from: batch, to: parse, routing: orthogonal, arrow: triangle}
+      - {from: parse, to: embed, routing: orthogonal, arrow: triangle}
+      - {from: parse, to: lake, routing: orthogonal, arrow: triangle}
+      - {from: embed, to: vectors, routing: orthogonal, arrow: triangle}
+      - {from: app, to: api, routing: orthogonal, arrow: triangle}
+      - {from: api, to: agent, routing: orthogonal, arrow: triangle}
+      - {from: api, to: cache, routing: orthogonal, arrow: triangle}
+      - {from: agent, to: retrieve, routing: orthogonal, arrow: triangle}
+      - {from: retrieve, to: vectors, routing: orthogonal, arrow: triangle}
+      - {from: retrieve, to: rerank, routing: orthogonal, arrow: triangle}
+      - {from: rerank, to: model, routing: orthogonal, arrow: triangle}
+      - {from: agent, to: model, routing: orthogonal, arrow: triangle}
+      - {from: agent, to: tools, routing: orthogonal, arrow: triangle}
+      - {from: tools, to: lake, routing: orthogonal, arrow: triangle}
+      - {from: agent, to: traces, routing: orthogonal, arrow: triangle}
+      - {from: traces, to: eval, routing: orthogonal, arrow: triangle}
+      - {from: feedback, to: eval, routing: orthogonal, arrow: triangle}
+      - {from: eval, to: registry, routing: orthogonal, arrow: triangle}
+      - {from: registry, to: agent, routing: orthogonal, arrow: triangle}

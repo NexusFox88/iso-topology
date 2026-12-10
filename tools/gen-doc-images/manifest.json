@@ -459,6 +459,14 @@
         "docs/assets/cases/deepseek-tool-loop.png"
       ],
       "portable": true
+    },
+    {
+      "source": "docs/assets/data-ai-feedback.yaml",
+      "svg": "docs/assets/data-ai-feedback.svg",
+      "design": true,
+      "width": 1600,
+      "purpose": "deployment",
+      "png": []
     }
   ],
   "excluded": {

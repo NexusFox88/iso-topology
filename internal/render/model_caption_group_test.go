@@ -29,10 +29,11 @@ func TestModelCaptionStaysWithNodeOnAncestorTray(t *testing.T) {
 	if labels[0].PartID != "gpu" {
 		t.Fatal("lost node association")
 	}
-	// Ordinary screen captions retain their legacy placement policy.
+	// Explicit horizontal captions on ordinary nodes need the same support
+	// semantics; default on-face labels are unaffected.
 	infos[2].Shape = "rectangle"
 	_, legacy := InjectScreenLabelsWithInfo(`<svg width="2400" height="1400"></svg>`, infos, nil, nil)
-	if legacy[0] == box {
-		t.Fatal("advanced policy leaked into ordinary node")
+	if legacy[0] != box {
+		t.Fatal("ordinary horizontal caption lost its supporting tray")
 	}
 }

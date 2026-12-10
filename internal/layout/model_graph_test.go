@@ -34,12 +34,13 @@ func TestModelRootLayoutRanksLeafRelationships(t *testing.T) {
 	if string(before) != string(after) {
 		t.Fatal("layout changed authored source or connector endpoints")
 	}
-	// Removing the opt-in appearance retains the pre-integration root behavior.
+	// Ordinary groups also rank the same leaf dependencies; this is independent
+	// of optional node appearance.
 	n.Parts[0].Parts[0].Appearance = nil
 	n.Parts = []*model.CompositePart{n.Parts[0], n.Parts[2]}
-	ordinary := ResolvedLayout(n, nil)
-	if ordinary.Parts[1].Offset.WX != ordinary.Parts[0].Offset.WX {
-		t.Fatal("ordinary default changed")
+	ordinary := ResolvedDesignGraph(n, nil)
+	if ordinary.Parts[1].Offset.WX >= ordinary.Parts[0].Offset.WX {
+		t.Fatal("ordinary root ignored leaf dependency")
 	}
 }
 
@@ -94,7 +95,7 @@ func TestModelGraphForcePreservesPinsAndSeparatesSlabs(t *testing.T) {
 	parts := []*model.CompositePart{fixed, nil, b, c}
 	edges := []*model.Connector{{From: "a", To: "b"}, {From: "b", To: "a"}, {From: "b", To: "c"}, {From: "c", To: "a"}}
 	var issues []model.Issue
-	arrangeModelGraph(parts, edges, &model.Layout{Mode: "auto"}, 40, "scene", &issues)
+	arrangeSeparatedGraph(parts, edges, &model.Layout{Mode: "auto"}, 40, "scene", &issues)
 	if *fixed.Offset != pin {
 		t.Fatal("force placement moved authored pin")
 	}

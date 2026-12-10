@@ -20,7 +20,9 @@ type IsoRouter struct {
 	placedRoutes                           [][][2]float64
 	placedVisible                          [][][2]float64
 	referenceVisible                       [][][2]float64
+	captionRegions                         []geometry.ScreenRegion
 	disableSimplify                        bool
+	grouped                                bool
 }
 
 func NewIsoRouter(conns []*model.Connector, infos []scene.PartInfo, sceneParts []*model.CompositePart) *IsoRouter {
@@ -175,6 +177,21 @@ func NewIsoRouter(conns []*model.Connector, infos []scene.PartInfo, sceneParts [
 	r := &IsoRouter{Anchors: ar, From: effFrom, To: effTo, obstacles: obstacles,
 		collinear: isCollinearConn, srcCount: srcSideCount, tgtCount: tgtSideCount,
 		srcIndex: srcSideIdx, tgtIndex: tgtSideIdx}
+
+	for _, p := range infos {
+		r.grouped = r.grouped || p.IsSubstrate
+		if len(p.CaptionRegion) > 0 {
+			var region geometry.ScreenRegion
+			for _, poly := range p.CaptionRegion {
+				copy := make([][2]float64, len(poly))
+				for i, v := range poly {
+					copy[i] = [2]float64{v[0] + tx, v[1] + ty}
+				}
+				region = append(region, copy)
+			}
+			r.captionRegions = append(r.captionRegions, region)
+		}
+	}
 
 	// Bound candidate work for unusually large diagrams; their existing router
 	// and explicit repair remain available.

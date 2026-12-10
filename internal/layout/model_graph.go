@@ -7,11 +7,11 @@ import (
 	"github.com/NexusFox88/iso-topology/internal/scene"
 )
 
-// arrangeModelGraph retains graph placement as a preference, then enforces
+// arrangeSeparatedGraph retains graph placement as a preference, then enforces
 // disjoint ground territories. Force placement optimizes centre distances and
 // cannot by itself guarantee clearance for differently sized group slabs.
-// This opt-in path also keeps authored pins authoritative across force trials.
-func arrangeModelGraph(parts []*model.CompositePart, connectors []*model.Connector, lay *model.Layout, cell float64, path string, issues *[]model.Issue) {
+// Authored pins remain authoritative across force trials.
+func arrangeSeparatedGraph(parts []*model.CompositePart, connectors []*model.Connector, lay *model.Layout, cell float64, path string, issues *[]model.Issue) {
 	var kids []*model.CompositePart
 	pins := map[*model.CompositePart]model.WorldPoint{}
 	for _, p := range parts {

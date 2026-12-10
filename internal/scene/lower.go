@@ -3,6 +3,7 @@ package scene
 import (
 	"fmt"
 
+	"github.com/NexusFox88/iso-topology/internal/geometry"
 	model "github.com/NexusFox88/iso-topology/internal/model"
 	"github.com/NexusFox88/iso-topology/iso25d"
 	"github.com/NexusFox88/iso-topology/textmetrics"
@@ -26,6 +27,7 @@ type PartInfo struct {
 	LabelFontSize float64
 	Sides         int // prism family: geom.sides
 	IsSubstrate   bool
+	CaptionRegion geometry.ScreenRegion // resolved group caption ink, before viewport translation
 	Body          *iso25d.ProjectedBody // resolved from the actual renderer options
 }
 

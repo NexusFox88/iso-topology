@@ -3,6 +3,7 @@ package integration_test
 import (
 	"encoding/json"
 	"math"
+	"strings"
 	"testing"
 
 	iso "github.com/NexusFox88/iso-topology"
@@ -262,6 +263,44 @@ func TestDesignEditSegmentFollowsDisplayedState(t *testing.T) {
 	for i, p := range aw {
 		if math.Abs(bw[i].WX-p.WX-400) > .01 || math.Abs(bw[i].WY-p.WY-200) > .01 || bw[i].WZ != p.WZ {
 			t.Fatalf("segment used cold layout rather than displayed state: %v -> %v", aw, bw)
+		}
+	}
+}
+
+func TestDesignEditResizePreservesDisplayedDimensions(t *testing.T) {
+	src := []byte("# keep this comment\nnodes:\n  scene:\n    shape: composite\n    parts:\n      - {id: api, shape: rectangle, label: API}\n")
+	doc, err := iso.ParseYAML(src)
+	if err != nil {
+		t.Fatal(err)
+	}
+	first, err := iso.DesignScene(doc, iso.DesignOptions{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	fields, err := first.Fields("yaml", src, "node", "api", 0)
+	if err != nil {
+		t.Fatal(err)
+	}
+	want := map[string]string{}
+	for _, f := range fields {
+		if f.Path == "geom.d" || f.Path == "geom.h" {
+			want[f.Path] = f.Eff
+		}
+	}
+	out, next, err := iso.ApplyDesignOpText("yaml", src, iso.EditOp{Kind: "set-field", Target: "node", ID: "api", Fields: map[string]string{"geom.w": "144"}}, iso.DesignOptions{Previous: &first.State})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(string(out), "# keep this comment") {
+		t.Fatal("lost source comment")
+	}
+	fields, err = next.Fields("yaml", out, "node", "api", 0)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, f := range fields {
+		if v, ok := want[f.Path]; ok && f.Value != v {
+			t.Fatalf("width resize changed %s: got %s want %s", f.Path, f.Value, v)
 		}
 	}
 }

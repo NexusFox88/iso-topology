@@ -139,6 +139,10 @@ func (h *r2Heap) Pop() any {
 // arrives on any heading other than the inward normal, the final stub→anchor
 // leg is charged one extra bend.
 func Route(src, dst RouterAnchor, obstacles []geometry.PlanRect, placedRoutes [][][2]float64) [][2]float64 {
+	return routeWithClearance(src, dst, obstacles, placedRoutes, false)
+}
+
+func routeWithClearance(src, dst RouterAnchor, obstacles []geometry.PlanRect, placedRoutes [][][2]float64, clearance bool) [][2]float64 {
 	if math.Abs(src.X-dst.X) < 1e-6 && math.Abs(src.Y-dst.Y) < 1e-6 {
 		return nil
 	}
@@ -158,7 +162,7 @@ func Route(src, dst RouterAnchor, obstacles []geometry.PlanRect, placedRoutes []
 	var obs []geometry.PlanRect
 	for _, r := range obstacles {
 		if r.Id == src.ID || r.Id == dst.ID || r.H <= geometry.PlanThinH ||
-			!geometry.SameFloor(routeZ, r) || geometry.EnclosesBoth(r, srcR, dstR) {
+			!geometry.SameFloor(routeZ, r) || !clearance && geometry.EnclosesBoth(r, srcR, dstR) {
 			continue
 		}
 		obs = append(obs, r)
@@ -179,6 +183,7 @@ func Route(src, dst RouterAnchor, obstacles []geometry.PlanRect, placedRoutes []
 		xs = append(xs, r.X-r2Clearance, r.X+r.W+r2Clearance)
 		ys = append(ys, r.Y-r2Clearance, r.Y+r.D+r2Clearance)
 	}
+
 	xs, ys = r2Coords(xs), r2Coords(ys)
 	nx, ny := len(xs), len(ys)
 	if nx > r2MaxGrid || ny > r2MaxGrid {
@@ -201,6 +206,15 @@ func Route(src, dst RouterAnchor, obstacles []geometry.PlanRect, placedRoutes []
 			}
 		}
 		for _, s := range placedSegs {
+			if clearance {
+				dx, dy := bx-ax, by-ay
+				ex, ey := s[1][0]-s[0][0], s[1][1]-s[0][1]
+				length, other := math.Hypot(dx, dy), math.Hypot(ex, ey)
+				if length > 0 && other > 0 && math.Abs(dx*ex+dy*ey)/(length*other) > .98 && math.Abs((s[0][0]-ax)*dy-(s[0][1]-ay)*dx)/length < 14 {
+					p, q := ((s[0][0]-ax)*dx+(s[0][1]-ay)*dy)/length, ((s[1][0]-ax)*dx+(s[1][1]-ay)*dy)/length
+					c += math.Max(0, math.Min(length, math.Max(p, q))-math.Max(0, math.Min(p, q))) * 2
+				}
+			}
 			if r2SegCross(pts[0], pts[1], s[0], s[1]) {
 				c += r2CrossCost
 			}

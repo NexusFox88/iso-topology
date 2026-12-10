@@ -30,6 +30,35 @@ func ApplyDesignEdit(format string, src []byte, op EditOp, before DesignResult) 
 		id, _ := url.PathUnescape(bits[len(bits)-1])
 		keys[id] = key
 	}
+	// A one-axis resize must keep the other dimensions the user saw. A newly
+	// authored partial geom otherwise falls back to legacy primitive dimensions.
+	// Materialize only dimensions, only for an explicit resize; previews and
+	// unrelated edits still leave automatic geometry in the design state.
+	if op.Kind == "set-field" && op.Target == "node" {
+		resizing := false
+		for _, key := range []string{"geom.w", "geom.d", "geom.h"} {
+			resizing = resizing || strings.TrimSpace(op.Fields[key]) != ""
+		}
+		if resizing {
+			fields, e := before.Fields(format, src, "node", op.ID, 0)
+			if e != nil {
+				return rollback(e)
+			}
+			changes := map[string]string{}
+			for k, v := range op.Fields {
+				changes[k] = v
+			}
+			for _, f := range fields {
+				if f.Path != "geom.w" && f.Path != "geom.d" && f.Path != "geom.h" {
+					continue
+				}
+				if _, edited := changes[f.Path]; !edited && f.Value == "" && f.Eff != "" {
+					changes[f.Path] = f.Eff
+				}
+			}
+			op.Fields = changes
+		}
+	}
 	var out []byte
 	var err error
 	switch {

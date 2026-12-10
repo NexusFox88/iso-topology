@@ -23,6 +23,7 @@ func RenderSceneWithReport(doc *model.Document) (render.SceneResult, diagnostics
 	report := buildRenderReport(doc, scene)
 	report.Display = diagnostics.ObserveDisplayReadability(scene.SVG)
 	if doc != nil {
+		report.Defects = append(report.Defects, diagnostics.SubmittedRouteCoverageReport(&scene)...)
 		report.Defects = append(report.Defects, diagnostics.GroupRouteReport(doc.Scene(), doc.Theme, doc.Canvas, &scene)...)
 	}
 	report.ConnectorLabels = scene.ConnectorLabels

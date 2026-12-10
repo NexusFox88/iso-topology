@@ -319,6 +319,9 @@ func (r *IsoRouter) resolveOrthogonal(ci int, c *model.Connector, collect bool) 
 			RouterAnchor{ID: fromID2, X: sStubX, Y: sStubY, DX: sdx, DY: sdy, Z: srcZ},
 			RouterAnchor{ID: toID2, X: tStubX, Y: tStubY, DX: tdx, DY: tdy, Z: tgtZ},
 			obstacles, placedRoutes)
+		if c.Elbow == "" {
+			v2Pts = r.repairProjectedSearch(v2Pts, RouterAnchor{ID: fromID2, X: sStubX, Y: sStubY, DX: sdx, DY: sdy, Z: srcZ}, RouterAnchor{ID: toID2, X: tStubX, Y: tStubY, DX: tdx, DY: tdy, Z: tgtZ})
+		}
 	}
 
 	var worldPts [][3]float64

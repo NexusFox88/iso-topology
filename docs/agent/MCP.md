@@ -61,7 +61,7 @@ For another local stdio client, merge this entry into its MCP configuration, pre
 
 The configuration above follows `latest`. [Download a release-pinned configuration](https://github.com/NexusFox88/iso-topology/releases/latest/download/mcp-config.json) when reproducibility is required. On Windows, use `npx.cmd` if the host cannot resolve `npx`. If the host does not inherit your shell PATH, use the absolute path to that executable. This starts a local process; it is not a remote HTTP endpoint.
 
-The package default starts the MCP server. Use `npx --yes --package=@nexusfox88/iso-topology@latest isotopo doctor` for a health check, or replace `doctor` with `studio` to open the editor. The [release tarball](https://github.com/NexusFox88/iso-topology/releases/download/v0.23.5/iso-topology-0.23.5.tgz) and native setup remain available.
+The package default starts the MCP server. Use `npx --yes --package=@nexusfox88/iso-topology@latest isotopo doctor` for a health check, or replace `doctor` with `studio` to open the editor. The [release tarball](https://github.com/NexusFox88/iso-topology/releases/download/v0.23.6/iso-topology-0.23.6.tgz) and native setup remain available.
 
 ### Agent skill
 
@@ -73,7 +73,7 @@ Choose your client and installation scope in the installer. For a reproducible s
 
 ### MCPB desktop bundle
 
-[v0.23.5 MCPB bundle](https://github.com/NexusFox88/iso-topology/releases/download/v0.23.5/iso-topology-mcp-0.23.5.mcpb) · [SHA-256](https://github.com/NexusFox88/iso-topology/releases/download/v0.23.5/mcpb-checksums.txt) · [Registry metadata](https://github.com/NexusFox88/iso-topology/releases/download/v0.23.5/server.json)
+[v0.23.6 MCPB bundle](https://github.com/NexusFox88/iso-topology/releases/download/v0.23.6/iso-topology-mcp-0.23.6.mcpb) · [SHA-256](https://github.com/NexusFox88/iso-topology/releases/download/v0.23.6/mcpb-checksums.txt) · [Registry metadata](https://github.com/NexusFox88/iso-topology/releases/download/v0.23.6/server.json)
 
 The bundle contains the same release's native stdio server for macOS, Linux and Windows on amd64/arm64. A compatible host supplies Node 18+. No Go toolchain or executable download at startup is required. Verify the bundle checksum before importing. Import the bundle through your host’s local-extension installer, then check that the tools appear in a new chat.
 {/* distribution:end */}

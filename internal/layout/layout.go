@@ -66,7 +66,7 @@ func applyLayout(n *model.Node, canvas *model.Canvas, modelAppearance bool) []mo
 			connectors = scopeConnectors(n.Parts, n.Connectors)
 		}
 		if modelAppearance {
-			arrangeModelGraph(n.Parts, connectors, n.Layout, cell, "nodes.scene", &issues)
+			arrangeSeparatedGraph(n.Parts, connectors, n.Layout, cell, "nodes.scene", &issues)
 		} else {
 			arrangeScopedGraph(n.Parts, connectors, n.Layout, cell, "nodes.scene", &issues)
 		}
@@ -410,13 +410,12 @@ func solveContainer(parts []*model.CompositePart, lay *model.Layout, owner *mode
 			}
 		}
 		if modelAppearance {
-			arrangeModelGraph(parts, scoped, lay, cell, path, issues)
+			arrangeSeparatedGraph(parts, scoped, lay, cell, path, issues)
 		} else {
 			arrangeScopedGraph(parts, scoped, lay, cell, path, issues)
 		}
 		// Automatic rank alignment can leave all children shifted away from
-		// the origin. Remove only that shared empty margin in opt-in model
-		// scenes. Authored pins and explicit group footprints remain authoritative.
+		// the origin. Remove only that shared empty margin. Authored pins and explicit group footprints remain authoritative.
 		if modelAppearance && owner != nil && len(pinned) == 0 &&
 			(owner.Geom == nil || owner.Geom.W <= 0 && owner.Geom.D <= 0) {
 			minX, minY := math.Inf(1), math.Inf(1)

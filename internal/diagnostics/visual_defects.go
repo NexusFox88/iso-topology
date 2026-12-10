@@ -32,11 +32,14 @@ func SceneVisualDefectsObserved(n *model.Node, theme *model.Theme, canvas *model
 		}
 		return d
 	}
-	if observed == nil && n != nil && len(n.Connectors) >= 2 {
+	if observed == nil && n != nil && len(n.Connectors) >= 1 {
 		s := render.RenderSceneObserved(&model.Document{Nodes: map[string]*model.Node{"scene": n}, Theme: theme, Canvas: canvas}, true)
 		observed = &s
 	}
 	d := connectorLabelDefectsObserved(n, theme, canvas, observed)
+	for k, v := range SubmittedRouteCoverage(observed) {
+		d[k] = v
+	}
 	if observed != nil && observed.IsoRouteCrowding != nil {
 		for k, v := range routing.IsoCrowdingDefects(observed.IsoRouteCrowding) {
 			d[k] = v
