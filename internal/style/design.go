@@ -3,8 +3,9 @@ package style
 import model "github.com/NexusFox88/iso-topology/internal/model"
 
 // ApplyDesignProfile supplies the versioned new-diagram defaults only when the
-// source has no theme. Compact solids reserve more of the final pixel budget
-// for information; the content measurer grows individual objects as needed.
+// source has no named theme. Partial theme fields override these defaults.
+// Compact solids reserve the pixel budget for information; the content measurer
+// grows individual objects as needed.
 func ApplyDesignProfile(doc *model.Document) { applyDesignProfile(doc, false) }
 
 // ApplyReadableDesignProfile supplies a candidate with complete short words.
@@ -12,16 +13,21 @@ func ApplyDesignProfile(doc *model.Document) { applyDesignProfile(doc, false) }
 func ApplyReadableDesignProfile(doc *model.Document) { applyDesignProfile(doc, true) }
 
 func applyDesignProfile(doc *model.Document, preserveWords bool) {
-	if doc.Theme != nil {
+	if doc.Theme != nil && doc.Theme.Use != "" {
 		return
 	}
+	authored := doc.Theme
 	var unsized []*model.Node
 	var parts []*model.CompositePart
+	automaticPresentation := false
 	var collect func([]*model.CompositePart)
 	collect = func(items []*model.CompositePart) {
 		for _, p := range items {
 			if p == nil {
 				continue
+			}
+			if p.Appearance == nil && (p.Geom == nil || textOnlyStyle(p.Style)) {
+				automaticPresentation = true
 			}
 			if p.Geom == nil && p.Appearance == nil {
 				parts = append(parts, p)
@@ -36,6 +42,11 @@ func applyDesignProfile(doc *model.Document, preserveWords bool) {
 			}
 			collect(n.Parts)
 		}
+	}
+	// Fully authored visual compositions retain their explicit presentation.
+	// A typography-only theme must not inject new materials into those nodes.
+	if authored != nil && !automaticPresentation && doc.Scene() != nil && len(doc.Scene().Parts) > 0 {
+		return
 	}
 	doc.Theme = &model.Theme{Use: "technical"}
 	ResolveThemeUse(doc)
@@ -61,6 +72,14 @@ func applyDesignProfile(doc *model.Document, preserveWords bool) {
 		g := geom
 		doc.Theme.ShapeGeoms[name] = &g
 	}
+	doc.Theme = mergeThemes(doc.Theme, authored)
+	// Parse-time caption measurement may materialize a text-only style even
+	// without a named theme. It must not disable the default tray role.
+	for _, p := range parts {
+		if model.IsContainerShape(p.Shape) && p.Role == "" && p.Preset == "" && textOnlyStyle(p.Style) {
+			p.Role = "tray"
+		}
+	}
 	ApplyRoleDefaults(doc)
 	if !preserveWords {
 		return
@@ -71,4 +90,8 @@ func applyDesignProfile(doc *model.Document, preserveWords bool) {
 	for _, p := range parts {
 		growFamilyGeometryForReading(&model.Node{Shape: p.Shape, Appearance: p.Appearance, Geom: p.Geom, Style: p.Style, Role: p.Role, Preset: p.Preset, Label: p.Label, Icon: p.Icon, Content: p.Content}, doc.Theme, true)
 	}
+}
+
+func textOnlyStyle(s *model.Style) bool {
+	return s == nil || s.Palette == nil && s.Stroke == nil && s.Effects == nil && len(s.Faces) == 0
 }

@@ -539,8 +539,8 @@
     "source": "docs/assets/cases/daytona-dev-workspace.json",
     "source_sha256": "16d982fd58804c49d8bf7207d835ef748f75714bfe10f0c28a1948e24e22e927",
     "files_sha256": {
-      "docs/assets/cases/daytona-dev-workspace.png": "d9d093d87723c74c9c73044883fdfacbcd4821b831c5346a05d2da91b0465337",
-      "docs/assets/cases/daytona-dev-workspace.svg": "038976708ca24f072cd5d0aa3b7d0a1c237e89a4adfe52a321d03f1d8858b530"
+      "docs/assets/cases/daytona-dev-workspace.png": "13e038bd00f14b0ad0bbfdbe37074df77c69df5f134481618389ebb4664394e3",
+      "docs/assets/cases/daytona-dev-workspace.svg": "096c9317ebbcce57a4b058ab7e94c7c0c67f123352152eaf572f1bab7ff32ac6"
     },
     "connectors": 7
   },
@@ -552,5 +552,13 @@
       "docs/assets/cases/deepseek-tool-loop.svg": "d035186b408caddf31692365a483d3ff9f1409b2c828d7b76ca9102ec2f1397b"
     },
     "connectors": 6
+  },
+  {
+    "source": "docs/assets/data-ai-feedback.yaml",
+    "source_sha256": "740336ee1da671d8a75406e45a56ca5d78152a59e573cf4ababf7fc70a3e14a2",
+    "files_sha256": {
+      "docs/assets/data-ai-feedback.svg": "8490ca6fbda4d900759859cf1d74a58090cb0b4cb950d64b8db0b30233e74786"
+    },
+    "connectors": 20
   }
 ]

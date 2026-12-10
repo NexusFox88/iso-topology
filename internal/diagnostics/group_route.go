@@ -27,7 +27,11 @@ func GroupRouteDefects(n *model.Node, theme *model.Theme, canvas *model.Canvas, 
 	captions := map[string]geometry.ScreenRegion{}
 	for _, p := range flat {
 		if p != nil && *model.CompositePartGroupLabel(p) {
-			captions[*model.CompositePartLabelFor(p)] = scene.PartContentRegions(p, theme, "text")
+			// Screen-oriented captions are placed later by the screen-label
+			// pipeline. An empty region is not a whole-canvas caption mask.
+			if ink := scene.PartContentRegions(p, theme, "text"); len(ink) > 0 {
+				captions[*model.CompositePartLabelFor(p)] = ink
+			}
 		}
 	}
 	if len(captions) == 0 {

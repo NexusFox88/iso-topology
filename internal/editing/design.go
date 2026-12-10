@@ -53,7 +53,7 @@ func DesignScene(doc *model.Document, opts DesignOptions, evaluate func(*model.D
 	return DesignSceneForEdit(doc, opts, evaluate, nil)
 }
 
-// DesignSceneForEdit can retain an established advanced composition when the
+// DesignSceneForEdit can retain an established composition when the
 // submitted edit introduces no new visual defect. It still renders and checks
 // the full result; insertion repair remains available for regressions.
 func DesignSceneForEdit(doc *model.Document, opts DesignOptions, evaluate func(*model.Document) (render.SceneResult, diagnostics.RenderReport), accepted *DesignResult) (DesignResult, error) {
@@ -116,6 +116,7 @@ func DesignSceneForEdit(doc *model.Document, opts DesignOptions, evaluate func(*
 			}
 		}
 	}
+	grouped := false
 	if flexible {
 		specs = []struct {
 			name, mode string
@@ -134,7 +135,7 @@ func DesignSceneForEdit(doc *model.Document, opts DesignOptions, evaluate func(*
 					gap        float64
 				}{"model-graph-open", "auto", 0, math.Max(2, baseGap)})
 		}
-		grouped := false
+		grouped = false
 		for _, p := range root.Parts {
 			if p != nil && len(p.Parts) > 0 {
 				grouped = true
@@ -163,6 +164,40 @@ func DesignSceneForEdit(doc *model.Document, opts DesignOptions, evaluate func(*
 			}{"column", "column", 0, baseGap})
 		}
 	}
+	if flexible && grouped && !scene.HasModelAppearance(root) {
+		for _, mode := range []string{"column", "row", "auto"} {
+			specs = append(specs, struct {
+				name, mode string
+				cols       int
+				gap        float64
+			}{"compact-groups-" + mode, mode, 0, baseGap})
+		}
+		groupCount := 0
+		for _, p := range root.Parts {
+			if p != nil && len(p.Parts) > 0 {
+				groupCount++
+			}
+		}
+		if groupCount >= 2 && groupCount == len(root.Parts) && groupCount <= 6 {
+			for i := 0; i < 2*groupCount; i++ {
+				specs = append(specs, struct {
+					name, mode string
+					cols       int
+					gap        float64
+				}{fmt.Sprintf("compact-groups-order-%d-open", i), "column", i, math.Max(2, baseGap)})
+			}
+		}
+		if groupCount >= 2 && groupCount == len(root.Parts) && groupCount <= 6 {
+			for i := 1; i < 2*groupCount; i++ {
+				specs = append(specs, struct {
+					name, mode string
+					cols       int
+					gap        float64
+				}{fmt.Sprintf("compact-groups-order-%d", i), "column", i, baseGap})
+			}
+		}
+	}
+
 	if opts.Previous != nil && !opts.Reflow {
 		specs = append([]struct {
 			name, mode string
@@ -201,6 +236,14 @@ func DesignSceneForEdit(doc *model.Document, opts DesignOptions, evaluate func(*
 			l := *root.Layout
 			candidate.Scene().Layout = &l
 		}
+		if strings.HasPrefix(name, "compact-groups-") {
+			gap := 1.2
+			if strings.HasSuffix(name, "-open") {
+				gap = 2
+			}
+
+			compactDesignGroups(candidate.Scene().Parts, gap)
+		}
 		if strings.HasPrefix(name, "group-") {
 			mode := "grid"
 			if name == "group-column" {
@@ -216,7 +259,11 @@ func DesignSceneForEdit(doc *model.Document, opts DesignOptions, evaluate func(*
 		}
 		// Resolve once. Rendering and diagnostics consume this exact chosen geometry.
 		var resolved *model.Node
-		if strings.HasPrefix(name, "model-graph") {
+		if strings.HasPrefix(name, "compact-groups-order-") {
+			resolved = layout.ResolvedGroupOrder(candidate.Scene(), candidate.Canvas, spec.cols)
+		} else if strings.HasPrefix(name, "compact-groups-") {
+			resolved = layout.ResolvedDesignGraph(candidate.Scene(), candidate.Canvas)
+		} else if strings.HasPrefix(name, "model-graph") {
 			resolved = layout.ResolvedModelGraph(candidate.Scene(), candidate.Canvas)
 		} else {
 			resolved = layout.ResolvedLayout(candidate.Scene(), candidate.Canvas)
@@ -250,7 +297,7 @@ func DesignSceneForEdit(doc *model.Document, opts DesignOptions, evaluate func(*
 			presentation = "whole-words"
 		}
 		current := &designCandidate{presentation: presentation, name: spec.name, doc: candidate, scene: drawn, report: report, defects: defects, state: state, movement: movement, space: space}
-		if spec.name == "stable" && !(accepted != nil && scene.HasModelAppearance(root) && accepted.defects != nil && defects.NoWorseThan(accepted.defects)) {
+		if spec.name == "stable" && !(accepted != nil && accepted.defects != nil && defects.NoWorseThan(accepted.defects)) {
 			var count int
 			current, count = refineDesignInsertions(current, base, opts.Previous, width, evaluate)
 			extra += count
@@ -258,11 +305,24 @@ func DesignSceneForEdit(doc *model.Document, opts DesignOptions, evaluate func(*
 		if best == nil {
 			best = current
 			baseline = defects
+			q := current.report.Readability
+			knownClear := true
+			for k := range current.defects {
+				if !strings.HasSuffix(k.Kind, "-unresolved") {
+					knownClear = false
+				}
+			}
+			if name == "stable" && current.movement == 0 && q.Occlusions+q.BodyOcclusions+q.Tunnels+q.Overlaps+q.Crossings == 0 && knownClear && current.report.Display != nil && len(current.report.Display.Targets) > 0 && current.report.Display.Targets[0].MinimumEmPX >= 12 {
+				// A verified zero-loss, stationary edit cannot improve by moving
+				// the whole diagram. Keep the exact submitted geometry in Studio.
+				specs = specs[:1]
+				break
+			}
 			continue
 		}
 		// A prettier bounding box cannot buy a newly hidden node, crossed body or
 		// lost label. Keep the baseline if no candidate is safely better.
-		if !defects.NoWorseThan(baseline) {
+		if !designDefectsAcceptable(defects, baseline, opts.Previous != nil || scene.HasModelAppearance(root)) {
 			continue
 		}
 		if designBetter(current, best, width) {
@@ -288,11 +348,18 @@ func DesignSceneForEdit(doc *model.Document, opts DesignOptions, evaluate func(*
 
 func designBetter(a, b *designCandidate, width float64) bool {
 	ar, br := a.report.Readability, b.report.Readability
-	critical := func(r diagnostics.ReadabilityReport) int {
-		return r.Occlusions + r.BodyOcclusions + r.Tunnels + r.Overlaps
+	critical := func(c *designCandidate) int {
+		r := c.report.Readability
+		count := r.Occlusions + r.BodyOcclusions + r.Tunnels + r.Overlaps
+		for k := range c.defects {
+			if k.Kind == "route-covered" {
+				count++
+			}
+		}
+		return count
 	}
-	if critical(ar) != critical(br) {
-		return critical(ar) < critical(br)
+	if critical(a) != critical(b) {
+		return critical(a) < critical(b)
 	}
 	captionHits := func(c *designCandidate) int {
 		n := 0
@@ -334,8 +401,15 @@ func designBetter(a, b *designCandidate, width float64) bool {
 		return math.Min(12, d.Targets[0].MinimumEmPX)
 	}
 	ae, be := em(a), em(b)
+	if (ae >= 12) != (be >= 12) {
+		return ae >= 12
+	}
 	if math.Abs(ae-be) > .25 {
 		return ae > be
+	}
+	// Visible intersections take precedence over secondary arrow spacing.
+	if ar.Crossings != br.Crossings {
+		return ar.Crossings < br.Crossings
 	}
 	// Equal-quality, equally stable drawings should leave an arrow enough
 	// room to read before minimizing bends and total wire length.
@@ -351,9 +425,6 @@ func designBetter(a, b *designCandidate, width float64) bool {
 	}
 	if av, bv := shortfall(a.space), shortfall(b.space); math.Abs(av-bv) > .01 {
 		return av < bv
-	}
-	if ar.Crossings != br.Crossings {
-		return ar.Crossings < br.Crossings
 	}
 	aspectPenalty := func(c *designCandidate) float64 {
 		if d := c.report.Display; d != nil && d.AspectRatio > 0 {
@@ -556,4 +627,33 @@ func designGeometryDiffers(a, b *model.Document) bool {
 		}
 	}
 	return false
+}
+
+// In a fresh ordinary composition no route has been accepted yet. Crossing
+// identity must not lock the search to the first arbitrary layout. Retain the
+// per-object gate for hidden content and every edit of an established project.
+func designDefectsAcceptable(after, before quality.VisualDefects, preserveCrossings bool) bool {
+	if preserveCrossings {
+		return after.NoWorseThan(before)
+	}
+	for k, v := range after {
+		if k.Kind != "crossing" && v > before[k]+1e-9 {
+			return false
+		}
+	}
+	return true
+}
+
+func compactDesignGroups(parts []*model.CompositePart, gap float64) {
+	for _, p := range parts {
+		if p == nil {
+			continue
+		}
+		compactDesignGroups(p.Parts, gap)
+		if p.Layout != nil && p.Layout.Mode == "auto" && p.Layout.Engine == "" && p.Layout.Gap == nil {
+			l := *p.Layout
+			l.Gap = &gap
+			p.Layout = &l
+		}
+	}
 }

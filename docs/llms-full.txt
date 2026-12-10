@@ -573,7 +573,7 @@ For another local stdio client, merge this entry into its MCP configuration, pre
 
 The configuration above follows `latest`. [Download a release-pinned configuration](https://github.com/NexusFox88/iso-topology/releases/latest/download/mcp-config.json) when reproducibility is required. On Windows, use `npx.cmd` if the host cannot resolve `npx`. If the host does not inherit your shell PATH, use the absolute path to that executable. This starts a local process; it is not a remote HTTP endpoint.
 
-The package default starts the MCP server. Use `npx --yes --package=@nexusfox88/iso-topology@latest isotopo doctor` for a health check, or replace `doctor` with `studio` to open the editor. The [release tarball](https://github.com/NexusFox88/iso-topology/releases/download/v0.23.5/iso-topology-0.23.5.tgz) and native setup remain available.
+The package default starts the MCP server. Use `npx --yes --package=@nexusfox88/iso-topology@latest isotopo doctor` for a health check, or replace `doctor` with `studio` to open the editor. The [release tarball](https://github.com/NexusFox88/iso-topology/releases/download/v0.23.6/iso-topology-0.23.6.tgz) and native setup remain available.
 
 ### Agent skill
 
@@ -585,7 +585,7 @@ Choose your client and installation scope in the installer. For a reproducible s
 
 ### MCPB desktop bundle
 
-[v0.23.5 MCPB bundle](https://github.com/NexusFox88/iso-topology/releases/download/v0.23.5/iso-topology-mcp-0.23.5.mcpb) · [SHA-256](https://github.com/NexusFox88/iso-topology/releases/download/v0.23.5/mcpb-checksums.txt) · [Registry metadata](https://github.com/NexusFox88/iso-topology/releases/download/v0.23.5/server.json)
+[v0.23.6 MCPB bundle](https://github.com/NexusFox88/iso-topology/releases/download/v0.23.6/iso-topology-mcp-0.23.6.mcpb) · [SHA-256](https://github.com/NexusFox88/iso-topology/releases/download/v0.23.6/mcpb-checksums.txt) · [Registry metadata](https://github.com/NexusFox88/iso-topology/releases/download/v0.23.6/server.json)
 
 The bundle contains the same release's native stdio server for macOS, Linux and Windows on amd64/arm64. A compatible host supplies Node 18+. No Go toolchain or executable download at startup is required. Verify the bundle checksum before importing. Import the bundle through your host’s local-extension installer, then check that the tools appear in a new chat.
 {/* distribution:end */}
@@ -4492,7 +4492,7 @@ Source: https://iso-topology.mintlify.site/getting-started/01-install
 Install the CLI, build from source, or add the Go library to your project.
 
 {/* distribution:start */}
-## Install the stable release — v0.23.5
+## Install the stable release — v0.23.6
 
 No Go toolchain or model API key is required. Choose the entry point for your workflow.
 
@@ -4565,7 +4565,7 @@ Upgrade: stop Studio and rerun the installer for the desired version; rerun `npm
 
 ### Manual download
 
-[Download v0.23.5 native archives, checksums and MCPB](https://github.com/NexusFox88/iso-topology/releases/tag/v0.23.5).
+[Download v0.23.6 native archives, checksums and MCPB](https://github.com/NexusFox88/iso-topology/releases/tag/v0.23.6).
 
 macOS, Linux and Windows each have amd64 and arm64 builds. SVG needs no extra renderer; PNG needs an optional rasterizer.
 {/* distribution:end */}
@@ -6678,6 +6678,58 @@ automatic candidates more routing room. These are display budgets, not commands
 to invent or remove architecture. `--width` overrides the budget. Studio and the
 [locally built browser editor](/guides/local-browser-build) expose the same **Diagram use** choice; projects retain the use and
 width across edits, undo and reopening. Changing use does not imply reflow.
+
+## Design a grouped Data + AI system
+
+The example below keeps all 18 components and 20 relationships: event ingestion,
+a retrieval-augmented agent service, and an evaluation feedback loop. Its source
+contains no coordinates, dimensions, routing waypoints or theme overrides.
+
+![Ingestion, agent service and evaluation feedback, laid out automatically](../assets/data-ai-feedback.svg)
+
+[Open the full-size SVG](../assets/data-ai-feedback.svg) · [Architecture source](https://github.com/NexusFox88/iso-topology/blob/main/docs/assets/data-ai-feedback.yaml)
+
+Ask your agent:
+
+```text
+Use the Data + AI example to create a deployment diagram at 1600px.
+Keep every component and relationship. Save the SVG and editable project.
+Then add an Audit component connected to Traces, using the saved project
+as the starting point. Inspect labels, arrows and crossings, and reopen
+that project to verify the edit.
+```
+
+To reproduce the initial diagram manually:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/data-ai-feedback.yaml -o data-ai-feedback.yaml
+isotopo design --purpose deployment --width 1600 data-ai-feedback.yaml out/data-ai
+isotopo studio out/data-ai/project.isotopo.json
+```
+
+Automatic design compares group arrangements and the routes they actually
+produce. It can remove shared empty margins and take a bounded detour to avoid
+a crossing. It keeps explicit positions, dimensions and routing constraints.
+Ordinary node materials and silhouettes remain the default; advanced node
+appearance is a separate, optional choice.
+
+Read the diagram at its intended width. A 320px or 576px thumbnail is useful for
+recognizing the structure, but cannot make all 18 labels readable. Open the SVG
+or zoom in Studio. The report's display measurements help distinguish a compact
+preview from a readable publication size; they are not a guarantee for every
+architecture or set of constraints.
+
+### Override typography without replacing the theme
+
+A partial override such as `theme: {text: {size: 28}}` keeps the default design
+palette, materials and node proportions. Add `orient: screen` for horizontal
+labels. Named themes and explicit node styles still take precedence. Larger
+text can change measured dimensions and the selected arrangement, so inspect
+the result again rather than assuming a font change is layout-neutral.
+
+Keep the returned project for later edits. Changing a label with the same ID
+preserves identity; inserting or removing a component can require local repair.
+[See the edit–save–reopen workflow](./preserve-diagram-layout.md).
 
 ## Give body content a readable surface
 
@@ -11524,7 +11576,7 @@ Source: https://iso-topology.mintlify.site/zh/getting-started/01-install
 安装本地 CLI 和 MCP 服务，配置 Go 二进制路径，理解 main 与标签版本。
 
 {/* distribution:start */}
-## 安装稳定版 — v0.23.5
+## 安装稳定版 — v0.23.6
 
 无需 Go 或模型 API Key。选择与你当前工作流匹配的入口。
 
@@ -11597,7 +11649,7 @@ MCP 客户端使用 `npx --yes @nexusfox88/iso-topology@latest`；包名的默�
 
 ### 手动下载
 
-[下载 v0.23.5 的原生包、校验文件与 MCPB](https://github.com/NexusFox88/iso-topology/releases/tag/v0.23.5).
+[下载 v0.23.6 的原生包、校验文件与 MCPB](https://github.com/NexusFox88/iso-topology/releases/tag/v0.23.6).
 
 macOS / Linux / Windows 均提供 amd64 与 arm64；SVG 无额外渲染依赖，PNG 需要可选光栅化工具。
 {/* distribution:end */}

@@ -21,6 +21,8 @@ import (
 
 type Example struct {
 	Design   bool     `json:"design,omitempty"`
+	Width    int      `json:"width,omitempty"`
+	Purpose  string   `json:"purpose,omitempty"`
 	Portable bool     `json:"portable,omitempty"`
 	Source   string   `json:"source"`
 	SVG      string   `json:"svg"`
@@ -70,7 +72,7 @@ func renderExample(e Example) (string, []iso.ConnectorRoute, error) {
 	}
 	svg, routes := iso.RenderWithRouteInfo(d.Scene(), d.Theme, d.Canvas, d.Annotations)
 	if e.Design {
-		result, err := iso.DesignScene(d, iso.DesignOptions{Width: 960})
+		result, err := iso.DesignScene(d, e.designOptions())
 		if err != nil {
 			return "", nil, err
 		}
@@ -240,7 +242,7 @@ func reviewPlanExample(e Example, dir string, args []string) error {
 	scene, report := iso.RenderSceneWithReport(d)
 	if e.Design {
 		d.Canvas.Projection = ""
-		result, err := iso.DesignScene(d, iso.DesignOptions{Width: 960})
+		result, err := iso.DesignScene(d, e.designOptions())
 		if err != nil {
 			return err
 		}
@@ -260,4 +262,12 @@ func reviewPlanExample(e Example, dir string, args []string) error {
 	}
 	write(filepath.Join(folder, "report.json"), append(b, '\n'))
 	return nil
+}
+
+func (e Example) designOptions() iso.DesignOptions {
+	width := e.Width
+	if width == 0 {
+		width = 960
+	}
+	return iso.DesignOptions{Width: float64(width), Purpose: e.Purpose}
 }

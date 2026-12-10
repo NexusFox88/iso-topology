@@ -51,3 +51,14 @@ func TestGroupRouteSubmittedInk(t *testing.T) {
 		t.Fatal("distant route counted")
 	}
 }
+
+// Screen labels have no iso-plane ink: nil must not act as an unbounded mask.
+func TestGroupRouteScreenCaptionDoesNotCoverCanvas(t *testing.T) {
+	n := &model.Node{Shape: "composite", Parts: []*model.CompositePart{{ID: "group", Shape: "group", Label: "Platform", Parts: []*model.CompositePart{{ID: "service", Shape: "rectangle"}}}}}
+	theme := &model.Theme{}
+	theme.Text = &model.Text{Orient: "screen"}
+	d := &routing.ConnectorDrawing{Kind: "polyline", StrokeWidth: 2, Points: [][2]float64{{1000, 1000}, {1200, 1000}}, Coverage: routing.ConnectorBodyCoverage{Spans: []routing.ConnectorCoverSpan{{Segment: 0, T0: 0, T1: 1}}}}
+	if got := GroupRouteDefects(n, theme, nil, &render.SceneResult{Routes: []routing.ConnectorRoute{{Drawing: d}}}); len(got) != 0 {
+		t.Fatalf("empty caption geometry treated as a canvas mask: %+v", got)
+	}
+}

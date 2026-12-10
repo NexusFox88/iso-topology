@@ -1,6 +1,7 @@
 package routing
 
 import (
+	"fmt"
 	"math"
 	"sort"
 	"strings"
@@ -14,7 +15,7 @@ import (
 // than assuming that a clear world footprint implies a visible screen stroke.
 // Authored anchors and height transitions retain the original route contract.
 func (r *IsoRouter) simplifyAutomaticIso(ci int, c *model.Connector, original IsoPath, collect bool) IsoPath {
-	if c.Routing != "orthogonal" || strings.Contains(c.From, ".") || strings.Contains(c.To, ".") || c.Bend != nil || c.Elbow != "" || len(c.Waypoints) > 0 || len(c.Waypoints3D) > 0 {
+	if (c.Routing != "orthogonal" && c.Routing != "orthogonal2") || strings.Contains(c.From, ".") || strings.Contains(c.To, ".") || c.Bend != nil || c.Elbow != "" || len(c.Waypoints) > 0 || len(c.Waypoints3D) > 0 {
 		return original
 	}
 	a, okA := r.Anchors.ByID[c.From]
@@ -23,6 +24,7 @@ func (r *IsoRouter) simplifyAutomaticIso(ci int, c *model.Connector, original Is
 		return original
 	}
 	tx, ty, z := r.Anchors.Tx, r.Anchors.Ty, a.OffWZ
+
 	source, target := PartBodyRegion(a, tx, ty), PartBodyRegion(b, tx, ty)
 	if len(source) == 0 || len(target) == 0 {
 		return original
@@ -55,6 +57,25 @@ func (r *IsoRouter) simplifyAutomaticIso(ci int, c *model.Connector, original Is
 		}
 	}
 	coverageParts := prepareCoverage(paint)
+	var captionPaint []ConnectorPaintPart
+	for i, region := range r.captionRegions {
+		expanded := make(geometry.ScreenRegion, len(region))
+		for j, poly := range region {
+			expanded[j] = planCrowdingEnvelope(poly, width/2+2)
+		}
+		captionPaint = append(captionPaint, ConnectorPaintPart{Id: fmt.Sprintf("caption:%d", i), Region: expanded})
+	}
+	captionParts := prepareCoverage(captionPaint)
+	captionCost := func(points [][2]float64) float64 {
+		cost := 0.0
+		for _, span := range observePreparedCoverage(&ConnectorDrawing{Kind: "polyline", Points: points}, captionParts).Spans {
+			if len(span.OpaqueParts) > 0 {
+				a, b := points[span.Segment], points[span.Segment+1]
+				cost += math.Hypot(b[0]-a[0], b[1]-a[1]) * (span.T1 - span.T0)
+			}
+		}
+		return cost
+	}
 	clip := func(points [][2]float64) [][2]float64 {
 		points = ClipRouteEndRegion(points, target, 2)
 		return ClipRouteStartRegion(points, source, 1)
@@ -74,16 +95,30 @@ func (r *IsoRouter) simplifyAutomaticIso(ci int, c *model.Connector, original Is
 	bestVisible := clip(append([][2]float64(nil), original.Points...))
 	best := original
 	bestClear := clear(bestVisible)
+	initialClear := bestClear
+	if c.Routing == "orthogonal2" && initialClear {
+		return original
+	}
+	bestCaption := captionCost(bestVisible)
 	bestBends, bestLength := isoSimpleMeasure(bestVisible)
 	others := append([][][2]float64(nil), r.placedVisible...)
 	others = append(others, r.referenceVisible[min(ci+1, len(r.referenceVisible)):]...)
 	baseCrowding := make([]float64, len(others))
+	bestCrowding := 0.0
+	initialLength := bestLength
+	initialBends := bestBends
+	initialTunnels := RouteTunnels(original.RouteWorld, c.From, c.To, z, r.obstacles)
+
 	for i, route := range others {
 		baseCrowding[i] = isoSimpleCrowding(bestVisible, [][][2]float64{route})
+		bestCrowding += baseCrowding[i]
 	}
 	consider := func(world [][2]float64) {
 		world = isoSimpleCompact(world)
 		if len(world) < 2 || !source.ContainsEndpoint(project(world[0])) || !target.ContainsEndpoint(project(world[len(world)-1])) {
+			return
+		}
+		if r.grouped && RouteTunnels(world, c.From, c.To, z, r.obstacles) > initialTunnels {
 			return
 		}
 		screen := make([][2]float64, len(world))
@@ -92,19 +127,42 @@ func (r *IsoRouter) simplifyAutomaticIso(ci int, c *model.Connector, original Is
 		}
 		visible := clip(screen)
 		bends, length := isoSimpleMeasure(visible)
-		if length < 8 || bestClear && (bends > bestBends || (bends == bestBends && length >= bestLength-4)) {
+		if length < 8 {
 			return
 		}
 		if !clear(visible) {
 			return
 		}
+		crowding := 0.0
 		for i, route := range others {
-			if isoSimpleCrowding(visible, [][][2]float64{route}) > baseCrowding[i]+.01 {
+			cost := isoSimpleCrowding(visible, [][][2]float64{route})
+			if (!r.grouped || initialClear || i < len(r.placedVisible)) && cost > baseCrowding[i]+.01 {
+				return
+			}
+			crowding += cost
+		}
+		caption := captionCost(visible)
+		if bestClear {
+			if caption > bestCaption+.01 || r.grouped && crowding > bestCrowding+.01 {
+				return
+			}
+			if caption >= bestCaption-.01 && (!r.grouped || crowding >= bestCrowding-.01) {
+				if bends > bestBends || bends == bestBends && length >= bestLength-4 {
+					return
+				}
+			} else if bends > max(6, initialBends+2) || length > initialLength*2+128 {
 				return
 			}
 		}
 		// A tiny segment under an arrow is not an improvement over a longer route.
-		for i := 1; i < len(visible); i++ {
+		segments := []int{1, len(visible) - 1}
+		if !r.grouped {
+			segments = nil
+			for i := 1; i < len(visible); i++ {
+				segments = append(segments, i)
+			}
+		}
+		for _, i := range segments {
 			if math.Hypot(visible[i][0]-visible[i-1][0], visible[i][1]-visible[i-1][1]) < 8 {
 				return
 			}
@@ -116,6 +174,8 @@ func (r *IsoRouter) simplifyAutomaticIso(ci int, c *model.Connector, original Is
 			}
 		}
 		bestBends, bestLength, bestClear = bends, length, true
+		bestCrowding = crowding
+		bestCaption = caption
 	}
 	// Shared-axis corridors provide straight routes even when face centres differ.
 	for axis := 0; axis < 2; axis++ {
@@ -140,8 +200,9 @@ func (r *IsoRouter) simplifyAutomaticIso(ci int, c *model.Connector, original Is
 
 	// A route that crosses a body needs an escape lane before it needs fewer
 	// bends. Offer bounded two-bend detours along actual obstacle margins.
-	// Only invoke this fallback when the original submitted route was blocked.
-	if !clear(bestVisible) {
+	// A bounded detour can also remove a crossing; bend minimization must not
+	// trap an otherwise clear route in an avoidable intersection.
+	if !initialClear || r.grouped && (!bestClear || bestCrowding > .01 || bestCaption > .01) {
 		ids := make([]string, 0, len(r.Anchors.ByID))
 		for id := range r.Anchors.ByID {
 			ids = append(ids, id)
@@ -157,6 +218,67 @@ func (r *IsoRouter) simplifyAutomaticIso(ci int, c *model.Connector, original Is
 			}
 			for _, y := range []float64{p.OffWY - 24, p.OffWY + p.D + 24} {
 				consider([][2]float64{sc, {sc[0], y}, {tc[0], y}, tc})
+			}
+		}
+	}
+	// Search the remaining orthogonal corridor only when the bounded short
+	// alternatives leave a real obstruction or conflict. Projected envelopes
+	// account for tall bodies rather than relying on ground footprints alone.
+	if (r.grouped || c.Routing == "orthogonal2") && (!bestClear || bestCrowding > .01 || bestCaption > .01) {
+		var obstacles []geometry.PlanRect
+		ids := make([]string, 0, len(r.Anchors.ByID))
+		for id := range r.Anchors.ByID {
+			ids = append(ids, id)
+		}
+		sort.Strings(ids)
+		for _, id := range ids {
+			p := r.Anchors.ByID[id]
+			if p.IsSubstrate || id == c.From || id == c.To {
+				continue
+			}
+			x0, y0, x1, y1 := math.Inf(1), math.Inf(1), math.Inf(-1), math.Inf(-1)
+			for _, poly := range PartBodyRegion(p, tx, ty) {
+				for _, v := range poly {
+					x, y := geometry.IsoUnproject(v[0]-tx, v[1]-ty, z)
+					x0, y0, x1, y1 = math.Min(x0, x), math.Min(y0, y), math.Max(x1, x), math.Max(y1, y)
+				}
+			}
+			if !math.IsInf(x0, 1) {
+				obstacles = append(obstacles, geometry.PlanRect{Id: id, X: x0, Y: y0, Z: z, W: x1 - x0, D: y1 - y0, H: geometry.PlanThinH + 1})
+			}
+		}
+		for i, region := range r.captionRegions {
+			x0, y0, x1, y1 := math.Inf(1), math.Inf(1), math.Inf(-1), math.Inf(-1)
+			for _, poly := range region {
+				for _, v := range poly {
+					x, y := geometry.IsoUnproject(v[0]-tx, v[1]-ty, z)
+					x0, y0, x1, y1 = math.Min(x0, x), math.Min(y0, y), math.Max(x1, x), math.Max(y1, y)
+				}
+			}
+			if !math.IsInf(x0, 1) {
+				obstacles = append(obstacles, geometry.PlanRect{Id: fmt.Sprintf("caption:%d", i), X: x0 - 6, Y: y0 - 6, Z: z, W: x1 - x0 + 12, D: y1 - y0 + 12, H: geometry.PlanThinH + 1})
+			}
+		}
+		worldOthers := make([][][2]float64, 0, len(others))
+		for _, line := range others {
+			var w [][2]float64
+			for _, p := range line {
+				x, y := geometry.IsoUnproject(p[0]-tx, p[1]-ty, z)
+				w = append(w, [2]float64{x, y})
+			}
+			worldOthers = append(worldOthers, w)
+		}
+
+		dx, dy := 1., 1.
+		if tc[0] < sc[0] {
+			dx = -1
+		}
+		if tc[1] < sc[1] {
+			dy = -1
+		}
+		for _, sd := range [][2]float64{{dx, 0}, {0, dy}} {
+			for _, td := range [][2]float64{{-dx, 0}, {0, -dy}} {
+				consider(routeWithClearance(RouterAnchor{ID: c.From, X: sc[0], Y: sc[1], DX: sd[0], DY: sd[1], Z: z}, RouterAnchor{ID: c.To, X: tc[0], Y: tc[1], DX: td[0], DY: td[1], Z: z}, obstacles, worldOthers, true))
 			}
 		}
 	}

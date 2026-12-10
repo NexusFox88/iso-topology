@@ -102,7 +102,7 @@ func injectScreenLabelsProtected(svg string, infos []scene.PartInfo, extraObstac
 		// that should eject its caption from the entire group. Keep sibling
 		// trays, actual node bodies, group captions and settled text protected.
 		supports := map[string]bool{}
-		if p.Shape == "model" {
+		if p.Shape == "model" || p.ParentID != "" && p.LabelBg == "" && p.LabelBorder == "" {
 			for parent := p.ParentID; parent != "" && !supports[parent]; parent = byID[parent].ParentID {
 				supports[parent] = true
 			}
@@ -118,7 +118,7 @@ func injectScreenLabelsProtected(svg string, infos []scene.PartInfo, extraObstac
 			others = append(others, o)
 		}
 		bx, by := routing.PlaceTextBox(boxW, boxH, partRects[i], cx-boxW/2, baseY, sceneCx, sceneCy, others)
-		if p.Shape == "model" && block.Font != nil {
+		if (p.Shape == "model" || p.ParentID != "" && p.LabelBg == "" && p.LabelBorder == "") && block.Font != nil {
 			bx, by = routing.PlaceModelCaption(boxW, boxH, partRects[i], cx-boxW/2, baseY, others)
 			if protection.ModelPrecise {
 				blocked := func(box geometry.ScreenRect) bool {

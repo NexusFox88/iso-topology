@@ -47,6 +47,58 @@ to invent or remove architecture. `--width` overrides the budget. Studio and the
 [locally built browser editor](/guides/local-browser-build) expose the same **Diagram use** choice; projects retain the use and
 width across edits, undo and reopening. Changing use does not imply reflow.
 
+## Design a grouped Data + AI system
+
+The example below keeps all 18 components and 20 relationships: event ingestion,
+a retrieval-augmented agent service, and an evaluation feedback loop. Its source
+contains no coordinates, dimensions, routing waypoints or theme overrides.
+
+![Ingestion, agent service and evaluation feedback, laid out automatically](../assets/data-ai-feedback.svg)
+
+[Open the full-size SVG](../assets/data-ai-feedback.svg) · [Architecture source](https://github.com/NexusFox88/iso-topology/blob/main/docs/assets/data-ai-feedback.yaml)
+
+Ask your agent:
+
+```text
+Use the Data + AI example to create a deployment diagram at 1600px.
+Keep every component and relationship. Save the SVG and editable project.
+Then add an Audit component connected to Traces, using the saved project
+as the starting point. Inspect labels, arrows and crossings, and reopen
+that project to verify the edit.
+```
+
+To reproduce the initial diagram manually:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/data-ai-feedback.yaml -o data-ai-feedback.yaml
+isotopo design --purpose deployment --width 1600 data-ai-feedback.yaml out/data-ai
+isotopo studio out/data-ai/project.isotopo.json
+```
+
+Automatic design compares group arrangements and the routes they actually
+produce. It can remove shared empty margins and take a bounded detour to avoid
+a crossing. It keeps explicit positions, dimensions and routing constraints.
+Ordinary node materials and silhouettes remain the default; advanced node
+appearance is a separate, optional choice.
+
+Read the diagram at its intended width. A 320px or 576px thumbnail is useful for
+recognizing the structure, but cannot make all 18 labels readable. Open the SVG
+or zoom in Studio. The report's display measurements help distinguish a compact
+preview from a readable publication size; they are not a guarantee for every
+architecture or set of constraints.
+
+### Override typography without replacing the theme
+
+A partial override such as `theme: {text: {size: 28}}` keeps the default design
+palette, materials and node proportions. Add `orient: screen` for horizontal
+labels. Named themes and explicit node styles still take precedence. Larger
+text can change measured dimensions and the selected arrangement, so inspect
+the result again rather than assuming a font change is layout-neutral.
+
+Keep the returned project for later edits. Changing a label with the same ID
+preserves identity; inserting or removing a component can require local repair.
+[See the edit–save–reopen workflow](./preserve-diagram-layout.md).
+
 ## Give body content a readable surface
 
 Unthemed `design` chooses a shallow top information panel for box-family nodes

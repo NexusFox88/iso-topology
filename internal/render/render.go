@@ -197,15 +197,19 @@ func RenderCompositeWithVisibility(n *model.Node, theme *model.Theme, canvas *mo
 			resolvedBody := iso25d.ShapeBody(shape, opts)
 			body = &resolvedBody
 		}
+		var captionRegion geometry.ScreenRegion
+		if *model.CompositePartGroupLabel(p) {
+			captionRegion = scenepkg.PartContentRegions(p, theme, "text")
+		}
 		infos[i] = scenepkg.PartInfo{
 			Id: infoID, ParentID: scenepkg.ParentOf(captionTree, strings.Split(infoID, "~")[0]), Shape: strings.ToLower(strings.TrimSpace(shape)),
 			W: w, D: d, H: h, OffWX: ox, OffWY: oy, OffWZ: oz,
 			ScreenLabel: screenLabel, LabelBg: labelBg, LabelBorder: labelBorder,
 			LabelColor: labelColor, LabelFamily: labelFamily, LabelWeight: labelWeight,
-			LabelFontSize: labelSize,
-			Sides:         sidesOf(p),
-			IsSubstrate:   (*model.CompositePartIsSubstrate(p)),
-			Body:          body,
+			LabelFontSize: labelSize, CaptionRegion: captionRegion,
+			Sides:       sidesOf(p),
+			IsSubstrate: (*model.CompositePartIsSubstrate(p)),
+			Body:        body,
 		}
 	}
 
@@ -226,6 +230,11 @@ func RenderCompositeWithVisibility(n *model.Node, theme *model.Theme, canvas *mo
 	//                       = painted first = furthest back)
 	var connRects []geometry.ScreenRect
 	protection := routing.ScreenLabelProtection{ModelPrecise: scenepkg.HasModelAppearance(n), ModelUncertain: len(anns) > 0 || len(n.Annotations) > 0, Uncertain: len(anns) > 0 || len(n.Annotations) > 0}
+	for _, p := range infos {
+		if p.ScreenLabel != "" && p.ParentID != "" && p.LabelBg == "" && p.LabelBorder == "" {
+			protection.ModelPrecise = true
+		}
+	}
 	var labelProtection *routing.ScreenLabelProtection
 	for _, p := range infos {
 		if p.ScreenLabel != "" {

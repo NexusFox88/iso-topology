@@ -57,3 +57,44 @@ func ResolveLowered(doc *model.Document) map[string]*model.CompositePart {
 	}
 	return m
 }
+
+// ResolvedGroupOrder evaluates cyclic/reflected sibling orders without
+// changing authored order or connector identity. Design ranks the routed output.
+func ResolvedGroupOrder(n *model.Node, canvas *model.Canvas, order int) *model.Node {
+	source := n.Parts
+	n = scene.CloneSceneForEval(n)
+	parts := append([]*model.CompositePart(nil), n.Parts...)
+	if len(parts) == 0 {
+		return n
+	}
+	for i := range parts {
+		j := (i + order) % len(parts)
+		if order >= len(parts) {
+			j = len(parts) - 1 - j
+		}
+		n.Parts[i] = parts[j]
+	}
+	applyLayout(n, canvas, true)
+	byID := map[string]*model.CompositePart{}
+	for _, p := range n.Parts {
+		if p != nil {
+			byID[p.ID] = p
+		}
+	}
+	for i, p := range source {
+		if p != nil {
+			n.Parts[i] = byID[p.ID]
+		} else {
+			n.Parts[i] = nil
+		}
+	}
+	return n
+}
+
+// ResolvedDesignGraph offers graph-aware group layout as a measured candidate.
+// Plain render keeps its existing layout; Design compares actual output first.
+func ResolvedDesignGraph(n *model.Node, canvas *model.Canvas) *model.Node {
+	n = scene.CloneSceneForEval(n)
+	applyLayout(n, canvas, true)
+	return n
+}
