@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-11",
+  "client": "Codex CLI, actual model-driven terminal sessions",
+  "runtime": "0.23.6, npm @latest resolved for current replay and edits",
+  "first_run_runtime": "0.23.0 native, retained separately in local evidence",
+  "skill_source_commit": "bc603909cad3ac604caf870fa63617f98ea70e7f",
+  "baseline_nodes": 12,
+  "baseline_edges": 21,
+  "cache_nodes": 13,
+  "cache_edges": 24,
+  "original_ids_and_edges_preserved": true,
+  "studio_label_preserved": "Trace store",
+  "studio_offset_preserved": {
+    "wx": 24
+  },
+  "agent_next_label": "Quality checks",
+  "handoff_layout_state_equal": true,
+  "ordinary_node_appearances": true,
+  "remaining_visual_limit": "Cache hit label is detached after automatic reflow; route-clearance warning remains. Thumbnail views are overviews only.",
+  "files_sha256": {
+    "before-studio.isotopo.json": "bef058cc9351ac34c3e66463f32c0e284bcdaffd99c8dfbe4d2a650f0ff29585",
+    "corrected-layout-state.json": "9924cacaecde38876bf5f62ad6504ea6dba07d6dfeb79e86ed7f7ee28213a32b",
+    "corrected-project.isotopo.json": "2c70571f38803f2ffe38275c71ebdbed1c163db74f96fedc57f1aac21ebcc3f6",
+    "corrected-report.json": "17ce639ba626f3956af6cbe6b450f503ca74f26eb04faae17b2fd8392d75045c",
+    "corrected-source.yaml": "cdd53ffebfc4715f3614cbd36110a4efb8bca3d271f24202b2b4b3b15eb5221b",
+    "corrected-topology.svg": "9a67f6e4ed976396f9e623c017b7308cb6c5e1fea2584fe67aa4357936ff346f",
+    "correction-request.txt": "b694506e9a05ea8ad733e1587e7d6cdcef76e0cbf81ae22d8ea4b24e44331009",
+    "current-layout-state.json": "2062bcc2a6f64070789a8aaac9215107b8191e8f2e6619b4290ca85de2d84698",
+    "current-project.isotopo.json": "79cebf30a6152a732fdc7b08245cf3c1f59b2706d7ec52bc0a03dd389b0eb726",
+    "current-report.json": "ac068ce9bbab704b1fb2297e9929ec58c1b2b535c898c13ed6558d1d7976d0ec",
+    "current-request.txt": "bd1d62fd2476d5cf01cbe973c9e2b59d30d4148b7f236771ddc33000d6387ab4",
+    "current-source.yaml": "d0f3601ef97fa83ca6842e9f5f8c9256cb56dcd3dc55185ca7cef8766fdce439",
+    "current-topology.svg": "b547af610f823d603729c6ec1fb4ef6fec3a9913d619cf71ef450a18f71b6f84",
+    "handoff-project.isotopo.json": "10e3a0633dbc0f49da9952d99ef1bcdce608b85755e7176076439061c1c584e0",
+    "handoff-report.json": "2b7327e47701da92c2eec54d63c419c60da85acdf1f1b1c04ccbacac10b84827",
+    "handoff-request.txt": "e54d4ca5804701c9127c51059e4c73c98bfdedeb1897af886cbfe298cba368a9",
+    "request.txt": "f9a2003611989ba07ee2062ad2eead60b896edb84fc205bad7c42b553f6c0171",
+    "studio-saved.isotopo.json": "5357cbb731d3e59667c311b50344cabcc943cd4ec20aa25f674570c8da7006c5",
+    "studio.png": "ce22801cb79c745c8409317a4e03941263ef526b00a2db6d8f36bd8f2ccd4ec7"
+  }
+}

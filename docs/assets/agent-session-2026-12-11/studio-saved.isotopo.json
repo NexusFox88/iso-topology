@@ -1,0 +1,117 @@
+{
+  "version": 1,
+  "format": "yaml",
+  "source": "nodes:\n  architecture:\n    shape: composite\n    layout: {mode: auto}\n    parts:\n      - {id: documents, shape: cylinder, label: Document storage}\n      - {id: ingest, shape: rectangle, label: Ingest worker}\n      - {id: chunker, shape: rectangle, label: Chunker}\n      - {id: embedding, shape: rectangle, label: Embedding model}\n      - {id: index, shape: cylinder, label: Vector index}\n      - {id: client, shape: rectangle, label: Web client}\n      - {id: gateway, shape: rectangle, label: API gateway}\n      - {id: cache, shape: cylinder, label: Answer cache}\n      - {id: retrieval, shape: rectangle, label: Retrieval service}\n      - {id: answer, shape: rectangle, label: Answer model}\n      - {id: tools, shape: rectangle, label: Tool service}\n      - { id: telemetry, shape: rectangle, label: \"Trace store\", offset: { wx: 24 } }\n      - {id: evaluation, shape: rectangle, label: Evaluation}\n    connectors:\n      - {from: documents, to: ingest, routing: orthogonal, arrow: triangle}\n      - {from: ingest, to: chunker, routing: orthogonal, arrow: triangle}\n      - {from: chunker, to: embedding, routing: orthogonal, arrow: triangle}\n      - {from: embedding, to: index, routing: orthogonal, arrow: triangle}\n      - {from: client, to: gateway, routing: orthogonal, arrow: triangle, label: query}\n      - {from: gateway, to: retrieval, routing: orthogonal, arrow: triangle}\n      - {from: gateway, to: cache, routing: orthogonal, arrow: triangle, label: check}\n      - {from: cache, to: gateway, routing: orthogonal, arrow: triangle, label: hit}\n      - {from: answer, to: cache, routing: orthogonal, arrow: triangle, label: store answer}\n      - {from: retrieval, to: embedding, routing: orthogonal, arrow: triangle, label: embed query}\n      - {from: embedding, to: retrieval, routing: orthogonal, arrow: triangle, label: query vector}\n      - {from: retrieval, to: index, routing: orthogonal, arrow: triangle, label: search}\n      - {from: index, to: retrieval, routing: orthogonal, arrow: triangle, label: passages}\n      - {from: retrieval, to: answer, routing: orthogonal, arrow: triangle, label: context}\n      - {from: answer, to: tools, routing: orthogonal, arrow: triangle, label: tool call}\n      - {from: tools, to: answer, routing: orthogonal, arrow: triangle, label: result}\n      - {from: answer, to: gateway, routing: orthogonal, arrow: triangle, label: answer}\n      - {from: gateway, to: client, routing: orthogonal, arrow: triangle}\n      - {from: ingest, to: telemetry, routing: orthogonal, arrow: triangle}\n      - {from: retrieval, to: telemetry, routing: orthogonal, arrow: triangle}\n      - {from: answer, to: telemetry, routing: orthogonal, arrow: triangle}\n      - {from: tools, to: telemetry, routing: orthogonal, arrow: triangle}\n      - {from: telemetry, to: evaluation, routing: orthogonal, arrow: triangle}\n      - {from: evaluation, to: ingest, routing: orthogonal, arrow: triangle, label: feedback}\n",
+  "layout_state": {
+    "presentation": "compact",
+    "purpose": "explanation",
+    "display_width": 1280,
+    "version": 1,
+    "positions": {
+      "answer": {
+        "x": -240,
+        "y": -160,
+        "z": 0,
+        "w": 128,
+        "d": 80,
+        "h": 16
+      },
+      "cache": {
+        "x": -440,
+        "y": -400,
+        "z": 0,
+        "w": 150,
+        "d": 150,
+        "h": 52
+      },
+      "chunker": {
+        "x": 120,
+        "y": 440,
+        "z": 0,
+        "w": 128,
+        "d": 80,
+        "h": 16
+      },
+      "client": {
+        "x": -760,
+        "y": -280,
+        "z": 0,
+        "w": 128,
+        "d": 80,
+        "h": 16
+      },
+      "documents": {
+        "x": 520,
+        "y": 280,
+        "z": 0,
+        "w": 200,
+        "d": 200,
+        "h": 52
+      },
+      "embedding": {
+        "x": -160,
+        "y": 360,
+        "z": 0,
+        "w": 128,
+        "d": 80,
+        "h": 16
+      },
+      "evaluation": {
+        "x": 280,
+        "y": 40,
+        "z": 0,
+        "w": 128,
+        "d": 80,
+        "h": 16
+      },
+      "gateway": {
+        "x": -480,
+        "y": -160,
+        "z": 0,
+        "w": 128,
+        "d": 80,
+        "h": 16
+      },
+      "index": {
+        "x": -400,
+        "y": 280,
+        "z": 0,
+        "w": 150,
+        "d": 150,
+        "h": 52
+      },
+      "ingest": {
+        "x": 280,
+        "y": 240,
+        "z": 0,
+        "w": 128,
+        "d": 80,
+        "h": 16
+      },
+      "retrieval": {
+        "x": -280,
+        "y": 80,
+        "z": 0,
+        "w": 128,
+        "d": 80,
+        "h": 16
+      },
+      "telemetry": {
+        "x": 24,
+        "y": 0,
+        "z": 0,
+        "w": 128,
+        "d": 80,
+        "h": 16
+      },
+      "tools": {
+        "x": 0,
+        "y": -240,
+        "z": 0,
+        "w": 128,
+        "d": 80,
+        "h": 16
+      }
+    }
+  }
+}

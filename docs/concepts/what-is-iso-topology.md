@@ -4,7 +4,7 @@ sidebarTitle: "What is iso-topology?"
 description: "Create architecture diagrams with your agent, refine them in local Studio, and keep editable projects with your code. Explore the iso-topology workflow."
 ---
 
-iso-topology is an open-source architecture diagram tool. Describe a system to your coding agent, get an isometric diagram, then open it in local Studio to adjust nodes, labels and connections.
+iso-topology is an Apache-2.0 open-source tool for creating, inspecting and continuously editing 2.5D isometric architecture diagrams with coding agents. It provides the official `draw-iso-diagram` Skill, a local CLI, an MCP server and a local Studio editor. Describe your system, inspect the SVG, then continue from the saved editable project.
 
 Save the project and continue from it when the architecture changes. Your agent can add a service or replace a connection; you can move a node or rename a component. The project keeps the source and layout state together.
 
@@ -25,7 +25,7 @@ The [quickstart](/quickstart) includes an installation-and-drawing prompt. For s
 Studio runs in your local browser. Use it to edit labels, move nodes, adjust supported connection properties or edit the source directly. YAML supports the complete visual-edit workflow.
 
 ```bash
-isotopo serve project.isotopo.json
+npx --yes --package=@nexusfox88/iso-topology@latest isotopo studio project.isotopo.json
 ```
 
 Wait for the save confirmation before handing the file back to your agent. When taking turns, let one participant save at a time so changes do not overwrite each other. [Explore Studio](/guides/studio).
@@ -40,6 +40,7 @@ The [queue example](/articles/edit-architecture-diagrams-with-ai) replaces API â
 
 | Interface | Use it for |
 | --- | --- |
+| Official Skill | [draw-iso-diagram](/agent/skill): install the complete workflow from GitHub; no need to author a custom Skill. |
 | CLI: `isotopo` | Generate, inspect and export diagrams from a terminal, script or agent |
 | MCP: `isotopo-mcp` | Let an MCP-compatible agent discover capabilities and call structured drawing tools |
 | Studio | Inspect, adjust and save a project in your local browser |

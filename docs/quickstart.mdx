@@ -1,7 +1,7 @@
 ---
 title: "Your first diagram with your agent"
 sidebarTitle: "Quickstart"
-description: "Use your installed coding agent: ask it to install iso-topology and draw, or install manually. Keep refining through conversation and local Studio."
+description: "Install the official iso-topology Skill from GitHub. Describe your architecture to your coding agent, get a 2.5D isometric SVG and editable project, then iterate in chat or local Studio. Manual installation included."
 ---
 
 **Use the coding agent you already have to describe, see, and refine your architecture.** Start in a local project or diagram folder where your agent can run commands and save files.
@@ -19,7 +19,7 @@ Choose a starting point:
 
 ```text
 Install the draw-iso-diagram skill and its complete references from:
-https://github.com/NexusFox88/iso-topology/tree/main/skills/draw-iso-diagram
+https://github.com/NexusFox88/iso-topology-skills/tree/main/skills/draw-iso-diagram
 Use it to draw a 2.5D document Q&A system: import documents, chunk and
 index them; retrieve passages and generate answers with citations.
 Inspect the drawing. Save an SVG and an editable project in this folder,
@@ -29,7 +29,7 @@ and give me links to both plus the command to open the project in Studio.
 **Manual skill installation:** with Node.js and npm available, run this in your project folder:
 
 ```bash
-npx --yes skills@latest add NexusFox88/iso-topology --skill draw-iso-diagram
+npx --yes skills@latest add NexusFox88/iso-topology-skills --skill draw-iso-diagram
 ```
 
 Choose your agent and installation scope, then open a new session. Confirm the client can find `draw-iso-diagram` and say:

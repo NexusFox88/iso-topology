@@ -11,7 +11,7 @@ plus an editable project.
 ## Install the skill
 
 ```bash
-npx --yes skills@latest add NexusFox88/iso-topology --skill draw-iso-diagram
+npx --yes skills@latest add NexusFox88/iso-topology-skills --skill draw-iso-diagram
 ```
 
 Choose the client and project/global scope. Install the **whole skill directory**,
