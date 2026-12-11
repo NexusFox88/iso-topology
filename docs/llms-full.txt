@@ -1985,7 +1985,7 @@ npx --yes skills@latest add NexusFox88/iso-topology-skills --skill draw-iso-diag
 
 The project-local installation contained the complete seven-file Skill. Codex read its entrypoint and references and invoked the renderer through terminal tools. The first run reused an existing native 0.23.0 installation; the baseline replay and all subsequent edits used the public **0.23.6 npm runtime**. No renderer source checkout was needed by the client.
 
-[Full installation guide](/agent/skill) · [Original task](/assets/agent-session-2026-12-11/request.txt) · [Current-version task](/assets/agent-session-2026-12-11/current-request.txt)
+[Full installation guide](/agent/skill) · [Original task](https://github.com/NexusFox88/iso-topology/blob/7bf97deeaa3f7de3313d763a9c0161d1fa10e289/docs/assets/agent-session-2026-12-11/request.txt) · [Current-version task](https://github.com/NexusFox88/iso-topology/blob/7bf97deeaa3f7de3313d763a9c0161d1fa10e289/docs/assets/agent-session-2026-12-11/current-request.txt)
 
 ## Describe the system
 
@@ -2003,7 +2003,7 @@ The next request added an answer cache: the gateway checks it, a hit returns to 
 
 The first cache revision crowded two labels. An explicit automatic reflow at a 1600px reading width separated those labels without changing the source, deleting edges or assigning manual node coordinates. One **hit** label still appears detached from its route. The report retains an unresolved route-clearance warning even though its measured crossing count is zero. This remains a visual limitation of this stress case; the diagram is not presented as a flawless showcase.
 
-[Reflowed SVG](/assets/agent-session-2026-12-11/corrected-topology.svg) · [Editable project](/assets/agent-session-2026-12-11/corrected-project.isotopo.json) · [Report](/assets/agent-session-2026-12-11/corrected-report.json) · [Correction request](/assets/agent-session-2026-12-11/correction-request.txt)
+[Reflowed SVG](/assets/agent-session-2026-12-11/corrected-topology.svg) · [Editable project](/assets/agent-session-2026-12-11/corrected-project.isotopo.json) · [Report](/assets/agent-session-2026-12-11/corrected-report.json) · [Correction request](https://github.com/NexusFox88/iso-topology/blob/7bf97deeaa3f7de3313d763a9c0161d1fa10e289/docs/assets/agent-session-2026-12-11/correction-request.txt)
 
 ## Take over in local Studio
 
@@ -2021,7 +2021,7 @@ In the local browser, the operator selected `telemetry`, changed its display nam
 
 The next Codex request reread the file saved by Studio and renamed `evaluation` to **Quality checks**. It had to preserve `telemetry`, its **Trace store** label, the authored `wx: 24` offset and the other components and relationships. Saving the project and exporting a fresh SVG were separate operations.
 
-[Handoff request](/assets/agent-session-2026-12-11/handoff-request.txt) · [Final project](/assets/agent-session-2026-12-11/handoff-project.isotopo.json) · [Verification and artifact hashes](/assets/agent-session-2026-12-11/verification.json)
+[Handoff request](https://github.com/NexusFox88/iso-topology/blob/7bf97deeaa3f7de3313d763a9c0161d1fa10e289/docs/assets/agent-session-2026-12-11/handoff-request.txt) · [Final project](/assets/agent-session-2026-12-11/handoff-project.isotopo.json) · [Verification and artifact hashes](/assets/agent-session-2026-12-11/verification.json)
 
 The session confirms installation, real model tool use and saved-project handoff for this client and task. It does not establish activation in every supported client, free camera rotation, automatic architectural correctness or a perfect layout for every insertion. The Skill and renderer are Apache-2.0; rendering and Studio run locally. The coding agent has its own provider and data policy.
 
