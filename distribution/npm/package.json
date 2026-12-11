@@ -1,6 +1,6 @@
 {
   "name": "@nexusfox88/iso-topology",
-  "version": "0.23.7",
+  "version": "0.23.8",
   "description": "Create and edit 2.5D isometric architecture diagrams with coding agents, using a local CLI, MCP server, and Studio editor.",
   "license": "Apache-2.0",
   "repository": {

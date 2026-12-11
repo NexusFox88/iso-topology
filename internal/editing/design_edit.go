@@ -32,14 +32,18 @@ func ApplyDesignEdit(format string, src []byte, op EditOp, before DesignResult) 
 	}
 	// A one-axis resize must keep the other dimensions the user saw. A newly
 	// authored partial geom otherwise falls back to legacy primitive dimensions.
-	// Materialize only dimensions, only for an explicit resize; previews and
+	// A one-axis position edit likewise preserves the other displayed coordinates.
+	// Materialize only the edited group, only for an explicit edit; previews and
 	// unrelated edits still leave automatic geometry in the design state.
 	if op.Kind == "set-field" && op.Target == "node" {
-		resizing := false
+		resizing, positioning := false, false
 		for _, key := range []string{"geom.w", "geom.d", "geom.h"} {
 			resizing = resizing || strings.TrimSpace(op.Fields[key]) != ""
 		}
-		if resizing {
+		for _, key := range []string{"offset.wx", "offset.wy", "offset.wz"} {
+			positioning = positioning || strings.TrimSpace(op.Fields[key]) != ""
+		}
+		if resizing || positioning {
 			fields, e := before.Fields(format, src, "node", op.ID, 0)
 			if e != nil {
 				return rollback(e)
@@ -49,7 +53,7 @@ func ApplyDesignEdit(format string, src []byte, op EditOp, before DesignResult) 
 				changes[k] = v
 			}
 			for _, f := range fields {
-				if f.Path != "geom.w" && f.Path != "geom.d" && f.Path != "geom.h" {
+				if !(resizing && strings.HasPrefix(f.Path, "geom.")) && !(positioning && strings.HasPrefix(f.Path, "offset.")) {
 					continue
 				}
 				if _, edited := changes[f.Path]; !edited && f.Value == "" && f.Eff != "" {

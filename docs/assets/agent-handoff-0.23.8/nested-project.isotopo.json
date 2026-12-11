@@ -1,0 +1,149 @@
+{
+  "version": 1,
+  "format": "yaml",
+  "source": "# Data + AI document-answering architecture (technical design review)\n# Ingestion path: Document Storage -\u003e Ingest Worker -\u003e Chunker -\u003e Embedding Model -\u003e Vector Index\n# Query path:    Web Client -\u003e API Gateway -\u003e Retrieval Service -\u003e {Vector Index, Tool Service} -\u003e Answer Model\n# Observability: services -\u003e Telemetry -\u003e Evaluation -\u003e feedback into ingestion\nnodes:\n  scene:\n    shape: composite\n    parts:\n      # ---------------- Ingestion band (back) ----------------\n      - id: g_ingest\n        shape: group\n        label: Ingestion Pipeline\n        parts:\n          - {id: docstore, shape: cylinder, label: Document Storage}\n          - {id: ingest, shape: rectangle, label: Ingest Worker}\n          - {id: chunker, shape: rectangle, label: Chunker}\n          - {id: embedder, shape: rectangle, label: Embedding Model}\n          - {id: vindex, shape: cylinder, label: Vector Index}\n\n      # ---------------- Observability band (middle) ----------------\n      - id: evaluation\n        shape: rectangle\n        label: Evaluation\n      - id: telemetry\n        shape: rectangle\n        label: Telemetry\n\n      # ---------------- Online query path (front) ----------------\n      - id: g_query\n        shape: group\n        label: Online Query Path\n        parts:\n          - {id: webclient, shape: rectangle, label: Web Client}\n          - {id: gateway, shape: hexagon, label: API Gateway}\n          - {id: retrieval, shape: rectangle, label: Retrieval Service}\n          - id: g_tools\n            shape: group\n            label: Tool Service\n            parts:\n              - {id: tool_search, shape: rectangle, label: Search API}\n              - {id: tool_sql, shape: rectangle, label: SQL Tools}\n              - {id: tool_calc, shape: rectangle, label: Calculator}\n          - {id: answer, shape: rectangle, label: Answer Model}\n\n    connectors:\n      # --- ingestion path ---\n      - {from: docstore, to: ingest, routing: orthogonal, arrow: triangle, label: \"new documents\"}\n      - {from: ingest, to: chunker, routing: orthogonal, arrow: triangle, label: \"text + metadata\"}\n      - {from: chunker, to: embedder, routing: orthogonal, arrow: triangle, label: \"chunks\"}\n      - {from: embedder, to: vindex, routing: orthogonal, arrow: triangle, label: \"vectors\"}\n      # --- query path ---\n      - {from: webclient, to: gateway, routing: orthogonal, arrow: triangle, label: \"question\"}\n      - {from: gateway, to: retrieval, routing: orthogonal, arrow: triangle, label: \"query\"}\n      - {from: retrieval, to: embedder, routing: orthogonal, arrow: triangle, label: \"query embedding\"}\n      - {from: retrieval, to: vindex, routing: orthogonal, arrow: triangle, label: \"vector search\"}\n      - {from: retrieval, to: answer, routing: orthogonal, arrow: triangle, label: \"question + context\"}\n      - {from: vindex, to: answer, routing: orthogonal, arrow: triangle, label: \"top-k chunks\"}\n      - {from: answer, to: gateway, routing: orthogonal, arrow: triangle, label: \"answer\"}\n      - {from: gateway, to: webclient, routing: orthogonal, arrow: triangle, label: \"response\"}\n      # --- tool fan-out / fan-in ---\n      - {from: retrieval, to: tool_search, routing: orthogonal, arrow: triangle, label: \"call\"}\n      - {from: retrieval, to: tool_sql, routing: orthogonal, arrow: triangle, label: \"call\"}\n      - {from: retrieval, to: tool_calc, routing: orthogonal, arrow: triangle, label: \"call\"}\n      - {from: tool_search, to: answer, routing: orthogonal, arrow: triangle, label: \"result\"}\n      - {from: tool_sql, to: answer, routing: orthogonal, arrow: triangle, label: \"result\"}\n      - {from: tool_calc, to: answer, routing: orthogonal, arrow: triangle, label: \"result\"}\n      # --- telemetry collection ---\n      - {from: ingest, to: telemetry, routing: orthogonal, arrow: triangle, label: \"events\"}\n      - {from: chunker, to: telemetry, routing: orthogonal, arrow: triangle, label: \"events\"}\n      - {from: embedder, to: telemetry, routing: orthogonal, arrow: triangle, label: \"events\"}\n      - {from: vindex, to: telemetry, routing: orthogonal, arrow: triangle, label: \"query stats\"}\n      - {from: gateway, to: telemetry, routing: orthogonal, arrow: triangle, label: \"traces\"}\n      - {from: retrieval, to: telemetry, routing: orthogonal, arrow: triangle, label: \"traces\"}\n      - {from: answer, to: telemetry, routing: orthogonal, arrow: triangle, label: \"traces\"}\n      # --- evaluation feedback into ingestion ---\n      - {from: telemetry, to: evaluation, routing: orthogonal, arrow: triangle, label: \"quality metrics\"}\n      - {from: evaluation, to: ingest, routing: orthogonal, arrow: triangle, label: \"feedback: re-chunk / re-embed\"}\n",
+  "layout_state": {
+    "presentation": "compact",
+    "purpose": "overview",
+    "display_width": 1600,
+    "version": 1,
+    "positions": {
+      "evaluation": {
+        "x": 572,
+        "y": 359.7222032302756,
+        "z": 0,
+        "w": 128,
+        "d": 80,
+        "h": 16
+      },
+      "g_ingest": {
+        "x": 141,
+        "y": 32,
+        "z": 0,
+        "w": 990,
+        "d": 280.774,
+        "h": 40
+      },
+      "g_ingest/chunker": {
+        "x": 480,
+        "y": 120,
+        "z": 0,
+        "w": 128,
+        "d": 80,
+        "h": 16
+      },
+      "g_ingest/docstore": {
+        "x": 40,
+        "y": 40,
+        "z": 0,
+        "w": 200,
+        "d": 200,
+        "h": 52
+      },
+      "g_ingest/embedder": {
+        "x": 640,
+        "y": 120,
+        "z": 0,
+        "w": 128,
+        "d": 80,
+        "h": 16
+      },
+      "g_ingest/ingest": {
+        "x": 320,
+        "y": 120,
+        "z": 0,
+        "w": 128,
+        "d": 80,
+        "h": 16
+      },
+      "g_ingest/vindex": {
+        "x": 800,
+        "y": 80,
+        "z": 0,
+        "w": 150,
+        "d": 150,
+        "h": 52
+      },
+      "g_query": {
+        "x": 32,
+        "y": 613.6186096908268,
+        "z": 0,
+        "w": 1208,
+        "d": 640.444,
+        "h": 40
+      },
+      "g_query/answer": {
+        "x": 584,
+        "y": 120,
+        "z": 0,
+        "w": 128,
+        "d": 80,
+        "h": 16
+      },
+      "g_query/g_tools": {
+        "x": 40,
+        "y": 40,
+        "z": 0,
+        "w": 512,
+        "d": 148.264,
+        "h": 40
+      },
+      "g_query/g_tools/tool_calc": {
+        "x": 352,
+        "y": 32,
+        "z": 0,
+        "w": 128,
+        "d": 80,
+        "h": 16
+      },
+      "g_query/g_tools/tool_search": {
+        "x": 32,
+        "y": 32,
+        "z": 0,
+        "w": 128,
+        "d": 80,
+        "h": 16
+      },
+      "g_query/g_tools/tool_sql": {
+        "x": 192,
+        "y": 32,
+        "z": 0,
+        "w": 128,
+        "d": 80,
+        "h": 16
+      },
+      "g_query/gateway": {
+        "x": 760,
+        "y": 320,
+        "z": 0,
+        "w": 140,
+        "d": 140,
+        "h": 80
+      },
+      "g_query/retrieval": {
+        "x": 400,
+        "y": 320,
+        "z": 0,
+        "w": 128,
+        "d": 80,
+        "h": 16
+      },
+      "g_query/webclient": {
+        "x": 1040,
+        "y": 520,
+        "z": 0,
+        "w": 128,
+        "d": 80,
+        "h": 16
+      },
+      "telemetry": {
+        "x": 572,
+        "y": 486.6704064605512,
+        "z": 0,
+        "w": 128,
+        "d": 80,
+        "h": 16
+      }
+    }
+  }
+}

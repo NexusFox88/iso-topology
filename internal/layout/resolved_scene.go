@@ -98,3 +98,15 @@ func ResolvedDesignGraph(n *model.Node, canvas *model.Canvas) *model.Node {
 	applyLayout(n, canvas, true)
 	return n
 }
+
+// CompactResolvedGraph reduces empty spacing without changing node dimensions,
+// content or authored geometry. Callers must compare the fully routed result
+// before accepting this Design-only candidate; overlaps are never certified here.
+func CompactResolvedGraph(n *model.Node, factor float64) {
+	for _, p := range n.Parts {
+		if p != nil && p.Offset != nil {
+			p.Offset.WX *= factor
+			p.Offset.WY *= factor
+		}
+	}
+}

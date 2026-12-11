@@ -4,7 +4,7 @@ description: "Install the CLI, build from source, or add the Go library to your 
 ---
 
 {/* distribution:start */}
-## Install the stable release — v0.23.7
+## Install the stable release — v0.23.8
 
 No Go toolchain or model API key is required. Choose the entry point for your workflow.
 
@@ -77,7 +77,7 @@ Upgrade: stop Studio and rerun the installer for the desired version; rerun `npm
 
 ### Manual download
 
-[Download v0.23.7 native archives, checksums and MCPB](https://github.com/NexusFox88/iso-topology/releases/tag/v0.23.7).
+[Download v0.23.8 native archives, checksums and MCPB](https://github.com/NexusFox88/iso-topology/releases/tag/v0.23.8).
 
 macOS, Linux and Windows each have amd64 and arm64 builds. SVG needs no extra renderer; PNG needs an optional rasterizer.
 {/* distribution:end */}

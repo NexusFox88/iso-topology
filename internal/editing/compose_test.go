@@ -225,9 +225,9 @@ func TestComposeRejectsNewCrossingAndRestoresOffset(t *testing.T) {
 		p.Geom.H = float64(50 + (12*37+i*71)%220)
 	}
 	n.Connectors = []*model.Connector{
-		{From: "p0", To: "p3", Routing: "orthogonal"},
-		{From: "p1", To: "p4", Routing: "orthogonal"},
-		{From: "p2", To: "p5", Routing: "orthogonal"},
+		{From: "p0", To: "p3", Routing: "orthogonal", Elbow: "xFirst"},
+		{From: "p1", To: "p4", Routing: "orthogonal", Elbow: "xFirst"},
+		{From: "p2", To: "p5", Routing: "orthogonal", Elbow: "xFirst"},
 	}
 	p := n.Parts[2]
 	saved := *p.Offset
@@ -235,7 +235,9 @@ func TestComposeRejectsNewCrossingAndRestoresOffset(t *testing.T) {
 	if fixes := editing.ComposeScene(doc); len(fixes) == 0 {
 		t.Fatal("safe alternatives should still improve this scene")
 	}
-	// The previous implementation moved p2 by +74 on x, introducing a new
+	// Fixed elbow intent keeps this a rollback case even when automatic routing
+	// can now repair the same crossing. The previous implementation moved p2
+	// by +74 on x, introducing a new
 	// crossing. Both rejected trials must restore all coordinates exactly.
 	if *p.Offset != saved {
 		t.Fatalf("rejected move leaked coordinates: before %+v; after %+v", saved, *p.Offset)
@@ -246,5 +248,32 @@ func TestComposeRejectsNewCrossingAndRestoresOffset(t *testing.T) {
 	}
 	if r := diagnostics.EvaluateIso(n, doc.Theme, doc.Canvas); r.Crossings != 0 || r.EdgesThroughNodes != 0 {
 		t.Fatalf("safe alignment must preserve the initially clear routes: %+v", r)
+	}
+}
+
+// Automatic routing may avoid the formerly blocking crossing after alignment.
+// Judge the submitted geometry, not an obsolete fixed-coordinate expectation.
+func TestComposeAutomaticAlignmentKeepsRoutesClear(t *testing.T) {
+	doc, err := input.Parse(sloppyVariant(12))
+	if err != nil {
+		t.Fatal(err)
+	}
+	n := doc.Scene()
+	for i, p := range n.Parts {
+		p.Geom.H = float64(50 + (12*37+i*71)%220)
+	}
+	n.Connectors = []*model.Connector{
+		{From: "p0", To: "p3", Routing: "orthogonal"},
+		{From: "p1", To: "p4", Routing: "orthogonal"},
+		{From: "p2", To: "p5", Routing: "orthogonal"},
+	}
+	before := diagnostics.SceneVisualDefects(n, doc.Theme, doc.Canvas)
+	editing.ComposeScene(doc)
+	after := diagnostics.SceneVisualDefects(n, doc.Theme, doc.Canvas)
+	if !after.NoWorseThan(before) {
+		t.Fatalf("automatic alignment introduced defects: before %v; after %v", before, after)
+	}
+	if r := diagnostics.EvaluateIso(n, doc.Theme, doc.Canvas); r.Crossings != 0 || r.EdgesThroughNodes != 0 {
+		t.Fatalf("automatic alignment must keep submitted routes clear: %+v", r)
 	}
 }

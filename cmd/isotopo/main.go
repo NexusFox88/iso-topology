@@ -87,7 +87,7 @@ func main() {
 		}
 		os.Exit(code)
 	case "capabilities":
-		if err := emitCapabilities(os.Stdout); err != nil {
+		if err := capabilitiesCommand(os.Args[2:], os.Stdout); err != nil {
 			fmt.Fprintln(os.Stderr, "error:", err)
 			os.Exit(1)
 		}

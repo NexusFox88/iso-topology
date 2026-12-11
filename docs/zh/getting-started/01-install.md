@@ -5,7 +5,7 @@ description: "\u5b89\u88c5\u672c\u5730 CLI \u548c MCP \u670d\u52a1\uff0c\u914d\u
 ---
 
 {/* distribution:start */}
-## 安装稳定版 — v0.23.7
+## 安装稳定版 — v0.23.8
 
 无需 Go 或模型 API Key。选择与你当前工作流匹配的入口。
 
@@ -78,7 +78,7 @@ MCP 客户端使用 `npx --yes @nexusfox88/iso-topology@latest`；包名的默�
 
 ### 手动下载
 
-[下载 v0.23.7 的原生包、校验文件与 MCPB](https://github.com/NexusFox88/iso-topology/releases/tag/v0.23.7).
+[下载 v0.23.8 的原生包、校验文件与 MCPB](https://github.com/NexusFox88/iso-topology/releases/tag/v0.23.8).
 
 macOS / Linux / Windows 均提供 amd64 与 arm64；SVG 无额外渲染依赖，PNG 需要可选光栅化工具。
 {/* distribution:end */}

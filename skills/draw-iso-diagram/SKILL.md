@@ -35,16 +35,17 @@ CLI. Do not configure MCP just to perform a task the CLI can already complete.
 Read [runtime.md](references/runtime.md) when the runtime is missing, needs
 verification, or you need the terminal equivalent of a tool call.
 
-Start with `iso_capabilities(section="quickstart")` on MCP. Discover additional
+Start with `iso_capabilities(section="quickstart")` on MCP or
+`isotopo capabilities --section quickstart` on the CLI (0.23.8+). Discover additional
 vocabulary only when needed; the running version's capabilities and help are the
-contract. Do not copy a shape/icon catalog from memory or require a repository
+contract. The quickstart includes executable YAML: use it as the structural starting point. Do not enumerate the full catalog or create throwaway geometry probes before the first requested diagram. Do not copy a shape/icon catalog from memory or require a repository
 checkout. Existing source styles and user constraints take precedence.
 
 ## Create the first diagram
 
 1. Model stable IDs, concise labels, roles, groups and all required relationships.
    For a new diagram without explicit styling or geometry, let `design` measure
-   and compose it. Prefer isometric orthogonal routing; do not replace it with
+   and compose it. Keep layout automatic: do not invent `place`, `position`, `offset`, fixed group dimensions or row/column constraints unless the user requested that arrangement. Unrequested geometry constraints prevent the engine from comparing better compositions. Prefer isometric orthogonal routing; do not replace it with
    straight connectors to hide a layout issue. Respect an explicitly chosen view.
 2. Choose `overview` for a README, `explanation` for detailed technical notes, or
    `deployment` for a larger infrastructure map. Set the intended display width

@@ -2,8 +2,10 @@ package main
 
 import (
 	"encoding/json"
+	"flag"
 	"fmt"
 	isotopo "github.com/NexusFox88/iso-topology"
+	"github.com/NexusFox88/iso-topology/internal/catalog"
 	"io"
 	"os"
 	"path/filepath"
@@ -168,4 +170,26 @@ func emitCapabilities(w io.Writer) error {
 	enc := json.NewEncoder(w)
 	enc.SetIndent("", "  ")
 	return enc.Encode(isotopo.CapabilityReport())
+}
+
+// capabilitiesCommand preserves the full report by default and offers the same
+// executable source example as MCP without loading the full icon inventory.
+func capabilitiesCommand(args []string, w io.Writer) error {
+	f := flag.NewFlagSet("capabilities", flag.ContinueOnError)
+	section := f.String("section", "full", "quickstart or full")
+	if err := f.Parse(args); err != nil {
+		return err
+	}
+	if f.NArg() != 0 {
+		return fmt.Errorf("capabilities: unexpected arguments")
+	}
+	switch *section {
+	case "full":
+		return emitCapabilities(w)
+	case "quickstart":
+		_, err := fmt.Fprintln(w, catalog.QuickstartCapabilities())
+		return err
+	default:
+		return fmt.Errorf("capabilities: section must be quickstart or full")
+	}
 }

@@ -53,6 +53,7 @@
                   "quickstart",
                   "agent/skill",
                   "agent/skill-session",
+                  "agent/skill-handoff",
                   "concepts/what-is-iso-topology",
                   "guides/agent-isometric-cloud-architecture",
                   "guides/open-source-architecture-diagram-tools",

@@ -1,0 +1,77 @@
+# Data + AI document-answering architecture (technical design review)
+# Ingestion path: Document Storage -> Ingest Worker -> Chunker -> Embedding Model -> Vector Index
+# Query path:    Web Client -> API Gateway -> Retrieval Service -> {Vector Index, Tool Service} -> Answer Model
+# Observability: services -> Telemetry -> Evaluation -> feedback into ingestion
+nodes:
+  scene:
+    shape: composite
+    parts:
+      # ---------------- Ingestion band (back) ----------------
+      - id: g_ingest
+        shape: group
+        label: Ingestion Pipeline
+        parts:
+          - {id: docstore, shape: cylinder, label: Document Storage}
+          - {id: ingest, shape: rectangle, label: Ingest Worker}
+          - {id: chunker, shape: rectangle, label: Chunker}
+          - {id: embedder, shape: rectangle, label: Embedding Model}
+          - {id: vindex, shape: cylinder, label: Vector Index}
+
+      # ---------------- Observability band (middle) ----------------
+      - id: evaluation
+        shape: rectangle
+        label: Evaluation
+      - id: telemetry
+        shape: rectangle
+        label: Telemetry
+
+      # ---------------- Online query path (front) ----------------
+      - id: g_query
+        shape: group
+        label: Online Query Path
+        parts:
+          - {id: webclient, shape: rectangle, label: Web Client}
+          - {id: gateway, shape: hexagon, label: API Gateway}
+          - {id: retrieval, shape: rectangle, label: Retrieval Service}
+          - id: g_tools
+            shape: group
+            label: Tool Service
+            parts:
+              - {id: tool_search, shape: rectangle, label: Search API}
+              - {id: tool_sql, shape: rectangle, label: SQL Tools}
+              - {id: tool_calc, shape: rectangle, label: Calculator}
+          - {id: answer, shape: rectangle, label: Answer Model}
+
+    connectors:
+      # --- ingestion path ---
+      - {from: docstore, to: ingest, routing: orthogonal, arrow: triangle, label: "new documents"}
+      - {from: ingest, to: chunker, routing: orthogonal, arrow: triangle, label: "text + metadata"}
+      - {from: chunker, to: embedder, routing: orthogonal, arrow: triangle, label: "chunks"}
+      - {from: embedder, to: vindex, routing: orthogonal, arrow: triangle, label: "vectors"}
+      # --- query path ---
+      - {from: webclient, to: gateway, routing: orthogonal, arrow: triangle, label: "question"}
+      - {from: gateway, to: retrieval, routing: orthogonal, arrow: triangle, label: "query"}
+      - {from: retrieval, to: embedder, routing: orthogonal, arrow: triangle, label: "query embedding"}
+      - {from: retrieval, to: vindex, routing: orthogonal, arrow: triangle, label: "vector search"}
+      - {from: retrieval, to: answer, routing: orthogonal, arrow: triangle, label: "question + context"}
+      - {from: vindex, to: answer, routing: orthogonal, arrow: triangle, label: "top-k chunks"}
+      - {from: answer, to: gateway, routing: orthogonal, arrow: triangle, label: "answer"}
+      - {from: gateway, to: webclient, routing: orthogonal, arrow: triangle, label: "response"}
+      # --- tool fan-out / fan-in ---
+      - {from: retrieval, to: tool_search, routing: orthogonal, arrow: triangle, label: "call"}
+      - {from: retrieval, to: tool_sql, routing: orthogonal, arrow: triangle, label: "call"}
+      - {from: retrieval, to: tool_calc, routing: orthogonal, arrow: triangle, label: "call"}
+      - {from: tool_search, to: answer, routing: orthogonal, arrow: triangle, label: "result"}
+      - {from: tool_sql, to: answer, routing: orthogonal, arrow: triangle, label: "result"}
+      - {from: tool_calc, to: answer, routing: orthogonal, arrow: triangle, label: "result"}
+      # --- telemetry collection ---
+      - {from: ingest, to: telemetry, routing: orthogonal, arrow: triangle, label: "events"}
+      - {from: chunker, to: telemetry, routing: orthogonal, arrow: triangle, label: "events"}
+      - {from: embedder, to: telemetry, routing: orthogonal, arrow: triangle, label: "events"}
+      - {from: vindex, to: telemetry, routing: orthogonal, arrow: triangle, label: "query stats"}
+      - {from: gateway, to: telemetry, routing: orthogonal, arrow: triangle, label: "traces"}
+      - {from: retrieval, to: telemetry, routing: orthogonal, arrow: triangle, label: "traces"}
+      - {from: answer, to: telemetry, routing: orthogonal, arrow: triangle, label: "traces"}
+      # --- evaluation feedback into ingestion ---
+      - {from: telemetry, to: evaluation, routing: orthogonal, arrow: triangle, label: "quality metrics"}
+      - {from: evaluation, to: ingest, routing: orthogonal, arrow: triangle, label: "feedback: re-chunk / re-embed"}

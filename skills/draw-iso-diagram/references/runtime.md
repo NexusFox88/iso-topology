@@ -11,7 +11,11 @@ without a concrete incompatibility.
 For a terminal, check `isotopo --version`, then `isotopo doctor`. Record the
 actual version in evaluation evidence. `doctor` checks the local runtime and
 MCP initialization; it does not prove a coding agent completed a drawing task.
-Use `isotopo capabilities` and command help for the installed contract; do not
+Use `isotopo capabilities --section quickstart` for a complete valid source
+example before authoring (available since 0.23.8). The default full report is a
+large vocabulary catalog, not a source schema. On older engines that lack this
+section, use the official MCP quickstart or upgrade when needed; do not guess
+the document structure from an icon inventory. Use command help for the installed contract; do not
 assume every MCP parameter has an identically named CLI flag.
 
 ## Missing runtime
@@ -32,17 +36,37 @@ failure. This checks release integrity, not an independent security endorsement.
 `@latest` resolves the current release on first use; record the resulting version
 and reuse the working installation for the task rather than upgrading mid-edit.
 
-With Node.js 20+ and system `tar`, run CLI commands without a global install:
+With Node.js 20+ and system `tar`, install once into an isolated local tool
+folder (shown here as `.isotopo-runtime`). Keep it outside version control; do
+not replace an existing application's package manifest or lockfile:
 
 ```bash
-npx --yes --package=@nexusfox88/iso-topology@latest isotopo doctor
+npm install --prefix .isotopo-runtime --ignore-scripts --save-exact @nexusfox88/iso-topology@latest
 ```
 
-Use that same command prefix for `design`, `validate` and `studio`. If the user
-prefers a persistent global CLI:
+Before executing it, read `.isotopo-runtime/node_modules/@nexusfox88/iso-topology/package.json`
+and `package-lock.json`. Confirm the installed name, version and repository match
+the metadata inspected above, and the lockfile integrity matches `dist.integrity`.
+If `latest` changed between inspection and installation, stop and inspect the new
+release before executing it. The package needs no npm lifecycle scripts.
+
+Run the installed CLI directly for this task:
 
 ```bash
-npm install -g @nexusfox88/iso-topology@latest
+node .isotopo-runtime/node_modules/@nexusfox88/iso-topology/bin/isotopo.cjs doctor
+```
+
+Reuse this same local command prefix for `design`, `validate` and `studio`.
+Do not resolve `latest` again on each edit. The lockfile records the concrete
+release while the installation command continues to select the latest version.
+Installation executes third-party code on first use; integrity establishes
+consistency with the selected release, not that the publisher cannot be compromised.
+Never disable integrity checks, sandbox restrictions or approval requirements.
+
+If the user explicitly prefers a persistent global CLI:
+
+```bash
+npm install -g --ignore-scripts @nexusfox88/iso-topology@latest
 isotopo doctor
 ```
 

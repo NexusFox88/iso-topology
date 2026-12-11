@@ -1,7 +1,7 @@
 #!/bin/sh
 # Install a verified release into a user-owned directory. No sudo or profile edits.
 set -eu
-version='0.23.7' # release-version
+version='0.23.8' # release-version
 install_dir="${ISOTOPO_INSTALL_DIR:-$HOME/.local/bin}"
 while [ "$#" -gt 0 ]; do
   case "$1" in

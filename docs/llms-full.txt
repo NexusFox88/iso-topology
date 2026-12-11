@@ -573,7 +573,7 @@ For another local stdio client, merge this entry into its MCP configuration, pre
 
 The configuration above follows `latest`. [Download a release-pinned configuration](https://github.com/NexusFox88/iso-topology/releases/latest/download/mcp-config.json) when reproducibility is required. On Windows, use `npx.cmd` if the host cannot resolve `npx`. If the host does not inherit your shell PATH, use the absolute path to that executable. This starts a local process; it is not a remote HTTP endpoint.
 
-The package default starts the MCP server. Use `npx --yes --package=@nexusfox88/iso-topology@latest isotopo doctor` for a health check, or replace `doctor` with `studio` to open the editor. The [release tarball](https://github.com/NexusFox88/iso-topology/releases/download/v0.23.7/iso-topology-0.23.7.tgz) and native setup remain available.
+The package default starts the MCP server. Use `npx --yes --package=@nexusfox88/iso-topology@latest isotopo doctor` for a health check, or replace `doctor` with `studio` to open the editor. The [release tarball](https://github.com/NexusFox88/iso-topology/releases/download/v0.23.8/iso-topology-0.23.8.tgz) and native setup remain available.
 
 ### Agent skill
 
@@ -585,7 +585,7 @@ Choose your client and installation scope in the installer. For a reproducible s
 
 ### MCPB desktop bundle
 
-[v0.23.7 MCPB bundle](https://github.com/NexusFox88/iso-topology/releases/download/v0.23.7/iso-topology-mcp-0.23.7.mcpb) · [SHA-256](https://github.com/NexusFox88/iso-topology/releases/download/v0.23.7/mcpb-checksums.txt) · [Registry metadata](https://github.com/NexusFox88/iso-topology/releases/download/v0.23.7/server.json)
+[v0.23.8 MCPB bundle](https://github.com/NexusFox88/iso-topology/releases/download/v0.23.8/iso-topology-mcp-0.23.8.mcpb) · [SHA-256](https://github.com/NexusFox88/iso-topology/releases/download/v0.23.8/mcpb-checksums.txt) · [Registry metadata](https://github.com/NexusFox88/iso-topology/releases/download/v0.23.8/server.json)
 
 The bundle contains the same release's native stdio server for macOS, Linux and Windows on amd64/arm64. A compatible host supplies Node 18+. No Go toolchain or executable download at startup is required. Verify the bundle checksum before importing. Import the bundle through your host’s local-extension installer, then check that the tools appear in a new chat.
 {/* distribution:end */}
@@ -1886,7 +1886,7 @@ This is an authored example of the renderer's output, not a promise that every p
 
 The lightweight [official Skill repository](https://github.com/NexusFox88/iso-topology-skills) distributes the complete workflow without the renderer source and image history. Its `provenance.json` identifies the product-source commit and file hashes. The original `NexusFox88/iso-topology` installation path remains supported.
 
-[See a real Codex → Studio → Codex session, including source files and unresolved visual limits](/agent/skill-session).
+[See Codex → Studio → Claude edit the same project, with source files, checks and remaining visual limits](/agent/skill-handoff).
 
 ## Ask your agent to install and draw
 
@@ -1970,12 +1970,77 @@ The skill and renderer are Apache-2.0 licensed. [Inspect all skill files](https:
 
 ---
 
+## Codex → Studio → Claude: keep the same architecture
+Source: https://iso-topology.mintlify.site/agent/skill-handoff
+
+A reproducible iso-topology 0.23.8 workflow: Codex creates a Data + AI diagram, Studio changes a node, and Claude Code continues editing the same local project. Sources, SVGs, checks and remaining limits.
+
+A diagram should survive the next conversation. This maintainer-run test used a real **Codex CLI session**, local **Studio**, and **Claude Code 2.1.284 with MiniMax-M3** to edit the same Data + AI architecture. Claude Code is the client in this test; Anthropic Claude was not the model provider.
+
+The complete installed `draw-iso-diagram` Skill and local CLI were used. The clients wrote the source and invoked the renderer; the user did not author YAML. Release-candidate sessions were followed by final-candidate replays. This is workflow evidence, not a claim that every layout is flawless.
+
+## Install the Skill
+
+Run this in your terminal and choose your coding agent:
+
+```bash
+npx --yes skills@latest add NexusFox88/iso-topology-skills --skill draw-iso-diagram
+```
+
+Then ask your agent to use `draw-iso-diagram` and describe your system. The Skill reuses a connected MCP server or installed CLI. If the renderer is missing, it resolves the official npm package through `@latest`, verifies its identity, and installs a reusable local runtime. [Installation and native alternatives](/agent/skill).
+
+## Create, then make a human adjustment
+
+Codex created twelve components and twenty-three directed relationships: document ingestion, retrieval, model and tool execution, telemetry, and evaluation feedback. The 1600px first result measured 12.3px minimum text and no detected crossings, overlaps, tunnels or body occlusions.
+
+In Studio, the operator renamed `telemetry` to **Trace store** and changed its X coordinate from **728 to 740**. Y remained **442** and Z remained **0**. The project auto-saved. Version 0.23.8 fixes the position fields so their hints show the displayed coordinates and a single-axis edit preserves the other axes.
+
+[Original project](/assets/agent-handoff-0.23.8/codex-initial-project.isotopo.json) · [Project saved by Studio](/assets/agent-handoff-0.23.8/studio-project.isotopo.json) · [Studio screenshot](/assets/agent-handoff-0.23.8/studio.png)
+
+## Add a cache without losing the human edit
+
+Codex then added an answer cache with three relationships: the gateway checks the cache, cache hits return to the gateway, and the answer model stores answers. All original IDs, comments and relationships remained. Engine replay of this exact source and prior state retained all existing node positions and the Studio changes.
+
+![Thirteen-component Data + AI architecture with an answer cache and the Trace store edit preserved](/assets/agent-handoff-0.23.8/cache.svg)
+
+The initial insertion exposed five crossings. Neighbor-aware insertion search reduced that to **one**, with zero detected node/body occlusions, tunnels or overlaps, and **12.01px** minimum text at 1600px. The remaining crossing, short-arrow approaches and unresolved route-clearance warning are retained in the report. The crowded gateway junction now separates overlapping label boxes, but the displaced `answer` label is still less directly associated with its short route than it should be. This remains a visual limitation. Open the full-size SVG to inspect text; the 320px and 576px thumbnails are overview previews, not readable substitutes for the 1600px drawing.
+
+[Full-size SVG](/assets/agent-handoff-0.23.8/cache.svg) · [Editable project](/assets/agent-handoff-0.23.8/cache-project.isotopo.json) · [Report](/assets/agent-handoff-0.23.8/cache-report.json) · [Exact source and prior layout for replay](/assets/agent-handoff-0.23.8/cache-input.isotopo.json)
+
+## Continue in Claude Code
+
+A fresh Claude Code session read that saved project and renamed `evaluation` to **Quality checks**. It preserved all **13 node IDs**, **26 relationships**, comments, the **Trace store** label, its authored coordinates and the complete prior `layout_state`. The focused edit completed normally. Pixel inspection was performed separately on the exact exported SVG; no claim is made that this final client session performed its own visual review.
+
+Earlier Claude runs exhausted their per-call budgets while exploring and inspecting output. They are not counted as successful end-to-end runs. The successful focused edit used an estimated **$0.35**, as reported by the client; provider billing can differ.
+
+[Claude-edited project](/assets/agent-handoff-0.23.8/claude-project.isotopo.json) · [Replayed SVG](/assets/agent-handoff-0.23.8/handoff.svg) · [Report](/assets/agent-handoff-0.23.8/handoff-report.json) · [Request](/assets/agent-handoff-0.23.8/claude-request.txt) · [Verification and hashes](/assets/agent-handoff-0.23.8/verification.json)
+
+To open either project locally:
+
+```bash
+npx --yes --package=@nexusfox88/iso-topology@latest isotopo studio path/to/project.isotopo.json
+```
+
+## What the harder nested case still exposes
+
+A separate Claude-authored stress case contains **17 IDs, including three groups, and 27 relationships**. After the agent removed its unrequested placement constraints, engine changes were evaluated against that same source. Projected route repair removed the five reported node-covering defects; denser candidates and adaptive typography improved the minimum text from **7.64px to 11.74px** at 1600px. All nodes, groups and relationships remained.
+
+This case still has **nine crossings**, versus eight in that baseline, and short-arrow warnings. It trades an additional visible intersection for avoiding hidden route segments and improving text. Its smallest text remains below the 12px reference. It is a regression case and an exposed limitation, not a zero-defect showcase. The older, more constrained first attempt had 4.56px text; that is a different source revision and is not used for the engine-only comparison.
+
+[Inspect the nested SVG](/assets/agent-handoff-0.23.8/nested.svg) · [Source](/assets/agent-handoff-0.23.8/nested-source.yaml) · [Editable project](/assets/agent-handoff-0.23.8/nested-project.isotopo.json) · [Before report](/assets/agent-handoff-0.23.8/nested-before-report.json) · [After report](/assets/agent-handoff-0.23.8/nested-report.json)
+
+The [earlier recorded session](/agent/skill-session) remains available with its original artifacts and limitations. The engine, CLI, MCP server, Studio and Skill are Apache-2.0. Rendering and project storage are local; coding-agent data handling follows that agent's provider policy.
+
+---
+
 ## Codex to Studio: an observed editing session
 Source: https://iso-topology.mintlify.site/agent/skill-session
 
 A recorded iso-topology Skill workflow: Codex creates a 2.5D Data + AI diagram, adds a cache, and continues after a local Studio edit. Sources, projects, reports and limitations included.
 
 This maintainer-run session on December 11, 2026 tested **an installed Skill with a real Codex CLI model session**, followed by edits in local Studio. The user supplied the architecture description; the agent authored the source. It is evidence of a workflow, not a cross-tool ranking or a guarantee that every complex diagram needs no refinement.
+
+The [0.23.8 cross-agent follow-up](/agent/skill-handoff) records the cache-label repair, a new Studio position fix and a Claude Code continuation. Original evidence below remains unchanged.
 
 ## Install from GitHub
 
@@ -2104,7 +2169,7 @@ flowchart LR
 Save the [starter YAML](../assets/first-diagram.yaml) as `input.yaml`, then run each stage and inspect its result:
 
 ```bash
-isotopo capabilities
+isotopo capabilities --section quickstart
 isotopo validate input.yaml
 isotopo evaluate input.yaml
 isotopo repair input.yaml --compose --write
@@ -2112,6 +2177,8 @@ isotopo render --report input.yaml ./out
 isotopo snapshot input.yaml ./out
 isotopo preview input.yaml ./detail.svg api
 ```
+
+On CLI 0.23.8 and later, `capabilities --section quickstart` returns a complete valid starter document and the bounded workflow. `capabilities` without a section retains the full inventory. The agent authors the document; users can start by describing their system.
 
 `repair --write` changes the source; keep a baseline first. `validate` returns 0 for clean, 2 for warnings, and 3 for errors. Render warnings do not necessarily produce a nonzero exit code. Treat each command's contract separately.
 
@@ -4652,7 +4719,7 @@ Source: https://iso-topology.mintlify.site/getting-started/01-install
 Install the CLI, build from source, or add the Go library to your project.
 
 {/* distribution:start */}
-## Install the stable release — v0.23.7
+## Install the stable release — v0.23.8
 
 No Go toolchain or model API key is required. Choose the entry point for your workflow.
 
@@ -4725,7 +4792,7 @@ Upgrade: stop Studio and rerun the installer for the desired version; rerun `npm
 
 ### Manual download
 
-[Download v0.23.7 native archives, checksums and MCPB](https://github.com/NexusFox88/iso-topology/releases/tag/v0.23.7).
+[Download v0.23.8 native archives, checksums and MCPB](https://github.com/NexusFox88/iso-topology/releases/tag/v0.23.8).
 
 macOS, Linux and Windows each have amd64 and arm64 builds. SVG needs no extra renderer; PNG needs an optional rasterizer.
 {/* distribution:end */}
@@ -11871,7 +11938,7 @@ Source: https://iso-topology.mintlify.site/zh/getting-started/01-install
 安装本地 CLI 和 MCP 服务，配置 Go 二进制路径，理解 main 与标签版本。
 
 {/* distribution:start */}
-## 安装稳定版 — v0.23.7
+## 安装稳定版 — v0.23.8
 
 无需 Go 或模型 API Key。选择与你当前工作流匹配的入口。
 
@@ -11944,7 +12011,7 @@ MCP 客户端使用 `npx --yes @nexusfox88/iso-topology@latest`；包名的默�
 
 ### 手动下载
 
-[下载 v0.23.7 的原生包、校验文件与 MCPB](https://github.com/NexusFox88/iso-topology/releases/tag/v0.23.7).
+[下载 v0.23.8 的原生包、校验文件与 MCPB](https://github.com/NexusFox88/iso-topology/releases/tag/v0.23.8).
 
 macOS / Linux / Windows 均提供 amd64 与 arm64；SVG 无额外渲染依赖，PNG 需要可选光栅化工具。
 {/* distribution:end */}

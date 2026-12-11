@@ -40,8 +40,8 @@
     "source": "samples/topology/devtool-pipeline/input.yaml",
     "source_sha256": "019c06a8f27e55c1c4edcef8681bdbadf43bcc5e77b77ef03717bf13e0a11d2b",
     "files_sha256": {
-      "docs/assets/devtool-pipeline.png": "e1a51a1dc7be2d0cc58ba9fbd54eb178edafec2cee51ab401c6f9461f55575ef",
-      "docs/assets/devtool-pipeline.svg": "eab3a7aeea5a4dfbf09c12da93b003ed5045e0d10485d7f47f5c8086a3724416"
+      "docs/assets/devtool-pipeline.png": "9f6e224be73c723c6662fba872277a7a9ed05e75a00975803942a7c7ec0de72f",
+      "docs/assets/devtool-pipeline.svg": "0b0341c490788d27010283cf75f596dde7cce68a7356de2b34d716cd4a06c51a"
     },
     "connectors": 7
   },
@@ -78,7 +78,7 @@
     "source_sha256": "5e3153ddbed10631373eb4a8a3662e7b5116c50e24c6d726b33f156bea2ad7cc",
     "files_sha256": {
       "docs/assets/microservice.png": "e59d10f746a193539af6dd27dc6811dd98b352d90e882d4c74bcde60dcb44a60",
-      "docs/assets/microservice.svg": "066ba15afa81f24ebb253f164da3e42ba5c64b5055c85e5c0338f7c6b5c21495"
+      "docs/assets/microservice.svg": "1be37a8ee2de50e75afc464df59cc7e4e2b64a34fceb61aa9e43353eb95e5119"
     },
     "connectors": 6
   },
@@ -113,7 +113,7 @@
     "source": "docs/assets/first-diagram.yaml",
     "source_sha256": "914421e8ad1a5b712862bd50a8949499c17bbcb1d2cf8e2c5d31c9129dd50937",
     "files_sha256": {
-      "docs/assets/first-diagram.svg": "c9ea3beec67379b4db6049722d76db7e2777ce28c05d9c57d8e5b6e83a6eb5a6"
+      "docs/assets/first-diagram.svg": "3a293f680aad45f3b55d71e5fb98c55adb81109db54f6de48ffd62a5ee72896f"
     },
     "connectors": 2
   },

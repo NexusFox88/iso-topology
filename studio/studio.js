@@ -1753,7 +1753,7 @@ async function refreshSelectionEditor(){
     const pm=window.interactionModel?.find(p=>p.id===t.key);
     for(const key of keys){
       const f=fields.find(f=>f.key===key);if(!f)continue;
-      const label=document.createElement('label');if(key==='label'||key==='content.header')label.className='selection-name';label.textContent=key===nameKey?(zh?'显示名称':'Display name'):key.startsWith('offset.')?(zh?'偏移 ':'Offset ')+key.slice(-1).toUpperCase():f.label;
+      const label=document.createElement('label');if(key==='label'||key==='content.header')label.className='selection-name';label.textContent=key===nameKey?(zh?'显示名称':'Display name'):key.startsWith('offset.')?(DESIGN_MODE?(zh?'坐标 ':'Position '):(zh?'偏移 ':'Offset '))+key.slice(-1).toUpperCase():f.label;
       let input;
       if(key==='from'||key==='to'){
         input=document.createElement('select');
@@ -1818,6 +1818,13 @@ async function refreshSelectionEditor(){
           // Keep the form (and its caret/newer values) alive during accepted redraws.
           for(const input of controls())input.dataset.original=submitted[input.name];
           updateModel(result);zoomer.innerHTML=result.svg;buildMap();paint(pinnedRange());wireHover();wireDrag(true);adaptStage();restoreSceneFrame(frame);markRendered();showIssues(result.issues||[]);
+          // Keep computed hints in sync without replacing the active input/caret.
+          const position=Object.entries(result.layout_state?.positions||{}).find(([key])=>decodeURIComponent(key.split('/').pop())===t.key)?.[1];
+          const model=window.interactionModel?.find(p=>p.id===t.key);
+          for(const input of controls()){
+            const value=input.name.startsWith('geom.')?model?.[input.name.slice(-1)]:input.name.startsWith('offset.')?position?.[input.name.slice(-1)]:undefined;
+            if(value!=null&&Number.isFinite(Number(value)))input.placeholder=String(Number(Number(value).toFixed(3)));
+          }
           inform('saved',zh?'已更新':'Updated');return true;
         }catch(error){
           if(error.stale)cancelled=true;else inform('error',String(error.message||error));

@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-11",
+  "release": "0.23.8",
+  "runtime": "local CLI release candidates, replayed with final candidate",
+  "codex": {
+    "client": "Codex CLI",
+    "creation_nodes": 12,
+    "creation_edges": 23,
+    "cache_nodes": 13,
+    "cache_edges": 26,
+    "existing_position_movement": 0
+  },
+  "claude": {
+    "client": "Claude Code 2.1.284",
+    "provider": "MiniMax",
+    "model": "MiniMax-M3",
+    "final_edit_exit": 0,
+    "final_edit_cost_usd": 0.3497166,
+    "nodes": 13,
+    "edges": 26,
+    "layout_state_preserved": true,
+    "label": "Quality checks"
+  },
+  "studio": {
+    "label": "Trace store",
+    "position": {
+      "x": 740,
+      "y": 442,
+      "z": 0
+    },
+    "one_axis_preserves_other_axes": true
+  },
+  "limits": [
+    "Cache insertion retains one crossing, short-arrow/uncertain-clearance warnings, and an answer label displaced from its short route at the gateway junction.",
+    "Nested stress case retains nine crossings; minimum text 11.74px at 1600px remains below 12px reference.",
+    "Earlier Claude sessions exhausted per-call budgets; only the focused final-edit session completed normally.",
+    "Screenshots are actual Studio UI observations, not regenerated topology examples."
+  ],
+  "sha256": {
+    "cache-input.isotopo.json": "24250dc54f5e9d0302059ff49a2972ad4652ec03f16eb75218c754761bd53e3e",
+    "cache-project.isotopo.json": "db77132aedfec1e43e1da131937cc1f2aea3da58924b5f47657a718593eddf04",
+    "cache-report.json": "9f2d7ecd45af4463717623266c89449109ab3c95c9f1f2d1a966a8de7dfd4a1a",
+    "cache.svg": "350f6c629595fd101d7562dbcdda8acf8f78d3f2a6983728b121bdd8b70cdf91",
+    "claude-project.isotopo.json": "3a2704905f8ba9498bce2824d2f48de86d63f5d198fdb229994118d6dfa176fc",
+    "claude-request.txt": "dd5cf97218ab166885094216a8067508932c1f90c343f295d9251de80d48a500",
+    "codex-initial-project.isotopo.json": "c2aaef6e26b8c5ecf6704701d13e2fab5da0bdcfff8f74ff1c7d92f527397652",
+    "codex-request.txt": "617cf741cb5b4d9adcfdf6878b8c4240df059edf6f1dcc09618f005f5b2f3c43",
+    "handoff-report.json": "6c00f38fb94b7d90fe707c1c06eb19850346f6f270c51e188d802283348486c0",
+    "handoff.svg": "4a27749731971649ff59ac1fae29e3387a5b7939d4bff0fdd66a5bb55eadd170",
+    "nested-before-report.json": "b1695698cfba55f706e8fe3f7764bdd8dfe90a3184d9b38869d65011ccad80d4",
+    "nested-project.isotopo.json": "e6a01f8dce77dcb41f5725706283ab24f1f0a078adac2dd477ecb05b5d3d678d",
+    "nested-report.json": "ba8f3aef2c5b9c85d40fcff4e7b66008d4236fcc4ecbe205b9b78d9620613ae4",
+    "nested-source.yaml": "ee8046d7ae4e958c92d0c5fe9fee3ff38d59833bbed7939c1d9c9f641a90b13e",
+    "nested.svg": "ec9c1ba1c8615c174536049ce53bf9290a54da8f59f002ea1f3d5def026c5ccc",
+    "studio-project.isotopo.json": "e5968be8702d977d757b20e107f31b18b04981e1cb17041f41f1264b58a7b6ed",
+    "studio.png": "32223459ace3b7940c0467d134c2ba62b030608c7772eab3a7353d5c9b981165"
+  }
+}

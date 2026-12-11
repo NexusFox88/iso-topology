@@ -1,0 +1,38 @@
+nodes:
+  scene:
+    shape: composite
+    parts:
+      - {id: documents, shape: cylinder, label: Document storage}
+      - {id: ingest, shape: rectangle, label: Ingest worker}
+      - {id: chunker, shape: rectangle, label: Chunker}
+      - {id: embedding, shape: rectangle, label: Embedding model}
+      - {id: index, shape: cylinder, label: Vector index}
+      - {id: web, shape: rectangle, label: Web client}
+      - {id: gateway, shape: rectangle, label: API gateway}
+      - {id: retrieval, shape: rectangle, label: Retrieval service}
+      - {id: answer, shape: rectangle, label: Answer model}
+      - {id: tools, shape: rectangle, label: Tool service}
+      - {id: telemetry, shape: cylinder, label: Telemetry}
+      - {id: evaluation, shape: rectangle, label: Evaluation}
+    connectors:
+      - {from: documents, to: ingest, label: documents, routing: orthogonal, arrow: triangle}
+      - {from: ingest, to: chunker, label: extract, routing: orthogonal, arrow: triangle}
+      - {from: chunker, to: embedding, label: chunks, routing: orthogonal, arrow: triangle}
+      - {from: embedding, to: index, label: upsert vectors, routing: orthogonal, arrow: triangle}
+      - {from: web, to: gateway, label: question, routing: orthogonal, arrow: triangle}
+      - {from: gateway, to: retrieval, label: retrieve, routing: orthogonal, arrow: triangle}
+      - {from: retrieval, to: embedding, label: embed query, routing: orthogonal, arrow: triangle}
+      - {from: retrieval, to: index, label: vector search, routing: orthogonal, arrow: triangle}
+      - {from: index, to: retrieval, label: evidence, routing: orthogonal, arrow: triangle}
+      - {from: gateway, to: tools, label: tool request, routing: orthogonal, arrow: triangle}
+      - {from: retrieval, to: answer, label: context, routing: orthogonal, arrow: triangle}
+      - {from: tools, to: answer, label: tool results, routing: orthogonal, arrow: triangle}
+      - {from: answer, to: gateway, label: answer, routing: orthogonal, arrow: triangle}
+      - {from: gateway, to: web, label: response, routing: orthogonal, arrow: triangle}
+      - {from: ingest, to: telemetry, label: ingest events, routing: orthogonal, arrow: triangle}
+      - {from: gateway, to: telemetry, label: request traces, routing: orthogonal, arrow: triangle}
+      - {from: retrieval, to: telemetry, label: retrieval traces, routing: orthogonal, arrow: triangle}
+      - {from: tools, to: telemetry, label: tool traces, routing: orthogonal, arrow: triangle}
+      - {from: answer, to: telemetry, label: answer traces, routing: orthogonal, arrow: triangle}
+      - {from: telemetry, to: evaluation, label: quality signals, routing: orthogonal, arrow: triangle}
+      - {from: evaluation, to: ingest, label: reindex feedback, routing: orthogonal, arrow: triangle}
