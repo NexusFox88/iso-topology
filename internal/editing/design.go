@@ -172,6 +172,15 @@ func DesignSceneForEdit(doc *model.Document, opts DesignOptions, evaluate func(*
 				gap        float64
 			}{"compact-groups-" + mode, mode, 0, baseGap})
 		}
+		for _, mode := range []string{"column", "row", "auto", "grid"} {
+			for _, gap := range []float64{0.4, 0.8} {
+				specs = append(specs, struct {
+					name, mode string
+					cols       int
+					gap        float64
+				}{"compact-groups-dense-" + mode, mode, 2, gap})
+			}
+		}
 		groupCount := 0
 		for _, p := range root.Parts {
 			if p != nil && len(p.Parts) > 0 {
@@ -195,6 +204,25 @@ func DesignSceneForEdit(doc *model.Document, opts DesignOptions, evaluate func(*
 					gap        float64
 				}{fmt.Sprintf("compact-groups-order-%d", i), "column", i, baseGap})
 			}
+		}
+	}
+
+	// Dense flat feedback graphs can be needlessly spread out by force layout.
+	// Offer reduced spacing as additional candidates, preserving the ordinary
+	// renderer and accepting it only against actual routed output and defects.
+	flatFeedback := flexible && len(root.Parts) >= 8 && !scene.HasModelAppearance(root)
+	for _, p := range root.Parts {
+		if p != nil && len(p.Parts) > 0 {
+			flatFeedback = false
+		}
+	}
+	if flatFeedback && len(layout.FeedbackEdges(root.Parts, root.Connectors)) > 0 {
+		for _, factor := range []float64{0.5, 0.65, 0.8} {
+			specs = append(specs, struct {
+				name, mode string
+				cols       int
+				gap        float64
+			}{"compact-feedback", "", 0, factor})
 		}
 	}
 
@@ -242,7 +270,13 @@ func DesignSceneForEdit(doc *model.Document, opts DesignOptions, evaluate func(*
 				gap = 2
 			}
 
+			if strings.HasPrefix(name, "compact-groups-dense-") {
+				gap = spec.gap
+			}
 			compactDesignGroups(candidate.Scene().Parts, gap)
+			if name == "compact-groups-dense-grid" {
+				designGroupLayout(candidate.Scene().Parts, "grid")
+			}
 		}
 		if strings.HasPrefix(name, "group-") {
 			mode := "grid"
@@ -267,6 +301,9 @@ func DesignSceneForEdit(doc *model.Document, opts DesignOptions, evaluate func(*
 			resolved = layout.ResolvedModelGraph(candidate.Scene(), candidate.Canvas)
 		} else {
 			resolved = layout.ResolvedLayout(candidate.Scene(), candidate.Canvas)
+		}
+		if name == "compact-feedback" {
+			layout.CompactResolvedGraph(resolved, spec.gap)
 		}
 		if name == "stable" {
 			layout.StabilizeLayout(resolved, root, *opts.Previous)
@@ -308,13 +345,14 @@ func DesignSceneForEdit(doc *model.Document, opts DesignOptions, evaluate func(*
 			q := current.report.Readability
 			knownClear := true
 			for k := range current.defects {
-				if !strings.HasSuffix(k.Kind, "-unresolved") {
+				if k.Kind != "crossing" && !strings.HasSuffix(k.Kind, "-unresolved") {
 					knownClear = false
 				}
 			}
-			if name == "stable" && current.movement == 0 && q.Occlusions+q.BodyOcclusions+q.Tunnels+q.Overlaps+q.Crossings == 0 && knownClear && current.report.Display != nil && len(current.report.Display.Targets) > 0 && current.report.Display.Targets[0].MinimumEmPX >= 12 {
-				// A verified zero-loss, stationary edit cannot improve by moving
-				// the whole diagram. Keep the exact submitted geometry in Studio.
+			if name == "stable" && current.movement == 0 && q.Occlusions+q.BodyOcclusions+q.Tunnels+q.Overlaps == 0 && knownClear {
+				// A stationary composition with no hidden content outranks any
+				// global move. Insertion repair has already run; typography is
+				// checked below. Explicit Reflow still explores global candidates.
 				specs = specs[:1]
 				break
 			}
@@ -335,6 +373,7 @@ func DesignSceneForEdit(doc *model.Document, opts DesignOptions, evaluate func(*
 	if !opts.Reflow && strings.TrimPrefix(best.name, "readable-") != "stable" && best.name != "stable-refined" {
 		best, extra = refineDesignInsertions(best, base, opts.Previous, width, evaluate)
 	}
+	best = fitDesignConnectorText(best, doc, width, evaluate)
 	best.state.Purpose, best.state.DisplayWidth = purpose, width
 	best.state.Presentation = best.presentation
 	layout.PreserveLayoutLocks(&best.state, opts.Previous)
@@ -542,7 +581,19 @@ func (r DesignResult) Preview(projection string) render.SceneResult {
 
 // Fields reads authored values and the effective presentation of this exact design.
 func (r DesignResult) Fields(format string, src []byte, kind, id string, ci int) ([]Field, error) {
-	return fieldsWithDocument(format, src, kind, id, ci, r.document)
+	fields, err := fieldsWithDocument(format, src, kind, id, ci, r.document)
+	if err == nil && kind == "node" && r.document != nil {
+		if part := scene.FindPart(r.document, id); part != nil {
+			x, y, z := scene.PartLocalOffset(part, r.document.Scene().GridStep)
+			values := map[string]float64{"offset.wx": x, "offset.wy": y, "offset.wz": z}
+			for i := range fields {
+				if value, ok := values[fields[i].Path]; ok && fields[i].Value == "" {
+					fields[i].Eff = fstrv(value)
+				}
+			}
+		}
+	}
+	return fields, err
 }
 
 func observeDesignOutput(scene render.SceneResult, report *diagnostics.RenderReport, width float64) map[int]float64 {

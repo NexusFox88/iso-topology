@@ -524,6 +524,10 @@
     "home-workflow/studio-poster.png": "Real Studio UI screenshot from the queue refinement session. Capture and replay evidence: tools/home-workflow/README.md.",
     "agent-session-2026-12-11/current-topology.svg": "Immutable 2026-12-11 Codex/Studio session evidence; full source, saved state, reports and artifact hashes in agent-session-2026-12-11/verification.json. UI screenshots are classified separately; not a regenerated gallery example.",
     "agent-session-2026-12-11/studio.png": "Immutable 2026-12-11 Codex/Studio session evidence; full source, saved state, reports and artifact hashes in agent-session-2026-12-11/verification.json. UI screenshots are classified separately; not a regenerated gallery example.",
-    "agent-session-2026-12-11/corrected-topology.svg": "Immutable 2026-12-11 Codex/Studio session evidence; full source, saved state, reports and artifact hashes in agent-session-2026-12-11/verification.json. UI screenshots are classified separately; not a regenerated gallery example."
+    "agent-session-2026-12-11/corrected-topology.svg": "Immutable 2026-12-11 Codex/Studio session evidence; full source, saved state, reports and artifact hashes in agent-session-2026-12-11/verification.json. UI screenshots are classified separately; not a regenerated gallery example.",
+    "agent-handoff-0.23.8/cache.svg": "Recorded 0.23.8 candidate/replay evidence; source, editable projects and SHA-256 provenance in agent-handoff-0.23.8/verification.json. Studio PNG is a UI screenshot, not a generated topology example.",
+    "agent-handoff-0.23.8/handoff.svg": "Recorded 0.23.8 candidate/replay evidence; source, editable projects and SHA-256 provenance in agent-handoff-0.23.8/verification.json. Studio PNG is a UI screenshot, not a generated topology example.",
+    "agent-handoff-0.23.8/nested.svg": "Recorded 0.23.8 candidate/replay evidence; source, editable projects and SHA-256 provenance in agent-handoff-0.23.8/verification.json. Studio PNG is a UI screenshot, not a generated topology example.",
+    "agent-handoff-0.23.8/studio.png": "Recorded 0.23.8 candidate/replay evidence; source, editable projects and SHA-256 provenance in agent-handoff-0.23.8/verification.json. Studio PNG is a UI screenshot, not a generated topology example."
   }
 }

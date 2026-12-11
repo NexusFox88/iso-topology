@@ -1,0 +1,61 @@
+---
+title: "Codex → Studio → Claude: keep the same architecture"
+sidebarTitle: "Cross-agent editing"
+description: "A reproducible iso-topology 0.23.8 workflow: Codex creates a Data + AI diagram, Studio changes a node, and Claude Code continues editing the same local project. Sources, SVGs, checks and remaining limits."
+---
+
+A diagram should survive the next conversation. This maintainer-run test used a real **Codex CLI session**, local **Studio**, and **Claude Code 2.1.284 with MiniMax-M3** to edit the same Data + AI architecture. Claude Code is the client in this test; Anthropic Claude was not the model provider.
+
+The complete installed `draw-iso-diagram` Skill and local CLI were used. The clients wrote the source and invoked the renderer; the user did not author YAML. Release-candidate sessions were followed by final-candidate replays. This is workflow evidence, not a claim that every layout is flawless.
+
+## Install the Skill
+
+Run this in your terminal and choose your coding agent:
+
+```bash
+npx --yes skills@latest add NexusFox88/iso-topology-skills --skill draw-iso-diagram
+```
+
+Then ask your agent to use `draw-iso-diagram` and describe your system. The Skill reuses a connected MCP server or installed CLI. If the renderer is missing, it resolves the official npm package through `@latest`, verifies its identity, and installs a reusable local runtime. [Installation and native alternatives](/agent/skill).
+
+## Create, then make a human adjustment
+
+Codex created twelve components and twenty-three directed relationships: document ingestion, retrieval, model and tool execution, telemetry, and evaluation feedback. The 1600px first result measured 12.3px minimum text and no detected crossings, overlaps, tunnels or body occlusions.
+
+In Studio, the operator renamed `telemetry` to **Trace store** and changed its X coordinate from **728 to 740**. Y remained **442** and Z remained **0**. The project auto-saved. Version 0.23.8 fixes the position fields so their hints show the displayed coordinates and a single-axis edit preserves the other axes.
+
+[Original project](/assets/agent-handoff-0.23.8/codex-initial-project.isotopo.json) · [Project saved by Studio](/assets/agent-handoff-0.23.8/studio-project.isotopo.json) · [Studio screenshot](/assets/agent-handoff-0.23.8/studio.png)
+
+## Add a cache without losing the human edit
+
+Codex then added an answer cache with three relationships: the gateway checks the cache, cache hits return to the gateway, and the answer model stores answers. All original IDs, comments and relationships remained. Engine replay of this exact source and prior state retained all existing node positions and the Studio changes.
+
+![Thirteen-component Data + AI architecture with an answer cache and the Trace store edit preserved](/assets/agent-handoff-0.23.8/cache.svg)
+
+The initial insertion exposed five crossings. Neighbor-aware insertion search reduced that to **one**, with zero detected node/body occlusions, tunnels or overlaps, and **12.01px** minimum text at 1600px. The remaining crossing, short-arrow approaches and unresolved route-clearance warning are retained in the report. The crowded gateway junction now separates overlapping label boxes, but the displaced `answer` label is still less directly associated with its short route than it should be. This remains a visual limitation. Open the full-size SVG to inspect text; the 320px and 576px thumbnails are overview previews, not readable substitutes for the 1600px drawing.
+
+[Full-size SVG](/assets/agent-handoff-0.23.8/cache.svg) · [Editable project](/assets/agent-handoff-0.23.8/cache-project.isotopo.json) · [Report](/assets/agent-handoff-0.23.8/cache-report.json) · [Exact source and prior layout for replay](/assets/agent-handoff-0.23.8/cache-input.isotopo.json)
+
+## Continue in Claude Code
+
+A fresh Claude Code session read that saved project and renamed `evaluation` to **Quality checks**. It preserved all **13 node IDs**, **26 relationships**, comments, the **Trace store** label, its authored coordinates and the complete prior `layout_state`. The focused edit completed normally. Pixel inspection was performed separately on the exact exported SVG; no claim is made that this final client session performed its own visual review.
+
+Earlier Claude runs exhausted their per-call budgets while exploring and inspecting output. They are not counted as successful end-to-end runs. The successful focused edit used an estimated **$0.35**, as reported by the client; provider billing can differ.
+
+[Claude-edited project](/assets/agent-handoff-0.23.8/claude-project.isotopo.json) · [Replayed SVG](/assets/agent-handoff-0.23.8/handoff.svg) · [Report](/assets/agent-handoff-0.23.8/handoff-report.json) · [Request](/assets/agent-handoff-0.23.8/claude-request.txt) · [Verification and hashes](/assets/agent-handoff-0.23.8/verification.json)
+
+To open either project locally:
+
+```bash
+npx --yes --package=@nexusfox88/iso-topology@latest isotopo studio path/to/project.isotopo.json
+```
+
+## What the harder nested case still exposes
+
+A separate Claude-authored stress case contains **17 IDs, including three groups, and 27 relationships**. After the agent removed its unrequested placement constraints, engine changes were evaluated against that same source. Projected route repair removed the five reported node-covering defects; denser candidates and adaptive typography improved the minimum text from **7.64px to 11.74px** at 1600px. All nodes, groups and relationships remained.
+
+This case still has **nine crossings**, versus eight in that baseline, and short-arrow warnings. It trades an additional visible intersection for avoiding hidden route segments and improving text. Its smallest text remains below the 12px reference. It is a regression case and an exposed limitation, not a zero-defect showcase. The older, more constrained first attempt had 4.56px text; that is a different source revision and is not used for the engine-only comparison.
+
+[Inspect the nested SVG](/assets/agent-handoff-0.23.8/nested.svg) · [Source](/assets/agent-handoff-0.23.8/nested-source.yaml) · [Editable project](/assets/agent-handoff-0.23.8/nested-project.isotopo.json) · [Before report](/assets/agent-handoff-0.23.8/nested-before-report.json) · [After report](/assets/agent-handoff-0.23.8/nested-report.json)
+
+The [earlier recorded session](/agent/skill-session) remains available with its original artifacts and limitations. The engine, CLI, MCP server, Studio and Skill are Apache-2.0. Rendering and project storage are local; coding-agent data handling follows that agent's provider policy.

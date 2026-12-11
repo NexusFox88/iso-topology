@@ -28,6 +28,9 @@
     <loc>https://iso-topology.mintlify.site/agent/skill</loc>
   </url>
   <url>
+    <loc>https://iso-topology.mintlify.site/agent/skill-handoff</loc>
+  </url>
+  <url>
     <loc>https://iso-topology.mintlify.site/agent/skill-session</loc>
   </url>
   <url>

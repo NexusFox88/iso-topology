@@ -1,0 +1,109 @@
+{
+  "version": 1,
+  "format": "yaml",
+  "source": "# Document-answering architecture for technical design review.\n# Retrieval and tool results converge at the answer model.\n# Evaluation feedback triggers ingestion improvements / reindexing.\nnodes:\n  scene:\n    shape: composite\n    parts:\n      - {id: documents, shape: cylinder, label: Document storage}\n      - {id: ingest, shape: rectangle, label: Ingest worker}\n      - {id: chunker, shape: rectangle, label: Chunker}\n      - {id: embedding, shape: rectangle, label: Embedding model}\n      - {id: vectors, shape: cylinder, label: Vector index}\n      - {id: web, shape: rectangle, label: Web client}\n      - {id: api, shape: rectangle, label: API gateway}\n      - {id: retrieval, shape: rectangle, label: Retrieval service}\n      - {id: answer, shape: rectangle, label: Answer model}\n      - {id: tools, shape: rectangle, label: Tool service}\n      - {id: telemetry, shape: cylinder, label: Telemetry}\n      - {id: evaluation, shape: rectangle, label: Evaluation}\n    connectors:\n      - {from: documents, to: ingest, label: documents, routing: orthogonal, arrow: triangle}\n      - {from: ingest, to: chunker, label: extract, routing: orthogonal, arrow: triangle}\n      - {from: chunker, to: embedding, label: chunks, routing: orthogonal, arrow: triangle}\n      - {from: embedding, to: vectors, label: index, routing: orthogonal, arrow: triangle}\n      - {from: web, to: api, label: question, routing: orthogonal, arrow: triangle}\n      - {from: api, to: retrieval, label: retrieve, routing: orthogonal, arrow: triangle}\n      - {from: api, to: tools, label: tool call, routing: orthogonal, arrow: triangle}\n      - {from: retrieval, to: embedding, label: embed query, routing: orthogonal, arrow: triangle}\n      - {from: embedding, to: retrieval, label: query vector, routing: orthogonal, arrow: triangle}\n      - {from: retrieval, to: vectors, label: search, routing: orthogonal, arrow: triangle}\n      - {from: vectors, to: retrieval, label: matches, routing: orthogonal, arrow: triangle}\n      - {from: retrieval, to: answer, label: context, routing: orthogonal, arrow: triangle}\n      - {from: tools, to: answer, label: tool results, routing: orthogonal, arrow: triangle}\n      - {from: api, to: answer, label: prompt, routing: orthogonal, arrow: triangle}\n      - {from: answer, to: api, label: answer, routing: orthogonal, arrow: triangle}\n      - {from: api, to: web, label: response, routing: orthogonal, arrow: triangle}\n      - {from: ingest, to: telemetry, label: ingest metrics, routing: orthogonal, arrow: triangle}\n      - {from: api, to: telemetry, label: requests, routing: orthogonal, arrow: triangle}\n      - {from: retrieval, to: telemetry, label: retrieval traces, routing: orthogonal, arrow: triangle}\n      - {from: tools, to: telemetry, label: tool traces, routing: orthogonal, arrow: triangle}\n      - {from: answer, to: telemetry, label: outputs, routing: orthogonal, arrow: triangle}\n      - {from: telemetry, to: evaluation, label: quality signals, routing: orthogonal, arrow: triangle}\n      - {from: evaluation, to: ingest, label: feedback / reindex, routing: orthogonal, arrow: triangle}\n",
+  "layout_state": {
+    "presentation": "compact",
+    "purpose": "explanation",
+    "display_width": 1600,
+    "version": 1,
+    "positions": {
+      "answer": {
+        "x": 494,
+        "y": 416,
+        "z": 0,
+        "w": 128,
+        "d": 80,
+        "h": 16
+      },
+      "api": {
+        "x": 338,
+        "y": 286,
+        "z": 0,
+        "w": 128,
+        "d": 80,
+        "h": 16
+      },
+      "chunker": {
+        "x": 936,
+        "y": 1144,
+        "z": 0,
+        "w": 128,
+        "d": 80,
+        "h": 16
+      },
+      "documents": {
+        "x": 1560,
+        "y": 884,
+        "z": 0,
+        "w": 200,
+        "d": 200,
+        "h": 52
+      },
+      "embedding": {
+        "x": 546,
+        "y": 1118,
+        "z": 0,
+        "w": 128,
+        "d": 80,
+        "h": 16
+      },
+      "evaluation": {
+        "x": 1170,
+        "y": 468,
+        "z": 0,
+        "w": 128,
+        "d": 80,
+        "h": 16
+      },
+      "ingest": {
+        "x": 1170,
+        "y": 780,
+        "z": 0,
+        "w": 128,
+        "d": 80,
+        "h": 16
+      },
+      "retrieval": {
+        "x": 416,
+        "y": 728,
+        "z": 0,
+        "w": 128,
+        "d": 80,
+        "h": 16
+      },
+      "telemetry": {
+        "x": 728,
+        "y": 442,
+        "z": 0,
+        "w": 200,
+        "d": 200,
+        "h": 52
+      },
+      "tools": {
+        "x": 598,
+        "y": 156,
+        "z": 0,
+        "w": 128,
+        "d": 80,
+        "h": 16
+      },
+      "vectors": {
+        "x": 234,
+        "y": 1040,
+        "z": 0,
+        "w": 150,
+        "d": 150,
+        "h": 52
+      },
+      "web": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 128,
+        "d": 80,
+        "h": 16
+      }
+    }
+  }
+}

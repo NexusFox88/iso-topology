@@ -196,4 +196,4 @@ Bring a real system, a reproducible scene or a visual problem worth solving. For
 
 Apache-2.0 · [License](LICENSE). Third-party assets and brand marks retain their applicable terms.
 
-[Recorded Codex → Studio → Codex session: projects, checks and limits](https://iso-topology.mintlify.site/agent/skill-session).
+[Recorded Codex → Studio → Claude handoff: projects, checks and limits](https://iso-topology.mintlify.site/agent/skill-handoff).

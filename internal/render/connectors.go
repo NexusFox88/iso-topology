@@ -106,6 +106,7 @@ func InjectCompositeConnectors(svg string, conns []*model.Connector, infos []sce
 	}
 	var segRects []geometry.ScreenRect
 	var placedPills []geometry.ScreenRect
+	var legacyLabels []func()
 	var measuredLabels []routing.ConnectorTextRequest
 	var measuredRecords []routing.ConnectorLabelRecord
 	var labelObstacles []routing.ConnectorTextObstacle
@@ -114,7 +115,7 @@ func InjectCompositeConnectors(svg string, conns []*model.Connector, infos []sce
 	collectLabelConflicts := rc != nil && !rc.PreClipOnly && rc.LabelConflicts
 	measureLabels := false
 	for _, c := range conns {
-		measureLabels = measureLabels || c.LabelFontFamily != ""
+		measureLabels = measureLabels || c.LabelFontFamily != "" || strings.TrimSpace(c.Label) != ""
 	}
 	if measureLabels && collectLabelConflicts {
 		for i, p := range infos {
@@ -392,78 +393,90 @@ func InjectCompositeConnectors(svg string, conns []*model.Connector, infos []sce
 			if protection != nil {
 				protection.Uncertain = true
 			}
-			bg := c.LabelBg
-			if bg == "" {
-				bg = "#FFFFFFEE"
-			}
-			ink := c.LabelColor
-			if ink == "" {
-				ink = "#1F2433"
-			}
-			lfs := c.LabelFontSize
-			if lfs <= 0 {
-				lfs = 13
-			}
-			textW := typography.TextWidthPx(c.Label, lfs, textmetrics.NarrowConnectorLabel) + 12
+			// Wait for all submitted routes before repairing detached labels.
+			legacyLabels = append(legacyLabels, func() {
+				bg := c.LabelBg
+				if bg == "" {
+					bg = "#FFFFFFEE"
+				}
+				ink := c.LabelColor
+				if ink == "" {
+					ink = "#1F2433"
+				}
+				lfs := c.LabelFontSize
+				if lfs <= 0 {
+					lfs = 13
+				}
+				textW := typography.TextWidthPx(c.Label, lfs, textmetrics.NarrowConnectorLabel) + 12
 
-			type seg struct{ mx, my, length, fromMid float64 }
-			total := 0.0
-			for i := 1; i < len(visibleRoute); i++ {
-				total += math.Hypot(visibleRoute[i][0]-visibleRoute[i-1][0], visibleRoute[i][1]-visibleRoute[i-1][1])
-			}
-			segs := make([]seg, 0, len(visibleRoute)-1)
-			walked := 0.0
-			for i := 1; i < len(visibleRoute); i++ {
-				l := math.Hypot(visibleRoute[i][0]-visibleRoute[i-1][0], visibleRoute[i][1]-visibleRoute[i-1][1])
-				segs = append(segs, seg{
-					(visibleRoute[i-1][0] + visibleRoute[i][0]) / 2, (visibleRoute[i-1][1] + visibleRoute[i][1]) / 2,
-					l, math.Abs(walked + l/2 - total/2),
+				type seg struct{ mx, my, length, fromMid float64 }
+				total := 0.0
+				for i := 1; i < len(visibleRoute); i++ {
+					total += math.Hypot(visibleRoute[i][0]-visibleRoute[i-1][0], visibleRoute[i][1]-visibleRoute[i-1][1])
+				}
+				segs := make([]seg, 0, len(visibleRoute)-1)
+				walked := 0.0
+				for i := 1; i < len(visibleRoute); i++ {
+					l := math.Hypot(visibleRoute[i][0]-visibleRoute[i-1][0], visibleRoute[i][1]-visibleRoute[i-1][1])
+					segs = append(segs, seg{
+						(visibleRoute[i-1][0] + visibleRoute[i][0]) / 2, (visibleRoute[i-1][1] + visibleRoute[i][1]) / 2,
+						l, math.Abs(walked + l/2 - total/2),
+					})
+					walked += l
+				}
+				// v3.1 — candidates ordered by closeness to the route's VISUAL
+				// midpoint (then by length); a dogleg's pill used to teleport
+				// to whichever segment happened to be longest.
+				sort.Slice(segs, func(a, b int) bool {
+					if math.Abs(segs[a].fromMid-segs[b].fromMid) > 1 {
+						return segs[a].fromMid < segs[b].fromMid
+					}
+					return segs[a].length > segs[b].length
 				})
-				walked += l
-			}
-			// v3.1 — candidates ordered by closeness to the route's VISUAL
-			// midpoint (then by length); a dogleg's pill used to teleport
-			// to whichever segment happened to be longest.
-			sort.Slice(segs, func(a, b int) bool {
-				if math.Abs(segs[a].fromMid-segs[b].fromMid) > 1 {
-					return segs[a].fromMid < segs[b].fromMid
+				mx, my := segs[0].mx, segs[0].my
+				for _, sg := range segs {
+					r := geometry.ScreenRect{X0: sg.mx - textW/2 - 2, Y0: sg.my - 12, X1: sg.mx + textW/2 + 2, Y1: sg.my + 12}
+					if !geometry.Collides(r, bodyRects) && !geometry.Collides(r, placedPills) {
+						mx, my = sg.mx, sg.my
+						break
+					}
 				}
-				return segs[a].length > segs[b].length
+				mx, my = routing.KeepShortRouteVisible(visibleRoute, mx, my, textW, bodyRects, placedPills)
+				var otherStrokes []routing.ConnectorTextStroke
+				for _, stroke := range labelStrokes {
+					if stroke.Owner != ci {
+						otherStrokes = append(otherStrokes, stroke)
+					}
+				}
+				if nx, ny, ok := routing.NearbyIsoLabel(visibleRoute, textW, mx, my, bodyRegions, placedPills, otherStrokes...); ok {
+					mx, my = nx, ny
+				}
+				if collected != nil && !rc.PreClipOnly {
+					collected.Drawing.Label = &routing.ConnectorLabel{Text: c.Label, Rect: [4]float64{geometry.SvgCoord(mx - textW/2), geometry.SvgCoord(my - 10), geometry.SvgCoord(textW), 20}, Anchor: [2]float64{geometry.SvgCoord(mx), geometry.SvgCoord(my)}}
+				}
+				placedPills = append(placedPills, geometry.ScreenRect{X0: mx - textW/2, Y0: my - 10, X1: mx + textW/2, Y1: my + 10})
+				if measureLabels && collectLabelConflicts {
+					x, y, w := geometry.SvgCoord(mx-textW/2), geometry.SvgCoord(my-10), geometry.SvgCoord(textW)
+					labelTargets = append(labelTargets, routing.ConnectorTextRectTarget{Kind: "label", Index: ci, Rect: geometry.ScreenRect{X0: x, Y0: y, X1: x + w, Y1: y + 20}})
+				}
+				trackPt(mx-textW/2, my-10)
+				trackPt(mx+textW/2, my+10)
+				fmt.Fprintf(&overlay,
+					`<rect x="%.2f" y="%.2f" width="%.2f" height="20" rx="4" ry="4" fill="%s"/>`,
+					mx-textW/2, my-10, textW, svgdoc.EscAttr(bg),
+				)
+				family, weight := routing.ConnectorFont(c)
+				fmt.Fprintf(&overlay,
+					`<text x="%.2f" y="%.2f" dy=".35em" font-family="%s" font-size="%.1f" font-weight="%s" fill="%s" text-anchor="middle">%s</text>`,
+					mx, my, svgdoc.EscAttr(family), lfs, svgdoc.EscAttr(weight), svgdoc.EscAttr(ink), svgdoc.EscapeXML(c.Label),
+				)
 			})
-			mx, my := segs[0].mx, segs[0].my
-			for _, sg := range segs {
-				r := geometry.ScreenRect{X0: sg.mx - textW/2 - 2, Y0: sg.my - 12, X1: sg.mx + textW/2 + 2, Y1: sg.my + 12}
-				if !geometry.Collides(r, bodyRects) && !geometry.Collides(r, placedPills) {
-					mx, my = sg.mx, sg.my
-					break
-				}
-			}
-			mx, my = routing.KeepShortRouteVisible(visibleRoute, mx, my, textW, bodyRects, placedPills)
-			if nx, ny, ok := routing.NearbyIsoLabel(visibleRoute, textW, mx, my, bodyRegions, placedPills); ok {
-				mx, my = nx, ny
-			}
-			if collected != nil && !rc.PreClipOnly {
-				collected.Drawing.Label = &routing.ConnectorLabel{Text: c.Label, Rect: [4]float64{geometry.SvgCoord(mx - textW/2), geometry.SvgCoord(my - 10), geometry.SvgCoord(textW), 20}, Anchor: [2]float64{geometry.SvgCoord(mx), geometry.SvgCoord(my)}}
-			}
-			placedPills = append(placedPills, geometry.ScreenRect{X0: mx - textW/2, Y0: my - 10, X1: mx + textW/2, Y1: my + 10})
-			if measureLabels && collectLabelConflicts {
-				x, y, w := geometry.SvgCoord(mx-textW/2), geometry.SvgCoord(my-10), geometry.SvgCoord(textW)
-				labelTargets = append(labelTargets, routing.ConnectorTextRectTarget{Kind: "label", Index: ci, Rect: geometry.ScreenRect{X0: x, Y0: y, X1: x + w, Y1: y + 20}})
-			}
-			trackPt(mx-textW/2, my-10)
-			trackPt(mx+textW/2, my+10)
-			fmt.Fprintf(&overlay,
-				`<rect x="%.2f" y="%.2f" width="%.2f" height="20" rx="4" ry="4" fill="%s"/>`,
-				mx-textW/2, my-10, textW, svgdoc.EscAttr(bg),
-			)
-			family, weight := routing.ConnectorFont(c)
-			fmt.Fprintf(&overlay,
-				`<text x="%.2f" y="%.2f" dy=".35em" font-family="%s" font-size="%.1f" font-weight="%s" fill="%s" text-anchor="middle">%s</text>`,
-				mx, my, svgdoc.EscAttr(family), lfs, svgdoc.EscAttr(weight), svgdoc.EscAttr(ink), svgdoc.EscapeXML(c.Label),
-			)
 		}
 	}
 	connStart[len(conns)] = sb.Len()
+	for _, place := range legacyLabels {
+		place()
+	}
 	// Append only after all arrows have been emitted: their recorded overlay
 	// byte offsets stay valid, and a late route cannot run through an early pill.
 	fonts := map[string]bool{}

@@ -76,7 +76,7 @@ flowchart LR
 Save the [starter YAML](../assets/first-diagram.yaml) as `input.yaml`, then run each stage and inspect its result:
 
 ```bash
-isotopo capabilities
+isotopo capabilities --section quickstart
 isotopo validate input.yaml
 isotopo evaluate input.yaml
 isotopo repair input.yaml --compose --write
@@ -84,6 +84,8 @@ isotopo render --report input.yaml ./out
 isotopo snapshot input.yaml ./out
 isotopo preview input.yaml ./detail.svg api
 ```
+
+On CLI 0.23.8 and later, `capabilities --section quickstart` returns a complete valid starter document and the bounded workflow. `capabilities` without a section retains the full inventory. The agent authors the document; users can start by describing their system.
 
 `repair --write` changes the source; keep a baseline first. `validate` returns 0 for clean, 2 for warnings, and 3 for errors. Render warnings do not necessarily produce a nonzero exit code. Treat each command's contract separately.
 

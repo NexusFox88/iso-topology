@@ -1,0 +1,870 @@
+{
+  "display": {
+    "status": "complete",
+    "scope": "submitted font em after SVG transforms and display-width scaling; excludes glyph ink, contrast, clipping and font fallback",
+    "svg_height": 1553,
+    "aspect_ratio": 1.12,
+    "svg_width": 1732,
+    "reference_em_px": 12,
+    "measured_text": 48,
+    "unmeasured_text": 0,
+    "recommended_width": 1599,
+    "targets": [
+      {
+        "width": 1600,
+        "minimum_em_px": 12.01,
+        "below_reference": 0,
+        "smallest": [
+          {
+            "text": "documents",
+            "projected_em_px": 12.01
+          },
+          {
+            "text": "extract",
+            "projected_em_px": 12.01
+          },
+          {
+            "text": "chunks",
+            "projected_em_px": 12.01
+          },
+          {
+            "text": "index",
+            "projected_em_px": 12.01
+          },
+          {
+            "text": "question",
+            "projected_em_px": 12.01
+          },
+          {
+            "text": "retrieve",
+            "projected_em_px": 12.01
+          },
+          {
+            "text": "tool call",
+            "projected_em_px": 12.01
+          },
+          {
+            "text": "embed query",
+            "projected_em_px": 12.01
+          }
+        ]
+      }
+    ]
+  },
+  "readability": {
+    "occlusions": 0,
+    "body_occlusions": 0,
+    "crossings": 1,
+    "tunnels": 0,
+    "overlaps": 0,
+    "bends": 33,
+    "length": 11974.047999999999,
+    "cost": 2.8574048,
+    "score": 0.25924165387049863
+  },
+  "defects": [
+    {
+      "kind": "iso-route-clearance-unresolved",
+      "severity": "warning",
+      "location": "iso routes",
+      "message": "uncertain opaque body coverage"
+    },
+    {
+      "kind": "connector-space",
+      "severity": "warning",
+      "location": "edge:4",
+      "message": "arrow approach has at most 18.5 px of submitted straight centreline at 1600 px display width; design target 24.0 px (three arrow lengths or 24 px). Unresolved body coverage can reduce it further. Increase automatic spacing or recompose; explicit positions remain authoritative"
+    },
+    {
+      "kind": "connector-space",
+      "severity": "warning",
+      "location": "edge:7",
+      "message": "arrow approach has at most 20.7 px of submitted straight centreline at 1600 px display width; design target 24.0 px (three arrow lengths or 24 px). Unresolved body coverage can reduce it further. Increase automatic spacing or recompose; explicit positions remain authoritative"
+    },
+    {
+      "kind": "connector-space",
+      "severity": "warning",
+      "location": "edge:13",
+      "message": "arrow approach has at most 5.5 px of submitted straight centreline at 1600 px display width; design target 24.0 px (three arrow lengths or 24 px). Unresolved body coverage can reduce it further. Increase automatic spacing or recompose; explicit positions remain authoritative"
+    },
+    {
+      "kind": "connector-space",
+      "severity": "warning",
+      "location": "edge:14",
+      "message": "arrow approach has at most 20.3 px of submitted straight centreline at 1600 px display width; design target 24.0 px (three arrow lengths or 24 px). Unresolved body coverage can reduce it further. Increase automatic spacing or recompose; explicit positions remain authoritative"
+    }
+  ],
+  "content_fits": [
+    {
+      "composition": {
+        "shape": "cylinder",
+        "projected_area_estimate": 0,
+        "layout": "label",
+        "authored_lines": 1,
+        "rendered_lines": 2,
+        "word_breaks": 0,
+        "extra_lines": 1,
+        "missing_lines": 0,
+        "body_aspect": 0
+      },
+      "node_id": "scene",
+      "part_id": "documents",
+      "part_index": 0,
+      "path": "nodes.scene.parts[0]",
+      "fit": {
+        "status": "estimated-fit",
+        "face_width": 115.47005383792515,
+        "face_depth": 115.47005383792515,
+        "padding": 8.082903768654761,
+        "items": [
+          {
+            "element": 0,
+            "kind": "text",
+            "text": "Document",
+            "bounds": {
+              "X": 10.468026918962572,
+              "Y": 37.84702691896258,
+              "W": 96.02999999999999,
+              "H": 14.652000000000001
+            },
+            "font_size": 22,
+            "overflow": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "text_metrics": "shaped-ink",
+            "font_hash": "72bf9aa2e78b8c78444ae74b6be09411d5fb5bf0eb9bcdfd47082cc5d9b536df"
+          },
+          {
+            "element": 1,
+            "kind": "text",
+            "text": "storage",
+            "bounds": {
+              "X": 23.294026918962572,
+              "Y": 64.88502691896258,
+              "W": 68.596,
+              "H": 18.524
+            },
+            "font_size": 22,
+            "overflow": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "text_metrics": "shaped-ink",
+            "font_hash": "72bf9aa2e78b8c78444ae74b6be09411d5fb5bf0eb9bcdfd47082cc5d9b536df"
+          }
+        ]
+      }
+    },
+    {
+      "composition": {
+        "shape": "rectangle",
+        "projected_area_estimate": 11750.232678547265,
+        "layout": "label",
+        "authored_lines": 1,
+        "rendered_lines": 2,
+        "word_breaks": 0,
+        "extra_lines": 1,
+        "missing_lines": 0,
+        "body_aspect": 0
+      },
+      "node_id": "scene",
+      "part_id": "ingest",
+      "part_index": 1,
+      "path": "nodes.scene.parts[1]",
+      "fit": {
+        "status": "estimated-fit",
+        "face_width": 128,
+        "face_depth": 80,
+        "padding": 6,
+        "items": [
+          {
+            "element": 0,
+            "kind": "text",
+            "text": "Ingest",
+            "bounds": {
+              "X": 36.95099999999999,
+              "Y": 20.112,
+              "W": 55.594,
+              "H": 19.162
+            },
+            "font_size": 22,
+            "overflow": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "text_metrics": "shaped-ink",
+            "font_hash": "72bf9aa2e78b8c78444ae74b6be09411d5fb5bf0eb9bcdfd47082cc5d9b536df"
+          },
+          {
+            "element": 1,
+            "kind": "text",
+            "text": "worker",
+            "bounds": {
+              "X": 31.055000000000007,
+              "Y": 45.368,
+              "W": 66.462,
+              "H": 15.796
+            },
+            "font_size": 22,
+            "overflow": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "text_metrics": "shaped-ink",
+            "font_hash": "72bf9aa2e78b8c78444ae74b6be09411d5fb5bf0eb9bcdfd47082cc5d9b536df"
+          }
+        ]
+      }
+    },
+    {
+      "composition": {
+        "shape": "rectangle",
+        "projected_area_estimate": 11750.232678547265,
+        "layout": "label",
+        "authored_lines": 1,
+        "rendered_lines": 1,
+        "word_breaks": 0,
+        "extra_lines": 0,
+        "missing_lines": 0,
+        "body_aspect": 0
+      },
+      "node_id": "scene",
+      "part_id": "chunker",
+      "part_index": 2,
+      "path": "nodes.scene.parts[2]",
+      "fit": {
+        "status": "estimated-fit",
+        "face_width": 128,
+        "face_depth": 80,
+        "padding": 6,
+        "items": [
+          {
+            "element": 0,
+            "kind": "text",
+            "text": "Chunker",
+            "bounds": {
+              "X": 25.159,
+              "Y": 32.168,
+              "W": 78.804,
+              "H": 15.796
+            },
+            "font_size": 22,
+            "overflow": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "text_metrics": "shaped-ink",
+            "font_hash": "72bf9aa2e78b8c78444ae74b6be09411d5fb5bf0eb9bcdfd47082cc5d9b536df"
+          }
+        ]
+      }
+    },
+    {
+      "composition": {
+        "shape": "rectangle",
+        "projected_area_estimate": 11750.232678547265,
+        "layout": "label",
+        "authored_lines": 1,
+        "rendered_lines": 2,
+        "word_breaks": 0,
+        "extra_lines": 1,
+        "missing_lines": 0,
+        "body_aspect": 0
+      },
+      "node_id": "scene",
+      "part_id": "embedding",
+      "part_index": 3,
+      "path": "nodes.scene.parts[3]",
+      "fit": {
+        "status": "estimated-fit",
+        "face_width": 128,
+        "face_depth": 80,
+        "padding": 6,
+        "items": [
+          {
+            "element": 0,
+            "kind": "text",
+            "text": "Embedding",
+            "bounds": {
+              "X": 11.695,
+              "Y": 18.924,
+              "W": 106.128,
+              "H": 20.349999999999998
+            },
+            "font_size": 22,
+            "overflow": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "text_metrics": "shaped-ink",
+            "font_hash": "72bf9aa2e78b8c78444ae74b6be09411d5fb5bf0eb9bcdfd47082cc5d9b536df"
+          },
+          {
+            "element": 1,
+            "kind": "text",
+            "text": "model",
+            "bounds": {
+              "X": 35.532,
+              "Y": 45.368,
+              "W": 57.992000000000004,
+              "H": 15.796
+            },
+            "font_size": 22,
+            "overflow": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "text_metrics": "shaped-ink",
+            "font_hash": "72bf9aa2e78b8c78444ae74b6be09411d5fb5bf0eb9bcdfd47082cc5d9b536df"
+          }
+        ]
+      }
+    },
+    {
+      "composition": {
+        "shape": "cylinder",
+        "projected_area_estimate": 0,
+        "layout": "label",
+        "authored_lines": 1,
+        "rendered_lines": 2,
+        "word_breaks": 0,
+        "extra_lines": 1,
+        "missing_lines": 0,
+        "body_aspect": 0
+      },
+      "node_id": "scene",
+      "part_id": "vectors",
+      "part_index": 4,
+      "path": "nodes.scene.parts[4]",
+      "fit": {
+        "status": "estimated-fit",
+        "face_width": 86.60254037844386,
+        "face_depth": 86.60254037844386,
+        "padding": 6.062177826491071,
+        "items": [
+          {
+            "element": 0,
+            "kind": "text",
+            "text": "Vector",
+            "bounds": {
+              "X": 13.01827018922193,
+              "Y": 23.41327018922193,
+              "W": 60.522,
+              "H": 14.652000000000001
+            },
+            "font_size": 22,
+            "overflow": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "text_metrics": "shaped-ink",
+            "font_hash": "72bf9aa2e78b8c78444ae74b6be09411d5fb5bf0eb9bcdfd47082cc5d9b536df"
+          },
+          {
+            "element": 1,
+            "kind": "text",
+            "text": "index",
+            "bounds": {
+              "X": 18.68327018922193,
+              "Y": 48.625270189221936,
+              "W": 50.29200000000001,
+              "H": 15.84
+            },
+            "font_size": 22,
+            "overflow": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "text_metrics": "shaped-ink",
+            "font_hash": "72bf9aa2e78b8c78444ae74b6be09411d5fb5bf0eb9bcdfd47082cc5d9b536df"
+          }
+        ]
+      }
+    },
+    {
+      "composition": {
+        "shape": "rectangle",
+        "projected_area_estimate": 11750.232678547265,
+        "layout": "label",
+        "authored_lines": 1,
+        "rendered_lines": 1,
+        "word_breaks": 0,
+        "extra_lines": 0,
+        "missing_lines": 0,
+        "body_aspect": 0
+      },
+      "node_id": "scene",
+      "part_id": "web",
+      "part_index": 5,
+      "path": "nodes.scene.parts[5]",
+      "fit": {
+        "status": "estimated-fit",
+        "face_width": 128,
+        "face_depth": 80,
+        "padding": 6,
+        "items": [
+          {
+            "element": 0,
+            "kind": "text",
+            "text": "Web client",
+            "bounds": {
+              "X": 14.973000000000006,
+              "Y": 32.124,
+              "W": 98.11999999999998,
+              "H": 15.84
+            },
+            "font_size": 22,
+            "overflow": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "text_metrics": "shaped-ink",
+            "font_hash": "72bf9aa2e78b8c78444ae74b6be09411d5fb5bf0eb9bcdfd47082cc5d9b536df"
+          }
+        ]
+      }
+    },
+    {
+      "composition": {
+        "shape": "rectangle",
+        "projected_area_estimate": 11750.232678547265,
+        "layout": "label",
+        "authored_lines": 1,
+        "rendered_lines": 1,
+        "word_breaks": 0,
+        "extra_lines": 0,
+        "missing_lines": 0,
+        "body_aspect": 0
+      },
+      "node_id": "scene",
+      "part_id": "api",
+      "part_index": 6,
+      "path": "nodes.scene.parts[6]",
+      "fit": {
+        "status": "estimated-fit",
+        "face_width": 128,
+        "face_depth": 80,
+        "padding": 6,
+        "items": [
+          {
+            "element": 0,
+            "kind": "text",
+            "text": "API gateway",
+            "bounds": {
+              "X": 6.4809999999999945,
+              "Y": 33.312,
+              "W": 114.72999999999999,
+              "H": 19.162
+            },
+            "font_size": 22,
+            "overflow": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "text_metrics": "shaped-ink",
+            "font_hash": "72bf9aa2e78b8c78444ae74b6be09411d5fb5bf0eb9bcdfd47082cc5d9b536df"
+          }
+        ]
+      }
+    },
+    {
+      "composition": {
+        "shape": "rectangle",
+        "projected_area_estimate": 11750.232678547265,
+        "layout": "label",
+        "authored_lines": 1,
+        "rendered_lines": 2,
+        "word_breaks": 0,
+        "extra_lines": 1,
+        "missing_lines": 0,
+        "body_aspect": 0
+      },
+      "node_id": "scene",
+      "part_id": "retrieval",
+      "part_index": 7,
+      "path": "nodes.scene.parts[7]",
+      "fit": {
+        "status": "estimated-fit",
+        "face_width": 128,
+        "face_depth": 80,
+        "padding": 6,
+        "items": [
+          {
+            "element": 0,
+            "kind": "text",
+            "text": "Retrieval",
+            "bounds": {
+              "X": 23.541999999999987,
+              "Y": 18.924,
+              "W": 82.19200000000001,
+              "H": 15.84
+            },
+            "font_size": 22,
+            "overflow": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "text_metrics": "shaped-ink",
+            "font_hash": "72bf9aa2e78b8c78444ae74b6be09411d5fb5bf0eb9bcdfd47082cc5d9b536df"
+          },
+          {
+            "element": 1,
+            "kind": "text",
+            "text": "service",
+            "bounds": {
+              "X": 31.209000000000003,
+              "Y": 45.324000000000005,
+              "W": 65.29599999999999,
+              "H": 15.84
+            },
+            "font_size": 22,
+            "overflow": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "text_metrics": "shaped-ink",
+            "font_hash": "72bf9aa2e78b8c78444ae74b6be09411d5fb5bf0eb9bcdfd47082cc5d9b536df"
+          }
+        ]
+      }
+    },
+    {
+      "composition": {
+        "shape": "rectangle",
+        "projected_area_estimate": 11750.232678547265,
+        "layout": "label",
+        "authored_lines": 1,
+        "rendered_lines": 2,
+        "word_breaks": 0,
+        "extra_lines": 1,
+        "missing_lines": 0,
+        "body_aspect": 0
+      },
+      "node_id": "scene",
+      "part_id": "answer",
+      "part_index": 8,
+      "path": "nodes.scene.parts[8]",
+      "fit": {
+        "status": "estimated-fit",
+        "face_width": 128,
+        "face_depth": 80,
+        "padding": 6,
+        "items": [
+          {
+            "element": 0,
+            "kind": "text",
+            "text": "Answer",
+            "bounds": {
+              "X": 29.075000000000003,
+              "Y": 20.112,
+              "W": 69.85000000000001,
+              "H": 14.652000000000001
+            },
+            "font_size": 22,
+            "overflow": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "text_metrics": "shaped-ink",
+            "font_hash": "72bf9aa2e78b8c78444ae74b6be09411d5fb5bf0eb9bcdfd47082cc5d9b536df"
+          },
+          {
+            "element": 1,
+            "kind": "text",
+            "text": "model",
+            "bounds": {
+              "X": 35.532,
+              "Y": 45.368,
+              "W": 57.992000000000004,
+              "H": 15.796
+            },
+            "font_size": 22,
+            "overflow": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "text_metrics": "shaped-ink",
+            "font_hash": "72bf9aa2e78b8c78444ae74b6be09411d5fb5bf0eb9bcdfd47082cc5d9b536df"
+          }
+        ]
+      }
+    },
+    {
+      "composition": {
+        "shape": "rectangle",
+        "projected_area_estimate": 11750.232678547265,
+        "layout": "label",
+        "authored_lines": 1,
+        "rendered_lines": 1,
+        "word_breaks": 0,
+        "extra_lines": 0,
+        "missing_lines": 0,
+        "body_aspect": 0
+      },
+      "node_id": "scene",
+      "part_id": "tools",
+      "part_index": 9,
+      "path": "nodes.scene.parts[9]",
+      "fit": {
+        "status": "estimated-fit",
+        "face_width": 128,
+        "face_depth": 80,
+        "padding": 6,
+        "items": [
+          {
+            "element": 0,
+            "kind": "text",
+            "text": "Tool service",
+            "bounds": {
+              "X": 8.769000000000005,
+              "Y": 32.124,
+              "W": 110.22000000000001,
+              "H": 15.84
+            },
+            "font_size": 22,
+            "overflow": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "text_metrics": "shaped-ink",
+            "font_hash": "72bf9aa2e78b8c78444ae74b6be09411d5fb5bf0eb9bcdfd47082cc5d9b536df"
+          }
+        ]
+      }
+    },
+    {
+      "composition": {
+        "shape": "cylinder",
+        "projected_area_estimate": 0,
+        "layout": "label",
+        "authored_lines": 1,
+        "rendered_lines": 2,
+        "word_breaks": 0,
+        "extra_lines": 1,
+        "missing_lines": 0,
+        "body_aspect": 0
+      },
+      "node_id": "scene",
+      "part_id": "telemetry",
+      "part_index": 10,
+      "path": "nodes.scene.parts[10]",
+      "fit": {
+        "status": "estimated-fit",
+        "face_width": 72.16878364870321,
+        "face_depth": 72.16878364870321,
+        "padding": 6,
+        "items": [
+          {
+            "element": 0,
+            "kind": "text",
+            "text": "Trace",
+            "bounds": {
+              "X": 11.246391824351608,
+              "Y": 16.196391824351604,
+              "W": 49.434,
+              "H": 14.652000000000001
+            },
+            "font_size": 22,
+            "overflow": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "text_metrics": "shaped-ink",
+            "font_hash": "72bf9aa2e78b8c78444ae74b6be09411d5fb5bf0eb9bcdfd47082cc5d9b536df"
+          },
+          {
+            "element": 1,
+            "kind": "text",
+            "text": "store",
+            "bounds": {
+              "X": 12.6873918243516,
+              "Y": 43.23439182435161,
+              "W": 46.507999999999996,
+              "H": 14.014
+            },
+            "font_size": 22,
+            "overflow": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "text_metrics": "shaped-ink",
+            "font_hash": "72bf9aa2e78b8c78444ae74b6be09411d5fb5bf0eb9bcdfd47082cc5d9b536df"
+          }
+        ]
+      }
+    },
+    {
+      "composition": {
+        "shape": "rectangle",
+        "projected_area_estimate": 11750.232678547265,
+        "layout": "label",
+        "authored_lines": 1,
+        "rendered_lines": 2,
+        "word_breaks": 0,
+        "extra_lines": 1,
+        "missing_lines": 0,
+        "body_aspect": 0
+      },
+      "node_id": "scene",
+      "part_id": "evaluation",
+      "part_index": 11,
+      "path": "nodes.scene.parts[11]",
+      "fit": {
+        "status": "estimated-fit",
+        "face_width": 128,
+        "face_depth": 80,
+        "padding": 6,
+        "items": [
+          {
+            "element": 0,
+            "kind": "text",
+            "text": "Quality",
+            "bounds": {
+              "X": 30.593000000000004,
+              "Y": 18.924,
+              "W": 67.628,
+              "H": 20.02
+            },
+            "font_size": 22,
+            "overflow": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "text_metrics": "shaped-ink",
+            "font_hash": "72bf9aa2e78b8c78444ae74b6be09411d5fb5bf0eb9bcdfd47082cc5d9b536df"
+          },
+          {
+            "element": 1,
+            "kind": "text",
+            "text": "checks",
+            "bounds": {
+              "X": 32.54,
+              "Y": 45.368,
+              "W": 63.162,
+              "H": 15.796
+            },
+            "font_size": 22,
+            "overflow": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "text_metrics": "shaped-ink",
+            "font_hash": "72bf9aa2e78b8c78444ae74b6be09411d5fb5bf0eb9bcdfd47082cc5d9b536df"
+          }
+        ]
+      }
+    },
+    {
+      "composition": {
+        "shape": "cylinder",
+        "projected_area_estimate": 0,
+        "layout": "label",
+        "authored_lines": 1,
+        "rendered_lines": 2,
+        "word_breaks": 0,
+        "extra_lines": 1,
+        "missing_lines": 0,
+        "body_aspect": 0
+      },
+      "node_id": "scene",
+      "part_id": "answer_cache",
+      "part_index": 12,
+      "path": "nodes.scene.parts[12]",
+      "fit": {
+        "status": "estimated-fit",
+        "face_width": 86.60254037844386,
+        "face_depth": 86.60254037844386,
+        "padding": 6.062177826491071,
+        "items": [
+          {
+            "element": 0,
+            "kind": "text",
+            "text": "Answer",
+            "bounds": {
+              "X": 8.376270189221934,
+              "Y": 23.41327018922193,
+              "W": 69.85000000000001,
+              "H": 14.652000000000001
+            },
+            "font_size": 22,
+            "overflow": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "text_metrics": "shaped-ink",
+            "font_hash": "72bf9aa2e78b8c78444ae74b6be09411d5fb5bf0eb9bcdfd47082cc5d9b536df"
+          },
+          {
+            "element": 1,
+            "kind": "text",
+            "text": "cache",
+            "bounds": {
+              "X": 16.758270189221932,
+              "Y": 48.66927018922193,
+              "W": 53.17399999999999,
+              "H": 15.796
+            },
+            "font_size": 22,
+            "overflow": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "text_metrics": "shaped-ink",
+            "font_hash": "72bf9aa2e78b8c78444ae74b6be09411d5fb5bf0eb9bcdfd47082cc5d9b536df"
+          }
+        ]
+      }
+    }
+  ],
+  "iso_route_crowding": {
+    "scope": "submitted-paint-visible-envelope,clearance-6,parallel-cos-0.98,overlap-length-12,triangle-marker,shared-world-dock",
+    "status": "unresolved",
+    "reason": "uncertain opaque body coverage",
+    "conflicts": []
+  }
+}

@@ -3,6 +3,7 @@ package editing
 import (
 	"math"
 	"net/url"
+	"strings"
 
 	"github.com/NexusFox88/iso-topology/internal/diagnostics"
 	"github.com/NexusFox88/iso-topology/internal/layout"
@@ -22,7 +23,7 @@ func refineDesignInsertions(best *designCandidate, source *model.Document, previ
 	r := best.report.Readability
 	limit := 24
 	if r.Occlusions+r.BodyOcclusions+r.Tunnels+r.Overlaps+r.Crossings > 0 {
-		limit = 64
+		limit = 96
 	}
 
 	type target struct {
@@ -87,46 +88,71 @@ func refineDesignInsertions(best *designCandidate, source *model.Document, previ
 		allowance := (limit - tried) / (len(targets) - ti)
 		used := 0
 		origin := *p.Offset
+		proposals := layout.InsertionNeighbors(parts, index, source.Scene().Connectors)
 		for _, radius := range []float64{1, 2, 3, 4, 6, 8} {
 			for _, direction := range [][2]float64{{1, 0}, {0, 1}, {-1, 0}, {0, -1}, {1, 1}, {-1, 1}, {1, -1}, {-1, -1}} {
-				if used >= allowance {
+				proposals = append(proposals, [2]float64{origin.WX + radius*40*direction[0], origin.WY + radius*40*direction[1]})
+			}
+		}
+		for _, proposal := range proposals {
+			if used >= allowance {
+				break
+			}
+			trial := scene.CloneDocParts(best.doc)
+			siblings, parent := locate(trial, target.path)
+			at := siblings[index]
+			at.Offset = &model.WorldPoint{WX: proposal[0], WY: proposal[1], WZ: origin.WZ}
+			if parent != nil {
+				w, d := scene.PartFootprint(at)
+				pw, pd := scene.PartFootprint(parent)
+				if at.Offset.WX < 12 || at.Offset.WY < 12 || at.Offset.WX+w > pw-24 || at.Offset.WY+d > pd-24 {
+					continue
+				}
+			}
+			if !layout.StablePlacementClear(siblings, index) {
+				continue
+			}
+			drawn, report := evaluate(trial)
+			tried++
+			used++
+			if len(drawn.Errors) > 0 {
+				continue
+			}
+			space := observeDesignOutput(drawn, &report, width)
+			rr := report.Readability
+			before := best.report.Readability
+			if rr.Occlusions > before.Occlusions || rr.BodyOcclusions > before.BodyOcclusions || rr.Tunnels > before.Tunnels || rr.Overlaps > before.Overlaps || rr.Crossings > before.Crossings {
+				continue
+			}
+			defects := diagnostics.SceneVisualDefectsObserved(trial.Scene(), trial.Theme, trial.Canvas, &drawn)
+			acceptable := true
+			_, existing := previous.Positions[target.key]
+			for key, severity := range defects {
+				// The new object's routes have no accepted identity yet. They may
+				// trade intersections while their total falls; accepted edge pairs
+				// and every covered node/label retain the strict per-object gate.
+				incident := func(i int) bool {
+					if existing || i < 0 || i >= len(trial.Scene().Connectors) {
+						return false
+					}
+					e := trial.Scene().Connectors[i]
+					return e != nil && (strings.Split(e.From, ".")[0] == at.ID || strings.Split(e.To, ".")[0] == at.ID)
+				}
+				if key.Kind == "crossing" && (incident(key.Edge) || incident(key.Peer)) {
+					continue
+				}
+				if severity > best.defects[key]+1e-9 {
+					acceptable = false
 					break
 				}
-				trial := scene.CloneDocParts(best.doc)
-				siblings, parent := locate(trial, target.path)
-				at := siblings[index]
-				at.Offset = &model.WorldPoint{WX: origin.WX + radius*40*direction[0], WY: origin.WY + radius*40*direction[1], WZ: origin.WZ}
-				if parent != nil {
-					w, d := scene.PartFootprint(at)
-					pw, pd := scene.PartFootprint(parent)
-					if at.Offset.WX < 12 || at.Offset.WY < 12 || at.Offset.WX+w > pw-24 || at.Offset.WY+d > pd-24 {
-						continue
-					}
-				}
-				if !layout.StablePlacementClear(siblings, index) {
-					continue
-				}
-				drawn, report := evaluate(trial)
-				tried++
-				used++
-				if len(drawn.Errors) > 0 {
-					continue
-				}
-				space := observeDesignOutput(drawn, &report, width)
-				rr := report.Readability
-				before := best.report.Readability
-				if rr.Occlusions > before.Occlusions || rr.BodyOcclusions > before.BodyOcclusions || rr.Tunnels > before.Tunnels || rr.Overlaps > before.Overlaps || rr.Crossings > before.Crossings {
-					continue
-				}
-				defects := diagnostics.SceneVisualDefectsObserved(trial.Scene(), trial.Theme, trial.Canvas, &drawn)
-				if !defects.NoWorseThan(best.defects) {
-					continue
-				}
-				state := layout.CaptureLayoutState(trial.Scene())
-				candidate := &designCandidate{presentation: best.presentation, name: "stable-refined", doc: trial, scene: drawn, report: report, defects: defects, state: state, movement: layout.LayoutMovement(state, *previous), space: space}
-				if designBetter(candidate, best, width) {
-					best = candidate
-				}
+			}
+			if !acceptable {
+				continue
+			}
+			state := layout.CaptureLayoutState(trial.Scene())
+			candidate := &designCandidate{presentation: best.presentation, name: "stable-refined", doc: trial, scene: drawn, report: report, defects: defects, state: state, movement: layout.LayoutMovement(state, *previous), space: space}
+			if designBetter(candidate, best, width) {
+				best = candidate
 			}
 		}
 	}

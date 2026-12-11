@@ -16,6 +16,7 @@ type IsoRouter struct {
 	From, To                               []string
 	obstacles                              []geometry.PlanRect
 	collinear                              []bool
+	reciprocal                             []bool
 	srcCount, tgtCount, srcIndex, tgtIndex map[string]int
 	placedRoutes                           [][][2]float64
 	placedVisible                          [][][2]float64
@@ -177,6 +178,17 @@ func NewIsoRouter(conns []*model.Connector, infos []scene.PartInfo, sceneParts [
 	r := &IsoRouter{Anchors: ar, From: effFrom, To: effTo, obstacles: obstacles,
 		collinear: isCollinearConn, srcCount: srcSideCount, tgtCount: tgtSideCount,
 		srcIndex: srcSideIdx, tgtIndex: tgtSideIdx}
+
+	// Opposing relationships need separate readable lanes even without groups.
+	r.reciprocal = make([]bool, len(conns))
+	for i, c := range conns {
+		for j, other := range conns {
+			if i != j && c.From == other.To && c.To == other.From {
+				r.reciprocal[i] = true
+				break
+			}
+		}
+	}
 
 	for _, p := range infos {
 		r.grouped = r.grouped || p.IsSubstrate

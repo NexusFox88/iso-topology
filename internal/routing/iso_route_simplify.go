@@ -20,8 +20,14 @@ func (r *IsoRouter) simplifyAutomaticIso(ci int, c *model.Connector, original Is
 	}
 	a, okA := r.Anchors.ByID[c.From]
 	b, okB := r.Anchors.ByID[c.To]
-	if !okA || !okB || a.IsSubstrate || b.IsSubstrate || c.From == c.To || math.Abs(a.OffWZ-b.OffWZ) > .01 {
+	if !okA || !okB || a.IsSubstrate || b.IsSubstrate || c.From == c.To {
 		return original
+	}
+	if math.Abs(a.OffWZ-b.OffWZ) > .01 {
+		if !r.grouped {
+			return original
+		}
+		return r.simplifyTieredIso(ci, c, original, a, b, collect)
 	}
 	tx, ty, z := r.Anchors.Tx, r.Anchors.Ty, a.OffWZ
 
@@ -99,10 +105,13 @@ func (r *IsoRouter) simplifyAutomaticIso(ci int, c *model.Connector, original Is
 	if c.Routing == "orthogonal2" && initialClear {
 		return original
 	}
+	preferCrowding := r.grouped || ci < len(r.reciprocal) && r.reciprocal[ci]
 	bestCaption := captionCost(bestVisible)
 	bestBends, bestLength := isoSimpleMeasure(bestVisible)
 	others := append([][][2]float64(nil), r.placedVisible...)
 	others = append(others, r.referenceVisible[min(ci+1, len(r.referenceVisible)):]...)
+	_, crosses := isoSimpleCrowdingDetails(bestVisible, r.placedVisible)
+	preferCrowding = preferCrowding || crosses
 	baseCrowding := make([]float64, len(others))
 	bestCrowding := 0.0
 	initialLength := bestLength
@@ -143,10 +152,10 @@ func (r *IsoRouter) simplifyAutomaticIso(ci int, c *model.Connector, original Is
 		}
 		caption := captionCost(visible)
 		if bestClear {
-			if caption > bestCaption+.01 || r.grouped && crowding > bestCrowding+.01 {
+			if caption > bestCaption+.01 || preferCrowding && crowding > bestCrowding+.01 {
 				return
 			}
-			if caption >= bestCaption-.01 && (!r.grouped || crowding >= bestCrowding-.01) {
+			if caption >= bestCaption-.01 && (!preferCrowding || crowding >= bestCrowding-.01) {
 				if bends > bestBends || bends == bestBends && length >= bestLength-4 {
 					return
 				}
@@ -202,7 +211,7 @@ func (r *IsoRouter) simplifyAutomaticIso(ci int, c *model.Connector, original Is
 	// bends. Offer bounded two-bend detours along actual obstacle margins.
 	// A bounded detour can also remove a crossing; bend minimization must not
 	// trap an otherwise clear route in an avoidable intersection.
-	if !initialClear || r.grouped && (!bestClear || bestCrowding > .01 || bestCaption > .01) {
+	if !initialClear || preferCrowding && (!bestClear || bestCrowding > .01 || bestCaption > .01) {
 		ids := make([]string, 0, len(r.Anchors.ByID))
 		for id := range r.Anchors.ByID {
 			ids = append(ids, id)
@@ -224,7 +233,7 @@ func (r *IsoRouter) simplifyAutomaticIso(ci int, c *model.Connector, original Is
 	// Search the remaining orthogonal corridor only when the bounded short
 	// alternatives leave a real obstruction or conflict. Projected envelopes
 	// account for tall bodies rather than relying on ground footprints alone.
-	if (r.grouped || c.Routing == "orthogonal2") && (!bestClear || bestCrowding > .01 || bestCaption > .01) {
+	if (preferCrowding || c.Routing == "orthogonal2") && (!bestClear || bestCrowding > .01 || bestCaption > .01) {
 		var obstacles []geometry.PlanRect
 		ids := make([]string, 0, len(r.Anchors.ByID))
 		for id := range r.Anchors.ByID {
@@ -315,7 +324,13 @@ func isoSimpleMeasure(points [][2]float64) (int, float64) {
 // Penalize transverse crossings and long near-parallel overlap, including the
 // close lanes that can make two distinct relationships look like one wire.
 func isoSimpleCrowding(points [][2]float64, placed [][][2]float64) float64 {
+	cost, _ := isoSimpleCrowdingDetails(points, placed)
+	return cost
+}
+
+func isoSimpleCrowdingDetails(points [][2]float64, placed [][][2]float64) (float64, bool) {
 	cost := 0.0
+	crosses := false
 	for i := 1; i < len(points); i++ {
 		a, b := points[i-1], points[i]
 		dx, dy := b[0]-a[0], b[1]-a[1]
@@ -337,6 +352,7 @@ func isoSimpleCrowding(points [][2]float64, placed [][][2]float64) float64 {
 					u := ((c[0]-a[0])*dy - (c[1]-a[1])*dx) / den
 					if t > .01 && t < .99 && u > .01 && u < .99 {
 						cost += 100
+						crosses = true
 					}
 				}
 				if math.Abs(dx*ex+dy*ey)/(length*other) > .98 && math.Abs((c[0]-a[0])*dy-(c[1]-a[1])*dx)/length < 10 {
@@ -349,7 +365,7 @@ func isoSimpleCrowding(points [][2]float64, placed [][][2]float64) float64 {
 			}
 		}
 	}
-	return cost
+	return cost, crosses
 }
 
 // Curve control polygons are not their visible strokes. Use a fine bounded
