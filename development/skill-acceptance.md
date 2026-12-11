@@ -40,3 +40,14 @@ file, the generated Markdown includes all four references and rewrites local
 links to section anchors. Never publish the entrypoint alone with broken links.
 Record the source commit and uploaded artifact digest in ignored release notes.
 Do not hand-maintain a second workflow in a marketplace editor.
+
+## Lightweight GitHub distribution
+
+`NexusFox88/iso-topology-skills` is a generated distribution, not a second source.
+Export with `python3 tools/export_skill_repo.py --output tmp/skill-repo`.
+Its pull workflow runs every six hours or on manual dispatch and uses only its
+own repository token. After publishing a source change, dispatch `sync.yml`
+in the distribution repository and compare `provenance.json` to the merged
+commit plus every installed file. The original product-repository install path
+continues to work. Marketplace review and crawler refresh are separate states;
+a saved edit or submitted request is not proof of public installability.

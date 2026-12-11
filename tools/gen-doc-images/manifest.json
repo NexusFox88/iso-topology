@@ -521,6 +521,9 @@
     "articles/mermaid-isometric/03-duckdb-comparison.svg": "Reviewed comparison composition/native export; graph parity and source/export integrity checked by tools/gen-doc-images/editorial/mermaid-isometric/check.py.",
     "articles/queue-edit/comparison.svg": "Editorial before/after frame embedding native SVGs. Reproduced and checked by tools/queue-edit/build.py.",
     "articles/queue-edit/comparison.png": "Raster of the reproduced editorial frame; checked by tools/queue-edit/build.py.",
-    "home-workflow/studio-poster.png": "Real Studio UI screenshot from the queue refinement session. Capture and replay evidence: tools/home-workflow/README.md."
+    "home-workflow/studio-poster.png": "Real Studio UI screenshot from the queue refinement session. Capture and replay evidence: tools/home-workflow/README.md.",
+    "agent-session-2026-12-11/current-topology.svg": "Immutable 2026-12-11 Codex/Studio session evidence; full source, saved state, reports and artifact hashes in agent-session-2026-12-11/verification.json. UI screenshots are classified separately; not a regenerated gallery example.",
+    "agent-session-2026-12-11/studio.png": "Immutable 2026-12-11 Codex/Studio session evidence; full source, saved state, reports and artifact hashes in agent-session-2026-12-11/verification.json. UI screenshots are classified separately; not a regenerated gallery example.",
+    "agent-session-2026-12-11/corrected-topology.svg": "Immutable 2026-12-11 Codex/Studio session evidence; full source, saved state, reports and artifact hashes in agent-session-2026-12-11/verification.json. UI screenshots are classified separately; not a regenerated gallery example."
   }
 }

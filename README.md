@@ -36,7 +36,7 @@ Your agent authors the diagram. The local engine renders it. You can refine it t
 
 ```text
 Install the draw-iso-diagram skill and its complete references from:
-https://github.com/NexusFox88/iso-topology/tree/main/skills/draw-iso-diagram
+https://github.com/NexusFox88/iso-topology-skills/tree/main/skills/draw-iso-diagram
 Use it to draw a 2.5D document Q&A system: import documents, chunk and
 index them; retrieve passages and generate answers with citations.
 Inspect the drawing. Save an SVG and an editable project in this folder,
@@ -46,7 +46,7 @@ and give me links to both plus the command to open the project in Studio.
 **Manual skill installation:** with Node.js and npm available, run this in your project folder:
 
 ```bash
-npx --yes skills@latest add NexusFox88/iso-topology --skill draw-iso-diagram
+npx --yes skills@latest add NexusFox88/iso-topology-skills --skill draw-iso-diagram
 ```
 
 Choose your agent and installation scope, then start a new session. Send the drawing request below with “Use draw-iso-diagram.” The skill reuses connected MCP tools or a local CLI and guides the agent through renderer installation when needed. You do not need to write YAML or configure MCP first.
@@ -195,3 +195,5 @@ Bring a real system, a reproducible scene or a visual problem worth solving. For
 [Contributing](CONTRIBUTING.md) · [Architecture](development/architecture.md) · [Testing](development/testing.md) · [Report an issue](https://github.com/NexusFox88/iso-topology/issues)
 
 Apache-2.0 · [License](LICENSE). Third-party assets and brand marks retain their applicable terms.
+
+[Recorded Codex → Studio → Codex session: projects, checks and limits](https://iso-topology.mintlify.site/agent/skill-session).

@@ -4,6 +4,9 @@ from pathlib import Path
 import re
 import subprocess
 import tempfile
+import hashlib
+import json
+import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / 'skills' / 'draw-iso-diagram'
@@ -32,7 +35,16 @@ def main():
                        cwd=ROOT, check=True, capture_output=True)
         installed = Path(scratch) / SOURCE.name
         assert inventory(installed) == inventory(SOURCE), 'copy installation lost or changed files'
-    print('Skill links are portable; whole-folder installation matches source.')
+    with tempfile.TemporaryDirectory(prefix='isotopo-skill-export-') as scratch:
+        subprocess.run([sys.executable, str(ROOT / 'tools/export_skill_repo.py'),
+                        '--output', scratch], cwd=ROOT, check=True)
+        exported = Path(scratch)
+        assert inventory(exported / 'skills/draw-iso-diagram') == inventory(SOURCE)
+        manifest = json.loads((exported / 'provenance.json').read_text())
+        for relative, digest in manifest['files_sha256'].items():
+            assert hashlib.sha256((exported / relative).read_bytes()).hexdigest() == digest
+        assert len(manifest['files_sha256']) == len(inventory(SOURCE))
+    print('Skill links, copy installation and lightweight export match the canonical source.')
 
 
 if __name__ == '__main__':

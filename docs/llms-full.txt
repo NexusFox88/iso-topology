@@ -573,7 +573,7 @@ For another local stdio client, merge this entry into its MCP configuration, pre
 
 The configuration above follows `latest`. [Download a release-pinned configuration](https://github.com/NexusFox88/iso-topology/releases/latest/download/mcp-config.json) when reproducibility is required. On Windows, use `npx.cmd` if the host cannot resolve `npx`. If the host does not inherit your shell PATH, use the absolute path to that executable. This starts a local process; it is not a remote HTTP endpoint.
 
-The package default starts the MCP server. Use `npx --yes --package=@nexusfox88/iso-topology@latest isotopo doctor` for a health check, or replace `doctor` with `studio` to open the editor. The [release tarball](https://github.com/NexusFox88/iso-topology/releases/download/v0.23.6/iso-topology-0.23.6.tgz) and native setup remain available.
+The package default starts the MCP server. Use `npx --yes --package=@nexusfox88/iso-topology@latest isotopo doctor` for a health check, or replace `doctor` with `studio` to open the editor. The [release tarball](https://github.com/NexusFox88/iso-topology/releases/download/v0.23.7/iso-topology-0.23.7.tgz) and native setup remain available.
 
 ### Agent skill
 
@@ -585,7 +585,7 @@ Choose your client and installation scope in the installer. For a reproducible s
 
 ### MCPB desktop bundle
 
-[v0.23.6 MCPB bundle](https://github.com/NexusFox88/iso-topology/releases/download/v0.23.6/iso-topology-mcp-0.23.6.mcpb) · [SHA-256](https://github.com/NexusFox88/iso-topology/releases/download/v0.23.6/mcpb-checksums.txt) · [Registry metadata](https://github.com/NexusFox88/iso-topology/releases/download/v0.23.6/server.json)
+[v0.23.7 MCPB bundle](https://github.com/NexusFox88/iso-topology/releases/download/v0.23.7/iso-topology-mcp-0.23.7.mcpb) · [SHA-256](https://github.com/NexusFox88/iso-topology/releases/download/v0.23.7/mcpb-checksums.txt) · [Registry metadata](https://github.com/NexusFox88/iso-topology/releases/download/v0.23.7/server.json)
 
 The bundle contains the same release's native stdio server for macOS, Linux and Windows on amd64/arm64. A compatible host supplies Node 18+. No Go toolchain or executable download at startup is required. Verify the bundle checksum before importing. Import the bundle through your host’s local-extension installer, then check that the tools appear in a new chat.
 {/* distribution:end */}
@@ -1880,9 +1880,13 @@ Install draw-iso-diagram to create, inspect and continuously edit 2.5D isometric
 
 ![Document ingestion and retrieval in an editable 2.5D architecture diagram](/assets/articles/mermaid-isometric/02-rag-hero.svg)
 
-[Full-size SVG](/assets/articles/mermaid-isometric/02-rag.svg) · [Example source](https://github.com/NexusFox88/iso-topology/blob/main/docs/assets/articles/mermaid-isometric/02-rag.yaml) · [Read the skill](https://github.com/NexusFox88/iso-topology/tree/main/skills/draw-iso-diagram)
+[Full-size SVG](/assets/articles/mermaid-isometric/02-rag.svg) · [Example source](https://github.com/NexusFox88/iso-topology/blob/main/docs/assets/articles/mermaid-isometric/02-rag.yaml) · [Read the skill](https://github.com/NexusFox88/iso-topology-skills/tree/main/skills/draw-iso-diagram)
 
 This is an authored example of the renderer's output, not a promise that every prompt produces this exact layout.
+
+The lightweight [official Skill repository](https://github.com/NexusFox88/iso-topology-skills) distributes the complete workflow without the renderer source and image history. Its `provenance.json` identifies the product-source commit and file hashes. The original `NexusFox88/iso-topology` installation path remains supported.
+
+[See a real Codex → Studio → Codex session, including source files and unresolved visual limits](/agent/skill-session).
 
 ## Ask your agent to install and draw
 
@@ -1890,7 +1894,7 @@ Paste this into your existing coding agent in a local project folder:
 
 ```text
 Install the draw-iso-diagram skill from the official iso-topology repository:
-https://github.com/NexusFox88/iso-topology/tree/main/skills/draw-iso-diagram
+https://github.com/NexusFox88/iso-topology-skills/tree/main/skills/draw-iso-diagram
 Use the complete skill folder, including its references, for this client.
 
 Use it to draw a 2.5D document Q&A architecture: documents are chunked,
@@ -1907,7 +1911,7 @@ Your agent needs terminal and file access. Approve the client's normal local ope
 With Node.js and npm available, run this in your project folder:
 
 ```bash
-npx --yes skills@latest add NexusFox88/iso-topology --skill draw-iso-diagram
+npx --yes skills@latest add NexusFox88/iso-topology-skills --skill draw-iso-diagram
 ```
 
 Choose the agent and project or global scope in the installer. To explicitly select a project-local copy for Codex or Claude Code:
@@ -1915,19 +1919,19 @@ Choose the agent and project or global scope in the installer. To explicitly sel
 <Tabs>
   <Tab title="Codex">
 ```bash
-npx --yes skills@latest add NexusFox88/iso-topology --skill draw-iso-diagram --agent codex --copy
+npx --yes skills@latest add NexusFox88/iso-topology-skills --skill draw-iso-diagram --agent codex --copy
 ```
   </Tab>
   <Tab title="Claude Code">
 ```bash
-npx --yes skills@latest add NexusFox88/iso-topology --skill draw-iso-diagram --agent claude-code --copy
+npx --yes skills@latest add NexusFox88/iso-topology-skills --skill draw-iso-diagram --agent claude-code --copy
 ```
   </Tab>
 </Tabs>
 
 For other clients, use the interactive installer and confirm it offers your client. Restart or start a new session as needed, then verify that `draw-iso-diagram` appears in its skill list. Client discovery and invocation differ; a copied file alone does not establish that the client loaded it.
 
-**No npm?** Ask your agent to download the complete [skill directory](https://github.com/NexusFox88/iso-topology/tree/main/skills/draw-iso-diagram) and put it in its supported skill location. Keep `references/` and `agents/` alongside `SKILL.md`. Some marketplaces distribute a single Markdown bundle with the workflow references included inline; that bundle is generated from the same source. The [native renderer installer](/getting-started/01-install) requires neither Node nor Go. Clients without skills can still use the [prompt-first Quickstart](/quickstart#let-your-agent-install-and-draw).
+**No npm?** Ask your agent to download the complete [skill directory](https://github.com/NexusFox88/iso-topology-skills/tree/main/skills/draw-iso-diagram) and put it in its supported skill location. Keep `references/` and `agents/` alongside `SKILL.md`. Some marketplaces distribute a single Markdown bundle with the workflow references included inline; that bundle is generated from the same source. The [native renderer installer](/getting-started/01-install) requires neither Node nor Go. Clients without skills can still use the [prompt-first Quickstart](/quickstart#let-your-agent-install-and-draw).
 
 The skill supplies the workflow; iso-topology supplies the rendering engine. The agent reuses connected MCP tools or an installed CLI, and installs the renderer on first use if needed. **You do not need to configure MCP or write YAML first.** The renderer needs no separate model API key; your coding agent uses its existing model account. Initial installation needs network access; rendering runs locally.
 
@@ -1960,9 +1964,66 @@ Move a node, resize it or change a label. Wait for the file-save confirmation, t
 
 ## Open source and portable
 
-The skill and renderer are Apache-2.0 licensed. [Inspect all skill files](https://github.com/NexusFox88/iso-topology/tree/main/skills/draw-iso-diagram) before installing, or share the install command with your team. It adds no permission to publish or upload your diagrams. Your agent's own provider and tool permissions still apply.
+The skill and renderer are Apache-2.0 licensed. [Inspect all skill files](https://github.com/NexusFox88/iso-topology-skills/tree/main/skills/draw-iso-diagram) before installing, or share the install command with your team. It adds no permission to publish or upload your diagrams. Your agent's own provider and tool permissions still apply.
 
 [Manual renderer installation](/getting-started/01-install) · [MCP and client setup](/agent/clients) · [Gallery](/gallery) · [简体中文](/zh/agent/skill)
+
+---
+
+## Codex to Studio: an observed editing session
+Source: https://iso-topology.mintlify.site/agent/skill-session
+
+A recorded iso-topology Skill workflow: Codex creates a 2.5D Data + AI diagram, adds a cache, and continues after a local Studio edit. Sources, projects, reports and limitations included.
+
+This maintainer-run session on December 11, 2026 tested **an installed Skill with a real Codex CLI model session**, followed by edits in local Studio. The user supplied the architecture description; the agent authored the source. It is evidence of a workflow, not a cross-tool ranking or a guarantee that every complex diagram needs no refinement.
+
+## Install from GitHub
+
+```bash
+npx --yes skills@latest add NexusFox88/iso-topology-skills --skill draw-iso-diagram
+```
+
+The project-local installation contained the complete seven-file Skill. Codex read its entrypoint and references and invoked the renderer through terminal tools. The first run reused an existing native 0.23.0 installation; the baseline replay and all subsequent edits used the public **0.23.6 npm runtime**. No renderer source checkout was needed by the client.
+
+[Full installation guide](/agent/skill) · [Original task](/assets/agent-session-2026-12-11/request.txt) · [Current-version task](/assets/agent-session-2026-12-11/current-request.txt)
+
+## Describe the system
+
+The request included document storage, ingestion, chunking, embeddings, a vector index, web client, API gateway, retrieval, answer model, tools, telemetry and evaluation. It included request/response paths, telemetry fan-in and evaluation feedback to ingestion.
+
+![Twelve components in the Data + AI architecture produced by the Codex session](/assets/agent-session-2026-12-11/current-topology.svg)
+
+Open this diagram at full size to inspect labels. A thumbnail is an overview, not a readable technical document.
+
+[Full-size SVG](/assets/agent-session-2026-12-11/current-topology.svg) · [Editable project](/assets/agent-session-2026-12-11/current-project.isotopo.json) · [Source](/assets/agent-session-2026-12-11/current-source.yaml) · [Report](/assets/agent-session-2026-12-11/current-report.json)
+
+## Make the next change
+
+The next request added an answer cache: the gateway checks it, a hit returns to the gateway, and the answer model stores answers. The result retained the original twelve component IDs and all twenty-one relationships, adding one component and three relationships. Existing nodes moved automatically; this was **not** a zero-movement edit.
+
+The first cache revision crowded two labels. An explicit automatic reflow at a 1600px reading width separated those labels without changing the source, deleting edges or assigning manual node coordinates. One **hit** label still appears detached from its route. The report retains an unresolved route-clearance warning even though its measured crossing count is zero. This remains a visual limitation of this stress case; the diagram is not presented as a flawless showcase.
+
+[Reflowed SVG](/assets/agent-session-2026-12-11/corrected-topology.svg) · [Editable project](/assets/agent-session-2026-12-11/corrected-project.isotopo.json) · [Report](/assets/agent-session-2026-12-11/corrected-report.json) · [Correction request](/assets/agent-session-2026-12-11/correction-request.txt)
+
+## Take over in local Studio
+
+```bash
+npx --yes --package=@nexusfox88/iso-topology@latest isotopo studio path/to/project.isotopo.json
+```
+
+In the local browser, the operator selected `telemetry`, changed its display name to **Trace store**, and set **Offset X to 24 diagram units**. These were manual interaction checks, not hidden layout repairs. The UI confirmed that changes were saved to the project file.
+
+![Local Studio after the Trace store label and offset edits](/assets/agent-session-2026-12-11/studio.png)
+
+[Before Studio](/assets/agent-session-2026-12-11/before-studio.isotopo.json) · [Saved by Studio](/assets/agent-session-2026-12-11/studio-saved.isotopo.json)
+
+## Hand it back to the agent
+
+The next Codex request reread the file saved by Studio and renamed `evaluation` to **Quality checks**. It had to preserve `telemetry`, its **Trace store** label, the authored `wx: 24` offset and the other components and relationships. Saving the project and exporting a fresh SVG were separate operations.
+
+[Handoff request](/assets/agent-session-2026-12-11/handoff-request.txt) · [Final project](/assets/agent-session-2026-12-11/handoff-project.isotopo.json) · [Verification and artifact hashes](/assets/agent-session-2026-12-11/verification.json)
+
+The session confirms installation, real model tool use and saved-project handoff for this client and task. It does not establish activation in every supported client, free camera rotation, automatic architectural correctness or a perfect layout for every insertion. The Skill and renderer are Apache-2.0; rendering and Studio run locally. The coding agent has its own provider and data policy.
 
 ---
 
@@ -2807,7 +2868,7 @@ Source: https://iso-topology.mintlify.site/concepts/what-is-iso-topology
 
 Create architecture diagrams with your agent, refine them in local Studio, and keep editable projects with your code. Explore the iso-topology workflow.
 
-iso-topology is an open-source architecture diagram tool. Describe a system to your coding agent, get an isometric diagram, then open it in local Studio to adjust nodes, labels and connections.
+iso-topology is an Apache-2.0 open-source tool for creating, inspecting and continuously editing 2.5D isometric architecture diagrams with coding agents. It provides the official `draw-iso-diagram` Skill, a local CLI, an MCP server and a local Studio editor. Describe your system, inspect the SVG, then continue from the saved editable project.
 
 Save the project and continue from it when the architecture changes. Your agent can add a service or replace a connection; you can move a node or rename a component. The project keeps the source and layout state together.
 
@@ -2828,7 +2889,7 @@ The [quickstart](/quickstart) includes an installation-and-drawing prompt. For s
 Studio runs in your local browser. Use it to edit labels, move nodes, adjust supported connection properties or edit the source directly. YAML supports the complete visual-edit workflow.
 
 ```bash
-isotopo serve project.isotopo.json
+npx --yes --package=@nexusfox88/iso-topology@latest isotopo studio project.isotopo.json
 ```
 
 Wait for the save confirmation before handing the file back to your agent. When taking turns, let one participant save at a time so changes do not overwrite each other. [Explore Studio](/guides/studio).
@@ -2843,6 +2904,7 @@ The [queue example](/articles/edit-architecture-diagrams-with-ai) replaces API �
 
 | Interface | Use it for |
 | --- | --- |
+| Official Skill | [draw-iso-diagram](/agent/skill): install the complete workflow from GitHub; no need to author a custom Skill. |
 | CLI: `isotopo` | Generate, inspect and export diagrams from a terminal, script or agent |
 | MCP: `isotopo-mcp` | Let an MCP-compatible agent discover capabilities and call structured drawing tools |
 | Studio | Inspect, adjust and save a project in your local browser |
@@ -4590,7 +4652,7 @@ Source: https://iso-topology.mintlify.site/getting-started/01-install
 Install the CLI, build from source, or add the Go library to your project.
 
 {/* distribution:start */}
-## Install the stable release — v0.23.6
+## Install the stable release — v0.23.7
 
 No Go toolchain or model API key is required. Choose the entry point for your workflow.
 
@@ -4663,7 +4725,7 @@ Upgrade: stop Studio and rerun the installer for the desired version; rerun `npm
 
 ### Manual download
 
-[Download v0.23.6 native archives, checksums and MCPB](https://github.com/NexusFox88/iso-topology/releases/tag/v0.23.6).
+[Download v0.23.7 native archives, checksums and MCPB](https://github.com/NexusFox88/iso-topology/releases/tag/v0.23.7).
 
 macOS, Linux and Windows each have amd64 and arm64 builds. SVG needs no extra renderer; PNG needs an optional rasterizer.
 {/* distribution:end */}
@@ -8107,12 +8169,12 @@ Run `isotopo validate` and include its output when [opening an issue](https://gi
 ## Architecture diagrams with your coding agent
 Source: https://iso-topology.mintlify.site/
 
-Give your existing coding agent one prompt to install iso-topology and draw. Keep iterating in chat or fine-tune in Studio. Manual installation is also available.
+Create, inspect and continuously edit beautiful 2.5D isometric architecture diagrams with your coding agent. Install the official Skill, keep local SVG and editable projects, and refine in Studio.
 
 <div className="iso-home iso-engineering" data-home-path="/" lang="en">
   <section className="iso-dev-intro" aria-labelledby="iso-home-title">
     <div><p className="iso-dev-meta">Open source · Apache-2.0</p><h1 id="iso-home-title">Draw and edit diagrams<br /> with your agent.</h1></div>
-    <div className="iso-dev-intro-right"><p>2.5D architecture diagrams and editable projects, saved locally.</p><div className="iso-actions"><a className="iso-primary" href="https://github.com/NexusFox88/iso-topology/tree/main/skills/draw-iso-diagram">Install the skill <span aria-hidden="true">→</span></a><a className="iso-secondary" href="https://github.com/NexusFox88/iso-topology">GitHub <span aria-hidden="true">↗</span></a></div><a className="iso-dev-manual" href="/quickstart#first-time-install-iso-topology">Manual installation →</a></div>
+    <div className="iso-dev-intro-right"><p>2.5D architecture diagrams and editable projects, saved locally.</p><div className="iso-actions"><a className="iso-primary" href="https://github.com/NexusFox88/iso-topology-skills/tree/main/skills/draw-iso-diagram">Install the skill <span aria-hidden="true">→</span></a><a className="iso-secondary" href="https://github.com/NexusFox88/iso-topology">GitHub <span aria-hidden="true">↗</span></a></div><a className="iso-dev-manual" href="/quickstart#first-time-install-iso-topology">Manual installation →</a></div>
   </section>
   <section className="iso-system-hero" aria-label="LangChain / LangGraph agent execution">
     <div className="iso-system-bar"><span><strong>LangChain / LangGraph</strong><span className="iso-system-type"> / Agent execution</span></span><a href="/guides/start-from-gallery#langchain-agent-loop">Use this template <span aria-hidden="true">↗</span></a></div>
@@ -8241,7 +8303,7 @@ Give your existing coding agent one prompt to install iso-topology and draw. Kee
 
 ```text wrap
 Install draw-iso-diagram from the GitHub repository NexusFox88/iso-topology:
-https://github.com/NexusFox88/iso-topology/tree/main/skills/draw-iso-diagram
+https://github.com/NexusFox88/iso-topology-skills/tree/main/skills/draw-iso-diagram
 Install the complete skill folder for this client.
 Follow the skill to prepare the renderer if needed.
 
@@ -8266,7 +8328,7 @@ Show me the result; save the SVG and editable project in this folder.
 ## Your first diagram with your agent
 Source: https://iso-topology.mintlify.site/quickstart
 
-Use your installed coding agent: ask it to install iso-topology and draw, or install manually. Keep refining through conversation and local Studio.
+Install the official iso-topology Skill from GitHub. Describe your architecture to your coding agent, get a 2.5D isometric SVG and editable project, then iterate in chat or local Studio. Manual installation included.
 
 **Use the coding agent you already have to describe, see, and refine your architecture.** Start in a local project or diagram folder where your agent can run commands and save files.
 
@@ -8283,7 +8345,7 @@ Choose a starting point:
 
 ```text
 Install the draw-iso-diagram skill and its complete references from:
-https://github.com/NexusFox88/iso-topology/tree/main/skills/draw-iso-diagram
+https://github.com/NexusFox88/iso-topology-skills/tree/main/skills/draw-iso-diagram
 Use it to draw a 2.5D document Q&A system: import documents, chunk and
 index them; retrieve passages and generate answers with citations.
 Inspect the drawing. Save an SVG and an editable project in this folder,
@@ -8293,7 +8355,7 @@ and give me links to both plus the command to open the project in Studio.
 **Manual skill installation:** with Node.js and npm available, run this in your project folder:
 
 ```bash
-npx --yes skills@latest add NexusFox88/iso-topology --skill draw-iso-diagram
+npx --yes skills@latest add NexusFox88/iso-topology-skills --skill draw-iso-diagram
 ```
 
 Choose your agent and installation scope, then open a new session. Confirm the client can find `draw-iso-diagram` and say:
@@ -11411,9 +11473,13 @@ Source: https://iso-topology.mintlify.site/zh/agent/skill
 
 ![文档摄取与实时检索的 2.5D 等距架构图](/assets/articles/mermaid-isometric/02-rag-hero.svg)
 
-[完整 SVG](/assets/articles/mermaid-isometric/02-rag.svg) · [样例图源](https://github.com/NexusFox88/iso-topology/blob/main/docs/assets/articles/mermaid-isometric/02-rag.yaml) · [查看 Skill 源码](https://github.com/NexusFox88/iso-topology/tree/main/skills/draw-iso-diagram)
+[完整 SVG](/assets/articles/mermaid-isometric/02-rag.svg) · [样例图源](https://github.com/NexusFox88/iso-topology/blob/main/docs/assets/articles/mermaid-isometric/02-rag.yaml) · [查看 Skill 源码](https://github.com/NexusFox88/iso-topology-skills/tree/main/skills/draw-iso-diagram)
 
 这是经过编写和调整的引擎出图样例，不代表每段提示词都会自动得到完全相同的布局。
+
+轻量[官方 Skill 仓库](https://github.com/NexusFox88/iso-topology-skills) 分发完整工作流，无需下载渲染器源码和图片历史。仓库中的 `provenance.json` 记录产品源码提交与文件摘要；原来的 `NexusFox88/iso-topology` 安装路径仍然有效。
+
+[查看真实 Codex → Studio → Codex 接力记录，包括项目文件、报告与尚未解决的视觉问题](/agent/skill-session)。
 
 ## 让 Agent 安装并出图
 
@@ -11421,7 +11487,7 @@ Source: https://iso-topology.mintlify.site/zh/agent/skill
 
 ```text
 请从 iso-topology 官方仓库安装 draw-iso-diagram Skill：
-https://github.com/NexusFox88/iso-topology/tree/main/skills/draw-iso-diagram
+https://github.com/NexusFox88/iso-topology-skills/tree/main/skills/draw-iso-diagram
 为当前客户端安装完整目录，包括 references。
 
 用这个 Skill 画一张知识库问答系统的 2.5D 等距架构图：
@@ -11437,7 +11503,7 @@ Agent 需要能运行命令和读写文件；按客户端提示允许所需的�
 已有 Node.js 和 npm 时，在项目文件夹的终端运行：
 
 ```bash
-npx --yes skills@latest add NexusFox88/iso-topology --skill draw-iso-diagram
+npx --yes skills@latest add NexusFox88/iso-topology-skills --skill draw-iso-diagram
 ```
 
 按安装器提示选择 Agent，以及项目级或全局安装。也可以明确选择 Codex 或 Claude Code，并在当前项目复制安装：
@@ -11445,19 +11511,19 @@ npx --yes skills@latest add NexusFox88/iso-topology --skill draw-iso-diagram
 <Tabs>
   <Tab title="Codex">
 ```bash
-npx --yes skills@latest add NexusFox88/iso-topology --skill draw-iso-diagram --agent codex --copy
+npx --yes skills@latest add NexusFox88/iso-topology-skills --skill draw-iso-diagram --agent codex --copy
 ```
   </Tab>
   <Tab title="Claude Code">
 ```bash
-npx --yes skills@latest add NexusFox88/iso-topology --skill draw-iso-diagram --agent claude-code --copy
+npx --yes skills@latest add NexusFox88/iso-topology-skills --skill draw-iso-diagram --agent claude-code --copy
 ```
   </Tab>
 </Tabs>
 
 其他客户端使用交互式安装器，确认选项中包含你的客户端。按需重启或打开新会话，并确认 Skill 列表中出现 `draw-iso-diagram`。不同客户端的发现和调用方式不同；文件复制成功不代表当前会话已经加载它。
 
-**没有 npm？** 让 Agent 下载完整的 [Skill 目录](https://github.com/NexusFox88/iso-topology/tree/main/skills/draw-iso-diagram)，放到当前客户端支持的 Skill 位置。保留 `SKILL.md` 旁边的 `references/` 和 `agents/`。部分市场只分发单个 Markdown 文件，我们提供由同一份源码生成、已内嵌全部工作流参考的完整版本。[原生渲染器安装方式](/zh/getting-started/01-install) 不需要 Node 或 Go。不支持 Skill 的客户端仍可使用[提示词快速开始](/zh/quickstart#让-agent-安装并出图)。
+**没有 npm？** 让 Agent 下载完整的 [Skill 目录](https://github.com/NexusFox88/iso-topology-skills/tree/main/skills/draw-iso-diagram)，放到当前客户端支持的 Skill 位置。保留 `SKILL.md` 旁边的 `references/` 和 `agents/`。部分市场只分发单个 Markdown 文件，我们提供由同一份源码生成、已内嵌全部工作流参考的完整版本。[原生渲染器安装方式](/zh/getting-started/01-install) 不需要 Node 或 Go。不支持 Skill 的客户端仍可使用[提示词快速开始](/zh/quickstart#让-agent-安装并出图)。
 
 Skill 提供绘图工作流，iso-topology 引擎负责渲染。Agent 会复用已连接的 MCP 或已安装的 CLI；没有运行时则在首次使用时安装。**不用先配置 MCP，也不需要你手写 YAML。** 渲染器不需要额外的模型 API Key，Coding Agent 沿用自己的模型账号。首次安装需要联网，渲染在本地进行。
 
@@ -11489,7 +11555,7 @@ npx --yes --package=@nexusfox88/iso-topology@latest isotopo studio path/to/proje
 
 ## 开源与可迁移
 
-Skill 和渲染器均使用 Apache-2.0 许可证。安装前可以[检查完整文件](https://github.com/NexusFox88/iso-topology/tree/main/skills/draw-iso-diagram)，也可以把安装命令分享给团队。安装 Skill 不会额外授权发布或上传你的图；Agent 自身的模型服务和工具权限仍然适用。
+Skill 和渲染器均使用 Apache-2.0 许可证。安装前可以[检查完整文件](https://github.com/NexusFox88/iso-topology-skills/tree/main/skills/draw-iso-diagram)，也可以把安装命令分享给团队。安装 Skill 不会额外授权发布或上传你的图；Agent 自身的模型服务和工具权限仍然适用。
 
 [手动安装渲染器](/zh/getting-started/01-install) · [MCP 与客户端接入](/zh/guides/agent-clients) · [作品示例](/gallery) · [English](/agent/skill)
 
@@ -11591,7 +11657,7 @@ Source: https://iso-topology.mintlify.site/zh/concepts/what-is-iso-topology
 
 用 Agent 创建架构图，在本地 Studio 调整，保存可编辑项目并随代码维护。了解 iso-topology 的绘图、编辑与导出工作流。
 
-iso-topology 是一个开源架构图工具。你可以把系统描述交给 Coding Agent，让它生成带有立体层次的架构图，再到本地 Studio 里调整节点、标签和连接。
+iso-topology 是采用 Apache-2.0 许可证的开源工具，让 Coding Agent 创建、检查和持续编辑 2.5D 等距架构图。它提供官方 `draw-iso-diagram` Skill、本地 CLI、MCP server 和本地 Studio 编辑器。描述系统、查看 SVG，再从保存的可编辑项目继续修改。
 
 保存项目后，下次架构变化就可以接着改：让 Agent 增加一个服务、替换一条连接，或者自己打开项目调整布局。图源和布局状态会随项目一起保留。
 
@@ -11612,7 +11678,7 @@ iso-topology 是一个开源架构图工具。你可以把系统描述交给 Cod
 Studio 是运行在本地浏览器中的编辑器。打开项目后，可以改标签、移动节点、调整支持的连接属性，也可以直接编辑图源。YAML 支持完整的可视化编辑流程。
 
 ```bash
-isotopo serve project.isotopo.json
+npx --yes --package=@nexusfox88/iso-topology@latest isotopo studio project.isotopo.json
 ```
 
 修改后等待保存确认，再把最新项目交给 Agent 继续处理。多人接续修改时，一次由一方保存文件，避免覆盖对方的改动。[了解 Studio](/guides/studio)。
@@ -11627,6 +11693,7 @@ SVG 用于 README、文档和方案评审；`.isotopo.json` 项目保留图源�
 
 | 入口 | 适合怎么用 |
 | --- | --- |
+| 官方 Skill | [draw-iso-diagram](/zh/agent/skill)：从 GitHub 安装完整工作流，无需自己封装 Skill。 |
 | CLI：`isotopo` | 在终端、脚本或 Agent 中生成、检查和导出图表 |
 | MCP：`isotopo-mcp` | 让支持 MCP 的 Agent 通过结构化工具发现能力、绘图和检查结果 |
 | Studio | 在本地浏览器中看图、调整和保存项目 |
@@ -11804,7 +11871,7 @@ Source: https://iso-topology.mintlify.site/zh/getting-started/01-install
 安装本地 CLI 和 MCP 服务，配置 Go 二进制路径，理解 main 与标签版本。
 
 {/* distribution:start */}
-## 安装稳定版 — v0.23.6
+## 安装稳定版 — v0.23.7
 
 无需 Go 或模型 API Key。选择与你当前工作流匹配的入口。
 
@@ -11877,7 +11944,7 @@ MCP 客户端使用 `npx --yes @nexusfox88/iso-topology@latest`；包名的默�
 
 ### 手动下载
 
-[下载 v0.23.6 的原生包、校验文件与 MCPB](https://github.com/NexusFox88/iso-topology/releases/tag/v0.23.6).
+[下载 v0.23.7 的原生包、校验文件与 MCPB](https://github.com/NexusFox88/iso-topology/releases/tag/v0.23.7).
 
 macOS / Linux / Windows 均提供 amd64 与 arm64；SVG 无额外渲染依赖，PNG 需要可选光栅化工具。
 {/* distribution:end */}
@@ -13017,7 +13084,7 @@ Source: https://iso-topology.mintlify.site/zh
 <div className="iso-home iso-engineering" data-home-path="/zh" lang="zh">
   <section className="iso-dev-intro" aria-labelledby="iso-home-title">
     <div><p className="iso-dev-meta">开源 · Apache-2.0</p><h1 id="iso-home-title">让 Agent 画图，<br />也帮你改图。</h1></div>
-    <div className="iso-dev-intro-right"><p>2.5D 架构图与可编辑项目，一起保存在本地。</p><div className="iso-actions"><a className="iso-primary" href="https://github.com/NexusFox88/iso-topology/tree/main/skills/draw-iso-diagram">安装绘图 Skill <span aria-hidden="true">→</span></a><a className="iso-secondary" href="https://github.com/NexusFox88/iso-topology">GitHub <span aria-hidden="true">↗</span></a></div><a className="iso-dev-manual" href="/zh/quickstart#first-time-install-iso-topology">手动安装 →</a></div>
+    <div className="iso-dev-intro-right"><p>2.5D 架构图与可编辑项目，一起保存在本地。</p><div className="iso-actions"><a className="iso-primary" href="https://github.com/NexusFox88/iso-topology-skills/tree/main/skills/draw-iso-diagram">安装绘图 Skill <span aria-hidden="true">→</span></a><a className="iso-secondary" href="https://github.com/NexusFox88/iso-topology">GitHub <span aria-hidden="true">↗</span></a></div><a className="iso-dev-manual" href="/zh/quickstart#first-time-install-iso-topology">手动安装 →</a></div>
   </section>
   <section className="iso-system-hero" aria-label="LangChain / LangGraph Agent 执行流程">
     <div className="iso-system-bar"><span><strong>LangChain / LangGraph</strong><span className="iso-system-type"> / Agent 执行流程</span></span><a href="/guides/start-from-gallery#langchain-agent-loop">使用这个模板 <span aria-hidden="true">↗</span></a></div>
@@ -13146,7 +13213,7 @@ Source: https://iso-topology.mintlify.site/zh
 
 ```text wrap
 请从 GitHub 仓库 NexusFox88/iso-topology 安装 draw-iso-diagram Skill：
-https://github.com/NexusFox88/iso-topology/tree/main/skills/draw-iso-diagram
+https://github.com/NexusFox88/iso-topology-skills/tree/main/skills/draw-iso-diagram
 为当前客户端安装完整 Skill 目录，并按 Skill 指引准备渲染器。
 
 先问我想画什么系统，再帮我生成 2.5D 架构图。
@@ -13189,7 +13256,7 @@ Source: https://iso-topology.mintlify.site/zh/quickstart
 
 ```text
 请安装 draw-iso-diagram Skill，包含完整参考文件：
-https://github.com/NexusFox88/iso-topology/tree/main/skills/draw-iso-diagram
+https://github.com/NexusFox88/iso-topology-skills/tree/main/skills/draw-iso-diagram
 用它画一张知识库问答系统的 2.5D 等距架构图：文档导入、分块、索引；
 用户提问后检索相关内容，生成带引用的回答。检查成图，
 把 SVG 和可编辑项目保存在当前文件夹，给我文件链接和 Studio 打开命令。
@@ -13198,7 +13265,7 @@ https://github.com/NexusFox88/iso-topology/tree/main/skills/draw-iso-diagram
 **手动安装 Skill：** 已有 Node.js 和 npm 时，在项目文件夹的终端运行：
 
 ```bash
-npx --yes skills@latest add NexusFox88/iso-topology --skill draw-iso-diagram
+npx --yes skills@latest add NexusFox88/iso-topology-skills --skill draw-iso-diagram
 ```
 
 选择你的 Agent 和安装范围，再打开新会话。确认客户端能找到 `draw-iso-diagram`，然后在聊天框说：

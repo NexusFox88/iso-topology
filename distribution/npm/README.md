@@ -16,16 +16,27 @@ of the drawing; you do not need to deploy them to create the diagram.
 
 ## Connect your agent
 
-Already have a coding agent with terminal and file access? Paste this into its chat:
+Already have a coding agent with terminal and file access? Install the official
+`draw-iso-diagram` Skill from GitHub. Paste this into its chat:
 
 ```text
-Install iso-topology using the official guide:
-https://iso-topology.mintlify.site/getting-started/01-install
-Connect it to this agent if local MCP is supported; otherwise use its CLI.
-Draw my architecture, inspect the result, and save an SVG and an editable
-.isotopo.json project. Give me links to both files and the command to open
-that project in local Studio. Ask me what system to draw if I have not said.
+Install the complete draw-iso-diagram skill from:
+https://github.com/NexusFox88/iso-topology-skills/tree/main/skills/draw-iso-diagram
+Use it to draw my architecture in 2.5D, inspect it, and save an SVG and
+an editable project in this folder. Ask me what system to draw if I
+have not said. Show both files and the command to open local Studio.
 ```
+
+Or install the Skill in your project folder yourself:
+
+```bash
+npx --yes skills@latest add NexusFox88/iso-topology-skills --skill draw-iso-diagram
+```
+
+Choose your agent and scope, then start a new session if needed. The Skill reuses
+MCP or the CLI and guides renderer installation when required. You do not need to
+create a Skill yourself or configure MCP before drawing with the CLI.
+[Skill workflow and continued editing](https://iso-topology.mintlify.site/agent/skill).
 
 To configure local MCP yourself, use Node.js 20+ and system `tar`. First run this
 in your terminal to download and check the engine before the client's startup timeout:
@@ -135,3 +146,5 @@ Keep npm's global executable directory on PATH. With npx, keep the full
 - **Uninstall:** `npm uninstall -g @nexusfox88/iso-topology` removes the global launcher. Remove the native cache separately if desired; keep your diagram projects.
 
 [Website](https://iso-topology.mintlify.site/) · [Installation guide](https://iso-topology.mintlify.site/getting-started/01-install) · [GitHub](https://github.com/NexusFox88/iso-topology) · [Apache-2.0 license](https://github.com/NexusFox88/iso-topology/blob/main/LICENSE)
+
+[Recorded Codex → Studio → Codex session: projects, checks and limits](https://iso-topology.mintlify.site/agent/skill-session).

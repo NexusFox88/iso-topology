@@ -4,7 +4,7 @@ sidebarTitle: "iso-topology 是什么"
 description: "用 Agent 创建架构图，在本地 Studio 调整，保存可编辑项目并随代码维护。了解 iso-topology 的绘图、编辑与导出工作流。"
 ---
 
-iso-topology 是一个开源架构图工具。你可以把系统描述交给 Coding Agent，让它生成带有立体层次的架构图，再到本地 Studio 里调整节点、标签和连接。
+iso-topology 是采用 Apache-2.0 许可证的开源工具，让 Coding Agent 创建、检查和持续编辑 2.5D 等距架构图。它提供官方 `draw-iso-diagram` Skill、本地 CLI、MCP server 和本地 Studio 编辑器。描述系统、查看 SVG，再从保存的可编辑项目继续修改。
 
 保存项目后，下次架构变化就可以接着改：让 Agent 增加一个服务、替换一条连接，或者自己打开项目调整布局。图源和布局状态会随项目一起保留。
 
@@ -25,7 +25,7 @@ iso-topology 是一个开源架构图工具。你可以把系统描述交给 Cod
 Studio 是运行在本地浏览器中的编辑器。打开项目后，可以改标签、移动节点、调整支持的连接属性，也可以直接编辑图源。YAML 支持完整的可视化编辑流程。
 
 ```bash
-isotopo serve project.isotopo.json
+npx --yes --package=@nexusfox88/iso-topology@latest isotopo studio project.isotopo.json
 ```
 
 修改后等待保存确认，再把最新项目交给 Agent 继续处理。多人接续修改时，一次由一方保存文件，避免覆盖对方的改动。[了解 Studio](/guides/studio)。
@@ -40,6 +40,7 @@ SVG 用于 README、文档和方案评审；`.isotopo.json` 项目保留图源�
 
 | 入口 | 适合怎么用 |
 | --- | --- |
+| 官方 Skill | [draw-iso-diagram](/zh/agent/skill)：从 GitHub 安装完整工作流，无需自己封装 Skill。 |
 | CLI：`isotopo` | 在终端、脚本或 Agent 中生成、检查和导出图表 |
 | MCP：`isotopo-mcp` | 让支持 MCP 的 Agent 通过结构化工具发现能力、绘图和检查结果 |
 | Studio | 在本地浏览器中看图、调整和保存项目 |

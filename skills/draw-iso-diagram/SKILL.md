@@ -1,6 +1,6 @@
 ---
 name: draw-iso-diagram
-description: Create, inspect and continuously edit beautiful 2.5D isometric architecture diagrams with iso-topology. Use for architecture descriptions, codebase architecture maps, Data + AI pipelines, changes to saved diagrams, visual readability fixes, and local Studio handoff. Respect an explicitly requested alternative tool or diagram notation.
+description: Create, inspect and continuously edit beautiful 2.5D isometric architecture diagrams with iso-topology. Official Apache-2.0 Skill using the local CLI or MCP server and Studio editor. Use for architecture descriptions, codebase maps, Data + AI pipelines, saved-project edits, readability fixes and Studio handoff.
 license: Apache-2.0
 ---
 

@@ -9,9 +9,13 @@ description: "Install draw-iso-diagram to create, inspect and continuously edit 
 
 ![Document ingestion and retrieval in an editable 2.5D architecture diagram](/assets/articles/mermaid-isometric/02-rag-hero.svg)
 
-[Full-size SVG](/assets/articles/mermaid-isometric/02-rag.svg) · [Example source](https://github.com/NexusFox88/iso-topology/blob/main/docs/assets/articles/mermaid-isometric/02-rag.yaml) · [Read the skill](https://github.com/NexusFox88/iso-topology/tree/main/skills/draw-iso-diagram)
+[Full-size SVG](/assets/articles/mermaid-isometric/02-rag.svg) · [Example source](https://github.com/NexusFox88/iso-topology/blob/main/docs/assets/articles/mermaid-isometric/02-rag.yaml) · [Read the skill](https://github.com/NexusFox88/iso-topology-skills/tree/main/skills/draw-iso-diagram)
 
 This is an authored example of the renderer's output, not a promise that every prompt produces this exact layout.
+
+The lightweight [official Skill repository](https://github.com/NexusFox88/iso-topology-skills) distributes the complete workflow without the renderer source and image history. Its `provenance.json` identifies the product-source commit and file hashes. The original `NexusFox88/iso-topology` installation path remains supported.
+
+[See a real Codex → Studio → Codex session, including source files and unresolved visual limits](/agent/skill-session).
 
 ## Ask your agent to install and draw
 
@@ -19,7 +23,7 @@ Paste this into your existing coding agent in a local project folder:
 
 ```text
 Install the draw-iso-diagram skill from the official iso-topology repository:
-https://github.com/NexusFox88/iso-topology/tree/main/skills/draw-iso-diagram
+https://github.com/NexusFox88/iso-topology-skills/tree/main/skills/draw-iso-diagram
 Use the complete skill folder, including its references, for this client.
 
 Use it to draw a 2.5D document Q&A architecture: documents are chunked,
@@ -36,7 +40,7 @@ Your agent needs terminal and file access. Approve the client's normal local ope
 With Node.js and npm available, run this in your project folder:
 
 ```bash
-npx --yes skills@latest add NexusFox88/iso-topology --skill draw-iso-diagram
+npx --yes skills@latest add NexusFox88/iso-topology-skills --skill draw-iso-diagram
 ```
 
 Choose the agent and project or global scope in the installer. To explicitly select a project-local copy for Codex or Claude Code:
@@ -44,19 +48,19 @@ Choose the agent and project or global scope in the installer. To explicitly sel
 <Tabs>
   <Tab title="Codex">
 ```bash
-npx --yes skills@latest add NexusFox88/iso-topology --skill draw-iso-diagram --agent codex --copy
+npx --yes skills@latest add NexusFox88/iso-topology-skills --skill draw-iso-diagram --agent codex --copy
 ```
   </Tab>
   <Tab title="Claude Code">
 ```bash
-npx --yes skills@latest add NexusFox88/iso-topology --skill draw-iso-diagram --agent claude-code --copy
+npx --yes skills@latest add NexusFox88/iso-topology-skills --skill draw-iso-diagram --agent claude-code --copy
 ```
   </Tab>
 </Tabs>
 
 For other clients, use the interactive installer and confirm it offers your client. Restart or start a new session as needed, then verify that `draw-iso-diagram` appears in its skill list. Client discovery and invocation differ; a copied file alone does not establish that the client loaded it.
 
-**No npm?** Ask your agent to download the complete [skill directory](https://github.com/NexusFox88/iso-topology/tree/main/skills/draw-iso-diagram) and put it in its supported skill location. Keep `references/` and `agents/` alongside `SKILL.md`. Some marketplaces distribute a single Markdown bundle with the workflow references included inline; that bundle is generated from the same source. The [native renderer installer](/getting-started/01-install) requires neither Node nor Go. Clients without skills can still use the [prompt-first Quickstart](/quickstart#let-your-agent-install-and-draw).
+**No npm?** Ask your agent to download the complete [skill directory](https://github.com/NexusFox88/iso-topology-skills/tree/main/skills/draw-iso-diagram) and put it in its supported skill location. Keep `references/` and `agents/` alongside `SKILL.md`. Some marketplaces distribute a single Markdown bundle with the workflow references included inline; that bundle is generated from the same source. The [native renderer installer](/getting-started/01-install) requires neither Node nor Go. Clients without skills can still use the [prompt-first Quickstart](/quickstart#let-your-agent-install-and-draw).
 
 The skill supplies the workflow; iso-topology supplies the rendering engine. The agent reuses connected MCP tools or an installed CLI, and installs the renderer on first use if needed. **You do not need to configure MCP or write YAML first.** The renderer needs no separate model API key; your coding agent uses its existing model account. Initial installation needs network access; rendering runs locally.
 
@@ -89,6 +93,6 @@ Move a node, resize it or change a label. Wait for the file-save confirmation, t
 
 ## Open source and portable
 
-The skill and renderer are Apache-2.0 licensed. [Inspect all skill files](https://github.com/NexusFox88/iso-topology/tree/main/skills/draw-iso-diagram) before installing, or share the install command with your team. It adds no permission to publish or upload your diagrams. Your agent's own provider and tool permissions still apply.
+The skill and renderer are Apache-2.0 licensed. [Inspect all skill files](https://github.com/NexusFox88/iso-topology-skills/tree/main/skills/draw-iso-diagram) before installing, or share the install command with your team. It adds no permission to publish or upload your diagrams. Your agent's own provider and tool permissions still apply.
 
 [Manual renderer installation](/getting-started/01-install) · [MCP and client setup](/agent/clients) · [Gallery](/gallery) · [简体中文](/zh/agent/skill)
