@@ -39,6 +39,9 @@
     "coding-agents",
     "cli",
     "svg",
-    "yaml"
+    "yaml",
+    "agent-skills",
+    "codex",
+    "claude-code"
   ]
 }
