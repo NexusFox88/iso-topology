@@ -88,7 +88,10 @@ func overrideAlpha(base alphaRange, surfaces map[string]*FaceSurface, name strin
 // renderers; intent alone must never erase pixels that are still emitted.
 func ShapePaint(shape string, o ConvertOpts, minAlpha float64) ProjectedPaint {
 	if strings.EqualFold(strings.TrimSpace(shape), "model") {
-		// Raster sample coverage is not yet certified for spatial clipping.
+		if o.Model.IsNativeAssembly() {
+			return assemblyPaint(o)
+		}
+		// Imported raster coverage remains outside this certified contract.
 		return ProjectedPaint{Uncertain: true}
 	}
 	shape = strings.ToLower(strings.TrimSpace(shape))
@@ -332,4 +335,27 @@ func simplePaintPolygon(p [][2]float64) bool {
 		}
 	}
 	return true
+}
+
+// assemblyPaint reports the exact projected triangles used by the opaque native
+// rasterizer. MaxError bounds sample-centre displacement, 2x box downsampling,
+// integer image dimensions and the final image interpolation footprint. Callers
+// erode each triangle by this bound before treating it as definitely opaque;
+// gaps and disconnected islands are never replaced by a convex hull.
+func assemblyPaint(o ConvertOpts) ProjectedPaint {
+	body := modelProjectedBody(o)
+	if len(body.Polygons) == 0 {
+		return ProjectedPaint{Uncertain: true}
+	}
+	w, d, h := modelDimensions(o)
+	margin := o.Margin
+	if margin <= 0 {
+		margin = 24
+	}
+	width, height := (w+d)*cos30+2*margin, (w+d)*sin30+h+2*margin
+	scale := math.Min(2, 1024/math.Max(width, height))
+	out := ProjectedPaint{}
+	out.MaxError = 8/scale + .001
+	out.Polygons = body.Polygons
+	return out
 }

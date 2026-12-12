@@ -5,13 +5,14 @@ import (
 
 	model "github.com/NexusFox88/iso-topology/internal/model"
 	"github.com/NexusFox88/iso-topology/internal/scene"
+	"github.com/NexusFox88/iso-topology/textmetrics"
 )
 
 // arrangeSeparatedGraph retains graph placement as a preference, then enforces
 // disjoint ground territories. Force placement optimizes centre distances and
 // cannot by itself guarantee clearance for differently sized group slabs.
 // Authored pins remain authoritative across force trials.
-func arrangeSeparatedGraph(parts []*model.CompositePart, connectors []*model.Connector, lay *model.Layout, cell float64, path string, issues *[]model.Issue) {
+func arrangeSeparatedGraph(parts []*model.CompositePart, connectors []*model.Connector, lay *model.Layout, cell float64, path string, issues *[]model.Issue, nativeClearance ...bool) {
 	var kids []*model.CompositePart
 	pins := map[*model.CompositePart]model.WorldPoint{}
 	for _, p := range parts {
@@ -23,10 +24,40 @@ func arrangeSeparatedGraph(parts []*model.CompositePart, connectors []*model.Con
 			pins[p] = *p.Offset
 		}
 	}
-	arrangeScopedGraph(kids, connectors, lay, cell, path, issues)
 	gap := 1.4 * cell
 	if lay.Gap != nil && *lay.Gap >= 0 {
 		gap = *lay.Gap * cell
+	}
+	required := 0.0
+	if len(nativeClearance) > 0 && nativeClearance[0] {
+		for _, c := range connectors {
+			if c == nil || c.Label == "" {
+				continue
+			}
+			size := c.LabelFontSize
+			if size <= 0 {
+				size = 13
+			}
+			family := c.LabelFontFamily
+			if family == "" {
+				family = "Source Sans Pro"
+			}
+			block := textmetrics.LayoutScreenText(c.Label, family, "600", size)
+			// A local world-axis corridor must accommodate the screen-aligned text
+			// rectangle plus both arrow clearances at the isometric projection.
+			gap = math.Max(gap, block.Width/.8660254037844386+block.Height+24)
+		}
+		required = gap
+	}
+	if len(nativeClearance) > 0 && nativeClearance[0] && lay.Engine == "" {
+		// Feedback direction changes ranking only. The real connector retains its
+		// direction and ID; a reciprocal pair need not force a diagonal square.
+		spaced := *lay
+		cells := gap / cell
+		spaced.Gap = &cells
+		arrangeAuto(kids, reversedForRanking(connectors, FeedbackEdges(kids, connectors)), &spaced, cell, path, issues)
+	} else {
+		arrangeScopedGraph(kids, connectors, lay, cell, path, issues)
 	}
 	var placed []*model.CompositePart
 	for _, p := range kids {
@@ -56,7 +87,7 @@ func arrangeSeparatedGraph(parts []*model.CompositePart, connectors []*model.Con
 			return true
 		}
 		// Correct real collisions, not a user's already clear tight composition.
-		if !fits(pref.WX, pref.WY, 0) {
+		if !fits(pref.WX, pref.WY, required) {
 			type point struct{ x, y float64 }
 			var candidates []point
 			for _, other := range placed {

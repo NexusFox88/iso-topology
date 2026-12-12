@@ -62,3 +62,15 @@ func ApplyDesignOpText(format string, src []byte, op EditOp, options DesignOptio
 func DesignTopologyHTML(svg, sourceText, sourceLang, sourceFilename string, state LayoutState) string {
 	return render.DesignTopologyHTML(svg, sourceText, sourceLang, sourceFilename, state)
 }
+
+// ReadingBundle is a set of same-source detail views with explicit object and
+// relationship coverage. It supplements, and never replaces, the full project.
+type ReadingBundle = editing.ReadingBundle
+type ReadingView = editing.ReadingView
+
+// BuildReadingBundle creates bounded readable neighborhoods at a target width.
+// Complete=false identifies uncovered objects; success is not visual approval.
+// Source and the full diagram's layout history remain unchanged.
+func BuildReadingBundle(doc *Document, width float64) (ReadingBundle, error) {
+	return engine.BuildReadingBundle(doc, width)
+}

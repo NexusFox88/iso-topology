@@ -55,3 +55,22 @@ func TestFaceDetailsReportUnsupportedAndInvalid(t *testing.T) {
 		}
 	}
 }
+
+func TestFaceDetailConstraintDiagnostics(t *testing.T) {
+	for _, field := range []string{"radiusLimit: -2", "minSpacing: -1"} {
+		src := "nodes:\n  item:\n    shape: rectangle\n    style:\n      faces:\n        right:\n          details:\n            - {kind: slots, w: 1, h: 1, " + field + "}\n"
+		doc, err := input.ParseYAML([]byte(src))
+		if err != nil {
+			t.Fatal(err)
+		}
+		found := false
+		for _, issue := range diagnostics.Validate(doc) {
+			if strings.HasSuffix(issue.Path, ".details[0]") && strings.Contains(issue.Message, "finite and non-negative") {
+				found = true
+			}
+		}
+		if !found {
+			t.Fatalf("missing constraint diagnostic for %s", field)
+		}
+	}
+}

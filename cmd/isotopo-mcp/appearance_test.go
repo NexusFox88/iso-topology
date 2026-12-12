@@ -248,3 +248,43 @@ func TestAppearanceAgentGeneratedRedesign(t *testing.T) {
 		t.Fatal("redesign changed architecture")
 	}
 }
+
+func TestAssemblyMCPPortableProjectAndFailedEdit(t *testing.T) {
+	t.Setenv("ISOTOPO_NODE_RUNTIME", filepath.Join(t.TempDir(), "missing.wasm"))
+	dir := t.TempDir()
+	source := "# Keep architecture\nnodes:\n  scene:\n    shape: composite\n    layout: {mode: auto}\n    parts:\n      - {id: a, shape: rectangle, label: Intake}\n      - {id: b, shape: cylinder, label: Store}\n    connectors: [{from: a, to: b, label: write}]\n"
+	assembly := map[string]any{"label": "surface", "parts": []any{map[string]any{"id": "body", "bevel": 2}, map[string]any{"id": "ribs", "fixed": []int{6, 20, 4}, "align": []float64{.5, .5, 1}, "repeat": map[string]any{"axis": "x", "count": 3, "gap": 5}, "material": "accent"}}}
+	raw, _ := json.Marshal(map[string]any{"action": "apply", "dsl": source, "node": "a", "assembly": assembly, "output_dir": dir})
+	if out, failed := callAppearance(raw); failed {
+		t.Fatal(out)
+	}
+	path := filepath.Join(dir, "project.isotopo.json")
+	saved, e := os.ReadFile(path)
+	if e != nil {
+		t.Fatal(e)
+	}
+	p, e := iso.ParseDesignProject(saved)
+	if e != nil {
+		t.Fatal(e)
+	}
+	doc, e := iso.ParseYAML([]byte(p.Source))
+	if e != nil {
+		t.Fatal(e)
+	}
+	if !strings.Contains(p.Source, "# Keep architecture") || len(doc.Scene().Parts) != 2 || len(doc.Scene().Connectors) != 1 || len(doc.Assets) != 0 {
+		t.Fatal("native operation changed architecture or introduced a runtime asset")
+	}
+	inspect, _ := json.Marshal(map[string]any{"action": "inspect", "dsl": p.Source, "node": "a"})
+	if out, failed := callAppearance(inspect); failed || !strings.Contains(out, "assembly") {
+		t.Fatal("saved declaration not inspectable", out)
+	}
+	assembly["parts"] = []any{map[string]any{"id": "body", "bevel": 1000}}
+	raw, _ = json.Marshal(map[string]any{"action": "apply", "dsl": p.Source, "node": "a", "assembly": assembly, "previous": p.State, "output_dir": dir})
+	if out, failed := callAppearance(raw); !failed {
+		t.Fatal("impossible shape accepted", out)
+	}
+	after, _ := os.ReadFile(path)
+	if string(after) != string(saved) {
+		t.Fatal("failed edit replaced last successful project")
+	}
+}

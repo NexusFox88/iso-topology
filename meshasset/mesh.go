@@ -29,12 +29,15 @@ type Triangle struct {
 // GLB scene. Normals are per vertex; Min/Max bound the transformed positions.
 // Consumers must not mutate a mesh shared by multiple nodes.
 type Mesh struct {
-	Positions []Vec3
-	Normals   []Vec3
-	Triangles []Triangle
-	Materials []Material
-	Min, Max  Vec3
-	SHA256    string
+	Positions          []Vec3
+	Normals            []Vec3
+	Triangles          []Triangle
+	Materials          []Material
+	Min, Max           Vec3
+	SHA256             string
+	assemblyShadow     bool
+	assemblyHighlights bool
+	nativeAssembly     bool
 }
 
 func (m *Mesh) Size() Vec3 { return sub(m.Max, m.Min) }
@@ -50,3 +53,13 @@ func unit(a Vec3) Vec3 {
 	return Vec3{a[0] / n, a[1] / n, a[2] / n}
 }
 func finite(v float64) bool { return !math.IsNaN(v) && !math.IsInf(v, 0) }
+
+// AssemblyShadowEnabled reports the opt-in native material profile. Imported
+// models keep their established shading; no asset metadata executes code.
+func (m *Mesh) AssemblyShadowEnabled() bool { return m != nil && m.assemblyShadow }
+
+// IsNativeAssembly distinguishes bounded local declarations from imported GLB.
+func (m *Mesh) IsNativeAssembly() bool { return m != nil && m.nativeAssembly }
+
+// AssemblyHighlightsEnabled reports the native material highlight setting.
+func (m *Mesh) AssemblyHighlightsEnabled() bool { return m != nil && m.assemblyHighlights }

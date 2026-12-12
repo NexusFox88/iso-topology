@@ -65,10 +65,10 @@ func bindD2Appearances(doc *model.Document, meta D2Appearances, diagram *d2targe
 	sort.Strings(ids)
 	for _, id := range ids {
 		a := meta.Nodes[id]
-		if id == "" || a.Asset == "" {
+		if id == "" || (a.Asset == "" && a.Assembly == nil) {
 			return fmt.Errorf("D2 node appearance requires a node and resource ID")
 		}
-		if _, ok := meta.Assets[a.Asset]; !ok {
+		if _, ok := meta.Assets[a.Asset]; !ok && a.Assembly == nil {
 			return fmt.Errorf("D2 node %q appearance resource %q is missing", id, a.Asset)
 		}
 	}
@@ -106,20 +106,25 @@ func bindD2Appearances(doc *model.Document, meta D2Appearances, diagram *d2targe
 				continue
 			}
 			fit(p.Parts)
-			mesh := model.AppearanceMesh(p.Appearance)
-			if mesh == nil || p.Geom == nil {
+			if p.Appearance == nil || p.Geom == nil {
 				continue
 			}
-			size := mesh.Size()
-			scale := math.Min(p.Geom.W/size[0], p.Geom.D/size[1])
-			w, d := size[0]*scale, size[1]*scale
-			// D2 allocates a 2D slot. Fit uniformly within it rather than stretching
-			// a 3D model to the ordinary shape's unrelated extrusion height.
-			if p.Offset != nil {
-				p.Offset.WX += (p.Geom.W - w) / 2
-				p.Offset.WY += (p.Geom.D - d) / 2
+			if p.Appearance.Assembly == nil {
+				mesh := model.AppearanceMesh(p.Appearance)
+				if mesh == nil {
+					continue
+				}
+				size := mesh.Size()
+				scale := math.Min(p.Geom.W/size[0], p.Geom.D/size[1])
+				w, d := size[0]*scale, size[1]*scale
+				if p.Offset != nil {
+					p.Offset.WX += (p.Geom.W - w) / 2
+					p.Offset.WY += (p.Geom.D - d) / 2
+				}
+				p.Geom = &model.Geom{W: w, D: d, H: size[2] * scale}
 			}
-			p.Geom = &model.Geom{W: w, D: d, H: size[2] * scale}
+			// Native declarations retain their fixed-thickness D2 slot, but
+			// share the same authored typography extraction as imported models.
 			source := shapes[p.ID]
 			color := resolveColor(source.GetFontColor())
 			if color == "" {

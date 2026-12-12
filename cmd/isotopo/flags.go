@@ -87,12 +87,12 @@ func usage() {
   isotopo setup --list
   isotopo doctor
   isotopo version
-  isotopo design [--state layout-state.json] [--width 960] [--reflow] <input.yaml|input.d2|-> <output-dir>
+  isotopo design [--state layout-state.json] [--width 960] [--reading-views] [--reflow] <input.yaml|input.d2|-> <output-dir>
   isotopo render [--layout dagre|elk] [--projection iso|top] [--readable] [--no-repair] [--report] <input.yaml|input.d2|-> <output-dir>
   isotopo snapshot [--no-repair] [--report] <input> <output-dir>
   isotopo capabilities
   isotopo appearance list
-  isotopo appearance apply --node ID --preset NAME [--output file] <source|project.isotopo.json>
+  isotopo appearance apply --node ID (--preset NAME | --assembly declaration.json) [--output file] <source|project.isotopo.json>
 
 input formats:
   .yaml / .json  manual iso composite (precise placement)

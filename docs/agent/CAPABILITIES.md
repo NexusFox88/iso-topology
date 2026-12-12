@@ -18,6 +18,12 @@ CLI: `isotopo design`; MCP: `iso_design`; Go: `DesignScene`. Default profile: `t
 
 Architecture-first design: purpose overview (960px), explanation (1280px), deployment (1600px plus more connector space), or explicit width. Purpose and display width persist in layout_state. Unthemed unsized structured box nodes use measured top information panels. Reports locate fragmentation, tall bodies, disproportionate information peers and thin composition. Measured content, bounded routed candidates, final display-size observations and explicit layout history. Preserve source and layout_state together; pass previous for stable edits, reflow for unlocked recomposition. Explicit author constraints remain authoritative. Inspect residual issues and actual SVG; bounded search is not a global-optimum guarantee.
 
+### node-appearance
+
+CLI: `isotopo appearance apply --assembly declaration.json --node ID`; MCP: `iso_node_appearance`; Go: `ApplyOpText`. Default profile: ``; layout state version: 1.
+
+Explicit opt-in appearances preserve ordinary defaults. Apply an embedded model or a bounded native assembly of box/cylinder/prism parts. Native proportions, fixed thickness, insets, rotation and repeated decorations rebuild locally on dimension edits; matte/soft materials, local surface shadows and measured surface/screen captions are supported. Native icons share caption occupancy. Structured face tables require ordinary shapes. Imported models remain authoritative and saved executable recipes remain inert. Preserve source and layout_state; inspect actual delivery width.
+
 ## Input formats
 
 The legacy `manual` layout category means authored composition, not a lack of automatic layout. YAML and JSON support container layouts and relative placement as well as explicit coordinates. The capability report version is separate from the CLI release version.

@@ -6,6 +6,8 @@ import (
 	"github.com/NexusFox88/iso-topology/internal/input"
 	"github.com/NexusFox88/iso-topology/meshasset"
 	"github.com/NexusFox88/iso-topology/yamledit"
+	"io"
+	"strings"
 )
 
 // Applying a prepared appearance is pure source editing: no generation, network
@@ -20,6 +22,29 @@ func applyAppearance(format string, src []byte, op EditOp) ([]byte, error) {
 	}
 	if _, err := input.Parse(src); err != nil {
 		return src, err
+	}
+	if raw := op.Fields["assembly"]; raw != "" {
+		if op.Fields["asset"] != "" {
+			return src, fmt.Errorf("choose assembly or asset")
+		}
+		var declaration meshasset.Assembly
+		decoder := json.NewDecoder(strings.NewReader(raw))
+		decoder.DisallowUnknownFields()
+		if err := decoder.Decode(&declaration); err != nil {
+			return src, fmt.Errorf("invalid assembly: %w", err)
+		}
+		var extra any
+		if decoder.Decode(&extra) != io.EOF {
+			return src, fmt.Errorf("assembly requires one JSON object")
+		}
+		out, err := yamledit.SetAssembly(string(src), op.ID, raw)
+		if err != nil {
+			return src, err
+		}
+		if _, err = input.Parse([]byte(out)); err != nil {
+			return src, fmt.Errorf("node assembly was not applied: %w", err)
+		}
+		return []byte(out), nil
 	}
 	assetID, encoded := "", ""
 	if raw := op.Fields["asset"]; raw != "" {

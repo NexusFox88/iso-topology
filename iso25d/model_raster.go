@@ -21,6 +21,27 @@ func RenderModel(o ConvertOpts) (string, error) { return renderModel(o, false) }
 func RenderModelPlan(o ConvertOpts) (string, error) { return renderModel(o, true) }
 
 func renderModel(o ConvertOpts, plan bool) (string, error) {
+	if !o.Model.IsNativeAssembly() {
+		return renderModelUncached(o, plan)
+	}
+	// The cache key includes actual geometry, not a caller-controlled asset hash.
+	// Concurrent misses may compute twice; immutable strings are published only
+	// after successful rendering and failures never replace earlier artifacts.
+	key, err := nativeRasterKey(o, plan)
+	if err != nil {
+		return "", err
+	}
+	if svg, ok := nativeRasters.get(key); ok {
+		return svg, nil
+	}
+	svg, err := renderModelUncached(o, plan)
+	if err == nil {
+		nativeRasters.put(key, svg)
+	}
+	return svg, err
+}
+
+func renderModelUncached(o ConvertOpts, plan bool) (string, error) {
 	surfaces, err := modelSurfaces(o, plan)
 	if err != nil {
 		return "", err
@@ -52,6 +73,10 @@ func renderModel(o ConvertOpts, plan bool) (string, error) {
 		view = [3]float64{0, 0, 1}
 	}
 	half := modelUnit([3]float64{light[0] + view[0], light[1] + view[1], light[2] + view[2]})
+	shadow, shadowErr := newAssemblyShadow(o, light)
+	if shadowErr != nil {
+		return "", shadowErr
+	}
 	for _, f := range surfaces {
 		var p [3][2]float64
 		var z [3]float64
@@ -98,7 +123,11 @@ func renderModel(o ConvertOpts, plan bool) (string, error) {
 				}
 				dz := a*z[0] + b*z[1] + c*z[2]
 				index := y*px + x
-				if dz <= depth[index] {
+				epsilon := 0.0
+				if o.Model.IsNativeAssembly() {
+					epsilon = 1e-8 * math.Max(w, math.Max(d, h))
+				}
+				if (epsilon == 0 && dz <= depth[index]) || (epsilon > 0 && dz < depth[index]-epsilon) {
 					continue
 				}
 				depth[index] = dz
@@ -114,11 +143,21 @@ func renderModel(o ConvertOpts, plan bool) (string, error) {
 					}
 				}
 				if !found {
-					rgba = modelShade(n, light, half, f.Material)
+					rgba = modelShadeHighlights(n, light, half, f.Material, !o.Model.IsNativeAssembly() || o.Model.AssemblyHighlightsEnabled())
 					if flat {
 						normals[next], colors[next] = n, rgba
 						next = (next + 1) % len(normals)
 						count = min(len(normals), count+1)
+					}
+				}
+				if shadow != nil {
+					point := [3]float64{}
+					for axis := range point {
+						point[axis] = a*f.World[0][axis] + b*f.World[1][axis] + c*f.World[2][axis]
+					}
+					shade := shadow.visibility(point, n)
+					if shade < 1 {
+						rgba = shadeModelShadow(rgba, shade)
 					}
 				}
 				img.SetNRGBA(x, y, rgba)
@@ -173,11 +212,18 @@ func modelSRGB(v float64) uint8 {
 // modelShade retains the same linear-light material calculation for flat and
 // smooth surfaces; renderModel only memoizes identical inputs within a face.
 func modelShade(n, light, half [3]float64, material meshasset.Material) color.NRGBA {
+	return modelShadeHighlights(n, light, half, material, true)
+}
+
+func modelShadeHighlights(n, light, half [3]float64, material meshasset.Material, highlights bool) color.NRGBA {
 	// Broad studio key and hemisphere fill in linear light. Metallic and
 	// roughness modulate a restrained highlight, not a fake outline/glow.
 	diffuse := .42 + .48*math.Max(0, modelDot(n, light)) + .10*math.Max(0, n[2])
 	rough := math.Max(.12, material.Roughness)
 	spec := math.Pow(math.Max(0, modelDot(n, half)), 2/(rough*rough)) * (.08 + .35*material.Metallic)
+	if !highlights {
+		spec = 0
+	}
 	rgba := color.NRGBA{A: 255}
 	channels := []*uint8{&rgba.R, &rgba.G, &rgba.B}
 	for k, ch := range channels {

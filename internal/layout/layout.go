@@ -38,7 +38,8 @@ func ApplyLayout(n *model.Node, canvas *model.Canvas) []model.Issue {
 	return applyLayout(n, canvas, false)
 }
 
-func applyLayout(n *model.Node, canvas *model.Canvas, modelAppearance bool) []model.Issue {
+func applyLayout(n *model.Node, canvas *model.Canvas, modelAppearance bool, nativeClearance ...bool) []model.Issue {
+	strict := len(nativeClearance) > 0 && nativeClearance[0]
 	if n == nil || n.Shape != "composite" {
 		return nil
 	}
@@ -57,7 +58,7 @@ func applyLayout(n *model.Node, canvas *model.Canvas, modelAppearance bool) []mo
 	if n.Layout != nil && n.Layout.Mode == "auto" {
 		for i, p := range n.Parts {
 			if p != nil && model.IsContainerShape(p.Shape) && len(p.Parts) > 0 {
-				solveContainer(p.Parts, p.Layout, p, cell, fmt.Sprintf("nodes.scene.parts[%d]", i), &issues, isoClearance, n.Connectors, modelAppearance)
+				solveContainer(p.Parts, p.Layout, p, cell, fmt.Sprintf("nodes.scene.parts[%d]", i), &issues, isoClearance, n.Connectors, modelAppearance, strict)
 				p.Layout = nil
 			}
 		}
@@ -66,7 +67,7 @@ func applyLayout(n *model.Node, canvas *model.Canvas, modelAppearance bool) []mo
 			connectors = scopeConnectors(n.Parts, n.Connectors)
 		}
 		if modelAppearance {
-			arrangeSeparatedGraph(n.Parts, connectors, n.Layout, cell, "nodes.scene", &issues)
+			arrangeSeparatedGraph(n.Parts, connectors, n.Layout, cell, "nodes.scene", &issues, strict)
 		} else {
 			arrangeScopedGraph(n.Parts, connectors, n.Layout, cell, "nodes.scene", &issues)
 		}
@@ -75,7 +76,7 @@ func applyLayout(n *model.Node, canvas *model.Canvas, modelAppearance bool) []mo
 		n.Layout = nil
 		return issues
 	}
-	solveContainer(n.Parts, n.Layout, nil, cell, "nodes.scene", &issues, isoClearance, n.Connectors, modelAppearance)
+	solveContainer(n.Parts, n.Layout, nil, cell, "nodes.scene", &issues, isoClearance, n.Connectors, modelAppearance, strict)
 	n.Layout = nil
 	return issues
 }
@@ -394,10 +395,11 @@ func resolveRank(ids []string, want []float64, fd map[string]float64, gapW float
 // first (depth-first) so their footprints are final before this level
 // arranges or places them. owner is the group that holds these parts
 // (nil at the composite root) — it is the auto-size target.
-func solveContainer(parts []*model.CompositePart, lay *model.Layout, owner *model.CompositePart, cell float64, path string, issues *[]model.Issue, isoClearance bool, connectors []*model.Connector, modelAppearance bool) {
+func solveContainer(parts []*model.CompositePart, lay *model.Layout, owner *model.CompositePart, cell float64, path string, issues *[]model.Issue, isoClearance bool, connectors []*model.Connector, modelAppearance bool, nativeClearance ...bool) {
+	strict := len(nativeClearance) > 0 && nativeClearance[0]
 	for i, p := range parts {
 		if p != nil && model.IsContainerShape(p.Shape) && len(p.Parts) > 0 {
-			solveContainer(p.Parts, p.Layout, p, cell, fmt.Sprintf("%s.parts[%d]", path, i), issues, isoClearance, connectors, modelAppearance)
+			solveContainer(p.Parts, p.Layout, p, cell, fmt.Sprintf("%s.parts[%d]", path, i), issues, isoClearance, connectors, modelAppearance, strict)
 			p.Layout = nil
 		}
 	}
@@ -410,7 +412,7 @@ func solveContainer(parts []*model.CompositePart, lay *model.Layout, owner *mode
 			}
 		}
 		if modelAppearance {
-			arrangeSeparatedGraph(parts, scoped, lay, cell, path, issues)
+			arrangeSeparatedGraph(parts, scoped, lay, cell, path, issues, strict)
 		} else {
 			arrangeScopedGraph(parts, scoped, lay, cell, path, issues)
 		}

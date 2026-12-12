@@ -1,9 +1,11 @@
 package editing
 
 import (
+	"bytes"
 	"context"
 	"encoding/json"
 	"fmt"
+	"io"
 
 	"github.com/NexusFox88/iso-topology/internal/d2input"
 	"github.com/NexusFox88/iso-topology/internal/input"
@@ -32,7 +34,25 @@ func applyD2Appearance(src []byte, op EditOp) ([]byte, error) {
 		return src, fmt.Errorf("node appearance requires an atomic solid")
 	}
 	raw := op.Fields["asset"]
-	if raw == "" {
+	if assembly := op.Fields["assembly"]; assembly != "" {
+		if raw != "" {
+			return src, fmt.Errorf("choose assembly or asset")
+		}
+		var a meshasset.Assembly
+		decoder := json.NewDecoder(bytes.NewBufferString(assembly))
+		decoder.DisallowUnknownFields()
+		if err := decoder.Decode(&a); err != nil {
+			return src, err
+		}
+		var extra any
+		if decoder.Decode(&extra) != io.EOF {
+			return src, fmt.Errorf("assembly requires one JSON object")
+		}
+		if meta.Nodes == nil {
+			meta.Nodes = map[string]model.Appearance{}
+		}
+		meta.Nodes[op.ID] = model.Appearance{Assembly: &a}
+	} else if raw == "" {
 		if _, exists := meta.Nodes[op.ID]; !exists {
 			return src, nil
 		}

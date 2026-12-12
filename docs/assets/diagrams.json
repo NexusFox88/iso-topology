@@ -560,5 +560,14 @@
       "docs/assets/data-ai-feedback.svg": "8490ca6fbda4d900759859cf1d74a58090cb0b4cb950d64b8db0b30233e74786"
     },
     "connectors": 20
+  },
+  {
+    "source": "development/visual-benchmarks/assembly/visual-vocabulary.yaml",
+    "source_sha256": "beaa7b96f276c4b0ee1c34e9c85b8146eca816bb66f9bac9aa41b22f9d531a88",
+    "files_sha256": {
+      "docs/assets/assembly-vocabulary.png": "8b949b2172e4cf91593cd8bbf8c756617ae802c3ef361007396c8f3b9fbab7c5",
+      "docs/assets/assembly-vocabulary.svg": "fa1b106f6d0dda6a7d03aee8bf29e5649178c6cedde7b66755d5f5e0830b98c6"
+    },
+    "connectors": 0
   }
 ]

@@ -104,7 +104,7 @@ func renderResolvedPlan(p *resolvedPlanScene, canvas *model.Canvas, hl *quality.
 			fill = "none"
 		}
 		if appearance := models[r.Id]; appearance != nil {
-			full, err := iso25d.RenderModelPlan(iso25d.ConvertOpts{Model: model.AppearanceMesh(appearance), Width: r.W, Depth: r.D, Height: r.H, Margin: 24})
+			full, err := iso25d.RenderModelPlan(iso25d.ConvertOpts{Model: model.AppearanceMeshAt(appearance, r.W, r.D, r.H), Width: r.W, Depth: r.D, Height: r.H, Margin: 24})
 			if err != nil {
 				failed = true
 				if errors != nil {

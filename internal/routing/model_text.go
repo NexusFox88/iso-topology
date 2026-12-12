@@ -2,6 +2,7 @@ package routing
 
 import (
 	"github.com/NexusFox88/iso-topology/internal/geometry"
+	"github.com/NexusFox88/iso-topology/iso25d"
 	"math"
 )
 
@@ -197,4 +198,70 @@ func ModelCaptionBodyHits(box geometry.ScreenRect, region geometry.ScreenRegion)
 		}
 	}
 	return false
+}
+
+// ModelCaptionMount chooses a broad horizontal mounting plane from the actual
+// submitted triangles. Small raised details do not displace the name. This is
+// only a proposed plane; ModelCaptionFits certifies its actual visible area.
+func ModelCaptionMount(body *iso25d.ProjectedBody) ([3]float64, bool) {
+	if body == nil || body.TopAnchor == nil {
+		return [3]float64{}, false
+	}
+	type plane struct{ x0, y0, x1, y1, z float64 }
+	var planes []plane
+	for _, t := range body.SurfaceTriangles {
+		if math.Abs(t[0][2]-t[1][2])+math.Abs(t[0][2]-t[2][2]) > 1e-7 {
+			continue
+		}
+		j := -1
+		for i, p := range planes {
+			if math.Abs(p.z-t[0][2]) < 1e-7 {
+				j = i
+				break
+			}
+		}
+		if j < 0 {
+			planes = append(planes, plane{math.Inf(1), math.Inf(1), math.Inf(-1), math.Inf(-1), t[0][2]})
+			j = len(planes) - 1
+		}
+		p := &planes[j]
+		for _, v := range t {
+			p.x0, p.y0, p.x1, p.y1 = math.Min(p.x0, v[0]), math.Min(p.y0, v[1]), math.Max(p.x1, v[0]), math.Max(p.y1, v[1])
+		}
+	}
+	best := 0.0
+	anchor := *body.TopAnchor
+	for _, p := range planes {
+		area := (p.x1 - p.x0) * (p.y1 - p.y0)
+		if area <= best {
+			continue
+		}
+		best, anchor = area, [3]float64{(p.x0 + p.x1) / 2, (p.y0 + p.y1) / 2, p.z}
+	}
+	return anchor, best > 0
+}
+
+// ModelCaptionFits requires one continuous horizontal mounting surface and
+// excludes raised attachments. Testing the whole body silhouette would let a
+// label span a hole or bridge different levels of a compound node.
+func ModelCaptionFits(body *iso25d.ProjectedBody, z float64, box geometry.ScreenRect) bool {
+	if body == nil {
+		return false
+	}
+	var plane, raised geometry.ScreenRegion
+	for _, t := range body.SurfaceTriangles {
+		poly := make([][2]float64, 3)
+		onPlane, above := true, false
+		for i, v := range t {
+			poly[i][0], poly[i][1] = geometry.ProjectIso(v[0], v[1], v[2])
+			onPlane = onPlane && math.Abs(v[2]-z) < 1e-7
+			above = above || v[2] > z+1e-7
+		}
+		if onPlane {
+			plane = append(plane, poly)
+		} else if above {
+			raised = append(raised, poly)
+		}
+	}
+	return geometry.TrianglesCoverRect(plane, box) && !ModelCaptionBodyHits(box, raised)
 }

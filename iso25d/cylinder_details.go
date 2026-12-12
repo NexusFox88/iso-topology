@@ -51,7 +51,7 @@ func emitCylinderWallDetails(sb *strings.Builder, name string, cx, cy, rx, ry, h
 			} else {
 				// Sample the four rounded corners in surface units. Radius
 				// is a fraction of the smaller physical dimension, as on boxes.
-				r := d.Radius * math.Min(w*rx*math.Pi/2, h*height)
+				r := detailRadius(d, w*rx*math.Pi/2, h*height)
 				ru, rv := r/(rx*math.Pi/2), r/height
 				corners := [][3]float64{{x + w - ru, y + rv, -math.Pi / 2}, {x + w - ru, y + h - rv, 0}, {x + ru, y + h - rv, math.Pi / 2}, {x + ru, y + rv, math.Pi}}
 				// Curved horizontal edges are sampled in surface space.
@@ -92,10 +92,7 @@ func emitCylinderWallDetails(sb *strings.Builder, name string, cx, cy, rx, ry, h
 		}
 		switch d.Kind {
 		case "slots":
-			n := d.Count
-			if n == 0 {
-				n = 3
-			}
+			n := detailSlotCount(d, d.H*height)
 			h := d.H / float64(2*n-1)
 			for j := 0; j < n; j++ {
 				emit(d.X, d.Y+2*float64(j)*h, d.W, h, false, false)

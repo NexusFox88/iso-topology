@@ -133,6 +133,9 @@ func RenderCompositeWithVisibility(n *model.Node, theme *model.Theme, canvas *mo
 			labelBg = labelText.BoxBg
 			labelBorder = labelText.BoxBorder
 			labelColor = labelText.Color
+			if labelColor == "" && p.Appearance != nil && p.Appearance.Assembly != nil {
+				labelColor = "#24313D"
+			}
 			labelFamily = labelText.Family
 			if p.Appearance != nil && labelFamily == "" {
 				labelFamily = "Source Sans Pro"
@@ -193,7 +196,7 @@ func RenderCompositeWithVisibility(n *model.Node, theme *model.Theme, canvas *mo
 		// label-only sub-parts retain their non-solid geometry.
 		w, d, h := iso25d.ShapeDimensions(shape, opts)
 		var body *iso25d.ProjectedBody
-		if len(n.Connectors) > 0 && infoID != "" {
+		if (len(n.Connectors) > 0 || p.Appearance != nil && p.Appearance.Assembly != nil) && infoID != "" {
 			resolvedBody := iso25d.ShapeBody(shape, opts)
 			body = &resolvedBody
 		}
@@ -235,9 +238,17 @@ func RenderCompositeWithVisibility(n *model.Node, theme *model.Theme, canvas *mo
 			protection.ModelPrecise = true
 		}
 	}
+	protection.SurfaceLabels = map[string]bool{}
+	protection.Icons = map[string]string{}
+	for _, p := range flat {
+		if p.Appearance != nil && p.Appearance.Assembly != nil {
+			protection.SurfaceLabels[p.ID] = p.Appearance.Assembly.Label == "surface"
+			protection.Icons[p.ID] = p.Icon
+		}
+	}
 	var labelProtection *routing.ScreenLabelProtection
 	for _, p := range infos {
-		if p.ScreenLabel != "" {
+		if p.ScreenLabel != "" || protection.Icons[p.Id] != "" {
 			labelProtection = &protection
 			break
 		}

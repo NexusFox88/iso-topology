@@ -13,6 +13,8 @@ import (
 // optional compaction pass. Unmeasured text prevents compaction; its estimated
 // rectangle is not a safe claim about what the browser will paint.
 type ScreenLabelProtection struct {
+	Icons          map[string]string // native identity icons share the measured caption
+	SurfaceLabels  map[string]bool   // explicit native surface-label preference
 	ModelPrecise   bool
 	ModelUncertain bool
 	ModelStrokes   []ConnectorTextStroke

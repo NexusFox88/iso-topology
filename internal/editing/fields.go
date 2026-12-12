@@ -34,6 +34,16 @@ func fieldsWithDocument(format string, src []byte, kind, id string, ci int, reso
 		subtree = yamledit.FindNodeMap(root, id)
 		shape, _ := subtree["shape"].(string) // nil subtree → "" → face schema; guarded below
 		fields = NodeSchema(shape)
+		if appearance, ok := subtree["appearance"].(map[string]interface{}); ok && appearance["assembly"] != nil {
+			fields = append(fields, sect("ShapeSize", "Assembly material",
+				Field{Path: "appearance.assembly.label", Label: "Name placement", Type: "choice", Options: []string{"", "screen", "surface"}, Empty: "screen"},
+				Field{Path: "appearance.assembly.highlights", Label: "Edge highlights", Type: "choice", Options: []string{"", "true", "false"}, Empty: "true"},
+				Field{Path: "appearance.assembly.shadow", Label: "Surface shadows", Type: "choice", Options: []string{"", "true", "false"}, Empty: "true"},
+				Field{Path: "appearance.assembly.finish", Label: "Finish", Type: "choice", Options: []string{"", "matte", "soft"}, Empty: "matte"},
+				Field{Path: "appearance.assembly.color", Label: "Body", Type: "color", Inline: true},
+				Field{Path: "appearance.assembly.accent", Label: "Accent", Type: "color", Inline: true},
+			)...)
+		}
 	case "edge":
 		conns := yamledit.FindConnectors(root)
 		if ci >= 0 && ci < len(conns) {

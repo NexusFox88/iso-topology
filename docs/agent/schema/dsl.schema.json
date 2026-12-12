@@ -143,17 +143,192 @@
         "properties": {
           "appearance": {
             "additionalProperties": false,
-            "description": "Optional node model; semantic shape, labels and connections remain independent.",
+            "description": "Explicit node appearance: an embedded model asset or bounded native parametric assembly. Node semantics, labels and connections remain independent.",
+            "oneOf": [
+              {
+                "not": {
+                  "required": [
+                    "assembly"
+                  ]
+                },
+                "properties": {
+                  "asset": {
+                    "pattern": "^sha256:[0-9a-f]{64}$"
+                  }
+                },
+                "required": [
+                  "asset"
+                ]
+              },
+              {
+                "properties": {
+                  "asset": {
+                    "const": ""
+                  }
+                },
+                "required": [
+                  "assembly"
+                ]
+              }
+            ],
             "properties": {
+              "assembly": {
+                "additionalProperties": false,
+                "properties": {
+                  "accent": {
+                    "pattern": "^#[0-9a-fA-F]{6}$",
+                    "type": "string"
+                  },
+                  "color": {
+                    "pattern": "^#[0-9a-fA-F]{6}$",
+                    "type": "string"
+                  },
+                  "finish": {
+                    "enum": [
+                      "matte",
+                      "soft"
+                    ]
+                  },
+                  "highlights": {
+                    "type": "boolean"
+                  },
+                  "label": {
+                    "enum": [
+                      "screen",
+                      "surface"
+                    ]
+                  },
+                  "parts": {
+                    "items": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "align": {
+                          "items": {
+                            "maximum": 1,
+                            "minimum": 0,
+                            "type": "number"
+                          },
+                          "maxItems": 3,
+                          "minItems": 3,
+                          "type": "array"
+                        },
+                        "bevel": {
+                          "minimum": 0,
+                          "type": "number"
+                        },
+                        "color": {
+                          "pattern": "^#[0-9a-fA-F]{6}$",
+                          "type": "string"
+                        },
+                        "fixed": {
+                          "items": {
+                            "minimum": 0,
+                            "type": "number"
+                          },
+                          "maxItems": 3,
+                          "minItems": 3,
+                          "type": "array"
+                        },
+                        "id": {
+                          "minLength": 1,
+                          "type": "string"
+                        },
+                        "inset": {
+                          "items": {
+                            "minimum": 0,
+                            "type": "number"
+                          },
+                          "maxItems": 3,
+                          "minItems": 3,
+                          "type": "array"
+                        },
+                        "material": {
+                          "enum": [
+                            "body",
+                            "accent",
+                            "inset",
+                            "metal"
+                          ]
+                        },
+                        "parent": {
+                          "type": "string"
+                        },
+                        "repeat": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "axis": {
+                              "enum": [
+                                "x",
+                                "y",
+                                "z"
+                              ]
+                            },
+                            "count": {
+                              "maximum": 16,
+                              "minimum": 1,
+                              "type": "integer"
+                            },
+                            "gap": {
+                              "minimum": 0,
+                              "type": "number"
+                            }
+                          },
+                          "required": [
+                            "axis",
+                            "count"
+                          ],
+                          "type": "object"
+                        },
+                        "rotate": {
+                          "maximum": 360,
+                          "minimum": -360,
+                          "type": "number"
+                        },
+                        "shape": {
+                          "enum": [
+                            "box",
+                            "cylinder",
+                            "prism"
+                          ]
+                        },
+                        "sides": {
+                          "maximum": 12,
+                          "minimum": 3,
+                          "type": "integer"
+                        },
+                        "size": {
+                          "items": {
+                            "maximum": 1,
+                            "minimum": 0,
+                            "type": "number"
+                          },
+                          "maxItems": 3,
+                          "minItems": 3,
+                          "type": "array"
+                        }
+                      },
+                      "required": [
+                        "id"
+                      ],
+                      "type": "object"
+                    },
+                    "maxItems": 32,
+                    "minItems": 1,
+                    "type": "array"
+                  },
+                  "shadow": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "parts"
+                ],
+                "type": "object"
+              },
               "asset": {
-                "description": "Reference to an embedded document asset.",
-                "pattern": "^sha256:[0-9a-f]{64}$",
                 "type": "string"
               }
             },
-            "required": [
-              "asset"
-            ],
             "type": "object"
           },
           "connectors": {
@@ -382,17 +557,192 @@
               "properties": {
                 "appearance": {
                   "additionalProperties": false,
-                  "description": "Optional node model; semantic shape, labels and connections remain independent.",
+                  "description": "Explicit node appearance: an embedded model asset or bounded native parametric assembly. Node semantics, labels and connections remain independent.",
+                  "oneOf": [
+                    {
+                      "not": {
+                        "required": [
+                          "assembly"
+                        ]
+                      },
+                      "properties": {
+                        "asset": {
+                          "pattern": "^sha256:[0-9a-f]{64}$"
+                        }
+                      },
+                      "required": [
+                        "asset"
+                      ]
+                    },
+                    {
+                      "properties": {
+                        "asset": {
+                          "const": ""
+                        }
+                      },
+                      "required": [
+                        "assembly"
+                      ]
+                    }
+                  ],
                   "properties": {
+                    "assembly": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "accent": {
+                          "pattern": "^#[0-9a-fA-F]{6}$",
+                          "type": "string"
+                        },
+                        "color": {
+                          "pattern": "^#[0-9a-fA-F]{6}$",
+                          "type": "string"
+                        },
+                        "finish": {
+                          "enum": [
+                            "matte",
+                            "soft"
+                          ]
+                        },
+                        "highlights": {
+                          "type": "boolean"
+                        },
+                        "label": {
+                          "enum": [
+                            "screen",
+                            "surface"
+                          ]
+                        },
+                        "parts": {
+                          "items": {
+                            "additionalProperties": false,
+                            "properties": {
+                              "align": {
+                                "items": {
+                                  "maximum": 1,
+                                  "minimum": 0,
+                                  "type": "number"
+                                },
+                                "maxItems": 3,
+                                "minItems": 3,
+                                "type": "array"
+                              },
+                              "bevel": {
+                                "minimum": 0,
+                                "type": "number"
+                              },
+                              "color": {
+                                "pattern": "^#[0-9a-fA-F]{6}$",
+                                "type": "string"
+                              },
+                              "fixed": {
+                                "items": {
+                                  "minimum": 0,
+                                  "type": "number"
+                                },
+                                "maxItems": 3,
+                                "minItems": 3,
+                                "type": "array"
+                              },
+                              "id": {
+                                "minLength": 1,
+                                "type": "string"
+                              },
+                              "inset": {
+                                "items": {
+                                  "minimum": 0,
+                                  "type": "number"
+                                },
+                                "maxItems": 3,
+                                "minItems": 3,
+                                "type": "array"
+                              },
+                              "material": {
+                                "enum": [
+                                  "body",
+                                  "accent",
+                                  "inset",
+                                  "metal"
+                                ]
+                              },
+                              "parent": {
+                                "type": "string"
+                              },
+                              "repeat": {
+                                "additionalProperties": false,
+                                "properties": {
+                                  "axis": {
+                                    "enum": [
+                                      "x",
+                                      "y",
+                                      "z"
+                                    ]
+                                  },
+                                  "count": {
+                                    "maximum": 16,
+                                    "minimum": 1,
+                                    "type": "integer"
+                                  },
+                                  "gap": {
+                                    "minimum": 0,
+                                    "type": "number"
+                                  }
+                                },
+                                "required": [
+                                  "axis",
+                                  "count"
+                                ],
+                                "type": "object"
+                              },
+                              "rotate": {
+                                "maximum": 360,
+                                "minimum": -360,
+                                "type": "number"
+                              },
+                              "shape": {
+                                "enum": [
+                                  "box",
+                                  "cylinder",
+                                  "prism"
+                                ]
+                              },
+                              "sides": {
+                                "maximum": 12,
+                                "minimum": 3,
+                                "type": "integer"
+                              },
+                              "size": {
+                                "items": {
+                                  "maximum": 1,
+                                  "minimum": 0,
+                                  "type": "number"
+                                },
+                                "maxItems": 3,
+                                "minItems": 3,
+                                "type": "array"
+                              }
+                            },
+                            "required": [
+                              "id"
+                            ],
+                            "type": "object"
+                          },
+                          "maxItems": 32,
+                          "minItems": 1,
+                          "type": "array"
+                        },
+                        "shadow": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "parts"
+                      ],
+                      "type": "object"
+                    },
                     "asset": {
-                      "description": "Reference to an embedded document asset.",
-                      "pattern": "^sha256:[0-9a-f]{64}$",
                       "type": "string"
                     }
                   },
-                  "required": [
-                    "asset"
-                  ],
                   "type": "object"
                 },
                 "content": {
@@ -700,8 +1050,18 @@
                                   ],
                                   "type": "string"
                                 },
+                                "minSpacing": {
+                                  "description": "Slots only: reduce decorative count to preserve this gap in face-local world units; one slot is the minimum.",
+                                  "minimum": 0,
+                                  "type": "number"
+                                },
                                 "radius": {
                                   "maximum": 0.5,
+                                  "minimum": 0,
+                                  "type": "number"
+                                },
+                                "radiusLimit": {
+                                  "description": "Optional radius cap in face-local world units.",
                                   "minimum": 0,
                                   "type": "number"
                                 },
@@ -857,8 +1217,18 @@
                             ],
                             "type": "string"
                           },
+                          "minSpacing": {
+                            "description": "Slots only: reduce decorative count to preserve this gap in face-local world units; one slot is the minimum.",
+                            "minimum": 0,
+                            "type": "number"
+                          },
                           "radius": {
                             "maximum": 0.5,
+                            "minimum": 0,
+                            "type": "number"
+                          },
+                          "radiusLimit": {
+                            "description": "Optional radius cap in face-local world units.",
                             "minimum": 0,
                             "type": "number"
                           },
@@ -1026,8 +1396,18 @@
                             ],
                             "type": "string"
                           },
+                          "minSpacing": {
+                            "description": "Slots only: reduce decorative count to preserve this gap in face-local world units; one slot is the minimum.",
+                            "minimum": 0,
+                            "type": "number"
+                          },
                           "radius": {
                             "maximum": 0.5,
+                            "minimum": 0,
+                            "type": "number"
+                          },
+                          "radiusLimit": {
+                            "description": "Optional radius cap in face-local world units.",
                             "minimum": 0,
                             "type": "number"
                           },
@@ -1153,8 +1533,18 @@
                             ],
                             "type": "string"
                           },
+                          "minSpacing": {
+                            "description": "Slots only: reduce decorative count to preserve this gap in face-local world units; one slot is the minimum.",
+                            "minimum": 0,
+                            "type": "number"
+                          },
                           "radius": {
                             "maximum": 0.5,
+                            "minimum": 0,
+                            "type": "number"
+                          },
+                          "radiusLimit": {
+                            "description": "Optional radius cap in face-local world units.",
                             "minimum": 0,
                             "type": "number"
                           },
@@ -1280,8 +1670,18 @@
                             ],
                             "type": "string"
                           },
+                          "minSpacing": {
+                            "description": "Slots only: reduce decorative count to preserve this gap in face-local world units; one slot is the minimum.",
+                            "minimum": 0,
+                            "type": "number"
+                          },
                           "radius": {
                             "maximum": 0.5,
+                            "minimum": 0,
+                            "type": "number"
+                          },
+                          "radiusLimit": {
+                            "description": "Optional radius cap in face-local world units.",
                             "minimum": 0,
                             "type": "number"
                           },

@@ -2,6 +2,7 @@ package style
 
 import (
 	"fmt"
+	"github.com/NexusFox88/iso-topology/meshasset"
 	"strings"
 
 	model "github.com/NexusFox88/iso-topology/internal/model"
@@ -245,7 +246,17 @@ func Flatten(n *model.Node, theme *model.Theme) (string, iso25d.ConvertOpts) {
 	}
 
 	if n.Appearance != nil {
-		o.Model = model.AppearanceMesh(n.Appearance)
+		if n.Appearance.Assembly != nil {
+			dims := meshasset.AssemblyDimensions(o.Width, o.Depth, o.Height)
+			o.Width, o.Depth, o.Height = dims[0], dims[1], dims[2]
+		}
+		o.Model = model.AppearanceMeshAt(n.Appearance, o.Width, o.Depth, o.Height)
+		if n.Appearance.Assembly != nil {
+			// Native assembly materials are its sole body producer. Inherited
+			// box face decorations are not painted by RenderModel and must not
+			// masquerade as unknown obstacles that disable text refinement.
+			o = iso25d.ConvertOpts{Width: o.Width, Depth: o.Depth, Height: o.Height, Margin: o.Margin, Model: o.Model}
+		}
 		return "model", o
 	}
 	return n.Shape, o

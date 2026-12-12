@@ -6,7 +6,8 @@
     {"Name": "WZ", "Type": "float64", "Tag": "json:\"wz\"", "Anonymous": false}
   ],
   "Appearance": [
-    {"Name": "Asset", "Type": "string", "Tag": "yaml:\"asset\" json:\"asset\"", "Anonymous": false}
+    {"Name": "Asset", "Type": "string", "Tag": "yaml:\"asset\" json:\"asset\"", "Anonymous": false},
+    {"Name": "Assembly", "Type": "*meshasset.Assembly", "Tag": "yaml:\"assembly,omitempty\" json:\"assembly,omitempty\"", "Anonymous": false}
   ],
   "Annotation": [
     {"Name": "Anchor", "Type": "string", "Tag": "yaml:\"anchor\" json:\"anchor\"", "Anonymous": false},
@@ -376,7 +377,9 @@
     {"Name": "Stroke", "Type": "string", "Tag": "yaml:\"stroke,omitempty\" json:\"stroke,omitempty\"", "Anonymous": false},
     {"Name": "StrokeWidth", "Type": "float64", "Tag": "yaml:\"strokeWidth,omitempty\" json:\"strokeWidth,omitempty\"", "Anonymous": false},
     {"Name": "Radius", "Type": "float64", "Tag": "yaml:\"radius,omitempty\" json:\"radius,omitempty\"", "Anonymous": false},
-    {"Name": "Count", "Type": "int", "Tag": "yaml:\"count,omitempty\" json:\"count,omitempty\"", "Anonymous": false}
+    {"Name": "Count", "Type": "int", "Tag": "yaml:\"count,omitempty\" json:\"count,omitempty\"", "Anonymous": false},
+    {"Name": "RadiusLimit", "Type": "*float64", "Tag": "yaml:\"radiusLimit,omitempty\" json:\"radiusLimit,omitempty\"", "Anonymous": false},
+    {"Name": "MinSpacing", "Type": "*float64", "Tag": "yaml:\"minSpacing,omitempty\" json:\"minSpacing,omitempty\"", "Anonymous": false}
   ],
   "FaceStyle": [
     {"Name": "Fill", "Type": "*FillSpec", "Tag": "yaml:\"fill,omitempty\" json:\"fill,omitempty\"", "Anonymous": false},
@@ -838,5 +841,24 @@
     {"Name": "Format", "Type": "string", "Tag": "json:\"format,omitempty\"", "Anonymous": false},
     {"Name": "Source", "Type": "string", "Tag": "json:\"source\"", "Anonymous": false},
     {"Name": "State", "Type": "LayoutState", "Tag": "json:\"layout_state\"", "Anonymous": false}
+  ],
+  "ReadingBundle": [
+    {"Name": "Version", "Type": "int", "Tag": "json:\"version\"", "Anonymous": false},
+    {"Name": "Width", "Type": "float64", "Tag": "json:\"width\"", "Anonymous": false},
+    {"Name": "ModelSHA256", "Type": "string", "Tag": "json:\"model_sha256\"", "Anonymous": false},
+    {"Name": "Complete", "Type": "bool", "Tag": "json:\"complete\"", "Anonymous": false},
+    {"Name": "Views", "Type": "[]ReadingView", "Tag": "json:\"views\"", "Anonymous": false},
+    {"Name": "Nodes", "Type": "map[string][]string", "Tag": "json:\"node_coverage\"", "Anonymous": false},
+    {"Name": "Edges", "Type": "map[int][]string", "Tag": "json:\"edge_coverage\"", "Anonymous": false},
+    {"Name": "UncoveredNodes", "Type": "[]string", "Tag": "json:\"uncovered_nodes,omitempty\"", "Anonymous": false},
+    {"Name": "UncoveredEdges", "Type": "[]int", "Tag": "json:\"uncovered_edges,omitempty\"", "Anonymous": false},
+    {"Name": "Limitations", "Type": "[]string", "Tag": "json:\"limitations,omitempty\"", "Anonymous": false}
+  ],
+  "ReadingView": [
+    {"Name": "ID", "Type": "string", "Tag": "json:\"id\"", "Anonymous": false},
+    {"Name": "Nodes", "Type": "[]string", "Tag": "json:\"nodes\"", "Anonymous": false},
+    {"Name": "Edges", "Type": "[]int", "Tag": "json:\"edges\"", "Anonymous": false},
+    {"Name": "SVG", "Type": "string", "Tag": "json:\"-\"", "Anonymous": false},
+    {"Name": "Report", "Type": "RenderReport", "Tag": "json:\"report\"", "Anonymous": false}
   ]
 }
