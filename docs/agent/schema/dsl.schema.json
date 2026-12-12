@@ -700,8 +700,18 @@
                                   ],
                                   "type": "string"
                                 },
+                                "minSpacing": {
+                                  "description": "Slots only: reduce decorative count to preserve this gap in face-local world units; one slot is the minimum.",
+                                  "minimum": 0,
+                                  "type": "number"
+                                },
                                 "radius": {
                                   "maximum": 0.5,
+                                  "minimum": 0,
+                                  "type": "number"
+                                },
+                                "radiusLimit": {
+                                  "description": "Optional radius cap in face-local world units.",
                                   "minimum": 0,
                                   "type": "number"
                                 },
@@ -857,8 +867,18 @@
                             ],
                             "type": "string"
                           },
+                          "minSpacing": {
+                            "description": "Slots only: reduce decorative count to preserve this gap in face-local world units; one slot is the minimum.",
+                            "minimum": 0,
+                            "type": "number"
+                          },
                           "radius": {
                             "maximum": 0.5,
+                            "minimum": 0,
+                            "type": "number"
+                          },
+                          "radiusLimit": {
+                            "description": "Optional radius cap in face-local world units.",
                             "minimum": 0,
                             "type": "number"
                           },
@@ -1026,8 +1046,18 @@
                             ],
                             "type": "string"
                           },
+                          "minSpacing": {
+                            "description": "Slots only: reduce decorative count to preserve this gap in face-local world units; one slot is the minimum.",
+                            "minimum": 0,
+                            "type": "number"
+                          },
                           "radius": {
                             "maximum": 0.5,
+                            "minimum": 0,
+                            "type": "number"
+                          },
+                          "radiusLimit": {
+                            "description": "Optional radius cap in face-local world units.",
                             "minimum": 0,
                             "type": "number"
                           },
@@ -1153,8 +1183,18 @@
                             ],
                             "type": "string"
                           },
+                          "minSpacing": {
+                            "description": "Slots only: reduce decorative count to preserve this gap in face-local world units; one slot is the minimum.",
+                            "minimum": 0,
+                            "type": "number"
+                          },
                           "radius": {
                             "maximum": 0.5,
+                            "minimum": 0,
+                            "type": "number"
+                          },
+                          "radiusLimit": {
+                            "description": "Optional radius cap in face-local world units.",
                             "minimum": 0,
                             "type": "number"
                           },
@@ -1280,8 +1320,18 @@
                             ],
                             "type": "string"
                           },
+                          "minSpacing": {
+                            "description": "Slots only: reduce decorative count to preserve this gap in face-local world units; one slot is the minimum.",
+                            "minimum": 0,
+                            "type": "number"
+                          },
                           "radius": {
                             "maximum": 0.5,
+                            "minimum": 0,
+                            "type": "number"
+                          },
+                          "radiusLimit": {
+                            "description": "Optional radius cap in face-local world units.",
                             "minimum": 0,
                             "type": "number"
                           },

@@ -596,6 +596,8 @@ func faceStylesSchema() map[string]any {
 			"fill": map[string]any{"type": "string"}, "stroke": map[string]any{"type": "string"},
 			"strokeWidth": map[string]any{"type": "number", "minimum": 0},
 			"radius":      map[string]any{"type": "number", "minimum": 0, "maximum": .5},
+			"radiusLimit": map[string]any{"type": "number", "minimum": 0, "description": "Optional radius cap in face-local world units."},
+			"minSpacing":  map[string]any{"type": "number", "minimum": 0, "description": "Slots only: reduce decorative count to preserve this gap in face-local world units; one slot is the minimum."},
 			"count":       map[string]any{"type": "integer", "minimum": 0, "maximum": 32},
 		},
 		"description": "Procedural face decoration. x+w and y+h must not exceed 1. Clipped to the actual face; does not change geometry or ports. Count defaults to 3 for slots. Zero strokeWidth uses 1; omit stroke to disable it.",

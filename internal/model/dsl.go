@@ -458,6 +458,9 @@ type FaceDetail struct {
 	StrokeWidth float64 `yaml:"strokeWidth,omitempty" json:"strokeWidth,omitempty"`
 	Radius      float64 `yaml:"radius,omitempty" json:"radius,omitempty"`
 	Count       int     `yaml:"count,omitempty" json:"count,omitempty"`
+	// Optional physical limits keep decoration proportions stable on resize.
+	RadiusLimit *float64 `yaml:"radiusLimit,omitempty" json:"radiusLimit,omitempty"`
+	MinSpacing  *float64 `yaml:"minSpacing,omitempty" json:"minSpacing,omitempty"`
 }
 
 type FillSpec struct {

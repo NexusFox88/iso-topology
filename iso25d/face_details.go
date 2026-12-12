@@ -10,16 +10,25 @@ import (
 // coordinates. Fill and stroke are explicit; count is bounded to keep repeated
 // slots cheap. Decorations never create hit targets or change node geometry.
 type FaceDetail struct {
-	Kind                string
-	X, Y, W, H          float64
-	Fill, Stroke        string
-	StrokeWidth, Radius float64
-	Count               int
+	RadiusLimit, MinSpacing *float64
+	Kind                    string
+	X, Y, W, H              float64
+	Fill, Stroke            string
+	StrokeWidth, Radius     float64
+	Count                   int
 }
 
 // FaceDetailError is the shared contract for renderer and diagnostic callers.
 // Invalid details are omitted by rendering and identified by validation.
 func FaceDetailError(d FaceDetail) string {
+	for _, limit := range []*float64{d.RadiusLimit, d.MinSpacing} {
+		if limit != nil && (math.IsNaN(*limit) || math.IsInf(*limit, 0) || *limit < 0) {
+			return "radiusLimit and minSpacing must be finite and non-negative"
+		}
+	}
+	if d.MinSpacing != nil && d.Kind != "slots" {
+		return "minSpacing is only supported for decorative slots"
+	}
 	switch d.Kind {
 	case "inset", "divider", "slots", "indicator":
 	default:
@@ -66,19 +75,16 @@ func emitFaceDetails(sb *strings.Builder, name, clipPath string, frame [6]float6
 		attrs := fmt.Sprintf(` data-detail="%s" data-detail-index="%d" fill="%s" stroke="%s" stroke-width="%.2f"`, d.Kind, i, escapeAttr(fill), escapeAttr(stroke), sw)
 		switch d.Kind {
 		case "inset":
-			fmt.Fprintf(&content, `<rect x="%.2f" y="%.2f" width="%.2f" height="%.2f" rx="%.2f"%s/>`, x, y, w, h, d.Radius*math.Min(w, h), attrs)
+			fmt.Fprintf(&content, `<rect x="%.2f" y="%.2f" width="%.2f" height="%.2f" rx="%.2f"%s/>`, x, y, w, h, detailRadius(d, w, h), attrs)
 		case "divider":
 			fmt.Fprintf(&content, `<path d="M %.2f %.2f L %.2f %.2f"%s/>`, x, y+h/2, x+w, y+h/2, attrs)
 		case "indicator":
 			fmt.Fprintf(&content, `<ellipse cx="%.2f" cy="%.2f" rx="%.2f" ry="%.2f"%s/>`, x+w/2, y+h/2, w/2, h/2, attrs)
 		case "slots":
-			n := d.Count
-			if n == 0 {
-				n = 3
-			}
+			n := detailSlotCount(d, h)
 			slotH := h / float64(2*n-1)
 			for j := 0; j < n; j++ {
-				fmt.Fprintf(&content, `<rect x="%.2f" y="%.2f" width="%.2f" height="%.2f" rx="%.2f"%s/>`, x, y+2*float64(j)*slotH, w, slotH, d.Radius*math.Min(w, slotH), attrs)
+				fmt.Fprintf(&content, `<rect x="%.2f" y="%.2f" width="%.2f" height="%.2f" rx="%.2f"%s/>`, x, y+2*float64(j)*slotH, w, slotH, detailRadius(d, w, slotH), attrs)
 			}
 		}
 	}
@@ -112,4 +118,30 @@ func boxDetailFrame(name string, w, d, ox, oy float64) [6]float64 {
 	default:
 		return [6]float64{cos30, sin30, -cos30, sin30, ox, oy}
 	}
+}
+
+// Limits are measured in face-local world units, not SVG/CSS pixels. The
+// legacy normalized path is unchanged when no explicit limit is supplied.
+func detailRadius(d FaceDetail, w, h float64) float64 {
+	r := d.Radius * math.Min(w, h)
+	if d.RadiusLimit != nil {
+		r = math.Min(r, *d.RadiusLimit)
+	}
+	return r
+}
+
+// Count is the maximum decorative repetition when minSpacing is enabled.
+// The height of a slot and the gap between slots are equal. Reduce only
+// decorative repetitions; never create or remove architectural objects.
+func detailSlotCount(d FaceDetail, height float64) int {
+	n := d.Count
+	if n == 0 {
+		n = 3
+	}
+	if d.MinSpacing != nil && *d.MinSpacing > 0 {
+		for n > 1 && height/float64(2*n-1) < *d.MinSpacing {
+			n--
+		}
+	}
+	return n
 }

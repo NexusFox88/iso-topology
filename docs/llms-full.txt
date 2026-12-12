@@ -10397,6 +10397,39 @@ theme. Rarely needed — usually you want some inheritance.
 - `isotopo capabilities | jq '.style_keys'` — programmatic source of
   truth for every field name listed above
 
+
+### Resize-stable surface details
+
+Surface components can opt into two physical limits without changing the
+node's body, ports or architecture. `radiusLimit` caps the normalized corner
+radius in face-local world units. `minSpacing` applies only to `slots`: it
+reduces decorative repetitions when the surface becomes too small for the
+requested spacing. `count` becomes the maximum repetition count in this mode;
+a single slot remains when no inter-slot gap fits. These are decorative marks,
+not a representation of replica counts, service ports or runtime state.
+
+```yaml
+style:
+  faces:
+    right:
+      details:
+        - kind: slots
+          x: 0.1
+          y: 0.1
+          w: 0.8
+          h: 0.8
+          count: 8
+          radius: 0.5
+          radiusLimit: 2
+          minSpacing: 4
+          fill: "#687B86"
+```
+
+The limits use the same face-local dimensions on planar and curved surfaces;
+they are not CSS pixels or a promise of readability at a particular zoom.
+Omitting both fields preserves the previous normalized rendering. The face
+clip remains authoritative, including rounded corners and curved cylinder walls.
+
 ---
 
 ## YAML and JSON
