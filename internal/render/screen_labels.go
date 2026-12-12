@@ -9,8 +9,10 @@ import (
 	"github.com/NexusFox88/iso-topology/internal/geometry"
 	"github.com/NexusFox88/iso-topology/internal/routing"
 	"github.com/NexusFox88/iso-topology/internal/scene"
+	"github.com/NexusFox88/iso-topology/internal/style"
 	"github.com/NexusFox88/iso-topology/internal/svgdoc"
 	"github.com/NexusFox88/iso-topology/internal/typography"
+	"github.com/NexusFox88/iso-topology/iso25d"
 	"github.com/NexusFox88/iso-topology/textmetrics"
 )
 
@@ -31,7 +33,7 @@ func injectScreenLabelsProtected(svg string, infos []scene.PartInfo, extraObstac
 	project := geometry.ProjectIso
 	any := false
 	for _, p := range infos {
-		if p.ScreenLabel != "" {
+		if p.ScreenLabel != "" || protection.Icons[p.Id] != "" {
 			any = true
 			break
 		}
@@ -70,8 +72,9 @@ func injectScreenLabelsProtected(svg string, infos []scene.PartInfo, extraObstac
 		}
 	}
 	var placements []routing.ScreenLabelPlacement
+	surfaceLabels := map[int]bool{}
 	for i, p := range infos {
-		if p.ScreenLabel == "" {
+		if p.ScreenLabel == "" && protection.Icons[p.Id] == "" {
 			continue
 		}
 		// Preferred (legacy) spot: under the part's bottom-front corner.
@@ -90,6 +93,18 @@ func injectScreenLabelsProtected(svg string, infos []scene.PartInfo, extraObstac
 		}
 		fontSize := p.LabelFontSize
 		block := typography.LayoutScreenText(text, family, weight, fontSize)
+		if _, native := protection.SurfaceLabels[p.Id]; native {
+			block = typography.LayoutAssemblyCaption(text, family, weight, fontSize)
+		}
+		if protection.Icons[p.Id] != "" {
+			iconSize := math.Max(16, block.Size*1.2)
+			block.Width += iconSize + 6
+			height := math.Max(block.Height, iconSize+10)
+			for line := range block.Lines {
+				block.Lines[line].Baseline += (height - block.Height) / 2
+			}
+			block.Height = height
+		}
 		boxW, boxH := block.Width, block.Height
 		if block.Font != nil {
 			family, weight, fontSize = "Source Sans Pro", block.Font.Weight(), block.Size
@@ -151,7 +166,36 @@ func injectScreenLabelsProtected(svg string, infos []scene.PartInfo, extraObstac
 				}
 			}
 		}
-		placements = append(placements, routing.ScreenLabelPlacement{Index: i, Block: block, Family: family, Weight: weight, X: bx, Y: by, Preferred: bx == cx-boxW/2 && by == baseY})
+		// A surface caption is explicit. Its measured rectangle must fit the
+		// visible owner and avoid every foreign body and previously placed label.
+		// Failed fits retain the ordinary external caption; no font is shrunk.
+		surface := false
+		if protection.SurfaceLabels[p.Id] && p.Body != nil && p.Body.TopAnchor != nil && block.Font != nil {
+			a, mounted := routing.ModelCaptionMount(p.Body)
+			x, y := project(p.OffWX+a[0], p.OffWY+a[1], p.OffWZ+a[2])
+			candidate := geometry.ScreenRect{X0: x + tx - boxW/2, Y0: y + ty - boxH/2, X1: x + tx + boxW/2, Y1: y + ty + boxH/2}
+			originX, originY := project(p.OffWX, p.OffWY, p.OffWZ)
+			localBox := geometry.ScreenRect{X0: candidate.X0 - originX - tx, Y0: candidate.Y0 - originY - ty, X1: candidate.X1 - originX - tx, Y1: candidate.Y1 - originY - ty}
+			fits := mounted && routing.ModelCaptionFits(p.Body, a[2], localBox)
+			for j, peer := range infos {
+				if j != i && !(peer.IsSubstrate && supports[peer.Id]) && routing.ModelCaptionBodyHits(candidate, routing.PartBodyRegion(peer, tx, ty)) {
+					fits = false
+				}
+			}
+			for _, prior := range placements {
+				if candidate.Intersects(prior.Rect()) {
+					fits = false
+				}
+			}
+			if geometry.Collides(candidate, protection.ModelRects) || routing.ConnectorTextStrokeHits(candidate, protection.ModelStrokes) {
+				fits = false
+			}
+			if fits {
+				bx, by, surface = candidate.X0, candidate.Y0, true
+				surfaceLabels[i] = true
+			}
+		}
+		placements = append(placements, routing.ScreenLabelPlacement{Index: i, Block: block, Family: family, Weight: weight, X: bx, Y: by, Preferred: surface || bx == cx-boxW/2 && by == baseY})
 		obstacles = append(obstacles, geometry.ScreenRect{X0: bx, Y0: by, X1: bx + boxW, Y1: by + boxH})
 	}
 	routing.CompactScreenLabels(placements, partRects, obstacles[:len(partRects)+len(extraObstacles)], protection)
@@ -174,10 +218,23 @@ func injectScreenLabelsProtected(svg string, infos []scene.PartInfo, extraObstac
 			boundFonts[block.Font.Hash()] = true
 		}
 		if labels != nil {
-			observed = append(observed, ObserveScreenLabel(i, p, block, cx, baseY, family, weight))
+			textCX := cx
+			if protection.Icons[p.Id] != "" {
+				textCX += (math.Max(16, block.Size*1.2) + 6) / 2
+			}
+			observation := ObserveScreenLabel(i, p, block, textCX, baseY, family, weight)
+			observation.Bounds.X = geometry.SvgCoord(cx - block.Width/2)
+			observed = append(observed, observation)
 		}
 		placed = append(placed, geometry.ScreenRect{X0: placement.X, Y0: placement.Y, X1: placement.X + boxW, Y1: placement.Y + boxH})
 		bg := p.LabelBg
+		_, nativeCaption := protection.SurfaceLabels[p.Id]
+		if (surfaceLabels[i] || nativeCaption) && bg == "" {
+			bg = "#FCFCFA"
+			if lum, ok := style.LumOf(p.LabelColor); ok && lum > .4 || strings.EqualFold(p.LabelColor, "white") {
+				bg = "#18232D"
+			}
+		}
 		if bg == "" {
 			bg = "transparent"
 		}
@@ -213,17 +270,23 @@ func injectScreenLabelsProtected(svg string, infos []scene.PartInfo, extraObstac
 				cx-boxW/2, baseY, boxW, boxH, bg, strokeAttr,
 			)
 		}
-		if block.Font != nil {
+		textCX := cx
+		if icon := protection.Icons[p.Id]; icon != "" {
+			size := math.Max(16, block.Size*1.2)
+			textCX += (size + 6) / 2
+			fmt.Fprintf(&sb, `<image data-caption-icon="1" x="%.2f" y="%.2f" width="%.2f" height="%.2f" href="%s"/>`, cx-boxW/2+8, baseY+(boxH-size)/2, size, size, svgdoc.EscAttr(iso25d.ResolveBrandIcon(icon)))
+		}
+		if len(block.Lines) > 0 {
 			for _, line := range block.Lines {
 				fmt.Fprintf(&sb,
 					`<text x="%.2f" y="%.2f" font-family="%s" font-size="%.2f" font-weight="%s" fill="%s" text-anchor="middle" xml:space="preserve" xml:lang="en" lang="en" style="white-space:pre;font-kerning:normal;font-variant-ligatures:normal">%s</text>`,
-					cx, baseY+line.Baseline, svgdoc.EscAttr(family), fontSize, svgdoc.EscAttr(weight), color, svgdoc.EscapeXML(line.Text),
+					textCX, baseY+line.Baseline, svgdoc.EscAttr(family), fontSize, svgdoc.EscAttr(weight), color, svgdoc.EscapeXML(line.Text),
 				)
 			}
 		} else {
 			fmt.Fprintf(&sb,
 				`<text x="%.2f" y="%.2f" dy=".35em" font-family="%s" font-size="%.1f" font-weight="%s" fill="%s" text-anchor="middle">%s</text>`,
-				cx, baseY+boxH/2, svgdoc.EscAttr(family), fontSize, svgdoc.EscAttr(weight), color, svgdoc.EscapeXML(text),
+				textCX, baseY+boxH/2, svgdoc.EscAttr(family), fontSize, svgdoc.EscAttr(weight), color, svgdoc.EscapeXML(text),
 			)
 		}
 		sb.WriteString(`</g>`)
@@ -265,7 +328,14 @@ func ObserveScreenLabel(index int, p scene.PartInfo, block typography.ScreenText
 		// with the requested size. Observe that real contract without fixing it
 		// by silently inventing known glyph bounds for an arbitrary font.
 		out.FontSize, _ = strconv.ParseFloat(strconv.FormatFloat(block.Size, 'f', 1, 64), 64)
-		out.Lines = []typography.ScreenLabelLine{{Text: p.ScreenLabel, X: geometry.SvgCoord(cx), Baseline: geometry.SvgCoord(y+block.Height/2) + .35*out.FontSize}}
+		if len(block.Lines) > 0 {
+			out.FontSize = geometry.SvgCoord(block.Size)
+			for _, line := range block.Lines {
+				out.Lines = append(out.Lines, typography.ScreenLabelLine{Text: line.Text, X: geometry.SvgCoord(cx), Baseline: geometry.SvgCoord(y + line.Baseline)})
+			}
+		} else {
+			out.Lines = []typography.ScreenLabelLine{{Text: p.ScreenLabel, X: geometry.SvgCoord(cx), Baseline: geometry.SvgCoord(y+block.Height/2) + .35*out.FontSize}}
+		}
 		return out
 	}
 	out.FontSize, out.TextMetrics, out.FontHash = block.Size, "shaped-ink", block.Font.Hash()

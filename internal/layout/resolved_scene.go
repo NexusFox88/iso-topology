@@ -110,3 +110,12 @@ func CompactResolvedGraph(n *model.Node, factor float64) {
 		}
 	}
 }
+
+// ResolvedNativeClearance is an explicit candidate that reserves actual caption
+// corridors before routing native assemblies. It preserves authored pins and
+// does not change ordinary or imported-model default layout behavior.
+func ResolvedNativeClearance(n *model.Node, canvas *model.Canvas) *model.Node {
+	n = scene.CloneSceneForEval(n)
+	applyLayout(n, canvas, true, true)
+	return n
+}

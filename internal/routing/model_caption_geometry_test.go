@@ -4,6 +4,7 @@ import (
 	"github.com/NexusFox88/iso-topology/internal/geometry"
 	"github.com/NexusFox88/iso-topology/internal/scene"
 	"github.com/NexusFox88/iso-topology/iso25d"
+	"github.com/NexusFox88/iso-topology/meshasset"
 	"testing"
 )
 
@@ -85,5 +86,32 @@ func TestModelCaptionKeepsLegacyFontEnvelopeLocal(t *testing.T) {
 	ProtectScreenLabelContent(parts, nil, &protection)
 	if !protection.ModelUncertain {
 		t.Fatal("missing producer bounds did not fall back")
+	}
+}
+
+func TestAssemblyCaptionMountAvoidsRaisedDecorations(t *testing.T) {
+	a := &meshasset.Assembly{Parts: []meshasset.AssemblyPart{{ID: "body", Fixed: meshasset.Vec3{0, 0, 30}}, {ID: "badge", Fixed: meshasset.Vec3{12, 12, 4}, Align: meshasset.Vec3{.5, .5, 1}}}}
+	m, e := meshasset.BuildAssembly(a, meshasset.Vec3{160, 112, 40})
+	if e != nil {
+		t.Fatal(e)
+	}
+	body := iso25d.ShapeBody("model", iso25d.ConvertOpts{Model: m, Width: 160, Depth: 112, Height: 40})
+	anchor, ok := ModelCaptionMount(&body)
+	if !ok || anchor[2] != 30 {
+		t.Fatal("small decoration changed label mounting plane", anchor)
+	}
+	x, y := geometry.ProjectIso(anchor[0], anchor[1], anchor[2])
+	box := geometry.ScreenRect{X0: x - 25, Y0: y - 10, X1: x + 25, Y1: y + 10}
+	if ModelCaptionFits(&body, anchor[2], box) {
+		t.Fatal("caption painted across raised decoration")
+	}
+	a.Parts = a.Parts[:1]
+	m, e = meshasset.BuildAssembly(a, meshasset.Vec3{160, 112, 40})
+	if e != nil {
+		t.Fatal(e)
+	}
+	body = iso25d.ShapeBody("model", iso25d.ConvertOpts{Model: m, Width: 160, Depth: 112, Height: 40})
+	if !ModelCaptionFits(&body, 30, box) {
+		t.Fatal("clear real surface rejected")
 	}
 }

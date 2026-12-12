@@ -1,6 +1,7 @@
 package scene
 
 import (
+	"github.com/NexusFox88/iso-topology/meshasset"
 	"strings"
 
 	model "github.com/NexusFox88/iso-topology/internal/model"
@@ -77,7 +78,11 @@ func PartDimensions(p *model.CompositePart) (w, d, h float64) {
 		o.Sides, o.TopScale, o.Params = p.Geom.Sides, p.Geom.TopScale, p.Geom.Params
 	}
 	if p.Appearance != nil {
-		o.Model = model.AppearanceMesh(p.Appearance)
+		if p.Appearance.Assembly != nil {
+			dims := meshasset.AssemblyDimensions(o.Width, o.Depth, o.Height)
+			o.Width, o.Depth, o.Height = dims[0], dims[1], dims[2]
+		}
+		o.Model = model.AppearanceMeshAt(p.Appearance, o.Width, o.Depth, o.Height)
 		return iso25d.ShapeDimensions("model", o)
 	}
 	return iso25d.ShapeDimensions(p.Shape, o)

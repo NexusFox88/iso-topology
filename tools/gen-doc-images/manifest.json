@@ -467,6 +467,13 @@
       "width": 1600,
       "purpose": "deployment",
       "png": []
+    },
+    {
+      "source": "development/visual-benchmarks/assembly/visual-vocabulary.yaml",
+      "svg": "docs/assets/assembly-vocabulary.svg",
+      "png": [
+        "docs/assets/assembly-vocabulary.png"
+      ]
     }
   ],
   "excluded": {

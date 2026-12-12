@@ -263,3 +263,89 @@ nodes:
 |--------|----------------|---------------|
 | **Array** | `array1d`, `array2d`, `array3d` | `countX`, `countY`, `countZ`, `gap` |
 | **Rack** | `rack` | `params.slots` |
+
+
+## Parametric node assemblies
+
+![Native assembly shapes with fixed-thickness parts, repeat spacing and two material finishes](/assets/assembly-vocabulary.svg)
+
+`appearance.assembly` is an explicit alternative to `appearance.asset` for an
+atomic node. It is a bounded, data-only declaration; an imported GLB remains an
+unchanged resource and is never implicitly regenerated. The semantic `shape`,
+node ID, labels and edges remain part of the diagram model.
+
+```yaml
+appearance:
+  assembly:
+    finish: matte
+    label: surface
+    accent: '#426B85'
+    parts:
+      - {id: body, inset: [0, 0, 4], bevel: 3}
+      - {id: base, fixed: [0, 0, 4], material: inset, bevel: 1}
+      - {id: cap, fixed: [0, 0, 4], align: [0, 0, 1], material: accent, bevel: 1}
+```
+
+The example is a generic layered solid, not an architecture template. An Agent
+can compose different declarations; no service name selects a hidden recipe.
+
+| Field | Meaning |
+| --- | --- |
+| `finish` | `matte` (default) or `soft`; a coordinated body/accent palette and roughness. |
+| `color`, `accent` | Optional `#RRGGBB` overrides. Material color is converted to linear light for shading. |
+| `label` | `screen` (default) or `surface`. Surface placement requires the measured text rectangle to fit the actual body and clear other content. |
+| `parts` | 1–32 parts with unique `id` values; dependencies may be authored in either order. |
+| `parent` | Optional part ID defining the containing local frame. Cycles, missing parents and depth above 16 are rejected. |
+| `shape`, `sides` | `box` (default), `cylinder`, or `prism`; a prism has 3–12 sides (default 6). Arbitrary paths and CSG are not accepted here. |
+| `size` | Three proportional dimensions in `[0,1]`; omitted or zero components mean 1. |
+| `fixed` | Three physical dimensions. A positive component overrides its proportional dimension. |
+| `inset` | Physical margins inside the parent frame, ordered X/Y/Z. |
+| `align` | Position within remaining space on each axis: 0=start, 0.5=center, 1=end. |
+| `shadow` | Local surface shadows, enabled by default; `false` disables them without changing geometry. |
+| `repeat` | `{axis: x, count: 4, gap: 6}` divides the local frame into 1–16 cells. Fixed sizes and minimum gaps survive resizing; repeated parts cannot be parents. |
+| `rotate` | Local Z rotation in degrees, from −360 to 360. Children inherit the parent transform. |
+| `bevel` | Physical top/bottom bevel bands. Must be smaller than half the narrowest part dimension. |
+| `material` | `body` (default), `accent`, `inset`, or `metal`. A part's `color` overrides the slot color. |
+
+Units match `geom.w/d/h`. Unspecified assembly dimensions resolve to 160×112×48;
+explicit node dimensions take precedence. Fixed thickness and margins are
+recomputed rather than stretched during resize. All geometry must fit the
+node's layout frame. Impossible constraints fail; no shape is silently replaced
+with a basic box. An inset-colored part is a solid colored part, **not a hole**.
+Use the existing model asset workflow for unsupported boolean geometry.
+
+Materials use the existing opaque local mesh renderer and fixed scene lighting.
+They do not provide transparent glass, texture maps or physical ray-traced
+shadows. Text, docking surfaces and hit regions reference the same resolved mesh;
+decorative parts do not become semantic ports or diagram nodes.
+
+Native assembly shadows use a bounded CPU shadow map from actual triangles,
+with the same fixed light direction as the material shader. They shade receiving
+surfaces inside the node; they do not currently cast onto another node or the
+scene floor. They work in native and WASM output, both isometric and top view.
+A render-budget failure is reported rather than silently dropping a shadow.
+
+Node icons share the measured screen caption and its hit region. Structured
+`content` tables/cells are not supported with native assemblies: applying that
+combination returns an error and preserves the previous source. Keep the
+ordinary shape for structured tables. Neither icon size nor semantic labels are
+silently reduced to fit a surface.
+
+Native assemblies route unspecified connections orthogonally against their real
+geometry. Explicit routing, anchors and waypoints remain authoritative; ordinary
+nodes and imported appearances keep their existing defaults. Set
+`appearance.assembly.highlights: false` to disable material highlights, or
+`appearance.assembly.shadow: false` to disable shadows between assembly surfaces.
+Neither switch changes docking geometry. Native surfaces are opaque; their SVG
+contains a lossless embedded raster, with independent vector text and connectors.
+
+For dense graphs, request an additional reading bundle with
+`isotopo design --width 960 --reading-views source.yaml output/`, or set
+`reading_views: true` on `iso_design`. The complete SVG and editable project stay
+in the output directory. `reading/README.md` links same-source detail SVGs;
+`reading/coverage.json` maps every original node ID and connection index to its
+accepted views. A view must meet the 12px measured font-em threshold at the
+requested width and pass visibility checks. Check `complete` and uncovered
+objects: success does not guarantee complete coverage or replace visual review.
+Authored global annotations and unknown font metrics cannot currently be certified
+in detail views. No objects are removed from the saved project or overview.

@@ -27,3 +27,16 @@ func designSceneForEdit(doc *model.Document, options DesignOptions, accepted *De
 	}
 	return editing.DesignSceneForEdit(doc, options, RenderSceneWithReport, accepted)
 }
+
+// BuildReadingBundle coordinates transient detail views with the same final
+// geometry/report pipeline. Scope selection and acceptance belong to editing.
+func BuildReadingBundle(doc *model.Document, width float64) (editing.ReadingBundle, error) {
+	if doc != nil {
+		for _, issue := range diagnostics.Validate(doc) {
+			if issue.Severity == "error" {
+				return editing.ReadingBundle{}, fmt.Errorf("reading views: %s: %s", issue.Path, issue.Message)
+			}
+		}
+	}
+	return editing.BuildReadingBundle(doc, width, RenderSceneWithReport)
+}

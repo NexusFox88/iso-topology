@@ -144,6 +144,11 @@ func inspectNodeAppearance(source, format, id, assetFile string) (string, error)
 			}
 		}
 		result["neighbors"] = neighbors
+		if node.Appearance != nil && node.Appearance.Assembly != nil {
+			result["current"] = map[string]any{"kind": "assembly", "assembly": node.Appearance.Assembly, "rebuild": "bounded geometry resolves on size edits; no executable recipe"}
+			encoded, err := json.Marshal(result)
+			return string(encoded), err
+		}
 		if node.Appearance != nil {
 			a, ok := doc.Assets[node.Appearance.Asset]
 			if !ok {

@@ -15,6 +15,8 @@ import (
 )
 
 var (
+	_ func(*isotopo.Document, float64) (isotopo.ReadingBundle, error) = isotopo.BuildReadingBundle
+	_ *isotopo.ReadingView
 	_ func(string, string, string, string, isotopo.LayoutState) string                                  = isotopo.DesignTopologyHTML
 	_ func(isotopo.DesignResult, string) isotopo.SceneResult                                            = isotopo.DesignResult.Preview
 	_ func(isotopo.DesignResult, string, []byte, string, string, int) ([]isotopo.Field, error)          = isotopo.DesignResult.Fields

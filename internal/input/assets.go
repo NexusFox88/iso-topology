@@ -24,12 +24,30 @@ func ResolveAssets(doc *model.Document) error {
 		value  *model.Appearance
 	}
 	var pending []binding
-	bind := func(a **model.Appearance, shape, path string) error {
+	bind := func(a **model.Appearance, shape, path string, geom *model.Geom, content *model.Content) error {
 		if *a == nil {
 			return nil
 		}
 		if shape == "composite" || shape == "iso_text" || shape == "title" || model.IsContainerShape(shape) {
 			return fmt.Errorf("%s: node appearance requires an atomic solid", path)
+		}
+		if (*a).Assembly != nil {
+			if content != nil {
+				return fmt.Errorf("%s.appearance.assembly: structured face content is not supported; keep the ordinary shape or move the information into a multiline node label", path)
+			}
+			if (*a).Asset != "" {
+				return fmt.Errorf("%s: choose assembly or asset, not both", path)
+			}
+			var w, d, h float64
+			if geom != nil {
+				w, d, h = geom.W, geom.D, geom.H
+			}
+			compiled, err := meshasset.BuildAssembly((*a).Assembly, meshasset.AssemblyDimensions(w, d, h))
+			if err != nil {
+				return fmt.Errorf("%s.appearance.assembly: %w", path, err)
+			}
+			pending = append(pending, binding{a, model.WithAppearanceMesh(*a, compiled)})
+			return nil
 		}
 		m, ok := meshes[(*a).Asset]
 		if !ok {
@@ -49,7 +67,7 @@ func ResolveAssets(doc *model.Document) error {
 				continue
 			}
 			at := fmt.Sprintf("%s.parts[%d]", path, i)
-			if err := bind(&p.Appearance, p.Shape, at); err != nil {
+			if err := bind(&p.Appearance, p.Shape, at, p.Geom, p.Content); err != nil {
 				return err
 			}
 			if err := walk(p.Parts, at); err != nil {
@@ -69,7 +87,7 @@ func ResolveAssets(doc *model.Document) error {
 			continue
 		}
 		path := "nodes." + id
-		if err := bind(&n.Appearance, n.Shape, path); err != nil {
+		if err := bind(&n.Appearance, n.Shape, path, n.Geom, n.Content); err != nil {
 			return err
 		}
 		if err := walk(n.Parts, path); err != nil {

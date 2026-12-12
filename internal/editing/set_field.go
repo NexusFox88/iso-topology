@@ -194,6 +194,8 @@ func targetLine(src string, op EditOp) (int, bool) {
 // round-trips as a bool, not the quoted string "true". Keep in sync with the
 // "bool"-typed fields declared in fields.go.
 var boolFieldPaths = map[string]bool{
-	"style.effects.faceSplit": true,
-	"style.effects.wireframe": true,
+	"appearance.assembly.highlights": true,
+	"appearance.assembly.shadow":     true,
+	"style.effects.faceSplit":        true,
+	"style.effects.wireframe":        true,
 }

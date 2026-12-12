@@ -790,9 +790,29 @@ func annotationsSchema() map[string]any {
 }
 
 func appearanceSchema() map[string]any {
-	return map[string]any{"type": "object", "required": []string{"asset"}, "additionalProperties": false,
-		"description": "Optional node model; semantic shape, labels and connections remain independent.",
-		"properties":  map[string]any{"asset": map[string]any{"type": "string", "pattern": "^sha256:[0-9a-f]{64}$", "description": "Reference to an embedded document asset."}}}
+	vector := func(maximum float64) map[string]any {
+		item := map[string]any{"type": "number", "minimum": 0}
+		if maximum > 0 {
+			item["maximum"] = maximum
+		}
+		return map[string]any{"type": "array", "minItems": 3, "maxItems": 3, "items": item}
+	}
+	color := map[string]any{"type": "string", "pattern": "^#[0-9a-fA-F]{6}$"}
+	part := map[string]any{"type": "object", "additionalProperties": false, "required": []string{"id"}, "properties": map[string]any{
+		"repeat": map[string]any{"type": "object", "additionalProperties": false, "required": []string{"axis", "count"}, "properties": map[string]any{"axis": map[string]any{"enum": []string{"x", "y", "z"}}, "count": map[string]any{"type": "integer", "minimum": 1, "maximum": 16}, "gap": map[string]any{"type": "number", "minimum": 0}}},
+		"id":     map[string]any{"type": "string", "minLength": 1}, "parent": map[string]any{"type": "string"},
+		"shape": map[string]any{"enum": []string{"box", "cylinder", "prism"}}, "rotate": map[string]any{"type": "number", "minimum": -360, "maximum": 360}, "sides": map[string]any{"type": "integer", "minimum": 3, "maximum": 12}, "size": vector(1), "fixed": vector(0), "inset": vector(0), "align": vector(1), "bevel": map[string]any{"type": "number", "minimum": 0}, "color": color, "material": map[string]any{"enum": []string{"body", "accent", "inset", "metal"}},
+	}}
+	assembly := map[string]any{"type": "object", "additionalProperties": false, "required": []string{"parts"}, "properties": map[string]any{
+		"highlights": map[string]any{"type": "boolean"}, "shadow": map[string]any{"type": "boolean"}, "label": map[string]any{"enum": []string{"screen", "surface"}}, "finish": map[string]any{"enum": []string{"matte", "soft"}}, "color": color, "accent": color, "parts": map[string]any{"type": "array", "minItems": 1, "maxItems": 32, "items": part},
+	}}
+	return map[string]any{"type": "object", "additionalProperties": false,
+		"description": "Explicit node appearance: an embedded model asset or bounded native parametric assembly. Node semantics, labels and connections remain independent.",
+		"properties":  map[string]any{"asset": map[string]any{"type": "string"}, "assembly": assembly},
+		"oneOf": []any{
+			map[string]any{"required": []string{"asset"}, "properties": map[string]any{"asset": map[string]any{"pattern": "^sha256:[0-9a-f]{64}$"}}, "not": map[string]any{"required": []string{"assembly"}}},
+			map[string]any{"required": []string{"assembly"}, "properties": map[string]any{"asset": map[string]any{"const": ""}}},
+		}}
 }
 func modelAssetsSchema() map[string]any {
 	return map[string]any{"type": "object", "maxProperties": 2048,

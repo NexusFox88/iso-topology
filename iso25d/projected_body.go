@@ -47,34 +47,7 @@ func ShapeBody(shape string, o ConvertOpts) ProjectedBody {
 	arc := body.arc
 	switch shape {
 	case "model":
-		surfaces, err := ModelSurfaces(o)
-		if err != nil {
-			return body
-		}
-		for _, f := range surfaces {
-			body.Polygons = append(body.Polygons, [][2]float64{f.Screen[0], f.Screen[1], f.Screen[2]})
-			body.SurfaceTriangles = append(body.SurfaceTriangles, f.World)
-		}
-		cx, cy := project(w/2, d/2, h/2)
-		if anchor, ok := body.SurfacePoint(cx, cy); ok {
-			body.TopAnchor = &anchor
-		} else {
-			// A hollow or disconnected model may have no surface at its centre.
-			// Use a large visible face, then resolve the foremost surface there.
-			bestArea := 0.0
-			for _, f := range surfaces {
-				area := math.Abs(modelEdge(f.Screen[0], f.Screen[1], f.Screen[2]))
-				if area > bestArea {
-					x := (f.Screen[0][0] + f.Screen[1][0] + f.Screen[2][0]) / 3
-					y := (f.Screen[0][1] + f.Screen[1][1] + f.Screen[2][1]) / 3
-					if anchor, ok := body.SurfacePoint(x, y); ok {
-						body.TopAnchor = &anchor
-						bestArea = area
-					}
-				}
-			}
-		}
-		return body
+		return modelProjectedBody(o)
 	case "iso_text", "title", "composite":
 		return body
 	case "circle":
@@ -222,4 +195,41 @@ func cloudFrontEdges(top [][2]float64) []bool {
 		visible[i] = ny > 0
 	}
 	return visible
+}
+
+func modelProjectedBodyUncached(o ConvertOpts) ProjectedBody {
+	w, d, h := ShapeDimensions("model", o)
+	body := ProjectedBody{}
+	surfaces, err := ModelSurfaces(o)
+	if err != nil {
+		return body
+	}
+	for _, f := range surfaces {
+		body.Polygons = append(body.Polygons, [][2]float64{f.Screen[0], f.Screen[1], f.Screen[2]})
+		body.SurfaceTriangles = append(body.SurfaceTriangles, f.World)
+	}
+	if o.Model.IsNativeAssembly() {
+		body.Polygons = compactAssemblyRegions(body.Polygons)
+	}
+	cx, cy := project(w/2, d/2, h/2)
+	if anchor, ok := body.SurfacePoint(cx, cy); ok {
+		body.TopAnchor = &anchor
+	} else {
+		// A hollow or disconnected model may have no surface at its centre.
+		// Use a large visible face, then resolve the foremost surface there.
+		bestArea := 0.0
+		for _, f := range surfaces {
+			area := math.Abs(modelEdge(f.Screen[0], f.Screen[1], f.Screen[2]))
+			if area > bestArea {
+				x := (f.Screen[0][0] + f.Screen[1][0] + f.Screen[2][0]) / 3
+				y := (f.Screen[0][1] + f.Screen[1][1] + f.Screen[2][1]) / 3
+				if anchor, ok := body.SurfacePoint(x, y); ok {
+					body.TopAnchor = &anchor
+					bestArea = area
+				}
+			}
+		}
+	}
+	return body
+
 }

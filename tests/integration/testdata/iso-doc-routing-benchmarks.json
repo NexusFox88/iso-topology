@@ -991,5 +991,10 @@
       6,
       6
     ]
+  },
+  {
+    "source": "development/visual-benchmarks/assembly/visual-vocabulary.yaml",
+    "before": [],
+    "max_bends": []
   }
 ]

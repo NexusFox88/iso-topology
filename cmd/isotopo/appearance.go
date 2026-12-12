@@ -27,6 +27,7 @@ func appearanceCommand(args []string) error {
 	fs := flag.NewFlagSet("appearance "+args[0], flag.ContinueOnError)
 	preset := fs.String("preset", "", "built-in node appearance")
 	recipe := fs.String("recipe", "", "custom recipe file, for Agent workflows")
+	assemblyFile := fs.String("assembly", "", "bounded native assembly JSON; rebuilds on size edits")
 	assetFile := fs.String("asset", "", "saved node appearance asset JSON")
 	name := fs.String("name", "", "descriptive asset name")
 	brief := fs.String("brief", "", "desired appearance description saved with a custom recipe")
@@ -46,7 +47,7 @@ func appearanceCommand(args []string) error {
 		return fmt.Errorf("unknown appearance command %q", args[0])
 	}
 	sources := 0
-	for _, s := range []string{*preset, *recipe, *assetFile} {
+	for _, s := range []string{*preset, *recipe, *assetFile, *assemblyFile} {
 		if s != "" {
 			sources++
 		}
@@ -55,9 +56,9 @@ func appearanceCommand(args []string) error {
 		sources++
 	}
 	if sources != 1 {
-		return fmt.Errorf("choose exactly one of --preset, --recipe, --asset or --reset")
+		return fmt.Errorf("choose exactly one of --preset, --recipe, --asset, --assembly or --reset")
 	}
-	if args[0] == "build" && (*reset || fs.NArg() != 0) {
+	if args[0] == "build" && (*reset || *assemblyFile != "" || fs.NArg() != 0) {
 		return fmt.Errorf("appearance build requires a preset, recipe or asset and no source argument")
 	}
 	if args[0] == "apply" && (fs.NArg() != 1 || *id == "") {
@@ -118,7 +119,15 @@ func appearanceCommand(args []string) error {
 		if *reset {
 			value = ""
 		}
-		op := isotopo.EditOp{Kind: "set-appearance", Target: "node", ID: *id, Fields: map[string]string{"asset": value}}
+		fields := map[string]string{"asset": value}
+		if *assemblyFile != "" {
+			declaration, e := readAppearanceFile(*assemblyFile, 1<<20)
+			if e != nil {
+				return e
+			}
+			fields = map[string]string{"assembly": string(declaration)}
+		}
+		op := isotopo.EditOp{Kind: "set-appearance", Target: "node", ID: *id, Fields: fields}
 		if project != nil {
 			changed, result, e := isotopo.ApplyDesignOpText(lang, source, op, isotopo.DesignOptions{Previous: &project.State})
 			if e != nil {

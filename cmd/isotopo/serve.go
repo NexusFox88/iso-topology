@@ -7,6 +7,7 @@ import (
 	isotopo "github.com/NexusFox88/iso-topology"
 	"github.com/NexusFox88/iso-topology/internal/editing"
 	"github.com/NexusFox88/iso-topology/internal/engine"
+	"github.com/NexusFox88/iso-topology/meshasset"
 	"io"
 	"net"
 	"net/http"
@@ -393,6 +394,7 @@ func studioHandler(in string) (http.Handler, error) {
 		if q.Get("kind") == "node" {
 			if doc, e := loadDocument(sourceLang, body); e == nil {
 				var assetID string
+				var assembly *meshasset.Assembly
 				var walk func([]*isotopo.CompositePart)
 				walk = func(parts []*isotopo.CompositePart) {
 					for _, p := range parts {
@@ -401,6 +403,7 @@ func studioHandler(in string) (http.Handler, error) {
 						}
 						if p.ID == q.Get("id") && p.Appearance != nil {
 							assetID = p.Appearance.Asset
+							assembly = p.Appearance.Assembly
 						}
 						walk(p.Parts)
 					}
@@ -411,11 +414,15 @@ func studioHandler(in string) (http.Handler, error) {
 					}
 					if id == q.Get("id") && n.Appearance != nil {
 						assetID = n.Appearance.Asset
+						assembly = n.Appearance.Assembly
 					}
 					walk(n.Parts)
 				}
 				if a, ok := doc.Assets[assetID]; ok {
 					appearance = studioAppearanceSummary(a)
+				}
+				if assembly != nil {
+					appearance = map[string]any{"kind": "assembly", "name": "Parametric assembly", "assembly": assembly}
 				}
 			}
 		}

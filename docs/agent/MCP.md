@@ -61,7 +61,7 @@ For another local stdio client, merge this entry into its MCP configuration, pre
 
 The configuration above follows `latest`. [Download a release-pinned configuration](https://github.com/NexusFox88/iso-topology/releases/latest/download/mcp-config.json) when reproducibility is required. On Windows, use `npx.cmd` if the host cannot resolve `npx`. If the host does not inherit your shell PATH, use the absolute path to that executable. This starts a local process; it is not a remote HTTP endpoint.
 
-The package default starts the MCP server. Use `npx --yes --package=@nexusfox88/iso-topology@latest isotopo doctor` for a health check, or replace `doctor` with `studio` to open the editor. The [release tarball](https://github.com/NexusFox88/iso-topology/releases/download/v0.23.8/iso-topology-0.23.8.tgz) and native setup remain available.
+The package default starts the MCP server. Use `npx --yes --package=@nexusfox88/iso-topology@latest isotopo doctor` for a health check, or replace `doctor` with `studio` to open the editor. The [release tarball](https://github.com/NexusFox88/iso-topology/releases/download/v0.24.0/iso-topology-0.24.0.tgz) and native setup remain available.
 
 ### Agent skill
 
@@ -73,7 +73,7 @@ Choose your client and installation scope in the installer. For a reproducible s
 
 ### MCPB desktop bundle
 
-[v0.23.8 MCPB bundle](https://github.com/NexusFox88/iso-topology/releases/download/v0.23.8/iso-topology-mcp-0.23.8.mcpb) · [SHA-256](https://github.com/NexusFox88/iso-topology/releases/download/v0.23.8/mcpb-checksums.txt) · [Registry metadata](https://github.com/NexusFox88/iso-topology/releases/download/v0.23.8/server.json)
+[v0.24.0 MCPB bundle](https://github.com/NexusFox88/iso-topology/releases/download/v0.24.0/iso-topology-mcp-0.24.0.mcpb) · [SHA-256](https://github.com/NexusFox88/iso-topology/releases/download/v0.24.0/mcpb-checksums.txt) · [Registry metadata](https://github.com/NexusFox88/iso-topology/releases/download/v0.24.0/server.json)
 
 The bundle contains the same release's native stdio server for macOS, Linux and Windows on amd64/arm64. A compatible host supplies Node 18+. No Go toolchain or executable download at startup is required. Verify the bundle checksum before importing. Import the bundle through your host’s local-extension installer, then check that the tools appear in a new chat.
 {/* distribution:end */}
@@ -95,7 +95,7 @@ Initialization supplies the agent with the create → inspect → show → revis
 | Tool | Arguments | Returns |
 |---|---|---|
 | `iso_design` | `dsl` (required), `format`, `output_dir`, `purpose`, `width`, `previous`, `reflow` | SVG, source, report, layout-state and portable `project.isotopo.json` paths, plus `layout_state`. Pass the accepted state as `previous` with the next source revision to preserve placement. |
-| `iso_node_appearance` | `action: list\|inspect\|build\|apply\|reset` (required); other arguments depend on the action | Lists optional presets and the recipe reference, inspects saved appearances, builds an asset, or applies/resets a target node's appearance. Apply/reset return a rendered project and layout state. Use only when custom node styling is requested; reuse saved assets during ordinary edits. |
+| `iso_node_appearance` | `action: list\|inspect\|build\|apply\|reset` (required); other arguments depend on the action | Lists optional presets and the recipe/assembly references, inspects saved appearances, builds an asset, or applies/resets a target node's appearance. `apply` also accepts a native `assembly` object instead of an asset or executable modeling recipe. Apply/reset return a rendered project and layout state. Use only when custom node styling is requested; reuse saved assets during ordinary edits. |
 | `iso_capabilities` | `section: quickstart\|full` (optional) | Start with `quickstart`: a complete YAML example and a bounded workflow. Omitted or `full` returns the existing complete inventory (shapes, primitives, style keys). |
 | `iso_validate` | `dsl` (required), `format: yaml\|d2\|json` | JSONPath-located issues with `suggest` fixes; `isError: true` when any issue is severity `error`. |
 | `iso_evaluate` | `dsl` (required), `format` | layout scorecard JSON — edge crossings, node overlaps, edge-through-node tunnelling, bends, overall readability score — from three views (`readability`, `iso`, `plan`), plus a `composition` block (balance / alignment / spacing rhythm / aspect / hero dominance / accent-hue discipline, each 0–1 with located findings). Aim for 0 crossings / 0 tunnels, then raise `composition.score` by acting on its findings. |
@@ -161,3 +161,9 @@ source, inspect each repair, and use the returned source for subsequent calls.
 If the server cannot be found, configure its absolute executable path. If a
 command or field is missing, check whether the installed tag differs from the
 `main` version of these docs. See [features and limits](../concepts/features-and-limits.md).
+
+`iso_design` accepts optional `reading_views: true` for dense diagrams. It keeps
+the full overview and editable project, and adds same-source detail SVGs plus a
+coverage index under `reading/`. Inspect `reading_coverage.complete` and any
+uncovered original node IDs/connection indexes before handing off. Detail views
+are supplemental output; they do not edit or simplify the architecture.

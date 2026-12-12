@@ -155,6 +155,45 @@ Imported models must contain their own geometry and solid materials. External
 resources, textures, transparency and animation are rejected. Model bodies are
 rasterized within the SVG; labels and connectors remain vector elements.
 
+## Parametric node assemblies
+
+When you want a node to keep fixed edge thickness while its dimensions change,
+ask your connected Agent for a **parametric node assembly**. This is an explicit
+appearance choice. It does not change ordinary nodes or the scaling of existing
+imported models.
+
+The Agent can apply a bounded declaration through `iso_node_appearance` with
+`action: apply`, `node`, `dsl`, and `assembly`, then keep the returned source and
+layout state. Use `action: inspect` before the next edit. In the YAML/JSON node
+properties, **Shape & Size → Assembly material** exposes the finish, body color,
+accent color and name placement. Width, depth and height continue to use the
+existing controls; invalid dimensions leave the previous valid diagram intact.
+
+An assembly supports matte and soft finishes, body/accent/inset/metal material
+slots, box/cylinder/convex-prism parts, local rotation, parent frames, proportional
+sizes, fixed dimensions and physical bevel bands. The renderer rebuilds these
+bounded primitives on size edits. It does not execute a saved JavaScript recipe,
+use a network modeling service or replace semantic nodes and connections.
+
+The optional `surface` name placement uses horizontal screen text over a verified
+body region, with a contrasting plate. If the complete measured name does not
+fit or another object/connection occupies it, the name stays outside the body;
+it is never shortened or reduced to preserve a decoration. Review the actual
+output width: complex graphs can still need a larger view, and a successful
+render does not certify that every label is readable.
+
+For a manual workflow, save the Agent-authored declaration as `appearance.json`:
+
+```bash
+isotopo appearance apply --node api --assembly appearance.json --output styled.yaml architecture.yaml
+isotopo design --width 960 styled.yaml out
+isotopo studio out/project.isotopo.json
+```
+
+See the [assembly field reference](../reference/shapes-geometry.md#parametric-node-assemblies)
+for constraints and supported geometry. Assembly bodies use the existing local
+mesh rasterizer inside SVG; names and connections remain vector elements.
+
 ## Reading the save indicator
 
 The header separates file persistence from rendering. **Auto-saved to file** means the

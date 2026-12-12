@@ -17,12 +17,13 @@ import (
 const studioSourceLimit = 32 << 20
 
 type appearanceChange struct {
-	Node   string            `json:"node"`
-	Preset string            `json:"preset,omitempty"`
-	GLB    string            `json:"glb,omitempty"`
-	Name   string            `json:"name,omitempty"`
-	Reset  bool              `json:"reset,omitempty"`
-	Fields map[string]string `json:"fields,omitempty"`
+	Assembly json.RawMessage   `json:"assembly,omitempty"`
+	Node     string            `json:"node"`
+	Preset   string            `json:"preset,omitempty"`
+	GLB      string            `json:"glb,omitempty"`
+	Name     string            `json:"name,omitempty"`
+	Reset    bool              `json:"reset,omitempty"`
+	Fields   map[string]string `json:"fields,omitempty"`
 }
 
 func (change appearanceChange) operation() (isotopo.EditOp, error) {
@@ -30,6 +31,9 @@ func (change appearanceChange) operation() (isotopo.EditOp, error) {
 		return isotopo.EditOp{}, fmt.Errorf("model name exceeds 256 bytes")
 	}
 	n := 0
+	if len(change.Assembly) > 0 {
+		n++
+	}
 	if change.Preset != "" {
 		n++
 	}
@@ -41,6 +45,9 @@ func (change appearanceChange) operation() (isotopo.EditOp, error) {
 	}
 	if n != 1 || change.Node == "" {
 		return isotopo.EditOp{}, fmt.Errorf("choose one node appearance")
+	}
+	if len(change.Assembly) > 0 {
+		return isotopo.EditOp{Kind: "set-appearance", Target: "node", ID: change.Node, Fields: map[string]string{"assembly": string(change.Assembly)}}, nil
 	}
 	var a meshasset.Asset
 	var err error
@@ -143,6 +150,9 @@ func studioD2AppearanceFields(w http.ResponseWriter, source []byte, id string) {
 	if node.Appearance != nil {
 		if a, ok := doc.Assets[node.Appearance.Asset]; ok {
 			current = studioAppearanceSummary(a)
+		}
+		if node.Appearance.Assembly != nil {
+			current = map[string]any{"kind": "assembly", "name": "Parametric assembly", "assembly": node.Appearance.Assembly}
 		}
 	}
 	w.Header().Set("Content-Type", "application/json")

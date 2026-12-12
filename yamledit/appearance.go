@@ -46,7 +46,7 @@ func SetAppearance(src, id, assetID, assetJSON string) (string, error) {
 	var out string
 	var ok bool
 	if assetID != "" {
-		out, ok = SetField(src, target.Line-1, []string{"appearance", "asset"}, assetID)
+		out, ok = SetFieldRaw(src, target.Line-1, []string{"appearance"}, `{"asset":`+strconv.Quote(assetID)+`}`)
 	} else if target.Style&yaml.FlowStyle != 0 {
 		out, ok = SetFieldRaw(src, target.Line-1, []string{"appearance"}, "")
 	} else {
@@ -347,4 +347,45 @@ func refreshAppearanceMetadata(src, id, raw string) (string, error) {
 		}
 	}
 	return out, nil
+}
+
+// SetAssembly replaces only a node's opt-in appearance. Source comments outside
+// that field remain byte-identical, and the old asset library remains for undo.
+func SetAssembly(src, id, declaration string) (string, error) {
+	out, err := SetAppearance(src, id, "", "")
+	if err != nil {
+		return src, err
+	}
+	var raw json.RawMessage = []byte(declaration)
+	if !json.Valid(raw) {
+		return src, fmt.Errorf("invalid assembly JSON")
+	}
+	if json.Valid([]byte(out)) {
+		var root map[string]interface{}
+		dec := json.NewDecoder(strings.NewReader(out))
+		dec.UseNumber()
+		if err := dec.Decode(&root); err != nil {
+			return src, err
+		}
+		node := FindNodeMap(root, id)
+		if node == nil {
+			return src, fmt.Errorf("assembly target not found")
+		}
+		node["appearance"] = map[string]interface{}{"assembly": raw}
+		encoded, err := json.MarshalIndent(root, "", "  ")
+		return string(encoded), err
+	}
+	var tree yaml.Node
+	if err := yaml.Unmarshal([]byte(out), &tree); err != nil {
+		return src, err
+	}
+	node, count := appearanceTarget(tree.Content[0], id)
+	if count != 1 || node == nil {
+		return src, fmt.Errorf("assembly target not found")
+	}
+	result, ok := SetFieldRaw(out, node.Line-1, []string{"appearance"}, `{"assembly":`+declaration+`}`)
+	if !ok {
+		return src, fmt.Errorf("assembly could not be applied")
+	}
+	return result, nil
 }

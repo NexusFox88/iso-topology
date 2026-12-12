@@ -78,6 +78,10 @@ func connectorTextBodyRegions(parts []iso25d.CompositePart, infos []scene.PartIn
 			return ConnectorTextBodies{}, false
 		}
 		switch strings.ToLower(strings.TrimSpace(p.Shape)) {
+		case "iso_text", "title":
+			if !deferred {
+				return ConnectorTextBodies{}, false
+			}
 		case "model", "", "box", "rectangle", "square", "cylinder", "stored_data", "queue", "circle", "person", "triprism", "hexprism", "octprism", "wedge", "custom_path", "cloud":
 		default:
 			return ConnectorTextBodies{}, false

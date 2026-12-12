@@ -15,9 +15,17 @@ core() {
 wasm() {
   GOOS=js GOARCH=wasm go build ./...
   env -i PATH="$PATH" HOME="$HOME" GOOS=js GOARCH=wasm \
-    go test -timeout=20m -exec="$(go env GOROOT)/lib/wasm/go_js_wasm_exec" ./iso25d ./meshasset ./internal/style ./internal/geometry ./internal/layout ./internal/routing ./internal/svgdoc ./cmd/isotopo-playground ./tests/integration \
-      -run 'TestAsset|TestGLB|TestModel|TestDesign|TestDisplay|TestSubmitted|TestBrowserDesign|TestFreeText|TestGroupCaption|TestStructured|TestIdentifierWrapping|TestProjectedTracks|TestFaceDetail|TestCylinderDetail|TestPrismDetail|TestShapeGeometry|TestRoundedSplitSurface|TestLayoutRing|TestSpatialPainterForegroundOrderWithoutRasterizer|TestSpatialClipParityAndOwnership|TestSpatialCylinder|TestSpatialRounded|TestSpatialPrism|TestSpatialFacesMatchActualSVG|TestSpatialCapabilityBoundary|TestIsoRouteCrowding|TestRegion|TestIsoSimpleRoutes|TestIsoDocumentationRoutingBenchmarks|TestPlanSimpleRoutes|TestPlanDocumentationRoutingBenchmarks|TestPlanSubstrate' \
+    go test -timeout=20m -exec="$(go env GOROOT)/lib/wasm/go_js_wasm_exec" ./iso25d ./meshasset ./internal/style ./internal/geometry ./internal/layout ./internal/routing ./internal/svgdoc ./cmd/isotopo-playground \
+      -run 'TestReading|TestAssembly|TestAsset|TestGLB|TestModel|TestDesign|TestDisplay|TestSubmitted|TestBrowserDesign|TestFreeText|TestGroupCaption|TestStructured|TestIdentifierWrapping|TestProjectedTracks|TestFaceDetail|TestCylinderDetail|TestPrismDetail|TestShapeGeometry|TestRoundedSplitSurface|TestLayoutRing|TestSpatialPainterForegroundOrderWithoutRasterizer|TestSpatialClipParityAndOwnership|TestSpatialCylinder|TestSpatialRounded|TestSpatialPrism|TestSpatialFacesMatchActualSVG|TestSpatialCapabilityBoundary|TestIsoRouteCrowding|TestRegion|TestIsoSimpleRoutes|TestIsoDocumentationRoutingBenchmarks|TestPlanSimpleRoutes|TestPlanDocumentationRoutingBenchmarks|TestPlanSubstrate' \
       -count=1
+  # Keep the same integration coverage in bounded groups. The expanding full
+  # suite can exhaust one process's 20-minute timer on a busy WASM host.
+  for pattern in \
+    'TestReading|TestAssembly|TestAsset|TestGLB|TestModel|TestDesign|TestDisplay|TestSubmitted|TestBrowserDesign|TestFreeText|TestGroupCaption|TestStructured|TestIdentifierWrapping|TestProjectedTracks|TestFaceDetail|TestCylinderDetail|TestPrismDetail|TestShapeGeometry|TestRoundedSplitSurface|TestLayoutRing' \
+    'TestSpatialPainterForegroundOrderWithoutRasterizer|TestSpatialClipParityAndOwnership|TestSpatialCylinder|TestSpatialRounded|TestSpatialPrism|TestSpatialFacesMatchActualSVG|TestSpatialCapabilityBoundary|TestIsoRouteCrowding|TestRegion|TestIsoSimpleRoutes|TestIsoDocumentationRoutingBenchmarks|TestPlanSimpleRoutes|TestPlanDocumentationRoutingBenchmarks|TestPlanSubstrate'; do
+    env -i PATH="$PATH" HOME="$HOME" GOOS=js GOARCH=wasm \
+      go test -timeout=20m -exec="$(go env GOROOT)/lib/wasm/go_js_wasm_exec" ./tests/integration -run "$pattern" -count=1
+  done
 }
 
 studio() {

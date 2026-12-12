@@ -164,7 +164,14 @@ func DesignSceneForEdit(doc *model.Document, opts DesignOptions, evaluate func(*
 			}{"column", "column", 0, baseGap})
 		}
 	}
-	if flexible && grouped && !scene.HasModelAppearance(root) {
+	if scene.HasNativeAssembly(root) && root.Shape == "composite" && (root.Layout == nil || root.Layout.Mode == "auto" && root.Layout.Engine == "") {
+		specs = append(specs, struct {
+			name, mode string
+			cols       int
+			gap        float64
+		}{"native-clearance", "", 0, baseGap})
+	}
+	if flexible && grouped && (!scene.HasModelAppearance(root) || scene.HasNativeAssembly(root)) {
 		for _, mode := range []string{"column", "row", "auto"} {
 			specs = append(specs, struct {
 				name, mode string
@@ -293,7 +300,9 @@ func DesignSceneForEdit(doc *model.Document, opts DesignOptions, evaluate func(*
 		}
 		// Resolve once. Rendering and diagnostics consume this exact chosen geometry.
 		var resolved *model.Node
-		if strings.HasPrefix(name, "compact-groups-order-") {
+		if name == "native-clearance" {
+			resolved = layout.ResolvedNativeClearance(candidate.Scene(), candidate.Canvas)
+		} else if strings.HasPrefix(name, "compact-groups-order-") {
 			resolved = layout.ResolvedGroupOrder(candidate.Scene(), candidate.Canvas, spec.cols)
 		} else if strings.HasPrefix(name, "compact-groups-") {
 			resolved = layout.ResolvedDesignGraph(candidate.Scene(), candidate.Canvas)
@@ -360,7 +369,7 @@ func DesignSceneForEdit(doc *model.Document, opts DesignOptions, evaluate func(*
 		}
 		// A prettier bounding box cannot buy a newly hidden node, crossed body or
 		// lost label. Keep the baseline if no candidate is safely better.
-		if !designDefectsAcceptable(defects, baseline, opts.Previous != nil || scene.HasModelAppearance(root)) {
+		if !designDefectsAcceptable(defects, baseline, opts.Previous != nil || scene.HasModelAppearance(root) && !scene.HasNativeAssembly(root)) {
 			continue
 		}
 		if designBetter(current, best, width) {
