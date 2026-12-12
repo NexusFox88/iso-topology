@@ -27,7 +27,7 @@ func designCommand(args []string) error {
 		return err
 	}
 	if fs.NArg() != 2 {
-		return fmt.Errorf("usage: isotopo design [--state file] [--width 960] [--reflow] <input.yaml|input.d2|-> <output-dir>")
+		return fmt.Errorf("usage: isotopo design [--state file] [--width 960] [--reading-views] [--reflow] <input.yaml|input.d2|-> <output-dir>")
 	}
 	in, out := fs.Arg(0), fs.Arg(1)
 	var data []byte

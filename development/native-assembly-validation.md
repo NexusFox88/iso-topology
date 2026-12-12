@@ -58,8 +58,8 @@ At 960px, generic rich assemblies retained all 20/20/19 atomic nodes and
 inference. Complete same-source reading coverage used 22/26/25 detail views.
 These counts describe coverage, not a compact presentation claim.
 
-The ordinary native assembly variant passed sequential rename, width and
-material edits on the same three graphs. Material changes moved no nodes;
+Both the basic and rich native assembly variants passed sequential rename, width
+and material edits on the same three graphs. Material changes moved no nodes;
 saving/reopening moved no nodes; final reading coverage stayed complete. Real
 Studio editing, undo/redo and refresh retained 19 nodes and 28 connections. The
 existing Studio regression suite passed 85/85 checks. A real stdio MCP client
