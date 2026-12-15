@@ -13,6 +13,7 @@ import (
 // frame and final content are shared by consumers; there is no document-keyed
 // or cross-request cache that can become stale after an edit.
 type resolvedPlanScene struct {
+	Routing       *routing.RoutingReport
 	node          *model.Node
 	Rects         []geometry.PlanRect
 	byID          map[string]geometry.PlanRect
@@ -33,6 +34,11 @@ func ResolvePlanScene(n *model.Node, theme *model.Theme, canvas *model.Canvas, o
 }
 
 func resolvePlanSceneGeometry(n *model.Node, rects []geometry.PlanRect, canvas *model.Canvas, optimize, details bool) *resolvedPlanScene {
+	if canvas != nil && canvas.Routing == "negotiated" {
+		copy := *n
+		copy.Connectors = scene.PolicyConnectors(n, canvas)
+		n = &copy
+	}
 	p := &resolvedPlanScene{node: n, Rects: rects, details: details}
 	p.byID, p.Edges = routing.RoutePlanGeometry(n, rects, optimize)
 	if len(rects) == 0 {
@@ -43,6 +49,12 @@ func resolvePlanSceneGeometry(n *model.Node, rects []geometry.PlanRect, canvas *
 		p.Edges, p.Content = routing.RefinePlanRoutesContent(rects, p.Edges, p.ox, p.oy, 32)
 		p.Edges, p.Content, p.Crowding = routing.RefinePlanRouteCrowding(rects, p.Edges, p.Content, p.ox, p.oy)
 		p.Edges, p.Content = routing.SimplifyPlanRoutes(rects, p.Edges, p.Content, p.ox, p.oy)
+		p.Crowding = routing.ObservePlanRouteCrowding(rects, p.Edges, p.ox, p.oy)
+	}
+	if canvas != nil && canvas.Routing == "negotiated" {
+		p.Edges, p.Routing = routing.NegotiatePlan(rects, p.Edges, canvas)
+		p.Content = nil
+		p.ox, p.oy, p.width, p.height = routing.PlanFrame(rects, p.Edges, canvas)
 		p.Crowding = routing.ObservePlanRouteCrowding(rects, p.Edges, p.ox, p.oy)
 	}
 	return p

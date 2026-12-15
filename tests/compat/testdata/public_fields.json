@@ -31,6 +31,7 @@
     {"Name": "Frac", "Type": "float64", "Tag": "json:\"frac\"", "Anonymous": false}
   ],
   "Canvas": [
+    {"Name": "Routing", "Type": "string", "Tag": "yaml:\"routing,omitempty\" json:\"routing,omitempty\"", "Anonymous": false},
     {"Name": "Background", "Type": "string", "Tag": "yaml:\"background,omitempty\" json:\"background,omitempty\"", "Anonymous": false},
     {"Name": "Grid", "Type": "string", "Tag": "yaml:\"grid,omitempty\" json:\"grid,omitempty\"", "Anonymous": false},
     {"Name": "GridColor", "Type": "string", "Tag": "yaml:\"gridColor,omitempty\" json:\"gridColor,omitempty\"", "Anonymous": false},
@@ -680,6 +681,7 @@
     {"Name": "ProjectedEmPX", "Type": "float64", "Tag": "json:\"projected_em_px\"", "Anonymous": false}
   ],
   "RenderReport": [
+    {"Name": "Routing", "Type": "*RoutingReport", "Tag": "json:\"routing,omitempty\"", "Anonymous": false},
     {"Name": "Display", "Type": "*DisplayReport", "Tag": "json:\"display,omitempty\"", "Anonymous": false},
     {"Name": "Readability", "Type": "ReadabilityReport", "Tag": "json:\"readability\"", "Anonymous": false},
     {"Name": "Defects", "Type": "[]ReportDefect", "Tag": "json:\"defects\"", "Anonymous": false},
@@ -701,6 +703,7 @@
     {"Name": "Patch", "Type": "*Patch", "Tag": "json:\"patch,omitempty\"", "Anonymous": false}
   ],
   "SceneResult": [
+    {"Name": "Routing", "Type": "*RoutingReport", "Tag": "json:\"routing,omitempty\"", "Anonymous": false},
     {"Name": "Errors", "Type": "[]Issue", "Tag": "json:\"errors,omitempty\"", "Anonymous": false},
     {"Name": "SVG", "Type": "string", "Tag": "json:\"svg\"", "Anonymous": false},
     {"Name": "Routes", "Type": "[]ConnectorRoute", "Tag": "json:\"routes\"", "Anonymous": false},
@@ -812,6 +815,7 @@
     {"Name": "Issues", "Type": "[]Issue", "Tag": "json:\"issues,omitempty\"", "Anonymous": false}
   ],
   "LayoutState": [
+    {"Name": "Routes", "Type": "map[string]RoutePreference", "Tag": "json:\"routes,omitempty\"", "Anonymous": false},
     {"Name": "Presentation", "Type": "string", "Tag": "json:\"presentation,omitempty\"", "Anonymous": false},
     {"Name": "Purpose", "Type": "string", "Tag": "json:\"purpose,omitempty\"", "Anonymous": false},
     {"Name": "DisplayWidth", "Type": "float64", "Tag": "json:\"display_width,omitempty\"", "Anonymous": false},
@@ -860,5 +864,55 @@
     {"Name": "Edges", "Type": "[]int", "Tag": "json:\"edges\"", "Anonymous": false},
     {"Name": "SVG", "Type": "string", "Tag": "json:\"-\"", "Anonymous": false},
     {"Name": "Report", "Type": "RenderReport", "Tag": "json:\"report\"", "Anonymous": false}
+  ],
+  "CorridorUse": [
+    {"Name": "A", "Type": "[2]float64", "Tag": "json:\"a\"", "Anonymous": false},
+    {"Name": "B", "Type": "[2]float64", "Tag": "json:\"b\"", "Anonymous": false},
+    {"Name": "Capacity", "Type": "int", "Tag": "json:\"capacity\"", "Anonymous": false},
+    {"Name": "Demand", "Type": "int", "Tag": "json:\"demand\"", "Anonymous": false},
+    {"Name": "Width", "Type": "float64", "Tag": "json:\"width\"", "Anonymous": false}
+  ],
+  "RoutePreference": [
+    {"Name": "PreserveCorners", "Type": "bool", "Tag": "json:\"preserve_corners,omitempty\"", "Anonymous": false},
+    {"Name": "SceneHash", "Type": "string", "Tag": "json:\"scene_hash,omitempty\"", "Anonymous": false},
+    {"Name": "From", "Type": "string", "Tag": "json:\"from\"", "Anonymous": false},
+    {"Name": "To", "Type": "string", "Tag": "json:\"to\"", "Anonymous": false},
+    {"Name": "Projection", "Type": "string", "Tag": "json:\"projection\"", "Anonymous": false},
+    {"Name": "SourceAnchor", "Type": "string", "Tag": "json:\"source_anchor\"", "Anonymous": false},
+    {"Name": "TargetAnchor", "Type": "string", "Tag": "json:\"target_anchor\"", "Anonymous": false},
+    {"Name": "SourceOrigin", "Type": "[3]float64", "Tag": "json:\"source_origin\"", "Anonymous": false},
+    {"Name": "TargetOrigin", "Type": "[3]float64", "Tag": "json:\"target_origin\"", "Anonymous": false},
+    {"Name": "World", "Type": "[][3]float64", "Tag": "json:\"world\"", "Anonymous": false}
+  ],
+  "RoutingConflict": [
+    {"Name": "First", "Type": "int", "Tag": "json:\"first\"", "Anonymous": false},
+    {"Name": "Second", "Type": "int", "Tag": "json:\"second\"", "Anonymous": false},
+    {"Name": "Crossings", "Type": "int", "Tag": "json:\"crossings\"", "Anonymous": false},
+    {"Name": "Overlap", "Type": "float64", "Tag": "json:\"overlap\"", "Anonymous": false}
+  ],
+  "RoutingObjective": [
+    {"Name": "Physical", "Type": "int", "Tag": "json:\"physical\"", "Anonymous": false},
+    {"Name": "Labels", "Type": "int", "Tag": "json:\"labels\"", "Anonymous": false},
+    {"Name": "Capacity", "Type": "int", "Tag": "json:\"capacity_overflow\"", "Anonymous": false},
+    {"Name": "Crossings", "Type": "int", "Tag": "json:\"crossings\"", "Anonymous": false},
+    {"Name": "Overlap", "Type": "float64", "Tag": "json:\"overlap\"", "Anonymous": false},
+    {"Name": "Changes", "Type": "int", "Tag": "json:\"changes\"", "Anonymous": false},
+    {"Name": "Bends", "Type": "int", "Tag": "json:\"bends\"", "Anonymous": false},
+    {"Name": "Length", "Type": "float64", "Tag": "json:\"length\"", "Anonymous": false}
+  ],
+  "RoutingReport": [
+    {"Name": "SearchOperations", "Type": "int", "Tag": "json:\"search_operations\"", "Anonymous": false},
+    {"Name": "SearchBudget", "Type": "int", "Tag": "json:\"search_budget\"", "Anonymous": false},
+    {"Name": "Policy", "Type": "string", "Tag": "json:\"policy\"", "Anonymous": false},
+    {"Name": "Status", "Type": "string", "Tag": "json:\"status\"", "Anonymous": false},
+    {"Name": "Passes", "Type": "int", "Tag": "json:\"passes\"", "Anonymous": false},
+    {"Name": "Operations", "Type": "int", "Tag": "json:\"operations\"", "Anonymous": false},
+    {"Name": "Budget", "Type": "int", "Tag": "json:\"budget\"", "Anonymous": false},
+    {"Name": "Exhausted", "Type": "bool", "Tag": "json:\"exhausted\"", "Anonymous": false},
+    {"Name": "Before", "Type": "RoutingObjective", "Tag": "json:\"before\"", "Anonymous": false},
+    {"Name": "After", "Type": "RoutingObjective", "Tag": "json:\"after\"", "Anonymous": false},
+    {"Name": "Conflicts", "Type": "[]RoutingConflict", "Tag": "json:\"conflicts\"", "Anonymous": false},
+    {"Name": "Corridors", "Type": "[]CorridorUse", "Tag": "json:\"corridors\"", "Anonymous": false},
+    {"Name": "Preferences", "Type": "map[string]RoutePreference", "Tag": "json:\"preferences,omitempty\"", "Anonymous": false}
   ]
 }

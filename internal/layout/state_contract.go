@@ -48,6 +48,19 @@ func ValidateLayoutState(source *model.Node, state *LayoutState) error {
 	if state.Version != 1 {
 		return fmt.Errorf("unsupported layout state version %d", state.Version)
 	}
+	if len(state.Routes) > 64 {
+		return fmt.Errorf("too many saved routes")
+	}
+	routeKeys := make([]string, 0, len(state.Routes))
+	for key := range state.Routes {
+		routeKeys = append(routeKeys, key)
+	}
+	sort.Strings(routeKeys)
+	for _, key := range routeKeys {
+		if !model.ValidRoutePreference(state.Routes[key]) {
+			return fmt.Errorf("invalid saved route %q", key)
+		}
+	}
 	keys := make([]string, 0, len(state.Positions))
 	for key := range state.Positions {
 		keys = append(keys, key)

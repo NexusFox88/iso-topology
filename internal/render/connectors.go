@@ -53,7 +53,42 @@ func scaleDashForWidth(dash string, width float64) string {
 // depthSort is the WS-A canvas.depthSort flag: routes are layered by endpoint
 // depth instead of pinned under all bodies.
 func InjectCompositeConnectors(svg string, conns []*model.Connector, infos []scene.PartInfo, sceneParts []*model.CompositePart, nSubstrates int, rc *RouteCollector, depthSort bool, protection *routing.ScreenLabelProtection, bodySources ...routing.ConnectorTextBodySource) (string, []geometry.ScreenRect) {
+	return injectCompositeConnectors(svg, conns, infos, sceneParts, nSubstrates, rc, depthSort, protection, nil, bodySources...)
+}
+func injectCompositeConnectors(svg string, conns []*model.Connector, infos []scene.PartInfo, sceneParts []*model.CompositePart, nSubstrates int, rc *RouteCollector, depthSort bool, protection *routing.ScreenLabelProtection, canvas *model.Canvas, bodySources ...routing.ConnectorTextBodySource) (string, []geometry.ScreenRect) {
 	paths := routing.NewIsoRouter(conns, infos, sceneParts)
+	// PolicyConnectors provides request-owned copies. Resolve implicit type
+	// size before both routing and paint, preserving authored sizes.
+	if canvas != nil && canvas.Routing == "negotiated" && model.RoutingDisplayWidth(canvas) > 0 && len(infos) > 0 {
+		lo, hi := math.Inf(1), math.Inf(-1)
+		for _, part := range infos {
+			b := geometry.RegionBounds(routing.PartBodyRegion(part, paths.Anchors.Tx, paths.Anchors.Ty))
+			lo = math.Min(lo, b.X0)
+			hi = math.Max(hi, b.X1)
+		}
+		size := math.Min(30, math.Max(13, math.Ceil(11*(hi-lo)/model.RoutingDisplayWidth(canvas))))
+		for _, c := range conns {
+			if c != nil && c.Label != "" && c.LabelFontSize == 0 {
+				c.LabelFontSize = size
+			}
+		}
+	}
+	var bodySource routing.ConnectorTextBodySource
+	if len(bodySources) > 0 && bodySources[0] != nil {
+		var body routing.ConnectorTextBodies
+		loaded, supported := false, false
+		bodySource = func() (routing.ConnectorTextBodies, bool) {
+			if !loaded {
+				body, supported = bodySources[0]()
+				loaded = true
+			}
+			return body, supported
+		}
+	}
+	paths.PrepareNegotiated(conns, infos, canvas, bodySource)
+	if rc != nil {
+		rc.Negotiation = paths.Negotiation
+	}
 	ar := paths.Anchors
 	effFrom, effTo := paths.From, paths.To
 	tx, ty := ar.Tx, ar.Ty
@@ -158,6 +193,10 @@ func InjectCompositeConnectors(svg string, conns []*model.Connector, infos []sce
 		// separate, so data-connector / Studio hit-testing is unaffected.
 		styleKey := stroke + "|" + fmt.Sprintf("%.2f", width) + "|" + dash
 		coincidenceTolerance := 4.0
+		if canvas != nil && canvas.Routing == "negotiated" {
+			// Negotiation owns lane geometry; rendering must not merge near lanes.
+			coincidenceTolerance = 1e-6
+		}
 		if curved {
 			// A control triple must never be reused as a three-point polyline,
 			// nor snapped off its curve to a merely nearby control triple.
@@ -338,14 +377,11 @@ func InjectCompositeConnectors(svg string, conns []*model.Connector, infos []sce
 		if c.Arrow == "triangle" && len(pts) >= 2 {
 			end := pts[len(pts)-1]
 			prev := pts[len(pts)-2]
-			theta := math.Atan2(end[1]-prev[1], end[0]-prev[0])
-			size := 6.0 + width
-			tipX, tipY := end[0], end[1]
-			b1x := tipX - size*math.Cos(theta) - size*0.5*math.Sin(theta)
-			b1y := tipY - size*math.Sin(theta) + size*0.5*math.Cos(theta)
-			b2x := tipX - size*math.Cos(theta) + size*0.5*math.Sin(theta)
-			b2y := tipY - size*math.Sin(theta) - size*0.5*math.Cos(theta)
-			arrowPoints := routing.SvgPoints([][2]float64{{tipX, tipY}, {b1x, b1y}, {b2x, b2y}})
+			triangle := geometry.ConnectorArrowTriangle(end, prev, width)
+			tipX, tipY := triangle[0][0], triangle[0][1]
+			b1x, b1y := triangle[1][0], triangle[1][1]
+			b2x, b2y := triangle[2][0], triangle[2][1]
+			arrowPoints := routing.SvgPoints(triangle)
 			arrowBounds := geometry.ScreenRect{X0: math.Inf(1), Y0: math.Inf(1), X1: math.Inf(-1), Y1: math.Inf(-1)}
 			for _, p := range arrowPoints {
 				trackInk(svgdoc.MinSvgRect{MinX: p[0] - 1, MinY: p[1] - 1, MaxX: p[0] + 1, MaxY: p[1] + 1})
@@ -485,21 +521,12 @@ func InjectCompositeConnectors(svg string, conns []*model.Connector, infos []sce
 	}
 	placements := routing.ResolveConnectorText(measuredLabels, bodyRects, placedPills, labelObstacles, labelStrokes)
 	var refined []bool
-	var bodySource routing.ConnectorTextBodySource
-	if len(bodySources) > 0 && bodySources[0] != nil {
-		var body routing.ConnectorTextBodies
-		loaded, supported := false, false
-		bodySource = func() (routing.ConnectorTextBodies, bool) {
-			if !loaded {
-				body, supported = bodySources[0]()
-				loaded = true
-			}
-			return body, supported
-		}
+	if bodySource != nil {
 		refined = routing.RefineConnectorTextBodies(placements, measuredLabels, placedPills, labelObstacles, labelStrokes, bodySource)
 	}
 	routing.RefineConnectorTextJoint(placements, measuredLabels, bodyRects, placedPills, labelObstacles, labelStrokes, bodySource)
 	modelRefined := routing.RefineModelConnectorText(placements, measuredLabels, placedPills, labelObstacles, labelStrokes, bodySource)
+	paths.Negotiation.ObservePlacements(placements)
 	if len(refined) == 0 {
 		refined = make([]bool, len(placements))
 	}

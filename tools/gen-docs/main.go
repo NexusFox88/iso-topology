@@ -521,6 +521,7 @@ func canvasSchema() map[string]any {
 		"type":        "object",
 		"description": "Document-level backdrop (iso ground grid, solid color, etc.)",
 		"properties": map[string]any{
+			"routing":    map[string]any{"type": "string", "enum": []string{"", "negotiated"}, "description": "Opt-in bounded congestion negotiation. Omit to retain ordinary route behavior."},
 			"background": map[string]any{"type": "string", "description": "Solid background color (CSS color)."},
 			"grid":       map[string]any{"type": "string", "enum": []string{"iso", "dots", "hatch", "solid", "none"}, "description": "Backdrop pattern. iso = diamond rhombus lattice."},
 			"gridColor":  map[string]any{"type": "string", "description": "Pattern stroke / dot color."},

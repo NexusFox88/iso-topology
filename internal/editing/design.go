@@ -239,7 +239,7 @@ func DesignSceneForEdit(doc *model.Document, opts DesignOptions, evaluate func(*
 			cols       int
 			gap        float64
 		}{{"stable", "", 0, 0}}, specs...)
-		if scene.HasModelAppearance(root) {
+		if scene.HasModelAppearance(root) || doc.Canvas != nil && doc.Canvas.Routing == "negotiated" {
 			// Local edits in an established advanced-appearance project retain
 			// its composition. Stabilization and insertion repair still run;
 			// exhaustive whole-scene alternatives belong to explicit Reflow.
@@ -324,6 +324,14 @@ func DesignSceneForEdit(doc *model.Document, opts DesignOptions, evaluate func(*
 				break
 			}
 		}
+		if candidate.Canvas != nil && candidate.Canvas.Routing == "negotiated" {
+			cc := *candidate.Canvas
+			candidate.Canvas = &cc
+			model.SetRoutingDisplayWidth(candidate.Canvas, width)
+			if opts.Previous != nil && !opts.Reflow {
+				model.SetCanvasRoutePreferences(candidate.Canvas, opts.Previous.Routes)
+			}
+		}
 		drawn, report := evaluate(candidate)
 		if len(drawn.Errors) > 0 {
 			if renderFailure == nil {
@@ -334,6 +342,9 @@ func DesignSceneForEdit(doc *model.Document, opts DesignOptions, evaluate func(*
 		space := observeDesignOutput(drawn, &report, width)
 		defects := diagnostics.SceneVisualDefectsObserved(candidate.Scene(), candidate.Theme, candidate.Canvas, &drawn)
 		state := layout.CaptureLayoutState(resolved)
+		if drawn.Routing != nil {
+			state.Routes = drawn.Routing.Preferences
+		}
 		movement := 0.0
 		if opts.Previous != nil && !opts.Reflow {
 			movement = layout.LayoutMovement(state, *opts.Previous)
@@ -391,6 +402,9 @@ func DesignSceneForEdit(doc *model.Document, opts DesignOptions, evaluate func(*
 	if doc.Theme != nil {
 		profile = "authored"
 	}
+	if best.scene.Routing != nil {
+		best.state.Routes = best.scene.Routing.Preferences
+	}
 	return DesignResult{defects: best.defects, document: best.doc, State: best.state, Movement: best.movement, Scene: best.scene, Report: best.report, Candidate: best.name, Candidates: len(specs) + extra, Profile: profile, Issues: diagnostics.Validate(best.doc)}, nil
 }
 
@@ -399,6 +413,9 @@ func designBetter(a, b *designCandidate, width float64) bool {
 	critical := func(c *designCandidate) int {
 		r := c.report.Readability
 		count := r.Occlusions + r.BodyOcclusions + r.Tunnels + r.Overlaps
+		if c.report.Routing != nil {
+			count += c.report.Routing.After.Physical
+		}
 		for k := range c.defects {
 			if k.Kind == "route-covered" {
 				count++
@@ -432,7 +449,7 @@ func designBetter(a, b *designCandidate, width float64) bool {
 		}
 		return n
 	}
-	if a.doc != nil && b.doc != nil && scene.HasModelAppearance(a.doc.Scene()) && scene.HasModelAppearance(b.doc.Scene()) {
+	if a.doc != nil && b.doc != nil && ((a.report.Routing != nil && b.report.Routing != nil) || (scene.HasModelAppearance(a.doc.Scene()) && scene.HasModelAppearance(b.doc.Scene()))) {
 		if av, bv := blockedLabels(a), blockedLabels(b); av != bv {
 			return av < bv
 		}
@@ -454,6 +471,21 @@ func designBetter(a, b *designCandidate, width float64) bool {
 	}
 	if math.Abs(ae-be) > .25 {
 		return ae > be
+	}
+	// Capacity is layout feedback after readable scale and stable positions,
+	// not permission to stretch the composition until its text becomes tiny.
+	if a.report.Routing != nil && b.report.Routing != nil {
+		av, bv := a.report.Routing.After, b.report.Routing.After
+		if av.Labels != bv.Labels {
+			return av.Labels < bv.Labels
+		}
+		if av.Capacity != bv.Capacity {
+			return av.Capacity < bv.Capacity
+		}
+		conflictA, conflictB := float64(av.Crossings)*32+av.Overlap, float64(bv.Crossings)*32+bv.Overlap
+		if math.Abs(conflictA-conflictB) > .01 {
+			return conflictA < conflictB
+		}
 	}
 	// Visible intersections take precedence over secondary arrow spacing.
 	if ar.Crossings != br.Crossings {

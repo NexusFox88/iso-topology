@@ -99,8 +99,9 @@ func r2SegCross(a, b, p, q [2]float64) bool {
 // Ties on cost break on the state index so the search order (and therefore
 // the reconstructed route among equal-cost alternatives) is reproducible.
 type r2Item struct {
-	cost  float64
-	state int
+	cost     float64
+	priority float64
+	state    int
 }
 
 type r2Heap []r2Item
@@ -108,8 +109,8 @@ type r2Heap []r2Item
 func (h r2Heap) Len() int { return len(h) }
 
 func (h r2Heap) Less(a, b int) bool {
-	if h[a].cost != h[b].cost {
-		return h[a].cost < h[b].cost
+	if h[a].priority != h[b].priority {
+		return h[a].priority < h[b].priority
 	}
 	return h[a].state < h[b].state
 }
@@ -143,6 +144,26 @@ func Route(src, dst RouterAnchor, obstacles []geometry.PlanRect, placedRoutes []
 }
 
 func routeWithClearance(src, dst RouterAnchor, obstacles []geometry.PlanRect, placedRoutes [][][2]float64, clearance bool) [][2]float64 {
+	return routeWithSearchBudget(src, dst, obstacles, placedRoutes, clearance, nil)
+}
+
+type routeSearchBudget struct {
+	used, limit int
+	exhausted   bool
+}
+
+func (b *routeSearchBudget) spend() bool {
+	if b == nil {
+		return true
+	}
+	if b.used >= b.limit {
+		b.exhausted = true
+		return false
+	}
+	b.used++
+	return true
+}
+func routeWithSearchBudget(src, dst RouterAnchor, obstacles []geometry.PlanRect, placedRoutes [][][2]float64, clearance bool, budget *routeSearchBudget) [][2]float64 {
 	if math.Abs(src.X-dst.X) < 1e-6 && math.Abs(src.Y-dst.Y) < 1e-6 {
 		return nil
 	}
@@ -201,11 +222,17 @@ func routeWithClearance(src, dst RouterAnchor, obstacles []geometry.PlanRect, pl
 		c := r2LenCost * (math.Abs(bx-ax) + math.Abs(by-ay))
 		pts := [][2]float64{{ax, ay}, {bx, by}}
 		for _, r := range obs {
+			if !budget.spend() {
+				return math.Inf(1)
+			}
 			if geometry.RouteHitsRect(pts, r) {
 				c += r2TunnelCost
 			}
 		}
 		for _, s := range placedSegs {
+			if !budget.spend() {
+				return math.Inf(1)
+			}
 			if clearance {
 				dx, dy := bx-ax, by-ay
 				ex, ey := s[1][0]-s[0][0], s[1][1]-s[0][1]
@@ -223,17 +250,20 @@ func routeWithClearance(src, dst RouterAnchor, obstacles []geometry.PlanRect, pl
 	}
 	hCost := make([]float64, nx*ny)
 	vCost := make([]float64, nx*ny)
-	for j := 0; j < ny; j++ {
-		for i := 0; i < nx; i++ {
-			if i+1 < nx {
-				hCost[j*nx+i] = segCost(xs[i], ys[j], xs[i+1], ys[j])
-			}
-			if j+1 < ny {
-				vCost[j*nx+i] = segCost(xs[i], ys[j], xs[i], ys[j+1])
+	if budget == nil {
+		for j := 0; j < ny; j++ {
+			for i := 0; i < nx; i++ {
+				if i+1 < nx {
+					hCost[j*nx+i] = segCost(xs[i], ys[j], xs[i+1], ys[j])
+				}
+				if j+1 < ny {
+					vCost[j*nx+i] = segCost(xs[i], ys[j], xs[i], ys[j+1])
+				}
 			}
 		}
-	}
 
+	}
+	hReady, vReady := make([]bool, nx*ny), make([]bool, nx*ny)
 	// Dijkstra over (cell, heading) states.
 	nStates := nx * ny * 4
 	dist := make([]float64, nStates)
@@ -245,19 +275,59 @@ func routeWithClearance(src, dst RouterAnchor, obstacles []geometry.PlanRect, pl
 	stateOf := func(i, j, d int) int { return (j*nx+i)*4 + d }
 	start := stateOf(si, sj, r2Dir(src.DX, src.DY))
 	dist[start] = 0
-	h := &r2Heap{{0, start}}
+	estimate := func(i, j int) float64 {
+		if budget == nil {
+			return 0
+		}
+		return r2LenCost * (math.Abs(xs[i]-dst.X) + math.Abs(ys[j]-dst.Y))
+	}
+	h := &r2Heap{{cost: 0, state: start, priority: estimate(si, sj)}}
+	arrival := math.Inf(1)
 	for h.Len() > 0 {
+		if budget != nil && budget.exhausted {
+			return nil
+		}
 		it := heap.Pop(h).(r2Item)
+		if budget != nil && it.priority > arrival {
+			break
+		}
 		if it.cost > dist[it.state] {
 			continue
 		}
 		cell, d := it.state/4, it.state%4
 		i, j := cell%nx, cell/nx
+		if budget != nil && i == ti && j == tj && d != r2Dir(dst.DX, dst.DY) {
+			total := it.cost
+			if d != r2Dir(dst.DX, dst.DY)^1 {
+				total += r2BendCost
+			}
+			arrival = math.Min(arrival, total)
+		}
 		for nd := 0; nd < 4; nd++ {
 			if nd == d^1 {
 				continue // no immediate reversal (doubled-back segment)
 			}
 			ni, nj, ec := i, j, 0.0
+			if budget != nil {
+				xi, yj := i, j
+				if nd == 1 {
+					xi--
+				}
+				if nd == 3 {
+					yj--
+				}
+				if xi >= 0 && yj >= 0 && xi < nx && yj < ny {
+					idx := yj*nx + xi
+					if nd < 2 && xi+1 < nx && !hReady[idx] {
+						hCost[idx] = segCost(xs[xi], ys[yj], xs[xi+1], ys[yj])
+						hReady[idx] = true
+					}
+					if nd >= 2 && yj+1 < ny && !vReady[idx] {
+						vCost[idx] = segCost(xs[xi], ys[yj], xs[xi], ys[yj+1])
+						vReady[idx] = true
+					}
+				}
+			}
 			switch nd {
 			case 0:
 				if i+1 >= nx {
@@ -288,7 +358,7 @@ func routeWithClearance(src, dst RouterAnchor, obstacles []geometry.PlanRect, pl
 			if c < dist[ns] {
 				dist[ns] = c
 				prev[ns] = it.state
-				heap.Push(h, r2Item{c, ns})
+				heap.Push(h, r2Item{cost: c, state: ns, priority: c + estimate(ni, nj)})
 			}
 		}
 	}

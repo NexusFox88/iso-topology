@@ -47,3 +47,39 @@ Port connections work in isometric and plan views. Segment dragging is supported
 Drag an unambiguous visible segment in the isometric view. Release commits the preview and creates an undo step. Escape cancels the gesture. Explicit `waypoints3d` preserve the chosen world-space path, so later automatic repair may leave it unchanged.
 
 Manual paths can still intersect bodies. After moving nodes or groups, inspect authored waypoints and run [quality checks](./quality.md). Full fields are in the [YAML reference](../reference/dsl-yaml.md).
+
+## Coordinate automatic routes
+
+For a graph with competing routes, ask your agent:
+
+> Enable coordinated routing for this diagram. Keep every node and connection,
+> preserve explicit ports and waypoints, and save the SVG and editable project.
+> Check the result at its intended reading width and report unresolved conflicts.
+
+This is an optional routing policy. It leaves ordinary diagrams unchanged.
+In Studio, select the canvas and use **Route coordination → negotiated**, or
+have the agent add this document setting:
+
+```yaml
+canvas:
+  routing: negotiated
+```
+
+Automatic connections use orthogonal world-space paths. The router considers
+endpoint faces, ordered fan-out, separate lanes, available passage width and
+competing routes together. It can move a flexible route out of a constrained
+route's passage, then check labels against the resulting arrangement. Explicit
+anchors, ports, elbows, bends and waypoints remain constraints; coordinated
+routing does not silently move them.
+
+Keep the editable project when iterating. It stores resolved route preferences
+alongside node positions, without turning automatic coordinates into authored
+waypoints. Reopening an unchanged project replays the accepted routes. Editing
+an endpoint can repair its approach while retaining usable existing corridors;
+use an explicit reflow when you want a new overall composition.
+
+Coordination is bounded, not a promise that every graph has a crossing-free
+layout. A dense scene, fixed ports or a narrow passage can still require more
+space. Read the [routing report](../reference/diagnostics.md#coordinated-routing)
+and inspect the exported image. `needs-attention` and `budget-exhausted` are
+unresolved results, not successful quality certificates.

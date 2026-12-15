@@ -1,0 +1,72 @@
+# Semantic architecture only: no fixed coordinates, bends, or waypoints.
+canvas: {routing: negotiated}
+nodes:
+  scene:
+    shape: composite
+    layout: {mode: auto}
+    parts:
+      - id: experience
+        shape: group
+        label: Experience
+        layout: {mode: auto}
+        parts:
+          - {"id": "client", "label": "Client", "shape": "rectangle"}
+          - {"id": "gateway", "label": "Gateway", "shape": "rectangle"}
+          - {"id": "session", "label": "Session cache", "shape": "cylinder"}
+      - id: inference
+        shape: group
+        label: Inference
+        layout: {mode: auto}
+        parts:
+          - {"id": "orchestrator", "label": "Orchestrator", "shape": "rectangle"}
+          - {"id": "retriever", "label": "Retriever", "shape": "rectangle"}
+          - {"id": "ranker", "label": "Reranker", "shape": "rectangle"}
+          - {"id": "model", "label": "Model gateway", "shape": "rectangle"}
+          - {"id": "guard", "label": "Guardrails", "shape": "rectangle"}
+      - id: knowledge
+        shape: group
+        label: Knowledge
+        layout: {mode: auto}
+        parts:
+          - {"id": "ingest", "label": "Ingestion", "shape": "rectangle"}
+          - {"id": "queue", "label": "Event queue", "shape": "rectangle"}
+          - {"id": "embed", "label": "Embeddings", "shape": "rectangle"}
+          - {"id": "vectors", "label": "Vector store", "shape": "cylinder"}
+          - {"id": "lake", "label": "Data lake", "shape": "cylinder"}
+      - id: operations
+        shape: group
+        label: Operations
+        layout: {mode: auto}
+        parts:
+          - {"id": "traces", "label": "Tracing", "shape": "rectangle"}
+          - {"id": "eval", "label": "Evaluations", "shape": "rectangle"}
+          - {"id": "registry", "label": "Model registry", "shape": "rectangle"}
+          - {"id": "training", "label": "Training", "shape": "rectangle"}
+          - {"id": "deploy", "label": "Deployment", "shape": "rectangle"}
+    connectors:
+      - {"from": "client", "to": "gateway", "arrow": "triangle", "label": "request"}
+      - {"from": "gateway", "to": "orchestrator", "arrow": "triangle"}
+      - {"from": "gateway", "to": "session", "arrow": "triangle"}
+      - {"from": "orchestrator", "to": "retriever", "arrow": "triangle"}
+      - {"from": "retriever", "to": "vectors", "arrow": "triangle", "label": "events"}
+      - {"from": "retriever", "to": "ranker", "arrow": "triangle"}
+      - {"from": "ranker", "to": "orchestrator", "arrow": "triangle"}
+      - {"from": "orchestrator", "to": "model", "arrow": "triangle"}
+      - {"from": "model", "to": "guard", "arrow": "triangle", "label": "results"}
+      - {"from": "guard", "to": "gateway", "arrow": "triangle"}
+      - {"from": "ingest", "to": "queue", "arrow": "triangle"}
+      - {"from": "queue", "to": "embed", "arrow": "triangle"}
+      - {"from": "embed", "to": "vectors", "arrow": "triangle", "label": "request"}
+      - {"from": "queue", "to": "lake", "arrow": "triangle"}
+      - {"from": "lake", "to": "training", "arrow": "triangle"}
+      - {"from": "training", "to": "registry", "arrow": "triangle"}
+      - {"from": "registry", "to": "deploy", "arrow": "triangle", "label": "events"}
+      - {"from": "deploy", "to": "model", "arrow": "triangle"}
+      - {"from": "model", "to": "traces", "arrow": "triangle"}
+      - {"from": "orchestrator", "to": "traces", "arrow": "triangle"}
+      - {"from": "traces", "to": "eval", "arrow": "triangle", "label": "results"}
+      - {"from": "eval", "to": "registry", "arrow": "triangle"}
+      - {"from": "eval", "to": "lake", "arrow": "triangle"}
+      - {"from": "session", "to": "orchestrator", "arrow": "triangle"}
+      - {"from": "retriever", "to": "lake", "arrow": "triangle", "label": "request"}
+      - {"from": "gateway", "to": "orchestrator", "arrow": "triangle"}

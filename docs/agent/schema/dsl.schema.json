@@ -134,6 +134,14 @@
         "gridStep": {
           "description": "Tile size in world units (default 40).",
           "type": "number"
+        },
+        "routing": {
+          "description": "Opt-in bounded congestion negotiation. Omit to retain ordinary route behavior.",
+          "enum": [
+            "",
+            "negotiated"
+          ],
+          "type": "string"
         }
       },
       "type": "object"

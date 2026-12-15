@@ -12,6 +12,13 @@ import (
 // previously placed world routes. Resolve connectors in authored order; never
 // reuse this state across scenes or edit requests. No SVG is read or emitted.
 type IsoRouter struct {
+	negotiated                             []IsoPath
+	negotiatedSearchBudget                 *routeSearchBudget
+	negotiatedPreserveCorners              bool
+	negotiatedWorld                        [][3]float64
+	negotiatedAuto                         []bool
+	negotiatedShifts                       [][2]float64
+	Negotiation                            *RoutingReport
 	Anchors                                *AnchorResolver
 	From, To                               []string
 	obstacles                              []geometry.PlanRect

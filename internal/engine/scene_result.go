@@ -28,6 +28,10 @@ func RenderSceneWithReport(doc *model.Document) (render.SceneResult, diagnostics
 	}
 	report.ConnectorLabels = scene.ConnectorLabels
 	report.PlanLabels = scene.PlanLabels
+	report.Routing = scene.Routing
+	if scene.Routing != nil && scene.Routing.Status != "complete" {
+		report.Defects = append(report.Defects, diagnostics.ReportDefect{Kind: "routing-unresolved", Severity: "warning", Location: "connections", Message: "negotiated routing: " + scene.Routing.Status})
+	}
 	report.PlanRouteCrowding = scene.PlanRouteCrowding
 	report.IsoRouteCrowding = scene.IsoRouteCrowding
 	if c := scene.IsoRouteCrowding; c != nil {
