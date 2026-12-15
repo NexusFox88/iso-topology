@@ -274,8 +274,8 @@ func RenderCompositeWithVisibility(n *model.Node, theme *model.Theme, canvas *mo
 			}
 			return routing.ModelSceneTextBodyRegions(parts, infos)
 		}
-		conns := scenepkg.ModelConnectors(n)
-		svg, connRects = InjectCompositeConnectors(svg, conns, infos, n.Parts, nSubstrates, workRC, depthSorted, labelProtection, bodySource)
+		conns := scenepkg.PolicyConnectors(n, canvas)
+		svg, connRects = injectCompositeConnectors(svg, conns, infos, n.Parts, nSubstrates, workRC, depthSorted, labelProtection, canvas, bodySource)
 		if depthSorted && spatialVisibility {
 			svg = ApplyConnectorSpatial(svg, workRC, spatial, len(parts))
 		}

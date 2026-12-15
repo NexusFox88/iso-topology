@@ -563,3 +563,18 @@ type ThemeCap = catalog.ThemeCap
 // WorldPoint is a point in iso world coords (wx, wy, wz). Used for both
 // composite offsets and node anchors.
 type WorldPoint = model.WorldPoint
+
+// RoutePreference records a resolved route in editable project state.
+type RoutePreference = model.RoutePreference
+
+// RoutingObjective is the constraint-first objective of opt-in route coordination.
+type RoutingObjective = quality.RoutingObjective
+
+// RoutingReport records bounded negotiation and unresolved capacity or conflicts.
+type RoutingReport = routing.RoutingReport
+
+// RoutingConflict identifies two authored connector indexes still in conflict.
+type RoutingConflict = routing.RoutingConflict
+
+// CorridorUse identifies a projected passage whose demand exceeds its capacity.
+type CorridorUse = routing.CorridorUse

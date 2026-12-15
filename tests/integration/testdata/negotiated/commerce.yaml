@@ -1,0 +1,69 @@
+# Semantic architecture only: no fixed coordinates, bends, or waypoints.
+canvas: {routing: negotiated}
+nodes:
+  scene:
+    shape: composite
+    layout: {mode: auto}
+    parts:
+      - id: entry
+        shape: group
+        label: Entry
+        layout: {mode: auto}
+        parts:
+          - {"id": "browser", "label": "Browser", "shape": "rectangle"}
+          - {"id": "edge", "label": "Edge gateway", "shape": "rectangle"}
+          - {"id": "identity", "label": "Identity", "shape": "rectangle"}
+      - id: services
+        shape: group
+        label: Services
+        layout: {mode: auto}
+        parts:
+          - {"id": "catalog", "label": "Catalog", "shape": "rectangle"}
+          - {"id": "cart", "label": "Shopping cart", "shape": "rectangle"}
+          - {"id": "orders", "label": "Orders", "shape": "rectangle"}
+          - {"id": "payments", "label": "Payments", "shape": "rectangle"}
+          - {"id": "inventory", "label": "Inventory", "shape": "rectangle"}
+      - id: fulfilment
+        shape: group
+        label: Fulfilment
+        layout: {mode: auto}
+        parts:
+          - {"id": "events", "label": "Event bus", "shape": "rectangle"}
+          - {"id": "warehouse", "label": "Warehouse", "shape": "rectangle"}
+          - {"id": "shipping", "label": "Shipping", "shape": "rectangle"}
+          - {"id": "notifications", "label": "Notifications", "shape": "rectangle"}
+      - id: storage
+        shape: group
+        label: Storage
+        layout: {mode: auto}
+        parts:
+          - {"id": "cache", "label": "Cache", "shape": "cylinder"}
+          - {"id": "sql", "label": "Order database", "shape": "cylinder"}
+          - {"id": "audit", "label": "Audit log", "shape": "cylinder"}
+          - {"id": "search", "label": "Search index", "shape": "rectangle"}
+    connectors:
+      - {"from": "browser", "to": "edge", "arrow": "triangle", "label": "request"}
+      - {"from": "edge", "to": "identity", "arrow": "triangle"}
+      - {"from": "edge", "to": "catalog", "arrow": "triangle"}
+      - {"from": "edge", "to": "cart", "arrow": "triangle"}
+      - {"from": "edge", "to": "orders", "arrow": "triangle", "label": "events"}
+      - {"from": "catalog", "to": "search", "arrow": "triangle"}
+      - {"from": "cart", "to": "cache", "arrow": "triangle"}
+      - {"from": "orders", "to": "payments", "arrow": "triangle"}
+      - {"from": "payments", "to": "orders", "arrow": "triangle", "label": "results"}
+      - {"from": "orders", "to": "inventory", "arrow": "triangle"}
+      - {"from": "inventory", "to": "orders", "arrow": "triangle"}
+      - {"from": "orders", "to": "sql", "arrow": "triangle"}
+      - {"from": "orders", "to": "events", "arrow": "triangle", "label": "request"}
+      - {"from": "events", "to": "warehouse", "arrow": "triangle"}
+      - {"from": "warehouse", "to": "inventory", "arrow": "triangle"}
+      - {"from": "warehouse", "to": "shipping", "arrow": "triangle"}
+      - {"from": "shipping", "to": "notifications", "arrow": "triangle", "label": "events"}
+      - {"from": "notifications", "to": "browser", "arrow": "triangle"}
+      - {"from": "payments", "to": "audit", "arrow": "triangle"}
+      - {"from": "identity", "to": "audit", "arrow": "triangle"}
+      - {"from": "events", "to": "search", "arrow": "triangle", "label": "results"}
+      - {"from": "events", "to": "audit", "arrow": "triangle"}
+      - {"from": "catalog", "to": "cache", "arrow": "triangle"}
+      - {"from": "cart", "to": "orders", "arrow": "triangle"}
+      - {"from": "orders", "to": "events", "arrow": "triangle", "label": "request"}

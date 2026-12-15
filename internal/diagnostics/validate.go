@@ -103,6 +103,9 @@ func Validate(doc *model.Document) []model.Issue {
 		})
 	}
 
+	if doc.Canvas != nil && doc.Canvas.Routing != "" && doc.Canvas.Routing != "negotiated" {
+		issues = append(issues, model.Issue{Severity: model.SeverityError, Path: "canvas.routing", Message: "routing policy must be negotiated or empty"})
+	}
 	// Validate canvas.projection
 	if doc.Canvas != nil && doc.Canvas.Projection != "" {
 		valid := []string{"iso", "top"}

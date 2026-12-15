@@ -620,3 +620,35 @@ references are preserved; unmeasured screen labels or legacy connector pills sto
 this additional repair. Plain render and `--no-repair` never change source routes.
 This bounded local choice does not solve global route allocation or establish
 arbitrary-scene absence of visual defects.
+
+## Coordinated routing
+
+With `canvas.routing: negotiated`, a render report includes a `routing` object.
+The ordinary routing policy does not emit it.
+
+| Field | Meaning |
+| --- | --- |
+| `before`, `after` | Constraint-first scores for complete candidate assignments: physical conflicts, label failures, capacity overflow, crossings, overlap, saved-route changes, bends and length. |
+| `conflicts` | Remaining connector pairs, identified by their authored indexes. |
+| `corridors` | Projected passages whose demand exceeds their estimated free capacity; includes geometry, width, demand and capacity. |
+| `operations`, `budget` | Candidate evaluations and uncached geometric comparisons in coordination. |
+| `search_operations`, `search_budget` | Obstacle and route comparisons during optional isometric corridor search. |
+| `exhausted` | A deterministic work limit prevented further search. |
+| `preferences` | Resolved project state for replay and incremental edits; not authored waypoints. |
+
+`complete` describes the constraints checked by this routing pass. It does not
+replace the report's submitted-geometry diagnostics, reading-width assessment,
+or a visual review. `needs-attention` retains a complete drawing with unresolved
+conflicts. `budget-exhausted` retains the best fully evaluated assignment; it
+never certifies a partially evaluated candidate.
+
+The initial policy limits coordination to 64 connections and 128 resolved parts,
+with at most eight negotiation passes per round and two label-feedback rounds.
+The shared coordination budget is 32,000 evaluations/comparisons. Isometric
+corridor search has a separate request-wide limit of 2,000,000 obstacle/route
+comparisons. Inputs beyond the size limit retain ordinary routing and report
+budget exhaustion. These are work limits, not wall-clock latency guarantees.
+
+A capacity failure is feedback for a layout or an agent to consider: increase
+space, choose a different composition, or adjust an explicitly fixed route.
+Observation does not move nodes or write resolved positions into source.

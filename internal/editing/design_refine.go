@@ -61,6 +61,12 @@ func refineDesignInsertions(best *designCandidate, source *model.Document, previ
 				continue
 			}
 			old, exists := previous.Positions[key]
+			// A drag can change the measured bounds of an ancestor. Moving
+			// that existing group as an insertion would displace all siblings
+			// and trigger dozens of whole-scene reroutes on a single edit.
+			if exists && best.scene.Routing != nil && len(p.Parts) > 0 {
+				continue
+			}
 			current := state.Positions[key]
 			if exists && (old.Locked || math.Abs(current.W-old.W)+math.Abs(current.D-old.D)+math.Abs(current.H-old.H) < .01) {
 				continue

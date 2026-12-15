@@ -40,6 +40,14 @@ func ApplyLayout(n *model.Node, canvas *model.Canvas) []model.Issue {
 
 func applyLayout(n *model.Node, canvas *model.Canvas, modelAppearance bool, nativeClearance ...bool) []model.Issue {
 	strict := len(nativeClearance) > 0 && nativeClearance[0]
+	// Coordinated routing uses the existing scoped, clearance-aware layout
+	// for automatic groups. In particular, an isolated vertex must not drift
+	// arbitrarily far under cyclic force placement. Authored pins/layout modes
+	// remain constraints, and ordinary documents keep their existing solver.
+	if n != nil && canvas != nil && canvas.Routing == "negotiated" && hasNestedParts(n.Parts) {
+		modelAppearance = true
+		strict = true
+	}
 	if n == nil || n.Shape != "composite" {
 		return nil
 	}
@@ -1312,4 +1320,13 @@ func ResolveAllOffsets(doc *model.Document) map[string][3]float64 {
 		}
 	}
 	return out
+}
+
+func hasNestedParts(parts []*model.CompositePart) bool {
+	for _, p := range parts {
+		if p != nil && len(p.Parts) > 0 {
+			return true
+		}
+	}
+	return false
 }

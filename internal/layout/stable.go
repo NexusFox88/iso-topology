@@ -15,11 +15,12 @@ import (
 // Positions are parent-local world coordinates, keyed by escaped stable ID path.
 // It is neither hidden process state nor a serialization of authored geometry.
 type LayoutState struct {
-	Presentation string                    `json:"presentation,omitempty"`
-	Purpose      string                    `json:"purpose,omitempty"`
-	DisplayWidth float64                   `json:"display_width,omitempty"`
-	Version      int                       `json:"version"`
-	Positions    map[string]LayoutPosition `json:"positions"`
+	Routes       map[string]model.RoutePreference `json:"routes,omitempty"`
+	Presentation string                           `json:"presentation,omitempty"`
+	Purpose      string                           `json:"purpose,omitempty"`
+	DisplayWidth float64                          `json:"display_width,omitempty"`
+	Version      int                              `json:"version"`
+	Positions    map[string]LayoutPosition        `json:"positions"`
 }
 type LayoutPosition struct {
 	X      float64 `json:"x"`

@@ -586,6 +586,10 @@ type Theme struct {
 // "dots" = vertex dots, "hatch" = single-axis stripes, "" = none) so
 // authors can pick the right "ground" without computing pattern math.
 type Canvas struct {
+	Routing             string `yaml:"routing,omitempty" json:"routing,omitempty"`
+	routePreferences    map[string]RoutePreference
+	routingDisplayWidth float64
+
 	Background string  `yaml:"background,omitempty" json:"background,omitempty"`
 	Grid       string  `yaml:"grid,omitempty" json:"grid,omitempty"`
 	GridColor  string  `yaml:"gridColor,omitempty" json:"gridColor,omitempty"`

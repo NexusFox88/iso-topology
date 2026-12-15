@@ -12,6 +12,7 @@ import (
 // budget or isometric world interaction resolvers. Empty ScreenLabels is authoritative
 // for this layer; the plan renderer has no isometric screen-label layer.
 type SceneResult struct {
+	Routing *routing.RoutingReport `json:"routing,omitempty"`
 	// Errors are fatal producer failures. When nonempty, SVG and interaction
 	// records are absent; callers must retain their previous accepted drawing.
 	Errors            []model.Issue                  `json:"errors,omitempty"`
@@ -58,6 +59,7 @@ func renderSceneResolved(doc *model.Document, labelConflicts, interaction bool) 
 	}
 	if doc.Canvas != nil && doc.Canvas.Projection == "top" {
 		plan := ResolvePlanScene(n, doc.Theme, doc.Canvas, true, labelConflicts)
+		out.Routing = plan.Routing
 		out.SVG = renderResolvedPlan(plan, doc.Canvas, nil, &out.ConnectorLabels, &out.PlanLabels, &out.Errors)
 		if len(out.Errors) > 0 {
 			return SceneResult{Errors: out.Errors}
@@ -86,6 +88,7 @@ func renderSceneResolved(doc *model.Document, labelConflicts, interaction bool) 
 		out.Model = BuildInteractionModel(doc)
 	}
 	out.Routes = rc.Routes
+	out.Routing = rc.Negotiation
 	if labelConflicts {
 		out.IsoRouteCrowding = routing.ObserveIsoRouteCrowding(rc.Routes, rc.Paint)
 	}

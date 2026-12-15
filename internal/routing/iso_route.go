@@ -11,6 +11,7 @@ import (
 // route observation. Only RouteWorld/RouteScreen may become data-route; sampled
 // straight/Bezier observations must not introduce that attribute.
 type IsoPath struct {
+	preserveCorners               bool
 	Points                        [][2]float64
 	RouteWorld, RouteScreen       [][2]float64
 	ObservedWorld, ObservedScreen [][2]float64
@@ -22,6 +23,10 @@ type IsoPath struct {
 // Resolve preserves authored order, routing overrides and pre-clip collection.
 // collect and trace enable observation only; they never change drawable points.
 func (r *IsoRouter) Resolve(ci int, c *model.Connector, collect, trace bool) (IsoPath, bool) {
+	if r.negotiated != nil {
+		p := r.negotiated[ci]
+		return p, len(p.Points) >= 2
+	}
 	ar, effFrom, effTo := r.Anchors, r.From, r.To
 	tx, ty := ar.Tx, ar.Ty
 	byID := ar.ByID
@@ -128,7 +133,7 @@ func (r *IsoRouter) Resolve(ci int, c *model.Connector, collect, trace bool) (Is
 		}
 		return p
 	}
-	if !curved && len(c.Waypoints3D) == 0 {
+	if !curved && len(c.Waypoints3D) == 0 && !r.negotiatedPreserveCorners {
 		pts = trimTail(pts)
 		// mirror for the start side
 		pathTrace.Reverse()
@@ -180,7 +185,7 @@ func (r *IsoRouter) Resolve(ci int, c *model.Connector, collect, trace bool) (Is
 
 	r.placedVisible = append(r.placedVisible, isoVisiblePolyline(pts, curved))
 	return IsoPath{Points: pts, RouteWorld: routeWorld, RouteScreen: routeScreen,
-		ObservedWorld: collWorld, ObservedScreen: collScreen, World3D: world3D,
+		ObservedWorld: collWorld, ObservedScreen: collScreen, World3D: world3D, preserveCorners: len(c.Waypoints3D) > 0 || r.negotiatedPreserveCorners,
 		Curved: curved, Trace: pathTrace}, true
 }
 
@@ -266,6 +271,23 @@ func (r *IsoRouter) resolveOrthogonal(ci int, c *model.Connector, collect bool) 
 			tStagger = (float64(tIdx) - float64(tN-1)/2) * tChannelW
 		}
 	}
+	if r.negotiatedShifts != nil && r.negotiatedAuto[ci] {
+		clampFace := func(ref string, v float64) float64 {
+			id, _ := ar.Parse(ref)
+			part, ok := ar.ByID[id]
+			if !ok {
+				return 0
+			}
+			dx, dy := ar.Exit(ref)
+			span := part.D
+			if math.Abs(dy) > math.Abs(dx) {
+				span = part.W
+			}
+			limit := math.Max(0, span/2-2)
+			return math.Max(-limit, math.Min(v, limit))
+		}
+		sStagger, tStagger = clampFace(effFrom[ci], r.negotiatedShifts[ci][0]), clampFace(effTo[ci], r.negotiatedShifts[ci][1])
+	}
 	sTanX, sTanY := -sdy, sdx
 	tTanX, tTanY := -tdy, tdx
 	sWX += sTanX * sStagger
@@ -315,11 +337,14 @@ func (r *IsoRouter) resolveOrthogonal(ci int, c *model.Connector, collect bool) 
 	if c.Routing == "orthogonal2" && c.Bend == nil && len(c.Waypoints) == 0 && len(c.Waypoints3D) == 0 {
 		fromID2, _ := ar.Parse(effFrom[ci])
 		toID2, _ := ar.Parse(effTo[ci])
-		v2Pts = Route(
-			RouterAnchor{ID: fromID2, X: sStubX, Y: sStubY, DX: sdx, DY: sdy, Z: srcZ},
-			RouterAnchor{ID: toID2, X: tStubX, Y: tStubY, DX: tdx, DY: tdy, Z: tgtZ},
-			obstacles, placedRoutes)
-		if c.Elbow == "" {
+		source := RouterAnchor{ID: fromID2, X: sStubX, Y: sStubY, DX: sdx, DY: sdy, Z: srcZ}
+		target := RouterAnchor{ID: toID2, X: tStubX, Y: tStubY, DX: tdx, DY: tdy, Z: tgtZ}
+		if r.negotiatedSearchBudget != nil && r.negotiatedAuto[ci] {
+			v2Pts = routeWithSearchBudget(source, target, obstacles, placedRoutes, true, r.negotiatedSearchBudget)
+		} else {
+			v2Pts = Route(source, target, obstacles, placedRoutes)
+		}
+		if c.Elbow == "" && r.negotiatedSearchBudget == nil {
 			v2Pts = r.repairProjectedSearch(v2Pts, RouterAnchor{ID: fromID2, X: sStubX, Y: sStubY, DX: sdx, DY: sdy, Z: srcZ}, RouterAnchor{ID: toID2, X: tStubX, Y: tStubY, DX: tdx, DY: tdy, Z: tgtZ})
 		}
 	}
@@ -493,6 +518,17 @@ func (r *IsoRouter) resolveOrthogonal(ci int, c *model.Connector, collect bool) 
 		}
 		np = append(np, [3]float64{tWX, tWY, tgtZ})
 		worldPts = OrthogonalThread3D(np)
+	}
+	if len(r.negotiatedWorld) >= 2 {
+		worldPts = append([][3]float64(nil), r.negotiatedWorld...)
+		for _, p := range worldPts {
+			x, y := project(p[0], p[1], p[2])
+			points := [2]float64{x + tx, y + ty}
+			pts = append(pts, points)
+			routeScreen = append(routeScreen, points)
+			routeWorld = append(routeWorld, [2]float64{p[0], p[1]})
+		}
+		return IsoPath{Points: pts, RouteWorld: routeWorld, RouteScreen: routeScreen, World3D: worldPts}, true
 	}
 	// v1.6 — if every waypoint shares the same world x OR the same
 	// world y, the L-shape has degenerated to a single iso-axis line.

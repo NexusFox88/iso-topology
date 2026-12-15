@@ -48,6 +48,7 @@ canvas:
   gridColor: "#E2E6EE"    # pattern stroke / dot color
   gridStep: 40            # tile size in world units (default 40)
   projection: iso         # iso (default) | top
+  # routing: negotiated   # optional coordinated automatic connections
 ```
 
 `grid: iso` draws a dashed-diamond ground plane that aligns with the
@@ -64,6 +65,11 @@ per-render without touching the source.
 `gridStep` doubles as the **cell** unit used by `layout`/`place`
 gaps, so arranged parts and orthogonal connectors land exactly on
 the grid texture.
+
+`canvas.routing: negotiated` enables bounded, constraint-first route coordination
+for automatic connections in either projection. Omit it to keep ordinary routing.
+See [connections](../guides/connections.md#coordinate-automatic-routes) for the
+Agent and Studio workflow, explicit constraints and saved-project behavior.
 
 ## Theme
 

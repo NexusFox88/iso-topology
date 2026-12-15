@@ -53,6 +53,7 @@ func renderResolvedPlan(p *resolvedPlanScene, canvas *model.Canvas, hl *quality.
 	tx := func(x float64) float64 { return x + ox }
 	ty := func(y float64) float64 { return y + oy }
 	content := p.LayoutContent()
+	p.Routing.ObservePlacements(content.Placements)
 	collectConflicts := p.details
 
 	var sb strings.Builder
