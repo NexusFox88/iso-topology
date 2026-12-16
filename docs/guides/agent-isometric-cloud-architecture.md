@@ -1,16 +1,30 @@
 ---
-title: "Draw an AWS architecture with your agent"
-sidebarTitle: "Draw an AWS architecture"
+title: "Draw an editable AWS architecture diagram"
+sidebarTitle: "AWS architecture diagrams"
 description: "Create an editable AWS diagram, then add SQS without moving the existing services. Includes official AWS icons, before-and-after projects, and local Studio steps."
 ---
 
-Describe your application to your coding agent and get a diagram you can keep editing. This example starts with an API and a background worker running on ECS, then adds an SQS queue between them.
+Should an API wait for a slow worker? Start with two ECS services that talk directly. Then put Amazon SQS between them and compare the request paths.
+
+Reviewing a deployment instead? [Trace a request across two Availability Zones](#trace-a-request-across-two-zones).
 
 ![AWS application: a client reaches an ECS API through an ALB; the API uses ElastiCache and RDS and calls an ECS worker](/assets/aws-agent/before.svg)
 
 [Open the full-size SVG](/assets/aws-agent/before.svg) · [Download the editable project](/assets/aws-agent/before.isotopo.json) · [中文](/zh/guides/agent-isometric-cloud-architecture)
 
 The services use [AWS's architecture icons](https://aws.amazon.com/architecture/icons/) and their original category colors. The white isometric bases keep the diagram readable on a document page. This view shows application relationships; use a separate deployment view when you need VPCs, subnets and availability zones.
+
+## Try one edit in Studio
+
+Download the project above. From the download folder, run this with Node.js and npm installed.
+
+```bash
+npx --yes --package=@nexusfox88/iso-topology@latest isotopo studio before.isotopo.json
+```
+
+Select **Worker / ECS** and change its display name to `Invoice worker` in Properties. Wait for the save confirmation and reopen the file. The new name should stick. [Studio controls](/guides/studio) cover routing and export.
+
+You can also start from your own code with [Claude Code](/guides/claude-code-architecture-diagram). The prompt below starts from the original example. To keep your rename, substitute your local file path for the template URL.
 
 ## Ask your agent to draw it
 
@@ -60,24 +74,28 @@ The example reserves room for SQS. Both versions keep the six original nodes at 
 
 ## Adjust it in Studio
 
-Ask your agent to open the saved project in local Studio, or run this in a terminal from the folder containing the downloaded file:
+Open the revised project with `isotopo studio after.isotopo.json` to adjust the queue. Once the file is saved, render that same revision.
 
 ```bash
-isotopo serve before.isotopo.json
+isotopo design after.isotopo.json out/aws
 ```
 
-Open the local address printed by the command. Rename a component or adjust its placement, save, and give your agent the latest project for the next revision. For details on preserving manual changes, see [keep your layout when editing](/guides/preserve-diagram-layout).
-
-To render the downloaded project without opening Studio:
-
-```bash
-isotopo design before.isotopo.json out/aws
-```
-
-The SVG is at `out/aws/topology.svg`; the saved project is at `out/aws/project.isotopo.json`. Use the SVG in documentation, or follow [PNG export](/getting-started/05-publishing) when a publishing platform needs a raster image. On a phone, open the full-size SVG and zoom to read service names.
+Publish `out/aws/topology.svg` and keep `out/aws/project.isotopo.json` for the [next layout edit](/guides/preserve-diagram-layout).
 
 ## Draw your own application
 
 Replace the sample's services and relationships with your system. For an existing deployment, let your agent read the relevant Terraform, Kubernetes or application files and identify the source of each connection. [From code to an architecture diagram](/guides/architecture-diagrams-from-code) walks through that review.
 
 For a more detailed edit walkthrough, see [add a queue to an existing diagram](/articles/edit-architecture-diagrams-with-ai). If you are choosing how to present the system first, compare [architecture views](/guides/choose-architecture-view) or the [Mermaid and isometric examples](/articles/mermaid-to-isometric-architecture-diagrams).
+
+## Trace a request across two zones
+
+If Zone A goes offline, follow the load balancer’s other branch. Zone B has its own checkout and pricing services. Check health checks, spare capacity and shared data dependencies before assuming that branch can handle the full load.
+
+![An application load balancer routes to separate checkout and pricing services in two Availability Zones](/assets/cases/aws-failure-domains.svg)
+
+[Download the two-zone template](/assets/gallery/aws-two-az.yaml) · [Compare the top view](/assets/cases/aws-failure-domains-top.svg)
+
+```bash
+npx --yes --package=@nexusfox88/iso-topology@latest isotopo studio aws-two-az.yaml
+```

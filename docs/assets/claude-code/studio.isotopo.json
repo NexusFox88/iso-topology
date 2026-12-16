@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "format": "yaml",
+  "source": "nodes:\n  scene:\n    shape: composite\n    parts:\n    - id: user\n      shape: rectangle\n      label: Operator\n      icon: iso://glyph/user/ECF5FF\n      geom:\n        w: 140\n        d: 116\n        h: 25\n      style:\n        palette:\n          top: '#27354C'\n          left: '#122035'\n          right: '#192940'\n        stroke:\n          color: '#82A3CA'\n          width: 1.5\n        text:\n          family: Source Sans Pro\n          size: 34\n          weight: '600'\n          color: '#ECF5FF'\n          orient: screen\n          boxBg: '#27354C'\n        effects:\n          cornerRadius: 10\n          faceSplit: true\n          backglow:\n            color: '#82A3CA'\n            radius: 54\n            opacity: 0.14\n    - id: submit\n      shape: rectangle\n      label: Submit\n      icon: iso://glyph/bolt/DAFFF4\n      geom:\n        w: 140\n        d: 116\n        h: 25\n      offset:\n        wx: -70\n        wy: -313\n        wz: 0\n      style:\n        palette:\n          top: '#18453F'\n          left: '#0B2B2C'\n          right: '#113838'\n        stroke:\n          color: '#57D3B2'\n          width: 1.5\n        text:\n          family: Source Sans Pro\n          size: 34\n          weight: '600'\n          color: '#DAFFF4'\n          orient: screen\n          boxBg: '#18453F'\n        effects:\n          cornerRadius: 10\n          faceSplit: true\n          backglow:\n            color: '#57D3B2'\n            radius: 54\n            opacity: 0.14\n    - id: render\n      shape: rectangle\n      label: \"Label maker\"\n      icon: iso://glyph/cpu/30221A\n      geom:\n        w: 172\n        d: 144\n        h: 36\n      offset:\n        wx: 424\n        wy: -327\n        wz: 0\n      style:\n        palette:\n          top: '#FFCA66'\n          left: '#A95526'\n          right: '#DC8636'\n        stroke:\n          color: '#FFDA8B'\n          width: 1.5\n        text:\n          family: Source Sans Pro\n          size: 34\n          weight: '600'\n          color: '#30221A'\n          orient: screen\n          boxBg: '#FFCA66'\n        effects:\n          cornerRadius: 10\n          faceSplit: true\n          backglow:\n            color: '#FFDA8B'\n            radius: 54\n            opacity: 0.14\n    - id: file\n      shape: rectangle\n      label: Label SVG\n      icon: iso://glyph/doc/FAF1FF\n      geom:\n        w: 140\n        d: 116\n        h: 25\n      offset:\n        wx: 440\n        wy: -573\n        wz: 0\n      style:\n        palette:\n          top: '#493960'\n          left: '#291F40'\n          right: '#372D56'\n        stroke:\n          color: '#BC9CEF'\n          width: 1.5\n        text:\n          family: Source Sans Pro\n          size: 34\n          weight: '600'\n          color: '#FAF1FF'\n          orient: screen\n          boxBg: '#493960'\n        effects:\n          cornerRadius: 10\n          faceSplit: true\n          backglow:\n            color: '#BC9CEF'\n            radius: 54\n            opacity: 0.14\n    - id: log\n      shape: rectangle\n      label: SQLite\n      icon: iso://glyph/database/FAF1FF\n      geom:\n        w: 140\n        d: 116\n        h: 25\n      offset:\n        wx: 700\n        wy: -313\n        wz: 0\n      style:\n        palette:\n          top: '#493960'\n          left: '#291F40'\n          right: '#372D56'\n        stroke:\n          color: '#BC9CEF'\n          width: 1.5\n        text:\n          family: Source Sans Pro\n          size: 34\n          weight: '600'\n          color: '#FAF1FF'\n          orient: screen\n          boxBg: '#493960'\n        effects:\n          cornerRadius: 10\n          faceSplit: true\n          backglow:\n            color: '#BC9CEF'\n            radius: 54\n            opacity: 0.14\n    connectors:\n    - from: user\n      to: submit\n      routing: orthogonal\n      arrow: triangle\n      stroke:\n        color: '#96BBD6'\n        width: 3\n    - from: submit\n      to: render\n      routing: orthogonal\n      arrow: triangle\n      stroke:\n        color: '#96BBD6'\n        width: 3\n    - from: render\n      to: file\n      routing: orthogonal\n      arrow: triangle\n      stroke:\n        color: '#96BBD6'\n        width: 3\n    - from: render\n      to: log\n      routing: orthogonal\n      arrow: triangle\n      stroke:\n        color: '#96BBD6'\n        width: 3\ncanvas:\n  background: '#0E1524'\n  padding: 36\n",
+  "layout_state": {
+    "presentation": "compact",
+    "purpose": "explanation",
+    "display_width": 1400,
+    "version": 1,
+    "positions": {
+      "file": {
+        "x": 440,
+        "y": -573,
+        "z": 0,
+        "w": 140,
+        "d": 116,
+        "h": 25
+      },
+      "log": {
+        "x": 700,
+        "y": -313,
+        "z": 0,
+        "w": 140,
+        "d": 116,
+        "h": 25
+      },
+      "render": {
+        "x": 424,
+        "y": -327,
+        "z": 0,
+        "w": 172,
+        "d": 144,
+        "h": 36
+      },
+      "submit": {
+        "x": -70,
+        "y": -313,
+        "z": 0,
+        "w": 140,
+        "d": 116,
+        "h": 25
+      },
+      "user": {
+        "x": -70,
+        "y": -18,
+        "z": 0,
+        "w": 140,
+        "d": 116,
+        "h": 25,
+        "locked": true
+      }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+# Label flow in labels.py, for the README.
+# Local renderer:
+#   isotopo validate diagrams/label-flow.yaml
+#   isotopo design --purpose overview diagrams/label-flow.yaml diagrams/label-flow
+# Operator is the person in labels.py; use shape: person for a human figure.
+nodes:
+  scene:
+    shape: composite
+    parts:
+      - {id: user, shape: rectangle, label: Operator, role: chip}
+      - {id: submit, shape: rectangle, label: Submit, role: chip}
+      - {id: render, shape: rectangle, label: Renderer, role: hero}
+      - {id: file, shape: rectangle, label: Label SVG, role: chip}
+      - {id: log, shape: rectangle, label: SQLite, role: chip}
+    connectors:
+      - {from: user, to: submit, routing: orthogonal, arrow: triangle}
+      - {from: submit, to: render, routing: orthogonal, arrow: triangle}
+      - {from: render, to: file, routing: orthogonal, arrow: triangle}
+      - {from: render, to: log, routing: orthogonal, arrow: triangle}
+theme: {use: navy-glass}
+canvas: {background: "#070B12", padding: 36}

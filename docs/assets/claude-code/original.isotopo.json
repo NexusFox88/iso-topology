@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "format": "yaml",
+  "source": "# Label flow in labels.py, for the README.\n# Local renderer:\n#   isotopo validate diagrams/label-flow.yaml\n#   isotopo design --purpose overview diagrams/label-flow.yaml diagrams/label-flow\n# Operator is the person in labels.py; use shape: person for a human figure.\nnodes:\n  scene:\n    shape: composite\n    parts:\n      - {id: user, shape: rectangle, label: Operator, role: chip}\n      - {id: submit, shape: rectangle, label: Submit, role: chip}\n      - {id: render, shape: rectangle, label: Renderer, role: hero}\n      - {id: file, shape: rectangle, label: Label SVG, role: chip}\n      - {id: log, shape: rectangle, label: SQLite, role: chip}\n    connectors:\n      - {from: user, to: submit, routing: orthogonal, arrow: triangle}\n      - {from: submit, to: render, routing: orthogonal, arrow: triangle}\n      - {from: render, to: file, routing: orthogonal, arrow: triangle}\n      - {from: render, to: log, routing: orthogonal, arrow: triangle}\ntheme: {use: navy-glass}\ncanvas: {background: \"#070B12\", padding: 36}\n",
+  "layout_state": {
+    "presentation": "compact",
+    "purpose": "explanation",
+    "display_width": 1100,
+    "version": 1,
+    "positions": {
+      "file": {
+        "x": 600,
+        "y": 80,
+        "z": 0,
+        "w": 96,
+        "d": 80,
+        "h": 20
+      },
+      "log": {
+        "x": 600,
+        "y": 200,
+        "z": 0,
+        "w": 96,
+        "d": 80,
+        "h": 20
+      },
+      "render": {
+        "x": 320,
+        "y": 40,
+        "z": 0,
+        "w": 210,
+        "d": 140,
+        "h": 34
+      },
+      "submit": {
+        "x": 160,
+        "y": 80,
+        "z": 0,
+        "w": 96,
+        "d": 80,
+        "h": 20
+      },
+      "user": {
+        "x": 0,
+        "y": 80,
+        "z": 0,
+        "w": 96,
+        "d": 80,
+        "h": 20
+      }
+    }
+  }
+}

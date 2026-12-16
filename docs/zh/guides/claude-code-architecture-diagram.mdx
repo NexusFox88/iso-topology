@@ -1,0 +1,89 @@
+---
+title: "用 Claude Code 读代码，画出架构图"
+sidebarTitle: "用 Claude Code 画图"
+description: "跟着一个 Python 运单程序找到文件和数据库两处写入，在 Studio 改名、挪动节点，再画一版加入队列的方案。"
+---
+
+运单文件已经生成，任务列表里却找不到这笔订单，该从哪里查起？这个例子里，同一个函数先写文件，再往数据库里插一行。我们先把这两次写入画清楚。
+
+<video controls playsInline preload="none" crossOrigin="anonymous" poster="/assets/claude-code/studio.png" aria-label="从运单代码到 Studio 改名、拖动和保存">
+<source src="/assets/claude-code/flow.mp4" type="video/mp4" />
+<track kind="captions" src="https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/claude-code/zh.vtt" srcLang="zh" label="中文" />
+<track kind="captions" src="https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/claude-code/en.vtt" srcLang="en" label="English" />
+</video>
+
+前 10 秒展示会话摘录和首次渲染结果。Studio 实录用的是调过字号、图标和间距的副本，最后一帧是加队列的改造提案。
+
+[直接在 Studio 里试](#给渲染节点改名) · [下载视频](/assets/claude-code/flow.mp4) · [English](/guides/claude-code-architecture-diagram)
+
+## 跟一笔订单
+
+在空目录里运行这个 [Python 示例](https://github.com/NexusFox88/iso-topology/blob/main/tools/claude-example/labels.py)。用 Python 3.10 或更新版本即可，只用到了标准库。
+
+```bash
+curl -fL https://raw.githubusercontent.com/NexusFox88/iso-topology/main/tools/claude-example/labels.py -o labels.py
+python3 labels.py FX-42
+python3 -c "import sqlite3; print(sqlite3.connect('jobs.db').execute('SELECT * FROM jobs').fetchall())"
+```
+
+打开 `label.svg`，可以看到 **Order FX-42**。第一次运行时，查询结果应为 `[('FX-42', 'label.svg')]`。再跑一次，文件会被覆盖，数据库里却会多一行。
+
+## 让 Claude Code 画出当前流程
+
+先[安装 iso-topology](/zh/getting-started/01-install)，准备好 npm 和能正常使用的 Claude Code。在同一目录执行下面的命令，安装 Skill 时选择当前项目。
+
+```bash
+npx --yes skills@latest add NexusFox88/iso-topology-skills --skill draw-iso-diagram --agent claude-code --copy
+isotopo capabilities --section quickstart > quickstart.json
+claude
+```
+
+```text
+用 draw-iso-diagram 和 quickstart.json，跟踪 FX-42 在 labels.py 里的执行过程。
+画出操作员、submit()、render_label() 和两处输出。
+依次使用 user、submit、render、file、log 作为 ID，自动布局。
+只画能在代码里找到依据的调用和写入。
+把 YAML 保存为 flow.yaml，逐条解释连线。
+```
+
+先查**箭头从哪里出发**。两条写入都从 `render_label()` 出发。如果把 SVG 连到 SQLite，读图的人会以为数据库要去读文件。
+
+这次实跑使用 Claude Code 2.1.284，接入 MiniMax-M3。原始请求指定了五个名称、ID、主题和输出格式。Claude Code 读取文件并返回 YAML，我们另行运行 CLI。上面的简版提示词让 Agent 直接把文件写到本地。
+
+[原始提示词](/assets/claude-code/prompt.txt) · [返回的 YAML](/assets/claude-code/original.yaml) · [首次生成的可编辑项目](/assets/claude-code/original.isotopo.json)
+
+要复现首次出图，下载上面的 YAML 并另存为 `flow.yaml`。也可以直接用你的 Agent 写出的文件。在终端运行自动布局。
+
+```bash
+isotopo design --width 1100 --purpose explanation flow.yaml out/current
+```
+
+原始 YAML 没有给节点指定位置。直接运行 `validate` 会报告标签重叠。先让 `design` 排好位置，再查看 `out/current/report.json` 和 `out/current/topology.svg`。保留 `out/current/project.isotopo.json` 供后续编辑。
+
+## 给渲染节点改名
+
+下载录屏用的[排版副本](/assets/claude-code/start.isotopo.json)，也可以把下面的文件名换成你刚生成的项目路径。
+
+```bash
+isotopo studio start.isotopo.json
+```
+
+在 [Studio](/zh/guides/studio) 选中 **Renderer**，把显示名称改成 **Label maker**，保留 ID `render`。把 **Operator** 向左拖一点，等页头显示已保存后刷新。看一眼新名称和位置是否还在，也可以[对照录屏保存的文件](/assets/claude-code/studio.isotopo.json)。
+
+## 另画一版加队列的方案
+
+如果提交订单后不想等运单生成，可以让 Claude Code 在副本上试试下面的改法。保留原来的 `labels.py`，方便回头核对现状。
+
+```text
+复制刚保存的项目，在副本里把 Queue 插到 submit 和 render 之间。
+保留原有五个节点的位置、Label maker 的名称和两条输出连线。
+导出 SVG 和可编辑项目，列出改动的连线。
+```
+
+![改造提案中，提交后进入队列，Label maker 仍然分别写入 SVG 和 SQLite](/assets/claude-code/queued.svg)
+
+[查看 SVG](/assets/claude-code/queued.svg) · [下载提案项目](/assets/claude-code/queued.isotopo.json) · [下载 YAML](/assets/claude-code/queued.yaml)
+
+这张参考图由我们在录屏保存的项目上修改。原来的 `submit → render` 换成了 `submit → queue → render`，五个原有节点的位置都没动。连线拥挤度检查对这些形状的覆盖有限，发布前按实际显示尺寸再看一次箭头。
+
+想看云上的做法，可以[在两个 ECS 服务间加入 SQS](/zh/guides/agent-isometric-cloud-architecture)。需要换个 Agent 接手时，可以看[同一份项目如何在 Codex、Studio 和 Claude Code 之间交接](/agent/skill-handoff)。

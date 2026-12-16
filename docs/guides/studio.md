@@ -1,20 +1,24 @@
 ---
-title: "Studio"
-description: "Edit diagrams in a local browser workbench with live source and canvas interactions."
+title: "Edit a diagram in Studio"
+sidebarTitle: "Studio"
+description: "Open a local project, change a label, drag a node and check what Studio saves to disk."
 ---
 
-
-Studio is the local workbench opened by `isotopo serve`. The canvas is the main
-workspace; a docked inspector holds **Properties** and **Source** tabs. Exported
-`topology.html` files provide a static preview with editing features that require
-a running server disabled.
+Download the [label printer project](/assets/claude-code/start.isotopo.json). With Node.js and npm installed, open a terminal in your downloads folder and run
 
 ```bash
-isotopo serve path/to/input.yaml     # → http://localhost:8731
-ISOTOPO_PORT=9000 isotopo serve …    # pick a port
+npx --yes --package=@nexusfox88/iso-topology@latest isotopo studio start.isotopo.json
 ```
 
-![Studio showing an AI platform, docked node properties, and the command bar](../assets/studio.png)
+Open the local URL printed in the terminal. Select the yellow **Renderer** and change **Display name** to **Label maker**. Drag **Operator** on the left. Wait for the saved indicator in the header and reload to check both changes.
+
+![Studio with the label printer on the left and the inspector on the right](/assets/claude-code/studio.png)
+
+[Watch the 27-second edit](/assets/claude-code/flow.mp4) · [Start from Claude Code](/guides/claude-code-architecture-diagram) · [Try an AWS project](/guides/agent-isometric-cloud-architecture)
+
+**To edit your own file**, run `isotopo studio input.yaml` with the installed CLI. Studio saves to that file, so make a copy first if you want to keep the original. Running `isotopo studio` opens `architecture.yaml` in the current directory and creates a starter if it is missing. Stop the server with Ctrl+C.
+
+`isotopo serve` also opens Studio. Use `ISOTOPO_PORT=9000 isotopo serve input.yaml` to choose another port. An exported HTML preview has no local file connection.
 
 ## Find the right control
 

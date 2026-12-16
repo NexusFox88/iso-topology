@@ -1,16 +1,30 @@
 ---
-title: "让 Agent 画一张 AWS 架构图"
-sidebarTitle: "绘制 AWS 架构图"
+title: "画一张可编辑的 AWS 架构图"
+sidebarTitle: "AWS 架构图"
 description: "从 ECS 应用画起，再加入 SQS，保留已有节点位置。提供 AWS 官方图标、修改前后项目和本地 Studio 操作步骤。"
 ---
 
-把应用的组成告诉 Coding Agent，得到一张可以继续修改的架构图。这个例子从运行在 ECS 上的 API 和后台 Worker 开始，再在两者之间加入 SQS 队列。
+如果后台任务要等几十秒，API 应该一直等着 Worker 返回吗？先画出 ECS 服务之间的调用，再把其中一条线换成 SQS 队列。前后两张图可以直接叠着比较。
+
+想看故障范围？跳到[双可用区部署图](#双可用区部署图)。
 
 ![AWS 应用：客户端经过 ALB 访问 ECS API，API 连接 ElastiCache、RDS 和 ECS Worker](/assets/aws-agent/before.svg)
 
 [查看完整 SVG](/assets/aws-agent/before.svg) · [下载可编辑项目](/assets/aws-agent/before.isotopo.json) · [English](/guides/agent-isometric-cloud-architecture)
 
 图中使用 [AWS 官方架构图标](https://aws.amazon.com/architecture/icons/)及其原始类别色，配合白色等距底座。这张图说明应用之间的关系；需要讨论 VPC、子网和可用区时，可以另外画一张部署视图。
+
+## 先动手改一处
+
+下载上面的项目，在文件所在目录运行下面的命令。需要 Node.js 和 npm。
+
+```bash
+npx --yes --package=@nexusfox88/iso-topology@latest isotopo studio before.isotopo.json
+```
+
+选中 **Worker / ECS**，在属性面板把显示名称改成 `Invoice worker`。等保存完成后重新打开同一个文件，确认名称已保留。需要调整连线时，可参考 [Studio 操作指南](/zh/guides/studio)。
+
+也可以让 [Claude Code](/zh/guides/claude-code-architecture-diagram) 读取你的项目。下面的提示词会从原始示例开始。如果已经手动改过，请把模板地址换成本地项目路径。
 
 ## 让 Agent 画出第一张图
 
@@ -60,24 +74,28 @@ API 现在把任务提交到 SQS，由 Worker 消费。数据库和缓存的连�
 
 ## 在 Studio 中调整
 
-让 Agent 用本地 Studio 打开保存的项目，或者在下载文件所在目录的终端中运行：
+下载修改后的项目，用 `isotopo studio after.isotopo.json` 调整队列。等保存完成后，从同一份文件导出。
 
 ```bash
-isotopo serve before.isotopo.json
+isotopo design after.isotopo.json out/aws
 ```
 
-打开命令输出的本地地址，修改组件名称或位置并保存。下次让 Agent 继续修改时，交给它最新项目。具体操作见[修改时保留已有布局](/guides/preserve-diagram-layout)。
-
-如果只需要渲染下载的项目，可以运行：
-
-```bash
-isotopo design before.isotopo.json out/aws
-```
-
-图片在 `out/aws/topology.svg`，保存的项目在 `out/aws/project.isotopo.json`。文档可以直接使用 SVG；发布平台需要 PNG 时，按照[导出说明](/getting-started/05-publishing)转换。在手机上阅读，可打开完整 SVG 放大查看服务名称。
+将 `out/aws/topology.svg` 放进文档，保留 `out/aws/project.isotopo.json` 继续编辑。[如何保留手动布局](/zh/guides/studio#保留自动构图的项目模式)
 
 ## 换成你自己的应用
 
 将示例中的组件和关系换成自己的系统。已有部署可以让 Agent 阅读 Terraform、Kubernetes 配置或应用代码，并指出每条连接的来源。[从代码生成架构图](/zh/guides/architecture-diagrams-from-code)介绍了怎样核对这些关系。
 
 想看更详细的修改过程，可以继续阅读[给已有架构增加队列](/articles/edit-architecture-diagrams-with-ai)。还没决定该画哪些细节，可以先选择[架构视图](/guides/choose-architecture-view)，或看看 [Mermaid 与等距图的对比](/articles/mermaid-to-isometric-architecture-diagrams)。
+
+## 双可用区部署图
+
+如果 A 区停了，哪条路径还能接单？沿着负载均衡器的另一条线看，B 区还有自己的 Checkout 和 Pricing。检查故障恢复能力时，还要核对实际的健康检查、容量和共享数据依赖。
+
+![负载均衡器将请求分到两个可用区，各有一条结账和定价路径](/assets/cases/aws-failure-domains.svg)
+
+[下载双可用区模板](/assets/gallery/aws-two-az.yaml) · [俯视图](/assets/cases/aws-failure-domains-top.svg)
+
+```bash
+npx --yes --package=@nexusfox88/iso-topology@latest isotopo studio aws-two-az.yaml
+```

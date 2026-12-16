@@ -1618,6 +1618,8 @@ Install [iso-topology](/getting-started/01-install) once. Keep your existing age
 
 Prefer a reusable drawing workflow? [Install draw-iso-diagram](/agent/skill). The skill can use your existing CLI or MCP; installing it does not require adding another MCP server.
 
+[Try a Claude Code session with the local CLI](/guides/claude-code-architecture-diagram).
+
 ## Choose your connection
 
 ```bash
@@ -1899,6 +1901,8 @@ This is an authored example of the renderer's output, not a promise that every p
 The lightweight [official Skill repository](https://github.com/NexusFox88/iso-topology-skills) distributes the complete workflow without the renderer source and image history. Its `provenance.json` identifies the product-source commit and file hashes. The original `NexusFox88/iso-topology` installation path remains supported.
 
 [See Codex → Studio → Claude edit the same project, with source files, checks and remaining visual limits](/agent/skill-handoff).
+
+[Use the skill in Claude Code to diagram a Python script, then edit it in Studio](/guides/claude-code-architecture-diagram).
 
 ## Ask your agent to install and draw
 
@@ -5452,18 +5456,32 @@ Try renaming API in the source, inspect the PR artifact, then merge and check th
 
 ---
 
-## Draw an AWS architecture with your agent
+## Draw an editable AWS architecture diagram
 Source: https://iso-topology.mintlify.site/guides/agent-isometric-cloud-architecture
 
 Create an editable AWS diagram, then add SQS without moving the existing services. Includes official AWS icons, before-and-after projects, and local Studio steps.
 
-Describe your application to your coding agent and get a diagram you can keep editing. This example starts with an API and a background worker running on ECS, then adds an SQS queue between them.
+Should an API wait for a slow worker? Start with two ECS services that talk directly. Then put Amazon SQS between them and compare the request paths.
+
+Reviewing a deployment instead? [Trace a request across two Availability Zones](#trace-a-request-across-two-zones).
 
 ![AWS application: a client reaches an ECS API through an ALB; the API uses ElastiCache and RDS and calls an ECS worker](/assets/aws-agent/before.svg)
 
 [Open the full-size SVG](/assets/aws-agent/before.svg) · [Download the editable project](/assets/aws-agent/before.isotopo.json) · [中文](/zh/guides/agent-isometric-cloud-architecture)
 
 The services use [AWS's architecture icons](https://aws.amazon.com/architecture/icons/) and their original category colors. The white isometric bases keep the diagram readable on a document page. This view shows application relationships; use a separate deployment view when you need VPCs, subnets and availability zones.
+
+## Try one edit in Studio
+
+Download the project above. From the download folder, run this with Node.js and npm installed.
+
+```bash
+npx --yes --package=@nexusfox88/iso-topology@latest isotopo studio before.isotopo.json
+```
+
+Select **Worker / ECS** and change its display name to `Invoice worker` in Properties. Wait for the save confirmation and reopen the file. The new name should stick. [Studio controls](/guides/studio) cover routing and export.
+
+You can also start from your own code with [Claude Code](/guides/claude-code-architecture-diagram). The prompt below starts from the original example. To keep your rename, substitute your local file path for the template URL.
 
 ## Ask your agent to draw it
 
@@ -5513,27 +5531,31 @@ The example reserves room for SQS. Both versions keep the six original nodes at 
 
 ## Adjust it in Studio
 
-Ask your agent to open the saved project in local Studio, or run this in a terminal from the folder containing the downloaded file:
+Open the revised project with `isotopo studio after.isotopo.json` to adjust the queue. Once the file is saved, render that same revision.
 
 ```bash
-isotopo serve before.isotopo.json
+isotopo design after.isotopo.json out/aws
 ```
 
-Open the local address printed by the command. Rename a component or adjust its placement, save, and give your agent the latest project for the next revision. For details on preserving manual changes, see [keep your layout when editing](/guides/preserve-diagram-layout).
-
-To render the downloaded project without opening Studio:
-
-```bash
-isotopo design before.isotopo.json out/aws
-```
-
-The SVG is at `out/aws/topology.svg`; the saved project is at `out/aws/project.isotopo.json`. Use the SVG in documentation, or follow [PNG export](/getting-started/05-publishing) when a publishing platform needs a raster image. On a phone, open the full-size SVG and zoom to read service names.
+Publish `out/aws/topology.svg` and keep `out/aws/project.isotopo.json` for the [next layout edit](/guides/preserve-diagram-layout).
 
 ## Draw your own application
 
 Replace the sample's services and relationships with your system. For an existing deployment, let your agent read the relevant Terraform, Kubernetes or application files and identify the source of each connection. [From code to an architecture diagram](/guides/architecture-diagrams-from-code) walks through that review.
 
 For a more detailed edit walkthrough, see [add a queue to an existing diagram](/articles/edit-architecture-diagrams-with-ai). If you are choosing how to present the system first, compare [architecture views](/guides/choose-architecture-view) or the [Mermaid and isometric examples](/articles/mermaid-to-isometric-architecture-diagrams).
+
+## Trace a request across two zones
+
+If Zone A goes offline, follow the load balancer’s other branch. Zone B has its own checkout and pricing services. Check health checks, spare capacity and shared data dependencies before assuming that branch can handle the full load.
+
+![An application load balancer routes to separate checkout and pricing services in two Availability Zones](/assets/cases/aws-failure-domains.svg)
+
+[Download the two-zone template](/assets/gallery/aws-two-az.yaml) · [Compare the top view](/assets/cases/aws-failure-domains-top.svg)
+
+```bash
+npx --yes --package=@nexusfox88/iso-topology@latest isotopo studio aws-two-az.yaml
+```
 
 ---
 
@@ -5885,6 +5907,97 @@ YAML and JSON share the `canvas`, `theme`, and `nodes` model. They support `layo
 To move a D2 graph into YAML, re-author its nodes and connections using the composition model. Keep node IDs and inspect the resulting layout and styles; there is no lossless D2-to-YAML conversion command.
 
 [CLI quickstart](./cli-quickstart.md) · [YAML reference](../reference/dsl-yaml.md) · [D2 mapping](../reference/dsl-d2.md)
+
+---
+
+## Draw an architecture diagram from code with Claude Code
+Source: https://iso-topology.mintlify.site/guides/claude-code-architecture-diagram
+
+Trace a Python label printer to its SVG and SQLite outputs. Rename a node in Studio, then sketch a queued version without moving the existing steps.
+
+A shipping label appears on disk, but the job history is empty. Where would you look? In this example the same function writes the file **before** it inserts the database row. Start by drawing those two writes.
+
+<video controls playsInline preload="none" crossOrigin="anonymous" poster="/assets/claude-code/studio.png" aria-label="From the label script to a saved edit in Studio">
+<source src="/assets/claude-code/flow.mp4" type="video/mp4" />
+<track kind="captions" src="https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/claude-code/en.vtt" srcLang="en" label="English" />
+<track kind="captions" src="https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/claude-code/zh.vtt" srcLang="zh" label="中文" />
+</video>
+
+The first ten seconds show a session excerpt and the first render. The Studio recording uses a copy with larger labels, icons and room for a queue. The last frame is a proposed change.
+
+[Start in Studio](#rename-the-renderer) · [Download the video](/assets/claude-code/flow.mp4) · [中文](/zh/guides/claude-code-architecture-diagram)
+
+## Follow one order
+
+In an empty folder, run this [Python example](https://github.com/NexusFox88/iso-topology/blob/main/tools/claude-example/labels.py) with Python 3.10 or later. It uses the standard library.
+
+```bash
+curl -fL https://raw.githubusercontent.com/NexusFox88/iso-topology/main/tools/claude-example/labels.py -o labels.py
+python3 labels.py FX-42
+python3 -c "import sqlite3; print(sqlite3.connect('jobs.db').execute('SELECT * FROM jobs').fetchall())"
+```
+
+Open `label.svg` to see **Order FX-42**. The query should print `[('FX-42', 'label.svg')]` on the first run. A second run overwrites the file and appends another row.
+
+## Ask Claude Code for the current flow
+
+With [iso-topology installed](/getting-started/01-install), npm and a working Claude Code session, run these commands in the same folder. Choose a project-local skill installation.
+
+```bash
+npx --yes skills@latest add NexusFox88/iso-topology-skills --skill draw-iso-diagram --agent claude-code --copy
+isotopo capabilities --section quickstart > quickstart.json
+claude
+```
+
+```text
+Use draw-iso-diagram and quickstart.json. Trace FX-42 through labels.py.
+Draw the operator, submit(), render_label() and each output.
+Use IDs user, submit, render, file and log. Use automatic layout.
+Show only calls and writes you can point to in the code.
+Save the YAML as flow.yaml and explain each arrow.
+```
+
+Check **where the arrows start**. Both writes come from `render_label()`. An arrow from the SVG to SQLite would imply the database reads the file.
+
+The recorded run used Claude Code 2.1.284 with MiniMax-M3. We specified all five labels and IDs, the theme and the output format. Claude Code read the files and returned YAML. We ran the CLI separately. The shorter prompt above lets the agent write the file.
+
+[Exact request](/assets/claude-code/prompt.txt) · [Returned YAML](/assets/claude-code/original.yaml) · [First editable project](/assets/claude-code/original.isotopo.json)
+
+To reproduce that render, download the returned YAML as `flow.yaml`. Otherwise use your agent's file. In a terminal, run
+
+```bash
+isotopo design --width 1100 --purpose explanation flow.yaml out/current
+```
+
+The returned YAML has no positions. Running `validate` on it reports overlapping labels. Let `design` place the nodes first, then inspect `out/current/report.json` and `out/current/topology.svg`. Keep `out/current/project.isotopo.json` for edits.
+
+## Rename the renderer
+
+Download the [styled project](/assets/claude-code/start.isotopo.json) for the recording, or substitute your own project path below.
+
+```bash
+isotopo studio start.isotopo.json
+```
+
+In [Studio](/guides/studio), select **Renderer** and change **Display name** to **Label maker**. Keep its ID `render`. Drag **Operator** a little to the left, wait for the saved indicator and reload. Both changes should survive. [Compare the saved file](/assets/claude-code/studio.isotopo.json).
+
+## Sketch a queued version
+
+What if submission could return before the label was ready? Copy the saved project and give Claude Code this follow-up. Leave `labels.py` alone so the current behavior stays easy to check.
+
+```text
+Work on a copy of the saved project. Put Queue between submit and render.
+Keep the five existing positions, the name Label maker and both output arrows.
+Export the SVG and the editable project. List the changed connections.
+```
+
+![Proposed flow from Operator to Submit, Queue and Label maker, which writes the SVG and SQLite row](/assets/claude-code/queued.svg)
+
+[Open SVG](/assets/claude-code/queued.svg) · [Download the proposed project](/assets/claude-code/queued.isotopo.json) · [Source YAML](/assets/claude-code/queued.yaml)
+
+We prepared this reference by editing the saved project. The only connection replaced is `submit → render`, now `submit → queue → render`. All five positions stayed fixed. The crowding check reports incomplete coverage for these shapes, so inspect the arrowheads at the size you plan to publish.
+
+For a cloud version, [put SQS between two ECS services](/guides/agent-isometric-cloud-architecture). To switch agents mid-edit, [follow a project from Codex through Studio to Claude Code](/agent/skill-handoff).
 
 ---
 
@@ -7643,22 +7756,26 @@ Give me the image and local file paths so I can keep editing.
 
 ---
 
-## Studio
+## Edit a diagram in Studio
 Source: https://iso-topology.mintlify.site/guides/studio
 
-Edit diagrams in a local browser workbench with live source and canvas interactions.
+Open a local project, change a label, drag a node and check what Studio saves to disk.
 
-Studio is the local workbench opened by `isotopo serve`. The canvas is the main
-workspace; a docked inspector holds **Properties** and **Source** tabs. Exported
-`topology.html` files provide a static preview with editing features that require
-a running server disabled.
+Download the [label printer project](/assets/claude-code/start.isotopo.json). With Node.js and npm installed, open a terminal in your downloads folder and run
 
 ```bash
-isotopo serve path/to/input.yaml     # → http://localhost:8731
-ISOTOPO_PORT=9000 isotopo serve …    # pick a port
+npx --yes --package=@nexusfox88/iso-topology@latest isotopo studio start.isotopo.json
 ```
 
-![Studio showing an AI platform, docked node properties, and the command bar](../assets/studio.png)
+Open the local URL printed in the terminal. Select the yellow **Renderer** and change **Display name** to **Label maker**. Drag **Operator** on the left. Wait for the saved indicator in the header and reload to check both changes.
+
+![Studio with the label printer on the left and the inspector on the right](/assets/claude-code/studio.png)
+
+[Watch the 27-second edit](/assets/claude-code/flow.mp4) · [Start from Claude Code](/guides/claude-code-architecture-diagram) · [Try an AWS project](/guides/agent-isometric-cloud-architecture)
+
+**To edit your own file**, run `isotopo studio input.yaml` with the installed CLI. Studio saves to that file, so make a copy first if you want to keep the original. Running `isotopo studio` opens `architecture.yaml` in the current directory and creates a starter if it is missing. Stop the server with Ctrl+C.
+
+`isotopo serve` also opens Studio. Use `ISOTOPO_PORT=9000 isotopo serve input.yaml` to choose another port. An exported HTML preview has no local file connection.
 
 ## Find the right control
 
@@ -8492,6 +8609,8 @@ Choose a starting point:
 
 - **[Let your agent install and draw](#let-your-agent-install-and-draw):** paste one request; the agent handles installation, checks, and rendering.
 - **[Install and connect manually](#first-time-install-iso-topology):** use npm or the macOS / Linux or Windows installer, then connect your existing agent.
+
+Starting with code? [Trace a Python order through two writes with Claude Code](/guides/claude-code-architecture-diagram).
 
 ## Install the diagramming skill
 
@@ -11792,6 +11911,8 @@ Source: https://iso-topology.mintlify.site/zh/agent/skill
 
 [查看真实 Codex → Studio → Codex 接力记录，包括项目文件、报告与尚未解决的视觉问题](/agent/skill-session)。
 
+[用 Claude Code 读一个 Python 文件，再到 Studio 里改图](/zh/guides/claude-code-architecture-diagram)。
+
 ## 让 Agent 安装并出图
 
 在本地项目文件夹打开你现有的 Coding Agent，把下面这段发给它：
@@ -12329,6 +12450,8 @@ Source: https://iso-topology.mintlify.site/zh/guides/agent-clients
 
 想直接给 Agent 增加绘图工作流？[安装 draw-iso-diagram Skill](/zh/agent/skill)。Skill 可以复用现有 CLI 或 MCP，无需为了安装 Skill 再添加一个 MCP server。
 
+[用 Claude Code 和本地 CLI 跑通一个例子](/zh/guides/claude-code-architecture-diagram)。
+
 ## 选择接入方式
 
 ```bash
@@ -12421,18 +12544,32 @@ Agent 用 `isotopo design` 创建项目；你想亲手调整时，用 `isotopo s
 
 ---
 
-## 让 Agent 画一张 AWS 架构图
+## 画一张可编辑的 AWS 架构图
 Source: https://iso-topology.mintlify.site/zh/guides/agent-isometric-cloud-architecture
 
 从 ECS 应用画起，再加入 SQS，保留已有节点位置。提供 AWS 官方图标、修改前后项目和本地 Studio 操作步骤。
 
-把应用的组成告诉 Coding Agent，得到一张可以继续修改的架构图。这个例子从运行在 ECS 上的 API 和后台 Worker 开始，再在两者之间加入 SQS 队列。
+如果后台任务要等几十秒，API 应该一直等着 Worker 返回吗？先画出 ECS 服务之间的调用，再把其中一条线换成 SQS 队列。前后两张图可以直接叠着比较。
+
+想看故障范围？跳到[双可用区部署图](#双可用区部署图)。
 
 ![AWS 应用：客户端经过 ALB 访问 ECS API，API 连接 ElastiCache、RDS 和 ECS Worker](/assets/aws-agent/before.svg)
 
 [查看完整 SVG](/assets/aws-agent/before.svg) · [下载可编辑项目](/assets/aws-agent/before.isotopo.json) · [English](/guides/agent-isometric-cloud-architecture)
 
 图中使用 [AWS 官方架构图标](https://aws.amazon.com/architecture/icons/)及其原始类别色，配合白色等距底座。这张图说明应用之间的关系；需要讨论 VPC、子网和可用区时，可以另外画一张部署视图。
+
+## 先动手改一处
+
+下载上面的项目，在文件所在目录运行下面的命令。需要 Node.js 和 npm。
+
+```bash
+npx --yes --package=@nexusfox88/iso-topology@latest isotopo studio before.isotopo.json
+```
+
+选中 **Worker / ECS**，在属性面板把显示名称改成 `Invoice worker`。等保存完成后重新打开同一个文件，确认名称已保留。需要调整连线时，可参考 [Studio 操作指南](/zh/guides/studio)。
+
+也可以让 [Claude Code](/zh/guides/claude-code-architecture-diagram) 读取你的项目。下面的提示词会从原始示例开始。如果已经手动改过，请把模板地址换成本地项目路径。
 
 ## 让 Agent 画出第一张图
 
@@ -12482,27 +12619,31 @@ API 现在把任务提交到 SQS，由 Worker 消费。数据库和缓存的连�
 
 ## 在 Studio 中调整
 
-让 Agent 用本地 Studio 打开保存的项目，或者在下载文件所在目录的终端中运行：
+下载修改后的项目，用 `isotopo studio after.isotopo.json` 调整队列。等保存完成后，从同一份文件导出。
 
 ```bash
-isotopo serve before.isotopo.json
+isotopo design after.isotopo.json out/aws
 ```
 
-打开命令输出的本地地址，修改组件名称或位置并保存。下次让 Agent 继续修改时，交给它最新项目。具体操作见[修改时保留已有布局](/guides/preserve-diagram-layout)。
-
-如果只需要渲染下载的项目，可以运行：
-
-```bash
-isotopo design before.isotopo.json out/aws
-```
-
-图片在 `out/aws/topology.svg`，保存的项目在 `out/aws/project.isotopo.json`。文档可以直接使用 SVG；发布平台需要 PNG 时，按照[导出说明](/getting-started/05-publishing)转换。在手机上阅读，可打开完整 SVG 放大查看服务名称。
+将 `out/aws/topology.svg` 放进文档，保留 `out/aws/project.isotopo.json` 继续编辑。[如何保留手动布局](/zh/guides/studio#保留自动构图的项目模式)
 
 ## 换成你自己的应用
 
 将示例中的组件和关系换成自己的系统。已有部署可以让 Agent 阅读 Terraform、Kubernetes 配置或应用代码，并指出每条连接的来源。[从代码生成架构图](/zh/guides/architecture-diagrams-from-code)介绍了怎样核对这些关系。
 
 想看更详细的修改过程，可以继续阅读[给已有架构增加队列](/articles/edit-architecture-diagrams-with-ai)。还没决定该画哪些细节，可以先选择[架构视图](/guides/choose-architecture-view)，或看看 [Mermaid 与等距图的对比](/articles/mermaid-to-isometric-architecture-diagrams)。
+
+## 双可用区部署图
+
+如果 A 区停了，哪条路径还能接单？沿着负载均衡器的另一条线看，B 区还有自己的 Checkout 和 Pricing。检查故障恢复能力时，还要核对实际的健康检查、容量和共享数据依赖。
+
+![负载均衡器将请求分到两个可用区，各有一条结账和定价路径](/assets/cases/aws-failure-domains.svg)
+
+[下载双可用区模板](/assets/gallery/aws-two-az.yaml) · [俯视图](/assets/cases/aws-failure-domains-top.svg)
+
+```bash
+npx --yes --package=@nexusfox88/iso-topology@latest isotopo studio aws-two-az.yaml
+```
 
 ---
 
@@ -12760,6 +12901,97 @@ go build -o isotopo ./cmd/isotopo
 让 Agent 起草时，要求它列出待核实的关系，留给评审确认。
 
 [比较开源工具](./open-source-architecture-diagram-tools.md) · [构图、样式与导出](./build.md) · [从代码依据到架构图](./architecture-diagrams-from-code.md)
+
+---
+
+## 用 Claude Code 读代码，画出架构图
+Source: https://iso-topology.mintlify.site/zh/guides/claude-code-architecture-diagram
+
+跟着一个 Python 运单程序找到文件和数据库两处写入，在 Studio 改名、挪动节点，再画一版加入队列的方案。
+
+运单文件已经生成，任务列表里却找不到这笔订单，该从哪里查起？这个例子里，同一个函数先写文件，再往数据库里插一行。我们先把这两次写入画清楚。
+
+<video controls playsInline preload="none" crossOrigin="anonymous" poster="/assets/claude-code/studio.png" aria-label="从运单代码到 Studio 改名、拖动和保存">
+<source src="/assets/claude-code/flow.mp4" type="video/mp4" />
+<track kind="captions" src="https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/claude-code/zh.vtt" srcLang="zh" label="中文" />
+<track kind="captions" src="https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/claude-code/en.vtt" srcLang="en" label="English" />
+</video>
+
+前 10 秒展示会话摘录和首次渲染结果。Studio 实录用的是调过字号、图标和间距的副本，最后一帧是加队列的改造提案。
+
+[直接在 Studio 里试](#给渲染节点改名) · [下载视频](/assets/claude-code/flow.mp4) · [English](/guides/claude-code-architecture-diagram)
+
+## 跟一笔订单
+
+在空目录里运行这个 [Python 示例](https://github.com/NexusFox88/iso-topology/blob/main/tools/claude-example/labels.py)。用 Python 3.10 或更新版本即可，只用到了标准库。
+
+```bash
+curl -fL https://raw.githubusercontent.com/NexusFox88/iso-topology/main/tools/claude-example/labels.py -o labels.py
+python3 labels.py FX-42
+python3 -c "import sqlite3; print(sqlite3.connect('jobs.db').execute('SELECT * FROM jobs').fetchall())"
+```
+
+打开 `label.svg`，可以看到 **Order FX-42**。第一次运行时，查询结果应为 `[('FX-42', 'label.svg')]`。再跑一次，文件会被覆盖，数据库里却会多一行。
+
+## 让 Claude Code 画出当前流程
+
+先[安装 iso-topology](/zh/getting-started/01-install)，准备好 npm 和能正常使用的 Claude Code。在同一目录执行下面的命令，安装 Skill 时选择当前项目。
+
+```bash
+npx --yes skills@latest add NexusFox88/iso-topology-skills --skill draw-iso-diagram --agent claude-code --copy
+isotopo capabilities --section quickstart > quickstart.json
+claude
+```
+
+```text
+用 draw-iso-diagram 和 quickstart.json，跟踪 FX-42 在 labels.py 里的执行过程。
+画出操作员、submit()、render_label() 和两处输出。
+依次使用 user、submit、render、file、log 作为 ID，自动布局。
+只画能在代码里找到依据的调用和写入。
+把 YAML 保存为 flow.yaml，逐条解释连线。
+```
+
+先查**箭头从哪里出发**。两条写入都从 `render_label()` 出发。如果把 SVG 连到 SQLite，读图的人会以为数据库要去读文件。
+
+这次实跑使用 Claude Code 2.1.284，接入 MiniMax-M3。原始请求指定了五个名称、ID、主题和输出格式。Claude Code 读取文件并返回 YAML，我们另行运行 CLI。上面的简版提示词让 Agent 直接把文件写到本地。
+
+[原始提示词](/assets/claude-code/prompt.txt) · [返回的 YAML](/assets/claude-code/original.yaml) · [首次生成的可编辑项目](/assets/claude-code/original.isotopo.json)
+
+要复现首次出图，下载上面的 YAML 并另存为 `flow.yaml`。也可以直接用你的 Agent 写出的文件。在终端运行自动布局。
+
+```bash
+isotopo design --width 1100 --purpose explanation flow.yaml out/current
+```
+
+原始 YAML 没有给节点指定位置。直接运行 `validate` 会报告标签重叠。先让 `design` 排好位置，再查看 `out/current/report.json` 和 `out/current/topology.svg`。保留 `out/current/project.isotopo.json` 供后续编辑。
+
+## 给渲染节点改名
+
+下载录屏用的[排版副本](/assets/claude-code/start.isotopo.json)，也可以把下面的文件名换成你刚生成的项目路径。
+
+```bash
+isotopo studio start.isotopo.json
+```
+
+在 [Studio](/zh/guides/studio) 选中 **Renderer**，把显示名称改成 **Label maker**，保留 ID `render`。把 **Operator** 向左拖一点，等页头显示已保存后刷新。看一眼新名称和位置是否还在，也可以[对照录屏保存的文件](/assets/claude-code/studio.isotopo.json)。
+
+## 另画一版加队列的方案
+
+如果提交订单后不想等运单生成，可以让 Claude Code 在副本上试试下面的改法。保留原来的 `labels.py`，方便回头核对现状。
+
+```text
+复制刚保存的项目，在副本里把 Queue 插到 submit 和 render 之间。
+保留原有五个节点的位置、Label maker 的名称和两条输出连线。
+导出 SVG 和可编辑项目，列出改动的连线。
+```
+
+![改造提案中，提交后进入队列，Label maker 仍然分别写入 SVG 和 SQLite](/assets/claude-code/queued.svg)
+
+[查看 SVG](/assets/claude-code/queued.svg) · [下载提案项目](/assets/claude-code/queued.isotopo.json) · [下载 YAML](/assets/claude-code/queued.yaml)
+
+这张参考图由我们在录屏保存的项目上修改。原来的 `submit → render` 换成了 `submit → queue → render`，五个原有节点的位置都没动。连线拥挤度检查对这些形状的覆盖有限，发布前按实际显示尺寸再看一次箭头。
+
+想看云上的做法，可以[在两个 ECS 服务间加入 SQS](/zh/guides/agent-isometric-cloud-architecture)。需要换个 Agent 接手时，可以看[同一份项目如何在 Codex、Studio 和 Claude Code 之间交接](/agent/skill-handoff)。
 
 ---
 
@@ -13234,18 +13466,26 @@ iso-topology 输出固定的等距或俯视投影。Studio 用于修改图中的
 
 ---
 
-## 在 Studio 中编辑与保存
+## 在 Studio 里编辑架构图
 Source: https://iso-topology.mintlify.site/zh/guides/studio
 
-理解本地 Studio 的源码同步、自动保存、节点拖拽和静态导出。
+在浏览器里打开本地项目，改名、拖动节点，再确认改动已经写回文件。
 
-Studio 将源码和画布放在一起。推荐使用 YAML 完成节点、属性、端口和连线编辑。
+下载[运单项目](/assets/claude-code/start.isotopo.json)，在下载目录打开终端。如果装有 Node.js 和 npm，运行下面这条命令即可启动本地编辑器。
 
 ```bash
-isotopo serve input.yaml
+npx --yes --package=@nexusfox88/iso-topology@latest isotopo studio start.isotopo.json
 ```
 
-打开命令打印的 URL。D2 和 JSON 可用于源码编辑与预览，但不能假定全部 YAML 画布操作都支持这两种格式。
+打开终端打印的本地网址。选中黄色的 **Renderer**，把显示名称改成 **Label maker**。拖动左边的 **Operator**，等页头显示已保存后刷新，确认两处改动都在。
+
+![Studio 中选中黄色的 Renderer 之前的运单项目，左侧是画布，右侧是检查器](/assets/claude-code/studio.png)
+
+[看 27 秒操作视频](/assets/claude-code/flow.mp4) · [从 Claude Code 开始](/zh/guides/claude-code-architecture-diagram) · [换成 AWS 示例](/zh/guides/agent-isometric-cloud-architecture)
+
+**打开自己的图**时，已安装 CLI 的用户可以运行 `isotopo studio input.yaml`。Studio 会自动写回打开的文件，想保留原版请先复制一份。运行 `isotopo studio` 会打开当前目录的 `architecture.yaml`，文件不存在时会创建示例。按 Ctrl+C 停止本地服务。
+
+YAML 支持画布操作。普通 JSON 和 D2 文件可在源码面板编辑和预览，部分画布操作受限。
 
 ## 工作台入口
 
@@ -13560,6 +13800,8 @@ Source: https://iso-topology.mintlify.site/zh/quickstart
 
 - **[让 Agent 安装并出图](#让-agent-安装并出图)：** 复制一段需求，Agent 完成安装、检查和绘图。
 - **[手动安装与接入](#first-time-install-iso-topology)：** 通过 npm 或 macOS / Linux、Windows 原生安装器安装，再连接现有 Agent。
+
+想从代码开始？[用 Claude Code 跟一笔订单，画出两处写入](/zh/guides/claude-code-architecture-diagram)。
 
 ## 安装绘图 Skill
 

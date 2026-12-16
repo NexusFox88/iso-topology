@@ -1,0 +1,22 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.000
+Claude Code reads the label script, skill and CLI example.
+
+00:00:06.000 --> 00:00:10.000
+First render. Renderer writes the SVG, then the SQLite row.
+
+00:00:10.000 --> 00:00:13.000
+Open the styled copy in Studio. Select Renderer.
+
+00:00:13.000 --> 00:00:16.800
+Change the display name to Label maker. Keep the ID.
+
+00:00:16.800 --> 00:00:20.500
+Drag Operator down and left. Wait for autosave.
+
+00:00:20.500 --> 00:00:23.267
+Reload to confirm the new name and position.
+
+00:00:23.267 --> 00:00:27.200
+Proposal. Queue now sits between Submit and Label maker.

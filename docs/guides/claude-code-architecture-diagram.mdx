@@ -1,0 +1,89 @@
+---
+title: "Draw an architecture diagram from code with Claude Code"
+sidebarTitle: "Claude Code walkthrough"
+description: "Trace a Python label printer to its SVG and SQLite outputs. Rename a node in Studio, then sketch a queued version without moving the existing steps."
+---
+
+A shipping label appears on disk, but the job history is empty. Where would you look? In this example the same function writes the file **before** it inserts the database row. Start by drawing those two writes.
+
+<video controls playsInline preload="none" crossOrigin="anonymous" poster="/assets/claude-code/studio.png" aria-label="From the label script to a saved edit in Studio">
+<source src="/assets/claude-code/flow.mp4" type="video/mp4" />
+<track kind="captions" src="https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/claude-code/en.vtt" srcLang="en" label="English" />
+<track kind="captions" src="https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/claude-code/zh.vtt" srcLang="zh" label="中文" />
+</video>
+
+The first ten seconds show a session excerpt and the first render. The Studio recording uses a copy with larger labels, icons and room for a queue. The last frame is a proposed change.
+
+[Start in Studio](#rename-the-renderer) · [Download the video](/assets/claude-code/flow.mp4) · [中文](/zh/guides/claude-code-architecture-diagram)
+
+## Follow one order
+
+In an empty folder, run this [Python example](https://github.com/NexusFox88/iso-topology/blob/main/tools/claude-example/labels.py) with Python 3.10 or later. It uses the standard library.
+
+```bash
+curl -fL https://raw.githubusercontent.com/NexusFox88/iso-topology/main/tools/claude-example/labels.py -o labels.py
+python3 labels.py FX-42
+python3 -c "import sqlite3; print(sqlite3.connect('jobs.db').execute('SELECT * FROM jobs').fetchall())"
+```
+
+Open `label.svg` to see **Order FX-42**. The query should print `[('FX-42', 'label.svg')]` on the first run. A second run overwrites the file and appends another row.
+
+## Ask Claude Code for the current flow
+
+With [iso-topology installed](/getting-started/01-install), npm and a working Claude Code session, run these commands in the same folder. Choose a project-local skill installation.
+
+```bash
+npx --yes skills@latest add NexusFox88/iso-topology-skills --skill draw-iso-diagram --agent claude-code --copy
+isotopo capabilities --section quickstart > quickstart.json
+claude
+```
+
+```text
+Use draw-iso-diagram and quickstart.json. Trace FX-42 through labels.py.
+Draw the operator, submit(), render_label() and each output.
+Use IDs user, submit, render, file and log. Use automatic layout.
+Show only calls and writes you can point to in the code.
+Save the YAML as flow.yaml and explain each arrow.
+```
+
+Check **where the arrows start**. Both writes come from `render_label()`. An arrow from the SVG to SQLite would imply the database reads the file.
+
+The recorded run used Claude Code 2.1.284 with MiniMax-M3. We specified all five labels and IDs, the theme and the output format. Claude Code read the files and returned YAML. We ran the CLI separately. The shorter prompt above lets the agent write the file.
+
+[Exact request](/assets/claude-code/prompt.txt) · [Returned YAML](/assets/claude-code/original.yaml) · [First editable project](/assets/claude-code/original.isotopo.json)
+
+To reproduce that render, download the returned YAML as `flow.yaml`. Otherwise use your agent's file. In a terminal, run
+
+```bash
+isotopo design --width 1100 --purpose explanation flow.yaml out/current
+```
+
+The returned YAML has no positions. Running `validate` on it reports overlapping labels. Let `design` place the nodes first, then inspect `out/current/report.json` and `out/current/topology.svg`. Keep `out/current/project.isotopo.json` for edits.
+
+## Rename the renderer
+
+Download the [styled project](/assets/claude-code/start.isotopo.json) for the recording, or substitute your own project path below.
+
+```bash
+isotopo studio start.isotopo.json
+```
+
+In [Studio](/guides/studio), select **Renderer** and change **Display name** to **Label maker**. Keep its ID `render`. Drag **Operator** a little to the left, wait for the saved indicator and reload. Both changes should survive. [Compare the saved file](/assets/claude-code/studio.isotopo.json).
+
+## Sketch a queued version
+
+What if submission could return before the label was ready? Copy the saved project and give Claude Code this follow-up. Leave `labels.py` alone so the current behavior stays easy to check.
+
+```text
+Work on a copy of the saved project. Put Queue between submit and render.
+Keep the five existing positions, the name Label maker and both output arrows.
+Export the SVG and the editable project. List the changed connections.
+```
+
+![Proposed flow from Operator to Submit, Queue and Label maker, which writes the SVG and SQLite row](/assets/claude-code/queued.svg)
+
+[Open SVG](/assets/claude-code/queued.svg) · [Download the proposed project](/assets/claude-code/queued.isotopo.json) · [Source YAML](/assets/claude-code/queued.yaml)
+
+We prepared this reference by editing the saved project. The only connection replaced is `submit → render`, now `submit → queue → render`. All five positions stayed fixed. The crowding check reports incomplete coverage for these shapes, so inspect the arrowheads at the size you plan to publish.
+
+For a cloud version, [put SQS between two ECS services](/guides/agent-isometric-cloud-architecture). To switch agents mid-edit, [follow a project from Codex through Studio to Claude Code](/agent/skill-handoff).

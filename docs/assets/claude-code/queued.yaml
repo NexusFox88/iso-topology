@@ -1,0 +1,244 @@
+nodes:
+  scene:
+    shape: composite
+    parts:
+    - id: user
+      shape: rectangle
+      label: Operator
+      icon: iso://glyph/user/ECF5FF
+      geom:
+        w: 140
+        d: 116
+        h: 25
+      offset: {wx: -70, wy: -18, wz: 0}
+      style:
+        palette:
+          top: '#27354C'
+          left: '#122035'
+          right: '#192940'
+        stroke:
+          color: '#82A3CA'
+          width: 1.5
+        text:
+          family: Source Sans Pro
+          size: 34
+          weight: '600'
+          color: '#ECF5FF'
+          orient: screen
+          boxBg: '#27354C'
+        effects:
+          cornerRadius: 10
+          faceSplit: true
+          backglow:
+            color: '#82A3CA'
+            radius: 54
+            opacity: 0.14
+    - id: submit
+      shape: rectangle
+      label: Submit
+      icon: iso://glyph/bolt/DAFFF4
+      geom:
+        w: 140
+        d: 116
+        h: 25
+      offset:
+        wx: -70
+        wy: -313
+        wz: 0
+      style:
+        palette:
+          top: '#18453F'
+          left: '#0B2B2C'
+          right: '#113838'
+        stroke:
+          color: '#57D3B2'
+          width: 1.5
+        text:
+          family: Source Sans Pro
+          size: 34
+          weight: '600'
+          color: '#DAFFF4'
+          orient: screen
+          boxBg: '#18453F'
+        effects:
+          cornerRadius: 10
+          faceSplit: true
+          backglow:
+            color: '#57D3B2'
+            radius: 54
+            opacity: 0.14
+    - id: render
+      shape: rectangle
+      label: "Label maker"
+      icon: iso://glyph/cpu/30221A
+      geom:
+        w: 172
+        d: 144
+        h: 36
+      offset:
+        wx: 424
+        wy: -327
+        wz: 0
+      style:
+        palette:
+          top: '#FFCA66'
+          left: '#A95526'
+          right: '#DC8636'
+        stroke:
+          color: '#FFDA8B'
+          width: 1.5
+        text:
+          family: Source Sans Pro
+          size: 34
+          weight: '600'
+          color: '#30221A'
+          orient: screen
+          boxBg: '#FFCA66'
+        effects:
+          cornerRadius: 10
+          faceSplit: true
+          backglow:
+            color: '#FFDA8B'
+            radius: 54
+            opacity: 0.14
+    - id: file
+      shape: rectangle
+      label: Label SVG
+      icon: iso://glyph/doc/FAF1FF
+      geom:
+        w: 140
+        d: 116
+        h: 25
+      offset:
+        wx: 440
+        wy: -573
+        wz: 0
+      style:
+        palette:
+          top: '#493960'
+          left: '#291F40'
+          right: '#372D56'
+        stroke:
+          color: '#BC9CEF'
+          width: 1.5
+        text:
+          family: Source Sans Pro
+          size: 34
+          weight: '600'
+          color: '#FAF1FF'
+          orient: screen
+          boxBg: '#493960'
+        effects:
+          cornerRadius: 10
+          faceSplit: true
+          backglow:
+            color: '#BC9CEF'
+            radius: 54
+            opacity: 0.14
+    - id: log
+      shape: rectangle
+      label: SQLite
+      icon: iso://glyph/database/FAF1FF
+      geom:
+        w: 140
+        d: 116
+        h: 25
+      offset:
+        wx: 700
+        wy: -313
+        wz: 0
+      style:
+        palette:
+          top: '#493960'
+          left: '#291F40'
+          right: '#372D56'
+        stroke:
+          color: '#BC9CEF'
+          width: 1.5
+        text:
+          family: Source Sans Pro
+          size: 34
+          weight: '600'
+          color: '#FAF1FF'
+          orient: screen
+          boxBg: '#493960'
+        effects:
+          cornerRadius: 10
+          faceSplit: true
+          backglow:
+            color: '#BC9CEF'
+            radius: 54
+            opacity: 0.14
+    - id: queue
+      label: Queue
+      shape: rectangle
+      icon: iso://glyph/layers/DAFFF4
+      geom:
+        w: 140
+        d: 116
+        h: 25
+      offset:
+        wx: 185
+        wy: -313
+        wz: 0
+      style:
+        palette:
+          top: '#18453F'
+          left: '#0B2B2C'
+          right: '#113838'
+        stroke:
+          color: '#57D3B2'
+          width: 1.5
+        text:
+          family: Source Sans Pro
+          size: 31
+          weight: '600'
+          color: '#DAFFF4'
+          orient: screen
+          boxBg: '#0E1524'
+        effects:
+          cornerRadius: 10
+          faceSplit: true
+          backglow:
+            color: '#57D3B2'
+            radius: 54
+            opacity: 0.14
+    connectors:
+    - from: user
+      to: submit
+      routing: orthogonal
+      arrow: triangle
+      stroke:
+        color: '#96BBD6'
+        width: 3
+    - from: submit
+      to: queue
+      routing: orthogonal
+      arrow: triangle
+      stroke:
+        color: '#96BBD6'
+        width: 3
+    - from: queue
+      to: render
+      routing: orthogonal
+      arrow: triangle
+      stroke:
+        color: '#96BBD6'
+        width: 3
+    - from: render
+      to: file
+      routing: orthogonal
+      arrow: triangle
+      stroke:
+        color: '#96BBD6'
+        width: 3
+    - from: render
+      to: log
+      routing: orthogonal
+      arrow: triangle
+      stroke:
+        color: '#96BBD6'
+        width: 3
+canvas:
+  background: '#0E1524'
+  padding: 36

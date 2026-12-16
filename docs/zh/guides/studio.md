@@ -1,16 +1,24 @@
 ---
-title: "\u5728 Studio \u4e2d\u7f16\u8f91\u4e0e\u4fdd\u5b58"
-sidebarTitle: "Studio \u4e0e\u4fdd\u5b58"
-description: "\u7406\u89e3\u672c\u5730 Studio \u7684\u6e90\u7801\u540c\u6b65\u3001\u81ea\u52a8\u4fdd\u5b58\u3001\u8282\u70b9\u62d6\u62fd\u548c\u9759\u6001\u5bfc\u51fa\u3002"
+title: "在 Studio 里编辑架构图"
+sidebarTitle: "Studio 与保存"
+description: "在浏览器里打开本地项目，改名、拖动节点，再确认改动已经写回文件。"
 ---
 
-Studio 将源码和画布放在一起。推荐使用 YAML 完成节点、属性、端口和连线编辑。
+下载[运单项目](/assets/claude-code/start.isotopo.json)，在下载目录打开终端。如果装有 Node.js 和 npm，运行下面这条命令即可启动本地编辑器。
 
 ```bash
-isotopo serve input.yaml
+npx --yes --package=@nexusfox88/iso-topology@latest isotopo studio start.isotopo.json
 ```
 
-打开命令打印的 URL。D2 和 JSON 可用于源码编辑与预览，但不能假定全部 YAML 画布操作都支持这两种格式。
+打开终端打印的本地网址。选中黄色的 **Renderer**，把显示名称改成 **Label maker**。拖动左边的 **Operator**，等页头显示已保存后刷新，确认两处改动都在。
+
+![Studio 中选中黄色的 Renderer 之前的运单项目，左侧是画布，右侧是检查器](/assets/claude-code/studio.png)
+
+[看 27 秒操作视频](/assets/claude-code/flow.mp4) · [从 Claude Code 开始](/zh/guides/claude-code-architecture-diagram) · [换成 AWS 示例](/zh/guides/agent-isometric-cloud-architecture)
+
+**打开自己的图**时，已安装 CLI 的用户可以运行 `isotopo studio input.yaml`。Studio 会自动写回打开的文件，想保留原版请先复制一份。运行 `isotopo studio` 会打开当前目录的 `architecture.yaml`，文件不存在时会创建示例。按 Ctrl+C 停止本地服务。
+
+YAML 支持画布操作。普通 JSON 和 D2 文件可在源码面板编辑和预览，部分画布操作受限。
 
 ## 工作台入口
 

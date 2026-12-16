@@ -52,6 +52,7 @@
                 "pages": [
                   "quickstart",
                   "agent/skill",
+                  "guides/claude-code-architecture-diagram",
                   "agent/skill-session",
                   "agent/skill-handoff",
                   "concepts/what-is-iso-topology",
@@ -226,6 +227,7 @@
                 "pages": [
                   "zh/quickstart",
                   "zh/agent/skill",
+                  "zh/guides/claude-code-architecture-diagram",
                   "zh/concepts/what-is-iso-topology",
                   "zh/guides/agent-isometric-cloud-architecture",
                   "zh/guides/open-source-architecture-diagram-tools",

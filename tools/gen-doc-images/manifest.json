@@ -201,6 +201,16 @@
       ]
     },
     {
+      "source": "docs/assets/claude-code/queued.yaml",
+      "design": true,
+      "width": 1400,
+      "purpose": "explanation",
+      "svg": "docs/assets/claude-code/queued.svg",
+      "png": [
+        "docs/assets/claude-code/queued.png"
+      ]
+    },
+    {
       "source": "docs/assets/aws-agent/before.yaml",
       "design": true,
       "svg": "docs/assets/aws-agent/before.svg",
@@ -483,6 +493,7 @@
     "icon-192.png": "Brand asset; not a rendered topology example.",
     "logo.jpg": "Brand asset; not a rendered topology example.",
     "isotopo-icon.png": "Brand asset; not a rendered topology example.",
+    "claude-code/studio.png": "Studio recording poster captured in Chrome after opening the styled label project.",
     "studio.png": "Studio UI screenshot; captured and reviewed separately from diagram exports.",
     "favicon.svg": "Brand asset; not a rendered topology example.",
     "mcp-icon.png": "Brand asset generated from favicon.svg with resvg at 400x400; not a topology example.",

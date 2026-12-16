@@ -157,6 +157,9 @@
     <loc>https://iso-topology.mintlify.site/guides/choose-format</loc>
   </url>
   <url>
+    <loc>https://iso-topology.mintlify.site/guides/claude-code-architecture-diagram</loc>
+  </url>
+  <url>
     <loc>https://iso-topology.mintlify.site/guides/cli-quickstart</loc>
   </url>
   <url>
@@ -275,6 +278,9 @@
   </url>
   <url>
     <loc>https://iso-topology.mintlify.site/zh/guides/choose-architecture-view</loc>
+  </url>
+  <url>
+    <loc>https://iso-topology.mintlify.site/zh/guides/claude-code-architecture-diagram</loc>
   </url>
   <url>
     <loc>https://iso-topology.mintlify.site/zh/guides/cli-quickstart</loc>

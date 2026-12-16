@@ -401,6 +401,23 @@
     "source": "docs/assets/articles/queue-edit/after.yaml"
   },
   {
+    "source": "docs/assets/claude-code/queued.yaml",
+    "before": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "max_bends": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
     "source": "docs/assets/aws-agent/before.yaml",
     "before": [
       0,

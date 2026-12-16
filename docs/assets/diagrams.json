@@ -257,6 +257,15 @@
     "connectors": 6
   },
   {
+    "source": "docs/assets/claude-code/queued.yaml",
+    "source_sha256": "10accd11d9b6156f8cf1c8f26db42700aaffdcc715479f80988c28eef5e58b65",
+    "files_sha256": {
+      "docs/assets/claude-code/queued.png": "c6c4eafa0c31f17af9fcdcc7f65cba0a2015b3e99d1f205cf6ef94ee5a609d79",
+      "docs/assets/claude-code/queued.svg": "b194216b6e0746babe70e21e31ac68a5c09be6949f319e16505ae789a1a3d8c9"
+    },
+    "connectors": 5
+  },
+  {
     "source": "docs/assets/aws-agent/before.yaml",
     "source_sha256": "1f45a84efb4a4473b52b3f2c5b8658118b93339f495fda5ef9ce6b376623464d",
     "files_sha256": {
