@@ -43,6 +43,8 @@ npx --yes --package=@nexusfox88/iso-topology@latest isotopo studio primary.isoto
 
 下载示例里的两份 YAML 只差一行，改了连线两端的端口，加了一个拐点。[验证脚本](https://github.com/NexusFox88/iso-topology/blob/main/tools/check_editable_comparison_projects.py)会比对四个节点的位置、两条未修改连线的路径，以及每个项目重开前后的 SVG。这个示例在图源里写明了坐标。使用自动布局时，记得[把布局状态和图源一起保存](../../guides/preserve-diagram-layout.md)。
 
+如果订单写入也被改到了副本，节点数和连线数都不会变。[下载排错练习](https://raw.githubusercontent.com/NexusFox88/iso-topology/54606cfd3203b7930fbc5e11375440c1c439b79d/docs/assets/labs/read-routing-v2.zip)，对照两份可编辑项目，用 Python 检查每条线的起点和终点。
+
 ## 给图片处理流程加一条失败分支
 
 一张图片传进 S3，任务进入 SQS Jobs，Lambda 处理完把结果写回另一个桶。如果同一条消息反复被取出却始终没有处理成功，该从哪儿画线到死信队列？
