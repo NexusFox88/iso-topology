@@ -24,7 +24,7 @@ function projectRevision(){return JSON.stringify({source:source.value,layout_sta
 function hasChanges(){return initialRevision===null?source.value!==templates[scene].source:projectRevision()!==initialRevision;}
 function renderedRevision(){return accepted&&accepted.source===source.value&&!$('canvas').classList.contains('stale')?JSON.stringify({source:accepted.source,layout_state:accepted.layout_state}):null;}
 let worker,ready=false,serial=0,revision=0,current=null,scene=Object.hasOwn(templates,requested)?requested:'service',timer,deadline,blobURL,history=[],redoHistory=[],layoutState=null;
-const actions=['switch-read','node','label','apply','add','delete','from','to','connect','iso','top','reflow','purpose','appearance-brief','appearance-copy','appearance-file','appearance-reset'];
+const actions=['zoom','switch-read','node','label','apply','add','delete','from','to','connect','iso','top','reflow','purpose','appearance-brief','appearance-copy','appearance-file','appearance-reset'];
 function lock(){cancelAppearance('The diagram changed. Generate again when the preview is ready.');$('appearance-generate').disabled=true;for(const id of actions)$(id).disabled=true;$('download-svg').disabled=true;$('download-source').disabled=true;$('download-project').disabled=true;$('undo').disabled=true;$('redo').disabled=true;$('canvas').classList.add('stale');$('open-svg').removeAttribute('href');$('open-svg').setAttribute('aria-disabled','true');updateExportProgress();}
 function message(text){$('status').textContent=text;}
 function boot(){
@@ -77,10 +77,9 @@ function renderResult(result,selectID){
  const quality=result.report?.readability,display=result.report?.display;
  for(const defect of result.report?.defects||[]){if(['content-fragmentation','content-tower','content-missing','content-weight','content-word-break','composition-aspect'].includes(defect.kind))notes.push(defect.message);if(defect.kind==='connector-space'){const index=Number((defect.location||'').split(':')[1]);notes.push(`Connection ${Number.isFinite(index)?index+1:'—'} has little space before its arrow. View at full size or recompose.`);}}
  if(quality&&(quality.occlusions+quality.body_occlusions+quality.tunnels+quality.overlaps)>0)notes.push('Some content or routes still need attention. Inspect the diagram before exporting.');
- if(display?.recommended_width>$('canvas').clientWidth)notes.push(`Small text: view at approximately ${display.recommended_width}px wide or use a smaller subgraph.`);
- $('diagnostics').textContent=notes.join('\n');
+ displayStatus={count:nodes.length,notes,width:display?.recommended_width};
+ syncZoom();
  updateExportProgress();
- message(`${nodes.length} components · ${notes.length} diagnostics · ready`);
  const top=/projection:\s*top\b/.test(result.source);$('iso').setAttribute('aria-pressed',String(!top));$('top').setAttribute('aria-pressed',String(top));
 }
 function updateLabel(){$('label').value=accepted?.nodes?.find(n=>n.id===$('node').value)?.label||'';syncAppearance();}
@@ -124,10 +123,49 @@ $('more-tools').onclick=()=>{
  $('more-tools').setAttribute('aria-expanded',String(!expanded));
  $('more-tools').textContent=expanded?'More controls ↓':'Fewer controls ↑';
 };
+let displayStatus;
+function syncZoom(){
+ if(!displayStatus||$('canvas').classList.contains('stale'))return;
+ const {count,notes,width}=displayStatus;
+ const narrow=width>$('canvas').clientWidth;
+ const available=scene===requested&&exercise&&narrow;
+ $('zoom').hidden=!available;
+ if(available)$('canvas').style.setProperty('--reading-width',width+'px');
+ else if($('canvas').classList.contains('zoomed'))zoomDiagram(false);
+ const zoomed=$('canvas').classList.contains('zoomed');
+ const issues=notes.slice();
+ if(narrow&&!zoomed)issues.push(`Small text: view at approximately ${width}px wide or use a smaller subgraph.`);
+ $('diagnostics').textContent=issues.join('\n');
+ message(`${count} components · ${issues.length} diagnostic${issues.length===1?'':'s'} · ${zoomed?'Pan to inspect':'ready'}`);
+}
+let lastCanvasWidth=0;
+new ResizeObserver(()=>{
+ const width=$('canvas').clientWidth;
+ if(width!==lastCanvasWidth){
+  lastCanvasWidth=width;
+  if(exercise&&scene===requested)syncZoom();
+ }
+}).observe($('canvas'));
+function zoomDiagram(expanded){
+ const canvas=$('canvas');
+ canvas.classList.toggle('zoomed',expanded);
+ $('zoom').setAttribute('aria-pressed',String(expanded));
+ $('zoom').textContent=expanded?'Fit diagram':'Zoom in';
+ if(expanded){
+  canvas.tabIndex=0;
+  canvas.scrollLeft=(canvas.scrollWidth-canvas.clientWidth)/2;
+  canvas.scrollTop=(canvas.scrollHeight-canvas.clientHeight)/2;
+ }else{
+  canvas.removeAttribute('tabindex');
+  canvas.scrollTo(0,0);
+ }
+}
+$('zoom').onclick=()=>{zoomDiagram(!$('canvas').classList.contains('zoomed'));syncZoom();};
 function showExercise(){
  const active=scene===requested&&exercise;
  document.body.classList.toggle('exercise',Boolean(active));
  placeControls(active);
+ zoomDiagram(false);
  $('more-tools').hidden=!active;
  $('more-tools').setAttribute('aria-expanded','false');
  $('switch-read').hidden=scene!=='replica';

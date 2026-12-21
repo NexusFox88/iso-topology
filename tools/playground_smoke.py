@@ -41,6 +41,18 @@ def check_exercise(browser, base, example, width):
     page.goto(urlunsplit(base._replace(query=urlencode(query))), wait_until="domcontentloaded")
     expect(page.locator("#download-svg")).to_be_enabled(timeout=90000)
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    if width == 390:
+        page.click("#zoom")
+        canvas = page.locator("#canvas")
+        expect(page.locator("#zoom")).to_have_text("Fit diagram")
+        assert canvas.evaluate("el => el.scrollWidth > el.clientWidth && el.scrollLeft > 0")
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        page.click("#zoom")
+        assert canvas.evaluate("el => el.scrollWidth === el.clientWidth")
+        page.set_viewport_size({"width": 1340, "height": 850})
+        expect(page.locator("#zoom")).to_be_hidden()
+        page.set_viewport_size({"width": width, "height": 850})
+        expect(page.locator("#zoom")).to_be_visible()
     before = json.loads(download(page, "#download-project"))
     original = routes(download(page, "#download-svg"))
     if example == "replica":

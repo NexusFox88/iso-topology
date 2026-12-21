@@ -36,6 +36,8 @@ class Metadata(HTMLParser):
         self.in_json = False
         self.download_links = []
         self.caption_languages = []
+        self.video_requires_origin = False
+        self.unchecked_tracks = []
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
@@ -44,7 +46,11 @@ class Metadata(HTMLParser):
         attribute = "href" if tag == "a" else "src" if tag in {"video", "audio", "source", "track"} else None
         if attribute and attrs.get(attribute):
             self.download_links.append((tag, attrs[attribute]))
+        if tag == "video":
+            self.video_requires_origin = "crossorigin" not in attrs
         if tag == "track" and attrs.get("kind") == "captions":
+            if self.video_requires_origin:
+                self.unchecked_tracks.append(attrs.get("src", ""))
             self.caption_languages.append(attrs.get("srclang", ""))
         if tag == "title":
             self.in_title = True
@@ -60,6 +66,8 @@ class Metadata(HTMLParser):
             self.structured.append("")
 
     def handle_endtag(self, tag):
+        if tag == "video":
+            self.video_requires_origin = False
         if tag == "title":
             self.in_title = False
         elif tag == "script":
@@ -242,6 +250,8 @@ def page_errors(url, final, headers, body):
         "/guides/edit-ai-generated-diagrams", "/zh/guides/edit-ai-generated-diagrams"
     } and sorted(meta.caption_languages) != ["en", "zh"]:
         errors.append("missing or duplicate English/Chinese video caption tracks")
+    if any(normalized(urljoin(url, src))[:2] != normalized(url)[:2] for src in meta.unchecked_tracks):
+        errors.append("cross-origin captions require crossorigin on the video element")
     if meta.h1 != 1:
         errors.append(f"expected one H1, found {meta.h1}")
     directives = ",".join(meta.meta.get("robots", []) + meta.meta.get("googlebot", []) +

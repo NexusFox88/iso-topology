@@ -51,6 +51,15 @@ class AuditTest(unittest.TestCase):
                 errors, _ = page_errors(url, url, {"Content-Type": "text/html"}, body)
                 self.assertEqual(not errors, passed, errors)
 
+    def test_cross_origin_captions_need_video_opt_in(self):
+        for attr, src, ok in [("", "https://cdn.example.org/test.vtt", False),
+                              ('crossorigin="anonymous"', "https://cdn.example.org/test.vtt", True),
+                              ("", "/test.vtt", True)]:
+            with self.subTest(attr=attr, src=src):
+                body = html(BASE) + f'<video {attr}><track kind="captions" src="{src}"></video>'
+                errors, _ = page_errors(BASE, BASE, {"Content-Type": "text/html"}, body)
+                self.assertEqual(not errors, ok, errors)
+
     def test_language_indexes_and_routes(self):
         nav = {"languages": [
             {"language": "zh", "pages": ["zh/index", "zh/quickstart"]},

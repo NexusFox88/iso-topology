@@ -202,3 +202,9 @@ textarea{padding:22px 24px;font-size:13px;line-height:1.8}
  .exercise .templates{gap:3px}
  .exercise .intro h1{font-size:26px}
 }
+
+#zoom[hidden]{display:none}
+.exercise .canvas-footer{flex-wrap:wrap}
+.exercise #zoom{min-height:40px;font-size:13px;padding:6px 12px}
+.exercise .canvas.zoomed{overflow:auto;align-items:flex-start;justify-content:flex-start;max-height:60vh;flex:auto}
+.exercise .canvas.zoomed img{width:var(--reading-width);height:auto;flex:none;max-width:none}
