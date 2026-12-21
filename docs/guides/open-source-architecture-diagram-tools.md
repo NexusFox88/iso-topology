@@ -14,7 +14,7 @@ A teammate asks, “Can we run reports against the replica?” The diagram alrea
 - **I want a canvas I can use offline.** [FossFLOW](https://www.it-connect.fr/tuto-fossflow-diagrammes-isometriques-3d/) is a browser editor with drag-and-drop placement. Several forks exist. Check JSON export and import on the [build you choose](https://github.com/LuxWise/fossflow) before sharing a file.
 - **I want my coding agent to make the edit in a pull request.** With iso-topology, keep the source in Git, use the [CLI](./cli-quickstart.mdx) or [MCP](../agent/MCP.md) for the edit, and open the saved project in [local Studio](./studio.md) to adjust it by hand.
 
-We maintain iso-topology. We tested the file handoff in all three tools on December 21, 2026. [中文](../zh/guides/open-source-architecture-diagram-tools.md)
+We maintain iso-topology. We tested file handoff in all three tools on December 21, 2026 and reopened the exports in clean environments the next day. [中文](../zh/guides/open-source-architecture-diagram-tools.md)
 
 ## Move just the reporting query
 
@@ -54,9 +54,9 @@ We prepared two revisions with matching names, colors and connections. We import
 
 | Tool | What to check at handoff |
 | --- | --- |
-| Axoview 3.10.4 | Check custom icons on import. We saw only connectors until we put our symbols in the imported collection. |
-| [FossFLOW web](https://grujowmi.github.io/FossFlow/) | Export JSON, import it again and trace the four connections. This deployment showed no build ID. Repeat the check if you change forks. |
-| iso-topology | Review the new node and edge in Git. This example pins positions. Check automatic layouts separately. |
+| [Axoview 3.10.4](https://github.com/molikas/axoview/releases/tag/v3.10.4) | We rechecked custom icons in a local build. We saw only connectors until we put our symbols in the imported collection. |
+| [FossFLOW 1.10.8](https://grujowmi.github.io/FossFlow/) | Check the version in the main menu. Export JSON, import it in a fresh window and trace all four arrows. If you switch forks, compare the same file against [the deployment we tested](https://github.com/Grujowmi/FossFlow/actions/runs/26289425485). |
+| [iso-topology 36005f8](https://github.com/NexusFox88/iso-topology/commit/36005f8d850c0dfc6dbb17c6b5858fba58849672) | Review the new node and edge in Git. This example pins positions. Check automatic layouts separately. |
 
 [Download six projects, matched screenshots and the checker](https://raw.githubusercontent.com/NexusFox88/iso-topology/62b3763748c2d3e24186c448d9aad0af24fc17f9/docs/assets/labs/aws-v1.zip). Unpack and run `python3 check.py`. It sorts JSON keys before comparing versions. Diff size depends on file format. We did not time manual drawing.
 
