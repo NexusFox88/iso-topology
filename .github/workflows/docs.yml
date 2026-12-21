@@ -102,10 +102,10 @@ jobs:
       - name: Install pinned SVG rasterizer
         if: steps.resvg.outputs.cache-hit != 'true'
         run: cargo install resvg --version 0.47.0 --locked
-      - name: Verify SVG background portability
+      - name: Verify SVG background portability and diagram routing
         run: |
           resvg --version
-          go test ./tests/integration -run 'TestCanvasGrid|TestVerticalSeam|TestBackgroundPaintStrokeIsolation' -count=1
+          go test ./tests/integration -run 'TestCanvasGrid|TestVerticalSeam|TestBackgroundPaintStrokeIsolation|Test(Iso|Plan)DocumentationRoutingBenchmarks' -count=1
       - name: Verify diagram provenance and pixel visibility
         run: go run ./tools/gen-doc-images -check -review tmp/docs-images
       - name: Upload diagram visual review

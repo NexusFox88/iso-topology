@@ -15,6 +15,15 @@ The before and after projects below contain the same client, API, Redis, Postgre
 
 [中文](/zh/articles/edit-architecture-diagrams-with-ai)
 
+## Which file do you have?
+
+- **An iso-topology project.** Make a copy of the `.isotopo.json` file. It keeps the source and the layout together. Replace the download step in the prompt below with the path to your copy.
+- **iso-topology YAML.** Keep the node IDs and any explicit positions. Render the original first so you can compare the two layouts. If you saved a project alongside it, start there.
+- **A draw.io or Mermaid file.** For a single change, edit the original where it was made. In draw.io, split the connector around a new queue. In Mermaid, replace `API --> Worker` with `API --> Queue --> Worker` and check the layout after rendering.
+- **A screenshot or exported SVG alone.** Ask for the source file. If it is gone, reconstruct the affected path and confirm its endpoints before drawing the new version.
+
+If you only need to change where an arrow ends, try [moving a reporting query to a replica](/guides/open-source-architecture-diagram-tools#move-just-the-reporting-query).
+
 ## Try it with your agent
 
 Open your coding agent in a local project folder with terminal and file access.
@@ -161,10 +170,6 @@ The checks verify that:
 The checks run against this example with the real CLI. They do not invoke an LLM. Image reviews cover 320, 576 and 1600 pixels; inspect your own diagram at its intended display size as well.
 
 ## Common questions
-
-### Can this modify an existing screenshot or arbitrary SVG?
-
-This workflow starts with an iso-topology project. A screenshot does not contain the authored graph, stable IDs and layout state needed for this round trip.
 
 ### Will adding a node always leave everything else in place?
 

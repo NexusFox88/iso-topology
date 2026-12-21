@@ -2365,6 +2365,15 @@ The before and after projects below contain the same client, API, Redis, Postgre
 
 [中文](/zh/articles/edit-architecture-diagrams-with-ai)
 
+## Which file do you have?
+
+- **An iso-topology project.** Make a copy of the `.isotopo.json` file. It keeps the source and the layout together. Replace the download step in the prompt below with the path to your copy.
+- **iso-topology YAML.** Keep the node IDs and any explicit positions. Render the original first so you can compare the two layouts. If you saved a project alongside it, start there.
+- **A draw.io or Mermaid file.** For a single change, edit the original where it was made. In draw.io, split the connector around a new queue. In Mermaid, replace `API --> Worker` with `API --> Queue --> Worker` and check the layout after rendering.
+- **A screenshot or exported SVG alone.** Ask for the source file. If it is gone, reconstruct the affected path and confirm its endpoints before drawing the new version.
+
+If you only need to change where an arrow ends, try [moving a reporting query to a replica](/guides/open-source-architecture-diagram-tools#move-just-the-reporting-query).
+
 ## Try it with your agent
 
 Open your coding agent in a local project folder with terminal and file access.
@@ -2511,10 +2520,6 @@ The checks verify that:
 The checks run against this example with the real CLI. They do not invoke an LLM. Image reviews cover 320, 576 and 1600 pixels; inspect your own diagram at its intended display size as well.
 
 ## Common questions
-
-### Can this modify an existing screenshot or arbitrary SVG?
-
-This workflow starts with an iso-topology project. A screenshot does not contain the authored graph, stable IDs and layout state needed for this round trip.
 
 ### Will adding a node always leave everything else in place?
 
@@ -12029,6 +12034,15 @@ Source: https://iso-topology.beauty/zh/articles/edit-architecture-diagrams-with-
 [完整对比图](/assets/articles/queue-edit/comparison.png) · [修改前项目](/assets/articles/queue-edit/before.isotopo.json) · [修改后项目](/assets/articles/queue-edit/after.isotopo.json) · [源码差异](https://raw.githubusercontent.com/NexusFox88/iso-topology/bbec870957a27d18668f72e692ed937d98d6370b/docs/assets/articles/queue-edit/change.diff)
 
 [English](/articles/edit-architecture-diagrams-with-ai)
+
+## 先看看手里的文件
+
+- **有 iso-topology 项目**。复制一份 `.isotopo.json`，里面有图源和布局。把下方提示词中的下载步骤换成打开这份副本。
+- **有 iso-topology YAML**。先渲染原图，保留节点 ID 和已经写明的坐标，方便改完后对照。如果同时保存了项目，优先打开项目。
+- **有 draw.io 或 Mermaid 源文件**。只加一个队列，可以在原工具里改。用 draw.io 就在原连线上插入队列，再检查两端的箭头。用 Mermaid 就把 `API --> Worker` 改成 `API --> Queue --> Worker`，重新渲染后检查布局。
+- **只有截图或导出的 SVG**。先找原始项目。找不到时，先还原要修改的那段链路，核对起点和终点，再加队列。
+
+如果只想改一条线的终点，可以试试[把报表查询切到只读副本](/zh/guides/open-source-architecture-diagram-tools#只改报表查询这条线)。
 
 ## 让 Agent 完成第一次修改
 

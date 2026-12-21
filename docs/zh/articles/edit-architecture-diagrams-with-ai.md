@@ -12,6 +12,15 @@ description: "从保存的项目出发，在 API 与 Worker 之间加入队列�
 
 [English](/articles/edit-architecture-diagrams-with-ai)
 
+## 先看看手里的文件
+
+- **有 iso-topology 项目**。复制一份 `.isotopo.json`，里面有图源和布局。把下方提示词中的下载步骤换成打开这份副本。
+- **有 iso-topology YAML**。先渲染原图，保留节点 ID 和已经写明的坐标，方便改完后对照。如果同时保存了项目，优先打开项目。
+- **有 draw.io 或 Mermaid 源文件**。只加一个队列，可以在原工具里改。用 draw.io 就在原连线上插入队列，再检查两端的箭头。用 Mermaid 就把 `API --> Worker` 改成 `API --> Queue --> Worker`，重新渲染后检查布局。
+- **只有截图或导出的 SVG**。先找原始项目。找不到时，先还原要修改的那段链路，核对起点和终点，再加队列。
+
+如果只想改一条线的终点，可以试试[把报表查询切到只读副本](/zh/guides/open-source-architecture-diagram-tools#只改报表查询这条线)。
+
 ## 让 Agent 完成第一次修改
 
 在本地项目文件夹打开能够使用终端、读写文件的 coding agent，发送：
