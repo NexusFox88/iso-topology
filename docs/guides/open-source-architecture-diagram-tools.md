@@ -6,13 +6,15 @@ description: "Compare Axoview, FossFLOW and iso-topology for isometric diagrams.
 
 A teammate asks, “Can we run reports against the replica?” The diagram already shows both databases. You need to move one arrow and leave the write path alone.
 
+[Try it in your browser](https://nexusfox88.github.io/iso-topology/?example=replica). Select **Read from Replica** and follow the green arrow. Download the SVG for your document and the project for your next edit.
+
 ## Which isometric editor fits your team?
 
 - **I want to sketch a cloud system in a browser.** [Axoview](https://axoview.app/) lets you switch one diagram between isometric and flat views. Try its AWS, Azure, Google Cloud or Kubernetes icons. For a handoff, check the [project ZIP and compact format](https://github.com/molikas/axoview) with a teammate.
 - **I want a canvas I can use offline.** [FossFLOW](https://www.it-connect.fr/tuto-fossflow-diagrammes-isometriques-3d/) is a browser editor with drag-and-drop placement. Several forks exist. Check JSON export and import on the [build you choose](https://github.com/LuxWise/fossflow) before sharing a file.
 - **I want my coding agent to make the edit in a pull request.** With iso-topology, keep the source in Git, use the [CLI](./cli-quickstart.mdx) or [MCP](../agent/MCP.md) for the edit, and open the saved project in [local Studio](./studio.md) to adjust it by hand.
 
-We maintain iso-topology. We checked the linked descriptions for Axoview and FossFLOW on December 21, 2026. The files and replay checks below are for iso-topology. [中文](../zh/guides/open-source-architecture-diagram-tools.md)
+We maintain iso-topology. We tested the file handoff in all three tools on December 21, 2026. [中文](../zh/guides/open-source-architecture-diagram-tools.md)
 
 ## Move just the reporting query
 
@@ -41,6 +43,22 @@ Show me the source diff and tell me if anything else moved.
 ```
 
 In the downloadable result, one YAML line changes the two ports and adds the bend. The [replay check](https://github.com/NexusFox88/iso-topology/blob/main/tools/check_editable_comparison_projects.py) compares all four positions, the paths of both unchanged arrows and each SVG before and after reopening. This example uses explicit coordinates. For automatic layouts, [keep the layout state with the source](./preserve-diagram-layout.md).
+
+## Add a failure branch to an image pipeline
+
+An image lands in S3. SQS Jobs feeds Lambda, which writes the result to a second bucket. Where should the arrow to a dead-letter queue start?
+
+Start it at **SQS Jobs**. The arrow represents the [source queue’s redrive policy](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html). A single Lambda exception does not send a message straight to the dead-letter queue.
+
+We prepared two revisions with matching names, colors and connections. We imported and exported both revisions in each web editor, then reopened the revised JSON. For iso-topology we changed YAML and rendered the saved project again. All three preserved the four existing positions.
+
+| Tool | What to check at handoff |
+| --- | --- |
+| Axoview 3.10.4 | Check custom icons on import. We saw only connectors until we put our symbols in the imported collection. |
+| [FossFLOW web](https://grujowmi.github.io/FossFlow/) | Export JSON, import it again and trace the four connections. This deployment showed no build ID. Repeat the check if you change forks. |
+| iso-topology | Review the new node and edge in Git. This example pins positions. Check automatic layouts separately. |
+
+[Download six projects, matched screenshots and the checker](https://raw.githubusercontent.com/NexusFox88/iso-topology/62b3763748c2d3e24186c448d9aad0af24fc17f9/docs/assets/labs/aws-v1.zip). Unpack and run `python3 check.py`. It sorts JSON keys before comparing versions. Diff size depends on file format. We did not time manual drawing.
 
 ## Other starting points
 

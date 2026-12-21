@@ -8,6 +8,8 @@ description: "从 ECS 应用画起，再加入 SQS，保留已有节点位置。
 
 想看故障范围？跳到[双可用区部署图](#双可用区部署图)。
 
+[在线修改这张 AWS 图](https://nexusfox88.github.io/iso-topology/?example=aws)。把 **API / ECS** 改成 **Orders**，点击 **Apply label**，导出 SVG 并保存项目。用 [Studio](./studio.md) 打开下载的项目继续修改。
+
 ![AWS 应用：客户端经过 ALB 访问 ECS API，API 连接 ElastiCache、RDS 和 ECS Worker](/assets/aws-agent/before.svg)
 
 [查看完整 SVG](/assets/aws-agent/before.svg) · [下载可编辑项目](/assets/aws-agent/before.isotopo.json) · [English](/guides/agent-isometric-cloud-architecture)

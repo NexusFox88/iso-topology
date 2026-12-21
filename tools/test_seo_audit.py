@@ -319,6 +319,16 @@ class DownloadAuditTest(unittest.TestCase):
                 self.assertTrue(report["passed"], report["errors"])
                 self.assertEqual(calls, [pinned])
 
+    def test_unpinned_caption_cannot_skip_media_checks(self):
+        for prefix in ("raw.githubusercontent.com/NexusFox88/iso-topology/main",
+                       "cdn.jsdelivr.net/gh/NexusFox88/iso-topology@main"):
+            url = f"https://{prefix}/docs/assets/claude-code/en.vtt"
+            with self.subTest(url=url):
+                report, calls = self.run_downloads(f'<track src="{url}" />', {}, {})
+                self.assertFalse(report["passed"])
+                self.assertIn("commit-pinned", str(report["errors"]))
+                self.assertEqual(calls, [])
+
     def test_pinned_cdn_caption_content_type_cors_and_source(self):
         url = "https://cdn.jsdelivr.net/gh/NexusFox88/iso-topology@" + "a" * 40 + "/docs/assets/captions.vtt"
         source = b"WEBVTT\n\n00:00.000 --> 00:01.000\nHello\n"

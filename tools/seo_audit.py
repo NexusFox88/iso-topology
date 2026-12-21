@@ -357,6 +357,10 @@ def audit_downloads(pages, base, docs_root, loader):
                 errors.append(f"{address}: {exc}")
                 continue
             if source is None:
+                # Unpinned caption URLs used to silently skip MIME and CORS checks.
+                host = urlsplit(address).hostname
+                if tag == "track" and host in {"raw.githubusercontent.com", "cdn.jsdelivr.net"}:
+                    errors.append(f"{address}: use a commit-pinned project caption URL")
                 continue
             entry = downloads.setdefault(address, {"source": source, "referenced_by": set(), "track": False})
             entry["referenced_by"].add(page["url"])

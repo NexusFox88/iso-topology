@@ -154,6 +154,10 @@ Check that Jobs appears, the queue remains connected, and the other components r
 
 For manually dragged diagrams and the distinction between source coordinates and saved layout state, read [preserving diagram layout](/guides/preserve-diagram-layout).
 
+## Review your own version
+
+[Download the queue exercise v1](https://raw.githubusercontent.com/NexusFox88/iso-topology/62b3763748c2d3e24186c448d9aad0af24fc17f9/docs/assets/labs/queue-v1.zip). Start with before.isotopo.json and try the change before opening the reference result. Run `python3 check.py before.isotopo.json yours.isotopo.json` in the unpacked folder. The checker compares endpoints and the five original positions, then reopens each project and compares its SVG byte for byte. Rename Queue to Jobs and repeat. Inspect the arrows at full size as well. The reference output still reports a clearance warning.
+
 ## What was actually verified?
 
 The repository contains a runnable reproduction at `tools/queue-edit/build.py`. It builds the real CLI, starts from the before source, inserts the queue node and replaces the direct connector, then designs the edited project using the previous state.

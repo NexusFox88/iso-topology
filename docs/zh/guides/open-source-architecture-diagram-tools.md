@@ -6,13 +6,15 @@ description: "用一次报表查询改道，比较 Axoview、FossFLOW 和 iso-to
 
 同事问，报表能不能改查只读副本？主库和副本都已经在图上了。你只想改一条箭头，订单写入路径得留在原位。
 
+[打开练习，切换报表查询目标](https://nexusfox88.github.io/iso-topology/?example=replica)。点击 **Read from Replica**，观察绿色箭头。用 **Download SVG** 导出图片，下载项目后可以在 Studio 继续编辑。
+
 ## 画立体架构图，选哪个编辑器？
 
 - **想打开浏览器就开始画云架构。** [Axoview](https://axoview.app/) 可以把同一张图切换为等距视图或平面视图，内置 AWS、Azure、Google Cloud 和 Kubernetes 图标。交接前可以和同事试一下[项目压缩包和紧凑格式](https://github.com/molikas/axoview)。
 - **想离线拖拽排版。** [FossFLOW](https://developer.aliyun.com/article/1709735) 支持在浏览器里拖放组件。它有多个分支，团队最好用[选定的版本](https://github.com/LuxWise/fossflow)试一次 JSON 导出和重新导入。
 - **想让 Agent 改图，在代码评审里看差异。** 用 iso-topology 把图源放进 Git，让 Agent 通过 [CLI](./cli-quickstart.mdx) 或 [MCP](../../agent/MCP.md) 修改。需要微调时，用[本地 Studio](./studio.md) 打开同一个项目。
 
-本文由 iso-topology 维护者编写。我们在 2026 年 12 月 21 日核对了 Axoview 和 FossFLOW 的公开资料。下面的项目和重开验证均使用 iso-topology。[English](../../guides/open-source-architecture-diagram-tools.md)
+本文由 iso-topology 维护者编写。我们在 2026 年 12 月 21 日用三款工具分别测试了项目交接。[English](../../guides/open-source-architecture-diagram-tools.md)
 
 ## 只改报表查询这条线
 
@@ -40,6 +42,22 @@ npx --yes --package=@nexusfox88/iso-topology@latest isotopo studio primary.isoto
 ```
 
 下载示例里的两份 YAML 只差一行，改了连线两端的端口，加了一个拐点。[验证脚本](https://github.com/NexusFox88/iso-topology/blob/main/tools/check_editable_comparison_projects.py)会比对四个节点的位置、两条未修改连线的路径，以及每个项目重开前后的 SVG。这个示例在图源里写明了坐标。使用自动布局时，记得[把布局状态和图源一起保存](../../guides/preserve-diagram-layout.md)。
+
+## 给图片处理流程加一条失败分支
+
+一张图片传进 S3，任务进入 SQS Jobs，Lambda 处理完把结果写回另一个桶。如果同一条消息反复被取出却始终没有处理成功，该从哪儿画线到死信队列？
+
+从 **SQS Jobs** 引出。这里画的是[源队列的重驱动策略](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html)。Lambda 的一次异常不会直接把消息发往死信队列。
+
+我们用相同的名字、配色和连接做了两版输入，在两个网页编辑器里分别导入、导出 JSON，再重开修改版。用 iso-topology 时，改的是 YAML，随后用保存的项目重新渲染。三款工具都保住了四个老节点的位置。交接时要留意的细节各不相同。
+
+| 工具 | 交接时怎么检查 |
+| --- | --- |
+| Axoview 3.10.4 | 打开 JSON 检查图标。第一次导入只看到连线，把自制符号放进 imported 集合后才显示正常。 |
+| [FossFLOW 网页版](https://grujowmi.github.io/FossFlow/) | 导出 JSON，再导入并沿着四条边走一遍。这个部署没有显示构建号，换分支要复测。 |
+| iso-topology | 在 Git 里看新增的节点和边。图中坐标是预先指定的，自动布局还需要单独检查。 |
+
+[下载六份项目、等尺寸截图和检查脚本](https://raw.githubusercontent.com/NexusFox88/iso-topology/62b3763748c2d3e24186c448d9aad0af24fc17f9/docs/assets/labs/aws-v1.zip)。解压后运行 `python3 check.py`。脚本会按键名排列 JSON 后再比较。三种文件的行数受格式影响，我们没有用它们比较操作快慢。
 
 ## 从已有文件和团队习惯出发
 

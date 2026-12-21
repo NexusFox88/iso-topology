@@ -2504,6 +2504,10 @@ Check that Jobs appears, the queue remains connected, and the other components r
 
 For manually dragged diagrams and the distinction between source coordinates and saved layout state, read [preserving diagram layout](/guides/preserve-diagram-layout).
 
+## Review your own version
+
+[Download the queue exercise v1](https://raw.githubusercontent.com/NexusFox88/iso-topology/62b3763748c2d3e24186c448d9aad0af24fc17f9/docs/assets/labs/queue-v1.zip). Start with before.isotopo.json and try the change before opening the reference result. Run `python3 check.py before.isotopo.json yours.isotopo.json` in the unpacked folder. The checker compares endpoints and the five original positions, then reopens each project and compares its SVG byte for byte. Rename Queue to Jobs and repeat. Inspect the arrows at full size as well. The reference output still reports a clearance warning.
+
 ## What was actually verified?
 
 The repository contains a runnable reproduction at `tools/queue-edit/build.py`. It builds the real CLI, starts from the before source, inserts the queue node and replaces the direct connector, then designs the edited project using the previous state.
@@ -5470,6 +5474,8 @@ Should an API wait for a slow worker? Start with two ECS services that talk dire
 
 Reviewing a deployment instead? [Trace a request across two Availability Zones](#trace-a-request-across-two-zones).
 
+[Edit this AWS diagram in your browser](https://nexusfox88.github.io/iso-topology/?example=aws). Rename **API / ECS** to **Orders**, apply the label and download the SVG. Save the project to continue in [Studio](./studio.md).
+
 ![AWS application: a client reaches an ECS API through an ALB; the API uses ElastiCache and RDS and calls an ECS worker](/assets/aws-agent/before.svg)
 
 [Open the full-size SVG](/assets/aws-agent/before.svg) · [Download the editable project](/assets/aws-agent/before.isotopo.json) · [中文](/zh/guides/agent-isometric-cloud-architecture)
@@ -5926,8 +5932,8 @@ A shipping label appears on disk, but the job history is empty. Where would you 
 
 <video controls playsInline preload="none" crossOrigin="anonymous" poster="/assets/claude-code/studio.png" aria-label="From the label script to a saved edit in Studio">
 <source src="/assets/claude-code/flow.mp4" type="video/mp4" />
-<track kind="captions" src="https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/claude-code/en.vtt" srcLang="en" label="English" />
-<track kind="captions" src="https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/claude-code/zh.vtt" srcLang="zh" label="中文" />
+<track kind="captions" src="https://cdn.jsdelivr.net/gh/NexusFox88/iso-topology@36005f8d850c0dfc6dbb17c6b5858fba58849672/docs/assets/claude-code/en.vtt" srcLang="en" label="English" />
+<track kind="captions" src="https://cdn.jsdelivr.net/gh/NexusFox88/iso-topology@36005f8d850c0dfc6dbb17c6b5858fba58849672/docs/assets/claude-code/zh.vtt" srcLang="zh" label="中文" />
 </video>
 
 The first ten seconds show a session excerpt and the first render. The Studio recording uses a copy with larger labels, icons and room for a queue. The last frame is a proposed change.
@@ -5987,6 +5993,14 @@ isotopo studio start.isotopo.json
 ```
 
 In [Studio](/guides/studio), select **Renderer** and change **Display name** to **Label maker**. Keep its ID `render`. Drag **Operator** a little to the left, wait for the saved indicator and reload. Both changes should survive. [Compare the saved file](/assets/claude-code/studio.isotopo.json).
+
+## Hand the saved edit back to your agent
+
+Drag Operator slightly to the left and save. Ask your agent to rename Submit to Receive. If Operator jumps back, check which file the agent read. Studio keeps the dragged position in `layout_state.positions.user`.
+
+[Download the three projects, two diffs and replay script](https://raw.githubusercontent.com/NexusFox88/iso-topology/62b3763748c2d3e24186c448d9aad0af24fc17f9/docs/assets/labs/handoff-v1.zip). Follow the README to install the prerequisites, then run `python3 replay.py fresh-run`. The script creates a diagram over MCP, drives Chrome to rename and drag in Studio, then passes the saved source and layout back to MCP. It checks Label maker and all four connections twice and tests a malformed request against a separate output directory.
+
+This replay uses browser automation. The Claude Code excerpt is at the start of the video above.
 
 ## Sketch a queued version
 
@@ -6805,13 +6819,15 @@ Compare Axoview, FossFLOW and iso-topology for isometric diagrams. Try a one-con
 
 A teammate asks, “Can we run reports against the replica?” The diagram already shows both databases. You need to move one arrow and leave the write path alone.
 
+[Try it in your browser](https://nexusfox88.github.io/iso-topology/?example=replica). Select **Read from Replica** and follow the green arrow. Download the SVG for your document and the project for your next edit.
+
 ## Which isometric editor fits your team?
 
 - **I want to sketch a cloud system in a browser.** [Axoview](https://axoview.app/) lets you switch one diagram between isometric and flat views. Try its AWS, Azure, Google Cloud or Kubernetes icons. For a handoff, check the [project ZIP and compact format](https://github.com/molikas/axoview) with a teammate.
 - **I want a canvas I can use offline.** [FossFLOW](https://www.it-connect.fr/tuto-fossflow-diagrammes-isometriques-3d/) is a browser editor with drag-and-drop placement. Several forks exist. Check JSON export and import on the [build you choose](https://github.com/LuxWise/fossflow) before sharing a file.
 - **I want my coding agent to make the edit in a pull request.** With iso-topology, keep the source in Git, use the [CLI](./cli-quickstart.mdx) or [MCP](../agent/MCP.md) for the edit, and open the saved project in [local Studio](./studio.md) to adjust it by hand.
 
-We maintain iso-topology. We checked the linked descriptions for Axoview and FossFLOW on December 21, 2026. The files and replay checks below are for iso-topology. [中文](../zh/guides/open-source-architecture-diagram-tools.md)
+We maintain iso-topology. We tested the file handoff in all three tools on December 21, 2026. [中文](../zh/guides/open-source-architecture-diagram-tools.md)
 
 ## Move just the reporting query
 
@@ -6840,6 +6856,22 @@ Show me the source diff and tell me if anything else moved.
 ```
 
 In the downloadable result, one YAML line changes the two ports and adds the bend. The [replay check](https://github.com/NexusFox88/iso-topology/blob/main/tools/check_editable_comparison_projects.py) compares all four positions, the paths of both unchanged arrows and each SVG before and after reopening. This example uses explicit coordinates. For automatic layouts, [keep the layout state with the source](./preserve-diagram-layout.md).
+
+## Add a failure branch to an image pipeline
+
+An image lands in S3. SQS Jobs feeds Lambda, which writes the result to a second bucket. Where should the arrow to a dead-letter queue start?
+
+Start it at **SQS Jobs**. The arrow represents the [source queue’s redrive policy](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html). A single Lambda exception does not send a message straight to the dead-letter queue.
+
+We prepared two revisions with matching names, colors and connections. We imported and exported both revisions in each web editor, then reopened the revised JSON. For iso-topology we changed YAML and rendered the saved project again. All three preserved the four existing positions.
+
+| Tool | What to check at handoff |
+| --- | --- |
+| Axoview 3.10.4 | Check custom icons on import. We saw only connectors until we put our symbols in the imported collection. |
+| [FossFLOW web](https://grujowmi.github.io/FossFlow/) | Export JSON, import it again and trace the four connections. This deployment showed no build ID. Repeat the check if you change forks. |
+| iso-topology | Review the new node and edge in Git. This example pins positions. Check automatic layouts separately. |
+
+[Download six projects, matched screenshots and the checker](https://raw.githubusercontent.com/NexusFox88/iso-topology/62b3763748c2d3e24186c448d9aad0af24fc17f9/docs/assets/labs/aws-v1.zip). Unpack and run `python3 check.py`. It sorts JSON keys before comparing versions. Diff size depends on file format. We did not time manual drawing.
 
 ## Other starting points
 
@@ -8535,8 +8567,8 @@ Create, inspect and continuously edit beautiful 2.5D isometric architecture diag
     <div className="iso-studio-recording" role="figure">
 <video controls playsInline preload="none" poster="/assets/home-workflow/studio-poster.png" aria-label="Studio session: reposition Queue and rename it Job queue">
 <source src="/assets/home-workflow/studio-edit.mp4" type="video/mp4" />
-<track kind="captions" src="https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/home-workflow/studio-en.vtt" srcLang="en" label="English" />
-<track kind="captions" src="https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/home-workflow/studio-zh.vtt" srcLang="zh" label="中文" />
+<track kind="captions" src="https://cdn.jsdelivr.net/gh/NexusFox88/iso-topology@36005f8d850c0dfc6dbb17c6b5858fba58849672/docs/assets/home-workflow/studio-en.vtt" srcLang="en" label="English" />
+<track kind="captions" src="https://cdn.jsdelivr.net/gh/NexusFox88/iso-topology@36005f8d850c0dfc6dbb17c6b5858fba58849672/docs/assets/home-workflow/studio-zh.vtt" srcLang="zh" label="中文" />
 </video>
 <div className="iso-studio-caption"><span>Captured in local Studio · move → rename → save</span><a href="https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/home-workflow/studio-project.isotopo.json">Download the saved project ↓</a></div>
 </div>
@@ -12112,6 +12144,10 @@ isotopo serve out/renamed/project.isotopo.json
 
 检查 Jobs 名称、队列连接和其他组件的位置。下一次交给 Agent 时，使用最新保存的项目；让本地服务器与外部 Agent 依次编辑，避免同时写入同一文件。
 
+## 自己验一次
+
+[下载队列练习包 v1](https://raw.githubusercontent.com/NexusFox88/iso-topology/62b3763748c2d3e24186c448d9aad0af24fc17f9/docs/assets/labs/queue-v1.zip)。先只打开 before.isotopo.json，自己改完再对照参考结果。在解压目录里用 `python3 check.py before.isotopo.json yours.isotopo.json` 比较端点和五个原有节点的位置。脚本还会重开两张图，逐字节比较各自的 SVG。把队列改名为 Jobs 再试一遍。参考结果仍有一条遮挡诊断警告，请放大检查箭头。
+
 ## 如何重现这组示例
 
 仓库中的 `tools/queue-edit/build.py` 使用真实 CLI 生成前后项目。它检查原有节点源片段和坐标、五到六的连线数量变化、项目重开后的 SVG 一致性，以及 Worker 改名为 Jobs 后的再次保存和重开。文档图片检查覆盖 320、576、1600px。
@@ -12591,6 +12627,8 @@ Source: https://iso-topology.beauty/zh/guides/agent-isometric-cloud-architecture
 
 想看故障范围？跳到[双可用区部署图](#双可用区部署图)。
 
+[在线修改这张 AWS 图](https://nexusfox88.github.io/iso-topology/?example=aws)。把 **API / ECS** 改成 **Orders**，点击 **Apply label**，导出 SVG 并保存项目。用 [Studio](./studio.md) 打开下载的项目继续修改。
+
 ![AWS 应用：客户端经过 ALB 访问 ECS API，API 连接 ElastiCache、RDS 和 ECS Worker](/assets/aws-agent/before.svg)
 
 [查看完整 SVG](/assets/aws-agent/before.svg) · [下载可编辑项目](/assets/aws-agent/before.isotopo.json) · [English](/guides/agent-isometric-cloud-architecture)
@@ -12953,8 +12991,8 @@ Source: https://iso-topology.beauty/zh/guides/claude-code-architecture-diagram
 
 <video controls playsInline preload="none" crossOrigin="anonymous" poster="/assets/claude-code/studio.png" aria-label="从运单代码到 Studio 改名、拖动和保存">
 <source src="/assets/claude-code/flow.mp4" type="video/mp4" />
-<track kind="captions" src="https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/claude-code/zh.vtt" srcLang="zh" label="中文" />
-<track kind="captions" src="https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/claude-code/en.vtt" srcLang="en" label="English" />
+<track kind="captions" src="https://cdn.jsdelivr.net/gh/NexusFox88/iso-topology@36005f8d850c0dfc6dbb17c6b5858fba58849672/docs/assets/claude-code/zh.vtt" srcLang="zh" label="中文" />
+<track kind="captions" src="https://cdn.jsdelivr.net/gh/NexusFox88/iso-topology@36005f8d850c0dfc6dbb17c6b5858fba58849672/docs/assets/claude-code/en.vtt" srcLang="en" label="English" />
 </video>
 
 前 10 秒展示会话摘录和首次渲染结果。Studio 实录用的是调过字号、图标和间距的副本，最后一帧是加队列的改造提案。
@@ -13014,6 +13052,14 @@ isotopo studio start.isotopo.json
 ```
 
 在 [Studio](/zh/guides/studio) 选中 **Renderer**，把显示名称改成 **Label maker**，保留 ID `render`。把 **Operator** 向左拖一点，等页头显示已保存后刷新。看一眼新名称和位置是否还在，也可以[对照录屏保存的文件](/assets/claude-code/studio.isotopo.json)。
+
+## 把刚保存的图交回 Agent
+
+先把 Operator 往左拖一点，保存项目。现在让 Agent 把 Submit 改成 Receive。重开后如果 Operator 回到了原位，检查 Agent 读的是不是刚保存的项目。拖动后的位置在 `layout_state.positions.user` 里。
+
+[下载三版项目、两份差异和回放脚本](https://raw.githubusercontent.com/NexusFox88/iso-topology/62b3763748c2d3e24186c448d9aad0af24fc17f9/docs/assets/labs/handoff-v1.zip)。解压后按 README 安装依赖，运行 `python3 replay.py fresh-run`。脚本用 MCP 生成起始图，驱动 Chrome 在 Studio 中改名、拖动，再把最新源码和布局传给 MCP。它要连续两次保留 Label maker 和四条边，还会故意提交一段错误 YAML，检查上一个项目能否继续使用。
+
+这里用脚本复现交接步骤。上方录屏开头才是 Claude Code 的实际会话。
 
 ## 另画一版加队列的方案
 
@@ -13453,13 +13499,15 @@ Source: https://iso-topology.beauty/zh/guides/open-source-architecture-diagram-t
 
 同事问，报表能不能改查只读副本？主库和副本都已经在图上了。你只想改一条箭头，订单写入路径得留在原位。
 
+[打开练习，切换报表查询目标](https://nexusfox88.github.io/iso-topology/?example=replica)。点击 **Read from Replica**，观察绿色箭头。用 **Download SVG** 导出图片，下载项目后可以在 Studio 继续编辑。
+
 ## 画立体架构图，选哪个编辑器？
 
 - **想打开浏览器就开始画云架构。** [Axoview](https://axoview.app/) 可以把同一张图切换为等距视图或平面视图，内置 AWS、Azure、Google Cloud 和 Kubernetes 图标。交接前可以和同事试一下[项目压缩包和紧凑格式](https://github.com/molikas/axoview)。
 - **想离线拖拽排版。** [FossFLOW](https://developer.aliyun.com/article/1709735) 支持在浏览器里拖放组件。它有多个分支，团队最好用[选定的版本](https://github.com/LuxWise/fossflow)试一次 JSON 导出和重新导入。
 - **想让 Agent 改图，在代码评审里看差异。** 用 iso-topology 把图源放进 Git，让 Agent 通过 [CLI](./cli-quickstart.mdx) 或 [MCP](../../agent/MCP.md) 修改。需要微调时，用[本地 Studio](./studio.md) 打开同一个项目。
 
-本文由 iso-topology 维护者编写。我们在 2026 年 12 月 21 日核对了 Axoview 和 FossFLOW 的公开资料。下面的项目和重开验证均使用 iso-topology。[English](../../guides/open-source-architecture-diagram-tools.md)
+本文由 iso-topology 维护者编写。我们在 2026 年 12 月 21 日用三款工具分别测试了项目交接。[English](../../guides/open-source-architecture-diagram-tools.md)
 
 ## 只改报表查询这条线
 
@@ -13487,6 +13535,22 @@ npx --yes --package=@nexusfox88/iso-topology@latest isotopo studio primary.isoto
 ```
 
 下载示例里的两份 YAML 只差一行，改了连线两端的端口，加了一个拐点。[验证脚本](https://github.com/NexusFox88/iso-topology/blob/main/tools/check_editable_comparison_projects.py)会比对四个节点的位置、两条未修改连线的路径，以及每个项目重开前后的 SVG。这个示例在图源里写明了坐标。使用自动布局时，记得[把布局状态和图源一起保存](../../guides/preserve-diagram-layout.md)。
+
+## 给图片处理流程加一条失败分支
+
+一张图片传进 S3，任务进入 SQS Jobs，Lambda 处理完把结果写回另一个桶。如果同一条消息反复被取出却始终没有处理成功，该从哪儿画线到死信队列？
+
+从 **SQS Jobs** 引出。这里画的是[源队列的重驱动策略](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html)。Lambda 的一次异常不会直接把消息发往死信队列。
+
+我们用相同的名字、配色和连接做了两版输入，在两个网页编辑器里分别导入、导出 JSON，再重开修改版。用 iso-topology 时，改的是 YAML，随后用保存的项目重新渲染。三款工具都保住了四个老节点的位置。交接时要留意的细节各不相同。
+
+| 工具 | 交接时怎么检查 |
+| --- | --- |
+| Axoview 3.10.4 | 打开 JSON 检查图标。第一次导入只看到连线，把自制符号放进 imported 集合后才显示正常。 |
+| [FossFLOW 网页版](https://grujowmi.github.io/FossFlow/) | 导出 JSON，再导入并沿着四条边走一遍。这个部署没有显示构建号，换分支要复测。 |
+| iso-topology | 在 Git 里看新增的节点和边。图中坐标是预先指定的，自动布局还需要单独检查。 |
+
+[下载六份项目、等尺寸截图和检查脚本](https://raw.githubusercontent.com/NexusFox88/iso-topology/62b3763748c2d3e24186c448d9aad0af24fc17f9/docs/assets/labs/aws-v1.zip)。解压后运行 `python3 check.py`。脚本会按键名排列 JSON 后再比较。三种文件的行数受格式影响，我们没有用它们比较操作快慢。
 
 ## 从已有文件和团队习惯出发
 
@@ -13757,8 +13821,8 @@ Source: https://iso-topology.beauty/zh
     <div className="iso-studio-recording" role="figure">
 <video controls playsInline preload="none" poster="/assets/home-workflow/studio-poster.png" aria-label="Studio 操作：移动 Queue 节点并改名为 Job queue">
 <source src="/assets/home-workflow/studio-edit.mp4" type="video/mp4" />
-<track kind="captions" src="https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/home-workflow/studio-en.vtt" srcLang="en" label="English" />
-<track kind="captions" src="https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/home-workflow/studio-zh.vtt" srcLang="zh" label="中文" />
+<track kind="captions" src="https://cdn.jsdelivr.net/gh/NexusFox88/iso-topology@36005f8d850c0dfc6dbb17c6b5858fba58849672/docs/assets/home-workflow/studio-en.vtt" srcLang="en" label="English" />
+<track kind="captions" src="https://cdn.jsdelivr.net/gh/NexusFox88/iso-topology@36005f8d850c0dfc6dbb17c6b5858fba58849672/docs/assets/home-workflow/studio-zh.vtt" srcLang="zh" label="中文" />
 </video>
 <div className="iso-studio-caption"><span>本地 Studio 实录 · 移动 → 改名 → 保存</span><a href="https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/home-workflow/studio-project.isotopo.json">下载调整后的项目 ↓</a></div>
 </div>

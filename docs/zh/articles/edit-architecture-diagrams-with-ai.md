@@ -89,6 +89,10 @@ isotopo serve out/renamed/project.isotopo.json
 
 检查 Jobs 名称、队列连接和其他组件的位置。下一次交给 Agent 时，使用最新保存的项目；让本地服务器与外部 Agent 依次编辑，避免同时写入同一文件。
 
+## 自己验一次
+
+[下载队列练习包 v1](https://raw.githubusercontent.com/NexusFox88/iso-topology/62b3763748c2d3e24186c448d9aad0af24fc17f9/docs/assets/labs/queue-v1.zip)。先只打开 before.isotopo.json，自己改完再对照参考结果。在解压目录里用 `python3 check.py before.isotopo.json yours.isotopo.json` 比较端点和五个原有节点的位置。脚本还会重开两张图，逐字节比较各自的 SVG。把队列改名为 Jobs 再试一遍。参考结果仍有一条遮挡诊断警告，请放大检查箭头。
+
 ## 如何重现这组示例
 
 仓库中的 `tools/queue-edit/build.py` 使用真实 CLI 生成前后项目。它检查原有节点源片段和坐标、五到六的连线数量变化、项目重开后的 SVG 一致性，以及 Worker 改名为 Jobs 后的再次保存和重开。文档图片检查覆盖 320、576、1600px。

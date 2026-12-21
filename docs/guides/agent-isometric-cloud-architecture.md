@@ -8,6 +8,8 @@ Should an API wait for a slow worker? Start with two ECS services that talk dire
 
 Reviewing a deployment instead? [Trace a request across two Availability Zones](#trace-a-request-across-two-zones).
 
+[Edit this AWS diagram in your browser](https://nexusfox88.github.io/iso-topology/?example=aws). Rename **API / ECS** to **Orders**, apply the label and download the SVG. Save the project to continue in [Studio](./studio.md).
+
 ![AWS application: a client reaches an ECS API through an ALB; the API uses ElastiCache and RDS and calls an ECS worker](/assets/aws-agent/before.svg)
 
 [Open the full-size SVG](/assets/aws-agent/before.svg) · [Download the editable project](/assets/aws-agent/before.isotopo.json) · [中文](/zh/guides/agent-isometric-cloud-architecture)
