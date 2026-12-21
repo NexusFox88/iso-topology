@@ -71,7 +71,7 @@ isotopo doctor
 ```
 
 Without the prerequisites, consult the native installation path in the
-[official guide](https://iso-topology.mintlify.site/getting-started/01-install).
+[official guide](https://iso-topology.beauty/getting-started/01-install).
 Native releases do not require Go or Node. Do not install Go or tell a user they
 need it just to use the product. Follow the environment's execution permissions;
 report actual network, platform or authentication failures instead of fabricating

@@ -22,10 +22,10 @@ Paste this request; the agent can handle installation, the download and the edit
 
 ```text
 Install iso-topology if needed using the official guide:
-https://iso-topology.mintlify.site/getting-started/01-install
+https://iso-topology.beauty/getting-started/01-install
 
 Download this editable project into the current folder as before.isotopo.json:
-https://iso-topology.mintlify.site/assets/articles/queue-edit/before.isotopo.json
+https://iso-topology.beauty/assets/articles/queue-edit/before.isotopo.json
 
 Add a Queue between API and Worker in the available space. Replace the direct
 API-to-Worker connection with API-to-Queue and Queue-to-Worker. Keep the other

@@ -18,10 +18,10 @@ description: "从保存的项目出发，在 API 与 Worker 之间加入队列�
 
 ```text
 如果尚未安装 iso-topology，请按官方指南安装：
-https://iso-topology.mintlify.site/zh/getting-started/01-install
+https://iso-topology.beauty/zh/getting-started/01-install
 
 下载这个可编辑项目，保存为当前目录的 before.isotopo.json：
-https://iso-topology.mintlify.site/assets/articles/queue-edit/before.isotopo.json
+https://iso-topology.beauty/assets/articles/queue-edit/before.isotopo.json
 
 在 API 和 Worker 之间的空白区域加入 Queue。
 把 API → Worker 改为 API → Queue → Worker。

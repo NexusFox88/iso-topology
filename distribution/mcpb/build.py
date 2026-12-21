@@ -49,7 +49,7 @@ manifest = {
     'description': 'Local architecture diagrams from editable source via a native stdio MCP server.',
     'author': {'name': 'iso-topology contributors', 'url': 'https://github.com/NexusFox88/iso-topology'},
     'repository': {'type': 'git', 'url': 'https://github.com/NexusFox88/iso-topology'},
-    'homepage': 'https://iso-topology.mintlify.site/agent/MCP',
+    'homepage': 'https://iso-topology.beauty/agent/MCP',
     'license': 'Apache-2.0',
     'server': {'type': 'node', 'entry_point': 'launcher.cjs', 'mcp_config': {
         'command': 'node', 'args': ['${__dirname}/launcher.cjs']}},

@@ -109,8 +109,8 @@ SVG 是静态交付物，PNG 是浏览器光栅化结果，Source 下载当前�
 
 [English](/guides/studio)
 
-<link rel="alternate" hrefLang="en" href="https://iso-topology.mintlify.site/guides/studio" />
-<link rel="alternate" hrefLang="zh" href="https://iso-topology.mintlify.site/zh/guides/studio" />
+<link rel="alternate" hrefLang="en" href="https://iso-topology.beauty/guides/studio" />
+<link rel="alternate" hrefLang="zh" href="https://iso-topology.beauty/zh/guides/studio" />
 
 ## 识别保存状态
 

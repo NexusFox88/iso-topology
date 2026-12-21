@@ -32,7 +32,7 @@ def package(output):
     bundled += ('This single-file distribution includes the same workflow references as '
                 'the [canonical skill folder](https://github.com/NexusFox88/iso-topology/tree/main/skills/draw-iso-diagram). '
                 'Read the relevant reference below when the workflow calls for it. '
-                '[Installation and examples](https://iso-topology.mintlify.site/agent/skill). '
+                '[Installation and examples](https://iso-topology.beauty/agent/skill). '
                 'License: Apache-2.0.\n')
     for path in refs:
         bundled += f'\n\n<a id="{anchors[path.name]}"></a>\n\n' + links(path.read_text())

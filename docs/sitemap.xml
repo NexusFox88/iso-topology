@@ -1,318 +1,318 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://iso-topology.mintlify.site/agent/CAPABILITIES</loc>
+    <loc>https://iso-topology.beauty/agent/CAPABILITIES</loc>
   </url>
   <url>
-    <loc>https://iso-topology.mintlify.site/agent/ICONS</loc>
+    <loc>https://iso-topology.beauty/agent/ICONS</loc>
   </url>
   <url>
-    <loc>https://iso-topology.mintlify.site/agent/MCP</loc>
+    <loc>https://iso-topology.beauty/agent/MCP</loc>
   </url>
   <url>
-    <loc>https://iso-topology.mintlify.site/agent/PROMPT_TEMPLATE</loc>
+    <loc>https://iso-topology.beauty/agent/PROMPT_TEMPLATE</loc>
   </url>
   <url>
-    <loc>https://iso-topology.mintlify.site/agent/RECIPES</loc>
+    <loc>https://iso-topology.beauty/agent/RECIPES</loc>
   </url>
   <url>
-    <loc>https://iso-topology.mintlify.site/agent/SAMPLES</loc>
+    <loc>https://iso-topology.beauty/agent/SAMPLES</loc>
   </url>
   <url>
-    <loc>https://iso-topology.mintlify.site/agent/clients</loc>
+    <loc>https://iso-topology.beauty/agent/clients</loc>
   </url>
   <url>
-    <loc>https://iso-topology.mintlify.site/agent/evaluation</loc>
+    <loc>https://iso-topology.beauty/agent/evaluation</loc>
   </url>
   <url>
-    <loc>https://iso-topology.mintlify.site/agent/skill</loc>
+    <loc>https://iso-topology.beauty/agent/skill</loc>
   </url>
   <url>
-    <loc>https://iso-topology.mintlify.site/agent/skill-handoff</loc>
+    <loc>https://iso-topology.beauty/agent/skill-handoff</loc>
   </url>
   <url>
-    <loc>https://iso-topology.mintlify.site/agent/skill-session</loc>
+    <loc>https://iso-topology.beauty/agent/skill-session</loc>
   </url>
   <url>
-    <loc>https://iso-topology.mintlify.site/agent/workflow</loc>
+    <loc>https://iso-topology.beauty/agent/workflow</loc>
   </url>
   <url>
-    <loc>https://iso-topology.mintlify.site/articles/architecture-diagram-from-text</loc>
+    <loc>https://iso-topology.beauty/articles/architecture-diagram-from-text</loc>
   </url>
   <url>
-    <loc>https://iso-topology.mintlify.site/articles/edit-architecture-diagrams-with-ai</loc>
+    <loc>https://iso-topology.beauty/articles/edit-architecture-diagrams-with-ai</loc>
   </url>
   <url>
-    <loc>https://iso-topology.mintlify.site/articles/editable-data-architecture</loc>
+    <loc>https://iso-topology.beauty/articles/editable-data-architecture</loc>
   </url>
   <url>
-    <loc>https://iso-topology.mintlify.site/articles/mermaid-to-isometric-architecture-diagrams</loc>
+    <loc>https://iso-topology.beauty/articles/mermaid-to-isometric-architecture-diagrams</loc>
   </url>
   <url>
-    <loc>https://iso-topology.mintlify.site/concepts/features-and-limits</loc>
+    <loc>https://iso-topology.beauty/concepts/features-and-limits</loc>
   </url>
   <url>
-    <loc>https://iso-topology.mintlify.site/concepts/source-and-layout</loc>
+    <loc>https://iso-topology.beauty/concepts/source-and-layout</loc>
   </url>
   <url>
-    <loc>https://iso-topology.mintlify.site/concepts/what-is-iso-topology</loc>
+    <loc>https://iso-topology.beauty/concepts/what-is-iso-topology</loc>
   </url>
   <url>
-    <loc>https://iso-topology.mintlify.site/concepts/why-isometric</loc>
+    <loc>https://iso-topology.beauty/concepts/why-isometric</loc>
   </url>
   <url>
-    <loc>https://iso-topology.mintlify.site/examples/clickhouse-architecture</loc>
+    <loc>https://iso-topology.beauty/examples/clickhouse-architecture</loc>
   </url>
   <url>
-    <loc>https://iso-topology.mintlify.site/examples/data-pipeline</loc>
+    <loc>https://iso-topology.beauty/examples/data-pipeline</loc>
   </url>
   <url>
-    <loc>https://iso-topology.mintlify.site/examples/daytona-dev-workspace</loc>
+    <loc>https://iso-topology.beauty/examples/daytona-dev-workspace</loc>
   </url>
   <url>
-    <loc>https://iso-topology.mintlify.site/examples/deepseek-tool-loop</loc>
+    <loc>https://iso-topology.beauty/examples/deepseek-tool-loop</loc>
   </url>
   <url>
-    <loc>https://iso-topology.mintlify.site/examples/duckdb-analytics-ecosystem</loc>
+    <loc>https://iso-topology.beauty/examples/duckdb-analytics-ecosystem</loc>
   </url>
   <url>
-    <loc>https://iso-topology.mintlify.site/examples/duckdb-file-analysis</loc>
+    <loc>https://iso-topology.beauty/examples/duckdb-file-analysis</loc>
   </url>
   <url>
-    <loc>https://iso-topology.mintlify.site/examples/duckdb-workbench</loc>
+    <loc>https://iso-topology.beauty/examples/duckdb-workbench</loc>
   </url>
   <url>
-    <loc>https://iso-topology.mintlify.site/examples/e2b-code-lab</loc>
+    <loc>https://iso-topology.beauty/examples/e2b-code-lab</loc>
   </url>
   <url>
-    <loc>https://iso-topology.mintlify.site/examples/kubernetes-architecture</loc>
+    <loc>https://iso-topology.beauty/examples/kubernetes-architecture</loc>
   </url>
   <url>
-    <loc>https://iso-topology.mintlify.site/examples/lakehouse-model-serving</loc>
+    <loc>https://iso-topology.beauty/examples/lakehouse-model-serving</loc>
   </url>
   <url>
-    <loc>https://iso-topology.mintlify.site/examples/langchain-agent-architecture</loc>
+    <loc>https://iso-topology.beauty/examples/langchain-agent-architecture</loc>
   </url>
   <url>
-    <loc>https://iso-topology.mintlify.site/examples/langchain-agent-loop</loc>
+    <loc>https://iso-topology.beauty/examples/langchain-agent-loop</loc>
   </url>
   <url>
-    <loc>https://iso-topology.mintlify.site/examples/layered-platform</loc>
+    <loc>https://iso-topology.beauty/examples/layered-platform</loc>
   </url>
   <url>
-    <loc>https://iso-topology.mintlify.site/examples/microservices</loc>
+    <loc>https://iso-topology.beauty/examples/microservices</loc>
   </url>
   <url>
-    <loc>https://iso-topology.mintlify.site/examples/multi-tenant-saas</loc>
+    <loc>https://iso-topology.beauty/examples/multi-tenant-saas</loc>
   </url>
   <url>
-    <loc>https://iso-topology.mintlify.site/examples/posthog-event-factory</loc>
+    <loc>https://iso-topology.beauty/examples/posthog-event-factory</loc>
   </url>
   <url>
-    <loc>https://iso-topology.mintlify.site/examples/rag-pipeline</loc>
+    <loc>https://iso-topology.beauty/examples/rag-pipeline</loc>
   </url>
   <url>
-    <loc>https://iso-topology.mintlify.site/examples/regional-disaster-recovery</loc>
+    <loc>https://iso-topology.beauty/examples/regional-disaster-recovery</loc>
   </url>
   <url>
-    <loc>https://iso-topology.mintlify.site/examples/snowflake-schema</loc>
+    <loc>https://iso-topology.beauty/examples/snowflake-schema</loc>
   </url>
   <url>
-    <loc>https://iso-topology.mintlify.site/examples/star-schema</loc>
+    <loc>https://iso-topology.beauty/examples/star-schema</loc>
   </url>
   <url>
-    <loc>https://iso-topology.mintlify.site/examples/webhook-failure-handling</loc>
+    <loc>https://iso-topology.beauty/examples/webhook-failure-handling</loc>
   </url>
   <url>
-    <loc>https://iso-topology.mintlify.site/gallery</loc>
+    <loc>https://iso-topology.beauty/gallery</loc>
   </url>
   <url>
-    <loc>https://iso-topology.mintlify.site/getting-started/01-install</loc>
+    <loc>https://iso-topology.beauty/getting-started/01-install</loc>
   </url>
   <url>
-    <loc>https://iso-topology.mintlify.site/getting-started/02-first-scene</loc>
+    <loc>https://iso-topology.beauty/getting-started/02-first-scene</loc>
   </url>
   <url>
-    <loc>https://iso-topology.mintlify.site/getting-started/03-grouping</loc>
+    <loc>https://iso-topology.beauty/getting-started/03-grouping</loc>
   </url>
   <url>
-    <loc>https://iso-topology.mintlify.site/getting-started/04-replicas-annotations</loc>
+    <loc>https://iso-topology.beauty/getting-started/04-replicas-annotations</loc>
   </url>
   <url>
-    <loc>https://iso-topology.mintlify.site/getting-started/05-publishing</loc>
+    <loc>https://iso-topology.beauty/getting-started/05-publishing</loc>
   </url>
   <url>
-    <loc>https://iso-topology.mintlify.site/guides/agent-isometric-cloud-architecture</loc>
+    <loc>https://iso-topology.beauty/guides/agent-isometric-cloud-architecture</loc>
   </url>
   <url>
-    <loc>https://iso-topology.mintlify.site/guides/ai-architecture-diagram-workflow</loc>
+    <loc>https://iso-topology.beauty/guides/ai-architecture-diagram-workflow</loc>
   </url>
   <url>
-    <loc>https://iso-topology.mintlify.site/guides/architecture-diagrams-from-code</loc>
+    <loc>https://iso-topology.beauty/guides/architecture-diagrams-from-code</loc>
   </url>
   <url>
-    <loc>https://iso-topology.mintlify.site/guides/choose-architecture-view</loc>
+    <loc>https://iso-topology.beauty/guides/choose-architecture-view</loc>
   </url>
   <url>
-    <loc>https://iso-topology.mintlify.site/guides/choose-format</loc>
+    <loc>https://iso-topology.beauty/guides/choose-format</loc>
   </url>
   <url>
-    <loc>https://iso-topology.mintlify.site/guides/claude-code-architecture-diagram</loc>
+    <loc>https://iso-topology.beauty/guides/claude-code-architecture-diagram</loc>
   </url>
   <url>
-    <loc>https://iso-topology.mintlify.site/guides/cli-quickstart</loc>
+    <loc>https://iso-topology.beauty/guides/cli-quickstart</loc>
   </url>
   <url>
-    <loc>https://iso-topology.mintlify.site/guides/connections</loc>
+    <loc>https://iso-topology.beauty/guides/connections</loc>
   </url>
   <url>
-    <loc>https://iso-topology.mintlify.site/guides/current-and-target-architecture</loc>
+    <loc>https://iso-topology.beauty/guides/current-and-target-architecture</loc>
   </url>
   <url>
-    <loc>https://iso-topology.mintlify.site/guides/design-architecture-before-terraform</loc>
+    <loc>https://iso-topology.beauty/guides/design-architecture-before-terraform</loc>
   </url>
   <url>
-    <loc>https://iso-topology.mintlify.site/guides/edit-ai-generated-diagrams</loc>
+    <loc>https://iso-topology.beauty/guides/edit-ai-generated-diagrams</loc>
   </url>
   <url>
-    <loc>https://iso-topology.mintlify.site/guides/extending</loc>
+    <loc>https://iso-topology.beauty/guides/extending</loc>
   </url>
   <url>
-    <loc>https://iso-topology.mintlify.site/guides/faq</loc>
+    <loc>https://iso-topology.beauty/guides/faq</loc>
   </url>
   <url>
-    <loc>https://iso-topology.mintlify.site/guides/keep-diagram-views-consistent</loc>
+    <loc>https://iso-topology.beauty/guides/keep-diagram-views-consistent</loc>
   </url>
   <url>
-    <loc>https://iso-topology.mintlify.site/guides/layout</loc>
+    <loc>https://iso-topology.beauty/guides/layout</loc>
   </url>
   <url>
-    <loc>https://iso-topology.mintlify.site/guides/local-rendering-and-data</loc>
+    <loc>https://iso-topology.beauty/guides/local-rendering-and-data</loc>
   </url>
   <url>
-    <loc>https://iso-topology.mintlify.site/guides/open-source-architecture-diagram-tools</loc>
+    <loc>https://iso-topology.beauty/guides/open-source-architecture-diagram-tools</loc>
   </url>
   <url>
-    <loc>https://iso-topology.mintlify.site/guides/preserve-diagram-layout</loc>
+    <loc>https://iso-topology.beauty/guides/preserve-diagram-layout</loc>
   </url>
   <url>
-    <loc>https://iso-topology.mintlify.site/guides/quality</loc>
+    <loc>https://iso-topology.beauty/guides/quality</loc>
   </url>
   <url>
-    <loc>https://iso-topology.mintlify.site/guides/scene-design</loc>
+    <loc>https://iso-topology.beauty/guides/scene-design</loc>
   </url>
   <url>
-    <loc>https://iso-topology.mintlify.site/guides/start-from-gallery</loc>
+    <loc>https://iso-topology.beauty/guides/start-from-gallery</loc>
   </url>
   <url>
-    <loc>https://iso-topology.mintlify.site/guides/studio</loc>
+    <loc>https://iso-topology.beauty/guides/studio</loc>
   </url>
   <url>
-    <loc>https://iso-topology.mintlify.site/guides/styling</loc>
+    <loc>https://iso-topology.beauty/guides/styling</loc>
   </url>
   <url>
-    <loc>https://iso-topology.mintlify.site/guides/troubleshooting</loc>
+    <loc>https://iso-topology.beauty/guides/troubleshooting</loc>
   </url>
   <url>
-    <loc>https://iso-topology.mintlify.site/</loc>
+    <loc>https://iso-topology.beauty/</loc>
   </url>
   <url>
-    <loc>https://iso-topology.mintlify.site/quickstart</loc>
+    <loc>https://iso-topology.beauty/quickstart</loc>
   </url>
   <url>
-    <loc>https://iso-topology.mintlify.site/reference/api</loc>
+    <loc>https://iso-topology.beauty/reference/api</loc>
   </url>
   <url>
-    <loc>https://iso-topology.mintlify.site/reference/cli</loc>
+    <loc>https://iso-topology.beauty/reference/cli</loc>
   </url>
   <url>
-    <loc>https://iso-topology.mintlify.site/reference/diagnostics</loc>
+    <loc>https://iso-topology.beauty/reference/diagnostics</loc>
   </url>
   <url>
-    <loc>https://iso-topology.mintlify.site/reference/dsl-d2</loc>
+    <loc>https://iso-topology.beauty/reference/dsl-d2</loc>
   </url>
   <url>
-    <loc>https://iso-topology.mintlify.site/reference/dsl-theme</loc>
+    <loc>https://iso-topology.beauty/reference/dsl-theme</loc>
   </url>
   <url>
-    <loc>https://iso-topology.mintlify.site/reference/dsl-yaml</loc>
+    <loc>https://iso-topology.beauty/reference/dsl-yaml</loc>
   </url>
   <url>
-    <loc>https://iso-topology.mintlify.site/reference/editing</loc>
+    <loc>https://iso-topology.beauty/reference/editing</loc>
   </url>
   <url>
-    <loc>https://iso-topology.mintlify.site/reference/output-layout</loc>
+    <loc>https://iso-topology.beauty/reference/output-layout</loc>
   </url>
   <url>
-    <loc>https://iso-topology.mintlify.site/reference/shapes-geometry</loc>
+    <loc>https://iso-topology.beauty/reference/shapes-geometry</loc>
   </url>
   <url>
-    <loc>https://iso-topology.mintlify.site/zh/agent/skill</loc>
+    <loc>https://iso-topology.beauty/zh/agent/skill</loc>
   </url>
   <url>
-    <loc>https://iso-topology.mintlify.site/zh/articles/edit-architecture-diagrams-with-ai</loc>
+    <loc>https://iso-topology.beauty/zh/articles/edit-architecture-diagrams-with-ai</loc>
   </url>
   <url>
-    <loc>https://iso-topology.mintlify.site/zh/concepts/what-is-iso-topology</loc>
+    <loc>https://iso-topology.beauty/zh/concepts/what-is-iso-topology</loc>
   </url>
   <url>
-    <loc>https://iso-topology.mintlify.site/zh/concepts/why-isometric</loc>
+    <loc>https://iso-topology.beauty/zh/concepts/why-isometric</loc>
   </url>
   <url>
-    <loc>https://iso-topology.mintlify.site/zh/examples/kubernetes-architecture</loc>
+    <loc>https://iso-topology.beauty/zh/examples/kubernetes-architecture</loc>
   </url>
   <url>
-    <loc>https://iso-topology.mintlify.site/zh/getting-started/01-install</loc>
+    <loc>https://iso-topology.beauty/zh/getting-started/01-install</loc>
   </url>
   <url>
-    <loc>https://iso-topology.mintlify.site/zh/guides/agent-clients</loc>
+    <loc>https://iso-topology.beauty/zh/guides/agent-clients</loc>
   </url>
   <url>
-    <loc>https://iso-topology.mintlify.site/zh/guides/agent-isometric-cloud-architecture</loc>
+    <loc>https://iso-topology.beauty/zh/guides/agent-isometric-cloud-architecture</loc>
   </url>
   <url>
-    <loc>https://iso-topology.mintlify.site/zh/guides/architecture-diagrams-from-code</loc>
+    <loc>https://iso-topology.beauty/zh/guides/architecture-diagrams-from-code</loc>
   </url>
   <url>
-    <loc>https://iso-topology.mintlify.site/zh/guides/build</loc>
+    <loc>https://iso-topology.beauty/zh/guides/build</loc>
   </url>
   <url>
-    <loc>https://iso-topology.mintlify.site/zh/guides/choose-architecture-view</loc>
+    <loc>https://iso-topology.beauty/zh/guides/choose-architecture-view</loc>
   </url>
   <url>
-    <loc>https://iso-topology.mintlify.site/zh/guides/claude-code-architecture-diagram</loc>
+    <loc>https://iso-topology.beauty/zh/guides/claude-code-architecture-diagram</loc>
   </url>
   <url>
-    <loc>https://iso-topology.mintlify.site/zh/guides/cli-quickstart</loc>
+    <loc>https://iso-topology.beauty/zh/guides/cli-quickstart</loc>
   </url>
   <url>
-    <loc>https://iso-topology.mintlify.site/zh/guides/current-and-target-architecture</loc>
+    <loc>https://iso-topology.beauty/zh/guides/current-and-target-architecture</loc>
   </url>
   <url>
-    <loc>https://iso-topology.mintlify.site/zh/guides/design-architecture-before-terraform</loc>
+    <loc>https://iso-topology.beauty/zh/guides/design-architecture-before-terraform</loc>
   </url>
   <url>
-    <loc>https://iso-topology.mintlify.site/zh/guides/edit-ai-generated-diagrams</loc>
+    <loc>https://iso-topology.beauty/zh/guides/edit-ai-generated-diagrams</loc>
   </url>
   <url>
-    <loc>https://iso-topology.mintlify.site/zh/guides/keep-diagram-views-consistent</loc>
+    <loc>https://iso-topology.beauty/zh/guides/keep-diagram-views-consistent</loc>
   </url>
   <url>
-    <loc>https://iso-topology.mintlify.site/zh/guides/local-rendering-and-data</loc>
+    <loc>https://iso-topology.beauty/zh/guides/local-rendering-and-data</loc>
   </url>
   <url>
-    <loc>https://iso-topology.mintlify.site/zh/guides/open-source-architecture-diagram-tools</loc>
+    <loc>https://iso-topology.beauty/zh/guides/open-source-architecture-diagram-tools</loc>
   </url>
   <url>
-    <loc>https://iso-topology.mintlify.site/zh/guides/studio</loc>
+    <loc>https://iso-topology.beauty/zh/guides/studio</loc>
   </url>
   <url>
-    <loc>https://iso-topology.mintlify.site/zh/guides/troubleshooting</loc>
+    <loc>https://iso-topology.beauty/zh/guides/troubleshooting</loc>
   </url>
   <url>
-    <loc>https://iso-topology.mintlify.site/zh</loc>
+    <loc>https://iso-topology.beauty/zh</loc>
   </url>
   <url>
-    <loc>https://iso-topology.mintlify.site/zh/quickstart</loc>
+    <loc>https://iso-topology.beauty/zh/quickstart</loc>
   </url>
 </urlset>

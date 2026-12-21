@@ -3,4 +3,4 @@ User-agent: *
 Content-Signal: ai-train=yes, search=yes, ai-input=yes
 Allow: /
 
-Sitemap: https://iso-topology.mintlify.site/sitemap.xml
+Sitemap: https://iso-topology.beauty/sitemap.xml

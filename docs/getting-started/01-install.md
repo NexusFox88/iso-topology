@@ -237,5 +237,5 @@ multi-element architecture diagram.
 
 [简体中文](/zh/getting-started/01-install)
 
-<link rel="alternate" hrefLang="en" href="https://iso-topology.mintlify.site/getting-started/01-install" />
-<link rel="alternate" hrefLang="zh" href="https://iso-topology.mintlify.site/zh/getting-started/01-install" />
+<link rel="alternate" hrefLang="en" href="https://iso-topology.beauty/getting-started/01-install" />
+<link rel="alternate" hrefLang="zh" href="https://iso-topology.beauty/zh/getting-started/01-install" />

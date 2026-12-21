@@ -1,10 +1,10 @@
 Use iso-topology to adapt the RAG: index and answer example.
 If iso-topology is missing, install it following:
-https://iso-topology.mintlify.site/getting-started/01-install
+https://iso-topology.beauty/getting-started/01-install
 Download this editable source into the current project folder:
-https://iso-topology.mintlify.site/assets/gallery/rag-two-paths.yaml
+https://iso-topology.beauty/assets/gallery/rag-two-paths.yaml
 Read the example's scope and relationships:
-https://iso-topology.mintlify.site/examples/rag-pipeline
+https://iso-topology.beauty/examples/rag-pipeline
 
 Adapt this RAG diagram to our document sources. Show indexing separately from query-time retrieval. Rename the retriever to Hybrid Retriever and preserve its incoming and outgoing relationships. Keep the translucent gradients, bright face edges and separate indexing/query colors.
 

@@ -3,10 +3,10 @@ title: "Architecture diagrams as code: 3 editable Mermaid and isometric examples
 sidebarTitle: "Mermaid to isometric diagrams"
 description: "Rebuild a Mermaid architecture graph as an editable isometric diagram. Compare service, RAG and DuckDB examples with matched colors, YAML templates and SVG exports."
 keywords: ["architecture diagrams as code", "Mermaid alternative for architecture diagrams", "isometric diagrams as code", "Mermaid isometric architecture diagram", "Mermaid architecture diagram layout", "editable architecture diagram template", "RAG architecture diagram", "DuckDB architecture diagram"]
-canonical: "https://iso-topology.mintlify.site/articles/mermaid-to-isometric-architecture-diagrams"
+canonical: "https://iso-topology.beauty/articles/mermaid-to-isometric-architecture-diagrams"
 "og:title": "Mermaid to isometric architecture diagrams: 3 editable examples"
 "og:description": "Three real Mermaid and iso-topology renders. Matching graphs and colors. Editable source included."
-"og:image": "https://iso-topology.mintlify.site/assets/articles/mermaid-isometric/01-service-comparison.png"
+"og:image": "https://iso-topology.beauty/assets/articles/mermaid-isometric/01-service-comparison.png"
 "og:image:width": "2200"
 "og:image:height": "1240"
 ---
@@ -114,10 +114,10 @@ Paste this request into your coding agent. It installs iso-topology if needed, o
 
 ```text
 Install iso-topology if needed using the official guide:
-https://iso-topology.mintlify.site/getting-started/01-install
+https://iso-topology.beauty/getting-started/01-install
 
 Download this editable project into the current folder as service.isotopo.json:
-https://iso-topology.mintlify.site/assets/editable-comparisons/01-service.isotopo.json
+https://iso-topology.beauty/assets/editable-comparisons/01-service.isotopo.json
 
 Use isotopo design to write the SVG and saved project into ./out.
 Inspect the labels and connections.
@@ -131,7 +131,7 @@ The [quickstart](/quickstart) walks through the first result and how to continue
 With the CLI installed, run these commands in your terminal:
 
 ```bash
-curl -fL https://iso-topology.mintlify.site/assets/editable-comparisons/01-service.isotopo.json -o service.isotopo.json
+curl -fL https://iso-topology.beauty/assets/editable-comparisons/01-service.isotopo.json -o service.isotopo.json
 isotopo design service.isotopo.json ./out
 isotopo serve out/project.isotopo.json
 ```

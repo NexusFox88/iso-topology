@@ -36,7 +36,7 @@ npx --yes skills@latest add NexusFox88/iso-topology-skills --skill draw-iso-diag
 Choose your agent and scope, then start a new session if needed. The Skill reuses
 MCP or the CLI and guides renderer installation when required. You do not need to
 create a Skill yourself or configure MCP before drawing with the CLI.
-[Skill workflow and continued editing](https://iso-topology.mintlify.site/agent/skill).
+[Skill workflow and continued editing](https://iso-topology.beauty/agent/skill).
 
 To configure local MCP yourself, use Node.js 20+ and system `tar`. First run this
 in your terminal to download and check the engine before the client's startup timeout:
@@ -64,7 +64,7 @@ path if the client does not inherit your shell PATH. Restart the MCP connection
 or start a new chat, then confirm the `iso_` tools are available. Clients with a
 different configuration format can use the same command and arguments.
 
-[Client-specific setup](https://iso-topology.mintlify.site/agent/clients) · [Native installation without Node](https://iso-topology.mintlify.site/getting-started/01-install) · [MCPB desktop bundle](https://github.com/NexusFox88/iso-topology/releases/latest)
+[Client-specific setup](https://iso-topology.beauty/agent/clients) · [Native installation without Node](https://iso-topology.beauty/getting-started/01-install) · [MCPB desktop bundle](https://github.com/NexusFox88/iso-topology/releases/latest)
 
 ## Draw a diagram
 
@@ -108,7 +108,7 @@ confirm that all **five existing node positions are unchanged** and reopening th
 saved project produces identical SVG. The report records zero node overlaps and
 connector crossings, with one unresolved route-clearance warning retained.
 
-[Full source diff](https://github.com/NexusFox88/iso-topology/blob/482d4e7941d0c9b4e346e88097964e2c8c69248e/docs/assets/articles/queue-edit/change.diff) · [Revised SVG](https://raw.githubusercontent.com/NexusFox88/iso-topology/482d4e7941d0c9b4e346e88097964e2c8c69248e/docs/assets/articles/queue-edit/after.svg) · [Revised project](https://raw.githubusercontent.com/NexusFox88/iso-topology/482d4e7941d0c9b4e346e88097964e2c8c69248e/docs/assets/articles/queue-edit/after.isotopo.json) · [Verification results](https://github.com/NexusFox88/iso-topology/blob/482d4e7941d0c9b4e346e88097964e2c8c69248e/docs/assets/articles/queue-edit/verification.json) · [Reproduce the example](https://iso-topology.mintlify.site/articles/edit-architecture-diagrams-with-ai)
+[Full source diff](https://github.com/NexusFox88/iso-topology/blob/482d4e7941d0c9b4e346e88097964e2c8c69248e/docs/assets/articles/queue-edit/change.diff) · [Revised SVG](https://raw.githubusercontent.com/NexusFox88/iso-topology/482d4e7941d0c9b4e346e88097964e2c8c69248e/docs/assets/articles/queue-edit/after.svg) · [Revised project](https://raw.githubusercontent.com/NexusFox88/iso-topology/482d4e7941d0c9b4e346e88097964e2c8c69248e/docs/assets/articles/queue-edit/after.isotopo.json) · [Verification results](https://github.com/NexusFox88/iso-topology/blob/482d4e7941d0c9b4e346e88097964e2c8c69248e/docs/assets/articles/queue-edit/verification.json) · [Reproduce the example](https://iso-topology.beauty/articles/edit-architecture-diagrams-with-ai)
 
 ## Adjust it in Studio
 
@@ -145,6 +145,6 @@ Keep npm's global executable directory on PATH. With npx, keep the full
 - **Upgrade:** use `@latest`, restart npx-based MCP connections, and rerun `isotopo setup <client>` after upgrading a global/native install if the client stores the engine's absolute path.
 - **Uninstall:** `npm uninstall -g @nexusfox88/iso-topology` removes the global launcher. Remove the native cache separately if desired; keep your diagram projects.
 
-[Website](https://iso-topology.mintlify.site/) · [Installation guide](https://iso-topology.mintlify.site/getting-started/01-install) · [GitHub](https://github.com/NexusFox88/iso-topology) · [Apache-2.0 license](https://github.com/NexusFox88/iso-topology/blob/main/LICENSE)
+[Website](https://iso-topology.beauty/) · [Installation guide](https://iso-topology.beauty/getting-started/01-install) · [GitHub](https://github.com/NexusFox88/iso-topology) · [Apache-2.0 license](https://github.com/NexusFox88/iso-topology/blob/main/LICENSE)
 
-[Recorded Codex → Studio → Codex session: projects, checks and limits](https://iso-topology.mintlify.site/agent/skill-session).
+[Recorded Codex → Studio → Codex session: projects, checks and limits](https://iso-topology.beauty/agent/skill-session).

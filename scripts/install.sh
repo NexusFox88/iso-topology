@@ -40,6 +40,6 @@ done
 printf '\nInstalled to %s\n' "$install_dir"
 printf 'Connect your agent: "%s/isotopo" setup --list\n' "$install_dir"
 printf 'Generic MCP configuration: "%s/isotopo" setup generic\n' "$install_dir"
-printf 'Then ask your agent to draw your architecture: https://iso-topology.mintlify.site/quickstart\n'
+printf 'Then ask your agent to draw your architecture: https://iso-topology.beauty/quickstart\n'
 printf 'Add this directory to PATH in your shell profile: %s\n' "$install_dir"
 printf 'Upgrade with this installer. Uninstall by removing those two binaries; your diagrams are kept.\n'

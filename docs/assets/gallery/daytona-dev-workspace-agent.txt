@@ -1,10 +1,10 @@
 Use iso-topology to adapt the Daytona development workspace example.
 If iso-topology is missing, install it following:
-https://iso-topology.mintlify.site/getting-started/01-install
+https://iso-topology.beauty/getting-started/01-install
 Download this editable source into the current project folder:
-https://iso-topology.mintlify.site/assets/gallery/daytona-dev-workspace.yaml
+https://iso-topology.beauty/assets/gallery/daytona-dev-workspace.yaml
 Read the example's scope and relationships:
-https://iso-topology.mintlify.site/examples/daytona-dev-workspace
+https://iso-topology.beauty/examples/daytona-dev-workspace
 
 Adapt the workspace to our repository and development command. Keep process execution, tests, artifacts and a signed preview as separate operations. Retain the pale cyan ceramic surfaces and warm external modules.
 

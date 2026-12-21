@@ -1,6 +1,6 @@
 # Maintaining the official documentation
 
-The official site is **https://iso-topology.mintlify.site/**. It uses this
+The official site is **https://iso-topology.beauty/**. It uses this
 repository's `docs/` directory directly. There is no
 second copy of the reference documentation and no separate documentation repo.
 `docs.json` defines navigation and branding; `index.mdx`, `quickstart.mdx`, and
@@ -53,9 +53,8 @@ separately because availability and rate limits can make them intermittent.
 
 ## Hosting and deployment
 
-Use Mintlify's **Free** plan and its assigned free subdomain. A paid
-plan, custom domain, and credit card are not needed for the initial site.
-Confirm the current plan in the dashboard before completing onboarding.
+Use the existing Mintlify **Free** project with the custom apex domain.
+Keep the default host available for previously published links.
 
 The **iso-topology** project is connected with these settings:
 
@@ -65,7 +64,7 @@ The **iso-topology** project is connected with these settings:
 | Branch | `main` |
 | Documentation directory | `docs` |
 | Configuration | `docs/docs.json` |
-| Public URL | `https://iso-topology.mintlify.site/` |
+| Public URL | `https://iso-topology.beauty/` |
 | Mintlify organization / project | `sponson` / `iso-topology` |
 
 If installing the Mintlify GitHub App, grant access only to this repository.
@@ -80,7 +79,7 @@ For each published change:
 1. Check the Documentation workflow and the deployment in the
    [Mintlify activity dashboard](https://app.mintlify.com/sponson/iso-topology/activity).
 2. Check the overview, quickstart, gallery,
-   [schema download](https://iso-topology.mintlify.site/agent/schema/dsl.schema.json), and sample links on
+   [schema download](https://iso-topology.beauty/agent/schema/dsl.schema.json), and sample links on
    the public URL. Check search after indexing completes.
 3. Verify that the deployment corresponds to the intended Git commit.
 4. Verify that the plan remains Free and no paid add-on is enabled.
@@ -104,17 +103,17 @@ Keep the last successful deployment available while investigating a failure.
 They stay in the public repository but are not product documentation pages.
 Keep future internal engineering notes out of the published navigation.
 
-The Cloudflare website and any custom domain are separate follow-up work. The
-documentation site can run on its free subdomain without either dependency.
-
 ## Canonical URL and repository identity
 
-The public documentation origin is `https://iso-topology.mintlify.site`.
-`seo.metatags.canonical` in `docs.json` explicitly sets this origin; Mintlify
-appends each page path. Verify the deployed canonical, sitemap, robots sitemap
-reference, JSON-LD URLs and generated llms indexes after publishing. A local
-preview does not prove production URL behavior. The provider's `.app` alias
-may remain accessible; do not claim a redirect unless its HTTP response proves it.
+Keep the existing Mintlify project and its default addresses active. Older
+articles, installed clients and release archives still link to them. Check that
+each alias serves the same path or redirects to that path on the public site.
+A redirect rule shared by all hosts can send the new site into a loop.
+
+Set `seo.metatags.canonical` in `docs.json` to `https://iso-topology.beauty`.
+Mintlify appends the page path. Verify the deployed canonical on both hosts,
+the sitemap, robots sitemap reference, JSON-LD URLs and generated llms indexes.
+Keep the Search Console verification records in DNS when updating the domain.
 
 Public source links use `NexusFox88/iso-topology`. Go imports and installation
 commands use `github.com/NexusFox88/iso-topology`; the schema `$id` uses the

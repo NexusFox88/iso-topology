@@ -13,7 +13,7 @@
 // and ignores notifications. Anything fancier (resources, prompts)
 // belongs in a future revision.
 //
-// Setup: https://iso-topology.mintlify.site/agent/MCP.
+// Setup: https://iso-topology.beauty/agent/MCP.
 package main
 
 import (

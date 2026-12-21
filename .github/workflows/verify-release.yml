@@ -36,7 +36,7 @@ jobs:
                       for path, sha in entry['files_sha256'].items()
                       if path.split('/')[-1] in names}
           assert len(expected) == len(names)
-          base = 'https://iso-topology.mintlify.app/'
+          base = json.load(open('docs/docs.json'))['seo']['metatags']['canonical'].rstrip('/') + '/'
           def canonical_svg(data):
               root = ET.fromstring(data)
               for e in root.iter():

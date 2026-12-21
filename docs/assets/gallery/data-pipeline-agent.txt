@@ -1,10 +1,10 @@
 Use iso-topology to adapt the Data pipeline example.
 If iso-topology is missing, install it following:
-https://iso-topology.mintlify.site/getting-started/01-install
+https://iso-topology.beauty/getting-started/01-install
 Download this editable source into the current project folder:
-https://iso-topology.mintlify.site/assets/gallery/data-pipeline.yaml
+https://iso-topology.beauty/assets/gallery/data-pipeline.yaml
 Read the example's scope and relationships:
-https://iso-topology.mintlify.site/examples/data-pipeline
+https://iso-topology.beauty/examples/data-pipeline
 
 Adapt this order-event pipeline to our data. Preserve the replayable raw input, quality gate, quarantine branch and two downstream consumers. Add a schema-version check and explain how corrected rejected records re-enter validation.
 

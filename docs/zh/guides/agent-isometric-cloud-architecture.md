@@ -32,7 +32,7 @@ npx --yes --package=@nexusfox88/iso-topology@latest isotopo studio before.isotop
 
 ```text
 如果尚未安装 iso-topology，请按照官方说明安装：
-https://iso-topology.mintlify.site/getting-started/01-install
+https://iso-topology.beauty/getting-started/01-install
 
 画出这个待讨论的 AWS 应用方案：
 Client → Application Load Balancer → 运行在 Amazon ECS 上的 API。
@@ -40,7 +40,7 @@ API 使用 Amazon RDS for PostgreSQL 和 Amazon ElastiCache。
 API 调用同样运行在 ECS 上的 Worker，Worker 将结果写入 RDS。
 
 从这个可编辑示例开始：
-https://iso-topology.mintlify.site/assets/aws-agent/before.isotopo.json
+https://iso-topology.beauty/assets/aws-agent/before.isotopo.json
 保留示例的 AWS 官方图标、白色背景和灰色连线。
 将项目保存到本地，渲染并检查文字、箭头。
 给我 SVG 和可编辑项目的文件链接，不要只返回图源文本。
@@ -58,7 +58,7 @@ Agent 会下载项目并在本地出图。完成后应当得到一张图片或 `
 打开刚才保存的 AWS 架构图，在 API 和 Worker 之间加入 Amazon SQS：
 API → SQS → Worker。保留其他关系和已有节点位置。
 SQS 图标和样式参考这个项目：
-https://iso-topology.mintlify.site/assets/aws-agent/after.isotopo.json
+https://iso-topology.beauty/assets/aws-agent/after.isotopo.json
 
 修改我已经保存的项目，重新渲染，让我看到变化。
 保存更新后的项目，再重新打开，确认修改还在。

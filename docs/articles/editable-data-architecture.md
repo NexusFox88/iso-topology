@@ -4,14 +4,14 @@ sidebarTitle: "Architecture with room to dream"
 description: "Explore DuckDB, Databricks, and Snowflake architecture diagrams and a practical workflow to keep editable source and rendered output in sync."
 keywords: ["DuckDB architecture", "Databricks architecture", "Snowflake architecture", "diagrams as code", "editable architecture diagrams"]
 "og:title": "Editable Data Architecture: DuckDB, Databricks, Snowflake"
-"og:image": "https://iso-topology.mintlify.site/assets/articles/room-to-dream/og-cover.png"
-"twitter:image": "https://iso-topology.mintlify.site/assets/articles/room-to-dream/og-cover.png"
+"og:image": "https://iso-topology.beauty/assets/articles/room-to-dream/og-cover.png"
+"twitter:image": "https://iso-topology.beauty/assets/articles/room-to-dream/og-cover.png"
 "twitter:card": "summary_large_image"
 ---
 
 Project disclosure: This article is part of iso-topology’s project materials. AI was used to draft and edit the text and author the diagram sources and composition script.
 
-![DuckDB, Databricks, and Snowflake in three distinct diagram styles.](https://iso-topology.mintlify.site/assets/articles/room-to-dream/00-cover.png)
+![DuckDB, Databricks, and Snowflake in three distinct diagram styles.](https://iso-topology.beauty/assets/articles/room-to-dream/00-cover.png)
 
 *Three platforms, three architectural questions. All illustrations have editable source files.*
 
@@ -23,7 +23,7 @@ Recent DuckDB, Databricks, and Snowflake announcements offer concrete reasons to
 
 ## DuckDB: where should the query run?
 
-![A warm paper DuckDB diagram connecting files to local analysis and an alternative Athena preview route.](https://iso-topology.mintlify.site/assets/articles/room-to-dream/01-duckdb.png)
+![A warm paper DuckDB diagram connecting files to local analysis and an alternative Athena preview route.](https://iso-topology.beauty/assets/articles/room-to-dream/01-duckdb.png)
 
 *DuckDB: an exploratory sketch. The dashed path represents an alternative execution option, not an automatic migration or a mandatory deployment step.*
 
@@ -35,7 +35,7 @@ The dashed branch makes that choice visible. Where would the data live? Which id
 
 ## Databricks: how does data become an application?
 
-![A dark Databricks diagram with governed-data and model-lifecycle platforms leading to model serving.](https://iso-topology.mintlify.site/assets/articles/room-to-dream/02-databricks.png)
+![A dark Databricks diagram with governed-data and model-lifecycle platforms leading to model serving.](https://iso-topology.beauty/assets/articles/room-to-dream/02-databricks.png)
 
 *Databricks: responsibilities grouped into a data foundation, a model lifecycle, and application delivery. Group membership does not specify every internal execution step.*
 
@@ -49,7 +49,7 @@ The dark platforms and coral modules help distinguish responsibilities. A review
 
 ## Snowflake: who gets to ask the question?
 
-![A blue Snowflake diagram connecting business data through approved views to BI, a read-only agent, and query history.](https://iso-topology.mintlify.site/assets/articles/room-to-dream/03-snowflake.png)
+![A blue Snowflake diagram connecting business data through approved views to BI, a read-only agent, and query history.](https://iso-topology.beauty/assets/articles/room-to-dream/03-snowflake.png)
 
 *Snowflake: a conceptual data-consumption model. Arrows express logical relationships; actual permissions, query execution, and auditing must be implemented separately.*
 
@@ -61,7 +61,7 @@ In this conceptual design, an approved-view layer makes the access decision visi
 
 ## The next edit needs a complete build
 
-![Before and after diagrams retain the same data and BI layout while adding a read-only agent branch.](https://iso-topology.mintlify.site/assets/articles/room-to-dream/04-next-edit.png)
+![Before and after diagrams retain the same data and BI layout while adding a read-only agent branch.](https://iso-topology.beauty/assets/articles/room-to-dream/04-next-edit.png)
 
 *A bounded revision: preserve the reporting path and introduce one new consumer. Stable positions and scale make the change easier to inspect.*
 
@@ -69,7 +69,7 @@ Suppose a teammate asks whether an internal assistant could query the same appro
 
 A half-applied revision is a real failure mode. The source may contain the new consumer while the exported SVG still shows the previous version. A successful edit operation alone does not establish that the picture is current.
 
-A reliable workflow rereads the saved source, renders it into a fresh output directory, and checks the resulting artifact before accepting the revision. [The source-and-layout documentation](https://iso-topology.mintlify.site/concepts/source-and-layout) explains why saving and rendering are separate operations: Studio can retain the last good preview while source needs correction, and saving does not refresh an older export directory.
+A reliable workflow rereads the saved source, renders it into a fresh output directory, and checks the resulting artifact before accepting the revision. [The source-and-layout documentation](https://iso-topology.beauty/concepts/source-and-layout) explains why saving and rendering are separate operations: Studio can retain the last good preview while source needs correction, and saving does not refresh an older export directory.
 
 A source file and an SVG are different representations, so a literal text diff between them is not a useful equivalence test. Instead, regenerate the expected artifact from the saved source with a pinned renderer and configuration. Compare that generated result with the artifact being committed. Review a semantic source diff alongside structural and visual output checks.
 

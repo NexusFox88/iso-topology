@@ -138,5 +138,5 @@ Windows 可使用 `go build -o isotopo.exe ./cmd/isotopo`。记录提交以复�
 
 [English](/getting-started/01-install)
 
-<link rel="alternate" hrefLang="en" href="https://iso-topology.mintlify.site/getting-started/01-install" />
-<link rel="alternate" hrefLang="zh" href="https://iso-topology.mintlify.site/zh/getting-started/01-install" />
+<link rel="alternate" hrefLang="en" href="https://iso-topology.beauty/getting-started/01-install" />
+<link rel="alternate" hrefLang="zh" href="https://iso-topology.beauty/zh/getting-started/01-install" />

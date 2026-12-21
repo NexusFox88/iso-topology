@@ -1,13 +1,13 @@
 ---
 title: "Turn a Small App into an Isometric Architecture Diagram"
 sidebarTitle: "Your app, explained"
-canonical: "https://iso-topology.mintlify.site/articles/architecture-diagram-from-text"
+canonical: "https://iso-topology.beauty/articles/architecture-diagram-from-text"
 description: "Create an editable architecture diagram from a short text file. Follow a small AI app, render an SVG, and update the diagram when the design changes."
 keywords: ["architecture diagram from text", "isometric architecture diagram", "D2 tutorial", "editable architecture diagrams", "README architecture diagram"]
 "og:title": "Your App, Explained — Architecture Diagrams from Text"
 "og:description": "A visual first guide to iso-topology: describe a small app, render an SVG, and keep the source for the next change."
-"og:image": "https://iso-topology.mintlify.site/assets/articles/first-app/00-cover.png"
-"twitter:image": "https://iso-topology.mintlify.site/assets/articles/first-app/00-cover.png"
+"og:image": "https://iso-topology.beauty/assets/articles/first-app/00-cover.png"
+"twitter:image": "https://iso-topology.beauty/assets/articles/first-app/00-cover.png"
 "twitter:card": "summary_large_image"
 "og:type": "article"
 "og:image:width": "1600"
@@ -23,7 +23,7 @@ Maybe it is for your README. Maybe a teammate asks where a request goes after it
 
 **iso-topology makes that step easier:** describe the system in a text file, generate an architecture diagram, and keep the file for the next change. It is open source and runs locally.
 
-![A small AI application: User connects to Web app, then API. The API connects to an AI model and a database.](https://iso-topology.mintlify.site/assets/articles/first-app/01-overview.png)
+![A small AI application: User connects to Web app, then API. The API connects to an AI model and a database.](https://iso-topology.beauty/assets/articles/first-app/01-overview.png)
 
 Here is the whole story in this example: a user opens the web app, the app calls an API, and the API uses an AI model and a database. You can follow that without knowing the codebase.
 
@@ -67,7 +67,7 @@ Render it:
 isotopo render --theme clean-light --readable app.d2 ./out
 ```
 
-![Nine lines of D2 source beside the diagram generated from that exact file, with the rendering command below.](https://iso-topology.mintlify.site/assets/articles/first-app/02-text-to-diagram.png)
+![Nine lines of D2 source beside the diagram generated from that exact file, with the rendering command below.](https://iso-topology.beauty/assets/articles/first-app/02-text-to-diagram.png)
 
 Open `out/topology.html` in a browser. The SVG image is at `out/topology.svg`; it stays sharp when resized and can go in your documentation.
 
@@ -77,7 +77,7 @@ The picture above is the actual output of that short D2 example. The colored ove
 
 Suppose the API now needs to hand off a slow task. You add a job queue and a worker, and move that task’s database write to the worker.
 
-![The expanded application: the API sends background work to a job queue, a worker processes it, and the worker writes to the database.](https://iso-topology.mintlify.site/assets/articles/first-app/03-background-jobs.png)
+![The expanded application: the API sends background work to a job queue, a worker processes it, and the worker writes to the database.](https://iso-topology.beauty/assets/articles/first-app/03-background-jobs.png)
 
 In `app.d2`, replace `api -> db` with:
 

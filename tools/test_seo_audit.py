@@ -9,7 +9,7 @@ from urllib.error import HTTPError
 from seo_audit import audit, navigation_pages, page_errors, fetch_bytes, MAX_RESPONSE_BYTES, markdown_errors, DISCOVERY_BOTS, core_page_errors
 
 
-BASE = "https://iso-topology.mintlify.site"
+BASE = "https://iso-topology.beauty"
 CONFIG = {"navigation": {"tabs": [{"tab": "Docs", "groups": [{"pages": ["index", "quickstart"]}]}]}}
 
 
@@ -97,12 +97,15 @@ class AuditTest(unittest.TestCase):
         files["/llms.txt"] = files["/llms.txt"].replace("/quickstart.md", "/quickstart")
         self.assertTrue(any("invalid Markdown entry" in e for e in self.run_audit(files)["errors"]))
 
-    def test_current_alias_regression(self):
-        files = {p: text.replace(BASE, "https://iso-topology.mintlify.app") for p, text in fixtures().items()}
-        report = self.run_audit(files)
-        self.assertFalse(report["passed"])
-        for marker in ["canonical mismatch", "sitemap", "wrong documentation origin", "JSON-LD"]:
-            self.assertTrue(any(marker in e for e in report["errors"]), marker)
+    def test_provider_aliases_cannot_replace_the_public_origin(self):
+        for suffix in ("site", "app"):
+            with self.subTest(alias=suffix):
+                alias = f"https://iso-topology.mintlify.{suffix}"
+                files = {p: text.replace(BASE, alias) for p, text in fixtures().items()}
+                report = self.run_audit(files)
+                self.assertFalse(report["passed"])
+                for marker in ["canonical mismatch", "sitemap", "wrong documentation origin", "JSON-LD"]:
+                    self.assertTrue(any(marker in e for e in report["errors"]), marker)
 
     def test_missing_page_cannot_silently_pass(self):
         files = fixtures()
@@ -156,7 +159,7 @@ class CoreDiscoveryTest(unittest.TestCase):
     def test_article_links_resolve_relative_paths_and_fragments(self):
         body = '''<div id="content"><p>Create your first diagram.</p>
         <img src="/example.svg"/><a href="../quickstart#install">CLI quickstart</a>
-        <div><a href="https://iso-topology.mintlify.site/guides/layout">Layout</a></div>
+        <div><a href="https://iso-topology.beauty/guides/layout">Layout</a></div>
         </div>'''
         self.assertEqual(core_page_errors(BASE + "/guides/agent", body,
                          {"/quickstart", "/guides/layout"}), [])

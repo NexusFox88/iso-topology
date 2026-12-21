@@ -3,10 +3,10 @@ title: "Add an architecture diagram to your GitHub README"
 sidebarTitle: "README diagrams & export"
 description: "Edit a local diagram in Studio, export SVG, and keep its source beside the image in Git."
 keywords: ["GitHub README architecture diagram", "editable architecture diagram template", "SVG diagram for README", "architecture diagram YAML"]
-canonical: "https://iso-topology.mintlify.site/getting-started/05-publishing"
+canonical: "https://iso-topology.beauty/getting-started/05-publishing"
 "og:title": "A system map for your README — iso-topology"
 "og:description": "Edit in local Studio and keep an SVG plus editable source in your repository."
-"og:image": "https://iso-topology.mintlify.site/assets/readme-starter.png"
+"og:image": "https://iso-topology.beauty/assets/readme-starter.png"
 ---
 
 Keep a picture of your architecture beside its editable source. This workflow uses the installed CLI and local Studio. If this is your first diagram, complete the [local quickstart](/quickstart) first.

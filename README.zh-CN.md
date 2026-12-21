@@ -15,8 +15,8 @@
   <a href="#给-agent-安装绘图-skill"><strong>安装绘图 Skill</strong></a> ·
   <a href="#让-agent-画第一张图">画第一张图</a> ·
   <a href="#手动安装">手动安装</a> ·
-  <a href="https://iso-topology.mintlify.site/gallery">作品示例</a> ·
-  <a href="https://iso-topology.mintlify.site/zh/index">文档</a> ·
+  <a href="https://iso-topology.beauty/gallery">作品示例</a> ·
+  <a href="https://iso-topology.beauty/zh">文档</a> ·
   <a href="README.md">English</a>
 </p>
 
@@ -50,7 +50,7 @@ npx --yes skills@latest add NexusFox88/iso-topology-skills --skill draw-iso-diag
 
 选择你使用的 Agent 和安装范围，然后开始一个新会话。把下面的绘图需求发给 Agent，并加上“使用 draw-iso-diagram”。Skill 会复用已连接的 MCP 或本地 CLI；缺少渲染器时，让 Agent 按随包指引安装。你不需要手写 YAML，也不必先配置 MCP。
 
-[完整 Skill 安装与第一次修改](https://iso-topology.mintlify.site/zh/agent/skill) · [查看开放的 Skill 源码](skills/draw-iso-diagram/SKILL.md)
+[完整 Skill 安装与第一次修改](https://iso-topology.beauty/zh/agent/skill) · [查看开放的 Skill 源码](skills/draw-iso-diagram/SKILL.md)
 
 没有 npm，或暂时不想安装 Skill？仍可直接使用下面的提示词，让 Agent 通过原生安装器完成出图。
 
@@ -60,7 +60,7 @@ npx --yes skills@latest add NexusFox88/iso-topology-skills --skill draw-iso-diag
 
 ```text
 请按官方说明安装 iso-topology：
-https://iso-topology.mintlify.site/zh/getting-started/01-install
+https://iso-topology.beauty/zh/getting-started/01-install
 
 画一张后台任务系统的 2.5D 架构图：客户端调用 API；
 API 使用 Redis 和 Postgres，并把任务交给 Worker；
@@ -72,7 +72,7 @@ Worker 把结果写入 Postgres。
 
 **打开 SVG 看结果，保留项目接着改。** 把系统描述换成你自己的即可。Agent 可以直接调用 CLI，也可以通过本地 MCP 接入；渲染器不需要额外的模型 API Key。
 
-[快速开始](https://iso-topology.mintlify.site/zh/quickstart) · [连接 Agent](https://iso-topology.mintlify.site/zh/guides/agent-clients) · [供 Agent 阅读的安装指引](llms-install.md)
+[快速开始](https://iso-topology.beauty/zh/quickstart) · [连接 Agent](https://iso-topology.beauty/zh/guides/agent-clients) · [供 Agent 阅读的安装指引](llms-install.md)
 
 ### 手动安装
 
@@ -83,7 +83,7 @@ npm install -g @nexusfox88/iso-topology@latest
 isotopo doctor
 ```
 
-然后把上面的画图需求发给 Agent。没有 Node 时，使用 [macOS、Linux 或 Windows 原生安装方式](https://iso-topology.mintlify.site/zh/getting-started/01-install)。本地 stdio MCP 的通用启动命令为 `npx --yes @nexusfox88/iso-topology@latest`；具体配置见 [Agent 接入说明](https://iso-topology.mintlify.site/zh/guides/agent-clients)。
+然后把上面的画图需求发给 Agent。没有 Node 时，使用 [macOS、Linux 或 Windows 原生安装方式](https://iso-topology.beauty/zh/getting-started/01-install)。本地 stdio MCP 的通用启动命令为 `npx --yes @nexusfox88/iso-topology@latest`；具体配置见 [Agent 接入说明](https://iso-topology.beauty/zh/guides/agent-clients)。
 
 ## 第一张图之后，继续推进设计
 
@@ -95,7 +95,7 @@ isotopo doctor
 
 这个可复现案例的起始布局为队列预留了空间。修改增加一个节点，把一条连线替换为两条；原有五个节点的位置不变，重新打开项目可以生成相同 SVG。报告仍保留一条布线净空警告。这是一次经过验证的编辑，不代表任意插入都无需重新安排布局。
 
-[修改前项目](docs/assets/articles/queue-edit/before.isotopo.json) · [修改后项目](docs/assets/articles/queue-edit/after.isotopo.json) · [图源差异](docs/assets/articles/queue-edit/change.diff) · [验证记录](docs/assets/articles/queue-edit/verification.json) · [复现方法](https://iso-topology.mintlify.site/articles/edit-architecture-diagrams-with-ai)
+[修改前项目](docs/assets/articles/queue-edit/before.isotopo.json) · [修改后项目](docs/assets/articles/queue-edit/after.isotopo.json) · [图源差异](docs/assets/articles/queue-edit/change.diff) · [验证记录](docs/assets/articles/queue-edit/verification.json) · [复现方法](https://iso-topology.beauty/articles/edit-architecture-diagrams-with-ai)
 
 <a id="在-studio-完成最后的调整"></a>
 
@@ -119,7 +119,7 @@ npx --yes --package=@nexusfox88/iso-topology@latest isotopo studio path/to/proje
 
 也可以直接运行 `isotopo studio`，从内置图开始；如果当前目录已有 `architecture.yaml`，Studio 会打开该文件。
 
-[Studio 使用指南](https://iso-topology.mintlify.site/guides/studio) · [保留手动布局](https://iso-topology.mintlify.site/guides/preserve-diagram-layout)
+[Studio 使用指南](https://iso-topology.beauty/guides/studio) · [保留手动布局](https://iso-topology.beauty/guides/preserve-diagram-layout)
 
 ## 让视觉结构解释系统结构
 
@@ -139,7 +139,7 @@ npx --yes --package=@nexusfox88/iso-topology@latest isotopo studio path/to/proje
 
 DuckDB 样例保留纸张纹理和手绘风格，用更大的标签和清晰分组展示数据来源、摄取、转换、商业智能与 AI。主题改变表达方式，架构仍然可以继续编辑。
 
-[查看 SVG](docs/assets/duckdb-handdrawn.svg) · [可编辑图源](samples/topology/duckdb-handdrawn/input.yaml) · [ClickHouse 分析生态](docs/assets/clickhouse-hub.svg) · [调整图的风格](https://iso-topology.mintlify.site/guides/styling)
+[查看 SVG](docs/assets/duckdb-handdrawn.svg) · [可编辑图源](samples/topology/duckdb-handdrawn/input.yaml) · [ClickHouse 分析生态](docs/assets/clickhouse-hub.svg) · [调整图的风格](https://iso-topology.beauty/guides/styling)
 
 ## 把架构图留在工作流里
 
@@ -150,7 +150,7 @@ DuckDB 样例保留纸张纹理和手绘风格，用更大的标签和清晰分�
 | **D2、YAML 或 JSON 图源** | 与代码一起检查、版本管理和评审；完整画布编辑流程使用 YAML。 |
 | **诊断结果** | 根据渲染结果辅助检查和修改，不代表对架构设计本身的正确性认证。 |
 
-渲染与 Studio 在本地运行。Coding Agent 使用自己的模型服务和数据策略。PNG 导出需要可选的栅格化工具，详见[导出说明](https://iso-topology.mintlify.site/getting-started/05-publishing)。
+渲染与 Studio 在本地运行。Coding Agent 使用自己的模型服务和数据策略。PNG 导出需要可选的栅格化工具，详见[导出说明](https://iso-topology.beauty/getting-started/05-publishing)。
 
 <details>
 <summary><strong>更喜欢直接写图源？从五行 D2 开始。</strong></summary>
@@ -174,7 +174,7 @@ isotopo serve scene.d2
 
 打开 `out/topology.svg`，或打开 `serve` 打印的本地 URL 编辑图源并预览。这些服务是图中的内容，不是安装依赖。
 
-[选择图源格式](https://iso-topology.mintlify.site/guides/choose-format)
+[选择图源格式](https://iso-topology.beauty/guides/choose-format)
 
 </details>
 
@@ -182,10 +182,10 @@ isotopo serve scene.d2
 
 | 工作方式 | 入口 |
 | --- | --- |
-| 给 Coding Agent 配置画图工具 | [客户端接入](https://iso-topology.mintlify.site/zh/guides/agent-clients) · [MCP 参考](https://iso-topology.mintlify.site/agent/MCP) · [Agent Skills](skills/README.md) |
-| 在脚本中自动出图 | [CLI 参考](https://iso-topology.mintlify.site/reference/cli) |
-| 在 Go 中集成渲染与编辑 | [Go API](https://iso-topology.mintlify.site/reference/api) · [包参考](https://pkg.go.dev/github.com/NexusFox88/iso-topology) |
-| 编写完整场景 | [YAML 参考](https://iso-topology.mintlify.site/reference/dsl-yaml) · [Agent 配方](https://iso-topology.mintlify.site/agent/RECIPES) |
+| 给 Coding Agent 配置画图工具 | [客户端接入](https://iso-topology.beauty/zh/guides/agent-clients) · [MCP 参考](https://iso-topology.beauty/agent/MCP) · [Agent Skills](skills/README.md) |
+| 在脚本中自动出图 | [CLI 参考](https://iso-topology.beauty/reference/cli) |
+| 在 Go 中集成渲染与编辑 | [Go API](https://iso-topology.beauty/reference/api) · [包参考](https://pkg.go.dev/github.com/NexusFox88/iso-topology) |
+| 编写完整场景 | [YAML 参考](https://iso-topology.beauty/reference/dsl-yaml) · [Agent 配方](https://iso-topology.beauty/agent/RECIPES) |
 
 ## 一起打磨它
 
@@ -195,4 +195,4 @@ isotopo serve scene.d2
 
 Apache-2.0 · [许可证](LICENSE)。第三方素材与品牌标识保留各自适用条款。
 
-[Recorded Codex → Studio → Codex session: projects, checks and limits](https://iso-topology.mintlify.site/agent/skill-session).
+[Recorded Codex → Studio → Codex session: projects, checks and limits](https://iso-topology.beauty/agent/skill-session).

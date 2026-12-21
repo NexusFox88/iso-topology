@@ -1,10 +1,10 @@
 Use iso-topology to adapt the Catalog migration example.
 If iso-topology is missing, install it following:
-https://iso-topology.mintlify.site/getting-started/01-install
+https://iso-topology.beauty/getting-started/01-install
 Download this editable source into the current project folder:
-https://iso-topology.mintlify.site/assets/gallery/catalog-migration.yaml
+https://iso-topology.beauty/assets/gallery/catalog-migration.yaml
 Read the example's scope and relationships:
-https://iso-topology.mintlify.site/guides/current-and-target-architecture
+https://iso-topology.beauty/guides/current-and-target-architecture
 
 Adapt the catalog-read canary to our application. Keep orders and writes with the old system. Preserve shared component IDs and positions across current, canary and target views; record data freshness and rollback gates.
 

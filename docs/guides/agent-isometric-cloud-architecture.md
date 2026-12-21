@@ -32,7 +32,7 @@ Paste this into your coding agent's chat, in a folder where it can save files:
 
 ```text
 Install iso-topology if needed, using its official installation guide:
-https://iso-topology.mintlify.site/getting-started/01-install
+https://iso-topology.beauty/getting-started/01-install
 
 Draw this proposed AWS application:
 Client → Application Load Balancer → API on Amazon ECS.
@@ -40,7 +40,7 @@ The API uses Amazon RDS for PostgreSQL and Amazon ElastiCache.
 The API calls a worker on ECS; the worker writes results to RDS.
 
 Use this editable example as the starting point:
-https://iso-topology.mintlify.site/assets/aws-agent/before.isotopo.json
+https://iso-topology.beauty/assets/aws-agent/before.isotopo.json
 Keep its official AWS icons, white background and gray connectors.
 Save the project locally, render it, and inspect its labels and arrows.
 Give me the SVG and editable project links, not just the source text.
@@ -58,7 +58,7 @@ Continue in the same chat:
 Open the saved AWS diagram. Insert Amazon SQS between the API and worker:
 API → SQS → Worker. Keep the other relationships and existing node positions.
 Use the SQS icon and matching style from this example:
-https://iso-topology.mintlify.site/assets/aws-agent/after.isotopo.json
+https://iso-topology.beauty/assets/aws-agent/after.isotopo.json
 
 Edit my saved project, render the result, and show what changed.
 Save the updated project and reopen it to check that the edit survives.

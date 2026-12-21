@@ -9,7 +9,7 @@ or refine nodes, labels and connections in the local Studio editor.
 
 ![Document ingestion and retrieval rendered as a 2.5D architecture diagram](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/articles/mermaid-isometric/02-rag-hero.svg)
 
-An authored renderer example. [Observed Codex and Studio workflow, with project files and limitations](https://iso-topology.mintlify.site/agent/skill-session).
+An authored renderer example. [Observed Codex and Studio workflow, with project files and limitations](https://iso-topology.beauty/agent/skill-session).
 
 ## Install the Skill
 
@@ -58,9 +58,9 @@ its next edit. The SVG is an export; the project retains source and layout state
 Initial installation needs network access. An installed native engine can render
 offline; your coding agent has its own model-provider and data policies.
 
-[Gallery](https://iso-topology.mintlify.site/gallery) ·
-[Quickstart](https://iso-topology.mintlify.site/quickstart) ·
-[Installation](https://iso-topology.mintlify.site/getting-started/01-install)
+[Gallery](https://iso-topology.beauty/gallery) ·
+[Quickstart](https://iso-topology.beauty/quickstart) ·
+[Installation](https://iso-topology.beauty/getting-started/01-install)
 
 ## Source and updates
 

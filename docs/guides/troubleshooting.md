@@ -190,5 +190,5 @@ Run `isotopo validate` and include its output when [opening an issue](https://gi
 
 [简体中文](/zh/guides/troubleshooting)
 
-<link rel="alternate" hrefLang="en" href="https://iso-topology.mintlify.site/guides/troubleshooting" />
-<link rel="alternate" hrefLang="zh" href="https://iso-topology.mintlify.site/zh/guides/troubleshooting" />
+<link rel="alternate" hrefLang="en" href="https://iso-topology.beauty/guides/troubleshooting" />
+<link rel="alternate" hrefLang="zh" href="https://iso-topology.beauty/zh/guides/troubleshooting" />

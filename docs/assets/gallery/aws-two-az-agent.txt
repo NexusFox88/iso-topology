@@ -1,10 +1,10 @@
 Use iso-topology to adapt the AWS across two zones example.
 If iso-topology is missing, install it following:
-https://iso-topology.mintlify.site/getting-started/01-install
+https://iso-topology.beauty/getting-started/01-install
 Download this editable source into the current project folder:
-https://iso-topology.mintlify.site/assets/gallery/aws-two-az.yaml
+https://iso-topology.beauty/assets/gallery/aws-two-az.yaml
 Read the example's scope and relationships:
-https://iso-topology.mintlify.site/concepts/why-isometric
+https://iso-topology.beauty/concepts/why-isometric
 
 Rename Checkout and Pricing to our services. Keep the two availability-zone boundaries and original AWS icons. Export an isometric and a top-down view of the same graph.
 

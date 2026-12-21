@@ -1,11 +1,11 @@
 # iso-topology documentation
 
-Generated from the public navigation and source files. Relative links in each section resolve against its Source URL. MDX component markup is retained as source. For selected pages, use https://iso-topology.mintlify.site/llms.txt.
+Generated from the public navigation and source files. Relative links in each section resolve against its Source URL. MDX component markup is retained as source. For selected pages, use https://iso-topology.beauty/llms.txt.
 
 ---
 
 ## Capabilities
-Source: https://iso-topology.mintlify.site/agent/CAPABILITIES
+Source: https://iso-topology.beauty/agent/CAPABILITIES
 
 The generated contract for supported inputs, shapes, primitives, and styles.
 
@@ -260,7 +260,7 @@ Closed vocabularies the engine accepts verbatim — a value outside the set sile
 ---
 
 ## Built-in icons
-Source: https://iso-topology.mintlify.site/agent/ICONS
+Source: https://iso-topology.beauty/agent/ICONS
 
 Browse the built-in glyphs, brand logos, and their icon URIs.
 
@@ -517,7 +517,7 @@ in `glyphDescs` — a unit test fails if you forget) or a row to
 ---
 
 ## Generate architecture diagrams with MCP
-Source: https://iso-topology.mintlify.site/agent/MCP
+Source: https://iso-topology.beauty/agent/MCP
 
 Generate editable architecture diagrams through local MCP tools. Connect your existing agent, keep editable projects, and inspect rendering diagnostics.
 
@@ -689,7 +689,7 @@ are supplemental output; they do not edit or simplify the architecture.
 ---
 
 ## Prompt template
-Source: https://iso-topology.mintlify.site/agent/PROMPT_TEMPLATE
+Source: https://iso-topology.beauty/agent/PROMPT_TEMPLATE
 
 A reusable prompt with a generated capability contract for diagram-authoring agents.
 
@@ -872,7 +872,7 @@ correctness-per-token of the whole prompt.
 ---
 
 ## Recipes
-Source: https://iso-topology.mintlify.site/agent/RECIPES
+Source: https://iso-topology.beauty/agent/RECIPES
 
 Map common architecture-diagram tasks to supported DSL primitives.
 
@@ -1535,7 +1535,7 @@ the references, it's probably a [missing primitive](../guides/extending.md).
 ---
 
 ## Sample sources
-Source: https://iso-topology.mintlify.site/agent/SAMPLES
+Source: https://iso-topology.beauty/agent/SAMPLES
 
 Find example scenes and individual shapes in the golden-tested fixture collection.
 
@@ -1610,7 +1610,7 @@ description matches your task, imitate its structure, then check
 ---
 
 ## Connect the agent you already use
-Source: https://iso-topology.mintlify.site/agent/clients
+Source: https://iso-topology.beauty/agent/clients
 
 One-command setup for common coding agents, portable stdio MCP configuration, and a terminal-only path without assuming a harness.
 
@@ -1719,7 +1719,7 @@ These are version-specific client formats, checked against their official docume
 ---
 
 ## Agent diagram benchmark: iso-topology, D2 and Mermaid
-Source: https://iso-topology.mintlify.site/agent/evaluation
+Source: https://iso-topology.beauty/agent/evaluation
 
 A maintainer-run, 27-task comparison with source, SVGs, event logs, edit-preservation checks and explicit limitations.
 
@@ -1885,7 +1885,7 @@ For a broader documentation-based shortlist, see [choosing an open-source archit
 ---
 
 ## A diagramming skill for your coding agent
-Source: https://iso-topology.mintlify.site/agent/skill
+Source: https://iso-topology.beauty/agent/skill
 
 Install draw-iso-diagram to create, inspect and continuously edit 2.5D isometric architecture diagrams with your coding agent. Open source, local SVG and editable projects.
 
@@ -1987,7 +1987,7 @@ The skill and renderer are Apache-2.0 licensed. [Inspect all skill files](https:
 ---
 
 ## Codex → Studio → Claude: keep the same architecture
-Source: https://iso-topology.mintlify.site/agent/skill-handoff
+Source: https://iso-topology.beauty/agent/skill-handoff
 
 A reproducible iso-topology 0.23.8 workflow: Codex creates a Data + AI diagram, Studio changes a node, and Claude Code continues editing the same local project. Sources, SVGs, checks and remaining limits.
 
@@ -2050,7 +2050,7 @@ The [earlier recorded session](/agent/skill-session) remains available with its 
 ---
 
 ## Codex to Studio: an observed editing session
-Source: https://iso-topology.mintlify.site/agent/skill-session
+Source: https://iso-topology.beauty/agent/skill-session
 
 A recorded iso-topology Skill workflow: Codex creates a 2.5D Data + AI diagram, adds a cache, and continues after a local Studio edit. Sources, projects, reports and limitations included.
 
@@ -2109,7 +2109,7 @@ The session confirms installation, real model tool use and saved-project handoff
 ---
 
 ## An agent can discover, repair, and inspect its diagram
-Source: https://iso-topology.mintlify.site/agent/workflow
+Source: https://iso-topology.beauty/agent/workflow
 
 A concrete agent workflow with MCP tools, structured feedback, source continuity, and visual verification.
 
@@ -2226,7 +2226,7 @@ Use the same engine revision, source and resources for reproducible output. Exte
 ---
 
 ## Turn a Small App into an Isometric Architecture Diagram
-Source: https://iso-topology.mintlify.site/articles/architecture-diagram-from-text
+Source: https://iso-topology.beauty/articles/architecture-diagram-from-text
 
 Create an editable architecture diagram from a short text file. Follow a small AI app, render an SVG, and update the diagram when the design changes.
 
@@ -2236,7 +2236,7 @@ Maybe it is for your README. Maybe a teammate asks where a request goes after it
 
 **iso-topology makes that step easier:** describe the system in a text file, generate an architecture diagram, and keep the file for the next change. It is open source and runs locally.
 
-![A small AI application: User connects to Web app, then API. The API connects to an AI model and a database.](https://iso-topology.mintlify.site/assets/articles/first-app/01-overview.png)
+![A small AI application: User connects to Web app, then API. The API connects to an AI model and a database.](https://iso-topology.beauty/assets/articles/first-app/01-overview.png)
 
 Here is the whole story in this example: a user opens the web app, the app calls an API, and the API uses an AI model and a database. You can follow that without knowing the codebase.
 
@@ -2280,7 +2280,7 @@ Render it:
 isotopo render --theme clean-light --readable app.d2 ./out
 ```
 
-![Nine lines of D2 source beside the diagram generated from that exact file, with the rendering command below.](https://iso-topology.mintlify.site/assets/articles/first-app/02-text-to-diagram.png)
+![Nine lines of D2 source beside the diagram generated from that exact file, with the rendering command below.](https://iso-topology.beauty/assets/articles/first-app/02-text-to-diagram.png)
 
 Open `out/topology.html` in a browser. The SVG image is at `out/topology.svg`; it stays sharp when resized and can go in your documentation.
 
@@ -2290,7 +2290,7 @@ The picture above is the actual output of that short D2 example. The colored ove
 
 Suppose the API now needs to hand off a slow task. You add a job queue and a worker, and move that task’s database write to the worker.
 
-![The expanded application: the API sends background work to a job queue, a worker processes it, and the worker writes to the database.](https://iso-topology.mintlify.site/assets/articles/first-app/03-background-jobs.png)
+![The expanded application: the API sends background work to a job queue, a worker processes it, and the worker writes to the database.](https://iso-topology.beauty/assets/articles/first-app/03-background-jobs.png)
 
 In `app.d2`, replace `api -> db` with:
 
@@ -2351,7 +2351,7 @@ Not necessarily. D2 recalculates layout as the graph changes. Use YAML when you 
 ---
 
 ## How to edit architecture diagrams with AI without starting over
-Source: https://iso-topology.mintlify.site/articles/edit-architecture-diagrams-with-ai
+Source: https://iso-topology.beauty/articles/edit-architecture-diagrams-with-ai
 
 A reproducible architecture-diagram edit: insert a queue between API and Worker, preserve existing positions, inspect the source diff, and reopen the editable project.
 
@@ -2372,10 +2372,10 @@ Paste this request; the agent can handle installation, the download and the edit
 
 ```text
 Install iso-topology if needed using the official guide:
-https://iso-topology.mintlify.site/getting-started/01-install
+https://iso-topology.beauty/getting-started/01-install
 
 Download this editable project into the current folder as before.isotopo.json:
-https://iso-topology.mintlify.site/assets/articles/queue-edit/before.isotopo.json
+https://iso-topology.beauty/assets/articles/queue-edit/before.isotopo.json
 
 Add a Queue between API and Worker in the available space. Replace the direct
 API-to-Worker connection with API-to-Queue and Queue-to-Worker. Keep the other
@@ -2535,13 +2535,13 @@ Follow the [AI architecture diagram workflow](/guides/ai-architecture-diagram-wo
 ---
 
 ## Your Data Stack Will Change. Keep the Diagram Editable.
-Source: https://iso-topology.mintlify.site/articles/editable-data-architecture
+Source: https://iso-topology.beauty/articles/editable-data-architecture
 
 Explore DuckDB, Databricks, and Snowflake architecture diagrams and a practical workflow to keep editable source and rendered output in sync.
 
 Project disclosure: This article is part of iso-topology’s project materials. AI was used to draft and edit the text and author the diagram sources and composition script.
 
-![DuckDB, Databricks, and Snowflake in three distinct diagram styles.](https://iso-topology.mintlify.site/assets/articles/room-to-dream/00-cover.png)
+![DuckDB, Databricks, and Snowflake in three distinct diagram styles.](https://iso-topology.beauty/assets/articles/room-to-dream/00-cover.png)
 
 *Three platforms, three architectural questions. All illustrations have editable source files.*
 
@@ -2553,7 +2553,7 @@ Recent DuckDB, Databricks, and Snowflake announcements offer concrete reasons to
 
 ## DuckDB: where should the query run?
 
-![A warm paper DuckDB diagram connecting files to local analysis and an alternative Athena preview route.](https://iso-topology.mintlify.site/assets/articles/room-to-dream/01-duckdb.png)
+![A warm paper DuckDB diagram connecting files to local analysis and an alternative Athena preview route.](https://iso-topology.beauty/assets/articles/room-to-dream/01-duckdb.png)
 
 *DuckDB: an exploratory sketch. The dashed path represents an alternative execution option, not an automatic migration or a mandatory deployment step.*
 
@@ -2565,7 +2565,7 @@ The dashed branch makes that choice visible. Where would the data live? Which id
 
 ## Databricks: how does data become an application?
 
-![A dark Databricks diagram with governed-data and model-lifecycle platforms leading to model serving.](https://iso-topology.mintlify.site/assets/articles/room-to-dream/02-databricks.png)
+![A dark Databricks diagram with governed-data and model-lifecycle platforms leading to model serving.](https://iso-topology.beauty/assets/articles/room-to-dream/02-databricks.png)
 
 *Databricks: responsibilities grouped into a data foundation, a model lifecycle, and application delivery. Group membership does not specify every internal execution step.*
 
@@ -2579,7 +2579,7 @@ The dark platforms and coral modules help distinguish responsibilities. A review
 
 ## Snowflake: who gets to ask the question?
 
-![A blue Snowflake diagram connecting business data through approved views to BI, a read-only agent, and query history.](https://iso-topology.mintlify.site/assets/articles/room-to-dream/03-snowflake.png)
+![A blue Snowflake diagram connecting business data through approved views to BI, a read-only agent, and query history.](https://iso-topology.beauty/assets/articles/room-to-dream/03-snowflake.png)
 
 *Snowflake: a conceptual data-consumption model. Arrows express logical relationships; actual permissions, query execution, and auditing must be implemented separately.*
 
@@ -2591,7 +2591,7 @@ In this conceptual design, an approved-view layer makes the access decision visi
 
 ## The next edit needs a complete build
 
-![Before and after diagrams retain the same data and BI layout while adding a read-only agent branch.](https://iso-topology.mintlify.site/assets/articles/room-to-dream/04-next-edit.png)
+![Before and after diagrams retain the same data and BI layout while adding a read-only agent branch.](https://iso-topology.beauty/assets/articles/room-to-dream/04-next-edit.png)
 
 *A bounded revision: preserve the reporting path and introduce one new consumer. Stable positions and scale make the change easier to inspect.*
 
@@ -2599,7 +2599,7 @@ Suppose a teammate asks whether an internal assistant could query the same appro
 
 A half-applied revision is a real failure mode. The source may contain the new consumer while the exported SVG still shows the previous version. A successful edit operation alone does not establish that the picture is current.
 
-A reliable workflow rereads the saved source, renders it into a fresh output directory, and checks the resulting artifact before accepting the revision. [The source-and-layout documentation](https://iso-topology.mintlify.site/concepts/source-and-layout) explains why saving and rendering are separate operations: Studio can retain the last good preview while source needs correction, and saving does not refresh an older export directory.
+A reliable workflow rereads the saved source, renders it into a fresh output directory, and checks the resulting artifact before accepting the revision. [The source-and-layout documentation](https://iso-topology.beauty/concepts/source-and-layout) explains why saving and rendering are separate operations: Studio can retain the last good preview while source needs correction, and saving does not refresh an older export directory.
 
 A source file and an SVG are different representations, so a literal text diff between them is not a useful equivalence test. Instead, regenerate the expected artifact from the saved source with a pinned renderer and configuration. Compare that generated result with the artifact being committed. Review a semantic source diff alongside structural and visual output checks.
 
@@ -2632,7 +2632,7 @@ The source directory records the renderer revision, font requirements, rebuild c
 ---
 
 ## Architecture diagrams as code: 3 editable Mermaid and isometric examples
-Source: https://iso-topology.mintlify.site/articles/mermaid-to-isometric-architecture-diagrams
+Source: https://iso-topology.beauty/articles/mermaid-to-isometric-architecture-diagrams
 
 Rebuild a Mermaid architecture graph as an editable isometric diagram. Compare service, RAG and DuckDB examples with matched colors, YAML templates and SVG exports.
 
@@ -2739,10 +2739,10 @@ Paste this request into your coding agent. It installs iso-topology if needed, o
 
 ```text
 Install iso-topology if needed using the official guide:
-https://iso-topology.mintlify.site/getting-started/01-install
+https://iso-topology.beauty/getting-started/01-install
 
 Download this editable project into the current folder as service.isotopo.json:
-https://iso-topology.mintlify.site/assets/editable-comparisons/01-service.isotopo.json
+https://iso-topology.beauty/assets/editable-comparisons/01-service.isotopo.json
 
 Use isotopo design to write the SVG and saved project into ./out.
 Inspect the labels and connections.
@@ -2756,7 +2756,7 @@ The [quickstart](/quickstart) walks through the first result and how to continue
 With the CLI installed, run these commands in your terminal:
 
 ```bash
-curl -fL https://iso-topology.mintlify.site/assets/editable-comparisons/01-service.isotopo.json -o service.isotopo.json
+curl -fL https://iso-topology.beauty/assets/editable-comparisons/01-service.isotopo.json -o service.isotopo.json
 isotopo design service.isotopo.json ./out
 isotopo serve out/project.isotopo.json
 ```
@@ -2840,7 +2840,7 @@ For an AWS application with official service icons, [start from the editable AWS
 ---
 
 ## Features and limits
-Source: https://iso-topology.mintlify.site/concepts/features-and-limits
+Source: https://iso-topology.beauty/concepts/features-and-limits
 
 What iso-topology supports: local SVG rendering, automatic layout, Studio editing, MCP tools, export dependencies, and version compatibility.
 
@@ -2903,7 +2903,7 @@ Start with the [quickstart](../quickstart.mdx), or reproduce the
 ---
 
 ## Source, layout, and manual edits
-Source: https://iso-topology.mintlify.site/concepts/source-and-layout
+Source: https://iso-topology.beauty/concepts/source-and-layout
 
 Understand which file owns the diagram, when Studio saves, and what dragging changes.
 
@@ -2947,7 +2947,7 @@ Choosing between tools first? See [open-source architecture diagram workflows](.
 ---
 
 ## What is iso-topology? Architecture diagrams for coding agents
-Source: https://iso-topology.mintlify.site/concepts/what-is-iso-topology
+Source: https://iso-topology.beauty/concepts/what-is-iso-topology
 
 Create architecture diagrams with your agent, refine them in local Studio, and keep editable projects with your code. Explore the iso-topology workflow.
 
@@ -3021,7 +3021,7 @@ Choosing between diagram tools? [Compare editing workflows](/guides/open-source-
 ---
 
 ## Top-down or isometric? Compare an AWS failure-domain view
-Source: https://iso-topology.mintlify.site/concepts/why-isometric
+Source: https://iso-topology.beauty/concepts/why-isometric
 
 Compare identical AWS components, availability-zone groups and connections in top-down and isometric projections. Choose the view that makes failure boundaries easier to review.
 
@@ -3082,7 +3082,7 @@ The AWS ALB and ECS icons are unmodified assets from the AWS Architecture Icons 
 ---
 
 ## ClickHouse analytics architecture diagram
-Source: https://iso-topology.mintlify.site/examples/clickhouse-architecture
+Source: https://iso-topology.beauty/examples/clickhouse-architecture
 
 A reproducible ClickHouse ecosystem diagram with grouped data sources, a warehouse hub, and query clients.
 
@@ -3190,7 +3190,7 @@ The project-authored diagram source is available under [Apache-2.0](https://gith
 ---
 
 ## A data pipeline with a quality gate and two consumers
-Source: https://iso-topology.mintlify.site/examples/data-pipeline
+Source: https://iso-topology.beauty/examples/data-pipeline
 
 An editable order-event pipeline with replayable raw input, validation, quarantine, curated data and separate BI and feature consumers.
 
@@ -3238,7 +3238,7 @@ Use the [star schema](/examples/star-schema) or [snowflake schema](/examples/sno
 ---
 
 ## Daytona development workspace
-Source: https://iso-topology.mintlify.site/examples/daytona-dev-workspace
+Source: https://iso-topology.beauty/examples/daytona-dev-workspace
 
 Restore a workspace, run a process and share a preview.
 
@@ -3283,7 +3283,7 @@ Review the SVG, save the edited source and reopen the project before exporting y
 ---
 
 ## DeepSeek host-executed tool loop
-Source: https://iso-topology.mintlify.site/examples/deepseek-tool-loop
+Source: https://iso-topology.beauty/examples/deepseek-tool-loop
 
 Keep tool execution in the host and return its results to the model.
 
@@ -3328,7 +3328,7 @@ Review the SVG, save the edited source and reopen the project before exporting y
 ---
 
 ## DuckDB analytics ecosystem diagram
-Source: https://iso-topology.mintlify.site/examples/duckdb-analytics-ecosystem
+Source: https://iso-topology.beauty/examples/duckdb-analytics-ecosystem
 
 An editable isometric DuckDB architecture example with readable component labels, grouped services and orthogonal connections.
 
@@ -3362,7 +3362,7 @@ screen; a 320px thumbnail is an overview, not a substitute for readable labels.
 Paste this into your coding agent:
 
 ```text
-Install iso-topology using https://iso-topology.mintlify.site/getting-started/01-install.
+Install iso-topology using https://iso-topology.beauty/getting-started/01-install.
 Read the DuckDB sample at:
 https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/duckdb-handdrawn/input.yaml
 Adapt a local copy to my analytics system. Ask which sources and consumers I use.
@@ -3411,7 +3411,7 @@ retain their applicable rights; their inclusion does not imply endorsement.
 ---
 
 ## DuckDB: files to an analysis result
-Source: https://iso-topology.mintlify.site/examples/duckdb-file-analysis
+Source: https://iso-topology.beauty/examples/duckdb-file-analysis
 
 An editable file-analysis architecture with CSV, Parquet, an embedded DuckDB engine and output consumers. Adapt the inputs and hand the source to your agent.
 
@@ -3452,7 +3452,7 @@ For a closer view of this workflow, open the [DuckDB analytical workbench](/exam
 ---
 
 ## DuckDB analytical workbench
-Source: https://iso-topology.mintlify.site/examples/duckdb-workbench
+Source: https://iso-topology.beauty/examples/duckdb-workbench
 
 Read local files and object storage in one Python process.
 
@@ -3497,7 +3497,7 @@ Review the SVG, save the edited source and reopen the project before exporting y
 ---
 
 ## E2B code execution lab
-Source: https://iso-topology.mintlify.site/examples/e2b-code-lab
+Source: https://iso-topology.beauty/examples/e2b-code-lab
 
 Run agent code inside a sandbox and collect results.
 
@@ -3542,7 +3542,7 @@ Review the SVG, save the edited source and reopen the project before exporting y
 ---
 
 ## Kubernetes architecture diagrams: requests and ownership
-Source: https://iso-topology.mintlify.site/examples/kubernetes-architecture
+Source: https://iso-topology.beauty/examples/kubernetes-architecture
 
 Draw Kubernetes Service, Deployment, ReplicaSet, and Pod relationships in two editable diagrams. Download YAML, SVG, and PNG and reproduce them locally.
 
@@ -3627,7 +3627,7 @@ To share the replica inventory and update both views through CI, use the [view-c
 ---
 
 ## From lakehouse ingestion to model serving
-Source: https://iso-topology.mintlify.site/examples/lakehouse-model-serving
+Source: https://iso-topology.beauty/examples/lakehouse-model-serving
 
 An editable data-and-AI architecture separating source ingestion, a lakehouse, model serving and an agent application. Adapt its components and review the data versus inference paths.
 
@@ -3666,7 +3666,7 @@ Save your edited source and export a project if you also need layout history. Fo
 ---
 
 ## LangChain agent architecture diagram
-Source: https://iso-topology.mintlify.site/examples/langchain-agent-architecture
+Source: https://iso-topology.beauty/examples/langchain-agent-architecture
 
 Render a LangChain-style agent architecture from YAML, including runtime, models, retrieval, MCP tools and observability.
 
@@ -3772,7 +3772,7 @@ For a closer view of this workflow, open the [LangChain agent loop with checkpoi
 ---
 
 ## LangChain agent with checkpoints
-Source: https://iso-topology.mintlify.site/examples/langchain-agent-loop
+Source: https://iso-topology.beauty/examples/langchain-agent-loop
 
 Follow the model/tool loop and its saved state.
 
@@ -3817,7 +3817,7 @@ Review the SVG, save the edited source and reopen the project before exporting y
 ---
 
 ## Layered infrastructure diagram
-Source: https://iso-topology.mintlify.site/examples/layered-platform
+Source: https://iso-topology.beauty/examples/layered-platform
 
 A reproducible layered infrastructure diagram with complete source, rendering commands, and practical modifications.
 
@@ -3869,7 +3869,7 @@ For your edited copy, substitute its path. Compare the top-down and isometric vi
 ---
 
 ## Generate a report without holding the request open
-Source: https://iso-topology.mintlify.site/examples/microservices
+Source: https://iso-topology.beauty/examples/microservices
 
 An editable asynchronous report workflow: durable job submission, a PDF worker, publication ordering, status polling and signed downloads. Three views with reusable source.
 
@@ -3926,7 +3926,7 @@ For incoming events and exhausted retries, see [webhook failure handling](/examp
 ---
 
 ## Multi-tenant SaaS: shared entry, separate tenant data
-Source: https://iso-topology.mintlify.site/examples/multi-tenant-saas
+Source: https://iso-topology.beauty/examples/multi-tenant-saas
 
 An editable SaaS architecture with a shared identity and routing layer, dedicated tenant workloads and databases, and concrete cross-tenant access checks.
 
@@ -3971,7 +3971,7 @@ Use the [local installation guide](/getting-started/01-install) first if the com
 ---
 
 ## PostHog event factory
-Source: https://iso-topology.mintlify.site/examples/posthog-event-factory
+Source: https://iso-topology.beauty/examples/posthog-event-factory
 
 Separate analytics events, replay storage and feature flags.
 
@@ -4016,7 +4016,7 @@ Review the SVG, save the edited source and reopen the project before exporting y
 ---
 
 ## RAG: indexing and answering in two glass layers
-Source: https://iso-topology.mintlify.site/examples/rag-pipeline
+Source: https://iso-topology.beauty/examples/rag-pipeline
 
 An editable RAG diagram with separate indexing and query paths, translucent gradient surfaces, a preparation ramp and an embedding array.
 
@@ -4068,7 +4068,7 @@ The maintained [JSON source](https://github.com/NexusFox88/iso-topology/blob/mai
 ---
 
 ## Regional recovery: draw the normal and failover states
-Source: https://iso-topology.mintlify.site/examples/regional-disaster-recovery
+Source: https://iso-topology.beauty/examples/regional-disaster-recovery
 
 Compare a primary region and warm standby before and after a fenced failover. Editable diagrams show asynchronous replication, writer promotion and traffic redirection.
 
@@ -4121,7 +4121,7 @@ Plan failback separately: establish a new replication direction and recovery poi
 ---
 
 ## Snowflake schema: normalize category and geography
-Source: https://iso-topology.mintlify.site/examples/snowflake-schema
+Source: https://iso-topology.beauty/examples/snowflake-schema
 
 An editable snowflake dimensional model using the same order-line facts as the star example. Follow product-to-category and store-to-city-to-region joins with runnable SQL.
 
@@ -4172,7 +4172,7 @@ The isometric view preserves the star example's five base positions and colors. 
 ---
 
 ## Star schema: one sales fact, four dimensions
-Source: https://iso-topology.mintlify.site/examples/star-schema
+Source: https://iso-topology.beauty/examples/star-schema
 
 An editable order-line star schema with date, product, customer and store dimensions. Includes foreign keys, a runnable SQL dataset and a comparison with a snowflake schema.
 
@@ -4220,7 +4220,7 @@ Compare the same sales facts in the [snowflake schema](/examples/snowflake-schem
 ---
 
 ## Webhook failure handling: receipt, retries and parked events
-Source: https://iso-topology.mintlify.site/examples/webhook-failure-handling
+Source: https://iso-topology.beauty/examples/webhook-failure-handling
 
 An editable webhook architecture separating invalid signatures, durable receipt, retryable processing and exhausted retries. Includes deduplication and replay review questions.
 
@@ -4269,7 +4269,7 @@ For an incremental source-edit example, see [adding a queue while keeping the dr
 ---
 
 ## Start with a system like yours
-Source: https://iso-topology.mintlify.site/gallery
+Source: https://iso-topology.beauty/gallery
 
 Explore systems, visual styles and editable architecture templates.
 
@@ -4730,7 +4730,7 @@ Every case includes editable source. These are teaching architectures; adapt the
 ---
 
 ## Installation
-Source: https://iso-topology.mintlify.site/getting-started/01-install
+Source: https://iso-topology.beauty/getting-started/01-install
 
 Install the CLI, build from source, or add the Go library to your project.
 
@@ -4968,13 +4968,13 @@ multi-element architecture diagram.
 
 [简体中文](/zh/getting-started/01-install)
 
-<link rel="alternate" hrefLang="en" href="https://iso-topology.mintlify.site/getting-started/01-install" />
-<link rel="alternate" hrefLang="zh" href="https://iso-topology.mintlify.site/zh/getting-started/01-install" />
+<link rel="alternate" hrefLang="en" href="https://iso-topology.beauty/getting-started/01-install" />
+<link rel="alternate" hrefLang="zh" href="https://iso-topology.beauty/zh/getting-started/01-install" />
 
 ---
 
 ## Your first scene
-Source: https://iso-topology.mintlify.site/getting-started/02-first-scene
+Source: https://iso-topology.beauty/getting-started/02-first-scene
 
 Render a small service architecture from D2 and inspect its output.
 
@@ -5063,7 +5063,7 @@ labeled container.
 ---
 
 ## Groups and boundaries
-Source: https://iso-topology.mintlify.site/getting-started/03-grouping
+Source: https://iso-topology.beauty/getting-started/03-grouping
 
 Organize services into nested containers in D2 and YAML.
 
@@ -5187,7 +5187,7 @@ auto-replicate parts and add screen-space callouts.
 ---
 
 ## Replicas and annotations
-Source: https://iso-topology.mintlify.site/getting-started/04-replicas-annotations
+Source: https://iso-topology.beauty/getting-started/04-replicas-annotations
 
 Add stacked replicas, explanatory callouts, and an isometric grid.
 
@@ -5310,7 +5310,7 @@ slides, or LLM context.
 ---
 
 ## Add an architecture diagram to your GitHub README
-Source: https://iso-topology.mintlify.site/getting-started/05-publishing
+Source: https://iso-topology.beauty/getting-started/05-publishing
 
 Edit a local diagram in Studio, export SVG, and keep its source beside the image in Git.
 
@@ -5457,7 +5457,7 @@ Try renaming API in the source, inspect the PR artifact, then merge and check th
 ---
 
 ## Draw an editable AWS architecture diagram
-Source: https://iso-topology.mintlify.site/guides/agent-isometric-cloud-architecture
+Source: https://iso-topology.beauty/guides/agent-isometric-cloud-architecture
 
 Create an editable AWS diagram, then add SQS without moving the existing services. Includes official AWS icons, before-and-after projects, and local Studio steps.
 
@@ -5489,7 +5489,7 @@ Paste this into your coding agent's chat, in a folder where it can save files:
 
 ```text
 Install iso-topology if needed, using its official installation guide:
-https://iso-topology.mintlify.site/getting-started/01-install
+https://iso-topology.beauty/getting-started/01-install
 
 Draw this proposed AWS application:
 Client → Application Load Balancer → API on Amazon ECS.
@@ -5497,7 +5497,7 @@ The API uses Amazon RDS for PostgreSQL and Amazon ElastiCache.
 The API calls a worker on ECS; the worker writes results to RDS.
 
 Use this editable example as the starting point:
-https://iso-topology.mintlify.site/assets/aws-agent/before.isotopo.json
+https://iso-topology.beauty/assets/aws-agent/before.isotopo.json
 Keep its official AWS icons, white background and gray connectors.
 Save the project locally, render it, and inspect its labels and arrows.
 Give me the SVG and editable project links, not just the source text.
@@ -5515,7 +5515,7 @@ Continue in the same chat:
 Open the saved AWS diagram. Insert Amazon SQS between the API and worker:
 API → SQS → Worker. Keep the other relationships and existing node positions.
 Use the SQS icon and matching style from this example:
-https://iso-topology.mintlify.site/assets/aws-agent/after.isotopo.json
+https://iso-topology.beauty/assets/aws-agent/after.isotopo.json
 
 Edit my saved project, render the result, and show what changed.
 Save the updated project and reopen it to check that the edit survives.
@@ -5560,7 +5560,7 @@ npx --yes --package=@nexusfox88/iso-topology@latest isotopo studio aws-two-az.ya
 ---
 
 ## How to create and revise an architecture diagram with an AI agent
-Source: https://iso-topology.mintlify.site/guides/ai-architecture-diagram-workflow
+Source: https://iso-topology.beauty/guides/ai-architecture-diagram-workflow
 
 A runnable CLI and MCP workflow: create a service diagram, add a cache, preserve current source and layout, inspect the result, and export an editable project.
 
@@ -5687,7 +5687,7 @@ Next, [add a queue between API and Worker](/articles/edit-architecture-diagrams-
 ---
 
 ## Draw an architecture diagram from your repository
-Source: https://iso-topology.mintlify.site/guides/architecture-diagrams-from-code
+Source: https://iso-topology.beauty/guides/architecture-diagrams-from-code
 
 Turn repository evidence into an editable architecture diagram. Trace a request, record the relevant files, and keep the drawing up to date.
 
@@ -5771,7 +5771,7 @@ Need to distinguish applications from deployment instances? [Choose an architect
 ---
 
 ## C4, deployment, or request-flow diagram?
-Source: https://iso-topology.mintlify.site/guides/choose-architecture-view
+Source: https://iso-topology.beauty/guides/choose-architecture-view
 
 Choose a system context, container, deployment, or request-flow view. Compare two editable Report service sketches and understand where iso-topology fits alongside Structurizr and Mermaid.
 
@@ -5867,7 +5867,7 @@ When an agent drafts the diagram, ask it to list unresolved relationships for re
 ---
 
 ## Choose D2, YAML, or JSON
-Source: https://iso-topology.mintlify.site/guides/choose-format
+Source: https://iso-topology.beauty/guides/choose-format
 
 Choose a source format for graph authoring, visual editing, programmatic generation, and the agent repair loop.
 
@@ -5911,7 +5911,7 @@ To move a D2 graph into YAML, re-author its nodes and connections using the comp
 ---
 
 ## Draw an architecture diagram from code with Claude Code
-Source: https://iso-topology.mintlify.site/guides/claude-code-architecture-diagram
+Source: https://iso-topology.beauty/guides/claude-code-architecture-diagram
 
 Trace a Python label printer to its SVG and SQLite outputs. Rename a node in Studio, then sketch a queued version without moving the existing steps.
 
@@ -6002,7 +6002,7 @@ For a cloud version, [put SQS between two ECS services](/guides/agent-isometric-
 ---
 
 ## Render a D2 diagram with the CLI
-Source: https://iso-topology.mintlify.site/guides/cli-quickstart
+Source: https://iso-topology.beauty/guides/cli-quickstart
 
 Install iso-topology, turn a small D2 service graph into an architecture SVG, edit it in local Studio, and publish the diagram in your README.
 
@@ -6115,13 +6115,13 @@ Keep `services.d2` in version control. Embed the generated SVG in your README:
 
 [简体中文](/zh/guides/cli-quickstart)
 
-<link rel="alternate" hrefLang="en" href="https://iso-topology.mintlify.site/guides/cli-quickstart" />
-<link rel="alternate" hrefLang="zh" href="https://iso-topology.mintlify.site/zh/guides/cli-quickstart" />
+<link rel="alternate" hrefLang="en" href="https://iso-topology.beauty/guides/cli-quickstart" />
+<link rel="alternate" hrefLang="zh" href="https://iso-topology.beauty/zh/guides/cli-quickstart" />
 
 ---
 
 ## Connect nodes, ports, and routes
-Source: https://iso-topology.mintlify.site/guides/connections
+Source: https://iso-topology.beauty/guides/connections
 
 Choose connector routing, add labels and ports, and understand explicit waypoint constraints.
 
@@ -6208,7 +6208,7 @@ unresolved results, not successful quality certificates.
 ---
 
 ## Show a migration in three architecture views
-Source: https://iso-topology.mintlify.site/guides/current-and-target-architecture
+Source: https://iso-topology.beauty/guides/current-and-target-architecture
 
 Use a commerce catalog migration to explain current, canary and target states. Includes editable diagrams, stable component identities, rollout gates and rollback questions.
 
@@ -6290,7 +6290,7 @@ Use SVG in documents or PNG in a slide deck. Keep each stage next to its rollout
 ---
 
 ## Review an Azure private app before writing Terraform
-Source: https://iso-topology.mintlify.site/guides/design-architecture-before-terraform
+Source: https://iso-topology.beauty/guides/design-architecture-before-terraform
 
 Draw the inbound, outbound and deployment paths of a private Azure App Service proposal. Review subnet placement, private DNS and CI access before implementation.
 
@@ -6367,7 +6367,7 @@ Once the design is agreed, create the infrastructure and attach actual test resu
 ---
 
 ## Keep editing an AI-generated architecture diagram
-Source: https://iso-topology.mintlify.site/guides/edit-ai-generated-diagrams
+Source: https://iso-topology.beauty/guides/edit-ai-generated-diagrams
 
 Watch an actual agent-to-editor-to-agent source handoff, download all four YAML stages, and reproduce the next edit without losing a label change.
 
@@ -6450,7 +6450,7 @@ The [artifact provenance](../assets/evidence/2026-12-02/source-handoff/provenanc
 ---
 
 ## Extend the renderer
-Source: https://iso-topology.mintlify.site/guides/extending
+Source: https://iso-topology.beauty/guides/extending
 
 Find the implementation, preserve the public API, and verify new shapes, fields, layout engines, and composition features.
 
@@ -6577,7 +6577,7 @@ change its implementation. Keep both accurate when extending the renderer.
 ---
 
 ## Find an answer
-Source: https://iso-topology.mintlify.site/guides/faq
+Source: https://iso-topology.beauty/guides/faq
 
 Quick answers to common questions about formats, agents, Studio, saving, layout, and exports.
 
@@ -6642,7 +6642,7 @@ Use the Go package for parsing, rendering and source edits. [Go library](../refe
 ---
 
 ## Keep multiple architecture diagrams consistent
-Source: https://iso-topology.mintlify.site/guides/keep-diagram-views-consistent
+Source: https://iso-topology.beauty/guides/keep-diagram-views-consistent
 
 Use one authored inventory to generate request and ownership diagrams, detect model drift, and update both SVGs in GitHub Actions. Includes a runnable example.
 
@@ -6701,7 +6701,7 @@ If the views describe different points in time, keep their states explicit: [cur
 ---
 
 ## Arrange nodes without calculating coordinates
-Source: https://iso-topology.mintlify.site/guides/layout
+Source: https://iso-topology.beauty/guides/layout
 
 Choose automatic, row, grid, ring, and relative layouts, then understand how manual edits change placement.
 
@@ -6747,7 +6747,7 @@ Dragging a node in Studio can replace relevant layout declarations with explicit
 ---
 
 ## Local architecture diagrams: offline use and data boundaries
-Source: https://iso-topology.mintlify.site/guides/local-rendering-and-data
+Source: https://iso-topology.beauty/guides/local-rendering-and-data
 
 Understand what stays local in the CLI, Studio and MCP workflow, including external assets, model clients and exported files.
 
@@ -6792,7 +6792,7 @@ For private team use, keep the source and exports in the storage location chosen
 ---
 
 ## Open-source architecture diagram tools: choose a workflow
-Source: https://iso-topology.mintlify.site/guides/open-source-architecture-diagram-tools
+Source: https://iso-topology.beauty/guides/open-source-architecture-diagram-tools
 
 Choose a tool for editable cloud diagrams, Terraform views, agent-and-canvas editing, or isometric illustrations. Try a saved-project edit before adopting it.
 
@@ -6852,7 +6852,7 @@ For the isometric example above, start with the [AWS agent request and installat
 ---
 
 ## How to edit an AI architecture diagram without losing your layout
-Source: https://iso-topology.mintlify.site/guides/preserve-diagram-layout
+Source: https://iso-topology.beauty/guides/preserve-diagram-layout
 
 Preserve manual diagram placement across AI revisions with stable IDs, saved layout state, Studio project files and a reproducible edit–save–reopen workflow.
 
@@ -6965,7 +6965,7 @@ Next, [add a queue between API and Worker](/articles/edit-architecture-diagrams-
 ---
 
 ## Validate, repair, and inspect a diagram
-Source: https://iso-topology.mintlify.site/guides/quality
+Source: https://iso-topology.beauty/guides/quality
 
 Use structural checks, layout observations, bounded YAML repair, and visual review before publishing.
 
@@ -7019,7 +7019,7 @@ Confirm that the diagram tells the intended story, the current source is saved, 
 ---
 
 ## Design a scene
-Source: https://iso-topology.mintlify.site/guides/scene-design
+Source: https://iso-topology.beauty/guides/scene-design
 
 Design architecture diagrams through content, shape families, measured layout and repeatable edits.
 
@@ -7236,7 +7236,7 @@ Grouped diagrams also report `group-caption-route` when a submitted polyline str
 ---
 
 ## Make a gallery template your own
-Source: https://iso-topology.mintlify.site/guides/start-from-gallery
+Source: https://iso-topology.beauty/guides/start-from-gallery
 
 Pick a complete architecture template, paste a task-specific request into your coding agent, and get an edited diagram plus a saved project. Includes a local Studio path.
 
@@ -7266,11 +7266,11 @@ Separate analytics events, replay storage and feature flags. [Read the case](/ex
 ```text
 Use iso-topology to adapt the PostHog event factory example.
 If iso-topology is missing, install it following:
-https://iso-topology.mintlify.site/getting-started/01-install
+https://iso-topology.beauty/getting-started/01-install
 Download this editable source into the current project folder:
-https://iso-topology.mintlify.site/assets/gallery/posthog-event-factory.yaml
+https://iso-topology.beauty/assets/gallery/posthog-event-factory.yaml
 Read the example's scope and relationships:
-https://iso-topology.mintlify.site/examples/posthog-event-factory
+https://iso-topology.beauty/examples/posthog-event-factory
 
 Adapt the event sources to our application. Keep analytics ingestion, replay storage and feature-flag evaluation as distinct paths. Retain the coral, yellow and lavender blocks, dark outlines and hard shadows.
 
@@ -7290,11 +7290,11 @@ Follow the model/tool loop and its saved state. [Read the case](/examples/langch
 ```text
 Use iso-topology to adapt the LangChain agent with checkpoints example.
 If iso-topology is missing, install it following:
-https://iso-topology.mintlify.site/getting-started/01-install
+https://iso-topology.beauty/getting-started/01-install
 Download this editable source into the current project folder:
-https://iso-topology.mintlify.site/assets/gallery/langchain-agent-loop.yaml
+https://iso-topology.beauty/assets/gallery/langchain-agent-loop.yaml
 Read the example's scope and relationships:
-https://iso-topology.mintlify.site/examples/langchain-agent-loop
+https://iso-topology.beauty/examples/langchain-agent-loop
 
 Add a retrieval tool to this LangChain application. Keep the LangGraph execution loop, thread state and persistence boundary. Preserve the emerald glass floor and violet external modules.
 
@@ -7314,11 +7314,11 @@ Store the report before marking the job ready. [Read the case](/examples/microse
 ```text
 Use iso-topology to adapt the Asynchronous report generation example.
 If iso-topology is missing, install it following:
-https://iso-topology.mintlify.site/getting-started/01-install
+https://iso-topology.beauty/getting-started/01-install
 Download this editable source into the current project folder:
-https://iso-topology.mintlify.site/assets/gallery/microservices.yaml
+https://iso-topology.beauty/assets/gallery/microservices.yaml
 Read the example's scope and relationships:
-https://iso-topology.mintlify.site/examples/microservices
+https://iso-topology.beauty/examples/microservices
 
 Adapt this PDF generation workflow to our report. Keep durable submission, background generation and result retrieval as separate views. Publish the file before marking its job ready. Preserve job identity and describe idempotent retries; keep the bold print-like visual treatment.
 
@@ -7338,11 +7338,11 @@ What is shared, and what belongs to each tenant? [Read the case](/examples/multi
 ```text
 Use iso-topology to adapt the Multi-tenant SaaS example.
 If iso-topology is missing, install it following:
-https://iso-topology.mintlify.site/getting-started/01-install
+https://iso-topology.beauty/getting-started/01-install
 Download this editable source into the current project folder:
-https://iso-topology.mintlify.site/assets/gallery/tenant-isolation.yaml
+https://iso-topology.beauty/assets/gallery/tenant-isolation.yaml
 Read the example's scope and relationships:
-https://iso-topology.mintlify.site/examples/multi-tenant-saas
+https://iso-topology.beauty/examples/multi-tenant-saas
 
 Add Tenant C with its own workload and database. Keep the shared gateway and identity service. Preserve Tenant A and B, and show no cross-tenant data access.
 
@@ -7361,11 +7361,11 @@ Trace user access, app egress and private deployment. [Read the case](/guides/de
 ```text
 Use iso-topology to adapt the Azure private app example.
 If iso-topology is missing, install it following:
-https://iso-topology.mintlify.site/getting-started/01-install
+https://iso-topology.beauty/getting-started/01-install
 Download this editable source into the current project folder:
-https://iso-topology.mintlify.site/assets/gallery/azure-private-app.yaml
+https://iso-topology.beauty/assets/gallery/azure-private-app.yaml
 Read the example's scope and relationships:
-https://iso-topology.mintlify.site/guides/design-architecture-before-terraform
+https://iso-topology.beauty/guides/design-architecture-before-terraform
 
 Replace App Service with the name of our internal app. Preserve inbound and outbound paths, then create a separate CI deployment view with the same app identity.
 
@@ -7385,11 +7385,11 @@ Follow files through an embedded SQL analysis workflow. [Read the case](/example
 ```text
 Use iso-topology to adapt the DuckDB file analysis example.
 If iso-topology is missing, install it following:
-https://iso-topology.mintlify.site/getting-started/01-install
+https://iso-topology.beauty/getting-started/01-install
 Download this editable source into the current project folder:
-https://iso-topology.mintlify.site/assets/gallery/duckdb-analysis.yaml
+https://iso-topology.beauty/assets/gallery/duckdb-analysis.yaml
 Read the example's scope and relationships:
-https://iso-topology.mintlify.site/examples/duckdb-file-analysis
+https://iso-topology.beauty/examples/duckdb-file-analysis
 
 Adapt the CSV and Parquet inputs to our files. Keep DuckDB as an embedded analysis engine, preserve file-to-query relationships, and show the result consumer we actually use.
 
@@ -7409,11 +7409,11 @@ Review zone membership and local dependencies. [Read the case](/concepts/why-iso
 ```text
 Use iso-topology to adapt the AWS across two zones example.
 If iso-topology is missing, install it following:
-https://iso-topology.mintlify.site/getting-started/01-install
+https://iso-topology.beauty/getting-started/01-install
 Download this editable source into the current project folder:
-https://iso-topology.mintlify.site/assets/gallery/aws-two-az.yaml
+https://iso-topology.beauty/assets/gallery/aws-two-az.yaml
 Read the example's scope and relationships:
-https://iso-topology.mintlify.site/concepts/why-isometric
+https://iso-topology.beauty/concepts/why-isometric
 
 Rename Checkout and Pricing to our services. Keep the two availability-zone boundaries and original AWS icons. Export an isometric and a top-down view of the same graph.
 
@@ -7433,11 +7433,11 @@ Separate request routing from controller ownership. [Read the case](/examples/ku
 ```text
 Use iso-topology to adapt the Kubernetes request paths example.
 If iso-topology is missing, install it following:
-https://iso-topology.mintlify.site/getting-started/01-install
+https://iso-topology.beauty/getting-started/01-install
 Download this editable source into the current project folder:
-https://iso-topology.mintlify.site/assets/gallery/kubernetes-routing.yaml
+https://iso-topology.beauty/assets/gallery/kubernetes-routing.yaml
 Read the example's scope and relationships:
-https://iso-topology.mintlify.site/examples/kubernetes-architecture
+https://iso-topology.beauty/examples/kubernetes-architecture
 
 Add a third Pod behind the Service. Keep request routing separate from Deployment and ReplicaSet ownership; create an ownership view if needed.
 
@@ -7456,11 +7456,11 @@ Compare normal operation with a fenced failover. [Read the case](/examples/regio
 ```text
 Use iso-topology to adapt the Regional recovery example.
 If iso-topology is missing, install it following:
-https://iso-topology.mintlify.site/getting-started/01-install
+https://iso-topology.beauty/getting-started/01-install
 Download this editable source into the current project folder:
-https://iso-topology.mintlify.site/assets/gallery/regional-recovery.yaml
+https://iso-topology.beauty/assets/gallery/regional-recovery.yaml
 Read the example's scope and relationships:
-https://iso-topology.mintlify.site/examples/regional-disaster-recovery
+https://iso-topology.beauty/examples/regional-disaster-recovery
 
 Rename the regions to our deployment regions. Preserve asynchronous replication in the normal view. Create a second view that fences the old writer, promotes the replica, and redirects traffic only after health and capacity checks.
 
@@ -7480,11 +7480,11 @@ Trace acceptance, rejection and exhausted retries. [Read the case](/examples/web
 ```text
 Use iso-topology to adapt the Webhook failure handling example.
 If iso-topology is missing, install it following:
-https://iso-topology.mintlify.site/getting-started/01-install
+https://iso-topology.beauty/getting-started/01-install
 Download this editable source into the current project folder:
-https://iso-topology.mintlify.site/assets/gallery/webhook-recovery.yaml
+https://iso-topology.beauty/assets/gallery/webhook-recovery.yaml
 Read the example's scope and relationships:
-https://iso-topology.mintlify.site/examples/webhook-failure-handling
+https://iso-topology.beauty/examples/webhook-failure-handling
 
 Adapt this to our event provider. Keep signature rejection separate from processing failure, acknowledge only after durable receipt, and show the exhausted-retry destination. Record deduplication and safe replay as implementation decisions.
 
@@ -7503,11 +7503,11 @@ Show the 5% canary between current and target. [Read the case](/guides/current-a
 ```text
 Use iso-topology to adapt the Catalog migration example.
 If iso-topology is missing, install it following:
-https://iso-topology.mintlify.site/getting-started/01-install
+https://iso-topology.beauty/getting-started/01-install
 Download this editable source into the current project folder:
-https://iso-topology.mintlify.site/assets/gallery/catalog-migration.yaml
+https://iso-topology.beauty/assets/gallery/catalog-migration.yaml
 Read the example's scope and relationships:
-https://iso-topology.mintlify.site/guides/current-and-target-architecture
+https://iso-topology.beauty/guides/current-and-target-architecture
 
 Adapt the catalog-read canary to our application. Keep orders and writes with the old system. Preserve shared component IDs and positions across current, canary and target views; record data freshness and rollback gates.
 
@@ -7526,11 +7526,11 @@ Connect ingestion sources with query clients. [Read the case](/examples/clickhou
 ```text
 Use iso-topology to adapt the ClickHouse analytics example.
 If iso-topology is missing, install it following:
-https://iso-topology.mintlify.site/getting-started/01-install
+https://iso-topology.beauty/getting-started/01-install
 Download this editable source into the current project folder:
-https://iso-topology.mintlify.site/assets/gallery/clickhouse-analytics.yaml
+https://iso-topology.beauty/assets/gallery/clickhouse-analytics.yaml
 Read the example's scope and relationships:
-https://iso-topology.mintlify.site/examples/clickhouse-architecture
+https://iso-topology.beauty/examples/clickhouse-architecture
 
 Replace the ingestion sources and query clients with ours. Keep the central ClickHouse role, distinguish ingestion from reads, and label the actual protocols where known.
 
@@ -7550,11 +7550,11 @@ Keep document updates distinct from live retrieval. [Read the case](/examples/ra
 ```text
 Use iso-topology to adapt the RAG: index and answer example.
 If iso-topology is missing, install it following:
-https://iso-topology.mintlify.site/getting-started/01-install
+https://iso-topology.beauty/getting-started/01-install
 Download this editable source into the current project folder:
-https://iso-topology.mintlify.site/assets/gallery/rag-two-paths.yaml
+https://iso-topology.beauty/assets/gallery/rag-two-paths.yaml
 Read the example's scope and relationships:
-https://iso-topology.mintlify.site/examples/rag-pipeline
+https://iso-topology.beauty/examples/rag-pipeline
 
 Adapt this RAG diagram to our document sources. Show indexing separately from query-time retrieval. Rename the retriever to Hybrid Retriever and preserve its incoming and outgoing relationships. Keep the translucent gradients, bright face edges and separate indexing/query colors.
 
@@ -7574,11 +7574,11 @@ Connect ingestion, the lakehouse and an agent application. [Read the case](/exam
 ```text
 Use iso-topology to adapt the Lakehouse to model serving example.
 If iso-topology is missing, install it following:
-https://iso-topology.mintlify.site/getting-started/01-install
+https://iso-topology.beauty/getting-started/01-install
 Download this editable source into the current project folder:
-https://iso-topology.mintlify.site/assets/gallery/lakehouse-serving.yaml
+https://iso-topology.beauty/assets/gallery/lakehouse-serving.yaml
 Read the example's scope and relationships:
-https://iso-topology.mintlify.site/examples/lakehouse-model-serving
+https://iso-topology.beauty/examples/lakehouse-model-serving
 
 Replace the sample ingestion and serving components with ours. Preserve the lakehouse, model-serving and agent-application boundaries. Explain which arrows carry data and which invoke a model.
 
@@ -7597,11 +7597,11 @@ Start with the grain, then connect four dimensions. [Read the case](/examples/st
 ```text
 Use iso-topology to adapt the Star schema example.
 If iso-topology is missing, install it following:
-https://iso-topology.mintlify.site/getting-started/01-install
+https://iso-topology.beauty/getting-started/01-install
 Download this editable source into the current project folder:
-https://iso-topology.mintlify.site/assets/gallery/star-schema.yaml
+https://iso-topology.beauty/assets/gallery/star-schema.yaml
 Read the example's scope and relationships:
-https://iso-topology.mintlify.site/examples/star-schema
+https://iso-topology.beauty/examples/star-schema
 
 Add a sales-channel dimension to this order-line star schema. Keep the fact grain, measures and existing dimension keys. Update the diagram and matching SQL example; verify a dimension join does not duplicate facts. Preserve the isometric projection, horizontal captions and existing base table positions. Keep the field-reference view and SQL consistent with any relationship changes.
 
@@ -7620,11 +7620,11 @@ Follow category and geography beyond the first join. [Read the case](/examples/s
 ```text
 Use iso-topology to adapt the Snowflake schema example.
 If iso-topology is missing, install it following:
-https://iso-topology.mintlify.site/getting-started/01-install
+https://iso-topology.beauty/getting-started/01-install
 Download this editable source into the current project folder:
-https://iso-topology.mintlify.site/assets/gallery/snowflake-schema.yaml
+https://iso-topology.beauty/assets/gallery/snowflake-schema.yaml
 Read the example's scope and relationships:
-https://iso-topology.mintlify.site/examples/snowflake-schema
+https://iso-topology.beauty/examples/snowflake-schema
 
 Adapt this normalized dimensional schema to our catalog and store geography. Preserve the order-line grain and fact measures; keep every foreign key pointing to a unique dimension key. Compare the query path with the star schema. Preserve the isometric projection, horizontal captions and existing base table positions. Keep the field-reference view and SQL consistent with any relationship changes.
 
@@ -7643,11 +7643,11 @@ Separate accepted data, quarantine and serving branches. [Read the case](/exampl
 ```text
 Use iso-topology to adapt the Data pipeline example.
 If iso-topology is missing, install it following:
-https://iso-topology.mintlify.site/getting-started/01-install
+https://iso-topology.beauty/getting-started/01-install
 Download this editable source into the current project folder:
-https://iso-topology.mintlify.site/assets/gallery/data-pipeline.yaml
+https://iso-topology.beauty/assets/gallery/data-pipeline.yaml
 Read the example's scope and relationships:
-https://iso-topology.mintlify.site/examples/data-pipeline
+https://iso-topology.beauty/examples/data-pipeline
 
 Adapt this order-event pipeline to our data. Preserve the replayable raw input, quality gate, quarantine branch and two downstream consumers. Add a schema-version check and explain how corrected rejected records re-enter validation.
 
@@ -7667,11 +7667,11 @@ Read local files and object storage in one Python process. [Read the case](/exam
 ```text
 Use iso-topology to adapt the DuckDB analytical workbench example.
 If iso-topology is missing, install it following:
-https://iso-topology.mintlify.site/getting-started/01-install
+https://iso-topology.beauty/getting-started/01-install
 Download this editable source into the current project folder:
-https://iso-topology.mintlify.site/assets/gallery/duckdb-workbench.yaml
+https://iso-topology.beauty/assets/gallery/duckdb-workbench.yaml
 Read the example's scope and relationships:
-https://iso-topology.mintlify.site/examples/duckdb-workbench
+https://iso-topology.beauty/examples/duckdb-workbench
 
 Replace the input files with our Parquet datasets. Keep DuckDB inside the Python process and preserve result exports. Retain the warm yellow instrument-like body, layered files and blue result modules.
 
@@ -7691,11 +7691,11 @@ Run agent code inside a sandbox and collect results. [Read the case](/examples/e
 ```text
 Use iso-topology to adapt the E2B code execution lab example.
 If iso-topology is missing, install it following:
-https://iso-topology.mintlify.site/getting-started/01-install
+https://iso-topology.beauty/getting-started/01-install
 Download this editable source into the current project folder:
-https://iso-topology.mintlify.site/assets/gallery/e2b-code-lab.yaml
+https://iso-topology.beauty/assets/gallery/e2b-code-lab.yaml
 Read the example's scope and relationships:
-https://iso-topology.mintlify.site/examples/e2b-code-lab
+https://iso-topology.beauty/examples/e2b-code-lab
 
 Add a dataset upload and a generated chart to this E2B workflow. Keep agent orchestration outside the sandbox and code, packages, shell and working files inside. Preserve the amber glass containment floor.
 
@@ -7715,11 +7715,11 @@ Restore a workspace, run a process and share a preview. [Read the case](/example
 ```text
 Use iso-topology to adapt the Daytona development workspace example.
 If iso-topology is missing, install it following:
-https://iso-topology.mintlify.site/getting-started/01-install
+https://iso-topology.beauty/getting-started/01-install
 Download this editable source into the current project folder:
-https://iso-topology.mintlify.site/assets/gallery/daytona-dev-workspace.yaml
+https://iso-topology.beauty/assets/gallery/daytona-dev-workspace.yaml
 Read the example's scope and relationships:
-https://iso-topology.mintlify.site/examples/daytona-dev-workspace
+https://iso-topology.beauty/examples/daytona-dev-workspace
 
 Adapt the workspace to our repository and development command. Keep process execution, tests, artifacts and a signed preview as separate operations. Retain the pale cyan ceramic surfaces and warm external modules.
 
@@ -7739,11 +7739,11 @@ Keep tool execution in the host and return its results to the model. [Read the c
 ```text
 Use iso-topology to adapt the DeepSeek host-executed tool loop example.
 If iso-topology is missing, install it following:
-https://iso-topology.mintlify.site/getting-started/01-install
+https://iso-topology.beauty/getting-started/01-install
 Download this editable source into the current project folder:
-https://iso-topology.mintlify.site/assets/gallery/deepseek-tool-loop.yaml
+https://iso-topology.beauty/assets/gallery/deepseek-tool-loop.yaml
 Read the example's scope and relationships:
-https://iso-topology.mintlify.site/examples/deepseek-tool-loop
+https://iso-topology.beauty/examples/deepseek-tool-loop
 
 Replace the Search tool with our retrieval service. Keep DeepSeek API calls separate from host-executed tools and preserve the messages that carry tool results into the next call. Retain the cobalt glass and violet tool platform.
 
@@ -7757,7 +7757,7 @@ Give me the image and local file paths so I can keep editing.
 ---
 
 ## Edit a diagram in Studio
-Source: https://iso-topology.mintlify.site/guides/studio
+Source: https://iso-topology.beauty/guides/studio
 
 Open a local project, change a label, drag a node and check what Studio saves to disk.
 
@@ -8190,13 +8190,13 @@ For implementation and browser tests, see the [development guide](https://github
 
 [简体中文](/zh/guides/studio)
 
-<link rel="alternate" hrefLang="en" href="https://iso-topology.mintlify.site/guides/studio" />
-<link rel="alternate" hrefLang="zh" href="https://iso-topology.mintlify.site/zh/guides/studio" />
+<link rel="alternate" hrefLang="en" href="https://iso-topology.beauty/guides/studio" />
+<link rel="alternate" hrefLang="zh" href="https://iso-topology.beauty/zh/guides/studio" />
 
 ---
 
 ## Style labels, icons, and themes
-Source: https://iso-topology.mintlify.site/guides/styling
+Source: https://iso-topology.beauty/guides/styling
 
 Create a coherent diagram with a shared palette, reusable presets, and readable labels.
 
@@ -8241,7 +8241,7 @@ Theme defaults, per-shape defaults, semantic roles, presets, and local styles pa
 ---
 
 ## Troubleshooting
-Source: https://iso-topology.mintlify.site/guides/troubleshooting
+Source: https://iso-topology.beauty/guides/troubleshooting
 
 Resolve installation, rendering, validation, and output-quality issues.
 
@@ -8432,13 +8432,13 @@ Run `isotopo validate` and include its output when [opening an issue](https://gi
 
 [简体中文](/zh/guides/troubleshooting)
 
-<link rel="alternate" hrefLang="en" href="https://iso-topology.mintlify.site/guides/troubleshooting" />
-<link rel="alternate" hrefLang="zh" href="https://iso-topology.mintlify.site/zh/guides/troubleshooting" />
+<link rel="alternate" hrefLang="en" href="https://iso-topology.beauty/guides/troubleshooting" />
+<link rel="alternate" hrefLang="zh" href="https://iso-topology.beauty/zh/guides/troubleshooting" />
 
 ---
 
 ## Architecture diagrams with your coding agent
-Source: https://iso-topology.mintlify.site/
+Source: https://iso-topology.beauty/
 
 Create, inspect and continuously edit beautiful 2.5D isometric architecture diagrams with your coding agent. Install the official Skill, keep local SVG and editable projects, and refine in Studio.
 
@@ -8591,13 +8591,13 @@ Show me the result; save the SVG and editable project in this folder.
   <div className="iso-home-footer" role="contentinfo"><p>iso-topology <span>Apache-2.0</span></p><nav aria-label="Product resources"><a href="/agent/skill">Diagramming skill</a><a href="/concepts/what-is-iso-topology">What is iso-topology?</a><a href="/guides/agent-isometric-cloud-architecture">Draw an AWS architecture</a><a href="/getting-started/01-install">Install Studio & CLI</a><a href="/guides/open-source-architecture-diagram-tools">Compare tools</a><a href="/guides/architecture-diagrams-from-code">From code to diagrams</a><a href="/guides/local-rendering-and-data">Local rendering & data</a><a href="https://github.com/NexusFox88/iso-topology">GitHub ↗</a></nav><p className="iso-limits">SVG renders locally; PNG snapshots need an external rasterizer. Studio is a local editor. <a href="/concepts/features-and-limits">Features & limits →</a></p></div>
 </div>
 
-<link rel="alternate" hrefLang="en" href="https://iso-topology.mintlify.site/" />
-<link rel="alternate" hrefLang="zh" href="https://iso-topology.mintlify.site/zh" />
+<link rel="alternate" hrefLang="en" href="https://iso-topology.beauty/" />
+<link rel="alternate" hrefLang="zh" href="https://iso-topology.beauty/zh" />
 
 ---
 
 ## Your first diagram with your agent
-Source: https://iso-topology.mintlify.site/quickstart
+Source: https://iso-topology.beauty/quickstart
 
 Install the official iso-topology Skill from GitHub. Describe your architecture to your coding agent, get a 2.5D isometric SVG and editable project, then iterate in chat or local Studio. Manual installation included.
 
@@ -8655,7 +8655,7 @@ Install iso-topology on this computer and use it to draw a document
 Q&A system: import documents, chunk and index them; retrieve relevant
 content for a user's question and produce an answer with citations.
 Official installation guide:
-https://iso-topology.mintlify.site/getting-started/01-install
+https://iso-topology.beauty/getting-started/01-install
 Complete the installation checks, draw and inspect the result, and
 save the image and editable project in this folder. Give me an image
 link I can open. Do not stop at installation instructions or source code.
@@ -8798,15 +8798,15 @@ When you finish editing, ask the agent to stop the Studio service it started; cl
 
 [Studio controls](/guides/studio) · [Manual source workflow](/guides/manual-quickstart) · [简体中文](/zh/quickstart)
 
-<link rel="alternate" hrefLang="en" href="https://iso-topology.mintlify.site/quickstart" />
-<link rel="alternate" hrefLang="zh" href="https://iso-topology.mintlify.site/zh/quickstart" />
+<link rel="alternate" hrefLang="en" href="https://iso-topology.beauty/quickstart" />
+<link rel="alternate" hrefLang="zh" href="https://iso-topology.beauty/zh/quickstart" />
 
 Want a cloud application to start from? [Draw an AWS architecture and add SQS](/guides/agent-isometric-cloud-architecture) using the downloadable project.
 
 ---
 
 ## Go library and APIs
-Source: https://iso-topology.mintlify.site/reference/api
+Source: https://iso-topology.beauty/reference/api
 
 Parse, render, validate, and edit diagrams through the programmable interfaces.
 
@@ -9065,7 +9065,7 @@ Read [Isometric route clearance and conservative repair](./diagnostics.md#isomet
 ---
 
 ## CLI reference
-Source: https://iso-topology.mintlify.site/reference/cli
+Source: https://iso-topology.beauty/reference/cli
 
 Commands, flags, output files, and exit codes for isotopo.
 
@@ -9415,7 +9415,7 @@ the single **[API reference](./api.md)**.
 ---
 
 ## Render results and diagnostic scopes
-Source: https://iso-topology.mintlify.site/reference/diagnostics
+Source: https://iso-topology.beauty/reference/diagnostics
 
 Detailed contracts for emitted scene geometry, label measurements, route clearance, and conservative repair.
 
@@ -10071,7 +10071,7 @@ Observation does not move nodes or write resolved positions into source.
 ---
 
 ## D2
-Source: https://iso-topology.mintlify.site/reference/dsl-d2
+Source: https://iso-topology.beauty/reference/dsl-d2
 
 Use D2 graph syntax with automatic layout and isometric rendering.
 
@@ -10272,7 +10272,7 @@ Containers and text-only nodes do not accept a solid model appearance.
 ---
 
 ## Styles and themes
-Source: https://iso-topology.mintlify.site/reference/dsl-theme
+Source: https://iso-topology.beauty/reference/dsl-theme
 
 Configure colors, strokes, typography, effects, and reusable presets.
 
@@ -10671,7 +10671,7 @@ clip remains authoritative, including rounded corners and curved cylinder walls.
 ---
 
 ## YAML and JSON
-Source: https://iso-topology.mintlify.site/reference/dsl-yaml
+Source: https://iso-topology.beauty/reference/dsl-yaml
 
 The composition language for shapes, groups, placement, and connections.
 
@@ -11262,7 +11262,7 @@ errors.
 ---
 
 ## Edit source through the API
-Source: https://iso-topology.mintlify.site/reference/editing
+Source: https://iso-topology.beauty/reference/editing
 
 Apply stateless source edits, handle errors, and persist accepted changes through Go or the local Studio server.
 
@@ -11348,7 +11348,7 @@ Source editing is YAML-oriented. D2 and JSON parsing support does not imply ever
 ---
 
 ## Output files
-Source: https://iso-topology.mintlify.site/reference/output-layout
+Source: https://iso-topology.beauty/reference/output-layout
 
 Understand topology files, per-node assets, and export formats.
 
@@ -11540,7 +11540,7 @@ The HTML pages have no external dependencies — they work offline.
 ---
 
 ## Shapes and geometry
-Source: https://iso-topology.mintlify.site/reference/shapes-geometry
+Source: https://iso-topology.beauty/reference/shapes-geometry
 
 Geometry parameters, shapes, and the relationship between dimensions and projection.
 
@@ -11894,7 +11894,7 @@ in detail views. No objects are removed from the saved project or overview.
 ---
 
 ## 给你的 Agent 安装绘图 Skill
-Source: https://iso-topology.mintlify.site/zh/agent/skill
+Source: https://iso-topology.beauty/zh/agent/skill
 
 安装 draw-iso-diagram，让 Coding Agent 创建、检查和持续编辑 2.5D 等距架构图。开源、本地 SVG、可编辑项目，支持 Studio 微调。
 
@@ -11994,7 +11994,7 @@ Skill 和渲染器均使用 Apache-2.0 许可证。安装前可以[检查完整�
 ---
 
 ## 给架构图增加队列，保留已有布局
-Source: https://iso-topology.mintlify.site/zh/articles/edit-architecture-diagrams-with-ai
+Source: https://iso-topology.beauty/zh/articles/edit-architecture-diagrams-with-ai
 
 从保存的项目出发，在 API 与 Worker 之间加入队列，检查源码差异，并在 Studio 中继续修改和保存。附前后图与可编辑文件。
 
@@ -12012,10 +12012,10 @@ Source: https://iso-topology.mintlify.site/zh/articles/edit-architecture-diagram
 
 ```text
 如果尚未安装 iso-topology，请按官方指南安装：
-https://iso-topology.mintlify.site/zh/getting-started/01-install
+https://iso-topology.beauty/zh/getting-started/01-install
 
 下载这个可编辑项目，保存为当前目录的 before.isotopo.json：
-https://iso-topology.mintlify.site/assets/articles/queue-edit/before.isotopo.json
+https://iso-topology.beauty/assets/articles/queue-edit/before.isotopo.json
 
 在 API 和 Worker 之间的空白区域加入 Queue。
 把 API → Worker 改为 API → Queue → Worker。
@@ -12085,7 +12085,7 @@ isotopo serve out/renamed/project.isotopo.json
 ---
 
 ## iso-topology 是什么？与 Coding Agent 一起绘制架构图
-Source: https://iso-topology.mintlify.site/zh/concepts/what-is-iso-topology
+Source: https://iso-topology.beauty/zh/concepts/what-is-iso-topology
 
 用 Agent 创建架构图，在本地 Studio 调整，保存可编辑项目并随代码维护。了解 iso-topology 的绘图、编辑与导出工作流。
 
@@ -12159,7 +12159,7 @@ Agent 可以直接用 CLI，也可以[接入 MCP](/agent/MCP)。模型由你使�
 ---
 
 ## 俯视还是等距？用 AWS 故障范围做一次对照
-Source: https://iso-topology.mintlify.site/zh/concepts/why-isometric
+Source: https://iso-topology.beauty/zh/concepts/why-isometric
 
 用相同 AWS 组件、可用区分组和连线对照俯视与等距图，检查节点归属、区内依赖和共享入口，选择适合评审问题的视图。
 
@@ -12216,7 +12216,7 @@ Source: https://iso-topology.mintlify.site/zh/concepts/why-isometric
 ---
 
 ## Kubernetes 架构图怎么画：区分请求流量与管理关系
-Source: https://iso-topology.mintlify.site/zh/examples/kubernetes-architecture
+Source: https://iso-topology.beauty/zh/examples/kubernetes-architecture
 
 用两张可编辑架构图解释 Kubernetes Service、Deployment、ReplicaSet 与 Pod 的关系，提供 YAML 图源、SVG、PNG 和本地复现命令。
 
@@ -12298,7 +12298,7 @@ Studio 会把接受的源码修改保存到绑定文件。修改后重新渲染�
 ---
 
 ## 安装与版本选择
-Source: https://iso-topology.mintlify.site/zh/getting-started/01-install
+Source: https://iso-topology.beauty/zh/getting-started/01-install
 
 安装本地 CLI 和 MCP 服务，配置 Go 二进制路径，理解 main 与标签版本。
 
@@ -12436,13 +12436,13 @@ Windows 可使用 `go build -o isotopo.exe ./cmd/isotopo`。记录提交以复�
 
 [English](/getting-started/01-install)
 
-<link rel="alternate" hrefLang="en" href="https://iso-topology.mintlify.site/getting-started/01-install" />
-<link rel="alternate" hrefLang="zh" href="https://iso-topology.mintlify.site/zh/getting-started/01-install" />
+<link rel="alternate" hrefLang="en" href="https://iso-topology.beauty/getting-started/01-install" />
+<link rel="alternate" hrefLang="zh" href="https://iso-topology.beauty/zh/getting-started/01-install" />
 
 ---
 
 ## 沿用你正在使用的 Agent
-Source: https://iso-topology.mintlify.site/zh/guides/agent-clients
+Source: https://iso-topology.beauty/zh/guides/agent-clients
 
 常见 harness 一条命令接入，也提供不预设客户端的 stdio MCP 配置和纯命令行路径。
 
@@ -12545,7 +12545,7 @@ Agent 用 `isotopo design` 创建项目；你想亲手调整时，用 `isotopo s
 ---
 
 ## 画一张可编辑的 AWS 架构图
-Source: https://iso-topology.mintlify.site/zh/guides/agent-isometric-cloud-architecture
+Source: https://iso-topology.beauty/zh/guides/agent-isometric-cloud-architecture
 
 从 ECS 应用画起，再加入 SQS，保留已有节点位置。提供 AWS 官方图标、修改前后项目和本地 Studio 操作步骤。
 
@@ -12577,7 +12577,7 @@ npx --yes --package=@nexusfox88/iso-topology@latest isotopo studio before.isotop
 
 ```text
 如果尚未安装 iso-topology，请按照官方说明安装：
-https://iso-topology.mintlify.site/getting-started/01-install
+https://iso-topology.beauty/getting-started/01-install
 
 画出这个待讨论的 AWS 应用方案：
 Client → Application Load Balancer → 运行在 Amazon ECS 上的 API。
@@ -12585,7 +12585,7 @@ API 使用 Amazon RDS for PostgreSQL 和 Amazon ElastiCache。
 API 调用同样运行在 ECS 上的 Worker，Worker 将结果写入 RDS。
 
 从这个可编辑示例开始：
-https://iso-topology.mintlify.site/assets/aws-agent/before.isotopo.json
+https://iso-topology.beauty/assets/aws-agent/before.isotopo.json
 保留示例的 AWS 官方图标、白色背景和灰色连线。
 将项目保存到本地，渲染并检查文字、箭头。
 给我 SVG 和可编辑项目的文件链接，不要只返回图源文本。
@@ -12603,7 +12603,7 @@ Agent 会下载项目并在本地出图。完成后应当得到一张图片或 `
 打开刚才保存的 AWS 架构图，在 API 和 Worker 之间加入 Amazon SQS：
 API → SQS → Worker。保留其他关系和已有节点位置。
 SQS 图标和样式参考这个项目：
-https://iso-topology.mintlify.site/assets/aws-agent/after.isotopo.json
+https://iso-topology.beauty/assets/aws-agent/after.isotopo.json
 
 修改我已经保存的项目，重新渲染，让我看到变化。
 保存更新后的项目，再重新打开，确认修改还在。
@@ -12648,7 +12648,7 @@ npx --yes --package=@nexusfox88/iso-topology@latest isotopo studio aws-two-az.ya
 ---
 
 ## 从代码生成架构图：先找依据，再建立可编辑模型
-Source: https://iso-topology.mintlify.site/zh/guides/architecture-diagrams-from-code
+Source: https://iso-topology.beauty/zh/guides/architecture-diagrams-from-code
 
 区分代码分析、架构建模和图像渲染，用文件与符号依据指导 Agent 生成可维护的架构图，跟随代码变化更新图源。
 
@@ -12724,7 +12724,7 @@ isotopo serve architecture.yaml
 ---
 
 ## 选择格式、安排布局并检查结果
-Source: https://iso-topology.mintlify.site/zh/guides/build
+Source: https://iso-topology.beauty/zh/guides/build
 
 用 YAML、布局模式、分组、端口和主题完成常见架构图任务。
 
@@ -12809,7 +12809,7 @@ SVG 用于支持矢量的文档；PNG 用于需要位图的场景。PDF 需要�
 ---
 
 ## C4 容器图、部署图、请求流程图，该画哪一种？
-Source: https://iso-topology.mintlify.site/zh/guides/choose-architecture-view
+Source: https://iso-topology.beauty/zh/guides/choose-architecture-view
 
 按问题选择系统上下文、容器、部署或请求交互视图，用两份可编辑 Report 服务图源理解逻辑元素与部署实例。
 
@@ -12905,7 +12905,7 @@ go build -o isotopo ./cmd/isotopo
 ---
 
 ## 用 Claude Code 读代码，画出架构图
-Source: https://iso-topology.mintlify.site/zh/guides/claude-code-architecture-diagram
+Source: https://iso-topology.beauty/zh/guides/claude-code-architecture-diagram
 
 跟着一个 Python 运单程序找到文件和数据库两处写入，在 Studio 改名、挪动节点，再画一版加入队列的方案。
 
@@ -12996,7 +12996,7 @@ isotopo studio start.isotopo.json
 ---
 
 ## 用命令行画第一张图
-Source: https://iso-topology.mintlify.site/zh/guides/cli-quickstart
+Source: https://iso-topology.beauty/zh/guides/cli-quickstart
 
 安装 isotopo，渲染一个完整 D2 场景，修改节点并保存结果。
 
@@ -13066,13 +13066,13 @@ isotopo render services.d2 ./out
 
 [English](/guides/cli-quickstart)
 
-<link rel="alternate" hrefLang="en" href="https://iso-topology.mintlify.site/guides/cli-quickstart" />
-<link rel="alternate" hrefLang="zh" href="https://iso-topology.mintlify.site/zh/guides/cli-quickstart" />
+<link rel="alternate" hrefLang="en" href="https://iso-topology.beauty/guides/cli-quickstart" />
+<link rel="alternate" hrefLang="zh" href="https://iso-topology.beauty/zh/guides/cli-quickstart" />
 
 ---
 
 ## 用三张架构图讲清一次迁移
-Source: https://iso-topology.mintlify.site/zh/guides/current-and-target-architecture
+Source: https://iso-topology.beauty/zh/guides/current-and-target-architecture
 
 用商品目录读取迁移展示当前、灰度与目标阶段，保留组件身份，明确流量切换、数据归属、验收门槛和回滚决策，附可编辑图源。
 
@@ -13151,7 +13151,7 @@ isotopo serve migration-transition.json
 ---
 
 ## 写 Terraform 前，先评审 Azure 私网应用的三条路径
-Source: https://iso-topology.mintlify.site/zh/guides/design-architecture-before-terraform
+Source: https://iso-topology.beauty/zh/guides/design-architecture-before-terraform
 
 用 Azure App Service 案例分别画清用户入站、应用出站和 CI 部署路径，检查子网、私有 DNS 与部署入口，附可编辑图源。
 
@@ -13224,7 +13224,7 @@ Studio 把修改保存到所服务的源文件。需要保留项目布局状态�
 ---
 
 ## AI 画完的架构图，怎样继续手动编辑和交给 Agent 修改？
-Source: https://iso-topology.mintlify.site/zh/guides/edit-ai-generated-diagrams
+Source: https://iso-topology.beauty/zh/guides/edit-ai-generated-diagrams
 
 用真实 Agent 与浏览器操作展示四阶段图源交接：生成、加缓存、界面改名、Agent 加 Worker。附视频、YAML 下载和复现步骤。
 
@@ -13303,7 +13303,7 @@ isotopo render architecture.yaml ./out
 ---
 
 ## 多张架构图如何保持一致：共享清单与 CI 生成
-Source: https://iso-topology.mintlify.site/zh/guides/keep-diagram-views-consistent
+Source: https://iso-topology.beauty/zh/guides/keep-diagram-views-consistent
 
 用同一份组件清单生成请求图和管理关系图，检测图源漂移，再通过 GitHub Actions 更新两张 SVG。附可运行示例与编辑边界。
 
@@ -13362,7 +13362,7 @@ PR 只提供产物，不回推生成文件。只修改清单的提交合入 main
 ---
 
 ## 本地画架构图：离线依赖、数据上传与 Agent 的边界
-Source: https://iso-topology.mintlify.site/zh/guides/local-rendering-and-data
+Source: https://iso-topology.beauty/zh/guides/local-rendering-and-data
 
 说明 CLI、Studio 和本地 MCP 分别如何处理图源，以及模型客户端、外部图片、导出和公开分享的数据边界。
 
@@ -13407,7 +13407,7 @@ isotopo render architecture.yaml ./out
 ---
 
 ## 有哪些开源架构图工具？按工作流选择
-Source: https://iso-topology.mintlify.site/zh/guides/open-source-architecture-diagram-tools
+Source: https://iso-topology.beauty/zh/guides/open-source-architecture-diagram-tools
 
 按可编辑云架构图、Terraform 视图、Agent 与画布协作、等距插图选择工具，用一次保存后的修改检验是否适合团队。
 
@@ -13467,7 +13467,7 @@ iso-topology 输出固定的等距或俯视投影。Studio 用于修改图中的
 ---
 
 ## 在 Studio 里编辑架构图
-Source: https://iso-topology.mintlify.site/zh/guides/studio
+Source: https://iso-topology.beauty/zh/guides/studio
 
 在浏览器里打开本地项目，改名、拖动节点，再确认改动已经写回文件。
 
@@ -13576,8 +13576,8 @@ SVG 是静态交付物，PNG 是浏览器光栅化结果，Source 下载当前�
 
 [English](/guides/studio)
 
-<link rel="alternate" hrefLang="en" href="https://iso-topology.mintlify.site/guides/studio" />
-<link rel="alternate" hrefLang="zh" href="https://iso-topology.mintlify.site/zh/guides/studio" />
+<link rel="alternate" hrefLang="en" href="https://iso-topology.beauty/guides/studio" />
+<link rel="alternate" hrefLang="zh" href="https://iso-topology.beauty/zh/guides/studio" />
 
 ## 识别保存状态
 
@@ -13591,7 +13591,7 @@ SVG 是静态交付物，PNG 是浏览器光栅化结果，Source 下载当前�
 ---
 
 ## 常见问题与排错
-Source: https://iso-topology.mintlify.site/zh/guides/troubleshooting
+Source: https://iso-topology.beauty/zh/guides/troubleshooting
 
 解决命令找不到、版本不一致、布局遮挡、自动保存和导出失败。
 
@@ -13622,13 +13622,13 @@ validate 的退出码 0 表示无问题，2 表示警告，3 表示错误。rend
 
 [English](/guides/troubleshooting)
 
-<link rel="alternate" hrefLang="en" href="https://iso-topology.mintlify.site/guides/troubleshooting" />
-<link rel="alternate" hrefLang="zh" href="https://iso-topology.mintlify.site/zh/guides/troubleshooting" />
+<link rel="alternate" hrefLang="en" href="https://iso-topology.beauty/guides/troubleshooting" />
+<link rel="alternate" hrefLang="zh" href="https://iso-topology.beauty/zh/guides/troubleshooting" />
 
 ---
 
 ## 可编辑的 2.5D 架构图
-Source: https://iso-topology.mintlify.site/zh
+Source: https://iso-topology.beauty/zh
 
 给已有 Coding Agent 一段提示词，完成 iso-topology 安装并看到架构图；继续对话迭代，或在 Studio 微调。也可手动安装。
 
@@ -13779,13 +13779,13 @@ https://github.com/NexusFox88/iso-topology-skills/tree/main/skills/draw-iso-diag
   <div className="iso-home-footer" role="contentinfo"><p>iso-topology <span>Apache-2.0</span></p><nav aria-label="产品资源"><a href="/zh/agent/skill">绘图 Skill</a><a href="/zh/concepts/what-is-iso-topology">iso-topology 是什么？</a><a href="/zh/guides/agent-isometric-cloud-architecture">绘制 AWS 架构图</a><a href="/zh/quickstart#first-time-install-iso-topology">手动安装</a><a href="/getting-started/05-publishing#keep-a-readme-diagram-current-with-ci">随代码持续出图</a><a href="/zh/guides/open-source-architecture-diagram-tools">工具选型</a><a href="/zh/guides/architecture-diagrams-from-code">从代码到架构图</a><a href="/zh/guides/local-rendering-and-data">本地渲染与数据</a><a href="https://github.com/NexusFox88/iso-topology">GitHub ↗</a></nav><p className="iso-limits">SVG 在本地渲染；PNG 快照需要额外光栅化工具。Studio 为本地编辑器。 <a href="/concepts/features-and-limits">功能与边界 →</a></p></div>
 </div>
 
-<link rel="alternate" hrefLang="en" href="https://iso-topology.mintlify.site/" />
-<link rel="alternate" hrefLang="zh" href="https://iso-topology.mintlify.site/zh" />
+<link rel="alternate" hrefLang="en" href="https://iso-topology.beauty/" />
+<link rel="alternate" hrefLang="zh" href="https://iso-topology.beauty/zh" />
 
 ---
 
 ## 用 Agent 画出第一张架构图
-Source: https://iso-topology.mintlify.site/zh/quickstart
+Source: https://iso-topology.beauty/zh/quickstart
 
 沿用已安装的 Coding Agent：让它安装 iso-topology 并直接出图，或选择手动安装，再通过对话和 Studio 持续修改。
 
@@ -13842,7 +13842,7 @@ Skill 安装的是绘图工作流；首次绘图时 Agent 会复用或安装本�
 ```text
 请在这台电脑上安装 iso-topology，并用它帮我画一张知识库问答架构图：
 文档导入、分块、向量索引；用户提问后检索相关内容，生成带引用的回答。
-官方安装说明：https://iso-topology.mintlify.site/getting-started/01-install
+官方安装说明：https://iso-topology.beauty/getting-started/01-install
 请你完成安装检查、绘图和检查结果，把图片与可编辑项目保存在当前文件夹，
 给我能直接打开的图片链接。不要只返回安装说明或源码。
 ```
@@ -13982,7 +13982,7 @@ Agent 应读取已有项目，返回更新后的图片和项目。改名、补�
 
 [Studio 控件说明](/zh/guides/studio) · [手动编辑图源](/zh/guides/manual-quickstart) · [English](/quickstart)
 
-<link rel="alternate" hrefLang="en" href="https://iso-topology.mintlify.site/quickstart" />
-<link rel="alternate" hrefLang="zh" href="https://iso-topology.mintlify.site/zh/quickstart" />
+<link rel="alternate" hrefLang="en" href="https://iso-topology.beauty/quickstart" />
+<link rel="alternate" hrefLang="zh" href="https://iso-topology.beauty/zh/quickstart" />
 
 想从云应用开始？可以使用可下载项目，[绘制 AWS 架构图，再加入 SQS](/zh/guides/agent-isometric-cloud-architecture)。

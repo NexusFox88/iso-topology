@@ -31,5 +31,5 @@ validate 的退出码 0 表示无问题，2 表示警告，3 表示错误。rend
 
 [English](/guides/troubleshooting)
 
-<link rel="alternate" hrefLang="en" href="https://iso-topology.mintlify.site/guides/troubleshooting" />
-<link rel="alternate" hrefLang="zh" href="https://iso-topology.mintlify.site/zh/guides/troubleshooting" />
+<link rel="alternate" hrefLang="en" href="https://iso-topology.beauty/guides/troubleshooting" />
+<link rel="alternate" hrefLang="zh" href="https://iso-topology.beauty/zh/guides/troubleshooting" />

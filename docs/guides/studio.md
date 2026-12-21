@@ -433,5 +433,5 @@ For implementation and browser tests, see the [development guide](https://github
 
 [简体中文](/zh/guides/studio)
 
-<link rel="alternate" hrefLang="en" href="https://iso-topology.mintlify.site/guides/studio" />
-<link rel="alternate" hrefLang="zh" href="https://iso-topology.mintlify.site/zh/guides/studio" />
+<link rel="alternate" hrefLang="en" href="https://iso-topology.beauty/guides/studio" />
+<link rel="alternate" hrefLang="zh" href="https://iso-topology.beauty/zh/guides/studio" />

@@ -6,7 +6,7 @@ architecture descriptions, repository maps, visual corrections and local Studio
 handoff. Users describe a system; the agent authors the source and returns an SVG
 plus an editable project.
 
-[Public guide and first edit](https://iso-topology.mintlify.site/agent/skill) · [中文](https://iso-topology.mintlify.site/zh/agent/skill)
+[Public guide and first edit](https://iso-topology.beauty/agent/skill) · [中文](https://iso-topology.beauty/zh/agent/skill)
 
 ## Install the skill
 

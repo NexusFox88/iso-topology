@@ -33,7 +33,7 @@ screen; a 320px thumbnail is an overview, not a substitute for readable labels.
 Paste this into your coding agent:
 
 ```text
-Install iso-topology using https://iso-topology.mintlify.site/getting-started/01-install.
+Install iso-topology using https://iso-topology.beauty/getting-started/01-install.
 Read the DuckDB sample at:
 https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/duckdb-handdrawn/input.yaml
 Adapt a local copy to my analytics system. Ask which sources and consumers I use.

@@ -7,11 +7,11 @@
     "source": "github"
   },
   "title": "iso-topology",
-  "websiteUrl": "https://iso-topology.mintlify.site/quickstart",
+  "websiteUrl": "https://iso-topology.beauty/quickstart",
   "_meta": {
     "io.modelcontextprotocol.registry/publisher-provided": {
       "license": "Apache-2.0",
-      "documentation": "https://iso-topology.mintlify.site/agent/MCP",
+      "documentation": "https://iso-topology.beauty/agent/MCP",
       "support": "https://github.com/NexusFox88/iso-topology/issues",
       "keywords": [
         "architecture diagrams",

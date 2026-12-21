@@ -31,6 +31,6 @@ try {
   Write-Host ('$env:Path = "' + $InstallDir + ';$env:Path"')
   Write-Host "Connect your agent: & `"$InstallDir\isotopo.exe`" setup --list"
   Write-Host "Generic MCP configuration: & `"$InstallDir\isotopo.exe`" setup generic"
-  Write-Host 'Then ask your agent to draw your architecture: https://iso-topology.mintlify.site/quickstart'
+  Write-Host 'Then ask your agent to draw your architecture: https://iso-topology.beauty/quickstart'
   Write-Host 'Upgrade: rerun the installer after stopping Studio. Uninstall: remove the two executables; your diagrams are kept.'
 } finally { Remove-Item $work -Recurse -Force }
