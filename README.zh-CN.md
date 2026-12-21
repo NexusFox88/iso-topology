@@ -24,9 +24,9 @@
 
 <p align="center"><sub>文档摄取 + 实时检索 · 已编写的样例，配有文章展示排版<br><a href="docs/assets/articles/mermaid-isometric/02-rag.svg">查看渲染的 SVG</a> · <a href="docs/assets/articles/mermaid-isometric/02-rag.yaml">查看图源</a></sub></p>
 
-**iso-topology 是为 Agent 工作流设计的开源绘图工具，通过本地 CLI、MCP server 和 Studio 编辑器，创建、检查和持续编辑 2.5D 等距架构图。** 把系统描述变成一张图，用于 README、设计评审，或帮助新同事理解项目。把图源和布局保存在可编辑项目里，留给下一次变化。
+**iso-topology 是一个开源的等距架构图工具。** 让 Coding Agent 通过 CLI 或 MCP 画出服务和数据流，再用本地 Studio 拖动节点、改连线。把 SVG 放进文档，把可编辑项目留给下一次修改。
 
-Agent 编写图源，本地引擎负责渲染。你可以继续对话修改，也可以打开 Studio 亲手调整。
+[把报表查询切到只读副本](https://iso-topology.beauty/zh/guides/open-source-architecture-diagram-tools#只改报表查询这条线) · [用 AWS 官方图标画 ECS 和 SQS](https://iso-topology.beauty/zh/guides/agent-isometric-cloud-architecture) · [看 Claude Code 读代码画图](https://iso-topology.beauty/zh/guides/claude-code-architecture-diagram)
 
 <a id="让-agent-安装并出图"></a>
 

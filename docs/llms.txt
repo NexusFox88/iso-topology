@@ -69,7 +69,7 @@
 - [Keep multiple architecture diagrams consistent](https://iso-topology.beauty/guides/keep-diagram-views-consistent.md): Use one authored inventory to generate request and ownership diagrams, detect model drift, and update both SVGs in GitHub Actions. Includes a runnable example.
 - [Arrange nodes without calculating coordinates](https://iso-topology.beauty/guides/layout.md): Choose automatic, row, grid, ring, and relative layouts, then understand how manual edits change placement.
 - [Local architecture diagrams: offline use and data boundaries](https://iso-topology.beauty/guides/local-rendering-and-data.md): Understand what stays local in the CLI, Studio and MCP workflow, including external assets, model clients and exported files.
-- [Open-source architecture diagram tools: choose a workflow](https://iso-topology.beauty/guides/open-source-architecture-diagram-tools.md): Choose a tool for editable cloud diagrams, Terraform views, agent-and-canvas editing, or isometric illustrations. Try a saved-project edit before adopting it.
+- [Choosing an open-source architecture diagram tool](https://iso-topology.beauty/guides/open-source-architecture-diagram-tools.md): Compare Axoview, FossFLOW and iso-topology for isometric diagrams. Try a one-connection edit, reopen the file and review what changed in Git.
 - [How to edit an AI architecture diagram without losing your layout](https://iso-topology.beauty/guides/preserve-diagram-layout.md): Preserve manual diagram placement across AI revisions with stable IDs, saved layout state, Studio project files and a reproducible edit–save–reopen workflow.
 - [Validate, repair, and inspect a diagram](https://iso-topology.beauty/guides/quality.md): Use structural checks, layout observations, bounded YAML repair, and visual review before publishing.
 - [Design a scene](https://iso-topology.beauty/guides/scene-design.md): Design architecture diagrams through content, shape families, measured layout and repeatable edits.
@@ -106,7 +106,7 @@
 - [AI 画完的架构图，怎样继续手动编辑和交给 Agent 修改？](https://iso-topology.beauty/zh/guides/edit-ai-generated-diagrams.md): 用真实 Agent 与浏览器操作展示四阶段图源交接：生成、加缓存、界面改名、Agent 加 Worker。附视频、YAML 下载和复现步骤。
 - [多张架构图如何保持一致：共享清单与 CI 生成](https://iso-topology.beauty/zh/guides/keep-diagram-views-consistent.md): 用同一份组件清单生成请求图和管理关系图，检测图源漂移，再通过 GitHub Actions 更新两张 SVG。附可运行示例与编辑边界。
 - [本地画架构图：离线依赖、数据上传与 Agent 的边界](https://iso-topology.beauty/zh/guides/local-rendering-and-data.md): 说明 CLI、Studio 和本地 MCP 分别如何处理图源，以及模型客户端、外部图片、导出和公开分享的数据边界。
-- [有哪些开源架构图工具？按工作流选择](https://iso-topology.beauty/zh/guides/open-source-architecture-diagram-tools.md): 按可编辑云架构图、Terraform 视图、Agent 与画布协作、等距插图选择工具，用一次保存后的修改检验是否适合团队。
+- [怎么选开源架构图工具](https://iso-topology.beauty/zh/guides/open-source-architecture-diagram-tools.md): 用一次报表查询改道，比较 Axoview、FossFLOW 和 iso-topology 的编辑方式。下载前后两个项目，在 Git 里查看改动。
 - [在 Studio 里编辑架构图](https://iso-topology.beauty/zh/guides/studio.md): 在浏览器里打开本地项目，改名、拖动节点，再确认改动已经写回文件。
 - [常见问题与排错](https://iso-topology.beauty/zh/guides/troubleshooting.md): 解决命令找不到、版本不一致、布局遮挡、自动保存和导出失败。
 - [可编辑的 2.5D 架构图](https://iso-topology.beauty/zh/index.md): 给已有 Coding Agent 一段提示词，完成 iso-topology 安装并看到架构图；继续对话迭代，或在 Studio 微调。也可手动安装。

@@ -1,16 +1,47 @@
 ---
-title: "有哪些开源架构图工具？按工作流选择"
+title: "怎么选开源架构图工具"
 sidebarTitle: "选择架构图工具"
-description: "按可编辑云架构图、Terraform 视图、Agent 与画布协作、等距插图选择工具，用一次保存后的修改检验是否适合团队。"
+description: "用一次报表查询改道，比较 Axoview、FossFLOW 和 iso-topology 的编辑方式。下载前后两个项目，在 Git 里查看改动。"
 ---
 
-先想清楚图画完后，团队要继续维护什么文件。从 Terraform 生成的部署视图、可以随手调整的画布，以及用于设计文档的等距插图，后续修改的方式各不相同。
+同事问，报表能不能改查只读副本？主库和副本都已经在图上了。你只想改一条箭头，订单写入路径得留在原位。
 
-想让 Agent 画可继续编辑的等距云架构图，可以试 iso-topology；要从 Terraform 出图，可以评估 TerraVision；希望在画布里与 Agent 一起修改，可以看 OpenFlowKit，或 draw.io 搭配 drawio-skill。下面按实际任务说明怎么选、该保留什么，以及如何验证下一次修改。
+## 画立体架构图，选哪个编辑器？
 
-本文由 iso-topology 维护者编写，所链接的产品文档于 2026 年 12 月 7 日核对；下方实际案例使用 iso-topology 跑通。[English](../../guides/open-source-architecture-diagram-tools.md)。
+- **想打开浏览器就开始画云架构。** [Axoview](https://axoview.app/) 可以把同一张图切换为等距视图或平面视图，内置 AWS、Azure、Google Cloud 和 Kubernetes 图标。交接前可以和同事试一下[项目压缩包和紧凑格式](https://github.com/molikas/axoview)。
+- **想离线拖拽排版。** [FossFLOW](https://developer.aliyun.com/article/1709735) 支持在浏览器里拖放组件。它有多个分支，团队最好用[选定的版本](https://github.com/LuxWise/fossflow)试一次 JSON 导出和重新导入。
+- **想让 Agent 改图，在代码评审里看差异。** 用 iso-topology 把图源放进 Git，让 Agent 通过 [CLI](./cli-quickstart.mdx) 或 [MCP](../../agent/MCP.md) 修改。需要微调时，用[本地 Studio](./studio.md) 打开同一个项目。
 
-## 按实际任务选工具
+本文由 iso-topology 维护者编写。我们在 2026 年 12 月 21 日核对了 Axoview 和 FossFLOW 的公开资料。下面的项目和重开验证均使用 iso-topology。[English](../../guides/open-source-architecture-diagram-tools.md)
+
+## 只改报表查询这条线
+
+假设报表可以接受复制延迟。订单仍写入主库，主库仍向副本复制数据。沿着从 Reports 出发的绿色箭头看，两张图的差别就很清楚。
+
+| 原来查主库 | 现在查副本 |
+|---|---|
+| ![报表读取主库，订单也写入主库](/assets/read-routing/primary.png) | ![报表改读副本，订单继续写入主库](/assets/read-routing/replica.png) |
+| [起始项目](/assets/read-routing/primary.isotopo.json) · [图源](/assets/read-routing/primary.yaml) | [修改后项目](/assets/read-routing/replica.isotopo.json) · [图源](/assets/read-routing/replica.yaml) |
+
+把起始项目下载到空目录。装好 Node.js 20+ 和 npm 后，在这个目录运行下面的命令查看原图。
+
+```bash
+npx --yes --package=@nexusfox88/iso-topology@latest isotopo studio primary.isotopo.json
+```
+
+关闭 Studio，把下面这段话发给同一目录下的 Coding Agent。
+
+```text
+用 iso-topology 编辑架构图，尚未安装时参考 https://iso-topology.beauty/zh/getting-started/01-install
+打开 primary.isotopo.json，另存为 replica.isotopo.json。
+把 Reports 的查询从 Primary 改到 Replica，四个节点都留在原位。
+保留订单写入和主从复制两条线。新查询线从节点下方走，只拐一次弯。
+重新打开副本并导出 SVG。给我看图源差异，说明还有哪些东西移动了。
+```
+
+下载示例里的两份 YAML 只差一行，改了连线两端的端口，加了一个拐点。[验证脚本](https://github.com/NexusFox88/iso-topology/blob/main/tools/check_editable_comparison_projects.py)会比对四个节点的位置、两条未修改连线的路径，以及每个项目重开前后的 SVG。这个示例在图源里写明了坐标。使用自动布局时，记得[把布局状态和图源一起保存](../../guides/preserve-diagram-layout.md)。
+
+## 从已有文件和团队习惯出发
 
 | 你要完成的任务 | 候选工具与编辑方式 | 试用时保留什么、检查什么 |
 |---|---|---|
@@ -37,22 +68,10 @@ iso-topology 输出固定的等距或俯视投影。Studio 用于修改图中的
 
 依赖关系密集时，也试试平面视图。在文档实际展示尺寸下检查箭头和文字。[Mermaid 与等距图示例（英文）](/articles/mermaid-to-isometric-architecture-diagrams)保持两边组件、关系和配色可比，便于判断哪种呈现更适合读者。
 
-## 用一次“继续修改”测试选型
+## 多加一个服务会怎样？
 
-用同一个小任务测试候选工具，更容易看出日常维护的成本：
-
-1. 画出 Client → API → Worker，让 API 和 Worker 连接数据库，保存可编辑文件。
-2. 用团队日常准备采用的编辑方式，把 Worker 改名为 Jobs。
-3. 将保存后的版本交给 Agent，要求在 API 和 Jobs 之间加入队列，保留无关节点和连线。
-4. 重新打开结果，检查改名、两条新连接，以及希望保留的手动布局。
-5. 按文档展示尺寸导出并检查箭头，再从保存的文件重现结果。
-
-[AWS 教程](/zh/guides/agent-isometric-cloud-architecture)提供修改前后项目、完整源码差异和操作步骤。我们在 Studio 中手动改名，再由 CLI 加入队列；改名被保留，重开后有七个节点、七条连线。下载的对比图两边都保留 Worker 标签，便于只观察增加队列这一项变化。
-
-记录安装成本、无关内容是否改变、修改是否顺手，以及导出依赖。[维护者评测](../../agent/evaluation.md)另行保留了 iso-topology、Mermaid、D2 的具体任务、版本与产物，可以据此设计自己的试用。
+试试 [AWS 教程](/zh/guides/agent-isometric-cloud-architecture)。给 Worker 改名，再插入 SQS，检查改过的名字有没有留下来。图里提前给队列留了空位。也可以试试更小的[后台任务加队列示例](/zh/articles/edit-architecture-diagrams-with-ai)。[维护者评测](../../agent/evaluation.md)记录了 Mermaid、D2 和 iso-topology 各自的测试过程。
 
 ## 如果起点是代码或基础设施配置
 
 想让图反映实际仓库，先确定每个组件和连接分别由哪些文件证明。工具原生解析 Terraform，与 Agent 阅读 Terraform 后编写图源，是两种不同的流程。iso-topology 的[从代码生成架构图指南](./architecture-diagrams-from-code.md)采用后者：Agent 读取依据，再编写图源；架构再次变化时，也要重新核对这些依据。
-
-想试上面的等距图，从 [AWS 教程的 Agent 请求和安装步骤](/zh/guides/agent-isometric-cloud-architecture)开始。想先试一个更小的编辑任务，可以用[增加队列示例](/zh/articles/edit-architecture-diagrams-with-ai)。两者都会留下可继续修改的项目文件。

@@ -284,6 +284,24 @@
     "connectors": 7
   },
   {
+    "source": "docs/assets/read-routing/primary.yaml",
+    "source_sha256": "456e14f2e198040eb8d5600dc2a89ee167f3848bc03340ffc9ccdf1dae5e4d01",
+    "files_sha256": {
+      "docs/assets/read-routing/primary.png": "1b26efe902fa13a65154acd86f2098085896c1a7b89dca7f6c505871353c5811",
+      "docs/assets/read-routing/primary.svg": "d4521af922187eb9e50e039ea00b09562f0378feb225cbf573feb81d14c77abd"
+    },
+    "connectors": 3
+  },
+  {
+    "source": "docs/assets/read-routing/replica.yaml",
+    "source_sha256": "3aa36517ea40d197ffa96de853d6e47e9c340aeec9bb66586adc376f010661cf",
+    "files_sha256": {
+      "docs/assets/read-routing/replica.png": "b662943ec82fa8ddf8cbc0e506453566fa863a1b3068e44658d8ea268b2c6c90",
+      "docs/assets/read-routing/replica.svg": "dffe4ceecf108f73979ed88024e1d8e474de066dd4db0e0a16a4eeef2efb2d81"
+    },
+    "connectors": 3
+  },
+  {
     "source": "docs/assets/proposal-sync.yaml",
     "source_sha256": "e71e4c981e144929baf8494b759ad7dd572180e847a40a5dde83bfcbecbf3c3d",
     "files_sha256": {

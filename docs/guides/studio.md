@@ -16,6 +16,8 @@ Open the local URL printed in the terminal. Select the yellow **Renderer** and c
 
 [Watch the 27-second edit](/assets/claude-code/flow.mp4) · [Start from Claude Code](/guides/claude-code-architecture-diagram) · [Try an AWS project](/guides/agent-isometric-cloud-architecture)
 
+Editing a connection? [Switch reporting reads to a replica](./open-source-architecture-diagram-tools.md#move-just-the-reporting-query) and compare the other two paths in both saved projects.
+
 **To edit your own file**, run `isotopo studio input.yaml` with the installed CLI. Studio saves to that file, so make a copy first if you want to keep the original. Running `isotopo studio` opens `architecture.yaml` in the current directory and creates a starter if it is missing. Stop the server with Ctrl+C.
 
 `isotopo serve` also opens Studio. Use `ISOTOPO_PORT=9000 isotopo serve input.yaml` to choose another port. An exported HTML preview has no local file connection.

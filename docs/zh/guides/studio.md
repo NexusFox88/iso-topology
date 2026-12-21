@@ -16,6 +16,8 @@ npx --yes --package=@nexusfox88/iso-topology@latest isotopo studio start.isotopo
 
 [看 27 秒操作视频](/assets/claude-code/flow.mp4) · [从 Claude Code 开始](/zh/guides/claude-code-architecture-diagram) · [换成 AWS 示例](/zh/guides/agent-isometric-cloud-architecture)
 
+想改一条连线？[把报表从主库切到只读副本](./open-source-architecture-diagram-tools.md#只改报表查询这条线)，对比两个项目里其他箭头的位置。
+
 **打开自己的图**时，已安装 CLI 的用户可以运行 `isotopo studio input.yaml`。Studio 会自动写回打开的文件，想保留原版请先复制一份。运行 `isotopo studio` 会打开当前目录的 `architecture.yaml`，文件不存在时会创建示例。按 Ctrl+C 停止本地服务。
 
 YAML 支持画布操作。普通 JSON 和 D2 文件可在源码面板编辑和预览，部分画布操作受限。

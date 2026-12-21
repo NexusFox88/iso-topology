@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "format": "yaml",
+  "source": "# Reporting can tolerate stale data. Order writes always go to the primary.\ncanvas: { background: '#111224', padding: 40 }\ntheme:\n  text: { family: Source Sans Pro, size: 24, weight: '600', color: '#F4F2FF' }\nnodes:\n  scene:\n    shape: composite\n    parts:\n    - id: orders\n      label: Orders\n      shape: rectangle\n      offset: { wx: -435, wy: -65, wz: 0 }\n      geom: { w: 190, d: 130, h: 36 }\n      style:\n        palette: { top: '#504698', left: '#302969', right: '#393079' }\n        stroke: { color: '#AD9CFB', width: 2 }\n        text: { family: Source Sans Pro, size: 35, color: '#FFFFFF', weight: '600', orient: iso }\n        effects: { cornerRadius: 0 }\n    - id: reports\n      label: Reports\n      shape: rectangle\n      offset: { wx: -95, wy: 325, wz: 0 }\n      geom: { w: 190, d: 130, h: 36 }\n      style:\n        palette: { top: '#DFFF81', left: '#95AF53', right: '#6B873F' }\n        stroke: { color: '#DEFF87', width: 2 }\n        text: { family: Source Sans Pro, size: 35, color: '#1B2A16', weight: '600', orient: iso }\n        effects: { cornerRadius: 0 }\n    - id: primary\n      label: Primary\n      shape: rectangle\n      offset: { wx: -95, wy: -65, wz: 0 }\n      geom: { w: 190, d: 130, h: 36 }\n      style:\n        palette: { top: '#504698', left: '#302969', right: '#393079' }\n        stroke: { color: '#AD9CFB', width: 2 }\n        text: { family: Source Sans Pro, size: 35, color: '#FFFFFF', weight: '600', orient: iso }\n    - id: replica\n      label: Replica\n      shape: rectangle\n      offset: { wx: 315, wy: -65, wz: 0 }\n      geom: { w: 190, d: 130, h: 36 }\n      style:\n        palette: { top: '#504698', left: '#302969', right: '#393079' }\n        stroke: { color: '#AD9CFB', width: 2 }\n        text: { family: Source Sans Pro, size: 35, color: '#FFFFFF', weight: '600', orient: iso }\n    connectors:\n    - { from: orders.port-right, to: primary.port-left, routing: orthogonal, arrow: triangle, stroke: { color: '#B4A5FF', width: 4 } }\n    - { from: primary.port-right, to: replica.port-left, routing: orthogonal, arrow: triangle, stroke: { color: '#B4A5FF', width: 4 } }\n    - { from: reports.port-right, to: replica.port-front, waypoints: [{wx: 392, wy: 372}], routing: orthogonal, arrow: triangle, stroke: { color: '#DFFF81', width: 5 } }\n",
+  "layout_state": {
+    "presentation": "compact",
+    "purpose": "overview",
+    "display_width": 960,
+    "version": 1,
+    "positions": {
+      "orders": {
+        "x": -435,
+        "y": -65,
+        "z": 0,
+        "w": 190,
+        "d": 130,
+        "h": 36
+      },
+      "primary": {
+        "x": -95,
+        "y": -65,
+        "z": 0,
+        "w": 190,
+        "d": 130,
+        "h": 36
+      },
+      "replica": {
+        "x": 315,
+        "y": -65,
+        "z": 0,
+        "w": 190,
+        "d": 130,
+        "h": 36
+      },
+      "reports": {
+        "x": -95,
+        "y": 325,
+        "z": 0,
+        "w": 190,
+        "d": 130,
+        "h": 36
+      }
+    }
+  }
+}

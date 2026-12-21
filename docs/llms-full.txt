@@ -5557,6 +5557,8 @@ If Zone A goes offline, follow the load balancer’s other branch. Zone B has it
 npx --yes --package=@nexusfox88/iso-topology@latest isotopo studio aws-two-az.yaml
 ```
 
+Prefer to sketch the services in a browser first? [Compare three isometric editing workflows](./open-source-architecture-diagram-tools.md).
+
 ---
 
 ## How to create and revise an architecture diagram with an AI agent
@@ -6791,18 +6793,50 @@ For private team use, keep the source and exports in the storage location chosen
 
 ---
 
-## Open-source architecture diagram tools: choose a workflow
+## Choosing an open-source architecture diagram tool
 Source: https://iso-topology.beauty/guides/open-source-architecture-diagram-tools
 
-Choose a tool for editable cloud diagrams, Terraform views, agent-and-canvas editing, or isometric illustrations. Try a saved-project edit before adopting it.
+Compare Axoview, FossFLOW and iso-topology for isometric diagrams. Try a one-connection edit, reopen the file and review what changed in Git.
 
-Start with the file your team needs after the picture is finished. A Terraform-derived deployment view, a canvas you can rearrange, and an isometric illustration have different editing needs.
+A teammate asks, “Can we run reports against the replica?” The diagram already shows both databases. You need to move one arrow and leave the write path alone.
 
-For an editable isometric cloud diagram, try iso-topology. For diagrams derived from Terraform, evaluate TerraVision. For a shared canvas with agent tools, look at OpenFlowKit or draw.io with drawio-skill. The table below explains what you would keep and how you would make the next change.
+## Which isometric editor fits your team?
 
-This guide is written by the iso-topology maintainers. Linked product documentation was checked on December 7, 2026; the worked example below was run with iso-topology. [中文](../zh/guides/open-source-architecture-diagram-tools.md).
+- **I want to sketch a cloud system in a browser.** [Axoview](https://axoview.app/) lets you switch one diagram between isometric and flat views. Try its AWS, Azure, Google Cloud or Kubernetes icons. For a handoff, check the [project ZIP and compact format](https://github.com/molikas/axoview) with a teammate.
+- **I want a canvas I can use offline.** [FossFLOW](https://www.it-connect.fr/tuto-fossflow-diagrammes-isometriques-3d/) is a browser editor with drag-and-drop placement. Several forks exist. Check JSON export and import on the [build you choose](https://github.com/LuxWise/fossflow) before sharing a file.
+- **I want my coding agent to make the edit in a pull request.** With iso-topology, keep the source in Git, use the [CLI](./cli-quickstart.mdx) or [MCP](../agent/MCP.md) for the edit, and open the saved project in [local Studio](./studio.md) to adjust it by hand.
 
-## Start with the work, then choose the tool
+We maintain iso-topology. We checked the linked descriptions for Axoview and FossFLOW on December 21, 2026. The files and replay checks below are for iso-topology. [中文](../zh/guides/open-source-architecture-diagram-tools.md)
+
+## Move just the reporting query
+
+In this example, reports can tolerate replication lag. The Orders service still writes to Primary, and Primary still replicates to Replica. Follow the green line from Reports.
+
+| Reads from Primary | Reads from Replica |
+|---|---|
+| ![Reports reads from Primary, which also receives order writes](/assets/read-routing/primary.png) | ![Reports reads from Replica while order writes still reach Primary](/assets/read-routing/replica.png) |
+| [Starting project](/assets/read-routing/primary.isotopo.json) · [YAML](/assets/read-routing/primary.yaml) | [Revised project](/assets/read-routing/replica.isotopo.json) · [YAML](/assets/read-routing/replica.yaml) |
+
+Download the starting project to an empty folder. With Node.js 20+ and npm, run this there to inspect the drawing.
+
+```bash
+npx --yes --package=@nexusfox88/iso-topology@latest isotopo studio primary.isotopo.json
+```
+
+Close Studio before handing off the file. Paste this into your coding agent in the same folder.
+
+```text
+Use iso-topology. If needed, follow https://iso-topology.beauty/getting-started/01-install
+Open primary.isotopo.json and save a copy as replica.isotopo.json.
+Move the Reports read from Primary to Replica. Keep all four nodes in place.
+Keep the order write and replication arrows unchanged. Route the new read
+below the nodes with one bend. Reopen the copy and export its SVG.
+Show me the source diff and tell me if anything else moved.
+```
+
+In the downloadable result, one YAML line changes the two ports and adds the bend. The [replay check](https://github.com/NexusFox88/iso-topology/blob/main/tools/check_editable_comparison_projects.py) compares all four positions, the paths of both unchanged arrows and each SVG before and after reopening. This example uses explicit coordinates. For automatic layouts, [keep the layout state with the source](./preserve-diagram-layout.md).
+
+## Other starting points
 
 | Your task | Candidate and editing workflow | What to keep and test |
 |---|---|---|
@@ -6829,25 +6863,13 @@ If the presentation needs freely rotating viewpoints or animated 3D scenes, [iCr
 
 For a dense dependency map, try a flat view as well. Read the arrows and labels at the size they will occupy in the final document. The [Mermaid and isometric examples](/articles/mermaid-to-isometric-architecture-diagrams) keep components, relationships and colors comparable across both views.
 
-## Evaluate the next edit, not only the first screenshot
+## What if the edit adds a service?
 
-Use one small change to test your shortlist:
-
-1. Draw Client → API → Worker, with API and Worker connected to a database. Save the editable file.
-2. Rename Worker to Jobs using the editing method your team will use day to day.
-3. Give that saved revision to the agent. Ask it to insert a queue between API and Jobs, keeping unrelated nodes and connections.
-4. Reopen the result. Check the rename, the two new connections and any manual placement you wanted to retain.
-5. Export at the intended reading size, inspect the arrows, and reproduce the output from the saved files.
-
-The [AWS walkthrough](/guides/agent-isometric-cloud-architecture) provides both project revisions, the exact source diff and the steps for trying this in iso-topology. In our Studio handoff check, the manual rename survived the CLI queue insertion, and Studio reopened the revised project with seven nodes and seven connections. The downloadable comparison keeps the Worker label in both pictures so the queue is the visible change.
-
-Record setup effort, changes to unrelated content, editing friction and export dependencies. The [maintainer-run comparison](../agent/evaluation.md) preserves separate iso-topology, Mermaid and D2 tasks, versions and artifacts; it is a useful starting point for your own trial.
+Try the [AWS walkthrough](/guides/agent-isometric-cloud-architecture). Rename the worker, then insert SQS and check that your label survives. The example leaves room for the queue. For a smaller system, [add a queue to a background job](/articles/edit-architecture-diagrams-with-ai). The [maintainer evaluation](../agent/evaluation.md) includes separate runs with Mermaid, D2 and iso-topology.
 
 ## When the starting point is code or infrastructure
 
 If you need the drawing to reflect a repository, decide which files establish each component and connection. A tool's Terraform parser and an agent reading Terraform to author a diagram are different workflows. iso-topology's [code-to-diagram guide](./architecture-diagrams-from-code.md) uses the latter: the agent reads the evidence and authors the diagram source. Rechecking that evidence is part of the next architecture change.
-
-For the isometric example above, start with the [AWS agent request and installation steps](/guides/agent-isometric-cloud-architecture). To try the editing workflow with a smaller application, use [the queue example](/articles/edit-architecture-diagrams-with-ai). Both leave you with a project you can keep modifying.
 
 ---
 
@@ -7772,6 +7794,8 @@ Open the local URL printed in the terminal. Select the yellow **Renderer** and c
 ![Studio with the label printer on the left and the inspector on the right](/assets/claude-code/studio.png)
 
 [Watch the 27-second edit](/assets/claude-code/flow.mp4) · [Start from Claude Code](/guides/claude-code-architecture-diagram) · [Try an AWS project](/guides/agent-isometric-cloud-architecture)
+
+Editing a connection? [Switch reporting reads to a replica](./open-source-architecture-diagram-tools.md#move-just-the-reporting-query) and compare the other two paths in both saved projects.
 
 **To edit your own file**, run `isotopo studio input.yaml` with the installed CLI. Studio saves to that file, so make a copy first if you want to keep the original. Running `isotopo studio` opens `architecture.yaml` in the current directory and creates a starter if it is missing. Stop the server with Ctrl+C.
 
@@ -12645,6 +12669,8 @@ isotopo design after.isotopo.json out/aws
 npx --yes --package=@nexusfox88/iso-topology@latest isotopo studio aws-two-az.yaml
 ```
 
+如果你想先在浏览器里拖拽云组件，再决定是否用 Agent 维护图源，可以[比较三种等距图编辑方式](./open-source-architecture-diagram-tools.md)。
+
 ---
 
 ## 从代码生成架构图：先找依据，再建立可编辑模型
@@ -13406,18 +13432,49 @@ isotopo render architecture.yaml ./out
 
 ---
 
-## 有哪些开源架构图工具？按工作流选择
+## 怎么选开源架构图工具
 Source: https://iso-topology.beauty/zh/guides/open-source-architecture-diagram-tools
 
-按可编辑云架构图、Terraform 视图、Agent 与画布协作、等距插图选择工具，用一次保存后的修改检验是否适合团队。
+用一次报表查询改道，比较 Axoview、FossFLOW 和 iso-topology 的编辑方式。下载前后两个项目，在 Git 里查看改动。
 
-先想清楚图画完后，团队要继续维护什么文件。从 Terraform 生成的部署视图、可以随手调整的画布，以及用于设计文档的等距插图，后续修改的方式各不相同。
+同事问，报表能不能改查只读副本？主库和副本都已经在图上了。你只想改一条箭头，订单写入路径得留在原位。
 
-想让 Agent 画可继续编辑的等距云架构图，可以试 iso-topology；要从 Terraform 出图，可以评估 TerraVision；希望在画布里与 Agent 一起修改，可以看 OpenFlowKit，或 draw.io 搭配 drawio-skill。下面按实际任务说明怎么选、该保留什么，以及如何验证下一次修改。
+## 画立体架构图，选哪个编辑器？
 
-本文由 iso-topology 维护者编写，所链接的产品文档于 2026 年 12 月 7 日核对；下方实际案例使用 iso-topology 跑通。[English](../../guides/open-source-architecture-diagram-tools.md)。
+- **想打开浏览器就开始画云架构。** [Axoview](https://axoview.app/) 可以把同一张图切换为等距视图或平面视图，内置 AWS、Azure、Google Cloud 和 Kubernetes 图标。交接前可以和同事试一下[项目压缩包和紧凑格式](https://github.com/molikas/axoview)。
+- **想离线拖拽排版。** [FossFLOW](https://developer.aliyun.com/article/1709735) 支持在浏览器里拖放组件。它有多个分支，团队最好用[选定的版本](https://github.com/LuxWise/fossflow)试一次 JSON 导出和重新导入。
+- **想让 Agent 改图，在代码评审里看差异。** 用 iso-topology 把图源放进 Git，让 Agent 通过 [CLI](./cli-quickstart.mdx) 或 [MCP](../../agent/MCP.md) 修改。需要微调时，用[本地 Studio](./studio.md) 打开同一个项目。
 
-## 按实际任务选工具
+本文由 iso-topology 维护者编写。我们在 2026 年 12 月 21 日核对了 Axoview 和 FossFLOW 的公开资料。下面的项目和重开验证均使用 iso-topology。[English](../../guides/open-source-architecture-diagram-tools.md)
+
+## 只改报表查询这条线
+
+假设报表可以接受复制延迟。订单仍写入主库，主库仍向副本复制数据。沿着从 Reports 出发的绿色箭头看，两张图的差别就很清楚。
+
+| 原来查主库 | 现在查副本 |
+|---|---|
+| ![报表读取主库，订单也写入主库](/assets/read-routing/primary.png) | ![报表改读副本，订单继续写入主库](/assets/read-routing/replica.png) |
+| [起始项目](/assets/read-routing/primary.isotopo.json) · [图源](/assets/read-routing/primary.yaml) | [修改后项目](/assets/read-routing/replica.isotopo.json) · [图源](/assets/read-routing/replica.yaml) |
+
+把起始项目下载到空目录。装好 Node.js 20+ 和 npm 后，在这个目录运行下面的命令查看原图。
+
+```bash
+npx --yes --package=@nexusfox88/iso-topology@latest isotopo studio primary.isotopo.json
+```
+
+关闭 Studio，把下面这段话发给同一目录下的 Coding Agent。
+
+```text
+用 iso-topology 编辑架构图，尚未安装时参考 https://iso-topology.beauty/zh/getting-started/01-install
+打开 primary.isotopo.json，另存为 replica.isotopo.json。
+把 Reports 的查询从 Primary 改到 Replica，四个节点都留在原位。
+保留订单写入和主从复制两条线。新查询线从节点下方走，只拐一次弯。
+重新打开副本并导出 SVG。给我看图源差异，说明还有哪些东西移动了。
+```
+
+下载示例里的两份 YAML 只差一行，改了连线两端的端口，加了一个拐点。[验证脚本](https://github.com/NexusFox88/iso-topology/blob/main/tools/check_editable_comparison_projects.py)会比对四个节点的位置、两条未修改连线的路径，以及每个项目重开前后的 SVG。这个示例在图源里写明了坐标。使用自动布局时，记得[把布局状态和图源一起保存](../../guides/preserve-diagram-layout.md)。
+
+## 从已有文件和团队习惯出发
 
 | 你要完成的任务 | 候选工具与编辑方式 | 试用时保留什么、检查什么 |
 |---|---|---|
@@ -13444,25 +13501,13 @@ iso-topology 输出固定的等距或俯视投影。Studio 用于修改图中的
 
 依赖关系密集时，也试试平面视图。在文档实际展示尺寸下检查箭头和文字。[Mermaid 与等距图示例（英文）](/articles/mermaid-to-isometric-architecture-diagrams)保持两边组件、关系和配色可比，便于判断哪种呈现更适合读者。
 
-## 用一次“继续修改”测试选型
+## 多加一个服务会怎样？
 
-用同一个小任务测试候选工具，更容易看出日常维护的成本：
-
-1. 画出 Client → API → Worker，让 API 和 Worker 连接数据库，保存可编辑文件。
-2. 用团队日常准备采用的编辑方式，把 Worker 改名为 Jobs。
-3. 将保存后的版本交给 Agent，要求在 API 和 Jobs 之间加入队列，保留无关节点和连线。
-4. 重新打开结果，检查改名、两条新连接，以及希望保留的手动布局。
-5. 按文档展示尺寸导出并检查箭头，再从保存的文件重现结果。
-
-[AWS 教程](/zh/guides/agent-isometric-cloud-architecture)提供修改前后项目、完整源码差异和操作步骤。我们在 Studio 中手动改名，再由 CLI 加入队列；改名被保留，重开后有七个节点、七条连线。下载的对比图两边都保留 Worker 标签，便于只观察增加队列这一项变化。
-
-记录安装成本、无关内容是否改变、修改是否顺手，以及导出依赖。[维护者评测](../../agent/evaluation.md)另行保留了 iso-topology、Mermaid、D2 的具体任务、版本与产物，可以据此设计自己的试用。
+试试 [AWS 教程](/zh/guides/agent-isometric-cloud-architecture)。给 Worker 改名，再插入 SQS，检查改过的名字有没有留下来。图里提前给队列留了空位。也可以试试更小的[后台任务加队列示例](/zh/articles/edit-architecture-diagrams-with-ai)。[维护者评测](../../agent/evaluation.md)记录了 Mermaid、D2 和 iso-topology 各自的测试过程。
 
 ## 如果起点是代码或基础设施配置
 
 想让图反映实际仓库，先确定每个组件和连接分别由哪些文件证明。工具原生解析 Terraform，与 Agent 阅读 Terraform 后编写图源，是两种不同的流程。iso-topology 的[从代码生成架构图指南](./architecture-diagrams-from-code.md)采用后者：Agent 读取依据，再编写图源；架构再次变化时，也要重新核对这些依据。
-
-想试上面的等距图，从 [AWS 教程的 Agent 请求和安装步骤](/zh/guides/agent-isometric-cloud-architecture)开始。想先试一个更小的编辑任务，可以用[增加队列示例](/zh/articles/edit-architecture-diagrams-with-ai)。两者都会留下可继续修改的项目文件。
 
 ---
 
@@ -13482,6 +13527,8 @@ npx --yes --package=@nexusfox88/iso-topology@latest isotopo studio start.isotopo
 ![Studio 中选中黄色的 Renderer 之前的运单项目，左侧是画布，右侧是检查器](/assets/claude-code/studio.png)
 
 [看 27 秒操作视频](/assets/claude-code/flow.mp4) · [从 Claude Code 开始](/zh/guides/claude-code-architecture-diagram) · [换成 AWS 示例](/zh/guides/agent-isometric-cloud-architecture)
+
+想改一条连线？[把报表从主库切到只读副本](./open-source-architecture-diagram-tools.md#只改报表查询这条线)，对比两个项目里其他箭头的位置。
 
 **打开自己的图**时，已安装 CLI 的用户可以运行 `isotopo studio input.yaml`。Studio 会自动写回打开的文件，想保留原版请先复制一份。运行 `isotopo studio` 会打开当前目录的 `architecture.yaml`，文件不存在时会创建示例。按 Ctrl+C 停止本地服务。
 

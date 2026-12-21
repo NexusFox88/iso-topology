@@ -1,0 +1,50 @@
+# Reporting can tolerate stale data. Order writes always go to the primary.
+canvas: { background: '#111224', padding: 40 }
+theme:
+  text: { family: Source Sans Pro, size: 24, weight: '600', color: '#F4F2FF' }
+nodes:
+  scene:
+    shape: composite
+    parts:
+    - id: orders
+      label: Orders
+      shape: rectangle
+      offset: { wx: -435, wy: -65, wz: 0 }
+      geom: { w: 190, d: 130, h: 36 }
+      style:
+        palette: { top: '#504698', left: '#302969', right: '#393079' }
+        stroke: { color: '#AD9CFB', width: 2 }
+        text: { family: Source Sans Pro, size: 35, color: '#FFFFFF', weight: '600', orient: iso }
+        effects: { cornerRadius: 0 }
+    - id: reports
+      label: Reports
+      shape: rectangle
+      offset: { wx: -95, wy: 325, wz: 0 }
+      geom: { w: 190, d: 130, h: 36 }
+      style:
+        palette: { top: '#DFFF81', left: '#95AF53', right: '#6B873F' }
+        stroke: { color: '#DEFF87', width: 2 }
+        text: { family: Source Sans Pro, size: 35, color: '#1B2A16', weight: '600', orient: iso }
+        effects: { cornerRadius: 0 }
+    - id: primary
+      label: Primary
+      shape: rectangle
+      offset: { wx: -95, wy: -65, wz: 0 }
+      geom: { w: 190, d: 130, h: 36 }
+      style:
+        palette: { top: '#504698', left: '#302969', right: '#393079' }
+        stroke: { color: '#AD9CFB', width: 2 }
+        text: { family: Source Sans Pro, size: 35, color: '#FFFFFF', weight: '600', orient: iso }
+    - id: replica
+      label: Replica
+      shape: rectangle
+      offset: { wx: 315, wy: -65, wz: 0 }
+      geom: { w: 190, d: 130, h: 36 }
+      style:
+        palette: { top: '#504698', left: '#302969', right: '#393079' }
+        stroke: { color: '#AD9CFB', width: 2 }
+        text: { family: Source Sans Pro, size: 35, color: '#FFFFFF', weight: '600', orient: iso }
+    connectors:
+    - { from: orders.port-right, to: primary.port-left, routing: orthogonal, arrow: triangle, stroke: { color: '#B4A5FF', width: 4 } }
+    - { from: primary.port-right, to: replica.port-left, routing: orthogonal, arrow: triangle, stroke: { color: '#B4A5FF', width: 4 } }
+    - { from: reports.port-back, to: primary.port-front, routing: orthogonal, arrow: triangle, stroke: { color: '#DFFF81', width: 5 } }

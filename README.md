@@ -24,9 +24,9 @@
 
 <p align="center"><sub>Document ingestion + live retrieval · An authored example with an editorial frame<br><a href="docs/assets/articles/mermaid-isometric/02-rag.svg">View rendered SVG</a> · <a href="docs/assets/articles/mermaid-isometric/02-rag.yaml">Explore the source</a></sub></p>
 
-**iso-topology is an open-source diagramming tool built for agentic workflows: create, inspect and continuously edit 2.5D isometric architecture diagrams through a local CLI, MCP server and Studio editor.** Turn a system description into a diagram for your README, a design review or a teammate's first day. Keep the source and layout in an editable project, ready for the next change.
+**iso-topology is an open-source editor for isometric architecture diagrams.** Your coding agent can draw services and data flows through the CLI or MCP. Drag a node or reroute a connection in local Studio. Publish the SVG and keep the editable project in Git for the next change.
 
-Your agent authors the diagram. The local engine renders it. You can refine it through conversation or open Studio to adjust it yourself.
+[Move reporting reads to a replica](https://iso-topology.beauty/guides/open-source-architecture-diagram-tools#move-just-the-reporting-query) · [Draw ECS and SQS with AWS icons](https://iso-topology.beauty/guides/agent-isometric-cloud-architecture) · [Watch Claude Code trace a Python app](https://iso-topology.beauty/guides/claude-code-architecture-diagram)
 
 <a id="let-your-agent-install-and-draw"></a>
 

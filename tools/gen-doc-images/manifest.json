@@ -227,6 +227,22 @@
       ]
     },
     {
+      "source": "docs/assets/read-routing/primary.yaml",
+      "design": true,
+      "svg": "docs/assets/read-routing/primary.svg",
+      "png": [
+        "docs/assets/read-routing/primary.png"
+      ]
+    },
+    {
+      "source": "docs/assets/read-routing/replica.yaml",
+      "design": true,
+      "svg": "docs/assets/read-routing/replica.svg",
+      "png": [
+        "docs/assets/read-routing/replica.png"
+      ]
+    },
+    {
       "source": "docs/assets/proposal-sync.yaml",
       "svg": "docs/assets/proposal-sync.svg",
       "png": [

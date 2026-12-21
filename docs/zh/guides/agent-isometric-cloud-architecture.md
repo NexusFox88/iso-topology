@@ -99,3 +99,5 @@ isotopo design after.isotopo.json out/aws
 ```bash
 npx --yes --package=@nexusfox88/iso-topology@latest isotopo studio aws-two-az.yaml
 ```
+
+如果你想先在浏览器里拖拽云组件，再决定是否用 Agent 维护图源，可以[比较三种等距图编辑方式](./open-source-architecture-diagram-tools.md)。

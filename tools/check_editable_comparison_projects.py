@@ -4,12 +4,58 @@ import argparse
 import json
 import subprocess
 import tempfile
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCES = ROOT / 'docs/assets/articles/mermaid-isometric'
 DEST = ROOT / 'docs/assets/editable-comparisons'
 CASES = ('01-service', '02-rag', '03-duckdb')
+
+
+def check_read_routing(binary, temp, write):
+    """Re-route one read from an existing project and compare both published revisions."""
+    assets = ROOT / 'docs/assets/read-routing'
+    original = (assets / 'primary.yaml').read_text()
+    revised = (assets / 'replica.yaml').read_text()
+    assert original.replace('reports.port-back, to: primary.port-front',
+                            'reports.port-right, to: replica.port-front, waypoints: [{wx: 392, wy: 372}]') == revised
+    positions = None
+    unchanged = None
+    for name in ('primary', 'replica'):
+        source = assets / 'primary.yaml'
+        if name == 'replica':
+            project = json.loads((assets / 'primary.isotopo.json').read_text())
+            project['source'] = revised
+            source = temp / 'edited.isotopo.json'
+            source.write_text(json.dumps(project))
+        out = temp / name
+        subprocess.run([str(binary), 'design', str(source), str(out)], check=True)
+        project = (out / 'project.isotopo.json').read_bytes()
+        target = assets / f'{name}.isotopo.json'
+        if write:
+            target.write_bytes(project)
+        assert target.read_bytes() == project, f'Regenerate project: {target}'
+        state = json.loads(project)
+        assert state['source'] == (assets / f'{name}.yaml').read_text()
+        current = state['layout_state']['positions']
+        assert set(current) == {'orders', 'primary', 'replica', 'reports'}
+        assert positions is None or current == positions, 'Read routing moved a node'
+        positions = current
+        assert not json.loads((out / 'report.json').read_text())['defects']
+        svg = (out / 'topology.svg').read_bytes()
+        assert svg == (assets / f'{name}.svg').read_bytes()
+        routes = {(e.get('data-from'), e.get('data-to')): e.get('d')
+                  for e in ET.fromstring(svg).iter() if 'data-connector' in e.attrib}
+        assert len(routes) == 3
+        read = routes.pop(('reports', name))
+        assert read.count('L') == (1 if name == 'primary' else 2), 'Unexpected read detour'
+        assert set(routes) == {('orders', 'primary'), ('primary', 'replica')}
+        assert unchanged is None or routes == unchanged, 'Write or replication path changed'
+        unchanged = routes
+        replay = temp / f'{name}-reopened'
+        subprocess.run([str(binary), 'design', str(target), str(replay)], check=True)
+        assert (replay / 'topology.svg').read_bytes() == svg, 'Reopen mismatch'
 
 
 def main():
@@ -20,6 +66,7 @@ def main():
         temp = Path(directory)
         binary = temp / 'isotopo'
         subprocess.run(['go', 'build', '-o', str(binary), './cmd/isotopo'], cwd=ROOT, check=True)
+        check_read_routing(binary, temp, args.write)
         for case in CASES:
             first = temp / case
             subprocess.run([str(binary), 'design', str(SOURCES / f'{case}.yaml'), str(first)], check=True)
@@ -50,7 +97,7 @@ def main():
                 reopened = temp / 'after-reopened'
                 subprocess.run([str(binary), 'design', str(after / 'project.isotopo.json'), str(reopened)], check=True)
                 assert (after / 'topology.svg').read_bytes() == (reopened / 'topology.svg').read_bytes(), 'Reopen mismatch'
-    print('Three editable projects match reviewed SVGs; rename preserves source and positions, refreshes SVG, and reopens exactly.')
+    print('Five projects match reviewed SVGs. Rename and read routing preserve positions and reopen exactly.')
 
 
 if __name__ == '__main__':
