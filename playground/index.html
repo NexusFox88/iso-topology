@@ -12,15 +12,20 @@
 <header><a class="brand" href="./" aria-label="iso-topology playground"><svg class="brand-mark" width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="m3 9 11-6 11 6-11 6Z" fill="#79cbb8"/><path d="M3 9v13l11 7V15Z" fill="#0f766e"/><path d="M14 15v14l11-7V9Z" fill="#254b45"/></svg> iso-topology <span class="edition">PLAYGROUND</span></a><nav><a href="https://iso-topology.beauty/agent/evaluation">The evidence</a><a href="https://github.com/NexusFox88/iso-topology">GitHub ↗</a></nav></header>
 <main>
 <section class="intro"><div><p class="eyebrow">BROWSER PLAYGROUND</p><h1 id="task-title">Edit an architecture diagram.</h1><p id="task-description" class="lede">Edit the diagram. Keep the source. Continue in your own project.</p></div><a class="next" href="https://iso-topology.beauty/getting-started/00-onboarding?utm_source=playground&amp;utm_medium=product&amp;utm_campaign=phase3">Continue with your agent <span>↗</span></a></section>
-<div class="templates" role="group" aria-label="Starting diagrams"><span>START WITH</span><button data-template="service" aria-pressed="true">Go service</button><button data-template="cache" aria-pressed="false">Service + cache</button><button data-template="rag" aria-pressed="false">RAG pipeline</button><button data-template="mcp" aria-pressed="false">MCP tools</button><span class="privacy">No account. Source stays in this tab.</span></div>
+<div class="templates" role="group" aria-label="Starting diagrams"><span>START WITH</span><button data-template="service" aria-pressed="true">Go service</button><button data-template="cache" aria-pressed="false">Service + cache</button><button data-template="rag" aria-pressed="false">RAG pipeline</button><button data-template="mcp" aria-pressed="false">MCP tools</button><a href="?example=replica" data-exercise="replica">Read replica</a><a href="?example=aws" data-exercise="aws">AWS · ECS</a><span class="privacy">No account. Source stays in this tab.</span></div>
 <section id="readme-task" class="task-guide" aria-labelledby="task-heading" hidden>
 <div><p class="eyebrow">YOUR FIRST README DIAGRAM</p><h2 id="task-heading">Three steps. One diagram to keep.</h2></div>
 <ol><li id="step-edit"><span>01</span><div><strong>Make it yours</strong><p>Rename API below, then apply the label.</p></div></li><li id="step-export"><span>02</span><div><strong>Export the current version</strong><p>Download the SVG and keep its YAML source.</p></div></li><li><span>03</span><div><strong>Put it in your README</strong><p>Save both files in docs/, then copy the Markdown below.</p></div></li></ol>
 </section>
 <section class="workspace" aria-label="Diagram editor">
-<aside class="inspector"><div class="panel-heading"><h2>Components</h2><span>EDIT</span></div><p class="hint">Try renaming API to Public API.</p>
+<aside class="inspector"><div class="panel-heading"><h2>Components</h2><span>EDIT</span></div><p class="hint" id="example-hint">Try renaming API to Public API.</p>
+<button type="button" class="primary" id="switch-read" hidden disabled>Read from Replica</button>
 <label for="node">Component</label><select id="node" disabled></select>
 <form id="rename"><label for="label">Label</label><input id="label" maxlength="100" autocomplete="off" disabled><button id="apply" class="primary" disabled>Apply label</button></form>
+<div class="exercise-exports" hidden>
+<p id="exercise-saved" role="status"></p>
+</div>
+<button type="button" id="more-tools" hidden aria-expanded="false">More controls ↓</button>
 <details class="node-appearance" id="appearance-panel"><summary>Node appearance <span>Optional</span></summary>
 <p class="hint">Describe a custom shape to your Agent, then open its design here.</p><p id="appearance-current">Basic shape</p>
 <label for="appearance-brief">Desired appearance</label><textarea id="appearance-brief" rows="3" maxlength="4096" placeholder="A low inference chassis with two compute trays and a shared memory bridge." disabled></textarea>

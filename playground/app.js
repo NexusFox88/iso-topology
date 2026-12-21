@@ -1,15 +1,30 @@
 import {generateNodeAppearance,appearanceEdit} from './appearance-client.js';
 import {parseAppearanceDesign,appearanceDesignRequest} from './appearance-design.js';
 import {templates} from './templates.js';
+import {loadExercise, readEdit} from './exercises.js';
 const $=id=>document.getElementById(id),source=$('source');
 const params=new URLSearchParams(location.search),requested=params.get('example');
-const readmeTask=params.get('task')==='readme';
+const readmeTask=params.get('task')==='readme'&&!['aws','replica'].includes(requested);
+let exercise;
+if(!readmeTask){
+ try{
+  exercise=await loadExercise(requested);
+  if(exercise)templates[requested]=exercise;
+ }catch{
+  $('loading').hidden=true;
+  $('status').textContent='Example unavailable. Reload or choose another example.';
+  $('retry').hidden=false;
+  $('retry').onclick=()=>location.reload();
+  for(const button of document.querySelectorAll('[data-template]'))button.onclick=()=>location.assign('?example='+button.dataset.template);
+  throw new Error('Unable to load the selected exercise.');
+ }
+}
 let exportedSVG=null,exportedSource=null,exportedProject=null,initialRevision=null;
 function projectRevision(){return JSON.stringify({source:source.value,layout_state:layoutState});}
 function hasChanges(){return initialRevision===null?source.value!==templates[scene].source:projectRevision()!==initialRevision;}
 function renderedRevision(){return accepted&&accepted.source===source.value&&!$('canvas').classList.contains('stale')?JSON.stringify({source:accepted.source,layout_state:accepted.layout_state}):null;}
 let worker,ready=false,serial=0,revision=0,current=null,scene=Object.hasOwn(templates,requested)?requested:'service',timer,deadline,blobURL,history=[],redoHistory=[],layoutState=null;
-const actions=['node','label','apply','add','delete','from','to','connect','iso','top','reflow','purpose','appearance-brief','appearance-copy','appearance-file','appearance-reset'];
+const actions=['switch-read','node','label','apply','add','delete','from','to','connect','iso','top','reflow','purpose','appearance-brief','appearance-copy','appearance-file','appearance-reset'];
 function lock(){cancelAppearance('The diagram changed. Generate again when the preview is ready.');$('appearance-generate').disabled=true;for(const id of actions)$(id).disabled=true;$('download-svg').disabled=true;$('download-source').disabled=true;$('download-project').disabled=true;$('undo').disabled=true;$('redo').disabled=true;$('canvas').classList.add('stale');$('open-svg').removeAttribute('href');$('open-svg').setAttribute('aria-disabled','true');updateExportProgress();}
 function message(text){$('status').textContent=text;}
 function boot(){
@@ -51,6 +66,12 @@ function renderResult(result,selectID){
  const next=URL.createObjectURL(new Blob([result.svg],{type:'image/svg+xml'}));$('diagram').src=next;if(blobURL)URL.revokeObjectURL(blobURL);blobURL=next;$('open-svg').href=next;$('open-svg').setAttribute('aria-disabled','false');
  $('diagram').hidden=false;$('loading').hidden=true;$('canvas').classList.remove('stale');
  for(const id of actions)$(id).disabled=false;syncAppearance();$('delete').disabled=nodes.length<2;
+ if(scene==='replica'){
+  const edit=readEdit(result.source);
+  const button=$('switch-read');
+  button.disabled=!edit;
+  button.textContent=edit?'Read from '+edit.target:'Read path edited in YAML';
+ }
  $('download-svg').disabled=false;$('download-source').disabled=false;$('download-project').disabled=false;$('undo').disabled=!history.length;$('redo').disabled=!redoHistory.length;
  const notes=(result.issues||[]).map(i=>`${i.severity} · ${i.path}: ${i.message}`);
  const quality=result.report?.readability,display=result.report?.display;
@@ -76,13 +97,60 @@ $('undo').onclick=()=>{const prev=$('canvas').classList.contains('stale')&&accep
 $('redo').onclick=()=>{const next=redoHistory.pop();if(next){history.push({source:source.value,layout_state:layoutState});replace(next.source,{remember:false,state:next.layout_state});}};
 $('purpose').onchange=()=>{history.push({source:source.value,layout_state:layoutState});redoHistory=[];revision++;request(null,{purpose:$('purpose').value,history:true});};
 $('reflow').onclick=()=>{history.push({source:source.value,layout_state:layoutState});redoHistory=[];request(null,{reflow:true,history:true});};
+$('switch-read').onclick=()=>{
+ if(scene!=='replica'||!renderedRevision())return;
+ const edit=readEdit(source.value);
+ if(edit)replace(edit.source,{state:layoutState});
+};
+// Move the existing controls so every download uses the same revision guards.
+const exerciseBar=document.querySelector('.exercise-exports');
+const delivery=document.querySelector('.delivery');
+const slots=[$('undo').parentElement,$('download-svg'),$('download-project'),$('download-source')].map(control=>{
+ const marker=document.createComment('control location');
+ control.before(marker);
+ return {control,marker};
+});
+function placeControls(active){
+ for(const {control,marker} of slots){
+  if(!active)marker.after(control);
+  else if(control.id==='download-source')document.querySelector('.source-heading .exports').append(control);
+  else $('exercise-saved').before(control);
+ }
+ exerciseBar.hidden=!active;
+ delivery.hidden=Boolean(active);
+}
+$('more-tools').onclick=()=>{
+ const expanded=$('more-tools').getAttribute('aria-expanded')==='true';
+ $('more-tools').setAttribute('aria-expanded',String(!expanded));
+ $('more-tools').textContent=expanded?'More controls ↓':'Fewer controls ↑';
+};
+function showExercise(){
+ const active=scene===requested&&exercise;
+ document.body.classList.toggle('exercise',Boolean(active));
+ placeControls(active);
+ $('more-tools').hidden=!active;
+ $('more-tools').setAttribute('aria-expanded','false');
+ $('switch-read').hidden=scene!=='replica';
+ for(const link of document.querySelectorAll('[data-exercise]')){
+  if(link.dataset.exercise===scene)link.setAttribute('aria-current','page');
+  else link.removeAttribute('aria-current');
+ }
+ if(!exercise)return;
+ $('task-title').textContent=active?exercise.title:'Edit an architecture diagram.';
+ $('task-description').textContent=active?exercise.description:'Edit the diagram. Keep the source. Continue in your own project.';
+ $('example-hint').textContent=active?exercise.hint:'Try renaming API to Public API.';
+ const next=document.querySelector('.intro .next');
+ next.href='https://iso-topology.beauty/'+(active?'guides/'+exercise.guide:'guides/studio');
+ next.textContent=active?'Open walkthrough →':'Continue in Studio →';
+}
 $('reset').onclick=()=>{if(!hasChanges()||confirm('Reset to the example? Save a project first to keep both your source and layout.')){initialRevision=null;replace(templates[scene].source);}};
-for(const button of document.querySelectorAll('[data-template]'))button.onclick=()=>{if(hasChanges()&&!confirm('Switch example? Save a project first to keep both your source and layout.'))return;initialRevision=null;scene=button.dataset.template;for(const b of document.querySelectorAll('[data-template]'))b.setAttribute('aria-pressed',String(b===button));$('scene-name').textContent=templates[scene].name;replace(templates[scene].source);};
-$('download-project').onclick=()=>{if(download('architecture.isotopo.json',JSON.stringify({version:1,format:"yaml",source:accepted.source,layout_state:accepted.layout_state},null,2),'application/json')){exportedProject=renderedRevision();$('project-status').textContent='Project download started. Reopen this file to restore source and layout together.';}};
+for(const button of document.querySelectorAll('[data-template]'))button.onclick=()=>{if(hasChanges()&&!confirm('Switch example? Save a project first to keep both your source and layout.'))return;initialRevision=null;scene=button.dataset.template;showExercise();for(const b of document.querySelectorAll('[data-template]'))b.setAttribute('aria-pressed',String(b===button));$('scene-name').textContent=templates[scene].name;replace(templates[scene].source);};
+$('download-project').onclick=()=>{if(download('architecture.isotopo.json',JSON.stringify({version:1,format:"yaml",source:accepted.source,layout_state:accepted.layout_state},null,2),'application/json')){exportedProject=renderedRevision();updateExportProgress();}};
 $('download-source').onclick=()=>{if(download('architecture.yaml',accepted?.source,'text/yaml')){exportedSource=accepted.source;updateExportProgress();}};
 $('download-svg').onclick=()=>{if(download('architecture.svg',accepted?.svg,'image/svg+xml')){exportedSVG=renderedRevision();updateExportProgress();}};
 function updateExportProgress(){
  if(exportedProject)$('project-status').textContent=exportedProject===renderedRevision()?'Project download started. Reopen this file to restore source and layout together.':'Source or layout changed. Save a new project to keep this revision.';
+ $('exercise-saved').textContent=exportedProject&&exportedProject===renderedRevision()?'Project download started. Reopen it with Open file below.':exportedSVG&&exportedSVG===renderedRevision()?'SVG download started.':'';
  const svg=exportedSVG!==null&&exportedSVG===renderedRevision(),yaml=exportedSource===source.value;
  $('export-status').textContent=svg&&yaml?'SVG and YAML downloads started for this version. Keep both files together.':svg?'SVG download started. Save the YAML too, so you can edit this version later.':yaml?'YAML download started. Download the SVG to use it in your README.':exportedSVG!==null||exportedSource!==null?'Your diagram or layout changed. Export both files again to keep them in sync.':'';
  $('step-edit').dataset.complete=String(Boolean(accepted&&accepted.source===source.value&&source.value!==templates[scene].source));
@@ -134,6 +202,6 @@ $('appearance-cancel').onclick=()=>{cancelAppearance('Generation cancelled. Your
 $('appearance-reset').onclick=()=>request({kind:'set-appearance',target:'node',id:$('node').value,fields:{asset:''}});
 
 $('retry').onclick=boot;
-source.value=templates[scene].source;$('scene-name').textContent=templates[scene].name;for(const b of document.querySelectorAll('[data-template]'))b.setAttribute('aria-pressed',String(b.dataset.template===scene));boot();
+showExercise();source.value=templates[scene].source;$('scene-name').textContent=templates[scene].name;for(const b of document.querySelectorAll('[data-template]'))b.setAttribute('aria-pressed',String(b.dataset.template===scene));boot();
 fetch('version.json').then(r=>r.json()).then(v=>{$('version').textContent=`Engine ${v.commit.slice(0,7)} · no model calls`;}).catch(()=>{});
 window.addEventListener('beforeunload',e=>{if(hasChanges()&&projectRevision()!==exportedProject){e.preventDefault();e.returnValue='';}});

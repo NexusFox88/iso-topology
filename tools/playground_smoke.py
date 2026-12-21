@@ -22,13 +22,72 @@ def open_file(page, payload):
     expect(page.locator("#diagram")).not_to_have_attribute("src", previous_preview, timeout=45000)
     expect(page.locator("#apply")).to_be_enabled(timeout=45000)
 
+def download(page, button):
+    with page.expect_download() as event:
+        page.click(button)
+    return Path(event.value.path()).read_bytes()
+
+
+def routes(svg):
+    return {(e.get("data-from"), e.get("data-to")): e.get("d")
+            for e in ET.fromstring(svg).iter() if "data-connector" in e.attrib}
+
+
+def check_exercise(browser, base, example, width):
+    page = browser.new_page(viewport={"width": width, "height": 850})
+    query = dict(parse_qsl(base.query))
+    query.pop("task", None)
+    query["example"] = example
+    page.goto(urlunsplit(base._replace(query=urlencode(query))), wait_until="domcontentloaded")
+    expect(page.locator("#download-svg")).to_be_enabled(timeout=90000)
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    before = json.loads(download(page, "#download-project"))
+    original = routes(download(page, "#download-svg"))
+    if example == "replica":
+        expect(page.locator("#switch-read")).to_have_text("Read from Replica")
+        page.click("#switch-read")
+    else:
+        expect(page.locator("#label")).to_have_value("API / ECS")
+        page.fill("#label", "Orders")
+        page.click("#apply")
+    expect(page.locator("#undo")).to_be_enabled(timeout=45000)
+    data = download(page, "#download-project")
+    after = json.loads(data)
+    svg = download(page, "#download-svg")
+    assert after["layout_state"]["positions"] == before["layout_state"]["positions"]
+    edited = routes(svg)
+    if example == "replica":
+        assert len(edited) == len(original) == 3
+        assert edited.pop(("reports", "replica")).count("L") == 2
+        original.pop(("reports", "primary"))
+        assert edited == original
+    else:
+        assert "Orders" in svg_text(svg)
+        assert original == edited
+        icons = lambda src: re.findall(r'data:image/svg[+]xml;base64,[a-zA-Z0-9+/=]+', src)
+        assert len(icons(after["source"])) == 5
+        assert icons(before["source"]) == icons(after["source"])
+    page.click("#undo")
+    expect(page.locator("#redo")).to_be_enabled(timeout=45000)
+    assert page.input_value("#source") == before["source"]
+    page.click("#redo")
+    expect(page.locator("#undo")).to_be_enabled(timeout=45000)
+    assert page.input_value("#source") == after["source"]
+    page.fill("#source", "nodes: [")
+    expect(page.locator("#download-svg")).to_be_disabled()
+    expect(page.locator("#download-project")).to_be_disabled()
+    open_file(page, {"name": "revised.isotopo.json", "mimeType": "application/json", "buffer": data})
+    assert download(page, "#download-svg") == svg
+    page.close()
+
+
 url = os.environ.get("PLAYGROUND_URL", "https://nexusfox88.github.io/iso-topology/")
 expected = os.environ.get("EXPECTED_COMMIT")
 parts = urlsplit(url)
 query = dict(parse_qsl(parts.query)) | {"example": "service", "task": "readme"}
 task_url = urlunsplit(parts._replace(query=urlencode(query)))
 with sync_playwright() as p:
-    browser = p.chromium.launch()
+    browser = p.chromium.launch(channel=os.environ.get("PLAYWRIGHT_CHANNEL"))
     page = browser.new_page(viewport={"width": 1440, "height": 1000})
     started = time.monotonic()
     response = page.goto(task_url, wait_until="domcontentloaded", timeout=60000)
@@ -170,4 +229,8 @@ with sync_playwright() as p:
     print(json.dumps({"url": task_url, "version": version,
                       "readme_edit_export_reimport_stale_mobile_legacy": "passed",
                       "first_ready_seconds": first_ready_seconds}))
+    for example in ("aws", "replica"):
+        for width in (1340, 390):
+            check_exercise(browser, parts, example, width)
+            print(f"{example} at {width}px: edit, undo, export and reopen passed")
     browser.close()

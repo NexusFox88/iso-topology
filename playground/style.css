@@ -176,3 +176,29 @@ textarea{padding:22px 24px;font-size:13px;line-height:1.8}
 #appearance-error pre{font:11px/1.6 monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:160px;overflow:auto;color:var(--muted)}
 
 #appearance-current{font-size:12px;line-height:1.5;font-weight:550;overflow-wrap:anywhere}
+
+.templates [data-exercise]{font-size:12px;padding:7px 10px;text-decoration:none;color:var(--ink);border-bottom:2px solid transparent}
+.templates [data-exercise]:hover,.templates [aria-current="page"]{border-bottom-color:var(--teal,#0f766e)}
+#switch-read{grid-column:1/-1;font-size:13px;border-radius:0;min-height:40px}
+#switch-read[hidden]{display:none}
+.exercise .delivery[hidden],.exercise #project-status{display:none}
+.exercise .intro{padding-block:20px}
+.exercise .intro .eyebrow{display:none}
+.exercise .workspace,.exercise button,.exercise select,.exercise input{border-radius:0}
+.exercise .inspector{align-self:start;gap:7px;padding:17px 18px}
+.exercise .inspector:has(#more-tools[aria-expanded="false"]) #more-tools~*{display:none}
+.exercise .canvas{min-height:340px;padding:10px}
+.exercise .canvas img{height:clamp(330px,52vh,650px);max-height:none}
+.exercise-exports:not([hidden]){display:grid;grid-column:1/-1;gap:8px;margin-top:8px}
+.exercise-exports button,#more-tools{font-size:12px;min-height:36px}
+#more-tools{grid-column:1/-1;background:none;border:0;text-align:left;padding:4px 0}
+#exercise-saved{font-size:12px;margin:0}
+#exercise-saved:empty{display:none}
+@media(max-width:800px){
+ .exercise .canvas{min-height:0;padding:4px}
+ .exercise .canvas img{height:68vw}
+ .exercise .inspector{gap:8px 12px}
+ .exercise .inspector button{min-height:42px}
+ .exercise .templates{gap:3px}
+ .exercise .intro h1{font-size:26px}
+}

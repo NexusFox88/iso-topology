@@ -63,3 +63,10 @@ controls. Set `ISOTOPO_NODE_RUNTIME` to the verified program to additionally
 compare actual browser-host output against the native-generated catalog.
 The optional runtime retains its upstream GPL-3.0-or-later license; release
 packaging and corresponding-source delivery remain a separate release gate.
+
+The optional `?example=replica` and `?example=aws` exercises use the same source
+files as the downloadable guides. The reporting shortcut only replaces the
+known connector in the sample. A custom path can still be edited in YAML.
+The AWS example permits the four reviewed embedded icon payloads by digest.
+Remote resources and unknown data URLs remain blocked. Both guides also offer
+local projects. Run the deployed exercise checks with `tools/playground_smoke.py`.

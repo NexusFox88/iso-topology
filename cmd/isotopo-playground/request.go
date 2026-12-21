@@ -1,6 +1,7 @@
 package main
 
 import (
+	"crypto/sha256"
 	"encoding/json"
 	"fmt"
 	"regexp"
@@ -14,6 +15,31 @@ import (
 const maxSource = 2 * 1024 * 1024
 
 var externalAsset = regexp.MustCompile(`(?i)(https?://|file:|javascript:|data:)`)
+
+// The AWS tutorial and its exported projects carry four reviewed inline
+// icons. Accept only their exact bytes, including the MIME prefix. No user-
+// supplied SVG, arbitrary data URL or remote resource is enabled.
+var inlineAWSIcon = regexp.MustCompile(`"data:image/svg[+]xml;base64,[A-Za-z0-9+/=]+"`)
+
+func hasUntrustedAssets(src string) bool {
+	if !externalAsset.MatchString(src) {
+		return false
+	}
+	rest := inlineAWSIcon.ReplaceAllStringFunc(src, func(quoted string) string {
+		switch fmt.Sprintf("%x", sha256.Sum256([]byte(quoted[1:len(quoted)-1]))) {
+		case "dddde891a088999205983d84a8f4130a76b0f9a5031804841c5fbfdbf5796750": // alb
+			return `""`
+		case "1eaff4169941dde29e1078668c6b73f1af97dc7aea4c803616e856182cee7dd3": // api, worker
+			return `""`
+		case "efb7a76d23e05726bb1f3bfcb030592faec7d4c750f4ed0b9f4e09599599b240": // db
+			return `""`
+		case "b90dbc864a76ca94c0c51f3f8dee883e2a4d66b1f3dd3cc994b7b5f2c6c556fd": // cache
+			return `""`
+		}
+		return quoted
+	})
+	return externalAsset.MatchString(rest)
+}
 
 type request struct {
 	Purpose  string           `json:"purpose,omitempty"`
@@ -64,7 +90,7 @@ func process(raw string) (result response) {
 		if len(src) > maxSource {
 			return nil, fmt.Errorf("the playground accepts up to 2 MiB of YAML")
 		}
-		if externalAsset.MatchString(src) {
+		if hasUntrustedAssets(src) {
 			return nil, fmt.Errorf("use bundled icons only; external assets are not supported in this playground")
 		}
 		doc, err := iso.ParseYAML([]byte(src))
