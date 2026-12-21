@@ -2029,7 +2029,7 @@ A fresh Claude Code session read that saved project and renamed `evaluation` to 
 
 Earlier Claude runs exhausted their per-call budgets while exploring and inspecting output. They are not counted as successful end-to-end runs. The successful focused edit used an estimated **$0.35**, as reported by the client; provider billing can differ.
 
-[Claude-edited project](/assets/agent-handoff-0.23.8/claude-project.isotopo.json) · [Replayed SVG](/assets/agent-handoff-0.23.8/handoff.svg) · [Report](/assets/agent-handoff-0.23.8/handoff-report.json) · [Request](/assets/agent-handoff-0.23.8/claude-request.txt) · [Verification and hashes](/assets/agent-handoff-0.23.8/verification.json)
+[Claude-edited project](/assets/agent-handoff-0.23.8/claude-project.isotopo.json) · [Replayed SVG](/assets/agent-handoff-0.23.8/handoff.svg) · [Report](/assets/agent-handoff-0.23.8/handoff-report.json) · [Original Claude request](https://raw.githubusercontent.com/NexusFox88/iso-topology/a57edfb7158bd4a58742f71f42aa82c17dacfe75/docs/assets/agent-handoff-0.23.8/claude-request.txt) · [Verification and hashes](/assets/agent-handoff-0.23.8/verification.json)
 
 To open either project locally:
 
@@ -8567,7 +8567,7 @@ Create, inspect and continuously edit beautiful 2.5D isometric architecture diag
     </div>
   </section>
   <section id="start-with-your-agent" className="iso-section iso-start" aria-labelledby="iso-start-title">
-    <div className="iso-start-copy"><h2 id="iso-start-title">Give your agent a diagramming skill.</h2><p>Paste this into your coding agent, in a local project folder. Describe your system when it asks. The agent needs terminal and file access.</p><p>Manual installation: npm latest or a native installer. No service deployment required.</p><div className="iso-start-links"><a href="/agent/skill">Skill install command & workflow →</a><a href="/quickstart#first-time-install-iso-topology">Install and connect manually →</a><a href="/quickstart">Complete quickstart →</a><a href="/articles/mermaid-to-isometric-architecture-diagrams">Compare with Mermaid →</a></div></div>
+    <div className="iso-start-copy"><h2 id="iso-start-title">Give your agent a diagramming skill.</h2><p>Paste this into your coding agent, in a local project folder. Describe your system when it asks. The agent needs terminal and file access.</p><p>Manual installation: npm latest or a native installer. No service deployment required.</p><div className="iso-start-links"><a href="/agent/skill">Skill install command & workflow →</a><a href="/quickstart#first-time-install-iso-topology">Install and connect manually →</a><a href="/quickstart">Complete quickstart →</a><a href="/agent/workflow">How agents check and repair diagrams →</a><a href="/articles/mermaid-to-isometric-architecture-diagrams">Compare with Mermaid →</a></div></div>
     <div className="iso-start-prompt">
 
 <div className="iso-home-prompt-source">
@@ -13757,7 +13757,7 @@ Source: https://iso-topology.beauty/zh
     </div>
   </section>
   <section id="start-with-your-agent" className="iso-section iso-start" aria-labelledby="iso-start-title">
-    <div className="iso-start-copy"><h2 id="iso-start-title">给 Agent 装上绘图能力。</h2><p>在本地项目中，把这段指令发给 Coding Agent，再告诉它你的架构需求。Agent 需要能运行命令和保存文件。</p><p>手动安装可选 npm latest 或原生安装器；无需部署服务。</p><div className="iso-start-links"><a href="/zh/agent/skill">Skill 安装命令与使用方法 →</a><a href="/zh/quickstart#first-time-install-iso-topology">手动安装与接入 →</a><a href="/zh/quickstart">完整快速开始 →</a><a href="/articles/mermaid-to-isometric-architecture-diagrams">与 Mermaid 对比 →</a></div></div>
+    <div className="iso-start-copy"><h2 id="iso-start-title">给 Agent 装上绘图能力。</h2><p>在本地项目中，把这段指令发给 Coding Agent，再告诉它你的架构需求。Agent 需要能运行命令和保存文件。</p><p>手动安装可选 npm latest 或原生安装器；无需部署服务。</p><div className="iso-start-links"><a href="/zh/agent/skill">Skill 安装命令与使用方法 →</a><a href="/zh/quickstart#first-time-install-iso-topology">手动安装与接入 →</a><a href="/zh/quickstart">完整快速开始 →</a><a href="/agent/workflow">Agent 如何检查和修复架构图（英文）→</a><a href="/articles/mermaid-to-isometric-architecture-diagrams">与 Mermaid 对比 →</a></div></div>
     <div className="iso-start-prompt">
 
 <div className="iso-home-prompt-source">
