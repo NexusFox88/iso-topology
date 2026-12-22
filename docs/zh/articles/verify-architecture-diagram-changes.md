@@ -39,10 +39,12 @@ python3 -m pip install PyYAML==6.0.2
 dir=$(mktemp -d)
 unzip -q docs/assets/labs/read-routing-v2.zip -d "$dir"
 python3 tools/diagram_review/diff.py \
-  docs/assets/read-routing/primary.isotopo.json \
+  "$dir/correct.isotopo.json" \
   "$dir/wrong.isotopo.json" \
   --expect "$dir/correct.isotopo.json"
 ```
+
+先把批准的结果当作基准，单独看错接的那条线。运行[仓库里的回归测试](https://github.com/NexusFox88/iso-topology/blob/main/tools/diagram_review/check_examples.py)时，正确项目重开后返回 0。订单改写副本时，检查器报告新增 `orders.port-back → replica.port-back`，返回 1。脚本比较的是你批准的连接，数据库角色由评审者确定。
 
 先看 `connected` 和 `disconnected`，确认增加和删除了哪些连接。再看 `unexpected`，它列出提交结果和批准版本的差异。把命令里的 `wrong.isotopo.json` 改为 `correct.isotopo.json` 再跑一遍，`unexpected` 应该为空。
 

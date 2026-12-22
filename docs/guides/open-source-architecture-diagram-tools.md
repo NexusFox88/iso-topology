@@ -60,6 +60,18 @@ We prepared two revisions with matching names, colors and connections. We import
 
 [Download six projects, matched screenshots and the checker](https://raw.githubusercontent.com/NexusFox88/iso-topology/62b3763748c2d3e24186c448d9aad0af24fc17f9/docs/assets/labs/aws-v1.zip). Unpack and run `python3 check.py`. It sorts JSON keys before comparing versions. Diff size depends on file format. We did not time manual drawing.
 
+## Will the SVG survive your docs build?
+
+We maintain iso-topology. We opened the revised queue example in both web editors, switched the loaded tabs offline and chose **Download as SVG**. We ran the local CLI with networking disabled. Chromium showed all five nodes in every export.
+
+| Export tested | PNG from resvg 0.47.0 at 576 px |
+| --- | --- |
+| [Axoview local build 43b343a](https://github.com/molikas/axoview/commit/43b343aab5874fe2208bb4716d8af1076f0b80dd) | Fully transparent |
+| FossFLOW web 1.10.8 | Fully transparent |
+| iso-topology CLI 842d899 | Nodes, labels and arrows visible |
+
+Both browser exports contained `foreignObject`. If your docs pipeline rasterizes SVGs, try the exact converter you ship, for example `resvg --width 576 diagram.svg preview.png`. Open the PNG even when the command exits successfully. This test covers export after loading the editors. We did not test a cold offline browser start.
+
 ## Other starting points
 
 | Your task | Candidate and editing workflow | What to keep and test |

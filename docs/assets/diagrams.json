@@ -257,6 +257,15 @@
     "connectors": 6
   },
   {
+    "source": "docs/assets/articles/queue-edit/logo-queued.yaml",
+    "source_sha256": "7502ef1086bc3955ec99caf37778e0a91d920fec25f1b889e7e019ffde542d1c",
+    "files_sha256": {
+      "docs/assets/articles/queue-edit/logo-queued.png": "922474c747696b08b161e5e93e2d805f0a93dfb0fd3ecc2727a6f4444061e2ea",
+      "docs/assets/articles/queue-edit/logo-queued.svg": "c73175af582138f8306c73e6f05bc5fb9d720011c1ff2603435d8273b2727691"
+    },
+    "connectors": 6
+  },
+  {
     "source": "docs/assets/claude-code/queued.yaml",
     "source_sha256": "10accd11d9b6156f8cf1c8f26db42700aaffdcc715479f80988c28eef5e58b65",
     "files_sha256": {

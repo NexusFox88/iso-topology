@@ -56,6 +56,24 @@ def main():
             artifact(name+'.svg',(folder/'topology.svg').read_bytes())
             replay,_=design(folder/'project.isotopo.json',name+'-reopened')
             assert (replay/'topology.svg').read_bytes()==(folder/'topology.svg').read_bytes()
+        # Studio's file picker inserts a data URI into the authored source.
+        # The same embedded bytes must survive a queue insertion and a reopen.
+        mark = (ROOT / 'docs/assets/favicon.svg').read_bytes()
+        uri = 'data:image/svg+xml;base64,' + base64.b64encode(mark).decode()
+        label = '      label: API\n'
+        assert old.count(label) == 1
+        branded = old.replace(label, f'      icon: "{uri}"\n' + label)
+        for name, source, reference in [('logo', branded, bp), ('logo-queued', revise(branded), ap)]:
+            inp.write_text(json.dumps(dict(bp, source=source)))
+            folder, project = design(inp, name)
+            assert project['source'] == source
+            assert project['layout_state']['positions'] == reference['layout_state']['positions']
+            svg = (folder/'topology.svg').read_bytes()
+            assert uri.encode() in svg
+            replay, _ = design(folder/'project.isotopo.json', name+'-reopened')
+            assert (replay/'topology.svg').read_bytes() == svg
+            artifact(name+'.isotopo.json', (folder/'project.isotopo.json').read_bytes())
+        artifact('logo-queued.yaml', revise(branded))
         # A later label edit must survive the same handoff, not reuse an old SVG.
         follow=dict(ap,source=ap['source'].replace('label: Worker\n','label: Jobs\n'))
         inp.write_text(json.dumps(follow)); third,tp=design(inp,'followup')

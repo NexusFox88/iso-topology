@@ -201,6 +201,14 @@
       ]
     },
     {
+      "source": "docs/assets/articles/queue-edit/logo-queued.yaml",
+      "design": true,
+      "svg": "docs/assets/articles/queue-edit/logo-queued.svg",
+      "png": [
+        "docs/assets/articles/queue-edit/logo-queued.png"
+      ]
+    },
+    {
       "source": "docs/assets/claude-code/queued.yaml",
       "design": true,
       "width": 1400,

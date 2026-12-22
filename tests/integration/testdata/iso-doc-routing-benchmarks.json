@@ -401,6 +401,25 @@
     "source": "docs/assets/articles/queue-edit/after.yaml"
   },
   {
+    "before": [
+      0,
+      2,
+      1,
+      2,
+      0,
+      0
+    ],
+    "max_bends": [
+      0,
+      2,
+      1,
+      2,
+      0,
+      0
+    ],
+    "source": "docs/assets/articles/queue-edit/logo-queued.yaml"
+  },
+  {
     "source": "docs/assets/claude-code/queued.yaml",
     "before": [
       0,

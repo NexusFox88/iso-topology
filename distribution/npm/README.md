@@ -134,6 +134,18 @@ isotopo studio path/to/project.isotopo.json
 Keep npm's global executable directory on PATH. With npx, keep the full
 `npx --yes --package=@nexusfox88/iso-topology@latest isotopo` prefix for CLI commands.
 
+### Use your own SVG logo
+
+Double-click a service, open **Icon & Text → Icon**, choose **Browse…** or
+**Replace…** and pick an SVG or PNG. Click **Update** and wait for Studio
+to save. The image travels inside the editable `.isotopo.json` file.
+A teammate with iso-topology installed can open it offline without your
+original logo file.
+
+[Try a project with an embedded logo](https://iso-topology.beauty/guides/studio#add-your-own-logo)
+and check that the mark survives a queue insertion. A local file path in YAML
+still needs the original file when you render the source again.
+
 ## Requirements and runtime details
 
 - **Runtime:** Node.js 20+ and system `tar`; native installers are available without Node or Go.

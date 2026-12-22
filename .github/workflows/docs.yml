@@ -119,6 +119,7 @@ jobs:
       - name: Replay Studio handoff and reject unexpected diagram changes
         run: |
           python3 -m pip install PyYAML==6.0.2
+          python3 -m unittest discover -s tools/diagram_review
           python3 tools/diagram_review/check_examples.py
           python3 tools/aws-example/build.py --check --output tmp/aws-example-review
       - name: Verify diagram provenance and pixel visibility

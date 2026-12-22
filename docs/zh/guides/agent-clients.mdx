@@ -91,6 +91,12 @@ Agent 只要能使用终端和读写本地文件，就可以调用同一套引�
 
 Agent 用 `isotopo design` 创建项目；你想亲手调整时，用 `isotopo studio --background` 打开保存的项目。[可选 Skill](/agent/MCP#agent-skill) 提供更完整的工作流。没有本地工具或文件权限的客户端，需要配合本地 Agent 运行环境。
 
+## 如何让下一次修改保留手动调整？
+
+[下载运单项目和回放脚本](https://raw.githubusercontent.com/NexusFox88/iso-topology/62b3763748c2d3e24186c448d9aad0af24fc17f9/docs/assets/labs/handoff-v1.zip)。第一次调用 `iso_design` 会生成 `project.isotopo.json`。在 [Studio](/zh/guides/studio) 拖动 **Operator**，把 **Renderer** 改成 **Label maker**，等保存完成。
+
+第二次调用前重新读文件。把 `source` 里 **Submit** 的标签改成 **Receive**，作为 `dsl` 传入。把刚保存的 `layout_state` 作为 `previous` 传入。对照 `finish.isotopo.json`，四条连接、拖动的位置和新名称都应保留。
+
 ## 确认价值已经交付
 
 1. `isotopo doctor` 检查本地可执行文件和 MCP 工具，不调用模型。

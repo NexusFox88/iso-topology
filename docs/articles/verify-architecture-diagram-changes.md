@@ -37,10 +37,12 @@ python3 -m pip install PyYAML==6.0.2
 dir=$(mktemp -d)
 unzip -q docs/assets/labs/read-routing-v2.zip -d "$dir"
 python3 tools/diagram_review/diff.py \
-  docs/assets/read-routing/primary.isotopo.json \
+  "$dir/correct.isotopo.json" \
   "$dir/wrong.isotopo.json" \
   --expect "$dir/correct.isotopo.json"
 ```
+
+Use the approved diagram as the baseline here to isolate the wrong write. In the [regression test](https://github.com/NexusFox88/iso-topology/blob/main/tools/diagram_review/check_examples.py), reopening the approved project returns 0. Redirecting Orders adds `orders.port-back → replica.port-back` and returns 1. The reviewer decides which database accepts writes. The script compares the connections.
 
 Read `connected` and `disconnected` to see what the edit did. Read `unexpected` to see where the proposed result differs from the approved project. Replace `wrong.isotopo.json` with `correct.isotopo.json` and run it again. You should get an empty `unexpected` list and exit code 0.
 

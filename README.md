@@ -120,6 +120,8 @@ Move and resize nodes. Edit labels and connections. Pan the canvas and switch be
 
 You can also run `isotopo studio` to start with the built-in diagram; if `architecture.yaml` exists in the current folder, Studio opens that file instead.
 
+[Bring your own logo](https://iso-topology.beauty/guides/studio#add-your-own-logo). Double-click a service and pick an SVG or PNG. Studio saves the artwork inside the project so a teammate can reopen it offline.
+
 [Studio guide](https://iso-topology.beauty/guides/studio) · [Preserve manual placement](https://iso-topology.beauty/guides/preserve-diagram-layout)
 
 ## Give the system a visual structure

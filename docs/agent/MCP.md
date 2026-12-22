@@ -90,6 +90,37 @@ This prints the installed executable's absolute path in a portable `mcpServers` 
 
 Initialization supplies the agent with the create → inspect → show → revise → Studio handoff workflow. Use the client's normal approvals. File-reading access is needed to continue from saved projects; terminal access is needed to start Studio for the user. Clients without those tools can render with MCP, but need an explicit file/server handoff.
 
+## Continue after a Studio edit
+
+[Download three saved projects and a replay script](https://raw.githubusercontent.com/NexusFox88/iso-topology/62b3763748c2d3e24186c448d9aad0af24fc17f9/docs/assets/labs/handoff-v1.zip). The first `iso_design` call writes `project.isotopo.json`. Open that file in [Studio](/guides/studio), move **Operator**, rename **Renderer** to **Label maker** and wait for the save.
+
+Read the file again before the second call. Here is how a Python client can build the arguments for this fixture using the saved revision from the download.
+
+```python
+import json
+from pathlib import Path
+
+saved = json.loads(Path("studio.isotopo.json").read_text())
+args = {
+    "format": saved["format"],
+    "dsl": saved["source"].replace("label: Submit", "label: Receive", 1),
+    "previous": saved["layout_state"],
+    "output_dir": "second",
+}
+```
+
+Call `iso_design` with `args`. Compare `second/project.isotopo.json` with `finish.isotopo.json`. All four connections, the new position and **Label maker** should survive. Repeating the edit from `start.isotopo.json` loses both manual changes.
+
+For a shared project, [check the saved revision in CI](/articles/verify-architecture-diagram-changes) before merging.
+
+### Keep a custom SVG logo
+
+Have a teammate [embed the logo in Studio](/guides/studio#add-your-own-logo).
+Keep the node’s `icon` data URI intact when you update `dsl`. Pass the saved
+layout as `previous`. [Open the example project](/assets/articles/queue-edit/logo.isotopo.json)
+and [compare the next revision](/assets/articles/queue-edit/logo-queued.isotopo.json).
+Both files include the API artwork, so another machine can redraw the diagram offline.
+
 ## Tools
 
 | Tool | Arguments | Returns |

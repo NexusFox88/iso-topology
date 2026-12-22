@@ -78,6 +78,8 @@ For MCP, pass the current project source as `dsl` and its `layout_state` as `pre
 | Reopen the final project | The latest source and placement appear together |
 | Try an invalid source edit | Correct or undo it; do not publish an earlier preview as the new result |
 
+Check saved positions **before** rendering. An explicit offset can put a moved node back in place and hide a discrepancy in the saved layout. [Try changing one coordinate in the queue example](/articles/edit-architecture-diagrams-with-ai).
+
 ## What preservation means—and its limits
 
 - **Stable IDs identify existing components.** A rename of `label` can preserve identity; replacing `id` breaks that correspondence.

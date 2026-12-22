@@ -225,6 +225,8 @@ fi
 isotopo render scene.yaml ./out
 ```
 
+A valid connector can point to the wrong service. To compare endpoints with a reviewed project, [run the separate Python checker in CI](/articles/verify-architecture-diagram-changes).
+
 ### `isotopo evaluate` — score the auto-layout connection quality
 
 ```bash

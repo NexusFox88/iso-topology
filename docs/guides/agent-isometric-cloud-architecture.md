@@ -24,9 +24,22 @@ Download the project above. From the download folder, run this with Node.js and 
 npx --yes --package=@nexusfox88/iso-topology@latest isotopo studio before.isotopo.json
 ```
 
-Select **Worker / ECS** and change its display name to `Invoice worker` in Properties. Wait for the save confirmation and reopen the file. The new name should stick. [Studio controls](/guides/studio) cover routing and export.
+Select **API / ECS** and change its display name to **Orders**. Wait for Studio to save, stop the server and rename the file to `orders.isotopo.json`. Or [download the saved edit](/assets/aws-agent/orders.isotopo.json).
 
-You can also start from your own code with [Claude Code](/guides/claude-code-architecture-diagram). The prompt below starts from the original example. To keep your rename, substitute your local file path for the template URL.
+## Give Claude Code the edited file
+
+Open Claude Code or another file-capable agent in the same folder and paste this request.
+
+```text
+Use iso-topology to open orders.isotopo.json. Keep the ECS service named Orders.
+Replace only the API → Worker connection with Orders → Amazon SQS → Worker.
+Preserve the layout. Save orders-queued.isotopo.json, reopen it and export SVG.
+List any existing nodes that moved and the connections that changed.
+```
+
+[Compare the queued project](/assets/aws-agent/orders-queued.isotopo.json). We saved the rename in Studio and replayed the queue insertion with the CLI. All six original nodes kept their positions. If **API / ECS** reappears, check which file your agent opened.
+
+Starting from code? [Watch Claude Code trace a label printer](/guides/claude-code-architecture-diagram). To start fresh from the original AWS template, use the request below.
 
 ## Ask your agent to draw it
 

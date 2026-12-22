@@ -608,6 +608,37 @@ This prints the installed executable's absolute path in a portable `mcpServers` 
 
 Initialization supplies the agent with the create → inspect → show → revise → Studio handoff workflow. Use the client's normal approvals. File-reading access is needed to continue from saved projects; terminal access is needed to start Studio for the user. Clients without those tools can render with MCP, but need an explicit file/server handoff.
 
+## Continue after a Studio edit
+
+[Download three saved projects and a replay script](https://raw.githubusercontent.com/NexusFox88/iso-topology/62b3763748c2d3e24186c448d9aad0af24fc17f9/docs/assets/labs/handoff-v1.zip). The first `iso_design` call writes `project.isotopo.json`. Open that file in [Studio](/guides/studio), move **Operator**, rename **Renderer** to **Label maker** and wait for the save.
+
+Read the file again before the second call. Here is how a Python client can build the arguments for this fixture using the saved revision from the download.
+
+```python
+import json
+from pathlib import Path
+
+saved = json.loads(Path("studio.isotopo.json").read_text())
+args = {
+    "format": saved["format"],
+    "dsl": saved["source"].replace("label: Submit", "label: Receive", 1),
+    "previous": saved["layout_state"],
+    "output_dir": "second",
+}
+```
+
+Call `iso_design` with `args`. Compare `second/project.isotopo.json` with `finish.isotopo.json`. All four connections, the new position and **Label maker** should survive. Repeating the edit from `start.isotopo.json` loses both manual changes.
+
+For a shared project, [check the saved revision in CI](/articles/verify-architecture-diagram-changes) before merging.
+
+### Keep a custom SVG logo
+
+Have a teammate [embed the logo in Studio](/guides/studio#add-your-own-logo).
+Keep the node’s `icon` data URI intact when you update `dsl`. Pass the saved
+layout as `previous`. [Open the example project](/assets/articles/queue-edit/logo.isotopo.json)
+and [compare the next revision](/assets/articles/queue-edit/logo-queued.isotopo.json).
+Both files include the API artwork, so another machine can redraw the diagram offline.
+
 ## Tools
 
 | Tool | Arguments | Returns |
@@ -2365,29 +2396,32 @@ The before and after projects below contain the same client, API, Redis, Postgre
 
 [中文](/zh/articles/edit-architecture-diagrams-with-ai)
 
-## What if the worker moved by one unit?
+## Can you spot a one-unit move?
 
-Count the connections after the edit. Six looks right, even if the worker moved. Change its saved x coordinate by one unit and compare the two projects again. The topology stays the same, but the worker now appears in the position diff.
-
-From the repository root, make the smallest possible mistake in a temporary copy.
+[Download the queue exercise v3](https://raw.githubusercontent.com/NexusFox88/iso-topology/02dc4601296b8049428890a9b03655372f4c6d80/docs/assets/labs/queue-v3.zip) and open a terminal in the extracted folder. You need Python 3.10+ and the [iso-topology CLI](/getting-started/01-install).
 
 ```sh
-python3 -m pip install PyYAML==6.0.2
-mkdir -p tmp
+python3 check.py
+```
+
+Five existing nodes stay put. One direct connection becomes two, bringing the total from five to six. The script checks the saved coordinates first, then renders and reopens both projects with iso-topology. Each SVG must match its own reopened copy byte for byte.
+
+Now change just the worker’s saved x coordinate. An explicit position in the diagram source can put it back during rendering, so even identical pictures can hide this mistake.
+
+```sh
 python3 - <<'PYTHON'
 import json
 from pathlib import Path
-path = Path("docs/assets/articles/queue-edit/after.isotopo.json")
-project = json.loads(path.read_text())
+project = json.loads(Path("after.isotopo.json").read_text())
 project["layout_state"]["positions"]["worker"]["x"] += 1
-Path("tmp/moved.isotopo.json").write_text(json.dumps(project))
+Path("moved.isotopo.json").write_text(json.dumps(project))
 PYTHON
-p=docs/assets/articles/queue-edit
-python3 tools/diagram_review/diff.py "$p/before.isotopo.json" \
-  tmp/moved.isotopo.json --expect "$p/after.isotopo.json"
+python3 check.py before.isotopo.json moved.isotopo.json
 ```
 
-Expect exit code 1. The `moved` list contains `worker`. Its x coordinate appears under `unexpected`. [Set up the CI check](/articles/verify-architecture-diagram-changes), or [try a single read-path change](/guides/open-source-architecture-diagram-tools) on a four-node project.
+Expect `worker moved` and exit code 1 before rendering. Substitute your edited project for `moved.isotopo.json` to review it. Zoom in on the arrows too. The reference drawing still has a clearance warning.
+
+For an exact match on ports and styles, [compare a proposed edit with an approved project in GitHub Actions](/articles/verify-architecture-diagram-changes).
 
 ## Which file do you have?
 
@@ -2527,10 +2561,6 @@ isotopo serve out/renamed/project.isotopo.json
 Check that Jobs appears, the queue remains connected, and the other components retain their positions. Hand this latest project to the next participant so they continue from your saved changes.
 
 For manually dragged diagrams and the distinction between source coordinates and saved layout state, read [preserving diagram layout](/guides/preserve-diagram-layout).
-
-## Review your own version
-
-[Download the queue exercise v2](https://raw.githubusercontent.com/NexusFox88/iso-topology/ebb431e080f6030156912283b36b6b08c9b8e5e2/docs/assets/labs/queue-v2.zip). Start with before.isotopo.json and try the change before opening the reference result. Run `python3 check.py before.isotopo.json yours.isotopo.json` in the unpacked folder. The checker compares endpoints and the five original positions, then reopens each project and compares its SVG byte for byte. Rename Queue to Jobs and repeat. Inspect the arrows at full size as well. The reference output still reports a clearance warning.
 
 ## What was actually verified?
 
@@ -2910,10 +2940,12 @@ python3 -m pip install PyYAML==6.0.2
 dir=$(mktemp -d)
 unzip -q docs/assets/labs/read-routing-v2.zip -d "$dir"
 python3 tools/diagram_review/diff.py \
-  docs/assets/read-routing/primary.isotopo.json \
+  "$dir/correct.isotopo.json" \
   "$dir/wrong.isotopo.json" \
   --expect "$dir/correct.isotopo.json"
 ```
+
+Use the approved diagram as the baseline here to isolate the wrong write. In the [regression test](https://github.com/NexusFox88/iso-topology/blob/main/tools/diagram_review/check_examples.py), reopening the approved project returns 0. Redirecting Orders adds `orders.port-back → replica.port-back` and returns 1. The reviewer decides which database accepts writes. The script compares the connections.
 
 Read `connected` and `disconnected` to see what the edit did. Read `unexpected` to see where the proposed result differs from the approved project. Replace `wrong.isotopo.json` with `correct.isotopo.json` and run it again. You should get an empty `unexpected` list and exit code 0.
 
@@ -3692,6 +3724,20 @@ EndpointSlices, DNS, the network implementation, readiness details, and response
 **Arrow meaning: owner to managed dependent.** Pod A and Pod B refer to the same conceptual replicas as in the request view; there are not four Pods. Ownership can be checked through `metadata.ownerReferences`; matching a Service selector is a different relationship. See [owners and dependents](https://kubernetes.io/docs/concepts/overview/working-with-objects/owners-dependents/).
 
 This is a steady-state view with one active ReplicaSet. A Deployment rollout can involve old and new ReplicaSets at the same time, so use a separate rollout view when explaining replacement or version transitions. See [Deployments](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/).
+
+## Check a Service against a manifest
+
+[Open the editable project](/assets/kubernetes-service.isotopo.json). Service `ingress` listens on port 80. Its selector `app: checkout` matches the Pod template of Deployment `checkout` in the same namespace. That template declares TCP 8080. The arrow here means a selector match. Pods receive the traffic.
+
+To reproduce it, use the local CLI and Python with PyYAML from the [repository root](https://github.com/NexusFox88/iso-topology).
+
+```sh
+python3 tools/diagram_review/service_route.py tools/diagram_review/deployment.yaml > service.yaml
+isotopo design service.yaml review
+isotopo studio review/project.isotopo.json
+```
+
+Change just the selector in a copy of the Service. The script stops on zero or multiple matching Deployments. This small example requires one Service, one numeric TCP target and a matching declared container port. It embeds [Kubernetes resource icons](https://github.com/kubernetes/community/tree/b7bb7d7c98dbdd362c4c4a631c1c1046ff404617/icons). It never queries live endpoint readiness.
 
 ## Choose boundaries before adding icons
 
@@ -5599,9 +5645,22 @@ Download the project above. From the download folder, run this with Node.js and 
 npx --yes --package=@nexusfox88/iso-topology@latest isotopo studio before.isotopo.json
 ```
 
-Select **Worker / ECS** and change its display name to `Invoice worker` in Properties. Wait for the save confirmation and reopen the file. The new name should stick. [Studio controls](/guides/studio) cover routing and export.
+Select **API / ECS** and change its display name to **Orders**. Wait for Studio to save, stop the server and rename the file to `orders.isotopo.json`. Or [download the saved edit](/assets/aws-agent/orders.isotopo.json).
 
-You can also start from your own code with [Claude Code](/guides/claude-code-architecture-diagram). The prompt below starts from the original example. To keep your rename, substitute your local file path for the template URL.
+## Give Claude Code the edited file
+
+Open Claude Code or another file-capable agent in the same folder and paste this request.
+
+```text
+Use iso-topology to open orders.isotopo.json. Keep the ECS service named Orders.
+Replace only the API → Worker connection with Orders → Amazon SQS → Worker.
+Preserve the layout. Save orders-queued.isotopo.json, reopen it and export SVG.
+List any existing nodes that moved and the connections that changed.
+```
+
+[Compare the queued project](/assets/aws-agent/orders-queued.isotopo.json). We saved the rename in Studio and replayed the queue insertion with the CLI. All six original nodes kept their positions. If **API / ECS** reappears, check which file your agent opened.
+
+Starting from code? [Watch Claude Code trace a label printer](/guides/claude-code-architecture-diagram). To start fresh from the original AWS template, use the request below.
 
 ## Ask your agent to draw it
 
@@ -6982,6 +7041,18 @@ We prepared two revisions with matching names, colors and connections. We import
 
 [Download six projects, matched screenshots and the checker](https://raw.githubusercontent.com/NexusFox88/iso-topology/62b3763748c2d3e24186c448d9aad0af24fc17f9/docs/assets/labs/aws-v1.zip). Unpack and run `python3 check.py`. It sorts JSON keys before comparing versions. Diff size depends on file format. We did not time manual drawing.
 
+## Will the SVG survive your docs build?
+
+We maintain iso-topology. We opened the revised queue example in both web editors, switched the loaded tabs offline and chose **Download as SVG**. We ran the local CLI with networking disabled. Chromium showed all five nodes in every export.
+
+| Export tested | PNG from resvg 0.47.0 at 576 px |
+| --- | --- |
+| [Axoview local build 43b343a](https://github.com/molikas/axoview/commit/43b343aab5874fe2208bb4716d8af1076f0b80dd) | Fully transparent |
+| FossFLOW web 1.10.8 | Fully transparent |
+| iso-topology CLI 842d899 | Nodes, labels and arrows visible |
+
+Both browser exports contained `foreignObject`. If your docs pipeline rasterizes SVGs, try the exact converter you ship, for example `resvg --width 576 diagram.svg preview.png`. Open the PNG even when the command exits successfully. This test covers export after loading the editors. We did not test a cold offline browser start.
+
 ## Other starting points
 
 | Your task | Candidate and editing workflow | What to keep and test |
@@ -7100,6 +7171,8 @@ For MCP, pass the current project source as `dsl` and its `layout_state` as `pre
 | Reopen the final project | The latest source and placement appear together |
 | Try an invalid source edit | Correct or undo it; do not publish an earlier preview as the new result |
 
+Check saved positions **before** rendering. An explicit offset can put a moved node back in place and hide a discrepancy in the saved layout. [Try changing one coordinate in the queue example](/articles/edit-architecture-diagrams-with-ai).
+
 ## What preservation means—and its limits
 
 - **Stable IDs identify existing components.** A rename of `label` can preserve identity; replacing `id` breaks that correspondence.
@@ -7181,6 +7254,8 @@ For a closer view of a part named `api`:
 ```bash
 isotopo preview input.yaml ./api.svg api
 ```
+
+A clean diagram can still send writes to the wrong database. [Check a proposed route against an approved project in CI](/articles/verify-architecture-diagram-changes) before publishing it.
 
 ## When you are ready to publish
 
@@ -7948,6 +8023,29 @@ Editing a connection? [Switch reporting reads to a replica](./open-source-archit
 **To edit your own file**, run `isotopo studio input.yaml` with the installed CLI. Studio saves to that file, so make a copy first if you want to keep the original. Running `isotopo studio` opens `architecture.yaml` in the current directory and creates a starter if it is missing. Stop the server with Ctrl+C.
 
 `isotopo serve` also opens Studio. Use `ISOTOPO_PORT=9000 isotopo serve input.yaml` to choose another port. An exported HTML preview has no local file connection.
+
+## Add your own logo
+
+Double-click **API** in the [sample project](/assets/articles/queue-edit/logo.isotopo.json). Under **Icon & Text → Icon**, choose **Replace…** for an embedded image or **Browse…** for a new one. Pick an SVG or PNG, click **Update** and wait for the save.
+
+![An API carrying the iso-topology mark still has it after a queue is inserted ahead of the worker](/assets/articles/queue-edit/logo-queued.svg)
+
+[Project with the logo](/assets/articles/queue-edit/logo.isotopo.json) · [Project after the edit](/assets/articles/queue-edit/logo-queued.isotopo.json) · [Full SVG](/assets/articles/queue-edit/logo-queued.svg)
+
+We used the iso-topology mark for the API. Try your own, then ask your agent for one more change.
+
+```text
+Reopen the project Studio just saved. Insert a queue between API and Worker.
+Keep the API logo and existing positions. Save a copy, reopen it and export SVG.
+```
+
+The file picker embeds the image in the project. Copy just that project into an empty folder and reopen it offline to check. If you write `icon: ./logo.svg` in YAML, the renderer embeds the image in the exported SVG. Keep the original image alongside your source for future renders.
+
+## Did the node jump back after the next edit?
+
+[Download the three saved projects](https://raw.githubusercontent.com/NexusFox88/iso-topology/62b3763748c2d3e24186c448d9aad0af24fc17f9/docs/assets/labs/handoff-v1.zip). Open `studio.isotopo.json` and check the position of **Operator** and the new name **Label maker**. Ask your agent to change only **Submit** to **Receive**.
+
+Compare the result with `finish.isotopo.json`. If both the drag and the rename disappeared, look for a reference to the original `start.isotopo.json`. An [MCP client](/agent/MCP) needs the source and layout from the same save.
 
 ## Find the right control
 
@@ -8955,6 +9053,10 @@ When you finish editing, ask the agent to stop the Studio service it started; cl
 
 ## Try the next change
 
+- [Add your own logo](/guides/studio#add-your-own-logo) and send a teammate one editable file with the artwork inside.
+
+- [Continue a Studio edit over MCP](/agent/MCP) without losing a manual adjustment.
+- [Put a queue between API and Worker](/articles/edit-architecture-diagrams-with-ai), then [check a proposed change in CI](/articles/verify-architecture-diagram-changes).
 - [Add a cache](./guides/ai-architecture-diagram-workflow.md) to a small service diagram.
 - [Keep a node where you placed it](./guides/preserve-diagram-layout.md) when handing the project back to your agent.
 - [Start from a Mermaid comparison template](./articles/mermaid-to-isometric-architecture-diagrams.md) for a service, RAG pipeline or DuckDB workflow.
@@ -9462,6 +9564,8 @@ if [ "$?" = "3" ]; then
 fi
 isotopo render scene.yaml ./out
 ```
+
+A valid connector can point to the wrong service. To compare endpoints with a reviewed project, [run the separate Python checker in CI](/articles/verify-architecture-diagram-changes).
 
 ### `isotopo evaluate` — score the auto-layout connection quality
 
@@ -12178,29 +12282,32 @@ Source: https://iso-topology.beauty/zh/articles/edit-architecture-diagrams-with-
 
 [English](/articles/edit-architecture-diagrams-with-ai)
 
-## 如果 Worker 被挪动了一格
+## 只把 Worker 挪一格，检查能发现吗？
 
-把修改后的图放大，队列和两根箭头都对，仍然可能漏掉别处的变化。试着把 Worker 的坐标改动一个单位，保留所有连接。连线数量检查仍能通过，但项目差异里会多出 Worker 的位置变化。
-
-在仓库根目录运行下面的例子。脚本只修改临时副本。
+[下载队列练习包 v3](https://raw.githubusercontent.com/NexusFox88/iso-topology/02dc4601296b8049428890a9b03655372f4c6d80/docs/assets/labs/queue-v3.zip)。解压后在这个目录打开终端。需要 Python 3.10 或更高版本和[本地 CLI](/zh/getting-started/01-install)。不用克隆仓库。
 
 ```sh
-python3 -m pip install PyYAML==6.0.2
-mkdir -p tmp
+python3 check.py
+```
+
+这两份 iso-topology 项目里，五个原有节点的位置相同。API 到 Worker 的直连换成两条经过 Queue 的连接，总数从五条变为六条。脚本先读项目里保存的坐标，再渲染并重开两张图，逐字节比较各自的 SVG。
+
+现在只改副本中 Worker 的横坐标。图源里的定位信息可能让重新渲染的图片看起来完全一样。
+
+```sh
 python3 - <<'PYTHON'
 import json
 from pathlib import Path
-path = Path("docs/assets/articles/queue-edit/after.isotopo.json")
-project = json.loads(path.read_text())
+project = json.loads(Path("after.isotopo.json").read_text())
 project["layout_state"]["positions"]["worker"]["x"] += 1
-Path("tmp/moved.isotopo.json").write_text(json.dumps(project))
+Path("moved.isotopo.json").write_text(json.dumps(project))
 PYTHON
-p=docs/assets/articles/queue-edit
-python3 tools/diagram_review/diff.py "$p/before.isotopo.json" \
-  tmp/moved.isotopo.json --expect "$p/after.isotopo.json"
+python3 check.py before.isotopo.json moved.isotopo.json
 ```
 
-这次预期返回 1。报告的 `moved` 列出 `worker`，在 `unexpected` 中能找到它的 x 坐标。[在 CI 中复现这个失败案例](/zh/articles/verify-architecture-diagram-changes)。如果你只需要改动一条查询路径，可以尝试[订单读写分流练习](/zh/guides/open-source-architecture-diagram-tools)。
+这次脚本应在渲染前报出 `worker moved`，退出码为 1。把最后一个文件名换成自己修改的项目就能检查你的版本。检查通过后仍要放大看箭头，参考图还有一处连线净空警告。
+
+如果评审还要求连接端口和样式完全一致，可以[在 GitHub Actions 中比较批准版本和提交版本](/zh/articles/verify-architecture-diagram-changes)。
 
 ## 先看看手里的文件
 
@@ -12279,10 +12386,6 @@ isotopo serve out/renamed/project.isotopo.json
 
 检查 Jobs 名称、队列连接和其他组件的位置。下一次交给 Agent 时，使用最新保存的项目；让本地服务器与外部 Agent 依次编辑，避免同时写入同一文件。
 
-## 自己验一次
-
-[下载队列练习包 v2](https://raw.githubusercontent.com/NexusFox88/iso-topology/ebb431e080f6030156912283b36b6b08c9b8e5e2/docs/assets/labs/queue-v2.zip)。先只打开 before.isotopo.json，自己改完再对照参考结果。在解压目录里用 `python3 check.py before.isotopo.json yours.isotopo.json` 比较端点和五个原有节点的位置。脚本还会重开两张图，逐字节比较各自的 SVG。把队列改名为 Jobs 再试一遍。参考结果仍有一条遮挡诊断警告，请放大检查箭头。
-
 ## 如何重现这组示例
 
 仓库中的 `tools/queue-edit/build.py` 使用真实 CLI 生成前后项目。它检查原有节点源片段和坐标、五到六的连线数量变化、项目重开后的 SVG 一致性，以及 Worker 改名为 Jobs 后的再次保存和重开。文档图片检查覆盖 320、576、1600px。
@@ -12333,10 +12436,12 @@ python3 -m pip install PyYAML==6.0.2
 dir=$(mktemp -d)
 unzip -q docs/assets/labs/read-routing-v2.zip -d "$dir"
 python3 tools/diagram_review/diff.py \
-  docs/assets/read-routing/primary.isotopo.json \
+  "$dir/correct.isotopo.json" \
   "$dir/wrong.isotopo.json" \
   --expect "$dir/correct.isotopo.json"
 ```
+
+先把批准的结果当作基准，单独看错接的那条线。运行[仓库里的回归测试](https://github.com/NexusFox88/iso-topology/blob/main/tools/diagram_review/check_examples.py)时，正确项目重开后返回 0。订单改写副本时，检查器报告新增 `orders.port-back → replica.port-back`，返回 1。脚本比较的是你批准的连接，数据库角色由评审者确定。
 
 先看 `connected` 和 `disconnected`，确认增加和删除了哪些连接。再看 `unexpected`，它列出提交结果和批准版本的差异。把命令里的 `wrong.isotopo.json` 改为 `correct.isotopo.json` 再跑一遍，`unexpected` 应该为空。
 
@@ -12541,6 +12646,20 @@ Service 可以通过标签选择 Pod，后端端点信息由 EndpointSlice 维�
 **箭头含义：拥有者指向被管理的对象。** Pod A 和 Pod B 与第一张图中的两个概念副本对应，不是额外增加了两个 Pod。可以通过 `metadata.ownerReferences` 核对拥有关系；Service 的 selector 匹配是另一种关系。依据见官方[拥有者与依赖对象文档](https://kubernetes.io/docs/concepts/overview/working-with-objects/owners-dependents/)。
 
 图中只画稳定状态下的一个活跃 ReplicaSet。Deployment 滚动更新期间可能同时涉及新旧 ReplicaSet，因此解释版本替换时应另画更新视图。依据见官方 [Deployment 文档](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/)。
+
+## 从清单检查一条 Service 连接
+
+[直接打开可编辑项目](/assets/kubernetes-service.isotopo.json)。Service `ingress` 在 80 端口接收请求，选择器 `app: checkout` 匹配同一命名空间下 Deployment `checkout` 的 Pod 模板，模板声明了 TCP 8080。图中的箭头表示匹配关系。实际接收流量的是 Pod。
+
+要复现这张图，在[仓库](https://github.com/NexusFox88/iso-topology)根目录使用本地 CLI 和装有 PyYAML 的 Python 环境。
+
+```sh
+python3 tools/diagram_review/service_route.py tools/diagram_review/deployment.yaml > service.yaml
+isotopo design service.yaml review
+isotopo studio review/project.isotopo.json
+```
+
+试着在清单副本中只改 Service 的选择器。匹配零个或多个 Deployment 时，脚本会停下来。这个小例子只处理一个 Service 和一个数字 TCP 端口，要求模板显式声明对应端口。它使用 [Kubernetes 官方图标](https://github.com/kubernetes/community/tree/b7bb7d7c98dbdd362c4c4a631c1c1046ff404617/icons)，不查询集群中实际就绪的端点。
 
 ## 哪些边界需要画
 
@@ -12829,6 +12948,12 @@ Agent 只要能使用终端和读写本地文件，就可以调用同一套引�
 
 Agent 用 `isotopo design` 创建项目；你想亲手调整时，用 `isotopo studio --background` 打开保存的项目。[可选 Skill](/agent/MCP#agent-skill) 提供更完整的工作流。没有本地工具或文件权限的客户端，需要配合本地 Agent 运行环境。
 
+## 如何让下一次修改保留手动调整？
+
+[下载运单项目和回放脚本](https://raw.githubusercontent.com/NexusFox88/iso-topology/62b3763748c2d3e24186c448d9aad0af24fc17f9/docs/assets/labs/handoff-v1.zip)。第一次调用 `iso_design` 会生成 `project.isotopo.json`。在 [Studio](/zh/guides/studio) 拖动 **Operator**，把 **Renderer** 改成 **Label maker**，等保存完成。
+
+第二次调用前重新读文件。把 `source` 里 **Submit** 的标签改成 **Receive**，作为 `dsl` 传入。把刚保存的 `layout_state` 作为 `previous` 传入。对照 `finish.isotopo.json`，四条连接、拖动的位置和新名称都应保留。
+
 ## 确认价值已经交付
 
 1. `isotopo doctor` 检查本地可执行文件和 MCP 工具，不调用模型。
@@ -12865,9 +12990,22 @@ Source: https://iso-topology.beauty/zh/guides/agent-isometric-cloud-architecture
 npx --yes --package=@nexusfox88/iso-topology@latest isotopo studio before.isotopo.json
 ```
 
-选中 **Worker / ECS**，在属性面板把显示名称改成 `Invoice worker`。等保存完成后重新打开同一个文件，确认名称已保留。需要调整连线时，可参考 [Studio 操作指南](/zh/guides/studio)。
+选中 **API / ECS**，把显示名称改成 **Orders**。等 Studio 保存后关闭服务，把文件改名为 `orders.isotopo.json`。也可以直接[下载已改名的项目](/assets/aws-agent/orders.isotopo.json)。
 
-也可以让 [Claude Code](/zh/guides/claude-code-architecture-diagram) 读取你的项目。下面的提示词会从原始示例开始。如果已经手动改过，请把模板地址换成本地项目路径。
+## 把改过的项目交给 Claude Code
+
+在这个文件夹里，把下面的请求交给 Claude Code 或能读写本地文件的 Agent。
+
+```text
+用 iso-topology 打开 orders.isotopo.json。保留名为 Orders 的 ECS 节点和现有布局。
+只把 API 到 Worker 的直连换成 Orders → Amazon SQS → Worker。
+保存为 orders-queued.isotopo.json，重新打开，导出 SVG。
+列出哪些旧节点移动了，哪些连接改变了。
+```
+
+[下载加队列后的项目](/assets/aws-agent/orders-queued.isotopo.json)。我们在 Studio 改名，用 CLI 重放加队列的修改。六个原有节点的位置都没变。若图上又出现 **API / ECS**，先检查 Agent 读的是哪个文件。
+
+从代码开始可以看[运单应用的 Claude Code 录屏](/zh/guides/claude-code-architecture-diagram)。如果想从原始模板重新画，使用下面的请求。
 
 ## 让 Agent 画出第一张图
 
@@ -13776,6 +13914,18 @@ npx --yes --package=@nexusfox88/iso-topology@latest isotopo studio primary.isoto
 
 [下载六份项目、等尺寸截图和检查脚本](https://raw.githubusercontent.com/NexusFox88/iso-topology/62b3763748c2d3e24186c448d9aad0af24fc17f9/docs/assets/labs/aws-v1.zip)。解压后运行 `python3 check.py`。脚本会按键名排列 JSON 后再比较。三种文件的行数受格式影响，我们没有用它们比较操作快慢。
 
+## 浏览器里能看，放进文档还能看吗？
+
+我们是 iso-topology 的维护者。用上面的同一份队列案例，先在两个编辑器中打开修改后的 JSON，再模拟浏览器断网，选择 **Download as SVG**。iso-topology 直接在禁用网络的本地进程中导出。三个文件在 Chromium 中都能看到五个节点。
+
+| 这次使用的版本 | 用 resvg 0.47.0 转成宽 576 像素的 PNG |
+| --- | --- |
+| [Axoview 本地构建 43b343a](https://github.com/molikas/axoview/commit/43b343aab5874fe2208bb4716d8af1076f0b80dd) | 输出全透明 |
+| FossFLOW 网页版 1.10.8 | 输出全透明 |
+| iso-topology CLI 842d899 | 节点、标签和箭头可见 |
+
+两份浏览器导出的 SVG 都含有 `foreignObject`。如果文档构建过程会转图，先用实际工具试一次，例如 `resvg --width 576 diagram.svg preview.png`。检查图片内容，即使命令成功退出也可能得到空图。这里测试了页面载入后的导出，没有测试离线首次启动网页。
+
 ## 从已有文件和团队习惯出发
 
 | 你要完成的任务 | 候选工具与编辑方式 | 试用时保留什么、检查什么 |
@@ -13837,6 +13987,29 @@ npx --yes --package=@nexusfox88/iso-topology@latest isotopo studio start.isotopo
 **打开自己的图**时，已安装 CLI 的用户可以运行 `isotopo studio input.yaml`。Studio 会自动写回打开的文件，想保留原版请先复制一份。运行 `isotopo studio` 会打开当前目录的 `architecture.yaml`，文件不存在时会创建示例。按 Ctrl+C 停止本地服务。
 
 YAML 支持画布操作。普通 JSON 和 D2 文件可在源码面板编辑和预览，部分画布操作受限。
+
+## 换成自己的 Logo
+
+打开[示例项目](/assets/articles/queue-edit/logo.isotopo.json)，双击 **API**，打开 **图标与文字 → 图标 → 浏览…**，选择一张 SVG 或 PNG，点击 **更新**。如果已有内嵌图片，按钮会显示 **替换…**。等到保存完成。
+
+![API 节点使用 iso-topology 标志，新增队列连接 API 和 Worker](/assets/articles/queue-edit/logo-queued.svg)
+
+[打开换好 Logo 的项目](/assets/articles/queue-edit/logo.isotopo.json) · [对照加入队列后的项目](/assets/articles/queue-edit/logo-queued.isotopo.json) · [查看完整 SVG](/assets/articles/queue-edit/logo-queued.svg)
+
+我们给 API 换上了 iso-topology 的标志。你可以换成自己的，再把这句话交给 Agent。
+
+```text
+重新读取 Studio 刚保存的项目。在 API 和 Worker 之间加一个队列。
+保留 API 的自定义图标和原有节点位置。另存项目，重新打开并导出 SVG。
+```
+
+文件选择器把图片嵌入项目。把项目单独复制到空目录，断网后重新打开，仍能看到标志。用 YAML 写 `icon: ./logo.svg` 时，渲染器会把图片嵌入导出的 SVG，今后从图源重新生成仍需保留原图。
+
+## 交给 Agent 之后，节点又跳回去了？
+
+[下载同一张图的三个版本](https://raw.githubusercontent.com/NexusFox88/iso-topology/62b3763748c2d3e24186c448d9aad0af24fc17f9/docs/assets/labs/handoff-v1.zip)。打开 `studio.isotopo.json`，确认 **Operator** 已移动、**Renderer** 已改成 **Label maker**。然后让 Agent 只把 **Submit** 改成 **Receive**。
+
+对照 `finish.isotopo.json`，检查 **Operator** 的位置和 **Label maker** 的名字。若两项都丢了，检查 Agent 是否又读了 `start.isotopo.json`。使用 [MCP](/zh/guides/agent-clients) 时，图源和布局要从同一个保存版本读取。
 
 ## 工作台入口
 
@@ -14318,6 +14491,10 @@ Agent 应读取已有项目，返回更新后的图片和项目。改名、补�
 
 ## 再试一次修改
 
+- [给服务换上自己的 Logo](/zh/guides/studio#换成自己的-logo)，把项目交给同事，图片也跟着走。
+
+- [让 Agent 接着修改 Studio 保存的图](/zh/guides/agent-clients)。
+- [在 API 与 Worker 之间加入队列](/zh/articles/edit-architecture-diagrams-with-ai)，再[检查提交里的连接变化](/zh/articles/verify-architecture-diagram-changes)。
 - [给小服务增加缓存（英文）](/guides/ai-architecture-diagram-workflow)。
 - [保留手动摆放的位置（英文）](/guides/preserve-diagram-layout)，再交给 Agent 继续改。
 - [从 Mermaid 对比模板开始（英文）](/articles/mermaid-to-isometric-architecture-diagrams)，选择服务、RAG 或 DuckDB 场景。

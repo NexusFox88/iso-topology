@@ -33,6 +33,20 @@ EndpointSlices, DNS, the network implementation, readiness details, and response
 
 This is a steady-state view with one active ReplicaSet. A Deployment rollout can involve old and new ReplicaSets at the same time, so use a separate rollout view when explaining replacement or version transitions. See [Deployments](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/).
 
+## Check a Service against a manifest
+
+[Open the editable project](/assets/kubernetes-service.isotopo.json). Service `ingress` listens on port 80. Its selector `app: checkout` matches the Pod template of Deployment `checkout` in the same namespace. That template declares TCP 8080. The arrow here means a selector match. Pods receive the traffic.
+
+To reproduce it, use the local CLI and Python with PyYAML from the [repository root](https://github.com/NexusFox88/iso-topology).
+
+```sh
+python3 tools/diagram_review/service_route.py tools/diagram_review/deployment.yaml > service.yaml
+isotopo design service.yaml review
+isotopo studio review/project.isotopo.json
+```
+
+Change just the selector in a copy of the Service. The script stops on zero or multiple matching Deployments. This small example requires one Service, one numeric TCP target and a matching declared container port. It embeds [Kubernetes resource icons](https://github.com/kubernetes/community/tree/b7bb7d7c98dbdd362c4c4a631c1c1046ff404617/icons). It never queries live endpoint readiness.
+
 ## Choose boundaries before adding icons
 
 | Question | View to build | Evidence to check |

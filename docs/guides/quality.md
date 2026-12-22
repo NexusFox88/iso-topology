@@ -47,6 +47,8 @@ For a closer view of a part named `api`:
 isotopo preview input.yaml ./api.svg api
 ```
 
+A clean diagram can still send writes to the wrong database. [Check a proposed route against an approved project in CI](/articles/verify-architecture-diagram-changes) before publishing it.
+
 ## When you are ready to publish
 
 Confirm that the diagram tells the intended story, the current source is saved, and remaining warnings are understood. A static SVG does not carry Studio's editing controls. See [publishing](../getting-started/05-publishing.md) and the [diagnostic contracts](../reference/diagnostics.md).

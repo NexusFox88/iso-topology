@@ -30,6 +30,20 @@ Service 可以通过标签选择 Pod，后端端点信息由 EndpointSlice 维�
 
 图中只画稳定状态下的一个活跃 ReplicaSet。Deployment 滚动更新期间可能同时涉及新旧 ReplicaSet，因此解释版本替换时应另画更新视图。依据见官方 [Deployment 文档](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/)。
 
+## 从清单检查一条 Service 连接
+
+[直接打开可编辑项目](/assets/kubernetes-service.isotopo.json)。Service `ingress` 在 80 端口接收请求，选择器 `app: checkout` 匹配同一命名空间下 Deployment `checkout` 的 Pod 模板，模板声明了 TCP 8080。图中的箭头表示匹配关系。实际接收流量的是 Pod。
+
+要复现这张图，在[仓库](https://github.com/NexusFox88/iso-topology)根目录使用本地 CLI 和装有 PyYAML 的 Python 环境。
+
+```sh
+python3 tools/diagram_review/service_route.py tools/diagram_review/deployment.yaml > service.yaml
+isotopo design service.yaml review
+isotopo studio review/project.isotopo.json
+```
+
+试着在清单副本中只改 Service 的选择器。匹配零个或多个 Deployment 时，脚本会停下来。这个小例子只处理一个 Service 和一个数字 TCP 端口，要求模板显式声明对应端口。它使用 [Kubernetes 官方图标](https://github.com/kubernetes/community/tree/b7bb7d7c98dbdd362c4c4a631c1c1046ff404617/icons)，不查询集群中实际就绪的端点。
+
 ## 哪些边界需要画
 
 | 想回答的问题 | 应选择的视图 | 需要核对的依据 |

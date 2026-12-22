@@ -61,6 +61,18 @@ npx --yes --package=@nexusfox88/iso-topology@latest isotopo studio primary.isoto
 
 [下载六份项目、等尺寸截图和检查脚本](https://raw.githubusercontent.com/NexusFox88/iso-topology/62b3763748c2d3e24186c448d9aad0af24fc17f9/docs/assets/labs/aws-v1.zip)。解压后运行 `python3 check.py`。脚本会按键名排列 JSON 后再比较。三种文件的行数受格式影响，我们没有用它们比较操作快慢。
 
+## 浏览器里能看，放进文档还能看吗？
+
+我们是 iso-topology 的维护者。用上面的同一份队列案例，先在两个编辑器中打开修改后的 JSON，再模拟浏览器断网，选择 **Download as SVG**。iso-topology 直接在禁用网络的本地进程中导出。三个文件在 Chromium 中都能看到五个节点。
+
+| 这次使用的版本 | 用 resvg 0.47.0 转成宽 576 像素的 PNG |
+| --- | --- |
+| [Axoview 本地构建 43b343a](https://github.com/molikas/axoview/commit/43b343aab5874fe2208bb4716d8af1076f0b80dd) | 输出全透明 |
+| FossFLOW 网页版 1.10.8 | 输出全透明 |
+| iso-topology CLI 842d899 | 节点、标签和箭头可见 |
+
+两份浏览器导出的 SVG 都含有 `foreignObject`。如果文档构建过程会转图，先用实际工具试一次，例如 `resvg --width 576 diagram.svg preview.png`。检查图片内容，即使命令成功退出也可能得到空图。这里测试了页面载入后的导出，没有测试离线首次启动网页。
+
 ## 从已有文件和团队习惯出发
 
 | 你要完成的任务 | 候选工具与编辑方式 | 试用时保留什么、检查什么 |

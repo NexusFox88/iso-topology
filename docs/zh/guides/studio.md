@@ -22,6 +22,29 @@ npx --yes --package=@nexusfox88/iso-topology@latest isotopo studio start.isotopo
 
 YAML 支持画布操作。普通 JSON 和 D2 文件可在源码面板编辑和预览，部分画布操作受限。
 
+## 换成自己的 Logo
+
+打开[示例项目](/assets/articles/queue-edit/logo.isotopo.json)，双击 **API**，打开 **图标与文字 → 图标 → 浏览…**，选择一张 SVG 或 PNG，点击 **更新**。如果已有内嵌图片，按钮会显示 **替换…**。等到保存完成。
+
+![API 节点使用 iso-topology 标志，新增队列连接 API 和 Worker](/assets/articles/queue-edit/logo-queued.svg)
+
+[打开换好 Logo 的项目](/assets/articles/queue-edit/logo.isotopo.json) · [对照加入队列后的项目](/assets/articles/queue-edit/logo-queued.isotopo.json) · [查看完整 SVG](/assets/articles/queue-edit/logo-queued.svg)
+
+我们给 API 换上了 iso-topology 的标志。你可以换成自己的，再把这句话交给 Agent。
+
+```text
+重新读取 Studio 刚保存的项目。在 API 和 Worker 之间加一个队列。
+保留 API 的自定义图标和原有节点位置。另存项目，重新打开并导出 SVG。
+```
+
+文件选择器把图片嵌入项目。把项目单独复制到空目录，断网后重新打开，仍能看到标志。用 YAML 写 `icon: ./logo.svg` 时，渲染器会把图片嵌入导出的 SVG，今后从图源重新生成仍需保留原图。
+
+## 交给 Agent 之后，节点又跳回去了？
+
+[下载同一张图的三个版本](https://raw.githubusercontent.com/NexusFox88/iso-topology/62b3763748c2d3e24186c448d9aad0af24fc17f9/docs/assets/labs/handoff-v1.zip)。打开 `studio.isotopo.json`，确认 **Operator** 已移动、**Renderer** 已改成 **Label maker**。然后让 Agent 只把 **Submit** 改成 **Receive**。
+
+对照 `finish.isotopo.json`，检查 **Operator** 的位置和 **Label maker** 的名字。若两项都丢了，检查 Agent 是否又读了 `start.isotopo.json`。使用 [MCP](/zh/guides/agent-clients) 时，图源和布局要从同一个保存版本读取。
+
 ## 工作台入口
 
 - 页头显示绑定文件，并分别报告自动保存与渲染状态。点击**文件名菜单 → 立即保存**仍可手动写入；保存失败时显示**重试保存**。

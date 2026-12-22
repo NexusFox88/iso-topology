@@ -119,6 +119,8 @@ npx --yes --package=@nexusfox88/iso-topology@latest isotopo studio path/to/proje
 
 也可以直接运行 `isotopo studio`，从内置图开始；如果当前目录已有 `architecture.yaml`，Studio 会打开该文件。
 
+双击节点，选择本地 SVG 或 PNG，即可[换上你们自己的 Logo](https://iso-topology.beauty/zh/guides/studio#换成自己的-logo)。Studio 把图片一起保存在项目里，队友离线打开也能继续编辑。
+
 [Studio 使用指南](https://iso-topology.beauty/guides/studio) · [保留手动布局](https://iso-topology.beauty/guides/preserve-diagram-layout)
 
 ## 让视觉结构解释系统结构

@@ -15,29 +15,32 @@ The before and after projects below contain the same client, API, Redis, Postgre
 
 [中文](/zh/articles/edit-architecture-diagrams-with-ai)
 
-## What if the worker moved by one unit?
+## Can you spot a one-unit move?
 
-Count the connections after the edit. Six looks right, even if the worker moved. Change its saved x coordinate by one unit and compare the two projects again. The topology stays the same, but the worker now appears in the position diff.
-
-From the repository root, make the smallest possible mistake in a temporary copy.
+[Download the queue exercise v3](https://raw.githubusercontent.com/NexusFox88/iso-topology/02dc4601296b8049428890a9b03655372f4c6d80/docs/assets/labs/queue-v3.zip) and open a terminal in the extracted folder. You need Python 3.10+ and the [iso-topology CLI](/getting-started/01-install).
 
 ```sh
-python3 -m pip install PyYAML==6.0.2
-mkdir -p tmp
+python3 check.py
+```
+
+Five existing nodes stay put. One direct connection becomes two, bringing the total from five to six. The script checks the saved coordinates first, then renders and reopens both projects with iso-topology. Each SVG must match its own reopened copy byte for byte.
+
+Now change just the worker’s saved x coordinate. An explicit position in the diagram source can put it back during rendering, so even identical pictures can hide this mistake.
+
+```sh
 python3 - <<'PYTHON'
 import json
 from pathlib import Path
-path = Path("docs/assets/articles/queue-edit/after.isotopo.json")
-project = json.loads(path.read_text())
+project = json.loads(Path("after.isotopo.json").read_text())
 project["layout_state"]["positions"]["worker"]["x"] += 1
-Path("tmp/moved.isotopo.json").write_text(json.dumps(project))
+Path("moved.isotopo.json").write_text(json.dumps(project))
 PYTHON
-p=docs/assets/articles/queue-edit
-python3 tools/diagram_review/diff.py "$p/before.isotopo.json" \
-  tmp/moved.isotopo.json --expect "$p/after.isotopo.json"
+python3 check.py before.isotopo.json moved.isotopo.json
 ```
 
-Expect exit code 1. The `moved` list contains `worker`. Its x coordinate appears under `unexpected`. [Set up the CI check](/articles/verify-architecture-diagram-changes), or [try a single read-path change](/guides/open-source-architecture-diagram-tools) on a four-node project.
+Expect `worker moved` and exit code 1 before rendering. Substitute your edited project for `moved.isotopo.json` to review it. Zoom in on the arrows too. The reference drawing still has a clearance warning.
+
+For an exact match on ports and styles, [compare a proposed edit with an approved project in GitHub Actions](/articles/verify-architecture-diagram-changes).
 
 ## Which file do you have?
 
@@ -177,10 +180,6 @@ isotopo serve out/renamed/project.isotopo.json
 Check that Jobs appears, the queue remains connected, and the other components retain their positions. Hand this latest project to the next participant so they continue from your saved changes.
 
 For manually dragged diagrams and the distinction between source coordinates and saved layout state, read [preserving diagram layout](/guides/preserve-diagram-layout).
-
-## Review your own version
-
-[Download the queue exercise v2](https://raw.githubusercontent.com/NexusFox88/iso-topology/ebb431e080f6030156912283b36b6b08c9b8e5e2/docs/assets/labs/queue-v2.zip). Start with before.isotopo.json and try the change before opening the reference result. Run `python3 check.py before.isotopo.json yours.isotopo.json` in the unpacked folder. The checker compares endpoints and the five original positions, then reopens each project and compares its SVG byte for byte. Rename Queue to Jobs and repeat. Inspect the arrows at full size as well. The reference output still reports a clearance warning.
 
 ## What was actually verified?
 

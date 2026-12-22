@@ -24,9 +24,22 @@ description: "从 ECS 应用画起，再加入 SQS，保留已有节点位置。
 npx --yes --package=@nexusfox88/iso-topology@latest isotopo studio before.isotopo.json
 ```
 
-选中 **Worker / ECS**，在属性面板把显示名称改成 `Invoice worker`。等保存完成后重新打开同一个文件，确认名称已保留。需要调整连线时，可参考 [Studio 操作指南](/zh/guides/studio)。
+选中 **API / ECS**，把显示名称改成 **Orders**。等 Studio 保存后关闭服务，把文件改名为 `orders.isotopo.json`。也可以直接[下载已改名的项目](/assets/aws-agent/orders.isotopo.json)。
 
-也可以让 [Claude Code](/zh/guides/claude-code-architecture-diagram) 读取你的项目。下面的提示词会从原始示例开始。如果已经手动改过，请把模板地址换成本地项目路径。
+## 把改过的项目交给 Claude Code
+
+在这个文件夹里，把下面的请求交给 Claude Code 或能读写本地文件的 Agent。
+
+```text
+用 iso-topology 打开 orders.isotopo.json。保留名为 Orders 的 ECS 节点和现有布局。
+只把 API 到 Worker 的直连换成 Orders → Amazon SQS → Worker。
+保存为 orders-queued.isotopo.json，重新打开，导出 SVG。
+列出哪些旧节点移动了，哪些连接改变了。
+```
+
+[下载加队列后的项目](/assets/aws-agent/orders-queued.isotopo.json)。我们在 Studio 改名，用 CLI 重放加队列的修改。六个原有节点的位置都没变。若图上又出现 **API / ECS**，先检查 Agent 读的是哪个文件。
+
+从代码开始可以看[运单应用的 Claude Code 录屏](/zh/guides/claude-code-architecture-diagram)。如果想从原始模板重新画，使用下面的请求。
 
 ## 让 Agent 画出第一张图
 

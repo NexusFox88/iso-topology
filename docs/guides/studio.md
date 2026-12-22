@@ -22,6 +22,29 @@ Editing a connection? [Switch reporting reads to a replica](./open-source-archit
 
 `isotopo serve` also opens Studio. Use `ISOTOPO_PORT=9000 isotopo serve input.yaml` to choose another port. An exported HTML preview has no local file connection.
 
+## Add your own logo
+
+Double-click **API** in the [sample project](/assets/articles/queue-edit/logo.isotopo.json). Under **Icon & Text → Icon**, choose **Replace…** for an embedded image or **Browse…** for a new one. Pick an SVG or PNG, click **Update** and wait for the save.
+
+![An API carrying the iso-topology mark still has it after a queue is inserted ahead of the worker](/assets/articles/queue-edit/logo-queued.svg)
+
+[Project with the logo](/assets/articles/queue-edit/logo.isotopo.json) · [Project after the edit](/assets/articles/queue-edit/logo-queued.isotopo.json) · [Full SVG](/assets/articles/queue-edit/logo-queued.svg)
+
+We used the iso-topology mark for the API. Try your own, then ask your agent for one more change.
+
+```text
+Reopen the project Studio just saved. Insert a queue between API and Worker.
+Keep the API logo and existing positions. Save a copy, reopen it and export SVG.
+```
+
+The file picker embeds the image in the project. Copy just that project into an empty folder and reopen it offline to check. If you write `icon: ./logo.svg` in YAML, the renderer embeds the image in the exported SVG. Keep the original image alongside your source for future renders.
+
+## Did the node jump back after the next edit?
+
+[Download the three saved projects](https://raw.githubusercontent.com/NexusFox88/iso-topology/62b3763748c2d3e24186c448d9aad0af24fc17f9/docs/assets/labs/handoff-v1.zip). Open `studio.isotopo.json` and check the position of **Operator** and the new name **Label maker**. Ask your agent to change only **Submit** to **Receive**.
+
+Compare the result with `finish.isotopo.json`. If both the drag and the rename disappeared, look for a reference to the original `start.isotopo.json`. An [MCP client](/agent/MCP) needs the source and layout from the same save.
+
 ## Find the right control
 
 - The header identifies the bound file and separates automatic file-save status from

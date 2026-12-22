@@ -72,6 +72,24 @@ def reporting(tmp):
         print(f"Reporting {name}: exit {status}, new edges={report['connected']}")
 
 
+def kubernetes(tmp):
+    here = Path(__file__).resolve().parent
+    scene = subprocess.check_output(
+        [sys.executable, str(here / "service_route.py"), str(here / "deployment.yaml")]
+    )
+    project = ASSETS / "kubernetes-service.isotopo.json"
+    assert scene.decode() == read(project)["source"]
+    (tmp / "service.yaml").write_bytes(scene)
+    subprocess.run(
+        ["isotopo", "design", "service.yaml", "service"], cwd=tmp, check=True
+    )
+    subprocess.run(["isotopo", "design", str(project), "replay"], cwd=tmp, check=True)
+    svg = (tmp / "service/topology.svg").read_bytes()
+    assert svg == (tmp / "replay/topology.svg").read_bytes()
+    assert svg.count(b"data:image/svg+xml;base64,") >= 2
+    print("PASS: two Kubernetes resource icons embedded and project reopened")
+
+
 def handoff(tmp):
     kit = unpack(tmp, "handoff-v1")
     # The kit contains the saved Studio drag. Drive the real stdio server with
@@ -91,11 +109,22 @@ def handoff(tmp):
         ),
         dict(method="notifications/initialized", params={}),
     ]
-    for name, project in [("fresh", saved), ("stale", initial)]:
+    example = ASSETS / "articles/queue-edit"
+    logo = read(example / "logo.isotopo.json")
+    queued = read(example / "logo-queued.isotopo.json")
+    for name, project, updated in [
+        ("fresh", saved, saved["source"].replace("label: Submit", "label: Receive")),
+        (
+            "stale",
+            initial,
+            initial["source"].replace("label: Submit", "label: Receive"),
+        ),
+        ("logo", logo, queued["source"]),
+    ]:
         args = dict(
             format="yaml",
             previous=project["layout_state"],
-            dsl=project["source"].replace("label: Submit", "label: Receive"),
+            dsl=updated,
             output_dir=str(tmp / name),
         )
         calls.append(
@@ -115,9 +144,21 @@ def handoff(tmp):
         stdout=subprocess.PIPE,
     )
     replies = [json.loads(line) for line in response.stdout.splitlines()]
-    assert [r["id"] for r in replies] == [1, 2, 3], replies
+    assert [r["id"] for r in replies] == [1, 2, 3, 4], replies
     for reply in replies:
         assert "error" not in reply and not reply["result"].get("isError"), reply
+    result = read(tmp / "logo/project.isotopo.json")
+    assert result["source"] == queued["source"]
+    assert result["layout_state"]["positions"] == queued["layout_state"]["positions"]
+    subprocess.run(
+        ["isotopo", "design", "logo/project.isotopo.json", "logo-copy"],
+        cwd=tmp,
+        check=True,
+    )
+    assert (tmp / "logo/topology.svg").read_bytes() == (
+        tmp / "logo-copy/topology.svg"
+    ).read_bytes()
+    print("PASS: embedded API logo survived MCP queue insertion and CLI reopen")
     fresh = read(tmp / "fresh/project.isotopo.json")
     stale = read(tmp / "stale/project.isotopo.json")
     assert fresh["source"] == expected["source"]
@@ -152,3 +193,4 @@ if __name__ == "__main__":
         queue(tmp)
         reporting(tmp)
         handoff(tmp)
+        kubernetes(tmp)
