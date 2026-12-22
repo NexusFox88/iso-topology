@@ -6192,6 +6192,8 @@ The first ten seconds show a session excerpt and the first render. The Studio re
 
 [Start in Studio](#rename-the-renderer) · [Download the video](/assets/claude-code/flow.mp4) · [中文](/zh/guides/claude-code-architecture-diagram)
 
+To check both writes offline, [download the shipping label exercise](https://raw.githubusercontent.com/NexusFox88/iso-topology/4ebb48d471441f23c91b3b0aa9dd9dbd6306f926/docs/assets/labs/claude-labels-v1.zip). With Python 3.10+ and [iso-topology](/getting-started/01-install) installed, unpack it and run `python3 check.py`. It generates a label in a temporary directory, checks the SQLite row and reopens four projects using the recorded output. No model account is required for this replay.
+
 ## Follow one order
 
 In an empty folder, run this [Python example](https://github.com/NexusFox88/iso-topology/blob/main/tools/claude-example/labels.py) with Python 3.10 or later. It uses the standard library.
@@ -6248,7 +6250,7 @@ In [Studio](/guides/studio), select **Renderer** and change **Display name** to 
 
 ## Hand the saved edit back to your agent
 
-Drag Operator slightly to the left and save. Ask your agent to rename Submit to Receive. If Operator jumps back, check which file the agent read. Studio keeps the dragged position in `layout_state.positions.user`.
+Give your agent a copy of the file you just saved. Ask it to rename Submit to Receive. If Operator jumps back, check which file the agent read. Studio keeps the dragged position in `layout_state.positions.user`.
 
 [Download the three projects, two diffs and replay script](https://raw.githubusercontent.com/NexusFox88/iso-topology/62b3763748c2d3e24186c448d9aad0af24fc17f9/docs/assets/labs/handoff-v1.zip). Follow the README to install the prerequisites, then run `python3 replay.py fresh-run`. The script creates a diagram over MCP, drives Chrome to rename and drag in Studio, then passes the saved source and layout back to MCP. It checks Label maker and all four connections twice and tests a malformed request against a separate output directory.
 
@@ -7123,7 +7125,9 @@ We prepared two revisions with matching names, colors and connections. We import
 | [FossFLOW 1.10.8](https://grujowmi.github.io/FossFlow/) | Check the version in the main menu. Export JSON, import it in a fresh window and trace all four arrows. If you switch forks, compare the same file against [the deployment we tested](https://github.com/Grujowmi/FossFlow/actions/runs/26289425485). |
 | [iso-topology 36005f8](https://github.com/NexusFox88/iso-topology/commit/36005f8d850c0dfc6dbb17c6b5858fba58849672) | Review the new node and edge in Git. This example pins positions. Check automatic layouts separately. |
 
-[Download six projects, matched screenshots and the checker](https://raw.githubusercontent.com/NexusFox88/iso-topology/62b3763748c2d3e24186c448d9aad0af24fc17f9/docs/assets/labs/aws-v1.zip). Unpack and run `python3 check.py`. It sorts JSON keys before comparing versions. Diff size depends on file format. We did not time manual drawing.
+[Download all six projects, matched screenshots and the checker](https://raw.githubusercontent.com/NexusFox88/iso-topology/4ebb48d471441f23c91b3b0aa9dd9dbd6306f926/docs/assets/labs/aws-v2.zip). Unpack and run `python3 check.py` to check names, icons, directed edges and saved positions. With iso-topology installed, run `python3 check.py --render` to reopen both iso projects and check the new exports. Make your own edits on a copy.
+
+The checker sorts JSON keys before comparing revisions. Diff size depends on file format. We did not time manual drawing.
 
 ## Will the SVG survive your docs build?
 
@@ -13534,6 +13538,8 @@ Source: https://iso-topology.beauty/zh/guides/claude-code-architecture-diagram
 
 [直接在 Studio 里试](#给渲染节点改名) · [下载视频](/assets/claude-code/flow.mp4) · [English](/guides/claude-code-architecture-diagram)
 
+想先看看这两条写入能否复现？[下载运单练习包](https://raw.githubusercontent.com/NexusFox88/iso-topology/4ebb48d471441f23c91b3b0aa9dd9dbd6306f926/docs/assets/labs/claude-labels-v1.zip)。安装好 Python 3.10 或更新版本和 [iso-topology](/zh/getting-started/01-install)，解压后运行 `python3 check.py`。脚本在临时目录生成一张运单，核对 SQLite 记录，再重开四份项目。它使用录屏中的会话输出，可以离线运行。
+
 ## 跟一笔订单
 
 在空目录里运行这个 [Python 示例](https://github.com/NexusFox88/iso-topology/blob/main/tools/claude-example/labels.py)。用 Python 3.10 或更新版本即可，只用到了标准库。
@@ -13590,7 +13596,7 @@ isotopo studio start.isotopo.json
 
 ## 把刚保存的图交回 Agent
 
-先把 Operator 往左拖一点，保存项目。现在让 Agent 把 Submit 改成 Receive。重开后如果 Operator 回到了原位，检查 Agent 读的是不是刚保存的项目。拖动后的位置在 `layout_state.positions.user` 里。
+把刚保存的项目复制一份，交给 Agent 把 Submit 改成 Receive。重开后如果 Operator 回到了原位，检查 Agent 读的是不是刚保存的项目。拖动后的位置在 `layout_state.positions.user` 里。
 
 [下载三版项目、两份差异和回放脚本](https://raw.githubusercontent.com/NexusFox88/iso-topology/62b3763748c2d3e24186c448d9aad0af24fc17f9/docs/assets/labs/handoff-v1.zip)。解压后按 README 安装依赖，运行 `python3 replay.py fresh-run`。脚本用 MCP 生成起始图，驱动 Chrome 在 Studio 中改名、拖动，再把最新源码和布局传给 MCP。它要连续两次保留 Label maker 和四条边，还会故意提交一段错误 YAML，检查上一个项目能否继续使用。
 
@@ -14087,7 +14093,9 @@ npx --yes --package=@nexusfox88/iso-topology@latest isotopo studio primary.isoto
 | [FossFLOW 1.10.8](https://grujowmi.github.io/FossFlow/) | 在主菜单核对版本，导出 JSON，在新窗口导入后沿四条箭头检查方向。使用其他分支时，先用同一个文件和[本次测试的部署](https://github.com/Grujowmi/FossFlow/actions/runs/26289425485)对照。 |
 | [iso-topology 36005f8](https://github.com/NexusFox88/iso-topology/commit/36005f8d850c0dfc6dbb17c6b5858fba58849672) | 在 Git 里看新增的节点和边。图中坐标是预先指定的，自动布局还需要单独检查。 |
 
-[下载六份项目、等尺寸截图和检查脚本](https://raw.githubusercontent.com/NexusFox88/iso-topology/62b3763748c2d3e24186c448d9aad0af24fc17f9/docs/assets/labs/aws-v1.zip)。解压后运行 `python3 check.py`。脚本会按键名排列 JSON 后再比较。三种文件的行数受格式影响，我们没有用它们比较操作快慢。
+[下载六份项目、等尺寸截图和检查脚本](https://raw.githubusercontent.com/NexusFox88/iso-topology/4ebb48d471441f23c91b3b0aa9dd9dbd6306f926/docs/assets/labs/aws-v2.zip)。解压后先运行 `python3 check.py`，核对节点名称、图标、连线方向和原有位置。已安装 iso-topology 时，再运行 `python3 check.py --render`，从两份项目重新出图。请在副本上做自己的修改。
+
+脚本把 JSON 按键名排序后再比较。文件格式会影响差异行数。我们没有计时比较人工绘图。
 
 ## 浏览器里能看，放进文档还能看吗？
 

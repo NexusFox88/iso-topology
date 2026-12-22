@@ -16,6 +16,8 @@ description: "跟着一个 Python 运单程序找到文件和数据库两处写�
 
 [直接在 Studio 里试](#给渲染节点改名) · [下载视频](/assets/claude-code/flow.mp4) · [English](/guides/claude-code-architecture-diagram)
 
+想先看看这两条写入能否复现？[下载运单练习包](https://raw.githubusercontent.com/NexusFox88/iso-topology/4ebb48d471441f23c91b3b0aa9dd9dbd6306f926/docs/assets/labs/claude-labels-v1.zip)。安装好 Python 3.10 或更新版本和 [iso-topology](/zh/getting-started/01-install)，解压后运行 `python3 check.py`。脚本在临时目录生成一张运单，核对 SQLite 记录，再重开四份项目。它使用录屏中的会话输出，可以离线运行。
+
 ## 跟一笔订单
 
 在空目录里运行这个 [Python 示例](https://github.com/NexusFox88/iso-topology/blob/main/tools/claude-example/labels.py)。用 Python 3.10 或更新版本即可，只用到了标准库。
@@ -72,7 +74,7 @@ isotopo studio start.isotopo.json
 
 ## 把刚保存的图交回 Agent
 
-先把 Operator 往左拖一点，保存项目。现在让 Agent 把 Submit 改成 Receive。重开后如果 Operator 回到了原位，检查 Agent 读的是不是刚保存的项目。拖动后的位置在 `layout_state.positions.user` 里。
+把刚保存的项目复制一份，交给 Agent 把 Submit 改成 Receive。重开后如果 Operator 回到了原位，检查 Agent 读的是不是刚保存的项目。拖动后的位置在 `layout_state.positions.user` 里。
 
 [下载三版项目、两份差异和回放脚本](https://raw.githubusercontent.com/NexusFox88/iso-topology/62b3763748c2d3e24186c448d9aad0af24fc17f9/docs/assets/labs/handoff-v1.zip)。解压后按 README 安装依赖，运行 `python3 replay.py fresh-run`。脚本用 MCP 生成起始图，驱动 Chrome 在 Studio 中改名、拖动，再把最新源码和布局传给 MCP。它要连续两次保留 Label maker 和四条边，还会故意提交一段错误 YAML，检查上一个项目能否继续使用。
 

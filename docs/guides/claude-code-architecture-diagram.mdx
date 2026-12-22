@@ -16,6 +16,8 @@ The first ten seconds show a session excerpt and the first render. The Studio re
 
 [Start in Studio](#rename-the-renderer) · [Download the video](/assets/claude-code/flow.mp4) · [中文](/zh/guides/claude-code-architecture-diagram)
 
+To check both writes offline, [download the shipping label exercise](https://raw.githubusercontent.com/NexusFox88/iso-topology/4ebb48d471441f23c91b3b0aa9dd9dbd6306f926/docs/assets/labs/claude-labels-v1.zip). With Python 3.10+ and [iso-topology](/getting-started/01-install) installed, unpack it and run `python3 check.py`. It generates a label in a temporary directory, checks the SQLite row and reopens four projects using the recorded output. No model account is required for this replay.
+
 ## Follow one order
 
 In an empty folder, run this [Python example](https://github.com/NexusFox88/iso-topology/blob/main/tools/claude-example/labels.py) with Python 3.10 or later. It uses the standard library.
@@ -72,7 +74,7 @@ In [Studio](/guides/studio), select **Renderer** and change **Display name** to 
 
 ## Hand the saved edit back to your agent
 
-Drag Operator slightly to the left and save. Ask your agent to rename Submit to Receive. If Operator jumps back, check which file the agent read. Studio keeps the dragged position in `layout_state.positions.user`.
+Give your agent a copy of the file you just saved. Ask it to rename Submit to Receive. If Operator jumps back, check which file the agent read. Studio keeps the dragged position in `layout_state.positions.user`.
 
 [Download the three projects, two diffs and replay script](https://raw.githubusercontent.com/NexusFox88/iso-topology/62b3763748c2d3e24186c448d9aad0af24fc17f9/docs/assets/labs/handoff-v1.zip). Follow the README to install the prerequisites, then run `python3 replay.py fresh-run`. The script creates a diagram over MCP, drives Chrome to rename and drag in Studio, then passes the saved source and layout back to MCP. It checks Label maker and all four connections twice and tests a malformed request against a separate output directory.
 

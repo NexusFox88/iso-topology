@@ -59,7 +59,9 @@ npx --yes --package=@nexusfox88/iso-topology@latest isotopo studio primary.isoto
 | [FossFLOW 1.10.8](https://grujowmi.github.io/FossFlow/) | 在主菜单核对版本，导出 JSON，在新窗口导入后沿四条箭头检查方向。使用其他分支时，先用同一个文件和[本次测试的部署](https://github.com/Grujowmi/FossFlow/actions/runs/26289425485)对照。 |
 | [iso-topology 36005f8](https://github.com/NexusFox88/iso-topology/commit/36005f8d850c0dfc6dbb17c6b5858fba58849672) | 在 Git 里看新增的节点和边。图中坐标是预先指定的，自动布局还需要单独检查。 |
 
-[下载六份项目、等尺寸截图和检查脚本](https://raw.githubusercontent.com/NexusFox88/iso-topology/62b3763748c2d3e24186c448d9aad0af24fc17f9/docs/assets/labs/aws-v1.zip)。解压后运行 `python3 check.py`。脚本会按键名排列 JSON 后再比较。三种文件的行数受格式影响，我们没有用它们比较操作快慢。
+[下载六份项目、等尺寸截图和检查脚本](https://raw.githubusercontent.com/NexusFox88/iso-topology/4ebb48d471441f23c91b3b0aa9dd9dbd6306f926/docs/assets/labs/aws-v2.zip)。解压后先运行 `python3 check.py`，核对节点名称、图标、连线方向和原有位置。已安装 iso-topology 时，再运行 `python3 check.py --render`，从两份项目重新出图。请在副本上做自己的修改。
+
+脚本把 JSON 按键名排序后再比较。文件格式会影响差异行数。我们没有计时比较人工绘图。
 
 ## 浏览器里能看，放进文档还能看吗？
 

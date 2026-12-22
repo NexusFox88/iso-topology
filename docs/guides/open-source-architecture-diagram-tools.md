@@ -58,7 +58,9 @@ We prepared two revisions with matching names, colors and connections. We import
 | [FossFLOW 1.10.8](https://grujowmi.github.io/FossFlow/) | Check the version in the main menu. Export JSON, import it in a fresh window and trace all four arrows. If you switch forks, compare the same file against [the deployment we tested](https://github.com/Grujowmi/FossFlow/actions/runs/26289425485). |
 | [iso-topology 36005f8](https://github.com/NexusFox88/iso-topology/commit/36005f8d850c0dfc6dbb17c6b5858fba58849672) | Review the new node and edge in Git. This example pins positions. Check automatic layouts separately. |
 
-[Download six projects, matched screenshots and the checker](https://raw.githubusercontent.com/NexusFox88/iso-topology/62b3763748c2d3e24186c448d9aad0af24fc17f9/docs/assets/labs/aws-v1.zip). Unpack and run `python3 check.py`. It sorts JSON keys before comparing versions. Diff size depends on file format. We did not time manual drawing.
+[Download all six projects, matched screenshots and the checker](https://raw.githubusercontent.com/NexusFox88/iso-topology/4ebb48d471441f23c91b3b0aa9dd9dbd6306f926/docs/assets/labs/aws-v2.zip). Unpack and run `python3 check.py` to check names, icons, directed edges and saved positions. With iso-topology installed, run `python3 check.py --render` to reopen both iso projects and check the new exports. Make your own edits on a copy.
+
+The checker sorts JSON keys before comparing revisions. Diff size depends on file format. We did not time manual drawing.
 
 ## Will the SVG survive your docs build?
 
