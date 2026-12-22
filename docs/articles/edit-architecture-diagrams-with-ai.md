@@ -39,6 +39,48 @@ python3 check.py before.isotopo.json moved.isotopo.json
 
 Expect `worker moved` and exit code 1 before rendering. Substitute your edited project for `moved.isotopo.json` to review it. Zoom in on the arrows too. The reference drawing still has a clearance warning.
 
+## Did an existing arrow take a detour?
+
+Look at Client → API. Inserting a queue downstream should leave that arrow alone.
+
+Run these commands in the extracted folder. If your installed CLI lacks `review`, build it with `go build -o ./isotopo ./cmd/isotopo` at the root of a main checkout and use the full path to that binary below.
+
+```sh
+isotopo review before.isotopo.json after.isotopo.json
+isotopo review before.isotopo.json moved.isotopo.json --json
+```
+
+The first comparison should show four unchanged routes. The two new connections appear separately under Connections. In the second comparison, look for Worker in `nodes.moved`.
+
+Now add four bends to Client → API. This writes a separate project and leaves both originals intact.
+
+```sh
+python3 - <<'PYTHON'
+import json
+from pathlib import Path
+p = json.loads(Path("after.isotopo.json").read_text())
+target = "to: api.port-left"
+assert p["source"].count(target) == 1
+p["source"] = p["source"].replace(target, target + '''
+      waypoints:
+      - {wx: -210, wy: -19}
+      - {wx: -210, wy: -115}
+      - {wx: -175, wy: -115}
+      - {wx: -175, wy: -19}''')
+Path("detour.isotopo.json").write_text(json.dumps(p))
+PYTHON
+isotopo review before.isotopo.json detour.isotopo.json
+```
+
+```text
+Routes: 3 unchanged, 1 changed, 0 unverified
+  ~ client.port-right → api.port-left: length 127 → 319, bends 0 → 4
+```
+
+The same two ports are still connected, but the path is now 2.5 times as long. Length uses the pre-clip ground track in diagram units. The [CLI report](/reference/cli) also checks the final stroke and ignores viewport translation.
+
+Keep the same projection, design purpose and display width. Check `routes.unverified` for mismatched settings, ambiguous parallel arrows or missing geometry. A detour may avoid an obstacle, so a successful comparison still exits 0. Bad arguments, unreadable files and unsupported projects exit 2.
+
 ## Six arrows, but does the worker get a job?
 
 In the same folder, send the queue’s output to Postgres. Leave every node and position alone. Render the previous coordinate change too.

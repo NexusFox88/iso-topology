@@ -73,6 +73,46 @@ tool is `iso_design` with the previous `layout_state` passed as `previous`.
 The [locally built browser editor](/guides/local-browser-build) uses the same engine and exports a Project JSON containing
 source and layout state; opening that file restores its composition.
 
+### `isotopo review` — compare two saved projects
+
+Run this when someone hands back an edited diagram. Keep both original files.
+The command reads each project, replays its saved layout in memory and writes
+a report to stdout. It leaves both files untouched.
+
+```sh
+isotopo review before.isotopo.json after.isotopo.json
+isotopo review before.isotopo.json after.isotopo.json --json > review.json
+```
+
+Use version 1 projects with a single composite scene and stable part IDs.
+If your installed CLI lacks `review`, run `go build -o ./isotopo ./cmd/isotopo`
+from a checkout of main and use `./isotopo`.
+
+| JSON field | What to check |
+| --- | --- |
+| `nodes` | Added or removed ID paths, changed fields and moves in saved parent-local XYZ coordinates. Explicit source placement can mask a saved move in the picture. |
+| `connections` | Added and removed directed connections, preserved count and changed fields. A new port replaces a connection. A label change keeps its identity. |
+| `routes` | Path changes on preserved connections, unchanged count and unverified matches. New connections have no baseline. |
+| `project_fields` | Changed settings such as the theme, canvas or layout history. |
+| `before` and `after` | Diagnostics for each replay. An existing warning can remain even with an empty diff. |
+
+Empty change lists are omitted. Use `routes.changed` to find a detour.
+`length` measures the pre-clip XY track in diagram units. Curves use sampled
+length and have zero elbow bends. `world_changed` compares those tracks.
+`drawing_changed` compares the submitted stroke after clipping and removes
+the viewport offset. The same length can describe two different paths.
+
+Review `routes.unverified` before accepting an edit. This includes ambiguous
+parallel connections and missing geometry, including top-down views without
+isometric tracks. A different design purpose or display width also marks
+the routes unverified. Use the same settings for both projects.
+The [queue walkthrough](/articles/edit-architecture-diagrams-with-ai) includes
+a reproducible detour.
+
+Exit 0 means the comparison ran, even if a route changed or needs inspection.
+Invalid arguments, unreadable files and unsupported projects exit 2.
+Use the JSON findings for any project-specific CI policy.
+
 ### `isotopo render` — produce SVG + embed assets
 
 ```

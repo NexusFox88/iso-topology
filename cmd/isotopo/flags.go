@@ -87,6 +87,7 @@ func usage() {
   isotopo setup --list
   isotopo doctor
   isotopo version
+  `+reviewUsage+`
   isotopo design [--state layout-state.json] [--width 960] [--reading-views] [--reflow] <input.yaml|input.d2|-> <output-dir>
   isotopo render [--layout dagre|elk] [--projection iso|top] [--readable] [--no-repair] [--report] <input.yaml|input.d2|-> <output-dir>
   isotopo snapshot [--no-repair] [--report] <input> <output-dir>

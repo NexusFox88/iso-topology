@@ -2421,6 +2421,48 @@ python3 check.py before.isotopo.json moved.isotopo.json
 
 Expect `worker moved` and exit code 1 before rendering. Substitute your edited project for `moved.isotopo.json` to review it. Zoom in on the arrows too. The reference drawing still has a clearance warning.
 
+## Did an existing arrow take a detour?
+
+Look at Client → API. Inserting a queue downstream should leave that arrow alone.
+
+Run these commands in the extracted folder. If your installed CLI lacks `review`, build it with `go build -o ./isotopo ./cmd/isotopo` at the root of a main checkout and use the full path to that binary below.
+
+```sh
+isotopo review before.isotopo.json after.isotopo.json
+isotopo review before.isotopo.json moved.isotopo.json --json
+```
+
+The first comparison should show four unchanged routes. The two new connections appear separately under Connections. In the second comparison, look for Worker in `nodes.moved`.
+
+Now add four bends to Client → API. This writes a separate project and leaves both originals intact.
+
+```sh
+python3 - <<'PYTHON'
+import json
+from pathlib import Path
+p = json.loads(Path("after.isotopo.json").read_text())
+target = "to: api.port-left"
+assert p["source"].count(target) == 1
+p["source"] = p["source"].replace(target, target + '''
+      waypoints:
+      - {wx: -210, wy: -19}
+      - {wx: -210, wy: -115}
+      - {wx: -175, wy: -115}
+      - {wx: -175, wy: -19}''')
+Path("detour.isotopo.json").write_text(json.dumps(p))
+PYTHON
+isotopo review before.isotopo.json detour.isotopo.json
+```
+
+```text
+Routes: 3 unchanged, 1 changed, 0 unverified
+  ~ client.port-right → api.port-left: length 127 → 319, bends 0 → 4
+```
+
+The same two ports are still connected, but the path is now 2.5 times as long. Length uses the pre-clip ground track in diagram units. The [CLI report](/reference/cli) also checks the final stroke and ignores viewport translation.
+
+Keep the same projection, design purpose and display width. Check `routes.unverified` for mismatched settings, ambiguous parallel arrows or missing geometry. A detour may avoid an obstacle, so a successful comparison still exits 0. Bad arguments, unreadable files and unsupported projects exit 2.
+
 ## Six arrows, but does the worker get a job?
 
 In the same folder, send the queue’s output to Postgres. Leave every node and position alone. Render the previous coordinate change too.
@@ -9586,6 +9628,46 @@ tool is `iso_design` with the previous `layout_state` passed as `previous`.
 The [locally built browser editor](/guides/local-browser-build) uses the same engine and exports a Project JSON containing
 source and layout state; opening that file restores its composition.
 
+### `isotopo review` — compare two saved projects
+
+Run this when someone hands back an edited diagram. Keep both original files.
+The command reads each project, replays its saved layout in memory and writes
+a report to stdout. It leaves both files untouched.
+
+```sh
+isotopo review before.isotopo.json after.isotopo.json
+isotopo review before.isotopo.json after.isotopo.json --json > review.json
+```
+
+Use version 1 projects with a single composite scene and stable part IDs.
+If your installed CLI lacks `review`, run `go build -o ./isotopo ./cmd/isotopo`
+from a checkout of main and use `./isotopo`.
+
+| JSON field | What to check |
+| --- | --- |
+| `nodes` | Added or removed ID paths, changed fields and moves in saved parent-local XYZ coordinates. Explicit source placement can mask a saved move in the picture. |
+| `connections` | Added and removed directed connections, preserved count and changed fields. A new port replaces a connection. A label change keeps its identity. |
+| `routes` | Path changes on preserved connections, unchanged count and unverified matches. New connections have no baseline. |
+| `project_fields` | Changed settings such as the theme, canvas or layout history. |
+| `before` and `after` | Diagnostics for each replay. An existing warning can remain even with an empty diff. |
+
+Empty change lists are omitted. Use `routes.changed` to find a detour.
+`length` measures the pre-clip XY track in diagram units. Curves use sampled
+length and have zero elbow bends. `world_changed` compares those tracks.
+`drawing_changed` compares the submitted stroke after clipping and removes
+the viewport offset. The same length can describe two different paths.
+
+Review `routes.unverified` before accepting an edit. This includes ambiguous
+parallel connections and missing geometry, including top-down views without
+isometric tracks. A different design purpose or display width also marks
+the routes unverified. Use the same settings for both projects.
+The [queue walkthrough](/articles/edit-architecture-diagrams-with-ai) includes
+a reproducible detour.
+
+Exit 0 means the comparison ran, even if a route changed or needs inspection.
+Invalid arguments, unreadable files and unsupported projects exit 2.
+Use the JSON findings for any project-specific CI policy.
+
 ### `isotopo render` — produce SVG + embed assets
 
 ```
@@ -12479,6 +12561,48 @@ python3 check.py before.isotopo.json moved.isotopo.json
 ```
 
 这次脚本应在渲染前报出 `worker moved`，退出码为 1。把最后一个文件名换成自己修改的项目就能检查你的版本。检查通过后仍要放大看箭头，参考图还有一处连线净空警告。
+
+## 节点没动，箭头绕路了吗？
+
+刚才检查了保存的坐标。再看一眼 Client 到 API 的箭头。加队列时，这条线原本不用动。
+
+在解压目录里运行下面两条命令。如果当前版本还没有 `review`，可以在主仓库 main 分支的根目录执行 `go build -o ./isotopo ./cmd/isotopo`，然后用这个可执行文件的完整路径替换下文的 `isotopo`。
+
+```sh
+isotopo review before.isotopo.json after.isotopo.json
+isotopo review before.isotopo.json moved.isotopo.json --json
+```
+
+第一条应显示四条旧线保持原路径。新增的两条线没有旧路径可比，单独列在 Connections 下。第二条的 `nodes.moved` 会列出 Worker 保存的坐标变化。
+
+试着只给 Client 到 API 加四个折点。下面的脚本会另存一份项目。
+
+```sh
+python3 - <<'PYTHON'
+import json
+from pathlib import Path
+p = json.loads(Path("after.isotopo.json").read_text())
+target = "to: api.port-left"
+assert p["source"].count(target) == 1
+p["source"] = p["source"].replace(target, target + '''
+      waypoints:
+      - {wx: -210, wy: -19}
+      - {wx: -210, wy: -115}
+      - {wx: -175, wy: -115}
+      - {wx: -175, wy: -19}''')
+Path("detour.isotopo.json").write_text(json.dumps(p))
+PYTHON
+isotopo review before.isotopo.json detour.isotopo.json
+```
+
+```text
+Routes: 3 unchanged, 1 changed, 0 unverified
+  ~ client.port-right → api.port-left: length 127 → 319, bends 0 → 4
+```
+
+节点和端口都没动，这条线却长到了原来的 2.5 倍。长度按裁剪前的平面路径计算，单位是图内坐标。`routes.changed` 还会区分平面路径变化和最终绘制路径变化。画布整体平移会被忽略。
+
+比较时保持投影、用途和显示宽度一致。设置不一致、并行连线无法唯一配对或缺少路径数据时，对应的连线会出现在 `routes.unverified`。绕路也可能是为了避障，所以比较成功的退出码仍为 0。参数错误、文件无法读取或项目不受支持时返回 2。详见 [CLI 参考](/reference/cli)。
 
 ## 六条箭头都在，任务还能到 Worker 吗？
 

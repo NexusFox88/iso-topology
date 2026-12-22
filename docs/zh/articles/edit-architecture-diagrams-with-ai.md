@@ -37,6 +37,48 @@ python3 check.py before.isotopo.json moved.isotopo.json
 
 这次脚本应在渲染前报出 `worker moved`，退出码为 1。把最后一个文件名换成自己修改的项目就能检查你的版本。检查通过后仍要放大看箭头，参考图还有一处连线净空警告。
 
+## 节点没动，箭头绕路了吗？
+
+刚才检查了保存的坐标。再看一眼 Client 到 API 的箭头。加队列时，这条线原本不用动。
+
+在解压目录里运行下面两条命令。如果当前版本还没有 `review`，可以在主仓库 main 分支的根目录执行 `go build -o ./isotopo ./cmd/isotopo`，然后用这个可执行文件的完整路径替换下文的 `isotopo`。
+
+```sh
+isotopo review before.isotopo.json after.isotopo.json
+isotopo review before.isotopo.json moved.isotopo.json --json
+```
+
+第一条应显示四条旧线保持原路径。新增的两条线没有旧路径可比，单独列在 Connections 下。第二条的 `nodes.moved` 会列出 Worker 保存的坐标变化。
+
+试着只给 Client 到 API 加四个折点。下面的脚本会另存一份项目。
+
+```sh
+python3 - <<'PYTHON'
+import json
+from pathlib import Path
+p = json.loads(Path("after.isotopo.json").read_text())
+target = "to: api.port-left"
+assert p["source"].count(target) == 1
+p["source"] = p["source"].replace(target, target + '''
+      waypoints:
+      - {wx: -210, wy: -19}
+      - {wx: -210, wy: -115}
+      - {wx: -175, wy: -115}
+      - {wx: -175, wy: -19}''')
+Path("detour.isotopo.json").write_text(json.dumps(p))
+PYTHON
+isotopo review before.isotopo.json detour.isotopo.json
+```
+
+```text
+Routes: 3 unchanged, 1 changed, 0 unverified
+  ~ client.port-right → api.port-left: length 127 → 319, bends 0 → 4
+```
+
+节点和端口都没动，这条线却长到了原来的 2.5 倍。长度按裁剪前的平面路径计算，单位是图内坐标。`routes.changed` 还会区分平面路径变化和最终绘制路径变化。画布整体平移会被忽略。
+
+比较时保持投影、用途和显示宽度一致。设置不一致、并行连线无法唯一配对或缺少路径数据时，对应的连线会出现在 `routes.unverified`。绕路也可能是为了避障，所以比较成功的退出码仍为 0。参数错误、文件无法读取或项目不受支持时返回 2。详见 [CLI 参考](/reference/cli)。
+
 ## 六条箭头都在，任务还能到 Worker 吗？
 
 在同一个练习目录里，把 Queue 的出口改接到 Postgres。保留所有节点和坐标。下面还会重新渲染上一步挪过坐标的副本。
