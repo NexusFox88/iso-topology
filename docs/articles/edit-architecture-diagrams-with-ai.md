@@ -43,7 +43,7 @@ Expect `worker moved` and exit code 1 before rendering. Substitute your edited p
 
 Look at Client → API. Inserting a queue downstream should leave that arrow alone.
 
-Run these commands in the extracted folder. If your installed CLI lacks `review`, build it with `go build -o ./isotopo ./cmd/isotopo` at the root of a main checkout and use the full path to that binary below.
+Run these commands in the extracted folder with [v0.26.0 or later](/getting-started/01-install). To try all three faulty revisions without writing them yourself, download the [reviewer kit](/evaluation).
 
 ```sh
 isotopo review before.isotopo.json after.isotopo.json

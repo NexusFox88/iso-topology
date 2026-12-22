@@ -41,7 +41,7 @@ python3 check.py before.isotopo.json moved.isotopo.json
 
 刚才检查了保存的坐标。再看一眼 Client 到 API 的箭头。加队列时，这条线原本不用动。
 
-在解压目录里运行下面两条命令。如果当前版本还没有 `review`，可以在主仓库 main 分支的根目录执行 `go build -o ./isotopo ./cmd/isotopo`，然后用这个可执行文件的完整路径替换下文的 `isotopo`。
+在解压目录运行下面两条命令。请使用 [v0.26.0 或更高版本](/zh/getting-started/01-install)。想直接比较三种错误，可以下载[评测包](/zh/evaluation)。
 
 ```sh
 isotopo review before.isotopo.json after.isotopo.json

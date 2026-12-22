@@ -13,6 +13,7 @@
   <a href="#在浏览器里改一处"><strong>在线试改</strong></a> ·
   <a href="#让-agent-画第一张图">让 Agent 画图</a> ·
   <a href="#手动安装">安装 CLI</a> ·
+  <a href="https://iso-topology.beauty/zh/evaluation">动手评测</a> ·
   <a href="https://iso-topology.beauty/gallery">作品示例</a> ·
   <a href="https://iso-topology.beauty/zh">中文文档</a> ·
   <a href="README.md">English</a>

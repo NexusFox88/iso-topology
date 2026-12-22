@@ -1,0 +1,64 @@
+---
+title: "Can you spot the broken diagram?"
+sidebarTitle: "Reviewer kit"
+description: "Try a queue insertion, an AWS dead-letter queue and a logo swap. Inspect editable projects and replay the checks locally with the iso-topology CLI."
+---
+
+Two revisions produce byte-identical SVGs. In one of them, the saved position of the worker has changed. How would you catch that in a pull request?
+
+[**Download the reviewer kit** · ZIP, 1.9 MiB](https://raw.githubusercontent.com/NexusFox88/iso-topology/d159ce116ba10aca1e77b3994f795f449a0c24ad/docs/assets/labs/reviewer-v1.zip) · [Inspect the checker](https://github.com/NexusFox88/iso-topology/blob/d159ce116ba10aca1e77b3994f795f449a0c24ad/tools/labs/reviewer/check.py) · [中文](/zh/evaluation)
+
+![The API sends jobs directly to Worker on the left and through Queue on the right. Five existing nodes keep their positions.](/assets/articles/queue-edit/comparison.svg)
+
+## Start with a clean copy
+
+[Install the native CLI](/getting-started/01-install) and Python 3.10 or later. We used iso-topology v0.26.0. Unzip the kit, open a terminal in the folder containing `scorecard.csv` and run:
+
+```sh
+isotopo version
+python3 check.py
+```
+
+On Windows, use `py -3 check.py`. The script checks file hashes and renders the supplied projects in temporary folders. It needs no model or cloud credentials. Expect six PASS lines and a route clearance warning. Inspect that warning at the size you intend to publish.
+
+For your own evaluation, make a copy before editing. Try each change yourself or give your agent only the starting files and the request. Keep the first output, even if you have to fix it.
+
+## 1. Insert a queue without moving the worker
+
+> Open a copy of queue/before.isotopo.json. Insert Queue between API and Worker. Keep the five original nodes in place and leave the Client → API connection alone.
+
+Compare the shipped revisions first. Then replace the second path with your saved project.
+
+```sh
+isotopo review queue/before.isotopo.json queue/after.isotopo.json
+```
+
+The direct connection becomes two. Four existing routes stay unchanged. Try the three faulty projects in the same folder as the second argument.
+
+| Revision | What to inspect |
+| --- | --- |
+| `moved-worker.isotopo.json` | Worker’s saved x shifts by one. Its explicit source position still renders the same picture. |
+| `wrong-target.isotopo.json` | There are still six arrows. Follow Queue’s output to Postgres. |
+| `detour.isotopo.json` | Client still reaches API, but the route now has four bends. |
+
+A successful comparison can report changes. Use [the CLI report](/reference/cli) to find them, then decide whether each change was intended. [Inspect the source diff and routes](/articles/edit-architecture-diagrams-with-ai).
+
+## 2. Where does the dead-letter queue attach?
+
+> Start from aws/iso-before.isotopo.json. Add a dead-letter queue for failed image jobs. Keep the two S3 buckets, the queue and Lambda in place.
+
+Check the start of the new arrow. It belongs to SQS Jobs because the source queue owns the redrive policy. A failed Lambda invocation can still be retried.
+
+The `aws/` folder contains the same pipeline in three native formats. [Compare the saved projects](/guides/open-source-architecture-diagram-tools) or open them in Axoview, FossFLOW and iso-topology. The script inspects all six files and reopens only the two iso-topology projects.
+
+## 3. Hand off a diagram without the artwork folder
+
+Give your agent `kite/brief.md` and `kite/brand/` or open a copy of `kite/draft.isotopo.json` in [Studio](/guides/studio). Rename Dispatch to **Kite Hub** and replace its icon with `brand/kite.svg`.
+
+![Kite Hub in lime receives orders and depot scans, then assigns the fleet and records shipments.](/assets/kite/kite.svg)
+
+Move only the edited project into an empty folder. Disconnect, reopen the project and inspect all seven logos. [Watch the Studio edit](/examples/custom-logos) if you get stuck.
+
+## Record your own result
+
+The maintainers prepared these fixtures. The replay exercises the CLI. It cannot judge legibility, operate Studio or tell you how often a model succeeds. Record the version, actual output, retries, manual fixes and any remaining problems in a copy of [the blank scorecard](https://github.com/NexusFox88/iso-topology/blob/d159ce116ba10aca1e77b3994f795f449a0c24ad/tools/labs/reviewer/scorecard.csv). Keep skipped tasks blank.

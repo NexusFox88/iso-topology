@@ -51,6 +51,7 @@
                 "group": "Start here",
                 "pages": [
                   "quickstart",
+                  "evaluation",
                   "agent/skill",
                   "guides/claude-code-architecture-diagram",
                   "agent/skill-session",
@@ -228,6 +229,7 @@
                 "group": "从这里开始",
                 "pages": [
                   "zh/quickstart",
+                  "zh/evaluation",
                   "zh/agent/skill",
                   "zh/guides/claude-code-architecture-diagram",
                   "zh/concepts/what-is-iso-topology",

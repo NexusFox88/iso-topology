@@ -27,6 +27,7 @@
 - [Source, layout, and manual edits](https://iso-topology.beauty/concepts/source-and-layout.md): Understand which file owns the diagram, when Studio saves, and what dragging changes.
 - [What is iso-topology? Architecture diagrams for coding agents](https://iso-topology.beauty/concepts/what-is-iso-topology.md): Create architecture diagrams with your agent, refine them in local Studio, and keep editable projects with your code. Explore the iso-topology workflow.
 - [Top-down or isometric? Compare an AWS failure-domain view](https://iso-topology.beauty/concepts/why-isometric.md): Compare identical AWS components, availability-zone groups and connections in top-down and isometric projections. Choose the view that makes failure boundaries easier to review.
+- [Can you spot the broken diagram?](https://iso-topology.beauty/evaluation.md): Try a queue insertion, an AWS dead-letter queue and a logo swap. Inspect editable projects and replay the checks locally with the iso-topology CLI.
 - [ClickHouse analytics architecture diagram](https://iso-topology.beauty/examples/clickhouse-architecture.md): A reproducible ClickHouse ecosystem diagram with grouped data sources, a warehouse hub, and query clients.
 - [Draw a parcel network with your own SVG logos](https://iso-topology.beauty/examples/custom-logos.md): Give an agent a folder of SVGs. Replace the dispatch mark in Studio and open the finished diagram offline with just the project file.
 - [A data pipeline with a quality gate and two consumers](https://iso-topology.beauty/examples/data-pipeline.md): An editable order-event pipeline with replayable raw input, validation, quarantine, curated data and separate BI and feature consumers.
@@ -95,6 +96,7 @@
 - [用 GitHub Actions 拦下一次写错库的架构图修改](https://iso-topology.beauty/zh/articles/verify-architecture-diagram-changes.md): 用一份可运行的读写分流练习，检查订单写入、报表查询、连接端口和节点位置，复现一次失败的架构图评审。
 - [iso-topology 是什么？与 Coding Agent 一起绘制架构图](https://iso-topology.beauty/zh/concepts/what-is-iso-topology.md): 用 Agent 创建架构图，在本地 Studio 调整，保存可编辑项目并随代码维护。了解 iso-topology 的绘图、编辑与导出工作流。
 - [俯视还是等距？用 AWS 故障范围做一次对照](https://iso-topology.beauty/zh/concepts/why-isometric.md): 用相同 AWS 组件、可用区分组和连线对照俯视与等距图，检查节点归属、区内依赖和共享入口，选择适合评审问题的视图。
+- [两张一模一样的架构图，哪张改错了？](https://iso-topology.beauty/zh/evaluation.md): 下载可编辑工程，动手加队列、配置 AWS 死信队列、替换企业 Logo。用本地 CLI 检查错接的箭头、绕路和隐藏的坐标变化。
 - [用自己的 Logo 画一张物流架构图](https://iso-topology.beauty/zh/examples/custom-logos.md): 让 Agent 读取本地 SVG，在 Studio 换上正式标志，再把一份可继续编辑的项目交给没有原图的同事。
 - [Kubernetes 架构图怎么画：区分请求流量与管理关系](https://iso-topology.beauty/zh/examples/kubernetes-architecture.md): 用两张可编辑架构图解释 Kubernetes Service、Deployment、ReplicaSet 与 Pod 的关系，提供 YAML 图源、SVG、PNG 和本地复现命令。
 - [安装与版本选择](https://iso-topology.beauty/zh/getting-started/01-install.md): 安装本地 CLI 和 MCP 服务，配置 Go 二进制路径，理解 main 与标签版本。

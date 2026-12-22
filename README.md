@@ -13,6 +13,7 @@ iso-topology lets your coding agent draw 2.5D isometric diagrams with the CLI or
   <a href="#try-an-edit-in-your-browser"><strong>Try an edit</strong></a> ·
   <a href="#let-your-agent-draw">Draw with an agent</a> ·
   <a href="#install-it-yourself">Install the CLI</a> ·
+  <a href="https://iso-topology.beauty/evaluation">Reviewer kit</a> ·
   <a href="https://iso-topology.beauty/gallery">Gallery</a> ·
   <a href="https://iso-topology.beauty/">Docs</a> ·
   <a href="README.zh-CN.md">简体中文</a>
