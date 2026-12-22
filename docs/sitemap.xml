@@ -67,6 +67,9 @@
     <loc>https://iso-topology.beauty/examples/clickhouse-architecture</loc>
   </url>
   <url>
+    <loc>https://iso-topology.beauty/examples/custom-logos</loc>
+  </url>
+  <url>
     <loc>https://iso-topology.beauty/examples/data-pipeline</loc>
   </url>
   <url>
@@ -263,6 +266,9 @@
   </url>
   <url>
     <loc>https://iso-topology.beauty/zh/concepts/why-isometric</loc>
+  </url>
+  <url>
+    <loc>https://iso-topology.beauty/zh/examples/custom-logos</loc>
   </url>
   <url>
     <loc>https://iso-topology.beauty/zh/examples/kubernetes-architecture</loc>

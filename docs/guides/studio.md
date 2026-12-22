@@ -39,6 +39,8 @@ Keep the API logo and existing positions. Save a copy, reopen it and export SVG.
 
 The file picker embeds the image in the project. Copy just that project into an empty folder and reopen it offline to check. If you write `icon: ./logo.svg` in YAML, the renderer embeds the image in the exported SVG. Keep the original image alongside your source for future renders.
 
+[Follow the Kite recording](/examples/custom-logos) to start with a folder of logos, replace the dispatch mark in Studio and hand off a single file.
+
 ## Did the node jump back after the next edit?
 
 [Download the three saved projects](https://raw.githubusercontent.com/NexusFox88/iso-topology/62b3763748c2d3e24186c448d9aad0af24fc17f9/docs/assets/labs/handoff-v1.zip). Open `studio.isotopo.json` and check the position of **Operator** and the new name **Label maker**. Ask your agent to change only **Submit** to **Receive**.

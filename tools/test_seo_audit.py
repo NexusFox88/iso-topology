@@ -44,7 +44,10 @@ class AuditTest(unittest.TestCase):
         return audit(CONFIG, BASE, loader)
 
     def test_caption_tracks_must_survive_page_rendering(self):
-        for path in ("/guides/edit-ai-generated-diagrams", "/zh/guides/edit-ai-generated-diagrams"):
+        for path in (
+            "/guides/edit-ai-generated-diagrams", "/zh/guides/edit-ai-generated-diagrams",
+            "/examples/custom-logos", "/zh/examples/custom-logos",
+        ):
             url = BASE + path
             for languages, passed in [([], False), (["en"], False), (["en", "en"], False), (["en", "zh"], True)]:
                 body = html(url) + "".join(f'<track kind="captions" srclang="{lang}" src="https://example.test/{lang}.vtt" />' for lang in languages)

@@ -1,5 +1,43 @@
 [
   {
+    "source": "docs/assets/kite/draft.yaml",
+    "before": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "max_bends": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "source": "docs/assets/kite/kite.yaml",
+    "before": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "max_bends": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
     "source": "samples/topology/ai-platform/input.yaml",
     "before": [
       2,

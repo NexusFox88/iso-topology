@@ -120,6 +120,7 @@
               {
                 "group": "Applications & change",
                 "pages": [
+                  "examples/custom-logos",
                   "examples/multi-tenant-saas",
                   "examples/webhook-failure-handling",
                   "examples/microservices",
@@ -260,6 +261,7 @@
               {
                 "group": "实战示例",
                 "pages": [
+                  "zh/examples/custom-logos",
                   "zh/examples/kubernetes-architecture",
                   "zh/guides/edit-ai-generated-diagrams",
                   "zh/articles/edit-architecture-diagrams-with-ai",

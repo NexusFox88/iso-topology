@@ -247,7 +247,8 @@ def page_errors(url, final, headers, body):
     if not any(s.strip() for s in meta.meta.get("description", [])):
         errors.append("missing description")
     if urlsplit(url).path.rstrip("/") in {
-        "/guides/edit-ai-generated-diagrams", "/zh/guides/edit-ai-generated-diagrams"
+        "/guides/edit-ai-generated-diagrams", "/zh/guides/edit-ai-generated-diagrams",
+        "/examples/custom-logos", "/zh/examples/custom-logos",
     } and sorted(meta.caption_languages) != ["en", "zh"]:
         errors.append("missing or duplicate English/Chinese video caption tracks")
     if any(normalized(urljoin(url, src))[:2] != normalized(url)[:2] for src in meta.unchecked_tracks):

@@ -137,7 +137,10 @@
 /* Curated architecture collection: let the work lead, with quiet editorial chrome. */
 .iso-collection{color:var(--iso-ink);margin:4px 0 48px}
 .iso-collection a{text-decoration:none!important;border:0}
-.iso-collection-intro{display:flex;align-items:center;justify-content:space-between;gap:24px;margin:0 0 22px}
+.iso-collection-nav{display:flex;flex-wrap:wrap;gap:0 24px;margin-bottom:22px;border-bottom:1px solid var(--iso-line)}
+.iso-collection-nav a{display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:550;color:var(--iso-ink)}
+.iso-collection-nav a:hover{color:var(--iso-brand)}
+.iso-collection-intro{display:flex;align-items:center;justify-content:space-between;gap:24px;margin:0 0 6px}
 .iso-collection-intro p{margin:0;font-size:15px;line-height:1.7;color:var(--iso-muted)}
 .iso-collection-intro>a{flex:none;font-size:12px;font-weight:600;color:var(--iso-brand)}
 .iso-spotlights,.iso-case-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 22px}
@@ -266,6 +269,11 @@
 /* Match the image mat to each product scene, including wide thumbnails. */
 .iso-case[data-case="duckdb-workbench"] .iso-case-art { background: #f7f1dc; }
 .iso-case[data-case="langchain-agent-loop"] .iso-case-art { background: #071e1b; }
+.iso-spotlights .iso-case[data-case="custom-logos"]:first-child .iso-case-art { background: #070c20; aspect-ratio: 1.55; }
+@media(max-width:640px){
+  .iso-spotlights > .iso-case:first-child {align-items:stretch}
+  .iso-spotlights .iso-case[data-case="custom-logos"]:first-child .iso-case-art {aspect-ratio:1.88}
+}
 .iso-case[data-case="posthog-event-factory"] .iso-case-art { background: #fff6e7; }
 .iso-case[data-case="e2b-code-lab"] .iso-case-art { background: #16141d; }
 .iso-case[data-case="daytona-dev-workspace"] .iso-case-art { background: #eaf3f4; }

@@ -1,5 +1,14 @@
 [
   {
+    "id": "custom-logos",
+    "source": "docs/assets/kite/kite.yaml",
+    "template": "/assets/gallery/custom-logos.yaml",
+    "source_sha256": "afaf8674f0f61becc0b37ac52e49e7a5ca9059b979602a3bab01faf1cfbdf328",
+    "image": "/assets/kite/kite.png",
+    "svg": "/assets/kite/kite.svg",
+    "page": "/examples/custom-logos"
+  },
+  {
     "id": "posthog-event-factory",
     "source": "docs/assets/cases/posthog-event-factory.json",
     "template": "/assets/gallery/posthog-event-factory.yaml",

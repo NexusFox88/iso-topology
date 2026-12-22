@@ -39,6 +39,8 @@ YAML 支持画布操作。普通 JSON 和 D2 文件可在源码面板编辑和�
 
 文件选择器把图片嵌入项目。把项目单独复制到空目录，断网后重新打开，仍能看到标志。用 YAML 写 `icon: ./logo.svg` 时，渲染器会把图片嵌入导出的 SVG，今后从图源重新生成仍需保留原图。
 
+[跟着录屏做一次](/zh/examples/custom-logos)，从本地品牌目录开始，给调度中心换上自己的标志，再把单个项目文件交给同事。
+
 ## 交给 Agent 之后，节点又跳回去了？
 
 [下载同一张图的三个版本](https://raw.githubusercontent.com/NexusFox88/iso-topology/62b3763748c2d3e24186c448d9aad0af24fc17f9/docs/assets/labs/handoff-v1.zip)。打开 `studio.isotopo.json`，确认 **Operator** 已移动、**Renderer** 已改成 **Label maker**。然后让 Agent 只把 **Submit** 改成 **Receive**。

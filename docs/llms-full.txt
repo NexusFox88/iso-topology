@@ -3339,6 +3339,72 @@ The project-authored diagram source is available under [Apache-2.0](https://gith
 
 ---
 
+## Draw a parcel network with your own SVG logos
+Source: https://iso-topology.beauty/examples/custom-logos
+
+Give an agent a folder of SVGs. Replace the dispatch mark in Studio and open the finished diagram offline with just the project file.
+
+The delivery team has a new logo. You have the dispatch diagram. Your colleague has neither the artwork folder nor access to your laptop. What do you send?
+
+[**Kite’s editable project**](/assets/kite/kite.isotopo.json) contains all seven marks. Open it in [Studio](/guides/studio), double-click the lime hub and choose **Icon & Text → Replace…** to try your own.
+
+![Orders and Depot feed the lime Kite Hub. The hub assigns Fleet and writes Ledger. Fleet updates Tracking.](/assets/kite/kite.svg)
+
+[Watch the 34-second demo](#replace-the-dispatch-mark) · [Full-size SVG](/assets/kite/kite.svg) · [PNG](/assets/kite/kite.png) · [Before the edit](/assets/kite/draft.isotopo.json) · [中文](/zh/examples/custom-logos)
+
+## Start with a folder of logos
+
+Kite is a fictional parcel carrier. A customer order arrives by way of **Store → Orders**. A barcode scan comes straight from **Depot**. They meet at the same dispatch service. This distinction matters when a shipment is booked but the parcel hasn't arrived.
+
+Download the [Kite exercise](https://raw.githubusercontent.com/NexusFox88/iso-topology/d65df9ace472c1b95f7f6e3f1aaaacb332046773/docs/assets/labs/kite-v1.zip) and unpack it. Give your coding agent access to that directory. For a fresh drawing, use only `brief.md` and `brand/` as inputs. The eight SVGs include a spare, `kite.svg`, for the designer.
+
+```text wrap
+Read brief.md and list the SVGs in ./brand/. Use iso-topology to draw the six links in the brief. Match filenames to services, use dispatch.svg for Dispatch and leave kite.svg for my edit.
+
+Embed each SVG in its node. Save draft.isotopo.json and draft.svg. Check that the white marks are visible on purple, then open the project in Studio.
+```
+
+The diagram above uses a specific layout. To reproduce it exactly, [install iso-topology](/getting-started/01-install) and run these commands in the exercise folder with Python 3.
+
+```bash
+python3 embed.py
+isotopo design kite.yaml draft
+isotopo studio draft/project.isotopo.json
+```
+
+The supplied script reads the SVGs referenced by `network.yaml` and writes their bytes into `kite.yaml` as data URIs. An icon path such as `./brand/orders.svg` by itself still depends on a file. Use self-contained SVGs you have permission to share. Anyone with the project can extract the embedded images.
+
+## Replace the dispatch mark
+
+Open the address printed by Studio. To jump straight here with the bundled [draft](/assets/kite/draft.isotopo.json), run `isotopo studio draft.isotopo.json` on a copy. Studio saves changes to the file you open.
+
+1. Fit the canvas and double-click **Dispatch**. Choose **Icon & Text**.
+2. Change the label to **Kite Hub**. Scroll to **Icon**, select **Replace…** and pick `brand/kite.svg`.
+3. Click **Update** and wait for the save. The arrow becomes a three-piece kite. The six connections stay in place.
+
+<video controls playsInline preload="none" width="100%" crossOrigin="anonymous" poster="/assets/kite/brand-folder.png" aria-label="From local SVGs to a new logo in Studio and an offline export">
+<source src="/assets/kite/walkthrough.mp4" type="video/mp4" />
+<track kind="captions" src="https://cdn.jsdelivr.net/gh/NexusFox88/iso-topology@d65df9ace472c1b95f7f6e3f1aaaacb332046773/docs/assets/kite/en.vtt" srcLang="en" label="English" />
+<track kind="captions" src="https://cdn.jsdelivr.net/gh/NexusFox88/iso-topology@d65df9ace472c1b95f7f6e3f1aaaacb332046773/docs/assets/kite/zh.vtt" srcLang="zh" label="中文" />
+</video>
+
+The silent recording starts with the source Codex wrote. It replays the local commands, then shows the Studio edit using browser automation at 0:09. At 0:25 the CLI loses access to the network and the brand folder. Its offline SVG matches the approved export byte for byte. [Download MP4](/assets/kite/walkthrough.mp4).
+
+## Hand off one file
+
+Copy the project Studio just saved into an empty directory as `kite.isotopo.json`. With the CLI installed, disconnect from the network and run these commands there.
+
+```bash
+isotopo design kite.isotopo.json review
+isotopo studio kite.isotopo.json
+```
+
+Open `review/topology.svg`. Look for the kite in the center, the Depot barcode and the pin on Tracking. In Studio, try renaming Fleet and reload after saving. Share the project for further edits and the exported SVG for viewing.
+
+[Adapt the Gallery template](/guides/start-from-gallery#custom-logos) · [Check a diagram change in CI](/articles/verify-architecture-diagram-changes)
+
+---
+
 ## A data pipeline with a quality gate and two consumers
 Source: https://iso-topology.beauty/examples/data-pipeline
 
@@ -4441,31 +4507,31 @@ Explore systems, visual styles and editable architecture templates.
 
 <div className="iso-collection-intro">
 
-<p>Choose a question. Explore the system. Make your next change.</p><a href="/guides/start-from-gallery">How to use a template <span aria-hidden="true">↗</span></a>
+<p>Pick a diagram to edit in Studio or with your agent.</p><a href="/guides/start-from-gallery">How to use a template <span aria-hidden="true">↗</span></a>
 
 </div>
 
 <div role="navigation" className="iso-collection-nav" aria-label="Browse architecture cases">
 
-<a href="#cloud">Cloud &amp; deployment</a><a href="#applications">Applications &amp; change</a><a href="#data">AI &amp; data</a>
+<a href="#cloud">Cloud</a><a href="#applications">Applications</a><a href="#data">AI &amp; data</a>
 
 </div>
 
 <div className="iso-spotlights" aria-label="Featured architecture examples">
 
-<div className="iso-case" data-case="posthog-event-factory">
+<div className="iso-case" data-case="custom-logos">
 
-  <a className="iso-case-art" href="/examples/posthog-event-factory" aria-label="View PostHog event factory"><img src="/assets/cases/posthog-event-factory.png" alt="Separate analytics events, replay storage and feature flags." loading="eager" decoding="async" /></a>
+  <a className="iso-case-art" href="/examples/custom-logos" aria-label="View Kite parcel network"><img src="/assets/kite/kite.png" alt="Use your own SVG logos and hand off one editable file." loading="eager" decoding="async" /></a>
 
 <div className="iso-case-copy">
 
-<span className="iso-case-kicker">APPLICATIONS / CHANGE</span><h3><a href="/examples/posthog-event-factory">PostHog event factory<span aria-hidden="true">↗</span></a></h3><p>Separate analytics events, replay storage and feature flags.</p>
+<span className="iso-case-kicker">APPLICATIONS / CHANGE</span><h3><a href="/examples/custom-logos">Kite parcel network<span aria-hidden="true">↗</span></a></h3><p>Use your own SVG logos and hand off one editable file.</p>
 
 </div>
 
 <div className="iso-case-actions">
 
-<a href="/examples/posthog-event-factory">Explore case</a><a href="/assets/gallery/posthog-event-factory.yaml" download>Get template</a><a href="/guides/start-from-gallery#posthog-event-factory">Use with agent<span aria-hidden="true"> ↗</span></a>
+<a href="/examples/custom-logos">Explore case</a><a href="/assets/kite/kite.isotopo.json" download>Get project</a><a href="/guides/start-from-gallery#custom-logos">Use with agent<span aria-hidden="true"> ↗</span></a>
 
 </div>
 
@@ -4586,6 +4652,24 @@ Explore systems, visual styles and editable architecture templates.
 </div>
 
 <div className="iso-case-grid">
+
+<div className="iso-case" data-case="posthog-event-factory">
+
+  <a className="iso-case-art" href="/examples/posthog-event-factory" aria-label="View PostHog event factory"><img src="/assets/cases/posthog-event-factory.png" alt="Separate analytics events, replay storage and feature flags." loading="lazy" decoding="async" /></a>
+
+<div className="iso-case-copy">
+
+<span className="iso-case-kicker">APPLICATIONS / CHANGE</span><h3><a href="/examples/posthog-event-factory">PostHog event factory<span aria-hidden="true">↗</span></a></h3><p>Separate analytics events, replay storage and feature flags.</p>
+
+</div>
+
+<div className="iso-case-actions">
+
+<a href="/examples/posthog-event-factory">Explore case</a><a href="/assets/gallery/posthog-event-factory.yaml" download>Get template</a><a href="/guides/start-from-gallery#posthog-event-factory">Use with agent<span aria-hidden="true"> ↗</span></a>
+
+</div>
+
+</div>
 
 <div className="iso-case" data-case="microservices">
 
@@ -7503,6 +7587,30 @@ Open the local Studio URL printed in the terminal. Studio saves accepted edits t
 
 The templates are diagram documents. They do not deploy cloud resources or process real events.
 
+<span id="custom-logos" />
+
+## Kite parcel network
+
+Use your own SVG logos and hand off one editable file. [Read the case](/examples/custom-logos) · [Download template](/assets/gallery/custom-logos.yaml) · [Plain-text request](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/gallery/custom-logos-agent.txt)
+
+```text
+Use iso-topology to adapt the Kite parcel network example.
+If iso-topology is missing, install it following:
+https://iso-topology.beauty/getting-started/01-install
+Download this editable source into the current project folder:
+https://iso-topology.beauty/assets/gallery/custom-logos.yaml
+Read the example's scope and relationships:
+https://iso-topology.beauty/examples/custom-logos
+
+Read the SVGs in the local brand/ folder. Ask which service to change if the mapping is unclear. Replace the Kite Hub mark with our own logo and rename the hub. Embed the SVG bytes in the node icon as a data URI. Keep all six links and the current layout. Reopen a copy of the project in an empty folder without the original logos and check every mark.
+
+Author the changes for me; do not ask me to write the diagram source.
+Validate the result and inspect labels, routes and arrowheads.
+Save the edited source and a project with its layout state.
+Export SVG, reopen the saved project, and confirm the export matches.
+Give me the image and local file paths so I can keep editing.
+```
+
 
 ## PostHog event factory
 
@@ -8040,6 +8148,8 @@ Keep the API logo and existing positions. Save a copy, reopen it and export SVG.
 ```
 
 The file picker embeds the image in the project. Copy just that project into an empty folder and reopen it offline to check. If you write `icon: ./logo.svg` in YAML, the renderer embeds the image in the exported SVG. Keep the original image alongside your source for future renders.
+
+[Follow the Kite recording](/examples/custom-logos) to start with a folder of logos, replace the dispatch mark in Studio and hand off a single file.
 
 ## Did the node jump back after the next edit?
 
@@ -12616,6 +12726,72 @@ Source: https://iso-topology.beauty/zh/concepts/why-isometric
 
 ---
 
+## 用自己的 Logo 画一张物流架构图
+Source: https://iso-topology.beauty/zh/examples/custom-logos
+
+让 Agent 读取本地 SVG，在 Studio 换上正式标志，再把一份可继续编辑的项目交给没有原图的同事。
+
+调度中心刚换了 Logo。你手里有架构图和品牌素材，同事的离线电脑上装了 iso-topology。要把哪些文件发给他？
+
+把 [Kite 可编辑项目](/assets/kite/kite.isotopo.json) 给他就够了。7 个图标都在文件里。想先试自己的 Logo，可以直接在 [Studio](/zh/guides/studio) 双击黄绿色的调度中心，选 **图标与文字 → 替换…**。
+
+![订单和仓库扫码汇入中央的 Kite Hub，再派车、写入运单库。车队向右侧的追踪服务上报位置。](/assets/kite/kite.svg)
+
+[看 34 秒录屏](#在-studio-换上正式标志) · [放大查看 SVG](/assets/kite/kite.svg) · [下载 PNG](/assets/kite/kite.png) · [精修前的项目](/assets/kite/draft.isotopo.json) · [English](/examples/custom-logos)
+
+## 让 Agent 读取品牌目录
+
+Kite 是一家虚构的物流公司。顾客下单后，订单经 **Store → Orders** 进入调度中心。包裹到仓后，**Depot** 才会发来第一次扫码记录。排查「有订单，没揽收」时，就要分开看这两条线。
+
+下载并解压 [Kite 练习包](https://raw.githubusercontent.com/NexusFox88/iso-topology/d65df9ace472c1b95f7f6e3f1aaaacb332046773/docs/assets/labs/kite-v1.zip)。要从头画，可以只把 `brief.md` 和 `brand/` 交给编程 Agent。目录里有 8 份原创 SVG，第一版用其中 7 份，留一份给设计师定稿。
+
+```text wrap
+读 brief.md，列出 ./brand/ 里的 SVG。用 iso-topology 画出需求里的六条连接。按文件名匹配服务，Dispatch 先用 dispatch.svg，留下 kite.svg 让我手动换。
+
+把 SVG 数据内嵌到各自的节点，保存 draft.isotopo.json 和 draft.svg。检查紫色底板上的白色图标是否清楚，然后用 Studio 打开项目。
+```
+
+想得到和上图相同的构图，可以先[安装 iso-topology](/zh/getting-started/01-install)，在解压目录用 Python 3 运行随包脚本。
+
+```bash
+python3 embed.py
+isotopo design kite.yaml draft
+isotopo studio draft/project.isotopo.json
+```
+
+脚本按 `network.yaml` 中的路径读取 SVG，把图像数据写入 `kite.yaml`。如果只写 `./brand/orders.svg` 这样的相对路径，换电脑后仍要带上原图。建议使用自包含的 SVG，交付前也请确认素材可以分享，拿到项目的人能提取其中的图片。
+
+## 在 Studio 换上正式标志
+
+打开终端打印的本地地址。也可以直接下载[精修前的项目](/assets/kite/draft.isotopo.json)，复制一份，在副本所在目录运行 `isotopo studio draft.isotopo.json`。Studio 会把修改写回当前打开的文件。
+
+1. 点「适应窗口」，双击 **Dispatch**，打开 **图标与文字**。
+2. 把标签改成 **Kite Hub**。下滑到 **图标**，点击 **替换…**，选择 `brand/kite.svg`。
+3. 点击 **更新**，等自动保存完成。中心的箭头换成了三片式风筝标志，原来的六条连接都保留下来。
+
+<video controls playsInline preload="none" width="100%" crossOrigin="anonymous" poster="/assets/kite/brand-folder.png" aria-label="本地 SVG 素材、Studio 换标与离线重开">
+<source src="/assets/kite/walkthrough.mp4" type="video/mp4" />
+<track kind="captions" src="https://cdn.jsdelivr.net/gh/NexusFox88/iso-topology@d65df9ace472c1b95f7f6e3f1aaaacb332046773/docs/assets/kite/zh.vtt" srcLang="zh" label="中文" />
+<track kind="captions" src="https://cdn.jsdelivr.net/gh/NexusFox88/iso-topology@d65df9ace472c1b95f7f6e3f1aaaacb332046773/docs/assets/kite/en.vtt" srcLang="en" label="English" />
+</video>
+
+这段无声录屏从 Codex 编写的图源开始，前 9 秒重放素材读取和生成命令，随后用浏览器自动操作 Studio 演示换标。第 25 秒起禁止渲染进程联网和读取品牌目录。离线导出的 SVG 与定稿逐字节一致。[下载 MP4](/assets/kite/walkthrough.mp4)。
+
+## 同事只拿到一个文件
+
+把 Studio 刚保存的项目单独复制到空目录，命名为 `kite.isotopo.json`。在已经安装 CLI 的电脑上断开网络，进入该目录运行下面两条命令。
+
+```bash
+isotopo design kite.isotopo.json review
+isotopo studio kite.isotopo.json
+```
+
+打开 `review/topology.svg`，看中央的风筝、左下的仓库条码和最右侧的定位标志是否都在。再到 Studio 里给 Fleet 改个名字，保存后刷新。需要继续改图的同事拿项目文件，看图的同事拿导出的 SVG。
+
+[回到 Gallery](/gallery) · [在 CI 里检查架构图变更](/zh/articles/verify-architecture-diagram-changes)
+
+---
+
 ## Kubernetes 架构图怎么画：区分请求流量与管理关系
 Source: https://iso-topology.beauty/zh/examples/kubernetes-architecture
 
@@ -14004,6 +14180,8 @@ YAML 支持画布操作。普通 JSON 和 D2 文件可在源码面板编辑和�
 ```
 
 文件选择器把图片嵌入项目。把项目单独复制到空目录，断网后重新打开，仍能看到标志。用 YAML 写 `icon: ./logo.svg` 时，渲染器会把图片嵌入导出的 SVG，今后从图源重新生成仍需保留原图。
+
+[跟着录屏做一次](/zh/examples/custom-logos)，从本地品牌目录开始，给调度中心换上自己的标志，再把单个项目文件交给同事。
 
 ## 交给 Agent 之后，节点又跳回去了？
 

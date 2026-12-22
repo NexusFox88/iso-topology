@@ -1,5 +1,20 @@
 [
   {
+    "id": "custom-logos",
+    "title": "Kite parcel network",
+    "question": "Use your own SVG logos and hand off one editable file.",
+    "category": "applications",
+    "source": "docs/assets/kite/kite.yaml",
+    "image": "/assets/kite/kite.png",
+    "project": "/assets/kite/kite.isotopo.json",
+    "svg": "/assets/kite/kite.svg",
+    "page": "/examples/custom-logos",
+    "edit_node": "dispatch",
+    "request": "Read the SVGs in the local brand/ folder. Ask which service to change if the mapping is unclear. Replace the Kite Hub mark with our own logo and rename the hub. Embed the SVG bytes in the node icon as a data URI. Keep all six links and the current layout. Reopen a copy of the project in an empty folder without the original logos and check every mark.",
+    "featured": true,
+    "request_summary_zh": "读取本地品牌目录，替换调度中心的 Logo 并离线重开。"
+  },
+  {
     "id": "posthog-event-factory",
     "title": "PostHog event factory",
     "question": "Separate analytics events, replay storage and feature flags.",
@@ -10,7 +25,7 @@
     "page": "/examples/posthog-event-factory",
     "edit_node": "cdp",
     "request": "Adapt the event sources to our application. Keep analytics ingestion, replay storage and feature-flag evaluation as distinct paths. Retain the coral, yellow and lavender blocks, dark outlines and hard shadows.",
-    "featured": true,
+    "featured": false,
     "request_summary_zh": "把事件来源换成我们的应用。"
   },
   {

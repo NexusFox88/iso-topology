@@ -14,16 +14,21 @@ def generate():
  outputs={}; records=[]
  templates=json.loads(subprocess.check_output(['go','run','./tools/gallery/export'],cwd=ROOT))
  def card(c,featured=False):
+  download=c.get('project',c['template'])
+  action='Get project' if 'project' in c else 'Get template'
   id=c['id'];alt=html.escape(c['question'],quote=True)
   return f'''<div className="iso-case" data-case="{id}">
   <a className="iso-case-art" href="{c['page']}" aria-label="View {html.escape(c['title'],quote=True)}"><img src="{c['image']}" alt="{alt}" loading="{'eager' if featured else 'lazy'}" decoding="async" /></a>
   <div className="iso-case-copy"><span className="iso-case-kicker">{ {'cloud':'CLOUD / DEPLOYMENT','applications':'APPLICATIONS / CHANGE','data':'AI / DATA'}[c['category']] }</span><h3><a href="{c['page']}">{html.escape(c['title'])}<span aria-hidden="true">↗</span></a></h3><p>{html.escape(c['question'])}</p></div>
-  <div className="iso-case-actions"><a href="{c['page']}">Explore case</a><a href="{c['template']}" download>Get template</a><a href="/guides/start-from-gallery#{id}">Use with agent<span aria-hidden="true"> ↗</span></a></div>
+  <div className="iso-case-actions"><a href="{c['page']}">Explore case</a><a href="{download}" download>{action}</a><a href="/guides/start-from-gallery#{id}">Use with agent<span aria-hidden="true"> ↗</span></a></div>
 </div>'''
  for c in cases:
   source=ROOT/c['source'];assert source.is_file(),source
   c['template']=f"/assets/gallery/{c['id']}.yaml"
   outputs['docs'+c['template']]=templates[c['id']]
+  if 'project' in c:
+   saved=json.loads((ROOT/('docs'+c['project'])).read_text())
+   assert saved['source']==templates[c['id']] and saved['layout_state']['positions'], c['id']
   # The source is the template; source + state projects are produced by design.
   prompt=f'''Use iso-topology to adapt the {c['title']} example.
 If iso-topology is missing, install it following:
@@ -51,8 +56,8 @@ mode: "wide"
 ---
 
 <div className="iso-collection">
-<div className="iso-collection-intro"><p>Choose a question. Explore the system. Make your next change.</p><a href="/guides/start-from-gallery">How to use a template <span aria-hidden="true">↗</span></a></div>
-<div role="navigation" className="iso-collection-nav" aria-label="Browse architecture cases"><a href="#cloud">Cloud &amp; deployment</a><a href="#applications">Applications &amp; change</a><a href="#data">AI &amp; data</a></div>
+<div className="iso-collection-intro"><p>Pick a diagram to edit in Studio or with your agent.</p><a href="/guides/start-from-gallery">How to use a template <span aria-hidden="true">↗</span></a></div>
+<div role="navigation" className="iso-collection-nav" aria-label="Browse architecture cases"><a href="#cloud">Cloud</a><a href="#applications">Applications</a><a href="#data">AI &amp; data</a></div>
 <div className="iso-spotlights" aria-label="Featured architecture examples">
 '''
  gallery=intro+'\n'.join(card(c,True) for c in cases if c['featured'])+'\n</div>\n'
