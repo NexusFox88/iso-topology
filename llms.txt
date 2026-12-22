@@ -2,9 +2,18 @@
 
 > iso-topology is an open-source Go CLI and library that renders a small text DSL into design-grade 2.5D isometric SVG architecture diagrams. It is a diagram-as-code tool built agent-first: an LLM can discover the DSL (`isotopo capabilities`), validate documents before render (JSONPath-located issues with fix suggestions; exit codes 0 clean / 2 warnings / 3 errors), and produce deterministic, git-diffable SVG. Capabilities v0.5.0: 18 iso shapes, 9 composition primitives, declarative layout/place positioning (no hand-computed coordinates), 203 built-in icons including real brand logos.
 
-Install the skill: `npx --yes skills@latest add NexusFox88/iso-topology --skill draw-iso-diagram`. It teaches a coding agent to create, inspect and continuously edit diagrams. Install the renderer separately when needed: `npm install -g @nexusfox88/iso-topology@latest`, or use the native installer without Node or Go. The local CLI, MCP server and Studio share the engine. The MCP server (`isotopo-mcp`) exposes nine tools: capabilities, design, node appearance, validate, evaluate, repair, render, snapshot, and preview. Inputs: `.yaml`, `.d2`, `.json`; saved `.isotopo.json` projects retain source and layout for the next edit. SVG rendering runs locally; PNG/PDF export needs an external rasterizer.
+Install the skill: `npx --yes skills@latest add NexusFox88/iso-topology-skills --skill draw-iso-diagram`. It teaches a coding agent to create, inspect and continuously edit diagrams. Install the renderer separately when needed: `npm install -g @nexusfox88/iso-topology@latest`, or use the native installer without Node or Go. The local CLI, MCP server and Studio share the engine. The MCP server (`isotopo-mcp`) exposes nine tools: capabilities, design, node appearance, validate, evaluate, repair, render, snapshot, and preview. Inputs: `.yaml`, `.d2`, `.json`; saved `.isotopo.json` projects retain source and layout for the next edit. SVG rendering runs locally; PNG/PDF export needs an external rasterizer.
 
 Official documentation: https://iso-topology.beauty/ — for setup, examples and current feature limits.
+
+## Editable examples
+
+- [README](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/README.md) · [简体中文](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/README.zh-CN.md) — install the CLI or skill, edit a diagram and reopen the saved project.
+- [Move reporting reads to a replica](https://iso-topology.beauty/guides/open-source-architecture-diagram-tools) — compare the read path and verify that orders still write to the primary.
+- [Edit an AWS diagram](https://iso-topology.beauty/guides/agent-isometric-cloud-architecture) — rename the ECS service, then put SQS between it and the worker.
+- [Trace a Python app with Claude Code](https://iso-topology.beauty/guides/claude-code-architecture-diagram) — check the SVG and SQLite writes against the script.
+- [Insert a queue](https://iso-topology.beauty/articles/edit-architecture-diagrams-with-ai) — inspect the diff and compare five saved positions before and after the edit.
+- [Use local logos in Studio](https://iso-topology.beauty/examples/custom-logos) — replace a logo and reopen the project without the artwork folder.
 
 ## Agent integration
 
@@ -31,7 +40,6 @@ Official documentation: https://iso-topology.beauty/ — for setup, examples and
 
 ## Optional
 
-- [README](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/README.md): pitch, gallery, FAQ, comparison vs Mermaid/D2
 - [Onboarding](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/getting-started/00-onboarding.md): one paste-into-Claude block that installs and teaches everything
 - [Tutorial](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/getting-started/01-install.md): manual path, five steps from install to published scene
 - [Why isometric](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/concepts/why-isometric.md): design rationale

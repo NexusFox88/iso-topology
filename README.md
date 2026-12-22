@@ -7,158 +7,142 @@
 
 <h1 align="center">Draw and edit architecture diagrams with your agent.</h1>
 
-Use the CLI or MCP to generate an isometric diagram. Drag nodes and reroute connections in local Studio. Publish the SVG and keep the editable project in Git.
-
-**Try an edit in your browser**　[Move reads to a replica](https://nexusfox88.github.io/iso-topology/?example=replica) · [Rename an AWS service](https://nexusfox88.github.io/iso-topology/?example=aws)
-
-No install required. Export the SVG and reopen the project to check your edit. For local use, download the [replica](docs/assets/read-routing/primary.isotopo.json) or [AWS](docs/assets/aws-agent/before.isotopo.json) project.
+iso-topology lets your coding agent draw 2.5D isometric diagrams with the CLI or MCP. Drag nodes and reroute connections in local Studio. Publish the SVG and keep the editable `.isotopo.json` project in Git.
 
 <p align="center">
-  <a href="#give-your-agent-a-diagramming-skill"><strong>Install the skill</strong></a> ·
-  <a href="#let-your-agent-draw">Draw your first diagram</a> ·
-  <a href="#install-it-yourself">Manual install</a> ·
+  <a href="#try-an-edit-in-your-browser"><strong>Try an edit</strong></a> ·
+  <a href="#let-your-agent-draw">Draw with an agent</a> ·
+  <a href="#install-it-yourself">Install the CLI</a> ·
   <a href="https://iso-topology.beauty/gallery">Gallery</a> ·
-  <a href="https://iso-topology.beauty/">Documentation</a> ·
+  <a href="https://iso-topology.beauty/">Docs</a> ·
   <a href="README.zh-CN.md">简体中文</a>
 </p>
 
-[![A 2.5D knowledge-system architecture with horizontal labels for document ingestion and live retrieval](docs/assets/articles/mermaid-isometric/02-rag-hero.svg)](docs/assets/articles/mermaid-isometric/02-rag.svg)
+[![Documents flow into a vector database. At query time the retriever reads from it and calls the language model.](docs/assets/articles/mermaid-isometric/02-rag-hero.svg)](docs/assets/articles/mermaid-isometric/02-rag.svg)
 
-<p align="center"><sub>Document ingestion + live retrieval · An authored example with an editorial frame<br><a href="docs/assets/articles/mermaid-isometric/02-rag.svg">View rendered SVG</a> · <a href="docs/assets/articles/mermaid-isometric/02-rag.yaml">Explore the source</a></sub></p>
+<p align="center"><sub>One vector database, two paths · <a href="docs/assets/articles/mermaid-isometric/02-rag.yaml">RAG source</a> · <a href="https://iso-topology.beauty/articles/mermaid-to-isometric-architecture-diagrams">Compare the same graph in Mermaid</a></sub></p>
 
-[Compare tools](https://iso-topology.beauty/guides/open-source-architecture-diagram-tools) · [Draw ECS and SQS with AWS icons](https://iso-topology.beauty/guides/agent-isometric-cloud-architecture) · [Watch Claude Code trace a Python app](https://iso-topology.beauty/guides/claude-code-architecture-diagram)
+## Try an edit in your browser
+
+**[Move reporting reads to a replica](https://nexusfox88.github.io/iso-topology/?example=replica)** · [Starting project](docs/assets/read-routing/primary.isotopo.json)
+
+Select **Read from Replica**. [Compare the two routes](https://iso-topology.beauty/guides/open-source-architecture-diagram-tools) and check that Orders still writes to Primary.
+
+**[Rename an AWS service](https://nexusfox88.github.io/iso-topology/?example=aws)** · [Starting project](docs/assets/aws-agent/before.isotopo.json)
+
+Change **API / ECS** to **Orders**, click **Apply label** and download the project. [Put Amazon SQS between Orders and the worker](https://iso-topology.beauty/guides/agent-isometric-cloud-architecture). In the [finished diagram](docs/assets/aws-agent/orders-queued.isotopo.json), all six original nodes keep their positions.
 
 <a id="let-your-agent-install-and-draw"></a>
 
-## Give your agent a diagramming skill
-
-`draw-iso-diagram` teaches your agent to create, inspect and continuously edit 2.5D isometric architecture diagrams. Paste this into your existing coding agent:
-
-```text
-Install the draw-iso-diagram skill and its complete references from:
-https://github.com/NexusFox88/iso-topology-skills/tree/main/skills/draw-iso-diagram
-Use it to draw a 2.5D document Q&A system: import documents, chunk and
-index them; retrieve passages and generate answers with citations.
-Inspect the drawing. Save an SVG and an editable project in this folder,
-and give me links to both plus the command to open the project in Studio.
-```
-
-**Manual skill installation:** with Node.js and npm available, run this in your project folder:
-
-```bash
-npx --yes skills@latest add NexusFox88/iso-topology-skills --skill draw-iso-diagram
-```
-
-Choose your agent and installation scope, then start a new session. Send the drawing request below with “Use draw-iso-diagram.” The skill reuses connected MCP tools or a local CLI and guides the agent through renderer installation when needed. You do not need to write YAML or configure MCP first.
-
-[Skill installation and your first edit](https://iso-topology.beauty/agent/skill) · [Read the open skill](skills/draw-iso-diagram/SKILL.md)
-
-Without npm, or if you prefer not to install a skill, use the prompt below; your agent can use the native installer directly.
-
 ## Let your agent draw
 
-Open your coding agent in a local project folder and paste this. It needs terminal and file access; you do not need to write diagram source.
+Open your project folder in a coding agent with terminal and file access. Paste this request, or [install the drawing skill](#give-your-agent-a-diagramming-skill) for repeated use.
 
 ```text
-Install iso-topology using the official guide:
+Use iso-topology. If needed, install it following
 https://iso-topology.beauty/getting-started/01-install
 
-Draw a 2.5D architecture diagram of a background-job system:
-a client calls an API; the API uses Redis and Postgres and sends jobs
-to a worker; the worker writes results to Postgres.
-Inspect the result and tell me about any remaining layout warnings.
-Save an SVG and an editable .isotopo.json project in this folder.
-Give me links to both, plus the command to open the project in Studio.
+Draw a 2.5D diagram of a background job system. A client calls the API.
+The API uses Redis and Postgres and sends jobs directly to a worker.
+The worker writes results to Postgres. Leave room for a queue.
+
+Inspect the diagram and report any layout warnings. Save jobs.svg and
+jobs.isotopo.json here. Show me the SVG and how to open the project in Studio.
 ```
 
-**Open the SVG. Keep the project.** Replace the system description with your own. Your agent can use the CLI directly or connect through local MCP; the renderer needs no separate model API key.
-
-[Quickstart](https://iso-topology.beauty/quickstart) · [Connect your agent](https://iso-topology.beauty/agent/clients) · [Agent-readable installation guide](llms-install.md)
+Starting with code? [Watch Claude Code trace a Python label printer](https://iso-topology.beauty/guides/claude-code-architecture-diagram). The function `render_label()` writes an SVG and inserts a row into SQLite. Both arrows in the [editable diagram](docs/assets/claude-code/start.isotopo.json) should start at the renderer.
 
 ### Install it yourself
 
-With Node.js 20+ and system `tar`, run this in your terminal:
+Run these commands in a terminal with Node.js 20+ and system `tar`. For a native binary, follow the [macOS, Linux or Windows instructions](https://iso-topology.beauty/getting-started/01-install).
 
 ```bash
 npm install -g @nexusfox88/iso-topology@latest
 isotopo doctor
 ```
 
-Then send the drawing request above to your agent. Without Node, use the [native installer for macOS, Linux or Windows](https://iso-topology.beauty/getting-started/01-install). For local stdio MCP settings, the portable command is `npx --yes @nexusfox88/iso-topology@latest`; see [client configuration](https://iso-topology.beauty/agent/clients).
+Your agent can now run the CLI. For a local stdio MCP connection, use `npx --yes @nexusfox88/iso-topology@latest` in your [client configuration](https://iso-topology.beauty/agent/clients).
 
-## The second edit is part of the workflow
+### Give your agent a diagramming skill
 
-The first diagram starts the conversation. Continue from the saved project:
+The optional `draw-iso-diagram` skill guides your agent through layout, inspection and edits. Run this in your project folder, choose the agent and installation scope, then start a new session.
 
-> Add a queue between the API and worker. Keep the existing node IDs and positions, save the revised SVG and project, and explain what changed.
+```bash
+npx --yes skills@latest add NexusFox88/iso-topology-skills --skill draw-iso-diagram
+```
 
-[![Before and after adding a queue, retaining the original five node positions](docs/assets/articles/queue-edit/comparison.png)](docs/assets/articles/queue-edit/comparison.png)
+Start your request with “Use draw-iso-diagram.” The skill uses an available MCP server or CLI and includes setup instructions if the renderer is missing.
 
-This checked example starts with space reserved for the queue. The edit adds one node and replaces one connection with two. All five original positions stay unchanged; reopening the saved project reproduces the SVG. The report retains one route-clearance warning. It is a reproducible edit, not a promise that every insertion fits without rearranging.
+[First edit with the skill](https://iso-topology.beauty/agent/skill) · [Skill source](skills/draw-iso-diagram/SKILL.md) · [Agent installation guide](llms-install.md)
 
-[Check the edit in CI](https://iso-topology.beauty/articles/verify-architecture-diagram-changes) · [Before project](docs/assets/articles/queue-edit/before.isotopo.json) · [After project](docs/assets/articles/queue-edit/after.isotopo.json) · [Source diff](docs/assets/articles/queue-edit/change.diff) · [Verification](docs/assets/articles/queue-edit/verification.json) · [Reproduce it](https://iso-topology.beauty/articles/edit-architecture-diagrams-with-ai)
+<a id="the-second-edit-is-part-of-the-workflow"></a>
+
+## Add a queue without moving the other services
+
+Continue in the same folder, or start with the [five-node project](docs/assets/articles/queue-edit/before.isotopo.json).
+
+> Open the saved project. Replace API → Worker with API → Queue → Worker. Keep the existing node IDs and positions. Save a new project and SVG, then show me the diff.
+
+[![The direct API to Worker connection becomes two connections through Queue. The five original nodes stay in place.](docs/assets/articles/queue-edit/comparison.png)](https://iso-topology.beauty/articles/edit-architecture-diagrams-with-ai)
+
+In this example, the queue fits in the gap between API and Worker. All five original positions match, and reopening the [revised project](docs/assets/articles/queue-edit/after.isotopo.json) reproduces the SVG byte for byte. The [render report](docs/assets/articles/queue-edit/verification.json) flags one route-clearance warning.
+
+[Replay the queue edit](https://iso-topology.beauty/articles/edit-architecture-diagrams-with-ai) · [Review the source diff](docs/assets/articles/queue-edit/change.diff)
 
 <a id="the-last-mile-in-studio"></a>
+<a id="take-the-controls-when-the-details-matter"></a>
 
-## Take the controls when the details matter
+## Edit the saved project in Studio
 
-Open your saved project in the local Studio editor:
-
-```bash
-isotopo studio path/to/project.isotopo.json
-```
-
-With npx instead of a native or global installation:
+Open the project from the first prompt in the local editor. Substitute the filename of any project you downloaded.
 
 ```bash
-npx --yes --package=@nexusfox88/iso-topology@latest isotopo studio path/to/project.isotopo.json
+isotopo studio jobs.isotopo.json
 ```
 
-![Local Studio showing the canvas, view switch, inspector, source and issue controls](docs/assets/studio.png)
+![Local Studio with the diagram canvas, source, inspector and issue list](docs/assets/studio.png)
 
-Move and resize nodes. Edit labels and connections. Pan the canvas and switch between isometric and top-down views. Wait for the save confirmation, then have your agent read the saved project before the next edit. Export a fresh SVG when it is ready to share.
+Drag a node or reroute an arrow. Studio saves changes to the file you opened. Wait for the save confirmation, then ask your agent to read that file before its next edit.
 
-You can also run `isotopo studio` to start with the built-in diagram; if `architecture.yaml` exists in the current folder, Studio opens that file instead.
+- [Follow a Codex → Studio → Claude Code handoff](https://iso-topology.beauty/agent/skill-handoff). After a manual rename and drag, the next agent kept the **Trace store** label and position.
+- [Use your own logos](https://iso-topology.beauty/examples/custom-logos). In the Kite delivery example, replace the dispatch logo in Studio. The [finished project](docs/assets/kite/kite.isotopo.json) embeds all seven SVGs so a teammate can reopen it offline without the artwork folder.
 
-[Bring your own logo](https://iso-topology.beauty/guides/studio#add-your-own-logo). Double-click a service and pick an SVG or PNG. Studio saves the artwork inside the project so a teammate can reopen it offline.
+[Studio guide](https://iso-topology.beauty/guides/studio) · [Preserve manual placement](https://iso-topology.beauty/guides/preserve-diagram-layout) · [Recorded Codex session](https://iso-topology.beauty/agent/skill-session)
 
-[Studio guide](https://iso-topology.beauty/guides/studio) · [Preserve manual placement](https://iso-topology.beauty/guides/preserve-diagram-layout)
+<a id="give-the-system-a-visual-structure"></a>
 
-## Give the system a visual structure
+## More editable diagrams
 
-Use layers and groups to make the boundaries visible. Use icons and a shared theme to make the components recognizable. These are maintained examples with editable sources, not mockups of future features.
+<a id="an-agent-application-component-by-component"></a>
 
-### An agent application, component by component
+### LangChain and LangGraph
 
-[![LangChain architecture with enlarged component labels across the client, models, runtime, tools, retrieval and observability groups](docs/assets/langchain-app.svg)](docs/assets/langchain-app.svg)
+[![LangGraph runtime connected to models, tools, retrieval and LangSmith](docs/assets/langchain-app.svg)](docs/assets/langchain-app.svg)
 
-Follow the client into the LangGraph runtime, then out to models, tools and retrieval. LangSmith's observability group is connected by a separate dashed line. The larger node faces give every service name room to be read.
+Follow the solid lines from the runtime to the tools it calls. The dashed line connects LangSmith to the runtime it observes.
 
-[View SVG](docs/assets/langchain-app.svg) · [Editable source](samples/topology/langchain-app/input.yaml) · [Explore a lakehouse architecture](docs/assets/lakehouse-agent.svg)
+[Edit the LangChain example](https://iso-topology.beauty/examples/langchain-agent-architecture) · [YAML](samples/topology/langchain-app/input.yaml) · [SVG](docs/assets/langchain-app.svg)
 
-### A data warehouse with a different visual voice
+<a id="a-data-warehouse-with-a-different-visual-voice"></a>
 
-[![DuckDB data warehouse with enlarged source, ingestion, transformation, BI and AI component labels](docs/assets/duckdb-handdrawn.svg)](docs/assets/duckdb-handdrawn.svg)
+### DuckDB analytics
 
-The DuckDB example retains paper textures and hand-drawn styling, with larger labels and distinct groups for sources, ingestion, transformation, business intelligence and AI. Themes change the presentation; the architecture remains editable.
+[![Hand-drawn DuckDB diagram showing data sources, ingestion, transformation, BI and AI clients](docs/assets/duckdb-handdrawn.svg)](docs/assets/duckdb-handdrawn.svg)
 
-[View SVG](docs/assets/duckdb-handdrawn.svg) · [Editable source](samples/topology/duckdb-handdrawn/input.yaml) · [ClickHouse ecosystem](docs/assets/clickhouse-hub.svg) · [Style a diagram](https://iso-topology.beauty/guides/styling)
+Which tools write data, and which ones query it? Start at DuckDB and follow the arrows to each group.
+
+[Adapt the DuckDB example](https://iso-topology.beauty/examples/duckdb-analytics-ecosystem) · [YAML](samples/topology/duckdb-handdrawn/input.yaml) · [SVG](docs/assets/duckdb-handdrawn.svg) · [Style a diagram](https://iso-topology.beauty/guides/styling)
 
 ## Keep the diagram with the work
 
-| What you keep | What it is for |
-| --- | --- |
-| **SVG** | A diagram for READMEs, documentation and design reviews. |
-| **Editable `.isotopo.json` project** | Source and layout state for the next Agent or Studio session. |
-| **D2, YAML or JSON source** | Text you can inspect, version and review alongside code. YAML supports the full canvas-editing workflow. |
-| **Diagnostics** | Observations about the rendered diagram to guide review and further edits. They do not certify the architecture itself. |
+Commit the project alongside the SVG. In a pull request, [check the write path in GitHub Actions](https://iso-topology.beauty/articles/verify-architecture-diagram-changes) and inspect the rendered arrows. A valid diagram can still send a write to the wrong database.
 
-Rendering and Studio run locally. Your coding agent has its own model provider and data policy. PNG export uses an optional rasterizer; see [export options](https://iso-topology.beauty/getting-started/05-publishing).
+For text-based workflows, [choose between YAML, JSON and D2](https://iso-topology.beauty/guides/choose-format). YAML supports the full Studio canvas. SVG rendering runs locally. [PNG export](https://iso-topology.beauty/getting-started/05-publishing) requires a rasterizer.
 
 <details>
-<summary><strong>Prefer diagrams as code? Start with five lines of D2.</strong></summary>
+<summary><strong>Render a five-line D2 file</strong></summary>
 
-Save this as `scene.d2`:
+Save the following as `scene.d2`.
 
 ```d2
 user: User { shape: person }
@@ -168,16 +152,14 @@ user -> api: HTTPS
 api -> db: query
 ```
 
-With the CLI installed:
+Run these commands with the CLI installed.
 
 ```bash
 isotopo render scene.d2 ./out
 isotopo serve scene.d2
 ```
 
-Open `out/topology.svg`, or the local URL printed by `serve` to edit the source and preview changes. These services describe the drawing; they are not installation dependencies.
-
-[Choose a format](https://iso-topology.beauty/guides/choose-format)
+Open `out/topology.svg`, or the local URL printed by `serve` to edit the source and preview changes.
 
 </details>
 
@@ -185,17 +167,15 @@ Open `out/topology.svg`, or the local URL printed by `serve` to edit the source 
 
 | Workflow | Entry point |
 | --- | --- |
-| Give a coding agent diagram tools | [Client setup](https://iso-topology.beauty/agent/clients) · [MCP reference](https://iso-topology.beauty/agent/MCP) · [Agent skills](skills/README.md) |
-| Render diagrams from scripts | [CLI reference](https://iso-topology.beauty/reference/cli) |
+| Connect a coding agent | [Quickstart](https://iso-topology.beauty/quickstart) · [Client setup](https://iso-topology.beauty/agent/clients) · [MCP reference](https://iso-topology.beauty/agent/MCP) · [Agent skills](skills/README.md) |
+| Render diagrams from scripts | [First render](https://iso-topology.beauty/guides/cli-quickstart) · [CLI reference](https://iso-topology.beauty/reference/cli) |
 | Embed rendering and editing in Go | [Go API](https://iso-topology.beauty/reference/api) · [Package reference](https://pkg.go.dev/github.com/NexusFox88/iso-topology) |
 | Author the full scene | [YAML reference](https://iso-topology.beauty/reference/dsl-yaml) · [Agent recipes](https://iso-topology.beauty/agent/RECIPES) |
 
 ## Build with us
 
-Bring a real system, a reproducible scene or a visual problem worth solving. For a rendering issue, include the source, expected result and a screenshot.
+For rendering issues, please include the smallest diagram that reproduces the problem, a screenshot and the result you expected.
 
 [Contributing](CONTRIBUTING.md) · [Architecture](development/architecture.md) · [Testing](development/testing.md) · [Report an issue](https://github.com/NexusFox88/iso-topology/issues)
 
 Apache-2.0 · [License](LICENSE). Third-party assets and brand marks retain their applicable terms.
-
-[Recorded Codex → Studio → Claude handoff: projects, checks and limits](https://iso-topology.beauty/agent/skill-handoff).

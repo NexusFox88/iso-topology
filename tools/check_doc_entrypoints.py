@@ -36,14 +36,29 @@ for slug, (example, fallback) in exercises.items():
         if text.count(f']({url})') != 1 or f']({fallback})' not in text:
             failures.append(f'{guide.relative_to(root)} needs its exercise and project fallback')
 
-# README exercises are also smoke-tested. Require both project fallbacks
-# and exactly one link to each exercise in each language.
-for readme in root.glob('README*.md'):
-    for example, fallback in exercises.values():
+# Keep the walkthrough and its editable evidence together in both READMEs.
+# The browser exercises are optional and have separate smoke tests.
+site = 'https://iso-topology.beauty'
+cases = {
+    **{f'guides/{slug}': f'docs{fallback}' for slug, (_, fallback) in exercises.items()},
+    'guides/claude-code-architecture-diagram': 'docs/assets/claude-code/start.isotopo.json',
+    'articles/edit-architecture-diagrams-with-ai': 'docs/assets/articles/queue-edit/after.isotopo.json',
+    'examples/custom-logos': 'docs/assets/kite/kite.isotopo.json',
+}
+for readme in (root/'README.md', root/'README.zh-CN.md'):
+    prefix = 'zh/' if readme.name == 'README.zh-CN.md' else ''
+    text = readme.read_text(encoding='utf-8')
+    for slug, project in cases.items():
+        url = f'{site}/{prefix}{slug}'
+        page = root/'docs'/prefix/slug
+        if f']({url})' not in text or not any(page.with_suffix(ext).is_file() for ext in ('.md', '.mdx')):
+            failures.append(f'{readme.name} needs a working case link to {url}')
+        if f']({project})' not in text or not (root/project).is_file():
+            failures.append(f'{readme.name} needs the editable project {project}')
+    for example, _ in exercises.values():
         url = f'https://nexusfox88.github.io/iso-topology/?example={example}'
-        text = readme.read_text(encoding='utf-8')
-        if text.count(f']({url})') != 1 or f'](docs{fallback})' not in text:
-            failures.append(f'{readme.name} needs its {example} exercise and project')
+        if text.count(f']({url})') != 1:
+            failures.append(f'{readme.name} needs exactly one {example} exercise link')
         allowed.setdefault(readme, []).append(url)
 
 for path in sorted(docs.union(entries)):
@@ -57,5 +72,5 @@ for path in sorted(docs.union(entries)):
         if legacy.search(line) or (editor.search(line) and path in docs):
             failures.append(f'{path.relative_to(root)}:{n}')
 if failures:
-    raise SystemExit('Obsolete host in maintained documentation:\n'+'\n'.join(failures))
-print('Maintained documentation has no obsolete site or editor links.')
+    raise SystemExit('Invalid documentation entry points:\n'+'\n'.join(failures))
+print('README case links, editable projects and documentation hosts checked.')

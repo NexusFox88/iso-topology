@@ -66,9 +66,17 @@ func writeLLMsTxt() error {
 	b.WriteString("# iso-topology\n\n")
 	fmt.Fprintf(&b, "> iso-topology is an open-source Go CLI and library that renders a small text DSL into design-grade 2.5D isometric SVG architecture diagrams. It is a diagram-as-code tool built agent-first: an LLM can discover the DSL (`isotopo capabilities`), validate documents before render (JSONPath-located issues with fix suggestions; exit codes 0 clean / 2 warnings / 3 errors), and produce deterministic, git-diffable SVG. Capabilities v%s: %d iso shapes, %d composition primitives, declarative layout/place positioning (no hand-computed coordinates), %d built-in icons including real brand logos.\n\n",
 		cap.Version, len(cap.Shapes), len(cap.Primitives), len(iso25d.IconCatalog()))
-	b.WriteString("Install the skill: `npx --yes skills@latest add NexusFox88/iso-topology --skill draw-iso-diagram`. It teaches a coding agent to create, inspect and continuously edit diagrams. Install the renderer separately when needed: `npm install -g @nexusfox88/iso-topology@latest`, or use the native installer without Node or Go. The local CLI, MCP server and Studio share the engine. The MCP server (`isotopo-mcp`) exposes nine tools: capabilities, design, node appearance, validate, evaluate, repair, render, snapshot, and preview. Inputs: `.yaml`, `.d2`, `.json`; saved `.isotopo.json` projects retain source and layout for the next edit. SVG rendering runs locally; PNG/PDF export needs an external rasterizer.\n\n")
+	b.WriteString("Install the skill: `npx --yes skills@latest add NexusFox88/iso-topology-skills --skill draw-iso-diagram`. It teaches a coding agent to create, inspect and continuously edit diagrams. Install the renderer separately when needed: `npm install -g @nexusfox88/iso-topology@latest`, or use the native installer without Node or Go. The local CLI, MCP server and Studio share the engine. The MCP server (`isotopo-mcp`) exposes nine tools: capabilities, design, node appearance, validate, evaluate, repair, render, snapshot, and preview. Inputs: `.yaml`, `.d2`, `.json`; saved `.isotopo.json` projects retain source and layout for the next edit. SVG rendering runs locally; PNG/PDF export needs an external rasterizer.\n\n")
 
 	b.WriteString("Official documentation: https://iso-topology.beauty/ — for setup, examples and current feature limits.\n\n")
+	b.WriteString("## Editable examples\n\n")
+	b.WriteString("- [README](" + base + "README.md) · [简体中文](" + base + "README.zh-CN.md) — install the CLI or skill, edit a diagram and reopen the saved project.\n")
+	b.WriteString("- [Move reporting reads to a replica](https://iso-topology.beauty/guides/open-source-architecture-diagram-tools) — compare the read path and verify that orders still write to the primary.\n")
+	b.WriteString("- [Edit an AWS diagram](https://iso-topology.beauty/guides/agent-isometric-cloud-architecture) — rename the ECS service, then put SQS between it and the worker.\n")
+	b.WriteString("- [Trace a Python app with Claude Code](https://iso-topology.beauty/guides/claude-code-architecture-diagram) — check the SVG and SQLite writes against the script.\n")
+	b.WriteString("- [Insert a queue](https://iso-topology.beauty/articles/edit-architecture-diagrams-with-ai) — inspect the diff and compare five saved positions before and after the edit.\n")
+	b.WriteString("- [Use local logos in Studio](https://iso-topology.beauty/examples/custom-logos) — replace a logo and reopen the project without the artwork folder.\n\n")
+
 	b.WriteString("## Agent integration\n\n")
 	b.WriteString("- [Install the diagramming skill](https://iso-topology.beauty/agent/skill): prompt-first installation, first diagram and continuous editing\n")
 	b.WriteString("- [AI quickstart](https://iso-topology.beauty/quickstart): describe your system, let the agent install and draw, then edit the saved project\n")
@@ -91,7 +99,6 @@ func writeLLMsTxt() error {
 	b.WriteString("- [CLI](" + base + "docs/reference/cli.md)\n")
 
 	b.WriteString("\n## Optional\n\n")
-	b.WriteString("- [README](" + base + "README.md): pitch, gallery, FAQ, comparison vs Mermaid/D2\n")
 	b.WriteString("- [Onboarding](" + base + "docs/getting-started/00-onboarding.md): one paste-into-Claude block that installs and teaches everything\n")
 	b.WriteString("- [Tutorial](" + base + "docs/getting-started/01-install.md): manual path, five steps from install to published scene\n")
 	b.WriteString("- [Why isometric](" + base + "docs/concepts/why-isometric.md): design rationale\n")
