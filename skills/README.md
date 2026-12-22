@@ -33,6 +33,18 @@ Then ask:
 Continue with a concrete change, or ask to open the project in local Studio.
 The agent must reread the saved project after your manual edits.
 
+## Try a handoff in Claude Code
+
+[Watch the 27-second recording](https://iso-topology.beauty/assets/claude-code/flow.mp4) or
+[run the Python example](https://iso-topology.beauty/guides/claude-code-architecture-diagram).
+Ask Claude Code to trace `render_label()` in [labels.py](../tools/claude-example/labels.py).
+Both outgoing arrows should start at that function. A shipping label can exist on
+disk even if the SQLite insert fails.
+
+Already have a drawing? [Add SQS after renaming an ECS service](https://iso-topology.beauty/guides/agent-isometric-cloud-architecture).
+Check that **Orders** survives the edit. To review the next change in a pull request,
+[try the two broken queue revisions](https://iso-topology.beauty/articles/edit-architecture-diagrams-with-ai).
+
 ## Local development installation
 
 From a source checkout, the existing installer supports a selected skill root:

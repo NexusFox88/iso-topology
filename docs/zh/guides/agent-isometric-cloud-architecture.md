@@ -39,6 +39,17 @@ npx --yes --package=@nexusfox88/iso-topology@latest isotopo studio before.isotop
 
 [下载加队列后的项目](/assets/aws-agent/orders-queued.isotopo.json)。我们在 Studio 改名，用 CLI 重放加队列的修改。六个原有节点的位置都没变。若图上又出现 **API / ECS**，先检查 Agent 读的是哪个文件。
 
+### 只看 SQS，能发现用错了文件吗？
+
+[原始模板加队列](/assets/aws-agent/after.isotopo.json)和[改名后再加队列](/assets/aws-agent/orders-queued.isotopo.json)都能画出七个节点、七条箭头。六个旧节点的位置也都没变。把这两个文件下载到同一目录，运行下面的检查。
+
+```sh
+isotopo design after.isotopo.json template
+isotopo design orders-queued.isotopo.json saved
+```
+
+分别打开两个目录下的 `topology.svg`，看 ALB 右边的服务。`template` 显示 **API / ECS**，`saved` 显示 **Orders**。两张图的 SQS 都接对了，只有第二张保留了同事的改名。交接时把最后一次保存的项目发给 Agent。
+
 从代码开始可以看[运单应用的 Claude Code 录屏](/zh/guides/claude-code-architecture-diagram)。如果想从原始模板重新画，使用下面的请求。
 
 ## 让 Agent 画出第一张图

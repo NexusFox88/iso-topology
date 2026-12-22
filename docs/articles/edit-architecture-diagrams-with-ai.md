@@ -1,11 +1,10 @@
 ---
-title: "How to edit architecture diagrams with AI without starting over"
+title: "Can an AI add a queue without rearranging the diagram?"
 sidebarTitle: "Add a queue, keep the drawing"
 description: "A reproducible architecture-diagram edit: insert a queue between API and Worker, preserve existing positions, inspect the source diff, and reopen the editable project."
-keywords: "edit architecture diagrams with AI, editable AI architecture diagrams, architecture diagram MCP, version control architecture diagrams"
 ---
 
-Add a queue between API and Worker while keeping the rest of the drawing in place. Start from the saved project, change the two connections, and reopen the result for another edit.
+We added a queue between API and Worker. Then we broke the saved project in two ways. One mistake produced a byte-identical SVG. The other kept the arrow count exactly right and sent jobs to the database.
 
 The before and after projects below contain the same client, API, Redis, Postgres and worker. Download them to follow along or compare the source diff.
 
@@ -39,6 +38,34 @@ python3 check.py before.isotopo.json moved.isotopo.json
 ```
 
 Expect `worker moved` and exit code 1 before rendering. Substitute your edited project for `moved.isotopo.json` to review it. Zoom in on the arrows too. The reference drawing still has a clearance warning.
+
+## Six arrows, but does the worker get a job?
+
+In the same folder, send the queue’s output to Postgres. Leave every node and position alone. Render the previous coordinate change too.
+
+```sh
+python3 - <<'PYTHON'
+import json
+from pathlib import Path
+
+p = json.loads(Path("after.isotopo.json").read_text())
+assert p["source"].count("to: worker.port-left") == 1
+p["source"] = p["source"].replace("to: worker.port-left", "to: db.port-left")
+Path("wrong.isotopo.json").write_text(json.dumps(p))
+PYTHON
+isotopo design after.isotopo.json approved
+isotopo design moved.isotopo.json moved
+cmp approved/topology.svg moved/topology.svg
+python3 check.py before.isotopo.json wrong.isotopo.json
+```
+
+| Submitted revision | Exported SVG | Review |
+| --- | --- | --- |
+| Queue inserted | Six arrows, Queue → Worker | Passes and reopens identically |
+| Saved Worker x increased by one | Byte-identical to the first row, `cmp` exits 0 | Fails with `worker moved` |
+| Queue points to Postgres | Still six arrows, Queue → Postgres | Fails with `wrong edges` |
+
+An image comparison misses the second row. Counting arrows misses the third. Read the saved coordinates before rendering, then check the start and end of each exported arrow.
 
 For an exact match on ports and styles, [compare a proposed edit with an approved project in GitHub Actions](/articles/verify-architecture-diagram-changes).
 

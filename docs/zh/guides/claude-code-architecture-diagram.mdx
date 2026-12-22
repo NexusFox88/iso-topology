@@ -18,6 +18,27 @@ description: "跟着一个 Python 运单程序找到文件和数据库两处写�
 
 想先看看这两条写入能否复现？[下载运单练习包](https://raw.githubusercontent.com/NexusFox88/iso-topology/4ebb48d471441f23c91b3b0aa9dd9dbd6306f926/docs/assets/labs/claude-labels-v1.zip)。安装好 Python 3.10 或更新版本和 [iso-topology](/zh/getting-started/01-install)，解压后运行 `python3 check.py`。脚本在临时目录生成一张运单，核对 SQLite 记录，再重开四份项目。它使用录屏中的会话输出，可以离线运行。
 
+## 复现只有运单、没有记录的情况
+
+在解压后的练习目录里运行这段 Python。它在临时目录中创建一个名叫 `jobs.db` 的空目录，让 SQLite 无法在同一路径创建数据库。
+
+```sh
+python3 - <<'PYTHON'
+from pathlib import Path
+import subprocess, sys, tempfile
+
+with tempfile.TemporaryDirectory() as folder:
+    root = Path(folder)
+    (root / "jobs.db").mkdir()
+    result = subprocess.run([sys.executable, Path("labels.py").resolve(), "FX-42"],
+                            cwd=root, capture_output=True, text=True)
+    print(result.returncode, result.stderr.splitlines()[-1])
+    print("Order FX-42" in (root / "label.svg").read_text())
+PYTHON
+```
+
+程序退出码是 `1`，报 `sqlite3.OperationalError`，下一行却打印 `True`。文件写入已经完成。回看录屏第 6 秒，指向 SVG 和 SQLite 的两条箭头都从 Renderer 出发。图上能读出谁负责写入，先后顺序要看下面的代码。
+
 ## 跟一笔订单
 
 在空目录里运行这个 [Python 示例](https://github.com/NexusFox88/iso-topology/blob/main/tools/claude-example/labels.py)。用 Python 3.10 或更新版本即可，只用到了标准库。

@@ -18,6 +18,27 @@ The first ten seconds show a session excerpt and the first render. The Studio re
 
 To check both writes offline, [download the shipping label exercise](https://raw.githubusercontent.com/NexusFox88/iso-topology/4ebb48d471441f23c91b3b0aa9dd9dbd6306f926/docs/assets/labs/claude-labels-v1.zip). With Python 3.10+ and [iso-topology](/getting-started/01-install) installed, unpack it and run `python3 check.py`. It generates a label in a temporary directory, checks the SQLite row and reopens four projects using the recorded output. No model account is required for this replay.
 
+## Reproduce the missing row
+
+Run this from the extracted exercise folder. An empty directory named `jobs.db` blocks SQLite from opening a database file at that path. Everything happens in a temporary folder.
+
+```sh
+python3 - <<'PYTHON'
+from pathlib import Path
+import subprocess, sys, tempfile
+
+with tempfile.TemporaryDirectory() as folder:
+    root = Path(folder)
+    (root / "jobs.db").mkdir()
+    result = subprocess.run([sys.executable, Path("labels.py").resolve(), "FX-42"],
+                            cwd=root, capture_output=True, text=True)
+    print(result.returncode, result.stderr.splitlines()[-1])
+    print("Order FX-42" in (root / "label.svg").read_text())
+PYTHON
+```
+
+The script exits with code `1` and `sqlite3.OperationalError`, yet the next line reads `True`. The label made it to disk. Pause the recording at 0:06. Both arrows leave Renderer. The drawing tells you who writes each output. The code below tells you which write happens first.
+
 ## Follow one order
 
 In an empty folder, run this [Python example](https://github.com/NexusFox88/iso-topology/blob/main/tools/claude-example/labels.py) with Python 3.10 or later. It uses the standard library.

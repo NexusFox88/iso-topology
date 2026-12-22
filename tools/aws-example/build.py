@@ -8,6 +8,7 @@ import json
 import subprocess
 import tempfile
 from pathlib import Path
+from xml.etree import ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
@@ -86,6 +87,17 @@ def main():
             reopened, _ = design(folder / 'project.isotopo.json', name + '-reopened')
             svg = (folder / 'topology.svg').read_bytes()
             assert svg == (reopened / 'topology.svg').read_bytes()
+            if name in ('after', 'orders-queued'):
+                drawing = ET.fromstring(svg)
+                label = drawing.find(".//*[@data-part-id='api']//{*}text")
+                expected = 'Orders' if name == 'orders-queued' else 'API / ECS'
+                assert ''.join(label.itertext()) == expected, name
+                edges = sorted((e.get('data-from'), e.get('data-to'))
+                               for e in drawing.findall('.//*[@data-connector]'))
+                assert edges == sorted([
+                    ('client', 'alb'), ('alb', 'api'), ('api', 'cache'), ('api', 'db'),
+                    ('api', 'queue'), ('queue', 'worker'), ('worker', 'db'),
+                ]), (name, edges)
             report = json.loads((folder / 'report.json').read_text())
             assert not report['defects'], f'{name}: {report["defects"]}'
             assert report['iso_route_crowding']['status'] == 'complete'

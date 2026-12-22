@@ -39,6 +39,17 @@ List any existing nodes that moved and the connections that changed.
 
 [Compare the queued project](/assets/aws-agent/orders-queued.isotopo.json). We saved the rename in Studio and replayed the queue insertion with the CLI. All six original nodes kept their positions. If **API / ECS** reappears, check which file your agent opened.
 
+### Can you tell which file the agent opened?
+
+[Add SQS to the template](/assets/aws-agent/after.isotopo.json) or [add it to the Studio save](/assets/aws-agent/orders-queued.isotopo.json) and you get seven nodes and seven arrows. All six original positions match in both versions. Download both projects into one folder and render them side by side.
+
+```sh
+isotopo design after.isotopo.json template
+isotopo design orders-queued.isotopo.json saved
+```
+
+Open `topology.svg` in each folder. Follow the arrow from ALB. In `template` it lands on **API / ECS**. In `saved` it lands on **Orders**. Both drawings route jobs through SQS. Only the second preserves your teammate’s edit. Give the agent the last saved project when you hand off the work.
+
 Starting from code? [Watch Claude Code trace a label printer](/guides/claude-code-architecture-diagram). To start fresh from the original AWS template, use the request below.
 
 ## Ask your agent to draw it

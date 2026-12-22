@@ -2381,12 +2381,12 @@ Not necessarily. D2 recalculates layout as the graph changes. Use YAML when you 
 
 ---
 
-## How to edit architecture diagrams with AI without starting over
+## Can an AI add a queue without rearranging the diagram?
 Source: https://iso-topology.beauty/articles/edit-architecture-diagrams-with-ai
 
 A reproducible architecture-diagram edit: insert a queue between API and Worker, preserve existing positions, inspect the source diff, and reopen the editable project.
 
-Add a queue between API and Worker while keeping the rest of the drawing in place. Start from the saved project, change the two connections, and reopen the result for another edit.
+We added a queue between API and Worker. Then we broke the saved project in two ways. One mistake produced a byte-identical SVG. The other kept the arrow count exactly right and sent jobs to the database.
 
 The before and after projects below contain the same client, API, Redis, Postgres and worker. Download them to follow along or compare the source diff.
 
@@ -2420,6 +2420,34 @@ python3 check.py before.isotopo.json moved.isotopo.json
 ```
 
 Expect `worker moved` and exit code 1 before rendering. Substitute your edited project for `moved.isotopo.json` to review it. Zoom in on the arrows too. The reference drawing still has a clearance warning.
+
+## Six arrows, but does the worker get a job?
+
+In the same folder, send the queue’s output to Postgres. Leave every node and position alone. Render the previous coordinate change too.
+
+```sh
+python3 - <<'PYTHON'
+import json
+from pathlib import Path
+
+p = json.loads(Path("after.isotopo.json").read_text())
+assert p["source"].count("to: worker.port-left") == 1
+p["source"] = p["source"].replace("to: worker.port-left", "to: db.port-left")
+Path("wrong.isotopo.json").write_text(json.dumps(p))
+PYTHON
+isotopo design after.isotopo.json approved
+isotopo design moved.isotopo.json moved
+cmp approved/topology.svg moved/topology.svg
+python3 check.py before.isotopo.json wrong.isotopo.json
+```
+
+| Submitted revision | Exported SVG | Review |
+| --- | --- | --- |
+| Queue inserted | Six arrows, Queue → Worker | Passes and reopens identically |
+| Saved Worker x increased by one | Byte-identical to the first row, `cmp` exits 0 | Fails with `worker moved` |
+| Queue points to Postgres | Still six arrows, Queue → Postgres | Fails with `wrong edges` |
+
+An image comparison misses the second row. Counting arrows misses the third. Read the saved coordinates before rendering, then check the start and end of each exported arrow.
 
 For an exact match on ports and styles, [compare a proposed edit with an approved project in GitHub Actions](/articles/verify-architecture-diagram-changes).
 
@@ -5744,6 +5772,17 @@ List any existing nodes that moved and the connections that changed.
 
 [Compare the queued project](/assets/aws-agent/orders-queued.isotopo.json). We saved the rename in Studio and replayed the queue insertion with the CLI. All six original nodes kept their positions. If **API / ECS** reappears, check which file your agent opened.
 
+### Can you tell which file the agent opened?
+
+[Add SQS to the template](/assets/aws-agent/after.isotopo.json) or [add it to the Studio save](/assets/aws-agent/orders-queued.isotopo.json) and you get seven nodes and seven arrows. All six original positions match in both versions. Download both projects into one folder and render them side by side.
+
+```sh
+isotopo design after.isotopo.json template
+isotopo design orders-queued.isotopo.json saved
+```
+
+Open `topology.svg` in each folder. Follow the arrow from ALB. In `template` it lands on **API / ECS**. In `saved` it lands on **Orders**. Both drawings route jobs through SQS. Only the second preserves your teammate’s edit. Give the agent the last saved project when you hand off the work.
+
 Starting from code? [Watch Claude Code trace a label printer](/guides/claude-code-architecture-diagram). To start fresh from the original AWS template, use the request below.
 
 ## Ask your agent to draw it
@@ -6193,6 +6232,27 @@ The first ten seconds show a session excerpt and the first render. The Studio re
 [Start in Studio](#rename-the-renderer) · [Download the video](/assets/claude-code/flow.mp4) · [中文](/zh/guides/claude-code-architecture-diagram)
 
 To check both writes offline, [download the shipping label exercise](https://raw.githubusercontent.com/NexusFox88/iso-topology/4ebb48d471441f23c91b3b0aa9dd9dbd6306f926/docs/assets/labs/claude-labels-v1.zip). With Python 3.10+ and [iso-topology](/getting-started/01-install) installed, unpack it and run `python3 check.py`. It generates a label in a temporary directory, checks the SQLite row and reopens four projects using the recorded output. No model account is required for this replay.
+
+## Reproduce the missing row
+
+Run this from the extracted exercise folder. An empty directory named `jobs.db` blocks SQLite from opening a database file at that path. Everything happens in a temporary folder.
+
+```sh
+python3 - <<'PYTHON'
+from pathlib import Path
+import subprocess, sys, tempfile
+
+with tempfile.TemporaryDirectory() as folder:
+    root = Path(folder)
+    (root / "jobs.db").mkdir()
+    result = subprocess.run([sys.executable, Path("labels.py").resolve(), "FX-42"],
+                            cwd=root, capture_output=True, text=True)
+    print(result.returncode, result.stderr.splitlines()[-1])
+    print("Order FX-42" in (root / "label.svg").read_text())
+PYTHON
+```
+
+The script exits with code `1` and `sqlite3.OperationalError`, yet the next line reads `True`. The label made it to disk. Pause the recording at 0:06. Both arrows leave Renderer. The drawing tells you who writes each output. The code below tells you which write happens first.
 
 ## Follow one order
 
@@ -12387,7 +12447,7 @@ Source: https://iso-topology.beauty/zh/articles/edit-architecture-diagrams-with-
 
 从保存的项目出发，在 API 与 Worker 之间加入队列，检查源码差异，并在 Studio 中继续修改和保存。附前后图与可编辑文件。
 
-在 API 和 Worker 之间加一个队列，其他组件留在原处。这个例子从已有项目开始，完成连线调整、导出和重新打开，最后再做一次人工改名。
+在 API 和 Worker 之间加完队列后，我们故意改错了两份项目。一份挪了坐标，导出的 SVG 却逐字节相同。另一份连线数量完全正确，任务却被送进了数据库。
 
 ![增加队列前后：原有组件位置、颜色和图片比例一致](/assets/articles/queue-edit/comparison.svg)
 
@@ -12419,6 +12479,34 @@ python3 check.py before.isotopo.json moved.isotopo.json
 ```
 
 这次脚本应在渲染前报出 `worker moved`，退出码为 1。把最后一个文件名换成自己修改的项目就能检查你的版本。检查通过后仍要放大看箭头，参考图还有一处连线净空警告。
+
+## 六条箭头都在，任务还能到 Worker 吗？
+
+在同一个练习目录里，把 Queue 的出口改接到 Postgres。保留所有节点和坐标。下面还会重新渲染上一步挪过坐标的副本。
+
+```sh
+python3 - <<'PYTHON'
+import json
+from pathlib import Path
+
+p = json.loads(Path("after.isotopo.json").read_text())
+assert p["source"].count("to: worker.port-left") == 1
+p["source"] = p["source"].replace("to: worker.port-left", "to: db.port-left")
+Path("wrong.isotopo.json").write_text(json.dumps(p))
+PYTHON
+isotopo design after.isotopo.json approved
+isotopo design moved.isotopo.json moved
+cmp approved/topology.svg moved/topology.svg
+python3 check.py before.isotopo.json wrong.isotopo.json
+```
+
+| 提交的版本 | 导出的 SVG | 检查结果 |
+| --- | --- | --- |
+| 加入队列 | 6 条箭头，Queue → Worker | 通过，重开后结果一致 |
+| Worker 保存坐标加 1 | 与上一行逐字节相同，`cmp` 退出码为 0 | 失败，`worker moved` |
+| Queue 接错目标 | 仍有 6 条箭头，Queue → Postgres | 失败，`wrong edges` |
+
+先看项目里保存的坐标，再看成图上每条箭头的起点和终点。只比较图片会漏掉第二行，只数箭头会漏掉第三行。
 
 如果评审还要求连接端口和样式完全一致，可以[在 GitHub Actions 中比较批准版本和提交版本](/zh/articles/verify-architecture-diagram-changes)。
 
@@ -13184,6 +13272,17 @@ npx --yes --package=@nexusfox88/iso-topology@latest isotopo studio before.isotop
 
 [下载加队列后的项目](/assets/aws-agent/orders-queued.isotopo.json)。我们在 Studio 改名，用 CLI 重放加队列的修改。六个原有节点的位置都没变。若图上又出现 **API / ECS**，先检查 Agent 读的是哪个文件。
 
+### 只看 SQS，能发现用错了文件吗？
+
+[原始模板加队列](/assets/aws-agent/after.isotopo.json)和[改名后再加队列](/assets/aws-agent/orders-queued.isotopo.json)都能画出七个节点、七条箭头。六个旧节点的位置也都没变。把这两个文件下载到同一目录，运行下面的检查。
+
+```sh
+isotopo design after.isotopo.json template
+isotopo design orders-queued.isotopo.json saved
+```
+
+分别打开两个目录下的 `topology.svg`，看 ALB 右边的服务。`template` 显示 **API / ECS**，`saved` 显示 **Orders**。两张图的 SQS 都接对了，只有第二张保留了同事的改名。交接时把最后一次保存的项目发给 Agent。
+
 从代码开始可以看[运单应用的 Claude Code 录屏](/zh/guides/claude-code-architecture-diagram)。如果想从原始模板重新画，使用下面的请求。
 
 ## 让 Agent 画出第一张图
@@ -13539,6 +13638,27 @@ Source: https://iso-topology.beauty/zh/guides/claude-code-architecture-diagram
 [直接在 Studio 里试](#给渲染节点改名) · [下载视频](/assets/claude-code/flow.mp4) · [English](/guides/claude-code-architecture-diagram)
 
 想先看看这两条写入能否复现？[下载运单练习包](https://raw.githubusercontent.com/NexusFox88/iso-topology/4ebb48d471441f23c91b3b0aa9dd9dbd6306f926/docs/assets/labs/claude-labels-v1.zip)。安装好 Python 3.10 或更新版本和 [iso-topology](/zh/getting-started/01-install)，解压后运行 `python3 check.py`。脚本在临时目录生成一张运单，核对 SQLite 记录，再重开四份项目。它使用录屏中的会话输出，可以离线运行。
+
+## 复现只有运单、没有记录的情况
+
+在解压后的练习目录里运行这段 Python。它在临时目录中创建一个名叫 `jobs.db` 的空目录，让 SQLite 无法在同一路径创建数据库。
+
+```sh
+python3 - <<'PYTHON'
+from pathlib import Path
+import subprocess, sys, tempfile
+
+with tempfile.TemporaryDirectory() as folder:
+    root = Path(folder)
+    (root / "jobs.db").mkdir()
+    result = subprocess.run([sys.executable, Path("labels.py").resolve(), "FX-42"],
+                            cwd=root, capture_output=True, text=True)
+    print(result.returncode, result.stderr.splitlines()[-1])
+    print("Order FX-42" in (root / "label.svg").read_text())
+PYTHON
+```
+
+程序退出码是 `1`，报 `sqlite3.OperationalError`，下一行却打印 `True`。文件写入已经完成。回看录屏第 6 秒，指向 SVG 和 SQLite 的两条箭头都从 Renderer 出发。图上能读出谁负责写入，先后顺序要看下面的代码。
 
 ## 跟一笔订单
 

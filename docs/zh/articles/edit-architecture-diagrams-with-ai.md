@@ -4,7 +4,7 @@ sidebarTitle: "增加队列，继续修改"
 description: "从保存的项目出发，在 API 与 Worker 之间加入队列，检查源码差异，并在 Studio 中继续修改和保存。附前后图与可编辑文件。"
 ---
 
-在 API 和 Worker 之间加一个队列，其他组件留在原处。这个例子从已有项目开始，完成连线调整、导出和重新打开，最后再做一次人工改名。
+在 API 和 Worker 之间加完队列后，我们故意改错了两份项目。一份挪了坐标，导出的 SVG 却逐字节相同。另一份连线数量完全正确，任务却被送进了数据库。
 
 ![增加队列前后：原有组件位置、颜色和图片比例一致](/assets/articles/queue-edit/comparison.svg)
 
@@ -36,6 +36,34 @@ python3 check.py before.isotopo.json moved.isotopo.json
 ```
 
 这次脚本应在渲染前报出 `worker moved`，退出码为 1。把最后一个文件名换成自己修改的项目就能检查你的版本。检查通过后仍要放大看箭头，参考图还有一处连线净空警告。
+
+## 六条箭头都在，任务还能到 Worker 吗？
+
+在同一个练习目录里，把 Queue 的出口改接到 Postgres。保留所有节点和坐标。下面还会重新渲染上一步挪过坐标的副本。
+
+```sh
+python3 - <<'PYTHON'
+import json
+from pathlib import Path
+
+p = json.loads(Path("after.isotopo.json").read_text())
+assert p["source"].count("to: worker.port-left") == 1
+p["source"] = p["source"].replace("to: worker.port-left", "to: db.port-left")
+Path("wrong.isotopo.json").write_text(json.dumps(p))
+PYTHON
+isotopo design after.isotopo.json approved
+isotopo design moved.isotopo.json moved
+cmp approved/topology.svg moved/topology.svg
+python3 check.py before.isotopo.json wrong.isotopo.json
+```
+
+| 提交的版本 | 导出的 SVG | 检查结果 |
+| --- | --- | --- |
+| 加入队列 | 6 条箭头，Queue → Worker | 通过，重开后结果一致 |
+| Worker 保存坐标加 1 | 与上一行逐字节相同，`cmp` 退出码为 0 | 失败，`worker moved` |
+| Queue 接错目标 | 仍有 6 条箭头，Queue → Postgres | 失败，`wrong edges` |
+
+先看项目里保存的坐标，再看成图上每条箭头的起点和终点。只比较图片会漏掉第二行，只数箭头会漏掉第三行。
 
 如果评审还要求连接端口和样式完全一致，可以[在 GitHub Actions 中比较批准版本和提交版本](/zh/articles/verify-architecture-diagram-changes)。
 

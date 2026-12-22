@@ -73,15 +73,46 @@ def queue(tmp):
     subprocess.run(run, cwd=kit, check=True)
     moved = read(kit / "after.isotopo.json")
     moved["layout_state"]["positions"]["worker"]["x"] += 1
-    (kit / "moved.json").write_text(json.dumps(moved))
+    (kit / "moved.isotopo.json").write_text(json.dumps(moved))
     result = subprocess.run(
-        run + ["before.isotopo.json", "moved.json"],
+        run + ["before.isotopo.json", "moved.isotopo.json"],
         cwd=kit,
         capture_output=True,
         text=True,
     )
     assert result.returncode == 1 and "worker moved" in result.stderr, result
-    print("PASS: one unit of saved worker drift rejected before rendering")
+    # The explicit source offset restores the rendered position. Comparing
+    # images alone would accept a project with the wrong saved coordinate.
+    for name, path in (("approved", "after.isotopo.json"), ("moved", "moved.isotopo.json")):
+        subprocess.run(["isotopo", "design", path, name], cwd=kit, check=True)
+    assert (kit / "approved/topology.svg").read_bytes() == (
+        kit / "moved/topology.svg"
+    ).read_bytes()
+
+    wrong = read(kit / "after.isotopo.json")
+    assert wrong["source"].count("to: worker.port-left") == 1
+    wrong["source"] = wrong["source"].replace("to: worker.port-left", "to: db.port-left")
+    (kit / "wrong.isotopo.json").write_text(json.dumps(wrong))
+    result = subprocess.run(
+        run + ["before.isotopo.json", "wrong.isotopo.json"],
+        cwd=kit,
+        capture_output=True,
+        text=True,
+    )
+    assert result.returncode == 1 and "wrong edges" in result.stderr, result
+    assert "('queue', 'db')" in result.stderr, result
+    print("PASS: saved drift and a wrong destination rejected independently")
+
+
+def label_failure(tmp):
+    kit = unpack(tmp, "claude-labels-v1")
+    (kit / "jobs.db").mkdir()
+    result = subprocess.run(
+        [sys.executable, "labels.py", "FX-42"], cwd=kit, capture_output=True, text=True
+    )
+    assert result.returncode == 1 and "sqlite3.OperationalError" in result.stderr, result
+    assert "Order FX-42" in (kit / "label.svg").read_text()
+    print("PASS: the label exists even when SQLite cannot open the database")
 
 
 def reporting(tmp):
@@ -236,6 +267,7 @@ if __name__ == "__main__":
         os.environ["PATH"] = str(tmp) + os.pathsep + os.environ["PATH"]
         kite(tmp)
         queue(tmp)
+        label_failure(tmp)
         reporting(tmp)
         handoff(tmp)
         kubernetes(tmp)
