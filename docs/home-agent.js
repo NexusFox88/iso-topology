@@ -37,7 +37,7 @@
     fallback.setAttribute('aria-label', zh ? '选择并复制完整提示词' : 'Select and copy the full prompt');
     const promptFooter = element('div', 'iso-agent-prompt-footer');
     const manual = element('a', '', zh ? '手动安装 ↗' : 'Manual setup ↗');
-    manual.href = intro.querySelector('.iso-dev-manual').href;
+    manual.href = intro.querySelector('.iso-dev-manual').getAttribute('href');
     const proof = element('a', '', zh ? '看一次真实编辑 →' : 'See a real edit →');
     proof.href = '#iso-edit-title';
     promptFooter.append(manual, proof);

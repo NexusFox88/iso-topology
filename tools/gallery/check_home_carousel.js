@@ -32,6 +32,8 @@
   assert(hero.getBoundingClientRect().bottom <= viewportHeight, 'Player needs vertical scrolling on first load');
   const panel = document.querySelector('.iso-agent-prompt');
   assert(panel, 'Homepage onboarding did not load');
+  assert(panel.querySelector('.iso-agent-prompt-footer a').getAttribute('href') ===
+    home.querySelector('.iso-dev-manual').getAttribute('href'), 'Manual setup changed the authored URL');
   const promptCopy = panel.querySelector('button');
   const zh = document.querySelector('.iso-home').lang === 'zh';
   const sourceCode = document.querySelector('.iso-home-prompt-source code');
@@ -70,7 +72,12 @@
       assert(panel.getBoundingClientRect().bottom <= viewportHeight, 'Current prompt fell below the first screen');
       assert(pre.scrollHeight <= pre.clientHeight + 1, 'Desktop prompt needs internal scrolling');
     }
-    assert(panel.querySelector('code').textContent.includes(zh ? '安装' : 'Install iso-topology'), 'Visible prompt omits installation');
+    assert(request.includes(zh ? '安装 draw-iso-diagram' : 'Install the draw-iso-diagram skill') &&
+      request.includes('https://github.com/NexusFox88/iso-topology-skills/tree/main/skills/draw-iso-diagram') &&
+      request.includes(zh ? '准备渲染器' : 'prepare the renderer'), 'Visible prompt omits skill or renderer setup');
+    for (const link of hero.querySelectorAll('.iso-system-art, .iso-system-caption a')) {
+      assert(!link.getAttribute('href').startsWith(location.origin + '/'), 'Carousel baked the current host into a link');
+    }
     if (i) {
       const source = works[i - 1];
       assert(image.src === source.querySelector('img').src, 'Image does not match selected case');

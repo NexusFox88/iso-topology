@@ -12,17 +12,18 @@
     const edit = hero.querySelector('.iso-system-bar > a');
     const caption = hero.querySelector('.iso-system-caption > p');
     const links = [...hero.querySelectorAll('.iso-system-caption > div > a')];
+    // Keep authored paths portable across previews and the legacy host.
     const slides = [{title: title.textContent, src: image.src,
-      alt: image.alt, href: art.href, description: caption.textContent,
-      page: links[0].href, source: links[2].href, edit: edit.href, color: art.style.background || '#0B0B0E'},
+      alt: image.alt, href: art.getAttribute('href'), description: caption.textContent,
+      page: links[0].getAttribute('href'), source: links[2].getAttribute('href'), edit: edit.getAttribute('href'), color: art.style.background || '#0B0B0E'},
       ...works.map(work => ({
         title: work.querySelector('h3 a').textContent.replace('↗', '').trim(),
         src: work.querySelector('img').src, alt: work.querySelector('img').alt,
-        href: work.querySelector('.iso-work-art').href,
+        href: work.querySelector('.iso-work-art').getAttribute('href'),
         description: work.querySelector('.iso-work-copy > p').textContent,
-        page: work.querySelector('h3 a').href,
-        source: work.querySelector('.iso-work-actions a:nth-child(2)').href,
-        edit: work.querySelector('.iso-work-actions a:nth-child(3)').href,
+        page: work.querySelector('h3 a').getAttribute('href'),
+        source: work.querySelector('.iso-work-actions a:nth-child(2)').getAttribute('href'),
+        edit: work.querySelector('.iso-work-actions a:nth-child(3)').getAttribute('href'),
         color: work.querySelector('.iso-work-art').style.background,
       }))];
     const abort = new AbortController();
