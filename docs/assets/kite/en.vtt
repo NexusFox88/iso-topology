@@ -1,0 +1,34 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.200
+The brand folder holds eight SVGs. Save kite.svg for the edit.
+
+00:00:03.200 --> 00:00:06.400
+Embed seven marks, then render the agent’s diagram.
+
+00:00:06.400 --> 00:00:09.200
+Orders and depot scans meet at Dispatch, marked with an arrow.
+
+00:00:09.200 --> 00:00:12.700
+In Studio, double-click Dispatch and open Icon & Text.
+
+00:00:12.700 --> 00:00:16.000
+Rename the service Kite Hub.
+
+00:00:16.000 --> 00:00:19.000 line:8%
+Scroll to Icon and click Replace.
+
+00:00:19.000 --> 00:00:21.600 line:8%
+Select brand/kite.svg, then click Update.
+
+00:00:21.600 --> 00:00:24.900
+The new mark is saved. All six links are intact.
+
+00:00:24.900 --> 00:00:27.700
+Copy only the project. Block access to the network and brand folder.
+
+00:00:27.700 --> 00:00:30.200
+Reopen the project and compare the exported SVG.
+
+00:00:30.200 --> 00:00:33.900
+All seven marks are embedded. Both SVG exports match exactly.

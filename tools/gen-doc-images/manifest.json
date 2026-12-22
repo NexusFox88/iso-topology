@@ -1,6 +1,22 @@
 {
   "examples": [
     {
+      "source": "docs/assets/kite/draft.yaml",
+      "design": true,
+      "svg": "docs/assets/kite/draft.svg",
+      "png": [
+        "docs/assets/kite/draft.png"
+      ]
+    },
+    {
+      "source": "docs/assets/kite/kite.yaml",
+      "design": true,
+      "svg": "docs/assets/kite/kite.svg",
+      "png": [
+        "docs/assets/kite/kite.png"
+      ]
+    },
+    {
       "source": "samples/topology/ai-platform/input.yaml",
       "svg": "docs/assets/ai-platform.svg",
       "png": [
@@ -517,6 +533,7 @@
     "icon-192.png": "Brand asset; not a rendered topology example.",
     "logo.jpg": "Brand asset; not a rendered topology example.",
     "isotopo-icon.png": "Brand asset; not a rendered topology example.",
+    "kite/brand-folder.png": "Recording poster from the local Kite asset preview and embedding command at 5.75 seconds.",
     "claude-code/studio.png": "Studio recording poster captured in Chrome after opening the styled label project.",
     "studio.png": "Studio UI screenshot; captured and reviewed separately from diagram exports.",
     "favicon.svg": "Brand asset; not a rendered topology example.",

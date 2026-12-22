@@ -23,6 +23,50 @@ def read(file):
     return json.loads(file.read_text(encoding="utf-8"))
 
 
+def kite(tmp):
+    """Prove the Studio edit is local and both projects work without brand/."""
+    import base64
+    import yaml
+
+    subprocess.run([sys.executable, ROOT / "tools/kite/pack.py"], check=True)
+    kit = unpack(tmp, "kite-v1")
+    subprocess.run([sys.executable, "embed.py"], check=True, cwd=kit)
+    draft, final = [read(kit / f"{stem}.isotopo.json") for stem in ("draft", "kite")]
+    assert (kit / "kite.yaml").read_text() == draft["source"]
+    assert draft["layout_state"] == final["layout_state"]
+
+    def icon(name):
+        data = (kit / f"brand/{name}.svg").read_bytes()
+        return "data:image/svg+xml;base64," + base64.b64encode(data).decode("ascii")
+
+    before, after = [yaml.safe_load(p["source"]) for p in (draft, final)]
+    nodes = {p["id"]: p for p in before["nodes"]["scene"]["parts"]}
+    assert set(nodes) == set(draft["layout_state"]["positions"])
+    assert len(nodes) == 7 and len(before["nodes"]["scene"]["connectors"]) == 6
+    for name, part in nodes.items():
+        assert part["icon"] == icon(name)
+    assert nodes["dispatch"]["label"] == "Dispatch"
+    nodes["dispatch"].update(label="Kite Hub", icon=icon("kite"))
+    assert before == after, "Studio changed more than the hub mark and label"
+
+    (kit / "brand").rename(kit / "originals")
+    for stem, project in (("draft", draft), ("kite", final)):
+        assert project["source"] == (ASSETS / "kite" / f"{stem}.yaml").read_text()
+        folder = tmp / f"standalone-{stem}"
+        folder.mkdir()
+        file = f"{stem}.isotopo.json"
+        (folder / file).write_bytes((kit / file).read_bytes())
+        subprocess.run(["isotopo", "design", file, "review"], cwd=folder, check=True)
+        reopened = read(folder / "review/project.isotopo.json")
+        assert reopened["source"] == project["source"]
+        assert reopened["layout_state"]["positions"] == project["layout_state"]["positions"]
+        svg = (folder / "review/topology.svg").read_bytes()
+        assert svg == (kit / f"{stem}.svg").read_bytes()
+        for part in yaml.safe_load(project["source"])["nodes"]["scene"]["parts"]:
+            assert part["icon"].encode() in svg
+    print("PASS: Kite draft and Studio handoff match the seven embedded marks")
+
+
 def queue(tmp):
     kit = unpack(tmp, "queue-v3")
     run = [sys.executable, "check.py"]
@@ -190,6 +234,7 @@ if __name__ == "__main__":
                 check=True,
             )
         os.environ["PATH"] = str(tmp) + os.pathsep + os.environ["PATH"]
+        kite(tmp)
         queue(tmp)
         reporting(tmp)
         handoff(tmp)

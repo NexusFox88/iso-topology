@@ -1,0 +1,237 @@
+canvas: {background: '#070c20', padding: 64, projection: iso}
+theme:
+  text: {family: Source Sans Pro, size: 38, weight: "600"}
+nodes:
+  scene:
+    shape: composite
+    parts:
+      - id: store
+        label: Store
+        shape: rectangle
+        icon: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiBmaWxsPSIjZmZmZmZmIj48cGF0aCBkPSJNOCA0MCAyMSAxMGg1OGwxMyAzMEg4Wm02IDdoMTh2NDJIMTR6bTI3IDBoNDV2NDJINDF6bTEwIDEwdjIyaDI1VjU3SDUxWiIgZmlsbC1ydWxlPSJldmVub2RkIi8+PC9zdmc+Cg=="
+        geom: {w: 271, d: 230, h: 63}
+        offset: {wx: -535, wy: 420}
+        style:
+          palette: {top: '#5452d6', left: '#222361', right: '#100e46'}
+          stroke: {color: '#adabff', width: 2}
+          text: {family: Source Sans Pro, size: 44, weight: "600", color: '#ffffff', orient: iso}
+          effects:
+            cornerRadius: 22
+            faceSplit: true
+            backglow: {color: '#adabff', radius: 44, opacity: 0.21}
+          faces:
+            top:
+              fill:
+                kind: linearGradient
+                angle: 130
+                stops: [{offset: 0, color: '#5452d6'}, {offset: 0.7, color: '#222361'}, {offset: 1, color: '#5452d6'}]
+            right:
+              fill:
+                kind: linearGradient
+                angle: 40
+                stops: [{offset: 0, color: '#100e46'}, {offset: 0.8, color: '#222361'}, {offset: 1, color: '#5452d6'}]
+              details:
+                - {kind: inset, x: 0.1, y: 0.66, w: 0.8, h: 0.058, fill: '#adabff', strokeWidth: 0}
+            left:
+              fill:
+                kind: linearGradient
+                angle: 90
+                stops: [{offset: 0, color: '#222361'}, {offset: 1, color: '#100e46'}]
+              details:
+                - {kind: inset, x: 0.120, y: 0.36, w: 0.032, h: 0.29, fill: '#adabff', strokeWidth: 0}
+                - {kind: inset, x: 0.189, y: 0.36, w: 0.032, h: 0.29, fill: '#adabff', strokeWidth: 0}
+                - {kind: inset, x: 0.258, y: 0.36, w: 0.032, h: 0.29, fill: '#adabff', strokeWidth: 0}
+      - id: orders
+        label: Orders
+        shape: rectangle
+        icon: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiBmaWxsPSIjZmZmZmZmIj48cGF0aCBkPSJNOCAyMyA1MCA0bDQyIDE5LTQyIDIwem0wIDkgMzcgMTh2NDNMOCA3NHptODQgMHY0Mkw1NSA5M1Y1MHoiLz48cGF0aCBkPSJtMjkgMTMgNDIgMjB2MjMiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzIwMjE1YiIgc3Ryb2tlLXdpZHRoPSI3Ii8+PC9zdmc+Cg=="
+        geom: {w: 271, d: 230, h: 63}
+        offset: {wx: -535, wy: 0}
+        style:
+          palette: {top: '#5452d6', left: '#222361', right: '#100e46'}
+          stroke: {color: '#adabff', width: 2}
+          text: {family: Source Sans Pro, size: 44, weight: "600", color: '#ffffff', orient: iso}
+          effects:
+            cornerRadius: 22
+            faceSplit: true
+            backglow: {color: '#adabff', radius: 44, opacity: 0.21}
+          faces:
+            top:
+              fill:
+                kind: linearGradient
+                angle: 130
+                stops: [{offset: 0, color: '#5452d6'}, {offset: 0.7, color: '#222361'}, {offset: 1, color: '#5452d6'}]
+            right:
+              fill:
+                kind: linearGradient
+                angle: 40
+                stops: [{offset: 0, color: '#100e46'}, {offset: 0.8, color: '#222361'}, {offset: 1, color: '#5452d6'}]
+              details:
+                - {kind: inset, x: 0.1, y: 0.66, w: 0.8, h: 0.058, fill: '#adabff', strokeWidth: 0}
+            left:
+              fill:
+                kind: linearGradient
+                angle: 90
+                stops: [{offset: 0, color: '#222361'}, {offset: 1, color: '#100e46'}]
+              details:
+                - {kind: inset, x: 0.120, y: 0.36, w: 0.032, h: 0.29, fill: '#adabff', strokeWidth: 0}
+                - {kind: inset, x: 0.189, y: 0.36, w: 0.032, h: 0.29, fill: '#adabff', strokeWidth: 0}
+                - {kind: inset, x: 0.258, y: 0.36, w: 0.032, h: 0.29, fill: '#adabff', strokeWidth: 0}
+      - id: depot
+        label: Depot
+        shape: hexprism
+        icon: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiBmaWxsPSIjZmZmZmZmIj48cGF0aCBkPSJNNSA5aDMydjEwSDE1djE4SDV6bTkwIDB2MjhIODVWMTlINjNWOXpNNSA5MVY2M2gxMHYxOGgyMnYxMHptOTAgMEg2M1Y4MWgyMlY2M2gxMHpNMjMgMjhoMTB2NDRIMjN6bTE2IDBoNnY0NGgtNnptMTMgMGgxNHY0NEg1MnptMTkgMGg2djQ0aC02eiIvPjwvc3ZnPgo="
+        geom: {w: 271, d: 230, h: 63}
+        offset: {wx: 0, wy: 565}
+        style:
+          palette: {top: '#5452d6', left: '#222361', right: '#100e46'}
+          stroke: {color: '#adabff', width: 2}
+          text: {family: Source Sans Pro, size: 44, weight: "600", color: '#ffffff', orient: iso}
+          effects:
+            cornerRadius: 22
+            faceSplit: false
+            backglow: {color: '#adabff', radius: 44, opacity: 0.21}
+          faces:
+            top:
+              fill:
+                kind: linearGradient
+                angle: 130
+                stops: [{offset: 0, color: '#5452d6'}, {offset: 0.7, color: '#222361'}, {offset: 1, color: '#5452d6'}]
+      - id: dispatch
+        label: Dispatch
+        shape: rectangle
+        icon: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiBmaWxsPSIjMTMxNjMzIj48cGF0aCBkPSJNNSA0NSA0NiA0bDExIDEyLTI1IDI1aDU2djE3SDMybDI1IDI1LTExIDEyTDUgNTR6IiB0cmFuc2Zvcm09InJvdGF0ZSgxODAgNTAgNTApIi8+PC9zdmc+Cg=="
+        geom: {w: 366, d: 324, h: 104}
+        offset: {wx: 0, wy: 0}
+        style:
+          palette: {top: '#efffa9', left: '#beff22', right: '#5b9312'}
+          stroke: {color: '#dfff59', width: 2}
+          text: {family: Source Sans Pro, size: 50, weight: "600", color: '#131633', orient: iso}
+          effects:
+            cornerRadius: 32
+            faceSplit: true
+            backglow: {color: '#dfff59', radius: 64, opacity: 0.29}
+          faces:
+            top:
+              fill:
+                kind: linearGradient
+                angle: 130
+                stops: [{offset: 0, color: '#efffa9'}, {offset: 0.7, color: '#beff22'}, {offset: 1, color: '#efffa9'}]
+            right:
+              fill:
+                kind: linearGradient
+                angle: 40
+                stops: [{offset: 0, color: '#5b9312'}, {offset: 0.8, color: '#beff22'}, {offset: 1, color: '#efffa9'}]
+              details:
+                - {kind: inset, x: 0.1, y: 0.66, w: 0.8, h: 0.058, fill: '#dfff59', strokeWidth: 0}
+            left:
+              fill:
+                kind: linearGradient
+                angle: 90
+                stops: [{offset: 0, color: '#beff22'}, {offset: 1, color: '#5b9312'}]
+              details:
+                - {kind: inset, x: 0.120, y: 0.36, w: 0.032, h: 0.29, fill: '#dfff59', strokeWidth: 0}
+                - {kind: inset, x: 0.189, y: 0.36, w: 0.032, h: 0.29, fill: '#dfff59', strokeWidth: 0}
+                - {kind: inset, x: 0.258, y: 0.36, w: 0.032, h: 0.29, fill: '#dfff59', strokeWidth: 0}
+                - {kind: inset, x: 0.327, y: 0.36, w: 0.032, h: 0.29, fill: '#dfff59', strokeWidth: 0}
+                - {kind: inset, x: 0.396, y: 0.36, w: 0.032, h: 0.29, fill: '#dfff59', strokeWidth: 0}
+                - {kind: inset, x: 0.465, y: 0.36, w: 0.032, h: 0.29, fill: '#dfff59', strokeWidth: 0}
+      - id: fleet
+        label: Fleet
+        shape: rectangle
+        icon: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiBmaWxsPSIjZmZmZmZmIj48cGF0aCBkPSJNNSAxM2g2MnYxOWgxM2wxNyAyM3YxN0g1VjYwaDI5bDctMTBINVYzOWgzOWw3LTEwSDV6TTY4IDQydjE0aDE3TDc1IDQyeiIgZmlsbC1ydWxlPSJldmVub2RkIi8+PGNpcmNsZSBjeD0iMjYiIGN5PSI4MCIgcj0iMTEiLz48Y2lyY2xlIGN4PSI3NSIgY3k9IjgwIiByPSIxMSIvPjwvc3ZnPgo="
+        geom: {w: 271, d: 230, h: 63}
+        offset: {wx: 0, wy: -535}
+        style:
+          palette: {top: '#008ec6', left: '#075082', right: '#102657'}
+          stroke: {color: '#67f9fe', width: 2}
+          text: {family: Source Sans Pro, size: 44, weight: "600", color: '#ffffff', orient: iso}
+          effects:
+            cornerRadius: 22
+            faceSplit: true
+            backglow: {color: '#67f9fe', radius: 44, opacity: 0.21}
+          faces:
+            top:
+              fill:
+                kind: linearGradient
+                angle: 130
+                stops: [{offset: 0, color: '#008ec6'}, {offset: 0.7, color: '#075082'}, {offset: 1, color: '#008ec6'}]
+            right:
+              fill:
+                kind: linearGradient
+                angle: 40
+                stops: [{offset: 0, color: '#102657'}, {offset: 0.8, color: '#075082'}, {offset: 1, color: '#008ec6'}]
+              details:
+                - {kind: inset, x: 0.1, y: 0.66, w: 0.8, h: 0.058, fill: '#67f9fe', strokeWidth: 0}
+            left:
+              fill:
+                kind: linearGradient
+                angle: 90
+                stops: [{offset: 0, color: '#075082'}, {offset: 1, color: '#102657'}]
+              details:
+                - {kind: inset, x: 0.120, y: 0.36, w: 0.032, h: 0.29, fill: '#67f9fe', strokeWidth: 0}
+                - {kind: inset, x: 0.189, y: 0.36, w: 0.032, h: 0.29, fill: '#67f9fe', strokeWidth: 0}
+                - {kind: inset, x: 0.258, y: 0.36, w: 0.032, h: 0.29, fill: '#67f9fe', strokeWidth: 0}
+      - id: ledger
+        label: Ledger
+        shape: cylinder
+        icon: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiBmaWxsPSIjZmZmZmZmIj48cGF0aCBkPSJtNTAgNCA0OSAyMi00OSAyMkwxIDI2em0tMzQgMzcgMzQgMTYgMzQtMTYgMTUgOC00OSAyM0wxIDQ5em0wIDI0IDM0IDE2IDM0LTE2IDE1IDgtNDkgMjNMMSA3M3oiLz48L3N2Zz4K"
+        geom: {w: 284, d: 284, h: 110}
+        offset: {wx: 565, wy: 0}
+        style:
+          palette: {top: '#008ec6', left: '#075082', right: '#102657'}
+          stroke: {color: '#67f9fe', width: 2}
+          text: {family: Source Sans Pro, size: 44, weight: "600", color: '#ffffff', orient: iso}
+          effects:
+            cornerRadius: 22
+            faceSplit: false
+            backglow: {color: '#67f9fe', radius: 44, opacity: 0.21}
+          faces:
+            top:
+              fill:
+                kind: linearGradient
+                angle: 130
+                stops: [{offset: 0, color: '#008ec6'}, {offset: 0.7, color: '#075082'}, {offset: 1, color: '#008ec6'}]
+      - id: tracking
+        label: Tracking
+        shape: rectangle
+        icon: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiBmaWxsPSIjZmZmZmZmIj48cGF0aCBkPSJNNTAgOThRMTIgNTggMTIgNDBBMzggMzggMCAwIDEgODggNDBRODggNTggNTAgOThaTTUwIDIwYTE5IDE5IDAgMSAwIDAgMzggMTkgMTkgMCAxIDAgMC0zOFoiIGZpbGwtcnVsZT0iZXZlbm9kZCIvPjxjaXJjbGUgY3g9IjUwIiBjeT0iMzkiIHI9IjkiLz48L3N2Zz4K"
+        geom: {w: 271, d: 230, h: 63}
+        offset: {wx: 420, wy: -535}
+        style:
+          palette: {top: '#008ec6', left: '#075082', right: '#102657'}
+          stroke: {color: '#67f9fe', width: 2}
+          text: {family: Source Sans Pro, size: 44, weight: "600", color: '#ffffff', orient: iso}
+          effects:
+            cornerRadius: 22
+            faceSplit: true
+            backglow: {color: '#67f9fe', radius: 44, opacity: 0.21}
+          faces:
+            top:
+              fill:
+                kind: linearGradient
+                angle: 130
+                stops: [{offset: 0, color: '#008ec6'}, {offset: 0.7, color: '#075082'}, {offset: 1, color: '#008ec6'}]
+            right:
+              fill:
+                kind: linearGradient
+                angle: 40
+                stops: [{offset: 0, color: '#102657'}, {offset: 0.8, color: '#075082'}, {offset: 1, color: '#008ec6'}]
+              details:
+                - {kind: inset, x: 0.1, y: 0.66, w: 0.8, h: 0.058, fill: '#67f9fe', strokeWidth: 0}
+            left:
+              fill:
+                kind: linearGradient
+                angle: 90
+                stops: [{offset: 0, color: '#075082'}, {offset: 1, color: '#102657'}]
+              details:
+                - {kind: inset, x: 0.120, y: 0.36, w: 0.032, h: 0.29, fill: '#67f9fe', strokeWidth: 0}
+                - {kind: inset, x: 0.189, y: 0.36, w: 0.032, h: 0.29, fill: '#67f9fe', strokeWidth: 0}
+                - {kind: inset, x: 0.258, y: 0.36, w: 0.032, h: 0.29, fill: '#67f9fe', strokeWidth: 0}
+    connectors:
+      - {from: store, to: orders, routing: orthogonal, arrow: triangle, stroke: {color: '#adabff', width: 5.3}}
+      - {from: orders, to: dispatch, routing: orthogonal, arrow: triangle, stroke: {color: '#adabff', width: 5.3}}
+      - {from: depot, to: dispatch, routing: orthogonal, arrow: triangle, stroke: {color: '#adabff', width: 5.3}}
+      - {from: dispatch, to: fleet, routing: orthogonal, arrow: triangle, stroke: {color: '#dfff59', width: 5.3}}
+      - {from: dispatch, to: ledger, routing: orthogonal, arrow: triangle, stroke: {color: '#dfff59', width: 5.3}}
+      - {from: fleet, to: tracking, routing: orthogonal, arrow: triangle, stroke: {color: '#67f9fe', width: 5.3}}

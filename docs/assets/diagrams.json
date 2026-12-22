@@ -1,5 +1,23 @@
 [
   {
+    "source": "docs/assets/kite/draft.yaml",
+    "source_sha256": "ed17cd705b3faabd7b0e8639fa34b1bab9829a4b11d9d6874a7d0ab3ed1a8886",
+    "files_sha256": {
+      "docs/assets/kite/draft.png": "68f80635c6e79632084dc1f5004f3e727ababe8f5c4c0f71a673f3cdab63fe00",
+      "docs/assets/kite/draft.svg": "a6d9a787d52447d7ac42c1fef27257976290b4d12c9ec47062fbf4dcc2a48fa6"
+    },
+    "connectors": 6
+  },
+  {
+    "source": "docs/assets/kite/kite.yaml",
+    "source_sha256": "afaf8674f0f61becc0b37ac52e49e7a5ca9059b979602a3bab01faf1cfbdf328",
+    "files_sha256": {
+      "docs/assets/kite/kite.png": "00b39adb2207979b62a08d8460d36dc7290804fc0451f4125fe4c0cc77d680bb",
+      "docs/assets/kite/kite.svg": "c6b6e2710b0c996a2355b7cbd0f3556b76701a0a7fdb5c1e5d5db550827d54c5"
+    },
+    "connectors": 6
+  },
+  {
     "source": "samples/topology/ai-platform/input.yaml",
     "source_sha256": "698e3edf9b3417b37e60933e53e87bdb42960a13d1e13dd1e07aee323392f9ed",
     "files_sha256": {
