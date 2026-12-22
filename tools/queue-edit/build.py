@@ -64,7 +64,11 @@ def main():
         replay,_=design(third/'project.isotopo.json','followup-reopened')
         assert (replay/'topology.svg').read_bytes()==(third/'topology.svg').read_bytes()
         report=json.loads((after/'report.json').read_text())
-        artifact('report.json',(after/'report.json').read_bytes())
+        # ARM64 can fuse the final multiply-add in the derived route cost.
+        # Normalize that scalar only, before freezing both JSON artifacts.
+        scores = report['readability']
+        scores['cost'] = float(format(scores['cost'], '.15g'))
+        artifact('report.json', json.dumps(report, indent=2))
         excerpts={}
         for node_id in ['api','queue','worker']:
             block=new.split('    - id: '+node_id+'\n',1)[1].split('      style:',1)[0]
