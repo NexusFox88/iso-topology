@@ -1,0 +1,154 @@
+"""Replay downloadable examples against the current CLI, MCP server and review script."""
+
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import zipfile
+
+ROOT = Path(__file__).resolve().parents[2]
+ASSETS = ROOT / "docs/assets"
+
+
+def unpack(tmp, name):
+    folder = tmp / name
+    with zipfile.ZipFile(ASSETS / "labs" / (name + ".zip")) as archive:
+        archive.extractall(folder)
+    return folder
+
+
+def read(file):
+    return json.loads(file.read_text(encoding="utf-8"))
+
+
+def queue(tmp):
+    kit = unpack(tmp, "queue-v3")
+    run = [sys.executable, "check.py"]
+    subprocess.run(run, cwd=kit, check=True)
+    moved = read(kit / "after.isotopo.json")
+    moved["layout_state"]["positions"]["worker"]["x"] += 1
+    (kit / "moved.json").write_text(json.dumps(moved))
+    result = subprocess.run(
+        run + ["before.isotopo.json", "moved.json"],
+        cwd=kit,
+        capture_output=True,
+        text=True,
+    )
+    assert result.returncode == 1 and "worker moved" in result.stderr, result
+    print("PASS: one unit of saved worker drift rejected before rendering")
+
+
+def reporting(tmp):
+    kit = unpack(tmp, "read-routing-v2")
+    approved = kit / "correct.isotopo.json"
+    # Reopen the approved project so the passing input is independently rendered.
+    subprocess.run(["isotopo", "design", str(approved), str(tmp / "good")], check=True)
+    for name, candidate, status in [
+        ("correct", tmp / "good/project.isotopo.json", 0),
+        ("wrong", kit / "wrong.isotopo.json", 1),
+    ]:
+        result = subprocess.run(
+            [
+                sys.executable,
+                str(Path(__file__).with_name("diff.py")),
+                str(approved),
+                str(candidate),
+                "--expect",
+                str(approved),
+            ],
+            capture_output=True,
+            text=True,
+        )
+        assert result.returncode == status, result
+        report = json.loads(result.stdout)
+        assert bool(report["unexpected"]) == bool(status)
+        if status:
+            assert report["connected"] == [["orders.port-back", "replica.port-back"]]
+            assert report["disconnected"] == [
+                ["orders.port-right", "primary.port-left"]
+            ]
+        print(f"Reporting {name}: exit {status}, new edges={report['connected']}")
+
+
+def handoff(tmp):
+    kit = unpack(tmp, "handoff-v1")
+    # The kit contains the saved Studio drag. Drive the real stdio server with
+    # that snapshot and, separately, with the stale input as a negative control.
+    saved = read(kit / "studio.isotopo.json")
+    initial = read(kit / "start.isotopo.json")
+    expected = read(kit / "finish.isotopo.json")
+    calls = [
+        dict(
+            id=1,
+            method="initialize",
+            params=dict(
+                protocolVersion="2024-11-05",
+                capabilities={},
+                clientInfo=dict(name="diagram-review", version="1"),
+            ),
+        ),
+        dict(method="notifications/initialized", params={}),
+    ]
+    for name, project in [("fresh", saved), ("stale", initial)]:
+        args = dict(
+            format="yaml",
+            previous=project["layout_state"],
+            dsl=project["source"].replace("label: Submit", "label: Receive"),
+            output_dir=str(tmp / name),
+        )
+        calls.append(
+            dict(
+                id=len(calls),
+                method="tools/call",
+                params=dict(name="iso_design", arguments=args),
+            )
+        )
+    response = subprocess.run(
+        ["isotopo-mcp"],
+        cwd=tmp,
+        text=True,
+        check=True,
+        timeout=60,
+        input="".join(json.dumps(dict(call, jsonrpc="2.0")) + "\n" for call in calls),
+        stdout=subprocess.PIPE,
+    )
+    replies = [json.loads(line) for line in response.stdout.splitlines()]
+    assert [r["id"] for r in replies] == [1, 2, 3], replies
+    for reply in replies:
+        assert "error" not in reply and not reply["result"].get("isError"), reply
+    fresh = read(tmp / "fresh/project.isotopo.json")
+    stale = read(tmp / "stale/project.isotopo.json")
+    assert fresh["source"] == expected["source"]
+    assert fresh["layout_state"]["positions"] == saved["layout_state"]["positions"]
+    assert "Label maker" in fresh["source"] and "Receive" in fresh["source"]
+    assert "Label maker" not in stale["source"] and "Receive" in stale["source"]
+    assert (
+        stale["layout_state"]["positions"]["user"]
+        != saved["layout_state"]["positions"]["user"]
+    )
+    subprocess.run(
+        ["isotopo", "design", "fresh/project.isotopo.json", "reopened"],
+        check=True,
+        cwd=tmp,
+    )
+    assert (tmp / "fresh/topology.svg").read_bytes() == (
+        tmp / "reopened/topology.svg"
+    ).read_bytes()
+    print("PASS: only the current Studio project retained the drag and label")
+
+
+if __name__ == "__main__":
+    with tempfile.TemporaryDirectory() as directory:
+        tmp = Path(directory).resolve()
+        for tool in ("isotopo", "isotopo-mcp"):
+            subprocess.run(
+                ["go", "build", "-o", str(tmp / tool), "./cmd/" + tool],
+                cwd=ROOT,
+                check=True,
+            )
+        os.environ["PATH"] = str(tmp) + os.pathsep + os.environ["PATH"]
+        queue(tmp)
+        reporting(tmp)
+        handoff(tmp)

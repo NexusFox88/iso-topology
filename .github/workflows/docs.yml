@@ -13,6 +13,8 @@ on:
       - 'playground/templates.js'
       - 'tools/gen-doc-images/**'
       - 'tools/queue-edit/**'
+      - 'tools/diagram_review/**'
+      - 'tools/aws-example/**'
       - 'tools/gallery/**'
       - 'scripts/check.sh'
       - 'tools/check_doc_entrypoints.py'
@@ -38,6 +40,8 @@ on:
       - 'playground/templates.js'
       - 'tools/gen-doc-images/**'
       - 'tools/queue-edit/**'
+      - 'tools/diagram_review/**'
+      - 'tools/aws-example/**'
       - 'tools/gallery/**'
       - 'scripts/check.sh'
       - 'tools/check_doc_entrypoints.py'
@@ -112,6 +116,11 @@ jobs:
         run: |
           python3 tools/queue-edit/build.py
           python3 tools/queue-edit/pack.py
+      - name: Replay Studio handoff and reject unexpected diagram changes
+        run: |
+          python3 -m pip install PyYAML==6.0.2
+          python3 tools/diagram_review/check_examples.py
+          python3 tools/aws-example/build.py --check --output tmp/aws-example-review
       - name: Verify diagram provenance and pixel visibility
         run: go run ./tools/gen-doc-images -check -review tmp/docs-images
       - name: Upload diagram visual review

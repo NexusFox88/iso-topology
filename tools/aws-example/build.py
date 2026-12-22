@@ -16,6 +16,8 @@ HERE = Path(__file__).resolve().parent
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--studio-project', type=Path,
+                        help='Check a Studio copy with API / ECS renamed to Orders')
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument('--write', action='store_true', help='Refresh published source, projects and SVGs')
     mode.add_argument('--check', action='store_true', help='Compare published artifacts with this run')
@@ -31,13 +33,17 @@ def main():
         assert hashlib.sha256(data).hexdigest() == expected, name
         assert base64.b64encode(data).decode() in source + node, name
 
-    start = source.index('    - from: api.port-front\n')
-    end = source.index('    - from: worker.port-back\n', start)
-    assert 'to: worker.port-left' in source[start:end]
-    revised = (source[:start] + edges + source[end:]).replace(
-        '    - id: worker\n', node + '    - id: worker\n', 1)
-    # Removing the insertion and restoring one edge recovers every original byte.
-    assert revised.replace(node, '', 1).replace(edges, source[start:end], 1) == source
+    def insert_queue(current):
+        start = current.index('    - from: api.port-front\n')
+        end = current.index('    - from: worker.port-back\n', start)
+        direct = current[start:end]
+        assert 'to: worker.port-left' in direct
+        updated = (current[:start] + edges + current[end:]).replace(
+            '    - id: worker\n', node + '    - id: worker\n', 1)
+        assert updated.replace(node, '', 1).replace(edges, direct, 1) == current
+        return updated
+
+    revised = insert_queue(source)
     assert source.count('    - from: ') == 6
     assert revised.count('    - from: ') == 7
 
@@ -60,7 +66,23 @@ def main():
         for key, position in bp['layout_state']['positions'].items():
             assert ap['layout_state']['positions'][key] == position, key
 
-        for name, folder, project in [('before', before, bp), ('after', after, ap)]:
+        # Replay the saved label edit before inserting SQS. Starting with the
+        # published after-project instead would silently undo the Studio edit.
+        saved = dict(bp, source=source.replace('label: "API / ECS"', 'label: Orders', 1))
+        if args.studio_project:
+            saved = json.loads(args.studio_project.read_text())
+        assert saved['source'].replace('label: Orders', 'label: "API / ECS"', 1) == source
+        assert saved['source'] != source
+        edited.write_text(json.dumps(saved))
+        orders, op = design(edited, 'orders')
+        assert op['layout_state']['positions'] == bp['layout_state']['positions']
+        edited.write_text(json.dumps(dict(op, source=insert_queue(op['source']))))
+        queued, qp = design(edited, 'orders-queued')
+        assert qp['source'] == revised.replace('label: "API / ECS"', 'label: Orders', 1)
+        assert qp['layout_state']['positions'] == ap['layout_state']['positions']
+
+        for name, folder, project in [('before', before, bp), ('after', after, ap),
+                                      ('orders', orders, op), ('orders-queued', queued, qp)]:
             reopened, _ = design(folder / 'project.isotopo.json', name + '-reopened')
             svg = (folder / 'topology.svg').read_bytes()
             assert svg == (reopened / 'topology.svg').read_bytes()
@@ -96,6 +118,8 @@ def main():
         files = {f'{name}.{ext}': f'{name}.{ext}'
                  for name in ['before', 'after']
                  for ext in ['yaml', 'svg', 'isotopo.json']}
+        for name in ('orders', 'orders-queued'):
+            files[name + '.isotopo.json'] = name + '.isotopo.json'
         files['change.diff.txt'] = 'change.diff'
         for target, generated in files.items():
             data = (out / generated).read_bytes()
@@ -108,6 +132,8 @@ def main():
         'existing_node_source_and_positions_preserved': True,
         'before_after_project_replay_identical': True,
         'followup_edit_and_replay_verified': True,
+        'orders_edit_source': 'studio-file' if args.studio_project else 'fixture',
+        'orders_edit_preserved_through_queue_insertion': True,
         'visual_acceptance': 'Requires inspection of review images and reports.'
     }, indent=2) + '\n')
     print('PASS: official asset integrity, additive edit, saved-project replays and follow-up edit.')

@@ -21,9 +21,10 @@ set `CHROME_PATH` if browser discovery does not find your installation. The
 browser suite owns temporary fixture copies, browser profiles, and its child
 processes; it must not terminate an unrelated developer server.
 
-Documentation checks require Python 3, resvg 0.47.0, and the pinned Mintlify CLI:
+Documentation checks require Python 3.10+, PyYAML, resvg 0.47.0, and the pinned Mintlify CLI:
 
 ```sh
+python3 -m pip install PyYAML==6.0.2
 npm install --global mint@4.2.808
 go run ./tools/gen-docs
 go run ./tools/gen-discovery
