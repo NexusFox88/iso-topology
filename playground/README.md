@@ -70,3 +70,24 @@ known connector in the sample. A custom path can still be edited in YAML.
 The AWS example permits the four reviewed embedded icon payloads by digest.
 Remote resources and unknown data URLs remain blocked. Both guides also offer
 local projects. Run the deployed exercise checks with `tools/playground_smoke.py`.
+
+## Startup and recovery
+
+The build uses Node 22 to read the four templates. The native Go request handler
+renders their read-only starters. AWS and replica use the published PNGs.
+An initial Worker downloads the small engine while YAML loads. An edit that
+reaches the optional D2 layout backend is replayed with the full engine before
+any result is accepted. Both engines use content-versioned request URLs.
+
+With Playwright and Chromium installed, start an HTTP server in dist/playground
+and run these from the repository root.
+
+```sh
+python3 tools/playground_startup_test.py http://localhost:8000
+python3 tools/playground_perf.py http://localhost:8000 --runs 20
+python3 tools/playground_perf.py http://localhost:8000 --runs 2 --mbps 3 --ms 140
+```
+
+These are controlled browser measurements. Each run uses a fresh context, then
+loads the same example again with its HTTP cache intact. The first visible
+starter and the first editable render are timed separately.

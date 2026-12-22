@@ -94,3 +94,5 @@ Try the [AWS walkthrough](/guides/agent-isometric-cloud-architecture). Rename th
 ## When the starting point is code or infrastructure
 
 If you need the drawing to reflect a repository, decide which files establish each component and connection. A tool's Terraform parser and an agent reading Terraform to author a diagram are different workflows. iso-topology's [code-to-diagram guide](./architecture-diagrams-from-code.md) uses the latter: the agent reads the evidence and authors the diagram source. Rechecking that evidence is part of the next architecture change.
+
+[Check the read and write paths in GitHub Actions](/articles/verify-architecture-diagram-changes).

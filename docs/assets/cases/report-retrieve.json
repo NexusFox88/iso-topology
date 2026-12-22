@@ -23,7 +23,7 @@
           "shape": "rectangle",
           "offset": {
             "wx": 0,
-            "wy": 220,
+            "wy": 238,
             "wz": 20
           },
           "geom": {
@@ -64,7 +64,7 @@
           "label": "Reports API",
           "shape": "rectangle",
           "offset": {
-            "wx": 430,
+            "wx": 464,
             "wy": 0,
             "wz": 20
           },
@@ -106,7 +106,7 @@
           "label": "Job records",
           "shape": "cylinder",
           "offset": {
-            "wx": 860,
+            "wx": 929,
             "wy": 0,
             "wz": 20
           },
@@ -148,8 +148,8 @@
           "label": "Report files",
           "shape": "rectangle",
           "offset": {
-            "wx": 860,
-            "wy": 440,
+            "wx": 929,
+            "wy": 475,
             "wz": 20
           },
           "geom": {

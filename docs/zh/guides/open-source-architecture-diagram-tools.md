@@ -95,3 +95,5 @@ iso-topology 输出固定的等距或俯视投影。Studio 用于修改图中的
 ## 如果起点是代码或基础设施配置
 
 想让图反映实际仓库，先确定每个组件和连接分别由哪些文件证明。工具原生解析 Terraform，与 Agent 阅读 Terraform 后编写图源，是两种不同的流程。iso-topology 的[从代码生成架构图指南](./architecture-diagrams-from-code.md)采用后者：Agent 读取依据，再编写图源；架构再次变化时，也要重新核对这些依据。
+
+[把读写路径检查放进 GitHub Actions](/zh/articles/verify-architecture-diagram-changes)。

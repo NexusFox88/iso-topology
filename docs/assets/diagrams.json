@@ -19,11 +19,11 @@
   },
   {
     "source": "samples/topology/clickhouse-hub/input.yaml",
-    "source_sha256": "268283acd1cc83aeda2d5f76f9b644c2b32f74669b550b188e48507666890505",
+    "source_sha256": "e0d2a700f1775667d8aa0b7b4b8a10e853caab0ad67ae9bb5145b564c98c7803",
     "files_sha256": {
-      "docs/assets/clickhouse-hub.png": "1c66f99b747cd1ad500cd101f1c4296cd0bb18ed0b63877255b9cbf735dc36fd",
-      "docs/assets/clickhouse-hub.svg": "f76ec125335b871fc28bed1ab11017c9c0e88e96ef814c441bac971c13e81bed",
-      "docs/assets/examples/clickhouse-hub.png": "1c66f99b747cd1ad500cd101f1c4296cd0bb18ed0b63877255b9cbf735dc36fd"
+      "docs/assets/clickhouse-hub.png": "a0f36833abbfaaa162ec5098109dc5daa5d2f9e5b21a3eddea129edd7476ccce",
+      "docs/assets/clickhouse-hub.svg": "fab20de452e4483807f2441833cc78d308638f11259df1cb6db4636aedf51725",
+      "docs/assets/examples/clickhouse-hub.png": "a0f36833abbfaaa162ec5098109dc5daa5d2f9e5b21a3eddea129edd7476ccce"
     },
     "connectors": 5
   },
@@ -155,10 +155,10 @@
   },
   {
     "source": "docs/assets/architecture-container-view.yaml",
-    "source_sha256": "f7007bf70a64dcce30b334989a74a6db6ad5109b145a9637069b8adc2ae716a3",
+    "source_sha256": "ecae09aff142afbd3c12ea6c3811dd7ffc0316cb711189adeff903c0a58c0896",
     "files_sha256": {
-      "docs/assets/architecture-container-view.png": "cd570ac123ddf2619615a71d25a3ff66ffd533025d84d3294721c21928277001",
-      "docs/assets/architecture-container-view.svg": "0b2b870583df77ed6dbabd622667eaa10bed09f7081b30bf128232c9aa91c8da"
+      "docs/assets/architecture-container-view.png": "12c3134e0d32af9e4be9a4a4eaec855323f906e5f58e384867f31891f1499e78",
+      "docs/assets/architecture-container-view.svg": "6c10b33a8bb3d7ddedc0b81a41b9e3a984f97736e3a620e5ad1598ba2b728ac4"
     },
     "connectors": 1
   },
@@ -240,10 +240,10 @@
   },
   {
     "source": "docs/assets/articles/queue-edit/before.yaml",
-    "source_sha256": "75df2766841aecfac2f900a546f5df1f19d21fbc8c794402ac3088a2323cad55",
+    "source_sha256": "73840632bcfc51397c38e71b3524b9fc73bbbe83f0e7d2e0c79121e4cb370a14",
     "files_sha256": {
-      "docs/assets/articles/queue-edit/before.png": "ec43d2606b0bc2db515b15a578c9ea469b57e388f20698613524cd853f2ad975",
-      "docs/assets/articles/queue-edit/before.svg": "b6ee967c069487bb59827d519e8291a9dcc3b8341f5922dad7d4daf0f305b209"
+      "docs/assets/articles/queue-edit/before.png": "f5b164f519ca22a52ca477d5ac91bb47a827ec267d7db4243c6c42fe6313a771",
+      "docs/assets/articles/queue-edit/before.svg": "2adb49dc319c66a8a743bc136ffebd8c1e77c510a6c12180d5c1e03fd51f1400"
     },
     "connectors": 5
   },
@@ -420,10 +420,10 @@
   },
   {
     "source": "docs/assets/cases/saas-tenant-isolation.json",
-    "source_sha256": "4db7e6a73dc07f9e5737927cc07ed597f555da6c9722ef0f63468777c41d14ef",
+    "source_sha256": "c29766f542df3ffb755eebe483eca9c65bf80c282ca2f1431e0369235dd8dd1b",
     "files_sha256": {
-      "docs/assets/cases/saas-tenant-isolation.png": "c570ad630e262842f4725240faa41335e81152a836f729c09c05a05174a5ce68",
-      "docs/assets/cases/saas-tenant-isolation.svg": "a0e2f2850c3bb341e4a2448569a517db560e442fb8e6034d2d1931dfda30253c"
+      "docs/assets/cases/saas-tenant-isolation.png": "5f5e59a13357be73bee5fbe750c4ba6f716b48214d4a48874ec420c700046177",
+      "docs/assets/cases/saas-tenant-isolation.svg": "f8deca42900355fa0c2213a2b4d4538a43e867e6b20b2918c4c60ea8bc32c36a"
     },
     "connectors": 6
   },
@@ -456,10 +456,10 @@
   },
   {
     "source": "docs/assets/cases/report-generation.json",
-    "source_sha256": "bc4331512dec066c24a68325991e3fe5419ffc49825f5b60cea5168fa446b485",
+    "source_sha256": "5724a1ed9cfae821effa32b2ff891d6033fe93dd3f1cdf0ed0b5a13f71da3a5a",
     "files_sha256": {
-      "docs/assets/cases/report-generation.png": "edaf5348704a8d2f5202b0b60bb0950eb7a61d317aa9d8c2ecb6b3fcaad8d0f0",
-      "docs/assets/cases/report-generation.svg": "f034d2c8d5d1f2bd2eb30cd2d5533f67c89463f62e7be08c530fee94b6baa98d"
+      "docs/assets/cases/report-generation.png": "428e2b7d63ba86649631123e86c8b44a64f6a2d8c454525121bfef069f491ddd",
+      "docs/assets/cases/report-generation.svg": "d31ec7d56ae75cdc552c02428e5d7f7a29e1843edf99f8f895c6ba98c64f34e4"
     },
     "connectors": 4
   },
@@ -474,37 +474,37 @@
   },
   {
     "source": "docs/assets/cases/report-retrieve.json",
-    "source_sha256": "54b6d535d3abf7c39741eba95f69a9bbdb0e20ea6df2221df4e076cbbfd4ea8c",
+    "source_sha256": "7aab0b81e647fe5613a69e580e4c4a14a4006258edeae556c43284e78442f299",
     "files_sha256": {
-      "docs/assets/cases/report-retrieve.png": "2793a1055ba7c4cc1f2ce1f218bdf8aa20df39e56de6df98579e579c4ad3ae37",
-      "docs/assets/cases/report-retrieve.svg": "1b2dde7fd311e876c8e71b74c0f54985a7e6fd328551ce0c94fd6494d03555ac"
+      "docs/assets/cases/report-retrieve.png": "55a5a6f7d0d6777ca387f69d4ab4922abadf6bcf4c9d50f9be6b0b1468ac1a88",
+      "docs/assets/cases/report-retrieve.svg": "958af0771acbc068c01a27aca93f052d43ffa422a8a23523571733a3034c31db"
     },
     "connectors": 3
   },
   {
     "source": "docs/assets/cases/star-schema.json",
-    "source_sha256": "61666f34b4a91a6f3075a62b3aae48f1c54b97d0382ed28e367b91f5da95a8cd",
+    "source_sha256": "c2b02c4f0b41dbd4a5b6ea0f68e0e6aca4499d23875c5a168adf19840d710e71",
     "files_sha256": {
-      "docs/assets/cases/star-schema.png": "1a28306546342bf3af1f1658d09cf6971298794f21b54fc3823fb5d1a5194153",
-      "docs/assets/cases/star-schema.svg": "cee415a295f63f36cda85035f489ee844fe23bbf3c862e659291ef588a7df93e"
+      "docs/assets/cases/star-schema.png": "a956eb74522a56a190240986fe05a8808f117a5515be7af9c3fe9ac5425129f9",
+      "docs/assets/cases/star-schema.svg": "f222c057555af6bdcc2b27b0116584c25c562c9e87049ff9d8cf558349198a5f"
     },
     "connectors": 4
   },
   {
     "source": "docs/assets/cases/snowflake-schema.json",
-    "source_sha256": "37851ee1e616ad8df05b514fcc72108538f11be9087c5fea6a42321ff3fa5dcb",
+    "source_sha256": "3803743b4654970ed6e77b7900c6c809ccd56f4b6d21ed523e038ef3f28570b0",
     "files_sha256": {
-      "docs/assets/cases/snowflake-schema.png": "e267a5f47bec1c0036abb4cf93a30defb5feba11974f7df05215c58ade7c16c9",
-      "docs/assets/cases/snowflake-schema.svg": "34a9e7b2591aaf9aca462ace8f28a74daf9ab13ef1ea817df2d541a928b62f23"
+      "docs/assets/cases/snowflake-schema.png": "4659a23984092e89c078e69437946f64854914f2724a76f5cda96be75d7bcbc7",
+      "docs/assets/cases/snowflake-schema.svg": "9e06dccfc93f3647317ab675738e5445fcc54d35acffad06442477f0885fe752"
     },
     "connectors": 7
   },
   {
     "source": "docs/assets/cases/data-pipeline.json",
-    "source_sha256": "5df62c69760f19e31b3bf5a811d2f88b165d82baee57eecb6cdcecce83c71a3c",
+    "source_sha256": "620e0f944b48143586be787f2f91648ee6f7e5337b8a3fa436b5e7808311c409",
     "files_sha256": {
-      "docs/assets/cases/data-pipeline.png": "b1f9bf3625d3e5346b2dd84d31455322bf7a93fb6b2fc73b383dbdb9b5651988",
-      "docs/assets/cases/data-pipeline.svg": "55bff5414fb3f364158eeb0c33141a9eb6f67899a827dc2cc4cce2790974ba9b"
+      "docs/assets/cases/data-pipeline.png": "02eba9ba796d8b80d0b6e5c140694b8a24a6214c0b0fee815c619b3278e27dd3",
+      "docs/assets/cases/data-pipeline.svg": "1949bc162c724692752edab74320e24c43e45ad456aaf1835352adf15827c3c7"
     },
     "connectors": 6
   },
@@ -528,19 +528,19 @@
   },
   {
     "source": "docs/assets/cases/duckdb-workbench.json",
-    "source_sha256": "b1f615fef5edeb52ea1f1ef82618b1429ff2df217fa085b0c8070b27be7003e6",
+    "source_sha256": "33f2cecfacc3f1d2ea938d5eeb5207fa4d0cd741f7b6061ea8165463809b07f4",
     "files_sha256": {
-      "docs/assets/cases/duckdb-workbench.png": "1bd545850b3c8ab98bd55b3d23bc85d1f8f567a9a9a778a2d442e44902cd074e",
-      "docs/assets/cases/duckdb-workbench.svg": "c0fbb970062f89f866e50150b869dfefc79d912b103671786357645eab438e45"
+      "docs/assets/cases/duckdb-workbench.png": "5212224c30afb05052c251e58445804e1387afa2625447a2745ded1abb2a3a94",
+      "docs/assets/cases/duckdb-workbench.svg": "5bf0cb23d8bbc02412c28034a01037b6cbd815087bb79701d3f52fcc904a04da"
     },
     "connectors": 4
   },
   {
     "source": "docs/assets/cases/langchain-agent-loop.json",
-    "source_sha256": "65ec076e411c04d53c2b034277a92e3db21a910f5e87b0eb1eb9b0b78189709f",
+    "source_sha256": "4129887ea17185c8de1d4f31d65dff13276dfb9f2ad9abbce80fe1197b28b404",
     "files_sha256": {
-      "docs/assets/cases/langchain-agent-loop.png": "4c8ddc40a2c049edeb6cdd54875cdffec8edd61b876e82f6dae8aac27ff68688",
-      "docs/assets/cases/langchain-agent-loop.svg": "30002fc75d8750ee760c9cf9db41384310f69b4473a70a57baa9ff7e52861748"
+      "docs/assets/cases/langchain-agent-loop.png": "c73a2cb962caa59340a3930e39112302bcf4279e4be68f30165259fac5752720",
+      "docs/assets/cases/langchain-agent-loop.svg": "3b7c2025713e857f9d616e177f70b926242edf42080490cae35c5db98249037b"
     },
     "connectors": 7
   },
@@ -564,10 +564,10 @@
   },
   {
     "source": "docs/assets/cases/daytona-dev-workspace.json",
-    "source_sha256": "16d982fd58804c49d8bf7207d835ef748f75714bfe10f0c28a1948e24e22e927",
+    "source_sha256": "de19179c6fd194b32455889b764cb4702c5fb752d9022257ae3746de4c7bda3f",
     "files_sha256": {
-      "docs/assets/cases/daytona-dev-workspace.png": "13e038bd00f14b0ad0bbfdbe37074df77c69df5f134481618389ebb4664394e3",
-      "docs/assets/cases/daytona-dev-workspace.svg": "096c9317ebbcce57a4b058ab7e94c7c0c67f123352152eaf572f1bab7ff32ac6"
+      "docs/assets/cases/daytona-dev-workspace.png": "ada6db3f7ba486d8afc292ee6d899bca1ea5e6d758b6dc10db9a94a037f9b158",
+      "docs/assets/cases/daytona-dev-workspace.svg": "9e8111f728e17193eb8bcd579a73abbd823b3d10ae8e6074c4684146cf9f8621"
     },
     "connectors": 7
   },

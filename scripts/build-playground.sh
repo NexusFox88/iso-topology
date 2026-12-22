@@ -6,8 +6,16 @@ cp playground/* dist/playground/
 # Keep the browser exercises and downloadable projects on the same sources.
 cp docs/assets/aws-agent/before.yaml dist/playground/aws.yaml
 cp docs/assets/read-routing/primary.yaml dist/playground/replica.yaml
+cp docs/assets/aws-agent/before.png dist/playground/aws.png
+cp docs/assets/read-routing/primary.png dist/playground/replica.png
+node --input-type=module -e 'import {templates} from "./playground/templates.js"; console.log(JSON.stringify(templates))' |
+  go run ./cmd/isotopo-playground --previews
 cp "$(go env GOROOT)/lib/wasm/wasm_exec.js" dist/playground/
 GOOS=js GOARCH=wasm go build -trimpath -ldflags='-s -w' -o dist/playground/engine.wasm ./cmd/isotopo-playground
 gzip -n -9 -c dist/playground/engine.wasm > dist/playground/engine.wasm.gz
+GOOS=js GOARCH=wasm go build -tags playgroundlite -trimpath -ldflags='-s -w' -o dist/playground/lite.wasm ./cmd/isotopo-playground
+gzip -n -9 -c dist/playground/lite.wasm > dist/playground/lite.wasm.gz
+fingerprint=$(cat dist/playground/{lite,engine}.wasm.gz | shasum -a 256 | cut -c1-20)
+sed "s/const build = 'development'/const build = '$fingerprint'/" playground/worker.js > dist/playground/worker.js
 printf '{"commit":"%s"}\n' "$(git rev-parse HEAD)" > dist/playground/version.json
 printf 'Playground built: dist/playground\n'

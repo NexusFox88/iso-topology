@@ -128,14 +128,14 @@
               }
             }
           },
-          "label": "fact_sales\nquantity \u00b7 net_amount"
+          "label": "fact_sales\nquantity · net_amount"
         },
         {
           "id": "dim_date",
           "shape": "rectangle",
           "offset": {
             "wx": 0,
-            "wy": -440,
+            "wy": -546,
             "wz": 0
           },
           "geom": {
@@ -246,7 +246,7 @@
           "id": "dim_product",
           "shape": "rectangle",
           "offset": {
-            "wx": 460,
+            "wx": 570,
             "wy": 0,
             "wz": 0
           },
@@ -358,7 +358,7 @@
           "id": "dim_customer",
           "shape": "rectangle",
           "offset": {
-            "wx": -460,
+            "wx": -570,
             "wy": 0,
             "wz": 0
           },
@@ -471,7 +471,7 @@
           "shape": "rectangle",
           "offset": {
             "wx": 0,
-            "wy": 460,
+            "wy": 570,
             "wz": 0
           },
           "geom": {

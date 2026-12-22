@@ -2361,9 +2361,33 @@ The before and after projects below contain the same client, API, Redis, Postgre
 
 ![Before and after adding a queue, with matched scale, colors and existing node positions](/assets/articles/queue-edit/comparison.svg)
 
-[Full-size comparison](/assets/articles/queue-edit/comparison.png) · [Before project](/assets/articles/queue-edit/before.isotopo.json) · [After project](/assets/articles/queue-edit/after.isotopo.json) · [Exact source diff](https://raw.githubusercontent.com/NexusFox88/iso-topology/bbec870957a27d18668f72e692ed937d98d6370b/docs/assets/articles/queue-edit/change.diff)
+[Full-size comparison](/assets/articles/queue-edit/comparison.png) · [Before project](/assets/articles/queue-edit/before.isotopo.json) · [After project](/assets/articles/queue-edit/after.isotopo.json) · [Exact source diff](https://raw.githubusercontent.com/NexusFox88/iso-topology/ebb431e080f6030156912283b36b6b08c9b8e5e2/docs/assets/articles/queue-edit/change.diff)
 
 [中文](/zh/articles/edit-architecture-diagrams-with-ai)
+
+## What if the worker moved by one unit?
+
+Count the connections after the edit. Six looks right, even if the worker moved. Change its saved x coordinate by one unit and compare the two projects again. The topology stays the same, but the worker now appears in the position diff.
+
+From the repository root, make the smallest possible mistake in a temporary copy.
+
+```sh
+python3 -m pip install PyYAML==6.0.2
+mkdir -p tmp
+python3 - <<'PYTHON'
+import json
+from pathlib import Path
+path = Path("docs/assets/articles/queue-edit/after.isotopo.json")
+project = json.loads(path.read_text())
+project["layout_state"]["positions"]["worker"]["x"] += 1
+Path("tmp/moved.isotopo.json").write_text(json.dumps(project))
+PYTHON
+p=docs/assets/articles/queue-edit
+python3 tools/diagram_review/diff.py "$p/before.isotopo.json" \
+  tmp/moved.isotopo.json --expect "$p/after.isotopo.json"
+```
+
+Expect exit code 1. The `moved` list contains `worker`. Its x coordinate appears under `unexpected`. [Set up the CI check](/articles/verify-architecture-diagram-changes), or [try a single read-path change](/guides/open-source-architecture-diagram-tools) on a four-node project.
 
 ## Which file do you have?
 
@@ -2458,7 +2482,7 @@ For an [MCP client](/agent/MCP), pass the edited source as `dsl` and the current
 
 ## 3. Review the source change before the picture
 
-Download the [before YAML](/assets/articles/queue-edit/before.yaml), [after YAML](/assets/articles/queue-edit/after.yaml) and [full diff](https://raw.githubusercontent.com/NexusFox88/iso-topology/bbec870957a27d18668f72e692ed937d98d6370b/docs/assets/articles/queue-edit/change.diff).
+Download the [before YAML](/assets/articles/queue-edit/before.yaml), [after YAML](/assets/articles/queue-edit/after.yaml) and [full diff](https://raw.githubusercontent.com/NexusFox88/iso-topology/ebb431e080f6030156912283b36b6b08c9b8e5e2/docs/assets/articles/queue-edit/change.diff).
 
 The logical edge change is:
 
@@ -2506,7 +2530,7 @@ For manually dragged diagrams and the distinction between source coordinates and
 
 ## Review your own version
 
-[Download the queue exercise v1](https://raw.githubusercontent.com/NexusFox88/iso-topology/62b3763748c2d3e24186c448d9aad0af24fc17f9/docs/assets/labs/queue-v1.zip). Start with before.isotopo.json and try the change before opening the reference result. Run `python3 check.py before.isotopo.json yours.isotopo.json` in the unpacked folder. The checker compares endpoints and the five original positions, then reopens each project and compares its SVG byte for byte. Rename Queue to Jobs and repeat. Inspect the arrows at full size as well. The reference output still reports a clearance warning.
+[Download the queue exercise v2](https://raw.githubusercontent.com/NexusFox88/iso-topology/ebb431e080f6030156912283b36b6b08c9b8e5e2/docs/assets/labs/queue-v2.zip). Start with before.isotopo.json and try the change before opening the reference result. Run `python3 check.py before.isotopo.json yours.isotopo.json` in the unpacked folder. The checker compares endpoints and the five original positions, then reopens each project and compares its SVG byte for byte. Rename Queue to Jobs and repeat. Inspect the arrows at full size as well. The reference output still reports a clearance warning.
 
 ## What was actually verified?
 
@@ -2845,6 +2869,91 @@ Article prepared with AI assistance. The comparison images are generated from th
 Try a structural revision next: [add a queue to an existing architecture diagram](/articles/edit-architecture-diagrams-with-ai), with before/after projects, the exact source diff and a checked reopen workflow.
 
 For an AWS application with official service icons, [start from the editable AWS example and add SQS](/guides/agent-isometric-cloud-architecture). The walkthrough includes both saved projects and the source diff.
+
+---
+
+## Catch a misrouted database write in GitHub Actions
+Source: https://iso-topology.beauty/articles/verify-architecture-diagram-changes
+
+Compare two saved architecture diagrams, catch a write sent to a replica and reproduce the failure in a pull request.
+
+Four services. Three arrows. Every label is spelled correctly. An approved change moves reporting queries to a read replica. In the proposed diagram, **Orders also writes to the replica**.
+
+![Orders writes to Primary while Reports queries Replica.](/assets/read-routing/replica.svg)
+
+The image above shows the **intended** route. Follow Orders to Primary, then follow the green line from Reports to Replica. The [exercise ZIP](https://raw.githubusercontent.com/NexusFox88/iso-topology/54606cfd3203b7930fbc5e11375440c1c439b79d/docs/assets/labs/read-routing-v2.zip) contains a second drawing with the mistake, the editable files and a standalone SVG checker.
+
+## Check the exported drawing
+
+Unzip the exercise and run these separately with Python 3.10 or newer.
+
+```sh
+python3 check.py wrong.svg
+python3 check.py correct.svg
+```
+
+The first command should fail. The second should pass. Both drawings have the same edge count. The destination of the write is what matters.
+
+```diff
+- orders.port-back  → replica.port-back
++ orders.port-right → primary.port-left
+```
+
+The replica may lag behind the primary. Only send reads there when your application tolerates that delay. A diagram check cannot establish how the running service connects to a database.
+
+## Check the editable project
+
+From the [repository](https://github.com/NexusFox88/iso-topology) root, unpack the same files into a temporary directory. The following example runs in a POSIX shell inside a Python virtual environment.
+
+```sh
+python3 -m pip install PyYAML==6.0.2
+dir=$(mktemp -d)
+unzip -q docs/assets/labs/read-routing-v2.zip -d "$dir"
+python3 tools/diagram_review/diff.py \
+  docs/assets/read-routing/primary.isotopo.json \
+  "$dir/wrong.isotopo.json" \
+  --expect "$dir/correct.isotopo.json"
+```
+
+Read `connected` and `disconnected` to see what the edit did. Read `unexpected` to see where the proposed result differs from the approved project. Replace `wrong.isotopo.json` with `correct.isotopo.json` and run it again. You should get an empty `unexpected` list and exit code 0.
+
+Without `--expect` the command prints a report. With it, a mismatch exits 1. An unreadable project exits 2. The checker compares saved positions, node fields, ports, connector order and styles. Large values such as embedded icons appear as digests. YAML comments and whitespace are outside this comparison. Review those in the Git diff.
+
+## Make a pull request fail for the right reason
+
+Copy [diff.py](https://github.com/NexusFox88/iso-topology/blob/main/tools/diagram_review/diff.py) into your repository. Start with a reviewed baseline and an approved target on your base branch. In this example the proposed project is the only file taken from the pull request.
+
+```yaml
+name: Check the reporting route
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          path: proposed
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install PyYAML==6.0.2
+      - run: |
+          python tools/diagram_review/diff.py \
+            review/primary.isotopo.json \
+            proposed/diagrams/reporting.isotopo.json \
+            --expect review/approved.isotopo.json
+```
+
+This strict check fits a tightly scoped change. A designer moving a label intentionally will also produce a diff. For an open-ended redesign, omit `--expect`, read the report and inspect the rendered SVG at its intended size.
+
+[Try the read-path edit](/guides/open-source-architecture-diagram-tools) · [Review a queue insertion](/articles/edit-architecture-diagrams-with-ai) · [Run the 12 reference cases](https://github.com/NexusFox88/iso-topology/tree/main/tools/diagram_review)
 
 ---
 
@@ -3211,7 +3320,7 @@ An order event should not reach a revenue dashboard or risk feature job until it
 
 ## Read it from input to consumers
 
-The main diagonal shows processing order. The quality gate's red branch exits to quarantine. The far end splits into two consumers with different outputs. Arrows mean data transfer; unlike a [schema diagram](/examples/star-schema), they do not mean foreign-key references.
+Follow the path from left to right, from Order events through Raw log and Quality gate to Curated orders. The quality gate's red branch exits to quarantine. The far end splits into two consumers with different outputs. Arrows mean data transfer; unlike a [schema diagram](/examples/star-schema), they do not mean foreign-key references.
 
 | Stage | What it keeps or produces |
 | --- | --- |
@@ -6908,6 +7017,8 @@ Try the [AWS walkthrough](/guides/agent-isometric-cloud-architecture). Rename th
 
 If you need the drawing to reflect a repository, decide which files establish each component and connection. A tool's Terraform parser and an agent reading Terraform to author a diagram are different workflows. iso-topology's [code-to-diagram guide](./architecture-diagrams-from-code.md) uses the latter: the agent reads the evidence and authors the diagram source. Rechecking that evidence is part of the next architecture change.
 
+[Check the read and write paths in GitHub Actions](/articles/verify-architecture-diagram-changes).
+
 ---
 
 ## How to edit an AI architecture diagram without losing your layout
@@ -8542,7 +8653,7 @@ Create, inspect and continuously edit beautiful 2.5D isometric architecture diag
         <div className="iso-source-picker" role="group" aria-label="Inspect a node"><button type="button" data-source-id="api" aria-pressed="false">API</button><button type="button" data-source-id="queue" aria-pressed="true">Queue</button><button type="button" data-source-id="worker" aria-pressed="false">Worker</button></div>
         <pre className="iso-source-excerpt"><code>- id: queue<br />  label: Queue<br />  shape: rectangle<br />  icon: iso://glyph/queue/DCEBF2<br />  geom:<br />    w: 120<br />    d: 100<br />    h: 25</code></pre>
         <p className="iso-source-note">A node excerpt from the actual project. Select a name to locate it in the drawing.</p>
-        <div className="iso-feature-links"><a href="https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/articles/queue-edit/after.yaml">Full source ↓</a><a href="https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/articles/queue-edit/after.isotopo.json">Editable project ↓</a></div>
+        <div className="iso-feature-links"><a href="/guides/open-source-architecture-diagram-tools">Try a read-path edit ↗</a><a href="https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/articles/queue-edit/after.yaml">Full source ↓</a><a href="https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/articles/queue-edit/after.isotopo.json">Editable project ↓</a></div>
       </div>
       <div className="iso-source-canvas" aria-label="Source-linked diagram preview"><img src="/assets/articles/queue-edit/after.svg" alt="API sends work through Queue to Worker, alongside Redis and Postgres." width="1266" height="775" loading="lazy" /></div>
     </div>
@@ -12063,9 +12174,33 @@ Source: https://iso-topology.beauty/zh/articles/edit-architecture-diagrams-with-
 
 ![增加队列前后：原有组件位置、颜色和图片比例一致](/assets/articles/queue-edit/comparison.svg)
 
-[完整对比图](/assets/articles/queue-edit/comparison.png) · [修改前项目](/assets/articles/queue-edit/before.isotopo.json) · [修改后项目](/assets/articles/queue-edit/after.isotopo.json) · [源码差异](https://raw.githubusercontent.com/NexusFox88/iso-topology/bbec870957a27d18668f72e692ed937d98d6370b/docs/assets/articles/queue-edit/change.diff)
+[完整对比图](/assets/articles/queue-edit/comparison.png) · [修改前项目](/assets/articles/queue-edit/before.isotopo.json) · [修改后项目](/assets/articles/queue-edit/after.isotopo.json) · [源码差异](https://raw.githubusercontent.com/NexusFox88/iso-topology/ebb431e080f6030156912283b36b6b08c9b8e5e2/docs/assets/articles/queue-edit/change.diff)
 
 [English](/articles/edit-architecture-diagrams-with-ai)
+
+## 如果 Worker 被挪动了一格
+
+把修改后的图放大，队列和两根箭头都对，仍然可能漏掉别处的变化。试着把 Worker 的坐标改动一个单位，保留所有连接。连线数量检查仍能通过，但项目差异里会多出 Worker 的位置变化。
+
+在仓库根目录运行下面的例子。脚本只修改临时副本。
+
+```sh
+python3 -m pip install PyYAML==6.0.2
+mkdir -p tmp
+python3 - <<'PYTHON'
+import json
+from pathlib import Path
+path = Path("docs/assets/articles/queue-edit/after.isotopo.json")
+project = json.loads(path.read_text())
+project["layout_state"]["positions"]["worker"]["x"] += 1
+Path("tmp/moved.isotopo.json").write_text(json.dumps(project))
+PYTHON
+p=docs/assets/articles/queue-edit
+python3 tools/diagram_review/diff.py "$p/before.isotopo.json" \
+  tmp/moved.isotopo.json --expect "$p/after.isotopo.json"
+```
+
+这次预期返回 1。报告的 `moved` 列出 `worker`，在 `unexpected` 中能找到它的 x 坐标。[在 CI 中复现这个失败案例](/zh/articles/verify-architecture-diagram-changes)。如果你只需要改动一条查询路径，可以尝试[订单读写分流练习](/zh/guides/open-source-architecture-diagram-tools)。
 
 ## 先看看手里的文件
 
@@ -12146,7 +12281,7 @@ isotopo serve out/renamed/project.isotopo.json
 
 ## 自己验一次
 
-[下载队列练习包 v1](https://raw.githubusercontent.com/NexusFox88/iso-topology/62b3763748c2d3e24186c448d9aad0af24fc17f9/docs/assets/labs/queue-v1.zip)。先只打开 before.isotopo.json，自己改完再对照参考结果。在解压目录里用 `python3 check.py before.isotopo.json yours.isotopo.json` 比较端点和五个原有节点的位置。脚本还会重开两张图，逐字节比较各自的 SVG。把队列改名为 Jobs 再试一遍。参考结果仍有一条遮挡诊断警告，请放大检查箭头。
+[下载队列练习包 v2](https://raw.githubusercontent.com/NexusFox88/iso-topology/ebb431e080f6030156912283b36b6b08c9b8e5e2/docs/assets/labs/queue-v2.zip)。先只打开 before.isotopo.json，自己改完再对照参考结果。在解压目录里用 `python3 check.py before.isotopo.json yours.isotopo.json` 比较端点和五个原有节点的位置。脚本还会重开两张图，逐字节比较各自的 SVG。把队列改名为 Jobs 再试一遍。参考结果仍有一条遮挡诊断警告，请放大检查箭头。
 
 ## 如何重现这组示例
 
@@ -12155,6 +12290,93 @@ isotopo serve out/renamed/project.isotopo.json
 这些是固定示例的渲染和保存检查；你运行的 Agent 会自己完成修改，因此仍需要检查它返回的文件和图片。
 
 要试 AWS 组件，可以继续[绘制 AWS 应用并加入 SQS](/zh/guides/agent-isometric-cloud-architecture)。要比较不同工具的交接方式，可以阅读[按工作流选择架构图工具](/zh/guides/open-source-architecture-diagram-tools)。
+
+---
+
+## 用 GitHub Actions 拦下一次写错库的架构图修改
+Source: https://iso-topology.beauty/zh/articles/verify-architecture-diagram-changes
+
+用一份可运行的读写分流练习，检查订单写入、报表查询、连接端口和节点位置，复现一次失败的架构图评审。
+
+评审一张读写分流图时，同事说只把报表查询切到了副本。图里还是四个节点、三条连线。放大看才发现，订单写入也跟着去了副本。
+
+先看批准的走法。Orders 写入 Primary，Primary 复制到 Replica。只有能接受复制延迟的报表查询才走绿色这条线。
+
+![订单写主库，报表读副本，两个库之间保留复制链路](/assets/read-routing/replica.svg)
+
+[下载排错练习](https://raw.githubusercontent.com/NexusFox88/iso-topology/54606cfd3203b7930fbc5e11375440c1c439b79d/docs/assets/labs/read-routing-v2.zip)，解压后打开 wrong.svg。顺着 Orders 的出口看，哪一段连错了？
+
+## 先查导出的图
+
+在解压目录分别运行下面两条命令，需要 Python 3.10 或更高版本。
+
+```sh
+python3 check.py wrong.svg
+python3 check.py correct.svg
+```
+
+第一条应该失败，第二条通过。修复时要同时改对起点和终点的端口。
+
+```diff
+- orders.port-back  → replica.port-back
++ orders.port-right → primary.port-left
+```
+
+这个检查只能证明图里画了什么。线上服务究竟连到哪个数据库，还要看应用配置和运行记录。
+
+## 再查交给下一个人的项目
+
+在 [iso-topology 仓库](https://github.com/NexusFox88/iso-topology)根目录打开终端，进入 Python 虚拟环境后运行以下命令。
+
+```sh
+python3 -m pip install PyYAML==6.0.2
+dir=$(mktemp -d)
+unzip -q docs/assets/labs/read-routing-v2.zip -d "$dir"
+python3 tools/diagram_review/diff.py \
+  docs/assets/read-routing/primary.isotopo.json \
+  "$dir/wrong.isotopo.json" \
+  --expect "$dir/correct.isotopo.json"
+```
+
+先看 `connected` 和 `disconnected`，确认增加和删除了哪些连接。再看 `unexpected`，它列出提交结果和批准版本的差异。把命令里的 `wrong.isotopo.json` 改为 `correct.isotopo.json` 再跑一遍，`unexpected` 应该为空。
+
+省略 `--expect` 时只输出报告。指定目标后，符合预期返回 0，有额外改动返回 1，文件无法读取或格式错误返回 2。报告会比较保存的位置、端口、节点属性、样式和连线顺序，嵌入图标等长内容显示摘要。注释和空格变化仍需看 Git diff。
+
+## 在拉取请求中检查
+
+将 [diff.py](https://github.com/NexusFox88/iso-topology/blob/main/tools/diagram_review/diff.py) 放进自己的仓库。提前在目标分支保存起始项目和经过评审的预期结果。下面的工作流从目标分支取脚本与预期结果，从拉取请求里取出待检查的图。
+
+```yaml
+name: Check the reporting route
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          path: proposed
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install PyYAML==6.0.2
+      - run: |
+          python tools/diagram_review/diff.py \
+            review/primary.isotopo.json \
+            proposed/diagrams/reporting.isotopo.json \
+            --expect review/approved.isotopo.json
+```
+
+这种严格检查适合改动范围明确的任务。设计师主动调整标签也会触发失败。重新设计整张图时，可以去掉 `--expect`，先看差异，再按最终展示尺寸检查箭头和文字。
+
+[试着改一条查询路径](/zh/guides/open-source-architecture-diagram-tools) · [给已有系统增加队列](/zh/articles/edit-architecture-diagrams-with-ai) · [运行 12 个参考案例](https://github.com/NexusFox88/iso-topology/tree/main/tools/diagram_review)
 
 ---
 
@@ -13589,6 +13811,8 @@ iso-topology 输出固定的等距或俯视投影。Studio 用于修改图中的
 
 想让图反映实际仓库，先确定每个组件和连接分别由哪些文件证明。工具原生解析 Terraform，与 Agent 阅读 Terraform 后编写图源，是两种不同的流程。iso-topology 的[从代码生成架构图指南](./architecture-diagrams-from-code.md)采用后者：Agent 读取依据，再编写图源；架构再次变化时，也要重新核对这些依据。
 
+[把读写路径检查放进 GitHub Actions](/zh/articles/verify-architecture-diagram-changes)。
+
 ---
 
 ## 在 Studio 里编辑架构图
@@ -13798,7 +14022,7 @@ Source: https://iso-topology.beauty/zh
         <div className="iso-source-picker" role="group" aria-label="查看节点"><button type="button" data-source-id="api" aria-pressed="false">API</button><button type="button" data-source-id="queue" aria-pressed="true">Queue</button><button type="button" data-source-id="worker" aria-pressed="false">Worker</button></div>
         <pre className="iso-source-excerpt"><code>- id: queue<br />  label: Queue<br />  shape: rectangle<br />  icon: iso://glyph/queue/DCEBF2<br />  geom:<br />    w: 120<br />    d: 100<br />    h: 25</code></pre>
         <p className="iso-source-note">这里展示真实项目中的节点片段。选择名称，查看它在图中的对应位置。</p>
-        <div className="iso-feature-links"><a href="https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/articles/queue-edit/after.yaml">完整源文件 ↓</a><a href="https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/articles/queue-edit/after.isotopo.json">可编辑项目 ↓</a></div>
+        <div className="iso-feature-links"><a href="/zh/guides/open-source-architecture-diagram-tools">试改一条查询路径 ↗</a><a href="https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/articles/queue-edit/after.yaml">完整源文件 ↓</a><a href="https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/articles/queue-edit/after.isotopo.json">可编辑项目 ↓</a></div>
       </div>
       <div className="iso-source-canvas" aria-label="与源文件对应的架构图预览"><img src="/assets/articles/queue-edit/after.svg" alt="API 通过 Queue 向 Worker 分发任务，并连接 Redis 和 Postgres。" width="1266" height="775" loading="lazy" /></div>
     </div>
@@ -13806,7 +14030,7 @@ Source: https://iso-topology.beauty/zh
   <section className="iso-workflow-section iso-edit-demo" data-workflow-panel="edit" id="iso-edit-panel" aria-labelledby="iso-edit-title">
     <div className="iso-feature-heading">
       <h3 id="iso-edit-title">在 API 和 Worker 之间增加队列。</h3>
-      <a href="/articles/edit-architecture-diagrams-with-ai">复现这次修改 ↗</a>
+      <a href="/zh/articles/edit-architecture-diagrams-with-ai">复现这次修改 ↗</a>
     </div>
     <div className="iso-revision-pair">
       <div className="iso-revision-diff"><div className="iso-file-heading"><span>architecture.yaml</span><a href="https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/articles/queue-edit/change.diff">完整 diff ↗</a></div><p className="iso-diff-label">连线变更</p><pre><code><span className="iso-diff-remove">− API → Worker</span><span className="iso-diff-add">+ API → Queue</span><span className="iso-diff-add">+ Queue → Worker</span></code></pre><p>增加一个节点，将一条连线替换为两条。原有五个节点的位置保持不变。</p></div>

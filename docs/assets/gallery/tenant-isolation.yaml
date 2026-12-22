@@ -20,8 +20,8 @@ nodes:
                 d: 120
                 h: 34
               offset:
-                wx: -650
-                wy: 40
+                wx: -845
+                wy: 52
                 wz: 24
               icon: iso://glyph/browser/172D3D
               style:
@@ -49,8 +49,8 @@ nodes:
                 d: 145
                 h: 34
               offset:
-                wx: -320
-                wy: 40
+                wx: -416
+                wy: 52
                 wz: 24
               icon: iso://glyph/code/172D3D
               style:
@@ -78,8 +78,8 @@ nodes:
                 d: 120
                 h: 34
               offset:
-                wx: -320
-                wy: -300
+                wx: -416
+                wy: -390
                 wz: 24
               icon: iso://glyph/lock/172D3D
               style:
@@ -103,7 +103,7 @@ nodes:
               label: Tenant A / dedicated data
               shape: group
               offset:
-                wx: 80
+                wx: 104
                 wy: 0
               geom:
                 h: 12
@@ -185,8 +185,8 @@ nodes:
               label: Tenant B / dedicated data
               shape: group
               offset:
-                wx: 80
-                wy: 500
+                wx: 104
+                wy: 650
               geom:
                 h: 12
               parts:

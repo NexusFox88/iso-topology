@@ -36,6 +36,16 @@ for slug, (example, fallback) in exercises.items():
         if text.count(f']({url})') != 1 or f']({fallback})' not in text:
             failures.append(f'{guide.relative_to(root)} needs its exercise and project fallback')
 
+# README exercises are also smoke-tested. Require both project fallbacks
+# and exactly one link to each exercise in each language.
+for readme in root.glob('README*.md'):
+    for example, fallback in exercises.values():
+        url = f'https://nexusfox88.github.io/iso-topology/?example={example}'
+        text = readme.read_text(encoding='utf-8')
+        if text.count(f']({url})') != 1 or f'](docs{fallback})' not in text:
+            failures.append(f'{readme.name} needs its {example} exercise and project')
+        allowed.setdefault(readme, []).append(url)
+
 for path in sorted(docs.union(entries)):
     if not path.is_file() or path.suffix not in {'.md', '.mdx', '.txt', '.json', '.html', '.js', '.css', '.vtt', '.xml', '.py', '.ps1', '.sh', '.cjs'}:
         continue

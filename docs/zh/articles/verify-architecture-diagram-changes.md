@@ -1,0 +1,85 @@
+---
+title: "用 GitHub Actions 拦下一次写错库的架构图修改"
+sidebarTitle: "在 CI 中检查架构图"
+description: "用一份可运行的读写分流练习，检查订单写入、报表查询、连接端口和节点位置，复现一次失败的架构图评审。"
+---
+
+评审一张读写分流图时，同事说只把报表查询切到了副本。图里还是四个节点、三条连线。放大看才发现，订单写入也跟着去了副本。
+
+先看批准的走法。Orders 写入 Primary，Primary 复制到 Replica。只有能接受复制延迟的报表查询才走绿色这条线。
+
+![订单写主库，报表读副本，两个库之间保留复制链路](/assets/read-routing/replica.svg)
+
+[下载排错练习](https://raw.githubusercontent.com/NexusFox88/iso-topology/54606cfd3203b7930fbc5e11375440c1c439b79d/docs/assets/labs/read-routing-v2.zip)，解压后打开 wrong.svg。顺着 Orders 的出口看，哪一段连错了？
+
+## 先查导出的图
+
+在解压目录分别运行下面两条命令，需要 Python 3.10 或更高版本。
+
+```sh
+python3 check.py wrong.svg
+python3 check.py correct.svg
+```
+
+第一条应该失败，第二条通过。修复时要同时改对起点和终点的端口。
+
+```diff
+- orders.port-back  → replica.port-back
++ orders.port-right → primary.port-left
+```
+
+这个检查只能证明图里画了什么。线上服务究竟连到哪个数据库，还要看应用配置和运行记录。
+
+## 再查交给下一个人的项目
+
+在 [iso-topology 仓库](https://github.com/NexusFox88/iso-topology)根目录打开终端，进入 Python 虚拟环境后运行以下命令。
+
+```sh
+python3 -m pip install PyYAML==6.0.2
+dir=$(mktemp -d)
+unzip -q docs/assets/labs/read-routing-v2.zip -d "$dir"
+python3 tools/diagram_review/diff.py \
+  docs/assets/read-routing/primary.isotopo.json \
+  "$dir/wrong.isotopo.json" \
+  --expect "$dir/correct.isotopo.json"
+```
+
+先看 `connected` 和 `disconnected`，确认增加和删除了哪些连接。再看 `unexpected`，它列出提交结果和批准版本的差异。把命令里的 `wrong.isotopo.json` 改为 `correct.isotopo.json` 再跑一遍，`unexpected` 应该为空。
+
+省略 `--expect` 时只输出报告。指定目标后，符合预期返回 0，有额外改动返回 1，文件无法读取或格式错误返回 2。报告会比较保存的位置、端口、节点属性、样式和连线顺序，嵌入图标等长内容显示摘要。注释和空格变化仍需看 Git diff。
+
+## 在拉取请求中检查
+
+将 [diff.py](https://github.com/NexusFox88/iso-topology/blob/main/tools/diagram_review/diff.py) 放进自己的仓库。提前在目标分支保存起始项目和经过评审的预期结果。下面的工作流从目标分支取脚本与预期结果，从拉取请求里取出待检查的图。
+
+```yaml
+name: Check the reporting route
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          path: proposed
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install PyYAML==6.0.2
+      - run: |
+          python tools/diagram_review/diff.py \
+            review/primary.isotopo.json \
+            proposed/diagrams/reporting.isotopo.json \
+            --expect review/approved.isotopo.json
+```
+
+这种严格检查适合改动范围明确的任务。设计师主动调整标签也会触发失败。重新设计整张图时，可以去掉 `--expect`，先看差异，再按最终展示尺寸检查箭头和文字。
+
+[试着改一条查询路径](/zh/guides/open-source-architecture-diagram-tools) · [给已有系统增加队列](/zh/articles/edit-architecture-diagrams-with-ai) · [运行 12 个参考案例](https://github.com/NexusFox88/iso-topology/tree/main/tools/diagram_review)

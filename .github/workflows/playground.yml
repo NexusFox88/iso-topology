@@ -3,7 +3,7 @@ on:
   push:
     branches: [main]
   pull_request:
-    paths: ['playground/**', '**/*.go', 'go.mod', 'go.sum', 'tools/*coverage_report.py', 'scripts/build-playground.sh', 'tools/test-node-appearance-browser.mjs', 'tools/playground_smoke.py', '.github/workflows/playground.yml']
+    paths: ['playground/**', '**/*.go', 'go.mod', 'go.sum', 'tools/*coverage_report.py', 'scripts/build-playground.sh', 'tools/test-node-appearance-browser.mjs', 'tools/playground_smoke.py', 'tools/playground_startup_test.py', 'tools/diagram_review/**', '.github/workflows/playground.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -28,6 +28,23 @@ jobs:
           node --check playground/templates.js
           node tools/test-node-appearance-browser.mjs
           scripts/build-playground.sh
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify editable diagrams and startup recovery
+        run: |
+          python -m pip install PyYAML==6.0.2 playwright==1.56.0
+          python -m playwright install chromium
+          mkdir -p tmp
+          go build -o tmp/isotopo ./cmd/isotopo
+          python -m unittest discover -s tools/diagram_review
+          python tools/diagram_review/benchmark.py --cli tmp/isotopo
+          python tools/diagram_review/visual.py --engines chromium --focus
+          python -m http.server 8835 --bind 127.0.0.1 -d dist/playground &
+          server=$!
+          trap 'kill "$server"' EXIT
+          curl --retry 5 --retry-connrefused -fsS http://127.0.0.1:8835/version.json
+          python tools/playground_startup_test.py http://127.0.0.1:8835
       - name: Generate public coverage report
         run: |
           python3 -m unittest discover -s tools -p 'test_coverage_report.py'

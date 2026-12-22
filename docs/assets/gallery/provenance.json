@@ -12,7 +12,7 @@
     "id": "langchain-agent-loop",
     "source": "docs/assets/cases/langchain-agent-loop.json",
     "template": "/assets/gallery/langchain-agent-loop.yaml",
-    "source_sha256": "65ec076e411c04d53c2b034277a92e3db21a910f5e87b0eb1eb9b0b78189709f",
+    "source_sha256": "4129887ea17185c8de1d4f31d65dff13276dfb9f2ad9abbce80fe1197b28b404",
     "image": "/assets/cases/langchain-agent-loop.png",
     "svg": "/assets/cases/langchain-agent-loop.svg",
     "page": "/examples/langchain-agent-loop"
@@ -21,7 +21,7 @@
     "id": "microservices",
     "source": "docs/assets/cases/report-generation.json",
     "template": "/assets/gallery/microservices.yaml",
-    "source_sha256": "bc4331512dec066c24a68325991e3fe5419ffc49825f5b60cea5168fa446b485",
+    "source_sha256": "5724a1ed9cfae821effa32b2ff891d6033fe93dd3f1cdf0ed0b5a13f71da3a5a",
     "image": "/assets/cases/report-generation.png",
     "svg": "/assets/cases/report-generation.svg",
     "page": "/examples/microservices"
@@ -30,7 +30,7 @@
     "id": "tenant-isolation",
     "source": "docs/assets/cases/saas-tenant-isolation.json",
     "template": "/assets/gallery/tenant-isolation.yaml",
-    "source_sha256": "4db7e6a73dc07f9e5737927cc07ed597f555da6c9722ef0f63468777c41d14ef",
+    "source_sha256": "c29766f542df3ffb755eebe483eca9c65bf80c282ca2f1431e0369235dd8dd1b",
     "image": "/assets/cases/saas-tenant-isolation.png",
     "svg": "/assets/cases/saas-tenant-isolation.svg",
     "page": "/examples/multi-tenant-saas"
@@ -102,7 +102,7 @@
     "id": "clickhouse-analytics",
     "source": "samples/topology/clickhouse-hub/input.yaml",
     "template": "/assets/gallery/clickhouse-analytics.yaml",
-    "source_sha256": "268283acd1cc83aeda2d5f76f9b644c2b32f74669b550b188e48507666890505",
+    "source_sha256": "e0d2a700f1775667d8aa0b7b4b8a10e853caab0ad67ae9bb5145b564c98c7803",
     "image": "/assets/clickhouse-hub.png",
     "svg": "/assets/clickhouse-hub.svg",
     "page": "/examples/clickhouse-architecture"
@@ -129,7 +129,7 @@
     "id": "star-schema",
     "source": "docs/assets/cases/star-schema.json",
     "template": "/assets/gallery/star-schema.yaml",
-    "source_sha256": "61666f34b4a91a6f3075a62b3aae48f1c54b97d0382ed28e367b91f5da95a8cd",
+    "source_sha256": "c2b02c4f0b41dbd4a5b6ea0f68e0e6aca4499d23875c5a168adf19840d710e71",
     "image": "/assets/cases/star-schema.png",
     "svg": "/assets/cases/star-schema.svg",
     "page": "/examples/star-schema"
@@ -138,7 +138,7 @@
     "id": "snowflake-schema",
     "source": "docs/assets/cases/snowflake-schema.json",
     "template": "/assets/gallery/snowflake-schema.yaml",
-    "source_sha256": "37851ee1e616ad8df05b514fcc72108538f11be9087c5fea6a42321ff3fa5dcb",
+    "source_sha256": "3803743b4654970ed6e77b7900c6c809ccd56f4b6d21ed523e038ef3f28570b0",
     "image": "/assets/cases/snowflake-schema.png",
     "svg": "/assets/cases/snowflake-schema.svg",
     "page": "/examples/snowflake-schema"
@@ -147,7 +147,7 @@
     "id": "data-pipeline",
     "source": "docs/assets/cases/data-pipeline.json",
     "template": "/assets/gallery/data-pipeline.yaml",
-    "source_sha256": "5df62c69760f19e31b3bf5a811d2f88b165d82baee57eecb6cdcecce83c71a3c",
+    "source_sha256": "620e0f944b48143586be787f2f91648ee6f7e5337b8a3fa436b5e7808311c409",
     "image": "/assets/cases/data-pipeline.png",
     "svg": "/assets/cases/data-pipeline.svg",
     "page": "/examples/data-pipeline"
@@ -156,7 +156,7 @@
     "id": "duckdb-workbench",
     "source": "docs/assets/cases/duckdb-workbench.json",
     "template": "/assets/gallery/duckdb-workbench.yaml",
-    "source_sha256": "b1f615fef5edeb52ea1f1ef82618b1429ff2df217fa085b0c8070b27be7003e6",
+    "source_sha256": "33f2cecfacc3f1d2ea938d5eeb5207fa4d0cd741f7b6061ea8165463809b07f4",
     "image": "/assets/cases/duckdb-workbench.png",
     "svg": "/assets/cases/duckdb-workbench.svg",
     "page": "/examples/duckdb-workbench"
@@ -174,7 +174,7 @@
     "id": "daytona-dev-workspace",
     "source": "docs/assets/cases/daytona-dev-workspace.json",
     "template": "/assets/gallery/daytona-dev-workspace.yaml",
-    "source_sha256": "16d982fd58804c49d8bf7207d835ef748f75714bfe10f0c28a1948e24e22e927",
+    "source_sha256": "de19179c6fd194b32455889b764cb4702c5fb752d9022257ae3746de4c7bda3f",
     "image": "/assets/cases/daytona-dev-workspace.png",
     "svg": "/assets/cases/daytona-dev-workspace.svg",
     "page": "/examples/daytona-dev-workspace"

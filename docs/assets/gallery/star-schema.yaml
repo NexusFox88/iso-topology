@@ -103,7 +103,7 @@ nodes:
               shape: rectangle
               offset:
                 wx: 0
-                wy: -440
+                wy: -546
                 wz: 0
               geom:
                 w: 230
@@ -185,7 +185,7 @@ nodes:
             - id: dim_product
               shape: rectangle
               offset:
-                wx: 460
+                wx: 570
                 wy: 0
                 wz: 0
               geom:
@@ -268,7 +268,7 @@ nodes:
             - id: dim_customer
               shape: rectangle
               offset:
-                wx: -460
+                wx: -570
                 wy: 0
                 wz: 0
               geom:
@@ -352,7 +352,7 @@ nodes:
               shape: rectangle
               offset:
                 wx: 0
-                wy: 460
+                wy: 570
                 wz: 0
               geom:
                 w: 230

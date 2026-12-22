@@ -22,6 +22,7 @@
 - [How to edit architecture diagrams with AI without starting over](https://iso-topology.beauty/articles/edit-architecture-diagrams-with-ai.md): A reproducible architecture-diagram edit: insert a queue between API and Worker, preserve existing positions, inspect the source diff, and reopen the editable project.
 - [Your Data Stack Will Change. Keep the Diagram Editable.](https://iso-topology.beauty/articles/editable-data-architecture.md): Explore DuckDB, Databricks, and Snowflake architecture diagrams and a practical workflow to keep editable source and rendered output in sync.
 - [Architecture diagrams as code: 3 editable Mermaid and isometric examples](https://iso-topology.beauty/articles/mermaid-to-isometric-architecture-diagrams.md): Rebuild a Mermaid architecture graph as an editable isometric diagram. Compare service, RAG and DuckDB examples with matched colors, YAML templates and SVG exports.
+- [Catch a misrouted database write in GitHub Actions](https://iso-topology.beauty/articles/verify-architecture-diagram-changes.md): Compare two saved architecture diagrams, catch a write sent to a replica and reproduce the failure in a pull request.
 - [Features and limits](https://iso-topology.beauty/concepts/features-and-limits.md): What iso-topology supports: local SVG rendering, automatic layout, Studio editing, MCP tools, export dependencies, and version compatibility.
 - [Source, layout, and manual edits](https://iso-topology.beauty/concepts/source-and-layout.md): Understand which file owns the diagram, when Studio saves, and what dragging changes.
 - [What is iso-topology? Architecture diagrams for coding agents](https://iso-topology.beauty/concepts/what-is-iso-topology.md): Create architecture diagrams with your agent, refine them in local Studio, and keep editable projects with your code. Explore the iso-topology workflow.
@@ -90,6 +91,7 @@
 - [Shapes and geometry](https://iso-topology.beauty/reference/shapes-geometry.md): Geometry parameters, shapes, and the relationship between dimensions and projection.
 - [给你的 Agent 安装绘图 Skill](https://iso-topology.beauty/zh/agent/skill.md): 安装 draw-iso-diagram，让 Coding Agent 创建、检查和持续编辑 2.5D 等距架构图。开源、本地 SVG、可编辑项目，支持 Studio 微调。
 - [给架构图增加队列，保留已有布局](https://iso-topology.beauty/zh/articles/edit-architecture-diagrams-with-ai.md): 从保存的项目出发，在 API 与 Worker 之间加入队列，检查源码差异，并在 Studio 中继续修改和保存。附前后图与可编辑文件。
+- [用 GitHub Actions 拦下一次写错库的架构图修改](https://iso-topology.beauty/zh/articles/verify-architecture-diagram-changes.md): 用一份可运行的读写分流练习，检查订单写入、报表查询、连接端口和节点位置，复现一次失败的架构图评审。
 - [iso-topology 是什么？与 Coding Agent 一起绘制架构图](https://iso-topology.beauty/zh/concepts/what-is-iso-topology.md): 用 Agent 创建架构图，在本地 Studio 调整，保存可编辑项目并随代码维护。了解 iso-topology 的绘图、编辑与导出工作流。
 - [俯视还是等距？用 AWS 故障范围做一次对照](https://iso-topology.beauty/zh/concepts/why-isometric.md): 用相同 AWS 组件、可用区分组和连线对照俯视与等距图，检查节点归属、区内依赖和共享入口，选择适合评审问题的视图。
 - [Kubernetes 架构图怎么画：区分请求流量与管理关系](https://iso-topology.beauty/zh/examples/kubernetes-architecture.md): 用两张可编辑架构图解释 Kubernetes Service、Deployment、ReplicaSet 与 Pod 的关系，提供 YAML 图源、SVG、PNG 和本地复现命令。

@@ -8,9 +8,33 @@ description: "从保存的项目出发，在 API 与 Worker 之间加入队列�
 
 ![增加队列前后：原有组件位置、颜色和图片比例一致](/assets/articles/queue-edit/comparison.svg)
 
-[完整对比图](/assets/articles/queue-edit/comparison.png) · [修改前项目](/assets/articles/queue-edit/before.isotopo.json) · [修改后项目](/assets/articles/queue-edit/after.isotopo.json) · [源码差异](https://raw.githubusercontent.com/NexusFox88/iso-topology/bbec870957a27d18668f72e692ed937d98d6370b/docs/assets/articles/queue-edit/change.diff)
+[完整对比图](/assets/articles/queue-edit/comparison.png) · [修改前项目](/assets/articles/queue-edit/before.isotopo.json) · [修改后项目](/assets/articles/queue-edit/after.isotopo.json) · [源码差异](https://raw.githubusercontent.com/NexusFox88/iso-topology/ebb431e080f6030156912283b36b6b08c9b8e5e2/docs/assets/articles/queue-edit/change.diff)
 
 [English](/articles/edit-architecture-diagrams-with-ai)
+
+## 如果 Worker 被挪动了一格
+
+把修改后的图放大，队列和两根箭头都对，仍然可能漏掉别处的变化。试着把 Worker 的坐标改动一个单位，保留所有连接。连线数量检查仍能通过，但项目差异里会多出 Worker 的位置变化。
+
+在仓库根目录运行下面的例子。脚本只修改临时副本。
+
+```sh
+python3 -m pip install PyYAML==6.0.2
+mkdir -p tmp
+python3 - <<'PYTHON'
+import json
+from pathlib import Path
+path = Path("docs/assets/articles/queue-edit/after.isotopo.json")
+project = json.loads(path.read_text())
+project["layout_state"]["positions"]["worker"]["x"] += 1
+Path("tmp/moved.isotopo.json").write_text(json.dumps(project))
+PYTHON
+p=docs/assets/articles/queue-edit
+python3 tools/diagram_review/diff.py "$p/before.isotopo.json" \
+  tmp/moved.isotopo.json --expect "$p/after.isotopo.json"
+```
+
+这次预期返回 1。报告的 `moved` 列出 `worker`，在 `unexpected` 中能找到它的 x 坐标。[在 CI 中复现这个失败案例](/zh/articles/verify-architecture-diagram-changes)。如果你只需要改动一条查询路径，可以尝试[订单读写分流练习](/zh/guides/open-source-architecture-diagram-tools)。
 
 ## 先看看手里的文件
 
@@ -91,7 +115,7 @@ isotopo serve out/renamed/project.isotopo.json
 
 ## 自己验一次
 
-[下载队列练习包 v1](https://raw.githubusercontent.com/NexusFox88/iso-topology/62b3763748c2d3e24186c448d9aad0af24fc17f9/docs/assets/labs/queue-v1.zip)。先只打开 before.isotopo.json，自己改完再对照参考结果。在解压目录里用 `python3 check.py before.isotopo.json yours.isotopo.json` 比较端点和五个原有节点的位置。脚本还会重开两张图，逐字节比较各自的 SVG。把队列改名为 Jobs 再试一遍。参考结果仍有一条遮挡诊断警告，请放大检查箭头。
+[下载队列练习包 v2](https://raw.githubusercontent.com/NexusFox88/iso-topology/ebb431e080f6030156912283b36b6b08c9b8e5e2/docs/assets/labs/queue-v2.zip)。先只打开 before.isotopo.json，自己改完再对照参考结果。在解压目录里用 `python3 check.py before.isotopo.json yours.isotopo.json` 比较端点和五个原有节点的位置。脚本还会重开两张图，逐字节比较各自的 SVG。把队列改名为 Jobs 再试一遍。参考结果仍有一条遮挡诊断警告，请放大检查箭头。
 
 ## 如何重现这组示例
 

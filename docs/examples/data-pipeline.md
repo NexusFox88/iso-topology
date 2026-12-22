@@ -12,7 +12,7 @@ An order event should not reach a revenue dashboard or risk feature job until it
 
 ## Read it from input to consumers
 
-The main diagonal shows processing order. The quality gate's red branch exits to quarantine. The far end splits into two consumers with different outputs. Arrows mean data transfer; unlike a [schema diagram](/examples/star-schema), they do not mean foreign-key references.
+Follow the path from left to right, from Order events through Raw log and Quality gate to Curated orders. The quality gate's red branch exits to quarantine. The far end splits into two consumers with different outputs. Arrows mean data transfer; unlike a [schema diagram](/examples/star-schema), they do not mean foreign-key references.
 
 | Stage | What it keeps or produces |
 | --- | --- |

@@ -17,8 +17,8 @@ nodes:
               label: Job queue
               shape: rectangle
               offset:
-                wx: -170
-                wy: 300
+                wx: -211
+                wy: 372
                 wz: 20
               geom:
                 w: 200
@@ -53,8 +53,8 @@ nodes:
               label: Report data
               shape: cylinder
               offset:
-                wx: 300
-                wy: -170
+                wx: 372
+                wy: -211
                 wz: 20
               geom:
                 w: 170
@@ -86,8 +86,8 @@ nodes:
               label: PDF builder
               shape: hexprism
               offset:
-                wx: 300
-                wy: 300
+                wx: 372
+                wy: 372
                 wz: 20
               geom:
                 w: 260
@@ -119,8 +119,8 @@ nodes:
               label: Report files
               shape: rectangle
               offset:
-                wx: 790
-                wy: 300
+                wx: 980
+                wy: 372
                 wz: 20
               geom:
                 w: 210
@@ -154,8 +154,8 @@ nodes:
             - id: jobs
               shape: rectangle
               offset:
-                wx: 300
-                wy: 800
+                wx: 372
+                wy: 992
                 wz: 20
               geom:
                 w: 230

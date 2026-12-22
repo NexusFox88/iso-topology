@@ -5,11 +5,13 @@
   </picture>
 </div>
 
-<h1 align="center">让 Agent 画出漂亮的等距架构图。<br>随架构演进，持续编辑。</h1>
+<h1 align="center">让 Agent 画架构图，随时接手修改。</h1>
 
-<p align="center"><strong>可编辑的 2.5D 架构图，从第一段提示词，到每一次架构变化。</strong><br>描述你的系统，让 Coding Agent 绘制、检查和修改。<br>继续对话迭代，也能随时在本地 Studio 接手微调。</p>
+让 Agent 用 CLI 或 MCP 生成等距架构图，在本地 Studio 拖动节点、调整连线。把 SVG 放进文档，把可编辑项目留在 Git 里。
 
-<p align="center"><strong>Agent 驱动 · 2.5D 等距 · 可编辑项目 · 开源</strong></p>
+**直接在浏览器试一次**　[把报表查询切到只读副本](https://nexusfox88.github.io/iso-topology/?example=replica) · [给 AWS 服务改名](https://nexusfox88.github.io/iso-topology/?example=aws)
+
+免安装。修改后导出 SVG 和项目，再打开项目核对。离线起点有[读副本](docs/assets/read-routing/primary.isotopo.json)和 [AWS](docs/assets/aws-agent/before.isotopo.json)。
 
 <p align="center">
   <a href="#给-agent-安装绘图-skill"><strong>安装绘图 Skill</strong></a> ·
@@ -24,9 +26,7 @@
 
 <p align="center"><sub>文档摄取 + 实时检索 · 已编写的样例，配有文章展示排版<br><a href="docs/assets/articles/mermaid-isometric/02-rag.svg">查看渲染的 SVG</a> · <a href="docs/assets/articles/mermaid-isometric/02-rag.yaml">查看图源</a></sub></p>
 
-**iso-topology 是一个开源的等距架构图工具。** 让 Coding Agent 通过 CLI 或 MCP 画出服务和数据流，再用本地 Studio 拖动节点、改连线。把 SVG 放进文档，把可编辑项目留给下一次修改。
-
-[把报表查询切到只读副本](https://iso-topology.beauty/zh/guides/open-source-architecture-diagram-tools#只改报表查询这条线) · [用 AWS 官方图标画 ECS 和 SQS](https://iso-topology.beauty/zh/guides/agent-isometric-cloud-architecture) · [看 Claude Code 读代码画图](https://iso-topology.beauty/zh/guides/claude-code-architecture-diagram)
+[比较架构图工具](https://iso-topology.beauty/zh/guides/open-source-architecture-diagram-tools) · [用 AWS 官方图标画 ECS 和 SQS](https://iso-topology.beauty/zh/guides/agent-isometric-cloud-architecture) · [看 Claude Code 读代码画图](https://iso-topology.beauty/zh/guides/claude-code-architecture-diagram)
 
 <a id="让-agent-安装并出图"></a>
 
@@ -95,7 +95,7 @@ isotopo doctor
 
 这个可复现案例的起始布局为队列预留了空间。修改增加一个节点，把一条连线替换为两条；原有五个节点的位置不变，重新打开项目可以生成相同 SVG。报告仍保留一条布线净空警告。这是一次经过验证的编辑，不代表任意插入都无需重新安排布局。
 
-[修改前项目](docs/assets/articles/queue-edit/before.isotopo.json) · [修改后项目](docs/assets/articles/queue-edit/after.isotopo.json) · [图源差异](docs/assets/articles/queue-edit/change.diff) · [验证记录](docs/assets/articles/queue-edit/verification.json) · [复现方法](https://iso-topology.beauty/articles/edit-architecture-diagrams-with-ai)
+[在 CI 里检查图的改动](https://iso-topology.beauty/zh/articles/verify-architecture-diagram-changes) · [修改前项目](docs/assets/articles/queue-edit/before.isotopo.json) · [修改后项目](docs/assets/articles/queue-edit/after.isotopo.json) · [图源差异](docs/assets/articles/queue-edit/change.diff) · [验证记录](docs/assets/articles/queue-edit/verification.json) · [复现方法](https://iso-topology.beauty/articles/edit-architecture-diagrams-with-ai)
 
 <a id="在-studio-完成最后的调整"></a>
 

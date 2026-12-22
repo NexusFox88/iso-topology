@@ -160,7 +160,8 @@
                   "articles/architecture-diagram-from-text",
                   "articles/mermaid-to-isometric-architecture-diagrams",
                   "articles/editable-data-architecture",
-                  "articles/edit-architecture-diagrams-with-ai"
+                  "articles/edit-architecture-diagrams-with-ai",
+                  "articles/verify-architecture-diagram-changes"
                 ]
               }
             ]
@@ -261,7 +262,8 @@
                 "pages": [
                   "zh/examples/kubernetes-architecture",
                   "zh/guides/edit-ai-generated-diagrams",
-                  "zh/articles/edit-architecture-diagrams-with-ai"
+                  "zh/articles/edit-architecture-diagrams-with-ai",
+                  "zh/articles/verify-architecture-diagram-changes"
                 ]
               }
             ]

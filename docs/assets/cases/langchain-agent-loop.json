@@ -39,7 +39,7 @@
             },
             "text": {
               "family": "Source Sans Pro",
-              "size": 36,
+              "size": 40,
               "weight": "600",
               "color": "#E9FFF5",
               "orient": "iso"
@@ -187,7 +187,7 @@
                 },
                 "text": {
                   "family": "Source Sans Pro",
-                  "size": 36,
+                  "size": 40,
                   "weight": "600",
                   "color": "#E9FFF5",
                   "orient": "iso"
@@ -338,7 +338,7 @@
                 "h": 85
               },
               "offset": {
-                "wx": 400,
+                "wx": 684,
                 "wy": 0,
                 "wz": 24
               },
@@ -354,7 +354,7 @@
                 },
                 "text": {
                   "family": "Source Sans Pro",
-                  "size": 36,
+                  "size": 40,
                   "weight": "600",
                   "color": "#E9FFF5",
                   "orient": "iso"
@@ -457,8 +457,8 @@
                 "h": 90
               },
               "offset": {
-                "wx": 400,
-                "wy": 390,
+                "wx": 684,
+                "wy": 615,
                 "wz": 24
               },
               "style": {
@@ -473,7 +473,7 @@
                 },
                 "text": {
                   "family": "Source Sans Pro",
-                  "size": 36,
+                  "size": 40,
                   "weight": "600",
                   "color": "#E9FFF5",
                   "orient": "iso"
@@ -576,7 +576,7 @@
               },
               "offset": {
                 "wx": 0,
-                "wy": 390,
+                "wy": 615,
                 "wz": 24
               },
               "style": {
@@ -591,7 +591,7 @@
                 },
                 "text": {
                   "family": "Source Sans Pro",
-                  "size": 36,
+                  "size": 40,
                   "weight": "600",
                   "color": "#123D32",
                   "orient": "iso"
@@ -695,7 +695,7 @@
             "h": 45
           },
           "offset": {
-            "wx": -500,
+            "wx": -570,
             "wy": 0,
             "wz": 44
           },
@@ -711,7 +711,7 @@
             },
             "text": {
               "family": "Source Sans Pro",
-              "size": 36,
+              "size": 40,
               "weight": "600",
               "color": "#FAF3FF",
               "orient": "iso"
@@ -862,8 +862,8 @@
             "h": 45
           },
           "offset": {
-            "wx": -500,
-            "wy": 390,
+            "wx": -570,
+            "wy": 615,
             "wz": 44
           },
           "style": {
@@ -878,7 +878,7 @@
             },
             "text": {
               "family": "Source Sans Pro",
-              "size": 36,
+              "size": 40,
               "weight": "600",
               "color": "#FAF3FF",
               "orient": "iso"
@@ -1028,7 +1028,7 @@
           },
           "offset": {
             "wx": 250,
-            "wy": -500
+            "wy": -560
           },
           "style": {
             "palette": {
@@ -1042,7 +1042,7 @@
             },
             "text": {
               "family": "Source Sans Pro",
-              "size": 36,
+              "size": 40,
               "weight": "600",
               "color": "#FAF3FF",
               "orient": "iso"
@@ -1190,7 +1190,7 @@
                 },
                 "text": {
                   "family": "Source Sans Pro",
-                  "size": 36,
+                  "size": 40,
                   "weight": "600",
                   "color": "#FAF3FF",
                   "orient": "iso"
@@ -1287,7 +1287,7 @@
               "label": "Human review",
               "shape": "rectangle",
               "geom": {
-                "w": 250,
+                "w": 295,
                 "d": 180,
                 "h": 45
               },
@@ -1308,7 +1308,7 @@
                 },
                 "text": {
                   "family": "Source Sans Pro",
-                  "size": 36,
+                  "size": 40,
                   "weight": "600",
                   "color": "#FAF3FF",
                   "orient": "iso"
@@ -1479,7 +1479,7 @@
             "width": 3.4
           },
           "label": "tool call",
-          "labelFontSize": 32,
+          "labelFontSize": 35,
           "labelFontFamily": "Source Sans Pro",
           "labelFontWeight": "600",
           "labelBg": "#071E1B",
@@ -1527,7 +1527,7 @@
             "width": 3.4
           },
           "label": "continue",
-          "labelFontSize": 32,
+          "labelFontSize": 35,
           "labelFontFamily": "Source Sans Pro",
           "labelFontWeight": "600",
           "labelBg": "#071E1B",
@@ -1543,7 +1543,7 @@
             "width": 3.4
           },
           "label": "finish",
-          "labelFontSize": 32,
+          "labelFontSize": 35,
           "labelFontFamily": "Source Sans Pro",
           "labelFontWeight": "600",
           "labelBg": "#071E1B",

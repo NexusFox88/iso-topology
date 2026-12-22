@@ -17,7 +17,7 @@ nodes:
               label: Order events
               shape: cloud
               offset:
-                wx: -360
+                wx: -535
                 wy: 0
                 wz: 20
               geom:
@@ -33,10 +33,10 @@ nodes:
                     width: 3
                 text:
                     family: Source Sans Pro
-                    size: 30
+                    size: 36
                     weight: "700"
                     color: '#272123'
-                    orient: iso
+                    orient: screen
                 effects:
                     cornerRadius: 8
                     dropShadow:
@@ -66,10 +66,10 @@ nodes:
                     width: 3
                 text:
                     family: Source Sans Pro
-                    size: 30
+                    size: 36
                     weight: "700"
                     color: '#272123'
-                    orient: iso
+                    orient: screen
                 effects:
                     cornerRadius: 8
                     dropShadow:
@@ -82,8 +82,8 @@ nodes:
               label: Quality gate
               shape: wedge
               offset:
-                wx: 400
-                wy: 0
+                wx: 0
+                wy: -570
                 wz: 20
               geom:
                 w: 220
@@ -99,10 +99,10 @@ nodes:
                     width: 3
                 text:
                     family: Source Sans Pro
-                    size: 30
+                    size: 36
                     weight: "700"
                     color: '#272123'
-                    orient: iso
+                    orient: screen
                 effects:
                     cornerRadius: 8
                     dropShadow:
@@ -115,8 +115,8 @@ nodes:
               label: Curated orders
               shape: rectangle
               offset:
-                wx: 850
-                wy: 0
+                wx: 520
+                wy: -570
                 wz: 20
               geom:
                 w: 230
@@ -132,10 +132,10 @@ nodes:
                     width: 3
                 text:
                     family: Source Sans Pro
-                    size: 30
+                    size: 36
                     weight: "700"
                     color: '#272123'
-                    orient: iso
+                    orient: screen
                 effects:
                     cornerRadius: 8
                     dropShadow:
@@ -148,8 +148,8 @@ nodes:
               label: Revenue BI
               shape: rectangle
               offset:
-                wx: 1300
-                wy: -230
+                wx: 520
+                wy: -1110
                 wz: 20
               geom:
                 w: 200
@@ -165,10 +165,10 @@ nodes:
                     width: 3
                 text:
                     family: Source Sans Pro
-                    size: 30
+                    size: 36
                     weight: "700"
                     color: '#272123'
-                    orient: iso
+                    orient: screen
                 effects:
                     cornerRadius: 8
                     dropShadow:
@@ -181,8 +181,8 @@ nodes:
               label: Risk features
               shape: hexprism
               offset:
-                wx: 1300
-                wy: 250
+                wx: 1100
+                wy: -570
                 wz: 20
               geom:
                 w: 200
@@ -198,10 +198,10 @@ nodes:
                     width: 3
                 text:
                     family: Source Sans Pro
-                    size: 30
+                    size: 36
                     weight: "700"
                     color: '#272123'
-                    orient: iso
+                    orient: screen
                 effects:
                     cornerRadius: 8
                     dropShadow:
@@ -214,8 +214,8 @@ nodes:
               label: Quarantine
               shape: rectangle
               offset:
-                wx: 400
-                wy: 540
+                wx: -500
+                wy: -570
                 wz: 20
               geom:
                 w: 220
@@ -231,10 +231,10 @@ nodes:
                     width: 3
                 text:
                     family: Source Sans Pro
-                    size: 30
+                    size: 36
                     weight: "700"
                     color: '#272123'
-                    orient: iso
+                    orient: screen
                 effects:
                     cornerRadius: 8
                     dropShadow:
@@ -253,20 +253,20 @@ nodes:
                 color: '#272123'
                 width: 3.5
               labelFontFamily: Source Sans Pro
-              labelFontSize: 22
+              labelFontSize: 30
               labelFontWeight: "600"
               labelColor: '#272123'
               labelBg: '#F4F1E9'
             - from: raw
               to: checks
-              label: replayable input
+              label: replay
               arrow: triangle
               routing: orthogonal
               stroke:
                 color: '#272123'
                 width: 3.5
               labelFontFamily: Source Sans Pro
-              labelFontSize: 22
+              labelFontSize: 30
               labelFontWeight: "600"
               labelColor: '#272123'
               labelBg: '#F4F1E9'
@@ -279,7 +279,7 @@ nodes:
                 color: '#272123'
                 width: 3.5
               labelFontFamily: Source Sans Pro
-              labelFontSize: 22
+              labelFontSize: 30
               labelFontWeight: "600"
               labelColor: '#272123'
               labelBg: '#F4F1E9'
@@ -292,33 +292,33 @@ nodes:
                 color: '#272123'
                 width: 3.5
               labelFontFamily: Source Sans Pro
-              labelFontSize: 22
+              labelFontSize: 30
               labelFontWeight: "600"
               labelColor: '#272123'
               labelBg: '#F4F1E9'
             - from: curated
               to: features
-              label: derive features
+              label: derive
               arrow: triangle
               routing: orthogonal
               stroke:
                 color: '#272123'
                 width: 3.5
               labelFontFamily: Source Sans Pro
-              labelFontSize: 22
+              labelFontSize: 30
               labelFontWeight: "600"
               labelColor: '#272123'
               labelBg: '#F4F1E9'
             - from: checks
               to: quarantine
-              label: reject + reason
+              label: reject
               arrow: triangle
               routing: orthogonal
               stroke:
                 color: '#BD4D36'
                 width: 3.5
               labelFontFamily: Source Sans Pro
-              labelFontSize: 22
+              labelFontSize: 30
               labelFontWeight: "600"
               labelColor: '#272123'
               labelBg: '#F4F1E9'

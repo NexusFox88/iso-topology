@@ -30,7 +30,7 @@ nodes:
                     width: 1.6
                 text:
                     family: Source Sans Pro
-                    size: 36
+                    size: 40
                     weight: "600"
                     color: '#E9FFF5'
                     orient: iso
@@ -130,7 +130,7 @@ nodes:
                         width: 1.6
                     text:
                         family: Source Sans Pro
-                        size: 36
+                        size: 40
                         weight: "600"
                         color: '#E9FFF5'
                         orient: iso
@@ -231,7 +231,7 @@ nodes:
                     d: 280
                     h: 85
                   offset:
-                    wx: 400
+                    wx: 684
                     wy: 0
                     wz: 24
                   style:
@@ -244,7 +244,7 @@ nodes:
                         width: 1.6
                     text:
                         family: Source Sans Pro
-                        size: 36
+                        size: 40
                         weight: "600"
                         color: '#E9FFF5'
                         orient: iso
@@ -308,8 +308,8 @@ nodes:
                     d: 180
                     h: 90
                   offset:
-                    wx: 400
-                    wy: 390
+                    wx: 684
+                    wy: 615
                     wz: 24
                   style:
                     palette:
@@ -321,7 +321,7 @@ nodes:
                         width: 1.6
                     text:
                         family: Source Sans Pro
-                        size: 36
+                        size: 40
                         weight: "600"
                         color: '#E9FFF5'
                         orient: iso
@@ -385,7 +385,7 @@ nodes:
                     h: 45
                   offset:
                     wx: 0
-                    wy: 390
+                    wy: 615
                     wz: 24
                   style:
                     palette:
@@ -397,7 +397,7 @@ nodes:
                         width: 1.6
                     text:
                         family: Source Sans Pro
-                        size: 36
+                        size: 40
                         weight: "600"
                         color: '#123D32'
                         orient: iso
@@ -460,7 +460,7 @@ nodes:
                 d: 180
                 h: 45
               offset:
-                wx: -500
+                wx: -570
                 wy: 0
                 wz: 44
               style:
@@ -473,7 +473,7 @@ nodes:
                     width: 1.6
                 text:
                     family: Source Sans Pro
-                    size: 36
+                    size: 40
                     weight: "600"
                     color: '#FAF3FF'
                     orient: iso
@@ -574,8 +574,8 @@ nodes:
                 d: 180
                 h: 45
               offset:
-                wx: -500
-                wy: 390
+                wx: -570
+                wy: 615
                 wz: 44
               style:
                 palette:
@@ -587,7 +587,7 @@ nodes:
                     width: 1.6
                 text:
                     family: Source Sans Pro
-                    size: 36
+                    size: 40
                     weight: "600"
                     color: '#FAF3FF'
                     orient: iso
@@ -687,7 +687,7 @@ nodes:
                 h: 20
               offset:
                 wx: 250
-                wy: -500
+                wy: -560
               style:
                 palette:
                     top: '#D0B5FF'
@@ -698,7 +698,7 @@ nodes:
                     width: 1.6
                 text:
                     family: Source Sans Pro
-                    size: 36
+                    size: 40
                     weight: "600"
                     color: '#FAF3FF'
                     orient: iso
@@ -798,7 +798,7 @@ nodes:
                         width: 1.6
                     text:
                         family: Source Sans Pro
-                        size: 36
+                        size: 40
                         weight: "600"
                         color: '#FAF3FF'
                         orient: iso
@@ -857,7 +857,7 @@ nodes:
                   label: Human review
                   shape: rectangle
                   geom:
-                    w: 250
+                    w: 295
                     d: 180
                     h: 45
                   offset:
@@ -874,7 +874,7 @@ nodes:
                         width: 1.6
                     text:
                         family: Source Sans Pro
-                        size: 36
+                        size: 40
                         weight: "600"
                         color: '#FAF3FF'
                         orient: iso
@@ -989,7 +989,7 @@ nodes:
                 color: '#8CF3CA'
                 width: 3.4
               label: tool call
-              labelFontSize: 32
+              labelFontSize: 35
               labelFontFamily: Source Sans Pro
               labelFontWeight: "600"
               labelBg: '#071E1B'
@@ -1028,7 +1028,7 @@ nodes:
                 color: '#8CF3CA'
                 width: 3.4
               label: continue
-              labelFontSize: 32
+              labelFontSize: 35
               labelFontFamily: Source Sans Pro
               labelFontWeight: "600"
               labelBg: '#071E1B'
@@ -1041,7 +1041,7 @@ nodes:
                 color: '#CAB3FF'
                 width: 3.4
               label: finish
-              labelFontSize: 32
+              labelFontSize: 35
               labelFontFamily: Source Sans Pro
               labelFontWeight: "600"
               labelBg: '#071E1B'

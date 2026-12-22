@@ -5,12 +5,23 @@ import {loadExercise, readEdit} from './exercises.js';
 const $=id=>document.getElementById(id),source=$('source');
 const params=new URLSearchParams(location.search),requested=params.get('example');
 const readmeTask=params.get('task')==='readme'&&!['aws','replica'].includes(requested);
+const starter = $('starter');
+const firstScene = ['aws','replica'].includes(requested) || Object.hasOwn(templates,requested) ? requested : 'service';
+starter.src = firstScene + (['aws','replica'].includes(firstScene) ? '.png' : '.svg');
+starter.hidden = false;
+starter.onerror = () => { starter.hidden = true; };
+const earlyWorker = new Worker(new URL('./worker.js', import.meta.url));
+// Buffer ready and failure messages while the YAML request is in flight.
+const pending = [];
+earlyWorker.onmessage = event => pending.push(event);
+earlyWorker.onerror = () => pending.push({data:{fatal:'The drawing engine stopped.'}});
 let exercise;
 if(!readmeTask){
  try{
   exercise=await loadExercise(requested);
   if(exercise)templates[requested]=exercise;
  }catch{
+  earlyWorker.terminate();starter.hidden=true;
   $('loading').hidden=true;
   $('status').textContent='Example unavailable. Reload or choose another example.';
   $('retry').hidden=false;
@@ -25,14 +36,21 @@ function hasChanges(){return initialRevision===null?source.value!==templates[sce
 function renderedRevision(){return accepted&&accepted.source===source.value&&!$('canvas').classList.contains('stale')?JSON.stringify({source:accepted.source,layout_state:accepted.layout_state}):null;}
 let worker,ready=false,serial=0,revision=0,current=null,scene=Object.hasOwn(templates,requested)?requested:'service',timer,deadline,blobURL,history=[],redoHistory=[],layoutState=null;
 const actions=['zoom','switch-read','node','label','apply','add','delete','from','to','connect','iso','top','reflow','purpose','appearance-brief','appearance-copy','appearance-file','appearance-reset'];
-function lock(){cancelAppearance('The diagram changed. Generate again when the preview is ready.');$('appearance-generate').disabled=true;for(const id of actions)$(id).disabled=true;$('download-svg').disabled=true;$('download-source').disabled=true;$('download-project').disabled=true;$('undo').disabled=true;$('redo').disabled=true;$('canvas').classList.add('stale');$('open-svg').removeAttribute('href');$('open-svg').setAttribute('aria-disabled','true');updateExportProgress();}
+function lock(){if(revision||accepted)starter.hidden=true;cancelAppearance('The diagram changed. Generate again when the preview is ready.');$('appearance-generate').disabled=true;for(const id of actions)$(id).disabled=true;$('download-svg').disabled=true;$('download-source').disabled=true;$('download-project').disabled=true;$('undo').disabled=true;$('redo').disabled=true;$('canvas').classList.add('stale');$('open-svg').removeAttribute('href');$('open-svg').setAttribute('aria-disabled','true');updateExportProgress();}
 function message(text){$('status').textContent=text;}
-function boot(){
+function boot(engine){
  worker?.terminate();ready=false;lock();$('retry').hidden=true;message('Loading the local drawing engine…');
  clearTimeout(deadline);deadline=setTimeout(()=>fatal('Loading timed out. Reload the engine to try again.'),45000);
- worker=new Worker(new URL('./worker.js',import.meta.url));
+ worker=engine || new Worker(new URL('./worker.js',import.meta.url));
+ const session=worker;
  worker.onerror=()=>fatal('The drawing engine stopped. Your source is still here.');
  worker.onmessage=({data})=>{
+  if(session!==worker)return;
+  if(data.stage){
+   performance.mark(data.stage,{startTime:Math.max(0,data.at-performance.timeOrigin)});
+   message(data.stage+'…');
+   return;
+  }
   if(data.fatal){fatal(data.fatal);return;}
   if(data.ready){clearTimeout(deadline);ready=true;request();return;}
   if(!current||data.id!==current.id)return;
@@ -57,6 +75,7 @@ function request(op,{reflow=false,purpose,history:restoring=false}={}){
  worker.postMessage({id,request:{source:source.value,previous:layoutState,reflow,purpose,...(op?{op}: {})}});
 }
 function renderResult(result,selectID){
+ starter.hidden=true;
  $('purpose').value=result.layout_state?.purpose||'overview';
  const previous=$('node').value;const nodes=result.nodes||[];
  for(const id of ['node','from','to']){const select=$(id),old=select.value;select.replaceChildren(...nodes.map(n=>{const o=document.createElement('option');o.value=n.id;o.textContent=`${n.label||n.id} · ${n.id}`;return o;}));if(nodes.some(n=>n.id===old))select.value=old;}
@@ -239,7 +258,9 @@ $('appearance-generate').onclick=async()=>{
 $('appearance-cancel').onclick=()=>{cancelAppearance('Generation cancelled. Your diagram is unchanged.');syncAppearance();};
 $('appearance-reset').onclick=()=>request({kind:'set-appearance',target:'node',id:$('node').value,fields:{asset:''}});
 
-$('retry').onclick=boot;
-showExercise();source.value=templates[scene].source;$('scene-name').textContent=templates[scene].name;for(const b of document.querySelectorAll('[data-template]'))b.setAttribute('aria-pressed',String(b.dataset.template===scene));boot();
+$('retry').onclick=()=>boot();
+showExercise();source.value=templates[scene].source;$('scene-name').textContent=templates[scene].name;for(const b of document.querySelectorAll('[data-template]'))b.setAttribute('aria-pressed',String(b.dataset.template===scene));boot(earlyWorker);
+for(const event of pending)earlyWorker.onmessage(event);
+pending.length=0;
 fetch('version.json').then(r=>r.json()).then(v=>{$('version').textContent=`Engine ${v.commit.slice(0,7)} · no model calls`;}).catch(()=>{});
 window.addEventListener('beforeunload',e=>{if(hasChanges()&&projectRevision()!==exportedProject){e.preventDefault();e.returnValue='';}});

@@ -208,3 +208,8 @@ textarea{padding:22px 24px;font-size:13px;line-height:1.8}
 .exercise #zoom{min-height:40px;font-size:13px;padding:6px 12px}
 .exercise .canvas.zoomed{overflow:auto;align-items:flex-start;justify-content:flex-start;max-height:60vh;flex:auto}
 .exercise .canvas.zoomed img{width:var(--reading-width);height:auto;flex:none;max-width:none}
+
+.canvas.stale #starter{opacity:1}
+.canvas:has(#starter:not([hidden])):after{display:none}
+#starter:not([hidden]) + #loading{display:none}
+#starter[hidden]{display:none}

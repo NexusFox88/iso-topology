@@ -1,3 +1,5 @@
+//go:build !js || !wasm || !playgroundlite
+
 package d2input
 
 import (
@@ -13,18 +15,6 @@ import (
 	"oss.terrastruct.com/d2/d2target"
 	d2log "oss.terrastruct.com/d2/lib/log"
 	"oss.terrastruct.com/d2/lib/textmeasure"
-)
-
-// LayoutEngine selects which d2 layout engine to use.
-//
-//	"dagre" — fast, natural-bend polyline edges (default; what most d2 docs use)
-//	"elk"   — Eclipse Layout Kernel, defaults to ORTHOGONAL right-angle edge
-//	          routing with obstacle avoidance
-type LayoutEngine string
-
-const (
-	LayoutDagre LayoutEngine = "dagre"
-	LayoutELK   LayoutEngine = "elk"
 )
 
 // CompileD2 runs d2's parse + compile + chosen layout on the input text

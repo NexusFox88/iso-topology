@@ -5,11 +5,13 @@
   </picture>
 </div>
 
-<h1 align="center">Beautiful isometric diagrams.<br>Built for agents. Built to evolve.</h1>
+<h1 align="center">Draw and edit architecture diagrams with your agent.</h1>
 
-<p align="center"><strong>Editable 2.5D architecture diagrams, from your first prompt to your next change.</strong><br>Describe your system. Let your coding agent draw, inspect and revise it.<br>Keep refining through conversation, or take the controls in local Studio.</p>
+Use the CLI or MCP to generate an isometric diagram. Drag nodes and reroute connections in local Studio. Publish the SVG and keep the editable project in Git.
 
-<p align="center"><strong>Agentic workflow · 2.5D isometric · Editable projects · Open source</strong></p>
+**Try an edit in your browser**　[Move reads to a replica](https://nexusfox88.github.io/iso-topology/?example=replica) · [Rename an AWS service](https://nexusfox88.github.io/iso-topology/?example=aws)
+
+No install required. Export the SVG and reopen the project to check your edit. For local use, download the [replica](docs/assets/read-routing/primary.isotopo.json) or [AWS](docs/assets/aws-agent/before.isotopo.json) project.
 
 <p align="center">
   <a href="#give-your-agent-a-diagramming-skill"><strong>Install the skill</strong></a> ·
@@ -24,9 +26,7 @@
 
 <p align="center"><sub>Document ingestion + live retrieval · An authored example with an editorial frame<br><a href="docs/assets/articles/mermaid-isometric/02-rag.svg">View rendered SVG</a> · <a href="docs/assets/articles/mermaid-isometric/02-rag.yaml">Explore the source</a></sub></p>
 
-**iso-topology is an open-source editor for isometric architecture diagrams.** Your coding agent can draw services and data flows through the CLI or MCP. Drag a node or reroute a connection in local Studio. Publish the SVG and keep the editable project in Git for the next change.
-
-[Move reporting reads to a replica](https://iso-topology.beauty/guides/open-source-architecture-diagram-tools#move-just-the-reporting-query) · [Draw ECS and SQS with AWS icons](https://iso-topology.beauty/guides/agent-isometric-cloud-architecture) · [Watch Claude Code trace a Python app](https://iso-topology.beauty/guides/claude-code-architecture-diagram)
+[Compare tools](https://iso-topology.beauty/guides/open-source-architecture-diagram-tools) · [Draw ECS and SQS with AWS icons](https://iso-topology.beauty/guides/agent-isometric-cloud-architecture) · [Watch Claude Code trace a Python app](https://iso-topology.beauty/guides/claude-code-architecture-diagram)
 
 <a id="let-your-agent-install-and-draw"></a>
 
@@ -96,7 +96,7 @@ The first diagram starts the conversation. Continue from the saved project:
 
 This checked example starts with space reserved for the queue. The edit adds one node and replaces one connection with two. All five original positions stay unchanged; reopening the saved project reproduces the SVG. The report retains one route-clearance warning. It is a reproducible edit, not a promise that every insertion fits without rearranging.
 
-[Before project](docs/assets/articles/queue-edit/before.isotopo.json) · [After project](docs/assets/articles/queue-edit/after.isotopo.json) · [Source diff](docs/assets/articles/queue-edit/change.diff) · [Verification](docs/assets/articles/queue-edit/verification.json) · [Reproduce it](https://iso-topology.beauty/articles/edit-architecture-diagrams-with-ai)
+[Check the edit in CI](https://iso-topology.beauty/articles/verify-architecture-diagram-changes) · [Before project](docs/assets/articles/queue-edit/before.isotopo.json) · [After project](docs/assets/articles/queue-edit/after.isotopo.json) · [Source diff](docs/assets/articles/queue-edit/change.diff) · [Verification](docs/assets/articles/queue-edit/verification.json) · [Reproduce it](https://iso-topology.beauty/articles/edit-architecture-diagrams-with-ai)
 
 <a id="the-last-mile-in-studio"></a>
 

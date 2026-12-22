@@ -11,9 +11,33 @@ The before and after projects below contain the same client, API, Redis, Postgre
 
 ![Before and after adding a queue, with matched scale, colors and existing node positions](/assets/articles/queue-edit/comparison.svg)
 
-[Full-size comparison](/assets/articles/queue-edit/comparison.png) · [Before project](/assets/articles/queue-edit/before.isotopo.json) · [After project](/assets/articles/queue-edit/after.isotopo.json) · [Exact source diff](https://raw.githubusercontent.com/NexusFox88/iso-topology/bbec870957a27d18668f72e692ed937d98d6370b/docs/assets/articles/queue-edit/change.diff)
+[Full-size comparison](/assets/articles/queue-edit/comparison.png) · [Before project](/assets/articles/queue-edit/before.isotopo.json) · [After project](/assets/articles/queue-edit/after.isotopo.json) · [Exact source diff](https://raw.githubusercontent.com/NexusFox88/iso-topology/ebb431e080f6030156912283b36b6b08c9b8e5e2/docs/assets/articles/queue-edit/change.diff)
 
 [中文](/zh/articles/edit-architecture-diagrams-with-ai)
+
+## What if the worker moved by one unit?
+
+Count the connections after the edit. Six looks right, even if the worker moved. Change its saved x coordinate by one unit and compare the two projects again. The topology stays the same, but the worker now appears in the position diff.
+
+From the repository root, make the smallest possible mistake in a temporary copy.
+
+```sh
+python3 -m pip install PyYAML==6.0.2
+mkdir -p tmp
+python3 - <<'PYTHON'
+import json
+from pathlib import Path
+path = Path("docs/assets/articles/queue-edit/after.isotopo.json")
+project = json.loads(path.read_text())
+project["layout_state"]["positions"]["worker"]["x"] += 1
+Path("tmp/moved.isotopo.json").write_text(json.dumps(project))
+PYTHON
+p=docs/assets/articles/queue-edit
+python3 tools/diagram_review/diff.py "$p/before.isotopo.json" \
+  tmp/moved.isotopo.json --expect "$p/after.isotopo.json"
+```
+
+Expect exit code 1. The `moved` list contains `worker`. Its x coordinate appears under `unexpected`. [Set up the CI check](/articles/verify-architecture-diagram-changes), or [try a single read-path change](/guides/open-source-architecture-diagram-tools) on a four-node project.
 
 ## Which file do you have?
 
@@ -108,7 +132,7 @@ For an [MCP client](/agent/MCP), pass the edited source as `dsl` and the current
 
 ## 3. Review the source change before the picture
 
-Download the [before YAML](/assets/articles/queue-edit/before.yaml), [after YAML](/assets/articles/queue-edit/after.yaml) and [full diff](https://raw.githubusercontent.com/NexusFox88/iso-topology/bbec870957a27d18668f72e692ed937d98d6370b/docs/assets/articles/queue-edit/change.diff).
+Download the [before YAML](/assets/articles/queue-edit/before.yaml), [after YAML](/assets/articles/queue-edit/after.yaml) and [full diff](https://raw.githubusercontent.com/NexusFox88/iso-topology/ebb431e080f6030156912283b36b6b08c9b8e5e2/docs/assets/articles/queue-edit/change.diff).
 
 The logical edge change is:
 
@@ -156,7 +180,7 @@ For manually dragged diagrams and the distinction between source coordinates and
 
 ## Review your own version
 
-[Download the queue exercise v1](https://raw.githubusercontent.com/NexusFox88/iso-topology/62b3763748c2d3e24186c448d9aad0af24fc17f9/docs/assets/labs/queue-v1.zip). Start with before.isotopo.json and try the change before opening the reference result. Run `python3 check.py before.isotopo.json yours.isotopo.json` in the unpacked folder. The checker compares endpoints and the five original positions, then reopens each project and compares its SVG byte for byte. Rename Queue to Jobs and repeat. Inspect the arrows at full size as well. The reference output still reports a clearance warning.
+[Download the queue exercise v2](https://raw.githubusercontent.com/NexusFox88/iso-topology/ebb431e080f6030156912283b36b6b08c9b8e5e2/docs/assets/labs/queue-v2.zip). Start with before.isotopo.json and try the change before opening the reference result. Run `python3 check.py before.isotopo.json yours.isotopo.json` in the unpacked folder. The checker compares endpoints and the five original positions, then reopens each project and compares its SVG byte for byte. Rename Queue to Jobs and repeat. Inspect the arrows at full size as well. The reference output still reports a clearance warning.
 
 ## What was actually verified?
 

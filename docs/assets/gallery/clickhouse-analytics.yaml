@@ -149,7 +149,7 @@ nodes:
       # ============ Top-right: Tooling & visualization ============
       - id: tooling
         geom: {w: 240, d: 230}
-        offset: {wx: 215, wy: -500}
+        offset: {wx: 215, wy: -600}
         preset: tray
         shape: group
         label: "Query tools"

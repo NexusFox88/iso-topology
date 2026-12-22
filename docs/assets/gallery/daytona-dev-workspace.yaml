@@ -474,8 +474,8 @@ nodes:
                 d: 180
                 h: 14
               offset:
-                wx: -550
-                wy: -340
+                wx: -594
+                wy: -367
                 wz: 44
               style:
                 palette:
@@ -547,8 +547,8 @@ nodes:
                 d: 180
                 h: 45
               offset:
-                wx: -550
-                wy: 200
+                wx: -594
+                wy: 216
                 wz: 44
               style:
                 palette:
@@ -653,8 +653,8 @@ nodes:
                 d: 200
                 h: 45
               offset:
-                wx: 1000
-                wy: 360
+                wx: 1080
+                wy: 389
                 wz: 44
               style:
                 palette:
@@ -760,7 +760,7 @@ nodes:
                 h: 35
               offset:
                 wx: 0
-                wy: 850
+                wy: 918
                 wz: 44
               style:
                 palette:
