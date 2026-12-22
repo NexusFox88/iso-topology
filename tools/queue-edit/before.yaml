@@ -230,7 +230,7 @@ nodes:
         width: 3.2
       waypoints:
       - wx: -19
-        wy: 297.5
+        wy: 287.5
     - from: worker.port-back
       to: db.port-front
       routing: orthogonal

@@ -56,7 +56,7 @@
          width: 3.2
        waypoints:
        - wx: -19
--        wy: 297.5
+-        wy: 287.5
 +        wy: 145
 +      - wx: -132.5
 +        wy: 145

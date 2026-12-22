@@ -30,6 +30,10 @@ def main():
             subprocess.run([str(binary),'design',str(inp),str(dest)],check=True)
             return dest,json.loads((dest/'project.isotopo.json').read_text())
         before,bp=design(HERE/'before.yaml','before')
+        def check_approach(path):
+            report = json.loads((path/'report.json').read_text())
+            assert not any(d['kind']=='connector-space' for d in report.get('defects', [])), 'Short arrow approach'
+        check_approach(before)
         old=bp['source']; new=revise(old)
         # Preserve the original comments and every unrelated node/connector byte-for-byte.
         without_queue=new.replace((HERE/'queue-node.yaml').read_text(),'')
@@ -42,6 +46,7 @@ def main():
         assert new[new.index('    connectors:'):new_start]==old[old.index('    connectors:'):old_start]
         edited=dict(bp,source=new); inp=tmp/'edited.isotopo.json';inp.write_text(json.dumps(edited))
         after,ap=design(inp,'after')
+        check_approach(after)
         assert ap['source']==new
         for key,value in bp['layout_state']['positions'].items():
             assert ap['layout_state']['positions'][key]==value, f'Existing position changed: {key}'
