@@ -13,6 +13,8 @@ on:
       - 'playground/templates.js'
       - 'tools/gen-doc-images/**'
       - 'tools/queue-edit/**'
+      - 'tools/claude-example/**'
+      - 'tools/labs/**'
       - 'tools/kite/**'
       - 'tools/diagram_review/**'
       - 'tools/aws-example/**'
@@ -41,6 +43,8 @@ on:
       - 'playground/templates.js'
       - 'tools/gen-doc-images/**'
       - 'tools/queue-edit/**'
+      - 'tools/claude-example/**'
+      - 'tools/labs/**'
       - 'tools/kite/**'
       - 'tools/diagram_review/**'
       - 'tools/aws-example/**'
@@ -114,6 +118,11 @@ jobs:
         run: |
           resvg --version
           go test ./tests/integration -run 'TestCanvasGrid|TestVerticalSeam|TestBackgroundPaintStrokeIsolation|Test(Iso|Plan)DocumentationRoutingBenchmarks' -count=1
+      - name: Reopen AWS and Claude Code downloads
+        run: |
+          python3 tools/claude-example/check.py
+          python3 tools/labs/pack.py
+          python3 -m unittest discover -s tools/labs
       - name: Verify queue exercise artifacts
         run: |
           python3 tools/queue-edit/build.py

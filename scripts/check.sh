@@ -39,6 +39,8 @@ docs() {
   python3 -m unittest discover -s tools/gallery -p 'test_*.py'
   python3 tools/check_doc_entrypoints.py
   python3 tools/claude-example/check.py
+  python3 tools/labs/pack.py
+  python3 -m unittest discover -s tools/labs
   python3 tools/queue-edit/build.py
   python3 tools/queue-edit/pack.py
   python3 -m unittest discover -s tools/diagram_review
