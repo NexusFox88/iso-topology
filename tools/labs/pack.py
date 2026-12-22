@@ -1,6 +1,7 @@
 """Build and verify the downloadable exercises. Run with --write after source changes."""
 import argparse
 import hashlib
+import json
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
@@ -39,6 +40,37 @@ def claude():
     return files
 
 
+def reviewer():
+    files = {}
+    for folder, name in [("aws", "aws-v2"), ("queue", "queue-v3"), ("kite", "kite-v1")]:
+        with ZipFile(LABS / (name + ".zip")) as archive:
+            for path in archive.namelist():
+                files[f"{folder}/{path}"] = archive.read(path)
+    for path in Path(__file__).with_name("reviewer").glob("*"):
+        if path.is_file() and path.suffix in (".md", ".py", ".csv"):
+            files[path.name] = path.read_bytes()
+
+    def variant(name, target=None, replacement=None):
+        doc = json.loads(files["queue/after.isotopo.json"])
+        if target is None:
+            doc["layout_state"]["positions"]["worker"]["x"] += 1
+        else:
+            if doc["source"].count(target) != 1:
+                raise ValueError(f"{name}: expected exactly one {target}")
+            doc["source"] = doc["source"].replace(target, replacement)
+        files[f"queue/{name}.isotopo.json"] = (json.dumps(doc, indent=2) + "\n").encode()
+
+    variant("moved-worker")
+    variant("wrong-target", "to: worker.port-left", "to: db.port-front")
+    variant("detour", "to: api.port-left", """to: api.port-left
+      waypoints:
+      - {wx: -210, wy: -19}
+      - {wx: -210, wy: -115}
+      - {wx: -175, wy: -115}
+      - {wx: -175, wy: -19}""")
+    return files
+
+
 def check_bundle(name, files, write):
     files["SHA256SUMS"] = "".join(
         f"{hashlib.sha256(data).hexdigest()}  {path}\n" for path, data in sorted(files.items())
@@ -60,3 +92,4 @@ if __name__ == "__main__":
     options = parser.parse_args()
     check_bundle("aws-v2.zip", aws(), options.write)
     check_bundle("claude-labels-v1.zip", claude(), options.write)
+    check_bundle("reviewer-v1.zip", reviewer(), options.write)

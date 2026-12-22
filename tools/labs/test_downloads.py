@@ -69,3 +69,10 @@ class Downloads(unittest.TestCase):
         svg.write_text(svg.read_text().replace('data-from="render" data-to="log"',
                                                'data-from="file" data-to="log"'))
         self.check(error="('file', 'log')")
+
+    def test_reviewer_kit_replays_and_rejects_tampering(self):
+        self.unpack("reviewer-v1")
+        self.check()
+        source = self.folder / "queue" / "wrong-target.isotopo.json"
+        source.write_bytes((self.folder / "queue" / "after.isotopo.json").read_bytes())
+        self.check(error="queue/wrong-target.isotopo.json changed")

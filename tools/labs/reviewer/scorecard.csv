@@ -1,0 +1,7 @@
+task,date,OS,CLI version,editor,agent and model,input,retries,manual fixes,observed result,readability,remaining problems,verdict,evidence path
+AWS redrive,,,,,,,,,,,,,
+Queue insertion,,,,,,,,,,,,,
+Saved position,,,,,,,,,,,,,
+Message destination,,,,,,,,,,,,,
+Route detour,,,,,,,,,,,,,
+Kite offline handoff,,,,,,,,,,,,,
