@@ -6,6 +6,8 @@ import (
 	"encoding/json"
 	"fmt"
 	iso "github.com/NexusFox88/iso-topology"
+	"github.com/NexusFox88/iso-topology/internal/editing"
+	"github.com/NexusFox88/iso-topology/internal/provider"
 	"gopkg.in/yaml.v3"
 	"os"
 	"path/filepath"
@@ -41,6 +43,19 @@ func main() {
 			must(err)
 		}
 		out[c.ID] = string(src)
+	}
+	for _, name := range provider.Templates() {
+		src, err := provider.Template(name)
+		must(err)
+		doc, err := iso.ParseYAML([]byte(src))
+		must(err)
+		result, err := iso.DesignScene(doc, iso.DesignOptions{Width: 960})
+		must(err)
+		data, err := editing.PortableServiceSource("yaml", []byte(src))
+		must(err)
+		project, err := json.MarshalIndent(iso.DesignProject{Version: 1, Format: "yaml", Source: string(data), State: result.State}, "", "  ")
+		must(err)
+		out["cloud/"+name] = string(project) + "\n"
 	}
 	b, err = json.Marshal(out)
 	must(err)

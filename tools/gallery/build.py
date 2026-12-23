@@ -13,6 +13,9 @@ def generate():
  assert sum(c['featured'] for c in cases)==3
  outputs={}; records=[]
  templates=json.loads(subprocess.check_output(['go','run','./tools/gallery/export'],cwd=ROOT))
+ for key,project in templates.items():
+  if key.startswith('cloud/'):
+   outputs['docs/assets/'+key+'.isotopo.json']=project
  def card(c,featured=False):
   download=c.get('project',c['template'])
   action='Get project' if 'project' in c else 'Get template'
@@ -56,7 +59,7 @@ mode: "wide"
 ---
 
 <div className="iso-collection">
-<div className="iso-collection-intro"><p>Pick a diagram to edit in Studio or with your agent.</p><a href="/guides/start-from-gallery">How to use a template <span aria-hidden="true">↗</span></a></div>
+<div className="iso-collection-intro"><p>Pick a diagram to edit in Studio or with your agent. <a href="/guides/cloud-services">Browse 15 cloud projects ↗</a></p><a href="/guides/start-from-gallery">How to use a template <span aria-hidden="true">↗</span></a></div>
 <div role="navigation" className="iso-collection-nav" aria-label="Browse architecture cases"><a href="#cloud">Cloud</a><a href="#applications">Applications</a><a href="#data">AI &amp; data</a></div>
 <div className="iso-spotlights" aria-label="Featured architecture examples">
 '''

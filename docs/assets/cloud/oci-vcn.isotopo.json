@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "format": "yaml",
+  "source": "canvas:\n  serviceAssets: {\"cloud://oci@1/adb\":\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNBRTMzMkEiIGNvbG9yPSIjQUUzMzJBIiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48ZWxsaXBzZSBjeD0iMTIiIGN5PSI2IiByeD0iNyIgcnk9IjIuNiIvPjxwYXRoIGQ9Ik01IDZ2MTJjMCAxLjUgMy4xIDIuNiA3IDIuNnM3LTEuMSA3LTIuNlY2Ii8+PHBhdGggZD0iTTUgMTJjMCAxLjUgMy4xIDIuNiA3IDIuNnM3LTEuMSA3LTIuNiIvPjwvc3ZnPg==\",\"cloud://oci@1/compute\":\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNBRTMzMkEiIGNvbG9yPSIjQUUzMzJBIiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cmVjdCB4PSI3IiB5PSI3IiB3aWR0aD0iMTAiIGhlaWdodD0iMTAiIHJ4PSIxLjUiLz48cmVjdCB4PSIxMC40IiB5PSIxMC40IiB3aWR0aD0iMy4yIiBoZWlnaHQ9IjMuMiIvPjxwYXRoIGQ9Ik05LjUgN1Y0TTE0LjUgN1Y0TTkuNSAyMHYtM00xNC41IDIwdi0zTTcgOS41SDRNNyAxNC41SDRNMjAgOS41aC0zTTIwIDE0LjVoLTMiLz48L3N2Zz4=\",\"cloud://oci@1/lb\":\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNBRTMzMkEiIGNvbG9yPSIjQUUzMzJBIiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48Y2lyY2xlIGN4PSIxMiIgY3k9IjEyIiByPSI5Ii8+PHBhdGggZD0iTTMgMTJoMTgiLz48ZWxsaXBzZSBjeD0iMTIiIGN5PSIxMiIgcng9IjQuMiIgcnk9IjkiLz48L3N2Zz4=\"}\n  iconMode: face\n  padding: 38\n  background: '#FFFFFF'\ntheme:\n  text:\n    family: Source Sans Pro\n    size: 21\n    color: '#192D41'\nnodes:\n  scene:\n    shape: composite\n    parts:\n    - id: public\n      label: Public subnet\n      shape: group\n      offset:\n        wx: 0\n        wy: 0\n      geom:\n        h: 10\n      style:\n        palette:\n          top: '#FFF0F0'\n          left: '#F9B3AB'\n          right: '#FFF0F0'\n        stroke:\n          color: '#993631'\n          width: 1\n        text:\n          size: 22\n          color: '#993631'\n          weight: '600'\n      parts:\n      - id: lb\n        label: Load balancer\n        shape: rectangle\n        icon: cloud://oci@1/lb\n        geom:\n          w: 165\n          d: 136\n          h: 26\n        offset:\n          wx: 48\n          wy: 64\n          wz: 12\n        style:\n          palette:\n            top: '#FFFFFF'\n            left: '#F9B3AB'\n            right: '#FFF0F0'\n          stroke:\n            color: '#993631'\n            width: 1.3\n          text:\n            orient: screen\n            weight: '600'\n            size: 23\n            color: '#192D41'\n            boxBg: '#FFFFFF'\n    - id: private\n      label: Private subnet\n      shape: group\n      offset:\n        wx: 420\n        wy: 0\n      geom:\n        h: 10\n      style:\n        palette:\n          top: '#FFF0F0'\n          left: '#F9B3AB'\n          right: '#FFF0F0'\n        stroke:\n          color: '#993631'\n          width: 1\n        text:\n          size: 22\n          color: '#993631'\n          weight: '600'\n      parts:\n      - id: app\n        label: Compute\n        shape: rectangle\n        icon: cloud://oci@1/compute\n        geom:\n          w: 165\n          d: 136\n          h: 26\n        offset:\n          wx: 48\n          wy: 64\n          wz: 12\n        style:\n          palette:\n            top: '#FFFFFF'\n            left: '#F9B3AB'\n            right: '#FFF0F0'\n          stroke:\n            color: '#993631'\n            width: 1.3\n          text:\n            orient: screen\n            weight: '600'\n            size: 23\n            color: '#192D41'\n            boxBg: '#FFFFFF'\n      - id: db\n        label: Autonomous DB\n        shape: rectangle\n        icon: cloud://oci@1/adb\n        geom:\n          w: 165\n          d: 136\n          h: 26\n        offset:\n          wx: 348\n          wy: 64\n          wz: 12\n        style:\n          palette:\n            top: '#FFFFFF'\n            left: '#F9B3AB'\n            right: '#FFF0F0'\n          stroke:\n            color: '#993631'\n            width: 1.3\n          text:\n            orient: screen\n            weight: '600'\n            size: 23\n            color: '#192D41'\n            boxBg: '#FFFFFF'\n    connectors:\n    - from: lb.port-right\n      to: app.port-left\n      routing: orthogonal2\n      arrow: triangle\n      stroke:\n        color: '#35465D'\n        width: 3\n    - from: app.port-right\n      to: db.port-left\n      routing: orthogonal2\n      arrow: triangle\n      stroke:\n        color: '#35465D'\n        width: 3\n",
+  "layout_state": {
+    "presentation": "compact",
+    "purpose": "overview",
+    "display_width": 960,
+    "version": 1,
+    "positions": {
+      "private": {
+        "x": 428,
+        "y": 24,
+        "z": 0,
+        "w": 545,
+        "d": 216,
+        "h": 10
+      },
+      "private/app": {
+        "x": 40,
+        "y": 40,
+        "z": 12,
+        "w": 165,
+        "d": 136,
+        "h": 26
+      },
+      "private/db": {
+        "x": 340,
+        "y": 40,
+        "z": 12,
+        "w": 165,
+        "d": 136,
+        "h": 26
+      },
+      "public": {
+        "x": 8,
+        "y": 24,
+        "z": 0,
+        "w": 245,
+        "d": 216,
+        "h": 10
+      },
+      "public/lb": {
+        "x": 40,
+        "y": 40,
+        "z": 12,
+        "w": 165,
+        "d": 136,
+        "h": 26
+      }
+    }
+  }
+}

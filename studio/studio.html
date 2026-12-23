@@ -29,6 +29,7 @@
 <nav class="commandbar" aria-label="Diagram tools">
   <div class="command-group">
     <button id="add-node" data-i18n-title="add_node" disabled onclick="addWorkspaceNode()" data-i18n="add_node">+ Node</button>
+    <button type="button" id="services-toggle" aria-expanded="false" aria-controls="services" data-i18n="services" disabled>Services</button>
     <button aria-keyshortcuts="Meta+Z Control+Z" id="undo" disabled onclick="undo()" data-i18n-title="undo" title="Undo"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5-5 5 5 5M4 10h10a6 6 0 0 1 0 12"/></svg></button>
     <button aria-keyshortcuts="Meta+Shift+Z Control+Shift+Z" id="redo" disabled onclick="redo()" data-i18n-title="redo" title="Redo"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5 5 5-5 5m5-5H10a6 6 0 0 0 0 12"/></svg></button>
   </div>
@@ -55,6 +56,60 @@
 <div class="grid" id="grid">
   <div class="stage-wrap" id="stage">
 
+    <dialog id="template-library" aria-labelledby="template-title">
+      <header><strong id="template-title">Cloud templates</strong><button id="template-zoom" type="button" aria-pressed="false" disabled>Zoom in</button><button id="template-cancel" type="button">Cancel</button></header>
+      <div class="template-body">
+        <div class="template-nav">
+          <input id="template-query" type="search" autofocus autocomplete="off" aria-label="Search templates">
+          <div id="template-list"></div>
+        </div>
+        <div class="template-stage">
+          <img id="template-image" hidden alt="">
+          <div id="template-status" role="status"></div>
+        </div>
+      </div>
+      <div class="template-foot"><span id="template-info"></span><button id="template-apply" type="button" disabled>Insert template</button></div>
+    </dialog>
+    <section id="services" hidden aria-label="Cloud services">
+      <header><strong data-i18n="services">Services</strong><button type="button" id="services-close" data-i18n="close">Close</button></header>
+      <button id="browse-templates" type="button" aria-haspopup="dialog">Browse templates</button>
+      <details id="service-audit">
+        <summary>Check offline icons</summary>
+        <div id="service-audit-result" role="status"></div>
+        <button id="save-audit" type="button" hidden>Save report</button>
+      </details>
+      <input type="search" id="services-query" autocomplete="off" aria-label="Search services">
+      <div class="service-filters"><select id="services-provider" aria-label="Provider"></select><select id="services-category" aria-label="Category"></select></div>
+      <select id="services-target" aria-label="Destination"></select>
+      <div class="service-filters"><button id="import-pack" type="button">Import pack</button><button id="insert-component" type="button">Insert group</button></div>
+      <input hidden id="pack-file" type="file" accept=".zip">
+      <input id="component-label" type="text" aria-label="New group name" placeholder="New group name (optional)">
+      <div id="group-clipboard" class="service-filters" hidden>
+        <button type="button" id="reuse-component"></button>
+        <button type="button" id="clear-component" aria-label="Clear saved group">×</button>
+      </div>
+      <input hidden id="component-file" type="file" accept=".json">
+      <details id="service-groups">
+        <summary>Groups and scopes</summary>
+        <select id="group-preset" aria-label="Provider boundary"></select>
+        <div class="service-filters">
+          <input id="group-id" aria-label="Group or scope ID" placeholder="ID">
+          <input id="group-label" aria-label="Display label" placeholder="Label">
+        </div>
+        <div id="group-hint"></div>
+        <div id="arrange-selection" class="service-filters"><select aria-label="Arrange selected services" id="arrangement"></select><input id="group-scale" hidden type="number" aria-label="Scale percent" min="25" max="400" value="125"><button type="button" id="arrange-apply">Apply</button></div>
+        <div class="service-filters scope-create">
+          <input type="color" id="scope-color" value="#137c89" aria-label="Outline color">
+          <button id="scope-add" type="button">Outline selection</button>
+        </div>
+        <div id="scope-layers"></div>
+      </details>
+      <div id="services-hint"></div>
+      <div id="recent-services" role="group" hidden></div>
+      <div id="services-status" role="status"></div>
+      <div id="service-list"></div>
+      <div class="service-filters"><button id="services-prev" type="button">←</button><button id="services-next" type="button">→</button></div>
+    </section>
     <div id="viewport"><div id="zoomer">{{SVG}}</div></div>
     <div id="stale" class="stale" hidden data-i18n="stale">showing last good render</div>
 
@@ -125,7 +180,7 @@
     <div class="hrow"><span data-i18n="hk_delete">Delete selected</span><span><kbd>Del</kbd> / <kbd>⌫</kbd></span></div>
   </div>
 </div>
-<div id="ctxmenu" hidden><button id="ctxadd" type="button" data-i18n="ctx_add">＋ Add node</button><button id="ctxedit" type="button" data-i18n="ctx_edit">✎ Edit details</button><button id="ctxdup" type="button" data-i18n="ctx_dup">⧉ Duplicate</button><button id="ctxdel" type="button" data-i18n="ctx_del">✕ Delete</button></div>
+<div id="ctxmenu" hidden><button id="ctxadd" type="button" data-i18n="ctx_add">＋ Add node</button><button id="ctxedit" type="button" data-i18n="ctx_edit">✎ Edit details</button><button id="ctxdup" type="button" data-i18n="ctx_dup">⧉ Duplicate</button><button id="ctxcomponent" type="button" hidden>Save component</button><button id="ctxdel" type="button" data-i18n="ctx_del">✕ Delete</button></div>
 <div id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailTitle" hidden>
   <div class="detail-card">
     <div class="detail-head"><b id="detailTitle" data-i18n="detail_title">Edit details</b><button type="button" class="dialog-close" onclick="closeDetail()" data-i18n-title="close" title="Close">✕</button></div>

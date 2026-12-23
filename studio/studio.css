@@ -446,3 +446,88 @@ svg g[data-part-id].selected-node{outline:1.5px solid var(--accent-deep);outline
   .commandbar #paneltoggle{padding:0 6px;font-size:11px;}
   .commandbar .auto{margin-left:0;font-size:10px;}
 }
+
+#services{position:absolute;z-index:9;top:12px;left:12px;width:min(310px,calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto;background:var(--panel);border:1px solid var(--border);box-shadow:var(--shadow);padding:12px;color:var(--fg);font-size:12px}
+#services header{padding:0 0 10px;margin-bottom:10px;justify-content:space-between}
+#services button,#services input,#services select{background:var(--panel);border:1px solid var(--border);color:inherit;font:inherit;padding:7px;min-width:0;width:100%}
+#services button{cursor:pointer;text-align:left}
+#services button:disabled{opacity:.5;cursor:default}
+#services button:hover:not(:disabled){background:var(--accent-soft)}
+#services header button{width:auto;border:0}
+.service-filters{display:flex;gap:6px;margin-top:6px}
+#services .service-filters button{text-align:center}
+#services-hint,#services-status,#service-list small{color:var(--muted);font-size:11px;line-height:1.5}
+#services-hint,#services-status{margin:8px 0}
+#service-list button{display:grid;grid-template-columns:34px 1fr;column-gap:8px;align-items:center;border-width:1px 0 0;overflow-wrap:anywhere}
+#service-list img{width:30px;height:30px;grid-row:span 2;background:#fff}
+
+#services select{margin-top:6px}
+
+.port-controls{display:flex;align-items:center;gap:6px;margin-top:6px}
+.port-controls select,.port-controls input{min-width:0;color:inherit;background:var(--panel);border:1px solid var(--border);font:inherit;padding:6px}
+.port-controls select{flex:1}
+.port-controls label:not([hidden]){display:flex;gap:3px;align-items:center}
+#detailFields .port-controls input{width:60px}
+#service-groups{margin-top:10px;border-block:1px solid var(--border);padding-block:8px}
+#service-groups summary{cursor:pointer;font-weight:600}
+#group-hint{font-size:11px;color:var(--muted);margin:6px 0}
+#services #scope-color{width:36px;padding:2px;flex:none;height:32px}
+#scope-layers strong{display:block;border-left:3px solid;margin:12px 0 0;padding-left:6px;overflow-wrap:anywhere}
+#scope-layers .service-filters{display:grid;grid-template-columns:1fr 2fr 1fr;font-size:11px}
+#scope-layers button{padding:5px}
+.group-preview{max-width:min(88vw,980px);max-height:90vh;overflow:auto;border:1px solid var(--border);color:inherit;background:var(--panel);padding:18px}
+.group-preview img{display:block;max-height:54vh;max-width:80vw;margin:12px auto}
+.group-preview pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:16vh;overflow:auto;font-size:12px}
+.group-preview button{padding:8px 14px;background:var(--panel);border:1px solid var(--border);color:inherit;cursor:pointer}
+.group-preview button:first-of-type{background:var(--accent);color:white;margin-right:8px}
+
+#recent-services:not([hidden]){display:flex;gap:4px;flex-wrap:wrap}
+#recent-services button{width:auto;max-width:100%;padding:4px 6px;font-size:11px;overflow-wrap:anywhere}
+#viewport:has([data-empty-scene])::after{content:"Drop a service here";position:absolute;left:60%;top:50%;transform:translate(-50%,-50%);color:var(--muted);pointer-events:none}
+html[lang=zh] #viewport:has([data-empty-scene])::after{content:"将服务拖到这里"}
+
+#services #component-label{margin-top:6px}
+#group-clipboard[hidden]{display:none}
+#group-clipboard #reuse-component{text-align:left;overflow-wrap:anywhere}
+#group-clipboard #clear-component{flex:0 0 32px}
+
+#service-audit{margin:0 0 10px}
+#service-audit summary{cursor:pointer}
+#service-audit-result{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5;max-height:200px;overflow:auto;margin:6px 0}
+
+.group-preview fieldset{margin:0 0 12px;border:1px solid var(--border);font-size:12px;max-height:18vh;overflow:auto}
+.group-preview label{display:flex;align-items:center;gap:8px;cursor:pointer;padding:4px;overflow-wrap:anywhere}
+.group-preview label:hover{background:var(--accent-soft)}
+.group-preview button:disabled{opacity:.5;cursor:progress}
+#services #browse-templates{margin:0 0 12px;color:var(--accent-deep);font-weight:600}
+#template-library{width:min(1110px,94vw);max-height:92vh;padding:0;background:var(--panel);color:var(--fg);border:1px solid var(--border);font-size:14px}
+#template-library::backdrop{background:#111b2080}
+#template-library header,#template-library .template-foot{padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+#template-library header{border-bottom:1px solid var(--border)}
+#template-library .template-foot{border-top:1px solid var(--border)}
+#template-library button,#template-query{border-radius:0;border:1px solid var(--border);background:var(--panel);color:inherit;font:inherit;padding:9px 12px;text-align:left}
+#template-library button{cursor:pointer}
+#template-library .template-body{display:grid;grid-template-columns:minmax(248px,28%) 1fr;height:min(60vh,560px)}
+.template-nav{min-height:0;padding:12px;display:flex;flex-direction:column;gap:10px;border-right:1px solid var(--border)}
+#template-query{width:100%;font-size:13px}
+#template-list{overflow-y:auto}
+#template-list button{width:100%;border:none;font-size:13px;line-height:1.5}
+#template-list button:hover,#template-list button[aria-pressed=true]{background:var(--accent-soft);color:var(--accent-deep)}
+#template-list button[aria-pressed=true]{box-shadow:inset 3px 0 var(--accent);font-weight:600}
+.template-stage{display:grid;place-items:center;min-width:0;min-height:0;padding:14px;position:relative;background:#fff;color:#253745}
+#template-image{position:absolute;inset:2%;width:96%;height:96%;object-fit:contain}
+#template-info{color:var(--muted);font:12px/1.5 ui-monospace,monospace}
+#template-library #template-apply{flex:none;background:var(--accent);color:#fff;font-size:13px;font-weight:600}
+#template-title{margin-right:auto}
+#template-library header{gap:6px}
+#template-library header button{padding:7px 10px;font-size:13px}
+#template-library .template-foot{flex-wrap:wrap;gap:8px}
+#template-info{flex:1 1 135px}
+.template-stage.zoomed{display:block;overflow:auto}
+.template-stage.zoomed #template-image{position:static;width:max(1100px,165%);height:auto;max-width:none;cursor:zoom-out}
+#template-image{cursor:zoom-in}
+#template-apply:disabled{opacity:.45;cursor:default}
+@media(max-width:700px){
+  #template-library .template-body{grid-template-columns:1fr;grid-template-rows:35% 1fr;height:64vh}
+  .template-nav{border:none;border-bottom:1px solid var(--border);padding:6px}
+}

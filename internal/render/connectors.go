@@ -11,6 +11,7 @@ import (
 	model "github.com/NexusFox88/iso-topology/internal/model"
 	"github.com/NexusFox88/iso-topology/internal/routing"
 	"github.com/NexusFox88/iso-topology/internal/scene"
+	"github.com/NexusFox88/iso-topology/internal/style"
 	"github.com/NexusFox88/iso-topology/internal/svgdoc"
 	"github.com/NexusFox88/iso-topology/internal/typography"
 	"github.com/NexusFox88/iso-topology/textmetrics"
@@ -56,7 +57,7 @@ func InjectCompositeConnectors(svg string, conns []*model.Connector, infos []sce
 	return injectCompositeConnectors(svg, conns, infos, sceneParts, nSubstrates, rc, depthSort, protection, nil, bodySources...)
 }
 func injectCompositeConnectors(svg string, conns []*model.Connector, infos []scene.PartInfo, sceneParts []*model.CompositePart, nSubstrates int, rc *RouteCollector, depthSort bool, protection *routing.ScreenLabelProtection, canvas *model.Canvas, bodySources ...routing.ConnectorTextBodySource) (string, []geometry.ScreenRect) {
-	paths := routing.NewIsoRouter(conns, infos, sceneParts)
+	paths := routing.NewIsoRouterForCanvas(conns, infos, sceneParts, canvas)
 	// PolicyConnectors provides request-owned copies. Resolve implicit type
 	// size before both routing and paint, preserving authored sizes.
 	if canvas != nil && canvas.Routing == "negotiated" && model.RoutingDisplayWidth(canvas) > 0 && len(infos) > 0 {
@@ -170,7 +171,7 @@ func injectCompositeConnectors(svg string, conns []*model.Connector, infos []sce
 			if c.Stroke.Width != nil && *c.Stroke.Width > 0 {
 				width = *c.Stroke.Width
 			}
-			dash = c.Stroke.Dash
+			dash, _ = style.ConnectorDash(c.Stroke.Dash)
 		}
 		dashAttr := ""
 		if dash != "" {

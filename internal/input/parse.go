@@ -12,11 +12,26 @@ import (
 
 // ParseYAML decodes a Document from YAML bytes.
 func ParseYAML(data []byte) (*model.Document, error) {
+	return parseYAML(data, true)
+}
+
+// ParseAuthoredYAML preserves symbolic bindings when duplicating authored parts.
+// Use ParseYAML for validation and rendering.
+func ParseAuthoredYAML(data []byte) (*model.Document, error) { return parseYAML(data, false) }
+func parseYAML(data []byte, resolve bool) (*model.Document, error) {
 	doc := &model.Document{}
 	if err := yaml.Unmarshal([]byte(normalizeFlowColons(string(data))), doc); err != nil {
 		return nil, fmt.Errorf("isotopo: yaml parse: %w", err)
 	}
 	normalizeDoc(doc)
+	if !resolve {
+		return doc, nil
+	}
+	if strings.Contains(string(data), "cloud://") {
+		if err := ResolveServices(doc); err != nil {
+			return nil, err
+		}
+	}
 	if err := ResolveAssets(doc); err != nil {
 		return nil, fmt.Errorf("isotopo: models: %w", err)
 	}
@@ -80,6 +95,11 @@ func ParseJSON(data []byte) (*model.Document, error) {
 		return nil, fmt.Errorf("isotopo: json parse: %w", err)
 	}
 	normalizeDoc(doc)
+	if strings.Contains(string(data), "cloud://") {
+		if err := ResolveServices(doc); err != nil {
+			return nil, err
+		}
+	}
 	if err := ResolveAssets(doc); err != nil {
 		return nil, fmt.Errorf("isotopo: models: %w", err)
 	}

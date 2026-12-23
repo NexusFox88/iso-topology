@@ -29,7 +29,7 @@ func RenderWithCanvas(n *model.Node, theme *model.Theme, canvas *model.Canvas, a
 	if n == nil {
 		return ""
 	}
-	if n.Appearance != nil {
+	if needsStandaloneScene(n, canvas) {
 		n = standaloneModelScene(n)
 	}
 	// v0.8 — flat top-down plan view is a separate renderer (planview.go);
@@ -102,6 +102,10 @@ func RenderCompositeWithVisibility(n *model.Node, theme *model.Theme, canvas *mo
 	glowPad := 0.0
 
 	parts := make([]iso25d.CompositePart, 0, len(flat))
+	mode := ""
+	if canvas != nil {
+		mode = canvas.IconMode
+	}
 	for i, p := range flat {
 		// v1.6 — screen-orient labels are rendered separately below as
 		// SVG-screen-space boxes. Strip Label from the iso flatten so the
@@ -122,7 +126,8 @@ func RenderCompositeWithVisibility(n *model.Node, theme *model.Theme, canvas *mo
 		if mergedForLabel != nil && mergedForLabel.Text != nil {
 			labelText = mergedForLabel.Text
 		}
-		if p.Appearance != nil || labelText.Orient == "screen" {
+		separateIcon := p.Icon != "" && iso25d.ServiceIconOverlay(p.Shape, mode)
+		if p.Appearance != nil || labelText.Orient == "screen" || separateIcon {
 			screenLabel = p.Label
 			// v3.1 — stack clones (id~1, id~2, …) repeat the base part's
 			// label; one screen label per stack, on the base copy only.
@@ -133,11 +138,14 @@ func RenderCompositeWithVisibility(n *model.Node, theme *model.Theme, canvas *mo
 			labelBg = labelText.BoxBg
 			labelBorder = labelText.BoxBorder
 			labelColor = labelText.Color
+			if mode != "" && p.Appearance == nil {
+				labelColor, labelBg = style.ServiceCaption(labelColor, labelBg, canvas.Background)
+			}
 			if labelColor == "" && p.Appearance != nil && p.Appearance.Assembly != nil {
 				labelColor = "#24313D"
 			}
 			labelFamily = labelText.Family
-			if p.Appearance != nil && labelFamily == "" {
+			if (p.Appearance != nil || separateIcon) && labelFamily == "" {
 				labelFamily = "Source Sans Pro"
 			}
 			labelWeight = labelText.Weight
@@ -196,7 +204,7 @@ func RenderCompositeWithVisibility(n *model.Node, theme *model.Theme, canvas *mo
 		// label-only sub-parts retain their non-solid geometry.
 		w, d, h := iso25d.ShapeDimensions(shape, opts)
 		var body *iso25d.ProjectedBody
-		if (len(n.Connectors) > 0 || p.Appearance != nil && p.Appearance.Assembly != nil) && infoID != "" {
+		if (len(n.Connectors) > 0 || mode != "" && (shape == "person" || shape == "circle") || p.Appearance != nil && p.Appearance.Assembly != nil) && infoID != "" {
 			resolvedBody := iso25d.ShapeBody(shape, opts)
 			body = &resolvedBody
 		}
@@ -216,7 +224,7 @@ func RenderCompositeWithVisibility(n *model.Node, theme *model.Theme, canvas *mo
 		}
 	}
 
-	svg, renderErr := iso25d.RenderCompositeChecked(parts)
+	svg, renderErr := iso25d.RenderCompositeWithIcons(parts, mode)
 	if renderErr != nil {
 		if rc != nil {
 			rc.Errors = append(rc.Errors, model.Issue{Severity: model.SeverityError, Path: "nodes.scene", Message: renderErr.Error()})
@@ -232,9 +240,9 @@ func RenderCompositeWithVisibility(n *model.Node, theme *model.Theme, canvas *mo
 	//   2. canvas-bg last  (will end up at the very top of doc order
 	//                       = painted first = furthest back)
 	var connRects []geometry.ScreenRect
-	protection := routing.ScreenLabelProtection{ModelPrecise: scenepkg.HasModelAppearance(n), ModelUncertain: len(anns) > 0 || len(n.Annotations) > 0, Uncertain: len(anns) > 0 || len(n.Annotations) > 0}
+	protection := routing.ScreenLabelProtection{ServiceDiagram: canvas != nil && canvas.IconMode != "", ModelPrecise: scenepkg.HasModelAppearance(n), ModelUncertain: len(anns) > 0 || len(n.Annotations) > 0, Uncertain: len(anns) > 0 || len(n.Annotations) > 0}
 	for _, p := range infos {
-		if p.ScreenLabel != "" && p.ParentID != "" && p.LabelBg == "" && p.LabelBorder == "" {
+		if p.ScreenLabel != "" && p.ParentID != "" && (protection.ServiceDiagram || p.LabelBg == "" && p.LabelBorder == "") {
 			protection.ModelPrecise = true
 		}
 	}
@@ -293,6 +301,9 @@ func RenderCompositeWithVisibility(n *model.Node, theme *model.Theme, canvas *mo
 	var screenLabels *[]typography.ScreenLabel
 	if rc != nil {
 		screenLabels = rc.ScreenLabels
+		if rc.labelOwners != nil && protection.ServiceDiagram {
+			*rc.labelOwners = routing.CaptionScreenRects(infos, true)
+		}
 	}
 	svg, labelRects := injectScreenLabelsProtected(svg, infos, connRects, screenLabels, protection)
 	// v3.0 — node-level annotations join the document-level list so
@@ -304,6 +315,14 @@ func RenderCompositeWithVisibility(n *model.Node, theme *model.Theme, canvas *mo
 	// v3.1 — breathing margin: explicit canvas.padding plus implicit glow
 	// reserve, applied uniformly so backglow halos and sparse hero shots
 	// don't kiss the frame.
+	if canvas != nil && len(canvas.Scopes) > 0 {
+		tx, ty := scenepkg.PartsScreenOrigin(infos)
+		bodies := make(map[string]scopeBody, len(infos))
+		for _, part := range infos {
+			bodies[part.Id] = scopeBody{part.OffWX, part.OffWY, part.OffWZ + part.H, part.W, part.D}
+		}
+		svg = drawScopes(svg, canvas.Scopes, bodies, tx, ty, true)
+	}
 	pad := glowPad
 	if canvas != nil && canvas.Padding > 0 {
 		p := canvas.Padding

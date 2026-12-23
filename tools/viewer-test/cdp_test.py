@@ -453,6 +453,94 @@ await new Promise(r=>setTimeout(r,700));
 return document.getElementById('src').value.includes('#123456');})()
 """))
 
+check("cloud-icon-replace-undo", ev("""
+(async()=>{
+ const before=srcEl.value, by=id=>document.getElementById(id);
+ by('services-toggle').click();
+ const q=by('services-query');
+ q.value='sqs'; q.dispatchEvent(new Event('input'));
+ const wait=async f=>{for(let i=0;i<80&&!f();i++)await new Promise(r=>setTimeout(r,40));};
+ await wait(()=>by('service-list').textContent.includes('Amazon SQS'));
+ const btn=by('service-list').querySelector('button'),dest=by('services-target');
+ if(!btn||!dest.options[1])return 'missing services';
+ dest.selectedIndex=1; const id=dest.value;
+ btn.click();
+ await wait(()=>srcEl.value!==before);
+ const image=()=>zoomer.querySelector('g[data-part-id="'+id+'"] image');
+ const face=()=>image()?.closest('[data-face="top-content"]')?.transform.baseVal.consolidate()?.matrix;
+ const original=image()?.href.baseVal,source=srcEl.value;
+ const matrix=face();
+ const projected=matrix&&Math.abs(matrix.a-0.866)<0.0001&&matrix.b===0.5&&matrix.c===-matrix.a&&matrix.d===0.5;
+ await setView('top');
+ const plan=isTopView()&&image()?.href.baseVal===original&&!face()&&srcEl.value===source;
+ await setView('iso');
+ const restored=!isTopView()&&image()?.href.baseVal===original&&face()?.a===matrix?.a&&srcEl.value===source;
+ const changed=srcEl.value.includes('cloud://aws@1/sqs')&&srcEl.value.includes('serviceAssets');
+ by('services-close').click();
+ if(srcEl.value!==before)undo();
+ await wait(()=>srcEl.value===before);
+ return changed&&projected&&plan&&restored&&srcEl.value===before||JSON.stringify([changed,projected,plan,restored,id,by('services-status').textContent]);
+})()
+"""))
+
+check("cloud-component-preview-insert-undo", ev("""
+(async()=>{
+ const source=srcEl.value, file=document.getElementById('component-file');
+ const wait=async f=>{for(let i=0;i<80&&!f();i++)await new Promise(r=>setTimeout(r,40));};
+ const group={id:'west',shape:'group',parts:[{id:'primary',shape:'rectangle'},{id:'standby',shape:'rectangle',offset:{wx:260}}]};
+ const component={version:1,group,connections:[{from:'primary',to:'standby'}]};
+ const data=new DataTransfer();
+ data.items.add(new File([JSON.stringify(component)],'west.component.json',{type:'application/json'}));
+ file.files=data.files;
+ file.dispatchEvent(new Event('change'));
+ const preview=()=>document.querySelector('dialog[open] img[src^="blob:"]');
+ await wait(preview);
+ if(!preview()||srcEl.value!==source)return 'missing or premature preview';
+ preview().parentNode.querySelector('button').click();
+ await wait(()=>srcEl.value!==source);
+ const first=srcEl.value;
+ const ok=first.includes('standby-1')&&!!zoomer.querySelector('g[data-part-id="primary-1"]');
+ const by=id=>document.getElementById(id);
+ if(!ok||by('group-clipboard').hidden)return 'no component';
+ by('component-label').value='East coast';
+ const insert=by('reuse-component').onclick();
+ await wait(preview);
+ if(!preview()||srcEl.value!==first)return 'missing second preview';
+ preview().parentNode.querySelector('[data-action=confirm]').click();
+ await insert;
+ if(!srcEl.value.includes('East coast')||!srcEl.value.includes('standby-2'))return 'missing named copy';
+ by('clear-component').click();
+ if(!by('group-clipboard').hidden)return 'clear group failed';
+ undo();await new Promise(r=>setTimeout(r,650));
+ if(srcEl.value!==first)return 'first copy changed';
+ if(srcEl.value!==source)undo();
+ await new Promise(r=>setTimeout(r,650));
+ return ok&&srcEl.value===source;
+})()
+"""))
+
+check("clone-cancel-confirm-undo", ev("""
+(async()=>{
+ const id=baseId(zoomer.querySelector('g[data-part-id]')),original=srcEl.value;
+ for(const action of ['cancel','confirm']){
+   const pending=opCommit('clone',{kind:'node',key:id});
+   const dialog=()=>document.querySelector('.group-preview[open]');
+   for(let i=0;i<100&&!dialog();i++)await new Promise(r=>setTimeout(r,30));
+   if(!dialog()||!dialog().textContent.includes(id+'-copy')||srcEl.value!==original)return 'missing or premature clone preview';
+   dialog().querySelector('[data-action="'+action+'"]').click();
+   await pending;
+   if(action==='cancel'&&srcEl.value!==original)return 'cancelled edit changed source';
+ }
+ const changed=srcEl.value;
+ undo();await new Promise(r=>setTimeout(r,600));
+ const undid=srcEl.value===original;
+ redo();await new Promise(r=>setTimeout(r,600));
+ const redid=srcEl.value===changed;
+ undo();await new Promise(r=>setTimeout(r,600));
+ return changed.includes(id+'-copy')&&undid&&redid&&srcEl.value===original;
+})()
+"""))
+
 # ── delete / duplicate ops ─────────────────────────────────────────────────
 check("duplicate-node", ev("""
 (async()=>{const id=document.querySelector('g[data-part-id]').getAttribute('data-part-id');
@@ -701,6 +789,411 @@ check("d2-appearance-reopen", ev("srcEl.value.startsWith('# isotopo-node-appeara
 d2_server.terminate()
 
 project_server.terminate()
+
+# A real project handoff. Use a disposable project because Studio autosaves.
+from pathlib import Path
+import cloud_replay
+cloud_root = Path(workspace.name) / "cloud"
+cloud_root.mkdir()
+cloud_project = cloud_root / "studio.isotopo.json"
+shutil.copyfile("docs/assets/aws-agent/before.isotopo.json", cloud_project)
+cloud_port = unused_port()
+cloud_server = launch([BIN, "serve", cloud_project],
+    env={**os.environ, "ISOTOPO_PORT":str(cloud_port)},
+    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+for attempt in range(100):
+    try:
+        urllib.request.urlopen(f"http://localhost:{cloud_port}/api/ping", timeout=1).close()
+        break
+    except OSError:
+        time.sleep(.1)
+else:
+    raise RuntimeError("AWS Studio did not start")
+cdp("Page.navigate", {"url":f"http://localhost:{cloud_port}/"})
+for attempt in range(100):
+    if ev("typeof DESIGN_MODE!=='undefined'&&DESIGN_MODE&&window.interactionModel?.length===6") is True:
+        break
+    time.sleep(.1)
+check("cloud-ports-preserve-and-adjust", ev("""
+(async()=>{
+ const source=srcEl.value, pause=()=>new Promise(r=>setTimeout(r,600));
+ await openDetail({kind:'edge',key:0});
+ const select=()=>detailFields.querySelector('[data-end="from"] select');
+ if(select()?.value!=='port-right')return 'missing custom port controls';
+ const color=detailFields.querySelector('input[data-key="stroke.color"]');
+ if(!color)return 'no color field';
+ color.value='#123456';
+ await applyDetail();
+ const unchanged=srcEl.value.includes('client.port-right')&&srcEl.value.includes('alb.port-left')&&srcEl.value.includes('#123456');
+ await openDetail({kind:'edge',key:0});
+ detailFields.querySelector('[data-end="from"] input').value='24';
+ await applyDetail();
+ const changed=srcEl.value.includes('client.port-right-24');
+ await setView('top');
+ await openDetail({kind:'edge',key:0});
+ const readBack=detailFields.querySelector('[data-end="from"] input').value==='24';
+ select().value='';select().dispatchEvent(new Event('change'));
+ await applyDetail();
+ const automatic=!srcEl.value.includes('client.port-right')&&srcEl.value.includes('alb.port-left');
+ await setView('iso');
+ for(let i=0;i<3&&srcEl.value!==source;i++){undo();await pause();}
+ return unchanged&&changed&&automatic&&readBack&&srcEl.value===source||JSON.stringify({unchanged,changed,readBack,automatic,restored:srcEl.value===source});
+})()
+"""))
+
+check("cloud-scope-preset-hide-undo", ev("""
+(async()=>{
+ const by=id=>document.getElementById(id),source=srcEl.value,count=zoomer.querySelectorAll('path[data-connector]').length;
+ const wait=async f=>{for(let i=0;i<80&&!f();i++)await new Promise(r=>setTimeout(r,40));};
+ by('services-toggle').click();by('service-groups').open=true;
+ const preset=by('group-preset');
+ await wait(()=>[...preset.options].some(o=>o.value==='aws@1/VPC'));
+ preset.value='aws@1/VPC';preset.dispatchEvent(new Event('change'));
+ const offered=by('group-label').value==='VPC';
+ by('group-label').value='Payment perimeter';by('group-id').value='pay';
+ setSelection(['api','worker']);
+ by('scope-add').click();
+ const hide=()=>by('scope-layers').querySelector('[data-scope-id="pay"] [data-action="hide"]');
+ await wait(hide);
+ const marked=zoomer.querySelectorAll('[data-scope-member]').length===2&&zoomer.querySelectorAll('path[data-connector]').length===count;
+ if(hide())hide().click();
+ await wait(()=>!!by('scope-layers').querySelector('[data-action="show"]'));
+ const hidden=!zoomer.querySelector('[data-scope-member]')&&srcEl.value.includes('Payment perimeter');
+ by('services-close').click();setSelection([]);
+ for(let i=0;i<2&&srcEl.value!==source;i++){undo();await new Promise(r=>setTimeout(r,600));}
+ return offered&&marked&&hidden&&srcEl.value===source||JSON.stringify({offered,marked,hidden,restored:srcEl.value===source,status:by('services-status').textContent});
+})()
+"""))
+
+check("cloud-studio-save", ev("""
+(async()=>{
+ srcEl.value=srcEl.value.replace('label: "API / ECS"','label: Orders');
+ srcEl.dispatchEvent(new Event('input'));
+ clearTimeout(timer);await rerender();
+ while(syncing)await new Promise(r=>setTimeout(r,20));
+ await overwriteFile();return designIsCurrent()&&!dirty;
+})()
+"""))
+cloud_server.terminate()
+cloud_replay.replay(BIN, cloud_project)
+check("cloud-mcp-queue-rename-reopen", True)
+
+def open_cloud_project(name, expected, *, reopen=False, blank=False):
+    path = cloud_root / (name + ".isotopo.json")
+    if blank or expected is None:
+        path = cloud_root / (name + ".yaml")
+    elif not reopen:
+        shutil.copyfile(Path("docs/assets/cloud") / path.name, path)
+    port = unused_port()
+    args = [BIN, "studio", "--blank", path] if blank else [BIN, "serve", path]
+    server = launch(args, env={**os.environ, "ISOTOPO_PORT":str(port), "ISOTOPO_PACKS":str(cloud_root / "packs")},
+                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    base = f"http://localhost:{port}"
+    for _ in range(100):
+        try:
+            urllib.request.urlopen(base + "/api/ping", timeout=1).close()
+            break
+        except OSError:
+            time.sleep(.1)
+    else:
+        raise RuntimeError(name + " did not start")
+    cdp("Page.navigate", {"url":base + "/"})
+    ready = "serverOK&&!!document.querySelector('[data-empty-scene]')" if blank else f"DESIGN_MODE&&!!document.querySelector('[data-part-id={expected}]')"
+    if not blank and expected is None:
+        ready = "!DESIGN_MODE"
+    for _ in range(100):
+        if ev(f"location.origin==='{base}'&&typeof DESIGN_MODE!=='undefined'&&typeof serverOK!=='undefined'&&serverOK&&{ready}") is True:
+            return server, path
+        time.sleep(.1)
+    raise RuntimeError(name + " did not open")
+
+azure, azure_file = open_cloud_project("azure-recovery", "backup")
+check("cloud-azure-resize-order", ev("""
+(async()=>{
+ const by=id=>document.getElementById(id), original=srcEl.value;
+ const arrange=async action=>{
+   setSelection(['recovery']);
+   const sel=by('arrangement');
+   sel.value=action;sel.dispatchEvent(new Event('change'));
+   by('group-scale').value=125;
+   await by('arrange-apply').onclick();
+ };
+ const restore=async()=>{if(srcEl.value!==original){undo();await new Promise(r=>setTimeout(r,650));}};
+ by('services-toggle').click();by('service-groups').open=true;
+ // Let an unchanged preview finish before the scale response.
+ // It must not supersede an edit submitted for the same revision.
+ const fetchBefore=window.fetch;
+ let signal,release;
+ const started=new Promise(resolve=>signal=resolve);
+ const resume=new Promise(resolve=>release=resolve);
+ window.fetch=async(...args)=>{
+   if(String(args[0]).startsWith('/api/op?op=arrange')){signal();await resume;}
+   return fetchBefore(...args);
+ };
+ const scaling=arrange('scale');
+ try{
+   await Promise.race([started,scaling]);
+   await rerender();
+ }finally{release();window.fetch=fetchBefore;}
+ await scaling;
+ const scaled=srcEl.value.includes('206.25')&&srcEl.value.includes('replica.port-back');
+ await restore();
+ await arrange('lower');
+ const moved=srcEl.value.indexOf('id: recovery')<srcEl.value.indexOf('id: primary');
+ await restore();
+ by('services-close').click();setSelection([]);
+ return scaled&&moved&&original===srcEl.value||JSON.stringify({scaled,moved,restored:original===srcEl.value});
+})()
+"""))
+check("cloud-azure-clone-save", ev("""
+(async()=>{
+ const original=srcEl.value, delay=ms=>new Promise(r=>setTimeout(r,ms));
+ const pending=opCommit('clone',{kind:'node',key:'recovery'});
+ const preview=()=>document.querySelector('.group-preview[open]');
+ for(let i=0;i<100&&!preview();i++)await delay(40);
+ if(!preview())return 'no preview';
+ const text=preview().textContent;
+ const listed=['tm.port-right-76','backup.port-left','db.port-front','replica.port-back','recovery-copy',' x ',' y '].every(v=>text.includes(v));
+ const boxes=preview().querySelectorAll('input[type=checkbox]');
+ if(boxes.length!==2||Array.from(boxes).some(x=>x.checked))return 'external defaults';
+ const choose=preview().querySelector('input[value="4"]');
+ const accept=preview().querySelector('[data-action=confirm]');
+ choose.click();
+ if(!accept.disabled)return 'can commit pending preview';
+ choose.click();choose.click(); // Only the newest response may enable confirmation.
+ for(let i=0;i<120&&accept.disabled;i++)await delay(40);
+ if(accept.disabled||!preview().querySelector('pre').textContent.includes('db.port-front → replica-copy.port-back'))return preview().textContent;
+ const unchanged=original===srcEl.value;
+ await preview().querySelector('img').decode();
+ preview().querySelector('[data-action=confirm]').click();
+ await pending;
+ const changed=srcEl.value;
+ // History changes the source synchronously. The matching render and
+ // autosave can still be in flight when the next action starts.
+ const settled=async copied=>{
+   for(let i=0;i<150;i++){
+     const visible=!!zoomer.querySelector('[data-part-id="backup-copy"]');
+     if(visible===copied&&designIsCurrent()&&!syncing)return true;
+     await delay(40);
+   }
+   return false;
+ };
+ undo();
+ const restored=await settled(false)&&srcEl.value===original;
+ redo();
+ if(!await settled(true))return 'redo never restored the copied region';
+ await overwriteFile();
+ for(let i=0;i<150&&syncing;i++)await delay(40);
+ return unchanged&&listed&&ORIGINAL===changed&&changed.includes('backup-copy')&&changed.includes('replica-copy.port-back')&&restored&&changed===srcEl.value&&!dirty||JSON.stringify({text,unchanged,restored,dirty});
+})()
+"""))
+azure.terminate()
+check("cloud-azure-clone-disk", "backup-copy" in json.loads(azure_file.read_text())["source"])
+# Start a new process to avoid reusing either the server session or a local draft.
+
+azure, _ = open_cloud_project("azure-recovery", "backup-copy", reopen=True)
+check("cloud-azure-clone-reopen", ev("""
+(async()=>{
+ const mark=id=>zoomer.querySelector('[data-part-id="'+id+'"] image');
+ const same=()=>['backup','replica'].every(id=>mark(id)&&mark(id).href.baseVal===mark(id+'-copy')?.href.baseVal);
+ const linked=()=>zoomer.querySelectorAll('path[data-connector]').length===7&&
+    !!zoomer.querySelector('path[data-from="db"][data-to="replica-copy"]')&&
+    !zoomer.querySelector('path[data-from="tm"][data-to="backup-copy"]');
+ const ok=same()&&linked();
+ await setView('top');
+ return ok&&linked()&&same()&&zoomer.querySelectorAll('image[data-service-icon=plan]').length===7;
+})()
+"""))
+azure.terminate()
+gcp, _ = open_cloud_project("gcp-pipeline", "topic")
+check("cloud-gcp-offline-projection", ev("""
+(async()=>{
+ const marks=()=>['run','topic','pipe','bq','raw'].map(id=>zoomer.querySelector('[data-part-id="'+id+'"] image'));
+ const face=()=>marks().every(m=>m?.closest('[data-face=top-content]')?.transform.baseVal.consolidate()?.matrix.b===0.5);
+ const icons=marks().map(m=>m?.href.baseVal);
+ const start=face()&&icons.every(h=>h?.startsWith('data:image/'));
+ await setView('top');
+ const same=marks().every((m,i)=>m?.href.baseVal===icons[i]&&!m.closest('[data-face=top-content]'));
+ await setView('iso');
+ return start&&same&&face();
+})()
+"""))
+check("cloud-template-project-merge", ev("""
+(async()=>{
+ const by=id=>document.getElementById(id),delay=ms=>new Promise(r=>setTimeout(r,ms));
+ await setView('top');
+ const src=srcEl.value,positions=JSON.parse(stateKey()).positions;
+ by('services-toggle').click();by('browse-templates').click();
+ const btn=()=>document.querySelector('[data-template="azure-recovery"]');
+ for(let i=0;i<80&&!btn();i++)await delay(40);
+ if(!btn())return 'no templates';
+ btn().click();
+ for(let i=0;i<120&&by('template-apply').disabled;i++)await delay(40);
+ if(by('template-apply').disabled)return by('template-status').textContent;
+ if(srcEl.value!==src)return 'preview mutated source';
+ by('template-apply').click();await delay(80);
+ const ok=designIsCurrent()&&zoomer.querySelectorAll('[data-service-icon=plan]').length===10&&
+   Object.entries(positions).every(([k,v])=>JSON.stringify(layoutState.positions[k])===JSON.stringify(v));
+ undo();
+ for(let i=0;i<100&&!designIsCurrent();i++)await delay(40);
+ return (ok&&designIsCurrent()&&srcEl.value===src&&zoomer.querySelectorAll('[data-service-icon=plan]').length===5)||'project history drift';
+})()
+"""))
+gcp.terminate()
+
+blank, blank_file = open_cloud_project("blank", None, blank=True)
+check("cloud-template-search-preview-undo", ev("""
+(async()=>{
+ const by=id=>document.getElementById(id),delay=ms=>new Promise(r=>setTimeout(r,ms));
+ const wait=async f=>{for(let i=0;i<90&&!f();i++)await delay(40);};
+ const initial=srcEl.value,dialog=by('template-library'),apply=by('template-apply'),query=by('template-query');
+ const find=term=>{query.value=term;query.dispatchEvent(new Event('input'));};
+ const open=async()=>{by('browse-templates').click();await wait(()=>by('template-list').children.length>=15);};
+ const cancel=async()=>{
+   const closed=new Promise(resolve=>dialog.addEventListener('close',resolve,{once:true}));
+   by('template-cancel').click();
+   await closed;
+ };
+ const originalLang=UILANG;
+ if(UILANG!=='zh')toggleLang();
+ await open();
+ const chineseUI=by('template-title').textContent==='云架构模板';
+ const englishTitles=Array.from(by('template-list').children).every(b=>/^[A-Za-z]/.test(b.textContent)&&!/[一-鿿]/.test(b.textContent));
+ find('阿里云');await wait(()=>!apply.disabled);
+ const preview=by('template-image');
+ const correct=chineseUI&&englishTitles&&preview.alt==='Alibaba Cloud · Two zones'&&!apply.disabled;
+ await cancel();
+ if(UILANG!==originalLang)toggleLang();
+ if(!correct||srcEl.value!==initial)return 'template language or search changed';
+ await open();
+ if(!dialog.open||by('template-list').children.length<15)return 'no gallery';
+ find('no-unrelated-match');
+ if(!apply.disabled||by('template-list').children.length)return 'stale choice';
+ find('Azure');find('AWS dual');
+ await wait(()=>!apply.disabled);
+ if(apply.disabled||!by('template-info').textContent.includes('aws-dual-az'))return 'wrong selection '+by('template-status').textContent;
+ by('template-zoom').click();
+ if(!by('template-image').naturalWidth||by('template-zoom').getAttribute('aria-pressed')!=='true')return 'preview zoom';
+ await cancel();
+ if(srcEl.value!==initial||currentSVG())return 'cancel changed canvas';
+ await open();find('双可用区 aws');await wait(()=>!apply.disabled);
+ const changed=initial+'# later';
+ srcEl.value=changed;apply.click();
+ if(!apply.disabled||srcEl.value!==changed)return 'overwrote newer source';
+ srcEl.value=initial;find('aws dual');await wait(()=>!apply.disabled);
+ apply.click();await delay(120);
+ const placed=srcEl.value;
+ if(!placed.includes('web_a')||!placed.includes('web_b')||!placed.includes('serviceAssets')||zoomer.querySelectorAll('image').length!==7)return 'incomplete insertion';
+ undo();await wait(()=>!!zoomer.querySelector('[data-empty-scene]'));
+ if(srcEl.value!==initial||currentSVG())return 'undo';
+ redo();await wait(()=>!!zoomer.querySelector('[data-part-id=web_a]'));
+ if(srcEl.value!==placed)return 'redo';
+ undo();await wait(()=>!!zoomer.querySelector('[data-empty-scene]'));
+ if(by('services').hidden)by('services-toggle').click();
+ return srcEl.value===initial;
+})()
+"""))
+check("cloud-blank-drag-place-undo", ev("""
+(async()=>{
+ const by=id=>document.getElementById(id), delay=ms=>new Promise(r=>setTimeout(r,ms));
+ const wait=async f=>{for(let i=0;i<60&&!f();i++)await delay(40);};
+ const list=by('service-list'),provider=by('services-provider'),q=by('services-query'),status=by('services-status');
+ await wait(()=>provider.options.length>1);
+ const initial=srcEl.value;
+ if(currentSVG()||by('services').hidden||provider.options.length<8)return 'empty canvas or filters missing '+status.textContent;
+ provider.value='aws@1';provider.dispatchEvent(new Event('input'));
+ q.value='sqs';q.dispatchEvent(new Event('input'));
+ await wait(()=>list.textContent.includes('Amazon SQS'));
+ const target=by('viewport'),rect=target.getBoundingClientRect();
+ const x=Math.round(rect.left+.69*rect.width),y=Math.round(rect.top+.5*rect.height);
+ const drop=btn=>{
+   const dataTransfer=new DataTransfer();
+   btn.dispatchEvent(new DragEvent('dragstart',{dataTransfer,bubbles:true}));
+   target.dispatchEvent(new DragEvent('drop',{dataTransfer,clientX:x,clientY:y,bubbles:true,cancelable:true}));
+ };
+ drop(list.querySelector('button'));
+ await wait(()=>srcEl.value!==initial);
+ const tile=window.interactionModel?.find(t=>t.id==='sqs');
+ if(!tile)return 'missing tile '+status.textContent;
+ const pos=worldToSvgUser(tile.x+82.5,tile.y+68,26);
+ const p=new DOMPoint(...pos).matrixTransform(zoomer.querySelector('svg').getScreenCTM());
+ const distance=Math.hypot(p.x-x,p.y-y);
+ if(distance>1||!Number.isFinite(distance))return JSON.stringify({distance,tile,pos,x,y,px:p.x,py:p.y});
+ const placed=srcEl.value;
+ undo();await wait(()=>!!zoomer.querySelector('[data-empty-scene]'));
+ if(srcEl.value!==initial||window.interactionModel?.length||currentSVG())return 'undo left stale geometry';
+ redo();await wait(()=>!!zoomer.querySelector('[data-part-id=sqs]'));
+ if(srcEl.value!==placed)return 'redo changed source';
+ await setView('top');
+ if(!zoomer.querySelector('[data-service-icon=plan]'))return 'missing top icon';
+ by('recent-services').querySelector('button').click();
+ await wait(()=>srcEl.value!==placed);
+ if(!srcEl.value.includes('id: sqs-2'))return 'recent '+status.textContent;
+ await setView('iso');
+ if(!await commitConnection('sqs','','sqs-2',''))return 'failed to connect services';
+ await openDetail({kind:'edge',key:0});
+ const arrow=by('detailFields').querySelector('[data-key=arrow] [data-val=triangle]');
+ if(!arrow)return 'no arrow control';
+ arrow.click();await applyDetail();
+ await wait(()=>srcEl.value.includes('arrow: triangle'));
+ if(!srcEl.value.includes('arrow: triangle'))return 'missing arrow';
+ await setView('top');
+ await overwriteFile();
+ return !dirty&&zoomer.querySelectorAll('[data-service-icon=plan]').length===2&&zoomer.querySelectorAll('path[data-connector]').length===1;
+})()
+"""))
+blank.terminate()
+check("cloud-blank-disk", "id: sqs-2" in blank_file.read_text())
+
+# Raw YAML can arrive without a provider pack. Test the local ZIP
+# preview, version match and re-render without ever touching the user's packs.
+import base64
+import io
+import zipfile
+missing_source = """canvas:
+  iconMode: face
+nodes:
+  scene:
+    shape: composite
+    parts:
+      - {id: relay, shape: rectangle, icon: 'cloud://orbit@1/relay'}
+"""
+missing_file = cloud_root / "missing.yaml"
+missing_file.write_text(missing_source)
+buf = io.BytesIO()
+with zipfile.ZipFile(buf, "w") as z:
+    z.writestr("manifest.yaml", """namespace: orbit
+version: "1"
+source: test
+license: test
+portable: true
+services:
+  - {id: relay, name: Relay, category: networking, icon: mark.svg}
+""")
+    z.writestr("mark.svg", '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#103353"/></svg>')
+missing, _ = open_cloud_project("missing", None, reopen=True)
+check("cloud-repair-missing-pack", ev("""
+(async()=>{
+ const by=id=>document.getElementById(id),audit=by('service-audit-result');
+ const wait=async f=>{for(let i=0;i<70&&!f();i++)await new Promise(r=>setTimeout(r,40));};
+ await wait(()=>audit.textContent.includes('orbit@1'));
+ if(!by('service-audit').open||by('save-audit').hidden||!audit.textContent.includes('orbit@1'))return 'no audit '+audit.textContent;
+ const blob=Uint8Array.from(atob('PACK'),c=>c.charCodeAt(0));
+ const data=new DataTransfer(),file=by('pack-file'),source=srcEl.value;
+ data.items.add(new File([blob],'orbit.zip',{type:'application/zip'}));
+ const old=window.confirm;
+ let preview='';
+ window.confirm=message=>{preview=message;return message.includes('orbit@1');};
+ try{
+   file.files=data.files;
+   file.dispatchEvent(new Event('change'));
+   await wait(()=>zoomer.querySelector('[data-part-id=relay] image')&&!audit.textContent.includes('orbit@1')&&by('services-provider').value==='orbit@1');
+   return preview.includes('orbit@1')&&!!zoomer.querySelector('[data-part-id=relay] image')&&!audit.textContent.includes('orbit@1')&&srcEl.value===source&&by('services-provider').value==='orbit@1'||JSON.stringify({preview,audit:audit.textContent,status:by('services-status').textContent});
+ }finally{window.confirm=old;}
+})()
+""".replace("PACK", base64.b64encode(buf.getvalue()).decode("ascii"))))
+missing.terminate()
+check("cloud-pack-recovery-no-rewrite", missing_file.read_text() == missing_source)
 
 ws.close(); proc.terminate()
 

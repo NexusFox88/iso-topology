@@ -34,6 +34,10 @@ type IsoRouter struct {
 }
 
 func NewIsoRouter(conns []*model.Connector, infos []scene.PartInfo, sceneParts []*model.CompositePart) *IsoRouter {
+	return NewIsoRouterForCanvas(conns, infos, sceneParts, nil)
+}
+
+func NewIsoRouterForCanvas(conns []*model.Connector, infos []scene.PartInfo, sceneParts []*model.CompositePart, canvas *model.Canvas) *IsoRouter {
 	tx, ty := scene.PartsScreenOrigin(infos)
 
 	byID := map[string]scene.PartInfo{}
@@ -109,7 +113,10 @@ func NewIsoRouter(conns []*model.Connector, infos []scene.PartInfo, sceneParts [
 		}
 	}
 
-	ar := &AnchorResolver{ByID: byID, Tx: tx, Ty: ty, ParentOf: parentOf}
+	ar := &AnchorResolver{
+		ByID: byID, Tx: tx, Ty: ty, ParentOf: parentOf,
+		servicePorts: canvas != nil && canvas.IconMode != "",
+	}
 
 	// v1.6.2 fan-out: count how many orthogonal connectors share each
 	// (partID, side) so the per-connector pass can stagger their stubs
@@ -135,6 +142,11 @@ func NewIsoRouter(conns []*model.Connector, infos []scene.PartInfo, sceneParts [
 		// want a group-to-group relation can name those groups explicitly.
 		effFrom[i] = ar.Auto(c.From, c.To)
 		effTo[i] = ar.Auto(c.To, c.From)
+	}
+	if ar.servicePorts && canvas.Routing != "negotiated" {
+		ar.separateServiceSides(conns, effFrom, effTo)
+	}
+	for i, c := range conns {
 		if c.Routing != "orthogonal" && c.Routing != "orthogonal2" {
 			continue
 		}

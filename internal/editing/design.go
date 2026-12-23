@@ -397,6 +397,15 @@ func DesignSceneForEdit(doc *model.Document, opts DesignOptions, evaluate func(*
 	best.state.Purpose, best.state.DisplayWidth = purpose, width
 	best.state.Presentation = best.presentation
 	layout.PreserveLayoutLocks(&best.state, opts.Previous)
+	if cv := best.doc.Canvas; cv != nil && cv.IconMode != "" {
+		filtered := best.report.Defects[:0]
+		for _, issue := range best.report.Defects {
+			if issue.Kind != "service-readability" {
+				filtered = append(filtered, issue)
+			}
+		}
+		best.report.Defects = append(filtered, diagnostics.ServiceDisplayDefect(best.report.Display, cv.Projection)...)
+	}
 	best.scene.Model = render.BuildInteractionModel(best.doc)
 	profile := "technical-v1"
 	if doc.Theme != nil {
@@ -610,14 +619,25 @@ func (r DesignResult) Preview(projection string) render.SceneResult {
 	if r.document == nil || projection == "" {
 		return r.Scene
 	}
+	return render.RenderSceneWithInteraction(DesignViewDocument(r, projection))
+}
+
+// DesignViewDocument keeps the selected layout and its locks. A view override
+// belongs only to this export, never to the project or a subsequent edit.
+func DesignViewDocument(r DesignResult, projection string) *model.Document {
+	if r.document == nil {
+		return nil
+	}
 	doc := scene.CloneDocParts(r.document)
 	cv := model.Canvas{}
 	if doc.Canvas != nil {
 		cv = *doc.Canvas
 	}
-	cv.Projection = projection
+	if projection != "" {
+		cv.Projection = projection
+	}
 	doc.Canvas = &cv
-	return render.RenderSceneWithInteraction(doc)
+	return doc
 }
 
 // Fields reads authored values and the effective presentation of this exact design.

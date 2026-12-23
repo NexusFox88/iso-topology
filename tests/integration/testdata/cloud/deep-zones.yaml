@@ -1,0 +1,63 @@
+canvas:
+  iconMode: face
+  aspectRatio: -1
+  padding: 24
+theme:
+  text: {size: 21}
+nodes:
+  scene:
+    shape: composite
+    parts:
+    - id: org
+      label: 生产组织
+      shape: group
+      offset: {wx: 0, wy: 0}
+      parts:
+      - id: region
+        label: 华东地区
+        shape: group
+        offset: {wx: 60, wy: 60}
+        parts:
+        - id: network
+          label: 订单支付与结算服务专用虚拟网络
+          shape: group
+          offset: {wx: 60, wy: 60}
+          parts:
+          - id: east
+            label: 可用区 A
+            shape: group
+            offset: {wx: 60, wy: 60}
+            parts:
+            - id: subnet_a
+              label: 私有子网
+              shape: group
+              offset: {wx: 60, wy: 60}
+              parts:
+              - id: writer
+                label: 主库
+                shape: rectangle
+                icon: cloud://alibaba@1/rds
+                geom: {w: 150, d: 120, h: 25}
+                offset: {wx: 60, wy: 60, wz: 10}
+                style:
+                  text: {orient: screen, boxBg: '#FFFFFF'}
+          - id: west
+            label: 可用区 B
+            shape: group
+            offset: {wx: 510, wy: 60}
+            parts:
+            - id: subnet_b
+              label: 私有子网
+              shape: group
+              offset: {wx: 60, wy: 60}
+              parts:
+              - id: reader
+                label: 只读库
+                shape: rectangle
+                icon: cloud://alibaba@1/rds
+                geom: {w: 150, d: 120, h: 25}
+                offset: {wx: 60, wy: 60, wz: 10}
+                style:
+                  text: {orient: screen, boxBg: '#FFFFFF'}
+    connectors:
+    - {from: writer.port-right, to: reader.port-left, arrow: triangle, stroke: {dash: dashed}}

@@ -99,6 +99,40 @@ func LumOf(hex string) (float64, bool) {
 	return relativeLuminance(r, g, b), true
 }
 
+// ServiceCaption resolves a detached service label against its own box or
+// the canvas. A transparent export has no known host background, so supply
+// a neutral backing when neither ink nor backing was chosen.
+func ServiceCaption(ink, box, canvas string) (string, string) {
+	if ink != "" {
+		return ink, box
+	}
+	backing := box
+	if backing == "" || backing == "none" || backing == "transparent" {
+		backing = canvas
+	}
+	lum, known := CaptionLuminance(backing)
+	if !known {
+		if box == "" {
+			box = "#FFFFFF"
+		}
+		return "#000000", box
+	}
+	if (lum+.05)/.05 > 1.05/(lum+.05) {
+		return "#000000", box
+	}
+	return "#FFFFFF", box
+}
+
+func CaptionLuminance(value string) (float64, bool) {
+	switch strings.ToLower(strings.TrimSpace(value)) {
+	case "white":
+		return 1, true
+	case "black":
+		return 0, true
+	}
+	return LumOf(value)
+}
+
 // TopFillColors returns EVERY candidate colour the renderer may paint on the
 // top face, in the renderer's own precedence: the v3.3 per-face `faces.top`
 // override (which OUTRANKS palette) first, then palette, then the default box

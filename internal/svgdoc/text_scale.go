@@ -223,3 +223,10 @@ func textMinimumScale(m [4]float64) float64 {
 	}
 	return det / largest
 }
+
+// ApplyLinearTransform composes the linear part of an SVG transform with the
+// parent frame. Translation is irrelevant for checking directions and scale.
+func ApplyLinearTransform(parent [4]float64, transform string) ([4]float64, bool) {
+	m, ok := textTransform(transform)
+	return multiplyTextLinear(parent, m), ok
+}

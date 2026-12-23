@@ -106,6 +106,12 @@ func Validate(doc *model.Document) []model.Issue {
 	if doc.Canvas != nil && doc.Canvas.Routing != "" && doc.Canvas.Routing != "negotiated" {
 		issues = append(issues, model.Issue{Severity: model.SeverityError, Path: "canvas.routing", Message: "routing policy must be negotiated or empty"})
 	}
+	if doc.Canvas != nil {
+		issues = append(issues, scopeIssues(doc.Canvas.Scopes, allIDs)...)
+	}
+	if doc.Canvas != nil && !model.Contains([]string{"", "face", "upright", "floating"}, doc.Canvas.IconMode) {
+		issues = append(issues, model.Issue{Severity: model.SeverityError, Path: "canvas.iconMode", Message: "expected face, upright or floating"})
+	}
 	// Validate canvas.projection
 	if doc.Canvas != nil && doc.Canvas.Projection != "" {
 		valid := []string{"iso", "top"}
@@ -183,6 +189,11 @@ func Validate(doc *model.Document) []model.Issue {
 				issues = append(issues, model.Issue{Severity: model.SeverityError, Path: cPath, Message: "connector must be an object"})
 				continue
 			}
+			if c.Stroke != nil {
+				if _, ok := style.ConnectorDash(c.Stroke.Dash); !ok {
+					issues = append(issues, model.Issue{Severity: model.SeverityWarning, Path: cPath + ".stroke.dash", Message: "invalid connector dash pattern, expected solid, dashed, dotted or non-negative SVG lengths"})
+				}
+			}
 			for _, endpoint := range []struct{ ref, field string }{{c.From, "from"}, {c.To, "to"}} {
 				if routing.IsFixedPortRef(endpoint.ref) {
 					if p := scene.FindPart(doc, model.EdgeEndpointBase(endpoint.ref)); p != nil && !routing.HasPortBody(p.Shape) {
@@ -215,17 +226,24 @@ func Validate(doc *model.Document) []model.Issue {
 					Suggest:  model.NearestID(c.To, allIDs),
 				})
 			}
-			if len(c.Waypoints3D) > 0 {
+			for _, route := range []struct {
+				key    string
+				points []model.WorldPoint
+			}{{"waypoints3d", c.Waypoints3D}, {"planWaypoints", c.PlanWaypoints}} {
+				if len(route.points) == 0 {
+					continue
+				}
+				path := cPath + "." + route.key
 				if c.Routing != "orthogonal" && c.Routing != "orthogonal2" {
-					issues = append(issues, model.Issue{Severity: model.SeverityWarning, Path: cPath + ".waypoints3d", Message: "waypoints3d is inactive outside orthogonal/orthogonal2 routing; remove it to discard the saved route"})
+					issues = append(issues, model.Issue{Severity: model.SeverityWarning, Path: path, Message: route.key + " is inactive outside orthogonal/orthogonal2 routing; remove it to discard the saved route"})
 				}
-				if len(c.Waypoints3D) > 512 {
-					issues = append(issues, model.Issue{Severity: model.SeverityError, Path: cPath + ".waypoints3d", Message: "waypoints3d exceeds 512 corners"})
+				if len(route.points) > 512 {
+					issues = append(issues, model.Issue{Severity: model.SeverityError, Path: path, Message: route.key + " exceeds 512 corners"})
 				}
-				for j, p := range c.Waypoints3D {
+				for j, p := range route.points {
 					for _, v := range []float64{p.WX, p.WY, p.WZ} {
 						if math.IsNaN(v) || math.IsInf(v, 0) || math.Abs(v) > model.MaxGeomDim {
-							issues = append(issues, model.Issue{Severity: model.SeverityError, Path: fmt.Sprintf("%s.waypoints3d[%d]", cPath, j), Message: "waypoint coordinate must be finite and within geometry bounds"})
+							issues = append(issues, model.Issue{Severity: model.SeverityError, Path: fmt.Sprintf("%s[%d]", path, j), Message: "waypoint coordinate must be finite and within geometry bounds"})
 							break
 						}
 					}

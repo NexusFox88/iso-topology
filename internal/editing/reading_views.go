@@ -156,6 +156,23 @@ func BuildReadingBundle(doc *model.Document, width float64, evaluate func(*model
 			return out
 		}
 		view.Scene().Parts = prune(view.Scene().Parts)
+		if view.Canvas != nil && len(view.Canvas.Scopes) > 0 {
+			cv := *view.Canvas
+			cv.Scopes = nil
+			for _, s := range view.Canvas.Scopes {
+				members := []string{}
+				for _, id := range s.Members {
+					if selected[id] {
+						members = append(members, id)
+					}
+				}
+				if len(members) > 0 {
+					s.Members = members
+					cv.Scopes = append(cv.Scopes, s)
+				}
+			}
+			view.Canvas = &cv
+		}
 		var edges []int
 		connectors := []*model.Connector{}
 		for i, c := range root.Connectors {
@@ -169,6 +186,23 @@ func BuildReadingBundle(doc *model.Document, width float64, evaluate func(*model
 		result, e := DesignScene(view, DesignOptions{Width: width}, evaluate)
 		if e != nil {
 			return fmt.Errorf("reading view: %w", e)
+		}
+		if !readingViewAcceptable(result, width) && view.Canvas != nil && view.Canvas.IconMode != "" {
+			// Presentation-only detail. Never rewrite project coordinates or
+			// translate fixed world waypoints into an unrelated layout.
+			// Keep the source rows first. Reflowing two zones side by side
+			// can send a vertical replication link through the second title.
+			for _, reflow := range []string{"", "row", "column"} {
+				detail := serviceReadingView(view, reflow, width)
+				if detail == nil {
+					break
+				}
+				candidate, err := DesignScene(detail, DesignOptions{Width: width}, evaluate)
+				if err == nil && readingViewAcceptable(candidate, width) {
+					result = candidate
+					break
+				}
+			}
 		}
 		if !readingViewAcceptable(result, width) {
 			return nil
@@ -258,13 +292,46 @@ func BuildReadingBundle(doc *model.Document, width float64, evaluate func(*model
 	return bundle, nil
 }
 
+const maxReadingHeight = 1440
+
+func serviceReadingView(view *model.Document, reflow string, width float64) *model.Document {
+	for _, c := range view.Scene().Connectors {
+		if len(c.Waypoints) > 0 || len(c.Waypoints3D)+len(c.PlanWaypoints) > 0 || c.Bend != nil {
+			return nil
+		}
+	}
+	result := scene.CloneDocParts(view)
+	cv := *view.Canvas
+	cv.Projection = "top"
+	// Preserve vertical links on wide displays. Extend the viewBox
+	// horizontally when fitting its width would create a too-tall detail.
+	// One percent headroom accounts for integer SVG dimensions.
+	cv.AspectRatio = width / (maxReadingHeight * 0.99)
+	cv.Padding = 12
+	result.Canvas = &cv
+	if reflow == "" {
+		return result
+	}
+	gap, pad := 1.5, 1.35
+	rule := func() *model.Layout { return &model.Layout{Mode: reflow, Gap: &gap, Padding: &pad} }
+	result.Scene().Layout = rule()
+	scene.WalkParts(result, func(p *model.CompositePart) {
+		p.Offset, p.Position, p.Place = nil, nil, nil
+		if len(p.Parts) > 0 {
+			p.Geom = nil
+			p.Layout = rule()
+		}
+	})
+	return result
+}
+
 func readingViewAcceptable(r DesignResult, width float64) bool {
 	display := r.Report.Display
-	if len(r.Scene.Errors) > 0 || display == nil || len(display.Targets) == 0 || display.UnmeasuredText > 0 || display.Targets[0].MinimumEmPX < 12 || display.SVGHeight*width/display.SVGWidth > 1440 {
+	if len(r.Scene.Errors) > 0 || display == nil || len(display.Targets) == 0 || display.UnmeasuredText > 0 || display.Targets[0].MinimumEmPX < 12 || display.SVGHeight*width/display.SVGWidth > maxReadingHeight {
 		return false
 	}
 	for _, defect := range r.Report.Defects {
-		if strings.Contains(defect.Kind, "unresolved") {
+		if strings.Contains(defect.Kind, "unresolved") || strings.HasPrefix(defect.Kind, "service-") || defect.Kind == "plan-label-fit" || defect.Kind == "plan-label-placement" {
 			return false
 		}
 	}

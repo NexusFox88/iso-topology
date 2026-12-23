@@ -1,0 +1,169 @@
+---
+title: "Edit a cloud diagram across two zones"
+sidebarTitle: "Cloud projects"
+description: "Open a dual-zone AWS project, adjust the load balancer ports, then check the same services in a top view. Includes 15 offline projects."
+---
+
+Which instances scale together? In this deployment, **Web A** and **Web B** share a scaling policy. The blue-green outlines show that relationship across the two private subnets. The dashed purple arrow traces database replication.
+
+![One load balancer feeds two web servers. Each API writes to the primary database.](/assets/cloud/aws-dual-az.png)
+
+[Open the SVG](/assets/cloud/aws-dual-az.svg) · [Download the project](/assets/cloud/aws-dual-az.isotopo.json) · [中文](/zh/guides/cloud-services)
+
+## Move one connection
+
+Run `isotopo cloud template` to check for the cloud commands. If your installed binary lacks them, build the CLI from a checkout containing `internal/provider/templates` with `go install ./cmd/isotopo`. See [installation](/getting-started/01-install) for PATH setup.
+
+```sh
+isotopo cloud template aws-dual-az > zones.yaml
+isotopo design --width 960 --reading-views zones.yaml review
+isotopo studio review/project.isotopo.json
+```
+
+In Studio, double-click the line from the load balancer to Web A. Set **Source port** to **Right**, change 24 to 15 and apply. Check that `alb.port-right-24` became `alb.port-right-15` in the source. The line to Web A now starts nearer the back corner. Leave the line to Web B at 76. A number from 1 to 99 gives the percentage along the side, measured along increasing local depth for left/right and increasing width for front/back. Omit the number for the midpoint. Use just `alb` for an automatic endpoint.
+
+Open **Cloud services → Groups and scopes**. Hide the scaling pool. Both instances stay in their subnets. Show the pool again. To give the same instances a second outline for operations, Shift-click Web A and Web B, enter `ops` and a label, then choose **Outline selection**. Use the arrows to change the order of the outlines.
+
+## Insert another deployment on the same canvas
+
+Open **Cloud services → Browse cloud templates** and search for `AWS dual`. Select **Zoom in** to inspect both paths out of the load balancer. The preview shows your existing deployment alongside the proposed addition. **Cancel** leaves the drawing untouched. **Insert template** adds the nodes, internal connections and scaling pool in one undoable edit.
+
+With two copies on the canvas, the second load balancer, `alb-1`, points only to its own web servers. If the databases should replicate across deployments, add that connection explicitly. Templates use fixed positions and work with manual YAML layouts and their saved projects. To start on a separate canvas, run `isotopo studio --blank separate.yaml` instead.
+
+From a terminal, write the combined scene to a new file to keep `zones.yaml` intact.
+
+```sh
+isotopo cloud insert --template aws-dual-az zones.yaml > comparison.yaml
+isotopo design --width 1920 --reading-views comparison.yaml comparison
+```
+
+With MCP, pass the current YAML as `dsl` and set `insert_template` to `aws-dual-az` in `iso_design`. For a saved project, include its last layout as `previous`. Use the returned `template_ids` to target your next edit at the new copy.
+
+## Start with a blank canvas
+
+Sketch an order queue and the function that consumes it. In a new directory, run the following command.
+
+```sh
+isotopo studio --blank orders.yaml
+```
+
+1. In **Cloud services**, select `aws@1` and search for `SQS`. Drag the queue to the middle of the canvas.
+2. Search for `Lambda` and drop the function below and to the right of the queue. Leave room for a connector. Dropping onto an existing service replaces just its icon and keeps its name and connections.
+3. Drag a connection handle from the queue to the function. Double-click the line, choose the triangular arrowhead and apply. Check the arrow in the top view, then switch back. For a dead-letter queue, click the recent `aws / sqs` entry and move the copy to the failure path.
+4. Once Studio saves the file, stop the server. Reopen with `isotopo studio orders.yaml`. Run `isotopo render orders.yaml orders` for a copy of `orders/topology.svg`.
+
+`--blank` only creates new files. In automatic layouts, click a service to let the layout engine place it. With manual layout you can also drop a service inside a group with enough free space.
+
+## Compare both views
+
+```sh
+isotopo render --projection iso --report zones.yaml perspective
+isotopo render --projection top --report zones.yaml plan
+```
+
+Open each folder's `topology.svg`. With `canvas.iconMode: face`, the icon follows the same two axes as the tile. In the top view it returns to its original aspect ratio. Service names use `style.text.orient: screen` to stay horizontal. For existing diagrams, set `iconMode: face` under the existing `canvas` to keep icons in the top view. Without this setting, legacy diagrams with plain icon URLs retain their structural top view.
+
+For a new `cloud://` service the default is `face`. Look at the queue in the Azure example below. The edges of its symbol run parallel to the tile edges. A circular mark becomes an ellipse. If a wordmark needs to stay upright, choose `upright` in the canvas settings. Choose `floating` for a light backing behind the mark.
+
+On a sphere or person, the mark sits on a small plate at the same angle. Leave the screen label color unset to pick black or white from its backing or canvas. Set `style.text.boxBg` to choose a backing for a transparent export.
+
+To move one bend without touching the isometric view, switch to **Top view** and drag an interior segment. The connector records the change in `planWaypoints`. Remove that field to restore automatic plan routing.
+
+For narrow screens, open `review/reading/README.md`. Check coverage before sharing. A detail can switch to a compact plan view, so use the overview for placement.
+
+## Copy a region
+
+```sh
+isotopo cloud template azure-recovery > recovery.yaml
+isotopo design --clone recovery recovery.yaml expanded
+```
+
+Open `expanded/clone.json`. The copied web service already has a link to its own database. Look at the two cross-region links in `excluded_links`. Suppose the new site needs a database replica before it can take traffic. Find the replication link that starts at `db.port-front` (index 4). Start from the original file and include just that link.
+
+```sh
+isotopo design --clone recovery --reconnect 4 --width 1440 recovery.yaml joined
+isotopo validate joined/project.isotopo.json
+isotopo render --projection top --report joined/project.isotopo.json plan
+```
+
+Compare `joined/topology.svg` and `plan/topology.svg`. Two dashed links should leave SQL primary, one to each replica. Traffic Manager should still point to the two original sites. Share `joined/project.isotopo.json` to retain manual positions. Switching views leaves the project unchanged.
+
+In Studio, right-click **Recovery region**, choose **Duplicate** and check only the replication link. Confirm the preview. A single undo restores the original diagram.
+
+For MCP, add `"clone": ["recovery"], "reconnect": [4], "width": 1440` to the `iso_design` request with the original YAML. Link indices start at zero and refer to that input only. A copied external link keeps its ports and stroke style. The router computes fresh bends for the new link.
+
+To spread out the services, select the original group. Under **Cloud services → Groups and scopes**, choose **Resize group %**, enter `125` and apply. Tile footprints and spacing grow together. Heights, text and port settings stay the same. Locks, automatic layout constraints or manual bends can prevent resizing.
+
+To reuse the recovery group in a different YAML project, right-click it and choose **Save component**, then open **Cloud services → Insert group** in the destination project. Review the preview before inserting. The CLI equivalent is below.
+
+```sh
+isotopo cloud extract recovery.yaml recovery > recovery.json
+isotopo cloud insert --label "East region" zones.yaml recovery.json > combined.yaml
+isotopo design combined.yaml combined
+isotopo cloud audit combined/project.isotopo.json
+```
+
+Studio keeps the last saved or inserted group in the current tab. Enter another group name and choose **Reuse** to preview a second copy. After reloading, use the downloaded component file. With an agent, pass `insert_component` and `component_label` to `iso_design` to name just this instance.
+
+Check the component's `inputs` and `outputs` before connecting it. Each copy has independent IDs. Remove scene-specific bends and attached annotations before saving a component. To keep these in the current diagram, use **Duplicate**.
+
+## Try a different service
+
+![Azure web application with a queue, two database paths, a cache and monitoring](/assets/cloud/azure-web.png)
+
+[Inspect the Azure paths](/assets/cloud/azure-web.svg) · [Open the Azure project](/assets/cloud/azure-web.isotopo.json)
+
+Open **Cloud services** in local Studio. Search for **queue** and check the provider. Choose an existing node in the destination menu to replace its icon, or drag the result onto that node. Its ID and links stay in place. Update its label separately.
+
+The built-in catalog pairs service names with generic symbols. Each download embeds the symbols it uses. To see the available services, run `isotopo cloud search --provider azure@1`. Other built-in packs are `aws@1`, `gcp@1`, `alibaba@1`, `oci@1`, `cloudflare@1` and `openstack@1`.
+
+To use your own artwork, collect only SVGs or PNGs you can embed. Record the actual source and terms. The example assumes your team owns these files.
+
+```sh
+isotopo cloud search --provider aws queue
+isotopo cloud index --provider team --version v1 --source "Design team" --license "Internal diagrams" --portable ./icons team-v1.zip
+isotopo cloud check team-v1.zip
+isotopo cloud install team-v1.zip
+isotopo cloud search --provider team
+```
+
+Check the index's skipped-file list. Copy the returned `ref` into a part's `icon` field. Save a project with `design` before moving it to another computer. It carries one binding per referenced service. For a missing pack in raw YAML, install the exact version named in the error. Replacing artwork requires a new pack version and an explicit reference change. Packs without embedding permission are catalog-only.
+
+Before changing a pack, run `isotopo cloud diff team-v1.zip team-v2.zip` to see removed IDs, changed artwork and changes to usage terms. Run `isotopo cloud audit zones.yaml` to list the services and their owners even when several packs are missing. A saved project with `embedded: true` for each reference can resolve those icons without installing the packs.
+
+In Studio, open **Cloud services → Check offline icons**. Save the report to see which services need a pack and which nodes use them. Choose **Import pack** and select the matching ZIP. Check the version, source and license before installing. Studio retries the preview without rewriting your YAML.
+
+## Ask an agent
+
+```text
+Check for isotopo cloud template. If unavailable, follow
+https://iso-topology.beauty/guides/cloud-services for setup.
+Open aws-dual-az and show me which API connects to the primary database.
+Replace Web A and Web B with the service names I give you.
+Keep both zones, the scaling group and the replication link.
+Validate the result, show me the SVG and save the editable project here.
+```
+
+With MCP, call `iso_capabilities` with `{"section":"templates","template":"aws-dual-az"}`. Pass the returned YAML to `iso_design` as `dsl`. Use `{"section":"services","query":"queue"}` for versioned icon references.
+
+## More projects
+
+![A Cloudflare Worker forwards requests to AWS or Azure, each with its own queue](/assets/cloud/multi-origin.png)
+
+[Inspect the two origin paths](/assets/cloud/multi-origin.svg). Open any downloaded file with `isotopo studio filename.isotopo.json`.
+
+- [alibaba-zones](/assets/cloud/alibaba-zones.isotopo.json)
+- [aws-accounts](/assets/cloud/aws-accounts.isotopo.json)
+- [aws-dual-az](/assets/cloud/aws-dual-az.isotopo.json)
+- [aws-events](/assets/cloud/aws-events.isotopo.json)
+- [azure-hub](/assets/cloud/azure-hub.isotopo.json)
+- [azure-recovery](/assets/cloud/azure-recovery.isotopo.json)
+- [azure-web](/assets/cloud/azure-web.isotopo.json)
+- [cloudflare-origin](/assets/cloud/cloudflare-origin.isotopo.json)
+- [gcp-container](/assets/cloud/gcp-container.isotopo.json)
+- [gcp-pipeline](/assets/cloud/gcp-pipeline.isotopo.json)
+- [gcp-regions](/assets/cloud/gcp-regions.isotopo.json)
+- [hybrid-network](/assets/cloud/hybrid-network.isotopo.json)
+- [multi-origin](/assets/cloud/multi-origin.isotopo.json)
+- [oci-vcn](/assets/cloud/oci-vcn.isotopo.json)
+- [openstack-tenant](/assets/cloud/openstack-tenant.isotopo.json)

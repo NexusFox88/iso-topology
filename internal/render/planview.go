@@ -72,7 +72,10 @@ func renderResolvedPlan(p *resolvedPlanScene, canvas *model.Canvas, hl *quality.
 	// light-halo pair stays legible on every background the route crosses —
 	// the iso author stroke colours, tuned for 3D faces, would vanish on one.
 	edgeInk := "#27364b"
-	fmt.Fprintf(&sb, `<rect x="0" y="0" width="%.2f" height="%.2f" fill="%s" stroke="none"/>`, W, H, svgdoc.PlanEsc(bg))
+	service := canvas != nil && canvas.IconMode != ""
+	if !service {
+		fmt.Fprintf(&sb, `<rect x="0" y="0" width="%.2f" height="%.2f" fill="%s" stroke="none"/>`, W, H, svgdoc.PlanEsc(bg))
+	}
 	fmt.Fprintf(&sb, `<defs><marker id="planarrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="%s"/></marker></defs>`, edgeInk)
 
 	models := map[string]*model.Appearance{}
@@ -119,6 +122,15 @@ func renderResolvedPlan(p *resolvedPlanScene, canvas *model.Canvas, hl *quality.
 				`<rect x="%.2f" y="%.2f" width="%.2f" height="%.2f" rx="%.1f" ry="%.1f" fill="%s" stroke="%s" stroke-width="%.1f"%s/>`,
 				px, py, r.W, r.D, style.PlanRadius, style.PlanRadius, svgdoc.PlanEsc(fill), svgdoc.PlanEsc(r.Stroke), style.PlanLineW(r), dash)
 		}
+		size, reserve := style.PlanIcon(r)
+		if size > 0 {
+			cy := py + r.D/2
+			if r.Label != "" {
+				cy = py + 6 + size/2
+			}
+			href := svgdoc.EscAttr(style.ResolveIcon(r.ServiceIcon))
+			fmt.Fprintf(&sb, `<image data-service-icon="plan" x="%.2f" y="%.2f" width="%.2f" height="%.2f" href="%s" preserveAspectRatio="xMidYMid meet"/>`, px+(r.W-size)/2, cy-size/2, size, size, href)
+		}
 		if r.Label == "" {
 			return
 		}
@@ -145,7 +157,7 @@ func renderResolvedPlan(p *resolvedPlanScene, canvas *model.Canvas, hl *quality.
 		} else {
 			fmt.Fprintf(&sb,
 				`<text x="%.2f" y="%.2f" font-size="%.1f" text-anchor="middle" dominant-baseline="central" fill="%s">%s</text>`,
-				px+r.W/2, py+r.D/2, style.PlanFontLabel, svgdoc.PlanEsc(r.TextColor), svgdoc.PlanEsc(r.Label))
+				px+r.W/2, py+(r.D+reserve)/2, style.PlanFontLabel, svgdoc.PlanEsc(r.TextColor), svgdoc.PlanEsc(r.Label))
 		}
 	}
 
@@ -176,7 +188,16 @@ func renderResolvedPlan(p *resolvedPlanScene, canvas *model.Canvas, hl *quality.
 		}
 		path := PlanPathStr(e.Pts, tx, ty)
 		head := ` marker-end="url(#planarrow)"`
-		if e.C.Arrow == "none" {
+		if canvas != nil && canvas.IconMode != "" {
+			if e.C.Arrow == "triangle" {
+				fmt.Fprintf(&sb, `<defs><marker id="service-arrow-%d" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="%s"/></marker></defs>`, e.Ci, svgdoc.PlanEsc(stroke))
+				head = fmt.Sprintf(` marker-end="url(#service-arrow-%d)"`, e.Ci)
+			} else {
+				head = ""
+			}
+			head += fmt.Sprintf(` data-connector="%d" data-from="%s" data-to="%s"`, e.Ci, svgdoc.EscAttr(e.From.Id), svgdoc.EscAttr(e.To.Id))
+		}
+		if e.C.Arrow == "none" && (canvas == nil || canvas.IconMode == "") {
 			head = ""
 		}
 		if dash == "" {
@@ -244,11 +265,24 @@ func renderResolvedPlan(p *resolvedPlanScene, canvas *model.Canvas, hl *quality.
 	for _, r := range measuredBounds {
 		svg = svgdoc.GrowViewBoxAround(svg, svgdoc.MinSvgRect{MinX: r.X0 - 16, MinY: r.Y0 - 16, MaxX: r.X1 + 16, MaxY: r.Y1 + 16})
 	}
+	if canvas != nil && len(canvas.Scopes) > 0 {
+		bodies := make(map[string]scopeBody, len(rects))
+		for _, r := range rects {
+			bodies[r.Id] = scopeBody{r.X, r.Y, 0, r.W, r.D}
+		}
+		svg = drawScopes(svg, canvas.Scopes, bodies, ox, oy, false)
+	}
 	ar := 16.0 / 10.0
 	if canvas != nil && canvas.AspectRatio != 0 {
 		ar = canvas.AspectRatio
 	}
-	return svgdoc.CeilOuterDims(svgdoc.EnforceAspectRatio(svg, ar))
+	svg = svgdoc.CeilOuterDims(svgdoc.EnforceAspectRatio(svg, ar))
+	if service {
+		// Paint the final viewport, including margins added for labels,
+		// overlays or aspect ratio. The isometric grid stays in the iso view.
+		svg = injectCanvasBackground(svg, &model.Canvas{Background: bg})
+	}
+	return svg
 }
 
 // PlanPathStr renders a world-space polyline to an SVG path in screen coords.

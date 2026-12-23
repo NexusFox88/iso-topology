@@ -36,8 +36,8 @@ jobs:
       - name: WASM geometry regressions
         run: |
           env -i PATH="$PATH" HOME="$HOME" GOOS=js GOARCH=wasm \
-            go test -exec="$(go env GOROOT)/lib/wasm/go_js_wasm_exec" ./internal/geometry ./tests/integration \
-            -run 'TestSpatialPainterForegroundOrderWithoutRasterizer|TestSpatialClipParityAndOwnership|TestIsoRouteCrowding|TestRegion' \
+            go test -exec="$(go env GOROOT)/lib/wasm/go_js_wasm_exec" ./internal/geometry ./internal/editing ./tests/integration \
+            -run 'TestCloud|TestClone|TestSpatialPainterForegroundOrderWithoutRasterizer|TestSpatialClipParityAndOwnership|TestIsoRouteCrowding|TestRegion' \
             -count=1
 
   studio:
@@ -55,3 +55,41 @@ jobs:
         run: python3 -m pip install websocket-client==1.9.0
       - name: Studio browser regressions
         run: scripts/check.sh studio
+
+  cloud:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check cloud editing, projection and local pack versions
+        run: go test ./internal/editing ./internal/provider ./tests/integration -run 'TestCloud|TestClone|TestServicePack' -count=1
+      - name: Compare templates with offline projects
+        run: python tools/cloud/verify.py --output ${{ runner.os }}.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cloud-${{ runner.os }}
+          path: ${{ runner.os }}.json
+          retention-days: 14
+
+  cloud-parity:
+    needs: cloud
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: cloud-*
+          path: reports
+          merge-multiple: true
+      - name: Compare service identity, artwork and connector endpoints
+        run: python3 tools/cloud/verify.py --compare reports

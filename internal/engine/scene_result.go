@@ -12,7 +12,16 @@ import (
 // RenderSceneWithReport shares the exact emitted screen/connector-label records with
 // the report. Other report diagnostics retain their existing resolvers.
 func RenderSceneWithReport(doc *model.Document) (render.SceneResult, diagnostics.RenderReport) {
-	scene := render.RenderSceneObserved(doc, true)
+	return renderViewWithReport(doc, false)
+}
+
+// RenderProjectWithReport evaluates an exported view at the saved display width.
+func RenderProjectWithReport(doc *model.Document, width float64) (render.SceneResult, diagnostics.RenderReport) {
+	return renderViewWithReport(doc, false, width)
+}
+
+func renderViewWithReport(doc *model.Document, interactive bool, widths ...float64) (render.SceneResult, diagnostics.RenderReport) {
+	scene, owners := render.ObserveReportView(doc, interactive)
 	if len(scene.Errors) > 0 {
 		report := diagnostics.RenderReport{}
 		for _, issue := range scene.Errors {
@@ -21,7 +30,12 @@ func RenderSceneWithReport(doc *model.Document) (render.SceneResult, diagnostics
 		return scene, report
 	}
 	report := buildRenderReport(doc, scene)
-	report.Display = diagnostics.ObserveDisplayReadability(scene.SVG)
+	report.Display = diagnostics.ObserveDisplayReadability(scene.SVG, widths...)
+	if doc != nil && doc.Canvas != nil && doc.Canvas.IconMode != "" {
+		report.Defects = append(report.Defects, diagnostics.ServiceDefects(doc, scene.SVG)...)
+		report.Defects = append(report.Defects, diagnostics.ServiceCaptionDefects(scene.ScreenLabels, owners)...)
+		report.Defects = append(report.Defects, diagnostics.ServiceDisplayDefect(report.Display, doc.Canvas.Projection)...)
+	}
 	if doc != nil {
 		report.Defects = append(report.Defects, diagnostics.SubmittedRouteCoverageReport(&scene)...)
 		report.Defects = append(report.Defects, diagnostics.GroupRouteReport(doc.Scene(), doc.Theme, doc.Canvas, &scene)...)

@@ -5,6 +5,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"github.com/NexusFox88/iso-topology/internal/editing"
 	"io"
 	"net/http"
 	"os"
@@ -29,7 +30,7 @@ func isStudioProject(path string) bool {
 // one another. Field reads may reuse an exact source/state snapshot of a drawing.
 func studioProjectRequests(next http.Handler, format string) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		if r.Method != http.MethodPost || r.URL.Path == "/api/appearance" {
+		if r.Method != http.MethodPost || r.URL.Path == "/api/appearance" || r.URL.Path == "/api/service-pack" || r.URL.Path == "/api/component" {
 			next.ServeHTTP(w, r)
 			return
 		}
@@ -97,6 +98,10 @@ func saveStudioProject(path, format string, source []byte, options iso.DesignOpt
 // Persist only a freshly validated design or the exact accepted source/state
 // retained by Studio. Unknown or stale revisions must use saveStudioProject.
 func writeStudioProject(path, format string, source []byte, state iso.LayoutState) error {
+	source, err := editing.PortableServiceSource(format, source)
+	if err != nil {
+		return err
+	}
 	data, err := json.MarshalIndent(iso.DesignProject{Version: 1, Format: format, Source: string(source), State: state}, "", "  ")
 	if err != nil {
 		return err

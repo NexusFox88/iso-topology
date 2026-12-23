@@ -1,0 +1,15 @@
+namespace: gcp
+version: "1"
+source: "iso-topology • Google Cloud service labels with generic symbols"
+license: Apache-2.0 (iso-topology glyphs)
+portable: true
+boundaries: ["Organization", "Project", "Region", "VPC", "Subnet"]
+services:
+  - {id: gke, name: "Google Kubernetes Engine", category: compute, aliases: ["容器集群"], icon: "iso://glyph/layers/3367D6"}
+  - {id: run, name: "Cloud Run", category: compute, aliases: ["容器计算"], icon: "iso://glyph/cpu/3367D6"}
+  - {id: pubsub, name: "Pub/Sub", category: messaging, aliases: ["消息队列"], icon: "iso://glyph/queue/3367D6"}
+  - {id: bigquery, name: "BigQuery", category: analytics, aliases: ["数据仓库"], icon: "iso://glyph/warehouse/3367D6"}
+  - {id: storage, name: "Cloud Storage", category: storage, aliases: ["对象存储"], icon: "iso://glyph/lake/3367D6"}
+  - {id: sql, name: "Cloud SQL", category: database, aliases: ["数据库"], icon: "iso://glyph/database/3367D6"}
+  - {id: lb, name: "Cloud Load Balancing", category: network, aliases: ["负载均衡"], icon: "iso://glyph/globe/3367D6"}
+  - {id: dataflow, name: "Dataflow", category: analytics, aliases: ["数据流"], icon: "iso://glyph/etl/3367D6"}

@@ -1,11 +1,13 @@
 package geometry
 
 type PlanRect struct {
-	Id    string
-	Label string
-	X, Y  float64 // absolute world corner
-	W, D  float64
-	Z, H  float64 // world z-floor + height — kept only so the evaluator can
+	// ServiceIcon retains the authored reference. Resolve the bytes only when painting.
+	ServiceIcon string
+	Id          string
+	Label       string
+	X, Y        float64 // absolute world corner
+	W, D        float64
+	Z, H        float64 // world z-floor + height — kept only so the evaluator can
 	// tell same-floor obstacles from things stacked above/below
 	Fill           string
 	Stroke         string

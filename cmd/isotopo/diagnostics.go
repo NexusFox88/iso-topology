@@ -115,8 +115,7 @@ func validateFile(in string) (int, error) {
 	if err != nil {
 		return 1, err
 	}
-	sourceLang, _ := classifyInput(in)
-	doc, err := loadDocument(sourceLang, data)
+	doc, sourceLang, data, state, err := loadView(in, data)
 	if err != nil {
 		// Parse failure is a single hard error — emit as one Issue so
 		// agents have a uniform JSON contract.
@@ -140,13 +139,15 @@ func validateFile(in string) (int, error) {
 	}
 	// Flag issues the projection-repair loop clears on its own, so an agent can
 	// tell "run `isotopo repair --write`" apart from "edit the source by hand".
-	if repairedDoc, err := loadDocument(sourceLang, data); err == nil {
-		isotopo.RepairAndReport(repairedDoc)
-		after := isotopo.Validate(repairedDoc)
-		if sourceLang != "d2" {
-			after = append(after, isotopo.UnknownKeyIssues(data)...)
+	if state == nil {
+		if repairedDoc, err := loadDocument(sourceLang, data); err == nil {
+			isotopo.RepairAndReport(repairedDoc)
+			after := isotopo.Validate(repairedDoc)
+			if sourceLang != "d2" {
+				after = append(after, isotopo.UnknownKeyIssues(data)...)
+			}
+			issues = isotopo.MarkRepairable(issues, after)
 		}
-		issues = isotopo.MarkRepairable(issues, after)
 	}
 	enc := json.NewEncoder(os.Stdout)
 	enc.SetIndent("", "  ")

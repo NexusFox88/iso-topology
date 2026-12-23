@@ -83,13 +83,18 @@ func parseFlags(argv []string) ([]string, error) {
 func usage() {
 	fmt.Fprintln(os.Stderr, `usage:
   isotopo studio [--background] [file.yaml|file.d2|project.isotopo.json]
+  isotopo studio [--background] --blank [new.yaml]
   isotopo setup <client> [--print] [--config PATH]
   isotopo setup --list
+  isotopo cloud template [name]
+  isotopo cloud search [--provider NAME] [--category NAME] [query]
+  isotopo cloud index --provider NAME --version VERSION --source ORIGIN --license TERMS [--portable] <directory|icons.zip> <new.zip>
+  isotopo cloud check|install <directory|pack.zip>
   isotopo doctor
   isotopo version
   `+reviewUsage+`
-  isotopo design [--state layout-state.json] [--width 960] [--reading-views] [--reflow] <input.yaml|input.d2|-> <output-dir>
-  isotopo render [--layout dagre|elk] [--projection iso|top] [--readable] [--no-repair] [--report] <input.yaml|input.d2|-> <output-dir>
+  isotopo design [--clone ID[,ID...] [--reconnect INDEX[,INDEX...]]] [--state layout-state.json] [--width 960] [--reading-views] [--reflow] <input.yaml|input.d2|project.isotopo.json|-> <output-dir>
+  isotopo render [--layout dagre|elk] [--projection iso|top] [--readable] [--no-repair] [--report] <input.yaml|input.d2|project.isotopo.json|-> <output-dir>
   isotopo snapshot [--no-repair] [--report] <input> <output-dir>
   isotopo capabilities
   isotopo appearance list

@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "format": "yaml",
+  "source": "canvas:\n  serviceAssets: {\"cloud://azure@1/sql\":\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0IiBmaWxsPSJub25lIiBzdHJva2U9IiMwMDc4RDQiIGNvbG9yPSIjMDA3OEQ0IiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48ZWxsaXBzZSBjeD0iMTIiIGN5PSI2IiByeD0iNyIgcnk9IjIuNiIvPjxwYXRoIGQ9Ik01IDZ2MTJjMCAxLjUgMy4xIDIuNiA3IDIuNnM3LTEuMSA3LTIuNlY2Ii8+PHBhdGggZD0iTTUgMTJjMCAxLjUgMy4xIDIuNiA3IDIuNnM3LTEuMSA3LTIuNiIvPjwvc3ZnPg==\",\"cloud://azure@1/vpn\":\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0IiBmaWxsPSJub25lIiBzdHJva2U9IiMwMDc4RDQiIGNvbG9yPSIjMDA3OEQ0IiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48Y2lyY2xlIGN4PSI4IiBjeT0iMTUuNSIgcj0iMy42Ii8+PHBhdGggZD0ibTEwLjcgMTIuOCA4LjMtOC4zTTE1LjEgOC40bDIuNCAyLjRNMTggNS41bDIgMiIvPjwvc3ZnPg==\",\"cloud://openstack@1/neutron\":\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNCQzEyM0EiIGNvbG9yPSIjQkMxMjNBIiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48Y2lyY2xlIGN4PSI2IiBjeT0iNiIgcj0iMiIvPjxjaXJjbGUgY3g9IjE4IiBjeT0iOCIgcj0iMiIvPjxjaXJjbGUgY3g9IjgiIGN5PSIxOCIgcj0iMiIvPjxjaXJjbGUgY3g9IjE3IiBjeT0iMTYuNSIgcj0iMiIvPjxwYXRoIGQ9Im04IDYuNCA4IDEuM002LjUgOGwxLjIgOE05LjkgMTcuNmw1LjItLjdNMTcuNiAxMGwtLjQgNC41Ii8+PC9zdmc+\",\"cloud://openstack@1/nova\":\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNCQzEyM0EiIGNvbG9yPSIjQkMxMjNBIiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cmVjdCB4PSI3IiB5PSI3IiB3aWR0aD0iMTAiIGhlaWdodD0iMTAiIHJ4PSIxLjUiLz48cmVjdCB4PSIxMC40IiB5PSIxMC40IiB3aWR0aD0iMy4yIiBoZWlnaHQ9IjMuMiIvPjxwYXRoIGQ9Ik05LjUgN1Y0TTE0LjUgN1Y0TTkuNSAyMHYtM00xNC41IDIwdi0zTTcgOS41SDRNNyAxNC41SDRNMjAgOS41aC0zTTIwIDE0LjVoLTMiLz48L3N2Zz4=\"}\n  iconMode: face\n  padding: 38\n  background: '#FFFFFF'\ntheme:\n  text:\n    family: Source Sans Pro\n    size: 21\n    color: '#192D41'\nnodes:\n  scene:\n    shape: composite\n    parts:\n    - id: dc\n      label: On premises\n      shape: group\n      offset:\n        wx: 0\n        wy: 0\n      geom:\n        h: 10\n      style:\n        palette:\n          top: '#F2F0FE'\n          left: '#CDC5F7'\n          right: '#F2F0FE'\n        stroke:\n          color: '#5741A4'\n          width: 1\n        text:\n          size: 26\n          color: '#5741A4'\n          weight: '600'\n      parts:\n      - id: api\n        label: API\n        shape: rectangle\n        icon: cloud://openstack@1/nova\n        geom:\n          w: 165\n          d: 136\n          h: 26\n        offset:\n          wx: 48\n          wy: 64\n          wz: 12\n        style:\n          palette:\n            top: '#FFFFFF'\n            left: '#CDC5F7'\n            right: '#F2F0FE'\n          stroke:\n            color: '#5741A4'\n            width: 1.3\n          text:\n            orient: screen\n            weight: '600'\n            size: 23\n            color: '#192D41'\n            boxBg: '#FFFFFF'\n      - id: net\n        label: Neutron\n        shape: rectangle\n        icon: cloud://openstack@1/neutron\n        geom:\n          w: 165\n          d: 136\n          h: 26\n        offset:\n          wx: 348\n          wy: 64\n          wz: 12\n        style:\n          palette:\n            top: '#FFFFFF'\n            left: '#CDC5F7'\n            right: '#F2F0FE'\n          stroke:\n            color: '#5741A4'\n            width: 1.3\n          text:\n            orient: screen\n            weight: '600'\n            size: 23\n            color: '#192D41'\n            boxBg: '#FFFFFF'\n    - id: private\n      label: Azure VNet\n      shape: group\n      offset:\n        wx: 740\n        wy: 0\n      geom:\n        h: 10\n      style:\n        palette:\n          top: '#EAF6FF'\n          left: '#ACD9F7'\n          right: '#EAF6FF'\n        stroke:\n          color: '#0268AB'\n          width: 1\n        text:\n          size: 26\n          color: '#0268AB'\n          weight: '600'\n      parts:\n      - id: vpn\n        label: VPN Gateway\n        shape: rectangle\n        icon: cloud://azure@1/vpn\n        geom:\n          w: 165\n          d: 136\n          h: 26\n        offset:\n          wx: 48\n          wy: 64\n          wz: 12\n        style:\n          palette:\n            top: '#FFFFFF'\n            left: '#ACD9F7'\n            right: '#EAF6FF'\n          stroke:\n            color: '#0268AB'\n            width: 1.3\n          text:\n            orient: screen\n            weight: '600'\n            size: 23\n            color: '#192D41'\n            boxBg: '#FFFFFF'\n      - id: db\n        label: SQL endpoint\n        shape: rectangle\n        icon: cloud://azure@1/sql\n        geom:\n          w: 165\n          d: 136\n          h: 26\n        offset:\n          wx: 348\n          wy: 64\n          wz: 12\n        style:\n          palette:\n            top: '#FFFFFF'\n            left: '#ACD9F7'\n            right: '#EAF6FF'\n          stroke:\n            color: '#0268AB'\n            width: 1.3\n          text:\n            orient: screen\n            weight: '600'\n            size: 23\n            color: '#192D41'\n            boxBg: '#FFFFFF'\n    connectors:\n    - from: api.port-right\n      to: net.port-left\n      routing: orthogonal2\n      arrow: triangle\n      stroke:\n        color: '#35465D'\n        width: 3\n    - from: net.port-right\n      to: vpn.port-left\n      routing: orthogonal2\n      arrow: triangle\n      stroke:\n        color: '#35465D'\n        width: 3\n    - from: vpn.port-right\n      to: db.port-left\n      routing: orthogonal2\n      arrow: triangle\n      stroke:\n        color: '#35465D'\n        width: 3\n",
+  "layout_state": {
+    "presentation": "compact",
+    "purpose": "overview",
+    "display_width": 960,
+    "version": 1,
+    "positions": {
+      "dc": {
+        "x": 8,
+        "y": 24,
+        "z": 0,
+        "w": 545,
+        "d": 221.04399999999998,
+        "h": 10
+      },
+      "dc/api": {
+        "x": 40,
+        "y": 40,
+        "z": 12,
+        "w": 165,
+        "d": 136,
+        "h": 26
+      },
+      "dc/net": {
+        "x": 340,
+        "y": 40,
+        "z": 12,
+        "w": 165,
+        "d": 136,
+        "h": 26
+      },
+      "private": {
+        "x": 748,
+        "y": 24,
+        "z": 0,
+        "w": 545,
+        "d": 216.312,
+        "h": 10
+      },
+      "private/db": {
+        "x": 340,
+        "y": 40,
+        "z": 12,
+        "w": 165,
+        "d": 136,
+        "h": 26
+      },
+      "private/vpn": {
+        "x": 40,
+        "y": 40,
+        "z": 12,
+        "w": 165,
+        "d": 136,
+        "h": 26
+      }
+    }
+  }
+}

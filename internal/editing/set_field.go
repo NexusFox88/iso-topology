@@ -67,7 +67,7 @@ func checkEditEndpoint(doc *model.Document, ref, anchor string) error {
 		}
 		anchor = suffix
 	}
-	if anchor != "" && !model.Contains(model.AnchorNames, anchor) {
+	if _, fixed := routing.FixedPortSide(anchor); anchor != "" && !model.Contains(model.AnchorNames, anchor) && !fixed {
 		return fmt.Errorf("add-edge: unknown anchor %q", anchor)
 	}
 	if _, fixed := routing.FixedPortSide(anchor); fixed && !routing.HasPortBody(p.Shape) {
@@ -101,6 +101,22 @@ func applySetField(src []byte, op EditOp) ([]byte, error) {
 		fields[k] = v
 	}
 
+	// Only validate changed contour ports. Legacy free-form endpoints keep
+	// their historical edit behavior when updating unrelated attributes.
+	if op.Target == "edge" {
+		for _, key := range []string{"from", "to"} {
+			ref := fields[key]
+			if _, anchor, explicit := model.SplitConnectorRef(ref); explicit && strings.HasPrefix(anchor, "port-") {
+				doc, err := input.Parse(src)
+				if err != nil {
+					return src, err
+				}
+				if err := checkEditEndpoint(doc, ref, ""); err != nil {
+					return src, fmt.Errorf("set-field %s: %w", key, err)
+				}
+			}
+		}
+	}
 	// Guard: the node target must exist (an id-only rename otherwise no-ops
 	// silently, unlike every other op which reports "not found").
 	if op.Target == "node" {
@@ -171,6 +187,7 @@ func applySetField(src []byte, op EditOp) ([]byte, error) {
 	}
 	if renameID {
 		out = yamledit.RenamePart(out, op.ID, newID)
+		return updateScopeReferences([]byte(out), op.ID, newID)
 	}
 	return []byte(out), nil // ApplyOpText applies the universal unparseable-guard
 }

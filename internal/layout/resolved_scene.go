@@ -29,7 +29,21 @@ func ResolvedModelGraph(n *model.Node, canvas *model.Canvas) *model.Node {
 // ResolvedPlanGeometry solves positions on a clone and collects plan footprints.
 func ResolvedPlanGeometry(n *model.Node, theme *model.Theme, canvas *model.Canvas) (*model.Node, []geometry.PlanRect) {
 	n = ResolvedLayout(n, canvas)
-	return n, scene.PlanFootprints(n, theme)
+	rects := scene.PlanFootprints(n, theme)
+	if canvas != nil && canvas.IconMode != "" {
+		icons := map[string]string{n.Label: n.Icon}
+		scene.WalkAtomicParts(n.Parts, func(p *model.CompositePart) {
+			if p.Appearance == nil {
+				icons[p.ID] = p.Icon
+			}
+		})
+		for i, r := range rects {
+			if !r.Container {
+				rects[i].ServiceIcon = icons[r.Id]
+			}
+		}
+	}
+	return n, rects
 }
 
 // ResolveLowered runs the renderer's own lowering pass and returns a map from

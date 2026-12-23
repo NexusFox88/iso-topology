@@ -1,0 +1,204 @@
+canvas:
+  scopes:
+    - {id: managed, label: Managed services, members: [web, db], color: "#8044A5"}
+  iconMode: face
+  padding: 38
+  background: '#FFFFFF'
+theme:
+  text:
+    family: Source Sans Pro
+    size: 21
+    color: '#192D41'
+nodes:
+  scene:
+    shape: composite
+    parts:
+    - id: hub
+      label: Hub VNet
+      shape: group
+      offset:
+        wx: 0
+        wy: 180
+      geom:
+        h: 10
+      style:
+        palette:
+          top: '#EAF6FF'
+          left: '#ACD9F7'
+          right: '#EAF6FF'
+        stroke:
+          color: '#0268AB'
+          width: 1
+        text:
+          size: 28
+          color: '#0268AB'
+          weight: '600'
+      parts:
+      - id: vpn
+        label: VPN Gateway
+        shape: rectangle
+        icon: cloud://azure@1/vpn
+        geom:
+          w: 165
+          d: 136
+          h: 26
+        offset:
+          wx: 48
+          wy: 64
+          wz: 12
+        style:
+          palette:
+            top: '#FFFFFF'
+            left: '#ACD9F7'
+            right: '#EAF6FF'
+          stroke:
+            color: '#0268AB'
+            width: 1.3
+          text:
+            orient: screen
+            weight: '600'
+            size: 23
+            color: '#192D41'
+            boxBg: '#FFFFFF'
+      - id: fw
+        label: Firewall
+        shape: rectangle
+        icon: cloud://azure@1/firewall
+        geom:
+          w: 165
+          d: 136
+          h: 26
+        offset:
+          wx: 348
+          wy: 64
+          wz: 12
+        style:
+          palette:
+            top: '#FFFFFF'
+            left: '#ACD9F7'
+            right: '#EAF6FF'
+          stroke:
+            color: '#0268AB'
+            width: 1.3
+          text:
+            orient: screen
+            weight: '600'
+            size: 23
+            color: '#192D41'
+            boxBg: '#FFFFFF'
+    - id: app
+      label: App spoke
+      shape: group
+      offset:
+        wx: 870
+        wy: 0
+      geom:
+        h: 10
+      style:
+        palette:
+          top: '#EAF6FF'
+          left: '#ACD9F7'
+          right: '#EAF6FF'
+        stroke:
+          color: '#0268AB'
+          width: 1
+        text:
+          size: 28
+          color: '#0268AB'
+          weight: '600'
+      parts:
+      - id: web
+        label: App Service
+        shape: rectangle
+        icon: cloud://azure@1/web-app
+        geom:
+          w: 165
+          d: 136
+          h: 26
+        offset:
+          wx: 48
+          wy: 64
+          wz: 12
+        style:
+          palette:
+            top: '#FFFFFF'
+            left: '#ACD9F7'
+            right: '#EAF6FF'
+          stroke:
+            color: '#0268AB'
+            width: 1.3
+          text:
+            orient: screen
+            weight: '600'
+            size: 23
+            color: '#192D41'
+            boxBg: '#FFFFFF'
+    - id: data
+      label: Data spoke
+      shape: group
+      offset:
+        wx: 870
+        wy: 380
+      geom:
+        h: 10
+      style:
+        palette:
+          top: '#EAF6FF'
+          left: '#ACD9F7'
+          right: '#EAF6FF'
+        stroke:
+          color: '#0268AB'
+          width: 1
+        text:
+          size: 28
+          color: '#0268AB'
+          weight: '600'
+      parts:
+      - id: db
+        label: SQL Database
+        shape: rectangle
+        icon: cloud://azure@1/sql
+        geom:
+          w: 165
+          d: 136
+          h: 26
+        offset:
+          wx: 48
+          wy: 64
+          wz: 12
+        style:
+          palette:
+            top: '#FFFFFF'
+            left: '#ACD9F7'
+            right: '#EAF6FF'
+          stroke:
+            color: '#0268AB'
+            width: 1.3
+          text:
+            orient: screen
+            weight: '600'
+            size: 23
+            color: '#192D41'
+            boxBg: '#FFFFFF'
+    connectors:
+    - from: vpn.port-right
+      to: fw.port-left
+      routing: orthogonal2
+      arrow: triangle
+      stroke:
+        color: '#35465D'
+        width: 3
+    - from: fw.port-right-24
+      to: web.port-left
+      routing: orthogonal2
+      arrow: triangle
+      stroke:
+        color: '#35465D'
+        width: 3
+    - from: fw.port-right-76
+      to: db.port-left
+      routing: orthogonal2
+      arrow: triangle
+      stroke:
+        color: '#35465D'
+        width: 3

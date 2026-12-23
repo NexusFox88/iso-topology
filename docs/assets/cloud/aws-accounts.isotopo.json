@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "format": "yaml",
+  "source": "canvas:\n  serviceAssets: {\"cloud://aws@1/cloudwatch\":\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNENzY4MTIiIGNvbG9yPSIjRDc2ODEyIiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNNSAyMHYtOE0xMiAyMFY2bTcgMTR2LTkiIHN0cm9rZS13aWR0aD0iMi40Ii8+PHBhdGggZD0iTTMuNSAyMGgxNyIvPjwvc3ZnPg==\",\"cloud://aws@1/ecs\":\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNENzY4MTIiIGNvbG9yPSIjRDc2ODEyIiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTIgM2w5IDUtOSA1LTktNXoiLz48cGF0aCBkPSJNMyAxMy41bDkgNSA5LTUiLz48L3N2Zz4=\",\"cloud://aws@1/lambda\":\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNENzY4MTIiIGNvbG9yPSIjRDc2ODEyIiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTMgMiA1IDE0aDZsLTEgOCA4LTEyaC02eiIgZmlsbD0iY3VycmVudENvbG9yIiBzdHJva2U9Im5vbmUiLz48L3N2Zz4=\",\"cloud://aws@1/s3\":\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNENzY4MTIiIGNvbG9yPSIjRDc2ODEyIiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTIgMy44YzMuMiAzLjcgNS4zIDYuNCA1LjMgOWE1LjMgNS4zIDAgMCAxLTEwLjYgMGMwLTIuNiAyLjEtNS4zIDUuMy05eiIvPjwvc3ZnPg==\"}\n  iconMode: face\n  padding: 38\n  background: '#FFFFFF'\ntheme:\n  text:\n    family: Source Sans Pro\n    size: 21\n    color: '#192D41'\nnodes:\n  scene:\n    shape: composite\n    parts:\n    - id: web\n      label: App account\n      shape: group\n      offset:\n        wx: 0\n        wy: 0\n      geom:\n        h: 10\n      style:\n        palette:\n          top: '#FFF4DC'\n          left: '#FFD899'\n          right: '#FFF4DC'\n        stroke:\n          color: '#B85E10'\n          width: 1\n        text:\n          size: 25\n          color: '#B85E10'\n          weight: '600'\n      parts:\n      - id: checkout\n        label: Checkout\n        shape: rectangle\n        icon: cloud://aws@1/ecs\n        geom:\n          w: 165\n          d: 136\n          h: 26\n        offset:\n          wx: 48\n          wy: 64\n          wz: 12\n        style:\n          palette:\n            top: '#FFFFFF'\n            left: '#FFD899'\n            right: '#FFF4DC'\n          stroke:\n            color: '#B85E10'\n            width: 1.3\n          text:\n            orient: screen\n            weight: '600'\n            size: 23\n            color: '#192D41'\n            boxBg: '#FFFFFF'\n      - id: events\n        label: App logs\n        shape: rectangle\n        icon: cloud://aws@1/cloudwatch\n        geom:\n          w: 165\n          d: 136\n          h: 26\n        offset:\n          wx: 348\n          wy: 64\n          wz: 12\n        style:\n          palette:\n            top: '#FFFFFF'\n            left: '#FFD899'\n            right: '#FFF4DC'\n          stroke:\n            color: '#B85E10'\n            width: 1.3\n          text:\n            orient: screen\n            weight: '600'\n            size: 23\n            color: '#192D41'\n            boxBg: '#FFFFFF'\n    - id: data\n      label: Data account\n      shape: group\n      offset:\n        wx: 0\n        wy: 410\n      geom:\n        h: 10\n      style:\n        palette:\n          top: '#FFF4DC'\n          left: '#FFD899'\n          right: '#FFF4DC'\n        stroke:\n          color: '#B85E10'\n          width: 1\n        text:\n          size: 25\n          color: '#B85E10'\n          weight: '600'\n      parts:\n      - id: etl\n        label: ETL\n        shape: rectangle\n        icon: cloud://aws@1/lambda\n        geom:\n          w: 165\n          d: 136\n          h: 26\n        offset:\n          wx: 48\n          wy: 64\n          wz: 12\n        style:\n          palette:\n            top: '#FFFFFF'\n            left: '#FFD899'\n            right: '#FFF4DC'\n          stroke:\n            color: '#B85E10'\n            width: 1.3\n          text:\n            orient: screen\n            weight: '600'\n            size: 23\n            color: '#192D41'\n            boxBg: '#FFFFFF'\n      - id: logs\n        label: Job logs\n        shape: rectangle\n        icon: cloud://aws@1/cloudwatch\n        geom:\n          w: 165\n          d: 136\n          h: 26\n        offset:\n          wx: 348\n          wy: 64\n          wz: 12\n        style:\n          palette:\n            top: '#FFFFFF'\n            left: '#FFD899'\n            right: '#FFF4DC'\n          stroke:\n            color: '#B85E10'\n            width: 1.3\n          text:\n            orient: screen\n            weight: '600'\n            size: 23\n            color: '#192D41'\n            boxBg: '#FFFFFF'\n    - id: central\n      label: Audit account\n      shape: group\n      offset:\n        wx: 740\n        wy: 200\n      geom:\n        h: 10\n      style:\n        palette:\n          top: '#FFF4DC'\n          left: '#FFD899'\n          right: '#FFF4DC'\n        stroke:\n          color: '#B85E10'\n          width: 1\n        text:\n          size: 25\n          color: '#B85E10'\n          weight: '600'\n      parts:\n      - id: archive\n        label: Log archive\n        shape: rectangle\n        icon: cloud://aws@1/s3\n        geom:\n          w: 165\n          d: 136\n          h: 26\n        offset:\n          wx: 48\n          wy: 64\n          wz: 12\n        style:\n          palette:\n            top: '#FFFFFF'\n            left: '#FFD899'\n            right: '#FFF4DC'\n          stroke:\n            color: '#B85E10'\n            width: 1.3\n          text:\n            orient: screen\n            weight: '600'\n            size: 23\n            color: '#192D41'\n            boxBg: '#FFFFFF'\n    connectors:\n    - from: checkout.port-right\n      to: events.port-left\n      routing: orthogonal2\n      arrow: triangle\n      stroke:\n        color: '#35465D'\n        width: 3\n    - from: etl.port-right\n      to: logs.port-left\n      routing: orthogonal2\n      arrow: triangle\n      stroke:\n        color: '#35465D'\n        width: 3\n    - from: events.port-right-76\n      to: archive.port-left-22\n      routing: orthogonal2\n      arrow: triangle\n      stroke:\n        color: '#35465D'\n        width: 3\n    - from: logs.port-right-24\n      to: archive.port-left-78\n      routing: orthogonal2\n      arrow: triangle\n      stroke:\n        color: '#35465D'\n        width: 3\n",
+  "layout_state": {
+    "presentation": "compact",
+    "purpose": "overview",
+    "display_width": 960,
+    "version": 1,
+    "positions": {
+      "central": {
+        "x": 748,
+        "y": 224,
+        "z": 0,
+        "w": 245,
+        "d": 216,
+        "h": 10
+      },
+      "central/archive": {
+        "x": 40,
+        "y": 40,
+        "z": 12,
+        "w": 165,
+        "d": 136,
+        "h": 26
+      },
+      "data": {
+        "x": 8,
+        "y": 434,
+        "z": 0,
+        "w": 545,
+        "d": 216,
+        "h": 10
+      },
+      "data/etl": {
+        "x": 40,
+        "y": 40,
+        "z": 12,
+        "w": 165,
+        "d": 136,
+        "h": 26
+      },
+      "data/logs": {
+        "x": 340,
+        "y": 40,
+        "z": 12,
+        "w": 165,
+        "d": 136,
+        "h": 26
+      },
+      "web": {
+        "x": 8,
+        "y": 24,
+        "z": 0,
+        "w": 545,
+        "d": 219.85,
+        "h": 10
+      },
+      "web/checkout": {
+        "x": 40,
+        "y": 40,
+        "z": 12,
+        "w": 165,
+        "d": 136,
+        "h": 26
+      },
+      "web/events": {
+        "x": 340,
+        "y": 40,
+        "z": 12,
+        "w": 165,
+        "d": 136,
+        "h": 26
+      }
+    }
+  }
+}

@@ -1,0 +1,10 @@
+namespace: oci
+version: "1"
+source: "iso-topology • Oracle Cloud Infrastructure service labels with generic symbols"
+license: Apache-2.0 (iso-topology glyphs)
+portable: true
+boundaries: ["Tenancy", "Compartment", "VCN", "Subnet"]
+services:
+  - {id: lb, name: "Load Balancer", category: network, aliases: ["负载均衡"], icon: "iso://glyph/globe/AE332A"}
+  - {id: compute, name: "Compute", category: compute, aliases: ["计算"], icon: "iso://glyph/cpu/AE332A"}
+  - {id: adb, name: "Autonomous Database", category: database, aliases: ["数据库"], icon: "iso://glyph/database/AE332A"}

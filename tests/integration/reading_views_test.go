@@ -1,8 +1,10 @@
 package integration_test
 
 import (
+	"bytes"
 	"encoding/json"
 	iso "github.com/NexusFox88/iso-topology"
+	"github.com/NexusFox88/iso-topology/internal/provider"
 	"math"
 	"strings"
 	"testing"
@@ -125,5 +127,30 @@ func TestReadingParallelEdgesAreCoveredOrExplicitlyUncovered(t *testing.T) {
 	}
 	if b.Complete && len(missing) > 0 {
 		t.Fatal("false complete coverage")
+	}
+}
+
+func TestCloudReplicationReadingView(t *testing.T) {
+	source, err := provider.Template("aws-dual-az")
+	if err != nil {
+		t.Fatal(err)
+	}
+	doc, err := iso.ParseYAML([]byte(source))
+	if err != nil {
+		t.Fatal(err)
+	}
+	before, _ := json.Marshal(doc)
+	for _, width := range []float64{320, 576, 960, 1440, 1600} {
+		bundle, err := iso.BuildReadingBundle(doc, width)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if !bundle.Complete || len(bundle.Edges[6]) == 0 {
+			t.Fatalf("missing replication detail at %g: nodes %v, edges %v", width, bundle.UncoveredNodes, bundle.UncoveredEdges)
+		}
+	}
+	after, _ := json.Marshal(doc)
+	if !bytes.Equal(before, after) {
+		t.Fatal("reading view changed the editable diagram")
 	}
 }

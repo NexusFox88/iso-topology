@@ -31,6 +31,9 @@
     {"Name": "Frac", "Type": "float64", "Tag": "json:\"frac\"", "Anonymous": false}
   ],
   "Canvas": [
+    {"Name": "Scopes", "Type": "[]Scope", "Tag": "yaml:\"scopes,omitempty\" json:\"scopes,omitempty\"", "Anonymous": false},
+    {"Name": "ServiceAssets", "Type": "map[string]string", "Tag": "yaml:\"serviceAssets,omitempty\" json:\"serviceAssets,omitempty\"", "Anonymous": false},
+    {"Name": "IconMode", "Type": "string", "Tag": "yaml:\"iconMode,omitempty\" json:\"iconMode,omitempty\"", "Anonymous": false},
     {"Name": "Routing", "Type": "string", "Tag": "yaml:\"routing,omitempty\" json:\"routing,omitempty\"", "Anonymous": false},
     {"Name": "Background", "Type": "string", "Tag": "yaml:\"background,omitempty\" json:\"background,omitempty\"", "Anonymous": false},
     {"Name": "Grid", "Type": "string", "Tag": "yaml:\"grid,omitempty\" json:\"grid,omitempty\"", "Anonymous": false},
@@ -113,6 +116,7 @@
     {"Name": "Elbow", "Type": "string", "Tag": "yaml:\"elbow,omitempty\" json:\"elbow,omitempty\"", "Anonymous": false},
     {"Name": "Bend", "Type": "*WorldPoint", "Tag": "yaml:\"bend,omitempty\" json:\"bend,omitempty\"", "Anonymous": false},
     {"Name": "Waypoints", "Type": "[]WorldPoint", "Tag": "yaml:\"waypoints,omitempty\" json:\"waypoints,omitempty\"", "Anonymous": false},
+    {"Name": "PlanWaypoints", "Type": "[]WorldPoint", "Tag": "yaml:\"planWaypoints,omitempty\" json:\"planWaypoints,omitempty\"", "Anonymous": false},
     {"Name": "Waypoints3D", "Type": "[]WorldPoint", "Tag": "yaml:\"waypoints3d,omitempty\" json:\"waypoints3d,omitempty\"", "Anonymous": false},
     {"Name": "Routing", "Type": "string", "Tag": "yaml:\"routing,omitempty\" json:\"routing,omitempty\"", "Anonymous": false}
   ],

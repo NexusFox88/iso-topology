@@ -1,0 +1,290 @@
+canvas:
+  scopes:
+    - {id: pool, label: Web auto scaling, members: [web_a, web_b], color: "#087F77"}
+  iconMode: face
+  padding: 38
+  background: '#FFFFFF'
+theme:
+  text:
+    family: Source Sans Pro
+    size: 21
+    color: '#192D41'
+nodes:
+  scene:
+    shape: composite
+    parts:
+    - id: alb
+      label: Application LB
+      shape: rectangle
+      icon: cloud://aws@1/alb
+      geom:
+        w: 165
+        d: 136
+        h: 26
+      offset:
+        wx: -350
+        wy: 244
+        wz: 22
+      style:
+        palette:
+          top: '#FFFFFF'
+          left: '#FFD899'
+          right: '#FFF4DC'
+        stroke:
+          color: '#B85E10'
+          width: 1.3
+        text:
+          orient: screen
+          weight: '600'
+          size: 23
+          color: '#192D41'
+          boxBg: '#FFFFFF'
+    - id: az_a
+      label: AZ A · Private
+      shape: group
+      offset:
+        wx: 0
+        wy: 0
+      geom:
+        h: 10
+      style:
+        palette:
+          top: '#FFF4DC'
+          left: '#FFD899'
+          right: '#FFF4DC'
+        stroke:
+          color: '#B85E10'
+          width: 1
+        text:
+          size: 30
+          color: '#B85E10'
+          weight: '600'
+      parts:
+      - id: web_a
+        label: Web A
+        shape: rectangle
+        icon: cloud://aws@1/ec2
+        geom:
+          w: 165
+          d: 136
+          h: 26
+        offset:
+          wx: 48
+          wy: 64
+          wz: 12
+        style:
+          palette:
+            top: '#FFFFFF'
+            left: '#FFD899'
+            right: '#FFF4DC'
+          stroke:
+            color: '#B85E10'
+            width: 1.3
+          text:
+            orient: screen
+            weight: '600'
+            size: 23
+            color: '#192D41'
+            boxBg: '#FFFFFF'
+      - id: api_a
+        label: API A
+        shape: rectangle
+        icon: cloud://aws@1/ecs
+        geom:
+          w: 165
+          d: 136
+          h: 26
+        offset:
+          wx: 348
+          wy: 64
+          wz: 12
+        style:
+          palette:
+            top: '#FFFFFF'
+            left: '#FFD899'
+            right: '#FFF4DC'
+          stroke:
+            color: '#B85E10'
+            width: 1.3
+          text:
+            orient: screen
+            weight: '600'
+            size: 23
+            color: '#192D41'
+            boxBg: '#FFFFFF'
+      - id: db
+        label: RDS primary
+        shape: rectangle
+        icon: cloud://aws@1/rds
+        geom:
+          w: 165
+          d: 136
+          h: 26
+        offset:
+          wx: 648
+          wy: 64
+          wz: 12
+        style:
+          palette:
+            top: '#FFFFFF'
+            left: '#FFD899'
+            right: '#FFF4DC'
+          stroke:
+            color: '#B85E10'
+            width: 1.3
+          text:
+            orient: screen
+            weight: '600'
+            size: 23
+            color: '#192D41'
+            boxBg: '#FFFFFF'
+    - id: az_b
+      label: AZ B · Private
+      shape: group
+      offset:
+        wx: 0
+        wy: 390
+      geom:
+        h: 10
+      style:
+        palette:
+          top: '#FFF4DC'
+          left: '#FFD899'
+          right: '#FFF4DC'
+        stroke:
+          color: '#B85E10'
+          width: 1
+        text:
+          size: 30
+          color: '#B85E10'
+          weight: '600'
+      parts:
+      - id: web_b
+        label: Web B
+        shape: rectangle
+        icon: cloud://aws@1/ec2
+        geom:
+          w: 165
+          d: 136
+          h: 26
+        offset:
+          wx: 48
+          wy: 64
+          wz: 12
+        style:
+          palette:
+            top: '#FFFFFF'
+            left: '#FFD899'
+            right: '#FFF4DC'
+          stroke:
+            color: '#B85E10'
+            width: 1.3
+          text:
+            orient: screen
+            weight: '600'
+            size: 23
+            color: '#192D41'
+            boxBg: '#FFFFFF'
+      - id: api_b
+        label: API B
+        shape: rectangle
+        icon: cloud://aws@1/ecs
+        geom:
+          w: 165
+          d: 136
+          h: 26
+        offset:
+          wx: 348
+          wy: 64
+          wz: 12
+        style:
+          palette:
+            top: '#FFFFFF'
+            left: '#FFD899'
+            right: '#FFF4DC'
+          stroke:
+            color: '#B85E10'
+            width: 1.3
+          text:
+            orient: screen
+            weight: '600'
+            size: 23
+            color: '#192D41'
+            boxBg: '#FFFFFF'
+      - id: standby
+        label: Standby
+        shape: rectangle
+        icon: cloud://aws@1/rds
+        geom:
+          w: 165
+          d: 136
+          h: 26
+        offset:
+          wx: 648
+          wy: 64
+          wz: 12
+        style:
+          palette:
+            top: '#FFFFFF'
+            left: '#FFD899'
+            right: '#FFF4DC'
+          stroke:
+            color: '#B85E10'
+            width: 1.3
+          text:
+            orient: screen
+            weight: '600'
+            size: 23
+            color: '#192D41'
+            boxBg: '#FFFFFF'
+    connectors:
+    - from: alb.port-right-24
+      to: web_a.port-left
+      routing: orthogonal2
+      arrow: triangle
+      stroke:
+        color: '#35465D'
+        width: 3
+    - from: alb.port-right-76
+      to: web_b.port-left
+      routing: orthogonal2
+      arrow: triangle
+      stroke:
+        color: '#35465D'
+        width: 3
+    - from: web_a.port-right
+      to: api_a.port-left
+      routing: orthogonal2
+      arrow: triangle
+      stroke:
+        color: '#35465D'
+        width: 3
+    - from: web_b.port-right
+      to: api_b.port-left
+      routing: orthogonal2
+      arrow: triangle
+      stroke:
+        color: '#35465D'
+        width: 3
+    - from: api_a.port-right
+      to: db.port-left
+      routing: orthogonal2
+      arrow: triangle
+      stroke:
+        color: '#35465D'
+        width: 3
+    - from: api_b.port-back
+      to: db.port-front-23
+      routing: orthogonal2
+      arrow: triangle
+      stroke:
+        color: '#35465D'
+        width: 3
+    - from: db.port-front-77
+      to: standby.port-back-77
+      routing: orthogonal2
+      arrow: triangle
+      stroke:
+        color: '#7D528C'
+        width: 3
+        dash: 7 5

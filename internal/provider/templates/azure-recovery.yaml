@@ -1,0 +1,223 @@
+canvas:
+  iconMode: face
+  padding: 38
+  background: '#FFFFFF'
+theme:
+  text:
+    family: Source Sans Pro
+    size: 21
+    color: '#192D41'
+nodes:
+  scene:
+    shape: composite
+    parts:
+    - id: tm
+      label: Traffic Manager
+      shape: rectangle
+      icon: cloud://azure@1/traffic
+      geom:
+        w: 165
+        d: 136
+        h: 26
+      offset:
+        wx: -290
+        wy: 240
+        wz: 22
+      style:
+        palette:
+          top: '#FFFFFF'
+          left: '#ACD9F7'
+          right: '#EAF6FF'
+        stroke:
+          color: '#0268AB'
+          width: 1.3
+        text:
+          orient: screen
+          weight: '600'
+          size: 23
+          color: '#192D41'
+          boxBg: '#FFFFFF'
+    - id: primary
+      label: Primary region
+      shape: group
+      offset:
+        wx: 0
+        wy: 0
+      geom:
+        h: 10
+      style:
+        palette:
+          top: '#EAF6FF'
+          left: '#ACD9F7'
+          right: '#EAF6FF'
+        stroke:
+          color: '#0268AB'
+          width: 1
+        text:
+          size: 25
+          color: '#0268AB'
+          weight: '600'
+      parts:
+      - id: web
+        label: Web
+        shape: rectangle
+        icon: cloud://azure@1/web-app
+        geom:
+          w: 165
+          d: 136
+          h: 26
+        offset:
+          wx: 48
+          wy: 64
+          wz: 12
+        style:
+          palette:
+            top: '#FFFFFF'
+            left: '#ACD9F7'
+            right: '#EAF6FF'
+          stroke:
+            color: '#0268AB'
+            width: 1.3
+          text:
+            orient: screen
+            weight: '600'
+            size: 23
+            color: '#192D41'
+            boxBg: '#FFFFFF'
+      - id: db
+        label: SQL primary
+        shape: rectangle
+        icon: cloud://azure@1/sql
+        geom:
+          w: 165
+          d: 136
+          h: 26
+        offset:
+          wx: 348
+          wy: 64
+          wz: 12
+        style:
+          palette:
+            top: '#FFFFFF'
+            left: '#ACD9F7'
+            right: '#EAF6FF'
+          stroke:
+            color: '#0268AB'
+            width: 1.3
+          text:
+            orient: screen
+            weight: '600'
+            size: 23
+            color: '#192D41'
+            boxBg: '#FFFFFF'
+    - id: recovery
+      label: Recovery region
+      shape: group
+      offset:
+        wx: 0
+        wy: 360
+      geom:
+        h: 10
+      style:
+        palette:
+          top: '#EAF6FF'
+          left: '#ACD9F7'
+          right: '#EAF6FF'
+        stroke:
+          color: '#0268AB'
+          width: 1
+        text:
+          size: 25
+          color: '#0268AB'
+          weight: '600'
+      parts:
+      - id: backup
+        label: Warm site
+        shape: rectangle
+        icon: cloud://azure@1/web-app
+        geom:
+          w: 165
+          d: 136
+          h: 26
+        offset:
+          wx: 48
+          wy: 64
+          wz: 12
+        style:
+          palette:
+            top: '#FFFFFF'
+            left: '#ACD9F7'
+            right: '#EAF6FF'
+          stroke:
+            color: '#0268AB'
+            width: 1.3
+          text:
+            orient: screen
+            weight: '600'
+            size: 23
+            color: '#192D41'
+            boxBg: '#FFFFFF'
+      - id: replica
+        label: Secondary
+        shape: rectangle
+        icon: cloud://azure@1/sql
+        geom:
+          w: 165
+          d: 136
+          h: 26
+        offset:
+          wx: 348
+          wy: 64
+          wz: 12
+        style:
+          palette:
+            top: '#FFFFFF'
+            left: '#ACD9F7'
+            right: '#EAF6FF'
+          stroke:
+            color: '#0268AB'
+            width: 1.3
+          text:
+            orient: screen
+            weight: '600'
+            size: 23
+            color: '#192D41'
+            boxBg: '#FFFFFF'
+    connectors:
+    - from: tm.port-right-24
+      to: web.port-left
+      routing: orthogonal2
+      arrow: triangle
+      stroke:
+        color: '#35465D'
+        width: 3
+    - from: tm.port-right-76
+      to: backup.port-left
+      routing: orthogonal2
+      arrow: triangle
+      stroke:
+        color: '#7D528C'
+        width: 3
+        dash: 7 5
+    - from: web.port-right
+      to: db.port-left
+      routing: orthogonal2
+      arrow: triangle
+      stroke:
+        color: '#35465D'
+        width: 3
+    - from: backup.port-right
+      to: replica.port-left
+      routing: orthogonal2
+      arrow: triangle
+      stroke:
+        color: '#35465D'
+        width: 3
+    - from: db.port-front
+      to: replica.port-back
+      routing: orthogonal2
+      arrow: triangle
+      stroke:
+        color: '#7D528C'
+        width: 3
+        dash: 7 5

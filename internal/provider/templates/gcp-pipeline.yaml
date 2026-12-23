@@ -1,0 +1,214 @@
+canvas:
+  iconMode: face
+  padding: 38
+  background: '#FFFFFF'
+theme:
+  text:
+    family: Source Sans Pro
+    size: 21
+    color: '#192D41'
+nodes:
+  scene:
+    shape: composite
+    parts:
+    - id: inbound
+      label: Events project
+      shape: group
+      offset:
+        wx: 0
+        wy: 0
+      geom:
+        h: 10
+      style:
+        palette:
+          top: '#EDF3FF'
+          left: '#ADCDFF'
+          right: '#EDF3FF'
+        stroke:
+          color: '#1D57B3'
+          width: 1
+        text:
+          size: 26
+          color: '#1D57B3'
+          weight: '600'
+      parts:
+      - id: run
+        label: Cloud Run
+        shape: rectangle
+        icon: cloud://gcp@1/run
+        geom:
+          w: 165
+          d: 136
+          h: 26
+        offset:
+          wx: 48
+          wy: 64
+          wz: 12
+        style:
+          palette:
+            top: '#FFFFFF'
+            left: '#ADCDFF'
+            right: '#EDF3FF'
+          stroke:
+            color: '#1D57B3'
+            width: 1.3
+          text:
+            orient: screen
+            weight: '600'
+            size: 23
+            color: '#192D41'
+            boxBg: '#FFFFFF'
+      - id: topic
+        label: Pub/Sub
+        shape: rectangle
+        icon: cloud://gcp@1/pubsub
+        geom:
+          w: 165
+          d: 136
+          h: 26
+        offset:
+          wx: 348
+          wy: 64
+          wz: 12
+        style:
+          palette:
+            top: '#FFFFFF'
+            left: '#ADCDFF'
+            right: '#EDF3FF'
+          stroke:
+            color: '#1D57B3'
+            width: 1.3
+          text:
+            orient: screen
+            weight: '600'
+            size: 23
+            color: '#192D41'
+            boxBg: '#FFFFFF'
+    - id: analytics
+      label: Analytics
+      shape: group
+      offset:
+        wx: 720
+        wy: 0
+      geom:
+        h: 10
+      style:
+        palette:
+          top: '#EDF3FF'
+          left: '#ADCDFF'
+          right: '#EDF3FF'
+        stroke:
+          color: '#1D57B3'
+          width: 1
+        text:
+          size: 26
+          color: '#1D57B3'
+          weight: '600'
+      parts:
+      - id: pipe
+        label: Dataflow
+        shape: rectangle
+        icon: cloud://gcp@1/dataflow
+        geom:
+          w: 165
+          d: 136
+          h: 26
+        offset:
+          wx: 48
+          wy: 64
+          wz: 12
+        style:
+          palette:
+            top: '#FFFFFF'
+            left: '#ADCDFF'
+            right: '#EDF3FF'
+          stroke:
+            color: '#1D57B3'
+            width: 1.3
+          text:
+            orient: screen
+            weight: '600'
+            size: 23
+            color: '#192D41'
+            boxBg: '#FFFFFF'
+      - id: bq
+        label: BigQuery
+        shape: rectangle
+        icon: cloud://gcp@1/bigquery
+        geom:
+          w: 165
+          d: 136
+          h: 26
+        offset:
+          wx: 348
+          wy: 64
+          wz: 12
+        style:
+          palette:
+            top: '#FFFFFF'
+            left: '#ADCDFF'
+            right: '#EDF3FF'
+          stroke:
+            color: '#1D57B3'
+            width: 1.3
+          text:
+            orient: screen
+            weight: '600'
+            size: 23
+            color: '#192D41'
+            boxBg: '#FFFFFF'
+    - id: raw
+      label: Archive
+      shape: rectangle
+      icon: cloud://gcp@1/storage
+      geom:
+        w: 165
+        d: 136
+        h: 26
+      offset:
+        wx: 768
+        wy: 430
+        wz: 22
+      style:
+        palette:
+          top: '#FFFFFF'
+          left: '#ADCDFF'
+          right: '#EDF3FF'
+        stroke:
+          color: '#1D57B3'
+          width: 1.3
+        text:
+          orient: screen
+          weight: '600'
+          size: 23
+          color: '#192D41'
+          boxBg: '#FFFFFF'
+    connectors:
+    - from: run.port-right
+      to: topic.port-left
+      routing: orthogonal2
+      arrow: triangle
+      stroke:
+        color: '#35465D'
+        width: 3
+    - from: topic.port-right
+      to: pipe.port-left
+      routing: orthogonal2
+      arrow: triangle
+      stroke:
+        color: '#35465D'
+        width: 3
+    - from: pipe.port-right
+      to: bq.port-left
+      routing: orthogonal2
+      arrow: triangle
+      stroke:
+        color: '#35465D'
+        width: 3
+    - from: pipe.port-front-87
+      to: raw.port-back-87
+      routing: orthogonal2
+      arrow: triangle
+      stroke:
+        color: '#35465D'
+        width: 3

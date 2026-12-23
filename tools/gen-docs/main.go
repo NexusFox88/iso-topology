@@ -528,11 +528,14 @@ func canvasSchema() map[string]any {
 		"type":        "object",
 		"description": "Document-level backdrop (iso ground grid, solid color, etc.)",
 		"properties": map[string]any{
-			"routing":    map[string]any{"type": "string", "enum": []string{"", "negotiated"}, "description": "Opt-in bounded congestion negotiation. Omit to retain ordinary route behavior."},
-			"background": map[string]any{"type": "string", "description": "Solid background color (CSS color)."},
-			"grid":       map[string]any{"type": "string", "enum": []string{"iso", "dots", "hatch", "solid", "none"}, "description": "Backdrop pattern. iso = diamond rhombus lattice."},
-			"gridColor":  map[string]any{"type": "string", "description": "Pattern stroke / dot color."},
-			"gridStep":   map[string]any{"type": "number", "description": "Tile size in world units (default 40)."},
+			"scopes":        map[string]any{"type": "array", "items": map[string]any{"type": "object", "required": []string{"id", "label", "members"}, "properties": map[string]any{"id": map[string]any{"type": "string"}, "label": map[string]any{"type": "string"}, "members": map[string]any{"type": "array", "uniqueItems": true, "minItems": 1, "items": map[string]any{"type": "string"}}, "color": map[string]any{"type": "string", "pattern": "^#[a-fA-F0-9]{6}$"}, "hidden": map[string]any{"type": "boolean"}}}},
+			"serviceAssets": map[string]any{"type": "object", "additionalProperties": map[string]any{"type": "string"}, "description": "Offline image bindings keyed by versioned service reference."},
+			"iconMode":      map[string]any{"type": "string", "enum": []string{"", "face", "upright", "floating"}, "description": "Use face for a projected service icon in 2.5D and a planar icon in top view."},
+			"routing":       map[string]any{"type": "string", "enum": []string{"", "negotiated"}, "description": "Opt-in bounded congestion negotiation. Omit to retain ordinary route behavior."},
+			"background":    map[string]any{"type": "string", "description": "Solid background color (CSS color)."},
+			"grid":          map[string]any{"type": "string", "enum": []string{"iso", "dots", "hatch", "solid", "none"}, "description": "Backdrop pattern. iso = diamond rhombus lattice."},
+			"gridColor":     map[string]any{"type": "string", "description": "Pattern stroke / dot color."},
+			"gridStep":      map[string]any{"type": "number", "description": "Tile size in world units (default 40)."},
 		},
 	}
 }
@@ -764,6 +767,7 @@ func connectorSchema() map[string]any {
 			"labelFontWeight": map[string]any{"type": "string", "description": "Default 600. Embedded font weights: 400, 600, 700; normal and bold aliases."},
 			"arrow":           map[string]any{"type": "string", "enum": []string{"none", "triangle"}},
 			"routing":         map[string]any{"type": "string", "enum": []string{"straight", "orthogonal", "orthogonal2", "bezier"}, "description": "orthogonal bends along iso ground axes (grid-aligned); bezier = soft quadratic arc."},
+			"planWaypoints":   map[string]any{"type": "array", "maxItems": 512, "items": worldPointSchema(), "description": "Plan-only interior XY corners for orthogonal routes. Remove to resume the shared path."},
 			"waypoints3d":     map[string]any{"type": "array", "maxItems": 512, "items": worldPointSchema(), "description": "Explicit interior XYZ world corners for orthogonal/orthogonal2. Omitted coordinates are absolute zero. A nonempty list overrides waypoints, bend and automatic routing; endpoints remain resolved from from/to."},
 			"stroke": map[string]any{
 				"type": "object",

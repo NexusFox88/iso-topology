@@ -9,6 +9,7 @@ import (
 	"github.com/NexusFox88/iso-topology/internal/catalog"
 	"github.com/NexusFox88/iso-topology/internal/layout"
 	model "github.com/NexusFox88/iso-topology/internal/model"
+	"github.com/NexusFox88/iso-topology/internal/routing"
 )
 
 // checkGeom flags geometry that renders degenerate or corrupts the canvas:
@@ -154,7 +155,7 @@ func checkAnchor(ref, path string, allIDs map[string]struct{}, issues *[]model.I
 	if _, ok := allIDs[id]; !ok {
 		return
 	}
-	if model.Contains(model.AnchorNames, suffix) {
+	if model.Contains(model.AnchorNames, suffix) || routing.IsFixedPortRef(ref) {
 		return
 	}
 	*issues = append(*issues, model.Issue{

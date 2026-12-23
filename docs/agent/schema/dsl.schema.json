@@ -135,6 +135,16 @@
           "description": "Tile size in world units (default 40).",
           "type": "number"
         },
+        "iconMode": {
+          "description": "Use face for a projected service icon in 2.5D and a planar icon in top view.",
+          "enum": [
+            "",
+            "face",
+            "upright",
+            "floating"
+          ],
+          "type": "string"
+        },
         "routing": {
           "description": "Opt-in bounded congestion negotiation. Omit to retain ordinary route behavior.",
           "enum": [
@@ -142,6 +152,47 @@
             "negotiated"
           ],
           "type": "string"
+        },
+        "scopes": {
+          "items": {
+            "properties": {
+              "color": {
+                "pattern": "^#[a-fA-F0-9]{6}$",
+                "type": "string"
+              },
+              "hidden": {
+                "type": "boolean"
+              },
+              "id": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "members": {
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 1,
+                "type": "array",
+                "uniqueItems": true
+              }
+            },
+            "required": [
+              "id",
+              "label",
+              "members"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "serviceAssets": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Offline image bindings keyed by versioned service reference.",
+          "type": "object"
         }
       },
       "type": "object"
@@ -374,6 +425,25 @@
                 "labelFontWeight": {
                   "description": "Default 600. Embedded font weights: 400, 600, 700; normal and bold aliases.",
                   "type": "string"
+                },
+                "planWaypoints": {
+                  "description": "Plan-only interior XY corners for orthogonal routes. Remove to resume the shared path.",
+                  "items": {
+                    "properties": {
+                      "wx": {
+                        "type": "number"
+                      },
+                      "wy": {
+                        "type": "number"
+                      },
+                      "wz": {
+                        "type": "number"
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "maxItems": 512,
+                  "type": "array"
                 },
                 "routing": {
                   "description": "orthogonal bends along iso ground axes (grid-aligned); bezier = soft quadratic arc.",

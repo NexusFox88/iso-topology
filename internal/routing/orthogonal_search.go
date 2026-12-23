@@ -164,6 +164,10 @@ func (b *routeSearchBudget) spend() bool {
 	return true
 }
 func routeWithSearchBudget(src, dst RouterAnchor, obstacles []geometry.PlanRect, placedRoutes [][][2]float64, clearance bool, budget *routeSearchBudget) [][2]float64 {
+	return searchCorridor(src, dst, obstacles, placedRoutes, clearance, budget, false)
+}
+
+func searchCorridor(src, dst RouterAnchor, obstacles []geometry.PlanRect, placedRoutes [][][2]float64, clearance bool, budget *routeSearchBudget, protectEndpoints bool) [][2]float64 {
 	if math.Abs(src.X-dst.X) < 1e-6 && math.Abs(src.Y-dst.Y) < 1e-6 {
 		return nil
 	}
@@ -182,7 +186,7 @@ func routeWithSearchBudget(src, dst RouterAnchor, obstacles []geometry.PlanRect,
 	}
 	var obs []geometry.PlanRect
 	for _, r := range obstacles {
-		if r.Id == src.ID || r.Id == dst.ID || r.H <= geometry.PlanThinH ||
+		if !protectEndpoints && (r.Id == src.ID || r.Id == dst.ID) || r.H <= geometry.PlanThinH ||
 			!geometry.SameFloor(routeZ, r) || !clearance && geometry.EnclosesBoth(r, srcR, dstR) {
 			continue
 		}

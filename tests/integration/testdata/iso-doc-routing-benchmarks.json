@@ -1096,5 +1096,66 @@
     "source": "development/visual-benchmarks/assembly/visual-vocabulary.yaml",
     "before": [],
     "max_bends": []
+  },
+  {
+    "source": "internal/provider/templates/aws-dual-az.yaml",
+    "before": [
+      2,
+      2,
+      0,
+      0,
+      0,
+      2,
+      0
+    ],
+    "max_bends": [
+      2,
+      2,
+      0,
+      0,
+      0,
+      2,
+      0
+    ]
+  },
+  {
+    "source": "internal/provider/templates/azure-web.yaml",
+    "before": [
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      1,
+      2,
+      0
+    ],
+    "max_bends": [
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      1,
+      2,
+      0
+    ]
+  },
+  {
+    "source": "internal/provider/templates/multi-origin.yaml",
+    "before": [
+      2,
+      2,
+      0,
+      0
+    ],
+    "max_bends": [
+      2,
+      2,
+      0,
+      0
+    ]
   }
 ]

@@ -2,6 +2,7 @@ package style
 
 import (
 	"fmt"
+	"math"
 
 	"github.com/NexusFox88/iso-topology/internal/geometry"
 	model "github.com/NexusFox88/iso-topology/internal/model"
@@ -62,10 +63,28 @@ func PlanEdgeStyle(c *model.Connector) (string, string, float64, string) {
 		sw = *c.Stroke.Width
 	}
 	dash := ""
-	if c.Stroke != nil && c.Stroke.Dash == "dashed" {
-		dash = "6 5"
-	} else if c.Stroke != nil && c.Stroke.Dash == "dotted" {
-		dash = "2 4"
+	if c.Stroke != nil {
+		dash, _ = ConnectorDash(c.Stroke.Dash)
 	}
 	return stroke, casing, sw, dash
+}
+
+// PlanIcon reserves a strip inside the existing footprint. Both title
+// measurement and paint consume this same budget, leaving ports unchanged.
+func PlanIcon(r geometry.PlanRect) (size, reserve float64) {
+	if r.ServiceIcon == "" || r.Container {
+		return 0, 0
+	}
+	size = math.Max(0, math.Min(r.W-16, r.D-12))
+	if r.Label == "" {
+		return size * .8, 0
+	}
+	// A single rounding step keeps half-centipixel icon origins on the
+	// same side of the SVG rounding boundary on ARM64 and WASM.
+	available := math.FMA(-2.35, r.FontSize, size) - 6
+	size = math.Max(0, math.Min(size*.58, available))
+	if size == 0 {
+		return 0, 0
+	}
+	return size, size + 6
 }

@@ -1,0 +1,214 @@
+canvas:
+  iconMode: face
+  padding: 38
+  background: '#FFFFFF'
+theme:
+  text:
+    family: Source Sans Pro
+    size: 21
+    color: '#192D41'
+nodes:
+  scene:
+    shape: composite
+    parts:
+    - id: lb
+      label: Global LB
+      shape: rectangle
+      icon: cloud://gcp@1/lb
+      geom:
+        w: 165
+        d: 136
+        h: 26
+      offset:
+        wx: -300
+        wy: 250
+        wz: 22
+      style:
+        palette:
+          top: '#FFFFFF'
+          left: '#ADCDFF'
+          right: '#EDF3FF'
+        stroke:
+          color: '#1D57B3'
+          width: 1.3
+        text:
+          orient: screen
+          weight: '600'
+          size: 23
+          color: '#192D41'
+          boxBg: '#FFFFFF'
+    - id: region_east
+      label: US East
+      shape: group
+      offset:
+        wx: 0
+        wy: 0
+      geom:
+        h: 10
+      style:
+        palette:
+          top: '#EDF3FF'
+          left: '#ADCDFF'
+          right: '#EDF3FF'
+        stroke:
+          color: '#1D57B3'
+          width: 1
+        text:
+          size: 24
+          color: '#1D57B3'
+          weight: '600'
+      parts:
+      - id: api
+        label: East API
+        shape: rectangle
+        icon: cloud://gcp@1/run
+        geom:
+          w: 165
+          d: 136
+          h: 26
+        offset:
+          wx: 48
+          wy: 64
+          wz: 12
+        style:
+          palette:
+            top: '#FFFFFF'
+            left: '#ADCDFF'
+            right: '#EDF3FF'
+          stroke:
+            color: '#1D57B3'
+            width: 1.3
+          text:
+            orient: screen
+            weight: '600'
+            size: 23
+            color: '#192D41'
+            boxBg: '#FFFFFF'
+      - id: east
+        label: East bucket
+        shape: rectangle
+        icon: cloud://gcp@1/storage
+        geom:
+          w: 165
+          d: 136
+          h: 26
+        offset:
+          wx: 348
+          wy: 64
+          wz: 12
+        style:
+          palette:
+            top: '#FFFFFF'
+            left: '#ADCDFF'
+            right: '#EDF3FF'
+          stroke:
+            color: '#1D57B3'
+            width: 1.3
+          text:
+            orient: screen
+            weight: '600'
+            size: 23
+            color: '#192D41'
+            boxBg: '#FFFFFF'
+    - id: region_west
+      label: US West
+      shape: group
+      offset:
+        wx: 0
+        wy: 380
+      geom:
+        h: 10
+      style:
+        palette:
+          top: '#EDF3FF'
+          left: '#ADCDFF'
+          right: '#EDF3FF'
+        stroke:
+          color: '#1D57B3'
+          width: 1
+        text:
+          size: 24
+          color: '#1D57B3'
+          weight: '600'
+      parts:
+      - id: svc
+        label: West API
+        shape: rectangle
+        icon: cloud://gcp@1/run
+        geom:
+          w: 165
+          d: 136
+          h: 26
+        offset:
+          wx: 48
+          wy: 64
+          wz: 12
+        style:
+          palette:
+            top: '#FFFFFF'
+            left: '#ADCDFF'
+            right: '#EDF3FF'
+          stroke:
+            color: '#1D57B3'
+            width: 1.3
+          text:
+            orient: screen
+            weight: '600'
+            size: 23
+            color: '#192D41'
+            boxBg: '#FFFFFF'
+      - id: west
+        label: West bucket
+        shape: rectangle
+        icon: cloud://gcp@1/storage
+        geom:
+          w: 165
+          d: 136
+          h: 26
+        offset:
+          wx: 348
+          wy: 64
+          wz: 12
+        style:
+          palette:
+            top: '#FFFFFF'
+            left: '#ADCDFF'
+            right: '#EDF3FF'
+          stroke:
+            color: '#1D57B3'
+            width: 1.3
+          text:
+            orient: screen
+            weight: '600'
+            size: 23
+            color: '#192D41'
+            boxBg: '#FFFFFF'
+    connectors:
+    - from: lb.port-right-24
+      to: api.port-left
+      routing: orthogonal2
+      arrow: triangle
+      stroke:
+        color: '#35465D'
+        width: 3
+    - from: lb.port-right-76
+      to: svc.port-left
+      routing: orthogonal2
+      arrow: triangle
+      stroke:
+        color: '#35465D'
+        width: 3
+    - from: api.port-right
+      to: east.port-left
+      routing: orthogonal2
+      arrow: triangle
+      stroke:
+        color: '#35465D'
+        width: 3
+    - from: svc.port-right
+      to: west.port-left
+      routing: orthogonal2
+      arrow: triangle
+      stroke:
+        color: '#35465D'
+        width: 3

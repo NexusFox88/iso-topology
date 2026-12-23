@@ -41,7 +41,7 @@ async function studioFetch(url,init={}){
   if(data.report){
    const zh=typeof UILANG!=='undefined'&&UILANG==='zh',notes=[...(data.issues||[])];
    for(const defect of data.report.defects||[]){
-    if(['content-fragmentation','content-tower','content-missing','content-weight','content-word-break','composition-aspect'].includes(defect.kind))notes.push({severity:defect.severity,path:defect.location||'$',message:defect.message});
+    if(defect.kind.startsWith('service-')||['content-fragmentation','content-tower','content-missing','content-weight','content-word-break','composition-aspect'].includes(defect.kind))notes.push({severity:defect.severity,path:defect.location||'$',message:defect.message});
     if(defect.kind==='connector-space'){
      const index=Number((defect.location||'').split(':')[1]);
      notes.push({severity:'warning',path:Number.isInteger(index)?`nodes.scene.connectors[${index}]`:'$',message:zh?'箭头前的直线空间偏紧。请放大检查，或重新整理布局。':'Limited space before the arrow. Zoom in to inspect, or recompose the layout.'});
@@ -121,7 +121,7 @@ const I18N={
     hk_panel:"Show / hide editor", hk_help:"This panel",
     hk_pin:"Pin a node", hk_pin_v:"click it on the canvas",
     hk_jump:"Jump to an error", hk_jump_v:"click it in the issues panel", hk_delete:"Delete selected",
-    ctx_add:"＋ Add node", ctx_edit:"✎ Edit details", ctx_dup:"⧉ Duplicate", ctx_del:"✕ Delete",
+    services:"Cloud services", ctx_add:"＋ Add node", ctx_edit:"✎ Edit details", ctx_dup:"⧉ Duplicate", ctx_del:"✕ Delete",
     detail_title:"Edit details", detail_cancel:"Cancel", detail_apply:"Update",
     foot_hover:"Click a node or connection to edit · drag canvas to pan · Shift+drag to select",
     foot_zoom:"Scroll to zoom · drag canvas to pan · Shift+drag to select · double-click empty canvas to reset",
@@ -166,7 +166,7 @@ const I18N={
     hk_panel:"显示 / 隐藏编辑器", hk_help:"本面板",
     hk_pin:"固定节点", hk_pin_v:"在画布上点击它",
     hk_jump:"跳转到错误", hk_jump_v:"在问题面板中点击它", hk_delete:"删除选中对象",
-    ctx_add:"＋ 添加节点", ctx_edit:"✎ 编辑详情", ctx_dup:"⧉ 复制", ctx_del:"✕ 删除",
+    services:"云服务", ctx_add:"＋ 添加节点", ctx_edit:"✎ 编辑详情", ctx_dup:"⧉ 复制", ctx_del:"✕ 删除",
     detail_title:"编辑详情", detail_cancel:"取消", detail_apply:"更新",
     foot_hover:"单击节点或连线编辑 · 拖动画布平移 · Shift+拖动框选",
     foot_zoom:"滚轮缩放 · 拖动画布平移 · Shift+拖动框选 · 双击空白画布重置",
@@ -456,14 +456,18 @@ let connTarget=null;     // id of the node the pointer is currently over
 // Exposed on window so E2E tests (Playwright) can inspect it directly.
 window.interactionModel=null;
 window.screenLabels=null;
-function updateModel(data){
+function updateModel(data,preview=false){
  if(DESIGN_MODE&&data&&data.layout_state){
-  layoutState=data.layout_state;document.getElementById("design-purpose").value=layoutState.purpose||"overview";designRevision++;designValid=true;
+  // An initial or repeated preview of the very same source and state
+  // must not supersede an edit that is still waiting for its response.
+  if(!preview||!designIsCurrent()||JSON.stringify(data.layout_state)!==acceptedDesignLayout)designRevision++;
+  layoutState=data.layout_state;document.getElementById("design-purpose").value=layoutState.purpose||"overview";designValid=true;
   acceptedDesignSource=srcEl.value;acceptedDesignLayout=stateKey();
   setDirty(srcEl.value!==ORIGINAL);persistDraft();
  }
 
- if(data&&data.model) window.interactionModel=data.model;
+ if(data?.svg?.includes('data-empty-scene="1"'))window.interactionModel=[];
+ else if(data&&data.model) window.interactionModel=data.model;
  window.screenLabels=data&&Array.isArray(data.screenLabels)?data.screenLabels:null;
  screenLabelCache=null;
  window.connectorRoutes=data&&data.routes||[];
@@ -731,13 +735,14 @@ async function commitConnection(fromId,fromAnchor,toId,toAnchor){
   if(selectionSession&&!await selectionSession.flush())return false;
   if(!serverOK)return false;
   try{
+    const source=srcEl.value,revision=designRevision,projection=VIEWMODE;
     let url='/api/op?op=add-edge&from='+encodeURIComponent(fromId)+'&to='+encodeURIComponent(toId)+'&format='+encodeURIComponent(LANG);
     if(fromAnchor) url+='&fanchor='+encodeURIComponent(fromAnchor);
     if(toAnchor)   url+='&tanchor='+encodeURIComponent(toAnchor);
     const r=await studioFetch(url+projQS(),{method:'POST',body:srcEl.value});
     if(!r.ok) return false;
     const data=await r.json();
-    if(!data.svg||typeof data.yaml!=='string')return false;
+    if(!data.svg||typeof data.yaml!=='string'||source!==srcEl.value||revision!==designRevision||projection!==VIEWMODE)return false;
     const frame=captureSceneFrame();pushUndo();
     if(typeof data.yaml==='string'){ srcEl.value=data.yaml; setDirty(srcEl.value!==ORIGINAL);
       persistDraft(); }
@@ -826,7 +831,16 @@ function screenToWorldDelta(dsx,dsy){
 // Route provenance comes from the same render as the SVG. Editing a stale
 // diagram or an ambiguous projected overlap must never guess a world segment.
 function connectorRouteForPath(p){
-  if(window.connectorRouteSource!==srcEl.value || isTopView()) return null;
+  if(window.connectorRouteSource!==srcEl.value)return null;
+  if(isTopView()){
+    // Plan strokes are emitted as absolute M/L pairs. Never reuse the
+    // isometric segment index when editing a plan-only bend.
+    const path=p.getAttribute('d')||'';
+    if(!/^M[0-9. L-]+$/.test(path))return null;
+    const points=path.split(/[ML]/).slice(1).map(pair=>pair.trim().split(/ +/).map(Number));
+    const spans=points.slice(1).map((_,segment)=>({segment,route_segment:segment,t0:0,t1:1}));
+    return {world3d:points.map(([x,y])=>[x,y,0]),drawing:{kind:'polyline',points,editable:spans,body_coverage:{spans}}};
+  }
   return (window.connectorRoutes||[]).find(r=>r.index===+p.getAttribute('data-connector'))||null;
 }
 // Include visible legs without edit provenance: they still compete visually
@@ -1062,10 +1076,7 @@ const detailFields=document.getElementById('detailFields');
 const detailTitle=document.getElementById('detailTitle');
 let ctxTarget=null, detailTarget=null, detailAppearance=null, appearanceRead=0, detailGeneration=0, appearanceBusy=false;
 function escAttr(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');}
-// A part is a container (group/boundary/composite lane) if its source block
-// holds a nested `parts:` key. Containers can't be duplicated (children would
-// get colliding ids) or deleted from the canvas (it'd remove the whole lane),
-// matching the server-side guards in ApplyOp — so we hide those items.
+// Containers support recursive copies but remain protected from deletion.
 function isContainerId(id){
   const r=lineMap[id]; if(!r) return false;
   const lines=srcEl.value.split('\n');
@@ -1076,12 +1087,11 @@ function isContainerId(id){
 }
 function showCtx(x,y,kind,key){
   ctxTarget={kind,key};
-  // Add node only from the empty canvas; Duplicate leaf nodes only; Delete
-  // leaf nodes/edges; canvas itself is edit + add only; containers (lanes) are
-  // edit-only — structural ops on them corrupt or wipe a whole group.
   const container = kind==='node' && isContainerId(key);
   document.getElementById('ctxadd').hidden = kind!=='canvas';
-  document.getElementById('ctxdup').hidden = kind!=='node' || container;
+  document.getElementById('ctxcomponent').hidden=!container||LANG!=='yaml';
+  document.getElementById('ctxcomponent').textContent=UILANG==='zh'?'保存组件':'Save component';
+  document.getElementById('ctxdup').hidden = kind!=='node' || (container && LANG!=='yaml');
   document.getElementById('ctxdel').hidden = kind==='canvas' || container;
   ctxmenu.style.left=Math.min(x,innerWidth-160)+'px';
   ctxmenu.style.top=Math.min(y,innerHeight-110)+'px';
@@ -1092,24 +1102,128 @@ document.addEventListener('mousedown',e=>{ if(!ctxmenu.hidden && !ctxmenu.contai
 document.addEventListener('scroll',hideCtx,true);
 document.getElementById('ctxadd').addEventListener('click',()=>{ opCommit('add',{kind:'node',key:''}); });
 document.getElementById('ctxedit').addEventListener('click',()=>{ if(ctxTarget) openDetail(ctxTarget); });
-document.getElementById('ctxdup').addEventListener('click',()=>{ if(ctxTarget) opCommit('duplicate',ctxTarget); });
+document.getElementById('ctxdup').addEventListener('click',()=>{ if(ctxTarget) opCommit(LANG==='yaml'?'clone':'duplicate',ctxTarget); });
 document.getElementById('ctxdel').addEventListener('click',()=>{ if(ctxTarget) opCommit('delete',ctxTarget); });
+// Preview the exact submitted result. Both the source and layout revision
+// must still match at confirmation time, even in a plain YAML project.
+function previewGroup(svg,title,lines,accept,links=[],refresh=null){
+  const modal=document.createElement('dialog'),image=document.createElement('img'),zh=UILANG==='zh';
+  modal.className='group-preview';modal.setAttribute('aria-label',title);
+  const header=document.createElement('strong'),info=document.createElement('pre');
+  header.textContent=title;image.alt=title;
+  let url,version=0;
+  function update(svg,lines){
+    if(url)URL.revokeObjectURL(url);
+    url=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));
+    image.src=url;info.textContent=lines.join('\n');
+  }
+  update(svg,lines);
+  const ok=document.createElement('button'),cancel=document.createElement('button');
+  ok.textContent=accept;ok.dataset.action='confirm';
+  cancel.textContent=zh?'取消':'Cancel';cancel.dataset.action='cancel';
+  cancel.autofocus=true;
+  ok.onclick=()=>modal.close('ok');cancel.onclick=()=>modal.close();
+  modal.append(header,image,info);
+  if(links.length&&refresh){
+    const choices=document.createElement('fieldset'),legend=document.createElement('legend');
+    legend.textContent=zh?'为副本添加外部连接（原连线保留）':'Also connect the copy to these endpoints';
+    choices.append(legend);
+    for(const link of links){
+      const row=document.createElement('label'),box=document.createElement('input');
+      box.type='checkbox';box.value=String(link.index);
+      row.append(box,'#'+link.index+'   '+link.from+' → '+link.to);
+      choices.append(row);
+    }
+    choices.onchange=async()=>{
+      const request=++version;
+      ok.disabled=true;image.style.opacity='.4';
+      info.textContent=zh?'正在更新预览…':'Updating preview…';
+      try{
+        const indices=Array.from(choices.querySelectorAll(':checked'),el=>el.value);
+        const result=await refresh(indices);
+        if(!modal.open||version!==request)return;
+        if(!result){modal.close();return;}
+        update(result.svg,result.lines);
+        image.style.opacity='';ok.disabled=false;
+      }catch(e){
+        if(modal.open&&version===request)info.textContent=String(e.message||e);
+      }
+    };
+    modal.append(choices);
+  }
+  modal.append(ok,cancel);document.body.append(modal);
+  return new Promise(resolve=>{
+    modal.onclose=()=>{URL.revokeObjectURL(url);modal.remove();resolve(modal.returnValue==='ok'&&!ok.disabled);};
+    modal.showModal();
+  });
+}
+
+function cloneDetails(data){
+  const zh=UILANG==='zh',c=data.clone;
+  const lines=c.roots.map(id=>{
+    const next=c.ids[id],part=data.model?.find(p=>p.id===next);
+    return id+' → '+next+(part?'   x '+Math.round(part.x)+'   y '+Math.round(part.y):'');
+  });
+  for(const link of c.reconnected_links||[]){
+    const route=c.rerouted_edges?.includes(link.index)?(zh?'（重新布线）':' (rerouted)'):'';
+    lines.push('+#'+link.index+'   '+link.from+' → '+link.to+route);
+  }
+  if(c.copied_annotations?.length)lines.push((zh?'复制标注 · ':'Copied notes · ')+c.copied_annotations.join(', '));
+  if(c.outside_annotations?.length)lines.push((zh?'未复制标注 · ':'Notes left in place · ')+c.outside_annotations.join(', '));
+  return lines;
+}
+
 // Structural op (delete/duplicate): same write-back shape as commitMove.
 async function opCommit(op,t){
   if(selectionSession&&!await selectionSession.flush())return;
   hideCtx();
   if(!serverOK) return;
   try{
-    const r=await studioFetch('/api/op?op='+op+'&'+qpFor(t)+'&format='+encodeURIComponent(LANG)+projQS(),{method:'POST',body:srcEl.value});
-    if(!r.ok)throw Error(await r.text());
-    const data=await r.json();
-    if(!data.svg||typeof data.yaml!=='string')throw Error(L('render_failed'));
+    const source=srcEl.value, revision=designRevision, projection=VIEWMODE;
+    const options=new URLSearchParams();
+    if(op==='arrange'||op==='scope'){
+      for(const k of ['action','label','color','scale'])if(t[k]!=null)options.set(k,t[k]);
+      for(const id of t.ids||[])options.append('part',id);
+    }else if(op==='service'){
+      options.set('ref',t.ref);
+      if(t.drop)for(const [key,value] of Object.entries(t.drop))options.set(key,value);
+    }
+    else if(op==='clone'&&selection.has(t.key))for(const id of selection)options.append('part',id);
+    const current=()=>source===srcEl.value&&revision===designRevision&&projection===VIEWMODE;
+    const request=async()=>{
+      if(!current())return null;
+      const url='/api/op?op='+op+'&'+options+'&'+qpFor(t)+'&format='+encodeURIComponent(LANG)+projQS();
+      const r=await studioFetch(url,{method:'POST',body:source});
+      if(!r.ok)throw Error(await r.text());
+      const result=await r.json();
+      if(!result.svg||typeof result.yaml!=='string')throw Error(L('render_failed'));
+      return current()?result:null;
+    };
+    let data=await request();
+    if(!data)return;
+    if(data.clone){
+      const zh=UILANG==='zh',count=Object.keys(data.clone.ids).length,links=data.clone.internal_edges.length;
+      const title=zh?'复制 '+count+' 个节点和 '+links+' 条内部连线':'Copy '+count+' parts and '+links+' internal links';
+      let pending=0;
+      const refresh=async indices=>{
+        const generation=++pending;
+        options.set('reconnect',indices.join(','));
+        const next=await request();
+        if(!next||generation!==pending)return;
+        data=next;
+        return {svg:next.svg,lines:cloneDetails(next)};
+      };
+      if(!await previewGroup(data.svg,title,cloneDetails(data),zh?'复制':'Duplicate',data.clone.excluded_links,refresh))return;
+      if(!current())return;
+    }
+    const frame=t.drop?captureSceneFrame():null;
     pushUndo();
     if(typeof data.yaml==='string'){ srcEl.value=data.yaml; setDirty(srcEl.value!==ORIGINAL);
       persistDraft(); }
-    if(data.svg){ updateModel(data); zoomer.innerHTML=data.svg; buildMap(); paint(pinnedRange()); wireHover(); wireDrag(); adaptStage(); markRendered(); }
-    showIssues(data.issues||[]);
-  }catch(error){if(!error.stale)showIssues([{severity:'error',path:'$',message:String(error.message||error)}]);}
+    if(data.svg){ updateModel(data); zoomer.innerHTML=data.svg; buildMap(); paint(pinnedRange()); wireHover(); wireDrag(); adaptStage(); if(frame)restoreSceneFrame(frame); markRendered(); }
+    showIssues(data.issues||[]);return true;
+  }catch(error){if(!error.stale&&op==='service'){document.getElementById('services-status').textContent=error.message;return false;}
+   if(!error.stale)showIssues([{severity:'error',path:'$',message:String(error.message||error)}]);}
 }
 // deletePinned removes the currently pinned node/edge via the same op as the
 // right-click Delete. Containers (group/boundary lanes) are protected, matching
@@ -1306,9 +1420,10 @@ function insertEdgeArrow(){
   inline.insertBefore(arrow, inline.children[1]);
 }
 function copyStyleFrom(srcId){
-  studioFetch('/api/fields?kind=node&id='+encodeURIComponent(srcId)+'&format='+encodeURIComponent(LANG)+'&uilang='+encodeURIComponent(UILANG),{method:'POST',body:srcEl.value})
+  const generation=detailGeneration,source=srcEl.value,target=detailTarget;
+  studioFetch('/api/fields?kind=node&id='+encodeURIComponent(srcId)+'&format='+encodeURIComponent(LANG)+'&uilang='+encodeURIComponent(UILANG),{method:'POST',body:source})
     .then(r=>r.ok?r.json():null).then(data=>{
-      if(!data) return;
+      if(!data||generation!==detailGeneration||srcEl.value!==source||target!==detailTarget)return;
       (data.fields||[]).forEach(f=>{
         const p=f.key;
         const copyable=(p==='shape'||p==='preset'||p.indexOf('geom.')===0||(p.indexOf('style.')===0&&p.indexOf('style.text.')!==0));
@@ -1343,8 +1458,32 @@ function ddHTML(idsOrOpts, id, key, orig, cur, placeholder){
 }
 function selectHTML(f,id,key,orig){
   const ids=(f.options&&f.options.length)?f.options:nodeIds();
-  const cur=(f.value||'').split('.')[0]; // node part; drop any .face suffix
-  return ddHTML(ids, id, key, orig, cur, L('dd_none'));
+  const [cur,anchor='']=(f.value||'').split('.');
+  const dd=ddHTML(ids, id, key, orig, cur, L('dd_none'));
+  if(!['from','to'].includes(key)||LANG!=='yaml')return dd;
+  const zh=UILANG==='zh', endpoint=zh?(key==='from'?'起点':'终点'):(key==='from'?'Source':'Target');
+  const options=['','port-left','port-back','port-right','port-front'];
+  const labels=zh?['自动','左侧','后侧','右侧','前侧']:['Automatic','Left','Back','Right','Front'];
+  const fixed=anchor.match(/^(port-(?:left|back|right|front))(?:-([1-9][0-9]?))?$/);
+  const side=fixed?fixed[1]:anchor;
+  if(side&&!fixed){options.push(side);labels.push(side);}
+  const names=options.map((v,i)=>'<option value="'+escAttr(v)+'"'+(side===v?' selected':'')+'>'+esc(labels[i])+'</option>').join('');
+  return '<div class="edge-end" data-end="'+key+'">'+dd+
+    '<div class="port-controls"><select aria-label="'+endpoint+(zh?'端口':' port')+'">'+names+'</select>'+
+    '<label'+(fixed?'':' hidden')+'><input type="number" min="1" max="99" step="1" placeholder="50" value="'+(fixed?.[2]||'')+'" aria-label="'+endpoint+(zh?'沿边百分比':' side percentage')+'">%</label></div></div>';
+}
+function wireEndpointPorts(){
+  for(const group of detailFields.querySelectorAll('.edge-end')){
+    const side=group.querySelector('select'), offset=group.querySelector('input'), dd=group.querySelector('.df-dd');
+    side.onchange=()=>{offset.parentNode.hidden=!side.value.startsWith('port-');};
+    // Preserve even legacy face anchors unless the user explicitly changes
+    // the endpoint. A blank percentage is the midpoint on the chosen side.
+    dd.endpointValue=()=>{
+      const id=dd.dataset.val;
+      if(!id||!side.value)return id;
+      return id+'.'+side.value+(side.value.startsWith('port-')&&offset.value?'-'+offset.value:'');
+    };
+  }
 }
 function choiceHTML(f,key,orig){
   const opts=(f.options||[]).slice(), cur=f.value||'';
@@ -1607,7 +1746,7 @@ async function openDetail(t){
     }else{
       detailFields.innerHTML=renderFields(fields);
       if(t.kind==='node') prependCopyFrom(t.key);
-      if(t.kind==='edge') insertEdgeArrow();
+      if(t.kind==='edge'){insertEdgeArrow();wireEndpointPorts();}
       if(t.kind==='node'&&LANG!=='d2'&&!['group','boundary','composite','iso_text','title'].includes(fields.find(f=>f.key==='shape')?.value)) insertAppearancePane(data.appearance,generation);
       wireDetailInputs();
     }
@@ -1665,9 +1804,12 @@ detailModal.addEventListener('mousedown',e=>{ if(e.target===detailModal) closeDe
 async function applyDetail(){
   if(!detailTarget||!serverOK||appearanceBusy) return;
   const t=detailTarget, generation=detailGeneration, changes={};
+  for(const el of detailFields.querySelectorAll('.port-controls label:not([hidden]) input')){
+    if(!el.reportValidity())return;
+  }
   detailFields.querySelectorAll('[data-key]').forEach(el=>{
     if(el.disabled) return;
-    const v=fieldVal(el);
+    const v=el.endpointValue?el.endpointValue():fieldVal(el);
     if(v!==el.getAttribute('data-orig')) changes[el.getAttribute('data-key')]=v;
   });
   if(!Object.keys(changes).length&&!detailAppearance){ closeDetail(); return; }
@@ -1946,7 +2088,7 @@ function wireDrag(preserveInspector=false){
       if(seg){beginSegmentDrag(p,seg,e);return;}
       // Orthogonal paths require unambiguous 3-D provenance. Never fall back
       // to the old XY-only bend edit when that information is unavailable.
-      if(p.hasAttribute('data-route'))return;
+      if(isTopView()||p.hasAttribute('data-route'))return;
       p.style.cursor='grabbing';document.body.style.cursor='grabbing';p.classList.add('dragging');
       edgeDrag={el:p,ci:p.getAttribute('data-connector'),x:e.clientX,y:e.clientY,
         base:p.getAttribute('transform')||'',baseD:p.getAttribute('d')};
@@ -2433,7 +2575,7 @@ let serverOK=false, timer=null, currentIssues=[];
 // current the canvas is (auto-render is on by default).
 function nowTime(){const d=new Date(),p=n=>String(n).padStart(2,'0');return p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds());}
 function setStatus(cls,text,title){liveEl.className=cls;liveEl.textContent=text;liveEl.title=title||'';}
-function markRendered(){setStatus('ok',L('rendered')+' '+nowTime(),L('t_insync'));}
+function markRendered(){setStatus('ok',L('rendered')+' '+nowTime(),L('t_insync'));document.dispatchEvent(new Event('studio-rendered'));}
 function updateSavePolicy(){
   const el=document.querySelector(".save-policy");
   if(!el) return;
@@ -2500,7 +2642,7 @@ async function rerender(reflow=false,purpose=""){
     showIssues(data.issues||[]);
     if(data.svg){
       if(reflow||purpose)pushUndo();
-      updateModel(data);
+      updateModel(data,!reflow&&!purpose);
       zoomer.innerHTML=data.svg;
       buildMap(); paint(pinnedRange()); wireHover(); wireDrag(); adaptStage();
       staleEl.hidden=true;
@@ -2715,6 +2857,7 @@ function showWorkspacePane(pane){
 }
 function updateWorkspaceAvailability(){
   document.getElementById('add-node').disabled=!serverOK||workspaceAdding;
+  document.getElementById('services-toggle').disabled=!serverOK||LANG!=='yaml';
   document.querySelector('[data-i18n="canvas_settings"]').disabled=!serverOK;
   refreshHistoryControls();
 }
@@ -2795,6 +2938,7 @@ async function copyPath(){
 
 /* ── export the CURRENT render (incl. unsaved edits) ───────────── */
 function currentSVG(){
+  if(zoomer.querySelector('[data-empty-scene]'))return '';
   const el=zoomer.querySelector('svg'); if(!el) return '';
   const c=el.cloneNode(true);
   c.querySelectorAll('[data-edge-hit],[data-seg-handle],#conn-handles,#conn-rubber').forEach(el=>el.remove());
@@ -2917,3 +3061,449 @@ probe().then(()=>{if(serverOK)rerender();});
 if(location.protocol.startsWith('http')) setInterval(probe,5000);
 
 if(DESIGN_MODE)document.getElementById("design-purpose").value=layoutState?.purpose||"overview";
+
+// Service references stay versioned in YAML. The server binds and embeds
+// assets as part of the same revision as the node edit.
+(()=>{
+ const by=id=>document.getElementById(id), panel=by('services'), toggle=by('services-toggle');
+ const q=by('services-query'), provider=by('services-provider'), category=by('services-category');
+ const list=by('service-list'), status=by('services-status'), close=by('services-close');
+ let generation=0, offset=0, timer, busy=false;
+ const msg=(en,zh)=>UILANG==='zh'?zh:en;
+ const recent=[], destination=by('services-target');
+ let firstRender=true;
+ document.addEventListener('studio-rendered',()=>{
+   const empty=!!zoomer.querySelector('[data-empty-scene]');
+   for(const btn of document.querySelectorAll('#export-options [data-i18n=exp_svg],#export-options [data-i18n=exp_png]'))btn.disabled=empty;
+   if(firstRender&&!toggle.disabled){
+     if(empty)show(true);
+     else if(!zoomer.querySelector('svg')&&srcEl.value.includes('cloud://')){
+       show(true);audit.open=true;
+     }
+   }
+   if(audit.open&&!panel.hidden)checkAssets();
+   if(!panel.hidden)targets();
+   firstRender=false;
+ });
+ const failed=error=>{status.textContent=String(error.message||error);};
+ async function readResponse(url,body,headers={'Content-Type':'application/json'}){
+   const r=await fetch(url,{method:'POST',headers,body});
+   if(!r.ok)throw Error(await r.text());
+   return r.json();
+ }
+ const audit=by('service-audit'),auditResult=by('service-audit-result'),saveAudit=by('save-audit');
+ let auditVersion=0;
+ async function checkAssets(){
+   const version=++auditVersion,source=srcEl.value;
+   saveAudit.hidden=true;saveAudit.onclick=null;
+   auditResult.textContent=msg('Checking…','检查中…');
+   try{
+     const response=await studioFetch('/api/service-audit',{method:'POST',body:source});
+     if(!response.ok)throw Error(await response.text());
+     const report=await response.json();
+     if(version!==auditVersion||source!==srcEl.value)return;
+     const problems=report.filter(r=>r.problem);
+     const lines=[msg('Embedded icons','内嵌图标')+'  '+report.filter(r=>r.embedded&&!r.problem).length+' / '+report.length];
+     for(const r of problems){
+       lines.push(r.ref+' · '+r.owners.join(', '),r.problem==='pack not installed'?msg('Import the ZIP for ','导入对应版本的 ZIP 文件 ')+r.pack:r.recovery);
+     }
+     if(report.some(r=>!r.embedded&&!r.problem))lines.push(msg('Save a project with isotopo design before sharing.','请先用 isotopo design 生成可离线使用的项目。'));
+     auditResult.textContent=lines.join('\n');
+     saveAudit.hidden=false;
+     saveAudit.onclick=()=>{if(source===srcEl.value)downloadBlob(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}),'service-audit.json');};
+   }catch(e){if(version===auditVersion&&!e.stale)auditResult.textContent=e.message;}
+ }
+ audit.ontoggle=()=>{if(audit.open&&!panel.hidden)checkAssets();};
+ srcEl.addEventListener('input',()=>{auditVersion++;audit.open=false;saveAudit.hidden=true;});
+ const groups=by('service-groups'),preset=by('group-preset'),groupID=by('group-id'),groupLabel=by('group-label');
+ const layerList=by('scope-layers');
+ let layerRequest=0;
+ function populatePresets(packs){
+   const last=preset.value;
+   preset.replaceChildren(new Option(msg('Custom boundary','自定义边界'),''));
+   for(const [pack,names] of Object.entries(packs||{})){
+     const section=document.createElement('optgroup');
+     section.label=pack;
+     for(const label of names){
+       const option=new Option(label,pack+'/'+label);
+       section.append(option);
+     }
+     preset.append(section);
+   }
+   if([...preset.options].some(o=>o.value===last))preset.value=last;
+ }
+ preset.onchange=()=>{groupLabel.value=preset.value?preset.selectedOptions[0].text:'';};
+ function newGroup(){
+   const key=groupID.value.trim(),label=groupLabel.value.trim()||key;
+   if(!key){groupID.focus();status.textContent=msg('Enter a unique ID.','请填写一个唯一的 ID。');return;}
+   return {key,label};
+ }
+ function selectedMembers(){return selection.size?[...selection]:pinId?[pinId]:[];}
+ function clearGroup(){
+   groupID.value=groupLabel.value=preset.value='';
+   setSelection([]);targets();
+ }
+ by('arrange-apply').onclick=async()=>{
+   const action=by('arrangement').value;
+   const ids=['scale','raise','lower','ungroup'].includes(action)&&pinId?[pinId]:selectedMembers();
+   const group=action==='group'?newGroup():{key:ids[0]};
+   if(!group)return;
+   if(action==='scale'){if(!by('group-scale').reportValidity())return;group.scale=by('group-scale').valueAsNumber/100;}
+   if(!ids.length){status.textContent=msg('Shift-click the services first.','请先按住 Shift 多选节点。');return;}
+   if(await opCommit('arrange',{kind:'node',...group,ids,action}))clearGroup();
+ };
+ by('scope-add').onclick=async()=>{
+   const group=newGroup();if(!group)return;
+   const ids=selectedMembers();
+   if(!ids.length){status.textContent=msg('Select members on the diagram.','请在图中选择成员。');return;}
+   if(await opCommit('scope',{kind:'node',...group,ids,action:'create',color:by('scope-color').value}))clearGroup();
+ };
+ async function showLayers(){
+   if(!groups.open||panel.hidden)return;
+   const token=++layerRequest,source=srcEl.value;
+   layerList.replaceChildren();
+   try{
+     const res=await studioFetch('/api/fields?kind=scopes&format=yaml',{method:'POST',body:source});
+     if(!res.ok)throw Error(await res.text());
+     const {scopes=[]}=await res.json();
+     if(source!==srcEl.value||token!==layerRequest)return;
+     for(const [index,s] of (scopes||[]).entries()){
+       const row=document.createElement('div'),title=document.createElement('strong');
+       row.dataset.scopeId=s.id;
+       title.textContent=s.label+' · '+s.members.length;
+       title.title=s.members.join(', ');
+       title.style.borderLeftColor=s.color||'#137c89';
+       row.append(title);
+       const bar=document.createElement('div');bar.className='service-filters';
+       function button(action,label,disabled=false){
+         const btn=document.createElement('button');
+         btn.type='button';btn.textContent=label;btn.disabled=disabled;
+         btn.dataset.action=action;btn.setAttribute('aria-label',label+' '+s.label);
+         btn.onclick=async()=>{
+           if(token!==layerRequest||source!==srcEl.value){showLayers();return;}
+           if(action==='select'){setSelection(s.members);return;}
+           const edit={kind:'node',key:s.id,action};
+           if(action==='update'){
+             edit.ids=selectedMembers();
+             if(!edit.ids.length){status.textContent=msg('Select replacement members.','请先选择新的范围成员。');return;}
+           }
+           await opCommit('scope',edit);
+         };
+         bar.append(btn);
+       }
+       button('select',msg('Select','选中'));
+       button('update',msg('Replace members','替换成员'));
+       button(s.hidden?'show':'hide',s.hidden?msg('Show','显示'):msg('Hide','隐藏'));
+       button('raise','↑',index===scopes.length-1);
+       button('lower','↓',index===0);
+       button('remove',msg('Delete','删除'));
+       row.append(bar);layerList.prepend(row);
+     }
+   }catch(e){if(!e.stale&&token===layerRequest)failed(e);}
+ }
+ groups.ontoggle=showLayers;
+ document.addEventListener('studio-rendered',showLayers);
+ by('import-pack').onclick=()=>by('pack-file').click();
+ by('pack-file').onchange=async e=>{
+   const f=e.target.files[0];e.target.value='';if(!f)return;
+   try{
+     const headers={'Content-Type':'application/zip','X-Isotopo-Import':'pack'};
+     const meta=await readResponse('/api/service-pack',f,headers);
+     if(!confirm(msg('Install this pack locally?','将此素材包安装到本机？')+'\n'+meta.key+' · '+meta.count+'\n'+meta.source+'\n'+meta.license))return;
+     const original=srcEl.value;
+     await readResponse('/api/service-pack?install=1',f,headers);
+     if(original===srcEl.value&&original.includes('cloud://'+meta.key+'/')){
+       await rerender();
+       if(audit.open)await checkAssets();
+     }
+     if(![...provider.options].some(o=>o.value===meta.key))provider.add(new Option(meta.key,meta.key));
+     provider.value=meta.key;q.value=category.value='';offset=0;search();
+   }catch(err){failed(err);}
+ };
+ // Keep only the last immutable snapshot in this tab. Never persist a
+ // second copy of a project's embedded assets in browser storage.
+ let clipboard=null;
+ // The preview is a proposal against the exact source and layout on screen.
+ // Closing it or selecting a different template invalidates in-flight work.
+ const library=by('template-library'),templateQuery=by('template-query'),choices=by('template-list');
+ const insert=by('template-apply'),picture=by('template-image'),notice=by('template-status'),summary=by('template-info');
+ // The library ships English artwork. Localized terms are search aliases.
+ const titles={
+   'aws-dual-az':['AWS · Two availability zones','AWS · 双可用区'],
+   'aws-events':['AWS · Queue and dead letters','AWS · 队列与失败处理'],
+   'aws-accounts':['AWS · Cross-account logs','AWS · 跨账号日志归档'],
+   'azure-web':['Azure · Web application','Azure · Web 应用'],
+   'azure-hub':['Azure · Hub and spoke','Azure · 中心辐射网络'],
+   'azure-recovery':['Azure · Regional recovery','Azure · 区域恢复'],
+   'gcp-container':['Google Cloud · GKE application','Google Cloud · 容器应用'],
+   'gcp-pipeline':['Google Cloud · Event pipeline','Google Cloud · 事件管道'],
+   'gcp-regions':['Google Cloud · Two regions','Google Cloud · 双区域'],
+   'alibaba-zones':['Alibaba Cloud · Two zones','阿里云 · 双可用区'],
+   'cloudflare-origin':['Cloudflare · Origin routing','Cloudflare · 边缘回源'],
+   'oci-vcn':['Oracle Cloud · VCN','甲骨文云 · 虚拟云网络'],
+   'openstack-tenant':['OpenStack · Tenant network','OpenStack · 租户网络'],
+   'multi-origin':['Cloudflare · AWS and Azure','Cloudflare · AWS 与 Azure 双源站'],
+   'hybrid-network':['OpenStack · Azure VPN','OpenStack · Azure 混合网络']
+ };
+ const zoomTemplate=by('template-zoom');
+ function zoomPreview(zoomed){
+   picture.parentNode.classList.toggle('zoomed',zoomed);
+   zoomTemplate.textContent=zoomed?msg('Fit','适应画面'):msg('Zoom in','放大');
+   zoomTemplate.setAttribute('aria-pressed',String(zoomed));
+   picture.parentNode.scrollTo(0,0);
+ }
+ zoomTemplate.onclick=()=>zoomPreview(zoomTemplate.getAttribute('aria-pressed')!=='true');
+ picture.onclick=()=>zoomTemplate.click();
+ let proposal=null,previewURL='',requestNumber=0;
+ function resetTemplate(){
+   requestNumber++;proposal=null;insert.disabled=true;picture.hidden=true;
+   zoomPreview(false);zoomTemplate.disabled=true;picture.removeAttribute('src');
+   if(previewURL)URL.revokeObjectURL(previewURL);
+   previewURL='';summary.textContent='';
+ }
+ library.addEventListener('keydown',e=>e.stopPropagation());
+ library.onclose=()=>{resetTemplate();busy=false;};
+ by('template-cancel').onclick=()=>library.close();
+ by('browse-templates').onclick=async()=>{
+   if(busy||selectionSession&&!await selectionSession.flush())return;
+   const source=srcEl.value,rev=designRevision,state=stateKey(),mode=VIEWMODE;
+   const current=()=>source===srcEl.value&&rev===designRevision&&state===stateKey()&&mode===VIEWMODE;
+   const stale=msg('The canvas changed. Close and reopen templates.','画布已变更，请关闭后重新打开模板库。');
+   busy=true;resetTemplate();choices.replaceChildren();templateQuery.value='';
+   by('template-title').textContent=msg('Cloud templates','云架构模板');
+   by('template-cancel').textContent=msg('Cancel','取消');
+   templateQuery.placeholder=msg('Provider, template or service','厂商、模板或服务名称');
+   templateQuery.setAttribute('aria-label',templateQuery.placeholder);
+   insert.textContent=msg('Insert template','插入模板');
+   notice.textContent=msg('Loading templates…','正在读取模板…');
+   library.showModal();
+   const opened=requestNumber;
+   let entries;
+   try{
+     const response=await fetch('/api/cloud-templates');
+     if(!response.ok)throw Error(await response.text());
+     entries=await response.json();
+   }catch(e){if(opened===requestNumber)notice.textContent=e.message;return;}
+   if(!library.open||opened!==requestNumber)return;
+   async function preview(entry,btn){
+     resetTemplate();
+     const request=requestNumber,active=()=>library.open&&request===requestNumber;
+     for(const item of choices.children)item.setAttribute('aria-pressed',String(item===btn));
+     notice.textContent=msg('Rendering preview…','正在渲染预览…');
+     try{
+       const draft=await studioFetch('/api/cloud-templates?format=yaml&id='+encodeURIComponent(entry.id),{method:'POST',body:source});
+       if(!draft.ok)throw Error(await draft.text());
+       const result=await draft.json();
+       if(!active())return;
+       if(!current())throw Error(stale);
+       const response=await studioFetch('/api/render?format=yaml'+projQS(),{method:'POST',body:result.source});
+       if(!response.ok)throw Error(await response.text());
+       const data=await response.json();
+       if(!active())return;
+       const error=data.issues?.find(i=>i.severity==='error');
+       if(!data.svg||error)throw Error(error?.message||msg('Preview unavailable','无法生成预览'));
+       previewURL=URL.createObjectURL(new Blob([data.svg],{type:'image/svg+xml'}));
+       picture.alt=btn.textContent;picture.src=previewURL;
+       await picture.decode();
+       if(!active())return;
+       if(!current())throw Error(stale);
+       notice.textContent='';picture.hidden=false;zoomTemplate.disabled=false;
+       summary.textContent=entry.id+'   ·   '+entry.services.length+msg(' services',' 个服务')+'   ·   '+entry.connections+msg(' connections',' 条连线');
+       proposal={source:result.source,data};insert.disabled=false;
+     }catch(e){if(active())notice.textContent=current()?e.message:stale;}
+   }
+   function filter(){
+     resetTemplate();choices.replaceChildren();
+     const terms=templateQuery.value.trim().toLowerCase().split(/\s+/);
+     choices.scrollTop=0;
+     for(const entry of entries){
+       const [title,alias]=titles[entry.id]||[entry.id,''];
+       const searchable=[entry.id,title,alias,...entry.services].join(' ').toLowerCase();
+       if(!terms.every(t=>searchable.includes(t)))continue;
+       const btn=document.createElement('button');
+       btn.type='button';btn.textContent=title;btn.dataset.template=entry.id;
+       btn.onclick=()=>preview(entry,btn);choices.append(btn);
+     }
+     if(choices.firstChild)choices.firstChild.click();
+     else notice.textContent=msg('No matching templates.','没有匹配的模板。');
+   }
+   templateQuery.oninput=filter;
+   insert.onclick=()=>{
+     if(!proposal||!current()){resetTemplate();notice.textContent=stale;return;}
+     acceptInsertion(proposal);library.close();show(false);
+   };
+   filter();
+ };
+ function acceptInsertion({source,data}){
+   pushUndo();srcEl.value=source;setDirty(true);updateModel(data);persistDraft();
+   zoomer.innerHTML=data.svg;buildMap();paint(pinnedRange());wireHover();wireDrag();adaptStage();markRendered();showIssues(data.issues||[]);targets();
+ }
+ const label=by('component-label');
+ function keepGroup(component){
+   clipboard=component;
+   by('group-clipboard').hidden=!component;
+   by('reuse-component').textContent=component?msg('Reuse · ','再次插入 · ')+(component.group.label||component.group.id):'';
+ }
+ by('clear-component').onclick=()=>keepGroup(null);
+ by('reuse-component').onclick=()=>insertGroup(clipboard);
+ by('ctxcomponent').onclick=async()=>{
+   const group=ctxTarget?.key, source=srcEl.value;
+   hideCtx();if(!group)return;
+   try{
+     const c=await readResponse('/api/component',JSON.stringify({source,group}));
+     if(srcEl.value!==source)return;
+     keepGroup(c);
+     const url=URL.createObjectURL(new Blob([JSON.stringify(c,null,2)],{type:'application/json'}));
+     const a=document.createElement('a');a.href=url;a.download=group+'.component.json';a.click();
+     setTimeout(()=>URL.revokeObjectURL(url),1000);
+   }catch(error){showIssues([{severity:'error',path:group,message:String(error.message||error)}]);}
+ };
+ by('insert-component').onclick=()=>by('component-file').click();
+ by('component-file').onchange=async e=>{
+   const f=e.target.files[0];e.target.value='';if(!f)return;
+   await insertGroup(null,f);
+ };
+ async function insertGroup(snapshot,file){
+   if(busy||selectionSession&&!await selectionSession.flush())return;
+   const source=srcEl.value,rev=designRevision,state=stateKey(),projection=VIEWMODE,name=label.value.trim();
+   const current=()=>source===srcEl.value&&rev===designRevision&&state===stateKey()&&projection===VIEWMODE&&name===label.value.trim();
+   busy=true;
+   try{
+     if(file?.size>12*1024*1024)throw Error(msg('Component too large','组件过大'));
+     const component=file?JSON.parse(await file.text()):snapshot;
+     const result=await readResponse('/api/component',JSON.stringify({source,component,label:name}));
+     const response=await studioFetch('/api/render?format=yaml'+projQS(),{method:'POST',body:result.source});
+     if(!response.ok)throw Error(await response.text());
+     const data=await response.json();
+     if(!data.svg||data.issues?.some(i=>i.severity==='error'))throw Error(msg('Cannot render component','无法渲染组件'));
+     if(!current())return;
+     const title=msg('Insert group','插入分组');
+     const lines=[component.group.id+' → '+result.ids[component.group.id]];
+     for(const field of ['inputs','outputs']){
+       if(component[field]?.length)lines.push((field==='inputs'?msg('Inputs','输入'):msg('Outputs','输出'))+'   '+component[field].join(', '));
+     }
+     const refs=Object.keys(component.assets||{});
+     if(refs.length)lines.push(msg('Services','服务')+'   '+refs.join(', '));
+     if(!await previewGroup(data.svg,title,lines,title))return;
+     if(!current())return;
+     keepGroup(component);label.value='';
+     acceptInsertion({source:result.source,data});
+   }catch(err){if(current())failed(err);}finally{busy=false;}
+ }
+ function targets(){
+   destination.replaceChildren(new Option(msg('Add a new service','添加新服务'),''));
+   const seen=new Set();
+   for(const g of zoomer.querySelectorAll('g[data-part-id]')){
+     const id=baseId(g);
+     if(seen.has(id)||isContainerId(id))continue;
+     seen.add(id);
+     destination.add(new Option(msg('Replace icon · ','替换图标 · ')+id,id));
+   }
+ }
+ async function choose(ref,id='',drop=null){
+   if(busy)return;
+   busy=true;
+   try{
+    if(await opCommit('service',{kind:'node',key:id,ref,drop})){
+      const old=recent.indexOf(ref);if(old!==-1)recent.splice(old,1);
+      recent.unshift(ref);recent.splice(6);targets();
+      const bar=by('recent-services');
+      bar.replaceChildren();
+      bar.hidden=false;
+      for(const key of recent){
+        const btn=document.createElement('button');
+        btn.type='button';btn.draggable=true;btn.title=key;
+        btn.textContent=key.slice(8).replace(/@[^/]+\//,' / ');
+        bind(btn,key);bar.appendChild(btn);
+      }
+      status.textContent=(id?msg('Replaced icon · ','已替换图标 · '):msg('Added · ','已添加 · '))+ref.split('/').pop();
+    }
+   }finally{busy=false;}
+ }
+ function bind(btn,ref){
+   btn.addEventListener('click',()=>choose(ref,destination.value));
+   btn.addEventListener('dragstart',e=>e.dataTransfer.setData('application/x-isotopo-service',ref));
+ }
+ function filterOptions(el,all,entries){
+   const value=el.value;
+   el.replaceChildren(new Option(all,''),...(entries||[]).map(key=>new Option(key,key)));
+   if(entries?.includes(value))el.value=value;
+ }
+ async function search(){
+   const version=++generation;
+   const params=new URLSearchParams({q:q.value.trim(),provider:provider.value.trim(),category:category.value.trim(),offset});
+   try{
+     const res=await fetch('/api/services?'+params.toString());
+     if(!res.ok)throw Error(await res.text());
+     const data=await res.json();
+     if(version!==generation||panel.hidden)return;
+     list.replaceChildren();
+     filterOptions(provider,msg('All providers','全部厂商'),data.providers);
+     filterOptions(category,msg('All categories','全部分类'),data.categories);
+     populatePresets(data.boundaries);
+     status.textContent=data.total+msg(' services',' 个服务')+(data.warnings?.length?' · '+data.warnings.join(' · '):'');
+     by('services-prev').disabled=!offset;
+     by('services-next').disabled=offset+data.matches.length>=data.total;
+     for(const item of data.matches){
+       const btn=document.createElement('button'), img=document.createElement('img'), name=document.createElement('strong'), meta=document.createElement('small');
+       btn.type='button';btn.disabled=!item.portable;btn.draggable=item.portable;
+       if(item.icon)img.src=item.icon;
+       img.alt='';img.draggable=false;
+       name.textContent=item.name;
+       meta.textContent=(recent.includes(item.ref)?'✓ ':'')+item.ref.slice(8).split('/')[0]+' · '+item.category;
+       btn.title=item.ref+' · '+item.source+' · '+item.license;
+       btn.append(img,name,meta);
+       bind(btn,item.ref);
+       list.appendChild(btn);
+     }
+   }catch(err){if(version===generation)status.textContent=String(err.message||err);}
+ }
+ function show(open){
+   panel.hidden=!open;toggle.setAttribute('aria-expanded',String(open));
+   if(!open){generation++;toggle.focus();return;}
+   const labels=UILANG==='zh'?['多选成组','解组','对齐 X','对齐 Y','沿 X 分布','沿 Y 分布','缩放分组 %','底座上移','底座下移']:['Group selection','Ungroup pinned','Align X','Align Y','Distribute X','Distribute Y','Resize group %','Raise background','Lower background'];
+   by('arrangement').replaceChildren(...['group','ungroup','align-x','align-y','distribute-x','distribute-y','scale','raise','lower'].map((v,i)=>new Option(labels[i],v)));
+   by('arrangement').onchange=()=>{by('group-scale').hidden=by('arrangement').value!=='scale';};
+   by('arrangement').onchange();
+   groups.querySelector('summary').textContent=msg('Groups and scopes','分组与范围');
+   by('group-hint').textContent=msg('Shift-click services. Group siblings or outline members across groups.','按住 Shift 点选服务。同级节点可成组，跨组节点可标记范围。');
+   groupLabel.placeholder=msg('Label','显示名称');
+   by('scope-add').textContent=msg('Outline selection','标记所选范围');
+   showLayers();
+   by('arrange-apply').textContent=msg('Apply','应用');
+   audit.querySelector('summary').textContent=msg('Check offline icons','检查离线图标');
+   saveAudit.textContent=msg('Save report','保存报告');
+   if(audit.open)checkAssets();
+   by('browse-templates').textContent=msg('Browse cloud templates →','浏览云架构模板 →');
+   by('import-pack').textContent=msg('Import pack','导入素材包');
+   label.placeholder=msg('New group name (optional)','新分组名称（可选）');
+   label.setAttribute('aria-label',label.placeholder);
+   by('clear-component').setAttribute('aria-label',msg('Clear saved group','清除暂存分组'));
+   keepGroup(clipboard);
+   by('insert-component').textContent=msg('Insert group','插入分组');
+   q.placeholder=msg('Search services or aliases','搜索服务名或别名');
+   by('recent-services').setAttribute('aria-label',msg('Recently used','最近使用'));
+   close.textContent=msg('Close','关闭');
+   by('services-hint').textContent=msg('Click to add. Drag onto a manual canvas to place or onto a tile to replace the icon. Built-ins use generic symbols.','点击添加，拖到手动布局画布上定位，拖到节点上替换图标。内置目录使用通用符号。');
+   targets();q.focus();search();
+ }
+ toggle.addEventListener('click',()=>show(panel.hidden));close.addEventListener('click',()=>show(false));
+ panel.addEventListener('keydown',e=>{if(e.key==='Escape')show(false);e.stopPropagation();});
+ for(const el of [q,provider,category])el.addEventListener('input',()=>{if(el===provider)category.value='';offset=0;generation++;clearTimeout(timer);timer=setTimeout(search,140);});
+ by('services-prev').onclick=()=>{offset=Math.max(0,offset-12);search();};
+ by('services-next').onclick=()=>{offset+=12;search();};
+ const target=by('viewport'),type='application/x-isotopo-service';
+ target.addEventListener('dragover',e=>{if(e.dataTransfer.types.includes(type))e.preventDefault();});
+ target.addEventListener('drop',e=>{
+   const ref=e.dataTransfer.getData(type);if(!ref)return;
+   e.preventDefault();e.stopPropagation();
+   const g=e.target.closest('g[data-part-id]');
+   const id=g?baseId(g):'';
+   if(id&&!isContainerId(id)){choose(ref,id);return;}
+   if(DESIGN_MODE){status.textContent=msg('Click the service to add it with automatic layout.','自动布局工程请点击服务添加。');return;}
+   if(!zoomer.querySelector('svg')?.getScreenCTM())return;
+   const [x,y]=clientToSvgUser(e.clientX,e.clientY), [tx,ty]=sceneOrigin();
+   const [centerX,centerY]=screenToWorldDelta(x-tx,y-ty);
+   choose(ref,'',{centerX,centerY,parent:id,view:isTopView()?'top':'iso'});
+ });
+})();

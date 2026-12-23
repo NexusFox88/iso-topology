@@ -15,19 +15,25 @@ import (
 // EditOp describes one direct-manipulation edit. It mirrors the operations the
 // Studio canvas produces; Kind selects which fields are read.
 //
-//	move       — Target node|edge + DWX/DWY world drag delta (+ Snap grid step,
-//	             or Waypoints for a drawio-style per-segment edge edit)
-//	move-segment — CI + Segment (pre-clip route index) + DWX/DWY: move an
-//	             orthogonal leg, preserving world Z and docked endpoints.
-//	move-multi — IDs + DWX/DWY: apply the SAME world delta to every listed node
-//	             in ONE text surgery (Studio group-move). Atomic: any id that
-//	             fails aborts the whole op and the source is returned unchanged.
-//	set-field  — Target node|edge|canvas + Fields: dotted YAML path → value
-//	add        — append a rectangle; Fields.sizing=auto leaves dimensions unset
-//	delete     — Target node|edge (a node also drops its connectors)
-//	delete-multi — IDs: delete every listed node in one atomic surgery
-//	duplicate  — Target node: clone it with a fresh id, offset down-right
-//	set-appearance — ID + Fields.asset (validated asset JSON); empty resets the appearance
+//		move       — Target node|edge + DWX/DWY world drag delta (+ Snap grid step,
+//		             or Waypoints for a drawio-style per-segment edge edit)
+//		move-segment — CI + Segment (pre-clip route index) + DWX/DWY: move an
+//		             orthogonal leg, preserving world Z and docked endpoints.
+//		move-multi — IDs + DWX/DWY: apply the SAME world delta to every listed node
+//		             in ONE text surgery (Studio group-move). Atomic: any id that
+//		             fails aborts the whole op and the source is returned unchanged.
+//		set-field  — Target node|edge|canvas + Fields: dotted YAML path → value
+//		add        — append a rectangle; Fields.sizing=auto leaves dimensions unset
+//		delete     — Target node|edge (a node also drops its connectors)
+//		delete-multi — IDs: delete every listed node in one atomic surgery
+//	 scope      — ID + selected IDs and Fields.action: create, update, hide,
+//	              show, raise, lower or remove a cross-group scope.
+//	 arrange    — IDs + Fields.action: group, ungroup, align, distribute,
+//	              scale or reorder a group.
+//	 clone      — ID or IDs: copy a subgraph with its internal connections.
+//	 service    — Fields.ref: add a catalog service or replace the icon at ID.
+//	 duplicate  — Target node: clone it with a fresh id, offset down-right
+//		set-appearance — ID + Fields.asset (validated asset JSON); empty resets the appearance
 type EditOp struct {
 	Kind      string            `json:"kind"`
 	Target    string            `json:"target,omitempty"`  // node | edge | canvas
@@ -122,6 +128,12 @@ func applyOpText(format string, src []byte, op EditOp) ([]byte, error) {
 		}
 	}
 	switch op.Kind {
+	case "scope":
+		return applyScope(format, src, op)
+	case "arrange":
+		return arrange(format, src, op, nil)
+	case "service":
+		return applyService(format, src, op)
 	case "set-appearance":
 		return applyAppearance(format, src, op)
 	case "move-segment":
@@ -167,6 +179,8 @@ func applyOpText(format string, src []byte, op EditOp) ([]byte, error) {
 		return []byte(out), nil
 	case "delete":
 		return applyDelete(format, src, op)
+	case "clone":
+		return cloneSubgraph(format, src, op, nil)
 	case "duplicate":
 		return applyDuplicate(format, src, op)
 	case "reparent":

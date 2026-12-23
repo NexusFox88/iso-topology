@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "format": "yaml",
+  "source": "canvas:\n  serviceAssets: {\"cloud://aws@1/apigw\":\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNENzY4MTIiIGNvbG9yPSIjRDc2ODEyIiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNNyAxOGgxMGE0IDQgMCAwIDAgLjgtNy45QTYgNiAwIDAgMCA2LjIgOS41IDQuNSA0LjUgMCAwIDAgNyAxOHoiLz48L3N2Zz4=\",\"cloud://aws@1/lambda\":\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNENzY4MTIiIGNvbG9yPSIjRDc2ODEyIiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTMgMiA1IDE0aDZsLTEgOCA4LTEyaC02eiIgZmlsbD0iY3VycmVudENvbG9yIiBzdHJva2U9Im5vbmUiLz48L3N2Zz4=\",\"cloud://aws@1/sqs\":\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNENzY4MTIiIGNvbG9yPSIjRDc2ODEyIiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNNCA3aDE2TTQgMTJoMTZNNCAxN2gxMCIvPjwvc3ZnPg==\"}\n  iconMode: face\n  padding: 38\n  background: '#FFFFFF'\ntheme:\n  text:\n    family: Source Sans Pro\n    size: 21\n    color: '#192D41'\nnodes:\n  scene:\n    shape: composite\n    parts:\n    - id: orders\n      label: Orders\n      shape: group\n      offset:\n        wx: 0\n        wy: 0\n      geom:\n        h: 10\n      style:\n        palette:\n          top: '#FFF4DC'\n          left: '#FFD899'\n          right: '#FFF4DC'\n        stroke:\n          color: '#B85E10'\n          width: 1\n        text:\n          size: 26\n          color: '#B85E10'\n          weight: '600'\n      parts:\n      - id: api\n        label: API Gateway\n        shape: rectangle\n        icon: cloud://aws@1/apigw\n        geom:\n          w: 165\n          d: 136\n          h: 26\n        offset:\n          wx: 48\n          wy: 64\n          wz: 12\n        style:\n          palette:\n            top: '#FFFFFF'\n            left: '#FFD899'\n            right: '#FFF4DC'\n          stroke:\n            color: '#B85E10'\n            width: 1.3\n          text:\n            orient: screen\n            weight: '600'\n            size: 23\n            color: '#192D41'\n            boxBg: '#FFFFFF'\n      - id: send\n        label: Submit\n        shape: rectangle\n        icon: cloud://aws@1/lambda\n        geom:\n          w: 165\n          d: 136\n          h: 26\n        offset:\n          wx: 348\n          wy: 64\n          wz: 12\n        style:\n          palette:\n            top: '#FFFFFF'\n            left: '#FFD899'\n            right: '#FFF4DC'\n          stroke:\n            color: '#B85E10'\n            width: 1.3\n          text:\n            orient: screen\n            weight: '600'\n            size: 23\n            color: '#192D41'\n            boxBg: '#FFFFFF'\n    - id: jobs\n      label: Processing\n      shape: group\n      offset:\n        wx: 720\n        wy: 0\n      geom:\n        h: 10\n      style:\n        palette:\n          top: '#FFF4DC'\n          left: '#FFD899'\n          right: '#FFF4DC'\n        stroke:\n          color: '#B85E10'\n          width: 1\n        text:\n          size: 26\n          color: '#B85E10'\n          weight: '600'\n      parts:\n      - id: jobs_q\n        label: Work queue\n        shape: rectangle\n        icon: cloud://aws@1/sqs\n        geom:\n          w: 165\n          d: 136\n          h: 26\n        offset:\n          wx: 48\n          wy: 64\n          wz: 12\n        style:\n          palette:\n            top: '#FFFFFF'\n            left: '#FFD899'\n            right: '#FFF4DC'\n          stroke:\n            color: '#B85E10'\n            width: 1.3\n          text:\n            orient: screen\n            weight: '600'\n            size: 23\n            color: '#192D41'\n            boxBg: '#FFFFFF'\n      - id: pay\n        label: Process\n        shape: rectangle\n        icon: cloud://aws@1/lambda\n        geom:\n          w: 165\n          d: 136\n          h: 26\n        offset:\n          wx: 348\n          wy: 64\n          wz: 12\n        style:\n          palette:\n            top: '#FFFFFF'\n            left: '#FFD899'\n            right: '#FFF4DC'\n          stroke:\n            color: '#B85E10'\n            width: 1.3\n          text:\n            orient: screen\n            weight: '600'\n            size: 23\n            color: '#192D41'\n            boxBg: '#FFFFFF'\n    - id: dlq\n      label: Dead letters\n      shape: rectangle\n      icon: cloud://aws@1/sqs\n      geom:\n        w: 165\n        d: 136\n        h: 26\n      offset:\n        wx: 768\n        wy: 440\n        wz: 22\n      style:\n        palette:\n          top: '#FFFFFF'\n          left: '#FFD899'\n          right: '#FFF4DC'\n        stroke:\n          color: '#B85E10'\n          width: 1.3\n        text:\n          orient: screen\n          weight: '600'\n          size: 23\n          color: '#192D41'\n          boxBg: '#FFFFFF'\n    connectors:\n    - from: api.port-right\n      to: send.port-left\n      routing: orthogonal2\n      arrow: triangle\n      stroke:\n        color: '#35465D'\n        width: 3\n    - from: send.port-right\n      to: jobs_q.port-left\n      routing: orthogonal2\n      arrow: triangle\n      stroke:\n        color: '#35465D'\n        width: 3\n    - from: jobs_q.port-right\n      to: pay.port-left\n      routing: orthogonal2\n      arrow: triangle\n      stroke:\n        color: '#35465D'\n        width: 3\n    - from: jobs_q.port-front-87\n      to: dlq.port-back-87\n      routing: orthogonal2\n      arrow: triangle\n      stroke:\n        color: '#7D528C'\n        width: 3\n        dash: 7 5\n",
+  "layout_state": {
+    "presentation": "compact",
+    "purpose": "overview",
+    "display_width": 960,
+    "version": 1,
+    "positions": {
+      "dlq": {
+        "x": 768,
+        "y": 440,
+        "z": 22,
+        "w": 165,
+        "d": 136,
+        "h": 26
+      },
+      "jobs": {
+        "x": 728,
+        "y": 24,
+        "z": 0,
+        "w": 545,
+        "d": 221.642,
+        "h": 10
+      },
+      "jobs/jobs_q": {
+        "x": 40,
+        "y": 40,
+        "z": 12,
+        "w": 165,
+        "d": 136,
+        "h": 26
+      },
+      "jobs/pay": {
+        "x": 340,
+        "y": 40,
+        "z": 12,
+        "w": 165,
+        "d": 136,
+        "h": 26
+      },
+      "orders": {
+        "x": 8,
+        "y": 24,
+        "z": 0,
+        "w": 545,
+        "d": 216.312,
+        "h": 10
+      },
+      "orders/api": {
+        "x": 40,
+        "y": 40,
+        "z": 12,
+        "w": 165,
+        "d": 136,
+        "h": 26
+      },
+      "orders/send": {
+        "x": 340,
+        "y": 40,
+        "z": 12,
+        "w": 165,
+        "d": 136,
+        "h": 26
+      }
+    }
+  }
+}

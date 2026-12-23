@@ -205,6 +205,12 @@ func StyleConsistencyIssues(doc *model.Document) []model.Issue {
 					key = "fill:" + luminanceBucket(fill) + "/stroke:" + resolvedStrokeBucket(eff)
 				}
 
+				// Cloud group titles and service captions have different roles,
+				// even when both use the same light fill and stroke family.
+				if doc.Canvas != nil && doc.Canvas.IconMode != "" && p.Shape == "group" {
+					key = "group:" + key
+				}
+
 				// Icon suffix pattern
 				suffix := "none"
 				if p.Icon != "" {

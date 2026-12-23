@@ -16,9 +16,10 @@ import (
 // independently testable unit instead of ~200 lines inline in an 800-line
 // function. All methods are pure reads of byID / tx / ty.
 type AnchorResolver struct {
-	ByID     map[string]scene.PartInfo
-	Tx, Ty   float64           // parts→screen origin translation (for screen())
-	ParentOf map[string]string // nested part ID → scene-level container ID (Fix 2)
+	servicePorts bool
+	ByID         map[string]scene.PartInfo
+	Tx, Ty       float64           // parts→screen origin translation (for screen())
+	ParentOf     map[string]string // nested part ID → scene-level container ID (Fix 2)
 }
 
 func NewAnchorResolver(infos []scene.PartInfo, tx, ty float64) *AnchorResolver {
@@ -50,8 +51,15 @@ func (ar *AnchorResolver) World(ref string) (wx, wy, wz float64, ok bool) {
 	if !found {
 		return 0, 0, 0, false
 	}
-	if side, fixed := FixedPortSide(anchor); fixed {
-		return contourPort(p, side)
+	if side, fraction, fixed := relativePort(anchor); fixed {
+		wx, wy, wz, ok = contourPortAt(p, side, fraction)
+		// Inverse projection can leave architecture-dependent rounding noise.
+		// Keep equal-cost service corridors stable without moving legacy
+		// routes or snapping a hit on a model's physical surface.
+		if ok && ar.servicePorts && (p.Body == nil || len(p.Body.SurfaceTriangles) == 0) {
+			wx, wy = math.Round(wx*1e9)/1e9, math.Round(wy*1e9)/1e9
+		}
+		return wx, wy, wz, ok
 	}
 	if p.Body != nil && len(p.Body.SurfaceTriangles) > 0 {
 		switch anchor {

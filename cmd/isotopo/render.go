@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"fmt"
 	isotopo "github.com/NexusFox88/iso-topology"
+	"github.com/NexusFox88/iso-topology/internal/engine"
 	"io"
 	"os"
 	"path/filepath"
@@ -24,8 +25,7 @@ func previewFile(in, outSVG string, ids []string) error {
 	if err != nil {
 		return err
 	}
-	sourceLang, _ := classifyInput(in)
-	doc, err := loadDocument(sourceLang, data)
+	doc, _, _, _, err := loadView(in, data)
 	if err != nil {
 		return err
 	}
@@ -110,8 +110,8 @@ func renderFile(in, outDir string) (int, error) {
 		return 1, err
 	}
 
-	sourceLang, sourceExt := classifyInput(in)
-	doc, err := loadDocument(sourceLang, data)
+	encoded := data
+	doc, sourceLang, data, state, err := loadView(in, encoded)
 	if err != nil {
 		return 1, err
 	}
@@ -137,7 +137,8 @@ func renderFile(in, outDir string) (int, error) {
 		}
 		doc.Canvas.Projection = flagProjection
 	}
-	if flagRepair {
+	// A saved design already includes manual placement and routing decisions.
+	if flagRepair && state == nil {
 		if iters, fixed := isotopo.RepairAndReport(doc); len(fixed) > 0 {
 			fmt.Fprintf(os.Stderr, "repaired (%d fix(es), %d iteration(s)):\n", len(fixed), iters)
 			for _, f := range fixed {
@@ -149,7 +150,13 @@ func renderFile(in, outDir string) (int, error) {
 	var topologySVG string
 	var renderErrors []isotopo.Issue
 	if flagReport {
-		scene, report := isotopo.RenderSceneWithReport(doc)
+		var scene isotopo.SceneResult
+		var report isotopo.RenderReport
+		if state == nil {
+			scene, report = isotopo.RenderSceneWithReport(doc)
+		} else {
+			scene, report = engine.RenderProjectWithReport(doc, state.DisplayWidth)
+		}
 		topologySVG = scene.SVG
 		renderErrors = scene.Errors
 		js, _ := json.MarshalIndent(report, "", "  ")
@@ -206,7 +213,7 @@ func renderFile(in, outDir string) (int, error) {
 		return 1, err
 	}
 
-	sourceFilename := "topology" + sourceExt
+	sourceFilename := "topology." + sourceLang
 	if err := writeFile(filepath.Join(outDir, sourceFilename), data); err != nil {
 		return 1, err
 	}
@@ -215,7 +222,22 @@ func renderFile(in, outDir string) (int, error) {
 	if err != nil {
 		absCopy = sourceFilename
 	}
-	topologyHTML := isotopo.TopologyHTML(topologySVG, string(data), sourceLang, absCopy)
+	var topologyHTML string
+	if state == nil {
+		topologyHTML = isotopo.TopologyHTML(topologySVG, string(data), sourceLang, absCopy)
+	} else {
+		projectPath := filepath.Join(outDir, "topology.isotopo.json")
+		original, e := os.Stat(in)
+		if e != nil {
+			return 1, e
+		}
+		if target, e := os.Stat(projectPath); e != nil || !os.SameFile(original, target) {
+			if err := writeFile(projectPath, encoded); err != nil {
+				return 1, err
+			}
+		}
+		topologyHTML = isotopo.DesignTopologyHTML(topologySVG, string(data), sourceLang, absCopy, *state)
+	}
 	if err := writeFile(filepath.Join(outDir, "topology.html"), []byte(topologyHTML)); err != nil {
 		return 1, err
 	}

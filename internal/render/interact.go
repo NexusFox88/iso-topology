@@ -175,7 +175,21 @@ func BuildInteractionModelResolved(doc *modelpkg.Document, plan *resolvedPlanSce
 		out[i].Ports = append(out[i].Ports, routing.InstancePorts(info)...)
 		text := scenepkg.PartContentRegions(p, doc.Theme, "text")
 		out[i].SelectionRegions = append(out[i].SelectionRegions, text...)
-		out[i].SelectionRegions = append(out[i].SelectionRegions, scenepkg.PartContentRegions(p, doc.Theme, "icon")...)
+		if doc.Canvas != nil && iso25d.ServiceIconOverlay(shape, doc.Canvas.IconMode) && p.Icon != "" && p.Appearance == nil {
+			x, y, size := iso25d.ServiceIconBox(shape, opts, doc.Canvas.IconMode)
+			dx, dy := geometry.ProjectIso(info.OffWX, info.OffWY, info.OffWZ)
+			x, y = x+dx, y+dy
+			region := [][2]float64{{x, y}, {x + size, y}, {x + size, y + size}, {x, y + size}}
+			if doc.Canvas.IconMode == "face" {
+				for k, point := range region {
+					u, v := geometry.ProjectIso(point[0]-x, point[1]-y, 0)
+					region[k] = [2]float64{x + size/2 + u, y + v}
+				}
+			}
+			out[i].SelectionRegions = append(out[i].SelectionRegions, region)
+		} else {
+			out[i].SelectionRegions = append(out[i].SelectionRegions, scenepkg.PartContentRegions(p, doc.Theme, "icon")...)
+		}
 		out[i].SelectionApproximate = out[i].SelectionApproximate || body.Envelope || len(text) > 0
 	}
 	return out

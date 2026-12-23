@@ -1,0 +1,397 @@
+canvas:
+  background: '#FFFFFF'
+  padding: 21
+  iconMode: face
+theme:
+  text:
+    family: Source Sans Pro
+    size: 18
+    color: '#183952'
+nodes:
+  scene:
+    shape: composite
+    parts:
+    - id: rg
+      label: Resource group
+      shape: boundary
+      parts:
+      - id: edge
+        label: Front Door
+        shape: rectangle
+        icon: cloud://azure@1/front-door
+        geom:
+          w: 164
+          d: 128
+          h: 18
+        offset:
+          wx: 40
+          wy: 119
+          wz: 26
+        style:
+          palette:
+            top: '#FFFFFF'
+            left: '#C7E4F8'
+            right: '#DFEFFB'
+          stroke:
+            color: '#5187AD'
+            width: 1
+          text:
+            size: 24
+            orient: screen
+            color: '#143A56'
+            boxBg: '#FFFFFF'
+      - id: app
+        label: App
+        shape: group
+        parts:
+        - id: web
+          label: Web App
+          shape: rectangle
+          icon: cloud://azure@1/web-app
+          geom:
+            w: 164
+            d: 128
+            h: 18
+          offset:
+            wx: 44
+            wy: 67
+            wz: 14
+          style:
+            palette:
+              top: '#FFFFFF'
+              left: '#C7E4F8'
+              right: '#DFEFFB'
+            stroke:
+              color: '#5187AD'
+              width: 1
+            text:
+              size: 24
+              orient: screen
+              color: '#143A56'
+              boxBg: '#FFFFFF'
+        - id: q
+          label: Storage Queue
+          shape: rectangle
+          icon: cloud://azure@1/storage-queue
+          geom:
+            w: 164
+            d: 128
+            h: 18
+          offset:
+            wx: 276
+            wy: 67
+            wz: 14
+          style:
+            palette:
+              top: '#FFFFFF'
+              left: '#C7E4F8'
+              right: '#DFEFFB'
+            stroke:
+              color: '#5187AD'
+              width: 1
+            text:
+              size: 24
+              orient: screen
+              color: '#143A56'
+              boxBg: '#FFFFFF'
+        - id: fn
+          label: Function App
+          shape: rectangle
+          icon: cloud://azure@1/functions
+          geom:
+            w: 164
+            d: 128
+            h: 18
+          offset:
+            wx: 508
+            wy: 67
+            wz: 14
+          style:
+            palette:
+              top: '#FFFFFF'
+              left: '#C7E4F8'
+              right: '#DFEFFB'
+            stroke:
+              color: '#5187AD'
+              width: 1
+            text:
+              size: 24
+              orient: screen
+              color: '#143A56'
+              boxBg: '#FFFFFF'
+        offset:
+          wx: 268
+          wy: 52
+          wz: 0
+        geom:
+          h: 12
+          w: 724
+          d: 235
+        style:
+          palette:
+            top: '#EEF7FC'
+            left: '#C7E4F8'
+            right: '#D6E9F8'
+          stroke:
+            color: '#5B8FBA'
+            width: 1.4
+          text:
+            size: 34
+            color: '#15466A'
+      - id: storage
+        label: Data
+        shape: group
+        parts:
+        - id: db
+          label: SQL Database
+          shape: rectangle
+          icon: cloud://azure@1/sql
+          geom:
+            w: 164
+            d: 128
+            h: 18
+          offset:
+            wx: 276
+            wy: 67
+            wz: 14
+          style:
+            palette:
+              top: '#FFFFFF'
+              left: '#C7E4F8'
+              right: '#DFEFFB'
+            stroke:
+              color: '#5187AD'
+              width: 1
+            text:
+              size: 24
+              orient: screen
+              color: '#143A56'
+              boxBg: '#FFFFFF'
+        - id: cosmos
+          label: Cosmos DB
+          shape: rectangle
+          icon: cloud://azure@1/cosmos
+          geom:
+            w: 164
+            d: 128
+            h: 18
+          offset:
+            wx: 549
+            wy: 67
+            wz: 14
+          style:
+            palette:
+              top: '#FFFFFF'
+              left: '#C7E4F8'
+              right: '#DFEFFB'
+            stroke:
+              color: '#5187AD'
+              width: 1
+            text:
+              size: 24
+              orient: screen
+              color: '#143A56'
+              boxBg: '#FFFFFF'
+        - id: cache
+          label: Redis
+          shape: rectangle
+          icon: cloud://azure@1/redis
+          geom:
+            w: 164
+            d: 128
+            h: 18
+          offset:
+            wx: 44
+            wy: 67
+            wz: 14
+          style:
+            palette:
+              top: '#FFFFFF'
+              left: '#C7E4F8'
+              right: '#DFEFFB'
+            stroke:
+              color: '#5187AD'
+              width: 1
+            text:
+              size: 24
+              orient: screen
+              color: '#143A56'
+              boxBg: '#FFFFFF'
+        offset:
+          wx: 268
+          wy: 333
+          wz: 0
+        geom:
+          h: 12
+          w: 766
+          d: 235
+        style:
+          palette:
+            top: '#EEF7FC'
+            left: '#C7E4F8'
+            right: '#D6E9F8'
+          stroke:
+            color: '#5B8FBA'
+            width: 1.4
+          text:
+            size: 34
+            color: '#15466A'
+      - id: obs
+        label: Ops
+        shape: group
+        parts:
+        - id: monitor
+          label: Monitor
+          shape: rectangle
+          icon: cloud://azure@1/monitor
+          geom:
+            w: 164
+            d: 128
+            h: 18
+          offset:
+            wx: 276
+            wy: 67
+            wz: 14
+          style:
+            palette:
+              top: '#FFFFFF'
+              left: '#C7E4F8'
+              right: '#DFEFFB'
+            stroke:
+              color: '#5187AD'
+              width: 1
+            text:
+              size: 24
+              orient: screen
+              color: '#143A56'
+              boxBg: '#FFFFFF'
+        - id: log
+          label: Log Analytics
+          shape: rectangle
+          icon: cloud://azure@1/logs
+          geom:
+            w: 164
+            d: 128
+            h: 18
+          offset:
+            wx: 44
+            wy: 67
+            wz: 14
+          style:
+            palette:
+              top: '#FFFFFF'
+              left: '#C7E4F8'
+              right: '#DFEFFB'
+            stroke:
+              color: '#5187AD'
+              width: 1
+            text:
+              size: 24
+              orient: screen
+              color: '#143A56'
+              boxBg: '#FFFFFF'
+        offset:
+          wx: 268
+          wy: 639
+          wz: 0
+        geom:
+          h: 12
+          w: 486
+          d: 235
+        style:
+          palette:
+            top: '#EEF7FC'
+            left: '#C7E4F8'
+            right: '#D6E9F8'
+          stroke:
+            color: '#5B8FBA'
+            width: 1.4
+          text:
+            size: 34
+            color: '#15466A'
+      offset:
+        wx: 0
+        wy: 0
+        wz: 0
+      geom:
+        h: 12
+        w: 1080
+        d: 910
+      style:
+        palette:
+          top: '#EEF7FC'
+          left: '#C7E4F8'
+          right: '#D6E9F8'
+        stroke:
+          color: '#5B8FBA'
+          width: 1.4
+        text:
+          size: 34
+          color: '#15466A'
+    connectors:
+    - from: edge.port-right
+      to: web.port-left
+      routing: orthogonal2
+      arrow: triangle
+      stroke:
+        color: '#0068B8'
+        width: 3
+    - from: web.port-right
+      to: q.port-left
+      routing: orthogonal2
+      arrow: triangle
+      stroke:
+        color: '#0068B8'
+        width: 3
+    - from: q.port-right
+      to: fn.port-left
+      routing: orthogonal2
+      arrow: triangle
+      stroke:
+        color: '#0068B8'
+        width: 3
+    - from: fn.port-front-6
+      to: db.port-right
+      routing: orthogonal2
+      arrow: triangle
+      stroke:
+        color: '#0068B8'
+        width: 3
+    - from: fn.port-front-75
+      to: cosmos.port-back
+      routing: orthogonal2
+      arrow: triangle
+      stroke:
+        color: '#0068B8'
+        width: 3
+    - from: web.port-front
+      to: cache.port-back
+      routing: orthogonal2
+      arrow: triangle
+      stroke:
+        color: '#0068B8'
+        width: 3
+    - from: db.port-front
+      to: monitor.port-back
+      routing: orthogonal2
+      arrow: triangle
+      stroke:
+        color: '#55697E'
+        width: 3
+        dash: 7 5
+    - from: cosmos.port-front
+      to: monitor.port-right
+      routing: orthogonal2
+      arrow: triangle
+      stroke:
+        color: '#55697E'
+        width: 3
+        dash: 7 5
+    - from: monitor.port-left
+      to: log.port-right
+      routing: orthogonal2
+      arrow: triangle
+      stroke:
+        color: '#55697E'
+        width: 3
+        dash: 7 5

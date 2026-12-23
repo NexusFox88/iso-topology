@@ -345,7 +345,7 @@ func (r *IsoRouter) resolveOrthogonal(ci int, c *model.Connector, collect bool) 
 			v2Pts = Route(source, target, obstacles, placedRoutes)
 		}
 		if c.Elbow == "" && r.negotiatedSearchBudget == nil {
-			v2Pts = r.repairProjectedSearch(v2Pts, RouterAnchor{ID: fromID2, X: sStubX, Y: sStubY, DX: sdx, DY: sdy, Z: srcZ}, RouterAnchor{ID: toID2, X: tStubX, Y: tStubY, DX: tdx, DY: tdy, Z: tgtZ})
+			v2Pts = r.repairProjectedSearch(v2Pts, source, target, IsFixedPortRef(effFrom[ci]), IsFixedPortRef(effTo[ci]))
 		}
 	}
 
