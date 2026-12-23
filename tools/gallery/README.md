@@ -30,8 +30,33 @@ a concrete change, and request source plus layout-state project persistence.
 
 `docs/home-carousel.js` progressively enhances the existing homepage hero, reading
 slide images and destinations from the static collection in each language. Keep
-those sources useful without JavaScript. The frame uses shared light/dark tokens;
-exported artwork keeps its authored colors.
+those sources useful without JavaScript. Set both localized image dimensions
+from the rendered SVG and use its canvas fill for the stage. Gallery cards take
+that color automatically in `build.py`. Run the image generator before building
+the gallery after changing a canvas.
+
+### Reviewing a named product
+
+Open the product page beside the diagram before choosing a palette. Check the
+canvas, type contrast, stroke weight and where the strongest color leads the eye.
+These are editorial interpretations of the linked pages. Keep the topology,
+labels and copyable request meaningful when the artwork is viewed on its own.
+
+| Example | Visual reference | Meaning of the accent |
+| --- | --- | --- |
+| LangChain | [LangGraph](https://www.langchain.com/langgraph) | Ice blue marks the execution loop, with checkpoints in slate. |
+| DuckDB | [DuckDB](https://duckdb.org/) | Yellow marks the in-process query engine and SQL. |
+| PostHog | [PostHog](https://posthog.com/) | Ink outlines separate capture, processing and storage. |
+| E2B | [E2B](https://e2b.dev/) | Orange encloses the sandbox. |
+| Daytona | [Daytona](https://www.daytona.io/) | Blue marks the live workspace. |
+| DeepSeek | [API docs](https://api-docs.deepseek.com/) | Cobalt distinguishes the model API from external tools. |
+
+Compare the 320, 576 and 1600 px reviews with the previous output. Inspect
+arrowheads on transparent faces and zoom out to check labels. Update the
+case page, catalog request and `test_page_art.py` together when a visual
+direction changes. Keep historical screenshots intact.
+
+### Browser checks
 
 For browser acceptance, run `mint dev` from `docs/`, then evaluate
 `tools/gallery/check_home_carousel.js` in the rendered homepage. Run it for English

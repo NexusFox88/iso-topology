@@ -13,11 +13,13 @@
     const caption = hero.querySelector('.iso-system-caption > p');
     const links = [...hero.querySelectorAll('.iso-system-caption > div > a')];
     // Keep authored paths portable across previews and the legacy host.
-    const slides = [{title: title.textContent, src: image.src,
+    const slides = [{title: title.textContent, src: image.src, width: Number(image.getAttribute('width')), height: Number(image.getAttribute('height')),
       alt: image.alt, href: art.getAttribute('href'), description: caption.textContent,
       page: links[0].getAttribute('href'), source: links[2].getAttribute('href'), edit: edit.getAttribute('href'), color: art.style.background || '#0B0B0E'},
       ...works.map(work => ({
         title: work.querySelector('h3 a').textContent.replace('↗', '').trim(),
+        width: Number(work.querySelector('img').getAttribute('width')),
+        height: Number(work.querySelector('img').getAttribute('height')),
         src: work.querySelector('img').src, alt: work.querySelector('img').alt,
         href: work.querySelector('.iso-work-art').getAttribute('href'),
         description: work.querySelector('.iso-work-copy > p').textContent,
@@ -82,6 +84,13 @@
     fit();
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const stage = hero.closest('.iso-stage');
+    const accents = {
+      'langchain-agent-loop': '#7ac7ff', 'clickhouse-hub': '#faff69',
+      'duckdb-workbench': '#141414', 'e2b-code-lab': '#ff642d',
+      'daytona-dev-workspace': '#58baff', 'deepseek-tool-loop': '#3156df',
+      'posthog-event-factory': '#153969'
+    };
+    const root = document.documentElement;
     let current = 0, auto = false, hover = hero.matches(':hover'), visible = false, timer;
     function schedule() {
       clearTimeout(timer);
@@ -101,8 +110,15 @@
       // Extend the actual SVG canvas to the edges of the spread.
       stage.style.setProperty('--paper', slide.color);
       const [red, green, blue] = slide.color.match(/\d+/g).map(Number);
-      stage.classList.toggle('iso-paper-light', 0.213*red + 0.715*green + 0.072*blue > 170);
+      const light = 0.213*red + 0.715*green + 0.072*blue > 170;
+      stage.classList.toggle('iso-paper-light', light);
+      stage.dataset.art = slide.href.split('/').pop().split('.')[0];
+      stage.style.setProperty('--accent', accents[stage.dataset.art] || (light ? '#162b32' : '#9eeddb'));
+      root.style.setProperty('--gallery-paper', slide.color);
+      root.style.setProperty('--gallery-ink', light ? '#171b21' : '#d9eafa');
       title.textContent = slide.title;
+      image.width = slide.width;
+      image.height = slide.height;
       image.src = slide.src; image.removeAttribute('srcset'); image.alt = slide.alt;
       art.href = slide.href; art.style.background = slide.color;
       art.setAttribute('aria-label', (zh ? '打开大图：' : 'Open full-size diagram: ') + slide.title);
@@ -153,7 +169,14 @@
     on(motion, 'change', () => { if (motion.matches) auto = false; schedule(); });
     const observer = new IntersectionObserver(entries => { visible = entries[0].isIntersecting; schedule(); }, {threshold: 0.15});
     observer.observe(hero);
-    mounted.set(home, () => { clearTimeout(timer); abort.abort(); observer.disconnect(); resize.disconnect(); });
+    mounted.set(home, () => {
+      root.style.removeProperty('--gallery-paper');
+      root.style.removeProperty('--gallery-ink');
+      clearTimeout(timer);
+      abort.abort();
+      observer.disconnect();
+      resize.disconnect();
+    });
     select(0, false);
   }
   function scan() {

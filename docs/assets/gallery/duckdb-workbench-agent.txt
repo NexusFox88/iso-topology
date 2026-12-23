@@ -6,7 +6,7 @@ https://iso-topology.beauty/assets/gallery/duckdb-workbench.yaml
 Read the example's scope and relationships:
 https://iso-topology.beauty/examples/duckdb-workbench
 
-Replace the input files with our Parquet datasets. Keep DuckDB inside the Python process and preserve result exports. Retain the warm yellow instrument-like body, layered files and blue result modules.
+Replace the input files with our Parquet datasets. Keep DuckDB inside the Python process and preserve result exports. Reserve yellow for DuckDB and its SQL process. Keep files and results neutral.
 
 Author the changes for me; do not ask me to write the diagram source.
 Validate the result and inspect labels, routes and arrowheads.

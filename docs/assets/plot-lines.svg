@@ -1,17 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 200" fill="none" stroke="white" stroke-width=".8">
-  <defs>
-    <path id="wire" d="M-10 12 128 92 252 20 382 95 472 43 640 140"/>
-    <g id="bundle">
-      <use href="#wire"/>
-      <use href="#wire" y="6"/>
-      <use href="#wire" y="12"/>
-      <use href="#wire" y="18"/>
-      <use href="#wire" y="24"/>
-      <use href="#wire" y="30"/>
-    </g>
-  </defs>
-  <use href="#bundle"/>
-  <use href="#bundle" y="42"/>
-  <use href="#bundle" y="84"/>
-  <path d="M128 92v114M252 20v180M382 95v110M472 43v160" stroke-dasharray="2 4"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 160" preserveAspectRatio="none" fill="none">
+  <defs><linearGradient id="fade"><stop stop-color="#79c7ff"/><stop offset=".44" stop-color="#469cf1" stop-opacity=".65"/><stop offset="1" stop-color="#008aff" stop-opacity="0"/></linearGradient></defs>
+  <g stroke="url(#fade)" stroke-width=".9">
+    <path d="M-4 10 C80 10 122 80 222 80 S347 140 405 140 S527 80 641 80"/>
+    <path d="M-4 17 C80 17 122 80 222 80 S347 134 405 134 S527 80 641 80"/>
+    <path d="M-4 24 C80 24 122 80 222 80 S347 128 405 128 S527 80 641 80"/>
+    <path d="M-4 31 C80 31 122 80 222 80 S347 122 405 122 S527 80 641 80"/>
+    <path d="M-4 38 C80 38 122 80 222 80 S347 116 405 116 S527 80 641 80"/>
+    <path d="M-4 45 C80 45 122 80 222 80 S347 110 405 110 S527 80 641 80"/>
+    <path d="M-4 52 C80 52 122 80 222 80 S347 104 405 104 S527 80 641 80"/>
+    <path d="M-4 59 C80 59 122 80 222 80 S347 98 405 98 S527 80 641 80"/>
+    <path d="M-4 66 C80 66 122 80 222 80 S347 92 405 92 S527 80 641 80"/>
+    <path d="M-4 73 C80 73 122 80 222 80 S347 86 405 86 S527 80 641 80"/>
+    <path d="M-4 80 C80 80 122 80 222 80 S347 80 405 80 S527 80 641 80"/>
+    <path d="M-4 87 C80 87 122 80 222 80 S347 74 405 74 S527 80 641 80"/>
+    <path d="M-4 94 C80 94 122 80 222 80 S347 68 405 68 S527 80 641 80"/>
+    <path d="M-4 101 C80 101 122 80 222 80 S347 62 405 62 S527 80 641 80"/>
+    <path d="M-4 108 C80 108 122 80 222 80 S347 56 405 56 S527 80 641 80"/>
+    <path d="M-4 115 C80 115 122 80 222 80 S347 50 405 50 S527 80 641 80"/>
+    <path d="M-4 122 C80 122 122 80 222 80 S347 44 405 44 S527 80 641 80"/>
+    <path d="M-4 129 C80 129 122 80 222 80 S347 38 405 38 S527 80 641 80"/>
+    <path d="M-4 136 C80 136 122 80 222 80 S347 32 405 32 S527 80 641 80"/>
+    <path d="M-4 143 C80 143 122 80 222 80 S347 26 405 26 S527 80 641 80"/>
+    <path d="M-4 150 C80 150 122 80 222 80 S347 20 405 20 S527 80 641 80"/>
+  </g>
 </svg>

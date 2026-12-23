@@ -11,15 +11,15 @@ mode: "wide"
 
 ## Read the architecture
 
-The emerald platform is a LangGraph runtime used by a LangChain application. A request reaches the model, tool calls execute, and their results update thread state. The next-step decision either continues the loop or returns an answer. A direct model answer can also finish without a tool call; this view follows the tool-using turn.
+The center platform runs a LangChain agent on LangGraph. A request reaches the model, tool calls execute, and their results update thread state. The next-step decision either continues the loop or returns an answer. A direct model answer can also finish without a tool call; this view follows the tool-using turn.
 
-The violet platform collects persistence and human review. Its dashed line describes the runtime integration, rather than an extra model-execution stage. Checkpoints support resuming a thread; an interrupt can pause the graph for review. LangSmith tracing can be added as a separate observation path.
+The dashed line connects the runtime to the checkpoint store and human review on the right. Checkpoints support resuming a thread; an interrupt can pause the graph for review. LangSmith tracing can be added as a separate observation path.
 
 Source: [LangGraph overview](https://docs.langchain.com/oss/python/langgraph/overview). This example was reviewed against the public documentation on December 8, 2026.
 
 ## Visual construction
 
-A four-corner loop makes control flow visible around an open center. Emerald glass surfaces distinguish execution from the violet persistence rail. The tool module uses a regular-footprint hexagonal prism; the decision ramp has a dark caption for contrast.
+Follow the blue loop clockwise from Model to Tools, Thread state and Route. The two light faces mark the decisions that can change the next step. The slate tiles sit outside that loop.
 
 The figure is rendered from editable source with iso-topology. See [materials and themes](/reference/dsl-theme) and [node geometry](/reference/shapes-geometry) to adapt the treatment.
 
@@ -27,7 +27,7 @@ The figure is rendered from editable source with iso-topology. See [materials an
 
 Paste the [case-specific request](/guides/start-from-gallery#langchain-agent-loop) into your coding agent. It includes installation, the source download and a concrete edit:
 
-> Add a retrieval tool to this LangChain application. Keep the LangGraph execution loop, thread state and persistence boundary. Preserve the emerald glass floor and violet external modules.
+> Add a retrieval tool to this LangChain application. Keep the LangGraph execution loop, thread state and persistence boundary. Use ice blue for the active loop and slate for checkpoints.
 
 Or [install the CLI](/getting-started/01-install), download the template above and run:
 

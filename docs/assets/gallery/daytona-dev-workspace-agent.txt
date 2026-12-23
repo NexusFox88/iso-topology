@@ -6,7 +6,7 @@ https://iso-topology.beauty/assets/gallery/daytona-dev-workspace.yaml
 Read the example's scope and relationships:
 https://iso-topology.beauty/examples/daytona-dev-workspace
 
-Adapt the workspace to our repository and development command. Keep process execution, tests, artifacts and a signed preview as separate operations. Retain the pale cyan ceramic surfaces and warm external modules.
+Adapt the workspace to our repository and development command. Keep process execution, tests, artifacts and a signed preview as separate operations. Use blue for the workspace and graphite for external modules.
 
 Author the changes for me; do not ask me to write the diagram source.
 Validate the result and inspect labels, routes and arrowheads.

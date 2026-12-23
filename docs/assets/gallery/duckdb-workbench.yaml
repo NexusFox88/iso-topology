@@ -1,5 +1,5 @@
 canvas:
-    background: '#F7F1DC'
+    background: '#FCFCFC'
     padding: 70
     projection: iso
     aspectRatio: 1.45
@@ -22,26 +22,21 @@ nodes:
                 wy: 0
               style:
                 palette:
-                    top: '#FFFCDA'
-                    left: '#C7BE99'
-                    right: '#E8DDB9'
+                    top: '#FFFFFF'
+                    left: '#E0E0E0'
+                    right: '#F5F5F5'
                 stroke:
-                    color: '#29291C'
-                    width: 3
+                    color: '#111111'
+                    width: 2.3
                 text:
                     family: Source Sans Pro
                     size: 36
                     weight: "600"
-                    color: '#29291C'
+                    color: '#111111'
                     orient: iso
                 effects:
                     cornerRadius: 10
                     faceSplit: true
-                    dropShadow:
-                        dx: 7
-                        dy: 9
-                        blur: 0
-                        color: '#26222A'
                 faces:
                     top:
                         details:
@@ -50,21 +45,21 @@ nodes:
                               y: 0.12
                               w: 0.018
                               h: 0.018
-                              fill: '#29291C'
+                              fill: '#111111'
                               radius: 0.01
                             - kind: inset
                               x: 0.94
                               y: 0.2
                               w: 0.018
                               h: 0.018
-                              fill: '#29291C'
+                              fill: '#111111'
                               radius: 0.01
                             - kind: inset
                               x: 0.94
                               y: 0.28
                               w: 0.018
                               h: 0.018
-                              fill: '#29291C'
+                              fill: '#111111'
                               radius: 0.01
               parts:
                 - id: parquet
@@ -80,27 +75,22 @@ nodes:
                     wz: 24
                   style:
                     palette:
-                        top: '#FFFCDA'
-                        left: '#C7BE99'
-                        right: '#E8DDB9'
+                        top: '#FFFFFF'
+                        left: '#E0E0E0'
+                        right: '#F5F5F5'
                     stroke:
-                        color: '#29291C'
-                        width: 3
+                        color: '#111111'
+                        width: 2.3
                     text:
                         family: Source Sans Pro
                         size: 36
                         weight: "600"
-                        color: '#29291C'
+                        color: '#111111'
                         orient: iso
                     effects:
                         cornerRadius: 10
                         faceSplit: true
-                        dropShadow:
-                            dx: 7
-                            dy: 9
-                            blur: 0
-                            color: '#26222A'
-                  icon: iso://glyph/doc/29291C
+                  icon: iso://glyph/doc/111111
                   stack:
                     count: 3
                     gap: 12
@@ -117,27 +107,22 @@ nodes:
                     wz: 24
                   style:
                     palette:
-                        top: '#FFFCDA'
-                        left: '#C7BE99'
-                        right: '#E8DDB9'
+                        top: '#FFFFFF'
+                        left: '#E0E0E0'
+                        right: '#F5F5F5'
                     stroke:
-                        color: '#29291C'
-                        width: 3
+                        color: '#111111'
+                        width: 2.3
                     text:
                         family: Source Sans Pro
                         size: 36
                         weight: "600"
-                        color: '#29291C'
+                        color: '#111111'
                         orient: iso
                     effects:
                         cornerRadius: 10
                         faceSplit: true
-                        dropShadow:
-                            dx: 7
-                            dy: 9
-                            blur: 0
-                            color: '#26222A'
-                  icon: iso://glyph/doc/29291C
+                  icon: iso://glyph/doc/111111
                   stack:
                     count: 2
                     gap: 12
@@ -151,26 +136,21 @@ nodes:
                 wy: 0
               style:
                 palette:
-                    top: '#FFE35C'
-                    left: '#BD851F'
-                    right: '#F6BE39'
+                    top: '#FFF100'
+                    left: '#D7AF00'
+                    right: '#FFE000'
                 stroke:
-                    color: '#29291C'
-                    width: 3
+                    color: '#111111'
+                    width: 2.3
                 text:
                     family: Source Sans Pro
                     size: 36
                     weight: "600"
-                    color: '#29291C'
+                    color: '#111111'
                     orient: iso
                 effects:
                     cornerRadius: 10
                     faceSplit: true
-                    dropShadow:
-                        dx: 7
-                        dy: 9
-                        blur: 0
-                        color: '#26222A'
                 faces:
                     top:
                         details:
@@ -179,21 +159,21 @@ nodes:
                               y: 0.12
                               w: 0.018
                               h: 0.018
-                              fill: '#29291C'
+                              fill: '#111111'
                               radius: 0.01
                             - kind: inset
                               x: 0.94
                               y: 0.2
                               w: 0.018
                               h: 0.018
-                              fill: '#29291C'
+                              fill: '#111111'
                               radius: 0.01
                             - kind: inset
                               x: 0.94
                               y: 0.28
                               w: 0.018
                               h: 0.018
-                              fill: '#29291C'
+                              fill: '#111111'
                               radius: 0.01
               parts:
                 - id: duckdb
@@ -209,26 +189,21 @@ nodes:
                     wz: 24
                   style:
                     palette:
-                        top: '#FFE35C'
-                        left: '#BD851F'
-                        right: '#F6BE39'
+                        top: '#FFF100'
+                        left: '#D7AF00'
+                        right: '#FFE000'
                     stroke:
-                        color: '#29291C'
-                        width: 3
+                        color: '#111111'
+                        width: 2.3
                     text:
                         family: Source Sans Pro
                         size: 36
                         weight: "600"
-                        color: '#29291C'
+                        color: '#111111'
                         orient: iso
                     effects:
                         cornerRadius: 10
                         faceSplit: true
-                        dropShadow:
-                            dx: 7
-                            dy: 9
-                            blur: 0
-                            color: '#26222A'
                     faces:
                         left:
                             details:
@@ -237,37 +212,37 @@ nodes:
                                   y: 0.32
                                   w: 0.035
                                   h: 0.38
-                                  fill: '#29291C'
+                                  fill: '#111111'
                                   strokeWidth: 0
                                 - kind: inset
                                   x: 0.16
                                   y: 0.32
                                   w: 0.035
                                   h: 0.38
-                                  fill: '#29291C'
+                                  fill: '#111111'
                                   strokeWidth: 0
                                 - kind: inset
                                   x: 0.25
                                   y: 0.32
                                   w: 0.035
                                   h: 0.38
-                                  fill: '#29291C'
+                                  fill: '#111111'
                                   strokeWidth: 0
                                 - kind: inset
                                   x: 0.34
                                   y: 0.32
                                   w: 0.035
                                   h: 0.38
-                                  fill: '#29291C'
+                                  fill: '#111111'
                                   strokeWidth: 0
                                 - kind: inset
                                   x: 0.43
                                   y: 0.32
                                   w: 0.035
                                   h: 0.38
-                                  fill: '#29291C'
+                                  fill: '#111111'
                                   strokeWidth: 0
-                  icon: iso://si/duckdb/29291C
+                  icon: iso://si/duckdb/111111
                 - id: sql
                   label: SQL
                   shape: rectangle
@@ -281,26 +256,21 @@ nodes:
                     wz: 24
                   style:
                     palette:
-                        top: '#FFE35C'
-                        left: '#BD851F'
-                        right: '#F6BE39'
+                        top: '#FFF100'
+                        left: '#D7AF00'
+                        right: '#FFE000'
                     stroke:
-                        color: '#29291C'
-                        width: 3
+                        color: '#111111'
+                        width: 2.3
                     text:
                         family: Source Sans Pro
                         size: 36
                         weight: "600"
-                        color: '#29291C'
+                        color: '#111111'
                         orient: iso
                     effects:
                         cornerRadius: 10
                         faceSplit: true
-                        dropShadow:
-                            dx: 7
-                            dy: 9
-                            blur: 0
-                            color: '#26222A'
             - id: results
               label: RESULTS
               shape: group
@@ -311,26 +281,21 @@ nodes:
                 wy: 0
               style:
                 palette:
-                    top: '#B0DCE8'
-                    left: '#5D96A5'
-                    right: '#89BAC8'
+                    top: '#EBEBEB'
+                    left: '#B9B9B9'
+                    right: '#D7D7D7'
                 stroke:
-                    color: '#29291C'
-                    width: 3
+                    color: '#111111'
+                    width: 2.3
                 text:
                     family: Source Sans Pro
                     size: 36
                     weight: "600"
-                    color: '#29291C'
+                    color: '#111111'
                     orient: iso
                 effects:
                     cornerRadius: 10
                     faceSplit: true
-                    dropShadow:
-                        dx: 7
-                        dy: 9
-                        blur: 0
-                        color: '#26222A'
                 faces:
                     top:
                         details:
@@ -339,21 +304,21 @@ nodes:
                               y: 0.12
                               w: 0.018
                               h: 0.018
-                              fill: '#29291C'
+                              fill: '#111111'
                               radius: 0.01
                             - kind: inset
                               x: 0.94
                               y: 0.2
                               w: 0.018
                               h: 0.018
-                              fill: '#29291C'
+                              fill: '#111111'
                               radius: 0.01
                             - kind: inset
                               x: 0.94
                               y: 0.28
                               w: 0.018
                               h: 0.018
-                              fill: '#29291C'
+                              fill: '#111111'
                               radius: 0.01
               parts:
                 - id: arrow
@@ -369,26 +334,21 @@ nodes:
                     wz: 24
                   style:
                     palette:
-                        top: '#B0DCE8'
-                        left: '#5D96A5'
-                        right: '#89BAC8'
+                        top: '#EBEBEB'
+                        left: '#B9B9B9'
+                        right: '#D7D7D7'
                     stroke:
-                        color: '#29291C'
-                        width: 3
+                        color: '#111111'
+                        width: 2.3
                     text:
                         family: Source Sans Pro
                         size: 36
                         weight: "600"
-                        color: '#29291C'
+                        color: '#111111'
                         orient: iso
                     effects:
                         cornerRadius: 10
                         faceSplit: true
-                        dropShadow:
-                            dx: 7
-                            dy: 9
-                            blur: 0
-                            color: '#26222A'
                     faces:
                         left:
                             details:
@@ -397,37 +357,37 @@ nodes:
                                   y: 0.32
                                   w: 0.035
                                   h: 0.38
-                                  fill: '#29291C'
+                                  fill: '#111111'
                                   strokeWidth: 0
                                 - kind: inset
                                   x: 0.16
                                   y: 0.32
                                   w: 0.035
                                   h: 0.38
-                                  fill: '#29291C'
+                                  fill: '#111111'
                                   strokeWidth: 0
                                 - kind: inset
                                   x: 0.25
                                   y: 0.32
                                   w: 0.035
                                   h: 0.38
-                                  fill: '#29291C'
+                                  fill: '#111111'
                                   strokeWidth: 0
                                 - kind: inset
                                   x: 0.34
                                   y: 0.32
                                   w: 0.035
                                   h: 0.38
-                                  fill: '#29291C'
+                                  fill: '#111111'
                                   strokeWidth: 0
                                 - kind: inset
                                   x: 0.43
                                   y: 0.32
                                   w: 0.035
                                   h: 0.38
-                                  fill: '#29291C'
+                                  fill: '#111111'
                                   strokeWidth: 0
-                  icon: iso://glyph/table/29291C
+                  icon: iso://glyph/table/111111
                 - id: report
                   label: Report
                   shape: rectangle
@@ -441,26 +401,21 @@ nodes:
                     wz: 24
                   style:
                     palette:
-                        top: '#B0DCE8'
-                        left: '#5D96A5'
-                        right: '#89BAC8'
+                        top: '#EBEBEB'
+                        left: '#B9B9B9'
+                        right: '#D7D7D7'
                     stroke:
-                        color: '#29291C'
-                        width: 3
+                        color: '#111111'
+                        width: 2.3
                     text:
                         family: Source Sans Pro
                         size: 36
                         weight: "600"
-                        color: '#29291C'
+                        color: '#111111'
                         orient: iso
                     effects:
                         cornerRadius: 10
                         faceSplit: true
-                        dropShadow:
-                            dx: 7
-                            dy: 9
-                            blur: 0
-                            color: '#26222A'
                     faces:
                         left:
                             details:
@@ -469,37 +424,37 @@ nodes:
                                   y: 0.32
                                   w: 0.035
                                   h: 0.38
-                                  fill: '#29291C'
+                                  fill: '#111111'
                                   strokeWidth: 0
                                 - kind: inset
                                   x: 0.16
                                   y: 0.32
                                   w: 0.035
                                   h: 0.38
-                                  fill: '#29291C'
+                                  fill: '#111111'
                                   strokeWidth: 0
                                 - kind: inset
                                   x: 0.25
                                   y: 0.32
                                   w: 0.035
                                   h: 0.38
-                                  fill: '#29291C'
+                                  fill: '#111111'
                                   strokeWidth: 0
                                 - kind: inset
                                   x: 0.34
                                   y: 0.32
                                   w: 0.035
                                   h: 0.38
-                                  fill: '#29291C'
+                                  fill: '#111111'
                                   strokeWidth: 0
                                 - kind: inset
                                   x: 0.43
                                   y: 0.32
                                   w: 0.035
                                   h: 0.38
-                                  fill: '#29291C'
+                                  fill: '#111111'
                                   strokeWidth: 0
-                  icon: iso://glyph/chart/29291C
+                  icon: iso://glyph/chart/111111
             - id: objectstore
               label: Object storage
               shape: cylinder
@@ -513,75 +468,70 @@ nodes:
                 wz: 44
               style:
                 palette:
-                    top: '#B0DCE8'
-                    left: '#5D96A5'
-                    right: '#89BAC8'
+                    top: '#EBEBEB'
+                    left: '#B9B9B9'
+                    right: '#D7D7D7'
                 stroke:
-                    color: '#29291C'
-                    width: 3
+                    color: '#111111'
+                    width: 2.3
                 text:
                     family: Source Sans Pro
                     size: 36
                     weight: "600"
-                    color: '#29291C'
+                    color: '#111111'
                     orient: iso
                 effects:
                     cornerRadius: 10
-                    dropShadow:
-                        dx: 7
-                        dy: 9
-                        blur: 0
-                        color: '#26222A'
         connectors:
             - from: files.port-right
               to: process.port-left
               routing: orthogonal
               arrow: triangle
               stroke:
-                color: '#8B6716'
-                width: 3.4
+                color: '#191919'
+                width: 4.6
               label: read
               labelFontSize: 32
               labelFontFamily: Source Sans Pro
               labelFontWeight: "600"
-              labelBg: '#F7F1DC'
-              labelColor: '#272123'
+              labelBg: '#FCFCFC'
+              labelColor: '#111111'
             - from: objectstore
               to: duckdb.port-back
               routing: orthogonal
               arrow: triangle
               stroke:
-                color: '#447D8A'
-                width: 3.4
+                color: '#414141'
+                width: 4.6
               label: read
               labelFontSize: 32
               labelFontFamily: Source Sans Pro
               labelFontWeight: "600"
-              labelBg: '#F7F1DC'
-              labelColor: '#272123'
+              labelBg: '#FCFCFC'
+              labelColor: '#111111'
             - from: sql
               to: duckdb
               routing: orthogonal
               arrow: triangle
               stroke:
-                color: '#8B6716'
-                width: 3.4
+                color: '#191919'
+                width: 4.6
               label: ""
               labelFontSize: 32
               labelFontFamily: Source Sans Pro
               labelFontWeight: "600"
-              labelBg: '#F7F1DC'
-              labelColor: '#272123'
+              labelBg: '#FCFCFC'
+              labelColor: '#111111'
             - from: duckdb.port-right
               to: arrow.port-left
               routing: orthogonal
               arrow: triangle
               stroke:
-                color: '#447D8A'
-                width: 3.4
+                color: '#414141'
+                width: 4.6
               label: export
               labelFontSize: 32
               labelFontFamily: Source Sans Pro
               labelFontWeight: "600"
-              labelBg: '#F7F1DC'
-              labelColor: '#272123'
+              labelBg: '#FCFCFC'
+              labelColor: '#111111'

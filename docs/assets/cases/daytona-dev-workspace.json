@@ -1,6 +1,6 @@
 {
   "canvas": {
-    "background": "#EAF3F4",
+    "background": "#0A0A0A",
     "padding": 70,
     "projection": "iso",
     "aspectRatio": 1.4
@@ -29,30 +29,24 @@
           },
           "style": {
             "palette": {
-              "top": "#67DCDD",
-              "left": "#235F75",
-              "right": "#399AA8"
+              "top": "#008DFF",
+              "left": "#003375",
+              "right": "#006ADA"
             },
             "stroke": {
-              "color": "#328B98",
-              "width": 1.6
+              "color": "#3AABFF",
+              "width": 2.2
             },
             "text": {
               "family": "Source Sans Pro",
               "size": 36,
               "weight": "600",
-              "color": "#173B49",
+              "color": "#F5FAFF",
               "orient": "iso"
             },
             "effects": {
-              "cornerRadius": 18,
-              "faceSplit": true,
-              "dropShadow": {
-                "dx": 0,
-                "dy": 8,
-                "blur": 8,
-                "color": "#18424C25"
-              }
+              "cornerRadius": 2,
+              "faceSplit": true
             },
             "faces": {
               "top": {
@@ -62,11 +56,11 @@
                   "stops": [
                     {
                       "offset": 0,
-                      "color": "#EEFFFF"
+                      "color": "#08121D35"
                     },
                     {
                       "offset": 1,
-                      "color": "#A7D8DE"
+                      "color": "#08121D35"
                     }
                   ]
                 }
@@ -78,19 +72,19 @@
                   "stops": [
                     {
                       "offset": 0,
-                      "color": "#235F7588"
+                      "color": "#00337535"
                     },
                     {
                       "offset": 1,
-                      "color": "#235F7522"
+                      "color": "#00337535"
                     }
                   ]
                 },
                 "strokes": [
                   {
-                    "color": "#67DCDD",
-                    "width": 1.4,
-                    "opacity": 0.8
+                    "color": "#008DFF",
+                    "width": 2.2,
+                    "opacity": 1
                   }
                 ]
               },
@@ -101,19 +95,19 @@
                   "stops": [
                     {
                       "offset": 0,
-                      "color": "#399AA8AA"
+                      "color": "#006ADA35"
                     },
                     {
                       "offset": 1,
-                      "color": "#235F7533"
+                      "color": "#006ADA35"
                     }
                   ]
                 },
                 "strokes": [
                   {
-                    "color": "#67DCDD",
-                    "width": 1.4,
-                    "opacity": 0.8
+                    "color": "#008DFF",
+                    "width": 2.2,
+                    "opacity": 1
                   }
                 ]
               }
@@ -136,30 +130,24 @@
               },
               "style": {
                 "palette": {
-                  "top": "#67DCDD",
-                  "left": "#235F75",
-                  "right": "#399AA8"
+                  "top": "#008DFF",
+                  "left": "#003375",
+                  "right": "#006ADA"
                 },
                 "stroke": {
-                  "color": "#328B98",
-                  "width": 1.6
+                  "color": "#3AABFF",
+                  "width": 2.2
                 },
                 "text": {
                   "family": "Source Sans Pro",
                   "size": 36,
                   "weight": "600",
-                  "color": "#173B49",
+                  "color": "#F5FAFF",
                   "orient": "iso"
                 },
                 "effects": {
-                  "cornerRadius": 18,
-                  "faceSplit": true,
-                  "dropShadow": {
-                    "dx": 0,
-                    "dy": 8,
-                    "blur": 8,
-                    "color": "#18424C25"
-                  }
+                  "cornerRadius": 2,
+                  "faceSplit": true
                 },
                 "faces": {
                   "top": {
@@ -169,11 +157,11 @@
                       "stops": [
                         {
                           "offset": 0,
-                          "color": "#EEFFFF"
+                          "color": "#004FA8"
                         },
                         {
                           "offset": 1,
-                          "color": "#A7D8DE"
+                          "color": "#004FA8"
                         }
                       ]
                     }
@@ -185,66 +173,19 @@
                       "stops": [
                         {
                           "offset": 0,
-                          "color": "#235F7588"
+                          "color": "#003375"
                         },
                         {
                           "offset": 1,
-                          "color": "#235F7522"
+                          "color": "#003375"
                         }
                       ]
                     },
                     "strokes": [
                       {
-                        "color": "#67DCDD",
-                        "width": 1.4,
-                        "opacity": 0.8
-                      }
-                    ],
-                    "details": [
-                      {
-                        "kind": "inset",
-                        "x": 0.07,
-                        "y": 0.32,
-                        "w": 0.035,
-                        "h": 0.38,
-                        "fill": "#F1FFFF",
-                        "strokeWidth": 0
-                      },
-                      {
-                        "kind": "inset",
-                        "x": 0.16,
-                        "y": 0.32,
-                        "w": 0.035,
-                        "h": 0.38,
-                        "fill": "#F1FFFF",
-                        "strokeWidth": 0
-                      },
-                      {
-                        "kind": "inset",
-                        "x": 0.25,
-                        "y": 0.32,
-                        "w": 0.035,
-                        "h": 0.38,
-                        "fill": "#F1FFFF",
-                        "strokeWidth": 0
-                      },
-                      {
-                        "kind": "inset",
-                        "x": 0.34,
-                        "y": 0.32,
-                        "w": 0.035,
-                        "h": 0.38,
-                        "fill": "#F1FFFF",
-                        "strokeWidth": 0
-                      },
-                      {
-                        "kind": "inset",
-                        "x": 0.43,
-                        "y": 0.32,
-                        "w": 0.035,
-                        "h": 0.38,
-                        "fill": "#F1FFFF",
-                        "strokeWidth": 0
+                        "color": "#008DFF",
+                        "width": 2.2,
+                        "opacity": 1
                       }
                     ]
                   },
@@ -255,25 +196,25 @@
                       "stops": [
                         {
                           "offset": 0,
-                          "color": "#399AA8AA"
+                          "color": "#006ADA"
                         },
                         {
                           "offset": 1,
-                          "color": "#235F7533"
+                          "color": "#006ADA"
                         }
                       ]
                     },
                     "strokes": [
                       {
-                        "color": "#67DCDD",
-                        "width": 1.4,
-                        "opacity": 0.8
+                        "color": "#008DFF",
+                        "width": 2.2,
+                        "opacity": 1
                       }
                     ]
                   }
                 }
               },
-              "icon": "iso://glyph/code/173B49"
+              "icon": "iso://glyph/code/F5FAFF"
             },
             {
               "id": "exec",
@@ -291,30 +232,24 @@
               },
               "style": {
                 "palette": {
-                  "top": "#67DCDD",
-                  "left": "#235F75",
-                  "right": "#399AA8"
+                  "top": "#008DFF",
+                  "left": "#003375",
+                  "right": "#006ADA"
                 },
                 "stroke": {
-                  "color": "#328B98",
-                  "width": 1.6
+                  "color": "#3AABFF",
+                  "width": 2.2
                 },
                 "text": {
                   "family": "Source Sans Pro",
                   "size": 36,
                   "weight": "600",
-                  "color": "#173B49",
+                  "color": "#F5FAFF",
                   "orient": "iso"
                 },
                 "effects": {
-                  "cornerRadius": 18,
-                  "faceSplit": true,
-                  "dropShadow": {
-                    "dx": 0,
-                    "dy": 8,
-                    "blur": 8,
-                    "color": "#18424C25"
-                  }
+                  "cornerRadius": 2,
+                  "faceSplit": true
                 },
                 "faces": {
                   "top": {
@@ -324,11 +259,11 @@
                       "stops": [
                         {
                           "offset": 0,
-                          "color": "#EEFFFF"
+                          "color": "#004FA8"
                         },
                         {
                           "offset": 1,
-                          "color": "#A7D8DE"
+                          "color": "#004FA8"
                         }
                       ]
                     }
@@ -340,66 +275,19 @@
                       "stops": [
                         {
                           "offset": 0,
-                          "color": "#235F7588"
+                          "color": "#003375"
                         },
                         {
                           "offset": 1,
-                          "color": "#235F7522"
+                          "color": "#003375"
                         }
                       ]
                     },
                     "strokes": [
                       {
-                        "color": "#67DCDD",
-                        "width": 1.4,
-                        "opacity": 0.8
-                      }
-                    ],
-                    "details": [
-                      {
-                        "kind": "inset",
-                        "x": 0.07,
-                        "y": 0.32,
-                        "w": 0.035,
-                        "h": 0.38,
-                        "fill": "#F1FFFF",
-                        "strokeWidth": 0
-                      },
-                      {
-                        "kind": "inset",
-                        "x": 0.16,
-                        "y": 0.32,
-                        "w": 0.035,
-                        "h": 0.38,
-                        "fill": "#F1FFFF",
-                        "strokeWidth": 0
-                      },
-                      {
-                        "kind": "inset",
-                        "x": 0.25,
-                        "y": 0.32,
-                        "w": 0.035,
-                        "h": 0.38,
-                        "fill": "#F1FFFF",
-                        "strokeWidth": 0
-                      },
-                      {
-                        "kind": "inset",
-                        "x": 0.34,
-                        "y": 0.32,
-                        "w": 0.035,
-                        "h": 0.38,
-                        "fill": "#F1FFFF",
-                        "strokeWidth": 0
-                      },
-                      {
-                        "kind": "inset",
-                        "x": 0.43,
-                        "y": 0.32,
-                        "w": 0.035,
-                        "h": 0.38,
-                        "fill": "#F1FFFF",
-                        "strokeWidth": 0
+                        "color": "#008DFF",
+                        "width": 2.2,
+                        "opacity": 1
                       }
                     ]
                   },
@@ -410,25 +298,25 @@
                       "stops": [
                         {
                           "offset": 0,
-                          "color": "#399AA8AA"
+                          "color": "#006ADA"
                         },
                         {
                           "offset": 1,
-                          "color": "#235F7533"
+                          "color": "#006ADA"
                         }
                       ]
                     },
                     "strokes": [
                       {
-                        "color": "#67DCDD",
-                        "width": 1.4,
-                        "opacity": 0.8
+                        "color": "#008DFF",
+                        "width": 2.2,
+                        "opacity": 1
                       }
                     ]
                   }
                 }
               },
-              "icon": "iso://glyph/terminal/173B49"
+              "icon": "iso://glyph/terminal/F5FAFF"
             },
             {
               "id": "app",
@@ -446,30 +334,24 @@
               },
               "style": {
                 "palette": {
-                  "top": "#67DCDD",
-                  "left": "#235F75",
-                  "right": "#399AA8"
+                  "top": "#008DFF",
+                  "left": "#003375",
+                  "right": "#006ADA"
                 },
                 "stroke": {
-                  "color": "#328B98",
-                  "width": 1.6
+                  "color": "#3AABFF",
+                  "width": 2.2
                 },
                 "text": {
                   "family": "Source Sans Pro",
                   "size": 36,
                   "weight": "600",
-                  "color": "#173B49",
+                  "color": "#F5FAFF",
                   "orient": "iso"
                 },
                 "effects": {
-                  "cornerRadius": 18,
-                  "faceSplit": true,
-                  "dropShadow": {
-                    "dx": 0,
-                    "dy": 8,
-                    "blur": 8,
-                    "color": "#18424C25"
-                  }
+                  "cornerRadius": 2,
+                  "faceSplit": true
                 },
                 "faces": {
                   "top": {
@@ -479,11 +361,11 @@
                       "stops": [
                         {
                           "offset": 0,
-                          "color": "#EEFFFF"
+                          "color": "#004FA8"
                         },
                         {
                           "offset": 1,
-                          "color": "#A7D8DE"
+                          "color": "#004FA8"
                         }
                       ]
                     }
@@ -495,66 +377,19 @@
                       "stops": [
                         {
                           "offset": 0,
-                          "color": "#235F7588"
+                          "color": "#003375"
                         },
                         {
                           "offset": 1,
-                          "color": "#235F7522"
+                          "color": "#003375"
                         }
                       ]
                     },
                     "strokes": [
                       {
-                        "color": "#67DCDD",
-                        "width": 1.4,
-                        "opacity": 0.8
-                      }
-                    ],
-                    "details": [
-                      {
-                        "kind": "inset",
-                        "x": 0.07,
-                        "y": 0.32,
-                        "w": 0.035,
-                        "h": 0.38,
-                        "fill": "#F1FFFF",
-                        "strokeWidth": 0
-                      },
-                      {
-                        "kind": "inset",
-                        "x": 0.16,
-                        "y": 0.32,
-                        "w": 0.035,
-                        "h": 0.38,
-                        "fill": "#F1FFFF",
-                        "strokeWidth": 0
-                      },
-                      {
-                        "kind": "inset",
-                        "x": 0.25,
-                        "y": 0.32,
-                        "w": 0.035,
-                        "h": 0.38,
-                        "fill": "#F1FFFF",
-                        "strokeWidth": 0
-                      },
-                      {
-                        "kind": "inset",
-                        "x": 0.34,
-                        "y": 0.32,
-                        "w": 0.035,
-                        "h": 0.38,
-                        "fill": "#F1FFFF",
-                        "strokeWidth": 0
-                      },
-                      {
-                        "kind": "inset",
-                        "x": 0.43,
-                        "y": 0.32,
-                        "w": 0.035,
-                        "h": 0.38,
-                        "fill": "#F1FFFF",
-                        "strokeWidth": 0
+                        "color": "#008DFF",
+                        "width": 2.2,
+                        "opacity": 1
                       }
                     ]
                   },
@@ -565,25 +400,25 @@
                       "stops": [
                         {
                           "offset": 0,
-                          "color": "#399AA8AA"
+                          "color": "#006ADA"
                         },
                         {
                           "offset": 1,
-                          "color": "#235F7533"
+                          "color": "#006ADA"
                         }
                       ]
                     },
                     "strokes": [
                       {
-                        "color": "#67DCDD",
-                        "width": 1.4,
-                        "opacity": 0.8
+                        "color": "#008DFF",
+                        "width": 2.2,
+                        "opacity": 1
                       }
                     ]
                   }
                 }
               },
-              "icon": "iso://glyph/cloud/173B49"
+              "icon": "iso://glyph/cloud/F5FAFF"
             },
             {
               "id": "tests",
@@ -601,29 +436,23 @@
               },
               "style": {
                 "palette": {
-                  "top": "#67DCDD",
-                  "left": "#235F75",
-                  "right": "#399AA8"
+                  "top": "#008DFF",
+                  "left": "#003375",
+                  "right": "#006ADA"
                 },
                 "stroke": {
-                  "color": "#328B98",
-                  "width": 1.6
+                  "color": "#3AABFF",
+                  "width": 2.2
                 },
                 "text": {
                   "family": "Source Sans Pro",
                   "size": 36,
                   "weight": "600",
-                  "color": "#173B49",
+                  "color": "#F5FAFF",
                   "orient": "iso"
                 },
                 "effects": {
-                  "cornerRadius": 18,
-                  "dropShadow": {
-                    "dx": 0,
-                    "dy": 8,
-                    "blur": 8,
-                    "color": "#18424C25"
-                  }
+                  "cornerRadius": 2
                 },
                 "faces": {
                   "top": {
@@ -633,11 +462,11 @@
                       "stops": [
                         {
                           "offset": 0,
-                          "color": "#EEFFFF"
+                          "color": "#004FA8"
                         },
                         {
                           "offset": 1,
-                          "color": "#A7D8DE"
+                          "color": "#004FA8"
                         }
                       ]
                     }
@@ -649,19 +478,19 @@
                       "stops": [
                         {
                           "offset": 0,
-                          "color": "#235F7588"
+                          "color": "#003375"
                         },
                         {
                           "offset": 1,
-                          "color": "#235F7522"
+                          "color": "#003375"
                         }
                       ]
                     },
                     "strokes": [
                       {
-                        "color": "#67DCDD",
-                        "width": 1.4,
-                        "opacity": 0.8
+                        "color": "#008DFF",
+                        "width": 2.2,
+                        "opacity": 1
                       }
                     ]
                   },
@@ -672,25 +501,25 @@
                       "stops": [
                         {
                           "offset": 0,
-                          "color": "#399AA8AA"
+                          "color": "#006ADA"
                         },
                         {
                           "offset": 1,
-                          "color": "#235F7533"
+                          "color": "#006ADA"
                         }
                       ]
                     },
                     "strokes": [
                       {
-                        "color": "#67DCDD",
-                        "width": 1.4,
-                        "opacity": 0.8
+                        "color": "#008DFF",
+                        "width": 2.2,
+                        "opacity": 1
                       }
                     ]
                   }
                 }
               },
-              "icon": "iso://glyph/shield/173B49"
+              "icon": "iso://glyph/shield/F5FAFF"
             }
           ]
         },
@@ -710,30 +539,24 @@
           },
           "style": {
             "palette": {
-              "top": "#FFB386",
-              "left": "#91583E",
-              "right": "#C18155"
+              "top": "#5C5C5C",
+              "left": "#161616",
+              "right": "#383838"
             },
             "stroke": {
-              "color": "#328B98",
-              "width": 1.6
+              "color": "#3AABFF",
+              "width": 2.2
             },
             "text": {
               "family": "Source Sans Pro",
               "size": 36,
               "weight": "600",
-              "color": "#173B49",
+              "color": "#F5FAFF",
               "orient": "iso"
             },
             "effects": {
-              "cornerRadius": 18,
-              "faceSplit": true,
-              "dropShadow": {
-                "dx": 0,
-                "dy": 8,
-                "blur": 8,
-                "color": "#18424C25"
-              }
+              "cornerRadius": 2,
+              "faceSplit": true
             },
             "faces": {
               "top": {
@@ -743,11 +566,11 @@
                   "stops": [
                     {
                       "offset": 0,
-                      "color": "#EEFFFF"
+                      "color": "#242424"
                     },
                     {
                       "offset": 1,
-                      "color": "#F9C5A6"
+                      "color": "#242424"
                     }
                   ]
                 }
@@ -759,19 +582,19 @@
                   "stops": [
                     {
                       "offset": 0,
-                      "color": "#91583E88"
+                      "color": "#161616"
                     },
                     {
                       "offset": 1,
-                      "color": "#91583E22"
+                      "color": "#161616"
                     }
                   ]
                 },
                 "strokes": [
                   {
-                    "color": "#FFB386",
-                    "width": 1.4,
-                    "opacity": 0.8
+                    "color": "#5C5C5C",
+                    "width": 2.2,
+                    "opacity": 1
                   }
                 ]
               },
@@ -782,25 +605,25 @@
                   "stops": [
                     {
                       "offset": 0,
-                      "color": "#C18155AA"
+                      "color": "#383838"
                     },
                     {
                       "offset": 1,
-                      "color": "#91583E33"
+                      "color": "#383838"
                     }
                   ]
                 },
                 "strokes": [
                   {
-                    "color": "#FFB386",
-                    "width": 1.4,
-                    "opacity": 0.8
+                    "color": "#5C5C5C",
+                    "width": 2.2,
+                    "opacity": 1
                   }
                 ]
               }
             }
           },
-          "icon": "iso://glyph/layers/173B49",
+          "icon": "iso://glyph/layers/F5FAFF",
           "stack": {
             "count": 3,
             "gap": 12
@@ -822,30 +645,24 @@
           },
           "style": {
             "palette": {
-              "top": "#FFB386",
-              "left": "#91583E",
-              "right": "#C18155"
+              "top": "#5C5C5C",
+              "left": "#161616",
+              "right": "#383838"
             },
             "stroke": {
-              "color": "#328B98",
-              "width": 1.6
+              "color": "#3AABFF",
+              "width": 2.2
             },
             "text": {
               "family": "Source Sans Pro",
               "size": 36,
               "weight": "600",
-              "color": "#173B49",
+              "color": "#F5FAFF",
               "orient": "iso"
             },
             "effects": {
-              "cornerRadius": 18,
-              "faceSplit": true,
-              "dropShadow": {
-                "dx": 0,
-                "dy": 8,
-                "blur": 8,
-                "color": "#18424C25"
-              }
+              "cornerRadius": 2,
+              "faceSplit": true
             },
             "faces": {
               "top": {
@@ -855,11 +672,11 @@
                   "stops": [
                     {
                       "offset": 0,
-                      "color": "#EEFFFF"
+                      "color": "#242424"
                     },
                     {
                       "offset": 1,
-                      "color": "#F9C5A6"
+                      "color": "#242424"
                     }
                   ]
                 }
@@ -871,66 +688,19 @@
                   "stops": [
                     {
                       "offset": 0,
-                      "color": "#91583E88"
+                      "color": "#161616"
                     },
                     {
                       "offset": 1,
-                      "color": "#91583E22"
+                      "color": "#161616"
                     }
                   ]
                 },
                 "strokes": [
                   {
-                    "color": "#FFB386",
-                    "width": 1.4,
-                    "opacity": 0.8
-                  }
-                ],
-                "details": [
-                  {
-                    "kind": "inset",
-                    "x": 0.07,
-                    "y": 0.32,
-                    "w": 0.035,
-                    "h": 0.38,
-                    "fill": "#FFF5E9",
-                    "strokeWidth": 0
-                  },
-                  {
-                    "kind": "inset",
-                    "x": 0.16,
-                    "y": 0.32,
-                    "w": 0.035,
-                    "h": 0.38,
-                    "fill": "#FFF5E9",
-                    "strokeWidth": 0
-                  },
-                  {
-                    "kind": "inset",
-                    "x": 0.25,
-                    "y": 0.32,
-                    "w": 0.035,
-                    "h": 0.38,
-                    "fill": "#FFF5E9",
-                    "strokeWidth": 0
-                  },
-                  {
-                    "kind": "inset",
-                    "x": 0.34,
-                    "y": 0.32,
-                    "w": 0.035,
-                    "h": 0.38,
-                    "fill": "#FFF5E9",
-                    "strokeWidth": 0
-                  },
-                  {
-                    "kind": "inset",
-                    "x": 0.43,
-                    "y": 0.32,
-                    "w": 0.035,
-                    "h": 0.38,
-                    "fill": "#FFF5E9",
-                    "strokeWidth": 0
+                    "color": "#5C5C5C",
+                    "width": 2.2,
+                    "opacity": 1
                   }
                 ]
               },
@@ -941,25 +711,25 @@
                   "stops": [
                     {
                       "offset": 0,
-                      "color": "#C18155AA"
+                      "color": "#383838"
                     },
                     {
                       "offset": 1,
-                      "color": "#91583E33"
+                      "color": "#383838"
                     }
                   ]
                 },
                 "strokes": [
                   {
-                    "color": "#FFB386",
-                    "width": 1.4,
-                    "opacity": 0.8
+                    "color": "#5C5C5C",
+                    "width": 2.2,
+                    "opacity": 1
                   }
                 ]
               }
             }
           },
-          "icon": "iso://glyph/agent/173B49"
+          "icon": "iso://glyph/agent/F5FAFF"
         },
         {
           "id": "preview",
@@ -977,30 +747,24 @@
           },
           "style": {
             "palette": {
-              "top": "#FFB386",
-              "left": "#91583E",
-              "right": "#C18155"
+              "top": "#5C5C5C",
+              "left": "#161616",
+              "right": "#383838"
             },
             "stroke": {
-              "color": "#328B98",
-              "width": 1.6
+              "color": "#3AABFF",
+              "width": 2.2
             },
             "text": {
               "family": "Source Sans Pro",
               "size": 36,
               "weight": "600",
-              "color": "#173B49",
+              "color": "#F5FAFF",
               "orient": "iso"
             },
             "effects": {
-              "cornerRadius": 18,
-              "faceSplit": true,
-              "dropShadow": {
-                "dx": 0,
-                "dy": 8,
-                "blur": 8,
-                "color": "#18424C25"
-              }
+              "cornerRadius": 2,
+              "faceSplit": true
             },
             "faces": {
               "top": {
@@ -1010,11 +774,11 @@
                   "stops": [
                     {
                       "offset": 0,
-                      "color": "#EEFFFF"
+                      "color": "#242424"
                     },
                     {
                       "offset": 1,
-                      "color": "#F9C5A6"
+                      "color": "#242424"
                     }
                   ]
                 }
@@ -1026,66 +790,19 @@
                   "stops": [
                     {
                       "offset": 0,
-                      "color": "#91583E88"
+                      "color": "#161616"
                     },
                     {
                       "offset": 1,
-                      "color": "#91583E22"
+                      "color": "#161616"
                     }
                   ]
                 },
                 "strokes": [
                   {
-                    "color": "#FFB386",
-                    "width": 1.4,
-                    "opacity": 0.8
-                  }
-                ],
-                "details": [
-                  {
-                    "kind": "inset",
-                    "x": 0.07,
-                    "y": 0.32,
-                    "w": 0.035,
-                    "h": 0.38,
-                    "fill": "#FFF5E9",
-                    "strokeWidth": 0
-                  },
-                  {
-                    "kind": "inset",
-                    "x": 0.16,
-                    "y": 0.32,
-                    "w": 0.035,
-                    "h": 0.38,
-                    "fill": "#FFF5E9",
-                    "strokeWidth": 0
-                  },
-                  {
-                    "kind": "inset",
-                    "x": 0.25,
-                    "y": 0.32,
-                    "w": 0.035,
-                    "h": 0.38,
-                    "fill": "#FFF5E9",
-                    "strokeWidth": 0
-                  },
-                  {
-                    "kind": "inset",
-                    "x": 0.34,
-                    "y": 0.32,
-                    "w": 0.035,
-                    "h": 0.38,
-                    "fill": "#FFF5E9",
-                    "strokeWidth": 0
-                  },
-                  {
-                    "kind": "inset",
-                    "x": 0.43,
-                    "y": 0.32,
-                    "w": 0.035,
-                    "h": 0.38,
-                    "fill": "#FFF5E9",
-                    "strokeWidth": 0
+                    "color": "#5C5C5C",
+                    "width": 2.2,
+                    "opacity": 1
                   }
                 ]
               },
@@ -1096,25 +813,25 @@
                   "stops": [
                     {
                       "offset": 0,
-                      "color": "#C18155AA"
+                      "color": "#383838"
                     },
                     {
                       "offset": 1,
-                      "color": "#91583E33"
+                      "color": "#383838"
                     }
                   ]
                 },
                 "strokes": [
                   {
-                    "color": "#FFB386",
-                    "width": 1.4,
-                    "opacity": 0.8
+                    "color": "#5C5C5C",
+                    "width": 2.2,
+                    "opacity": 1
                   }
                 ]
               }
             }
           },
-          "icon": "iso://glyph/browser/173B49"
+          "icon": "iso://glyph/browser/F5FAFF"
         },
         {
           "id": "artifacts",
@@ -1132,30 +849,24 @@
           },
           "style": {
             "palette": {
-              "top": "#FFB386",
-              "left": "#91583E",
-              "right": "#C18155"
+              "top": "#5C5C5C",
+              "left": "#161616",
+              "right": "#383838"
             },
             "stroke": {
-              "color": "#328B98",
-              "width": 1.6
+              "color": "#3AABFF",
+              "width": 2.2
             },
             "text": {
               "family": "Source Sans Pro",
               "size": 36,
               "weight": "600",
-              "color": "#173B49",
+              "color": "#F5FAFF",
               "orient": "iso"
             },
             "effects": {
-              "cornerRadius": 18,
-              "faceSplit": true,
-              "dropShadow": {
-                "dx": 0,
-                "dy": 8,
-                "blur": 8,
-                "color": "#18424C25"
-              }
+              "cornerRadius": 2,
+              "faceSplit": true
             },
             "faces": {
               "top": {
@@ -1165,11 +876,11 @@
                   "stops": [
                     {
                       "offset": 0,
-                      "color": "#EEFFFF"
+                      "color": "#242424"
                     },
                     {
                       "offset": 1,
-                      "color": "#F9C5A6"
+                      "color": "#242424"
                     }
                   ]
                 }
@@ -1181,19 +892,19 @@
                   "stops": [
                     {
                       "offset": 0,
-                      "color": "#91583E88"
+                      "color": "#161616"
                     },
                     {
                       "offset": 1,
-                      "color": "#91583E22"
+                      "color": "#161616"
                     }
                   ]
                 },
                 "strokes": [
                   {
-                    "color": "#FFB386",
-                    "width": 1.4,
-                    "opacity": 0.8
+                    "color": "#5C5C5C",
+                    "width": 2.2,
+                    "opacity": 1
                   }
                 ]
               },
@@ -1204,25 +915,25 @@
                   "stops": [
                     {
                       "offset": 0,
-                      "color": "#C18155AA"
+                      "color": "#383838"
                     },
                     {
                       "offset": 1,
-                      "color": "#91583E33"
+                      "color": "#383838"
                     }
                   ]
                 },
                 "strokes": [
                   {
-                    "color": "#FFB386",
-                    "width": 1.4,
-                    "opacity": 0.8
+                    "color": "#5C5C5C",
+                    "width": 2.2,
+                    "opacity": 1
                   }
                 ]
               }
             }
           },
-          "icon": "iso://glyph/doc/173B49"
+          "icon": "iso://glyph/doc/F5FAFF"
         }
       ],
       "connectors": [
@@ -1232,15 +943,15 @@
           "routing": "orthogonal",
           "arrow": "triangle",
           "stroke": {
-            "color": "#A45D31",
+            "color": "#B0B0B0",
             "width": 3.4
           },
           "label": "restore",
           "labelFontSize": 32,
           "labelFontFamily": "Source Sans Pro",
           "labelFontWeight": "600",
-          "labelBg": "#EAF3F4",
-          "labelColor": "#173B49"
+          "labelBg": "#0A0A0A",
+          "labelColor": "#F5FAFF"
         },
         {
           "from": "sdk",
@@ -1248,15 +959,15 @@
           "routing": "orthogonal",
           "arrow": "triangle",
           "stroke": {
-            "color": "#A45D31",
+            "color": "#B0B0B0",
             "width": 3.4
           },
           "label": "control",
           "labelFontSize": 32,
           "labelFontFamily": "Source Sans Pro",
           "labelFontWeight": "600",
-          "labelBg": "#EAF3F4",
-          "labelColor": "#173B49"
+          "labelBg": "#0A0A0A",
+          "labelColor": "#F5FAFF"
         },
         {
           "from": "repo",
@@ -1264,15 +975,15 @@
           "routing": "orthogonal",
           "arrow": "triangle",
           "stroke": {
-            "color": "#247A87",
+            "color": "#009CFF",
             "width": 3.4
           },
           "label": "",
           "labelFontSize": 32,
           "labelFontFamily": "Source Sans Pro",
           "labelFontWeight": "600",
-          "labelBg": "#EAF3F4",
-          "labelColor": "#173B49"
+          "labelBg": "#0A0A0A",
+          "labelColor": "#F5FAFF"
         },
         {
           "from": "exec",
@@ -1280,15 +991,15 @@
           "routing": "orthogonal",
           "arrow": "triangle",
           "stroke": {
-            "color": "#247A87",
+            "color": "#009CFF",
             "width": 3.4
           },
           "label": "",
           "labelFontSize": 32,
           "labelFontFamily": "Source Sans Pro",
           "labelFontWeight": "600",
-          "labelBg": "#EAF3F4",
-          "labelColor": "#173B49"
+          "labelBg": "#0A0A0A",
+          "labelColor": "#F5FAFF"
         },
         {
           "from": "repo",
@@ -1296,15 +1007,15 @@
           "routing": "orthogonal",
           "arrow": "triangle",
           "stroke": {
-            "color": "#247A87",
+            "color": "#009CFF",
             "width": 3.4
           },
           "label": "",
           "labelFontSize": 32,
           "labelFontFamily": "Source Sans Pro",
           "labelFontWeight": "600",
-          "labelBg": "#EAF3F4",
-          "labelColor": "#173B49"
+          "labelBg": "#0A0A0A",
+          "labelColor": "#F5FAFF"
         },
         {
           "from": "app",
@@ -1312,15 +1023,15 @@
           "routing": "orthogonal",
           "arrow": "triangle",
           "stroke": {
-            "color": "#A45D31",
+            "color": "#B0B0B0",
             "width": 3.4
           },
           "label": "share",
           "labelFontSize": 32,
           "labelFontFamily": "Source Sans Pro",
           "labelFontWeight": "600",
-          "labelBg": "#EAF3F4",
-          "labelColor": "#173B49"
+          "labelBg": "#0A0A0A",
+          "labelColor": "#F5FAFF"
         },
         {
           "from": "tests",
@@ -1328,15 +1039,15 @@
           "routing": "orthogonal",
           "arrow": "triangle",
           "stroke": {
-            "color": "#A45D31",
+            "color": "#B0B0B0",
             "width": 3.4
           },
           "label": "",
           "labelFontSize": 32,
           "labelFontFamily": "Source Sans Pro",
           "labelFontWeight": "600",
-          "labelBg": "#EAF3F4",
-          "labelColor": "#173B49"
+          "labelBg": "#0A0A0A",
+          "labelColor": "#F5FAFF"
         }
       ]
     }

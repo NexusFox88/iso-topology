@@ -68,6 +68,14 @@
   for (let i = 0; i < buttons.length; i++) {
     buttons[i].click();
     await image.decode();
+    const paper = getComputedStyle(hero.querySelector('.iso-system-art')).backgroundColor;
+    assert(getComputedStyle(home.querySelector('.iso-stage')).backgroundColor === paper,
+      'Hero still shows a different canvas');
+    assert(getComputedStyle(document.getElementById('navbar')).backgroundColor === paper,
+      'Header still shows a different canvas');
+    assert(image.naturalWidth === Number(image.getAttribute('width')) &&
+      image.naturalHeight === Number(image.getAttribute('height')),
+      'Active image dimensions are stale');
     assert(hero.querySelectorAll('[aria-pressed="true"]').length === 1, 'Ambiguous selection');
     assert(buttons[i].getAttribute('aria-pressed') === 'true', 'Wrong thumbnail selected');
     assert(hero.querySelector('.iso-carousel-count').textContent.startsWith(String(i + 1).padStart(2, '0')), 'Wrong count');

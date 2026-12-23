@@ -1,11 +1,20 @@
 #!/usr/bin/env python3
 """Build the curated gallery, task prompts and downloadable source templates."""
+import xml.etree.ElementTree as ET
 import argparse, hashlib, html, json, re, subprocess
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
 HERE=Path(__file__).resolve().parent
 BASE=json.loads((ROOT/'docs/docs.json').read_text())['seo']['metatags']['canonical'].rstrip('/')
 CATEGORIES={'cloud':('Cloud & deployment','Review access paths, placement and recovery.'),'applications':('Applications & change','Explain ownership, failure handling and the next revision.'),'data':('AI & data','Follow ingestion, analysis and serving through distinct systems.')}
+
+def canvas_color(svg):
+ # Use the rendered canvas for letterboxing, including diagrams with a custom palette.
+ canvas=ET.parse(svg).find(".//*[@data-layer='canvas-bg']")
+ color=canvas.get('fill','') if canvas is not None else ''
+ if not re.fullmatch(r'#[0-9A-Fa-f]{6}',color):
+  raise ValueError(f'{svg}: expected a solid canvas for the gallery')
+ return color.lower()
 
 def generate():
  cases=json.loads((HERE/'catalog.json').read_text())
@@ -17,11 +26,12 @@ def generate():
   if key.startswith(('cloud/', 'field-notes/')):
    outputs['docs/assets/'+key+'.isotopo.json']=project
  def card(c,featured=False):
+  paper=canvas_color(ROOT/('docs'+c['svg']))
   download=c.get('project',c['template'])
   action='Get project' if 'project' in c else 'Get template'
   id=c['id'];alt=html.escape(c['question'],quote=True)
   return f'''<div className="iso-case" data-case="{id}">
-  <a className="iso-case-art" href="{c['page']}" aria-label="View {html.escape(c['title'],quote=True)}"><img src="{c['image']}" alt="{alt}" loading="{'eager' if featured else 'lazy'}" decoding="async" /></a>
+  <a className="iso-case-art" style={{{{ background: "{paper}" }}}} href="{c['page']}" aria-label="View {html.escape(c['title'],quote=True)}"><img src="{c['image']}" alt="{alt}" loading="{'eager' if featured else 'lazy'}" decoding="async" /></a>
   <div className="iso-case-copy"><h3><a href="{c['page']}">{html.escape(c['title'])}<span aria-hidden="true">↗</span></a></h3><p>{html.escape(c['question'])}</p></div>
   <div className="iso-case-actions"><a href="{download}" download>{action}</a><a href="/guides/start-from-gallery#{id}">Use with agent<span aria-hidden="true"> ↗</span></a></div>
 </div>'''

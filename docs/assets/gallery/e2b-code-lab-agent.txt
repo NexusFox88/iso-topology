@@ -6,7 +6,7 @@ https://iso-topology.beauty/assets/gallery/e2b-code-lab.yaml
 Read the example's scope and relationships:
 https://iso-topology.beauty/examples/e2b-code-lab
 
-Add a dataset upload and a generated chart to this E2B workflow. Keep agent orchestration outside the sandbox and code, packages, shell and working files inside. Preserve the amber glass containment floor.
+Add a dataset upload and a generated chart to this E2B workflow. Keep agent orchestration outside the sandbox and code, packages, shell and working files inside. Keep the sandbox orange and external components graphite.
 
 Author the changes for me; do not ask me to write the diagram source.
 Validate the result and inspect labels, routes and arrowheads.

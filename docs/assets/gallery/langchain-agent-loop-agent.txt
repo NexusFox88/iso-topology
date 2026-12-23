@@ -6,7 +6,7 @@ https://iso-topology.beauty/assets/gallery/langchain-agent-loop.yaml
 Read the example's scope and relationships:
 https://iso-topology.beauty/examples/langchain-agent-loop
 
-Add a retrieval tool to this LangChain application. Keep the LangGraph execution loop, thread state and persistence boundary. Preserve the emerald glass floor and violet external modules.
+Add a retrieval tool to this LangChain application. Keep the LangGraph execution loop, thread state and persistence boundary. Use ice blue for the active loop and slate for checkpoints.
 
 Author the changes for me; do not ask me to write the diagram source.
 Validate the result and inspect labels, routes and arrowheads.

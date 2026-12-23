@@ -652,7 +652,7 @@
     "kite/brand-folder.png": "Recording poster from the local Kite asset preview and embedding command at 5.75 seconds.",
     "claude-code/studio.png": "Studio recording poster captured in Chrome after opening the styled label project.",
     "studio.png": "Studio UI screenshot; captured and reviewed separately from diagram exports.",
-    "plot-lines.svg": "Decorative isometric line mask for the homepage margin.",
+    "plot-lines.svg": "Decorative line wave for the LangGraph slide, outside the topology.",
     "favicon.svg": "Brand asset; not a rendered topology example.",
     "mcp-icon.png": "Brand asset generated from favicon.svg with resvg at 400x400; not a topology example.",
     "app-icon.svg": "Brand asset; not a rendered topology example.",

@@ -19,7 +19,7 @@ Source: [Daytona preview URLs](https://www.daytona.io/docs/en/preview/). This ex
 
 ## Visual construction
 
-Pale ceramic surfaces, dark captions and cyan side faces give this workspace a brighter industrial treatment. Warm modules mark lifecycle inputs and external outputs. The hexagonal test module and raised process body make the two branches easy to distinguish.
+The blue platform contains the running workspace. Trace the two outgoing lines to see which operation produces a preview and which produces test artifacts.
 
 The figure is rendered from editable source with iso-topology. See [materials and themes](/reference/dsl-theme) and [node geometry](/reference/shapes-geometry) to adapt the treatment.
 
@@ -27,7 +27,7 @@ The figure is rendered from editable source with iso-topology. See [materials an
 
 Paste the [case-specific request](/guides/start-from-gallery#daytona-dev-workspace) into your coding agent. It includes installation, the source download and a concrete edit:
 
-> Adapt the workspace to our repository and development command. Keep process execution, tests, artifacts and a signed preview as separate operations. Retain the pale cyan ceramic surfaces and warm external modules.
+> Adapt the workspace to our repository and development command. Keep process execution, tests, artifacts and a signed preview as separate operations. Use blue for the workspace and graphite for external modules.
 
 Or [install the CLI](/getting-started/01-install), download the template above and run:
 

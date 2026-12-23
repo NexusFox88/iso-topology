@@ -19,7 +19,7 @@ Source: [DeepSeek thinking mode and tool calls](https://api-docs.deepseek.com/gu
 
 ## Visual construction
 
-Two cobalt platforms separate the application from the model API; a lower violet platform holds tools. Distinct outbound and return routes keep the tool loop readable. The model is a regular-footprint six-sided prism with enough height to read as a volume.
+The cobalt edges belong to the application and model API. The lower slate platform holds the tools. Follow the dashed return to see how database results reach the message history.
 
 The figure is rendered from editable source with iso-topology. See [materials and themes](/reference/dsl-theme) and [node geometry](/reference/shapes-geometry) to adapt the treatment.
 
@@ -27,7 +27,7 @@ The figure is rendered from editable source with iso-topology. See [materials an
 
 Paste the [case-specific request](/guides/start-from-gallery#deepseek-tool-loop) into your coding agent. It includes installation, the source download and a concrete edit:
 
-> Replace the Search tool with our retrieval service. Keep DeepSeek API calls separate from host-executed tools and preserve the messages that carry tool results into the next call. Retain the cobalt glass and violet tool platform.
+> Replace the Search tool with our retrieval service. Keep DeepSeek API calls separate from host-executed tools and preserve the messages that carry tool results into the next call. Keep the API in cobalt and the external tools in slate on a pale canvas.
 
 Or [install the CLI](/getting-started/01-install), download the template above and run:
 

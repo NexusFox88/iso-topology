@@ -555,55 +555,55 @@
   },
   {
     "source": "docs/assets/cases/duckdb-workbench.json",
-    "source_sha256": "33f2cecfacc3f1d2ea938d5eeb5207fa4d0cd741f7b6061ea8165463809b07f4",
+    "source_sha256": "3434aeb8160c939104dcdc8efc9cb5bfae7c7f4dde2f779c220aa4f3af8e0972",
     "files_sha256": {
-      "docs/assets/cases/duckdb-workbench.png": "5212224c30afb05052c251e58445804e1387afa2625447a2745ded1abb2a3a94",
-      "docs/assets/cases/duckdb-workbench.svg": "5bf0cb23d8bbc02412c28034a01037b6cbd815087bb79701d3f52fcc904a04da"
+      "docs/assets/cases/duckdb-workbench.png": "18920147493c804538ae71af8871eff7a6438131c4288130983c33409e07a65a",
+      "docs/assets/cases/duckdb-workbench.svg": "f8a6adc4fd92cb372ea4e0bcf67863d8ff4cf83b783caad0958e37c980b2c840"
     },
     "connectors": 4
   },
   {
     "source": "docs/assets/cases/langchain-agent-loop.json",
-    "source_sha256": "4129887ea17185c8de1d4f31d65dff13276dfb9f2ad9abbce80fe1197b28b404",
+    "source_sha256": "0ca16423d0b456d5c644d062de44cdcd29a0734af92e59323c514b35e52f83d7",
     "files_sha256": {
-      "docs/assets/cases/langchain-agent-loop.png": "c73a2cb962caa59340a3930e39112302bcf4279e4be68f30165259fac5752720",
-      "docs/assets/cases/langchain-agent-loop.svg": "3b7c2025713e857f9d616e177f70b926242edf42080490cae35c5db98249037b"
+      "docs/assets/cases/langchain-agent-loop.png": "01572c387f79edf2c39391037389973a61dbe89ca513d41339d11f173f396a60",
+      "docs/assets/cases/langchain-agent-loop.svg": "fec9ff64fc69e4a54f2b909bb64ac0bbc9e460a6be9b2f99525d96e927344efd"
     },
     "connectors": 7
   },
   {
     "source": "docs/assets/cases/posthog-event-factory.json",
-    "source_sha256": "f60c824554cb3f2f30c6d73a9d5106e8100c5070a429c6a80518dc32e1ae0f81",
+    "source_sha256": "c82feb3b081866dbb035fee04464a4575695409e16a7b6e1ede1d3c7a5b14d12",
     "files_sha256": {
-      "docs/assets/cases/posthog-event-factory.png": "078819836b988bfab1d85d3c3d77ba6890446113125745cc96df761de45912c5",
-      "docs/assets/cases/posthog-event-factory.svg": "abb8d938e96a2efb0091279e34099e4fbabb683416f3af7edd20354cf7923db1"
+      "docs/assets/cases/posthog-event-factory.png": "b814eab77652b808f45ad2dfdeb2518c683d3563eb21fa413640a18dbc8a2b8a",
+      "docs/assets/cases/posthog-event-factory.svg": "f05c0c029165e8ce3809b454e51cb1b5013347180bf64ac424b9b9314212f4d5"
     },
     "connectors": 5
   },
   {
     "source": "docs/assets/cases/e2b-code-lab.json",
-    "source_sha256": "ba417cd2864ef193a2291e832fdc53ed25f63621d2bb023147be95d307786daa",
+    "source_sha256": "a4f027b9c5045871294ff62381fb6aca0a13878f5af1fdfd6ee2b3fd094266b0",
     "files_sha256": {
-      "docs/assets/cases/e2b-code-lab.png": "12c285cdd4d085f4cb08f1c9fae8c816a540500da2ad5d5b82f3de2933c52922",
-      "docs/assets/cases/e2b-code-lab.svg": "70927405e8922edd2e2c01106b27ea5792766683ad2a89c9ad1f9073b1514fc1"
+      "docs/assets/cases/e2b-code-lab.png": "fa0d6f9048d889624e3101993143a253d40a512e637c2a7ce7da662ba00c2f68",
+      "docs/assets/cases/e2b-code-lab.svg": "5ecee56458ba3adb796a91054617d05172ca67e87f0d55ec3f4a1ae0bef8e202"
     },
     "connectors": 3
   },
   {
     "source": "docs/assets/cases/daytona-dev-workspace.json",
-    "source_sha256": "de19179c6fd194b32455889b764cb4702c5fb752d9022257ae3746de4c7bda3f",
+    "source_sha256": "3c9d820f1154e650737f957063eb8139cd668a4f9867b6ca7056cf62b70eb19a",
     "files_sha256": {
-      "docs/assets/cases/daytona-dev-workspace.png": "ada6db3f7ba486d8afc292ee6d899bca1ea5e6d758b6dc10db9a94a037f9b158",
-      "docs/assets/cases/daytona-dev-workspace.svg": "9e8111f728e17193eb8bcd579a73abbd823b3d10ae8e6074c4684146cf9f8621"
+      "docs/assets/cases/daytona-dev-workspace.png": "fad2bc2be48c092b09f0b6a450a09e71cfa70872a595a351d3ecf8bff76b9510",
+      "docs/assets/cases/daytona-dev-workspace.svg": "b1de33e979ac53bf5f206ff011d7b9bb1c0085ec60feeaefa5eb73c78212cf05"
     },
     "connectors": 7
   },
   {
     "source": "docs/assets/cases/deepseek-tool-loop.json",
-    "source_sha256": "a9fff61808101acd226b0389e4afe74aaf6588dc275f1f7accbb42a16c98af57",
+    "source_sha256": "4da817a50465f4535a600379aebfa6d70dda79d49bd8a2ef6af2648688b8612f",
     "files_sha256": {
-      "docs/assets/cases/deepseek-tool-loop.png": "bb7fd02b7c9aad1e43285e8c254c4bd2debdee25c5610782f0ac9dc8825d29fc",
-      "docs/assets/cases/deepseek-tool-loop.svg": "d035186b408caddf31692365a483d3ff9f1409b2c828d7b76ca9102ec2f1397b"
+      "docs/assets/cases/deepseek-tool-loop.png": "af55d474d4c260db0279398cc57d30de4da8aebf4b2303684274c0c754cf87b1",
+      "docs/assets/cases/deepseek-tool-loop.svg": "d98cb828d5e64a3ac798d81fda0bf8ae80810e6b9a2a000fa67dacf4faf4da77"
     },
     "connectors": 6
   },

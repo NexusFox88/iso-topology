@@ -12,7 +12,7 @@
     "id": "posthog-event-factory",
     "source": "docs/assets/cases/posthog-event-factory.json",
     "template": "/assets/gallery/posthog-event-factory.yaml",
-    "source_sha256": "f60c824554cb3f2f30c6d73a9d5106e8100c5070a429c6a80518dc32e1ae0f81",
+    "source_sha256": "c82feb3b081866dbb035fee04464a4575695409e16a7b6e1ede1d3c7a5b14d12",
     "image": "/assets/cases/posthog-event-factory.png",
     "svg": "/assets/cases/posthog-event-factory.svg",
     "page": "/examples/posthog-event-factory"
@@ -21,7 +21,7 @@
     "id": "langchain-agent-loop",
     "source": "docs/assets/cases/langchain-agent-loop.json",
     "template": "/assets/gallery/langchain-agent-loop.yaml",
-    "source_sha256": "4129887ea17185c8de1d4f31d65dff13276dfb9f2ad9abbce80fe1197b28b404",
+    "source_sha256": "0ca16423d0b456d5c644d062de44cdcd29a0734af92e59323c514b35e52f83d7",
     "image": "/assets/cases/langchain-agent-loop.png",
     "svg": "/assets/cases/langchain-agent-loop.svg",
     "page": "/examples/langchain-agent-loop"
@@ -165,7 +165,7 @@
     "id": "duckdb-workbench",
     "source": "docs/assets/cases/duckdb-workbench.json",
     "template": "/assets/gallery/duckdb-workbench.yaml",
-    "source_sha256": "33f2cecfacc3f1d2ea938d5eeb5207fa4d0cd741f7b6061ea8165463809b07f4",
+    "source_sha256": "3434aeb8160c939104dcdc8efc9cb5bfae7c7f4dde2f779c220aa4f3af8e0972",
     "image": "/assets/cases/duckdb-workbench.png",
     "svg": "/assets/cases/duckdb-workbench.svg",
     "page": "/examples/duckdb-workbench"
@@ -174,7 +174,7 @@
     "id": "e2b-code-lab",
     "source": "docs/assets/cases/e2b-code-lab.json",
     "template": "/assets/gallery/e2b-code-lab.yaml",
-    "source_sha256": "ba417cd2864ef193a2291e832fdc53ed25f63621d2bb023147be95d307786daa",
+    "source_sha256": "a4f027b9c5045871294ff62381fb6aca0a13878f5af1fdfd6ee2b3fd094266b0",
     "image": "/assets/cases/e2b-code-lab.png",
     "svg": "/assets/cases/e2b-code-lab.svg",
     "page": "/examples/e2b-code-lab"
@@ -183,7 +183,7 @@
     "id": "daytona-dev-workspace",
     "source": "docs/assets/cases/daytona-dev-workspace.json",
     "template": "/assets/gallery/daytona-dev-workspace.yaml",
-    "source_sha256": "de19179c6fd194b32455889b764cb4702c5fb752d9022257ae3746de4c7bda3f",
+    "source_sha256": "3c9d820f1154e650737f957063eb8139cd668a4f9867b6ca7056cf62b70eb19a",
     "image": "/assets/cases/daytona-dev-workspace.png",
     "svg": "/assets/cases/daytona-dev-workspace.svg",
     "page": "/examples/daytona-dev-workspace"
@@ -192,7 +192,7 @@
     "id": "deepseek-tool-loop",
     "source": "docs/assets/cases/deepseek-tool-loop.json",
     "template": "/assets/gallery/deepseek-tool-loop.yaml",
-    "source_sha256": "a9fff61808101acd226b0389e4afe74aaf6588dc275f1f7accbb42a16c98af57",
+    "source_sha256": "4da817a50465f4535a600379aebfa6d70dda79d49bd8a2ef6af2648688b8612f",
     "image": "/assets/cases/deepseek-tool-loop.png",
     "svg": "/assets/cases/deepseek-tool-loop.svg",
     "page": "/examples/deepseek-tool-loop"

@@ -65,29 +65,51 @@
 :is(.iso-home,.iso-gallery) a:not(:has(img)):hover {text-decoration:underline;text-underline-offset:4px}
 .iso-home:lang(zh) :is(h1,h2,h3) {letter-spacing:-.025em;line-height:1.24;font-weight:600}
 
+/* Keep the header and drawing on one continuous sheet at the top of the page. */
+body:has(.iso-stage) #navbar {
+  --mast-ink:var(--gallery-ink,#d9eafa);
+  background:var(--gallery-paper,#030710);
+  border-bottom:1px solid color-mix(in srgb,var(--mast-ink) 14%,transparent);
+}
+body:has(.iso-stage) #navbar>.absolute:first-child {background:transparent}
+body:has(.iso-stage) #navbar :is(.nav-tabs-item,.navbar-link a,button,button span,#search-bar-entry div) {color:var(--mast-ink)}
+body:has(.iso-stage) #navbar button svg {color:var(--mast-ink)}
+body:has(.iso-stage) #navbar .nav-tabs-item:not(:first-child) {opacity:.78}
+body:has(.iso-stage) #navbar .nav-tabs-item:hover {opacity:1}
+body:has(.iso-stage) #navbar #search-bar-entry {background:transparent;box-shadow:0 0 0 1px color-mix(in srgb,var(--mast-ink) 23%,transparent)}
+body:has(.iso-stage) #navbar :is(button,.nav-tabs-item):hover {background:color-mix(in srgb,var(--mast-ink) 8%,transparent)}
+body:has(.iso-stage) #navbar .nav-tabs-item:first-child>div {background:var(--mast-ink)}
+body:has(.iso-stage:not(.iso-paper-light)) #navbar .nav-logo {content:url('/assets/wordmark-dark.svg')}
+body:has(.iso-stage.iso-paper-light) #navbar .nav-logo {content:url('/assets/wordmark-light.svg')}
+@media(max-width:1023px) {
+  body:has(.iso-stage) #navbar button :is(.text-gray-500,.truncate) {color:var(--mast-ink)}
+}
+
 /* One sheet of the same color as the selected SVG. The canvas itself is never cropped. */
 .iso-stage {
-  --paper:#071e1b;
-  --ink:#f5fbf9;
-  --note:#b6c9c4;
-  --key:#8ef1d0;
-  --key-ink:#05201b;
+  --paper:#030710;
+  --ink:#f3f8ff;
+  --note:#acbfd2;
+  --key:var(--accent,#7ac7ff);
+  --key-ink:#030710;
   --rule:color-mix(in srgb,var(--ink) 20%,transparent);
   position:relative;isolation:isolate;color:var(--ink);
   display:grid;grid-template-columns:34% minmax(0,1fr);column-gap:2%;
   background:var(--paper);box-shadow:0 0 0 100vmax var(--paper);clip-path:inset(0 -100vmax);
 }
 .iso-stage.iso-paper-light {
-  --ink:#14231f;
-  --note:#465451;
-  --key:#142c25;
+  --ink:#121621;
+  --note:#454b59;
+  --key:var(--accent,#131826);
   --key-ink:#fff;
 }
+.iso-stage h1 span {color:var(--key)}
+.iso-stage .iso-dev-intro-right>p {max-width:37ch;line-height:1.46}
 .iso-dev-intro {
   display:flex;flex-direction:column;align-self:center;gap:24px;
   padding:48px 0;min-width:0;
 }
-.iso-stage h1 {font-size:clamp(40px,4.25vw,64px);font-weight:500;letter-spacing:-.045em;line-height:1.02}
+.iso-stage h1 {font-size:clamp(40px,4.42vw,67px);font-weight:380;letter-spacing:-.055em;line-height:1.035}
 .iso-dev-intro-right>p {max-width:41ch;font-size:clamp(16px,1.25vw,19px);line-height:1.55;color:var(--note);text-wrap:pretty}
 .iso-actions,.iso-agent-prompt-actions,.iso-agent-prompt-footer {
   display:flex;align-items:center;flex-wrap:wrap;gap:8px 24px;font-size:15px;
@@ -132,7 +154,7 @@
 .iso-system-bar,.iso-system-caption,.iso-system-caption>div,.iso-carousel-controls {display:flex;align-items:center}
 .iso-system-bar,.iso-system-caption {justify-content:space-between;gap:12px}
 .iso-system-bar {border-top:1px solid var(--rule);padding:8px 0 2px}
-.iso-system-bar strong {font:500 22px/1.2 var(--iso-display);letter-spacing:-.02em}
+.iso-system-bar strong {font:450 20px/1.2 var(--iso-display);letter-spacing:-.02em}
 .iso-system-type {display:none}
 .iso-carousel-count,.iso-carousel-picker,.iso-system-caption {font-size:14px;color:var(--note)}
 .iso-carousel-count {font:12px var(--iso-mono);margin-right:12px}
@@ -157,8 +179,39 @@
 .iso-carousel-status {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
 @media(min-width:1000px) and (min-height:720px) {
   .iso-home-has-prompt .iso-actions {display:none}
-  .iso-dev-intro {padding-top:16px;padding-bottom:116px}
+  .iso-dev-intro {padding-top:0;padding-bottom:144px}
   .iso-dev-intro:has(details[open]) {padding-bottom:20px}
+}
+@media(min-width:1000px) {
+  .iso-stage {grid-template-columns:35% minmax(0,1fr);gap:0}
+  .iso-stage:lang(zh) h1 {font-weight:500;font-size:clamp(38px,4.05vw,62px)}
+  .iso-stage .iso-system-hero {
+    grid-template-rows:minmax(0,1fr) 62px;
+    padding:20px 0 84px;
+    height:min(var(--iso-player-height,calc(100svh - 72px)),870px);
+  }
+  .iso-stage .iso-system-bar {
+    position:absolute;bottom:84px;left:0;width:33%;height:62px;
+    padding:0;border:0;
+  }
+  .iso-stage .iso-system-caption {align-items:center;justify-content:space-between;min-width:0}
+  .iso-system-caption p {font-size:14px;line-height:1.35;text-wrap:balance}
+  .iso-stage .iso-carousel-picker {
+    position:absolute;inset:auto 0 0;gap:clamp(16px,1.6vw,26px);height:84px;
+    align-items:stretch;justify-content:space-between;mask-image:none;
+  }
+  .iso-carousel-picker button {font-size:14px;position:relative}
+  .iso-carousel-picker button:last-child {margin-right:0}
+  .iso-stage .iso-carousel-picker button[aria-pressed=true] {color:var(--key)}
+  .iso-stage .iso-system-art {margin-inline:-2% -1%}
+  .iso-stage .iso-agent-prompt-footer {font-size:13px;gap:8px 23px}
+  .iso-carousel-controls button {width:34px}
+  .iso-carousel-count {margin-right:3px}
+  .iso-stage:has(details[open]) .iso-dev-intro {padding-bottom:164px}
+}
+@media(min-width:1000px) and (max-width:1200px) {
+  .iso-carousel-count {display:none}
+  .iso-stage .iso-system-caption {justify-content:end}
 }
 @media(max-width:1200px) {
   .iso-system-caption p {display:none}
@@ -179,6 +232,15 @@
   .iso-carousel-count {font-size:11px;margin-right:2px}
   .iso-system-caption>div {gap:clamp(9px,3vw,16px);font-size:13px}
   .iso-carousel-picker {gap:18px}
+}
+@media(min-width:1000px) and (max-height:740px) {
+  .iso-stage .iso-dev-intro:not(:has(details[open])) {padding-bottom:96px}
+  .iso-stage .iso-system-hero {padding-block:8px 58px;grid-template-rows:minmax(0,1fr) 52px}
+  /* The expanded prompt adds a second grid row on short screens.
+     Anchor the toolbar to the player, above that extra row. */
+  .iso-stage .iso-system-bar {top:calc(var(--iso-player-height,100svh - 72px) - 110px);bottom:auto;height:52px}
+  .iso-stage .iso-system-caption {justify-content:end}
+  .iso-stage .iso-carousel-picker {top:calc(var(--iso-player-height,100svh - 72px) - 58px);bottom:auto;height:58px}
 }
 @media(max-height:740px) {
   .iso-system-hero {padding-block:8px}
@@ -293,18 +355,6 @@
 .iso-case-actions,.iso-work-actions {margin-top:auto;gap:0 18px}
 .iso-case-actions a,.iso-work-actions a {display:flex;align-items:center;min-height:36px;gap:4px}
 .iso-home:has(.iso-carousel) .iso-work:not([data-work="duckdb-workbench"],[data-work="deepseek-tool-loop"],[data-work="posthog-event-factory"]) {display:none}
-.iso-case[data-case="custom-logos"] .iso-case-art {background:#070c20}
-.iso-case[data-case="rag-two-paths"] .iso-case-art{background:#0A182A}
-.iso-case[data-case="microservices"] .iso-case-art{background:#FFFAEC}
-.iso-case[data-case="webhook-recovery"] .iso-case-art{background:#F0F5F7}
-.iso-case[data-case="star-schema"] .iso-case-art,.iso-case[data-case="snowflake-schema"] .iso-case-art{background:#FAFCFD}
-.iso-case[data-case="data-pipeline"] .iso-case-art{background:#F4F1E9}
-.iso-case[data-case="duckdb-workbench"] .iso-case-art { background: #f7f1dc; }
-.iso-case[data-case="langchain-agent-loop"] .iso-case-art { background: #071e1b; }
-.iso-case[data-case="posthog-event-factory"] .iso-case-art { background: #fff6e7; }
-.iso-case[data-case="e2b-code-lab"] .iso-case-art { background: #16141d; }
-.iso-case[data-case="daytona-dev-workspace"] .iso-case-art { background: #eaf3f4; }
-.iso-case[data-case="deepseek-tool-loop"] .iso-case-art { background: #0c1427; }
 @media(max-width:1000px) {
   .iso-case-grid,.iso-collection-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
   .iso-spotlights {gap:18px}
@@ -342,21 +392,19 @@
   .iso-source-canvas [data-part-id] {transition:none}
 }
 
-/* The 30° traces follow the same axes as the artwork, outside the reading area. */
-@media(min-width:1000px) and (min-height:720px) {
-  .iso-stage:not(:has(details[open],textarea:not([hidden])))::before {
-    content:"";pointer-events:none;position:absolute;z-index:-1;
-    left:calc(50% - 50vw);bottom:-3vw;width:46vw;height:14.375vw;
-    background:linear-gradient(65deg,var(--key),transparent 86%);opacity:.36;
-    mask:url('/assets/plot-lines.svg') center/contain no-repeat;
+/* The LangGraph wave converges below the copy, clear of the drawing. */
+@media(min-width:1000px) and (min-height:741px) {
+  .iso-stage[data-art="langchain-agent-loop"]:not(:has(details[open],textarea:not([hidden])))::before {
+    content:"";position:absolute;pointer-events:none;left:calc(50% - 50vw);
+    bottom:152px;width:min(34vw,calc(50vw - 235px));height:clamp(68px,calc(50vh - 319px),148px);
+    background:url('/assets/plot-lines.svg') left center/100% 100% no-repeat;
+    mask-image:linear-gradient(90deg,#000 40%,transparent 99%);
   }
 }
 #content img.iso-night,.dark #content img.iso-day {display:none}
 .dark #content img.iso-night {display:block}
 #header p {text-wrap:pretty}
 #content .code-block pre:has(code[language="text"]) {white-space:pre-wrap;overflow-wrap:anywhere}
-.iso-case-art:has(img[src*="/field-notes/"]) {background:#fff}
-.iso-case[data-case="home-lab"] .iso-case-art {background:#fff9ee}
 @media(min-width:720px) and (max-width:999px) and (max-height:560px) {
   .iso-stage {display:grid;grid-template-columns:34% minmax(0,1fr)}
   .iso-stage h1 {font-size:clamp(21px,3vw,27px)}

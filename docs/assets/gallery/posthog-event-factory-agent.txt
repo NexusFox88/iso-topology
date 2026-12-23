@@ -6,7 +6,7 @@ https://iso-topology.beauty/assets/gallery/posthog-event-factory.yaml
 Read the example's scope and relationships:
 https://iso-topology.beauty/examples/posthog-event-factory
 
-Adapt the event sources to our application. Keep analytics ingestion, replay storage and feature-flag evaluation as distinct paths. Retain the coral, yellow and lavender blocks, dark outlines and hard shadows.
+Adapt the event sources to our application. Keep analytics ingestion, replay storage and feature-flag evaluation as distinct paths. Keep capture red, processing orange and storage blue.
 
 Author the changes for me; do not ask me to write the diagram source.
 Validate the result and inspect labels, routes and arrowheads.

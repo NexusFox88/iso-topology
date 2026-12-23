@@ -11,7 +11,7 @@ mode: "wide"
 
 ## Read the architecture
 
-Start with the files on the left. DuckDB reads them from the Python process in the middle; the blue cylinder is a separate object-storage source. The SQL module represents the query issued by the application. Arrow is the exported result representation, and the report is a downstream consumer on the same results platform.
+Start with the files on the left. DuckDB reads them from the Python process in the middle; the gray cylinder is a separate object-storage source. The SQL module represents the query issued by the application. Arrow is the exported result representation, and the report is a downstream consumer on the same results platform.
 
 This example uses an embedded engine. There is no database server between the Python application and DuckDB. Add an actual remote service only if your application uses one.
 
@@ -19,7 +19,7 @@ Source: [DuckDB Python client](https://duckdb.org/docs/current/clients/python/ov
 
 ## Visual construction
 
-Yellow marks the query workbench; blue marks storage and result surfaces. File stacks have shallow repeated edges, while the engine has a tall body with recessed side details. Opaque label surfaces keep stacked captions from showing through.
+The yellow base shows what runs inside Python. The file stacks and the storage cylinder sit outside the process. Follow the export arrow to see where the query result goes.
 
 The figure is rendered from editable source with iso-topology. See [materials and themes](/reference/dsl-theme) and [node geometry](/reference/shapes-geometry) to adapt the treatment.
 
@@ -27,7 +27,7 @@ The figure is rendered from editable source with iso-topology. See [materials an
 
 Paste the [case-specific request](/guides/start-from-gallery#duckdb-workbench) into your coding agent. It includes installation, the source download and a concrete edit:
 
-> Replace the input files with our Parquet datasets. Keep DuckDB inside the Python process and preserve result exports. Retain the warm yellow instrument-like body, layered files and blue result modules.
+> Replace the input files with our Parquet datasets. Keep DuckDB inside the Python process and preserve result exports. Reserve yellow for DuckDB and its SQL process. Keep files and results neutral.
 
 Or [install the CLI](/getting-started/01-install), download the template above and run:
 

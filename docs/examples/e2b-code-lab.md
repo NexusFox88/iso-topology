@@ -19,7 +19,7 @@ Source: [E2B documentation](https://docs.e2b.dev/). This example was reviewed ag
 
 ## Visual construction
 
-An amber translucent floor encloses a tall execution module, a package array and layered files. Cool blue host and result modules sit outside it. Only side faces and the enclosure use transparency on file stacks, keeping their top captions crisp.
+An orange outline marks the sandbox. The template and agent sit outside it, as do the files and charts collected after execution. The package grid represents one environment.
 
 The figure is rendered from editable source with iso-topology. See [materials and themes](/reference/dsl-theme) and [node geometry](/reference/shapes-geometry) to adapt the treatment.
 
@@ -27,7 +27,7 @@ The figure is rendered from editable source with iso-topology. See [materials an
 
 Paste the [case-specific request](/guides/start-from-gallery#e2b-code-lab) into your coding agent. It includes installation, the source download and a concrete edit:
 
-> Add a dataset upload and a generated chart to this E2B workflow. Keep agent orchestration outside the sandbox and code, packages, shell and working files inside. Preserve the amber glass containment floor.
+> Add a dataset upload and a generated chart to this E2B workflow. Keep agent orchestration outside the sandbox and code, packages, shell and working files inside. Keep the sandbox orange and external components graphite.
 
 Or [install the CLI](/getting-started/01-install), download the template above and run:
 
