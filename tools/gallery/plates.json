@@ -1,0 +1,212 @@
+[
+  {
+    "id": "clickhouse",
+    "title": "ClickHouse",
+    "group": "Data",
+    "alt": "Databases & streams → ClickHouse ← clients & BI"
+  },
+  {
+    "id": "azure-jobs",
+    "title": "Azure · Functions",
+    "group": "Azure",
+    "alt": "The queue feeds a function. Telemetry runs on a separate path."
+  },
+  {
+    "id": "duckdb",
+    "title": "DuckDB",
+    "group": "Data",
+    "alt": "From source files to queries, notebooks and BI."
+  },
+  {
+    "id": "aws-dual-az",
+    "title": "AWS · Dual AZ",
+    "group": "AWS",
+    "alt": "Two availability zones, one primary database and a standby."
+  },
+  {
+    "id": "databricks",
+    "title": "Databricks",
+    "group": "Data",
+    "alt": "Delta tables · Unity Catalog · MLflow · serving"
+  },
+  {
+    "id": "snowflake",
+    "title": "Snowflake",
+    "group": "Data",
+    "alt": "Approved views fan out to BI and a read-only agent."
+  },
+  {
+    "id": "langchain",
+    "title": "LangChain · Agent application",
+    "group": "AI",
+    "alt": "Client, tools, models and retrieval around a stateful LangGraph run."
+  },
+  {
+    "id": "gcp-sensors",
+    "title": "Google Cloud · Telemetry",
+    "group": "Google Cloud",
+    "alt": "Sensor and meter events split into raw and analytical data."
+  },
+  {
+    "id": "kubernetes-request",
+    "title": "Kubernetes · Service",
+    "group": "Infrastructure",
+    "alt": "One Service, two possible destinations."
+  },
+  {
+    "id": "lakehouse",
+    "title": "Lakehouse agent",
+    "group": "AI",
+    "alt": "Batch and streaming inputs feed a governed lakehouse and model endpoint."
+  },
+  {
+    "id": "duckdb-local",
+    "title": "DuckDB · Local files",
+    "group": "Data",
+    "alt": "Query Parquet and CSV in process."
+  },
+  {
+    "id": "aws-events",
+    "title": "AWS · Dead letters",
+    "group": "AWS",
+    "alt": "Failed jobs land in the dead-letter queue."
+  },
+  {
+    "id": "aws-ingress",
+    "title": "AWS · Ingress",
+    "group": "AWS",
+    "alt": "Two public entry points lead to one internal load balancer."
+  },
+  {
+    "id": "aws-confluence",
+    "title": "AWS · Confluence",
+    "group": "AWS",
+    "alt": "A shared database behind two Confluence nodes."
+  },
+  {
+    "id": "aws-accounts",
+    "title": "AWS · Central logging",
+    "group": "AWS",
+    "alt": "A separate account archives logs from two workloads."
+  },
+  {
+    "id": "aws-failure-domains",
+    "title": "AWS · Checkout",
+    "group": "AWS",
+    "alt": "Checkout and pricing stay in the same availability zone."
+  },
+  {
+    "id": "azure-web",
+    "title": "Azure · App Service",
+    "group": "Azure",
+    "alt": "From Front Door to compute, storage and observability."
+  },
+  {
+    "id": "azure-recovery",
+    "title": "Azure · Warm standby",
+    "group": "Azure",
+    "alt": "The recovery site follows a second route."
+  },
+  {
+    "id": "azure-private-deployment",
+    "title": "Azure · Deployment",
+    "group": "Azure",
+    "alt": "The runner reaches the deployment endpoint privately."
+  },
+  {
+    "id": "azure-private-runtime",
+    "title": "Azure · Private access",
+    "group": "Azure",
+    "alt": "Inbound access and outbound integration use separate paths."
+  },
+  {
+    "id": "azure-reads",
+    "title": "Azure · Read paths",
+    "group": "Azure",
+    "alt": "Read through the cache or query the search index."
+  },
+  {
+    "id": "azure-front-door",
+    "title": "Azure · Front Door",
+    "group": "Azure",
+    "alt": "Identity, DNS and origin lookups around a browser request."
+  },
+  {
+    "id": "azure-hub",
+    "title": "Azure · Hub and spoke",
+    "group": "Azure",
+    "alt": "Trace traffic through a virtual hub to the spokes."
+  },
+  {
+    "id": "hybrid-tunnel",
+    "title": "Azure · Hybrid DNS",
+    "group": "Azure",
+    "alt": "Compare private DNS resolution with the VPN path."
+  },
+  {
+    "id": "gcp-pipeline",
+    "title": "Google Cloud · Streaming",
+    "group": "Google Cloud",
+    "alt": "Archive raw events and query processed data in BigQuery."
+  },
+  {
+    "id": "gcp-container",
+    "title": "Google Cloud · GKE",
+    "group": "Google Cloud",
+    "alt": "GKE reads from Cloud SQL and Cloud Storage."
+  },
+  {
+    "id": "gcp-regions",
+    "title": "Google Cloud · Regional APIs",
+    "group": "Google Cloud",
+    "alt": "A global endpoint routes to regional applications."
+  },
+  {
+    "id": "data-pipeline",
+    "title": "Data Pipeline",
+    "group": "Data",
+    "alt": "Only orders that pass validation feed reports and risk features."
+  },
+  {
+    "id": "star-schema",
+    "title": "Star Schema",
+    "group": "Data",
+    "alt": "Sales measures and four dimensions."
+  },
+  {
+    "id": "snowflake-schema",
+    "title": "Snowflake Schema",
+    "group": "Data",
+    "alt": "Product categories and store geography move into related tables."
+  },
+  {
+    "id": "kubernetes-ownership",
+    "title": "Kubernetes · Ownership",
+    "group": "Infrastructure",
+    "alt": "The controller owns both Pods."
+  },
+  {
+    "id": "rag",
+    "title": "Retrieval augmented generation",
+    "group": "AI",
+    "alt": "A shared index joins document preparation and retrieval."
+  },
+  {
+    "id": "report-generation",
+    "title": "Background jobs",
+    "group": "Infrastructure",
+    "alt": "Write the PDF before marking the job ready."
+  },
+  {
+    "id": "home-lab",
+    "title": "Home lab",
+    "group": "Infrastructure",
+    "alt": "A camera and a sensor share one VLAN."
+  },
+  {
+    "id": "service-with-cache",
+    "title": "Cache lookup",
+    "group": "Infrastructure",
+    "alt": "An API reads from the cache or the database."
+  }
+]

@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "format": "yaml",
+  "source": "canvas:\n  background: '#0B2026'\n  aspectRatio: -1\n  padding: 56\n  iconMode: face\n  projection: iso\ntheme:\n  text:\n    family: Source Sans Pro\n    size: 36\n    weight: '600'\n    color: '#E9F6F4'\nnodes:\n  scene:\n    shape: composite\n    parts:\n    - id: data\n      label: GOVERNED DATA\n      shape: group\n      geom:\n        h: 24\n        w: 760\n        d: 373\n      offset:\n        wx: -156\n        wy: -60\n      style:\n        palette:\n          top: '#15333C'\n          left: '#08171B'\n          right: '#102830'\n        stroke:\n          color: '#41616B'\n          width: 2\n        text:\n          family: Source Sans Pro\n          size: 32\n          color: '#DFEFEE'\n          orient: iso\n          weight: '600'\n        effects:\n          cornerRadius: 1\n          faceSplit: true\n      parts:\n      - id: tables\n        label: Delta tables\n        shape: rectangle\n        geom:\n          w: 264\n          d: 235\n          h: 21\n        offset:\n          wx: 156\n          wy: 60\n          wz: 26\n        style:\n          palette:\n            top: '#FF4934'\n            left: '#B42318'\n            right: '#E53521'\n          stroke:\n            color: '#FF7760'\n            width: 1.7\n          text:\n            family: Source Sans Pro\n            size: 36\n            color: '#ffffff'\n            orient: iso\n            weight: '700'\n          effects:\n            cornerRadius: 1\n            faceSplit: true\n        icon: iso://si/databricks/ffffff\n        stack:\n          count: 3\n          gap: 10\n      - id: catalog\n        label: Unity Catalog\n        shape: rectangle\n        geom:\n          w: 262\n          d: 235\n          h: 39\n        offset:\n          wx: 448\n          wy: 60\n          wz: 26\n        style:\n          palette:\n            top: '#F8F7F1'\n            left: '#8DA5AA'\n            right: '#CAD7D5'\n          stroke:\n            color: '#F3F6EF'\n            width: 1\n          text:\n            family: Source Sans Pro\n            size: 33\n            color: '#102832'\n            orient: iso\n            weight: '600'\n          effects:\n            cornerRadius: 1\n            faceSplit: true\n        icon: iso://glyph/lock/102832\n    - id: lifecycle\n      label: MLFLOW\n      shape: group\n      geom:\n        h: 24\n        w: 689\n        d: 373\n      offset:\n        wx: 798\n        wy: -60\n      style:\n        palette:\n          top: '#15333C'\n          left: '#08171B'\n          right: '#102830'\n        stroke:\n          color: '#41616B'\n          width: 2\n        text:\n          family: Source Sans Pro\n          size: 32\n          color: '#DFEFEE'\n          orient: iso\n          weight: '600'\n        effects:\n          cornerRadius: 1\n          faceSplit: true\n      parts:\n      - id: train\n        label: Train\n        shape: rectangle\n        geom:\n          w: 225\n          d: 235\n          h: 55\n        offset:\n          wx: 156\n          wy: 60\n          wz: 26\n        style:\n          palette:\n            top: '#F8F7F1'\n            left: '#8DA5AA'\n            right: '#CAD7D5'\n          stroke:\n            color: '#F3F6EF'\n            width: 1\n          text:\n            family: Source Sans Pro\n            size: 33\n            color: '#102832'\n            orient: iso\n            weight: '600'\n          effects:\n            cornerRadius: 1\n            faceSplit: true\n          faces:\n            left:\n              details:\n              - kind: inset\n                x: 0.075\n                y: 0.18\n                w: 0.030000000000000002\n                h: 0.64\n                fill: '#43616E'\n              - kind: inset\n                x: 0.16833333333333333\n                y: 0.18\n                w: 0.030000000000000002\n                h: 0.64\n                fill: '#43616E'\n              - kind: inset\n                x: 0.26166666666666666\n                y: 0.18\n                w: 0.030000000000000002\n                h: 0.64\n                fill: '#43616E'\n              - kind: inset\n                x: 0.35500000000000004\n                y: 0.18\n                w: 0.030000000000000002\n                h: 0.64\n                fill: '#43616E'\n              - kind: inset\n                x: 0.4483333333333333\n                y: 0.18\n                w: 0.030000000000000002\n                h: 0.64\n                fill: '#43616E'\n              - kind: inset\n                x: 0.5416666666666666\n                y: 0.18\n                w: 0.030000000000000002\n                h: 0.64\n                fill: '#43616E'\n              - kind: inset\n                x: 0.635\n                y: 0.18\n                w: 0.030000000000000002\n                h: 0.64\n                fill: '#43616E'\n              - kind: inset\n                x: 0.7283333333333333\n                y: 0.18\n                w: 0.030000000000000002\n                h: 0.64\n                fill: '#43616E'\n              - kind: inset\n                x: 0.8216666666666665\n                y: 0.18\n                w: 0.030000000000000002\n                h: 0.64\n                fill: '#43616E'\n        icon: iso://si/apachespark/FF3621\n      - id: eval\n        label: Evaluate\n        shape: rectangle\n        geom:\n          w: 225\n          d: 235\n          h: 55\n        offset:\n          wx: 414\n          wy: 60\n          wz: 26\n        style:\n          palette:\n            top: '#F8F7F1'\n            left: '#8DA5AA'\n            right: '#CAD7D5'\n          stroke:\n            color: '#F3F6EF'\n            width: 1\n          text:\n            family: Source Sans Pro\n            size: 33\n            color: '#102832'\n            orient: iso\n            weight: '600'\n          effects:\n            cornerRadius: 1\n            faceSplit: true\n          faces:\n            left:\n              details:\n              - kind: inset\n                x: 0.075\n                y: 0.18\n                w: 0.030000000000000002\n                h: 0.64\n                fill: '#43616E'\n              - kind: inset\n                x: 0.16833333333333333\n                y: 0.18\n                w: 0.030000000000000002\n                h: 0.64\n                fill: '#43616E'\n              - kind: inset\n                x: 0.26166666666666666\n                y: 0.18\n                w: 0.030000000000000002\n                h: 0.64\n                fill: '#43616E'\n              - kind: inset\n                x: 0.35500000000000004\n                y: 0.18\n                w: 0.030000000000000002\n                h: 0.64\n                fill: '#43616E'\n              - kind: inset\n                x: 0.4483333333333333\n                y: 0.18\n                w: 0.030000000000000002\n                h: 0.64\n                fill: '#43616E'\n              - kind: inset\n                x: 0.5416666666666666\n                y: 0.18\n                w: 0.030000000000000002\n                h: 0.64\n                fill: '#43616E'\n              - kind: inset\n                x: 0.635\n                y: 0.18\n                w: 0.030000000000000002\n                h: 0.64\n                fill: '#43616E'\n              - kind: inset\n                x: 0.7283333333333333\n                y: 0.18\n                w: 0.030000000000000002\n                h: 0.64\n                fill: '#43616E'\n              - kind: inset\n                x: 0.8216666666666665\n                y: 0.18\n                w: 0.030000000000000002\n                h: 0.64\n                fill: '#43616E'\n        icon: iso://glyph/chart/FF3621\n    - id: sources\n      label: Source data\n      shape: rectangle\n      geom:\n        w: 230\n        d: 224\n        h: 24\n      offset:\n        wx: -522\n        wy: 3\n        wz: 0\n      style:\n        palette:\n          top: '#234652'\n          left: '#143039'\n          right: '#1B3841'\n        stroke:\n          color: '#6E989E'\n          width: 2\n        text:\n          family: Source Sans Pro\n          size: 35\n          color: '#E9F6F4'\n          orient: iso\n          weight: '600'\n        effects:\n          cornerRadius: 2\n          faceSplit: true\n      icon: iso://glyph/database/E9F6F4\n      stack:\n        count: 3\n        gap: 10\n    - id: serve\n      label: Model serving\n      shape: rectangle\n      geom:\n        w: 310\n        d: 215\n        h: 100\n      offset:\n        wx: 927\n        wy: 585\n        wz: 0\n      style:\n        palette:\n          top: '#FF4934'\n          left: '#B42318'\n          right: '#E53521'\n        stroke:\n          color: '#FF7760'\n          width: 1.7\n        text:\n          family: Source Sans Pro\n          size: 36\n          color: '#ffffff'\n          orient: iso\n          weight: '700'\n        effects:\n          cornerRadius: 1\n          faceSplit: true\n        faces:\n          left:\n            details:\n            - kind: inset\n              x: 0.075\n              y: 0.18\n              w: 0.015882352941176472\n              h: 0.64\n              fill: '#701612'\n            - kind: inset\n              x: 0.12441176470588235\n              y: 0.18\n              w: 0.015882352941176472\n              h: 0.64\n              fill: '#701612'\n            - kind: inset\n              x: 0.1738235294117647\n              y: 0.18\n              w: 0.015882352941176472\n              h: 0.64\n              fill: '#701612'\n            - kind: inset\n              x: 0.22323529411764703\n              y: 0.18\n              w: 0.015882352941176472\n              h: 0.64\n              fill: '#701612'\n            - kind: inset\n              x: 0.2726470588235294\n              y: 0.18\n              w: 0.015882352941176472\n              h: 0.64\n              fill: '#701612'\n            - kind: inset\n              x: 0.3220588235294118\n              y: 0.18\n              w: 0.015882352941176472\n              h: 0.64\n              fill: '#701612'\n            - kind: inset\n              x: 0.3714705882352941\n              y: 0.18\n              w: 0.015882352941176472\n              h: 0.64\n              fill: '#701612'\n            - kind: inset\n              x: 0.4208823529411765\n              y: 0.18\n              w: 0.015882352941176472\n              h: 0.64\n              fill: '#701612'\n            - kind: inset\n              x: 0.4702941176470588\n              y: 0.18\n              w: 0.015882352941176472\n              h: 0.64\n              fill: '#701612'\n            - kind: inset\n              x: 0.5197058823529411\n              y: 0.18\n              w: 0.015882352941176472\n              h: 0.64\n              fill: '#701612'\n            - kind: inset\n              x: 0.5691176470588235\n              y: 0.18\n              w: 0.015882352941176472\n              h: 0.64\n              fill: '#701612'\n            - kind: inset\n              x: 0.6185294117647059\n              y: 0.18\n              w: 0.015882352941176472\n              h: 0.64\n              fill: '#701612'\n            - kind: inset\n              x: 0.6679411764705881\n              y: 0.18\n              w: 0.015882352941176472\n              h: 0.64\n              fill: '#701612'\n            - kind: inset\n              x: 0.7173529411764705\n              y: 0.18\n              w: 0.015882352941176472\n              h: 0.64\n              fill: '#701612'\n            - kind: inset\n              x: 0.7667647058823529\n              y: 0.18\n              w: 0.015882352941176472\n              h: 0.64\n              fill: '#701612'\n            - kind: inset\n              x: 0.8161764705882353\n              y: 0.18\n              w: 0.015882352941176472\n              h: 0.64\n              fill: '#701612'\n            - kind: inset\n              x: 0.8655882352941175\n              y: 0.18\n              w: 0.015882352941176472\n              h: 0.64\n              fill: '#701612'\n      icon: iso://si/mlflow/ffffff\n    connectors:\n    - from: sources.port-right\n      to: data.port-left\n      arrow: triangle\n      routing: orthogonal\n      stroke:\n        width: 4\n        color: '#D0E1E4'\n    - from: data.port-right\n      to: lifecycle.port-left\n      arrow: triangle\n      routing: orthogonal\n      stroke:\n        width: 6\n        color: '#FF5539'\n    - from: lifecycle.port-front\n      to: serve.port-back\n      arrow: triangle\n      routing: orthogonal\n      stroke:\n        width: 6\n        color: '#FF5539'\n",
+  "layout_state": {
+    "presentation": "compact",
+    "purpose": "overview",
+    "display_width": 1280,
+    "version": 1,
+    "positions": {
+      "data": {
+        "x": -156,
+        "y": -60,
+        "z": 0,
+        "w": 760,
+        "d": 373,
+        "h": 24
+      },
+      "data/catalog": {
+        "x": 448,
+        "y": 60,
+        "z": 26,
+        "w": 262,
+        "d": 235,
+        "h": 39
+      },
+      "data/tables": {
+        "x": 156,
+        "y": 60,
+        "z": 26,
+        "w": 264,
+        "d": 235,
+        "h": 21
+      },
+      "lifecycle": {
+        "x": 798,
+        "y": -60,
+        "z": 0,
+        "w": 689,
+        "d": 373,
+        "h": 24
+      },
+      "lifecycle/eval": {
+        "x": 414,
+        "y": 60,
+        "z": 26,
+        "w": 225,
+        "d": 235,
+        "h": 55
+      },
+      "lifecycle/train": {
+        "x": 156,
+        "y": 60,
+        "z": 26,
+        "w": 225,
+        "d": 235,
+        "h": 55
+      },
+      "serve": {
+        "x": 927,
+        "y": 585,
+        "z": 0,
+        "w": 310,
+        "d": 215,
+        "h": 100
+      },
+      "sources": {
+        "x": -522,
+        "y": 3,
+        "z": 0,
+        "w": 230,
+        "d": 224,
+        "h": 24
+      }
+    }
+  }
+}

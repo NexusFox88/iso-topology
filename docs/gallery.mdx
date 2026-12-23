@@ -9,7 +9,443 @@ mode: "custom"
 
 <div className="iso-collection-intro">
 
-<h1>Architecture gallery</h1><a href="/guides/start-from-gallery">Use a template ↗</a>
+<h1>Architecture gallery</h1><a href="#walkthroughs">Guided examples ↓</a>
+
+</div>
+
+<div className="iso-filters">
+
+<label>Category <select><option value="All">All</option><option value="AWS">AWS</option><option value="Azure">Azure</option><option value="Google Cloud">Google Cloud</option><option value="Data">Data</option><option value="AI">AI</option><option value="Infrastructure">Infrastructure</option></select></label><span aria-live="polite">35 projects</span>
+
+</div>
+
+<div className="iso-print-grid">
+
+<div className="iso-print" data-category="Data">
+
+<a className="iso-case-art" href="/assets/plates/clickhouse.svg" style={{ background: "#131313" }}><img src="/assets/plates/clickhouse.png" alt="Databases &amp; streams → ClickHouse ← clients &amp; BI" loading="eager" /></a>
+
+<div className="iso-print-caption">
+
+<h3><a href="/assets/plates/clickhouse.svg">ClickHouse ↗</a></h3><a href="/assets/plates/clickhouse.isotopo.json.txt" download="clickhouse.isotopo.json">Project ↓</a>
+
+</div>
+
+</div>
+
+<div className="iso-print" data-category="Azure">
+
+<a className="iso-case-art" href="/assets/plates/azure-jobs.svg" style={{ background: "#081528" }}><img src="/assets/plates/azure-jobs.png" alt="The queue feeds a function. Telemetry runs on a separate path." loading="eager" /></a>
+
+<div className="iso-print-caption">
+
+<h3><a href="/assets/plates/azure-jobs.svg">Azure · Functions ↗</a></h3><a href="/assets/plates/azure-jobs.isotopo.json.txt" download="azure-jobs.isotopo.json">Project ↓</a>
+
+</div>
+
+</div>
+
+<div className="iso-print" data-category="Data">
+
+<a className="iso-case-art" href="/assets/plates/duckdb.svg" style={{ background: "#fafafa" }}><img src="/assets/plates/duckdb.png" alt="From source files to queries, notebooks and BI." loading="eager" /></a>
+
+<div className="iso-print-caption">
+
+<h3><a href="/assets/plates/duckdb.svg">DuckDB ↗</a></h3><a href="/assets/plates/duckdb.isotopo.json.txt" download="duckdb.isotopo.json">Project ↓</a>
+
+</div>
+
+</div>
+
+<div className="iso-print" data-category="AWS">
+
+<a className="iso-case-art" href="/assets/plates/aws-dual-az.svg" style={{ background: "#f8f8f7" }}><img src="/assets/plates/aws-dual-az.png" alt="Two availability zones, one primary database and a standby." loading="lazy" /></a>
+
+<div className="iso-print-caption">
+
+<h3><a href="/assets/plates/aws-dual-az.svg">AWS · Dual AZ ↗</a></h3><a href="/assets/plates/aws-dual-az.isotopo.json.txt" download="aws-dual-az.isotopo.json">Project ↓</a>
+
+</div>
+
+</div>
+
+<div className="iso-print" data-category="Data">
+
+<a className="iso-case-art" href="/assets/plates/databricks.svg" style={{ background: "#0b2026" }}><img src="/assets/plates/databricks.png" alt="Delta tables · Unity Catalog · MLflow · serving" loading="lazy" /></a>
+
+<div className="iso-print-caption">
+
+<h3><a href="/assets/plates/databricks.svg">Databricks ↗</a></h3><a href="/assets/plates/databricks.isotopo.json.txt" download="databricks.isotopo.json">Project ↓</a>
+
+</div>
+
+</div>
+
+<div className="iso-print" data-category="Data">
+
+<a className="iso-case-art" href="/assets/plates/snowflake.svg" style={{ background: "#f2faff" }}><img src="/assets/plates/snowflake.png" alt="Approved views fan out to BI and a read-only agent." loading="lazy" /></a>
+
+<div className="iso-print-caption">
+
+<h3><a href="/assets/plates/snowflake.svg">Snowflake ↗</a></h3><a href="/assets/plates/snowflake.isotopo.json.txt" download="snowflake.isotopo.json">Project ↓</a>
+
+</div>
+
+</div>
+
+<div className="iso-print" data-category="AI">
+
+<a className="iso-case-art" href="/assets/plates/langchain.svg" style={{ background: "#040a14" }}><img src="/assets/plates/langchain.png" alt="Client, tools, models and retrieval around a stateful LangGraph run." loading="lazy" /></a>
+
+<div className="iso-print-caption">
+
+<h3><a href="/assets/plates/langchain.svg">LangChain · Agent application ↗</a></h3><a href="/assets/plates/langchain.isotopo.json.txt" download="langchain.isotopo.json">Project ↓</a>
+
+</div>
+
+</div>
+
+<div className="iso-print" data-category="Google Cloud">
+
+<a className="iso-case-art" href="/assets/plates/gcp-sensors.svg" style={{ background: "#ffffff" }}><img src="/assets/plates/gcp-sensors.png" alt="Sensor and meter events split into raw and analytical data." loading="lazy" /></a>
+
+<div className="iso-print-caption">
+
+<h3><a href="/assets/plates/gcp-sensors.svg">Google Cloud · Telemetry ↗</a></h3><a href="/assets/plates/gcp-sensors.isotopo.json.txt" download="gcp-sensors.isotopo.json">Project ↓</a>
+
+</div>
+
+</div>
+
+<div className="iso-print" data-category="Infrastructure">
+
+<a className="iso-case-art" href="/assets/plates/kubernetes-request.svg" style={{ background: "#f7fbff" }}><img src="/assets/plates/kubernetes-request.png" alt="One Service, two possible destinations." loading="lazy" /></a>
+
+<div className="iso-print-caption">
+
+<h3><a href="/assets/plates/kubernetes-request.svg">Kubernetes · Service ↗</a></h3><a href="/assets/plates/kubernetes-request.isotopo.json.txt" download="kubernetes-request.isotopo.json">Project ↓</a>
+
+</div>
+
+</div>
+
+<div className="iso-print" data-category="AI">
+
+<a className="iso-case-art" href="/assets/plates/lakehouse.svg" style={{ background: "#f6f5ef" }}><img src="/assets/plates/lakehouse.png" alt="Batch and streaming inputs feed a governed lakehouse and model endpoint." loading="lazy" /></a>
+
+<div className="iso-print-caption">
+
+<h3><a href="/assets/plates/lakehouse.svg">Lakehouse agent ↗</a></h3><a href="/assets/plates/lakehouse.isotopo.json.txt" download="lakehouse.isotopo.json">Project ↓</a>
+
+</div>
+
+</div>
+
+<div className="iso-print" data-category="Data">
+
+<a className="iso-case-art" href="/assets/plates/duckdb-local.svg" style={{ background: "#f8f8f8" }}><img src="/assets/plates/duckdb-local.png" alt="Query Parquet and CSV in process." loading="lazy" /></a>
+
+<div className="iso-print-caption">
+
+<h3><a href="/assets/plates/duckdb-local.svg">DuckDB · Local files ↗</a></h3><a href="/assets/plates/duckdb-local.isotopo.json.txt" download="duckdb-local.isotopo.json">Project ↓</a>
+
+</div>
+
+</div>
+
+<div className="iso-print" data-category="AWS">
+
+<a className="iso-case-art" href="/assets/plates/aws-events.svg" style={{ background: "#f8f8f7" }}><img src="/assets/plates/aws-events.png" alt="Failed jobs land in the dead-letter queue." loading="lazy" /></a>
+
+<div className="iso-print-caption">
+
+<h3><a href="/assets/plates/aws-events.svg">AWS · Dead letters ↗</a></h3><a href="/assets/plates/aws-events.isotopo.json.txt" download="aws-events.isotopo.json">Project ↓</a>
+
+</div>
+
+</div>
+
+<div className="iso-print" data-category="AWS">
+
+<a className="iso-case-art" href="/assets/plates/aws-ingress.svg" style={{ background: "#f8f8f7" }}><img src="/assets/plates/aws-ingress.png" alt="Two public entry points lead to one internal load balancer." loading="lazy" /></a>
+
+<div className="iso-print-caption">
+
+<h3><a href="/assets/plates/aws-ingress.svg">AWS · Ingress ↗</a></h3><a href="/assets/plates/aws-ingress.isotopo.json.txt" download="aws-ingress.isotopo.json">Project ↓</a>
+
+</div>
+
+</div>
+
+<div className="iso-print" data-category="AWS">
+
+<a className="iso-case-art" href="/assets/plates/aws-confluence.svg" style={{ background: "#f8f8f7" }}><img src="/assets/plates/aws-confluence.png" alt="A shared database behind two Confluence nodes." loading="lazy" /></a>
+
+<div className="iso-print-caption">
+
+<h3><a href="/assets/plates/aws-confluence.svg">AWS · Confluence ↗</a></h3><a href="/assets/plates/aws-confluence.isotopo.json.txt" download="aws-confluence.isotopo.json">Project ↓</a>
+
+</div>
+
+</div>
+
+<div className="iso-print" data-category="AWS">
+
+<a className="iso-case-art" href="/assets/plates/aws-accounts.svg" style={{ background: "#f8f8f7" }}><img src="/assets/plates/aws-accounts.png" alt="A separate account archives logs from two workloads." loading="lazy" /></a>
+
+<div className="iso-print-caption">
+
+<h3><a href="/assets/plates/aws-accounts.svg">AWS · Central logging ↗</a></h3><a href="/assets/plates/aws-accounts.isotopo.json.txt" download="aws-accounts.isotopo.json">Project ↓</a>
+
+</div>
+
+</div>
+
+<div className="iso-print" data-category="AWS">
+
+<a className="iso-case-art" href="/assets/plates/aws-failure-domains.svg" style={{ background: "#f8f8f7" }}><img src="/assets/plates/aws-failure-domains.png" alt="Checkout and pricing stay in the same availability zone." loading="lazy" /></a>
+
+<div className="iso-print-caption">
+
+<h3><a href="/assets/plates/aws-failure-domains.svg">AWS · Checkout ↗</a></h3><a href="/assets/plates/aws-failure-domains.isotopo.json.txt" download="aws-failure-domains.isotopo.json">Project ↓</a>
+
+</div>
+
+</div>
+
+<div className="iso-print" data-category="Azure">
+
+<a className="iso-case-art" href="/assets/plates/azure-web.svg" style={{ background: "#081528" }}><img src="/assets/plates/azure-web.png" alt="From Front Door to compute, storage and observability." loading="lazy" /></a>
+
+<div className="iso-print-caption">
+
+<h3><a href="/assets/plates/azure-web.svg">Azure · App Service ↗</a></h3><a href="/assets/plates/azure-web.isotopo.json.txt" download="azure-web.isotopo.json">Project ↓</a>
+
+</div>
+
+</div>
+
+<div className="iso-print" data-category="Azure">
+
+<a className="iso-case-art" href="/assets/plates/azure-recovery.svg" style={{ background: "#081528" }}><img src="/assets/plates/azure-recovery.png" alt="The recovery site follows a second route." loading="lazy" /></a>
+
+<div className="iso-print-caption">
+
+<h3><a href="/assets/plates/azure-recovery.svg">Azure · Warm standby ↗</a></h3><a href="/assets/plates/azure-recovery.isotopo.json.txt" download="azure-recovery.isotopo.json">Project ↓</a>
+
+</div>
+
+</div>
+
+<div className="iso-print" data-category="Azure">
+
+<a className="iso-case-art" href="/assets/plates/azure-private-deployment.svg" style={{ background: "#081528" }}><img src="/assets/plates/azure-private-deployment.png" alt="The runner reaches the deployment endpoint privately." loading="lazy" /></a>
+
+<div className="iso-print-caption">
+
+<h3><a href="/assets/plates/azure-private-deployment.svg">Azure · Deployment ↗</a></h3><a href="/assets/plates/azure-private-deployment.isotopo.json.txt" download="azure-private-deployment.isotopo.json">Project ↓</a>
+
+</div>
+
+</div>
+
+<div className="iso-print" data-category="Azure">
+
+<a className="iso-case-art" href="/assets/plates/azure-private-runtime.svg" style={{ background: "#081528" }}><img src="/assets/plates/azure-private-runtime.png" alt="Inbound access and outbound integration use separate paths." loading="lazy" /></a>
+
+<div className="iso-print-caption">
+
+<h3><a href="/assets/plates/azure-private-runtime.svg">Azure · Private access ↗</a></h3><a href="/assets/plates/azure-private-runtime.isotopo.json.txt" download="azure-private-runtime.isotopo.json">Project ↓</a>
+
+</div>
+
+</div>
+
+<div className="iso-print" data-category="Azure">
+
+<a className="iso-case-art" href="/assets/plates/azure-reads.svg" style={{ background: "#081528" }}><img src="/assets/plates/azure-reads.png" alt="Read through the cache or query the search index." loading="lazy" /></a>
+
+<div className="iso-print-caption">
+
+<h3><a href="/assets/plates/azure-reads.svg">Azure · Read paths ↗</a></h3><a href="/assets/plates/azure-reads.isotopo.json.txt" download="azure-reads.isotopo.json">Project ↓</a>
+
+</div>
+
+</div>
+
+<div className="iso-print" data-category="Azure">
+
+<a className="iso-case-art" href="/assets/plates/azure-front-door.svg" style={{ background: "#081528" }}><img src="/assets/plates/azure-front-door.png" alt="Identity, DNS and origin lookups around a browser request." loading="lazy" /></a>
+
+<div className="iso-print-caption">
+
+<h3><a href="/assets/plates/azure-front-door.svg">Azure · Front Door ↗</a></h3><a href="/assets/plates/azure-front-door.isotopo.json.txt" download="azure-front-door.isotopo.json">Project ↓</a>
+
+</div>
+
+</div>
+
+<div className="iso-print" data-category="Azure">
+
+<a className="iso-case-art" href="/assets/plates/azure-hub.svg" style={{ background: "#081528" }}><img src="/assets/plates/azure-hub.png" alt="Trace traffic through a virtual hub to the spokes." loading="lazy" /></a>
+
+<div className="iso-print-caption">
+
+<h3><a href="/assets/plates/azure-hub.svg">Azure · Hub and spoke ↗</a></h3><a href="/assets/plates/azure-hub.isotopo.json.txt" download="azure-hub.isotopo.json">Project ↓</a>
+
+</div>
+
+</div>
+
+<div className="iso-print" data-category="Azure">
+
+<a className="iso-case-art" href="/assets/plates/hybrid-tunnel.svg" style={{ background: "#081528" }}><img src="/assets/plates/hybrid-tunnel.png" alt="Compare private DNS resolution with the VPN path." loading="lazy" /></a>
+
+<div className="iso-print-caption">
+
+<h3><a href="/assets/plates/hybrid-tunnel.svg">Azure · Hybrid DNS ↗</a></h3><a href="/assets/plates/hybrid-tunnel.isotopo.json.txt" download="hybrid-tunnel.isotopo.json">Project ↓</a>
+
+</div>
+
+</div>
+
+<div className="iso-print" data-category="Google Cloud">
+
+<a className="iso-case-art" href="/assets/plates/gcp-pipeline.svg" style={{ background: "#ffffff" }}><img src="/assets/plates/gcp-pipeline.png" alt="Archive raw events and query processed data in BigQuery." loading="lazy" /></a>
+
+<div className="iso-print-caption">
+
+<h3><a href="/assets/plates/gcp-pipeline.svg">Google Cloud · Streaming ↗</a></h3><a href="/assets/plates/gcp-pipeline.isotopo.json.txt" download="gcp-pipeline.isotopo.json">Project ↓</a>
+
+</div>
+
+</div>
+
+<div className="iso-print" data-category="Google Cloud">
+
+<a className="iso-case-art" href="/assets/plates/gcp-container.svg" style={{ background: "#ffffff" }}><img src="/assets/plates/gcp-container.png" alt="GKE reads from Cloud SQL and Cloud Storage." loading="lazy" /></a>
+
+<div className="iso-print-caption">
+
+<h3><a href="/assets/plates/gcp-container.svg">Google Cloud · GKE ↗</a></h3><a href="/assets/plates/gcp-container.isotopo.json.txt" download="gcp-container.isotopo.json">Project ↓</a>
+
+</div>
+
+</div>
+
+<div className="iso-print" data-category="Google Cloud">
+
+<a className="iso-case-art" href="/assets/plates/gcp-regions.svg" style={{ background: "#ffffff" }}><img src="/assets/plates/gcp-regions.png" alt="A global endpoint routes to regional applications." loading="lazy" /></a>
+
+<div className="iso-print-caption">
+
+<h3><a href="/assets/plates/gcp-regions.svg">Google Cloud · Regional APIs ↗</a></h3><a href="/assets/plates/gcp-regions.isotopo.json.txt" download="gcp-regions.isotopo.json">Project ↓</a>
+
+</div>
+
+</div>
+
+<div className="iso-print" data-category="Data">
+
+<a className="iso-case-art" href="/assets/plates/data-pipeline.svg" style={{ background: "#192420" }}><img src="/assets/plates/data-pipeline.png" alt="Only orders that pass validation feed reports and risk features." loading="lazy" /></a>
+
+<div className="iso-print-caption">
+
+<h3><a href="/assets/plates/data-pipeline.svg">Data Pipeline ↗</a></h3><a href="/assets/plates/data-pipeline.isotopo.json.txt" download="data-pipeline.isotopo.json">Project ↓</a>
+
+</div>
+
+</div>
+
+<div className="iso-print" data-category="Data">
+
+<a className="iso-case-art" href="/assets/plates/star-schema.svg" style={{ background: "#fff9ea" }}><img src="/assets/plates/star-schema.png" alt="Sales measures and four dimensions." loading="lazy" /></a>
+
+<div className="iso-print-caption">
+
+<h3><a href="/assets/plates/star-schema.svg">Star Schema ↗</a></h3><a href="/assets/plates/star-schema.isotopo.json.txt" download="star-schema.isotopo.json">Project ↓</a>
+
+</div>
+
+</div>
+
+<div className="iso-print" data-category="Data">
+
+<a className="iso-case-art" href="/assets/plates/snowflake-schema.svg" style={{ background: "#fff9ea" }}><img src="/assets/plates/snowflake-schema.png" alt="Product categories and store geography move into related tables." loading="lazy" /></a>
+
+<div className="iso-print-caption">
+
+<h3><a href="/assets/plates/snowflake-schema.svg">Snowflake Schema ↗</a></h3><a href="/assets/plates/snowflake-schema.isotopo.json.txt" download="snowflake-schema.isotopo.json">Project ↓</a>
+
+</div>
+
+</div>
+
+<div className="iso-print" data-category="Infrastructure">
+
+<a className="iso-case-art" href="/assets/plates/kubernetes-ownership.svg" style={{ background: "#f7fbff" }}><img src="/assets/plates/kubernetes-ownership.png" alt="The controller owns both Pods." loading="lazy" /></a>
+
+<div className="iso-print-caption">
+
+<h3><a href="/assets/plates/kubernetes-ownership.svg">Kubernetes · Ownership ↗</a></h3><a href="/assets/plates/kubernetes-ownership.isotopo.json.txt" download="kubernetes-ownership.isotopo.json">Project ↓</a>
+
+</div>
+
+</div>
+
+<div className="iso-print" data-category="AI">
+
+<a className="iso-case-art" href="/assets/plates/rag.svg" style={{ background: "#0b1325" }}><img src="/assets/plates/rag.png" alt="A shared index joins document preparation and retrieval." loading="lazy" /></a>
+
+<div className="iso-print-caption">
+
+<h3><a href="/assets/plates/rag.svg">Retrieval augmented generation ↗</a></h3><a href="/assets/plates/rag.isotopo.json.txt" download="rag.isotopo.json">Project ↓</a>
+
+</div>
+
+</div>
+
+<div className="iso-print" data-category="Infrastructure">
+
+<a className="iso-case-art" href="/assets/plates/report-generation.svg" style={{ background: "#fff5dc" }}><img src="/assets/plates/report-generation.png" alt="Write the PDF before marking the job ready." loading="lazy" /></a>
+
+<div className="iso-print-caption">
+
+<h3><a href="/assets/plates/report-generation.svg">Background jobs ↗</a></h3><a href="/assets/plates/report-generation.isotopo.json.txt" download="report-generation.isotopo.json">Project ↓</a>
+
+</div>
+
+</div>
+
+<div className="iso-print" data-category="Infrastructure">
+
+<a className="iso-case-art" href="/assets/plates/home-lab.svg" style={{ background: "#fcf6e8" }}><img src="/assets/plates/home-lab.png" alt="A camera and a sensor share one VLAN." loading="lazy" /></a>
+
+<div className="iso-print-caption">
+
+<h3><a href="/assets/plates/home-lab.svg">Home lab ↗</a></h3><a href="/assets/plates/home-lab.isotopo.json.txt" download="home-lab.isotopo.json">Project ↓</a>
+
+</div>
+
+</div>
+
+<div className="iso-print" data-category="Infrastructure">
+
+<a className="iso-case-art" href="/assets/plates/service-with-cache.svg" style={{ background: "#171929" }}><img src="/assets/plates/service-with-cache.png" alt="An API reads from the cache or the database." loading="lazy" /></a>
+
+<div className="iso-print-caption">
+
+<h3><a href="/assets/plates/service-with-cache.svg">Cache lookup ↗</a></h3><a href="/assets/plates/service-with-cache.isotopo.json.txt" download="service-with-cache.isotopo.json">Project ↓</a>
+
+</div>
+
+</div>
+
+</div>
+
+<div className="iso-collection-intro" id="walkthroughs">
+
+<h2>Guided examples</h2><a href="/guides/start-from-gallery">Use a template ↗</a>
 
 </div>
 

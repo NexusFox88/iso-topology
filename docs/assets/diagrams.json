@@ -749,5 +749,346 @@
       "docs/assets/field-notes/hybrid-tunnel.svg": "e006eeb413200ae47461b8a99080c3856573f1b8a1c852bd2124117dc213163b"
     },
     "connectors": 5
+  },
+  {
+    "source": "docs/assets/plates/aws-accounts.isotopo.json.txt",
+    "source_sha256": "9bef129afbc5dca854c1eedc8ad1871ec3e8ced077350fd76bd3924cd27d160c",
+    "files_sha256": {
+      "docs/assets/plates/aws-accounts.png": "2724de525a664c7cef05857efe75f4fc328f6a36a21faa6d9b61e59a85cfcc06",
+      "docs/assets/plates/aws-accounts.svg": "3dcb9a406d4eb5455dec3e8ef30a1ea849394bb7741451e8e3c7050bf03cc6c6"
+    },
+    "connectors": 4
+  },
+  {
+    "source": "docs/assets/plates/aws-confluence.isotopo.json.txt",
+    "source_sha256": "55c9f23e64d06e000563e0255b38959f930fd614b311323712a606cc2698fb12",
+    "files_sha256": {
+      "docs/assets/plates/aws-confluence.png": "7afef13bc5a01ad16b99a96ee04c0156877b5124b967a4a2e5897bfdeb61e4f2",
+      "docs/assets/plates/aws-confluence.svg": "2d40c43ba4ac3e6ca9f949520f3d561fce7e9fe270baa577eb939d86808432f7"
+    },
+    "connectors": 5
+  },
+  {
+    "source": "docs/assets/plates/aws-dual-az.isotopo.json.txt",
+    "source_sha256": "ef5de594d64558b18991dbcf488a30d037d303e30ac4fdd030d9cd12b14e9df4",
+    "files_sha256": {
+      "docs/assets/plates/aws-dual-az.png": "6857ee5c45c14e3233fa884e58de07365e262254fa94e440dd6568cf41291d8c",
+      "docs/assets/plates/aws-dual-az.svg": "aa28e82d9776f62c8f7e6ef1ddebd7f4a436245ed9bc7a5bcaec3744810180e8",
+      "docs/assets/plates/aws-dual-az.thumb.png": "1b6e56cb094427e959994b8e17877efd30d40fa431ae50b9869964c181ee9e7f"
+    },
+    "connectors": 7
+  },
+  {
+    "source": "docs/assets/plates/aws-events.isotopo.json.txt",
+    "source_sha256": "41d174f6c6339bf50d89d71bbae8bb707fdaba45b31269bf4261734c0a4a8aab",
+    "files_sha256": {
+      "docs/assets/plates/aws-events.png": "23f06c3f2c2f04f355dd7c821ce8fbd19c73ea6f6dd15ce4cf855bff08a69d60",
+      "docs/assets/plates/aws-events.svg": "7d5b6e6147b5272ac6b9363765f9830451322d2ccc6624b88daff5dd5f06e8cb"
+    },
+    "connectors": 4
+  },
+  {
+    "source": "docs/assets/plates/aws-failure-domains.isotopo.json.txt",
+    "source_sha256": "4c2d8d5406e376308fd4e876130284e43527ef6e9f0378e731e8d1b7522aba09",
+    "files_sha256": {
+      "docs/assets/plates/aws-failure-domains.png": "22a1a61936bd0d4e4251f0915ab14dc74dd9a2b1faf3c2b86533677df0df6de5",
+      "docs/assets/plates/aws-failure-domains.svg": "4faf266722ffa075169d46b34d0b2ed1d855593a3f8e8f4a71beda8a116b8598"
+    },
+    "connectors": 4
+  },
+  {
+    "source": "docs/assets/plates/aws-ingress.isotopo.json.txt",
+    "source_sha256": "d3170543e2901e20d6bdc508a8b520822589f10c3cce5781b1b4bbb9e3d07261",
+    "files_sha256": {
+      "docs/assets/plates/aws-ingress.png": "f3039330ab34a47bef0ded5669b4487998c9e7236d239bd6692e2f17f3442560",
+      "docs/assets/plates/aws-ingress.svg": "7bbfb0966b5fda03e04a9e87bb9744fc312375633ff8a0b9d3527dfd541eb624"
+    },
+    "connectors": 7
+  },
+  {
+    "source": "docs/assets/plates/azure-front-door.isotopo.json.txt",
+    "source_sha256": "0fe17cd81d68bb08eebadff6f2903b495934ea582950bd861fcb9892001ccf3a",
+    "files_sha256": {
+      "docs/assets/plates/azure-front-door.png": "a33c400c6fdc9308dcb59614b3dcc8f55ba22626727cb440d125da6c5be5e314",
+      "docs/assets/plates/azure-front-door.svg": "a1c2d69286f5b8850c2250303d805945da2d12e4d5611ee5866c841da22529f4"
+    },
+    "connectors": 5
+  },
+  {
+    "source": "docs/assets/plates/azure-hub.isotopo.json.txt",
+    "source_sha256": "78c8ab13b41c58e6429c29270fe6fb2ff481993302aac4f47fff32514aa37c87",
+    "files_sha256": {
+      "docs/assets/plates/azure-hub.png": "1abe04ab9e5021898025b794d02145b9ce5679171ab5e62ef192b8d2e9419579",
+      "docs/assets/plates/azure-hub.svg": "6a2e59a4c40861ffa66ff716cc761341d364f85781154f14b178edc5c1d1494f"
+    },
+    "connectors": 3
+  },
+  {
+    "source": "docs/assets/plates/azure-jobs.isotopo.json.txt",
+    "source_sha256": "830f0056c2b620785985224eae2ffc6415d824fe6b49c482c2be096cfb5583c9",
+    "files_sha256": {
+      "docs/assets/plates/azure-jobs.png": "46b85cde67952f269c5dfa5e8ca25a97f2d176c861ee4de8277400ec6e1dd829",
+      "docs/assets/plates/azure-jobs.svg": "9be1077be46896076ee413800f5938467ff55e1e140056a540ac6588ef39f0e6",
+      "docs/assets/plates/azure-jobs.thumb.png": "61f511e93bd6f72bbc1e6ad317992bd9a6671ae2e7e79b102da17a2f4a69d68d"
+    },
+    "connectors": 6
+  },
+  {
+    "source": "docs/assets/plates/azure-private-deployment.isotopo.json.txt",
+    "source_sha256": "76e22f08bf682779e4c5c32c1fce92782fbb3e68e1b45663cd1565c7def9a422",
+    "files_sha256": {
+      "docs/assets/plates/azure-private-deployment.png": "df12c1b80a2be6c0d9794f4e5f32b4b10d993d5b3d343be3ffca99224a7d4b18",
+      "docs/assets/plates/azure-private-deployment.svg": "ba0b2796f1e7485729dbbf8b6514e8a6c298a4b17a9588608742655cf3240689"
+    },
+    "connectors": 3
+  },
+  {
+    "source": "docs/assets/plates/azure-private-runtime.isotopo.json.txt",
+    "source_sha256": "3197f7972fbf9e4a5e63d6c21adf98ff17f978b528cd8466786423d13f6369ff",
+    "files_sha256": {
+      "docs/assets/plates/azure-private-runtime.png": "6ead431ae2a3186d935297579a47d757099410d7555f3134009cefee3e88cc09",
+      "docs/assets/plates/azure-private-runtime.svg": "578cbb20ae3ab0053bf983aba8a852316b4e914983dabd4e4f60d5560c4b0c69"
+    },
+    "connectors": 5
+  },
+  {
+    "source": "docs/assets/plates/azure-reads.isotopo.json.txt",
+    "source_sha256": "f55e1533fa2dace4b3f9c312e9bea7675740eb6d4b3c684ee038be7122e739d3",
+    "files_sha256": {
+      "docs/assets/plates/azure-reads.png": "6d50a843fabc159847954503ac16cbdfe190da96ea5e91e6fb734469925eacb3",
+      "docs/assets/plates/azure-reads.svg": "64704a9e52410b3a68cecf38042041759275da22f698f2209a79c7537ff8029f"
+    },
+    "connectors": 4
+  },
+  {
+    "source": "docs/assets/plates/azure-recovery.isotopo.json.txt",
+    "source_sha256": "19f660aee610ac2f3c9ebeea9aa3eb67d039f3e598895881f7dbc7e39879f777",
+    "files_sha256": {
+      "docs/assets/plates/azure-recovery.png": "213ef0f80360d45ea5508862b340f41e7ec2ed3be7abc8af54b714650651557b",
+      "docs/assets/plates/azure-recovery.svg": "b5d6759204217ca427fc56be6785b6ce01d861dd18fd8e22044da7ff883846ac"
+    },
+    "connectors": 5
+  },
+  {
+    "source": "docs/assets/plates/azure-web.isotopo.json.txt",
+    "source_sha256": "4d1e77690fd0fc3ed75c1952582e607d37d5b72cd2345c8696319aad38b66d99",
+    "files_sha256": {
+      "docs/assets/plates/azure-web.png": "7b8b496e9f6711c85aa47a4466ccaf93e4ee69a7844dc4a92efd70f94e186215",
+      "docs/assets/plates/azure-web.svg": "4d4a2599c4ab9c8d9f9650911adfae73404db6dc8e9d2e0aae69a2b2c6b3d51a"
+    },
+    "connectors": 9
+  },
+  {
+    "source": "docs/assets/plates/clickhouse.isotopo.json.txt",
+    "source_sha256": "59652d5691ec04e9f383327b00e27468637425d53161e01148ff8efaa4945466",
+    "files_sha256": {
+      "docs/assets/plates/clickhouse.png": "d291cc18daf24bcad7aafa020410b069c6f28e42ac34f3abd4d5896c4f1d1e23",
+      "docs/assets/plates/clickhouse.svg": "63545b7e2faca6eebdd58dafeca873f631dfef5401162205199a084d429aa07b",
+      "docs/assets/plates/clickhouse.thumb.png": "f363d6f2e22701079333e71d3d5739730b077323b93fd54ad90edec2d0d6285d"
+    },
+    "connectors": 5
+  },
+  {
+    "source": "docs/assets/plates/data-pipeline.isotopo.json.txt",
+    "source_sha256": "e1b627e191cb3012fcafe03fc732d784177468165ed280e81c68cce91c8b7af7",
+    "files_sha256": {
+      "docs/assets/plates/data-pipeline.png": "b48ef0047c765d1b27fb63494e768e63697e87e4da440a2d9ad900799eb64f9b",
+      "docs/assets/plates/data-pipeline.svg": "739b26ea743160041178f4fadca08fb840c449d6338031b0bdca998aba1e3f14"
+    },
+    "connectors": 6
+  },
+  {
+    "source": "docs/assets/plates/databricks.isotopo.json.txt",
+    "source_sha256": "e5e006453867778e16734234573206c3daeb741328213cf3a4e9a816468f4022",
+    "files_sha256": {
+      "docs/assets/plates/databricks.png": "58f6ddd5ec69df58157f2d4b5f2e0efdca77c703d75fd916486cb16e61f78349",
+      "docs/assets/plates/databricks.svg": "15e5426d2c299891e0df9fc8962452be2412718a5c375b1a8a48231676281fbd",
+      "docs/assets/plates/databricks.thumb.png": "44b9a39579c4da1e7960120b334ee2cf569ecd2c0c4df8e8c47f4bf01f07ba36"
+    },
+    "connectors": 3
+  },
+  {
+    "source": "docs/assets/plates/duckdb.isotopo.json.txt",
+    "source_sha256": "6b4caf19974634fa55adff158102a699467788723bc344012cce46c4cde6617b",
+    "files_sha256": {
+      "docs/assets/plates/duckdb.png": "b1894230a8c36a1cf4fd8c8a9cc5add709804ebd63678e1eca2ea94e2a3b6cdc",
+      "docs/assets/plates/duckdb.svg": "e9c7eba9978e9603e0375987287a137c3a5c9df6e8f28b5fc1e232ada376811d",
+      "docs/assets/plates/duckdb.thumb.png": "e7a30c089a22af0153b0ee2a78c79ac9ae21565cecefac235a0e47f00b4a28ff"
+    },
+    "connectors": 5
+  },
+  {
+    "source": "docs/assets/plates/duckdb-local.isotopo.json.txt",
+    "source_sha256": "d34969e45712d48af26d58aefcbc07e8a7d80e80967aa4f3c15ca1d2e2f851a5",
+    "files_sha256": {
+      "docs/assets/plates/duckdb-local.png": "0b8d6192322a7bb65357c56ba96ad65fd6d92b801097a4f6e4912dd6a415d32a",
+      "docs/assets/plates/duckdb-local.svg": "44bfa0de9b4b17146b768a1aae0aa21493ca2da8d78c781a2815056a6a827404"
+    },
+    "connectors": 3
+  },
+  {
+    "source": "docs/assets/plates/gcp-container.isotopo.json.txt",
+    "source_sha256": "406069a0bd97ded94cc6a90419c9122efc974413517f7e9d10e768327c73a4e6",
+    "files_sha256": {
+      "docs/assets/plates/gcp-container.png": "2804369391fe42f4ddb607ecdd2094ed208bf8d1f3b075b9f221f097b1e812d2",
+      "docs/assets/plates/gcp-container.svg": "4a0dfdc494c26a6afce7f84a659564b7b6fee6beb121045d99b9673ffd5fb579"
+    },
+    "connectors": 3
+  },
+  {
+    "source": "docs/assets/plates/gcp-pipeline.isotopo.json.txt",
+    "source_sha256": "32b8fc359113f14fb39b96c4a514b67d37544a091c02d3be00c3901cd2e0d74b",
+    "files_sha256": {
+      "docs/assets/plates/gcp-pipeline.png": "b3bea03e6ae4c4dae809a3afb95f25e8d921c8bd1382b58930e8776b92ff772a",
+      "docs/assets/plates/gcp-pipeline.svg": "be046e52116b7f9c363a4cf8387e96fb770cf62091bb5efd2b0e3b5d1866a1ed"
+    },
+    "connectors": 4
+  },
+  {
+    "source": "docs/assets/plates/gcp-regions.isotopo.json.txt",
+    "source_sha256": "32a75fa3b6adbcc8cbe8a80332ba1e2e4956717a8d958902e9377d24d33901be",
+    "files_sha256": {
+      "docs/assets/plates/gcp-regions.png": "219317f392f9fdc37518ae33a86a504bf56533a57a43ce74bb0edc6fb87c5c06",
+      "docs/assets/plates/gcp-regions.svg": "7e863be0169a08e63fa4a83866578da1ce86f2269056145a0885475e61f12756"
+    },
+    "connectors": 4
+  },
+  {
+    "source": "docs/assets/plates/gcp-sensors.isotopo.json.txt",
+    "source_sha256": "56a243a65d3bdb9a84227805a3db0db345cdb1fb3d360dd51bbe4e51a37eca33",
+    "files_sha256": {
+      "docs/assets/plates/gcp-sensors.png": "32dc10aa11d1925afb6847bd194fa368968abb703bba4d8c4dd789d6037efb4d",
+      "docs/assets/plates/gcp-sensors.svg": "9a9c3e91a144afa14036ca8899ed06d0c32dd66172b12b5370e535f64e5719a7",
+      "docs/assets/plates/gcp-sensors.thumb.png": "e934c6cf55b3432f5b5e6cc00b2c9c5929f36150877e0dcc1fc7f2660427a7fe"
+    },
+    "connectors": 6
+  },
+  {
+    "source": "docs/assets/plates/home-lab.isotopo.json.txt",
+    "source_sha256": "e2a24cf40257be99325e9c8b84569dd6e1819f82a7ca8c7575d0ad725de28990",
+    "files_sha256": {
+      "docs/assets/plates/home-lab.png": "f1c1bd36900fd011be2c9a90fafe4c90854acbd4331e4f3916fe92c57c65483c",
+      "docs/assets/plates/home-lab.svg": "454b1257612614487ad048946498f693b649acb5de2860257ea0fed4c6feee2c"
+    },
+    "connectors": 5
+  },
+  {
+    "source": "docs/assets/plates/hybrid-tunnel.isotopo.json.txt",
+    "source_sha256": "711cd33bb0ddab269e36727d6a6b24cf5f2b434473dcc6ce53962633bd0cc6f4",
+    "files_sha256": {
+      "docs/assets/plates/hybrid-tunnel.png": "2ad99e6ad3b4c1f0143abcd068d363fac0a32cffaff01ac378d111d7afb47edb",
+      "docs/assets/plates/hybrid-tunnel.svg": "78a34d715855bdad823d288a1084899740d294688cccfc66b7682813685d1a55"
+    },
+    "connectors": 5
+  },
+  {
+    "source": "docs/assets/plates/kubernetes-ownership.isotopo.json.txt",
+    "source_sha256": "812fbf5df36ef513637ced88c007e4e51a287c69aa048b31cc350a942a6ca073",
+    "files_sha256": {
+      "docs/assets/plates/kubernetes-ownership.png": "fe9b85dd71b3e460fa838929aa2dc4d3d1ab15da59509ff575364f8320f3c412",
+      "docs/assets/plates/kubernetes-ownership.svg": "bdaf1c881dd8aedcf1a378c047162ac54581cc12d63480d061c65c19f10b8fb7"
+    },
+    "connectors": 3
+  },
+  {
+    "source": "docs/assets/plates/kubernetes-request.isotopo.json.txt",
+    "source_sha256": "e4e19aeafcfae6e7cf9c45b3a5c7c2b1f44162efcbce0c24c94ed8279511b90b",
+    "files_sha256": {
+      "docs/assets/plates/kubernetes-request.png": "15b74c1196042545890ccfd7da8de47cc8ff937f63b2e9975bd2846eb48b586a",
+      "docs/assets/plates/kubernetes-request.svg": "004b70dbc0eb3700838554e3758c19adf47f6d5fb62b1974deced6b0781ce534",
+      "docs/assets/plates/kubernetes-request.thumb.png": "7b9d99153457a201247a52c0e3f47fba38743b3bb4df3892074bdf2280dcb3ca"
+    },
+    "connectors": 3
+  },
+  {
+    "source": "docs/assets/plates/lakehouse.isotopo.json.txt",
+    "source_sha256": "6bbaa24d5f62e901c3b46cff2799021af884febe1df0754dee9c406c82db5989",
+    "files_sha256": {
+      "docs/assets/plates/lakehouse.png": "921961e1f187aab2fcb55f767d835a73a99e72df6ecb534d786d2a69d1e58a72",
+      "docs/assets/plates/lakehouse.svg": "5c20c485ee27aea7b7de7180402fa5ca414695ed55846ef33ba34eeaf7faf6fd"
+    },
+    "connectors": 5
+  },
+  {
+    "source": "docs/assets/plates/langchain.isotopo.json.txt",
+    "source_sha256": "080f3c55dd5e065c71878ffb5c70ce6ea513daebe6c1a9793333920520608ff1",
+    "files_sha256": {
+      "docs/assets/plates/langchain.png": "728df21fe221800600c73fc36c0520a1b01b1dbc5e939f6e43a1966817e67918",
+      "docs/assets/plates/langchain.svg": "b4e01cc8266d1d13b40b7a2fc284b18ea439b905e81dc36a3f54ba4066104072",
+      "docs/assets/plates/langchain.thumb.png": "9e34aade479bcfadcbf9423d1f9240926dd6223faefc71bf732a152dc70276aa"
+    },
+    "connectors": 5
+  },
+  {
+    "source": "docs/assets/plates/rag.isotopo.json.txt",
+    "source_sha256": "98e9044ddabb120a9b5343e97726a99819d4095763c63afa659f68e56a46b9f9",
+    "files_sha256": {
+      "docs/assets/plates/rag.png": "e8e362b0887112d92cdfb85a844e9568eee2dd2cf52ab64ecc83972df9bd6cd1",
+      "docs/assets/plates/rag.svg": "caf3e94664135e05f7d52c9140817f9b636e104ccef06f52f348af297592c2e6"
+    },
+    "connectors": 6
+  },
+  {
+    "source": "docs/assets/plates/report-generation.isotopo.json.txt",
+    "source_sha256": "10869a80e6edefc4499525ea1e37ad6699a8174f0d490ed03c8549ac21fce1d3",
+    "files_sha256": {
+      "docs/assets/plates/report-generation.png": "47aebc4bca71f73c626cf7d6dad02539fb37551603be2596b70293de7f707927",
+      "docs/assets/plates/report-generation.svg": "3561894d5d5cd896724e1c7d8948474afeb95386e7b68ca3032021e8dfa881cd"
+    },
+    "connectors": 4
+  },
+  {
+    "source": "docs/assets/plates/service-with-cache.isotopo.json.txt",
+    "source_sha256": "05ccdf1bf005a6b024f6ee0da97b0479d0e05d111447830d76f20560e9a2aaa6",
+    "files_sha256": {
+      "docs/assets/plates/service-with-cache.png": "9ee0c30eb79e5816453b2aab93b8391da496dcd9ed1e9a860a19f40106ce6574",
+      "docs/assets/plates/service-with-cache.svg": "42d49e7e50e012f292c3f1499bbeb16dae5113dfc612315e586d7a19d35c4e89"
+    },
+    "connectors": 3
+  },
+  {
+    "source": "docs/assets/plates/snowflake.isotopo.json.txt",
+    "source_sha256": "1992b14262f3b211b62681d9e652c310d1811614e407c6a43298b600d6e40105",
+    "files_sha256": {
+      "docs/assets/plates/snowflake.png": "234d92ec928d72da8d9d276a14c8fbe356902bd008472e3f50768b01da5fbbdb",
+      "docs/assets/plates/snowflake.svg": "0abb8c013084165a1bc056d7754dcc15a98da56e97fb3c126a4b3b6ca4f28e71",
+      "docs/assets/plates/snowflake.thumb.png": "8ddb49c231d6fa65fa5ccd094dfbc094313aaa9641e9ead8ce61a7db55fd746d"
+    },
+    "connectors": 4
+  },
+  {
+    "source": "docs/assets/plates/snowflake-schema.isotopo.json.txt",
+    "source_sha256": "ecd04374d85c1d59d083515ecf7ecbf45dbb69417073ad7bded38b157fb772eb",
+    "files_sha256": {
+      "docs/assets/plates/snowflake-schema.png": "1afadb45198fa903a0426862e8e1340a3b156754442d6c90cca5f49eff17f202",
+      "docs/assets/plates/snowflake-schema.svg": "798282ed5c913530929324225d9aef3396beec3ee1efa8e25e928f6990a16040"
+    },
+    "connectors": 7
+  },
+  {
+    "source": "docs/assets/plates/star-schema.isotopo.json.txt",
+    "source_sha256": "3f8c9679ed9e93f57bbe59dffbd3ba5d506886aecb189ea7afa8cb2bd66abe2f",
+    "files_sha256": {
+      "docs/assets/plates/star-schema.png": "3eb654015a4072d790b0795531cbd9f9633d8b7e258eb6e8a03943393fef282a",
+      "docs/assets/plates/star-schema.svg": "ae26326f2de9ccc0006cefbad68cc8ac9fda221ca4ff907e0db0d34cc9e0bbe5"
+    },
+    "connectors": 4
+  },
+  {
+    "source": "docs/assets/plates/dispatch.isotopo.json.txt",
+    "source_sha256": "27e2f82ec2af09f9ff20c7f10dbe74db111e4781aeef1771be3fcdd7cf72e8b4",
+    "files_sha256": {
+      "docs/assets/plates/dispatch.svg": "b4713242ce20ad69e22e19c24dec501fb6bab0b95b78dc29c23d8bae24d56e03",
+      "docs/assets/plates/dispatch.thumb.png": "7fd966626d4f395704564d0b13a4c43f9add3a4bb1d815c39fc8a7b1091d0c86"
+    },
+    "connectors": 6
+  },
+  {
+    "source": "docs/assets/plates/direct.isotopo.json.txt",
+    "source_sha256": "a692227aa9d7f541913456b882b9f4c24e37f66acd7ab53b255e17ba989b8beb",
+    "files_sha256": {
+      "docs/assets/plates/direct.svg": "6ab90716f216df4cf52e196879c1539b8cee2dbc8b43c6627380007b298e85e5"
+    },
+    "connectors": 5
   }
 ]

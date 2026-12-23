@@ -16,6 +16,31 @@ def canvas_color(svg):
   raise ValueError(f'{svg}: expected a solid canvas for the gallery')
  return color.lower()
 
+def exhibition():
+ plates=json.loads((HERE/'plates.json').read_text())
+ groups=['All','AWS','Azure','Google Cloud','Data','AI','Infrastructure']
+ if len(set(p['id'] for p in plates))!=len(plates):
+  raise ValueError('duplicate plate')
+ options=''.join(f'<option value="{k}">{k}</option>' for k in groups)
+ rows=[]
+ for i,p in enumerate(plates):
+  prefix='/assets/plates/'+p['id']
+  name=html.escape(p['title'])
+  if p['group'] not in groups[1:]:
+   raise ValueError(p['id'])
+  paper=canvas_color(ROOT/('docs'+prefix+'.svg'))
+  for suffix in ('.png','.isotopo.json.txt'):
+   assert (ROOT/('docs'+prefix+suffix)).is_file(),prefix
+  rows.append(f'''<div className="iso-print" data-category="{p['group']}">
+<a className="iso-case-art" href="{prefix}.svg" style={{{{ background: "{paper}" }}}}><img src="{prefix}.png" alt="{html.escape(p['alt'],quote=True)}" loading="{'eager' if i<3 else 'lazy'}" /></a>
+<div className="iso-print-caption"><h3><a href="{prefix}.svg">{name} ↗</a></h3><a href="{prefix}.isotopo.json.txt" download="{p['id']}.isotopo.json">Project ↓</a></div>
+</div>''')
+ return f'''<div className="iso-collection-intro"><h1>Architecture gallery</h1><a href="#walkthroughs">Guided examples ↓</a></div>
+<div className="iso-filters"><label>Category <select>{options}</select></label><span aria-live="polite">{len(rows)} projects</span></div>
+<div className="iso-print-grid">{"".join(rows)}</div>
+<div className="iso-collection-intro" id="walkthroughs"><h2>Guided examples</h2><a href="/guides/start-from-gallery">Use a template ↗</a></div>'''
+
+
 def generate():
  cases=json.loads((HERE/'catalog.json').read_text())
  assert cases and len({c['id'] for c in cases})==len(cases)
@@ -69,7 +94,7 @@ mode: "custom"
 ---
 
 <div className="iso-gallery" data-home-path="/gallery">
-<div className="iso-collection-intro"><h1>Architecture gallery</h1><a href="/guides/start-from-gallery">Use a template ↗</a></div>
+'''+exhibition()+'''
 <div role="navigation" className="iso-collection-nav" aria-label="Browse architecture cases"><a href="#cloud">Cloud</a><a href="#applications">Applications</a><a href="#data">AI &amp; data</a><a href="/guides/cloud-services">Cloud projects ↗</a></div>
 <div className="iso-spotlights" aria-label="Featured architecture examples">
 '''

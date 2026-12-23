@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "format": "yaml",
+  "source": "canvas:\n  background: '#FCF6E8'\n  aspectRatio: -1\n  padding: 56\n  iconMode: face\n  projection: iso\ntheme:\n  text:\n    family: Source Sans Pro\n    size: 35\n    weight: '600'\n    color: '#221C25'\nnodes:\n  scene:\n    shape: composite\n    parts:\n    - id: iot\n      label: IoT / VLAN 30\n      shape: group\n      geom:\n        h: 14\n      offset:\n        wx: 0\n        wy: 0\n      style:\n        palette:\n          top: '#FFDE62'\n          left: '#DC8B22'\n          right: '#F9BF3B'\n        stroke:\n          color: '#221C25'\n          width: 4\n        text:\n          family: Source Sans Pro\n          size: 35\n          color: '#221C25'\n          orient: iso\n          weight: '700'\n        effects:\n          cornerRadius: 6\n          faceSplit: true\n      parts:\n      - id: sensor\n        label: Sensor\n        icon: iso://glyph/gauge/29213A\n        shape: rectangle\n        geom:\n          w: 237\n          d: 204\n          h: 52\n        offset:\n          wx: 77\n          wy: 106\n          wz: 16\n        style:\n          palette:\n            top: '#FFFCEF'\n            left: '#C9BBAC'\n            right: '#E1DBCF'\n          stroke:\n            color: '#221C25'\n            width: 4\n          text:\n            family: Source Sans Pro\n            size: 35\n            color: '#221C25'\n            orient: iso\n            weight: '700'\n          effects:\n            cornerRadius: 6\n            faceSplit: true\n      - id: camera\n        label: Camera\n        icon: iso://glyph/browser/29213A\n        shape: rectangle\n        geom:\n          w: 237\n          d: 204\n          h: 52\n        offset:\n          wx: 77\n          wy: 511\n          wz: 16\n        style:\n          palette:\n            top: '#FFFCEF'\n            left: '#C9BBAC'\n            right: '#E1DBCF'\n          stroke:\n            color: '#221C25'\n            width: 4\n          text:\n            family: Source Sans Pro\n            size: 35\n            color: '#221C25'\n            orient: iso\n            weight: '700'\n          effects:\n            cornerRadius: 6\n            faceSplit: true\n    - id: services\n      label: Lab / VLAN 10\n      shape: group\n      geom:\n        h: 14\n      offset:\n        wx: 582\n        wy: 0\n      style:\n        palette:\n          top: '#ABC8FF'\n          left: '#5276CB'\n          right: '#87A7EF'\n        stroke:\n          color: '#221C25'\n          width: 4\n        text:\n          family: Source Sans Pro\n          size: 35\n          color: '#221C25'\n          orient: iso\n          weight: '700'\n        effects:\n          cornerRadius: 6\n          faceSplit: true\n      parts:\n      - id: broker\n        label: MQTT\n        icon: iso://glyph/stream/29213A\n        shape: rectangle\n        geom:\n          w: 237\n          d: 204\n          h: 52\n        offset:\n          wx: 69\n          wy: 106\n          wz: 16\n        style:\n          palette:\n            top: '#FFFCEF'\n            left: '#C9BBAC'\n            right: '#E1DBCF'\n          stroke:\n            color: '#221C25'\n            width: 4\n          text:\n            family: Source Sans Pro\n            size: 35\n            color: '#221C25'\n            orient: iso\n            weight: '700'\n          effects:\n            cornerRadius: 6\n            faceSplit: true\n      - id: recorder\n        label: Recorder\n        icon: iso://glyph/database/29213A\n        shape: rectangle\n        geom:\n          w: 237\n          d: 204\n          h: 52\n        offset:\n          wx: 69\n          wy: 511\n          wz: 16\n        style:\n          palette:\n            top: '#FFFCEF'\n            left: '#C9BBAC'\n            right: '#E1DBCF'\n          stroke:\n            color: '#221C25'\n            width: 4\n          text:\n            family: Source Sans Pro\n            size: 35\n            color: '#221C25'\n            orient: iso\n            weight: '700'\n          effects:\n            cornerRadius: 6\n            faceSplit: true\n    - id: ha\n      label: Home hub\n      icon: iso://glyph/gear/29213A\n      shape: rectangle\n      geom:\n        w: 237\n        d: 204\n        h: 52\n      offset:\n        wx: 1190\n        wy: 106\n        wz: 30\n      style:\n        palette:\n          top: '#FF9574'\n          left: '#DD5141'\n          right: '#FA674E'\n        stroke:\n          color: '#221C25'\n          width: 4\n        text:\n          family: Source Sans Pro\n          size: 35\n          color: '#221C25'\n          orient: iso\n          weight: '700'\n        effects:\n          cornerRadius: 6\n          faceSplit: true\n    - id: owner\n      label: Phone\n      icon: iso://glyph/mobile/29213A\n      shape: rectangle\n      geom:\n        w: 237\n        d: 204\n        h: 52\n      offset:\n        wx: 1190\n        wy: 511\n        wz: 30\n      style:\n        palette:\n          top: '#FF9574'\n          left: '#DD5141'\n          right: '#FA674E'\n        stroke:\n          color: '#221C25'\n          width: 4\n        text:\n          family: Source Sans Pro\n          size: 35\n          color: '#221C25'\n          orient: iso\n          weight: '700'\n        effects:\n          cornerRadius: 6\n          faceSplit: true\n    connectors:\n    - from: sensor.port-right\n      to: broker.port-left\n      routing: orthogonal2\n      arrow: triangle\n      stroke:\n        color: '#382744'\n        width: 5\n    - from: broker.port-right\n      to: ha.port-left\n      routing: orthogonal2\n      arrow: triangle\n      stroke:\n        color: '#382744'\n        width: 5\n    - from: recorder.port-left\n      to: camera.port-right\n      routing: orthogonal2\n      arrow: triangle\n      stroke:\n        color: '#382744'\n        width: 5\n    - from: owner.port-back\n      to: ha.port-front\n      routing: orthogonal2\n      arrow: triangle\n      stroke:\n        color: '#382744'\n        width: 5\n    - from: owner.port-left\n      to: recorder.port-right\n      routing: orthogonal2\n      arrow: triangle\n      stroke:\n        color: '#382744'\n        width: 5\n",
+  "layout_state": {
+    "presentation": "compact",
+    "purpose": "overview",
+    "display_width": 1280,
+    "version": 1,
+    "positions": {
+      "ha": {
+        "x": 1190,
+        "y": 106,
+        "z": 30,
+        "w": 237,
+        "d": 204,
+        "h": 52
+      },
+      "iot": {
+        "x": 37,
+        "y": 66,
+        "z": 0,
+        "w": 317,
+        "d": 703.6,
+        "h": 14
+      },
+      "iot/camera": {
+        "x": 40,
+        "y": 445,
+        "z": 16,
+        "w": 237,
+        "d": 204,
+        "h": 52
+      },
+      "iot/sensor": {
+        "x": 40,
+        "y": 40,
+        "z": 16,
+        "w": 237,
+        "d": 204,
+        "h": 52
+      },
+      "owner": {
+        "x": 1190,
+        "y": 511,
+        "z": 30,
+        "w": 237,
+        "d": 204,
+        "h": 52
+      },
+      "services": {
+        "x": 611,
+        "y": 66,
+        "z": 0,
+        "w": 317,
+        "d": 703.6,
+        "h": 14
+      },
+      "services/broker": {
+        "x": 40,
+        "y": 40,
+        "z": 16,
+        "w": 237,
+        "d": 204,
+        "h": 52
+      },
+      "services/recorder": {
+        "x": 40,
+        "y": 445,
+        "z": 16,
+        "w": 237,
+        "d": 204,
+        "h": 52
+      }
+    }
+  }
+}

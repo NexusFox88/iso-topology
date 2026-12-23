@@ -13,7 +13,17 @@ const cloudPaper = "#101B24"
 // Load each view independently. A presentation palette must never enter the
 // downloadable project or affect the other projection's layout.
 func (e Example) document() (*iso.Document, error) {
-	d, err := iso.LoadInput(context.Background(), strings.TrimPrefix(filepath.Ext(e.Source), "."), read(e.Source), iso.LayoutDagre)
+	format, data := strings.TrimPrefix(filepath.Ext(e.Source), "."), read(e.Source)
+	// Mintlify serves the portable project as text. Its embedded source is
+	// the single input for the gallery image, including offline icon assets.
+	if strings.HasSuffix(e.Source, ".isotopo.json.txt") {
+		project, err := iso.ParseDesignProject(data)
+		if err != nil {
+			return nil, err
+		}
+		format, data = project.Format, []byte(project.Source)
+	}
+	d, err := iso.LoadInput(context.Background(), format, data, iso.LayoutDagre)
 	if err != nil || !e.dark || d.Scene() == nil {
 		return d, err
 	}

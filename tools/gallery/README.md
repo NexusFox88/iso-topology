@@ -31,9 +31,15 @@ a concrete change, and request source plus layout-state project persistence.
 `docs/home-carousel.js` progressively enhances the existing homepage hero, reading
 slide images and destinations from the static collection in each language. Keep
 those sources useful without JavaScript. Set both localized image dimensions
-from the rendered SVG and use its canvas fill for the stage. Gallery cards take
-that color automatically in `build.py`. Run the image generator before building
-the gallery after changing a canvas.
+from the rendered SVG and keep the canvas color inside the artwork. The surrounding page
+keeps the same light or dark theme across all ten selections.
+
+The gallery lists the portable projects from `tools/gallery/plates.json`.
+The files under `docs/assets/plates/` end in `.isotopo.json.txt` for static
+hosting. The download restores the Studio extension. Render from the project's
+embedded source via `go run ./tools/gen-doc-images`, then run
+`python3 tools/gallery/build.py`. Exercise the filters and all project fetches
+with `tools/gallery/check_gallery.js` in the rendered gallery.
 
 ### Reviewing a named product
 
@@ -44,7 +50,7 @@ labels and copyable request meaningful when the artwork is viewed on its own.
 
 | Example | Visual reference | Meaning of the accent |
 | --- | --- | --- |
-| LangChain | [LangGraph](https://www.langchain.com/langgraph) | Ice blue marks the execution loop, with checkpoints in slate. |
+| LangChain | [LangGraph](https://www.langchain.com/langgraph) | Teal separates the execution loop from the review step. |
 | DuckDB | [DuckDB](https://duckdb.org/) | Yellow marks the in-process query engine and SQL. |
 | PostHog | [PostHog](https://posthog.com/) | Ink outlines separate capture, processing and storage. |
 | E2B | [E2B](https://e2b.dev/) | Orange encloses the sandbox. |
@@ -58,13 +64,19 @@ direction changes. Keep historical screenshots intact.
 
 ### Browser checks
 
-For browser acceptance, run `mint dev` from `docs/`, then evaluate
+Run `mint dev` from `docs/`. Evaluate `tools/gallery/check_autoplay.js`
+on fresh desktop and phone pages, with and without reduced motion. Keep the
+page visible and the cursor outside the stage for this timed check.
+
+Reload the page and evaluate
 `tools/gallery/check_home_carousel.js` in the rendered homepage. Run it for English
-and Chinese at desktop and phone widths. It checks every slide and its four links,
+and Chinese at desktop and phone widths. It checks each artwork and project link,
 constant artwork bounds, keyboard wraparound and isolation from Mintlify's stale
-React link handlers. Also click an Agent entry after switching slides and confirm
-the actual destination. Inspect both themes, exercise a real touch swipe, and
-check that slides stay still until Play is selected. Verify that hovering,
+React link handlers. Also download a project after switching slides and compare
+its bytes to the original. Inspect both themes, exercise a real touch swipe, and
+check automatic rotation every 2.5 seconds. Inspect the 420 ms crossfade with
+light and dark backgrounds. Manual selection stops rotation
+until Play is selected. Reduced motion starts paused. Verify that hovering,
 focusing controls, leaving the page and requesting reduced motion pause playback.
 
 The player must fit the initial viewport, including the site's navigation,
@@ -82,12 +94,11 @@ The homepage's installation/drawing request is independent of the carousel.
 agent to install, learn what the user wants to diagram, and save the SVG and
 editable project. Case-specific requests belong in the template guide.
 
-Keep the prompt below the player on phones and short screens. Browser acceptance
-checks that all 13 slides leave its text, copy feedback and manual-copy fallback
-unchanged, along with code-block semantics, installation visibility and clipboard
-parity. Keep the original wide artwork stage. On desktop, copying the request is
-the primary action; on mobile, Get started scrolls to it. Manual setup and the
-real queue-edit proof are secondary links, with that proof before the gallery.
+Keep the install prompt with the introduction on both desktop and mobile.
+Switching diagrams must preserve the request, copy feedback and clipboard fallback.
+The first example switches between the direct and queued projects. Check the
+download and full-size SVG after both edits. The diagram name opens a picker.
+Watch an edit starts the saved revision replay above the source inspector.
 
 Homepage content shares the navigation width and gutters, including tablet and
 wide desktop layouts. Actions use square corners. Browser acceptance compares

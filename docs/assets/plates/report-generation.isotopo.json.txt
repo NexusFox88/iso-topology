@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "format": "yaml",
+  "source": "canvas:\n  background: '#FFF5DC'\n  aspectRatio: -1\n  padding: 56\n  iconMode: face\n  projection: iso\ntheme:\n  text:\n    family: Source Sans Pro\n    size: 33\n    weight: '600'\n    color: '#222127'\nnodes:\n  scene:\n    shape: composite\n    parts:\n    - id: queue\n      label: Job queue\n      shape: rectangle\n      geom:\n        w: 268\n        d: 222\n        h: 45\n      offset:\n        wx: -755\n        wy: 0\n        wz: 0\n      style:\n        palette:\n          top: '#FFCB31'\n          left: '#DD812B'\n          right: '#F0A336'\n        stroke:\n          color: '#222127'\n          width: 4.5\n        text:\n          family: Source Sans Pro\n          size: 34\n          color: '#222127'\n          orient: iso\n          weight: '700'\n        effects:\n          cornerRadius: 5\n          faceSplit: true\n        faces:\n          left:\n            details:\n            - kind: inset\n              x: 0.06\n              y: 0.075\n              w: 0.88\n              h: 0.07666666666666667\n              fill: '#252328'\n            - kind: inset\n              x: 0.06\n              y: 0.355\n              w: 0.88\n              h: 0.07666666666666667\n              fill: '#252328'\n            - kind: inset\n              x: 0.06\n              y: 0.6349999999999999\n              w: 0.88\n              h: 0.07666666666666667\n              fill: '#252328'\n      icon: iso://glyph/queue/222127\n    - id: warehouse\n      label: Report data\n      shape: rectangle\n      geom:\n        w: 268\n        d: 222\n        h: 45\n      offset:\n        wx: 0\n        wy: -666\n        wz: 0\n      style:\n        palette:\n          top: '#97D7F6'\n          left: '#519EC7'\n          right: '#62BEE6'\n        stroke:\n          color: '#222127'\n          width: 4.5\n        text:\n          family: Source Sans Pro\n          size: 34\n          color: '#222127'\n          orient: iso\n          weight: '700'\n        effects:\n          cornerRadius: 5\n          faceSplit: true\n      icon: iso://glyph/database/222127\n    - id: worker\n      label: PDF builder\n      shape: hexprism\n      geom:\n        w: 268\n        d: 222\n        h: 75\n      offset:\n        wx: 0\n        wy: 0\n        wz: 0\n      style:\n        palette:\n          top: '#FF8264'\n          left: '#CB4431'\n          right: '#E65331'\n        stroke:\n          color: '#222127'\n          width: 4.5\n        text:\n          family: Source Sans Pro\n          size: 34\n          color: '#222127'\n          orient: iso\n          weight: '700'\n        effects:\n          cornerRadius: 5\n          faceSplit: true\n      icon: iso://glyph/cpu/222127\n    - id: files\n      label: Report files\n      shape: rectangle\n      geom:\n        w: 268\n        d: 222\n        h: 45\n      offset:\n        wx: 705\n        wy: 0\n        wz: 0\n      style:\n        palette:\n          top: '#F9F6EF'\n          left: '#D9CBA7'\n          right: '#EEDFB9'\n        stroke:\n          color: '#222127'\n          width: 4.5\n        text:\n          family: Source Sans Pro\n          size: 34\n          color: '#222127'\n          orient: iso\n          weight: '700'\n        effects:\n          cornerRadius: 5\n          faceSplit: true\n        faces:\n          left:\n            details:\n            - kind: inset\n              x: 0.06\n              y: 0.075\n              w: 0.88\n              h: 0.07666666666666667\n              fill: '#252328'\n            - kind: inset\n              x: 0.06\n              y: 0.355\n              w: 0.88\n              h: 0.07666666666666667\n              fill: '#252328'\n            - kind: inset\n              x: 0.06\n              y: 0.6349999999999999\n              w: 0.88\n              h: 0.07666666666666667\n              fill: '#252328'\n      icon: iso://glyph/doc/222127\n    - id: jobs\n      shape: rectangle\n      geom:\n        w: 321\n        d: 222\n        h: 45\n      offset:\n        wx: 0\n        wy: 711\n        wz: 0\n      style:\n        palette:\n          top: '#AEEDA0'\n          left: '#69AD77'\n          right: '#88D988'\n        stroke:\n          color: '#222127'\n          width: 4.5\n        text:\n          family: Source Sans Pro\n          size: 34\n          color: '#222127'\n          orient: iso\n          weight: '700'\n        effects:\n          cornerRadius: 5\n          faceSplit: true\n      content:\n        layout: panel\n        header: Job records\n        rows:\n        - job_id   status\n        - rpt_42   ready\n    connectors:\n    - from: queue\n      to: worker\n      arrow: triangle\n      routing: orthogonal\n      stroke:\n        width: 5\n        color: '#222127'\n      label: lease job\n      labelFontFamily: Source Sans Pro\n      labelFontSize: 30\n      labelFontWeight: '600'\n      labelColor: '#222127'\n      labelBg: '#FFF5DC'\n    - from: warehouse\n      to: worker\n      arrow: triangle\n      routing: orthogonal\n      stroke:\n        width: 5\n        color: '#222127'\n      label: snapshot rows\n      labelFontFamily: Source Sans Pro\n      labelFontSize: 30\n      labelFontWeight: '600'\n      labelColor: '#222127'\n      labelBg: '#FFF5DC'\n    - from: worker\n      to: files\n      arrow: triangle\n      routing: orthogonal\n      stroke:\n        width: 5\n        color: '#222127'\n      label: 1  store PDF\n      labelFontFamily: Source Sans Pro\n      labelFontSize: 30\n      labelFontWeight: '600'\n      labelColor: '#222127'\n      labelBg: '#FFF5DC'\n    - from: worker\n      to: jobs\n      arrow: triangle\n      routing: orthogonal\n      stroke:\n        width: 5\n        color: '#222127'\n      label: 2  mark ready\n      labelFontFamily: Source Sans Pro\n      labelFontSize: 30\n      labelFontWeight: '600'\n      labelColor: '#222127'\n      labelBg: '#FFF5DC'\n",
+  "layout_state": {
+    "presentation": "compact",
+    "purpose": "overview",
+    "display_width": 1280,
+    "version": 1,
+    "positions": {
+      "files": {
+        "x": 705,
+        "y": 0,
+        "z": 0,
+        "w": 268,
+        "d": 222,
+        "h": 45
+      },
+      "jobs": {
+        "x": 0,
+        "y": 711,
+        "z": 0,
+        "w": 321,
+        "d": 222,
+        "h": 45
+      },
+      "queue": {
+        "x": -755,
+        "y": 0,
+        "z": 0,
+        "w": 268,
+        "d": 222,
+        "h": 45
+      },
+      "warehouse": {
+        "x": 0,
+        "y": -666,
+        "z": 0,
+        "w": 268,
+        "d": 222,
+        "h": 45
+      },
+      "worker": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 268,
+        "d": 222,
+        "h": 75
+      }
+    }
+  }
+}

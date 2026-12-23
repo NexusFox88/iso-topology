@@ -1,0 +1,213 @@
+{
+  "version": 1,
+  "format": "yaml",
+  "source": "canvas:\n  background: '#040A14'\n  aspectRatio: -1\n  padding: 56\n  iconMode: face\n  projection: iso\ntheme:\n  text:\n    family: Source Sans Pro\n    size: 44\n    weight: '600'\n    color: '#CBE8FF'\nnodes:\n  scene:\n    shape: composite\n    parts:\n    - id: runtime\n      label: LangGraph\n      shape: group\n      geom:\n        h: 28\n        w: 759\n        d: 443\n      offset:\n        wx: -116\n        wy: -116\n      style:\n        palette:\n          top: '#0C416E'\n          left: '#052846'\n          right: '#072F54'\n        stroke:\n          color: '#6BC4FF'\n          width: 2\n        text:\n          family: Source Sans Pro\n          size: 51\n          color: '#DDF3FF'\n          orient: iso\n          weight: '700'\n        effects:\n          cornerRadius: 17\n          faceSplit: true\n      parts:\n      - id: agent\n        label: Agent\n        shape: rectangle\n        geom:\n          w: 292\n          d: 233\n          h: 48\n        offset:\n          wx: 116\n          wy: 116\n          wz: 30\n        style:\n          palette:\n            top: '#A1DCFF'\n            left: '#247AB5'\n            right: '#53ABEA'\n          stroke:\n            color: '#B4E5FF'\n            width: 1.5\n          text:\n            family: Source Sans Pro\n            size: 51\n            color: '#041323'\n            orient: iso\n            weight: '700'\n          effects:\n            cornerRadius: 11\n            faceSplit: true\n          faces:\n            left:\n              details:\n              - kind: inset\n                x: 0.06\n                y: 0.075\n                w: 0.88\n                h: 0.0575\n                fill: '#082A43'\n              - kind: inset\n                x: 0.06\n                y: 0.285\n                w: 0.88\n                h: 0.0575\n                fill: '#082A43'\n              - kind: inset\n                x: 0.06\n                y: 0.495\n                w: 0.88\n                h: 0.0575\n                fill: '#082A43'\n              - kind: inset\n                x: 0.06\n                y: 0.705\n                w: 0.88\n                h: 0.0575\n                fill: '#082A43'\n        icon: iso://si/langchain/072541\n      - id: memory\n        label: State\n        shape: rectangle\n        geom:\n          w: 292\n          d: 233\n          h: 48\n        offset:\n          wx: 428\n          wy: 116\n          wz: 30\n        style:\n          palette:\n            top: '#A1DCFF'\n            left: '#247AB5'\n            right: '#53ABEA'\n          stroke:\n            color: '#B4E5FF'\n            width: 1.5\n          text:\n            family: Source Sans Pro\n            size: 51\n            color: '#041323'\n            orient: iso\n            weight: '700'\n          effects:\n            cornerRadius: 11\n            faceSplit: true\n          faces:\n            left:\n              details:\n              - kind: inset\n                x: 0.06\n                y: 0.075\n                w: 0.88\n                h: 0.0575\n                fill: '#082A43'\n              - kind: inset\n                x: 0.06\n                y: 0.285\n                w: 0.88\n                h: 0.0575\n                fill: '#082A43'\n              - kind: inset\n                x: 0.06\n                y: 0.495\n                w: 0.88\n                h: 0.0575\n                fill: '#082A43'\n              - kind: inset\n                x: 0.06\n                y: 0.705\n                w: 0.88\n                h: 0.0575\n                fill: '#082A43'\n        icon: iso://glyph/database/072541\n    - id: client\n      label: Client\n      shape: group\n      geom:\n        h: 17\n        w: 737\n        d: 421\n      offset:\n        wx: -1072\n        wy: -94\n      style:\n        palette:\n          top: '#091B31'\n          left: '#061120'\n          right: '#071528'\n        stroke:\n          color: '#245279'\n          width: 2\n        text:\n          family: Source Sans Pro\n          size: 51\n          color: '#9DD6FF'\n          orient: iso\n          weight: '700'\n        effects:\n          cornerRadius: 14\n          faceSplit: true\n      parts:\n      - id: chatui\n        label: Chat UI\n        shape: rectangle\n        geom:\n          w: 292\n          d: 233\n          h: 24\n        offset:\n          wx: 94\n          wy: 94\n          wz: 19\n        style:\n          palette:\n            top: '#102842'\n            left: '#0B1E34'\n            right: '#0B233F'\n          stroke:\n            color: '#33658D'\n            width: 2\n          text:\n            family: Source Sans Pro\n            size: 51\n            color: '#D9EDFF'\n            orient: iso\n            weight: '600'\n          effects:\n            cornerRadius: 13\n            faceSplit: true\n          faces:\n            right:\n              fill:\n                kind: linearGradient\n                angle: 145\n                stops:\n                - offset: 0\n                  color: '#164677'\n                - offset: 1\n                  color: '#0C2137'\n        icon: iso://glyph/chat/7AC7FF\n      - id: api\n        label: FastAPI\n        shape: rectangle\n        geom:\n          w: 292\n          d: 233\n          h: 24\n        offset:\n          wx: 406\n          wy: 94\n          wz: 19\n        style:\n          palette:\n            top: '#102842'\n            left: '#0B1E34'\n            right: '#0B233F'\n          stroke:\n            color: '#33658D'\n            width: 2\n          text:\n            family: Source Sans Pro\n            size: 51\n            color: '#D9EDFF'\n            orient: iso\n            weight: '600'\n          effects:\n            cornerRadius: 13\n            faceSplit: true\n          faces:\n            right:\n              fill:\n                kind: linearGradient\n                angle: 145\n                stops:\n                - offset: 0\n                  color: '#164677'\n                - offset: 1\n                  color: '#0C2137'\n        icon: iso://si/fastapi/7AC7FF\n    - id: models\n      label: Models\n      shape: group\n      geom:\n        h: 17\n        w: 737\n        d: 763\n      offset:\n        wx: -269\n        wy: -964\n      style:\n        palette:\n          top: '#091B31'\n          left: '#061120'\n          right: '#071528'\n        stroke:\n          color: '#245279'\n          width: 2\n        text:\n          family: Source Sans Pro\n          size: 51\n          color: '#9DD6FF'\n          orient: iso\n          weight: '700'\n        effects:\n          cornerRadius: 14\n          faceSplit: true\n      parts:\n      - id: openai\n        label: OpenAI\n        shape: rectangle\n        geom:\n          w: 292\n          d: 233\n          h: 24\n        offset:\n          wx: 94\n          wy: 94\n          wz: 19\n        style:\n          palette:\n            top: '#102842'\n            left: '#0B1E34'\n            right: '#0B233F'\n          stroke:\n            color: '#33658D'\n            width: 2\n          text:\n            family: Source Sans Pro\n            size: 51\n            color: '#D9EDFF'\n            orient: iso\n            weight: '600'\n          effects:\n            cornerRadius: 13\n            faceSplit: true\n          faces:\n            right:\n              fill:\n                kind: linearGradient\n                angle: 145\n                stops:\n                - offset: 0\n                  color: '#164677'\n                - offset: 1\n                  color: '#0C2137'\n        icon: iso://si/openai/7AC7FF\n      - id: claude\n        label: Anthropic\n        shape: rectangle\n        geom:\n          w: 292\n          d: 233\n          h: 24\n        offset:\n          wx: 406\n          wy: 94\n          wz: 19\n        style:\n          palette:\n            top: '#102842'\n            left: '#0B1E34'\n            right: '#0B233F'\n          stroke:\n            color: '#33658D'\n            width: 2\n          text:\n            family: Source Sans Pro\n            size: 51\n            color: '#D9EDFF'\n            orient: iso\n            weight: '600'\n          effects:\n            cornerRadius: 13\n            faceSplit: true\n          faces:\n            right:\n              fill:\n                kind: linearGradient\n                angle: 145\n                stops:\n                - offset: 0\n                  color: '#164677'\n                - offset: 1\n                  color: '#0C2137'\n        icon: iso://si/anthropic/7AC7FF\n      - id: ollama\n        label: Ollama\n        shape: rectangle\n        geom:\n          w: 292\n          d: 320\n          h: 24\n        offset:\n          wx: 94\n          wy: 349\n          wz: 19\n        style:\n          palette:\n            top: '#102842'\n            left: '#0B1E34'\n            right: '#0B233F'\n          stroke:\n            color: '#33658D'\n            width: 2\n          text:\n            family: Source Sans Pro\n            size: 51\n            color: '#D9EDFF'\n            orient: iso\n            weight: '600'\n          effects:\n            cornerRadius: 13\n            faceSplit: true\n          faces:\n            right:\n              fill:\n                kind: linearGradient\n                angle: 145\n                stops:\n                - offset: 0\n                  color: '#164677'\n                - offset: 1\n                  color: '#0C2137'\n        icon: iso://si/ollama/7AC7FF\n      - id: hf\n        label: 'Hugging\n\n          Face'\n        shape: rectangle\n        geom:\n          w: 292\n          d: 320\n          h: 24\n        offset:\n          wx: 406\n          wy: 349\n          wz: 19\n        style:\n          palette:\n            top: '#102842'\n            left: '#0B1E34'\n            right: '#0B233F'\n          stroke:\n            color: '#33658D'\n            width: 2\n          text:\n            family: Source Sans Pro\n            size: 51\n            color: '#D9EDFF'\n            orient: iso\n            weight: '600'\n          effects:\n            cornerRadius: 13\n            faceSplit: true\n          faces:\n            right:\n              fill:\n                kind: linearGradient\n                angle: 145\n                stops:\n                - offset: 0\n                  color: '#164677'\n                - offset: 1\n                  color: '#0C2137'\n        icon: iso://si/huggingface/7AC7FF\n    - id: retrieval\n      label: Retrieval\n      shape: group\n      geom:\n        h: 17\n        w: 737\n        d: 676\n      offset:\n        wx: -269\n        wy: 671\n      style:\n        palette:\n          top: '#091B31'\n          left: '#061120'\n          right: '#071528'\n        stroke:\n          color: '#245279'\n          width: 2\n        text:\n          family: Source Sans Pro\n          size: 51\n          color: '#9DD6FF'\n          orient: iso\n          weight: '700'\n        effects:\n          cornerRadius: 14\n          faceSplit: true\n      parts:\n      - id: vstore\n        label: Vector store\n        shape: rectangle\n        geom:\n          w: 292\n          d: 233\n          h: 24\n        offset:\n          wx: 94\n          wy: 94\n          wz: 19\n        style:\n          palette:\n            top: '#102842'\n            left: '#0B1E34'\n            right: '#0B233F'\n          stroke:\n            color: '#33658D'\n            width: 2\n          text:\n            family: Source Sans Pro\n            size: 51\n            color: '#D9EDFF'\n            orient: iso\n            weight: '600'\n          effects:\n            cornerRadius: 13\n            faceSplit: true\n          faces:\n            right:\n              fill:\n                kind: linearGradient\n                angle: 145\n                stops:\n                - offset: 0\n                  color: '#164677'\n                - offset: 1\n                  color: '#0C2137'\n        icon: iso://glyph/vector/7AC7FF\n      - id: pgv\n        label: pgvector\n        shape: rectangle\n        geom:\n          w: 292\n          d: 233\n          h: 24\n        offset:\n          wx: 406\n          wy: 94\n          wz: 19\n        style:\n          palette:\n            top: '#102842'\n            left: '#0B1E34'\n            right: '#0B233F'\n          stroke:\n            color: '#33658D'\n            width: 2\n          text:\n            family: Source Sans Pro\n            size: 51\n            color: '#D9EDFF'\n            orient: iso\n            weight: '600'\n          effects:\n            cornerRadius: 13\n            faceSplit: true\n          faces:\n            right:\n              fill:\n                kind: linearGradient\n                angle: 145\n                stops:\n                - offset: 0\n                  color: '#164677'\n                - offset: 1\n                  color: '#0C2137'\n        icon: iso://si/postgresql/7AC7FF\n      - id: embed\n        label: Embed\n        shape: rectangle\n        geom:\n          w: 292\n          d: 233\n          h: 24\n        offset:\n          wx: 94\n          wy: 349\n          wz: 19\n        style:\n          palette:\n            top: '#102842'\n            left: '#0B1E34'\n            right: '#0B233F'\n          stroke:\n            color: '#33658D'\n            width: 2\n          text:\n            family: Source Sans Pro\n            size: 51\n            color: '#D9EDFF'\n            orient: iso\n            weight: '600'\n          effects:\n            cornerRadius: 13\n            faceSplit: true\n          faces:\n            right:\n              fill:\n                kind: linearGradient\n                angle: 145\n                stops:\n                - offset: 0\n                  color: '#164677'\n                - offset: 1\n                  color: '#0C2137'\n        icon: iso://glyph/model/7AC7FF\n      - id: loaders\n        label: Loaders\n        shape: rectangle\n        geom:\n          w: 292\n          d: 233\n          h: 24\n        offset:\n          wx: 406\n          wy: 349\n          wz: 19\n        style:\n          palette:\n            top: '#102842'\n            left: '#0B1E34'\n            right: '#0B233F'\n          stroke:\n            color: '#33658D'\n            width: 2\n          text:\n            family: Source Sans Pro\n            size: 51\n            color: '#D9EDFF'\n            orient: iso\n            weight: '600'\n          effects:\n            cornerRadius: 13\n            faceSplit: true\n          faces:\n            right:\n              fill:\n                kind: linearGradient\n                angle: 145\n                stops:\n                - offset: 0\n                  color: '#164677'\n                - offset: 1\n                  color: '#0C2137'\n        icon: iso://glyph/doc/7AC7FF\n    - id: tools\n      label: Tools · MCP\n      shape: group\n      geom:\n        h: 17\n        w: 737\n        d: 676\n      offset:\n        wx: 926\n        wy: -69\n      style:\n        palette:\n          top: '#091B31'\n          left: '#061120'\n          right: '#071528'\n        stroke:\n          color: '#245279'\n          width: 2\n        text:\n          family: Source Sans Pro\n          size: 51\n          color: '#9DD6FF'\n          orient: iso\n          weight: '700'\n        effects:\n          cornerRadius: 14\n          faceSplit: true\n      parts:\n      - id: tool\n        label: Tools\n        shape: rectangle\n        geom:\n          w: 292\n          d: 233\n          h: 24\n        offset:\n          wx: 94\n          wy: 94\n          wz: 19\n        style:\n          palette:\n            top: '#102842'\n            left: '#0B1E34'\n            right: '#0B233F'\n          stroke:\n            color: '#33658D'\n            width: 2\n          text:\n            family: Source Sans Pro\n            size: 51\n            color: '#D9EDFF'\n            orient: iso\n            weight: '600'\n          effects:\n            cornerRadius: 13\n            faceSplit: true\n          faces:\n            right:\n              fill:\n                kind: linearGradient\n                angle: 145\n                stops:\n                - offset: 0\n                  color: '#164677'\n                - offset: 1\n                  color: '#0C2137'\n        icon: iso://glyph/bolt/7AC7FF\n      - id: mcp\n        label: MCP\n        shape: rectangle\n        geom:\n          w: 292\n          d: 233\n          h: 24\n        offset:\n          wx: 406\n          wy: 94\n          wz: 19\n        style:\n          palette:\n            top: '#102842'\n            left: '#0B1E34'\n            right: '#0B233F'\n          stroke:\n            color: '#33658D'\n            width: 2\n          text:\n            family: Source Sans Pro\n            size: 51\n            color: '#D9EDFF'\n            orient: iso\n            weight: '600'\n          effects:\n            cornerRadius: 13\n            faceSplit: true\n          faces:\n            right:\n              fill:\n                kind: linearGradient\n                angle: 145\n                stops:\n                - offset: 0\n                  color: '#164677'\n                - offset: 1\n                  color: '#0C2137'\n        icon: iso://glyph/code/7AC7FF\n      - id: search\n        label: Search\n        shape: rectangle\n        geom:\n          w: 292\n          d: 233\n          h: 24\n        offset:\n          wx: 94\n          wy: 349\n          wz: 19\n        style:\n          palette:\n            top: '#102842'\n            left: '#0B1E34'\n            right: '#0B233F'\n          stroke:\n            color: '#33658D'\n            width: 2\n          text:\n            family: Source Sans Pro\n            size: 51\n            color: '#D9EDFF'\n            orient: iso\n            weight: '600'\n          effects:\n            cornerRadius: 13\n            faceSplit: true\n          faces:\n            right:\n              fill:\n                kind: linearGradient\n                angle: 145\n                stops:\n                - offset: 0\n                  color: '#164677'\n                - offset: 1\n                  color: '#0C2137'\n        icon: iso://glyph/search/7AC7FF\n      - id: cache\n        label: Redis\n        shape: rectangle\n        geom:\n          w: 292\n          d: 233\n          h: 24\n        offset:\n          wx: 406\n          wy: 349\n          wz: 19\n        style:\n          palette:\n            top: '#102842'\n            left: '#0B1E34'\n            right: '#0B233F'\n          stroke:\n            color: '#33658D'\n            width: 2\n          text:\n            family: Source Sans Pro\n            size: 51\n            color: '#D9EDFF'\n            orient: iso\n            weight: '600'\n          effects:\n            cornerRadius: 13\n            faceSplit: true\n          faces:\n            right:\n              fill:\n                kind: linearGradient\n                angle: 145\n                stops:\n                - offset: 0\n                  color: '#164677'\n                - offset: 1\n                  color: '#0C2137'\n        icon: iso://si/redis/7AC7FF\n    - id: langsmith\n      label: LangSmith\n      shape: group\n      geom:\n        h: 17\n        w: 737\n        d: 676\n      offset:\n        wx: 910\n        wy: -904\n      style:\n        palette:\n          top: '#091B31'\n          left: '#061120'\n          right: '#071528'\n        stroke:\n          color: '#245279'\n          width: 2\n        text:\n          family: Source Sans Pro\n          size: 51\n          color: '#9DD6FF'\n          orient: iso\n          weight: '700'\n        effects:\n          cornerRadius: 14\n          faceSplit: true\n      parts:\n      - id: trace\n        label: Trace\n        shape: rectangle\n        geom:\n          w: 292\n          d: 233\n          h: 24\n        offset:\n          wx: 94\n          wy: 94\n          wz: 19\n        style:\n          palette:\n            top: '#102842'\n            left: '#0B1E34'\n            right: '#0B233F'\n          stroke:\n            color: '#33658D'\n            width: 2\n          text:\n            family: Source Sans Pro\n            size: 51\n            color: '#D9EDFF'\n            orient: iso\n            weight: '600'\n          effects:\n            cornerRadius: 13\n            faceSplit: true\n          faces:\n            right:\n              fill:\n                kind: linearGradient\n                angle: 145\n                stops:\n                - offset: 0\n                  color: '#164677'\n                - offset: 1\n                  color: '#0C2137'\n        icon: iso://glyph/gauge/7AC7FF\n      - id: eval\n        label: Eval\n        shape: rectangle\n        geom:\n          w: 292\n          d: 233\n          h: 24\n        offset:\n          wx: 406\n          wy: 94\n          wz: 19\n        style:\n          palette:\n            top: '#102842'\n            left: '#0B1E34'\n            right: '#0B233F'\n          stroke:\n            color: '#33658D'\n            width: 2\n          text:\n            family: Source Sans Pro\n            size: 51\n            color: '#D9EDFF'\n            orient: iso\n            weight: '600'\n          effects:\n            cornerRadius: 13\n            faceSplit: true\n          faces:\n            right:\n              fill:\n                kind: linearGradient\n                angle: 145\n                stops:\n                - offset: 0\n                  color: '#164677'\n                - offset: 1\n                  color: '#0C2137'\n        icon: iso://glyph/graph/7AC7FF\n      - id: mon\n        label: Monitor\n        shape: rectangle\n        geom:\n          w: 292\n          d: 233\n          h: 24\n        offset:\n          wx: 94\n          wy: 349\n          wz: 19\n        style:\n          palette:\n            top: '#102842'\n            left: '#0B1E34'\n            right: '#0B233F'\n          stroke:\n            color: '#33658D'\n            width: 2\n          text:\n            family: Source Sans Pro\n            size: 51\n            color: '#D9EDFF'\n            orient: iso\n            weight: '600'\n          effects:\n            cornerRadius: 13\n            faceSplit: true\n          faces:\n            right:\n              fill:\n                kind: linearGradient\n                angle: 145\n                stops:\n                - offset: 0\n                  color: '#164677'\n                - offset: 1\n                  color: '#0C2137'\n        icon: iso://glyph/chart/7AC7FF\n    connectors:\n    - from: client.port-right\n      to: runtime.port-left\n      arrow: triangle\n      routing: orthogonal\n      stroke:\n        width: 5\n        color: '#7AC7FF'\n    - from: runtime.port-back-27\n      to: models.port-front\n      arrow: triangle\n      routing: orthogonal\n      stroke:\n        width: 5\n        color: '#7AC7FF'\n    - from: runtime.port-front\n      to: retrieval.port-back\n      arrow: triangle\n      routing: orthogonal\n      stroke:\n        width: 5\n        color: '#7AC7FF'\n    - from: runtime.port-right\n      to: tools.port-left\n      arrow: triangle\n      routing: orthogonal\n      stroke:\n        width: 5\n        color: '#7AC7FF'\n    - from: langsmith.port-front-12\n      to: runtime.port-back-87\n      arrow: triangle\n      routing: orthogonal\n      stroke:\n        width: 5\n        color: '#7AC7FF'\n        dash: 16 6\n",
+  "layout_state": {
+    "presentation": "compact",
+    "purpose": "overview",
+    "display_width": 1280,
+    "version": 1,
+    "positions": {
+      "client": {
+        "x": -1072,
+        "y": -94,
+        "z": 0,
+        "w": 737,
+        "d": 421,
+        "h": 17
+      },
+      "client/api": {
+        "x": 406,
+        "y": 94,
+        "z": 19,
+        "w": 292,
+        "d": 233,
+        "h": 24
+      },
+      "client/chatui": {
+        "x": 94,
+        "y": 94,
+        "z": 19,
+        "w": 292,
+        "d": 233,
+        "h": 24
+      },
+      "langsmith": {
+        "x": 910,
+        "y": -904,
+        "z": 0,
+        "w": 737,
+        "d": 676,
+        "h": 17
+      },
+      "langsmith/eval": {
+        "x": 406,
+        "y": 94,
+        "z": 19,
+        "w": 292,
+        "d": 233,
+        "h": 24
+      },
+      "langsmith/mon": {
+        "x": 94,
+        "y": 349,
+        "z": 19,
+        "w": 292,
+        "d": 233,
+        "h": 24
+      },
+      "langsmith/trace": {
+        "x": 94,
+        "y": 94,
+        "z": 19,
+        "w": 292,
+        "d": 233,
+        "h": 24
+      },
+      "models": {
+        "x": -269,
+        "y": -964,
+        "z": 0,
+        "w": 737,
+        "d": 763,
+        "h": 17
+      },
+      "models/claude": {
+        "x": 406,
+        "y": 94,
+        "z": 19,
+        "w": 292,
+        "d": 233,
+        "h": 24
+      },
+      "models/hf": {
+        "x": 406,
+        "y": 349,
+        "z": 19,
+        "w": 292,
+        "d": 320,
+        "h": 24
+      },
+      "models/ollama": {
+        "x": 94,
+        "y": 349,
+        "z": 19,
+        "w": 292,
+        "d": 320,
+        "h": 24
+      },
+      "models/openai": {
+        "x": 94,
+        "y": 94,
+        "z": 19,
+        "w": 292,
+        "d": 233,
+        "h": 24
+      },
+      "retrieval": {
+        "x": -269,
+        "y": 671,
+        "z": 0,
+        "w": 737,
+        "d": 676,
+        "h": 17
+      },
+      "retrieval/embed": {
+        "x": 94,
+        "y": 349,
+        "z": 19,
+        "w": 292,
+        "d": 233,
+        "h": 24
+      },
+      "retrieval/loaders": {
+        "x": 406,
+        "y": 349,
+        "z": 19,
+        "w": 292,
+        "d": 233,
+        "h": 24
+      },
+      "retrieval/pgv": {
+        "x": 406,
+        "y": 94,
+        "z": 19,
+        "w": 292,
+        "d": 233,
+        "h": 24
+      },
+      "retrieval/vstore": {
+        "x": 94,
+        "y": 94,
+        "z": 19,
+        "w": 292,
+        "d": 233,
+        "h": 24
+      },
+      "runtime": {
+        "x": -116,
+        "y": -116,
+        "z": 0,
+        "w": 759,
+        "d": 443,
+        "h": 28
+      },
+      "runtime/agent": {
+        "x": 116,
+        "y": 116,
+        "z": 30,
+        "w": 292,
+        "d": 233,
+        "h": 48
+      },
+      "runtime/memory": {
+        "x": 428,
+        "y": 116,
+        "z": 30,
+        "w": 292,
+        "d": 233,
+        "h": 48
+      },
+      "tools": {
+        "x": 926,
+        "y": -69,
+        "z": 0,
+        "w": 737,
+        "d": 676,
+        "h": 17
+      },
+      "tools/cache": {
+        "x": 406,
+        "y": 349,
+        "z": 19,
+        "w": 292,
+        "d": 233,
+        "h": 24
+      },
+      "tools/mcp": {
+        "x": 406,
+        "y": 94,
+        "z": 19,
+        "w": 292,
+        "d": 233,
+        "h": 24
+      },
+      "tools/search": {
+        "x": 94,
+        "y": 349,
+        "z": 19,
+        "w": 292,
+        "d": 233,
+        "h": 24
+      },
+      "tools/tool": {
+        "x": 94,
+        "y": 94,
+        "z": 19,
+        "w": 292,
+        "d": 233,
+        "h": 24
+      }
+    }
+  }
+}

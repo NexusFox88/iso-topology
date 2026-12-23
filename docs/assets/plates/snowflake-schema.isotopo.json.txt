@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "format": "yaml",
+  "source": "canvas:\n  background: '#FFF9EA'\n  aspectRatio: -1\n  padding: 56\n  iconMode: face\n  projection: iso\ntheme:\n  text:\n    family: Source Sans Pro\n    size: 34\n    weight: '600'\n    color: '#2B263B'\nnodes:\n  scene:\n    shape: composite\n    parts:\n    - id: fact_sales\n      label: 'fact_sales\n\n        quantity · net_amount'\n      shape: rectangle\n      geom:\n        w: 350\n        d: 218\n        h: 65\n      offset:\n        wx: 0.0\n        wy: 0.0\n        wz: 0\n      style:\n        palette:\n          top: '#FFB94E'\n          left: '#E77B25'\n          right: '#FF9B34'\n        stroke:\n          color: '#2B263B'\n          width: 3.3\n        text:\n          family: Source Sans Pro\n          size: 35\n          color: '#2B263B'\n          orient: iso\n          weight: '700'\n        effects:\n          cornerRadius: 2\n          faceSplit: true\n        faces:\n          left:\n            details:\n            - kind: inset\n              x: 0.06\n              y: 0.075\n              w: 0.88\n              h: 0.07666666666666667\n              fill: '#36314B'\n            - kind: inset\n              x: 0.06\n              y: 0.355\n              w: 0.88\n              h: 0.07666666666666667\n              fill: '#36314B'\n            - kind: inset\n              x: 0.06\n              y: 0.6349999999999999\n              w: 0.88\n              h: 0.07666666666666667\n              fill: '#36314B'\n    - id: dim_date\n      label: dim_date\n      shape: rectangle\n      geom:\n        w: 253\n        d: 153\n        h: 32\n      offset:\n        wx: 0.0\n        wy: -649.74\n        wz: 0\n      style:\n        palette:\n          top: '#FFFFFF'\n          left: '#99A4E9'\n          right: '#CCD2FF'\n        stroke:\n          color: '#2B263B'\n          width: 3.3\n        text:\n          family: Source Sans Pro\n          size: 35\n          color: '#2B263B'\n          orient: iso\n          weight: '700'\n        effects:\n          cornerRadius: 2\n          faceSplit: true\n        faces:\n          left:\n            details:\n            - kind: inset\n              x: 0.06\n              y: 0.075\n              w: 0.88\n              h: 0.07666666666666667\n              fill: '#36314B'\n            - kind: inset\n              x: 0.06\n              y: 0.355\n              w: 0.88\n              h: 0.07666666666666667\n              fill: '#36314B'\n            - kind: inset\n              x: 0.06\n              y: 0.6349999999999999\n              w: 0.88\n              h: 0.07666666666666667\n              fill: '#36314B'\n    - id: dim_product\n      label: dim_product\n      shape: rectangle\n      geom:\n        w: 253\n        d: 153\n        h: 32\n      offset:\n        wx: 678.3\n        wy: 0.0\n        wz: 0\n      style:\n        palette:\n          top: '#FFFFFF'\n          left: '#99A4E9'\n          right: '#CCD2FF'\n        stroke:\n          color: '#2B263B'\n          width: 3.3\n        text:\n          family: Source Sans Pro\n          size: 35\n          color: '#2B263B'\n          orient: iso\n          weight: '700'\n        effects:\n          cornerRadius: 2\n          faceSplit: true\n        faces:\n          left:\n            details:\n            - kind: inset\n              x: 0.06\n              y: 0.075\n              w: 0.88\n              h: 0.07666666666666667\n              fill: '#36314B'\n            - kind: inset\n              x: 0.06\n              y: 0.355\n              w: 0.88\n              h: 0.07666666666666667\n              fill: '#36314B'\n            - kind: inset\n              x: 0.06\n              y: 0.6349999999999999\n              w: 0.88\n              h: 0.07666666666666667\n              fill: '#36314B'\n    - id: dim_customer\n      label: dim_customer\n      shape: rectangle\n      geom:\n        w: 253\n        d: 153\n        h: 32\n      offset:\n        wx: -678.3\n        wy: 0.0\n        wz: 0\n      style:\n        palette:\n          top: '#FFFFFF'\n          left: '#99A4E9'\n          right: '#CCD2FF'\n        stroke:\n          color: '#2B263B'\n          width: 3.3\n        text:\n          family: Source Sans Pro\n          size: 35\n          color: '#2B263B'\n          orient: iso\n          weight: '700'\n        effects:\n          cornerRadius: 2\n          faceSplit: true\n        faces:\n          left:\n            details:\n            - kind: inset\n              x: 0.06\n              y: 0.075\n              w: 0.88\n              h: 0.07666666666666667\n              fill: '#36314B'\n            - kind: inset\n              x: 0.06\n              y: 0.355\n              w: 0.88\n              h: 0.07666666666666667\n              fill: '#36314B'\n            - kind: inset\n              x: 0.06\n              y: 0.6349999999999999\n              w: 0.88\n              h: 0.07666666666666667\n              fill: '#36314B'\n    - id: dim_store\n      label: dim_store\n      shape: rectangle\n      geom:\n        w: 253\n        d: 153\n        h: 32\n      offset:\n        wx: 0.0\n        wy: 678.3\n        wz: 0\n      style:\n        palette:\n          top: '#FFFFFF'\n          left: '#99A4E9'\n          right: '#CCD2FF'\n        stroke:\n          color: '#2B263B'\n          width: 3.3\n        text:\n          family: Source Sans Pro\n          size: 35\n          color: '#2B263B'\n          orient: iso\n          weight: '700'\n        effects:\n          cornerRadius: 2\n          faceSplit: true\n        faces:\n          left:\n            details:\n            - kind: inset\n              x: 0.06\n              y: 0.075\n              w: 0.88\n              h: 0.07666666666666667\n              fill: '#36314B'\n            - kind: inset\n              x: 0.06\n              y: 0.355\n              w: 0.88\n              h: 0.07666666666666667\n              fill: '#36314B'\n            - kind: inset\n              x: 0.06\n              y: 0.6349999999999999\n              w: 0.88\n              h: 0.07666666666666667\n              fill: '#36314B'\n    - id: dim_category\n      label: dim_category\n      shape: rectangle\n      geom:\n        w: 253\n        d: 153\n        h: 32\n      offset:\n        wx: 678.3\n        wy: -649.74\n        wz: 0\n      style:\n        palette:\n          top: '#DEFAEF'\n          left: '#60BFAD'\n          right: '#87DEC6'\n        stroke:\n          color: '#2B263B'\n          width: 3.3\n        text:\n          family: Source Sans Pro\n          size: 35\n          color: '#2B263B'\n          orient: iso\n          weight: '700'\n        effects:\n          cornerRadius: 2\n          faceSplit: true\n        faces:\n          left:\n            details:\n            - kind: inset\n              x: 0.06\n              y: 0.075\n              w: 0.88\n              h: 0.07666666666666667\n              fill: '#36314B'\n            - kind: inset\n              x: 0.06\n              y: 0.355\n              w: 0.88\n              h: 0.07666666666666667\n              fill: '#36314B'\n            - kind: inset\n              x: 0.06\n              y: 0.6349999999999999\n              w: 0.88\n              h: 0.07666666666666667\n              fill: '#36314B'\n    - id: dim_city\n      label: dim_city\n      shape: rectangle\n      geom:\n        w: 253\n        d: 153\n        h: 32\n      offset:\n        wx: 678.3\n        wy: 678.3\n        wz: 0\n      style:\n        palette:\n          top: '#DEFAEF'\n          left: '#60BFAD'\n          right: '#87DEC6'\n        stroke:\n          color: '#2B263B'\n          width: 3.3\n        text:\n          family: Source Sans Pro\n          size: 35\n          color: '#2B263B'\n          orient: iso\n          weight: '700'\n        effects:\n          cornerRadius: 2\n          faceSplit: true\n        faces:\n          left:\n            details:\n            - kind: inset\n              x: 0.06\n              y: 0.075\n              w: 0.88\n              h: 0.07666666666666667\n              fill: '#36314B'\n            - kind: inset\n              x: 0.06\n              y: 0.355\n              w: 0.88\n              h: 0.07666666666666667\n              fill: '#36314B'\n            - kind: inset\n              x: 0.06\n              y: 0.6349999999999999\n              w: 0.88\n              h: 0.07666666666666667\n              fill: '#36314B'\n    - id: dim_region\n      label: dim_region\n      shape: rectangle\n      geom:\n        w: 253\n        d: 153\n        h: 32\n      offset:\n        wx: 1357.79\n        wy: 678.3\n        wz: 0\n      style:\n        palette:\n          top: '#DEFAEF'\n          left: '#60BFAD'\n          right: '#87DEC6'\n        stroke:\n          color: '#2B263B'\n          width: 3.3\n        text:\n          family: Source Sans Pro\n          size: 35\n          color: '#2B263B'\n          orient: iso\n          weight: '700'\n        effects:\n          cornerRadius: 2\n          faceSplit: true\n        faces:\n          left:\n            details:\n            - kind: inset\n              x: 0.06\n              y: 0.075\n              w: 0.88\n              h: 0.07666666666666667\n              fill: '#36314B'\n            - kind: inset\n              x: 0.06\n              y: 0.355\n              w: 0.88\n              h: 0.07666666666666667\n              fill: '#36314B'\n            - kind: inset\n              x: 0.06\n              y: 0.6349999999999999\n              w: 0.88\n              h: 0.07666666666666667\n              fill: '#36314B'\n    connectors:\n    - from: fact_sales\n      to: dim_date\n      arrow: triangle\n      routing: orthogonal\n      stroke:\n        width: 4.4\n        color: '#5849AB'\n      label: date_key\n      labelFontFamily: Source Sans Pro\n      labelFontSize: 28\n      labelFontWeight: '600'\n      labelColor: '#2B263B'\n      labelBg: '#FFF9EA'\n    - from: fact_sales\n      to: dim_product\n      arrow: triangle\n      routing: orthogonal\n      stroke:\n        width: 4.4\n        color: '#5849AB'\n      label: product_key\n      labelFontFamily: Source Sans Pro\n      labelFontSize: 28\n      labelFontWeight: '600'\n      labelColor: '#2B263B'\n      labelBg: '#FFF9EA'\n    - from: fact_sales\n      to: dim_customer\n      arrow: triangle\n      routing: orthogonal\n      stroke:\n        width: 4.4\n        color: '#5849AB'\n      label: customer_key\n      labelFontFamily: Source Sans Pro\n      labelFontSize: 28\n      labelFontWeight: '600'\n      labelColor: '#2B263B'\n      labelBg: '#FFF9EA'\n    - from: fact_sales\n      to: dim_store\n      arrow: triangle\n      routing: orthogonal\n      stroke:\n        width: 4.4\n        color: '#5849AB'\n      label: store_key\n      labelFontFamily: Source Sans Pro\n      labelFontSize: 28\n      labelFontWeight: '600'\n      labelColor: '#2B263B'\n      labelBg: '#FFF9EA'\n    - from: dim_product\n      to: dim_category\n      arrow: triangle\n      routing: orthogonal\n      stroke:\n        width: 4.4\n        color: '#146D62'\n      label: category_key\n      labelFontFamily: Source Sans Pro\n      labelFontSize: 28\n      labelFontWeight: '600'\n      labelColor: '#2B263B'\n      labelBg: '#FFF9EA'\n    - from: dim_store\n      to: dim_city\n      arrow: triangle\n      routing: orthogonal\n      stroke:\n        width: 4.4\n        color: '#146D62'\n      label: city_key\n      labelFontFamily: Source Sans Pro\n      labelFontSize: 28\n      labelFontWeight: '600'\n      labelColor: '#2B263B'\n      labelBg: '#FFF9EA'\n    - from: dim_city\n      to: dim_region\n      arrow: triangle\n      routing: orthogonal\n      stroke:\n        width: 4.4\n        color: '#146D62'\n      label: region_key\n      labelFontFamily: Source Sans Pro\n      labelFontSize: 28\n      labelFontWeight: '600'\n      labelColor: '#2B263B'\n      labelBg: '#FFF9EA'\n",
+  "layout_state": {
+    "presentation": "compact",
+    "purpose": "overview",
+    "display_width": 1280,
+    "version": 1,
+    "positions": {
+      "dim_category": {
+        "x": 678.3,
+        "y": -649.74,
+        "z": 0,
+        "w": 253,
+        "d": 153,
+        "h": 32
+      },
+      "dim_city": {
+        "x": 678.3,
+        "y": 678.3,
+        "z": 0,
+        "w": 253,
+        "d": 153,
+        "h": 32
+      },
+      "dim_customer": {
+        "x": -678.3,
+        "y": 0,
+        "z": 0,
+        "w": 253,
+        "d": 153,
+        "h": 32
+      },
+      "dim_date": {
+        "x": 0,
+        "y": -649.74,
+        "z": 0,
+        "w": 253,
+        "d": 153,
+        "h": 32
+      },
+      "dim_product": {
+        "x": 678.3,
+        "y": 0,
+        "z": 0,
+        "w": 253,
+        "d": 153,
+        "h": 32
+      },
+      "dim_region": {
+        "x": 1357.79,
+        "y": 678.3,
+        "z": 0,
+        "w": 253,
+        "d": 153,
+        "h": 32
+      },
+      "dim_store": {
+        "x": 0,
+        "y": 678.3,
+        "z": 0,
+        "w": 253,
+        "d": 153,
+        "h": 32
+      },
+      "fact_sales": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 350,
+        "d": 218,
+        "h": 65
+      }
+    }
+  }
+}

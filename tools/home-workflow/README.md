@@ -23,7 +23,7 @@ its general installation prompt independent of all examples.
 
 Browser acceptance: check source buttons and matching SVG highlights, native
 before/after project downloads, visible warning links, video playback/captions,
-and all 13 hero slides. Verify English/Chinese, light/dark, desktop/phone, and no
+and all nine hero slides. Verify English/Chinese, light/dark, desktop/phone, and no
 horizontal page overflow. Only three cases are visible below; the complete
 collection remains the carousel's static data source and the Gallery has all cases.
 
@@ -33,10 +33,11 @@ The page uses native Blob downloads and `text/vtt` Blob tracks, while links keep
 raw GitHub fallback URLs. Test an actual downloaded file against its repository
 source, and load both caption tracks; DOM presence alone is not acceptance.
 
-The homepage now groups these demonstrations in one progressively enhanced
-workbench. Source / Edit & verify / Studio are keyboard-accessible tabs; the
-three feature links and existing section hashes open the matching panel. Leaving
-Studio pauses playback. Without JavaScript, the native sections and links remain
-readable in document order. Keep the general installation prompt independent.
-The display font is Funnel Display, self-hosted with its SIL Open Font License
-in `docs/assets/fonts/`; documentation typography and product colors are unchanged.
+The edit section replays the saved revisions over ten seconds. Translation
+between SVG scene origins keeps the old route attached to the original nodes.
+Check the removal, queue placement, both new paths and the final verification
+by seeking the timeline. Reduced motion starts at the final revision.
+Select a diff line to seek. Open the routing warning to inspect the report.
+The YAML inspector follows the selected node or dropdown. The Studio recording
+pauses when it leaves the viewport. Without JavaScript, keep the
+original documents, project links and recording available.

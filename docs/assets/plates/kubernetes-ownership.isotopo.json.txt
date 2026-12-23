@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "format": "yaml",
+  "source": "canvas:\n  background: '#F7FBFF'\n  aspectRatio: -1\n  padding: 56\n  iconMode: face\n  projection: iso\ntheme:\n  text:\n    family: Source Sans Pro\n    size: 31\n    weight: '600'\n    color: '#132955'\nnodes:\n  scene:\n    shape: composite\n    parts:\n    - id: deployment\n      label: Deployment\n      shape: rectangle\n      geom:\n        w: 260\n        d: 212\n        h: 40\n      offset:\n        wx: -515\n        wy: 0\n        wz: 0\n      style:\n        palette:\n          top: '#FFFFFF'\n          left: '#C1D7FD'\n          right: '#DEEDFF'\n        stroke:\n          color: '#4A7CD8'\n          width: 2\n        text:\n          family: Source Sans Pro\n          size: 35\n          color: '#132955'\n          orient: iso\n          weight: '600'\n        effects:\n          cornerRadius: 8\n          faceSplit: true\n      icon: iso://si/kubernetes/326CE5\n    - id: replicaset\n      label: ReplicaSet\n      shape: hexprism\n      geom:\n        w: 290\n        d: 275\n        h: 75\n      offset:\n        wx: 0\n        wy: 0\n        wz: 0\n      style:\n        palette:\n          top: '#326CE5'\n          left: '#173B9C'\n          right: '#2355C9'\n        stroke:\n          color: '#255ACF'\n          width: 2\n        text:\n          family: Source Sans Pro\n          size: 35\n          color: '#FFFFFF'\n          orient: iso\n          weight: '700'\n        effects:\n          cornerRadius: 2\n          faceSplit: true\n      icon: iso://glyph/gear/FFFFFF\n    - id: pod_a\n      label: Pod A\n      shape: rectangle\n      geom:\n        w: 196\n        d: 188\n        h: 72\n      offset:\n        wx: 32\n        wy: -470\n        wz: 0\n      style:\n        palette:\n          top: '#D6F8F8'\n          left: '#66C4D2'\n          right: '#9CE3EB'\n        stroke:\n          color: '#2599B4'\n          width: 2\n        text:\n          family: Source Sans Pro\n          size: 34\n          color: '#184969'\n          orient: iso\n          weight: '600'\n        effects:\n          cornerRadius: 3\n          faceSplit: true\n        faces:\n          left:\n            details:\n            - kind: inset\n              x: 0.075\n              y: 0.18\n              w: 0.03375\n              h: 0.64\n              fill: '#127A8B'\n            - kind: inset\n              x: 0.18\n              y: 0.18\n              w: 0.03375\n              h: 0.64\n              fill: '#127A8B'\n            - kind: inset\n              x: 0.285\n              y: 0.18\n              w: 0.03375\n              h: 0.64\n              fill: '#127A8B'\n            - kind: inset\n              x: 0.39\n              y: 0.18\n              w: 0.03375\n              h: 0.64\n              fill: '#127A8B'\n            - kind: inset\n              x: 0.495\n              y: 0.18\n              w: 0.03375\n              h: 0.64\n              fill: '#127A8B'\n            - kind: inset\n              x: 0.6\n              y: 0.18\n              w: 0.03375\n              h: 0.64\n              fill: '#127A8B'\n            - kind: inset\n              x: 0.705\n              y: 0.18\n              w: 0.03375\n              h: 0.64\n              fill: '#127A8B'\n            - kind: inset\n              x: 0.8099999999999999\n              y: 0.18\n              w: 0.03375\n              h: 0.64\n              fill: '#127A8B'\n      icon: iso://glyph/cpu/184969\n    - id: pod_b\n      label: Pod B\n      shape: rectangle\n      geom:\n        w: 196\n        d: 188\n        h: 72\n      offset:\n        wx: 520\n        wy: 32\n        wz: 0\n      style:\n        palette:\n          top: '#D6F8F8'\n          left: '#66C4D2'\n          right: '#9CE3EB'\n        stroke:\n          color: '#2599B4'\n          width: 2\n        text:\n          family: Source Sans Pro\n          size: 34\n          color: '#184969'\n          orient: iso\n          weight: '600'\n        effects:\n          cornerRadius: 3\n          faceSplit: true\n        faces:\n          left:\n            details:\n            - kind: inset\n              x: 0.075\n              y: 0.18\n              w: 0.03375\n              h: 0.64\n              fill: '#127A8B'\n            - kind: inset\n              x: 0.18\n              y: 0.18\n              w: 0.03375\n              h: 0.64\n              fill: '#127A8B'\n            - kind: inset\n              x: 0.285\n              y: 0.18\n              w: 0.03375\n              h: 0.64\n              fill: '#127A8B'\n            - kind: inset\n              x: 0.39\n              y: 0.18\n              w: 0.03375\n              h: 0.64\n              fill: '#127A8B'\n            - kind: inset\n              x: 0.495\n              y: 0.18\n              w: 0.03375\n              h: 0.64\n              fill: '#127A8B'\n            - kind: inset\n              x: 0.6\n              y: 0.18\n              w: 0.03375\n              h: 0.64\n              fill: '#127A8B'\n            - kind: inset\n              x: 0.705\n              y: 0.18\n              w: 0.03375\n              h: 0.64\n              fill: '#127A8B'\n            - kind: inset\n              x: 0.8099999999999999\n              y: 0.18\n              w: 0.03375\n              h: 0.64\n              fill: '#127A8B'\n      icon: iso://glyph/cpu/184969\n    connectors:\n    - from: deployment\n      to: replicaset\n      arrow: triangle\n      routing: orthogonal\n      stroke:\n        width: 4\n        color: '#22546B'\n        dash: 12 5\n    - from: replicaset\n      to: pod_a\n      arrow: triangle\n      routing: orthogonal\n      stroke:\n        width: 4\n        color: '#22546B'\n        dash: 12 5\n    - from: replicaset\n      to: pod_b\n      arrow: triangle\n      routing: orthogonal\n      stroke:\n        width: 4\n        color: '#22546B'\n        dash: 12 5\n",
+  "layout_state": {
+    "presentation": "compact",
+    "purpose": "overview",
+    "display_width": 1280,
+    "version": 1,
+    "positions": {
+      "deployment": {
+        "x": -515,
+        "y": 0,
+        "z": 0,
+        "w": 260,
+        "d": 212,
+        "h": 40
+      },
+      "pod_a": {
+        "x": 32,
+        "y": -470,
+        "z": 0,
+        "w": 196,
+        "d": 188,
+        "h": 72
+      },
+      "pod_b": {
+        "x": 520,
+        "y": 32,
+        "z": 0,
+        "w": 196,
+        "d": 188,
+        "h": 72
+      },
+      "replicaset": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 290,
+        "d": 275,
+        "h": 75
+      }
+    }
+  }
+}

@@ -18,7 +18,11 @@ import (
 func auditInventory(inv Inventory) error {
 	owned := map[string]bool{}
 	for _, e := range inv.Examples {
-		for _, p := range append([]string{e.SVG}, e.PNG...) {
+		outputs := append([]string{e.SVG}, e.PNG...)
+		if e.Thumbnail != "" {
+			outputs = append(outputs, e.Thumbnail)
+		}
+		for _, p := range outputs {
 			if owned[p] {
 				return fmt.Errorf("duplicate image ownership: %s", p)
 			}
@@ -163,26 +167,30 @@ func reviewExample(e Example, svg string, routes []iso.ConnectorRoute, dir strin
 		if err != nil {
 			return err
 		}
-		if width == 1600 {
-			for _, png := range e.PNG {
-				committed, err := decodePNG(png)
-				if err != nil {
-					return err
-				}
-				if committed.Bounds() != full.Bounds() {
-					return fmt.Errorf("stale PNG dimensions: %s", png)
-				}
-				bad := 0
-				for y := 0; y < full.Bounds().Dy(); y++ {
-					for x := 0; x < full.Bounds().Dx(); x++ {
-						if changed(full, committed, x, y, 0) {
-							bad++
-						}
+		var committedPaths []string
+		if width == 320 && e.Thumbnail != "" {
+			committedPaths = []string{e.Thumbnail}
+		} else if width == 1600 {
+			committedPaths = e.PNG
+		}
+		for _, png := range committedPaths {
+			committed, err := decodePNG(png)
+			if err != nil {
+				return err
+			}
+			if committed.Bounds() != full.Bounds() {
+				return fmt.Errorf("stale PNG dimensions: %s", png)
+			}
+			bad := 0
+			for y := 0; y < full.Bounds().Dy(); y++ {
+				for x := 0; x < full.Bounds().Dx(); x++ {
+					if changed(full, committed, x, y, 0) {
+						bad++
 					}
 				}
-				if float64(bad)/float64(full.Bounds().Dx()*full.Bounds().Dy()) > .0001 {
-					return fmt.Errorf("stale PNG pixels: %s (%d changed)", png, bad)
-				}
+			}
+			if float64(bad)/float64(full.Bounds().Dx()*full.Bounds().Dy()) > .0001 {
+				return fmt.Errorf("stale PNG pixels: %s (%d changed)", png, bad)
 			}
 		}
 		for _, r := range routes {

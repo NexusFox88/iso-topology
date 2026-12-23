@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "format": "yaml",
+  "source": "canvas:\n  background: '#F8F8F8'\n  aspectRatio: -1\n  padding: 56\n  iconMode: face\n  projection: iso\ntheme:\n  text:\n    family: Source Sans Pro\n    size: 36\n    weight: '600'\n    color: '#121212'\nnodes:\n  scene:\n    shape: composite\n    parts:\n    - id: files\n      label: Parquet / CSV\n      shape: rectangle\n      geom:\n        w: 245\n        d: 194\n        h: 18\n      offset:\n        wx: -556\n        wy: 0\n        wz: 0\n      style:\n        palette:\n          top: '#FFFFFF'\n          left: '#DADADA'\n          right: '#F4F4F4'\n        stroke:\n          color: '#141414'\n          width: 3\n        text:\n          family: Source Sans Pro\n          size: 35\n          color: '#121212'\n          orient: iso\n          weight: '600'\n        effects:\n          cornerRadius: 9\n          faceSplit: true\n      icon: iso://glyph/doc/121212\n      stack:\n        count: 3\n        gap: 10\n    - id: duck\n      label: DuckDB\n      shape: rectangle\n      geom:\n        w: 310\n        d: 261\n        h: 89\n      offset:\n        wx: 0\n        wy: 0\n        wz: 0\n      style:\n        palette:\n          top: '#FFF000'\n          left: '#F0BD00'\n          right: '#FBD715'\n        stroke:\n          color: '#121212'\n          width: 3\n        text:\n          family: Source Sans Pro\n          size: 46\n          color: '#121212'\n          orient: iso\n          weight: '700'\n        effects:\n          cornerRadius: 19\n          faceSplit: true\n      icon: iso://si/duckdb/121212\n    - id: notebook\n      label: Local exploration\n      shape: rectangle\n      geom:\n        w: 306\n        d: 240\n        h: 37\n      offset:\n        wx: 0\n        wy: -505\n        wz: 0\n      style:\n        palette:\n          top: '#FFFFFF'\n          left: '#DADADA'\n          right: '#F4F4F4'\n        stroke:\n          color: '#141414'\n          width: 3\n        text:\n          family: Source Sans Pro\n          size: 35\n          color: '#121212'\n          orient: iso\n          weight: '600'\n        effects:\n          cornerRadius: 9\n          faceSplit: true\n      icon: iso://si/jupyter/121212\n    - id: athena\n      label: Athena · preview\n      shape: rectangle\n      geom:\n        w: 293\n        d: 235\n        h: 37\n      offset:\n        wx: 593\n        wy: 0\n        wz: 0\n      style:\n        palette:\n          top: '#FFFFFF'\n          left: '#DADADA'\n          right: '#F4F4F4'\n        stroke:\n          color: '#141414'\n          width: 3\n        text:\n          family: Source Sans Pro\n          size: 35\n          color: '#121212'\n          orient: iso\n          weight: '600'\n        effects:\n          cornerRadius: 9\n          faceSplit: true\n      icon: iso://glyph/search/121212\n    connectors:\n    - from: files\n      to: duck\n      arrow: triangle\n      routing: orthogonal\n      stroke:\n        width: 4\n        color: '#121212'\n    - from: duck\n      to: notebook\n      arrow: triangle\n      routing: orthogonal\n      stroke:\n        width: 4\n        color: '#121212'\n    - from: duck\n      to: athena\n      arrow: triangle\n      routing: orthogonal\n      stroke:\n        width: 4\n        color: '#121212'\n        dash: 10 8\n",
+  "layout_state": {
+    "presentation": "compact",
+    "purpose": "overview",
+    "display_width": 1280,
+    "version": 1,
+    "positions": {
+      "athena": {
+        "x": 593,
+        "y": 0,
+        "z": 0,
+        "w": 293,
+        "d": 235,
+        "h": 37
+      },
+      "duck": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 310,
+        "d": 261,
+        "h": 89
+      },
+      "files": {
+        "x": -556,
+        "y": 0,
+        "z": 0,
+        "w": 245,
+        "d": 194,
+        "h": 18
+      },
+      "notebook": {
+        "x": 0,
+        "y": -505,
+        "z": 0,
+        "w": 306,
+        "d": 240,
+        "h": 37
+      }
+    }
+  }
+}

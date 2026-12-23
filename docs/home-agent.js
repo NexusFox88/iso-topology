@@ -22,15 +22,15 @@
     promptPanel.id = 'home-agent-prompt';
     promptPanel.setAttribute('aria-label', zh ? '用 Agent 开始绘图' : 'Start drawing with your agent');
     const preview = element('details', 'iso-prompt-preview');
-    preview.append(element('summary', '', zh ? '查看完整提示词' : 'View full prompt'));
+    preview.append(element('summary', '', zh ? '查看提示词' : 'View prompt'));
     const promptCode = element('pre', 'iso-agent-prompt-code');
     const promptText = element('code', 'iso-agent-prompt-text');
     promptCode.tabIndex = 0;
     promptCode.setAttribute('aria-label', zh ? '可复制的完整提示词' : 'Full prompt to copy');
     promptCode.append(promptText);
-    const copy = button(zh ? '复制提示词' : 'Copy prompt', zh ? '复制提示词' : 'Copy prompt');
+    const copy = button(zh ? '复制完整提示词' : 'Copy full prompt', zh ? '复制完整提示词' : 'Copy full prompt');
     const promptActions = element('div', 'iso-agent-prompt-actions');
-    const proof = element('a', '', zh ? '看一次修改 ↓' : 'See an edit ↓');
+    const proof = element('a', '', zh ? '看一次修改' : 'Watch an edit');
     proof.href = '#iso-edit-panel';
     proof.dataset.workflowLink = 'edit';
     promptActions.append(copy, proof);
@@ -40,27 +40,32 @@
     const fallback = element('textarea', 'iso-agent-prompt-fallback');
     fallback.readOnly = true; fallback.hidden = true;
     fallback.setAttribute('aria-label', zh ? '选择并复制完整提示词' : 'Select and copy the full prompt');
-    const promptFooter = element('div', 'iso-agent-prompt-footer');
     const manual = element('a', '', zh ? '手动安装 ↗' : 'Manual setup ↗');
     manual.href = intro.querySelector('.iso-dev-manual').getAttribute('href');
-    promptFooter.append(preview, manual);
-    promptPanel.append(promptActions, promptStatus, fallback, promptFooter);
-    const start = intro.querySelector('.iso-primary');
-    on(start, 'click', event => {
-      if (!home.classList.contains('iso-home-has-prompt')) return;
-      event.preventDefault(); event.stopPropagation();
-      preview.open = true;
-      promptPanel.scrollIntoView({block: 'center', behavior: 'instant'}); promptCode.focus({preventScroll: true});
-    }, {capture: true});
-    const roomy = window.matchMedia('(min-width: 1000px) and (min-height: 720px)');
-    const placePrompt = () => {
-      if (roomy.matches) intro.append(promptPanel);
-      else {
-        hero.after(promptPanel);
-        preview.open = true;
-      }
-    };
-    on(roomy, 'change', placePrompt); placePrompt();
+    const clients = element('a', 'iso-agent-clients');
+    clients.href = zh ? '/zh/guides/agent-clients' : '/agent/clients';
+    clients.title = zh ? '查看 Agent 接入方式' : 'See agent setup instructions';
+    clients.append(element('span', 'iso-client-label', zh ? '支持的编程助手' : 'Works well with'));
+    const marks = element('span', 'iso-client-list');
+    for (const [name, icon] of [
+      ['Claude Code', 'claudecode-color'], ['Codex', 'codex-color'],
+      ['Cursor', 'cursor'], ['Gemini CLI', 'geminicli-color']
+    ]) {
+      const item = element('span', 'iso-client');
+      const logo = element('img', 'iso-client-logo');
+      logo.src = '/assets/agents/' + icon + '.svg';
+      logo.width = logo.height = 20;
+      logo.alt = '';
+      item.append(logo, name);
+      if (marks.childElementCount) marks.append(' ');
+      marks.append(item);
+    }
+    clients.append(marks);
+    preview.append(manual);
+    const compatibility = element('div', 'iso-compatibility');
+    compatibility.append(clients, preview);
+    promptPanel.append(promptActions, promptStatus, fallback, compatibility);
+    intro.append(promptPanel);
     const lines = [...source.querySelectorAll('.line')];
     promptText.textContent = (lines.length ? lines.map(line => line.textContent).join('\n') : source.textContent).trim();
     const text = promptText.textContent;

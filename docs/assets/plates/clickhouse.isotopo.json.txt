@@ -1,0 +1,317 @@
+{
+  "version": 1,
+  "format": "yaml",
+  "source": "canvas:\n  background: '#131313'\n  aspectRatio: -1\n  padding: 56\n  iconMode: face\n  projection: iso\ntheme:\n  text:\n    family: Source Sans Pro\n    size: 42\n    weight: '600'\n    color: '#F3F2ED'\nnodes:\n  scene:\n    shape: composite\n    parts:\n    - id: hub\n      label: ClickHouse\n      shape: group\n      geom:\n        h: 21\n        w: 833\n        d: 546\n      offset:\n        wx: -126\n        wy: -130\n      style:\n        palette:\n          top: '#232322'\n          left: '#101010'\n          right: '#151515'\n        stroke:\n          color: '#969A46'\n          width: 2\n        text:\n          family: Source Sans Pro\n          size: 43\n          color: '#FAFF69'\n          orient: iso\n          weight: '600'\n        effects:\n          cornerRadius: 6\n          faceSplit: true\n      parts:\n      - id: pipes\n        label: ClickPipes\n        shape: rectangle\n        geom:\n          w: 216\n          d: 200\n          h: 28\n        offset:\n          wx: 126\n          wy: 130\n          wz: 22\n        style:\n          palette:\n            top: '#F9FF69'\n            left: '#A7AD11'\n            right: '#D4DA21'\n          stroke:\n            color: '#FDFF99'\n            width: 1.7\n          text:\n            family: Source Sans Pro\n            size: 40\n            color: '#121212'\n            orient: iso\n            weight: '700'\n          effects:\n            cornerRadius: 4\n            faceSplit: true\n          faces:\n            left:\n              details:\n              - kind: inset\n                x: 0.075\n                y: 0.18\n                w: 0.03375\n                h: 0.64\n                fill: '#858805'\n              - kind: inset\n                x: 0.18\n                y: 0.18\n                w: 0.03375\n                h: 0.64\n                fill: '#858805'\n              - kind: inset\n                x: 0.285\n                y: 0.18\n                w: 0.03375\n                h: 0.64\n                fill: '#858805'\n              - kind: inset\n                x: 0.39\n                y: 0.18\n                w: 0.03375\n                h: 0.64\n                fill: '#858805'\n              - kind: inset\n                x: 0.495\n                y: 0.18\n                w: 0.03375\n                h: 0.64\n                fill: '#858805'\n              - kind: inset\n                x: 0.6\n                y: 0.18\n                w: 0.03375\n                h: 0.64\n                fill: '#858805'\n              - kind: inset\n                x: 0.705\n                y: 0.18\n                w: 0.03375\n                h: 0.64\n                fill: '#858805'\n              - kind: inset\n                x: 0.8099999999999999\n                y: 0.18\n                w: 0.03375\n                h: 0.64\n                fill: '#858805'\n        icon: iso://glyph/stream/121212\n      - id: integ\n        label: Integrate\n        shape: rectangle\n        geom:\n          w: 216\n          d: 200\n          h: 28\n        offset:\n          wx: 346\n          wy: 130\n          wz: 22\n        style:\n          palette:\n            top: '#F9FF69'\n            left: '#A7AD11'\n            right: '#D4DA21'\n          stroke:\n            color: '#FDFF99'\n            width: 1.7\n          text:\n            family: Source Sans Pro\n            size: 40\n            color: '#121212'\n            orient: iso\n            weight: '700'\n          effects:\n            cornerRadius: 4\n            faceSplit: true\n          faces:\n            left:\n              details:\n              - kind: inset\n                x: 0.075\n                y: 0.18\n                w: 0.03375\n                h: 0.64\n                fill: '#858805'\n              - kind: inset\n                x: 0.18\n                y: 0.18\n                w: 0.03375\n                h: 0.64\n                fill: '#858805'\n              - kind: inset\n                x: 0.285\n                y: 0.18\n                w: 0.03375\n                h: 0.64\n                fill: '#858805'\n              - kind: inset\n                x: 0.39\n                y: 0.18\n                w: 0.03375\n                h: 0.64\n                fill: '#858805'\n              - kind: inset\n                x: 0.495\n                y: 0.18\n                w: 0.03375\n                h: 0.64\n                fill: '#858805'\n              - kind: inset\n                x: 0.6\n                y: 0.18\n                w: 0.03375\n                h: 0.64\n                fill: '#858805'\n              - kind: inset\n                x: 0.705\n                y: 0.18\n                w: 0.03375\n                h: 0.64\n                fill: '#858805'\n              - kind: inset\n                x: 0.8099999999999999\n                y: 0.18\n                w: 0.03375\n                h: 0.64\n                fill: '#858805'\n        icon: iso://glyph/gear/121212\n      - id: db\n        label: ClickHouse\n        shape: rectangle\n        geom:\n          w: 216\n          d: 200\n          h: 49\n        offset:\n          wx: 566\n          wy: 130\n          wz: 22\n        style:\n          palette:\n            top: '#F9FF69'\n            left: '#A7AD11'\n            right: '#D4DA21'\n          stroke:\n            color: '#FDFF99'\n            width: 1.7\n          text:\n            family: Source Sans Pro\n            size: 40\n            color: '#121212'\n            orient: iso\n            weight: '700'\n          effects:\n            cornerRadius: 4\n            faceSplit: true\n          faces:\n            left:\n              details:\n              - kind: inset\n                x: 0.075\n                y: 0.18\n                w: 0.022500000000000003\n                h: 0.64\n                fill: '#565A00'\n              - kind: inset\n                x: 0.145\n                y: 0.18\n                w: 0.022500000000000003\n                h: 0.64\n                fill: '#565A00'\n              - kind: inset\n                x: 0.21499999999999997\n                y: 0.18\n                w: 0.022500000000000003\n                h: 0.64\n                fill: '#565A00'\n              - kind: inset\n                x: 0.285\n                y: 0.18\n                w: 0.022500000000000003\n                h: 0.64\n                fill: '#565A00'\n              - kind: inset\n                x: 0.355\n                y: 0.18\n                w: 0.022500000000000003\n                h: 0.64\n                fill: '#565A00'\n              - kind: inset\n                x: 0.42500000000000004\n                y: 0.18\n                w: 0.022500000000000003\n                h: 0.64\n                fill: '#565A00'\n              - kind: inset\n                x: 0.495\n                y: 0.18\n                w: 0.022500000000000003\n                h: 0.64\n                fill: '#565A00'\n              - kind: inset\n                x: 0.565\n                y: 0.18\n                w: 0.022500000000000003\n                h: 0.64\n                fill: '#565A00'\n              - kind: inset\n                x: 0.6349999999999999\n                y: 0.18\n                w: 0.022500000000000003\n                h: 0.64\n                fill: '#565A00'\n              - kind: inset\n                x: 0.705\n                y: 0.18\n                w: 0.022500000000000003\n                h: 0.64\n                fill: '#565A00'\n              - kind: inset\n                x: 0.775\n                y: 0.18\n                w: 0.022500000000000003\n                h: 0.64\n                fill: '#565A00'\n              - kind: inset\n                x: 0.845\n                y: 0.18\n                w: 0.022500000000000003\n                h: 0.64\n                fill: '#565A00'\n        icon: iso://si/clickhouse/121212\n      - id: dict\n        label: Dictionaries\n        shape: rectangle\n        geom:\n          w: 217\n          d: 118\n          h: 23\n        offset:\n          wx: 126\n          wy: 350\n          wz: 22\n        style:\n          palette:\n            top: '#40413C'\n            left: '#30312C'\n            right: '#373832'\n          stroke:\n            color: '#717268'\n            width: 1.3\n          text:\n            family: Source Sans Pro\n            size: 39\n            color: '#FFFFFF'\n            orient: iso\n            weight: '600'\n          effects:\n            cornerRadius: 5\n            faceSplit: true\n      - id: proj\n        label: Projections\n        shape: rectangle\n        geom:\n          w: 217\n          d: 118\n          h: 23\n        offset:\n          wx: 346\n          wy: 350\n          wz: 22\n        style:\n          palette:\n            top: '#40413C'\n            left: '#30312C'\n            right: '#373832'\n          stroke:\n            color: '#717268'\n            width: 1.3\n          text:\n            family: Source Sans Pro\n            size: 39\n            color: '#FFFFFF'\n            orient: iso\n            weight: '600'\n          effects:\n            cornerRadius: 5\n            faceSplit: true\n      - id: views\n        label: Mat. views\n        shape: rectangle\n        geom:\n          w: 217\n          d: 118\n          h: 23\n        offset:\n          wx: 566\n          wy: 350\n          wz: 22\n        style:\n          palette:\n            top: '#40413C'\n            left: '#30312C'\n            right: '#373832'\n          stroke:\n            color: '#717268'\n            width: 1.3\n          text:\n            family: Source Sans Pro\n            size: 39\n            color: '#FFFFFF'\n            orient: iso\n            weight: '600'\n          effects:\n            cornerRadius: 5\n            faceSplit: true\n    - id: dbs\n      label: Databases\n      shape: group\n      geom:\n        h: 20\n        w: 574\n        d: 446\n      offset:\n        wx: -1002\n        wy: -109\n      style:\n        palette:\n          top: '#292929'\n          left: '#151515'\n          right: '#222222'\n        stroke:\n          color: '#555554'\n          width: 2\n        text:\n          family: Source Sans Pro\n          size: 41\n          color: '#FFFFFF'\n          orient: iso\n          weight: '600'\n        effects:\n          cornerRadius: 4\n          faceSplit: true\n      parts:\n      - id: pg\n        label: ''\n        shape: rectangle\n        geom:\n          w: 134\n          d: 129\n          h: 16\n        offset:\n          wx: 94\n          wy: 94\n          wz: 21\n        style:\n          palette:\n            top: '#393939'\n            left: '#222222'\n            right: '#303030'\n          stroke:\n            color: '#62625E'\n            width: 1.6\n          text:\n            family: Source Sans Pro\n            size: 42\n            color: '#EDEDE6'\n            orient: screen\n            weight: '600'\n            boxBg: '#131313'\n            boxBorder: none\n          effects:\n            cornerRadius: 6\n            faceSplit: true\n        icon: iso://si/postgresql/EEEEEB\n      - id: snow\n        label: ''\n        shape: rectangle\n        geom:\n          w: 134\n          d: 129\n          h: 16\n        offset:\n          wx: 242\n          wy: 94\n          wz: 21\n        style:\n          palette:\n            top: '#393939'\n            left: '#222222'\n            right: '#303030'\n          stroke:\n            color: '#62625E'\n            width: 1.6\n          text:\n            family: Source Sans Pro\n            size: 42\n            color: '#EDEDE6'\n            orient: screen\n            weight: '600'\n            boxBg: '#131313'\n            boxBorder: none\n          effects:\n            cornerRadius: 6\n            faceSplit: true\n        icon: iso://si/snowflake/EEEEEB\n      - id: maria\n        label: ''\n        shape: rectangle\n        geom:\n          w: 134\n          d: 129\n          h: 16\n        offset:\n          wx: 390\n          wy: 94\n          wz: 21\n        style:\n          palette:\n            top: '#393939'\n            left: '#222222'\n            right: '#303030'\n          stroke:\n            color: '#62625E'\n            width: 1.6\n          text:\n            family: Source Sans Pro\n            size: 42\n            color: '#EDEDE6'\n            orient: screen\n            weight: '600'\n            boxBg: '#131313'\n            boxBorder: none\n          effects:\n            cornerRadius: 6\n            faceSplit: true\n        icon: iso://si/mariadb/EEEEEB\n      - id: my\n        label: ''\n        shape: rectangle\n        geom:\n          w: 134\n          d: 129\n          h: 16\n        offset:\n          wx: 94\n          wy: 239\n          wz: 21\n        style:\n          palette:\n            top: '#393939'\n            left: '#222222'\n            right: '#303030'\n          stroke:\n            color: '#62625E'\n            width: 1.6\n          text:\n            family: Source Sans Pro\n            size: 42\n            color: '#EDEDE6'\n            orient: screen\n            weight: '600'\n            boxBg: '#131313'\n            boxBorder: none\n          effects:\n            cornerRadius: 6\n            faceSplit: true\n        icon: iso://si/mysql/EEEEEB\n      - id: mongo\n        label: ''\n        shape: rectangle\n        geom:\n          w: 134\n          d: 129\n          h: 16\n        offset:\n          wx: 242\n          wy: 239\n          wz: 21\n        style:\n          palette:\n            top: '#393939'\n            left: '#222222'\n            right: '#303030'\n          stroke:\n            color: '#62625E'\n            width: 1.6\n          text:\n            family: Source Sans Pro\n            size: 42\n            color: '#EDEDE6'\n            orient: screen\n            weight: '600'\n            boxBg: '#131313'\n            boxBorder: none\n          effects:\n            cornerRadius: 6\n            faceSplit: true\n        icon: iso://si/mongodb/EEEEEB\n      - id: lite\n        label: ''\n        shape: rectangle\n        geom:\n          w: 134\n          d: 129\n          h: 16\n        offset:\n          wx: 390\n          wy: 239\n          wz: 21\n        style:\n          palette:\n            top: '#393939'\n            left: '#222222'\n            right: '#303030'\n          stroke:\n            color: '#62625E'\n            width: 1.6\n          text:\n            family: Source Sans Pro\n            size: 42\n            color: '#EDEDE6'\n            orient: screen\n            weight: '600'\n            boxBg: '#131313'\n            boxBorder: none\n          effects:\n            cornerRadius: 6\n            faceSplit: true\n        icon: iso://si/sqlite/EEEEEB\n    - id: streams\n      label: Streams \u0026 logs\n      shape: group\n      geom:\n        h: 20\n        w: 574\n        d: 446\n      offset:\n        wx: -224\n        wy: 646\n      style:\n        palette:\n          top: '#292929'\n          left: '#151515'\n          right: '#222222'\n        stroke:\n          color: '#555554'\n          width: 2\n        text:\n          family: Source Sans Pro\n          size: 41\n          color: '#FFFFFF'\n          orient: iso\n          weight: '600'\n        effects:\n          cornerRadius: 4\n          faceSplit: true\n      parts:\n      - id: kafka\n        label: ''\n        shape: rectangle\n        geom:\n          w: 134\n          d: 129\n          h: 16\n        offset:\n          wx: 94\n          wy: 94\n          wz: 21\n        style:\n          palette:\n            top: '#393939'\n            left: '#222222'\n            right: '#303030'\n          stroke:\n            color: '#62625E'\n            width: 1.6\n          text:\n            family: Source Sans Pro\n            size: 42\n            color: '#EDEDE6'\n            orient: screen\n            weight: '600'\n            boxBg: '#131313'\n            boxBorder: none\n          effects:\n            cornerRadius: 6\n            faceSplit: true\n        icon: iso://si/apachekafka/EEEEEB\n      - id: pulsar\n        label: ''\n        shape: rectangle\n        geom:\n          w: 134\n          d: 129\n          h: 16\n        offset:\n          wx: 242\n          wy: 94\n          wz: 21\n        style:\n          palette:\n            top: '#393939'\n            left: '#222222'\n            right: '#303030'\n          stroke:\n            color: '#62625E'\n            width: 1.6\n          text:\n            family: Source Sans Pro\n            size: 42\n            color: '#EDEDE6'\n            orient: screen\n            weight: '600'\n            boxBg: '#131313'\n            boxBorder: none\n          effects:\n            cornerRadius: 6\n            faceSplit: true\n        icon: iso://si/apachepulsar/EEEEEB\n      - id: spark\n        label: ''\n        shape: rectangle\n        geom:\n          w: 134\n          d: 129\n          h: 16\n        offset:\n          wx: 390\n          wy: 94\n          wz: 21\n        style:\n          palette:\n            top: '#393939'\n            left: '#222222'\n            right: '#303030'\n          stroke:\n            color: '#62625E'\n            width: 1.6\n          text:\n            family: Source Sans Pro\n            size: 42\n            color: '#EDEDE6'\n            orient: screen\n            weight: '600'\n            boxBg: '#131313'\n            boxBorder: none\n          effects:\n            cornerRadius: 6\n            faceSplit: true\n        icon: iso://si/apachespark/EEEEEB\n      - id: flink\n        label: ''\n        shape: rectangle\n        geom:\n          w: 134\n          d: 129\n          h: 16\n        offset:\n          wx: 94\n          wy: 239\n          wz: 21\n        style:\n          palette:\n            top: '#393939'\n            left: '#222222'\n            right: '#303030'\n          stroke:\n            color: '#62625E'\n            width: 1.6\n          text:\n            family: Source Sans Pro\n            size: 42\n            color: '#EDEDE6'\n            orient: screen\n            weight: '600'\n            boxBg: '#131313'\n            boxBorder: none\n          effects:\n            cornerRadius: 6\n            faceSplit: true\n        icon: iso://si/apacheflink/EEEEEB\n      - id: prom\n        label: ''\n        shape: rectangle\n        geom:\n          w: 134\n          d: 129\n          h: 16\n        offset:\n          wx: 242\n          wy: 239\n          wz: 21\n        style:\n          palette:\n            top: '#393939'\n            left: '#222222'\n            right: '#303030'\n          stroke:\n            color: '#62625E'\n            width: 1.6\n          text:\n            family: Source Sans Pro\n            size: 42\n            color: '#EDEDE6'\n            orient: screen\n            weight: '600'\n            boxBg: '#131313'\n            boxBorder: none\n          effects:\n            cornerRadius: 6\n            faceSplit: true\n        icon: iso://si/prometheus/EEEEEB\n      - id: sentry\n        label: ''\n        shape: rectangle\n        geom:\n          w: 134\n          d: 129\n          h: 16\n        offset:\n          wx: 390\n          wy: 239\n          wz: 21\n        style:\n          palette:\n            top: '#393939'\n            left: '#222222'\n            right: '#303030'\n          stroke:\n            color: '#62625E'\n            width: 1.6\n          text:\n            family: Source Sans Pro\n            size: 42\n            color: '#EDEDE6'\n            orient: screen\n            weight: '600'\n            boxBg: '#131313'\n            boxBorder: none\n          effects:\n            cornerRadius: 6\n            faceSplit: true\n        icon: iso://si/sentry/EEEEEB\n    - id: tooling\n      label: Query tools\n      shape: group\n      geom:\n        h: 20\n        w: 574\n        d: 446\n      offset:\n        wx: 26\n        wy: -829\n      style:\n        palette:\n          top: '#292929'\n          left: '#151515'\n          right: '#222222'\n        stroke:\n          color: '#555554'\n          width: 2\n        text:\n          family: Source Sans Pro\n          size: 41\n          color: '#FFFFFF'\n          orient: iso\n          weight: '600'\n        effects:\n          cornerRadius: 4\n          faceSplit: true\n      parts:\n      - id: graf\n        label: ''\n        shape: rectangle\n        geom:\n          w: 134\n          d: 129\n          h: 16\n        offset:\n          wx: 94\n          wy: 94\n          wz: 21\n        style:\n          palette:\n            top: '#393939'\n            left: '#222222'\n            right: '#303030'\n          stroke:\n            color: '#62625E'\n            width: 1.6\n          text:\n            family: Source Sans Pro\n            size: 42\n            color: '#EDEDE6'\n            orient: screen\n            weight: '600'\n            boxBg: '#131313'\n            boxBorder: none\n          effects:\n            cornerRadius: 6\n            faceSplit: true\n        icon: iso://si/grafana/EEEEEB\n      - id: kib\n        label: ''\n        shape: rectangle\n        geom:\n          w: 134\n          d: 129\n          h: 16\n        offset:\n          wx: 242\n          wy: 94\n          wz: 21\n        style:\n          palette:\n            top: '#393939'\n            left: '#222222'\n            right: '#303030'\n          stroke:\n            color: '#62625E'\n            width: 1.6\n          text:\n            family: Source Sans Pro\n            size: 42\n            color: '#EDEDE6'\n            orient: screen\n            weight: '600'\n            boxBg: '#131313'\n            boxBorder: none\n          effects:\n            cornerRadius: 6\n            faceSplit: true\n        icon: iso://si/kibana/EEEEEB\n      - id: jup\n        label: ''\n        shape: rectangle\n        geom:\n          w: 134\n          d: 129\n          h: 16\n        offset:\n          wx: 390\n          wy: 94\n          wz: 21\n        style:\n          palette:\n            top: '#393939'\n            left: '#222222'\n            right: '#303030'\n          stroke:\n            color: '#62625E'\n            width: 1.6\n          text:\n            family: Source Sans Pro\n            size: 42\n            color: '#EDEDE6'\n            orient: screen\n            weight: '600'\n            boxBg: '#131313'\n            boxBorder: none\n          effects:\n            cornerRadius: 6\n            faceSplit: true\n        icon: iso://si/jupyter/EEEEEB\n      - id: bichart\n        label: ''\n        shape: rectangle\n        geom:\n          w: 134\n          d: 129\n          h: 16\n        offset:\n          wx: 94\n          wy: 239\n          wz: 21\n        style:\n          palette:\n            top: '#393939'\n            left: '#222222'\n            right: '#303030'\n          stroke:\n            color: '#62625E'\n            width: 1.6\n          text:\n            family: Source Sans Pro\n            size: 42\n            color: '#EDEDE6'\n            orient: screen\n            weight: '600'\n            boxBg: '#131313'\n            boxBorder: none\n          effects:\n            cornerRadius: 6\n            faceSplit: true\n        icon: iso://glyph/chart/EEEEEB\n    - id: apps\n      label: App clients\n      shape: group\n      geom:\n        h: 20\n        w: 574\n        d: 446\n      offset:\n        wx: 1006\n        wy: -94\n      style:\n        palette:\n          top: '#292929'\n          left: '#151515'\n          right: '#222222'\n        stroke:\n          color: '#555554'\n          width: 2\n        text:\n          family: Source Sans Pro\n          size: 41\n          color: '#FFFFFF'\n          orient: iso\n          weight: '600'\n        effects:\n          cornerRadius: 4\n          faceSplit: true\n      parts:\n      - id: py\n        label: ''\n        shape: rectangle\n        geom:\n          w: 134\n          d: 129\n          h: 16\n        offset:\n          wx: 94\n          wy: 94\n          wz: 21\n        style:\n          palette:\n            top: '#393939'\n            left: '#222222'\n            right: '#303030'\n          stroke:\n            color: '#62625E'\n            width: 1.6\n          text:\n            family: Source Sans Pro\n            size: 42\n            color: '#EDEDE6'\n            orient: screen\n            weight: '600'\n            boxBg: '#131313'\n            boxBorder: none\n          effects:\n            cornerRadius: 6\n            faceSplit: true\n        icon: iso://si/python/EEEEEB\n      - id: jdk\n        label: ''\n        shape: rectangle\n        geom:\n          w: 134\n          d: 129\n          h: 16\n        offset:\n          wx: 242\n          wy: 94\n          wz: 21\n        style:\n          palette:\n            top: '#393939'\n            left: '#222222'\n            right: '#303030'\n          stroke:\n            color: '#62625E'\n            width: 1.6\n          text:\n            family: Source Sans Pro\n            size: 42\n            color: '#EDEDE6'\n            orient: screen\n            weight: '600'\n            boxBg: '#131313'\n            boxBorder: none\n          effects:\n            cornerRadius: 6\n            faceSplit: true\n        icon: iso://si/openjdk/EEEEEB\n      - id: net\n        label: ''\n        shape: rectangle\n        geom:\n          w: 134\n          d: 129\n          h: 16\n        offset:\n          wx: 390\n          wy: 94\n          wz: 21\n        style:\n          palette:\n            top: '#393939'\n            left: '#222222'\n            right: '#303030'\n          stroke:\n            color: '#62625E'\n            width: 1.6\n          text:\n            family: Source Sans Pro\n            size: 42\n            color: '#EDEDE6'\n            orient: screen\n            weight: '600'\n            boxBg: '#131313'\n            boxBorder: none\n          effects:\n            cornerRadius: 6\n            faceSplit: true\n        icon: iso://si/dotnet/EEEEEB\n      - id: rust\n        label: ''\n        shape: rectangle\n        geom:\n          w: 134\n          d: 129\n          h: 16\n        offset:\n          wx: 94\n          wy: 239\n          wz: 21\n        style:\n          palette:\n            top: '#393939'\n            left: '#222222'\n            right: '#303030'\n          stroke:\n            color: '#62625E'\n            width: 1.6\n          text:\n            family: Source Sans Pro\n            size: 42\n            color: '#EDEDE6'\n            orient: screen\n            weight: '600'\n            boxBg: '#131313'\n            boxBorder: none\n          effects:\n            cornerRadius: 6\n            faceSplit: true\n        icon: iso://si/rust/EEEEEB\n      - id: golang\n        label: ''\n        shape: rectangle\n        geom:\n          w: 134\n          d: 129\n          h: 16\n        offset:\n          wx: 242\n          wy: 239\n          wz: 21\n        style:\n          palette:\n            top: '#393939'\n            left: '#222222'\n            right: '#303030'\n          stroke:\n            color: '#62625E'\n            width: 1.6\n          text:\n            family: Source Sans Pro\n            size: 42\n            color: '#EDEDE6'\n            orient: screen\n            weight: '600'\n            boxBg: '#131313'\n            boxBorder: none\n          effects:\n            cornerRadius: 6\n            faceSplit: true\n        icon: iso://si/go/EEEEEB\n      - id: node\n        label: ''\n        shape: rectangle\n        geom:\n          w: 134\n          d: 129\n          h: 16\n        offset:\n          wx: 390\n          wy: 239\n          wz: 21\n        style:\n          palette:\n            top: '#393939'\n            left: '#222222'\n            right: '#303030'\n          stroke:\n            color: '#62625E'\n            width: 1.6\n          text:\n            family: Source Sans Pro\n            size: 42\n            color: '#EDEDE6'\n            orient: screen\n            weight: '600'\n            boxBg: '#131313'\n            boxBorder: none\n          effects:\n            cornerRadius: 6\n            faceSplit: true\n        icon: iso://si/nodedotjs/EEEEEB\n    - id: lakes\n      label: Lakes \u0026 storage\n      shape: group\n      geom:\n        h: 20\n        w: 574\n        d: 446\n      offset:\n        wx: 590\n        wy: 646\n      style:\n        palette:\n          top: '#292929'\n          left: '#151515'\n          right: '#222222'\n        stroke:\n          color: '#555554'\n          width: 2\n        text:\n          family: Source Sans Pro\n          size: 41\n          color: '#FFFFFF'\n          orient: iso\n          weight: '600'\n        effects:\n          cornerRadius: 4\n          faceSplit: true\n      parts:\n      - id: dbx\n        label: ''\n        shape: rectangle\n        geom:\n          w: 134\n          d: 129\n          h: 16\n        offset:\n          wx: 94\n          wy: 94\n          wz: 21\n        style:\n          palette:\n            top: '#393939'\n            left: '#222222'\n            right: '#303030'\n          stroke:\n            color: '#62625E'\n            width: 1.6\n          text:\n            family: Source Sans Pro\n            size: 42\n            color: '#EDEDE6'\n            orient: screen\n            weight: '600'\n            boxBg: '#131313'\n            boxBorder: none\n          effects:\n            cornerRadius: 6\n            faceSplit: true\n        icon: iso://si/databricks/EEEEEB\n      - id: hadoop\n        label: ''\n        shape: rectangle\n        geom:\n          w: 134\n          d: 129\n          h: 16\n        offset:\n          wx: 242\n          wy: 94\n          wz: 21\n        style:\n          palette:\n            top: '#393939'\n            left: '#222222'\n            right: '#303030'\n          stroke:\n            color: '#62625E'\n            width: 1.6\n          text:\n            family: Source Sans Pro\n            size: 42\n            color: '#EDEDE6'\n            orient: screen\n            weight: '600'\n            boxBg: '#131313'\n            boxBorder: none\n          effects:\n            cornerRadius: 6\n            faceSplit: true\n        icon: iso://si/apachehadoop/EEEEEB\n      - id: gcs\n        label: ''\n        shape: rectangle\n        geom:\n          w: 134\n          d: 129\n          h: 16\n        offset:\n          wx: 390\n          wy: 94\n          wz: 21\n        style:\n          palette:\n            top: '#393939'\n            left: '#222222'\n            right: '#303030'\n          stroke:\n            color: '#62625E'\n            width: 1.6\n          text:\n            family: Source Sans Pro\n            size: 42\n            color: '#EDEDE6'\n            orient: screen\n            weight: '600'\n            boxBg: '#131313'\n            boxBorder: none\n          effects:\n            cornerRadius: 6\n            faceSplit: true\n        icon: iso://si/googlecloud/EEEEEB\n      - id: minio\n        label: ''\n        shape: rectangle\n        geom:\n          w: 134\n          d: 129\n          h: 16\n        offset:\n          wx: 94\n          wy: 239\n          wz: 21\n        style:\n          palette:\n            top: '#393939'\n            left: '#222222'\n            right: '#303030'\n          stroke:\n            color: '#62625E'\n            width: 1.6\n          text:\n            family: Source Sans Pro\n            size: 42\n            color: '#EDEDE6'\n            orient: screen\n            weight: '600'\n            boxBg: '#131313'\n            boxBorder: none\n          effects:\n            cornerRadius: 6\n            faceSplit: true\n        icon: iso://si/minio/EEEEEB\n    connectors:\n    - from: dbs.port-right\n      to: hub.port-left\n      arrow: triangle\n      routing: orthogonal\n      stroke:\n        width: 5\n        color: '#FAFF69'\n      label: Ingest\n      labelFontFamily: Source Sans Pro\n      labelFontSize: 39\n      labelFontWeight: '600'\n      labelColor: '#F3F2ED'\n      labelBg: '#131313'\n    - from: streams.port-back\n      to: hub.port-front-32\n      arrow: triangle\n      routing: orthogonal\n      stroke:\n        width: 5\n        color: '#FAFF69'\n      label: Ingest\n      labelFontFamily: Source Sans Pro\n      labelFontSize: 39\n      labelFontWeight: '600'\n      labelColor: '#F3F2ED'\n      labelBg: '#131313'\n    - from: tooling.port-front\n      to: hub.port-back\n      arrow: triangle\n      routing: orthogonal\n      stroke:\n        width: 5\n        color: '#D1D1CB'\n        dash: 14 9\n      label: Query\n      labelFontFamily: Source Sans Pro\n      labelFontSize: 39\n      labelFontWeight: '600'\n      labelColor: '#F3F2ED'\n      labelBg: '#131313'\n    - from: apps.port-left\n      to: hub.port-right\n      arrow: triangle\n      routing: orthogonal\n      stroke:\n        width: 5\n        color: '#D1D1CB'\n        dash: 14 9\n      label: Query\n      labelFontFamily: Source Sans Pro\n      labelFontSize: 39\n      labelFontWeight: '600'\n      labelColor: '#F3F2ED'\n      labelBg: '#131313'\n    - from: lakes.port-back\n      to: hub.port-front-84\n      arrow: triangle\n      routing: orthogonal\n      stroke:\n        width: 5\n        color: '#FAFF69'\n        dash: 14 9\n      label: External\n      labelFontFamily: Source Sans Pro\n      labelFontSize: 39\n      labelFontWeight: '600'\n      labelColor: '#F3F2ED'\n      labelBg: '#131313'\n",
+  "layout_state": {
+    "presentation": "compact",
+    "purpose": "overview",
+    "display_width": 1280,
+    "version": 1,
+    "positions": {
+      "apps": {
+        "x": 1006,
+        "y": -94,
+        "z": 0,
+        "w": 574,
+        "d": 446,
+        "h": 20
+      },
+      "apps/golang": {
+        "x": 242,
+        "y": 239,
+        "z": 21,
+        "w": 134,
+        "d": 129,
+        "h": 16
+      },
+      "apps/jdk": {
+        "x": 242,
+        "y": 94,
+        "z": 21,
+        "w": 134,
+        "d": 129,
+        "h": 16
+      },
+      "apps/net": {
+        "x": 390,
+        "y": 94,
+        "z": 21,
+        "w": 134,
+        "d": 129,
+        "h": 16
+      },
+      "apps/node": {
+        "x": 390,
+        "y": 239,
+        "z": 21,
+        "w": 134,
+        "d": 129,
+        "h": 16
+      },
+      "apps/py": {
+        "x": 94,
+        "y": 94,
+        "z": 21,
+        "w": 134,
+        "d": 129,
+        "h": 16
+      },
+      "apps/rust": {
+        "x": 94,
+        "y": 239,
+        "z": 21,
+        "w": 134,
+        "d": 129,
+        "h": 16
+      },
+      "dbs": {
+        "x": -1002,
+        "y": -109,
+        "z": 0,
+        "w": 574,
+        "d": 446,
+        "h": 20
+      },
+      "dbs/lite": {
+        "x": 390,
+        "y": 239,
+        "z": 21,
+        "w": 134,
+        "d": 129,
+        "h": 16
+      },
+      "dbs/maria": {
+        "x": 390,
+        "y": 94,
+        "z": 21,
+        "w": 134,
+        "d": 129,
+        "h": 16
+      },
+      "dbs/mongo": {
+        "x": 242,
+        "y": 239,
+        "z": 21,
+        "w": 134,
+        "d": 129,
+        "h": 16
+      },
+      "dbs/my": {
+        "x": 94,
+        "y": 239,
+        "z": 21,
+        "w": 134,
+        "d": 129,
+        "h": 16
+      },
+      "dbs/pg": {
+        "x": 94,
+        "y": 94,
+        "z": 21,
+        "w": 134,
+        "d": 129,
+        "h": 16
+      },
+      "dbs/snow": {
+        "x": 242,
+        "y": 94,
+        "z": 21,
+        "w": 134,
+        "d": 129,
+        "h": 16
+      },
+      "hub": {
+        "x": -126,
+        "y": -130,
+        "z": 0,
+        "w": 833,
+        "d": 546,
+        "h": 21
+      },
+      "hub/db": {
+        "x": 566,
+        "y": 130,
+        "z": 22,
+        "w": 216,
+        "d": 200,
+        "h": 49
+      },
+      "hub/dict": {
+        "x": 126,
+        "y": 350,
+        "z": 22,
+        "w": 217,
+        "d": 118,
+        "h": 23
+      },
+      "hub/integ": {
+        "x": 346,
+        "y": 130,
+        "z": 22,
+        "w": 216,
+        "d": 200,
+        "h": 28
+      },
+      "hub/pipes": {
+        "x": 126,
+        "y": 130,
+        "z": 22,
+        "w": 216,
+        "d": 200,
+        "h": 28
+      },
+      "hub/proj": {
+        "x": 346,
+        "y": 350,
+        "z": 22,
+        "w": 217,
+        "d": 118,
+        "h": 23
+      },
+      "hub/views": {
+        "x": 566,
+        "y": 350,
+        "z": 22,
+        "w": 217,
+        "d": 118,
+        "h": 23
+      },
+      "lakes": {
+        "x": 590,
+        "y": 646,
+        "z": 0,
+        "w": 574,
+        "d": 446,
+        "h": 20
+      },
+      "lakes/dbx": {
+        "x": 94,
+        "y": 94,
+        "z": 21,
+        "w": 134,
+        "d": 129,
+        "h": 16
+      },
+      "lakes/gcs": {
+        "x": 390,
+        "y": 94,
+        "z": 21,
+        "w": 134,
+        "d": 129,
+        "h": 16
+      },
+      "lakes/hadoop": {
+        "x": 242,
+        "y": 94,
+        "z": 21,
+        "w": 134,
+        "d": 129,
+        "h": 16
+      },
+      "lakes/minio": {
+        "x": 94,
+        "y": 239,
+        "z": 21,
+        "w": 134,
+        "d": 129,
+        "h": 16
+      },
+      "streams": {
+        "x": -224,
+        "y": 646,
+        "z": 0,
+        "w": 574,
+        "d": 446,
+        "h": 20
+      },
+      "streams/flink": {
+        "x": 94,
+        "y": 239,
+        "z": 21,
+        "w": 134,
+        "d": 129,
+        "h": 16
+      },
+      "streams/kafka": {
+        "x": 94,
+        "y": 94,
+        "z": 21,
+        "w": 134,
+        "d": 129,
+        "h": 16
+      },
+      "streams/prom": {
+        "x": 242,
+        "y": 239,
+        "z": 21,
+        "w": 134,
+        "d": 129,
+        "h": 16
+      },
+      "streams/pulsar": {
+        "x": 242,
+        "y": 94,
+        "z": 21,
+        "w": 134,
+        "d": 129,
+        "h": 16
+      },
+      "streams/sentry": {
+        "x": 390,
+        "y": 239,
+        "z": 21,
+        "w": 134,
+        "d": 129,
+        "h": 16
+      },
+      "streams/spark": {
+        "x": 390,
+        "y": 94,
+        "z": 21,
+        "w": 134,
+        "d": 129,
+        "h": 16
+      },
+      "tooling": {
+        "x": 26,
+        "y": -829,
+        "z": 0,
+        "w": 574,
+        "d": 446,
+        "h": 20
+      },
+      "tooling/bichart": {
+        "x": 94,
+        "y": 239,
+        "z": 21,
+        "w": 134,
+        "d": 129,
+        "h": 16
+      },
+      "tooling/graf": {
+        "x": 94,
+        "y": 94,
+        "z": 21,
+        "w": 134,
+        "d": 129,
+        "h": 16
+      },
+      "tooling/jup": {
+        "x": 390,
+        "y": 94,
+        "z": 21,
+        "w": 134,
+        "d": 129,
+        "h": 16
+      },
+      "tooling/kib": {
+        "x": 242,
+        "y": 94,
+        "z": 21,
+        "w": 134,
+        "d": 129,
+        "h": 16
+      }
+    }
+  }
+}

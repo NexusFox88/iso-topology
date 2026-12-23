@@ -63,11 +63,7 @@ func TestIsoDocumentationRoutingBenchmarks(t *testing.T) {
 			t.Fatal("manifest source mismatch")
 		}
 		t.Run(tc.Source, func(t *testing.T) {
-			data, err := os.ReadFile(tc.Source)
-			if err != nil {
-				t.Fatal(err)
-			}
-			doc, err := iso.LoadInput(context.Background(), strings.TrimPrefix(filepath.Ext(tc.Source), "."), data, iso.LayoutDagre)
+			doc, err := documentationInput(tc.Source)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -158,4 +154,20 @@ func TestIsoDocumentationRoutingBenchmarks(t *testing.T) {
 	if improved < 11 {
 		t.Fatalf("only %d examples improved", improved)
 	}
+}
+
+func documentationInput(path string) (*iso.Document, error) {
+	data, err := os.ReadFile(path)
+	if err != nil {
+		return nil, err
+	}
+	format := strings.TrimPrefix(filepath.Ext(path), ".")
+	if strings.HasSuffix(path, ".isotopo.json.txt") {
+		project, err := iso.ParseDesignProject(data)
+		if err != nil {
+			return nil, err
+		}
+		format, data = project.Format, []byte(project.Source)
+	}
+	return iso.LoadInput(context.Background(), format, data, iso.LayoutDagre)
 }

@@ -23,6 +23,7 @@ type CloudOutput struct {
 	PNG []string `json:"png"`
 }
 type Example struct {
+	Thumbnail string       `json:"thumbnail,omitempty"`
 	DarkCloud *CloudOutput `json:"darkCloud,omitempty"`
 	dark      bool
 	Design    bool     `json:"design,omitempty"`
@@ -72,6 +73,7 @@ func loadInventory() Inventory {
 		views = append(views, e)
 		if dark := e.DarkCloud; dark != nil {
 			e.SVG, e.PNG, e.dark = dark.SVG, dark.PNG, true
+			e.Thumbnail = ""
 			views = append(views, e)
 		}
 	}
@@ -219,6 +221,14 @@ func main() {
 		}
 		for _, p := range e.PNG {
 			a.Files[p] = digest(read(p))
+		}
+		if e.Thumbnail != "" {
+			if !*check {
+				if err := raster(svg, e.Thumbnail, 320, args); err != nil {
+					panic(err)
+				}
+			}
+			a.Files[e.Thumbnail] = digest(read(e.Thumbnail))
 		}
 		if *review != "" {
 			if err := reviewExample(e, svg, routes, *review, args); err != nil {

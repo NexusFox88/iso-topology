@@ -5,8 +5,38 @@
   await document.fonts.ready;
   const gallery = document.querySelector('.iso-gallery');
   assert(gallery && gallery.querySelectorAll('h1').length === 1, 'Missing gallery heading');
-  const featured = [...gallery.querySelectorAll('.iso-spotlights .iso-case-art')];
+  const prints = [...gallery.querySelectorAll('.iso-print')];
+  assert(prints.length === 35, 'Incomplete gallery');
+  const select = gallery.querySelector('.iso-filters select');
+  const filters = [...select.options];
+  for (const filter of filters.slice(1).concat(filters[0])) {
+    const group = filter.value;
+    select.value = group;
+    select.dispatchEvent(new Event('change', {bubbles:true}));
+    const shown = prints.filter(item => item.offsetWidth > 0);
+    assert(shown.length && shown.length === prints.filter(item => group === 'All' || item.dataset.category === group).length,
+      'Unexpected count in ' + group);
+    assert(shown.every(item => group === 'All' || item.dataset.category === group), 'Filter mismatch');
+  }
+  const featured = prints.slice(0,3).map(item => item.querySelector('.iso-case-art'));
+  // Exercise lazy rows in page order, allowing the browser to release decoded
+  // images on small devices. Keep the native loading attribute intact.
+  const decode = async img => {
+    img.scrollIntoView({block:'center',behavior:'instant'});
+    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    await img.decode();
+    assert(img.naturalWidth > 0, 'No artwork ' + img.src);
+  };
+  for (const item of prints) {
+    const img = item.querySelector('img');
+    await decode(img);
+    const project = item.querySelector('a[download]');
+    assert(project.href === item.querySelector('.iso-case-art').href.replace(/\.svg$/, '.isotopo.json.txt'), 'Wrong project');
+    const res = await fetch(project.href);
+    assert(res.ok && (await res.json()).source, 'Missing project ' + project.href);
+  }
   assert(featured.length === 3, 'Missing featured examples');
+  window.scrollTo({top:0,behavior:"instant"});
   const rects = featured.map(art => art.getBoundingClientRect());
   if (innerWidth >= 1024) {
     assert(rects.every(r => Math.abs(r.bottom - rects[0].bottom) < 1), 'Artwork edges do not align');
@@ -22,12 +52,12 @@
   assert(cases.length && new Set(cases.map(c => c.dataset.case)).size === cases.length, 'Empty or duplicate cases');
   for (const item of cases) {
     const image = item.querySelector('img');
-    image.loading = 'eager';
+    await decode(image);
     assert(item.scrollWidth <= item.clientWidth + 1, 'Overflow in ' + item.dataset.case);
     assert(item.querySelector('h3 a').href === item.querySelector('.iso-case-art').href, 'Wrong example');
     assert(item.querySelector('a[download]') && item.querySelector('a[href$="#' + item.dataset.case + '"]'), 'Missing edit path');
   }
-  await Promise.all(cases.map(item => item.querySelector('img').decode()));
+  window.scrollTo({top:0,behavior:'instant'});
   assert(document.documentElement.scrollWidth <= innerWidth, 'Horizontal overflow');
-  return {examples: cases.length, firstArtwork: Math.round(rects[0].top + scrollY)};
+  return {projects: prints.length, examples: cases.length, firstArtwork: Math.round(rects[0].top + scrollY)};
 })();

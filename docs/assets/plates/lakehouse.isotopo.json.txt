@@ -1,0 +1,149 @@
+{
+  "version": 1,
+  "format": "yaml",
+  "source": "canvas:\n  background: '#F6F5EF'\n  aspectRatio: -1\n  padding: 56\n  iconMode: face\n  projection: iso\ntheme:\n  text:\n    family: Source Sans Pro\n    size: 44\n    weight: '600'\n    color: '#142D36'\nnodes:\n  scene:\n    shape: composite\n    parts:\n    - id: sources\n      label: Ingest\n      shape: group\n      geom:\n        h: 17\n        w: 737\n        d: 421\n      offset:\n        wx: -1244\n        wy: -4\n      style:\n        palette:\n          top: '#17353D'\n          left: '#071E26'\n          right: '#0D262F'\n        stroke:\n          color: '#233F47'\n          width: 2\n        text:\n          family: Source Sans Pro\n          size: 48\n          color: '#FAFBF8'\n          orient: iso\n          weight: '700'\n        effects:\n          cornerRadius: 1\n          faceSplit: true\n      parts:\n      - id: kafka\n        label: Kafka\n        shape: rectangle\n        geom:\n          w: 292\n          d: 233\n          h: 24\n        offset:\n          wx: 94\n          wy: 94\n          wz: 19\n        style:\n          palette:\n            top: '#FFFFFF'\n            left: '#ABBBBC'\n            right: '#CCD4D4'\n          stroke:\n            color: '#415964'\n            width: 2\n          text:\n            family: Source Sans Pro\n            size: 48\n            color: '#142D36'\n            orient: iso\n            weight: '600'\n          effects:\n            cornerRadius: 2\n            faceSplit: true\n        icon: iso://si/apachekafka/E83121\n      - id: airbyte\n        label: Batch\n        shape: rectangle\n        geom:\n          w: 292\n          d: 233\n          h: 24\n        offset:\n          wx: 406\n          wy: 94\n          wz: 19\n        style:\n          palette:\n            top: '#FFFFFF'\n            left: '#ABBBBC'\n            right: '#CCD4D4'\n          stroke:\n            color: '#415964'\n            width: 2\n          text:\n            family: Source Sans Pro\n            size: 48\n            color: '#142D36'\n            orient: iso\n            weight: '600'\n          effects:\n            cornerRadius: 2\n            faceSplit: true\n        icon: iso://si/airbyte/E83121\n    - id: lakehouse\n      label: Lakehouse\n      shape: group\n      geom:\n        h: 28\n        w: 759\n        d: 872\n      offset:\n        wx: -116\n        wy: -116\n      style:\n        palette:\n          top: '#FF3621'\n          left: '#AC2814'\n          right: '#DB291A'\n        stroke:\n          color: '#B42213'\n          width: 2\n        text:\n          family: Source Sans Pro\n          size: 48\n          color: '#FFFFFF'\n          orient: iso\n          weight: '700'\n        effects:\n          cornerRadius: 1\n          faceSplit: true\n      parts:\n      - id: delta\n        label: Delta Lake\n        shape: rectangle\n        geom:\n          w: 292\n          d: 320\n          h: 48\n        offset:\n          wx: 116\n          wy: 116\n          wz: 30\n        style:\n          palette:\n            top: '#FFFFFF'\n            left: '#FFAB91'\n            right: '#FFDACF'\n          stroke:\n            color: '#E93821'\n            width: 2\n          text:\n            family: Source Sans Pro\n            size: 48\n            color: '#142D36'\n            orient: iso\n            weight: '600'\n          effects:\n            cornerRadius: 2\n            faceSplit: true\n        icon: iso://si/databricks/E83121\n      - id: catalog\n        label: 'Unity\n\n          Catalog'\n        shape: rectangle\n        geom:\n          w: 292\n          d: 320\n          h: 48\n        offset:\n          wx: 428\n          wy: 116\n          wz: 30\n        style:\n          palette:\n            top: '#FFFFFF'\n            left: '#FFAB91'\n            right: '#FFDACF'\n          stroke:\n            color: '#E93821'\n            width: 2\n          text:\n            family: Source Sans Pro\n            size: 48\n            color: '#142D36'\n            orient: iso\n            weight: '600'\n          effects:\n            cornerRadius: 2\n            faceSplit: true\n        icon: iso://glyph/lock/142D36\n      - id: spark\n        label: Spark\n        shape: rectangle\n        geom:\n          w: 292\n          d: 320\n          h: 48\n        offset:\n          wx: 116\n          wy: 458\n          wz: 30\n        style:\n          palette:\n            top: '#FFFFFF'\n            left: '#FFAB91'\n            right: '#FFDACF'\n          stroke:\n            color: '#E93821'\n            width: 2\n          text:\n            family: Source Sans Pro\n            size: 48\n            color: '#142D36'\n            orient: iso\n            weight: '600'\n          effects:\n            cornerRadius: 2\n            faceSplit: true\n        icon: iso://si/apachespark/E83121\n      - id: vector\n        label: 'Vector\n\n          index'\n        shape: rectangle\n        geom:\n          w: 292\n          d: 320\n          h: 48\n        offset:\n          wx: 428\n          wy: 458\n          wz: 30\n        style:\n          palette:\n            top: '#FFFFFF'\n            left: '#FFAB91'\n            right: '#FFDACF'\n          stroke:\n            color: '#E93821'\n            width: 2\n          text:\n            family: Source Sans Pro\n            size: 48\n            color: '#142D36'\n            orient: iso\n            weight: '600'\n          effects:\n            cornerRadius: 2\n            faceSplit: true\n        icon: iso://glyph/vector/142D36\n    - id: serving\n      label: Serving\n      shape: group\n      geom:\n        h: 17\n        w: 737\n        d: 421\n      offset:\n        wx: 1106\n        wy: -68\n      style:\n        palette:\n          top: '#17353D'\n          left: '#071E26'\n          right: '#0D262F'\n        stroke:\n          color: '#233F47'\n          width: 2\n        text:\n          family: Source Sans Pro\n          size: 48\n          color: '#FAFBF8'\n          orient: iso\n          weight: '700'\n        effects:\n          cornerRadius: 1\n          faceSplit: true\n      parts:\n      - id: mlflow\n        label: MLflow\n        shape: rectangle\n        geom:\n          w: 292\n          d: 233\n          h: 24\n        offset:\n          wx: 94\n          wy: 94\n          wz: 19\n        style:\n          palette:\n            top: '#FFFFFF'\n            left: '#ABBBBC'\n            right: '#CCD4D4'\n          stroke:\n            color: '#415964'\n            width: 2\n          text:\n            family: Source Sans Pro\n            size: 48\n            color: '#142D36'\n            orient: iso\n            weight: '600'\n          effects:\n            cornerRadius: 2\n            faceSplit: true\n        icon: iso://si/mlflow/E83121\n      - id: endpoint\n        label: Endpoint\n        shape: rectangle\n        geom:\n          w: 292\n          d: 233\n          h: 24\n        offset:\n          wx: 406\n          wy: 94\n          wz: 19\n        style:\n          palette:\n            top: '#FFFFFF'\n            left: '#ABBBBC'\n            right: '#CCD4D4'\n          stroke:\n            color: '#415964'\n            width: 2\n          text:\n            family: Source Sans Pro\n            size: 48\n            color: '#142D36'\n            orient: iso\n            weight: '600'\n          effects:\n            cornerRadius: 2\n            faceSplit: true\n        icon: iso://si/databricks/E83121\n    - id: agent\n      label: Agent application\n      shape: group\n      geom:\n        h: 17\n        w: 737\n        d: 676\n      offset:\n        wx: 1081\n        wy: 770\n      style:\n        palette:\n          top: '#17353D'\n          left: '#071E26'\n          right: '#0D262F'\n        stroke:\n          color: '#233F47'\n          width: 2\n        text:\n          family: Source Sans Pro\n          size: 48\n          color: '#FAFBF8'\n          orient: iso\n          weight: '700'\n        effects:\n          cornerRadius: 1\n          faceSplit: true\n      parts:\n      - id: orchestrator\n        label: Agent\n        shape: rectangle\n        geom:\n          w: 292\n          d: 233\n          h: 24\n        offset:\n          wx: 94\n          wy: 94\n          wz: 19\n        style:\n          palette:\n            top: '#FFFFFF'\n            left: '#ABBBBC'\n            right: '#CCD4D4'\n          stroke:\n            color: '#415964'\n            width: 2\n          text:\n            family: Source Sans Pro\n            size: 48\n            color: '#142D36'\n            orient: iso\n            weight: '600'\n          effects:\n            cornerRadius: 2\n            faceSplit: true\n        icon: iso://si/langchain/E83121\n      - id: llm\n        label: LLM\n        shape: rectangle\n        geom:\n          w: 292\n          d: 233\n          h: 24\n        offset:\n          wx: 406\n          wy: 94\n          wz: 19\n        style:\n          palette:\n            top: '#FFFFFF'\n            left: '#ABBBBC'\n            right: '#CCD4D4'\n          stroke:\n            color: '#415964'\n            width: 2\n          text:\n            family: Source Sans Pro\n            size: 48\n            color: '#142D36'\n            orient: iso\n            weight: '600'\n          effects:\n            cornerRadius: 2\n            faceSplit: true\n        icon: iso://si/openai/E83121\n      - id: rag\n        label: Retrieval\n        shape: rectangle\n        geom:\n          w: 292\n          d: 233\n          h: 24\n        offset:\n          wx: 94\n          wy: 349\n          wz: 19\n        style:\n          palette:\n            top: '#FFFFFF'\n            left: '#ABBBBC'\n            right: '#CCD4D4'\n          stroke:\n            color: '#415964'\n            width: 2\n          text:\n            family: Source Sans Pro\n            size: 48\n            color: '#142D36'\n            orient: iso\n            weight: '600'\n          effects:\n            cornerRadius: 2\n            faceSplit: true\n        icon: iso://glyph/search/142D36\n      - id: tools\n        label: Tools\n        shape: rectangle\n        geom:\n          w: 292\n          d: 233\n          h: 24\n        offset:\n          wx: 406\n          wy: 349\n          wz: 19\n        style:\n          palette:\n            top: '#FFFFFF'\n            left: '#ABBBBC'\n            right: '#CCD4D4'\n          stroke:\n            color: '#415964'\n            width: 2\n          text:\n            family: Source Sans Pro\n            size: 48\n            color: '#142D36'\n            orient: iso\n            weight: '600'\n          effects:\n            cornerRadius: 2\n            faceSplit: true\n        icon: iso://glyph/gear/142D36\n    - id: users\n      label: Users\n      shape: rectangle\n      geom:\n        w: 282\n        d: 250\n        h: 72\n      offset:\n        wx: 2205\n        wy: 965\n        wz: 0\n      style:\n        palette:\n          top: '#FFFFFF'\n          left: '#ABBBBC'\n          right: '#CCD4D4'\n        stroke:\n          color: '#415964'\n          width: 2\n        text:\n          family: Source Sans Pro\n          size: 48\n          color: '#142D36'\n          orient: iso\n          weight: '600'\n        effects:\n          cornerRadius: 2\n          faceSplit: true\n      icon: iso://glyph/user/142D36\n    connectors:\n    - from: sources.port-right\n      to: lakehouse.port-left\n      arrow: triangle\n      routing: orthogonal\n      stroke:\n        width: 6\n        color: '#F2361A'\n    - from: lakehouse.port-right\n      to: serving.port-left\n      arrow: triangle\n      routing: orthogonal\n      stroke:\n        width: 6\n        color: '#F2361A'\n    - from: serving.port-front\n      to: agent.port-back\n      arrow: triangle\n      routing: orthogonal\n      stroke:\n        width: 6\n        color: '#F2361A'\n    - from: agent.port-left\n      to: lakehouse.port-front\n      arrow: triangle\n      routing: orthogonal\n      stroke:\n        width: 6\n        color: '#F2361A'\n        dash: 16 6\n    - from: users.port-left\n      to: agent.port-right\n      arrow: triangle\n      routing: orthogonal\n      stroke:\n        width: 6\n        color: '#F2361A'\n",
+  "layout_state": {
+    "presentation": "compact",
+    "purpose": "overview",
+    "display_width": 1280,
+    "version": 1,
+    "positions": {
+      "agent": {
+        "x": 1081,
+        "y": 770,
+        "z": 0,
+        "w": 737,
+        "d": 676,
+        "h": 17
+      },
+      "agent/llm": {
+        "x": 406,
+        "y": 94,
+        "z": 19,
+        "w": 292,
+        "d": 233,
+        "h": 24
+      },
+      "agent/orchestrator": {
+        "x": 94,
+        "y": 94,
+        "z": 19,
+        "w": 292,
+        "d": 233,
+        "h": 24
+      },
+      "agent/rag": {
+        "x": 94,
+        "y": 349,
+        "z": 19,
+        "w": 292,
+        "d": 233,
+        "h": 24
+      },
+      "agent/tools": {
+        "x": 406,
+        "y": 349,
+        "z": 19,
+        "w": 292,
+        "d": 233,
+        "h": 24
+      },
+      "lakehouse": {
+        "x": -116,
+        "y": -116,
+        "z": 0,
+        "w": 759,
+        "d": 872,
+        "h": 28
+      },
+      "lakehouse/catalog": {
+        "x": 428,
+        "y": 116,
+        "z": 30,
+        "w": 292,
+        "d": 320,
+        "h": 48
+      },
+      "lakehouse/delta": {
+        "x": 116,
+        "y": 116,
+        "z": 30,
+        "w": 292,
+        "d": 320,
+        "h": 48
+      },
+      "lakehouse/spark": {
+        "x": 116,
+        "y": 458,
+        "z": 30,
+        "w": 292,
+        "d": 320,
+        "h": 48
+      },
+      "lakehouse/vector": {
+        "x": 428,
+        "y": 458,
+        "z": 30,
+        "w": 292,
+        "d": 320,
+        "h": 48
+      },
+      "serving": {
+        "x": 1106,
+        "y": -68,
+        "z": 0,
+        "w": 737,
+        "d": 421,
+        "h": 17
+      },
+      "serving/endpoint": {
+        "x": 406,
+        "y": 94,
+        "z": 19,
+        "w": 292,
+        "d": 233,
+        "h": 24
+      },
+      "serving/mlflow": {
+        "x": 94,
+        "y": 94,
+        "z": 19,
+        "w": 292,
+        "d": 233,
+        "h": 24
+      },
+      "sources": {
+        "x": -1244,
+        "y": -4,
+        "z": 0,
+        "w": 737,
+        "d": 421,
+        "h": 17
+      },
+      "sources/airbyte": {
+        "x": 406,
+        "y": 94,
+        "z": 19,
+        "w": 292,
+        "d": 233,
+        "h": 24
+      },
+      "sources/kafka": {
+        "x": 94,
+        "y": 94,
+        "z": 19,
+        "w": 292,
+        "d": 233,
+        "h": 24
+      },
+      "users": {
+        "x": 2205,
+        "y": 965,
+        "z": 0,
+        "w": 282,
+        "d": 250,
+        "h": 72
+      }
+    }
+  }
+}

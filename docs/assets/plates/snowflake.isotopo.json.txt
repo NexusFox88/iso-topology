@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "format": "yaml",
+  "source": "canvas:\n  background: '#F2FAFF'\n  aspectRatio: -1\n  padding: 56\n  iconMode: face\n  projection: iso\ntheme:\n  text:\n    family: Source Sans Pro\n    size: 34\n    weight: '600'\n    color: '#0D3153'\nnodes:\n  scene:\n    shape: composite\n    parts:\n    - id: data\n      label: Business data\n      shape: rectangle\n      geom:\n        w: 245\n        d: 204\n        h: 21\n      offset:\n        wx: -510\n        wy: 10\n        wz: 0\n      style:\n        palette:\n          top: '#C5F0FF'\n          left: '#53B2ED'\n          right: '#83C7F3'\n        stroke:\n          color: '#44A4D4'\n          width: 2\n        text:\n          family: Source Sans Pro\n          size: 34\n          color: '#0B3555'\n          orient: iso\n          weight: '600'\n        effects:\n          cornerRadius: 8\n          faceSplit: true\n      icon: iso://glyph/database/0567A6\n      stack:\n        count: 3\n        gap: 10\n    - id: context\n      label: Approved views\n      shape: hexprism\n      geom:\n        w: 340\n        d: 340\n        h: 100\n      offset:\n        wx: 0\n        wy: 0\n        wz: 0\n      style:\n        palette:\n          top: '#169FE3'\n          left: '#0063B1'\n          right: '#0580CE'\n        stroke:\n          color: '#008CCF'\n          width: 2\n        text:\n          family: Source Sans Pro\n          size: 36\n          color: '#ffffff'\n          orient: iso\n          weight: '600'\n        effects:\n          cornerRadius: 2\n          faceSplit: true\n        faces:\n          top:\n            fill:\n              kind: linearGradient\n              angle: 145\n              stops:\n              - offset: 0\n                color: '#31BBFC'\n              - offset: 1\n                color: '#0270BD'\n          right:\n            fill:\n              kind: linearGradient\n              angle: 145\n              stops:\n              - offset: 0\n                color: '#5ACFFF'\n              - offset: 1\n                color: '#0577CF'\n          left:\n            fill:\n              kind: linearGradient\n              angle: 145\n              stops:\n              - offset: 0\n                color: '#0487D5'\n              - offset: 1\n                color: '#005299'\n      icon: iso://si/snowflake/FFFFFF\n    - id: bi\n      label: Reporting\n      shape: rectangle\n      geom:\n        w: 240\n        d: 200\n        h: 44\n      offset:\n        wx: 20\n        wy: -536\n        wz: 0\n      style:\n        palette:\n          top: '#FFFFFF'\n          left: '#B6DBF0'\n          right: '#DAF3FD'\n        stroke:\n          color: '#69BDE8'\n          width: 2.3\n        text:\n          family: Source Sans Pro\n          size: 34\n          color: '#0A375E'\n          orient: iso\n          weight: '600'\n        effects:\n          cornerRadius: 14\n          faceSplit: true\n      icon: iso://glyph/chart/008BCE\n    - id: agent\n      label: Read-only agent\n      shape: rectangle\n      geom:\n        w: 285\n        d: 236\n        h: 44\n      offset:\n        wx: 588\n        wy: 40\n        wz: 0\n      style:\n        palette:\n          top: '#FFFFFF'\n          left: '#B6DBF0'\n          right: '#DAF3FD'\n        stroke:\n          color: '#69BDE8'\n          width: 2.3\n        text:\n          family: Source Sans Pro\n          size: 34\n          color: '#0A375E'\n          orient: iso\n          weight: '600'\n        effects:\n          cornerRadius: 14\n          faceSplit: true\n      icon: iso://glyph/agent/008BCE\n    - id: trace\n      label: Query history\n      shape: rectangle\n      geom:\n        w: 234\n        d: 212\n        h: 22\n      offset:\n        wx: 1060\n        wy: 30\n        wz: 0\n      style:\n        palette:\n          top: '#C5F0FF'\n          left: '#53B2ED'\n          right: '#83C7F3'\n        stroke:\n          color: '#44A4D4'\n          width: 2\n        text:\n          family: Source Sans Pro\n          size: 34\n          color: '#0B3555'\n          orient: iso\n          weight: '600'\n        effects:\n          cornerRadius: 8\n          faceSplit: true\n      icon: iso://glyph/doc/006C9E\n      stack:\n        count: 2\n        gap: 10\n    connectors:\n    - from: data\n      to: context\n      arrow: triangle\n      routing: orthogonal\n      stroke:\n        width: 5.2\n        color: '#007AC4'\n    - from: context\n      to: bi\n      arrow: triangle\n      routing: orthogonal\n      stroke:\n        width: 5.2\n        color: '#007AC4'\n    - from: context\n      to: agent\n      arrow: triangle\n      routing: orthogonal\n      stroke:\n        width: 5.2\n        color: '#007AC4'\n    - from: agent\n      to: trace\n      arrow: triangle\n      routing: orthogonal\n      stroke:\n        width: 5.2\n        color: '#007AC4'\n        dash: 10 7\n",
+  "layout_state": {
+    "presentation": "compact",
+    "purpose": "overview",
+    "display_width": 1280,
+    "version": 1,
+    "positions": {
+      "agent": {
+        "x": 588,
+        "y": 40,
+        "z": 0,
+        "w": 285,
+        "d": 236,
+        "h": 44
+      },
+      "bi": {
+        "x": 20,
+        "y": -536,
+        "z": 0,
+        "w": 240,
+        "d": 200,
+        "h": 44
+      },
+      "context": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 340,
+        "d": 340,
+        "h": 100
+      },
+      "data": {
+        "x": -510,
+        "y": 10,
+        "z": 0,
+        "w": 245,
+        "d": 204,
+        "h": 21
+      },
+      "trace": {
+        "x": 1060,
+        "y": 30,
+        "z": 0,
+        "w": 234,
+        "d": 212,
+        "h": 22
+      }
+    }
+  }
+}

@@ -534,7 +534,9 @@
       ],
       "darkCloud": {
         "svg": "docs/assets/cloud/aws-dual-az-dark.svg",
-        "png": ["docs/assets/cloud/aws-dual-az-dark.png"]
+        "png": [
+          "docs/assets/cloud/aws-dual-az-dark.png"
+        ]
       }
     },
     {
@@ -546,7 +548,9 @@
       ],
       "darkCloud": {
         "svg": "docs/assets/cloud/azure-web-dark.svg",
-        "png": ["docs/assets/cloud/azure-web-dark.png"]
+        "png": [
+          "docs/assets/cloud/azure-web-dark.png"
+        ]
       }
     },
     {
@@ -558,7 +562,9 @@
       ],
       "darkCloud": {
         "svg": "docs/assets/cloud/multi-origin-dark.svg",
-        "png": ["docs/assets/cloud/multi-origin-dark.png"]
+        "png": [
+          "docs/assets/cloud/multi-origin-dark.png"
+        ]
       }
     },
     {
@@ -640,6 +646,271 @@
       "png": [
         "docs/assets/field-notes/hybrid-tunnel.png"
       ]
+    },
+    {
+      "source": "docs/assets/plates/aws-accounts.isotopo.json.txt",
+      "svg": "docs/assets/plates/aws-accounts.svg",
+      "png": [
+        "docs/assets/plates/aws-accounts.png"
+      ]
+    },
+    {
+      "source": "docs/assets/plates/aws-confluence.isotopo.json.txt",
+      "svg": "docs/assets/plates/aws-confluence.svg",
+      "png": [
+        "docs/assets/plates/aws-confluence.png"
+      ]
+    },
+    {
+      "source": "docs/assets/plates/aws-dual-az.isotopo.json.txt",
+      "svg": "docs/assets/plates/aws-dual-az.svg",
+      "thumbnail": "docs/assets/plates/aws-dual-az.thumb.png",
+      "png": [
+        "docs/assets/plates/aws-dual-az.png"
+      ]
+    },
+    {
+      "source": "docs/assets/plates/aws-events.isotopo.json.txt",
+      "svg": "docs/assets/plates/aws-events.svg",
+      "png": [
+        "docs/assets/plates/aws-events.png"
+      ]
+    },
+    {
+      "source": "docs/assets/plates/aws-failure-domains.isotopo.json.txt",
+      "svg": "docs/assets/plates/aws-failure-domains.svg",
+      "png": [
+        "docs/assets/plates/aws-failure-domains.png"
+      ]
+    },
+    {
+      "source": "docs/assets/plates/aws-ingress.isotopo.json.txt",
+      "svg": "docs/assets/plates/aws-ingress.svg",
+      "png": [
+        "docs/assets/plates/aws-ingress.png"
+      ]
+    },
+    {
+      "source": "docs/assets/plates/azure-front-door.isotopo.json.txt",
+      "svg": "docs/assets/plates/azure-front-door.svg",
+      "png": [
+        "docs/assets/plates/azure-front-door.png"
+      ]
+    },
+    {
+      "source": "docs/assets/plates/azure-hub.isotopo.json.txt",
+      "svg": "docs/assets/plates/azure-hub.svg",
+      "png": [
+        "docs/assets/plates/azure-hub.png"
+      ]
+    },
+    {
+      "source": "docs/assets/plates/azure-jobs.isotopo.json.txt",
+      "svg": "docs/assets/plates/azure-jobs.svg",
+      "thumbnail": "docs/assets/plates/azure-jobs.thumb.png",
+      "png": [
+        "docs/assets/plates/azure-jobs.png"
+      ]
+    },
+    {
+      "source": "docs/assets/plates/azure-private-deployment.isotopo.json.txt",
+      "svg": "docs/assets/plates/azure-private-deployment.svg",
+      "png": [
+        "docs/assets/plates/azure-private-deployment.png"
+      ]
+    },
+    {
+      "source": "docs/assets/plates/azure-private-runtime.isotopo.json.txt",
+      "svg": "docs/assets/plates/azure-private-runtime.svg",
+      "png": [
+        "docs/assets/plates/azure-private-runtime.png"
+      ]
+    },
+    {
+      "source": "docs/assets/plates/azure-reads.isotopo.json.txt",
+      "svg": "docs/assets/plates/azure-reads.svg",
+      "png": [
+        "docs/assets/plates/azure-reads.png"
+      ]
+    },
+    {
+      "source": "docs/assets/plates/azure-recovery.isotopo.json.txt",
+      "svg": "docs/assets/plates/azure-recovery.svg",
+      "png": [
+        "docs/assets/plates/azure-recovery.png"
+      ]
+    },
+    {
+      "source": "docs/assets/plates/azure-web.isotopo.json.txt",
+      "svg": "docs/assets/plates/azure-web.svg",
+      "png": [
+        "docs/assets/plates/azure-web.png"
+      ]
+    },
+    {
+      "source": "docs/assets/plates/clickhouse.isotopo.json.txt",
+      "svg": "docs/assets/plates/clickhouse.svg",
+      "thumbnail": "docs/assets/plates/clickhouse.thumb.png",
+      "png": [
+        "docs/assets/plates/clickhouse.png"
+      ]
+    },
+    {
+      "source": "docs/assets/plates/data-pipeline.isotopo.json.txt",
+      "svg": "docs/assets/plates/data-pipeline.svg",
+      "png": [
+        "docs/assets/plates/data-pipeline.png"
+      ]
+    },
+    {
+      "source": "docs/assets/plates/databricks.isotopo.json.txt",
+      "svg": "docs/assets/plates/databricks.svg",
+      "thumbnail": "docs/assets/plates/databricks.thumb.png",
+      "png": [
+        "docs/assets/plates/databricks.png"
+      ]
+    },
+    {
+      "source": "docs/assets/plates/duckdb.isotopo.json.txt",
+      "svg": "docs/assets/plates/duckdb.svg",
+      "thumbnail": "docs/assets/plates/duckdb.thumb.png",
+      "png": [
+        "docs/assets/plates/duckdb.png"
+      ]
+    },
+    {
+      "source": "docs/assets/plates/duckdb-local.isotopo.json.txt",
+      "svg": "docs/assets/plates/duckdb-local.svg",
+      "png": [
+        "docs/assets/plates/duckdb-local.png"
+      ]
+    },
+    {
+      "source": "docs/assets/plates/gcp-container.isotopo.json.txt",
+      "svg": "docs/assets/plates/gcp-container.svg",
+      "png": [
+        "docs/assets/plates/gcp-container.png"
+      ]
+    },
+    {
+      "source": "docs/assets/plates/gcp-pipeline.isotopo.json.txt",
+      "svg": "docs/assets/plates/gcp-pipeline.svg",
+      "png": [
+        "docs/assets/plates/gcp-pipeline.png"
+      ]
+    },
+    {
+      "source": "docs/assets/plates/gcp-regions.isotopo.json.txt",
+      "svg": "docs/assets/plates/gcp-regions.svg",
+      "png": [
+        "docs/assets/plates/gcp-regions.png"
+      ]
+    },
+    {
+      "source": "docs/assets/plates/gcp-sensors.isotopo.json.txt",
+      "svg": "docs/assets/plates/gcp-sensors.svg",
+      "thumbnail": "docs/assets/plates/gcp-sensors.thumb.png",
+      "png": [
+        "docs/assets/plates/gcp-sensors.png"
+      ]
+    },
+    {
+      "source": "docs/assets/plates/home-lab.isotopo.json.txt",
+      "svg": "docs/assets/plates/home-lab.svg",
+      "png": [
+        "docs/assets/plates/home-lab.png"
+      ]
+    },
+    {
+      "source": "docs/assets/plates/hybrid-tunnel.isotopo.json.txt",
+      "svg": "docs/assets/plates/hybrid-tunnel.svg",
+      "png": [
+        "docs/assets/plates/hybrid-tunnel.png"
+      ]
+    },
+    {
+      "source": "docs/assets/plates/kubernetes-ownership.isotopo.json.txt",
+      "svg": "docs/assets/plates/kubernetes-ownership.svg",
+      "png": [
+        "docs/assets/plates/kubernetes-ownership.png"
+      ]
+    },
+    {
+      "source": "docs/assets/plates/kubernetes-request.isotopo.json.txt",
+      "svg": "docs/assets/plates/kubernetes-request.svg",
+      "thumbnail": "docs/assets/plates/kubernetes-request.thumb.png",
+      "png": [
+        "docs/assets/plates/kubernetes-request.png"
+      ]
+    },
+    {
+      "source": "docs/assets/plates/lakehouse.isotopo.json.txt",
+      "svg": "docs/assets/plates/lakehouse.svg",
+      "png": [
+        "docs/assets/plates/lakehouse.png"
+      ]
+    },
+    {
+      "source": "docs/assets/plates/langchain.isotopo.json.txt",
+      "svg": "docs/assets/plates/langchain.svg",
+      "thumbnail": "docs/assets/plates/langchain.thumb.png",
+      "png": [
+        "docs/assets/plates/langchain.png"
+      ]
+    },
+    {
+      "source": "docs/assets/plates/rag.isotopo.json.txt",
+      "svg": "docs/assets/plates/rag.svg",
+      "png": [
+        "docs/assets/plates/rag.png"
+      ]
+    },
+    {
+      "source": "docs/assets/plates/report-generation.isotopo.json.txt",
+      "svg": "docs/assets/plates/report-generation.svg",
+      "png": [
+        "docs/assets/plates/report-generation.png"
+      ]
+    },
+    {
+      "source": "docs/assets/plates/service-with-cache.isotopo.json.txt",
+      "svg": "docs/assets/plates/service-with-cache.svg",
+      "png": [
+        "docs/assets/plates/service-with-cache.png"
+      ]
+    },
+    {
+      "source": "docs/assets/plates/snowflake.isotopo.json.txt",
+      "svg": "docs/assets/plates/snowflake.svg",
+      "thumbnail": "docs/assets/plates/snowflake.thumb.png",
+      "png": [
+        "docs/assets/plates/snowflake.png"
+      ]
+    },
+    {
+      "source": "docs/assets/plates/snowflake-schema.isotopo.json.txt",
+      "svg": "docs/assets/plates/snowflake-schema.svg",
+      "png": [
+        "docs/assets/plates/snowflake-schema.png"
+      ]
+    },
+    {
+      "source": "docs/assets/plates/star-schema.isotopo.json.txt",
+      "svg": "docs/assets/plates/star-schema.svg",
+      "png": [
+        "docs/assets/plates/star-schema.png"
+      ]
+    },
+    {
+      "source": "docs/assets/plates/dispatch.isotopo.json.txt",
+      "svg": "docs/assets/plates/dispatch.svg",
+      "png": [],
+      "thumbnail": "docs/assets/plates/dispatch.thumb.png"
+    },
+    {
+      "source": "docs/assets/plates/direct.isotopo.json.txt",
+      "svg": "docs/assets/plates/direct.svg",
+      "png": []
     }
   ],
   "excluded": {
@@ -647,6 +918,10 @@
     "icon-512.png": "Brand asset; not a rendered topology example.",
     "icon-180.png": "Brand asset; not a rendered topology example.",
     "icon-192.png": "Brand asset; not a rendered topology example.",
+    "agents/claudecode-color.svg": "Agent compatibility icon from @lobehub/icons-static-svg 1.107.0. See LICENSES/lobehub-icons.txt.",
+    "agents/codex-color.svg": "Agent compatibility icon from @lobehub/icons-static-svg 1.107.0. See LICENSES/lobehub-icons.txt.",
+    "agents/cursor.svg": "Agent compatibility icon from @lobehub/icons-static-svg 1.107.0. See LICENSES/lobehub-icons.txt.",
+    "agents/geminicli-color.svg": "Agent compatibility icon from @lobehub/icons-static-svg 1.107.0. See LICENSES/lobehub-icons.txt.",
     "logo.jpg": "Brand asset; not a rendered topology example.",
     "isotopo-icon.png": "Brand asset; not a rendered topology example.",
     "kite/brand-folder.png": "Recording poster from the local Kite asset preview and embedding command at 5.75 seconds.",

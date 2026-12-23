@@ -132,3 +132,25 @@ func TestArrowVisibilityCannotBorrowNeighboringRouteInk(t *testing.T) {
 		t.Fatal("visible arrow wings were not measured independently")
 	}
 }
+
+func TestReviewChecksThumbnailAtItsPublishedSize(t *testing.T) {
+	if _, err := exec.LookPath("resvg"); err != nil {
+		t.Skip("resvg required")
+	}
+	dir := t.TempDir()
+	e := Example{SVG: "docs/assets/plates/demo.svg", Thumbnail: filepath.Join(dir, "demo.thumb.png")}
+	args := fontArgs(dir)
+	const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="10" viewBox="0 0 20 10"><rect width="20" height="10" fill="red"/></svg>`
+	if err := raster(svg, e.Thumbnail, 320, args); err != nil {
+		t.Fatal(err)
+	}
+	if err := reviewExample(e, svg, nil, dir, args); err != nil {
+		t.Fatal(err)
+	}
+	if err := raster(svg, e.Thumbnail, 576, args); err != nil {
+		t.Fatal(err)
+	}
+	if err := reviewExample(e, svg, nil, dir, args); err == nil {
+		t.Fatal("full-size artwork used for thumbnail")
+	}
+}

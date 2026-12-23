@@ -4,7 +4,6 @@ import (
 	"context"
 	"encoding/json"
 	"os"
-	"path/filepath"
 	"reflect"
 	"strings"
 	"testing"
@@ -26,11 +25,7 @@ func TestPlanDocumentationRoutingBenchmarks(t *testing.T) {
 	improved := 0
 	for _, example := range manifest.Examples {
 		t.Run(example.Source, func(t *testing.T) {
-			data, err := os.ReadFile(example.Source)
-			if err != nil {
-				t.Fatal(err)
-			}
-			d, err := iso.LoadInput(context.Background(), strings.TrimPrefix(filepath.Ext(example.Source), "."), data, iso.LayoutDagre)
+			d, err := documentationInput(example.Source)
 			if err != nil {
 				t.Fatal(err)
 			}
