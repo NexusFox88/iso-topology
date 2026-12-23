@@ -53,3 +53,5 @@ description: "用相同 AWS 组件、可用区分组和连线对照俯视与等�
 在 [Studio](../guides/studio.md) 中使用 **Iso / Plan** 切换。原生投影对标签位置、图标和箭头的处理可能不同。若两张图都拥挤，先把问题拆成更聚焦的视图。
 
 图中的 ALB 与 ECS 图标来自 AWS Architecture Icons 原始素材，周围的等距场景由 iso-topology 绘制。访问边界可以看 [Azure 私网方案](../guides/design-architecture-before-terraform.md)；迁移阶段可以看[当前到目标的三阶段案例](../guides/current-and-target-architecture.md)。
+
+[如果一个可用区离线，EKS 还能剩几个副本？](/zh/examples/eks-failure-domains)

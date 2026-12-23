@@ -911,6 +911,52 @@
       "source": "docs/assets/plates/direct.isotopo.json",
       "svg": "docs/assets/plates/direct.svg",
       "png": []
+    },
+    {
+      "source": "docs/assets/eks/01-concentrated.isotopo.json",
+      "design": true,
+      "width": 1600,
+      "svg": "docs/assets/eks/01-concentrated.svg",
+      "png": []
+    },
+    {
+      "source": "docs/assets/eks/02-zone-a-down.isotopo.json",
+      "design": true,
+      "width": 1600,
+      "svg": "docs/assets/eks/02-zone-a-down.svg",
+      "png": []
+    },
+    {
+      "source": "docs/assets/eks/03-distributed.isotopo.json",
+      "design": true,
+      "width": 1600,
+      "svg": "docs/assets/eks/03-distributed.svg",
+      "png": []
+    },
+    {
+      "source": "docs/assets/eks/04-zone-a-down.isotopo.json",
+      "design": true,
+      "width": 1600,
+      "svg": "docs/assets/eks/04-zone-a-down.svg",
+      "png": []
+    },
+    {
+      "source": "docs/assets/eks/targets.isotopo.json",
+      "design": true,
+      "width": 1600,
+      "svg": "docs/assets/eks/targets.svg",
+      "png": [
+        "docs/assets/eks/targets.png"
+      ]
+    },
+    {
+      "source": "docs/assets/eks/targets-remaining.isotopo.json",
+      "design": true,
+      "width": 1600,
+      "svg": "docs/assets/eks/targets-remaining.svg",
+      "png": [
+        "docs/assets/eks/targets-remaining.png"
+      ]
     }
   ],
   "excluded": {
@@ -979,6 +1025,11 @@
     "agent-handoff-0.23.8/cache.svg": "Recorded 0.23.8 candidate/replay evidence; source, editable projects and SHA-256 provenance in agent-handoff-0.23.8/verification.json. Studio PNG is a UI screenshot, not a generated topology example.",
     "agent-handoff-0.23.8/handoff.svg": "Recorded 0.23.8 candidate/replay evidence; source, editable projects and SHA-256 provenance in agent-handoff-0.23.8/verification.json. Studio PNG is a UI screenshot, not a generated topology example.",
     "agent-handoff-0.23.8/nested.svg": "Recorded 0.23.8 candidate/replay evidence; source, editable projects and SHA-256 provenance in agent-handoff-0.23.8/verification.json. Studio PNG is a UI screenshot, not a generated topology example.",
-    "agent-handoff-0.23.8/studio.png": "Recorded 0.23.8 candidate/replay evidence; source, editable projects and SHA-256 provenance in agent-handoff-0.23.8/verification.json. Studio PNG is a UI screenshot, not a generated topology example."
+    "agent-handoff-0.23.8/studio.png": "Recorded 0.23.8 candidate/replay evidence; source, editable projects and SHA-256 provenance in agent-handoff-0.23.8/verification.json. Studio PNG is a UI screenshot, not a generated topology example.",
+    "eks/01-concentrated.png": "Editorial overlay on Studio exports. Verified by tools/gen-doc-images/editorial/eks/check.py.",
+    "eks/02-zone-a-down.png": "Editorial overlay on Studio exports. Verified by tools/gen-doc-images/editorial/eks/check.py.",
+    "eks/03-distributed.png": "Editorial overlay on Studio exports. Verified by tools/gen-doc-images/editorial/eks/check.py.",
+    "eks/04-zone-a-down.png": "Editorial overlay on Studio exports. Verified by tools/gen-doc-images/editorial/eks/check.py.",
+    "eks/comparison.png": "Editorial overlay on Studio exports. Verified by tools/gen-doc-images/editorial/eks/check.py."
   }
 }

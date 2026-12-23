@@ -52,6 +52,7 @@ docs() {
   node tools/gen-playground-docs.mjs --check
   python3 tools/gen-doc-images/editorial/room-to-dream/check.py
   python3 tools/gen-doc-images/editorial/first-app/check.py
+  python3 tools/gen-doc-images/editorial/eks/check.py
   python3 tools/gen-doc-images/editorial/mermaid-isometric/check.py
   go run ./tools/gen-docs
   go run ./tools/gen-discovery

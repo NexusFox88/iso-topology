@@ -92,3 +92,5 @@ Studio 会把接受的源码修改保存到绑定文件。修改后重新渲染�
 [开源工具选型](../guides/open-source-architecture-diagram-tools.md) · [从代码生成架构图](../guides/architecture-diagrams-from-code.md) · [微服务示例](../../examples/microservices.md) · [发布图像](../../getting-started/05-publishing.md)
 
 要让两张图共享副本清单并由 CI 一起更新，见[多视图一致性示例](../guides/keep-diagram-views-consistent.md)。
+
+[如果一个可用区离线，EKS 还能剩几个副本？](/zh/examples/eks-failure-domains)

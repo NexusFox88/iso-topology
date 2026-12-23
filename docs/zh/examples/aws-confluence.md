@@ -41,3 +41,5 @@ isotopo studio aws-confluence.isotopo.json
 [draw.io 的 AWS 教程](https://www.drawio.com/docs/diagram-types/aws-diagrams/)用重叠的分组框表达归属，并讲解了固定和浮动连接点。这里把同类场景重新绘成两张等距图，用分组承载子网内的节点，用范围标记跨子网的伸缩策略。只写节点 ID 可让路由器选择端点，写成 `writer.port-left-70` 则指定边和位置。图中的箭头按本例选定的请求路径补画。
 
 [English](/examples/aws-confluence) · [安装 iso-topology](/zh/getting-started/01-install) · [Gallery](/gallery)
+
+[如果一个可用区离线，EKS 还能剩几个副本？](/zh/examples/eks-failure-domains)

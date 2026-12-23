@@ -121,6 +121,7 @@
                   "examples/hybrid-tunnel",
                   "examples/home-lab",
                   "examples/kubernetes-architecture",
+                  "examples/eks-failure-domains",
                   "examples/regional-disaster-recovery"
                 ]
               },
@@ -277,6 +278,7 @@
                   "zh/examples/hybrid-tunnel",
                   "zh/examples/home-lab",
                   "zh/examples/kubernetes-architecture",
+                  "zh/examples/eks-failure-domains",
                   "zh/guides/edit-ai-generated-diagrams",
                   "zh/articles/edit-architecture-diagrams-with-ai",
                   "zh/articles/verify-architecture-diagram-changes"

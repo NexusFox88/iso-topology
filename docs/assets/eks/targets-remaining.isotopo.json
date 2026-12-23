@@ -1,0 +1,149 @@
+{
+  "version": 1,
+  "format": "yaml",
+  "source": "canvas:\n  iconMode: face\n  projection: iso\n  padding: 40\n  background: '#FFFFFF'\n  scopes: []\ntheme:\n  text:\n    family: Source Sans Pro\n    size: 26\n    color: '#232F3E'\nnodes:\n  scene:\n    shape: composite\n    parts:\n    - id: alb\n      label: ALB\n      shape: rectangle\n      offset:\n        wx: -124\n        wy: -124\n        wz: 10\n      geom:\n        w: 248\n        d: 248\n        h: 16\n      style:\n        palette:\n          top: '#FFFFFF'\n          left: '#DECBFF'\n          right: '#F2EAFE'\n        stroke:\n          color: '#693CC5'\n          width: 2.6\n        text:\n          orient: iso\n          size: 33\n          color: '#232F3E'\n          weight: '600'\n        effects:\n          cornerRadius: 0\n          faceSplit: true\n      icon: data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB3aWR0aD0iNDhweCIgaGVpZ2h0PSI0OHB4IiB2aWV3Qm94PSIwIDAgNDggNDgiIHZlcnNpb249IjEuMSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayI+CiAgICA8dGl0bGU+SWNvbi1SZXNvdXJjZS9OZXR3b3JraW5nLWFuZC1Db250ZW50LURlbGl2ZXJ5L1Jlc19FbGFzdGljLUxvYWQtQmFsYW5jaW5nX0FwcGxpY2F0aW9uLUxvYWQtQmFsYW5jZXJfNDg8L3RpdGxlPgogICAgPGcgaWQ9Ikljb24tUmVzb3VyY2UvTmV0d29ya2luZy1hbmQtQ29udGVudC1EZWxpdmVyeS9SZXNfRWxhc3RpYy1Mb2FkLUJhbGFuY2luZ19BcHBsaWNhdGlvbi1Mb2FkLUJhbGFuY2VyXzQ4IiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMSIgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIj4KICAgICAgICA8cGF0aCBkPSJNMzMuNjksMzQuMzc1IEwzNi4wMzUsMzQuMzc1IEwzNi4wMzUsMzIgTDMzLjY5LDMyIEwzMy42OSwzNC4zNzUgWiBNMjYuNzUxLDM0LjM3NSBMMjkuMTI2LDM0LjM3NSBMMjkuMTI2LDMyIEwyNi43NTEsMzIgTDI2Ljc1MSwzNC4zNzUgWiBNMTguODc2LDM0LjM3NSBMMjEuMjUxLDM0LjM3NSBMMjEuMjUxLDMyIEwxOC44NzYsMzIgTDE4Ljg3NiwzNC4zNzUgWiBNMTEuOTY2LDM0LjM3NSBMMTQuMjUxLDM0LjM3NSBMMTQuMjUxLDMyIEwxMS45NjYsMzIgTDExLjk2NiwzNC4zNzUgWiBNMTguMDAxLDE2Ljg3NSBMMzAuMDAxLDE2Ljg3NSBMMzAuMDAxLDExIEwxOC4wMDEsMTEgTDE4LjAwMSwxNi44NzUgWiBNMzcuMDM1LDMwIEwzNS41MDEsMzAgTDM1LjUwMSwyNi42MjUgQzM1LjUwMSwyNi4wNzIgMzUuMDUzLDI1LjYyNSAzNC41MDEsMjUuNjI1IEwzMi4wMDEsMjUuNjI1IEwzMi4wMDEsMjIuMjUgQzMyLjAwMSwyMS42OTcgMzEuNTUzLDIxLjI1IDMxLjAwMSwyMS4yNSBMMjUuMDAxLDIxLjI1IEwyNS4wMDEsMTguODc1IEwzMS4wMDEsMTguODc1IEMzMS41NTMsMTguODc1IDMyLjAwMSwxOC40MjggMzIuMDAxLDE3Ljg3NSBMMzIuMDAxLDEwIEMzMi4wMDEsOS40NDcgMzEuNTUzLDkgMzEuMDAxLDkgTDE3LjAwMSw5IEMxNi40NDgsOSAxNi4wMDEsOS40NDcgMTYuMDAxLDEwIEwxNi4wMDEsMTcuODc1IEMxNi4wMDEsMTguNDI4IDE2LjQ0OCwxOC44NzUgMTcuMDAxLDE4Ljg3NSBMMjMuMDAxLDE4Ljg3NSBMMjMuMDAxLDIxLjI1IEwxNy4wMDEsMjEuMjUgQzE2LjQ0OCwyMS4yNSAxNi4wMDEsMjEuNjk3IDE2LjAwMSwyMi4yNSBMMTYuMDAxLDI1LjYyNSBMMTMuNTAxLDI1LjYyNSBDMTIuOTQ4LDI1LjYyNSAxMi41MDEsMjYuMDcyIDEyLjUwMSwyNi42MjUgTDEyLjUwMSwzMCBMMTAuOTY1LDMwIEMxMC40MTMsMzAgOS45NjUsMzAuNDQ3IDkuOTY1LDMxIEw5Ljk2NSwzNS4zNzUgQzkuOTY1LDM1LjkyOCAxMC40MTMsMzYuMzc1IDEwLjk2NSwzNi4zNzUgTDE1LjI1MSwzNi4zNzUgQzE1LjgwMywzNi4zNzUgMTYuMjUxLDM1LjkyOCAxNi4yNTEsMzUuMzc1IEwxNi4yNTEsMzEgQzE2LjI1MSwzMC40NDcgMTUuODAzLDMwIDE1LjI1MSwzMCBMMTQuNTAxLDMwIEwxNC41MDEsMjcuNjI1IEwxOC42MjYsMjcuNjI1IEwxOC42MjYsMzAgTDE3Ljg3NiwzMCBDMTcuMzIzLDMwIDE2Ljg3NiwzMC40NDcgMTYuODc2LDMxIEwxNi44NzYsMzUuMzc1IEMxNi44NzYsMzUuOTI4IDE3LjMyMywzNi4zNzUgMTcuODc2LDM2LjM3NSBMMjIuMjUxLDM2LjM3NSBDMjIuODAzLDM2LjM3NSAyMy4yNTEsMzUuOTI4IDIzLjI1MSwzNS4zNzUgTDIzLjI1MSwzMSBDMjMuMjUxLDMwLjQ0NyAyMi44MDMsMzAgMjIuMjUxLDMwIEwyMC42MjYsMzAgTDIwLjYyNiwyNi42MjUgQzIwLjYyNiwyNi4wNzIgMjAuMTc4LDI1LjYyNSAxOS42MjYsMjUuNjI1IEwxOC4wMDEsMjUuNjI1IEwxOC4wMDEsMjMuMjUgTDMwLjAwMSwyMy4yNSBMMzAuMDAxLDI1LjYyNSBMMjguMzc2LDI1LjYyNSBDMjcuODIzLDI1LjYyNSAyNy4zNzYsMjYuMDcyIDI3LjM3NiwyNi42MjUgTDI3LjM3NiwzMCBMMjUuNzUxLDMwIEMyNS4xOTgsMzAgMjQuNzUxLDMwLjQ0NyAyNC43NTEsMzEgTDI0Ljc1MSwzNS4zNzUgQzI0Ljc1MSwzNS45MjggMjUuMTk4LDM2LjM3NSAyNS43NTEsMzYuMzc1IEwzMC4xMjYsMzYuMzc1IEMzMC42NzgsMzYuMzc1IDMxLjEyNiwzNS45MjggMzEuMTI2LDM1LjM3NSBMMzEuMTI2LDMxIEMzMS4xMjYsMzAuNDQ3IDMwLjY3OCwzMCAzMC4xMjYsMzAgTDI5LjM3NiwzMCBMMjkuMzc2LDI3LjYyNSBMMzMuNTAxLDI3LjYyNSBMMzMuNTAxLDMwIEwzMi42OSwzMCBDMzIuMTM3LDMwIDMxLjY5LDMwLjQ0NyAzMS42OSwzMSBMMzEuNjksMzUuMzc1IEMzMS42OSwzNS45MjggMzIuMTM3LDM2LjM3NSAzMi42OSwzNi4zNzUgTDM3LjAzNSwzNi4zNzUgQzM3LjU4NywzNi4zNzUgMzguMDM1LDM1LjkyOCAzOC4wMzUsMzUuMzc1IEwzOC4wMzUsMzEgQzM4LjAzNSwzMC40NDcgMzcuNTg3LDMwIDM3LjAzNSwzMCBMMzcuMDM1LDMwIFogTTI0LjAwMSw0NCBDMTIuOTcyLDQ0IDQsMzUuMDI4IDQsMjQgQzQsMTIuOTcyIDEyLjk3Miw0IDI0LjAwMSw0IEMzNS4wMjksNCA0NC4wMDEsMTIuOTcyIDQ0LjAwMSwyNCBDNDQuMDAxLDM1LjAyOCAzNS4wMjksNDQgMjQuMDAxLDQ0IEwyNC4wMDEsNDQgWiBNMjQuMDAxLDIgQzExLjg2OSwyIDIsMTEuODY5IDIsMjQgQzIsMzYuMTMxIDExLjg2OSw0NiAyNC4wMDEsNDYgQzM2LjEzMSw0NiA0Ni4wMDEsMzYuMTMxIDQ2LjAwMSwyNCBDNDYuMDAxLDExLjg2OSAzNi4xMzEsMiAyNC4wMDEsMiBMMjQuMDAxLDIgWiIgaWQ9IkFXUy1FbGFzdGljLUxvYWQtQmFsYW5jaW5nXy1BcHBsaWNhdGlvbi1Mb2FkLUJhbGFuY2VyX1Jlc291cmNlLUljb25fbGlnaHQtYmciIGZpbGw9IiM4QzRGRkYiPjwvcGF0aD4KICAgIDwvZz4KPC9zdmc+\n    - id: client\n      label: Client\n      shape: rectangle\n      offset:\n        wx: -713\n        wy: -70\n        wz: 10\n      geom:\n        w: 166\n        d: 140\n        h: 16\n      style:\n        palette:\n          top: '#FFFFFF'\n          left: '#DBE3EC'\n          right: '#EDF2F7'\n        stroke:\n          color: '#445568'\n          width: 2.6\n        text:\n          orient: iso\n          size: 33\n          color: '#232F3E'\n          weight: '600'\n        effects:\n          cornerRadius: 0\n          faceSplit: true\n      icon: iso://glyph/browser/37475A\n    - id: zoneA\n      shape: group\n      geom:\n        h: 10\n      offset:\n        wx: -432\n        wy: -740\n        wz: 0\n      label: \"AZ A \\xB7 offline\"\n      parts:\n      - id: A1\n        label: A1\n        shape: rectangle\n        offset:\n          wx: 40\n          wy: 33\n          wz: 0\n        geom:\n          w: 154\n          d: 154\n          h: 16\n        style:\n          palette:\n            top: '#FFFFFF'\n            left: '#FFC4BA'\n            right: '#FFEAE5'\n          stroke:\n            color: '#C43D32'\n            width: 2.6\n          text:\n            orient: iso\n            size: 33\n            color: '#232F3E'\n            weight: '600'\n          effects:\n            cornerRadius: 0\n            faceSplit: true\n        icon: iso://si/kubernetes/B52520\n      - id: A2\n        label: A2\n        shape: rectangle\n        offset:\n          wx: 250\n          wy: 33\n          wz: 0\n        geom:\n          w: 154\n          d: 154\n          h: 16\n        style:\n          palette:\n            top: '#FFFFFF'\n            left: '#FFC4BA'\n            right: '#FFEAE5'\n          stroke:\n            color: '#C43D32'\n            width: 2.6\n          text:\n            orient: iso\n            size: 33\n            color: '#232F3E'\n            weight: '600'\n          effects:\n            cornerRadius: 0\n            faceSplit: true\n        icon: iso://si/kubernetes/B52520\n      - id: A3\n        label: A3\n        shape: rectangle\n        offset:\n          wx: 460\n          wy: 33\n          wz: 0\n        geom:\n          w: 154\n          d: 154\n          h: 16\n        style:\n          palette:\n            top: '#FFFFFF'\n            left: '#FFC4BA'\n            right: '#FFEAE5'\n          stroke:\n            color: '#C43D32'\n            width: 2.6\n          text:\n            orient: iso\n            size: 33\n            color: '#232F3E'\n            weight: '600'\n          effects:\n            cornerRadius: 0\n            faceSplit: true\n        icon: iso://si/kubernetes/B52520\n      - id: A4\n        label: A4\n        shape: rectangle\n        offset:\n          wx: 670\n          wy: 33\n          wz: 0\n        geom:\n          w: 154\n          d: 154\n          h: 16\n        style:\n          palette:\n            top: '#FFFFFF'\n            left: '#FFC4BA'\n            right: '#FFEAE5'\n          stroke:\n            color: '#C43D32'\n            width: 2.6\n          text:\n            orient: iso\n            size: 33\n            color: '#232F3E'\n            weight: '600'\n          effects:\n            cornerRadius: 0\n            faceSplit: true\n        icon: iso://si/kubernetes/B52520\n      style:\n        stroke:\n          color: '#BD362B'\n          width: 2\n        palette:\n          top: '#FFF1EE'\n          left: '#F5CED2'\n          right: '#FFDEDA'\n        text:\n          color: '#BD362B'\n          size: 31\n    - id: zoneB\n      shape: group\n      geom:\n        h: 10\n      offset:\n        wx: 516\n        wy: -432\n        wz: 0\n      label: AZ B\n      parts:\n      - id: B1\n        label: B1\n        shape: rectangle\n        offset:\n          wx: 37\n          wy: 40\n          wz: 0\n        geom:\n          w: 154\n          d: 154\n          h: 16\n        style:\n          palette:\n            top: '#FFFFFF'\n            left: '#FFCB8A'\n            right: '#FFEBCA'\n          stroke:\n            color: '#D05C17'\n            width: 2.6\n          text:\n            orient: iso\n            size: 33\n            color: '#232F3E'\n            weight: '600'\n          effects:\n            cornerRadius: 0\n            faceSplit: true\n        icon: iso://si/kubernetes/DD6400\n      - id: B2\n        label: B2\n        shape: rectangle\n        offset:\n          wx: 37\n          wy: 250\n          wz: 0\n        geom:\n          w: 154\n          d: 154\n          h: 16\n        style:\n          palette:\n            top: '#FFFFFF'\n            left: '#FFCB8A'\n            right: '#FFEBCA'\n          stroke:\n            color: '#D05C17'\n            width: 2.6\n          text:\n            orient: iso\n            size: 33\n            color: '#232F3E'\n            weight: '600'\n          effects:\n            cornerRadius: 0\n            faceSplit: true\n        icon: iso://si/kubernetes/DD6400\n      - id: B3\n        label: B3\n        shape: rectangle\n        offset:\n          wx: 37\n          wy: 460\n          wz: 0\n        geom:\n          w: 154\n          d: 154\n          h: 16\n        style:\n          palette:\n            top: '#FFFFFF'\n            left: '#FFCB8A'\n            right: '#FFEBCA'\n          stroke:\n            color: '#D05C17'\n            width: 2.6\n          text:\n            orient: iso\n            size: 33\n            color: '#232F3E'\n            weight: '600'\n          effects:\n            cornerRadius: 0\n            faceSplit: true\n        icon: iso://si/kubernetes/DD6400\n      - id: B4\n        label: B4\n        shape: rectangle\n        offset:\n          wx: 37\n          wy: 670\n          wz: 0\n        geom:\n          w: 154\n          d: 154\n          h: 16\n        style:\n          palette:\n            top: '#FFFFFF'\n            left: '#FFCB8A'\n            right: '#FFEBCA'\n          stroke:\n            color: '#D05C17'\n            width: 2.6\n          text:\n            orient: iso\n            size: 33\n            color: '#232F3E'\n            weight: '600'\n          effects:\n            cornerRadius: 0\n            faceSplit: true\n        icon: iso://si/kubernetes/DD6400\n      style:\n        stroke:\n          color: '#147EBA'\n          width: 2\n        palette:\n          top: '#E9F6FF'\n          left: '#C9E8F9'\n          right: '#D8EEFB'\n        text:\n          color: '#147EBA'\n          size: 31\n    - id: zoneC\n      shape: group\n      geom:\n        h: 10\n      offset:\n        wx: -432\n        wy: 514\n        wz: 0\n      label: AZ C\n      parts:\n      - id: C1\n        label: C1\n        shape: rectangle\n        offset:\n          wx: 40\n          wy: 39\n          wz: 0\n        geom:\n          w: 154\n          d: 154\n          h: 16\n        style:\n          palette:\n            top: '#FFFFFF'\n            left: '#FFCB8A'\n            right: '#FFEBCA'\n          stroke:\n            color: '#D05C17'\n            width: 2.6\n          text:\n            orient: iso\n            size: 33\n            color: '#232F3E'\n            weight: '600'\n          effects:\n            cornerRadius: 0\n            faceSplit: true\n        icon: iso://si/kubernetes/DD6400\n      - id: C2\n        label: C2\n        shape: rectangle\n        offset:\n          wx: 250\n          wy: 39\n          wz: 0\n        geom:\n          w: 154\n          d: 154\n          h: 16\n        style:\n          palette:\n            top: '#FFFFFF'\n            left: '#FFCB8A'\n            right: '#FFEBCA'\n          stroke:\n            color: '#D05C17'\n            width: 2.6\n          text:\n            orient: iso\n            size: 33\n            color: '#232F3E'\n            weight: '600'\n          effects:\n            cornerRadius: 0\n            faceSplit: true\n        icon: iso://si/kubernetes/DD6400\n      - id: C3\n        label: C3\n        shape: rectangle\n        offset:\n          wx: 460\n          wy: 39\n          wz: 0\n        geom:\n          w: 154\n          d: 154\n          h: 16\n        style:\n          palette:\n            top: '#FFFFFF'\n            left: '#FFCB8A'\n            right: '#FFEBCA'\n          stroke:\n            color: '#D05C17'\n            width: 2.6\n          text:\n            orient: iso\n            size: 33\n            color: '#232F3E'\n            weight: '600'\n          effects:\n            cornerRadius: 0\n            faceSplit: true\n        icon: iso://si/kubernetes/DD6400\n      - id: C4\n        label: C4\n        shape: rectangle\n        offset:\n          wx: 670\n          wy: 39\n          wz: 0\n        geom:\n          w: 154\n          d: 154\n          h: 16\n        style:\n          palette:\n            top: '#FFFFFF'\n            left: '#FFCB8A'\n            right: '#FFEBCA'\n          stroke:\n            color: '#D05C17'\n            width: 2.6\n          text:\n            orient: iso\n            size: 33\n            color: '#232F3E'\n            weight: '600'\n          effects:\n            cornerRadius: 0\n            faceSplit: true\n        icon: iso://si/kubernetes/DD6400\n      style:\n        stroke:\n          color: '#147EBA'\n          width: 2\n        palette:\n          top: '#E9F6FF'\n          left: '#C9E8F9'\n          right: '#D8EEFB'\n        text:\n          color: '#147EBA'\n          size: 31\n    connectors:\n    - from: client.port-right\n      to: alb.port-left\n      routing: orthogonal2\n      arrow: triangle\n      stroke:\n        color: '#232F3E'\n        width: 4\n    - waypoints3d:\n      - wz: 10\n        wx: 385\n        wy: -97.28\n      - wz: 10\n        wx: 385\n        wy: -323.0\n      from: alb.port-right-14\n      to: B1.port-left\n      routing: orthogonal2\n      arrow: triangle\n      stroke:\n        color: '#693CC5'\n        width: 4.6\n    - waypoints3d:\n      - wz: 10\n        wx: 450\n        wy: -37.760000000000005\n      - wz: 10\n        wx: 450\n        wy: -113.0\n      from: alb.port-right-38\n      to: B2.port-left\n      routing: orthogonal2\n      arrow: triangle\n      stroke:\n        color: '#693CC5'\n        width: 4.6\n    - waypoints3d:\n      - wz: 10\n        wx: 450\n        wy: 21.76\n      - wz: 10\n        wx: 450\n        wy: 97.0\n      from: alb.port-right-62\n      to: B3.port-left\n      routing: orthogonal2\n      arrow: triangle\n      stroke:\n        color: '#693CC5'\n        width: 4.6\n    - waypoints3d:\n      - wz: 10\n        wx: 385\n        wy: 81.28\n      - wz: 10\n        wx: 385\n        wy: 307.0\n      from: alb.port-right-86\n      to: B4.port-left\n      routing: orthogonal2\n      arrow: triangle\n      stroke:\n        color: '#693CC5'\n        width: 4.6\n    - waypoints3d:\n      - wz: 10\n        wx: -97.28\n        wy: 385\n      - wz: 10\n        wx: -323.0\n        wy: 385\n      from: alb.port-front-14\n      to: C1.port-back\n      routing: orthogonal2\n      arrow: triangle\n      stroke:\n        color: '#693CC5'\n        width: 4.6\n    - waypoints3d:\n      - wz: 10\n        wx: -37.760000000000005\n        wy: 450\n      - wz: 10\n        wx: -113.0\n        wy: 450\n      from: alb.port-front-38\n      to: C2.port-back\n      routing: orthogonal2\n      arrow: triangle\n      stroke:\n        color: '#693CC5'\n        width: 4.6\n    - waypoints3d:\n      - wz: 10\n        wx: 21.76\n        wy: 450\n      - wz: 10\n        wx: 97.0\n        wy: 450\n      from: alb.port-front-62\n      to: C3.port-back\n      routing: orthogonal2\n      arrow: triangle\n      stroke:\n        color: '#693CC5'\n        width: 4.6\n    - waypoints3d:\n      - wz: 10\n        wx: 81.28\n        wy: 385\n      - wz: 10\n        wx: 307.0\n        wy: 385\n      from: alb.port-front-86\n      to: C4.port-back\n      routing: orthogonal2\n      arrow: triangle\n      stroke:\n        color: '#693CC5'\n        width: 4.6\n",
+  "layout_state": {
+    "presentation": "compact",
+    "purpose": "overview",
+    "display_width": 1600,
+    "version": 1,
+    "positions": {
+      "alb": {
+        "x": -124,
+        "y": -124,
+        "z": 10,
+        "w": 248,
+        "d": 248,
+        "h": 16
+      },
+      "client": {
+        "x": -713,
+        "y": -70,
+        "z": 10,
+        "w": 166,
+        "d": 140,
+        "h": 16
+      },
+      "zoneA": {
+        "x": -432,
+        "y": -747,
+        "z": 0,
+        "w": 864,
+        "d": 239.372,
+        "h": 10
+      },
+      "zoneA/A1": {
+        "x": 40,
+        "y": 40,
+        "z": 0,
+        "w": 154,
+        "d": 154,
+        "h": 16
+      },
+      "zoneA/A2": {
+        "x": 250,
+        "y": 40,
+        "z": 0,
+        "w": 154,
+        "d": 154,
+        "h": 16
+      },
+      "zoneA/A3": {
+        "x": 460,
+        "y": 40,
+        "z": 0,
+        "w": 154,
+        "d": 154,
+        "h": 16
+      },
+      "zoneA/A4": {
+        "x": 670,
+        "y": 40,
+        "z": 0,
+        "w": 154,
+        "d": 154,
+        "h": 16
+      },
+      "zoneB": {
+        "x": 513,
+        "y": -432,
+        "z": 0,
+        "w": 234,
+        "d": 869,
+        "h": 10
+      },
+      "zoneB/B1": {
+        "x": 40,
+        "y": 40,
+        "z": 0,
+        "w": 154,
+        "d": 154,
+        "h": 16
+      },
+      "zoneB/B2": {
+        "x": 40,
+        "y": 250,
+        "z": 0,
+        "w": 154,
+        "d": 154,
+        "h": 16
+      },
+      "zoneB/B3": {
+        "x": 40,
+        "y": 460,
+        "z": 0,
+        "w": 154,
+        "d": 154,
+        "h": 16
+      },
+      "zoneB/B4": {
+        "x": 40,
+        "y": 670,
+        "z": 0,
+        "w": 154,
+        "d": 154,
+        "h": 16
+      },
+      "zoneC": {
+        "x": -432,
+        "y": 513,
+        "z": 0,
+        "w": 864,
+        "d": 239.372,
+        "h": 10
+      },
+      "zoneC/C1": {
+        "x": 40,
+        "y": 40,
+        "z": 0,
+        "w": 154,
+        "d": 154,
+        "h": 16
+      },
+      "zoneC/C2": {
+        "x": 250,
+        "y": 40,
+        "z": 0,
+        "w": 154,
+        "d": 154,
+        "h": 16
+      },
+      "zoneC/C3": {
+        "x": 460,
+        "y": 40,
+        "z": 0,
+        "w": 154,
+        "d": 154,
+        "h": 16
+      },
+      "zoneC/C4": {
+        "x": 670,
+        "y": 40,
+        "z": 0,
+        "w": 154,
+        "d": 154,
+        "h": 16
+      }
+    }
+  }
+}

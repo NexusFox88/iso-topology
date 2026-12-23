@@ -1090,5 +1090,55 @@
       "docs/assets/plates/direct.svg": "6ab90716f216df4cf52e196879c1539b8cee2dbc8b43c6627380007b298e85e5"
     },
     "connectors": 5
+  },
+  {
+    "source": "docs/assets/eks/01-concentrated.isotopo.json",
+    "source_sha256": "c0c1859c4c03b0d62c8152f196e5f007865bd35ab15e6b6a2e3b0ba00b14eb6b",
+    "files_sha256": {
+      "docs/assets/eks/01-concentrated.svg": "92064bae7a642e26bdf6bc6ee84a7f67969ea0dbc5f57012cae2fe0d924b57c6"
+    },
+    "connectors": 0
+  },
+  {
+    "source": "docs/assets/eks/02-zone-a-down.isotopo.json",
+    "source_sha256": "c7ffd851d5f363d6f8a0e18525460bc4df9087713160689132cd0b6ee358e90b",
+    "files_sha256": {
+      "docs/assets/eks/02-zone-a-down.svg": "fa211f8ab6378caae679b86958f399a96ce2af76081bf35f93a6ebf27074dff2"
+    },
+    "connectors": 0
+  },
+  {
+    "source": "docs/assets/eks/03-distributed.isotopo.json",
+    "source_sha256": "86d25f2b42d0498d3ffaa08992d9a554ef3666069750e4fcf0608e64e617dd09",
+    "files_sha256": {
+      "docs/assets/eks/03-distributed.svg": "052bf307331267f95cabf4f9faccf8eb56ddbc4878063f588b0dd5880c4c0f2f"
+    },
+    "connectors": 0
+  },
+  {
+    "source": "docs/assets/eks/04-zone-a-down.isotopo.json",
+    "source_sha256": "55f23dc8db530dc9fabcf11c48931c99755e6249083d13335d4cd3c66076e924",
+    "files_sha256": {
+      "docs/assets/eks/04-zone-a-down.svg": "3860bf7a1e54d939850a882b12ff343bed69447bfff855ba7c68fbc404c8b866"
+    },
+    "connectors": 0
+  },
+  {
+    "source": "docs/assets/eks/targets.isotopo.json",
+    "source_sha256": "9ae181e98a47d6adca8c455613789d0b7fe05426f8387d1527a8c65518588ce9",
+    "files_sha256": {
+      "docs/assets/eks/targets.png": "6a959e1c7f009a768fcdd545c166ea0b9eaeddab9fef5c353d73861ea1e0f4bf",
+      "docs/assets/eks/targets.svg": "1bbcb083f77c984fc7fbe5cf164ec44556c34ed26228d56b8d95c3b17a3568c1"
+    },
+    "connectors": 13
+  },
+  {
+    "source": "docs/assets/eks/targets-remaining.isotopo.json",
+    "source_sha256": "fdf2550b834bc53b6046a4194ffb9685b7518fa14d4ffa4f7325b4cbfff7b879",
+    "files_sha256": {
+      "docs/assets/eks/targets-remaining.png": "147056a5d0230ad93cf5c9517d0a06a2c0bf88ad85ba656cbd247fcf74963074",
+      "docs/assets/eks/targets-remaining.svg": "6a0a210f6d0fa5be15bedf273d01d6cf4daf8ca21b328ba55b8c0a0a00f470a8"
+    },
+    "connectors": 9
   }
 ]

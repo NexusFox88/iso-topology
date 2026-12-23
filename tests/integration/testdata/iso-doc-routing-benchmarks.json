@@ -1908,5 +1908,83 @@
       1,
       0
     ]
+  },
+  {
+    "source": "docs/assets/eks/01-concentrated.isotopo.json",
+    "before": [],
+    "max_bends": []
+  },
+  {
+    "source": "docs/assets/eks/02-zone-a-down.isotopo.json",
+    "before": [],
+    "max_bends": []
+  },
+  {
+    "source": "docs/assets/eks/03-distributed.isotopo.json",
+    "before": [],
+    "max_bends": []
+  },
+  {
+    "source": "docs/assets/eks/04-zone-a-down.isotopo.json",
+    "before": [],
+    "max_bends": []
+  },
+  {
+    "source": "docs/assets/eks/targets.isotopo.json",
+    "before": [
+      0,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "max_bends": [
+      0,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ]
+  },
+  {
+    "source": "docs/assets/eks/targets-remaining.isotopo.json",
+    "before": [
+      0,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "max_bends": [
+      0,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ]
   }
 ]

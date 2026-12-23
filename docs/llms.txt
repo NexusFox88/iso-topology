@@ -39,6 +39,7 @@
 - [DuckDB: files to an analysis result](https://iso-topology.beauty/examples/duckdb-file-analysis.md): An editable file-analysis architecture with CSV, Parquet, an embedded DuckDB engine and output consumers. Adapt the inputs and hand the source to your agent.
 - [DuckDB analytical workbench](https://iso-topology.beauty/examples/duckdb-workbench.md): Read local files and object storage in one Python process.
 - [E2B code execution lab](https://iso-topology.beauty/examples/e2b-code-lab.md): Run agent code inside a sandbox and collect results.
+- [How many EKS pods survive a zone failure?](https://iso-topology.beauty/examples/eks-failure-domains.md): Count ready pods by Availability Zone, test two placements against the same outage and trace ALB requests to individual pod IPs.
 - [Draw a Google Cloud sensor pipeline from BLE to BigQuery](https://iso-topology.beauty/examples/gcp-sensors.md): Trace Bluetooth readings through a gateway, join the HTTPS feed at Pub/Sub and split Dataflow output into a raw archive and a query table.
 - [Draw a home lab with cameras, MQTT and two VLANs](https://iso-topology.beauty/examples/home-lab.md): Map which devices initiate connections between an IoT VLAN and a home lab. Add a second camera and check that the phone still talks only to the recorder for video.
 - [Draw DNS and VPN paths to a private Azure API](https://iso-topology.beauty/examples/hybrid-tunnel.md): Map a build host, a site-to-site tunnel and conditional DNS forwarding. Show why the IP path can work while a private name fails.
@@ -106,6 +107,7 @@
 - [在 AWS 双可用区里画出 Confluence 的写入路径](https://iso-topology.beauty/zh/examples/aws-confluence.md): 从两个反向代理追到同一台负载均衡器。在等距图里区分私有子网、伸缩组和主备复制，再调整两条写入连线的落点。
 - [用三张等距图排查 Azure Web 应用的导出任务](https://iso-topology.beauty/zh/examples/azure-jobs.md): 导出接口返回 202，文件却迟迟没生成。分开查看入口、队列和读模型，再复制一套与生产数据库隔离的任务组。
 - [用自己的 Logo 画一张物流架构图](https://iso-topology.beauty/zh/examples/custom-logos.md): 让 Agent 读取本地 SVG，在 Studio 换上正式标志，再把一份可继续编辑的项目交给没有原图的同事。
+- [EKS 一个可用区失效，还剩多少个 Pod？](https://iso-topology.beauty/zh/examples/eks-failure-domains.md): 用四张可编辑的等距图对照两种副本分布，跟踪 ALB 到 Pod IP 的路径，再用 kubectl 和 jq 统计自己集群中每个可用区的就绪副本。
 - [把蓝牙传感器和 HTTPS 电表画进同一条 Google Cloud 数据管道](https://iso-topology.beauty/zh/examples/gcp-sensors.md): 从蓝牙网关和 HTTPS 上报两条路径追到 Pub/Sub，再看 Dataflow 如何把原始消息和查询数据分开保存。
 - [家庭实验室里的摄像头、MQTT 和 VLAN 怎么画](https://iso-topology.beauty/zh/examples/home-lab.md): 用两块等距底板区分 IoT 和家庭实验室，画清录像机拉流、传感器发布和手机访问方向，再给车库加一台摄像头。
 - [混合网络排障图怎么画？把 DNS 查询和 VPN 路径分开](https://iso-topology.beauty/zh/examples/hybrid-tunnel.md): 构建机能到达私有 IP，却解析不了域名。用一张等距图检查本地 DNS 转发、Azure 入站终结点和站点间 VPN。

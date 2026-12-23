@@ -41,3 +41,5 @@ isotopo studio aws-confluence.isotopo.json
 The [draw.io AWS tutorial](https://www.drawio.com/docs/diagram-types/aws-diagrams/) uses overlapping group shapes and fixed or floating connectors. In these two independently drawn views, a group holds the subnet members and a scope marks the scaling policy across groups. A bare node ID lets the router choose an endpoint. A port such as `writer.port-left-70` pins it to a side. The arrows above document the request path chosen for this example.
 
 [中文](/zh/examples/aws-confluence) · [Install iso-topology](/getting-started/01-install) · [Gallery](/gallery)
+
+[Count the EKS pods left after losing one Availability Zone](/examples/eks-failure-domains)
