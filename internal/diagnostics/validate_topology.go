@@ -122,7 +122,7 @@ func ConnectorTierIssues(doc *model.Document) []model.Issue {
 	return issues
 }
 
-// NestingIssues warns when group nesting exceeds 3 levels deep.
+// NestingIssues retains the traditional three-level guidance for legacy diagrams.
 func NestingIssues(doc *model.Document) []model.Issue {
 	if doc == nil {
 		return nil
@@ -141,11 +141,15 @@ func NestingIssues(doc *model.Document) []model.Issue {
 				if p.ID == "" {
 					pPath = pathPrefix + ".parts[?]"
 				}
-				if depth > 3 {
+				limit := 3
+				if doc.Canvas != nil && doc.Canvas.IconMode != "" {
+					limit = 6
+				}
+				if depth > limit {
 					issues = append(issues, model.Issue{
 						Severity: model.SeverityWarning,
 						Path:     pPath,
-						Message:  fmt.Sprintf("nesting depth %d exceeds recommended maximum of 3", depth),
+						Message:  fmt.Sprintf("nesting depth %d exceeds recommended maximum of %d", depth, limit),
 					})
 				}
 				if model.IsContainerShape(p.Shape) {

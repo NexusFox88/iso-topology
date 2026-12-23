@@ -45,7 +45,7 @@ func injectScreenLabelsProtected(svg string, infos []scene.PartInfo, extraObstac
 
 	// v2.8 — screen-space text contract: labels must not cross or
 	// touch any part's projection, and prefer the picture's periphery.
-	partRects := routing.PartScreenRects(infos)
+	partRects := routing.CaptionScreenRects(infos, protection.ServiceDiagram)
 	sceneCx, sceneCy := routing.SceneCenter(partRects)
 	obstacles := append(append([]geometry.ScreenRect(nil), partRects...), extraObstacles...)
 	var placed []geometry.ScreenRect
@@ -82,6 +82,11 @@ func injectScreenLabelsProtected(svg string, infos []scene.PartInfo, extraObstac
 		cx := bottomFrontX + tx
 		baseY := bottomFrontY + ty + 14 // 14px gap under the part
 
+		if protection.ServiceDiagram && (p.Shape == "circle" || p.Shape == "person") {
+			cx = (partRects[i].X0 + partRects[i].X1) / 2
+			baseY = partRects[i].Y1 + 6
+		}
+
 		text := p.ScreenLabel
 		family := p.LabelFamily
 		if family == "" {
@@ -117,7 +122,8 @@ func injectScreenLabelsProtected(svg string, infos []scene.PartInfo, extraObstac
 		// that should eject its caption from the entire group. Keep sibling
 		// trays, actual node bodies, group captions and settled text protected.
 		supports := map[string]bool{}
-		if p.Shape == "model" || p.ParentID != "" && p.LabelBg == "" && p.LabelBorder == "" {
+		localCaption := p.Shape == "model" || p.ParentID != "" && (protection.ServiceDiagram || p.LabelBg == "" && p.LabelBorder == "")
+		if localCaption {
 			for parent := p.ParentID; parent != "" && !supports[parent]; parent = byID[parent].ParentID {
 				supports[parent] = true
 			}
@@ -133,7 +139,7 @@ func injectScreenLabelsProtected(svg string, infos []scene.PartInfo, extraObstac
 			others = append(others, o)
 		}
 		bx, by := routing.PlaceTextBox(boxW, boxH, partRects[i], cx-boxW/2, baseY, sceneCx, sceneCy, others)
-		if (p.Shape == "model" || p.ParentID != "" && p.LabelBg == "" && p.LabelBorder == "") && block.Font != nil {
+		if localCaption && block.Font != nil {
 			bx, by = routing.PlaceModelCaption(boxW, boxH, partRects[i], cx-boxW/2, baseY, others)
 			if protection.ModelPrecise {
 				blocked := func(box geometry.ScreenRect) bool {
@@ -245,6 +251,13 @@ func injectScreenLabelsProtected(svg string, infos []scene.PartInfo, extraObstac
 		color := p.LabelColor
 		if color == "" {
 			color = "#FFFFFF"
+			// The legacy default is white. For service labels with a
+			// known opaque backing, choose the higher contrast ink.
+			if protection.ServiceDiagram {
+				if lum, ok := style.LumOf(bg); ok && (lum+0.05)/0.05 > 1.05/(lum+0.05) || strings.EqualFold(bg, "white") {
+					color = "#000000"
+				}
+			}
 		}
 		// v2.10 — a screen-space label is now a first-class interactive node:
 		// wrap it in a <g data-part-id> (so Studio's hover/click/drag wiring

@@ -116,3 +116,32 @@ func TestDesignCacheFollowupKeepsStudioOffset(t *testing.T) {
 		t.Fatal("source/state handoff materialized layout or lost authored edits", err)
 	}
 }
+
+func TestCloudNamedComponent(t *testing.T) {
+	src := "canvas: {iconMode: face}\nnodes:\n  scene:\n    shape: composite\n    parts:\n      - {id: app, shape: rectangle, label: API}\n"
+	c := json.RawMessage(`{"version":1,"group":{"id":"region","label":"West","shape":"group","parts":[{"id":"app","shape":"rectangle","label":"Worker"}]}}`)
+	out := t.TempDir()
+	args, _ := json.Marshal(map[string]any{"format": "yaml", "dsl": src, "component_label": "East", "insert_component": c, "output_dir": out})
+	text, failed := callTool("iso_design", args)
+	if failed {
+		t.Fatal(text)
+	}
+	var res struct {
+		IDs map[string]string `json:"component_ids"`
+	}
+	if err := json.Unmarshal([]byte(text), &res); err != nil || res.IDs["region"] != "region-1" || res.IDs["app"] != "app-1" {
+		t.Fatalf("mapping %v %v", res.IDs, err)
+	}
+	saved, err := os.ReadFile(filepath.Join(out, "project.isotopo.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	project, err := iso.ParseDesignProject(saved)
+	if err != nil || !strings.Contains(project.Source, "label: East") || strings.Contains(project.Source, "label: West") {
+		t.Fatalf("label not applied %v %s", err, project.Source)
+	}
+	args, _ = json.Marshal(map[string]any{"dsl": src, "format": "yaml", "component_label": "North"})
+	if text, failed := callTool("iso_design", args); !failed || !strings.Contains(text, "insert_component") {
+		t.Fatal(text)
+	}
+}

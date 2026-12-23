@@ -2,6 +2,7 @@ package routing
 
 import (
 	"math"
+	"strconv"
 	"strings"
 
 	"github.com/NexusFox88/iso-topology/internal/geometry"
@@ -24,16 +25,39 @@ func HasPortBody(shape string) bool {
 	return true
 }
 
+// A relative contour port such as port-right-25 follows a point 25%
+// along the local side. The two views use the same world-axis convention.
 func FixedPortSide(name string) (string, bool) {
-	if !strings.HasPrefix(name, "port-") {
-		return "", false
+	side, _, ok := relativePort(name)
+	return side, ok
+}
+
+func relativePort(name string) (string, float64, bool) {
+	raw, ok := strings.CutPrefix(name, "port-")
+	if !ok {
+		return "", 0, false
 	}
-	side := strings.TrimPrefix(name, "port-")
+	side, num, explicit := strings.Cut(raw, "-")
 	switch side {
 	case "left", "right", "front", "back":
-		return side, true
+	default:
+		return "", 0, false
 	}
-	return "", false
+	if !explicit {
+		return side, 0.5, true
+	}
+	n, err := strconv.Atoi(num)
+	if err != nil || n < 1 || n > 99 || strconv.Itoa(n) != num {
+		return "", 0, false
+	}
+	return side, float64(n) / 100, true
+}
+
+func portCenter(side string, fraction float64) (float64, float64) {
+	if side == "left" || side == "right" {
+		return 0.5, fraction
+	}
+	return fraction, 0.5
 }
 
 func IsFixedPortRef(ref string) bool {
@@ -59,6 +83,9 @@ func PortDirection(side string) (float64, float64) {
 // The centre may be in a concave gap. When the line misses every lobe, the
 // furthest support vertex is still on the body and has a clear outward ray.
 func contourPort(p scene.PartInfo, side string) (wx, wy, wz float64, ok bool) {
+	return contourPortAt(p, side, 0.5)
+}
+func contourPortAt(p scene.PartInfo, side string, fraction float64) (wx, wy, wz float64, ok bool) {
 	// Keep mesh boundary intersection in model-local coordinates. Adding a large
 	// instance translation and subtracting it again loses the bits needed by
 	// narrow triangles at the silhouette.
@@ -71,7 +98,8 @@ func contourPort(p scene.PartInfo, side string) (wx, wy, wz float64, ok bool) {
 	if len(r) == 0 {
 		return 0, 0, 0, false
 	}
-	cx, cy := geometry.ProjectIso(p.OffWX+p.W/2, p.OffWY+p.D/2, p.OffWZ+p.H/2)
+	u, v := portCenter(side, fraction)
+	cx, cy := geometry.ProjectIso(p.OffWX+p.W*u, p.OffWY+p.D*v, p.OffWZ+p.H/2)
 	dx, dy := PortDirection(side)
 	sx, sy := geometry.ProjectIso(dx, dy, 0)
 	best := math.Inf(-1)
@@ -145,11 +173,12 @@ func InstancePorts(p scene.PartInfo) []ConnectionPort {
 }
 
 func PlanPort(r geometry.PlanRect, name string) (ConnectionPort, bool) {
-	side, ok := FixedPortSide(name)
+	side, fraction, ok := relativePort(name)
 	if !ok {
 		return ConnectionPort{}, false
 	}
-	x, y := r.X+r.W/2, r.Y+r.D/2
+	u, v := portCenter(side, fraction)
+	x, y := r.X+r.W*u, r.Y+r.D*v
 	switch side {
 	case "left":
 		x = r.X
@@ -198,19 +227,39 @@ func PlanFixedPortRoute(fr, to geometry.PlanRect, c *model.Connector, nodes []ge
 	bs, _ := FixedPortSide(b.Name)
 	ax, ay := PortDirection(as)
 	bx, by := PortDirection(bs)
-	s, t := [2]float64{a.WX + 24*ax, a.WY + 24*ay}, [2]float64{b.WX + 24*bx, b.WY + 24*by}
+	// A shared fixed origin needs an early branch. Keep full arrow
+	// clearance at the target and keep the first route unchanged.
+	lead := 24.
+	var split [][][2]float64
+	for i, line := range placed {
+		if len(line) >= 2 && line[0] == start {
+			lead = r2Clearance
+			// Split the existing lead at the shared fork. A turn leaving
+			// that junction is not a crossing of the previous connector.
+			dx, dy := line[1][0]-a.WX, line[1][1]-a.WY
+			if dx*ax+dy*ay > lead && dx*ay == dy*ax {
+				if split == nil {
+					split = append([][][2]float64(nil), placed...)
+				}
+				split[i] = append([][2]float64{start, {a.WX + lead*ax, a.WY + lead*ay}}, line[1:]...)
+			}
+		}
+	}
+	if split != nil {
+		placed = split
+	}
+	s, t := [2]float64{a.WX + lead*ax, a.WY + lead*ay}, [2]float64{b.WX + 24*bx, b.WY + 24*by}
 	var obstacles []geometry.PlanRect
 	for _, r := range nodes {
 		r.Z = 0
 		obstacles = append(obstacles, r)
 	}
-	for i, r := range []geometry.PlanRect{fr, to} {
-		r.Id = []string{"\x00port-source", "\x00port-target"}[i]
+	for _, r := range []geometry.PlanRect{fr, to} {
 		r.Z = 0
 		r.H = 100
 		obstacles = append(obstacles, r)
 	}
-	middle := Route(RouterAnchor{ID: fr.Id, X: s[0], Y: s[1], DX: ax, DY: ay}, RouterAnchor{ID: to.Id, X: t[0], Y: t[1], DX: bx, DY: by}, obstacles, placed)
+	middle := searchCorridor(RouterAnchor{ID: fr.Id, X: s[0], Y: s[1], DX: ax, DY: ay}, RouterAnchor{ID: to.Id, X: t[0], Y: t[1], DX: bx, DY: by}, obstacles, placed, true, nil, true)
 	if len(middle) < 2 {
 		// Degenerate/budget fallback retains both leads; it may still report a
 		// conflict, but must not change an explicit endpoint to improve a score.

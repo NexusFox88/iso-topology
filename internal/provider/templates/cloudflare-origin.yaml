@@ -1,0 +1,160 @@
+canvas:
+  iconMode: face
+  padding: 38
+  background: '#FFFFFF'
+theme:
+  text:
+    family: Source Sans Pro
+    size: 21
+    color: '#192D41'
+nodes:
+  scene:
+    shape: composite
+    parts:
+    - id: edge
+      label: Cloudflare edge
+      shape: group
+      offset:
+        wx: 0
+        wy: 0
+      geom:
+        h: 10
+      style:
+        palette:
+          top: '#FFF2DB'
+          left: '#FFC88E'
+          right: '#FFF2DB'
+        stroke:
+          color: '#A75209'
+          width: 1
+        text:
+          size: 22
+          color: '#A75209'
+          weight: '600'
+      parts:
+      - id: waf
+        label: WAF
+        shape: rectangle
+        icon: cloud://cloudflare@1/waf
+        geom:
+          w: 165
+          d: 136
+          h: 26
+        offset:
+          wx: 48
+          wy: 64
+          wz: 12
+        style:
+          palette:
+            top: '#FFFFFF'
+            left: '#FFC88E'
+            right: '#FFF2DB'
+          stroke:
+            color: '#A75209'
+            width: 1.3
+          text:
+            orient: screen
+            weight: '600'
+            size: 23
+            color: '#192D41'
+            boxBg: '#FFFFFF'
+      - id: proxy
+        label: Worker
+        shape: rectangle
+        icon: cloud://cloudflare@1/workers
+        geom:
+          w: 165
+          d: 136
+          h: 26
+        offset:
+          wx: 348
+          wy: 64
+          wz: 12
+        style:
+          palette:
+            top: '#FFFFFF'
+            left: '#FFC88E'
+            right: '#FFF2DB'
+          stroke:
+            color: '#A75209'
+            width: 1.3
+          text:
+            orient: screen
+            weight: '600'
+            size: 23
+            color: '#192D41'
+            boxBg: '#FFFFFF'
+    - id: assets
+      label: R2 assets
+      shape: rectangle
+      icon: cloud://cloudflare@1/r2
+      geom:
+        w: 165
+        d: 136
+        h: 26
+      offset:
+        wx: 800
+        wy: 64
+        wz: 22
+      style:
+        palette:
+          top: '#FFFFFF'
+          left: '#FFC88E'
+          right: '#FFF2DB'
+        stroke:
+          color: '#A75209'
+          width: 1.3
+        text:
+          orient: screen
+          weight: '600'
+          size: 23
+          color: '#192D41'
+          boxBg: '#FFFFFF'
+    - id: origin
+      label: Origin LB
+      shape: rectangle
+      icon: cloud://aws@1/alb
+      geom:
+        w: 165
+        d: 136
+        h: 26
+      offset:
+        wx: 348
+        wy: 430
+        wz: 22
+      style:
+        palette:
+          top: '#FFFFFF'
+          left: '#FFD899'
+          right: '#FFF4DC'
+        stroke:
+          color: '#B85E10'
+          width: 1.3
+        text:
+          orient: screen
+          weight: '600'
+          size: 23
+          color: '#192D41'
+          boxBg: '#FFFFFF'
+    connectors:
+    - from: waf.port-right
+      to: proxy.port-left
+      routing: orthogonal2
+      arrow: triangle
+      stroke:
+        color: '#35465D'
+        width: 3
+    - from: proxy.port-right
+      to: assets.port-left
+      routing: orthogonal2
+      arrow: triangle
+      stroke:
+        color: '#35465D'
+        width: 3
+    - from: proxy.port-front
+      to: origin.port-back
+      routing: orthogonal2
+      arrow: triangle
+      stroke:
+        color: '#35465D'
+        width: 3

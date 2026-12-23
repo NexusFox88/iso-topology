@@ -22,12 +22,15 @@ type studioReady struct {
 
 func studioCommand(args []string, out io.Writer) error {
 	background := false
+	prepare := prepareStudio
 	var files []string
 	for _, arg := range args {
 		if arg == "--background" {
 			background = true
+		} else if arg == "--blank" {
+			prepare = prepareBlankStudio
 		} else if arg == "--help" || arg == "-h" {
-			_, err := fmt.Fprintln(out, "Usage: isotopo studio [--background] [file.yaml|file.d2|project.isotopo.json]\nDefault: foreground server. --background: independent local process, URL, PID and stop command.\nISOTOPO_PORT sets the port (default 8731); existing listeners are never replaced.")
+			_, err := fmt.Fprintln(out, "Usage: isotopo studio [--background] [file.yaml|file.d2|project.isotopo.json]\n       isotopo studio [--background] --blank [new.yaml] (creates cloud.yaml by default)\nDefault: foreground server. --background: independent local process, URL, PID and stop command.\nISOTOPO_PORT sets the port (default 8731); existing listeners are never replaced.")
 			return err
 		} else if strings.HasPrefix(arg, "--") {
 			return fmt.Errorf("unknown Studio option %q; use isotopo studio --help", arg)
@@ -35,7 +38,7 @@ func studioCommand(args []string, out io.Writer) error {
 			files = append(files, arg)
 		}
 	}
-	file, err := prepareStudio(files)
+	file, err := prepare(files)
 	if err != nil {
 		return err
 	}

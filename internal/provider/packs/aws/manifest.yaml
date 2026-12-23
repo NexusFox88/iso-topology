@@ -1,0 +1,18 @@
+namespace: aws
+version: "1"
+source: "iso-topology • AWS service labels with generic symbols"
+license: Apache-2.0 (iso-topology glyphs)
+portable: true
+boundaries: ["Account", "Region", "VPC", "Availability Zone", "Subnet"]
+services:
+  - {id: alb, name: "Application Load Balancer", category: network, aliases: ["应用负载均衡"], icon: "iso://glyph/globe/D76812"}
+  - {id: ec2, name: "Amazon EC2", category: compute, aliases: ["云服务器"], icon: "iso://glyph/cpu/D76812"}
+  - {id: rds, name: "Amazon RDS", category: database, aliases: ["关系数据库"], icon: "iso://glyph/database/D76812"}
+  - {id: sqs, name: "Amazon SQS", category: messaging, aliases: ["消息队列", "queue", "Simple Queue Service"], icon: "iso://glyph/queue/D76812"}
+  - {id: lambda, name: "AWS Lambda", category: compute, aliases: ["函数"], icon: "iso://glyph/bolt/D76812"}
+  - {id: s3, name: "Amazon S3", category: storage, aliases: ["对象存储"], icon: "iso://glyph/lake/D76812"}
+  - {id: organizations, name: "AWS Organizations", category: compute, aliases: ["多账号"], icon: "iso://glyph/layers/D76812"}
+  - {id: cloudwatch, name: "Amazon CloudWatch", category: monitoring, aliases: ["监控"], icon: "iso://glyph/chart/D76812"}
+  - {id: iam, name: "AWS IAM", category: security, aliases: ["身份管理"], icon: "iso://glyph/key/D76812"}
+  - {id: apigw, name: "Amazon API Gateway", category: cloud, aliases: ["网关"], icon: "iso://glyph/cloud/D76812"}
+  - {id: ecs, name: "Amazon ECS", category: compute, aliases: ["容器"], icon: "iso://glyph/layers/D76812"}

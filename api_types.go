@@ -61,6 +61,9 @@ type BodyOcclusion = diagnostics.BodyOcclusion
 // authors can pick the right "ground" without computing pattern math.
 type Canvas = model.Canvas
 
+// Scope highlights logical membership across deployment boundaries.
+type Scope = model.Scope
+
 // Capabilities is the agent-facing, structured description of what
 // this build of isotopo can express. Emitted by the `isotopo
 // capabilities` subcommand as JSON. Lets an agent generate valid DSL

@@ -4,9 +4,12 @@ import (
 	"encoding/json"
 	"os"
 	"path/filepath"
+	"strconv"
+	"strings"
 
 	isotopo "github.com/NexusFox88/iso-topology"
 	"github.com/NexusFox88/iso-topology/cmd/internal/reading"
+	"github.com/NexusFox88/iso-topology/internal/editing"
 )
 
 func designTool(dslProps map[string]any) map[string]any {
@@ -20,11 +23,16 @@ func designTool(dslProps map[string]any) map[string]any {
 		"description": "Create or update an architecture diagram using measured content, restrained technical styling and bounded layout candidates checked after real routing. Recommended for new diagrams. Returns SVG/source/state/report and portable project.isotopo.json paths plus layout_state; pass that as previous with the next source revision to keep existing parts stable. Preserve source and state together for undo/reopen. Explicit styles, sizes, positions, ports and waypoints remain authoritative. Inspect report for remaining defects and LOOK at the SVG before delivering; success is not a quality guarantee.",
 		"inputSchema": map[string]any{"type": "object", "required": []string{"dsl"}, "properties": map[string]any{
 			"dsl": dslProps["dsl"], "format": dslProps["format"],
-			"reading_views": map[string]any{"type": "boolean", "description": "Add same-source readable detail SVGs and explicit node/edge coverage. The complete overview and editable project are retained. Inspect coverage completeness; unsupported or unreadable details remain uncovered."},
-			"output_dir":    map[string]any{"type": "string", "description": "Artifact directory; defaults to a fresh temporary directory."},
-			"purpose":       map[string]any{"type": "string", "enum": []string{"overview", "explanation", "deployment"}, "description": "Display intent: overview 960px, explanation 1280px, deployment 1600px and more routing space. Explicit width overrides. Saved with layout state."},
-			"width":         map[string]any{"type": "number", "minimum": 160, "maximum": 10000, "description": "Intended display width in pixels."},
-			"reflow":        map[string]any{"type": "boolean", "default": false, "description": "Recompose unlocked nodes. Saved locks and explicit source placements remain constraints."},
+			"export_component": map[string]any{"type": "string", "description": "Export this group ID as a versioned component. Returns component data, including ports and portable resources."},
+			"component_label":  map[string]any{"type": "string", "description": "Optional group name for this insertion. Leaves the saved component unchanged."},
+			"insert_component": map[string]any{"type": "object", "description": "Place a previously exported component in this YAML scene. The response includes the new ID mapping."},
+			"reconnect":        map[string]any{"type": "array", "items": map[string]any{"type": "integer", "minimum": 0}, "uniqueItems": true, "description": "With clone, also copy these zero-based external edge indices from the same input. Keep originals. Recompute manual bends only on the new external links."},
+			"clone":            map[string]any{"type": "array", "items": map[string]any{"type": "string"}, "minItems": 1, "description": "Copy one group or sibling IDs in YAML. Rewrites internal edges and returns ID map and excluded external edge indices. Use previous to retain the displayed layout."},
+			"reading_views":    map[string]any{"type": "boolean", "description": "Add same-source readable detail SVGs and explicit node/edge coverage. The complete overview and editable project are retained. Inspect coverage completeness; unsupported or unreadable details remain uncovered."},
+			"output_dir":       map[string]any{"type": "string", "description": "Artifact directory; defaults to a fresh temporary directory."},
+			"purpose":          map[string]any{"type": "string", "enum": []string{"overview", "explanation", "deployment"}, "description": "Display intent: overview 960px, explanation 1280px, deployment 1600px and more routing space. Explicit width overrides. Saved with layout state."},
+			"width":            map[string]any{"type": "number", "minimum": 160, "maximum": 10000, "description": "Intended display width in pixels."},
+			"reflow":           map[string]any{"type": "boolean", "default": false, "description": "Recompose unlocked nodes. Saved locks and explicit source placements remain constraints."},
 			"previous": map[string]any{"type": "object", "description": "Exact layout_state from the previous accepted source revision. Coordinates are parent-local.", "required": []string{"version", "positions"}, "properties": map[string]any{
 				"purpose":       map[string]any{"type": "string", "enum": []string{"overview", "explanation", "deployment"}},
 				"presentation":  map[string]any{"type": "string", "enum": []string{"compact", "whole-words"}},
@@ -45,7 +53,72 @@ func callDesign(args json.RawMessage) (string, bool) {
 	if err := json.Unmarshal(args, &options); err != nil {
 		return "design arguments: " + err.Error(), true
 	}
-	result, err := isotopo.DesignScene(doc, options)
+	var edit struct {
+		Reconnect []*int          `json:"reconnect"`
+		Clone     []string        `json:"clone"`
+		Export    string          `json:"export_component"`
+		Insert    json.RawMessage `json:"insert_component"`
+		Label     string          `json:"component_label"`
+	}
+	if err := json.Unmarshal(args, &edit); err != nil {
+		return err.Error(), true
+	}
+	if edit.Reconnect != nil && edit.Clone == nil {
+		return "reconnect requires clone", true
+	}
+	if edit.Label != "" && edit.Insert == nil {
+		return "component_label requires insert_component", true
+	}
+	var component *editing.Component
+	var mapping map[string]string
+	if edit.Export != "" || edit.Insert != nil {
+		if parsed.Format != "yaml" || edit.Clone != nil || edit.Export != "" && edit.Insert != nil {
+			return "use one component operation per YAML revision", true
+		}
+		if edit.Insert != nil {
+			data, ids, e := editing.InsertComponent([]byte(parsed.DSL), edit.Insert, edit.Label)
+			if e != nil {
+				return e.Error(), true
+			}
+			parsed.DSL = string(data)
+			doc, e = isotopo.ParseYAML(data)
+			if e != nil {
+				return e.Error(), true
+			}
+			mapping = ids
+		} else {
+			c, e := editing.ExportComponent([]byte(parsed.DSL), edit.Export)
+			if e != nil {
+				return e.Error(), true
+			}
+			component = &c
+		}
+	}
+	var summary editing.CloneSummary
+	var result isotopo.DesignResult
+	var err error
+	if edit.Clone != nil {
+		var indices []string
+		for _, index := range edit.Reconnect {
+			if index == nil {
+				return "reconnect requires edge indices", true
+			}
+			indices = append(indices, strconv.Itoa(*index))
+		}
+		reconnect := strings.Join(indices, ",")
+		summary, err = editing.DescribeCloneLinks([]byte(parsed.DSL), edit.Clone, reconnect)
+		if err != nil {
+			return err.Error(), true
+		}
+		var out []byte
+		out, result, err = isotopo.ApplyDesignOpText(parsed.Format, []byte(parsed.DSL), isotopo.EditOp{Kind: "clone", IDs: edit.Clone, Fields: map[string]string{"reconnect": reconnect}}, options)
+		if err == nil {
+			parsed.DSL = string(out)
+			doc, err = isotopo.ParseYAML(out)
+		}
+	} else {
+		result, err = isotopo.DesignScene(doc, options)
+	}
 	if err != nil {
 		return "design: " + err.Error(), true
 	}
@@ -87,7 +160,11 @@ func callDesign(args json.RawMessage) (string, bool) {
 	if err != nil {
 		return "report: " + err.Error(), true
 	}
-	project, err := json.MarshalIndent(isotopo.DesignProject{Version: 1, Format: parsed.Format, Source: parsed.DSL, State: result.State}, "", "  ")
+	portable, err := editing.PortableServiceSource(parsed.Format, []byte(parsed.DSL))
+	if err != nil {
+		return err.Error(), true
+	}
+	project, err := json.MarshalIndent(isotopo.DesignProject{Version: 1, Format: parsed.Format, Source: string(portable), State: result.State}, "", "  ")
 	if err != nil {
 		return "project: " + err.Error(), true
 	}
@@ -119,6 +196,15 @@ func callDesign(args json.RawMessage) (string, bool) {
 		"candidate": result.Candidate, "candidates": result.Candidates, "movement": result.Movement,
 		"readability": result.Report.Readability, "display": result.Report.Display,
 		"issues": result.Issues, "defects": result.Report.Defects, "content_fits": result.Report.ContentFits,
+	}
+	if edit.Clone != nil {
+		payload["clone"] = summary
+	}
+	if component != nil {
+		payload["component"] = component
+	}
+	if mapping != nil {
+		payload["component_ids"] = mapping
 	}
 	if coverage != nil {
 		payload["reading_coverage"] = coverage

@@ -27,6 +27,7 @@ import (
 	"time"
 
 	isotopo "github.com/NexusFox88/iso-topology"
+	"github.com/NexusFox88/iso-topology/internal/provider"
 )
 
 const serverVersion = "0.4.0"
@@ -180,7 +181,10 @@ func toolList() []map[string]any {
 			"name":        "iso_capabilities",
 			"description": "Discover the DSL before authoring. Start with section=quickstart for a complete valid YAML example and a bounded validate/render workflow. section=full (the default) returns the large inventory of shapes, style keys and icons; request it only when you need more vocabulary.",
 			"inputSchema": map[string]any{"type": "object", "properties": map[string]any{
-				"section": map[string]any{"type": "string", "enum": []string{"quickstart", "full"}, "description": "Use quickstart for first use; omitted or full preserves the complete inventory."},
+				"template": map[string]any{"type": "string", "description": "With section=templates, omit to list or pass a listed name to get editable YAML."},
+				"query":    map[string]any{"type": "string", "description": "For section=services, match a service, abbreviation or alias. Use returned cloud:// references in icon fields."},
+				"provider": map[string]any{"type": "string"}, "category": map[string]any{"type": "string"}, "offset": map[string]any{"type": "integer", "minimum": 0}, "limit": map[string]any{"type": "integer", "minimum": 1, "maximum": 100},
+				"section": map[string]any{"type": "string", "enum": []string{"quickstart", "full", "services", "templates"}, "description": "Use quickstart for first use; omitted or full preserves the complete inventory."},
 			}},
 		},
 		{
@@ -255,18 +259,45 @@ func callTool(name string, args json.RawMessage) (text string, isError bool) {
 		return callDesign(args)
 	case "iso_capabilities":
 		var a struct {
-			Section string `json:"section"`
+			Section  string `json:"section"`
+			Template string `json:"template"`
 		}
 		if len(args) > 0 {
 			if err := json.Unmarshal(args, &a); err != nil {
 				return "capabilities: " + err.Error(), true
 			}
 		}
+		if a.Section == "templates" {
+			if a.Template == "" {
+				data, _ := json.Marshal(provider.Templates())
+				return string(data), false
+			}
+			src, err := provider.Template(a.Template)
+			if err != nil {
+				return err.Error(), true
+			}
+			return src, false
+		}
+		if a.Section == "services" {
+			var q provider.Query
+			if err := json.Unmarshal(args, &q); err != nil {
+				return err.Error(), true
+			}
+			matches, err := provider.Search(q, false)
+			if err != nil {
+				return err.Error(), true
+			}
+			b, err := json.Marshal(matches)
+			if err != nil {
+				return err.Error(), true
+			}
+			return string(b), false
+		}
 		if a.Section == "quickstart" {
 			return quickstartCapabilities(), false
 		}
 		if a.Section != "" && a.Section != "full" {
-			return "capabilities: section must be quickstart or full", true
+			return "capabilities: section must be quickstart, full, services or templates", true
 		}
 		enc, err := json.MarshalIndent(isotopo.CapabilityReport(), "", "  ")
 		if err != nil {

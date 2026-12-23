@@ -7,6 +7,7 @@ import (
 	isotopo "github.com/NexusFox88/iso-topology"
 	"github.com/NexusFox88/iso-topology/internal/editing"
 	"github.com/NexusFox88/iso-topology/internal/engine"
+	"github.com/NexusFox88/iso-topology/internal/provider"
 	"github.com/NexusFox88/iso-topology/meshasset"
 	"io"
 	"net"
@@ -56,8 +57,8 @@ func studioHandler(in string) (http.Handler, error) {
 	}
 	var fieldSnapshot studioFieldSnapshot
 	fromDesign := func(design isotopo.DesignResult, projection string) renderResult {
-		scene := editing.PreviewDesignObserved(design, projection)
-		return renderResult{svg: scene.SVG, model: scene.Model, routes: scene.Routes, screenLabels: scene.ScreenLabels, planLabels: scene.PlanLabels, issues: design.Issues, state: &design.State, report: &design.Report}
+		scene, report := engine.PreviewDesignWithReport(design, projection)
+		return renderResult{svg: scene.SVG, model: scene.Model, routes: scene.Routes, screenLabels: scene.ScreenLabels, planLabels: scene.PlanLabels, issues: design.Issues, state: &design.State, report: &report}
 	}
 	render := func(lang string, data []byte, projection string, options *isotopo.DesignOptions) (renderResult, error) {
 		doc, err := loadDocument(lang, data)
@@ -98,6 +99,15 @@ func studioHandler(in string) (http.Handler, error) {
 				doc.Canvas = &isotopo.Canvas{}
 			}
 			doc.Canvas.Projection = flagProjection
+		}
+		// Studio needs an invertible camera even before the first drop.
+		// Keep this placeholder out of library and CLI exports.
+		if n := doc.Scene(); lang == "yaml" && len(doc.Nodes) == 1 && n != nil && n.Shape == "composite" && len(n.Parts) == 0 && len(n.Connectors) == 0 && doc.Canvas != nil && doc.Canvas.IconMode != "" {
+			view := "iso"
+			if doc.Canvas.Projection == "top" {
+				view = "top"
+			}
+			return renderResult{svg: `<svg xmlns="http://www.w3.org/2000/svg" width="960" height="640" viewBox="0 0 960 640" data-empty-scene="1" data-scene-tx="480" data-scene-ty="320" data-projection="` + view + `"></svg>`, issues: issues}, nil
 		}
 		scene := isotopo.RenderSceneWithInteraction(doc)
 		if len(scene.Errors) > 0 {
@@ -140,6 +150,33 @@ func studioHandler(in string) (http.Handler, error) {
 		return out, res, e
 	}
 	mux := http.NewServeMux()
+	mux.Handle("POST /api/service-pack", http.NewCrossOriginProtection().Handler(http.HandlerFunc(studioPack)))
+	mux.HandleFunc("POST /api/component", studioComponent)
+	mux.HandleFunc("POST /api/service-audit", func(w http.ResponseWriter, r *http.Request) {
+		body, err := readStudioBody(w, r)
+		if err != nil {
+			http.Error(w, err.Error(), 400)
+			return
+		}
+		report, err := editing.AuditServices(body)
+		if err != nil {
+			http.Error(w, err.Error(), 422)
+			return
+		}
+		w.Header().Set("Content-Type", "application/json")
+		json.NewEncoder(w).Encode(report)
+	})
+	mux.HandleFunc("GET /api/services", func(w http.ResponseWriter, r *http.Request) {
+		q := r.URL.Query()
+		offset, _ := strconv.Atoi(q.Get("offset"))
+		result, err := provider.Search(provider.Query{Provider: q.Get("provider"), Query: q.Get("q"), Category: q.Get("category"), Offset: offset, Limit: 12}, true)
+		if err != nil {
+			http.Error(w, err.Error(), 422)
+			return
+		}
+		w.Header().Set("Content-Type", "application/json")
+		json.NewEncoder(w).Encode(result)
+	})
 	mux.HandleFunc("GET /api/appearances", studioAppearanceCatalog)
 	mux.HandleFunc("POST /api/appearance", func(w http.ResponseWriter, r *http.Request) {
 		var request struct {
@@ -318,6 +355,7 @@ func studioHandler(in string) (http.Handler, error) {
 				}
 			}
 			op.Kind, op.Segment = "move-segment", segment
+			op.Fields = map[string]string{"projection": q.Get("projection")}
 		}
 		// v5 — Studio group move: ids=<JSON string array> applies the same
 		// delta to every listed node atomically (all-or-nothing, one text
@@ -360,6 +398,20 @@ func studioHandler(in string) (http.Handler, error) {
 		ci, _ := strconv.Atoi(q.Get("ci"))
 		if sourceLang == "d2" && q.Get("kind") == "node" {
 			studioD2AppearanceFields(w, body, q.Get("id"))
+			return
+		}
+		if q.Get("kind") == "scopes" {
+			doc, e := loadDocument(sourceLang, body)
+			if e != nil {
+				http.Error(w, e.Error(), 422)
+				return
+			}
+			var scopes []isotopo.Scope
+			if doc.Canvas != nil {
+				scopes = doc.Canvas.Scopes
+			}
+			w.Header().Set("Content-Type", "application/json")
+			json.NewEncoder(w).Encode(map[string]any{"scopes": scopes})
 			return
 		}
 		var fields []isotopo.Field
@@ -475,10 +527,39 @@ func studioHandler(in string) (http.Handler, error) {
 		// op ∈ add|delete|duplicate, kind ∈ node|edge → one EditOp kind.
 		op := isotopo.EditOp{Kind: q.Get("op"), Target: q.Get("kind"), ID: q.Get("id"), CI: ci}
 		switch q.Get("op") {
-		case "add", "delete", "duplicate", "add-edge", "reparent":
+		case "scope", "arrange":
+			op.IDs = q["part"]
+			op.Fields = map[string]string{"action": q.Get("action")}
+			for _, k := range []string{"label", "color", "scale"} {
+				if q.Has(k) {
+					op.Fields[k] = q.Get(k)
+				}
+			}
+		case "service":
+			op.Fields = map[string]string{"ref": q.Get("ref")}
+			for _, k := range []string{"centerX", "centerY", "parent", "view"} {
+				if q.Has(k) {
+					op.Fields[k] = q.Get(k)
+				}
+			}
+		case "add", "delete", "duplicate", "add-edge", "reparent", "clone":
 		default:
-			http.Error(w, "op must be add|add-edge|delete|duplicate|reparent", 400)
+			http.Error(w, "op must be add|add-edge|delete|duplicate|clone|service|reparent|scope|arrange", 400)
 			return
+		}
+		var summary *editing.CloneSummary
+		if op.Kind == "clone" {
+			op.IDs = q["part"]
+			if len(op.IDs) == 0 {
+				op.IDs = []string{op.ID}
+			}
+			op.Fields = map[string]string{"reconnect": q.Get("reconnect")}
+			details, err := editing.DescribeCloneLinks(body, op.IDs, op.Fields["reconnect"])
+			if err != nil {
+				http.Error(w, err.Error(), 422)
+				return
+			}
+			summary = &details
 		}
 		if q.Get("op") == "add-edge" {
 			op.Fields = map[string]string{
@@ -498,7 +579,11 @@ func studioHandler(in string) (http.Handler, error) {
 		}
 		out := string(outB)
 		w.Header().Set("Content-Type", "application/json")
-		json.NewEncoder(w).Encode(map[string]any{"yaml": out, "svg": res.svg, "issues": res.issues, "model": res.model, "routes": res.routes, "screenLabels": res.screenLabels, "planLabels": res.planLabels, "layout_state": res.state, "report": res.report})
+		reply := map[string]any{"yaml": out, "svg": res.svg, "issues": res.issues, "model": res.model, "routes": res.routes, "screenLabels": res.screenLabels, "planLabels": res.planLabels, "layout_state": res.state, "report": res.report}
+		if summary != nil {
+			reply["clone"] = summary
+		}
+		json.NewEncoder(w).Encode(reply)
 	})
 	// The per-part gallery the footer links to. The render command writes
 	// these as files; serve answers them on the fly from the CURRENT file
@@ -568,6 +653,10 @@ func studioHandler(in string) (http.Handler, error) {
 		}
 		res, _ := render(sourceLang, data, "", options)
 		svg := res.svg
+		if strings.Contains(svg, `data-empty-scene="1"`) {
+			http.Error(w, "Add a service before exporting", http.StatusUnprocessableEntity)
+			return
+		}
 		w.Header().Set("Content-Type", "image/svg+xml")
 		w.Write([]byte(svg))
 	})

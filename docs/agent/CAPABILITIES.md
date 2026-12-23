@@ -113,8 +113,10 @@ Paint an iso-aware backdrop under the scene. grid: iso draws a diamond rhombus l
 | `grid` | iso \| dots \| hatch \| solid \| none |
 | `gridColor` | pattern stroke / dot color |
 | `gridStep` | tile size in world units (default 40) |
+| `iconMode` | For service diagrams use face. Isometric icons follow the projected top plane, plan icons keep their original aspect. Optional upright or floating badges. Omit for legacy structural plans. |
 | `padding` | v3.1 — uniform breathing margin in px around the final composition; use 40-80 for sparse hero shots |
 | `projection` | v0.8 — iso (default) \| top. top renders a flat top-down plan view (footprints + orthogonal edges, height dropped) for reading the layout/flow |
+| `scopes` | Logical groups crossing deployment boundaries: [&#123;id: pool, label: Web, members: [web_a, web_b], color: '#0B7799', hidden: false&#125;]. Use unique part IDs. Relative ports use service.port-right-25 (1–99 percent). |
 
 ### `annotation`
 

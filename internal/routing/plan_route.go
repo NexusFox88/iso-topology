@@ -141,6 +141,12 @@ func RoutePlanGeometry(n *model.Node, rects []geometry.PlanRect, optimize bool) 
 		if !okF || !okT {
 			continue // dangling endpoint — Validate already flags it
 		}
+		// Local copy keeps authored 3D geometry intact during plan edits.
+		if len(c.PlanWaypoints) > 0 {
+			copy := *c
+			copy.Waypoints3D = c.PlanWaypoints
+			c = &copy
+		}
 		var pts [][2]float64
 		switch {
 		case len(c.Waypoints3D) > 0 && (c.Routing == "orthogonal" || c.Routing == "orthogonal2"):

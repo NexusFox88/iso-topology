@@ -127,3 +127,5 @@ npx --yes --package=@nexusfox88/iso-topology@latest isotopo studio aws-two-az.ya
 ```
 
 Prefer to sketch the services in a browser first? [Compare three isometric editing workflows](./open-source-architecture-diagram-tools.md).
+
+[Download the dual-AZ project](/guides/cloud-services) to mark an Auto Scaling group across zones and place separate arrow endpoints on one service.

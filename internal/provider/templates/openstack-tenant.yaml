@@ -1,0 +1,182 @@
+canvas:
+  iconMode: face
+  padding: 38
+  background: '#FFFFFF'
+theme:
+  text:
+    family: Source Sans Pro
+    size: 21
+    color: '#192D41'
+nodes:
+  scene:
+    shape: composite
+    parts:
+    - id: tenant
+      label: Tenant network
+      shape: group
+      offset:
+        wx: 0
+        wy: 0
+      geom:
+        h: 10
+      style:
+        palette:
+          top: '#F2F0FE'
+          left: '#CDC5F7'
+          right: '#F2F0FE'
+        stroke:
+          color: '#5741A4'
+          width: 1
+        text:
+          size: 22
+          color: '#5741A4'
+          weight: '600'
+      parts:
+      - id: net
+        label: Neutron
+        shape: rectangle
+        icon: cloud://openstack@1/neutron
+        geom:
+          w: 165
+          d: 136
+          h: 26
+        offset:
+          wx: 48
+          wy: 64
+          wz: 12
+        style:
+          palette:
+            top: '#FFFFFF'
+            left: '#CDC5F7'
+            right: '#F2F0FE'
+          stroke:
+            color: '#5741A4'
+            width: 1.3
+          text:
+            orient: screen
+            weight: '600'
+            size: 23
+            color: '#192D41'
+            boxBg: '#FFFFFF'
+      - id: vm
+        label: Nova
+        shape: rectangle
+        icon: cloud://openstack@1/nova
+        geom:
+          w: 165
+          d: 136
+          h: 26
+        offset:
+          wx: 348
+          wy: 64
+          wz: 12
+        style:
+          palette:
+            top: '#FFFFFF'
+            left: '#CDC5F7'
+            right: '#F2F0FE'
+          stroke:
+            color: '#5741A4'
+            width: 1.3
+          text:
+            orient: screen
+            weight: '600'
+            size: 23
+            color: '#192D41'
+            boxBg: '#FFFFFF'
+    - id: storage
+      label: Storage
+      shape: group
+      offset:
+        wx: 730
+        wy: 0
+      geom:
+        h: 10
+      style:
+        palette:
+          top: '#F2F0FE'
+          left: '#CDC5F7'
+          right: '#F2F0FE'
+        stroke:
+          color: '#5741A4'
+          width: 1
+        text:
+          size: 22
+          color: '#5741A4'
+          weight: '600'
+      parts:
+      - id: volume
+        label: Cinder
+        shape: rectangle
+        icon: cloud://openstack@1/cinder
+        geom:
+          w: 165
+          d: 136
+          h: 26
+        offset:
+          wx: 48
+          wy: 64
+          wz: 12
+        style:
+          palette:
+            top: '#FFFFFF'
+            left: '#CDC5F7'
+            right: '#F2F0FE'
+          stroke:
+            color: '#5741A4'
+            width: 1.3
+          text:
+            orient: screen
+            weight: '600'
+            size: 23
+            color: '#192D41'
+            boxBg: '#FFFFFF'
+    - id: backup
+      label: Swift
+      shape: rectangle
+      icon: cloud://openstack@1/swift
+      geom:
+        w: 165
+        d: 136
+        h: 26
+      offset:
+        wx: 348
+        wy: 440
+        wz: 22
+      style:
+        palette:
+          top: '#FFFFFF'
+          left: '#CDC5F7'
+          right: '#F2F0FE'
+        stroke:
+          color: '#5741A4'
+          width: 1.3
+        text:
+          orient: screen
+          weight: '600'
+          size: 23
+          color: '#192D41'
+          boxBg: '#FFFFFF'
+    connectors:
+    - from: net.port-right
+      to: vm.port-left
+      routing: orthogonal2
+      arrow: triangle
+      stroke:
+        color: '#35465D'
+        width: 3
+    - from: vm.port-right
+      to: volume.port-left
+      routing: orthogonal2
+      arrow: triangle
+      stroke:
+        color: '#35465D'
+        width: 3
+    - from: vm.port-front
+      to: backup.port-back
+      routing: orthogonal2
+      arrow: triangle
+      stroke:
+        color: '#7D528C'
+        width: 3
+        dash: 7 5

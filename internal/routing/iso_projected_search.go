@@ -9,7 +9,7 @@ import (
 // repairProjectedSearch preserves authored face anchors while making the
 // searched middle corridor avoid projected silhouettes, not only footprints.
 // Height transitions retain their existing 3-D route contract.
-func (r *IsoRouter) repairProjectedSearch(path [][2]float64, from, to RouterAnchor) [][2]float64 {
+func (r *IsoRouter) repairProjectedSearch(path [][2]float64, from, to RouterAnchor, fixedFrom, fixedTo bool) [][2]float64 {
 	if len(path) < 2 || math.Abs(from.Z-to.Z) > .01 {
 		return path
 	}
@@ -22,7 +22,7 @@ func (r *IsoRouter) repairProjectedSearch(path [][2]float64, from, to RouterAnch
 	sort.Strings(ids)
 	for _, id := range ids {
 		p := r.Anchors.ByID[id]
-		if p.IsSubstrate || id == from.ID || id == to.ID {
+		if p.IsSubstrate || id == from.ID && !fixedFrom || id == to.ID && !fixedTo {
 			continue
 		}
 		region := PartBodyRegion(p, r.Anchors.Tx, r.Anchors.Ty)
@@ -57,7 +57,9 @@ func (r *IsoRouter) repairProjectedSearch(path [][2]float64, from, to RouterAnch
 	if hidden(path) <= 1 {
 		return path
 	}
-	candidate := routeWithClearance(from, to, obstacles, r.placedRoutes, true)
+	// Both stubs are already outside the visible contour at fixed ports.
+	// The searched middle must not pass back through either tile.
+	candidate := searchCorridor(from, to, obstacles, r.placedRoutes, true, nil, true)
 	if len(candidate) > 1 && hidden(candidate) < 1 && RouteTunnels(candidate, from.ID, to.ID, from.Z, r.obstacles) <= RouteTunnels(path, from.ID, to.ID, from.Z, r.obstacles) {
 		return candidate
 	}

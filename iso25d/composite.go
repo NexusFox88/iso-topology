@@ -65,6 +65,12 @@ func RenderComposite(parts []CompositePart) string {
 // RenderCompositeChecked returns no partial SVG if an explicit model cannot be
 // rendered. The legacy string-only entry point also fails closed with "".
 func RenderCompositeChecked(parts []CompositePart) (string, error) {
+	return RenderCompositeWithIcons(parts, "")
+}
+
+// RenderCompositeWithIcons keeps service artwork inside its owner's paint
+// group. Do not stamp a global overlay over neighboring parts or connectors.
+func RenderCompositeWithIcons(parts []CompositePart, mode string) (string, error) {
 	if len(parts) == 0 {
 		return "", nil
 	}
@@ -79,6 +85,10 @@ func RenderCompositeChecked(parts []CompositePart) (string, error) {
 	fonts := make(fontResources)
 	for _, p := range parts {
 		var full string
+		icon := ""
+		if ServiceIconOverlay(p.Shape, mode) && p.Opts.Icon != "" {
+			icon, p.Opts.Icon = p.Opts.Icon, ""
+		}
 		if strings.EqualFold(strings.TrimSpace(p.Shape), "model") {
 			var err error
 			full, err = RenderModel(p.Opts)
@@ -92,6 +102,25 @@ func RenderCompositeChecked(parts []CompositePart) (string, error) {
 		sx := p.OffWX*cos30 - p.OffWY*cos30
 		sy := p.OffWX*sin30 + p.OffWY*sin30 - p.OffWZ
 		intTx, intTy := PartOriginOffset(p.Shape, p.Opts)
+		if icon != "" {
+			x, y, size := ServiceIconBox(p.Shape, p.Opts, mode)
+			x, y = x+intTx, y+intTy
+			if mode == "floating" {
+				inner += fmt.Sprintf(`<ellipse cx="%.2f" cy="%.2f" rx="%.2f" ry="%.2f" fill="#102030" opacity="0.18"/><rect x="%.2f" y="%.2f" width="%.2f" height="%.2f" rx="%.2f" fill="white" stroke="#aabaca" stroke-width="0.8"/>`, x+size/2, y+size*1.18, size*.43, size*.09, x-size*.08, y-size*.08, size*1.16, size*1.16, size*.18)
+			}
+			if mode == "face" {
+				inner += `<g data-face="top-content" transform="` + topContentTransform(x+size/2, y) + `">`
+				// Curved surfaces have no flat top fill to separate a service
+				// mark from the underlying gradient.
+				inner += fmt.Sprintf(`<rect x="%.2f" y="%.2f" width="%.2f" height="%.2f" rx="%.2f" fill="#FFFFFF" fill-opacity=".94"/>`, -size*.07, -size*.07, size*1.14, size*1.14, size*.14)
+				x, y = 0, 0
+			}
+			uri := escapeAttr(icon)
+			inner += fmt.Sprintf(`<image data-service-icon="%s" href="%s" xlink:href="%s" x="%.2f" y="%.2f" width="%.2f" height="%.2f" preserveAspectRatio="xMidYMid meet"/>`, mode, uri, uri, x, y, size, size)
+			if mode == "face" {
+				inner += "</g>"
+			}
+		}
 		rs = append(rs, rendered{
 			inner: inner, sx: sx, sy: sy,
 			intTx: intTx, intTy: intTy,
@@ -372,4 +401,44 @@ func stripOuterSVG(full string) (inner string, w, h float64) {
 		return full[bodyStart:], w, h
 	}
 	return full[bodyStart:closeIdx], w, h
+}
+
+// ServiceIconOverlay identifies artwork drawn separately from the shape's
+// normal face layout. A sphere and a person have no native planar top panel.
+func ServiceIconOverlay(shape, mode string) bool {
+	shape = strings.ToLower(strings.TrimSpace(shape))
+	return shape != "model" && (mode == "upright" || mode == "floating" ||
+		mode == "face" && (shape == "circle" || shape == "person"))
+}
+
+// ServiceIconBox is the square before projection, relative to the part origin.
+// The face transform preserves the centre while rotating the two axes.
+func ServiceIconBox(shape string, o ConvertOpts, mode string) (x, y, size float64) {
+	w, d, h := ShapeDimensions(shape, o)
+	size = math.Min(w, d) * .55
+	cx, cy := (w-d)*cos30/2, (w+d)*sin30/2-h
+	switch strings.ToLower(strings.TrimSpace(shape)) {
+	case "circle":
+		// The projected centre of the sphere coincides with its local origin.
+		cx, cy = 0, 0
+		if mode == "face" {
+			scale := o.IconScale
+			if scale <= 0 {
+				scale = .4
+			}
+			size = w * math.Min(scale, .53)
+		}
+	case "person":
+		// Keep the mark inside the dome, below the head.
+		cy += h * .78
+		size = math.Min(.35*w, .75*h+.1*w)
+	}
+	if mode == "floating" {
+		size *= .8
+	}
+	x, y = cx-size/2, cy-size/2
+	if mode == "floating" {
+		y -= size * .09
+	}
+	return
 }

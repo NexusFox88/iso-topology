@@ -76,7 +76,7 @@ func applyDelete(format string, src []byte, op EditOp) ([]byte, error) {
 		if !ok {
 			return src, fmt.Errorf("delete: node %q not found", op.ID)
 		}
-		return []byte(out), nil
+		return updateScopeReferences([]byte(out), op.ID, "")
 	case "edge":
 		if start, end, found := yamledit.ConnectorItemRange(s, op.CI); found {
 			return []byte(yamledit.DeleteLineRange(s, start, end)), nil

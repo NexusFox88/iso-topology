@@ -1,0 +1,11 @@
+namespace: alibaba
+version: "1"
+source: "iso-topology • 阿里云 service labels with generic symbols"
+license: Apache-2.0 (iso-topology glyphs)
+portable: true
+boundaries: ["地域", "专有网络", "可用区", "交换机"]
+services:
+  - {id: alb, name: "应用型负载均衡", category: network, aliases: ["ALB"], icon: "iso://glyph/globe/E86600"}
+  - {id: ecs, name: "云服务器", category: compute, aliases: ["ECS"], icon: "iso://glyph/cpu/E86600"}
+  - {id: rds, name: "云数据库", category: database, aliases: ["数据库"], icon: "iso://glyph/database/E86600"}
+  - {id: oss, name: "对象存储", category: storage, aliases: ["OSS"], icon: "iso://glyph/lake/E86600"}

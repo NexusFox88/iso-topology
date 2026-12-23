@@ -1,0 +1,148 @@
+canvas:
+  iconMode: face
+  padding: 38
+  background: '#FFFFFF'
+theme:
+  text:
+    family: Source Sans Pro
+    size: 21
+    color: '#192D41'
+nodes:
+  scene:
+    shape: composite
+    parts:
+    - id: public
+      label: Public subnet
+      shape: group
+      offset:
+        wx: 0
+        wy: 0
+      geom:
+        h: 10
+      style:
+        palette:
+          top: '#FFF0F0'
+          left: '#F9B3AB'
+          right: '#FFF0F0'
+        stroke:
+          color: '#993631'
+          width: 1
+        text:
+          size: 22
+          color: '#993631'
+          weight: '600'
+      parts:
+      - id: lb
+        label: Load balancer
+        shape: rectangle
+        icon: cloud://oci@1/lb
+        geom:
+          w: 165
+          d: 136
+          h: 26
+        offset:
+          wx: 48
+          wy: 64
+          wz: 12
+        style:
+          palette:
+            top: '#FFFFFF'
+            left: '#F9B3AB'
+            right: '#FFF0F0'
+          stroke:
+            color: '#993631'
+            width: 1.3
+          text:
+            orient: screen
+            weight: '600'
+            size: 23
+            color: '#192D41'
+            boxBg: '#FFFFFF'
+    - id: private
+      label: Private subnet
+      shape: group
+      offset:
+        wx: 420
+        wy: 0
+      geom:
+        h: 10
+      style:
+        palette:
+          top: '#FFF0F0'
+          left: '#F9B3AB'
+          right: '#FFF0F0'
+        stroke:
+          color: '#993631'
+          width: 1
+        text:
+          size: 22
+          color: '#993631'
+          weight: '600'
+      parts:
+      - id: app
+        label: Compute
+        shape: rectangle
+        icon: cloud://oci@1/compute
+        geom:
+          w: 165
+          d: 136
+          h: 26
+        offset:
+          wx: 48
+          wy: 64
+          wz: 12
+        style:
+          palette:
+            top: '#FFFFFF'
+            left: '#F9B3AB'
+            right: '#FFF0F0'
+          stroke:
+            color: '#993631'
+            width: 1.3
+          text:
+            orient: screen
+            weight: '600'
+            size: 23
+            color: '#192D41'
+            boxBg: '#FFFFFF'
+      - id: db
+        label: Autonomous DB
+        shape: rectangle
+        icon: cloud://oci@1/adb
+        geom:
+          w: 165
+          d: 136
+          h: 26
+        offset:
+          wx: 348
+          wy: 64
+          wz: 12
+        style:
+          palette:
+            top: '#FFFFFF'
+            left: '#F9B3AB'
+            right: '#FFF0F0'
+          stroke:
+            color: '#993631'
+            width: 1.3
+          text:
+            orient: screen
+            weight: '600'
+            size: 23
+            color: '#192D41'
+            boxBg: '#FFFFFF'
+    connectors:
+    - from: lb.port-right
+      to: app.port-left
+      routing: orthogonal2
+      arrow: triangle
+      stroke:
+        color: '#35465D'
+        width: 3
+    - from: app.port-right
+      to: db.port-left
+      routing: orthogonal2
+      arrow: triangle
+      stroke:
+        color: '#35465D'
+        width: 3

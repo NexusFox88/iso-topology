@@ -6,10 +6,24 @@ import (
 	"github.com/NexusFox88/iso-topology/internal/diagnostics"
 	"github.com/NexusFox88/iso-topology/internal/editing"
 	model "github.com/NexusFox88/iso-topology/internal/model"
+	"github.com/NexusFox88/iso-topology/internal/render"
 )
 
 type DesignOptions = editing.DesignOptions
 type DesignResult = editing.DesignResult
+
+// PreviewDesignWithReport returns diagnostics for the view Studio displays.
+func PreviewDesignWithReport(d DesignResult, projection string) (render.SceneResult, diagnostics.RenderReport) {
+	if projection == "" {
+		return d.Scene, d.Report
+	}
+	doc := editing.DesignViewDocument(d, "")
+	if doc == nil || (doc.Canvas.Projection == "top") == (projection == "top") {
+		return d.Scene, d.Report
+	}
+	doc.Canvas.Projection = projection
+	return renderViewWithReport(doc, true, d.State.DisplayWidth)
+}
 
 // DesignScene coordinates candidate edits with the existing final render/report
 // pipeline. Candidate choice belongs to editing, not orchestration.

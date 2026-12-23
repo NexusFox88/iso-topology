@@ -1706,7 +1706,7 @@ func AddConnector(src, from, to, fromAnchor, toAnchor string) (string, bool) {
 
 	// Find the first `connectors:` block and its indent.
 	connLine, connIndent := -1, 0
-	reConn := regexp.MustCompile(`^( *)connectors:\s*$`)
+	reConn := regexp.MustCompile(`^( *)connectors:\s*(?:#.*)?$`)
 	for i, l := range lines {
 		if m := reConn.FindStringSubmatch(l); m != nil {
 			connLine, connIndent = i, len(m[1])
@@ -1727,7 +1727,7 @@ func AddConnector(src, from, to, fromAnchor, toAnchor string) (string, bool) {
 	} else {
 		// No connectors: key yet — find the shallowest `parts:` key and insert
 		// a connectors: block just before it (same indent level).
-		reParts := regexp.MustCompile(`^( *)parts:\s*$`)
+		reParts := regexp.MustCompile(`^( *)parts:\s*(?:#.*)?$`)
 		partsLine, partsIndent := -1, 1<<30
 		for i, l := range lines {
 			if m := reParts.FindStringSubmatch(l); m != nil {

@@ -1,0 +1,154 @@
+---
+title: "在双可用区架构图里调整连线"
+sidebarTitle: "云架构项目"
+description: "从 AWS 双可用区项目开始，调整负载均衡器的出线，切换俯视图核对服务。附 15 个可离线编辑的项目。"
+---
+
+一次扩容会影响哪些实例？图中 **Web A** 和 **Web B** 分属两个私有子网，青色虚线圈出了共用伸缩策略的两台实例。紫色虚线表示数据库复制方向。
+
+![负载均衡器分流到两个可用区，两边的 API 都写入主库](/assets/cloud/aws-dual-az.png)
+
+[查看 SVG](/assets/cloud/aws-dual-az.svg) · [下载项目](/assets/cloud/aws-dual-az.isotopo.json) · [English](/guides/cloud-services)
+
+## 挪开一条连线
+
+先运行 `isotopo cloud template`。如果本机版本还没有这个命令，请在含有 `internal/provider/templates` 的源码仓库根目录运行 `go install ./cmd/isotopo`。命令路径见[安装指南](/zh/getting-started/01-install)。
+
+```sh
+isotopo cloud template aws-dual-az > zones.yaml
+isotopo design --width 960 --reading-views zones.yaml review
+isotopo studio review/project.isotopo.json
+```
+
+在 Studio 里双击负载均衡器到 Web A 的连线。起点选**右侧**，把百分比从 24 调到 15，应用后查看源码。`alb.port-right-24` 应该变成 `alb.port-right-15`。通向 Web A 的线会向后角移动，通向 Web B 的线仍留在 76 的位置。数字代表沿边长的百分比，取值 1 到 99。左右两边沿节点局部深度递增，前后两边沿宽度递增。去掉数字就取中点，只写 `alb` 则自动选端口。
+
+打开**云服务 → 分组与范围**，找到伸缩组，点**隐藏**。两个实例仍在各自的子网里。点**显示**恢复轮廓。要让同一批实例也归入运维范围，按住 Shift 点选 Web A 和 Web B，填入 ID `ops` 和名称，点**标记所选范围**。用上下箭头调整两层轮廓的顺序。
+
+## 从空白画布开始
+
+试着画一条订单处理链路，把消息队列放在入口和处理函数之间。先在新目录里运行下面的命令。
+
+```sh
+isotopo studio --blank orders.yaml
+```
+
+1. 在**云服务**里选 `aws@1`，搜索 `SQS`。把队列拖到画布中间。
+2. 清空搜索框，搜索 `Lambda`，把函数拖到队列右下方，留出一段连线的空间。把图标拖到已有服务上会只替换图标，原来的名称和连接都保留。
+3. 从队列的连接手柄拖到函数。双击连线，选择三角箭头并应用。切到俯视图检查箭头，再切回等距视图。需要第二个队列时，点最近用过的 `aws / sqs`，再把它移到失败处理分支。
+4. 确认保存后停止 Studio。再次打开用 `isotopo studio orders.yaml`。要交付 SVG，运行 `isotopo render orders.yaml orders`，打开 `orders/topology.svg`。
+
+`--blank` 只创建新文件。使用自动布局的项目时，点击服务让布局引擎安排位置。手动布局时可以把服务拖进留有空位的分组。
+
+## 核对两种视图
+
+```sh
+isotopo render --projection iso --report zones.yaml perspective
+isotopo render --projection top --report zones.yaml plan
+```
+
+分别打开两个目录的 `topology.svg`。设置 `canvas.iconMode: face` 后，图标会沿节点顶面的两条等距轴投影。切换到俯视图后，图标恢复原始比例。服务名称使用 `style.text.orient: screen` 保持水平。旧图使用普通图片地址时，俯视图默认只展示结构。在现有 `canvas` 下加一行 `iconMode: face` 就能保留图标。
+
+新加的 `cloud://` 服务默认用 `face`。看下方 Azure 案例里的队列，图标边线与底座的两条边平行，圆形标记会变成椭圆。遇到带文字的商标，可在画布设置里选 `upright` 保留正立效果，或选 `floating` 衬一层浅色底板。
+
+圆形和人物节点没有平坦顶面，图标会显示在同角度的小底板上。屏幕标签未指定文字颜色时，会根据标签背景或画布选择黑字或白字。导出透明背景时，可用 `style.text.boxBg` 指定标签底色。
+
+只想调整俯视图时，切到**俯视**，拖动折线中间的一段。修改会写到该连线的 `planWaypoints`，等距图保持原样。删掉这个字段即可恢复俯视自动布线。
+
+在窄屏上打开 `review/reading/README.md`，先检查节点和连线是否全部覆盖。局部图可能会用紧凑的俯视布局，核对部署位置请看总览。
+
+## 复制一个区域
+
+```sh
+isotopo cloud template azure-recovery > recovery.yaml
+isotopo design --clone recovery recovery.yaml expanded
+```
+
+打开 `expanded/clone.json`。副本里的 Web 服务已连到自己的数据库。跨区的两条线列在 `excluded_links` 中。假设备区需要先同步数据，暂时不接收流量。对照端口找到从 `db.port-front` 出发的复制线，序号为 4。回到原文件，复制时只选这一条。
+
+```sh
+isotopo design --clone recovery --reconnect 4 --width 1440 recovery.yaml joined
+isotopo validate joined/project.isotopo.json
+isotopo render --projection top --report joined/project.isotopo.json plan
+```
+
+打开 `joined/topology.svg` 和 `plan/topology.svg`。主库应有两条虚线，分别通往两个备库。Traffic Manager 仍只连接原来的两个站点。交付 `joined/project.isotopo.json` 即可保留手调位置。切换视图不会改写工程。
+
+Studio 中右键单击 **Recovery region**，选择 **Duplicate**，只勾选数据库复制线。确认预览后，撤销一次即可恢复原图。
+
+通过 MCP 调用 `iso_design` 时，在原 YAML 请求中加入 `"clone": ["recovery"], "reconnect": [4], "width": 1440`。连线编号从 0 开始，只对当前输入有效。复用外连会保留原线的端口和线型，为新线重新选取折点。
+
+要拉开备区服务的间距，选中原分组，在**云服务 → 分组与范围**选**缩放分组 %**，输入 `125` 并应用。节点底面和间距一起放大，高度、文字和端口保持原值。锁定、自动布局或手动折线可能阻止缩放。
+
+要在另一个 YAML 工程中复用备区，右键选择**保存组件**。在目标工程的**云服务**面板里选择**插入分组**，看过预览再确认。命令行也可以完成这一步。
+
+```sh
+isotopo cloud extract recovery.yaml recovery > recovery.json
+isotopo cloud insert --label "East region" zones.yaml recovery.json > combined.yaml
+isotopo design combined.yaml combined
+isotopo cloud audit combined/project.isotopo.json
+```
+
+同一标签页会暂存最近保存或插入的分组。输入新名称，点**再次插入**，检查预览后确认。关闭或刷新页面后，用下载的组件文件继续。Agent 可以在 `iso_design` 中传入 `insert_component` 和 `component_label`，给这一份副本命名。
+
+接线前先看组件的 `inputs` 和 `outputs`。每次插入都生成独立的 ID。保存组件前，请先移除依赖原画布位置的折点和绑定标注。若要在原图中保留这些细节，可直接复制分组。
+
+## 替换服务图标
+
+![Azure 应用经队列写入数据库，另有缓存和监控链路](/assets/cloud/azure-web.png)
+
+[查看 Azure 连线](/assets/cloud/azure-web.svg) · [下载 Azure 项目](/assets/cloud/azure-web.isotopo.json)
+
+在本地 Studio 打开「云服务」，搜索「队列」并核对厂商。选中目标节点后点击搜索结果，或者把结果拖到节点上。替换图标会保留原 ID 和连线，服务名称可以单独修改。
+
+内置目录用通用符号表示服务。每个下载项目都内嵌了用到的图标。想确认本机能用哪些服务，运行 `isotopo cloud search --provider azure@1`，也可以将包名换成 `aws@1`、`gcp@1`、`alibaba@1`、`oci@1`、`cloudflare@1` 或 `openstack@1`。
+
+要换成自己的图标，请准备允许嵌入的 SVG 或 PNG，填写实际来源和使用条款。以下示例假设素材由团队自行制作。
+
+```sh
+isotopo cloud search --provider aws queue
+isotopo cloud index --provider team --version v1 --source "Design team" --license "Internal diagrams" --portable ./icons team-v1.zip
+isotopo cloud check team-v1.zip
+isotopo cloud install team-v1.zip
+isotopo cloud search --provider team
+```
+
+先检查索引报告中跳过的文件，再把搜索结果的 `ref` 填入节点的 `icon`。换电脑前用 `design` 保存项目，同一服务只保存一份图标。直接打开 YAML 时如果提示缺包，请安装报错中指定的版本。更新素材时使用新版本号，按需修改引用。未获嵌入许可的包仅供检索。
+
+升级前运行 `isotopo cloud diff team-v1.zip team-v2.zip`，核对移除的 ID、替换的图案和使用条款变化。运行 `isotopo cloud audit zones.yaml`，即使缺少多个素材包，也能一次列出服务和引用它们的节点。对已保存的工程运行同一命令，若每项都是 `embedded: true` 且没有报错，换电脑时可以直接使用工程内的图标。
+
+在 Studio 打开**云服务 → 检查离线图标**，点**保存报告**，查看缺失的版本和受影响的节点。选择**导入素材包**，打开对应的 ZIP。核对版本、来源和许可，确认安装后 Studio 会重新预览，原 YAML 保持不变。
+
+## 交给 Agent
+
+```text
+检查 isotopo cloud template 是否可用。需要安装时参考
+https://iso-topology.beauty/zh/guides/cloud-services
+打开 aws-dual-az，告诉我哪些 API 会写入主库。
+按我提供的服务名修改 Web A 和 Web B。
+保留两个可用区、伸缩组和主备复制连线。
+检查结果，给我看 SVG，把可编辑项目保存在当前目录。
+```
+
+使用 MCP 时，先向 `iso_capabilities` 传入 `{"section":"templates","template":"aws-dual-az"}`。把返回的 YAML 作为 `dsl` 传给 `iso_design`。用 `{"section":"services","query":"队列"}` 查询带版本的图标引用。
+
+## 更多项目
+
+![Cloudflare Worker 将请求送往 AWS 或 Azure，两个源站各有自己的队列](/assets/cloud/multi-origin.png)
+
+[查看两条回源路径](/assets/cloud/multi-origin.svg)。下载后运行 `isotopo studio 文件名.isotopo.json` 即可继续编辑。
+
+- [alibaba-zones](/assets/cloud/alibaba-zones.isotopo.json)
+- [aws-accounts](/assets/cloud/aws-accounts.isotopo.json)
+- [aws-dual-az](/assets/cloud/aws-dual-az.isotopo.json)
+- [aws-events](/assets/cloud/aws-events.isotopo.json)
+- [azure-hub](/assets/cloud/azure-hub.isotopo.json)
+- [azure-recovery](/assets/cloud/azure-recovery.isotopo.json)
+- [azure-web](/assets/cloud/azure-web.isotopo.json)
+- [cloudflare-origin](/assets/cloud/cloudflare-origin.isotopo.json)
+- [gcp-container](/assets/cloud/gcp-container.isotopo.json)
+- [gcp-pipeline](/assets/cloud/gcp-pipeline.isotopo.json)
+- [gcp-regions](/assets/cloud/gcp-regions.isotopo.json)
+- [hybrid-network](/assets/cloud/hybrid-network.isotopo.json)
+- [multi-origin](/assets/cloud/multi-origin.isotopo.json)
+- [oci-vcn](/assets/cloud/oci-vcn.isotopo.json)
+- [openstack-tenant](/assets/cloud/openstack-tenant.isotopo.json)

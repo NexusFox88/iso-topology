@@ -34,6 +34,42 @@ Review and stage regenerated artifacts before the docs gate's `git diff` check.
 The gate compares generated working files against the index, so unexpected
 regeneration fails. Site source and discovery output belong in the same commit.
 
+## Cloud diagrams and portable projects
+
+Build the local CLI, verify every bundled pack against the search index, and
+reopen the downloadable projects with a temporary, empty pack directory.
+
+```sh
+mkdir -p tmp
+python3 tools/cloud/verify.py --output tmp/cloud-coverage.json
+go test ./internal/provider ./internal/editing ./tests/integration -run 'TestCloud|TestClone|TestServicePack' -count=1
+```
+
+The report lists the templates that exercise each pinned service ID. An ID in
+`catalog_only` can be found in search and has no complete example. The catalog
+uses generic symbols. Keep provider artwork and its distribution terms separate.
+The local pack test builds two versions of an asymmetric SVG, compares the
+versions and checks that the first saved project still opens with both removed.
+
+For each template, compare the image digest for each node and the endpoint
+IDs for each connector across the isometric and plan views. Check reading
+coverage at 320, 576, 960, 1440 and 1600 pixels. The three region-copy cases also compare internal
+edges and excluded links, then reopen the project from disk. Browser tests
+exercise the preview, cancellation, undo, redo and save path.
+
+The cloud CI jobs produce one JSON report per operating system. Download the
+three reports into a directory and run
+`python3 tools/cloud/verify.py --compare tmp/reports`. This requires Linux,
+macOS and Windows results. Within one host, replay must produce an identical
+SVG. Across hosts, compare the service and connection records independently
+of font rasterization and the number of accepted detail views.
+
+When changing a template, run `python3 tools/gallery/build.py` to update the
+download and `go run ./tools/gen-doc-images -review tmp/docs-images` for
+published images. Inspect the 320px thumbnails and the 576px and 1600px
+renderings. A successful structural comparison cannot tell you whether a
+caption looks attached to the wrong service.
+
 ## Public statement coverage
 
 [Current main coverage](https://nexusfox88.github.io/iso-topology/coverage/) includes

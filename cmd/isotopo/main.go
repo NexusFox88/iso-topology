@@ -36,6 +36,11 @@ func main() {
 			fmt.Fprintln(os.Stderr, "error:", err)
 			os.Exit(1)
 		}
+	case "cloud":
+		if err := cloudCommand(os.Args[2:]); err != nil {
+			fmt.Fprintln(os.Stderr, "cloud:", err)
+			os.Exit(1)
+		}
 	case "doctor":
 		if err := doctor(os.Stdout); err != nil {
 			fmt.Fprintln(os.Stderr, "error:", err)

@@ -1,0 +1,117 @@
+{
+  "version": 1,
+  "format": "yaml",
+  "source": "canvas:\n  serviceAssets: {\"cloud://azure@1/cosmos\":\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0IiBmaWxsPSJub25lIiBzdHJva2U9IiMwMDc4RDQiIGNvbG9yPSIjMDA3OEQ0IiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNNi41IDMuNWg3LjVsMy41IDMuNXYxMy41aC0xMXoiLz48cGF0aCBkPSJNMTQgMy41VjdoMy41TTkuNSAxMmg1TTkuNSAxNS40aDUiLz48L3N2Zz4=\",\"cloud://azure@1/front-door\":\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0IiBmaWxsPSJub25lIiBzdHJva2U9IiMwMDc4RDQiIGNvbG9yPSIjMDA3OEQ0IiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48Y2lyY2xlIGN4PSIxMiIgY3k9IjEyIiByPSI5Ii8+PHBhdGggZD0iTTMgMTJoMTgiLz48ZWxsaXBzZSBjeD0iMTIiIGN5PSIxMiIgcng9IjQuMiIgcnk9IjkiLz48L3N2Zz4=\",\"cloud://azure@1/functions\":\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0IiBmaWxsPSJub25lIiBzdHJva2U9IiMwMDc4RDQiIGNvbG9yPSIjMDA3OEQ0IiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTMgMiA1IDE0aDZsLTEgOCA4LTEyaC02eiIgZmlsbD0iY3VycmVudENvbG9yIiBzdHJva2U9Im5vbmUiLz48L3N2Zz4=\",\"cloud://azure@1/logs\":\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0IiBmaWxsPSJub25lIiBzdHJva2U9IiMwMDc4RDQiIGNvbG9yPSIjMDA3OEQ0IiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNNSAyMHYtOE0xMiAyMFY2bTcgMTR2LTkiIHN0cm9rZS13aWR0aD0iMi40Ii8+PHBhdGggZD0iTTMuNSAyMGgxNyIvPjwvc3ZnPg==\",\"cloud://azure@1/monitor\":\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0IiBmaWxsPSJub25lIiBzdHJva2U9IiMwMDc4RDQiIGNvbG9yPSIjMDA3OEQ0IiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNNC41IDE1LjVhNy41IDcuNSAwIDEgMSAxNSAwIi8+PHBhdGggZD0iTTEyIDE1LjUgMTYgMTEiLz48cGF0aCBkPSJNNCAxOS41aDE2Ii8+PC9zdmc+\",\"cloud://azure@1/redis\":\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0IiBmaWxsPSJub25lIiBzdHJva2U9IiMwMDc4RDQiIGNvbG9yPSIjMDA3OEQ0IiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTIgM2w5IDUtOSA1LTktNXoiLz48cGF0aCBkPSJNMyAxMy41bDkgNSA5LTUiLz48L3N2Zz4=\",\"cloud://azure@1/sql\":\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0IiBmaWxsPSJub25lIiBzdHJva2U9IiMwMDc4RDQiIGNvbG9yPSIjMDA3OEQ0IiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48ZWxsaXBzZSBjeD0iMTIiIGN5PSI2IiByeD0iNyIgcnk9IjIuNiIvPjxwYXRoIGQ9Ik01IDZ2MTJjMCAxLjUgMy4xIDIuNiA3IDIuNnM3LTEuMSA3LTIuNlY2Ii8+PHBhdGggZD0iTTUgMTJjMCAxLjUgMy4xIDIuNiA3IDIuNnM3LTEuMSA3LTIuNiIvPjwvc3ZnPg==\",\"cloud://azure@1/storage-queue\":\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0IiBmaWxsPSJub25lIiBzdHJva2U9IiMwMDc4RDQiIGNvbG9yPSIjMDA3OEQ0IiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNNCA3aDE2TTQgMTJoMTZNNCAxN2gxMCIvPjwvc3ZnPg==\",\"cloud://azure@1/web-app\":\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0IiBmaWxsPSJub25lIiBzdHJva2U9IiMwMDc4RDQiIGNvbG9yPSIjMDA3OEQ0IiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cmVjdCB4PSIzIiB5PSI0LjUiIHdpZHRoPSIxOCIgaGVpZ2h0PSIxNSIgcng9IjIiLz48cGF0aCBkPSJNMyA5aDE4TTYgNi44aC4wMU04LjUgNi44aC4wMSIvPjwvc3ZnPg==\"}\n  background: '#FFFFFF'\n  padding: 21\n  iconMode: face\ntheme:\n  text:\n    family: Source Sans Pro\n    size: 18\n    color: '#183952'\nnodes:\n  scene:\n    shape: composite\n    parts:\n    - id: rg\n      label: Resource group\n      shape: boundary\n      parts:\n      - id: edge\n        label: Front Door\n        shape: rectangle\n        icon: cloud://azure@1/front-door\n        geom:\n          w: 164\n          d: 128\n          h: 18\n        offset:\n          wx: 40\n          wy: 119\n          wz: 26\n        style:\n          palette:\n            top: '#FFFFFF'\n            left: '#C7E4F8'\n            right: '#DFEFFB'\n          stroke:\n            color: '#5187AD'\n            width: 1\n          text:\n            size: 24\n            orient: screen\n            color: '#143A56'\n            boxBg: '#FFFFFF'\n      - id: app\n        label: App\n        shape: group\n        parts:\n        - id: web\n          label: Web App\n          shape: rectangle\n          icon: cloud://azure@1/web-app\n          geom:\n            w: 164\n            d: 128\n            h: 18\n          offset:\n            wx: 44\n            wy: 67\n            wz: 14\n          style:\n            palette:\n              top: '#FFFFFF'\n              left: '#C7E4F8'\n              right: '#DFEFFB'\n            stroke:\n              color: '#5187AD'\n              width: 1\n            text:\n              size: 24\n              orient: screen\n              color: '#143A56'\n              boxBg: '#FFFFFF'\n        - id: q\n          label: Storage Queue\n          shape: rectangle\n          icon: cloud://azure@1/storage-queue\n          geom:\n            w: 164\n            d: 128\n            h: 18\n          offset:\n            wx: 276\n            wy: 67\n            wz: 14\n          style:\n            palette:\n              top: '#FFFFFF'\n              left: '#C7E4F8'\n              right: '#DFEFFB'\n            stroke:\n              color: '#5187AD'\n              width: 1\n            text:\n              size: 24\n              orient: screen\n              color: '#143A56'\n              boxBg: '#FFFFFF'\n        - id: fn\n          label: Function App\n          shape: rectangle\n          icon: cloud://azure@1/functions\n          geom:\n            w: 164\n            d: 128\n            h: 18\n          offset:\n            wx: 508\n            wy: 67\n            wz: 14\n          style:\n            palette:\n              top: '#FFFFFF'\n              left: '#C7E4F8'\n              right: '#DFEFFB'\n            stroke:\n              color: '#5187AD'\n              width: 1\n            text:\n              size: 24\n              orient: screen\n              color: '#143A56'\n              boxBg: '#FFFFFF'\n        offset:\n          wx: 268\n          wy: 52\n          wz: 0\n        geom:\n          h: 12\n          w: 724\n          d: 235\n        style:\n          palette:\n            top: '#EEF7FC'\n            left: '#C7E4F8'\n            right: '#D6E9F8'\n          stroke:\n            color: '#5B8FBA'\n            width: 1.4\n          text:\n            size: 34\n            color: '#15466A'\n      - id: storage\n        label: Data\n        shape: group\n        parts:\n        - id: db\n          label: SQL Database\n          shape: rectangle\n          icon: cloud://azure@1/sql\n          geom:\n            w: 164\n            d: 128\n            h: 18\n          offset:\n            wx: 276\n            wy: 67\n            wz: 14\n          style:\n            palette:\n              top: '#FFFFFF'\n              left: '#C7E4F8'\n              right: '#DFEFFB'\n            stroke:\n              color: '#5187AD'\n              width: 1\n            text:\n              size: 24\n              orient: screen\n              color: '#143A56'\n              boxBg: '#FFFFFF'\n        - id: cosmos\n          label: Cosmos DB\n          shape: rectangle\n          icon: cloud://azure@1/cosmos\n          geom:\n            w: 164\n            d: 128\n            h: 18\n          offset:\n            wx: 549\n            wy: 67\n            wz: 14\n          style:\n            palette:\n              top: '#FFFFFF'\n              left: '#C7E4F8'\n              right: '#DFEFFB'\n            stroke:\n              color: '#5187AD'\n              width: 1\n            text:\n              size: 24\n              orient: screen\n              color: '#143A56'\n              boxBg: '#FFFFFF'\n        - id: cache\n          label: Redis\n          shape: rectangle\n          icon: cloud://azure@1/redis\n          geom:\n            w: 164\n            d: 128\n            h: 18\n          offset:\n            wx: 44\n            wy: 67\n            wz: 14\n          style:\n            palette:\n              top: '#FFFFFF'\n              left: '#C7E4F8'\n              right: '#DFEFFB'\n            stroke:\n              color: '#5187AD'\n              width: 1\n            text:\n              size: 24\n              orient: screen\n              color: '#143A56'\n              boxBg: '#FFFFFF'\n        offset:\n          wx: 268\n          wy: 333\n          wz: 0\n        geom:\n          h: 12\n          w: 766\n          d: 235\n        style:\n          palette:\n            top: '#EEF7FC'\n            left: '#C7E4F8'\n            right: '#D6E9F8'\n          stroke:\n            color: '#5B8FBA'\n            width: 1.4\n          text:\n            size: 34\n            color: '#15466A'\n      - id: obs\n        label: Ops\n        shape: group\n        parts:\n        - id: monitor\n          label: Monitor\n          shape: rectangle\n          icon: cloud://azure@1/monitor\n          geom:\n            w: 164\n            d: 128\n            h: 18\n          offset:\n            wx: 276\n            wy: 67\n            wz: 14\n          style:\n            palette:\n              top: '#FFFFFF'\n              left: '#C7E4F8'\n              right: '#DFEFFB'\n            stroke:\n              color: '#5187AD'\n              width: 1\n            text:\n              size: 24\n              orient: screen\n              color: '#143A56'\n              boxBg: '#FFFFFF'\n        - id: log\n          label: Log Analytics\n          shape: rectangle\n          icon: cloud://azure@1/logs\n          geom:\n            w: 164\n            d: 128\n            h: 18\n          offset:\n            wx: 44\n            wy: 67\n            wz: 14\n          style:\n            palette:\n              top: '#FFFFFF'\n              left: '#C7E4F8'\n              right: '#DFEFFB'\n            stroke:\n              color: '#5187AD'\n              width: 1\n            text:\n              size: 24\n              orient: screen\n              color: '#143A56'\n              boxBg: '#FFFFFF'\n        offset:\n          wx: 268\n          wy: 639\n          wz: 0\n        geom:\n          h: 12\n          w: 486\n          d: 235\n        style:\n          palette:\n            top: '#EEF7FC'\n            left: '#C7E4F8'\n            right: '#D6E9F8'\n          stroke:\n            color: '#5B8FBA'\n            width: 1.4\n          text:\n            size: 34\n            color: '#15466A'\n      offset:\n        wx: 0\n        wy: 0\n        wz: 0\n      geom:\n        h: 12\n        w: 1080\n        d: 910\n      style:\n        palette:\n          top: '#EEF7FC'\n          left: '#C7E4F8'\n          right: '#D6E9F8'\n        stroke:\n          color: '#5B8FBA'\n          width: 1.4\n        text:\n          size: 34\n          color: '#15466A'\n    connectors:\n    - from: edge.port-right\n      to: web.port-left\n      routing: orthogonal2\n      arrow: triangle\n      stroke:\n        color: '#0068B8'\n        width: 3\n    - from: web.port-right\n      to: q.port-left\n      routing: orthogonal2\n      arrow: triangle\n      stroke:\n        color: '#0068B8'\n        width: 3\n    - from: q.port-right\n      to: fn.port-left\n      routing: orthogonal2\n      arrow: triangle\n      stroke:\n        color: '#0068B8'\n        width: 3\n    - from: fn.port-front-6\n      to: db.port-right\n      routing: orthogonal2\n      arrow: triangle\n      stroke:\n        color: '#0068B8'\n        width: 3\n    - from: fn.port-front-75\n      to: cosmos.port-back\n      routing: orthogonal2\n      arrow: triangle\n      stroke:\n        color: '#0068B8'\n        width: 3\n    - from: web.port-front\n      to: cache.port-back\n      routing: orthogonal2\n      arrow: triangle\n      stroke:\n        color: '#0068B8'\n        width: 3\n    - from: db.port-front\n      to: monitor.port-back\n      routing: orthogonal2\n      arrow: triangle\n      stroke:\n        color: '#55697E'\n        width: 3\n        dash: 7 5\n    - from: cosmos.port-front\n      to: monitor.port-right\n      routing: orthogonal2\n      arrow: triangle\n      stroke:\n        color: '#55697E'\n        width: 3\n        dash: 7 5\n    - from: monitor.port-left\n      to: log.port-right\n      routing: orthogonal2\n      arrow: triangle\n      stroke:\n        color: '#55697E'\n        width: 3\n        dash: 7 5\n",
+  "layout_state": {
+    "presentation": "compact",
+    "purpose": "overview",
+    "display_width": 960,
+    "version": 1,
+    "positions": {
+      "rg": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1080,
+        "d": 910,
+        "h": 12
+      },
+      "rg/app": {
+        "x": 268,
+        "y": 52,
+        "z": 0,
+        "w": 724,
+        "d": 235,
+        "h": 12
+      },
+      "rg/app/fn": {
+        "x": 508,
+        "y": 67,
+        "z": 14,
+        "w": 164,
+        "d": 128,
+        "h": 18
+      },
+      "rg/app/q": {
+        "x": 276,
+        "y": 67,
+        "z": 14,
+        "w": 164,
+        "d": 128,
+        "h": 18
+      },
+      "rg/app/web": {
+        "x": 44,
+        "y": 67,
+        "z": 14,
+        "w": 164,
+        "d": 128,
+        "h": 18
+      },
+      "rg/edge": {
+        "x": 40,
+        "y": 119,
+        "z": 26,
+        "w": 164,
+        "d": 128,
+        "h": 18
+      },
+      "rg/obs": {
+        "x": 268,
+        "y": 639,
+        "z": 0,
+        "w": 486,
+        "d": 235,
+        "h": 12
+      },
+      "rg/obs/log": {
+        "x": 44,
+        "y": 67,
+        "z": 14,
+        "w": 164,
+        "d": 128,
+        "h": 18
+      },
+      "rg/obs/monitor": {
+        "x": 276,
+        "y": 67,
+        "z": 14,
+        "w": 164,
+        "d": 128,
+        "h": 18
+      },
+      "rg/storage": {
+        "x": 268,
+        "y": 333,
+        "z": 0,
+        "w": 766,
+        "d": 235,
+        "h": 12
+      },
+      "rg/storage/cache": {
+        "x": 44,
+        "y": 67,
+        "z": 14,
+        "w": 164,
+        "d": 128,
+        "h": 18
+      },
+      "rg/storage/cosmos": {
+        "x": 549,
+        "y": 67,
+        "z": 14,
+        "w": 164,
+        "d": 128,
+        "h": 18
+      },
+      "rg/storage/db": {
+        "x": 276,
+        "y": 67,
+        "z": 14,
+        "w": 164,
+        "d": 128,
+        "h": 18
+      }
+    }
+  }
+}

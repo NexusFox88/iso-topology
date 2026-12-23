@@ -8,6 +8,7 @@ import (
 	model "github.com/NexusFox88/iso-topology/internal/model"
 	"github.com/NexusFox88/iso-topology/internal/style"
 	"github.com/NexusFox88/iso-topology/internal/typography"
+	"github.com/NexusFox88/iso-topology/iso25d"
 )
 
 func ContrastRatio(l1, l2 float64) float64 {
@@ -92,7 +93,23 @@ func VisualContrastIssues(doc *model.Document) []model.Issue {
 					// other), and escalate a near-invisible result to an error:
 					// such a label is gone in the render, not merely cramped.
 					txt := TextColor(eff)
-					if txtLum, ok := style.LumOf(txt); ok && p.Label != "" && isPersonShape(p.Shape) {
+					serviceCaption := doc.Canvas != nil && doc.Canvas.IconMode != "" && p.Label != "" && p.Appearance == nil &&
+						(eff != nil && eff.Text != nil && eff.Text.Orient == "screen" || p.Icon != "" && iso25d.ServiceIconOverlay(p.Shape, doc.Canvas.IconMode))
+					if txtLum, ok := style.LumOf(txt); serviceCaption {
+						// The top view supplies its own tile-aware ink.
+						if doc.Canvas.Projection != "top" && eff != nil && eff.Text != nil && eff.Text.Color != "" {
+							back := eff.Text.BoxBg
+							if back == "" || back == "transparent" || back == "none" {
+								back = doc.Canvas.Background
+							}
+							fg, fgKnown := style.CaptionLuminance(txt)
+							bg, bgKnown := style.CaptionLuminance(back)
+							if fgKnown && bgKnown && ContrastRatio(fg, bg) < 3 {
+								issues = append(issues, model.Issue{Severity: model.SeverityWarning, Path: pPath + ".style.text.color",
+									Message: fmt.Sprintf("low contrast between service caption %s and background %s (ratio %.2f < 3.0)", txt, back, ContrastRatio(fg, bg))})
+							}
+						}
+					} else if ok && p.Label != "" && isPersonShape(p.Shape) {
 						// A person's label renders in SCREEN SPACE below the
 						// figure — never on a face — so the readable pairing
 						// is text vs the CANVAS, not text vs the body fill

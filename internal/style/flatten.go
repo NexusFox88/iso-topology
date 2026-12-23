@@ -9,6 +9,8 @@ import (
 	"github.com/NexusFox88/iso-topology/iso25d"
 )
 
+func ResolveIcon(ref string) string { return inlineLocalIcon(iso25d.ResolveBrandIcon(ref)) }
+
 // Flatten lowers a Node + Theme into the flat iso25d.ConvertOpts surface
 // the renderer expects. Theme is applied first, then per-shape-type
 // defaults, then per-node Style merged on top (3-layer ResolveStyle).
@@ -230,7 +232,7 @@ func Flatten(n *model.Node, theme *model.Theme) (string, iso25d.ConvertOpts) {
 	// v2.1 — "iso://brand/<name>" Icon URIs get expanded into a data-URI
 	// badge; a local image-file path is inlined to a data URI; any other
 	// value (data:, http(s)) passes through untouched.
-	o.Icon = inlineLocalIcon(iso25d.ResolveBrandIcon(n.Icon))
+	o.Icon = ResolveIcon(n.Icon)
 
 	if c := n.Content; c != nil {
 		o.Header = c.Header

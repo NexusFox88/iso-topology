@@ -524,6 +524,30 @@
       "png": [
         "docs/assets/assembly-vocabulary.png"
       ]
+    },
+    {
+      "source": "internal/provider/templates/aws-dual-az.yaml",
+      "portable": true,
+      "svg": "docs/assets/cloud/aws-dual-az.svg",
+      "png": [
+        "docs/assets/cloud/aws-dual-az.png"
+      ]
+    },
+    {
+      "source": "internal/provider/templates/azure-web.yaml",
+      "portable": true,
+      "svg": "docs/assets/cloud/azure-web.svg",
+      "png": [
+        "docs/assets/cloud/azure-web.png"
+      ]
+    },
+    {
+      "source": "internal/provider/templates/multi-origin.yaml",
+      "portable": true,
+      "svg": "docs/assets/cloud/multi-origin.svg",
+      "png": [
+        "docs/assets/cloud/multi-origin.png"
+      ]
     }
   ],
   "excluded": {

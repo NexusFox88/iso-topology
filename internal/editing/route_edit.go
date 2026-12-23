@@ -111,13 +111,29 @@ func applyMoveSegmentResolved(format string, src []byte, op EditOp, resolved *mo
 	if doc.Canvas != nil {
 		cv = *doc.Canvas
 	}
-	cv.Projection = "iso"
-	_, routes := render.RenderWithRouteInfo(scene, doc.Theme, &cv, nil)
 	var route *routing.ConnectorRoute
-	for i := range routes {
-		if routes[i].Index == op.CI {
-			route = &routes[i]
+	plan := op.Fields["projection"] == "top"
+	if plan {
+		cv.Projection = "top"
+		for _, e := range render.ResolvePlanScene(scene, doc.Theme, &cv, true, false).Edges {
+			if e.Ci != op.CI {
+				continue
+			}
+			route = &routing.ConnectorRoute{}
+			for _, pt := range e.Pts {
+				route.World3D = append(route.World3D, [3]float64{pt[0], pt[1], 0})
+			}
 			break
+		}
+	} else {
+		cv.Projection = "iso"
+		_, routes := render.RenderWithRouteInfo(scene, doc.Theme, &cv, nil)
+
+		for i := range routes {
+			if routes[i].Index == op.CI {
+				route = &routes[i]
+				break
+			}
 		}
 	}
 	if route == nil {
@@ -158,6 +174,9 @@ func applyMoveSegmentResolved(format string, src []byte, op EditOp, resolved *mo
 	if sceneID == "" {
 		return src, fmt.Errorf("segment editing requires an explicit scene node")
 	}
+	if plan {
+		return writeConnectorWaypoints(format, src, sceneID, op.CI, waypoints, "planWaypoints")
+	}
 	return WriteConnectorWaypoints3D(format, src, sceneID, op.CI, waypoints)
 }
 
@@ -176,6 +195,9 @@ func mappingValue(n *yaml.Node, key string) *yaml.Node {
 }
 
 func WriteConnectorWaypoints3D(format string, src []byte, scene string, index int, points []model.WorldPoint) ([]byte, error) {
+	return writeConnectorWaypoints(format, src, scene, index, points, "waypoints3d")
+}
+func writeConnectorWaypoints(format string, src []byte, scene string, index int, points []model.WorldPoint, keyName string) ([]byte, error) {
 	if index < 0 {
 		return src, fmt.Errorf("connector index must be nonnegative")
 	}
@@ -196,7 +218,7 @@ func WriteConnectorWaypoints3D(format string, src []byte, scene string, index in
 		if err := json.Unmarshal(node["connectors"], &cs); err != nil || index >= len(cs) {
 			return src, fmt.Errorf("connector not found in JSON")
 		}
-		cs[index]["waypoints3d"], _ = json.Marshal(points)
+		cs[index][keyName], _ = json.Marshal(points)
 		node["connectors"], _ = json.Marshal(cs)
 		nodes[scene], _ = json.Marshal(node)
 		d["nodes"], _ = json.Marshal(nodes)
@@ -226,7 +248,7 @@ func WriteConnectorWaypoints3D(format string, src []byte, scene string, index in
 	for _, p := range value.Content {
 		p.Style = yaml.FlowStyle
 	}
-	old := mappingValue(n, "waypoints3d")
+	old := mappingValue(n, keyName)
 	// Anchors can have consumers outside this connector; editing their source
 	// would also change those consumers. Decline rather than mutate shared data.
 	var shared func(*yaml.Node) bool
@@ -262,7 +284,7 @@ func WriteConnectorWaypoints3D(format string, src []byte, scene string, index in
 			note(old)
 			*old = value
 		} else {
-			n.Content = append(n.Content, &yaml.Node{Kind: yaml.ScalarNode, Value: "waypoints3d"}, &value)
+			n.Content = append(n.Content, &yaml.Node{Kind: yaml.ScalarNode, Value: keyName}, &value)
 		}
 		// Replace exactly one {...} byte range, including when connectors itself
 		// is a flow sequence. YAML columns count runes, source offsets count bytes.
@@ -287,7 +309,7 @@ func WriteConnectorWaypoints3D(format string, src []byte, scene string, index in
 	if err != nil {
 		return src, err
 	}
-	field := "waypoints3d: " + strings.TrimSpace(string(encoded))
+	field := keyName + ": " + strings.TrimSpace(string(encoded))
 	if old == nil {
 		// Insert before the first key, so a multiline first value stays intact.
 		i := n.Line - 1
@@ -298,7 +320,7 @@ func WriteConnectorWaypoints3D(format string, src []byte, scene string, index in
 	} else {
 		var key *yaml.Node
 		for i := 0; i+1 < len(n.Content); i += 2 {
-			if n.Content[i].Value == "waypoints3d" {
+			if n.Content[i].Value == keyName {
 				key = n.Content[i]
 				break
 			}

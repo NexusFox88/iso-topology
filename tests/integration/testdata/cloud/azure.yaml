@@ -1,0 +1,388 @@
+canvas:
+  background: '#FFFFFF'
+  padding: 38
+theme:
+  text:
+    family: Source Sans Pro
+    size: 18
+    color: '#183952'
+nodes:
+  scene:
+    shape: composite
+    parts:
+    - id: rg
+      label: Resource group
+      shape: boundary
+      parts:
+      - id: edge
+        label: Front Door
+        shape: rectangle
+        icon: iso://glyph/cloud
+        geom:
+          w: 164
+          d: 128
+          h: 18
+        offset:
+          wx: 0
+          wy: 300
+          wz: 26
+        style:
+          palette:
+            top: '#FFFFFF'
+            left: '#C7E4F8'
+            right: '#DFEFFB'
+          stroke:
+            color: '#5187AD'
+            width: 1
+          text:
+            size: 19
+            orient: screen
+            color: '#143A56'
+            boxBg: '#FFFFFF'
+      - id: app
+        label: Application
+        shape: group
+        parts:
+        - id: web
+          label: Web App
+          shape: rectangle
+          icon: iso://glyph/cloud
+          geom:
+            w: 164
+            d: 128
+            h: 18
+          offset:
+            wx: 45
+            wy: 56
+            wz: 14
+          style:
+            palette:
+              top: '#FFFFFF'
+              left: '#C7E4F8'
+              right: '#DFEFFB'
+            stroke:
+              color: '#5187AD'
+              width: 1
+            text:
+              size: 19
+              orient: screen
+              color: '#143A56'
+              boxBg: '#FFFFFF'
+        - id: q
+          label: Storage Queue
+          shape: rectangle
+          icon: iso://glyph/cloud
+          geom:
+            w: 164
+            d: 128
+            h: 18
+          offset:
+            wx: 326
+            wy: 56
+            wz: 14
+          style:
+            palette:
+              top: '#FFFFFF'
+              left: '#C7E4F8'
+              right: '#DFEFFB'
+            stroke:
+              color: '#5187AD'
+              width: 1
+            text:
+              size: 19
+              orient: screen
+              color: '#143A56'
+              boxBg: '#FFFFFF'
+        - id: fn
+          label: Function App
+          shape: rectangle
+          icon: iso://glyph/cloud
+          geom:
+            w: 164
+            d: 128
+            h: 18
+          offset:
+            wx: 607
+            wy: 56
+            wz: 14
+          style:
+            palette:
+              top: '#FFFFFF'
+              left: '#C7E4F8'
+              right: '#DFEFFB'
+            stroke:
+              color: '#5187AD'
+              width: 1
+            text:
+              size: 19
+              orient: screen
+              color: '#143A56'
+              boxBg: '#FFFFFF'
+        offset:
+          wx: 300
+          wy: 244
+          wz: 0
+        geom:
+          h: 12
+        style:
+          palette:
+            top: '#EEF7FC'
+            left: '#C7E4F8'
+            right: '#D6E9F8'
+          stroke:
+            color: '#5B8FBA'
+            width: 1.4
+          text:
+            size: 20
+            color: '#15466A'
+      - id: storage
+        label: Data
+        shape: group
+        parts:
+        - id: db
+          label: SQL Database
+          shape: rectangle
+          icon: iso://glyph/cloud
+          geom:
+            w: 164
+            d: 128
+            h: 18
+          offset:
+            wx: 45
+            wy: 56
+            wz: 14
+          style:
+            palette:
+              top: '#FFFFFF'
+              left: '#C7E4F8'
+              right: '#DFEFFB'
+            stroke:
+              color: '#5187AD'
+              width: 1
+            text:
+              size: 19
+              orient: screen
+              color: '#143A56'
+              boxBg: '#FFFFFF'
+        - id: cosmos
+          label: Cosmos DB
+          shape: rectangle
+          icon: iso://glyph/cloud
+          geom:
+            w: 164
+            d: 128
+            h: 18
+          offset:
+            wx: 45
+            wy: 300
+            wz: 14
+          style:
+            palette:
+              top: '#FFFFFF'
+              left: '#C7E4F8'
+              right: '#DFEFFB'
+            stroke:
+              color: '#5187AD'
+              width: 1
+            text:
+              size: 19
+              orient: screen
+              color: '#143A56'
+              boxBg: '#FFFFFF'
+        - id: cache
+          label: Redis
+          shape: rectangle
+          icon: iso://glyph/cloud
+          geom:
+            w: 164
+            d: 128
+            h: 18
+          offset:
+            wx: 45
+            wy: 544
+            wz: 14
+          style:
+            palette:
+              top: '#FFFFFF'
+              left: '#C7E4F8'
+              right: '#DFEFFB'
+            stroke:
+              color: '#5187AD'
+              width: 1
+            text:
+              size: 19
+              orient: screen
+              color: '#143A56'
+              boxBg: '#FFFFFF'
+        offset:
+          wx: 1190
+          wy: 0
+          wz: 0
+        geom:
+          h: 12
+        style:
+          palette:
+            top: '#EEF7FC'
+            left: '#C7E4F8'
+            right: '#D6E9F8'
+          stroke:
+            color: '#5B8FBA'
+            width: 1.4
+          text:
+            size: 20
+            color: '#15466A'
+      - id: obs
+        label: Operations
+        shape: group
+        parts:
+        - id: monitor
+          label: Monitor
+          shape: rectangle
+          icon: iso://glyph/cloud
+          geom:
+            w: 164
+            d: 128
+            h: 18
+          offset:
+            wx: 45
+            wy: 56
+            wz: 14
+          style:
+            palette:
+              top: '#FFFFFF'
+              left: '#C7E4F8'
+              right: '#DFEFFB'
+            stroke:
+              color: '#5187AD'
+              width: 1
+            text:
+              size: 19
+              orient: screen
+              color: '#143A56'
+              boxBg: '#FFFFFF'
+        - id: log
+          label: Log Analytics
+          shape: rectangle
+          icon: iso://glyph/cloud
+          geom:
+            w: 164
+            d: 128
+            h: 18
+          offset:
+            wx: 45
+            wy: 320
+            wz: 14
+          style:
+            palette:
+              top: '#FFFFFF'
+              left: '#C7E4F8'
+              right: '#DFEFFB'
+            stroke:
+              color: '#5187AD'
+              width: 1
+            text:
+              size: 19
+              orient: screen
+              color: '#143A56'
+              boxBg: '#FFFFFF'
+        offset:
+          wx: 1610
+          wy: 185
+          wz: 0
+        geom:
+          h: 12
+        style:
+          palette:
+            top: '#EEF7FC'
+            left: '#C7E4F8'
+            right: '#D6E9F8'
+          stroke:
+            color: '#5B8FBA'
+            width: 1.4
+          text:
+            size: 20
+            color: '#15466A'
+      offset:
+        wx: 0
+        wy: 0
+        wz: 0
+      geom:
+        h: 12
+      style:
+        palette:
+          top: '#EEF7FC'
+          left: '#C7E4F8'
+          right: '#D6E9F8'
+        stroke:
+          color: '#5B8FBA'
+          width: 1.4
+        text:
+          size: 20
+          color: '#15466A'
+    connectors:
+    - from: edge
+      to: web
+      routing: orthogonal2
+      arrow: triangle
+      stroke:
+        color: '#0068B8'
+        width: 3
+    - from: web
+      to: q
+      routing: orthogonal2
+      arrow: triangle
+      stroke:
+        color: '#0068B8'
+        width: 3
+    - from: q
+      to: fn
+      routing: orthogonal2
+      arrow: triangle
+      stroke:
+        color: '#0068B8'
+        width: 3
+    - from: fn
+      to: db
+      routing: orthogonal2
+      arrow: triangle
+      stroke:
+        color: '#0068B8'
+        width: 3
+    - from: fn
+      to: cosmos
+      routing: orthogonal2
+      arrow: triangle
+      stroke:
+        color: '#0068B8'
+        width: 3
+    - from: web
+      to: cache
+      routing: orthogonal2
+      arrow: triangle
+      stroke:
+        color: '#0068B8'
+        width: 3
+    - from: db
+      to: monitor
+      routing: orthogonal2
+      arrow: triangle
+      stroke:
+        color: '#55697E'
+        width: 3
+        dash: 7 5
+    - from: cosmos
+      to: monitor
+      routing: orthogonal2
+      arrow: triangle
+      stroke:
+        color: '#55697E'
+        width: 3
+        dash: 7 5
+    - from: monitor
+      to: log
+      routing: orthogonal2
+      arrow: triangle
+      stroke:
+        color: '#55697E'
+        width: 3
+        dash: 7 5

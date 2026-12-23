@@ -38,6 +38,25 @@ func PartScreenRects(infos []scene.PartInfo) []geometry.ScreenRect {
 	return out
 }
 
+// CaptionScreenRects uses the visible silhouette for service shapes whose
+// projected bounding cuboid extends far beyond their actual body.
+func CaptionScreenRects(infos []scene.PartInfo, services bool) []geometry.ScreenRect {
+	rects := PartScreenRects(infos)
+	if services {
+		tx, ty := scene.PartsScreenOrigin(infos)
+		for i, p := range infos {
+			if p.Shape != "person" && p.Shape != "circle" {
+				continue
+			}
+			b := geometry.RegionBounds(PartBodyRegion(p, tx, ty))
+			if b.X1 > b.X0 && b.Y1 > b.Y0 {
+				rects[i] = geometry.ScreenRect{X0: b.X0, Y0: b.Y0, X1: b.X1, Y1: b.Y1}
+			}
+		}
+	}
+	return rects
+}
+
 func SceneCenter(rects []geometry.ScreenRect) (float64, float64) {
 	minX, minY := math.Inf(1), math.Inf(1)
 	maxX, maxY := math.Inf(-1), math.Inf(-1)

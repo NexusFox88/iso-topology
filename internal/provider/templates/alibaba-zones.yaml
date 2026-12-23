@@ -1,0 +1,222 @@
+canvas:
+  iconMode: face
+  padding: 12
+  background: '#FFFFFF'
+theme:
+  text:
+    family: Source Sans Pro
+    size: 21
+    color: '#192D41'
+nodes:
+  scene:
+    shape: composite
+    parts:
+    - id: alb
+      label: 负载均衡
+      shape: rectangle
+      icon: cloud://alibaba@1/alb
+      geom:
+        w: 135
+        d: 136
+        h: 26
+      offset:
+        wx: -211
+        wy: 250
+        wz: 22
+      style:
+        palette:
+          top: '#FFFFFF'
+          left: '#FFD6B4'
+          right: '#FFF3E9'
+        stroke:
+          color: '#BD5205'
+          width: 1.3
+        text:
+          orient: screen
+          weight: '600'
+          size: 23
+          color: '#192D41'
+          boxBg: '#FFFFFF'
+    - id: a
+      label: 可用区 A
+      shape: group
+      offset:
+        wx: 0
+        wy: 0
+      geom:
+        h: 10
+      style:
+        palette:
+          top: '#FFF3E9'
+          left: '#FFD6B4'
+          right: '#FFF3E9'
+        stroke:
+          color: '#BD5205'
+          width: 1
+        text:
+          size: 24
+          color: '#BD5205'
+          weight: '600'
+      parts:
+      - id: web
+        label: 应用 A
+        shape: rectangle
+        icon: cloud://alibaba@1/ecs
+        geom:
+          w: 135
+          d: 136
+          h: 26
+        offset:
+          wx: 48
+          wy: 64
+          wz: 12
+        style:
+          palette:
+            top: '#FFFFFF'
+            left: '#FFD6B4'
+            right: '#FFF3E9'
+          stroke:
+            color: '#BD5205'
+            width: 1.3
+          text:
+            orient: screen
+            weight: '600'
+            size: 23
+            color: '#192D41'
+            boxBg: '#FFFFFF'
+      - id: db
+        label: 主数据库
+        shape: rectangle
+        icon: cloud://alibaba@1/rds
+        geom:
+          w: 135
+          d: 136
+          h: 26
+        offset:
+          wx: 270
+          wy: 64
+          wz: 12
+        style:
+          palette:
+            top: '#FFFFFF'
+            left: '#FFD6B4'
+            right: '#FFF3E9'
+          stroke:
+            color: '#BD5205'
+            width: 1.3
+          text:
+            orient: screen
+            weight: '600'
+            size: 23
+            color: '#192D41'
+            boxBg: '#FFFFFF'
+    - id: b
+      label: 可用区 B
+      shape: group
+      offset:
+        wx: 0
+        wy: 278
+      geom:
+        h: 10
+      style:
+        palette:
+          top: '#FFF3E9'
+          left: '#FFD6B4'
+          right: '#FFF3E9'
+        stroke:
+          color: '#BD5205'
+          width: 1
+        text:
+          size: 24
+          color: '#BD5205'
+          weight: '600'
+      parts:
+      - id: app
+        label: 应用 B
+        shape: rectangle
+        icon: cloud://alibaba@1/ecs
+        geom:
+          w: 135
+          d: 136
+          h: 26
+        offset:
+          wx: 48
+          wy: 64
+          wz: 12
+        style:
+          palette:
+            top: '#FFFFFF'
+            left: '#FFD6B4'
+            right: '#FFF3E9'
+          stroke:
+            color: '#BD5205'
+            width: 1.3
+          text:
+            orient: screen
+            weight: '600'
+            size: 23
+            color: '#192D41'
+            boxBg: '#FFFFFF'
+      - id: replica
+        label: 只读实例
+        shape: rectangle
+        icon: cloud://alibaba@1/rds
+        geom:
+          w: 135
+          d: 136
+          h: 26
+        offset:
+          wx: 270
+          wy: 64
+          wz: 12
+        style:
+          palette:
+            top: '#FFFFFF'
+            left: '#FFD6B4'
+            right: '#FFF3E9'
+          stroke:
+            color: '#BD5205'
+            width: 1.3
+          text:
+            orient: screen
+            weight: '600'
+            size: 23
+            color: '#192D41'
+            boxBg: '#FFFFFF'
+    connectors:
+    - from: alb.port-right-24
+      to: web.port-left
+      routing: orthogonal2
+      arrow: triangle
+      stroke:
+        color: '#35465D'
+        width: 3
+    - from: alb.port-right-76
+      to: app.port-left
+      routing: orthogonal2
+      arrow: triangle
+      stroke:
+        color: '#35465D'
+        width: 3
+    - from: web.port-right
+      to: db.port-left
+      routing: orthogonal2
+      arrow: triangle
+      stroke:
+        color: '#35465D'
+        width: 3
+    - from: app.port-right
+      to: replica.port-left
+      routing: orthogonal2
+      arrow: triangle
+      stroke:
+        color: '#35465D'
+        width: 3
+    - from: db.port-front
+      to: replica.port-back
+      routing: orthogonal2
+      arrow: triangle
+      stroke:
+        color: '#7D528C'
+        width: 3
+        dash: 7 5

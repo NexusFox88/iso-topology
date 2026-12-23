@@ -83,7 +83,8 @@ type Connector struct {
 	// Explicit world-space interior corners, including height. When present,
 	// this route supersedes the legacy ground-plane Waypoints and Bend for
 	// orthogonal routing. Other routing modes keep it inactive.
-	Waypoints3D []WorldPoint `yaml:"waypoints3d,omitempty" json:"waypoints3d,omitempty"`
+	PlanWaypoints []WorldPoint `yaml:"planWaypoints,omitempty" json:"planWaypoints,omitempty"`
+	Waypoints3D   []WorldPoint `yaml:"waypoints3d,omitempty" json:"waypoints3d,omitempty"`
 
 	// v1.5 — routing strategy:
 	//   "straight"    — single segment from anchor to anchor (default)
@@ -586,6 +587,11 @@ type Theme struct {
 // "dots" = vertex dots, "hatch" = single-axis stripes, "" = none) so
 // authors can pick the right "ground" without computing pattern math.
 type Canvas struct {
+	Scopes        []Scope           `yaml:"scopes,omitempty" json:"scopes,omitempty"`
+	ServiceAssets map[string]string `yaml:"serviceAssets,omitempty" json:"serviceAssets,omitempty"`
+	// IconMode opts into service icons in both projections. Empty preserves the
+	// traditional footprint-only plan and projected artwork on top faces.
+	IconMode            string `yaml:"iconMode,omitempty" json:"iconMode,omitempty"`
 	Routing             string `yaml:"routing,omitempty" json:"routing,omitempty"`
 	routePreferences    map[string]RoutePreference
 	routingDisplayWidth float64
@@ -678,3 +684,24 @@ func (d *Document) Scene() *Node {
 // dashed outline-only region — the VPC/subnet/trust-zone semantic —
 // instead of a solid slab.
 func IsContainerShape(s string) bool { return s == "group" || s == "boundary" }
+
+// Scope is an ordered visual layer. Membership never reparents a service.
+type Scope struct {
+	ID      string   `yaml:"id" json:"id"`
+	Label   string   `yaml:"label" json:"label"`
+	Members []string `yaml:"members" json:"members"`
+	Color   string   `yaml:"color,omitempty" json:"color,omitempty"`
+	Hidden  bool     `yaml:"hidden,omitempty" json:"hidden,omitempty"`
+}
+
+func (s Scope) ValidColor() bool {
+	if len(s.Color) != 7 || s.Color[0] != '#' {
+		return false
+	}
+	for _, c := range s.Color[1:] {
+		if !(c >= '0' && c <= '9' || c >= 'a' && c <= 'f' || c >= 'A' && c <= 'F') {
+			return false
+		}
+	}
+	return true
+}

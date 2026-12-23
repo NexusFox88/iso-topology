@@ -1,0 +1,215 @@
+canvas:
+  iconMode: face
+  padding: 38
+  background: '#FFFFFF'
+theme:
+  text:
+    family: Source Sans Pro
+    size: 21
+    color: '#192D41'
+nodes:
+  scene:
+    shape: composite
+    parts:
+    - id: orders
+      label: Orders
+      shape: group
+      offset:
+        wx: 0
+        wy: 0
+      geom:
+        h: 10
+      style:
+        palette:
+          top: '#FFF4DC'
+          left: '#FFD899'
+          right: '#FFF4DC'
+        stroke:
+          color: '#B85E10'
+          width: 1
+        text:
+          size: 26
+          color: '#B85E10'
+          weight: '600'
+      parts:
+      - id: api
+        label: API Gateway
+        shape: rectangle
+        icon: cloud://aws@1/apigw
+        geom:
+          w: 165
+          d: 136
+          h: 26
+        offset:
+          wx: 48
+          wy: 64
+          wz: 12
+        style:
+          palette:
+            top: '#FFFFFF'
+            left: '#FFD899'
+            right: '#FFF4DC'
+          stroke:
+            color: '#B85E10'
+            width: 1.3
+          text:
+            orient: screen
+            weight: '600'
+            size: 23
+            color: '#192D41'
+            boxBg: '#FFFFFF'
+      - id: send
+        label: Submit
+        shape: rectangle
+        icon: cloud://aws@1/lambda
+        geom:
+          w: 165
+          d: 136
+          h: 26
+        offset:
+          wx: 348
+          wy: 64
+          wz: 12
+        style:
+          palette:
+            top: '#FFFFFF'
+            left: '#FFD899'
+            right: '#FFF4DC'
+          stroke:
+            color: '#B85E10'
+            width: 1.3
+          text:
+            orient: screen
+            weight: '600'
+            size: 23
+            color: '#192D41'
+            boxBg: '#FFFFFF'
+    - id: jobs
+      label: Processing
+      shape: group
+      offset:
+        wx: 720
+        wy: 0
+      geom:
+        h: 10
+      style:
+        palette:
+          top: '#FFF4DC'
+          left: '#FFD899'
+          right: '#FFF4DC'
+        stroke:
+          color: '#B85E10'
+          width: 1
+        text:
+          size: 26
+          color: '#B85E10'
+          weight: '600'
+      parts:
+      - id: jobs_q
+        label: Work queue
+        shape: rectangle
+        icon: cloud://aws@1/sqs
+        geom:
+          w: 165
+          d: 136
+          h: 26
+        offset:
+          wx: 48
+          wy: 64
+          wz: 12
+        style:
+          palette:
+            top: '#FFFFFF'
+            left: '#FFD899'
+            right: '#FFF4DC'
+          stroke:
+            color: '#B85E10'
+            width: 1.3
+          text:
+            orient: screen
+            weight: '600'
+            size: 23
+            color: '#192D41'
+            boxBg: '#FFFFFF'
+      - id: pay
+        label: Process
+        shape: rectangle
+        icon: cloud://aws@1/lambda
+        geom:
+          w: 165
+          d: 136
+          h: 26
+        offset:
+          wx: 348
+          wy: 64
+          wz: 12
+        style:
+          palette:
+            top: '#FFFFFF'
+            left: '#FFD899'
+            right: '#FFF4DC'
+          stroke:
+            color: '#B85E10'
+            width: 1.3
+          text:
+            orient: screen
+            weight: '600'
+            size: 23
+            color: '#192D41'
+            boxBg: '#FFFFFF'
+    - id: dlq
+      label: Dead letters
+      shape: rectangle
+      icon: cloud://aws@1/sqs
+      geom:
+        w: 165
+        d: 136
+        h: 26
+      offset:
+        wx: 768
+        wy: 440
+        wz: 22
+      style:
+        palette:
+          top: '#FFFFFF'
+          left: '#FFD899'
+          right: '#FFF4DC'
+        stroke:
+          color: '#B85E10'
+          width: 1.3
+        text:
+          orient: screen
+          weight: '600'
+          size: 23
+          color: '#192D41'
+          boxBg: '#FFFFFF'
+    connectors:
+    - from: api.port-right
+      to: send.port-left
+      routing: orthogonal2
+      arrow: triangle
+      stroke:
+        color: '#35465D'
+        width: 3
+    - from: send.port-right
+      to: jobs_q.port-left
+      routing: orthogonal2
+      arrow: triangle
+      stroke:
+        color: '#35465D'
+        width: 3
+    - from: jobs_q.port-right
+      to: pay.port-left
+      routing: orthogonal2
+      arrow: triangle
+      stroke:
+        color: '#35465D'
+        width: 3
+    - from: jobs_q.port-front-87
+      to: dlq.port-back-87
+      routing: orthogonal2
+      arrow: triangle
+      stroke:
+        color: '#7D528C'
+        width: 3
+        dash: 7 5

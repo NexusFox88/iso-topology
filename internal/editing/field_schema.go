@@ -323,6 +323,7 @@ func canvasSchema() []Field {
 		Field{Path: "gridStep", Label: "Grid step", Desc: "Grid cell size in world units (blank = default)", Type: "number"},
 	)
 	out = append(out, grp("Layout", false,
+		Field{Path: "iconMode", Label: "Service icons", Desc: "Show icons in plan view and choose their appearance on isometric tiles", Type: "choice", Options: []string{"", "face", "upright", "floating"}},
 		Field{Path: "routing", Label: "Route coordination", Desc: "Optional bounded congestion negotiation; empty keeps existing routing", Type: "choice", Options: []string{"", "negotiated"}},
 		Field{Path: "padding", Label: "Padding", Desc: "Outer breathing margin around the scene, px", Type: "number"},
 	)...)

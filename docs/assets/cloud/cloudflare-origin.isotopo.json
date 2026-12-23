@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "format": "yaml",
+  "source": "canvas:\n  serviceAssets: {\"cloud://aws@1/alb\":\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNENzY4MTIiIGNvbG9yPSIjRDc2ODEyIiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48Y2lyY2xlIGN4PSIxMiIgY3k9IjEyIiByPSI5Ii8+PHBhdGggZD0iTTMgMTJoMTgiLz48ZWxsaXBzZSBjeD0iMTIiIGN5PSIxMiIgcng9IjQuMiIgcnk9IjkiLz48L3N2Zz4=\",\"cloud://cloudflare@1/r2\":\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNDODUwMTAiIGNvbG9yPSIjQzg1MDEwIiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTIgMy44YzMuMiAzLjcgNS4zIDYuNCA1LjMgOWE1LjMgNS4zIDAgMCAxLTEwLjYgMGMwLTIuNiAyLjEtNS4zIDUuMy05eiIvPjwvc3ZnPg==\",\"cloud://cloudflare@1/waf\":\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNDODUwMTAiIGNvbG9yPSIjQzg1MDEwIiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTIgMmw4IDN2NmMwIDUtMy40IDguNi04IDExLTQuNi0yLjQtOC02LTgtMTFWNXoiLz48L3N2Zz4=\",\"cloud://cloudflare@1/workers\":\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNDODUwMTAiIGNvbG9yPSIjQzg1MDEwIiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJtOSA4LTQgNCA0IDRNMTUgOGw0IDQtNCA0Ii8+PC9zdmc+\"}\n  iconMode: face\n  padding: 38\n  background: '#FFFFFF'\ntheme:\n  text:\n    family: Source Sans Pro\n    size: 21\n    color: '#192D41'\nnodes:\n  scene:\n    shape: composite\n    parts:\n    - id: edge\n      label: Cloudflare edge\n      shape: group\n      offset:\n        wx: 0\n        wy: 0\n      geom:\n        h: 10\n      style:\n        palette:\n          top: '#FFF2DB'\n          left: '#FFC88E'\n          right: '#FFF2DB'\n        stroke:\n          color: '#A75209'\n          width: 1\n        text:\n          size: 22\n          color: '#A75209'\n          weight: '600'\n      parts:\n      - id: waf\n        label: WAF\n        shape: rectangle\n        icon: cloud://cloudflare@1/waf\n        geom:\n          w: 165\n          d: 136\n          h: 26\n        offset:\n          wx: 48\n          wy: 64\n          wz: 12\n        style:\n          palette:\n            top: '#FFFFFF'\n            left: '#FFC88E'\n            right: '#FFF2DB'\n          stroke:\n            color: '#A75209'\n            width: 1.3\n          text:\n            orient: screen\n            weight: '600'\n            size: 23\n            color: '#192D41'\n            boxBg: '#FFFFFF'\n      - id: proxy\n        label: Worker\n        shape: rectangle\n        icon: cloud://cloudflare@1/workers\n        geom:\n          w: 165\n          d: 136\n          h: 26\n        offset:\n          wx: 348\n          wy: 64\n          wz: 12\n        style:\n          palette:\n            top: '#FFFFFF'\n            left: '#FFC88E'\n            right: '#FFF2DB'\n          stroke:\n            color: '#A75209'\n            width: 1.3\n          text:\n            orient: screen\n            weight: '600'\n            size: 23\n            color: '#192D41'\n            boxBg: '#FFFFFF'\n    - id: assets\n      label: R2 assets\n      shape: rectangle\n      icon: cloud://cloudflare@1/r2\n      geom:\n        w: 165\n        d: 136\n        h: 26\n      offset:\n        wx: 800\n        wy: 64\n        wz: 22\n      style:\n        palette:\n          top: '#FFFFFF'\n          left: '#FFC88E'\n          right: '#FFF2DB'\n        stroke:\n          color: '#A75209'\n          width: 1.3\n        text:\n          orient: screen\n          weight: '600'\n          size: 23\n          color: '#192D41'\n          boxBg: '#FFFFFF'\n    - id: origin\n      label: Origin LB\n      shape: rectangle\n      icon: cloud://aws@1/alb\n      geom:\n        w: 165\n        d: 136\n        h: 26\n      offset:\n        wx: 348\n        wy: 430\n        wz: 22\n      style:\n        palette:\n          top: '#FFFFFF'\n          left: '#FFD899'\n          right: '#FFF4DC'\n        stroke:\n          color: '#B85E10'\n          width: 1.3\n        text:\n          orient: screen\n          weight: '600'\n          size: 23\n          color: '#192D41'\n          boxBg: '#FFFFFF'\n    connectors:\n    - from: waf.port-right\n      to: proxy.port-left\n      routing: orthogonal2\n      arrow: triangle\n      stroke:\n        color: '#35465D'\n        width: 3\n    - from: proxy.port-right\n      to: assets.port-left\n      routing: orthogonal2\n      arrow: triangle\n      stroke:\n        color: '#35465D'\n        width: 3\n    - from: proxy.port-front\n      to: origin.port-back\n      routing: orthogonal2\n      arrow: triangle\n      stroke:\n        color: '#35465D'\n        width: 3\n",
+  "layout_state": {
+    "presentation": "compact",
+    "purpose": "overview",
+    "display_width": 960,
+    "version": 1,
+    "positions": {
+      "assets": {
+        "x": 800,
+        "y": 64,
+        "z": 22,
+        "w": 165,
+        "d": 136,
+        "h": 26
+      },
+      "edge": {
+        "x": 8,
+        "y": 24,
+        "z": 0,
+        "w": 545,
+        "d": 216.774,
+        "h": 10
+      },
+      "edge/proxy": {
+        "x": 340,
+        "y": 40,
+        "z": 12,
+        "w": 165,
+        "d": 136,
+        "h": 26
+      },
+      "edge/waf": {
+        "x": 40,
+        "y": 40,
+        "z": 12,
+        "w": 165,
+        "d": 136,
+        "h": 26
+      },
+      "origin": {
+        "x": 348,
+        "y": 430,
+        "z": 22,
+        "w": 165,
+        "d": 136,
+        "h": 26
+      }
+    }
+  }
+}

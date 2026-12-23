@@ -65,6 +65,10 @@ func LayoutPlanLabels(rects []geometry.PlanRect, tx, ty float64) []PlanTextLayou
 			continue
 		}
 		b := typography.ScreenLabelRect{X: geometry.SvgCoord(r.X + tx + 8), Y: geometry.SvgCoord(r.Y + ty + 6), Width: math.Max(0, r.W-16), Height: math.Max(0, r.D-12)}
+		if _, reserve := style.PlanIcon(r); reserve > 0 {
+			b.Y += reserve
+			b.Height = math.Max(0, b.Height-reserve)
+		}
 		if r.Container {
 			b.Height = math.Max(0, bottoms[i]-r.Y-6)
 		}
@@ -94,6 +98,9 @@ func LayoutPlanLabels(rects []geometry.PlanRect, tx, ty float64) []PlanTextLayou
 		p.FontFamily, p.FontWeight, p.FontSize = "Source Sans Pro", block.Font.Weight(), block.Size
 		p.TextMetrics, p.FontHash, p.Status = "shaped-ink", block.Font.Hash(), "within-budget"
 		cx, y := r.X+tx+r.W/2, r.Y+ty+r.D/2-block.Height/2
+		if _, reserve := style.PlanIcon(r); reserve > 0 {
+			y += reserve / 2
+		}
 		if r.Container {
 			y = b.Y - 5
 		}
@@ -112,7 +119,10 @@ func LayoutPlanLabels(rects []geometry.PlanRect, tx, ty float64) []PlanTextLayou
 				l.InkBounds = &ink
 				excess := [4]float64{b.X - ink.X, b.Y - ink.Y, ink.X + ink.Width - b.X - b.Width, ink.Y + ink.Height - b.Y - b.Height}
 				for side, v := range excess {
-					p.Overflow[side] = math.Max(p.Overflow[side], v)
+					// Baselines are snapped to hundredths of a user unit.
+					if v > 0.00500001 {
+						p.Overflow[side] = math.Max(p.Overflow[side], v)
+					}
 				}
 			}
 			p.Lines = append(p.Lines, l)

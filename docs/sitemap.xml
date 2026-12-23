@@ -172,6 +172,9 @@
     <loc>https://iso-topology.beauty/guides/cli-quickstart</loc>
   </url>
   <url>
+    <loc>https://iso-topology.beauty/guides/cloud-services</loc>
+  </url>
+  <url>
     <loc>https://iso-topology.beauty/guides/connections</loc>
   </url>
   <url>
@@ -302,6 +305,9 @@
   </url>
   <url>
     <loc>https://iso-topology.beauty/zh/guides/cli-quickstart</loc>
+  </url>
+  <url>
+    <loc>https://iso-topology.beauty/zh/guides/cloud-services</loc>
   </url>
   <url>
     <loc>https://iso-topology.beauty/zh/guides/current-and-target-architecture</loc>

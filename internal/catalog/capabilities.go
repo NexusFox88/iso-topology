@@ -302,6 +302,8 @@ func buildPrimitiveCaps() []PrimitiveCap {
 				"gridColor":  "pattern stroke / dot color",
 				"gridStep":   "tile size in world units (default 40)",
 				"padding":    "v3.1 — uniform breathing margin in px around the final composition; use 40-80 for sparse hero shots",
+				"scopes":     "Logical groups crossing deployment boundaries: [{id: pool, label: Web, members: [web_a, web_b], color: '#0B7799', hidden: false}]. Use unique part IDs. Relative ports use service.port-right-25 (1–99 percent).",
+				"iconMode":   "For service diagrams use face. Isometric icons follow the projected top plane, plan icons keep their original aspect. Optional upright or floating badges. Omit for legacy structural plans.",
 				"projection": "v0.8 — iso (default) | top. top renders a flat top-down plan view (footprints + orthogonal edges, height dropped) for reading the layout/flow",
 				"depthSort":  "v5.2 — true / false (default false). Painter's-algorithm depth sort: parts paint back-to-front by world depth (corner sum x+y+z), merged across groups, instead of author order; connector routes layer by their endpoints' depth instead of sitting under every body. Group slabs/platforms still paint at the very back. Turn on when parts from different groups overlap in projection or when author order would paint a back part over a front one. Iso projection only (no effect with projection: top).",
 			},

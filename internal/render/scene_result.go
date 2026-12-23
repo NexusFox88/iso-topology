@@ -1,6 +1,7 @@
 package render
 
 import (
+	"github.com/NexusFox88/iso-topology/internal/geometry"
 	model "github.com/NexusFox88/iso-topology/internal/model"
 	"github.com/NexusFox88/iso-topology/internal/quality"
 	"github.com/NexusFox88/iso-topology/internal/routing"
@@ -38,23 +39,36 @@ func RenderScene(doc *model.Document) SceneResult {
 // and shared; iso interaction retains its established body/content resolver.
 // Each call owns its result, including the nested selection and port slices.
 func RenderSceneWithInteraction(doc *model.Document) SceneResult {
-	return renderSceneResolved(doc, false, true)
+	return renderSceneResolved(doc, false, true, nil)
 }
 
 // Detailed label conflicts can be quadratic in a dense scene. Reports publish
 // them; previews omit them. Internal candidate gates can still require those
 // observations to certify a route, and retain their accepted content layout.
 func RenderSceneObserved(doc *model.Document, labelConflicts bool) SceneResult {
-	return renderSceneResolved(doc, labelConflicts, false)
+	return renderSceneResolved(doc, labelConflicts, false, nil)
 }
 
-func renderSceneResolved(doc *model.Document, labelConflicts, interaction bool) SceneResult {
+// RenderSceneForReport observes owner bounds in the same SVG coordinates as
+// the final labels. No second layout or change to the public scene is needed.
+func RenderSceneForReport(doc *model.Document) (SceneResult, []geometry.ScreenRect) {
+	return ObserveReportView(doc, false)
+}
+
+// ObserveReportView can include Studio hit targets in the same resolution pass.
+func ObserveReportView(doc *model.Document, interactive bool) (SceneResult, []geometry.ScreenRect) {
+	var owners []geometry.ScreenRect
+	result := renderSceneResolved(doc, true, interactive, &owners)
+	return result, owners
+}
+
+func renderSceneResolved(doc *model.Document, labelConflicts, interaction bool, owners *[]geometry.ScreenRect) SceneResult {
 	out := SceneResult{ScreenLabels: make([]typography.ScreenLabel, 0)}
 	if doc == nil || doc.Scene() == nil {
 		return out
 	}
 	n := doc.Scene()
-	if n.Appearance != nil {
+	if needsStandaloneScene(n, doc.Canvas) {
 		n = standaloneModelScene(n)
 	}
 	if doc.Canvas != nil && doc.Canvas.Projection == "top" {
@@ -79,7 +93,7 @@ func renderSceneResolved(doc *model.Document, labelConflicts, interaction bool) 
 		}
 		return out
 	}
-	rc := &RouteCollector{ScreenLabels: &out.ScreenLabels, LabelConflicts: labelConflicts}
+	rc := &RouteCollector{labelOwners: owners, ScreenLabels: &out.ScreenLabels, LabelConflicts: labelConflicts}
 	out.SVG = RenderComposite(n, doc.Theme, doc.Canvas, doc.Annotations, rc)
 	if len(rc.Errors) > 0 {
 		return SceneResult{Errors: rc.Errors}

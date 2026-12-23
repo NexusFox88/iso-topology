@@ -129,6 +129,10 @@ func ApplyDesignEdit(format string, src []byte, op EditOp, before DesignResult) 
 		out = []byte(text)
 	case op.Kind == "move-segment":
 		out, err = applyMoveSegmentResolved(format, src, op, before.document)
+	case op.Kind == "arrange":
+		out, err = arrange(format, src, op, &state)
+	case op.Kind == "clone":
+		out, err = cloneSubgraph(format, src, op, &state)
 	case op.Kind == "duplicate":
 		if partIsContainer(scene.FindPart(before.document, op.ID)) {
 			return rollback(fmt.Errorf("duplicate: duplicate individual children, not a container with nested IDs"))
@@ -197,7 +201,7 @@ func ApplyDesignEdit(format string, src []byte, op EditOp, before DesignResult) 
 			}
 		}
 	default:
-		if op.Kind == "add" {
+		if op.Kind == "add" || op.Kind == "service" {
 			copy := map[string]string{}
 			for k, v := range op.Fields {
 				copy[k] = v

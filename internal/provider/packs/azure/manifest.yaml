@@ -1,0 +1,19 @@
+namespace: azure
+version: "1"
+source: "iso-topology • Microsoft Azure service labels with generic symbols"
+license: Apache-2.0 (iso-topology glyphs)
+portable: true
+boundaries: ["Subscription", "Resource group", "Region", "VNet", "Subnet"]
+services:
+  - {id: front-door, name: "Azure Front Door", category: network, aliases: ["边缘入口"], icon: "iso://glyph/globe/0078D4"}
+  - {id: web-app, name: "Azure App Service", category: compute, aliases: ["Web App"], icon: "iso://glyph/browser/0078D4"}
+  - {id: storage-queue, name: "Azure Queue Storage", category: messaging, aliases: ["消息队列"], icon: "iso://glyph/queue/0078D4"}
+  - {id: functions, name: "Azure Functions", category: compute, aliases: ["函数"], icon: "iso://glyph/bolt/0078D4"}
+  - {id: sql, name: "Azure SQL Database", category: database, aliases: ["数据库"], icon: "iso://glyph/database/0078D4"}
+  - {id: cosmos, name: "Azure Cosmos DB", category: database, aliases: ["文档数据库"], icon: "iso://glyph/doc/0078D4"}
+  - {id: monitor, name: "Azure Monitor", category: monitoring, aliases: ["监控"], icon: "iso://glyph/gauge/0078D4"}
+  - {id: logs, name: "Log Analytics", category: monitoring, aliases: ["日志"], icon: "iso://glyph/chart/0078D4"}
+  - {id: firewall, name: "Azure Firewall", category: security, aliases: ["防火墙"], icon: "iso://glyph/shield/0078D4"}
+  - {id: vpn, name: "VPN Gateway", category: security, aliases: ["网关"], icon: "iso://glyph/key/0078D4"}
+  - {id: traffic, name: "Traffic Manager", category: network, aliases: ["流量管理"], icon: "iso://glyph/graph/0078D4"}
+  - {id: redis, name: "Azure Managed Redis", category: database, aliases: ["Redis", "缓存"], icon: "iso://glyph/layers/0078D4"}

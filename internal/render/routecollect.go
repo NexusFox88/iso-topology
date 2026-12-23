@@ -15,6 +15,7 @@ import (
 // runs. A nil collector disables collection entirely (the default render
 // path); a non-nil one only observes — it must never influence the SVG.
 type RouteCollector struct {
+	labelOwners    *[]geometry.ScreenRect
 	Negotiation    *routingpkg.RoutingReport
 	Errors         []model.Issue // fatal body errors; no partial drawing is published
 	LabelConflicts bool          // detailed diagnostics requested by report/candidate gate

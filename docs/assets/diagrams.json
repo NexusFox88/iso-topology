@@ -369,7 +369,7 @@
     "source_sha256": "836f57093ffa1f173527dbdf13eb849e8af201c33cf1ee6237cbff901d8ed393",
     "files_sha256": {
       "docs/assets/cases/aws-failure-domains-top.png": "bbd994b688472a6b7d6fe8e6b93b13f38a29095f18b24670ec87d069c4d565f2",
-      "docs/assets/cases/aws-failure-domains-top.svg": "2c38f659bf3ef9d46a1f860914c9a41550df6011c47058577e5d7a7dce19b4b3"
+      "docs/assets/cases/aws-failure-domains-top.svg": "f790779ab9803e36a8731372b032f97372931da2f7f7720c80c0f09914d217b6"
     },
     "connectors": 4
   },
@@ -623,5 +623,32 @@
       "docs/assets/assembly-vocabulary.svg": "fa1b106f6d0dda6a7d03aee8bf29e5649178c6cedde7b66755d5f5e0830b98c6"
     },
     "connectors": 0
+  },
+  {
+    "source": "internal/provider/templates/aws-dual-az.yaml",
+    "source_sha256": "bdb3b8b69320f06be27fc334e468643d974e763e80c9da4a7f35332e777cc44a",
+    "files_sha256": {
+      "docs/assets/cloud/aws-dual-az.png": "968d22d224676c600aeba2d604395f85088ac1e94f55841c03db6a4d2be3857f",
+      "docs/assets/cloud/aws-dual-az.svg": "1d2f2c33ce9dba96f048b54b05333f66c6c6d666f44265235b5664e0340622d6"
+    },
+    "connectors": 7
+  },
+  {
+    "source": "internal/provider/templates/azure-web.yaml",
+    "source_sha256": "2bd2a96821deaa0b2a04b6738dae230c149cb594bc766636f1997e6e0cc6358d",
+    "files_sha256": {
+      "docs/assets/cloud/azure-web.png": "9980d9ae097745fbdb964c7d9742627594b2158796aea684c77a3f56c6512fca",
+      "docs/assets/cloud/azure-web.svg": "9df19f024cc919322407ef27d2ff7a1a0c9e0a1140656ca20d60eb0a607f5ee7"
+    },
+    "connectors": 9
+  },
+  {
+    "source": "internal/provider/templates/multi-origin.yaml",
+    "source_sha256": "5248618664b3da342f7cdad0bff4d7e946fa9dc503c53cee66a895841d5a1880",
+    "files_sha256": {
+      "docs/assets/cloud/multi-origin.png": "61555eb39c97a02a919cb511c534504e14e33f3af1565427946101248ee1bc3a",
+      "docs/assets/cloud/multi-origin.svg": "451e394cca59e7303f45ea9438f61c93959d5762614d404de234b293fa7f7e9c"
+    },
+    "connectors": 4
   }
 ]

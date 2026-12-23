@@ -127,3 +127,5 @@ npx --yes --package=@nexusfox88/iso-topology@latest isotopo studio aws-two-az.ya
 ```
 
 如果你想先在浏览器里拖拽云组件，再决定是否用 Agent 维护图源，可以[比较三种等距图编辑方式](./open-source-architecture-diagram-tools.md)。
+
+[下载双可用区项目，试试跨区伸缩组和按比例定位的连接端口](/zh/guides/cloud-services)。

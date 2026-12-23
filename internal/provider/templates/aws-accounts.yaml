@@ -1,0 +1,235 @@
+canvas:
+  iconMode: face
+  padding: 38
+  background: '#FFFFFF'
+theme:
+  text:
+    family: Source Sans Pro
+    size: 21
+    color: '#192D41'
+nodes:
+  scene:
+    shape: composite
+    parts:
+    - id: web
+      label: App account
+      shape: group
+      offset:
+        wx: 0
+        wy: 0
+      geom:
+        h: 10
+      style:
+        palette:
+          top: '#FFF4DC'
+          left: '#FFD899'
+          right: '#FFF4DC'
+        stroke:
+          color: '#B85E10'
+          width: 1
+        text:
+          size: 25
+          color: '#B85E10'
+          weight: '600'
+      parts:
+      - id: checkout
+        label: Checkout
+        shape: rectangle
+        icon: cloud://aws@1/ecs
+        geom:
+          w: 165
+          d: 136
+          h: 26
+        offset:
+          wx: 48
+          wy: 64
+          wz: 12
+        style:
+          palette:
+            top: '#FFFFFF'
+            left: '#FFD899'
+            right: '#FFF4DC'
+          stroke:
+            color: '#B85E10'
+            width: 1.3
+          text:
+            orient: screen
+            weight: '600'
+            size: 23
+            color: '#192D41'
+            boxBg: '#FFFFFF'
+      - id: events
+        label: App logs
+        shape: rectangle
+        icon: cloud://aws@1/cloudwatch
+        geom:
+          w: 165
+          d: 136
+          h: 26
+        offset:
+          wx: 348
+          wy: 64
+          wz: 12
+        style:
+          palette:
+            top: '#FFFFFF'
+            left: '#FFD899'
+            right: '#FFF4DC'
+          stroke:
+            color: '#B85E10'
+            width: 1.3
+          text:
+            orient: screen
+            weight: '600'
+            size: 23
+            color: '#192D41'
+            boxBg: '#FFFFFF'
+    - id: data
+      label: Data account
+      shape: group
+      offset:
+        wx: 0
+        wy: 410
+      geom:
+        h: 10
+      style:
+        palette:
+          top: '#FFF4DC'
+          left: '#FFD899'
+          right: '#FFF4DC'
+        stroke:
+          color: '#B85E10'
+          width: 1
+        text:
+          size: 25
+          color: '#B85E10'
+          weight: '600'
+      parts:
+      - id: etl
+        label: ETL
+        shape: rectangle
+        icon: cloud://aws@1/lambda
+        geom:
+          w: 165
+          d: 136
+          h: 26
+        offset:
+          wx: 48
+          wy: 64
+          wz: 12
+        style:
+          palette:
+            top: '#FFFFFF'
+            left: '#FFD899'
+            right: '#FFF4DC'
+          stroke:
+            color: '#B85E10'
+            width: 1.3
+          text:
+            orient: screen
+            weight: '600'
+            size: 23
+            color: '#192D41'
+            boxBg: '#FFFFFF'
+      - id: logs
+        label: Job logs
+        shape: rectangle
+        icon: cloud://aws@1/cloudwatch
+        geom:
+          w: 165
+          d: 136
+          h: 26
+        offset:
+          wx: 348
+          wy: 64
+          wz: 12
+        style:
+          palette:
+            top: '#FFFFFF'
+            left: '#FFD899'
+            right: '#FFF4DC'
+          stroke:
+            color: '#B85E10'
+            width: 1.3
+          text:
+            orient: screen
+            weight: '600'
+            size: 23
+            color: '#192D41'
+            boxBg: '#FFFFFF'
+    - id: central
+      label: Audit account
+      shape: group
+      offset:
+        wx: 740
+        wy: 200
+      geom:
+        h: 10
+      style:
+        palette:
+          top: '#FFF4DC'
+          left: '#FFD899'
+          right: '#FFF4DC'
+        stroke:
+          color: '#B85E10'
+          width: 1
+        text:
+          size: 25
+          color: '#B85E10'
+          weight: '600'
+      parts:
+      - id: archive
+        label: Log archive
+        shape: rectangle
+        icon: cloud://aws@1/s3
+        geom:
+          w: 165
+          d: 136
+          h: 26
+        offset:
+          wx: 48
+          wy: 64
+          wz: 12
+        style:
+          palette:
+            top: '#FFFFFF'
+            left: '#FFD899'
+            right: '#FFF4DC'
+          stroke:
+            color: '#B85E10'
+            width: 1.3
+          text:
+            orient: screen
+            weight: '600'
+            size: 23
+            color: '#192D41'
+            boxBg: '#FFFFFF'
+    connectors:
+    - from: checkout.port-right
+      to: events.port-left
+      routing: orthogonal2
+      arrow: triangle
+      stroke:
+        color: '#35465D'
+        width: 3
+    - from: etl.port-right
+      to: logs.port-left
+      routing: orthogonal2
+      arrow: triangle
+      stroke:
+        color: '#35465D'
+        width: 3
+    - from: events.port-right-76
+      to: archive.port-left-22
+      routing: orthogonal2
+      arrow: triangle
+      stroke:
+        color: '#35465D'
+        width: 3
+    - from: logs.port-right-24
+      to: archive.port-left-78
+      routing: orthogonal2
+      arrow: triangle
+      stroke:
+        color: '#35465D'
+        width: 3

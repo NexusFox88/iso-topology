@@ -1,0 +1,11 @@
+namespace: cloudflare
+version: "1"
+source: "iso-topology • Cloudflare service labels with generic symbols"
+license: Apache-2.0 (iso-topology glyphs)
+portable: true
+boundaries: ["Zone", "Origin"]
+services:
+  - {id: dns, name: "Cloudflare DNS", category: network, aliases: ["域名"], icon: "iso://glyph/globe/C85010"}
+  - {id: workers, name: "Workers", category: compute, aliases: ["边缘计算"], icon: "iso://glyph/code/C85010"}
+  - {id: r2, name: "R2", category: storage, aliases: ["对象存储"], icon: "iso://glyph/lake/C85010"}
+  - {id: waf, name: "Web Application Firewall", category: security, aliases: ["防火墙"], icon: "iso://glyph/shield/C85010"}

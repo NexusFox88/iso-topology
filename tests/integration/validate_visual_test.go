@@ -455,3 +455,17 @@ func TestParseHex(t *testing.T) {
 		}
 	}
 }
+
+func TestCloudStyleGroupsAndCaptions(t *testing.T) {
+	doc := mkClusterDoc([]string{"#ffffff", "#ffffff", "#ffffff", "#00ffff"}, make([]string, 4), "")
+	doc.Canvas = &model.Canvas{IconMode: "face"}
+	p := doc.Scene().Parts
+	p[3].Shape = "group"
+	if issues := diagnostics.StyleConsistencyIssues(doc); hasWarning(issues, "text color") {
+		t.Fatalf("title compared with services: %v", issues)
+	}
+	p[2].Style.Text.Color = "#ff0000"
+	if issues := diagnostics.StyleConsistencyIssues(doc); !hasWarning(issues, "text color") {
+		t.Fatal("missed actual service caption inconsistency")
+	}
+}

@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "format": "yaml",
+  "source": "canvas:\n  serviceAssets: {\"cloud://azure@1/sql\":\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0IiBmaWxsPSJub25lIiBzdHJva2U9IiMwMDc4RDQiIGNvbG9yPSIjMDA3OEQ0IiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48ZWxsaXBzZSBjeD0iMTIiIGN5PSI2IiByeD0iNyIgcnk9IjIuNiIvPjxwYXRoIGQ9Ik01IDZ2MTJjMCAxLjUgMy4xIDIuNiA3IDIuNnM3LTEuMSA3LTIuNlY2Ii8+PHBhdGggZD0iTTUgMTJjMCAxLjUgMy4xIDIuNiA3IDIuNnM3LTEuMSA3LTIuNiIvPjwvc3ZnPg==\",\"cloud://azure@1/traffic\":\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0IiBmaWxsPSJub25lIiBzdHJva2U9IiMwMDc4RDQiIGNvbG9yPSIjMDA3OEQ0IiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48Y2lyY2xlIGN4PSI2IiBjeT0iNiIgcj0iMiIvPjxjaXJjbGUgY3g9IjE4IiBjeT0iOCIgcj0iMiIvPjxjaXJjbGUgY3g9IjgiIGN5PSIxOCIgcj0iMiIvPjxjaXJjbGUgY3g9IjE3IiBjeT0iMTYuNSIgcj0iMiIvPjxwYXRoIGQ9Im04IDYuNCA4IDEuM002LjUgOGwxLjIgOE05LjkgMTcuNmw1LjItLjdNMTcuNiAxMGwtLjQgNC41Ii8+PC9zdmc+\",\"cloud://azure@1/web-app\":\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0IiBmaWxsPSJub25lIiBzdHJva2U9IiMwMDc4RDQiIGNvbG9yPSIjMDA3OEQ0IiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cmVjdCB4PSIzIiB5PSI0LjUiIHdpZHRoPSIxOCIgaGVpZ2h0PSIxNSIgcng9IjIiLz48cGF0aCBkPSJNMyA5aDE4TTYgNi44aC4wMU04LjUgNi44aC4wMSIvPjwvc3ZnPg==\"}\n  iconMode: face\n  padding: 38\n  background: '#FFFFFF'\ntheme:\n  text:\n    family: Source Sans Pro\n    size: 21\n    color: '#192D41'\nnodes:\n  scene:\n    shape: composite\n    parts:\n    - id: tm\n      label: Traffic Manager\n      shape: rectangle\n      icon: cloud://azure@1/traffic\n      geom:\n        w: 165\n        d: 136\n        h: 26\n      offset:\n        wx: -290\n        wy: 240\n        wz: 22\n      style:\n        palette:\n          top: '#FFFFFF'\n          left: '#ACD9F7'\n          right: '#EAF6FF'\n        stroke:\n          color: '#0268AB'\n          width: 1.3\n        text:\n          orient: screen\n          weight: '600'\n          size: 23\n          color: '#192D41'\n          boxBg: '#FFFFFF'\n    - id: primary\n      label: Primary region\n      shape: group\n      offset:\n        wx: 0\n        wy: 0\n      geom:\n        h: 10\n      style:\n        palette:\n          top: '#EAF6FF'\n          left: '#ACD9F7'\n          right: '#EAF6FF'\n        stroke:\n          color: '#0268AB'\n          width: 1\n        text:\n          size: 25\n          color: '#0268AB'\n          weight: '600'\n      parts:\n      - id: web\n        label: Web\n        shape: rectangle\n        icon: cloud://azure@1/web-app\n        geom:\n          w: 165\n          d: 136\n          h: 26\n        offset:\n          wx: 48\n          wy: 64\n          wz: 12\n        style:\n          palette:\n            top: '#FFFFFF'\n            left: '#ACD9F7'\n            right: '#EAF6FF'\n          stroke:\n            color: '#0268AB'\n            width: 1.3\n          text:\n            orient: screen\n            weight: '600'\n            size: 23\n            color: '#192D41'\n            boxBg: '#FFFFFF'\n      - id: db\n        label: SQL primary\n        shape: rectangle\n        icon: cloud://azure@1/sql\n        geom:\n          w: 165\n          d: 136\n          h: 26\n        offset:\n          wx: 348\n          wy: 64\n          wz: 12\n        style:\n          palette:\n            top: '#FFFFFF'\n            left: '#ACD9F7'\n            right: '#EAF6FF'\n          stroke:\n            color: '#0268AB'\n            width: 1.3\n          text:\n            orient: screen\n            weight: '600'\n            size: 23\n            color: '#192D41'\n            boxBg: '#FFFFFF'\n    - id: recovery\n      label: Recovery region\n      shape: group\n      offset:\n        wx: 0\n        wy: 360\n      geom:\n        h: 10\n      style:\n        palette:\n          top: '#EAF6FF'\n          left: '#ACD9F7'\n          right: '#EAF6FF'\n        stroke:\n          color: '#0268AB'\n          width: 1\n        text:\n          size: 25\n          color: '#0268AB'\n          weight: '600'\n      parts:\n      - id: backup\n        label: Warm site\n        shape: rectangle\n        icon: cloud://azure@1/web-app\n        geom:\n          w: 165\n          d: 136\n          h: 26\n        offset:\n          wx: 48\n          wy: 64\n          wz: 12\n        style:\n          palette:\n            top: '#FFFFFF'\n            left: '#ACD9F7'\n            right: '#EAF6FF'\n          stroke:\n            color: '#0268AB'\n            width: 1.3\n          text:\n            orient: screen\n            weight: '600'\n            size: 23\n            color: '#192D41'\n            boxBg: '#FFFFFF'\n      - id: replica\n        label: Secondary\n        shape: rectangle\n        icon: cloud://azure@1/sql\n        geom:\n          w: 165\n          d: 136\n          h: 26\n        offset:\n          wx: 348\n          wy: 64\n          wz: 12\n        style:\n          palette:\n            top: '#FFFFFF'\n            left: '#ACD9F7'\n            right: '#EAF6FF'\n          stroke:\n            color: '#0268AB'\n            width: 1.3\n          text:\n            orient: screen\n            weight: '600'\n            size: 23\n            color: '#192D41'\n            boxBg: '#FFFFFF'\n    connectors:\n    - from: tm.port-right-24\n      to: web.port-left\n      routing: orthogonal2\n      arrow: triangle\n      stroke:\n        color: '#35465D'\n        width: 3\n    - from: tm.port-right-76\n      to: backup.port-left\n      routing: orthogonal2\n      arrow: triangle\n      stroke:\n        color: '#7D528C'\n        width: 3\n        dash: 7 5\n    - from: web.port-right\n      to: db.port-left\n      routing: orthogonal2\n      arrow: triangle\n      stroke:\n        color: '#35465D'\n        width: 3\n    - from: backup.port-right\n      to: replica.port-left\n      routing: orthogonal2\n      arrow: triangle\n      stroke:\n        color: '#35465D'\n        width: 3\n    - from: db.port-front\n      to: replica.port-back\n      routing: orthogonal2\n      arrow: triangle\n      stroke:\n        color: '#7D528C'\n        width: 3\n        dash: 7 5\n",
+  "layout_state": {
+    "presentation": "compact",
+    "purpose": "overview",
+    "display_width": 960,
+    "version": 1,
+    "positions": {
+      "primary": {
+        "x": 8,
+        "y": 24,
+        "z": 0,
+        "w": 545,
+        "d": 220.425,
+        "h": 10
+      },
+      "primary/db": {
+        "x": 340,
+        "y": 40,
+        "z": 12,
+        "w": 165,
+        "d": 136,
+        "h": 26
+      },
+      "primary/web": {
+        "x": 40,
+        "y": 40,
+        "z": 12,
+        "w": 165,
+        "d": 136,
+        "h": 26
+      },
+      "recovery": {
+        "x": 8,
+        "y": 384,
+        "z": 0,
+        "w": 545,
+        "d": 220.425,
+        "h": 10
+      },
+      "recovery/backup": {
+        "x": 40,
+        "y": 40,
+        "z": 12,
+        "w": 165,
+        "d": 136,
+        "h": 26
+      },
+      "recovery/replica": {
+        "x": 340,
+        "y": 40,
+        "z": 12,
+        "w": 165,
+        "d": 136,
+        "h": 26
+      },
+      "tm": {
+        "x": -290,
+        "y": 240,
+        "z": 22,
+        "w": 165,
+        "d": 136,
+        "h": 26
+      }
+    }
+  }
+}

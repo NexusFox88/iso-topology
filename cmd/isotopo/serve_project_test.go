@@ -29,10 +29,11 @@ func TestStudioProjectPreviewSaveAndReplay(t *testing.T) {
 		t.Fatal(err)
 	}
 	type answer struct {
-		Source string          `json:"yaml"`
-		SVG    string          `json:"svg"`
-		State  iso.LayoutState `json:"layout_state"`
-		Fields []iso.Field     `json:"fields"`
+		Source string           `json:"yaml"`
+		SVG    string           `json:"svg"`
+		State  iso.LayoutState  `json:"layout_state"`
+		Report iso.RenderReport `json:"report"`
+		Fields []iso.Field      `json:"fields"`
 	}
 	post := func(route, src string, state iso.LayoutState, want int) answer {
 		t.Helper()
@@ -83,6 +84,9 @@ func TestStudioProjectPreviewSaveAndReplay(t *testing.T) {
 	}
 	// View switching must not change the composition or overwrite source/state.
 	top := post("/api/render?projection=top", source, moved.State, 200)
+	if top.Report.PlanRouteCrowding == nil || top.Report.IsoRouteCrowding != nil {
+		t.Fatal("top preview retained isometric diagnostics")
+	}
 	a, _ := json.Marshal(top.State)
 	b, _ := json.Marshal(moved.State)
 	if !bytes.Equal(a, b) {

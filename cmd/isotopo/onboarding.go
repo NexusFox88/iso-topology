@@ -7,8 +7,10 @@ import (
 	"io"
 	"os"
 	"os/exec"
+	"path/filepath"
 	"runtime"
 	"runtime/debug"
+	"strings"
 	"time"
 )
 
@@ -45,15 +47,48 @@ func prepareStudio(args []string) (string, error) {
 	if len(args) == 1 {
 		return args[0], nil
 	}
-	const name = "architecture.yaml"
+	return createStudioSource("architecture.yaml", starterSource, true)
+}
+
+const blankSource = `canvas:
+  iconMode: face
+  background: "#FFFFFF"
+  padding: 36
+theme:
+  palette: {top: "#FFFFFF", left: "#C4D2DE", right: "#E4ECF2"}
+  stroke: {color: "#61778B", width: 1.2}
+  text: {family: Source Sans Pro, size: 18, color: "#162F42"}
+nodes:
+  scene:
+    shape: composite
+    parts: []
+`
+
+func prepareBlankStudio(files []string) (string, error) {
+	name := "cloud.yaml"
+	if len(files) > 1 {
+		return "", fmt.Errorf("usage: isotopo studio --blank [new.yaml]")
+	}
+	if len(files) == 1 {
+		name = files[0]
+	}
+	switch strings.ToLower(filepath.Ext(name)) {
+	case ".yaml", ".yml":
+		return createStudioSource(name, blankSource, false)
+	default:
+		return "", fmt.Errorf("--blank requires a new .yaml or .yml file")
+	}
+}
+
+func createStudioSource(name, source string, reuse bool) (string, error) {
 	f, err := os.OpenFile(name, os.O_WRONLY|os.O_CREATE|os.O_EXCL, 0644)
-	if os.IsExist(err) {
+	if reuse && os.IsExist(err) {
 		return name, nil
 	}
 	if err != nil {
 		return "", err
 	}
-	_, err = f.WriteString(starterSource)
+	_, err = f.WriteString(source)
 	closeErr := f.Close()
 	if err != nil {
 		return "", err
@@ -61,7 +96,7 @@ func prepareStudio(args []string) (string, error) {
 	if closeErr != nil {
 		return "", closeErr
 	}
-	fmt.Fprintln(os.Stderr, "Created architecture.yaml. Studio edits auto-save to this file.")
+	fmt.Fprintf(os.Stderr, "Created %s. Studio edits auto-save to this file.\n", name)
 	return name, nil
 }
 

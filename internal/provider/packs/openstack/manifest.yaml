@@ -1,0 +1,11 @@
+namespace: openstack
+version: "1"
+source: "iso-topology • OpenStack service labels with generic symbols"
+license: Apache-2.0 (iso-topology glyphs)
+portable: true
+boundaries: ["Project", "Network", "Subnet"]
+services:
+  - {id: neutron, name: "Neutron", category: network, aliases: ["网络"], icon: "iso://glyph/graph/BC123A"}
+  - {id: nova, name: "Nova", category: compute, aliases: ["计算"], icon: "iso://glyph/cpu/BC123A"}
+  - {id: cinder, name: "Cinder", category: database, aliases: ["块存储"], icon: "iso://glyph/database/BC123A"}
+  - {id: swift, name: "Swift", category: storage, aliases: ["对象存储"], icon: "iso://glyph/lake/BC123A"}

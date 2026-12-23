@@ -63,6 +63,7 @@
 - [Choose D2, YAML, or JSON](https://iso-topology.beauty/guides/choose-format.md): Choose a source format for graph authoring, visual editing, programmatic generation, and the agent repair loop.
 - [Draw an architecture diagram from code with Claude Code](https://iso-topology.beauty/guides/claude-code-architecture-diagram.md): Trace a Python label printer to its SVG and SQLite outputs. Rename a node in Studio, then sketch a queued version without moving the existing steps.
 - [Render a D2 diagram with the CLI](https://iso-topology.beauty/guides/cli-quickstart.md): Install iso-topology, turn a small D2 service graph into an architecture SVG, edit it in local Studio, and publish the diagram in your README.
+- [Edit a cloud diagram across two zones](https://iso-topology.beauty/guides/cloud-services.md): Open a dual-zone AWS project, adjust the load balancer ports, then check the same services in a top view. Includes 15 offline projects.
 - [Connect nodes, ports, and routes](https://iso-topology.beauty/guides/connections.md): Choose connector routing, add labels and ports, and understand explicit waypoint constraints.
 - [Show a migration in three architecture views](https://iso-topology.beauty/guides/current-and-target-architecture.md): Use a commerce catalog migration to explain current, canary and target states. Includes editable diagrams, stable component identities, rollout gates and rollback questions.
 - [Review an Azure private app before writing Terraform](https://iso-topology.beauty/guides/design-architecture-before-terraform.md): Draw the inbound, outbound and deployment paths of a private Azure App Service proposal. Review subnet placement, private DNS and CI access before implementation.
@@ -107,6 +108,7 @@
 - [C4 容器图、部署图、请求流程图，该画哪一种？](https://iso-topology.beauty/zh/guides/choose-architecture-view.md): 按问题选择系统上下文、容器、部署或请求交互视图，用两份可编辑 Report 服务图源理解逻辑元素与部署实例。
 - [用 Claude Code 读代码，画出架构图](https://iso-topology.beauty/zh/guides/claude-code-architecture-diagram.md): 跟着一个 Python 运单程序找到文件和数据库两处写入，在 Studio 改名、挪动节点，再画一版加入队列的方案。
 - [用命令行画第一张图](https://iso-topology.beauty/zh/guides/cli-quickstart.md): 安装 isotopo，渲染一个完整 D2 场景，修改节点并保存结果。
+- [在双可用区架构图里调整连线](https://iso-topology.beauty/zh/guides/cloud-services.md): 从 AWS 双可用区项目开始，调整负载均衡器的出线，切换俯视图核对服务。附 15 个可离线编辑的项目。
 - [用三张架构图讲清一次迁移](https://iso-topology.beauty/zh/guides/current-and-target-architecture.md): 用商品目录读取迁移展示当前、灰度与目标阶段，保留组件身份，明确流量切换、数据归属、验收门槛和回滚决策，附可编辑图源。
 - [写 Terraform 前，先评审 Azure 私网应用的三条路径](https://iso-topology.beauty/zh/guides/design-architecture-before-terraform.md): 用 Azure App Service 案例分别画清用户入站、应用出站和 CI 部署路径，检查子网、私有 DNS 与部署入口，附可编辑图源。
 - [AI 画完的架构图，怎样继续手动编辑和交给 Agent 修改？](https://iso-topology.beauty/zh/guides/edit-ai-generated-diagrams.md): 用真实 Agent 与浏览器操作展示四阶段图源交接：生成、加缓存、界面改名、Agent 加 Worker。附视频、YAML 下载和复现步骤。
