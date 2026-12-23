@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.980
+Zone A runs eight pods. B and C run two each.
+
+00:00:04.000 --> 00:00:07.940
+Losing A leaves four pods on the other four nodes.
+
+00:00:08.000 --> 00:00:13.320
+Reset the example. Place two more pods in B and two more in C.
+
+00:00:13.350 --> 00:00:16.130
+Now each of the six nodes hosts two pods.
+
+00:00:16.150 --> 00:00:19.900
+Lose A again. Eight pods remain in B and C.
+
+00:00:19.920 --> 00:00:24.900
+Four versus eight pods remain before rescheduling.
