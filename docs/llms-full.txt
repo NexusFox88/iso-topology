@@ -3467,6 +3467,131 @@ In [Studio](/guides/studio), right-click **Jobs** and choose **Duplicate**. Leav
 
 [中文](/zh/examples/azure-jobs) · [Install iso-topology](/getting-started/01-install) · [Gallery](/gallery)
 
+If one private service works and another times out, [check the DNS answer and TCP destination separately](/examples/azure-private-link-dns).
+
+---
+
+## Azure Private Link works for Blob Storage. Why does Key Vault still time out?
+Source: https://iso-topology.beauty/examples/azure-private-link-dns
+
+Trace DNS and HTTPS from an on-premises client to two Azure private endpoints. Compare resolver answers, selected addresses and TCP results for Blob and Key Vault.
+
+The same machine can read a blob and fail to open a connection to a vault. Both private endpoints sit in the same subnet. Both requests use port 443. Before you change a route, find out which two addresses the machine actually tried.
+
+*This is a simulated network exercise. The addresses and results are examples. An AI agent wrote this walkthrough and diagrammed both paths with iso-topology.*
+
+## Start at the client
+
+Imagine a reporting job in a company datacenter. It reads an object from Azure Blob Storage and makes a separate request to Azure Key Vault. The Azure side uses a hub virtual network with an ExpressRoute gateway and an Azure DNS Private Resolver inbound endpoint. A peered spoke hosts both private endpoints. The working example assumes gateway transit, routing and access permissions are in place.
+
+![The client looks up a name through the hub, then connects to the corresponding private endpoint.](/assets/cloud-traces/azure.png)
+
+*Figure 1. Follow the green numbers for Blob Storage. The upper tiles represent private DNS zones linked to the hub. PE means private endpoint. AI-assisted diagram using Microsoft Azure architecture icons.*
+
+Cover the bottom half of the diagram. Steps 1 through 3 still make sense. The client asks its usual DNS server, that server forwards the query to the resolver's inbound endpoint, and Azure DNS uses the linked zone to resolve the name. The purple line shows the logical lookup. The DNS packets still need network connectivity to Azure.
+
+Now cover the top half. Once the client has an address, it can establish a separate TCP connection. Steps 4 through 6 show that connection crossing the hub into the spoke. The resolver never handles the HTTPS payload.
+
+That distinction gives us two independent observations to collect for each service.
+
+## Write down the expected answers first
+
+Get the expected IPs from the network interfaces of the approved private endpoints. Check the target resource and subresource, too. A private address can belong to the wrong endpoint.
+
+| Application hostname | Linked private DNS zone | Expected IP |
+|---|---|---|
+| `files.blob.core.windows.net` | `privatelink.blob.core.windows.net` | `10.4.1.4` |
+| `ops-vault.vault.azure.net` | `privatelink.vaultcore.azure.net` | `10.4.1.5` |
+
+The vault row is easy to get wrong. The application uses **vault.azure.net**, while the private zone contains **vaultcore**. Copying the Blob naming pattern would give you the wrong zone.
+
+Keep the normal service hostname in the application. Configure the corporate resolver to forward the applicable public service suffixes to the inbound endpoint. Microsoft's [DNS zone table](https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-dns) lists the public forwarders separately from the private zones. For public Azure, check `blob.core.windows.net` for Blob and the listed `vault.azure.net` and `vaultcore.azure.net` suffixes for Key Vault. Forwarding only the private suffix can miss the initial lookup.
+
+## Watch the destination change
+
+<video controls playsInline preload="none" width="100%" poster="/assets/cloud-traces/azure.png" aria-label="DNS and HTTPS requests to Blob and Key Vault">
+<source src="/assets/cloud-traces/azure.mp4" type="video/mp4" />
+</video>
+
+[Play the 18-second walkthrough](/assets/cloud-traces/azure.mp4) · [Full-size diagram](/assets/cloud-traces/azure.png) · [Edit in iso-topology](/assets/cloud-traces/azure.isotopo.json)
+
+The animation shows both working paths. At 00:05.8 the client has the Blob address and begins its HTTPS request. At 00:09 the client starts a fresh lookup for the vault. Watch where the paths split. The purple branch changes at the resolver. The blue branch changes as the hub forwards traffic toward a different endpoint.
+
+The six steps omit recursive DNS internals, the CNAME chain and intermediate routing hops.
+
+## Run the same checks for both names
+
+Use the host that runs the failing workload. A laptop on another VPN profile or a VM inside the spoke may query a different DNS server. These Windows PowerShell commands use the machine's normal resolver and test TCP reachability. Replace the example names with your own.
+
+```powershell
+$names = @(
+    'files.blob.core.windows.net'
+    'ops-vault.vault.azure.net'
+)
+
+foreach ($name in $names) {
+    Resolve-DnsName -Name $name -Type A -DnsOnly |
+        Select-Object Name, Type, NameHost, IPAddress
+
+    Test-NetConnection -ComputerName $name -Port 443 |
+        Select-Object ComputerName, RemoteAddress, TcpTestSucceeded
+}
+```
+
+Record both the returned addresses and the address that the connection test selected. Keep multiple answers if you see them. A successful TCP test against a public address tells you very little about the private endpoint.
+
+Suppose the reporting job produces the following observations.
+
+| Test | Blob Storage | Key Vault |
+|---|---|---|
+| DNS answer | 10.4.1.4 | 10.4.1.5 |
+| Selected address | 10.4.1.4 | 10.4.1.5 |
+| TCP 443 | Succeeded | Timed out |
+
+The next useful comparison is between the two **blue** branches. Look for a route or filtering decision that distinguishes those destinations. A host route for the vault address can send it through a different appliance even when both endpoints share a subnet. Check the actual next hop, firewall decisions and return path. Compare the private endpoint connection states as well. The table narrows the search but can't identify the faulty device.
+
+## Change one observation
+
+Now suppose the vault name resolves to a public IP. Keep the Blob result unchanged. Which component would you inspect first?
+
+Start with the corporate DNS server's conditional forwarders. If permitted, compare its answer with a query sent directly to the Azure resolver's inbound IP from a host that can reach it.
+
+```powershell
+$inbound = Read-Host 'Azure DNS Private Resolver inbound IP'
+Resolve-DnsName -Name 'ops-vault.vault.azure.net' -Type A -DnsOnly -Server $inbound |
+    Select-Object Name, Type, NameHost, IPAddress
+```
+
+If the inbound endpoint returns the expected private IP while the corporate resolver gives a public one, investigate forwarding and caching on the corporate side. If the inbound endpoint also gives the wrong answer, inspect the hub VNet's zone link and the vault's A record. A timeout from this direct probe leaves another possibility open. The test host may lack permission or a route to query the inbound endpoint directly.
+
+A third outcome deserves its own branch. When the client connects and Key Vault returns HTTP 403, inspect the error body and request ID. Check for `ForbiddenByFirewall` before assuming the caller needs a new role. Microsoft's [Key Vault diagnostic guide](https://learn.microsoft.com/en-us/azure/key-vault/general/private-link-diagnostics) covers that distinction. A TCP handshake alone doesn't validate TLS, service policy or the caller's permissions.
+
+## Reproduce the Azure diagram in iso-topology
+
+The upper branch ends at a DNS zone. The lower branch passes through an endpoint. Mark the vault endpoint under investigation and check that the DNS lookup still ends at the same zone.
+
+Download the [editable project](/assets/cloud-traces/azure.isotopo.json) or inspect the [native SVG](/assets/cloud-traces/azure.svg). The project contains the diagram source and embedded icons. The figure adds a legend and numbered steps. The MP4 follows the exported connector paths.
+
+With the [iso-topology CLI](/getting-started/01-install) installed, run this in a fresh folder in a POSIX shell. It creates a second project with a single label change.
+
+```sh
+curl -fLO https://iso-topology.beauty/assets/cloud-traces/azure.isotopo.json
+sed 's/label: Vault PE/label: Vault test/' azure.isotopo.json > azure-test.isotopo.json
+isotopo review azure.isotopo.json azure-test.isotopo.json --json
+isotopo design --purpose explanation --width 1680 azure-test.isotopo.json rendered
+```
+
+The review should report one changed field, `label` on `spoke/pep2`, with **9 connections preserved and 9 routes unchanged**. Check `rendered/topology.svg` at reading size. The renderer flags clearance around complex shapes for visual inspection. These checks concern the diagram. Use the PowerShell results to assess connectivity.
+
+For a visual edit, run `isotopo studio azure-test.isotopo.json`. In [Studio](/guides/studio), change **Vault test** back to **Vault PE**, save and repeat the review against the original.
+
+For a handoff, leave the next engineer four facts per service. Record the hostname, expected endpoint IP, observed destination and first failed check. “Private Link is broken” rarely tells someone where to start. “The vault resolves to its expected private IP, and TCP 443 times out only for that address” does.
+
+The example adapts Microsoft's [hybrid DNS resolver architecture](https://learn.microsoft.com/en-us/azure/architecture/networking/architecture/azure-dns-private-resolver) and [Private Link hub-and-spoke guidance](https://learn.microsoft.com/en-us/azure/architecture/guide/networking/private-link-hub-spoke-network). The [DNS integration guide](https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-dns-integration) explains the forwarding requirements. Artwork comes from the [Azure architecture icon collection](https://learn.microsoft.com/en-us/azure/architecture/icons/).
+
+
+For an asynchronous request, [trace the queue in an Azure web app](/examples/azure-jobs).
+
 ---
 
 ## ClickHouse analytics architecture diagram
@@ -4189,6 +4314,130 @@ This is a smaller working version of the [draw.io sensor stream template](https:
 
 [中文](/zh/examples/gcp-sensors) · [Install iso-topology](/getting-started/01-install) · [Gallery](/gallery)
 
+To check what reaches the model, [trace a policy revision from AlloyDB to Gemini](/examples/google-cloud-rag-evaluation).
+
+---
+
+## The RAG answer was right. Did Gemini see the right document?
+Source: https://iso-topology.beauty/examples/google-cloud-rag-evaluation
+
+Trace a passage from Cloud Storage through AlloyDB to Gemini. Run a four-row SQL experiment to separate retrieval failures from prompt assembly and answer errors.
+
+A customer asks, “Can I return an item after 21 days?” Gemini says yes. The policy allows returns within 30 days. The test passes. Then you discover that the application sent Gemini an expired policy that allowed **45 days**.
+
+*This exercise uses synthetic policies and traces. An AI agent wrote the walkthrough and drew the architecture with iso-topology. The SQL was tested in SQLite.*
+
+The two policies agree on day 21. An answer-only test has no way to tell them apart. Asking about day 35 makes the difference visible, but even that won't tell you where the stale document entered the request. For that, follow one passage through the architecture.
+
+## Three jobs share the same data
+
+![Blue ingestion and green serving share an embedding model and AlloyDB. A separate yellow evaluation path reads reference cases and logged answers.](/assets/cloud-traces/google.png)
+
+*Figure 1. An adaptation of Google's [AlloyDB RAG reference architecture](https://docs.cloud.google.com/architecture/rag-capable-gen-ai-app-using-vertex-ai). AI-assisted illustration using [Google Cloud icons](https://cloud.google.com/icons).*
+
+The blue area runs when a document changes. The green area runs when a customer asks a question. The yellow area runs when someone wants to measure the system. Each has a different clock.
+
+AlloyDB sits between them. The indexer writes passages and vectors. The serving application searches those vectors. The evaluator reads a separate set of reference cases. The outer dashed line carries information from logged answers in BigQuery back to the evaluation job. A slow evaluation run can finish after the customer closes the chat.
+
+<video controls playsInline preload="none" width="100%" poster="/assets/cloud-traces/google.png" aria-label="Indexing, serving and evaluating a return policy">
+<source src="/assets/cloud-traces/google.mp4" type="video/mp4" />
+</video>
+
+[Watch the 25.5-second request trace](/assets/cloud-traces/google.mp4) · [Full-size diagram](/assets/cloud-traces/google.png) · [Edit in iso-topology](/assets/cloud-traces/google.isotopo.json)
+
+The animation follows a request with the current policy. At 00:06.5 the question arrives. Follow the green lines to the embedding model and back. At 00:09.5 the application sends a vector to AlloyDB. Follow the adjacent return path. The application now has text it can pass to Gemini. That return trip is where we need our first piece of evidence.
+
+## Blue · Which version made it into the index?
+
+Suppose a retailer replaces a 45-day policy with a 30-day policy. In this example the new terms apply to every test order. A real store might need the policy that applied on the purchase date.
+
+Cloud Storage publishes an object event to Pub/Sub. A Cloud Run function reads the document, splits it into passages, requests embeddings and stores the passages and vectors in AlloyDB. Keep the source object generation with each passage. A filename like `returns.pdf` stays the same across revisions.
+
+[Cloud Storage notifications](https://docs.cloud.google.com/storage/docs/pubsub-notifications) can arrive more than once. A retry can therefore reprocess a passage. One useful write key combines the bucket, object name, generation, chunking version, chunk index and embedding configuration. Enforce uniqueness for that key and make retries safe.
+
+That still leaves you with two valid sets of vectors. You need a separate rule for which set a query can search. For this exercise, keep an active revision per policy. Load and check the new revision before switching the pointer. A delayed retry for an old revision must never move that pointer backwards.
+
+For the checkout team, the first diagnostic question is quite specific. When the request ran, did the active revision point to the 30-day terms?
+
+## Green · What did the application actually send?
+
+The indexer and the serving application need compatible embeddings. Use the same model version, dimensionality and compatible settings for the two paths. Record the configuration so a later rollout can reproduce the search.
+
+Now consider a request with three retrieved candidates. The current policy is first. A retired policy is second. The third describes exchanges. A formatter removes duplicate titles and accidentally keeps the last passage titled “Returns.” The search found the current policy. The prompt contains the retired one.
+
+Keep a record at each boundary for your controlled test requests.
+
+| Boundary | Evidence for one request |
+|---|---|
+| Test fixture | Case ID, evaluation run, expected revision and answer |
+| Search result | Ranked passage IDs and their revisions |
+| Final model input | Passage IDs and revisions after filtering and truncation |
+| Response | Request ID, model version, normalized decision and citation IDs |
+
+The prompt list has to come from the final assembly step. Copying the search results into both fields would erase the bug. For an exact text check, compare the final passage content with the versioned fixture as well. An ID alone cannot reveal a truncated sentence.
+
+These records can be small. The worked example uses identifiers and yes/no decisions. Keep private document text and customer messages out of the exercise.
+
+## Yellow · Reproduce three failures with four rows
+
+In the diagram a second Pub/Sub event triggers the evaluator. It joins reference cases from AlloyDB with response records from BigQuery, then writes scores to a separate table. In this variant, each test run carries a request ID and a case ID. That prevents two runs of the same question from being confused.
+
+Here is a four-row version you can run locally in SQLite or in a BigQuery GoogleSQL query editor. Each test has exactly one relevant passage. A value of 1 means the customer can return the item. Revision 2 is the current policy.
+
+```sql
+WITH cases AS (
+  SELECT 'A' AS id, 21 AS days, 2 AS expected_rev,
+         1 AS search_rev, 1 AS prompt_rev, 1 AS answer
+  UNION ALL SELECT 'B', 35, 2, 2, 1, 1
+  UNION ALL SELECT 'C', 35, 2, 2, 2, 1
+  UNION ALL SELECT 'D', 35, 2, 2, 2, 0
+)
+SELECT id,
+  CASE WHEN search_rev = expected_rev THEN 1 ELSE 0 END AS search_ok,
+  CASE WHEN prompt_rev = expected_rev THEN 1 ELSE 0 END AS context_ok,
+  CASE WHEN answer = (CASE WHEN days <= 30 THEN 1 ELSE 0 END)
+       THEN 1 ELSE 0 END AS answer_ok
+FROM cases
+ORDER BY id;
+```
+
+| Case | Search | Context | Answer | Where to look next |
+|---|---:|---:|---:|---|
+| A | 0 | 0 | 1 | Check the active revision and search filter. |
+| B | 1 | 0 | 0 | Inspect deduplication and prompt assembly. |
+| C | 1 | 1 | 0 | Inspect the exact prompt, generation and decision parser. |
+| D | 1 | 1 | 1 | Keep this run as a passing control. |
+
+Cases A and D both pass the answer test. Only D passes all three checks. Cases B and C give the same wrong answer, but rebuilding the index would be a strange first response to either of them.
+
+The query intentionally scores a single revision at each boundary. In a larger evaluation, record ranked sets, check whether the relevant passage survives into the final context, and score whether the cited text supports the decision. These four rows are a debugging exercise. They give no estimate of a deployed model's accuracy.
+
+## Trace a prompt edit in iso-topology
+
+For case B, mark the component that builds the prompt. The passage arrives on `db → app` and leaves on `app → llm`. Record the revision on both sides of that step. Rebuilding the index would leave the faulty formatter in place.
+
+Download the [editable project](/assets/cloud-traces/google.isotopo.json) or inspect the [native SVG](/assets/cloud-traces/google.svg). The project contains the diagram source and embedded icons. The figure adds a legend and numbered steps. The MP4 follows the exported connector paths.
+
+With the [iso-topology CLI](/getting-started/01-install) installed, run this in a fresh folder in a POSIX shell. It creates a second project with a single label change.
+
+```sh
+curl -fLO https://iso-topology.beauty/assets/cloud-traces/google.isotopo.json
+sed 's/label: RAG app/label: Prompt v2/' google.isotopo.json > google-test.isotopo.json
+isotopo review google.isotopo.json google-test.isotopo.json --json
+isotopo design --purpose explanation --width 1680 google-test.isotopo.json rendered
+```
+
+The review should report one changed field, `label` on `serve/app`, with **18 connections preserved and 18 routes unchanged**. Check `rendered/topology.svg` at reading size. The renderer flags clearance around complex shapes for visual inspection. It also flags the app’s five outgoing connections. Use the SQL checks to assess the answer.
+
+For a visual edit, run `isotopo studio google-test.isotopo.json`. In [Studio](/guides/studio), change **Prompt v2** back to **RAG app**, save and repeat the review against the original.
+
+Then try to answer one question using last week's test records. **Could we prove which version of the return policy the model saw?**
+
+If the log contains only the customer's question and the final answer, add the final context IDs first. The next time a test passes for the wrong reason, you'll have somewhere to start.
+
+
+For a simpler system, [separate indexing from retrieval in two layers](/examples/rag-pipeline).
+
 ---
 
 ## Draw a home lab with cameras, MQTT and two VLANs
@@ -4275,6 +4524,8 @@ Look for one removed connection and four preserved ones. If a gateway disappeare
 The [draw.io network diagram guide](https://www.drawio.com/docs/diagram-types/network-diagrams/) covers physical and logical views. Here the isometric sites show ownership while the two line styles separate traffic by purpose. [Have an agent make the failure diagram](/guides/start-from-gallery#hybrid-tunnel).
 
 [中文](/zh/examples/hybrid-tunnel) · [Install iso-topology](/getting-started/01-install) · [Gallery](/gallery)
+
+If one private service works and another times out, [check the DNS answer and TCP destination separately](/examples/azure-private-link-dns).
 
 ---
 
@@ -4817,6 +5068,8 @@ isotopo render --projection top rag-two-paths.yaml ./out-rag-plan
 ```
 
 The maintained [JSON source](https://github.com/NexusFox88/iso-topology/blob/main/docs/assets/cases/rag-glass.json) generates the figure and downloadable YAML. The earlier [compact RAG sample](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/rag-pipeline/input.yaml) remains available. For a different visual treatment, explore the [bold service diagram](/examples/microservices) or [return to the Gallery](/gallery).
+
+To check what reaches the model, [trace a policy revision from AlloyDB to Gemini](/examples/google-cloud-rag-evaluation).
 
 ---
 

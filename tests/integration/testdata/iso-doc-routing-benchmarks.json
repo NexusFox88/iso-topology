@@ -1986,5 +1986,73 @@
       2,
       2
     ]
+  },
+  {
+    "source": "docs/assets/cloud-traces/azure.isotopo.json",
+    "before": [
+      0,
+      2,
+      0,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "max_bends": [
+      0,
+      2,
+      0,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ]
+  },
+  {
+    "source": "docs/assets/cloud-traces/google.isotopo.json",
+    "before": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      2,
+      0,
+      0,
+      0,
+      0,
+      3,
+      0,
+      1,
+      0,
+      3
+    ],
+    "max_bends": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      2,
+      0,
+      0,
+      0,
+      0,
+      3,
+      0,
+      1,
+      0,
+      3
+    ]
   }
 ]

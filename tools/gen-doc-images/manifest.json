@@ -957,6 +957,22 @@
       "png": [
         "docs/assets/eks/targets-remaining.png"
       ]
+    },
+    {
+      "source": "docs/assets/cloud-traces/azure.isotopo.json",
+      "design": true,
+      "width": 1680,
+      "purpose": "explanation",
+      "svg": "docs/assets/cloud-traces/azure.svg",
+      "png": []
+    },
+    {
+      "source": "docs/assets/cloud-traces/google.isotopo.json",
+      "design": true,
+      "width": 1680,
+      "purpose": "explanation",
+      "svg": "docs/assets/cloud-traces/google.svg",
+      "png": []
     }
   ],
   "excluded": {
@@ -1030,6 +1046,8 @@
     "eks/02-zone-a-down.png": "Editorial overlay on Studio exports. Verified by tools/gen-doc-images/editorial/eks/check.py.",
     "eks/03-distributed.png": "Editorial overlay on Studio exports. Verified by tools/gen-doc-images/editorial/eks/check.py.",
     "eks/04-zone-a-down.png": "Editorial overlay on Studio exports. Verified by tools/gen-doc-images/editorial/eks/check.py.",
-    "eks/comparison.png": "Editorial overlay on Studio exports. Verified by tools/gen-doc-images/editorial/eks/check.py."
+    "eks/comparison.png": "Editorial overlay on Studio exports. Verified by tools/gen-doc-images/editorial/eks/check.py.",
+    "cloud-traces/azure.png": "Numbered overlay on native routes. Rebuild with tools/gen-doc-images/editorial/cloud-traces/film.py.",
+    "cloud-traces/google.png": "Numbered overlay on native routes. Rebuild with tools/gen-doc-images/editorial/cloud-traces/film.py."
   }
 }

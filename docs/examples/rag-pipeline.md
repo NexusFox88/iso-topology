@@ -48,3 +48,5 @@ isotopo render --projection top rag-two-paths.yaml ./out-rag-plan
 ```
 
 The maintained [JSON source](https://github.com/NexusFox88/iso-topology/blob/main/docs/assets/cases/rag-glass.json) generates the figure and downloadable YAML. The earlier [compact RAG sample](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/rag-pipeline/input.yaml) remains available. For a different visual treatment, explore the [bold service diagram](/examples/microservices) or [return to the Gallery](/gallery).
+
+To check what reaches the model, [trace a policy revision from AlloyDB to Gemini](/examples/google-cloud-rag-evaluation).

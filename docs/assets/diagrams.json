@@ -1140,5 +1140,21 @@
       "docs/assets/eks/targets-remaining.svg": "6a0a210f6d0fa5be15bedf273d01d6cf4daf8ca21b328ba55b8c0a0a00f470a8"
     },
     "connectors": 9
+  },
+  {
+    "source": "docs/assets/cloud-traces/azure.isotopo.json",
+    "source_sha256": "bfec0ec7b853a9ff6fce39f6e451acc520d8b42a82f3a34d185099410e4a3ba7",
+    "files_sha256": {
+      "docs/assets/cloud-traces/azure.svg": "9bbe94cf74bf1cc10a5760139e6f81754e7a3d8877875874fae140742be149ce"
+    },
+    "connectors": 9
+  },
+  {
+    "source": "docs/assets/cloud-traces/google.isotopo.json",
+    "source_sha256": "8952832091458b3610b730a1522325e0e2ca9b4bf6e4c55008716e9704755168",
+    "files_sha256": {
+      "docs/assets/cloud-traces/google.svg": "3312607b33f83dd44b24ee3bb8c9b56dc7d0debd4df7ff57d9e1a2b011984819"
+    },
+    "connectors": 18
   }
 ]

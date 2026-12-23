@@ -40,3 +40,5 @@ Look for one removed connection and four preserved ones. If a gateway disappeare
 The [draw.io network diagram guide](https://www.drawio.com/docs/diagram-types/network-diagrams/) covers physical and logical views. Here the isometric sites show ownership while the two line styles separate traffic by purpose. [Have an agent make the failure diagram](/guides/start-from-gallery#hybrid-tunnel).
 
 [中文](/zh/examples/hybrid-tunnel) · [Install iso-topology](/getting-started/01-install) · [Gallery](/gallery)
+
+If one private service works and another times out, [check the DNS answer and TCP destination separately](/examples/azure-private-link-dns).

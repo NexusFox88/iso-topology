@@ -47,3 +47,5 @@ In [Studio](/guides/studio), right-click **Jobs** and choose **Duplicate**. Leav
 [Run this edit with an agent](/guides/start-from-gallery#azure-jobs) · [Copy a recovery region with one external link](/guides/cloud-services#copy-a-region)
 
 [中文](/zh/examples/azure-jobs) · [Install iso-topology](/getting-started/01-install) · [Gallery](/gallery)
+
+If one private service works and another times out, [check the DNS answer and TCP destination separately](/examples/azure-private-link-dns).
