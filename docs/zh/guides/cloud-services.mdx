@@ -117,6 +117,25 @@ isotopo cloud audit combined/project.isotopo.json
 
 内置目录用通用符号表示服务。每个下载项目都内嵌了用到的图标。想确认本机能用哪些服务，运行 `isotopo cloud search --provider azure@1`，也可以将包名换成 `aws@1`、`gcp@1`、`alibaba@1`、`oci@1`、`cloudflare@1` 或 `openstack@1`。
 
+### 给服务换上原厂图标
+
+从源码构建的版本支持直接导入已核验的原始 ZIP。运行 `isotopo cloud official` 查看支持的文件名、SHA-256、服务 ID 和安装状态。从 [AWS](https://aws.amazon.com/architecture/icons/)、[Azure](https://learn.microsoft.com/en-us/azure/architecture/icons/)、[Microsoft Entra](https://learn.microsoft.com/en-us/entra/architecture/architecture-icons) 或 [Google Cloud](https://cloud.google.com/icons) 获取素材并核对使用条件。Entra ID 单独下载。BigQuery 和 Cloud Storage 在 Google Cloud 的核心包里，Pub/Sub 和 Dataflow 用的是官方旧版包。
+
+在 Studio 的**云服务**中点**导入 ZIP**，选择原始压缩包。选中**仅显示已核验的原厂图标**，搜索 EC2，把结果拖到计算节点上。也可以用 CLI，下面假设你把原包命名为 `aws.zip`。
+
+```sh
+isotopo cloud check aws.zip
+isotopo cloud install aws.zip
+isotopo cloud search --official --provider aws ec2
+```
+
+把返回的 `ref` 用作节点的 `icon`。MCP 客户端用 `iso_capabilities` 查询 `{"section":"official"}`，再查 `{"section":"services","provider":"aws","official":true,"query":"ec2"}`。结果为空时先核对版本和安装状态。
+
+`face` 让图标跟随顶面投影，`upright` 保留正向比例。俯视图中两者均为正向。核验只确认文件来源，不能代替使用许可。AWS 和微软要求保留原图形状，按这些规范交付时请在 `canvas` 下设置 `iconMode: upright`。
+
+### 导入团队自己的图标
+
+
 要换成自己的图标，请准备允许嵌入的 SVG 或 PNG，填写实际来源和使用条款。以下示例假设素材由团队自行制作。
 
 ```sh
@@ -131,7 +150,7 @@ isotopo cloud search --provider team
 
 升级前运行 `isotopo cloud diff team-v1.zip team-v2.zip`，核对移除的 ID、替换的图案和使用条款变化。运行 `isotopo cloud audit zones.yaml`，即使缺少多个素材包，也能一次列出服务和引用它们的节点。对已保存的工程运行同一命令，若每项都是 `embedded: true` 且没有报错，换电脑时可以直接使用工程内的图标。
 
-在 Studio 打开**云服务 → 检查离线图标**，点**保存报告**，查看缺失的版本和受影响的节点。选择**导入素材包**，打开对应的 ZIP。核对版本、来源和许可，确认安装后 Studio 会重新预览，原 YAML 保持不变。
+在 Studio 打开**云服务 → 检查离线图标**，点**保存报告**，查看缺失的版本和受影响的节点。选择**导入 ZIP**，打开对应的 ZIP。核对版本、来源和许可，确认安装后 Studio 会重新预览，原 YAML 保持不变。
 
 ## 交给 Agent
 

@@ -5,6 +5,7 @@ import (
 	"math"
 	"strings"
 
+	"github.com/NexusFox88/iso-topology/internal/brand"
 	"github.com/NexusFox88/iso-topology/textmetrics"
 )
 
@@ -87,7 +88,7 @@ func RenderCompositeWithIcons(parts []CompositePart, mode string) (string, error
 		var full string
 		icon := ""
 		if ServiceIconOverlay(p.Shape, mode) && p.Opts.Icon != "" {
-			icon, p.Opts.Icon = p.Opts.Icon, ""
+			icon = p.Opts.Icon
 		}
 		if strings.EqualFold(strings.TrimSpace(p.Shape), "model") {
 			var err error
@@ -96,7 +97,11 @@ func RenderCompositeWithIcons(parts []CompositePart, mode string) (string, error
 				return "", fmt.Errorf("node %q appearance: %w", p.ID, err)
 			}
 		} else {
-			full = convert2DTo25D(p.Shape, p.Opts, fonts)
+			base := p.Opts
+			if icon != "" {
+				base.Icon = ""
+			}
+			full = convert2DTo25D(p.Shape, base, fonts)
 		}
 		inner, stdW, stdH := stripOuterSVG(full)
 		sx := p.OffWX*cos30 - p.OffWY*cos30
@@ -435,6 +440,13 @@ func ServiceIconBox(shape string, o ConvertOpts, mode string) (x, y, size float6
 	}
 	if mode == "floating" {
 		size *= .8
+	}
+	if i, ok := brand.Identify(o.Icon); ok && mode == "upright" {
+		if i.Size > 0 {
+			size = i.Size
+		} else if shape == "rectangle" {
+			size = math.Min(w, d) * .66
+		}
 	}
 	x, y = cx-size/2, cy-size/2
 	if mode == "floating" {

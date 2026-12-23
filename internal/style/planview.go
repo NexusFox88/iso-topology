@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"math"
 
+	"github.com/NexusFox88/iso-topology/internal/brand"
 	"github.com/NexusFox88/iso-topology/internal/geometry"
 	model "github.com/NexusFox88/iso-topology/internal/model"
 )
@@ -76,6 +77,12 @@ func PlanIcon(r geometry.PlanRect) (size, reserve float64) {
 		return 0, 0
 	}
 	size = math.Max(0, math.Min(r.W-16, r.D-12))
+	if i, ok := brand.Identify(r.ServiceIcon); ok && i.Size > 0 {
+		if r.Label == "" {
+			return i.Size, 0
+		}
+		return i.Size, i.Size + 6
+	}
 	if r.Label == "" {
 		return size * .8, 0
 	}

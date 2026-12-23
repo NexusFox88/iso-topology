@@ -456,6 +456,8 @@ svg g[data-part-id].selected-node{outline:1.5px solid var(--accent-deep);outline
 #services header button{width:auto;border:0}
 .service-filters{display:flex;gap:6px;margin-top:6px}
 #services .service-filters button{text-align:center}
+#services #official-only{width:auto;margin:0}
+#services label.service-filters{align-items:center;cursor:pointer;padding:4px 0}
 #services-hint,#services-status,#service-list small{color:var(--muted);font-size:11px;line-height:1.5}
 #services-hint,#services-status{margin:8px 0}
 #service-list button{display:grid;grid-template-columns:34px 1fr;column-gap:8px;align-items:center;border-width:1px 0 0;overflow-wrap:anywhere}

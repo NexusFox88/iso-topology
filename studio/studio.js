@@ -3066,7 +3066,7 @@ if(DESIGN_MODE)document.getElementById("design-purpose").value=layoutState?.purp
 // assets as part of the same revision as the node edit.
 (()=>{
  const by=id=>document.getElementById(id), panel=by('services'), toggle=by('services-toggle');
- const q=by('services-query'), provider=by('services-provider'), category=by('services-category');
+ const official=by('official-only'), q=by('services-query'), provider=by('services-provider'), category=by('services-category');
  const list=by('service-list'), status=by('services-status'), close=by('services-close');
  let generation=0, offset=0, timer, busy=false;
  const msg=(en,zh)=>UILANG==='zh'?zh:en;
@@ -3217,7 +3217,7 @@ if(DESIGN_MODE)document.getElementById("design-purpose").value=layoutState?.purp
        if(audit.open)await checkAssets();
      }
      if(![...provider.options].some(o=>o.value===meta.key))provider.add(new Option(meta.key,meta.key));
-     provider.value=meta.key;q.value=category.value='';offset=0;search();
+     official.checked=!!meta.official;provider.value=meta.key;q.value=category.value='';offset=0;search();
    }catch(err){failed(err);}
  };
  // Keep only the last immutable snapshot in this tab. Never persist a
@@ -3431,7 +3431,7 @@ if(DESIGN_MODE)document.getElementById("design-purpose").value=layoutState?.purp
  }
  async function search(){
    const version=++generation;
-   const params=new URLSearchParams({q:q.value.trim(),provider:provider.value.trim(),category:category.value.trim(),offset});
+   const params=new URLSearchParams({official:official.checked?'1':'0',q:q.value.trim(),provider:provider.value.trim(),category:category.value.trim(),offset});
    try{
      const res=await fetch('/api/services?'+params.toString());
      if(!res.ok)throw Error(await res.text());
@@ -3442,6 +3442,7 @@ if(DESIGN_MODE)document.getElementById("design-purpose").value=layoutState?.purp
      filterOptions(category,msg('All categories','全部分类'),data.categories);
      populatePresets(data.boundaries);
      status.textContent=data.total+msg(' services',' 个服务')+(data.warnings?.length?' · '+data.warnings.join(' · '):'');
+     if(official.checked&&!data.total&&!data.warnings?.length)status.textContent=msg('No verified matches. Import the original AWS, Azure, Entra or Google Cloud ZIP, or clear filters.','没有匹配的原厂图标。请导入 AWS、Azure、Entra 或 Google Cloud 原始 ZIP，或清空筛选。');
      by('services-prev').disabled=!offset;
      by('services-next').disabled=offset+data.matches.length>=data.total;
      for(const item of data.matches){
@@ -3450,7 +3451,7 @@ if(DESIGN_MODE)document.getElementById("design-purpose").value=layoutState?.purp
        if(item.icon)img.src=item.icon;
        img.alt='';img.draggable=false;
        name.textContent=item.name;
-       meta.textContent=(recent.includes(item.ref)?'✓ ':'')+item.ref.slice(8).split('/')[0]+' · '+item.category;
+       meta.textContent=item.official?msg('Verified','原厂已核验')+' · '+item.ref.slice(8).split('@')[0]:(recent.includes(item.ref)?'✓ ':'')+item.ref.slice(8).split('/')[0]+' · '+item.category;
        btn.title=item.ref+' · '+item.source+' · '+item.license;
        btn.append(img,name,meta);
        bind(btn,item.ref);
@@ -3475,7 +3476,8 @@ if(DESIGN_MODE)document.getElementById("design-purpose").value=layoutState?.purp
    saveAudit.textContent=msg('Save report','保存报告');
    if(audit.open)checkAssets();
    by('browse-templates').textContent=msg('Browse cloud templates →','浏览云架构模板 →');
-   by('import-pack').textContent=msg('Import pack','导入素材包');
+   by('official-label').textContent=msg('Verified vendor icons only','仅显示已核验的原厂图标');
+   by('import-pack').textContent=msg('Import ZIP','导入 ZIP');
    label.placeholder=msg('New group name (optional)','新分组名称（可选）');
    label.setAttribute('aria-label',label.placeholder);
    by('clear-component').setAttribute('aria-label',msg('Clear saved group','清除暂存分组'));
@@ -3489,7 +3491,7 @@ if(DESIGN_MODE)document.getElementById("design-purpose").value=layoutState?.purp
  }
  toggle.addEventListener('click',()=>show(panel.hidden));close.addEventListener('click',()=>show(false));
  panel.addEventListener('keydown',e=>{if(e.key==='Escape')show(false);e.stopPropagation();});
- for(const el of [q,provider,category])el.addEventListener('input',()=>{if(el===provider)category.value='';offset=0;generation++;clearTimeout(timer);timer=setTimeout(search,140);});
+ for(const el of [q,provider,category,official])el.addEventListener('input',()=>{if(el===official)provider.value=category.value='';if(el===provider)category.value='';offset=0;generation++;clearTimeout(timer);timer=setTimeout(search,140);});
  by('services-prev').onclick=()=>{offset=Math.max(0,offset-12);search();};
  by('services-next').onclick=()=>{offset+=12;search();};
  const target=by('viewport'),type='application/x-isotopo-service';

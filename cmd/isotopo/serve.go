@@ -171,7 +171,7 @@ func studioHandler(in string) (http.Handler, error) {
 	mux.HandleFunc("GET /api/services", func(w http.ResponseWriter, r *http.Request) {
 		q := r.URL.Query()
 		offset, _ := strconv.Atoi(q.Get("offset"))
-		result, err := provider.Search(provider.Query{Provider: q.Get("provider"), Query: q.Get("q"), Category: q.Get("category"), Offset: offset, Limit: 12}, true)
+		result, err := provider.Search(provider.Query{Official: q.Get("official") == "1", Provider: q.Get("provider"), Query: q.Get("q"), Category: q.Get("category"), Offset: offset, Limit: 12}, true)
 		if err != nil {
 			http.Error(w, err.Error(), 422)
 			return

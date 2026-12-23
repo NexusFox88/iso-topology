@@ -12,13 +12,18 @@ import (
 )
 
 func cloudCommand(args []string) error {
-	usage := fmt.Errorf("usage: isotopo cloud search [--provider NAME] [--category NAME] [query] | template [name] | index [flags] <source> <dest.zip> | diff <old> <new> | audit <file> | extract <file> <group> | insert --template NAME <target.yaml> | insert [--label NAME] <file> <component> | check|install <directory|pack.zip>")
+	usage := fmt.Errorf("usage: isotopo cloud official | search [--official] [--provider NAME] [--category NAME] [query] | template [name] | index [flags] <source> <dest.zip> | diff <old> <new> | audit <file> | extract <file> <group> | insert --template NAME <target.yaml> | insert [--label NAME] <file> <component> | check|install <directory|pack.zip>")
 	if len(args) < 1 {
 		return usage
 	}
 	encoder := json.NewEncoder(os.Stdout)
 	encoder.SetIndent("", "  ")
 	switch args[0] {
+	case "official":
+		if len(args) != 1 {
+			return usage
+		}
+		return encoder.Encode(provider.OfficialReleases())
 	case "audit":
 		if len(args) != 2 {
 			return usage
@@ -152,6 +157,7 @@ func cloudCommand(args []string) error {
 	case "search":
 		var q provider.Query
 		f := flag.NewFlagSet("cloud search", flag.ContinueOnError)
+		f.BoolVar(&q.Official, "official", false, "only verified artwork from installed vendor releases")
 		f.IntVar(&q.Limit, "limit", 20, "maximum returned services (1..100)")
 		f.IntVar(&q.Offset, "offset", 0, "skip matching services")
 		f.StringVar(&q.Provider, "provider", "", "namespace or namespace@version")

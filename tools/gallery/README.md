@@ -98,3 +98,30 @@ without resetting existing entries. Run
 `python3 -m unittest discover -s tools/gallery -p 'test_field_notes.py'`
 to compare reopened projects to the 960-wide source renders, check links in
 both projections and exercise the isolated Azure copy.
+
+### Local review with original vendor assets
+
+Use a current source build. Run `isotopo cloud official` and download the
+listed archives from their vendors. Check the usage terms and the listed
+SHA-256 for each ZIP, then use `isotopo cloud install <file.zip>` for each.
+Set `ISOTOPO_PACKS` to a private directory to isolate this review. The archive
+catalog tracks selected members and digests only. A new vendor release needs
+new checksums and a distinct version.
+
+```sh
+python3 tools/gallery/official.py tmp/official-review --cli ./isotopo
+ISOTOPO_OFFICIAL_REVIEW="$PWD/tmp/official-review" go test ./tools/gen-doc-images -run TestOfficialFieldNotes -count=1
+```
+
+The local variant maps specific part IDs to verified services. Proxies and
+Confluence run on EC2 in this example. The blob is a block blob. The home lab
+has no public cloud dependencies. Each saved project is reopened with an
+empty pack directory, and the checks compare source bytes, projection axes,
+connection endpoints and arrow visibility. Use the review PNGs for the
+repository fonts. These files are separate from tracked gallery assets.
+Face projection changes the displayed shapes. Check each vendor's rules and
+use upright presentation when the original proportions must be preserved.
+
+Run `ISOTOPO_VENDOR_CLI=./isotopo python3 tools/gallery/test_official.py`
+after installing the five archives to exercise every pinned service, including
+those outside the field notes.

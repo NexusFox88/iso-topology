@@ -35,7 +35,7 @@ func ResolveServices(doc *model.Document) error {
 			if _, _, err := provider.ParseReference(ref); err != nil {
 				return fmt.Errorf("part %q: %s: %w", id, ref, err)
 			}
-			if err := provider.ValidateEmbedded(raw); err != nil {
+			if err := provider.CheckArtwork(ref, raw); err != nil {
 				return fmt.Errorf("part %q: %s: %w", id, ref, err)
 			}
 		} else {

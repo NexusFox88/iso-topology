@@ -7,6 +7,7 @@ import (
 	"os"
 	"strings"
 
+	"github.com/NexusFox88/iso-topology/internal/brand"
 	"github.com/NexusFox88/iso-topology/internal/editing"
 	"github.com/NexusFox88/iso-topology/internal/input"
 	"github.com/NexusFox88/iso-topology/internal/layout"
@@ -43,7 +44,7 @@ func studioPack(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(map[string]any{"key": pack.Key(), "source": pack.Source, "license": pack.License, "count": len(pack.Services), "portable": pack.Portable})
+	json.NewEncoder(w).Encode(map[string]any{"official": brand.Find(pack.Key()) != nil, "key": pack.Key(), "source": pack.Source, "license": pack.License, "count": len(pack.Services), "portable": pack.Portable})
 }
 
 func studioComponent(w http.ResponseWriter, r *http.Request) {

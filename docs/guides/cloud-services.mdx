@@ -117,6 +117,25 @@ Open **Cloud services** in local Studio. Search for **queue** and check the prov
 
 The built-in catalog pairs service names with generic symbols. Each download embeds the symbols it uses. To see the available services, run `isotopo cloud search --provider azure@1`. Other built-in packs are `aws@1`, `gcp@1`, `alibaba@1`, `oci@1`, `cloudflare@1` and `openstack@1`.
 
+### Replace a service symbol with vendor artwork
+
+In a source build, run `isotopo cloud official` to see supported ZIP filenames, SHA-256 checksums, service IDs and installation status. Get the matching archive and review the terms from [AWS](https://aws.amazon.com/architecture/icons/), [Azure](https://learn.microsoft.com/en-us/azure/architecture/icons/), [Microsoft Entra](https://learn.microsoft.com/en-us/entra/architecture/architecture-icons) or [Google Cloud](https://cloud.google.com/icons). Entra ID has its own download. For Google Cloud use the core archive for BigQuery and Cloud Storage, and the legacy archive for Pub/Sub and Dataflow.
+
+In Studio, open **Cloud services → Import ZIP**, select the original archive and check **Verified vendor icons only**. Search for EC2 and drag the result onto a compute node. The equivalent CLI steps assume you saved the original archive as `aws.zip`.
+
+```sh
+isotopo cloud check aws.zip
+isotopo cloud install aws.zip
+isotopo cloud search --official --provider aws ec2
+```
+
+Use the returned `ref` as the node's `icon`. With MCP, call `iso_capabilities` with `{"section":"official"}`, then `{"section":"services","provider":"aws","official":true,"query":"ec2"}`. If no result appears, check the release and installation status.
+
+`face` projects icons onto the tile. `upright` preserves their front-facing proportions. Both keep the original proportions in top view. Verification identifies the source file only. For AWS and Microsoft diagrams that require unaltered artwork, set `iconMode: upright` under `canvas` and follow the vendor's usage rules.
+
+### Import team artwork
+
+
 To use your own artwork, collect only SVGs or PNGs you can embed. Record the actual source and terms. The example assumes your team owns these files.
 
 ```sh
@@ -131,7 +150,7 @@ Check the index's skipped-file list. Copy the returned `ref` into a part's `icon
 
 Before changing a pack, run `isotopo cloud diff team-v1.zip team-v2.zip` to see removed IDs, changed artwork and changes to usage terms. Run `isotopo cloud audit zones.yaml` to list the services and their owners even when several packs are missing. A saved project with `embedded: true` for each reference can resolve those icons without installing the packs.
 
-In Studio, open **Cloud services → Check offline icons**. Save the report to see which services need a pack and which nodes use them. Choose **Import pack** and select the matching ZIP. Check the version, source and license before installing. Studio retries the preview without rewriting your YAML.
+In Studio, open **Cloud services → Check offline icons**. Save the report to see which services need a pack and which nodes use them. Choose **Import ZIP** and select the matching ZIP. Check the version, source and license before installing. Studio retries the preview without rewriting your YAML.
 
 ## Ask an agent
 

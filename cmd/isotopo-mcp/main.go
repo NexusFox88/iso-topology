@@ -182,9 +182,10 @@ func toolList() []map[string]any {
 			"description": "Discover the DSL before authoring. Start with section=quickstart for a complete valid YAML example and a bounded validate/render workflow. section=full (the default) returns the large inventory of shapes, style keys and icons; request it only when you need more vocabulary.",
 			"inputSchema": map[string]any{"type": "object", "properties": map[string]any{
 				"template": map[string]any{"type": "string", "description": "With section=templates, omit to list or pass a listed name to get editable YAML."},
+				"official": map[string]any{"type": "boolean", "description": "For services, only return verified installed vendor artwork. Use section=official for supported ZIPs and installation status. Do not substitute generic icons if the user requested official ones."},
 				"query":    map[string]any{"type": "string", "description": "For section=services, match a service, abbreviation or alias. Use returned cloud:// references in icon fields."},
 				"provider": map[string]any{"type": "string"}, "category": map[string]any{"type": "string"}, "offset": map[string]any{"type": "integer", "minimum": 0}, "limit": map[string]any{"type": "integer", "minimum": 1, "maximum": 100},
-				"section": map[string]any{"type": "string", "enum": []string{"quickstart", "full", "services", "templates"}, "description": "Use quickstart for first use; omitted or full preserves the complete inventory."},
+				"section": map[string]any{"type": "string", "enum": []string{"quickstart", "full", "services", "official", "templates"}, "description": "Use quickstart for first use; omitted or full preserves the complete inventory."},
 			}},
 		},
 		{
@@ -278,6 +279,10 @@ func callTool(name string, args json.RawMessage) (text string, isError bool) {
 			}
 			return src, false
 		}
+		if a.Section == "official" {
+			data, _ := json.Marshal(provider.OfficialReleases())
+			return string(data), false
+		}
 		if a.Section == "services" {
 			var q provider.Query
 			if err := json.Unmarshal(args, &q); err != nil {
@@ -297,7 +302,7 @@ func callTool(name string, args json.RawMessage) (text string, isError bool) {
 			return quickstartCapabilities(), false
 		}
 		if a.Section != "" && a.Section != "full" {
-			return "capabilities: section must be quickstart, full, services or templates", true
+			return "capabilities: section must be quickstart, full, services, official or templates", true
 		}
 		enc, err := json.MarshalIndent(isotopo.CapabilityReport(), "", "  ")
 		if err != nil {

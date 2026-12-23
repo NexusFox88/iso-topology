@@ -1,0 +1,361 @@
+[
+  {
+    "namespace": "aws",
+    "version": "official-20260731",
+    "source": "https://aws.amazon.com/architecture/icons/",
+    "archive": "d2d166c453526471749d520e0db022c459abef759d2946cf2dd1d1c992dc6526",
+    "filename": "Icon-package_07312026.5846e92413caa21490223536cc97f1269e44fa92.zip",
+    "icons": [
+      {
+        "id": "alb",
+        "file": "Resource-Icons_07312026/Res_Networking-Content-Delivery/Res_Elastic-Load-Balancing_Application-Load-Balancer_48.svg",
+        "sha256": "27bea44fffd83cc42ce68411e659761a114d41d6b89efc556afef969f96414aa",
+        "size": 48,
+        "bytes": 2937
+      },
+      {
+        "id": "ec2",
+        "file": "Architecture-Service-Icons_07312026/Arch_Compute/48/Arch_Amazon-EC2_48.svg",
+        "sha256": "099dff32b3f795f3fa8ed97f0466708502a7fd6500136679899a0cec5a5a2473",
+        "size": 64,
+        "bytes": 1749
+      },
+      {
+        "id": "rds",
+        "file": "Architecture-Service-Icons_07312026/Arch_Databases/48/Arch_Amazon-RDS_48.svg",
+        "sha256": "5ef651fae418df2ceade6bf9cbf779d8c8f2ec35c6ff47b23934b10722b6790e",
+        "size": 64,
+        "bytes": 2596
+      },
+      {
+        "id": "sqs",
+        "file": "Architecture-Service-Icons_07312026/Arch_Application-Integration/48/Arch_Amazon-Simple-Queue-Service_48.svg",
+        "sha256": "5b3f5beb065cd76e4a6ac65a24437aee2bd51000f6b749bce69bbaba45d73b75",
+        "size": 64,
+        "bytes": 5877
+      },
+      {
+        "id": "lambda",
+        "file": "Architecture-Service-Icons_07312026/Arch_Compute/48/Arch_AWS-Lambda_48.svg",
+        "sha256": "4a376abd2d67f8916791458810f3640b12fcfa71079154e0aed0974b92e58cdb",
+        "size": 64,
+        "bytes": 1814
+      },
+      {
+        "id": "s3",
+        "file": "Architecture-Service-Icons_07312026/Arch_Storage/48/Arch_Amazon-Simple-Storage-Service_48.svg",
+        "sha256": "bb0df5b7ca52da7323888ed588baefa1c68a23b5776f325bc8ec29825c185a31",
+        "size": 64,
+        "bytes": 1939
+      },
+      {
+        "id": "organizations",
+        "file": "Architecture-Service-Icons_07312026/Arch_Management-Tools/48/Arch_AWS-Organizations_48.svg",
+        "sha256": "f049a5f29536f8fcfcacd19baa197b6af175ff235ebf7451726b469c088629c9",
+        "size": 64,
+        "bytes": 2565
+      },
+      {
+        "id": "cloudwatch",
+        "file": "Architecture-Service-Icons_07312026/Arch_Management-Tools/48/Arch_Amazon-CloudWatch_48.svg",
+        "sha256": "9920f2db47fed7e2437c329e8b231edcb0f55db82f02413afa3f2d546c30d552",
+        "size": 64,
+        "bytes": 3711
+      },
+      {
+        "id": "iam",
+        "file": "Architecture-Service-Icons_07312026/Arch_Security-Identity/48/Arch_AWS-Identity-and-Access-Management_48.svg",
+        "sha256": "81954dcfb86d5f410f7084345e459cd5c7ca1d76032d34f771ad379c94e062b6",
+        "size": 64,
+        "bytes": 2148
+      },
+      {
+        "id": "apigw",
+        "file": "Architecture-Service-Icons_07312026/Arch_Networking-Content-Delivery/48/Arch_Amazon-API-Gateway_48.svg",
+        "sha256": "08f0cb8f93f8d390425d3925054004c17422cabb7eee14edbabe238e678278af",
+        "size": 64,
+        "bytes": 1764
+      },
+      {
+        "id": "ecs",
+        "file": "Architecture-Service-Icons_07312026/Arch_Containers/48/Arch_Amazon-Elastic-Container-Service_48.svg",
+        "sha256": "7f8b2883cd6171a42bdcafab2d20d17c3cf886d306c62846c6c555ad26463b04",
+        "size": 64,
+        "bytes": 2403
+      },
+      {
+        "id": "elb",
+        "file": "Architecture-Service-Icons_07312026/Arch_Networking-Content-Delivery/48/Arch_Elastic-Load-Balancing_48.svg",
+        "sha256": "8eca01663c238c8685ce5b397d2b0ef49c00ca963023ba7ee80866ed5a620b74",
+        "size": 64,
+        "name": "Elastic Load Balancing",
+        "category": "network",
+        "bytes": 1841
+      },
+      {
+        "id": "igw",
+        "file": "Resource-Icons_07312026/Res_Networking-Content-Delivery/Res_Amazon-VPC_Internet-Gateway_48.svg",
+        "sha256": "d31cd837a33508372a7d43a556daa0138b6e2004c94a76e2f7f8b977409659aa",
+        "size": 48,
+        "name": "Internet Gateway",
+        "category": "network",
+        "bytes": 2067
+      },
+      {
+        "id": "eip",
+        "file": "Resource-Icons_07312026/Res_Compute/Res_Amazon-EC2_Elastic-IP-Address_48.svg",
+        "sha256": "5e98002a762dd75a349e96e540ab725f26d1b0ab2267b8eb94e7aee9a984a78f",
+        "size": 48,
+        "name": "Elastic IP Address",
+        "category": "network",
+        "bytes": 1080
+      },
+      {
+        "id": "dynamodb",
+        "file": "Architecture-Service-Icons_07312026/Arch_Databases/48/Arch_Amazon-DynamoDB_48.svg",
+        "sha256": "c336f941abcb25012c6e36fd884123a868d0727cf916d6f2348b0fb0a053f2f0",
+        "size": 64,
+        "name": "Amazon DynamoDB",
+        "category": "database",
+        "bytes": 5419
+      },
+      {
+        "id": "vpc",
+        "file": "Architecture-Service-Icons_07312026/Arch_Networking-Content-Delivery/48/Arch_Amazon-Virtual-Private-Cloud_48.svg",
+        "sha256": "7b842e6a64b2238b159d2470e9dc2389f0d1d373a2236abe20aed971b1f69ded",
+        "size": 64,
+        "name": "Amazon VPC",
+        "category": "network",
+        "bytes": 3329
+      }
+    ]
+  },
+  {
+    "namespace": "azure",
+    "version": "official-v25",
+    "source": "https://learn.microsoft.com/en-us/azure/architecture/icons/",
+    "archive": "f293d99252b3638557dd08ccbff9f2529083473d39b373fb2af29a7200351339",
+    "filename": "Azure_Public_Service_Icons_V25.zip",
+    "icons": [
+      {
+        "id": "front-door",
+        "file": "Azure_Public_Service_Icons/Icons/networking/10073-icon-service-Front-Door-and-CDN-Profiles.svg",
+        "sha256": "b2e9c9a8b091a0694532257354dea94bb8c65b33876826e44dbc9b2aae01cf17",
+        "bytes": 942
+      },
+      {
+        "id": "web-app",
+        "file": "Azure_Public_Service_Icons/Icons/app services/10035-icon-service-App-Services.svg",
+        "sha256": "529d83fc80637a96b6d27f6cfac7536e1c5f9b1b67f58aef4e2e3d6f47fd4925",
+        "bytes": 3078
+      },
+      {
+        "id": "storage-queue",
+        "file": "Azure_Public_Service_Icons/Icons/general/10840-icon-service-Storage-Queue.svg",
+        "sha256": "1f37dad74544fe1e4d5f10d40a11e71b8026d5b11993539f9f19416224097a08",
+        "bytes": 1024
+      },
+      {
+        "id": "functions",
+        "file": "Azure_Public_Service_Icons/Icons/compute/10029-icon-service-Function-Apps.svg",
+        "sha256": "1a6c9c108d5f63f7b78bc6fbc464059acd2eaa8c1d111e9bcd28a8b2cdf470b9",
+        "bytes": 1747
+      },
+      {
+        "id": "sql",
+        "file": "Azure_Public_Service_Icons/Icons/databases/10130-icon-service-SQL-Database.svg",
+        "sha256": "a26124a2b188ccf910520c935c726f7364e0f5935d7a4319ebcab9c80a40e475",
+        "bytes": 2420
+      },
+      {
+        "id": "cosmos",
+        "file": "Azure_Public_Service_Icons/Icons/databases/10121-icon-service-Azure-Cosmos-DB.svg",
+        "sha256": "b6f1f2afac15762d1de44366d34984c5a3e6e58f94d9e81407ac01565212e8e3",
+        "bytes": 2599
+      },
+      {
+        "id": "monitor",
+        "file": "Azure_Public_Service_Icons/Icons/management + governance/00001-icon-service-Monitor.svg",
+        "sha256": "1396f59a7d8fd7505a423842b987c9b343a092263d1ab5c7b0d94d58d8b17448",
+        "bytes": 1934
+      },
+      {
+        "id": "logs",
+        "file": "Azure_Public_Service_Icons/Icons/analytics/00009-icon-service-Log-Analytics-Workspaces.svg",
+        "sha256": "7a244a8d7260e84be5c904185db7b04994fe6ed345e2b224163bc5f7e3d97ce0",
+        "bytes": 1295
+      },
+      {
+        "id": "firewall",
+        "file": "Azure_Public_Service_Icons/Icons/networking/10084-icon-service-Firewalls.svg",
+        "sha256": "154c416cc15b95b7c6c1ab61a5ecb33f14845197b7d163bd9dc6f1968c14be1e",
+        "bytes": 1474
+      },
+      {
+        "id": "vpn",
+        "file": "Azure_Public_Service_Icons/Icons/networking/10063-icon-service-Virtual-Network-Gateways.svg",
+        "sha256": "5ed14416dafff4e946fae5b68b9c86e8c9a9bbaa37ab94324a5d94c5cfbcb106",
+        "bytes": 2078
+      },
+      {
+        "id": "traffic",
+        "file": "Azure_Public_Service_Icons/Icons/networking/10065-icon-service-Traffic-Manager-Profiles.svg",
+        "sha256": "b4305970b3d623a9a7bd59d77df41cd9f6821128e2f95a2fb8d13f64c8ebe071",
+        "bytes": 1692
+      },
+      {
+        "id": "redis",
+        "file": "Azure_Public_Service_Icons/Icons/databases/03675-icon-service-Azure-Managed-Redis.svg",
+        "sha256": "fa4b65d5946115084be1e842ecb934ab7f01b3019a450d19640ea3c3eaf9bab0",
+        "bytes": 2612
+      },
+      {
+        "id": "dns",
+        "file": "Azure_Public_Service_Icons/Icons/networking/10064-icon-service-DNS-Zones.svg",
+        "sha256": "e6aaa1380e974af7d0aba1bb8380ecfab3f95182a595a28692aa3f963bcf9fac",
+        "name": "Azure DNS",
+        "category": "network",
+        "bytes": 2495
+      },
+      {
+        "id": "resolver",
+        "file": "Azure_Public_Service_Icons/Icons/networking/02882-icon-service-DNS-Private-Resolver.svg",
+        "sha256": "990d109df8bac6312c886afdf0b521145baa88df78701afca51d7c8f8eaba9ce",
+        "name": "Azure DNS Private Resolver",
+        "category": "network",
+        "bytes": 3933
+      },
+      {
+        "id": "blob",
+        "file": "Azure_Public_Service_Icons/Icons/general/10780-icon-service-Blob-Block.svg",
+        "sha256": "649cdb593d0c7f56a227e4c28df40a3e5c489e303867d32502af2ee4b4865ea3",
+        "name": "Block Blob",
+        "category": "storage",
+        "bytes": 1073
+      },
+      {
+        "id": "search",
+        "file": "Azure_Public_Service_Icons/Icons/ai + machine learning/10044-icon-service-Cognitive-Search.svg",
+        "sha256": "f7af1213ce089236593835cb5564d6d3f01358cba6488fe562aa8bbc8adc3b38",
+        "name": "Azure AI Search",
+        "category": "analytics",
+        "bytes": 1146
+      }
+    ]
+  },
+  {
+    "namespace": "azure",
+    "version": "official-entra-202310",
+    "source": "https://learn.microsoft.com/en-us/entra/architecture/architecture-icons",
+    "archive": "4e07536706a2d092e6524e5417e2c861333fdbdb41c36f78d44dfa07ccc5eedc",
+    "filename": "Microsoft%20Entra%20architecture%20icons%20-%20Oct%202023.zip",
+    "icons": [
+      {
+        "id": "entra-id",
+        "file": "Microsoft Entra architecture icons - Oct 2023/Microsoft Entra color icons SVG/Microsoft Entra ID color icon.svg",
+        "sha256": "efd9f54562bfb78bf3c77aecdd5fc31b61fce8a1cec78c4370b41fc470e54eda",
+        "name": "Microsoft Entra ID",
+        "category": "identity",
+        "bytes": 1301
+      }
+    ]
+  },
+  {
+    "namespace": "gcp",
+    "version": "official-core-6531a10f",
+    "source": "https://cloud.google.com/icons",
+    "archive": "6531a10f58bc599c24d9a455d81dd757c1a03c3c43da9cddf639b859c1c1eece",
+    "filename": "core-products-icons.zip",
+    "icons": [
+      {
+        "id": "gke",
+        "file": "Unique Icons/GKE/PNG/GKE-512-color.png",
+        "sha256": "0635c5917fe15f34c6212b1fae0fdf7a32e2410640d6a38b9c1abf562ccb9747",
+        "bytes": 12265
+      },
+      {
+        "id": "run",
+        "file": "Unique Icons/Cloud Run/PNG/CloudRun-512-color-rgb.png",
+        "sha256": "9b2dc1f56b1b60cdf013a67cf9a6e0276d8e1b0c5d45691591b76ff5a2ef5ead",
+        "bytes": 9225
+      },
+      {
+        "id": "bigquery",
+        "file": "Unique Icons/BigQuery/PNG/BigQuery-512-color.png",
+        "sha256": "3c8e74ebbca6314d4ba786450414f9a1e695fe7a0baa9588ea95040d6ed9ddfa",
+        "bytes": 13450
+      },
+      {
+        "id": "storage",
+        "file": "Unique Icons/Cloud Storage/PNG/Cloud_Storage-512-color.png",
+        "sha256": "c93e9108ffcca2685686bf144b32c1fe4fe237f27448516decf12980745c34b8",
+        "bytes": 7203
+      },
+      {
+        "id": "sql",
+        "file": "Unique Icons/Cloud SQL/PNG/CloudSQL-512-color.png",
+        "sha256": "a917d0d46ea9c12ed0df75efee501fbbfbeb70017a3c8d723b2ce6c44fa80e3d",
+        "bytes": 14944
+      },
+      {
+        "id": "compute",
+        "file": "Unique Icons/Compute Engine/PNG/ComputeEngine-512-color.png",
+        "sha256": "488da11fc15e34bef89eb1e8d81fdb00b12b86d3b21f2a178a07814baa9b8344",
+        "name": "Compute Engine",
+        "category": "compute",
+        "bytes": 6638
+      },
+      {
+        "id": "spanner",
+        "file": "Unique Icons/Cloud Spanner/PNG/CloudSpanner-512-color.png",
+        "sha256": "a82283c24b86f102e75e3faf63665c2c424263c41cd60325718a2523961fe9e4",
+        "name": "Cloud Spanner",
+        "category": "database",
+        "bytes": 9766
+      },
+      {
+        "id": "vertex",
+        "file": "Unique Icons/Vertex AI/PNG/VertexAI-512-color.png",
+        "sha256": "5a07416695e22b326514c35761050d20323d6b66e8bf715d09b7cd54ad736fa2",
+        "name": "Vertex AI",
+        "category": "ai",
+        "bytes": 8741
+      },
+      {
+        "id": "looker",
+        "file": "Unique Icons/Looker/PNG/Looker-512-color.png",
+        "sha256": "e2385d9ae81298dec1ed2c088ffeea4c3de6cb95ad399d5a99122ac9eab5fe3d",
+        "name": "Looker",
+        "category": "analytics",
+        "bytes": 29664
+      }
+    ]
+  },
+  {
+    "namespace": "gcp",
+    "version": "official-legacy-a6d9d792",
+    "source": "https://cloud.google.com/icons",
+    "archive": "a6d9d7921758042538b462f03cf64614c2cebd96743b3ed63580a769fc7de3e9",
+    "filename": "google-cloud-legacy-icons.zip",
+    "icons": [
+      {
+        "id": "pubsub",
+        "file": "pubsub/pubsub.png",
+        "sha256": "d9e89e95714c3ac17be1896b9b047195eb024f9601f8fbc13f0eb33c026539b2",
+        "bytes": 12260
+      },
+      {
+        "id": "dataflow",
+        "file": "dataflow/dataflow.png",
+        "sha256": "02e4da2d1e92b6165b7c29b1f3f2f08817264ca9b18be1a8ea65c09e8c6ad040",
+        "bytes": 18190
+      },
+      {
+        "id": "lb",
+        "file": "cloud_load_balancing/cloud_load_balancing.png",
+        "sha256": "a8b2b327a53abe8f47c12e35d6d99c074b56b8c3c63883c83f19d3328fe674aa",
+        "bytes": 1243
+      }
+    ]
+  }
+]

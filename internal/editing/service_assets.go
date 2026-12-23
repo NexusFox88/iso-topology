@@ -149,7 +149,7 @@ func AuditServices(src []byte) ([]ServiceStatus, error) {
 			r.Recovery = "Run isotopo cloud search and copy a versioned ref into icon."
 		} else if doc.Canvas != nil && doc.Canvas.ServiceAssets[ref] != "" {
 			r.Embedded = true
-			if e := provider.ValidateEmbedded(doc.Canvas.ServiceAssets[ref]); e != nil {
+			if e := provider.CheckArtwork(ref, doc.Canvas.ServiceAssets[ref]); e != nil {
 				r.Problem = e.Error()
 				r.Recovery = "Restore this serviceAssets entry from a known good project."
 			}

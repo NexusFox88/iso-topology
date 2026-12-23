@@ -87,7 +87,8 @@ func usage() {
   isotopo setup <client> [--print] [--config PATH]
   isotopo setup --list
   isotopo cloud template [name]
-  isotopo cloud search [--provider NAME] [--category NAME] [query]
+  isotopo cloud official
+  isotopo cloud search [--official] [--provider NAME] [--category NAME] [query]
   isotopo cloud index --provider NAME --version VERSION --source ORIGIN --license TERMS [--portable] <directory|icons.zip> <new.zip>
   isotopo cloud check|install <directory|pack.zip>
   isotopo doctor

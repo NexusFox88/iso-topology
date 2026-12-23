@@ -14,6 +14,7 @@ import (
 	"strings"
 	"sync"
 
+	"github.com/NexusFox88/iso-topology/internal/brand"
 	"github.com/NexusFox88/iso-topology/iso25d"
 )
 
@@ -114,6 +115,9 @@ func cached(dir, name string) (Pack, error) {
 	if e = json.Unmarshal(raw, &p); e != nil || p.Key()+".json" != name || !key.MatchString(p.Namespace) || !key.MatchString(p.Version) {
 		return Pack{}, fmt.Errorf("invalid cached pack %s", name)
 	}
+	if err := verifyOfficialCache(p); err != nil {
+		return Pack{}, err
+	}
 	for _, s := range p.Services {
 		data := []byte(s.Icon)
 		if !strings.HasPrefix(s.Icon, "iso://") || !iso25d.KnownIsoIconURI(s.Icon) {
@@ -134,19 +138,28 @@ func cached(dir, name string) (Pack, error) {
 }
 
 type Match struct {
-	Ref      string   `json:"ref"`
-	Name     string   `json:"name"`
-	Category string   `json:"category"`
-	Aliases  []string `json:"aliases,omitempty"`
-	Source   string   `json:"source"`
-	License  string   `json:"license"`
-	Portable bool     `json:"portable"`
-	SHA256   string   `json:"sha256"`
-	Icon     string   `json:"icon,omitempty"`
+	Official   bool     `json:"official,omitempty"`
+	IconModes  []string `json:"icon_modes,omitempty"`
+	NativeSize float64  `json:"native_size,omitempty"`
+	Ref        string   `json:"ref"`
+	Name       string   `json:"name"`
+	Category   string   `json:"category"`
+	Aliases    []string `json:"aliases,omitempty"`
+	Source     string   `json:"source"`
+	License    string   `json:"license"`
+	Portable   bool     `json:"portable"`
+	SHA256     string   `json:"sha256"`
+	Icon       string   `json:"icon,omitempty"`
 }
 
 func match(p Pack, s Service, preview bool) Match {
 	m := Match{Ref: "cloud://" + p.Key() + "/" + s.ID, Name: s.Name, Category: s.Category, Aliases: s.Aliases, Source: p.Source, License: p.License, Portable: p.Portable, SHA256: s.SHA256}
+	if brand.Find(p.Key()) != nil {
+		m.Official = true
+		m.IconModes = []string{"face", "upright", "floating"}
+		i, _ := brand.Identify(s.Icon)
+		m.NativeSize = i.Size
+	}
 	if preview && p.Portable {
 		m.Icon = iso25d.ResolveBrandIcon(s.Icon)
 	}
@@ -154,6 +167,7 @@ func match(p Pack, s Service, preview bool) Match {
 }
 
 type Query struct {
+	Official bool   `json:"official,omitempty"`
 	Provider string `json:"provider"`
 	Category string `json:"category"`
 	Query    string `json:"query"`
@@ -180,6 +194,9 @@ func Search(q Query, preview bool) (Results, error) {
 	q.Query = strings.ToLower(strings.TrimSpace(q.Query))
 	icons := map[string]string{}
 	visit := func(p Pack) {
+		if q.Official && brand.Find(p.Key()) == nil {
+			return
+		}
 		if preview {
 			r.Providers = append(r.Providers, p.Key())
 		}

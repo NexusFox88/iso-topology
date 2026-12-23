@@ -17,6 +17,7 @@ import (
 	"regexp"
 	"strings"
 
+	"github.com/NexusFox88/iso-topology/internal/brand"
 	"github.com/NexusFox88/iso-topology/iso25d"
 	"gopkg.in/yaml.v3"
 )
@@ -48,6 +49,9 @@ func digest(b []byte) string { sum := sha256.Sum256(b); return hex.EncodeToStrin
 
 func Load(location string) (Pack, error) {
 	if strings.HasSuffix(location, ".zip") {
+		if p, ok, err := officialArchive(location); ok || err != nil {
+			return p, err
+		}
 		z, e := zip.OpenReader(location)
 		if e != nil {
 			return Pack{}, e
@@ -113,6 +117,9 @@ func readPack(fsys fs.FS) (Pack, error) {
 	}
 	if !key.MatchString(p.Namespace) || !key.MatchString(p.Version) || strings.TrimSpace(p.License) == "" || strings.TrimSpace(p.Source) == "" || len(p.Services) < 1 || len(p.Services) > 4096 {
 		return Pack{}, fmt.Errorf("expected namespace, version, source, license and 1–4096 services")
+	}
+	if brand.Find(p.Key()) != nil {
+		return Pack{}, fmt.Errorf("reserved vendor pack %s: use the unmodified official ZIP", p.Key())
 	}
 	seen := map[string]bool{}
 	total := len(raw)
