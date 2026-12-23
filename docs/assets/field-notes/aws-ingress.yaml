@@ -1,0 +1,133 @@
+canvas: {iconMode: face, background: '#FFFFFF', padding: 30}
+theme:
+  text: {family: Source Sans Pro, size: 23, color: '#232F3E'}
+nodes:
+  scene:
+    shape: composite
+    parts:
+    - id: users
+      label: Readers
+      icon: iso://glyph/user/232F3E
+      shape: rectangle
+      geom: {w: 168, d: 144, h: 20}
+      offset: {wx: -565, wy: 252, wz: 30}
+      style:
+        palette: {top: '#FFFFFF', left: '#BCC5CE', right: '#EBEFF3'}
+        stroke: {color: '#232F3E', width: 2.3}
+        text: {orient: screen, color: '#232F3E', weight: '400', size: 29, boxBg: '#FFFFFF'}
+    - id: gateway
+      label: Internet GW
+      icon: iso://glyph/globe/232F3E
+      shape: rectangle
+      geom: {w: 168, d: 144, h: 20}
+      offset: {wx: -290, wy: 252, wz: 30}
+      style:
+        palette: {top: '#FFFFFF', left: '#BCC5CE', right: '#EBEFF3'}
+        stroke: {color: '#232F3E', width: 2.3}
+        text: {orient: screen, color: '#232F3E', weight: '400', size: 29, boxBg: '#FFFFFF'}
+    - id: dmz_a
+      label: AZ A / Public
+      shape: group
+      geom: {h: 14}
+      offset: {wx: 0, wy: 0}
+      style:
+        palette: {top: '#E9F3E6', left: '#D1E5CB', right: '#E0EEDB'}
+        stroke: {color: '#248814', width: 2.3}
+        text: {color: '#248814', size: 29, weight: '400'}
+      parts:
+      - id: ip_a
+        label: Elastic IP A
+        icon: iso://glyph/stream/248814
+        shape: rectangle
+        geom: {w: 168, d: 144, h: 20}
+        offset: {wx: 50, wy: 72, wz: 16}
+        style:
+          palette: {top: '#FFFFFF', left: '#C5E1C0', right: '#E9F3E6'}
+          stroke: {color: '#248814', width: 2.3}
+          text: {orient: screen, color: '#248814', weight: '400', size: 29, boxBg: '#FFFFFF'}
+      - id: proxy_a
+        label: Proxy A
+        icon: iso://glyph/shield/248814
+        shape: rectangle
+        geom: {w: 168, d: 144, h: 20}
+        offset: {wx: 335, wy: 72, wz: 16}
+        style:
+          palette: {top: '#FFFFFF', left: '#C5E1C0', right: '#E9F3E6'}
+          stroke: {color: '#248814', width: 2.3}
+          text: {orient: screen, color: '#248814', weight: '400', size: 29, boxBg: '#FFFFFF'}
+    - id: dmz_b
+      label: AZ B / Public
+      shape: group
+      geom: {h: 14}
+      offset: {wx: 0, wy: 360}
+      style:
+        palette: {top: '#E9F3E6', left: '#D1E5CB', right: '#E0EEDB'}
+        stroke: {color: '#248814', width: 2.3}
+        text: {color: '#248814', size: 29, weight: '400'}
+      parts:
+      - id: ip_b
+        label: Elastic IP B
+        icon: iso://glyph/stream/248814
+        shape: rectangle
+        geom: {w: 168, d: 144, h: 20}
+        offset: {wx: 50, wy: 72, wz: 16}
+        style:
+          palette: {top: '#FFFFFF', left: '#C5E1C0', right: '#E9F3E6'}
+          stroke: {color: '#248814', width: 2.3}
+          text: {orient: screen, color: '#248814', weight: '400', size: 29, boxBg: '#FFFFFF'}
+      - id: proxy_b
+        label: Proxy B
+        icon: iso://glyph/shield/248814
+        shape: rectangle
+        geom: {w: 168, d: 144, h: 20}
+        offset: {wx: 335, wy: 72, wz: 16}
+        style:
+          palette: {top: '#FFFFFF', left: '#C5E1C0', right: '#E9F3E6'}
+          stroke: {color: '#248814', width: 2.3}
+          text: {orient: screen, color: '#248814', weight: '400', size: 29, boxBg: '#FFFFFF'}
+    - id: lb
+      label: Internal ELB
+      icon: iso://glyph/graph/248814
+      shape: rectangle
+      geom: {w: 168, d: 144, h: 20}
+      offset: {wx: 760, wy: 252, wz: 30}
+      style:
+        palette: {top: '#FFFFFF', left: '#C5E1C0', right: '#E9F3E6'}
+        stroke: {color: '#248814', width: 2.3}
+        text: {orient: screen, color: '#248814', weight: '400', size: 29, boxBg: '#FFFFFF'}
+    connectors:
+    - from: users.port-right
+      to: gateway.port-left
+      routing: orthogonal2
+      arrow: triangle
+      stroke: {color: '#232F3E', width: 2.4}
+    - from: gateway.port-back
+      to: ip_a.port-left
+      routing: orthogonal2
+      arrow: triangle
+      stroke: {color: '#232F3E', width: 2.4}
+    - from: ip_a.port-right
+      to: proxy_a.port-left
+      routing: orthogonal2
+      arrow: triangle
+      stroke: {color: '#232F3E', width: 2.4}
+    - from: proxy_a.port-right
+      to: lb.port-back
+      routing: orthogonal2
+      arrow: triangle
+      stroke: {color: '#232F3E', width: 2.4}
+    - from: gateway.port-front
+      to: ip_b.port-left
+      routing: orthogonal2
+      arrow: triangle
+      stroke: {color: '#232F3E', width: 2.4}
+    - from: ip_b.port-right
+      to: proxy_b.port-left
+      routing: orthogonal2
+      arrow: triangle
+      stroke: {color: '#232F3E', width: 2.4}
+    - from: proxy_b.port-right
+      to: lb.port-front
+      routing: orthogonal2
+      arrow: triangle
+      stroke: {color: '#232F3E', width: 2.4}

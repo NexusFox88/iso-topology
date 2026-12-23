@@ -1,0 +1,111 @@
+canvas:
+  iconMode: face
+  background: '#FFFFFF'
+  padding: 30
+  scopes:
+  - id: app
+    label: Auto Scaling
+    members: [wiki_a, wiki_b]
+    color: '#D86613'
+theme:
+  text: {family: Source Sans Pro, size: 23, color: '#232F3E'}
+nodes:
+  scene:
+    shape: composite
+    parts:
+    - id: lb
+      label: Internal ELB
+      icon: iso://glyph/graph/248814
+      shape: rectangle
+      geom: {w: 168, d: 144, h: 20}
+      offset: {wx: -290, wy: 252, wz: 30}
+      style:
+        palette: {top: '#FFFFFF', left: '#C5E1C0', right: '#E9F3E6'}
+        stroke: {color: '#248814', width: 2.3}
+        text: {orient: screen, color: '#248814', weight: '400', size: 29, boxBg: '#FFFFFF'}
+    - id: az_a
+      label: Private A
+      shape: group
+      geom: {h: 14}
+      offset: {wx: 0, wy: 0}
+      style:
+        palette: {top: '#E6F2F8', left: '#C8E2F0', right: '#D9EBF5'}
+        stroke: {color: '#147EBA', width: 2.3}
+        text: {color: '#147EBA', size: 27, weight: '400'}
+      parts:
+      - id: wiki_a
+        label: Confluence A
+        icon: iso://glyph/layers/D05C17
+        shape: rectangle
+        geom: {w: 168, d: 144, h: 20}
+        offset: {wx: 124, wy: 72, wz: 16}
+        style:
+          palette: {top: '#FFFFFF', left: '#F6C399', right: '#FEEADB'}
+          stroke: {color: '#D05C17', width: 2.3}
+          text: {orient: screen, color: '#D05C17', weight: '400', size: 29, boxBg: '#FFFFFF'}
+      - id: writer
+        label: Primary
+        icon: iso://glyph/database/3334B9
+        shape: rectangle
+        geom: {w: 168, d: 144, h: 20}
+        offset: {wx: 510, wy: 72, wz: 16}
+        style:
+          palette: {top: '#FFFFFF', left: '#C2C3EA', right: '#E8E9FB'}
+          stroke: {color: '#3334B9', width: 2.3}
+          text: {orient: screen, color: '#3334B9', weight: '400', size: 29, boxBg: '#FFFFFF'}
+    - id: az_b
+      label: Private B
+      shape: group
+      geom: {h: 14}
+      offset: {wx: 0, wy: 360}
+      style:
+        palette: {top: '#E6F2F8', left: '#C8E2F0', right: '#D9EBF5'}
+        stroke: {color: '#147EBA', width: 2.3}
+        text: {color: '#147EBA', size: 27, weight: '400'}
+      parts:
+      - id: wiki_b
+        label: Confluence B
+        icon: iso://glyph/layers/D05C17
+        shape: rectangle
+        geom: {w: 168, d: 144, h: 20}
+        offset: {wx: 124, wy: 72, wz: 16}
+        style:
+          palette: {top: '#FFFFFF', left: '#F6C399', right: '#FEEADB'}
+          stroke: {color: '#D05C17', width: 2.3}
+          text: {orient: screen, color: '#D05C17', weight: '400', size: 29, boxBg: '#FFFFFF'}
+      - id: standby
+        label: Standby
+        icon: iso://glyph/database/3334B9
+        shape: rectangle
+        geom: {w: 168, d: 144, h: 20}
+        offset: {wx: 510, wy: 72, wz: 16}
+        style:
+          palette: {top: '#FFFFFF', left: '#C2C3EA', right: '#E8E9FB'}
+          stroke: {color: '#3334B9', width: 2.3}
+          text: {orient: screen, color: '#3334B9', weight: '400', size: 29, boxBg: '#FFFFFF'}
+    connectors:
+    - from: lb.port-back
+      to: wiki_a.port-left
+      routing: orthogonal2
+      arrow: triangle
+      stroke: {color: '#232F3E', width: 2.4}
+    - from: lb.port-front
+      to: wiki_b.port-left
+      routing: orthogonal2
+      arrow: triangle
+      stroke: {color: '#232F3E', width: 2.4}
+    - from: wiki_a.port-right-25
+      to: writer.port-left-25
+      routing: orthogonal2
+      arrow: triangle
+      stroke: {color: '#232F3E', width: 2.4}
+    - from: wiki_b.port-right-25
+      to: writer.port-left-87
+      routing: orthogonal2
+      arrow: triangle
+      stroke: {color: '#232F3E', width: 2.4}
+    - from: writer.port-front
+      to: standby.port-back
+      routing: orthogonal2
+      arrow: triangle
+      stroke: {color: '#5A6C86', width: 2.4, dash: 8 6}

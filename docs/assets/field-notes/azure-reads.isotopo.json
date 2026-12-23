@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "format": "yaml",
+  "source": "canvas: { iconMode: face, background: '#FFFFFF', padding: 30, serviceAssets: {\"cloud://azure@1/cosmos\":\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0IiBmaWxsPSJub25lIiBzdHJva2U9IiMwMDc4RDQiIGNvbG9yPSIjMDA3OEQ0IiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNNi41IDMuNWg3LjVsMy41IDMuNXYxMy41aC0xMXoiLz48cGF0aCBkPSJNMTQgMy41VjdoMy41TTkuNSAxMmg1TTkuNSAxNS40aDUiLz48L3N2Zz4=\",\"cloud://azure@1/redis\":\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0IiBmaWxsPSJub25lIiBzdHJva2U9IiMwMDc4RDQiIGNvbG9yPSIjMDA3OEQ0IiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTIgM2w5IDUtOSA1LTktNXoiLz48cGF0aCBkPSJNMyAxMy41bDkgNSA5LTUiLz48L3N2Zz4=\",\"cloud://azure@1/sql\":\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0IiBmaWxsPSJub25lIiBzdHJva2U9IiMwMDc4RDQiIGNvbG9yPSIjMDA3OEQ0IiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48ZWxsaXBzZSBjeD0iMTIiIGN5PSI2IiByeD0iNyIgcnk9IjIuNiIvPjxwYXRoIGQ9Ik01IDZ2MTJjMCAxLjUgMy4xIDIuNiA3IDIuNnM3LTEuMSA3LTIuNlY2Ii8+PHBhdGggZD0iTTUgMTJjMCAxLjUgMy4xIDIuNiA3IDIuNnM3LTEuMSA3LTIuNiIvPjwvc3ZnPg==\",\"cloud://azure@1/web-app\":\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0IiBmaWxsPSJub25lIiBzdHJva2U9IiMwMDc4RDQiIGNvbG9yPSIjMDA3OEQ0IiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cmVjdCB4PSIzIiB5PSI0LjUiIHdpZHRoPSIxOCIgaGVpZ2h0PSIxNSIgcng9IjIiLz48cGF0aCBkPSJNMyA5aDE4TTYgNi44aC4wMU04LjUgNi44aC4wMSIvPjwvc3ZnPg==\"} }\ntheme:\n  text: {family: Source Sans Pro, size: 23, color: '#181818'}\nnodes:\n  scene:\n    shape: composite\n    parts:\n    - id: origin\n      label: Web App\n      icon: cloud://azure@1/web-app\n      shape: rectangle\n      geom: {w: 168, d: 144, h: 18}\n      offset: {wx: -286, wy: 252, wz: 30}\n      style:\n        palette: {top: '#FFFFFF', left: '#BBD5EB', right: '#DAE8FC'}\n        stroke: {color: '#BBD5EB', width: 1.2}\n        text: {orient: screen, color: '#181818', weight: '400', size: 29, boxBg: '#FFFFFF'}\n    - id: read\n      label: Read paths\n      shape: group\n      geom: {h: 14}\n      offset: {wx: 0, wy: 0}\n      style:\n        palette: {top: '#E6E6E6', left: '#C9C9C9', right: '#D8D8D8'}\n        stroke: {color: none, width: 0}\n        text: {color: '#181818', size: 27, weight: '400'}\n      parts:\n      - id: cache\n        label: Redis\n        icon: cloud://azure@1/redis\n        shape: rectangle\n        geom: {w: 168, d: 144, h: 18}\n        offset: {wx: 46, wy: 72, wz: 16}\n        style:\n          palette: {top: '#FFFFFF', left: '#BBD5EB', right: '#DAE8FC'}\n          stroke: {color: '#BBD5EB', width: 1.2}\n          text: {orient: screen, color: '#181818', weight: '400', size: 29, boxBg: '#FFFFFF'}\n    - id: query\n      label: Search index\n      shape: group\n      geom: {h: 14}\n      offset: {wx: 0, wy: 360}\n      style:\n        palette: {top: '#E6E6E6', left: '#C9C9C9', right: '#D8D8D8'}\n        stroke: {color: none, width: 0}\n        text: {color: '#181818', size: 27, weight: '400'}\n      parts:\n      - id: search\n        label: AI Search\n        icon: iso://glyph/search/0078D4\n        shape: rectangle\n        geom: {w: 168, d: 144, h: 18}\n        offset: {wx: 46, wy: 72, wz: 16}\n        style:\n          palette: {top: '#FFFFFF', left: '#BBD5EB', right: '#DAE8FC'}\n          stroke: {color: '#BBD5EB', width: 1.2}\n          text: {orient: screen, color: '#181818', weight: '400', size: 29, boxBg: '#FFFFFF'}\n    - id: sql\n      label: Azure SQL\n      icon: cloud://azure@1/sql\n      shape: rectangle\n      geom: {w: 168, d: 144, h: 18}\n      offset: {wx: 452, wy: 72, wz: 30}\n      style:\n        palette: {top: '#FFFFFF', left: '#BBD5EB', right: '#DAE8FC'}\n        stroke: {color: '#BBD5EB', width: 1.2}\n        text: {orient: screen, color: '#181818', weight: '400', size: 29, boxBg: '#FFFFFF'}\n    - id: cosmos\n      label: Cosmos DB\n      icon: cloud://azure@1/cosmos\n      shape: rectangle\n      geom: {w: 168, d: 144, h: 18}\n      offset: {wx: 452, wy: 432, wz: 30}\n      style:\n        palette: {top: '#FFFFFF', left: '#BBD5EB', right: '#DAE8FC'}\n        stroke: {color: '#BBD5EB', width: 1.2}\n        text: {orient: screen, color: '#181818', weight: '400', size: 29, boxBg: '#FFFFFF'}\n    connectors:\n    - from: origin.port-back\n      to: cache.port-left\n      routing: orthogonal2\n      arrow: triangle\n      stroke: {color: '#6C8EBF', width: 2.4}\n    - from: origin.port-front\n      to: search.port-left\n      routing: orthogonal2\n      arrow: triangle\n      stroke: {color: '#6C8EBF', width: 2.4}\n    - from: sql.port-left\n      to: cache.port-right\n      routing: orthogonal2\n      arrow: triangle\n      stroke: {color: '#222222', width: 2.4, dash: 8 6}\n    - from: cosmos.port-left\n      to: search.port-right\n      routing: orthogonal2\n      arrow: triangle\n      stroke: {color: '#222222', width: 2.4, dash: 8 6}\n",
+  "layout_state": {
+    "presentation": "compact",
+    "purpose": "overview",
+    "display_width": 960,
+    "version": 1,
+    "positions": {
+      "cosmos": {
+        "x": 452,
+        "y": 432,
+        "z": 30,
+        "w": 168,
+        "d": 144,
+        "h": 18
+      },
+      "origin": {
+        "x": -286,
+        "y": 252,
+        "z": 30,
+        "w": 168,
+        "d": 144,
+        "h": 18
+      },
+      "query": {
+        "x": 6,
+        "y": 392,
+        "z": 0,
+        "w": 248,
+        "d": 225.324,
+        "h": 14
+      },
+      "query/search": {
+        "x": 40,
+        "y": 40,
+        "z": 16,
+        "w": 168,
+        "d": 144,
+        "h": 18
+      },
+      "read": {
+        "x": 6,
+        "y": 32,
+        "z": 0,
+        "w": 248,
+        "d": 230.535,
+        "h": 14
+      },
+      "read/cache": {
+        "x": 40,
+        "y": 40,
+        "z": 16,
+        "w": 168,
+        "d": 144,
+        "h": 18
+      },
+      "sql": {
+        "x": 452,
+        "y": 72,
+        "z": 30,
+        "w": 168,
+        "d": 144,
+        "h": 18
+      }
+    }
+  }
+}

@@ -196,5 +196,50 @@
     "image": "/assets/cases/deepseek-tool-loop.png",
     "svg": "/assets/cases/deepseek-tool-loop.svg",
     "page": "/examples/deepseek-tool-loop"
+  },
+  {
+    "id": "aws-confluence",
+    "source": "docs/assets/field-notes/aws-confluence.yaml",
+    "template": "/assets/gallery/aws-confluence.yaml",
+    "source_sha256": "396a7c7c5c34b7fb0e396d9e1638b01a411a7ab23245e45e2a9d1cc27dbbc791",
+    "image": "/assets/field-notes/aws-confluence.png",
+    "svg": "/assets/field-notes/aws-confluence.svg",
+    "page": "/examples/aws-confluence"
+  },
+  {
+    "id": "azure-jobs",
+    "source": "docs/assets/field-notes/azure-jobs.yaml",
+    "template": "/assets/gallery/azure-jobs.yaml",
+    "source_sha256": "c19786d691d666c8a8c5422f732e3eb2a1edd39f415ed609bbb4dac633346710",
+    "image": "/assets/field-notes/azure-jobs.png",
+    "svg": "/assets/field-notes/azure-jobs.svg",
+    "page": "/examples/azure-jobs"
+  },
+  {
+    "id": "gcp-sensors",
+    "source": "docs/assets/field-notes/gcp-sensors.yaml",
+    "template": "/assets/gallery/gcp-sensors.yaml",
+    "source_sha256": "8aef5ea588df1f27bbaf610b9822e6099d2632e74d65f670b4c50910a3040a03",
+    "image": "/assets/field-notes/gcp-sensors.png",
+    "svg": "/assets/field-notes/gcp-sensors.svg",
+    "page": "/examples/gcp-sensors"
+  },
+  {
+    "id": "hybrid-tunnel",
+    "source": "docs/assets/field-notes/hybrid-tunnel.yaml",
+    "template": "/assets/gallery/hybrid-tunnel.yaml",
+    "source_sha256": "1b4094f44da9d0463f50905f83bd58a1853c63394fc3352cf2165994527c1946",
+    "image": "/assets/field-notes/hybrid-tunnel.png",
+    "svg": "/assets/field-notes/hybrid-tunnel.svg",
+    "page": "/examples/hybrid-tunnel"
+  },
+  {
+    "id": "home-lab",
+    "source": "docs/assets/field-notes/home-lab.yaml",
+    "template": "/assets/gallery/home-lab.yaml",
+    "source_sha256": "1c4e06ccf566fc9c7bcadc454daa8f8a2b033ff615a46430f1cf9a0692202114",
+    "image": "/assets/field-notes/home-lab.png",
+    "svg": "/assets/field-notes/home-lab.svg",
+    "page": "/examples/home-lab"
   }
 ]

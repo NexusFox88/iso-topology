@@ -146,6 +146,14 @@ Validate the result, show me the SVG and save the editable project here.
 
 With MCP, call `iso_capabilities` with `{"section":"templates","template":"aws-dual-az"}`. Pass the returned YAML to `iso_design` as `dsl`. Use `{"section":"services","query":"queue"}` for versioned icon references.
 
+## Trace a complete system
+
+- [Confluence on AWS](/examples/aws-confluence) follows the reverse proxies into two private subnets. Which database receives a write from zone B?
+- [An Azure web app](/examples/azure-jobs) separates the front door, background jobs and reads. Copy the worker group without linking it to production.
+- [Google Cloud sensor streams](/examples/gcp-sensors) follows BLE and HTTPS devices into Pub/Sub and out to storage and analytics.
+- [A hybrid network](/examples/hybrid-tunnel) separates DNS forwarding from the VPN path. Remove one link to illustrate a lookup failure.
+- [A home lab](/examples/home-lab) puts the cameras and recorder on different VLANs. Follow the client that opens the stream.
+
 ## More projects
 
 ![A Cloudflare Worker forwards requests to AWS or Azure, each with its own queue](/assets/cloud/multi-origin.png)

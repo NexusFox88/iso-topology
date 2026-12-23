@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "format": "yaml",
+  "source": "canvas: { iconMode: face, background: '#FFFFFF', padding: 30, serviceAssets: {\"cloud://azure@1/functions\":\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0IiBmaWxsPSJub25lIiBzdHJva2U9IiMwMDc4RDQiIGNvbG9yPSIjMDA3OEQ0IiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTMgMiA1IDE0aDZsLTEgOCA4LTEyaC02eiIgZmlsbD0iY3VycmVudENvbG9yIiBzdHJva2U9Im5vbmUiLz48L3N2Zz4=\",\"cloud://azure@1/logs\":\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0IiBmaWxsPSJub25lIiBzdHJva2U9IiMwMDc4RDQiIGNvbG9yPSIjMDA3OEQ0IiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNNSAyMHYtOE0xMiAyMFY2bTcgMTR2LTkiIHN0cm9rZS13aWR0aD0iMi40Ii8+PHBhdGggZD0iTTMuNSAyMGgxNyIvPjwvc3ZnPg==\",\"cloud://azure@1/monitor\":\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0IiBmaWxsPSJub25lIiBzdHJva2U9IiMwMDc4RDQiIGNvbG9yPSIjMDA3OEQ0IiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNNC41IDE1LjVhNy41IDcuNSAwIDEgMSAxNSAwIi8+PHBhdGggZD0iTTEyIDE1LjUgMTYgMTEiLz48cGF0aCBkPSJNNCAxOS41aDE2Ii8+PC9zdmc+\",\"cloud://azure@1/sql\":\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0IiBmaWxsPSJub25lIiBzdHJva2U9IiMwMDc4RDQiIGNvbG9yPSIjMDA3OEQ0IiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48ZWxsaXBzZSBjeD0iMTIiIGN5PSI2IiByeD0iNyIgcnk9IjIuNiIvPjxwYXRoIGQ9Ik01IDZ2MTJjMCAxLjUgMy4xIDIuNiA3IDIuNnM3LTEuMSA3LTIuNlY2Ii8+PHBhdGggZD0iTTUgMTJjMCAxLjUgMy4xIDIuNiA3IDIuNnM3LTEuMSA3LTIuNiIvPjwvc3ZnPg==\",\"cloud://azure@1/web-app\":\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0IiBmaWxsPSJub25lIiBzdHJva2U9IiMwMDc4RDQiIGNvbG9yPSIjMDA3OEQ0IiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cmVjdCB4PSIzIiB5PSI0LjUiIHdpZHRoPSIxOCIgaGVpZ2h0PSIxNSIgcng9IjIiLz48cGF0aCBkPSJNMyA5aDE4TTYgNi44aC4wMU04LjUgNi44aC4wMSIvPjwvc3ZnPg==\"} }\ntheme:\n  text: {family: Source Sans Pro, size: 23, color: '#181818'}\nnodes:\n  scene:\n    shape: composite\n    parts:\n    - id: app\n      label: Jobs\n      shape: group\n      geom: {h: 14}\n      offset: {wx: 0, wy: 0}\n      style:\n        palette: {top: '#E6E6E6', left: '#C9C9C9', right: '#D8D8D8'}\n        stroke: {color: none, width: 0}\n        text: {color: '#181818', size: 29, weight: '400'}\n      parts:\n      - id: origin\n        label: Web App\n        icon: cloud://azure@1/web-app\n        shape: rectangle\n        geom: {w: 168, d: 144, h: 18}\n        offset: {wx: 50, wy: 72, wz: 16}\n        style:\n          palette: {top: '#FFFFFF', left: '#BBD5EB', right: '#DAE8FC'}\n          stroke: {color: '#BBD5EB', width: 1.2}\n          text: {orient: screen, color: '#181818', weight: '400', size: 29, boxBg: '#FFFFFF'}\n      - id: queue\n        label: Queue\n        icon: iso://glyph/queue/00BEF2\n        shape: rectangle\n        geom: {w: 168, d: 144, h: 18}\n        offset: {wx: 352, wy: 72, wz: 16}\n        style:\n          palette: {top: '#FFFFFF', left: '#BBD5EB', right: '#DAE8FC'}\n          stroke: {color: '#BBD5EB', width: 1.2}\n          text: {orient: screen, color: '#181818', weight: '400', size: 29, boxBg: '#FFFFFF'}\n      - id: worker\n        label: Function\n        icon: cloud://azure@1/functions\n        shape: rectangle\n        geom: {w: 168, d: 144, h: 18}\n        offset: {wx: 654, wy: 72, wz: 16}\n        style:\n          palette: {top: '#FFFFFF', left: '#BBD5EB', right: '#DAE8FC'}\n          stroke: {color: '#BBD5EB', width: 1.2}\n          text: {orient: screen, color: '#181818', weight: '400', size: 29, boxBg: '#FFFFFF'}\n    - id: telemetry\n      label: Logs\n      shape: group\n      geom: {h: 14}\n      offset: {wx: 0, wy: -358}\n      style:\n        palette: {top: '#E6E6E6', left: '#C9C9C9', right: '#D8D8D8'}\n        stroke: {color: none, width: 0}\n        text: {color: '#181818', size: 29, weight: '400'}\n      parts:\n      - id: monitor\n        label: Monitor\n        icon: cloud://azure@1/monitor\n        shape: rectangle\n        geom: {w: 168, d: 144, h: 18}\n        offset: {wx: 50, wy: 72, wz: 16}\n        style:\n          palette: {top: '#FFFFFF', left: '#BBD5EB', right: '#DAE8FC'}\n          stroke: {color: '#BBD5EB', width: 1.2}\n          text: {orient: screen, color: '#181818', weight: '400', size: 29, boxBg: '#FFFFFF'}\n      - id: logs\n        label: Log Analytics\n        icon: cloud://azure@1/logs\n        shape: rectangle\n        geom: {w: 168, d: 144, h: 18}\n        offset: {wx: 352, wy: 72, wz: 16}\n        style:\n          palette: {top: '#FFFFFF', left: '#BBD5EB', right: '#DAE8FC'}\n          stroke: {color: '#BBD5EB', width: 1.2}\n          text: {orient: screen, color: '#181818', weight: '400', size: 29, boxBg: '#FFFFFF'}\n    - id: sql\n      label: Azure SQL\n      icon: cloud://azure@1/sql\n      shape: rectangle\n      geom: {w: 168, d: 144, h: 18}\n      offset: {wx: 654, wy: 396, wz: 30}\n      style:\n        palette: {top: '#FFFFFF', left: '#BBD5EB', right: '#DAE8FC'}\n        stroke: {color: '#BBD5EB', width: 1.2}\n        text: {orient: screen, color: '#181818', weight: '400', size: 29, boxBg: '#FFFFFF'}\n    connectors:\n    - from: origin.port-right\n      to: queue.port-left\n      routing: orthogonal2\n      arrow: triangle\n      stroke: {color: '#6C8EBF', width: 2.4}\n    - from: queue.port-right\n      to: worker.port-left\n      routing: orthogonal2\n      arrow: triangle\n      stroke: {color: '#6C8EBF', width: 2.4}\n    - from: worker.port-front-76\n      to: sql.port-back-76\n      routing: orthogonal2\n      arrow: triangle\n      stroke: {color: '#6C8EBF', width: 2.4}\n    - from: origin.port-back-88\n      to: monitor.port-front-88\n      routing: orthogonal2\n      arrow: triangle\n      stroke: {color: '#222222', width: 2.4, dash: 8 6}\n    - from: monitor.port-right\n      to: logs.port-left\n      routing: orthogonal2\n      arrow: triangle\n      stroke: {color: '#222222', width: 2.4, dash: 8 6}\n    - from: worker.port-back-20\n      to: logs.port-right\n      routing: orthogonal2\n      arrow: triangle\n      stroke: {color: '#222222', width: 2.4, dash: 8 6}\n",
+  "layout_state": {
+    "presentation": "compact",
+    "purpose": "overview",
+    "display_width": 960,
+    "version": 1,
+    "positions": {
+      "app": {
+        "x": 10,
+        "y": 32,
+        "z": 0,
+        "w": 852,
+        "d": 227.348,
+        "h": 14
+      },
+      "app/origin": {
+        "x": 40,
+        "y": 40,
+        "z": 16,
+        "w": 168,
+        "d": 144,
+        "h": 18
+      },
+      "app/queue": {
+        "x": 342,
+        "y": 40,
+        "z": 16,
+        "w": 168,
+        "d": 144,
+        "h": 18
+      },
+      "app/worker": {
+        "x": 644,
+        "y": 40,
+        "z": 16,
+        "w": 168,
+        "d": 144,
+        "h": 18
+      },
+      "sql": {
+        "x": 654,
+        "y": 396,
+        "z": 30,
+        "w": 168,
+        "d": 144,
+        "h": 18
+      },
+      "telemetry": {
+        "x": 10,
+        "y": -326,
+        "z": 0,
+        "w": 550,
+        "d": 233.49599999999998,
+        "h": 14
+      },
+      "telemetry/logs": {
+        "x": 342,
+        "y": 40,
+        "z": 16,
+        "w": 168,
+        "d": 144,
+        "h": 18
+      },
+      "telemetry/monitor": {
+        "x": 40,
+        "y": 40,
+        "z": 16,
+        "w": 168,
+        "d": 144,
+        "h": 18
+      }
+    }
+  }
+}

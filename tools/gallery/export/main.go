@@ -11,6 +11,7 @@ import (
 	"gopkg.in/yaml.v3"
 	"os"
 	"path/filepath"
+	"strings"
 )
 
 func main() {
@@ -47,20 +48,33 @@ func main() {
 	for _, name := range provider.Templates() {
 		src, err := provider.Template(name)
 		must(err)
-		doc, err := iso.ParseYAML([]byte(src))
+		out["cloud/"+name] = project([]byte(src))
+	}
+	files, err := filepath.Glob("docs/assets/field-notes/*.yaml")
+	must(err)
+	for _, file := range files {
+		src, err := os.ReadFile(file)
 		must(err)
-		result, err := iso.DesignScene(doc, iso.DesignOptions{Width: 960})
-		must(err)
-		data, err := editing.PortableServiceSource("yaml", []byte(src))
-		must(err)
-		project, err := json.MarshalIndent(iso.DesignProject{Version: 1, Format: "yaml", Source: string(data), State: result.State}, "", "  ")
-		must(err)
-		out["cloud/"+name] = string(project) + "\n"
+		name := strings.TrimSuffix(filepath.Base(file), ".yaml")
+		out["field-notes/"+name] = project(src)
 	}
 	b, err = json.Marshal(out)
 	must(err)
 	fmt.Println(string(b))
 }
+
+func project(src []byte) string {
+	doc, err := iso.ParseYAML(src)
+	must(err)
+	result, err := iso.DesignScene(doc, iso.DesignOptions{Width: 960})
+	must(err)
+	data, err := editing.PortableServiceSource("yaml", src)
+	must(err)
+	project, err := json.MarshalIndent(iso.DesignProject{Version: 1, Format: "yaml", Source: string(data), State: result.State}, "", "  ")
+	must(err)
+	return string(project) + "\n"
+}
+
 func must(err error) {
 	if err != nil {
 		panic(err)

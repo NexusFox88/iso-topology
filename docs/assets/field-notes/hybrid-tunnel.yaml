@@ -1,0 +1,113 @@
+canvas: {iconMode: face, background: '#FFFFFF', padding: 30}
+theme:
+  text: {family: Source Sans Pro, size: 23, color: '#181818'}
+nodes:
+  scene:
+    shape: composite
+    parts:
+    - id: office
+      label: Office
+      shape: group
+      geom: {h: 14}
+      offset: {wx: 0, wy: 0}
+      style:
+        palette: {top: '#E6E6E6', left: '#C9C9C9', right: '#D8D8D8'}
+        stroke: {color: none, width: 0}
+        text: {color: '#181818', size: 31, weight: '400'}
+      parts:
+      - id: work
+        label: Build host
+        icon: iso://glyph/terminal/50565C
+        shape: rectangle
+        geom: {w: 168, d: 144, h: 18}
+        offset: {wx: 46, wy: 72, wz: 16}
+        style:
+          palette: {top: '#FFFFFF', left: '#BBD5EB', right: '#DAE8FC'}
+          stroke: {color: '#BBD5EB', width: 1.2}
+          text: {orient: screen, color: '#181818', weight: '400', size: 29, boxBg: '#FFFFFF'}
+      - id: router
+        label: VPN edge
+        icon: iso://glyph/shield/50565C
+        shape: rectangle
+        geom: {w: 168, d: 144, h: 18}
+        offset: {wx: 342, wy: 72, wz: 16}
+        style:
+          palette: {top: '#FFFFFF', left: '#BBD5EB', right: '#DAE8FC'}
+          stroke: {color: '#BBD5EB', width: 1.2}
+          text: {orient: screen, color: '#181818', weight: '400', size: 29, boxBg: '#FFFFFF'}
+    - id: vnet
+      label: Azure VNet
+      shape: group
+      geom: {h: 14}
+      offset: {wx: 670, wy: 0}
+      style:
+        palette: {top: '#E6E6E6', left: '#C9C9C9', right: '#D8D8D8'}
+        stroke: {color: none, width: 0}
+        text: {color: '#181818', size: 31, weight: '400'}
+      parts:
+      - id: vpn
+        label: VPN GW
+        icon: iso://glyph/lock/0078D4
+        shape: rectangle
+        geom: {w: 168, d: 144, h: 18}
+        offset: {wx: 46, wy: 72, wz: 16}
+        style:
+          palette: {top: '#FFFFFF', left: '#BBD5EB', right: '#DAE8FC'}
+          stroke: {color: '#BBD5EB', width: 1.2}
+          text: {orient: screen, color: '#181818', weight: '400', size: 29, boxBg: '#FFFFFF'}
+      - id: service
+        label: Private API
+        icon: iso://glyph/code/0078D4
+        shape: rectangle
+        geom: {w: 168, d: 144, h: 18}
+        offset: {wx: 342, wy: 72, wz: 16}
+        style:
+          palette: {top: '#FFFFFF', left: '#BBD5EB', right: '#DAE8FC'}
+          stroke: {color: '#BBD5EB', width: 1.2}
+          text: {orient: screen, color: '#181818', weight: '400', size: 29, boxBg: '#FFFFFF'}
+    - id: dns
+      label: Local DNS
+      icon: iso://glyph/globe/0078D4
+      shape: rectangle
+      geom: {w: 168, d: 144, h: 18}
+      offset: {wx: 46, wy: -278, wz: 30}
+      style:
+        palette: {top: '#FFFFFF', left: '#BBD5EB', right: '#DAE8FC'}
+        stroke: {color: '#BBD5EB', width: 1.2}
+        text: {orient: screen, color: '#181818', weight: '400', size: 29, boxBg: '#FFFFFF'}
+    - id: zone
+      label: DNS inbound
+      icon: iso://glyph/globe/0078D4
+      shape: rectangle
+      geom: {w: 168, d: 144, h: 18}
+      offset: {wx: 1012, wy: -278, wz: 30}
+      style:
+        palette: {top: '#FFFFFF', left: '#BBD5EB', right: '#DAE8FC'}
+        stroke: {color: '#BBD5EB', width: 1.2}
+        text: {orient: screen, color: '#181818', weight: '400', size: 29, boxBg: '#FFFFFF'}
+    connectors:
+    - from: work.port-right
+      to: router.port-left
+      routing: orthogonal2
+      arrow: triangle
+      stroke: {color: '#6C8EBF', width: 2.4}
+    - from: router.port-right
+      to: vpn.port-left
+      routing: orthogonal2
+      arrow: triangle
+      stroke: {color: '#6C8EBF', width: 2.4}
+    - from: vpn.port-right
+      to: service.port-left
+      routing: orthogonal2
+      arrow: triangle
+      stroke: {color: '#6C8EBF', width: 2.4}
+    - from: work.port-back
+      to: dns.port-front
+      routing: orthogonal2
+      arrow: triangle
+      stroke: {color: '#222222', width: 2.4, dash: 8 6}
+    - from: dns.port-right
+      to: zone.port-left
+      routing: orthogonal2
+      arrow: triangle
+      stroke: {color: '#222222', width: 2.4, dash: 8 6}

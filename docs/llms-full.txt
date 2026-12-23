@@ -3369,6 +3369,102 @@ The maintainers prepared these fixtures. The replay exercises the CLI. It cannot
 
 ---
 
+## Draw a two-zone Confluence deployment on AWS
+Source: https://iso-topology.beauty/examples/aws-confluence
+
+Follow a request through two reverse proxies to a shared load balancer. Edit the two private subnets and check which RDS instance receives writes.
+
+A reader saves a page on **Confluence B**. Which database gets the write? The nearest database in the picture is the standby. Follow the solid line across the zone boundary to find the writer.
+
+![Each Confluence node writes to Primary. A dashed arrow runs from Primary to Standby.](/assets/field-notes/aws-confluence.png)
+
+[Editable project](/assets/field-notes/aws-confluence.isotopo.json) · [Full SVG](/assets/field-notes/aws-confluence.svg) · [YAML source](/assets/field-notes/aws-confluence.yaml)
+
+The blue platforms are private subnets in separate Availability Zones (AZs) of one VPC. Orange outlines mark the application nodes in the same scaling group. In this example, [RDS Multi-AZ with one standby](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZSingleStandby.html) has one writer. The blue-gray arrow shows replication. If the application in B wrote directly to Standby, the diagram would tell the wrong story.
+
+## Find the public entry point
+
+![Readers reach two public subnets through an internet gateway. Each reverse proxy forwards requests to the same internal load balancer.](/assets/field-notes/aws-ingress.png)
+
+[Editable project](/assets/field-notes/aws-ingress.isotopo.json) · [Full SVG](/assets/field-notes/aws-ingress.svg) · [YAML source](/assets/field-notes/aws-ingress.yaml)
+
+Pick either green platform. The Elastic IP belongs to that reverse proxy. The short arrow between them records the address association. **Internal ELB** is the handoff between the two drawings. It appears twice and represents one load balancer.
+
+For a design review, show the public view first and ask where the proxy forwards a request. Then open the private view to check which nodes the load balancer can reach. Shared storage and cluster administration are outside this request path.
+
+## Separate two incoming arrows
+
+Download the first project and open it with [Studio](/guides/studio).
+
+```sh
+isotopo studio aws-confluence.isotopo.json
+```
+
+1. In **Cloud services → Groups and scopes**, hide **Auto Scaling**. The outlines disappear. Each Confluence node stays in its subnet. Show the outlines again.
+2. Double-click the line from Confluence B to Primary. Keep the target on the left and change its percentage from 87 to 70. The target becomes `writer.port-left-70`. The other line still ends at `writer.port-left-25`.
+3. Switch to **Top view**. Trace the two solid connections into Primary and the single dashed one out to Standby. Switch back to check the labels. Studio saves edits to the open file.
+
+[Ask your agent to rename the B node](/guides/start-from-gallery#aws-confluence) · [Try another two-zone project](/guides/cloud-services)
+
+## How this maps to draw.io
+
+The [draw.io AWS tutorial](https://www.drawio.com/docs/diagram-types/aws-diagrams/) uses overlapping group shapes and fixed or floating connectors. In these two independently drawn views, a group holds the subnet members and a scope marks the scaling policy across groups. A bare node ID lets the router choose an endpoint. A port such as `writer.port-left-70` pins it to a side. The arrows above document the request path chosen for this example.
+
+[中文](/zh/examples/aws-confluence) · [Install iso-topology](/getting-started/01-install) · [Gallery](/gallery)
+
+---
+
+## Draw an Azure web app from Front Door to background jobs
+Source: https://iso-topology.beauty/examples/azure-jobs
+
+Trace a request, a queued export and a stale search result in three editable isometric diagrams. Duplicate the job workers without connecting them to production.
+
+The export button returns **202 Accepted**. A minute later, there is still no report. Start with the queue. In this application the web app acknowledges a job after enqueueing it, before the function writes a result.
+
+![Web App sends a job through Queue to Function. Function writes to Azure SQL. Dashed telemetry links run separately.](/assets/field-notes/azure-jobs.png)
+
+[Editable project](/assets/field-notes/azure-jobs.isotopo.json) · [Full SVG](/assets/field-notes/azure-jobs.svg) · [YAML source](/assets/field-notes/azure-jobs.yaml)
+
+Follow the solid blue path to find the last successful step. Was the message enqueued? Did the function run? Was the result committed? The dashed black links lead to the evidence in Monitor and Log Analytics. They carry diagnostics, not job payloads. See Microsoft's [asynchronous request-reply pattern](https://learn.microsoft.com/en-us/azure/architecture/patterns/asynchronous-request-reply).
+
+## Did the request reach the app?
+
+![The browser uses DNS and identity services separately. Front Door routes application requests to Web App and static requests to Blob Storage.](/assets/field-notes/azure-front-door.png)
+
+[Editable project](/assets/field-notes/azure-front-door.isotopo.json) · [Full SVG](/assets/field-notes/azure-front-door.svg) · [YAML source](/assets/field-notes/azure-front-door.yaml)
+
+A successful image load proves little about the export endpoint. In this setup, Front Door can serve a cached image or fetch it from Blob Storage while the Web App origin is unavailable. The dashed branches show DNS lookup and sign-in. **Web App** in all three views is the same service.
+
+## Did the read side catch up?
+
+![Web App reads from Redis and AI Search. Dashed lines trace the data behind each read model to Azure SQL or Cosmos DB.](/assets/field-notes/azure-reads.png)
+
+[Editable project](/assets/field-notes/azure-reads.isotopo.json) · [Full SVG](/assets/field-notes/azure-reads.svg) · [YAML source](/assets/field-notes/azure-reads.yaml)
+
+A completed export can still look pending in a cached status panel. Check the SQL row, then the value and expiration of the corresponding Redis key. A missing search result calls for a different check, the last indexed Cosmos DB update. Dashed lines here show data provenance. The app refreshes the cache and an indexer updates search. Those processes are omitted from the drawing.
+
+## Reuse the worker group in staging
+
+The [draw.io Azure tutorial](https://www.drawio.com/docs/diagram-types/azure-diagrams/) builds diagrams in logical blocks and saves repeated sections in the scratchpad. For this isometric version, copy **Jobs** as a unit. Keep its internal arrows and leave the production database and telemetry outside the copy.
+
+Download **azure-jobs.yaml** from the first figure. Run both designs at the same width so the review can compare routes.
+
+```sh
+isotopo design --width 1920 azure-jobs.yaml production
+isotopo design --width 1920 --reading-views --clone app azure-jobs.yaml staging
+isotopo review production/project.isotopo.json staging/project.isotopo.json --json
+```
+
+Expect **two new connections** and **six unchanged routes**. In `staging/clone.json`, check the three excluded links. The extra function has no SQL destination yet. Choose a staging database before drawing that arrow.
+
+In [Studio](/guides/studio), right-click **Jobs** and choose **Duplicate**. Leave the external links unchecked. Use **Save component** if you want to insert the group into another project.
+
+[Run this edit with an agent](/guides/start-from-gallery#azure-jobs) · [Copy a recovery region with one external link](/guides/cloud-services#copy-a-region)
+
+[中文](/zh/examples/azure-jobs) · [Install iso-topology](/getting-started/01-install) · [Gallery](/gallery)
+
+---
+
 ## ClickHouse analytics architecture diagram
 Source: https://iso-topology.beauty/examples/clickhouse-architecture
 
@@ -3892,6 +3988,128 @@ Review the SVG, save the edited source and reopen the project before exporting y
 [Explore a repository-to-preview workflow with Daytona](/examples/daytona-dev-workspace).
 
 [Explore all architecture cases](/gallery) · [Start from a template](/guides/start-from-gallery)
+
+---
+
+## Draw a Google Cloud sensor pipeline from BLE to BigQuery
+Source: https://iso-topology.beauty/examples/gcp-sensors
+
+Trace Bluetooth readings through a gateway, join the HTTPS feed at Pub/Sub and split Dataflow output into a raw archive and a query table.
+
+A BLE sensor and an HTTPS meter report the same measurement. Only the sensor needs a nearby gateway. Where can the two paths meet?
+
+![The BLE sensor reaches Pub/Sub via Gateway. The meter publishes over HTTPS. Dataflow branches to Cloud Storage and BigQuery.](/assets/field-notes/gcp-sensors.png)
+
+[Editable project](/assets/field-notes/gcp-sensors.isotopo.json) · [Full SVG](/assets/field-notes/gcp-sensors.svg) · [YAML source](/assets/field-notes/gcp-sensors.yaml)
+
+Follow the two arrows entering **Pub/Sub**. The authorized gateway translates the local Bluetooth readings. The meter can already publish over HTTPS. The diagram begins at the devices and omits credentials and provisioning.
+
+## Why two outputs?
+
+In this example Dataflow keeps the original message in Cloud Storage and writes a normalized row to BigQuery. If a reading is present in the archive but missing in the query, compare the message ID with the processing logs and table output before troubleshooting the radio. These paths show intended destinations. A successful write to one says nothing about the other.
+
+## Check the gateway assumption
+
+Download the editable project and open it in [Studio](/guides/studio).
+
+```sh
+isotopo studio gcp-sensors.isotopo.json
+```
+
+Switch to **Top view**. Trace Sensor → Gateway → Pub/Sub, then trace Meter → Pub/Sub. Rename Meter to Pump 2. Check that the gateway has one incoming arrow and Dataflow has two outgoing arrows.
+
+This is a smaller working version of the [draw.io sensor stream template](https://github.com/jgraph/drawio-diagrams/blob/844e04e13de45dec8e5c57b503b66ef859517bca/templates/gcp/internet_of_things_sensor_stream_ingest_and_processing.xml). The green and lilac platforms separate device protocols. Pale blue groups the cloud stages. Keep the blue arrows twice as heavy as the card borders so the processing order stays visible at a glance.
+
+[Try the rename with an agent](/guides/start-from-gallery#gcp-sensors) · [Follow a local MQTT message](/examples/home-lab)
+
+[中文](/zh/examples/gcp-sensors) · [Install iso-topology](/getting-started/01-install) · [Gallery](/gallery)
+
+---
+
+## Draw a home lab with cameras, MQTT and two VLANs
+Source: https://iso-topology.beauty/examples/home-lab
+
+Map which devices initiate connections between an IoT VLAN and a home lab. Add a second camera and check that the phone still talks only to the recorder for video.
+
+The camera sends video, but **Recorder** opens the connection. Which way should the arrow point? This drawing uses the side that initiates the interaction as the tail of each arrow. For MQTT, the arrows describe publish and delivery at the application level.
+
+![A phone views video through the recorder, which pulls from the camera. The sensor publishes through MQTT to the home hub.](/assets/field-notes/home-lab.png)
+
+[Editable project](/assets/field-notes/home-lab.isotopo.json) · [Full SVG](/assets/field-notes/home-lab.svg) · [YAML source](/assets/field-notes/home-lab.yaml)
+
+## Choose the boundary first
+
+The yellow platform contains the camera and sensor on VLAN 30. The purple platform holds the recorder and MQTT broker on VLAN 10. The phone and home hub sit outside those two groups. Their network placement is omitted.
+
+- **Video** follows Phone → Recorder → Camera when traced from the viewer. The recorder pulls the stream. The phone never contacts the camera directly.
+- **Telemetry** follows Sensor → MQTT → Home hub. The broker delivers readings to the subscribed hub. A delivery arrow alone cannot tell you which side opened a TCP session.
+
+The [draw.io home lab tutorial](https://www.drawio.com/docs/diagram-types/home-lab-diagrams/) organizes devices into zones. Here each raised platform represents a VLAN. If you need a cabling plan, make a separate view with switch ports and physical links.
+
+## Add the garage camera
+
+[Give the edit to your agent](/guides/start-from-gallery#home-lab) or download the project and paste this request in a folder your agent can access.
+
+```text
+Use iso-topology to edit a copy of home-lab.isotopo.json.
+Add Garage Cam to the IoT group. Draw Recorder → Garage Cam.
+Keep the five existing connections and add no Phone → Camera shortcut.
+Show both views and save the SVG and editable project.
+```
+
+Count the camera targets from Recorder. You should find two. To check the original drawing at a different angle, run the following command and open `plan/topology.svg`.
+
+```sh
+isotopo render --projection top --report home-lab.isotopo.json plan
+```
+
+[Use your own device logos](/examples/custom-logos) · [Separate DNS from application traffic](/examples/hybrid-tunnel)
+
+[中文](/zh/examples/home-lab) · [Install iso-topology](/getting-started/01-install) · [Gallery](/gallery)
+
+---
+
+## Draw DNS and VPN paths to a private Azure API
+Source: https://iso-topology.beauty/examples/hybrid-tunnel
+
+Map a build host, a site-to-site tunnel and conditional DNS forwarding. Show why the IP path can work while a private name fails.
+
+The build host reaches the API's private IP, but the build still fails with “host not found.” Start at **Build host** and follow the dashed branch before changing the tunnel diagram.
+
+![A build host uses a local DNS server that forwards private queries to an Azure inbound endpoint. The application path runs through the VPN gateways.](/assets/field-notes/hybrid-tunnel.png)
+
+[Editable project](/assets/field-notes/hybrid-tunnel.isotopo.json) · [Full SVG](/assets/field-notes/hybrid-tunnel.svg) · [YAML source](/assets/field-notes/hybrid-tunnel.yaml)
+
+## Draw the lookup and the connection separately
+
+| Question | Trace in this diagram | What to compare |
+| --- | --- | --- |
+| Where does the host send a lookup? | Build host → Local DNS | The resolver configured on the host |
+| Where does the private suffix go? | Local DNS → DNS inbound | The forwarding rule and inbound IP |
+| How does the client reach the returned address? | Build host → VPN edge → VPN GW → Private API | The private address and routes on both sides |
+
+The dashed line is a **logical DNS query**. It uses the site-to-site connection too. Drawing it above the tunnel makes the resolver handoff visible. In this example **DNS inbound** is the [Azure DNS Private Resolver inbound endpoint](https://learn.microsoft.com/en-us/azure/dns/dns-private-resolver-overview/) in the VNet. The diagram records the intended paths. Confirm actual reachability separately.
+
+## Make a failure diagram
+
+Download the project and keep the original for comparison. Open a copy in [Studio](/guides/studio).
+
+```sh
+cp hybrid-tunnel.isotopo.json missing-forwarder.isotopo.json
+isotopo studio missing-forwarder.isotopo.json
+```
+
+Delete only the dashed connection from **Local DNS** to **DNS inbound**. Stop Studio after it saves. Review the edit.
+
+```sh
+isotopo review hybrid-tunnel.isotopo.json missing-forwarder.isotopo.json --json
+```
+
+Look for one removed connection and four preserved ones. If a gateway disappeared, the edit also changed the transport path.
+
+The [draw.io network diagram guide](https://www.drawio.com/docs/diagram-types/network-diagrams/) covers physical and logical views. Here the isometric sites show ownership while the two line styles separate traffic by purpose. [Have an agent make the failure diagram](/guides/start-from-gallery#hybrid-tunnel).
+
+[中文](/zh/examples/hybrid-tunnel) · [Install iso-topology](/getting-started/01-install) · [Gallery](/gallery)
 
 ---
 
@@ -4777,6 +4995,60 @@ Explore systems, visual styles and editable architecture templates.
 
 </div>
 
+<div className="iso-case" data-case="aws-confluence">
+
+  <a className="iso-case-art" href="/examples/aws-confluence" aria-label="View AWS Confluence"><img src="/assets/field-notes/aws-confluence.png" alt="Which database serves writes from the second availability zone?" loading="lazy" decoding="async" /></a>
+
+<div className="iso-case-copy">
+
+<span className="iso-case-kicker">CLOUD / DEPLOYMENT</span><h3><a href="/examples/aws-confluence">AWS Confluence<span aria-hidden="true">↗</span></a></h3><p>Which database serves writes from the second availability zone?</p>
+
+</div>
+
+<div className="iso-case-actions">
+
+<a href="/examples/aws-confluence">Explore case</a><a href="/assets/gallery/aws-confluence.yaml" download>Get template</a><a href="/guides/start-from-gallery#aws-confluence">Use with agent<span aria-hidden="true"> ↗</span></a>
+
+</div>
+
+</div>
+
+<div className="iso-case" data-case="azure-jobs">
+
+  <a className="iso-case-art" href="/examples/azure-jobs" aria-label="View Azure background jobs"><img src="/assets/field-notes/azure-jobs.png" alt="What can fail after the web app accepts a job?" loading="lazy" decoding="async" /></a>
+
+<div className="iso-case-copy">
+
+<span className="iso-case-kicker">CLOUD / DEPLOYMENT</span><h3><a href="/examples/azure-jobs">Azure background jobs<span aria-hidden="true">↗</span></a></h3><p>What can fail after the web app accepts a job?</p>
+
+</div>
+
+<div className="iso-case-actions">
+
+<a href="/examples/azure-jobs">Explore case</a><a href="/assets/gallery/azure-jobs.yaml" download>Get template</a><a href="/guides/start-from-gallery#azure-jobs">Use with agent<span aria-hidden="true"> ↗</span></a>
+
+</div>
+
+</div>
+
+<div className="iso-case" data-case="hybrid-tunnel">
+
+  <a className="iso-case-art" href="/examples/hybrid-tunnel" aria-label="View Hybrid DNS and VPN"><img src="/assets/field-notes/hybrid-tunnel.png" alt="Can a build host reach the private API by address but fail by name?" loading="lazy" decoding="async" /></a>
+
+<div className="iso-case-copy">
+
+<span className="iso-case-kicker">CLOUD / DEPLOYMENT</span><h3><a href="/examples/hybrid-tunnel">Hybrid DNS and VPN<span aria-hidden="true">↗</span></a></h3><p>Can a build host reach the private API by address but fail by name?</p>
+
+</div>
+
+<div className="iso-case-actions">
+
+<a href="/examples/hybrid-tunnel">Explore case</a><a href="/assets/gallery/hybrid-tunnel.yaml" download>Get template</a><a href="/guides/start-from-gallery#hybrid-tunnel">Use with agent<span aria-hidden="true"> ↗</span></a>
+
+</div>
+
+</div>
+
 </div>
 
 </section>
@@ -4912,6 +5184,24 @@ Explore systems, visual styles and editable architecture templates.
 <div className="iso-case-actions">
 
 <a href="/examples/daytona-dev-workspace">Explore case</a><a href="/assets/gallery/daytona-dev-workspace.yaml" download>Get template</a><a href="/guides/start-from-gallery#daytona-dev-workspace">Use with agent<span aria-hidden="true"> ↗</span></a>
+
+</div>
+
+</div>
+
+<div className="iso-case" data-case="home-lab">
+
+  <a className="iso-case-art" href="/examples/home-lab" aria-label="View Home lab"><img src="/assets/field-notes/home-lab.png" alt="Which side opens the camera connection across VLANs?" loading="lazy" decoding="async" /></a>
+
+<div className="iso-case-copy">
+
+<span className="iso-case-kicker">APPLICATIONS / CHANGE</span><h3><a href="/examples/home-lab">Home lab<span aria-hidden="true">↗</span></a></h3><p>Which side opens the camera connection across VLANs?</p>
+
+</div>
+
+<div className="iso-case-actions">
+
+<a href="/examples/home-lab">Explore case</a><a href="/assets/gallery/home-lab.yaml" download>Get template</a><a href="/guides/start-from-gallery#home-lab">Use with agent<span aria-hidden="true"> ↗</span></a>
 
 </div>
 
@@ -5088,6 +5378,24 @@ Explore systems, visual styles and editable architecture templates.
 <div className="iso-case-actions">
 
 <a href="/examples/deepseek-tool-loop">Explore case</a><a href="/assets/gallery/deepseek-tool-loop.yaml" download>Get template</a><a href="/guides/start-from-gallery#deepseek-tool-loop">Use with agent<span aria-hidden="true"> ↗</span></a>
+
+</div>
+
+</div>
+
+<div className="iso-case" data-case="gcp-sensors">
+
+  <a className="iso-case-art" href="/examples/gcp-sensors" aria-label="View GCP sensor streams"><img src="/assets/field-notes/gcp-sensors.png" alt="Where can a BLE sensor and an HTTPS meter share a pipeline?" loading="lazy" decoding="async" /></a>
+
+<div className="iso-case-copy">
+
+<span className="iso-case-kicker">AI / DATA</span><h3><a href="/examples/gcp-sensors">GCP sensor streams<span aria-hidden="true">↗</span></a></h3><p>Where can a BLE sensor and an HTTPS meter share a pipeline?</p>
+
+</div>
+
+<div className="iso-case-actions">
+
+<a href="/examples/gcp-sensors">Explore case</a><a href="/assets/gallery/gcp-sensors.yaml" download>Get template</a><a href="/guides/start-from-gallery#gcp-sensors">Use with agent<span aria-hidden="true"> ↗</span></a>
 
 </div>
 
@@ -6713,6 +7021,14 @@ Validate the result, show me the SVG and save the editable project here.
 ```
 
 With MCP, call `iso_capabilities` with `{"section":"templates","template":"aws-dual-az"}`. Pass the returned YAML to `iso_design` as `dsl`. Use `{"section":"services","query":"queue"}` for versioned icon references.
+
+## Trace a complete system
+
+- [Confluence on AWS](/examples/aws-confluence) follows the reverse proxies into two private subnets. Which database receives a write from zone B?
+- [An Azure web app](/examples/azure-jobs) separates the front door, background jobs and reads. Copy the worker group without linking it to production.
+- [Google Cloud sensor streams](/examples/gcp-sensors) follows BLE and HTTPS devices into Pub/Sub and out to storage and analytics.
+- [A hybrid network](/examples/hybrid-tunnel) separates DNS forwarding from the VPN path. Remove one link to illustrate a lookup failure.
+- [A home lab](/examples/home-lab) puts the cameras and recorder on different VLANs. Follow the client that opens the stream.
 
 ## More projects
 
@@ -8446,6 +8762,124 @@ Read the example's scope and relationships:
 https://iso-topology.beauty/examples/deepseek-tool-loop
 
 Replace the Search tool with our retrieval service. Keep DeepSeek API calls separate from host-executed tools and preserve the messages that carry tool results into the next call. Retain the cobalt glass and violet tool platform.
+
+Author the changes for me; do not ask me to write the diagram source.
+Validate the result and inspect labels, routes and arrowheads.
+Save the edited source and a project with its layout state.
+Export SVG, reopen the saved project, and confirm the export matches.
+Give me the image and local file paths so I can keep editing.
+```
+
+
+## AWS Confluence
+
+Which database serves writes from the second availability zone? [Read the case](/examples/aws-confluence) · [Download template](/assets/gallery/aws-confluence.yaml) · [Plain-text request](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/gallery/aws-confluence-agent.txt)
+
+```text
+Use iso-topology to adapt the AWS Confluence example.
+If iso-topology is missing, install it following:
+https://iso-topology.beauty/getting-started/01-install
+Download this editable source into the current project folder:
+https://iso-topology.beauty/assets/gallery/aws-confluence.yaml
+Read the example's scope and relationships:
+https://iso-topology.beauty/examples/aws-confluence
+
+Rename Confluence B to Wiki B. Keep both application nodes in the scaling group. Confirm that both still write to Primary and that only Primary replicates to Standby.
+
+Author the changes for me; do not ask me to write the diagram source.
+Validate the result and inspect labels, routes and arrowheads.
+Save the edited source and a project with its layout state.
+Export SVG, reopen the saved project, and confirm the export matches.
+Give me the image and local file paths so I can keep editing.
+```
+
+<span id="azure-jobs" />
+
+## Azure background jobs
+
+What can fail after the web app accepts a job? [Read the case](/examples/azure-jobs) · [Download template](/assets/gallery/azure-jobs.yaml) · [Plain-text request](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/gallery/azure-jobs-agent.txt)
+
+```text
+Use iso-topology to adapt the Azure background jobs example.
+If iso-topology is missing, install it following:
+https://iso-topology.beauty/getting-started/01-install
+Download this editable source into the current project folder:
+https://iso-topology.beauty/assets/gallery/azure-jobs.yaml
+Read the example's scope and relationships:
+https://iso-topology.beauty/examples/azure-jobs
+
+Duplicate the Jobs group as an isolated staging lane. Keep its two internal links. Do not copy the production SQL or diagnostics connections. Show the added and preserved links with isotopo review.
+
+Author the changes for me; do not ask me to write the diagram source.
+Validate the result and inspect labels, routes and arrowheads.
+Save the edited source and a project with its layout state.
+Export SVG, reopen the saved project, and confirm the export matches.
+Give me the image and local file paths so I can keep editing.
+```
+
+<span id="gcp-sensors" />
+
+## GCP sensor streams
+
+Where can a BLE sensor and an HTTPS meter share a pipeline? [Read the case](/examples/gcp-sensors) · [Download template](/assets/gallery/gcp-sensors.yaml) · [Plain-text request](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/gallery/gcp-sensors-agent.txt)
+
+```text
+Use iso-topology to adapt the GCP sensor streams example.
+If iso-topology is missing, install it following:
+https://iso-topology.beauty/getting-started/01-install
+Download this editable source into the current project folder:
+https://iso-topology.beauty/assets/gallery/gcp-sensors.yaml
+Read the example's scope and relationships:
+https://iso-topology.beauty/examples/gcp-sensors
+
+Rename Meter to Pump 2. Keep the BLE gateway on the sensor branch only. Verify that Pub/Sub still feeds Dataflow and both the archive and analytics outputs remain connected.
+
+Author the changes for me; do not ask me to write the diagram source.
+Validate the result and inspect labels, routes and arrowheads.
+Save the edited source and a project with its layout state.
+Export SVG, reopen the saved project, and confirm the export matches.
+Give me the image and local file paths so I can keep editing.
+```
+
+<span id="hybrid-tunnel" />
+
+## Hybrid DNS and VPN
+
+Can a build host reach the private API by address but fail by name? [Read the case](/examples/hybrid-tunnel) · [Download template](/assets/gallery/hybrid-tunnel.yaml) · [Plain-text request](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/gallery/hybrid-tunnel-agent.txt)
+
+```text
+Use iso-topology to adapt the Hybrid DNS and VPN example.
+If iso-topology is missing, install it following:
+https://iso-topology.beauty/getting-started/01-install
+Download this editable source into the current project folder:
+https://iso-topology.beauty/assets/gallery/hybrid-tunnel.yaml
+Read the example's scope and relationships:
+https://iso-topology.beauty/examples/hybrid-tunnel
+
+Show a broken DNS forwarding path by removing just the link from Local DNS to DNS inbound in a copy. Preserve the VPN path and check the diff against the original.
+
+Author the changes for me; do not ask me to write the diagram source.
+Validate the result and inspect labels, routes and arrowheads.
+Save the edited source and a project with its layout state.
+Export SVG, reopen the saved project, and confirm the export matches.
+Give me the image and local file paths so I can keep editing.
+```
+
+
+## Home lab
+
+Which side opens the camera connection across VLANs? [Read the case](/examples/home-lab) · [Download template](/assets/gallery/home-lab.yaml) · [Plain-text request](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/gallery/home-lab-agent.txt)
+
+```text
+Use iso-topology to adapt the Home lab example.
+If iso-topology is missing, install it following:
+https://iso-topology.beauty/getting-started/01-install
+Download this editable source into the current project folder:
+https://iso-topology.beauty/assets/gallery/home-lab.yaml
+Read the example's scope and relationships:
+https://iso-topology.beauty/examples/home-lab
+
+Add a second camera in the IoT zone. Have Recorder initiate the new connection. Keep the phone on the recorder path and preserve the sensor flow.
 
 Author the changes for me; do not ask me to write the diagram source.
 Validate the result and inspect labels, routes and arrowheads.
@@ -13248,6 +13682,102 @@ isotopo review queue/before.isotopo.json queue/after.isotopo.json
 
 ---
 
+## 在 AWS 双可用区里画出 Confluence 的写入路径
+Source: https://iso-topology.beauty/zh/examples/aws-confluence
+
+从两个反向代理追到同一台负载均衡器。在等距图里区分私有子网、伸缩组和主备复制，再调整两条写入连线的落点。
+
+用户在 **Confluence B** 上保存页面，数据写到哪里？离它最近的是备库。沿着实线跨过可用区边界，才能找到接收写入的 **Primary**。
+
+![两台 Confluence 都写入 Primary，蓝灰色虚线从 Primary 指向 Standby](/assets/field-notes/aws-confluence.png)
+
+[可编辑工程](/assets/field-notes/aws-confluence.isotopo.json) · [放大 SVG](/assets/field-notes/aws-confluence.svg) · [YAML 源码](/assets/field-notes/aws-confluence.yaml)
+
+两块蓝色底板分别表示同一 VPC 中位于不同可用区的私有子网。橙色虚线圈出了共用伸缩策略的两个应用节点。这里采用 [RDS 多可用区单备库部署](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZSingleStandby.html)，主库负责写入，蓝灰色虚线表示主备复制。若按距离把 B 连向 Standby，就画错了写入路径。
+
+## 从公网找到应用入口
+
+![读者经互联网网关访问两个公有子网，各自的反向代理都转发到同一个内部负载均衡器](/assets/field-notes/aws-ingress.png)
+
+[可编辑工程](/assets/field-notes/aws-ingress.isotopo.json) · [放大 SVG](/assets/field-notes/aws-ingress.svg) · [YAML 源码](/assets/field-notes/aws-ingress.yaml)
+
+任选一块绿色底板。Elastic IP 和反向代理之间的短箭头表示地址绑定。两张图的交接点是 **Internal ELB**，它们指向同一个内部负载均衡器。
+
+评审时先打开公网图，让同事指出代理把请求转到哪里。再看私网图，核对负载均衡器能到达哪些节点。这两张图只跟踪请求，省略了共享存储和集群管理。
+
+## 把主库的两个入线端点分开
+
+下载第一张图的工程，用 [Studio](/zh/guides/studio) 打开。
+
+```sh
+isotopo studio aws-confluence.isotopo.json
+```
+
+1. 打开**云服务 → 分组与范围**，隐藏 **Auto Scaling**。橙色轮廓消失，两个应用节点仍留在各自的子网里。再恢复显示。
+2. 双击从 Confluence B 到 Primary 的连线。终点仍选左侧，把百分比从 87 调到 70。源码中的终点会变成 `writer.port-left-70`。另一条线仍落在 `writer.port-left-25`。
+3. 切换到**俯视图**，确认主库有两条实线入站，只有一条复制虚线指向备库。切回等距图检查标签。Studio 会保存对当前文件的修改。
+
+也可以让 Agent 把 Confluence B 改名为 Wiki B，保留伸缩组，并列出改名前后所有涉及 Primary 的连接。[继续练习双可用区布线](/zh/guides/cloud-services)。
+
+## 从 draw.io 的分组和端点入手
+
+[draw.io 的 AWS 教程](https://www.drawio.com/docs/diagram-types/aws-diagrams/)用重叠的分组框表达归属，并讲解了固定和浮动连接点。这里把同类场景重新绘成两张等距图，用分组承载子网内的节点，用范围标记跨子网的伸缩策略。只写节点 ID 可让路由器选择端点，写成 `writer.port-left-70` 则指定边和位置。图中的箭头按本例选定的请求路径补画。
+
+[English](/examples/aws-confluence) · [安装 iso-topology](/zh/getting-started/01-install) · [Gallery](/gallery)
+
+---
+
+## 用三张等距图排查 Azure Web 应用的导出任务
+Source: https://iso-topology.beauty/zh/examples/azure-jobs
+
+导出接口返回 202，文件却迟迟没生成。分开查看入口、队列和读模型，再复制一套与生产数据库隔离的任务组。
+
+点了导出，接口返回 **202 Accepted**。一分钟过去，报表还没生成。先看中间的队列。这个应用在消息入队后就会响应，函数此时可能还没把结果写入数据库。
+
+![Web App 通过队列把任务交给 Function，结果写入 Azure SQL，黑色虚线通向监控和日志](/assets/field-notes/azure-jobs.png)
+
+[可编辑工程](/assets/field-notes/azure-jobs.isotopo.json) · [放大 SVG](/assets/field-notes/azure-jobs.svg) · [YAML 源码](/assets/field-notes/azure-jobs.yaml)
+
+沿蓝色实线找最后一次成功的操作。消息入队了吗？函数执行了吗？结果提交了吗？黑色虚线表示诊断数据流，沿线可以找到 Monitor 和 Log Analytics。这个处理方式可参考微软的[异步请求与响应模式](https://learn.microsoft.com/en-us/azure/architecture/patterns/asynchronous-request-reply)。
+
+## 请求到达应用了吗？
+
+![浏览器分别查询 DNS 和身份服务，Front Door 将应用请求送到 Web App，静态文件由 Blob Storage 提供](/assets/field-notes/azure-front-door.png)
+
+[可编辑工程](/assets/field-notes/azure-front-door.isotopo.json) · [放大 SVG](/assets/field-notes/azure-front-door.svg) · [YAML 源码](/assets/field-notes/azure-front-door.yaml)
+
+即使图片能加载，导出接口也可能不可用。Front Door 可以从缓存或 Blob Storage 取回图片，此时 Web App 源站可能已经离线。两条黑色虚线分别表示域名查询和登录。三张图中的 **Web App** 都指同一个服务。
+
+## 为什么数据库已有结果，页面还在等待？
+
+![Web App 查询 Redis 和 AI Search，虚线分别追溯到 Azure SQL 和 Cosmos DB](/assets/field-notes/azure-reads.png)
+
+[可编辑工程](/assets/field-notes/azure-reads.isotopo.json) · [放大 SVG](/assets/field-notes/azure-reads.svg) · [YAML 源码](/assets/field-notes/azure-reads.yaml)
+
+如果导出已完成，状态面板仍显示等待，先查 SQL 里的记录，再看 Redis 对应键的值和过期时间。如果是搜索结果缺失，则要核对索引已经处理到哪次 Cosmos DB 更新。这里的虚线只表示数据来源，省略了负责刷新缓存的应用逻辑和更新搜索结果的索引器。
+
+## 给测试环境复制一套后台任务
+
+[draw.io 的 Azure 教程](https://www.drawio.com/docs/diagram-types/azure-diagrams/)建议按逻辑块拆图，把可复用的部分放进暂存区。这个等距版本把 Web App、Queue 和 Function 放进 **Jobs**，复制时只带走组内的两条连接。
+
+下载第一张图的 **azure-jobs.yaml**。两次设计使用相同宽度，便于逐条比较走线。
+
+```sh
+isotopo design --width 1920 azure-jobs.yaml production
+isotopo design --width 1920 --reading-views --clone app azure-jobs.yaml staging
+isotopo review production/project.isotopo.json staging/project.isotopo.json --json
+```
+
+检查报告应显示**新增 2 条连接，原有 6 条线路未变**。打开 `staging/clone.json` 查看排除的 3 条外部连接。新函数还没有 SQL 目标，等确定测试库后再补这条线。
+
+在 [Studio](/zh/guides/studio) 里，右键点击 **Jobs**，选择**复制**，保留所有外部连接的复选框为空。想交给另一个工程复用，可以选**保存组件**。
+
+让 Agent 复查时，要求它列出所有从新组指向生产服务的连接。预期为空。[继续练习仅复制数据库同步关系](/zh/guides/cloud-services)。
+
+[English](/examples/azure-jobs) · [安装 iso-topology](/zh/getting-started/01-install) · [Gallery](/gallery)
+
+---
+
 ## 用自己的 Logo 画一张物流架构图
 Source: https://iso-topology.beauty/zh/examples/custom-logos
 
@@ -13311,6 +13841,128 @@ isotopo studio kite.isotopo.json
 打开 `review/topology.svg`，看中央的风筝、左下的仓库条码和最右侧的定位标志是否都在。再到 Studio 里给 Fleet 改个名字，保存后刷新。需要继续改图的同事拿项目文件，看图的同事拿导出的 SVG。
 
 [回到 Gallery](/gallery) · [在 CI 里检查架构图变更](/zh/articles/verify-architecture-diagram-changes)
+
+---
+
+## 把蓝牙传感器和 HTTPS 电表画进同一条 Google Cloud 数据管道
+Source: https://iso-topology.beauty/zh/examples/gcp-sensors
+
+从蓝牙网关和 HTTPS 上报两条路径追到 Pub/Sub，再看 Dataflow 如何把原始消息和查询数据分开保存。
+
+低功耗蓝牙传感器和 HTTPS 电表都在上报读数。只有传感器需要附近的网关，两路数据从哪里开始共用同一条管道？
+
+![蓝牙传感器经网关进入 Pub/Sub，电表经 HTTPS 上报，Dataflow 分别输出到 Cloud Storage 和 BigQuery](/assets/field-notes/gcp-sensors.png)
+
+[可编辑工程](/assets/field-notes/gcp-sensors.isotopo.json) · [放大 SVG](/assets/field-notes/gcp-sensors.svg) · [YAML 源码](/assets/field-notes/gcp-sensors.yaml)
+
+先看进入 **Pub/Sub** 的两支箭头。网关把本地的蓝牙读数转换成消息，电表则可以直接通过 HTTPS 发布。这里假设两端都已获授权，省略了凭据和设备注册流程。
+
+## 为什么画两条输出线？
+
+在这个例子里，Dataflow 把原始消息存进 Cloud Storage，把整理过的记录写入 BigQuery。如果归档里能找到读数，查询表里却没有，先用消息 ID 核对处理日志和写表结果。一条分支写入成功，不能证明另一条也完成了。
+
+## 核对哪些设备依赖网关
+
+下载可编辑工程，用 [Studio](/zh/guides/studio) 打开。
+
+```sh
+isotopo studio gcp-sensors.isotopo.json
+```
+
+切换到**俯视图**，沿 Sensor → Gateway → Pub/Sub 走一遍，再从 Meter 直接追到 Pub/Sub。让 Agent 把 Meter 改名为 Pump 2。核对网关仍只有一条入线，Dataflow 仍有两条出线。
+
+这张图取材于 [draw.io 传感器数据流模板](https://github.com/jgraph/drawio-diagrams/blob/844e04e13de45dec8e5c57b503b66ef859517bca/templates/gcp/internet_of_things_sensor_stream_ingest_and_processing.xml)，保留一条归档路径和一条查询路径。浅绿和浅紫底板区分设备协议，浅蓝表示云端处理阶段。蓝色箭头的线宽是节点边框的两倍，缩小后依然容易看清方向。
+
+[继续追踪家庭网络里的 MQTT 消息](/zh/examples/home-lab)
+
+[English](/examples/gcp-sensors) · [安装 iso-topology](/zh/getting-started/01-install) · [Gallery](/gallery)
+
+---
+
+## 家庭实验室里的摄像头、MQTT 和 VLAN 怎么画
+Source: https://iso-topology.beauty/zh/examples/home-lab
+
+用两块等距底板区分 IoT 和家庭实验室，画清录像机拉流、传感器发布和手机访问方向，再给车库加一台摄像头。
+
+视频从摄像头传出来，箭头就一定从摄像头出发吗？这张图画的是谁发起操作。**Recorder** 主动拉流，所以箭头从录像机指向摄像头。MQTT 部分则按应用层的发布和投递方向画。
+
+![手机通过录像机查看摄像头，传感器经 MQTT 把读数送到家庭中枢](/assets/field-notes/home-lab.png)
+
+[可编辑工程](/assets/field-notes/home-lab.isotopo.json) · [放大 SVG](/assets/field-notes/home-lab.svg) · [YAML 源码](/assets/field-notes/home-lab.yaml)
+
+## 先确定两块底板代表什么
+
+黄色底板是 VLAN 30，放摄像头和传感器。紫色底板是 VLAN 10，放录像机和 MQTT 消息代理。手机和家庭中枢的网络归属在这张图里省略。
+
+- **看视频**时从 Phone 追到 Recorder，再到 Camera。录像机拉流，手机只访问录像机。
+- **看传感器读数**时从 Sensor 追到 MQTT，再到 Home hub。消息代理把读数投递给订阅者。仅凭这条投递箭头，无法推断谁建立了 TCP 连接。
+
+[draw.io 的家庭实验室教程](https://www.drawio.com/docs/diagram-types/home-lab-diagrams/)用容器分区。这里用两块等距底板表示 VLAN。如果还要记录交换机端口和网线，建议单独画一张物理连接图。
+
+## 给车库加一台摄像头
+
+下载上方工程，让 Agent 在工程所在目录执行下面的任务。
+
+```text
+用 iso-topology 编辑 home-lab.isotopo.json 的副本。
+在 IoT 组里加一台 Garage Cam，画一条 Recorder → Garage Cam 的连接。
+保留原有的五条连接，手机仍然只通过录像机查看视频。
+展示等距图和俯视图，保存 SVG 和可编辑工程。
+```
+
+从 Recorder 出发，现在应该能找到两台摄像头。想从另一个角度核对原图，可以运行下面的命令，再打开 `plan/topology.svg`。
+
+```sh
+isotopo render --projection top --report home-lab.isotopo.json plan
+```
+
+[换成自己的设备图标](/zh/examples/custom-logos) · [分开画 DNS 查询和应用流量](/zh/examples/hybrid-tunnel)
+
+[English](/examples/home-lab) · [安装 iso-topology](/zh/getting-started/01-install) · [Gallery](/gallery)
+
+---
+
+## 混合网络排障图怎么画？把 DNS 查询和 VPN 路径分开
+Source: https://iso-topology.beauty/zh/examples/hybrid-tunnel
+
+构建机能到达私有 IP，却解析不了域名。用一张等距图检查本地 DNS 转发、Azure 入站终结点和站点间 VPN。
+
+构建机能到达 API 的私有 IP，构建日志却提示找不到主机。先从 **Build host** 沿黑色虚线走一遍，看看查询送到了哪里。
+
+![构建机把查询交给本地 DNS，私有域名转发到 Azure 的入站终结点，应用连接经过两端 VPN 网关](/assets/field-notes/hybrid-tunnel.png)
+
+[可编辑工程](/assets/field-notes/hybrid-tunnel.isotopo.json) · [放大 SVG](/assets/field-notes/hybrid-tunnel.svg) · [YAML 源码](/assets/field-notes/hybrid-tunnel.yaml)
+
+## 分开画出查询和连接
+
+| 排查问题 | 图中路径 | 需要核对的配置 |
+| --- | --- | --- |
+| 构建机向谁查询？ | Build host → Local DNS | 主机实际使用的 DNS 服务器 |
+| 谁负责解析私有域名？ | Local DNS → DNS inbound | 后缀对应的转发规则和入站 IP |
+| 拿到地址后，连接怎么走？ | Build host → VPN edge → VPN GW → Private API | 解析出的地址与两端的路由 |
+
+虚线表示**逻辑上的 DNS 查询**，它同样经过站点间连接。把这条线单独画在上方，方便核对转发关系。这里的 **DNS inbound** 是 VNet 内的 [Azure DNS Private Resolver 入站终结点](https://learn.microsoft.com/en-us/azure/dns/dns-private-resolver-overview/)。图里记录的是预期路径，实际连通性要在环境中另行验证。
+
+## 给故障复盘留一张对照图
+
+下载工程，保留原件，用 [Studio](/zh/guides/studio) 打开副本。
+
+```sh
+cp hybrid-tunnel.isotopo.json missing-forwarder.isotopo.json
+isotopo studio missing-forwarder.isotopo.json
+```
+
+只删除从 **Local DNS** 到 **DNS inbound** 的虚线，保存后停止 Studio，再比较两份工程。
+
+```sh
+isotopo review hybrid-tunnel.isotopo.json missing-forwarder.isotopo.json --json
+```
+
+预期移除 1 条连接，保留 4 条。如果网关也消失了，就把传输路径一起改掉了。也可以把这条删除要求直接交给 Agent，让它报告保留的连接。
+
+[draw.io 的网络基础设施教程](https://www.drawio.com/docs/diagram-types/network-diagrams/)讨论了物理和逻辑视图。这个版本用两块等距底板区分站点，用线型区分查询和应用访问。
+
+[English](/examples/hybrid-tunnel) · [安装 iso-topology](/zh/getting-started/01-install) · [Gallery](/gallery)
 
 ---
 
@@ -14397,6 +15049,14 @@ https://iso-topology.beauty/zh/guides/cloud-services
 ```
 
 使用 MCP 时，先向 `iso_capabilities` 传入 `{"section":"templates","template":"aws-dual-az"}`。把返回的 YAML 作为 `dsl` 传给 `iso_design`。用 `{"section":"services","query":"队列"}` 查询带版本的图标引用。
+
+## 选一个完整系统练手
+
+- [AWS 上的 Confluence](/zh/examples/aws-confluence) 从反向代理追到两个私有子网。B 区的写入会落在哪个库？
+- [Azure Web 应用](/zh/examples/azure-jobs) 分开画入口、后台任务和查询。试着复制一套任务组，保留组内连线，隔离生产库。
+- [Google Cloud 传感器数据流](/zh/examples/gcp-sensors) 沿蓝牙和 HTTPS 两条支路找到汇合点，再核对归档和查询去向。
+- [混合网络](/zh/examples/hybrid-tunnel) 分开画 DNS 转发和 VPN 路径。只删一条连接，演示域名解析故障。
+- [家庭实验室](/zh/examples/home-lab) 把摄像头和录像机放到不同的 VLAN，沿箭头找到主动发起拉流的设备。
 
 ## 更多项目
 

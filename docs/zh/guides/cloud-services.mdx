@@ -146,6 +146,14 @@ https://iso-topology.beauty/zh/guides/cloud-services
 
 使用 MCP 时，先向 `iso_capabilities` 传入 `{"section":"templates","template":"aws-dual-az"}`。把返回的 YAML 作为 `dsl` 传给 `iso_design`。用 `{"section":"services","query":"队列"}` 查询带版本的图标引用。
 
+## 选一个完整系统练手
+
+- [AWS 上的 Confluence](/zh/examples/aws-confluence) 从反向代理追到两个私有子网。B 区的写入会落在哪个库？
+- [Azure Web 应用](/zh/examples/azure-jobs) 分开画入口、后台任务和查询。试着复制一套任务组，保留组内连线，隔离生产库。
+- [Google Cloud 传感器数据流](/zh/examples/gcp-sensors) 沿蓝牙和 HTTPS 两条支路找到汇合点，再核对归档和查询去向。
+- [混合网络](/zh/examples/hybrid-tunnel) 分开画 DNS 转发和 VPN 路径。只删一条连接，演示域名解析故障。
+- [家庭实验室](/zh/examples/home-lab) 把摄像头和录像机放到不同的 VLAN，沿箭头找到主动发起拉流的设备。
+
 ## 更多项目
 
 ![Cloudflare Worker 将请求送往 AWS 或 Azure，两个源站各有自己的队列](/assets/cloud/multi-origin.png)

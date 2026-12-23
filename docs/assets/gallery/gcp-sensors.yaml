@@ -1,0 +1,158 @@
+canvas: {iconMode: face, background: '#FFFFFF', padding: 30}
+theme:
+  text: {family: Source Sans Pro, size: 23, color: '#555B62'}
+nodes:
+  scene:
+    shape: composite
+    parts:
+    - id: devices
+      label: BLE
+      shape: group
+      geom: {h: 14}
+      offset: {wx: 0, wy: 0}
+      style:
+        palette: {top: '#F1F8E9', left: '#D1E5C5', right: '#E5F0DD'}
+        stroke: {color: none, width: 0}
+        text: {color: '#717171', size: 29, weight: '400'}
+      parts:
+      - id: sensor
+        label: Sensor
+        icon: iso://glyph/gauge/757575
+        shape: rectangle
+        geom: {w: 168, d: 144, h: 18}
+        offset: {wx: 44, wy: 72, wz: 16}
+        style:
+          palette: {top: '#FFFFFF', left: '#DDDDDD', right: '#F6F6F6'}
+          stroke: {color: '#DDDDDD', width: 2.5}
+          text: {orient: screen, color: '#555B62', weight: '400', size: 33, boxBg: '#FFFFFF'}
+      - id: bridge
+        label: Gateway
+        icon: iso://glyph/stream/757575
+        shape: rectangle
+        geom: {w: 168, d: 144, h: 18}
+        offset: {wx: 290, wy: 72, wz: 16}
+        style:
+          palette: {top: '#FFFFFF', left: '#DDDDDD', right: '#F6F6F6'}
+          stroke: {color: '#DDDDDD', width: 2.5}
+          text: {orient: screen, color: '#555B62', weight: '400', size: 33, boxBg: '#FFFFFF'}
+    - id: client
+      label: HTTPS
+      shape: group
+      geom: {h: 14}
+      offset: {wx: 246, wy: 360}
+      style:
+        palette: {top: '#F3E5F5', left: '#E1CCE9', right: '#EBDDF3'}
+        stroke: {color: none, width: 0}
+        text: {color: '#717171', size: 29, weight: '400'}
+      parts:
+      - id: meter
+        label: Meter
+        icon: iso://glyph/mobile/757575
+        shape: rectangle
+        geom: {w: 168, d: 144, h: 18}
+        offset: {wx: 44, wy: 72, wz: 16}
+        style:
+          palette: {top: '#FFFFFF', left: '#DDDDDD', right: '#F6F6F6'}
+          stroke: {color: '#DDDDDD', width: 2.5}
+          text: {orient: screen, color: '#555B62', weight: '400', size: 33, boxBg: '#FFFFFF'}
+    - id: ingest
+      label: Ingest
+      shape: group
+      geom: {h: 14}
+      offset: {wx: 570, wy: 166}
+      style:
+        palette: {top: '#E1F5FE', left: '#B6D8E9', right: '#D3EFFD'}
+        stroke: {color: none, width: 0}
+        text: {color: '#717171', size: 29, weight: '400'}
+      parts:
+      - id: topic
+        label: Pub/Sub
+        icon: cloud://gcp@1/pubsub
+        shape: rectangle
+        geom: {w: 168, d: 144, h: 18}
+        offset: {wx: 44, wy: 72, wz: 16}
+        style:
+          palette: {top: '#FFFFFF', left: '#DDDDDD', right: '#F6F6F6'}
+          stroke: {color: '#DDDDDD', width: 2.5}
+          text: {orient: screen, color: '#555B62', weight: '400', size: 33, boxBg: '#FFFFFF'}
+      - id: flow
+        label: Dataflow
+        icon: cloud://gcp@1/dataflow
+        shape: rectangle
+        geom: {w: 168, d: 144, h: 18}
+        offset: {wx: 290, wy: 72, wz: 16}
+        style:
+          palette: {top: '#FFFFFF', left: '#DDDDDD', right: '#F6F6F6'}
+          stroke: {color: '#DDDDDD', width: 2.5}
+          text: {orient: screen, color: '#555B62', weight: '400', size: 33, boxBg: '#FFFFFF'}
+    - id: archive
+      label: Raw
+      shape: group
+      geom: {h: 14}
+      offset: {wx: 1166, wy: 0}
+      style:
+        palette: {top: '#E1F5FE', left: '#B6D8E9', right: '#D3EFFD'}
+        stroke: {color: none, width: 0}
+        text: {color: '#717171', size: 29, weight: '400'}
+      parts:
+      - id: bucket
+        label: Storage
+        icon: cloud://gcp@1/storage
+        shape: rectangle
+        geom: {w: 168, d: 144, h: 18}
+        offset: {wx: 44, wy: 72, wz: 16}
+        style:
+          palette: {top: '#FFFFFF', left: '#DDDDDD', right: '#F6F6F6'}
+          stroke: {color: '#DDDDDD', width: 2.5}
+          text: {orient: screen, color: '#555B62', weight: '400', size: 33, boxBg: '#FFFFFF'}
+    - id: query
+      label: Query
+      shape: group
+      geom: {h: 14}
+      offset: {wx: 1166, wy: 360}
+      style:
+        palette: {top: '#E1F5FE', left: '#B6D8E9', right: '#D3EFFD'}
+        stroke: {color: none, width: 0}
+        text: {color: '#717171', size: 29, weight: '400'}
+      parts:
+      - id: bq
+        label: BigQuery
+        icon: cloud://gcp@1/bigquery
+        shape: rectangle
+        geom: {w: 168, d: 144, h: 18}
+        offset: {wx: 44, wy: 72, wz: 16}
+        style:
+          palette: {top: '#FFFFFF', left: '#DDDDDD', right: '#F6F6F6'}
+          stroke: {color: '#DDDDDD', width: 2.5}
+          text: {orient: screen, color: '#555B62', weight: '400', size: 33, boxBg: '#FFFFFF'}
+    connectors:
+    - from: sensor.port-right
+      to: bridge.port-left
+      routing: orthogonal2
+      arrow: triangle
+      stroke: {color: '#4284F3', width: 5}
+    - from: bridge.port-right
+      to: topic.port-back
+      routing: orthogonal2
+      arrow: triangle
+      stroke: {color: '#4284F3', width: 5}
+    - from: meter.port-right
+      to: topic.port-front-89
+      routing: orthogonal2
+      arrow: triangle
+      stroke: {color: '#4284F3', width: 5}
+    - from: topic.port-right
+      to: flow.port-left
+      routing: orthogonal2
+      arrow: triangle
+      stroke: {color: '#4284F3', width: 5}
+    - from: flow.port-back
+      to: bucket.port-left
+      routing: orthogonal2
+      arrow: triangle
+      stroke: {color: '#4284F3', width: 5}
+    - from: flow.port-front
+      to: bq.port-left
+      routing: orthogonal2
+      arrow: triangle
+      stroke: {color: '#4284F3', width: 5}

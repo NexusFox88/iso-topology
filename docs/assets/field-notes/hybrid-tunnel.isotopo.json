@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "format": "yaml",
+  "source": "canvas: {iconMode: face, background: '#FFFFFF', padding: 30}\ntheme:\n  text: {family: Source Sans Pro, size: 23, color: '#181818'}\nnodes:\n  scene:\n    shape: composite\n    parts:\n    - id: office\n      label: Office\n      shape: group\n      geom: {h: 14}\n      offset: {wx: 0, wy: 0}\n      style:\n        palette: {top: '#E6E6E6', left: '#C9C9C9', right: '#D8D8D8'}\n        stroke: {color: none, width: 0}\n        text: {color: '#181818', size: 31, weight: '400'}\n      parts:\n      - id: work\n        label: Build host\n        icon: iso://glyph/terminal/50565C\n        shape: rectangle\n        geom: {w: 168, d: 144, h: 18}\n        offset: {wx: 46, wy: 72, wz: 16}\n        style:\n          palette: {top: '#FFFFFF', left: '#BBD5EB', right: '#DAE8FC'}\n          stroke: {color: '#BBD5EB', width: 1.2}\n          text: {orient: screen, color: '#181818', weight: '400', size: 29, boxBg: '#FFFFFF'}\n      - id: router\n        label: VPN edge\n        icon: iso://glyph/shield/50565C\n        shape: rectangle\n        geom: {w: 168, d: 144, h: 18}\n        offset: {wx: 342, wy: 72, wz: 16}\n        style:\n          palette: {top: '#FFFFFF', left: '#BBD5EB', right: '#DAE8FC'}\n          stroke: {color: '#BBD5EB', width: 1.2}\n          text: {orient: screen, color: '#181818', weight: '400', size: 29, boxBg: '#FFFFFF'}\n    - id: vnet\n      label: Azure VNet\n      shape: group\n      geom: {h: 14}\n      offset: {wx: 670, wy: 0}\n      style:\n        palette: {top: '#E6E6E6', left: '#C9C9C9', right: '#D8D8D8'}\n        stroke: {color: none, width: 0}\n        text: {color: '#181818', size: 31, weight: '400'}\n      parts:\n      - id: vpn\n        label: VPN GW\n        icon: iso://glyph/lock/0078D4\n        shape: rectangle\n        geom: {w: 168, d: 144, h: 18}\n        offset: {wx: 46, wy: 72, wz: 16}\n        style:\n          palette: {top: '#FFFFFF', left: '#BBD5EB', right: '#DAE8FC'}\n          stroke: {color: '#BBD5EB', width: 1.2}\n          text: {orient: screen, color: '#181818', weight: '400', size: 29, boxBg: '#FFFFFF'}\n      - id: service\n        label: Private API\n        icon: iso://glyph/code/0078D4\n        shape: rectangle\n        geom: {w: 168, d: 144, h: 18}\n        offset: {wx: 342, wy: 72, wz: 16}\n        style:\n          palette: {top: '#FFFFFF', left: '#BBD5EB', right: '#DAE8FC'}\n          stroke: {color: '#BBD5EB', width: 1.2}\n          text: {orient: screen, color: '#181818', weight: '400', size: 29, boxBg: '#FFFFFF'}\n    - id: dns\n      label: Local DNS\n      icon: iso://glyph/globe/0078D4\n      shape: rectangle\n      geom: {w: 168, d: 144, h: 18}\n      offset: {wx: 46, wy: -278, wz: 30}\n      style:\n        palette: {top: '#FFFFFF', left: '#BBD5EB', right: '#DAE8FC'}\n        stroke: {color: '#BBD5EB', width: 1.2}\n        text: {orient: screen, color: '#181818', weight: '400', size: 29, boxBg: '#FFFFFF'}\n    - id: zone\n      label: DNS inbound\n      icon: iso://glyph/globe/0078D4\n      shape: rectangle\n      geom: {w: 168, d: 144, h: 18}\n      offset: {wx: 1012, wy: -278, wz: 30}\n      style:\n        palette: {top: '#FFFFFF', left: '#BBD5EB', right: '#DAE8FC'}\n        stroke: {color: '#BBD5EB', width: 1.2}\n        text: {orient: screen, color: '#181818', weight: '400', size: 29, boxBg: '#FFFFFF'}\n    connectors:\n    - from: work.port-right\n      to: router.port-left\n      routing: orthogonal2\n      arrow: triangle\n      stroke: {color: '#6C8EBF', width: 2.4}\n    - from: router.port-right\n      to: vpn.port-left\n      routing: orthogonal2\n      arrow: triangle\n      stroke: {color: '#6C8EBF', width: 2.4}\n    - from: vpn.port-right\n      to: service.port-left\n      routing: orthogonal2\n      arrow: triangle\n      stroke: {color: '#6C8EBF', width: 2.4}\n    - from: work.port-back\n      to: dns.port-front\n      routing: orthogonal2\n      arrow: triangle\n      stroke: {color: '#222222', width: 2.4, dash: 8 6}\n    - from: dns.port-right\n      to: zone.port-left\n      routing: orthogonal2\n      arrow: triangle\n      stroke: {color: '#222222', width: 2.4, dash: 8 6}\n",
+  "layout_state": {
+    "presentation": "compact",
+    "purpose": "overview",
+    "display_width": 960,
+    "version": 1,
+    "positions": {
+      "dns": {
+        "x": 46,
+        "y": -278,
+        "z": 30,
+        "w": 168,
+        "d": 144,
+        "h": 18
+      },
+      "office": {
+        "x": 6,
+        "y": 32,
+        "z": 0,
+        "w": 544,
+        "d": 229.372,
+        "h": 14
+      },
+      "office/router": {
+        "x": 336,
+        "y": 40,
+        "z": 16,
+        "w": 168,
+        "d": 144,
+        "h": 18
+      },
+      "office/work": {
+        "x": 40,
+        "y": 40,
+        "z": 16,
+        "w": 168,
+        "d": 144,
+        "h": 18
+      },
+      "vnet": {
+        "x": 676,
+        "y": 32,
+        "z": 0,
+        "w": 544,
+        "d": 229.372,
+        "h": 14
+      },
+      "vnet/service": {
+        "x": 336,
+        "y": 40,
+        "z": 16,
+        "w": 168,
+        "d": 144,
+        "h": 18
+      },
+      "vnet/vpn": {
+        "x": 40,
+        "y": 40,
+        "z": 16,
+        "w": 168,
+        "d": 144,
+        "h": 18
+      },
+      "zone": {
+        "x": 1012,
+        "y": -278,
+        "z": 30,
+        "w": 168,
+        "d": 144,
+        "h": 18
+      }
+    }
+  }
+}

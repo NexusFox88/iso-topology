@@ -1,0 +1,109 @@
+{
+  "version": 1,
+  "format": "yaml",
+  "source": "canvas: { iconMode: face, background: '#FFFFFF', padding: 30, serviceAssets: {\"cloud://gcp@1/bigquery\":\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0IiBmaWxsPSJub25lIiBzdHJva2U9IiMzMzY3RDYiIGNvbG9yPSIjMzM2N0Q2IiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMy41IDE5LjVWOS40TDEyIDQuNWw4LjUgNC45djEwLjEiLz48cGF0aCBkPSJNNy41IDE5LjV2LTYuMmg5djYuMk03LjUgMTYuNGg5Ii8+PC9zdmc+\",\"cloud://gcp@1/dataflow\":\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0IiBmaWxsPSJub25lIiBzdHJva2U9IiMzMzY3RDYiIGNvbG9yPSIjMzM2N0Q2IiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNNC41IDQuNWgxNWwtNS42IDcuNHY2LjZsLTMuOC0yLjR2LTQuMnoiLz48L3N2Zz4=\",\"cloud://gcp@1/pubsub\":\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0IiBmaWxsPSJub25lIiBzdHJva2U9IiMzMzY3RDYiIGNvbG9yPSIjMzM2N0Q2IiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNNCA3aDE2TTQgMTJoMTZNNCAxN2gxMCIvPjwvc3ZnPg==\",\"cloud://gcp@1/storage\":\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0IiBmaWxsPSJub25lIiBzdHJva2U9IiMzMzY3RDYiIGNvbG9yPSIjMzM2N0Q2IiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTIgMy44YzMuMiAzLjcgNS4zIDYuNCA1LjMgOWE1LjMgNS4zIDAgMCAxLTEwLjYgMGMwLTIuNiAyLjEtNS4zIDUuMy05eiIvPjwvc3ZnPg==\"} }\ntheme:\n  text: {family: Source Sans Pro, size: 23, color: '#555B62'}\nnodes:\n  scene:\n    shape: composite\n    parts:\n    - id: devices\n      label: BLE\n      shape: group\n      geom: {h: 14}\n      offset: {wx: 0, wy: 0}\n      style:\n        palette: {top: '#F1F8E9', left: '#D1E5C5', right: '#E5F0DD'}\n        stroke: {color: none, width: 0}\n        text: {color: '#717171', size: 29, weight: '400'}\n      parts:\n      - id: sensor\n        label: Sensor\n        icon: iso://glyph/gauge/757575\n        shape: rectangle\n        geom: {w: 168, d: 144, h: 18}\n        offset: {wx: 44, wy: 72, wz: 16}\n        style:\n          palette: {top: '#FFFFFF', left: '#DDDDDD', right: '#F6F6F6'}\n          stroke: {color: '#DDDDDD', width: 2.5}\n          text: {orient: screen, color: '#555B62', weight: '400', size: 33, boxBg: '#FFFFFF'}\n      - id: bridge\n        label: Gateway\n        icon: iso://glyph/stream/757575\n        shape: rectangle\n        geom: {w: 168, d: 144, h: 18}\n        offset: {wx: 290, wy: 72, wz: 16}\n        style:\n          palette: {top: '#FFFFFF', left: '#DDDDDD', right: '#F6F6F6'}\n          stroke: {color: '#DDDDDD', width: 2.5}\n          text: {orient: screen, color: '#555B62', weight: '400', size: 33, boxBg: '#FFFFFF'}\n    - id: client\n      label: HTTPS\n      shape: group\n      geom: {h: 14}\n      offset: {wx: 246, wy: 360}\n      style:\n        palette: {top: '#F3E5F5', left: '#E1CCE9', right: '#EBDDF3'}\n        stroke: {color: none, width: 0}\n        text: {color: '#717171', size: 29, weight: '400'}\n      parts:\n      - id: meter\n        label: Meter\n        icon: iso://glyph/mobile/757575\n        shape: rectangle\n        geom: {w: 168, d: 144, h: 18}\n        offset: {wx: 44, wy: 72, wz: 16}\n        style:\n          palette: {top: '#FFFFFF', left: '#DDDDDD', right: '#F6F6F6'}\n          stroke: {color: '#DDDDDD', width: 2.5}\n          text: {orient: screen, color: '#555B62', weight: '400', size: 33, boxBg: '#FFFFFF'}\n    - id: ingest\n      label: Ingest\n      shape: group\n      geom: {h: 14}\n      offset: {wx: 570, wy: 166}\n      style:\n        palette: {top: '#E1F5FE', left: '#B6D8E9', right: '#D3EFFD'}\n        stroke: {color: none, width: 0}\n        text: {color: '#717171', size: 29, weight: '400'}\n      parts:\n      - id: topic\n        label: Pub/Sub\n        icon: cloud://gcp@1/pubsub\n        shape: rectangle\n        geom: {w: 168, d: 144, h: 18}\n        offset: {wx: 44, wy: 72, wz: 16}\n        style:\n          palette: {top: '#FFFFFF', left: '#DDDDDD', right: '#F6F6F6'}\n          stroke: {color: '#DDDDDD', width: 2.5}\n          text: {orient: screen, color: '#555B62', weight: '400', size: 33, boxBg: '#FFFFFF'}\n      - id: flow\n        label: Dataflow\n        icon: cloud://gcp@1/dataflow\n        shape: rectangle\n        geom: {w: 168, d: 144, h: 18}\n        offset: {wx: 290, wy: 72, wz: 16}\n        style:\n          palette: {top: '#FFFFFF', left: '#DDDDDD', right: '#F6F6F6'}\n          stroke: {color: '#DDDDDD', width: 2.5}\n          text: {orient: screen, color: '#555B62', weight: '400', size: 33, boxBg: '#FFFFFF'}\n    - id: archive\n      label: Raw\n      shape: group\n      geom: {h: 14}\n      offset: {wx: 1166, wy: 0}\n      style:\n        palette: {top: '#E1F5FE', left: '#B6D8E9', right: '#D3EFFD'}\n        stroke: {color: none, width: 0}\n        text: {color: '#717171', size: 29, weight: '400'}\n      parts:\n      - id: bucket\n        label: Storage\n        icon: cloud://gcp@1/storage\n        shape: rectangle\n        geom: {w: 168, d: 144, h: 18}\n        offset: {wx: 44, wy: 72, wz: 16}\n        style:\n          palette: {top: '#FFFFFF', left: '#DDDDDD', right: '#F6F6F6'}\n          stroke: {color: '#DDDDDD', width: 2.5}\n          text: {orient: screen, color: '#555B62', weight: '400', size: 33, boxBg: '#FFFFFF'}\n    - id: query\n      label: Query\n      shape: group\n      geom: {h: 14}\n      offset: {wx: 1166, wy: 360}\n      style:\n        palette: {top: '#E1F5FE', left: '#B6D8E9', right: '#D3EFFD'}\n        stroke: {color: none, width: 0}\n        text: {color: '#717171', size: 29, weight: '400'}\n      parts:\n      - id: bq\n        label: BigQuery\n        icon: cloud://gcp@1/bigquery\n        shape: rectangle\n        geom: {w: 168, d: 144, h: 18}\n        offset: {wx: 44, wy: 72, wz: 16}\n        style:\n          palette: {top: '#FFFFFF', left: '#DDDDDD', right: '#F6F6F6'}\n          stroke: {color: '#DDDDDD', width: 2.5}\n          text: {orient: screen, color: '#555B62', weight: '400', size: 33, boxBg: '#FFFFFF'}\n    connectors:\n    - from: sensor.port-right\n      to: bridge.port-left\n      routing: orthogonal2\n      arrow: triangle\n      stroke: {color: '#4284F3', width: 5}\n    - from: bridge.port-right\n      to: topic.port-back\n      routing: orthogonal2\n      arrow: triangle\n      stroke: {color: '#4284F3', width: 5}\n    - from: meter.port-right\n      to: topic.port-front-89\n      routing: orthogonal2\n      arrow: triangle\n      stroke: {color: '#4284F3', width: 5}\n    - from: topic.port-right\n      to: flow.port-left\n      routing: orthogonal2\n      arrow: triangle\n      stroke: {color: '#4284F3', width: 5}\n    - from: flow.port-back\n      to: bucket.port-left\n      routing: orthogonal2\n      arrow: triangle\n      stroke: {color: '#4284F3', width: 5}\n    - from: flow.port-front\n      to: bq.port-left\n      routing: orthogonal2\n      arrow: triangle\n      stroke: {color: '#4284F3', width: 5}\n",
+  "layout_state": {
+    "presentation": "compact",
+    "purpose": "overview",
+    "display_width": 960,
+    "version": 1,
+    "positions": {
+      "archive": {
+        "x": 1170,
+        "y": 32,
+        "z": 0,
+        "w": 248,
+        "d": 227.348,
+        "h": 14
+      },
+      "archive/bucket": {
+        "x": 40,
+        "y": 40,
+        "z": 16,
+        "w": 168,
+        "d": 144,
+        "h": 18
+      },
+      "client": {
+        "x": 250,
+        "y": 392,
+        "z": 0,
+        "w": 248,
+        "d": 227.348,
+        "h": 14
+      },
+      "client/meter": {
+        "x": 40,
+        "y": 40,
+        "z": 16,
+        "w": 168,
+        "d": 144,
+        "h": 18
+      },
+      "devices": {
+        "x": 4,
+        "y": 32,
+        "z": 0,
+        "w": 494,
+        "d": 227,
+        "h": 14
+      },
+      "devices/bridge": {
+        "x": 286,
+        "y": 40,
+        "z": 16,
+        "w": 168,
+        "d": 144,
+        "h": 18
+      },
+      "devices/sensor": {
+        "x": 40,
+        "y": 40,
+        "z": 16,
+        "w": 168,
+        "d": 144,
+        "h": 18
+      },
+      "ingest": {
+        "x": 574,
+        "y": 198,
+        "z": 0,
+        "w": 494,
+        "d": 233.49599999999998,
+        "h": 14
+      },
+      "ingest/flow": {
+        "x": 286,
+        "y": 40,
+        "z": 16,
+        "w": 168,
+        "d": 144,
+        "h": 18
+      },
+      "ingest/topic": {
+        "x": 40,
+        "y": 40,
+        "z": 16,
+        "w": 168,
+        "d": 144,
+        "h": 18
+      },
+      "query": {
+        "x": 1170,
+        "y": 392,
+        "z": 0,
+        "w": 248,
+        "d": 233.061,
+        "h": 14
+      },
+      "query/bq": {
+        "x": 40,
+        "y": 40,
+        "z": 16,
+        "w": 168,
+        "d": 144,
+        "h": 18
+      }
+    }
+  }
+}

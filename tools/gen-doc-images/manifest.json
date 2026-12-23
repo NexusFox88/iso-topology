@@ -548,6 +548,86 @@
       "png": [
         "docs/assets/cloud/multi-origin.png"
       ]
+    },
+    {
+      "source": "docs/assets/field-notes/aws-confluence.yaml",
+      "design": true,
+      "width": 960,
+      "portable": true,
+      "svg": "docs/assets/field-notes/aws-confluence.svg",
+      "png": [
+        "docs/assets/field-notes/aws-confluence.png"
+      ]
+    },
+    {
+      "source": "docs/assets/field-notes/aws-ingress.yaml",
+      "design": true,
+      "width": 960,
+      "portable": true,
+      "svg": "docs/assets/field-notes/aws-ingress.svg",
+      "png": [
+        "docs/assets/field-notes/aws-ingress.png"
+      ]
+    },
+    {
+      "source": "docs/assets/field-notes/azure-front-door.yaml",
+      "design": true,
+      "width": 960,
+      "portable": true,
+      "svg": "docs/assets/field-notes/azure-front-door.svg",
+      "png": [
+        "docs/assets/field-notes/azure-front-door.png"
+      ]
+    },
+    {
+      "source": "docs/assets/field-notes/azure-jobs.yaml",
+      "design": true,
+      "width": 960,
+      "portable": true,
+      "svg": "docs/assets/field-notes/azure-jobs.svg",
+      "png": [
+        "docs/assets/field-notes/azure-jobs.png"
+      ]
+    },
+    {
+      "source": "docs/assets/field-notes/azure-reads.yaml",
+      "design": true,
+      "width": 960,
+      "portable": true,
+      "svg": "docs/assets/field-notes/azure-reads.svg",
+      "png": [
+        "docs/assets/field-notes/azure-reads.png"
+      ]
+    },
+    {
+      "source": "docs/assets/field-notes/gcp-sensors.yaml",
+      "design": true,
+      "width": 960,
+      "portable": true,
+      "svg": "docs/assets/field-notes/gcp-sensors.svg",
+      "png": [
+        "docs/assets/field-notes/gcp-sensors.png"
+      ]
+    },
+    {
+      "source": "docs/assets/field-notes/home-lab.yaml",
+      "design": true,
+      "width": 960,
+      "portable": true,
+      "svg": "docs/assets/field-notes/home-lab.svg",
+      "png": [
+        "docs/assets/field-notes/home-lab.png"
+      ]
+    },
+    {
+      "source": "docs/assets/field-notes/hybrid-tunnel.yaml",
+      "design": true,
+      "width": 960,
+      "portable": true,
+      "svg": "docs/assets/field-notes/hybrid-tunnel.svg",
+      "png": [
+        "docs/assets/field-notes/hybrid-tunnel.png"
+      ]
     }
   ],
   "excluded": {

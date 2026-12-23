@@ -1,0 +1,93 @@
+canvas: {iconMode: face, background: '#FFFFFF', padding: 30}
+theme:
+  text: {family: Source Sans Pro, size: 23, color: '#181818'}
+nodes:
+  scene:
+    shape: composite
+    parts:
+    - id: browser
+      label: Browser
+      icon: iso://glyph/browser/50565C
+      shape: rectangle
+      geom: {w: 168, d: 144, h: 18}
+      offset: {wx: 0, wy: 0, wz: 30}
+      style:
+        palette: {top: '#FFFFFF', left: '#BBD5EB', right: '#DAE8FC'}
+        stroke: {color: '#BBD5EB', width: 1.2}
+        text: {orient: screen, color: '#181818', weight: '400', size: 29, boxBg: '#FFFFFF'}
+    - id: dns
+      label: Azure DNS
+      icon: iso://glyph/globe/0078D4
+      shape: rectangle
+      geom: {w: 168, d: 144, h: 18}
+      offset: {wx: 0, wy: -304, wz: 30}
+      style:
+        palette: {top: '#FFFFFF', left: '#BBD5EB', right: '#DAE8FC'}
+        stroke: {color: '#BBD5EB', width: 1.2}
+        text: {orient: screen, color: '#181818', weight: '400', size: 29, boxBg: '#FFFFFF'}
+    - id: identity
+      label: Entra ID
+      icon: iso://glyph/key/0078D4
+      shape: rectangle
+      geom: {w: 168, d: 144, h: 18}
+      offset: {wx: 0, wy: 304, wz: 30}
+      style:
+        palette: {top: '#FFFFFF', left: '#BBD5EB', right: '#DAE8FC'}
+        stroke: {color: '#BBD5EB', width: 1.2}
+        text: {orient: screen, color: '#181818', weight: '400', size: 29, boxBg: '#FFFFFF'}
+    - id: front
+      label: Front Door
+      icon: cloud://azure@1/front-door
+      shape: rectangle
+      geom: {w: 168, d: 144, h: 18}
+      offset: {wx: 327, wy: 0, wz: 30}
+      style:
+        palette: {top: '#FFFFFF', left: '#BBD5EB', right: '#DAE8FC'}
+        stroke: {color: '#BBD5EB', width: 1.2}
+        text: {orient: screen, color: '#181818', weight: '400', size: 29, boxBg: '#FFFFFF'}
+    - id: origin
+      label: Web App
+      icon: cloud://azure@1/web-app
+      shape: rectangle
+      geom: {w: 168, d: 144, h: 18}
+      offset: {wx: 665, wy: 0, wz: 30}
+      style:
+        palette: {top: '#FFFFFF', left: '#BBD5EB', right: '#DAE8FC'}
+        stroke: {color: '#BBD5EB', width: 1.2}
+        text: {orient: screen, color: '#181818', weight: '400', size: 29, boxBg: '#FFFFFF'}
+    - id: static
+      label: Blob Storage
+      icon: iso://glyph/lake/00BEF2
+      shape: rectangle
+      geom: {w: 168, d: 144, h: 18}
+      offset: {wx: 327, wy: 304, wz: 30}
+      style:
+        palette: {top: '#FFFFFF', left: '#BBD5EB', right: '#DAE8FC'}
+        stroke: {color: '#BBD5EB', width: 1.2}
+        text: {orient: screen, color: '#181818', weight: '400', size: 29, boxBg: '#FFFFFF'}
+    connectors:
+    - from: browser.port-back
+      to: dns.port-front
+      routing: orthogonal2
+      arrow: triangle
+      stroke: {color: '#222222', width: 2.4, dash: 8 6}
+    - from: browser.port-front
+      to: identity.port-back
+      routing: orthogonal2
+      arrow: triangle
+      stroke: {color: '#222222', width: 2.4, dash: 8 6}
+    - from: browser.port-right
+      to: front.port-left
+      routing: orthogonal2
+      arrow: triangle
+      stroke: {color: '#6C8EBF', width: 2.4}
+    - from: front.port-right
+      to: origin.port-left
+      routing: orthogonal2
+      arrow: triangle
+      stroke: {color: '#6C8EBF', width: 2.4}
+    - from: front.port-front
+      to: static.port-back
+      routing: orthogonal2
+      arrow: triangle
+      stroke: {color: '#6C8EBF', width: 2.4}

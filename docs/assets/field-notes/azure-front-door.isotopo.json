@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "format": "yaml",
+  "source": "canvas: { iconMode: face, background: '#FFFFFF', padding: 30, serviceAssets: {\"cloud://azure@1/front-door\":\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0IiBmaWxsPSJub25lIiBzdHJva2U9IiMwMDc4RDQiIGNvbG9yPSIjMDA3OEQ0IiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48Y2lyY2xlIGN4PSIxMiIgY3k9IjEyIiByPSI5Ii8+PHBhdGggZD0iTTMgMTJoMTgiLz48ZWxsaXBzZSBjeD0iMTIiIGN5PSIxMiIgcng9IjQuMiIgcnk9IjkiLz48L3N2Zz4=\",\"cloud://azure@1/web-app\":\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0IiBmaWxsPSJub25lIiBzdHJva2U9IiMwMDc4RDQiIGNvbG9yPSIjMDA3OEQ0IiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cmVjdCB4PSIzIiB5PSI0LjUiIHdpZHRoPSIxOCIgaGVpZ2h0PSIxNSIgcng9IjIiLz48cGF0aCBkPSJNMyA5aDE4TTYgNi44aC4wMU04LjUgNi44aC4wMSIvPjwvc3ZnPg==\"} }\ntheme:\n  text: {family: Source Sans Pro, size: 23, color: '#181818'}\nnodes:\n  scene:\n    shape: composite\n    parts:\n    - id: browser\n      label: Browser\n      icon: iso://glyph/browser/50565C\n      shape: rectangle\n      geom: {w: 168, d: 144, h: 18}\n      offset: {wx: 0, wy: 0, wz: 30}\n      style:\n        palette: {top: '#FFFFFF', left: '#BBD5EB', right: '#DAE8FC'}\n        stroke: {color: '#BBD5EB', width: 1.2}\n        text: {orient: screen, color: '#181818', weight: '400', size: 29, boxBg: '#FFFFFF'}\n    - id: dns\n      label: Azure DNS\n      icon: iso://glyph/globe/0078D4\n      shape: rectangle\n      geom: {w: 168, d: 144, h: 18}\n      offset: {wx: 0, wy: -304, wz: 30}\n      style:\n        palette: {top: '#FFFFFF', left: '#BBD5EB', right: '#DAE8FC'}\n        stroke: {color: '#BBD5EB', width: 1.2}\n        text: {orient: screen, color: '#181818', weight: '400', size: 29, boxBg: '#FFFFFF'}\n    - id: identity\n      label: Entra ID\n      icon: iso://glyph/key/0078D4\n      shape: rectangle\n      geom: {w: 168, d: 144, h: 18}\n      offset: {wx: 0, wy: 304, wz: 30}\n      style:\n        palette: {top: '#FFFFFF', left: '#BBD5EB', right: '#DAE8FC'}\n        stroke: {color: '#BBD5EB', width: 1.2}\n        text: {orient: screen, color: '#181818', weight: '400', size: 29, boxBg: '#FFFFFF'}\n    - id: front\n      label: Front Door\n      icon: cloud://azure@1/front-door\n      shape: rectangle\n      geom: {w: 168, d: 144, h: 18}\n      offset: {wx: 327, wy: 0, wz: 30}\n      style:\n        palette: {top: '#FFFFFF', left: '#BBD5EB', right: '#DAE8FC'}\n        stroke: {color: '#BBD5EB', width: 1.2}\n        text: {orient: screen, color: '#181818', weight: '400', size: 29, boxBg: '#FFFFFF'}\n    - id: origin\n      label: Web App\n      icon: cloud://azure@1/web-app\n      shape: rectangle\n      geom: {w: 168, d: 144, h: 18}\n      offset: {wx: 665, wy: 0, wz: 30}\n      style:\n        palette: {top: '#FFFFFF', left: '#BBD5EB', right: '#DAE8FC'}\n        stroke: {color: '#BBD5EB', width: 1.2}\n        text: {orient: screen, color: '#181818', weight: '400', size: 29, boxBg: '#FFFFFF'}\n    - id: static\n      label: Blob Storage\n      icon: iso://glyph/lake/00BEF2\n      shape: rectangle\n      geom: {w: 168, d: 144, h: 18}\n      offset: {wx: 327, wy: 304, wz: 30}\n      style:\n        palette: {top: '#FFFFFF', left: '#BBD5EB', right: '#DAE8FC'}\n        stroke: {color: '#BBD5EB', width: 1.2}\n        text: {orient: screen, color: '#181818', weight: '400', size: 29, boxBg: '#FFFFFF'}\n    connectors:\n    - from: browser.port-back\n      to: dns.port-front\n      routing: orthogonal2\n      arrow: triangle\n      stroke: {color: '#222222', width: 2.4, dash: 8 6}\n    - from: browser.port-front\n      to: identity.port-back\n      routing: orthogonal2\n      arrow: triangle\n      stroke: {color: '#222222', width: 2.4, dash: 8 6}\n    - from: browser.port-right\n      to: front.port-left\n      routing: orthogonal2\n      arrow: triangle\n      stroke: {color: '#6C8EBF', width: 2.4}\n    - from: front.port-right\n      to: origin.port-left\n      routing: orthogonal2\n      arrow: triangle\n      stroke: {color: '#6C8EBF', width: 2.4}\n    - from: front.port-front\n      to: static.port-back\n      routing: orthogonal2\n      arrow: triangle\n      stroke: {color: '#6C8EBF', width: 2.4}\n",
+  "layout_state": {
+    "presentation": "compact",
+    "purpose": "overview",
+    "display_width": 960,
+    "version": 1,
+    "positions": {
+      "browser": {
+        "x": 0,
+        "y": 0,
+        "z": 30,
+        "w": 168,
+        "d": 144,
+        "h": 18
+      },
+      "dns": {
+        "x": 0,
+        "y": -304,
+        "z": 30,
+        "w": 168,
+        "d": 144,
+        "h": 18
+      },
+      "front": {
+        "x": 327,
+        "y": 0,
+        "z": 30,
+        "w": 168,
+        "d": 144,
+        "h": 18
+      },
+      "identity": {
+        "x": 0,
+        "y": 304,
+        "z": 30,
+        "w": 168,
+        "d": 144,
+        "h": 18
+      },
+      "origin": {
+        "x": 665,
+        "y": 0,
+        "z": 30,
+        "w": 168,
+        "d": 144,
+        "h": 18
+      },
+      "static": {
+        "x": 327,
+        "y": 304,
+        "z": 30,
+        "w": 168,
+        "d": 144,
+        "h": 18
+      }
+    }
+  }
+}

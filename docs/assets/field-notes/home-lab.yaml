@@ -1,0 +1,113 @@
+canvas: {iconMode: face, background: '#FFF9EE', padding: 30}
+theme:
+  text: {family: Source Sans Pro, size: 23, color: '#2E2537'}
+nodes:
+  scene:
+    shape: composite
+    parts:
+    - id: iot
+      label: IoT / VLAN 30
+      shape: group
+      geom: {h: 14}
+      offset: {wx: 0, wy: 0}
+      style:
+        palette: {top: '#FFE56D', left: '#E69038', right: '#FFC64F'}
+        stroke: {color: '#312039', width: 1.7}
+        text: {color: '#312039', size: 27, weight: '700'}
+      parts:
+      - id: sensor
+        label: Sensor
+        icon: iso://glyph/gauge/29213A
+        shape: rectangle
+        geom: {w: 168, d: 144, h: 30}
+        offset: {wx: 56, wy: 77, wz: 16}
+        style:
+          palette: {top: '#FFE56D', left: '#E69038', right: '#FFC64F'}
+          stroke: {color: '#312039', width: 3.5}
+          text: {orient: screen, color: '#2E2537', weight: '600', size: 29, boxBg: '#FFF9EE'}
+      - id: camera
+        label: Camera
+        icon: iso://glyph/browser/29213A
+        shape: rectangle
+        geom: {w: 168, d: 144, h: 30}
+        offset: {wx: 56, wy: 370, wz: 16}
+        style:
+          palette: {top: '#FFE56D', left: '#E69038', right: '#FFC64F'}
+          stroke: {color: '#312039', width: 3.5}
+          text: {orient: screen, color: '#2E2537', weight: '600', size: 29, boxBg: '#FFF9EE'}
+    - id: services
+      label: Lab / VLAN 10
+      shape: group
+      geom: {h: 14}
+      offset: {wx: 422, wy: 0}
+      style:
+        palette: {top: '#C2B4FF', left: '#8271CD', right: '#9D8AE4'}
+        stroke: {color: '#312039', width: 1.7}
+        text: {color: '#312039', size: 27, weight: '700'}
+      parts:
+      - id: broker
+        label: MQTT
+        icon: iso://glyph/stream/29213A
+        shape: rectangle
+        geom: {w: 168, d: 144, h: 30}
+        offset: {wx: 50, wy: 77, wz: 16}
+        style:
+          palette: {top: '#FD998F', left: '#C65D5C', right: '#E87569'}
+          stroke: {color: '#312039', width: 3.5}
+          text: {orient: screen, color: '#2E2537', weight: '600', size: 29, boxBg: '#FFF9EE'}
+      - id: recorder
+        label: Recorder
+        icon: iso://glyph/database/29213A
+        shape: rectangle
+        geom: {w: 168, d: 144, h: 30}
+        offset: {wx: 50, wy: 370, wz: 16}
+        style:
+          palette: {top: '#FD998F', left: '#C65D5C', right: '#E87569'}
+          stroke: {color: '#312039', width: 1.7}
+          text: {orient: screen, color: '#2E2537', weight: '600', size: 29, boxBg: '#FFF9EE'}
+    - id: ha
+      label: Home hub
+      icon: iso://glyph/gear/29213A
+      shape: rectangle
+      geom: {w: 168, d: 144, h: 30}
+      offset: {wx: 862, wy: 77, wz: 30}
+      style:
+        palette: {top: '#85EACF', left: '#31AB9D', right: '#57D8BC'}
+        stroke: {color: '#312039', width: 3.5}
+        text: {orient: screen, color: '#2E2537', weight: '600', size: 29, boxBg: '#FFF9EE'}
+    - id: owner
+      label: Phone
+      icon: iso://glyph/mobile/29213A
+      shape: rectangle
+      geom: {w: 168, d: 144, h: 30}
+      offset: {wx: 862, wy: 370, wz: 30}
+      style:
+        palette: {top: '#85EACF', left: '#31AB9D', right: '#57D8BC'}
+        stroke: {color: '#312039', width: 3.5}
+        text: {orient: screen, color: '#2E2537', weight: '600', size: 29, boxBg: '#FFF9EE'}
+    connectors:
+    - from: sensor.port-right
+      to: broker.port-left
+      routing: orthogonal2
+      arrow: triangle
+      stroke: {color: '#382744', width: 4}
+    - from: broker.port-right
+      to: ha.port-left
+      routing: orthogonal2
+      arrow: triangle
+      stroke: {color: '#382744', width: 4}
+    - from: recorder.port-left
+      to: camera.port-right
+      routing: orthogonal2
+      arrow: triangle
+      stroke: {color: '#382744', width: 4}
+    - from: owner.port-back
+      to: ha.port-front
+      routing: orthogonal2
+      arrow: triangle
+      stroke: {color: '#382744', width: 4}
+    - from: owner.port-left
+      to: recorder.port-right
+      routing: orthogonal2
+      arrow: triangle
+      stroke: {color: '#382744', width: 4}

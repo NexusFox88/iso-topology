@@ -1157,5 +1157,147 @@
       0,
       0
     ]
+  },
+  {
+    "before": [
+      1,
+      1,
+      0,
+      2,
+      0
+    ],
+    "max_bends": [
+      1,
+      1,
+      0,
+      2,
+      0
+    ],
+    "source": "docs/assets/field-notes/aws-confluence.yaml"
+  },
+  {
+    "before": [
+      0,
+      1,
+      0,
+      1,
+      1,
+      0,
+      1
+    ],
+    "max_bends": [
+      0,
+      1,
+      0,
+      1,
+      1,
+      0,
+      1
+    ],
+    "source": "docs/assets/field-notes/aws-ingress.yaml"
+  },
+  {
+    "before": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "max_bends": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "source": "docs/assets/field-notes/azure-front-door.yaml"
+  },
+  {
+    "before": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    "max_bends": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    "source": "docs/assets/field-notes/azure-jobs.yaml"
+  },
+  {
+    "before": [
+      1,
+      1,
+      0,
+      0
+    ],
+    "max_bends": [
+      1,
+      1,
+      0,
+      0
+    ],
+    "source": "docs/assets/field-notes/azure-reads.yaml"
+  },
+  {
+    "before": [
+      0,
+      1,
+      1,
+      0,
+      1,
+      1
+    ],
+    "max_bends": [
+      0,
+      1,
+      1,
+      0,
+      1,
+      1
+    ],
+    "source": "docs/assets/field-notes/gcp-sensors.yaml"
+  },
+  {
+    "before": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "max_bends": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "source": "docs/assets/field-notes/home-lab.yaml"
+  },
+  {
+    "before": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "max_bends": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "source": "docs/assets/field-notes/hybrid-tunnel.yaml"
   }
 ]

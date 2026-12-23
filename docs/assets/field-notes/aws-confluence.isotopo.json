@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "format": "yaml",
+  "source": "canvas:\n  iconMode: face\n  background: '#FFFFFF'\n  padding: 30\n  scopes:\n  - id: app\n    label: Auto Scaling\n    members: [wiki_a, wiki_b]\n    color: '#D86613'\ntheme:\n  text: {family: Source Sans Pro, size: 23, color: '#232F3E'}\nnodes:\n  scene:\n    shape: composite\n    parts:\n    - id: lb\n      label: Internal ELB\n      icon: iso://glyph/graph/248814\n      shape: rectangle\n      geom: {w: 168, d: 144, h: 20}\n      offset: {wx: -290, wy: 252, wz: 30}\n      style:\n        palette: {top: '#FFFFFF', left: '#C5E1C0', right: '#E9F3E6'}\n        stroke: {color: '#248814', width: 2.3}\n        text: {orient: screen, color: '#248814', weight: '400', size: 29, boxBg: '#FFFFFF'}\n    - id: az_a\n      label: Private A\n      shape: group\n      geom: {h: 14}\n      offset: {wx: 0, wy: 0}\n      style:\n        palette: {top: '#E6F2F8', left: '#C8E2F0', right: '#D9EBF5'}\n        stroke: {color: '#147EBA', width: 2.3}\n        text: {color: '#147EBA', size: 27, weight: '400'}\n      parts:\n      - id: wiki_a\n        label: Confluence A\n        icon: iso://glyph/layers/D05C17\n        shape: rectangle\n        geom: {w: 168, d: 144, h: 20}\n        offset: {wx: 124, wy: 72, wz: 16}\n        style:\n          palette: {top: '#FFFFFF', left: '#F6C399', right: '#FEEADB'}\n          stroke: {color: '#D05C17', width: 2.3}\n          text: {orient: screen, color: '#D05C17', weight: '400', size: 29, boxBg: '#FFFFFF'}\n      - id: writer\n        label: Primary\n        icon: iso://glyph/database/3334B9\n        shape: rectangle\n        geom: {w: 168, d: 144, h: 20}\n        offset: {wx: 510, wy: 72, wz: 16}\n        style:\n          palette: {top: '#FFFFFF', left: '#C2C3EA', right: '#E8E9FB'}\n          stroke: {color: '#3334B9', width: 2.3}\n          text: {orient: screen, color: '#3334B9', weight: '400', size: 29, boxBg: '#FFFFFF'}\n    - id: az_b\n      label: Private B\n      shape: group\n      geom: {h: 14}\n      offset: {wx: 0, wy: 360}\n      style:\n        palette: {top: '#E6F2F8', left: '#C8E2F0', right: '#D9EBF5'}\n        stroke: {color: '#147EBA', width: 2.3}\n        text: {color: '#147EBA', size: 27, weight: '400'}\n      parts:\n      - id: wiki_b\n        label: Confluence B\n        icon: iso://glyph/layers/D05C17\n        shape: rectangle\n        geom: {w: 168, d: 144, h: 20}\n        offset: {wx: 124, wy: 72, wz: 16}\n        style:\n          palette: {top: '#FFFFFF', left: '#F6C399', right: '#FEEADB'}\n          stroke: {color: '#D05C17', width: 2.3}\n          text: {orient: screen, color: '#D05C17', weight: '400', size: 29, boxBg: '#FFFFFF'}\n      - id: standby\n        label: Standby\n        icon: iso://glyph/database/3334B9\n        shape: rectangle\n        geom: {w: 168, d: 144, h: 20}\n        offset: {wx: 510, wy: 72, wz: 16}\n        style:\n          palette: {top: '#FFFFFF', left: '#C2C3EA', right: '#E8E9FB'}\n          stroke: {color: '#3334B9', width: 2.3}\n          text: {orient: screen, color: '#3334B9', weight: '400', size: 29, boxBg: '#FFFFFF'}\n    connectors:\n    - from: lb.port-back\n      to: wiki_a.port-left\n      routing: orthogonal2\n      arrow: triangle\n      stroke: {color: '#232F3E', width: 2.4}\n    - from: lb.port-front\n      to: wiki_b.port-left\n      routing: orthogonal2\n      arrow: triangle\n      stroke: {color: '#232F3E', width: 2.4}\n    - from: wiki_a.port-right-25\n      to: writer.port-left-25\n      routing: orthogonal2\n      arrow: triangle\n      stroke: {color: '#232F3E', width: 2.4}\n    - from: wiki_b.port-right-25\n      to: writer.port-left-87\n      routing: orthogonal2\n      arrow: triangle\n      stroke: {color: '#232F3E', width: 2.4}\n    - from: writer.port-front\n      to: standby.port-back\n      routing: orthogonal2\n      arrow: triangle\n      stroke: {color: '#5A6C86', width: 2.4, dash: 8 6}\n",
+  "layout_state": {
+    "presentation": "compact",
+    "purpose": "overview",
+    "display_width": 960,
+    "version": 1,
+    "positions": {
+      "az_a": {
+        "x": 84,
+        "y": 32,
+        "z": 0,
+        "w": 634,
+        "d": 225.324,
+        "h": 14
+      },
+      "az_a/wiki_a": {
+        "x": 40,
+        "y": 40,
+        "z": 16,
+        "w": 168,
+        "d": 144,
+        "h": 20
+      },
+      "az_a/writer": {
+        "x": 426,
+        "y": 40,
+        "z": 16,
+        "w": 168,
+        "d": 144,
+        "h": 20
+      },
+      "az_b": {
+        "x": 84,
+        "y": 392,
+        "z": 0,
+        "w": 634,
+        "d": 225.324,
+        "h": 14
+      },
+      "az_b/standby": {
+        "x": 426,
+        "y": 40,
+        "z": 16,
+        "w": 168,
+        "d": 144,
+        "h": 20
+      },
+      "az_b/wiki_b": {
+        "x": 40,
+        "y": 40,
+        "z": 16,
+        "w": 168,
+        "d": 144,
+        "h": 20
+      },
+      "lb": {
+        "x": -290,
+        "y": 252,
+        "z": 30,
+        "w": 168,
+        "d": 144,
+        "h": 20
+      }
+    }
+  }
+}

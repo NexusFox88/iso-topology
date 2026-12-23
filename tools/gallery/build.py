@@ -14,7 +14,7 @@ def generate():
  outputs={}; records=[]
  templates=json.loads(subprocess.check_output(['go','run','./tools/gallery/export'],cwd=ROOT))
  for key,project in templates.items():
-  if key.startswith('cloud/'):
+  if key.startswith(('cloud/', 'field-notes/')):
    outputs['docs/assets/'+key+'.isotopo.json']=project
  def card(c,featured=False):
   download=c.get('project',c['template'])

@@ -650,5 +650,77 @@
       "docs/assets/cloud/multi-origin.svg": "451e394cca59e7303f45ea9438f61c93959d5762614d404de234b293fa7f7e9c"
     },
     "connectors": 4
+  },
+  {
+    "source": "docs/assets/field-notes/aws-confluence.yaml",
+    "source_sha256": "396a7c7c5c34b7fb0e396d9e1638b01a411a7ab23245e45e2a9d1cc27dbbc791",
+    "files_sha256": {
+      "docs/assets/field-notes/aws-confluence.png": "2a7048e5aef6a15e627b4109d188e22762be5201845930df5401c1db86681bbd",
+      "docs/assets/field-notes/aws-confluence.svg": "7d0cdfb5d6e06896b32a9b81f5d8a559d48d30010e7af3d9bcb1ff6d391d3d82"
+    },
+    "connectors": 5
+  },
+  {
+    "source": "docs/assets/field-notes/aws-ingress.yaml",
+    "source_sha256": "4b463f39d5fb9241616c9cd727da46cc8842f665a515648f159ca94e2344c62f",
+    "files_sha256": {
+      "docs/assets/field-notes/aws-ingress.png": "118ba6ca8cb2b56d651a33dfae4c4f0b0c535f954197f5a73fcf93dc3b47d349",
+      "docs/assets/field-notes/aws-ingress.svg": "eb7e5a1ac2ade08bb99b4ccc7f590501f14c62e22e3f527d3bd5c54ccc59cf17"
+    },
+    "connectors": 7
+  },
+  {
+    "source": "docs/assets/field-notes/azure-front-door.yaml",
+    "source_sha256": "54a9142c77af4c361d063af5ed25688d07fb1f27f6f83713989dfcf00b9bbe13",
+    "files_sha256": {
+      "docs/assets/field-notes/azure-front-door.png": "1c10bb27562efc7f7c4dae265ef54bd639572a01a9d82a83440eb4f10f270359",
+      "docs/assets/field-notes/azure-front-door.svg": "a77adf021d26f6c7b4c043a6ba5a6afa09a174c3699b87c458b7af45791b53cb"
+    },
+    "connectors": 5
+  },
+  {
+    "source": "docs/assets/field-notes/azure-jobs.yaml",
+    "source_sha256": "c19786d691d666c8a8c5422f732e3eb2a1edd39f415ed609bbb4dac633346710",
+    "files_sha256": {
+      "docs/assets/field-notes/azure-jobs.png": "245016bbf561716f2b06d5fdf2bc2ac9e46925a6a7f1dbf904b691607d5aa3a3",
+      "docs/assets/field-notes/azure-jobs.svg": "552c073160a1cf2a37c7a2749def253021401b488010e61e9464fe1b5cab0c12"
+    },
+    "connectors": 6
+  },
+  {
+    "source": "docs/assets/field-notes/azure-reads.yaml",
+    "source_sha256": "050523fca2cc8ad6cc1f5575b062bb686517519f982d5729f0dec0e08faf5930",
+    "files_sha256": {
+      "docs/assets/field-notes/azure-reads.png": "18b7b308604d6b24e66b9825c3a61fd8dbff636e9bc09490ff3b5c6724283235",
+      "docs/assets/field-notes/azure-reads.svg": "be3fad31141c8b7d58a4dc0be8e0c3d800e05beadc00907cf5de364ac98e1ff3"
+    },
+    "connectors": 4
+  },
+  {
+    "source": "docs/assets/field-notes/gcp-sensors.yaml",
+    "source_sha256": "8aef5ea588df1f27bbaf610b9822e6099d2632e74d65f670b4c50910a3040a03",
+    "files_sha256": {
+      "docs/assets/field-notes/gcp-sensors.png": "cda1c679c34489a0274fb2d37761ab92115fe03683213025e3503bb2c4c41653",
+      "docs/assets/field-notes/gcp-sensors.svg": "d101dbaf304b57330afbac3a3fe7183d4d1a85a2b8ee14c63d043bbc3e324529"
+    },
+    "connectors": 6
+  },
+  {
+    "source": "docs/assets/field-notes/home-lab.yaml",
+    "source_sha256": "1c4e06ccf566fc9c7bcadc454daa8f8a2b033ff615a46430f1cf9a0692202114",
+    "files_sha256": {
+      "docs/assets/field-notes/home-lab.png": "fd33792b4a4fd8b70d1b443278e9bf6cfd66a1b6c2ca5c998ff94b902c15dbb0",
+      "docs/assets/field-notes/home-lab.svg": "bd80f5d9f0f675ff6e193d6c9885f8ffd58695fbe54e7eca40d4bf1dd374b789"
+    },
+    "connectors": 5
+  },
+  {
+    "source": "docs/assets/field-notes/hybrid-tunnel.yaml",
+    "source_sha256": "1b4094f44da9d0463f50905f83bd58a1853c63394fc3352cf2165994527c1946",
+    "files_sha256": {
+      "docs/assets/field-notes/hybrid-tunnel.png": "8c7f9c6e649713c7c5b381437b62afc5cba52490a05662f9925392cf17a72aa5",
+      "docs/assets/field-notes/hybrid-tunnel.svg": "e006eeb413200ae47461b8a99080c3856573f1b8a1c852bd2124117dc213163b"
+    },
+    "connectors": 5
   }
 ]

@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "format": "yaml",
+  "source": "canvas: {iconMode: face, background: '#FFFFFF', padding: 30}\ntheme:\n  text: {family: Source Sans Pro, size: 23, color: '#232F3E'}\nnodes:\n  scene:\n    shape: composite\n    parts:\n    - id: users\n      label: Readers\n      icon: iso://glyph/user/232F3E\n      shape: rectangle\n      geom: {w: 168, d: 144, h: 20}\n      offset: {wx: -565, wy: 252, wz: 30}\n      style:\n        palette: {top: '#FFFFFF', left: '#BCC5CE', right: '#EBEFF3'}\n        stroke: {color: '#232F3E', width: 2.3}\n        text: {orient: screen, color: '#232F3E', weight: '400', size: 29, boxBg: '#FFFFFF'}\n    - id: gateway\n      label: Internet GW\n      icon: iso://glyph/globe/232F3E\n      shape: rectangle\n      geom: {w: 168, d: 144, h: 20}\n      offset: {wx: -290, wy: 252, wz: 30}\n      style:\n        palette: {top: '#FFFFFF', left: '#BCC5CE', right: '#EBEFF3'}\n        stroke: {color: '#232F3E', width: 2.3}\n        text: {orient: screen, color: '#232F3E', weight: '400', size: 29, boxBg: '#FFFFFF'}\n    - id: dmz_a\n      label: AZ A / Public\n      shape: group\n      geom: {h: 14}\n      offset: {wx: 0, wy: 0}\n      style:\n        palette: {top: '#E9F3E6', left: '#D1E5CB', right: '#E0EEDB'}\n        stroke: {color: '#248814', width: 2.3}\n        text: {color: '#248814', size: 29, weight: '400'}\n      parts:\n      - id: ip_a\n        label: Elastic IP A\n        icon: iso://glyph/stream/248814\n        shape: rectangle\n        geom: {w: 168, d: 144, h: 20}\n        offset: {wx: 50, wy: 72, wz: 16}\n        style:\n          palette: {top: '#FFFFFF', left: '#C5E1C0', right: '#E9F3E6'}\n          stroke: {color: '#248814', width: 2.3}\n          text: {orient: screen, color: '#248814', weight: '400', size: 29, boxBg: '#FFFFFF'}\n      - id: proxy_a\n        label: Proxy A\n        icon: iso://glyph/shield/248814\n        shape: rectangle\n        geom: {w: 168, d: 144, h: 20}\n        offset: {wx: 335, wy: 72, wz: 16}\n        style:\n          palette: {top: '#FFFFFF', left: '#C5E1C0', right: '#E9F3E6'}\n          stroke: {color: '#248814', width: 2.3}\n          text: {orient: screen, color: '#248814', weight: '400', size: 29, boxBg: '#FFFFFF'}\n    - id: dmz_b\n      label: AZ B / Public\n      shape: group\n      geom: {h: 14}\n      offset: {wx: 0, wy: 360}\n      style:\n        palette: {top: '#E9F3E6', left: '#D1E5CB', right: '#E0EEDB'}\n        stroke: {color: '#248814', width: 2.3}\n        text: {color: '#248814', size: 29, weight: '400'}\n      parts:\n      - id: ip_b\n        label: Elastic IP B\n        icon: iso://glyph/stream/248814\n        shape: rectangle\n        geom: {w: 168, d: 144, h: 20}\n        offset: {wx: 50, wy: 72, wz: 16}\n        style:\n          palette: {top: '#FFFFFF', left: '#C5E1C0', right: '#E9F3E6'}\n          stroke: {color: '#248814', width: 2.3}\n          text: {orient: screen, color: '#248814', weight: '400', size: 29, boxBg: '#FFFFFF'}\n      - id: proxy_b\n        label: Proxy B\n        icon: iso://glyph/shield/248814\n        shape: rectangle\n        geom: {w: 168, d: 144, h: 20}\n        offset: {wx: 335, wy: 72, wz: 16}\n        style:\n          palette: {top: '#FFFFFF', left: '#C5E1C0', right: '#E9F3E6'}\n          stroke: {color: '#248814', width: 2.3}\n          text: {orient: screen, color: '#248814', weight: '400', size: 29, boxBg: '#FFFFFF'}\n    - id: lb\n      label: Internal ELB\n      icon: iso://glyph/graph/248814\n      shape: rectangle\n      geom: {w: 168, d: 144, h: 20}\n      offset: {wx: 760, wy: 252, wz: 30}\n      style:\n        palette: {top: '#FFFFFF', left: '#C5E1C0', right: '#E9F3E6'}\n        stroke: {color: '#248814', width: 2.3}\n        text: {orient: screen, color: '#248814', weight: '400', size: 29, boxBg: '#FFFFFF'}\n    connectors:\n    - from: users.port-right\n      to: gateway.port-left\n      routing: orthogonal2\n      arrow: triangle\n      stroke: {color: '#232F3E', width: 2.4}\n    - from: gateway.port-back\n      to: ip_a.port-left\n      routing: orthogonal2\n      arrow: triangle\n      stroke: {color: '#232F3E', width: 2.4}\n    - from: ip_a.port-right\n      to: proxy_a.port-left\n      routing: orthogonal2\n      arrow: triangle\n      stroke: {color: '#232F3E', width: 2.4}\n    - from: proxy_a.port-right\n      to: lb.port-back\n      routing: orthogonal2\n      arrow: triangle\n      stroke: {color: '#232F3E', width: 2.4}\n    - from: gateway.port-front\n      to: ip_b.port-left\n      routing: orthogonal2\n      arrow: triangle\n      stroke: {color: '#232F3E', width: 2.4}\n    - from: ip_b.port-right\n      to: proxy_b.port-left\n      routing: orthogonal2\n      arrow: triangle\n      stroke: {color: '#232F3E', width: 2.4}\n    - from: proxy_b.port-right\n      to: lb.port-front\n      routing: orthogonal2\n      arrow: triangle\n      stroke: {color: '#232F3E', width: 2.4}\n",
+  "layout_state": {
+    "presentation": "compact",
+    "purpose": "overview",
+    "display_width": 960,
+    "version": 1,
+    "positions": {
+      "dmz_a": {
+        "x": 10,
+        "y": 32,
+        "z": 0,
+        "w": 533,
+        "d": 231.64,
+        "h": 14
+      },
+      "dmz_a/ip_a": {
+        "x": 40,
+        "y": 40,
+        "z": 16,
+        "w": 168,
+        "d": 144,
+        "h": 20
+      },
+      "dmz_a/proxy_a": {
+        "x": 325,
+        "y": 40,
+        "z": 16,
+        "w": 168,
+        "d": 144,
+        "h": 20
+      },
+      "dmz_b": {
+        "x": 10,
+        "y": 392,
+        "z": 0,
+        "w": 533,
+        "d": 231.64,
+        "h": 14
+      },
+      "dmz_b/ip_b": {
+        "x": 40,
+        "y": 40,
+        "z": 16,
+        "w": 168,
+        "d": 144,
+        "h": 20
+      },
+      "dmz_b/proxy_b": {
+        "x": 325,
+        "y": 40,
+        "z": 16,
+        "w": 168,
+        "d": 144,
+        "h": 20
+      },
+      "gateway": {
+        "x": -290,
+        "y": 252,
+        "z": 30,
+        "w": 168,
+        "d": 144,
+        "h": 20
+      },
+      "lb": {
+        "x": 760,
+        "y": 252,
+        "z": 30,
+        "w": 168,
+        "d": 144,
+        "h": 20
+      },
+      "users": {
+        "x": -565,
+        "y": 252,
+        "z": 30,
+        "w": 168,
+        "d": 144,
+        "h": 20
+      }
+    }
+  }
+}

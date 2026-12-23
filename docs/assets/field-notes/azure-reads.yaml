@@ -1,0 +1,98 @@
+canvas: {iconMode: face, background: '#FFFFFF', padding: 30}
+theme:
+  text: {family: Source Sans Pro, size: 23, color: '#181818'}
+nodes:
+  scene:
+    shape: composite
+    parts:
+    - id: origin
+      label: Web App
+      icon: cloud://azure@1/web-app
+      shape: rectangle
+      geom: {w: 168, d: 144, h: 18}
+      offset: {wx: -286, wy: 252, wz: 30}
+      style:
+        palette: {top: '#FFFFFF', left: '#BBD5EB', right: '#DAE8FC'}
+        stroke: {color: '#BBD5EB', width: 1.2}
+        text: {orient: screen, color: '#181818', weight: '400', size: 29, boxBg: '#FFFFFF'}
+    - id: read
+      label: Read paths
+      shape: group
+      geom: {h: 14}
+      offset: {wx: 0, wy: 0}
+      style:
+        palette: {top: '#E6E6E6', left: '#C9C9C9', right: '#D8D8D8'}
+        stroke: {color: none, width: 0}
+        text: {color: '#181818', size: 27, weight: '400'}
+      parts:
+      - id: cache
+        label: Redis
+        icon: cloud://azure@1/redis
+        shape: rectangle
+        geom: {w: 168, d: 144, h: 18}
+        offset: {wx: 46, wy: 72, wz: 16}
+        style:
+          palette: {top: '#FFFFFF', left: '#BBD5EB', right: '#DAE8FC'}
+          stroke: {color: '#BBD5EB', width: 1.2}
+          text: {orient: screen, color: '#181818', weight: '400', size: 29, boxBg: '#FFFFFF'}
+    - id: query
+      label: Search index
+      shape: group
+      geom: {h: 14}
+      offset: {wx: 0, wy: 360}
+      style:
+        palette: {top: '#E6E6E6', left: '#C9C9C9', right: '#D8D8D8'}
+        stroke: {color: none, width: 0}
+        text: {color: '#181818', size: 27, weight: '400'}
+      parts:
+      - id: search
+        label: AI Search
+        icon: iso://glyph/search/0078D4
+        shape: rectangle
+        geom: {w: 168, d: 144, h: 18}
+        offset: {wx: 46, wy: 72, wz: 16}
+        style:
+          palette: {top: '#FFFFFF', left: '#BBD5EB', right: '#DAE8FC'}
+          stroke: {color: '#BBD5EB', width: 1.2}
+          text: {orient: screen, color: '#181818', weight: '400', size: 29, boxBg: '#FFFFFF'}
+    - id: sql
+      label: Azure SQL
+      icon: cloud://azure@1/sql
+      shape: rectangle
+      geom: {w: 168, d: 144, h: 18}
+      offset: {wx: 452, wy: 72, wz: 30}
+      style:
+        palette: {top: '#FFFFFF', left: '#BBD5EB', right: '#DAE8FC'}
+        stroke: {color: '#BBD5EB', width: 1.2}
+        text: {orient: screen, color: '#181818', weight: '400', size: 29, boxBg: '#FFFFFF'}
+    - id: cosmos
+      label: Cosmos DB
+      icon: cloud://azure@1/cosmos
+      shape: rectangle
+      geom: {w: 168, d: 144, h: 18}
+      offset: {wx: 452, wy: 432, wz: 30}
+      style:
+        palette: {top: '#FFFFFF', left: '#BBD5EB', right: '#DAE8FC'}
+        stroke: {color: '#BBD5EB', width: 1.2}
+        text: {orient: screen, color: '#181818', weight: '400', size: 29, boxBg: '#FFFFFF'}
+    connectors:
+    - from: origin.port-back
+      to: cache.port-left
+      routing: orthogonal2
+      arrow: triangle
+      stroke: {color: '#6C8EBF', width: 2.4}
+    - from: origin.port-front
+      to: search.port-left
+      routing: orthogonal2
+      arrow: triangle
+      stroke: {color: '#6C8EBF', width: 2.4}
+    - from: sql.port-left
+      to: cache.port-right
+      routing: orthogonal2
+      arrow: triangle
+      stroke: {color: '#222222', width: 2.4, dash: 8 6}
+    - from: cosmos.port-left
+      to: search.port-right
+      routing: orthogonal2
+      arrow: triangle
+      stroke: {color: '#222222', width: 2.4, dash: 8 6}

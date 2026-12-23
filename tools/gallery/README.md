@@ -65,3 +65,36 @@ real queue-edit proof are secondary links, with that proof before the gallery.
 Homepage content shares the navigation width and gutters, including tablet and
 wide desktop layouts. Actions use square corners. Browser acceptance compares
 both content edges with the live navigation and checks action corner radii.
+
+## Isometric field notes
+
+Use the editable diagrams from draw.io as visual references. The field notes
+rebuild the scenarios in YAML. They do not import draw.io XML or distribute
+vendor artwork. These settings belong to the examples, not the default themes.
+
+- [AWS reference](https://github.com/jgraph/drawio-diagrams/blob/844e04e13de45dec8e5c57b503b66ef859517bca/examples/aws-simple-architecture.drawio)
+  uses green public subnets (#E9F3E6 with #248814), blue private subnets
+  (#E6F2F8 with #147EBA) and an orange scaling outline (#D86613).
+  The reference has no connectors. Our request paths use #232F3E at 2.4 units.
+- [Azure reference](https://github.com/jgraph/drawio-diagrams/blob/844e04e13de45dec8e5c57b503b66ef859517bca/blog/azure-architecture-example.drawio)
+  groups services on borderless #E6E6E6 plates. Keep the solid #6C8EBF
+  paths distinct from the dark dashed links (#222222 here). Both use 2.4 units.
+- [Google Cloud reference](https://github.com/jgraph/drawio-diagrams/blob/844e04e13de45dec8e5c57b503b66ef859517bca/templates/gcp/internet_of_things_sensor_stream_ingest_and_processing.xml)
+  uses pale green, purple and blue group fills. Keep the 2 to 1 stroke ratio
+  between #4284F3 links and #DDDDDD card outlines (5 and 2.5 units here).
+
+The examples scale line weights and type for a 960-wide render and shade the
+side faces. The projected symbols are iso-topology glyphs. A cloud service ref
+identifies the service, not the origin of its artwork. Check the source and
+license in internal/provider/packs before describing an icon. In particular,
+[Microsoft's Azure icon guidance](https://learn.microsoft.com/en-us/azure/architecture/icons/)
+rules out rotating or distorting their originals.
+
+Edit docs/assets/field-notes/*.yaml first. Rebuild the gallery and projects
+with `python3 tools/gallery/build.py`, then run
+`go run ./tools/gen-doc-images -review tmp/docs-images`. Inspect all three
+review sizes and the arrowheads. Check additions against the routing benchmark
+without resetting existing entries. Run
+`python3 -m unittest discover -s tools/gallery -p 'test_field_notes.py'`
+to compare reopened projects to the 960-wide source renders, check links in
+both projections and exercise the isolated Azure copy.
