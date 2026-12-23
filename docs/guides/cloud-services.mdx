@@ -12,7 +12,7 @@ Which instances scale together? In this deployment, **Web A** and **Web B** shar
 
 ## Move one connection
 
-Run `isotopo cloud template` to check for the cloud commands. If your installed binary lacks them, build the CLI from a checkout containing `internal/provider/templates` with `go install ./cmd/isotopo`. See [installation](/getting-started/01-install) for PATH setup.
+Use [iso-topology v0.27.0 or later](/getting-started/01-install). Run `isotopo cloud template` to list the built-in projects. You should see `aws-dual-az`.
 
 ```sh
 isotopo cloud template aws-dual-az > zones.yaml

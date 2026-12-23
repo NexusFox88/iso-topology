@@ -12,7 +12,7 @@ description: "从 AWS 双可用区项目开始，调整负载均衡器的出线�
 
 ## 挪开一条连线
 
-先运行 `isotopo cloud template`。如果本机版本还没有这个命令，请在含有 `internal/provider/templates` 的源码仓库根目录运行 `go install ./cmd/isotopo`。命令路径见[安装指南](/zh/getting-started/01-install)。
+使用 [iso-topology v0.27.0 或更高版本](/zh/getting-started/01-install)。运行 `isotopo cloud template` 查看内置模板，确认列表里有 `aws-dual-az`。
 
 ```sh
 isotopo cloud template aws-dual-az > zones.yaml
