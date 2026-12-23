@@ -152,6 +152,8 @@ func studioHandler(in string) (http.Handler, error) {
 	mux := http.NewServeMux()
 	mux.Handle("POST /api/service-pack", http.NewCrossOriginProtection().Handler(http.HandlerFunc(studioPack)))
 	mux.HandleFunc("POST /api/component", studioComponent)
+	mux.HandleFunc("GET /api/cloud-templates", studioTemplates)
+	mux.HandleFunc("POST /api/cloud-templates", studioInsertTemplate)
 	mux.HandleFunc("POST /api/service-audit", func(w http.ResponseWriter, r *http.Request) {
 		body, err := readStudioBody(w, r)
 		if err != nil {

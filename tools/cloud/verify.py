@@ -124,23 +124,52 @@ def reconnect_region(work, run, exe, env):
     svg = (folder / "topology.svg").read_bytes()
     require(svg == (folder / "iso/topology.svg").read_bytes(), "project projection round trip changed SVG")
 
-    server = work / ("isotopo-mcp.exe" if os.name == "nt" else "isotopo-mcp")
-    subprocess.run(["go", "build", "-o", server, "./cmd/isotopo-mcp"], cwd=ROOT, check=True)
     mcp = work / "mcp-joined"
+    body = mcp_design(work, env, source, mcp, clone=["recovery"], reconnect=[4])
+    require(body["clone"] == summary and (mcp / "topology.svg").read_bytes() == svg,
+            "CLI and MCP disagree about the reconnected region")
+    return summary
+
+
+def mcp_design(work, env, source, mcp, *, width=1440, **options):
+    server = work / ("isotopo-mcp.exe" if os.name == "nt" else "isotopo-mcp")
+    if not server.is_file():
+        subprocess.run(["go", "build", "-o", server, "./cmd/isotopo-mcp"], cwd=ROOT, check=True)
     init = dict(jsonrpc="2.0", id=1, method="initialize", params=dict(
         protocolVersion="2024-11-05", capabilities={}, clientInfo=dict(name="region-replay", version="1")))
     ready = dict(jsonrpc="2.0", method="notifications/initialized")
     call = dict(jsonrpc="2.0", id=2, method="tools/call", params=dict(name="iso_design", arguments=dict(
         dsl=source.read_text(encoding="utf-8"), format="yaml", output_dir=str(mcp.resolve()),
-        clone=["recovery"], reconnect=[4], width=1440)))
+        width=width, **options)))
     proc = subprocess.run([server], input="".join(json.dumps(x) + "\n" for x in (init, ready, call)),
                           text=True, encoding="utf-8", cwd=work, env=env, capture_output=True, check=True, timeout=45)
     result = next(m["result"] for m in map(json.loads, proc.stdout.splitlines()) if m.get("id") == 2)
     body = result["content"][0]["text"]
     require(not result.get("isError"), body[:250])
-    require(json.loads(body)["clone"] == summary and (mcp / "topology.svg").read_bytes() == svg,
-            "CLI and MCP disagree about the reconnected region")
-    return summary
+    return json.loads(body)
+
+
+def insert_template(work, run, env):
+    """Adding the same topology twice must not wire a copy to its original."""
+    source = work / "aws-dual-az/source.yaml"
+    joined = work / "zones.yaml"
+    joined.write_bytes(run("cloud", "insert", "--template", "aws-dual-az", source))
+    cli, agent = work / "zones-cli", work / "zones-mcp"
+    run("design", "--width", "1920", "--reading-views", joined, cli)
+    require(not read(cli / "report.json").get("defects"), "combined diagram has residual issues")
+    require(read(cli / "reading/coverage.json")["complete"], "incomplete combined reading views")
+    result = mcp_design(work, env, source, agent, width=1920, insert_template="aws-dual-az")
+    ids = result["template_ids"]
+    require(ids["pool"] == "pool-1", "scope not independently remapped")
+    before, edges = geometry(work / "aws-dual-az/design/topology.svg")
+    expected = {**before, **{ids[k]: v for k, v in before.items()}}
+    links = {**edges, **{str(int(k) + len(edges)): [ids[a], ids[b]] for k, (a, b) in edges.items()}}
+    require((cli / "topology.svg").read_bytes() == (agent / "topology.svg").read_bytes(),
+            "template insertion differs between MCP and CLI")
+    for view in ("top", "iso"):
+        run("render", "--projection", view, agent / "project.isotopo.json", cli / view)
+        require(geometry(cli / view / "topology.svg") == (expected, links), "template lost a service or link")
+    return ids
 
 
 def reuse_region(work, run, cloud):
@@ -279,6 +308,7 @@ def verify(work):
 
     reuse_region(work, run, cloud)
     projects["azure-recovery"]["reconnect"] = reconnect_region(work, run, exe, env)
+    projects["aws-dual-az"]["insert_template"] = insert_template(work, run, env)
     for pack in catalog.values():
         pack["examples"] = {ref: usage[ref] for ref in pack["services"] if usage[ref]}
         pack["catalog_only"] = [ref for ref in pack.pop("services") if not usage[ref]]

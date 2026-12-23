@@ -50,11 +50,15 @@ func prepareStudio(args []string) (string, error) {
 	return createStudioSource("architecture.yaml", starterSource, true)
 }
 
+// Flat side faces let the clearance check measure the visible stroke
+// between adjacent service tiles, including under their front edges.
 const blankSource = `canvas:
   iconMode: face
   background: "#FFFFFF"
   padding: 36
 theme:
+  shapes:
+    rectangle: {effects: {cornerRadius: 0, faceSplit: false}}
   palette: {top: "#FFFFFF", left: "#C4D2DE", right: "#E4ECF2"}
   stroke: {color: "#61778B", width: 1.2}
   text: {family: Source Sans Pro, size: 18, color: "#162F42"}

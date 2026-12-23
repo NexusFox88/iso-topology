@@ -32,6 +32,7 @@ func drawScopes(svg string, scopes []model.Scope, bodies map[string]scopeBody, t
 		return fmt.Sprintf("%.2f %.2f", a+tx, b+ty)
 	}
 	rings := map[string]int{}
+	legend := map[[2]string]bool{}
 	for _, s := range scopes {
 		if s.Hidden {
 			continue
@@ -57,6 +58,14 @@ func drawScopes(svg string, scopes []model.Scope, bodies map[string]scopeBody, t
 		if outline.Len() == 0 {
 			continue
 		}
+		// Repeated template instances keep separate membership outlines,
+		// but their identical swatches describe the same visual encoding.
+		key := [2]string{color, s.Label}
+		if legend[key] {
+			fmt.Fprintf(&ink, `<g data-scope="%s" pointer-events="none">%s</g>`, svgdoc.EscAttr(s.ID), outline.String())
+			continue
+		}
+		legend[key] = true
 		n++
 		yy := y - 32*float64(n)
 		fmt.Fprintf(&ink, `<g data-scope="%s" pointer-events="none">%s<rect x="%.2f" y="%.2f" width="28" height="20" fill="%s"/><text x="%.2f" y="%.2f" font-size="22" font-family="sans-serif" fill="%s">%s</text></g>`, svgdoc.EscAttr(s.ID), outline.String(), x+6, yy+2, color, x+46, yy+20, color, svgdoc.EscapeXML(s.Label))

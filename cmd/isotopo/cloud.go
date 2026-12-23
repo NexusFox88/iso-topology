@@ -12,7 +12,7 @@ import (
 )
 
 func cloudCommand(args []string) error {
-	usage := fmt.Errorf("usage: isotopo cloud search [--provider NAME] [--category NAME] [query] | template [name] | index [flags] <source> <dest.zip> | diff <old> <new> | audit <file> | extract <file> <group> | insert [--label NAME] <file> <component> | check|install <directory|pack.zip>")
+	usage := fmt.Errorf("usage: isotopo cloud search [--provider NAME] [--category NAME] [query] | template [name] | index [flags] <source> <dest.zip> | diff <old> <new> | audit <file> | extract <file> <group> | insert --template NAME <target.yaml> | insert [--label NAME] <file> <component> | check|install <directory|pack.zip>")
 	if len(args) < 1 {
 		return usage
 	}
@@ -68,14 +68,30 @@ func cloudCommand(args []string) error {
 		}
 		return encoder.Encode(d)
 	case "extract", "insert":
-		var label string
+		var label, template string
 		if args[0] == "insert" {
 			f := flag.NewFlagSet("cloud insert", flag.ContinueOnError)
 			f.StringVar(&label, "label", "", "name of the inserted group")
+			f.StringVar(&template, "template", "", "add a complete built-in template to the target YAML")
 			if err := f.Parse(args[1:]); err != nil {
 				return err
 			}
 			args = append([]string{"insert"}, f.Args()...)
+			if template != "" {
+				if label != "" || len(args) != 2 {
+					return fmt.Errorf("usage: cloud insert --template NAME target.yaml")
+				}
+				src, err := os.ReadFile(args[1])
+				if err != nil {
+					return err
+				}
+				out, _, err := editing.InsertCloudTemplate(src, template, nil)
+				if err != nil {
+					return err
+				}
+				_, err = os.Stdout.Write(out)
+				return err
+			}
 		}
 		if len(args) != 3 {
 			return fmt.Errorf("cloud extract source.yaml group-id | cloud insert [--label NAME] target.yaml group.json")

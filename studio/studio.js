@@ -3223,6 +3223,120 @@ if(DESIGN_MODE)document.getElementById("design-purpose").value=layoutState?.purp
  // Keep only the last immutable snapshot in this tab. Never persist a
  // second copy of a project's embedded assets in browser storage.
  let clipboard=null;
+ // The preview is a proposal against the exact source and layout on screen.
+ // Closing it or selecting a different template invalidates in-flight work.
+ const library=by('template-library'),templateQuery=by('template-query'),choices=by('template-list');
+ const insert=by('template-apply'),picture=by('template-image'),notice=by('template-status'),summary=by('template-info');
+ const titles={
+   'aws-dual-az':['AWS · Two availability zones','AWS · 双可用区'],
+   'aws-events':['AWS · Queue and dead letters','AWS · 队列与失败处理'],
+   'aws-accounts':['AWS · Cross-account logs','AWS · 跨账号日志归档'],
+   'azure-web':['Azure · Web application','Azure · Web 应用'],
+   'azure-hub':['Azure · Hub and spoke','Azure · 中心辐射网络'],
+   'azure-recovery':['Azure · Regional recovery','Azure · 区域恢复'],
+   'gcp-container':['Google Cloud · GKE application','Google Cloud · 容器应用'],
+   'gcp-pipeline':['Google Cloud · Event pipeline','Google Cloud · 事件管道'],
+   'gcp-regions':['Google Cloud · Two regions','Google Cloud · 双区域'],
+   'alibaba-zones':['Alibaba Cloud · Two zones','阿里云 · 双可用区'],
+   'cloudflare-origin':['Cloudflare · Origin routing','Cloudflare · 边缘回源'],
+   'oci-vcn':['Oracle Cloud · VCN','甲骨文云 · 虚拟云网络'],
+   'openstack-tenant':['OpenStack · Tenant network','OpenStack · 租户网络'],
+   'multi-origin':['Cloudflare · AWS and Azure','Cloudflare · AWS 与 Azure 双源站'],
+   'hybrid-network':['OpenStack · Azure VPN','OpenStack · Azure 混合网络']
+ };
+ const zoomTemplate=by('template-zoom');
+ function zoomPreview(zoomed){
+   picture.parentNode.classList.toggle('zoomed',zoomed);
+   zoomTemplate.textContent=zoomed?msg('Fit','适应画面'):msg('Zoom in','放大');
+   zoomTemplate.setAttribute('aria-pressed',String(zoomed));
+   picture.parentNode.scrollTo(0,0);
+ }
+ zoomTemplate.onclick=()=>zoomPreview(zoomTemplate.getAttribute('aria-pressed')!=='true');
+ picture.onclick=()=>zoomTemplate.click();
+ let proposal=null,previewURL='',requestNumber=0;
+ function resetTemplate(){
+   requestNumber++;proposal=null;insert.disabled=true;picture.hidden=true;
+   zoomPreview(false);zoomTemplate.disabled=true;picture.removeAttribute('src');
+   if(previewURL)URL.revokeObjectURL(previewURL);
+   previewURL='';summary.textContent='';
+ }
+ library.addEventListener('keydown',e=>e.stopPropagation());
+ library.onclose=()=>{resetTemplate();busy=false;};
+ by('template-cancel').onclick=()=>library.close();
+ by('browse-templates').onclick=async()=>{
+   if(busy||selectionSession&&!await selectionSession.flush())return;
+   const source=srcEl.value,rev=designRevision,state=stateKey(),mode=VIEWMODE;
+   const current=()=>source===srcEl.value&&rev===designRevision&&state===stateKey()&&mode===VIEWMODE;
+   const stale=msg('The canvas changed. Close and reopen templates.','画布已变更，请关闭后重新打开模板库。');
+   busy=true;resetTemplate();choices.replaceChildren();templateQuery.value='';
+   by('template-title').textContent=msg('Cloud templates','云架构模板');
+   by('template-cancel').textContent=msg('Cancel','取消');
+   templateQuery.placeholder=msg('Provider, template or service','厂商、模板或服务名称');
+   templateQuery.setAttribute('aria-label',templateQuery.placeholder);
+   insert.textContent=msg('Insert template','插入模板');
+   notice.textContent=msg('Loading templates…','正在读取模板…');
+   library.showModal();
+   const opened=requestNumber;
+   let entries;
+   try{
+     const response=await fetch('/api/cloud-templates');
+     if(!response.ok)throw Error(await response.text());
+     entries=await response.json();
+   }catch(e){if(opened===requestNumber)notice.textContent=e.message;return;}
+   if(!library.open||opened!==requestNumber)return;
+   async function preview(entry,btn){
+     resetTemplate();
+     const request=requestNumber,active=()=>library.open&&request===requestNumber;
+     for(const item of choices.children)item.setAttribute('aria-pressed',String(item===btn));
+     notice.textContent=msg('Rendering preview…','正在渲染预览…');
+     try{
+       const draft=await studioFetch('/api/cloud-templates?format=yaml&id='+encodeURIComponent(entry.id),{method:'POST',body:source});
+       if(!draft.ok)throw Error(await draft.text());
+       const result=await draft.json();
+       if(!active())return;
+       if(!current())throw Error(stale);
+       const response=await studioFetch('/api/render?format=yaml'+projQS(),{method:'POST',body:result.source});
+       if(!response.ok)throw Error(await response.text());
+       const data=await response.json();
+       if(!active())return;
+       const error=data.issues?.find(i=>i.severity==='error');
+       if(!data.svg||error)throw Error(error?.message||msg('Preview unavailable','无法生成预览'));
+       previewURL=URL.createObjectURL(new Blob([data.svg],{type:'image/svg+xml'}));
+       picture.alt=btn.textContent;picture.src=previewURL;
+       await picture.decode();
+       if(!active())return;
+       if(!current())throw Error(stale);
+       notice.textContent='';picture.hidden=false;zoomTemplate.disabled=false;
+       summary.textContent=entry.id+'   ·   '+entry.services.length+msg(' services',' 个服务')+'   ·   '+entry.connections+msg(' connections',' 条连线');
+       proposal={source:result.source,data};insert.disabled=false;
+     }catch(e){if(active())notice.textContent=current()?e.message:stale;}
+   }
+   function filter(){
+     resetTemplate();choices.replaceChildren();
+     const terms=templateQuery.value.trim().toLowerCase().split(/\s+/);
+     choices.scrollTop=0;
+     for(const entry of entries){
+       const title=titles[entry.id]||[entry.id,entry.id];
+       const searchable=[entry.id,...title,...entry.services].join(' ').toLowerCase();
+       if(!terms.every(t=>searchable.includes(t)))continue;
+       const btn=document.createElement('button');
+       btn.type='button';btn.textContent=msg(...title);btn.dataset.template=entry.id;
+       btn.onclick=()=>preview(entry,btn);choices.append(btn);
+     }
+     if(choices.firstChild)choices.firstChild.click();
+     else notice.textContent=msg('No matching templates.','没有匹配的模板。');
+   }
+   templateQuery.oninput=filter;
+   insert.onclick=()=>{
+     if(!proposal||!current()){resetTemplate();notice.textContent=stale;return;}
+     acceptInsertion(proposal);library.close();show(false);
+   };
+   filter();
+ };
+ function acceptInsertion({source,data}){
+   pushUndo();srcEl.value=source;setDirty(true);updateModel(data);persistDraft();
+   zoomer.innerHTML=data.svg;buildMap();paint(pinnedRange());wireHover();wireDrag();adaptStage();markRendered();showIssues(data.issues||[]);targets();
+ }
  const label=by('component-label');
  function keepGroup(component){
    clipboard=component;
@@ -3272,8 +3386,7 @@ if(DESIGN_MODE)document.getElementById("design-purpose").value=layoutState?.purp
      if(!await previewGroup(data.svg,title,lines,title))return;
      if(!current())return;
      keepGroup(component);label.value='';
-     pushUndo();srcEl.value=result.source;setDirty(true);updateModel(data);persistDraft();
-     zoomer.innerHTML=data.svg;buildMap();paint(pinnedRange());wireHover();wireDrag();adaptStage();markRendered();showIssues(data.issues||[]);targets();
+     acceptInsertion({source:result.source,data});
    }catch(err){if(current())failed(err);}finally{busy=false;}
  }
  function targets(){
@@ -3360,6 +3473,7 @@ if(DESIGN_MODE)document.getElementById("design-purpose").value=layoutState?.purp
    audit.querySelector('summary').textContent=msg('Check offline icons','检查离线图标');
    saveAudit.textContent=msg('Save report','保存报告');
    if(audit.open)checkAssets();
+   by('browse-templates').textContent=msg('Browse cloud templates →','浏览云架构模板 →');
    by('import-pack').textContent=msg('Import pack','导入素材包');
    label.placeholder=msg('New group name (optional)','新分组名称（可选）');
    label.setAttribute('aria-label',label.placeholder);

@@ -145,3 +145,41 @@ func TestCloudNamedComponent(t *testing.T) {
 		t.Fatal(text)
 	}
 }
+
+func TestCloudTemplateAgentHandoff(t *testing.T) {
+	source := "# preserve\nnodes:\n  scene:\n    shape: composite\n    parts:\n      - {id: alb, shape: rectangle, label: Existing, offset: {wx: 800}}\n"
+	out := t.TempDir()
+	request := map[string]any{"format": "yaml", "dsl": source, "insert_template": "aws-dual-az", "output_dir": out}
+	args, _ := json.Marshal(request)
+	text, failed := callTool("iso_design", args)
+	if failed {
+		t.Fatal(text)
+	}
+	var result struct {
+		IDs map[string]string `json:"template_ids"`
+	}
+	if err := json.Unmarshal([]byte(text), &result); err != nil || result.IDs["alb"] != "alb-1" || result.IDs["pool"] != "pool-1" {
+		t.Fatalf("invalid template mapping %v %v", result.IDs, err)
+	}
+	saved, err := os.ReadFile(filepath.Join(out, "project.isotopo.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	project, err := iso.ParseDesignProject(saved)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, expected := range []string{"# preserve", "label: Existing", "alb-1.port-right-24", "web_a-1", "serviceAssets:"} {
+		if !strings.Contains(project.Source, expected) {
+			t.Errorf("lost %s", expected)
+		}
+	}
+	for _, key := range []string{"clone", "export_component", "insert_component"} {
+		request[key] = map[string]any{"clone": []string{"alb"}, "export_component": "alb", "insert_component": map[string]any{}}[key]
+		args, _ = json.Marshal(request)
+		if msg, failed := callTool("iso_design", args); !failed || !strings.Contains(msg, "insert_template") {
+			t.Fatalf("combined %s: %s", key, msg)
+		}
+		delete(request, key)
+	}
+}

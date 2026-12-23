@@ -24,6 +24,21 @@ In Studio, double-click the line from the load balancer to Web A. Set **Source p
 
 Open **Cloud services → Groups and scopes**. Hide the scaling pool. Both instances stay in their subnets. Show the pool again. To give the same instances a second outline for operations, Shift-click Web A and Web B, enter `ops` and a label, then choose **Outline selection**. Use the arrows to change the order of the outlines.
 
+## Insert another deployment on the same canvas
+
+Open **Cloud services → Browse cloud templates** and search for `AWS dual`. Select **Zoom in** to inspect both paths out of the load balancer. The preview shows your existing deployment alongside the proposed addition. **Cancel** leaves the drawing untouched. **Insert template** adds the nodes, internal connections and scaling pool in one undoable edit.
+
+With two copies on the canvas, the second load balancer, `alb-1`, points only to its own web servers. If the databases should replicate across deployments, add that connection explicitly. Templates use fixed positions and work with manual YAML layouts and their saved projects. To start on a separate canvas, run `isotopo studio --blank separate.yaml` instead.
+
+From a terminal, write the combined scene to a new file to keep `zones.yaml` intact.
+
+```sh
+isotopo cloud insert --template aws-dual-az zones.yaml > comparison.yaml
+isotopo design --width 1920 --reading-views comparison.yaml comparison
+```
+
+With MCP, pass the current YAML as `dsl` and set `insert_template` to `aws-dual-az` in `iso_design`. For a saved project, include its last layout as `previous`. Use the returned `template_ids` to target your next edit at the new copy.
+
 ## Start with a blank canvas
 
 Sketch an order queue and the function that consumes it. In a new directory, run the following command.

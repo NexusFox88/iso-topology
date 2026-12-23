@@ -119,3 +119,36 @@ func TestCloudProjectExportRetainsManualLayout(t *testing.T) {
 		t.Fatalf("invalid project accepted %d %v", code, e)
 	}
 }
+
+func TestCloudBlankServiceChain(t *testing.T) {
+	for provider, ids := range map[string][]string{"aws": {"apigw", "lambda", "sqs"}, "azure": {"front-door", "web-app", "sql"}, "gcp": {"lb", "gke", "sql"}} {
+		t.Run(provider, func(t *testing.T) {
+			src := []byte(blankSource)
+			apply := func(kind string, fields map[string]string) {
+				t.Helper()
+				updated, err := isotopo.ApplyOpText("yaml", src, isotopo.EditOp{Kind: kind, Fields: fields})
+				if err != nil {
+					t.Fatal(err)
+				}
+				src = updated
+			}
+			for _, id := range ids {
+				apply("service", map[string]string{"ref": "cloud://" + provider + "@1/" + id})
+			}
+			for i, id := range ids[1:] {
+				apply("add-edge", map[string]string{"from": ids[i], "to": id, "routing": "orthogonal"})
+			}
+			for _, view := range []string{"iso", "top"} {
+				doc, err := isotopo.ParseYAML(src)
+				if err != nil {
+					t.Fatal(err)
+				}
+				doc.Canvas.Projection = view
+				_, report := isotopo.RenderSceneWithReport(doc)
+				if len(report.Defects) != 0 {
+					t.Errorf("%s: %+v", view, report.Defects)
+				}
+			}
+		})
+	}
+}

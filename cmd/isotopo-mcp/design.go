@@ -25,6 +25,7 @@ func designTool(dslProps map[string]any) map[string]any {
 			"dsl": dslProps["dsl"], "format": dslProps["format"],
 			"export_component": map[string]any{"type": "string", "description": "Export this group ID as a versioned component. Returns component data, including ports and portable resources."},
 			"component_label":  map[string]any{"type": "string", "description": "Optional group name for this insertion. Leaves the saved component unchanged."},
+			"insert_template":  map[string]any{"type": "string", "minLength": 1, "description": "Add a complete cloud template to an existing manually placed YAML scene. List template IDs with iso_capabilities section=templates. Returns template_ids for the inserted nodes and scopes."},
 			"insert_component": map[string]any{"type": "object", "description": "Place a previously exported component in this YAML scene. The response includes the new ID mapping."},
 			"reconnect":        map[string]any{"type": "array", "items": map[string]any{"type": "integer", "minimum": 0}, "uniqueItems": true, "description": "With clone, also copy these zero-based external edge indices from the same input. Keep originals. Recompute manual bends only on the new external links."},
 			"clone":            map[string]any{"type": "array", "items": map[string]any{"type": "string"}, "minItems": 1, "description": "Copy one group or sibling IDs in YAML. Rewrites internal edges and returns ID map and excluded external edge indices. Use previous to retain the displayed layout."},
@@ -57,6 +58,7 @@ func callDesign(args json.RawMessage) (string, bool) {
 		Reconnect []*int          `json:"reconnect"`
 		Clone     []string        `json:"clone"`
 		Export    string          `json:"export_component"`
+		Template  *string         `json:"insert_template"`
 		Insert    json.RawMessage `json:"insert_component"`
 		Label     string          `json:"component_label"`
 	}
@@ -71,12 +73,21 @@ func callDesign(args json.RawMessage) (string, bool) {
 	}
 	var component *editing.Component
 	var mapping map[string]string
-	if edit.Export != "" || edit.Insert != nil {
+	if edit.Template != nil && (edit.Clone != nil || edit.Export != "" || edit.Insert != nil || parsed.Format != "yaml") {
+		return "insert_template requires one template ID and YAML, without clone or component operations", true
+	}
+	if edit.Export != "" || edit.Insert != nil || edit.Template != nil {
 		if parsed.Format != "yaml" || edit.Clone != nil || edit.Export != "" && edit.Insert != nil {
 			return "use one component operation per YAML revision", true
 		}
-		if edit.Insert != nil {
-			data, ids, e := editing.InsertComponent([]byte(parsed.DSL), edit.Insert, edit.Label)
+		if edit.Insert != nil || edit.Template != nil {
+			var data []byte
+			var e error
+			if edit.Template != nil {
+				data, mapping, e = editing.InsertCloudTemplate([]byte(parsed.DSL), *edit.Template, options.Previous)
+			} else {
+				data, mapping, e = editing.InsertComponent([]byte(parsed.DSL), edit.Insert, edit.Label)
+			}
 			if e != nil {
 				return e.Error(), true
 			}
@@ -85,7 +96,6 @@ func callDesign(args json.RawMessage) (string, bool) {
 			if e != nil {
 				return e.Error(), true
 			}
-			mapping = ids
 		} else {
 			c, e := editing.ExportComponent([]byte(parsed.DSL), edit.Export)
 			if e != nil {
@@ -203,7 +213,9 @@ func callDesign(args json.RawMessage) (string, bool) {
 	if component != nil {
 		payload["component"] = component
 	}
-	if mapping != nil {
+	if edit.Template != nil {
+		payload["template_ids"] = mapping
+	} else if mapping != nil {
 		payload["component_ids"] = mapping
 	}
 	if coverage != nil {

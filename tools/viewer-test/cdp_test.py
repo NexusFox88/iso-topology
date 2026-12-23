@@ -968,11 +968,23 @@ check("cloud-azure-clone-save", ev("""
  preview().querySelector('[data-action=confirm]').click();
  await pending;
  const changed=srcEl.value;
- undo();await delay(650);
- const restored=srcEl.value===original;
- redo();await delay(650);
+ // History changes the source synchronously. The matching render and
+ // autosave can still be in flight when the next action starts.
+ const settled=async copied=>{
+   for(let i=0;i<150;i++){
+     const visible=!!zoomer.querySelector('[data-part-id="backup-copy"]');
+     if(visible===copied&&designIsCurrent()&&!syncing)return true;
+     await delay(40);
+   }
+   return false;
+ };
+ undo();
+ const restored=await settled(false)&&srcEl.value===original;
+ redo();
+ if(!await settled(true))return 'redo never restored the copied region';
  await overwriteFile();
- return unchanged&&listed&&changed.includes('backup-copy')&&changed.includes('replica-copy.port-back')&&restored&&changed===srcEl.value&&!dirty||JSON.stringify({text,unchanged,restored,dirty});
+ for(let i=0;i<150&&syncing;i++)await delay(40);
+ return unchanged&&listed&&ORIGINAL===changed&&changed.includes('backup-copy')&&changed.includes('replica-copy.port-back')&&restored&&changed===srcEl.value&&!dirty||JSON.stringify({text,unchanged,restored,dirty});
 })()
 """))
 azure.terminate()
@@ -1006,9 +1018,65 @@ check("cloud-gcp-offline-projection", ev("""
  return start&&same&&face();
 })()
 """))
+check("cloud-template-project-merge", ev("""
+(async()=>{
+ const by=id=>document.getElementById(id),delay=ms=>new Promise(r=>setTimeout(r,ms));
+ await setView('top');
+ const src=srcEl.value,positions=JSON.parse(stateKey()).positions;
+ by('services-toggle').click();by('browse-templates').click();
+ const btn=()=>document.querySelector('[data-template="azure-recovery"]');
+ for(let i=0;i<80&&!btn();i++)await delay(40);
+ if(!btn())return 'no templates';
+ btn().click();
+ for(let i=0;i<120&&by('template-apply').disabled;i++)await delay(40);
+ if(by('template-apply').disabled)return by('template-status').textContent;
+ if(srcEl.value!==src)return 'preview mutated source';
+ by('template-apply').click();await delay(80);
+ const ok=designIsCurrent()&&zoomer.querySelectorAll('[data-service-icon=plan]').length===10&&
+   Object.entries(positions).every(([k,v])=>JSON.stringify(layoutState.positions[k])===JSON.stringify(v));
+ undo();
+ for(let i=0;i<100&&!designIsCurrent();i++)await delay(40);
+ return (ok&&designIsCurrent()&&srcEl.value===src&&zoomer.querySelectorAll('[data-service-icon=plan]').length===5)||'project history drift';
+})()
+"""))
 gcp.terminate()
 
 blank, blank_file = open_cloud_project("blank", None, blank=True)
+check("cloud-template-search-preview-undo", ev("""
+(async()=>{
+ const by=id=>document.getElementById(id),delay=ms=>new Promise(r=>setTimeout(r,ms));
+ const wait=async f=>{for(let i=0;i<90&&!f();i++)await delay(40);};
+ const initial=srcEl.value,dialog=by('template-library'),apply=by('template-apply'),query=by('template-query');
+ const find=term=>{query.value=term;query.dispatchEvent(new Event('input'));};
+ const open=async()=>{by('browse-templates').click();await wait(()=>by('template-list').children.length>=15);};
+ await open();
+ if(!dialog.open||by('template-list').children.length<15)return 'no gallery';
+ find('no-unrelated-match');
+ if(!apply.disabled||by('template-list').children.length)return 'stale choice';
+ find('Azure');find('AWS dual');
+ await wait(()=>!apply.disabled);
+ if(apply.disabled||!by('template-info').textContent.includes('aws-dual-az'))return 'wrong selection '+by('template-status').textContent;
+ by('template-zoom').click();
+ if(!by('template-image').naturalWidth||by('template-zoom').getAttribute('aria-pressed')!=='true')return 'preview zoom';
+ by('template-cancel').click();await delay(120);
+ if(srcEl.value!==initial||currentSVG())return 'cancel changed canvas';
+ await open();find('双可用区 aws');await wait(()=>!apply.disabled);
+ const changed=initial+'# later';
+ srcEl.value=changed;apply.click();
+ if(!apply.disabled||srcEl.value!==changed)return 'overwrote newer source';
+ srcEl.value=initial;find('aws dual');await wait(()=>!apply.disabled);
+ apply.click();await delay(120);
+ const placed=srcEl.value;
+ if(!placed.includes('web_a')||!placed.includes('web_b')||!placed.includes('serviceAssets')||zoomer.querySelectorAll('image').length!==7)return 'incomplete insertion';
+ undo();await wait(()=>!!zoomer.querySelector('[data-empty-scene]'));
+ if(srcEl.value!==initial||currentSVG())return 'undo';
+ redo();await wait(()=>!!zoomer.querySelector('[data-part-id=web_a]'));
+ if(srcEl.value!==placed)return 'redo';
+ undo();await wait(()=>!!zoomer.querySelector('[data-empty-scene]'));
+ if(by('services').hidden)by('services-toggle').click();
+ return srcEl.value===initial;
+})()
+"""))
 check("cloud-blank-drag-place-undo", ev("""
 (async()=>{
  const by=id=>document.getElementById(id), delay=ms=>new Promise(r=>setTimeout(r,ms));

@@ -99,7 +99,14 @@ func placeService(doc *model.Document, item *model.CompositePart, f map[string]s
 		for _, r := range rects {
 			right = math.Max(right, r.X+r.W)
 		}
-		item.Offset = &model.WorldPoint{WX: right + 80}
+		// In isometric projection the next tile extends back by its depth
+		// on the screen x-axis. Keep its silhouette clear of the preceding
+		// service caption. The first tile keeps the original left inset.
+		gap := 80.
+		if len(rects) > 0 {
+			gap = item.Geom.D
+		}
+		item.Offset = &model.WorldPoint{WX: right + gap}
 		return nil
 	}
 	x, ex := strconv.ParseFloat(f["centerX"], 64)

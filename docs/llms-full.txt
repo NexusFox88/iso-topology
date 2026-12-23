@@ -6592,6 +6592,21 @@ In Studio, double-click the line from the load balancer to Web A. Set **Source p
 
 Open **Cloud services → Groups and scopes**. Hide the scaling pool. Both instances stay in their subnets. Show the pool again. To give the same instances a second outline for operations, Shift-click Web A and Web B, enter `ops` and a label, then choose **Outline selection**. Use the arrows to change the order of the outlines.
 
+## Insert another deployment on the same canvas
+
+Open **Cloud services → Browse cloud templates** and search for `AWS dual`. Select **Zoom in** to inspect both paths out of the load balancer. The preview shows your existing deployment alongside the proposed addition. **Cancel** leaves the drawing untouched. **Insert template** adds the nodes, internal connections and scaling pool in one undoable edit.
+
+With two copies on the canvas, the second load balancer, `alb-1`, points only to its own web servers. If the databases should replicate across deployments, add that connection explicitly. Templates use fixed positions and work with manual YAML layouts and their saved projects. To start on a separate canvas, run `isotopo studio --blank separate.yaml` instead.
+
+From a terminal, write the combined scene to a new file to keep `zones.yaml` intact.
+
+```sh
+isotopo cloud insert --template aws-dual-az zones.yaml > comparison.yaml
+isotopo design --width 1920 --reading-views comparison.yaml comparison
+```
+
+With MCP, pass the current YAML as `dsl` and set `insert_template` to `aws-dual-az` in `iso_design`. For a saved project, include its last layout as `previous`. Use the returned `template_ids` to target your next edit at the new copy.
+
 ## Start with a blank canvas
 
 Sketch an order queue and the function that consumes it. In a new directory, run the following command.
@@ -14260,6 +14275,21 @@ isotopo studio review/project.isotopo.json
 在 Studio 里双击负载均衡器到 Web A 的连线。起点选**右侧**，把百分比从 24 调到 15，应用后查看源码。`alb.port-right-24` 应该变成 `alb.port-right-15`。通向 Web A 的线会向后角移动，通向 Web B 的线仍留在 76 的位置。数字代表沿边长的百分比，取值 1 到 99。左右两边沿节点局部深度递增，前后两边沿宽度递增。去掉数字就取中点，只写 `alb` 则自动选端口。
 
 打开**云服务 → 分组与范围**，找到伸缩组，点**隐藏**。两个实例仍在各自的子网里。点**显示**恢复轮廓。要让同一批实例也归入运维范围，按住 Shift 点选 Web A 和 Web B，填入 ID `ops` 和名称，点**标记所选范围**。用上下箭头调整两层轮廓的顺序。
+
+## 在现有画布里插入另一套架构
+
+要对照两个区域的部署，打开**云服务 → 浏览云架构模板**，搜索 `AWS 双可用区`。点**放大**检查负载均衡器的两条出线。预览会把现有节点和待插入的拓扑一起画出来。点**取消**保留原图，点**插入模板**一次加入全部节点、内部连线和伸缩组。撤销一次就能移除整套副本。
+
+再插入同一模板时，第二套负载均衡器的 ID 是 `alb-1`，它只连接新建的两台 Web 实例。需要跨区域复制时，请单独连接两边的数据库。模板提供固定坐标，适用于手动布局的 YAML 画布和对应的工程。要单独打开模板，可以先运行 `isotopo studio --blank separate.yaml`。
+
+在终端里也能完成相同的编辑。把结果写到另一个文件，原始的 `zones.yaml` 保持不变。
+
+```sh
+isotopo cloud insert --template aws-dual-az zones.yaml > comparison.yaml
+isotopo design --width 1920 --reading-views comparison.yaml comparison
+```
+
+使用 Agent 时，在 `iso_design` 的 `dsl` 里传入现有 YAML，设置 `insert_template` 为 `aws-dual-az`。已有工程还要传入上一版布局 `previous`。先从响应的 `template_ids` 里确认新 ID，再让 Agent 修改副本。
 
 ## 从空白画布开始
 

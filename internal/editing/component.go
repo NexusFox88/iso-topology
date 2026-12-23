@@ -146,46 +146,17 @@ func InsertComponent(src, encoded []byte, label string) ([]byte, map[string]stri
 	if right > model.MaxGeomDim-100 {
 		return src, nil, fmt.Errorf("no space for component")
 	}
-	used := reservedPartIDs(doc)
-	ids := map[string]string{}
 	group := []*model.CompositePart{c.Group}
-	for i := 1; ; i++ {
-		collision := false
-		scene.WalkPartTree(group, func(p *model.CompositePart) {
-			next := fmt.Sprintf("%s-%d", p.ID, i)
-			if used[next] {
-				collision = true
-			}
-			ids[p.ID] = next
-		})
-		if !collision {
-			break
-		}
-	}
-	scene.WalkPartTree(group, func(p *model.CompositePart) {
-		p.ID = ids[p.ID]
-		if p.Place != nil {
-			for _, r := range placementRefs(p.Place) {
-				if *r != "" {
-					if ids[*r] == "" {
-						err = fmt.Errorf("external placement %s", *r)
-						return
-					}
-					*r = ids[*r]
-				}
-			}
-		}
-	})
-	if err != nil {
+	incoming := map[string]bool{}
+	scene.WalkPartTree(group, func(p *model.CompositePart) { incoming[p.ID] = true })
+	ids := instanceIDs(reservedPartIDs(doc), incoming, 1)
+	if err := remapInstance(group, c.Connections, ids); err != nil {
 		return src, nil, err
 	}
 	c.Group.Place, c.Group.Position = nil, nil
 	c.Group.Offset = &model.WorldPoint{WX: right + 100}
 	if label != "" {
 		c.Group.Label = label
-	}
-	for _, e := range c.Connections {
-		e.From, e.To = cloneRef(e.From, ids), cloneRef(e.To, ids)
 	}
 	text, err := yamledit.AppendItems(string(src), []string{"nodes", name, "parts"}, group)
 	if err != nil {
@@ -223,4 +194,52 @@ func InsertComponent(src, encoded []byte, label string) ([]byte, map[string]stri
 		}
 	}
 	return []byte(text), ids, nil
+}
+
+// Allocate one suffix for a whole instance. Components always receive a
+// suffix. A template on a fresh canvas keeps the IDs from its guide.
+func instanceIDs(used, incoming map[string]bool, first int) map[string]string {
+	ids := map[string]string{}
+	for i := first; ; i++ {
+		collision := false
+		for id := range incoming {
+			next := id
+			if i > 0 {
+				next = fmt.Sprintf("%s-%d", id, i)
+			}
+			if used[next] {
+				collision = true
+				break
+			}
+			ids[id] = next
+		}
+		if !collision {
+			return ids
+		}
+	}
+}
+
+func remapInstance(group []*model.CompositePart, edges []*model.Connector, ids map[string]string) error {
+	var err error
+	scene.WalkPartTree(group, func(p *model.CompositePart) {
+		p.ID = ids[p.ID]
+		if p.Place != nil {
+			for _, r := range placementRefs(p.Place) {
+				if *r != "" {
+					if ids[*r] == "" {
+						err = fmt.Errorf("external placement %s", *r)
+						return
+					}
+					*r = ids[*r]
+				}
+			}
+		}
+	})
+	if err != nil {
+		return err
+	}
+	for _, e := range edges {
+		e.From, e.To = cloneRef(e.From, ids), cloneRef(e.To, ids)
+	}
+	return nil
 }
