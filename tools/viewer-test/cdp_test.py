@@ -1049,6 +1049,22 @@ check("cloud-template-search-preview-undo", ev("""
  const initial=srcEl.value,dialog=by('template-library'),apply=by('template-apply'),query=by('template-query');
  const find=term=>{query.value=term;query.dispatchEvent(new Event('input'));};
  const open=async()=>{by('browse-templates').click();await wait(()=>by('template-list').children.length>=15);};
+ const cancel=async()=>{
+   const closed=new Promise(resolve=>dialog.addEventListener('close',resolve,{once:true}));
+   by('template-cancel').click();
+   await closed;
+ };
+ const originalLang=UILANG;
+ if(UILANG!=='zh')toggleLang();
+ await open();
+ const chineseUI=by('template-title').textContent==='云架构模板';
+ const englishTitles=Array.from(by('template-list').children).every(b=>/^[A-Za-z]/.test(b.textContent)&&!/[一-鿿]/.test(b.textContent));
+ find('阿里云');await wait(()=>!apply.disabled);
+ const preview=by('template-image');
+ const correct=chineseUI&&englishTitles&&preview.alt==='Alibaba Cloud · Two zones'&&!apply.disabled;
+ await cancel();
+ if(UILANG!==originalLang)toggleLang();
+ if(!correct||srcEl.value!==initial)return 'template language or search changed';
  await open();
  if(!dialog.open||by('template-list').children.length<15)return 'no gallery';
  find('no-unrelated-match');
@@ -1058,7 +1074,7 @@ check("cloud-template-search-preview-undo", ev("""
  if(apply.disabled||!by('template-info').textContent.includes('aws-dual-az'))return 'wrong selection '+by('template-status').textContent;
  by('template-zoom').click();
  if(!by('template-image').naturalWidth||by('template-zoom').getAttribute('aria-pressed')!=='true')return 'preview zoom';
- by('template-cancel').click();await delay(120);
+ await cancel();
  if(srcEl.value!==initial||currentSVG())return 'cancel changed canvas';
  await open();find('双可用区 aws');await wait(()=>!apply.disabled);
  const changed=initial+'# later';

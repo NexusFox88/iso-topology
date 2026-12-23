@@ -150,3 +150,16 @@ func TestCloudPackAuditAndUpgrade(t *testing.T) {
 	}
 
 }
+
+func TestCloudCatalogEnglishDefaults(t *testing.T) {
+	t.Setenv("ISOTOPO_PACKS", t.TempDir())
+	for alias, ref := range map[string]string{"应用型负载均衡": "alb", "云服务器": "ecs", "云数据库": "rds", "对象存储": "oss"} {
+		r, err := provider.Search(provider.Query{Provider: "alibaba@1", Query: alias}, false)
+		if err != nil || len(r.Matches) != 1 || r.Matches[0].Ref != "cloud://alibaba@1/"+ref {
+			t.Fatalf("%s: %+v %v", alias, r, err)
+		}
+		if strings.Contains(r.Matches[0].Name, alias) {
+			t.Errorf("localized default label for %s", ref)
+		}
+	}
+}

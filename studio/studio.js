@@ -3227,6 +3227,7 @@ if(DESIGN_MODE)document.getElementById("design-purpose").value=layoutState?.purp
  // Closing it or selecting a different template invalidates in-flight work.
  const library=by('template-library'),templateQuery=by('template-query'),choices=by('template-list');
  const insert=by('template-apply'),picture=by('template-image'),notice=by('template-status'),summary=by('template-info');
+ // The library ships English artwork. Localized terms are search aliases.
  const titles={
    'aws-dual-az':['AWS · Two availability zones','AWS · 双可用区'],
    'aws-events':['AWS · Queue and dead letters','AWS · 队列与失败处理'],
@@ -3316,11 +3317,11 @@ if(DESIGN_MODE)document.getElementById("design-purpose").value=layoutState?.purp
      const terms=templateQuery.value.trim().toLowerCase().split(/\s+/);
      choices.scrollTop=0;
      for(const entry of entries){
-       const title=titles[entry.id]||[entry.id,entry.id];
-       const searchable=[entry.id,...title,...entry.services].join(' ').toLowerCase();
+       const [title,alias]=titles[entry.id]||[entry.id,''];
+       const searchable=[entry.id,title,alias,...entry.services].join(' ').toLowerCase();
        if(!terms.every(t=>searchable.includes(t)))continue;
        const btn=document.createElement('button');
-       btn.type='button';btn.textContent=msg(...title);btn.dataset.template=entry.id;
+       btn.type='button';btn.textContent=title;btn.dataset.template=entry.id;
        btn.onclick=()=>preview(entry,btn);choices.append(btn);
      }
      if(choices.firstChild)choices.firstChild.click();

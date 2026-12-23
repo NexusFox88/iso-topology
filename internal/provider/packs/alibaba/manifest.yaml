@@ -1,11 +1,11 @@
 namespace: alibaba
 version: "1"
-source: "iso-topology • 阿里云 service labels with generic symbols"
+source: "iso-topology • Alibaba Cloud service labels with generic symbols"
 license: Apache-2.0 (iso-topology glyphs)
 portable: true
-boundaries: ["地域", "专有网络", "可用区", "交换机"]
+boundaries: ["Region", "VPC", "Zone", "vSwitch"]
 services:
-  - {id: alb, name: "应用型负载均衡", category: network, aliases: ["ALB"], icon: "iso://glyph/globe/E86600"}
-  - {id: ecs, name: "云服务器", category: compute, aliases: ["ECS"], icon: "iso://glyph/cpu/E86600"}
-  - {id: rds, name: "云数据库", category: database, aliases: ["数据库"], icon: "iso://glyph/database/E86600"}
-  - {id: oss, name: "对象存储", category: storage, aliases: ["OSS"], icon: "iso://glyph/lake/E86600"}
+  - {id: alb, name: "Application Load Balancer", category: network, aliases: ["ALB", "应用型负载均衡", "阿里云"], icon: "iso://glyph/globe/E86600"}
+  - {id: ecs, name: "Elastic Compute Service", category: compute, aliases: ["ECS", "云服务器", "阿里云"], icon: "iso://glyph/cpu/E86600"}
+  - {id: rds, name: "ApsaraDB RDS", category: database, aliases: ["数据库", "云数据库", "阿里云"], icon: "iso://glyph/database/E86600"}
+  - {id: oss, name: "Object Storage Service", category: storage, aliases: ["OSS", "对象存储", "阿里云"], icon: "iso://glyph/lake/E86600"}

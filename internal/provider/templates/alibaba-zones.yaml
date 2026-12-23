@@ -12,7 +12,7 @@ nodes:
     shape: composite
     parts:
     - id: alb
-      label: 负载均衡
+      label: Load balancer
       shape: rectangle
       icon: cloud://alibaba@1/alb
       geom:
@@ -38,7 +38,7 @@ nodes:
           color: '#192D41'
           boxBg: '#FFFFFF'
     - id: a
-      label: 可用区 A
+      label: Zone A
       shape: group
       offset:
         wx: 0
@@ -59,7 +59,7 @@ nodes:
           weight: '600'
       parts:
       - id: web
-        label: 应用 A
+        label: App A
         shape: rectangle
         icon: cloud://alibaba@1/ecs
         geom:
@@ -85,7 +85,7 @@ nodes:
             color: '#192D41'
             boxBg: '#FFFFFF'
       - id: db
-        label: 主数据库
+        label: Primary DB
         shape: rectangle
         icon: cloud://alibaba@1/rds
         geom:
@@ -111,7 +111,7 @@ nodes:
             color: '#192D41'
             boxBg: '#FFFFFF'
     - id: b
-      label: 可用区 B
+      label: Zone B
       shape: group
       offset:
         wx: 0
@@ -132,7 +132,7 @@ nodes:
           weight: '600'
       parts:
       - id: app
-        label: 应用 B
+        label: App B
         shape: rectangle
         icon: cloud://alibaba@1/ecs
         geom:
@@ -158,7 +158,7 @@ nodes:
             color: '#192D41'
             boxBg: '#FFFFFF'
       - id: replica
-        label: 只读实例
+        label: Read replica
         shape: rectangle
         icon: cloud://alibaba@1/rds
         geom:

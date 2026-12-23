@@ -7,6 +7,7 @@ import (
 	"slices"
 	"strings"
 	"testing"
+	"unicode"
 
 	"github.com/NexusFox88/iso-topology/internal/diagnostics"
 	"github.com/NexusFox88/iso-topology/internal/editing"
@@ -132,6 +133,9 @@ func TestCloudTemplates(t *testing.T) {
 			src, err := provider.Template(name)
 			if err != nil {
 				t.Fatal(err)
+			}
+			if strings.ContainsFunc(src, func(r rune) bool { return unicode.Is(unicode.Han, r) }) {
+				t.Error("bundled templates should use English labels in every UI locale")
 			}
 			data, err := editing.PortableServiceSource("yaml", []byte(src))
 			if err != nil {
