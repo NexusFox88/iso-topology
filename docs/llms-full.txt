@@ -4854,22 +4854,22 @@ For an incremental source-edit example, see [adding a queue while keeping the dr
 
 ---
 
-## Start with a system like yours
+## Architecture gallery
 Source: https://iso-topology.beauty/gallery
 
 Explore systems, visual styles and editable architecture templates.
 
-<div className="iso-collection">
+<div className="iso-gallery" data-home-path="/gallery">
 
 <div className="iso-collection-intro">
 
-<p>Pick a diagram to edit in Studio or with your agent. <a href="/guides/cloud-services">Browse 15 cloud projects ↗</a></p><a href="/guides/start-from-gallery">How to use a template <span aria-hidden="true">↗</span></a>
+<h1>Architecture gallery</h1><a href="/guides/start-from-gallery">Use a template ↗</a>
 
 </div>
 
 <div role="navigation" className="iso-collection-nav" aria-label="Browse architecture cases">
 
-<a href="#cloud">Cloud</a><a href="#applications">Applications</a><a href="#data">AI &amp; data</a>
+<a href="#cloud">Cloud</a><a href="#applications">Applications</a><a href="#data">AI &amp; data</a><a href="/guides/cloud-services">Cloud projects ↗</a>
 
 </div>
 
@@ -4881,49 +4881,49 @@ Explore systems, visual styles and editable architecture templates.
 
 <div className="iso-case-copy">
 
-<span className="iso-case-kicker">APPLICATIONS / CHANGE</span><h3><a href="/examples/custom-logos">Kite parcel network<span aria-hidden="true">↗</span></a></h3><p>Use your own SVG logos and hand off one editable file.</p>
+<h3><a href="/examples/custom-logos">Kite parcel network<span aria-hidden="true">↗</span></a></h3><p>Use your own SVG logos and hand off one editable file.</p>
 
 </div>
 
 <div className="iso-case-actions">
 
-<a href="/examples/custom-logos">Explore case</a><a href="/assets/kite/kite.isotopo.json" download>Get project</a><a href="/guides/start-from-gallery#custom-logos">Use with agent<span aria-hidden="true"> ↗</span></a>
+<a href="/assets/kite/kite.isotopo.json" download>Get project</a><a href="/guides/start-from-gallery#custom-logos">Use with agent<span aria-hidden="true"> ↗</span></a>
 
 </div>
 
 </div>
 
-<div className="iso-case" data-case="langchain-agent-loop">
+<div className="iso-case" data-case="duckdb-workbench">
 
-  <a className="iso-case-art" href="/examples/langchain-agent-loop" aria-label="View LangChain agent with checkpoints"><img src="/assets/cases/langchain-agent-loop.png" alt="Follow the model/tool loop and its saved state." loading="eager" decoding="async" /></a>
+  <a className="iso-case-art" href="/examples/duckdb-workbench" aria-label="View DuckDB analytical workbench"><img src="/assets/cases/duckdb-workbench.png" alt="Read local files and object storage in one Python process." loading="eager" decoding="async" /></a>
 
 <div className="iso-case-copy">
 
-<span className="iso-case-kicker">AI / DATA</span><h3><a href="/examples/langchain-agent-loop">LangChain agent with checkpoints<span aria-hidden="true">↗</span></a></h3><p>Follow the model/tool loop and its saved state.</p>
+<h3><a href="/examples/duckdb-workbench">DuckDB analytical workbench<span aria-hidden="true">↗</span></a></h3><p>Read local files and object storage in one Python process.</p>
 
 </div>
 
 <div className="iso-case-actions">
 
-<a href="/examples/langchain-agent-loop">Explore case</a><a href="/assets/gallery/langchain-agent-loop.yaml" download>Get template</a><a href="/guides/start-from-gallery#langchain-agent-loop">Use with agent<span aria-hidden="true"> ↗</span></a>
+<a href="/assets/gallery/duckdb-workbench.yaml" download>Get template</a><a href="/guides/start-from-gallery#duckdb-workbench">Use with agent<span aria-hidden="true"> ↗</span></a>
 
 </div>
 
 </div>
 
-<div className="iso-case" data-case="azure-private-app">
+<div className="iso-case" data-case="aws-confluence">
 
-  <a className="iso-case-art" href="/guides/design-architecture-before-terraform" aria-label="View Azure private app"><img src="/assets/cases/azure-private-runtime.png" alt="Trace user access, app egress and private deployment." loading="eager" decoding="async" /></a>
+  <a className="iso-case-art" href="/examples/aws-confluence" aria-label="View AWS Confluence"><img src="/assets/field-notes/aws-confluence.png" alt="Which database serves writes from the second availability zone?" loading="eager" decoding="async" /></a>
 
 <div className="iso-case-copy">
 
-<span className="iso-case-kicker">CLOUD / DEPLOYMENT</span><h3><a href="/guides/design-architecture-before-terraform">Azure private app<span aria-hidden="true">↗</span></a></h3><p>Trace user access, app egress and private deployment.</p>
+<h3><a href="/examples/aws-confluence">AWS Confluence<span aria-hidden="true">↗</span></a></h3><p>Which database serves writes from the second availability zone?</p>
 
 </div>
 
 <div className="iso-case-actions">
 
-<a href="/guides/design-architecture-before-terraform">Explore case</a><a href="/assets/gallery/azure-private-app.yaml" download>Get template</a><a href="/guides/start-from-gallery#azure-private-app">Use with agent<span aria-hidden="true"> ↗</span></a>
+<a href="/assets/gallery/aws-confluence.yaml" download>Get template</a><a href="/guides/start-from-gallery#aws-confluence">Use with agent<span aria-hidden="true"> ↗</span></a>
 
 </div>
 
@@ -4941,91 +4941,37 @@ Explore systems, visual styles and editable architecture templates.
 
 <div className="iso-case-grid">
 
-<div className="iso-case" data-case="aws-two-az">
-
-  <a className="iso-case-art" href="/concepts/why-isometric" aria-label="View AWS across two zones"><img src="/assets/cases/aws-failure-domains.png" alt="Review zone membership and local dependencies." loading="lazy" decoding="async" /></a>
-
-<div className="iso-case-copy">
-
-<span className="iso-case-kicker">CLOUD / DEPLOYMENT</span><h3><a href="/concepts/why-isometric">AWS across two zones<span aria-hidden="true">↗</span></a></h3><p>Review zone membership and local dependencies.</p>
-
-</div>
-
-<div className="iso-case-actions">
-
-<a href="/concepts/why-isometric">Explore case</a><a href="/assets/gallery/aws-two-az.yaml" download>Get template</a><a href="/guides/start-from-gallery#aws-two-az">Use with agent<span aria-hidden="true"> ↗</span></a>
-
-</div>
-
-</div>
-
-<div className="iso-case" data-case="kubernetes-routing">
-
-  <a className="iso-case-art" href="/examples/kubernetes-architecture" aria-label="View Kubernetes request paths"><img src="/assets/kubernetes-request.png" alt="Separate request routing from controller ownership." loading="lazy" decoding="async" /></a>
-
-<div className="iso-case-copy">
-
-<span className="iso-case-kicker">CLOUD / DEPLOYMENT</span><h3><a href="/examples/kubernetes-architecture">Kubernetes request paths<span aria-hidden="true">↗</span></a></h3><p>Separate request routing from controller ownership.</p>
-
-</div>
-
-<div className="iso-case-actions">
-
-<a href="/examples/kubernetes-architecture">Explore case</a><a href="/assets/gallery/kubernetes-routing.yaml" download>Get template</a><a href="/guides/start-from-gallery#kubernetes-routing">Use with agent<span aria-hidden="true"> ↗</span></a>
-
-</div>
-
-</div>
-
-<div className="iso-case" data-case="regional-recovery">
-
-  <a className="iso-case-art" href="/examples/regional-disaster-recovery" aria-label="View Regional recovery"><img src="/assets/cases/regional-recovery-normal.png" alt="Compare normal operation with a fenced failover." loading="lazy" decoding="async" /></a>
-
-<div className="iso-case-copy">
-
-<span className="iso-case-kicker">CLOUD / DEPLOYMENT</span><h3><a href="/examples/regional-disaster-recovery">Regional recovery<span aria-hidden="true">↗</span></a></h3><p>Compare normal operation with a fenced failover.</p>
-
-</div>
-
-<div className="iso-case-actions">
-
-<a href="/examples/regional-disaster-recovery">Explore case</a><a href="/assets/gallery/regional-recovery.yaml" download>Get template</a><a href="/guides/start-from-gallery#regional-recovery">Use with agent<span aria-hidden="true"> ↗</span></a>
-
-</div>
-
-</div>
-
-<div className="iso-case" data-case="aws-confluence">
-
-  <a className="iso-case-art" href="/examples/aws-confluence" aria-label="View AWS Confluence"><img src="/assets/field-notes/aws-confluence.png" alt="Which database serves writes from the second availability zone?" loading="lazy" decoding="async" /></a>
-
-<div className="iso-case-copy">
-
-<span className="iso-case-kicker">CLOUD / DEPLOYMENT</span><h3><a href="/examples/aws-confluence">AWS Confluence<span aria-hidden="true">↗</span></a></h3><p>Which database serves writes from the second availability zone?</p>
-
-</div>
-
-<div className="iso-case-actions">
-
-<a href="/examples/aws-confluence">Explore case</a><a href="/assets/gallery/aws-confluence.yaml" download>Get template</a><a href="/guides/start-from-gallery#aws-confluence">Use with agent<span aria-hidden="true"> ↗</span></a>
-
-</div>
-
-</div>
-
 <div className="iso-case" data-case="azure-jobs">
 
   <a className="iso-case-art" href="/examples/azure-jobs" aria-label="View Azure background jobs"><img src="/assets/field-notes/azure-jobs.png" alt="What can fail after the web app accepts a job?" loading="lazy" decoding="async" /></a>
 
 <div className="iso-case-copy">
 
-<span className="iso-case-kicker">CLOUD / DEPLOYMENT</span><h3><a href="/examples/azure-jobs">Azure background jobs<span aria-hidden="true">↗</span></a></h3><p>What can fail after the web app accepts a job?</p>
+<h3><a href="/examples/azure-jobs">Azure background jobs<span aria-hidden="true">↗</span></a></h3><p>What can fail after the web app accepts a job?</p>
 
 </div>
 
 <div className="iso-case-actions">
 
-<a href="/examples/azure-jobs">Explore case</a><a href="/assets/gallery/azure-jobs.yaml" download>Get template</a><a href="/guides/start-from-gallery#azure-jobs">Use with agent<span aria-hidden="true"> ↗</span></a>
+<a href="/assets/gallery/azure-jobs.yaml" download>Get template</a><a href="/guides/start-from-gallery#azure-jobs">Use with agent<span aria-hidden="true"> ↗</span></a>
+
+</div>
+
+</div>
+
+<div className="iso-case" data-case="gcp-sensors">
+
+  <a className="iso-case-art" href="/examples/gcp-sensors" aria-label="View GCP sensor streams"><img src="/assets/field-notes/gcp-sensors.png" alt="Where can a BLE sensor and an HTTPS meter share a pipeline?" loading="lazy" decoding="async" /></a>
+
+<div className="iso-case-copy">
+
+<h3><a href="/examples/gcp-sensors">GCP sensor streams<span aria-hidden="true">↗</span></a></h3><p>Where can a BLE sensor and an HTTPS meter share a pipeline?</p>
+
+</div>
+
+<div className="iso-case-actions">
+
+<a href="/assets/gallery/gcp-sensors.yaml" download>Get template</a><a href="/guides/start-from-gallery#gcp-sensors">Use with agent<span aria-hidden="true"> ↗</span></a>
 
 </div>
 
@@ -5037,13 +4983,85 @@ Explore systems, visual styles and editable architecture templates.
 
 <div className="iso-case-copy">
 
-<span className="iso-case-kicker">CLOUD / DEPLOYMENT</span><h3><a href="/examples/hybrid-tunnel">Hybrid DNS and VPN<span aria-hidden="true">↗</span></a></h3><p>Can a build host reach the private API by address but fail by name?</p>
+<h3><a href="/examples/hybrid-tunnel">Hybrid DNS and VPN<span aria-hidden="true">↗</span></a></h3><p>Can a build host reach the private API by address but fail by name?</p>
 
 </div>
 
 <div className="iso-case-actions">
 
-<a href="/examples/hybrid-tunnel">Explore case</a><a href="/assets/gallery/hybrid-tunnel.yaml" download>Get template</a><a href="/guides/start-from-gallery#hybrid-tunnel">Use with agent<span aria-hidden="true"> ↗</span></a>
+<a href="/assets/gallery/hybrid-tunnel.yaml" download>Get template</a><a href="/guides/start-from-gallery#hybrid-tunnel">Use with agent<span aria-hidden="true"> ↗</span></a>
+
+</div>
+
+</div>
+
+<div className="iso-case" data-case="azure-private-app">
+
+  <a className="iso-case-art" href="/guides/design-architecture-before-terraform" aria-label="View Azure private app"><img src="/assets/cases/azure-private-runtime.png" alt="Trace user access, app egress and private deployment." loading="lazy" decoding="async" /></a>
+
+<div className="iso-case-copy">
+
+<h3><a href="/guides/design-architecture-before-terraform">Azure private app<span aria-hidden="true">↗</span></a></h3><p>Trace user access, app egress and private deployment.</p>
+
+</div>
+
+<div className="iso-case-actions">
+
+<a href="/assets/gallery/azure-private-app.yaml" download>Get template</a><a href="/guides/start-from-gallery#azure-private-app">Use with agent<span aria-hidden="true"> ↗</span></a>
+
+</div>
+
+</div>
+
+<div className="iso-case" data-case="aws-two-az">
+
+  <a className="iso-case-art" href="/concepts/why-isometric" aria-label="View AWS across two zones"><img src="/assets/cases/aws-failure-domains.png" alt="Review zone membership and local dependencies." loading="lazy" decoding="async" /></a>
+
+<div className="iso-case-copy">
+
+<h3><a href="/concepts/why-isometric">AWS across two zones<span aria-hidden="true">↗</span></a></h3><p>Review zone membership and local dependencies.</p>
+
+</div>
+
+<div className="iso-case-actions">
+
+<a href="/assets/gallery/aws-two-az.yaml" download>Get template</a><a href="/guides/start-from-gallery#aws-two-az">Use with agent<span aria-hidden="true"> ↗</span></a>
+
+</div>
+
+</div>
+
+<div className="iso-case" data-case="kubernetes-routing">
+
+  <a className="iso-case-art" href="/examples/kubernetes-architecture" aria-label="View Kubernetes request paths"><img src="/assets/kubernetes-request.png" alt="Separate request routing from controller ownership." loading="lazy" decoding="async" /></a>
+
+<div className="iso-case-copy">
+
+<h3><a href="/examples/kubernetes-architecture">Kubernetes request paths<span aria-hidden="true">↗</span></a></h3><p>Separate request routing from controller ownership.</p>
+
+</div>
+
+<div className="iso-case-actions">
+
+<a href="/assets/gallery/kubernetes-routing.yaml" download>Get template</a><a href="/guides/start-from-gallery#kubernetes-routing">Use with agent<span aria-hidden="true"> ↗</span></a>
+
+</div>
+
+</div>
+
+<div className="iso-case" data-case="regional-recovery">
+
+  <a className="iso-case-art" href="/examples/regional-disaster-recovery" aria-label="View Regional recovery"><img src="/assets/cases/regional-recovery-normal.png" alt="Compare normal operation with a fenced failover." loading="lazy" decoding="async" /></a>
+
+<div className="iso-case-copy">
+
+<h3><a href="/examples/regional-disaster-recovery">Regional recovery<span aria-hidden="true">↗</span></a></h3><p>Compare normal operation with a fenced failover.</p>
+
+</div>
+
+<div className="iso-case-actions">
+
+<a href="/assets/gallery/regional-recovery.yaml" download>Get template</a><a href="/guides/start-from-gallery#regional-recovery">Use with agent<span aria-hidden="true"> ↗</span></a>
 
 </div>
 
@@ -5063,19 +5081,37 @@ Explore systems, visual styles and editable architecture templates.
 
 <div className="iso-case-grid">
 
+<div className="iso-case" data-case="home-lab">
+
+  <a className="iso-case-art" href="/examples/home-lab" aria-label="View Home lab"><img src="/assets/field-notes/home-lab.png" alt="Which side opens the camera connection across VLANs?" loading="lazy" decoding="async" /></a>
+
+<div className="iso-case-copy">
+
+<h3><a href="/examples/home-lab">Home lab<span aria-hidden="true">↗</span></a></h3><p>Which side opens the camera connection across VLANs?</p>
+
+</div>
+
+<div className="iso-case-actions">
+
+<a href="/assets/gallery/home-lab.yaml" download>Get template</a><a href="/guides/start-from-gallery#home-lab">Use with agent<span aria-hidden="true"> ↗</span></a>
+
+</div>
+
+</div>
+
 <div className="iso-case" data-case="posthog-event-factory">
 
   <a className="iso-case-art" href="/examples/posthog-event-factory" aria-label="View PostHog event factory"><img src="/assets/cases/posthog-event-factory.png" alt="Separate analytics events, replay storage and feature flags." loading="lazy" decoding="async" /></a>
 
 <div className="iso-case-copy">
 
-<span className="iso-case-kicker">APPLICATIONS / CHANGE</span><h3><a href="/examples/posthog-event-factory">PostHog event factory<span aria-hidden="true">↗</span></a></h3><p>Separate analytics events, replay storage and feature flags.</p>
+<h3><a href="/examples/posthog-event-factory">PostHog event factory<span aria-hidden="true">↗</span></a></h3><p>Separate analytics events, replay storage and feature flags.</p>
 
 </div>
 
 <div className="iso-case-actions">
 
-<a href="/examples/posthog-event-factory">Explore case</a><a href="/assets/gallery/posthog-event-factory.yaml" download>Get template</a><a href="/guides/start-from-gallery#posthog-event-factory">Use with agent<span aria-hidden="true"> ↗</span></a>
+<a href="/assets/gallery/posthog-event-factory.yaml" download>Get template</a><a href="/guides/start-from-gallery#posthog-event-factory">Use with agent<span aria-hidden="true"> ↗</span></a>
 
 </div>
 
@@ -5087,13 +5123,13 @@ Explore systems, visual styles and editable architecture templates.
 
 <div className="iso-case-copy">
 
-<span className="iso-case-kicker">APPLICATIONS / CHANGE</span><h3><a href="/examples/microservices">Asynchronous report generation<span aria-hidden="true">↗</span></a></h3><p>Store the report before marking the job ready.</p>
+<h3><a href="/examples/microservices">Asynchronous report generation<span aria-hidden="true">↗</span></a></h3><p>Store the report before marking the job ready.</p>
 
 </div>
 
 <div className="iso-case-actions">
 
-<a href="/examples/microservices">Explore case</a><a href="/assets/gallery/microservices.yaml" download>Get template</a><a href="/guides/start-from-gallery#microservices">Use with agent<span aria-hidden="true"> ↗</span></a>
+<a href="/assets/gallery/microservices.yaml" download>Get template</a><a href="/guides/start-from-gallery#microservices">Use with agent<span aria-hidden="true"> ↗</span></a>
 
 </div>
 
@@ -5105,13 +5141,13 @@ Explore systems, visual styles and editable architecture templates.
 
 <div className="iso-case-copy">
 
-<span className="iso-case-kicker">APPLICATIONS / CHANGE</span><h3><a href="/examples/multi-tenant-saas">Multi-tenant SaaS<span aria-hidden="true">↗</span></a></h3><p>What is shared, and what belongs to each tenant?</p>
+<h3><a href="/examples/multi-tenant-saas">Multi-tenant SaaS<span aria-hidden="true">↗</span></a></h3><p>What is shared, and what belongs to each tenant?</p>
 
 </div>
 
 <div className="iso-case-actions">
 
-<a href="/examples/multi-tenant-saas">Explore case</a><a href="/assets/gallery/tenant-isolation.yaml" download>Get template</a><a href="/guides/start-from-gallery#tenant-isolation">Use with agent<span aria-hidden="true"> ↗</span></a>
+<a href="/assets/gallery/tenant-isolation.yaml" download>Get template</a><a href="/guides/start-from-gallery#tenant-isolation">Use with agent<span aria-hidden="true"> ↗</span></a>
 
 </div>
 
@@ -5123,13 +5159,13 @@ Explore systems, visual styles and editable architecture templates.
 
 <div className="iso-case-copy">
 
-<span className="iso-case-kicker">APPLICATIONS / CHANGE</span><h3><a href="/examples/webhook-failure-handling">Webhook failure handling<span aria-hidden="true">↗</span></a></h3><p>Trace acceptance, rejection and exhausted retries.</p>
+<h3><a href="/examples/webhook-failure-handling">Webhook failure handling<span aria-hidden="true">↗</span></a></h3><p>Trace acceptance, rejection and exhausted retries.</p>
 
 </div>
 
 <div className="iso-case-actions">
 
-<a href="/examples/webhook-failure-handling">Explore case</a><a href="/assets/gallery/webhook-recovery.yaml" download>Get template</a><a href="/guides/start-from-gallery#webhook-recovery">Use with agent<span aria-hidden="true"> ↗</span></a>
+<a href="/assets/gallery/webhook-recovery.yaml" download>Get template</a><a href="/guides/start-from-gallery#webhook-recovery">Use with agent<span aria-hidden="true"> ↗</span></a>
 
 </div>
 
@@ -5141,13 +5177,13 @@ Explore systems, visual styles and editable architecture templates.
 
 <div className="iso-case-copy">
 
-<span className="iso-case-kicker">APPLICATIONS / CHANGE</span><h3><a href="/guides/current-and-target-architecture">Catalog migration<span aria-hidden="true">↗</span></a></h3><p>Show the 5% canary between current and target.</p>
+<h3><a href="/guides/current-and-target-architecture">Catalog migration<span aria-hidden="true">↗</span></a></h3><p>Show the 5% canary between current and target.</p>
 
 </div>
 
 <div className="iso-case-actions">
 
-<a href="/guides/current-and-target-architecture">Explore case</a><a href="/assets/gallery/catalog-migration.yaml" download>Get template</a><a href="/guides/start-from-gallery#catalog-migration">Use with agent<span aria-hidden="true"> ↗</span></a>
+<a href="/assets/gallery/catalog-migration.yaml" download>Get template</a><a href="/guides/start-from-gallery#catalog-migration">Use with agent<span aria-hidden="true"> ↗</span></a>
 
 </div>
 
@@ -5159,13 +5195,13 @@ Explore systems, visual styles and editable architecture templates.
 
 <div className="iso-case-copy">
 
-<span className="iso-case-kicker">APPLICATIONS / CHANGE</span><h3><a href="/examples/e2b-code-lab">E2B code execution lab<span aria-hidden="true">↗</span></a></h3><p>Run agent code inside a sandbox and collect results.</p>
+<h3><a href="/examples/e2b-code-lab">E2B code execution lab<span aria-hidden="true">↗</span></a></h3><p>Run agent code inside a sandbox and collect results.</p>
 
 </div>
 
 <div className="iso-case-actions">
 
-<a href="/examples/e2b-code-lab">Explore case</a><a href="/assets/gallery/e2b-code-lab.yaml" download>Get template</a><a href="/guides/start-from-gallery#e2b-code-lab">Use with agent<span aria-hidden="true"> ↗</span></a>
+<a href="/assets/gallery/e2b-code-lab.yaml" download>Get template</a><a href="/guides/start-from-gallery#e2b-code-lab">Use with agent<span aria-hidden="true"> ↗</span></a>
 
 </div>
 
@@ -5177,31 +5213,13 @@ Explore systems, visual styles and editable architecture templates.
 
 <div className="iso-case-copy">
 
-<span className="iso-case-kicker">APPLICATIONS / CHANGE</span><h3><a href="/examples/daytona-dev-workspace">Daytona development workspace<span aria-hidden="true">↗</span></a></h3><p>Restore a workspace, run a process and share a preview.</p>
+<h3><a href="/examples/daytona-dev-workspace">Daytona development workspace<span aria-hidden="true">↗</span></a></h3><p>Restore a workspace, run a process and share a preview.</p>
 
 </div>
 
 <div className="iso-case-actions">
 
-<a href="/examples/daytona-dev-workspace">Explore case</a><a href="/assets/gallery/daytona-dev-workspace.yaml" download>Get template</a><a href="/guides/start-from-gallery#daytona-dev-workspace">Use with agent<span aria-hidden="true"> ↗</span></a>
-
-</div>
-
-</div>
-
-<div className="iso-case" data-case="home-lab">
-
-  <a className="iso-case-art" href="/examples/home-lab" aria-label="View Home lab"><img src="/assets/field-notes/home-lab.png" alt="Which side opens the camera connection across VLANs?" loading="lazy" decoding="async" /></a>
-
-<div className="iso-case-copy">
-
-<span className="iso-case-kicker">APPLICATIONS / CHANGE</span><h3><a href="/examples/home-lab">Home lab<span aria-hidden="true">↗</span></a></h3><p>Which side opens the camera connection across VLANs?</p>
-
-</div>
-
-<div className="iso-case-actions">
-
-<a href="/examples/home-lab">Explore case</a><a href="/assets/gallery/home-lab.yaml" download>Get template</a><a href="/guides/start-from-gallery#home-lab">Use with agent<span aria-hidden="true"> ↗</span></a>
+<a href="/assets/gallery/daytona-dev-workspace.yaml" download>Get template</a><a href="/guides/start-from-gallery#daytona-dev-workspace">Use with agent<span aria-hidden="true"> ↗</span></a>
 
 </div>
 
@@ -5221,19 +5239,37 @@ Explore systems, visual styles and editable architecture templates.
 
 <div className="iso-case-grid">
 
+<div className="iso-case" data-case="langchain-agent-loop">
+
+  <a className="iso-case-art" href="/examples/langchain-agent-loop" aria-label="View LangChain agent with checkpoints"><img src="/assets/cases/langchain-agent-loop.png" alt="Follow the model/tool loop and its saved state." loading="lazy" decoding="async" /></a>
+
+<div className="iso-case-copy">
+
+<h3><a href="/examples/langchain-agent-loop">LangChain agent with checkpoints<span aria-hidden="true">↗</span></a></h3><p>Follow the model/tool loop and its saved state.</p>
+
+</div>
+
+<div className="iso-case-actions">
+
+<a href="/assets/gallery/langchain-agent-loop.yaml" download>Get template</a><a href="/guides/start-from-gallery#langchain-agent-loop">Use with agent<span aria-hidden="true"> ↗</span></a>
+
+</div>
+
+</div>
+
 <div className="iso-case" data-case="duckdb-analysis">
 
   <a className="iso-case-art" href="/examples/duckdb-file-analysis" aria-label="View DuckDB file analysis"><img src="/assets/articles/mermaid-isometric/03-duckdb-hero.png" alt="Follow files through an embedded SQL analysis workflow." loading="lazy" decoding="async" /></a>
 
 <div className="iso-case-copy">
 
-<span className="iso-case-kicker">AI / DATA</span><h3><a href="/examples/duckdb-file-analysis">DuckDB file analysis<span aria-hidden="true">↗</span></a></h3><p>Follow files through an embedded SQL analysis workflow.</p>
+<h3><a href="/examples/duckdb-file-analysis">DuckDB file analysis<span aria-hidden="true">↗</span></a></h3><p>Follow files through an embedded SQL analysis workflow.</p>
 
 </div>
 
 <div className="iso-case-actions">
 
-<a href="/examples/duckdb-file-analysis">Explore case</a><a href="/assets/gallery/duckdb-analysis.yaml" download>Get template</a><a href="/guides/start-from-gallery#duckdb-analysis">Use with agent<span aria-hidden="true"> ↗</span></a>
+<a href="/assets/gallery/duckdb-analysis.yaml" download>Get template</a><a href="/guides/start-from-gallery#duckdb-analysis">Use with agent<span aria-hidden="true"> ↗</span></a>
 
 </div>
 
@@ -5245,13 +5281,13 @@ Explore systems, visual styles and editable architecture templates.
 
 <div className="iso-case-copy">
 
-<span className="iso-case-kicker">AI / DATA</span><h3><a href="/examples/clickhouse-architecture">ClickHouse analytics<span aria-hidden="true">↗</span></a></h3><p>Connect ingestion sources with query clients.</p>
+<h3><a href="/examples/clickhouse-architecture">ClickHouse analytics<span aria-hidden="true">↗</span></a></h3><p>Connect ingestion sources with query clients.</p>
 
 </div>
 
 <div className="iso-case-actions">
 
-<a href="/examples/clickhouse-architecture">Explore case</a><a href="/assets/gallery/clickhouse-analytics.yaml" download>Get template</a><a href="/guides/start-from-gallery#clickhouse-analytics">Use with agent<span aria-hidden="true"> ↗</span></a>
+<a href="/assets/gallery/clickhouse-analytics.yaml" download>Get template</a><a href="/guides/start-from-gallery#clickhouse-analytics">Use with agent<span aria-hidden="true"> ↗</span></a>
 
 </div>
 
@@ -5263,13 +5299,13 @@ Explore systems, visual styles and editable architecture templates.
 
 <div className="iso-case-copy">
 
-<span className="iso-case-kicker">AI / DATA</span><h3><a href="/examples/rag-pipeline">RAG: index and answer<span aria-hidden="true">↗</span></a></h3><p>Keep document updates distinct from live retrieval.</p>
+<h3><a href="/examples/rag-pipeline">RAG: index and answer<span aria-hidden="true">↗</span></a></h3><p>Keep document updates distinct from live retrieval.</p>
 
 </div>
 
 <div className="iso-case-actions">
 
-<a href="/examples/rag-pipeline">Explore case</a><a href="/assets/gallery/rag-two-paths.yaml" download>Get template</a><a href="/guides/start-from-gallery#rag-two-paths">Use with agent<span aria-hidden="true"> ↗</span></a>
+<a href="/assets/gallery/rag-two-paths.yaml" download>Get template</a><a href="/guides/start-from-gallery#rag-two-paths">Use with agent<span aria-hidden="true"> ↗</span></a>
 
 </div>
 
@@ -5281,13 +5317,13 @@ Explore systems, visual styles and editable architecture templates.
 
 <div className="iso-case-copy">
 
-<span className="iso-case-kicker">AI / DATA</span><h3><a href="/examples/lakehouse-model-serving">Lakehouse to model serving<span aria-hidden="true">↗</span></a></h3><p>Connect ingestion, the lakehouse and an agent application.</p>
+<h3><a href="/examples/lakehouse-model-serving">Lakehouse to model serving<span aria-hidden="true">↗</span></a></h3><p>Connect ingestion, the lakehouse and an agent application.</p>
 
 </div>
 
 <div className="iso-case-actions">
 
-<a href="/examples/lakehouse-model-serving">Explore case</a><a href="/assets/gallery/lakehouse-serving.yaml" download>Get template</a><a href="/guides/start-from-gallery#lakehouse-serving">Use with agent<span aria-hidden="true"> ↗</span></a>
+<a href="/assets/gallery/lakehouse-serving.yaml" download>Get template</a><a href="/guides/start-from-gallery#lakehouse-serving">Use with agent<span aria-hidden="true"> ↗</span></a>
 
 </div>
 
@@ -5299,13 +5335,13 @@ Explore systems, visual styles and editable architecture templates.
 
 <div className="iso-case-copy">
 
-<span className="iso-case-kicker">AI / DATA</span><h3><a href="/examples/star-schema">Star schema<span aria-hidden="true">↗</span></a></h3><p>Start with the grain, then connect four dimensions.</p>
+<h3><a href="/examples/star-schema">Star schema<span aria-hidden="true">↗</span></a></h3><p>Start with the grain, then connect four dimensions.</p>
 
 </div>
 
 <div className="iso-case-actions">
 
-<a href="/examples/star-schema">Explore case</a><a href="/assets/gallery/star-schema.yaml" download>Get template</a><a href="/guides/start-from-gallery#star-schema">Use with agent<span aria-hidden="true"> ↗</span></a>
+<a href="/assets/gallery/star-schema.yaml" download>Get template</a><a href="/guides/start-from-gallery#star-schema">Use with agent<span aria-hidden="true"> ↗</span></a>
 
 </div>
 
@@ -5317,13 +5353,13 @@ Explore systems, visual styles and editable architecture templates.
 
 <div className="iso-case-copy">
 
-<span className="iso-case-kicker">AI / DATA</span><h3><a href="/examples/snowflake-schema">Snowflake schema<span aria-hidden="true">↗</span></a></h3><p>Follow category and geography beyond the first join.</p>
+<h3><a href="/examples/snowflake-schema">Snowflake schema<span aria-hidden="true">↗</span></a></h3><p>Follow category and geography beyond the first join.</p>
 
 </div>
 
 <div className="iso-case-actions">
 
-<a href="/examples/snowflake-schema">Explore case</a><a href="/assets/gallery/snowflake-schema.yaml" download>Get template</a><a href="/guides/start-from-gallery#snowflake-schema">Use with agent<span aria-hidden="true"> ↗</span></a>
+<a href="/assets/gallery/snowflake-schema.yaml" download>Get template</a><a href="/guides/start-from-gallery#snowflake-schema">Use with agent<span aria-hidden="true"> ↗</span></a>
 
 </div>
 
@@ -5335,31 +5371,13 @@ Explore systems, visual styles and editable architecture templates.
 
 <div className="iso-case-copy">
 
-<span className="iso-case-kicker">AI / DATA</span><h3><a href="/examples/data-pipeline">Data pipeline<span aria-hidden="true">↗</span></a></h3><p>Separate accepted data, quarantine and serving branches.</p>
+<h3><a href="/examples/data-pipeline">Data pipeline<span aria-hidden="true">↗</span></a></h3><p>Separate accepted data, quarantine and serving branches.</p>
 
 </div>
 
 <div className="iso-case-actions">
 
-<a href="/examples/data-pipeline">Explore case</a><a href="/assets/gallery/data-pipeline.yaml" download>Get template</a><a href="/guides/start-from-gallery#data-pipeline">Use with agent<span aria-hidden="true"> ↗</span></a>
-
-</div>
-
-</div>
-
-<div className="iso-case" data-case="duckdb-workbench">
-
-  <a className="iso-case-art" href="/examples/duckdb-workbench" aria-label="View DuckDB analytical workbench"><img src="/assets/cases/duckdb-workbench.png" alt="Read local files and object storage in one Python process." loading="lazy" decoding="async" /></a>
-
-<div className="iso-case-copy">
-
-<span className="iso-case-kicker">AI / DATA</span><h3><a href="/examples/duckdb-workbench">DuckDB analytical workbench<span aria-hidden="true">↗</span></a></h3><p>Read local files and object storage in one Python process.</p>
-
-</div>
-
-<div className="iso-case-actions">
-
-<a href="/examples/duckdb-workbench">Explore case</a><a href="/assets/gallery/duckdb-workbench.yaml" download>Get template</a><a href="/guides/start-from-gallery#duckdb-workbench">Use with agent<span aria-hidden="true"> ↗</span></a>
+<a href="/assets/gallery/data-pipeline.yaml" download>Get template</a><a href="/guides/start-from-gallery#data-pipeline">Use with agent<span aria-hidden="true"> ↗</span></a>
 
 </div>
 
@@ -5371,31 +5389,13 @@ Explore systems, visual styles and editable architecture templates.
 
 <div className="iso-case-copy">
 
-<span className="iso-case-kicker">AI / DATA</span><h3><a href="/examples/deepseek-tool-loop">DeepSeek host-executed tool loop<span aria-hidden="true">↗</span></a></h3><p>Keep tool execution in the host and return its results to the model.</p>
+<h3><a href="/examples/deepseek-tool-loop">DeepSeek host-executed tool loop<span aria-hidden="true">↗</span></a></h3><p>Keep tool execution in the host and return its results to the model.</p>
 
 </div>
 
 <div className="iso-case-actions">
 
-<a href="/examples/deepseek-tool-loop">Explore case</a><a href="/assets/gallery/deepseek-tool-loop.yaml" download>Get template</a><a href="/guides/start-from-gallery#deepseek-tool-loop">Use with agent<span aria-hidden="true"> ↗</span></a>
-
-</div>
-
-</div>
-
-<div className="iso-case" data-case="gcp-sensors">
-
-  <a className="iso-case-art" href="/examples/gcp-sensors" aria-label="View GCP sensor streams"><img src="/assets/field-notes/gcp-sensors.png" alt="Where can a BLE sensor and an HTTPS meter share a pipeline?" loading="lazy" decoding="async" /></a>
-
-<div className="iso-case-copy">
-
-<span className="iso-case-kicker">AI / DATA</span><h3><a href="/examples/gcp-sensors">GCP sensor streams<span aria-hidden="true">↗</span></a></h3><p>Where can a BLE sensor and an HTTPS meter share a pipeline?</p>
-
-</div>
-
-<div className="iso-case-actions">
-
-<a href="/examples/gcp-sensors">Explore case</a><a href="/assets/gallery/gcp-sensors.yaml" download>Get template</a><a href="/guides/start-from-gallery#gcp-sensors">Use with agent<span aria-hidden="true"> ↗</span></a>
+<a href="/assets/gallery/deepseek-tool-loop.yaml" download>Get template</a><a href="/guides/start-from-gallery#deepseek-tool-loop">Use with agent<span aria-hidden="true"> ↗</span></a>
 
 </div>
 
@@ -5407,19 +5407,11 @@ Explore systems, visual styles and editable architecture templates.
 
 <div className="iso-collection-footer">
 
-<div>
-
-<h2>Your system is the next example.</h2><p>Start with the closest case, describe the differences, and keep refining the saved project.</p>
-
-</div>
-
-<a href="/quickstart">Start with your agent ↗</a>
+<a href="/quickstart">Quickstart</a><a href="/agent/SAMPLES">More source files</a><a href="/guides/scene-design">Design a scene</a>
 
 </div>
 
 </div>
-
-Every case includes editable source. These are teaching architectures; adapt the relationships to your system. [More sample sources](/agent/SAMPLES) · [How to design a scene](/guides/scene-design)
 
 ---
 
@@ -6882,7 +6874,8 @@ Open a dual-zone AWS project, adjust the load balancer ports, then check the sam
 
 Which instances scale together? In this deployment, **Web A** and **Web B** share a scaling policy. The blue-green outlines show that relationship across the two private subnets. The dashed purple arrow traces database replication.
 
-![One load balancer feeds two web servers. Each API writes to the primary database.](/assets/cloud/aws-dual-az.png)
+<img className="iso-day" src="/assets/cloud/aws-dual-az.png" alt="One load balancer feeds two web servers. Each API writes to the primary database." />
+<img className="iso-night" src="/assets/cloud/aws-dual-az-dark.png" alt="One load balancer feeds two web servers. Each API writes to the primary database." />
 
 [Open the SVG](/assets/cloud/aws-dual-az.svg) · [Download the project](/assets/cloud/aws-dual-az.isotopo.json) · [中文](/zh/guides/cloud-services)
 
@@ -6985,7 +6978,8 @@ Check the component's `inputs` and `outputs` before connecting it. Each copy has
 
 ## Try a different service
 
-![Azure web application with a queue, two database paths, a cache and monitoring](/assets/cloud/azure-web.png)
+<img className="iso-day" src="/assets/cloud/azure-web.png" alt="Azure web application with a queue, two database paths, a cache and monitoring" />
+<img className="iso-night" src="/assets/cloud/azure-web-dark.png" alt="Azure web application with a queue, two database paths, a cache and monitoring" />
 
 [Inspect the Azure paths](/assets/cloud/azure-web.svg) · [Open the Azure project](/assets/cloud/azure-web.isotopo.json)
 
@@ -7051,7 +7045,8 @@ With MCP, call `iso_capabilities` with `{"section":"templates","template":"aws-d
 
 ## More projects
 
-![A Cloudflare Worker forwards requests to AWS or Azure, each with its own queue](/assets/cloud/multi-origin.png)
+<img className="iso-day" src="/assets/cloud/multi-origin.png" alt="A Cloudflare Worker forwards requests to AWS or Azure, each with its own queue" />
+<img className="iso-night" src="/assets/cloud/multi-origin-dark.png" alt="A Cloudflare Worker forwards requests to AWS or Azure, each with its own queue" />
 
 [Inspect the two origin paths](/assets/cloud/multi-origin.svg). Open any downloaded file with `isotopo studio filename.isotopo.json`.
 
@@ -9620,34 +9615,22 @@ Run `isotopo validate` and include its output when [opening an issue](https://gi
 ## Architecture diagrams with your coding agent
 Source: https://iso-topology.beauty/
 
-Create, inspect and continuously edit beautiful 2.5D isometric architecture diagrams with your coding agent. Install the official Skill, keep local SVG and editable projects, and refine in Studio.
+Draw and edit isometric architecture diagrams with your coding agent. Review the YAML, adjust the layout in Studio and save an SVG and editable project locally.
 
 <div className="iso-home iso-engineering" data-home-path="/" lang="en">
+  <div className="iso-stage">
   <section className="iso-dev-intro" aria-labelledby="iso-home-title">
-    <div><p className="iso-dev-meta">Open source · Apache-2.0</p><h1 id="iso-home-title">Draw and edit diagrams<br /> with your agent.</h1></div>
-    <div className="iso-dev-intro-right"><p>2.5D architecture diagrams and editable projects, saved locally.</p><div className="iso-actions"><a className="iso-primary" href="https://github.com/NexusFox88/iso-topology-skills/tree/main/skills/draw-iso-diagram">Install the skill <span aria-hidden="true">→</span></a><a className="iso-secondary" href="https://github.com/NexusFox88/iso-topology">GitHub <span aria-hidden="true">↗</span></a></div><a className="iso-dev-manual" href="/quickstart#first-time-install-iso-topology">Manual installation →</a></div>
+    <h1 id="iso-home-title">Draw and edit<br /> with your agent.</h1>
+    <div className="iso-dev-intro-right"><p>Describe your system. Edit the 2.5D architecture diagram in Studio and track changes in Git.</p><div className="iso-actions"><a className="iso-primary" href="https://github.com/NexusFox88/iso-topology-skills/tree/main/skills/draw-iso-diagram">Get started <span aria-hidden="true">→</span></a><a className="iso-secondary" href="#iso-edit-panel" data-workflow-link="edit">See an edit ↓</a></div><a className="iso-dev-manual" href="/quickstart#first-time-install-iso-topology">Manual installation →</a></div>
   </section>
   <section className="iso-system-hero" aria-label="LangChain / LangGraph agent execution">
     <div className="iso-system-bar"><span><strong>LangChain / LangGraph</strong><span className="iso-system-type"> / Agent execution</span></span><a href="/guides/start-from-gallery#langchain-agent-loop">Use this template <span aria-hidden="true">↗</span></a></div>
     <a className="iso-system-art" style={{ background: "#071e1b" }} href="/assets/cases/langchain-agent-loop.svg" aria-label="Open the complete LangChain / LangGraph architecture diagram"><img src="/assets/cases/langchain-agent-loop.svg" alt="Follow the model, tools and checkpoints through one execution loop." width="2373" height="1199" fetchPriority="high" /></a>
     <div className="iso-system-caption"><p>Follow the model, tools and checkpoints through one execution loop.</p><div><a href="/examples/langchain-agent-loop">Walk through the architecture →</a><a href="/assets/cases/langchain-agent-loop.svg">Full-size SVG ↗</a><a href="/assets/gallery/langchain-agent-loop.yaml">Editable source ↓</a></div></div>
   </section>
-  <section className="iso-capabilities" aria-label="Working with a diagram">
-    <a className="iso-capability" href="#iso-source-panel" data-workflow-link="source">
-      <div className="iso-capability-visual iso-capability-code"><span className="iso-mini-file">architecture.yaml</span><div className="iso-mini-code"><span>- id: queue</span><span>  label: Queue</span><span>  shape: rectangle</span></div><span className="iso-mini-foot">YAML → SVG</span></div>
-      <h2>Diagrams as code</h2><p>Your agent writes the YAML. Keep it in Git and render the same source from the CLI or MCP.</p><span className="iso-capability-link">Inspect the source →</span>
-    </a>
-    <a className="iso-capability" href="#iso-edit-panel" data-workflow-link="edit">
-      <div className="iso-capability-visual iso-capability-diff"><span className="iso-mini-file">change.diff</span><div className="iso-mini-code"><span className="iso-diff-remove">− API → Worker</span><span className="iso-diff-add">+ API → Queue</span><span className="iso-diff-add">+ Queue → Worker</span></div><span className="iso-mini-foot">+1 node · +2 / −1 connections</span></div>
-      <h2>Review what changed</h2><p>Add a queue without starting over. Compare the drawings, source diff and renderer report.</p><span className="iso-capability-link">Compare a revision →</span>
-    </a>
-    <a className="iso-capability" href="#iso-studio-panel" data-workflow-link="studio">
-      <div className="iso-capability-visual iso-capability-studio"><img src="/assets/home-workflow/studio-poster.png" alt="Queue selected in the local Studio editor" width="1280" height="800" loading="lazy" /><span className="iso-mini-foot">Studio · 00:11</span><span className="iso-mini-play" aria-hidden="true">▷</span></div>
-      <h2>Adjust it in Studio</h2><p>Drag a node, change a label, save. The source and layout stay together for the next edit.</p><span className="iso-capability-link">Watch the edit →</span>
-    </a>
-  </section>
+  </div>
   <div className="iso-workbench" id="diagram-workflow">
-    <div className="iso-workbench-heading"><h2>Edit an architecture diagram</h2><p>A small API, a new queue, and the files behind the drawing.</p></div>
+    <div className="iso-workbench-heading"><h2>Add a queue between two services.</h2><p>Follow a request from API to Worker. Compare the change, then move the queue in Studio.</p></div>
     <div role="navigation" className="iso-workbench-tabs" aria-label="Explore the editing workflow"><a href="#iso-source-panel" data-workflow-tab="source">Source</a><a href="#iso-edit-panel" data-workflow-tab="edit">Edit & verify</a><a href="#iso-studio-panel" data-workflow-tab="studio">Studio</a></div>
 
   <section className="iso-workflow-section iso-source-demo" data-workflow-panel="source" id="iso-source-panel" aria-labelledby="iso-source-title">
@@ -9660,7 +9643,7 @@ Create, inspect and continuously edit beautiful 2.5D isometric architecture diag
         <div className="iso-file-heading"><span>architecture.yaml</span><span>YAML</span></div>
         <div className="iso-source-picker" role="group" aria-label="Inspect a node"><button type="button" data-source-id="api" aria-pressed="false">API</button><button type="button" data-source-id="queue" aria-pressed="true">Queue</button><button type="button" data-source-id="worker" aria-pressed="false">Worker</button></div>
         <pre className="iso-source-excerpt"><code>- id: queue<br />  label: Queue<br />  shape: rectangle<br />  icon: iso://glyph/queue/DCEBF2<br />  geom:<br />    w: 120<br />    d: 100<br />    h: 25</code></pre>
-        <p className="iso-source-note">A node excerpt from the actual project. Select a name to locate it in the drawing.</p>
+        <p className="iso-source-note">Select API, Queue or Worker in the drawing to see its source.</p>
         <div className="iso-feature-links"><a href="/guides/open-source-architecture-diagram-tools">Try a read-path edit ↗</a><a href="https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/articles/queue-edit/after.yaml">Full source ↓</a><a href="https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/articles/queue-edit/after.isotopo.json">Editable project ↓</a></div>
       </div>
       <div className="iso-source-canvas" aria-label="Source-linked diagram preview"><img src="/assets/articles/queue-edit/after.svg" alt="API sends work through Queue to Worker, alongside Redis and Postgres." width="1266" height="775" loading="lazy" /></div>
@@ -9694,7 +9677,7 @@ Create, inspect and continuously edit beautiful 2.5D isometric architecture diag
   </section>
   </div>
   <section id="architecture-collection" className="iso-collection" aria-labelledby="iso-collection-title">
-    <div className="iso-dev-section-head"><div><h2 id="iso-collection-title">Start from an example</h2><p>Download a project and adapt it with your agent.</p></div><a href="/gallery">All 21 examples →</a></div>
+    <div className="iso-dev-section-head"><div><h2 id="iso-collection-title">Start from an example</h2><p>Download a project and adapt it with your agent.</p></div><a href="/gallery">Browse the gallery →</a></div>
     <div className="iso-collection-grid">
       <div className="iso-work iso-work-wide" id="work-clickhouse-analytics" data-work="clickhouse-analytics">
         <a className="iso-work-art" href="/assets/clickhouse-hub.svg" style={{ background: "#0b0b0e" }} aria-label="ClickHouse: open full-size diagram"><img src="/assets/clickhouse-hub.svg" alt="ClickHouse: Database sources → ingestion → ClickHouse → query clients" width="1600" height="971" loading="lazy" /></a>
@@ -9747,7 +9730,7 @@ Create, inspect and continuously edit beautiful 2.5D isometric architecture diag
     </div>
   </section>
   <section id="start-with-your-agent" className="iso-section iso-start" aria-labelledby="iso-start-title">
-    <div className="iso-start-copy"><h2 id="iso-start-title">Give your agent a diagramming skill.</h2><p>Paste this into your coding agent, in a local project folder. Describe your system when it asks. The agent needs terminal and file access.</p><p>Manual installation: npm latest or a native installer. No service deployment required.</p><div className="iso-start-links"><a href="/agent/skill">Skill install command & workflow →</a><a href="/quickstart#first-time-install-iso-topology">Install and connect manually →</a><a href="/quickstart">Complete quickstart →</a><a href="/agent/workflow">How agents check and repair diagrams →</a><a href="/articles/mermaid-to-isometric-architecture-diagrams">Compare with Mermaid →</a></div></div>
+    <div className="iso-start-copy"><h2 id="iso-start-title">Set up your workspace.</h2><p>Open a project folder in your coding agent. It needs permission to run commands and save files.</p><div className="iso-start-links"><a href="/agent/skill">Skill install command & workflow →</a><a href="/quickstart#first-time-install-iso-topology">Install and connect manually →</a><a href="/quickstart">Complete quickstart →</a><a href="/agent/workflow">How agents check and repair diagrams →</a><a href="/articles/mermaid-to-isometric-architecture-diagrams">Compare with Mermaid →</a></div></div>
     <div className="iso-start-prompt">
 
 <div className="iso-home-prompt-source">
@@ -9767,7 +9750,7 @@ Show me the result and save the SVG and editable project in this folder.
       <p className="iso-proof">Your agent saves the image and editable project in your local folder.</p>
     </div>
   </section>
-  <div className="iso-home-footer" role="contentinfo"><p>iso-topology <span>Apache-2.0</span></p><nav aria-label="Product resources"><a href="/agent/skill">Diagramming skill</a><a href="/concepts/what-is-iso-topology">What is iso-topology?</a><a href="/guides/agent-isometric-cloud-architecture">Draw an AWS architecture</a><a href="/getting-started/01-install">Install Studio & CLI</a><a href="/guides/open-source-architecture-diagram-tools">Compare tools</a><a href="/guides/architecture-diagrams-from-code">From code to diagrams</a><a href="/guides/local-rendering-and-data">Local rendering & data</a><a href="https://github.com/NexusFox88/iso-topology">GitHub ↗</a></nav><p className="iso-limits">SVG renders locally; PNG snapshots need an external rasterizer. Studio is a local editor. <a href="/concepts/features-and-limits">Features & limits →</a></p></div>
+  <div className="iso-home-footer" role="contentinfo"><p>iso-topology <span>Apache-2.0</span></p><nav aria-label="Product resources"><a href="/agent/skill">Diagramming skill</a><a href="/concepts/what-is-iso-topology">What is iso-topology?</a><a href="/guides/agent-isometric-cloud-architecture">Draw an AWS architecture</a><a href="/getting-started/01-install">Install Studio & CLI</a><a href="/guides/open-source-architecture-diagram-tools">Compare tools</a><a href="/guides/architecture-diagrams-from-code">From code to diagrams</a><a href="/guides/local-rendering-and-data">Local rendering & data</a><a href="https://github.com/NexusFox88/iso-topology">GitHub ↗</a></nav><p className="iso-limits"><a href="/concepts/features-and-limits">Features & limits →</a></p></div>
 </div>
 
 <link rel="alternate" hrefLang="en" href="https://iso-topology.beauty/" />
@@ -9778,22 +9761,15 @@ Show me the result and save the SVG and editable project in this folder.
 ## Your first diagram with your agent
 Source: https://iso-topology.beauty/quickstart
 
-Install the official iso-topology Skill from GitHub. Describe your architecture to your coding agent, get a 2.5D isometric SVG and editable project, then iterate in chat or local Studio. Manual installation included.
+Ask your coding agent to diagram a document search system. It saves an SVG and an editable project in your folder.
 
-**Use the coding agent you already have to describe, see, and refine your architecture.** Start in a local project or diagram folder where your agent can run commands and save files.
+Open your project in an agent that can run commands and write files.
 
-Choose a starting point:
-
-- **[Install the diagramming skill](#install-the-diagramming-skill):** give your agent a reusable drawing and editing workflow.
-
-- **[Let your agent install and draw](#let-your-agent-install-and-draw):** paste one request; the agent handles installation, checks, and rendering.
-- **[Install and connect manually](#first-time-install-iso-topology):** use npm or the macOS / Linux or Windows installer, then connect your existing agent.
-
-Starting with code? [Trace a Python order through two writes with Claude Code](/guides/claude-code-architecture-diagram).
+[Draw without the skill](#let-your-agent-install-and-draw) · [Install manually](#first-time-install-iso-topology) · [Start from code](/guides/claude-code-architecture-diagram)
 
 ## Install the diagramming skill
 
-`draw-iso-diagram` teaches your agent to create, inspect and continuously edit 2.5D isometric architecture diagrams. Paste this into your existing coding agent:
+Paste this into your agent. Replace the document search example with your own system if you like.
 
 ```text
 Install the draw-iso-diagram skill and its complete references from:
@@ -14925,11 +14901,12 @@ isotopo render services.d2 ./out
 ## 在双可用区架构图里调整连线
 Source: https://iso-topology.beauty/zh/guides/cloud-services
 
-从 AWS 双可用区项目开始，调整负载均衡器的出线，切换俯视图核对服务。附 15 个可离线编辑的项目。
+调整 AWS 负载均衡器的出线，再用俯视图核对服务。附 15 个可编辑项目。
 
 一次扩容会影响哪些实例？图中 **Web A** 和 **Web B** 分属两个私有子网，青色虚线圈出了共用伸缩策略的两台实例。紫色虚线表示数据库复制方向。
 
-![负载均衡器分流到两个可用区，两边的 API 都写入主库](/assets/cloud/aws-dual-az.png)
+<img className="iso-day" src="/assets/cloud/aws-dual-az.png" alt="负载均衡器分流到两个可用区，两边的 API 都写入主库" />
+<img className="iso-night" src="/assets/cloud/aws-dual-az-dark.png" alt="负载均衡器分流到两个可用区，两边的 API 都写入主库" />
 
 [查看 SVG](/assets/cloud/aws-dual-az.svg) · [下载项目](/assets/cloud/aws-dual-az.isotopo.json) · [English](/guides/cloud-services)
 
@@ -15032,7 +15009,8 @@ isotopo cloud audit combined/project.isotopo.json
 
 ## 替换服务图标
 
-![Azure 应用经队列写入数据库，另有缓存和监控链路](/assets/cloud/azure-web.png)
+<img className="iso-day" src="/assets/cloud/azure-web.png" alt="Azure 应用经队列写入数据库，另有缓存和监控链路" />
+<img className="iso-night" src="/assets/cloud/azure-web-dark.png" alt="Azure 应用经队列写入数据库，另有缓存和监控链路" />
 
 [查看 Azure 连线](/assets/cloud/azure-web.svg) · [下载 Azure 项目](/assets/cloud/azure-web.isotopo.json)
 
@@ -15098,7 +15076,8 @@ https://iso-topology.beauty/zh/guides/cloud-services
 
 ## 更多项目
 
-![Cloudflare Worker 将请求送往 AWS 或 Azure，两个源站各有自己的队列](/assets/cloud/multi-origin.png)
+<img className="iso-day" src="/assets/cloud/multi-origin.png" alt="Cloudflare Worker 将请求送往 AWS 或 Azure，两个源站各有自己的队列" />
+<img className="iso-night" src="/assets/cloud/multi-origin-dark.png" alt="Cloudflare Worker 将请求送往 AWS 或 Azure，两个源站各有自己的队列" />
 
 [查看两条回源路径](/assets/cloud/multi-origin.svg)。下载后运行 `isotopo studio 文件名.isotopo.json` 即可继续编辑。
 
@@ -15761,34 +15740,22 @@ validate 的退出码 0 表示无问题，2 表示警告，3 表示错误。rend
 ## 可编辑的 2.5D 架构图
 Source: https://iso-topology.beauty/zh
 
-给已有 Coding Agent 一段提示词，完成 iso-topology 安装并看到架构图；继续对话迭代，或在 Studio 微调。也可手动安装。
+让编程 Agent 绘制和修改等距架构图。在 Git 里检查变更，在 Studio 里微调，SVG 和可编辑项目保存在本地。
 
 <div className="iso-home iso-engineering" data-home-path="/zh" lang="zh">
+  <div className="iso-stage">
   <section className="iso-dev-intro" aria-labelledby="iso-home-title">
-    <div><p className="iso-dev-meta">开源 · Apache-2.0</p><h1 id="iso-home-title">让 Agent 画图，<br />也帮你改图。</h1></div>
-    <div className="iso-dev-intro-right"><p>2.5D 架构图与可编辑项目，一起保存在本地。</p><div className="iso-actions"><a className="iso-primary" href="https://github.com/NexusFox88/iso-topology-skills/tree/main/skills/draw-iso-diagram">安装绘图 Skill <span aria-hidden="true">→</span></a><a className="iso-secondary" href="https://github.com/NexusFox88/iso-topology">GitHub <span aria-hidden="true">↗</span></a></div><a className="iso-dev-manual" href="/zh/quickstart#first-time-install-iso-topology">手动安装 →</a></div>
+    <h1 id="iso-home-title">让 Agent 画图，<br />也帮你改图。</h1>
+    <div className="iso-dev-intro-right"><p>描述你的系统，生成一张 2.5D 架构图。在 Studio 微调布局，用 Git 跟踪每次修改。</p><div className="iso-actions"><a className="iso-primary" href="https://github.com/NexusFox88/iso-topology-skills/tree/main/skills/draw-iso-diagram">开始绘图 <span aria-hidden="true">→</span></a><a className="iso-secondary" href="#iso-edit-panel" data-workflow-link="edit">看一次修改 ↓</a></div><a className="iso-dev-manual" href="/zh/quickstart#first-time-install-iso-topology">手动安装 →</a></div>
   </section>
   <section className="iso-system-hero" aria-label="LangChain / LangGraph Agent 执行流程">
     <div className="iso-system-bar"><span><strong>LangChain / LangGraph</strong><span className="iso-system-type"> / Agent 执行流程</span></span><a href="/guides/start-from-gallery#langchain-agent-loop">使用这个模板 <span aria-hidden="true">↗</span></a></div>
     <a className="iso-system-art" style={{ background: "#071e1b" }} href="/assets/cases/langchain-agent-loop.svg" aria-label="打开完整 LangChain / LangGraph 架构图"><img src="/assets/cases/langchain-agent-loop.svg" alt="沿模型、工具和检查点，看一次 Agent 执行。" width="2373" height="1199" fetchPriority="high" /></a>
     <div className="iso-system-caption"><p>沿模型、工具和检查点，看一次 Agent 执行。</p><div><a href="/examples/langchain-agent-loop">查看架构说明 →</a><a href="/assets/cases/langchain-agent-loop.svg">放大架构图 ↗</a><a href="/assets/gallery/langchain-agent-loop.yaml">可编辑图源 ↓</a></div></div>
   </section>
-  <section className="iso-capabilities" aria-label="架构图工作流">
-    <a className="iso-capability" href="#iso-source-panel" data-workflow-link="source">
-      <div className="iso-capability-visual iso-capability-code"><span className="iso-mini-file">architecture.yaml</span><div className="iso-mini-code"><span>- id: queue</span><span>  label: Queue</span><span>  shape: rectangle</span></div><span className="iso-mini-foot">YAML → SVG</span></div>
-      <h2>用代码维护架构图</h2><p>Agent 编写 YAML，你把源文件放进 Git，通过 CLI 或 MCP 随时重新出图。</p><span className="iso-capability-link">查看源文件 →</span>
-    </a>
-    <a className="iso-capability" href="#iso-edit-panel" data-workflow-link="edit">
-      <div className="iso-capability-visual iso-capability-diff"><span className="iso-mini-file">change.diff</span><div className="iso-mini-code"><span className="iso-diff-remove">− API → Worker</span><span className="iso-diff-add">+ API → Queue</span><span className="iso-diff-add">+ Queue → Worker</span></div><span className="iso-mini-foot">+1 node · +2 / −1 connections</span></div>
-      <h2>看清每次修改</h2><p>增加队列，不必重新画。对比前后两张图、源文件差异和渲染报告。</p><span className="iso-capability-link">对比一次修改 →</span>
-    </a>
-    <a className="iso-capability" href="#iso-studio-panel" data-workflow-link="studio">
-      <div className="iso-capability-visual iso-capability-studio"><img src="/assets/home-workflow/studio-poster.png" alt="在本地 Studio 中选中 Queue 节点" width="1280" height="800" loading="lazy" /><span className="iso-mini-foot">Studio · 00:11</span><span className="iso-mini-play" aria-hidden="true">▷</span></div>
-      <h2>在 Studio 手动调整</h2><p>拖动节点、修改标签、保存。源文件和布局一起保留，下次接着改。</p><span className="iso-capability-link">观看操作 →</span>
-    </a>
-  </section>
+  </div>
   <div className="iso-workbench" id="diagram-workflow">
-    <div className="iso-workbench-heading"><h2>试着修改一张架构图</h2><p>一个 API、一个新增队列，以及这张图的源文件。</p></div>
+    <div className="iso-workbench-heading"><h2>在两个服务之间加一条队列。</h2><p>从 API 追到 Worker，核对改动，再到 Studio 里挪动队列。</p></div>
     <div role="navigation" className="iso-workbench-tabs" aria-label="查看编辑流程"><a href="#iso-source-panel" data-workflow-tab="source">源文件</a><a href="#iso-edit-panel" data-workflow-tab="edit">修改与检查</a><a href="#iso-studio-panel" data-workflow-tab="studio">Studio</a></div>
 
   <section className="iso-workflow-section iso-source-demo" data-workflow-panel="source" id="iso-source-panel" aria-labelledby="iso-source-title">
@@ -15835,7 +15802,7 @@ Source: https://iso-topology.beauty/zh
   </section>
   </div>
   <section id="architecture-collection" className="iso-collection" aria-labelledby="iso-collection-title">
-    <div className="iso-dev-section-head"><div><h2 id="iso-collection-title">从现成的架构开始</h2><p>下载项目，让 Agent 按你的系统修改。</p></div><a href="/gallery">全部 21 个案例 →</a></div>
+    <div className="iso-dev-section-head"><div><h2 id="iso-collection-title">从现成的架构开始</h2><p>下载项目，让 Agent 按你的系统修改。</p></div><a href="/gallery">浏览全部案例 →</a></div>
     <div className="iso-collection-grid">
       <div className="iso-work iso-work-wide" id="work-clickhouse-analytics" data-work="clickhouse-analytics">
         <a className="iso-work-art" href="/assets/clickhouse-hub.svg" style={{ background: "#0b0b0e" }} aria-label="ClickHouse：打开大图"><img src="/assets/clickhouse-hub.svg" alt="ClickHouse: 数据库源 → 数据接入 → ClickHouse → 查询客户端" width="1600" height="971" loading="lazy" /></a>
@@ -15888,7 +15855,7 @@ Source: https://iso-topology.beauty/zh
     </div>
   </section>
   <section id="start-with-your-agent" className="iso-section iso-start" aria-labelledby="iso-start-title">
-    <div className="iso-start-copy"><h2 id="iso-start-title">给 Agent 装上绘图能力。</h2><p>在本地项目中，把这段指令发给 Coding Agent，再告诉它你的架构需求。Agent 需要能运行命令和保存文件。</p><p>手动安装可选 npm latest 或原生安装器；无需部署服务。</p><div className="iso-start-links"><a href="/zh/agent/skill">Skill 安装命令与使用方法 →</a><a href="/zh/quickstart#first-time-install-iso-topology">手动安装与接入 →</a><a href="/zh/quickstart">完整快速开始 →</a><a href="/agent/workflow">Agent 如何检查和修复架构图（英文）→</a><a href="/articles/mermaid-to-isometric-architecture-diagrams">与 Mermaid 对比 →</a></div></div>
+    <div className="iso-start-copy"><h2 id="iso-start-title">在本地开始画图。</h2><p>在编程 Agent 里打开项目目录，允许它运行命令并保存文件。</p><div className="iso-start-links"><a href="/zh/agent/skill">Skill 安装命令与使用方法 →</a><a href="/zh/quickstart#first-time-install-iso-topology">手动安装与接入 →</a><a href="/zh/quickstart">完整快速开始 →</a><a href="/agent/workflow">Agent 如何检查和修复架构图（英文）→</a><a href="/articles/mermaid-to-isometric-architecture-diagrams">与 Mermaid 对比 →</a></div></div>
     <div className="iso-start-prompt">
 
 <div className="iso-home-prompt-source">
@@ -15907,7 +15874,7 @@ https://github.com/NexusFox88/iso-topology-skills/tree/main/skills/draw-iso-diag
       <p className="iso-proof">Agent 会把图片与可编辑项目保存在你的本地文件夹中。</p>
     </div>
   </section>
-  <div className="iso-home-footer" role="contentinfo"><p>iso-topology <span>Apache-2.0</span></p><nav aria-label="产品资源"><a href="/zh/agent/skill">绘图 Skill</a><a href="/zh/concepts/what-is-iso-topology">iso-topology 是什么？</a><a href="/zh/guides/agent-isometric-cloud-architecture">绘制 AWS 架构图</a><a href="/zh/quickstart#first-time-install-iso-topology">手动安装</a><a href="/getting-started/05-publishing#keep-a-readme-diagram-current-with-ci">随代码持续出图</a><a href="/zh/guides/open-source-architecture-diagram-tools">工具选型</a><a href="/zh/guides/architecture-diagrams-from-code">从代码到架构图</a><a href="/zh/guides/local-rendering-and-data">本地渲染与数据</a><a href="https://github.com/NexusFox88/iso-topology">GitHub ↗</a></nav><p className="iso-limits">SVG 在本地渲染；PNG 快照需要额外光栅化工具。Studio 为本地编辑器。 <a href="/concepts/features-and-limits">功能与边界 →</a></p></div>
+  <div className="iso-home-footer" role="contentinfo"><p>iso-topology <span>Apache-2.0</span></p><nav aria-label="产品资源"><a href="/zh/agent/skill">绘图 Skill</a><a href="/zh/concepts/what-is-iso-topology">iso-topology 是什么？</a><a href="/zh/guides/agent-isometric-cloud-architecture">绘制 AWS 架构图</a><a href="/zh/quickstart#first-time-install-iso-topology">手动安装</a><a href="/getting-started/05-publishing#keep-a-readme-diagram-current-with-ci">随代码持续出图</a><a href="/zh/guides/open-source-architecture-diagram-tools">工具选型</a><a href="/zh/guides/architecture-diagrams-from-code">从代码到架构图</a><a href="/zh/guides/local-rendering-and-data">本地渲染与数据</a><a href="https://github.com/NexusFox88/iso-topology">GitHub ↗</a></nav><p className="iso-limits"><a href="/concepts/features-and-limits">功能与边界 →</a></p></div>
 </div>
 
 <link rel="alternate" hrefLang="en" href="https://iso-topology.beauty/" />
@@ -15918,25 +15885,15 @@ https://github.com/NexusFox88/iso-topology-skills/tree/main/skills/draw-iso-diag
 ## 用 Agent 画出第一张架构图
 Source: https://iso-topology.beauty/zh/quickstart
 
-沿用已安装的 Coding Agent：让它安装 iso-topology 并直接出图，或选择手动安装，再通过对话和 Studio 持续修改。
+把下面的指令发给编程 Agent。它会画出一套文档问答系统，并在本地保存 SVG 和可编辑项目。
 
-[iso-topology 是什么](/zh/concepts/what-is-iso-topology) · [用 Agent 画立体云架构图](/zh/guides/agent-isometric-cloud-architecture)
+在项目目录里打开 Agent，确保它可以运行命令和写入文件。
 
-
-**用你已安装的 Coding Agent，描述架构、看到图，再接着改。** 在本地项目或放图的文件夹中开始，Agent 需要能运行本地命令和保存文件。
-
-选择一种开始方式：
-
-- **[安装绘图 Skill](#安装绘图-skill)：** 给 Agent 一套可复用的绘图与持续编辑工作流。
-
-- **[让 Agent 安装并出图](#让-agent-安装并出图)：** 复制一段需求，Agent 完成安装、检查和绘图。
-- **[手动安装与接入](#first-time-install-iso-topology)：** 通过 npm 或 macOS / Linux、Windows 原生安装器安装，再连接现有 Agent。
-
-想从代码开始？[用 Claude Code 跟一笔订单，画出两处写入](/zh/guides/claude-code-architecture-diagram)。
+[直接出图](#让-agent-安装并出图) · [手动安装](#first-time-install-iso-topology) · [从现有代码绘图](/zh/guides/claude-code-architecture-diagram)
 
 ## 安装绘图 Skill
 
-`draw-iso-diagram` 让 Agent 创建、检查和持续编辑 2.5D 等距架构图。把下面这段发到现有 Coding Agent 的聊天框：
+复制整段指令。你可以把文档问答系统换成自己的架构。
 
 ```text
 请安装 draw-iso-diagram Skill，包含完整参考文件：

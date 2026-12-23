@@ -634,6 +634,15 @@
     "connectors": 7
   },
   {
+    "source": "internal/provider/templates/aws-dual-az.yaml",
+    "source_sha256": "bdb3b8b69320f06be27fc334e468643d974e763e80c9da4a7f35332e777cc44a",
+    "files_sha256": {
+      "docs/assets/cloud/aws-dual-az-dark.png": "fd0c446a061d7e239253188fc6ef24e2ab087d3a1aa812b808d5f7747c8fc16c",
+      "docs/assets/cloud/aws-dual-az-dark.svg": "b04f9e7bdf445b5a53d5c13a11375ded1b093a67959e67fa52430f4e53fdcfca"
+    },
+    "connectors": 7
+  },
+  {
     "source": "internal/provider/templates/azure-web.yaml",
     "source_sha256": "2bd2a96821deaa0b2a04b6738dae230c149cb594bc766636f1997e6e0cc6358d",
     "files_sha256": {
@@ -643,11 +652,29 @@
     "connectors": 9
   },
   {
+    "source": "internal/provider/templates/azure-web.yaml",
+    "source_sha256": "2bd2a96821deaa0b2a04b6738dae230c149cb594bc766636f1997e6e0cc6358d",
+    "files_sha256": {
+      "docs/assets/cloud/azure-web-dark.png": "51a904c8fdbe010a4eabe5183c1a20b882831ee2b8e0e103347f6e7639f98536",
+      "docs/assets/cloud/azure-web-dark.svg": "898ce9835ef89ddce5ab4f82e16bb278755f4ad471084ded45e931692f587034"
+    },
+    "connectors": 9
+  },
+  {
     "source": "internal/provider/templates/multi-origin.yaml",
     "source_sha256": "5248618664b3da342f7cdad0bff4d7e946fa9dc503c53cee66a895841d5a1880",
     "files_sha256": {
       "docs/assets/cloud/multi-origin.png": "61555eb39c97a02a919cb511c534504e14e33f3af1565427946101248ee1bc3a",
       "docs/assets/cloud/multi-origin.svg": "451e394cca59e7303f45ea9438f61c93959d5762614d404de234b293fa7f7e9c"
+    },
+    "connectors": 4
+  },
+  {
+    "source": "internal/provider/templates/multi-origin.yaml",
+    "source_sha256": "5248618664b3da342f7cdad0bff4d7e946fa9dc503c53cee66a895841d5a1880",
+    "files_sha256": {
+      "docs/assets/cloud/multi-origin-dark.png": "5913f9f832403b7e0ab2d9d2420263f50483d2a6bbaf9b7a930718bab2ab9690",
+      "docs/assets/cloud/multi-origin-dark.svg": "4e0d6f1e9225cfdcc90c9dd3ef4d07845ea6856b1d7976556b2d96460380a1cc"
     },
     "connectors": 4
   },

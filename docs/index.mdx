@@ -1,36 +1,24 @@
 ---
 title: "Architecture diagrams with your coding agent"
 sidebarTitle: "Overview"
-description: "Create, inspect and continuously edit beautiful 2.5D isometric architecture diagrams with your coding agent. Install the official Skill, keep local SVG and editable projects, and refine in Studio."
+description: "Draw and edit isometric architecture diagrams with your coding agent. Review the YAML, adjust the layout in Studio and save an SVG and editable project locally."
 mode: "custom"
 ---
 
 <div className="iso-home iso-engineering" data-home-path="/" lang="en">
+  <div className="iso-stage">
   <section className="iso-dev-intro" aria-labelledby="iso-home-title">
-    <div><p className="iso-dev-meta">Open source · Apache-2.0</p><h1 id="iso-home-title">Draw and edit diagrams<br /> with your agent.</h1></div>
-    <div className="iso-dev-intro-right"><p>2.5D architecture diagrams and editable projects, saved locally.</p><div className="iso-actions"><a className="iso-primary" href="https://github.com/NexusFox88/iso-topology-skills/tree/main/skills/draw-iso-diagram">Install the skill <span aria-hidden="true">→</span></a><a className="iso-secondary" href="https://github.com/NexusFox88/iso-topology">GitHub <span aria-hidden="true">↗</span></a></div><a className="iso-dev-manual" href="/quickstart#first-time-install-iso-topology">Manual installation →</a></div>
+    <h1 id="iso-home-title">Draw and edit<br /> with your agent.</h1>
+    <div className="iso-dev-intro-right"><p>Describe your system. Edit the 2.5D architecture diagram in Studio and track changes in Git.</p><div className="iso-actions"><a className="iso-primary" href="https://github.com/NexusFox88/iso-topology-skills/tree/main/skills/draw-iso-diagram">Get started <span aria-hidden="true">→</span></a><a className="iso-secondary" href="#iso-edit-panel" data-workflow-link="edit">See an edit ↓</a></div><a className="iso-dev-manual" href="/quickstart#first-time-install-iso-topology">Manual installation →</a></div>
   </section>
   <section className="iso-system-hero" aria-label="LangChain / LangGraph agent execution">
     <div className="iso-system-bar"><span><strong>LangChain / LangGraph</strong><span className="iso-system-type"> / Agent execution</span></span><a href="/guides/start-from-gallery#langchain-agent-loop">Use this template <span aria-hidden="true">↗</span></a></div>
     <a className="iso-system-art" style={{ background: "#071e1b" }} href="/assets/cases/langchain-agent-loop.svg" aria-label="Open the complete LangChain / LangGraph architecture diagram"><img src="/assets/cases/langchain-agent-loop.svg" alt="Follow the model, tools and checkpoints through one execution loop." width="2373" height="1199" fetchPriority="high" /></a>
     <div className="iso-system-caption"><p>Follow the model, tools and checkpoints through one execution loop.</p><div><a href="/examples/langchain-agent-loop">Walk through the architecture →</a><a href="/assets/cases/langchain-agent-loop.svg">Full-size SVG ↗</a><a href="/assets/gallery/langchain-agent-loop.yaml">Editable source ↓</a></div></div>
   </section>
-  <section className="iso-capabilities" aria-label="Working with a diagram">
-    <a className="iso-capability" href="#iso-source-panel" data-workflow-link="source">
-      <div className="iso-capability-visual iso-capability-code"><span className="iso-mini-file">architecture.yaml</span><div className="iso-mini-code"><span>- id: queue</span><span>  label: Queue</span><span>  shape: rectangle</span></div><span className="iso-mini-foot">YAML → SVG</span></div>
-      <h2>Diagrams as code</h2><p>Your agent writes the YAML. Keep it in Git and render the same source from the CLI or MCP.</p><span className="iso-capability-link">Inspect the source →</span>
-    </a>
-    <a className="iso-capability" href="#iso-edit-panel" data-workflow-link="edit">
-      <div className="iso-capability-visual iso-capability-diff"><span className="iso-mini-file">change.diff</span><div className="iso-mini-code"><span className="iso-diff-remove">− API → Worker</span><span className="iso-diff-add">+ API → Queue</span><span className="iso-diff-add">+ Queue → Worker</span></div><span className="iso-mini-foot">+1 node · +2 / −1 connections</span></div>
-      <h2>Review what changed</h2><p>Add a queue without starting over. Compare the drawings, source diff and renderer report.</p><span className="iso-capability-link">Compare a revision →</span>
-    </a>
-    <a className="iso-capability" href="#iso-studio-panel" data-workflow-link="studio">
-      <div className="iso-capability-visual iso-capability-studio"><img src="/assets/home-workflow/studio-poster.png" alt="Queue selected in the local Studio editor" width="1280" height="800" loading="lazy" /><span className="iso-mini-foot">Studio · 00:11</span><span className="iso-mini-play" aria-hidden="true">▷</span></div>
-      <h2>Adjust it in Studio</h2><p>Drag a node, change a label, save. The source and layout stay together for the next edit.</p><span className="iso-capability-link">Watch the edit →</span>
-    </a>
-  </section>
+  </div>
   <div className="iso-workbench" id="diagram-workflow">
-    <div className="iso-workbench-heading"><h2>Edit an architecture diagram</h2><p>A small API, a new queue, and the files behind the drawing.</p></div>
+    <div className="iso-workbench-heading"><h2>Add a queue between two services.</h2><p>Follow a request from API to Worker. Compare the change, then move the queue in Studio.</p></div>
     <div role="navigation" className="iso-workbench-tabs" aria-label="Explore the editing workflow"><a href="#iso-source-panel" data-workflow-tab="source">Source</a><a href="#iso-edit-panel" data-workflow-tab="edit">Edit & verify</a><a href="#iso-studio-panel" data-workflow-tab="studio">Studio</a></div>
 
   <section className="iso-workflow-section iso-source-demo" data-workflow-panel="source" id="iso-source-panel" aria-labelledby="iso-source-title">
@@ -43,7 +31,7 @@ mode: "custom"
         <div className="iso-file-heading"><span>architecture.yaml</span><span>YAML</span></div>
         <div className="iso-source-picker" role="group" aria-label="Inspect a node"><button type="button" data-source-id="api" aria-pressed="false">API</button><button type="button" data-source-id="queue" aria-pressed="true">Queue</button><button type="button" data-source-id="worker" aria-pressed="false">Worker</button></div>
         <pre className="iso-source-excerpt"><code>- id: queue<br />  label: Queue<br />  shape: rectangle<br />  icon: iso://glyph/queue/DCEBF2<br />  geom:<br />    w: 120<br />    d: 100<br />    h: 25</code></pre>
-        <p className="iso-source-note">A node excerpt from the actual project. Select a name to locate it in the drawing.</p>
+        <p className="iso-source-note">Select API, Queue or Worker in the drawing to see its source.</p>
         <div className="iso-feature-links"><a href="/guides/open-source-architecture-diagram-tools">Try a read-path edit ↗</a><a href="https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/articles/queue-edit/after.yaml">Full source ↓</a><a href="https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/articles/queue-edit/after.isotopo.json">Editable project ↓</a></div>
       </div>
       <div className="iso-source-canvas" aria-label="Source-linked diagram preview"><img src="/assets/articles/queue-edit/after.svg" alt="API sends work through Queue to Worker, alongside Redis and Postgres." width="1266" height="775" loading="lazy" /></div>
@@ -77,7 +65,7 @@ mode: "custom"
   </section>
   </div>
   <section id="architecture-collection" className="iso-collection" aria-labelledby="iso-collection-title">
-    <div className="iso-dev-section-head"><div><h2 id="iso-collection-title">Start from an example</h2><p>Download a project and adapt it with your agent.</p></div><a href="/gallery">All 21 examples →</a></div>
+    <div className="iso-dev-section-head"><div><h2 id="iso-collection-title">Start from an example</h2><p>Download a project and adapt it with your agent.</p></div><a href="/gallery">Browse the gallery →</a></div>
     <div className="iso-collection-grid">
       <div className="iso-work iso-work-wide" id="work-clickhouse-analytics" data-work="clickhouse-analytics">
         <a className="iso-work-art" href="/assets/clickhouse-hub.svg" style={{ background: "#0b0b0e" }} aria-label="ClickHouse: open full-size diagram"><img src="/assets/clickhouse-hub.svg" alt="ClickHouse: Database sources → ingestion → ClickHouse → query clients" width="1600" height="971" loading="lazy" /></a>
@@ -130,7 +118,7 @@ mode: "custom"
     </div>
   </section>
   <section id="start-with-your-agent" className="iso-section iso-start" aria-labelledby="iso-start-title">
-    <div className="iso-start-copy"><h2 id="iso-start-title">Give your agent a diagramming skill.</h2><p>Paste this into your coding agent, in a local project folder. Describe your system when it asks. The agent needs terminal and file access.</p><p>Manual installation: npm latest or a native installer. No service deployment required.</p><div className="iso-start-links"><a href="/agent/skill">Skill install command & workflow →</a><a href="/quickstart#first-time-install-iso-topology">Install and connect manually →</a><a href="/quickstart">Complete quickstart →</a><a href="/agent/workflow">How agents check and repair diagrams →</a><a href="/articles/mermaid-to-isometric-architecture-diagrams">Compare with Mermaid →</a></div></div>
+    <div className="iso-start-copy"><h2 id="iso-start-title">Set up your workspace.</h2><p>Open a project folder in your coding agent. It needs permission to run commands and save files.</p><div className="iso-start-links"><a href="/agent/skill">Skill install command & workflow →</a><a href="/quickstart#first-time-install-iso-topology">Install and connect manually →</a><a href="/quickstart">Complete quickstart →</a><a href="/agent/workflow">How agents check and repair diagrams →</a><a href="/articles/mermaid-to-isometric-architecture-diagrams">Compare with Mermaid →</a></div></div>
     <div className="iso-start-prompt">
 
 <div className="iso-home-prompt-source">
@@ -150,7 +138,7 @@ Show me the result and save the SVG and editable project in this folder.
       <p className="iso-proof">Your agent saves the image and editable project in your local folder.</p>
     </div>
   </section>
-  <div className="iso-home-footer" role="contentinfo"><p>iso-topology <span>Apache-2.0</span></p><nav aria-label="Product resources"><a href="/agent/skill">Diagramming skill</a><a href="/concepts/what-is-iso-topology">What is iso-topology?</a><a href="/guides/agent-isometric-cloud-architecture">Draw an AWS architecture</a><a href="/getting-started/01-install">Install Studio & CLI</a><a href="/guides/open-source-architecture-diagram-tools">Compare tools</a><a href="/guides/architecture-diagrams-from-code">From code to diagrams</a><a href="/guides/local-rendering-and-data">Local rendering & data</a><a href="https://github.com/NexusFox88/iso-topology">GitHub ↗</a></nav><p className="iso-limits">SVG renders locally; PNG snapshots need an external rasterizer. Studio is a local editor. <a href="/concepts/features-and-limits">Features & limits →</a></p></div>
+  <div className="iso-home-footer" role="contentinfo"><p>iso-topology <span>Apache-2.0</span></p><nav aria-label="Product resources"><a href="/agent/skill">Diagramming skill</a><a href="/concepts/what-is-iso-topology">What is iso-topology?</a><a href="/guides/agent-isometric-cloud-architecture">Draw an AWS architecture</a><a href="/getting-started/01-install">Install Studio & CLI</a><a href="/guides/open-source-architecture-diagram-tools">Compare tools</a><a href="/guides/architecture-diagrams-from-code">From code to diagrams</a><a href="/guides/local-rendering-and-data">Local rendering & data</a><a href="https://github.com/NexusFox88/iso-topology">GitHub ↗</a></nav><p className="iso-limits"><a href="/concepts/features-and-limits">Features & limits →</a></p></div>
 </div>
 
 <link rel="alternate" hrefLang="en" href="https://iso-topology.beauty/" />

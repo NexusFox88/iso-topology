@@ -14,9 +14,14 @@
   const viewportHeight = window.visualViewport?.height || innerHeight;
   const headline = document.querySelector('.iso-dev-intro h1');
   const home = document.querySelector('.iso-home');
-  const navAnchor = innerWidth >= 1024 ? document.querySelector('#navbar .nav-tabs-item') : document.querySelector('#navbar a.select-none');
+  const navAnchor = document.querySelector('#navbar a.select-none');
   assert(navAnchor && Math.abs(headline.getBoundingClientRect().left - navAnchor.getBoundingClientRect().left) < 1,
     'Homepage left edge is not aligned with navigation');
+  if (innerWidth >= 1024) {
+    const nav = document.querySelector('#navbar .nav-tabs').getBoundingClientRect();
+    const search = document.querySelector('#search-bar-entry').getBoundingClientRect();
+    assert(nav.right <= search.left && nav.bottom >= search.bottom, 'Tabs overlap search or leave the header');
+  }
   const homeStyle = getComputedStyle(home);
   const navContainer = document.querySelector('#navbar > .mx-auto');
   const rightInset = innerWidth >= 1024 ? 48 : 16;
@@ -51,6 +56,14 @@
   }
   assert(document.querySelector('.iso-edit-demo').compareDocumentPosition(document.querySelector('#architecture-collection')) & Node.DOCUMENT_POSITION_FOLLOWING, 'Real edit demonstration is buried below the gallery');
   if (matchMedia('(min-width:1000px) and (min-height:720px)').matches) assert(getComputedStyle(document.querySelector('.iso-dev-intro .iso-actions')).display === 'none', 'Duplicate primary action in the introduction');
+  const details = panel.querySelector('details');
+  details.open = true;
+  assert(panel.querySelector('pre').getBoundingClientRect().height > 0, 'Cannot inspect the full request');
+  assert(panel.querySelector('pre').scrollHeight <= panel.querySelector('pre').clientHeight + 1, 'Expanded prompt needs internal scrolling');
+  assert(panel.querySelector('pre').scrollWidth <= panel.querySelector('pre').clientWidth + 1, 'Request overflows');
+  const block = panel.querySelector('pre');
+  assert(block.clientHeight - panel.querySelector('code').getBoundingClientRect().height <= 30, 'Fixed-height code block added empty space');
+  details.open = false;
   const heights = [];
   for (let i = 0; i < buttons.length; i++) {
     buttons[i].click();
@@ -65,12 +78,8 @@
     assert(!promptCopy.disabled && panel.querySelector('code').textContent === request,
       'Changing artwork changed the independent onboarding request');
     assert(panel.querySelector('pre > code'), 'Prompt lost its code block');
-    const code = panel.querySelector('code');
-    const pre = panel.querySelector('pre');
-    assert(pre.clientHeight - code.getBoundingClientRect().height <= 30, 'Fixed-height code block added empty space');
     if (panel.closest('.iso-dev-intro')) {
       assert(panel.getBoundingClientRect().bottom <= viewportHeight, 'Current prompt fell below the first screen');
-      assert(pre.scrollHeight <= pre.clientHeight + 1, 'Desktop prompt needs internal scrolling');
     }
     assert(request.includes(zh ? '安装 draw-iso-diagram' : 'Install the draw-iso-diagram skill') &&
       request.includes('https://github.com/NexusFox88/iso-topology-skills/tree/main/skills/draw-iso-diagram') &&

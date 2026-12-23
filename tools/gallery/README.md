@@ -39,15 +39,17 @@ and Chinese at desktop and phone widths. It checks every slide and its four link
 constant artwork bounds, keyboard wraparound and isolation from Mintlify's stale
 React link handlers. Also click an Agent entry after switching slides and confirm
 the actual destination. Inspect both themes, exercise a real touch swipe, and
-verify autoplay pauses on hover, user interaction, hidden pages and reduced motion.
+check that slides stay still until Play is selected. Verify that hovering,
+focusing controls, leaving the page and requesting reduced motion pause playback.
 
 The player must fit the initial viewport, including the site's navigation,
 headline and all player controls. Run the browser check at 1440×900, 1366×768,
 1280×720, 1024×768, 768×1024, 390×844, 375×667, 320×568 and 844×390 in both
 languages. Start at scroll position zero; do not use tall screenshots or scroll
 the player into view to pass. Check image bounds after font loading and resize.
-Short viewports use named slide selectors without thumbnail images to preserve
-space for the artwork; full-size SVG remains available for reading small labels.
+Named slide selectors leave room for the artwork. Open the SVG to inspect
+small labels. The desktop preview disclosure shows the entire installation
+request without changing what gets copied.
 
 The homepage's installation/drawing request is independent of the carousel.
 `docs/home-agent.js` reads the localized static prompt from `index.mdx` or
@@ -125,3 +127,11 @@ use upright presentation when the original proportions must be preserved.
 Run `ISOTOPO_VENDOR_CLI=./isotopo python3 tools/gallery/test_official.py`
 after installing the five archives to exercise every pinned service, including
 those outside the field notes.
+
+## Gallery layout
+
+Evaluate `tools/gallery/check_gallery.js` on the local `/gallery` page at
+1440 × 900 and 390 × 844. Check that the first three images align on desktop
+and the first work appears above 280 px on a phone. Follow a cloud example,
+then use Back to return to the cloud section. The gallery and the manual
+use different Mintlify page modes.

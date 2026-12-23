@@ -4,7 +4,6 @@ package main
 
 import (
 	"bytes"
-	"context"
 	"crypto/sha256"
 	"encoding/json"
 	"flag"
@@ -19,14 +18,20 @@ import (
 	"github.com/NexusFox88/iso-topology/textmetrics"
 )
 
+type CloudOutput struct {
+	SVG string   `json:"svg"`
+	PNG []string `json:"png"`
+}
 type Example struct {
-	Design   bool     `json:"design,omitempty"`
-	Width    int      `json:"width,omitempty"`
-	Purpose  string   `json:"purpose,omitempty"`
-	Portable bool     `json:"portable,omitempty"`
-	Source   string   `json:"source"`
-	SVG      string   `json:"svg"`
-	PNG      []string `json:"png"`
+	DarkCloud *CloudOutput `json:"darkCloud,omitempty"`
+	dark      bool
+	Design    bool     `json:"design,omitempty"`
+	Width     int      `json:"width,omitempty"`
+	Purpose   string   `json:"purpose,omitempty"`
+	Portable  bool     `json:"portable,omitempty"`
+	Source    string   `json:"source"`
+	SVG       string   `json:"svg"`
+	PNG       []string `json:"png"`
 }
 type Inventory struct {
 	Examples []Example         `json:"examples"`
@@ -60,10 +65,21 @@ func loadInventory() Inventory {
 	if e := json.Unmarshal(read("tools/gen-doc-images/manifest.json"), &i); e != nil {
 		panic(e)
 	}
+	// The manifest counts authored scenes. Each presentation gets independent
+	// raster checks, provenance and a review directory.
+	var views []Example
+	for _, e := range i.Examples {
+		views = append(views, e)
+		if dark := e.DarkCloud; dark != nil {
+			e.SVG, e.PNG, e.dark = dark.SVG, dark.PNG, true
+			views = append(views, e)
+		}
+	}
+	i.Examples = views
 	return i
 }
 func renderExample(e Example) (string, []iso.ConnectorRoute, error) {
-	d, err := iso.LoadInput(context.Background(), strings.TrimPrefix(filepath.Ext(e.Source), "."), read(e.Source), iso.LayoutDagre)
+	d, err := e.document()
 	if err != nil {
 		return "", nil, err
 	}
@@ -231,7 +247,7 @@ func main() {
 // in Studio/playground, even when its published illustration is isometric.
 // Keep these captures separate from authored assets and historical evidence.
 func reviewPlanExample(e Example, dir string, args []string) error {
-	d, err := iso.LoadInput(context.Background(), strings.TrimPrefix(filepath.Ext(e.Source), "."), read(e.Source), iso.LayoutDagre)
+	d, err := e.document()
 	if err != nil {
 		return err
 	}

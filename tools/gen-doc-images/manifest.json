@@ -531,7 +531,11 @@
       "svg": "docs/assets/cloud/aws-dual-az.svg",
       "png": [
         "docs/assets/cloud/aws-dual-az.png"
-      ]
+      ],
+      "darkCloud": {
+        "svg": "docs/assets/cloud/aws-dual-az-dark.svg",
+        "png": ["docs/assets/cloud/aws-dual-az-dark.png"]
+      }
     },
     {
       "source": "internal/provider/templates/azure-web.yaml",
@@ -539,7 +543,11 @@
       "svg": "docs/assets/cloud/azure-web.svg",
       "png": [
         "docs/assets/cloud/azure-web.png"
-      ]
+      ],
+      "darkCloud": {
+        "svg": "docs/assets/cloud/azure-web-dark.svg",
+        "png": ["docs/assets/cloud/azure-web-dark.png"]
+      }
     },
     {
       "source": "internal/provider/templates/multi-origin.yaml",
@@ -547,7 +555,11 @@
       "svg": "docs/assets/cloud/multi-origin.svg",
       "png": [
         "docs/assets/cloud/multi-origin.png"
-      ]
+      ],
+      "darkCloud": {
+        "svg": "docs/assets/cloud/multi-origin-dark.svg",
+        "png": ["docs/assets/cloud/multi-origin-dark.png"]
+      }
     },
     {
       "source": "docs/assets/field-notes/aws-confluence.yaml",
@@ -640,6 +652,7 @@
     "kite/brand-folder.png": "Recording poster from the local Kite asset preview and embedding command at 5.75 seconds.",
     "claude-code/studio.png": "Studio recording poster captured in Chrome after opening the styled label project.",
     "studio.png": "Studio UI screenshot; captured and reviewed separately from diagram exports.",
+    "plot-lines.svg": "Decorative isometric line mask for the homepage margin.",
     "favicon.svg": "Brand asset; not a rendered topology example.",
     "mcp-icon.png": "Brand asset generated from favicon.svg with resvg at 400x400; not a topology example.",
     "app-icon.svg": "Brand asset; not a rendered topology example.",

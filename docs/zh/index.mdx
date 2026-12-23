@@ -1,36 +1,24 @@
 ---
 title: "可编辑的 2.5D 架构图"
 sidebarTitle: "概览"
-description: "给已有 Coding Agent 一段提示词，完成 iso-topology 安装并看到架构图；继续对话迭代，或在 Studio 微调。也可手动安装。"
+description: "让编程 Agent 绘制和修改等距架构图。在 Git 里检查变更，在 Studio 里微调，SVG 和可编辑项目保存在本地。"
 mode: "custom"
 ---
 
 <div className="iso-home iso-engineering" data-home-path="/zh" lang="zh">
+  <div className="iso-stage">
   <section className="iso-dev-intro" aria-labelledby="iso-home-title">
-    <div><p className="iso-dev-meta">开源 · Apache-2.0</p><h1 id="iso-home-title">让 Agent 画图，<br />也帮你改图。</h1></div>
-    <div className="iso-dev-intro-right"><p>2.5D 架构图与可编辑项目，一起保存在本地。</p><div className="iso-actions"><a className="iso-primary" href="https://github.com/NexusFox88/iso-topology-skills/tree/main/skills/draw-iso-diagram">安装绘图 Skill <span aria-hidden="true">→</span></a><a className="iso-secondary" href="https://github.com/NexusFox88/iso-topology">GitHub <span aria-hidden="true">↗</span></a></div><a className="iso-dev-manual" href="/zh/quickstart#first-time-install-iso-topology">手动安装 →</a></div>
+    <h1 id="iso-home-title">让 Agent 画图，<br />也帮你改图。</h1>
+    <div className="iso-dev-intro-right"><p>描述你的系统，生成一张 2.5D 架构图。在 Studio 微调布局，用 Git 跟踪每次修改。</p><div className="iso-actions"><a className="iso-primary" href="https://github.com/NexusFox88/iso-topology-skills/tree/main/skills/draw-iso-diagram">开始绘图 <span aria-hidden="true">→</span></a><a className="iso-secondary" href="#iso-edit-panel" data-workflow-link="edit">看一次修改 ↓</a></div><a className="iso-dev-manual" href="/zh/quickstart#first-time-install-iso-topology">手动安装 →</a></div>
   </section>
   <section className="iso-system-hero" aria-label="LangChain / LangGraph Agent 执行流程">
     <div className="iso-system-bar"><span><strong>LangChain / LangGraph</strong><span className="iso-system-type"> / Agent 执行流程</span></span><a href="/guides/start-from-gallery#langchain-agent-loop">使用这个模板 <span aria-hidden="true">↗</span></a></div>
     <a className="iso-system-art" style={{ background: "#071e1b" }} href="/assets/cases/langchain-agent-loop.svg" aria-label="打开完整 LangChain / LangGraph 架构图"><img src="/assets/cases/langchain-agent-loop.svg" alt="沿模型、工具和检查点，看一次 Agent 执行。" width="2373" height="1199" fetchPriority="high" /></a>
     <div className="iso-system-caption"><p>沿模型、工具和检查点，看一次 Agent 执行。</p><div><a href="/examples/langchain-agent-loop">查看架构说明 →</a><a href="/assets/cases/langchain-agent-loop.svg">放大架构图 ↗</a><a href="/assets/gallery/langchain-agent-loop.yaml">可编辑图源 ↓</a></div></div>
   </section>
-  <section className="iso-capabilities" aria-label="架构图工作流">
-    <a className="iso-capability" href="#iso-source-panel" data-workflow-link="source">
-      <div className="iso-capability-visual iso-capability-code"><span className="iso-mini-file">architecture.yaml</span><div className="iso-mini-code"><span>- id: queue</span><span>  label: Queue</span><span>  shape: rectangle</span></div><span className="iso-mini-foot">YAML → SVG</span></div>
-      <h2>用代码维护架构图</h2><p>Agent 编写 YAML，你把源文件放进 Git，通过 CLI 或 MCP 随时重新出图。</p><span className="iso-capability-link">查看源文件 →</span>
-    </a>
-    <a className="iso-capability" href="#iso-edit-panel" data-workflow-link="edit">
-      <div className="iso-capability-visual iso-capability-diff"><span className="iso-mini-file">change.diff</span><div className="iso-mini-code"><span className="iso-diff-remove">− API → Worker</span><span className="iso-diff-add">+ API → Queue</span><span className="iso-diff-add">+ Queue → Worker</span></div><span className="iso-mini-foot">+1 node · +2 / −1 connections</span></div>
-      <h2>看清每次修改</h2><p>增加队列，不必重新画。对比前后两张图、源文件差异和渲染报告。</p><span className="iso-capability-link">对比一次修改 →</span>
-    </a>
-    <a className="iso-capability" href="#iso-studio-panel" data-workflow-link="studio">
-      <div className="iso-capability-visual iso-capability-studio"><img src="/assets/home-workflow/studio-poster.png" alt="在本地 Studio 中选中 Queue 节点" width="1280" height="800" loading="lazy" /><span className="iso-mini-foot">Studio · 00:11</span><span className="iso-mini-play" aria-hidden="true">▷</span></div>
-      <h2>在 Studio 手动调整</h2><p>拖动节点、修改标签、保存。源文件和布局一起保留，下次接着改。</p><span className="iso-capability-link">观看操作 →</span>
-    </a>
-  </section>
+  </div>
   <div className="iso-workbench" id="diagram-workflow">
-    <div className="iso-workbench-heading"><h2>试着修改一张架构图</h2><p>一个 API、一个新增队列，以及这张图的源文件。</p></div>
+    <div className="iso-workbench-heading"><h2>在两个服务之间加一条队列。</h2><p>从 API 追到 Worker，核对改动，再到 Studio 里挪动队列。</p></div>
     <div role="navigation" className="iso-workbench-tabs" aria-label="查看编辑流程"><a href="#iso-source-panel" data-workflow-tab="source">源文件</a><a href="#iso-edit-panel" data-workflow-tab="edit">修改与检查</a><a href="#iso-studio-panel" data-workflow-tab="studio">Studio</a></div>
 
   <section className="iso-workflow-section iso-source-demo" data-workflow-panel="source" id="iso-source-panel" aria-labelledby="iso-source-title">
@@ -77,7 +65,7 @@ mode: "custom"
   </section>
   </div>
   <section id="architecture-collection" className="iso-collection" aria-labelledby="iso-collection-title">
-    <div className="iso-dev-section-head"><div><h2 id="iso-collection-title">从现成的架构开始</h2><p>下载项目，让 Agent 按你的系统修改。</p></div><a href="/gallery">全部 21 个案例 →</a></div>
+    <div className="iso-dev-section-head"><div><h2 id="iso-collection-title">从现成的架构开始</h2><p>下载项目，让 Agent 按你的系统修改。</p></div><a href="/gallery">浏览全部案例 →</a></div>
     <div className="iso-collection-grid">
       <div className="iso-work iso-work-wide" id="work-clickhouse-analytics" data-work="clickhouse-analytics">
         <a className="iso-work-art" href="/assets/clickhouse-hub.svg" style={{ background: "#0b0b0e" }} aria-label="ClickHouse：打开大图"><img src="/assets/clickhouse-hub.svg" alt="ClickHouse: 数据库源 → 数据接入 → ClickHouse → 查询客户端" width="1600" height="971" loading="lazy" /></a>
@@ -130,7 +118,7 @@ mode: "custom"
     </div>
   </section>
   <section id="start-with-your-agent" className="iso-section iso-start" aria-labelledby="iso-start-title">
-    <div className="iso-start-copy"><h2 id="iso-start-title">给 Agent 装上绘图能力。</h2><p>在本地项目中，把这段指令发给 Coding Agent，再告诉它你的架构需求。Agent 需要能运行命令和保存文件。</p><p>手动安装可选 npm latest 或原生安装器；无需部署服务。</p><div className="iso-start-links"><a href="/zh/agent/skill">Skill 安装命令与使用方法 →</a><a href="/zh/quickstart#first-time-install-iso-topology">手动安装与接入 →</a><a href="/zh/quickstart">完整快速开始 →</a><a href="/agent/workflow">Agent 如何检查和修复架构图（英文）→</a><a href="/articles/mermaid-to-isometric-architecture-diagrams">与 Mermaid 对比 →</a></div></div>
+    <div className="iso-start-copy"><h2 id="iso-start-title">在本地开始画图。</h2><p>在编程 Agent 里打开项目目录，允许它运行命令并保存文件。</p><div className="iso-start-links"><a href="/zh/agent/skill">Skill 安装命令与使用方法 →</a><a href="/zh/quickstart#first-time-install-iso-topology">手动安装与接入 →</a><a href="/zh/quickstart">完整快速开始 →</a><a href="/agent/workflow">Agent 如何检查和修复架构图（英文）→</a><a href="/articles/mermaid-to-isometric-architecture-diagrams">与 Mermaid 对比 →</a></div></div>
     <div className="iso-start-prompt">
 
 <div className="iso-home-prompt-source">
@@ -149,7 +137,7 @@ https://github.com/NexusFox88/iso-topology-skills/tree/main/skills/draw-iso-diag
       <p className="iso-proof">Agent 会把图片与可编辑项目保存在你的本地文件夹中。</p>
     </div>
   </section>
-  <div className="iso-home-footer" role="contentinfo"><p>iso-topology <span>Apache-2.0</span></p><nav aria-label="产品资源"><a href="/zh/agent/skill">绘图 Skill</a><a href="/zh/concepts/what-is-iso-topology">iso-topology 是什么？</a><a href="/zh/guides/agent-isometric-cloud-architecture">绘制 AWS 架构图</a><a href="/zh/quickstart#first-time-install-iso-topology">手动安装</a><a href="/getting-started/05-publishing#keep-a-readme-diagram-current-with-ci">随代码持续出图</a><a href="/zh/guides/open-source-architecture-diagram-tools">工具选型</a><a href="/zh/guides/architecture-diagrams-from-code">从代码到架构图</a><a href="/zh/guides/local-rendering-and-data">本地渲染与数据</a><a href="https://github.com/NexusFox88/iso-topology">GitHub ↗</a></nav><p className="iso-limits">SVG 在本地渲染；PNG 快照需要额外光栅化工具。Studio 为本地编辑器。 <a href="/concepts/features-and-limits">功能与边界 →</a></p></div>
+  <div className="iso-home-footer" role="contentinfo"><p>iso-topology <span>Apache-2.0</span></p><nav aria-label="产品资源"><a href="/zh/agent/skill">绘图 Skill</a><a href="/zh/concepts/what-is-iso-topology">iso-topology 是什么？</a><a href="/zh/guides/agent-isometric-cloud-architecture">绘制 AWS 架构图</a><a href="/zh/quickstart#first-time-install-iso-topology">手动安装</a><a href="/getting-started/05-publishing#keep-a-readme-diagram-current-with-ci">随代码持续出图</a><a href="/zh/guides/open-source-architecture-diagram-tools">工具选型</a><a href="/zh/guides/architecture-diagrams-from-code">从代码到架构图</a><a href="/zh/guides/local-rendering-and-data">本地渲染与数据</a><a href="https://github.com/NexusFox88/iso-topology">GitHub ↗</a></nav><p className="iso-limits"><a href="/concepts/features-and-limits">功能与边界 →</a></p></div>
 </div>
 
 <link rel="alternate" hrefLang="en" href="https://iso-topology.beauty/" />

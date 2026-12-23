@@ -22,8 +22,8 @@ def generate():
   id=c['id'];alt=html.escape(c['question'],quote=True)
   return f'''<div className="iso-case" data-case="{id}">
   <a className="iso-case-art" href="{c['page']}" aria-label="View {html.escape(c['title'],quote=True)}"><img src="{c['image']}" alt="{alt}" loading="{'eager' if featured else 'lazy'}" decoding="async" /></a>
-  <div className="iso-case-copy"><span className="iso-case-kicker">{ {'cloud':'CLOUD / DEPLOYMENT','applications':'APPLICATIONS / CHANGE','data':'AI / DATA'}[c['category']] }</span><h3><a href="{c['page']}">{html.escape(c['title'])}<span aria-hidden="true">↗</span></a></h3><p>{html.escape(c['question'])}</p></div>
-  <div className="iso-case-actions"><a href="{c['page']}">Explore case</a><a href="{download}" download>{action}</a><a href="/guides/start-from-gallery#{id}">Use with agent<span aria-hidden="true"> ↗</span></a></div>
+  <div className="iso-case-copy"><h3><a href="{c['page']}">{html.escape(c['title'])}<span aria-hidden="true">↗</span></a></h3><p>{html.escape(c['question'])}</p></div>
+  <div className="iso-case-actions"><a href="{download}" download>{action}</a><a href="/guides/start-from-gallery#{id}">Use with agent<span aria-hidden="true"> ↗</span></a></div>
 </div>'''
  for c in cases:
   source=ROOT/c['source'];assert source.is_file(),source
@@ -52,31 +52,32 @@ Give me the image and local file paths so I can keep editing.'''
   c['prompt']=prompt
   records.append({'id':c['id'],'source':c['source'],'template':c['template'],'source_sha256':hashlib.sha256(source.read_bytes()).hexdigest(),'image':c['image'],'svg':c['svg'],'page':c['page']})
  intro='''---
-title: "Start with a system like yours"
+title: "Architecture gallery"
 sidebarTitle: "Gallery"
 description: "Explore systems, visual styles and editable architecture templates."
-mode: "wide"
+mode: "custom"
 ---
 
-<div className="iso-collection">
-<div className="iso-collection-intro"><p>Pick a diagram to edit in Studio or with your agent. <a href="/guides/cloud-services">Browse 15 cloud projects ↗</a></p><a href="/guides/start-from-gallery">How to use a template <span aria-hidden="true">↗</span></a></div>
-<div role="navigation" className="iso-collection-nav" aria-label="Browse architecture cases"><a href="#cloud">Cloud</a><a href="#applications">Applications</a><a href="#data">AI &amp; data</a></div>
+<div className="iso-gallery" data-home-path="/gallery">
+<div className="iso-collection-intro"><h1>Architecture gallery</h1><a href="/guides/start-from-gallery">Use a template ↗</a></div>
+<div role="navigation" className="iso-collection-nav" aria-label="Browse architecture cases"><a href="#cloud">Cloud</a><a href="#applications">Applications</a><a href="#data">AI &amp; data</a><a href="/guides/cloud-services">Cloud projects ↗</a></div>
 <div className="iso-spotlights" aria-label="Featured architecture examples">
 '''
  gallery=intro+'\n'.join(card(c,True) for c in cases if c['featured'])+'\n</div>\n'
  for cat,(title,description) in CATEGORIES.items():
   gallery+=f'<section id="{cat}" className="iso-collection-section" aria-label="{html.escape(title,quote=True)}"><div className="iso-collection-heading"><h2>{html.escape(title)}</h2><p>{description}</p></div><div className="iso-case-grid">\n'
-  gallery+='\n'.join(card(c) for c in cases if c['category']==cat and not c['featured'])+'\n</div></section>\n'
- gallery+='''<div className="iso-collection-footer"><div><h2>Your system is the next example.</h2><p>Start with the closest case, describe the differences, and keep refining the saved project.</p></div><a href="/quickstart">Start with your agent ↗</a></div>
+  section=[c for c in cases if c['category']==cat and not c['featured']]
+  section.sort(key=lambda c: not c['image'].startswith('/assets/field-notes/'))
+  gallery+='\n'.join(card(c) for c in section)+'\n</div></section>\n'
+ gallery+='''<div className="iso-collection-footer"><a href="/quickstart">Quickstart</a><a href="/agent/SAMPLES">More source files</a><a href="/guides/scene-design">Design a scene</a></div>
 </div>
 
-Every case includes editable source. These are teaching architectures; adapt the relationships to your system. [More sample sources](/agent/SAMPLES) · [How to design a scene](/guides/scene-design)
 '''
  # Keep structural JSX boundaries separate from Markdown paragraphs.
  gallery=re.sub(r'(</?(?:div|section|article|nav)\b[^>]*>)',r'\n\n\1\n\n',gallery)
  gallery='\n'.join(line.rstrip() for line in gallery.splitlines())+'\n'
  gallery=re.sub(r'\n{3,}', '\n\n', gallery)
- outputs['docs/gallery.mdx']=gallery
+ outputs['docs/gallery.mdx']=gallery.rstrip()+"\n"
  guide='''---
 title: "Make a gallery template your own"
 sidebarTitle: "Use a gallery template"

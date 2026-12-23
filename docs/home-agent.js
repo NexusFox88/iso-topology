@@ -21,7 +21,8 @@
     const promptPanel = element('section', 'iso-agent-prompt');
     promptPanel.id = 'home-agent-prompt';
     promptPanel.setAttribute('aria-label', zh ? '用 Agent 开始绘图' : 'Start drawing with your agent');
-    const promptLabel = element('span', 'iso-agent-prompt-label', zh ? '发给你的 Coding Agent' : 'Paste into your coding agent');
+    const preview = element('details', 'iso-prompt-preview');
+    preview.append(element('summary', '', zh ? '查看完整提示词' : 'View full prompt'));
     const promptCode = element('pre', 'iso-agent-prompt-code');
     const promptText = element('code', 'iso-agent-prompt-text');
     promptCode.tabIndex = 0;
@@ -29,7 +30,11 @@
     promptCode.append(promptText);
     const copy = button(zh ? '复制提示词' : 'Copy prompt', zh ? '复制提示词' : 'Copy prompt');
     const promptActions = element('div', 'iso-agent-prompt-actions');
-    promptActions.append(promptLabel, copy);
+    const proof = element('a', '', zh ? '看一次修改 ↓' : 'See an edit ↓');
+    proof.href = '#iso-edit-panel';
+    proof.dataset.workflowLink = 'edit';
+    promptActions.append(copy, proof);
+    preview.append(promptCode);
     const promptStatus = element('span', 'iso-agent-prompt-status');
     promptStatus.setAttribute('aria-live', 'polite');
     const fallback = element('textarea', 'iso-agent-prompt-fallback');
@@ -38,18 +43,23 @@
     const promptFooter = element('div', 'iso-agent-prompt-footer');
     const manual = element('a', '', zh ? '手动安装 ↗' : 'Manual setup ↗');
     manual.href = intro.querySelector('.iso-dev-manual').getAttribute('href');
-    const proof = element('a', '', zh ? '看一次真实编辑 →' : 'See a real edit →');
-    proof.href = '#iso-edit-title';
-    promptFooter.append(manual, proof);
-    promptPanel.append(promptActions, promptCode, fallback, promptStatus, promptFooter);
+    promptFooter.append(preview, manual);
+    promptPanel.append(promptActions, promptStatus, fallback, promptFooter);
     const start = intro.querySelector('.iso-primary');
     on(start, 'click', event => {
       if (!home.classList.contains('iso-home-has-prompt')) return;
       event.preventDefault(); event.stopPropagation();
+      preview.open = true;
       promptPanel.scrollIntoView({block: 'center', behavior: 'instant'}); promptCode.focus({preventScroll: true});
     }, {capture: true});
     const roomy = window.matchMedia('(min-width: 1000px) and (min-height: 720px)');
-    const placePrompt = () => { if (roomy.matches) intro.append(promptPanel); else hero.after(promptPanel); };
+    const placePrompt = () => {
+      if (roomy.matches) intro.append(promptPanel);
+      else {
+        hero.after(promptPanel);
+        preview.open = true;
+      }
+    };
     on(roomy, 'change', placePrompt); placePrompt();
     const lines = [...source.querySelectorAll('.line')];
     promptText.textContent = (lines.length ? lines.map(line => line.textContent).join('\n') : source.textContent).trim();

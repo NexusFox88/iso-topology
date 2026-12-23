@@ -53,9 +53,7 @@
     picker.setAttribute('role', 'group'); picker.setAttribute('aria-label', zh ? '选择作品' : 'Choose a diagram');
     const thumbs = slides.map((slide, i) => {
       const b = button((zh ? '查看：' : 'Show: ') + slide.title, '');
-      const thumb = element('img', ''); thumb.src = slide.src; thumb.alt = ''; thumb.loading = 'lazy';
-      thumb.width = 100; thumb.height = 64; thumb.style.background = slide.color;
-      b.append(thumb, element('span', '', slide.title));
+      b.textContent = slide.title;
       on(b, 'click', () => select(i, true)); picker.append(b); return b;
     });
     hero.append(picker);
@@ -70,7 +68,7 @@
       if (!hero.isConnected) return;
       const viewport = window.visualViewport?.height || window.innerHeight;
       const top = hero.getBoundingClientRect().top + window.scrollY;
-      const height = Math.max(0, Math.floor(viewport - top - 16));
+      const height = Math.max(0, Math.floor(viewport - top - 8));
       const value = `${height}px`;
       if (hero.style.getPropertyValue('--iso-player-height') !== value) {
         hero.style.setProperty('--iso-player-height', value);
@@ -83,7 +81,8 @@
     document.fonts.ready.then(fit);
     fit();
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    let current = 0, auto = !motion.matches, hover = hero.matches(':hover'), visible = false, timer;
+    const stage = hero.closest('.iso-stage');
+    let current = 0, auto = false, hover = hero.matches(':hover'), visible = false, timer;
     function schedule() {
       clearTimeout(timer);
       play.textContent = auto ? 'Ⅱ' : '▷';
@@ -99,6 +98,10 @@
       current = (index + slides.length) % slides.length;
       if (manual) auto = false;
       const slide = slides[current];
+      // Extend the actual SVG canvas to the edges of the spread.
+      stage.style.setProperty('--paper', slide.color);
+      const [red, green, blue] = slide.color.match(/\d+/g).map(Number);
+      stage.classList.toggle('iso-paper-light', 0.213*red + 0.715*green + 0.072*blue > 170);
       title.textContent = slide.title;
       image.src = slide.src; image.removeAttribute('srcset'); image.alt = slide.alt;
       art.href = slide.href; art.style.background = slide.color;

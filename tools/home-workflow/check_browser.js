@@ -24,7 +24,8 @@
     link.click();
     assert(bench.dataset.panel === link.dataset.workflowLink, 'Feature link opens the wrong workflow');
   }
-  assert([...root.querySelectorAll('.iso-mini-code')].every(n=>n.textContent.includes('queue') || n.textContent.includes('Queue')), 'Feature previews are empty');
+  assert(root.querySelector('[data-workflow-link="edit"]'), 'Missing direct link to the edit');
+  assert(!root.querySelector('.iso-capabilities'), 'Duplicate feature section above workbench');
   select('source');
   for (const id of ['api','worker','queue']) {
     source.querySelector(`[data-source-id="${id}"]`).click();

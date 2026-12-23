@@ -1,12 +1,13 @@
 ---
 title: "在双可用区架构图里调整连线"
 sidebarTitle: "云架构项目"
-description: "从 AWS 双可用区项目开始，调整负载均衡器的出线，切换俯视图核对服务。附 15 个可离线编辑的项目。"
+description: "调整 AWS 负载均衡器的出线，再用俯视图核对服务。附 15 个可编辑项目。"
 ---
 
 一次扩容会影响哪些实例？图中 **Web A** 和 **Web B** 分属两个私有子网，青色虚线圈出了共用伸缩策略的两台实例。紫色虚线表示数据库复制方向。
 
-![负载均衡器分流到两个可用区，两边的 API 都写入主库](/assets/cloud/aws-dual-az.png)
+<img className="iso-day" src="/assets/cloud/aws-dual-az.png" alt="负载均衡器分流到两个可用区，两边的 API 都写入主库" />
+<img className="iso-night" src="/assets/cloud/aws-dual-az-dark.png" alt="负载均衡器分流到两个可用区，两边的 API 都写入主库" />
 
 [查看 SVG](/assets/cloud/aws-dual-az.svg) · [下载项目](/assets/cloud/aws-dual-az.isotopo.json) · [English](/guides/cloud-services)
 
@@ -109,7 +110,8 @@ isotopo cloud audit combined/project.isotopo.json
 
 ## 替换服务图标
 
-![Azure 应用经队列写入数据库，另有缓存和监控链路](/assets/cloud/azure-web.png)
+<img className="iso-day" src="/assets/cloud/azure-web.png" alt="Azure 应用经队列写入数据库，另有缓存和监控链路" />
+<img className="iso-night" src="/assets/cloud/azure-web-dark.png" alt="Azure 应用经队列写入数据库，另有缓存和监控链路" />
 
 [查看 Azure 连线](/assets/cloud/azure-web.svg) · [下载 Azure 项目](/assets/cloud/azure-web.isotopo.json)
 
@@ -175,7 +177,8 @@ https://iso-topology.beauty/zh/guides/cloud-services
 
 ## 更多项目
 
-![Cloudflare Worker 将请求送往 AWS 或 Azure，两个源站各有自己的队列](/assets/cloud/multi-origin.png)
+<img className="iso-day" src="/assets/cloud/multi-origin.png" alt="Cloudflare Worker 将请求送往 AWS 或 Azure，两个源站各有自己的队列" />
+<img className="iso-night" src="/assets/cloud/multi-origin-dark.png" alt="Cloudflare Worker 将请求送往 AWS 或 Azure，两个源站各有自己的队列" />
 
 [查看两条回源路径](/assets/cloud/multi-origin.svg)。下载后运行 `isotopo studio 文件名.isotopo.json` 即可继续编辑。
 

@@ -39,7 +39,7 @@
     "page": "/examples/langchain-agent-loop",
     "edit_node": "model",
     "request": "Add a retrieval tool to this LangChain application. Keep the LangGraph execution loop, thread state and persistence boundary. Preserve the emerald glass floor and violet external modules.",
-    "featured": true,
+    "featured": false,
     "request_summary_zh": "给这个 LangChain 应用加一个检索工具。"
   },
   {
@@ -80,7 +80,7 @@
     "page": "/guides/design-architecture-before-terraform",
     "edit_node": "app",
     "request": "Replace App Service with the name of our internal app. Preserve inbound and outbound paths, then create a separate CI deployment view with the same app identity.",
-    "featured": true
+    "featured": false
   },
   {
     "id": "duckdb-analysis",
@@ -255,7 +255,7 @@
     "page": "/examples/duckdb-workbench",
     "edit_node": "duckdb",
     "request": "Replace the input files with our Parquet datasets. Keep DuckDB inside the Python process and preserve result exports. Retain the warm yellow instrument-like body, layered files and blue result modules.",
-    "featured": false,
+    "featured": true,
     "request_summary_zh": "把输入文件换成我们的 Parquet 数据集。"
   },
   {
@@ -311,7 +311,7 @@
     "page": "/examples/aws-confluence",
     "edit_node": "wiki_b",
     "request": "Rename Confluence B to Wiki B. Keep both application nodes in the scaling group. Confirm that both still write to Primary and that only Primary replicates to Standby.",
-    "featured": false,
+    "featured": true,
     "request_summary_zh": "给 B 区的应用改名，核对两个可用区的写入路径。"
   },
   {
@@ -332,7 +332,7 @@
     "id": "gcp-sensors",
     "title": "GCP sensor streams",
     "question": "Where can a BLE sensor and an HTTPS meter share a pipeline?",
-    "category": "data",
+    "category": "cloud",
     "source": "docs/assets/field-notes/gcp-sensors.yaml",
     "image": "/assets/field-notes/gcp-sensors.png",
     "svg": "/assets/field-notes/gcp-sensors.svg",

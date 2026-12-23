@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 200" fill="none" stroke="white" stroke-width=".8">
+  <defs>
+    <path id="wire" d="M-10 12 128 92 252 20 382 95 472 43 640 140"/>
+    <g id="bundle">
+      <use href="#wire"/>
+      <use href="#wire" y="6"/>
+      <use href="#wire" y="12"/>
+      <use href="#wire" y="18"/>
+      <use href="#wire" y="24"/>
+      <use href="#wire" y="30"/>
+    </g>
+  </defs>
+  <use href="#bundle"/>
+  <use href="#bundle" y="42"/>
+  <use href="#bundle" y="84"/>
+  <path d="M128 92v114M252 20v180M382 95v110M472 43v160" stroke-dasharray="2 4"/>
+</svg>

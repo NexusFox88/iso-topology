@@ -1,26 +1,16 @@
 ---
 title: "用 Agent 画出第一张架构图"
 sidebarTitle: "快速开始"
-description: "沿用已安装的 Coding Agent：让它安装 iso-topology 并直接出图，或选择手动安装，再通过对话和 Studio 持续修改。"
+description: "把下面的指令发给编程 Agent。它会画出一套文档问答系统，并在本地保存 SVG 和可编辑项目。"
 ---
 
-[iso-topology 是什么](/zh/concepts/what-is-iso-topology) · [用 Agent 画立体云架构图](/zh/guides/agent-isometric-cloud-architecture)
+在项目目录里打开 Agent，确保它可以运行命令和写入文件。
 
-
-**用你已安装的 Coding Agent，描述架构、看到图，再接着改。** 在本地项目或放图的文件夹中开始，Agent 需要能运行本地命令和保存文件。
-
-选择一种开始方式：
-
-- **[安装绘图 Skill](#安装绘图-skill)：** 给 Agent 一套可复用的绘图与持续编辑工作流。
-
-- **[让 Agent 安装并出图](#让-agent-安装并出图)：** 复制一段需求，Agent 完成安装、检查和绘图。
-- **[手动安装与接入](#first-time-install-iso-topology)：** 通过 npm 或 macOS / Linux、Windows 原生安装器安装，再连接现有 Agent。
-
-想从代码开始？[用 Claude Code 跟一笔订单，画出两处写入](/zh/guides/claude-code-architecture-diagram)。
+[直接出图](#让-agent-安装并出图) · [手动安装](#first-time-install-iso-topology) · [从现有代码绘图](/zh/guides/claude-code-architecture-diagram)
 
 ## 安装绘图 Skill
 
-`draw-iso-diagram` 让 Agent 创建、检查和持续编辑 2.5D 等距架构图。把下面这段发到现有 Coding Agent 的聊天框：
+复制整段指令。你可以把文档问答系统换成自己的架构。
 
 ```text
 请安装 draw-iso-diagram Skill，包含完整参考文件：

@@ -85,7 +85,7 @@
         source.querySelector('code').textContent = checks.excerpts[id];
         source.dataset.selected = id;
         choices.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.sourceId === id)));
-        canvas.querySelectorAll('[data-part-id]').forEach(n => { n.style.opacity = n.dataset.partId === id ? '1' : '.48'; });
+        canvas.querySelectorAll('[data-part-id]').forEach(n => { n.style.opacity = n.dataset.partId === id ? '1' : '.73'; });
         canvas.querySelectorAll('[data-connector]').forEach(n => { n.style.opacity = n.dataset.from === id || n.dataset.to === id ? '1' : '.35'; });
       }
       choices.forEach(b => { b.disabled = false; on(b, 'click', () => choose(b.dataset.sourceId)); });

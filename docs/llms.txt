@@ -55,7 +55,7 @@
 - [Snowflake schema: normalize category and geography](https://iso-topology.beauty/examples/snowflake-schema.md): An editable snowflake dimensional model using the same order-line facts as the star example. Follow product-to-category and store-to-city-to-region joins with runnable SQL.
 - [Star schema: one sales fact, four dimensions](https://iso-topology.beauty/examples/star-schema.md): An editable order-line star schema with date, product, customer and store dimensions. Includes foreign keys, a runnable SQL dataset and a comparison with a snowflake schema.
 - [Webhook failure handling: receipt, retries and parked events](https://iso-topology.beauty/examples/webhook-failure-handling.md): An editable webhook architecture separating invalid signatures, durable receipt, retryable processing and exhausted retries. Includes deduplication and replay review questions.
-- [Start with a system like yours](https://iso-topology.beauty/gallery.md): Explore systems, visual styles and editable architecture templates.
+- [Architecture gallery](https://iso-topology.beauty/gallery.md): Explore systems, visual styles and editable architecture templates.
 - [Installation](https://iso-topology.beauty/getting-started/01-install.md): Install the CLI, build from source, or add the Go library to your project.
 - [Your first scene](https://iso-topology.beauty/getting-started/02-first-scene.md): Render a small service architecture from D2 and inspect its output.
 - [Groups and boundaries](https://iso-topology.beauty/getting-started/03-grouping.md): Organize services into nested containers in D2 and YAML.
@@ -86,8 +86,8 @@
 - [Edit a diagram in Studio](https://iso-topology.beauty/guides/studio.md): Open a local project, change a label, drag a node and check what Studio saves to disk.
 - [Style labels, icons, and themes](https://iso-topology.beauty/guides/styling.md): Create a coherent diagram with a shared palette, reusable presets, and readable labels.
 - [Troubleshooting](https://iso-topology.beauty/guides/troubleshooting.md): Resolve installation, rendering, validation, and output-quality issues.
-- [Architecture diagrams with your coding agent](https://iso-topology.beauty/index.md): Create, inspect and continuously edit beautiful 2.5D isometric architecture diagrams with your coding agent. Install the official Skill, keep local SVG and editable projects, and refine in Studio.
-- [Your first diagram with your agent](https://iso-topology.beauty/quickstart.md): Install the official iso-topology Skill from GitHub. Describe your architecture to your coding agent, get a 2.5D isometric SVG and editable project, then iterate in chat or local Studio. Manual installation included.
+- [Architecture diagrams with your coding agent](https://iso-topology.beauty/index.md): Draw and edit isometric architecture diagrams with your coding agent. Review the YAML, adjust the layout in Studio and save an SVG and editable project locally.
+- [Your first diagram with your agent](https://iso-topology.beauty/quickstart.md): Ask your coding agent to diagram a document search system. It saves an SVG and an editable project in your folder.
 - [Go library and APIs](https://iso-topology.beauty/reference/api.md): Parse, render, validate, and edit diagrams through the programmable interfaces.
 - [CLI reference](https://iso-topology.beauty/reference/cli.md): Commands, flags, output files, and exit codes for isotopo.
 - [Render results and diagnostic scopes](https://iso-topology.beauty/reference/diagnostics.md): Detailed contracts for emitted scene geometry, label measurements, route clearance, and conservative repair.
@@ -118,7 +118,7 @@
 - [C4 容器图、部署图、请求流程图，该画哪一种？](https://iso-topology.beauty/zh/guides/choose-architecture-view.md): 按问题选择系统上下文、容器、部署或请求交互视图，用两份可编辑 Report 服务图源理解逻辑元素与部署实例。
 - [用 Claude Code 读代码，画出架构图](https://iso-topology.beauty/zh/guides/claude-code-architecture-diagram.md): 跟着一个 Python 运单程序找到文件和数据库两处写入，在 Studio 改名、挪动节点，再画一版加入队列的方案。
 - [用命令行画第一张图](https://iso-topology.beauty/zh/guides/cli-quickstart.md): 安装 isotopo，渲染一个完整 D2 场景，修改节点并保存结果。
-- [在双可用区架构图里调整连线](https://iso-topology.beauty/zh/guides/cloud-services.md): 从 AWS 双可用区项目开始，调整负载均衡器的出线，切换俯视图核对服务。附 15 个可离线编辑的项目。
+- [在双可用区架构图里调整连线](https://iso-topology.beauty/zh/guides/cloud-services.md): 调整 AWS 负载均衡器的出线，再用俯视图核对服务。附 15 个可编辑项目。
 - [用三张架构图讲清一次迁移](https://iso-topology.beauty/zh/guides/current-and-target-architecture.md): 用商品目录读取迁移展示当前、灰度与目标阶段，保留组件身份，明确流量切换、数据归属、验收门槛和回滚决策，附可编辑图源。
 - [写 Terraform 前，先评审 Azure 私网应用的三条路径](https://iso-topology.beauty/zh/guides/design-architecture-before-terraform.md): 用 Azure App Service 案例分别画清用户入站、应用出站和 CI 部署路径，检查子网、私有 DNS 与部署入口，附可编辑图源。
 - [AI 画完的架构图，怎样继续手动编辑和交给 Agent 修改？](https://iso-topology.beauty/zh/guides/edit-ai-generated-diagrams.md): 用真实 Agent 与浏览器操作展示四阶段图源交接：生成、加缓存、界面改名、Agent 加 Worker。附视频、YAML 下载和复现步骤。
@@ -127,5 +127,5 @@
 - [怎么选开源架构图工具](https://iso-topology.beauty/zh/guides/open-source-architecture-diagram-tools.md): 用一次报表查询改道，比较 Axoview、FossFLOW 和 iso-topology 的编辑方式。下载前后两个项目，在 Git 里查看改动。
 - [在 Studio 里编辑架构图](https://iso-topology.beauty/zh/guides/studio.md): 在浏览器里打开本地项目，改名、拖动节点，再确认改动已经写回文件。
 - [常见问题与排错](https://iso-topology.beauty/zh/guides/troubleshooting.md): 解决命令找不到、版本不一致、布局遮挡、自动保存和导出失败。
-- [可编辑的 2.5D 架构图](https://iso-topology.beauty/zh/index.md): 给已有 Coding Agent 一段提示词，完成 iso-topology 安装并看到架构图；继续对话迭代，或在 Studio 微调。也可手动安装。
-- [用 Agent 画出第一张架构图](https://iso-topology.beauty/zh/quickstart.md): 沿用已安装的 Coding Agent：让它安装 iso-topology 并直接出图，或选择手动安装，再通过对话和 Studio 持续修改。
+- [可编辑的 2.5D 架构图](https://iso-topology.beauty/zh/index.md): 让编程 Agent 绘制和修改等距架构图。在 Git 里检查变更，在 Studio 里微调，SVG 和可编辑项目保存在本地。
+- [用 Agent 画出第一张架构图](https://iso-topology.beauty/zh/quickstart.md): 把下面的指令发给编程 Agent。它会画出一套文档问答系统，并在本地保存 SVG 和可编辑项目。

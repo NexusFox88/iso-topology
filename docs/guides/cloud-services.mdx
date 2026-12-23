@@ -6,7 +6,8 @@ description: "Open a dual-zone AWS project, adjust the load balancer ports, then
 
 Which instances scale together? In this deployment, **Web A** and **Web B** share a scaling policy. The blue-green outlines show that relationship across the two private subnets. The dashed purple arrow traces database replication.
 
-![One load balancer feeds two web servers. Each API writes to the primary database.](/assets/cloud/aws-dual-az.png)
+<img className="iso-day" src="/assets/cloud/aws-dual-az.png" alt="One load balancer feeds two web servers. Each API writes to the primary database." />
+<img className="iso-night" src="/assets/cloud/aws-dual-az-dark.png" alt="One load balancer feeds two web servers. Each API writes to the primary database." />
 
 [Open the SVG](/assets/cloud/aws-dual-az.svg) · [Download the project](/assets/cloud/aws-dual-az.isotopo.json) · [中文](/zh/guides/cloud-services)
 
@@ -109,7 +110,8 @@ Check the component's `inputs` and `outputs` before connecting it. Each copy has
 
 ## Try a different service
 
-![Azure web application with a queue, two database paths, a cache and monitoring](/assets/cloud/azure-web.png)
+<img className="iso-day" src="/assets/cloud/azure-web.png" alt="Azure web application with a queue, two database paths, a cache and monitoring" />
+<img className="iso-night" src="/assets/cloud/azure-web-dark.png" alt="Azure web application with a queue, two database paths, a cache and monitoring" />
 
 [Inspect the Azure paths](/assets/cloud/azure-web.svg) · [Open the Azure project](/assets/cloud/azure-web.isotopo.json)
 
@@ -175,7 +177,8 @@ With MCP, call `iso_capabilities` with `{"section":"templates","template":"aws-d
 
 ## More projects
 
-![A Cloudflare Worker forwards requests to AWS or Azure, each with its own queue](/assets/cloud/multi-origin.png)
+<img className="iso-day" src="/assets/cloud/multi-origin.png" alt="A Cloudflare Worker forwards requests to AWS or Azure, each with its own queue" />
+<img className="iso-night" src="/assets/cloud/multi-origin-dark.png" alt="A Cloudflare Worker forwards requests to AWS or Azure, each with its own queue" />
 
 [Inspect the two origin paths](/assets/cloud/multi-origin.svg). Open any downloaded file with `isotopo studio filename.isotopo.json`.
 
