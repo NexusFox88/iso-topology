@@ -14,9 +14,9 @@ const cloudPaper = "#101B24"
 // downloadable project or affect the other projection's layout.
 func (e Example) document() (*iso.Document, error) {
 	format, data := strings.TrimPrefix(filepath.Ext(e.Source), "."), read(e.Source)
-	// Mintlify serves the portable project as text. Its embedded source is
+	// The embedded source in the portable Studio project is
 	// the single input for the gallery image, including offline icon assets.
-	if strings.HasSuffix(e.Source, ".isotopo.json.txt") {
+	if strings.HasSuffix(e.Source, ".isotopo.json") {
 		project, err := iso.ParseDesignProject(data)
 		if err != nil {
 			return nil, err

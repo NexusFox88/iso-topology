@@ -31,7 +31,7 @@
     const img = item.querySelector('img');
     await decode(img);
     const project = item.querySelector('a[download]');
-    assert(project.href === item.querySelector('.iso-case-art').href.replace(/\.svg$/, '.isotopo.json.txt'), 'Wrong project');
+    assert(project.href === item.querySelector('.iso-case-art').href.replace(/\.svg$/, '.isotopo.json'), 'Wrong project');
     const res = await fetch(project.href);
     assert(res.ok && (await res.json()).source, 'Missing project ' + project.href);
   }

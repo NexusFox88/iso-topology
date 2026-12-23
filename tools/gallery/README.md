@@ -35,8 +35,8 @@ from the rendered SVG and keep the canvas color inside the artwork. The surround
 keeps the same light or dark theme across all ten selections.
 
 The gallery lists the portable projects from `tools/gallery/plates.json`.
-The files under `docs/assets/plates/` end in `.isotopo.json.txt` for static
-hosting. The download restores the Studio extension. Render from the project's
+The files under `docs/assets/plates/` use the native `.isotopo.json` extension.
+Mintlify serves JSON directly but returns 404 for these files with an added `.txt` suffix. Render from the project's
 embedded source via `go run ./tools/gen-doc-images`, then run
 `python3 tools/gallery/build.py`. Exercise the filters and all project fetches
 with `tools/gallery/check_gallery.js` in the rendered gallery.

@@ -648,21 +648,21 @@
       ]
     },
     {
-      "source": "docs/assets/plates/aws-accounts.isotopo.json.txt",
+      "source": "docs/assets/plates/aws-accounts.isotopo.json",
       "svg": "docs/assets/plates/aws-accounts.svg",
       "png": [
         "docs/assets/plates/aws-accounts.png"
       ]
     },
     {
-      "source": "docs/assets/plates/aws-confluence.isotopo.json.txt",
+      "source": "docs/assets/plates/aws-confluence.isotopo.json",
       "svg": "docs/assets/plates/aws-confluence.svg",
       "png": [
         "docs/assets/plates/aws-confluence.png"
       ]
     },
     {
-      "source": "docs/assets/plates/aws-dual-az.isotopo.json.txt",
+      "source": "docs/assets/plates/aws-dual-az.isotopo.json",
       "svg": "docs/assets/plates/aws-dual-az.svg",
       "thumbnail": "docs/assets/plates/aws-dual-az.thumb.png",
       "png": [
@@ -670,42 +670,42 @@
       ]
     },
     {
-      "source": "docs/assets/plates/aws-events.isotopo.json.txt",
+      "source": "docs/assets/plates/aws-events.isotopo.json",
       "svg": "docs/assets/plates/aws-events.svg",
       "png": [
         "docs/assets/plates/aws-events.png"
       ]
     },
     {
-      "source": "docs/assets/plates/aws-failure-domains.isotopo.json.txt",
+      "source": "docs/assets/plates/aws-failure-domains.isotopo.json",
       "svg": "docs/assets/plates/aws-failure-domains.svg",
       "png": [
         "docs/assets/plates/aws-failure-domains.png"
       ]
     },
     {
-      "source": "docs/assets/plates/aws-ingress.isotopo.json.txt",
+      "source": "docs/assets/plates/aws-ingress.isotopo.json",
       "svg": "docs/assets/plates/aws-ingress.svg",
       "png": [
         "docs/assets/plates/aws-ingress.png"
       ]
     },
     {
-      "source": "docs/assets/plates/azure-front-door.isotopo.json.txt",
+      "source": "docs/assets/plates/azure-front-door.isotopo.json",
       "svg": "docs/assets/plates/azure-front-door.svg",
       "png": [
         "docs/assets/plates/azure-front-door.png"
       ]
     },
     {
-      "source": "docs/assets/plates/azure-hub.isotopo.json.txt",
+      "source": "docs/assets/plates/azure-hub.isotopo.json",
       "svg": "docs/assets/plates/azure-hub.svg",
       "png": [
         "docs/assets/plates/azure-hub.png"
       ]
     },
     {
-      "source": "docs/assets/plates/azure-jobs.isotopo.json.txt",
+      "source": "docs/assets/plates/azure-jobs.isotopo.json",
       "svg": "docs/assets/plates/azure-jobs.svg",
       "thumbnail": "docs/assets/plates/azure-jobs.thumb.png",
       "png": [
@@ -713,42 +713,42 @@
       ]
     },
     {
-      "source": "docs/assets/plates/azure-private-deployment.isotopo.json.txt",
+      "source": "docs/assets/plates/azure-private-deployment.isotopo.json",
       "svg": "docs/assets/plates/azure-private-deployment.svg",
       "png": [
         "docs/assets/plates/azure-private-deployment.png"
       ]
     },
     {
-      "source": "docs/assets/plates/azure-private-runtime.isotopo.json.txt",
+      "source": "docs/assets/plates/azure-private-runtime.isotopo.json",
       "svg": "docs/assets/plates/azure-private-runtime.svg",
       "png": [
         "docs/assets/plates/azure-private-runtime.png"
       ]
     },
     {
-      "source": "docs/assets/plates/azure-reads.isotopo.json.txt",
+      "source": "docs/assets/plates/azure-reads.isotopo.json",
       "svg": "docs/assets/plates/azure-reads.svg",
       "png": [
         "docs/assets/plates/azure-reads.png"
       ]
     },
     {
-      "source": "docs/assets/plates/azure-recovery.isotopo.json.txt",
+      "source": "docs/assets/plates/azure-recovery.isotopo.json",
       "svg": "docs/assets/plates/azure-recovery.svg",
       "png": [
         "docs/assets/plates/azure-recovery.png"
       ]
     },
     {
-      "source": "docs/assets/plates/azure-web.isotopo.json.txt",
+      "source": "docs/assets/plates/azure-web.isotopo.json",
       "svg": "docs/assets/plates/azure-web.svg",
       "png": [
         "docs/assets/plates/azure-web.png"
       ]
     },
     {
-      "source": "docs/assets/plates/clickhouse.isotopo.json.txt",
+      "source": "docs/assets/plates/clickhouse.isotopo.json",
       "svg": "docs/assets/plates/clickhouse.svg",
       "thumbnail": "docs/assets/plates/clickhouse.thumb.png",
       "png": [
@@ -756,14 +756,14 @@
       ]
     },
     {
-      "source": "docs/assets/plates/data-pipeline.isotopo.json.txt",
+      "source": "docs/assets/plates/data-pipeline.isotopo.json",
       "svg": "docs/assets/plates/data-pipeline.svg",
       "png": [
         "docs/assets/plates/data-pipeline.png"
       ]
     },
     {
-      "source": "docs/assets/plates/databricks.isotopo.json.txt",
+      "source": "docs/assets/plates/databricks.isotopo.json",
       "svg": "docs/assets/plates/databricks.svg",
       "thumbnail": "docs/assets/plates/databricks.thumb.png",
       "png": [
@@ -771,7 +771,7 @@
       ]
     },
     {
-      "source": "docs/assets/plates/duckdb.isotopo.json.txt",
+      "source": "docs/assets/plates/duckdb.isotopo.json",
       "svg": "docs/assets/plates/duckdb.svg",
       "thumbnail": "docs/assets/plates/duckdb.thumb.png",
       "png": [
@@ -779,35 +779,35 @@
       ]
     },
     {
-      "source": "docs/assets/plates/duckdb-local.isotopo.json.txt",
+      "source": "docs/assets/plates/duckdb-local.isotopo.json",
       "svg": "docs/assets/plates/duckdb-local.svg",
       "png": [
         "docs/assets/plates/duckdb-local.png"
       ]
     },
     {
-      "source": "docs/assets/plates/gcp-container.isotopo.json.txt",
+      "source": "docs/assets/plates/gcp-container.isotopo.json",
       "svg": "docs/assets/plates/gcp-container.svg",
       "png": [
         "docs/assets/plates/gcp-container.png"
       ]
     },
     {
-      "source": "docs/assets/plates/gcp-pipeline.isotopo.json.txt",
+      "source": "docs/assets/plates/gcp-pipeline.isotopo.json",
       "svg": "docs/assets/plates/gcp-pipeline.svg",
       "png": [
         "docs/assets/plates/gcp-pipeline.png"
       ]
     },
     {
-      "source": "docs/assets/plates/gcp-regions.isotopo.json.txt",
+      "source": "docs/assets/plates/gcp-regions.isotopo.json",
       "svg": "docs/assets/plates/gcp-regions.svg",
       "png": [
         "docs/assets/plates/gcp-regions.png"
       ]
     },
     {
-      "source": "docs/assets/plates/gcp-sensors.isotopo.json.txt",
+      "source": "docs/assets/plates/gcp-sensors.isotopo.json",
       "svg": "docs/assets/plates/gcp-sensors.svg",
       "thumbnail": "docs/assets/plates/gcp-sensors.thumb.png",
       "png": [
@@ -815,28 +815,28 @@
       ]
     },
     {
-      "source": "docs/assets/plates/home-lab.isotopo.json.txt",
+      "source": "docs/assets/plates/home-lab.isotopo.json",
       "svg": "docs/assets/plates/home-lab.svg",
       "png": [
         "docs/assets/plates/home-lab.png"
       ]
     },
     {
-      "source": "docs/assets/plates/hybrid-tunnel.isotopo.json.txt",
+      "source": "docs/assets/plates/hybrid-tunnel.isotopo.json",
       "svg": "docs/assets/plates/hybrid-tunnel.svg",
       "png": [
         "docs/assets/plates/hybrid-tunnel.png"
       ]
     },
     {
-      "source": "docs/assets/plates/kubernetes-ownership.isotopo.json.txt",
+      "source": "docs/assets/plates/kubernetes-ownership.isotopo.json",
       "svg": "docs/assets/plates/kubernetes-ownership.svg",
       "png": [
         "docs/assets/plates/kubernetes-ownership.png"
       ]
     },
     {
-      "source": "docs/assets/plates/kubernetes-request.isotopo.json.txt",
+      "source": "docs/assets/plates/kubernetes-request.isotopo.json",
       "svg": "docs/assets/plates/kubernetes-request.svg",
       "thumbnail": "docs/assets/plates/kubernetes-request.thumb.png",
       "png": [
@@ -844,14 +844,14 @@
       ]
     },
     {
-      "source": "docs/assets/plates/lakehouse.isotopo.json.txt",
+      "source": "docs/assets/plates/lakehouse.isotopo.json",
       "svg": "docs/assets/plates/lakehouse.svg",
       "png": [
         "docs/assets/plates/lakehouse.png"
       ]
     },
     {
-      "source": "docs/assets/plates/langchain.isotopo.json.txt",
+      "source": "docs/assets/plates/langchain.isotopo.json",
       "svg": "docs/assets/plates/langchain.svg",
       "thumbnail": "docs/assets/plates/langchain.thumb.png",
       "png": [
@@ -859,28 +859,28 @@
       ]
     },
     {
-      "source": "docs/assets/plates/rag.isotopo.json.txt",
+      "source": "docs/assets/plates/rag.isotopo.json",
       "svg": "docs/assets/plates/rag.svg",
       "png": [
         "docs/assets/plates/rag.png"
       ]
     },
     {
-      "source": "docs/assets/plates/report-generation.isotopo.json.txt",
+      "source": "docs/assets/plates/report-generation.isotopo.json",
       "svg": "docs/assets/plates/report-generation.svg",
       "png": [
         "docs/assets/plates/report-generation.png"
       ]
     },
     {
-      "source": "docs/assets/plates/service-with-cache.isotopo.json.txt",
+      "source": "docs/assets/plates/service-with-cache.isotopo.json",
       "svg": "docs/assets/plates/service-with-cache.svg",
       "png": [
         "docs/assets/plates/service-with-cache.png"
       ]
     },
     {
-      "source": "docs/assets/plates/snowflake.isotopo.json.txt",
+      "source": "docs/assets/plates/snowflake.isotopo.json",
       "svg": "docs/assets/plates/snowflake.svg",
       "thumbnail": "docs/assets/plates/snowflake.thumb.png",
       "png": [
@@ -888,27 +888,27 @@
       ]
     },
     {
-      "source": "docs/assets/plates/snowflake-schema.isotopo.json.txt",
+      "source": "docs/assets/plates/snowflake-schema.isotopo.json",
       "svg": "docs/assets/plates/snowflake-schema.svg",
       "png": [
         "docs/assets/plates/snowflake-schema.png"
       ]
     },
     {
-      "source": "docs/assets/plates/star-schema.isotopo.json.txt",
+      "source": "docs/assets/plates/star-schema.isotopo.json",
       "svg": "docs/assets/plates/star-schema.svg",
       "png": [
         "docs/assets/plates/star-schema.png"
       ]
     },
     {
-      "source": "docs/assets/plates/dispatch.isotopo.json.txt",
+      "source": "docs/assets/plates/dispatch.isotopo.json",
       "svg": "docs/assets/plates/dispatch.svg",
       "png": [],
       "thumbnail": "docs/assets/plates/dispatch.thumb.png"
     },
     {
-      "source": "docs/assets/plates/direct.isotopo.json.txt",
+      "source": "docs/assets/plates/direct.isotopo.json",
       "svg": "docs/assets/plates/direct.svg",
       "png": []
     }

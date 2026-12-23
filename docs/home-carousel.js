@@ -1,29 +1,11 @@
 // The static homepage is the fallback and single source for all slide content.
 (() => {
   const mounted = new Map();
-  // Mintlify serves plain text reliably. Preserve the real project extension
-  // when saving from either the exhibition or the gallery.
-  document.addEventListener('click', async event => {
-    const link = event.target.closest?.('a[download][href$=".isotopo.json.txt"]');
-    if (!link || link.origin !== location.origin || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    event.stopPropagation();
-    event.preventDefault();
-    const href = link.href;
-    try {
-      const response = await fetch(href);
-      if (!response.ok) throw Error('Project unavailable');
-      const text = await response.text();
-      if (!JSON.parse(text).source) throw Error('Not a project');
-      const a = document.createElement('a');
-      a.download = href.split('/').pop().slice(0, -4);
-      a.href = URL.createObjectURL(new Blob([text], {type: 'application/json'}));
-      document.body.append(a);
-      a.click();
-      a.remove();
-      setTimeout(() => URL.revokeObjectURL(a.href), 60000);
-    } catch {
-      location.assign(href);
-    }
+  // Use the native download action for same-origin Studio projects. Keep
+  // the framework router from overriding the selected file.
+  document.addEventListener('click', event => {
+    const link = event.target.closest?.('a[download][href$=".isotopo.json"]');
+    if (link?.origin === location.origin) event.stopPropagation();
   }, true);
   document.addEventListener('change', event => {
     const select = event.target.closest?.('.iso-filters select');
@@ -201,7 +183,7 @@
       queued = keepQueue;
       const file = keepQueue ? 'dispatch' : 'direct';
       art.href = '/assets/plates/' + file + '.svg';
-      edit.href = '/assets/plates/' + file + '.isotopo.json.txt';
+      edit.href = '/assets/plates/' + file + '.isotopo.json';
       edit.download = file + '.isotopo.json';
       rendered.classList.toggle('is-direct', !keepQueue);
       change.textContent = keepQueue ? (zh ? '移除队列' : 'Remove queue') : (zh ? '插入队列' : 'Add a queue');
@@ -255,7 +237,7 @@
       art.dataset.work = slide.href.split('/').pop().slice(0, -4);
       art.setAttribute('aria-label', (zh ? '打开大图：' : 'Open full-size diagram: ') + slide.title);
       edit.href = slide.project;
-      edit.download = slide.project.split('/').pop().slice(0, -4);
+      edit.download = slide.project.split('/').pop();
     }
     async function draw(index) {
       const id = ++paintId;

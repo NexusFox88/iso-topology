@@ -92,7 +92,12 @@
     await image.decode();
     await btn.querySelector('img').decode();
     assert(picker.hidden && btn.getAttribute('aria-pressed') === 'true','Selection mismatch');
-    assert(image.naturalWidth && image.naturalHeight && image.src===art.href,'Artwork did not load');
+    // Mintlify serves the fallback img via its CDN. Match its exact asset path
+    // and the inline drawing to the full-size URL, regardless of CDN parameters.
+    assert(image.naturalWidth && image.naturalHeight && new URL(image.currentSrc).pathname.endsWith(art.pathname)
+      && art.pathname === '/assets/plates/' + art.querySelector(':scope>svg').dataset.plate + '.svg', 'Artwork did not load');
+    assert(project.pathname === art.pathname.replace(/\.svg$/, '.isotopo.json')
+      && project.download === project.pathname.split('/').pop(), 'Incorrect project URL or filename');
     assert(panel.querySelector('code').textContent === request, 'Example changed independent prompt');
     assert(change.hidden === (i !== 0), 'Queue controls on another drawing');
     assert(buttons.filter(b => b.getAttribute('aria-pressed') === 'true').length === 1,'Ambiguous selection');

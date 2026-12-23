@@ -162,7 +162,7 @@ func documentationInput(path string) (*iso.Document, error) {
 		return nil, err
 	}
 	format := strings.TrimPrefix(filepath.Ext(path), ".")
-	if strings.HasSuffix(path, ".isotopo.json.txt") {
+	if strings.HasSuffix(path, ".isotopo.json") {
 		project, err := iso.ParseDesignProject(data)
 		if err != nil {
 			return nil, err

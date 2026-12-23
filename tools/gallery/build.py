@@ -29,11 +29,11 @@ def exhibition():
   if p['group'] not in groups[1:]:
    raise ValueError(p['id'])
   paper=canvas_color(ROOT/('docs'+prefix+'.svg'))
-  for suffix in ('.png','.isotopo.json.txt'):
+  for suffix in ('.png','.isotopo.json'):
    assert (ROOT/('docs'+prefix+suffix)).is_file(),prefix
   rows.append(f'''<div className="iso-print" data-category="{p['group']}">
 <a className="iso-case-art" href="{prefix}.svg" style={{{{ background: "{paper}" }}}}><img src="{prefix}.png" alt="{html.escape(p['alt'],quote=True)}" loading="{'eager' if i<3 else 'lazy'}" /></a>
-<div className="iso-print-caption"><h3><a href="{prefix}.svg">{name} ↗</a></h3><a href="{prefix}.isotopo.json.txt" download="{p['id']}.isotopo.json">Project ↓</a></div>
+<div className="iso-print-caption"><h3><a href="{prefix}.svg">{name} ↗</a></h3><a href="{prefix}.isotopo.json" download="{p['id']}.isotopo.json">Project ↓</a></div>
 </div>''')
  return f'''<div className="iso-collection-intro"><h1>Architecture gallery</h1><a href="#walkthroughs">Guided examples ↓</a></div>
 <div className="iso-filters"><label>Category <select>{options}</select></label><span aria-live="polite">{len(rows)} projects</span></div>

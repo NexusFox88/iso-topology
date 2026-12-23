@@ -1313,7 +1313,7 @@
       2,
       2
     ],
-    "source": "docs/assets/plates/aws-accounts.isotopo.json.txt"
+    "source": "docs/assets/plates/aws-accounts.isotopo.json"
   },
   {
     "before": [
@@ -1330,7 +1330,7 @@
       2,
       0
     ],
-    "source": "docs/assets/plates/aws-confluence.isotopo.json.txt"
+    "source": "docs/assets/plates/aws-confluence.isotopo.json"
   },
   {
     "before": [
@@ -1351,7 +1351,7 @@
       2,
       0
     ],
-    "source": "docs/assets/plates/aws-dual-az.isotopo.json.txt"
+    "source": "docs/assets/plates/aws-dual-az.isotopo.json"
   },
   {
     "before": [
@@ -1366,7 +1366,7 @@
       0,
       2
     ],
-    "source": "docs/assets/plates/aws-events.isotopo.json.txt"
+    "source": "docs/assets/plates/aws-events.isotopo.json"
   },
   {
     "before": [
@@ -1381,7 +1381,7 @@
       0,
       0
     ],
-    "source": "docs/assets/plates/aws-failure-domains.isotopo.json.txt"
+    "source": "docs/assets/plates/aws-failure-domains.isotopo.json"
   },
   {
     "before": [
@@ -1402,7 +1402,7 @@
       0,
       1
     ],
-    "source": "docs/assets/plates/aws-ingress.isotopo.json.txt"
+    "source": "docs/assets/plates/aws-ingress.isotopo.json"
   },
   {
     "before": [
@@ -1419,7 +1419,7 @@
       0,
       0
     ],
-    "source": "docs/assets/plates/azure-front-door.isotopo.json.txt"
+    "source": "docs/assets/plates/azure-front-door.isotopo.json"
   },
   {
     "before": [
@@ -1432,7 +1432,7 @@
       2,
       2
     ],
-    "source": "docs/assets/plates/azure-hub.isotopo.json.txt"
+    "source": "docs/assets/plates/azure-hub.isotopo.json"
   },
   {
     "before": [
@@ -1451,7 +1451,7 @@
       0,
       1
     ],
-    "source": "docs/assets/plates/azure-jobs.isotopo.json.txt"
+    "source": "docs/assets/plates/azure-jobs.isotopo.json"
   },
   {
     "before": [
@@ -1464,7 +1464,7 @@
       0,
       0
     ],
-    "source": "docs/assets/plates/azure-private-deployment.isotopo.json.txt"
+    "source": "docs/assets/plates/azure-private-deployment.isotopo.json"
   },
   {
     "before": [
@@ -1481,7 +1481,7 @@
       0,
       0
     ],
-    "source": "docs/assets/plates/azure-private-runtime.isotopo.json.txt"
+    "source": "docs/assets/plates/azure-private-runtime.isotopo.json"
   },
   {
     "before": [
@@ -1496,7 +1496,7 @@
       0,
       2
     ],
-    "source": "docs/assets/plates/azure-reads.isotopo.json.txt"
+    "source": "docs/assets/plates/azure-reads.isotopo.json"
   },
   {
     "before": [
@@ -1513,7 +1513,7 @@
       0,
       0
     ],
-    "source": "docs/assets/plates/azure-recovery.isotopo.json.txt"
+    "source": "docs/assets/plates/azure-recovery.isotopo.json"
   },
   {
     "before": [
@@ -1538,56 +1538,7 @@
       1,
       0
     ],
-    "source": "docs/assets/plates/azure-web.isotopo.json.txt"
-  },
-  {
-    "before": [
-      2,
-      2,
-      2,
-      2,
-      2
-    ],
-    "max_bends": [
-      2,
-      2,
-      2,
-      2,
-      2
-    ],
-    "source": "docs/assets/plates/clickhouse.isotopo.json.txt"
-  },
-  {
-    "before": [
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-    ],
-    "max_bends": [
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-    ],
-    "source": "docs/assets/plates/data-pipeline.isotopo.json.txt"
-  },
-  {
-    "before": [
-      2,
-      0,
-      2
-    ],
-    "max_bends": [
-      2,
-      0,
-      2
-    ],
-    "source": "docs/assets/plates/databricks.isotopo.json.txt"
+    "source": "docs/assets/plates/azure-web.isotopo.json"
   },
   {
     "before": [
@@ -1604,7 +1555,56 @@
       2,
       2
     ],
-    "source": "docs/assets/plates/duckdb.isotopo.json.txt"
+    "source": "docs/assets/plates/clickhouse.isotopo.json"
+  },
+  {
+    "before": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "max_bends": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "source": "docs/assets/plates/data-pipeline.isotopo.json"
+  },
+  {
+    "before": [
+      2,
+      0,
+      2
+    ],
+    "max_bends": [
+      2,
+      0,
+      2
+    ],
+    "source": "docs/assets/plates/databricks.isotopo.json"
+  },
+  {
+    "before": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "max_bends": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "source": "docs/assets/plates/duckdb.isotopo.json"
   },
   {
     "before": [
@@ -1617,7 +1617,7 @@
       0,
       0
     ],
-    "source": "docs/assets/plates/duckdb-local.isotopo.json.txt"
+    "source": "docs/assets/plates/duckdb-local.isotopo.json"
   },
   {
     "before": [
@@ -1630,7 +1630,7 @@
       0,
       0
     ],
-    "source": "docs/assets/plates/gcp-container.isotopo.json.txt"
+    "source": "docs/assets/plates/gcp-container.isotopo.json"
   },
   {
     "before": [
@@ -1645,7 +1645,7 @@
       0,
       0
     ],
-    "source": "docs/assets/plates/gcp-pipeline.isotopo.json.txt"
+    "source": "docs/assets/plates/gcp-pipeline.isotopo.json"
   },
   {
     "before": [
@@ -1660,7 +1660,7 @@
       0,
       0
     ],
-    "source": "docs/assets/plates/gcp-regions.isotopo.json.txt"
+    "source": "docs/assets/plates/gcp-regions.isotopo.json"
   },
   {
     "before": [
@@ -1679,7 +1679,7 @@
       1,
       1
     ],
-    "source": "docs/assets/plates/gcp-sensors.isotopo.json.txt"
+    "source": "docs/assets/plates/gcp-sensors.isotopo.json"
   },
   {
     "before": [
@@ -1696,7 +1696,7 @@
       0,
       0
     ],
-    "source": "docs/assets/plates/home-lab.isotopo.json.txt"
+    "source": "docs/assets/plates/home-lab.isotopo.json"
   },
   {
     "before": [
@@ -1713,7 +1713,7 @@
       0,
       0
     ],
-    "source": "docs/assets/plates/hybrid-tunnel.isotopo.json.txt"
+    "source": "docs/assets/plates/hybrid-tunnel.isotopo.json"
   },
   {
     "before": [
@@ -1726,7 +1726,7 @@
       0,
       0
     ],
-    "source": "docs/assets/plates/kubernetes-ownership.isotopo.json.txt"
+    "source": "docs/assets/plates/kubernetes-ownership.isotopo.json"
   },
   {
     "before": [
@@ -1739,7 +1739,7 @@
       0,
       0
     ],
-    "source": "docs/assets/plates/kubernetes-request.isotopo.json.txt"
+    "source": "docs/assets/plates/kubernetes-request.isotopo.json"
   },
   {
     "before": [
@@ -1756,7 +1756,7 @@
       1,
       2
     ],
-    "source": "docs/assets/plates/lakehouse.isotopo.json.txt"
+    "source": "docs/assets/plates/lakehouse.isotopo.json"
   },
   {
     "before": [
@@ -1773,7 +1773,7 @@
       2,
       2
     ],
-    "source": "docs/assets/plates/langchain.isotopo.json.txt"
+    "source": "docs/assets/plates/langchain.isotopo.json"
   },
   {
     "before": [
@@ -1792,7 +1792,7 @@
       0,
       0
     ],
-    "source": "docs/assets/plates/rag.isotopo.json.txt"
+    "source": "docs/assets/plates/rag.isotopo.json"
   },
   {
     "before": [
@@ -1807,7 +1807,7 @@
       0,
       0
     ],
-    "source": "docs/assets/plates/report-generation.isotopo.json.txt"
+    "source": "docs/assets/plates/report-generation.isotopo.json"
   },
   {
     "before": [
@@ -1820,7 +1820,7 @@
       0,
       2
     ],
-    "source": "docs/assets/plates/service-with-cache.isotopo.json.txt"
+    "source": "docs/assets/plates/service-with-cache.isotopo.json"
   },
   {
     "before": [
@@ -1835,7 +1835,7 @@
       0,
       0
     ],
-    "source": "docs/assets/plates/snowflake.isotopo.json.txt"
+    "source": "docs/assets/plates/snowflake.isotopo.json"
   },
   {
     "before": [
@@ -1856,7 +1856,7 @@
       0,
       0
     ],
-    "source": "docs/assets/plates/snowflake-schema.isotopo.json.txt"
+    "source": "docs/assets/plates/snowflake-schema.isotopo.json"
   },
   {
     "before": [
@@ -1871,10 +1871,10 @@
       0,
       0
     ],
-    "source": "docs/assets/plates/star-schema.isotopo.json.txt"
+    "source": "docs/assets/plates/star-schema.isotopo.json"
   },
   {
-    "source": "docs/assets/plates/dispatch.isotopo.json.txt",
+    "source": "docs/assets/plates/dispatch.isotopo.json",
     "before": [
       0,
       0,
@@ -1893,7 +1893,7 @@
     ]
   },
   {
-    "source": "docs/assets/plates/direct.isotopo.json.txt",
+    "source": "docs/assets/plates/direct.isotopo.json",
     "before": [
       0,
       0,

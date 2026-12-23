@@ -4881,7 +4881,7 @@ Explore systems, visual styles and editable architecture templates.
 
 <div className="iso-print-caption">
 
-<h3><a href="/assets/plates/clickhouse.svg">ClickHouse ↗</a></h3><a href="/assets/plates/clickhouse.isotopo.json.txt" download="clickhouse.isotopo.json">Project ↓</a>
+<h3><a href="/assets/plates/clickhouse.svg">ClickHouse ↗</a></h3><a href="/assets/plates/clickhouse.isotopo.json" download="clickhouse.isotopo.json">Project ↓</a>
 
 </div>
 
@@ -4893,7 +4893,7 @@ Explore systems, visual styles and editable architecture templates.
 
 <div className="iso-print-caption">
 
-<h3><a href="/assets/plates/azure-jobs.svg">Azure · Functions ↗</a></h3><a href="/assets/plates/azure-jobs.isotopo.json.txt" download="azure-jobs.isotopo.json">Project ↓</a>
+<h3><a href="/assets/plates/azure-jobs.svg">Azure · Functions ↗</a></h3><a href="/assets/plates/azure-jobs.isotopo.json" download="azure-jobs.isotopo.json">Project ↓</a>
 
 </div>
 
@@ -4905,7 +4905,7 @@ Explore systems, visual styles and editable architecture templates.
 
 <div className="iso-print-caption">
 
-<h3><a href="/assets/plates/duckdb.svg">DuckDB ↗</a></h3><a href="/assets/plates/duckdb.isotopo.json.txt" download="duckdb.isotopo.json">Project ↓</a>
+<h3><a href="/assets/plates/duckdb.svg">DuckDB ↗</a></h3><a href="/assets/plates/duckdb.isotopo.json" download="duckdb.isotopo.json">Project ↓</a>
 
 </div>
 
@@ -4917,7 +4917,7 @@ Explore systems, visual styles and editable architecture templates.
 
 <div className="iso-print-caption">
 
-<h3><a href="/assets/plates/aws-dual-az.svg">AWS · Dual AZ ↗</a></h3><a href="/assets/plates/aws-dual-az.isotopo.json.txt" download="aws-dual-az.isotopo.json">Project ↓</a>
+<h3><a href="/assets/plates/aws-dual-az.svg">AWS · Dual AZ ↗</a></h3><a href="/assets/plates/aws-dual-az.isotopo.json" download="aws-dual-az.isotopo.json">Project ↓</a>
 
 </div>
 
@@ -4929,7 +4929,7 @@ Explore systems, visual styles and editable architecture templates.
 
 <div className="iso-print-caption">
 
-<h3><a href="/assets/plates/databricks.svg">Databricks ↗</a></h3><a href="/assets/plates/databricks.isotopo.json.txt" download="databricks.isotopo.json">Project ↓</a>
+<h3><a href="/assets/plates/databricks.svg">Databricks ↗</a></h3><a href="/assets/plates/databricks.isotopo.json" download="databricks.isotopo.json">Project ↓</a>
 
 </div>
 
@@ -4941,7 +4941,7 @@ Explore systems, visual styles and editable architecture templates.
 
 <div className="iso-print-caption">
 
-<h3><a href="/assets/plates/snowflake.svg">Snowflake ↗</a></h3><a href="/assets/plates/snowflake.isotopo.json.txt" download="snowflake.isotopo.json">Project ↓</a>
+<h3><a href="/assets/plates/snowflake.svg">Snowflake ↗</a></h3><a href="/assets/plates/snowflake.isotopo.json" download="snowflake.isotopo.json">Project ↓</a>
 
 </div>
 
@@ -4953,7 +4953,7 @@ Explore systems, visual styles and editable architecture templates.
 
 <div className="iso-print-caption">
 
-<h3><a href="/assets/plates/langchain.svg">LangChain · Agent application ↗</a></h3><a href="/assets/plates/langchain.isotopo.json.txt" download="langchain.isotopo.json">Project ↓</a>
+<h3><a href="/assets/plates/langchain.svg">LangChain · Agent application ↗</a></h3><a href="/assets/plates/langchain.isotopo.json" download="langchain.isotopo.json">Project ↓</a>
 
 </div>
 
@@ -4965,7 +4965,7 @@ Explore systems, visual styles and editable architecture templates.
 
 <div className="iso-print-caption">
 
-<h3><a href="/assets/plates/gcp-sensors.svg">Google Cloud · Telemetry ↗</a></h3><a href="/assets/plates/gcp-sensors.isotopo.json.txt" download="gcp-sensors.isotopo.json">Project ↓</a>
+<h3><a href="/assets/plates/gcp-sensors.svg">Google Cloud · Telemetry ↗</a></h3><a href="/assets/plates/gcp-sensors.isotopo.json" download="gcp-sensors.isotopo.json">Project ↓</a>
 
 </div>
 
@@ -4977,7 +4977,7 @@ Explore systems, visual styles and editable architecture templates.
 
 <div className="iso-print-caption">
 
-<h3><a href="/assets/plates/kubernetes-request.svg">Kubernetes · Service ↗</a></h3><a href="/assets/plates/kubernetes-request.isotopo.json.txt" download="kubernetes-request.isotopo.json">Project ↓</a>
+<h3><a href="/assets/plates/kubernetes-request.svg">Kubernetes · Service ↗</a></h3><a href="/assets/plates/kubernetes-request.isotopo.json" download="kubernetes-request.isotopo.json">Project ↓</a>
 
 </div>
 
@@ -4989,7 +4989,7 @@ Explore systems, visual styles and editable architecture templates.
 
 <div className="iso-print-caption">
 
-<h3><a href="/assets/plates/lakehouse.svg">Lakehouse agent ↗</a></h3><a href="/assets/plates/lakehouse.isotopo.json.txt" download="lakehouse.isotopo.json">Project ↓</a>
+<h3><a href="/assets/plates/lakehouse.svg">Lakehouse agent ↗</a></h3><a href="/assets/plates/lakehouse.isotopo.json" download="lakehouse.isotopo.json">Project ↓</a>
 
 </div>
 
@@ -5001,7 +5001,7 @@ Explore systems, visual styles and editable architecture templates.
 
 <div className="iso-print-caption">
 
-<h3><a href="/assets/plates/duckdb-local.svg">DuckDB · Local files ↗</a></h3><a href="/assets/plates/duckdb-local.isotopo.json.txt" download="duckdb-local.isotopo.json">Project ↓</a>
+<h3><a href="/assets/plates/duckdb-local.svg">DuckDB · Local files ↗</a></h3><a href="/assets/plates/duckdb-local.isotopo.json" download="duckdb-local.isotopo.json">Project ↓</a>
 
 </div>
 
@@ -5013,7 +5013,7 @@ Explore systems, visual styles and editable architecture templates.
 
 <div className="iso-print-caption">
 
-<h3><a href="/assets/plates/aws-events.svg">AWS · Dead letters ↗</a></h3><a href="/assets/plates/aws-events.isotopo.json.txt" download="aws-events.isotopo.json">Project ↓</a>
+<h3><a href="/assets/plates/aws-events.svg">AWS · Dead letters ↗</a></h3><a href="/assets/plates/aws-events.isotopo.json" download="aws-events.isotopo.json">Project ↓</a>
 
 </div>
 
@@ -5025,7 +5025,7 @@ Explore systems, visual styles and editable architecture templates.
 
 <div className="iso-print-caption">
 
-<h3><a href="/assets/plates/aws-ingress.svg">AWS · Ingress ↗</a></h3><a href="/assets/plates/aws-ingress.isotopo.json.txt" download="aws-ingress.isotopo.json">Project ↓</a>
+<h3><a href="/assets/plates/aws-ingress.svg">AWS · Ingress ↗</a></h3><a href="/assets/plates/aws-ingress.isotopo.json" download="aws-ingress.isotopo.json">Project ↓</a>
 
 </div>
 
@@ -5037,7 +5037,7 @@ Explore systems, visual styles and editable architecture templates.
 
 <div className="iso-print-caption">
 
-<h3><a href="/assets/plates/aws-confluence.svg">AWS · Confluence ↗</a></h3><a href="/assets/plates/aws-confluence.isotopo.json.txt" download="aws-confluence.isotopo.json">Project ↓</a>
+<h3><a href="/assets/plates/aws-confluence.svg">AWS · Confluence ↗</a></h3><a href="/assets/plates/aws-confluence.isotopo.json" download="aws-confluence.isotopo.json">Project ↓</a>
 
 </div>
 
@@ -5049,7 +5049,7 @@ Explore systems, visual styles and editable architecture templates.
 
 <div className="iso-print-caption">
 
-<h3><a href="/assets/plates/aws-accounts.svg">AWS · Central logging ↗</a></h3><a href="/assets/plates/aws-accounts.isotopo.json.txt" download="aws-accounts.isotopo.json">Project ↓</a>
+<h3><a href="/assets/plates/aws-accounts.svg">AWS · Central logging ↗</a></h3><a href="/assets/plates/aws-accounts.isotopo.json" download="aws-accounts.isotopo.json">Project ↓</a>
 
 </div>
 
@@ -5061,7 +5061,7 @@ Explore systems, visual styles and editable architecture templates.
 
 <div className="iso-print-caption">
 
-<h3><a href="/assets/plates/aws-failure-domains.svg">AWS · Checkout ↗</a></h3><a href="/assets/plates/aws-failure-domains.isotopo.json.txt" download="aws-failure-domains.isotopo.json">Project ↓</a>
+<h3><a href="/assets/plates/aws-failure-domains.svg">AWS · Checkout ↗</a></h3><a href="/assets/plates/aws-failure-domains.isotopo.json" download="aws-failure-domains.isotopo.json">Project ↓</a>
 
 </div>
 
@@ -5073,7 +5073,7 @@ Explore systems, visual styles and editable architecture templates.
 
 <div className="iso-print-caption">
 
-<h3><a href="/assets/plates/azure-web.svg">Azure · App Service ↗</a></h3><a href="/assets/plates/azure-web.isotopo.json.txt" download="azure-web.isotopo.json">Project ↓</a>
+<h3><a href="/assets/plates/azure-web.svg">Azure · App Service ↗</a></h3><a href="/assets/plates/azure-web.isotopo.json" download="azure-web.isotopo.json">Project ↓</a>
 
 </div>
 
@@ -5085,7 +5085,7 @@ Explore systems, visual styles and editable architecture templates.
 
 <div className="iso-print-caption">
 
-<h3><a href="/assets/plates/azure-recovery.svg">Azure · Warm standby ↗</a></h3><a href="/assets/plates/azure-recovery.isotopo.json.txt" download="azure-recovery.isotopo.json">Project ↓</a>
+<h3><a href="/assets/plates/azure-recovery.svg">Azure · Warm standby ↗</a></h3><a href="/assets/plates/azure-recovery.isotopo.json" download="azure-recovery.isotopo.json">Project ↓</a>
 
 </div>
 
@@ -5097,7 +5097,7 @@ Explore systems, visual styles and editable architecture templates.
 
 <div className="iso-print-caption">
 
-<h3><a href="/assets/plates/azure-private-deployment.svg">Azure · Deployment ↗</a></h3><a href="/assets/plates/azure-private-deployment.isotopo.json.txt" download="azure-private-deployment.isotopo.json">Project ↓</a>
+<h3><a href="/assets/plates/azure-private-deployment.svg">Azure · Deployment ↗</a></h3><a href="/assets/plates/azure-private-deployment.isotopo.json" download="azure-private-deployment.isotopo.json">Project ↓</a>
 
 </div>
 
@@ -5109,7 +5109,7 @@ Explore systems, visual styles and editable architecture templates.
 
 <div className="iso-print-caption">
 
-<h3><a href="/assets/plates/azure-private-runtime.svg">Azure · Private access ↗</a></h3><a href="/assets/plates/azure-private-runtime.isotopo.json.txt" download="azure-private-runtime.isotopo.json">Project ↓</a>
+<h3><a href="/assets/plates/azure-private-runtime.svg">Azure · Private access ↗</a></h3><a href="/assets/plates/azure-private-runtime.isotopo.json" download="azure-private-runtime.isotopo.json">Project ↓</a>
 
 </div>
 
@@ -5121,7 +5121,7 @@ Explore systems, visual styles and editable architecture templates.
 
 <div className="iso-print-caption">
 
-<h3><a href="/assets/plates/azure-reads.svg">Azure · Read paths ↗</a></h3><a href="/assets/plates/azure-reads.isotopo.json.txt" download="azure-reads.isotopo.json">Project ↓</a>
+<h3><a href="/assets/plates/azure-reads.svg">Azure · Read paths ↗</a></h3><a href="/assets/plates/azure-reads.isotopo.json" download="azure-reads.isotopo.json">Project ↓</a>
 
 </div>
 
@@ -5133,7 +5133,7 @@ Explore systems, visual styles and editable architecture templates.
 
 <div className="iso-print-caption">
 
-<h3><a href="/assets/plates/azure-front-door.svg">Azure · Front Door ↗</a></h3><a href="/assets/plates/azure-front-door.isotopo.json.txt" download="azure-front-door.isotopo.json">Project ↓</a>
+<h3><a href="/assets/plates/azure-front-door.svg">Azure · Front Door ↗</a></h3><a href="/assets/plates/azure-front-door.isotopo.json" download="azure-front-door.isotopo.json">Project ↓</a>
 
 </div>
 
@@ -5145,7 +5145,7 @@ Explore systems, visual styles and editable architecture templates.
 
 <div className="iso-print-caption">
 
-<h3><a href="/assets/plates/azure-hub.svg">Azure · Hub and spoke ↗</a></h3><a href="/assets/plates/azure-hub.isotopo.json.txt" download="azure-hub.isotopo.json">Project ↓</a>
+<h3><a href="/assets/plates/azure-hub.svg">Azure · Hub and spoke ↗</a></h3><a href="/assets/plates/azure-hub.isotopo.json" download="azure-hub.isotopo.json">Project ↓</a>
 
 </div>
 
@@ -5157,7 +5157,7 @@ Explore systems, visual styles and editable architecture templates.
 
 <div className="iso-print-caption">
 
-<h3><a href="/assets/plates/hybrid-tunnel.svg">Azure · Hybrid DNS ↗</a></h3><a href="/assets/plates/hybrid-tunnel.isotopo.json.txt" download="hybrid-tunnel.isotopo.json">Project ↓</a>
+<h3><a href="/assets/plates/hybrid-tunnel.svg">Azure · Hybrid DNS ↗</a></h3><a href="/assets/plates/hybrid-tunnel.isotopo.json" download="hybrid-tunnel.isotopo.json">Project ↓</a>
 
 </div>
 
@@ -5169,7 +5169,7 @@ Explore systems, visual styles and editable architecture templates.
 
 <div className="iso-print-caption">
 
-<h3><a href="/assets/plates/gcp-pipeline.svg">Google Cloud · Streaming ↗</a></h3><a href="/assets/plates/gcp-pipeline.isotopo.json.txt" download="gcp-pipeline.isotopo.json">Project ↓</a>
+<h3><a href="/assets/plates/gcp-pipeline.svg">Google Cloud · Streaming ↗</a></h3><a href="/assets/plates/gcp-pipeline.isotopo.json" download="gcp-pipeline.isotopo.json">Project ↓</a>
 
 </div>
 
@@ -5181,7 +5181,7 @@ Explore systems, visual styles and editable architecture templates.
 
 <div className="iso-print-caption">
 
-<h3><a href="/assets/plates/gcp-container.svg">Google Cloud · GKE ↗</a></h3><a href="/assets/plates/gcp-container.isotopo.json.txt" download="gcp-container.isotopo.json">Project ↓</a>
+<h3><a href="/assets/plates/gcp-container.svg">Google Cloud · GKE ↗</a></h3><a href="/assets/plates/gcp-container.isotopo.json" download="gcp-container.isotopo.json">Project ↓</a>
 
 </div>
 
@@ -5193,7 +5193,7 @@ Explore systems, visual styles and editable architecture templates.
 
 <div className="iso-print-caption">
 
-<h3><a href="/assets/plates/gcp-regions.svg">Google Cloud · Regional APIs ↗</a></h3><a href="/assets/plates/gcp-regions.isotopo.json.txt" download="gcp-regions.isotopo.json">Project ↓</a>
+<h3><a href="/assets/plates/gcp-regions.svg">Google Cloud · Regional APIs ↗</a></h3><a href="/assets/plates/gcp-regions.isotopo.json" download="gcp-regions.isotopo.json">Project ↓</a>
 
 </div>
 
@@ -5205,7 +5205,7 @@ Explore systems, visual styles and editable architecture templates.
 
 <div className="iso-print-caption">
 
-<h3><a href="/assets/plates/data-pipeline.svg">Data Pipeline ↗</a></h3><a href="/assets/plates/data-pipeline.isotopo.json.txt" download="data-pipeline.isotopo.json">Project ↓</a>
+<h3><a href="/assets/plates/data-pipeline.svg">Data Pipeline ↗</a></h3><a href="/assets/plates/data-pipeline.isotopo.json" download="data-pipeline.isotopo.json">Project ↓</a>
 
 </div>
 
@@ -5217,7 +5217,7 @@ Explore systems, visual styles and editable architecture templates.
 
 <div className="iso-print-caption">
 
-<h3><a href="/assets/plates/star-schema.svg">Star Schema ↗</a></h3><a href="/assets/plates/star-schema.isotopo.json.txt" download="star-schema.isotopo.json">Project ↓</a>
+<h3><a href="/assets/plates/star-schema.svg">Star Schema ↗</a></h3><a href="/assets/plates/star-schema.isotopo.json" download="star-schema.isotopo.json">Project ↓</a>
 
 </div>
 
@@ -5229,7 +5229,7 @@ Explore systems, visual styles and editable architecture templates.
 
 <div className="iso-print-caption">
 
-<h3><a href="/assets/plates/snowflake-schema.svg">Snowflake Schema ↗</a></h3><a href="/assets/plates/snowflake-schema.isotopo.json.txt" download="snowflake-schema.isotopo.json">Project ↓</a>
+<h3><a href="/assets/plates/snowflake-schema.svg">Snowflake Schema ↗</a></h3><a href="/assets/plates/snowflake-schema.isotopo.json" download="snowflake-schema.isotopo.json">Project ↓</a>
 
 </div>
 
@@ -5241,7 +5241,7 @@ Explore systems, visual styles and editable architecture templates.
 
 <div className="iso-print-caption">
 
-<h3><a href="/assets/plates/kubernetes-ownership.svg">Kubernetes · Ownership ↗</a></h3><a href="/assets/plates/kubernetes-ownership.isotopo.json.txt" download="kubernetes-ownership.isotopo.json">Project ↓</a>
+<h3><a href="/assets/plates/kubernetes-ownership.svg">Kubernetes · Ownership ↗</a></h3><a href="/assets/plates/kubernetes-ownership.isotopo.json" download="kubernetes-ownership.isotopo.json">Project ↓</a>
 
 </div>
 
@@ -5253,7 +5253,7 @@ Explore systems, visual styles and editable architecture templates.
 
 <div className="iso-print-caption">
 
-<h3><a href="/assets/plates/rag.svg">Retrieval augmented generation ↗</a></h3><a href="/assets/plates/rag.isotopo.json.txt" download="rag.isotopo.json">Project ↓</a>
+<h3><a href="/assets/plates/rag.svg">Retrieval augmented generation ↗</a></h3><a href="/assets/plates/rag.isotopo.json" download="rag.isotopo.json">Project ↓</a>
 
 </div>
 
@@ -5265,7 +5265,7 @@ Explore systems, visual styles and editable architecture templates.
 
 <div className="iso-print-caption">
 
-<h3><a href="/assets/plates/report-generation.svg">Background jobs ↗</a></h3><a href="/assets/plates/report-generation.isotopo.json.txt" download="report-generation.isotopo.json">Project ↓</a>
+<h3><a href="/assets/plates/report-generation.svg">Background jobs ↗</a></h3><a href="/assets/plates/report-generation.isotopo.json" download="report-generation.isotopo.json">Project ↓</a>
 
 </div>
 
@@ -5277,7 +5277,7 @@ Explore systems, visual styles and editable architecture templates.
 
 <div className="iso-print-caption">
 
-<h3><a href="/assets/plates/home-lab.svg">Home lab ↗</a></h3><a href="/assets/plates/home-lab.isotopo.json.txt" download="home-lab.isotopo.json">Project ↓</a>
+<h3><a href="/assets/plates/home-lab.svg">Home lab ↗</a></h3><a href="/assets/plates/home-lab.isotopo.json" download="home-lab.isotopo.json">Project ↓</a>
 
 </div>
 
@@ -5289,7 +5289,7 @@ Explore systems, visual styles and editable architecture templates.
 
 <div className="iso-print-caption">
 
-<h3><a href="/assets/plates/service-with-cache.svg">Cache lookup ↗</a></h3><a href="/assets/plates/service-with-cache.isotopo.json.txt" download="service-with-cache.isotopo.json">Project ↓</a>
+<h3><a href="/assets/plates/service-with-cache.svg">Cache lookup ↗</a></h3><a href="/assets/plates/service-with-cache.isotopo.json" download="service-with-cache.isotopo.json">Project ↓</a>
 
 </div>
 
@@ -10061,7 +10061,7 @@ Draw and edit isometric architecture diagrams with your coding agent. Review the
     </section>
     <section className="iso-system-hero" aria-label="Architecture examples">
       <a className="iso-system-art" href="/assets/plates/dispatch.svg" style={{ background: "#f8f7f1" }} aria-label="Enlarge background jobs"><img src="/assets/plates/dispatch.svg" alt="The API dispatches jobs through a queue to a worker." width="1265" height="1066" fetchPriority="high" /></a>
-      <div className="iso-system-bar"><strong>Background jobs</strong><a className="iso-carousel-edit" href="/assets/plates/dispatch.isotopo.json.txt" download="dispatch.isotopo.json">Download project ↓</a></div>
+      <div className="iso-system-bar"><strong>Background jobs</strong><a className="iso-carousel-edit" href="/assets/plates/dispatch.isotopo.json" download="dispatch.isotopo.json">Download project ↓</a></div>
     </section>
     <a className="iso-view-all" href="/gallery">Explore 35 diagrams ↗</a>
   </div>
@@ -10115,59 +10115,59 @@ Draw and edit isometric architecture diagrams with your coding agent. Review the
     <div className="iso-collection-grid">
       <div className="iso-work" data-work="clickhouse">
         <a className="iso-work-art" href="/assets/plates/clickhouse.svg" style={{ background: "#131313" }} aria-label="Enlarge ClickHouse"><img src="/assets/plates/clickhouse.svg" alt="ClickHouse ingestion and query paths" width="2778" height="1874" loading="lazy" /></a>
-        <div className="iso-work-copy"><h3><a href="/assets/plates/clickhouse.svg">ClickHouse ↗</a></h3><p>Stream ingestion and analytics</p><div className="iso-work-actions"><a href="/assets/plates/clickhouse.isotopo.json.txt" download="clickhouse.isotopo.json">Download project ↓</a></div></div>
+        <div className="iso-work-copy"><h3><a href="/assets/plates/clickhouse.svg">ClickHouse ↗</a></h3><p>Stream ingestion and analytics</p><div className="iso-work-actions"><a href="/assets/plates/clickhouse.isotopo.json" download="clickhouse.isotopo.json">Download project ↓</a></div></div>
       </div>
       <div className="iso-work" data-work="duckdb">
         <a className="iso-work-art" href="/assets/plates/duckdb.svg" style={{ background: "#fafafa" }} aria-label="Enlarge DuckDB"><img src="/assets/plates/duckdb.svg" alt="Query data from different sources in DuckDB." width="3565" height="2014" loading="lazy" /></a>
-        <div className="iso-work-copy"><h3><a href="/assets/plates/duckdb.svg">DuckDB <span aria-hidden="true">↗</span></a></h3><p>Query data from different sources in DuckDB.</p><div className="iso-work-actions"><a href="/assets/plates/duckdb.isotopo.json.txt" download="duckdb.isotopo.json">Download project ↓</a></div></div>
+        <div className="iso-work-copy"><h3><a href="/assets/plates/duckdb.svg">DuckDB <span aria-hidden="true">↗</span></a></h3><p>Query data from different sources in DuckDB.</p><div className="iso-work-actions"><a href="/assets/plates/duckdb.isotopo.json" download="duckdb.isotopo.json">Download project ↓</a></div></div>
       </div>
       <div className="iso-work" data-work="azure-jobs">
         <a className="iso-work-art" href="/assets/plates/azure-jobs.svg" style={{ background: "#081528" }} aria-label="Enlarge Azure"><img src="/assets/plates/azure-jobs.svg" alt="Azure Functions and queue storage" width="1392" height="1227" loading="lazy" /></a>
-        <div className="iso-work-copy"><h3><a href="/assets/plates/azure-jobs.svg">Azure <span aria-hidden="true">↗</span></a></h3><p>Azure Functions and queue storage</p><div className="iso-work-actions"><a href="/assets/plates/azure-jobs.isotopo.json.txt" download="azure-jobs.isotopo.json">Download project ↓</a></div></div>
+        <div className="iso-work-copy"><h3><a href="/assets/plates/azure-jobs.svg">Azure <span aria-hidden="true">↗</span></a></h3><p>Azure Functions and queue storage</p><div className="iso-work-actions"><a href="/assets/plates/azure-jobs.isotopo.json" download="azure-jobs.isotopo.json">Download project ↓</a></div></div>
       </div>
       <div className="iso-work" data-work="databricks">
         <a className="iso-work-art" href="/assets/plates/databricks.svg" style={{ background: "#0b2026" }} aria-label="Enlarge Databricks"><img src="/assets/plates/databricks.svg" alt="From Delta tables to model serving" width="2159" height="1494" loading="lazy" /></a>
-        <div className="iso-work-copy"><h3><a href="/assets/plates/databricks.svg">Databricks <span aria-hidden="true">↗</span></a></h3><p>From Delta tables to model serving</p><div className="iso-work-actions"><a href="/assets/plates/databricks.isotopo.json.txt" download="databricks.isotopo.json">Download project ↓</a></div></div>
+        <div className="iso-work-copy"><h3><a href="/assets/plates/databricks.svg">Databricks <span aria-hidden="true">↗</span></a></h3><p>From Delta tables to model serving</p><div className="iso-work-actions"><a href="/assets/plates/databricks.isotopo.json" download="databricks.isotopo.json">Download project ↓</a></div></div>
       </div>
       <div className="iso-work" data-work="langchain">
         <a className="iso-work-art" href="/assets/plates/langchain.svg" style={{ background: "#040a14" }} aria-label="Enlarge LangChain"><img src="/assets/plates/langchain.svg" alt="An agent with memory, retrieval and tools" width="3767" height="1933" loading="lazy" /></a>
-        <div className="iso-work-copy"><h3><a href="/assets/plates/langchain.svg">LangChain <span aria-hidden="true">↗</span></a></h3><p>An agent with memory, retrieval and tools</p><div className="iso-work-actions"><a href="/assets/plates/langchain.isotopo.json.txt" download="langchain.isotopo.json">Download project ↓</a></div></div>
+        <div className="iso-work-copy"><h3><a href="/assets/plates/langchain.svg">LangChain <span aria-hidden="true">↗</span></a></h3><p>An agent with memory, retrieval and tools</p><div className="iso-work-actions"><a href="/assets/plates/langchain.isotopo.json" download="langchain.isotopo.json">Download project ↓</a></div></div>
       </div>
       <div className="iso-work" data-work="aws-dual-az">
         <a className="iso-work-art" href="/assets/plates/aws-dual-az.svg" style={{ background: "#f8f8f7" }} aria-label="Enlarge AWS"><img src="/assets/plates/aws-dual-az.svg" alt="A web application across two availability zones" width="1890" height="1237" loading="lazy" /></a>
-        <div className="iso-work-copy"><h3><a href="/assets/plates/aws-dual-az.svg">AWS <span aria-hidden="true">↗</span></a></h3><p>A web application across two availability zones</p><div className="iso-work-actions"><a href="/assets/plates/aws-dual-az.isotopo.json.txt" download="aws-dual-az.isotopo.json">Download project ↓</a></div></div>
+        <div className="iso-work-copy"><h3><a href="/assets/plates/aws-dual-az.svg">AWS <span aria-hidden="true">↗</span></a></h3><p>A web application across two availability zones</p><div className="iso-work-actions"><a href="/assets/plates/aws-dual-az.isotopo.json" download="aws-dual-az.isotopo.json">Download project ↓</a></div></div>
       </div>
       <div className="iso-work" data-work="snowflake">
         <a className="iso-work-art" href="/assets/plates/snowflake.svg" style={{ background: "#f2faff" }} aria-label="Enlarge Snowflake"><img src="/assets/plates/snowflake.svg" alt="Share approved views with BI tools and an agent." width="1886" height="1236" loading="lazy" /></a>
-        <div className="iso-work-copy"><h3><a href="/assets/plates/snowflake.svg">Snowflake <span aria-hidden="true">↗</span></a></h3><p>Share approved views with BI tools and an agent.</p><div className="iso-work-actions"><a href="/assets/plates/snowflake.isotopo.json.txt" download="snowflake.isotopo.json">Download project ↓</a></div></div>
+        <div className="iso-work-copy"><h3><a href="/assets/plates/snowflake.svg">Snowflake <span aria-hidden="true">↗</span></a></h3><p>Share approved views with BI tools and an agent.</p><div className="iso-work-actions"><a href="/assets/plates/snowflake.isotopo.json" download="snowflake.isotopo.json">Download project ↓</a></div></div>
       </div>
       <div className="iso-work" data-work="gcp-sensors">
         <a className="iso-work-art" href="/assets/plates/gcp-sensors.svg" style={{ background: "#ffffff" }} aria-label="Enlarge Google Cloud"><img src="/assets/plates/gcp-sensors.svg" alt="Telemetry from sensors to BigQuery" width="2355" height="1641" loading="lazy" /></a>
-        <div className="iso-work-copy"><h3><a href="/assets/plates/gcp-sensors.svg">Google Cloud <span aria-hidden="true">↗</span></a></h3><p>Telemetry from sensors to BigQuery</p><div className="iso-work-actions"><a href="/assets/plates/gcp-sensors.isotopo.json.txt" download="gcp-sensors.isotopo.json">Download project ↓</a></div></div>
+        <div className="iso-work-copy"><h3><a href="/assets/plates/gcp-sensors.svg">Google Cloud <span aria-hidden="true">↗</span></a></h3><p>Telemetry from sensors to BigQuery</p><div className="iso-work-actions"><a href="/assets/plates/gcp-sensors.isotopo.json" download="gcp-sensors.isotopo.json">Download project ↓</a></div></div>
       </div>
       <div className="iso-work" data-work="kubernetes-request">
         <a className="iso-work-art" href="/assets/plates/kubernetes-request.svg" style={{ background: "#f7fbff" }} aria-label="Enlarge Kubernetes"><img src="/assets/plates/kubernetes-request.svg" alt="Trace a request through a Service to its Pods." width="1401" height="935" loading="lazy" /></a>
-        <div className="iso-work-copy"><h3><a href="/assets/plates/kubernetes-request.svg">Kubernetes <span aria-hidden="true">↗</span></a></h3><p>Trace a request through a Service to its Pods.</p><div className="iso-work-actions"><a href="/assets/plates/kubernetes-request.isotopo.json.txt" download="kubernetes-request.isotopo.json">Download project ↓</a></div></div>
+        <div className="iso-work-copy"><h3><a href="/assets/plates/kubernetes-request.svg">Kubernetes <span aria-hidden="true">↗</span></a></h3><p>Trace a request through a Service to its Pods.</p><div className="iso-work-actions"><a href="/assets/plates/kubernetes-request.isotopo.json" download="kubernetes-request.isotopo.json">Download project ↓</a></div></div>
       </div>
       <div className="iso-work" data-work="rag">
         <a className="iso-work-art" href="/assets/plates/rag.svg" style={{ background: "#0b1325" }} aria-label="Enlarge Retrieval augmented generation"><img src="/assets/plates/rag.svg" alt="Connect document indexing to retrieval." width="2529" height="1125" loading="lazy" /></a>
-        <div className="iso-work-copy"><h3><a href="/assets/plates/rag.svg">Retrieval augmented generation <span aria-hidden="true">↗</span></a></h3><p>Connect document indexing to retrieval.</p><div className="iso-work-actions"><a href="/assets/plates/rag.isotopo.json.txt" download="rag.isotopo.json">Download project ↓</a></div></div>
+        <div className="iso-work-copy"><h3><a href="/assets/plates/rag.svg">Retrieval augmented generation <span aria-hidden="true">↗</span></a></h3><p>Connect document indexing to retrieval.</p><div className="iso-work-actions"><a href="/assets/plates/rag.isotopo.json" download="rag.isotopo.json">Download project ↓</a></div></div>
       </div>
       <div className="iso-work" data-work="data-pipeline">
         <a className="iso-work-art" href="/assets/plates/data-pipeline.svg" style={{ background: "#192420" }} aria-label="Enlarge Data Pipeline"><img src="/assets/plates/data-pipeline.svg" alt="Keep rejected orders out of reports." width="2776" height="1350" loading="lazy" /></a>
-        <div className="iso-work-copy"><h3><a href="/assets/plates/data-pipeline.svg">Data Pipeline <span aria-hidden="true">↗</span></a></h3><p>Keep rejected orders out of reports.</p><div className="iso-work-actions"><a href="/assets/plates/data-pipeline.isotopo.json.txt" download="data-pipeline.isotopo.json">Download project ↓</a></div></div>
+        <div className="iso-work-copy"><h3><a href="/assets/plates/data-pipeline.svg">Data Pipeline <span aria-hidden="true">↗</span></a></h3><p>Keep rejected orders out of reports.</p><div className="iso-work-actions"><a href="/assets/plates/data-pipeline.isotopo.json" download="data-pipeline.isotopo.json">Download project ↓</a></div></div>
       </div>
       <div className="iso-work" data-work="report-generation">
         <a className="iso-work-art" href="/assets/plates/report-generation.svg" style={{ background: "#fff5dc" }} aria-label="Enlarge Background jobs"><img src="/assets/plates/report-generation.svg" alt="Publish the PDF before updating job status." width="1857" height="1220" loading="lazy" /></a>
-        <div className="iso-work-copy"><h3><a href="/assets/plates/report-generation.svg">Background jobs <span aria-hidden="true">↗</span></a></h3><p>Publish the PDF before updating job status.</p><div className="iso-work-actions"><a href="/assets/plates/report-generation.isotopo.json.txt" download="report-generation.isotopo.json">Download project ↓</a></div></div>
+        <div className="iso-work-copy"><h3><a href="/assets/plates/report-generation.svg">Background jobs <span aria-hidden="true">↗</span></a></h3><p>Publish the PDF before updating job status.</p><div className="iso-work-actions"><a href="/assets/plates/report-generation.isotopo.json" download="report-generation.isotopo.json">Download project ↓</a></div></div>
       </div>
       <div className="iso-work" data-work="star-schema">
         <a className="iso-work-art" href="/assets/plates/star-schema.svg" style={{ background: "#fff9ea" }} aria-label="Enlarge Star Schema"><img src="/assets/plates/star-schema.svg" alt="Link sales to customers, products, stores and dates." width="1697" height="1085" loading="lazy" /></a>
-        <div className="iso-work-copy"><h3><a href="/assets/plates/star-schema.svg">Star Schema <span aria-hidden="true">↗</span></a></h3><p>Link sales to customers, products, stores and dates.</p><div className="iso-work-actions"><a href="/assets/plates/star-schema.isotopo.json.txt" download="star-schema.isotopo.json">Download project ↓</a></div></div>
+        <div className="iso-work-copy"><h3><a href="/assets/plates/star-schema.svg">Star Schema <span aria-hidden="true">↗</span></a></h3><p>Link sales to customers, products, stores and dates.</p><div className="iso-work-actions"><a href="/assets/plates/star-schema.isotopo.json" download="star-schema.isotopo.json">Download project ↓</a></div></div>
       </div>
       <div className="iso-work" data-work="snowflake-schema">
         <a className="iso-work-art" href="/assets/plates/snowflake-schema.svg" style={{ background: "#fff9ea" }} aria-label="Enlarge Snowflake Schema"><img src="/assets/plates/snowflake-schema.svg" alt="Trace a sale from a store to its region." width="2260" height="1764" loading="lazy" /></a>
-        <div className="iso-work-copy"><h3><a href="/assets/plates/snowflake-schema.svg">Snowflake Schema <span aria-hidden="true">↗</span></a></h3><p>Trace a sale from a store to its region.</p><div className="iso-work-actions"><a href="/assets/plates/snowflake-schema.isotopo.json.txt" download="snowflake-schema.isotopo.json">Download project ↓</a></div></div>
+        <div className="iso-work-copy"><h3><a href="/assets/plates/snowflake-schema.svg">Snowflake Schema <span aria-hidden="true">↗</span></a></h3><p>Trace a sale from a store to its region.</p><div className="iso-work-actions"><a href="/assets/plates/snowflake-schema.isotopo.json" download="snowflake-schema.isotopo.json">Download project ↓</a></div></div>
       </div>
       <div className="iso-work" id="work-posthog-event-factory" data-work="posthog-event-factory">
         <a className="iso-work-art" href="/assets/cases/posthog-event-factory.svg" style={{ background: "#eeefe9" }} aria-label="PostHog: open full-size diagram"><img src="/assets/cases/posthog-event-factory.svg" alt="PostHog: Analytics, session replay and feature flags take different paths." width="2320" height="1586" loading="lazy" /></a>
@@ -16208,7 +16208,7 @@ Source: https://iso-topology.beauty/zh
     </section>
     <section className="iso-system-hero" aria-label="架构图精选">
       <a className="iso-system-art" href="/assets/plates/dispatch.svg" style={{ background: "#f8f7f1" }} aria-label="放大后台任务架构图"><img src="/assets/plates/dispatch.svg" alt="API 通过队列将任务分发给 Worker。" width="1265" height="1066" fetchPriority="high" /></a>
-      <div className="iso-system-bar"><strong>后台任务</strong><a className="iso-carousel-edit" href="/assets/plates/dispatch.isotopo.json.txt" download="dispatch.isotopo.json">下载项目 ↓</a></div>
+      <div className="iso-system-bar"><strong>后台任务</strong><a className="iso-carousel-edit" href="/assets/plates/dispatch.isotopo.json" download="dispatch.isotopo.json">下载项目 ↓</a></div>
     </section>
     <a className="iso-view-all" href="/gallery">浏览 35 张作品 ↗</a>
   </div>
@@ -16262,59 +16262,59 @@ Source: https://iso-topology.beauty/zh
     <div className="iso-collection-grid">
       <div className="iso-work" data-work="clickhouse">
         <a className="iso-work-art" href="/assets/plates/clickhouse.svg" style={{ background: "#131313" }} aria-label="放大 ClickHouse"><img src="/assets/plates/clickhouse.svg" alt="ClickHouse 数据写入与查询路径" width="2778" height="1874" loading="lazy" /></a>
-        <div className="iso-work-copy"><h3><a href="/assets/plates/clickhouse.svg">ClickHouse ↗</a></h3><p>流式摄入与分析</p><div className="iso-work-actions"><a href="/assets/plates/clickhouse.isotopo.json.txt" download="clickhouse.isotopo.json">下载项目 ↓</a></div></div>
+        <div className="iso-work-copy"><h3><a href="/assets/plates/clickhouse.svg">ClickHouse ↗</a></h3><p>流式摄入与分析</p><div className="iso-work-actions"><a href="/assets/plates/clickhouse.isotopo.json" download="clickhouse.isotopo.json">下载项目 ↓</a></div></div>
       </div>
       <div className="iso-work" data-work="duckdb">
         <a className="iso-work-art" href="/assets/plates/duckdb.svg" style={{ background: "#fafafa" }} aria-label="放大 DuckDB"><img src="/assets/plates/duckdb.svg" alt="用 DuckDB 查询多个数据源。" width="3565" height="2014" loading="lazy" /></a>
-        <div className="iso-work-copy"><h3><a href="/assets/plates/duckdb.svg">DuckDB <span aria-hidden="true">↗</span></a></h3><p>用 DuckDB 查询多个数据源。</p><div className="iso-work-actions"><a href="/assets/plates/duckdb.isotopo.json.txt" download="duckdb.isotopo.json">下载项目 ↓</a></div></div>
+        <div className="iso-work-copy"><h3><a href="/assets/plates/duckdb.svg">DuckDB <span aria-hidden="true">↗</span></a></h3><p>用 DuckDB 查询多个数据源。</p><div className="iso-work-actions"><a href="/assets/plates/duckdb.isotopo.json" download="duckdb.isotopo.json">下载项目 ↓</a></div></div>
       </div>
       <div className="iso-work" data-work="azure-jobs">
         <a className="iso-work-art" href="/assets/plates/azure-jobs.svg" style={{ background: "#081528" }} aria-label="放大 Azure"><img src="/assets/plates/azure-jobs.svg" alt="Azure Functions 与存储队列" width="1392" height="1227" loading="lazy" /></a>
-        <div className="iso-work-copy"><h3><a href="/assets/plates/azure-jobs.svg">Azure <span aria-hidden="true">↗</span></a></h3><p>Azure Functions 与存储队列</p><div className="iso-work-actions"><a href="/assets/plates/azure-jobs.isotopo.json.txt" download="azure-jobs.isotopo.json">下载项目 ↓</a></div></div>
+        <div className="iso-work-copy"><h3><a href="/assets/plates/azure-jobs.svg">Azure <span aria-hidden="true">↗</span></a></h3><p>Azure Functions 与存储队列</p><div className="iso-work-actions"><a href="/assets/plates/azure-jobs.isotopo.json" download="azure-jobs.isotopo.json">下载项目 ↓</a></div></div>
       </div>
       <div className="iso-work" data-work="databricks">
         <a className="iso-work-art" href="/assets/plates/databricks.svg" style={{ background: "#0b2026" }} aria-label="放大 Databricks"><img src="/assets/plates/databricks.svg" alt="从 Delta 表到模型服务" width="2159" height="1494" loading="lazy" /></a>
-        <div className="iso-work-copy"><h3><a href="/assets/plates/databricks.svg">Databricks <span aria-hidden="true">↗</span></a></h3><p>从 Delta 表到模型服务</p><div className="iso-work-actions"><a href="/assets/plates/databricks.isotopo.json.txt" download="databricks.isotopo.json">下载项目 ↓</a></div></div>
+        <div className="iso-work-copy"><h3><a href="/assets/plates/databricks.svg">Databricks <span aria-hidden="true">↗</span></a></h3><p>从 Delta 表到模型服务</p><div className="iso-work-actions"><a href="/assets/plates/databricks.isotopo.json" download="databricks.isotopo.json">下载项目 ↓</a></div></div>
       </div>
       <div className="iso-work" data-work="langchain">
         <a className="iso-work-art" href="/assets/plates/langchain.svg" style={{ background: "#040a14" }} aria-label="放大 LangChain"><img src="/assets/plates/langchain.svg" alt="带有记忆、检索和工具调用的 Agent" width="3767" height="1933" loading="lazy" /></a>
-        <div className="iso-work-copy"><h3><a href="/assets/plates/langchain.svg">LangChain <span aria-hidden="true">↗</span></a></h3><p>带有记忆、检索和工具调用的 Agent</p><div className="iso-work-actions"><a href="/assets/plates/langchain.isotopo.json.txt" download="langchain.isotopo.json">下载项目 ↓</a></div></div>
+        <div className="iso-work-copy"><h3><a href="/assets/plates/langchain.svg">LangChain <span aria-hidden="true">↗</span></a></h3><p>带有记忆、检索和工具调用的 Agent</p><div className="iso-work-actions"><a href="/assets/plates/langchain.isotopo.json" download="langchain.isotopo.json">下载项目 ↓</a></div></div>
       </div>
       <div className="iso-work" data-work="aws-dual-az">
         <a className="iso-work-art" href="/assets/plates/aws-dual-az.svg" style={{ background: "#f8f8f7" }} aria-label="放大 AWS"><img src="/assets/plates/aws-dual-az.svg" alt="跨两个可用区的 Web 应用" width="1890" height="1237" loading="lazy" /></a>
-        <div className="iso-work-copy"><h3><a href="/assets/plates/aws-dual-az.svg">AWS <span aria-hidden="true">↗</span></a></h3><p>跨两个可用区的 Web 应用</p><div className="iso-work-actions"><a href="/assets/plates/aws-dual-az.isotopo.json.txt" download="aws-dual-az.isotopo.json">下载项目 ↓</a></div></div>
+        <div className="iso-work-copy"><h3><a href="/assets/plates/aws-dual-az.svg">AWS <span aria-hidden="true">↗</span></a></h3><p>跨两个可用区的 Web 应用</p><div className="iso-work-actions"><a href="/assets/plates/aws-dual-az.isotopo.json" download="aws-dual-az.isotopo.json">下载项目 ↓</a></div></div>
       </div>
       <div className="iso-work" data-work="snowflake">
         <a className="iso-work-art" href="/assets/plates/snowflake.svg" style={{ background: "#f2faff" }} aria-label="放大 Snowflake"><img src="/assets/plates/snowflake.svg" alt="BI 工具和 Agent 访问授权视图。" width="1886" height="1236" loading="lazy" /></a>
-        <div className="iso-work-copy"><h3><a href="/assets/plates/snowflake.svg">Snowflake <span aria-hidden="true">↗</span></a></h3><p>BI 工具和 Agent 访问授权视图。</p><div className="iso-work-actions"><a href="/assets/plates/snowflake.isotopo.json.txt" download="snowflake.isotopo.json">下载项目 ↓</a></div></div>
+        <div className="iso-work-copy"><h3><a href="/assets/plates/snowflake.svg">Snowflake <span aria-hidden="true">↗</span></a></h3><p>BI 工具和 Agent 访问授权视图。</p><div className="iso-work-actions"><a href="/assets/plates/snowflake.isotopo.json" download="snowflake.isotopo.json">下载项目 ↓</a></div></div>
       </div>
       <div className="iso-work" data-work="gcp-sensors">
         <a className="iso-work-art" href="/assets/plates/gcp-sensors.svg" style={{ background: "#ffffff" }} aria-label="放大 Google Cloud"><img src="/assets/plates/gcp-sensors.svg" alt="从传感器到 BigQuery" width="2355" height="1641" loading="lazy" /></a>
-        <div className="iso-work-copy"><h3><a href="/assets/plates/gcp-sensors.svg">Google Cloud <span aria-hidden="true">↗</span></a></h3><p>从传感器到 BigQuery</p><div className="iso-work-actions"><a href="/assets/plates/gcp-sensors.isotopo.json.txt" download="gcp-sensors.isotopo.json">下载项目 ↓</a></div></div>
+        <div className="iso-work-copy"><h3><a href="/assets/plates/gcp-sensors.svg">Google Cloud <span aria-hidden="true">↗</span></a></h3><p>从传感器到 BigQuery</p><div className="iso-work-actions"><a href="/assets/plates/gcp-sensors.isotopo.json" download="gcp-sensors.isotopo.json">下载项目 ↓</a></div></div>
       </div>
       <div className="iso-work" data-work="kubernetes-request">
         <a className="iso-work-art" href="/assets/plates/kubernetes-request.svg" style={{ background: "#f7fbff" }} aria-label="放大 Kubernetes"><img src="/assets/plates/kubernetes-request.svg" alt="跟踪经 Service 转发给 Pod 的请求。" width="1401" height="935" loading="lazy" /></a>
-        <div className="iso-work-copy"><h3><a href="/assets/plates/kubernetes-request.svg">Kubernetes <span aria-hidden="true">↗</span></a></h3><p>跟踪经 Service 转发给 Pod 的请求。</p><div className="iso-work-actions"><a href="/assets/plates/kubernetes-request.isotopo.json.txt" download="kubernetes-request.isotopo.json">下载项目 ↓</a></div></div>
+        <div className="iso-work-copy"><h3><a href="/assets/plates/kubernetes-request.svg">Kubernetes <span aria-hidden="true">↗</span></a></h3><p>跟踪经 Service 转发给 Pod 的请求。</p><div className="iso-work-actions"><a href="/assets/plates/kubernetes-request.isotopo.json" download="kubernetes-request.isotopo.json">下载项目 ↓</a></div></div>
       </div>
       <div className="iso-work" data-work="rag">
         <a className="iso-work-art" href="/assets/plates/rag.svg" style={{ background: "#0b1325" }} aria-label="放大 Retrieval augmented generation"><img src="/assets/plates/rag.svg" alt="让文档处理与检索共享索引。" width="2529" height="1125" loading="lazy" /></a>
-        <div className="iso-work-copy"><h3><a href="/assets/plates/rag.svg">Retrieval augmented generation <span aria-hidden="true">↗</span></a></h3><p>让文档处理与检索共享索引。</p><div className="iso-work-actions"><a href="/assets/plates/rag.isotopo.json.txt" download="rag.isotopo.json">下载项目 ↓</a></div></div>
+        <div className="iso-work-copy"><h3><a href="/assets/plates/rag.svg">Retrieval augmented generation <span aria-hidden="true">↗</span></a></h3><p>让文档处理与检索共享索引。</p><div className="iso-work-actions"><a href="/assets/plates/rag.isotopo.json" download="rag.isotopo.json">下载项目 ↓</a></div></div>
       </div>
       <div className="iso-work" data-work="data-pipeline">
         <a className="iso-work-art" href="/assets/plates/data-pipeline.svg" style={{ background: "#192420" }} aria-label="放大 Data Pipeline"><img src="/assets/plates/data-pipeline.svg" alt="将异常订单从报表数据中分流。" width="2776" height="1350" loading="lazy" /></a>
-        <div className="iso-work-copy"><h3><a href="/assets/plates/data-pipeline.svg">Data Pipeline <span aria-hidden="true">↗</span></a></h3><p>将异常订单从报表数据中分流。</p><div className="iso-work-actions"><a href="/assets/plates/data-pipeline.isotopo.json.txt" download="data-pipeline.isotopo.json">下载项目 ↓</a></div></div>
+        <div className="iso-work-copy"><h3><a href="/assets/plates/data-pipeline.svg">Data Pipeline <span aria-hidden="true">↗</span></a></h3><p>将异常订单从报表数据中分流。</p><div className="iso-work-actions"><a href="/assets/plates/data-pipeline.isotopo.json" download="data-pipeline.isotopo.json">下载项目 ↓</a></div></div>
       </div>
       <div className="iso-work" data-work="report-generation">
         <a className="iso-work-art" href="/assets/plates/report-generation.svg" style={{ background: "#fff5dc" }} aria-label="放大 Background jobs"><img src="/assets/plates/report-generation.svg" alt="先保存 PDF，再更新任务状态。" width="1857" height="1220" loading="lazy" /></a>
-        <div className="iso-work-copy"><h3><a href="/assets/plates/report-generation.svg">Background jobs <span aria-hidden="true">↗</span></a></h3><p>先保存 PDF，再更新任务状态。</p><div className="iso-work-actions"><a href="/assets/plates/report-generation.isotopo.json.txt" download="report-generation.isotopo.json">下载项目 ↓</a></div></div>
+        <div className="iso-work-copy"><h3><a href="/assets/plates/report-generation.svg">Background jobs <span aria-hidden="true">↗</span></a></h3><p>先保存 PDF，再更新任务状态。</p><div className="iso-work-actions"><a href="/assets/plates/report-generation.isotopo.json" download="report-generation.isotopo.json">下载项目 ↓</a></div></div>
       </div>
       <div className="iso-work" data-work="star-schema">
         <a className="iso-work-art" href="/assets/plates/star-schema.svg" style={{ background: "#fff9ea" }} aria-label="放大 Star Schema"><img src="/assets/plates/star-schema.svg" alt="将销售事实表关联到四张维表。" width="1697" height="1085" loading="lazy" /></a>
-        <div className="iso-work-copy"><h3><a href="/assets/plates/star-schema.svg">Star Schema <span aria-hidden="true">↗</span></a></h3><p>将销售事实表关联到四张维表。</p><div className="iso-work-actions"><a href="/assets/plates/star-schema.isotopo.json.txt" download="star-schema.isotopo.json">下载项目 ↓</a></div></div>
+        <div className="iso-work-copy"><h3><a href="/assets/plates/star-schema.svg">Star Schema <span aria-hidden="true">↗</span></a></h3><p>将销售事实表关联到四张维表。</p><div className="iso-work-actions"><a href="/assets/plates/star-schema.isotopo.json" download="star-schema.isotopo.json">下载项目 ↓</a></div></div>
       </div>
       <div className="iso-work" data-work="snowflake-schema">
         <a className="iso-work-art" href="/assets/plates/snowflake-schema.svg" style={{ background: "#fff9ea" }} aria-label="放大 Snowflake Schema"><img src="/assets/plates/snowflake-schema.svg" alt="从门店追踪销售记录所属区域。" width="2260" height="1764" loading="lazy" /></a>
-        <div className="iso-work-copy"><h3><a href="/assets/plates/snowflake-schema.svg">Snowflake Schema <span aria-hidden="true">↗</span></a></h3><p>从门店追踪销售记录所属区域。</p><div className="iso-work-actions"><a href="/assets/plates/snowflake-schema.isotopo.json.txt" download="snowflake-schema.isotopo.json">下载项目 ↓</a></div></div>
+        <div className="iso-work-copy"><h3><a href="/assets/plates/snowflake-schema.svg">Snowflake Schema <span aria-hidden="true">↗</span></a></h3><p>从门店追踪销售记录所属区域。</p><div className="iso-work-actions"><a href="/assets/plates/snowflake-schema.isotopo.json" download="snowflake-schema.isotopo.json">下载项目 ↓</a></div></div>
       </div>
       <div className="iso-work" id="work-posthog-event-factory" data-work="posthog-event-factory">
         <a className="iso-work-art" href="/assets/cases/posthog-event-factory.svg" style={{ background: "#eeefe9" }} aria-label="PostHog：打开大图"><img src="/assets/cases/posthog-event-factory.svg" alt="PostHog: 分析事件、会话回放和功能开关，各走各的路径。" width="2320" height="1586" loading="lazy" /></a>
