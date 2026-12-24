@@ -2054,5 +2054,77 @@
       0,
       3
     ]
+  },
+  {
+    "source": "docs/assets/solutions/azure-spokes.isotopo.json",
+    "before": [
+      2,
+      0,
+      2,
+      2
+    ],
+    "max_bends": [
+      2,
+      0,
+      2,
+      2
+    ]
+  },
+  {
+    "source": "docs/assets/solutions/factory.isotopo.json",
+    "before": [
+      0,
+      1,
+      1,
+      0,
+      1,
+      1
+    ],
+    "max_bends": [
+      0,
+      1,
+      1,
+      0,
+      1,
+      1
+    ]
+  },
+  {
+    "source": "docs/assets/solutions/checkout.isotopo.json",
+    "before": [
+      0,
+      0,
+      0,
+      0,
+      2,
+      2
+    ],
+    "max_bends": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "source": "docs/assets/solutions/fabric.isotopo.json",
+    "before": [
+      0,
+      0,
+      0,
+      0,
+      2,
+      2
+    ],
+    "max_bends": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
   }
 ]

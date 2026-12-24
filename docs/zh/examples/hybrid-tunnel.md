@@ -40,3 +40,5 @@ isotopo review hybrid-tunnel.isotopo.json missing-forwarder.isotopo.json --json
 [draw.io 的网络基础设施教程](https://www.drawio.com/docs/diagram-types/network-diagrams/)讨论了物理和逻辑视图。这个版本用两块等距底板区分站点，用线型区分查询和应用访问。
 
 [English](/examples/hybrid-tunnel) · [安装 iso-topology](/zh/getting-started/01-install) · [Gallery](/gallery)
+
+[分支办公室通过哪个入口访问 SQL？](/zh/solutions/azure-hub-spoke)

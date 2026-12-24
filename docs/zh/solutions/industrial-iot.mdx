@@ -1,0 +1,63 @@
+---
+title: "从工厂现场追踪一条读数到 BigQuery"
+sidebarTitle: "Google Cloud · 工业物联网"
+description: "对照蓝牙振动传感器和 HTTPS 电表的上报路径，追踪 Dataflow 分开写入 Cloud Storage 和 BigQuery 的过程。"
+mode: "wide"
+---
+
+原始归档里能找到 14:05 的电表读数，报表上却空了一格。重启车间网关之前，先看看这块电表是否经过它。
+
+<div className="iso-blueprint not-prose" lang="zh">
+<div className="iso-view-tools">
+<a href="/assets/solutions/factory.isotopo.json" download="factory.isotopo.json">下载工程 ↓</a>
+<div className="iso-view-choice"><button type="button" data-swap="">切到等距图</button><button type="button" data-pair="" aria-pressed="false">对照</button></div>
+</div>
+<div className="iso-drawings" aria-live="polite">
+<div className="iso-drawing"><a href="/assets/solutions/factory-plan.svg" target="_blank" rel="noopener"><img src="/assets/solutions/factory-plan.png" alt="振动传感器需要蓝牙网关。电表通过 HTTPS 直接向 Pub/Sub 发布消息。" /></a><div className="iso-legend"><a href="/assets/solutions/factory-plan.svg" target="_blank" rel="noopener">平面图 SVG ↗</a> 振动传感器需要蓝牙网关。电表通过 HTTPS 直接向 Pub/Sub 发布消息。</div></div>
+<div className="iso-drawing"><a href="/assets/solutions/factory.svg" target="_blank" rel="noopener"><img src="/assets/solutions/factory.png" alt="两条输入共用流处理服务。红线指向原始归档，绿线指向查询表。" /></a><div className="iso-legend"><a href="/assets/solutions/factory.svg" target="_blank" rel="noopener">等距图 SVG ↗</a> 两条输入共用流处理服务。红线指向原始归档，绿线指向查询表。</div></div>
+</div>
+</div>
+
+## 先确认是同一条读数
+
+例子中的设备发送设备 ID、事件时间和序列号。用这三个值同时查询归档和报表数据。时间相邻的记录可能来自另一次采集。
+
+## 从缺失的输出往回查
+
+- **只有归档有记录。** 检查转换逻辑和这条记录的 BigQuery 写入结果。再核对事件时间和报表查询的分区。
+- **两边都没有记录。** 检查发布端和 Pub/Sub 订阅。蓝牙传感器还要查边缘网关，电表使用独立授权的 HTTPS 发布端。
+
+这里的 Dataflow 作业有两个输出。归档成功说明其中一支已经执行，另一支仍可能过滤记录、拒绝写入或延迟到达。
+
+## 自己改一条线
+
+下载上方工程，在下载目录把这段话交给编程 Agent，或用 [Studio](/zh/guides/studio) 打开副本手动修改。
+
+```text
+如果还没有 iso-topology，运行 npm install -g @nexusfox88/iso-topology@latest 安装。
+在当前目录打开 factory.isotopo.json。在副本里只移除 Dataflow 到 BigQuery 的连线，保留 Cloud Storage 归档和 Pub/Sub 的两条输入。
+另存为 changed.isotopo.json。用 isotopo review 列出被删除的连接和其他变化。
+```
+
+应保留 7 个节点、5 条连线。图上两个设备都还有路径通往 Storage，都无法到达 BigQuery。
+
+在同一目录运行以下命令，重新导出原图并核对修改。已安装 [CLI](/zh/getting-started/01-install) 可跳过第一行。
+
+```sh
+npm install -g @nexusfox88/iso-topology@latest
+isotopo render --projection top factory.isotopo.json plan
+isotopo render --projection iso factory.isotopo.json perspective
+isotopo review factory.isotopo.json changed.isotopo.json
+```
+
+核对输出中的连接记录，端口名称也应一致。
+
+```text
+Connections: 0 added, 1 removed, 5 preserved
+  - ingest/flow.port-front → query/bq.port-left
+Routes: 5 unchanged, 0 changed, 0 unverified
+```
+
+设计参考 · [Dataflow → BigQuery](https://docs.cloud.google.com/dataflow/docs/guides/write-to-bigquery) · [draw.io IoT template](https://github.com/jgraph/drawio-diagrams/blob/844e04e13de45dec8e5c57b503b66ef859517bca/templates/gcp/internet_of_things_sensor_stream_ingest_and_processing.xml)
+
+[核对两条上报路径](/zh/examples/gcp-sensors) · [全部架构实战](/zh/solutions)

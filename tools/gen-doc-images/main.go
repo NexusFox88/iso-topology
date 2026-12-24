@@ -18,21 +18,22 @@ import (
 	"github.com/NexusFox88/iso-topology/textmetrics"
 )
 
-type CloudOutput struct {
+type ImageOutput struct {
 	SVG string   `json:"svg"`
 	PNG []string `json:"png"`
 }
 type Example struct {
-	Thumbnail string       `json:"thumbnail,omitempty"`
-	DarkCloud *CloudOutput `json:"darkCloud,omitempty"`
-	dark      bool
-	Design    bool     `json:"design,omitempty"`
-	Width     int      `json:"width,omitempty"`
-	Purpose   string   `json:"purpose,omitempty"`
-	Portable  bool     `json:"portable,omitempty"`
-	Source    string   `json:"source"`
-	SVG       string   `json:"svg"`
-	PNG       []string `json:"png"`
+	Thumbnail  string       `json:"thumbnail,omitempty"`
+	DarkCloud  *ImageOutput `json:"darkCloud,omitempty"`
+	Plan       *ImageOutput `json:"plan,omitempty"`
+	dark, plan bool
+	Design     bool     `json:"design,omitempty"`
+	Width      int      `json:"width,omitempty"`
+	Purpose    string   `json:"purpose,omitempty"`
+	Portable   bool     `json:"portable,omitempty"`
+	Source     string   `json:"source"`
+	SVG        string   `json:"svg"`
+	PNG        []string `json:"png"`
 }
 type Inventory struct {
 	Examples []Example         `json:"examples"`
@@ -71,6 +72,13 @@ func loadInventory() Inventory {
 	var views []Example
 	for _, e := range i.Examples {
 		views = append(views, e)
+		if plan := e.Plan; plan != nil {
+			// Both public views come from one project, including its offline icons.
+			v := e
+			v.SVG, v.PNG, v.plan = plan.SVG, plan.PNG, true
+			v.Thumbnail = ""
+			views = append(views, v)
+		}
 		if dark := e.DarkCloud; dark != nil {
 			e.SVG, e.PNG, e.dark = dark.SVG, dark.PNG, true
 			e.Thumbnail = ""
@@ -234,8 +242,10 @@ func main() {
 			if err := reviewExample(e, svg, routes, *review, args); err != nil {
 				panic(err)
 			}
-			if err := reviewPlanExample(e, *review, args); err != nil {
-				panic(err)
+			if !e.plan {
+				if err := reviewPlanExample(e, *review, args); err != nil {
+					panic(err)
+				}
 			}
 		}
 		artifacts = append(artifacts, a)

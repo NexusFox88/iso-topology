@@ -667,7 +667,13 @@
       "thumbnail": "docs/assets/plates/aws-dual-az.thumb.png",
       "png": [
         "docs/assets/plates/aws-dual-az.png"
-      ]
+      ],
+      "plan": {
+        "svg": "docs/assets/solutions/aws-dual-az-plan.svg",
+        "png": [
+          "docs/assets/solutions/aws-dual-az-plan.png"
+        ]
+      }
     },
     {
       "source": "docs/assets/plates/aws-events.isotopo.json",
@@ -973,6 +979,58 @@
       "purpose": "explanation",
       "svg": "docs/assets/cloud-traces/google.svg",
       "png": []
+    },
+    {
+      "source": "docs/assets/solutions/azure-spokes.isotopo.json",
+      "svg": "docs/assets/solutions/azure-spokes.svg",
+      "png": [
+        "docs/assets/solutions/azure-spokes.png"
+      ],
+      "plan": {
+        "svg": "docs/assets/solutions/azure-spokes-plan.svg",
+        "png": [
+          "docs/assets/solutions/azure-spokes-plan.png"
+        ]
+      }
+    },
+    {
+      "source": "docs/assets/solutions/factory.isotopo.json",
+      "svg": "docs/assets/solutions/factory.svg",
+      "png": [
+        "docs/assets/solutions/factory.png"
+      ],
+      "plan": {
+        "svg": "docs/assets/solutions/factory-plan.svg",
+        "png": [
+          "docs/assets/solutions/factory-plan.png"
+        ]
+      }
+    },
+    {
+      "source": "docs/assets/solutions/checkout.isotopo.json",
+      "svg": "docs/assets/solutions/checkout.svg",
+      "png": [
+        "docs/assets/solutions/checkout.png"
+      ],
+      "plan": {
+        "svg": "docs/assets/solutions/checkout-plan.svg",
+        "png": [
+          "docs/assets/solutions/checkout-plan.png"
+        ]
+      }
+    },
+    {
+      "source": "docs/assets/solutions/fabric.isotopo.json",
+      "svg": "docs/assets/solutions/fabric.svg",
+      "png": [
+        "docs/assets/solutions/fabric.png"
+      ],
+      "plan": {
+        "svg": "docs/assets/solutions/fabric-plan.svg",
+        "png": [
+          "docs/assets/solutions/fabric-plan.png"
+        ]
+      }
     }
   ],
   "excluded": {

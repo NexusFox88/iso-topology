@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "format": "yaml",
+  "source": "canvas:\n  background: '#0C1623'\n  padding: 58\n  aspectRatio: -1\n  iconMode: face\ntheme:\n  text:\n    family: Source Sans Pro\n    size: 31\n    weight: '600'\n    color: '#E5F6FF'\nnodes:\n  scene:\n    shape: composite\n    parts:\n    - id: spine_a\n      label: Spine A\n      shape: rectangle\n      offset:\n        wx: 0\n        wy: 0\n        wz: 0\n      geom:\n        w: 206\n        d: 178\n        h: 68\n      style:\n        palette:\n          top: '#F7C25D'\n          left: '#BE7522'\n          right: '#EBA33F'\n        stroke:\n          color: '#FFCE7D'\n          width: 2\n        text:\n          color: '#142131'\n          weight: '600'\n          size: 36\n          orient: iso\n        faces:\n          left:\n            details:\n            - kind: inset\n              x: 0.075\n              y: 0.3\n              w: 0.062\n              h: 0.36\n              fill: '#1C3348'\n            - kind: inset\n              x: 0.185\n              y: 0.3\n              w: 0.062\n              h: 0.36\n              fill: '#1C3348'\n            - kind: inset\n              x: 0.295\n              y: 0.3\n              w: 0.062\n              h: 0.36\n              fill: '#1C3348'\n            - kind: inset\n              x: 0.405\n              y: 0.3\n              w: 0.062\n              h: 0.36\n              fill: '#1C3348'\n            - kind: inset\n              x: 0.515\n              y: 0.3\n              w: 0.062\n              h: 0.36\n              fill: '#1C3348'\n            - kind: inset\n              x: 0.625\n              y: 0.3\n              w: 0.062\n              h: 0.36\n              fill: '#1C3348'\n            - kind: inset\n              x: 0.735\n              y: 0.3\n              w: 0.062\n              h: 0.36\n              fill: '#1C3348'\n            - kind: inset\n              x: 0.845\n              y: 0.3\n              w: 0.062\n              h: 0.36\n              fill: '#1C3348'\n      icon: iso://glyph/graph/142131\n    - id: spine_b\n      label: Spine B\n      shape: rectangle\n      offset:\n        wx: 380\n        wy: 380\n        wz: 0\n      geom:\n        w: 206\n        d: 178\n        h: 68\n      style:\n        palette:\n          top: '#F7C25D'\n          left: '#BE7522'\n          right: '#EBA33F'\n        stroke:\n          color: '#FFCE7D'\n          width: 2\n        text:\n          color: '#142131'\n          weight: '600'\n          size: 36\n          orient: iso\n        faces:\n          left:\n            details:\n            - kind: inset\n              x: 0.075\n              y: 0.3\n              w: 0.062\n              h: 0.36\n              fill: '#1C3348'\n            - kind: inset\n              x: 0.185\n              y: 0.3\n              w: 0.062\n              h: 0.36\n              fill: '#1C3348'\n            - kind: inset\n              x: 0.295\n              y: 0.3\n              w: 0.062\n              h: 0.36\n              fill: '#1C3348'\n            - kind: inset\n              x: 0.405\n              y: 0.3\n              w: 0.062\n              h: 0.36\n              fill: '#1C3348'\n            - kind: inset\n              x: 0.515\n              y: 0.3\n              w: 0.062\n              h: 0.36\n              fill: '#1C3348'\n            - kind: inset\n              x: 0.625\n              y: 0.3\n              w: 0.062\n              h: 0.36\n              fill: '#1C3348'\n            - kind: inset\n              x: 0.735\n              y: 0.3\n              w: 0.062\n              h: 0.36\n              fill: '#1C3348'\n            - kind: inset\n              x: 0.845\n              y: 0.3\n              w: 0.062\n              h: 0.36\n              fill: '#1C3348'\n      icon: iso://glyph/graph/142131\n    - id: leaf_a\n      label: Leaf A\n      shape: rectangle\n      offset:\n        wx: 380\n        wy: 0\n        wz: 0\n      geom:\n        w: 206\n        d: 178\n        h: 68\n      style:\n        palette:\n          top: '#245678'\n          left: '#0B213B'\n          right: '#133751'\n        stroke:\n          color: '#73B9E9'\n          width: 2\n        text:\n          color: '#ECF6FF'\n          weight: '600'\n          size: 36\n          orient: iso\n        faces:\n          left:\n            details:\n            - kind: inset\n              x: 0.075\n              y: 0.3\n              w: 0.062\n              h: 0.36\n              fill: '#B4F4FD'\n            - kind: inset\n              x: 0.185\n              y: 0.3\n              w: 0.062\n              h: 0.36\n              fill: '#B4F4FD'\n            - kind: inset\n              x: 0.295\n              y: 0.3\n              w: 0.062\n              h: 0.36\n              fill: '#B4F4FD'\n            - kind: inset\n              x: 0.405\n              y: 0.3\n              w: 0.062\n              h: 0.36\n              fill: '#B4F4FD'\n            - kind: inset\n              x: 0.515\n              y: 0.3\n              w: 0.062\n              h: 0.36\n              fill: '#B4F4FD'\n            - kind: inset\n              x: 0.625\n              y: 0.3\n              w: 0.062\n              h: 0.36\n              fill: '#B4F4FD'\n            - kind: inset\n              x: 0.735\n              y: 0.3\n              w: 0.062\n              h: 0.36\n              fill: '#B4F4FD'\n            - kind: inset\n              x: 0.845\n              y: 0.3\n              w: 0.062\n              h: 0.36\n              fill: '#B4F4FD'\n      icon: iso://glyph/layers/ECF6FF\n    - id: leaf_b\n      label: Leaf B\n      shape: rectangle\n      offset:\n        wx: 0\n        wy: 380\n        wz: 0\n      geom:\n        w: 206\n        d: 178\n        h: 68\n      style:\n        palette:\n          top: '#245678'\n          left: '#0B213B'\n          right: '#133751'\n        stroke:\n          color: '#73B9E9'\n          width: 2\n        text:\n          color: '#ECF6FF'\n          weight: '600'\n          size: 36\n          orient: iso\n        faces:\n          left:\n            details:\n            - kind: inset\n              x: 0.075\n              y: 0.3\n              w: 0.062\n              h: 0.36\n              fill: '#B4F4FD'\n            - kind: inset\n              x: 0.185\n              y: 0.3\n              w: 0.062\n              h: 0.36\n              fill: '#B4F4FD'\n            - kind: inset\n              x: 0.295\n              y: 0.3\n              w: 0.062\n              h: 0.36\n              fill: '#B4F4FD'\n            - kind: inset\n              x: 0.405\n              y: 0.3\n              w: 0.062\n              h: 0.36\n              fill: '#B4F4FD'\n            - kind: inset\n              x: 0.515\n              y: 0.3\n              w: 0.062\n              h: 0.36\n              fill: '#B4F4FD'\n            - kind: inset\n              x: 0.625\n              y: 0.3\n              w: 0.062\n              h: 0.36\n              fill: '#B4F4FD'\n            - kind: inset\n              x: 0.735\n              y: 0.3\n              w: 0.062\n              h: 0.36\n              fill: '#B4F4FD'\n            - kind: inset\n              x: 0.845\n              y: 0.3\n              w: 0.062\n              h: 0.36\n              fill: '#B4F4FD'\n      icon: iso://glyph/layers/ECF6FF\n    - id: rack_a\n      label: Rack 01\n      shape: rack\n      offset:\n        wx: 824\n        wy: 53\n        wz: 0\n      geom:\n        w: 206\n        d: 178\n        h: 174\n      style:\n        palette:\n          top: '#2C4B5B'\n          left: '#1E3347'\n          right: '#2E485A'\n        stroke:\n          color: '#8DACC6'\n          width: 2\n        text:\n          color: '#DDF8FF'\n          weight: '600'\n          size: 36\n          orient: iso\n    - id: rack_b\n      label: Rack 02\n      shape: rack\n      offset:\n        wx: -444\n        wy: 433\n        wz: 0\n      geom:\n        w: 206\n        d: 178\n        h: 174\n      style:\n        palette:\n          top: '#2C4B5B'\n          left: '#1E3347'\n          right: '#2E485A'\n        stroke:\n          color: '#8DACC6'\n          width: 2\n        text:\n          color: '#DDF8FF'\n          weight: '600'\n          size: 36\n          orient: iso\n    connectors:\n    - from: spine_a.port-right\n      to: leaf_a.port-left\n      routing: orthogonal2\n      arrow: triangle\n      stroke:\n        color: '#FFCD78'\n        width: 4\n    - from: spine_a.port-front\n      to: leaf_b.port-back\n      routing: orthogonal2\n      arrow: triangle\n      stroke:\n        color: '#FFCD78'\n        width: 4\n    - from: spine_b.port-back\n      to: leaf_a.port-front\n      routing: orthogonal2\n      arrow: triangle\n      stroke:\n        color: '#76DCED'\n        width: 4\n    - from: spine_b.port-left\n      to: leaf_b.port-right\n      routing: orthogonal2\n      arrow: triangle\n      stroke:\n        color: '#76DCED'\n        width: 4\n    - from: leaf_a.port-right\n      to: rack_a.port-left\n      routing: orthogonal2\n      arrow: triangle\n      stroke:\n        color: '#DAE6F4'\n        width: 4\n    - from: leaf_b.port-left\n      to: rack_b.port-right\n      routing: orthogonal2\n      arrow: triangle\n      stroke:\n        color: '#DAE6F4'\n        width: 4\n",
+  "layout_state": {
+    "presentation": "compact",
+    "purpose": "overview",
+    "display_width": 960,
+    "version": 1,
+    "positions": {
+      "leaf_a": {
+        "x": 380,
+        "y": 0,
+        "z": 0,
+        "w": 206,
+        "d": 178,
+        "h": 68
+      },
+      "leaf_b": {
+        "x": 0,
+        "y": 380,
+        "z": 0,
+        "w": 206,
+        "d": 178,
+        "h": 68
+      },
+      "rack_a": {
+        "x": 824,
+        "y": 53,
+        "z": 0,
+        "w": 206,
+        "d": 178,
+        "h": 174
+      },
+      "rack_b": {
+        "x": -444,
+        "y": 433,
+        "z": 0,
+        "w": 206,
+        "d": 178,
+        "h": 174
+      },
+      "spine_a": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 206,
+        "d": 178,
+        "h": 68
+      },
+      "spine_b": {
+        "x": 380,
+        "y": 380,
+        "z": 0,
+        "w": 206,
+        "d": 178,
+        "h": 68
+      }
+    }
+  }
+}

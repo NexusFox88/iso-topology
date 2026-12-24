@@ -1,0 +1,410 @@
+canvas:
+  background: '#0C1623'
+  padding: 58
+  aspectRatio: -1
+  iconMode: face
+theme:
+  text:
+    family: Source Sans Pro
+    size: 31
+    weight: '600'
+    color: '#E5F6FF'
+nodes:
+  scene:
+    shape: composite
+    parts:
+    - id: spine_a
+      label: Spine A
+      shape: rectangle
+      offset:
+        wx: 0
+        wy: 0
+        wz: 0
+      geom:
+        w: 206
+        d: 178
+        h: 68
+      style:
+        palette:
+          top: '#F7C25D'
+          left: '#BE7522'
+          right: '#EBA33F'
+        stroke:
+          color: '#FFCE7D'
+          width: 2
+        text:
+          color: '#142131'
+          weight: '600'
+          size: 36
+          orient: iso
+        faces:
+          left:
+            details:
+            - kind: inset
+              x: 0.075
+              y: 0.3
+              w: 0.062
+              h: 0.36
+              fill: '#1C3348'
+            - kind: inset
+              x: 0.185
+              y: 0.3
+              w: 0.062
+              h: 0.36
+              fill: '#1C3348'
+            - kind: inset
+              x: 0.295
+              y: 0.3
+              w: 0.062
+              h: 0.36
+              fill: '#1C3348'
+            - kind: inset
+              x: 0.405
+              y: 0.3
+              w: 0.062
+              h: 0.36
+              fill: '#1C3348'
+            - kind: inset
+              x: 0.515
+              y: 0.3
+              w: 0.062
+              h: 0.36
+              fill: '#1C3348'
+            - kind: inset
+              x: 0.625
+              y: 0.3
+              w: 0.062
+              h: 0.36
+              fill: '#1C3348'
+            - kind: inset
+              x: 0.735
+              y: 0.3
+              w: 0.062
+              h: 0.36
+              fill: '#1C3348'
+            - kind: inset
+              x: 0.845
+              y: 0.3
+              w: 0.062
+              h: 0.36
+              fill: '#1C3348'
+      icon: iso://glyph/graph/142131
+    - id: spine_b
+      label: Spine B
+      shape: rectangle
+      offset:
+        wx: 380
+        wy: 380
+        wz: 0
+      geom:
+        w: 206
+        d: 178
+        h: 68
+      style:
+        palette:
+          top: '#F7C25D'
+          left: '#BE7522'
+          right: '#EBA33F'
+        stroke:
+          color: '#FFCE7D'
+          width: 2
+        text:
+          color: '#142131'
+          weight: '600'
+          size: 36
+          orient: iso
+        faces:
+          left:
+            details:
+            - kind: inset
+              x: 0.075
+              y: 0.3
+              w: 0.062
+              h: 0.36
+              fill: '#1C3348'
+            - kind: inset
+              x: 0.185
+              y: 0.3
+              w: 0.062
+              h: 0.36
+              fill: '#1C3348'
+            - kind: inset
+              x: 0.295
+              y: 0.3
+              w: 0.062
+              h: 0.36
+              fill: '#1C3348'
+            - kind: inset
+              x: 0.405
+              y: 0.3
+              w: 0.062
+              h: 0.36
+              fill: '#1C3348'
+            - kind: inset
+              x: 0.515
+              y: 0.3
+              w: 0.062
+              h: 0.36
+              fill: '#1C3348'
+            - kind: inset
+              x: 0.625
+              y: 0.3
+              w: 0.062
+              h: 0.36
+              fill: '#1C3348'
+            - kind: inset
+              x: 0.735
+              y: 0.3
+              w: 0.062
+              h: 0.36
+              fill: '#1C3348'
+            - kind: inset
+              x: 0.845
+              y: 0.3
+              w: 0.062
+              h: 0.36
+              fill: '#1C3348'
+      icon: iso://glyph/graph/142131
+    - id: leaf_a
+      label: Leaf A
+      shape: rectangle
+      offset:
+        wx: 380
+        wy: 0
+        wz: 0
+      geom:
+        w: 206
+        d: 178
+        h: 68
+      style:
+        palette:
+          top: '#245678'
+          left: '#0B213B'
+          right: '#133751'
+        stroke:
+          color: '#73B9E9'
+          width: 2
+        text:
+          color: '#ECF6FF'
+          weight: '600'
+          size: 36
+          orient: iso
+        faces:
+          left:
+            details:
+            - kind: inset
+              x: 0.075
+              y: 0.3
+              w: 0.062
+              h: 0.36
+              fill: '#B4F4FD'
+            - kind: inset
+              x: 0.185
+              y: 0.3
+              w: 0.062
+              h: 0.36
+              fill: '#B4F4FD'
+            - kind: inset
+              x: 0.295
+              y: 0.3
+              w: 0.062
+              h: 0.36
+              fill: '#B4F4FD'
+            - kind: inset
+              x: 0.405
+              y: 0.3
+              w: 0.062
+              h: 0.36
+              fill: '#B4F4FD'
+            - kind: inset
+              x: 0.515
+              y: 0.3
+              w: 0.062
+              h: 0.36
+              fill: '#B4F4FD'
+            - kind: inset
+              x: 0.625
+              y: 0.3
+              w: 0.062
+              h: 0.36
+              fill: '#B4F4FD'
+            - kind: inset
+              x: 0.735
+              y: 0.3
+              w: 0.062
+              h: 0.36
+              fill: '#B4F4FD'
+            - kind: inset
+              x: 0.845
+              y: 0.3
+              w: 0.062
+              h: 0.36
+              fill: '#B4F4FD'
+      icon: iso://glyph/layers/ECF6FF
+    - id: leaf_b
+      label: Leaf B
+      shape: rectangle
+      offset:
+        wx: 0
+        wy: 380
+        wz: 0
+      geom:
+        w: 206
+        d: 178
+        h: 68
+      style:
+        palette:
+          top: '#245678'
+          left: '#0B213B'
+          right: '#133751'
+        stroke:
+          color: '#73B9E9'
+          width: 2
+        text:
+          color: '#ECF6FF'
+          weight: '600'
+          size: 36
+          orient: iso
+        faces:
+          left:
+            details:
+            - kind: inset
+              x: 0.075
+              y: 0.3
+              w: 0.062
+              h: 0.36
+              fill: '#B4F4FD'
+            - kind: inset
+              x: 0.185
+              y: 0.3
+              w: 0.062
+              h: 0.36
+              fill: '#B4F4FD'
+            - kind: inset
+              x: 0.295
+              y: 0.3
+              w: 0.062
+              h: 0.36
+              fill: '#B4F4FD'
+            - kind: inset
+              x: 0.405
+              y: 0.3
+              w: 0.062
+              h: 0.36
+              fill: '#B4F4FD'
+            - kind: inset
+              x: 0.515
+              y: 0.3
+              w: 0.062
+              h: 0.36
+              fill: '#B4F4FD'
+            - kind: inset
+              x: 0.625
+              y: 0.3
+              w: 0.062
+              h: 0.36
+              fill: '#B4F4FD'
+            - kind: inset
+              x: 0.735
+              y: 0.3
+              w: 0.062
+              h: 0.36
+              fill: '#B4F4FD'
+            - kind: inset
+              x: 0.845
+              y: 0.3
+              w: 0.062
+              h: 0.36
+              fill: '#B4F4FD'
+      icon: iso://glyph/layers/ECF6FF
+    - id: rack_a
+      label: Rack 01
+      shape: rack
+      offset:
+        wx: 824
+        wy: 53
+        wz: 0
+      geom:
+        w: 206
+        d: 178
+        h: 174
+      style:
+        palette:
+          top: '#2C4B5B'
+          left: '#1E3347'
+          right: '#2E485A'
+        stroke:
+          color: '#8DACC6'
+          width: 2
+        text:
+          color: '#DDF8FF'
+          weight: '600'
+          size: 36
+          orient: iso
+    - id: rack_b
+      label: Rack 02
+      shape: rack
+      offset:
+        wx: -444
+        wy: 433
+        wz: 0
+      geom:
+        w: 206
+        d: 178
+        h: 174
+      style:
+        palette:
+          top: '#2C4B5B'
+          left: '#1E3347'
+          right: '#2E485A'
+        stroke:
+          color: '#8DACC6'
+          width: 2
+        text:
+          color: '#DDF8FF'
+          weight: '600'
+          size: 36
+          orient: iso
+    connectors:
+    - from: spine_a.port-right
+      to: leaf_a.port-left
+      routing: orthogonal2
+      arrow: triangle
+      stroke:
+        color: '#FFCD78'
+        width: 4
+    - from: spine_a.port-front
+      to: leaf_b.port-back
+      routing: orthogonal2
+      arrow: triangle
+      stroke:
+        color: '#FFCD78'
+        width: 4
+    - from: spine_b.port-back
+      to: leaf_a.port-front
+      routing: orthogonal2
+      arrow: triangle
+      stroke:
+        color: '#76DCED'
+        width: 4
+    - from: spine_b.port-left
+      to: leaf_b.port-right
+      routing: orthogonal2
+      arrow: triangle
+      stroke:
+        color: '#76DCED'
+        width: 4
+    - from: leaf_a.port-right
+      to: rack_a.port-left
+      routing: orthogonal2
+      arrow: triangle
+      stroke:
+        color: '#DAE6F4'
+        width: 4
+    - from: leaf_b.port-left
+      to: rack_b.port-right
+      routing: orthogonal2
+      arrow: triangle
+      stroke:
+        color: '#DAE6F4'
+        width: 4

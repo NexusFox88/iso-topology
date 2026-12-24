@@ -33,3 +33,5 @@ This is a smaller working version of the [draw.io sensor stream template](https:
 [中文](/zh/examples/gcp-sensors) · [Install iso-topology](/getting-started/01-install) · [Gallery](/gallery)
 
 To check what reaches the model, [trace a policy revision from AlloyDB to Gemini](/examples/google-cloud-rag-evaluation).
+
+[Why are meter readings missing from BigQuery?](/solutions/industrial-iot)

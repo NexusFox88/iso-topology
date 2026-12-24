@@ -43,3 +43,5 @@ The [draw.io AWS tutorial](https://www.drawio.com/docs/diagram-types/aws-diagram
 [中文](/zh/examples/aws-confluence) · [Install iso-topology](/getting-started/01-install) · [Gallery](/gallery)
 
 [Count the EKS pods left after losing one Availability Zone](/examples/eks-failure-domains)
+
+[Where does a write from zone B land?](/solutions/aws-multi-az)

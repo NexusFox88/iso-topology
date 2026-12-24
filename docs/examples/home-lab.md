@@ -39,3 +39,5 @@ isotopo render --projection top --report home-lab.isotopo.json plan
 [Use your own device logos](/examples/custom-logos) · [Separate DNS from application traffic](/examples/hybrid-tunnel)
 
 [中文](/zh/examples/home-lab) · [Install iso-topology](/getting-started/01-install) · [Gallery](/gallery)
+
+[Which rack loses its last path?](/solutions/data-center-network)

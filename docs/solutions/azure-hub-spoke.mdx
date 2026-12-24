@@ -1,0 +1,64 @@
+---
+title: "Trace a branch connection through an Azure hub"
+sidebarTitle: "Azure · Hybrid networking"
+description: "Check the VPN gateway and firewall shared by two spokes, then isolate the route to a private SQL endpoint."
+mode: "wide"
+---
+
+A branch office can reach the web app. Its SQL connection times out. Find the last shared hop before investigating the two destinations separately.
+
+<div className="iso-blueprint not-prose" lang="en">
+<div className="iso-view-tools">
+<a href="/assets/solutions/azure-spokes.isotopo.json" download="azure-spokes.isotopo.json">Download project ↓</a>
+<div className="iso-view-choice"><button type="button" data-swap="">Show isometric</button><button type="button" data-pair="" aria-pressed="false">Compare</button></div>
+</div>
+<div className="iso-drawings" aria-live="polite">
+<div className="iso-drawing"><a href="/assets/solutions/azure-spokes-plan.svg" target="_blank" rel="noopener"><img src="/assets/solutions/azure-spokes-plan.png" alt="Both paths pass through VPN Gateway and Firewall. Only the lower branch reaches SQL." /></a><div className="iso-legend"><a href="/assets/solutions/azure-spokes-plan.svg" target="_blank" rel="noopener">Plan SVG ↗</a> Both paths pass through VPN Gateway and Firewall. Only the lower branch reaches SQL.</div></div>
+<div className="iso-drawing"><a href="/assets/solutions/azure-spokes.svg" target="_blank" rel="noopener"><img src="/assets/solutions/azure-spokes.png" alt="The gateway and firewall share the hub. Each spoke represents a different private endpoint." /></a><div className="iso-legend"><a href="/assets/solutions/azure-spokes.svg" target="_blank" rel="noopener">Isometric SVG ↗</a> The gateway and firewall share the hub. Each spoke represents a different private endpoint.</div></div>
+</div>
+</div>
+
+## Locate the split
+
+The dashed leg represents the branch tunnel. The arrows after the gateway trace two intended outbound paths through the hub firewall. Each spoke contains a private endpoint for the named service. The service icons stand for those destinations.
+
+## Check one destination at a time
+
+1. Resolve the SQL hostname from the branch and compare it with the expected private IP.
+2. For that IP, check the effective route and the firewall decision. A successful connection to the app only exercises the other branch.
+3. Trace the return route to the branch as well. This drawing only shows the outbound direction.
+
+The example assumes peering, forwarding and routing have been configured for both spokes. The arrows describe intended traffic. Verify the actual settings in the environment.
+
+## Try one edit
+
+Download the project above. Paste this into your coding agent in the download folder, or open the project in [Studio](/guides/studio) and make the edit on a copy.
+
+```text
+Install iso-topology with npm install -g @nexusfox88/iso-topology@latest if needed.
+Open azure-spokes.isotopo.json in this folder. Remove only Firewall → SQL Database on a copy. Leave the app spoke and the branch VPN path intact.
+Save as changed.isotopo.json. Use isotopo review to report the exact connection removed and any other changes.
+```
+
+Five nodes and three links remain. Trace Branch → VPN Gateway → Firewall → App Service again.
+
+To reproduce the drawings and check the edit locally, run these commands in that folder. Skip the install line if you already have the [CLI](/getting-started/01-install).
+
+```sh
+npm install -g @nexusfox88/iso-topology@latest
+isotopo render --projection top azure-spokes.isotopo.json plan
+isotopo render --projection iso azure-spokes.isotopo.json perspective
+isotopo review azure-spokes.isotopo.json changed.isotopo.json
+```
+
+Match the removed connection in the review output, including the two ports.
+
+```text
+Connections: 0 added, 1 removed, 3 preserved
+  - hub/fw.port-right-76 → data/db.port-left
+Routes: 3 unchanged, 0 changed, 0 unverified
+```
+
+Design references · [Azure Architecture Center](https://learn.microsoft.com/en-us/azure/architecture/networking/architecture/hub-spoke) · [draw.io Azure blocks](https://www.drawio.com/docs/diagram-types/azure-diagrams/)
+
+[Separate DNS from the VPN path](/examples/hybrid-tunnel) · [All walkthroughs](/solutions)

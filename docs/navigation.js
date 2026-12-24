@@ -3,15 +3,16 @@
 // route crosses a custom page boundary; ordinary documentation routes stay SPA.
 (() => {
   const normalize = (path) => path.replace(/\/+$/, '') || '/';
-  const isCustom = (path) => path === '/' || path === '/zh' || path === '/gallery';
-  // Use one native history entry for a gallery visit. An SPA navigation
+  const isCollection = path => ['/gallery', '/solutions', '/zh/solutions'].includes(path);
+  const isCustom = path => path === '/' || path === '/zh' || isCollection(path);
+  // Use one native history entry for a collection visit. An SPA navigation
   // followed by a forced reload can race Back on the next document.
   document.addEventListener('click', event => {
     const link = event.target.closest?.('a[href]');
     if (!link || event.defaultPrevented || link.origin !== location.origin || link.hasAttribute('download')) return;
     const from = normalize(location.pathname);
     const to = normalize(link.pathname);
-    if (from !== to && (from === '/gallery' || to === '/gallery')) event.stopPropagation();
+    if (from !== to && (isCollection(from) || isCollection(to))) event.stopPropagation();
   }, true);
   let reloading = false;
   const reload = () => {

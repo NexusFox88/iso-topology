@@ -100,6 +100,12 @@
 - [Edit source through the API](https://iso-topology.beauty/reference/editing.md): Apply stateless source edits, handle errors, and persist accepted changes through Go or the local Studio server.
 - [Output files](https://iso-topology.beauty/reference/output-layout.md): Understand topology files, per-node assets, and export formats.
 - [Shapes and geometry](https://iso-topology.beauty/reference/shapes-geometry.md): Geometry parameters, shapes, and the relationship between dimensions and projection.
+- [Compare architecture diagrams](https://iso-topology.beauty/solutions.md): Trace a request, a payment or a physical link. Each walkthrough includes a plan, an isometric view and the editable project behind both.
+- [Trace an AWS write across two Availability Zones](https://iso-topology.beauty/solutions/aws-multi-az.md): Trace an ALB request through two private tiers to the single writer in an RDS Multi-AZ deployment. Check the application paths separately from replication.
+- [Trace a branch connection through an Azure hub](https://iso-topology.beauty/solutions/azure-hub-spoke.md): Check the VPN gateway and firewall shared by two spokes, then isolate the route to a private SQL endpoint.
+- [Trace redundant paths in a leaf-spine fabric](https://iso-topology.beauty/solutions/data-center-network.md): Trace both spines to each rack. Compare losing a spine uplink with losing the single link from Leaf A to Rack 01.
+- [Follow a factory reading from the floor to BigQuery](https://iso-topology.beauty/solutions/industrial-iot.md): Follow a vibration sensor and an HTTPS power meter through Pub/Sub and Dataflow. Compare the archive and reporting paths for a missing reading.
+- [Separate checkout redirects from payment webhooks](https://iso-topology.beauty/solutions/payment-processing.md): Trace two paths out of a hosted checkout. Find the server-side event that updates an order and check what happens when the same delivery arrives twice.
 - [给你的 Agent 安装绘图 Skill](https://iso-topology.beauty/zh/agent/skill.md): 安装 draw-iso-diagram，让 Coding Agent 创建、检查和持续编辑 2.5D 等距架构图。开源、本地 SVG、可编辑项目，支持 Studio 微调。
 - [给架构图增加队列，保留已有布局](https://iso-topology.beauty/zh/articles/edit-architecture-diagrams-with-ai.md): 从保存的项目出发，在 API 与 Worker 之间加入队列，检查源码差异，并在 Studio 中继续修改和保存。附前后图与可编辑文件。
 - [用 GitHub Actions 拦下一次写错库的架构图修改](https://iso-topology.beauty/zh/articles/verify-architecture-diagram-changes.md): 用一份可运行的读写分流练习，检查订单写入、报表查询、连接端口和节点位置，复现一次失败的架构图评审。
@@ -133,3 +139,9 @@
 - [常见问题与排错](https://iso-topology.beauty/zh/guides/troubleshooting.md): 解决命令找不到、版本不一致、布局遮挡、自动保存和导出失败。
 - [可编辑的 2.5D 架构图](https://iso-topology.beauty/zh/index.md): 让编程 Agent 绘制和修改等距架构图。在 Git 里检查变更，在 Studio 里微调，SVG 和可编辑项目保存在本地。
 - [用 Agent 画出第一张架构图](https://iso-topology.beauty/zh/quickstart.md): 把下面的指令发给编程 Agent。它会画出一套文档问答系统，并在本地保存 SVG 和可编辑项目。
+- [对照两种视图，读懂同一套架构](https://iso-topology.beauty/zh/solutions.md): 从跨区写入、工厂数据到机柜接线。每篇实战都提供一张平面图、一张等距图和生成两张图的可编辑工程。
+- [追踪 AWS 双可用区中的一次写入](https://iso-topology.beauty/zh/solutions/aws-multi-az.md): 从负载均衡器追到 RDS 主库，区分两条应用写入路径和一条跨区复制路径。
+- [从分支办公室追到 Azure 的两个辐射网络](https://iso-topology.beauty/zh/solutions/azure-hub-spoke.md): 对照两条共享 VPN 网关和防火墙的路径，检查通往 SQL 私有终结点的分支。
+- [检查叶脊网络中的冗余路径](https://iso-topology.beauty/zh/solutions/data-center-network.md): 从两台脊交换机追踪到机柜，对比一条上联中断和机柜唯一接入链路中断的影响。
+- [从工厂现场追踪一条读数到 BigQuery](https://iso-topology.beauty/zh/solutions/industrial-iot.md): 对照蓝牙振动传感器和 HTTPS 电表的上报路径，追踪 Dataflow 分开写入 Cloud Storage 和 BigQuery 的过程。
+- [分清支付跳转和服务端回调](https://iso-topology.beauty/zh/solutions/payment-processing.md): 沿托管收银台的两条路径，找出触发订单更新的服务端事件，再推演同一事件重复投递时如何避免重复发货。

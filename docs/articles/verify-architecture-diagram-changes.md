@@ -83,3 +83,5 @@ jobs:
 This strict check fits a tightly scoped change. A designer moving a label intentionally will also produce a diff. For an open-ended redesign, omit `--expect`, read the report and inspect the rendered SVG at its intended size.
 
 [Try the read-path edit](/guides/open-source-architecture-diagram-tools) · [Review a queue insertion](/articles/edit-architecture-diagrams-with-ai) · [Run the 12 reference cases](https://github.com/NexusFox88/iso-topology/tree/main/tools/diagram_review)
+
+[The customer paid. Why is the order still pending?](/solutions/payment-processing)

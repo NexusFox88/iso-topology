@@ -3104,6 +3104,8 @@ This strict check fits a tightly scoped change. A designer moving a label intent
 
 [Try the read-path edit](/guides/open-source-architecture-diagram-tools) · [Review a queue insertion](/articles/edit-architecture-diagrams-with-ai) · [Run the 12 reference cases](https://github.com/NexusFox88/iso-topology/tree/main/tools/diagram_review)
 
+[The customer paid. Why is the order still pending?](/solutions/payment-processing)
+
 ---
 
 ## Features and limits
@@ -3460,6 +3462,8 @@ The [draw.io AWS tutorial](https://www.drawio.com/docs/diagram-types/aws-diagram
 [中文](/zh/examples/aws-confluence) · [Install iso-topology](/getting-started/01-install) · [Gallery](/gallery)
 
 [Count the EKS pods left after losing one Availability Zone](/examples/eks-failure-domains)
+
+[Where does a write from zone B land?](/solutions/aws-multi-az)
 
 ---
 
@@ -4361,6 +4365,8 @@ This is a smaller working version of the [draw.io sensor stream template](https:
 
 To check what reaches the model, [trace a policy revision from AlloyDB to Gemini](/examples/google-cloud-rag-evaluation).
 
+[Why are meter readings missing from BigQuery?](/solutions/industrial-iot)
+
 ---
 
 ## The RAG answer was right. Did Gemini see the right document?
@@ -4526,6 +4532,8 @@ isotopo render --projection top --report home-lab.isotopo.json plan
 
 [中文](/zh/examples/home-lab) · [Install iso-topology](/getting-started/01-install) · [Gallery](/gallery)
 
+[Which rack loses its last path?](/solutions/data-center-network)
+
 ---
 
 ## Draw DNS and VPN paths to a private Azure API
@@ -4571,6 +4579,8 @@ The [draw.io network diagram guide](https://www.drawio.com/docs/diagram-types/ne
 [中文](/zh/examples/hybrid-tunnel) · [Install iso-topology](/getting-started/01-install) · [Gallery](/gallery)
 
 If one private service works and another times out, [check the DNS answer and TCP destination separately](/examples/azure-private-link-dns).
+
+[Can the branch reach SQL through the hub?](/solutions/azure-hub-spoke)
 
 ---
 
@@ -5328,7 +5338,7 @@ Explore systems, visual styles and editable architecture templates.
 
 <div className="iso-collection-intro">
 
-<h1>Architecture gallery</h1><a href="#walkthroughs">Guided examples ↓</a>
+<h1>Architecture gallery</h1><a href="/solutions">Compare plan and isometric views ↗</a>
 
 </div>
 
@@ -10579,7 +10589,7 @@ Draw and edit isometric architecture diagrams with your coding agent. Review the
 <div className="iso-sheet-tools"><a href="/examples/eks-failure-domains">Explore the EKS setup ↗</a><a href="/assets/eks/01-concentrated.isotopo.json" download="01-concentrated.isotopo.json">Download project ↓</a></div></div>
 </section>
 <section className="iso-projects" aria-labelledby="iso-projects-title">
-<div className="iso-project-head"><h2 id="iso-projects-title">Start with an editable example</h2><a href="/gallery">Browse the gallery ↗</a></div>
+<div className="iso-project-head"><h2 id="iso-projects-title">Start with an editable example</h2><div className="iso-project-links"><a href="/solutions">Compare two views ↗</a><a href="/gallery">Browse the gallery ↗</a></div></div>
 <div className="iso-project-grid">
 <div><a href="/examples/home-lab"><span style={{background:"#fff9ee"}}><img loading="lazy" src="/assets/field-notes/home-lab.svg" alt="" /></span><h3>Map a home lab ↗</h3></a><p>Add a garage camera and show which recorder pulls its stream.</p><a href="/assets/field-notes/home-lab.isotopo.json" download="home-lab.isotopo.json">Download project ↓</a></div>
 <div><a href="/examples/hybrid-tunnel"><span style={{background:"#081528"}}><img loading="lazy" src="/assets/plates/hybrid-tunnel.svg" alt="" /></span><h3>Trace a private API call ↗</h3></a><p>Follow DNS and VPN traffic separately when an IP works but its hostname fails.</p><a href="/assets/plates/hybrid-tunnel.isotopo.json" download="hybrid-tunnel.isotopo.json">Download project ↓</a></div>
@@ -14025,6 +14035,368 @@ in detail views. No objects are removed from the saved project or overview.
 
 ---
 
+## Compare architecture diagrams
+Source: https://iso-topology.beauty/solutions
+
+Trace a request, a payment or a physical link. Each walkthrough includes a plan, an isometric view and the editable project behind both.
+
+<div className="iso-gallery iso-atlas" data-home-path="/solutions" lang="en">
+<div className="iso-atlas-intro"><h1>Architecture walkthroughs</h1><p>Trace the connections in plan view. Check where the components sit in 2.5D. Both drawings come from one editable project.</p></div>
+
+<a className="iso-study" href="/solutions/aws-multi-az">
+<div className="iso-study-intro"><span>AWS · Multi-AZ</span><h2>Where does a write from zone B land?</h2><strong>Trace the path →</strong></div>
+<div className="iso-drawing"><img src="/assets/solutions/aws-dual-az-plan.png" alt="Both APIs write to RDS primary. The dashed purple line carries replication." loading="eager" /><div className="iso-legend">Plan</div></div><div className="iso-drawing"><img src="/assets/plates/aws-dual-az.png" alt="The two private tiers sit in different zones. The write from API B crosses the gap." loading="eager" /><div className="iso-legend">Isometric</div></div>
+</a>
+
+<a className="iso-study" href="/solutions/azure-hub-spoke">
+<div className="iso-study-intro"><span>Azure · Hybrid networking</span><h2>Can the branch reach SQL through the hub?</h2><strong>Trace the path →</strong></div>
+<div className="iso-drawing"><img src="/assets/solutions/azure-spokes-plan.png" alt="Both paths pass through VPN Gateway and Firewall. Only the lower branch reaches SQL." loading="lazy" /><div className="iso-legend">Plan</div></div><div className="iso-drawing"><img src="/assets/solutions/azure-spokes.png" alt="The gateway and firewall share the hub. Each spoke represents a different private endpoint." loading="lazy" /><div className="iso-legend">Isometric</div></div>
+</a>
+
+<a className="iso-study" href="/solutions/industrial-iot">
+<div className="iso-study-intro"><span>Google Cloud · Manufacturing</span><h2>Why are meter readings missing from BigQuery?</h2><strong>Trace the path →</strong></div>
+<div className="iso-drawing"><img src="/assets/solutions/factory-plan.png" alt="The vibration sensor needs a BLE gateway. The meter publishes directly to Pub/Sub over HTTPS." loading="lazy" /><div className="iso-legend">Plan</div></div><div className="iso-drawing"><img src="/assets/solutions/factory.png" alt="The two inputs share a stream processor. The red archive and green query paths have separate destinations." loading="lazy" /><div className="iso-legend">Isometric</div></div>
+</a>
+
+<a className="iso-study" href="/solutions/payment-processing">
+<div className="iso-study-intro"><span>Commerce · Payments</span><h2>The customer paid. Why is the order still pending?</h2><strong>Trace the path →</strong></div>
+<div className="iso-drawing"><img src="/assets/solutions/checkout-plan.png" alt="The dashed browser redirect ends at Return page. The orange delivery enters Verify." loading="lazy" /><div className="iso-legend">Plan</div></div><div className="iso-drawing"><img src="/assets/solutions/checkout.png" alt="Only the verified event path reaches Orders and Fulfilment in this design." loading="lazy" /><div className="iso-legend">Isometric</div></div>
+</a>
+
+<a className="iso-study" href="/solutions/data-center-network">
+<div className="iso-study-intro"><span>Data center · Leaf-spine</span><h2>Which rack loses its last path?</h2><strong>Trace the path →</strong></div>
+<div className="iso-drawing"><img src="/assets/solutions/fabric-plan.png" alt="Amber and cyan trace the two spines. Both routes into Rack 01 share the last white link." loading="lazy" /><div className="iso-legend">Plan</div></div><div className="iso-drawing"><img src="/assets/solutions/fabric.png" alt="Each rack has one access switch in this example. Follow the white links outwards from the blue leaves." loading="lazy" /><div className="iso-legend">Isometric</div></div>
+</a>
+
+<a className="iso-study-footer" href="/gallery">Browse all editable projects ↗</a>
+</div>
+
+---
+
+## Trace an AWS write across two Availability Zones
+Source: https://iso-topology.beauty/solutions/aws-multi-az
+
+Trace an ALB request through two private tiers to the single writer in an RDS Multi-AZ deployment. Check the application paths separately from replication.
+
+A user saves a change through **Web B**. The nearest database is **Standby**. Follow the solid line leaving **API B** to find the instance that accepts the write.
+
+<div className="iso-blueprint not-prose" lang="en">
+<div className="iso-view-tools">
+<a href="/assets/plates/aws-dual-az.isotopo.json" download="aws-dual-az.isotopo.json">Download project ↓</a>
+<div className="iso-view-choice"><button type="button" data-swap="">Show isometric</button><button type="button" data-pair="" aria-pressed="false">Compare</button></div>
+</div>
+<div className="iso-drawings" aria-live="polite">
+<div className="iso-drawing"><a href="/assets/solutions/aws-dual-az-plan.svg" target="_blank" rel="noopener"><img src="/assets/solutions/aws-dual-az-plan.png" alt="Both APIs write to RDS primary. The dashed purple line carries replication." /></a><div className="iso-legend"><a href="/assets/solutions/aws-dual-az-plan.svg" target="_blank" rel="noopener">Plan SVG ↗</a> Both APIs write to RDS primary. The dashed purple line carries replication.</div></div>
+<div className="iso-drawing"><a href="/assets/plates/aws-dual-az.svg" target="_blank" rel="noopener"><img src="/assets/plates/aws-dual-az.png" alt="The two private tiers sit in different zones. The write from API B crosses the gap." /></a><div className="iso-legend"><a href="/assets/plates/aws-dual-az.svg" target="_blank" rel="noopener">Isometric SVG ↗</a> The two private tiers sit in different zones. The write from API B crosses the gap.</div></div>
+</div>
+</div>
+
+## Read the database end first
+
+There are two solid arrows **into** RDS primary and one dashed arrow **out**. The solid arrows describe application traffic. The dashed arrow describes synchronous replication to a single standby in the other zone. In this RDS deployment, the standby does not serve application reads.
+
+## What changes during failover?
+
+Treat this drawing as a snapshot before failover. The application uses the database endpoint. After a role change, check which instance is now primary before moving any arrows. A line to the nearest database would hide the very dependency this drawing is meant to show.
+
+The two lanes show one possible request in each zone. They leave out the ALB subnets, security groups and other possible target selections.
+
+## Try one edit
+
+Download the project above. Paste this into your coding agent in the download folder, or open the project in [Studio](/guides/studio) and make the edit on a copy.
+
+```text
+Install iso-topology with npm install -g @nexusfox88/iso-topology@latest if needed.
+Open aws-dual-az.isotopo.json in this folder. On a copy, remove only the link from API B to RDS primary. Keep both database instances and the replication link.
+Save as changed.isotopo.json. Use isotopo review to report the exact connection removed and any other changes.
+```
+
+Seven nodes remain. Six links survive. The load balancer can still reach Web B, but the diagram no longer shows a write path from API B.
+
+To reproduce the drawings and check the edit locally, run these commands in that folder. Skip the install line if you already have the [CLI](/getting-started/01-install).
+
+```sh
+npm install -g @nexusfox88/iso-topology@latest
+isotopo render --projection top aws-dual-az.isotopo.json plan
+isotopo render --projection iso aws-dual-az.isotopo.json perspective
+isotopo review aws-dual-az.isotopo.json changed.isotopo.json
+```
+
+Match the removed connection in the review output, including the two ports.
+
+```text
+Connections: 0 added, 1 removed, 6 preserved
+  - az_b/api_b.port-back → az_a/db.port-front-23
+Routes: 6 unchanged, 0 changed, 0 unverified
+```
+
+Design references · [RDS single standby](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZSingleStandby.html) · [draw.io AWS groups](https://www.drawio.com/docs/diagram-types/aws-diagrams/)
+
+[Trace the public entry point](/examples/aws-confluence) · [All walkthroughs](/solutions)
+
+---
+
+## Trace a branch connection through an Azure hub
+Source: https://iso-topology.beauty/solutions/azure-hub-spoke
+
+Check the VPN gateway and firewall shared by two spokes, then isolate the route to a private SQL endpoint.
+
+A branch office can reach the web app. Its SQL connection times out. Find the last shared hop before investigating the two destinations separately.
+
+<div className="iso-blueprint not-prose" lang="en">
+<div className="iso-view-tools">
+<a href="/assets/solutions/azure-spokes.isotopo.json" download="azure-spokes.isotopo.json">Download project ↓</a>
+<div className="iso-view-choice"><button type="button" data-swap="">Show isometric</button><button type="button" data-pair="" aria-pressed="false">Compare</button></div>
+</div>
+<div className="iso-drawings" aria-live="polite">
+<div className="iso-drawing"><a href="/assets/solutions/azure-spokes-plan.svg" target="_blank" rel="noopener"><img src="/assets/solutions/azure-spokes-plan.png" alt="Both paths pass through VPN Gateway and Firewall. Only the lower branch reaches SQL." /></a><div className="iso-legend"><a href="/assets/solutions/azure-spokes-plan.svg" target="_blank" rel="noopener">Plan SVG ↗</a> Both paths pass through VPN Gateway and Firewall. Only the lower branch reaches SQL.</div></div>
+<div className="iso-drawing"><a href="/assets/solutions/azure-spokes.svg" target="_blank" rel="noopener"><img src="/assets/solutions/azure-spokes.png" alt="The gateway and firewall share the hub. Each spoke represents a different private endpoint." /></a><div className="iso-legend"><a href="/assets/solutions/azure-spokes.svg" target="_blank" rel="noopener">Isometric SVG ↗</a> The gateway and firewall share the hub. Each spoke represents a different private endpoint.</div></div>
+</div>
+</div>
+
+## Locate the split
+
+The dashed leg represents the branch tunnel. The arrows after the gateway trace two intended outbound paths through the hub firewall. Each spoke contains a private endpoint for the named service. The service icons stand for those destinations.
+
+## Check one destination at a time
+
+1. Resolve the SQL hostname from the branch and compare it with the expected private IP.
+2. For that IP, check the effective route and the firewall decision. A successful connection to the app only exercises the other branch.
+3. Trace the return route to the branch as well. This drawing only shows the outbound direction.
+
+The example assumes peering, forwarding and routing have been configured for both spokes. The arrows describe intended traffic. Verify the actual settings in the environment.
+
+## Try one edit
+
+Download the project above. Paste this into your coding agent in the download folder, or open the project in [Studio](/guides/studio) and make the edit on a copy.
+
+```text
+Install iso-topology with npm install -g @nexusfox88/iso-topology@latest if needed.
+Open azure-spokes.isotopo.json in this folder. Remove only Firewall → SQL Database on a copy. Leave the app spoke and the branch VPN path intact.
+Save as changed.isotopo.json. Use isotopo review to report the exact connection removed and any other changes.
+```
+
+Five nodes and three links remain. Trace Branch → VPN Gateway → Firewall → App Service again.
+
+To reproduce the drawings and check the edit locally, run these commands in that folder. Skip the install line if you already have the [CLI](/getting-started/01-install).
+
+```sh
+npm install -g @nexusfox88/iso-topology@latest
+isotopo render --projection top azure-spokes.isotopo.json plan
+isotopo render --projection iso azure-spokes.isotopo.json perspective
+isotopo review azure-spokes.isotopo.json changed.isotopo.json
+```
+
+Match the removed connection in the review output, including the two ports.
+
+```text
+Connections: 0 added, 1 removed, 3 preserved
+  - hub/fw.port-right-76 → data/db.port-left
+Routes: 3 unchanged, 0 changed, 0 unverified
+```
+
+Design references · [Azure Architecture Center](https://learn.microsoft.com/en-us/azure/architecture/networking/architecture/hub-spoke) · [draw.io Azure blocks](https://www.drawio.com/docs/diagram-types/azure-diagrams/)
+
+[Separate DNS from the VPN path](/examples/hybrid-tunnel) · [All walkthroughs](/solutions)
+
+---
+
+## Trace redundant paths in a leaf-spine fabric
+Source: https://iso-topology.beauty/solutions/data-center-network
+
+Trace both spines to each rack. Compare losing a spine uplink with losing the single link from Leaf A to Rack 01.
+
+Rack 01 has two paths from the spine layer. Count how many of them use **Leaf A**. Now look for a cable that both paths depend on.
+
+<div className="iso-blueprint not-prose" lang="en">
+<div className="iso-view-tools">
+<a href="/assets/solutions/fabric.isotopo.json" download="fabric.isotopo.json">Download project ↓</a>
+<div className="iso-view-choice"><button type="button" data-swap="">Show isometric</button><button type="button" data-pair="" aria-pressed="false">Compare</button></div>
+</div>
+<div className="iso-drawings" aria-live="polite">
+<div className="iso-drawing"><a href="/assets/solutions/fabric-plan.svg" target="_blank" rel="noopener"><img src="/assets/solutions/fabric-plan.png" alt="Amber and cyan trace the two spines. Both routes into Rack 01 share the last white link." /></a><div className="iso-legend"><a href="/assets/solutions/fabric-plan.svg" target="_blank" rel="noopener">Plan SVG ↗</a> Amber and cyan trace the two spines. Both routes into Rack 01 share the last white link.</div></div>
+<div className="iso-drawing"><a href="/assets/solutions/fabric.svg" target="_blank" rel="noopener"><img src="/assets/solutions/fabric.png" alt="Each rack has one access switch in this example. Follow the white links outwards from the blue leaves." /></a><div className="iso-legend"><a href="/assets/solutions/fabric.svg" target="_blank" rel="noopener">Isometric SVG ↗</a> Each rack has one access switch in this example. Follow the white links outwards from the blue leaves.</div></div>
+</div>
+</div>
+
+## Compare two maintenance windows
+
+| Cable taken out | Remaining path to Rack 01 | Path to Rack 02 |
+| --- | --- | --- |
+| Spine A → Leaf A | Spine B → Leaf A → Rack 01 | Both spines via Leaf B |
+| Leaf A → Rack 01 | None | Both spines via Leaf B |
+
+## Check the last metre
+
+The square in the plan contains all four spine-to-leaf links. The two white links sit outside that square. A second spine adds another route into each leaf, but a cut on a single rack connection still isolates that rack.
+
+Use the isometric view to match the leaf names to the cabinets. Before maintenance, verify the physical ports and live forwarding state against your inventory. Each rack here stands for one attached system. Arrows show the direction of the trace on bidirectional links, and cabinet height is illustrative.
+
+## Try one edit
+
+Download the project above. Paste this into your coding agent in the download folder, or open the project in [Studio](/guides/studio) and make the edit on a copy.
+
+```text
+Install iso-topology with npm install -g @nexusfox88/iso-topology@latest if needed.
+Open fabric.isotopo.json in this folder. Remove only Leaf A → Rack 01 on a copy. Keep all four spine-to-leaf links and the Rack 02 connection.
+Save as changed.isotopo.json. Use isotopo review to report the exact connection removed and any other changes.
+```
+
+Six nodes and five links remain. Both spines still reach Leaf A. Neither has a path to Rack 01.
+
+To reproduce the drawings and check the edit locally, run these commands in that folder. Skip the install line if you already have the [CLI](/getting-started/01-install).
+
+```sh
+npm install -g @nexusfox88/iso-topology@latest
+isotopo render --projection top fabric.isotopo.json plan
+isotopo render --projection iso fabric.isotopo.json perspective
+isotopo review fabric.isotopo.json changed.isotopo.json
+```
+
+Match the removed connection in the review output, including the two ports.
+
+```text
+Connections: 0 added, 1 removed, 5 preserved
+  - leaf_a.port-right → rack_a.port-left
+Routes: 5 unchanged, 0 changed, 0 unverified
+```
+
+Design references · [draw.io rack diagrams](https://www.drawio.com/docs/diagram-types/rack-diagrams/) · [Network diagrams](https://www.drawio.com/docs/diagram-types/network-diagrams/)
+
+[Map a smaller network](/examples/home-lab) · [All walkthroughs](/solutions)
+
+---
+
+## Follow a factory reading from the floor to BigQuery
+Source: https://iso-topology.beauty/solutions/industrial-iot
+
+Follow a vibration sensor and an HTTPS power meter through Pub/Sub and Dataflow. Compare the archive and reporting paths for a missing reading.
+
+The raw archive contains the 14:05 meter reading. The reporting table has a gap. Before restarting the floor gateway, check whether this meter uses it at all.
+
+<div className="iso-blueprint not-prose" lang="en">
+<div className="iso-view-tools">
+<a href="/assets/solutions/factory.isotopo.json" download="factory.isotopo.json">Download project ↓</a>
+<div className="iso-view-choice"><button type="button" data-swap="">Show isometric</button><button type="button" data-pair="" aria-pressed="false">Compare</button></div>
+</div>
+<div className="iso-drawings" aria-live="polite">
+<div className="iso-drawing"><a href="/assets/solutions/factory-plan.svg" target="_blank" rel="noopener"><img src="/assets/solutions/factory-plan.png" alt="The vibration sensor needs a BLE gateway. The meter publishes directly to Pub/Sub over HTTPS." /></a><div className="iso-legend"><a href="/assets/solutions/factory-plan.svg" target="_blank" rel="noopener">Plan SVG ↗</a> The vibration sensor needs a BLE gateway. The meter publishes directly to Pub/Sub over HTTPS.</div></div>
+<div className="iso-drawing"><a href="/assets/solutions/factory.svg" target="_blank" rel="noopener"><img src="/assets/solutions/factory.png" alt="The two inputs share a stream processor. The red archive and green query paths have separate destinations." /></a><div className="iso-legend"><a href="/assets/solutions/factory.svg" target="_blank" rel="noopener">Isometric SVG ↗</a> The two inputs share a stream processor. The red archive and green query paths have separate destinations.</div></div>
+</div>
+</div>
+
+## Start with the reading ID
+
+For this example each device sends a device ID, event time and sequence number. Look up the same three values in the archive and in the table. A nearby timestamp might be a different reading.
+
+## Work back from the missing output
+
+- **Archive only.** Check the transform and the BigQuery write result for this reading. Compare the event time with the partition queried by the report.
+- **Neither output.** Check the publisher and Pub/Sub subscription. For the BLE sensor, also inspect the edge gateway. The meter has its own authorised HTTPS publisher.
+
+Dataflow has two outputs in this design. Successful archival tells you that one branch ran. The other branch can still filter a record, reject a row or deliver it later.
+
+## Try one edit
+
+Download the project above. Paste this into your coding agent in the download folder, or open the project in [Studio](/guides/studio) and make the edit on a copy.
+
+```text
+Install iso-topology with npm install -g @nexusfox88/iso-topology@latest if needed.
+Open factory.isotopo.json in this folder. Remove only Dataflow → BigQuery on a copy. Preserve the Cloud Storage branch and both inputs to Pub/Sub.
+Save as changed.isotopo.json. Use isotopo review to report the exact connection removed and any other changes.
+```
+
+Seven nodes and five links remain. Both devices can still reach Storage in the drawing. Neither can reach BigQuery.
+
+To reproduce the drawings and check the edit locally, run these commands in that folder. Skip the install line if you already have the [CLI](/getting-started/01-install).
+
+```sh
+npm install -g @nexusfox88/iso-topology@latest
+isotopo render --projection top factory.isotopo.json plan
+isotopo render --projection iso factory.isotopo.json perspective
+isotopo review factory.isotopo.json changed.isotopo.json
+```
+
+Match the removed connection in the review output, including the two ports.
+
+```text
+Connections: 0 added, 1 removed, 5 preserved
+  - ingest/flow.port-front → query/bq.port-left
+Routes: 5 unchanged, 0 changed, 0 unverified
+```
+
+Design references · [Dataflow → BigQuery](https://docs.cloud.google.com/dataflow/docs/guides/write-to-bigquery) · [draw.io IoT template](https://github.com/jgraph/drawio-diagrams/blob/844e04e13de45dec8e5c57b503b66ef859517bca/templates/gcp/internet_of_things_sensor_stream_ingest_and_processing.xml)
+
+[Inspect the two publishers](/examples/gcp-sensors) · [All walkthroughs](/solutions)
+
+---
+
+## Separate checkout redirects from payment webhooks
+Source: https://iso-topology.beauty/solutions/payment-processing
+
+Trace two paths out of a hosted checkout. Find the server-side event that updates an order and check what happens when the same delivery arrives twice.
+
+The customer sees a return page, but the warehouse has no order. Start at **Checkout** and follow each outgoing arrow to its last stop.
+
+<div className="iso-blueprint not-prose" lang="en">
+<div className="iso-view-tools">
+<a href="/assets/solutions/checkout.isotopo.json" download="checkout.isotopo.json">Download project ↓</a>
+<div className="iso-view-choice"><button type="button" data-swap="">Show isometric</button><button type="button" data-pair="" aria-pressed="false">Compare</button></div>
+</div>
+<div className="iso-drawings" aria-live="polite">
+<div className="iso-drawing"><a href="/assets/solutions/checkout-plan.svg" target="_blank" rel="noopener"><img src="/assets/solutions/checkout-plan.png" alt="The dashed browser redirect ends at Return page. The orange delivery enters Verify." /></a><div className="iso-legend"><a href="/assets/solutions/checkout-plan.svg" target="_blank" rel="noopener">Plan SVG ↗</a> The dashed browser redirect ends at Return page. The orange delivery enters Verify.</div></div>
+<div className="iso-drawing"><a href="/assets/solutions/checkout.svg" target="_blank" rel="noopener"><img src="/assets/solutions/checkout.png" alt="Only the verified event path reaches Orders and Fulfilment in this design." /></a><div className="iso-legend"><a href="/assets/solutions/checkout.svg" target="_blank" rel="noopener">Isometric SVG ↗</a> Only the verified event path reaches Orders and Fulfilment in this design.</div></div>
+</div>
+</div>
+
+## Follow one order through the handler
+
+In this example the browser shows the order status. A server-side webhook handles the update. Verify the signature against the original request body, confirm the payment status and match the payment to the expected order before marking it paid.
+
+## Replay one event on paper
+
+Imagine the order was committed but the response to the provider was lost. The provider delivers the same event again.
+
+- **Event IDs** identifies a repeated delivery. Store the event ID and order transition atomically so a crash between writes cannot leave an order stuck.
+- **Orders** also guards the transition to paid. Two different events can refer to the same purchase. Give the fulfilment operation its own stable order key.
+
+The diagram shows the handler's decisions in sequence. The event register and orders can share one database transaction. To investigate a real incident, compare delivery attempts, the recorded event and the order transition.
+
+## Try one edit
+
+Download the project above. Paste this into your coding agent in the download folder, or open the project in [Studio](/guides/studio) and make the edit on a copy.
+
+```text
+Install iso-topology with npm install -g @nexusfox88/iso-topology@latest if needed.
+Open checkout.isotopo.json in this folder. On a copy, disconnect Checkout → Verify. Preserve the browser redirect and all downstream steps.
+Save as changed.isotopo.json. Use isotopo review to report the exact connection removed and any other changes.
+```
+
+Seven nodes and five connections remain. The customer can reach Return page. There is no longer a path from Checkout to Orders.
+
+To reproduce the drawings and check the edit locally, run these commands in that folder. Skip the install line if you already have the [CLI](/getting-started/01-install).
+
+```sh
+npm install -g @nexusfox88/iso-topology@latest
+isotopo render --projection top checkout.isotopo.json plan
+isotopo render --projection iso checkout.isotopo.json perspective
+isotopo review checkout.isotopo.json changed.isotopo.json
+```
+
+Match the removed connection in the review output, including the two ports.
+
+```text
+Connections: 0 added, 1 removed, 5 preserved
+  - pay.port-front → hook.port-back
+Routes: 5 unchanged, 0 changed, 0 unverified
+```
+
+Design references · [Stripe webhooks](https://docs.stripe.com/webhooks) · [Checkout fulfilment](https://docs.stripe.com/checkout/fulfillment) · [draw.io data flows](https://www.drawio.com/docs/diagram-types/data-flow-diagrams/)
+
+[Review the diagram in CI](/articles/verify-architecture-diagram-changes) · [All walkthroughs](/solutions)
+
+---
+
 ## 给你的 Agent 安装绘图 Skill
 Source: https://iso-topology.beauty/zh/agent/skill
 
@@ -14454,6 +14826,8 @@ jobs:
 
 [试着改一条查询路径](/zh/guides/open-source-architecture-diagram-tools) · [给已有系统增加队列](/zh/articles/edit-architecture-diagrams-with-ai) · [运行 12 个参考案例](https://github.com/NexusFox88/iso-topology/tree/main/tools/diagram_review)
 
+[顾客已付款，订单为什么还在等待？](/zh/solutions/payment-processing)
+
 ---
 
 ## iso-topology 是什么？与 Coding Agent 一起绘制架构图
@@ -14699,6 +15073,8 @@ isotopo studio aws-confluence.isotopo.json
 [English](/examples/aws-confluence) · [安装 iso-topology](/zh/getting-started/01-install) · [Gallery](/gallery)
 
 [如果一个可用区离线，EKS 还能剩几个副本？](/zh/examples/eks-failure-domains)
+
+[B 区的写请求去了哪里？](/zh/solutions/aws-multi-az)
 
 ---
 
@@ -15013,6 +15389,8 @@ isotopo studio gcp-sensors.isotopo.json
 
 [English](/examples/gcp-sensors) · [安装 iso-topology](/zh/getting-started/01-install) · [Gallery](/gallery)
 
+[归档里有电表读数，为什么报表里没有？](/zh/solutions/industrial-iot)
+
 ---
 
 ## 家庭实验室里的摄像头、MQTT 和 VLAN 怎么画
@@ -15055,6 +15433,8 @@ isotopo render --projection top --report home-lab.isotopo.json plan
 [换成自己的设备图标](/zh/examples/custom-logos) · [分开画 DNS 查询和应用流量](/zh/examples/hybrid-tunnel)
 
 [English](/examples/home-lab) · [安装 iso-topology](/zh/getting-started/01-install) · [Gallery](/gallery)
+
+[哪座机柜会失去最后一条路径？](/zh/solutions/data-center-network)
 
 ---
 
@@ -15099,6 +15479,8 @@ isotopo review hybrid-tunnel.isotopo.json missing-forwarder.isotopo.json --json
 [draw.io 的网络基础设施教程](https://www.drawio.com/docs/diagram-types/network-diagrams/)讨论了物理和逻辑视图。这个版本用两块等距底板区分站点，用线型区分查询和应用访问。
 
 [English](/examples/hybrid-tunnel) · [安装 iso-topology](/zh/getting-started/01-install) · [Gallery](/gallery)
+
+[分支办公室通过哪个入口访问 SQL？](/zh/solutions/azure-hub-spoke)
 
 ---
 
@@ -16946,7 +17328,7 @@ Source: https://iso-topology.beauty/zh
 <div className="iso-sheet-tools"><a href="/zh/examples/eks-failure-domains">查看 EKS 部署 ↗</a><a href="/assets/eks/01-concentrated.isotopo.json" download="01-concentrated.isotopo.json">下载项目 ↓</a></div></div>
 </section>
 <section className="iso-projects" aria-labelledby="iso-projects-title">
-<div className="iso-project-head"><h2 id="iso-projects-title">选一张图，改成自己的架构</h2><a href="/gallery">浏览全部案例 ↗</a></div>
+<div className="iso-project-head"><h2 id="iso-projects-title">选一张图，改成自己的架构</h2><div className="iso-project-links"><a href="/zh/solutions">对照两种视图 ↗</a><a href="/gallery">浏览全部案例 ↗</a></div></div>
 <div className="iso-project-grid">
 <div><a href="/zh/examples/home-lab"><span style={{background:"#fff9ee"}}><img loading="lazy" src="/assets/field-notes/home-lab.svg" alt="" /></span><h3>画出家庭网络 ↗</h3></a><p>给车库添一台摄像头，标出哪台录像机来拉流。</p><a href="/assets/field-notes/home-lab.isotopo.json" download="home-lab.isotopo.json">下载项目 ↓</a></div>
 <div><a href="/zh/examples/hybrid-tunnel"><span style={{background:"#081528"}}><img loading="lazy" src="/assets/plates/hybrid-tunnel.svg" alt="" /></span><h3>排查私有 API 连接 ↗</h3></a><p>IP 可以访问，域名却不通。分开追踪 DNS 查询和 VPN 连接。</p><a href="/assets/plates/hybrid-tunnel.isotopo.json" download="hybrid-tunnel.isotopo.json">下载项目 ↓</a></div>
@@ -17252,3 +17634,365 @@ Agent 应读取已有项目，返回更新后的图片和项目。改名、补�
 <link rel="alternate" hrefLang="zh" href="https://iso-topology.beauty/zh/quickstart" />
 
 想从云应用开始？可以使用可下载项目，[绘制 AWS 架构图，再加入 SQS](/zh/guides/agent-isometric-cloud-architecture)。
+
+---
+
+## 对照两种视图，读懂同一套架构
+Source: https://iso-topology.beauty/zh/solutions
+
+从跨区写入、工厂数据到机柜接线。每篇实战都提供一张平面图、一张等距图和生成两张图的可编辑工程。
+
+<div className="iso-gallery iso-atlas" data-home-path="/zh/solutions" lang="zh">
+<div className="iso-atlas-intro"><h1>架构实战</h1><p>用平面图追踪连线，用等距图核对部署位置。每组图都来自同一份可编辑工程。</p></div>
+
+<a className="iso-study" href="/zh/solutions/aws-multi-az">
+<div className="iso-study-intro"><span>AWS · 多可用区</span><h2>B 区的写请求去了哪里？</h2><strong>查看路径 →</strong></div>
+<div className="iso-drawing"><img src="/assets/solutions/aws-dual-az-plan.png" alt="两台 API 都写入 RDS 主库。紫色虚线表示主备复制。" loading="eager" /><div className="iso-legend">平面图</div></div><div className="iso-drawing"><img src="/assets/plates/aws-dual-az.png" alt="两组私有服务分处两个可用区。API B 的写入要跨区。" loading="eager" /><div className="iso-legend">等距图</div></div>
+</a>
+
+<a className="iso-study" href="/zh/solutions/azure-hub-spoke">
+<div className="iso-study-intro"><span>Azure · 混合网络</span><h2>分支办公室通过哪个入口访问 SQL？</h2><strong>查看路径 →</strong></div>
+<div className="iso-drawing"><img src="/assets/solutions/azure-spokes-plan.png" alt="两条路径都经过 VPN Gateway 和 Firewall，只有下方分支通往 SQL。" loading="lazy" /><div className="iso-legend">平面图</div></div><div className="iso-drawing"><img src="/assets/solutions/azure-spokes.png" alt="网关和防火墙在中心网络。两块独立底板分别代表两个辐射网络中的私有终结点。" loading="lazy" /><div className="iso-legend">等距图</div></div>
+</a>
+
+<a className="iso-study" href="/zh/solutions/industrial-iot">
+<div className="iso-study-intro"><span>Google Cloud · 工业物联网</span><h2>归档里有电表读数，为什么报表里没有？</h2><strong>查看路径 →</strong></div>
+<div className="iso-drawing"><img src="/assets/solutions/factory-plan.png" alt="振动传感器需要蓝牙网关。电表通过 HTTPS 直接向 Pub/Sub 发布消息。" loading="lazy" /><div className="iso-legend">平面图</div></div><div className="iso-drawing"><img src="/assets/solutions/factory.png" alt="两条输入共用流处理服务。红线指向原始归档，绿线指向查询表。" loading="lazy" /><div className="iso-legend">等距图</div></div>
+</a>
+
+<a className="iso-study" href="/zh/solutions/payment-processing">
+<div className="iso-study-intro"><span>电商 · 支付处理</span><h2>顾客已付款，订单为什么还在等待？</h2><strong>查看路径 →</strong></div>
+<div className="iso-drawing"><img src="/assets/solutions/checkout-plan.png" alt="浏览器沿虚线跳转到 Return page。服务端事件沿橙色箭头进入 Verify。" loading="lazy" /><div className="iso-legend">平面图</div></div><div className="iso-drawing"><img src="/assets/solutions/checkout.png" alt="在这套设计中，只有经过验证的事件才能到达订单和履约环节。" loading="lazy" /><div className="iso-legend">等距图</div></div>
+</a>
+
+<a className="iso-study" href="/zh/solutions/data-center-network">
+<div className="iso-study-intro"><span>数据中心 · 叶脊网络</span><h2>哪座机柜会失去最后一条路径？</h2><strong>查看路径 →</strong></div>
+<div className="iso-drawing"><img src="/assets/solutions/fabric-plan.png" alt="黄色和青色分别从两台脊交换机出发。到达 Rack 01 的两条路径共用最后一段白线。" loading="lazy" /><div className="iso-legend">平面图</div></div><div className="iso-drawing"><img src="/assets/solutions/fabric.png" alt="这里每座机柜只接一台叶交换机。从蓝色节点沿白线向外追踪。" loading="lazy" /><div className="iso-legend">等距图</div></div>
+</a>
+
+<a className="iso-study-footer" href="/gallery">浏览完整作品库 ↗</a>
+</div>
+
+---
+
+## 追踪 AWS 双可用区中的一次写入
+Source: https://iso-topology.beauty/zh/solutions/aws-multi-az
+
+从负载均衡器追到 RDS 主库，区分两条应用写入路径和一条跨区复制路径。
+
+一位用户通过 **Web B** 保存修改。离它最近的数据库标着 **Standby**。顺着 **API B** 出发的实线走，就能找到接收写入的实例。
+
+<div className="iso-blueprint not-prose" lang="zh">
+<div className="iso-view-tools">
+<a href="/assets/plates/aws-dual-az.isotopo.json" download="aws-dual-az.isotopo.json">下载工程 ↓</a>
+<div className="iso-view-choice"><button type="button" data-swap="">切到等距图</button><button type="button" data-pair="" aria-pressed="false">对照</button></div>
+</div>
+<div className="iso-drawings" aria-live="polite">
+<div className="iso-drawing"><a href="/assets/solutions/aws-dual-az-plan.svg" target="_blank" rel="noopener"><img src="/assets/solutions/aws-dual-az-plan.png" alt="两台 API 都写入 RDS 主库。紫色虚线表示主备复制。" /></a><div className="iso-legend"><a href="/assets/solutions/aws-dual-az-plan.svg" target="_blank" rel="noopener">平面图 SVG ↗</a> 两台 API 都写入 RDS 主库。紫色虚线表示主备复制。</div></div>
+<div className="iso-drawing"><a href="/assets/plates/aws-dual-az.svg" target="_blank" rel="noopener"><img src="/assets/plates/aws-dual-az.png" alt="两组私有服务分处两个可用区。API B 的写入要跨区。" /></a><div className="iso-legend"><a href="/assets/plates/aws-dual-az.svg" target="_blank" rel="noopener">等距图 SVG ↗</a> 两组私有服务分处两个可用区。API B 的写入要跨区。</div></div>
+</div>
+</div>
+
+## 从数据库反向读图
+
+RDS primary 有两条实线入站，一条虚线出站。实线表示应用写入。虚线表示主库向另一个可用区的单个备用实例同步复制。这种 RDS 部署中的备用实例不承接应用读请求。
+
+## 如果发生故障切换
+
+图中记录的是切换前的角色。应用连接数据库端点，切换后先确认哪个实例成为主库，再改写入箭头。如果只把 API 连到最近的数据库，图上最值得评审的跨区依赖就丢了。
+
+每条泳道各举一条可能的请求路径。图中省略了 ALB 所在子网、安全组和其他可能的目标选择。
+
+## 自己改一条线
+
+下载上方工程，在下载目录把这段话交给编程 Agent，或用 [Studio](/zh/guides/studio) 打开副本手动修改。
+
+```text
+如果还没有 iso-topology，运行 npm install -g @nexusfox88/iso-topology@latest 安装。
+在当前目录打开 aws-dual-az.isotopo.json。在副本里只移除 API B 到 RDS primary 的连线。保留两个数据库实例和主备复制。
+另存为 changed.isotopo.json。用 isotopo review 列出被删除的连接和其他变化。
+```
+
+应保留 7 个节点、6 条连线。负载均衡器仍能到达 Web B，但图上已经没有从 API B 出发的写入路径。
+
+在同一目录运行以下命令，重新导出原图并核对修改。已安装 [CLI](/zh/getting-started/01-install) 可跳过第一行。
+
+```sh
+npm install -g @nexusfox88/iso-topology@latest
+isotopo render --projection top aws-dual-az.isotopo.json plan
+isotopo render --projection iso aws-dual-az.isotopo.json perspective
+isotopo review aws-dual-az.isotopo.json changed.isotopo.json
+```
+
+核对输出中的连接记录，端口名称也应一致。
+
+```text
+Connections: 0 added, 1 removed, 6 preserved
+  - az_b/api_b.port-back → az_a/db.port-front-23
+Routes: 6 unchanged, 0 changed, 0 unverified
+```
+
+设计参考 · [RDS single standby](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZSingleStandby.html) · [draw.io AWS groups](https://www.drawio.com/docs/diagram-types/aws-diagrams/)
+
+[继续追踪公网入口](/zh/examples/aws-confluence) · [全部架构实战](/zh/solutions)
+
+---
+
+## 从分支办公室追到 Azure 的两个辐射网络
+Source: https://iso-topology.beauty/zh/solutions/azure-hub-spoke
+
+对照两条共享 VPN 网关和防火墙的路径，检查通往 SQL 私有终结点的分支。
+
+分支办公室能访问 Web 应用，连接 SQL 却超时了。先找出两条路径最后一个共用的节点，再分别检查两个目的地。
+
+<div className="iso-blueprint not-prose" lang="zh">
+<div className="iso-view-tools">
+<a href="/assets/solutions/azure-spokes.isotopo.json" download="azure-spokes.isotopo.json">下载工程 ↓</a>
+<div className="iso-view-choice"><button type="button" data-swap="">切到等距图</button><button type="button" data-pair="" aria-pressed="false">对照</button></div>
+</div>
+<div className="iso-drawings" aria-live="polite">
+<div className="iso-drawing"><a href="/assets/solutions/azure-spokes-plan.svg" target="_blank" rel="noopener"><img src="/assets/solutions/azure-spokes-plan.png" alt="两条路径都经过 VPN Gateway 和 Firewall，只有下方分支通往 SQL。" /></a><div className="iso-legend"><a href="/assets/solutions/azure-spokes-plan.svg" target="_blank" rel="noopener">平面图 SVG ↗</a> 两条路径都经过 VPN Gateway 和 Firewall，只有下方分支通往 SQL。</div></div>
+<div className="iso-drawing"><a href="/assets/solutions/azure-spokes.svg" target="_blank" rel="noopener"><img src="/assets/solutions/azure-spokes.png" alt="网关和防火墙在中心网络。两块独立底板分别代表两个辐射网络中的私有终结点。" /></a><div className="iso-legend"><a href="/assets/solutions/azure-spokes.svg" target="_blank" rel="noopener">等距图 SVG ↗</a> 网关和防火墙在中心网络。两块独立底板分别代表两个辐射网络中的私有终结点。</div></div>
+</div>
+</div>
+
+## 找出路径从哪里分开
+
+虚线表示办公室到 Azure 的 VPN 隧道。流量经过网关后，由中心网络的防火墙分别转发。两个辐射网络各有一个私有终结点，图标标出它们关联的服务。
+
+## 分别验证两个目的地
+
+1. 从办公室解析 SQL 主机名，和预期的私有 IP 对照。
+2. 对这个 IP 检查生效的路由和防火墙决策。Web 应用能访问，只验证了另一条分支。
+3. 沿相反方向检查返回办公室的路由。图中只画了去程。
+
+这个例子假设两个辐射网络的对等互连、转发与路由都已配置。箭头记录预期路径，实际配置仍需在环境中核对。
+
+## 自己改一条线
+
+下载上方工程，在下载目录把这段话交给编程 Agent，或用 [Studio](/zh/guides/studio) 打开副本手动修改。
+
+```text
+如果还没有 iso-topology，运行 npm install -g @nexusfox88/iso-topology@latest 安装。
+在当前目录打开 azure-spokes.isotopo.json。在副本中只删除 Firewall 到 SQL Database 的连线。保留应用分支和办公室的 VPN 路径。
+另存为 changed.isotopo.json。用 isotopo review 列出被删除的连接和其他变化。
+```
+
+应剩 5 个节点、3 条连线。再走一遍 Branch → VPN Gateway → Firewall → App Service。
+
+在同一目录运行以下命令，重新导出原图并核对修改。已安装 [CLI](/zh/getting-started/01-install) 可跳过第一行。
+
+```sh
+npm install -g @nexusfox88/iso-topology@latest
+isotopo render --projection top azure-spokes.isotopo.json plan
+isotopo render --projection iso azure-spokes.isotopo.json perspective
+isotopo review azure-spokes.isotopo.json changed.isotopo.json
+```
+
+核对输出中的连接记录，端口名称也应一致。
+
+```text
+Connections: 0 added, 1 removed, 3 preserved
+  - hub/fw.port-right-76 → data/db.port-left
+Routes: 3 unchanged, 0 changed, 0 unverified
+```
+
+设计参考 · [Azure Architecture Center](https://learn.microsoft.com/en-us/azure/architecture/networking/architecture/hub-spoke) · [draw.io Azure blocks](https://www.drawio.com/docs/diagram-types/azure-diagrams/)
+
+[把 DNS 查询和 VPN 路径分开](/zh/examples/hybrid-tunnel) · [全部架构实战](/zh/solutions)
+
+---
+
+## 检查叶脊网络中的冗余路径
+Source: https://iso-topology.beauty/zh/solutions/data-center-network
+
+从两台脊交换机追踪到机柜，对比一条上联中断和机柜唯一接入链路中断的影响。
+
+从脊交换机这一层到 Rack 01 有两条路径。数一下其中有几条经过 **Leaf A**，再找出它们共同依赖的那根线。
+
+<div className="iso-blueprint not-prose" lang="zh">
+<div className="iso-view-tools">
+<a href="/assets/solutions/fabric.isotopo.json" download="fabric.isotopo.json">下载工程 ↓</a>
+<div className="iso-view-choice"><button type="button" data-swap="">切到等距图</button><button type="button" data-pair="" aria-pressed="false">对照</button></div>
+</div>
+<div className="iso-drawings" aria-live="polite">
+<div className="iso-drawing"><a href="/assets/solutions/fabric-plan.svg" target="_blank" rel="noopener"><img src="/assets/solutions/fabric-plan.png" alt="黄色和青色分别从两台脊交换机出发。到达 Rack 01 的两条路径共用最后一段白线。" /></a><div className="iso-legend"><a href="/assets/solutions/fabric-plan.svg" target="_blank" rel="noopener">平面图 SVG ↗</a> 黄色和青色分别从两台脊交换机出发。到达 Rack 01 的两条路径共用最后一段白线。</div></div>
+<div className="iso-drawing"><a href="/assets/solutions/fabric.svg" target="_blank" rel="noopener"><img src="/assets/solutions/fabric.png" alt="这里每座机柜只接一台叶交换机。从蓝色节点沿白线向外追踪。" /></a><div className="iso-legend"><a href="/assets/solutions/fabric.svg" target="_blank" rel="noopener">等距图 SVG ↗</a> 这里每座机柜只接一台叶交换机。从蓝色节点沿白线向外追踪。</div></div>
+</div>
+</div>
+
+## 对比两种维护操作
+
+| 拔掉的线 | 到 Rack 01 的剩余路径 | 到 Rack 02 的路径 |
+| --- | --- | --- |
+| Spine A → Leaf A | Spine B → Leaf A → Rack 01 | 两台脊交换机均可经 Leaf B 到达 |
+| Leaf A → Rack 01 | 无 | 两台脊交换机均可经 Leaf B 到达 |
+
+## 检查最后一段接线
+
+平面图中心的方形包含全部四条脊叶连接。两条白线都在这个方形之外。增加第二台脊交换机以后，每台叶交换机多了一条上联，机柜最后一段接入仍然只有一条。
+
+用等距图核对交换机和机柜的对应关系。维护前仍要按现场清单检查物理端口和实际转发状态。这里每座机柜代表一组接入设备，双向链路上的箭头表示本次追踪方向，机柜高度仅作示意。
+
+## 自己改一条线
+
+下载上方工程，在下载目录把这段话交给编程 Agent，或用 [Studio](/zh/guides/studio) 打开副本手动修改。
+
+```text
+如果还没有 iso-topology，运行 npm install -g @nexusfox88/iso-topology@latest 安装。
+在当前目录打开 fabric.isotopo.json。在副本中只移除 Leaf A 到 Rack 01 的连接。保留全部四条脊叶链路和 Rack 02 的连接。
+另存为 changed.isotopo.json。用 isotopo review 列出被删除的连接和其他变化。
+```
+
+应保留 6 个节点和 5 条连接。两台脊交换机仍能到达 Leaf A，但都没有路径到达 Rack 01。
+
+在同一目录运行以下命令，重新导出原图并核对修改。已安装 [CLI](/zh/getting-started/01-install) 可跳过第一行。
+
+```sh
+npm install -g @nexusfox88/iso-topology@latest
+isotopo render --projection top fabric.isotopo.json plan
+isotopo render --projection iso fabric.isotopo.json perspective
+isotopo review fabric.isotopo.json changed.isotopo.json
+```
+
+核对输出中的连接记录，端口名称也应一致。
+
+```text
+Connections: 0 added, 1 removed, 5 preserved
+  - leaf_a.port-right → rack_a.port-left
+Routes: 5 unchanged, 0 changed, 0 unverified
+```
+
+设计参考 · [draw.io rack diagrams](https://www.drawio.com/docs/diagram-types/rack-diagrams/) · [Network diagrams](https://www.drawio.com/docs/diagram-types/network-diagrams/)
+
+[为家庭网络画分区](/zh/examples/home-lab) · [全部架构实战](/zh/solutions)
+
+---
+
+## 从工厂现场追踪一条读数到 BigQuery
+Source: https://iso-topology.beauty/zh/solutions/industrial-iot
+
+对照蓝牙振动传感器和 HTTPS 电表的上报路径，追踪 Dataflow 分开写入 Cloud Storage 和 BigQuery 的过程。
+
+原始归档里能找到 14:05 的电表读数，报表上却空了一格。重启车间网关之前，先看看这块电表是否经过它。
+
+<div className="iso-blueprint not-prose" lang="zh">
+<div className="iso-view-tools">
+<a href="/assets/solutions/factory.isotopo.json" download="factory.isotopo.json">下载工程 ↓</a>
+<div className="iso-view-choice"><button type="button" data-swap="">切到等距图</button><button type="button" data-pair="" aria-pressed="false">对照</button></div>
+</div>
+<div className="iso-drawings" aria-live="polite">
+<div className="iso-drawing"><a href="/assets/solutions/factory-plan.svg" target="_blank" rel="noopener"><img src="/assets/solutions/factory-plan.png" alt="振动传感器需要蓝牙网关。电表通过 HTTPS 直接向 Pub/Sub 发布消息。" /></a><div className="iso-legend"><a href="/assets/solutions/factory-plan.svg" target="_blank" rel="noopener">平面图 SVG ↗</a> 振动传感器需要蓝牙网关。电表通过 HTTPS 直接向 Pub/Sub 发布消息。</div></div>
+<div className="iso-drawing"><a href="/assets/solutions/factory.svg" target="_blank" rel="noopener"><img src="/assets/solutions/factory.png" alt="两条输入共用流处理服务。红线指向原始归档，绿线指向查询表。" /></a><div className="iso-legend"><a href="/assets/solutions/factory.svg" target="_blank" rel="noopener">等距图 SVG ↗</a> 两条输入共用流处理服务。红线指向原始归档，绿线指向查询表。</div></div>
+</div>
+</div>
+
+## 先确认是同一条读数
+
+例子中的设备发送设备 ID、事件时间和序列号。用这三个值同时查询归档和报表数据。时间相邻的记录可能来自另一次采集。
+
+## 从缺失的输出往回查
+
+- **只有归档有记录。** 检查转换逻辑和这条记录的 BigQuery 写入结果。再核对事件时间和报表查询的分区。
+- **两边都没有记录。** 检查发布端和 Pub/Sub 订阅。蓝牙传感器还要查边缘网关，电表使用独立授权的 HTTPS 发布端。
+
+这里的 Dataflow 作业有两个输出。归档成功说明其中一支已经执行，另一支仍可能过滤记录、拒绝写入或延迟到达。
+
+## 自己改一条线
+
+下载上方工程，在下载目录把这段话交给编程 Agent，或用 [Studio](/zh/guides/studio) 打开副本手动修改。
+
+```text
+如果还没有 iso-topology，运行 npm install -g @nexusfox88/iso-topology@latest 安装。
+在当前目录打开 factory.isotopo.json。在副本里只移除 Dataflow 到 BigQuery 的连线，保留 Cloud Storage 归档和 Pub/Sub 的两条输入。
+另存为 changed.isotopo.json。用 isotopo review 列出被删除的连接和其他变化。
+```
+
+应保留 7 个节点、5 条连线。图上两个设备都还有路径通往 Storage，都无法到达 BigQuery。
+
+在同一目录运行以下命令，重新导出原图并核对修改。已安装 [CLI](/zh/getting-started/01-install) 可跳过第一行。
+
+```sh
+npm install -g @nexusfox88/iso-topology@latest
+isotopo render --projection top factory.isotopo.json plan
+isotopo render --projection iso factory.isotopo.json perspective
+isotopo review factory.isotopo.json changed.isotopo.json
+```
+
+核对输出中的连接记录，端口名称也应一致。
+
+```text
+Connections: 0 added, 1 removed, 5 preserved
+  - ingest/flow.port-front → query/bq.port-left
+Routes: 5 unchanged, 0 changed, 0 unverified
+```
+
+设计参考 · [Dataflow → BigQuery](https://docs.cloud.google.com/dataflow/docs/guides/write-to-bigquery) · [draw.io IoT template](https://github.com/jgraph/drawio-diagrams/blob/844e04e13de45dec8e5c57b503b66ef859517bca/templates/gcp/internet_of_things_sensor_stream_ingest_and_processing.xml)
+
+[核对两条上报路径](/zh/examples/gcp-sensors) · [全部架构实战](/zh/solutions)
+
+---
+
+## 分清支付跳转和服务端回调
+Source: https://iso-topology.beauty/zh/solutions/payment-processing
+
+沿托管收银台的两条路径，找出触发订单更新的服务端事件，再推演同一事件重复投递时如何避免重复发货。
+
+顾客已经回到商店页面，仓库却没有收到订单。从 **Checkout** 出发，沿两条出线分别走到终点。
+
+<div className="iso-blueprint not-prose" lang="zh">
+<div className="iso-view-tools">
+<a href="/assets/solutions/checkout.isotopo.json" download="checkout.isotopo.json">下载工程 ↓</a>
+<div className="iso-view-choice"><button type="button" data-swap="">切到等距图</button><button type="button" data-pair="" aria-pressed="false">对照</button></div>
+</div>
+<div className="iso-drawings" aria-live="polite">
+<div className="iso-drawing"><a href="/assets/solutions/checkout-plan.svg" target="_blank" rel="noopener"><img src="/assets/solutions/checkout-plan.png" alt="浏览器沿虚线跳转到 Return page。服务端事件沿橙色箭头进入 Verify。" /></a><div className="iso-legend"><a href="/assets/solutions/checkout-plan.svg" target="_blank" rel="noopener">平面图 SVG ↗</a> 浏览器沿虚线跳转到 Return page。服务端事件沿橙色箭头进入 Verify。</div></div>
+<div className="iso-drawing"><a href="/assets/solutions/checkout.svg" target="_blank" rel="noopener"><img src="/assets/solutions/checkout.png" alt="在这套设计中，只有经过验证的事件才能到达订单和履约环节。" /></a><div className="iso-legend"><a href="/assets/solutions/checkout.svg" target="_blank" rel="noopener">等距图 SVG ↗</a> 在这套设计中，只有经过验证的事件才能到达订单和履约环节。</div></div>
+</div>
+</div>
+
+## 按订单号追踪一次回调
+
+在这个例子里，浏览器展示订单状态，服务端回调负责更新。用原始请求体验证签名，确认付款状态，再将款项与预期订单核对，最后才把订单改为已支付。
+
+## 假设同一条通知又到了一次
+
+订单已经写入，但支付平台没收到处理成功的响应，于是再次投递同一个事件。
+
+- **Event IDs** 识别重复投递。用同一事务记录事件 ID 和订单状态变更，避免处理进程在两次写入之间退出，导致订单卡住。
+- **Orders** 还需检查订单能否转为已支付。不同事件也可能对应同一笔购买。履约操作要用稳定的订单标识去重。
+
+图里按顺序画出处理逻辑，事件登记和订单更新可以放在同一个数据库事务中。排查实际故障时，对照投递记录、已登记的事件和订单状态变化。
+
+## 自己改一条线
+
+下载上方工程，在下载目录把这段话交给编程 Agent，或用 [Studio](/zh/guides/studio) 打开副本手动修改。
+
+```text
+如果还没有 iso-topology，运行 npm install -g @nexusfox88/iso-topology@latest 安装。
+在当前目录打开 checkout.isotopo.json。在副本中断开 Checkout 到 Verify 的连接，保留浏览器跳转和所有下游步骤。
+另存为 changed.isotopo.json。用 isotopo review 列出被删除的连接和其他变化。
+```
+
+应保留 7 个节点、5 条连接。顾客还能返回商店，但图上从收银台到订单的路径已经断了。
+
+在同一目录运行以下命令，重新导出原图并核对修改。已安装 [CLI](/zh/getting-started/01-install) 可跳过第一行。
+
+```sh
+npm install -g @nexusfox88/iso-topology@latest
+isotopo render --projection top checkout.isotopo.json plan
+isotopo render --projection iso checkout.isotopo.json perspective
+isotopo review checkout.isotopo.json changed.isotopo.json
+```
+
+核对输出中的连接记录，端口名称也应一致。
+
+```text
+Connections: 0 added, 1 removed, 5 preserved
+  - pay.port-front → hook.port-back
+Routes: 5 unchanged, 0 changed, 0 unverified
+```
+
+设计参考 · [Stripe webhooks](https://docs.stripe.com/webhooks) · [Checkout fulfilment](https://docs.stripe.com/checkout/fulfillment) · [draw.io data flows](https://www.drawio.com/docs/diagram-types/data-flow-diagrams/)
+
+[在 CI 中检查架构改动](/zh/articles/verify-architecture-diagram-changes) · [全部架构实战](/zh/solutions)

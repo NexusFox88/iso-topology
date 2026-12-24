@@ -1,0 +1,37 @@
+---
+title: "对照两种视图，读懂同一套架构"
+sidebarTitle: "解决方案"
+description: "从跨区写入、工厂数据到机柜接线。每篇实战都提供一张平面图、一张等距图和生成两张图的可编辑工程。"
+mode: "custom"
+---
+
+<div className="iso-gallery iso-atlas" data-home-path="/zh/solutions" lang="zh">
+<div className="iso-atlas-intro"><h1>架构实战</h1><p>用平面图追踪连线，用等距图核对部署位置。每组图都来自同一份可编辑工程。</p></div>
+
+<a className="iso-study" href="/zh/solutions/aws-multi-az">
+<div className="iso-study-intro"><span>AWS · 多可用区</span><h2>B 区的写请求去了哪里？</h2><strong>查看路径 →</strong></div>
+<div className="iso-drawing"><img src="/assets/solutions/aws-dual-az-plan.png" alt="两台 API 都写入 RDS 主库。紫色虚线表示主备复制。" loading="eager" /><div className="iso-legend">平面图</div></div><div className="iso-drawing"><img src="/assets/plates/aws-dual-az.png" alt="两组私有服务分处两个可用区。API B 的写入要跨区。" loading="eager" /><div className="iso-legend">等距图</div></div>
+</a>
+
+<a className="iso-study" href="/zh/solutions/azure-hub-spoke">
+<div className="iso-study-intro"><span>Azure · 混合网络</span><h2>分支办公室通过哪个入口访问 SQL？</h2><strong>查看路径 →</strong></div>
+<div className="iso-drawing"><img src="/assets/solutions/azure-spokes-plan.png" alt="两条路径都经过 VPN Gateway 和 Firewall，只有下方分支通往 SQL。" loading="lazy" /><div className="iso-legend">平面图</div></div><div className="iso-drawing"><img src="/assets/solutions/azure-spokes.png" alt="网关和防火墙在中心网络。两块独立底板分别代表两个辐射网络中的私有终结点。" loading="lazy" /><div className="iso-legend">等距图</div></div>
+</a>
+
+<a className="iso-study" href="/zh/solutions/industrial-iot">
+<div className="iso-study-intro"><span>Google Cloud · 工业物联网</span><h2>归档里有电表读数，为什么报表里没有？</h2><strong>查看路径 →</strong></div>
+<div className="iso-drawing"><img src="/assets/solutions/factory-plan.png" alt="振动传感器需要蓝牙网关。电表通过 HTTPS 直接向 Pub/Sub 发布消息。" loading="lazy" /><div className="iso-legend">平面图</div></div><div className="iso-drawing"><img src="/assets/solutions/factory.png" alt="两条输入共用流处理服务。红线指向原始归档，绿线指向查询表。" loading="lazy" /><div className="iso-legend">等距图</div></div>
+</a>
+
+<a className="iso-study" href="/zh/solutions/payment-processing">
+<div className="iso-study-intro"><span>电商 · 支付处理</span><h2>顾客已付款，订单为什么还在等待？</h2><strong>查看路径 →</strong></div>
+<div className="iso-drawing"><img src="/assets/solutions/checkout-plan.png" alt="浏览器沿虚线跳转到 Return page。服务端事件沿橙色箭头进入 Verify。" loading="lazy" /><div className="iso-legend">平面图</div></div><div className="iso-drawing"><img src="/assets/solutions/checkout.png" alt="在这套设计中，只有经过验证的事件才能到达订单和履约环节。" loading="lazy" /><div className="iso-legend">等距图</div></div>
+</a>
+
+<a className="iso-study" href="/zh/solutions/data-center-network">
+<div className="iso-study-intro"><span>数据中心 · 叶脊网络</span><h2>哪座机柜会失去最后一条路径？</h2><strong>查看路径 →</strong></div>
+<div className="iso-drawing"><img src="/assets/solutions/fabric-plan.png" alt="黄色和青色分别从两台脊交换机出发。到达 Rack 01 的两条路径共用最后一段白线。" loading="lazy" /><div className="iso-legend">平面图</div></div><div className="iso-drawing"><img src="/assets/solutions/fabric.png" alt="这里每座机柜只接一台叶交换机。从蓝色节点沿白线向外追踪。" loading="lazy" /><div className="iso-legend">等距图</div></div>
+</a>
+
+<a className="iso-study-footer" href="/gallery">浏览完整作品库 ↗</a>
+</div>

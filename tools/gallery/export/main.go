@@ -50,13 +50,15 @@ func main() {
 		must(err)
 		out["cloud/"+name] = project([]byte(src))
 	}
-	files, err := filepath.Glob("docs/assets/field-notes/*.yaml")
-	must(err)
-	for _, file := range files {
-		src, err := os.ReadFile(file)
+	for _, dir := range []string{"field-notes", "solutions"} {
+		files, err := filepath.Glob("docs/assets/" + dir + "/*.yaml")
 		must(err)
-		name := strings.TrimSuffix(filepath.Base(file), ".yaml")
-		out["field-notes/"+name] = project(src)
+		for _, file := range files {
+			src, err := os.ReadFile(file)
+			must(err)
+			name := strings.TrimSuffix(filepath.Base(file), ".yaml")
+			out[dir+"/"+name] = project(src)
+		}
 	}
 	b, err = json.Marshal(out)
 	must(err)

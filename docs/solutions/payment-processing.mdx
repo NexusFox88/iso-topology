@@ -1,0 +1,65 @@
+---
+title: "Separate checkout redirects from payment webhooks"
+sidebarTitle: "Commerce · Payments"
+description: "Trace two paths out of a hosted checkout. Find the server-side event that updates an order and check what happens when the same delivery arrives twice."
+mode: "wide"
+---
+
+The customer sees a return page, but the warehouse has no order. Start at **Checkout** and follow each outgoing arrow to its last stop.
+
+<div className="iso-blueprint not-prose" lang="en">
+<div className="iso-view-tools">
+<a href="/assets/solutions/checkout.isotopo.json" download="checkout.isotopo.json">Download project ↓</a>
+<div className="iso-view-choice"><button type="button" data-swap="">Show isometric</button><button type="button" data-pair="" aria-pressed="false">Compare</button></div>
+</div>
+<div className="iso-drawings" aria-live="polite">
+<div className="iso-drawing"><a href="/assets/solutions/checkout-plan.svg" target="_blank" rel="noopener"><img src="/assets/solutions/checkout-plan.png" alt="The dashed browser redirect ends at Return page. The orange delivery enters Verify." /></a><div className="iso-legend"><a href="/assets/solutions/checkout-plan.svg" target="_blank" rel="noopener">Plan SVG ↗</a> The dashed browser redirect ends at Return page. The orange delivery enters Verify.</div></div>
+<div className="iso-drawing"><a href="/assets/solutions/checkout.svg" target="_blank" rel="noopener"><img src="/assets/solutions/checkout.png" alt="Only the verified event path reaches Orders and Fulfilment in this design." /></a><div className="iso-legend"><a href="/assets/solutions/checkout.svg" target="_blank" rel="noopener">Isometric SVG ↗</a> Only the verified event path reaches Orders and Fulfilment in this design.</div></div>
+</div>
+</div>
+
+## Follow one order through the handler
+
+In this example the browser shows the order status. A server-side webhook handles the update. Verify the signature against the original request body, confirm the payment status and match the payment to the expected order before marking it paid.
+
+## Replay one event on paper
+
+Imagine the order was committed but the response to the provider was lost. The provider delivers the same event again.
+
+- **Event IDs** identifies a repeated delivery. Store the event ID and order transition atomically so a crash between writes cannot leave an order stuck.
+- **Orders** also guards the transition to paid. Two different events can refer to the same purchase. Give the fulfilment operation its own stable order key.
+
+The diagram shows the handler's decisions in sequence. The event register and orders can share one database transaction. To investigate a real incident, compare delivery attempts, the recorded event and the order transition.
+
+## Try one edit
+
+Download the project above. Paste this into your coding agent in the download folder, or open the project in [Studio](/guides/studio) and make the edit on a copy.
+
+```text
+Install iso-topology with npm install -g @nexusfox88/iso-topology@latest if needed.
+Open checkout.isotopo.json in this folder. On a copy, disconnect Checkout → Verify. Preserve the browser redirect and all downstream steps.
+Save as changed.isotopo.json. Use isotopo review to report the exact connection removed and any other changes.
+```
+
+Seven nodes and five connections remain. The customer can reach Return page. There is no longer a path from Checkout to Orders.
+
+To reproduce the drawings and check the edit locally, run these commands in that folder. Skip the install line if you already have the [CLI](/getting-started/01-install).
+
+```sh
+npm install -g @nexusfox88/iso-topology@latest
+isotopo render --projection top checkout.isotopo.json plan
+isotopo render --projection iso checkout.isotopo.json perspective
+isotopo review checkout.isotopo.json changed.isotopo.json
+```
+
+Match the removed connection in the review output, including the two ports.
+
+```text
+Connections: 0 added, 1 removed, 5 preserved
+  - pay.port-front → hook.port-back
+Routes: 5 unchanged, 0 changed, 0 unverified
+```
+
+Design references · [Stripe webhooks](https://docs.stripe.com/webhooks) · [Checkout fulfilment](https://docs.stripe.com/checkout/fulfillment) · [draw.io data flows](https://www.drawio.com/docs/diagram-types/data-flow-diagrams/)
+
+[Review the diagram in CI](/articles/verify-architecture-diagram-changes) · [All walkthroughs](/solutions)

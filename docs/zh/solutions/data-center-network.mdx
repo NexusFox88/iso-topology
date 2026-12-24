@@ -1,0 +1,65 @@
+---
+title: "检查叶脊网络中的冗余路径"
+sidebarTitle: "数据中心 · 叶脊网络"
+description: "从两台脊交换机追踪到机柜，对比一条上联中断和机柜唯一接入链路中断的影响。"
+mode: "wide"
+---
+
+从脊交换机这一层到 Rack 01 有两条路径。数一下其中有几条经过 **Leaf A**，再找出它们共同依赖的那根线。
+
+<div className="iso-blueprint not-prose" lang="zh">
+<div className="iso-view-tools">
+<a href="/assets/solutions/fabric.isotopo.json" download="fabric.isotopo.json">下载工程 ↓</a>
+<div className="iso-view-choice"><button type="button" data-swap="">切到等距图</button><button type="button" data-pair="" aria-pressed="false">对照</button></div>
+</div>
+<div className="iso-drawings" aria-live="polite">
+<div className="iso-drawing"><a href="/assets/solutions/fabric-plan.svg" target="_blank" rel="noopener"><img src="/assets/solutions/fabric-plan.png" alt="黄色和青色分别从两台脊交换机出发。到达 Rack 01 的两条路径共用最后一段白线。" /></a><div className="iso-legend"><a href="/assets/solutions/fabric-plan.svg" target="_blank" rel="noopener">平面图 SVG ↗</a> 黄色和青色分别从两台脊交换机出发。到达 Rack 01 的两条路径共用最后一段白线。</div></div>
+<div className="iso-drawing"><a href="/assets/solutions/fabric.svg" target="_blank" rel="noopener"><img src="/assets/solutions/fabric.png" alt="这里每座机柜只接一台叶交换机。从蓝色节点沿白线向外追踪。" /></a><div className="iso-legend"><a href="/assets/solutions/fabric.svg" target="_blank" rel="noopener">等距图 SVG ↗</a> 这里每座机柜只接一台叶交换机。从蓝色节点沿白线向外追踪。</div></div>
+</div>
+</div>
+
+## 对比两种维护操作
+
+| 拔掉的线 | 到 Rack 01 的剩余路径 | 到 Rack 02 的路径 |
+| --- | --- | --- |
+| Spine A → Leaf A | Spine B → Leaf A → Rack 01 | 两台脊交换机均可经 Leaf B 到达 |
+| Leaf A → Rack 01 | 无 | 两台脊交换机均可经 Leaf B 到达 |
+
+## 检查最后一段接线
+
+平面图中心的方形包含全部四条脊叶连接。两条白线都在这个方形之外。增加第二台脊交换机以后，每台叶交换机多了一条上联，机柜最后一段接入仍然只有一条。
+
+用等距图核对交换机和机柜的对应关系。维护前仍要按现场清单检查物理端口和实际转发状态。这里每座机柜代表一组接入设备，双向链路上的箭头表示本次追踪方向，机柜高度仅作示意。
+
+## 自己改一条线
+
+下载上方工程，在下载目录把这段话交给编程 Agent，或用 [Studio](/zh/guides/studio) 打开副本手动修改。
+
+```text
+如果还没有 iso-topology，运行 npm install -g @nexusfox88/iso-topology@latest 安装。
+在当前目录打开 fabric.isotopo.json。在副本中只移除 Leaf A 到 Rack 01 的连接。保留全部四条脊叶链路和 Rack 02 的连接。
+另存为 changed.isotopo.json。用 isotopo review 列出被删除的连接和其他变化。
+```
+
+应保留 6 个节点和 5 条连接。两台脊交换机仍能到达 Leaf A，但都没有路径到达 Rack 01。
+
+在同一目录运行以下命令，重新导出原图并核对修改。已安装 [CLI](/zh/getting-started/01-install) 可跳过第一行。
+
+```sh
+npm install -g @nexusfox88/iso-topology@latest
+isotopo render --projection top fabric.isotopo.json plan
+isotopo render --projection iso fabric.isotopo.json perspective
+isotopo review fabric.isotopo.json changed.isotopo.json
+```
+
+核对输出中的连接记录，端口名称也应一致。
+
+```text
+Connections: 0 added, 1 removed, 5 preserved
+  - leaf_a.port-right → rack_a.port-left
+Routes: 5 unchanged, 0 changed, 0 unverified
+```
+
+设计参考 · [draw.io rack diagrams](https://www.drawio.com/docs/diagram-types/rack-diagrams/) · [Network diagrams](https://www.drawio.com/docs/diagram-types/network-diagrams/)
+
+[为家庭网络画分区](/zh/examples/home-lab) · [全部架构实战](/zh/solutions)

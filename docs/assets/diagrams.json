@@ -779,6 +779,15 @@
     "connectors": 7
   },
   {
+    "source": "docs/assets/plates/aws-dual-az.isotopo.json",
+    "source_sha256": "ef5de594d64558b18991dbcf488a30d037d303e30ac4fdd030d9cd12b14e9df4",
+    "files_sha256": {
+      "docs/assets/solutions/aws-dual-az-plan.png": "5b45ab0f48ef6e76ca593e57582d127093c2493f1d0abef2458d1125e64f4162",
+      "docs/assets/solutions/aws-dual-az-plan.svg": "8149ef502fe31d21217114959093701747f15b8053f4749d8b7a87ae8669b33a"
+    },
+    "connectors": 7
+  },
+  {
     "source": "docs/assets/plates/aws-events.isotopo.json",
     "source_sha256": "41d174f6c6339bf50d89d71bbae8bb707fdaba45b31269bf4261734c0a4a8aab",
     "files_sha256": {
@@ -1156,5 +1165,77 @@
       "docs/assets/cloud-traces/google.svg": "3312607b33f83dd44b24ee3bb8c9b56dc7d0debd4df7ff57d9e1a2b011984819"
     },
     "connectors": 18
+  },
+  {
+    "source": "docs/assets/solutions/azure-spokes.isotopo.json",
+    "source_sha256": "57dd7987c02465ba5ae9963d1674722fe41d313e06a0d6ad8fb49c86d29e6b4d",
+    "files_sha256": {
+      "docs/assets/solutions/azure-spokes.png": "651aea4ae8dc1f5b78d1cb58bc00c2bd99b11f294df72fbdf23740808a7d6f6f",
+      "docs/assets/solutions/azure-spokes.svg": "782544c1c8d9761682b2851a62d47b5b7be21b5beaddfb9fee0a46ab2f945603"
+    },
+    "connectors": 4
+  },
+  {
+    "source": "docs/assets/solutions/azure-spokes.isotopo.json",
+    "source_sha256": "57dd7987c02465ba5ae9963d1674722fe41d313e06a0d6ad8fb49c86d29e6b4d",
+    "files_sha256": {
+      "docs/assets/solutions/azure-spokes-plan.png": "44f464519cc169295c5ce9fa88dd52a1c79d527dc3daefaf761899d1e34d1816",
+      "docs/assets/solutions/azure-spokes-plan.svg": "e5fdaa34fcbc58f7802b94bad9e2ee89b998fb7f3937e735619beb3c4a984230"
+    },
+    "connectors": 4
+  },
+  {
+    "source": "docs/assets/solutions/factory.isotopo.json",
+    "source_sha256": "5a871019c378dd5e6aef728e149549504d6314efd9a6d56b49963d0e2c05cbf0",
+    "files_sha256": {
+      "docs/assets/solutions/factory.png": "8e8a4e4c250f78cd2f4755429896599d0489ccc65361329bd48072b20df6b7b8",
+      "docs/assets/solutions/factory.svg": "9ba67acbcc8f338bc6f01cc8085f1a5bfc8713733976bb048528e870913f303b"
+    },
+    "connectors": 6
+  },
+  {
+    "source": "docs/assets/solutions/factory.isotopo.json",
+    "source_sha256": "5a871019c378dd5e6aef728e149549504d6314efd9a6d56b49963d0e2c05cbf0",
+    "files_sha256": {
+      "docs/assets/solutions/factory-plan.png": "fbe37fbaa4b71b7cf6bed7de5a28b5d0eefc3833c361dd200cd4e7abd8b870c0",
+      "docs/assets/solutions/factory-plan.svg": "80414ccacb2ff974f9a599cd075a00f5ed20457dba36cee6d7ea6490d2f3df59"
+    },
+    "connectors": 6
+  },
+  {
+    "source": "docs/assets/solutions/checkout.isotopo.json",
+    "source_sha256": "485ec1c283dcaf28acb452c6b607cd503a8696e3e0947e4d9dce4422373dd74a",
+    "files_sha256": {
+      "docs/assets/solutions/checkout.png": "a38789ebd0a4f7aade363bf435eba356aa4a85937d862a34945504e03997bef9",
+      "docs/assets/solutions/checkout.svg": "32c81d08f30ed2cd2d4fbcc03bcd1d4170b6e611a0a94022a487d7c099e351d5"
+    },
+    "connectors": 6
+  },
+  {
+    "source": "docs/assets/solutions/checkout.isotopo.json",
+    "source_sha256": "485ec1c283dcaf28acb452c6b607cd503a8696e3e0947e4d9dce4422373dd74a",
+    "files_sha256": {
+      "docs/assets/solutions/checkout-plan.png": "440805405cb28d0beae6847b6f0cbab48d22bae4c8330d0f4706ed0634b37875",
+      "docs/assets/solutions/checkout-plan.svg": "435718308536c2c3656936db5ac26272a58f1a85ba6b38899d833803c01e0f34"
+    },
+    "connectors": 6
+  },
+  {
+    "source": "docs/assets/solutions/fabric.isotopo.json",
+    "source_sha256": "69ac401adb15d380f466d81b4525cfc85ec15c99a157f7d00f5a6a90a47c1597",
+    "files_sha256": {
+      "docs/assets/solutions/fabric.png": "f2963e50597503ca73599840c01bfb4a51005e4d9ec1661be464dc26447e1724",
+      "docs/assets/solutions/fabric.svg": "4f2df8539b38525a3aee29c275bb5582fabd3a715eed88de0a18ded113b3d6c4"
+    },
+    "connectors": 6
+  },
+  {
+    "source": "docs/assets/solutions/fabric.isotopo.json",
+    "source_sha256": "69ac401adb15d380f466d81b4525cfc85ec15c99a157f7d00f5a6a90a47c1597",
+    "files_sha256": {
+      "docs/assets/solutions/fabric-plan.png": "2053210a57755672c5ec4bb7d6488c88b41835fbe294fbb9113a63a4d7b6a738",
+      "docs/assets/solutions/fabric-plan.svg": "4dd07c5e1e8df729d29f954fc7135b430a104977afb3ec98c6580336897bb2bf"
+    },
+    "connectors": 6
   }
 ]

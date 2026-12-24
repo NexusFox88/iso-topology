@@ -24,11 +24,15 @@ func (e Example) document() (*iso.Document, error) {
 		format, data = project.Format, []byte(project.Source)
 	}
 	d, err := iso.LoadInput(context.Background(), format, data, iso.LayoutDagre)
-	if err != nil || !e.dark || d.Scene() == nil {
+	if err != nil || (!e.dark && !e.plan) || d.Scene() == nil {
 		return d, err
 	}
 	if d.Canvas == nil {
 		d.Canvas = &iso.Canvas{}
+	}
+	if e.plan {
+		d.Canvas.Projection = "top"
+		return d, nil
 	}
 	d.Canvas.Background = cloudPaper
 	for i := range d.Canvas.Scopes {

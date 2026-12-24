@@ -1,0 +1,65 @@
+---
+title: "Trace redundant paths in a leaf-spine fabric"
+sidebarTitle: "Data center · Leaf-spine"
+description: "Trace both spines to each rack. Compare losing a spine uplink with losing the single link from Leaf A to Rack 01."
+mode: "wide"
+---
+
+Rack 01 has two paths from the spine layer. Count how many of them use **Leaf A**. Now look for a cable that both paths depend on.
+
+<div className="iso-blueprint not-prose" lang="en">
+<div className="iso-view-tools">
+<a href="/assets/solutions/fabric.isotopo.json" download="fabric.isotopo.json">Download project ↓</a>
+<div className="iso-view-choice"><button type="button" data-swap="">Show isometric</button><button type="button" data-pair="" aria-pressed="false">Compare</button></div>
+</div>
+<div className="iso-drawings" aria-live="polite">
+<div className="iso-drawing"><a href="/assets/solutions/fabric-plan.svg" target="_blank" rel="noopener"><img src="/assets/solutions/fabric-plan.png" alt="Amber and cyan trace the two spines. Both routes into Rack 01 share the last white link." /></a><div className="iso-legend"><a href="/assets/solutions/fabric-plan.svg" target="_blank" rel="noopener">Plan SVG ↗</a> Amber and cyan trace the two spines. Both routes into Rack 01 share the last white link.</div></div>
+<div className="iso-drawing"><a href="/assets/solutions/fabric.svg" target="_blank" rel="noopener"><img src="/assets/solutions/fabric.png" alt="Each rack has one access switch in this example. Follow the white links outwards from the blue leaves." /></a><div className="iso-legend"><a href="/assets/solutions/fabric.svg" target="_blank" rel="noopener">Isometric SVG ↗</a> Each rack has one access switch in this example. Follow the white links outwards from the blue leaves.</div></div>
+</div>
+</div>
+
+## Compare two maintenance windows
+
+| Cable taken out | Remaining path to Rack 01 | Path to Rack 02 |
+| --- | --- | --- |
+| Spine A → Leaf A | Spine B → Leaf A → Rack 01 | Both spines via Leaf B |
+| Leaf A → Rack 01 | None | Both spines via Leaf B |
+
+## Check the last metre
+
+The square in the plan contains all four spine-to-leaf links. The two white links sit outside that square. A second spine adds another route into each leaf, but a cut on a single rack connection still isolates that rack.
+
+Use the isometric view to match the leaf names to the cabinets. Before maintenance, verify the physical ports and live forwarding state against your inventory. Each rack here stands for one attached system. Arrows show the direction of the trace on bidirectional links, and cabinet height is illustrative.
+
+## Try one edit
+
+Download the project above. Paste this into your coding agent in the download folder, or open the project in [Studio](/guides/studio) and make the edit on a copy.
+
+```text
+Install iso-topology with npm install -g @nexusfox88/iso-topology@latest if needed.
+Open fabric.isotopo.json in this folder. Remove only Leaf A → Rack 01 on a copy. Keep all four spine-to-leaf links and the Rack 02 connection.
+Save as changed.isotopo.json. Use isotopo review to report the exact connection removed and any other changes.
+```
+
+Six nodes and five links remain. Both spines still reach Leaf A. Neither has a path to Rack 01.
+
+To reproduce the drawings and check the edit locally, run these commands in that folder. Skip the install line if you already have the [CLI](/getting-started/01-install).
+
+```sh
+npm install -g @nexusfox88/iso-topology@latest
+isotopo render --projection top fabric.isotopo.json plan
+isotopo render --projection iso fabric.isotopo.json perspective
+isotopo review fabric.isotopo.json changed.isotopo.json
+```
+
+Match the removed connection in the review output, including the two ports.
+
+```text
+Connections: 0 added, 1 removed, 5 preserved
+  - leaf_a.port-right → rack_a.port-left
+Routes: 5 unchanged, 0 changed, 0 unverified
+```
+
+Design references · [draw.io rack diagrams](https://www.drawio.com/docs/diagram-types/rack-diagrams/) · [Network diagrams](https://www.drawio.com/docs/diagram-types/network-diagrams/)
+
+[Map a smaller network](/examples/home-lab) · [All walkthroughs](/solutions)

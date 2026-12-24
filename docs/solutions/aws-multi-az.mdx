@@ -1,0 +1,62 @@
+---
+title: "Trace an AWS write across two Availability Zones"
+sidebarTitle: "AWS · Multi-AZ"
+description: "Trace an ALB request through two private tiers to the single writer in an RDS Multi-AZ deployment. Check the application paths separately from replication."
+mode: "wide"
+---
+
+A user saves a change through **Web B**. The nearest database is **Standby**. Follow the solid line leaving **API B** to find the instance that accepts the write.
+
+<div className="iso-blueprint not-prose" lang="en">
+<div className="iso-view-tools">
+<a href="/assets/plates/aws-dual-az.isotopo.json" download="aws-dual-az.isotopo.json">Download project ↓</a>
+<div className="iso-view-choice"><button type="button" data-swap="">Show isometric</button><button type="button" data-pair="" aria-pressed="false">Compare</button></div>
+</div>
+<div className="iso-drawings" aria-live="polite">
+<div className="iso-drawing"><a href="/assets/solutions/aws-dual-az-plan.svg" target="_blank" rel="noopener"><img src="/assets/solutions/aws-dual-az-plan.png" alt="Both APIs write to RDS primary. The dashed purple line carries replication." /></a><div className="iso-legend"><a href="/assets/solutions/aws-dual-az-plan.svg" target="_blank" rel="noopener">Plan SVG ↗</a> Both APIs write to RDS primary. The dashed purple line carries replication.</div></div>
+<div className="iso-drawing"><a href="/assets/plates/aws-dual-az.svg" target="_blank" rel="noopener"><img src="/assets/plates/aws-dual-az.png" alt="The two private tiers sit in different zones. The write from API B crosses the gap." /></a><div className="iso-legend"><a href="/assets/plates/aws-dual-az.svg" target="_blank" rel="noopener">Isometric SVG ↗</a> The two private tiers sit in different zones. The write from API B crosses the gap.</div></div>
+</div>
+</div>
+
+## Read the database end first
+
+There are two solid arrows **into** RDS primary and one dashed arrow **out**. The solid arrows describe application traffic. The dashed arrow describes synchronous replication to a single standby in the other zone. In this RDS deployment, the standby does not serve application reads.
+
+## What changes during failover?
+
+Treat this drawing as a snapshot before failover. The application uses the database endpoint. After a role change, check which instance is now primary before moving any arrows. A line to the nearest database would hide the very dependency this drawing is meant to show.
+
+The two lanes show one possible request in each zone. They leave out the ALB subnets, security groups and other possible target selections.
+
+## Try one edit
+
+Download the project above. Paste this into your coding agent in the download folder, or open the project in [Studio](/guides/studio) and make the edit on a copy.
+
+```text
+Install iso-topology with npm install -g @nexusfox88/iso-topology@latest if needed.
+Open aws-dual-az.isotopo.json in this folder. On a copy, remove only the link from API B to RDS primary. Keep both database instances and the replication link.
+Save as changed.isotopo.json. Use isotopo review to report the exact connection removed and any other changes.
+```
+
+Seven nodes remain. Six links survive. The load balancer can still reach Web B, but the diagram no longer shows a write path from API B.
+
+To reproduce the drawings and check the edit locally, run these commands in that folder. Skip the install line if you already have the [CLI](/getting-started/01-install).
+
+```sh
+npm install -g @nexusfox88/iso-topology@latest
+isotopo render --projection top aws-dual-az.isotopo.json plan
+isotopo render --projection iso aws-dual-az.isotopo.json perspective
+isotopo review aws-dual-az.isotopo.json changed.isotopo.json
+```
+
+Match the removed connection in the review output, including the two ports.
+
+```text
+Connections: 0 added, 1 removed, 6 preserved
+  - az_b/api_b.port-back → az_a/db.port-front-23
+Routes: 6 unchanged, 0 changed, 0 unverified
+```
+
+Design references · [RDS single standby](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZSingleStandby.html) · [draw.io AWS groups](https://www.drawio.com/docs/diagram-types/aws-diagrams/)
+
+[Trace the public entry point](/examples/aws-confluence) · [All walkthroughs](/solutions)

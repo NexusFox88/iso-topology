@@ -31,3 +31,5 @@ isotopo studio gcp-sensors.isotopo.json
 [继续追踪家庭网络里的 MQTT 消息](/zh/examples/home-lab)
 
 [English](/examples/gcp-sensors) · [安装 iso-topology](/zh/getting-started/01-install) · [Gallery](/gallery)
+
+[归档里有电表读数，为什么报表里没有？](/zh/solutions/industrial-iot)

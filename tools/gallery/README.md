@@ -176,3 +176,20 @@ Evaluate `tools/gallery/check_gallery.js` on the local `/gallery` page at
 and the first work appears above 280 px on a phone. Follow a cloud example,
 then use Back to return to the cloud section. The gallery and the manual
 use different Mintlify page modes.
+
+## Solutions
+
+The English and Chinese solutions indexes link to the same project files.
+Author new scenes in `docs/assets/solutions/*.yaml` and run
+`python3 tools/gallery/build.py` to create the portable projects. To reuse an
+existing project, point the image manifest at that project directly. Put the
+plan SVG and PNG under the same manifest entry's `plan` key. Run
+`go run ./tools/gen-doc-images -review tmp/docs-images` and inspect both views
+at 320, 576 and 1600 pixels. Record the measured turns for each new source in
+the routing benchmarks. Add the walkthrough's edit to
+`TestSolutionWalkthroughs` and verify its output with `isotopo review`.
+
+Run `go run ./tools/gen-discovery` after editing the pages. Evaluate
+`tools/gallery/check_solutions.js` in a browser on `/solutions`, `/zh/solutions`
+and every returned path, on a desktop and a phone. Check the SVG dialog and
+both view controls. With JavaScript disabled both exports should remain visible.

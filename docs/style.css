@@ -845,3 +845,82 @@ body:has(.iso-home,.iso-gallery) #navbar .nav-tabs-item:hover {color:var(--iso-b
 @media(prefers-reduced-motion:reduce) {
   .iso-project-grid img,.iso-zone-switches button:before {transition:none}
 }
+
+/* Solutions index. Each row pairs two real exports from the same project. */
+.iso-project-links {display:flex;flex-wrap:wrap;column-gap:24px;row-gap:6px}
+.iso-atlas .iso-atlas-intro {display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:32px;margin-block:12px 44px}
+.iso-atlas .iso-atlas-intro h1 {font:600 clamp(30px,3.3vw,50px)/1.1 "IBM Plex Sans",sans-serif;letter-spacing:-.035em}
+.iso-atlas .iso-atlas-intro p {max-width:54ch;color:var(--iso-muted);font-size:17px;line-height:1.55}
+.iso-atlas a.iso-study {display:grid;grid-template-columns:minmax(220px, .7fr) 1fr 1fr;gap:24px;
+  padding-block:28px;border-top:1px solid var(--iso-line);align-items:stretch}
+.iso-atlas .iso-study-intro {display:flex;flex-direction:column;align-items:flex-start;padding-right:12px;gap:16px}
+.iso-atlas .iso-study-intro h2 {font:550 clamp(21px,1.8vw,28px)/1.2 "IBM Plex Sans",sans-serif;letter-spacing:-.025em;text-wrap:balance}
+.iso-atlas:lang(zh) .iso-study-intro h2 {letter-spacing:0;line-height:1.45}
+.iso-study-intro span,.iso-study .iso-legend {font-size:14px;color:var(--iso-muted)}
+.iso-study-intro strong {margin-top:auto;color:var(--iso-brand);font-size:15px;font-weight:500}
+.iso-study .iso-drawing {min-width:0;display:grid;grid-template-rows:1fr auto;gap:9px}
+.iso-study img {width:100%;height:auto;aspect-ratio:1.82;object-fit:contain;background:var(--paper,#fff)}
+:is(.iso-study,.iso-blueprint):has([src*="/azure-spokes"]) {--paper:#081528}
+:is(.iso-study,.iso-blueprint):has([src*="/aws-dual-az"]) {--paper:#f8f8f7}
+:is(.iso-study,.iso-blueprint):has([src*="/checkout"]) {--paper:#FFF9F0}
+:is(.iso-study,.iso-blueprint):has([src*="/fabric"]) {--paper:#0C1623}
+.iso-atlas .iso-study:is(:hover,:focus-visible) h2 {color:var(--iso-brand)}
+.iso-atlas a.iso-study-footer {display:block;padding-top:24px;border-top:1px solid var(--iso-line);color:var(--iso-brand)}
+@media(max-width:960px) {
+  .iso-atlas .iso-atlas-intro {grid-template-columns:1fr;gap:12px;margin-block:18px 28px}
+  .iso-atlas a.iso-study {grid-template-columns:1fr 1fr;gap:16px}
+  .iso-study-intro {grid-column:1/-1}
+  .iso-study-intro strong {display:none}
+  .iso-study-intro h2:after {content:' ↗';color:var(--iso-brand)}
+}
+@media(max-width:600px) {
+  .iso-atlas a.iso-study {grid-template-columns:minmax(0,1fr);padding-block:22px}
+  .iso-atlas .iso-study-intro {gap:5px}
+  .iso-study .iso-drawing {gap:4px}
+  .iso-atlas .iso-atlas-intro p {font-size:15px}
+}
+
+/* The view selector changes only the illustration. Project and controls stay put. */
+.iso-blueprint {container-type:inline-size;margin:24px 0 32px;color:var(--iso-ink)}
+.iso-view-tools,.iso-view-choice {display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.iso-view-tools {justify-content:space-between;margin-bottom:14px;gap:10px;font-size:15px}
+.iso-view-choice {display:none}
+.iso-projections .iso-view-choice {display:flex}
+.iso-view-choice button {font:inherit;padding:8px 0;min-height:42px;border:0;cursor:pointer;color:inherit;border-radius:0}
+.iso-view-choice [data-pair] {padding-inline:14px;background:var(--iso-ink);color:var(--iso-panel)}
+.iso-view-choice [aria-pressed=true] {background:var(--iso-brand)}
+.iso-view-choice [aria-pressed=true]:before {content:'✓ '}
+.iso-view-choice button:disabled {visibility:hidden}
+.iso-view-choice button:hover {opacity:.78}
+.iso-view-choice button:focus-visible {outline:2px solid currentColor;outline-offset:4px;outline-color:var(--iso-brand)}
+#content-area .iso-blueprint a {color:var(--iso-brand);font-weight:500;border:0;text-decoration:none}
+.iso-drawings {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:start}
+.iso-projections .iso-blueprint:not(.is-paired) .iso-drawings {grid-template-columns:minmax(0,1fr)}
+.iso-projections .iso-blueprint:not(.is-paired):not(.is-isometric) .iso-drawing:last-child,
+.iso-projections .iso-blueprint.is-isometric:not(.is-paired) .iso-drawing:first-child {display:none}
+.iso-drawings .iso-drawing {margin:0;min-width:0}
+.iso-drawings .iso-drawing>a {display:block;cursor:zoom-in}
+.iso-drawings img {display:block;width:100%;height:auto;max-height:60vh;object-fit:contain;margin:0}
+.iso-drawings .iso-legend {color:var(--iso-muted);font-size:15px;line-height:1.5;margin-top:12px}
+.iso-drawings .iso-legend a {white-space:nowrap;margin-right:10px}
+@container(max-width:760px) {.iso-drawings {grid-template-columns:minmax(0,1fr)}}
+@container(max-width:440px) {
+ .iso-view-tools {font-size:14px;gap:6px}
+ .iso-view-choice {gap:12px}
+ .iso-view-choice [data-pair] {padding-inline:9px}
+}
+@container(min-width:761px) {
+  .iso-blueprint.is-paired .iso-drawing>a {display:grid;place-items:center;aspect-ratio:1.55;background:var(--paper,#fff)}
+  .iso-blueprint.is-paired .iso-drawing img {width:100%;height:100%;min-height:0;aspect-ratio:1.55}
+}
+.iso-enlarged {border:none;padding:0;background:var(--iso-panel);color:var(--iso-ink);width:96vw;max-width:96vw;
+  max-height:94dvh;margin:auto;overscroll-behavior:contain}
+.iso-enlarged::backdrop {background:#090d16ba}
+.iso-enlarged>div {max-height:calc(94dvh - 60px);overflow:auto;overscroll-behavior:contain}
+.iso-enlarged img {display:block;max-width:none;width:100%;height:auto;max-height:calc(94dvh - 60px);object-fit:contain}
+.iso-enlarged.is-actual img {width:auto;min-width:100%;max-height:none}
+.iso-enlarged nav {display:flex;align-items:center;padding:6px 14px;gap:16px;font-size:15px}
+.iso-enlarged nav button {min-height:44px;cursor:pointer;border-radius:0}
+.iso-enlarged nav a {margin-right:auto;color:var(--iso-brand)}
+.iso-enlarged :focus-visible {outline:2px solid var(--iso-brand);outline-offset:2px}
+html:has(.iso-enlarged[open]) {overflow:hidden}

@@ -1,0 +1,37 @@
+---
+title: "Compare architecture diagrams"
+sidebarTitle: "Solutions"
+description: "Trace a request, a payment or a physical link. Each walkthrough includes a plan, an isometric view and the editable project behind both."
+mode: "custom"
+---
+
+<div className="iso-gallery iso-atlas" data-home-path="/solutions" lang="en">
+<div className="iso-atlas-intro"><h1>Architecture walkthroughs</h1><p>Trace the connections in plan view. Check where the components sit in 2.5D. Both drawings come from one editable project.</p></div>
+
+<a className="iso-study" href="/solutions/aws-multi-az">
+<div className="iso-study-intro"><span>AWS · Multi-AZ</span><h2>Where does a write from zone B land?</h2><strong>Trace the path →</strong></div>
+<div className="iso-drawing"><img src="/assets/solutions/aws-dual-az-plan.png" alt="Both APIs write to RDS primary. The dashed purple line carries replication." loading="eager" /><div className="iso-legend">Plan</div></div><div className="iso-drawing"><img src="/assets/plates/aws-dual-az.png" alt="The two private tiers sit in different zones. The write from API B crosses the gap." loading="eager" /><div className="iso-legend">Isometric</div></div>
+</a>
+
+<a className="iso-study" href="/solutions/azure-hub-spoke">
+<div className="iso-study-intro"><span>Azure · Hybrid networking</span><h2>Can the branch reach SQL through the hub?</h2><strong>Trace the path →</strong></div>
+<div className="iso-drawing"><img src="/assets/solutions/azure-spokes-plan.png" alt="Both paths pass through VPN Gateway and Firewall. Only the lower branch reaches SQL." loading="lazy" /><div className="iso-legend">Plan</div></div><div className="iso-drawing"><img src="/assets/solutions/azure-spokes.png" alt="The gateway and firewall share the hub. Each spoke represents a different private endpoint." loading="lazy" /><div className="iso-legend">Isometric</div></div>
+</a>
+
+<a className="iso-study" href="/solutions/industrial-iot">
+<div className="iso-study-intro"><span>Google Cloud · Manufacturing</span><h2>Why are meter readings missing from BigQuery?</h2><strong>Trace the path →</strong></div>
+<div className="iso-drawing"><img src="/assets/solutions/factory-plan.png" alt="The vibration sensor needs a BLE gateway. The meter publishes directly to Pub/Sub over HTTPS." loading="lazy" /><div className="iso-legend">Plan</div></div><div className="iso-drawing"><img src="/assets/solutions/factory.png" alt="The two inputs share a stream processor. The red archive and green query paths have separate destinations." loading="lazy" /><div className="iso-legend">Isometric</div></div>
+</a>
+
+<a className="iso-study" href="/solutions/payment-processing">
+<div className="iso-study-intro"><span>Commerce · Payments</span><h2>The customer paid. Why is the order still pending?</h2><strong>Trace the path →</strong></div>
+<div className="iso-drawing"><img src="/assets/solutions/checkout-plan.png" alt="The dashed browser redirect ends at Return page. The orange delivery enters Verify." loading="lazy" /><div className="iso-legend">Plan</div></div><div className="iso-drawing"><img src="/assets/solutions/checkout.png" alt="Only the verified event path reaches Orders and Fulfilment in this design." loading="lazy" /><div className="iso-legend">Isometric</div></div>
+</a>
+
+<a className="iso-study" href="/solutions/data-center-network">
+<div className="iso-study-intro"><span>Data center · Leaf-spine</span><h2>Which rack loses its last path?</h2><strong>Trace the path →</strong></div>
+<div className="iso-drawing"><img src="/assets/solutions/fabric-plan.png" alt="Amber and cyan trace the two spines. Both routes into Rack 01 share the last white link." loading="lazy" /><div className="iso-legend">Plan</div></div><div className="iso-drawing"><img src="/assets/solutions/fabric.png" alt="Each rack has one access switch in this example. Follow the white links outwards from the blue leaves." loading="lazy" /><div className="iso-legend">Isometric</div></div>
+</a>
+
+<a className="iso-study-footer" href="/gallery">Browse all editable projects ↗</a>
+</div>

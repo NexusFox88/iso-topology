@@ -43,3 +43,5 @@ isotopo studio aws-confluence.isotopo.json
 [English](/examples/aws-confluence) · [安装 iso-topology](/zh/getting-started/01-install) · [Gallery](/gallery)
 
 [如果一个可用区离线，EKS 还能剩几个副本？](/zh/examples/eks-failure-domains)
+
+[B 区的写请求去了哪里？](/zh/solutions/aws-multi-az)

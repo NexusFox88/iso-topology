@@ -42,3 +42,5 @@ The [draw.io network diagram guide](https://www.drawio.com/docs/diagram-types/ne
 [中文](/zh/examples/hybrid-tunnel) · [Install iso-topology](/getting-started/01-install) · [Gallery](/gallery)
 
 If one private service works and another times out, [check the DNS answer and TCP destination separately](/examples/azure-private-link-dns).
+
+[Can the branch reach SQL through the hub?](/solutions/azure-hub-spoke)

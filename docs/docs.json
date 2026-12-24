@@ -101,6 +101,32 @@
             ]
           },
           {
+            "tab": "Solutions",
+            "groups": [
+              {
+                "group": "Walkthroughs",
+                "pages": [
+                  "solutions"
+                ]
+              },
+              {
+                "group": "Cloud infrastructure",
+                "pages": [
+                  "solutions/aws-multi-az",
+                  "solutions/azure-hub-spoke"
+                ]
+              },
+              {
+                "group": "Industry",
+                "pages": [
+                  "solutions/industrial-iot",
+                  "solutions/payment-processing",
+                  "solutions/data-center-network"
+                ]
+              }
+            ]
+          },
+          {
             "tab": "Examples",
             "groups": [
               {
@@ -263,6 +289,32 @@
                   "zh/guides/current-and-target-architecture",
                   "zh/guides/design-architecture-before-terraform",
                   "zh/guides/local-rendering-and-data"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "解决方案",
+            "groups": [
+              {
+                "group": "案例导览",
+                "pages": [
+                  "zh/solutions"
+                ]
+              },
+              {
+                "group": "云基础设施",
+                "pages": [
+                  "zh/solutions/aws-multi-az",
+                  "zh/solutions/azure-hub-spoke"
+                ]
+              },
+              {
+                "group": "行业场景",
+                "pages": [
+                  "zh/solutions/industrial-iot",
+                  "zh/solutions/payment-processing",
+                  "zh/solutions/data-center-network"
                 ]
               }
             ]
