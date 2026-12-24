@@ -57,6 +57,18 @@ def check_read_routing(binary, temp, write):
         subprocess.run([str(binary), 'design', str(target), str(replay)], check=True)
         assert (replay / 'topology.svg').read_bytes() == svg, 'Reopen mismatch'
 
+    # The homepage lets readers switch between these exact saved projects.
+    report = json.loads(subprocess.check_output([
+        str(binary), 'review', str(assets / 'primary.isotopo.json'),
+        str(assets / 'replica.isotopo.json'), '--json',
+    ]))
+    assert report['connections'] == {
+        'added': [{'from': 'reports.port-right', 'to': 'replica.port-front'}],
+        'removed': [{'from': 'reports.port-back', 'to': 'primary.port-front'}],
+        'preserved': 2,
+    }
+    assert report['routes']['unchanged'] == 2
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)

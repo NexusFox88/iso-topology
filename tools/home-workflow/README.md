@@ -1,13 +1,28 @@
 # Homepage workflow evidence
 
-The source, edit and Studio sections follow the queue example. The homepage keeps
-its general installation prompt independent of all examples.
+On a fresh English and Chinese homepage, wait for the carousel to mount.
+Evaluate `check_film.js` to play the Kite chapters and `check_examples.js` to
+switch the reporting route, undo the change, compare all four EKS states and
+check the starter projects and copy controls. Repeat on desktop and mobile.
+Check the downloaded files against the matching assets in `docs/assets/`.
+The installation prompt stays independent of the selected diagram.
+
+The route comparison uses saved CLI renders. `tools/check_editable_comparison_projects.py`
+reopens both files and checks the actual review output. The EKS illustration
+compares placements before rescheduling. `tools/gen-doc-images/editorial/eks/check.py`
+checks the source projects.
+
+## Queue-edit tutorial
+
+The separate edit, source and Studio walkthrough lives at
+`/articles/edit-architecture-diagrams-with-ai`. Evaluate `check_browser.js`
+there after the source inspector loads.
 
 - `tools/queue-edit/build.py --write` produces the original and revised projects,
   source diff, renderer report and `verification.json` (including exact node
   excerpts). Its default check reproduces and compares those artifacts. The
   renderer currently reports one unresolved non-convex route-coverage warning;
-  the homepage exposes it and links the full report.
+  the article exposes it and links the full report.
 - `docs/assets/home-workflow/studio-project.isotopo.json` is the result of a real
   local Studio session captured on 2026-12-08: open `after.isotopo.json`, drag
   Queue, rename it **Job queue**, let autosave complete, then reload. The queue
@@ -23,9 +38,7 @@ its general installation prompt independent of all examples.
 
 Browser acceptance: check source buttons and matching SVG highlights, native
 before/after project downloads, visible warning links, video playback/captions,
-and all nine hero slides. Verify English/Chinese, light/dark, desktop/phone, and no
-horizontal page overflow. Only three cases are visible below; the complete
-collection remains the carousel's static data source and the Gallery has all cases.
+and no horizontal page overflow in both languages and color schemes.
 
 Mintlify does not reliably serve arbitrary JSON/YAML/VTT files. The generated
 `docs/home-workflow-data.js` contains exact artifact text and caption content.

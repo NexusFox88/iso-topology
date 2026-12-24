@@ -9,7 +9,7 @@ mode: "custom"
   <div className="iso-stage">
     <section className="iso-dev-intro" aria-labelledby="iso-home-title">
       <h1 id="iso-home-title">和 Agent 一起<br />绘制和修改架构图。</h1>
-      <div className="iso-dev-intro-right"><p>告诉 Agent 你的系统怎么运行，或让它读代码。生成的 2.5D 架构图可导出为 SVG，也能在 Studio 里继续编辑。</p><div className="iso-actions"><a className="iso-primary" href="#start-with-your-agent">开始绘图 ↓</a><a className="iso-secondary" href="#diagram-workflow" data-workflow-link="demo">看 34 秒演示</a></div><a className="iso-dev-manual" href="/zh/quickstart#first-time-install-iso-topology">手动安装 ↗</a></div>
+      <div className="iso-dev-intro-right"><p>让 Agent 读代码，或直接描述系统。iso-topology 在本地生成 2.5D 架构图，保存 SVG 和可编辑项目。</p><div className="iso-actions"><a className="iso-primary" href="#start-with-your-agent">开始绘图 ↓</a><a className="iso-secondary" href="#diagram-workflow" data-workflow-link="demo">看 34 秒演示</a></div><a className="iso-dev-manual" href="/zh/quickstart#first-time-install-iso-topology">手动安装 ↗</a></div>
     </section>
     <section className="iso-system-hero" aria-label="架构图精选">
       <a className="iso-system-art" href="/assets/plates/aws-dual-az.svg" style={{ background: "#f8f8f7" }} aria-label="放大 AWS 架构图"><img src="/assets/plates/aws-dual-az.svg" alt="跨两个可用区的 AWS 应用" width="1890" height="1237" fetchPriority="high" /></a>
@@ -20,11 +20,11 @@ mode: "custom"
   </div>
 <section className="iso-film" id="diagram-workflow" aria-labelledby="iso-film-title">
 <div className="iso-film-copy">
-<h2 id="iso-film-title">从一句话到一张可编辑的图</h2>
+<h2 id="iso-film-title">用自己的图标画架构图</h2>
 <div className="iso-chapters" role="navigation" aria-label="演示章节">
-<a href="/assets/kite/walkthrough.mp4#t=0" data-seek="0"><span className="iso-time">0:00</span><span><strong>用自己的素材画图</strong>Agent 写好图源，开源命令行工具用你提供的 Logo 在本地渲染成图。</span></a>
-<a href="/assets/kite/walkthrough.mp4#t=9.2" data-seek="9.2"><span className="iso-time">0:09</span><span><strong>在 Studio 里微调</strong>双击服务，改名字、换图标。其他节点和连线留在原位。</span></a>
-<a href="/assets/kite/walkthrough.mp4#t=24.9" data-seek="24.9"><span className="iso-time">0:25</span><span><strong>交付图片和可编辑项目</strong>在 Git 里审阅图源，把 SVG 放进文档。项目文件自带图标，交给同事也能离线编辑。</span></a>
+<a href="/assets/kite/walkthrough.mp4#t=0" data-seek="0"><span className="iso-time">0:00</span><span><strong>让 Agent 读需求和图标目录</strong>把配送流程和一组 SVG 交给 Agent。它把服务和连线写进 YAML，和代码一起放进 Git。</span></a>
+<a href="/assets/kite/walkthrough.mp4#t=9.2" data-seek="9.2"><span className="iso-time">0:09</span><span><strong>在 Studio 里动手改</strong>双击 Dispatch，改名为 Kite Hub，换上新的 Logo。六条连线都留在原位。</span></a>
+<a href="/assets/kite/walkthrough.mp4#t=24.9" data-seek="24.9"><span className="iso-time">0:25</span><span><strong>断网后重新打开</strong>把项目文件发给同事。图标已经嵌入，对方拿到这一份文件就能继续编辑、导出。</span></a>
 </div>
 </div>
 <div className="iso-screen" role="figure">
@@ -34,6 +34,43 @@ mode: "custom"
 <track kind="captions" src="https://cdn.jsdelivr.net/gh/NexusFox88/iso-topology@d65df9ace472c1b95f7f6e3f1aaaacb332046773/docs/assets/kite/en.vtt" srcLang="en" label="English" />
 </video>
 <div className="iso-film-caption"><a href="/zh/examples/custom-logos">跟着教程画一遍 ↗</a><a href="/assets/kite/kite.isotopo.json" download="kite.isotopo.json">下载可编辑项目 ↓</a></div>
+</div>
+</section>
+<section className="iso-route" aria-labelledby="iso-route-title">
+<div className="iso-route-art">
+<a className="iso-sheet" href="/assets/read-routing/primary.svg"><img loading="lazy" width="1110" height="711" src="/assets/read-routing/primary.svg" alt="订单写入主库，报表也从主库读取，主库同步到副本。" /></a>
+<div className="iso-sheet-tools"><a href="/assets/read-routing/primary.isotopo.json" download="primary.isotopo.json">下载项目 ↓</a><a href="/assets/read-routing/primary.svg" download="primary.svg">保存 SVG ↓</a></div>
+</div>
+<div className="iso-route-copy">
+<h2 id="iso-route-title">像审代码一样审图</h2>
+<p>让 Agent 把报表查询切到只读副本。对比修改前后的连线，核实订单仍然写入主库。</p>
+<div className="iso-route-controls"><button type="button" hidden>把查询切到副本</button><a href="/zh/articles/verify-architecture-diagram-changes">在 CI 中检查 ↗</a></div>
+<div className="iso-route-review">
+<span>primary.isotopo.json</span>
+<div className="iso-route-lines"><span>orders.port-right → primary.port-left</span><span>primary.port-right → replica.port-left</span><span>reports.port-back → primary.port-front</span></div>
+<p aria-live="polite">原始项目 · 4 个节点，3 条连线</p>
+</div>
+</div>
+</section>
+<section className="iso-zones" aria-labelledby="iso-zones-title">
+<div className="iso-zone-head">
+<div><h2 id="iso-zones-title">一个可用区下线，还剩多少副本？</h2>
+<p>每层橙色方块代表一个 Pod。把 12 个 Pod 放在 6 台工作节点上，切换部署方式，看看 A 区故障时的差别。</p></div>
+<div className="iso-zone-switches" hidden><button type="button" role="switch" aria-checked="false">均匀分布</button><button type="button" role="switch" aria-checked="false">模拟 A 区故障</button></div>
+</div>
+<div className="iso-zone-plot">
+<a className="iso-sheet" href="/assets/eks/01-concentrated.svg"><img src="/assets/eks/01-concentrated.svg" loading="lazy" width="1706" height="633" alt="A 区 8 个 Pod，B、C 区各 2 个。" /></a>
+<div className="iso-zone-key"><span>A 区 <b>8</b></span><span>B 区 <b>2</b></span><span>C 区 <b>2</b></span></div>
+</div>
+<div className="iso-zone-foot"><p aria-live="polite"><strong>12 / 12</strong> <span>个 Pod 在线，其中 8 个都在 A 区。</span></p>
+<div className="iso-sheet-tools"><a href="/zh/examples/eks-failure-domains">查看 EKS 部署 ↗</a><a href="/assets/eks/01-concentrated.isotopo.json" download="01-concentrated.isotopo.json">下载项目 ↓</a></div></div>
+</section>
+<section className="iso-projects" aria-labelledby="iso-projects-title">
+<div className="iso-project-head"><h2 id="iso-projects-title">选一张图，改成自己的架构</h2><a href="/gallery">浏览全部案例 ↗</a></div>
+<div className="iso-project-grid">
+<div><a href="/zh/examples/home-lab"><span style={{background:"#fff9ee"}}><img loading="lazy" src="/assets/field-notes/home-lab.svg" alt="" /></span><h3>画出家庭网络 ↗</h3></a><p>给车库添一台摄像头，标出哪台录像机来拉流。</p><a href="/assets/field-notes/home-lab.isotopo.json" download="home-lab.isotopo.json">下载项目 ↓</a></div>
+<div><a href="/zh/examples/hybrid-tunnel"><span style={{background:"#081528"}}><img loading="lazy" src="/assets/plates/hybrid-tunnel.svg" alt="" /></span><h3>排查私有 API 连接 ↗</h3></a><p>IP 可以访问，域名却不通。分开追踪 DNS 查询和 VPN 连接。</p><a href="/assets/plates/hybrid-tunnel.isotopo.json" download="hybrid-tunnel.isotopo.json">下载项目 ↓</a></div>
+<div><a href="/zh/examples/gcp-sensors"><span style={{background:"#ffffff"}}><img loading="lazy" src="/assets/field-notes/gcp-sensors.svg" alt="" /></span><h3>追踪传感器数据 ↗</h3></a><p>沿着 Pub/Sub 追踪一条电表读数，看看原始消息和查询数据分别存在哪里。</p><a href="/assets/field-notes/gcp-sensors.isotopo.json" download="gcp-sensors.isotopo.json">下载项目 ↓</a></div>
 </div>
 </section>
   <section id="architecture-collection" className="iso-collection" aria-labelledby="iso-collection-title">
@@ -106,7 +143,8 @@ mode: "custom"
     </div>
   </section>
   <section id="start-with-your-agent" className="iso-section iso-start" aria-labelledby="iso-start-title">
-    <div className="iso-start-copy"><h2 id="iso-start-title">按场景上手</h2><p>在项目目录打开编程助手，粘贴这段提示词。</p><div className="iso-start-links"><a href="/zh/guides/claude-code-architecture-diagram">从代码画架构图 ↗</a><a href="/zh/guides/cloud-services">绘制云部署图 ↗</a><a href="/zh/guides/current-and-target-architecture">对比迁移前后 ↗</a></div></div>
+    <div className="iso-start-copy"><h2 id="iso-start-title">画一张你自己的架构图</h2><p>把提示词粘贴给编程助手，或用 npm 手动安装命令行工具。需要 Node.js 20 或更高版本。</p><div className="iso-start-links"><a href="/zh/guides/claude-code-architecture-diagram">从代码仓库画图 ↗</a><a href="/zh/getting-started/01-install">安装指南 ↗</a></div></div>
+    <div className="iso-install"><span>npm install -g @nexusfox88/iso-topology@latest</span></div>
     <div className="iso-start-prompt">
 
 <div className="iso-home-prompt-source">
