@@ -2,12 +2,15 @@
 // Delegate clicks because the manual swaps articles during client navigation.
 (() => {
   document.documentElement.classList.add('iso-projections');
+  // Production wraps images in its own zoom trigger. Capture the link
+  // before that trigger opens a second lightbox underneath the SVG dialog.
   document.addEventListener('click', event => {
     const link = event.target.closest?.('.iso-drawing > a');
     if (link && link.closest('.iso-blueprint') && !event.defaultPrevented &&
         !event.metaKey && !event.ctrlKey && !event.altKey && !event.shiftKey &&
         window.HTMLDialogElement && HTMLDialogElement.prototype.showModal) {
       event.preventDefault();
+      event.stopPropagation();
       enlarge(link);
       return;
     }
@@ -25,7 +28,7 @@
       compare.setAttribute('aria-pressed', String(both));
       swap.disabled = both;
     }
-  });
+  }, true);
 
   // Keep a direct SVG link available for opening, saving or printing.
   function enlarge(link) {

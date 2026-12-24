@@ -899,6 +899,8 @@ body:has(.iso-home,.iso-gallery) #navbar .nav-tabs-item:hover {color:var(--iso-b
 .iso-projections .iso-blueprint:not(.is-paired):not(.is-isometric) .iso-drawing:last-child,
 .iso-projections .iso-blueprint.is-isometric:not(.is-paired) .iso-drawing:first-child {display:none}
 .iso-drawings .iso-drawing {margin:0;min-width:0}
+/* Keep Mintlify's nested image trigger from stealing clicks on the outer link. */
+:is(.iso-atlas,.iso-blueprint) .iso-drawing .zoom-image-trigger {pointer-events:none}
 .iso-drawings .iso-drawing>a {display:block;cursor:zoom-in}
 .iso-drawings img {display:block;width:100%;height:auto;max-height:60vh;object-fit:contain;margin:0}
 .iso-drawings .iso-legend {color:var(--iso-muted);font-size:15px;line-height:1.5;margin-top:12px}

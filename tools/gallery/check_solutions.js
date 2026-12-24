@@ -45,6 +45,8 @@
   zoom.click();
   assert(large.clientWidth >= large.naturalWidth, 'SVG still constrained');
   close.click();
+  await new Promise(resolve => setTimeout(resolve, 350));
+  assert(!document.querySelector('[data-ramka-portal] [data-ramka-slide]'), 'Native lightbox intercepted the diagram');
   swap.click();
   assert(visible(plan) && !visible(iso) && !dialog.open, 'Plan was not restored');
   return project.pathname;
