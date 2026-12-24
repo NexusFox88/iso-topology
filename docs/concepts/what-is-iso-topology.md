@@ -1,12 +1,12 @@
 ---
 title: "What is iso-topology? Architecture diagrams for coding agents"
 sidebarTitle: "What is iso-topology?"
-description: "Create architecture diagrams with your agent, refine them in local Studio, and keep editable projects with your code. Explore the iso-topology workflow."
+description: "Keep a flat topology and an isometric architecture diagram in sync. Edit one project with your coding agent or Studio and review the connections in Git."
 ---
 
-iso-topology is an Apache-2.0 open-source tool for creating, inspecting and continuously editing 2.5D isometric architecture diagrams with coding agents. It provides the official `draw-iso-diagram` Skill, a local CLI, an MCP server and a local Studio editor. Describe your system, inspect the SVG, then continue from the saved editable project.
+iso-topology is an open-source architecture diagram tool. Your coding agent can draw and edit a system through the CLI or MCP. You can open the same `.isotopo.json` file in local Studio to move a node or adjust a route.
 
-Save the project and continue from it when the architecture changes. Your agent can add a service or replace a connection; you can move a node or rename a component. The project keeps the source and layout state together.
+In the [leaf-spine network](/solutions/data-center-network), two upstream paths share a single cable. Use the flat view to trace them and the isometric view to locate the rack. Both SVGs come from one project. Compare the saved revision in Git with your agent’s edit using `isotopo review` to see which ports changed.
 
 [Draw your first diagram](/quickstart) · [Try adding a queue](/articles/edit-architecture-diagrams-with-ai) · [中文](/zh/concepts/what-is-iso-topology)
 

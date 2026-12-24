@@ -16,6 +16,27 @@ A teammate asks, “Can we run reports against the replica?” The diagram alrea
 
 We maintain iso-topology. We tested file handoff in all three tools on December 21, 2026 and reopened the exports in clean environments the next day. [中文](../zh/guides/open-source-architecture-diagram-tools.md)
 
+## Can a reviewer check the same diagram you present?
+
+With iso-topology, commit one [editable network project](/assets/solutions/fabric.isotopo.json). Ask your agent to change a cable in that file. Render the flat network topology to trace the paths and the 2.5D isometric diagram to locate the cabinets. Both commands read the same nodes and connections.
+
+```sh
+npm install -g @nexusfox88/iso-topology@latest
+isotopo render --projection top fabric.isotopo.json plan
+isotopo render --projection iso fabric.isotopo.json racks
+```
+
+Open `plan/topology.svg` and `racks/topology.svg`. In the [leaf-spine walkthrough](/solutions/data-center-network), removing either of two cables leaves five connections. Only one change isolates Rack 01. Run `isotopo review` against the Git baseline to see which ports were disconnected. [Replay the two edits in GitHub Actions](https://github.com/NexusFox88/iso-topology-diagrams-example/tree/main/network-review).
+
+Try the same check on a system you know. Each example includes both views and its project.
+
+| What would you check? | Follow this connection |
+|---|---|
+| [AWS Multi-AZ](/solutions/aws-multi-az) | Does API B write to the primary across zones? |
+| [Azure hub and spoke](/solutions/azure-hub-spoke) | Which branch reaches the private SQL endpoint? |
+| [Google Cloud factory telemetry](/solutions/industrial-iot) | Can data reach the archive but miss BigQuery? |
+| [Payment processing](/solutions/payment-processing) | Can the browser return before the webhook updates the order? |
+
 ## Move just the reporting query
 
 In this example, reports can tolerate replication lag. The Orders service still writes to Primary, and Primary still replicates to Replica. Follow the green line from Reports.

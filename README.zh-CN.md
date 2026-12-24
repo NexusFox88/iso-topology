@@ -7,7 +7,7 @@
 
 <h1 align="center">让 Agent 画架构图，随时接手修改。</h1>
 
-用 iso-topology，Agent 可以通过 CLI 或 MCP 画出 2.5D 等距架构图。你可以在本地 Studio 拖动节点、调整连线。把 SVG 放进文档，把可编辑的 `.isotopo.json` 项目留在 Git 里。
+用 iso-topology 从同一份工程导出平面拓扑图和 2.5D 等距架构图。让 Agent 改线，在 Git 评审里核对变动的端口，再用本地 Studio 微调布局。
 
 <p align="center">
   <a href="#在浏览器里改一处"><strong>在线试改</strong></a> ·
@@ -19,9 +19,13 @@
   <a href="README.md">English</a>
 </p>
 
-[![文档分块后写入向量库，用户提问时从同一个库检索内容并调用语言模型](docs/assets/articles/mermaid-isometric/02-rag-hero.svg)](docs/assets/articles/mermaid-isometric/02-rag.svg)
+| [平面图里查路径](docs/assets/solutions/fabric-plan.svg) | [等距图里找机柜](docs/assets/solutions/fabric.svg) |
+|:---:|:---:|
+| [![两台脊交换机都能到达 Leaf A，但通往 Rack 01 的线只有一根](docs/assets/solutions/fabric-plan.png)](docs/assets/solutions/fabric-plan.svg) | [![Rack 01 位于 Leaf A 右侧](docs/assets/solutions/fabric.png)](docs/assets/solutions/fabric.svg) |
 
-<p align="center"><sub>同一个向量库，两条读写路径 · <a href="docs/assets/articles/mermaid-isometric/02-rag.yaml">RAG 图源</a> · <a href="https://iso-topology.beauty/articles/mermaid-to-isometric-architecture-diagrams">对照同一张图的 Mermaid 版本</a></sub></p>
+**拔掉哪根线会让机柜掉线？** 拆掉一条上联，Rack 01 还有另一条路。拆掉机柜接入线，两条路就都断了。两次改动都剩五条连接，`isotopo review` 能列出具体断开的是哪两个端口。
+
+[对照两种视图](https://iso-topology.beauty/zh/solutions/data-center-network) · [可编辑工程](docs/assets/solutions/fabric.isotopo.json) · [在 GitHub Actions 里复现两次改动](https://github.com/NexusFox88/iso-topology-diagrams-example/tree/main/network-review) · [五个行业案例](https://iso-topology.beauty/zh/solutions)
 
 ## 在浏览器里改一处
 
@@ -114,6 +118,8 @@ isotopo studio jobs.isotopo.json
 <a id="让视觉结构解释系统结构"></a>
 
 ## 更多可编辑示例
+
+[对照同一条 RAG 链路的 Mermaid 与等距图](https://iso-topology.beauty/articles/mermaid-to-isometric-architecture-diagrams) · [RAG 图源](docs/assets/articles/mermaid-isometric/02-rag.yaml)
 
 <a id="逐个看清-agent-应用的组成"></a>
 

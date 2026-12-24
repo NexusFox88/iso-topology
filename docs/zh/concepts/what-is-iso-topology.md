@@ -1,12 +1,12 @@
 ---
 title: "iso-topology 是什么？与 Coding Agent 一起绘制架构图"
 sidebarTitle: "iso-topology 是什么"
-description: "用 Agent 创建架构图，在本地 Studio 调整，保存可编辑项目并随代码维护。了解 iso-topology 的绘图、编辑与导出工作流。"
+description: "在同一份架构工程上让 Agent 改线、用 Studio 微调，导出平面图和等距图，在 Git 评审中核对端口变化。"
 ---
 
-iso-topology 是采用 Apache-2.0 许可证的开源工具，让 Coding Agent 创建、检查和持续编辑 2.5D 等距架构图。它提供官方 `draw-iso-diagram` Skill、本地 CLI、MCP server 和本地 Studio 编辑器。描述系统、查看 SVG，再从保存的可编辑项目继续修改。
+iso-topology 是一款开源架构图工具。编程 Agent 可以通过 CLI 或 MCP 画图和改图，你也可以用本地 Studio 打开同一个 `.isotopo.json` 文件，移动节点或调整走线。
 
-保存项目后，下次架构变化就可以接着改：让 Agent 增加一个服务、替换一条连接，或者自己打开项目调整布局。图源和布局状态会随项目一起保留。
+以[机房网络](/zh/solutions/data-center-network)为例，两条上行路径共用一根接入线。用平面图能查清路径，用等距图能找到机柜。两张 SVG 都从同一份工程导出。让 Agent 改线后，用 `isotopo review` 对照 Git 中保存的上一版，就能核对变动的端口。
 
 [开始画第一张图](/zh/quickstart) · [看一个增加队列的例子](/articles/edit-architecture-diagrams-with-ai) · [English](/concepts/what-is-iso-topology)
 

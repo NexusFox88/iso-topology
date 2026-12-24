@@ -1,7 +1,7 @@
 ---
 title: "检查叶脊网络中的冗余路径"
 sidebarTitle: "数据中心 · 叶脊网络"
-description: "从两台脊交换机追踪到机柜，对比一条上联中断和机柜唯一接入链路中断的影响。"
+description: "同一份 iso-topology 工程导出平面拓扑图和 2.5D 机柜图。让 Agent 拆一条上联，在 Git 评审中核对断开的端口和剩余路径。"
 mode: "wide"
 ---
 
@@ -31,28 +31,36 @@ mode: "wide"
 
 用等距图核对交换机和机柜的对应关系。维护前仍要按现场清单检查物理端口和实际转发状态。这里每座机柜代表一组接入设备，双向链路上的箭头表示本次追踪方向，机柜高度仅作示意。
 
-## 自己改一条线
+## 核对 Agent 改的线和工单是否一致
 
-下载上方工程，在下载目录把这段话交给编程 Agent，或用 [Studio](/zh/guides/studio) 打开副本手动修改。
+工单要求**断开 Spine A 到 Leaf A 的上联**。下载[机房网络工程](/assets/solutions/fabric.isotopo.json)，在下载目录把下面这段话交给编程 Agent。
 
 ```text
 如果还没有 iso-topology，运行 npm install -g @nexusfox88/iso-topology@latest 安装。
-在当前目录打开 fabric.isotopo.json。在副本中只移除 Leaf A 到 Rack 01 的连接。保留全部四条脊叶链路和 Rack 02 的连接。
-另存为 changed.isotopo.json。用 isotopo review 列出被删除的连接和其他变化。
+将 fabric.isotopo.json 复制为 changed.isotopo.json，在副本里断开 Spine A 到 Leaf A 的上联。
+所有节点保留原位。展示平面图和等距图，用 isotopo review 列出断开的端口，
+再告诉我 Rack 01 还剩哪条路径。
 ```
 
-应保留 6 个节点和 5 条连接。两台脊交换机仍能到达 Leaf A，但都没有路径到达 Rack 01。
-
-在同一目录运行以下命令，重新导出原图并核对修改。已安装 [CLI](/zh/getting-started/01-install) 可跳过第一行。
+在同一目录运行下面的命令复核。如果打算自己改，可以先[安装 CLI](/zh/getting-started/01-install)，用 [Studio](/zh/guides/studio) 打开副本，改好后保存。
 
 ```sh
-npm install -g @nexusfox88/iso-topology@latest
-isotopo render --projection top fabric.isotopo.json plan
-isotopo render --projection iso fabric.isotopo.json perspective
 isotopo review fabric.isotopo.json changed.isotopo.json
+isotopo render --projection top changed.isotopo.json plan
+isotopo render --projection iso changed.isotopo.json racks
 ```
 
-核对输出中的连接记录，端口名称也应一致。
+下面摘录了两次实际输出。只看连接总数，两次完全一样。请看第二行的端口名称。
+
+**符合工单。** Spine B 仍能经过 Leaf A 到达 Rack 01。
+
+```text
+Connections: 0 added, 1 removed, 5 preserved
+  - spine_a.port-right → leaf_a.port-left
+Routes: 5 unchanged, 0 changed, 0 unverified
+```
+
+**退回这次修改。** 断开的是 Rack 01 唯一的接入线。
 
 ```text
 Connections: 0 added, 1 removed, 5 preserved
@@ -60,6 +68,19 @@ Connections: 0 added, 1 removed, 5 preserved
 Routes: 5 unchanged, 0 changed, 0 unverified
 ```
 
-设计参考 · [draw.io rack diagrams](https://www.drawio.com/docs/diagram-types/rack-diagrams/) · [Network diagrams](https://www.drawio.com/docs/diagram-types/network-diagrams/)
+打开 `plan/topology.svg` 追踪剩余路径，再用 `racks/topology.svg` 核对机柜。两次检查都提示等距图里部分线条的遮挡情况无法自动判定，请放大查看箭头。想复现页首原图，把两条渲染命令里的文件名换回 `fabric.isotopo.json` 即可。
+
+## 从 Git 取出修改前的版本
+
+如果原始工程已提交到仓库根目录，就可以让 Agent 直接修改这个文件。提交改动前，在仓库根目录取出上一版，和工作区里的文件对照。
+
+```sh
+git show HEAD:fabric.isotopo.json > base.isotopo.json
+isotopo review base.isotopo.json fabric.isotopo.json
+```
+
+[运行 GitHub 示例](https://github.com/NexusFox88/iso-topology-diagrams-example/tree/main/network-review)，或[查看一次实际运行记录](https://github.com/NexusFox88/iso-topology-diagrams-example/actions/runs/51581519212)。示例脚本按这张工单校验端口，保留两张 SVG、图源差异和审查报告。Git 里维护一份工程，每次修改后重新导出两种视图。
+
+//www.drawio.com/docs/diagram-types/rack-diagrams/) · [Network diagrams](https://www.drawio.com/docs/diagram-types/network-diagrams/)
 
 [为家庭网络画分区](/zh/examples/home-lab) · [全部架构实战](/zh/solutions)

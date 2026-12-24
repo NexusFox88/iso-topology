@@ -4,7 +4,9 @@ sidebarTitle: "多视图一致性"
 description: "用同一份组件清单生成请求图和管理关系图，检测图源漂移，再通过 GitHub Actions 更新两张 SVG。附可运行示例与编辑边界。"
 ---
 
-两张架构图描述同一组组件时，可以把共同的 ID 和标签保存在一份清单里，再按各自的关系规则生成图源。这样改名或增减副本时，就不用在两个文件里重复维护同一事实。[English](../../guides/keep-diagram-views-consistent.md)。
+如果两张图的节点和连线完全相同，只需维护**一份工程**。用 `--projection top` 导出平面图，用 `--projection iso` 导出等距图。[用机房网络试一次](/zh/solutions/data-center-network)，还能在 Git 里核对改动的端口。
+
+如果两张图的箭头含义不同，可以把共同的 ID 和标签保存在一份清单里，再按各自的关系规则生成图源。这样改名或增减副本时，就不用在两个文件里重复维护同一事实。[English](../../guides/keep-diagram-views-consistent.md)。
 
 [可运行示例仓库](https://github.com/NexusFox88/iso-topology-diagrams-example/tree/main/multi-view)用 Kubernetes 请求视图和管理视图演示这套流程。Python 生成器属于该示例仓库；iso-topology 本身没有自动同步任意图文件或扫描真实集群的功能。
 

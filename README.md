@@ -7,7 +7,7 @@
 
 <h1 align="center">Draw and edit architecture diagrams with your agent.</h1>
 
-iso-topology lets your coding agent draw 2.5D isometric diagrams with the CLI or MCP. Drag nodes and reroute connections in local Studio. Publish the SVG and keep the editable `.isotopo.json` project in Git.
+iso-topology renders a flat network diagram and a 2.5D isometric view from one editable project. Let your coding agent change the wiring, review the affected ports in Git and fine-tune the layout in local Studio.
 
 <p align="center">
   <a href="#try-an-edit-in-your-browser"><strong>Try an edit</strong></a> ·
@@ -19,9 +19,13 @@ iso-topology lets your coding agent draw 2.5D isometric diagrams with the CLI or
   <a href="README.zh-CN.md">简体中文</a>
 </p>
 
-[![Documents flow into a vector database. At query time the retriever reads from it and calls the language model.](docs/assets/articles/mermaid-isometric/02-rag-hero.svg)](docs/assets/articles/mermaid-isometric/02-rag.svg)
+| [Trace the links in plan view](docs/assets/solutions/fabric-plan.svg) | [Locate the racks in 2.5D](docs/assets/solutions/fabric.svg) |
+|:---:|:---:|
+| [![Two spines reach Leaf A, but only one link runs to Rack 01](docs/assets/solutions/fabric-plan.png)](docs/assets/solutions/fabric-plan.svg) | [![Rack 01 sits to the right of Leaf A](docs/assets/solutions/fabric.png)](docs/assets/solutions/fabric.svg) |
 
-<p align="center"><sub>One vector database, two paths · <a href="docs/assets/articles/mermaid-isometric/02-rag.yaml">RAG source</a> · <a href="https://iso-topology.beauty/articles/mermaid-to-isometric-architecture-diagrams">Compare the same graph in Mermaid</a></sub></p>
+**Which cable can you unplug?** Removing one uplink leaves Rack 01 connected. Removing its last cable isolates it. Both edits leave five links. `isotopo review` shows exactly which ports lost their connection.
+
+[Compare the views](https://iso-topology.beauty/solutions/data-center-network) · [Editable project](docs/assets/solutions/fabric.isotopo.json) · [Replay both edits in GitHub Actions](https://github.com/NexusFox88/iso-topology-diagrams-example/tree/main/network-review) · [Five worked examples](https://iso-topology.beauty/solutions)
 
 ## Try an edit in your browser
 
@@ -113,6 +117,8 @@ Drag a node or reroute an arrow. Studio saves changes to the file you opened. Wa
 <a id="give-the-system-a-visual-structure"></a>
 
 ## More editable diagrams
+
+[Compare the same RAG pipeline in Mermaid and iso-topology](https://iso-topology.beauty/articles/mermaid-to-isometric-architecture-diagrams) · [RAG source](docs/assets/articles/mermaid-isometric/02-rag.yaml)
 
 <a id="an-agent-application-component-by-component"></a>
 

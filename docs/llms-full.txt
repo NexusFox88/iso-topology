@@ -3218,11 +3218,11 @@ Choosing between tools first? See [open-source architecture diagram workflows](.
 ## What is iso-topology? Architecture diagrams for coding agents
 Source: https://iso-topology.beauty/concepts/what-is-iso-topology
 
-Create architecture diagrams with your agent, refine them in local Studio, and keep editable projects with your code. Explore the iso-topology workflow.
+Keep a flat topology and an isometric architecture diagram in sync. Edit one project with your coding agent or Studio and review the connections in Git.
 
-iso-topology is an Apache-2.0 open-source tool for creating, inspecting and continuously editing 2.5D isometric architecture diagrams with coding agents. It provides the official `draw-iso-diagram` Skill, a local CLI, an MCP server and a local Studio editor. Describe your system, inspect the SVG, then continue from the saved editable project.
+iso-topology is an open-source architecture diagram tool. Your coding agent can draw and edit a system through the CLI or MCP. You can open the same `.isotopo.json` file in local Studio to move a node or adjust a route.
 
-Save the project and continue from it when the architecture changes. Your agent can add a service or replace a connection; you can move a node or rename a component. The project keeps the source and layout state together.
+In the [leaf-spine network](/solutions/data-center-network), two upstream paths share a single cable. Use the flat view to trace them and the isometric view to locate the rack. Both SVGs come from one project. Compare the saved revision in Git with your agent’s edit using `isotopo review` to see which ports changed.
 
 [Draw your first diagram](/quickstart) · [Try adding a queue](/articles/edit-architecture-diagrams-with-ai) · [中文](/zh/concepts/what-is-iso-topology)
 
@@ -8505,7 +8505,9 @@ Source: https://iso-topology.beauty/guides/keep-diagram-views-consistent
 
 Use one authored inventory to generate request and ownership diagrams, detect model drift, and update both SVGs in GitHub Actions. Includes a runnable example.
 
-When two diagrams describe the same components, keep their shared IDs and labels in one authored inventory, then generate each view's diagram document. Give each view its own relationship rules. This avoids renaming a component in one picture while leaving another picture behind. [中文](../zh/guides/keep-diagram-views-consistent.md).
+If the nodes and connections stay the same, keep **one project**. Render it with `--projection top` for a plan and `--projection iso` for a 2.5D view. [Try both on a leaf-spine network](/solutions/data-center-network) and compare the changed ports in Git.
+
+If the arrows mean different things in each diagram, keep their shared IDs and labels in one authored inventory, then generate each view's diagram document. Give each view its own relationship rules. This avoids renaming a component in one picture while leaving another picture behind. [中文](../zh/guides/keep-diagram-views-consistent.md).
 
 The [runnable shared-inventory example](https://github.com/NexusFox88/iso-topology-diagrams-example/tree/main/multi-view) implements this pattern with a Kubernetes request view and an ownership view. Its small Python generator belongs to the example repository; iso-topology itself does not provide automatic synchronization between arbitrary diagram files or import a live cluster.
 
@@ -8666,6 +8668,27 @@ A teammate asks, “Can we run reports against the replica?” The diagram alrea
 - **I want my coding agent to make the edit in a pull request.** With iso-topology, keep the source in Git, use the [CLI](./cli-quickstart.mdx) or [MCP](../agent/MCP.md) for the edit, and open the saved project in [local Studio](./studio.md) to adjust it by hand.
 
 We maintain iso-topology. We tested file handoff in all three tools on December 21, 2026 and reopened the exports in clean environments the next day. [中文](../zh/guides/open-source-architecture-diagram-tools.md)
+
+## Can a reviewer check the same diagram you present?
+
+With iso-topology, commit one [editable network project](/assets/solutions/fabric.isotopo.json). Ask your agent to change a cable in that file. Render the flat network topology to trace the paths and the 2.5D isometric diagram to locate the cabinets. Both commands read the same nodes and connections.
+
+```sh
+npm install -g @nexusfox88/iso-topology@latest
+isotopo render --projection top fabric.isotopo.json plan
+isotopo render --projection iso fabric.isotopo.json racks
+```
+
+Open `plan/topology.svg` and `racks/topology.svg`. In the [leaf-spine walkthrough](/solutions/data-center-network), removing either of two cables leaves five connections. Only one change isolates Rack 01. Run `isotopo review` against the Git baseline to see which ports were disconnected. [Replay the two edits in GitHub Actions](https://github.com/NexusFox88/iso-topology-diagrams-example/tree/main/network-review).
+
+Try the same check on a system you know. Each example includes both views and its project.
+
+| What would you check? | Follow this connection |
+|---|---|
+| [AWS Multi-AZ](/solutions/aws-multi-az) | Does API B write to the primary across zones? |
+| [Azure hub and spoke](/solutions/azure-hub-spoke) | Which branch reaches the private SQL endpoint? |
+| [Google Cloud factory telemetry](/solutions/industrial-iot) | Can data reach the archive but miss BigQuery? |
+| [Payment processing](/solutions/payment-processing) | Can the browser return before the webhook updates the order? |
 
 ## Move just the reporting query
 
@@ -10526,13 +10549,13 @@ Run `isotopo validate` and include its output when [opening an issue](https://gi
 ## Architecture diagrams with your coding agent
 Source: https://iso-topology.beauty/
 
-Draw and edit isometric architecture diagrams with your coding agent. Review the YAML, adjust the layout in Studio and save an SVG and editable project locally.
+Ask your agent to edit an architecture diagram. Trace connections in plan view, present the same project in 2.5D and review the changed ports in Git.
 
 <div className="iso-home iso-engineering" data-home-path="/" lang="en">
   <div className="iso-stage">
     <section className="iso-dev-intro" aria-labelledby="iso-home-title">
       <h1 id="iso-home-title">Draw and edit diagrams<br /> with your agent.</h1>
-      <div className="iso-dev-intro-right"><p>Describe a system or let your agent read the repo. iso-topology renders a 2.5D architecture diagram and saves the SVG and editable project locally.</p><div className="iso-actions"><a className="iso-primary" href="#start-with-your-agent">Get started ↓</a><a className="iso-secondary" href="#diagram-workflow" data-workflow-link="demo">Watch demo · 34s</a></div><a className="iso-dev-manual" href="/quickstart#first-time-install-iso-topology">Manual setup ↗</a></div>
+      <div className="iso-dev-intro-right"><p>Keep one project in Git. Check your agent’s changes in a flat network diagram, then show the same architecture in 2.5D.</p><div className="iso-actions"><a className="iso-primary" href="#start-with-your-agent">Get started ↓</a><a className="iso-secondary" href="#diagram-workflow" data-workflow-link="demo">Watch demo · 34s</a></div><a className="iso-dev-manual" href="/quickstart#first-time-install-iso-topology">Manual setup ↗</a></div>
     </section>
     <section className="iso-system-hero" aria-label="Architecture examples">
       <a className="iso-system-art" href="/assets/plates/aws-dual-az.svg" style={{ background: "#f8f8f7" }} aria-label="Enlarge AWS diagram"><img src="/assets/plates/aws-dual-az.svg" alt="An AWS application across two availability zones" width="1890" height="1237" fetchPriority="high" /></a>
@@ -14035,13 +14058,13 @@ in detail views. No objects are removed from the saved project or overview.
 
 ---
 
-## Compare architecture diagrams
+## Plan and isometric diagrams from one project
 Source: https://iso-topology.beauty/solutions
 
 Trace a request, a payment or a physical link. Each walkthrough includes a plan, an isometric view and the editable project behind both.
 
 <div className="iso-gallery iso-atlas" data-home-path="/solutions" lang="en">
-<div className="iso-atlas-intro"><h1>Architecture walkthroughs</h1><p>Trace the connections in plan view. Check where the components sit in 2.5D. Both drawings come from one editable project.</p></div>
+<div className="iso-atlas-intro"><h1>Architecture walkthroughs</h1><p>Each pair comes from one project. Ask your agent to change a link, check the path in plan view and show the result in 2.5D.</p></div>
 
 <a className="iso-study" href="/solutions/aws-multi-az">
 <div className="iso-study-intro"><span>AWS · Multi-AZ</span><h2>Where does a write from zone B land?</h2><strong>Trace the path →</strong></div>
@@ -14204,7 +14227,7 @@ Design references · [Azure Architecture Center](https://learn.microsoft.com/en-
 ## Trace redundant paths in a leaf-spine fabric
 Source: https://iso-topology.beauty/solutions/data-center-network
 
-Trace both spines to each rack. Compare losing a spine uplink with losing the single link from Leaf A to Rack 01.
+Review an agent’s cable change in Git. Render a flat topology and a 2.5D rack diagram from one iso-topology project and check which ports lost their link.
 
 Rack 01 has two paths from the spine layer. Count how many of them use **Leaf A**. Now look for a cable that both paths depend on.
 
@@ -14232,28 +14255,38 @@ The square in the plan contains all four spine-to-leaf links. The two white link
 
 Use the isometric view to match the leaf names to the cabinets. Before maintenance, verify the physical ports and live forwarding state against your inventory. Each rack here stands for one attached system. Arrows show the direction of the trace on bidirectional links, and cabinet height is illustrative.
 
-## Try one edit
+## Review an agent’s edit against the ticket
 
-Download the project above. Paste this into your coding agent in the download folder, or open the project in [Studio](/guides/studio) and make the edit on a copy.
+The ticket says **disconnect Spine A from Leaf A**. Download the [editable project](/assets/solutions/fabric.isotopo.json) above. In the download folder, ask your coding agent to prepare the change.
 
 ```text
-Install iso-topology with npm install -g @nexusfox88/iso-topology@latest if needed.
-Open fabric.isotopo.json in this folder. Remove only Leaf A → Rack 01 on a copy. Keep all four spine-to-leaf links and the Rack 02 connection.
-Save as changed.isotopo.json. Use isotopo review to report the exact connection removed and any other changes.
+If needed, install iso-topology by running
+npm install -g @nexusfox88/iso-topology@latest
+Copy fabric.isotopo.json to changed.isotopo.json. In the copy, disconnect
+Spine A from Leaf A. Keep every node in place. Show me both projections
+and use isotopo review to identify the removed ports. Trace the remaining
+path to Rack 01.
 ```
 
-Six nodes and five links remain. Both spines still reach Leaf A. Neither has a path to Rack 01.
-
-To reproduce the drawings and check the edit locally, run these commands in that folder. Skip the install line if you already have the [CLI](/getting-started/01-install).
+To check the work yourself, run these commands in that folder. Use the [CLI installer](/getting-started/01-install) if you skipped the agent. To make the change by hand, open the copy in [Studio](/guides/studio).
 
 ```sh
-npm install -g @nexusfox88/iso-topology@latest
-isotopo render --projection top fabric.isotopo.json plan
-isotopo render --projection iso fabric.isotopo.json perspective
 isotopo review fabric.isotopo.json changed.isotopo.json
+isotopo render --projection top changed.isotopo.json plan
+isotopo render --projection iso changed.isotopo.json racks
 ```
 
-Match the removed connection in the review output, including the two ports.
+The important line is the one with the port names. Here are excerpts from two runs.
+
+**Matches the ticket.** Spine B still reaches Rack 01 through Leaf A.
+
+```text
+Connections: 0 added, 1 removed, 5 preserved
+  - spine_a.port-right → leaf_a.port-left
+Routes: 5 unchanged, 0 changed, 0 unverified
+```
+
+**Reject this change.** It cuts the only link into Rack 01.
 
 ```text
 Connections: 0 added, 1 removed, 5 preserved
@@ -14261,7 +14294,20 @@ Connections: 0 added, 1 removed, 5 preserved
 Routes: 5 unchanged, 0 changed, 0 unverified
 ```
 
-Design references · [draw.io rack diagrams](https://www.drawio.com/docs/diagram-types/rack-diagrams/) · [Network diagrams](https://www.drawio.com/docs/diagram-types/network-diagrams/)
+Open `plan/topology.svg` to trace the surviving path and `racks/topology.svg` to check the rack. Both reviews flag uncertain line clearance in the isometric view. Inspect the arrows at full size. To reproduce the original drawings at the top of this page, use `fabric.isotopo.json` in both render commands.
+
+## Use Git for the baseline
+
+If you committed the original project at the repository root, have the agent edit that file in place. Before committing the change, compare the working file with the last commit.
+
+```sh
+git show HEAD:fabric.isotopo.json > base.isotopo.json
+isotopo review base.isotopo.json fabric.isotopo.json
+```
+
+[Run the example on GitHub](https://github.com/NexusFox88/iso-topology-diagrams-example/tree/main/network-review) or [inspect a completed run](https://github.com/NexusFox88/iso-topology-diagrams-example/actions/runs/51581519212). The example checks the exact port pair against this ticket and saves both SVGs, the source diff and the review. Keep the project in Git and regenerate the two views whenever it changes.
+
+s](https://www.drawio.com/docs/diagram-types/rack-diagrams/) · [Network diagrams](https://www.drawio.com/docs/diagram-types/network-diagrams/)
 
 [Map a smaller network](/examples/home-lab) · [All walkthroughs](/solutions)
 
@@ -14833,11 +14879,11 @@ jobs:
 ## iso-topology 是什么？与 Coding Agent 一起绘制架构图
 Source: https://iso-topology.beauty/zh/concepts/what-is-iso-topology
 
-用 Agent 创建架构图，在本地 Studio 调整，保存可编辑项目并随代码维护。了解 iso-topology 的绘图、编辑与导出工作流。
+在同一份架构工程上让 Agent 改线、用 Studio 微调，导出平面图和等距图，在 Git 评审中核对端口变化。
 
-iso-topology 是采用 Apache-2.0 许可证的开源工具，让 Coding Agent 创建、检查和持续编辑 2.5D 等距架构图。它提供官方 `draw-iso-diagram` Skill、本地 CLI、MCP server 和本地 Studio 编辑器。描述系统、查看 SVG，再从保存的可编辑项目继续修改。
+iso-topology 是一款开源架构图工具。编程 Agent 可以通过 CLI 或 MCP 画图和改图，你也可以用本地 Studio 打开同一个 `.isotopo.json` 文件，移动节点或调整走线。
 
-保存项目后，下次架构变化就可以接着改：让 Agent 增加一个服务、替换一条连接，或者自己打开项目调整布局。图源和布局状态会随项目一起保留。
+以[机房网络](/zh/solutions/data-center-network)为例，两条上行路径共用一根接入线。用平面图能查清路径，用等距图能找到机柜。两张 SVG 都从同一份工程导出。让 Agent 改线后，用 `isotopo review` 对照 Git 中保存的上一版，就能核对变动的端口。
 
 [开始画第一张图](/zh/quickstart) · [看一个增加队列的例子](/articles/edit-architecture-diagrams-with-ai) · [English](/concepts/what-is-iso-topology)
 
@@ -16860,7 +16906,9 @@ Source: https://iso-topology.beauty/zh/guides/keep-diagram-views-consistent
 
 用同一份组件清单生成请求图和管理关系图，检测图源漂移，再通过 GitHub Actions 更新两张 SVG。附可运行示例与编辑边界。
 
-两张架构图描述同一组组件时，可以把共同的 ID 和标签保存在一份清单里，再按各自的关系规则生成图源。这样改名或增减副本时，就不用在两个文件里重复维护同一事实。[English](../../guides/keep-diagram-views-consistent.md)。
+如果两张图的节点和连线完全相同，只需维护**一份工程**。用 `--projection top` 导出平面图，用 `--projection iso` 导出等距图。[用机房网络试一次](/zh/solutions/data-center-network)，还能在 Git 里核对改动的端口。
+
+如果两张图的箭头含义不同，可以把共同的 ID 和标签保存在一份清单里，再按各自的关系规则生成图源。这样改名或增减副本时，就不用在两个文件里重复维护同一事实。[English](../../guides/keep-diagram-views-consistent.md)。
 
 [可运行示例仓库](https://github.com/NexusFox88/iso-topology-diagrams-example/tree/main/multi-view)用 Kubernetes 请求视图和管理视图演示这套流程。Python 生成器属于该示例仓库；iso-topology 本身没有自动同步任意图文件或扫描真实集群的功能。
 
@@ -16975,6 +17023,27 @@ Source: https://iso-topology.beauty/zh/guides/open-source-architecture-diagram-t
 - **想让 Agent 改图，在代码评审里看差异。** 用 iso-topology 把图源放进 Git，让 Agent 通过 [CLI](./cli-quickstart.mdx) 或 [MCP](../../agent/MCP.md) 修改。需要微调时，用[本地 Studio](./studio.md) 打开同一个项目。
 
 本文由 iso-topology 维护者编写。2026 年 12 月 21 日，我们用三款工具测试了项目交接，次日又在干净环境中重开了导出的文件。[English](../../guides/open-source-architecture-diagram-tools.md)
+
+## 汇报用等距图，评审用平面图，要维护两份吗？
+
+用 iso-topology，把[机房网络工程](/assets/solutions/fabric.isotopo.json)放进 Git。让 Agent 在这个文件里改线，再用同一份节点和连接分别导出平面拓扑图与 2.5D 等距图。在下载目录运行下面的命令。
+
+```sh
+npm install -g @nexusfox88/iso-topology@latest
+isotopo render --projection top fabric.isotopo.json plan
+isotopo render --projection iso fabric.isotopo.json racks
+```
+
+打开 `plan/topology.svg` 查路径，用 `racks/topology.svg` 找机柜。[机房维护案例](/zh/solutions/data-center-network)里，两种拆线方案都只剩五条连接，只有一种会让 Rack 01 断网。用 `isotopo review` 对照 Git 里的原版，可以查到断开的是哪两个端口。[在 GitHub Actions 里复现两次改动](https://github.com/NexusFox88/iso-topology-diagrams-example/tree/main/network-review)。
+
+也可以挑一个熟悉的场景试试。每个案例都有两张图和生成它们的工程文件。
+
+| 场景 | 评审时要核对的问题 |
+|---|---|
+| [AWS 多可用区](/zh/solutions/aws-multi-az) | API B 的写入是否跨区到达主库？ |
+| [Azure 中心辐射网络](/zh/solutions/azure-hub-spoke) | 哪条分支能到达 SQL 私有终结点？ |
+| [Google Cloud 工厂遥测](/zh/solutions/industrial-iot) | 数据进了归档，为什么没进 BigQuery？ |
+| [支付处理](/zh/solutions/payment-processing) | 浏览器已经返回，订单为什么还没更新？ |
 
 ## 只改报表查询这条线
 
@@ -17265,13 +17334,13 @@ validate 的退出码 0 表示无问题，2 表示警告，3 表示错误。rend
 ## 可编辑的 2.5D 架构图
 Source: https://iso-topology.beauty/zh
 
-让编程 Agent 绘制和修改等距架构图。在 Git 里检查变更，在 Studio 里微调，SVG 和可编辑项目保存在本地。
+让 Agent 修改架构图，用平面拓扑图核对连线、用 2.5D 等距图展示部署，在 Git 里审查端口变更。两张图来自同一份工程。
 
 <div className="iso-home iso-engineering" data-home-path="/zh" lang="zh">
   <div className="iso-stage">
     <section className="iso-dev-intro" aria-labelledby="iso-home-title">
       <h1 id="iso-home-title">和 Agent 一起<br />绘制和修改架构图。</h1>
-      <div className="iso-dev-intro-right"><p>让 Agent 读代码，或直接描述系统。iso-topology 在本地生成 2.5D 架构图，保存 SVG 和可编辑项目。</p><div className="iso-actions"><a className="iso-primary" href="#start-with-your-agent">开始绘图 ↓</a><a className="iso-secondary" href="#diagram-workflow" data-workflow-link="demo">看 34 秒演示</a></div><a className="iso-dev-manual" href="/zh/quickstart#first-time-install-iso-topology">手动安装 ↗</a></div>
+      <div className="iso-dev-intro-right"><p>一份工程存进 Git。让 Agent 改图，用平面图核对连线，再用 2.5D 等距图讲清部署。</p><div className="iso-actions"><a className="iso-primary" href="#start-with-your-agent">开始绘图 ↓</a><a className="iso-secondary" href="#diagram-workflow" data-workflow-link="demo">看 34 秒演示</a></div><a className="iso-dev-manual" href="/zh/quickstart#first-time-install-iso-topology">手动安装 ↗</a></div>
     </section>
     <section className="iso-system-hero" aria-label="架构图精选">
       <a className="iso-system-art" href="/assets/plates/aws-dual-az.svg" style={{ background: "#f8f8f7" }} aria-label="放大 AWS 架构图"><img src="/assets/plates/aws-dual-az.svg" alt="跨两个可用区的 AWS 应用" width="1890" height="1237" fetchPriority="high" /></a>
@@ -17637,13 +17706,13 @@ Agent 应读取已有项目，返回更新后的图片和项目。改名、补�
 
 ---
 
-## 对照两种视图，读懂同一套架构
+## 从同一份工程导出平面拓扑图和等距架构图
 Source: https://iso-topology.beauty/zh/solutions
 
 从跨区写入、工厂数据到机柜接线。每篇实战都提供一张平面图、一张等距图和生成两张图的可编辑工程。
 
 <div className="iso-gallery iso-atlas" data-home-path="/zh/solutions" lang="zh">
-<div className="iso-atlas-intro"><h1>架构实战</h1><p>用平面图追踪连线，用等距图核对部署位置。每组图都来自同一份可编辑工程。</p></div>
+<div className="iso-atlas-intro"><h1>架构实战</h1><p>每组图共用一份工程。让 Agent 改一条线，用平面图查路径，用等距图看部署位置。</p></div>
 
 <a className="iso-study" href="/zh/solutions/aws-multi-az">
 <div className="iso-study-intro"><span>AWS · 多可用区</span><h2>B 区的写请求去了哪里？</h2><strong>查看路径 →</strong></div>
@@ -17806,7 +17875,7 @@ Routes: 3 unchanged, 0 changed, 0 unverified
 ## 检查叶脊网络中的冗余路径
 Source: https://iso-topology.beauty/zh/solutions/data-center-network
 
-从两台脊交换机追踪到机柜，对比一条上联中断和机柜唯一接入链路中断的影响。
+同一份 iso-topology 工程导出平面拓扑图和 2.5D 机柜图。让 Agent 拆一条上联，在 Git 评审中核对断开的端口和剩余路径。
 
 从脊交换机这一层到 Rack 01 有两条路径。数一下其中有几条经过 **Leaf A**，再找出它们共同依赖的那根线。
 
@@ -17834,28 +17903,36 @@ Source: https://iso-topology.beauty/zh/solutions/data-center-network
 
 用等距图核对交换机和机柜的对应关系。维护前仍要按现场清单检查物理端口和实际转发状态。这里每座机柜代表一组接入设备，双向链路上的箭头表示本次追踪方向，机柜高度仅作示意。
 
-## 自己改一条线
+## 核对 Agent 改的线和工单是否一致
 
-下载上方工程，在下载目录把这段话交给编程 Agent，或用 [Studio](/zh/guides/studio) 打开副本手动修改。
+工单要求**断开 Spine A 到 Leaf A 的上联**。下载[机房网络工程](/assets/solutions/fabric.isotopo.json)，在下载目录把下面这段话交给编程 Agent。
 
 ```text
 如果还没有 iso-topology，运行 npm install -g @nexusfox88/iso-topology@latest 安装。
-在当前目录打开 fabric.isotopo.json。在副本中只移除 Leaf A 到 Rack 01 的连接。保留全部四条脊叶链路和 Rack 02 的连接。
-另存为 changed.isotopo.json。用 isotopo review 列出被删除的连接和其他变化。
+将 fabric.isotopo.json 复制为 changed.isotopo.json，在副本里断开 Spine A 到 Leaf A 的上联。
+所有节点保留原位。展示平面图和等距图，用 isotopo review 列出断开的端口，
+再告诉我 Rack 01 还剩哪条路径。
 ```
 
-应保留 6 个节点和 5 条连接。两台脊交换机仍能到达 Leaf A，但都没有路径到达 Rack 01。
-
-在同一目录运行以下命令，重新导出原图并核对修改。已安装 [CLI](/zh/getting-started/01-install) 可跳过第一行。
+在同一目录运行下面的命令复核。如果打算自己改，可以先[安装 CLI](/zh/getting-started/01-install)，用 [Studio](/zh/guides/studio) 打开副本，改好后保存。
 
 ```sh
-npm install -g @nexusfox88/iso-topology@latest
-isotopo render --projection top fabric.isotopo.json plan
-isotopo render --projection iso fabric.isotopo.json perspective
 isotopo review fabric.isotopo.json changed.isotopo.json
+isotopo render --projection top changed.isotopo.json plan
+isotopo render --projection iso changed.isotopo.json racks
 ```
 
-核对输出中的连接记录，端口名称也应一致。
+下面摘录了两次实际输出。只看连接总数，两次完全一样。请看第二行的端口名称。
+
+**符合工单。** Spine B 仍能经过 Leaf A 到达 Rack 01。
+
+```text
+Connections: 0 added, 1 removed, 5 preserved
+  - spine_a.port-right → leaf_a.port-left
+Routes: 5 unchanged, 0 changed, 0 unverified
+```
+
+**退回这次修改。** 断开的是 Rack 01 唯一的接入线。
 
 ```text
 Connections: 0 added, 1 removed, 5 preserved
@@ -17863,7 +17940,20 @@ Connections: 0 added, 1 removed, 5 preserved
 Routes: 5 unchanged, 0 changed, 0 unverified
 ```
 
-设计参考 · [draw.io rack diagrams](https://www.drawio.com/docs/diagram-types/rack-diagrams/) · [Network diagrams](https://www.drawio.com/docs/diagram-types/network-diagrams/)
+打开 `plan/topology.svg` 追踪剩余路径，再用 `racks/topology.svg` 核对机柜。两次检查都提示等距图里部分线条的遮挡情况无法自动判定，请放大查看箭头。想复现页首原图，把两条渲染命令里的文件名换回 `fabric.isotopo.json` 即可。
+
+## 从 Git 取出修改前的版本
+
+如果原始工程已提交到仓库根目录，就可以让 Agent 直接修改这个文件。提交改动前，在仓库根目录取出上一版，和工作区里的文件对照。
+
+```sh
+git show HEAD:fabric.isotopo.json > base.isotopo.json
+isotopo review base.isotopo.json fabric.isotopo.json
+```
+
+[运行 GitHub 示例](https://github.com/NexusFox88/iso-topology-diagrams-example/tree/main/network-review)，或[查看一次实际运行记录](https://github.com/NexusFox88/iso-topology-diagrams-example/actions/runs/51581519212)。示例脚本按这张工单校验端口，保留两张 SVG、图源差异和审查报告。Git 里维护一份工程，每次修改后重新导出两种视图。
+
+//www.drawio.com/docs/diagram-types/rack-diagrams/) · [Network diagrams](https://www.drawio.com/docs/diagram-types/network-diagrams/)
 
 [为家庭网络画分区](/zh/examples/home-lab) · [全部架构实战](/zh/solutions)
 

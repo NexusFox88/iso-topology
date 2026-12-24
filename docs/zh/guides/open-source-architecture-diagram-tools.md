@@ -16,6 +16,27 @@ description: "用一次报表查询改道，比较 Axoview、FossFLOW 和 iso-to
 
 本文由 iso-topology 维护者编写。2026 年 12 月 21 日，我们用三款工具测试了项目交接，次日又在干净环境中重开了导出的文件。[English](../../guides/open-source-architecture-diagram-tools.md)
 
+## 汇报用等距图，评审用平面图，要维护两份吗？
+
+用 iso-topology，把[机房网络工程](/assets/solutions/fabric.isotopo.json)放进 Git。让 Agent 在这个文件里改线，再用同一份节点和连接分别导出平面拓扑图与 2.5D 等距图。在下载目录运行下面的命令。
+
+```sh
+npm install -g @nexusfox88/iso-topology@latest
+isotopo render --projection top fabric.isotopo.json plan
+isotopo render --projection iso fabric.isotopo.json racks
+```
+
+打开 `plan/topology.svg` 查路径，用 `racks/topology.svg` 找机柜。[机房维护案例](/zh/solutions/data-center-network)里，两种拆线方案都只剩五条连接，只有一种会让 Rack 01 断网。用 `isotopo review` 对照 Git 里的原版，可以查到断开的是哪两个端口。[在 GitHub Actions 里复现两次改动](https://github.com/NexusFox88/iso-topology-diagrams-example/tree/main/network-review)。
+
+也可以挑一个熟悉的场景试试。每个案例都有两张图和生成它们的工程文件。
+
+| 场景 | 评审时要核对的问题 |
+|---|---|
+| [AWS 多可用区](/zh/solutions/aws-multi-az) | API B 的写入是否跨区到达主库？ |
+| [Azure 中心辐射网络](/zh/solutions/azure-hub-spoke) | 哪条分支能到达 SQL 私有终结点？ |
+| [Google Cloud 工厂遥测](/zh/solutions/industrial-iot) | 数据进了归档，为什么没进 BigQuery？ |
+| [支付处理](/zh/solutions/payment-processing) | 浏览器已经返回，订单为什么还没更新？ |
+
 ## 只改报表查询这条线
 
 假设报表可以接受复制延迟。订单仍写入主库，主库仍向副本复制数据。沿着从 Reports 出发的绿色箭头看，两张图的差别就很清楚。

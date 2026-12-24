@@ -1,7 +1,7 @@
 ---
 title: "Trace redundant paths in a leaf-spine fabric"
 sidebarTitle: "Data center · Leaf-spine"
-description: "Trace both spines to each rack. Compare losing a spine uplink with losing the single link from Leaf A to Rack 01."
+description: "Review an agent’s cable change in Git. Render a flat topology and a 2.5D rack diagram from one iso-topology project and check which ports lost their link."
 mode: "wide"
 ---
 
@@ -31,28 +31,38 @@ The square in the plan contains all four spine-to-leaf links. The two white link
 
 Use the isometric view to match the leaf names to the cabinets. Before maintenance, verify the physical ports and live forwarding state against your inventory. Each rack here stands for one attached system. Arrows show the direction of the trace on bidirectional links, and cabinet height is illustrative.
 
-## Try one edit
+## Review an agent’s edit against the ticket
 
-Download the project above. Paste this into your coding agent in the download folder, or open the project in [Studio](/guides/studio) and make the edit on a copy.
+The ticket says **disconnect Spine A from Leaf A**. Download the [editable project](/assets/solutions/fabric.isotopo.json) above. In the download folder, ask your coding agent to prepare the change.
 
 ```text
-Install iso-topology with npm install -g @nexusfox88/iso-topology@latest if needed.
-Open fabric.isotopo.json in this folder. Remove only Leaf A → Rack 01 on a copy. Keep all four spine-to-leaf links and the Rack 02 connection.
-Save as changed.isotopo.json. Use isotopo review to report the exact connection removed and any other changes.
+If needed, install iso-topology by running
+npm install -g @nexusfox88/iso-topology@latest
+Copy fabric.isotopo.json to changed.isotopo.json. In the copy, disconnect
+Spine A from Leaf A. Keep every node in place. Show me both projections
+and use isotopo review to identify the removed ports. Trace the remaining
+path to Rack 01.
 ```
 
-Six nodes and five links remain. Both spines still reach Leaf A. Neither has a path to Rack 01.
-
-To reproduce the drawings and check the edit locally, run these commands in that folder. Skip the install line if you already have the [CLI](/getting-started/01-install).
+To check the work yourself, run these commands in that folder. Use the [CLI installer](/getting-started/01-install) if you skipped the agent. To make the change by hand, open the copy in [Studio](/guides/studio).
 
 ```sh
-npm install -g @nexusfox88/iso-topology@latest
-isotopo render --projection top fabric.isotopo.json plan
-isotopo render --projection iso fabric.isotopo.json perspective
 isotopo review fabric.isotopo.json changed.isotopo.json
+isotopo render --projection top changed.isotopo.json plan
+isotopo render --projection iso changed.isotopo.json racks
 ```
 
-Match the removed connection in the review output, including the two ports.
+The important line is the one with the port names. Here are excerpts from two runs.
+
+**Matches the ticket.** Spine B still reaches Rack 01 through Leaf A.
+
+```text
+Connections: 0 added, 1 removed, 5 preserved
+  - spine_a.port-right → leaf_a.port-left
+Routes: 5 unchanged, 0 changed, 0 unverified
+```
+
+**Reject this change.** It cuts the only link into Rack 01.
 
 ```text
 Connections: 0 added, 1 removed, 5 preserved
@@ -60,6 +70,19 @@ Connections: 0 added, 1 removed, 5 preserved
 Routes: 5 unchanged, 0 changed, 0 unverified
 ```
 
-Design references · [draw.io rack diagrams](https://www.drawio.com/docs/diagram-types/rack-diagrams/) · [Network diagrams](https://www.drawio.com/docs/diagram-types/network-diagrams/)
+Open `plan/topology.svg` to trace the surviving path and `racks/topology.svg` to check the rack. Both reviews flag uncertain line clearance in the isometric view. Inspect the arrows at full size. To reproduce the original drawings at the top of this page, use `fabric.isotopo.json` in both render commands.
+
+## Use Git for the baseline
+
+If you committed the original project at the repository root, have the agent edit that file in place. Before committing the change, compare the working file with the last commit.
+
+```sh
+git show HEAD:fabric.isotopo.json > base.isotopo.json
+isotopo review base.isotopo.json fabric.isotopo.json
+```
+
+[Run the example on GitHub](https://github.com/NexusFox88/iso-topology-diagrams-example/tree/main/network-review) or [inspect a completed run](https://github.com/NexusFox88/iso-topology-diagrams-example/actions/runs/51581519212). The example checks the exact port pair against this ticket and saves both SVGs, the source diff and the review. Keep the project in Git and regenerate the two views whenever it changes.
+
+s](https://www.drawio.com/docs/diagram-types/rack-diagrams/) · [Network diagrams](https://www.drawio.com/docs/diagram-types/network-diagrams/)
 
 [Map a smaller network](/examples/home-lab) · [All walkthroughs](/solutions)
