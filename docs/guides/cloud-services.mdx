@@ -13,7 +13,7 @@ Which instances scale together? In this deployment, **Web A** and **Web B** shar
 
 ## Move one connection
 
-Use [iso-topology v0.27.0 or later](/getting-started/01-install). Run `isotopo cloud template` to list the built-in projects. You should see `aws-dual-az`.
+Use [iso-topology v0.28.0 or later](/getting-started/01-install). Run `isotopo cloud template` to list the built-in projects. You should see `aws-dual-az`.
 
 ```sh
 isotopo cloud template aws-dual-az > zones.yaml
@@ -121,7 +121,7 @@ The built-in catalog pairs service names with generic symbols. Each download emb
 
 ### Replace a service symbol with vendor artwork
 
-In a source build, run `isotopo cloud official` to see supported ZIP filenames, SHA-256 checksums, service IDs and installation status. Get the matching archive and review the terms from [AWS](https://aws.amazon.com/architecture/icons/), [Azure](https://learn.microsoft.com/en-us/azure/architecture/icons/), [Microsoft Entra](https://learn.microsoft.com/en-us/entra/architecture/architecture-icons) or [Google Cloud](https://cloud.google.com/icons). Entra ID has its own download. For Google Cloud use the core archive for BigQuery and Cloud Storage, and the legacy archive for Pub/Sub and Dataflow.
+Run `isotopo cloud official` to see supported ZIP filenames, SHA-256 checksums, service IDs and installation status. Get the matching archive and review the terms from [AWS](https://aws.amazon.com/architecture/icons/), [Azure](https://learn.microsoft.com/en-us/azure/architecture/icons/), [Microsoft Entra](https://learn.microsoft.com/en-us/entra/architecture/architecture-icons) or [Google Cloud](https://cloud.google.com/icons). Entra ID has its own download. For Google Cloud use the core archive for BigQuery and Cloud Storage, and the legacy archive for Pub/Sub and Dataflow.
 
 In Studio, open **Cloud services → Import ZIP**, select the original archive and check **Verified vendor icons only**. Search for EC2 and drag the result onto a compute node. The equivalent CLI steps assume you saved the original archive as `aws.zip`.
 

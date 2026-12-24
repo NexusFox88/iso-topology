@@ -13,7 +13,7 @@ description: "调整 AWS 负载均衡器的出线，再用俯视图核对服务�
 
 ## 挪开一条连线
 
-使用 [iso-topology v0.27.0 或更高版本](/zh/getting-started/01-install)。运行 `isotopo cloud template` 查看内置模板，确认列表里有 `aws-dual-az`。
+使用 [iso-topology v0.28.0 或更高版本](/zh/getting-started/01-install)。运行 `isotopo cloud template` 查看内置模板，确认列表里有 `aws-dual-az`。
 
 ```sh
 isotopo cloud template aws-dual-az > zones.yaml
@@ -121,7 +121,7 @@ isotopo cloud audit combined/project.isotopo.json
 
 ### 给服务换上原厂图标
 
-从源码构建的版本支持直接导入已核验的原始 ZIP。运行 `isotopo cloud official` 查看支持的文件名、SHA-256、服务 ID 和安装状态。从 [AWS](https://aws.amazon.com/architecture/icons/)、[Azure](https://learn.microsoft.com/en-us/azure/architecture/icons/)、[Microsoft Entra](https://learn.microsoft.com/en-us/entra/architecture/architecture-icons) 或 [Google Cloud](https://cloud.google.com/icons) 获取素材并核对使用条件。Entra ID 单独下载。BigQuery 和 Cloud Storage 在 Google Cloud 的核心包里，Pub/Sub 和 Dataflow 用的是官方旧版包。
+运行 `isotopo cloud official` 查看支持的文件名、SHA-256、服务 ID 和安装状态。从 [AWS](https://aws.amazon.com/architecture/icons/)、[Azure](https://learn.microsoft.com/en-us/azure/architecture/icons/)、[Microsoft Entra](https://learn.microsoft.com/en-us/entra/architecture/architecture-icons) 或 [Google Cloud](https://cloud.google.com/icons) 获取素材并核对使用条件。Entra ID 单独下载。BigQuery 和 Cloud Storage 在 Google Cloud 的核心包里，Pub/Sub 和 Dataflow 用的是官方旧版包。
 
 在 Studio 的**云服务**中点**导入 ZIP**，选择原始压缩包。选中**仅显示已核验的原厂图标**，搜索 EC2，把结果拖到计算节点上。也可以用 CLI，下面假设你把原包命名为 `aws.zip`。
 
