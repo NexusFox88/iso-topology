@@ -20,6 +20,15 @@ description: "构建机能到达私有 IP，却解析不了域名。用一张等
 
 虚线表示**逻辑上的 DNS 查询**，它同样经过站点间连接。把这条线单独画在上方，方便核对转发关系。这里的 **DNS inbound** 是 VNet 内的 [Azure DNS Private Resolver 入站终结点](https://learn.microsoft.com/en-us/azure/dns/dns-private-resolver-overview/)。图里记录的是预期路径，实际连通性要在环境中另行验证。
 
+用平面图沿着虚线核对 DNS 转发，再用等距图确认 VPN 网关分属哪两个站点。安装 [CLI](/zh/getting-started/01-install) 后，在下载工程的目录运行
+
+```sh
+isotopo render --projection top hybrid-tunnel.isotopo.json plan
+isotopo render --projection iso hybrid-tunnel.isotopo.json sites
+```
+
+打开 `plan/topology.svg` 和 `sites/topology.svg`。两张图共用一份工程。
+
 ## 给故障复盘留一张对照图
 
 下载工程，保留原件，用 [Studio](/zh/guides/studio) 打开副本。

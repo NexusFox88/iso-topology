@@ -238,3 +238,5 @@ isotopo serve out/renamed/project.isotopo.json
 这些是固定示例的渲染和保存检查；你运行的 Agent 会自己完成修改，因此仍需要检查它返回的文件和图片。
 
 要试 AWS 组件，可以继续[绘制 AWS 应用并加入 SQS](/zh/guides/agent-isometric-cloud-architecture)。要比较不同工具的交接方式，可以阅读[按工作流选择架构图工具](/zh/guides/open-source-architecture-diagram-tools)。
+
+在[机房维护案例](/zh/solutions/data-center-network)里，两次改动也有相同的连线数。让 Agent 拆一条上联，再用同一份工程导出平面图和等距图，核对哪台机柜还有备用路径。

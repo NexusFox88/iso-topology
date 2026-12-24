@@ -307,6 +307,9 @@ WHEN UNSURE:
 func writeSamplesIndex() error {
 	var b strings.Builder
 	b.WriteString("---\ntitle: Sample sources\ndescription: Find example scenes and individual shapes in the golden-tested fixture collection.\n---\n\n")
+	b.WriteString("## One network project, two projections\n\n")
+	b.WriteString("[Download the leaf-spine project](https://iso-topology.beauty/assets/solutions/fabric.isotopo.json). Use `isotopo render --projection top` for the flat topology and `--projection iso` for the same network in 2.5D. [Run both commands and compare two proposed edits in Git](https://github.com/NexusFox88/iso-topology/tree/main/samples). [Inspect the two views](https://iso-topology.beauty/solutions/data-center-network).\n\n")
+	b.WriteString("## Source fixtures\n\n")
 	b.WriteString("Generated from `samples/*/*/input.*` header comments — run\n")
 	b.WriteString("`go run ./tools/gen-docs` to refresh. Every fixture is a\n")
 	b.WriteString("golden-tested, copy-paste-ready example; `expected.svg` next to\n")

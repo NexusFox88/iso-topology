@@ -1572,6 +1572,12 @@ Source: https://iso-topology.beauty/agent/SAMPLES
 
 Find example scenes and individual shapes in the golden-tested fixture collection.
 
+## One network project, two projections
+
+[Download the leaf-spine project](https://iso-topology.beauty/assets/solutions/fabric.isotopo.json). Use `isotopo render --projection top` for the flat topology and `--projection iso` for the same network in 2.5D. [Run both commands and compare two proposed edits in Git](https://github.com/NexusFox88/iso-topology/tree/main/samples). [Inspect the two views](https://iso-topology.beauty/solutions/data-center-network).
+
+## Source fixtures
+
 Generated from `samples/*/*/input.*` header comments — run
 `go run ./tools/gen-docs` to refresh. Every fixture is a
 golden-tested, copy-paste-ready example; `expected.svg` next to
@@ -2711,6 +2717,8 @@ No. Both sides here are native iso-topology output. For a matched graph, color a
 ### Where should I start with a coding agent?
 
 Follow the [AI architecture diagram workflow](/guides/ai-architecture-diagram-workflow), then use this project for the first revision. For a design review with current and proposed states, continue to [current and target architecture](/guides/current-and-target-architecture).
+
+Try the [leaf-spine maintenance ticket](/solutions/data-center-network) for another case where counting arrows misses a bad edit. Render a flat topology and a 2.5D rack diagram from one project, then check the ports your agent disconnected.
 
 ---
 
@@ -4556,6 +4564,15 @@ The build host reaches the API's private IP, but the build still fails with “h
 | How does the client reach the returned address? | Build host → VPN edge → VPN GW → Private API | The private address and routes on both sides |
 
 The dashed line is a **logical DNS query**. It uses the site-to-site connection too. Drawing it above the tunnel makes the resolver handoff visible. In this example **DNS inbound** is the [Azure DNS Private Resolver inbound endpoint](https://learn.microsoft.com/en-us/azure/dns/dns-private-resolver-overview/) in the VNet. The diagram records the intended paths. Confirm actual reachability separately.
+
+Trace the dashed DNS path in plan view. Switch to the isometric view to see which site owns each gateway. With the [CLI](/getting-started/01-install) installed, run both commands in the project folder.
+
+```sh
+isotopo render --projection top hybrid-tunnel.isotopo.json plan
+isotopo render --projection iso hybrid-tunnel.isotopo.json sites
+```
+
+Open `plan/topology.svg` and `sites/topology.svg`. Both read from the same project.
 
 ## Make a failure diagram
 
@@ -14783,6 +14800,8 @@ isotopo serve out/renamed/project.isotopo.json
 
 要试 AWS 组件，可以继续[绘制 AWS 应用并加入 SQS](/zh/guides/agent-isometric-cloud-architecture)。要比较不同工具的交接方式，可以阅读[按工作流选择架构图工具](/zh/guides/open-source-architecture-diagram-tools)。
 
+在[机房维护案例](/zh/solutions/data-center-network)里，两次改动也有相同的连线数。让 Agent 拆一条上联，再用同一份工程导出平面图和等距图，核对哪台机柜还有备用路径。
+
 ---
 
 ## 用 GitHub Actions 拦下一次写错库的架构图修改
@@ -15504,6 +15523,15 @@ Source: https://iso-topology.beauty/zh/examples/hybrid-tunnel
 | 拿到地址后，连接怎么走？ | Build host → VPN edge → VPN GW → Private API | 解析出的地址与两端的路由 |
 
 虚线表示**逻辑上的 DNS 查询**，它同样经过站点间连接。把这条线单独画在上方，方便核对转发关系。这里的 **DNS inbound** 是 VNet 内的 [Azure DNS Private Resolver 入站终结点](https://learn.microsoft.com/en-us/azure/dns/dns-private-resolver-overview/)。图里记录的是预期路径，实际连通性要在环境中另行验证。
+
+用平面图沿着虚线核对 DNS 转发，再用等距图确认 VPN 网关分属哪两个站点。安装 [CLI](/zh/getting-started/01-install) 后，在下载工程的目录运行
+
+```sh
+isotopo render --projection top hybrid-tunnel.isotopo.json plan
+isotopo render --projection iso hybrid-tunnel.isotopo.json sites
+```
+
+打开 `plan/topology.svg` 和 `sites/topology.svg`。两张图共用一份工程。
 
 ## 给故障复盘留一张对照图
 

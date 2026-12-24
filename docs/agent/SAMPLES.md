@@ -3,6 +3,12 @@ title: Sample sources
 description: Find example scenes and individual shapes in the golden-tested fixture collection.
 ---
 
+## One network project, two projections
+
+[Download the leaf-spine project](https://iso-topology.beauty/assets/solutions/fabric.isotopo.json). Use `isotopo render --projection top` for the flat topology and `--projection iso` for the same network in 2.5D. [Run both commands and compare two proposed edits in Git](https://github.com/NexusFox88/iso-topology/tree/main/samples). [Inspect the two views](https://iso-topology.beauty/solutions/data-center-network).
+
+## Source fixtures
+
 Generated from `samples/*/*/input.*` header comments — run
 `go run ./tools/gen-docs` to refresh. Every fixture is a
 golden-tested, copy-paste-ready example; `expected.svg` next to

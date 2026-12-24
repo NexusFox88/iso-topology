@@ -327,3 +327,5 @@ No. Both sides here are native iso-topology output. For a matched graph, color a
 ### Where should I start with a coding agent?
 
 Follow the [AI architecture diagram workflow](/guides/ai-architecture-diagram-workflow), then use this project for the first revision. For a design review with current and proposed states, continue to [current and target architecture](/guides/current-and-target-architecture).
+
+Try the [leaf-spine maintenance ticket](/solutions/data-center-network) for another case where counting arrows misses a bad edit. Render a flat topology and a 2.5D rack diagram from one project, then check the ports your agent disconnected.

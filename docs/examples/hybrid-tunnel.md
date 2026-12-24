@@ -20,6 +20,15 @@ The build host reaches the API's private IP, but the build still fails with “h
 
 The dashed line is a **logical DNS query**. It uses the site-to-site connection too. Drawing it above the tunnel makes the resolver handoff visible. In this example **DNS inbound** is the [Azure DNS Private Resolver inbound endpoint](https://learn.microsoft.com/en-us/azure/dns/dns-private-resolver-overview/) in the VNet. The diagram records the intended paths. Confirm actual reachability separately.
 
+Trace the dashed DNS path in plan view. Switch to the isometric view to see which site owns each gateway. With the [CLI](/getting-started/01-install) installed, run both commands in the project folder.
+
+```sh
+isotopo render --projection top hybrid-tunnel.isotopo.json plan
+isotopo render --projection iso hybrid-tunnel.isotopo.json sites
+```
+
+Open `plan/topology.svg` and `sites/topology.svg`. Both read from the same project.
+
 ## Make a failure diagram
 
 Download the project and keep the original for comparison. Open a copy in [Studio](/guides/studio).
