@@ -6,6 +6,8 @@ description: "Use one authored inventory to generate request and ownership diagr
 
 If the nodes and connections stay the same, keep **one project**. Render it with `--projection top` for a plan and `--projection iso` for a 2.5D view. [Try both on a leaf-spine network](/solutions/data-center-network) and compare the changed ports in Git.
 
+For a handoff between operations and management, [move one cash register to a new switch](/articles/switch-migration-wiring-diagram). Review the wiring in a pull request and put the isometric view in the change brief.
+
 If the arrows mean different things in each diagram, keep their shared IDs and labels in one authored inventory, then generate each view's diagram document. Give each view its own relationship rules. This avoids renaming a component in one picture while leaving another picture behind. [中文](../zh/guides/keep-diagram-views-consistent.md).
 
 The [runnable shared-inventory example](https://github.com/NexusFox88/iso-topology-diagrams-example/tree/main/multi-view) implements this pattern with a Kubernetes request view and an ownership view. Its small Python generator belongs to the example repository; iso-topology itself does not provide automatic synchronization between arbitrary diagram files or import a live cluster.

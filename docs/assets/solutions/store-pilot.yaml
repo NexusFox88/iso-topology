@@ -1,0 +1,384 @@
+canvas:
+  background: '#FBF8F0'
+  padding: 50
+  aspectRatio: -1
+  iconMode: face
+theme:
+  text:
+    family: Source Sans Pro
+    size: 31
+    weight: '600'
+    color: '#193A41'
+nodes:
+  scene:
+    shape: composite
+    parts:
+    - id: edge
+      label: Router
+      shape: rectangle
+      offset:
+        wx: 0
+        wy: 0
+        wz: 0
+      geom:
+        w: 240
+        d: 170
+        h: 64
+      style:
+        palette:
+          top: '#1E2D38'
+          left: '#11212A'
+          right: '#142935'
+        stroke:
+          color: '#11212A'
+          width: 2
+        text:
+          color: '#F1F5F4'
+          weight: '600'
+          size: 40
+          orient: iso
+        effects:
+          cornerRadius: 0
+        faces:
+          left:
+            details:
+            - kind: inset
+              x: 0.07
+              y: 0.28
+              w: 0.06
+              h: 0.41
+              fill: '#A2F9D3'
+            - kind: inset
+              x: 0.164
+              y: 0.28
+              w: 0.06
+              h: 0.41
+              fill: '#A2F9D3'
+            - kind: inset
+              x: 0.258
+              y: 0.28
+              w: 0.06
+              h: 0.41
+              fill: '#10222D'
+            - kind: inset
+              x: 0.352
+              y: 0.28
+              w: 0.06
+              h: 0.41
+              fill: '#10222D'
+            - kind: inset
+              x: 0.446
+              y: 0.28
+              w: 0.06
+              h: 0.41
+              fill: '#10222D'
+            - kind: inset
+              x: 0.54
+              y: 0.28
+              w: 0.06
+              h: 0.41
+              fill: '#10222D'
+            - kind: inset
+              x: 0.634
+              y: 0.28
+              w: 0.06
+              h: 0.41
+              fill: '#10222D'
+            - kind: inset
+              x: 0.728
+              y: 0.28
+              w: 0.06
+              h: 0.41
+              fill: '#10222D'
+            - kind: inset
+              x: 0.822
+              y: 0.28
+              w: 0.06
+              h: 0.41
+              fill: '#10222D'
+      icon: iso://glyph/shield/F1F5F4
+    - id: old
+      label: SW-01
+      shape: rectangle
+      offset:
+        wx: 478
+        wy: 0
+        wz: 0
+      geom:
+        w: 240
+        d: 170
+        h: 64
+      style:
+        palette:
+          top: '#4E656A'
+          left: '#354F55'
+          right: '#243A42'
+        stroke:
+          color: '#354F55'
+          width: 2
+        text:
+          color: '#F4FBF7'
+          weight: '600'
+          size: 40
+          orient: iso
+        effects:
+          cornerRadius: 0
+        faces:
+          left:
+            details:
+            - kind: inset
+              x: 0.07
+              y: 0.28
+              w: 0.06
+              h: 0.41
+              fill: '#A2F9D3'
+            - kind: inset
+              x: 0.164
+              y: 0.28
+              w: 0.06
+              h: 0.41
+              fill: '#A2F9D3'
+            - kind: inset
+              x: 0.258
+              y: 0.28
+              w: 0.06
+              h: 0.41
+              fill: '#10222D'
+            - kind: inset
+              x: 0.352
+              y: 0.28
+              w: 0.06
+              h: 0.41
+              fill: '#10222D'
+            - kind: inset
+              x: 0.446
+              y: 0.28
+              w: 0.06
+              h: 0.41
+              fill: '#10222D'
+            - kind: inset
+              x: 0.54
+              y: 0.28
+              w: 0.06
+              h: 0.41
+              fill: '#10222D'
+            - kind: inset
+              x: 0.634
+              y: 0.28
+              w: 0.06
+              h: 0.41
+              fill: '#10222D'
+            - kind: inset
+              x: 0.728
+              y: 0.28
+              w: 0.06
+              h: 0.41
+              fill: '#10222D'
+            - kind: inset
+              x: 0.822
+              y: 0.28
+              w: 0.06
+              h: 0.41
+              fill: '#10222D'
+      icon: iso://glyph/layers/F4FBF7
+    - id: new
+      label: SW-02
+      shape: rectangle
+      offset:
+        wx: 0
+        wy: 402
+        wz: 0
+      geom:
+        w: 240
+        d: 170
+        h: 64
+      style:
+        palette:
+          top: '#0C817E'
+          left: '#086366'
+          right: '#095453'
+        stroke:
+          color: '#086366'
+          width: 2
+        text:
+          color: '#FFFFFF'
+          weight: '600'
+          size: 40
+          orient: iso
+        effects:
+          cornerRadius: 0
+        faces:
+          left:
+            details:
+            - kind: inset
+              x: 0.07
+              y: 0.28
+              w: 0.06
+              h: 0.41
+              fill: '#A2F9D3'
+            - kind: inset
+              x: 0.164
+              y: 0.28
+              w: 0.06
+              h: 0.41
+              fill: '#A2F9D3'
+            - kind: inset
+              x: 0.258
+              y: 0.28
+              w: 0.06
+              h: 0.41
+              fill: '#10222D'
+            - kind: inset
+              x: 0.352
+              y: 0.28
+              w: 0.06
+              h: 0.41
+              fill: '#10222D'
+            - kind: inset
+              x: 0.446
+              y: 0.28
+              w: 0.06
+              h: 0.41
+              fill: '#10222D'
+            - kind: inset
+              x: 0.54
+              y: 0.28
+              w: 0.06
+              h: 0.41
+              fill: '#10222D'
+            - kind: inset
+              x: 0.634
+              y: 0.28
+              w: 0.06
+              h: 0.41
+              fill: '#10222D'
+            - kind: inset
+              x: 0.728
+              y: 0.28
+              w: 0.06
+              h: 0.41
+              fill: '#10222D'
+            - kind: inset
+              x: 0.822
+              y: 0.28
+              w: 0.06
+              h: 0.41
+              fill: '#10222D'
+      icon: iso://glyph/layers/FFFFFF
+    - id: lane1
+      label: Till 1
+      shape: rectangle
+      offset:
+        wx: 956
+        wy: 0
+        wz: 0
+      geom:
+        w: 240
+        d: 170
+        h: 64
+      style:
+        palette:
+          top: '#FFFCF5'
+          left: '#BDCBC8'
+          right: '#DDE3DA'
+        stroke:
+          color: '#616F77'
+          width: 2
+        text:
+          color: '#1E353F'
+          weight: '600'
+          size: 40
+          orient: iso
+        effects:
+          cornerRadius: 0
+      icon: iso://glyph/terminal/1E353F
+    - id: lane2
+      label: Till 2
+      shape: rectangle
+      offset:
+        wx: 478
+        wy: 402
+        wz: 0
+      geom:
+        w: 240
+        d: 170
+        h: 64
+      style:
+        palette:
+          top: '#F7C478'
+          left: '#C85822'
+          right: '#E78544'
+        stroke:
+          color: '#C85822'
+          width: 2
+        text:
+          color: '#38231D'
+          weight: '600'
+          size: 40
+          orient: iso
+        effects:
+          cornerRadius: 0
+      icon: iso://glyph/terminal/38231D
+    - id: wifi
+      label: Guest AP
+      shape: rectangle
+      offset:
+        wx: 0
+        wy: 804
+        wz: 0
+      geom:
+        w: 240
+        d: 170
+        h: 64
+      style:
+        palette:
+          top: '#B3E2DA'
+          left: '#609796'
+          right: '#83BFB4'
+        stroke:
+          color: '#609796'
+          width: 2
+        text:
+          color: '#123537'
+          weight: '600'
+          size: 40
+          orient: iso
+        effects:
+          cornerRadius: 0
+      icon: iso://glyph/globe/123537
+    connectors:
+    - from: edge.port-right
+      to: old.port-left
+      routing: orthogonal2
+      arrow: triangle
+      stroke:
+        color: '#385A66'
+        width: 5
+    - from: edge.port-front
+      to: new.port-back
+      routing: orthogonal2
+      arrow: triangle
+      stroke:
+        color: '#385A66'
+        width: 5
+    - from: old.port-right
+      to: lane1.port-left
+      routing: orthogonal2
+      arrow: triangle
+      stroke:
+        color: '#385A66'
+        width: 5
+    - from: new.port-front
+      to: wifi.port-back
+      routing: orthogonal2
+      arrow: triangle
+      stroke:
+        color: '#385A66'
+        width: 5
+    - from: new.port-right
+      to: lane2.port-left
+      routing: orthogonal2
+      arrow: triangle
+      stroke:
+        color: '#BB440B'
+        width: 7

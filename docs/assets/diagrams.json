@@ -1237,5 +1237,41 @@
       "docs/assets/solutions/fabric-plan.svg": "4dd07c5e1e8df729d29f954fc7135b430a104977afb3ec98c6580336897bb2bf"
     },
     "connectors": 6
+  },
+  {
+    "source": "docs/assets/solutions/store-current.isotopo.json",
+    "source_sha256": "2313adb50cf0ad59957022b1ab1a78f47337762cd490f54cbeabc2a155f3aab8",
+    "files_sha256": {
+      "docs/assets/solutions/store-current.png": "5d776715984fb1940833166549662dea1cd0897ce9e701c9cacc5eefa3945d89",
+      "docs/assets/solutions/store-current.svg": "230ac702ab42d4fb54d676b72857807b3f4ff113bab6ae018deec275f60b3ffc"
+    },
+    "connectors": 5
+  },
+  {
+    "source": "docs/assets/solutions/store-current.isotopo.json",
+    "source_sha256": "2313adb50cf0ad59957022b1ab1a78f47337762cd490f54cbeabc2a155f3aab8",
+    "files_sha256": {
+      "docs/assets/solutions/store-current-plan.png": "e8296155dd5dcd059e82614ae9d21fe38d2babb1d4cef683291b3f46c21fce1a",
+      "docs/assets/solutions/store-current-plan.svg": "26e6a81edfcced0c255e86bda9a05cbce45b6b0e8b4806f2cab8b14b71da4904"
+    },
+    "connectors": 5
+  },
+  {
+    "source": "docs/assets/solutions/store-pilot.isotopo.json",
+    "source_sha256": "7edf5e449fdc0eab51dc8ec042a72666a006ed7b2b8aa0a251fc8de03f24986c",
+    "files_sha256": {
+      "docs/assets/solutions/store-pilot.png": "9821202604701acd19ac8485f4fde383215759b4aaf75c5b81bed0aeefeeb169",
+      "docs/assets/solutions/store-pilot.svg": "11f4461ca5d50677a11ee3edbcac044c411cb9d3ad387ccc6d23cf5dbc28127a"
+    },
+    "connectors": 5
+  },
+  {
+    "source": "docs/assets/solutions/store-pilot.isotopo.json",
+    "source_sha256": "7edf5e449fdc0eab51dc8ec042a72666a006ed7b2b8aa0a251fc8de03f24986c",
+    "files_sha256": {
+      "docs/assets/solutions/store-pilot-plan.png": "bf2ceb5b5bba159ab3f2b3e9515302886aa67a7bb86bb4dac889d5969d5f9012",
+      "docs/assets/solutions/store-pilot-plan.svg": "29ff033ab2cdb2d1b3f0271cf8a4b85c6fe06780b75e163561462ad300c98b98"
+    },
+    "connectors": 5
   }
 ]

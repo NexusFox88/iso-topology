@@ -2126,5 +2126,39 @@
       0,
       0
     ]
+  },
+  {
+    "source": "docs/assets/solutions/store-current.isotopo.json",
+    "before": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "max_bends": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "source": "docs/assets/solutions/store-pilot.isotopo.json",
+    "before": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "max_bends": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
   }
 ]

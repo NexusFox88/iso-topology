@@ -3027,6 +3027,113 @@ For an AWS application with official service icons, [start from the editable AWS
 
 ---
 
+## One network diagram for the wiring check and the change briefing
+Source: https://iso-topology.beauty/articles/switch-migration-wiring-diagram
+
+Move one cash register to a new switch. Review the cable change in Git, then give the store manager a 2.5D view from the same editable project.
+
+“Which checkout can I keep open?”
+
+The store manager needs that answer before the morning shift. The technician needs to know which cable to move. If the technician updates a wiring diagram and someone else redraws it for a slide, the slide can be a revision behind before the meeting starts.
+
+In this worked example, both switches already have uplinks. **Move Till 2 from SW-01 to SW-02. Leave Till 1 and the guest access point where they are.** Keep one iso-topology project in Git. Give the technician a flat view of its connections and the manager an isometric view of the same equipment.
+
+## Which cable moved?
+
+| Before | Proposed |
+| --- | --- |
+| [![The orange link runs down from SW-01 to Till 2.](/assets/solutions/store-current-plan.png)](/assets/solutions/store-current-plan.svg) | [![The orange link now runs across from SW-02 to Till 2.](/assets/solutions/store-pilot-plan.png)](/assets/solutions/store-pilot-plan.svg) |
+| [Download the original project](/assets/solutions/store-current.isotopo.json) | [Download the proposed revision](/assets/solutions/store-pilot.isotopo.json) |
+
+Follow the orange line. The till stays put. Its connection changes from the switch above it to the one on its left. The two router uplinks, Till 1 and the guest AP account for the four other links.
+
+The arrows run from upstream equipment to attached devices. For the actual cutover, keep cable tags, jack numbers and switch interface IDs in the work order. A name like `port-front` tells the renderer where to attach a line on a shape.
+
+## What goes in the morning briefing?
+
+[![SW-02 on the left now serves Till 2 and the guest AP. Till 1 remains on the right under SW-01.](/assets/solutions/store-pilot.png)](/assets/solutions/store-pilot.svg)
+
+> Plan to take Till 2 out of service for the move. Keep Till 1 staffed. Test a sale on Till 2 before reopening it. If the test fails, keep checkout on Till 1 and follow the rollback plan.
+
+There's a useful follow-up in the picture. Till 2 and the guest AP will both depend on SW-02. If the next maintenance window involves restarting that switch, bring both owners into the discussion. Sharing a switch tells us nothing about VLAN isolation or live reachability.
+
+[Compare with the previous briefing](/assets/solutions/store-current.svg) · [Download the previous PNG](/assets/solutions/store-current.png)
+
+## Let a coding agent edit the project
+
+Save the original as `shop.isotopo.json` at the root of a Git repository and commit it. Give the agent this ticket.
+
+```text
+In shop.isotopo.json, move only Till 2 (lane2) from SW-01 (old) to SW-02 (new).
+Replace old.port-front → lane2.port-back with new.port-right → lane2.port-left.
+Keep the other four connections, device IDs, positions and styles intact.
+Render a wiring diagram and an isometric view from the edited file.
+Compare it with HEAD and show me the removed and added endpoints before committing.
+```
+
+To reproduce the review without an agent, download both revisions above into an empty directory. With Node.js and npm installed, run
+
+```sh
+npm install -g @nexusfox88/iso-topology@0.28.0
+isotopo review store-current.isotopo.json store-pilot.isotopo.json
+isotopo render --projection top store-pilot.isotopo.json wiring
+isotopo render --projection iso store-pilot.isotopo.json briefing
+```
+
+Open `wiring/topology.svg` and `briefing/topology.svg`. The two downloads represent different points in time. Both pictures of the proposed change come from **one** of them, `store-pilot.isotopo.json`.
+
+## What should block the pull request?
+
+For the agent's edit, compare your working copy with the committed file before staging it.
+
+```sh
+git show HEAD:shop.isotopo.json > baseline.isotopo.json
+isotopo review baseline.isotopo.json shop.isotopo.json
+```
+
+Here is the relevant part of the review for the proposed revision.
+
+```text
+Connections: 1 added, 1 removed, 4 preserved
+  - old.port-front → lane2.port-back
+  + new.port-right → lane2.port-left
+Routes: 4 unchanged, 0 changed, 0 unverified
+```
+
+Moving **Till 1** by mistake gives exactly the same connection counts. The removed line would end in `lane1.port-left`. Reject it even if the slide looks right.
+
+For this ticket, use [jq](https://jqlang.org/) to check the two endpoint pairs. Run these commands from the directory with both downloads. In a pull request, substitute the base and proposed versions of the tracked file.
+
+```sh
+isotopo review --json store-current.isotopo.json store-pilot.isotopo.json > review.json
+jq -e '
+  .connections == {
+    removed: [{from: "old.port-front", to: "lane2.port-back"}],
+    added: [{from: "new.port-right", to: "lane2.port-left"}],
+    preserved: 4
+  } and .nodes == {}
+' review.json
+```
+
+Try the mistake yourself. With the original project, use jq to move the connection for Till 1 instead. Run the same filter above on the new `review.json`. It prints `false` and exits with status 1.
+
+```sh
+jq '.source |= sub("old[.]port-right"; "new.port-right")' store-current.isotopo.json > wrong.isotopo.json
+isotopo review --json store-current.isotopo.json wrong.isotopo.json > review.json
+```
+
+The endpoint check covers this ticket. Read the diagnostics too. Both revisions report uncertain clearance around solid shapes. Open the isometric SVG at full size and follow the lines into the switch faces. The review compares drawings. Confirm the physical patch and test the register separately.
+
+## What if the presentation needs a rack view?
+
+[![Two spine switches feed two leaf switches. Each rack has just one link to its leaf.](/assets/solutions/fabric.png)](/solutions/data-center-network)
+
+In the [rack maintenance example](/solutions/data-center-network), operations needs to trace a surviving path and management needs to see which rack could go offline. [Open the wiring diagram](/assets/solutions/fabric-plan.svg) or [replay both changes in GitHub Actions](https://github.com/NexusFox88/iso-topology-diagrams-example/tree/main/network-review). Attach the two views from the same commit to the ticket so the next shift can find the source.
+
+If a presentation needs different connections altogether, such as reporting lines instead of cables, [define separate relationships over a shared inventory](/guides/keep-diagram-views-consistent).
+
+---
+
 ## Catch a misrouted database write in GitHub Actions
 Source: https://iso-topology.beauty/articles/verify-architecture-diagram-changes
 
@@ -8524,6 +8631,8 @@ Use one authored inventory to generate request and ownership diagrams, detect mo
 
 If the nodes and connections stay the same, keep **one project**. Render it with `--projection top` for a plan and `--projection iso` for a 2.5D view. [Try both on a leaf-spine network](/solutions/data-center-network) and compare the changed ports in Git.
 
+For a handoff between operations and management, [move one cash register to a new switch](/articles/switch-migration-wiring-diagram). Review the wiring in a pull request and put the isometric view in the change brief.
+
 If the arrows mean different things in each diagram, keep their shared IDs and labels in one authored inventory, then generate each view's diagram document. Give each view its own relationship rules. This avoids renaming a component in one picture while leaving another picture behind. [中文](../zh/guides/keep-diagram-views-consistent.md).
 
 The [runnable shared-inventory example](https://github.com/NexusFox88/iso-topology-diagrams-example/tree/main/multi-view) implements this pattern with a Kubernetes request view and an ownership view. Its small Python generator belongs to the example repository; iso-topology itself does not provide automatic synchronization between arbitrary diagram files or import a live cluster.
@@ -8697,6 +8806,8 @@ isotopo render --projection iso fabric.isotopo.json racks
 ```
 
 Open `plan/topology.svg` and `racks/topology.svg`. In the [leaf-spine walkthrough](/solutions/data-center-network), removing either of two cables leaves five connections. Only one change isolates Rack 01. Run `isotopo review` against the Git baseline to see which ports were disconnected. [Replay the two edits in GitHub Actions](https://github.com/NexusFox88/iso-topology-diagrams-example/tree/main/network-review).
+
+Need a wiring diagram for operations and a slide for management? [Review a switch migration](/articles/switch-migration-wiring-diagram) and generate both from the same revision.
 
 Try the same check on a system you know. Each example includes both views and its project.
 
@@ -14313,6 +14424,14 @@ Routes: 5 unchanged, 0 changed, 0 unverified
 
 Open `plan/topology.svg` to trace the surviving path and `racks/topology.svg` to check the rack. Both reviews flag uncertain line clearance in the isometric view. Inspect the arrows at full size. To reproduce the original drawings at the top of this page, use `fabric.isotopo.json` in both render commands.
 
+## Can we reuse the wiring diagram for a management update?
+
+Yes. Send operations the plan from the proposed commit. They can trace Spine B → Leaf A → Rack 01 and check that the rack cable stays in place. Put the isometric view from that commit in the change briefing, with a sentence the shift lead can use.
+
+> Rack 01 will run on one upstream path during maintenance. Postpone any work on Spine B until the other path has been restored.
+
+If the plan shows a severed rack link, stop the handoff. A second spine cannot help a rack that has lost its only connection to the leaf. Check live failover separately.
+
 ## Use Git for the baseline
 
 If you committed the original project at the repository root, have the agent edit that file in place. Before committing the change, compare the working file with the last commit.
@@ -14324,7 +14443,9 @@ isotopo review base.isotopo.json fabric.isotopo.json
 
 [Run the example on GitHub](https://github.com/NexusFox88/iso-topology-diagrams-example/tree/main/network-review) or [inspect a completed run](https://github.com/NexusFox88/iso-topology-diagrams-example/actions/runs/51581519212). The example checks the exact port pair against this ticket and saves both SVGs, the source diff and the review. Keep the project in Git and regenerate the two views whenever it changes.
 
-s](https://www.drawio.com/docs/diagram-types/rack-diagrams/) · [Network diagrams](https://www.drawio.com/docs/diagram-types/network-diagrams/)
+Moving a device between switches? [Compare a wiring diagram and a store briefing from the same file](/articles/switch-migration-wiring-diagram). The link count stays the same even when the wrong register moves.
+
+Further reading on draw.io · [Rack diagrams](https://www.drawio.com/docs/diagram-types/rack-diagrams/) · [Network diagrams](https://www.drawio.com/docs/diagram-types/network-diagrams/)
 
 [Map a smaller network](/examples/home-lab) · [All walkthroughs](/solutions)
 
@@ -17981,7 +18102,7 @@ isotopo review base.isotopo.json fabric.isotopo.json
 
 [运行 GitHub 示例](https://github.com/NexusFox88/iso-topology-diagrams-example/tree/main/network-review)，或[查看一次实际运行记录](https://github.com/NexusFox88/iso-topology-diagrams-example/actions/runs/51581519212)。示例脚本按这张工单校验端口，保留两张 SVG、图源差异和审查报告。Git 里维护一份工程，每次修改后重新导出两种视图。
 
-//www.drawio.com/docs/diagram-types/rack-diagrams/) · [Network diagrams](https://www.drawio.com/docs/diagram-types/network-diagrams/)
+延伸阅读：[机架图](https://www.drawio.com/docs/diagram-types/rack-diagrams/) · [网络图](https://www.drawio.com/docs/diagram-types/network-diagrams/)
 
 [为家庭网络画分区](/zh/examples/home-lab) · [全部架构实战](/zh/solutions)
 

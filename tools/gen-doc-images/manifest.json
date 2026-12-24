@@ -1031,6 +1031,32 @@
           "docs/assets/solutions/fabric-plan.png"
         ]
       }
+    },
+    {
+      "source": "docs/assets/solutions/store-current.isotopo.json",
+      "svg": "docs/assets/solutions/store-current.svg",
+      "png": [
+        "docs/assets/solutions/store-current.png"
+      ],
+      "plan": {
+        "svg": "docs/assets/solutions/store-current-plan.svg",
+        "png": [
+          "docs/assets/solutions/store-current-plan.png"
+        ]
+      }
+    },
+    {
+      "source": "docs/assets/solutions/store-pilot.isotopo.json",
+      "svg": "docs/assets/solutions/store-pilot.svg",
+      "png": [
+        "docs/assets/solutions/store-pilot.png"
+      ],
+      "plan": {
+        "svg": "docs/assets/solutions/store-pilot-plan.svg",
+        "png": [
+          "docs/assets/solutions/store-pilot-plan.png"
+        ]
+      }
     }
   ],
   "excluded": {

@@ -28,6 +28,8 @@ isotopo render --projection iso fabric.isotopo.json racks
 
 Open `plan/topology.svg` and `racks/topology.svg`. In the [leaf-spine walkthrough](/solutions/data-center-network), removing either of two cables leaves five connections. Only one change isolates Rack 01. Run `isotopo review` against the Git baseline to see which ports were disconnected. [Replay the two edits in GitHub Actions](https://github.com/NexusFox88/iso-topology-diagrams-example/tree/main/network-review).
 
+Need a wiring diagram for operations and a slide for management? [Review a switch migration](/articles/switch-migration-wiring-diagram) and generate both from the same revision.
+
 Try the same check on a system you know. Each example includes both views and its project.
 
 | What would you check? | Follow this connection |

@@ -72,6 +72,14 @@ Routes: 5 unchanged, 0 changed, 0 unverified
 
 Open `plan/topology.svg` to trace the surviving path and `racks/topology.svg` to check the rack. Both reviews flag uncertain line clearance in the isometric view. Inspect the arrows at full size. To reproduce the original drawings at the top of this page, use `fabric.isotopo.json` in both render commands.
 
+## Can we reuse the wiring diagram for a management update?
+
+Yes. Send operations the plan from the proposed commit. They can trace Spine B → Leaf A → Rack 01 and check that the rack cable stays in place. Put the isometric view from that commit in the change briefing, with a sentence the shift lead can use.
+
+> Rack 01 will run on one upstream path during maintenance. Postpone any work on Spine B until the other path has been restored.
+
+If the plan shows a severed rack link, stop the handoff. A second spine cannot help a rack that has lost its only connection to the leaf. Check live failover separately.
+
 ## Use Git for the baseline
 
 If you committed the original project at the repository root, have the agent edit that file in place. Before committing the change, compare the working file with the last commit.
@@ -83,6 +91,8 @@ isotopo review base.isotopo.json fabric.isotopo.json
 
 [Run the example on GitHub](https://github.com/NexusFox88/iso-topology-diagrams-example/tree/main/network-review) or [inspect a completed run](https://github.com/NexusFox88/iso-topology-diagrams-example/actions/runs/51581519212). The example checks the exact port pair against this ticket and saves both SVGs, the source diff and the review. Keep the project in Git and regenerate the two views whenever it changes.
 
-s](https://www.drawio.com/docs/diagram-types/rack-diagrams/) · [Network diagrams](https://www.drawio.com/docs/diagram-types/network-diagrams/)
+Moving a device between switches? [Compare a wiring diagram and a store briefing from the same file](/articles/switch-migration-wiring-diagram). The link count stays the same even when the wrong register moves.
+
+Further reading on draw.io · [Rack diagrams](https://www.drawio.com/docs/diagram-types/rack-diagrams/) · [Network diagrams](https://www.drawio.com/docs/diagram-types/network-diagrams/)
 
 [Map a smaller network](/examples/home-lab) · [All walkthroughs](/solutions)

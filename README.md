@@ -27,6 +27,8 @@ iso-topology renders a flat network diagram and a 2.5D isometric view from one e
 
 [Compare the views](https://iso-topology.beauty/solutions/data-center-network) · [Editable project](docs/assets/solutions/fabric.isotopo.json) · [Replay both edits in GitHub Actions](https://github.com/NexusFox88/iso-topology-diagrams-example/tree/main/network-review) · [Five worked examples](https://iso-topology.beauty/solutions)
 
+**Which checkout can stay open?** [Review a switch migration](https://iso-topology.beauty/articles/switch-migration-wiring-diagram). Give operations a wiring diagram and the store manager a 2.5D view from the same revision.
+
 ## Try an edit in your browser
 
 **[Move reporting reads to a replica](https://nexusfox88.github.io/iso-topology/?example=replica)** · [Starting project](docs/assets/read-routing/primary.isotopo.json)
