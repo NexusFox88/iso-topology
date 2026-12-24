@@ -5,8 +5,8 @@
   const hero = document.querySelector('.iso-carousel');
   assert(hero, 'Carousel did not initialize');
   const buttons = [...document.querySelectorAll('.iso-carousel-picker button')];
-  const works = ['databricks','duckdb','azure-jobs','clickhouse','langchain','aws-dual-az',
-    'snowflake','gcp-sensors','kubernetes-request'].map(id => document.querySelector('.iso-work[data-work="'+id+'"]'));
+  const works = ['azure-jobs','gcp-sensors','kubernetes-request','databricks',
+    'clickhouse','duckdb','snowflake','langchain'].map(id => document.querySelector('.iso-work[data-work="'+id+'"]'));
   assert(buttons.length === works.length + 1, 'Missing artwork');
   const image = hero.querySelector('.iso-system-art img');
   await document.fonts.ready;
@@ -36,21 +36,28 @@
   assert(clients?.pathname === (zh ? '/zh/guides/agent-clients' : '/agent/clients'), 'Missing localized agent setup');
   assert(clients.querySelector('.iso-client-label').textContent === (zh ? '支持的编程助手' : 'Works well with'), 'Missing compatibility label');
   const names = [...clients.querySelectorAll('.iso-client')];
-  assert(names.map(item => item.textContent).join() === 'Claude Code,Codex,Cursor,Gemini CLI', 'Missing agent');
+  assert(names.map(item => item.textContent).join() === 'Claude Code,Codex,Cursor,Antigravity CLI', 'Missing agent');
+  assert(names.at(-1).querySelector('img').src.endsWith('/agents/antigravity-color.svg'), 'Wrong Antigravity mark');
   for (const item of names) {
     const mark = item.querySelector('img');
     await mark.decode();
     assert(mark.naturalWidth && mark.offsetWidth && mark.alt === '', 'Missing or redundant agent icon');
     assert(item.getBoundingClientRect().right <= clients.getBoundingClientRect().right + 1, 'Agent list overflow');
   }
+  const film = home.querySelector('.iso-film');
+  const video = film.querySelector('video');
+  assert(video.controls && !video.autoplay && video.querySelectorAll('track').length === 2, 'Demo controls or captions missing');
+  assert([...film.querySelectorAll('[data-seek]')].map(el => el.dataset.seek).join() === '0,9.2,24.9', 'Wrong demo chapters');
+  assert(!home.querySelector('.iso-collection').offsetHeight, 'Gallery duplicates the carousel');
   const promptCopy = panel.querySelector('button');
   const request = panel.querySelector('code').textContent;
   assert(panel.querySelector('details a').getAttribute('href') === home.querySelector('.iso-dev-manual').getAttribute('href'), 'Manual setup link lost');
-  assert(!request.includes('start-from-gallery') && request.includes('draw-iso-diagram'), 'Prompt not independent or lost install');
+  assert(!request.includes('start-from-gallery') && request.split('\n').includes('npm install -g @nexusfox88/iso-topology@latest') &&
+    request.includes('isotopo doctor') && request.includes('isotopo design system.d2 diagram'), 'Prompt not independent or lost install');
   assert(!request.split('\n').some(line => /^[ \t]+/.test(line)), 'Unexpected indentation');
   const details = panel.querySelector('details');
   details.open = false;
-  if (innerHeight >= 670) assert(hero.getBoundingClientRect().bottom <= viewportHeight+1,'Diagram controls below fold');
+  assert(hero.getBoundingClientRect().bottom <= viewportHeight+1,'Diagram controls below fold');
   details.open = true;
   const block = panel.querySelector('pre');
   assert(block.offsetHeight && block.scrollWidth <= block.clientWidth + 1 && block.scrollHeight <= block.clientHeight + 1,'Prompt clipped');
@@ -63,8 +70,11 @@
   }
   const project = hero.querySelector('.iso-carousel-edit');
   const picker = hero.querySelector('.iso-carousel-picker');
-  const browse = hero.querySelector('.iso-browse');
-  const change = hero.querySelector('.iso-change');
+  assert(picker.offsetWidth && !picker.hidden, 'Example logos must be visible without opening a menu');
+  assert(hero.querySelector('.iso-gallery-link').href === home.querySelector('.iso-view-all').href,'Missing gallery');
+  const rail = hero.querySelector('.iso-system-bar').getBoundingClientRect();
+  assert(Math.abs(rail.left - headline.getBoundingClientRect().left) < 1, 'Logo rail out of alignment');
+  assert(!home.querySelector('.iso-change,.iso-workbench'), 'Tutorial controls in the homepage');
   const waitFor = async predicate => {
     for (let n = 0; n < 125; n++) {
       if (predicate()) return;
@@ -72,26 +82,23 @@
     }
     throw Error('Missing inline artwork: '+art.href);
   };
-  buttons[0].click();
-  await waitFor(() => !change.hidden);
-  for (const id of ['direct', 'dispatch']) {
-    const rect = change.getBoundingClientRect();
-    const target = document.elementFromPoint(rect.left + rect.width/2, rect.top + rect.height/2);
-    assert(target === change, 'Artwork intercepts queue control');
-    change.click();
-    assert(art.href.endsWith('/'+id+'.svg') && project.download === id+'.isotopo.json','Displayed and downloaded revisions differ');
-    assert(art.querySelector('svg.dispatch-drawing').classList.contains('is-direct') === (id === 'direct'),'Missing queue transition');
-  }
   const heights = [];
   for (const [i,btn] of buttons.entries()) {
-    browse.click();
-    assert(!picker.hidden && browse.getAttribute('aria-expanded') === 'true','Diagram picker unavailable');
     const prev = art.querySelector(':scope>svg');
     btn.click();
     await waitFor(() => art.querySelector(':scope>svg') && art.querySelector(':scope>svg') !== prev);
     await image.decode();
-    await btn.querySelector('img').decode();
-    assert(picker.hidden && btn.getAttribute('aria-pressed') === 'true','Selection mismatch');
+    const logo = btn.querySelector('.iso-mark');
+    const asset = new Image();
+    asset.src = logo.src || getComputedStyle(logo).maskImage.slice(5,-2);
+    await asset.decode();
+    assert(logo.offsetWidth && asset.naturalWidth && btn.tabIndex === 0 && btn.getAttribute('aria-pressed') === 'true','Selection mismatch');
+    await waitFor(() => {
+      const {left,right} = btn.getBoundingClientRect(), box = picker.getBoundingClientRect();
+      return Math.abs((left + right - box.left - box.right) / 2) < 1;
+    });
+    assert(getComputedStyle(btn, '::after').content === 'none' && !getComputedStyle(btn).textDecorationLine.includes('underline'),
+      'Logo must not have a tab indicator');
     // Mintlify serves the fallback img via its CDN. Match its exact asset path
     // and the inline drawing to the full-size URL, regardless of CDN parameters.
     assert(image.naturalWidth && image.naturalHeight && new URL(image.currentSrc).pathname.endsWith(art.pathname)
@@ -99,14 +106,14 @@
     assert(project.pathname === art.pathname.replace(/\.svg$/, '.isotopo.json')
       && project.download === project.pathname.split('/').pop(), 'Incorrect project URL or filename');
     assert(panel.querySelector('code').textContent === request, 'Example changed independent prompt');
-    assert(change.hidden === (i !== 0), 'Queue controls on another drawing');
     assert(buttons.filter(b => b.getAttribute('aria-pressed') === 'true').length === 1,'Ambiguous selection');
     heights.push(hero.getBoundingClientRect().height);
     if (i) {
       const source = works[i-1];
+      assert(hero.querySelector('.iso-plate-caption').textContent === source.querySelector('p').textContent,'Wrong use case');
       assert(hero.querySelector('.iso-carousel-edit').href === source.querySelector('a[download]').href, 'Stale editable project');
       assert(hero.querySelector('.iso-system-art').href === source.querySelector('.iso-work-art').href, 'Stale full-size image');
-    }
+    } else assert(art.pathname.endsWith('/aws-dual-az.svg'), 'AWS should open the gallery');
   }
   assert(Math.max(...heights) - Math.min(...heights) < 1, 'Art stage jumps between slides');
   const key = key => hero.dispatchEvent(new KeyboardEvent('keydown', {key, bubbles: true, cancelable: true}));
@@ -114,6 +121,9 @@
   key('ArrowLeft'); assert(buttons.at(-1).getAttribute('aria-pressed') === 'true', 'Back wrap failed');
   key('Home'); assert(buttons[0].getAttribute('aria-pressed') === 'true', 'Home failed');
   key('End'); assert(buttons.at(-1).getAttribute('aria-pressed') === 'true', 'End failed');
+  buttons.at(-1).focus({preventScroll:true});
+  buttons.at(-1).dispatchEvent(new KeyboardEvent('keydown', {key:'ArrowRight', bubbles:true}));
+  assert(document.activeElement === buttons[0] && buttons.filter(b => b.tabIndex === 0).length === 1, 'Logo keyboard focus lost');
   // React's stale link listener must never receive an enhanced hero link click.
   let bubbled = false;
   const trap = () => { bubbled = true; };
@@ -154,5 +164,5 @@
   }
   await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
   assert(document.documentElement.scrollWidth <= innerWidth, 'Horizontal page overflow');
-  return {slides: buttons.length, links: (buttons.length - 1) * 2, stableStage: true, keyboard: true, nativeLinks: true, prompts: true, clipboardFallback: true};
+  return {slides: buttons.length, links: buttons.length * 2, stableStage: true, keyboard: true, nativeLinks: true, prompts: true, clipboardFallback: true};
 })();

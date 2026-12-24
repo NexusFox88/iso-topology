@@ -14,6 +14,51 @@ The before and after projects below contain the same client, API, Redis, Postgre
 
 [中文](/zh/articles/edit-architecture-diagrams-with-ai)
 
+  <div className="iso-workbench not-prose" id="diagram-workflow" lang="en">
+    <div className="iso-workbench-heading"><h2>Add a queue between the API and the worker.</h2><p>Keep the five existing nodes where they are.</p></div>
+  <section className="iso-workflow-section iso-edit-demo" data-workflow-panel="edit" id="iso-edit-panel" aria-labelledby="iso-edit-title">
+    <div className="iso-feature-heading">
+      <h3 id="iso-edit-title">Agent edit · replay from project files</h3>
+    </div>
+    <div className="iso-revision-pair">
+      <div className="iso-revision-diff"><div className="iso-file-heading"><span>architecture.yaml</span><a href="https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/articles/queue-edit/change.diff">Full diff ↗</a></div><pre><code><span className="iso-diff-remove">− API → Worker</span><span className="iso-diff-add">+ API → Queue</span><span className="iso-diff-add">+ Queue → Worker</span></code></pre><p>Select a line to replay that change.</p></div>
+      <div className="iso-revision-preview"><div className="iso-revision-toolbar"><div><button type="button" data-revision="before">Show original</button><button type="button" data-revision="after">Show result</button><span className="iso-editing-now">Editing…</span></div><a data-revision-project="true" href="https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/articles/queue-edit/after.isotopo.json">Get this project ↓</a></div><img src="/assets/articles/queue-edit/after.svg" alt="Revised diagram with API → Queue → Worker." width="1266" height="775" loading="lazy" /></div>
+    </div>
+    <div className="iso-verification" aria-label="Measured revision checks"><div><strong>5 / 5</strong><span>existing positions preserved</span></div><div><strong>0</strong><span>detected connector crossings</span></div><div><strong>SVG</strong><span>identical export after reopening</span></div></div>
+    <div className="iso-review-warning"><strong className="iso-warning-label">1 routing warning to inspect</strong><div id="routing-note"><p><code>iso-route-clearance-unresolved</code> — The report flags “non-convex opaque body coverage”. Review non-convex body coverage in the rendered drawing.</p><a href="https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/articles/queue-edit/report.json">Renderer report ↗</a><a href="https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/articles/queue-edit/verification.json">Read the revision checks ↗</a></div></div>
+  </section>
+  <section className="iso-workflow-section iso-source-demo" data-workflow-panel="source" id="iso-source-panel" aria-labelledby="iso-source-title">
+    <div className="iso-feature-heading">
+      <h3 id="iso-source-title">Inspect the YAML.</h3>
+      <a href="/guides/architecture-diagrams-from-code">Source guide ↗</a>
+    </div>
+    <div className="iso-source-pair">
+      <div className="iso-source-editor">
+        <div className="iso-file-heading"><span>architecture.yaml</span><span>YAML</span></div>
+        <div className="iso-source-picker"><label>Node <select><option value="api">API</option><option value="queue" selected>Queue</option><option value="worker">Worker</option></select></label></div>
+        <pre className="iso-source-excerpt"><code>- id: queue<br />  label: Queue<br />  shape: rectangle<br />  icon: iso://glyph/queue/DCEBF2<br />  geom:<br />    w: 120<br />    d: 100<br />    h: 25</code></pre>
+        <p className="iso-source-note">Select API, Queue or Worker in the diagram.</p>
+        <div className="iso-feature-links"><a href="https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/articles/queue-edit/after.yaml">Full source ↓</a><a href="https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/articles/queue-edit/after.isotopo.json">Editable project ↓</a></div>
+      </div>
+      <div className="iso-source-canvas" aria-label="Source-linked diagram preview"><img src="/assets/articles/queue-edit/after.svg" alt="API sends work through Queue to Worker, alongside Redis and Postgres." width="1266" height="775" loading="lazy" /></div>
+    </div>
+  </section>
+  <section className="iso-workflow-section iso-studio-demo" data-workflow-panel="studio" id="iso-studio-panel" aria-labelledby="iso-studio-title">
+    <div className="iso-feature-heading">
+      <h3 id="iso-studio-title">Move and rename the queue in Studio.</h3>
+      <a href="/guides/studio">Studio guide ↗</a>
+    </div>
+    <div className="iso-studio-recording" role="figure">
+<video controls playsInline crossOrigin="anonymous" preload="none" poster="/assets/home-workflow/studio-poster.png" aria-label="Studio session: reposition Queue and rename it Job queue">
+<source src="/assets/home-workflow/studio-edit.mp4" type="video/mp4" />
+<track kind="captions" src="https://cdn.jsdelivr.net/gh/NexusFox88/iso-topology@36005f8d850c0dfc6dbb17c6b5858fba58849672/docs/assets/home-workflow/studio-en.vtt" srcLang="en" label="English" />
+<track kind="captions" src="https://cdn.jsdelivr.net/gh/NexusFox88/iso-topology@36005f8d850c0dfc6dbb17c6b5858fba58849672/docs/assets/home-workflow/studio-zh.vtt" srcLang="zh" label="中文" />
+</video>
+<div className="iso-studio-caption"><span>Recorded in Studio</span><a href="https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/home-workflow/studio-project.isotopo.json">Download the saved project ↓</a></div>
+</div>
+  </section>
+  </div>
+
 ## Can you spot a one-unit move?
 
 [Download the queue exercise v3](https://raw.githubusercontent.com/NexusFox88/iso-topology/02dc4601296b8049428890a9b03655372f4c6d80/docs/assets/labs/queue-v3.zip) and open a terminal in the extracted folder. You need Python 3.10+ and the [iso-topology CLI](/getting-started/01-install).

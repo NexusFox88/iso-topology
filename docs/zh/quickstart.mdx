@@ -6,7 +6,28 @@ description: "把下面的指令发给编程 Agent。它会画出一套文档问
 
 在项目目录里打开 Agent，确保它可以运行命令和写入文件。
 
-[直接出图](#让-agent-安装并出图) · [手动安装](#first-time-install-iso-topology) · [从现有代码绘图](/zh/guides/claude-code-architecture-diagram)
+[可选的绘图 Skill](#安装绘图-skill) · [手动安装](#first-time-install-iso-topology) · [从现有代码绘图](/zh/guides/claude-code-architecture-diagram)
+
+<span id="2-说出你想看的图" style={{ display: "block", scrollMarginTop: "152px" }} />
+
+## 让 Agent 安装并出图
+
+把下面这段发到 **Agent 的聊天框**：
+
+```text
+如果还没装 isotopo，用 Node.js 20+ 运行
+npm install -g @nexusfox88/iso-topology@latest
+运行 isotopo doctor 检查环境。
+
+帮我画一张知识库问答系统的 2.5D 架构图。文档先分块、建立索引。
+用户提问后，系统检索相关段落，生成带引用的回答。
+把架构写成 system.d2，运行 isotopo design system.d2 diagram
+检查连线和标签，展示 SVG，给我本地可编辑项目的链接。
+```
+
+在项目目录的 `diagram/` 下打开 `topology.svg` 看图。用 `isotopo studio diagram/project.isotopo.json` 打开可编辑项目，或[继续对话修改](#继续对话修改)。
+
+没有 Node.js 20+ 或 npm？先用[系统安装器](#first-time-install-iso-topology)安装，再发上面的绘图请求。
 
 ## 安装绘图 Skill
 
@@ -35,28 +56,6 @@ npx --yes skills@latest add NexusFox88/iso-topology-skills --skill draw-iso-diag
 ```
 
 Skill 安装的是绘图工作流；首次绘图时 Agent 会复用或安装本地渲染器。无需另行配置 MCP。完成后[继续修改同一张图](#继续对话修改)，或查看[完整 Skill 指引](/zh/agent/skill)。
-
-没有 npm？使用下面的提示词安装路径，Agent 可以选择不依赖 Node 的原生安装器。
-
-<span id="2-说出你想看的图" style={{ display: "block", scrollMarginTop: "152px" }} />
-
-## 让 Agent 安装并出图
-
-把下面这段发到 **Agent 的聊天框**：
-
-```text
-请在这台电脑上安装 iso-topology，并用它帮我画一张知识库问答架构图：
-文档导入、分块、向量索引；用户提问后检索相关内容，生成带引用的回答。
-官方安装说明：https://iso-topology.beauty/getting-started/01-install
-请你完成安装检查、绘图和检查结果，把图片与可编辑项目保存在当前文件夹，
-给我能直接打开的图片链接。不要只返回安装说明或源码。
-```
-
-按客户端提示允许所需的本地操作。Agent 负责图源和渲染，第一张图可以直接调用命令行工具完成，无需先配置 MCP，也无需你手写 YAML。
-
-**完成后应看到图片或可打开的 SVG 链接，以及可编辑项目。** 客户端不能预览 SVG 时，用浏览器打开该文件。例子中的模型、索引等只是画图对象，不需要部署这些服务。
-
-已经看到图？[继续对话修改](#继续对话修改)。
 
 <span id="first-time-install-iso-topology" style={{ display: "block", scrollMarginTop: "152px" }} />
 
@@ -114,6 +113,11 @@ isotopo setup claude-code
   <Tab title="Cursor">
 ```bash
 isotopo setup cursor
+```
+  </Tab>
+  <Tab title="Antigravity CLI">
+```bash
+isotopo setup antigravity
 ```
   </Tab>
   <Tab title="Gemini CLI">

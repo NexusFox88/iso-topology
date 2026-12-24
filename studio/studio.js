@@ -3172,7 +3172,7 @@ if(DESIGN_MODE)document.getElementById("design-purpose").value=layoutState?.purp
        row.dataset.scopeId=s.id;
        title.textContent=s.label+' · '+s.members.length;
        title.title=s.members.join(', ');
-       title.style.borderLeftColor=s.color||'#137c89';
+       title.style.setProperty('--scope-color',s.color||'#137c89');
        row.append(title);
        const bar=document.createElement('div');bar.className='service-filters';
        function button(action,label,disabled=false){

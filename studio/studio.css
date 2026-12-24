@@ -105,7 +105,7 @@ label.auto input{accent-color:var(--accent);}
 .hl .flash{animation:flashln 1.4s ease-out;}
 @keyframes flashln{0%{background:rgba(245,158,11,.35)}100%{background:transparent}}
 .editor .hl .ln{min-height:20px;}
-.editor .hl .hit{background:var(--accent-soft);box-shadow:inset 3px 0 0 var(--accent);}
+.editor .hl .hit{background:#ebeff4;}
 .editor .hl .hit-a{border-top-right-radius:6px;}
 .editor .hl .hit-b{border-bottom-right-radius:6px;}
 .editor textarea{background:transparent;border:0;resize:none;color:transparent;outline:none;width:100%;height:100%;caret-color:var(--accent-deep);}
@@ -186,7 +186,7 @@ circle.seg-handle:hover{r:calc(7px * var(--handle-unit, 1));opacity:1;}
 .df-tab{font:600 12px "Avenir Next","IBM Plex Sans",sans-serif;text-align:left;border:none;background:none;color:#475569;
   border-radius:7px;padding:8px 11px;cursor:pointer;white-space:nowrap;}
 .df-tab:hover{background:var(--accent-soft);color:var(--accent-deep);}
-.df-tab.on{background:var(--accent);color:#fff;}
+.df-tab.on{background:#e9edf1;color:var(--fg);}
 .df-panes{flex:1;min-width:0;overflow-y:auto;padding:15px 18px;}
 .df-single-pane>.df-rail{display:none;}
 .df-pane{display:flex;flex-direction:column;gap:12px;}
@@ -253,7 +253,7 @@ circle.seg-handle:hover{r:calc(7px * var(--handle-unit, 1));opacity:1;}
 .df-tile.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-deep);box-shadow:inset 0 0 0 1px var(--accent);}
 #detailFields input[type=text],#detailFields input[type=number]{font:13px ui-monospace,Menlo,monospace;color:#0F172A;background:var(--code-bg);
   border:1px solid var(--border);border-radius:7px;padding:7px 10px;outline:none;width:100%;box-sizing:border-box;}
-#detailFields input[type=text]:focus,#detailFields input[type=number]:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft);}
+#detailFields input[type=text]:focus,#detailFields input[type=number]:focus{border-color:#54606e;outline:1px solid #54606e;outline-offset:0;}
 .detail-foot{display:flex;justify-content:flex-end;gap:8px;padding:13px 18px;border-top:1px solid var(--border);}
 .detail-foot button{font:600 12px "Avenir Next","IBM Plex Sans",sans-serif;border-radius:7px;padding:8px 16px;cursor:pointer;border:1px solid transparent;}
 .detail-foot .btn-ghost{background:white;border-color:var(--border);color:#475569;}
@@ -393,8 +393,8 @@ summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
 .export-menu .exportctl button[hidden]{display:none;}
 .side{flex:0 0 320px;min-width:280px;max-width:560px;box-shadow:none;transition:none;}
 .inspector-tabs{display:flex;align-items:center;gap:16px;min-height:48px;padding:0 16px;border-bottom:1px solid var(--border);flex:none;}
-.inspector-tabs [role=tab]{align-self:stretch;border:0;border-radius:0;border-bottom:2px solid transparent;padding:0 2px;background:none;color:var(--muted);font-size:12px;}
-.inspector-tabs [aria-selected=true]{border-bottom-color:var(--fg);color:var(--fg);}
+.inspector-tabs [role=tab]{align-self:stretch;border:0;border-radius:0;padding:0 8px;background:none;color:var(--muted);font-size:12px;}
+.inspector-tabs [aria-selected=true]{background:#e9edf1;color:var(--fg);font-weight:600;}
 .inspector-tabs .rail-close{margin-left:auto;padding:4px 6px;border:0;background:none;font-size:20px;color:var(--muted);}
 #source-content{display:flex;flex-direction:column;flex:1;min-height:0;}
 #source-content[hidden],#properties-content[hidden],.selection-empty[hidden],.issues-panel[hidden]{display:none;}
@@ -474,7 +474,8 @@ svg g[data-part-id].selected-node{outline:1.5px solid var(--accent-deep);outline
 #service-groups summary{cursor:pointer;font-weight:600}
 #group-hint{font-size:11px;color:var(--muted);margin:6px 0}
 #services #scope-color{width:36px;padding:2px;flex:none;height:32px}
-#scope-layers strong{display:block;border-left:3px solid;margin:12px 0 0;padding-left:6px;overflow-wrap:anywhere}
+#scope-layers strong::before{content:"";display:inline-block;background:var(--scope-color);width:.7em;height:.7em;margin-right:7px}
+#scope-layers strong{display:block;margin:12px 0 0;overflow-wrap:anywhere}
 #scope-layers .service-filters{display:grid;grid-template-columns:1fr 2fr 1fr;font-size:11px}
 #scope-layers button{padding:5px}
 .group-preview{max-width:min(88vw,980px);max-height:90vh;overflow:auto;border:1px solid var(--border);color:inherit;background:var(--panel);padding:18px}
@@ -514,8 +515,8 @@ html[lang=zh] #viewport:has([data-empty-scene])::after{content:"将服务拖到�
 #template-query{width:100%;font-size:13px}
 #template-list{overflow-y:auto}
 #template-list button{width:100%;border:none;font-size:13px;line-height:1.5}
-#template-list button:hover,#template-list button[aria-pressed=true]{background:var(--accent-soft);color:var(--accent-deep)}
-#template-list button[aria-pressed=true]{box-shadow:inset 3px 0 var(--accent);font-weight:600}
+#template-list button:hover{background:#f3f5f7;color:var(--fg)}
+#template-list button[aria-pressed=true]{box-shadow:none;background:#e9edf1;color:var(--fg);font-weight:600}
 .template-stage{display:grid;place-items:center;min-width:0;min-height:0;padding:14px;position:relative;background:#fff;color:#253745}
 #template-image{position:absolute;inset:2%;width:96%;height:96%;object-fit:contain}
 #template-info{color:var(--muted);font:12px/1.5 ui-monospace,monospace}

@@ -1,15 +1,13 @@
-// Evaluate on a rendered homepage after .iso-source-demo[data-selected] appears.
+// Evaluate on the queue-edit article after .iso-source-demo[data-selected] appears.
 (async () => {
   const assert = (ok, message) => { if (!ok) throw Error(message); };
-  const root = document.querySelector('.iso-home');
+  const root = document.querySelector('.iso-workbench');
   const data = window.isoWorkflowEvidence;
   assert(root && data, 'Workflow evidence did not load');
   const source = root.querySelector('.iso-source-demo');
-  const bench = root.querySelector('.iso-workbench');
-  const sections = [...bench.querySelectorAll('[data-workflow-panel]')];
+  const sections = [...root.querySelectorAll('[data-workflow-panel]')];
   assert(sections.map(s => s.dataset.workflowPanel).join() === 'edit,source,studio' && sections.every(s=>s.offsetHeight), 'Missing workflow section');
-  assert(!bench.querySelector('[role=tab]'), 'Workflow hidden behind tabs');
-  assert(root.querySelector('[data-workflow-link="edit"]'), 'Missing replay action');
+  assert(!root.querySelector('[role=tab]'), 'Workflow hidden behind tabs');
   const choice = source.querySelector('select');
   for (const id of ['api','worker','queue']) {
     if (id === 'worker') source.querySelector('[data-part-id=worker]').dispatchEvent(new MouseEvent('click',{bubbles:true}));
@@ -55,8 +53,6 @@
   assert(video.controls && !video.autoplay, 'Video needs explicit user control');
   assert(video.querySelectorAll('track').length === 2, 'Localized captions missing');
   assert([...video.querySelectorAll('track')].every(t=>t.src.startsWith('blob:')), 'Captions depend on unsupported asset MIME types');
-  assert([...root.querySelectorAll('.iso-work')].filter(n=>n.getBoundingClientRect().width).length===3, 'Supporting gallery must show three curated examples');
-  assert(root.querySelectorAll('.iso-carousel-picker button').length===10, 'Hero lost examples');
   assert(document.documentElement.scrollWidth<=innerWidth,'Horizontal overflow');
   window.scrollTo({top:0,behavior:'instant'});
   return {sections: true, seek: true, source: true, revision: true, evidence: true, captions: true, overflow: false};

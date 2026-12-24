@@ -1664,12 +1664,12 @@ isotopo setup --list
 | Codex | `isotopo setup codex` | Calls `codex mcp add`; user configuration |
 | Claude Code | `isotopo setup claude-code` | Calls `claude mcp add --scope user` |
 | Cursor | `isotopo setup cursor` | Merges into `~/.cursor/mcp.json` |
+| Antigravity CLI | `isotopo setup antigravity` | Calls `agy mcp add` |
 | Gemini CLI | `isotopo setup gemini` | Calls `gemini mcp add --scope user` |
 | GitHub Copilot CLI | `isotopo setup copilot` | Merges into `$COPILOT_HOME/mcp-config.json`, or `~/.copilot/mcp-config.json` |
 | VS Code with Copilot | `isotopo setup vscode` | Same native Copilot configuration; select Copilot in your session |
 | OpenCode v2 | `isotopo setup opencode` | Calls `opencode mcp add --global`; v1 needs its own config format |
 | Kiro | `isotopo setup kiro` | Merges into `~/.kiro/settings/mcp.json` |
-| Antigravity CLI | `isotopo setup antigravity` | Calls `agy mcp add` |
 | Claude Desktop | `isotopo setup claude-desktop` | Merges into the platform's `claude_desktop_config.json` |
 | Roo Code | `isotopo setup roo` | Merges into `.roo/mcp.json` in the current project |
 | Cline | `isotopo setup cline` | Prints configuration; import in **MCP Servers → Configure → Configure MCP Servers** |
@@ -2397,6 +2397,51 @@ The before and after projects below contain the same client, API, Redis, Postgre
 [Full-size comparison](/assets/articles/queue-edit/comparison.png) · [Before project](/assets/articles/queue-edit/before.isotopo.json) · [After project](/assets/articles/queue-edit/after.isotopo.json) · [Exact source diff](https://raw.githubusercontent.com/NexusFox88/iso-topology/ebb431e080f6030156912283b36b6b08c9b8e5e2/docs/assets/articles/queue-edit/change.diff)
 
 [中文](/zh/articles/edit-architecture-diagrams-with-ai)
+
+  <div className="iso-workbench not-prose" id="diagram-workflow" lang="en">
+    <div className="iso-workbench-heading"><h2>Add a queue between the API and the worker.</h2><p>Keep the five existing nodes where they are.</p></div>
+  <section className="iso-workflow-section iso-edit-demo" data-workflow-panel="edit" id="iso-edit-panel" aria-labelledby="iso-edit-title">
+    <div className="iso-feature-heading">
+      <h3 id="iso-edit-title">Agent edit · replay from project files</h3>
+    </div>
+    <div className="iso-revision-pair">
+      <div className="iso-revision-diff"><div className="iso-file-heading"><span>architecture.yaml</span><a href="https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/articles/queue-edit/change.diff">Full diff ↗</a></div><pre><code><span className="iso-diff-remove">− API → Worker</span><span className="iso-diff-add">+ API → Queue</span><span className="iso-diff-add">+ Queue → Worker</span></code></pre><p>Select a line to replay that change.</p></div>
+      <div className="iso-revision-preview"><div className="iso-revision-toolbar"><div><button type="button" data-revision="before">Show original</button><button type="button" data-revision="after">Show result</button><span className="iso-editing-now">Editing…</span></div><a data-revision-project="true" href="https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/articles/queue-edit/after.isotopo.json">Get this project ↓</a></div><img src="/assets/articles/queue-edit/after.svg" alt="Revised diagram with API → Queue → Worker." width="1266" height="775" loading="lazy" /></div>
+    </div>
+    <div className="iso-verification" aria-label="Measured revision checks"><div><strong>5 / 5</strong><span>existing positions preserved</span></div><div><strong>0</strong><span>detected connector crossings</span></div><div><strong>SVG</strong><span>identical export after reopening</span></div></div>
+    <div className="iso-review-warning"><strong className="iso-warning-label">1 routing warning to inspect</strong><div id="routing-note"><p><code>iso-route-clearance-unresolved</code> — The report flags “non-convex opaque body coverage”. Review non-convex body coverage in the rendered drawing.</p><a href="https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/articles/queue-edit/report.json">Renderer report ↗</a><a href="https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/articles/queue-edit/verification.json">Read the revision checks ↗</a></div></div>
+  </section>
+  <section className="iso-workflow-section iso-source-demo" data-workflow-panel="source" id="iso-source-panel" aria-labelledby="iso-source-title">
+    <div className="iso-feature-heading">
+      <h3 id="iso-source-title">Inspect the YAML.</h3>
+      <a href="/guides/architecture-diagrams-from-code">Source guide ↗</a>
+    </div>
+    <div className="iso-source-pair">
+      <div className="iso-source-editor">
+        <div className="iso-file-heading"><span>architecture.yaml</span><span>YAML</span></div>
+        <div className="iso-source-picker"><label>Node <select><option value="api">API</option><option value="queue" selected>Queue</option><option value="worker">Worker</option></select></label></div>
+        <pre className="iso-source-excerpt"><code>- id: queue<br />  label: Queue<br />  shape: rectangle<br />  icon: iso://glyph/queue/DCEBF2<br />  geom:<br />    w: 120<br />    d: 100<br />    h: 25</code></pre>
+        <p className="iso-source-note">Select API, Queue or Worker in the diagram.</p>
+        <div className="iso-feature-links"><a href="https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/articles/queue-edit/after.yaml">Full source ↓</a><a href="https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/articles/queue-edit/after.isotopo.json">Editable project ↓</a></div>
+      </div>
+      <div className="iso-source-canvas" aria-label="Source-linked diagram preview"><img src="/assets/articles/queue-edit/after.svg" alt="API sends work through Queue to Worker, alongside Redis and Postgres." width="1266" height="775" loading="lazy" /></div>
+    </div>
+  </section>
+  <section className="iso-workflow-section iso-studio-demo" data-workflow-panel="studio" id="iso-studio-panel" aria-labelledby="iso-studio-title">
+    <div className="iso-feature-heading">
+      <h3 id="iso-studio-title">Move and rename the queue in Studio.</h3>
+      <a href="/guides/studio">Studio guide ↗</a>
+    </div>
+    <div className="iso-studio-recording" role="figure">
+<video controls playsInline crossOrigin="anonymous" preload="none" poster="/assets/home-workflow/studio-poster.png" aria-label="Studio session: reposition Queue and rename it Job queue">
+<source src="/assets/home-workflow/studio-edit.mp4" type="video/mp4" />
+<track kind="captions" src="https://cdn.jsdelivr.net/gh/NexusFox88/iso-topology@36005f8d850c0dfc6dbb17c6b5858fba58849672/docs/assets/home-workflow/studio-en.vtt" srcLang="en" label="English" />
+<track kind="captions" src="https://cdn.jsdelivr.net/gh/NexusFox88/iso-topology@36005f8d850c0dfc6dbb17c6b5858fba58849672/docs/assets/home-workflow/studio-zh.vtt" srcLang="zh" label="中文" />
+</video>
+<div className="iso-studio-caption"><span>Recorded in Studio</span><a href="https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/home-workflow/studio-project.isotopo.json">Download the saved project ↓</a></div>
+</div>
+  </section>
+  </div>
 
 ## Can you spot a one-unit move?
 
@@ -10477,97 +10522,67 @@ Draw and edit isometric architecture diagrams with your coding agent. Review the
   <div className="iso-stage">
     <section className="iso-dev-intro" aria-labelledby="iso-home-title">
       <h1 id="iso-home-title">Draw and edit diagrams<br /> with your agent.</h1>
-      <div className="iso-dev-intro-right"><p>Describe your architecture. Refine the 2.5D diagram in Studio and review the diff in Git.</p><div className="iso-actions"><a className="iso-primary" href="#start-with-your-agent">Get started ↓</a><a className="iso-secondary" href="#iso-edit-panel" data-workflow-link="edit">Watch an edit</a></div><a className="iso-dev-manual" href="/quickstart#first-time-install-iso-topology">Manual setup ↗</a></div>
+      <div className="iso-dev-intro-right"><p>Describe a system or point your agent at a repo. Get a 2.5D architecture diagram as an SVG for your docs and a project you can edit in Studio.</p><div className="iso-actions"><a className="iso-primary" href="#start-with-your-agent">Get started ↓</a><a className="iso-secondary" href="#diagram-workflow" data-workflow-link="demo">Watch demo · 34s</a></div><a className="iso-dev-manual" href="/quickstart#first-time-install-iso-topology">Manual setup ↗</a></div>
     </section>
     <section className="iso-system-hero" aria-label="Architecture examples">
-      <a className="iso-system-art" href="/assets/plates/dispatch.svg" style={{ background: "#f8f7f1" }} aria-label="Enlarge background jobs"><img src="/assets/plates/dispatch.svg" alt="The API dispatches jobs through a queue to a worker." width="1265" height="1066" fetchPriority="high" /></a>
-      <div className="iso-system-bar"><strong>Background jobs</strong><a className="iso-carousel-edit" href="/assets/plates/dispatch.isotopo.json" download="dispatch.isotopo.json">Download project ↓</a></div>
+      <a className="iso-system-art" href="/assets/plates/aws-dual-az.svg" style={{ background: "#f8f8f7" }} aria-label="Enlarge AWS diagram"><img src="/assets/plates/aws-dual-az.svg" alt="An AWS application across two availability zones" width="1890" height="1237" fetchPriority="high" /></a>
+      <p className="iso-plate-caption">Show how traffic spans two availability zones.</p>
+      <div className="iso-system-bar"><strong>AWS</strong><a className="iso-carousel-edit" href="/assets/plates/aws-dual-az.isotopo.json" download="aws-dual-az.isotopo.json">Download project ↓</a></div>
     </section>
     <a className="iso-view-all" href="/gallery">Explore 35 diagrams ↗</a>
   </div>
-  <div className="iso-workbench" id="diagram-workflow">
-    <div className="iso-workbench-heading"><h2>Add a queue between the API and the worker.</h2><p>Keep the five existing nodes where they are.</p></div>
-  <section className="iso-workflow-section iso-edit-demo" data-workflow-panel="edit" id="iso-edit-panel" aria-labelledby="iso-edit-title">
-    <div className="iso-feature-heading">
-      <h3 id="iso-edit-title">Agent edit · replay from project files</h3>
-      <a href="/articles/edit-architecture-diagrams-with-ai">Reproduce this edit ↗</a>
-    </div>
-    <div className="iso-revision-pair">
-      <div className="iso-revision-diff"><div className="iso-file-heading"><span>architecture.yaml</span><a href="https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/articles/queue-edit/change.diff">Full diff ↗</a></div><pre><code><span className="iso-diff-remove">− API → Worker</span><span className="iso-diff-add">+ API → Queue</span><span className="iso-diff-add">+ Queue → Worker</span></code></pre><p>Select a line to replay that change.</p></div>
-      <div className="iso-revision-preview"><div className="iso-revision-toolbar"><div><button type="button" data-revision="before">Show original</button><button type="button" data-revision="after">Show result</button><span className="iso-editing-now">Editing…</span></div><a data-revision-project="true" href="https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/articles/queue-edit/after.isotopo.json">Get this project ↓</a></div><img src="/assets/articles/queue-edit/after.svg" alt="Revised diagram with API → Queue → Worker." width="1266" height="775" loading="lazy" /></div>
-    </div>
-    <div className="iso-verification" aria-label="Measured revision checks"><div><strong>5 / 5</strong><span>existing positions preserved</span></div><div><strong>0</strong><span>detected connector crossings</span></div><div><strong>SVG</strong><span>identical export after reopening</span></div></div>
-    <div className="iso-review-warning"><strong className="iso-warning-label">1 routing warning to inspect</strong><div id="routing-note"><p><code>iso-route-clearance-unresolved</code> — The report flags “non-convex opaque body coverage”. Review non-convex body coverage in the rendered drawing.</p><a href="https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/articles/queue-edit/report.json">Renderer report ↗</a><a href="https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/articles/queue-edit/verification.json">Read the revision checks ↗</a></div></div>
-  </section>
-  <section className="iso-workflow-section iso-source-demo" data-workflow-panel="source" id="iso-source-panel" aria-labelledby="iso-source-title">
-    <div className="iso-feature-heading">
-      <h3 id="iso-source-title">Inspect the YAML.</h3>
-      <a href="/guides/architecture-diagrams-from-code">Source guide ↗</a>
-    </div>
-    <div className="iso-source-pair">
-      <div className="iso-source-editor">
-        <div className="iso-file-heading"><span>architecture.yaml</span><span>YAML</span></div>
-        <div className="iso-source-picker"><label>Node <select><option value="api">API</option><option value="queue" selected>Queue</option><option value="worker">Worker</option></select></label></div>
-        <pre className="iso-source-excerpt"><code>- id: queue<br />  label: Queue<br />  shape: rectangle<br />  icon: iso://glyph/queue/DCEBF2<br />  geom:<br />    w: 120<br />    d: 100<br />    h: 25</code></pre>
-        <p className="iso-source-note">Select API, Queue or Worker in the diagram.</p>
-        <div className="iso-feature-links"><a href="https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/articles/queue-edit/after.yaml">Full source ↓</a><a href="https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/articles/queue-edit/after.isotopo.json">Editable project ↓</a></div>
-      </div>
-      <div className="iso-source-canvas" aria-label="Source-linked diagram preview"><img src="/assets/articles/queue-edit/after.svg" alt="API sends work through Queue to Worker, alongside Redis and Postgres." width="1266" height="775" loading="lazy" /></div>
-    </div>
-  </section>
-  <section className="iso-workflow-section iso-studio-demo" data-workflow-panel="studio" id="iso-studio-panel" aria-labelledby="iso-studio-title">
-    <div className="iso-feature-heading">
-      <h3 id="iso-studio-title">Move and rename the queue in Studio.</h3>
-      <a href="/guides/studio">Studio guide ↗</a>
-    </div>
-    <div className="iso-studio-recording" role="figure">
-<video controls playsInline crossOrigin="anonymous" preload="none" poster="/assets/home-workflow/studio-poster.png" aria-label="Studio session: reposition Queue and rename it Job queue">
-<source src="/assets/home-workflow/studio-edit.mp4" type="video/mp4" />
-<track kind="captions" src="https://cdn.jsdelivr.net/gh/NexusFox88/iso-topology@36005f8d850c0dfc6dbb17c6b5858fba58849672/docs/assets/home-workflow/studio-en.vtt" srcLang="en" label="English" />
-<track kind="captions" src="https://cdn.jsdelivr.net/gh/NexusFox88/iso-topology@36005f8d850c0dfc6dbb17c6b5858fba58849672/docs/assets/home-workflow/studio-zh.vtt" srcLang="zh" label="中文" />
-</video>
-<div className="iso-studio-caption"><span>Recorded in Studio</span><a href="https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/home-workflow/studio-project.isotopo.json">Download the saved project ↓</a></div>
+<section className="iso-film" id="diagram-workflow" aria-labelledby="iso-film-title">
+<div className="iso-film-copy">
+<h2 id="iso-film-title">How it works</h2>
+<div className="iso-chapters" role="navigation" aria-label="Video chapters">
+<a href="/assets/kite/walkthrough.mp4#t=0" data-seek="0"><span className="iso-time">0:00</span><span><strong>Draw with your agent</strong>Your agent writes the diagram source. The open-source CLI renders it locally with your own logos.</span></a>
+<a href="/assets/kite/walkthrough.mp4#t=9.2" data-seek="9.2"><span className="iso-time">0:09</span><span><strong>Refine the drawing in Studio</strong>Double-click a service to rename it or change its icon. The other nodes stay in place.</span></a>
+<a href="/assets/kite/walkthrough.mp4#t=24.9" data-seek="24.9"><span className="iso-time">0:25</span><span><strong>Share the SVG and the project</strong>Review the source in Git. Share the SVG or send the project with its icons embedded for offline editing.</span></a>
 </div>
-  </section>
-  </div>
+</div>
+<div className="iso-screen" role="figure">
+<video controls playsInline muted preload="none" crossOrigin="anonymous" poster="/assets/kite/kite.png" aria-label="From local logos to a Studio edit and an offline export">
+<source src="/assets/kite/walkthrough.mp4" type="video/mp4" />
+<track kind="captions" src="https://cdn.jsdelivr.net/gh/NexusFox88/iso-topology@d65df9ace472c1b95f7f6e3f1aaaacb332046773/docs/assets/kite/en.vtt" srcLang="en" label="English" />
+<track kind="captions" src="https://cdn.jsdelivr.net/gh/NexusFox88/iso-topology@d65df9ace472c1b95f7f6e3f1aaaacb332046773/docs/assets/kite/zh.vtt" srcLang="zh" label="中文" />
+</video>
+<div className="iso-film-caption"><a href="/examples/custom-logos">Follow the tutorial ↗</a><a href="/assets/kite/kite.isotopo.json" download="kite.isotopo.json">Download project ↓</a></div>
+</div>
+</section>
   <section id="architecture-collection" className="iso-collection" aria-labelledby="iso-collection-title">
-    <div className="iso-dev-section-head"><div><h2 id="iso-collection-title">Selected diagrams</h2><p>Every diagram comes with its editable project.</p></div><a href="/gallery">Browse the gallery →</a></div>
+    <h2 id="iso-collection-title">Start from a project</h2>
     <div className="iso-collection-grid">
       <div className="iso-work" data-work="clickhouse">
         <a className="iso-work-art" href="/assets/plates/clickhouse.svg" style={{ background: "#131313" }} aria-label="Enlarge ClickHouse"><img src="/assets/plates/clickhouse.svg" alt="ClickHouse ingestion and query paths" width="2778" height="1874" loading="lazy" /></a>
-        <div className="iso-work-copy"><h3><a href="/assets/plates/clickhouse.svg">ClickHouse ↗</a></h3><p>Stream ingestion and analytics</p><div className="iso-work-actions"><a href="/assets/plates/clickhouse.isotopo.json" download="clickhouse.isotopo.json">Download project ↓</a></div></div>
+        <div className="iso-work-copy"><h3><a href="/assets/plates/clickhouse.svg">ClickHouse ↗</a></h3><p>Trace events from ingestion to queries.</p><div className="iso-work-actions"><a href="/assets/plates/clickhouse.isotopo.json" download="clickhouse.isotopo.json">Download project ↓</a></div></div>
       </div>
       <div className="iso-work" data-work="duckdb">
         <a className="iso-work-art" href="/assets/plates/duckdb.svg" style={{ background: "#fafafa" }} aria-label="Enlarge DuckDB"><img src="/assets/plates/duckdb.svg" alt="Query data from different sources in DuckDB." width="3565" height="2014" loading="lazy" /></a>
-        <div className="iso-work-copy"><h3><a href="/assets/plates/duckdb.svg">DuckDB <span aria-hidden="true">↗</span></a></h3><p>Query data from different sources in DuckDB.</p><div className="iso-work-actions"><a href="/assets/plates/duckdb.isotopo.json" download="duckdb.isotopo.json">Download project ↓</a></div></div>
+        <div className="iso-work-copy"><h3><a href="/assets/plates/duckdb.svg">DuckDB <span aria-hidden="true">↗</span></a></h3><p>Show how DuckDB queries multiple sources.</p><div className="iso-work-actions"><a href="/assets/plates/duckdb.isotopo.json" download="duckdb.isotopo.json">Download project ↓</a></div></div>
       </div>
       <div className="iso-work" data-work="azure-jobs">
         <a className="iso-work-art" href="/assets/plates/azure-jobs.svg" style={{ background: "#081528" }} aria-label="Enlarge Azure"><img src="/assets/plates/azure-jobs.svg" alt="Azure Functions and queue storage" width="1392" height="1227" loading="lazy" /></a>
-        <div className="iso-work-copy"><h3><a href="/assets/plates/azure-jobs.svg">Azure <span aria-hidden="true">↗</span></a></h3><p>Azure Functions and queue storage</p><div className="iso-work-actions"><a href="/assets/plates/azure-jobs.isotopo.json" download="azure-jobs.isotopo.json">Download project ↓</a></div></div>
+        <div className="iso-work-copy"><h3><a href="/assets/plates/azure-jobs.svg">Azure <span aria-hidden="true">↗</span></a></h3><p>Show which functions handle background jobs.</p><div className="iso-work-actions"><a href="/assets/plates/azure-jobs.isotopo.json" download="azure-jobs.isotopo.json">Download project ↓</a></div></div>
       </div>
       <div className="iso-work" data-work="databricks">
         <a className="iso-work-art" href="/assets/plates/databricks.svg" style={{ background: "#0b2026" }} aria-label="Enlarge Databricks"><img src="/assets/plates/databricks.svg" alt="From Delta tables to model serving" width="2159" height="1494" loading="lazy" /></a>
-        <div className="iso-work-copy"><h3><a href="/assets/plates/databricks.svg">Databricks <span aria-hidden="true">↗</span></a></h3><p>From Delta tables to model serving</p><div className="iso-work-actions"><a href="/assets/plates/databricks.isotopo.json" download="databricks.isotopo.json">Download project ↓</a></div></div>
+        <div className="iso-work-copy"><h3><a href="/assets/plates/databricks.svg">Databricks <span aria-hidden="true">↗</span></a></h3><p>Map the path from Delta tables to model serving.</p><div className="iso-work-actions"><a href="/assets/plates/databricks.isotopo.json" download="databricks.isotopo.json">Download project ↓</a></div></div>
       </div>
       <div className="iso-work" data-work="langchain">
         <a className="iso-work-art" href="/assets/plates/langchain.svg" style={{ background: "#040a14" }} aria-label="Enlarge LangChain"><img src="/assets/plates/langchain.svg" alt="An agent with memory, retrieval and tools" width="3767" height="1933" loading="lazy" /></a>
-        <div className="iso-work-copy"><h3><a href="/assets/plates/langchain.svg">LangChain <span aria-hidden="true">↗</span></a></h3><p>An agent with memory, retrieval and tools</p><div className="iso-work-actions"><a href="/assets/plates/langchain.isotopo.json" download="langchain.isotopo.json">Download project ↓</a></div></div>
-      </div>
-      <div className="iso-work" data-work="aws-dual-az">
-        <a className="iso-work-art" href="/assets/plates/aws-dual-az.svg" style={{ background: "#f8f8f7" }} aria-label="Enlarge AWS"><img src="/assets/plates/aws-dual-az.svg" alt="A web application across two availability zones" width="1890" height="1237" loading="lazy" /></a>
-        <div className="iso-work-copy"><h3><a href="/assets/plates/aws-dual-az.svg">AWS <span aria-hidden="true">↗</span></a></h3><p>A web application across two availability zones</p><div className="iso-work-actions"><a href="/assets/plates/aws-dual-az.isotopo.json" download="aws-dual-az.isotopo.json">Download project ↓</a></div></div>
+        <div className="iso-work-copy"><h3><a href="/assets/plates/langchain.svg">LangChain <span aria-hidden="true">↗</span></a></h3><p>Trace an agent’s tool calls and memory.</p><div className="iso-work-actions"><a href="/assets/plates/langchain.isotopo.json" download="langchain.isotopo.json">Download project ↓</a></div></div>
       </div>
       <div className="iso-work" data-work="snowflake">
         <a className="iso-work-art" href="/assets/plates/snowflake.svg" style={{ background: "#f2faff" }} aria-label="Enlarge Snowflake"><img src="/assets/plates/snowflake.svg" alt="Share approved views with BI tools and an agent." width="1886" height="1236" loading="lazy" /></a>
-        <div className="iso-work-copy"><h3><a href="/assets/plates/snowflake.svg">Snowflake <span aria-hidden="true">↗</span></a></h3><p>Share approved views with BI tools and an agent.</p><div className="iso-work-actions"><a href="/assets/plates/snowflake.isotopo.json" download="snowflake.isotopo.json">Download project ↓</a></div></div>
+        <div className="iso-work-copy"><h3><a href="/assets/plates/snowflake.svg">Snowflake <span aria-hidden="true">↗</span></a></h3><p>See who can query shared views.</p><div className="iso-work-actions"><a href="/assets/plates/snowflake.isotopo.json" download="snowflake.isotopo.json">Download project ↓</a></div></div>
       </div>
       <div className="iso-work" data-work="gcp-sensors">
         <a className="iso-work-art" href="/assets/plates/gcp-sensors.svg" style={{ background: "#ffffff" }} aria-label="Enlarge Google Cloud"><img src="/assets/plates/gcp-sensors.svg" alt="Telemetry from sensors to BigQuery" width="2355" height="1641" loading="lazy" /></a>
-        <div className="iso-work-copy"><h3><a href="/assets/plates/gcp-sensors.svg">Google Cloud <span aria-hidden="true">↗</span></a></h3><p>Telemetry from sensors to BigQuery</p><div className="iso-work-actions"><a href="/assets/plates/gcp-sensors.isotopo.json" download="gcp-sensors.isotopo.json">Download project ↓</a></div></div>
+        <div className="iso-work-copy"><h3><a href="/assets/plates/gcp-sensors.svg">Google Cloud <span aria-hidden="true">↗</span></a></h3><p>Trace sensor data into BigQuery.</p><div className="iso-work-actions"><a href="/assets/plates/gcp-sensors.isotopo.json" download="gcp-sensors.isotopo.json">Download project ↓</a></div></div>
       </div>
       <div className="iso-work" data-work="kubernetes-request">
         <a className="iso-work-art" href="/assets/plates/kubernetes-request.svg" style={{ background: "#f7fbff" }} aria-label="Enlarge Kubernetes"><img src="/assets/plates/kubernetes-request.svg" alt="Trace a request through a Service to its Pods." width="1401" height="935" loading="lazy" /></a>
-        <div className="iso-work-copy"><h3><a href="/assets/plates/kubernetes-request.svg">Kubernetes <span aria-hidden="true">↗</span></a></h3><p>Trace a request through a Service to its Pods.</p><div className="iso-work-actions"><a href="/assets/plates/kubernetes-request.isotopo.json" download="kubernetes-request.isotopo.json">Download project ↓</a></div></div>
+        <div className="iso-work-copy"><h3><a href="/assets/plates/kubernetes-request.svg">Kubernetes <span aria-hidden="true">↗</span></a></h3><p>Follow a request from a Service to its Pods.</p><div className="iso-work-actions"><a href="/assets/plates/kubernetes-request.isotopo.json" download="kubernetes-request.isotopo.json">Download project ↓</a></div></div>
       </div>
       <div className="iso-work" data-work="rag">
         <a className="iso-work-art" href="/assets/plates/rag.svg" style={{ background: "#0b1325" }} aria-label="Enlarge Retrieval augmented generation"><img src="/assets/plates/rag.svg" alt="Connect document indexing to retrieval." width="2529" height="1125" loading="lazy" /></a>
@@ -10576,10 +10591,6 @@ Draw and edit isometric architecture diagrams with your coding agent. Review the
       <div className="iso-work" data-work="data-pipeline">
         <a className="iso-work-art" href="/assets/plates/data-pipeline.svg" style={{ background: "#192420" }} aria-label="Enlarge Data Pipeline"><img src="/assets/plates/data-pipeline.svg" alt="Keep rejected orders out of reports." width="2776" height="1350" loading="lazy" /></a>
         <div className="iso-work-copy"><h3><a href="/assets/plates/data-pipeline.svg">Data Pipeline <span aria-hidden="true">↗</span></a></h3><p>Keep rejected orders out of reports.</p><div className="iso-work-actions"><a href="/assets/plates/data-pipeline.isotopo.json" download="data-pipeline.isotopo.json">Download project ↓</a></div></div>
-      </div>
-      <div className="iso-work" data-work="report-generation">
-        <a className="iso-work-art" href="/assets/plates/report-generation.svg" style={{ background: "#fff5dc" }} aria-label="Enlarge Background jobs"><img src="/assets/plates/report-generation.svg" alt="Publish the PDF before updating job status." width="1857" height="1220" loading="lazy" /></a>
-        <div className="iso-work-copy"><h3><a href="/assets/plates/report-generation.svg">Background jobs <span aria-hidden="true">↗</span></a></h3><p>Publish the PDF before updating job status.</p><div className="iso-work-actions"><a href="/assets/plates/report-generation.isotopo.json" download="report-generation.isotopo.json">Download project ↓</a></div></div>
       </div>
       <div className="iso-work" data-work="star-schema">
         <a className="iso-work-art" href="/assets/plates/star-schema.svg" style={{ background: "#fff9ea" }} aria-label="Enlarge Star Schema"><img src="/assets/plates/star-schema.svg" alt="Link sales to customers, products, stores and dates." width="1697" height="1085" loading="lazy" /></a>
@@ -10608,19 +10619,20 @@ Draw and edit isometric architecture diagrams with your coding agent. Review the
     </div>
   </section>
   <section id="start-with-your-agent" className="iso-section iso-start" aria-labelledby="iso-start-title">
-    <div className="iso-start-copy"><h2 id="iso-start-title">Draw your own.</h2><p>Open a project folder in your coding agent. It needs permission to run commands and save files.</p><div className="iso-start-links"><a href="/agent/skill">Skill install command & workflow →</a><a href="/quickstart#first-time-install-iso-topology">Install and connect manually →</a><a href="/quickstart">Complete quickstart →</a><a href="/agent/workflow">How agents check and repair diagrams →</a><a href="/articles/mermaid-to-isometric-architecture-diagrams">Compare with Mermaid →</a></div></div>
+    <div className="iso-start-copy"><h2 id="iso-start-title">Project guides</h2><p>Open your project in a coding agent and paste this prompt.</p><div className="iso-start-links"><a href="/guides/claude-code-architecture-diagram">Document a codebase ↗</a><a href="/guides/cloud-services">Map a cloud deployment ↗</a><a href="/guides/current-and-target-architecture">Plan a migration ↗</a></div></div>
     <div className="iso-start-prompt">
 
 <div className="iso-home-prompt-source">
 
 ```text wrap
-Install the draw-iso-diagram skill for this client using the full folder below.
-https://github.com/NexusFox88/iso-topology-skills/tree/main/skills/draw-iso-diagram
-Follow the skill to prepare the renderer if needed.
+If needed, install isotopo with Node.js 20+
+npm install -g @nexusfox88/iso-topology@latest
+Run isotopo doctor.
 
-Ask me what system I want to diagram.
-Create a 2.5D architecture diagram and check it.
-Show me the result and save the SVG and editable project in this folder.
+Ask me what to draw. Save it as system.d2.
+Run this to make a 2.5D diagram.
+isotopo design system.d2 diagram
+Check the routes and labels. Show me the SVG and link to the editable project.
 ```
 
 </div>
@@ -10628,7 +10640,7 @@ Show me the result and save the SVG and editable project in this folder.
       <p className="iso-proof">Your agent saves the image and editable project in your local folder.</p>
     </div>
   </section>
-  <div className="iso-home-footer" role="contentinfo"><p>iso-topology <span>Apache-2.0</span></p><nav aria-label="Product resources"><a href="/agent/skill">Diagramming skill</a><a href="/concepts/what-is-iso-topology">What is iso-topology?</a><a href="/guides/agent-isometric-cloud-architecture">Draw an AWS architecture</a><a href="/getting-started/01-install">Install Studio & CLI</a><a href="/guides/open-source-architecture-diagram-tools">Compare tools</a><a href="/guides/architecture-diagrams-from-code">From code to diagrams</a><a href="/guides/local-rendering-and-data">Local rendering & data</a><a href="https://github.com/NexusFox88/iso-topology">GitHub ↗</a></nav><p className="iso-limits"><a href="/concepts/features-and-limits">Features & limits →</a></p></div>
+  <div className="iso-home-footer" role="contentinfo"><p>iso-topology <span>Open source · Apache-2.0</span></p><nav aria-label="Product resources"><a href="/agent/skill">Diagramming skill</a><a href="/concepts/what-is-iso-topology">What is iso-topology?</a><a href="/guides/agent-isometric-cloud-architecture">Draw an AWS architecture</a><a href="/getting-started/01-install">Install Studio & CLI</a><a href="/guides/open-source-architecture-diagram-tools">Compare tools</a><a href="/guides/architecture-diagrams-from-code">From code to diagrams</a><a href="/guides/local-rendering-and-data">Local rendering & data</a><a href="https://github.com/NexusFox88/iso-topology">GitHub ↗</a></nav><p className="iso-limits"><a href="/concepts/features-and-limits">Features & limits →</a></p></div>
 </div>
 
 <link rel="alternate" hrefLang="en" href="https://iso-topology.beauty/" />
@@ -10643,7 +10655,30 @@ Ask your coding agent to diagram a document search system. It saves an SVG and a
 
 Open your project in an agent that can run commands and write files.
 
-[Draw without the skill](#let-your-agent-install-and-draw) · [Install manually](#first-time-install-iso-topology) · [Start from code](/guides/claude-code-architecture-diagram)
+[Optional skill](#install-the-diagramming-skill) · [Install manually](#first-time-install-iso-topology) · [Start from code](/guides/claude-code-architecture-diagram)
+
+<span id="2-say-what-you-want-to-see" style={{ display: "block", scrollMarginTop: "152px" }} />
+
+## Let your agent install and draw
+
+Send this request in **your agent's chat**:
+
+```text
+If needed, install isotopo with Node.js 20+
+npm install -g @nexusfox88/iso-topology@latest
+Run isotopo doctor.
+
+Draw a 2.5D diagram of a document Q&A system. Split documents into
+chunks and index them. For each question, retrieve relevant passages
+and generate an answer with citations.
+Write system.d2 and run isotopo design system.d2 diagram
+Check the lines and labels. Show me the SVG and link to the local
+editable project.
+```
+
+Open `diagram/topology.svg` to see the result. Run `isotopo studio diagram/project.isotopo.json` to adjust the layout or [keep editing with your agent](#keep-refining-through-conversation).
+
+Without Node.js 20+ or npm, use the [native installer](#first-time-install-iso-topology) first, then send the same request.
 
 ## Install the diagramming skill
 
@@ -10674,31 +10709,6 @@ Save an SVG and an editable project and give me links I can open.
 ```
 
 The skill installs the workflow; on first use your agent reuses or installs the local renderer. Separate MCP setup is optional. Once you have the picture, [continue editing it](#keep-refining-through-conversation). See the [complete skill guide](/agent/skill) for installation details.
-
-Without npm, use the prompt below; your agent can choose the native installer that needs no Node runtime.
-
-<span id="2-say-what-you-want-to-see" style={{ display: "block", scrollMarginTop: "152px" }} />
-
-## Let your agent install and draw
-
-Send this request in **your agent's chat**:
-
-```text
-Install iso-topology on this computer and use it to draw a document
-Q&A system: import documents, chunk and index them; retrieve relevant
-content for a user's question and produce an answer with citations.
-Official installation guide:
-https://iso-topology.beauty/getting-started/01-install
-Complete the installation checks, draw and inspect the result, and
-save the image and editable project in this folder. Give me an image
-link I can open. Do not stop at installation instructions or source code.
-```
-
-Complete the client's normal local-tool approvals. Your agent authors the source and renders it. This first diagram can use the CLI directly; MCP setup and writing YAML yourself are not prerequisites.
-
-**Expect a picture or an SVG link you can open, plus an editable project.** If your client cannot preview SVG, open the file in your browser. The model and index in the example are drawing subjects; you do not need to deploy those services.
-
-Already have the picture? [Keep refining it](#keep-refining-through-conversation).
 
 <span id="first-time-install-iso-topology" style={{ display: "block", scrollMarginTop: "152px" }} />
 
@@ -10756,6 +10766,11 @@ isotopo setup claude-code
   <Tab title="Cursor">
 ```bash
 isotopo setup cursor
+```
+  </Tab>
+  <Tab title="Antigravity CLI">
+```bash
+isotopo setup antigravity
 ```
   </Tab>
   <Tab title="Gemini CLI">
@@ -14085,6 +14100,51 @@ Source: https://iso-topology.beauty/zh/articles/edit-architecture-diagrams-with-
 
 [English](/articles/edit-architecture-diagrams-with-ai)
 
+  <div className="iso-workbench not-prose" id="diagram-workflow" lang="zh">
+    <div className="iso-workbench-heading"><h2>在 API 和 Worker 之间插入任务队列。</h2><p>原有的五个节点都留在原位。</p></div>
+  <section className="iso-workflow-section iso-edit-demo" data-workflow-panel="edit" id="iso-edit-panel" aria-labelledby="iso-edit-title">
+    <div className="iso-feature-heading">
+      <h3 id="iso-edit-title">Agent 修改回放，基于保存的项目文件</h3>
+    </div>
+    <div className="iso-revision-pair">
+      <div className="iso-revision-diff"><div className="iso-file-heading"><span>architecture.yaml</span><a href="https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/articles/queue-edit/change.diff">完整 diff ↗</a></div><pre><code><span className="iso-diff-remove">− API → Worker</span><span className="iso-diff-add">+ API → Queue</span><span className="iso-diff-add">+ Queue → Worker</span></code></pre><p>点击任意一行，查看对应的改动。</p></div>
+      <div className="iso-revision-preview"><div className="iso-revision-toolbar"><div><button type="button" data-revision="before">看原图</button><button type="button" data-revision="after">看结果</button><span className="iso-editing-now">修改中…</span></div><a data-revision-project="true" href="https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/articles/queue-edit/after.isotopo.json">下载此版本 ↓</a></div><img src="/assets/articles/queue-edit/after.svg" alt="修改后：API → Queue → Worker。" width="1266" height="775" loading="lazy" /></div>
+    </div>
+    <div className="iso-verification" aria-label="实际修改检查结果"><div><strong>5 / 5</strong><span>原有节点位置保留</span></div><div><strong>0</strong><span>检测到的连线交叉</span></div><div><strong>SVG</strong><span>重新打开后，导出结果一致</span></div></div>
+    <div className="iso-review-warning"><strong className="iso-warning-label">1 条路由警告需要人工复核</strong><div id="routing-note"><p><code>iso-route-clearance-unresolved</code> — 报告提示“non-convex opaque body coverage”。请在实际图中复核非凸形状附近的连线覆盖范围。</p><a href="https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/articles/queue-edit/report.json">查看渲染报告 ↗</a><a href="https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/articles/queue-edit/verification.json">查看修改检查记录 ↗</a></div></div>
+  </section>
+  <section className="iso-workflow-section iso-source-demo" data-workflow-panel="source" id="iso-source-panel" aria-labelledby="iso-source-title">
+    <div className="iso-feature-heading">
+      <h3 id="iso-source-title">查看节点的 YAML。</h3>
+      <a href="/zh/guides/architecture-diagrams-from-code">源文件用法 ↗</a>
+    </div>
+    <div className="iso-source-pair">
+      <div className="iso-source-editor">
+        <div className="iso-file-heading"><span>architecture.yaml</span><span>YAML</span></div>
+        <div className="iso-source-picker"><label>节点 <select><option value="api">API</option><option value="queue" selected>Queue</option><option value="worker">Worker</option></select></label></div>
+        <pre className="iso-source-excerpt"><code>- id: queue<br />  label: Queue<br />  shape: rectangle<br />  icon: iso://glyph/queue/DCEBF2<br />  geom:<br />    w: 120<br />    d: 100<br />    h: 25</code></pre>
+        <p className="iso-source-note">在图里选择 API、Queue 或 Worker。</p>
+        <div className="iso-feature-links"><a href="https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/articles/queue-edit/after.yaml">完整源文件 ↓</a><a href="https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/articles/queue-edit/after.isotopo.json">可编辑项目 ↓</a></div>
+      </div>
+      <div className="iso-source-canvas" aria-label="与源文件对应的架构图预览"><img src="/assets/articles/queue-edit/after.svg" alt="API 通过 Queue 向 Worker 分发任务，并连接 Redis 和 Postgres。" width="1266" height="775" loading="lazy" /></div>
+    </div>
+  </section>
+  <section className="iso-workflow-section iso-studio-demo" data-workflow-panel="studio" id="iso-studio-panel" aria-labelledby="iso-studio-title">
+    <div className="iso-feature-heading">
+      <h3 id="iso-studio-title">在 Studio 里移动队列，改个名字。</h3>
+      <a href="/zh/guides/studio">Studio 用法 ↗</a>
+    </div>
+    <div className="iso-studio-recording" role="figure">
+<video controls playsInline crossOrigin="anonymous" preload="none" poster="/assets/home-workflow/studio-poster.png" aria-label="Studio 操作：移动 Queue 节点并改名为 Job queue">
+<source src="/assets/home-workflow/studio-edit.mp4" type="video/mp4" />
+<track kind="captions" src="https://cdn.jsdelivr.net/gh/NexusFox88/iso-topology@36005f8d850c0dfc6dbb17c6b5858fba58849672/docs/assets/home-workflow/studio-en.vtt" srcLang="en" label="English" />
+<track kind="captions" src="https://cdn.jsdelivr.net/gh/NexusFox88/iso-topology@36005f8d850c0dfc6dbb17c6b5858fba58849672/docs/assets/home-workflow/studio-zh.vtt" srcLang="zh" label="中文" />
+</video>
+<div className="iso-studio-caption"><span>Studio 实录</span><a href="https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/home-workflow/studio-project.isotopo.json">下载调整后的项目 ↓</a></div>
+</div>
+  </section>
+  </div>
+
 ## 只把 Worker 挪一格，检查能发现吗？
 
 [下载队列练习包 v3](https://raw.githubusercontent.com/NexusFox88/iso-topology/02dc4601296b8049428890a9b03655372f4c6d80/docs/assets/labs/queue-v3.zip)。解压后在这个目录打开终端。需要 Python 3.10 或更高版本和[本地 CLI](/zh/getting-started/01-install)。不用克隆仓库。
@@ -15268,12 +15328,12 @@ isotopo setup --list
 | Codex | `isotopo setup codex` | 调用客户端 MCP 注册命令，用户级配置 |
 | Claude Code | `isotopo setup claude-code` | 调用客户端 MCP 注册命令，用户级配置 |
 | Cursor | `isotopo setup cursor` | 合并到 `~/.cursor/mcp.json` |
+| Antigravity CLI | `isotopo setup antigravity` | 调用 `agy mcp add` |
 | Gemini CLI | `isotopo setup gemini` | 调用 `gemini mcp add --scope user` |
 | GitHub Copilot CLI | `isotopo setup copilot` | 合并到 `$COPILOT_HOME/mcp-config.json`，未设置时用 `~/.copilot/mcp-config.json` |
 | VS Code / Copilot | `isotopo setup vscode` | 使用同一份 Copilot 原生配置；会话里选择 Copilot |
 | OpenCode v2 | `isotopo setup opencode` | 调用 `opencode mcp add --global`；v1 配置格式不同 |
 | Kiro | `isotopo setup kiro` | 合并到 `~/.kiro/settings/mcp.json` |
-| Antigravity CLI | `isotopo setup antigravity` | 调用 `agy mcp add` |
 | Claude Desktop | `isotopo setup claude-desktop` | 合并到当前系统的 `claude_desktop_config.json` |
 | Roo Code | `isotopo setup roo` | 合并到当前项目的 `.roo/mcp.json` |
 | Cline | `isotopo setup cline` | 输出配置，在 **MCP Servers → Configure → Configure MCP Servers** 导入 |
@@ -16791,97 +16851,67 @@ Source: https://iso-topology.beauty/zh
   <div className="iso-stage">
     <section className="iso-dev-intro" aria-labelledby="iso-home-title">
       <h1 id="iso-home-title">和 Agent 一起<br />绘制和修改架构图。</h1>
-      <div className="iso-dev-intro-right"><p>描述你的系统，得到一张可编辑的 2.5D 架构图。在 Studio 里微调，在 Git 里看差异。</p><div className="iso-actions"><a className="iso-primary" href="#start-with-your-agent">开始绘图 ↓</a><a className="iso-secondary" href="#iso-edit-panel" data-workflow-link="edit">观看编辑</a></div><a className="iso-dev-manual" href="/zh/quickstart#first-time-install-iso-topology">手动安装 ↗</a></div>
+      <div className="iso-dev-intro-right"><p>告诉 Agent 你的系统怎么运行，或让它读代码。生成的 2.5D 架构图可导出为 SVG，也能在 Studio 里继续编辑。</p><div className="iso-actions"><a className="iso-primary" href="#start-with-your-agent">开始绘图 ↓</a><a className="iso-secondary" href="#diagram-workflow" data-workflow-link="demo">看 34 秒演示</a></div><a className="iso-dev-manual" href="/zh/quickstart#first-time-install-iso-topology">手动安装 ↗</a></div>
     </section>
     <section className="iso-system-hero" aria-label="架构图精选">
-      <a className="iso-system-art" href="/assets/plates/dispatch.svg" style={{ background: "#f8f7f1" }} aria-label="放大后台任务架构图"><img src="/assets/plates/dispatch.svg" alt="API 通过队列将任务分发给 Worker。" width="1265" height="1066" fetchPriority="high" /></a>
-      <div className="iso-system-bar"><strong>后台任务</strong><a className="iso-carousel-edit" href="/assets/plates/dispatch.isotopo.json" download="dispatch.isotopo.json">下载项目 ↓</a></div>
+      <a className="iso-system-art" href="/assets/plates/aws-dual-az.svg" style={{ background: "#f8f8f7" }} aria-label="放大 AWS 架构图"><img src="/assets/plates/aws-dual-az.svg" alt="跨两个可用区的 AWS 应用" width="1890" height="1237" fetchPriority="high" /></a>
+      <p className="iso-plate-caption">看流量如何分到两个可用区。</p>
+      <div className="iso-system-bar"><strong>AWS</strong><a className="iso-carousel-edit" href="/assets/plates/aws-dual-az.isotopo.json" download="aws-dual-az.isotopo.json">下载项目 ↓</a></div>
     </section>
     <a className="iso-view-all" href="/gallery">浏览 35 张作品 ↗</a>
   </div>
-  <div className="iso-workbench" id="diagram-workflow">
-    <div className="iso-workbench-heading"><h2>在 API 和 Worker 之间插入任务队列。</h2><p>原有的五个节点都留在原位。</p></div>
-  <section className="iso-workflow-section iso-edit-demo" data-workflow-panel="edit" id="iso-edit-panel" aria-labelledby="iso-edit-title">
-    <div className="iso-feature-heading">
-      <h3 id="iso-edit-title">Agent 修改回放，基于保存的项目文件</h3>
-      <a href="/zh/articles/edit-architecture-diagrams-with-ai">复现这次修改 ↗</a>
-    </div>
-    <div className="iso-revision-pair">
-      <div className="iso-revision-diff"><div className="iso-file-heading"><span>architecture.yaml</span><a href="https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/articles/queue-edit/change.diff">完整 diff ↗</a></div><pre><code><span className="iso-diff-remove">− API → Worker</span><span className="iso-diff-add">+ API → Queue</span><span className="iso-diff-add">+ Queue → Worker</span></code></pre><p>点击任意一行，查看对应的改动。</p></div>
-      <div className="iso-revision-preview"><div className="iso-revision-toolbar"><div><button type="button" data-revision="before">看原图</button><button type="button" data-revision="after">看结果</button><span className="iso-editing-now">修改中…</span></div><a data-revision-project="true" href="https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/articles/queue-edit/after.isotopo.json">下载此版本 ↓</a></div><img src="/assets/articles/queue-edit/after.svg" alt="修改后：API → Queue → Worker。" width="1266" height="775" loading="lazy" /></div>
-    </div>
-    <div className="iso-verification" aria-label="实际修改检查结果"><div><strong>5 / 5</strong><span>原有节点位置保留</span></div><div><strong>0</strong><span>检测到的连线交叉</span></div><div><strong>SVG</strong><span>重新打开后，导出结果一致</span></div></div>
-    <div className="iso-review-warning"><strong className="iso-warning-label">1 条路由警告需要人工复核</strong><div id="routing-note"><p><code>iso-route-clearance-unresolved</code> — 报告提示“non-convex opaque body coverage”。请在实际图中复核非凸形状附近的连线覆盖范围。</p><a href="https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/articles/queue-edit/report.json">查看渲染报告 ↗</a><a href="https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/articles/queue-edit/verification.json">查看修改检查记录 ↗</a></div></div>
-  </section>
-  <section className="iso-workflow-section iso-source-demo" data-workflow-panel="source" id="iso-source-panel" aria-labelledby="iso-source-title">
-    <div className="iso-feature-heading">
-      <h3 id="iso-source-title">查看节点的 YAML。</h3>
-      <a href="/zh/guides/architecture-diagrams-from-code">源文件用法 ↗</a>
-    </div>
-    <div className="iso-source-pair">
-      <div className="iso-source-editor">
-        <div className="iso-file-heading"><span>architecture.yaml</span><span>YAML</span></div>
-        <div className="iso-source-picker"><label>节点 <select><option value="api">API</option><option value="queue" selected>Queue</option><option value="worker">Worker</option></select></label></div>
-        <pre className="iso-source-excerpt"><code>- id: queue<br />  label: Queue<br />  shape: rectangle<br />  icon: iso://glyph/queue/DCEBF2<br />  geom:<br />    w: 120<br />    d: 100<br />    h: 25</code></pre>
-        <p className="iso-source-note">在图里选择 API、Queue 或 Worker。</p>
-        <div className="iso-feature-links"><a href="https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/articles/queue-edit/after.yaml">完整源文件 ↓</a><a href="https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/articles/queue-edit/after.isotopo.json">可编辑项目 ↓</a></div>
-      </div>
-      <div className="iso-source-canvas" aria-label="与源文件对应的架构图预览"><img src="/assets/articles/queue-edit/after.svg" alt="API 通过 Queue 向 Worker 分发任务，并连接 Redis 和 Postgres。" width="1266" height="775" loading="lazy" /></div>
-    </div>
-  </section>
-  <section className="iso-workflow-section iso-studio-demo" data-workflow-panel="studio" id="iso-studio-panel" aria-labelledby="iso-studio-title">
-    <div className="iso-feature-heading">
-      <h3 id="iso-studio-title">在 Studio 里移动队列，改个名字。</h3>
-      <a href="/zh/guides/studio">Studio 用法 ↗</a>
-    </div>
-    <div className="iso-studio-recording" role="figure">
-<video controls playsInline crossOrigin="anonymous" preload="none" poster="/assets/home-workflow/studio-poster.png" aria-label="Studio 操作：移动 Queue 节点并改名为 Job queue">
-<source src="/assets/home-workflow/studio-edit.mp4" type="video/mp4" />
-<track kind="captions" src="https://cdn.jsdelivr.net/gh/NexusFox88/iso-topology@36005f8d850c0dfc6dbb17c6b5858fba58849672/docs/assets/home-workflow/studio-en.vtt" srcLang="en" label="English" />
-<track kind="captions" src="https://cdn.jsdelivr.net/gh/NexusFox88/iso-topology@36005f8d850c0dfc6dbb17c6b5858fba58849672/docs/assets/home-workflow/studio-zh.vtt" srcLang="zh" label="中文" />
-</video>
-<div className="iso-studio-caption"><span>Studio 实录</span><a href="https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/home-workflow/studio-project.isotopo.json">下载调整后的项目 ↓</a></div>
+<section className="iso-film" id="diagram-workflow" aria-labelledby="iso-film-title">
+<div className="iso-film-copy">
+<h2 id="iso-film-title">从一句话到一张可编辑的图</h2>
+<div className="iso-chapters" role="navigation" aria-label="演示章节">
+<a href="/assets/kite/walkthrough.mp4#t=0" data-seek="0"><span className="iso-time">0:00</span><span><strong>用自己的素材画图</strong>Agent 写好图源，开源命令行工具用你提供的 Logo 在本地渲染成图。</span></a>
+<a href="/assets/kite/walkthrough.mp4#t=9.2" data-seek="9.2"><span className="iso-time">0:09</span><span><strong>在 Studio 里微调</strong>双击服务，改名字、换图标。其他节点和连线留在原位。</span></a>
+<a href="/assets/kite/walkthrough.mp4#t=24.9" data-seek="24.9"><span className="iso-time">0:25</span><span><strong>交付图片和可编辑项目</strong>在 Git 里审阅图源，把 SVG 放进文档。项目文件自带图标，交给同事也能离线编辑。</span></a>
 </div>
-  </section>
-  </div>
+</div>
+<div className="iso-screen" role="figure">
+<video controls playsInline muted preload="none" crossOrigin="anonymous" poster="/assets/kite/kite.png" aria-label="从本地 Logo 到 Studio 精修和离线导出">
+<source src="/assets/kite/walkthrough.mp4" type="video/mp4" />
+<track kind="captions" src="https://cdn.jsdelivr.net/gh/NexusFox88/iso-topology@d65df9ace472c1b95f7f6e3f1aaaacb332046773/docs/assets/kite/zh.vtt" srcLang="zh" label="中文" />
+<track kind="captions" src="https://cdn.jsdelivr.net/gh/NexusFox88/iso-topology@d65df9ace472c1b95f7f6e3f1aaaacb332046773/docs/assets/kite/en.vtt" srcLang="en" label="English" />
+</video>
+<div className="iso-film-caption"><a href="/zh/examples/custom-logos">跟着教程画一遍 ↗</a><a href="/assets/kite/kite.isotopo.json" download="kite.isotopo.json">下载可编辑项目 ↓</a></div>
+</div>
+</section>
   <section id="architecture-collection" className="iso-collection" aria-labelledby="iso-collection-title">
-    <div className="iso-dev-section-head"><div><h2 id="iso-collection-title">精选作品</h2><p>每张图都附有可编辑的项目文件。</p></div><a href="/gallery">浏览全部案例 →</a></div>
+    <h2 id="iso-collection-title">选一个项目开始</h2>
     <div className="iso-collection-grid">
       <div className="iso-work" data-work="clickhouse">
         <a className="iso-work-art" href="/assets/plates/clickhouse.svg" style={{ background: "#131313" }} aria-label="放大 ClickHouse"><img src="/assets/plates/clickhouse.svg" alt="ClickHouse 数据写入与查询路径" width="2778" height="1874" loading="lazy" /></a>
-        <div className="iso-work-copy"><h3><a href="/assets/plates/clickhouse.svg">ClickHouse ↗</a></h3><p>流式摄入与分析</p><div className="iso-work-actions"><a href="/assets/plates/clickhouse.isotopo.json" download="clickhouse.isotopo.json">下载项目 ↓</a></div></div>
+        <div className="iso-work-copy"><h3><a href="/assets/plates/clickhouse.svg">ClickHouse ↗</a></h3><p>追踪事件从写入到查询的路径。</p><div className="iso-work-actions"><a href="/assets/plates/clickhouse.isotopo.json" download="clickhouse.isotopo.json">下载项目 ↓</a></div></div>
       </div>
       <div className="iso-work" data-work="duckdb">
         <a className="iso-work-art" href="/assets/plates/duckdb.svg" style={{ background: "#fafafa" }} aria-label="放大 DuckDB"><img src="/assets/plates/duckdb.svg" alt="用 DuckDB 查询多个数据源。" width="3565" height="2014" loading="lazy" /></a>
-        <div className="iso-work-copy"><h3><a href="/assets/plates/duckdb.svg">DuckDB <span aria-hidden="true">↗</span></a></h3><p>用 DuckDB 查询多个数据源。</p><div className="iso-work-actions"><a href="/assets/plates/duckdb.isotopo.json" download="duckdb.isotopo.json">下载项目 ↓</a></div></div>
+        <div className="iso-work-copy"><h3><a href="/assets/plates/duckdb.svg">DuckDB <span aria-hidden="true">↗</span></a></h3><p>看 DuckDB 如何查询多个数据源。</p><div className="iso-work-actions"><a href="/assets/plates/duckdb.isotopo.json" download="duckdb.isotopo.json">下载项目 ↓</a></div></div>
       </div>
       <div className="iso-work" data-work="azure-jobs">
         <a className="iso-work-art" href="/assets/plates/azure-jobs.svg" style={{ background: "#081528" }} aria-label="放大 Azure"><img src="/assets/plates/azure-jobs.svg" alt="Azure Functions 与存储队列" width="1392" height="1227" loading="lazy" /></a>
-        <div className="iso-work-copy"><h3><a href="/assets/plates/azure-jobs.svg">Azure <span aria-hidden="true">↗</span></a></h3><p>Azure Functions 与存储队列</p><div className="iso-work-actions"><a href="/assets/plates/azure-jobs.isotopo.json" download="azure-jobs.isotopo.json">下载项目 ↓</a></div></div>
+        <div className="iso-work-copy"><h3><a href="/assets/plates/azure-jobs.svg">Azure <span aria-hidden="true">↗</span></a></h3><p>看哪些函数负责处理后台任务。</p><div className="iso-work-actions"><a href="/assets/plates/azure-jobs.isotopo.json" download="azure-jobs.isotopo.json">下载项目 ↓</a></div></div>
       </div>
       <div className="iso-work" data-work="databricks">
         <a className="iso-work-art" href="/assets/plates/databricks.svg" style={{ background: "#0b2026" }} aria-label="放大 Databricks"><img src="/assets/plates/databricks.svg" alt="从 Delta 表到模型服务" width="2159" height="1494" loading="lazy" /></a>
-        <div className="iso-work-copy"><h3><a href="/assets/plates/databricks.svg">Databricks <span aria-hidden="true">↗</span></a></h3><p>从 Delta 表到模型服务</p><div className="iso-work-actions"><a href="/assets/plates/databricks.isotopo.json" download="databricks.isotopo.json">下载项目 ↓</a></div></div>
+        <div className="iso-work-copy"><h3><a href="/assets/plates/databricks.svg">Databricks <span aria-hidden="true">↗</span></a></h3><p>看 Delta 表如何支撑模型服务。</p><div className="iso-work-actions"><a href="/assets/plates/databricks.isotopo.json" download="databricks.isotopo.json">下载项目 ↓</a></div></div>
       </div>
       <div className="iso-work" data-work="langchain">
         <a className="iso-work-art" href="/assets/plates/langchain.svg" style={{ background: "#040a14" }} aria-label="放大 LangChain"><img src="/assets/plates/langchain.svg" alt="带有记忆、检索和工具调用的 Agent" width="3767" height="1933" loading="lazy" /></a>
-        <div className="iso-work-copy"><h3><a href="/assets/plates/langchain.svg">LangChain <span aria-hidden="true">↗</span></a></h3><p>带有记忆、检索和工具调用的 Agent</p><div className="iso-work-actions"><a href="/assets/plates/langchain.isotopo.json" download="langchain.isotopo.json">下载项目 ↓</a></div></div>
-      </div>
-      <div className="iso-work" data-work="aws-dual-az">
-        <a className="iso-work-art" href="/assets/plates/aws-dual-az.svg" style={{ background: "#f8f8f7" }} aria-label="放大 AWS"><img src="/assets/plates/aws-dual-az.svg" alt="跨两个可用区的 Web 应用" width="1890" height="1237" loading="lazy" /></a>
-        <div className="iso-work-copy"><h3><a href="/assets/plates/aws-dual-az.svg">AWS <span aria-hidden="true">↗</span></a></h3><p>跨两个可用区的 Web 应用</p><div className="iso-work-actions"><a href="/assets/plates/aws-dual-az.isotopo.json" download="aws-dual-az.isotopo.json">下载项目 ↓</a></div></div>
+        <div className="iso-work-copy"><h3><a href="/assets/plates/langchain.svg">LangChain <span aria-hidden="true">↗</span></a></h3><p>追踪 Agent 如何调用工具和读取记忆。</p><div className="iso-work-actions"><a href="/assets/plates/langchain.isotopo.json" download="langchain.isotopo.json">下载项目 ↓</a></div></div>
       </div>
       <div className="iso-work" data-work="snowflake">
         <a className="iso-work-art" href="/assets/plates/snowflake.svg" style={{ background: "#f2faff" }} aria-label="放大 Snowflake"><img src="/assets/plates/snowflake.svg" alt="BI 工具和 Agent 访问授权视图。" width="1886" height="1236" loading="lazy" /></a>
-        <div className="iso-work-copy"><h3><a href="/assets/plates/snowflake.svg">Snowflake <span aria-hidden="true">↗</span></a></h3><p>BI 工具和 Agent 访问授权视图。</p><div className="iso-work-actions"><a href="/assets/plates/snowflake.isotopo.json" download="snowflake.isotopo.json">下载项目 ↓</a></div></div>
+        <div className="iso-work-copy"><h3><a href="/assets/plates/snowflake.svg">Snowflake <span aria-hidden="true">↗</span></a></h3><p>看哪些应用可以查询共享视图。</p><div className="iso-work-actions"><a href="/assets/plates/snowflake.isotopo.json" download="snowflake.isotopo.json">下载项目 ↓</a></div></div>
       </div>
       <div className="iso-work" data-work="gcp-sensors">
         <a className="iso-work-art" href="/assets/plates/gcp-sensors.svg" style={{ background: "#ffffff" }} aria-label="放大 Google Cloud"><img src="/assets/plates/gcp-sensors.svg" alt="从传感器到 BigQuery" width="2355" height="1641" loading="lazy" /></a>
-        <div className="iso-work-copy"><h3><a href="/assets/plates/gcp-sensors.svg">Google Cloud <span aria-hidden="true">↗</span></a></h3><p>从传感器到 BigQuery</p><div className="iso-work-actions"><a href="/assets/plates/gcp-sensors.isotopo.json" download="gcp-sensors.isotopo.json">下载项目 ↓</a></div></div>
+        <div className="iso-work-copy"><h3><a href="/assets/plates/gcp-sensors.svg">Google Cloud <span aria-hidden="true">↗</span></a></h3><p>追踪传感器数据如何进入 BigQuery。</p><div className="iso-work-actions"><a href="/assets/plates/gcp-sensors.isotopo.json" download="gcp-sensors.isotopo.json">下载项目 ↓</a></div></div>
       </div>
       <div className="iso-work" data-work="kubernetes-request">
         <a className="iso-work-art" href="/assets/plates/kubernetes-request.svg" style={{ background: "#f7fbff" }} aria-label="放大 Kubernetes"><img src="/assets/plates/kubernetes-request.svg" alt="跟踪经 Service 转发给 Pod 的请求。" width="1401" height="935" loading="lazy" /></a>
-        <div className="iso-work-copy"><h3><a href="/assets/plates/kubernetes-request.svg">Kubernetes <span aria-hidden="true">↗</span></a></h3><p>跟踪经 Service 转发给 Pod 的请求。</p><div className="iso-work-actions"><a href="/assets/plates/kubernetes-request.isotopo.json" download="kubernetes-request.isotopo.json">下载项目 ↓</a></div></div>
+        <div className="iso-work-copy"><h3><a href="/assets/plates/kubernetes-request.svg">Kubernetes <span aria-hidden="true">↗</span></a></h3><p>追踪请求从 Service 到 Pod 的路径。</p><div className="iso-work-actions"><a href="/assets/plates/kubernetes-request.isotopo.json" download="kubernetes-request.isotopo.json">下载项目 ↓</a></div></div>
       </div>
       <div className="iso-work" data-work="rag">
         <a className="iso-work-art" href="/assets/plates/rag.svg" style={{ background: "#0b1325" }} aria-label="放大 Retrieval augmented generation"><img src="/assets/plates/rag.svg" alt="让文档处理与检索共享索引。" width="2529" height="1125" loading="lazy" /></a>
@@ -16890,10 +16920,6 @@ Source: https://iso-topology.beauty/zh
       <div className="iso-work" data-work="data-pipeline">
         <a className="iso-work-art" href="/assets/plates/data-pipeline.svg" style={{ background: "#192420" }} aria-label="放大 Data Pipeline"><img src="/assets/plates/data-pipeline.svg" alt="将异常订单从报表数据中分流。" width="2776" height="1350" loading="lazy" /></a>
         <div className="iso-work-copy"><h3><a href="/assets/plates/data-pipeline.svg">Data Pipeline <span aria-hidden="true">↗</span></a></h3><p>将异常订单从报表数据中分流。</p><div className="iso-work-actions"><a href="/assets/plates/data-pipeline.isotopo.json" download="data-pipeline.isotopo.json">下载项目 ↓</a></div></div>
-      </div>
-      <div className="iso-work" data-work="report-generation">
-        <a className="iso-work-art" href="/assets/plates/report-generation.svg" style={{ background: "#fff5dc" }} aria-label="放大 Background jobs"><img src="/assets/plates/report-generation.svg" alt="先保存 PDF，再更新任务状态。" width="1857" height="1220" loading="lazy" /></a>
-        <div className="iso-work-copy"><h3><a href="/assets/plates/report-generation.svg">Background jobs <span aria-hidden="true">↗</span></a></h3><p>先保存 PDF，再更新任务状态。</p><div className="iso-work-actions"><a href="/assets/plates/report-generation.isotopo.json" download="report-generation.isotopo.json">下载项目 ↓</a></div></div>
       </div>
       <div className="iso-work" data-work="star-schema">
         <a className="iso-work-art" href="/assets/plates/star-schema.svg" style={{ background: "#fff9ea" }} aria-label="放大 Star Schema"><img src="/assets/plates/star-schema.svg" alt="将销售事实表关联到四张维表。" width="1697" height="1085" loading="lazy" /></a>
@@ -16922,18 +16948,19 @@ Source: https://iso-topology.beauty/zh
     </div>
   </section>
   <section id="start-with-your-agent" className="iso-section iso-start" aria-labelledby="iso-start-title">
-    <div className="iso-start-copy"><h2 id="iso-start-title">画一张自己的图。</h2><p>在编程 Agent 里打开项目目录，允许它运行命令并保存文件。</p><div className="iso-start-links"><a href="/zh/agent/skill">Skill 安装命令与使用方法 →</a><a href="/zh/quickstart#first-time-install-iso-topology">手动安装与接入 →</a><a href="/zh/quickstart">完整快速开始 →</a><a href="/agent/workflow">Agent 如何检查和修复架构图（英文）→</a><a href="/articles/mermaid-to-isometric-architecture-diagrams">与 Mermaid 对比 →</a></div></div>
+    <div className="iso-start-copy"><h2 id="iso-start-title">按场景上手</h2><p>在项目目录打开编程助手，粘贴这段提示词。</p><div className="iso-start-links"><a href="/zh/guides/claude-code-architecture-diagram">从代码画架构图 ↗</a><a href="/zh/guides/cloud-services">绘制云部署图 ↗</a><a href="/zh/guides/current-and-target-architecture">对比迁移前后 ↗</a></div></div>
     <div className="iso-start-prompt">
 
 <div className="iso-home-prompt-source">
 
 ```text wrap
-请为当前客户端安装 draw-iso-diagram Skill，使用下方的完整目录。
-https://github.com/NexusFox88/iso-topology-skills/tree/main/skills/draw-iso-diagram
-如有需要，按 Skill 指引准备渲染器。
+如果还没装 isotopo，用 Node.js 20+ 运行
+npm install -g @nexusfox88/iso-topology@latest
+运行 isotopo doctor 检查环境。
 
-先问我想画什么系统，再帮我生成 2.5D 架构图。
-检查并展示结果，把 SVG 和可编辑项目保存在当前文件夹。
+先问我想画什么系统。把架构写入 system.d2，运行下面的命令生成 2.5D 架构图。
+isotopo design system.d2 diagram
+检查连线和标签，展示 SVG，给我可编辑项目的本地链接。
 ```
 
 </div>
@@ -16941,7 +16968,7 @@ https://github.com/NexusFox88/iso-topology-skills/tree/main/skills/draw-iso-diag
       <p className="iso-proof">Agent 会把图片与可编辑项目保存在你的本地文件夹中。</p>
     </div>
   </section>
-  <div className="iso-home-footer" role="contentinfo"><p>iso-topology <span>Apache-2.0</span></p><nav aria-label="产品资源"><a href="/zh/agent/skill">绘图 Skill</a><a href="/zh/concepts/what-is-iso-topology">iso-topology 是什么？</a><a href="/zh/guides/agent-isometric-cloud-architecture">绘制 AWS 架构图</a><a href="/zh/quickstart#first-time-install-iso-topology">手动安装</a><a href="/getting-started/05-publishing#keep-a-readme-diagram-current-with-ci">随代码持续出图</a><a href="/zh/guides/open-source-architecture-diagram-tools">工具选型</a><a href="/zh/guides/architecture-diagrams-from-code">从代码到架构图</a><a href="/zh/guides/local-rendering-and-data">本地渲染与数据</a><a href="https://github.com/NexusFox88/iso-topology">GitHub ↗</a></nav><p className="iso-limits"><a href="/concepts/features-and-limits">功能与边界 →</a></p></div>
+  <div className="iso-home-footer" role="contentinfo"><p>iso-topology <span>开源 · Apache-2.0</span></p><nav aria-label="产品资源"><a href="/zh/agent/skill">绘图 Skill</a><a href="/zh/concepts/what-is-iso-topology">iso-topology 是什么？</a><a href="/zh/guides/agent-isometric-cloud-architecture">绘制 AWS 架构图</a><a href="/zh/quickstart#first-time-install-iso-topology">手动安装</a><a href="/getting-started/05-publishing#keep-a-readme-diagram-current-with-ci">随代码持续出图</a><a href="/zh/guides/open-source-architecture-diagram-tools">工具选型</a><a href="/zh/guides/architecture-diagrams-from-code">从代码到架构图</a><a href="/zh/guides/local-rendering-and-data">本地渲染与数据</a><a href="https://github.com/NexusFox88/iso-topology">GitHub ↗</a></nav><p className="iso-limits"><a href="/concepts/features-and-limits">功能与边界 →</a></p></div>
 </div>
 
 <link rel="alternate" hrefLang="en" href="https://iso-topology.beauty/" />
@@ -16956,7 +16983,28 @@ Source: https://iso-topology.beauty/zh/quickstart
 
 在项目目录里打开 Agent，确保它可以运行命令和写入文件。
 
-[直接出图](#让-agent-安装并出图) · [手动安装](#first-time-install-iso-topology) · [从现有代码绘图](/zh/guides/claude-code-architecture-diagram)
+[可选的绘图 Skill](#安装绘图-skill) · [手动安装](#first-time-install-iso-topology) · [从现有代码绘图](/zh/guides/claude-code-architecture-diagram)
+
+<span id="2-说出你想看的图" style={{ display: "block", scrollMarginTop: "152px" }} />
+
+## 让 Agent 安装并出图
+
+把下面这段发到 **Agent 的聊天框**：
+
+```text
+如果还没装 isotopo，用 Node.js 20+ 运行
+npm install -g @nexusfox88/iso-topology@latest
+运行 isotopo doctor 检查环境。
+
+帮我画一张知识库问答系统的 2.5D 架构图。文档先分块、建立索引。
+用户提问后，系统检索相关段落，生成带引用的回答。
+把架构写成 system.d2，运行 isotopo design system.d2 diagram
+检查连线和标签，展示 SVG，给我本地可编辑项目的链接。
+```
+
+在项目目录的 `diagram/` 下打开 `topology.svg` 看图。用 `isotopo studio diagram/project.isotopo.json` 打开可编辑项目，或[继续对话修改](#继续对话修改)。
+
+没有 Node.js 20+ 或 npm？先用[系统安装器](#first-time-install-iso-topology)安装，再发上面的绘图请求。
 
 ## 安装绘图 Skill
 
@@ -16985,28 +17033,6 @@ npx --yes skills@latest add NexusFox88/iso-topology-skills --skill draw-iso-diag
 ```
 
 Skill 安装的是绘图工作流；首次绘图时 Agent 会复用或安装本地渲染器。无需另行配置 MCP。完成后[继续修改同一张图](#继续对话修改)，或查看[完整 Skill 指引](/zh/agent/skill)。
-
-没有 npm？使用下面的提示词安装路径，Agent 可以选择不依赖 Node 的原生安装器。
-
-<span id="2-说出你想看的图" style={{ display: "block", scrollMarginTop: "152px" }} />
-
-## 让 Agent 安装并出图
-
-把下面这段发到 **Agent 的聊天框**：
-
-```text
-请在这台电脑上安装 iso-topology，并用它帮我画一张知识库问答架构图：
-文档导入、分块、向量索引；用户提问后检索相关内容，生成带引用的回答。
-官方安装说明：https://iso-topology.beauty/getting-started/01-install
-请你完成安装检查、绘图和检查结果，把图片与可编辑项目保存在当前文件夹，
-给我能直接打开的图片链接。不要只返回安装说明或源码。
-```
-
-按客户端提示允许所需的本地操作。Agent 负责图源和渲染，第一张图可以直接调用命令行工具完成，无需先配置 MCP，也无需你手写 YAML。
-
-**完成后应看到图片或可打开的 SVG 链接，以及可编辑项目。** 客户端不能预览 SVG 时，用浏览器打开该文件。例子中的模型、索引等只是画图对象，不需要部署这些服务。
-
-已经看到图？[继续对话修改](#继续对话修改)。
 
 <span id="first-time-install-iso-topology" style={{ display: "block", scrollMarginTop: "152px" }} />
 
@@ -17064,6 +17090,11 @@ isotopo setup claude-code
   <Tab title="Cursor">
 ```bash
 isotopo setup cursor
+```
+  </Tab>
+  <Tab title="Antigravity CLI">
+```bash
+isotopo setup antigravity
 ```
   </Tab>
   <Tab title="Gemini CLI">

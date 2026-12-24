@@ -5,6 +5,7 @@
   const selected = () => hero.querySelector('.iso-carousel-picker [aria-pressed="true"]');
   const layers = () => [...hero.querySelectorAll('.iso-system-art > svg')];
   const first = selected();
+  const shifting = () => selected().getAnimations().some(a => a.id === 'logo-shift');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
   const check = (ok, message) => { if (!ok) throw new Error(message); };
@@ -21,12 +22,14 @@
     const initial = layers()[0];
     hero.querySelector('.iso-carousel-controls button:last-child').click();
     await waitFor(() => layers()[0] !== initial, 'Manual next failed');
+    check(!shifting(), 'Logo motion with reduced motion');
     check(layers().length === 1 && !layers()[0].getAnimations().length, 'Unexpected crossfade with reduced motion');
     return;
   }
   await waitFor(() => layers().length === 2, 'No automatic crossfade');
   const [incoming, outgoing] = layers();
   check(first !== selected(), 'No automatic advance');
+  check(shifting(), 'Wordmarks did not move with the automatic transition');
   const ids = [...hero.querySelectorAll('.iso-system-art > svg [id]')].map(node => node.id);
   check(ids.length === new Set(ids).size, 'SVG paint servers collide during fade');
   check(getComputedStyle(outgoing).pointerEvents === 'none', 'Old drawing intercepts clicks');

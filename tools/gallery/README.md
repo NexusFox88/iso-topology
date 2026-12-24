@@ -32,7 +32,7 @@ a concrete change, and request source plus layout-state project persistence.
 slide images and destinations from the static collection in each language. Keep
 those sources useful without JavaScript. Set both localized image dimensions
 from the rendered SVG and keep the canvas color inside the artwork. The surrounding page
-keeps the same light or dark theme across all ten selections.
+keeps the same light or dark theme across all nine selections.
 
 The gallery lists the portable projects from `tools/gallery/plates.json`.
 The files under `docs/assets/plates/` use the native `.isotopo.json` extension.
@@ -84,7 +84,7 @@ headline and all player controls. Run the browser check at 1440×900, 1366×768,
 1280×720, 1024×768, 768×1024, 390×844, 375×667, 320×568 and 844×390 in both
 languages. Start at scroll position zero; do not use tall screenshots or scroll
 the player into view to pass. Check image bounds after font loading and resize.
-Named slide selectors leave room for the artwork. Open the SVG to inspect
+The centered logo identifies the drawing. Open the SVG to inspect
 small labels. The desktop preview disclosure shows the entire installation
 request without changing what gets copied.
 
@@ -96,9 +96,14 @@ editable project. Case-specific requests belong in the template guide.
 
 Keep the install prompt with the introduction on both desktop and mobile.
 Switching diagrams must preserve the request, copy feedback and clipboard fallback.
-The first example switches between the direct and queued projects. Check the
-download and full-size SVG after both edits. The diagram name opens a picker.
-Watch an edit starts the saved revision replay above the source inspector.
+Check the download and full-size SVG for all nine projects. The logo strip switches examples directly.
+Check that the current logo stays centered on narrow screens and arrow keys
+move focus along with selection. Swipe the logos in either direction and
+verify that the last example wraps to the first without moving the page.
+Evaluate `tools/home-workflow/check_film.js` on a fresh homepage to test the
+34-second recording. Seek to Studio and offline export
+using the chapter links. Check the saved revision replay separately on
+`/articles/edit-architecture-diagrams-with-ai` using `tools/home-workflow/check_browser.js`.
 
 Homepage content shares the navigation width and gutters, including tablet and
 wide desktop layouts. Actions use square corners. Browser acceptance compares

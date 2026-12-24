@@ -12,6 +12,51 @@ description: "从保存的项目出发，在 API 与 Worker 之间加入队列�
 
 [English](/articles/edit-architecture-diagrams-with-ai)
 
+  <div className="iso-workbench not-prose" id="diagram-workflow" lang="zh">
+    <div className="iso-workbench-heading"><h2>在 API 和 Worker 之间插入任务队列。</h2><p>原有的五个节点都留在原位。</p></div>
+  <section className="iso-workflow-section iso-edit-demo" data-workflow-panel="edit" id="iso-edit-panel" aria-labelledby="iso-edit-title">
+    <div className="iso-feature-heading">
+      <h3 id="iso-edit-title">Agent 修改回放，基于保存的项目文件</h3>
+    </div>
+    <div className="iso-revision-pair">
+      <div className="iso-revision-diff"><div className="iso-file-heading"><span>architecture.yaml</span><a href="https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/articles/queue-edit/change.diff">完整 diff ↗</a></div><pre><code><span className="iso-diff-remove">− API → Worker</span><span className="iso-diff-add">+ API → Queue</span><span className="iso-diff-add">+ Queue → Worker</span></code></pre><p>点击任意一行，查看对应的改动。</p></div>
+      <div className="iso-revision-preview"><div className="iso-revision-toolbar"><div><button type="button" data-revision="before">看原图</button><button type="button" data-revision="after">看结果</button><span className="iso-editing-now">修改中…</span></div><a data-revision-project="true" href="https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/articles/queue-edit/after.isotopo.json">下载此版本 ↓</a></div><img src="/assets/articles/queue-edit/after.svg" alt="修改后：API → Queue → Worker。" width="1266" height="775" loading="lazy" /></div>
+    </div>
+    <div className="iso-verification" aria-label="实际修改检查结果"><div><strong>5 / 5</strong><span>原有节点位置保留</span></div><div><strong>0</strong><span>检测到的连线交叉</span></div><div><strong>SVG</strong><span>重新打开后，导出结果一致</span></div></div>
+    <div className="iso-review-warning"><strong className="iso-warning-label">1 条路由警告需要人工复核</strong><div id="routing-note"><p><code>iso-route-clearance-unresolved</code> — 报告提示“non-convex opaque body coverage”。请在实际图中复核非凸形状附近的连线覆盖范围。</p><a href="https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/articles/queue-edit/report.json">查看渲染报告 ↗</a><a href="https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/articles/queue-edit/verification.json">查看修改检查记录 ↗</a></div></div>
+  </section>
+  <section className="iso-workflow-section iso-source-demo" data-workflow-panel="source" id="iso-source-panel" aria-labelledby="iso-source-title">
+    <div className="iso-feature-heading">
+      <h3 id="iso-source-title">查看节点的 YAML。</h3>
+      <a href="/zh/guides/architecture-diagrams-from-code">源文件用法 ↗</a>
+    </div>
+    <div className="iso-source-pair">
+      <div className="iso-source-editor">
+        <div className="iso-file-heading"><span>architecture.yaml</span><span>YAML</span></div>
+        <div className="iso-source-picker"><label>节点 <select><option value="api">API</option><option value="queue" selected>Queue</option><option value="worker">Worker</option></select></label></div>
+        <pre className="iso-source-excerpt"><code>- id: queue<br />  label: Queue<br />  shape: rectangle<br />  icon: iso://glyph/queue/DCEBF2<br />  geom:<br />    w: 120<br />    d: 100<br />    h: 25</code></pre>
+        <p className="iso-source-note">在图里选择 API、Queue 或 Worker。</p>
+        <div className="iso-feature-links"><a href="https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/articles/queue-edit/after.yaml">完整源文件 ↓</a><a href="https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/articles/queue-edit/after.isotopo.json">可编辑项目 ↓</a></div>
+      </div>
+      <div className="iso-source-canvas" aria-label="与源文件对应的架构图预览"><img src="/assets/articles/queue-edit/after.svg" alt="API 通过 Queue 向 Worker 分发任务，并连接 Redis 和 Postgres。" width="1266" height="775" loading="lazy" /></div>
+    </div>
+  </section>
+  <section className="iso-workflow-section iso-studio-demo" data-workflow-panel="studio" id="iso-studio-panel" aria-labelledby="iso-studio-title">
+    <div className="iso-feature-heading">
+      <h3 id="iso-studio-title">在 Studio 里移动队列，改个名字。</h3>
+      <a href="/zh/guides/studio">Studio 用法 ↗</a>
+    </div>
+    <div className="iso-studio-recording" role="figure">
+<video controls playsInline crossOrigin="anonymous" preload="none" poster="/assets/home-workflow/studio-poster.png" aria-label="Studio 操作：移动 Queue 节点并改名为 Job queue">
+<source src="/assets/home-workflow/studio-edit.mp4" type="video/mp4" />
+<track kind="captions" src="https://cdn.jsdelivr.net/gh/NexusFox88/iso-topology@36005f8d850c0dfc6dbb17c6b5858fba58849672/docs/assets/home-workflow/studio-en.vtt" srcLang="en" label="English" />
+<track kind="captions" src="https://cdn.jsdelivr.net/gh/NexusFox88/iso-topology@36005f8d850c0dfc6dbb17c6b5858fba58849672/docs/assets/home-workflow/studio-zh.vtt" srcLang="zh" label="中文" />
+</video>
+<div className="iso-studio-caption"><span>Studio 实录</span><a href="https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/home-workflow/studio-project.isotopo.json">下载调整后的项目 ↓</a></div>
+</div>
+  </section>
+  </div>
+
 ## 只把 Worker 挪一格，检查能发现吗？
 
 [下载队列练习包 v3](https://raw.githubusercontent.com/NexusFox88/iso-topology/02dc4601296b8049428890a9b03655372f4c6d80/docs/assets/labs/queue-v3.zip)。解压后在这个目录打开终端。需要 Python 3.10 或更高版本和[本地 CLI](/zh/getting-started/01-install)。不用克隆仓库。

@@ -109,12 +109,6 @@
       draw();
       if (playing && visible && !document.hidden) frame = requestAnimationFrame(tick);
     }
-    on(edit, 'play-revision', () => {
-      if (motion.matches) return;
-      time = 0;
-      playing = true;
-      sync();
-    });
     const observer = new IntersectionObserver(entries => {
       visible = entries[0].intersectionRatio >= .45;
       sync();
@@ -143,8 +137,7 @@
   function mount(home) {
     const source = home.querySelector('.iso-source-demo');
     const revision = home.querySelector('.iso-revision-preview');
-    const bench = home.querySelector('.iso-workbench');
-    if (!source || !revision || !bench || !window.isoWorkflowEvidence || !home.querySelector('.iso-studio-recording video') || mounted.has(home)) return;
+    if (!source || !revision || !window.isoWorkflowEvidence || !home.querySelector('.iso-studio-recording video') || mounted.has(home)) return;
     const evidence = window.isoWorkflowEvidence;
     const checks = evidence.checks;
     const urls = [];
@@ -152,16 +145,6 @@
     const on = (el, name, fn, options = {}) => el.addEventListener(name, fn, {...options, signal: abort.signal});
     const zh = home.lang === 'zh';
     const video = home.querySelector('.iso-studio-recording video');
-    on(home,'click', event => {
-      const link = event.target.closest('[data-workflow-link="edit"]');
-      if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      event.stopPropagation();
-      revision.closest('.iso-edit-demo').dispatchEvent(new Event('play-revision'));
-      bench.scrollIntoView({block:'start',behavior:'instant'});
-      bench.tabIndex = -1;
-      bench.focus({preventScroll:true});
-    }, {capture:true});
     const screen = new IntersectionObserver(entries => {
       if (!entries[0].isIntersecting) video.pause();
     });
@@ -279,7 +262,7 @@
   }
   function scan() {
     for (const [home, cleanup] of mounted) if (!home.isConnected) { cleanup(); mounted.delete(home); }
-    document.querySelectorAll('.iso-home').forEach(mount);
+    document.querySelectorAll('.iso-workbench').forEach(mount);
   }
   let queued = false;
   new MutationObserver(() => {

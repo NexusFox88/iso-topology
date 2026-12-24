@@ -27,17 +27,22 @@
     const art = hero.querySelector('.iso-system-art');
     const image = art.querySelector('img');
     const title = hero.querySelector('.iso-system-bar strong');
+    const caption = hero.querySelector('.iso-plate-caption');
     const edit = hero.querySelector('.iso-carousel-edit');
-    const order = ['databricks', 'duckdb', 'azure-jobs', 'clickhouse', 'langchain', 'aws-dual-az', 'snowflake', 'gcp-sensors', 'kubernetes-request'];
-    const works = order.map(id => home.querySelector(`[data-work="${id}"]`));
+    const vendors = [
+      ['azure-jobs', 'azure'], ['gcp-sensors', 'googlecloud'],
+      ['kubernetes-request', 'kubernetes'], ['databricks', 'databricks'], ['clickhouse', 'clickhouse'],
+      ['duckdb', 'duckdb'], ['snowflake', 'snowflake'], ['langchain', 'langchain']
+    ];
+    const works = vendors.map(([id]) => home.querySelector(`[data-work="${id}"]`));
     if (works.some(w => !w)) return;
-    function slide(name, anchor, project) {
+    function slide(name, anchor, project, description) {
       const img = anchor.querySelector('img');
-      return {title: name, src: img.src, width: Number(img.getAttribute('width')), height: Number(img.getAttribute('height')),
+      return {title: name, description, src: img.src, width: Number(img.getAttribute('width')), height: Number(img.getAttribute('height')),
         alt: img.alt, href: anchor.getAttribute('href'), project: project.getAttribute('href'), color: anchor.style.background};
     }
-    const slides = [slide(title.textContent, art, edit), ...works.map(w =>
-      slide(w.querySelector('h3 a').textContent.replace('↗', '').trim(), w.querySelector('.iso-work-art'), w.querySelector('a[download]')))];
+    const slides = [slide(title.textContent, art, edit, caption.textContent), ...works.map(w =>
+      slide(w.querySelector('h3 a').textContent.replace('↗', '').trim(), w.querySelector('.iso-work-art'), w.querySelector('a[download]'), w.querySelector('p').textContent))];
     const abort = new AbortController();
     const on = (node, event, callback, options = {}) => node.addEventListener(event, callback, {...options, signal: abort.signal});
     const element = (tag, className, text) => {
@@ -53,47 +58,61 @@
     const previous = button(zh ? '上一张作品' : 'Previous diagram', zh ? '上一张' : 'Previous');
     const next = button(zh ? '下一张作品' : 'Next diagram', zh ? '下一张' : 'Next');
     const play = button('', ''); play.className = 'iso-carousel-play';
-    const choose = button(zh ? '选择作品' : 'Choose diagram', '');
-    choose.className = 'iso-browse';
-    choose.setAttribute('aria-expanded', 'false');
-    title.replaceWith(choose);
-    choose.append(element('span','',zh ? '示例' : 'Example'), title);
-    controls.append(previous, play, next);
-    hero.querySelector('.iso-system-bar').append(controls);
+    const bar = hero.querySelector('.iso-system-bar');
+    edit.textContent = zh ? '下载项目' : 'Download project';
     const picker = element('div', 'iso-carousel-picker');
-    picker.setAttribute('role', 'group'); picker.setAttribute('aria-label', zh ? '选择作品' : 'Choose a diagram');
-    const thumbs = slides.map((slide, i) => {
+    picker.setAttribute('role', 'group');
+    picker.setAttribute('aria-label', zh ? '选择架构图' : 'Choose a diagram');
+    const marks = slides.map((slide, i) => {
+      const key = i ? vendors[i-1][1] : 'aws';
       const b = button((zh ? '查看：' : 'Show: ') + slide.title, '');
-      const mini = element('img', '');
-      mini.alt = '';
-      mini.src = slide.src.replace(/\.svg$/, '.thumb.png');
-      mini.style.background = slide.color;
-      b.append(mini, element('span', '', slide.title));
-      on(b, 'click', () => select(i, true)); picker.append(b); return b;
+      b.title = slide.title;
+      b.dataset.mark = key;
+      const imageMark = ['aws', 'azure', 'googlecloud'].includes(key);
+      const logo = element(imageMark ? 'img' : 'i', 'iso-mark');
+      if (imageMark) {
+        logo.alt = '';
+        logo.src = '/assets/vendors/' + key + '-color.svg';
+      } else {
+        logo.style.setProperty('--logo', 'url("/assets/icons/si-' + key + '.svg")');
+      }
+      b.append(logo, element('span', '', slide.title));
+      on(b, 'click', () => select(i, true));
+      picker.append(b);
+      return b;
     });
-    picker.hidden = true;
+    title.replaceWith(picker);
+    previous.title = previous.textContent;
+    next.title = next.textContent;
+    controls.append(previous, play, next);
     const gallery = home.querySelector('.iso-view-all');
-    const all = element('a', 'iso-gallery-link', zh ? '打开完整作品库 ↗' : 'Browse all examples ↗');
+    const all = element('a', 'iso-gallery-link');
     all.href = gallery.href;
-    picker.append(all);
-    hero.append(picker);
-    function browse(open) {
-      picker.hidden = !open;
-      choose.setAttribute('aria-expanded', String(open));
-      if (open) { auto = false; schedule(); thumbs[current].focus({preventScroll: true}); }
+    all.title = zh ? '浏览全部作品' : 'Browse all diagrams';
+    all.setAttribute('aria-label', all.title);
+    bar.prepend(controls);
+    bar.append(all);
+    // Keep one accessible button per example. Move a mark by one circuit
+    // while it is beyond the faded edges, so the last slide loops to the first.
+    function alignLogos(previousIndex = current) {
+      const gap = parseFloat(getComputedStyle(picker).columnGap);
+      let length = 0;
+      const centers = marks.map(mark => {
+        const width = mark.offsetWidth;
+        length += width + gap;
+        return length - gap - width / 2;
+      });
+      const wrap = x => x - length * Math.round(x / length);
+      const shift = wrap(centers[current] - centers[previousIndex]);
+      marks.forEach((mark, i) => {
+        const x = wrap(centers[i] - centers[current]);
+        mark.style.left = `calc(50% + ${x}px)`;
+        mark.getAnimations().filter(a => a.id === 'logo-shift').forEach(a => a.cancel());
+        if (shift && !motion.matches) {
+          mark.animate({translate: [shift + 'px', '0px']}, {...fade, id:'logo-shift'});
+        }
+      });
     }
-    on(choose, 'click', () => browse(picker.hidden));
-    on(document, 'pointerdown', event => {
-      if (!picker.hidden && !picker.contains(event.target) && !choose.contains(event.target)) browse(false);
-    });
-    on(hero, 'keydown', event => {
-      if (event.key === 'Escape' && !picker.hidden) { browse(false); choose.focus(); }
-    });
-    const change = button('', '');
-    change.className = 'iso-change';
-    change.removeAttribute('aria-label');
-    change.hidden = true;
-    art.after(change);
     const status = element('span', 'iso-carousel-status');
     status.setAttribute('aria-live', 'polite'); status.setAttribute('aria-atomic', 'true'); hero.append(status);
     hero.classList.add('iso-carousel');
@@ -112,7 +131,8 @@
       clearTimeout(timer);
       const action = auto ? (zh ? '暂停' : 'Pause') : (zh ? '播放' : 'Play');
       if (play.textContent !== action) play.textContent = action;
-      art.classList.toggle('still', !canAdvance());
+      play.dataset.paused = String(!auto);
+      play.title = action;
       play.setAttribute('aria-label', auto ? (zh ? '暂停自动轮播' : 'Pause slideshow') : (zh ? '播放作品轮播' : 'Play slideshow'));
       if (!readyToPlay || !canAdvance()) return;
       // Load and parse just the next drawing during the current hold.
@@ -138,8 +158,7 @@
       }).catch(err => { originals.delete(path); throw err; }));
       return originals.get(path);
     }
-    const mobile = matchMedia('(max-width: 620px)');
-    let rendered, dispatch, queued = true, paintId = 0;
+    let rendered, paintId = 0;
     let outgoing;
     function finishFade() {
       outgoing?.remove();
@@ -166,68 +185,14 @@
         if (outgoing === old) outgoing = null;
       };
     }
-    function sizeDrawing() {
-      if (dispatch?.anchor && rendered?.isConnected) {
-        // The narrow view is the exact API → Queue → Worker path.
-        rendered.setAttribute('viewBox', mobile.matches ? '-18 146 902 894' : dispatch.full);
-        const anchor = dispatch.anchor.matrixTransform(rendered.getScreenCTM());
-        const origin = hero.getBoundingClientRect();
-        change.style.left = (anchor.x - origin.left) + 'px';
-        change.style.top = (anchor.y - origin.top) + 'px';
-      }
-    }
-    const resize = new ResizeObserver(sizeDrawing);
-    resize.observe(art);
-    on(mobile, 'change', sizeDrawing);
-    function version(keepQueue) {
-      queued = keepQueue;
-      const file = keepQueue ? 'dispatch' : 'direct';
-      art.href = '/assets/plates/' + file + '.svg';
-      edit.href = '/assets/plates/' + file + '.isotopo.json';
-      edit.download = file + '.isotopo.json';
-      rendered.classList.toggle('is-direct', !keepQueue);
-      change.textContent = keepQueue ? (zh ? '移除队列' : 'Remove queue') : (zh ? '插入队列' : 'Add a queue');
-      change.dataset.add = String(!keepQueue);
-      const desc = keepQueue ? (zh ? 'API → 队列 → Worker' : 'API → Queue → Worker') : 'API → Worker';
-      art.setAttribute('aria-label', (zh ? '打开大图：' : 'Open diagram: ') + desc);
-      status.textContent = desc;
-    }
-    on(change, 'click', () => { auto = false; schedule(); version(!queued); });
-    function prepareQueue(svg, before) {
-      const dx = Number(svg.dataset.sceneTx) - Number(before.dataset.sceneTx);
-      const dy = Number(svg.dataset.sceneTy) - Number(before.dataset.sceneTy);
-      const old = before.querySelector('[data-from="api"][data-to="worker"]');
-      const overlay = '[data-layer="connector-overlay"]';
-      const arrow = before.querySelector(overlay).children[Number(old.dataset.connector)];
-      for (const item of [old, arrow]) {
-        const copy = document.importNode(item, true);
-        copy.setAttribute('transform', 'translate(' + dx + ' ' + dy + ')');
-        copy.classList.add('direct-link');
-        svg.querySelector('[data-layer="'+item.parentNode.dataset.layer+'"]').append(copy);
-      }
-      for (const path of svg.querySelectorAll('[data-from]')) {
-        const marker = svg.querySelector(overlay).children[Number(path.dataset.connector)];
-        const via = path.dataset.from === 'queue' || path.dataset.to === 'queue';
-        if (!path.classList.contains('direct-link')) {
-          for (const el of [marker,path]) el.classList.add(via ? 'queue-link' : 'side-link');
-        }
-        // A travelling highlight follows the submitted path. Its solid base
-        // remains visible even when the scene is paused mid-frame.
-        const pulse = path.cloneNode();
-        pulse.removeAttribute('data-connector');
-        pulse.setAttribute('pathLength','100');
-        pulse.classList.add('iso-flow');
-        path.after(pulse);
-      }
-      dispatch = {full:svg.getAttribute('viewBox')};
-      svg.classList.add('dispatch-drawing');
-    }
+    const resize = new ResizeObserver(() => alignLogos());
+    resize.observe(picker);
+    marks.forEach(mark => resize.observe(mark));
     // Change title, project and full-size links together with the visible SVG.
     // A slow download must never offer a different file from the drawing.
     function showLinks(index) {
       const slide = slides[index];
-      title.textContent = slide.title;
-      choose.setAttribute('aria-label', slide.title + (zh ? '，选择作品' : ', choose diagram'));
+      caption.textContent = slide.description;
       edit.title = zh ? '下载可编辑项目' : 'Download editable project';
       edit.setAttribute('aria-label', edit.title + ' · ' + slide.title);
       image.width = slide.width;
@@ -243,7 +208,7 @@
       const id = ++paintId;
       const slide = slides[index];
       try {
-        const [original, before] = await Promise.all([artwork(slide.href), index ? null : artwork('/assets/plates/direct.svg')]);
+        const original = await artwork(slide.href);
         if (abort.signal.aborted || paintId !== id) return;
         const svg = document.importNode(original, true);
         // During the fade two SVGs may use the same local paint server names.
@@ -256,40 +221,29 @@
         }
         svg.setAttribute('aria-hidden','true');
         svg.querySelector('[data-layer="canvas-bg"]')?.remove();
-        dispatch = null;
-        if (!index) prepareQueue(svg, before);
         showLinks(index);
         svg.dataset.plate = art.dataset.work;
         replaceDrawing(svg);
         art.classList.add('on-paper');
-        change.hidden = !!index;
-        if (!index) {
-          const node = svg.querySelector('[data-part-id="queue"]');
-          const box = node.getBBox();
-          // Ignore the transient entrance animation when placing the control.
-          const relative = svg.getCTM().inverse().multiply(node.parentNode.getCTM())
-            .multiply(node.transform.baseVal.getItem(0).matrix);
-          dispatch.anchor = new DOMPoint(box.x + box.width/2, box.y + box.height).matrixTransform(relative);
-          sizeDrawing();
-          version(true);
-        }
       } catch {
         if (paintId === id) {
           showLinks(index);
           finishFade();
           rendered?.remove(); rendered = null;
           art.classList.remove('on-paper');
-          change.hidden = true;
         }
       }
     }
     function select(index, manual) {
+      const previousIndex = current;
       current = (index + slides.length) % slides.length;
       if (manual) auto = false;
-      if (!picker.hidden) { browse(false); choose.focus({preventScroll:true}); }
-      thumbs.forEach((b, i) => b.setAttribute('aria-pressed', String(i === current)));
+      marks.forEach((b, i) => {
+        b.setAttribute('aria-pressed', String(i === current));
+        b.tabIndex = i === current ? 0 : -1;
+      });
+      alignLogos(previousIndex);
       if (manual) status.textContent = slides[current].title;
-      change.hidden = true;
       draw(current).then(() => {
         // Give the initial drawing its full interval even on a cold connection.
         if (!readyToPlay && !abort.signal.aborted) {
@@ -301,7 +255,7 @@
     }
     on(previous, 'click', () => select(current - 1, true));
     on(next, 'click', () => select(current + 1, true));
-    on(play, 'click', () => { browse(false); hover = false; auto = !auto; schedule(); });
+    on(play, 'click', () => { hover = false; auto = !auto; schedule(); });
     // Only pause for an intentional visit. A pointer parked over the artwork
     // as the page loads should not silently disable the first rotation.
     on(hero, 'pointermove', event => {
@@ -321,44 +275,45 @@
       if (event.target !== play) { auto = false; schedule(); }
     });
     on(stage, 'keydown', event => {
-      if (!hero.contains(event.target) && !picker.contains(event.target)) return;
-      if (event.altKey || event.metaKey || event.ctrlKey) return;
-      if (!picker.hidden) {
-        const pos = thumbs.indexOf(event.target);
-        if (pos >= 0 && ['ArrowLeft','ArrowRight'].includes(event.key)) {
-          event.preventDefault();
-          thumbs[(pos + (event.key === 'ArrowLeft' ? -1 : 1) + slides.length) % slides.length].focus();
-        }
-        return;
-      }
+      if (!hero.contains(event.target) || event.altKey || event.metaKey || event.ctrlKey) return;
       const target = {ArrowLeft: current - 1, ArrowRight: current + 1, Home: 0, End: slides.length - 1}[event.key];
-      if (target !== undefined) { event.preventDefault(); select(target, true); }
+      if (target === undefined) return;
+      event.preventDefault();
+      select(target, true);
+      if (picker.contains(event.target)) marks[current].focus({preventScroll: true});
     });
     let touch, suppressClick = false;
-    on(art, 'pointerdown', event => {
+    on(picker, 'pointerdown', () => { auto = false; schedule(); });
+    on(hero, 'pointerdown', event => {
+      if (!picker.contains(event.target) && !art.contains(event.target)) return;
       suppressClick = false;
       if (event.pointerType === 'touch') touch = {x: event.clientX, y: event.clientY};
     });
-    on(art, 'pointerup', event => {
+    on(hero, 'pointerup', event => {
       if (!touch) return;
       const dx = event.clientX - touch.x, dy = event.clientY - touch.y; touch = null;
       if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5) {
         suppressClick = true; select(current + (dx < 0 ? 1 : -1), true);
       }
     });
-    on(art, 'pointercancel', () => { touch = null; });
+    on(hero, 'pointercancel', () => { touch = null; });
     // Mintlify's React links retain their original href in their click handler.
     // Use the browser's native link action for the currently selected slide,
     // including modifier clicks, instead of bubbling to that stale handler.
     on(hero, 'click', event => {
+      if (suppressClick && (picker.contains(event.target) || art.contains(event.target))) {
+        suppressClick = false;
+        event.preventDefault();
+        event.stopPropagation();
+        return;
+      }
       const anchor = event.target.closest('a');
       if (!anchor || !hero.contains(anchor)) return;
-      if (suppressClick && anchor === art) { event.preventDefault(); suppressClick = false; }
       event.stopPropagation();
     }, {capture: true});
     on(document, 'visibilitychange', schedule);
     on(motion, 'change', () => {
-      if (motion.matches) { auto = false; finishFade(); }
+      if (motion.matches) { auto = false; finishFade(); alignLogos(); }
       schedule();
     });
     const observer = new IntersectionObserver(entries => { visible = entries[0].intersectionRatio >= 0.25; schedule(); }, {threshold: 0.25});

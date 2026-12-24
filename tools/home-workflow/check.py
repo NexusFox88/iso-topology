@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check the real Studio handoff used by the homepage."""
+"""Check the real Studio handoff used by the queue-edit tutorial."""
 import json,re,subprocess,tempfile
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]

@@ -1,4 +1,5 @@
 docs/assets/agents/*.svg
+docs/assets/vendors/*.svg
 Source: @lobehub/icons-static-svg 1.107.0 (https://www.npmjs.com/package/@lobehub/icons-static-svg/v/1.107.0)
 
 MIT License

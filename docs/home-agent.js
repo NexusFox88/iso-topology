@@ -30,9 +30,9 @@
     promptCode.append(promptText);
     const copy = button(zh ? '复制完整提示词' : 'Copy full prompt', zh ? '复制完整提示词' : 'Copy full prompt');
     const promptActions = element('div', 'iso-agent-prompt-actions');
-    const proof = element('a', '', zh ? '看一次修改' : 'Watch an edit');
-    proof.href = '#iso-edit-panel';
-    proof.dataset.workflowLink = 'edit';
+    const proof = element('a', '', zh ? '看 34 秒演示' : 'Watch demo · 34s');
+    proof.href = '#diagram-workflow';
+    proof.dataset.workflowLink = 'demo';
     promptActions.append(copy, proof);
     preview.append(promptCode);
     const promptStatus = element('span', 'iso-agent-prompt-status');
@@ -49,7 +49,7 @@
     const marks = element('span', 'iso-client-list');
     for (const [name, icon] of [
       ['Claude Code', 'claudecode-color'], ['Codex', 'codex-color'],
-      ['Cursor', 'cursor'], ['Gemini CLI', 'geminicli-color']
+      ['Cursor', 'cursor'], ['Antigravity CLI', 'antigravity-color']
     ]) {
       const item = element('span', 'iso-client');
       const logo = element('img', 'iso-client-logo');
@@ -68,14 +68,35 @@
     intro.append(promptPanel);
     const lines = [...source.querySelectorAll('.line')];
     promptText.textContent = (lines.length ? lines.map(line => line.textContent).join('\n') : source.textContent).trim();
-    const text = promptText.textContent;
-    const url = text.match(/https:\/\/\S+/);
-    if (url) {
-      promptText.replaceChildren(document.createTextNode(text.slice(0, url.index)),
-        element('span', 'iso-agent-prompt-url', url[0]),
-        document.createTextNode(text.slice(url.index + url[0].length)));
-    }
     home.classList.add('iso-home-has-prompt');
+    const film = home.querySelector('.iso-film');
+    const video = film?.querySelector('video');
+    if (video) {
+      const chapters = [...film.querySelectorAll('[data-seek]')];
+      function playAt(event, seconds) {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        event.stopPropagation();
+        video.currentTime = seconds;
+        video.play().catch(() => { /* Native controls remain available. */ });
+        const rect = video.getBoundingClientRect();
+        if (rect.top < 115 || rect.bottom > innerHeight) video.scrollIntoView({block: 'center'});
+      }
+      on(proof, 'click', e => playAt(e, 0));
+      for (const link of chapters) on(link, 'click', e => playAt(e, Number(link.dataset.seek)), {capture:true});
+      on(video, 'timeupdate', () => {
+        const active = chapters.filter(link => Number(link.dataset.seek) <= video.currentTime).pop();
+        for (const link of chapters) {
+          if (link === active) link.setAttribute('aria-current', 'time');
+          else link.removeAttribute('aria-current');
+        }
+      });
+      const observer = new IntersectionObserver(entries => {
+        if (entries[0].intersectionRatio < .2) video.pause();
+      }, {threshold: .2});
+      observer.observe(video);
+      abort.signal.addEventListener('abort', () => observer.disconnect(), {once:true});
+    }
     on(copy, 'click', async () => {
       fallback.hidden = true; fallback.value = ''; promptStatus.textContent = '';
       const text = promptText.textContent;

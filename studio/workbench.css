@@ -62,8 +62,8 @@ header .save-policy[data-state=error]{color:#f3a8a8}
 .zoomctl #zfit{border-left:1px solid #e2e6ea!important;margin-left:2px;border-radius:0;padding-left:8px;width:36px}
 .side{flex:0 0 312px;min-width:280px;background:#fcfcfd;border-left:1px solid #d9dfe6;box-shadow:-1px 0 0 #ffffffb0}
 .inspector-tabs{min-height:48px;height:48px;padding:8px 12px;gap:3px;background:#f4f5f7;border-bottom:1px solid #e0e4e9}
-.inspector-tabs [role=tab]{font:500 11px var(--ui-sans);align-self:auto;height:30px;min-height:30px;padding:4px 10px;border:1px solid transparent;border-radius:5px;color:#737c88;display:flex;align-items:center;gap:7px}
-.inspector-tabs [aria-selected=true]{background:#fff;border-color:#dce1e7;box-shadow:0 1px 2px #19243607;color:#303945}
+.inspector-tabs [role=tab]{font:500 11px var(--ui-sans);align-self:auto;height:30px;min-height:30px;padding:4px 10px;border:1px solid transparent;border-radius:0;color:#586371;display:flex;align-items:center;gap:7px}
+.inspector-tabs [aria-selected=true]{background:#e0e5eb;border-color:transparent;box-shadow:none;color:#192430;font-weight:600}
 .inspector-tabs .rail-close{font-size:19px;height:28px;min-height:28px;padding:0 7px;color:#8a929d;box-shadow:none}
 #properties-content{background:#fcfcfd;scrollbar-width:thin;scrollbar-color:#cbd1d9 transparent}
 .selection-editor{padding:0;font-size:12px}
@@ -82,10 +82,10 @@ header .save-policy[data-state=error]{color:#f3a8a8}
 .selection-section .section-fields{clear:both;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .selection-section[data-section=connection] .section-fields{grid-template-columns:1fr}
 .selection-fields label{gap:6px;font-size:10px;color:#7b8491;font-weight:450;letter-spacing:0}
-.selection-fields input,.selection-fields select{min-height:34px;height:34px;padding:7px 9px;font:11.5px var(--ui-mono);letter-spacing:-.025em;font-variant-numeric:tabular-nums;color:#3c4654;border:1px solid #dce1e7;border-radius:5px;background:#f6f7f9;box-shadow:inset 0 1px 2px #24324103;transition:border-color .12s,background .12s,box-shadow .12s}
+.selection-fields input,.selection-fields select{min-height:34px;height:34px;padding:7px 9px;font:11.5px var(--ui-mono);letter-spacing:-.025em;font-variant-numeric:tabular-nums;color:#3c4654;border:1px solid #dce1e7;border-radius:2px;background:#f6f7f9;box-shadow:none;transition:border-color .12s,background .12s,box-shadow .12s}
 .selection-fields input[name=label],.selection-fields input[name='content.header']{font:12px var(--ui-sans);letter-spacing:-.01em}
 .selection-fields input:hover,.selection-fields select:hover{border-color:#c1c9d3;background:#f9fafb}
-.selection-fields input:focus,.selection-fields select:focus{outline:none;border-color:#6b9d91;background:#fff;box-shadow:0 0 0 3px #23766b10}
+.selection-fields input:focus,.selection-fields select:focus{border-color:#54606e;outline:1px solid #54606e;outline-offset:0;background:#fff;box-shadow:none}
 .selection-fields input::placeholder{color:#9aa3b0}
 .selection-fields select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m5 6 3 3 3-3' fill='none' stroke='%23788493' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 8px center;background-size:16px;padding-right:28px}
 .selection-actions{padding:14px 18px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -115,7 +115,7 @@ header .save-policy[data-state=error]{color:#f3a8a8}
 .editor .hl,.editor textarea{padding:14px 14px 14px 49px}
 .editor .gutter{width:38px;background:#f3f5f8;border-color:#e5e8ed;color:#abb4c1}
 .editor .hl{background:#fafbfc;color:#526170}
-.editor .hl .hit{background:#e9f2ee;box-shadow:inset 2px 0 0 #468f7c}
+.editor .hl .hit{background:#e9eff5}
 .tk-k{color:#354e62;font-weight:500}.tk-s{color:#39755d}.tk-u,.tk-b{color:#756b89}.tk-n{color:#9a7354}.tk-c{color:#96a0ac;font-style:normal}
 footer{min-height:29px;padding:5px 16px;gap:18px;background:#f9fafb;border-color:#dfe4ea;color:#919aa7;font:10px var(--ui-sans)}
 footer a,footer .text-button{color:#758291}
@@ -124,13 +124,13 @@ footer kbd{font:9px var(--ui-mono);border-color:#dce2e8;border-bottom-width:1px;
 #detailModal,#help{background:#17213255;backdrop-filter:blur(2px)}
 .detail-head{padding:16px 20px;background:#fbfcfd}.detail-head b,.help-card h2{font:550 14px var(--ui-sans);color:#374251}
 .df-rail{background:#f5f7f9;border-color:#e0e5ec;padding:10px 7px}
-.df-tab{font-size:11px;padding:9px 10px;border-radius:5px;font-weight:450;box-shadow:none;color:#6f7b8a}
-.df-tab.on{background:#fff;color:#2f5149;border:1px solid #dce4df;box-shadow:0 1px 2px #23302b05}
+.df-tab{font-size:11px;padding:9px 10px;border-radius:0;font-weight:450;box-shadow:none;color:#6f7b8a}
+.df-tab.on{background:#e5eaf0;color:#192430;font-weight:600;border:0;box-shadow:none}
 .df-card{background:#f9fafb;border-color:#e2e6ec;border-radius:6px}
 .df-card>.df-cardhead{font:500 11px var(--ui-sans);padding:10px 12px;color:#4d5b6c}
 .df-desc,.df-inherit{color:#7d8a9a;font-size:10.5px}.df-k,.df-ck{font-size:11px;color:#536172;font-weight:500}.df-path{font-family:var(--ui-mono);font-size:9px;color:#9aa6b4}
-#detailFields input:not([type=range]):not([type=color]):not([type=checkbox]),#detailFields textarea,.df-select,.df-dd-cur{font-family:var(--ui-sans);font-size:12px;border-color:#dce2e9;border-radius:5px;background:#f8f9fb;color:#445265;min-height:33px;box-shadow:inset 0 1px 2px #17263803}
-#detailFields input:focus,#detailFields textarea:focus{border-color:#74a594;outline:none;box-shadow:0 0 0 3px #23766b10;background:white}
+#detailFields input:not([type=range]):not([type=color]):not([type=checkbox]),#detailFields textarea,.df-select,.df-dd-cur{font-family:var(--ui-sans);font-size:12px;border-color:#dce2e9;border-radius:2px;background:#f8f9fb;color:#344150;min-height:33px;box-shadow:none}
+#detailFields input:focus,#detailFields textarea:focus{border-color:#54606e;outline:1px solid #54606e;outline-offset:0;box-shadow:none;background:white}
 .detail-foot{background:#fbfcfd;padding:12px 18px;gap:8px}.detail-foot button{font-size:11px;min-height:31px}
 #detailApply,#render{background:#2e4942;border-color:#2e4942;color:#fff}
 #ctxmenu{border-color:#dce2e9;border-radius:7px;padding:5px;box-shadow:0 4px 12px #1527390c,0 12px 30px #15273916}

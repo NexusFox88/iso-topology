@@ -6,7 +6,30 @@ description: "Ask your coding agent to diagram a document search system. It save
 
 Open your project in an agent that can run commands and write files.
 
-[Draw without the skill](#let-your-agent-install-and-draw) · [Install manually](#first-time-install-iso-topology) · [Start from code](/guides/claude-code-architecture-diagram)
+[Optional skill](#install-the-diagramming-skill) · [Install manually](#first-time-install-iso-topology) · [Start from code](/guides/claude-code-architecture-diagram)
+
+<span id="2-say-what-you-want-to-see" style={{ display: "block", scrollMarginTop: "152px" }} />
+
+## Let your agent install and draw
+
+Send this request in **your agent's chat**:
+
+```text
+If needed, install isotopo with Node.js 20+
+npm install -g @nexusfox88/iso-topology@latest
+Run isotopo doctor.
+
+Draw a 2.5D diagram of a document Q&A system. Split documents into
+chunks and index them. For each question, retrieve relevant passages
+and generate an answer with citations.
+Write system.d2 and run isotopo design system.d2 diagram
+Check the lines and labels. Show me the SVG and link to the local
+editable project.
+```
+
+Open `diagram/topology.svg` to see the result. Run `isotopo studio diagram/project.isotopo.json` to adjust the layout or [keep editing with your agent](#keep-refining-through-conversation).
+
+Without Node.js 20+ or npm, use the [native installer](#first-time-install-iso-topology) first, then send the same request.
 
 ## Install the diagramming skill
 
@@ -37,31 +60,6 @@ Save an SVG and an editable project and give me links I can open.
 ```
 
 The skill installs the workflow; on first use your agent reuses or installs the local renderer. Separate MCP setup is optional. Once you have the picture, [continue editing it](#keep-refining-through-conversation). See the [complete skill guide](/agent/skill) for installation details.
-
-Without npm, use the prompt below; your agent can choose the native installer that needs no Node runtime.
-
-<span id="2-say-what-you-want-to-see" style={{ display: "block", scrollMarginTop: "152px" }} />
-
-## Let your agent install and draw
-
-Send this request in **your agent's chat**:
-
-```text
-Install iso-topology on this computer and use it to draw a document
-Q&A system: import documents, chunk and index them; retrieve relevant
-content for a user's question and produce an answer with citations.
-Official installation guide:
-https://iso-topology.beauty/getting-started/01-install
-Complete the installation checks, draw and inspect the result, and
-save the image and editable project in this folder. Give me an image
-link I can open. Do not stop at installation instructions or source code.
-```
-
-Complete the client's normal local-tool approvals. Your agent authors the source and renders it. This first diagram can use the CLI directly; MCP setup and writing YAML yourself are not prerequisites.
-
-**Expect a picture or an SVG link you can open, plus an editable project.** If your client cannot preview SVG, open the file in your browser. The model and index in the example are drawing subjects; you do not need to deploy those services.
-
-Already have the picture? [Keep refining it](#keep-refining-through-conversation).
 
 <span id="first-time-install-iso-topology" style={{ display: "block", scrollMarginTop: "152px" }} />
 
@@ -119,6 +117,11 @@ isotopo setup claude-code
   <Tab title="Cursor">
 ```bash
 isotopo setup cursor
+```
+  </Tab>
+  <Tab title="Antigravity CLI">
+```bash
+isotopo setup antigravity
 ```
   </Tab>
   <Tab title="Gemini CLI">
