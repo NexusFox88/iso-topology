@@ -16,7 +16,7 @@ wasm() {
   GOOS=js GOARCH=wasm go build ./...
   env -i PATH="$PATH" HOME="$HOME" GOOS=js GOARCH=wasm \
     go test -timeout=20m -exec="$(go env GOROOT)/lib/wasm/go_js_wasm_exec" ./iso25d ./meshasset ./internal/style ./internal/geometry ./internal/layout ./internal/routing ./internal/svgdoc ./cmd/isotopo-playground \
-      -run 'TestNegotiated|TestReading|TestAssembly|TestAsset|TestGLB|TestModel|TestDesign|TestDisplay|TestSubmitted|TestBrowserDesign|TestFreeText|TestGroupCaption|TestStructured|TestIdentifierWrapping|TestProjectedTracks|TestFaceDetail|TestCylinderDetail|TestPrismDetail|TestShapeGeometry|TestRoundedSplitSurface|TestLayoutRing|TestSpatialPainterForegroundOrderWithoutRasterizer|TestSpatialClipParityAndOwnership|TestSpatialCylinder|TestSpatialRounded|TestSpatialPrism|TestSpatialFacesMatchActualSVG|TestSpatialCapabilityBoundary|TestIsoRouteCrowding|TestRegion|TestIsoSimpleRoutes|TestIsoDocumentationRoutingBenchmarks|TestPlanSimpleRoutes|TestPlanDocumentationRoutingBenchmarks|TestPlanSubstrate' \
+      -run 'TestExerciseRoundTrip|TestNegotiated|TestReading|TestAssembly|TestAsset|TestGLB|TestModel|TestDesign|TestDisplay|TestSubmitted|TestBrowserDesign|TestFreeText|TestGroupCaption|TestStructured|TestIdentifierWrapping|TestProjectedTracks|TestFaceDetail|TestCylinderDetail|TestPrismDetail|TestShapeGeometry|TestRoundedSplitSurface|TestLayoutRing|TestSpatialPainterForegroundOrderWithoutRasterizer|TestSpatialClipParityAndOwnership|TestSpatialCylinder|TestSpatialRounded|TestSpatialPrism|TestSpatialFacesMatchActualSVG|TestSpatialCapabilityBoundary|TestIsoRouteCrowding|TestRegion|TestIsoSimpleRoutes|TestIsoDocumentationRoutingBenchmarks|TestPlanSimpleRoutes|TestPlanDocumentationRoutingBenchmarks|TestPlanSubstrate' \
       -count=1
   # Keep the same integration coverage in bounded groups. The expanding full
   # suite can exhaust one process's 20-minute timer on a busy WASM host.
@@ -31,6 +31,15 @@ wasm() {
 
 studio() {
   python3 tools/viewer-test/cdp_test.py
+  (
+    local work
+    work=$(mktemp -d)
+    trap 'rm -f "$work/isotopo" && rmdir "$work"' EXIT
+    go build -o "$work/isotopo" ./cmd/isotopo
+    for scenario in review copy_project export_bundle; do
+      python3 "tools/viewer-test/$scenario.py" "$work/isotopo"
+    done
+  )
 }
 
 docs() {

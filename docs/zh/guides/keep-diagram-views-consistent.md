@@ -10,6 +10,21 @@ description: "用同一份组件清单生成请求图和管理关系图，检测
 
 [可运行示例仓库](https://github.com/NexusFox88/iso-topology-diagrams-example/tree/main/multi-view)用 Kubernetes 请求视图和管理视图演示这套流程。Python 生成器属于该示例仓库；iso-topology 本身没有自动同步任意图文件或扫描真实集群的功能。
 
+## 把同一份布线图交给下一班同事
+
+下载[门店工程](/assets/solutions/store-pilot.isotopo.json)，在 Studio 里打开。选 **导出 → 两种视图与工程**，以 **Router** 为起点、**Till 2** 为终点。切换平面和等距视图，两张图里都应经过 **SW-02**。如果有多条路线，选 **按顺序选择连线**，通过端口逐段确认。
+
+写下换线说明，再下载 ZIP。把两张原图和两张路径图一起发给同事，方便对方核对另一台收银机。工程包含源文件、注释和布局，对外分享前请检查这些内容。
+
+以下命令先导出，再用相同的输入文件、参数和工具版本复核。
+
+```bash
+isotopo bundle store-pilot.isotopo.json handoff --from edge --to lane2
+isotopo bundle store-pilot.isotopo.json handoff --from edge --to lane2 --check
+```
+
+用 `handoff/README.txt` 核对端点。在装有 CLI 的机器上运行 `isotopo studio handoff/project.isotopo.json`，断网也能继续编辑。复核通过说明这套文件彼此匹配。要判断实际换了哪根线，仍需[与旧工程对比](/zh/articles/verify-architecture-diagram-changes)。
+
 ## 共享组件身份，分别定义关系
 
 [Kubernetes 双视图教程](../examples/kubernetes-architecture.md)说明了 Service 到 Pod 的请求关系，与 ReplicaSet 到 Pod 的拥有关系为何不同。两张图共享概念副本，但不能共享一套不加区分的箭头含义。

@@ -121,10 +121,14 @@ func dispatch(req *rpcRequest) (any, *rpcError) {
 			return nil, &rpcError{Code: -32602, Message: "bad tools/call params: " + err.Error()}
 		}
 		text, isErr := callTool(p.Name, p.Arguments)
-		return map[string]any{
+		result := map[string]any{
 			"content": []map[string]any{{"type": "text", "text": text}},
 			"isError": isErr,
-		}, nil
+		}
+		if p.Name == "iso_review" && !isErr {
+			result["structuredContent"] = json.RawMessage(text)
+		}
+		return result, nil
 
 	case "notifications/initialized", "notifications/cancelled":
 		return nil, nil
@@ -177,6 +181,7 @@ func toolList() []map[string]any {
 	return []map[string]any{
 		appearanceTool(),
 		designTool(dslProps),
+		reviewTool(),
 		{
 			"name":        "iso_capabilities",
 			"description": "Discover the DSL before authoring. Start with section=quickstart for a complete valid YAML example and a bounded validate/render workflow. section=full (the default) returns the large inventory of shapes, style keys and icons; request it only when you need more vocabulary.",
@@ -256,6 +261,8 @@ func callTool(name string, args json.RawMessage) (text string, isError bool) {
 	switch name {
 	case "iso_node_appearance":
 		return callAppearance(args)
+	case "iso_review":
+		return callReview(context.Background(), args)
 	case "iso_design":
 		return callDesign(args)
 	case "iso_capabilities":

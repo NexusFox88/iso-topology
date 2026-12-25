@@ -1,5 +1,23 @@
 [
   {
+    "source": "docs/assets/studio-handoff/orders.isotopo.json",
+    "source_sha256": "c928dbf6af9061e96d1aa28b3d76c3a8532134b6ea2b7466d287c8f21a139a64",
+    "files_sha256": {
+      "docs/assets/studio-handoff/orders.png": "38be8484e5542133e4b33258092eb1f9bb08b74b651cf57fa5dd5408e141f438",
+      "docs/assets/studio-handoff/orders.svg": "ee5ffa76ad90ea40bbf9e1b94576d37af9ce38a0d1d8538741adfeed09b001e9"
+    },
+    "connectors": 3
+  },
+  {
+    "source": "docs/assets/studio-handoff/orders.isotopo.json",
+    "source_sha256": "c928dbf6af9061e96d1aa28b3d76c3a8532134b6ea2b7466d287c8f21a139a64",
+    "files_sha256": {
+      "docs/assets/studio-handoff/orders-plan.png": "95a1e13e0dd8ec4d49b3e3fe905065596d42098d37de03905a3a916afec80158",
+      "docs/assets/studio-handoff/orders-plan.svg": "d6bb3e2ef2ad8d23c6c0c285047d8337514501fbf87fd64639179d77b5cbb664"
+    },
+    "connectors": 3
+  },
+  {
     "source": "docs/assets/field-notes/langchain-sql-agent.isotopo.json",
     "source_sha256": "c693e0c3f8b08590a67e693d1722cadfd97056a3dc35f5c04536f0aac83bb108",
     "files_sha256": {

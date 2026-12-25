@@ -150,6 +150,11 @@ func studioHandler(in string) (http.Handler, error) {
 		return out, res, e
 	}
 	mux := http.NewServeMux()
+	if projectMode {
+		mux.Handle("POST /api/project-copy", http.NewCrossOriginProtection().Handler(studioCopy(absIn)))
+		mux.Handle("POST /api/bundle", http.NewCrossOriginProtection().Handler(http.HandlerFunc(studioBundle)))
+		mux.Handle("POST /api/review", http.NewCrossOriginProtection().Handler(http.HandlerFunc(studioReview)))
+	}
 	mux.Handle("POST /api/service-pack", http.NewCrossOriginProtection().Handler(http.HandlerFunc(studioPack)))
 	mux.HandleFunc("POST /api/component", studioComponent)
 	mux.HandleFunc("GET /api/cloud-templates", studioTemplates)
@@ -566,7 +571,7 @@ func studioHandler(in string) (http.Handler, error) {
 		if q.Get("op") == "add-edge" {
 			op.Fields = map[string]string{
 				"from": q.Get("from"), "to": q.Get("to"),
-				"fromAnchor": q.Get("fanchor"), "toAnchor": q.Get("tanchor"),
+				"fromAnchor": q.Get("fanchor"), "toAnchor": q.Get("tanchor"), "arrow": q.Get("arrow"),
 			}
 		}
 		if q.Get("op") == "reparent" {

@@ -16,7 +16,11 @@ in `tests/integration`.
 | All | `scripts/check.sh all` | Every gate above |
 
 Core requires the Go version in `go.mod`. WASM additionally requires Node 22 or
-newer on PATH. Studio requires Python 3, `websocket-client`, and Chrome/Chromium;
+newer on PATH. Studio uses Python 3, `websocket-client`, Chrome/Chromium and Playwright.
+Run `python3 -m pip install websocket-client==1.9.0 playwright==1.56.0` and
+`python3 -m playwright install chromium` before running the browser suite.
+Set `HANDOFF_EVIDENCE` to a directory under `tmp/` to keep screenshots and ZIPs.
+For the CDP checks,
 set `CHROME_PATH` if browser discovery does not find your installation. The
 browser suite owns temporary fixture copies, browser profiles, and its child
 processes; it must not terminate an unrelated developer server.

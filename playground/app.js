@@ -1,13 +1,14 @@
 import {generateNodeAppearance,appearanceEdit} from './appearance-client.js';
 import {parseAppearanceDesign,appearanceDesignRequest} from './appearance-design.js';
 import {templates} from './templates.js';
-import {loadExercise, readEdit} from './exercises.js';
+import {alignedViews, describeChanges} from './comparison.js';
+import {isExercise, loadExercise, readEdit} from './exercises.js';
 const $=id=>document.getElementById(id),source=$('source');
 const params=new URLSearchParams(location.search),requested=params.get('example');
-const readmeTask=params.get('task')==='readme'&&!['aws','replica'].includes(requested);
+const readmeTask=params.get('task')==='readme'&&!isExercise(requested);
 const starter = $('starter');
-const firstScene = ['aws','replica'].includes(requested) || Object.hasOwn(templates,requested) ? requested : 'service';
-starter.src = firstScene + (['aws','replica'].includes(firstScene) ? '.png' : '.svg');
+const firstScene = isExercise(requested) || Object.hasOwn(templates,requested) ? requested : 'service';
+starter.src = firstScene + (isExercise(firstScene) ? '.png' : '.svg');
 starter.hidden = false;
 starter.onerror = () => { starter.hidden = true; };
 const earlyWorker = new Worker(new URL('./worker.js', import.meta.url));
@@ -35,8 +36,10 @@ function projectRevision(){return JSON.stringify({source:source.value,layout_sta
 function hasChanges(){return initialRevision===null?source.value!==templates[scene].source:projectRevision()!==initialRevision;}
 function renderedRevision(){return accepted&&accepted.source===source.value&&!$('canvas').classList.contains('stale')?JSON.stringify({source:accepted.source,layout_state:accepted.layout_state}):null;}
 let worker,ready=false,serial=0,revision=0,current=null,scene=Object.hasOwn(templates,requested)?requested:'service',timer,deadline,blobURL,history=[],redoHistory=[],layoutState=null;
-const actions=['zoom','switch-read','node','label','apply','add','delete','from','to','connect','iso','top','reflow','purpose','appearance-brief','appearance-copy','appearance-file','appearance-reset'];
-function lock(){if(revision||accepted)starter.hidden=true;cancelAppearance('The diagram changed. Generate again when the preview is ready.');$('appearance-generate').disabled=true;for(const id of actions)$(id).disabled=true;$('download-svg').disabled=true;$('download-source').disabled=true;$('download-project').disabled=true;$('undo').disabled=true;$('redo').disabled=true;$('canvas').classList.add('stale');$('open-svg').removeAttribute('href');$('open-svg').setAttribute('aria-disabled','true');updateExportProgress();}
+const practice = () => scene === requested && exercise?.check;
+let topView = false, previewURLs = [];
+const actions=['original','make-edit','till','switch','zoom','switch-read','node','label','apply','add','delete','from','to','connect','iso','top','reflow','purpose','appearance-brief','appearance-copy','appearance-file','appearance-reset'];
+function lock(){$('difference').replaceChildren();if(revision||accepted)starter.hidden=true;cancelAppearance('The diagram changed. Generate again when the preview is ready.');$('appearance-generate').disabled=true;for(const id of actions)$(id).disabled=true;$('download-svg').disabled=true;$('download-source').disabled=true;$('download-project').disabled=true;$('undo').disabled=true;$('redo').disabled=true;$('canvas').classList.add('stale');$('open-svg').removeAttribute('href');$('open-svg').setAttribute('aria-disabled','true');updateExportProgress();}
 function message(text){$('status').textContent=text;}
 function boot(engine){
  worker?.terminate();ready=false;lock();$('retry').hidden=true;message('Loading the local drawing engine…');
@@ -68,12 +71,32 @@ function boot(engine){
 }
 let accepted=null;
 function fatal(text){worker?.terminate();ready=false;clearTimeout(deadline);lock();$('loading').hidden=true;$('retry').hidden=false;message(text);}
-function request(op,{reflow=false,purpose,history:restoring=false}={}){
+function request(op,{reflow=false,purpose,history:restoring=false,apply=false}={}){
  lock();if(!ready)return;clearTimeout(timer);clearTimeout(deadline);
- const id=++serial;current={id,revision,source:source.value,op:op?.kind,history:restoring};message('Rendering your source…');
+ const id=++serial;current={id,revision,source:source.value,op:apply?'exercise':op?.kind,history:restoring};message('Rendering your source…');
  deadline=setTimeout(()=>fatal('This scene took too long. Simplify the source, then reload the engine.'),45000);
- worker.postMessage({id,request:{source:source.value,previous:layoutState,reflow,purpose,...(op?{op}: {})}});
+ const check = practice();
+ const trial = check ? {exercise:{...check, apply, top:topView, device:$('till').value, switch:$('switch').value}} : {};
+ worker.postMessage({id,request:{source:source.value,previous:layoutState,reflow,purpose,...trial,...(op?{op}: {})}});
 }
+function showOriginal(original) {
+ $('original').setAttribute('aria-pressed',String(original));
+ for(const id of ['download-project','download-svg','download-source'])$(id).disabled=original;
+ if(original)$('open-svg').href=previewURLs[0];else $('open-svg').href=blobURL;
+ $('original').textContent=original?'Show edit':'Show original';
+ $('diagram').src=original?previewURLs[0]:previewURLs[1]||blobURL;
+ $('diagram').alt=original?'Original project before your edit':'Your current architecture diagram';
+ $('scene-name').textContent=templates[scene].name+(original?' · Original':'');
+}
+$('original').onclick=()=>{
+ showOriginal($('original').getAttribute('aria-pressed')!=='true');
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches) $('diagram').animate([{opacity:0.68},{opacity:1}],{duration:150});
+};
+document.addEventListener('keydown',event=>{
+ if(event.key==='Escape'&&!$('original').disabled&&$('original').getAttribute('aria-pressed')==='true')showOriginal(false);
+});
+$('make-edit').onclick=()=>{if(practice()&&renderedRevision())request(null,{apply:true});};
+
 function renderResult(result,selectID){
  starter.hidden=true;
  $('purpose').value=result.layout_state?.purpose||'overview';
@@ -85,6 +108,19 @@ function renderResult(result,selectID){
  const next=URL.createObjectURL(new Blob([result.svg],{type:'image/svg+xml'}));$('diagram').src=next;if(blobURL)URL.revokeObjectURL(blobURL);blobURL=next;$('open-svg').href=next;$('open-svg').setAttribute('aria-disabled','false');
  $('diagram').hidden=false;$('loading').hidden=true;$('canvas').classList.remove('stale');
  for(const id of actions)$(id).disabled=false;syncAppearance();$('delete').disabled=nodes.length<2;
+ previewURLs.forEach(url=>URL.revokeObjectURL(url));
+ previewURLs=[];
+ $('original').hidden=true;
+ if(practice()&&result.comparison){
+  const unchanged=projectRevision()===initialRevision;
+  describeChanges(practice(),result,unchanged);
+  $('make-edit').disabled=scene!=='store'&&result.comparison.verdict?.status==='pass';
+  if(!unchanged&&result.comparison.original){
+   previewURLs=alignedViews(result.comparison.original,result.svg,result.comparison.verdict?.report.connections).map(svg=>URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'})));
+   $('original').hidden=false;
+  }
+  showOriginal(false);
+ }
  if(scene==='replica'){
   const edit=readEdit(result.source);
   const button=$('switch-read');
@@ -99,7 +135,7 @@ function renderResult(result,selectID){
  displayStatus={count:nodes.length,notes,width:display?.recommended_width};
  syncZoom();
  updateExportProgress();
- const top=/projection:\s*top\b/.test(result.source);$('iso').setAttribute('aria-pressed',String(!top));$('top').setAttribute('aria-pressed',String(top));
+ const top=practice()?topView:/projection:\s*top\b/.test(result.source);$('iso').setAttribute('aria-pressed',String(!top));$('top').setAttribute('aria-pressed',String(top));
 }
 function updateLabel(){$('label').value=accepted?.nodes?.find(n=>n.id===$('node').value)?.label||'';syncAppearance();}
 function replace(text,{remember=true,state=null}={}){if(remember){history.push({source:source.value,layout_state:layoutState});history=history.slice(-30);redoHistory=[];}source.value=text;layoutState=state;revision++;lock();request(null,{history:true});}
@@ -110,7 +146,10 @@ $('rename').addEventListener('submit',e=>{e.preventDefault();request({kind:'set-
 $('add').onclick=()=>request({kind:'add'});
 $('delete').onclick=()=>request({kind:'delete',target:'node',id:$('node').value});
 $('connect').onclick=()=>request({kind:'add-edge',fields:{from:$('from').value,to:$('to').value}});
-for(const id of ['iso','top'])$(id).onclick=()=>request({kind:'set-field',target:'canvas',fields:{projection:id}});
+for(const id of ['iso','top'])$(id).onclick=()=>{
+ if(practice()){topView=id==='top';request();return;}
+ request({kind:'set-field',target:'canvas',fields:{projection:id}});
+};
 $('undo').onclick=()=>{const prev=$('canvas').classList.contains('stale')&&accepted&&accepted.source!==source.value?{source:accepted.source,layout_state:accepted.layout_state}:history.pop();if(prev){redoHistory.push({source:source.value,layout_state:layoutState});replace(prev.source,{remember:false,state:prev.layout_state});}};
 $('redo').onclick=()=>{const next=redoHistory.pop();if(next){history.push({source:source.value,layout_state:layoutState});replace(next.source,{remember:false,state:next.layout_state});}};
 $('purpose').onchange=()=>{history.push({source:source.value,layout_state:layoutState});redoHistory=[];revision++;request(null,{purpose:$('purpose').value,history:true});};
@@ -187,6 +226,19 @@ function showExercise(){
  zoomDiagram(false);
  $('more-tools').hidden=!active;
  $('more-tools').setAttribute('aria-expanded','false');
+ const guided=Boolean(practice());
+ document.body.classList.toggle('guided',guided);
+ $('trial').hidden=!guided;
+ $('wiring').hidden=scene!=='store';
+ if(guided){
+  $('trial').dataset.scene=scene;
+  $('make-edit').textContent=exercise.action;
+  $('download-project').textContent='Editable project ↓';
+  $('download-svg').textContent='SVG image ↓';
+  $('download-project').after($('download-svg'));
+  document.querySelector('.panel-heading h2').textContent='Your edit';
+ }
+ $('download-svg').classList.toggle('primary',!guided);
  $('switch-read').hidden=scene!=='replica';
  for(const link of document.querySelectorAll('[data-exercise]')){
   if(link.dataset.exercise===scene)link.setAttribute('aria-current','page');
@@ -195,12 +247,12 @@ function showExercise(){
  if(!exercise)return;
  $('task-title').textContent=active?exercise.title:'Edit an architecture diagram.';
  $('task-description').textContent=active?exercise.description:'Edit the diagram. Keep the source. Continue in your own project.';
- $('example-hint').textContent=active?exercise.hint:'Try renaming API to Public API.';
+ $('example-hint').textContent=active?exercise.hint||'':'Try renaming API to Public API.';
  const next=document.querySelector('.intro .next');
- next.href='https://iso-topology.beauty/'+(active?'guides/'+exercise.guide:'guides/studio');
+ next.href='https://iso-topology.beauty/'+(active?exercise.guide:'guides/studio');
  next.textContent=active?'Open walkthrough →':'Continue in Studio →';
 }
-$('reset').onclick=()=>{if(!hasChanges()||confirm('Reset to the example? Save a project first to keep both your source and layout.')){initialRevision=null;replace(templates[scene].source);}};
+$('reset').onclick=()=>{if(!hasChanges()||confirm('Reset to the example? Save a project first to keep both your source and layout.')){initialRevision=null;replace(templates[scene].source,{state:practice()?.before.layout_state??null});}};
 for(const button of document.querySelectorAll('[data-template]'))button.onclick=()=>{if(hasChanges()&&!confirm('Switch example? Save a project first to keep both your source and layout.'))return;initialRevision=null;scene=button.dataset.template;showExercise();for(const b of document.querySelectorAll('[data-template]'))b.setAttribute('aria-pressed',String(b===button));$('scene-name').textContent=templates[scene].name;replace(templates[scene].source);};
 $('download-project').onclick=()=>{if(download('architecture.isotopo.json',JSON.stringify({version:1,format:"yaml",source:accepted.source,layout_state:accepted.layout_state},null,2),'application/json')){exportedProject=renderedRevision();updateExportProgress();}};
 $('download-source').onclick=()=>{if(download('architecture.yaml',accepted?.source,'text/yaml')){exportedSource=accepted.source;updateExportProgress();}};
@@ -259,7 +311,7 @@ $('appearance-cancel').onclick=()=>{cancelAppearance('Generation cancelled. Your
 $('appearance-reset').onclick=()=>request({kind:'set-appearance',target:'node',id:$('node').value,fields:{asset:''}});
 
 $('retry').onclick=()=>boot();
-showExercise();source.value=templates[scene].source;$('scene-name').textContent=templates[scene].name;for(const b of document.querySelectorAll('[data-template]'))b.setAttribute('aria-pressed',String(b.dataset.template===scene));boot(earlyWorker);
+showExercise();layoutState=practice()?.before.layout_state??null;source.value=templates[scene].source;$('scene-name').textContent=templates[scene].name;for(const b of document.querySelectorAll('[data-template]'))b.setAttribute('aria-pressed',String(b.dataset.template===scene));boot(earlyWorker);
 for(const event of pending)earlyWorker.onmessage(event);
 pending.length=0;
 fetch('version.json').then(r=>r.json()).then(v=>{$('version').textContent=`Engine ${v.commit.slice(0,7)} · no model calls`;}).catch(()=>{});

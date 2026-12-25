@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "format": "yaml",
+  "source": "# The reporting service reads a separate database. Replication is unconfirmed.\ncanvas: {background: '#F5F4F0', padding: 48, aspectRatio: -1, iconMode: face}\ntheme:\n  text: { family: Source Sans Pro, size: 34, weight: '600', color: '#141F32' }\nnodes:\n  scene:\n    shape: composite\n    connectors:\n      - { from: client.port-right, to: api.port-left, routing: orthogonal2, arrow: triangle, stroke: { width: 6 } }\n      - { from: api.port-right, to: primary.port-left, routing: orthogonal2, arrow: triangle, stroke: { width: 6 } }\n      - { from: reports.port-right, to: replica.port-left, routing: orthogonal2, arrow: triangle, stroke: { width: 6 } }\n    parts:\n    - id: client\n      shape: rectangle\n      label: Client\n      icon: iso://glyph/user/193066\n      offset: { wx: 0, wy: 0, wz: 0 }\n      geom: { w: 242, d: 174, h: 64 }\n      style:\n        palette: { top: '#A8C0DF', left: '#A1B3D6', right: '#BDCBEB' }\n        text: {size: 42, orient: iso, color: '#193066', weight: '600'}\n    - id: api\n      label: API\n      shape: rectangle\n      icon: \"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MCA1MiIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJpc28tdG9wb2xvZ3kiPjxwYXRoIGQ9Ik0yNSAyNiA0MiAzNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMEY3NjZFIiBzdHJva2Utd2lkdGg9IjUiLz48cGF0aCBkPSJNMyAxMiAyMSAyIDM5IDEyIDIxIDIyWiIgZmlsbD0iIzVFRUFENCIvPjxwYXRoIGQ9Ik0zIDEydjIwbDE4IDEwVjIyWiIgZmlsbD0iIzBGNzY2RSIvPjxwYXRoIGQ9Ik0yMSAyMnYyMGwxOC0xMFYxMloiIGZpbGw9IiMxMTVFNTkiLz48cGF0aCBkPSJNMzcgMzQgNDcgMjggNTcgMzQgNDcgNDBaIiBmaWxsPSIjNUVFQUQ0Ii8+PHBhdGggZD0iTTM3IDM0djEwbDEwIDZWNDBaIiBmaWxsPSIjMEY3NjZFIi8+PHBhdGggZD0iTTQ3IDQwdjEwbDEwLTZWMzRaIiBmaWxsPSIjMTE1RTU5Ii8+PC9zdmc+Cg==\"\n      offset: { wx: 425, wy: 0, wz: 0 }\n      geom: { w: 242, d: 174, h: 64 }\n      style:\n        palette: { top: '#83C9DE', left: '#558FAA', right: '#77B6C9' }\n        text: {size: 42, orient: iso, color: '#193066', weight: '600'}\n    - id: primary\n      shape: hexprism\n      label: Primary\n      icon: iso://glyph/database/FFFFFF\n      offset: { wx: 850, wy: -28, wz: 0 }\n      geom: { w: 230, d: 230, h: 64 }\n      style:\n        palette: { top: '#2852CA', left: '#153288', right: '#1C43AE' }\n        stroke: {color: '#1C43AE', width: 2}\n        text: {size: 40, orient: iso, color: '#FFFFFF', weight: '600'}\n    - id: reports\n      label: Reports\n      shape: rectangle\n      icon: iso://glyph/graph/193066\n      offset: { wx: 425, wy: 440, wz: 0 }\n      geom: { w: 242, d: 174, h: 64 }\n      style:\n        palette: { top: '#FFB349', left: '#C2742B', right: '#ED9F4C' }\n        text: {size: 42, orient: iso, color: '#193066', weight: '600'}\n    - id: replica\n      shape: hexprism\n      label: Replica\n      icon: iso://glyph/database/193066\n      offset: { wx: 850, wy: 412, wz: 0 }\n      geom: { w: 230, d: 230, h: 64 }\n      style:\n        palette: { top: '#B1C5FF', left: '#6687CC', right: '#8CA6E6' }\n        stroke: {color: '#4765AA', width: 2}\n        text: {size: 40, orient: iso, color: '#193066', weight: '600'}\n",
+  "layout_state": {
+    "presentation": "compact",
+    "purpose": "overview",
+    "display_width": 960,
+    "version": 1,
+    "positions": {
+      "api": {
+        "x": 425,
+        "y": 0,
+        "z": 0,
+        "w": 242,
+        "d": 174,
+        "h": 64
+      },
+      "client": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 242,
+        "d": 174,
+        "h": 64
+      },
+      "primary": {
+        "x": 850,
+        "y": -28,
+        "z": 0,
+        "w": 230,
+        "d": 230,
+        "h": 64
+      },
+      "replica": {
+        "x": 850,
+        "y": 412,
+        "z": 0,
+        "w": 230,
+        "d": 230,
+        "h": 64
+      },
+      "reports": {
+        "x": 425,
+        "y": 440,
+        "z": 0,
+        "w": 242,
+        "d": 174,
+        "h": 64
+      }
+    }
+  }
+}

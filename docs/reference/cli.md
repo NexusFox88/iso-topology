@@ -111,7 +111,46 @@ a reproducible detour.
 
 Exit 0 means the comparison ran, even if a route changed or needs inspection.
 Invalid arguments, unreadable files and unsupported projects exit 2.
-Use the JSON findings for any project-specific CI policy.
+### `isotopo bundle` — deliver both projections
+
+```bash
+isotopo bundle project.isotopo.json out
+isotopo bundle project.isotopo.json out --check
+```
+
+Choose a new or empty directory. The bundle contains the saved project, `iso.svg`, `top.svg`, a reading guide and `manifest.json` with hashes, tool version, directed endpoints and diagnostics for each projection. `--check` regenerates the expected files from your trusted input and compares their bytes. Repeat the export options on the same version and platform, including the rasterizer if applicable.
+
+| Option | Result |
+| --- | --- |
+| `--png` | Add a PNG of each full view. Install resvg first. |
+| `--from edge --to lane2` | Add two highlighted SVGs for a unique directed path. Use node IDs. |
+| `--edges 1,4` | Select an ordered sequence of zero-based connection numbers in this exact revision. Check the ports in the manifest after editing. |
+| `--note "Check the second register"` | Include a short handoff note. |
+
+[Try this with the store project](/guides/keep-diagram-views-consistent). A project may contain sensitive comments or embedded artwork. Review the source and note before distributing a bundle.
+
+### `isotopo verify` — check an approved change
+
+Give the command two version 1 projects and a separate JSON rule. From a repository checkout, build the local CLI and check the switch migration.
+
+```sh
+go build -o ./isotopo ./cmd/isotopo
+./isotopo verify docs/assets/solutions/store-current.isotopo.json docs/assets/solutions/store-pilot.isotopo.json --expect tools/diagram_review/rules/store.json --json
+```
+
+The [store rule](https://github.com/NexusFox88/iso-topology/blob/main/tools/diagram_review/rules/store.json) replaces exactly one directed connection. Its ports matter. Repeated entries count separately. Omitted change lists must stay empty. A minimal `{"version":1}` asks for no changes.
+
+| Rule | Meaning |
+| --- | --- |
+| `nodes.add` and `nodes.remove` | Arrays of stable node ID paths. For nested nodes, use the escaped paths shown by `review`. Check the returned `added_nodes` details separately. A new ID alone cannot establish a component's intended behavior. |
+| `nodes.labels` | Map an existing ID path to its new label, for example `{"check":"Compile"}`. A different value or an omitted rename fails. |
+| `connections.add` and `connections.remove` | Each item has `from` and `to` exactly as shown by `review`. Changing ports removes one connection and adds another. |
+| `preserve.positions` | Defaults to true. Set false to allow coordinate changes. Locks, styles and project settings are still checked. |
+| `preserve.routes` | Defaults to true. Set false to allow rerouting. Ambiguous parallel edges still lack a unique match for their attributes. |
+
+Exit **0** means `pass`. Exit **1** means `violation`, even if some paths also lack evidence. Exit **2** means `unverified` or an input error. For a completed check, `--json` includes `status`, `violations`, `unverified` and the original `report`. A malformed file or rule produces an error on stderr. Existing clearance warnings remain in the report. Review the drawing before accepting it.
+
+Keep the rule and baseline on the trusted branch. The [reporting example](/articles/verify-architecture-diagram-changes) shows the difference between reviewing an edit and approving it.
 
 ### `isotopo render` — produce SVG + embed assets
 

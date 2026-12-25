@@ -165,7 +165,8 @@ func applyOpText(format string, src []byte, op EditOp) ([]byte, error) {
 		}
 		// Validate both endpoints exist (mirrors set-field/delete) so we don't
 		// silently append a dangling connector that blanks the whole render.
-		if doc, derr := input.Parse(src); derr == nil {
+		doc, derr := input.Parse(src)
+		if derr == nil {
 			for _, endpoint := range []struct{ ref, anchor string }{{from, op.Fields["fromAnchor"]}, {to, op.Fields["toAnchor"]}} {
 				if err := checkEditEndpoint(doc, endpoint.ref, endpoint.anchor); err != nil {
 					return src, err
@@ -175,6 +176,18 @@ func applyOpText(format string, src []byte, op EditOp) ([]byte, error) {
 		out, ok := yamledit.AddConnector(string(src), from, to, op.Fields["fromAnchor"], op.Fields["toAnchor"])
 		if !ok {
 			return src, fmt.Errorf("add-edge: connectors block not found and no parts block to anchor to")
+		}
+		// A directed drag in Studio must keep its direction in both views.
+		// Older clients leave the arrow implicit.
+		if op.Fields["arrow"] == "triangle" {
+			if derr != nil || doc.Scene() == nil {
+				return src, fmt.Errorf("add-edge: missing scene for directed edge")
+			}
+			directed, err := applySetField([]byte(out), EditOp{Target: "edge", CI: len(doc.Scene().Connectors), Fields: map[string]string{"arrow": "triangle"}})
+			if err != nil {
+				return src, err
+			}
+			return directed, nil
 		}
 		return []byte(out), nil
 	case "delete":

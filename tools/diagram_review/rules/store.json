@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "connections": {
+    "remove": [{"from": "old.port-front", "to": "lane2.port-back"}],
+    "add": [{"from": "new.port-right", "to": "lane2.port-left"}]
+  },
+  "preserve": {"positions": true, "routes": true}
+}

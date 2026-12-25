@@ -10,6 +10,12 @@ description: "常见 harness 一条命令接入，也提供不预设客户端的
 
 [用 Claude Code 和本地 CLI 跑通一个例子](/zh/guides/claude-code-architecture-diagram)。
 
+## 请 Agent 复查一次修改
+
+> 请在副本里把报表查询改接到副本库。保留订单写入主库的连线。用同一份批准的规则核对前后工程，列出改动的端口和无法判断的路线。改错时只修副本，再检查一次。
+
+`iso_review` 接收修改前后的两个完整工程对象 `before` 和 `after`。让 Agent 读取工程内容，别把文件路径当作参数。只传两个工程会得到差异报告。传入已批准的 `expect` 规则后，查看 `status`、`violations` 和 `unverified`。工具调用成功仍可能返回 `violation`。参考[报表改接练习](/zh/articles/verify-architecture-diagram-changes)复查具体端口。
+
 ## 选择接入方式
 
 ```bash

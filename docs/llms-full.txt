@@ -523,11 +523,19 @@ Source: https://iso-topology.beauty/agent/MCP
 
 Generate editable architecture diagrams through local MCP tools. Connect your existing agent, keep editable projects, and inspect rendering diagnostics.
 
-Connect `isotopo-mcp` to let your agent create diagrams, inspect them and continue editing saved projects. The local stdio server exposes nine tools. Start with the setup below, then follow the [create-and-revise example](/guides/ai-architecture-diagram-workflow).
+Connect `isotopo-mcp` to let your agent create diagrams, inspect them and continue editing saved projects. Start with the setup below, then follow the [create-and-revise example](/guides/ai-architecture-diagram-workflow).
 
 For supported setup commands, see [agent integrations](/agent/clients). For recorded client runs, see [workflow evaluation](./evaluation.md).
 
 New to the tool? Start with the [AI quickstart](../getting-started/00-onboarding.md). For the rationale and complete loop, see [the agent workflow](./workflow.md).
+
+## Did the edit change anything else?
+
+Ask your agent to open both saved projects and pass their **contents** as `before` and `after` to `iso_review`. Keep the baseline read-only. Without a rule you get a comparison. To check a specific change, also pass the contents of the approved [rule file](https://github.com/NexusFox88/iso-topology/blob/main/tools/diagram_review/rules/replica.json) as `expect`.
+
+> Move reporting reads to the replica in a copy. Check that order writes still go to the primary. Show me the changed endpoints and any routes you couldn't check. If the copy fails, fix it and check again with the same rule.
+
+Read `structuredContent` or its JSON text equivalent. A `violation` or `unverified` result is a completed tool call. Only `pass` meets the stated rule. Bad arguments return a tool error. The tool accepts no filesystem paths and saves no files. [Walk through the reporting change](/articles/verify-architecture-diagram-changes).
 
 ## Architecture-first design
 
@@ -645,6 +653,7 @@ Both files include the API artwork, so another machine can redraw the diagram of
 
 | Tool | Arguments | Returns |
 |---|---|---|
+| `iso_review` | Inline `before` and `after` project objects, optional `expect` | Read-only [project comparison](/reference/cli). With a trusted rule, inspect `status`, `violations`, `unverified` and the original `report`. |
 | `iso_design` | `dsl` (required), `format`, `output_dir`, `purpose`, `width`, `previous`, `reflow` | SVG, source, report, layout-state and portable `project.isotopo.json` paths, plus `layout_state`. Pass the accepted state as `previous` with the next source revision to preserve placement. |
 | `iso_node_appearance` | `action: list\|inspect\|build\|apply\|reset` (required); other arguments depend on the action | Lists optional presets and the recipe/assembly references, inspects saved appearances, builds an asset, or applies/resets a target node's appearance. `apply` also accepts a native `assembly` object instead of an asset or executable modeling recipe. Apply/reset return a rendered project and layout state. Use only when custom node styling is requested; reuse saved assets during ordinary edits. |
 | `iso_capabilities` | `section: quickstart\|full` (optional) | Start with `quickstart`: a complete YAML example and a bounded workflow. Omitted or `full` returns the existing complete inventory (shapes, primitives, style keys). |
@@ -3045,6 +3054,8 @@ In this worked example, both switches already have uplinks. **Move Till 2 from S
 | [![The orange link runs down from SW-01 to Till 2.](/assets/solutions/store-current-plan.png)](/assets/solutions/store-current-plan.svg) | [![The orange link now runs across from SW-02 to Till 2.](/assets/solutions/store-pilot-plan.png)](/assets/solutions/store-pilot-plan.svg) |
 | [Download the original project](/assets/solutions/store-current.isotopo.json) | [Download the proposed revision](/assets/solutions/store-pilot.isotopo.json) |
 
+[Try moving one cable in your browser](https://nexusfox88.github.io/iso-topology/?example=store). Choose **Till 2** and **SW-02**, then **Move cable**. Switch to **Top-down** and compare with **Show original**. Return to the edit and download the **Editable project** to keep working in Studio.
+
 Follow the orange line. The till stays put. Its connection changes from the switch above it to the one on its left. The two router uplinks, Till 1 and the guest AP account for the four other links.
 
 ## The switch is right. Is the cable in the right port?
@@ -3151,6 +3162,8 @@ isotopo review --json store-current.isotopo.json wrong.isotopo.json > review.jso
 
 The endpoint check covers this ticket. Read the diagnostics too. Both revisions report uncertain clearance around solid shapes. Open the isometric SVG at full size and follow the lines into the switch faces. The review compares drawings. Confirm the physical patch and test the register separately.
 
+For CI, use the [approved change file](https://github.com/NexusFox88/iso-topology/blob/main/tools/diagram_review/rules/store.json) with [`isotopo verify`](/reference/cli). Build the checker from a trusted checkout that includes `verify`. The [workflow](https://github.com/NexusFox88/iso-topology/blob/main/tools/diagram_review/verify_pr.yml) includes a text summary and two drawings at the same scale.
+
 ## What if the presentation needs a rack view?
 
 [![Two spine switches feed two leaf switches. Each rack has just one link to its leaf.](/assets/solutions/fabric.png)](/solutions/data-center-network)
@@ -3190,7 +3203,22 @@ The first command should fail. The second should pass. Both drawings have the sa
 
 The replica may lag behind the primary. Only send reads there when your application tolerates that delay. A diagram check cannot establish how the running service connects to a database.
 
-## Check the editable project
+## Check the two project revisions with the CLI
+
+From an [iso-topology checkout](https://github.com/NexusFox88/iso-topology), build the CLI and run this example. The rule allows only Reports to move. Both the baseline and the rule should come from the reviewed base commit.
+
+```sh
+go build -o ./isotopo ./cmd/isotopo
+python3 tools/diagram_review/verify_replay.py --write-examples tmp/review-examples
+p=tmp/review-examples/replica
+./isotopo verify "$p/before.isotopo.json" "$p/approved.isotopo.json" --expect "$p/policy.json"
+```
+
+Expect `pass`. Substitute `"$p/wrong.isotopo.json"` as the second file and look for the Orders endpoint. A violation exits 1. Missing evidence or bad input exits 2. Use [the CLI reference](/reference/cli) to allow a particular label change or inspect an unverified route.
+
+For a pull request, the [workflow example](https://github.com/NexusFox88/iso-topology/blob/main/tools/diagram_review/verify_pr.yml) builds the checker from the base commit, reads only the proposed project from the other revision, and attaches both drawings at the same scale. It uses the [Till 2 switch change](/articles/switch-migration-wiring-diagram). For the reporting example, change the project path to `docs/assets/read-routing/replica.isotopo.json` and the case argument to `replica`.
+
+## Compare with a complete approved drawing
 
 From the [repository](https://github.com/NexusFox88/iso-topology) root, unpack the same files into a temporary directory. The following example runs in a POSIX shell inside a Python virtual environment.
 
@@ -5043,6 +5071,8 @@ One return request, two specialists. Trace who can read the order and who only n
 
 [![The customer talks to a supervisor. One branch leads through Orders to the order database. A separate branch leads through Returns to policy.](/assets/field-notes/langchain-multi-agent.png)](/assets/field-notes/langchain-multi-agent.svg)
 
+[Rename the two specialists in your browser](https://nexusfox88.github.io/iso-topology/?example=team). Compare the arrows with **Show original**, then return to the edit and download the **Editable project** for Studio.
+
 “Can I return standard order 41 on May 10, 2026?”
 
 The support agent needs a delivery date and a return window. Give it two calls, `orders(order_id)` and `returns(category)`. Orders looks up the delivery. Returns can read the policy without seeing the order number.
@@ -5127,6 +5157,8 @@ Two orders at 30 dollars each should add up to 60. Trace the query that returned
 [Edit with your agent](#edit-the-diagram-with-your-agent) · [Project](/assets/field-notes/langchain-sql-agent.isotopo.json) · [SVG](/assets/field-notes/langchain-sql-agent.svg) · [Exercises](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/labs/field-notes-v1.zip)
 
 [![A question leads to table discovery, schema inspection and a draft query. The query passes through a check before execution and the final answer.](/assets/field-notes/langchain-sql-agent.png)](/assets/field-notes/langchain-sql-agent.svg)
+
+[Rename Check to Compile in your browser](https://nexusfox88.github.io/iso-topology/?example=sql). Compare the arrows with **Show original**, then return to the edit and download the **Editable project** for Studio.
 
 A sales analyst asks, “What is the full value of all orders that include tea?” The query runs without errors. To find the extra 30 dollars, look at the rows that reach the sum.
 
@@ -8863,6 +8895,21 @@ If the arrows mean different things in each diagram, keep their shared IDs and l
 
 The [runnable shared-inventory example](https://github.com/NexusFox88/iso-topology-diagrams-example/tree/main/multi-view) implements this pattern with a Kubernetes request view and an ownership view. Its small Python generator belongs to the example repository; iso-topology itself does not provide automatic synchronization between arbitrary diagram files or import a live cluster.
 
+## Hand off both views of the same wiring
+
+Download the [store project](/assets/solutions/store-pilot.isotopo.json) and open it in Studio. Under **Export → Both views + project**, select **Start and end**. Choose **Router** and **Till 2**. The highlighted path should run through **SW-02** in both views. If several paths connect the endpoints, choose **Pick connections in order** and select each cable by its ports.
+
+Add a note for the next shift and download the ZIP. Send the original views with the highlighted pair so the reader can still check the other till. The project includes the source, comments and layout. Check those before sharing it outside the team.
+
+The equivalent CLI export and a repeat check use the same input file, flags and tool version.
+
+```bash
+isotopo bundle store-pilot.isotopo.json handoff --from edge --to lane2
+isotopo bundle store-pilot.isotopo.json handoff --from edge --to lane2 --check
+```
+
+Open `handoff/README.txt` for the endpoints. To edit offline, run `isotopo studio handoff/project.isotopo.json` with the installed CLI. A matching bundle shows that the files belong together. To check which cables changed, [compare against the old project](/articles/verify-architecture-diagram-changes).
+
 ## Separate shared identity from view-specific relationships
 
 The [Kubernetes tutorial](../examples/kubernetes-architecture.md) explains why a Service-to-Pod request edge differs from a ReplicaSet-to-Pod ownership edge. The two views share the same conceptual Pods but answer different questions.
@@ -9233,6 +9280,8 @@ Check saved positions **before** rendering. An explicit offset can put a moved n
 See [source and layout](../concepts/source-and-layout.md) for the ownership model. Reproducible comparisons also require the same renderer and resources.
 
 ## Can I recover the version from before an AI edit?
+
+If you have an older `.isotopo.json` file, open the current project in [Studio](./studio.md). Click the filename and choose **Compare versions**. Select the older file and inspect **Original**. Choose **Save original as a new project** and enter a new name. Reopen that file and check the node you pinned. The current project stays in place.
 
 The project file saves one snapshot. Git can recover earlier snapshots you committed. If you started with a different board editor, keep its original board for its own revision history. An exported picture cannot carry that history into Studio.
 
@@ -10238,6 +10287,38 @@ Editing a connection? [Switch reporting reads to a replica](./open-source-archit
 **To edit your own file**, run `isotopo studio input.yaml` with the installed CLI. Studio saves to that file, so make a copy first if you want to keep the original. Running `isotopo studio` opens `architecture.yaml` in the current directory and creates a starter if it is missing. Stop the server with Ctrl+C.
 
 `isotopo serve` also opens Studio. Use `ISOTOPO_PORT=9000 isotopo serve input.yaml` to choose another port. An exported HTML preview has no local file connection.
+
+## Try a change without overwriting the project
+
+Open an `.isotopo.json` project. Click the filename, then **Try edits on a copy** before you make a change. The header now says **Copy · autosave off**. If you change your mind, use Undo. To keep the result, choose **Save a new project** in the same menu and give it a new name. Reopen that file in Studio to edit it with autosave.
+
+To review two files, open the proposed version and choose **Compare versions**. Pick the original project. You can also supply an [expected change file](/articles/verify-architecture-diagram-changes). Select a removed connection to see it on the original drawing, then select an added connection to check its destination. Switch projections to see the same selection from above.
+
+**Save original as a new project** writes the selected baseline next to the open file. A name conflict leaves both files untouched. If the folder is read-only, use **Export → Project file** to download the current edit elsewhere.
+
+## Where do the reports read from?
+
+The client calls the API, which writes to the primary database. Reports read from a replica. We haven't confirmed how the data gets there, so leave the two databases unconnected.
+
+![The blue primary accepts writes from the API. The orange reporting service reads from the replica on a separate path.](/assets/studio-handoff/orders.svg)
+
+[Start with five unconnected nodes](/assets/studio-handoff/starter.isotopo.json) · [Watch the edit](/assets/studio-handoff/edit.mp4) · [Open the finished project](/assets/studio-handoff/orders.isotopo.json) · [Check the arrows from above](/assets/studio-handoff/orders-plan.svg)
+
+1. Run `isotopo studio starter.isotopo.json` and choose **Try edits on a copy**. Double-click **Service**. Under **Icon & Text**, change its label to **API** and pick a local SVG or PNG. If the file is missing, keep the built-in icon or choose another file. Leave the ID `api` in place.
+2. Drag from the right port of **Client** to the left port of **API**. Repeat for **API → Primary** and **Reports → Replica**. Select a line to change its width. The recording uses 6. To remove an extra line, select it and press Delete.
+3. Switch to **Top view**. Follow the arrows from Reports. Only Replica should be reachable. Save as `orders.isotopo.json` and reopen it from a different folder to check the embedded logo.
+
+To make the same change with an agent, give it the starter project and this instruction.
+
+```text
+Open starter.isotopo.json. Keep the five IDs and their positions.
+Change the display name of api to API. Use only a logo file I select.
+If it's missing, ask me or leave the built-in icon. Don't upload my files.
+Connect client → api → primary and reports → replica.
+Use port-right to port-left, triangle arrows and stroke width 6.
+List replication as an open question. Ask before adding any other edge.
+Save a new orders.isotopo.json and check all three arrows in both views.
+```
 
 ## Add your own logo
 
@@ -11678,7 +11759,46 @@ a reproducible detour.
 
 Exit 0 means the comparison ran, even if a route changed or needs inspection.
 Invalid arguments, unreadable files and unsupported projects exit 2.
-Use the JSON findings for any project-specific CI policy.
+### `isotopo bundle` — deliver both projections
+
+```bash
+isotopo bundle project.isotopo.json out
+isotopo bundle project.isotopo.json out --check
+```
+
+Choose a new or empty directory. The bundle contains the saved project, `iso.svg`, `top.svg`, a reading guide and `manifest.json` with hashes, tool version, directed endpoints and diagnostics for each projection. `--check` regenerates the expected files from your trusted input and compares their bytes. Repeat the export options on the same version and platform, including the rasterizer if applicable.
+
+| Option | Result |
+| --- | --- |
+| `--png` | Add a PNG of each full view. Install resvg first. |
+| `--from edge --to lane2` | Add two highlighted SVGs for a unique directed path. Use node IDs. |
+| `--edges 1,4` | Select an ordered sequence of zero-based connection numbers in this exact revision. Check the ports in the manifest after editing. |
+| `--note "Check the second register"` | Include a short handoff note. |
+
+[Try this with the store project](/guides/keep-diagram-views-consistent). A project may contain sensitive comments or embedded artwork. Review the source and note before distributing a bundle.
+
+### `isotopo verify` — check an approved change
+
+Give the command two version 1 projects and a separate JSON rule. From a repository checkout, build the local CLI and check the switch migration.
+
+```sh
+go build -o ./isotopo ./cmd/isotopo
+./isotopo verify docs/assets/solutions/store-current.isotopo.json docs/assets/solutions/store-pilot.isotopo.json --expect tools/diagram_review/rules/store.json --json
+```
+
+The [store rule](https://github.com/NexusFox88/iso-topology/blob/main/tools/diagram_review/rules/store.json) replaces exactly one directed connection. Its ports matter. Repeated entries count separately. Omitted change lists must stay empty. A minimal `{"version":1}` asks for no changes.
+
+| Rule | Meaning |
+| --- | --- |
+| `nodes.add` and `nodes.remove` | Arrays of stable node ID paths. For nested nodes, use the escaped paths shown by `review`. Check the returned `added_nodes` details separately. A new ID alone cannot establish a component's intended behavior. |
+| `nodes.labels` | Map an existing ID path to its new label, for example `{"check":"Compile"}`. A different value or an omitted rename fails. |
+| `connections.add` and `connections.remove` | Each item has `from` and `to` exactly as shown by `review`. Changing ports removes one connection and adds another. |
+| `preserve.positions` | Defaults to true. Set false to allow coordinate changes. Locks, styles and project settings are still checked. |
+| `preserve.routes` | Defaults to true. Set false to allow rerouting. Ambiguous parallel edges still lack a unique match for their attributes. |
+
+Exit **0** means `pass`. Exit **1** means `violation`, even if some paths also lack evidence. Exit **2** means `unverified` or an input error. For a completed check, `--json` includes `status`, `violations`, `unverified` and the original `report`. A malformed file or rule produces an error on stderr. Existing clearance warnings remain in the report. Review the drawing before accepting it.
+
+Keep the rule and baseline on the trusted branch. The [reporting example](/articles/verify-architecture-diagram-changes) shows the difference between reviewing an edit and approving it.
 
 ### `isotopo render` — produce SVG + embed assets
 
@@ -15206,7 +15326,24 @@ python3 check.py correct.svg
 
 这个检查只能证明图里画了什么。线上服务究竟连到哪个数据库，还要看应用配置和运行记录。
 
-## 再查交给下一个人的项目
+## 让 CLI 核对这次改动
+
+在 [iso-topology 仓库](https://github.com/NexusFox88/iso-topology)根目录运行下面的命令。第一份工程让报表读主库，第二份让报表读副本。规则只允许修改报表的那条线。
+
+```sh
+go build -o ./isotopo ./cmd/isotopo
+python3 tools/diagram_review/verify_replay.py --write-examples tmp/review-examples
+p=tmp/review-examples/replica
+./isotopo verify "$p/before.isotopo.json" "$p/approved.isotopo.json" --expect "$p/policy.json"
+```
+
+第一次应看到 `pass`。把第二个文件换成同目录下的 `"$p/wrong.isotopo.json"`，结果应列出多改的 Orders 端口。`review` 只列差异，`verify` 会按规则判定。返回码 0 表示符合预期，1 表示违反规则，2 表示证据不足或输入有误。加 `--json` 可以同时查看违规项、无法核验的路线和原始报告。历史告警仍需查看。
+
+[规则文件](https://github.com/NexusFox88/iso-topology/blob/main/tools/diagram_review/rules/replica.json)按方向、端口和次数核对连线。没有列出的节点和连接要保持原样。位置与路线默认都要保留。若只想把检查步骤改名，可以单独使用 `{"version":1,"nodes":{"labels":{"check":"Compile"}}}`，再对照修改前后的 SQL 工程。
+
+[工作流示例](https://github.com/NexusFox88/iso-topology/blob/main/tools/diagram_review/verify_pr.yml)从目标分支的固定提交读取基线、规则和工具，只从 PR 读取候选工程。摘要会列出改动的端点，附件有两张同尺度的图。示例演示门店换线。用于报表时，把候选路径改为 `docs/assets/read-routing/replica.isotopo.json`，把传给脚本的场景参数改为 `replica`。
+
+## 已有完整目标图时，直接比较两份工程
 
 在 [iso-topology 仓库](https://github.com/NexusFox88/iso-topology)根目录打开终端，进入 Python 虚拟环境后运行以下命令。
 
@@ -16036,6 +16173,8 @@ Source: https://iso-topology.beauty/zh/examples/langchain-multi-agent
 
 [![主管把订单交给 Orders 查询送达日期，把商品类别交给 Returns 查询退货期限](/assets/field-notes/langchain-multi-agent.png)](/assets/field-notes/langchain-multi-agent.svg)
 
+[在浏览器里把两个分支改名为 Delivery 和 Policy FAQ](https://nexusfox88.github.io/iso-topology/?example=team)。用 **Show original** 对照连线，回到修改稿后点 **Editable project**，可在 Studio 接着改。
+
 “41 号订单是普通商品，5 月 10 日还能退吗？” 主管需要知道送达时间和退货期限。让订单助手查日期，让政策助手查期限。查政策时，连订单号都可以省掉。
 
 ## 哪些工具交给主管？
@@ -16100,6 +16239,8 @@ Source: https://iso-topology.beauty/zh/examples/langchain-sql-agent
 [让 Agent 改图](#让-agent-修改这张图) · [下载工程](/assets/field-notes/langchain-sql-agent.isotopo.json) · [放大 SVG](/assets/field-notes/langchain-sql-agent.svg) · [下载练习包](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/labs/field-notes-v1.zip)
 
 [![从问题开始，选表、读表结构、拟定 SQL、检查、执行并回答](/assets/field-notes/langchain-sql-agent.png)](/assets/field-notes/langchain-sql-agent.svg)
+
+[在浏览器里把 Check 改成 Compile](https://nexusfox88.github.io/iso-topology/?example=sql)。用 **Show original** 对照连线，回到修改稿后点 **Editable project**，可在 Studio 接着改。
 
 分析师问：“含茶叶的订单，整单金额一共是多少？” 图中橙色的 Check 通过后，查询顺利执行，金额却算错了。先看看哪些明细进入了求和。
 
@@ -16325,6 +16466,12 @@ Source: https://iso-topology.beauty/zh/guides/agent-clients
 想直接给 Agent 增加绘图工作流？[安装 draw-iso-diagram Skill](/zh/agent/skill)。Skill 可以复用现有 CLI 或 MCP，无需为了安装 Skill 再添加一个 MCP server。
 
 [用 Claude Code 和本地 CLI 跑通一个例子](/zh/guides/claude-code-architecture-diagram)。
+
+## 请 Agent 复查一次修改
+
+> 请在副本里把报表查询改接到副本库。保留订单写入主库的连线。用同一份批准的规则核对前后工程，列出改动的端口和无法判断的路线。改错时只修副本，再检查一次。
+
+`iso_review` 接收修改前后的两个完整工程对象 `before` 和 `after`。让 Agent 读取工程内容，别把文件路径当作参数。只传两个工程会得到差异报告。传入已批准的 `expect` 规则后，查看 `status`、`violations` 和 `unverified`。工具调用成功仍可能返回 `violation`。参考[报表改接练习](/zh/articles/verify-architecture-diagram-changes)复查具体端口。
 
 ## 选择接入方式
 
@@ -17455,6 +17602,21 @@ Source: https://iso-topology.beauty/zh/guides/keep-diagram-views-consistent
 
 [可运行示例仓库](https://github.com/NexusFox88/iso-topology-diagrams-example/tree/main/multi-view)用 Kubernetes 请求视图和管理视图演示这套流程。Python 生成器属于该示例仓库；iso-topology 本身没有自动同步任意图文件或扫描真实集群的功能。
 
+## 把同一份布线图交给下一班同事
+
+下载[门店工程](/assets/solutions/store-pilot.isotopo.json)，在 Studio 里打开。选 **导出 → 两种视图与工程**，以 **Router** 为起点、**Till 2** 为终点。切换平面和等距视图，两张图里都应经过 **SW-02**。如果有多条路线，选 **按顺序选择连线**，通过端口逐段确认。
+
+写下换线说明，再下载 ZIP。把两张原图和两张路径图一起发给同事，方便对方核对另一台收银机。工程包含源文件、注释和布局，对外分享前请检查这些内容。
+
+以下命令先导出，再用相同的输入文件、参数和工具版本复核。
+
+```bash
+isotopo bundle store-pilot.isotopo.json handoff --from edge --to lane2
+isotopo bundle store-pilot.isotopo.json handoff --from edge --to lane2 --check
+```
+
+用 `handoff/README.txt` 核对端点。在装有 CLI 的机器上运行 `isotopo studio handoff/project.isotopo.json`，断网也能继续编辑。复核通过说明这套文件彼此匹配。要判断实际换了哪根线，仍需[与旧工程对比](/zh/articles/verify-architecture-diagram-changes)。
+
 ## 共享组件身份，分别定义关系
 
 [Kubernetes 双视图教程](../examples/kubernetes-architecture.md)说明了 Service 到 Pod 的请求关系，与 ReplicaSet 到 Pod 的拥有关系为何不同。两张图共享概念副本，但不能共享一套不加区分的箭头含义。
@@ -17708,6 +17870,38 @@ npx --yes --package=@nexusfox88/iso-topology@latest isotopo studio start.isotopo
 **打开自己的图**时，已安装 CLI 的用户可以运行 `isotopo studio input.yaml`。Studio 会自动写回打开的文件，想保留原版请先复制一份。运行 `isotopo studio` 会打开当前目录的 `architecture.yaml`，文件不存在时会创建示例。按 Ctrl+C 停止本地服务。
 
 YAML 支持画布操作。普通 JSON 和 D2 文件可在源码面板编辑和预览，部分画布操作受限。
+
+## 先试改，确认后再另存
+
+打开 `.isotopo.json` 工程，点页头文件名，在第一次修改前选择**从副本试改**。页头会显示“副本 · 未自动保存”。改完后可以撤销，也可以从同一菜单选择**另存为新工程**。用新文件名保存，重新打开它，Studio 才会对新文件自动保存。
+
+评审时打开修改稿，选择**比较两个版本**，再选原工程。手头有[预期变更规则](/zh/articles/verify-architecture-diagram-changes)时，可以一起选入。点移除的连线看原图，点新增的连线核对新端点。切到平面图会保留当前选择。
+
+要找回旧版，选择**将基线恢复为新工程**。Studio 会在当前目录创建文件，重名时会要求换名。目录只读时，可以从**导出**菜单下载当前修改稿。
+
+## 报表到底读哪一个库？
+
+客户端调用 API，API 写入主库。报表服务从副本读取数据。我们还没确认数据如何同步，所以先把两条业务路径分开，主库和副本之间留空。
+
+![客户端经过 API 写入深蓝色主库。橙色的报表服务单独读取浅蓝色副本。](/assets/studio-handoff/orders.svg)
+
+[下载未接线的起始工程](/assets/studio-handoff/starter.isotopo.json) · [看手动接线录屏](/assets/studio-handoff/edit.mp4) · [下载完成工程](/assets/studio-handoff/orders.isotopo.json) · [从上方核对箭头](/assets/studio-handoff/orders-plan.svg)
+
+1. 运行 `isotopo studio starter.isotopo.json` 并选择在副本上试改。双击 **Service**，在图标与文字面板把显示名改成 **API**，保留 `api` 这个 ID。选择本地 SVG 或 PNG。找不到文件时，可以重选，或先保留内置图标。
+2. 从 **Client** 的右侧端口拖到 **API** 的左侧端口。同样接好 **API → Primary** 和 **Reports → Replica**。选中连线可以调线宽，录屏里用的是 6。接错了就选中连线，按 Delete 删除。
+3. 切到平面图。从 Reports 沿箭头走，应该只能到达 Replica。另存为 `orders.isotopo.json`，换个目录重开，确认内嵌的 Logo 还在。
+
+也可以把起始工程和这段指令交给 Agent。
+
+```text
+打开 starter.isotopo.json，保留五个节点的 ID 和位置。
+把 api 的显示名改为 API。只用我选定的 Logo 文件。
+文件缺失时询问我或保留内置图标。不要上传我的文件。
+连接 client → api → primary 和 reports → replica。
+从 port-right 接到 port-left，使用三角箭头，线宽设为 6。
+把复制方向列为待确认事项。添加其他连线前先问我。
+另存为 orders.isotopo.json，在两种视图里核对三条箭头。
+```
 
 ## 换成自己的 Logo
 

@@ -9,6 +9,8 @@ mode: "wide"
 
 [![主管把订单交给 Orders 查询送达日期，把商品类别交给 Returns 查询退货期限](/assets/field-notes/langchain-multi-agent.png)](/assets/field-notes/langchain-multi-agent.svg)
 
+[在浏览器里把两个分支改名为 Delivery 和 Policy FAQ](https://nexusfox88.github.io/iso-topology/?example=team)。用 **Show original** 对照连线，回到修改稿后点 **Editable project**，可在 Studio 接着改。
+
 “41 号订单是普通商品，5 月 10 日还能退吗？” 主管需要知道送达时间和退货期限。让订单助手查日期，让政策助手查期限。查政策时，连订单号都可以省掉。
 
 ## 哪些工具交给主管？

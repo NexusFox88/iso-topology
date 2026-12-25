@@ -1,0 +1,44 @@
+# Copy to .github/workflows after the trusted base includes verify and its rules.
+name: Review the store switch
+on:
+  pull_request:
+    paths: ["docs/assets/solutions/store-pilot.isotopo.json"]
+permissions:
+  contents: read
+jobs:
+  store:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          path: proposed
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+          sparse-checkout: docs/assets/solutions/store-pilot.isotopo.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Build the verifier at the exact base revision
+        run: go build -o "$RUNNER_TEMP/isotopo" ./cmd/isotopo
+      - name: Check Till 2
+        run: |
+          git -C proposed show HEAD:docs/assets/solutions/store-pilot.isotopo.json > "$RUNNER_TEMP/candidate.isotopo.json"
+          python3 tools/diagram_review/verify_pr.py store "$RUNNER_TEMP/candidate.isotopo.json" review-artifact --cli "$RUNNER_TEMP/isotopo"
+      - if: always()
+        run: |
+          if test -f review-artifact/summary.md; then
+            cat review-artifact/summary.md >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo 'No review report. Check the project format and base revision.' >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: store-review
+          path: review-artifact/

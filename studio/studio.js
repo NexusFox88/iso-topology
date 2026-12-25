@@ -3,6 +3,7 @@
 const LANG={{LANGQ}}, PATH={{PATHQ}};
 const FILENAME=PATH.split('/').pop();
 const srcEl=document.getElementById('src'), hlEl=document.getElementById('hl'), gutEl=document.getElementById('gut');
+let copySession=null;
 let ORIGINAL=srcEl.value; const DRAFTKEY='isotopo-draft:'+PATH;
 const designBootstrap=document.getElementById('design-state');
 const DESIGN_MODE=!!designBootstrap;
@@ -18,6 +19,7 @@ function restoreSnapshot(value){
  else srcEl.value=value;
 }
 function persistDraft(){
+ if(copySession)return;
  try{dirty?localStorage.setItem(DRAFTKEY,DESIGN_MODE?JSON.stringify(snapshot()):srcEl.value):localStorage.removeItem(DRAFTKEY);}catch(_){}
 }
 function designIsCurrent(){return !DESIGN_MODE||(designValid&&srcEl.value===acceptedDesignSource&&stateKey()===acceptedDesignLayout);}
@@ -68,12 +70,13 @@ function setDirty(d){
   saveState=d?"pending":"saved"; saveMessage="";
   updateSavePolicy();
   document.getElementById('discard').hidden=!d;
-  if(DESIGN_MODE)document.querySelectorAll('[onclick="exportSVG()"],[onclick="exportPNG()"],#projectexport').forEach(el=>el.disabled=!designIsCurrent());
+  if(DESIGN_MODE)document.querySelectorAll('[onclick="exportSVG()"],[onclick="exportPNG()"],#projectexport,#bundleexport').forEach(el=>el.disabled=!designIsCurrent());
   // any dirty-state change makes a leftover pending draft moot (a fresh edit
   // overwrote it; a revert/save resolved it) — drop the restore affordance.
   const r=document.getElementById('restore'); if(r) r.hidden=true;
 }
 function discardDraft(){
+  if(copySession){pushUndo();applyHistory(copySession.start);return;}
   try{localStorage.removeItem(DRAFTKEY);}catch(_){}
   if(location.hash.indexOf('#src=')===0){
     try{history.replaceState(null,'',location.pathname+location.search);}catch(_){}
@@ -103,7 +106,7 @@ const I18N={
     nodes:"Nodes", issues:"Issues", no_issues:"No issues in the current render.", properties:"Properties", source:"Source", inspector:"Inspector", export:"Export", add_node:"Add node", canvas_workspace:"Canvas", undo:"Undo (⌘Z)", redo:"Redo (⌘⇧Z)",
     canvas_title:"Your diagram", selection_empty:"Select a node or connection to edit its properties.", canvas_settings:"Canvas & background",
     guide_move:"Move around", guide_move_detail:"Drag empty canvas to pan. Scroll to zoom.", guide_edit:"Edit an object", guide_edit_detail:"Select to resize or change direction. Double-click for all settings.", guide_connect:"Connect nodes", guide_connect_detail:"Hover a node, then drag its connection handle to another node.",
-    exp_project:"Project file", recompose:"Recompose", purpose:"Use", purpose_overview:"README overview", purpose_explanation:"Detailed explanation", purpose_deployment:"Deployment map",
+    try_copy:"Try edits on a copy", save_copy:"Save a new project…", compare_project:"Compare versions…", exp_project:"Project file", recompose:"Recompose", purpose:"Use", purpose_overview:"README overview", purpose_explanation:"Detailed explanation", purpose_deployment:"Deployment map",
     brand_sub:"isometric diagrams as code", save_policy:"Auto-saved to file", save_static:"Static preview · no file sync", save_pending:"Unsaved changes", save_busy:"Saving…", save_error:"Not saved", save_offline:"Renderer offline", close:"Close", source_editor:"Diagram source", lang_title:"Language · 语言",
     stale:"showing last good render",
     exp_svg:"SVG image", t_exp_svg:"download exactly what the canvas shows (last good render if the source is broken)",
@@ -148,7 +151,7 @@ const I18N={
     nodes:"节点", issues:"问题", no_issues:"当前图形未发现问题。", properties:"属性", source:"源码", inspector:"检查器", export:"导出", add_node:"添加节点", canvas_workspace:"画布", undo:"撤销 (⌘Z)", redo:"重做 (⌘⇧Z)",
     canvas_title:"图形设置", selection_empty:"选中节点或连线，即可编辑它的属性。", canvas_settings:"画布与背景",
     guide_move:"浏览画布", guide_move_detail:"拖动空白区域平移，滚轮缩放。", guide_edit:"编辑对象", guide_edit_detail:"选中后调整尺寸或方向，双击打开全部设置。", guide_connect:"连接节点", guide_connect_detail:"悬停节点，将连线手柄拖到另一个节点。",
-    exp_project:"项目文件", recompose:"重新构图", purpose:"用途", purpose_overview:"README 概览", purpose_explanation:"详细说明", purpose_deployment:"部署视图",
+    try_copy:"从副本试改", save_copy:"另存为新工程…", compare_project:"比较两个版本…", exp_project:"项目文件", recompose:"重新构图", purpose:"用途", purpose_overview:"README 概览", purpose_explanation:"详细说明", purpose_deployment:"部署视图",
     brand_sub:"代码即等距架构图", save_policy:"已自动保存到文件", save_static:"静态预览 · 不同步文件", save_pending:"有未保存的修改", save_busy:"保存中…", save_error:"未保存", save_offline:"渲染器离线", close:"关闭", source_editor:"图形源码", lang_title:"Language · 语言",
     stale:"显示上一次成功的渲染",
     exp_svg:"SVG image", t_exp_svg:"下载画布当前所见(源码出错时为上次成功的渲染)",
@@ -737,6 +740,7 @@ async function commitConnection(fromId,fromAnchor,toId,toAnchor){
   try{
     const source=srcEl.value,revision=designRevision,projection=VIEWMODE;
     let url='/api/op?op=add-edge&from='+encodeURIComponent(fromId)+'&to='+encodeURIComponent(toId)+'&format='+encodeURIComponent(LANG);
+    if(DESIGN_MODE) url+='&arrow=triangle';
     if(fromAnchor) url+='&fanchor='+encodeURIComponent(fromAnchor);
     if(toAnchor)   url+='&tanchor='+encodeURIComponent(toAnchor);
     const r=await studioFetch(url+projQS(),{method:'POST',body:srcEl.value});
@@ -2579,6 +2583,14 @@ function markRendered(){setStatus('ok',L('rendered')+' '+nowTime(),L('t_insync')
 function updateSavePolicy(){
   const el=document.querySelector(".save-policy");
   if(!el) return;
+  if(copySession){
+    const same=JSON.stringify(snapshot())===copySession.saved;
+    el.textContent=UILANG==='zh'?(same?'副本已保存':'副本 · 未自动保存'):(same?'Copy saved':'Copy · autosave off');
+    el.dataset.state=same?'saved':'pending';
+    el.title=copySession.name||el.textContent;
+    document.getElementById('save-retry').hidden=true;
+    return;
+  }
   const key=!location.protocol.startsWith('http')?"save_static":!serverOK?"save_offline":
     ({saved:"save_policy",pending:"save_pending",saving:"save_busy",error:"save_error"}[saveState]);
   el.textContent=L(key); el.dataset.state=serverOK?saveState:"offline";
@@ -2710,7 +2722,7 @@ srcEl.addEventListener('input',()=>{
    comparing against it makes our own saves not read as external changes. */
 let lastSynced=ORIGINAL, lastTypeTime=0, syncing=false;
 async function syncTick(){
-  if(syncing || !serverOK || !location.protocol.startsWith('http') || selectionSession?.pending()) return;
+  if(copySession||document.querySelector("#revision-review[open],#bundle-preview[open]") || syncing || !serverOK || !location.protocol.startsWith('http') || selectionSession?.pending()) return;
   const cur=srcEl.value,curLayout=stateKey(),revision=designRevision;
   syncing=true;
   try{
@@ -2734,7 +2746,7 @@ async function syncTick(){
     const r=await studioFetch('/api/source'); if(!r.ok) return;
     const raw=await r.text(),project=DESIGN_MODE?JSON.parse(raw):null;
     const disk=DESIGN_MODE?project.source:raw,diskLayout=DESIGN_MODE?JSON.stringify(project.layout_state):curLayout;
-    if(srcEl.value!==cur||stateKey()!==curLayout||designRevision!==revision) return; // Includes undo/redo back to the same source/state while this read was in flight.
+    if(copySession||document.querySelector("#revision-review[open],#bundle-preview[open]")||srcEl.value!==cur||stateKey()!==curLayout||designRevision!==revision) return; // Includes undo/redo back to the same source/state while this read was in flight.
     if(disk!==lastSynced||(DESIGN_MODE&&diskLayout!==lastSyncedLayout)){
       if(DESIGN_MODE){layoutState=project.layout_state;savedLayout=lastSyncedLayout=diskLayout;undoStack=[];redoStack=[];refreshHistoryControls();}
       lastSynced=disk; ORIGINAL=disk; srcEl.value=disk; setDirty(false);
@@ -2996,10 +3008,12 @@ async function downloadCopy(){
 // baseline (so the dirty flag clears and "revert" reverts to it) and the local
 // draft is dropped. The server parse-guards, so a broken doc never clobbers.
 async function overwriteFile(){
+  if(copySession||document.querySelector("#revision-review[open],#bundle-preview[open]"))return;
   if(selectionSession&&!await selectionSession.flush())return;
   if(!serverOK){ setStatus('err',L('offline'),L('t_offline_write')); return; }
-  if(syncing) return;
+  if(syncing||copySession) return;
   if(DESIGN_MODE&&!designIsCurrent()){await rerender();if(!designIsCurrent())return;}
+  if(copySession||document.getElementById('revision-review')?.open)return;
   syncing=true; const cur=srcEl.value; saveState='saving'; updateSavePolicy();
   const btn=document.getElementById('overwrite'); const prev=btn?btn.textContent:'';
   if(btn){ btn.disabled=true; btn.textContent=L('saving'); }
@@ -3056,6 +3070,14 @@ async function downloadProject(){
 for(const id of ['projectexport','recompose','purpose-control']){const el=document.getElementById(id);if(el)el.hidden=!DESIGN_MODE;}
 if(DESIGN_MODE){const browse=document.querySelector('[data-i18n="foot_browse"]');if(browse)browse.hidden=true;}
 buildMap(); paint(null); wireHover(); wireDrag(); renderPath(); adaptStage();
+// Keep smaller drawings at their native size. On first open only, make the
+// entire project visible before the user begins panning or editing.
+if(DESIGN_MODE)requestAnimationFrame(()=>{
+  const drawing=zoomer.querySelector('svg')?.getBoundingClientRect();
+  const box=viewport.getBoundingClientRect();
+  if(drawing&&box.width>32&&box.height>32&&scale===1&&!panX&&!panY&&
+    (drawing.width>box.width-32||drawing.height>box.height-32))fitView();
+});
 applyI18n();
 probe().then(()=>{if(serverOK)rerender();});
 if(location.protocol.startsWith('http')) setInterval(probe,5000);

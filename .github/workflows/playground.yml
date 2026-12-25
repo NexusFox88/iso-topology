@@ -3,7 +3,7 @@ on:
   push:
     branches: [main]
   pull_request:
-    paths: ['playground/**', '**/*.go', 'go.mod', 'go.sum', 'tools/*coverage_report.py', 'scripts/build-playground.sh', 'tools/test-node-appearance-browser.mjs', 'tools/playground_smoke.py', 'tools/playground_startup_test.py', 'tools/diagram_review/**', '.github/workflows/playground.yml']
+    paths: ['playground/**', '**/*.go', 'go.mod', 'go.sum', 'tools/*coverage_report.py', 'scripts/build-playground.sh', 'tools/test-node-appearance-browser.mjs', 'tools/playground_smoke.py', 'tools/playground_handoffs.py', 'tools/playground_startup_test.py', 'tools/diagram_review/**', '.github/workflows/playground.yml']
   workflow_dispatch:
 permissions:
   contents: read

@@ -10,11 +10,12 @@ import (
 var needsFullEngine = func() bool { return false }
 
 func main() {
+	var page browserSession
 	callback := js.FuncOf(func(this js.Value, args []js.Value) any {
 		if len(args) != 1 {
 			return `{"error":"Expected one request"}`
 		}
-		result := process(args[0].String())
+		result := page.process(args[0].String())
 		if needsFullEngine() {
 			return `{"needsFullEngine":true}`
 		}

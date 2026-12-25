@@ -8,6 +8,14 @@ cp docs/assets/aws-agent/before.yaml dist/playground/aws.yaml
 cp docs/assets/read-routing/primary.yaml dist/playground/replica.yaml
 cp docs/assets/aws-agent/before.png dist/playground/aws.png
 cp docs/assets/read-routing/primary.png dist/playground/replica.png
+copy_exercise() {
+  cp "docs/assets/$2.isotopo.json" "dist/playground/$1.isotopo.json"
+  cp "docs/assets/$2.png" "dist/playground/$1.png"
+  cp "tools/diagram_review/rules/$1.json" "dist/playground/$1.rule.json"
+}
+copy_exercise store solutions/store-current
+copy_exercise sql field-notes/langchain-sql-agent
+copy_exercise team field-notes/langchain-multi-agent
 node --input-type=module -e 'import {templates} from "./playground/templates.js"; console.log(JSON.stringify(templates))' |
   go run ./cmd/isotopo-playground --previews
 cp "$(go env GOROOT)/lib/wasm/wasm_exec.js" dist/playground/

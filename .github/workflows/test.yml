@@ -52,7 +52,9 @@ jobs:
         with:
           python-version: '3.12'
       - name: Install browser test client
-        run: python3 -m pip install websocket-client==1.9.0
+        run: |
+          python3 -m pip install websocket-client==1.9.0 playwright==1.56.0
+          python3 -m playwright install chromium
       - name: Studio browser regressions
         run: scripts/check.sh studio
 

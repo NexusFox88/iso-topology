@@ -9,6 +9,8 @@ mode: "wide"
 
 [![从问题开始，选表、读表结构、拟定 SQL、检查、执行并回答](/assets/field-notes/langchain-sql-agent.png)](/assets/field-notes/langchain-sql-agent.svg)
 
+[在浏览器里把 Check 改成 Compile](https://nexusfox88.github.io/iso-topology/?example=sql)。用 **Show original** 对照连线，回到修改稿后点 **Editable project**，可在 Studio 接着改。
+
 分析师问：“含茶叶的订单，整单金额一共是多少？” 图中橙色的 Check 通过后，查询顺利执行，金额却算错了。先看看哪些明细进入了求和。
 
 ## 先把求和去掉

@@ -68,6 +68,7 @@ type Connections struct {
 }
 
 type snapshot struct {
+	format      string
 	doc         *iso.Document
 	state       iso.LayoutState
 	parts       map[string]*iso.CompositePart
@@ -81,9 +82,17 @@ type snapshot struct {
 // Compare replays each project in isolation, as "design project.isotopo.json"
 // would. The accepted layout is evidence, never replaced by the replay result.
 func Compare(ctx context.Context, before, after []byte) (Report, error) {
+	a, b, err := readPair(ctx, before, after)
+	if err != nil {
+		return Report{}, err
+	}
+	return compareSnapshots(a, b), nil
+}
+
+func readPair(ctx context.Context, before, after []byte) (snapshot, snapshot, error) {
 	a, err := read(ctx, before)
 	if err != nil {
-		return Report{}, fmt.Errorf("before: %w", err)
+		return snapshot{}, snapshot{}, fmt.Errorf("before: %w", err)
 	}
 	// Identical files need only one replay. Still check coverage and
 	// parallel edge ambiguity, even for an otherwise empty diff.
@@ -91,9 +100,13 @@ func Compare(ctx context.Context, before, after []byte) (Report, error) {
 	if !bytes.Equal(before, after) {
 		b, err = read(ctx, after)
 		if err != nil {
-			return Report{}, fmt.Errorf("after: %w", err)
+			return snapshot{}, snapshot{}, fmt.Errorf("after: %w", err)
 		}
 	}
+	return a, b, nil
+}
+
+func compareSnapshots(a, b snapshot) Report {
 	r := Report{Before: a.diagnostics, After: b.diagnostics}
 	r.ProjectFields = fields(a.doc, b.doc, "nodes")
 	for _, key := range fields(a.doc.Scene(), b.doc.Scene(), "parts", "connectors") {
@@ -104,10 +117,17 @@ func Compare(ctx context.Context, before, after []byte) (Report, error) {
 	}
 	r.compareNodes(a, b)
 	r.compareEdges(a, b)
-	return r, nil
+	return r
 }
 
 func read(ctx context.Context, data []byte) (snapshot, error) {
+	return replay(ctx, data, nil)
+}
+
+func replay(ctx context.Context, data []byte, drawing *iso.DesignResult) (snapshot, error) {
+	if err := ctx.Err(); err != nil {
+		return snapshot{}, err
+	}
 	p, err := iso.ParseDesignProject(data)
 	if err != nil {
 		return snapshot{}, err
@@ -123,11 +143,21 @@ func read(ctx context.Context, data []byte) (snapshot, error) {
 	if err != nil {
 		return snapshot{}, err
 	}
+	if drawing != nil {
+		*drawing = result
+	}
+	return observe(ctx, p, doc, result)
+}
+
+func observe(ctx context.Context, p iso.DesignProject, doc *iso.Document, result iso.DesignResult) (snapshot, error) {
 	if len(result.Scene.Errors) > 0 {
 		return snapshot{}, fmt.Errorf("render: %s", result.Scene.Errors[0].Message)
 	}
+	if err := ctx.Err(); err != nil {
+		return snapshot{}, err
+	}
 	s := snapshot{
-		doc: doc, state: p.State,
+		doc: doc, state: p.State, format: p.Format,
 		purpose: result.State.Purpose, width: result.State.DisplayWidth,
 		parts:  make(map[string]*iso.CompositePart),
 		edges:  make(map[Edge][]int),

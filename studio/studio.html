@@ -17,6 +17,9 @@
     <summary class="workspace-file" title="{{FILE}}">{{FILE}}</summary>
     <div class="file-actions">
       <p data-i18n="file_sync_note">Changes auto-save to this file. Save now forces an immediate write.</p>
+      <button id="try-copy" hidden data-i18n="try_copy">Try edits on a copy</button>
+      <button id="save-copy" hidden data-i18n="save_copy">Save a new project…</button>
+      <button id="compare-project" hidden data-i18n="compare_project">Compare versions…</button>
       <button id="overwrite" onclick="overwriteFile()" data-i18n="overwrite" data-i18n-title="t_overwrite">Save now</button>
     </div>
   </details>
@@ -49,6 +52,7 @@
         <button onclick="exportPNG()" data-i18n="exp_png" data-i18n-title="t_exp_png" title="download the current render as PNG (2x)">PNG</button>
         <button onclick="downloadCopy()" data-i18n="exp_yaml" data-i18n-title="t_exp_yaml" title="download the current source file">Source</button>
         <a href="./topology.svg" target="_blank" data-i18n="foot_origsvg" data-i18n-title="t_original_svg">Original SVG</a>
+        <button id="bundleexport" hidden>Both views + project…</button>
         <button id="projectexport" hidden onclick="downloadProject()" data-i18n="exp_project">Project</button>
       </div>
   </details>

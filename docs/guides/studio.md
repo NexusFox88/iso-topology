@@ -22,6 +22,38 @@ Editing a connection? [Switch reporting reads to a replica](./open-source-archit
 
 `isotopo serve` also opens Studio. Use `ISOTOPO_PORT=9000 isotopo serve input.yaml` to choose another port. An exported HTML preview has no local file connection.
 
+## Try a change without overwriting the project
+
+Open an `.isotopo.json` project. Click the filename, then **Try edits on a copy** before you make a change. The header now says **Copy · autosave off**. If you change your mind, use Undo. To keep the result, choose **Save a new project** in the same menu and give it a new name. Reopen that file in Studio to edit it with autosave.
+
+To review two files, open the proposed version and choose **Compare versions**. Pick the original project. You can also supply an [expected change file](/articles/verify-architecture-diagram-changes). Select a removed connection to see it on the original drawing, then select an added connection to check its destination. Switch projections to see the same selection from above.
+
+**Save original as a new project** writes the selected baseline next to the open file. A name conflict leaves both files untouched. If the folder is read-only, use **Export → Project file** to download the current edit elsewhere.
+
+## Where do the reports read from?
+
+The client calls the API, which writes to the primary database. Reports read from a replica. We haven't confirmed how the data gets there, so leave the two databases unconnected.
+
+![The blue primary accepts writes from the API. The orange reporting service reads from the replica on a separate path.](/assets/studio-handoff/orders.svg)
+
+[Start with five unconnected nodes](/assets/studio-handoff/starter.isotopo.json) · [Watch the edit](/assets/studio-handoff/edit.mp4) · [Open the finished project](/assets/studio-handoff/orders.isotopo.json) · [Check the arrows from above](/assets/studio-handoff/orders-plan.svg)
+
+1. Run `isotopo studio starter.isotopo.json` and choose **Try edits on a copy**. Double-click **Service**. Under **Icon & Text**, change its label to **API** and pick a local SVG or PNG. If the file is missing, keep the built-in icon or choose another file. Leave the ID `api` in place.
+2. Drag from the right port of **Client** to the left port of **API**. Repeat for **API → Primary** and **Reports → Replica**. Select a line to change its width. The recording uses 6. To remove an extra line, select it and press Delete.
+3. Switch to **Top view**. Follow the arrows from Reports. Only Replica should be reachable. Save as `orders.isotopo.json` and reopen it from a different folder to check the embedded logo.
+
+To make the same change with an agent, give it the starter project and this instruction.
+
+```text
+Open starter.isotopo.json. Keep the five IDs and their positions.
+Change the display name of api to API. Use only a logo file I select.
+If it's missing, ask me or leave the built-in icon. Don't upload my files.
+Connect client → api → primary and reports → replica.
+Use port-right to port-left, triangle arrows and stroke width 6.
+List replication as an open question. Ask before adding any other edge.
+Save a new orders.isotopo.json and check all three arrows in both views.
+```
+
 ## Add your own logo
 
 Double-click **API** in the [sample project](/assets/articles/queue-edit/logo.isotopo.json). Under **Icon & Text → Icon**, choose **Replace…** for an embedded image or **Browse…** for a new one. Pick an SVG or PNG, click **Update** and wait for the save.

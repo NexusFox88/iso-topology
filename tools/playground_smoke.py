@@ -8,6 +8,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 from urllib.parse import parse_qsl, urlencode, urljoin, urlsplit, urlunsplit
 from playwright.sync_api import sync_playwright, expect
+from playground_handoffs import check_handoff
 
 def svg_text(svg):
     root = ET.fromstring(svg)
@@ -245,4 +246,7 @@ with sync_playwright() as p:
         for width in (1340, 390):
             check_exercise(browser, parts, example, width)
             print(f"{example} at {width}px: edit, undo, export and reopen passed")
+    for example in ("store", "sql", "team"):
+        for width in (1360, 390):
+            check_handoff(browser, parts, example, width)
     browser.close()

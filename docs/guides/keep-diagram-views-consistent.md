@@ -12,6 +12,21 @@ If the arrows mean different things in each diagram, keep their shared IDs and l
 
 The [runnable shared-inventory example](https://github.com/NexusFox88/iso-topology-diagrams-example/tree/main/multi-view) implements this pattern with a Kubernetes request view and an ownership view. Its small Python generator belongs to the example repository; iso-topology itself does not provide automatic synchronization between arbitrary diagram files or import a live cluster.
 
+## Hand off both views of the same wiring
+
+Download the [store project](/assets/solutions/store-pilot.isotopo.json) and open it in Studio. Under **Export → Both views + project**, select **Start and end**. Choose **Router** and **Till 2**. The highlighted path should run through **SW-02** in both views. If several paths connect the endpoints, choose **Pick connections in order** and select each cable by its ports.
+
+Add a note for the next shift and download the ZIP. Send the original views with the highlighted pair so the reader can still check the other till. The project includes the source, comments and layout. Check those before sharing it outside the team.
+
+The equivalent CLI export and a repeat check use the same input file, flags and tool version.
+
+```bash
+isotopo bundle store-pilot.isotopo.json handoff --from edge --to lane2
+isotopo bundle store-pilot.isotopo.json handoff --from edge --to lane2 --check
+```
+
+Open `handoff/README.txt` for the endpoints. To edit offline, run `isotopo studio handoff/project.isotopo.json` with the installed CLI. A matching bundle shows that the files belong together. To check which cables changed, [compare against the old project](/articles/verify-architecture-diagram-changes).
+
 ## Separate shared identity from view-specific relationships
 
 The [Kubernetes tutorial](../examples/kubernetes-architecture.md) explains why a Service-to-Pod request edge differs from a ReplicaSet-to-Pod ownership edge. The two views share the same conceptual Pods but answer different questions.

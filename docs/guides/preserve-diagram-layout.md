@@ -92,6 +92,8 @@ See [source and layout](../concepts/source-and-layout.md) for the ownership mode
 
 ## Can I recover the version from before an AI edit?
 
+If you have an older `.isotopo.json` file, open the current project in [Studio](./studio.md). Click the filename and choose **Compare versions**. Select the older file and inspect **Original**. Choose **Save original as a new project** and enter a new name. Reopen that file and check the node you pinned. The current project stays in place.
+
 The project file saves one snapshot. Git can recover earlier snapshots you committed. If you started with a different board editor, keep its original board for its own revision history. An exported picture cannot carry that history into Studio.
 
 Before you hand off a layout, save a copy in a tracked folder, for example `diagrams/service.isotopo.json`. Commit it or make a dated backup. Give the agent a separate working copy.

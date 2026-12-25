@@ -3,11 +3,19 @@ title: "Generate architecture diagrams with MCP"
 description: "Generate editable architecture diagrams through local MCP tools. Connect your existing agent, keep editable projects, and inspect rendering diagnostics."
 ---
 
-Connect `isotopo-mcp` to let your agent create diagrams, inspect them and continue editing saved projects. The local stdio server exposes nine tools. Start with the setup below, then follow the [create-and-revise example](/guides/ai-architecture-diagram-workflow).
+Connect `isotopo-mcp` to let your agent create diagrams, inspect them and continue editing saved projects. Start with the setup below, then follow the [create-and-revise example](/guides/ai-architecture-diagram-workflow).
 
 For supported setup commands, see [agent integrations](/agent/clients). For recorded client runs, see [workflow evaluation](./evaluation.md).
 
 New to the tool? Start with the [AI quickstart](../getting-started/00-onboarding.md). For the rationale and complete loop, see [the agent workflow](./workflow.md).
+
+## Did the edit change anything else?
+
+Ask your agent to open both saved projects and pass their **contents** as `before` and `after` to `iso_review`. Keep the baseline read-only. Without a rule you get a comparison. To check a specific change, also pass the contents of the approved [rule file](https://github.com/NexusFox88/iso-topology/blob/main/tools/diagram_review/rules/replica.json) as `expect`.
+
+> Move reporting reads to the replica in a copy. Check that order writes still go to the primary. Show me the changed endpoints and any routes you couldn't check. If the copy fails, fix it and check again with the same rule.
+
+Read `structuredContent` or its JSON text equivalent. A `violation` or `unverified` result is a completed tool call. Only `pass` meets the stated rule. Bad arguments return a tool error. The tool accepts no filesystem paths and saves no files. [Walk through the reporting change](/articles/verify-architecture-diagram-changes).
 
 ## Architecture-first design
 
@@ -125,6 +133,7 @@ Both files include the API artwork, so another machine can redraw the diagram of
 
 | Tool | Arguments | Returns |
 |---|---|---|
+| `iso_review` | Inline `before` and `after` project objects, optional `expect` | Read-only [project comparison](/reference/cli). With a trusted rule, inspect `status`, `violations`, `unverified` and the original `report`. |
 | `iso_design` | `dsl` (required), `format`, `output_dir`, `purpose`, `width`, `previous`, `reflow` | SVG, source, report, layout-state and portable `project.isotopo.json` paths, plus `layout_state`. Pass the accepted state as `previous` with the next source revision to preserve placement. |
 | `iso_node_appearance` | `action: list\|inspect\|build\|apply\|reset` (required); other arguments depend on the action | Lists optional presets and the recipe/assembly references, inspects saved appearances, builds an asset, or applies/resets a target node's appearance. `apply` also accepts a native `assembly` object instead of an asset or executable modeling recipe. Apply/reset return a rendered project and layout state. Use only when custom node styling is requested; reuse saved assets during ordinary edits. |
 | `iso_capabilities` | `section: quickstart\|full` (optional) | Start with `quickstart`: a complete YAML example and a bounded workflow. Omitted or `full` returns the existing complete inventory (shapes, primitives, style keys). |

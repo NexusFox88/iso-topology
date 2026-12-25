@@ -28,7 +28,22 @@ The first command should fail. The second should pass. Both drawings have the sa
 
 The replica may lag behind the primary. Only send reads there when your application tolerates that delay. A diagram check cannot establish how the running service connects to a database.
 
-## Check the editable project
+## Check the two project revisions with the CLI
+
+From an [iso-topology checkout](https://github.com/NexusFox88/iso-topology), build the CLI and run this example. The rule allows only Reports to move. Both the baseline and the rule should come from the reviewed base commit.
+
+```sh
+go build -o ./isotopo ./cmd/isotopo
+python3 tools/diagram_review/verify_replay.py --write-examples tmp/review-examples
+p=tmp/review-examples/replica
+./isotopo verify "$p/before.isotopo.json" "$p/approved.isotopo.json" --expect "$p/policy.json"
+```
+
+Expect `pass`. Substitute `"$p/wrong.isotopo.json"` as the second file and look for the Orders endpoint. A violation exits 1. Missing evidence or bad input exits 2. Use [the CLI reference](/reference/cli) to allow a particular label change or inspect an unverified route.
+
+For a pull request, the [workflow example](https://github.com/NexusFox88/iso-topology/blob/main/tools/diagram_review/verify_pr.yml) builds the checker from the base commit, reads only the proposed project from the other revision, and attaches both drawings at the same scale. It uses the [Till 2 switch change](/articles/switch-migration-wiring-diagram). For the reporting example, change the project path to `docs/assets/read-routing/replica.isotopo.json` and the case argument to `replica`.
+
+## Compare with a complete approved drawing
 
 From the [repository](https://github.com/NexusFox88/iso-topology) root, unpack the same files into a temporary directory. The following example runs in a POSIX shell inside a Python virtual environment.
 

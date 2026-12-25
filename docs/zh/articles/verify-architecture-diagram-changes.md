@@ -30,7 +30,24 @@ python3 check.py correct.svg
 
 这个检查只能证明图里画了什么。线上服务究竟连到哪个数据库，还要看应用配置和运行记录。
 
-## 再查交给下一个人的项目
+## 让 CLI 核对这次改动
+
+在 [iso-topology 仓库](https://github.com/NexusFox88/iso-topology)根目录运行下面的命令。第一份工程让报表读主库，第二份让报表读副本。规则只允许修改报表的那条线。
+
+```sh
+go build -o ./isotopo ./cmd/isotopo
+python3 tools/diagram_review/verify_replay.py --write-examples tmp/review-examples
+p=tmp/review-examples/replica
+./isotopo verify "$p/before.isotopo.json" "$p/approved.isotopo.json" --expect "$p/policy.json"
+```
+
+第一次应看到 `pass`。把第二个文件换成同目录下的 `"$p/wrong.isotopo.json"`，结果应列出多改的 Orders 端口。`review` 只列差异，`verify` 会按规则判定。返回码 0 表示符合预期，1 表示违反规则，2 表示证据不足或输入有误。加 `--json` 可以同时查看违规项、无法核验的路线和原始报告。历史告警仍需查看。
+
+[规则文件](https://github.com/NexusFox88/iso-topology/blob/main/tools/diagram_review/rules/replica.json)按方向、端口和次数核对连线。没有列出的节点和连接要保持原样。位置与路线默认都要保留。若只想把检查步骤改名，可以单独使用 `{"version":1,"nodes":{"labels":{"check":"Compile"}}}`，再对照修改前后的 SQL 工程。
+
+[工作流示例](https://github.com/NexusFox88/iso-topology/blob/main/tools/diagram_review/verify_pr.yml)从目标分支的固定提交读取基线、规则和工具，只从 PR 读取候选工程。摘要会列出改动的端点，附件有两张同尺度的图。示例演示门店换线。用于报表时，把候选路径改为 `docs/assets/read-routing/replica.isotopo.json`，把传给脚本的场景参数改为 `replica`。
+
+## 已有完整目标图时，直接比较两份工程
 
 在 [iso-topology 仓库](https://github.com/NexusFox88/iso-topology)根目录打开终端，进入 Python 虚拟环境后运行以下命令。
 

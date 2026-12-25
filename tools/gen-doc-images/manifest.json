@@ -1,6 +1,19 @@
 {
   "examples": [
     {
+      "source": "docs/assets/studio-handoff/orders.isotopo.json",
+      "svg": "docs/assets/studio-handoff/orders.svg",
+      "png": [
+        "docs/assets/studio-handoff/orders.png"
+      ],
+      "plan": {
+        "svg": "docs/assets/studio-handoff/orders-plan.svg",
+        "png": [
+          "docs/assets/studio-handoff/orders-plan.png"
+        ]
+      }
+    },
+    {
       "source": "docs/assets/field-notes/langchain-sql-agent.isotopo.json",
       "svg": "docs/assets/field-notes/langchain-sql-agent.svg",
       "png": [

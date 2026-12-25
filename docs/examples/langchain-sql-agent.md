@@ -9,6 +9,8 @@ mode: "wide"
 
 [![A question leads to table discovery, schema inspection and a draft query. The query passes through a check before execution and the final answer.](/assets/field-notes/langchain-sql-agent.png)](/assets/field-notes/langchain-sql-agent.svg)
 
+[Rename Check to Compile in your browser](https://nexusfox88.github.io/iso-topology/?example=sql). Compare the arrows with **Show original**, then return to the edit and download the **Editable project** for Studio.
+
 A sales analyst asks, “What is the full value of all orders that include tea?” The query runs without errors. To find the extra 30 dollars, look at the rows that reach the sum.
 
 ## What each step knows

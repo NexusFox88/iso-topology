@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "connections": {
+    "remove": [{"from": "reports.port-back", "to": "primary.port-front"}],
+    "add": [{"from": "reports.port-right", "to": "replica.port-front"}]
+  },
+  "preserve": {"positions": true, "routes": true}
+}

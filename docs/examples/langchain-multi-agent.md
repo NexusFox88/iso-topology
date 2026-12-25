@@ -9,6 +9,8 @@ mode: "wide"
 
 [![The customer talks to a supervisor. One branch leads through Orders to the order database. A separate branch leads through Returns to policy.](/assets/field-notes/langchain-multi-agent.png)](/assets/field-notes/langchain-multi-agent.svg)
 
+[Rename the two specialists in your browser](https://nexusfox88.github.io/iso-topology/?example=team). Compare the arrows with **Show original**, then return to the edit and download the **Editable project** for Studio.
+
 “Can I return standard order 41 on May 10, 2026?”
 
 The support agent needs a delivery date and a return window. Give it two calls, `orders(order_id)` and `returns(category)`. Orders looks up the delivery. Returns can read the policy without seeing the order number.

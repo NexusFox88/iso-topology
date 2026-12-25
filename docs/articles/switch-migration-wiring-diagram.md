@@ -17,6 +17,8 @@ In this worked example, both switches already have uplinks. **Move Till 2 from S
 | [![The orange link runs down from SW-01 to Till 2.](/assets/solutions/store-current-plan.png)](/assets/solutions/store-current-plan.svg) | [![The orange link now runs across from SW-02 to Till 2.](/assets/solutions/store-pilot-plan.png)](/assets/solutions/store-pilot-plan.svg) |
 | [Download the original project](/assets/solutions/store-current.isotopo.json) | [Download the proposed revision](/assets/solutions/store-pilot.isotopo.json) |
 
+[Try moving one cable in your browser](https://nexusfox88.github.io/iso-topology/?example=store). Choose **Till 2** and **SW-02**, then **Move cable**. Switch to **Top-down** and compare with **Show original**. Return to the edit and download the **Editable project** to keep working in Studio.
+
 Follow the orange line. The till stays put. Its connection changes from the switch above it to the one on its left. The two router uplinks, Till 1 and the guest AP account for the four other links.
 
 ## The switch is right. Is the cable in the right port?
@@ -122,6 +124,8 @@ isotopo review --json store-current.isotopo.json wrong.isotopo.json > review.jso
 ```
 
 The endpoint check covers this ticket. Read the diagnostics too. Both revisions report uncertain clearance around solid shapes. Open the isometric SVG at full size and follow the lines into the switch faces. The review compares drawings. Confirm the physical patch and test the register separately.
+
+For CI, use the [approved change file](https://github.com/NexusFox88/iso-topology/blob/main/tools/diagram_review/rules/store.json) with [`isotopo verify`](/reference/cli). Build the checker from a trusted checkout that includes `verify`. The [workflow](https://github.com/NexusFox88/iso-topology/blob/main/tools/diagram_review/verify_pr.yml) includes a text summary and two drawings at the same scale.
 
 ## What if the presentation needs a rack view?
 

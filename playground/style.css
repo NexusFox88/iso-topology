@@ -214,3 +214,71 @@ textarea{padding:22px 24px;font-size:13px;line-height:1.8}
 .canvas:has(#starter:not([hidden])):after{display:none}
 #starter:not([hidden]) + #loading{display:none}
 #starter[hidden]{display:none}
+
+/* Guided handoffs: keep the work surface in the diagram's own palette. */
+.guided{--paper:#fcfcfb;--ink:#111214;--muted:#55585d;--line:#d7d8d9;--green:var(--ink);--accent:var(--ink);font-family:system-ui,sans-serif}
+.guided .templates,.guided .edition,.guided .panel-heading span,.guided #example-hint,.guided .handoff{display:none}
+.guided :is(button,.file-button,select,input,nav a,.next,#zoom){min-height:44px;border-radius:0;font-size:14px}
+.guided :is(a.next,nav a){display:inline-flex;align-items:center}
+.guided header{padding-block:12px}
+.guided .workspace{box-shadow:none;grid-template-columns:304px minmax(0,1fr)}
+.guided .inspector{padding:22px;gap:10px;background:var(--paper);align-self:stretch}
+.guided .inspector:has(#more-tools[aria-expanded=false])>:is(label,#node,#rename){display:none}
+.guided .drawing-bar{padding:8px 16px;font-size:14px;font-weight:600}
+.guided .canvas-footer{padding:6px 16px;min-height:54px;font-size:12px}
+.guided .canvas-footer a{display:flex;align-items:center;min-height:44px}
+.guided .canvas{padding:0;background:#fbf8f0}
+.guided:has([data-scene=team]) .canvas{background:#111626}
+.guided:has([data-scene=sql]) .canvas{background:#f6f5ed}
+.guided .canvas:not(.zoomed) img{height:clamp(390px,60vh,760px)}
+.guided .view-switch{margin-left:auto;background:var(--paper);padding:0}
+.guided .view-switch button{box-shadow:none}
+.guided .inspector .exercise-exports button:hover:not(:disabled){background:var(--line);color:var(--ink)}
+.guided #download-project{font-weight:600}
+.guided button:disabled{opacity:.55}
+.guided #trial .primary:hover:not(:disabled){background:var(--ink);color:var(--paper)}
+.guided .view-switch button[aria-pressed=true],.guided #original[aria-pressed=true]{background:var(--ink);color:var(--paper);font-weight:600}
+.guided #original{margin-left:auto}
+.guided .row button,.guided #more-tools{font-size:14px}
+.guided .inspector button:not(.primary):hover,.guided .drawing-bar button[aria-pressed=false]:hover{background:var(--line);color:var(--ink)}
+.guided .inspector .primary:hover{background:#393b40;color:white}
+.guided label{font-size:13px;color:var(--muted)}
+.guided :is(select,input){color:var(--ink);background:var(--white);border-color:#87898c;font-size:16px}
+#trial{grid-column:1/-1}
+#wiring:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+#wiring select{margin-top:6px}
+#make-edit{width:100%;font-size:15px;font-weight:600}
+#difference:not(:empty){margin-top:18px;display:grid;gap:7px;font-size:14px;line-height:1.45;overflow-wrap:anywhere}
+#difference p{margin:0}
+#difference code{font-size:12px}
+#difference[data-status=violation] strong{color:#a03611}
+#difference[data-status=pass] strong{color:#126347}
+.guided .exercise-exports{border-top:1px solid var(--line);padding-top:14px;grid-template-columns:1fr 1fr}
+.guided .exercise-exports>:is(.row,p){grid-column:1/-1}
+.guided .exercise-exports button{padding:8px 3px;font-size:13px}
+.guided #more-tools{grid-column:1/-1;background:transparent;border-color:transparent}
+@media(max-width:800px){
+ .guided .workspace{grid-template-columns:minmax(0,1fr)}
+ .guided .inspector{padding:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .guided .panel-heading,.guided .intro .next,.guided header nav{display:none}
+ .guided header{padding-block:14px}
+ .guided .intro{padding:12px 0 18px}
+ .guided .intro h1{letter-spacing:-.9px;font-size:24px;margin:4px 0 8px}
+ .guided .lede{font-size:15px;line-height:1.4}
+ .guided .drawing-bar{gap:4px;padding:5px 8px;font-size:12px}
+ .guided .drawing-bar button{padding:6px;font-size:12px}
+ .guided .drawing-bar:has(#original:not([hidden])) #scene-name{display:none}
+ .guided #original{margin:0}
+ .guided .canvas:not(.zoomed) img{height:65vw}
+ .guided .canvas-footer{padding:4px 10px;gap:8px}
+ .guided .canvas-footer #status{flex:1;min-width:76px}
+ .guided .canvas-footer a{font-size:12px}
+}
+@media(prefers-color-scheme:dark){
+ .guided{--paper:#151618;--ink:#f5f5f5;--muted:#c2c5ca;--line:#44474c;--white:#1c1d20;color-scheme:dark}
+ .guided .primary{color:var(--paper)}
+ .guided .brand-mark path:first-child{fill:var(--ink)}
+ .guided #difference[data-status=violation] strong{color:#ffa77b}
+ .guided #difference[data-status=pass] strong{color:#84d8b6}
+ .guided :is(.source-panel,.source-heading,.exports,.source-panel textarea){background:var(--white);color:var(--ink)}
+}

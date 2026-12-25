@@ -41,6 +41,14 @@ func TestCloudPlacement(t *testing.T) {
 	if a == nil || b == nil || a.Label != "Orders" || a.Offset.WX != -55.5 || a.Offset.WY != -39 || b.Offset.WX != 218.5 || b.Offset.WY != -65 || len(doc.Scene().Connectors) != 1 {
 		t.Fatalf("unexpected result\n%s", src)
 	}
+	run(EditOp{Kind: "add-edge", Fields: map[string]string{"from": "sqs-2", "to": "sqs", "arrow": "triangle", "fromAnchor": "port-right", "toAnchor": "port-left"}})
+	if !strings.Contains(string(src), "# our services") || strings.Count(string(src), "arrow: triangle") != 1 {
+		t.Fatal(string(src))
+	}
+	doc, err = input.ParseYAML(src)
+	if err != nil || len(doc.Scene().Connectors) != 2 || doc.Scene().Connectors[1].Arrow != "triangle" || doc.Scene().Connectors[1].From != "sqs-2.port-right" {
+		t.Fatalf("%s: %v", src, err)
+	}
 }
 
 func TestCloudPlacementInsideGroup(t *testing.T) {

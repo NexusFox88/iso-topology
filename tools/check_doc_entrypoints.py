@@ -18,7 +18,7 @@ entries.extend(root.glob('distribution/npm/bin/*.cjs'))
 entries.extend(root.glob('skills/**/*.md'))
 legacy = re.compile(r'iso-topology\.mintlify\.(?:site|app)\b', re.I)
 editor = re.compile(r'nexusfox88\.github\.io', re.I)
-# The two optional browser exercises have their own deployed smoke tests.
+# The optional browser exercises have their own deployed smoke tests.
 # Keep all other docs independent of Pages and require the matching local project.
 exercises = {
     'agent-isometric-cloud-architecture': ('aws', '/assets/aws-agent/before.isotopo.json'),
@@ -26,14 +26,20 @@ exercises = {
 }
 allowed = {root/'docs/llms-full.txt': []}
 failures = []
-for slug, (example, fallback) in exercises.items():
+walkthroughs = {
+    **{f'guides/{slug}': pair for slug, pair in exercises.items()},
+    'articles/switch-migration-wiring-diagram': ('store', '/assets/solutions/store-current.isotopo.json'),
+    'examples/langchain-sql-agent': ('sql', '/assets/field-notes/langchain-sql-agent.isotopo.json'),
+    'examples/langchain-multi-agent': ('team', '/assets/field-notes/langchain-multi-agent.isotopo.json'),
+}
+for slug, (example, fallback) in walkthroughs.items():
     url = f'https://nexusfox88.github.io/iso-topology/?example={example}'
     allowed[root/'docs/llms-full.txt'].append(url)
-    for prefix in ('guides', 'zh/guides'):
+    for prefix in (('',) if example == 'store' else ('', 'zh')):
         guide = root/'docs'/prefix/f'{slug}.md'
         allowed[guide] = [url]
         text = guide.read_text(encoding='utf-8')
-        if text.count(f']({url})') != 1 or f']({fallback})' not in text:
+        if text.count(f']({url})') != 1 or f']({fallback})' not in text or not (root/'docs'/fallback.lstrip('/')).is_file():
             failures.append(f'{guide.relative_to(root)} needs its exercise and project fallback')
 
 # Keep the walkthrough and its editable evidence together in both READMEs.

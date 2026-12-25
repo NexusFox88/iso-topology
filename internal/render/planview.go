@@ -44,6 +44,25 @@ func RenderResolvedPlan(p *resolvedPlanScene, canvas *model.Canvas, hl *quality.
 }
 
 func renderResolvedPlan(p *resolvedPlanScene, canvas *model.Canvas, hl *quality.PlanReport, labels *[]routing.ConnectorLabelRecord, titles *[]routing.PlanLabel, errors *[]model.Issue) string {
+	return drawPlan(p, canvas, hl, labels, titles, errors, false)
+}
+
+// ReviewPlan identifies the actual routed strokes on non-service drawings
+// too. Ordinary SVG exports retain their existing attributes and ordering.
+func ReviewPlan(doc *model.Document) string {
+	if doc == nil || doc.Scene() == nil {
+		return ""
+	}
+	p := ResolvePlanScene(doc.Scene(), doc.Theme, doc.Canvas, true, true)
+	var issues []model.Issue
+	svg := drawPlan(p, doc.Canvas, nil, nil, nil, &issues, true)
+	if len(issues) > 0 {
+		return ""
+	}
+	return svg
+}
+
+func drawPlan(p *resolvedPlanScene, canvas *model.Canvas, hl *quality.PlanReport, labels *[]routing.ConnectorLabelRecord, titles *[]routing.PlanLabel, errors *[]model.Issue, review bool) string {
 	rects, edges := p.Rects, p.Edges
 	if len(rects) == 0 {
 		return ""
@@ -199,6 +218,9 @@ func renderResolvedPlan(p *resolvedPlanScene, canvas *model.Canvas, hl *quality.
 		}
 		if e.C.Arrow == "none" && (canvas == nil || canvas.IconMode == "") {
 			head = ""
+		}
+		if review && !service {
+			head += fmt.Sprintf(` data-connector="%d" data-from="%s" data-to="%s"`, e.Ci, svgdoc.EscAttr(e.From.Id), svgdoc.EscAttr(e.To.Id))
 		}
 		if dash == "" {
 			fmt.Fprintf(&sb, `<path d="%s" fill="none" stroke="%s" stroke-width="%.2f" stroke-linecap="round" stroke-linejoin="round"/>`, path, svgdoc.PlanEsc(casing), sw+3)

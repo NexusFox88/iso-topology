@@ -78,3 +78,33 @@ Open `tmp/browser-review/index.html`. A broken decode, blank diagram or detached
 arrow fails the check. Small nominal text and blocked placement flags need visual
 review. The SVG image test samples three background composites in each browser.
 It complements the existing Go projection, visibility, routing and typography tests.
+
+## Verify the expected delta
+
+Run from the checkout root with Go and Python 3.10+.
+
+```sh
+mkdir -p tmp/verify
+go build -o tmp/verify/isotopo ./cmd/isotopo
+go build -o tmp/verify/isotopo-mcp ./cmd/isotopo-mcp
+export PATH="$PWD/tmp/verify:$PATH"
+python3 tools/diagram_review/verify_replay.py
+python3 tools/diagram_review/verify_pr.py store docs/assets/solutions/store-pilot.isotopo.json tmp/verify/store
+python3 tools/diagram_review/verify_pr.py replica docs/assets/read-routing/replica.isotopo.json tmp/verify/replica
+```
+
+Use new output directories. Each one contains a summary, the approved rule, both inputs, the JSON report and two drawings aligned in scene coordinates. [verify_pr.yml](verify_pr.yml) is a pull request template for a checkout that already has the reviewed rule and checker on its base branch. Keep those files under review. Never allow the candidate to replace the policy used to check itself.
+
+| Revision | Removed / added / retained | Expected result |
+| --- | --- | --- |
+| Move Till 2 | 1 / 1 / 4 | Pass. Leave Till 1 on SW-01. |
+| Move Till 1 instead | 1 / 1 / 4 | Reject the extra change and the missing Till 2 change. |
+| Switch Reports to Replica | 1 / 1 / 2 | Pass. Orders still writes to Primary. |
+| Also move Orders | 2 / 2 / 1 | Reject the new Orders destination. |
+| Insert Queue | 1 / 2 / 4 | Pass with only one new ID. |
+| Rename Check | 0 / 0 / 6 | Pass only for Compile. |
+| Rename Orders and Returns | 0 / 0 / 5 | Pass only for Delivery and Policy FAQ together. |
+
+The replay runs both CLI commands and the local MCP server. It tests a candidate with a forged rule that would admit the wrong till. The trusted rule must still reject it. Verdict codes are 0 for pass, 1 for a violation and 2 for invalid input or insufficient evidence. The plain review command returns 0 after any successful comparison. Compare saved diagrams separately from telemetry and physical cables.
+
+Run `python3 tools/diagram_review/verify_replay.py --write-examples tmp/review-examples` once to create a fresh directory. Each of `store/` and `replica/` contains a baseline, an approved edit, a deliberately miswired edit and one policy. Keep the policy fixed while swapping the candidate.

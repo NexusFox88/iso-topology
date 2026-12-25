@@ -42,6 +42,7 @@ func hasUntrustedAssets(src string) bool {
 }
 
 type request struct {
+	Exercise *exercise        `json:"exercise,omitempty"`
 	Purpose  string           `json:"purpose,omitempty"`
 	Source   string           `json:"source"`
 	Op       *iso.EditOp      `json:"op,omitempty"`
@@ -61,18 +62,24 @@ type node struct {
 	Label      string             `json:"label"`
 }
 type response struct {
-	Source string            `json:"source"`
-	SVG    string            `json:"svg,omitempty"`
-	Nodes  []node            `json:"nodes,omitempty"`
-	Issues []iso.Issue       `json:"issues,omitempty"`
-	Error  string            `json:"error,omitempty"`
-	State  *iso.LayoutState  `json:"layout_state,omitempty"`
-	Report *iso.RenderReport `json:"report,omitempty"`
+	Comparison *comparison       `json:"comparison,omitempty"`
+	Source     string            `json:"source"`
+	SVG        string            `json:"svg,omitempty"`
+	Nodes      []node            `json:"nodes,omitempty"`
+	Issues     []iso.Issue       `json:"issues,omitempty"`
+	Error      string            `json:"error,omitempty"`
+	State      *iso.LayoutState  `json:"layout_state,omitempty"`
+	Report     *iso.RenderReport `json:"report,omitempty"`
 }
 
 // process shares the CLI's parser, source-preserving edits and renderer.
 // Each request is isolated; only the caller can accept the resulting source.
-func process(raw string) (result response) {
+func process(raw string) response {
+	var page browserSession
+	return page.process(raw)
+}
+
+func (page *browserSession) process(raw string) (result response) {
 	defer func() {
 		if recover() != nil {
 			result = response{Error: "This scene could not be rendered. Simplify it and try again."}
@@ -102,11 +109,26 @@ func process(raw string) (result response) {
 		}
 		return doc, nil
 	}
-	if _, err := check(req.Source); err != nil {
+	original, err := check(req.Source)
+	if err != nil {
 		result.Error = err.Error()
 		return
 	}
 	src := []byte(req.Source)
+	if ex := req.Exercise; ex != nil {
+		if _, err := check(ex.Before.Source); err != nil || ex.Before.Format != "yaml" || ex.Before.Version != 1 {
+			return response{Error: "Invalid reference project."}
+		}
+		if ex.Apply {
+			if req.Op != nil {
+				return response{Error: "Choose one edit."}
+			}
+			src, err = ex.edit(original, src)
+			if err != nil {
+				return response{Error: err.Error()}
+			}
+		}
+	}
 	if req.Op != nil {
 		switch req.Op.Kind {
 		case "set-field", "add", "delete", "add-edge", "set-appearance":
@@ -139,7 +161,8 @@ func process(raw string) (result response) {
 			return
 		}
 	}
-	designed, err := iso.DesignScene(doc, iso.DesignOptions{Previous: req.Previous, Reflow: req.Reflow, Width: req.Width, Purpose: req.Purpose})
+	options := iso.DesignOptions{Previous: req.Previous, Reflow: req.Reflow, Width: req.Width, Purpose: req.Purpose}
+	designed, err := iso.DesignScene(doc, options)
 	if err != nil {
 		result.Error = err.Error()
 		return
@@ -153,6 +176,9 @@ func process(raw string) (result response) {
 		return
 	}
 	result.Source = string(src)
+	if ex := req.Exercise; ex != nil {
+		result.Comparison = page.compare(*ex, &result, doc, designed, options)
+	}
 	appearances := map[string]*appearanceSummary{}
 	scene.WalkAtomicParts(doc.Scene().Parts, func(p *iso.CompositePart) {
 		if p.Appearance != nil {

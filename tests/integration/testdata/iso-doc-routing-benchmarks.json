@@ -1,5 +1,10 @@
 [
   {
+    "source": "docs/assets/studio-handoff/orders.isotopo.json",
+    "before": [0, 0, 0],
+    "max_bends": [0, 0, 0]
+  },
+  {
     "source": "docs/assets/field-notes/langchain-sql-agent.isotopo.json",
     "before": [
       0,

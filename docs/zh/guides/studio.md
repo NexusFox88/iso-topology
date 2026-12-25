@@ -22,6 +22,38 @@ npx --yes --package=@nexusfox88/iso-topology@latest isotopo studio start.isotopo
 
 YAML 支持画布操作。普通 JSON 和 D2 文件可在源码面板编辑和预览，部分画布操作受限。
 
+## 先试改，确认后再另存
+
+打开 `.isotopo.json` 工程，点页头文件名，在第一次修改前选择**从副本试改**。页头会显示“副本 · 未自动保存”。改完后可以撤销，也可以从同一菜单选择**另存为新工程**。用新文件名保存，重新打开它，Studio 才会对新文件自动保存。
+
+评审时打开修改稿，选择**比较两个版本**，再选原工程。手头有[预期变更规则](/zh/articles/verify-architecture-diagram-changes)时，可以一起选入。点移除的连线看原图，点新增的连线核对新端点。切到平面图会保留当前选择。
+
+要找回旧版，选择**将基线恢复为新工程**。Studio 会在当前目录创建文件，重名时会要求换名。目录只读时，可以从**导出**菜单下载当前修改稿。
+
+## 报表到底读哪一个库？
+
+客户端调用 API，API 写入主库。报表服务从副本读取数据。我们还没确认数据如何同步，所以先把两条业务路径分开，主库和副本之间留空。
+
+![客户端经过 API 写入深蓝色主库。橙色的报表服务单独读取浅蓝色副本。](/assets/studio-handoff/orders.svg)
+
+[下载未接线的起始工程](/assets/studio-handoff/starter.isotopo.json) · [看手动接线录屏](/assets/studio-handoff/edit.mp4) · [下载完成工程](/assets/studio-handoff/orders.isotopo.json) · [从上方核对箭头](/assets/studio-handoff/orders-plan.svg)
+
+1. 运行 `isotopo studio starter.isotopo.json` 并选择在副本上试改。双击 **Service**，在图标与文字面板把显示名改成 **API**，保留 `api` 这个 ID。选择本地 SVG 或 PNG。找不到文件时，可以重选，或先保留内置图标。
+2. 从 **Client** 的右侧端口拖到 **API** 的左侧端口。同样接好 **API → Primary** 和 **Reports → Replica**。选中连线可以调线宽，录屏里用的是 6。接错了就选中连线，按 Delete 删除。
+3. 切到平面图。从 Reports 沿箭头走，应该只能到达 Replica。另存为 `orders.isotopo.json`，换个目录重开，确认内嵌的 Logo 还在。
+
+也可以把起始工程和这段指令交给 Agent。
+
+```text
+打开 starter.isotopo.json，保留五个节点的 ID 和位置。
+把 api 的显示名改为 API。只用我选定的 Logo 文件。
+文件缺失时询问我或保留内置图标。不要上传我的文件。
+连接 client → api → primary 和 reports → replica。
+从 port-right 接到 port-left，使用三角箭头，线宽设为 6。
+把复制方向列为待确认事项。添加其他连线前先问我。
+另存为 orders.isotopo.json，在两种视图里核对三条箭头。
+```
+
 ## 换成自己的 Logo
 
 打开[示例项目](/assets/articles/queue-edit/logo.isotopo.json)，双击 **API**，打开 **图标与文字 → 图标 → 浏览…**，选择一张 SVG 或 PNG，点击 **更新**。如果已有内嵌图片，按钮会显示 **替换…**。等到保存完成。
