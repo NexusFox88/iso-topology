@@ -4,7 +4,7 @@ sidebarTitle: "Animate a path"
 description: "Pause a SQL agent before execution, follow a sensor reading to two destinations, or compare two ingress routes. Edit the timing in Studio and share a standalone SVG."
 ---
 
-When does the agent first run the SQL? Open [the SQL walkthrough](/assets/motion/sql.zip), extract it and open `player.html` in a browser. Pause at **4.40 s**. The draft is at **Check**. The edge to **Run SQL** starts at **4.85 s**.
+When does the agent first run the SQL? Open [the SQL walkthrough](https://raw.githubusercontent.com/NexusFox88/iso-topology/ecd6f8ec6030cbe0285da6bb7b31753ad921052d/docs/assets/motion/sql.zip), extract it and open `player.html` in a browser. Pause at **4.40 s**. The draft is at **Check**. The edge to **Run SQL** starts at **4.85 s**.
 
 <video data-sql-walkthrough="true" controls playsInline preload="metadata" poster="/assets/field-notes/langchain-sql-agent.png" src="/assets/motion/sql.mp4" aria-label="The agent checks the draft before running the SQL" />
 
@@ -24,12 +24,12 @@ The project holds the source and layout. The score holds the sequence, durations
 
 | What to look for | Editable files | Watch |
 | --- | --- | --- |
-| At 4.35 s, which output receives raw readings and which gets rows? Follow the two blocks leaving Dataflow. | [Google Cloud](/assets/motion/gcp.zip) | [6 seconds](/assets/motion/gcp.mp4) |
-| At 2 s and 6 s, compare the public addresses and proxies. Both routes lead to the same internal ELB. This shows two alternatives under normal operation. | [AWS](/assets/motion/aws.zip) | [8 seconds](/assets/motion/aws.mp4) |
-| At 4.40 s, which operation still has to wait? | [SQL agent](/assets/motion/sql.zip) | [8 seconds](/assets/motion/sql.mp4) |
-| Watch the buffer at 2.80 s. Six batches came in and two left. How many are waiting? | [ClickHouse](/assets/motion/clickhouse.zip) | [11.2 seconds](/assets/motion/clickhouse.mp4) |
-| Which pod can serve the first request? Pause at 1.75 s, then compare the second request at 5.90 s. | [Kubernetes](/assets/motion/kubernetes.zip) | [9.6 seconds](/assets/motion/kubernetes.mp4) |
-| Which till changes switches? Compare the approved move with the [wrong till](/assets/motion/store-wrong.zip). | [Store revisions](/assets/motion/store.zip) | [5.35 seconds](/assets/motion/store.mp4) |
+| At 4.35 s, which output receives raw readings and which gets rows? Follow the two blocks leaving Dataflow. | [Google Cloud](https://raw.githubusercontent.com/NexusFox88/iso-topology/ecd6f8ec6030cbe0285da6bb7b31753ad921052d/docs/assets/motion/gcp.zip) | [6 seconds](/assets/motion/gcp.mp4) |
+| At 2 s and 6 s, compare the public addresses and proxies. Both routes lead to the same internal ELB. This shows two alternatives under normal operation. | [AWS](https://raw.githubusercontent.com/NexusFox88/iso-topology/ecd6f8ec6030cbe0285da6bb7b31753ad921052d/docs/assets/motion/aws.zip) | [8 seconds](/assets/motion/aws.mp4) |
+| At 4.40 s, which operation still has to wait? | [SQL agent](https://raw.githubusercontent.com/NexusFox88/iso-topology/ecd6f8ec6030cbe0285da6bb7b31753ad921052d/docs/assets/motion/sql.zip) | [8 seconds](/assets/motion/sql.mp4) |
+| Watch the buffer at 2.80 s. Six batches came in and two left. How many are waiting? | [ClickHouse](https://raw.githubusercontent.com/NexusFox88/iso-topology/ecd6f8ec6030cbe0285da6bb7b31753ad921052d/docs/assets/motion/clickhouse.zip) | [11.2 seconds](/assets/motion/clickhouse.mp4) |
+| Which pod can serve the first request? Pause at 1.75 s, then compare the second request at 5.90 s. | [Kubernetes](https://raw.githubusercontent.com/NexusFox88/iso-topology/ecd6f8ec6030cbe0285da6bb7b31753ad921052d/docs/assets/motion/kubernetes.zip) | [9.6 seconds](/assets/motion/kubernetes.mp4) |
+| Which till changes switches? Compare the approved move with the [wrong till](https://raw.githubusercontent.com/NexusFox88/iso-topology/ecd6f8ec6030cbe0285da6bb7b31753ad921052d/docs/assets/motion/store-wrong.zip). | [Store revisions](https://raw.githubusercontent.com/NexusFox88/iso-topology/ecd6f8ec6030cbe0285da6bb7b31753ad921052d/docs/assets/motion/store.zip) | [5.35 seconds](/assets/motion/store.mp4) |
 
 ## Replay a change before approving it
 
@@ -42,7 +42,7 @@ isotopo motion changes before.isotopo.json project.isotopo.json review --expect 
 
 In the approved change, SW-01 gives up Till 2 and SW-02 takes it over. In the wrong version the same number of cables change but Till 1 moves. Ask your agent to run `iso_motion` with `action: changes`, the two projects as `baseline` and `project`, and the trusted `expect` object. Read `review.json` before accepting a change. Successful playback alone says nothing about approval.
 
-For a change that adds a device, try [placing a queue between the API and worker](/assets/motion/queue.zip). Omit `--expect` for this comparison. If the identity of a removed and added device is unclear, compare the two drawings side by side.
+For a change that adds a device, try [placing a queue between the API and worker](https://raw.githubusercontent.com/NexusFox88/iso-topology/ecd6f8ec6030cbe0285da6bb7b31753ad921052d/docs/assets/motion/queue.zip). Omit `--expect` for this comparison. If the identity of a removed and added device is unclear, compare the two drawings side by side.
 
 ## Edit a rehearsal
 
@@ -57,13 +57,13 @@ Each row below describes one change you can ask an agent to make. To do it yours
 | Kubernetes | Add 300 ms to the ready step and raise `next.timeout_ms` to 4600. | The second request waits for readiness. |
 | Store | Compare the approved and rejected copies against the same policy. | Only the approved copy passes. The replay uses the saved projects directly. |
 
-[Follow a tool call back to the model](/assets/motion/tool-loop.zip) or [compare two webhook outcomes](/assets/motion/webhook.zip). Select **Third delivery succeeds** and **Retry budget exhausted** in the player. The two waits are 500 and 1000 ms in both runs. Use `--scene recovered` or `--scene exhausted` on the command line. The standalone SVG and movie contain only the selected scene.
+[Follow a tool call back to the model](https://raw.githubusercontent.com/NexusFox88/iso-topology/ecd6f8ec6030cbe0285da6bb7b31753ad921052d/docs/assets/motion/tool-loop.zip) or [compare two webhook outcomes](https://raw.githubusercontent.com/NexusFox88/iso-topology/ecd6f8ec6030cbe0285da6bb7b31753ad921052d/docs/assets/motion/webhook.zip). Select **Third delivery succeeds** and **Retry budget exhausted** in the player. The two waits are 500 and 1000 ms in both runs. Use `--scene recovered` or `--scene exhausted` on the command line. The standalone SVG and movie contain only the selected scene.
 
-[Rehearse a regional outage](/assets/motion/regions.zip) to separate detection from traffic cutover. [Wait for both inputs](/assets/motion/join.zip) before starting Dataflow. [Inspect the cylinder](/assets/motion/level.zip) at 0.50, 2.45, 5.00 and 7.95 seconds to see empty, half full, full and drained. The last state is an unavailable reading. All values and delays are authored examples.
+[Rehearse a regional outage](https://raw.githubusercontent.com/NexusFox88/iso-topology/ecd6f8ec6030cbe0285da6bb7b31753ad921052d/docs/assets/motion/regions.zip) to separate detection from traffic cutover. [Wait for both inputs](https://raw.githubusercontent.com/NexusFox88/iso-topology/ecd6f8ec6030cbe0285da6bb7b31753ad921052d/docs/assets/motion/join.zip) before starting Dataflow. [Inspect the cylinder](https://raw.githubusercontent.com/NexusFox88/iso-topology/ecd6f8ec6030cbe0285da6bb7b31753ad921052d/docs/assets/motion/level.zip) at 0.50, 2.45, 5.00 and 7.95 seconds to see empty, half full, full and drained. The last state is an unavailable reading. All values and delays are authored examples.
 
 ## Follow a connection through space
 
-In [the layer study](/assets/motion/layers.zip), compare `frame-000000.svg`, `frame-003300.svg` and `frame-005300.svg`. The two ends of each wire follow the parts as their heights change. Use one isometric scene with explicit top-level positions for `lift`. Use a separate score for traffic. In [the build sequence](/assets/motion/assembly.zip), pause before compute appears and after both wires connect. **Inspect** keeps the application and compute visible, then restores the full drawing.
+In [the layer study](https://raw.githubusercontent.com/NexusFox88/iso-topology/ecd6f8ec6030cbe0285da6bb7b31753ad921052d/docs/assets/motion/layers.zip), compare `frame-000000.svg`, `frame-003300.svg` and `frame-005300.svg`. The two ends of each wire follow the parts as their heights change. Use one isometric scene with explicit top-level positions for `lift`. Use a separate score for traffic. In [the build sequence](https://raw.githubusercontent.com/NexusFox88/iso-topology/ecd6f8ec6030cbe0285da6bb7b31753ad921052d/docs/assets/motion/assembly.zip), pause before compute appears and after both wires connect. **Inspect** keeps the application and compute visible, then restores the full drawing.
 
 For the store, [export both views](/guides/keep-diagram-views-consistent) and open `views.html`. Choose Till 2 and press →, then ←. Simple aligned box layouts can turn continuously. Other supported files switch between the original views.
 

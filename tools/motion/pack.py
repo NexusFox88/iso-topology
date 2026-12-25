@@ -4,6 +4,7 @@ from hashlib import sha256
 import io
 import json
 from pathlib import Path
+import re
 import subprocess
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
@@ -96,6 +97,34 @@ def guide_captions(timeline, check):
         guide.write_text(updated)
 
 
+def downloads(pin):
+    # Mintlify serves the videos but returns 404 for ZIP files. Link both
+    # translations and the original download URLs to the same Git snapshot.
+    host = 'https://raw.githubusercontent.com/NexusFox88/iso-topology/'
+    paths = {f'/assets/motion/{name}.zip' for name in DEMO}
+    docs = ROOT / 'docs'
+    config = docs / 'docs.json'
+    redirects = {r['source']: r['destination'] for r in json.loads(config.read_bytes())['redirects']}
+    revision = redirects['/assets/motion/sql.zip'].removeprefix(host).split('/')[0]
+    if not re.fullmatch('[0-9a-f]{40}', revision):
+        raise ValueError('Pin motion ZIP links to a full Git commit')
+    if pin:
+        subprocess.run(['git', 'diff', '--exit-code', '--quiet', 'HEAD', '--', DEST], cwd=ROOT, check=True)
+        target = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
+    for path in paths:
+        if redirects.get(path) != f'{host}{revision}/docs{path}':
+            raise ValueError(f'Wrong motion download redirect for {path}')
+    guides = [docs / lang / 'guides/animate-a-path.md' for lang in ('', 'zh')]
+    for guide in guides:
+        links = re.findall(r'\]\(([^)]*/assets/motion/[^)]*\.zip)\)', guide.read_text())
+        if set(links) != {redirects[p] for p in paths}:
+            raise ValueError(f'Check the motion ZIP links in {guide}')
+    if pin:
+        for page in [config, *guides]:
+            page.write_text(page.read_text().replace(f'{host}{revision}/docs/assets/motion/',
+                                                     f'{host}{target}/docs/assets/motion/'))
+
+
 def build(check, videos=False):
     # Verify the exact standalone SVG emitted alongside the encoded video.
     # Readers of --check never need ffmpeg, resvg or a particular codec build.
@@ -155,5 +184,10 @@ if __name__ == '__main__':
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument('--check', action='store_true')
     mode.add_argument('--videos', action='store_true', help='Rebuild the six captioned MP4s and their source index')
+    mode.add_argument('--pin-downloads', action='store_true', help='Point both guides at ZIPs committed in HEAD')
     opts = parser.parse_args()
+    if opts.check or opts.pin_downloads:
+        downloads(opts.pin_downloads)
+    if opts.pin_downloads:
+        raise SystemExit(0)
     build(opts.check, opts.videos)

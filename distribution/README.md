@@ -3,7 +3,7 @@
 `release.json` owns the stable release version and npm name. Before a release:
 
 1. Update that configuration and run `python3 distribution/sync.py`.
-2. Rebuild the walkthrough ZIPs with `python3 tools/motion/pack.py` so each manifest records the release version. Regenerate docs (`go run ./tools/gen-docs` and `go run ./tools/gen-discovery`).
+2. Rebuild the walkthrough ZIPs with `python3 tools/motion/pack.py` so each manifest records the release version. Commit the rebuilt ZIPs, then run `python3 tools/motion/pack.py --pin-downloads` to point the guides and redirects at that commit. Regenerate docs (`go run ./tools/gen-docs` and `go run ./tools/gen-discovery`).
 3. Run `python3 distribution/test-local.py`, core/Studio/docs gates, and PR CI.
 4. Dispatch Release with the matching tag. The workflow refuses version drift.
 
