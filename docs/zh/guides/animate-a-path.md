@@ -12,7 +12,7 @@ Agent 什么时候才把 SQL 发给数据库？解压 [SQL 演示工程](/assets
 
 ## 给评审多留半秒
 
-在解压目录里运行 `isotopo serve project.isotopo.json`。请使用帮助中列有 `isotopo motion` 的版本。从源码构建时，在仓库根目录运行 `go build -o isotopo ./cmd/isotopo`。
+[安装 iso-topology 0.29.0 或更高版本](/zh/getting-started/01-install)。在解压目录里运行 `isotopo serve project.isotopo.json`，打开 Studio。
 
 1. 在 Studio 的导出菜单打开动效演示，选择 **打开编排**，载入 `story.motion.yaml`。
 2. 找到 **Check the draft before execution**，把停顿时间从 `1000` 改成 `1500` 毫秒，按 Tab。下一步应从 **5.35 秒**开始。试一次撤销和重做。

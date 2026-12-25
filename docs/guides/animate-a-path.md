@@ -12,7 +12,7 @@ In the downloaded player, read **Draft SQL → Check** below the drawing. Press 
 
 ## Give the reviewer half a second longer
 
-In the extracted folder, run `isotopo serve project.isotopo.json`. Use a build that lists `isotopo motion` in its help. For a source checkout, build with `go build -o isotopo ./cmd/isotopo`.
+[Install iso-topology 0.29.0 or later](/getting-started/01-install). In the extracted folder, run `isotopo serve project.isotopo.json` to open Studio.
 
 1. Open **Export → Motion** in Studio. Choose **Open score** and select `story.motion.yaml`.
 2. On **Check the draft before execution**, change **Hold · ms** from `1000` to `1500`. Press Tab. The next step now starts at **5.35 s**. Undo and redo to compare.

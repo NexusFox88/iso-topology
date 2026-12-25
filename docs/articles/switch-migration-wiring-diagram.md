@@ -75,7 +75,7 @@ Compare it with HEAD and show me the removed and added endpoints before committi
 To reproduce the review without an agent, download both revisions above into an empty directory. With Node.js and npm installed, run
 
 ```sh
-npm install -g @nexusfox88/iso-topology@0.28.0
+npm install -g @nexusfox88/iso-topology@0.29.0
 isotopo review store-current.isotopo.json store-pilot.isotopo.json
 isotopo render --projection top store-pilot.isotopo.json wiring
 isotopo render --projection iso store-pilot.isotopo.json briefing
@@ -125,7 +125,7 @@ isotopo review --json store-current.isotopo.json wrong.isotopo.json > review.jso
 
 The endpoint check covers this ticket. Read the diagnostics too. Both revisions report uncertain clearance around solid shapes. Open the isometric SVG at full size and follow the lines into the switch faces. The review compares drawings. Confirm the physical patch and test the register separately.
 
-For CI, use the [approved change file](https://github.com/NexusFox88/iso-topology/blob/main/tools/diagram_review/rules/store.json) with [`isotopo verify`](/reference/cli). Build the checker from a trusted checkout that includes `verify`. The [workflow](https://github.com/NexusFox88/iso-topology/blob/main/tools/diagram_review/verify_pr.yml) includes a text summary and two drawings at the same scale.
+For CI, use the [approved change file](https://github.com/NexusFox88/iso-topology/blob/main/tools/diagram_review/rules/store.json) with [`isotopo verify`](/reference/cli). Pin the checker to a trusted release and read the rules from the base branch. The [workflow](https://github.com/NexusFox88/iso-topology/blob/main/tools/diagram_review/verify_pr.yml) includes a text summary and two drawings at the same scale.
 
 ## What if the presentation needs a rack view?
 

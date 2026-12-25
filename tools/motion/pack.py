@@ -106,7 +106,8 @@ def build(check, videos=False):
     with TemporaryDirectory() as temporary:
         root = Path(temporary)
         cli = root / 'isotopo'
-        subprocess.run(['go', 'build', '-ldflags', '-X main.buildVersion=motion-v1-preview',
+        version = json.loads((ROOT / 'distribution/release.json').read_bytes())['version']
+        subprocess.run(['go', 'build', '-ldflags', f'-X main.buildVersion={version}',
                         '-o', cli, './cmd/isotopo'], cwd=ROOT, check=True)
         for name in DEMO:
             folder = root / name
