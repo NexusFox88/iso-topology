@@ -6,6 +6,7 @@ from hashlib import sha256
 import json
 from pathlib import Path
 import subprocess
+import sys
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 
@@ -108,6 +109,34 @@ def inspect(browser, name, folder, dest):
     assert sum(changed[64:])==0, name
     if name == "layers":
         assert shots[0]==shots[5300]
+    if name == 'sql':
+        # Focus outlines must contrast with the paper even on inverted buttons.
+        for scheme in ('dark', 'light'):
+            page.emulate_media(color_scheme=scheme)
+            page.locator('#previous').focus()
+            # macOS WebKit uses Option-Tab to include buttons in focus traversal.
+            option = sys.platform == 'darwin' and browser.browser_type.name == 'webkit'
+            page.keyboard.press('Alt+Shift+Tab' if option else 'Shift+Tab')
+            assert page.evaluate("""() => {
+              const toggle = document.querySelector('#toggle')
+              const css = getComputedStyle(toggle)
+              return toggle.matches(':focus-visible') && css.outlineStyle !== 'none'
+                && css.outlineColor === getComputedStyle(document.body).color
+            }"""), scheme
+            for width in (320, 390, 456, 576, 1360):
+                page.set_viewport_size(dict(width=width, height=860))
+                small = page.evaluate("""() => [...document.querySelectorAll('button,input,select,summary')]
+                  .filter(el => el.offsetWidth && (el.offsetWidth < 44 || el.offsetHeight < 44))
+                  .map(el => [el.id || el.tagName, el.offsetWidth, el.offsetHeight])""")
+                assert not small, (scheme, width, small)
+                assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+                if width == 576:
+                    page.screenshot(path=dest / f"controls-{scheme}.png")
+        page.locator('#zoom').click()
+        page.emulate_media(media='print')
+        assert page.evaluate("svg.getBoundingClientRect().width <= innerWidth")
+        page.emulate_media(media='screen')
+        page.locator('#zoom').click()
     page.set_viewport_size(dict(width=320,height=710))
     assert page.evaluate("document.documentElement.scrollWidth<=320"), name
     page.screenshot(path=dest / (name+'-phone.png'))
