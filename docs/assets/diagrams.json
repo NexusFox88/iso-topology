@@ -1,5 +1,23 @@
 [
   {
+    "source": "docs/assets/field-notes/langchain-sql-agent.isotopo.json",
+    "source_sha256": "c693e0c3f8b08590a67e693d1722cadfd97056a3dc35f5c04536f0aac83bb108",
+    "files_sha256": {
+      "docs/assets/field-notes/langchain-sql-agent.png": "e085d0632549311b51410835c8ec2d5dab66f452efa0764982042c20e62d9df2",
+      "docs/assets/field-notes/langchain-sql-agent.svg": "23b9e718b0b679378518b549d1d4f14cd5d4de9dc77ab94877c5935e9cb7e054"
+    },
+    "connectors": 6
+  },
+  {
+    "source": "docs/assets/field-notes/langchain-multi-agent.isotopo.json",
+    "source_sha256": "e37de27b598412da3aaddbfd24776ad661751ff0ac27cb06216354def7fa24f3",
+    "files_sha256": {
+      "docs/assets/field-notes/langchain-multi-agent.png": "f4881879f7b9c4e88fb790c331f40402158755e7bbb95d651ce0394671921464",
+      "docs/assets/field-notes/langchain-multi-agent.svg": "59f7fdeace58edf47276e9e761e83f710a4a4409062d337458250745ae47f305"
+    },
+    "connectors": 5
+  },
+  {
     "source": "docs/assets/kite/draft.yaml",
     "source_sha256": "ed17cd705b3faabd7b0e8639fa34b1bab9829a4b11d9d6874a7d0ab3ed1a8886",
     "files_sha256": {

@@ -146,3 +146,37 @@ func TestEditorialCasesValidateWithoutWarnings(t *testing.T) {
 		})
 	}
 }
+
+// Decorative face paint and curved silhouettes used to leave these diagrams
+// with uncertain coverage, even when the arrows looked clear in a thumbnail.
+func TestLangChainDownloads(t *testing.T) {
+	t.Chdir("../..")
+	for slug, want := range map[string]int{"sql-agent": 6, "multi-agent": 5} {
+		t.Run(slug, func(t *testing.T) {
+			base := "docs/assets/field-notes/langchain-" + slug
+			e := Example{Source: base + ".isotopo.json"}
+			doc, err := e.document()
+			if err != nil {
+				t.Fatal(err)
+			}
+			for _, w := range []float64{576, 1280} {
+				result, err := iso.DesignScene(doc, iso.DesignOptions{Purpose: "explanation", Width: w})
+				if err != nil {
+					t.Fatal(err)
+				}
+				if got := len(result.Scene.Routes); got != want {
+					t.Fatalf("got %d routes, want %d", got, want)
+				}
+				if q := result.Report.IsoRouteCrowding; q == nil || q.Status != "complete" || len(q.Conflicts) > 0 {
+					t.Fatalf("width %.0f: %+v", w, q)
+				}
+				if len(result.Report.Defects) > 0 {
+					t.Fatalf("width %.0f: %+v", w, result.Report.Defects)
+				}
+				if result.Scene.SVG != string(read(base+".svg")) {
+					t.Fatalf("width %.0f: downloaded project diverges from the published diagram", w)
+				}
+			}
+		})
+	}
+}

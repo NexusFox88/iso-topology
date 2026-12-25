@@ -50,6 +50,8 @@
 - [From lakehouse ingestion to model serving](https://iso-topology.beauty/examples/lakehouse-model-serving.md): An editable data-and-AI architecture separating source ingestion, a lakehouse, model serving and an agent application. Adapt its components and review the data versus inference paths.
 - [LangChain agent architecture diagram](https://iso-topology.beauty/examples/langchain-agent-architecture.md): Render a LangChain-style agent architecture from YAML, including runtime, models, retrieval, MCP tools and observability.
 - [LangChain agent with checkpoints](https://iso-topology.beauty/examples/langchain-agent-loop.md): Follow the model/tool loop and its saved state.
+- [Which tools should a LangChain supervisor see?](https://iso-topology.beauty/examples/langchain-multi-agent.md): One return request, two specialists. Trace who can read the order and who only needs the product category.
+- [Why did a LangChain SQL agent count one order twice?](https://iso-topology.beauty/examples/langchain-sql-agent.md): Two orders at 30 dollars each should add up to 60. Trace the query that returned 90.
 - [Layered infrastructure diagram](https://iso-topology.beauty/examples/layered-platform.md): A reproducible layered infrastructure diagram with complete source, rendering commands, and practical modifications.
 - [Generate a report without holding the request open](https://iso-topology.beauty/examples/microservices.md): An editable asynchronous report workflow: durable job submission, a PDF worker, publication ordering, status polling and signed downloads. Three views with reusable source.
 - [Multi-tenant SaaS: shared entry, separate tenant data](https://iso-topology.beauty/examples/multi-tenant-saas.md): An editable SaaS architecture with a shared identity and routing layer, dedicated tenant workloads and databases, and concrete cross-tenant access checks.
@@ -121,6 +123,8 @@
 - [家庭实验室里的摄像头、MQTT 和 VLAN 怎么画](https://iso-topology.beauty/zh/examples/home-lab.md): 用两块等距底板区分 IoT 和家庭实验室，画清录像机拉流、传感器发布和手机访问方向，再给车库加一台摄像头。
 - [混合网络排障图怎么画？把 DNS 查询和 VPN 路径分开](https://iso-topology.beauty/zh/examples/hybrid-tunnel.md): 构建机能到达私有 IP，却解析不了域名。用一张等距图检查本地 DNS 转发、Azure 入站终结点和站点间 VPN。
 - [Kubernetes 架构图怎么画：区分请求流量与管理关系](https://iso-topology.beauty/zh/examples/kubernetes-architecture.md): 用两张可编辑架构图解释 Kubernetes Service、Deployment、ReplicaSet 与 Pod 的关系，提供 YAML 图源、SVG、PNG 和本地复现命令。
+- [LangChain 多 Agent 架构里，主管需要哪些工具？](https://iso-topology.beauty/zh/examples/langchain-multi-agent.md): 一笔退货申请要查订单和政策。沿两条分支看看，谁需要知道订单号？
+- [LangChain SQL Agent 为什么多算了一笔订单？](https://iso-topology.beauty/zh/examples/langchain-sql-agent.md): 两张 30 元的小票，Agent 算出了 90 元。跟着图查出多算的那一行。
 - [安装与版本选择](https://iso-topology.beauty/zh/getting-started/01-install.md): 安装本地 CLI 和 MCP 服务，配置 Go 二进制路径，理解 main 与标签版本。
 - [沿用你正在使用的 Agent](https://iso-topology.beauty/zh/guides/agent-clients.md): 常见 harness 一条命令接入，也提供不预设客户端的 stdio MCP 配置和纯命令行路径。
 - [画一张可编辑的 AWS 架构图](https://iso-topology.beauty/zh/guides/agent-isometric-cloud-architecture.md): 从 ECS 应用画起，再加入 SQS，保留已有节点位置。提供 AWS 官方图标、修改前后项目和本地 Studio 操作步骤。

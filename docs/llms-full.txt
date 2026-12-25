@@ -3047,7 +3047,34 @@ In this worked example, both switches already have uplinks. **Move Till 2 from S
 
 Follow the orange line. The till stays put. Its connection changes from the switch above it to the one on its left. The two router uplinks, Till 1 and the guest AP account for the four other links.
 
-The arrows run from upstream equipment to attached devices. For the actual cutover, keep cable tags, jack numbers and switch interface IDs in the work order. A name like `port-front` tells the renderer where to attach a line on a shape.
+## The switch is right. Is the cable in the right port?
+
+The ticket says Gi0/8 on SW-02. The worksheet says Gi0/6. Both connections would produce the same diagram. A connector starting at `new.port-right` leaves the right face of SW-02 in the drawing. The jack number belongs in the patch list.
+
+| Sample record | Switch | Jack | Destination |
+| --- | --- | --- | --- |
+| Before | SW-01 | Gi0/8 | Till 2, eth0 |
+| Approved | SW-02 | Gi0/8 | Till 2, eth0 |
+| Observed | SW-02 | Gi0/6 | Till 2, eth0 |
+
+[Download both projects and three sample cable lists](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/labs/field-notes-v1.zip). Unzip the file and run these commands from the extracted folder using Python 3.11 in a POSIX shell.
+
+```bash
+python3.11 -m venv .venv
+. .venv/bin/activate
+python -m pip install PyYAML==6.0.5
+python network/check.py
+```
+
+The script compares directed device pairs, including repeated links, then checks the physical jacks at both ends. All three lists agree with their respective diagrams. The deliberate mismatch in `network/observed.csv` produces this result.
+
+```text
+Expected ('new', 'Gi0/8', 'lane2', 'eth0')
+Observed ('new', 'Gi0/6', 'lane2', 'eth0')
+Hold sign-off. Device pairs match but the physical jack differs.
+```
+
+The exercise passes when it catches that mismatch. It reads local files only. Verify the actual port with the technician before signing off. Keep the approved CSV next to the project in Git so a jack change on the same switch can be reviewed even when the drawing stays identical.
 
 ## What goes in the morning briefing?
 
@@ -4863,6 +4890,12 @@ LangChain application or a prescription to use every provider shown.
 
 [Open the full-size SVG](../assets/langchain-app.svg) · [Download PNG](../assets/langchain-app.png) to inspect the connections and labels. The image is generated from the complete source below.
 
+## Which part do you need to explain?
+
+- [A SQL agent returns the wrong total](/examples/langchain-sql-agent). Follow one query from table discovery to the result.
+- [A supervisor delegates a return request](/examples/langchain-multi-agent). Check which tools each specialist receives.
+- [A tool call pauses for review](/examples/langchain-agent-loop). Find the checkpoint that lets the conversation resume.
+
 ## Get the complete source
 
 The [complete YAML](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/langchain-app/input.yaml)
@@ -4971,6 +5004,8 @@ The dashed line connects the runtime to the checkpoint store and human review on
 
 Source: [LangGraph overview](https://docs.langchain.com/oss/python/langgraph/overview). This example was reviewed against the public documentation on December 8, 2026.
 
+To see what happens inside the Tools step, trace a [SQL query that counts an order twice](/examples/langchain-sql-agent) or [two specialist agents handling a return](/examples/langchain-multi-agent). The [application overview](/examples/langchain-agent-architecture) places this loop alongside retrieval and tracing.
+
 ## Visual construction
 
 Follow the blue loop clockwise from Model to Tools, Thread state and Route. The two light faces mark the decisions that can change the next step. The slate tiles sit outside that loop.
@@ -4996,6 +5031,197 @@ Review the SVG, save the edited source and reopen the project before exporting y
 [Follow a host-executed tool call through the DeepSeek API](/examples/deepseek-tool-loop).
 
 [Explore all architecture cases](/gallery) · [Start from a template](/guides/start-from-gallery)
+
+---
+
+## Which tools should a LangChain supervisor see?
+Source: https://iso-topology.beauty/examples/langchain-multi-agent
+
+One return request, two specialists. Trace who can read the order and who only needs the product category.
+
+[Edit with your agent](#edit-the-diagram-with-your-agent) · [Project](/assets/field-notes/langchain-multi-agent.isotopo.json) · [SVG](/assets/field-notes/langchain-multi-agent.svg) · [Exercises](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/labs/field-notes-v1.zip)
+
+[![The customer talks to a supervisor. One branch leads through Orders to the order database. A separate branch leads through Returns to policy.](/assets/field-notes/langchain-multi-agent.png)](/assets/field-notes/langchain-multi-agent.svg)
+
+“Can I return standard order 41 on May 10, 2026?”
+
+The support agent needs a delivery date and a return window. Give it two calls, `orders(order_id)` and `returns(category)`. Orders looks up the delivery. Returns can read the policy without seeing the order number.
+
+## Read the arrows as calls
+
+Each branch shows who can call whom. Results come back along the same path. The two branches run in sequence in this example. Their position on the page says nothing about concurrency.
+
+| Caller | Tool it receives | Argument | Result |
+| --- | --- | --- | --- |
+| Supervisor | `orders` | 41 | May 1, 2026 |
+| Orders | `lookup_order` | 41 | May 1, 2026 |
+| Supervisor | `returns` | standard | 14 days |
+| Returns | `read_policy` | standard | 14 days |
+
+The fixture counts from the day after delivery. May 10 is day nine. The customer is inside the window. An actual refund may need further checks. This flow has no tool that can issue one.
+
+## How does the supervisor know which specialist to call?
+
+A [LangChain forum discussion](https://forum.langchain.com/t/supervisor-agent-issue-with-making-the-subagent-tools-aware/1272) asks how the supervisor can learn what its specialists can do. Look first at the descriptions registered on the **two edges leaving the supervisor**. “Handles orders” leaves a lot to guess. “Find the delivery date of an order by number” tells the caller what it gets back and which input to send.
+
+In the [subagents pattern](https://docs.langchain.com/oss/python/langchain/multi-agent/subagents), each specialist can sit behind a tool. Here the supervisor sees the two wrapper descriptions. The inner tools are bound separately. The specialist only sees the short question and argument its wrapper supplies. Check the wrapper before assuming the full conversation stays private.
+
+## Test a call that should fail
+
+Unpack the [exercises](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/labs/field-notes-v1.zip). From the folder containing `requirements.txt`, use Python 3.11 in a POSIX shell. The tools run locally with synthetic data and scripted model replies.
+
+```bash
+python3.11 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m supervisor.trace
+```
+
+```text
+Supervisor → Orders
+Orders → Order DB
+Supervisor → Returns
+Returns → Policy
+9 days since delivery / 14 days allowed. Within window.
+Rejected direct call in fixture: Tool outside this role: lookup_order
+```
+
+The last line comes from a second test. A scripted model in `replay.py` tries to call `lookup_order` directly. Our test checks tool names during binding and rejects that script. LangChain runs the nested calls in the first test. The answers are scripted and Python verifies the dates.
+
+This test only checks what the application binds. To verify database access, test the credentials and access controls of the deployed services separately.
+
+## Who takes the next message?
+
+Suppose the customer says, “The box was damaged.” If the supervisor receives that message, leave the customer arrow where it is. Add a damage assessment tool to the role that handles it.
+
+If the returns specialist should take over subsequent messages, draw the state change that routes the next turn. The [LangChain handoffs guide](https://docs.langchain.com/oss/python/langchain/multi-agent/handoffs) illustrates how a tool can change the active step or agent. A transfer can happen within a single agent as well.
+
+Open a copy of the diagram and trace that second message with a teammate. If you disagree about who answers, you have found the next decision to document. The [larger LangChain architecture](/examples/langchain-agent-architecture) shows where retrieval, model providers and tracing fit.
+
+For a single agent with several tools, [follow the SQL query](/examples/langchain-sql-agent). See [how a checkpoint preserves a conversation](/examples/langchain-agent-loop).
+
+## Edit the diagram with your agent
+
+Paste this into a coding agent that can run commands in an empty folder.
+
+```text
+If isotopo is missing, run npm install -g @nexusfox88/iso-topology@latest.
+Download this project and keep the original.
+https://iso-topology.beauty/assets/field-notes/langchain-multi-agent.isotopo.json
+Edit a copy named edit.isotopo.json. Rename Orders to Delivery and Returns to Policy FAQ.
+Keep IDs, placement, colors and all 5 connections.
+Run isotopo design edit.isotopo.json out
+Run isotopo review langchain-multi-agent.isotopo.json out/project.isotopo.json
+Inspect the labels and arrows. Show me the SVG and the saved project.
+```
+
+Prefer to move things yourself? [Install the CLI](/getting-started/01-install) and run `isotopo studio langchain-multi-agent.isotopo.json` from your download folder. Check that the 5 arrows still connect the same nodes after the rename.
+
+---
+
+## Why did a LangChain SQL agent count one order twice?
+Source: https://iso-topology.beauty/examples/langchain-sql-agent
+
+Two orders at 30 dollars each should add up to 60. Trace the query that returned 90.
+
+[Edit with your agent](#edit-the-diagram-with-your-agent) · [Project](/assets/field-notes/langchain-sql-agent.isotopo.json) · [SVG](/assets/field-notes/langchain-sql-agent.svg) · [Exercises](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/labs/field-notes-v1.zip)
+
+[![A question leads to table discovery, schema inspection and a draft query. The query passes through a check before execution and the final answer.](/assets/field-notes/langchain-sql-agent.png)](/assets/field-notes/langchain-sql-agent.svg)
+
+A sales analyst asks, “What is the full value of all orders that include tea?” The query runs without errors. To find the extra 30 dollars, look at the rows that reach the sum.
+
+## What each step knows
+
+Start at the top and follow the arrows clockwise. This is one successful execution path through a SQL agent. The orange step is where a reviewer should ask what the check actually guarantees.
+
+| Step | Evidence to keep from this run |
+| --- | --- |
+| Question | Count each qualifying order once. Include the entire receipt. |
+| Tables → Schema | `orders.id` is unique. Several `items` rows can share an `order_id`. |
+| Draft SQL | Keep the generated query so you can inspect the join. |
+| Check | In this replay, SQLite can compile the statement. |
+| Run SQL → Answer | The database returns 90 and the scripted agent repeats it. |
+
+The [LangChain SQL tutorial](https://docs.langchain.com/oss/python/langchain/sql-agent) uses a model to check the query for common errors and can retry after a failure. This replay uses SQLite `EXPLAIN` to make the check reproducible. All three queries compile. None throws an error that would trigger a retry.
+
+## Find the extra receipt
+
+| Order | Full receipt (USD) | Item rows |
+| --- | ---: | --- |
+| 41 | 30 | tea, tea |
+| 42 | 30 | tea |
+| 43 | 12 | cake |
+
+Try the draft with the sum removed.
+
+```sql
+SELECT o.id, o.total
+FROM orders o
+JOIN items i ON i.order_id = o.id
+WHERE i.sku = 'tea'
+ORDER BY o.id
+```
+
+Order 41 appears twice. Put `SUM(o.total)` back and you get 30 + 30 + 30. Changing the expression to `SUM(DISTINCT o.total)` gives **30**. The two receipts have the same price, so one disappears.
+
+Use the items table to answer a yes-or-no question about each order.
+
+```sql
+SELECT SUM(o.total)
+FROM orders o
+WHERE EXISTS (
+  SELECT 1 FROM items i
+  WHERE i.order_id = o.id AND i.sku = 'tea'
+)
+```
+
+The outer query now sees one row for 41 and one for 42. That gives the correct total of **60 dollars**. If the question were “How much did we sell in tea alone?”, these tables would be missing the line prices.
+
+## Run it with and without LangChain
+
+Unpack the [exercises](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/labs/field-notes-v1.zip). From the folder containing `requirements.txt`, use Python 3.11 in a POSIX shell. The tools run locally with synthetic data and scripted model replies.
+
+```bash
+python3.11 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m sql_agent.trace
+```
+
+For just the database comparison, `python3 sql_agent/totals.py` needs only the Python standard library.
+
+```text
+join → compiles → 90 → wrong
+distinct → compiles → 30 → wrong
+exists → compiles → 60 → matches
+```
+
+The replay in `sql_agent/trace.py` uses LangChain to call four tools against a disposable SQLite database. The model’s choices and replies are scripted. The database results are computed on every run. This isolates the effect of changing the query.
+
+## What to change in your own diagram
+
+Open a copy of the project in Studio. Rename **Check** to the check your system runs, such as **Compile**. If your evaluation suite also verifies the expected total, show that comparison after execution in the test flow. Only draw a runtime check if it runs on live requests.
+
+Keep the two equal receipts in the test suite. Remove either the repeated item or the equal price and one of the bad queries starts looking right. For a warehouse example, follow the [order-line grain in a star schema](/examples/star-schema).
+
+Follow the [model and tool loop](/examples/langchain-agent-loop) to see how a retry would work, or [split the tools between two specialists](/examples/langchain-multi-agent).
+
+## Edit the diagram with your agent
+
+Paste this into a coding agent that can run commands in an empty folder.
+
+```text
+If isotopo is missing, run npm install -g @nexusfox88/iso-topology@latest.
+Download this project and keep the original.
+https://iso-topology.beauty/assets/field-notes/langchain-sql-agent.isotopo.json
+Edit a copy named edit.isotopo.json. Rename the Check node to Compile.
+Keep IDs, placement, colors and all 6 connections.
+Run isotopo design edit.isotopo.json out
+Run isotopo review langchain-sql-agent.isotopo.json out/project.isotopo.json
+Inspect the labels and arrows. Show me the SVG and the saved project.
+```
+
+Prefer to move things yourself? [Install the CLI](/getting-started/01-install) and run `isotopo studio langchain-sql-agent.isotopo.json` from your download folder. Check that the 6 arrows still connect the same nodes after the rename.
 
 ---
 
@@ -9005,6 +9231,30 @@ Check saved positions **before** rendering. An explicit offset can put a moved n
 - **Crowding still needs review.** Adding many nodes while retaining positions can create a worse drawing. Inspect the report and routes, and choose which constraints to change.
 
 See [source and layout](../concepts/source-and-layout.md) for the ownership model. Reproducible comparisons also require the same renderer and resources.
+
+## Can I recover the version from before an AI edit?
+
+The project file saves one snapshot. Git can recover earlier snapshots you committed. If you started with a different board editor, keep its original board for its own revision history. An exported picture cannot carry that history into Studio.
+
+Before you hand off a layout, save a copy in a tracked folder, for example `diagrams/service.isotopo.json`. Commit it or make a dated backup. Give the agent a separate working copy.
+
+**Already saved over the file?** Leave the current file in place. From the repository root, find the last good revision.
+
+```bash
+git log --oneline -- diagrams/service.isotopo.json
+```
+
+If the unwanted edit is still uncommitted, use `HEAD`. If you already committed it, replace `HEAD` with the earlier commit ID. Use the file’s path at that revision. In a POSIX shell, [read that snapshot](https://git-scm.com/docs/git-show) into a fresh directory and compare it with the current file.
+
+```bash
+rescue=$(mktemp -d) &&
+git show HEAD:diagrams/service.isotopo.json > "$rescue/before.isotopo.json" &&
+isotopo review "$rescue/before.isotopo.json" diagrams/service.isotopo.json
+```
+
+If the comparison succeeded, run `isotopo studio "$rescue/before.isotopo.json"`. Inspect the positions, then copy the recovered file to a new name in your project before removing the temporary directory. If the original was never committed, check your editor’s local history or backups.
+
+To rehearse first, [download the exercises](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/labs/field-notes-v1.zip), unzip and run `python3 history/rehearse.py` from the extracted folder with Git, a configured local commit identity and the CLI installed. The script commits a copy of the [SQL agent diagram](/examples/langchain-sql-agent) in a disposable repository. It renames Run SQL to Execute, retrieves the original and checks both files byte for byte. Expect one label change, six preserved connections and zero moved nodes.
 
 ## Troubleshooting
 
@@ -15774,6 +16024,150 @@ Studio 会把接受的源码修改保存到绑定文件。修改后重新渲染�
 要让两张图共享副本清单并由 CI 一起更新，见[多视图一致性示例](../guides/keep-diagram-views-consistent.md)。
 
 [如果一个可用区离线，EKS 还能剩几个副本？](/zh/examples/eks-failure-domains)
+
+---
+
+## LangChain 多 Agent 架构里，主管需要哪些工具？
+Source: https://iso-topology.beauty/zh/examples/langchain-multi-agent
+
+一笔退货申请要查订单和政策。沿两条分支看看，谁需要知道订单号？
+
+[让 Agent 改图](#让-agent-修改这张图) · [下载工程](/assets/field-notes/langchain-multi-agent.isotopo.json) · [放大 SVG](/assets/field-notes/langchain-multi-agent.svg) · [下载练习包](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/labs/field-notes-v1.zip)
+
+[![主管把订单交给 Orders 查询送达日期，把商品类别交给 Returns 查询退货期限](/assets/field-notes/langchain-multi-agent.png)](/assets/field-notes/langchain-multi-agent.svg)
+
+“41 号订单是普通商品，5 月 10 日还能退吗？” 主管需要知道送达时间和退货期限。让订单助手查日期，让政策助手查期限。查政策时，连订单号都可以省掉。
+
+## 哪些工具交给主管？
+
+图里的箭头表示谁能调用谁。结果沿原路返回。这个例子先查日期，再查期限，两条分支按顺序执行。
+
+| 调用方 | 能调用的工具 | 传入 | 返回 |
+| --- | --- | --- | --- |
+| 主管 | `orders` | 41 | 2026 年 5 月 1 日 |
+| 订单助手 | `lookup_order` | 41 | 2026 年 5 月 1 日 |
+| 主管 | `returns` | standard | 14 天 |
+| 政策助手 | `read_policy` | standard | 14 天 |
+
+[社区里有人问](https://forum.langchain.com/t/supervisor-agent-issue-with-making-the-subagent-tools-aware/1272)，主管怎么知道子 Agent 有哪些能力？看看交给主管的工具描述。“处理订单”很难指导选择，改成“根据订单号查询送达日期”，输入和返回值就都清楚了。
+
+这里采用 [LangChain 的子 Agent 模式](https://docs.langchain.com/oss/python/langchain/multi-agent/subagents)。主管只拿到两层包装函数的入口。发给子 Agent 的上下文由包装函数决定。打开 `supervisor/trace.py`，你能看到调用政策助手时只传了商品类别。
+
+## 试一次越级调用
+
+下载练习包并解压，在包含 `requirements.txt` 的目录运行下面的命令。
+
+使用 Python 3.11 和 POSIX 终端。安装依赖需要联网，练习用固定的模型消息驱动真实的 LangChain 工具调用，数据在本地生成，无需模型密钥。
+
+```bash
+python3.11 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m supervisor.trace
+```
+
+送达次日开始计时，5 月 10 日是第 9 天，还在 14 天内。示例只判断期限，无法实际退款。
+
+第二次测试故意让主管直接调用 `lookup_order`。`replay.py` 在绑定工具时拦下了它。这个测试能检查工具清单，线上数据库权限仍需单独验证。
+
+如果顾客追问包装破损，谁来接下一句？主管继续回答时，可以把检查破损的工具交给合适的助手。要让退货助手接管对话，就要画出[改变下一轮接收者的状态更新](https://docs.langchain.com/oss/python/langchain/multi-agent/handoffs)。也可以[看看一个 Agent 怎么调用多个 SQL 工具](/zh/examples/langchain-sql-agent)。
+
+## 让 Agent 修改这张图
+
+在空目录里把下面这段话交给能运行终端命令的编程助手。
+
+```text
+如果没有 isotopo，用 npm install -g @nexusfox88/iso-topology@latest 安装。
+下载以下工程并保留原件。
+https://iso-topology.beauty/assets/field-notes/langchain-multi-agent.isotopo.json
+在 edit.isotopo.json 副本中把 Orders 改名为 Delivery，把 Returns 改名为 Policy FAQ。保留原 ID、布局、配色和全部 5 条连线。
+运行 isotopo design edit.isotopo.json out
+运行 isotopo review langchain-multi-agent.isotopo.json out/project.isotopo.json
+检查标签和箭头，给我看 SVG 和工程。
+```
+
+自己微调时，下载工程，在下载目录运行 `isotopo studio langchain-multi-agent.isotopo.json`。保存前检查所有 5 条连线是否仍指向原来的节点。
+
+[LangChain 应用总览（英文）](/examples/langchain-agent-architecture) · [工具循环和检查点（英文）](/examples/langchain-agent-loop) · [Studio 使用指南](/zh/guides/studio)
+
+---
+
+## LangChain SQL Agent 为什么多算了一笔订单？
+Source: https://iso-topology.beauty/zh/examples/langchain-sql-agent
+
+两张 30 元的小票，Agent 算出了 90 元。跟着图查出多算的那一行。
+
+[让 Agent 改图](#让-agent-修改这张图) · [下载工程](/assets/field-notes/langchain-sql-agent.isotopo.json) · [放大 SVG](/assets/field-notes/langchain-sql-agent.svg) · [下载练习包](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/labs/field-notes-v1.zip)
+
+[![从问题开始，选表、读表结构、拟定 SQL、检查、执行并回答](/assets/field-notes/langchain-sql-agent.png)](/assets/field-notes/langchain-sql-agent.svg)
+
+分析师问：“含茶叶的订单，整单金额一共是多少？” 图中橙色的 Check 通过后，查询顺利执行，金额却算错了。先看看哪些明细进入了求和。
+
+## 先把求和去掉
+
+沿着图从上往右读。Agent 先找表、看结构，再拟定查询。橙色的 Check 能保证什么？[LangChain 官方教程](https://docs.langchain.com/oss/python/langchain/sql-agent)用模型检查常见错误。为了能在本地重复实验，这里用 SQLite 的 `EXPLAIN` 检查语句能否编译。下面三种写法都能通过。
+
+| 订单 | 整单金额 | 商品明细 |
+| --- | ---: | --- |
+| 41 | 30 | 两行茶叶 |
+| 42 | 30 | 一行茶叶 |
+| 43 | 12 | 一行蛋糕 |
+
+```sql
+SELECT o.id, o.total
+FROM orders o
+JOIN items i ON i.order_id = o.id
+WHERE i.sku = 'tea'
+ORDER BY o.id
+```
+
+结果里的订单号是 **41、41、42**。把整单金额相加，第一笔订单就算了两次。换成 `SUM(DISTINCT o.total)` 又只剩 30 元，因为两张小票恰好同价。
+
+每笔订单只需要判断一次是否含有茶叶。让明细表回答这个问题，在订单表上求和。
+
+```sql
+SELECT SUM(o.total)
+FROM orders o
+WHERE EXISTS (
+  SELECT 1 FROM items i
+  WHERE i.order_id = o.id AND i.sku = 'tea'
+)
+```
+
+现在结果是 **60 元**。如果想知道茶叶本身卖了多少钱，这两张表还缺每行商品的金额。
+
+## 本地复现
+
+下载练习包，解压后在包含 `requirements.txt` 的目录运行 `python3 sql_agent/totals.py`。只用 Python 标准库就能看到 90、30、60 三个结果。要看 LangChain 如何调工具，再运行下面的命令。
+
+使用 Python 3.11 和 POSIX 终端。安装依赖需要联网，练习用固定的模型消息驱动真实的 LangChain 工具调用，数据在本地生成，无需模型密钥。
+
+```bash
+python3.11 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m sql_agent.trace
+```
+
+保留这两张同价小票作为回归用例。一张有重复商品，另一张与它同价，恰好能识别两种错误。还可以[看看多 Agent 怎么拆分工具](/zh/examples/langchain-multi-agent)。
+
+## 让 Agent 修改这张图
+
+在空目录里把下面这段话交给能运行终端命令的编程助手。
+
+```text
+如果没有 isotopo，用 npm install -g @nexusfox88/iso-topology@latest 安装。
+下载以下工程并保留原件。
+https://iso-topology.beauty/assets/field-notes/langchain-sql-agent.isotopo.json
+在 edit.isotopo.json 副本中把 Check 节点改名为 Compile。保留原 ID、布局、配色和全部 6 条连线。
+运行 isotopo design edit.isotopo.json out
+运行 isotopo review langchain-sql-agent.isotopo.json out/project.isotopo.json
+检查标签和箭头，给我看 SVG 和工程。
+```
+
+自己微调时，下载工程，在下载目录运行 `isotopo studio langchain-sql-agent.isotopo.json`。保存前检查所有 6 条连线是否仍指向原来的节点。
+
+[LangChain 应用总览（英文）](/examples/langchain-agent-architecture) · [工具循环和检查点（英文）](/examples/langchain-agent-loop) · [Studio 使用指南](/zh/guides/studio)
 
 ---
 

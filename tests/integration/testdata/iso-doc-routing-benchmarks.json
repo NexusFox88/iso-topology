@@ -1,5 +1,41 @@
 [
   {
+    "source": "docs/assets/field-notes/langchain-sql-agent.isotopo.json",
+    "before": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "max_bends": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "source": "docs/assets/field-notes/langchain-multi-agent.isotopo.json",
+    "before": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "max_bends": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
     "source": "docs/assets/kite/draft.yaml",
     "before": [
       0,

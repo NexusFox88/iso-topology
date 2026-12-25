@@ -13,6 +13,12 @@ LangChain application or a prescription to use every provider shown.
 
 [Open the full-size SVG](../assets/langchain-app.svg) · [Download PNG](../assets/langchain-app.png) to inspect the connections and labels. The image is generated from the complete source below.
 
+## Which part do you need to explain?
+
+- [A SQL agent returns the wrong total](/examples/langchain-sql-agent). Follow one query from table discovery to the result.
+- [A supervisor delegates a return request](/examples/langchain-multi-agent). Check which tools each specialist receives.
+- [A tool call pauses for review](/examples/langchain-agent-loop). Find the checkpoint that lets the conversation resume.
+
 ## Get the complete source
 
 The [complete YAML](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/langchain-app/input.yaml)

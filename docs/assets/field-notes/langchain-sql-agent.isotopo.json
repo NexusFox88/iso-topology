@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "format": "yaml",
+  "source": "canvas:\n  background: '#F6F5ED'\n  padding: 16\n  aspectRatio: -1\n  iconMode: face\ntheme:\n  text:\n    family: Source Sans Pro\n    size: 36\n    weight: '600'\n    color: '#163F40'\nnodes:\n  scene:\n    shape: composite\n    parts:\n    - id: ask\n      label: Question\n      shape: rectangle\n      offset:\n        wx: 0\n        wy: 0\n        wz: 0\n      geom:\n        w: 160\n        d: 112\n        h: 20\n      style:\n        palette:\n          top: '#FFFDF5'\n          left: '#D8DCCD'\n          right: '#BBC9BB'\n        stroke:\n          color: '#819E94'\n          width: 1.1\n        text:\n          color: '#153C3D'\n          weight: '600'\n          size: 32\n          orient: iso\n          family: Source Sans Pro\n        effects:\n          cornerRadius: 0\n      icon: iso://glyph/user/153C3D\n    - id: list\n      label: Tables\n      shape: rectangle\n      offset:\n        wx: 240\n        wy: 0\n        wz: 0\n      geom:\n        w: 160\n        d: 112\n        h: 20\n      style:\n        palette:\n          top: '#A4E5DA'\n          left: '#60B3A8'\n          right: '#41968F'\n        stroke:\n          color: '#418B86'\n          width: 1.1\n        text:\n          color: '#103F40'\n          weight: '600'\n          size: 32\n          orient: iso\n          family: Source Sans Pro\n        effects:\n          cornerRadius: 0\n      icon: iso://glyph/layers/103F40\n    - id: schema\n      label: Schema\n      shape: rectangle\n      offset:\n        wx: 480\n        wy: 0\n        wz: 0\n      geom:\n        w: 160\n        d: 112\n        h: 20\n      style:\n        palette:\n          top: '#A4E5DA'\n          left: '#60B3A8'\n          right: '#41968F'\n        stroke:\n          color: '#418B86'\n          width: 1.1\n        text:\n          color: '#103F40'\n          weight: '600'\n          size: 32\n          orient: iso\n          family: Source Sans Pro\n        effects:\n          cornerRadius: 0\n      icon: iso://glyph/table/103F40\n    - id: draft\n      label: Draft SQL\n      shape: rectangle\n      offset:\n        wx: 480\n        wy: 192\n        wz: 0\n      geom:\n        w: 160\n        d: 112\n        h: 20\n      style:\n        palette:\n          top: '#163F40'\n          left: '#092C31'\n          right: '#103538'\n        stroke:\n          color: '#102A30'\n          width: 1.1\n        text:\n          color: '#E0FFF3'\n          weight: '600'\n          size: 32\n          orient: iso\n          family: Source Sans Pro\n        effects:\n          cornerRadius: 0\n      icon: iso://si/langchain/E0FFF3\n    - id: check\n      label: Check\n      shape: rectangle\n      offset:\n        wx: 480\n        wy: 384\n        wz: 0\n      geom:\n        w: 160\n        d: 112\n        h: 20\n      style:\n        palette:\n          top: '#FFD67A'\n          left: '#EC994D'\n          right: '#D57734'\n        stroke:\n          color: '#CA7231'\n          width: 1.1\n        text:\n          color: '#54250C'\n          weight: '600'\n          size: 32\n          orient: iso\n          family: Source Sans Pro\n        effects:\n          cornerRadius: 0\n      icon: iso://glyph/shield/54250C\n    - id: run\n      label: Run SQL\n      shape: rectangle\n      offset:\n        wx: 240\n        wy: 384\n        wz: 0\n      geom:\n        w: 160\n        d: 112\n        h: 20\n      style:\n        palette:\n          top: '#163F40'\n          left: '#092C31'\n          right: '#103538'\n        stroke:\n          color: '#102A30'\n          width: 1.1\n        text:\n          color: '#E0FFF3'\n          weight: '600'\n          size: 32\n          orient: iso\n          family: Source Sans Pro\n        effects:\n          cornerRadius: 0\n      icon: iso://glyph/terminal/E0FFF3\n    - id: answer\n      label: Answer\n      shape: rectangle\n      offset:\n        wx: 0\n        wy: 384\n        wz: 0\n      geom:\n        w: 160\n        d: 112\n        h: 20\n      style:\n        palette:\n          top: '#FFFDF5'\n          left: '#D8DCCD'\n          right: '#BBC9BB'\n        stroke:\n          color: '#819E94'\n          width: 1.1\n        text:\n          color: '#153C3D'\n          weight: '600'\n          size: 32\n          orient: iso\n          family: Source Sans Pro\n        effects:\n          cornerRadius: 0\n      icon: iso://glyph/graph/153C3D\n    connectors:\n    - from: ask.port-right\n      to: list.port-left\n      routing: orthogonal2\n      arrow: triangle\n      stroke:\n        color: '#327273'\n        width: 4\n    - from: list.port-right\n      to: schema.port-left\n      routing: orthogonal2\n      arrow: triangle\n      stroke:\n        color: '#327273'\n        width: 4\n    - from: schema.port-front\n      to: draft.port-back\n      routing: orthogonal2\n      arrow: triangle\n      stroke:\n        color: '#327273'\n        width: 4\n    - from: draft.port-front\n      to: check.port-back\n      routing: orthogonal2\n      arrow: triangle\n      stroke:\n        color: '#BE5919'\n        width: 4\n    - from: check.port-left\n      to: run.port-right\n      routing: orthogonal2\n      arrow: triangle\n      stroke:\n        color: '#BE5919'\n        width: 4\n    - from: run.port-left\n      to: answer.port-right\n      routing: orthogonal2\n      arrow: triangle\n      stroke:\n        color: '#327273'\n        width: 4\n",
+  "layout_state": {
+    "presentation": "compact",
+    "purpose": "explanation",
+    "display_width": 576,
+    "version": 1,
+    "positions": {
+      "answer": {
+        "x": 0,
+        "y": 384,
+        "z": 0,
+        "w": 160,
+        "d": 112,
+        "h": 20
+      },
+      "ask": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 160,
+        "d": 112,
+        "h": 20
+      },
+      "check": {
+        "x": 480,
+        "y": 384,
+        "z": 0,
+        "w": 160,
+        "d": 112,
+        "h": 20
+      },
+      "draft": {
+        "x": 480,
+        "y": 192,
+        "z": 0,
+        "w": 160,
+        "d": 112,
+        "h": 20
+      },
+      "list": {
+        "x": 240,
+        "y": 0,
+        "z": 0,
+        "w": 160,
+        "d": 112,
+        "h": 20
+      },
+      "run": {
+        "x": 240,
+        "y": 384,
+        "z": 0,
+        "w": 160,
+        "d": 112,
+        "h": 20
+      },
+      "schema": {
+        "x": 480,
+        "y": 0,
+        "z": 0,
+        "w": 160,
+        "d": 112,
+        "h": 20
+      }
+    }
+  }
+}

@@ -36,6 +36,21 @@ class Downloads(unittest.TestCase):
         else:
             self.assertEqual(result.returncode, 0, result.stderr)
 
+    def test_field_notes(self):
+        self.unpack("field-notes-v1")
+        for script, expected in [
+            ("sql_agent/totals.py", "60   matches"),
+            ("network/check.py", "physical jack differs"),
+        ]:
+            result = subprocess.run([sys.executable, script], cwd=self.folder,
+                                    text=True, capture_output=True, check=True)
+            self.assertIn(expected, result.stdout)
+        for name in ("sql_agent/langchain-sql-agent", "supervisor/langchain-multi-agent"):
+            output = self.folder / (name + "-render")
+            subprocess.run(["isotopo", "render", "--projection", "iso", name + ".isotopo.json", output],
+                           env=self.env, cwd=self.folder, check=True)
+            self.assertEqual((output / "topology.svg").read_bytes(), (self.folder / (name + ".svg")).read_bytes())
+
     def test_aws_original_and_reopened(self):
         self.unpack("aws-v2")
         self.check()

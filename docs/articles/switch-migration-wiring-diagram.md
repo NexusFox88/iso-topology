@@ -19,7 +19,34 @@ In this worked example, both switches already have uplinks. **Move Till 2 from S
 
 Follow the orange line. The till stays put. Its connection changes from the switch above it to the one on its left. The two router uplinks, Till 1 and the guest AP account for the four other links.
 
-The arrows run from upstream equipment to attached devices. For the actual cutover, keep cable tags, jack numbers and switch interface IDs in the work order. A name like `port-front` tells the renderer where to attach a line on a shape.
+## The switch is right. Is the cable in the right port?
+
+The ticket says Gi0/8 on SW-02. The worksheet says Gi0/6. Both connections would produce the same diagram. A connector starting at `new.port-right` leaves the right face of SW-02 in the drawing. The jack number belongs in the patch list.
+
+| Sample record | Switch | Jack | Destination |
+| --- | --- | --- | --- |
+| Before | SW-01 | Gi0/8 | Till 2, eth0 |
+| Approved | SW-02 | Gi0/8 | Till 2, eth0 |
+| Observed | SW-02 | Gi0/6 | Till 2, eth0 |
+
+[Download both projects and three sample cable lists](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/labs/field-notes-v1.zip). Unzip the file and run these commands from the extracted folder using Python 3.11 in a POSIX shell.
+
+```bash
+python3.11 -m venv .venv
+. .venv/bin/activate
+python -m pip install PyYAML==6.0.5
+python network/check.py
+```
+
+The script compares directed device pairs, including repeated links, then checks the physical jacks at both ends. All three lists agree with their respective diagrams. The deliberate mismatch in `network/observed.csv` produces this result.
+
+```text
+Expected ('new', 'Gi0/8', 'lane2', 'eth0')
+Observed ('new', 'Gi0/6', 'lane2', 'eth0')
+Hold sign-off. Device pairs match but the physical jack differs.
+```
+
+The exercise passes when it catches that mismatch. It reads local files only. Verify the actual port with the technician before signing off. Keep the approved CSV next to the project in Git so a jack change on the same switch can be reviewed even when the drawing stays identical.
 
 ## What goes in the morning briefing?
 

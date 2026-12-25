@@ -1,6 +1,20 @@
 {
   "examples": [
     {
+      "source": "docs/assets/field-notes/langchain-sql-agent.isotopo.json",
+      "svg": "docs/assets/field-notes/langchain-sql-agent.svg",
+      "png": [
+        "docs/assets/field-notes/langchain-sql-agent.png"
+      ]
+    },
+    {
+      "source": "docs/assets/field-notes/langchain-multi-agent.isotopo.json",
+      "svg": "docs/assets/field-notes/langchain-multi-agent.svg",
+      "png": [
+        "docs/assets/field-notes/langchain-multi-agent.png"
+      ]
+    },
+    {
       "source": "docs/assets/kite/draft.yaml",
       "design": true,
       "svg": "docs/assets/kite/draft.svg",

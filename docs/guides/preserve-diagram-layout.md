@@ -90,6 +90,30 @@ Check saved positions **before** rendering. An explicit offset can put a moved n
 
 See [source and layout](../concepts/source-and-layout.md) for the ownership model. Reproducible comparisons also require the same renderer and resources.
 
+## Can I recover the version from before an AI edit?
+
+The project file saves one snapshot. Git can recover earlier snapshots you committed. If you started with a different board editor, keep its original board for its own revision history. An exported picture cannot carry that history into Studio.
+
+Before you hand off a layout, save a copy in a tracked folder, for example `diagrams/service.isotopo.json`. Commit it or make a dated backup. Give the agent a separate working copy.
+
+**Already saved over the file?** Leave the current file in place. From the repository root, find the last good revision.
+
+```bash
+git log --oneline -- diagrams/service.isotopo.json
+```
+
+If the unwanted edit is still uncommitted, use `HEAD`. If you already committed it, replace `HEAD` with the earlier commit ID. Use the file’s path at that revision. In a POSIX shell, [read that snapshot](https://git-scm.com/docs/git-show) into a fresh directory and compare it with the current file.
+
+```bash
+rescue=$(mktemp -d) &&
+git show HEAD:diagrams/service.isotopo.json > "$rescue/before.isotopo.json" &&
+isotopo review "$rescue/before.isotopo.json" diagrams/service.isotopo.json
+```
+
+If the comparison succeeded, run `isotopo studio "$rescue/before.isotopo.json"`. Inspect the positions, then copy the recovered file to a new name in your project before removing the temporary directory. If the original was never committed, check your editor’s local history or backups.
+
+To rehearse first, [download the exercises](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/labs/field-notes-v1.zip), unzip and run `python3 history/rehearse.py` from the extracted folder with Git, a configured local commit identity and the CLI installed. The script commits a copy of the [SQL agent diagram](/examples/langchain-sql-agent) in a disposable repository. It renames Run SQL to Execute, retrieves the original and checks both files byte for byte. Expect one label change, six preserved connections and zero moved nodes.
+
 ## Troubleshooting
 
 ### Why did my diagram move after I reopened YAML?

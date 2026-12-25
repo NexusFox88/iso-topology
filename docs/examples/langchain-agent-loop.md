@@ -17,6 +17,8 @@ The dashed line connects the runtime to the checkpoint store and human review on
 
 Source: [LangGraph overview](https://docs.langchain.com/oss/python/langgraph/overview). This example was reviewed against the public documentation on December 8, 2026.
 
+To see what happens inside the Tools step, trace a [SQL query that counts an order twice](/examples/langchain-sql-agent) or [two specialist agents handling a return](/examples/langchain-multi-agent). The [application overview](/examples/langchain-agent-architecture) places this loop alongside retrieval and tracing.
+
 ## Visual construction
 
 Follow the blue loop clockwise from Model to Tools, Thread state and Route. The two light faces mark the decisions that can change the next step. The slate tiles sit outside that loop.

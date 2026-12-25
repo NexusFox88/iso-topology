@@ -40,6 +40,24 @@ def claude():
     return files
 
 
+def field_notes():
+    root = Path(__file__).with_name("field_notes")
+    files = {
+        path.relative_to(root).as_posix(): path.read_bytes()
+        for path in root.rglob("*")
+        if path.suffix in {".py", ".csv", ".md", ".txt"} and path.is_file()
+    }
+    for folder, name in (("sql_agent", "langchain-sql-agent"), ("supervisor", "langchain-multi-agent")):
+        for ext in ("isotopo.json", "svg"):
+            path = ASSETS / "field-notes" / f"{name}.{ext}"
+            files[f"{folder}/{path.name}"] = path.read_bytes()
+    for state in ("current", "pilot"):
+        path = ASSETS / "solutions" / f"store-{state}.isotopo.json"
+        files[f"network/{path.name}"] = path.read_bytes()
+    files["LICENSE"] = (ROOT / "LICENSE").read_bytes()
+    return files
+
+
 def reviewer():
     files = {}
     for folder, name in [("aws", "aws-v2"), ("queue", "queue-v3"), ("kite", "kite-v1")]:
@@ -93,3 +111,4 @@ if __name__ == "__main__":
     check_bundle("aws-v2.zip", aws(), options.write)
     check_bundle("claude-labels-v1.zip", claude(), options.write)
     check_bundle("reviewer-v1.zip", reviewer(), options.write)
+    check_bundle("field-notes-v1.zip", field_notes(), options.write)

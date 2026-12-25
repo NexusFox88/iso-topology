@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "format": "yaml",
+  "source": "canvas:\n  background: '#111626'\n  padding: 16\n  aspectRatio: -1\n  iconMode: face\ntheme:\n  text:\n    family: Source Sans Pro\n    size: 36\n    weight: '600'\n    color: '#163F40'\nnodes:\n  scene:\n    shape: composite\n    parts:\n    - id: lead\n      label: Supervisor\n      shape: rectangle\n      offset:\n        wx: 0\n        wy: 0\n        wz: 0\n      geom:\n        w: 170\n        d: 112\n        h: 20\n      style:\n        palette:\n          top: '#ADFFCC'\n          left: '#44C49E'\n          right: '#218A7D'\n        stroke:\n          color: '#C4FFDB'\n          width: 1.1\n        text:\n          color: '#063440'\n          weight: '600'\n          size: 32\n          orient: iso\n          family: Source Sans Pro\n        effects:\n          cornerRadius: 0\n      icon: iso://si/langchain/063440\n    - id: orders\n      label: Orders\n      shape: rectangle\n      offset:\n        wx: 5\n        wy: 192\n        wz: 0\n      geom:\n        w: 160\n        d: 112\n        h: 20\n      style:\n        palette:\n          top: '#9BCEFF'\n          left: '#467ED4'\n          right: '#2359A7'\n        stroke:\n          color: '#A2DBFF'\n          width: 1.1\n        text:\n          color: '#081837'\n          weight: '600'\n          size: 32\n          orient: iso\n          family: Source Sans Pro\n        effects:\n          cornerRadius: 0\n      icon: iso://glyph/code/081837\n    - id: returns\n      label: Returns\n      shape: rectangle\n      offset:\n        wx: 240\n        wy: 0\n        wz: 0\n      geom:\n        w: 160\n        d: 112\n        h: 20\n      style:\n        palette:\n          top: '#E2C4FF'\n          left: '#9C72DE'\n          right: '#7050AC'\n        stroke:\n          color: '#EFDFFF'\n          width: 1.1\n        text:\n          color: '#34175B'\n          weight: '600'\n          size: 32\n          orient: iso\n          family: Source Sans Pro\n        effects:\n          cornerRadius: 0\n      icon: iso://glyph/code/34175B\n    - id: lookup\n      label: Order DB\n      shape: rectangle\n      offset:\n        wx: 5\n        wy: 384\n        wz: 0\n      geom:\n        w: 160\n        d: 112\n        h: 20\n      style:\n        palette:\n          top: '#283659'\n          left: '#1F2745'\n          right: '#171D37'\n        stroke:\n          color: '#798BB2'\n          width: 1.1\n        text:\n          color: '#E7F2FF'\n          weight: '600'\n          size: 32\n          orient: iso\n          family: Source Sans Pro\n      icon: iso://glyph/database/E7F2FF\n    - id: rules\n      label: Policy\n      shape: rectangle\n      offset:\n        wx: 480\n        wy: 0\n        wz: 0\n      geom:\n        w: 160\n        d: 112\n        h: 20\n      style:\n        palette:\n          top: '#283659'\n          left: '#1F2745'\n          right: '#171D37'\n        stroke:\n          color: '#798BB2'\n          width: 1.1\n        text:\n          color: '#E7F2FF'\n          weight: '600'\n          size: 32\n          orient: iso\n          family: Source Sans Pro\n        effects:\n          cornerRadius: 0\n      icon: iso://glyph/layers/E7F2FF\n    - id: user\n      label: Customer\n      shape: rectangle\n      offset:\n        wx: -240\n        wy: 0\n        wz: 0\n      geom:\n        w: 160\n        d: 112\n        h: 20\n      style:\n        palette:\n          top: '#EEF1FF'\n          left: '#98A0D2'\n          right: '#B7C6ED'\n        stroke:\n          color: '#C9D4FF'\n          width: 1.1\n        text:\n          color: '#171D44'\n          weight: '600'\n          size: 32\n          orient: iso\n          family: Source Sans Pro\n        effects:\n          cornerRadius: 0\n      icon: iso://glyph/user/171D44\n    connectors:\n    - from: user.port-right\n      to: lead.port-left\n      routing: orthogonal2\n      arrow: triangle\n      stroke:\n        color: '#C5F6E0'\n        width: 4\n    - from: lead.port-front\n      to: orders.port-back\n      routing: orthogonal2\n      arrow: triangle\n      stroke:\n        color: '#9DCDFF'\n        width: 4\n    - from: lead.port-right\n      to: returns.port-left\n      routing: orthogonal2\n      arrow: triangle\n      stroke:\n        color: '#E2BBFF'\n        width: 4\n    - from: orders.port-front\n      to: lookup.port-back\n      routing: orthogonal2\n      arrow: triangle\n      stroke:\n        color: '#9DCDFF'\n        width: 4\n    - from: returns.port-right\n      to: rules.port-left\n      routing: orthogonal2\n      arrow: triangle\n      stroke:\n        color: '#E2BBFF'\n        width: 4\n",
+  "layout_state": {
+    "presentation": "compact",
+    "purpose": "explanation",
+    "display_width": 576,
+    "version": 1,
+    "positions": {
+      "lead": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 170,
+        "d": 112,
+        "h": 20
+      },
+      "lookup": {
+        "x": 5,
+        "y": 384,
+        "z": 0,
+        "w": 160,
+        "d": 112,
+        "h": 20
+      },
+      "orders": {
+        "x": 5,
+        "y": 192,
+        "z": 0,
+        "w": 160,
+        "d": 112,
+        "h": 20
+      },
+      "returns": {
+        "x": 240,
+        "y": 0,
+        "z": 0,
+        "w": 160,
+        "d": 112,
+        "h": 20
+      },
+      "rules": {
+        "x": 480,
+        "y": 0,
+        "z": 0,
+        "w": 160,
+        "d": 112,
+        "h": 20
+      },
+      "user": {
+        "x": -240,
+        "y": 0,
+        "z": 0,
+        "w": 160,
+        "d": 112,
+        "h": 20
+      }
+    }
+  }
+}

@@ -167,6 +167,15 @@
                 ]
               },
               {
+                "group": "LangChain",
+                "pages": [
+                  "examples/langchain-agent-architecture",
+                  "examples/langchain-agent-loop",
+                  "examples/langchain-sql-agent",
+                  "examples/langchain-multi-agent"
+                ]
+              },
+              {
                 "group": "AI & data",
                 "pages": [
                   "examples/duckdb-file-analysis",
@@ -177,14 +186,12 @@
                   "examples/snowflake-schema",
                   "examples/data-pipeline",
                   "examples/duckdb-workbench",
-                  "examples/langchain-agent-loop",
                   "examples/deepseek-tool-loop"
                 ]
               },
               {
                 "group": "More examples & sources",
                 "pages": [
-                  "examples/langchain-agent-architecture",
                   "examples/duckdb-analytics-ecosystem",
                   "examples/layered-platform",
                   "guides/scene-design",
@@ -323,6 +330,13 @@
           {
             "tab": "示例",
             "groups": [
+              {
+                "group": "LangChain",
+                "pages": [
+                  "zh/examples/langchain-sql-agent",
+                  "zh/examples/langchain-multi-agent"
+                ]
+              },
               {
                 "group": "实战示例",
                 "pages": [

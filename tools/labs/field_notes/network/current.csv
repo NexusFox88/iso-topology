@@ -1,0 +1,6 @@
+source,jack,target,inlet
+edge,eth1,old,Gi0/1
+edge,eth2,new,Gi0/1
+old,Gi0/7,lane1,eth0
+new,Gi0/9,wifi,eth0
+old,Gi0/8,lane2,eth0

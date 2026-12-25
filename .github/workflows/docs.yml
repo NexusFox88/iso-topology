@@ -120,8 +120,9 @@ jobs:
         run: |
           resvg --version
           go test ./tests/integration -run 'TestCanvasGrid|TestVerticalSeam|TestBackgroundPaintStrokeIsolation|Test(Iso|Plan)DocumentationRoutingBenchmarks' -count=1
-      - name: Reopen AWS and Claude Code downloads
+      - name: Reopen downloads and check the field exercises
         run: |
+          python3 -m pip install PyYAML==6.0.2
           python3 tools/claude-example/check.py
           python3 tools/labs/pack.py
           python3 -m unittest discover -s tools/labs
@@ -131,7 +132,6 @@ jobs:
           python3 tools/queue-edit/pack.py
       - name: Replay Studio handoff and reject unexpected diagram changes
         run: |
-          python3 -m pip install PyYAML==6.0.2
           python3 -m unittest discover -s tools/diagram_review
           python3 tools/diagram_review/check_examples.py
           python3 tools/aws-example/build.py --check --output tmp/aws-example-review
