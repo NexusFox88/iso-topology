@@ -1,4 +1,4 @@
-# Task-specific editorial examples
+# Architecture diagram examples
 
 These are authored iso-topology JSON sources, rendered by the normal product.
 They are teaching proposals, not diagrams of a community member's deployment.
@@ -14,25 +14,7 @@ The Azure symbols are generic built-in glyphs, not official Azure icon assets.
 The AWS ALB/ECS SVGs are embedded unchanged from `tools/aws-example/icons/`;
 see its provenance and license notes. AWS owns those assets.
 
-Regenerate from the repository root:
-
-```bash
-go run ./tools/gen-doc-images -review tmp/case-review
-go test ./tools/gen-doc-images
-go test ./tests/integration -run 'Test(Iso|Plan)DocumentationRoutingBenchmarks' -count=1
-```
-
-The maintained image manifest checks provenance, visible connector strokes and
-arrowheads at 320/576/1600px. Inspect text and composition separately. At narrow
-phone width, use the linked full SVG for detailed service labels. New cases
-record their initial bend counts; they are not claimed routing improvements.
-
-Use one case family per article. The Chinese translation shares its English
-article's figures. Projection comparisons and migration stages intentionally
-share content within their family. Keep older published assets available for
-existing links, but do not reuse them as generic illustrations in new articles.
-
-Gallery additions:
+## Reading the diagrams
 
 - `saas-tenant-isolation`: shared identity/routing above separate tenant resources;
   teal and clay distinguish ownership without implying enforced network policy.

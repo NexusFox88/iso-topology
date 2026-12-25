@@ -72,14 +72,3 @@ A matching copy establishes installation integrity, not automatic activation in
 an already running conversation. Test a fresh client session and inspect which
 skill it loaded. Record the CLI version separately; a working MCP connection is
 not a complete drawing/editing acceptance test.
-
-## Maintainer acceptance
-
-Use [the workflow cases](../development/skill-acceptance.md) when changing this
-skill. Test from a consuming directory without this repository's samples or docs.
-Check the actual source, SVG, saved project and state after each change. Keep raw
-runs and screenshots under ignored `tmp/`, and distinguish automated/structural
-checks from visual and client-model acceptance.
-
-Capabilities and CLI help are the live grammar contract. The skill explains
-workflow and decisions; it does not duplicate an exhaustive DSL or icon catalog.

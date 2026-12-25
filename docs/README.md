@@ -1,11 +1,6 @@
 # iso-topology docs
 
-This directory is also the source of the official Mintlify documentation site.
-Start with [Quickstart](quickstart.mdx), browse the [Gallery](gallery.mdx), or read
-[Maintaining the site](./MAINTAINING.md) for preview, validation, and deployment.
-
-This tree is organized by purpose, not topic — pick the section that
-matches what you're trying to do.
+[Quickstart](quickstart.mdx) · [Gallery](gallery.mdx) · [Animate a request](guides/animate-a-path.md) · [CLI reference](reference/cli.md)
 
 ## getting-started/
 
@@ -81,12 +76,6 @@ order — each step builds on the last.
 - [`../llms.txt`](../llms.txt) — generated repo-root self-description
   for generative engines (llmstxt.org)
 
-## Developing the renderer
-
-For repository changes, start with [CONTRIBUTING.md](../CONTRIBUTING.md),
-[AGENTS.md](../AGENTS.md), and the [architecture map](../development/architecture.md).
-These describe implementation ownership; `agent/` describes using the product.
-
 ## How to navigate by question
 
 | If you're asking… | Read |
@@ -104,10 +93,3 @@ These describe implementation ownership; `agent/` describes using the product.
 | "What's the difference between .d2 and .yaml?" | [concepts/why-isometric.md](concepts/why-isometric.md) |
 | "How do I add a new iso shape?" | [guides/extending.md](guides/extending.md) |
 | "How do I plug this into my agent?" | [agent/PROMPT_TEMPLATE.md](agent/PROMPT_TEMPLATE.md) |
-
-## Documentation style
-
-This tree follows [Diátaxis](https://diataxis.fr/) — four flavors of
-docs (tutorial / how-to / reference / explanation) plus a dedicated
-agent section. Each flavor has a different goal; mixing them in one
-page makes both audiences worse.

@@ -184,6 +184,6 @@ isotopo serve scene.d2
 
 反馈渲染问题时，请附上能复现问题的最小图源、截图和预期效果。
 
-[贡献指南](CONTRIBUTING.md) · [工程架构](development/architecture.md) · [测试说明](development/testing.md) · [报告问题](https://github.com/NexusFox88/iso-topology/issues)
+[贡献指南](CONTRIBUTING.md) · [工程架构](CONTRIBUTING.md#navigate-the-repository) · [测试说明](CONTRIBUTING.md#before-submitting) · [报告问题](https://github.com/NexusFox88/iso-topology/issues)
 
 Apache-2.0 · [许可证](LICENSE)。第三方素材与品牌标识保留各自适用条款。

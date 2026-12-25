@@ -78,10 +78,8 @@ func RenderSource(format string, src []byte) (string, []Issue, error) {
 // "what I fixed" report of the agent-loop harness plan.
 func RepairAndReport(doc *Document) (int, []string) { return editing.RepairAndReport(doc) }
 
-// RepairScene is the Phase-1 projection-repair loop (docs/design/layout-engine-
-// master-plan.md): it measures the rendered scene and locally repairs the
-// defects that only exist in the projected output, re-checking each round until
-// the scene is clean or a budget is hit — "optimize in the space you render".
+// RepairScene measures the projected scene and repairs visible defects.
+// Each round checks the result until the scene is clean or the budget runs out.
 // Repaired defect classes:
 //   - caption clearance: a group label ridden by its front-most child → widen
 //     the group's front padding;

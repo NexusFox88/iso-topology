@@ -8965,8 +8965,8 @@ intentional visual change, update only the relevant fixture and review it.
 | Public Go surface | Root `api_*.go` | External client checks in `tests/compat/` |
 
 The generated capability and schema documents describe the product's supported
-input. The repository's `AGENTS.md` and `development/` documents describe how to
-change its implementation. Keep both accurate when extending the renderer.
+input. See the [contributor guide](https://github.com/NexusFox88/iso-topology/blob/main/CONTRIBUTING.md)
+for build commands and tests.
 
 ---
 
@@ -10913,7 +10913,7 @@ the file. Only `/api/save` persists the pair.
 <span id="how-its-built" />
 <span id="how-its-tested" />
 
-For implementation and browser tests, see the [development guide](https://github.com/NexusFox88/iso-topology/blob/main/development/testing.md).
+For implementation and browser tests, see the [development guide](https://github.com/NexusFox88/iso-topology/blob/main/CONTRIBUTING.md#before-submitting).
 
 [简体中文](/zh/guides/studio)
 

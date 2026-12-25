@@ -11,11 +11,7 @@ import (
 	"github.com/NexusFox88/iso-topology/internal/input"
 )
 
-// TestReadabilityRanksCorpus is the Phase-0 gate (docs/design/layout-engine-
-// master-plan.md): the readability objective R must rank every human-labeled
-// GOOD scene above every BAD scene in the benchmark corpus. This is the
-// foundation the whole engine is driven by — if R can't tell good from bad,
-// nothing downstream can optimize toward it.
+// Every scene labeled GOOD must outrank every BAD scene in the corpus.
 func TestReadabilityRanksCorpus(t *testing.T) {
 	const dir = "samples/bench"
 	f, err := os.Open(filepath.Join(dir, "labels.txt"))

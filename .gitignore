@@ -7,7 +7,7 @@
 /isotopo
 /cmd/isotopo/isotopo
 
-# Local dev temp files (including tmp/seo-geo/ and tmp/docs-redesign/ design drafts)
+# Temporary build and test output
 /tmp/
 
 # Diagnostic files emitted by golden tests on failure
@@ -38,3 +38,22 @@ dist/
 
 # Python documentation audit cache
 __pycache__/
+
+# Keep private planning and operations files outside the source tree.
+/development/**/*.md
+/development/**/*.mdx
+/docs/design/
+/docs/MAINTAINING.md
+/docs/testing.md
+/distribution/README.md
+/tools/home-workflow/README.md
+/tools/gallery/README.md
+/internal-docs/
+/docs/internal/
+/docs/private/
+/plans/
+*-plan.md
+*-release-checklist.md
+*.internal.md
+*.private.md
+/ROADMAP.internal.*

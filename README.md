@@ -185,6 +185,6 @@ Open `out/topology.svg`, or the local URL printed by `serve` to edit the source 
 
 For rendering issues, please include the smallest diagram that reproduces the problem, a screenshot and the result you expected.
 
-[Contributing](CONTRIBUTING.md) · [Architecture](development/architecture.md) · [Testing](development/testing.md) · [Report an issue](https://github.com/NexusFox88/iso-topology/issues)
+[Contributing](CONTRIBUTING.md) · [Architecture](CONTRIBUTING.md#navigate-the-repository) · [Testing](CONTRIBUTING.md#before-submitting) · [Report an issue](https://github.com/NexusFox88/iso-topology/issues)
 
 Apache-2.0 · [License](LICENSE). Third-party assets and brand marks retain their applicable terms.

@@ -131,10 +131,7 @@ nodes:
 	}
 }
 
-// TestL2_PatchActionability is the L2 gate (docs/design/agent-loop-harness-plan.md):
-// every machine-applicable patch the report emits must, when applied, clear the
-// defect it targets — ≥95%. Exercised on the caption-ride class (the one the
-// report patches today) across the corpus + real demos.
+// At least 95% of machine-applicable caption patches must clear their target defect.
 func TestL2_PatchActionability(t *testing.T) {
 	scenes := []string{
 		"samples/bench/bad-fixed-caption.yaml",
@@ -184,12 +181,7 @@ func TestL2_PatchActionability(t *testing.T) {
 	t.Logf("patch actionability: %d/%d", cleared, emitted)
 }
 
-// TestBIC_HandledClassesZero is the L1 gate (docs/design/agent-loop-harness-plan.md):
-// a single repair pass — what the default `render` now does — must clear ALL
-// handled-class defects (caption-rides + world-overlaps) on every synthetic
-// corpus AND real samples/topology scene, driving the Blind-Iteration Count to 0.
-// The one allowed residual is clickhouse-hub's neighbour-label screen-occlusion,
-// a class not yet repaired (the Layer-4 target).
+// One repair pass must clear every supported caption and overlap defect.
 func TestBIC_HandledClassesZero(t *testing.T) {
 	var files []string
 	bench, _ := filepath.Glob("samples/bench/*.yaml")

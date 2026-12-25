@@ -30,11 +30,8 @@ changing code. For a development setup, see [CONTRIBUTING.md](CONTRIBUTING.md).
 | Built-in theme YAML | `themes/`; embedded by `themes/assets.go` |
 | Product documentation and generators | `docs/`, `tools/gen-docs/`, `tools/gen-discovery/`, `tools/gen-doc-images/` |
 
-See [the architecture map](development/architecture.md) for data flow and the
-domain dependency rules. Do not import `internal/` from public clients.
-The Go module and GitHub repository use `github.com/NexusFox88/iso-topology`.
-The owner authorized this module migration on 2026-12-03. Keep imports, install
-commands, schema URLs and generated documentation aligned with that identity.
+Use `github.com/NexusFox88/iso-topology` for public imports. Public clients
+must use the root Go package. See [Contributing](CONTRIBUTING.md) for setup.
 
 ## Preserve the contracts
 
@@ -95,8 +92,7 @@ Run commands from the repository root. The complete Go suite is `go test ./...`.
 | Studio, embedding, or serve handlers | Core checks plus `scripts/check.sh studio` |
 | DSL, capabilities, samples, documentation | `scripts/check.sh docs`; commit regenerated artifacts |
 
-For focused tests and optional rasterizer/fuzz gates, see
-[testing](development/testing.md). Golden updates are intentional product changes:
+Golden updates are intentional product changes:
 use `go test ./tests/integration -run 'TestGolden/<category>/<sample>' -update`,
 inspect the output, and never refresh all goldens to hide a regression.
 
@@ -107,11 +103,11 @@ capabilities, schema, icon/sample indexes, root `llms.txt`, and the capability
 section of the prompt template. `tools/gen-discovery` generates discovery files
 under `docs/`. Never fix a generated file without fixing its source.
 
-Keep scratch notes and screenshots in ignored `tmp/`. Do not commit binaries,
-credentials, browser profiles, or temporary render output. Do not change a
-contributor's Git identity or install machine-specific hooks as part of setup.
-For this repository's publishing workflow, authenticate GitHub as `NexusFox88`
-and verify the authenticated login before writing to GitHub.
+Keep internal plans, reviews, and operational notes outside the repository.
+Use ignored `tmp/` for temporary test output. Do not commit binaries, credentials,
+browser profiles, or temporary renders. Do not change a contributor's Git
+identity or install machine-specific hooks. Only `NexusFox88` may publish from
+this checkout. Verify the authenticated login before writing to GitHub.
 
 Documentation topology images are generated from the manifest in
 `tools/gen-doc-images/`. Run its generator and inspect the 320/576/1600px review
@@ -119,32 +115,9 @@ images when changing routes or examples. The docs gate checks source provenance
 and pixel visibility; golden equality alone is not visual acceptance. Keep
 historical evaluation evidence immutable and classify screenshots separately.
 
-## Optional advanced node appearances
+Keep custom node appearances opt-in. Preserve default styling, layout and
+routing. Test dense diagrams with grouped nodes and crossing routes.
 
-Forma-backed node appearances are an explicit opt-in visual capability. Do not
-automatically replace ordinary nodes, alter existing default styling, or change
-ordinary layout/routing behavior as a side effect of this integration. Product
-UI calls this capability “node appearance”; users need not understand Forma.
-Use demanding Data + AI architectures with cross-group dependencies, fan-out,
-fan-in, feedback cycles and incremental edits as visual acceptance cases. Small
-smoke tests remain useful but do not establish visual quality.
-
-## Agent-first product entry
-
-The primary promise is saving user time: install/connect, describe the architecture,
-see a rendered diagram, then iterate on the saved project. Quickstart, README and
-homepage must not require users to author YAML or learn rendering internals before
-the first result. First-time installation commands must be visible before setup
-commands; do not hide required installation in a collapsed section or assume it
-has already happened. Quickstart assumes readers already have a coding agent;
-do not repeat assistant installation, account signup, or login instructions.
-Make both iso-topology installation routes visible at the start: a complete request
-for the agent to install and draw, and an explicit manual installation/setup path.
-Explain where to paste commands or prompts and what successful output looks like.
-The agent authors/checks source; Studio is optional refinement.
-Verify this with real client tool calls and source/state handoff, not only install
-smoke tests. Maintained docs must not depend on the hosted GitHub Pages editor.
-
-Agent setup must not assume a particular harness. Provide current, documented
-client integrations plus a portable local stdio MCP configuration and a CLI path.
-Distinguish configuration compatibility from real model-driven acceptance.
+Keep the first example runnable from a natural-language request. Show how to
+install the tools, save the project and reopen it for editing. Document CLI
+and local stdio MCP usage. Distinguish automated checks from real client runs.

@@ -80,7 +80,7 @@ td:first-child{{overflow-wrap:anywhere}}code{{overflow-wrap:anywhere}}.table{{ov
 <p><code>{escape(report['command'])}</code></p>
 <p><a href="source.html">Browse source coverage</a> · <a href="summary.json">JSON summary</a> ·
 <a href="coverage.out">Raw Go profile</a> ·
-<a href="https://github.com/NexusFox88/iso-topology/blob/{commit}/development/testing.md">Testing guide</a></p>
+<a href="https://github.com/NexusFox88/iso-topology/blob/{commit}/CONTRIBUTING.md#before-submitting">Testing guide</a></p>
 <p>Statement coverage records executed code. It does not establish assertion quality,
 visual correctness, or that every package meets a directory's acceptance criteria.</p>
 <h2>All packages</h2><div class="table"><table><thead><tr><th>Package</th><th>Covered / statements</th>

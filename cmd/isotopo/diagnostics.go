@@ -36,10 +36,8 @@ func evaluateFile(in, outDir string) error {
 	}
 	svg, planReport := isotopo.RenderPlanAnnotated(scene, doc.Theme, doc.Canvas)
 	isoReport := isotopo.EvaluateIso(scene, doc.Theme, doc.Canvas)
-	// readability = the single iso-space objective the engine optimizes toward
-	// (docs/design/layout-engine-master-plan.md). plan = the simplified preview
-	// router; iso = the engine's REAL routes. Emitting all three makes the
-	// objective and the gap explicit.
+	// Report readability alongside both the simplified preview routes
+	// and the actual isometric routes.
 	readability := isotopo.Readability(doc)
 	enc := json.NewEncoder(os.Stdout)
 	enc.SetIndent("", "  ")

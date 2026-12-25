@@ -78,7 +78,6 @@ class FieldNotes(unittest.TestCase):
         self.assertEqual({e['to'].split('.')[0] for e in clone['excluded_links']}, {'sql', 'logs', 'monitor'})
 
     def test_vendor_styling_in_published_svgs(self):
-        # Match the roles and relative line weights documented in tools/gallery/README.md.
         plates = {
             'aws-ingress': {'dmz_a': ('#E9F3E6', '#248814')},
             'aws-confluence': {'az_a': ('#E6F2F8', '#147EBA')},

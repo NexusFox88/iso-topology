@@ -22,10 +22,7 @@ func hasRasterizer() bool {
 
 var svgWHRe = regexp.MustCompile(`<svg[^>]*\bwidth="(\d+)"[^>]*\bheight="(\d+)"`)
 
-// TestSnapshot_FaithfulDeterministic is the L3 gate (agent-loop-harness-plan):
-// the snapshot PNG must match the SVG's intrinsic dimensions exactly (viewport
-// == viewBox, NO trim — so geometry is preserved 1:1) and be byte-identical
-// across runs (deterministic). Skipped where no rasterizer is installed.
+// Snapshots must preserve the SVG dimensions and yield identical bytes across runs.
 func TestSnapshot_FaithfulDeterministic(t *testing.T) {
 	if !hasRasterizer() {
 		t.Skip("no resvg/magick on PATH")

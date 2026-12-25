@@ -2,7 +2,7 @@ package layout
 
 // The measured-box clearance rule is adapted from open-diagram's Diagram.ring
 // and _separation, Copyright (c) 2026 Luke Deasy, MIT licensed. See
-// LICENSES/open-diagram.txt and development/open-diagram-integration.md.
+// LICENSES/open-diagram.txt.
 
 import (
 	"math"

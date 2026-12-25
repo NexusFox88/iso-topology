@@ -488,7 +488,7 @@ the file. Only `/api/save` persists the pair.
 <span id="how-its-built" />
 <span id="how-its-tested" />
 
-For implementation and browser tests, see the [development guide](https://github.com/NexusFox88/iso-topology/blob/main/development/testing.md).
+For implementation and browser tests, see the [development guide](https://github.com/NexusFox88/iso-topology/blob/main/CONTRIBUTING.md#before-submitting).
 
 [简体中文](/zh/guides/studio)
 

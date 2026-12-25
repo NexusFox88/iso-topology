@@ -1,4 +1,5 @@
-# Maintainer notes stay in the repository, outside the product documentation.
 design/
+internal/
+private/
 testing.md
 MAINTAINING.md
