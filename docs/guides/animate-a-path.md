@@ -6,7 +6,9 @@ description: "Pause a SQL agent before execution, follow a sensor reading to two
 
 When does the agent first run the SQL? Open [the SQL walkthrough](/assets/motion/sql.zip), extract it and open `player.html` in a browser. Pause at **4.40 s**. The draft is at **Check**. The edge to **Run SQL** starts at **4.85 s**.
 
-<video controls playsInline preload="none" poster="/assets/field-notes/langchain-sql-agent.png" src="/assets/motion/sql.mp4" aria-label="The agent checks the draft before running the SQL" />
+<video data-sql-walkthrough="true" controls playsInline preload="metadata" poster="/assets/field-notes/langchain-sql-agent.png" src="/assets/motion/sql.mp4" aria-label="The agent checks the draft before running the SQL" />
+
+In the downloaded player, read **Draft SQL → Check** below the drawing. Press **＋** to inspect Check or tap another part to enlarge it. Use **→** to step to Run SQL. Press **Esc** or **−** to fit the whole diagram again.
 
 ## Give the reviewer half a second longer
 

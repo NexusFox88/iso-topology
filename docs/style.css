@@ -307,6 +307,8 @@ body:has(.iso-home,.iso-gallery) #navbar .nav-tabs-item:hover {color:var(--iso-b
 /* Full-width catalog. The same plates and type scale recur below the live example. */
 .iso-gallery {padding-block:clamp(32px,4vw,64px)}
 .iso-gallery h1 {font-size:clamp(34px,4.5vw,68px)}
+.iso-gallery-guides {display:flex;align-items:baseline;gap:0 24px;flex-wrap:wrap;font-size:clamp(14px,1.3vw,16px)}
+.iso-gallery .iso-gallery-guides a {display:inline-flex;align-items:center;min-height:44px;color:var(--iso-brand)}
 .iso-collection-intro,.iso-dev-section-head,.iso-collection-heading,.iso-collection-nav {
   display:flex;align-items:baseline;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;
 }
@@ -494,7 +496,7 @@ body:has(.iso-home,.iso-gallery) #navbar .nav-tabs-item:hover {color:var(--iso-b
 .iso-revision-toolbar button[aria-pressed] {padding:5px 7px}
 .iso-filters {display:flex;align-items:center;justify-content:space-between;margin:20px 0}
 .iso-filters label {font-size:14px;color:var(--iso-muted)}
-.iso-filters select {color:var(--iso-ink);border:1px solid var(--iso-line);border-radius:0;background:var(--stock);font-size:15px;padding:7px 16px;margin-left:10px}
+.iso-filters select {min-height:44px;color:var(--iso-ink);border:1px solid var(--iso-line);border-radius:0;background:var(--stock);font-size:15px;padding:7px 16px;margin-left:10px}
 .iso-filters [aria-live] {font-size:14px;color:var(--iso-muted);margin-left:auto}
 .iso-filters>span[data-as=p] {display:flex;align-items:center;width:100%}
 @media(min-width:1000px) {
@@ -511,6 +513,7 @@ body:has(.iso-home,.iso-gallery) #navbar .nav-tabs-item:hover {color:var(--iso-b
  .iso-studio-caption {display:flex;gap:6px;flex-wrap:wrap}
  .iso-edit-demo .iso-feature-heading h3,.iso-edit-demo .iso-feature-heading>a {font-size:13px}
  .iso-home:lang(zh) h2 {text-wrap:pretty}
+ .iso-filters {margin:4px 0 14px}
  .iso-filters select {padding:6px}
 }
 
@@ -926,3 +929,20 @@ body:has(.iso-home,.iso-gallery) #navbar .nav-tabs-item:hover {color:var(--iso-b
 .iso-enlarged nav a {margin-right:auto;color:var(--iso-brand)}
 .iso-enlarged :focus-visible {outline:2px solid var(--iso-brand);outline-offset:2px}
 html:has(.iso-enlarged[open]) {overflow:hidden}
+
+/* Walkthrough captions and arrowheads stay clear of the playback controls. */
+video[data-sql-walkthrough] {display:block;width:100%;aspect-ratio:16/9;margin:0}
+video[data-sql-walkthrough]:not([controls]) {cursor:pointer}
+.iso-motion-guide {display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:0 12px;font-size:14px;padding-top:6px}
+.iso-motion-guide button,.iso-motion-guide a {display:inline-flex;justify-content:center;align-items:center;min-height:44px;min-width:44px;font:inherit;font-weight:550;color:inherit;cursor:pointer;touch-action:manipulation}
+.iso-motion-guide>button {width:64px;background:var(--iso-ink);color:var(--iso-panel);border-radius:0}
+.iso-motion-guide input {width:100%;height:44px;min-width:0;cursor:pointer;accent-color:var(--iso-ink);margin:0}
+/* The video exporter reserves 120px at 1920px width for its caption gutter. */
+.iso-motion-guide .iso-motion-caption {position:relative;grid-column:1/-1;display:flex;align-items:center;margin:calc(-6.25% - 6px) 0 6px;min-height:max(44px,3em);padding:8px 12px;background:#16191c;color:#fff;font-size:15px;line-height:1.45}
+.iso-motion-guide>span {font:13px var(--iso-mono);white-space:nowrap}
+.iso-motion-guide>.iso-motion-seek {grid-column:1/-1;display:flex;gap:24px;flex-wrap:wrap;color:var(--iso-brand);font-variant-numeric:tabular-nums}
+.iso-motion-guide :focus-visible {outline:2px solid currentColor;outline-offset:2px}
+.iso-motion-guide>button:focus-visible {outline-color:var(--iso-ink)}
+.iso-motion-guide .iso-motion-seek button:hover {color:var(--iso-ink);background:var(--iso-frame)}
+@media(max-width:480px){.iso-motion-guide{column-gap:8px}.iso-motion-guide>.iso-motion-seek{gap:12px}}
+@media print{.iso-motion-guide{display:none}}

@@ -39,15 +39,34 @@ type Report struct {
 }
 
 type Output struct {
-	scenes  []motion.Scene
-	Report  Report
-	Drawing render.MotionDrawing
-	Files   map[string][]byte
+	revisionFocus map[int]string
+	scenes        []motion.Scene
+	labels        partNames
+	Report        Report
+	Drawing       render.MotionDrawing
+	Files         map[string][]byte
+}
+
+type partNames map[string]string
+
+func (labels partNames) name(ref string) string {
+	id := model.ConnectorTarget(ref)
+	if label := labels[id]; label != "" {
+		return label
+	}
+	return id
+}
+
+func (labels partNames) route(e motion.Event) string {
+	if e.From != "" {
+		return labels.name(e.From) + " → " + labels.name(e.To)
+	}
+	return labels.name(e.Node)
 }
 
 // One narration cue can describe several simultaneous edges. Preserve it
 // for playback but identify the individual controls by their real endpoints.
-func labelSegments(doc *model.Document, events []motion.Event) {
+func (labels partNames) labelSegments(events []motion.Event) {
 	type key struct {
 		start   int
 		caption string
@@ -56,22 +75,11 @@ func labelSegments(doc *model.Document, events []motion.Event) {
 	for _, e := range events {
 		count[key{e.Start, e.Caption}]++
 	}
-	name := func(ref string) string {
-		id := model.ConnectorTarget(ref)
-		if p := scene.FindPart(doc, id); p != nil && p.Label != "" {
-			return strings.Join(strings.Fields(p.Label), " ")
-		}
-		return id
-	}
 	for i, e := range events {
 		if count[key{e.Start, e.Caption}] < 2 {
 			continue
 		}
-		label := name(e.Node)
-		if e.From != "" {
-			label = name(e.From) + " → " + name(e.To)
-		}
-		events[i].Segment = label
+		events[i].Segment = labels.route(e)
 	}
 }
 
@@ -148,7 +156,11 @@ func Prepare(ctx context.Context, project, score []byte, opts Options) (*Output,
 	if err != nil {
 		return nil, err
 	}
-	labelSegments(view, timeline.Events)
+	labels := partNames{}
+	scene.WalkParts(view, func(p *model.CompositePart) {
+		labels[p.ID] = strings.Join(strings.Fields(p.Label), " ")
+	})
+	labels.labelSegments(timeline.Events)
 	if err := drawing.BindSpace(ctx, view, timeline, len(s.Scenes)); err != nil {
 		return nil, err
 	}
@@ -157,7 +169,7 @@ func Prepare(ctx context.Context, project, score []byte, opts Options) (*Output,
 	if _, err = drawing.Frame(timeline, 0); err != nil {
 		return nil, err
 	}
-	out := &Output{scenes: s.Scenes, Report: Report{Version: opts.Version, Input: Hash(project), Score: Hash(score), Timeline: timeline}, Drawing: drawing, Files: map[string][]byte{
+	out := &Output{scenes: s.Scenes, labels: labels, Report: Report{Version: opts.Version, Input: Hash(project), Score: Hash(score), Timeline: timeline}, Drawing: drawing, Files: map[string][]byte{
 		"project.isotopo.json": project, "story.motion.yaml": score, "diagram.svg": []byte(svg),
 	}}
 	return out, nil

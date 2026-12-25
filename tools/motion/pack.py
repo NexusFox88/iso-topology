@@ -71,6 +71,31 @@ def fingerprint(drawing, movie):
     return {p.name: sha256(p.read_bytes()).hexdigest() for p in (drawing, movie)}
 
 
+def guide_captions(timeline, check):
+    # Mirror the submitted SQL cues below the video at a readable size. A
+    # changed sentence needs a fresh translation before it can be published.
+    translations = {
+        'List the available tables.': '列出可用的数据表。',
+        'Read the schema.': '读取表结构。',
+        'Draft the query.': '根据表结构起草 SQL。',
+        'Check the draft before execution.': '检查 SQL 草稿，暂不执行。',
+        'Run the checked query.': '将检查过的 SQL 发给数据库。',
+        'Return the answer.': '返回查询结果。',
+    }
+    rows = [[e['start_ms'], e['until_ms'], e['caption'], translations[e['caption']]]
+            for e in timeline['events']]
+    guide = ROOT / 'docs/motion-guide.js'
+    content = guide.read_text()
+    start = content.index('  const cuesSQL = ')
+    end = content.index('];', start) + 1
+    payload = ',\n'.join('    ' + json.dumps(row, ensure_ascii=False) for row in rows)
+    updated = content[:start] + '  const cuesSQL = [\n' + payload + '\n  ]' + content[end:]
+    if check and content != updated:
+        raise ValueError('The SQL captions are stale. Run python3 tools/motion/pack.py')
+    if not check and updated != content:
+        guide.write_text(updated)
+
+
 def build(check, videos=False):
     # Verify the exact standalone SVG emitted alongside the encoded video.
     # Readers of --check never need ffmpeg, resvg or a particular codec build.
@@ -88,6 +113,8 @@ def build(check, videos=False):
             run(command(cli, root, name, folder))
             bundle = io.BytesIO()
             manifest = json.loads((folder / 'manifest.json').read_bytes())
+            if name == 'sql':
+                guide_captions(manifest['timeline'], check)
             with ZipFile(bundle, 'w') as archive:
                 for f in sorted(folder.iterdir()):
                     data = f.read_bytes()

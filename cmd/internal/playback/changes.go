@@ -148,6 +148,7 @@ func Changes(ctx context.Context, base, candidate, policy []byte, version string
 	}
 	timeline := motion.Timeline{ID: "revision", Title: "Which connection changed?", Projection: "iso", Summary: summary, Repeat: 1}
 	var snapshots []render.WorldFrame
+	revisionFocus := map[int]string{}
 	add := func(i int, omit []review.Edge, caption string, ms int) error {
 		if err := ctx.Err(); err != nil {
 			return err
@@ -193,6 +194,15 @@ func Changes(ctx context.Context, base, candidate, policy []byte, version string
 				snapshots = append(snapshots, render.WorldFrame{At: stamp, SVG: view.SVG})
 			}
 		}
+		// The inspector zooms to the affected device only when this frame
+		// has a single destination. Never infer an ID from the caption.
+		focus := changes.Removed
+		if i == 1 {
+			focus = changes.Added
+		}
+		if len(focus) == 1 {
+			revisionFocus[at] = model.ConnectorTarget(focus[0].To)
+		}
 		timeline.Duration += ms
 		timeline.Events = append(timeline.Events, motion.Event{Track: "revision", Step: len(timeline.Events), Start: at, End: at + ms, Until: at + ms, Effect: "revision", Caption: caption})
 		return nil
@@ -226,7 +236,7 @@ func Changes(ctx context.Context, base, candidate, policy []byte, version string
 	if err != nil {
 		return nil, err
 	}
-	out := &Output{Report: Report{Version: version, Input: Hash(candidate), Baseline: Hash(base), Timeline: timeline}, Drawing: drawing, Files: map[string][]byte{
+	out := &Output{revisionFocus: revisionFocus, Report: Report{Version: version, Input: Hash(candidate), Baseline: Hash(base), Timeline: timeline}, Drawing: drawing, Files: map[string][]byte{
 		"review.json": append(raw, '\n'), "before.isotopo.json": base, "project.isotopo.json": candidate, "before.svg": []byte(snapshots[0].SVG), "diagram.svg": []byte(last),
 	}}
 	if len(policy) > 0 {

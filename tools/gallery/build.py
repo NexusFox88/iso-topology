@@ -35,7 +35,7 @@ def exhibition():
 <a className="iso-case-art" href="{prefix}.svg" style={{{{ background: "{paper}" }}}}><img src="{prefix}.png" alt="{html.escape(p['alt'],quote=True)}" loading="{'eager' if i<3 else 'lazy'}" /></a>
 <div className="iso-print-caption"><h3><a href="{prefix}.svg">{name} ↗</a></h3><a href="{prefix}.isotopo.json" download="{p['id']}.isotopo.json">Project ↓</a></div>
 </div>''')
- return f'''<div className="iso-collection-intro"><h1>Architecture gallery</h1><a href="/solutions">Compare plan and isometric views ↗</a></div>
+ return f'''<div className="iso-collection-intro"><h1>Architecture gallery</h1><div className="iso-gallery-guides"><a href="/guides/animate-a-path">Animate a path ↗</a><a href="/solutions">Compare views ↗</a></div></div>
 <div className="iso-filters"><label>Category <select>{options}</select></label><span aria-live="polite">{len(rows)} projects</span></div>
 <div className="iso-print-grid">{"".join(rows)}</div>
 <div className="iso-collection-intro" id="walkthroughs"><h2>Guided examples</h2><a href="/guides/start-from-gallery">Use a template ↗</a></div>'''

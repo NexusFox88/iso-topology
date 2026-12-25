@@ -44,7 +44,7 @@ def locator(browser, cli, dest, project, move):
 
 
 def inspect(browser, name, folder, dest):
-    page = browser.new_page(viewport={"width":1120,"height":860}, reduced_motion="reduce")
+    page = browser.new_page(viewport={"width":1120,"height":860}, reduced_motion="reduce", has_touch=True)
     errors = []
     page.on("pageerror", lambda e: errors.append(str(e)))
     page.on("request", lambda r: errors.append(r.url) if r.url.startswith(("http:", "https:")) else None)
@@ -140,6 +140,29 @@ def inspect(browser, name, folder, dest):
     page.set_viewport_size(dict(width=320,height=710))
     assert page.evaluate("document.documentElement.scrollWidth<=320"), name
     page.screenshot(path=dest / (name+'-phone.png'))
+    if name in ("store", "store-wrong", "sql"):
+        if name == "sql":
+            page.evaluate("step(4400)")
+            # Tap a different part. The tap must take precedence over Check.
+            page.locator('figure [data-part-id="list"]').first.tap()
+            target = "list"
+        else:
+            page.evaluate("step(3500)")
+            page.locator('#zoom').tap()
+            target = "lane1" if name == "store-wrong" else "lane2"
+        assert page.evaluate("""id => {
+            const bounds = document.querySelector("figure").getBoundingClientRect();
+            return Array.from(svg.querySelectorAll("[data-part-id]")).some(part => {
+              const frame = part.closest('.isotopo-first,.isotopo-snapshot');
+              if(frame && getComputedStyle(frame).display === 'none') return false;
+              const rect = part.getBoundingClientRect();
+              return part.dataset.partId === id && rect.width && rect.left >= bounds.left-1 &&
+                rect.right <= bounds.right+1 && rect.top >= bounds.top-1 && rect.bottom <= bounds.bottom+1;
+            });
+        }""", target), (name, target)
+        page.screenshot(path=dest / (name+"-touch.png"))
+        page.keyboard.press("Escape")
+        assert page.locator("#zoom").get_attribute("aria-pressed") == "false"
     assert not errors, errors
     page.close()
 

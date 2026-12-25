@@ -69,6 +69,47 @@ def track_packets(page, dest, timeline):
             assert hits == [None, 'shield', None], hits
 
 
+def inspect_reader(page, folder, dest):
+    """The HTML readout and magnifier must describe the actual paused frame."""
+    case = folder.name.split("-", 1)[1]
+    if case not in CASES:
+        return
+    at, labels = {
+        "sql": (4400, ["Draft SQL → Check"]),
+        "aws": (2000, ["Readers → Internet GW → Elastic IP A → Proxy A → Internal ELB"]),
+        "gcp": (4350, ["Dataflow → Storage", "Dataflow → BigQuery"]),
+    }[case]
+    for width in (320, 576):
+        page.set_viewport_size(dict(width=width, height=800))
+        page.evaluate("at => step(at)", at)
+        assert page.locator("#route span").all_text_contents() == labels, case
+        assert page.evaluate("""() => {
+          const transport=[...document.querySelectorAll('nav button,nav select,nav input')];
+          return document.documentElement.scrollWidth <= innerWidth &&
+            parseFloat(getComputedStyle(document.querySelector('#route')).fontSize) >= 12 &&
+            transport.every(el=>el.offsetWidth>=44 && el.offsetHeight>=44);
+        }""")
+        bounds = page.locator("figure").bounding_box()
+        page.screenshot(path=dest / f"read-{width}.png")
+        page.locator("#zoom").click()
+        assert page.locator("figure").bounding_box() == bounds
+        assert page.evaluate("!running && time") == at
+        page.screenshot(path=dest / f"detail-{width}.png")
+        if case == 'sql':
+            for item in ['check','run']:
+                if item == 'run':
+                    page.locator('#next').click()
+                assert page.evaluate("""id => {
+                  const window = document.querySelector('figure').getBoundingClientRect();
+                  const node = svg.querySelector('[data-part-id="'+id+'"]').getBoundingClientRect();
+                  return node.left>=window.left-1 && node.right<=window.right+1 &&
+                    node.top>=window.top-1 && node.bottom<=window.bottom+1;
+                }""",item), (folder.name, item, width)
+        page.keyboard.press('Escape')
+        assert page.locator("#zoom").get_attribute("aria-pressed") == "false"
+    page.set_viewport_size(dict(width=1120, height=860))
+
+
 def inspect(browser, folder, at, dest, full):
     page = browser.new_page(viewport=dict(width=1120, height=860))
     errors = []
@@ -83,6 +124,8 @@ def inspect(browser, folder, at, dest, full):
         assert abs(ms-actual)<1, (ms, actual)
         if full:
             page.screenshot(path=dest / f"player-{ms}.png")
+    inspect_reader(page, folder, dest)
+    page.evaluate("ms=>step(ms)", at[-1])
     page.locator("#previous").click()
     assert page.evaluate("time") < at[-1]
     page.emulate_media(reduced_motion="reduce")

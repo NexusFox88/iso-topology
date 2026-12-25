@@ -6,7 +6,9 @@ description: "让 SQL Agent 在执行前停一秒。用 Studio 调整时间，�
 
 Agent 什么时候才把 SQL 发给数据库？解压 [SQL 演示工程](/assets/motion/sql.zip)，用浏览器打开 `player.html`，暂停在 **4.40 秒**。草稿还在 **Check**，要到 **4.85 秒**才发往 **Run SQL**。
 
-<video controls playsInline preload="none" poster="/assets/field-notes/langchain-sql-agent.png" src="/assets/motion/sql.mp4" aria-label="先检查草稿，再执行 SQL" />
+<video data-sql-walkthrough="true" controls playsInline preload="metadata" poster="/assets/field-notes/langchain-sql-agent.png" src="/assets/motion/sql.mp4" aria-label="先检查草稿，再执行 SQL" />
+
+在下载的播放器里，可以直接看图下方的 **Draft SQL → Check**。点 **＋** 放大检查节点，也可以点图上任意位置查看细节。按 **→** 看下一步的 Run SQL，按 **Esc** 或 **−** 回到全图。
 
 ## 给评审多留半秒
 
