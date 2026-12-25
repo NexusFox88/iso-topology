@@ -75,6 +75,11 @@ func TestQueueReview(t *testing.T) {
 	if len(detour.Routes.Changed) != 1 || detour.Routes.Unchanged != 3 {
 		t.Fatalf("%+v", detour)
 	}
+	v, err := Verify(t.Context(), after, encode(t, p), []byte(`{"version":1,"preserve":{"routes":true}}`))
+	if err != nil || len(v.Violations) != 2 || v.Violations[0].Rule != "connections.fields" ||
+		v.Violations[1].Rule != "preserve.routes" || v.Violations[1].Object != "client.port-right → api.port-left" {
+		t.Fatalf("explicit detour: %+v, %v", v, err)
+	}
 	change := detour.Routes.Changed[0]
 	if change.Edge != (Edge{"client.port-right", "api.port-left"}) || change.Before != (Metrics{127, 0}) || change.After != (Metrics{319, 4}) || !change.DrawingChanged || !change.WorldChanged {
 		t.Fatalf("%+v", change)

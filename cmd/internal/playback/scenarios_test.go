@@ -126,9 +126,17 @@ func TestReplayKeepsWrongEndpointViolation(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		var v struct{ Status string }
+		var v struct {
+			Status string
+			Report struct{ Routes struct{ Unchanged int } }
+		}
 		if err = json.Unmarshal(out.Files["review.json"], &v); err != nil || v.Status != tc.status {
 			t.Fatalf("%s: %s %v", tc.name, v.Status, err)
+		}
+		// Till 1 and Till 2 each move in just one candidate. In both cases
+		// the four untouched routes must agree on ARM, x86 and WASM.
+		if v.Report.Routes.Unchanged != 4 {
+			t.Fatal(tc.name, "expected four unchanged routes, got", v.Report.Routes.Unchanged)
 		}
 		// The line and its separately painted arrow should disappear together.
 		for _, ms := range []int{1300, 2950} {

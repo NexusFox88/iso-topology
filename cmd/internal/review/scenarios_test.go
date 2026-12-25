@@ -79,11 +79,7 @@ func TestReviewScenarios(t *testing.T) {
 			if len(r.Routes.Unverified) > 0 || r.Routes.Unchanged+len(r.Routes.Changed) != tc.connections.Preserved {
 				t.Fatal(r.Routes)
 			}
-			if tc.name == "wrong till" {
-				if len(r.Routes.Changed) != 1 || r.Routes.Changed[0].Edge != (Edge{"old.port-front", "lane2.port-back"}) {
-					t.Fatal(r.Routes)
-				}
-			} else if len(r.Routes.Changed) != 0 {
+			if len(r.Routes.Changed) != 0 {
 				t.Fatal(r.Routes)
 			}
 			a, err := json.Marshal(r)

@@ -3,7 +3,6 @@ package review
 import (
 	"bytes"
 	"context"
-	"encoding/json"
 	"errors"
 	"reflect"
 	"strings"
@@ -30,10 +29,18 @@ func TestReviewVerification(t *testing.T) {
 				t.Fatal("changed input")
 			}
 			if s.name == "wrong till" {
-				b, _ := json.Marshal(v.Violations)
-				for _, token := range []string{"lane1.port-left", "lane2.port-left", "preserve.routes"} {
-					if !bytes.Contains(b, []byte(token)) {
-						t.Fatal(string(b))
+				want := []string{
+					"old.port-front → lane2.port-back",
+					"old.port-right → lane1.port-left",
+					"new.port-right → lane2.port-left",
+					"new.port-right → lane1.port-left",
+				}
+				if len(v.Violations) != len(want) {
+					t.Fatal(v.Violations)
+				}
+				for i, object := range want {
+					if v.Violations[i].Object != object {
+						t.Fatal(v.Violations)
 					}
 				}
 			}

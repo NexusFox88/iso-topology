@@ -22,7 +22,9 @@ wasm() {
   # suite can exhaust one process's 20-minute timer on a busy WASM host.
   for pattern in \
     'TestCloud|TestNegotiated' \
-    'TestReading|TestAssembly|TestAsset|TestGLB|TestModel|TestDesign' \
+    'TestReading|TestAssembly' \
+    'TestAsset|TestGLB|TestModel' \
+    'TestDesign' \
     'TestDisplay|TestSubmitted|TestBrowserDesign|TestFreeText|TestGroupCaption|TestStructured|TestIdentifierWrapping|TestProjectedTracks|TestFaceDetail|TestCylinderDetail|TestPrismDetail|TestShapeGeometry|TestRoundedSplitSurface|TestLayoutRing' \
     'TestSpatialPainterForegroundOrderWithoutRasterizer|TestSpatialClipParityAndOwnership|TestSpatialCylinder|TestSpatialRounded|TestSpatialPrism|TestSpatialFacesMatchActualSVG|TestSpatialCapabilityBoundary|TestIsoRouteCrowding|TestRegion|TestIsoSimpleRoutes|TestIsoDocumentationRoutingBenchmarks|TestPlanSimpleRoutes|TestPlanDocumentationRoutingBenchmarks|TestPlanSubstrate'; do
     env -i PATH="$PATH" HOME="$HOME" GOOS=js GOARCH=wasm \

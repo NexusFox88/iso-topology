@@ -43,6 +43,13 @@ func (ar *AnchorResolver) Parse(ref string) (id, anchor string) {
 	return
 }
 
+// routingCoordinate removes rounding noise from inverse projection before
+// an equal-cost path is selected. Keep three extra digits beyond the projected
+// grid precision. Never round the submitted outline or physical model hit.
+func routingCoordinate(v float64) float64 {
+	return math.Round(v*1e9) / 1e9
+}
+
 // World returns the iso-world anchor coords for ref = "partID" or
 // "partID.anchor". Anchors default to the top-face centre.
 func (ar *AnchorResolver) World(ref string) (wx, wy, wz float64, ok bool) {
@@ -57,7 +64,7 @@ func (ar *AnchorResolver) World(ref string) (wx, wy, wz float64, ok bool) {
 		// Keep equal-cost service corridors stable without moving legacy
 		// routes or snapping a hit on a model's physical surface.
 		if ok && ar.servicePorts && (p.Body == nil || len(p.Body.SurfaceTriangles) == 0) {
-			wx, wy = math.Round(wx*1e9)/1e9, math.Round(wy*1e9)/1e9
+			wx, wy = routingCoordinate(wx), routingCoordinate(wy)
 		}
 		return wx, wy, wz, ok
 	}

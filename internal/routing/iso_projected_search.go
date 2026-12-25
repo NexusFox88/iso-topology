@@ -35,6 +35,10 @@ func (r *IsoRouter) repairProjectedSearch(path [][2]float64, from, to RouterAnch
 			}
 		}
 		if !math.IsInf(x0, 1) {
+			// An ulp of noise at a corridor boundary can change the winner
+			// of a tie and force later wires around an unrelated device.
+			x0, y0 = routingCoordinate(x0), routingCoordinate(y0)
+			x1, y1 = routingCoordinate(x1), routingCoordinate(y1)
 			obstacles = append(obstacles, geometry.PlanRect{Id: id, X: x0, Y: y0, Z: from.Z, W: x1 - x0, D: y1 - y0, H: geometry.PlanThinH + 1})
 		}
 	}
