@@ -15,6 +15,7 @@ import (
 // so native-only and WASM-only implementations receive the same checks.
 func TestInternalDependencyDirection(t *testing.T) {
 	allowed := map[string]string{
+		"motion":      "model",
 		"model":       "",
 		"geometry":    "",
 		"svgdoc":      "",
@@ -31,7 +32,7 @@ func TestInternalDependencyDirection(t *testing.T) {
 		"quality":     "geometry scene typography",
 		"layout":      "model geometry scene d2input",
 		"routing":     "model geometry scene style typography quality",
-		"render":      "model geometry scene style typography quality svgdoc layout routing",
+		"render":      "motion model geometry scene style typography quality svgdoc layout routing",
 		"diagnostics": "model geometry scene style typography quality svgdoc layout routing render input catalog d2input",
 		"editing":     "model geometry scene style typography quality layout routing render input catalog d2input diagnostics provider",
 		"engine":      "model geometry scene style typography quality svgdoc layout routing render input catalog d2input diagnostics editing",

@@ -189,7 +189,13 @@ func Build(ctx context.Context, data []byte, opts Options) (*Bundle, error) {
 			b.Files[mode+"-focus.svg"] = []byte(focused)
 		}
 	}
+	if err := b.locator(editing.DesignViewDocument(drawing, "iso"), nodes, edges); err != nil {
+		return nil, err
+	}
 	b.Files["README.txt"] = []byte(b.Manifest.summary())
+	if b.Files["views.html"] != nil {
+		b.Files["README.txt"] = append(b.Files["README.txt"], []byte("\nOpen views.html offline. Select an object, then press the left or right arrow to follow it.\n")...)
+	}
 	return b, b.Seal()
 }
 

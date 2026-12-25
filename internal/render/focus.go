@@ -8,6 +8,18 @@ import (
 	"strings"
 )
 
+func arrowKey(p [][2]float64) string {
+	return fmt.Sprintf("%.2f,%.2f %.2f,%.2f %.2f,%.2f", p[0][0], p[0][1], p[1][0], p[1][1], p[2][0], p[2][1])
+}
+func (m *MotionDrawing) BindArrows(s SceneResult) {
+	m.arrows = map[string]int{}
+	for _, r := range s.Routes {
+		if r.Drawing != nil && len(r.Drawing.Arrow) == 3 {
+			m.arrows[arrowKey(r.Drawing.Arrow)] = r.Index
+		}
+	}
+}
+
 // FocusSVG changes only paint on an additional export. Preserve the exact
 // submitted path data, marker references, clip order, fonts and text bytes.
 func FocusSVG(svg string, routes SceneResult, nodes map[string]bool, edges map[int]bool) (string, error) {
@@ -20,7 +32,7 @@ func FocusSVG(svg string, routes SceneResult, nodes map[string]bool, edges map[i
 			continue
 		}
 		p := r.Drawing.Arrow
-		key := fmt.Sprintf("%.2f,%.2f %.2f,%.2f %.2f,%.2f", p[0][0], p[0][1], p[1][0], p[1][1], p[2][0], p[2][1])
+		key := arrowKey(p)
 		arrows[key] = arrows[key] || edges[r.Index]
 	}
 	var out strings.Builder

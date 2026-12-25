@@ -1,0 +1,25 @@
+version: 1
+scenes:
+  - id: query
+    title: When does the database see the SQL?
+    summary: The agent checks the draft before it sends a query to the database.
+    duration_ms: 8000
+    repeat: -1
+    tracks:
+      - id: query-path
+        effect: trace
+        color: '#006F6C'
+        start_ms: 150
+        steps:
+          - {chapter: Discover, from: ask, to: list, duration_ms: 800, caption: List the available tables.}
+          - {from: list, to: schema, duration_ms: 950, caption: Read the schema.}
+          - {from: schema, to: draft, duration_ms: 950, caption: Draft the query.}
+          - chapter: Check
+            from: draft.port-front
+            to: check.port-back
+            duration_ms: 1000
+            hold_ms: 1000  # Let the reviewer read the SQL.
+            color: '#B84704'
+            caption: Check the draft before execution.
+          - {chapter: Execute, from: check, to: run, duration_ms: 900, caption: Run the checked query.}
+          - {from: run, to: answer, duration_ms: 1200, hold_ms: 450, caption: Return the answer.}

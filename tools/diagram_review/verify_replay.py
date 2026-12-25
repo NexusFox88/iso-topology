@@ -141,9 +141,13 @@ def run(work):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--write-examples", type=Path, help="create a new folder of paired review projects and rules")
+    parser.add_argument("--evidence", type=Path, help="retain the controlled positive and negative replay fixtures")
     options = parser.parse_args()
     if options.write_examples:
         write_examples(options.write_examples)
+    elif options.evidence:
+        options.evidence.mkdir(parents=True,exist_ok=False)
+        run(options.evidence)
     else:
         with TemporaryDirectory() as tmp:
             run(Path(tmp))

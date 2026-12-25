@@ -1,0 +1,28 @@
+version: 1
+scenes:
+  - id: assembly
+    title: Where does the request cross a layer?
+    summary: Start at the network boundary. Watch each wire appear after the receiving layer, then follow one request.
+    duration_ms: 8900
+    tracks:
+      - id: devices
+        effect: build
+        start_ms: 450
+        steps:
+          - {chapter: Add compute, node: compute, duration_ms: 550, hold_ms: 800, caption: Place compute on the network.}
+          - {chapter: Connect the application, node: application, duration_ms: 550, hold_ms: 800, caption: Connect the application to compute.}
+      - id: traffic
+        effect: cube
+        wait_for: [devices]
+        timeout_ms: 3600
+        size: 26
+        color: '#2162B6'
+        steps:
+          - {chapter: Send one request, from: gateway, to: compute, duration_ms: 1200, hold_ms: 200, caption: Route the request to compute.}
+          - {from: compute, to: application, duration_ms: 1250, hold_ms: 320, caption: Forward the request to the application.}
+      - id: inspect
+        effect: focus
+        start_ms: 6250
+        color: '#1341B4'
+        steps:
+          - {chapter: Inspect, node: application, duration_ms: 1560, caption: Inspect the application and its immediate neighbour.}

@@ -1,0 +1,49 @@
+canvas: {background: '#F0F4F7', padding: 44, iconMode: face}
+theme:
+  text: {family: Source Sans Pro, size: 29, color: '#172D3D'}
+nodes:
+  delivery:
+    shape: composite
+    parts:
+      - id: inbox
+        label: Inbox
+        shape: cylinder
+        geom: {w: 170, d: 170, h: 98}
+        offset: {wx: 0, wy: 0, wz: 26}
+        style:
+          palette: {top: '#E4F0F6', left: '#B7D3E1', right: '#94B3CE'}
+          stroke: {color: '#23455D', width: 2}
+          text: {orient: screen, size: 30, color: '#173445', boxBg: '#F0F4F7'}
+      - id: worker
+        label: Retry worker
+        icon: iso://glyph/gear/FFFFFF
+        shape: rectangle
+        geom: {w: 240, d: 160, h: 44}
+        offset: {wx: 375, wy: 0, wz: 26}
+        style:
+          palette: {top: '#153F57', left: '#0D2F42', right: '#102738'}
+          stroke: {color: '#16374D', width: 2}
+          text: {orient: face, size: 28, color: '#FFFFFF'}
+      - id: applied
+        label: Apply
+        shape: rectangle
+        geom: {w: 195, d: 160, h: 44}
+        offset: {wx: 375, wy: -425, wz: 26}
+        icon: iso://glyph/code/114737
+        style:
+          palette: {top: '#ACE4CC', left: '#75C8AE', right: '#52B69B'}
+          stroke: {color: '#114737', width: 2}
+          text: {orient: face, color: '#114737', size: 30}
+      - id: parked
+        label: Parked
+        shape: cylinder
+        geom: {w: 170, d: 170, h: 98}
+        offset: {wx: 780, wy: 0, wz: 26}
+        style:
+          palette: {top: '#FFE1BE', left: '#FDC28E', right: '#F7AB70'}
+          stroke: {color: '#903F1E', width: 2}
+          text: {orient: screen, size: 30, color: '#723314', boxBg: '#F0F4F7'}
+    connectors:
+      - {from: inbox, to: worker, arrow: triangle, stroke: {color: '#23455D', width: 4}}
+      - {from: worker, to: applied, arrow: triangle, stroke: {color: '#1A6C58', width: 4}}
+      - {from: worker, to: parked, arrow: triangle, stroke: {color: '#A8461B', width: 4}}

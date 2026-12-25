@@ -1,0 +1,25 @@
+version: 1
+scenes:
+  - id: lookup
+    title: Does the model call the tool twice?
+    summary: A single tool call returns through thread state and routing. Stop when the model receives the result.
+    duration_ms: 6500
+    tracks:
+      - id: request
+        effect: cube
+        color: '#00A9F1'
+        start_ms: 250
+        size: 30
+        steps:
+          - {from: request, to: model, duration_ms: 950, hold_ms: 400, caption: Start the turn.}
+          - {from: model, to: tools, duration_ms: 850, hold_ms: 550, caption: Call the tool once.}
+      - id: response
+        wait_for: [request]
+        timeout_ms: 3500
+        effect: ring
+        color: '#F4D270'
+        size: 26
+        steps:
+          - {from: tools, to: state, duration_ms: 850, caption: Save the tool result.}
+          - {from: state, to: route, duration_ms: 700, caption: Choose the next step.}
+          - {from: route, to: model, duration_ms: 800, hold_ms: 850, caption: Use the result in the second model call.}

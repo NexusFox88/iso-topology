@@ -48,7 +48,7 @@ func studioBundle(w http.ResponseWriter, r *http.Request) {
 		}
 		w.Header().Set("Content-Type", "application/json")
 		json.NewEncoder(w).Encode(map[string]any{
-			"revision": revision, "manifest": b.Manifest, "links": b.Manifest.Views["top"].Connections(),
+			"locator": string(b.Files["views.html"]), "revision": revision, "manifest": b.Manifest, "links": b.Manifest.Views["top"].Connections(),
 			"iso": string(b.Files["iso"+suffix]), "top": string(b.Files["top"+suffix]),
 		})
 		return

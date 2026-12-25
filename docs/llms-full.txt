@@ -653,16 +653,29 @@ Both files include the API artwork, so another machine can redraw the diagram of
 
 | Tool | Arguments | Returns |
 |---|---|---|
+| `iso_motion` | Inline `project` and separate `score` string, `action`, optional `scene` and `projection` | Validate or preview a timeline, propose a hold edit, or return a named artifact. No disk access. |
 | `iso_review` | Inline `before` and `after` project objects, optional `expect` | Read-only [project comparison](/reference/cli). With a trusted rule, inspect `status`, `violations`, `unverified` and the original `report`. |
 | `iso_design` | `dsl` (required), `format`, `output_dir`, `purpose`, `width`, `previous`, `reflow` | SVG, source, report, layout-state and portable `project.isotopo.json` paths, plus `layout_state`. Pass the accepted state as `previous` with the next source revision to preserve placement. |
 | `iso_node_appearance` | `action: list\|inspect\|build\|apply\|reset` (required); other arguments depend on the action | Lists optional presets and the recipe/assembly references, inspects saved appearances, builds an asset, or applies/resets a target node's appearance. `apply` also accepts a native `assembly` object instead of an asset or executable modeling recipe. Apply/reset return a rendered project and layout state. Use only when custom node styling is requested; reuse saved assets during ordinary edits. |
-| `iso_capabilities` | `section: quickstart\|full` (optional) | Start with `quickstart`: a complete YAML example and a bounded workflow. Omitted or `full` returns the existing complete inventory (shapes, primitives, style keys). |
+| `iso_capabilities` | `section: quickstart\|motion\|full` (optional) | Start with `quickstart`: a complete YAML example and a bounded workflow. Omitted or `full` returns the existing complete inventory (shapes, primitives, style keys). |
 | `iso_validate` | `dsl` (required), `format: yaml\|d2\|json` | JSONPath-located issues with `suggest` fixes; `isError: true` when any issue is severity `error`. |
 | `iso_evaluate` | `dsl` (required), `format` | layout scorecard JSON — edge crossings, node overlaps, edge-through-node tunnelling, bends, overall readability score — from three views (`readability`, `iso`, `plan`), plus a `composition` block (balance / alignment / spacing rhythm / aspect / hero dominance / accent-hue discipline, each 0–1 with located findings). Aim for 0 crossings / 0 tunnels, then raise `composition.score` by acting on its findings. |
 | `iso_repair` | `dsl` (required), `format: yaml`, `compose: bool` | auto-fixes the DSL and returns the REPAIRED source: label occlusions, node overlaps, low-contrast labels; `compose: true` additionally snaps off-track parts onto neighbours' alignment tracks (bounded moves, never creates overlaps). YAML only; continue the session with the returned `dsl`. |
 | `iso_render` | `dsl` (required), `format`, `output_dir` (optional) | validates first (refuses on errors), then writes `topology.svg`, `topology.html`, source copy, and per-element `nodes/<id>.{svg,yaml}`; returns the file paths. Omitting `output_dir` uses a fresh temp dir. |
 | `iso_snapshot` | `dsl` (required), `format`, `output_dir` (optional) | render + rasterize to a rasterized `topology.png` (viewport == viewBox, no trim) for visual self-review — LOOK at the image before delivering. Uses resvg / ImageMagick / headless Chrome, whichever is installed. |
 | `iso_preview` | `dsl` (required), `selectors` (required), `format`, `projection: \|top`, `output_dir` (optional) | crops ONE node / group / `edge:N` and returns its SVG markup, so an agent can inspect a single element up close. `projection: top` gives the flat plan view. |
+
+## Adjust a pause without editing the diagram
+
+Call `iso_capabilities` with `section: motion` to get a starter score, supported effects, states and input limits. Replace the example endpoints with a directed connection from the saved project.
+
+Give the agent the project and score. Ask it to run `iso_motion` with `action: validate`, then `preview` at `at_ms: 4400`. Read the returned timeline to identify the track and step that reach the check node.
+
+For the SQL example, send `action: edit` with `change: {"track":"query-path","step":3,"hold_ms":1500}`. Supply `project_sha256` and `motion_sha256` from validation alongside the exact same project and score. The step index is local to this track in that score revision. The edge itself binds by directed endpoints. The tool returns a proposed score and the previous and current pause durations. A missing `hold_ms` starts at zero. Editing inserts or replaces the decimal value while keeping the surrounding comments.
+
+For a revision replay, use `iso_motion` with `action: changes`, inline saved `baseline` and `project` objects and optional `expect` rules. Omit the score and hashes for this read-only comparison. Ask for `steps.txt` to inspect the order. The `review` field preserves violations, including when the replay renders successfully.
+
+After reviewing the change, use the returned score and hashes with `action: export`. Choose `diagram.motion.svg`, `diagram.svg`, `player.html`, `steps.txt` or `manifest.json` as `artifact`. Save `artifact.data` in your workspace. Stale hashes and ambiguous endpoints stop the request. A changed project must be validated again.
 
 ## The loop, MCP-shaped
 
@@ -688,7 +701,7 @@ Both files include the API artwork, so another machine can redraw the diagram of
 Minimal, dependency-free implementation: JSON-RPC 2.0 over
 newline-delimited stdio per the MCP spec. Supported methods:
 `initialize` (echoes the client's `protocolVersion`), `ping`,
-`tools/list`, `tools/call`; notifications are accepted and ignored.
+`tools/list`, `tools/call`; `notifications/cancelled` can discard pending `iso_review` and `iso_motion` responses. Other tools finish in submission order.
 Resources and prompts are not implemented — the capability surface
 is deliberately tools-only for now.
 
@@ -7695,6 +7708,138 @@ Next, [add a queue between API and Worker](/articles/edit-architecture-diagrams-
 
 ---
 
+## Show a request moving through a diagram
+Source: https://iso-topology.beauty/guides/animate-a-path
+
+Pause a SQL agent before execution, follow a sensor reading to two destinations, or compare two ingress routes. Edit the timing in Studio and share a standalone SVG.
+
+When does the agent first run the SQL? Open [the SQL walkthrough](/assets/motion/sql.zip), extract it and open `player.html` in a browser. Pause at **4.40 s**. The draft is at **Check**. The edge to **Run SQL** starts at **4.85 s**.
+
+<video controls playsInline preload="none" poster="/assets/field-notes/langchain-sql-agent.png" src="/assets/motion/sql.mp4" aria-label="The agent checks the draft before running the SQL" />
+
+## Give the reviewer half a second longer
+
+In the extracted folder, run `isotopo serve project.isotopo.json`. Use a build that lists `isotopo motion` in its help. For a source checkout, build with `go build -o isotopo ./cmd/isotopo`.
+
+1. Open **Export → Motion** in Studio. Choose **Open score** and select `story.motion.yaml`.
+2. On **Check the draft before execution**, change **Hold · ms** from `1000` to `1500`. Press Tab. The next step now starts at **5.35 s**. Undo and redo to compare.
+3. Choose **Top view** to inspect the endpoints. Return to **Isometric** and choose **Download ZIP**. Extract the new copy in a separate folder.
+
+The project holds the source and layout. The score holds the sequence, durations and captions. Studio keeps animation edits in the current tab until you download them. Keep both files together. For a new walkthrough, select a connection, open its motion control and add the next connection. **Remove animation** returns to the static view.
+
+## Pick a question
+
+| What to look for | Editable files | Watch |
+| --- | --- | --- |
+| At 4.35 s, which output receives raw readings and which gets rows? Follow the two blocks leaving Dataflow. | [Google Cloud](/assets/motion/gcp.zip) | [6 seconds](/assets/motion/gcp.mp4) |
+| At 2 s and 6 s, compare the public addresses and proxies. Both routes lead to the same internal ELB. This shows two alternatives under normal operation. | [AWS](/assets/motion/aws.zip) | [8 seconds](/assets/motion/aws.mp4) |
+| At 4.40 s, which operation still has to wait? | [SQL agent](/assets/motion/sql.zip) | [8 seconds](/assets/motion/sql.mp4) |
+| Watch the buffer at 2.80 s. Six batches came in and two left. How many are waiting? | [ClickHouse](/assets/motion/clickhouse.zip) | [11.2 seconds](/assets/motion/clickhouse.mp4) |
+| Which pod can serve the first request? Pause at 1.75 s, then compare the second request at 5.90 s. | [Kubernetes](/assets/motion/kubernetes.zip) | [9.6 seconds](/assets/motion/kubernetes.mp4) |
+| Which till changes switches? Compare the approved move with the [wrong till](/assets/motion/store-wrong.zip). | [Store revisions](/assets/motion/store.zip) | [5.35 seconds](/assets/motion/store.mp4) |
+
+## Replay a change before approving it
+
+Extract **Store revisions**. The two saved projects define the sequence. Keep `expect.json` from a trusted reviewer. In Studio open `project.isotopo.json`, choose **Compare versions** from the file menu, then load the expectation and `before.isotopo.json`. Compare both projections. **Download change replay** gives you the same comparison offline.
+
+```bash
+isotopo verify before.isotopo.json project.isotopo.json --expect expect.json
+isotopo motion changes before.isotopo.json project.isotopo.json review --expect expect.json
+```
+
+In the approved change, SW-01 gives up Till 2 and SW-02 takes it over. In the wrong version the same number of cables change but Till 1 moves. Ask your agent to run `iso_motion` with `action: changes`, the two projects as `baseline` and `project`, and the trusted `expect` object. Read `review.json` before accepting a change. Successful playback alone says nothing about approval.
+
+For a change that adds a device, try [placing a queue between the API and worker](/assets/motion/queue.zip). Omit `--expect` for this comparison. If the identity of a removed and added device is unclear, compare the two drawings side by side.
+
+## Edit a rehearsal
+
+Each row below describes one change you can ask an agent to make. To do it yourself in Studio, open the score, choose **Edit motion score**, change the named field and apply. Download a fresh ZIP and compare the project hashes. A timing edit should leave the project intact.
+
+| Scene | Try changing just one thing | Check |
+| --- | --- | --- |
+| SQL | Set the pause before execution to 1500 ms. | Play **Check**. It stops just before **Execute**, even after the edit. |
+| Google Cloud | Set `archive.start_ms` to 3500. | The BigQuery branch leaves 100 ms earlier than the archive. |
+| AWS | Change the color on the four `b-` tracks to `'#965000'`. | Both zones still reach the same ELB. |
+| ClickHouse | Shorten the `throttle` step to 3500 ms. | The intake pause ends sooner. Batch counts stay fixed. |
+| Kubernetes | Add 300 ms to the ready step and raise `next.timeout_ms` to 4600. | The second request waits for readiness. |
+| Store | Compare the approved and rejected copies against the same policy. | Only the approved copy passes. The replay uses the saved projects directly. |
+
+[Follow a tool call back to the model](/assets/motion/tool-loop.zip) or [compare two webhook outcomes](/assets/motion/webhook.zip). Select **Third delivery succeeds** and **Retry budget exhausted** in the player. The two waits are 500 and 1000 ms in both runs. Use `--scene recovered` or `--scene exhausted` on the command line. The standalone SVG and movie contain only the selected scene.
+
+[Rehearse a regional outage](/assets/motion/regions.zip) to separate detection from traffic cutover. [Wait for both inputs](/assets/motion/join.zip) before starting Dataflow. [Inspect the cylinder](/assets/motion/level.zip) at 0.50, 2.45, 5.00 and 7.95 seconds to see empty, half full, full and drained. The last state is an unavailable reading. All values and delays are authored examples.
+
+## Follow a connection through space
+
+In [the layer study](/assets/motion/layers.zip), compare `frame-000000.svg`, `frame-003300.svg` and `frame-005300.svg`. The two ends of each wire follow the parts as their heights change. Use one isometric scene with explicit top-level positions for `lift`. Use a separate score for traffic. In [the build sequence](/assets/motion/assembly.zip), pause before compute appears and after both wires connect. **Inspect** keeps the application and compute visible, then restores the full drawing.
+
+For the store, [export both views](/guides/keep-diagram-views-consistent) and open `views.html`. Choose Till 2 and press →, then ←. Simple aligned box layouts can turn continuously. Other supported files switch between the original views.
+
+## Rebuild a walkthrough
+
+Run these commands in the SQL folder. Each export needs a new or empty directory.
+
+```bash
+isotopo motion validate project.isotopo.json story.motion.yaml --json
+isotopo motion export project.isotopo.json story.motion.yaml presentation --frames 1000,4400
+isotopo motion export project.isotopo.json story.motion.yaml wiring --projection top
+```
+
+Use `diagram.motion.svg` in a browser that plays SVG animation. It needs no script. Use `player.html` to pause, step or zoom offline. For print and viewers that disable animation, include `diagram.svg` and `steps.txt`. With reduced motion enabled the player waits for you to press Play. `manifest.json` lists file digests and the timing of every step.
+
+## Write your own score
+
+This complete example animates one edge of the SQL project. Save it as `check.motion.yaml` and try the same commands. For a JSON equivalent, use the same property names, arrays and integer times.
+
+```yaml
+version: 1
+scenes:
+  - id: review
+    title: Check the draft
+    summary: Stop before execution.
+    duration_ms: 2600
+    tracks:
+      - id: draft
+        effect: trace
+        color: '#B84704'
+        start_ms: 200
+        steps:
+          - from: draft.port-front
+            to: check.port-back
+            duration_ms: 1000
+            hold_ms: 1000
+            caption: Read the draft before running it.
+```
+
+A track visits its steps in order. Start another track at the same time to show parallel paths. Use the exact direction declared by the project. An ID alone works if the match is unique. For parallel edges, specify the ports on both ends. Renaming the visible label keeps the binding intact.
+
+| Field | Meaning |
+| --- | --- |
+| `projection`, `repeat` | Default to `iso` and one play. Choose `top` or override on export. Use 1–100 plays or `-1` to loop. |
+| `start_ms`, `hold_ms` | Default to zero. A hold starts at arrival. Allow enough scene time for every hold. |
+| `duration_ms` or `speed` on an edge | Choose one. Duration fixes the schedule across views. Speed is in drawing units per second, so changing the view can change arrival times. |
+| `effect`, `size`, `color` | Use `trace`, `dashes`, `dot`, `ring`, `diamond` or `cube`. Size defaults to 16 drawing units. Use a quoted six-digit hex color. A cube becomes a diamond on a short route or in top view. |
+| `pulse` | For a node response, use `effect: pulse` and a step with `node`, `duration_ms` and `caption`. Choose `face` from `top`, `left` or `right`. Missing side faces fall back to the top where available. |
+
+For assistance, [ask an agent to extend only Check](/agent/MCP#adjust-a-pause-without-editing-the-diagram). For validation in an editor, use the [score schema](https://github.com/NexusFox88/iso-topology/blob/main/docs/agent/schema/motion.schema.json). The CLI also checks the endpoints and the total running time against the actual drawing.
+
+## Coordinate tracks
+
+Add `chapter: Check` to the first step of a section. Studio and the HTML player play that section through the millisecond before the next chapter. The chapter follows the step if an earlier hold changes. Only one chapter may start at each instant. In a multi-scene file, name the scene when you validate or export. Start with a copy in Studio to try a different outcome.
+
+| Intent | Fields | Constraint |
+| --- | --- | --- |
+| Wait for two inputs | `wait_for: [sensors, meters]` and `timeout_ms: 3300` on a track | Start after both holds finish. The timeout limits waiting from the track start. A cycle, failed prerequisite or excessive wait stops validation. |
+| Send several packets | `batch: 3`, `spacing_ms: 200`, `tail_ms: 160` | Choose a dot, cube, ring or diamond. A batch has 2–12 packets. Trails last at most 500 ms. |
+| Retry a delivery | `result: retry` and `hold_ms` on each unsuccessful step, then `result: ok` or `failed` | Repeat the same directed endpoints and increase the delay. Keep the failure path separate. |
+| Mark a node | `effect: state` and `state: waiting` on the step | Choose `waiting`, `ready`, `degraded`, `failed`, `recovered`, `draining` or `unknown`. Avoid overlapping states on the same face. |
+| Show a reading | `progress`, `level` or `stack` with numeric `from_pct` and `to_pct` on the step | Use whole percentages from 0 to 100. Side readings use top progress in plan view. A missing value needs a separate `unknown` state. Use `sweep` to call attention to a surface without claiming a value. |
+| Explain construction | `effect: build`, then `effect: focus` on a separate track | Each step names a `node`. Leave 250 ms after placement for its label. Both endpoints have to be present before a wire can carry traffic. |
+| Separate layers | `effect: lift` with a step such as `{node: compute, lift: 112, duration_ms: 850, caption: Raise compute.}` | Set an absolute offset of 0–800 world units. Return to zero to restore the drawing. Use at most six seconds of active movement, sampled at 30 fps. |
+
+Use [the video options](/reference/cli#isotopo-motion) for a movie of the selected scene. For a second opinion on a change, keep the two input projects and the rule beside the presentation.
+
+---
+
 ## Draw an architecture diagram from your repository
 Source: https://iso-topology.beauty/guides/architecture-diagrams-from-code
 
@@ -8957,6 +9102,12 @@ When adapting the inventory to your cluster, check Pod labels, selectors and own
 [Edit an AI-generated diagram](./edit-ai-generated-diagrams.mdx) · [Choose a diagram format](./choose-format.md) · [Publish diagrams](../getting-started/05-publishing.md)
 
 If the views describe different points in time, keep their states explicit: [current and target architecture](./current-and-target-architecture.md).
+
+## Follow Till 2 between views
+
+In Studio, open **Export → Both views + project → Follow object**. In a downloaded bundle, open `views.html`. Choose Till 2 in the drawing or the object list. Press → for the isometric view and ← to return. The chosen route stays marked. The top face outline follows the selected object.
+
+For straight, aligned connections between equal-height rectangular devices with local glyphs, the bundle can include `turn.svg`. This plays once from the top view to the isometric view. When geometry, icons or routes require a different presentation, the locator switches between the original drawings. Split paths or assets that cannot be embedded can prevent an interactive preview. The original static views remain in the bundle.
 
 ---
 
@@ -10761,6 +10912,10 @@ For implementation and browser tests, see the [development guide](https://github
 <link rel="alternate" hrefLang="en" href="https://iso-topology.beauty/guides/studio" />
 <link rel="alternate" hrefLang="zh" href="https://iso-topology.beauty/zh/guides/studio" />
 
+## Walk through a request
+
+Select a connection and [animate a path](/guides/animate-a-path). You can change the hold on one step, try another projection and take the editable score home with the project.
+
 ---
 
 ## Style labels, icons, and themes
@@ -12074,6 +12229,24 @@ The CLI is a thin wrapper over the Go engine. The full library API —
 parsing, rendering, the stateless **edit** contract (`ApplyOp` /
 `EditOp`), types, and the `yamledit` / `iso25d` sub-packages — lives in
 the single **[API reference](./api.md)**.
+
+### `isotopo motion`
+
+Extract a [walkthrough](/guides/animate-a-path). Validate the two files, then export to an empty directory. Select a scene by ID with `--scene` for a multi-scene score. Pass `--json` for a timing report and machine-readable validation problems. Exit code 1 indicates an invalid drawing, score or failed render. Usage and file access errors return 2.
+
+```bash
+isotopo motion validate project.isotopo.json story.motion.yaml --json
+isotopo motion changes before.isotopo.json project.isotopo.json replay --expect expect.json
+isotopo motion export project.isotopo.json story.motion.yaml demo --projection iso --frames 150,4400
+isotopo motion export project.isotopo.json story.motion.yaml film --video mp4 --cover 4400 --captions
+isotopo motion export project.isotopo.json story.motion.yaml loop --video gif --size 800x450 --fps 10 --loop
+```
+
+`changes` compares two saved revisions. It needs no motion score. It includes the original projects, `before.svg`, `diagram.svg` and the unmodified comparison in `review.json`. The optional `--expect` adds a rule check. The exit status reports whether the replay was created. Use `isotopo verify` as the merge gate, including for a rejected change that can still be replayed. If both removal and addition make a node identity ambiguous, inspect the two revisions in Studio instead.
+
+Only video export needs `resvg` and `ffmpeg` on PATH. MP4 uses H.264 at 1920×1080 and 30 fps by default. GIF defaults to 800×450 at 10 fps. Use an integer rate dividing 100 for GIF. Its 256-color palette can lose gradient detail. The exporter reports an uncompressed estimate before encoding. Each file covers one traversal, with optional looping for GIF. `--cover` selects a PNG frame in milliseconds. `--background '#FFFFFF'` sets the surrounding canvas. `--captions` reserves space below the diagram for up to four simultaneous short captions.
+
+Maximum output is 3,600 frames and 128 MiB per video. Use even dimensions. The largest sizes are 3840×2160 for MP4 and 1280×720 for GIF. Interrupting encoding discards staged output. To share a presentation without video dependencies, omit the video options.
 
 ---
 
@@ -16704,6 +16877,138 @@ npx --yes --package=@nexusfox88/iso-topology@latest isotopo studio aws-two-az.ya
 
 ---
 
+## 在架构图上演示一次请求
+Source: https://iso-topology.beauty/zh/guides/animate-a-path
+
+让 SQL Agent 在执行前停一秒。用 Studio 调整时间，导出可离线播放的 SVG，再用同一方法对照 AWS 双入口和 Google Cloud 数据分流。
+
+Agent 什么时候才把 SQL 发给数据库？解压 [SQL 演示工程](/assets/motion/sql.zip)，用浏览器打开 `player.html`，暂停在 **4.40 秒**。草稿还在 **Check**，要到 **4.85 秒**才发往 **Run SQL**。
+
+<video controls playsInline preload="none" poster="/assets/field-notes/langchain-sql-agent.png" src="/assets/motion/sql.mp4" aria-label="先检查草稿，再执行 SQL" />
+
+## 给评审多留半秒
+
+在解压目录里运行 `isotopo serve project.isotopo.json`。请使用帮助中列有 `isotopo motion` 的版本。从源码构建时，在仓库根目录运行 `go build -o isotopo ./cmd/isotopo`。
+
+1. 在 Studio 的导出菜单打开动效演示，选择 **打开编排**，载入 `story.motion.yaml`。
+2. 找到 **Check the draft before execution**，把停顿时间从 `1000` 改成 `1500` 毫秒，按 Tab。下一步应从 **5.35 秒**开始。试一次撤销和重做。
+3. 切到平面图检查两个端口，再回到等距图，点击 **下载 ZIP**。把新副本解压到另一目录。
+
+工程保存结构和布局，编排文件保存顺序、时间和字幕。动效编辑暂存在当前标签页，离开前请下载。下次继续时要保留这两个文件。自己设计演示时，选中一条连线，打开动效面板，再添加下一条连线。选择 **移除动效** 即可回到静态图。
+
+## 换个问题试试
+
+| 阅读任务 | 可编辑工程 | 视频 |
+| --- | --- | --- |
+| 4.35 秒看 Dataflow 两侧的方块。原始读数和分析表分别去哪里？ | [Google Cloud](/assets/motion/gcp.zip) | [6 秒](/assets/motion/gcp.mp4) |
+| 对照第 2 秒和第 6 秒。两个可用区各有公网地址和代理，共用哪个内部负载均衡器？这里展示两条正常路径。 | [AWS](/assets/motion/aws.zip) | [8 秒](/assets/motion/aws.mp4) |
+| 暂停在 4.40 秒。哪个步骤还得等检查结束？ | [SQL Agent](/assets/motion/sql.zip) | [8 秒](/assets/motion/sql.mp4) |
+| 第 2.80 秒，六批数据到了，先写走两批。缓冲区还剩几批？ | [ClickHouse](/assets/motion/clickhouse.zip) | [11.2 秒](/assets/motion/clickhouse.mp4) |
+| 第一个请求能交给哪个 Pod？在 1.75 秒暂停，再看 5.90 秒的第二个请求。 | [Kubernetes](/assets/motion/kubernetes.zip) | [9.6 秒](/assets/motion/kubernetes.mp4) |
+| 哪台收银机换了交换机？对照[接错的版本](/assets/motion/store-wrong.zip)检查。 | [门店换线](/assets/motion/store.zip) | [5.35 秒](/assets/motion/store.mp4) |
+
+## 审批前先回放一次换线
+
+解压门店换线案例。两份工程决定回放顺序，`expect.json` 应由评审者提供。在 Studio 打开 `project.isotopo.json`，从文件菜单进入工程对比，载入规则和 `before.isotopo.json`。核对两种视图，选择**下载变更回放**，离线也能复核。
+
+```bash
+isotopo verify before.isotopo.json project.isotopo.json --expect expect.json
+isotopo motion changes before.isotopo.json project.isotopo.json review --expect expect.json
+```
+
+正确版本把 Till 2 从 SW-01 迁到 SW-02。错误版本增减的线数相同，改动的却是 Till 1。可以让 Agent 调用 `iso_motion` 的 `changes` 操作，传入 `baseline`、`project` 两份工程和可信的 `expect` 规则。审批时看 `review.json` 里的结论，违规版本也可以正常回放。
+
+要看新增设备的过程，试试[在 API 和 Worker 之间加入队列](/assets/motion/queue.zip)。这份案例不带规则，省略 `--expect`。如果无法确认被删除和新增的设备是否为同一对象，请并排核对两幅图。
+
+## 改一处，看看哪一步受影响
+
+每行都可以直接交给 Agent。自己操作时，在 Studio 载入编排，展开**编辑编排源文件**，修改对应字段并应用。下载新的 ZIP，核对清单中的工程摘要。只改时间时，原工程应该保持不变。
+
+| 案例 | 只改一处 | 观察结果 |
+| --- | --- | --- |
+| SQL | 执行前的停顿改到 1500 毫秒。 | 播放 **Check**，仍会停在 **Execute** 前一刻。 |
+| Google Cloud | 把 `archive` 轨道的 `start_ms` 改成 3500。 | BigQuery 分支比归档分支早出发 100 毫秒。 |
+| AWS | 四条以 `b-` 开头的轨道都换成 `'#965000'`。 | 两个区仍然通往同一台 ELB。 |
+| ClickHouse | 把 `throttle` 步骤的持续时间缩短至 3500 毫秒。 | 入口更早恢复，批次数保持不变。 |
+| Kubernetes | 就绪步骤延长 300 毫秒，`next.timeout_ms` 同步调到 4600。 | 第二个请求会等到就绪后再出发。 |
+| 门店 | 用同一条规则分别审查两个候选版本。 | 只有正确换线通过。回放直接读取工程修订。 |
+
+试试[跟踪工具返回模型的路径](/assets/motion/tool-loop.zip)，或在 [Webhook 重试](/assets/motion/webhook.zip)播放器中切换 **Third delivery succeeds** 和 **Retry budget exhausted**。两条路径都先等 500 毫秒，再等 1000 毫秒。CLI 分别使用 `--scene recovered` 和 `--scene exhausted`。独立 SVG 和视频只包含所选场景。
+
+[区域故障演练](/assets/motion/regions.zip)把探测和切流放在不同时间。[两路汇合](/assets/motion/join.zip)要等两个输入都抵达才启动 Dataflow。[水位示例](/assets/motion/level.zip)在 0.50、2.45、5.00 和 7.95 秒依次展示空、半满、满和排空，最后标记读数缺失。这些时间和数值均来自演练设定。
+
+## 分层时盯住端口
+
+打开[分层案例](/assets/motion/layers.zip)，对照 `frame-000000.svg`、`frame-003300.svg` 和 `frame-005300.svg`。随着层高变化，两根线的端点跟着设备移动。`lift` 使用独立的单场景等距编排，顶层对象必须有明确坐标。流量演示另存一份编排。打开[逐层搭建案例](/assets/motion/assembly.zip)，先在计算层出现前暂停，再看两根线接通后请求如何流动。播放 **Inspect** 会突出应用和相邻的计算层，随后恢复全图。
+
+在门店案例中[导出两种视图](/zh/guides/keep-diagram-views-consistent)，打开 `views.html`，选中 Till 2 后按 →，再按 ←。对齐的简单长方体布局可以连续切换，其他支持定位的工程直接切换两幅原图。
+
+## 用命令行复现
+
+解压 SQL 工程后，在它的目录里执行以下命令。每次导出请选择新目录或空目录。
+
+```bash
+isotopo motion validate project.isotopo.json story.motion.yaml --json
+isotopo motion export project.isotopo.json story.motion.yaml presentation --frames 1000,4400
+isotopo motion export project.isotopo.json story.motion.yaml wiring --projection top
+```
+
+浏览器直接打开 `diagram.motion.svg` 就能播放，图内没有脚本。要暂停、逐步看或放大，打开离线播放器 `player.html`。开启系统的减少动态效果后，播放器等待手动开始。打印或发送到禁用动画的平台时，附上 `diagram.svg` 和 `steps.txt`。`manifest.json` 记录文件摘要和每步时间。
+
+## 自己编排一段
+
+下面这份完整编排只演示 SQL 工程里的一条边。保存为 `check.motion.yaml`，在前面的命令里替换文件名即可。也可以用 JSON 表达相同的字段和数组，时间使用整数。
+
+```yaml
+version: 1
+scenes:
+  - id: review
+    title: 检查草稿
+    summary: 执行前停一秒。
+    duration_ms: 2600
+    tracks:
+      - id: draft
+        effect: trace
+        color: '#B84704'
+        start_ms: 200
+        steps:
+          - from: draft.port-front
+            to: check.port-back
+            duration_ms: 1000
+            hold_ms: 1000
+            caption: 先读一遍草稿。
+```
+
+同一轨道内的步骤依次播放。两条路径并行时，让两个轨道同时开始。方向按工程中的连线定义。唯一匹配时可以只写节点 ID，多条边并行时请写明两端的端口。改显示名不会影响绑定。
+
+| 字段 | 设置方式 |
+| --- | --- |
+| `projection`、`repeat` | 默认等距图 `iso`，播放一次。可选平面图 `top`。重复次数设为 1–100，持续循环用 `-1`。 |
+| `start_ms`、`hold_ms` | 默认均为零。停顿从到达时算起。场景总时长要容纳全部停顿。 |
+| 连线的 `duration_ms` 和 `speed` | 二选一。固定时长可让两种视图保持相同节奏。固定速度按每秒绘图单位计，切换视图可能改变到达时间。 |
+| `effect`、`size`、`color` | 可选 `trace`、`dashes`、`dot`、`ring`、`diamond`、`cube`。尺寸默认 16 个绘图单位。颜色用带引号的六位十六进制值。等距方块在短边或平面图里会变成菱形。 |
+| `pulse` | 节点反馈用 `effect: pulse`，步骤中写 `node`、`duration_ms`、`caption`。`face` 可选 `top`、`left`、`right`。缺少侧面时优先使用顶面。 |
+
+还可以[请 Agent 只延长 Check 的停顿](/agent/MCP#adjust-a-pause-without-editing-the-diagram)。编辑器可加载[编排 Schema](https://github.com/NexusFox88/iso-topology/blob/main/docs/agent/schema/motion.schema.json)。命令行校验还会核对实际连线和播放总时长。
+
+## 编排多条轨道
+
+在一段的第一步加上 `chapter: Check`。Studio 和 HTML 播放器会播放到下一章前一毫秒。上一段的停顿改变后，章节会跟着这一步移动。同一时刻只能开始一个章节。用 CLI 校验或导出多场景编排时，请指定场景。要尝试另一个结局，可以先在 Studio 中复制场景。
+
+| 想表达的动作 | 写法 | 检查条件 |
+| --- | --- | --- |
+| 等两路输入 | 在轨道上设置 `wait_for: [sensors, meters]` 和 `timeout_ms: 3300` | 等两个输入的停顿结束再出发，从轨道开始时刻计算最长等待。循环等待、前置任务失败或超时都会阻止校验通过。 |
+| 批量发送 | `batch: 3`、`spacing_ms: 200`、`tail_ms: 160` | 使用圆点、立方体、圆环或菱形。每批 2–12 个，尾迹最长 500 毫秒。 |
+| 投递重试 | 未成功的步骤写 `result: retry` 和 `hold_ms`，最后写 `result: ok` 或 `failed` | 保持方向和两个端口不变，逐次增加等待时间。失败分支单独声明。 |
+| 标记状态 | 在 `effect: state` 轨道的步骤上写 `state: waiting` | 可选 `waiting`、`ready`、`degraded`、`failed`、`recovered`、`draining`、`unknown`。同一面上避免状态时间重叠。 |
+| 展示容量 | 在 `progress`、`level` 或 `stack` 的步骤上写 `from_pct` 和 `to_pct` | 范围为 0 到 100 的整数百分比。平面图把侧面读数改成顶面进度。读数缺失用单独的 `unknown` 状态。只想提醒读者注意某个面时用 `sweep`。 |
+| 分步搭建 | `effect: build`，另起一条轨道用 `effect: focus` | 每步指定 `node`。放好后为标签预留 250 毫秒。两端设备就位且连线出现后再发送请求。 |
+| 分层展开 | 在 `effect: lift` 轨道加上 `{node: compute, lift: 112, duration_ms: 850, caption: 抬起计算层。}` | 相对于原位的高度为 0–800 个世界坐标单位。回到 0 即可复位。实际运动最多 6 秒，按每秒 30 帧采样。 |
+
+用 [CLI 视频参数](/reference/cli#isotopo-motion)把所选场景导出成视频。交给同事审核时，一并保留两份工程和规则文件。
+
+---
+
 ## 从代码生成架构图：先找依据，再建立可编辑模型
 Source: https://iso-topology.beauty/zh/guides/architecture-diagrams-from-code
 
@@ -17665,6 +17970,12 @@ PR 只提供产物，不回推生成文件。只修改清单的提交合入 main
 
 如果多张图描述不同时间的系统状态，请明确区分：[当前架构与目标架构](./current-and-target-architecture.md)。
 
+## 切换视图时跟住 Till 2
+
+在 Studio 的导出菜单中选择**两种视图与工程 → 定位对象**。下载后也可以打开 `views.html`。在图上或对象列表中选中 Till 2，按 → 进入等距图，按 ← 返回。原路径继续高亮，顶面轮廓跟随选中的对象。
+
+带本地图形符号、等高且对齐的长方体设备之间采用直连时，交付包可以包含 `turn.svg`，从平面图到等距图播放一次。其他几何、品牌图标或路由需要不同处理时，定位器直接切换两幅原图。分段绘制的连线或无法嵌入的素材可能不支持交互预览，两幅原始静态图仍会保留。
+
 ---
 
 ## 本地画架构图：离线依赖、数据上传与 Agent 的边界
@@ -18028,6 +18339,10 @@ SVG 是静态交付物，PNG 是浏览器光栅化结果，Source 下载当前�
 
 首次在桌面打开时显示检查器，之后记住是否展开；窄屏下检查器位于画布下方。
 帮助与属性弹窗支持 Tab、Shift+Tab 和 Escape，关闭后焦点返回原来的操作入口。
+
+## 演示一次请求
+
+选中连线后可以[制作路径动效](/zh/guides/animate-a-path)。试着让某一步多停半秒，切换投影看端口，再把编排和工程一起带走。
 
 ---
 

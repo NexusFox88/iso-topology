@@ -75,16 +75,27 @@ func RasterizeResvg(bin, svgPath, pngPath string) error {
 			return err
 		}
 		defer os.RemoveAll(dir)
-		for _, f := range fonts {
-			path := filepath.Join(dir, f.Hash()+".ttf")
-			if err := os.WriteFile(path, f.Bytes(), 0600); err != nil {
-				return err
-			}
-			args = append(args, "--use-font-file", path)
+		args, err = ResvgFontArgs(dir, fonts)
+		if err != nil {
+			return err
 		}
 	}
 	args = append(args, svgPath, pngPath)
 	return exec.Command(bin, args...).Run()
+}
+
+// ResvgFontArgs prepares fonts in a caller-owned temporary directory. Reuse
+// the returned arguments across all frames of a fixed-clock export.
+func ResvgFontArgs(dir string, fonts []*textmetrics.BuiltinFont) ([]string, error) {
+	var args []string
+	for _, f := range fonts {
+		path := filepath.Join(dir, f.Hash()+".ttf")
+		if err := os.WriteFile(path, f.Bytes(), 0600); err != nil {
+			return nil, err
+		}
+		args = append(args, "--use-font-file", path)
+	}
+	return args, nil
 }
 
 // ChromeBinary locates a Chrome/Chromium executable.

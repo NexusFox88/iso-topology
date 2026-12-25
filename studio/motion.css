@@ -1,0 +1,61 @@
+#motion-selection{font-size:14px;box-shadow:none;border-radius:0;background:transparent;color:inherit;margin:8px 0;min-height:38px;border:1px solid #89919a}
+#motion-editor{
+ --paper:#fafafa;--ink:#191a1c;--muted:#5a6068;--rule:#d5d7da;--ground:#eeefef;
+ width:min(1376px,98vw);height:min(910px,96dvh);max-width:100vw;max-height:100dvh;
+ background:var(--paper);color:var(--ink);font:15px/1.45 var(--ui-sans);
+ padding:0;border:1px solid var(--rule);margin:auto
+}
+#motion-editor[open]{display:grid;grid-template-rows:auto minmax(0,1fr)}
+#motion-editor::backdrop{background:#10121688}
+#motion-editor [hidden]{display:none!important}
+#motion-editor h2{font:600 19px/1.3 var(--ui-sans);margin:0 12px 0 0;letter-spacing:-.025em}
+.motion-head,.motion-transport,.motion-buttons{display:flex;gap:6px;align-items:center}
+.motion-buttons{flex-wrap:wrap}
+#motion-editor .motion-buttons button{white-space:normal;overflow-wrap:anywhere}
+.motion-head{padding:10px 16px;border-bottom:1px solid var(--rule)}
+#motion-editor :is(button,input,select,textarea){box-sizing:border-box;min-height:44px;min-width:0;max-width:100%;font:500 14px/1.4 var(--ui-sans);border-radius:0;background:var(--paper);border:1px solid var(--rule);box-shadow:none;color:inherit;padding:8px 11px}
+#motion-editor :focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+#motion-editor button:hover{background:var(--ground)}
+#motion-editor button:disabled{opacity:.5;cursor:default}
+#motion-editor .motion-primary{background:var(--ink);color:var(--paper);margin-left:auto}
+.motion-body{min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 354px}
+.motion-panel{overflow:auto;min-width:0;padding:16px;border-left:1px solid var(--rule)}
+.motion-stage{min-width:0;min-height:0;display:grid;grid-template-rows:minmax(0,1fr) auto auto}
+.motion-stage iframe{width:100%;height:100%;border:0;background:var(--ground);display:block}
+.motion-caption{padding:14px 22px 0;min-height:54px;font:500 16px/1.4 var(--ui-sans);overflow-wrap:anywhere}
+.motion-transport{padding:8px 18px 16px}
+#motion-editor .motion-transport button{min-width:44px}
+#motion-editor .motion-transport button:first-child{min-width:72px}
+#motion-editor .motion-transport input{accent-color:var(--ink);flex:1;padding:0;margin:0 6px;border:0}
+.motion-transport output{font:14px var(--ui-mono);min-width:65px}
+.motion-panel .motion-status{font-weight:600;color:var(--ink);font-size:16px;overflow-wrap:anywhere}
+.motion-row{display:grid;grid-template-columns:minmax(0,1fr) 80px;align-items:center;gap:10px;border-top:1px solid var(--rule);padding:11px 8px}
+.motion-row[aria-current=true]{background:var(--ground)}
+#motion-editor .motion-row button{border:0;background:none;text-align:left;padding:0;line-height:1.4;white-space:normal;overflow-wrap:anywhere}
+.motion-row small,.motion-row label{color:var(--muted);font-size:12px}
+.motion-row small{display:block;margin-top:5px;font:13px var(--ui-mono)}
+#motion-editor .motion-row input{display:block;width:100%;padding:6px;font:14px var(--ui-mono);margin-top:3px;color:var(--ink)}
+.motion-panel p{font-size:13px;color:var(--muted);margin:18px 0}
+.motion-create{border-top:1px solid var(--rule);padding:16px 0 0}
+.motion-create label{display:block;font-weight:600}
+#motion-editor .motion-panel select{width:100%;margin:6px 0}
+.motion-panel details{margin:16px 0}
+.motion-panel summary{cursor:pointer;padding:10px 0}
+#motion-editor .motion-panel textarea{font:13px/1.55 var(--ui-mono);display:block;width:100%;height:260px;margin:0 0 10px;resize:vertical}
+@media(prefers-color-scheme:dark){
+ #motion-editor{color-scheme:dark;--paper:#18191b;--ink:#f2f3f5;--muted:#b7bbc1;--rule:#41444a;--ground:#292a2f}
+}
+@media(max-width:860px){
+ #motion-editor{width:100vw;height:100dvh}
+ #motion-editor[open]{display:block}
+ .motion-body{display:block}
+ .motion-panel{border:0;border-top:1px solid var(--rule)}
+ .motion-head{padding:7px;gap:5px;flex-wrap:wrap}
+ #motion-editor h2{font-size:16px;margin:0}
+ #motion-editor .motion-head :is(button,select){font-size:13px;padding:5px}
+ .motion-stage{grid-template-rows:min(69vw,430px) auto auto}
+ .motion-caption{font-size:15px;padding:12px;min-height:46px}
+ .motion-transport{flex-wrap:wrap;padding:6px 12px 12px;justify-content:space-between}
+ #motion-editor .motion-transport input{order:-1;flex-basis:100%;margin:0}
+}
+#motion-editor .motion-panel details input{width:100%;padding:8px;margin:0 0 8px}

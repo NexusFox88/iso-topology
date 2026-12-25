@@ -1,0 +1,38 @@
+version: 1
+scenes:
+  - id: recovered
+    title: Third delivery succeeds
+    summary: "Rehearsal · Wait 0.5 s, then 1 s. Only the last attempt applies the change."
+    duration_ms: 6000
+    tracks:
+      - id: deliver
+        effect: ring
+        size: 23
+        color: '#B84704'
+        start_ms: 250
+        steps:
+          - {chapter: Receive, from: inbox, to: worker, duration_ms: 650, caption: Pick up one event.}
+          - {chapter: Retry, from: worker, to: applied, duration_ms: 700, hold_ms: 500, result: retry, caption: Attempt 1 timed out. Retry in 0.5 s.}
+          - {from: worker, to: applied, duration_ms: 700, hold_ms: 1000, result: retry, caption: Attempt 2 timed out. Retry in 1 s.}
+          - {chapter: Decide, from: worker, to: applied, duration_ms: 850, hold_ms: 900, result: ok, color: '#096654', caption: Attempt 3 succeeded. Stop retrying.}
+  - id: exhausted
+    title: Retry budget exhausted
+    summary: "Rehearsal · Same event and same delays. No attempt applies the change."
+    duration_ms: 6000
+    tracks:
+      - id: deliver
+        effect: ring
+        size: 23
+        color: '#B84704'
+        start_ms: 250
+        steps:
+          - {chapter: Receive, from: inbox, to: worker, duration_ms: 650, caption: Pick up one event.}
+          - {chapter: Retry, from: worker, to: applied, duration_ms: 700, hold_ms: 500, result: retry, caption: Attempt 1 timed out. Retry in 0.5 s.}
+          - {from: worker, to: applied, duration_ms: 700, hold_ms: 1000, result: retry, caption: Attempt 2 timed out. Retry in 1 s.}
+          - {chapter: Decide, from: worker, to: applied, duration_ms: 850, hold_ms: 200, result: failed, color: '#942B22', caption: Attempt 3 failed. No effect applied.}
+      - id: park
+        start_ms: 4850
+        effect: diamond
+        color: '#B84704'
+        steps:
+          - {from: worker, to: parked, duration_ms: 700, hold_ms: 350, caption: Keep the failed event for review.}

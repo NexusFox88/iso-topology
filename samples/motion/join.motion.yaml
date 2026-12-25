@@ -1,0 +1,45 @@
+version: 1
+scenes:
+  - id: sync
+    title: Wait for both inputs
+    summary: A timed exercise with a barrier before processing. The gateway delivers three readings.
+    duration_ms: 6800
+    tracks:
+      - id: sensors
+        start_ms: 250
+        effect: cube
+        batch: 3
+        spacing_ms: 200
+        tail_ms: 160
+        size: 22
+        color: '#135FCA'
+        steps:
+          - {from: bridge, to: topic, duration_ms: 1650, caption: Three readings from the gateway.}
+      - id: meters
+        start_ms: 250
+        effect: ring
+        size: 24
+        color: '#087654'
+        steps:
+          - {from: meter, to: topic, duration_ms: 2700, caption: Wait for the meter reading.}
+      - id: process
+        wait_for: [sensors, meters]
+        timeout_ms: 3300
+        effect: dot
+        steps:
+          - {from: topic, to: flow, duration_ms: 850, caption: Both inputs are present.}
+      - id: archive
+        wait_for: [process]
+        timeout_ms: 4000
+        effect: cube
+        size: 28
+        steps:
+          - {from: flow, to: bucket, duration_ms: 1800, hold_ms: 700, caption: Archive the raw data.}
+      - id: analytics
+        wait_for: [process]
+        timeout_ms: 4000
+        effect: diamond
+        color: '#7442BD'
+        size: 22
+        steps:
+          - {from: flow, to: bq, duration_ms: 1800, hold_ms: 700, caption: Write rows to BigQuery.}

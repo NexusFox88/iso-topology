@@ -57,6 +57,14 @@ func main() {
 			fmt.Fprintln(os.Stderr, "error:", err)
 			os.Exit(1)
 		}
+	case "motion":
+		code, err := motionCommand(os.Args[2:], os.Stdout)
+		if err != nil {
+			fmt.Fprintln(os.Stderr, "motion:", err)
+		}
+		if code != 0 {
+			os.Exit(code)
+		}
 	case "bundle":
 		if err := bundleCommand(os.Args[2:], os.Stdout); err != nil {
 			fmt.Fprintln(os.Stderr, "bundle:", err)

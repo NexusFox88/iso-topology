@@ -74,3 +74,9 @@ When adapting the inventory to your cluster, check Pod labels, selectors and own
 [Edit an AI-generated diagram](./edit-ai-generated-diagrams.mdx) · [Choose a diagram format](./choose-format.md) · [Publish diagrams](../getting-started/05-publishing.md)
 
 If the views describe different points in time, keep their states explicit: [current and target architecture](./current-and-target-architecture.md).
+
+## Follow Till 2 between views
+
+In Studio, open **Export → Both views + project → Follow object**. In a downloaded bundle, open `views.html`. Choose Till 2 in the drawing or the object list. Press → for the isometric view and ← to return. The chosen route stays marked. The top face outline follows the selected object.
+
+For straight, aligned connections between equal-height rectangular devices with local glyphs, the bundle can include `turn.svg`. This plays once from the top view to the isometric view. When geometry, icons or routes require a different presentation, the locator switches between the original drawings. Split paths or assets that cannot be embedded can prevent an interactive preview. The original static views remain in the bundle.

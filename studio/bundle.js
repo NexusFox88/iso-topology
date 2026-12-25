@@ -49,6 +49,19 @@
     const larger=button(actions,'+',()=>scale(zoom*1.4));
     larger.setAttribute('aria-label',t('Zoom in','放大'));
     smaller.setAttribute('aria-label',t('Zoom out','缩小'));
+    const viewer=add(picture,'iframe');
+    viewer.setAttribute('sandbox','allow-scripts');
+    viewer.title=t('Follow an object between views','跨视图定位对象');
+    const locate=button(actions,t('Follow object','定位对象'),()=>{
+      if(!preview?.locator)return;
+      img.hidden=true;
+      viewer.hidden=false;
+      viewer.srcdoc=preview.locator;
+      locate.setAttribute('aria-pressed','true');
+      for(const b of [top,iso])b.setAttribute('aria-pressed','false');
+      fit.disabled=smaller.disabled=larger.disabled=true;
+    });
+    viewer.hidden=locate.hidden=true;
     picture.tabIndex=0;
     function scale(z){
       zoom=Math.max(1,Math.min(6,z));
@@ -59,6 +72,10 @@
     }
     function show(view){
       mode=view;
+      viewer.hidden=true;
+      viewer.removeAttribute('srcdoc');
+      locate.setAttribute('aria-pressed','false');
+      locate.hidden=!preview?.locator;
       iso.setAttribute('aria-pressed',mode==='iso');
       top.setAttribute('aria-pressed',mode==='top');
       if(!preview)return;
@@ -114,7 +131,8 @@
       controller?.abort();
       download.disabled=true;
       preview=null;
-      img.hidden=true;
+      viewer.hidden=locate.hidden=img.hidden=true;
+      viewer.removeAttribute('srcdoc');
       details.hidden=findings.hidden=true;
     }
     function update(wait=0){

@@ -77,6 +77,7 @@
                   "guides/connections",
                   "guides/styling",
                   "guides/studio",
+                  "guides/animate-a-path",
                   "guides/quality",
                   "getting-started/05-publishing"
                 ]
@@ -289,6 +290,7 @@
                   "zh/guides/cli-quickstart",
                   "zh/guides/build",
                   "zh/guides/studio",
+                  "zh/guides/animate-a-path",
                   "zh/guides/troubleshooting",
                   "zh/guides/choose-architecture-view",
                   "zh/concepts/why-isometric",

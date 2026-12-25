@@ -53,6 +53,9 @@
     const status = add(inspector,'h3',t('No comparison yet','尚未比较'));
     status.setAttribute('role','status');
     const restore=button(inspector,t('Save original as a new project…','将基线恢复为新工程…'),()=>{});
+    const replay=button(inspector,t('Download change replay','下载变更回放'),()=>{});
+    replay.className='download-replay';
+    replay.hidden=true;
     restore.className='restore-copy';
     restore.hidden=true;
     const changes = add(inspector,'div','','review-changes');
@@ -76,7 +79,7 @@
       changes.replaceChildren();
       details.hidden=true;
       details.replaceChildren();
-      controls.hidden=img.hidden=restore.hidden=true;
+      controls.hidden=img.hidden=restore.hidden=replay.hidden=true;
       img.removeAttribute('src');
       if (url) URL.revokeObjectURL(url);
       url=null;
@@ -134,6 +137,21 @@
         restore.onclick=()=>{
           if(!active()||!stillCurrent())return stale();
           saveNewProject(original,file.name.replace(/\.isotopo\.json$/i,'')+'-restored.isotopo.json',true);
+        };
+        const changes=(data.result.report||data.result).connections;
+        replay.hidden=!(changes.added?.length||changes.removed?.length);
+        replay.disabled=false;
+        replay.onclick=async()=>{
+          if(!active()||!stillCurrent())return stale();
+          replay.disabled=true;
+          try{
+            const file=await fetch('/api/review?download=changes',{method:'POST',headers:{'Content-Type':'application/json'},body,signal});
+            if(!file.ok)throw Error((await file.text()).trim());
+            const zip=await file.blob();
+            if(active()&&stillCurrent())downloadBlob(zip,'changes.zip');
+          }catch(e){
+            if(active())caption.textContent=e.message;
+          }finally{if(active())replay.disabled=false}
         };
         list(data.result);
       }catch(err){

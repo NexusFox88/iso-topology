@@ -1,5 +1,6 @@
 """Run against a locally built CLI. No production files or browser profile in use."""
 import json
+from zipfile import ZipFile
 import os
 from pathlib import Path
 import socket
@@ -60,6 +61,14 @@ def run(browser, cli, case, inputs):
                 if dest := os.environ.get("HANDOFF_EVIDENCE"):
                     page.screenshot(path=str(Path(dest) / f"{case}-review-{stage}.png"))
             shot("iso")
+            if case=="store-wrong":
+                with page.expect_download() as got:
+                    page.get_by_role("button", name="Download change replay").click()
+                with ZipFile(got.value.path()) as z:
+                    assert json.loads(z.read("review.json"))["status"]=="violation"
+                    assert b"Till 1" in z.read("steps.txt") and b"Till 2" in z.read("steps.txt")
+                    assert json.loads(z.read("before.isotopo.json"))==a
+                    assert json.loads(z.read("project.isotopo.json"))["source"]==b["source"]
             for selector in [".review-actions button:nth-child(3)",".review-actions button:nth-child(4)"]:
                 page.focus(selector)
                 page.keyboard.press("Enter")

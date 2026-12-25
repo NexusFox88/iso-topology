@@ -40,6 +40,35 @@ jobs:
             -run 'TestCloud|TestClone|TestSpatialPainterForegroundOrderWithoutRasterizer|TestSpatialClipParityAndOwnership|TestIsoRouteCrowding|TestRegion' \
             -count=1
 
+  comparison:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Check review decisions against known outcomes
+        run: |
+          go build -o "$RUNNER_TEMP/isotopo" ./cmd/isotopo
+          go build -o "$RUNNER_TEMP/isotopo-mcp" ./cmd/isotopo-mcp
+          PATH="$RUNNER_TEMP:$PATH" python3 tools/diagram_review/verify_replay.py --evidence tmp/reviews
+          echo 'Controlled regression cases. Rejection is expected for the two incorrect edits and the forged rule.' >> "$GITHUB_STEP_SUMMARY"
+          for scenario in store-wrong/artifact store/artifact replica-wrong/artifact replica/artifact store-wrong/tamper; do
+            echo >> "$GITHUB_STEP_SUMMARY"
+            cat "tmp/reviews/$scenario/summary.md" >> "$GITHUB_STEP_SUMMARY"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: review-examples
+          path: |
+            tmp/reviews/*/artifact/
+            tmp/reviews/store-wrong/tamper/
+          retention-days: 7
+
   studio:
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -56,7 +85,46 @@ jobs:
           python3 -m pip install websocket-client==1.9.0 playwright==1.56.0
           python3 -m playwright install chromium
       - name: Studio browser regressions
+        env:
+          HANDOFF_EVIDENCE: tmp/outbound
         run: scripts/check.sh studio
+      - uses: actions/upload-artifact@v4
+        with:
+          name: studio-downloads
+          path: tmp/outbound/*.zip
+          if-no-files-found: error
+          retention-days: 7
+
+  receive:
+    needs: studio
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: studio-downloads
+          path: tmp/incoming
+      - name: Reopen downloads in a fresh browser and export the renamed copies
+        run: |
+          python3 -m pip install playwright==1.56.0
+          python3 -m playwright install chromium
+          go build -o "$RUNNER_TEMP/isotopo" ./cmd/isotopo
+          python3 tools/motion/receive.py "$RUNNER_TEMP/isotopo" tmp/incoming tmp/received
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: studio-reopened
+          path: tmp/received/
+          retention-days: 7
 
   cloud:
     runs-on: ${{ matrix.os }}

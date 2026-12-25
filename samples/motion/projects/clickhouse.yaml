@@ -1,0 +1,51 @@
+canvas: {background: '#121212', padding: 64, iconMode: face}
+theme:
+  text: {family: Source Sans Pro, size: 30, weight: '600', color: '#F3F3EE'}
+nodes:
+  pipeline:
+    shape: composite
+    parts:
+      - id: source
+        label: Ingest
+        shape: rectangle
+        geom: {w: 182, d: 146, h: 36}
+        offset: {wx: -365, wy: 0, wz: 22}
+        icon: iso://glyph/stream/E7EAEB
+        style:
+          palette: {top: '#343434', left: '#232323', right: '#191919'}
+          stroke: {color: '#999999', width: 2}
+          text: {orient: face, size: 29, color: '#F4F5F3'}
+      - id: buffer
+        label: Buffer
+        shape: rectangle
+        geom: {w: 196, d: 172, h: 114}
+        offset: {wx: 0, wy: 0, wz: 22}
+        icon: iso://glyph/layers/FAFF69
+        style:
+          palette: {top: '#292A24', left: '#242420', right: '#171816'}
+          stroke: {color: '#DDE063', width: 2}
+          text: {orient: face, size: 30, color: '#FAFF69'}
+      - id: writer
+        label: Batch writer
+        shape: rectangle
+        geom: {w: 232, d: 154, h: 36}
+        offset: {wx: 0, wy: -378, wz: 22}
+        icon: iso://glyph/bolt/F9FF66
+        style:
+          palette: {top: '#343434', left: '#232323', right: '#191919'}
+          stroke: {color: '#A1A19E', width: 2}
+          text: {orient: face, size: 28, color: '#F4F5F3'}
+      - id: warehouse
+        label: ClickHouse
+        shape: rectangle
+        geom: {w: 260, d: 190, h: 60}
+        offset: {wx: 420, wy: -378, wz: 22}
+        icon: iso://si/clickhouse/121212
+        style:
+          palette: {top: '#FAFF69', left: '#D5DA4A', right: '#A7AB2F'}
+          stroke: {color: '#FAFF69', width: 2}
+          text: {orient: face, size: 30, color: '#121212'}
+    connectors:
+      - {from: source, to: buffer, arrow: triangle, stroke: {color: '#BDBDB8', width: 4}}
+      - {from: buffer, to: writer, arrow: triangle, stroke: {color: '#BDBDB8', width: 4}}
+      - {from: writer, to: warehouse, arrow: triangle, stroke: {color: '#FAFF69', width: 4}}

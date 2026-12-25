@@ -1,0 +1,55 @@
+version: 1
+scenes:
+  - id: backlog
+    title: Can the writer catch up?
+    summary: "Rehearsal · 1 s represents 1 minute. Six batches arrive. The upstream buffer holds four."
+    duration_ms: 11200
+    tracks:
+      - id: burst
+        start_ms: 300
+        effect: cube
+        batch: 6
+        spacing_ms: 350
+        size: 24
+        color: '#FAFF69'
+        steps:
+          - {from: source, to: buffer, duration_ms: 750, caption: Send six input batches.}
+      - id: stored
+        start_ms: 1050
+        effect: stack
+        color: '#FAFF69'
+        steps:
+          - {node: buffer, duration_ms: 1750, hold_ms: 1400, from_pct: 0, to_pct: 100, caption: Fill four buffer slots.}
+          - {node: buffer, duration_ms: 3500, hold_ms: 1100, from_pct: 100, to_pct: 0, caption: Drain the four remaining batches.}
+      - id: first-write
+        start_ms: 1100
+        effect: cube
+        batch: 2
+        spacing_ms: 350
+        color: '#DCE9FF'
+        size: 22
+        steps:
+          - {from: buffer, to: writer, duration_ms: 700, caption: Pick up two batches.}
+          - {from: writer, to: warehouse, duration_ms: 850, caption: Commit the first two batches.}
+      - id: confirmed
+        start_ms: 9800
+        effect: state
+        color: '#FAFF69'
+        steps:
+          - {node: warehouse, duration_ms: 1000, state: ready, caption: Six committed. The buffer is empty.}
+      - id: throttle
+        start_ms: 3050
+        effect: state
+        color: '#FF9978'
+        steps:
+          - {node: source, state: waiting, duration_ms: 4400, caption: Pause intake.}
+      - id: final-write
+        start_ms: 4200
+        effect: cube
+        batch: 4
+        spacing_ms: 650
+        color: '#FAFF69'
+        size: 22
+        steps:
+          - {from: buffer, to: writer, duration_ms: 850, caption: Move the backlog to the writer.}
+          - {from: writer, to: warehouse, duration_ms: 750, hold_ms: 200, caption: Commit the last four batches.}

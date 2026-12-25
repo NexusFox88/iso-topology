@@ -91,13 +91,24 @@ def run(browser, cli, case, width, theme, target):
             with ZipFile(BytesIO(archive)) as z:
                 m = json.loads(z.read('manifest.json'))
                 assert m['highlight'] == route
-                assert len(z.namelist()) == 7
+                assert len(z.namelist()) == 7 + int('turn.svg' in z.namelist()) + int('views.html' in z.namelist())
+                if case=='shop':
+                    assert 'turn.svg' in z.namelist() and 'views.html' in z.namelist()
                 assert m['note'] == note.input_value()
                 for name, digest in m['sha256'].items():
                     assert sha256(z.read(name)).hexdigest() == digest
                 assert json.loads(z.read("project.isotopo.json"))['source'] == json.loads(raw)['source']
                 assert 'Check the marked path.' in z.read('README.txt').decode()
                 assert page.evaluate("async () => (await (await fetch(document.querySelector('#bundle-preview img').src)).text())") == z.read('top-focus.svg').decode()
+            if case=='shop':
+                dialog.get_by_role("button", name="Follow object").click()
+                viewer=page.frame_locator('#bundle-preview iframe')
+                viewer.locator('select').select_option('lane2')
+                viewer.locator('button').last.click()
+                page.wait_for_timeout(1150)
+                expect(viewer.locator('[data-picked]:visible')).to_have_count(1)
+                expect(viewer.locator('[data-picked]:visible')).to_have_attribute("data-part-id","lane2")
+                dialog.get_by_role("button", name="Top view",exact=True).click()
             page.keyboard.press('Escape')
             expect(dialog).to_have_count(0)
             assert not errors and not writes and src.read_bytes() == raw, (errors, writes)

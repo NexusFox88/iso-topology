@@ -494,3 +494,7 @@ For implementation and browser tests, see the [development guide](https://github
 
 <link rel="alternate" hrefLang="en" href="https://iso-topology.beauty/guides/studio" />
 <link rel="alternate" hrefLang="zh" href="https://iso-topology.beauty/zh/guides/studio" />
+
+## Walk through a request
+
+Select a connection and [animate a path](/guides/animate-a-path). You can change the hold on one step, try another projection and take the editable score home with the project.

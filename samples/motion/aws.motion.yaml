@@ -1,0 +1,56 @@
+version: 1
+scenes:
+  - id: ingress
+    title: Which load balancer do the two zones share?
+    summary: Compare the proxy paths in zones A and B. Both end at the internal ELB.
+    duration_ms: 8000
+    repeat: -1
+    tracks:
+      - id: a-0
+        start_ms: 0
+        effect: dashes
+        color: '#B84C00'
+        steps:
+          - {from: users, to: gateway, duration_ms: 3700, caption: "Zone A through its public address and proxy to the internal ELB."}
+      - id: a-1
+        start_ms: 0
+        effect: dashes
+        color: '#B84C00'
+        steps:
+          - {from: gateway, to: ip_a, duration_ms: 3700, caption: "Zone A through its public address and proxy to the internal ELB."}
+      - id: a-2
+        start_ms: 0
+        effect: dashes
+        color: '#B84C00'
+        steps:
+          - {from: ip_a, to: proxy_a, duration_ms: 3700, caption: "Zone A through its public address and proxy to the internal ELB."}
+      - id: a-3
+        start_ms: 0
+        effect: dashes
+        color: '#B84C00'
+        steps:
+          - {from: proxy_a, to: lb, duration_ms: 3700, caption: "Zone A through its public address and proxy to the internal ELB."}
+      - id: b-0
+        start_ms: 4000
+        effect: dashes
+        color: '#B84C00'
+        steps:
+          - {from: users, to: gateway, duration_ms: 3700, caption: "Zone B through its public address and proxy to the internal ELB."}
+      - id: b-1
+        start_ms: 4000
+        effect: dashes
+        color: '#B84C00'
+        steps:
+          - {from: gateway, to: ip_b, duration_ms: 3700, caption: "Zone B through its public address and proxy to the internal ELB."}
+      - id: b-2
+        start_ms: 4000
+        effect: dashes
+        color: '#B84C00'
+        steps:
+          - {from: ip_b, to: proxy_b, duration_ms: 3700, caption: "Zone B through its public address and proxy to the internal ELB."}
+      - id: b-3
+        start_ms: 4000
+        effect: dashes
+        color: '#B84C00'
+        steps:
+          - {from: proxy_b, to: lb, duration_ms: 3700, caption: "Zone B through its public address and proxy to the internal ELB."}

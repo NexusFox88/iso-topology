@@ -5,6 +5,8 @@ import (
 	"io"
 	"net/http"
 
+	"bytes"
+	"github.com/NexusFox88/iso-topology/cmd/internal/playback"
 	"github.com/NexusFox88/iso-topology/cmd/internal/review"
 	"github.com/NexusFox88/iso-topology/internal/editing"
 	"github.com/NexusFox88/iso-topology/internal/engine"
@@ -16,6 +18,30 @@ func studioReview(w http.ResponseWriter, r *http.Request) {
 	data, err := io.ReadAll(http.MaxBytesReader(w, r.Body, 2*studioSourceLimit))
 	if err != nil {
 		http.Error(w, err.Error(), http.StatusRequestEntityTooLarge)
+		return
+	}
+	if r.URL.Query().Get("download") == "changes" {
+		var pair struct{ Before, After, Expect json.RawMessage }
+		d := json.NewDecoder(bytes.NewReader(data))
+		d.DisallowUnknownFields()
+		if d.Decode(&pair) != nil || d.Decode(new(any)) != io.EOF {
+			http.Error(w, "expected two inline projects", 400)
+			return
+		}
+		out, err := playback.Changes(r.Context(), pair.Before, pair.After, pair.Expect, versionString())
+		if err != nil {
+			http.Error(w, err.Error(), 422)
+			return
+		}
+		zip, err := bundleArchive(out.Files)
+		if err != nil {
+			http.Error(w, "cannot package replay", 500)
+			return
+		}
+		w.Header().Set("Cache-Control", "no-store")
+		w.Header().Set("Content-Type", "application/zip")
+		w.Header().Set("Content-Disposition", `attachment; filename="changes.zip"`)
+		w.Write(zip)
 		return
 	}
 	result, drawings, err := review.CompareDrawings(r.Context(), data)

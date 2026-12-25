@@ -1,0 +1,336 @@
+{
+  "$defs": {
+    "scene": {
+      "additionalProperties": false,
+      "properties": {
+        "duration_ms": {
+          "maximum": 120000,
+          "minimum": 200,
+          "type": "integer"
+        },
+        "id": {
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,47}$",
+          "type": "string"
+        },
+        "projection": {
+          "enum": [
+            "iso",
+            "top"
+          ]
+        },
+        "repeat": {
+          "maximum": 100,
+          "minimum": -1,
+          "type": "integer"
+        },
+        "summary": {
+          "maxLength": 240,
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "title": {
+          "maxLength": 240,
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "tracks": {
+          "items": {
+            "$ref": "#/$defs/track"
+          },
+          "maxItems": 32,
+          "minItems": 1,
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "summary",
+        "duration_ms",
+        "tracks"
+      ],
+      "type": "object"
+    },
+    "step": {
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "required": [
+            "duration_ms"
+          ]
+        },
+        {
+          "required": [
+            "speed"
+          ]
+        }
+      ],
+      "properties": {
+        "caption": {
+          "maxLength": 240,
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "chapter": {
+          "maxLength": 240,
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "color": {
+          "pattern": "^#[A-Fa-f0-9]{6}$",
+          "type": "string"
+        },
+        "duration_ms": {
+          "maximum": 120000,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "face": {
+          "enum": [
+            "top",
+            "left",
+            "right"
+          ]
+        },
+        "from": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "from_pct": {
+          "maximum": 100,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "hold_ms": {
+          "maximum": 120000,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "lift": {
+          "maximum": 800,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "node": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "result": {
+          "enum": [
+            "ok",
+            "retry",
+            "failed"
+          ]
+        },
+        "speed": {
+          "maximum": 5000,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "state": {
+          "enum": [
+            "waiting",
+            "degraded",
+            "failed",
+            "recovered",
+            "unknown",
+            "ready",
+            "draining"
+          ]
+        },
+        "to": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "to_pct": {
+          "maximum": 100,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "caption"
+      ],
+      "type": "object"
+    },
+    "track": {
+      "additionalProperties": false,
+      "else": {
+        "properties": {
+          "steps": {
+            "items": {
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "node"
+                    ]
+                  }
+                ]
+              },
+              "required": [
+                "from",
+                "to"
+              ]
+            }
+          }
+        }
+      },
+      "if": {
+        "properties": {
+          "effect": {
+            "enum": [
+              "pulse",
+              "progress",
+              "level",
+              "stack",
+              "sweep",
+              "state",
+              "lift",
+              "build",
+              "focus"
+            ]
+          }
+        }
+      },
+      "properties": {
+        "batch": {
+          "maximum": 12,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "color": {
+          "pattern": "^#[A-Fa-f0-9]{6}$",
+          "type": "string"
+        },
+        "effect": {
+          "enum": [
+            "dot",
+            "ring",
+            "diamond",
+            "cube",
+            "trace",
+            "dashes",
+            "pulse",
+            "progress",
+            "level",
+            "stack",
+            "sweep",
+            "state",
+            "lift",
+            "build",
+            "focus"
+          ]
+        },
+        "id": {
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,47}$",
+          "type": "string"
+        },
+        "size": {
+          "maximum": 48,
+          "minimum": 4,
+          "type": "integer"
+        },
+        "spacing_ms": {
+          "maximum": 10000,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "start_ms": {
+          "maximum": 119999,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "steps": {
+          "items": {
+            "$ref": "#/$defs/step"
+          },
+          "maxItems": 128,
+          "minItems": 1,
+          "type": "array"
+        },
+        "tail_ms": {
+          "maximum": 500,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "timeout_ms": {
+          "maximum": 120000,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "wait_for": {
+          "items": {
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,47}$",
+            "type": "string"
+          },
+          "maxItems": 31,
+          "type": "array",
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "id",
+        "effect",
+        "steps"
+      ],
+      "then": {
+        "properties": {
+          "steps": {
+            "items": {
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "from"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "to"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "speed"
+                    ]
+                  }
+                ]
+              },
+              "required": [
+                "node",
+                "duration_ms"
+              ]
+            }
+          }
+        }
+      },
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "scenes": {
+      "items": {
+        "$ref": "#/$defs/scene"
+      },
+      "maxItems": 16,
+      "minItems": 1,
+      "type": "array"
+    },
+    "version": {
+      "const": 1
+    }
+  },
+  "required": [
+    "version",
+    "scenes"
+  ],
+  "title": "iso-topology motion score v1",
+  "type": "object"
+}

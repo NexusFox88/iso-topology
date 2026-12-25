@@ -1,0 +1,44 @@
+version: 1
+scenes:
+  - id: ingestion
+    title: Where does each reading go?
+    summary: Two sources publish to Pub/Sub. Dataflow writes to both Cloud Storage and BigQuery.
+    duration_ms: 6000
+    repeat: -1
+    tracks:
+      - id: sensors
+        start_ms: 200
+        color: '#155BDD'
+        effect: cube
+        size: 30
+        steps:
+          - {from: sensor, to: bridge, duration_ms: 750, caption: Relay a reading through the gateway.}
+          - {from: bridge, to: topic, duration_ms: 1500, caption: Publish the reading.}
+      - id: meters
+        start_ms: 650
+        color: '#087654'
+        effect: cube
+        size: 30
+        steps:
+          - {from: meter, to: topic, duration_ms: 1800, caption: Meters publish directly.}
+      - id: process
+        start_ms: 2450
+        effect: cube
+        size: 30
+        color: '#155BDD'
+        steps:
+          - {from: topic, to: flow, duration_ms: 950, caption: Process the events in Dataflow.}
+      - id: archive
+        start_ms: 3400
+        color: '#155BDD'
+        effect: cube
+        size: 30
+        steps:
+          - {from: flow, to: bucket, duration_ms: 1700, hold_ms: 750, caption: Archive raw events.}
+      - id: analytics
+        start_ms: 3400
+        color: '#7442BD'
+        effect: cube
+        size: 30
+        steps:
+          - {from: flow, to: bq, duration_ms: 1700, hold_ms: 750, caption: Write rows to BigQuery.}

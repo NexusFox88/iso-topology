@@ -426,3 +426,21 @@ The CLI is a thin wrapper over the Go engine. The full library API —
 parsing, rendering, the stateless **edit** contract (`ApplyOp` /
 `EditOp`), types, and the `yamledit` / `iso25d` sub-packages — lives in
 the single **[API reference](./api.md)**.
+
+### `isotopo motion`
+
+Extract a [walkthrough](/guides/animate-a-path). Validate the two files, then export to an empty directory. Select a scene by ID with `--scene` for a multi-scene score. Pass `--json` for a timing report and machine-readable validation problems. Exit code 1 indicates an invalid drawing, score or failed render. Usage and file access errors return 2.
+
+```bash
+isotopo motion validate project.isotopo.json story.motion.yaml --json
+isotopo motion changes before.isotopo.json project.isotopo.json replay --expect expect.json
+isotopo motion export project.isotopo.json story.motion.yaml demo --projection iso --frames 150,4400
+isotopo motion export project.isotopo.json story.motion.yaml film --video mp4 --cover 4400 --captions
+isotopo motion export project.isotopo.json story.motion.yaml loop --video gif --size 800x450 --fps 10 --loop
+```
+
+`changes` compares two saved revisions. It needs no motion score. It includes the original projects, `before.svg`, `diagram.svg` and the unmodified comparison in `review.json`. The optional `--expect` adds a rule check. The exit status reports whether the replay was created. Use `isotopo verify` as the merge gate, including for a rejected change that can still be replayed. If both removal and addition make a node identity ambiguous, inspect the two revisions in Studio instead.
+
+Only video export needs `resvg` and `ffmpeg` on PATH. MP4 uses H.264 at 1920×1080 and 30 fps by default. GIF defaults to 800×450 at 10 fps. Use an integer rate dividing 100 for GIF. Its 256-color palette can lose gradient detail. The exporter reports an uncompressed estimate before encoding. Each file covers one traversal, with optional looping for GIF. `--cover` selects a PNG frame in milliseconds. `--background '#FFFFFF'` sets the surrounding canvas. `--captions` reserves space below the diagram for up to four simultaneous short captions.
+
+Maximum output is 3,600 frames and 128 MiB per video. Use even dimensions. The largest sizes are 3840×2160 for MP4 and 1280×720 for GIF. Interrupting encoding discards staged output. To share a presentation without video dependencies, omit the video options.

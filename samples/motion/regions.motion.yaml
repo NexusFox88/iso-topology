@@ -1,0 +1,45 @@
+version: 1
+scenes:
+  - id: recovery
+    title: Which region takes the next request?
+    summary: "AWS rehearsal · 1 s represents 1 min. Both data stores are prepared in advance. This exercise covers routing only."
+    duration_ms: 11500
+    tracks:
+      - id: original
+        start_ms: 200
+        effect: dot
+        color: '#C25100'
+        size: 22
+        steps:
+          - {from: entry, to: app_a, duration_ms: 950, caption: Start with Region A.}
+          - {from: app_a, to: db_a, duration_ms: 850, caption: Read in A.}
+      - id: outage
+        start_ms: 2200
+        effect: state
+        steps:
+          - {node: app_a, state: failed, duration_ms: 5400, color: '#B71C32', caption: Region A is unavailable.}
+          - {node: app_a, state: recovered, duration_ms: 1200, color: '#156846', caption: Region A passes its health check.}
+      - id: detect
+        start_ms: 3000
+        effect: sweep
+        color: '#7139C5'
+        steps:
+          - {node: entry, duration_ms: 1450, caption: Detect the failure before changing policy.}
+      - id: redirected
+        wait_for: [detect]
+        timeout_ms: 5000
+        effect: ring
+        size: 24
+        color: '#1C5DC3'
+        steps:
+          - {from: entry, to: app_b, duration_ms: 1300, caption: Route the next request to Region B.}
+          - {from: app_b, to: db_b, duration_ms: 1100, hold_ms: 500, caption: Read in B.}
+      - id: failback
+        wait_for: [outage]
+        timeout_ms: 9000
+        effect: dot
+        color: '#C25100'
+        size: 22
+        steps:
+          - {from: entry, to: app_a, duration_ms: 1050, caption: Switch back after a separate policy decision.}
+          - {from: app_a, to: db_a, duration_ms: 950, hold_ms: 550, caption: Read in A again.}

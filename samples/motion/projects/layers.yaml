@@ -1,0 +1,40 @@
+canvas: {background: '#F4F6FA', iconMode: face, padding: 42}
+theme:
+  text: {family: Source Sans Pro, size: 30, weight: '600', color: '#27366B'}
+nodes:
+  tiers:
+    shape: composite
+    parts:
+      - id: gateway
+        shape: rectangle
+        label: Network
+        icon: iso://glyph/graph/FFFFFF
+        geom: {w: 254, d: 206, h: 35}
+        offset: {wx: -650, wy: 0, wz: 0}
+        style:
+          palette: {top: '#2B3C76', left: '#1A2853', right: '#0D163D'}
+          text: {orient: face, size: 32, color: '#FFFFFF'}
+          stroke: {color: '#1E3056', width: 2}
+      - id: compute
+        shape: rectangle
+        label: Compute
+        icon: iso://glyph/cpu/FFFFFF
+        geom: {w: 254, d: 206, h: 56}
+        offset: {wx: 0, wy: 0, wz: 0}
+        style:
+          palette: {top: '#385DCE', left: '#2145A8', right: '#1B348F'}
+          text: {orient: face, size: 32, color: '#FFFFFF'}
+          stroke: {color: '#223D89', width: 2}
+      - id: application
+        shape: rectangle
+        label: Application
+        icon: iso://glyph/code/18356D
+        geom: {w: 254, d: 206, h: 35}
+        offset: {wx: 0, wy: -535, wz: 0}
+        style:
+          palette: {top: '#B5E3FF', left: '#95BCF3', right: '#79ACF3'}
+          text: {orient: face, size: 32, color: '#18356D'}
+          stroke: {color: '#295596', width: 2}
+    connectors:
+      - {from: gateway.port-right, to: compute.port-left, routing: straight, arrow: triangle, stroke: {width: 5, color: '#374E96'}}
+      - {from: compute.port-back, to: application.port-front, routing: straight, arrow: triangle, stroke: {width: 5, color: '#374E96'}}

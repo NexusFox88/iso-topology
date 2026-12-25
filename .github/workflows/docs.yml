@@ -17,6 +17,8 @@ on:
       - 'tools/labs/**'
       - 'tools/kite/**'
       - 'tools/diagram_review/**'
+      - 'tools/motion/**'
+      - 'samples/motion/**'
       - 'tools/aws-example/**'
       - 'tools/gallery/**'
       - 'scripts/check.sh'
@@ -47,6 +49,8 @@ on:
       - 'tools/labs/**'
       - 'tools/kite/**'
       - 'tools/diagram_review/**'
+      - 'tools/motion/**'
+      - 'samples/motion/**'
       - 'tools/aws-example/**'
       - 'tools/gallery/**'
       - 'scripts/check.sh'
@@ -130,6 +134,8 @@ jobs:
         run: |
           python3 tools/queue-edit/build.py
           python3 tools/queue-edit/pack.py
+      - name: Rebuild motion packages and verify every offline file
+        run: python3 tools/motion/pack.py --check
       - name: Replay Studio handoff and reject unexpected diagram changes
         run: |
           python3 -m unittest discover -s tools/diagram_review

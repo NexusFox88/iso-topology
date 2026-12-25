@@ -1,0 +1,21 @@
+version: 1
+scenes:
+  - id: level
+    title: How full is the inbox?
+    summary: Rehearsal with a four-event inbox. Two events occupy half the available space.
+    duration_ms: 9000
+    tracks:
+      - id: backlog
+        effect: level
+        color: '#226AD1'
+        start_ms: 150
+        steps:
+          - {node: inbox, duration_ms: 650, from_pct: 0, to_pct: 0, caption: Empty.}
+          - {node: inbox, duration_ms: 1150, hold_ms: 1250, from_pct: 0, to_pct: 50, caption: Two events occupy half the inbox.}
+          - {node: inbox, duration_ms: 1250, hold_ms: 1250, from_pct: 50, to_pct: 100, caption: Four events fill the inbox.}
+          - {node: inbox, duration_ms: 1800, hold_ms: 600, from_pct: 100, to_pct: 0, caption: Drain the inbox.}
+      - id: missing
+        start_ms: 8100
+        effect: state
+        steps:
+          - {node: inbox, duration_ms: 800, state: unknown, caption: No reading available.}

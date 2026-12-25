@@ -703,9 +703,11 @@ const reading=syncTick();await waiting;layoutState=JSON.parse(stateKey());layout
 const kept=stateKey();setDirty(true);release();await reading;window.fetch=originalFetch;
 const safe=stateKey()===kept&&dirty;await rerender();return safe;})()
 """))
+# A reload acknowledgement can precede the old execution context's teardown.
+ev("window.__beforeProjectReload=true")
 cdp("Page.reload")
 for attempt in range(100):
-    if ev("typeof DESIGN_MODE!=='undefined'&&DESIGN_MODE&&window.interactionModel?.length===2") is True:
+    if ev("!window.__beforeProjectReload&&typeof layoutState!=='undefined'&&typeof DESIGN_MODE!=='undefined'&&DESIGN_MODE&&window.interactionModel?.length===2") is True:
         break
     time.sleep(.1)
 check("project-reopens-saved-lock", ev("layoutState.positions.api.locked&&srcEl.value.indexOf('offset:')<0"))

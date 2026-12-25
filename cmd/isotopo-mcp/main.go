@@ -10,7 +10,7 @@
 // The implementation is a deliberately minimal, dependency-free
 // JSON-RPC 2.0 loop (newline-delimited messages per the MCP stdio
 // transport). It handles: initialize, ping, tools/list, tools/call,
-// and ignores notifications. Anything fancier (resources, prompts)
+// and cancellation for read-only comparisons and motion. Anything fancier (resources, prompts)
 // belongs in a future revision.
 //
 // Setup: https://iso-topology.beauty/agent/MCP.
@@ -24,6 +24,7 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+	"sync"
 	"time"
 
 	isotopo "github.com/NexusFox88/iso-topology"
@@ -58,35 +59,70 @@ func main() {
 	in.Buffer(make([]byte, 0, 1024*1024), 16*1024*1024) // DSL payloads can be large
 	out := json.NewEncoder(os.Stdout)
 
-	for in.Scan() {
-		line := strings.TrimSpace(in.Text())
-		if line == "" {
-			continue
-		}
-		var req rpcRequest
-		if err := json.Unmarshal([]byte(line), &req); err != nil {
-			continue // not JSON-RPC; ignore
-		}
-		isNotification := len(req.ID) == 0 || string(req.ID) == "null"
-
-		result, rpcErr := dispatch(&req)
-		if isNotification {
-			continue
-		}
-		resp := rpcResponse{JSONRPC: "2.0", ID: req.ID}
-		if rpcErr != nil {
-			resp.Error = rpcErr
-		} else {
-			resp.Result = result
-		}
-		if err := out.Encode(resp); err != nil {
-			fmt.Fprintln(os.Stderr, "isotopo-mcp: write:", err)
-			os.Exit(1)
-		}
+	// Retain a single ordered worker, but keep reading cancellation messages
+	// while the renderer is busy. Bound outstanding copies of project data.
+	type job struct {
+		req    rpcRequest
+		ctx    context.Context
+		cancel context.CancelFunc
 	}
+	jobs := make(chan job, 4)
+	var pending sync.Map
+	done := make(chan struct{})
+	go func() {
+		defer close(done)
+		for j := range jobs {
+			var resp rpcResponse
+			resp.JSONRPC = "2.0"
+			resp.ID = j.req.ID
+			if j.ctx.Err() == nil {
+				resp.Result, resp.Error = dispatchContext(j.ctx, &j.req)
+			}
+			pending.Delete(string(j.req.ID))
+			cancelled := j.ctx.Err() != nil
+			j.cancel()
+			if cancelled {
+				continue
+			}
+			if err := out.Encode(resp); err != nil {
+				fmt.Fprintln(os.Stderr, "isotopo-mcp: write:", err)
+				os.Exit(1)
+			}
+		}
+	}()
+	for in.Scan() {
+		var req rpcRequest
+		if json.Unmarshal(in.Bytes(), &req) != nil {
+			continue
+		}
+		if len(req.ID) == 0 || string(req.ID) == "null" {
+			if req.Method == "notifications/cancelled" {
+				var msg struct {
+					ID json.RawMessage `json:"requestId"`
+				}
+				if json.Unmarshal(req.Params, &msg) == nil {
+					if stop, ok := pending.Load(string(msg.ID)); ok {
+						stop.(context.CancelFunc)()
+					}
+				}
+			}
+			continue
+		}
+		ctx, cancel := context.WithCancel(context.Background())
+		var tool struct {
+			Name string `json:"name"`
+		}
+		if req.Method == "tools/call" && json.Unmarshal(req.Params, &tool) == nil && (tool.Name == "iso_motion" || tool.Name == "iso_review") {
+			pending.Store(string(req.ID), cancel)
+		}
+		jobs <- job{req, ctx, cancel}
+	}
+	close(jobs)
+	<-done
 }
 
-func dispatch(req *rpcRequest) (any, *rpcError) {
+func dispatch(req *rpcRequest) (any, *rpcError) { return dispatchContext(context.Background(), req) }
+func dispatchContext(ctx context.Context, req *rpcRequest) (any, *rpcError) {
 	switch req.Method {
 	case "initialize":
 		var p struct {
@@ -120,12 +156,12 @@ func dispatch(req *rpcRequest) (any, *rpcError) {
 		if err := json.Unmarshal(req.Params, &p); err != nil {
 			return nil, &rpcError{Code: -32602, Message: "bad tools/call params: " + err.Error()}
 		}
-		text, isErr := callTool(p.Name, p.Arguments)
+		text, isErr := callToolContext(ctx, p.Name, p.Arguments)
 		result := map[string]any{
 			"content": []map[string]any{{"type": "text", "text": text}},
 			"isError": isErr,
 		}
-		if p.Name == "iso_review" && !isErr {
+		if (p.Name == "iso_review" || p.Name == "iso_motion") && !isErr {
 			result["structuredContent"] = json.RawMessage(text)
 		}
 		return result, nil
@@ -182,6 +218,7 @@ func toolList() []map[string]any {
 		appearanceTool(),
 		designTool(dslProps),
 		reviewTool(),
+		motionTool(),
 		{
 			"name":        "iso_capabilities",
 			"description": "Discover the DSL before authoring. Start with section=quickstart for a complete valid YAML example and a bounded validate/render workflow. section=full (the default) returns the large inventory of shapes, style keys and icons; request it only when you need more vocabulary.",
@@ -190,7 +227,7 @@ func toolList() []map[string]any {
 				"official": map[string]any{"type": "boolean", "description": "For services, only return verified installed vendor artwork. Use section=official for supported ZIPs and installation status. Do not substitute generic icons if the user requested official ones."},
 				"query":    map[string]any{"type": "string", "description": "For section=services, match a service, abbreviation or alias. Use returned cloud:// references in icon fields."},
 				"provider": map[string]any{"type": "string"}, "category": map[string]any{"type": "string"}, "offset": map[string]any{"type": "integer", "minimum": 0}, "limit": map[string]any{"type": "integer", "minimum": 1, "maximum": 100},
-				"section": map[string]any{"type": "string", "enum": []string{"quickstart", "full", "services", "official", "templates"}, "description": "Use quickstart for first use; omitted or full preserves the complete inventory."},
+				"section": map[string]any{"type": "string", "enum": []string{"quickstart", "full", "services", "official", "templates", "motion"}, "description": "Use motion for animation effects, constraints and an editable example. Use quickstart for first use; omitted or full preserves the complete inventory."},
 			}},
 		},
 		{
@@ -258,11 +295,16 @@ func toolList() []map[string]any {
 }
 
 func callTool(name string, args json.RawMessage) (text string, isError bool) {
+	return callToolContext(context.Background(), name, args)
+}
+func callToolContext(ctx context.Context, name string, args json.RawMessage) (text string, isError bool) {
 	switch name {
 	case "iso_node_appearance":
 		return callAppearance(args)
+	case "iso_motion":
+		return callMotion(ctx, args)
 	case "iso_review":
-		return callReview(context.Background(), args)
+		return callReview(ctx, args)
 	case "iso_design":
 		return callDesign(args)
 	case "iso_capabilities":
@@ -274,6 +316,9 @@ func callTool(name string, args json.RawMessage) (text string, isError bool) {
 			if err := json.Unmarshal(args, &a); err != nil {
 				return "capabilities: " + err.Error(), true
 			}
+		}
+		if a.Section == "motion" {
+			return motionCapabilities(), false
 		}
 		if a.Section == "templates" {
 			if a.Template == "" {
@@ -309,7 +354,7 @@ func callTool(name string, args json.RawMessage) (text string, isError bool) {
 			return quickstartCapabilities(), false
 		}
 		if a.Section != "" && a.Section != "full" {
-			return "capabilities: section must be quickstart, full, services, official or templates", true
+			return "capabilities: section must be quickstart, full, services, official, templates or motion", true
 		}
 		enc, err := json.MarshalIndent(isotopo.CapabilityReport(), "", "  ")
 		if err != nil {

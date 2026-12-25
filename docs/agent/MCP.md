@@ -133,16 +133,29 @@ Both files include the API artwork, so another machine can redraw the diagram of
 
 | Tool | Arguments | Returns |
 |---|---|---|
+| `iso_motion` | Inline `project` and separate `score` string, `action`, optional `scene` and `projection` | Validate or preview a timeline, propose a hold edit, or return a named artifact. No disk access. |
 | `iso_review` | Inline `before` and `after` project objects, optional `expect` | Read-only [project comparison](/reference/cli). With a trusted rule, inspect `status`, `violations`, `unverified` and the original `report`. |
 | `iso_design` | `dsl` (required), `format`, `output_dir`, `purpose`, `width`, `previous`, `reflow` | SVG, source, report, layout-state and portable `project.isotopo.json` paths, plus `layout_state`. Pass the accepted state as `previous` with the next source revision to preserve placement. |
 | `iso_node_appearance` | `action: list\|inspect\|build\|apply\|reset` (required); other arguments depend on the action | Lists optional presets and the recipe/assembly references, inspects saved appearances, builds an asset, or applies/resets a target node's appearance. `apply` also accepts a native `assembly` object instead of an asset or executable modeling recipe. Apply/reset return a rendered project and layout state. Use only when custom node styling is requested; reuse saved assets during ordinary edits. |
-| `iso_capabilities` | `section: quickstart\|full` (optional) | Start with `quickstart`: a complete YAML example and a bounded workflow. Omitted or `full` returns the existing complete inventory (shapes, primitives, style keys). |
+| `iso_capabilities` | `section: quickstart\|motion\|full` (optional) | Start with `quickstart`: a complete YAML example and a bounded workflow. Omitted or `full` returns the existing complete inventory (shapes, primitives, style keys). |
 | `iso_validate` | `dsl` (required), `format: yaml\|d2\|json` | JSONPath-located issues with `suggest` fixes; `isError: true` when any issue is severity `error`. |
 | `iso_evaluate` | `dsl` (required), `format` | layout scorecard JSON — edge crossings, node overlaps, edge-through-node tunnelling, bends, overall readability score — from three views (`readability`, `iso`, `plan`), plus a `composition` block (balance / alignment / spacing rhythm / aspect / hero dominance / accent-hue discipline, each 0–1 with located findings). Aim for 0 crossings / 0 tunnels, then raise `composition.score` by acting on its findings. |
 | `iso_repair` | `dsl` (required), `format: yaml`, `compose: bool` | auto-fixes the DSL and returns the REPAIRED source: label occlusions, node overlaps, low-contrast labels; `compose: true` additionally snaps off-track parts onto neighbours' alignment tracks (bounded moves, never creates overlaps). YAML only; continue the session with the returned `dsl`. |
 | `iso_render` | `dsl` (required), `format`, `output_dir` (optional) | validates first (refuses on errors), then writes `topology.svg`, `topology.html`, source copy, and per-element `nodes/<id>.{svg,yaml}`; returns the file paths. Omitting `output_dir` uses a fresh temp dir. |
 | `iso_snapshot` | `dsl` (required), `format`, `output_dir` (optional) | render + rasterize to a rasterized `topology.png` (viewport == viewBox, no trim) for visual self-review — LOOK at the image before delivering. Uses resvg / ImageMagick / headless Chrome, whichever is installed. |
 | `iso_preview` | `dsl` (required), `selectors` (required), `format`, `projection: \|top`, `output_dir` (optional) | crops ONE node / group / `edge:N` and returns its SVG markup, so an agent can inspect a single element up close. `projection: top` gives the flat plan view. |
+
+## Adjust a pause without editing the diagram
+
+Call `iso_capabilities` with `section: motion` to get a starter score, supported effects, states and input limits. Replace the example endpoints with a directed connection from the saved project.
+
+Give the agent the project and score. Ask it to run `iso_motion` with `action: validate`, then `preview` at `at_ms: 4400`. Read the returned timeline to identify the track and step that reach the check node.
+
+For the SQL example, send `action: edit` with `change: {"track":"query-path","step":3,"hold_ms":1500}`. Supply `project_sha256` and `motion_sha256` from validation alongside the exact same project and score. The step index is local to this track in that score revision. The edge itself binds by directed endpoints. The tool returns a proposed score and the previous and current pause durations. A missing `hold_ms` starts at zero. Editing inserts or replaces the decimal value while keeping the surrounding comments.
+
+For a revision replay, use `iso_motion` with `action: changes`, inline saved `baseline` and `project` objects and optional `expect` rules. Omit the score and hashes for this read-only comparison. Ask for `steps.txt` to inspect the order. The `review` field preserves violations, including when the replay renders successfully.
+
+After reviewing the change, use the returned score and hashes with `action: export`. Choose `diagram.motion.svg`, `diagram.svg`, `player.html`, `steps.txt` or `manifest.json` as `artifact`. Save `artifact.data` in your workspace. Stale hashes and ambiguous endpoints stop the request. A changed project must be validated again.
 
 ## The loop, MCP-shaped
 
@@ -168,7 +181,7 @@ Both files include the API artwork, so another machine can redraw the diagram of
 Minimal, dependency-free implementation: JSON-RPC 2.0 over
 newline-delimited stdio per the MCP spec. Supported methods:
 `initialize` (echoes the client's `protocolVersion`), `ping`,
-`tools/list`, `tools/call`; notifications are accepted and ignored.
+`tools/list`, `tools/call`; `notifications/cancelled` can discard pending `iso_review` and `iso_motion` responses. Other tools finish in submission order.
 Resources and prompts are not implemented — the capability surface
 is deliberately tools-only for now.
 

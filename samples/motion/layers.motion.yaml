@@ -1,0 +1,19 @@
+version: 1
+scenes:
+  - id: separate
+    title: Follow the two ports on the compute layer
+    summary: A wiring study. Watch the endpoints follow each layer as the height changes.
+    duration_ms: 5800
+    tracks:
+      - id: upper
+        effect: lift
+        start_ms: 550
+        steps:
+          - {node: application, lift: 236, duration_ms: 1100, hold_ms: 2200, caption: Raise the application above compute.}
+          - {node: application, lift: 0, duration_ms: 1050, caption: Return the application to its original position.}
+      - id: middle
+        effect: lift
+        start_ms: 1150
+        steps:
+          - {node: compute, lift: 112, duration_ms: 850, hold_ms: 1550, caption: Raise compute and follow its ports.}
+          - {node: compute, lift: 0, duration_ms: 850, caption: Restore compute.}

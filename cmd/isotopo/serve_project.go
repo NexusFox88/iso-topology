@@ -30,7 +30,7 @@ func isStudioProject(path string) bool {
 // one another. Field reads may reuse an exact source/state snapshot of a drawing.
 func studioProjectRequests(next http.Handler, format string) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		if r.Method != http.MethodPost || r.URL.Path == "/api/project-copy" || r.URL.Path == "/api/bundle" || r.URL.Path == "/api/review" || r.URL.Path == "/api/appearance" || r.URL.Path == "/api/service-pack" || r.URL.Path == "/api/component" {
+		if r.Method != http.MethodPost || r.URL.Path == "/api/project-copy" || r.URL.Path == "/api/motion" || r.URL.Path == "/api/bundle" || r.URL.Path == "/api/review" || r.URL.Path == "/api/appearance" || r.URL.Path == "/api/service-pack" || r.URL.Path == "/api/component" {
 			next.ServeHTTP(w, r)
 			return
 		}

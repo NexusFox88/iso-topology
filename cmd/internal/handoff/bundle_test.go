@@ -144,3 +144,25 @@ func TestStagingFailure(t *testing.T) {
 		t.Fatalf("partial output: %v %v", entries, err)
 	}
 }
+
+func TestProjectionLocator(t *testing.T) {
+	for _, test := range []struct {
+		sample string
+		turn   bool
+	}{{"solutions/store-current", true}, {"solutions/store-pilot", true}, {"studio-handoff/orders", false}} {
+		b, err := Build(context.Background(), sample(t, test.sample), Options{})
+		if err != nil {
+			t.Fatal(err)
+		}
+		if len(b.Files["views.html"]) == 0 {
+			t.Error(test.sample, "missing locator")
+		}
+		svg, ok := b.Files["turn.svg"]
+		if ok != test.turn {
+			t.Fatalf("%s: unexpected continuous view: %v", test.sample, ok)
+		}
+		if ok && (bytes.Count(svg, []byte(`data-part-id="lane2"`)) != 31 || bytes.Count(svg, []byte(`data-connector="4"`)) != 31 || bytes.Contains(svg, []byte("<script"))) {
+			t.Fatal("missing frames or script")
+		}
+	}
+}

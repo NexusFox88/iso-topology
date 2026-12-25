@@ -69,6 +69,7 @@
 - [Add an architecture diagram to your GitHub README](https://iso-topology.beauty/getting-started/05-publishing.md): Edit a local diagram in Studio, export SVG, and keep its source beside the image in Git.
 - [Draw an editable AWS architecture diagram](https://iso-topology.beauty/guides/agent-isometric-cloud-architecture.md): Create an editable AWS diagram, then add SQS without moving the existing services. Includes official AWS icons, before-and-after projects, and local Studio steps.
 - [How to create and revise an architecture diagram with an AI agent](https://iso-topology.beauty/guides/ai-architecture-diagram-workflow.md): A runnable CLI and MCP workflow: create a service diagram, add a cache, preserve current source and layout, inspect the result, and export an editable project.
+- [Show a request moving through a diagram](https://iso-topology.beauty/guides/animate-a-path.md): Pause a SQL agent before execution, follow a sensor reading to two destinations, or compare two ingress routes. Edit the timing in Studio and share a standalone SVG.
 - [Draw an architecture diagram from your repository](https://iso-topology.beauty/guides/architecture-diagrams-from-code.md): Turn repository evidence into an editable architecture diagram. Trace a request, record the relevant files, and keep the drawing up to date.
 - [C4, deployment, or request-flow diagram?](https://iso-topology.beauty/guides/choose-architecture-view.md): Choose a system context, container, deployment, or request-flow view. Compare two editable Report service sketches and understand where iso-topology fits alongside Structurizr and Mermaid.
 - [Choose D2, YAML, or JSON](https://iso-topology.beauty/guides/choose-format.md): Choose a source format for graph authoring, visual editing, programmatic generation, and the agent repair loop.
@@ -128,6 +129,7 @@
 - [安装与版本选择](https://iso-topology.beauty/zh/getting-started/01-install.md): 安装本地 CLI 和 MCP 服务，配置 Go 二进制路径，理解 main 与标签版本。
 - [沿用你正在使用的 Agent](https://iso-topology.beauty/zh/guides/agent-clients.md): 常见 harness 一条命令接入，也提供不预设客户端的 stdio MCP 配置和纯命令行路径。
 - [画一张可编辑的 AWS 架构图](https://iso-topology.beauty/zh/guides/agent-isometric-cloud-architecture.md): 从 ECS 应用画起，再加入 SQS，保留已有节点位置。提供 AWS 官方图标、修改前后项目和本地 Studio 操作步骤。
+- [在架构图上演示一次请求](https://iso-topology.beauty/zh/guides/animate-a-path.md): 让 SQL Agent 在执行前停一秒。用 Studio 调整时间，导出可离线播放的 SVG，再用同一方法对照 AWS 双入口和 Google Cloud 数据分流。
 - [从代码生成架构图：先找依据，再建立可编辑模型](https://iso-topology.beauty/zh/guides/architecture-diagrams-from-code.md): 区分代码分析、架构建模和图像渲染，用文件与符号依据指导 Agent 生成可维护的架构图，跟随代码变化更新图源。
 - [选择格式、安排布局并检查结果](https://iso-topology.beauty/zh/guides/build.md): 用 YAML、布局模式、分组、端口和主题完成常见架构图任务。
 - [C4 容器图、部署图、请求流程图，该画哪一种？](https://iso-topology.beauty/zh/guides/choose-architecture-view.md): 按问题选择系统上下文、容器、部署或请求交互视图，用两份可编辑 Report 服务图源理解逻辑元素与部署实例。

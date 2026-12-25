@@ -152,6 +152,7 @@ func studioHandler(in string) (http.Handler, error) {
 	mux := http.NewServeMux()
 	if projectMode {
 		mux.Handle("POST /api/project-copy", http.NewCrossOriginProtection().Handler(studioCopy(absIn)))
+		mux.Handle("POST /api/motion", http.NewCrossOriginProtection().Handler(http.HandlerFunc(studioMotion)))
 		mux.Handle("POST /api/bundle", http.NewCrossOriginProtection().Handler(http.HandlerFunc(studioBundle)))
 		mux.Handle("POST /api/review", http.NewCrossOriginProtection().Handler(http.HandlerFunc(studioReview)))
 	}

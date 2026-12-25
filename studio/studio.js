@@ -70,7 +70,7 @@ function setDirty(d){
   saveState=d?"pending":"saved"; saveMessage="";
   updateSavePolicy();
   document.getElementById('discard').hidden=!d;
-  if(DESIGN_MODE)document.querySelectorAll('[onclick="exportSVG()"],[onclick="exportPNG()"],#projectexport,#bundleexport').forEach(el=>el.disabled=!designIsCurrent());
+  if(DESIGN_MODE)document.querySelectorAll('[onclick="exportSVG()"],[onclick="exportPNG()"],#projectexport,#bundleexport,#motion-open').forEach(el=>el.disabled=!designIsCurrent());
   // any dirty-state change makes a leftover pending draft moot (a fresh edit
   // overwrote it; a revert/save resolved it) — drop the restore affordance.
   const r=document.getElementById('restore'); if(r) r.hidden=true;
@@ -1875,6 +1875,13 @@ async function refreshSelectionEditor(){
   const identity=document.createElement('div');identity.className='object-identity';
   const kind=document.createElement('span');kind.className='object-kind';kind.textContent=t.kind==='node'?(zh?'节点 ID':'Node ID'):(zh?'连线':'Connection');identity.append(kind,heading);
   header.append(mark,identity,details);selectionEditor.append(header);
+  if(DESIGN_MODE&&typeof openMotion==='function'){
+    const animate=document.createElement('button');
+    animate.type='button';animate.id='motion-selection';
+    animate.textContent=t.kind==='edge'?(zh?'沿线传递…':'Animate connection…'):(zh?'节点响应…':'Animate node…');
+    animate.onclick=()=>openMotion(t);
+    selectionEditor.append(animate);
+  }
   if(t.kind==='edge'){
     const path=zoomer.querySelector('path[data-connector="'+CSS.escape(t.key)+'"]');if(path)showSegHandles(path);
   }
@@ -2722,7 +2729,7 @@ srcEl.addEventListener('input',()=>{
    comparing against it makes our own saves not read as external changes. */
 let lastSynced=ORIGINAL, lastTypeTime=0, syncing=false;
 async function syncTick(){
-  if(copySession||document.querySelector("#revision-review[open],#bundle-preview[open]") || syncing || !serverOK || !location.protocol.startsWith('http') || selectionSession?.pending()) return;
+  if(copySession||document.querySelector("#revision-review[open],#bundle-preview[open],#motion-editor[open]") || syncing || !serverOK || !location.protocol.startsWith('http') || selectionSession?.pending()) return;
   const cur=srcEl.value,curLayout=stateKey(),revision=designRevision;
   syncing=true;
   try{
@@ -2746,7 +2753,7 @@ async function syncTick(){
     const r=await studioFetch('/api/source'); if(!r.ok) return;
     const raw=await r.text(),project=DESIGN_MODE?JSON.parse(raw):null;
     const disk=DESIGN_MODE?project.source:raw,diskLayout=DESIGN_MODE?JSON.stringify(project.layout_state):curLayout;
-    if(copySession||document.querySelector("#revision-review[open],#bundle-preview[open]")||srcEl.value!==cur||stateKey()!==curLayout||designRevision!==revision) return; // Includes undo/redo back to the same source/state while this read was in flight.
+    if(copySession||document.querySelector("#revision-review[open],#bundle-preview[open],#motion-editor[open]")||srcEl.value!==cur||stateKey()!==curLayout||designRevision!==revision) return; // Includes undo/redo back to the same source/state while this read was in flight.
     if(disk!==lastSynced||(DESIGN_MODE&&diskLayout!==lastSyncedLayout)){
       if(DESIGN_MODE){layoutState=project.layout_state;savedLayout=lastSyncedLayout=diskLayout;undoStack=[];redoStack=[];refreshHistoryControls();}
       lastSynced=disk; ORIGINAL=disk; srcEl.value=disk; setDirty(false);
@@ -3008,7 +3015,7 @@ async function downloadCopy(){
 // baseline (so the dirty flag clears and "revert" reverts to it) and the local
 // draft is dropped. The server parse-guards, so a broken doc never clobbers.
 async function overwriteFile(){
-  if(copySession||document.querySelector("#revision-review[open],#bundle-preview[open]"))return;
+  if(copySession||document.querySelector("#revision-review[open],#bundle-preview[open],#motion-editor[open]"))return;
   if(selectionSession&&!await selectionSession.flush())return;
   if(!serverOK){ setStatus('err',L('offline'),L('t_offline_write')); return; }
   if(syncing||copySession) return;
