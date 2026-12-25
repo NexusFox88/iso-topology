@@ -281,3 +281,34 @@ through the image manifest and its 320/576/1600px review gate.
 
 For deployed page, indexing and subtitle acceptance, see
 [documentation delivery](documentation-delivery.md).
+
+### Motion downloads and playback
+
+Run these checks from the repository root in a fresh output directory. Browser tests need
+Playwright and its Chromium, Firefox and WebKit builds. The download check also uses Pillow.
+The MCP transport test uses the Python MCP SDK.
+
+```sh
+mkdir -p tmp/motion
+go build -o tmp/motion/isotopo ./cmd/isotopo
+go build -o tmp/motion/isotopo-mcp ./cmd/isotopo-mcp
+python3 tools/motion/pack.py --check
+python3 tools/motion/browsers.py tmp/motion/isotopo tmp/motion/frames
+python3 tools/motion/acceptance.py tmp/motion/isotopo tmp/motion/downloads
+python3 tools/motion/roundtrip.py tmp/motion/isotopo tmp/motion/isotopo-mcp tmp/motion/reopened
+python3 tools/motion/mcp_client.py tmp/motion/isotopo-mcp
+```
+
+Inspect the clearance fixture at 650, 1380 and 2210 ms. The packet passes behind
+the shield in the isometric view. The other tracks keep moving. At 2900 ms the short
+acknowledgement uses a diamond. Check the original icon, corners and arrowheads at
+320, 576 and 1600 px. The browser test measures motion against the submitted paths
+at 30 samples per second. It also records static and reduced-motion behavior.
+
+Use `python3 tools/motion/pack.py` to regenerate ZIPs. When the animated SVG or
+the video changes, run `python3 tools/motion/pack.py --videos` with resvg and
+FFmpeg installed. This generates the six captioned movies, verifies that each video
+export emitted the same animated SVG as the corresponding ZIP, and writes
+`tools/motion/video-sources.json`. Commit the matching assets and generated index.
+CI checks the recorded hashes without encoding video. Inspect the actual movies
+for caption timing, readability and motion before release.

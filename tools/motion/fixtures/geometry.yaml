@@ -1,0 +1,208 @@
+canvas:
+  background: '#F6F7F9'
+  padding: 56
+  aspectRatio: -1
+  iconMode: face
+nodes:
+  rail:
+    shape: composite
+    parts:
+    - id: client
+      label: Client
+      shape: rectangle
+      offset:
+        wx: 0
+        wy: 0
+        wz: 0
+      geom:
+        w: 180
+        d: 150
+        h: 40
+      style:
+        palette:
+          top: '#E2EBF5'
+          right: '#9BAEC6'
+          left: '#ADC2D7'
+        text:
+          size: 29
+          orient: face
+          color: '#102133'
+    - id: api
+      label: API
+      shape: rectangle
+      offset:
+        wx: 810
+        wy: 0
+        wz: 0
+      geom:
+        w: 180
+        d: 150
+        h: 40
+      style:
+        palette:
+          top: '#E2EBF5'
+          right: '#9BAEC6'
+          left: '#ADC2D7'
+        text:
+          size: 29
+          orient: face
+          color: '#102133'
+      icon: data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MCA1MiIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJpc28tdG9wb2xvZ3kiPjxwYXRoIGQ9Ik0yNSAyNiA0MiAzNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMEY3NjZFIiBzdHJva2Utd2lkdGg9IjUiLz48cGF0aCBkPSJNMyAxMiAyMSAyIDM5IDEyIDIxIDIyWiIgZmlsbD0iIzVFRUFENCIvPjxwYXRoIGQ9Ik0zIDEydjIwbDE4IDEwVjIyWiIgZmlsbD0iIzBGNzY2RSIvPjxwYXRoIGQ9Ik0yMSAyMnYyMGwxOC0xMFYxMloiIGZpbGw9IiMxMTVFNTkiLz48cGF0aCBkPSJNMzcgMzQgNDcgMjggNTcgMzQgNDcgNDBaIiBmaWxsPSIjNUVFQUQ0Ii8+PHBhdGggZD0iTTM3IDM0djEwbDEwIDZWNDBaIiBmaWxsPSIjMEY3NjZFIi8+PHBhdGggZD0iTTQ3IDQwdjEwbDEwLTZWMzRaIiBmaWxsPSIjMTE1RTU5Ii8+PC9zdmc+Cg==
+    - id: ack
+      label: Ack
+      shape: rectangle
+      offset:
+        wx: 1045
+        wy: 0
+        wz: 0
+      geom:
+        w: 180
+        d: 150
+        h: 40
+      style:
+        palette:
+          top: '#E2EBF5'
+          right: '#9BAEC6'
+          left: '#ADC2D7'
+        text:
+          size: 29
+          orient: face
+          color: '#102133'
+    - id: shield
+      label: Shield
+      shape: rectangle
+      offset:
+        wx: 485
+        wy: 125
+        wz: 0
+      geom:
+        w: 180
+        d: 150
+        h: 162
+      style:
+        palette:
+          top: '#202D39'
+          left: '#15212C'
+          right: '#0B1621'
+        text:
+          size: 29
+          orient: face
+          color: '#FFFFFF'
+    - id: sync
+      label: Sync
+      shape: rectangle
+      offset:
+        wx: 0
+        wy: 390
+        wz: 0
+      geom:
+        w: 180
+        d: 150
+        h: 40
+      style:
+        palette:
+          top: '#E2EBF5'
+          right: '#9BAEC6'
+          left: '#ADC2D7'
+        text:
+          size: 29
+          orient: face
+          color: '#102133'
+    - id: copy
+      label: Copy
+      shape: rectangle
+      offset:
+        wx: 810
+        wy: 390
+        wz: 0
+      geom:
+        w: 180
+        d: 150
+        h: 40
+      style:
+        palette:
+          top: '#E2EBF5'
+          right: '#9BAEC6'
+          left: '#ADC2D7'
+        text:
+          size: 29
+          orient: face
+          color: '#102133'
+    - id: audit
+      label: Audit
+      shape: rectangle
+      offset:
+        wx: 0
+        wy: 740
+        wz: 0
+      geom:
+        w: 180
+        d: 150
+        h: 40
+      style:
+        palette:
+          top: '#E2EBF5'
+          right: '#9BAEC6'
+          left: '#ADC2D7'
+        text:
+          size: 29
+          orient: face
+          color: '#102133'
+    - id: log
+      label: Log
+      shape: rectangle
+      offset:
+        wx: 810
+        wy: 740
+        wz: 0
+      geom:
+        w: 180
+        d: 150
+        h: 40
+      style:
+        palette:
+          top: '#E2EBF5'
+          right: '#9BAEC6'
+          left: '#ADC2D7'
+        text:
+          size: 29
+          orient: face
+          color: '#102133'
+    connectors:
+    - to: api.port-left
+      from: client.port-right
+      arrow: triangle
+      stroke:
+        color: '#425467'
+        width: 4
+      routing: straight
+    - to: ack.port-left
+      from: api.port-right
+      arrow: triangle
+      stroke:
+        color: '#425467'
+        width: 4
+      routing: straight
+    - to: copy.port-left
+      from: sync.port-right
+      arrow: triangle
+      stroke:
+        color: '#425467'
+        width: 4
+      routing: straight
+    - to: log.port-left
+      from: audit.port-right
+      arrow: triangle
+      stroke:
+        color: '#425467'
+        width: 4
+      routing: orthogonal
+      waypoints:
+      - wx: 420
+        wy: 815
+      - wx: 420
+        wy: 645
+      - wx: 555
+        wy: 645
+      - wx: 555
+        wy: 815

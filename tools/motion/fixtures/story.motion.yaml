@@ -1,0 +1,48 @@
+version: 1
+scenes:
+- id: clearance
+  title: Check the visible path
+  summary: Observe the gap behind the shield, the parallel route, the tight turn and
+    the short acknowledgement.
+  duration_ms: 4000
+  tracks:
+  - id: track-client
+    effect: cube
+    size: 28
+    start_ms: 200
+    color: '#106DBC'
+    steps:
+    - to: api.port-left
+      from: client.port-right
+      duration_ms: 2350
+      caption: Follow the request behind the shield.
+  - id: track-api
+    effect: cube
+    size: 32
+    start_ms: 2650
+    color: '#AC4304'
+    steps:
+    - to: ack.port-left
+      from: api.port-right
+      duration_ms: 550
+      caption: Watch the short acknowledgement.
+  - id: track-sync
+    effect: ring
+    size: 26
+    start_ms: 200
+    color: '#0A6E64'
+    steps:
+    - to: copy.port-left
+      from: sync.port-right
+      duration_ms: 2350
+      caption: Keep the parallel transfer visible.
+  - id: track-audit
+    effect: dot
+    size: 22
+    start_ms: 200
+    color: '#A54108'
+    steps:
+    - to: log.port-left
+      from: audit.port-right
+      duration_ms: 2350
+      caption: Follow the turn into the log.

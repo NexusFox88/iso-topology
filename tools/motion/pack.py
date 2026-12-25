@@ -11,6 +11,11 @@ from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 ROOT = Path(__file__).resolve().parents[2]
 ASSETS = ROOT / 'docs/assets'
 DEST = ASSETS / 'motion'
+VIDEO_INDEX = Path(__file__).with_name('video-sources.json')
+VIDEO_COVERS = {
+    'gcp': 4350, 'sql': 4400, 'aws': 2000,
+    'clickhouse': 3650, 'kubernetes': 5890, 'store': 2200,
+}
 DEMO = {
     'sql': ('field-notes/langchain-sql-agent', '3440,4400,5420'),
     'aws': ('field-notes/aws-ingress', '2000,3800,6000'),
@@ -62,7 +67,17 @@ def run(args):
     subprocess.run(args, check=True, stdout=subprocess.DEVNULL, cwd=ROOT)
 
 
-def build(check):
+def fingerprint(drawing, movie):
+    return {p.name: sha256(p.read_bytes()).hexdigest() for p in (drawing, movie)}
+
+
+def build(check, videos=False):
+    # Verify the exact standalone SVG emitted alongside the encoded video.
+    # Readers of --check never need ffmpeg, resvg or a particular codec build.
+    index = json.loads(VIDEO_INDEX.read_bytes()) if check else {}
+    if check and set(index) != set(VIDEO_COVERS):
+        raise ValueError('Video list changed. Regenerate with --videos.')
+
     with TemporaryDirectory() as temporary:
         root = Path(temporary)
         cli = root / 'isotopo'
@@ -89,10 +104,28 @@ def build(check):
             else:
                 DEST.mkdir(parents=True, exist_ok=True)
                 target.write_bytes(bundle.getvalue())
+            if name in VIDEO_COVERS:
+                drawing = folder / 'diagram.motion.svg'
+                movie = DEST / (name + '.mp4')
+                if videos:
+                    encoded = root / (name + '-encoded')
+                    run([*command(cli, root, name, encoded), '--video', 'mp4',
+                         '--cover', str(VIDEO_COVERS[name]), '--captions'])
+                    if drawing.read_bytes() != (encoded / drawing.name).read_bytes():
+                        raise ValueError(f'{name}: video and download have different timelines')
+                    movie.write_bytes((encoded / 'diagram.mp4').read_bytes())
+                    index[name] = fingerprint(drawing, movie)
+                elif check and fingerprint(drawing, movie) != index[name]:
+                    raise ValueError(f'{name}: video or source changed. Regenerate with --videos.')
             print('PASS', target.relative_to(ROOT))
+        if videos:
+            VIDEO_INDEX.write_text(json.dumps(index, sort_keys=True, indent=2) + '\n')
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--check', action='store_true')
-    build(parser.parse_args().check)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--check', action='store_true')
+    mode.add_argument('--videos', action='store_true', help='Rebuild the six captioned MP4s and their source index')
+    opts = parser.parse_args()
+    build(opts.check, opts.videos)

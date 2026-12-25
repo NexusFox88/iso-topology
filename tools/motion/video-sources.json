@@ -1,0 +1,26 @@
+{
+  "aws": {
+    "aws.mp4": "006060827ba0e6451c02dd8137f2d5d8cc1f54f6b3a64c861699e1b0cbf594d1",
+    "diagram.motion.svg": "fb2f9db1a3237a803f86fd44e8328c3e1c67dcafd0168b94b6043062fe5a7c27"
+  },
+  "clickhouse": {
+    "clickhouse.mp4": "c71977d913121935444206d0439a8467f35013a975b2f99c584f938349ba2a5c",
+    "diagram.motion.svg": "1fd8a2e5222102d2ff3bf13eda11be2699ee81cad924f03a82cca2c9c8ae43df"
+  },
+  "gcp": {
+    "diagram.motion.svg": "f9eb48069eee5b1b22597263c33c9bb37c52bca9724bc89bc6b9d1c78361b67b",
+    "gcp.mp4": "7d3556171f34243d4f8e58325c51cbd10a6177888ee035ac601db0cc43438550"
+  },
+  "kubernetes": {
+    "diagram.motion.svg": "52c30f4241aa52cf4e97d570fb669e028edb11e73a73bb61c187e2d20378f43f",
+    "kubernetes.mp4": "7b67f27bd301dd298b902a1018cd17ee52f4551eca03f2df49cf886652321e41"
+  },
+  "sql": {
+    "diagram.motion.svg": "e3bbec560e91652bce8dece5f90719425a2a20a7db564730e3abcf87efcc4443",
+    "sql.mp4": "3591572f1b77a283055bcbc42f20a729878f96df844e8d4d7b3f27d133b4c975"
+  },
+  "store": {
+    "diagram.motion.svg": "378fc475a7d4839aaad500cd4b0a2d812c6f594789e335bdf70f6b68b8f11150",
+    "store.mp4": "5a7cd11fe13ecd38278f4f48d797d3c0a4ed34695aedcb389eeb0480665eeb87"
+  }
+}

@@ -120,6 +120,8 @@ jobs:
           python3 -m playwright install chromium
           go build -o "$RUNNER_TEMP/isotopo" ./cmd/isotopo
           python3 tools/motion/receive.py "$RUNNER_TEMP/isotopo" tmp/incoming tmp/received
+      - name: Check animation geometry, occlusion and fallback in Chromium
+        run: python3 tools/motion/browsers.py "$RUNNER_TEMP/isotopo" tmp/received/playback --engines chromium
       - uses: actions/upload-artifact@v4
         if: always()
         with:

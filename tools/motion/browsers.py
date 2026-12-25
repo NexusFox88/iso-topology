@@ -18,7 +18,7 @@ CASES = {
 
 def track_packets(page, dest, timeline):
     """Use actual browser transforms and the underlying static line as independent references."""
-    if timeline['id'] != 'ingestion':
+    if timeline['id'] not in ('ingestion', 'clearance'):
         return
     samples = page.evaluate("""t => {
       const svg=document.documentElement, rows=[];
@@ -46,6 +46,27 @@ def track_packets(page, dest, timeline):
     worst = max(samples, key=lambda r:r["error"])
     print('30 fps motion check',dest.name,len(samples),'samples, max CSS px',worst['error'])
     assert worst['error'] <= 1, worst
+    if timeline['id'] == 'clearance':
+        effects = {e['track']: e['effect'] for e in timeline['events']}
+        assert effects['track-api'] == 'diamond' and timeline['fallbacks']
+        if timeline['projection'] == 'iso':
+            assert effects['track-client'] == 'cube'
+            # A packet can be on the right path yet paint through a foreground part.
+            # Hit-test the rendered shape at the packet centre before, during and
+            # after occlusion. The three sample times are inside the same step.
+            hits = page.evaluate("""() => {
+              const svg = document.documentElement;
+              const path = svg.querySelector('path[data-from="client"]');
+              const item = [...svg.querySelectorAll('animateMotion')].find(
+                  e => e.getAttribute('path') === path.getAttribute('d'));
+              return [650, 1380, 2210].map(ms => {
+                svg.setCurrentTime(ms / 1000);
+                const {e, f} = item.parentNode.getScreenCTM();
+                const top = document.elementFromPoint(e, f);
+                return top.closest('[data-part-id]')?.dataset.partId;
+              });
+            }""")
+            assert hits == [None, 'shield', None], hits
 
 
 def inspect(browser, folder, at, dest, full):
@@ -111,17 +132,26 @@ def main():
     parser.add_argument("--engines",nargs="+",default=["chromium","firefox","webkit"])
     opts=parser.parse_args()
     with TemporaryDirectory() as tmp, sync_playwright() as p:
+        fixture = Path(__file__).parent / 'fixtures'
+        design = Path(tmp)/'clearance'
+        subprocess.run([opts.cli, 'design', fixture/'geometry.yaml', design], check=True)
+        projects = {
+            name: (ROOT/f"docs/assets/field-notes/{diagram}.isotopo.json",
+                   ROOT/f"samples/motion/{name}.motion.yaml", at)
+            for name, (diagram, at) in CASES.items()
+        }
+        projects['clearance'] = (design/'project.isotopo.json', fixture/'story.motion.yaml',
+                                 [0, 650, 1380, 2210, 2900])
         for engine in opts.engines:
             browser=getattr(p,engine).launch()
             print(platform.platform(),engine,browser.version,flush=True)
-            for name,(diagram,at) in CASES.items():
+            for name,(project,score,at) in projects.items():
                 for projection in ("iso","top"):
                     key=projection+"-"+name
                     folder=Path(tmp)/key
                     if not folder.exists():
                         subprocess.run([opts.cli,"motion","export",
-                            ROOT/f"docs/assets/field-notes/{diagram}.isotopo.json",
-                            ROOT/f"samples/motion/{name}.motion.yaml",folder,"--projection",projection],
+                            project,score,folder,"--projection",projection],
                             stdout=subprocess.DEVNULL,check=True)
                         (folder/"pair.html").write_text('<img width="46%" src="diagram.motion.svg">'*2)
                     dest=opts.evidence/engine/key
