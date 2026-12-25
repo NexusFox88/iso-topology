@@ -1,10 +1,12 @@
 package main
 
 import (
+	"bytes"
 	"encoding/json"
 	"fmt"
 	"io"
 	"net/http"
+	"os"
 	"strings"
 
 	iso "github.com/NexusFox88/iso-topology"
@@ -25,7 +27,40 @@ type motionRequest struct {
 	Download bool              `json:"download"`
 }
 
-func studioMotion(w http.ResponseWriter, r *http.Request) {
+// JSON.stringify removes the indentation and trailing newline from a project.
+// Restore the served bytes for a score-only download, never for a preview.
+// Compare serialized tokens rather than decoded structs so we cannot bring
+// back dropped fields, round numbers, or replace an unsaved edit.
+func motionProjectBytes(path string, submitted []byte) []byte {
+	info, err := os.Stat(path)
+	if err != nil || !info.Mode().IsRegular() || info.Size() > studioSourceLimit {
+		return submitted
+	}
+	f, err := os.Open(path)
+	if err != nil {
+		return submitted
+	}
+	defer f.Close()
+	original, err := io.ReadAll(io.LimitReader(f, studioSourceLimit+1))
+	if err != nil || len(original) > studioSourceLimit {
+		return submitted
+	}
+	var compact, escaped bytes.Buffer
+	if json.Compact(&compact, original) != nil {
+		return submitted
+	}
+	if bytes.Equal(compact.Bytes(), submitted) {
+		return original
+	}
+	// Go's project writer also escapes HTML characters in source text.
+	json.HTMLEscape(&escaped, submitted)
+	if bytes.Equal(compact.Bytes(), escaped.Bytes()) {
+		return original
+	}
+	return submitted
+}
+
+func studioMotion(w http.ResponseWriter, r *http.Request, path string) {
 	w.Header().Set("Cache-Control", "no-store")
 	if strings.TrimSpace(strings.Split(r.Header.Get("Content-Type"), ";")[0]) != "application/json" {
 		http.Error(w, "expected application/json", 415)
@@ -120,7 +155,11 @@ func studioMotion(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 	}
-	out, err := playback.Prepare(r.Context(), req.Project, score, req.Options)
+	data := req.Project
+	if req.Download {
+		data = motionProjectBytes(path, data)
+	}
+	out, err := playback.Prepare(r.Context(), data, score, req.Options)
 	if err != nil {
 		http.Error(w, err.Error(), 422)
 		return

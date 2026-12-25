@@ -177,7 +177,7 @@ def main(cli, mcp):
             browser.close()
             archive = work / 'result.zip'
             verify(cli, mcp, work, archive)
-            assert json.loads((work / 'project.isotopo.json').read_bytes())['source'] == json.loads(raw)['source']
+            assert (work / 'project.isotopo.json').read_bytes() == raw
             assert src.read_bytes() == raw
             if OUT:
                 (Path(OUT) / 'motion.zip').write_bytes(archive.read_bytes())

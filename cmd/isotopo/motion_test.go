@@ -65,3 +65,38 @@ func TestMotionChangesCLI(t *testing.T) {
 		t.Fatal("no change should not create a replay")
 	}
 }
+
+func TestMotionProjectBytes(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "shop.isotopo.json")
+	submitted := []byte(`{"source":"A & B","layout_state":{"x":42}}`)
+	if !bytes.Equal(motionProjectBytes(path, submitted), submitted) {
+		t.Fatal("a missing file must not invalidate the submitted project")
+	}
+	for _, tc := range []struct {
+		name    string
+		saved   string
+		matches bool
+	}{
+		{"whitespace", `{ "source": "A & B", "layout_state": { "x": 42 } }`, true},
+		{"escaped", `{ "source": "A \u0026 B", "layout_state": { "x": 42 } }`, true},
+		{"source", `{"source":"A & C","layout_state":{"x":42}}`, false},
+		{"layout", `{"source":"A & B","layout_state":{"x":43}}`, false},
+		{"precision", `{"source":"A & B","layout_state":{"x":42.0000000000000001}}`, false},
+		{"extra field", `{"source":"A & B","layout_state":{"x":42},"extra":1}`, false},
+		{"partial replacement", `{"source":`, false},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			saved := []byte(tc.saved + "\r\n")
+			if err := os.WriteFile(path, saved, 0600); err != nil {
+				t.Fatal(err)
+			}
+			want := submitted
+			if tc.matches {
+				want = saved
+			}
+			if got := motionProjectBytes(path, submitted); !bytes.Equal(got, want) {
+				t.Fatalf("downloaded %q, want %q", got, want)
+			}
+		})
+	}
+}

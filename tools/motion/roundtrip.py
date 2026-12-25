@@ -108,6 +108,9 @@ def replay(opts, browser, name, track, index, hold, ms):
     project=folder/'studio/project.isotopo.json'
     score=folder/'studio/story.motion.yaml'
     assert score.read_bytes()==proposal.read_bytes()
+    assert project.read_bytes() == old_bytes, 'a score edit must not reserialize the project'
+    original_hash = json.loads((folder / 'manifest.json').read_bytes())['project_sha256']
+    assert json.loads((folder / 'studio/manifest.json').read_bytes())['project_sha256'] == original_hash
     rendered=folder/'cli'
     out = json.loads(subprocess.check_output([opts.cli,'motion','export',project,score,rendered,'--json']))
     assert out['timeline']==update['report']['timeline']
