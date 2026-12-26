@@ -1,0 +1,14 @@
+{
+  "name": "network-field-guide-vitepress",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vitepress build ."
+  },
+  "dependencies": {
+    "@nexusfox88/iso-topology-sdk": "file:../../sdk",
+    "vue": "3.5.48",
+    "vitepress": "1.6.4",
+    "markdown-it": "14.4.0"
+  }
+}

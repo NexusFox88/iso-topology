@@ -18,12 +18,32 @@
     "./worker": "./worker.js",
     "./viewer": "./viewer.js",
     "./protocol.schema.json": "./protocol.schema.json",
-    "./assets": "./assets.js"
+    "./assets": "./assets.js",
+    "./react": "./react.js",
+    "./vue": "./vue.js",
+    "./markdown": "./markdown.js",
+    "./vite": "./vite.js"
   },
   "files": [
     "*.js",
     "protocol.schema.json",
     "*.d.ts",
     "LICENSE"
-  ]
+  ],
+  "peerDependencies": {
+    "react": ">=18 <20",
+    "vue": "^3.4.0",
+    "markdown-it": "^14.4.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "vue": {
+      "optional": true
+    },
+    "markdown-it": {
+      "optional": true
+    }
+  }
 }

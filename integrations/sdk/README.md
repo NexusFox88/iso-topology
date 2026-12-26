@@ -58,3 +58,17 @@ The browser engine supports rendering and editing. The native engine additionall
 Add `defer` to the HTML element to keep the static image and postpone both project and engine requests until the reader selects **Explore diagram**. Keep a download link outside the element. A failed startup returns to the static image. **Retry** starts a new worker. Native and browser clients accept an AbortSignal. Dispose of each engine when its host closes.
 
 A request to `isotopo bridge` uses the bundled [protocol schema](protocol.schema.json). Check the process exit code and the response. A failed edit never returns a candidate. Use `expectedSource` to reject a stale draft and compare against the current host document again when saving.
+
+## Markdown and UI components
+
+Install the optional peer for the host you use. The React viewer uses React 18 or 19. The Vue viewer uses Vue 3.4 or later. Both start with a static poster. Pass `projection` and `onProjectionChange` in React or bind `v-model:projection` in Vue to control the view. Both emit the selected node ID. The viewer loads the local runtime only after **Explore diagram** by default.
+
+For Markdown, use `markdown-it` 14.4 with `createCompiler` from `@nexusfox88/iso-topology-sdk/markdown`. Supply the documentation root and a native engine. Call `compile('page.md', text)` with a root-relative path to an existing page. Write the returned asset map to your configured asset directory. Use `fingerprint` to identify the exact renderer and bundled fonts if you reuse cache entries across builds.
+
+~~~md
+```isotopo
+{"src":"network.isotopo.json","projection":"top","alt":"Build 02 connects to Access B"}
+```
+~~~
+
+The source is relative to the Markdown page. A fence can also contain inline YAML. To reference a local logo from a project, use `icon: "asset:team"` and include `"icons":{"team":"icons/team.svg"}` in the reference descriptor. Logo paths are relative to the referenced project. The compiler resolves files within the documentation root, hashes the content and never changes the original project. Strict mode stops on errors. With `strict:false` the original fence stays in the page and the result lists the failing file and line.

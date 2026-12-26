@@ -43,7 +43,11 @@ export function defineIsoDiagram(tag = 'iso-diagram') {
       this.selected = ''
       this.el('select').onchange = (e) => this.select(e.target.value, true)
       for (const btn of shadow.querySelectorAll('[data-view]'))
-        btn.onclick = () => this.setAttribute('projection', btn.dataset.view)
+        btn.onclick = () => {
+          const view = btn.dataset.view
+          const event = new CustomEvent('projectionrequest', { detail: { view }, cancelable: true })
+          if (this.dispatchEvent(event)) this.setAttribute('projection', view)
+        }
       for (const btn of shadow.querySelectorAll('[data-z]'))
         btn.onclick = () => this.zoom(+btn.dataset.z)
       this.el('footer button').onclick = () => {
@@ -125,6 +129,7 @@ export function defineIsoDiagram(tag = 'iso-diagram') {
       return this.local
     }
     transform() {
+      this.el('svg rect')?.style.setProperty('stroke-width', String(1.5 / this.scale))
       this.el('section').style.transform =
         'translate(' + this.x + 'px,' + this.y + 'px) scale(' + this.scale + ')'
     }
@@ -160,27 +165,32 @@ export function defineIsoDiagram(tag = 'iso-diagram') {
           border.setAttribute(key, value)
         this.el('svg').append(border)
       }
+      const edges = (this.result.connections ?? []).filter(
+        (e) => e.from === node?.id || e.to === node?.id,
+      )
       if (focus && selected.length) {
         this.zoom(0)
-        const bounds = selected.map((p) => p.getBoundingClientRect())
+        // Frame the selected device with its peers so a reader can follow a cable.
+        const peers = new Set([this.selected, ...edges.flatMap((e) => [e.from, e.to])])
+        const bounds = shapes
+          .filter((p) => peers.has(p.dataset.id))
+          .map((p) => p.getBoundingClientRect())
         const a = this.el('main').getBoundingClientRect()
         const x1 = Math.min(...bounds.map((b) => b.left)),
           x2 = Math.max(...bounds.map((b) => b.right))
         const y1 = Math.min(...bounds.map((b) => b.top)),
           y2 = Math.max(...bounds.map((b) => b.bottom))
         this.scale = Math.min(
-          5,
-          (0.58 * a.width) / (x2 - x1 || 1),
-          (0.58 * a.height) / (y2 - y1 || 1),
+          2.5,
+          (0.82 * a.width) / (x2 - x1 || 1),
+          (0.82 * a.height) / (y2 - y1 || 1),
         )
+        this.scale = Math.max(1, this.scale)
         this.x = (a.left + a.width / 2 - (x1 + x2) / 2) * this.scale
         this.y = (a.top + a.height / 2 - (y1 + y2) / 2) * this.scale
         this.transform()
       }
       const label = (id) => this.result.labels?.[id] ?? id
-      const edges = (this.result.connections ?? []).filter(
-        (e) => e.from === node?.id || e.to === node?.id,
-      )
       const links = edges.map(
         (e) => label(e.from) + ' → ' + label(e.to) + (e.label ? ' (' + e.label + ')' : ''),
       )
