@@ -1,29 +1,46 @@
 import { createWorkerEngine } from './worker.js'
 
 const namespace = 'http://www.w3.org/2000/svg'
+function icon(d) {
+  return '<svg class="symbol" aria-hidden="true" viewBox="0 0 24 24"><path d="' + d + '"/></svg>'
+}
 const controls = `<style>
-:host{display:block;color:var(--iso-text,#253346);background:var(--iso-surface,#fff);font:14px/1.5 system-ui,sans-serif;contain:content}
+:host{display:block;color:var(--iso-text,#253346);background:var(--iso-surface,#fff);font:var(--iso-font, 14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif);contain:content;container-type:inline-size}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-header,footer{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:9px 12px}
-header{border-bottom:1px solid #8493a344}
-:host([compact]) header{display:none}
-button,select{border:0;color:inherit;background:transparent;font:inherit;padding:6px 9px;border-radius:2px;cursor:pointer}
-select{max-width:140px;min-width:0;border:1px solid #8493a366}option{color:CanvasText;background:Canvas}
-button:hover{background:#819ab428}button[aria-pressed=true]{background:var(--iso-selected,#253346);color:var(--iso-surface,#fff)}
-:focus-visible{outline:2px solid #397ee5;outline-offset:2px}
-.zoom{display:flex;gap:3px;align-items:center;margin-left:auto}.zoom button{min-width:32px}
+header,footer,.zoom,button,.views{display:flex;align-items:center}
+header,footer{padding:9px 12px;gap:10px;flex-wrap:wrap}
+header{background:var(--iso-surface,transparent)}
+:host([compact]) header,:host([compact]) footer:has(button[hidden]){display:none}
+button,select{font:inherit;font-size:13px;color:inherit;background:none;border:0;cursor:pointer;min-height:34px;border-radius:0}
+button{gap:6px;justify-content:center;padding:4px 9px;white-space:nowrap;font-weight:500}
+.symbol{height:17px;width:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round;position:static}
+button:hover,select:hover{background:#8394a423}
+button[aria-pressed=true]{background:var(--iso-active, #879cbf26);font-weight:650}
+.views{gap:2px}
+select{min-width:0;max-width:165px;padding:0 6px;text-overflow:ellipsis}
+option{color:CanvasText;background:Canvas}
+:focus-visible{outline:2px solid var(--iso-focus,#2a81de);outline-offset:-2px}
+.zoom{gap:1px;margin-left:auto}.zoom button{min-width:34px;padding:4px}
+@container(max-width:540px){header{gap:4px;padding:6px}select{order:3;max-width:none;flex:1 0 100%}button{padding:4px 6px}}
+@container(max-width:330px){.views .symbol{display:none}.zoom button{min-width:30px}}
 main{height:var(--iso-height,clamp(310px,52vw,610px));overflow:hidden;touch-action:none;position:relative;background:var(--iso-paper,#f4f5f2);cursor:grab}
-main:active{cursor:grabbing}section,svg,img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+main:active{cursor:grabbing}section,section svg,img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+:host([wires]) footer{display:none}.wire-hit{fill:none;stroke:transparent;stroke-linecap:round;stroke-width:16px;vector-effect:non-scaling-stroke;pointer-events:stroke;cursor:pointer}
+.wire-hit:hover,.wire-hit.active{stroke:#1068c626;stroke-width:11px}
+.wire-hit.active{stroke:#155fa931}@media(pointer:coarse){.wire-hit{stroke-width:24px}}
+polygon:hover{fill:#0b78cd17}
 polygon{fill:transparent;pointer-events:all;cursor:pointer}
-svg rect{fill:none;stroke:var(--iso-focus,#075dab);vector-effect:non-scaling-stroke;stroke-width:1.5;pointer-events:none}
-footer{border-top:1px solid #8493a344;justify-content:space-between;overflow-wrap:anywhere;font-size:13px}
+svg rect{fill:#216aa609;stroke:var(--iso-focus,#075dab);vector-effect:non-scaling-stroke;stroke-width:1.5;pointer-events:none}
+footer{justify-content:space-between;overflow-wrap:anywhere;font-size:13px}
 ::slotted(img){max-width:100%;height:auto}
-@media(prefers-color-scheme:dark){:host{color:var(--iso-text,#dce3eb);background:var(--iso-surface,#191c21)}button[aria-pressed=true]{color:#142132;background:var(--iso-selected,#c2d3ea)}}
+@media(prefers-color-scheme:dark){:host{color:var(--iso-text,#dce3eb);background:var(--iso-surface,#191c21)}button[aria-pressed=true]{background:var(--iso-active,#98b1d525)}}
 </style><header>
-<button data-view="iso">Isometric</button><button data-view="top">Plan</button>
-<select aria-label="Inspect node"><option value="">Inspect node</option></select>
-<div class="zoom"><button data-z="-1" aria-label="Zoom out">−</button><button data-z="0">Fit</button><button data-z="1" aria-label="Zoom in">+</button></div>
+<div class="views" role="group" aria-label="Diagram view">
+<button data-view="iso" title="Show depth and layers">${icon('M12 2 22 7.5V17L12 22 2 17V7.5Z M2 7.5 12 13 22 7.5 M12 13V22')}Isometric</button>
+<button data-view="top" title="Trace connections from above">${icon('M3 3H10V10H3Z M14 14H21V21H14Z M6.5 10V17.5H14 M10 6.5H17.5V14')}Plan</button></div>
+<select aria-label="Inspect node"><option value="">Find a device</option></select>
+<div class="zoom"><button data-z="-1" title="Zoom out (−)" aria-label="Zoom out">${icon('M5 12H19')}</button><button data-z="0" title="Fit entire diagram (0)" aria-label="Fit">${icon('M3 9V3H9 M15 3H21V9 M21 15V21H15 M9 21H3V15 M8 9H16V15H8Z')}</button><button data-z="1" title="Zoom in (+)" aria-label="Zoom in">${icon('M5 12H19 M12 5V19')}</button></div>
 </header><slot></slot>
 <main tabindex="0" aria-label="Diagram. Use arrow keys to pan, plus or minus to zoom, zero to fit." hidden>
 <section><img alt=""><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg></section>
@@ -83,6 +100,7 @@ export function defineIsoDiagram(tag = 'iso-diagram') {
           left: this.x,
           top: this.y,
           node: e.target.dataset.id,
+          wire: e.target.dataset.wire,
         }
       }
       area.onpointermove = (e) => {
@@ -90,10 +108,10 @@ export function defineIsoDiagram(tag = 'iso-diagram') {
         if (!d || d.id !== e.pointerId) return
         if (Math.hypot(e.clientX - d.x, e.clientY - d.y) > 4) d.moved = true
         if (d.moved && d.node && this.hasAttribute('movable')) {
-          const polygon = [...this.el('svg').querySelectorAll('polygon')].filter(
+          const polygon = [...this.el('section svg').querySelectorAll('polygon')].filter(
             (p) => p.dataset.id === d.node,
           )
-          const inverse = this.el('svg').getScreenCTM()?.inverse()
+          const inverse = this.el('section svg').getScreenCTM()?.inverse()
           if (!inverse) return
           const a = new DOMPoint(d.x, d.y).matrixTransform(inverse)
           const b = new DOMPoint(e.clientX, e.clientY).matrixTransform(inverse)
@@ -124,7 +142,12 @@ export function defineIsoDiagram(tag = 'iso-diagram') {
           this.dispatchEvent(
             new CustomEvent('nodemove', { detail: { id: d.node, dwx: d.move[0], dwy: d.move[1] } }),
           )
-        } else if (!d.moved) this.select(d.node ?? '')
+        } else if (!d.moved && d.wire !== undefined) {
+          this.dispatchEvent(new CustomEvent('wireselect', { detail: { index: Number(d.wire) } }))
+        } else if (!d.moved) {
+          this.select(d.node ?? '')
+          if (!d.node) this.dispatchEvent(new CustomEvent('clearitem'))
+        }
         this.drag = null
       }
       area.onlostpointercapture = area.onpointercancel = () => {
@@ -171,7 +194,7 @@ export function defineIsoDiagram(tag = 'iso-diagram') {
       this.transform(false)
     }
     transform(notify = true) {
-      this.el('svg rect')?.style.setProperty('stroke-width', String(1.5 / this.scale))
+      this.el('section svg rect')?.style.setProperty('stroke-width', String(1.5 / this.scale))
       this.el('section').style.transform =
         'translate(' + this.x + 'px,' + this.y + 'px) scale(' + this.scale + ')'
       if (notify && this.hasAttribute('compact'))
@@ -191,7 +214,7 @@ export function defineIsoDiagram(tag = 'iso-diagram') {
       this.selected = node?.id ?? ''
       this.el('select').value = this.selected
       const shapes = [...this.shadowRoot.querySelectorAll('polygon')]
-      this.el('svg rect')?.remove()
+      this.el('section svg rect')?.remove()
       const selected = shapes.filter((p) => p.dataset.id === this.selected)
       if (selected.length) {
         const boxes = selected.map((shape) => shape.getBBox())
@@ -207,7 +230,7 @@ export function defineIsoDiagram(tag = 'iso-diagram') {
           height: bottom - top + 24,
         }))
           border.setAttribute(key, value)
-        this.el('svg').append(border)
+        this.el('section svg').append(border)
       }
       const edges = (this.result.connections ?? []).filter(
         (e) => e.from === node?.id || e.to === node?.id,
@@ -250,15 +273,30 @@ export function defineIsoDiagram(tag = 'iso-diagram') {
       this.el('footer button').hidden = true
       for (const b of this.shadowRoot.querySelectorAll('[data-view]'))
         b.setAttribute('aria-pressed', b.dataset.view === view)
-      const svg = this.el('svg')
+      const svg = this.el('section svg')
       // No diagram markup is injected. Only the numeric, renderer-owned
-      // polygons become pointer targets, even for overlapping 2.5D slabs.
+      // polygons and paths become pointer targets, even for overlapping 2.5D slabs.
       const head = result.svg.slice(0, result.svg.indexOf('>') + 1)
       const attr = (name) => head.match(new RegExp(' ' + name + '="([^"]+)"'))?.[1]
       const tx = Number(attr('data-scene-tx') ?? 0),
         ty = Number(attr('data-scene-ty') ?? 0)
       svg.setAttribute('viewBox', attr('viewBox'))
       svg.replaceChildren()
+      // Hit test the actual routed centerline behind device faces. Only copy
+      // path coordinates, never source markup or arbitrary SVG attributes.
+      if (this.hasAttribute('wires')) {
+        for (const [tag, index] of result.svg.matchAll(
+          /<path [^>]*data-connector="(\d+)"[^>]*>/g,
+        )) {
+          const d = tag.match(/ d="([^"]+)"/)?.[1]
+          if (!d || !/^[MmLlCcSsQqTtAaVvHhZzEe0-9., +\-]+$/.test(d)) continue
+          const hit = document.createElementNS(namespace, 'path')
+          hit.setAttribute('d', d)
+          hit.setAttribute('class', 'wire-hit')
+          hit.dataset.wire = index
+          svg.append(hit)
+        }
+      }
       for (const part of result.model ?? [])
         for (const points of part.selectionRegions ?? []) {
           const shape = document.createElementNS(namespace, 'polygon')
@@ -276,13 +314,13 @@ export function defineIsoDiagram(tag = 'iso-diagram') {
       this.el('slot').hidden = true
       this.el('main').hidden = false
       this.el('select').replaceChildren(
-        new Option('Inspect node', ''),
+        new Option('Find a device', ''),
         ...result.nodes.map(
           (id) => new Option(result.labels?.[id] ? result.labels[id] + ' · ' + id : id, id),
         ),
       )
       this.zoom(0)
-      this.select(this.selected, !!this.selected)
+      this.select(this.selected, !!this.selected && !this.hasAttribute('wires'))
       this.dispatchEvent(new CustomEvent('rendered', { detail: { view, nodes: result.nodes } }))
     }
     idle(message, button = 'Retry') {
@@ -305,7 +343,7 @@ export function defineIsoDiagram(tag = 'iso-diagram') {
         this.input = null
         this.result = undefined
         this.release()
-        this.el('select').replaceChildren(new Option('Inspect node', ''))
+        this.el('select').replaceChildren(new Option('Find a device', ''))
         this.el('main').hidden = true
         this.el('slot').hidden = false
         this.selected = ''

@@ -12,6 +12,9 @@ These integrations are previews built from this checkout. Use an artifact for yo
 | Simulate a private attachment preview | [Slack and Discord sandbox](chat/) | Local PNG only. No live bot or messages. |
 | Inspect a local file | [Chrome extension](chrome/) | Read-only. Opens one file in its own tab. |
 | Trace a cable in a browser | [Standalone kit](distribution/README.md) | Read-only. Download the original project. |
+| Check a project in a virtual workspace | [VS Code for the Web](vscode-web/) | Read-only preview of the text buffer. |
+| Track device health | [Grafana panel](grafana/) | Query data stays on the dashboard. |
+| Inspect the office in 3D | [glTF scene](export/#check-the-office-layout-in-3d) | One-way geometry export. |
 | Edit in a split view | [VS Code desktop](vscode/) | Apply to the text buffer. Save and undo in VS Code. |
 | Embed a diagram in notes | [Obsidian desktop](obsidian/) | Edit an inline block or open the linked project. |
 | Embed a viewer or editor | [HTML, Node, React, Vue](sdk/) | The host owns the commit and can reject it. |

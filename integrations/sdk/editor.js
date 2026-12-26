@@ -4,39 +4,67 @@ import { createWorkerEngine } from './worker.js'
 import { DiagramError } from './index.js'
 
 const ui = `<style>
-:host{display:block;container-type:inline-size;font:14px/1.45 system-ui,sans-serif;color:var(--iso-text,#222b33);background:var(--iso-surface,#fff);--rule:#86929a52;--accent:var(--iso-selected,#163d5b)}
+:host{display:block;container-type:inline-size;font:var(--iso-font,14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif);color:var(--iso-text,#1d2b35);background:var(--iso-surface,#fff);--rule:#86929a52;--accent:var(--iso-selected,#163d5b);--on:var(--iso-on-selected,#fff)}
 *{box-sizing:border-box} [hidden]{display:none!important}
-nav,aside,form,fieldset{display:flex;gap:12px}nav{align-items:center;flex-wrap:wrap;border-bottom:1px solid var(--rule);padding:10px 14px;gap:5px}
-strong{margin-right:auto;overflow-wrap:anywhere}aside,form,fieldset{flex-direction:column;min-width:0}
-main{display:grid;grid-template-columns:minmax(0,1fr) 285px}aside{padding:16px 18px;border-left:1px solid var(--rule)}
-button,input,select{font:inherit;color:inherit;background:transparent;border:1px solid var(--rule);padding:7px 10px;min-height:36px}
-input,select{display:block;width:100%;margin-top:4px} option{color:CanvasText;background:Canvas}
-button{cursor:pointer;font-weight:520}button:hover{background:#819ab427}
-:focus-visible{outline:2px solid #397ee5;outline-offset:2px}button:disabled{opacity:.45;cursor:default}
-button[data-action=save],button[type=submit]{color:var(--iso-surface,#fff);background:var(--accent);border-color:transparent}
-label{font-size:13px} label input,label select{font-size:14px}fieldset{border:0;padding:0;margin:0}
-p{font-size:13px;margin:0;overflow-wrap:anywhere}output{font-size:13px;margin-left:6px;margin-right:12px}
-small{opacity:.8;font-weight:400} .pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+nav,.actions,.picker{display:flex;align-items:center;gap:6px}
+nav.quiet button{display:none}nav.quiet output{opacity:.76}nav{min-height:54px;flex-wrap:wrap;padding:9px 14px;border-bottom:1px solid var(--rule)}
+strong{margin-right:auto;overflow-wrap:anywhere;font-weight:600}
+button,input,select{font:inherit;color:inherit;background:transparent;border:1px solid var(--rule);padding:6px 9px;min-width:0;min-height:35px;border-radius:0}
+input,select{display:block;width:100%;margin-top:5px;background:#8596ab0b}option,optgroup{color:CanvasText;background:Canvas}
+button{cursor:pointer;font-size:13px;font-weight:530;border-color:transparent}button:hover:enabled{background:#819ab427}
+button:disabled{opacity:.48;cursor:default}
+:focus-visible{outline:2px solid var(--iso-focus,#397ee5);outline-offset:1px}
+button[type=submit],button[data-action=save]:enabled{background:var(--accent);color:var(--on);font-weight:600;padding-inline:16px}
+button[type=submit]:enabled:hover,button[data-action=save]:enabled:hover{background:var(--accent);filter:brightness(1.12)}
+output{font-size:13px;margin-right:10px}
 [role=alert]:not(:empty){padding:10px 16px;background:#d780241c;overflow-wrap:anywhere}
-@media(prefers-color-scheme:dark){:host{color:var(--iso-text,#dce3eb);background:var(--iso-surface,#191c21);--accent:var(--iso-selected,#c2d3ea)}button[data-action=save],button[type=submit]{color:var(--iso-surface,#141d24)}}
-@container(max-width:760px){main{display:block}aside{border-left:0;border-top:1px solid var(--rule)}strong{width:100%}nav{padding:8px}output{margin:0 4px}button{padding:6px 8px}}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(255px,25%);align-items:start}
+aside{min-width:0;padding:15px;border-left:1px solid var(--rule);align-self:stretch}
+main.idle{display:block}
+main.idle aside{display:flex;align-items:center;flex-wrap:wrap;border-left:0;gap:4px 16px;padding:12px}
+main.idle form{width:min(100%,260px)}main.idle .advice{flex:1 1 220px}
+fieldset{margin:0;padding:0;border:0;min-width:0}
+label,summary{font-size:13px;font-weight:510}
+label{display:block}label input,label select{font-size:14px;font-weight:400}
+.picker select{margin:0;font-weight:560;text-overflow:ellipsis}
+.picker button{min-width:34px;font-size:19px;line-height:1}
+.fields,.ports{display:grid;gap:12px;margin-top:14px}
+.ports{margin:0}
+details{font-size:13px}summary{cursor:pointer;padding:6px 0}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 10px}
+.actions{flex-wrap:wrap}.actions:has(button:only-child){justify-content:flex-end}
+p{font-size:13px;margin:10px 0 0;overflow-wrap:anywhere}
+.advice{opacity:.85}.checks:empty{display:none}main.idle p{margin:0}
+@media(prefers-color-scheme:dark){:host{color:var(--iso-text,#dce3eb);background:var(--iso-surface,#191c21);--accent:var(--iso-selected,#c2d3ea);--on:var(--iso-on-selected,#141d24)}}
+@container(max-width:780px){
+ main{display:block}aside{border:0;padding:8px 12px 14px}
+ .fields,.ports{gap:9px}.fields{margin-top:10px}.ports{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .picker select{flex:1}
+ main:not(.idle) iso-diagram{--iso-height:clamp(180px,min(46vh,56cqw,100vh - 410px),420px)}
+ main.idle iso-diagram{--iso-height:min(64vh,59cqw)}
+ nav{padding:6px 10px;gap:3px}output{margin:0 5px}button{padding:5px 7px}
+}
+@container(max-width:490px){strong{width:100%}main.idle form{width:100%}main.idle aside{gap:8px}.ports{grid-template-columns:1fr}main:not(.idle) iso-diagram,main.idle iso-diagram{--iso-height:clamp(205px,66cqw,300px)}}
 </style>
 <nav aria-label="Edit diagram"><strong></strong><output aria-live="polite"></output>
 <button data-action="undo">Undo</button><button data-action="redo">Redo</button>
 <button data-action="discard">Discard</button><button data-action="save">Save</button></nav>
 <div role="alert"></div>
-<main><iso-diagram controlled></iso-diagram>
+<main class="idle"><iso-diagram controlled wires></iso-diagram>
 <aside><form><fieldset disabled>
-<label>Inspect or edit<select name="item"></select></label>
+<div class="picker"><select aria-label="Device or connection" name="item"></select>
+<button class="clear" type="button" aria-label="Clear selection" title="Clear selection" hidden>×</button></div>
+<div class="fields" hidden>
 <div class="ports"><label>From<select name="from"></select></label>
 <label>To<select name="to"></select></label></div>
 <label>Label<input name="label" autocomplete="off"></label>
-<div class="movement"><div class="pair">
+<details class="movement"><summary>Position &amp; snapping</summary><div class="pair">
 <label>Move X<input type="number" step="any" name="dx" value="0" required></label>
 <label>Move Y<input type="number" step="any" name="dy" value="0" required></label></div>
-<label>Snap to grid<select name="snap"><option value="0">Off</option><option>5</option><option selected>10</option><option>20</option></select></label></div>
-<button type="submit">Apply to draft</button><button type="button" class="reset" hidden>Reset fields</button></fieldset></form>
-<p class="advice">Drag a node or enter a distance. Save writes the draft to your host.</p>
+<label>Snap to grid<select name="snap"><option value="0">Off</option><option>5</option><option selected>10</option><option>20</option></select></label></details>
+<div class="actions"><button type="submit">Preview change</button><button type="button" class="reset" hidden>Cancel</button></div>
+</div></fieldset></form>
+<p class="advice"></p>
 <p class="checks" aria-live="polite"></p>
 </aside></main>`
 
@@ -44,11 +72,24 @@ function endpoints(result, current) {
   const options = new Map()
   for (const node of result.model) {
     const base = /[."]/.test(node.id) ? JSON.stringify(node.id) : node.id
-    const name = result.labels?.[node.id] || node.id
+    const label = result.labels?.[node.id] || node.id
+    const name = result.model.some(
+      (other) => other.id !== node.id && (result.labels?.[other.id] || other.id) === label,
+    )
+      ? label + ' · ' + node.id
+      : label
     options.set(base, name + ' · Auto')
     for (const p of [...(node.ports ?? []), ...(node.anchors ?? [])]) {
       if (!p.name) continue
-      options.set(base + '.' + p.name, name + ' · ' + p.name)
+      options.set(
+        base + '.' + p.name,
+        name +
+          ' · ' +
+          p.name.replace(
+            /^port-(left|right|back|front|top|bottom)$/,
+            (_, side) => side[0].toUpperCase() + side.slice(1) + ' port',
+          ),
+      )
     }
   }
   if (!options.has(current)) options.set(current, current)
@@ -74,18 +115,43 @@ export function defineIsoEditor(tag = 'iso-editor') {
         if (this.busy || this.pending || !this.session || !id) return
         this.field('item').value = 'node:' + id
         this.inspect()
+        this.controls()
       })
+      const choose = (value) => {
+        if (this.busy || this.pending || !this.session) return
+        this.field('item').value = value
+        this.inspect()
+        this.controls()
+      }
+      this.viewer.addEventListener('wireselect', ({ detail }) => choose('edge:' + detail.index))
+      this.viewer.addEventListener('clearitem', () => choose(''))
+      this.el('.clear').onclick = () => {
+        choose('')
+        this.field('item').focus()
+      }
       this.viewer.addEventListener('nodemove', ({ detail }) => {
         if (!this.busy && this.canEdit) {
           this.field('item').value = 'node:' + detail.id
           this.apply([this.move(detail.id, detail.dwx, detail.dwy)])
         }
       })
-      this.field('item').onchange = () => this.inspect(true)
+      this.field('item').onchange = () => {
+        this.inspect(this.viewer.scale > 1)
+        this.controls()
+      }
       this.viewer.el('select').hidden = true
       this.el('.reset').onclick = () => {
         this.inspect()
         this.controls()
+      }
+      this.el('form').onkeydown = (event) => {
+        if (event.key !== 'Escape' || this.busy || !this.field('item').value) return
+        event.preventDefault()
+        event.stopPropagation()
+        if (this.pending) {
+          this.inspect()
+          this.controls()
+        } else this.el('.clear').click()
       }
       this.el('form').oninput = ({ target }) => {
         if (!this.canEdit || ['item', 'snap'].includes(target.name)) return
@@ -94,7 +160,7 @@ export function defineIsoEditor(tag = 'iso-editor') {
       }
       this.el('form').onsubmit = (e) => {
         e.preventDefault()
-        if (!this.canEdit || this.busy) return
+        if (!this.canEdit || this.busy || !this.field('item').value) return
         const ops = [],
           fields = {}
         const edge = this.edge()
@@ -192,6 +258,14 @@ export function defineIsoEditor(tag = 'iso-editor') {
         'button,select:not([name=item]),input',
       ))
         input.disabled = !this.canEdit
+      this.el('nav').classList.toggle(
+        'quiet',
+        !s.dirty && !s.canUndo && !s.canRedo && !s.document.readOnly,
+      )
+      this.el('.actions').hidden = !this.pending
+      this.el('.clear').disabled = !!this.pending
+      this.el('button[type=submit]').disabled = !this.pending || !this.canEdit
+      this.el('.advice').textContent = this.advice(s)
       this.viewer.inert = !!(this.pending || this.busy)
       this.field('item').disabled = !!this.pending
       this.el('.reset').hidden = !this.pending
@@ -207,6 +281,21 @@ export function defineIsoEditor(tag = 'iso-editor') {
           (action === 'save' && (!s.dirty || !this.canEdit || !this.hasCommit))
       }
     }
+    advice(s) {
+      if (s.document.readOnly) return 'Read only. Select a device or line to inspect it.'
+      if (this.pending)
+        return this.applyToBuffer
+          ? 'Use VS Code to save or undo this edit.'
+          : this.hasCommit
+            ? 'Preview first. Save writes to the project.'
+            : 'Local preview only. Saving is unavailable.'
+      if (!this.hasCommit && !this.applyToBuffer)
+        return 'Local preview only. Saving is unavailable.'
+      if (s.dirty) return 'Review your changes, then save or undo.'
+      if (!this.field('item').value) return 'Click a device to rename it or a line to reconnect it.'
+      if (this.edge()) return 'Change either end to reconnect this line.'
+      return 'Drag to move. Edit the label to rename.'
+    }
     edge() {
       const value = this.field('item').value
       if (value.startsWith('edge:'))
@@ -218,15 +307,18 @@ export function defineIsoEditor(tag = 'iso-editor') {
       const id = this.field('item').value.slice(5)
       this.el('.ports').hidden = !edge
       this.el('.movement').hidden = !!edge
-      this.el('.advice').textContent = this.base.readOnly
-        ? 'Read only. Inspect a node or connection.'
-        : this.applyToBuffer
-          ? 'Apply a change or drop a device. Undo in the text editor.'
-          : !this.hasCommit
-            ? 'Draft only. This host has no save handler.'
-            : edge
-              ? 'Choose both ends of the connection. The label records the physical port.'
-              : 'Drag a node or enter a distance. Save writes the draft to your host.'
+      const idle = !this.field('item').value
+      this.el('main').classList.toggle('idle', idle)
+      this.el('.fields').hidden = idle
+      this.el('.clear').hidden = idle
+      this.el('.movement').open = false
+      for (const path of this.viewer.shadowRoot.querySelectorAll('[data-wire]'))
+        path.classList.toggle('active', !!edge && Number(path.dataset.wire) === edge.index)
+      if (idle) {
+        this.viewer.select('')
+        this.session.select('')
+        return
+      }
       this.field('dx').value = this.field('dy').value = 0
       if (edge) {
         this.field('label').value = edge.label ?? ''
@@ -235,7 +327,7 @@ export function defineIsoEditor(tag = 'iso-editor') {
         this.viewer.select('')
       } else {
         this.field('label').value = this.result.labels?.[id] ?? ''
-        if (focus) this.viewer.select(id, true)
+        if (focus || this.viewer.selected !== id) this.viewer.select(id, focus)
       }
       this.session.select(edge ? 'edge:' + edge.index : id)
     }
@@ -248,20 +340,50 @@ export function defineIsoEditor(tag = 'iso-editor') {
       this.view = view
       const choice = this.field('item'),
         last = choice.value
+      const group = (label, items) => {
+        const g = document.createElement('optgroup')
+        g.label = label
+        g.append(...items)
+        return g
+      }
+      const title = (id) => result.labels?.[id] || id
+      const names = result.nodes.map(title)
       choice.replaceChildren(
-        ...result.nodes.map(
-          (id) => new Option((result.labels?.[id] || id) + ' · ' + id, 'node:' + id),
+        new Option('Choose a device or line', ''),
+        group(
+          'Devices',
+          result.nodes.map(
+            (id) =>
+              new Option(
+                title(id) +
+                  (names.indexOf(title(id)) !== names.lastIndexOf(title(id)) ? ' · ' + id : ''),
+                'node:' + id,
+              ),
+          ),
         ),
-        ...(result.connections ?? []).map(
-          (e) => new Option(e.label || e.from + ' → ' + e.to, 'edge:' + e.index),
+        group(
+          'Connections',
+          (result.connections ?? []).map((e) => {
+            const opt = new Option(
+              e.label || title(e.from) + ' → ' + title(e.to),
+              'edge:' + e.index,
+            )
+            opt.title = title(e.from) + ' → ' + title(e.to)
+            if (
+              e.label &&
+              result.connections.some((other) => other.index !== e.index && other.label === e.label)
+            )
+              opt.text += ' · ' + opt.title
+            return opt
+          }),
         ),
       )
       if ([...choice.options].some((o) => o.value === last)) choice.value = last
       this.viewer.show(result, view)
-      if (choice.value) this.inspect()
+      this.inspect()
       this.el('.checks').textContent = result.issues?.length
         ? result.issues.map((i) => i.path + ' · ' + i.message).join(' / ')
-        : result.nodes.length + ' nodes · ' + (result.connections?.length ?? 0) + ' connections'
+        : ''
       this.rendered = s.revision
     }
     async load({
@@ -292,16 +414,10 @@ export function defineIsoEditor(tag = 'iso-editor') {
       this.hasCommit = !!commit
       this.applyToBuffer = applyToBuffer
       this.el('nav').hidden = !!applyToBuffer
-      this.el('button[type=submit]').textContent = applyToBuffer
-        ? 'Apply to buffer'
-        : 'Apply to draft'
+      this.el('button[type=submit]').textContent = applyToBuffer ? 'Apply edit' : 'Preview change'
       this.base = document
       this.el('strong').textContent = documentId
-      this.el('.advice').textContent = document.readOnly
-        ? 'Read only. Inspect a node or connection.'
-        : commit
-          ? 'Drag a node or enter a distance. Save writes the draft to your host.'
-          : 'Draft only. This host has no save handler.'
+      this.el('.advice').textContent = ''
       this.session = createSession({
         document,
         documentId,

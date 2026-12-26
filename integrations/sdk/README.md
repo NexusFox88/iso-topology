@@ -102,7 +102,7 @@ await editor.load({
 })
 ```
 
-Choose a connection to change either endpoint and its label. Choose a device to drag it or enter distances along the two ground axes. **Apply to draft** runs validation. **Undo**, **Redo** and **Discard** affect the draft. Only **Save** calls `commit`. The host must check both the version and original bytes in the same transaction as the write. Return a new version on success or `null` on conflict. A failed save keeps the draft. A physical jack number is part of the field record. A diagram port names a geometric attachment.
+Click a line to change its endpoints or label. Click a device to rename it or expand **Position & snapping** for exact movement. You can also select either from the list. **Preview change** runs validation. **Undo**, **Redo** and **Discard** affect the draft. Only **Save** calls `commit`. The host must check both the version and original bytes in the same transaction as the write. Return a new version on success or `null` on conflict. A failed save keeps the draft. A physical jack number is part of the field record. A diagram port names a geometric attachment.
 
 Use `open(source, {origin:'reference'})` for inspection only. Before unmounting, check `editor.snapshot()?.dirty` and finish any save. Calling `load` with a different project refuses pending edits unless the host explicitly passes `discard: true`. An engine supplied by the host stays under host ownership.
 

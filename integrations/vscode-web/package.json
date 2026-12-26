@@ -1,0 +1,49 @@
+{
+  "name": "iso-topology-web",
+  "publisher": "NexusFox88",
+  "version": "0.1.0",
+  "displayName": "iso-topology · Web Preview",
+  "description": "Inspect editable architecture projects in a virtual workspace without saving files.",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/NexusFox88/iso-topology.git"
+  },
+  "engines": {
+    "vscode": "^1.99.0"
+  },
+  "categories": [
+    "Visualization"
+  ],
+  "browser": "./extension.js",
+  "files": [
+    "extension.js",
+    "media/",
+    "LICENSES/",
+    "README.md",
+    "LICENSE"
+  ],
+  "capabilities": {
+    "virtualWorkspaces": true,
+    "untrustedWorkspaces": {
+      "supported": true
+    }
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "isotopo.webPreview",
+        "title": "iso-topology: Open Read-only Web Preview",
+        "enablement": "resourceFilename =~ /\\.isotopo\\.json$/i"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "isotopo.webPreview",
+          "when": "resourceFilename =~ /\\.isotopo\\.json$/i"
+        }
+      ]
+    }
+  }
+}

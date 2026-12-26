@@ -33,7 +33,8 @@ function resetComparison() {
   diff.close()
   diff.hidden = true
   editor.hidden = false
-  compare.textContent = 'Compare with HEAD'
+  compare.textContent = 'Review changes'
+  compare.title = 'Compare with the last Git commit'
   status.textContent = ''
 }
 editor.addEventListener('draftguard', (event) => {
@@ -66,6 +67,13 @@ async function load(data) {
     })
     if (data.version !== version) return
     editor.hidden = false
+    const { nodes, connections = [] } = editor.result
+    document.querySelector('header strong').textContent =
+      nodes.length +
+      (nodes.length === 1 ? ' device' : ' devices') +
+      ' · ' +
+      connections.length +
+      (connections.length === 1 ? ' connection' : ' connections')
     status.textContent = ''
     compare.disabled = guarded
   } catch (error) {
@@ -79,7 +87,7 @@ compare.onclick = async () => {
   if (!diff.hidden) return resetComparison()
   const rev = version
   compare.disabled = true
-  status.textContent = 'Checking this buffer against HEAD…'
+  status.textContent = 'Comparing with the last Git commit…'
   try {
     const result = await call('compare')
     if (rev !== version || guarded) return
@@ -88,6 +96,7 @@ compare.onclick = async () => {
     editor.hidden = true
     diff.hidden = false
     compare.textContent = 'Return to editor'
+    compare.title = ''
     await diff.load({
       before: baseline,
       after: editor.snapshot().document,

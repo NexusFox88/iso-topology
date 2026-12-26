@@ -2,7 +2,9 @@
 
 Open the example vault in **Obsidian Desktop**. In Settings → Community plugins, enable iso-topology in that vault. Start with **Cable schedule**, then follow **Rack view**. Both notes read one local project. **Build 02** focuses on the workstation and **Change record** replays the original patch.
 
-Use **Edit shared project** to change the label, then **Apply to draft** and **Save**. This writes to the referenced project for every reader. It leaves the Markdown and the recorded video alone. In **Services**, **Edit diagram** changes just one inline block. Use the note editor’s Undo to revert it.
+Use **Edit shared project** to change the label, then **Preview change** and **Save**. This writes to the referenced project for every reader. It leaves the Markdown and the recorded video alone. In **Services**, **Edit diagram** changes just one inline block. Use the note editor’s Undo to revert it.
+
+If you close the editor with unsaved changes, **Keep editing** returns to your draft. **Discard changes** closes it without writing. In **Change record**, use **Play recording** to watch the original cable move and **Back to diagram** to inspect the current project.
 
 ## Add a diagram to a note
 

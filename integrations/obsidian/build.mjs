@@ -1,5 +1,6 @@
+import { embeddedRuntime } from '../embedded.mjs'
 import { build } from 'esbuild'
-import { readFile, cp, mkdir } from 'node:fs/promises'
+import { cp, mkdir } from 'node:fs/promises'
 import { resolve, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -21,27 +22,5 @@ await build({
   target: 'es2022',
   bundle: true,
   external: ['obsidian'],
-  plugins: [
-    {
-      name: 'offline-runtime',
-      setup(builder) {
-        builder.onResolve({ filter: /^embedded:/ }, ({ path }) => ({
-          path: path.slice(9),
-          namespace: 'embedded',
-        }))
-        builder.onLoad({ filter: /.*/, namespace: 'embedded' }, async ({ path }) => {
-          if (path === 'worker')
-            return {
-              loader: 'text',
-              contents:
-                (await readFile(join(assets, 'wasm_exec.js'), 'utf8')) +
-                '\n;' +
-                (await readFile(join(assets, 'worker-runtime.js'), 'utf8')),
-            }
-          if (path !== 'lite') throw Error('Unknown offline asset')
-          return { loader: 'binary', contents: await readFile(join(assets, 'lite.wasm.gz')) }
-        })
-      },
-    },
-  ],
+  plugins: [embeddedRuntime(assets)],
 })

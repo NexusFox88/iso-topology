@@ -55,6 +55,8 @@ export async function compareHead(file, engine, draft, signal) {
     report = result.report
   } else report = await engine.review(original, candidate, { signal })
   const { nodes, connections, routes } = report
+  const totals =
+    (nodes.moved?.length ?? 0) + ' moved   ·   ' + routes.unchanged + ' unchanged routes'
   const lines = [
     'HEAD ' +
       sha.slice(0, 7) +
@@ -65,8 +67,16 @@ export async function compareHead(file, engine, draft, signal) {
         ({ from, to }) => (key === 'removed' ? '−  ' : '+  ') + from + ' → ' + to,
       ),
     ),
-    (nodes.moved?.length ?? 0) + ' moved   ·   ' + routes.unchanged + ' unchanged routes',
+    totals,
     ...(verdict?.problems ?? []),
   ]
-  return { title: lines.join('\n'), verdict, report, original }
+  // The visual review lists each connection under the two drawings.
+  const summary = [lines[0], totals].join('   ·   ')
+  return {
+    title: lines.join('\n'),
+    summary: [summary, ...(verdict?.problems ?? [])].join('\n'),
+    verdict,
+    report,
+    original,
+  }
 }

@@ -17,7 +17,62 @@ function action(parent, text, fn) {
   button.onclick = () => Promise.resolve().then(fn).catch(showError)
   return button
 }
-class Draft extends Modal {
+// Obsidian can dismiss a modal before an input receives Escape.
+class DiscardPrompt extends Modal {
+  constructor(parent) {
+    super(parent.app)
+    this.parent = parent
+  }
+  onOpen() {
+    this.setTitle('Discard your edits?')
+    this.contentEl.createEl('p', { text: 'Closing now will lose the changes you have not saved.' })
+    const buttons = this.contentEl.createDiv({ cls: 'modal-button-container' })
+    const keep = action(buttons, 'Keep editing', () => this.close())
+    action(buttons, 'Discard changes', () => {
+      this.close()
+      this.parent.discard()
+    }).addClass('mod-warning')
+    keep.focus()
+  }
+  onClose() {
+    this.parent.prompt = null
+    this.contentEl.empty()
+  }
+}
+class EditModal extends Modal {
+  createEditor() {
+    this.modalEl.addClass('isotopo-note-modal')
+    this.editor = this.contentEl.createEl('iso-editor')
+    // The host opens its close prompt during capture. Don't also reset
+    // the pending fields when this same key reaches the embedded form.
+    this.editor.addEventListener(
+      'keydown',
+      (event) => {
+        if (event.key === 'Escape' && this.unsaved) event.stopPropagation()
+      },
+      true,
+    )
+    this.editor.addEventListener('draftguard', (event) => {
+      this.unsaved = event.detail
+    })
+    return this.editor
+  }
+  close() {
+    if (!this.unsaved) return super.close()
+    if (this.editor.busy) return
+    if (!this.prompt) {
+      this.prompt = new DiscardPrompt(this)
+      this.prompt.open()
+    }
+  }
+  discard() {
+    if (!this.editor.busy) super.close()
+  }
+  onClose() {
+    this.contentEl.empty()
+  }
+}
+class Draft extends EditModal {
   constructor(block, view, source) {
     super(block.plugin.app)
     this.block = block
@@ -27,10 +82,8 @@ class Draft extends Modal {
     this.range = locateFence(this.original, source, block.position())
   }
   async onOpen() {
-    this.modalEl.addClass('isotopo-note-modal')
     const plugin = this.block.plugin
-    const editor = this.contentEl.createEl('iso-editor')
-    this.editor = editor
+    const editor = this.createEditor()
     const file = this.view.file
     await editor.load({
       document: plugin.engine.open(this.content, { format: this.block.format, origin: 'block' }),
@@ -59,12 +112,9 @@ class Draft extends Modal {
       },
     })
   }
-  onClose() {
-    this.contentEl.empty()
-  }
 }
 
-class ProjectDraft extends Modal {
+class ProjectDraft extends EditModal {
   constructor(plugin, file, source, projection) {
     super(plugin.app)
     this.plugin = plugin
@@ -74,9 +124,8 @@ class ProjectDraft extends Modal {
     this.projection = projection
   }
   async onOpen() {
-    this.modalEl.addClass('isotopo-note-modal')
     const plugin = this.plugin
-    const editor = this.contentEl.createEl('iso-editor')
+    const editor = this.createEditor()
     const vault = plugin.app.vault
     let version = 1
     await editor.load({
@@ -103,9 +152,6 @@ class ProjectDraft extends Modal {
         return String(++version)
       },
     })
-  }
-  onClose() {
-    this.contentEl.empty()
   }
 }
 
@@ -239,17 +285,21 @@ class Diagram extends MarkdownRenderChild {
         }
       })
       if (!this.project && this.format !== 'project') {
-        action(tools, 'Edit diagram', async () => {
+        const edit = action(tools, 'Edit diagram', async () => {
           const host = await this.source()
           new Draft(this, host, this.content).open()
         })
+        edit.addClass('isotopo-edit')
+        edit.title = 'Change this block in the note'
       }
       if (this.project) {
         const file = this.plugin.app.vault.getFileByPath(this.project)
         if (file && data.format === 'project' && !Object.keys(options.icons ?? {}).length) {
-          action(tools, 'Edit shared project', () =>
+          const edit = action(tools, 'Edit shared project', () =>
             new ProjectDraft(this.plugin, file, data.source, data.projection).open(),
           )
+          edit.addClass('isotopo-edit')
+          edit.title = 'Edit the project used by all linked notes'
         } else {
           action(tools, 'Copy project path', () => navigator.clipboard.writeText(this.project))
         }
@@ -285,13 +335,14 @@ class Diagram extends MarkdownRenderChild {
             track.src = this.plugin.app.vault.getResourcePath(captions)
             track.default = true
           }
-          const replay = action(tools, 'Replay', () => {
+          const replay = action(tools, 'Play recording', () => {
             player.hidden = !player.hidden
             viewer.hidden = !player.hidden
-            replay.setText(player.hidden ? 'Replay' : 'Diagram')
+            replay.setText(player.hidden ? 'Play recording' : 'Back to diagram')
             if (player.hidden) player.pause()
             else return player.play()
           })
+          tools.insertBefore(replay, tools.querySelector('.isotopo-edit'))
         }
       }
     } catch (error) {

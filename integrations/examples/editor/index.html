@@ -47,7 +47,7 @@ try {
       return String(++revision)
     }
   })
-  status.textContent = 'Apply to draft, then Save. The original stays untouched.'
+  status.textContent = 'Preview change, then Save. The original stays untouched.'
 } catch(error) {
   status.textContent = error.message
 }

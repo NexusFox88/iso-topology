@@ -2,7 +2,7 @@
   "name": "iso-topology",
   "publisher": "NexusFox88",
   "displayName": "iso-topology",
-  "description": "Preview a local architecture project beside its source. Switch between a wiring plan and an isometric view.",
+  "description": "Open an architecture diagram, reconnect a cable and review the change against Git. Preview isometric and plan views beside the source.",
   "version": "0.1.0",
   "engines": {
     "vscode": "^1.99.0"
@@ -64,6 +64,11 @@
         "command": "isoTopology.export",
         "title": "Export Current SVG",
         "category": "iso-topology"
+      },
+      {
+        "command": "isoTopology.openDiagram",
+        "title": "Open as Diagram",
+        "category": "iso-topology"
       }
     ],
     "menus": {
@@ -91,6 +96,17 @@
         {
           "command": "isoTopology.edit",
           "when": "resourceFilename =~ /\\.isotopo\\.json$/ && isWorkspaceTrusted && activeCustomEditorId != isoTopology.visual"
+        },
+        {
+          "command": "isoTopology.openDiagram",
+          "when": "resourceFilename =~ /\\.isotopo\\.json$/ && isWorkspaceTrusted && activeCustomEditorId != isoTopology.visual"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "isoTopology.openDiagram",
+          "when": "resourceScheme == file && resourceFilename =~ /\\.isotopo\\.json$/i && isWorkspaceTrusted",
+          "group": "navigation@2"
         }
       ]
     },

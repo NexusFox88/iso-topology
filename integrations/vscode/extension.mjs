@@ -17,7 +17,7 @@ header,footer{padding:8px 12px;display:flex;align-items:center;flex-wrap:wrap;ga
 footer{border:0;border-top:1px solid var(--vscode-panel-border);font-size:12px;color:var(--vscode-descriptionForeground)}
 button{font:inherit;padding:5px 9px;border:0;color:inherit;background:transparent;cursor:pointer;border-radius:2px}
 button:hover{background:var(--vscode-toolbar-hoverBackground)}
-button[aria-pressed=true]{background:var(--vscode-button-background);color:var(--vscode-button-foreground)}
+button[aria-pressed=true]{background:var(--vscode-toolbar-activeBackground,#879cbf26);font-weight:600;outline:1px solid var(--vscode-contrastActiveBorder,transparent)}
 button:focus-visible{outline:1px solid var(--vscode-focusBorder)}button:disabled{opacity:.5}
 select{background:var(--vscode-dropdown-background);color:var(--vscode-dropdown-foreground);border:1px solid var(--vscode-dropdown-border,transparent);font:inherit;padding:4px;max-width:155px}
 #head,#save{margin-left:auto}main{display:flex;overflow:auto;min-height:0;padding:10px}img{margin:auto;max-height:100%;max-width:100%;object-fit:contain}
@@ -26,7 +26,7 @@ aside{padding:10px 14px;overflow:auto;max-height:25vh;border-top:1px solid var(-
 <header><button id="iso" aria-pressed="true">Isometric</button><button id="top" aria-pressed="false">Plan</button><button id="source" hidden>Source</button><select aria-label="Locate node" id="locate" hidden></select><button id="fit" disabled>Actual size</button><button id="save" disabled>Export SVG</button></header>
 <main><p id="message">Opening local project…</p><img hidden alt="Architecture diagram"></main>
 <aside aria-live="polite" hidden></aside>
-<footer><span aria-live="polite">Waiting for local renderer</span><button id="head"  hidden>Compare HEAD</button><button id="png" disabled>PNG</button><button id="studio" disabled>Studio ↗</button></footer>
+<footer><span aria-live="polite">Waiting for local renderer</span><button id="head"  hidden title="Compare with the last Git commit">Review changes</button><button id="png" disabled>Export PNG</button><button id="studio" disabled>Open Studio ↗</button></footer>
 <script nonce="${nonce}">
 const api=acquireVsCodeApi(), $=s=>document.querySelector(s)
 const post=action=>api.postMessage({action})
@@ -61,12 +61,12 @@ window.addEventListener('message',({data})=>{
    info.hidden=!data.review
    info.textContent=data.review
    info.dataset.state=data.verdict||''
-   $('#head').textContent=data.review?'Close review':'Compare HEAD'
+   $('#head').textContent=data.review?'Close review':'Review changes'
    return
  }
  revision=data.revision
  info.hidden=true
- $('#head').textContent='Compare HEAD'
+ $('#head').textContent='Review changes'
  $('#head').hidden=!data.project
  $('#png').disabled=$('#head').disabled=$('#studio').disabled=!data.image
  $('footer span').textContent=data.status

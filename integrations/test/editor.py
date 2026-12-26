@@ -96,6 +96,36 @@ def run(browser, url, engine):
 
     capture("start")
     state("Saved")
+    expect(field("item")).to_have_value("")
+    expect(field("label")).to_be_hidden()
+    expect(ed.locator("[data-action=save]")).to_be_hidden()
+
+    def click_cable():
+        line = ed.locator('path[data-wire="8"]').first
+        point = line.evaluate("""p=>{
+          const q=p.getPointAtLength(p.getTotalLength()*.23).matrixTransform(p.getScreenCTM())
+          return [q.x,q.y]
+        }""")
+        page.mouse.click(*point)
+        expect(field("item")).to_have_value("edge:8")
+
+    click_cable()
+    expect(field("dx")).to_be_hidden()
+    expect(ed.locator("button[type=submit]")).to_be_hidden()
+    field("label").fill("Temporary")
+    field("label").press("Escape")
+    expect(field("label")).to_have_value("C17 · A08")
+    field("label").press("Escape")
+    expect(field("item")).to_have_value("")
+    expect(ed.locator(".wire-hit.active")).to_have_count(0)
+    expect(field("item").locator("optgroup")).to_have_count(2)
+    field("item").select_option("node:build")
+    expect(field("from")).to_be_hidden()
+    expect(field("dx")).to_be_hidden()
+    ed.get_by_text("Position & snapping", exact=True).click()
+    expect(field("dx")).to_be_visible()
+    ed.get_by_role("button", name="Clear selection").click()
+    expect(field("item")).to_have_value("")
     field("item").select_option("edge:8")
     expect(field("from")).to_have_value("sw_a.port-front")
     expect(field("to")).to_have_value("build.port-back")
@@ -103,7 +133,7 @@ def run(browser, url, engine):
     field("to").select_option("build.port-left")
     field("label").fill("C17 · B08")
     expect(status).to_have_text("Not applied")
-    expect(button("Save")).to_be_disabled()
+    expect(ed.locator("[data-action=save]")).to_be_disabled()
     expect(field("item")).to_be_disabled()
     capture("change")
     field("label").press("Enter")
@@ -122,6 +152,13 @@ def run(browser, url, engine):
     button("Plan").click()
     state("Unsaved draft")
     expect(button("Plan")).to_have_attribute("aria-pressed", "true")
+    expect(field("item")).to_have_value("edge:8")
+    # A horizontal SVG path has a zero-height box. Hit its actual stroke.
+    ed.get_by_role("button", name="Clear selection").click()
+    click_cable()
+    assert ed.locator('path.active[data-wire="8"]').first.evaluate(
+        "p=>p.getTotalLength()>0"
+    )
     capture("plan")
     page.evaluate("window.reject=true")
     button("Save").click()
@@ -144,7 +181,7 @@ def run(browser, url, engine):
     state("Saved")
     field("item").select_option("node:api")
     field("label").fill("Gateway")
-    button("Apply to draft").click()
+    button("Preview change").click()
     state("Unsaved draft")
     assert page.evaluate("editor.snapshot().document.source").startswith(
         "# 工程 · preserve"
@@ -181,7 +218,7 @@ def run(browser, url, engine):
     state("Saved")
     field("item").select_option("node:api")
     field("label").fill("Gateway")
-    button("Apply to draft").click()
+    button("Preview change").click()
     state("Unsaved draft")
     edited = page.evaluate("editor.snapshot().document.source")
     assert "90071992547409931234" in edited
@@ -214,11 +251,11 @@ def run(browser, url, engine):
     field("from").select_option("sw_b.port-right")
     field("to").select_option("build.port-left")
     field("label").fill("C17 · B08")
-    button("Apply to buffer").click()
+    button("Apply edit").click()
     expect(alert).to_have_text("The text changed.")
     expect(field("label")).to_have_value("C17 · B08")
     assert page.evaluate("editor.snapshot().document.source") == before
-    button("Apply to buffer").click()
+    button("Apply edit").click()
     state("Saved")
     assert page.evaluate(
         "editor.snapshot().version==='2' && !editor.snapshot().canUndo"

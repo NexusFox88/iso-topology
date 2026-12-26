@@ -1,6 +1,8 @@
 # iso-topology for VS Code
 
-Open a local [.isotopo.json project](https://iso-topology.beauty/solutions/office-network) in a trusted folder and click the preview icon in the editor toolbar. For YAML and JSON source, run **iso-topology: Open Preview to the Side** from the command palette.
+Right-click a local [.isotopo.json project](https://iso-topology.beauty/solutions/office-network) in the Explorer of a trusted folder and choose **Open as Diagram**. Click a device to rename it or a line to reconnect it. Choose **Apply edit**, then save with VS Code.
+
+To preview beside the source, click the preview icon in the editor toolbar. For YAML and JSON source, run **iso-topology: Open Preview to the Side** from the command palette.
 
 Switch between **Plan** and **Isometric**. Edit the source and inspect the result before saving. The preview reads unsaved text, leaves the project untouched and cancels stale requests. Use **Export SVG** for a copy of the current view.
 
@@ -10,14 +12,14 @@ For a saved project, click **Edit YAML** or **Edit JSON** to open just the sourc
 
 ## Review a change before saving
 
-Select **Compare HEAD** to see the connections added or removed by the current draft and the number of nodes that moved. The extension reads Git locally. Commit the starting project first. For a file named `office-network.isotopo.json`, commit an adjacent `office-network.policy.json` with your CLI verification rules in an `expect` object and optional `keepLayout` and `keepMetadata` booleans. The extension checks the policy stored in HEAD. A working-tree edit cannot weaken it. Without a policy, the panel only reports the changes.
+Select **Review changes** to see the connections added or removed by the current draft and the number of nodes that moved. The extension reads Git locally. Commit the starting project first. For a file named `office-network.isotopo.json`, commit an adjacent `office-network.policy.json` with your CLI verification rules in an `expect` object and optional `keepLayout` and `keepMetadata` booleans. The extension checks the policy stored in HEAD. A working-tree edit cannot weaken it. Without a policy, the panel only reports the changes.
 
-**PNG** rasterizes the current view in the editor. If rasterization fails, **Export SVG** stays available. **Studio** asks before handing a saved project to the local editor. Studio writes directly to that file. Stop the process with Ctrl+C in its terminal when you return to VS Code.
+**Export PNG** rasterizes the current view in the editor. If rasterization fails, **Export SVG** stays available. **Open Studio** asks before handing a saved project to the local editor. Studio writes directly to that file. Stop the process with Ctrl+C in its terminal when you return to VS Code.
 
 ## Edit a cable in a split view
 
-In a trusted, local `.isotopo.json` text editor, run **iso-topology: Edit Diagram to the Side**. The default editor stays as text. In the visual pane, select a cable, change its ends and label, then click **Apply to buffer**. Dragging a device applies the move on drop. Each action makes one undoable change in the VS Code document. Save and undo from the text pane. VS Code's Auto Save setting still applies.
+In a trusted, local `.isotopo.json` text editor, run **iso-topology: Edit Diagram to the Side**. The default editor stays as text. In the visual pane, select a cable, change its ends and label, then click **Apply edit**. Dragging a device applies the move on drop. Each action makes one undoable change in the VS Code document. Save and undo from the text pane. VS Code's Auto Save setting still applies.
 
-**Compare with HEAD** shows both diagrams and any policy results for the unsaved buffer. Git must have a committed copy of this project. Switch projections or step through the changes, then choose **Return to editor**. Comparison never writes the file.
+**Review changes** shows both diagrams and any policy results for the unsaved buffer. Git must have a committed copy of this project. Switch projections or step through the changes, then choose **Return to editor**. Comparison never writes the file.
 
 If someone changes the text while you are typing, copy your pending fields before choosing **Discard fields and reload**. Only applied changes belong to the text buffer. Unapplied fields disappear when you close the visual pane.

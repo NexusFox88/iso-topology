@@ -3,10 +3,10 @@ import { createWorkerEngine } from './worker.js'
 import { compareViews, exportViews } from './changes.js'
 
 const template = `<style>
-:host{display:block;--line:#8493a34a;color:var(--iso-text,#182634);background:var(--iso-surface,#fff);font:14px/1.5 system-ui,sans-serif;border:1px solid var(--line)}
-*{box-sizing:border-box}button,select{font:inherit;color:inherit;background:none;cursor:pointer;padding:6px 10px;border:1px solid var(--line);min-height:36px}
+:host{display:block;--line:#8493a34a;color:var(--iso-text,#182634);background:var(--iso-surface,#fff);font:var(--iso-font,14px/1.5 system-ui,sans-serif);container-type:inline-size;border:1px solid var(--line)}
+*{box-sizing:border-box}button,select{font:inherit;color:inherit;background:none;cursor:pointer;padding:6px 10px;border:1px solid transparent;min-height:35px;border-radius:0}
 button:hover:not(:disabled){background:#819ab421}button:disabled{cursor:default;opacity:.55}
-select{max-width:100%;border-radius:0}option{background:Canvas;color:CanvasText}
+select{max-width:100%;border-color:var(--line)}button[data-action=play]:enabled{background:var(--iso-active,#8394a422);font-weight:600}option{background:Canvas;color:CanvasText}
 button:focus-visible,select:focus-visible{outline:2px solid #3579ce;outline-offset:2px}
 header,nav,footer,.title{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px 16px}
 header,nav{border-bottom:1px solid var(--line)}strong,select,.title{font-weight:600}
@@ -28,7 +28,8 @@ li button[data-side=remove] span::before{color:#c44924}
 li small{font:13px/1.4 ui-monospace,monospace;color:inherit}
 [role=status]{font-variant-numeric:tabular-nums}footer,small{font-size:13px}
 [hidden]{display:none!important}
-@media(max-width:700px){.pair{grid-template-columns:1fr}header,nav,footer,.title{padding:8px}header strong{flex-basis:100%}li button{padding:10px}iso-diagram{--iso-height:var(--iso-diff-height,240px)}}
+@container(max-width:800px){header,nav,footer,.title{padding:8px}li button{padding:10px}iso-diagram{--iso-height:var(--iso-diff-height,33cqw)}}
+@container(max-width:545px){.pair{grid-template-columns:1fr}header strong{flex-basis:100%}iso-diagram{--iso-height:var(--iso-diff-height,58cqw)}}
 @media(prefers-color-scheme:dark){:host,article{background:var(--iso-surface,#191c21);color:var(--iso-text,#dce3eb)}li button[aria-current=true]{background:var(--iso-selection-bg,#233e58)}}
 </style>
 <header><strong>Compare revisions</strong><select aria-label="Projection"><option value="iso">Isometric</option><option value="top">Plan</option></select>

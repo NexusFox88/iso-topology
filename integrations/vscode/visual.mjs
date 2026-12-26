@@ -14,6 +14,19 @@ const trusted = (doc) =>
 export function registerVisualEditor(context, binary) {
   const { window, workspace, commands, Uri, ViewColumn } = vscode
   context.subscriptions.push(
+    commands.registerCommand(
+      'isoTopology.openDiagram',
+      async (resource = window.activeTextEditor?.document.uri) => {
+        if (
+          !workspace.isTrusted ||
+          !(resource instanceof Uri) ||
+          resource.scheme !== 'file' ||
+          !/\.isotopo\.json$/i.test(resource.fsPath)
+        )
+          return
+        await commands.executeCommand('vscode.openWith', resource, type, ViewColumn.Active)
+      },
+    ),
     commands.registerCommand('isoTopology.edit', async () => {
       const doc = window.activeTextEditor?.document
       if (doc && trusted(doc))
@@ -64,10 +77,10 @@ export function registerVisualEditor(context, binary) {
               let result
               if (action === 'render') result = await render(source)
               else if (action === 'compare') {
-                const { original, title } = await compareHead(doc.fileName, native, raw, signal)
+                const { original, summary } = await compareHead(doc.fileName, native, raw, signal)
                 check()
                 baseline = { version, original }
-                result = { title, source: original.source }
+                result = { title: summary, source: original.source }
               } else if (action === 'baseline') {
                 if (baseline?.version !== version) throw Error('Compare the current version first.')
                 result = await render(baseline.original)
@@ -118,13 +131,13 @@ export function registerVisualEditor(context, binary) {
           view.html = `<!doctype html><html><head>
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src blob: data:; style-src 'unsafe-inline'; script-src 'nonce-${nonce}'">
 <style>
-body{padding:12px 14px;--iso-text:var(--vscode-foreground);--iso-surface:var(--vscode-editor-background);--iso-selected:var(--vscode-textLink-foreground)}
-[hidden]{display:none!important}header{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:10px}
-button{padding:6px 10px;background:var(--vscode-button-secondaryBackground);color:var(--vscode-button-secondaryForeground);border:0;cursor:pointer}button:disabled{opacity:.55}
+body{padding:12px 14px;--iso-height:clamp(220px,calc(100vh - 205px),74vh);--iso-text:var(--vscode-foreground);--iso-surface:var(--vscode-editor-background);--iso-font:var(--vscode-font-size)/1.45 var(--vscode-font-family);--iso-selected:var(--vscode-button-background);--iso-on-selected:var(--vscode-button-foreground);--iso-active:var(--vscode-toolbar-activeBackground,#879cbf26);--iso-focus:var(--vscode-focusBorder)}
+[hidden]{display:none!important}header{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:0 8px 8px;border-bottom:1px solid var(--vscode-panel-border)}
+header strong{margin-right:auto;font-weight:500;color:var(--vscode-descriptionForeground)}#compare{display:flex;align-items:center;gap:7px}#compare::before{content:"";width:10px;height:11px;border:1px solid currentColor;box-shadow:3px -3px 0 -1px var(--vscode-editor-background),3px -3px currentColor}button{font:inherit;padding:6px 9px;background:transparent;color:inherit;border:0;cursor:pointer}button:hover:enabled{background:var(--vscode-toolbar-hoverBackground)}pre:empty{display:none}button:disabled{opacity:.55}
 pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}
 </style></head><body>
-<header><button id="compare">Compare with HEAD</button><button id="reload" hidden>Discard fields and reload</button>
-<span>Apply updates the text buffer. Save and undo in VS Code.</span></header>
+<header><strong>Diagram</strong><button id="compare" title="Compare with the last Git commit">Review changes</button><button id="reload" hidden>Discard fields and reload</button>
+</header>
 <pre role="status">Opening project…</pre><iso-editor hidden></iso-editor><iso-diff hidden></iso-diff>
 <script nonce="${nonce}" src="${script}"></script></body></html>`
         },
