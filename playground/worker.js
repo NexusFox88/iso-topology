@@ -20,7 +20,13 @@ async function start(name) {
     : input;
   stage('Starting WebAssembly');
   const {instance} = await WebAssembly.instantiate(bytes, go.importObject);
-  go.run(instance).catch(error => postMessage({fatal:String(error)}));
+  const previous = globalThis.isotopoPlayground;
+  const running = go.run(instance);
+  if (typeof globalThis.isotopoPlayground !== 'function' || previous === globalThis.isotopoPlayground) {
+    await Promise.race([running, Promise.resolve()]);
+    throw new Error('The rendering engine failed to start.');
+  }
+  running.catch(error => postMessage({fatal:String(error)}));
   stage('Engine ready');
 }
 

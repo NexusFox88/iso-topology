@@ -1,0 +1,29 @@
+{
+  "name": "@nexusfox88/iso-topology-sdk",
+  "version": "0.1.0-alpha.1",
+  "description": "Open, render and edit local iso-topology projects in Node and the browser.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/NexusFox88/iso-topology.git",
+    "directory": "integrations/sdk"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./node": "./node.js",
+    "./worker": "./worker.js",
+    "./viewer": "./viewer.js",
+    "./protocol.schema.json": "./protocol.schema.json",
+    "./assets": "./assets.js"
+  },
+  "files": [
+    "*.js",
+    "protocol.schema.json",
+    "*.d.ts",
+    "LICENSE"
+  ]
+}

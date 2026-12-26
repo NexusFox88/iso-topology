@@ -1,0 +1,268 @@
+// Package bridge provides the same stateless request boundary to CLI and WASM
+// clients. It never opens a project path or persists a resolved view.
+package bridge
+
+import (
+	"bytes"
+	"encoding/json"
+	"fmt"
+	"io"
+	"strings"
+
+	iso "github.com/NexusFox88/iso-topology"
+	"github.com/NexusFox88/iso-topology/internal/editing"
+	"github.com/NexusFox88/iso-topology/internal/engine"
+	model "github.com/NexusFox88/iso-topology/internal/model"
+	"github.com/NexusFox88/iso-topology/internal/scene"
+)
+
+const (
+	MaxSource  = 2 << 20
+	MaxRequest = MaxSource*6 + 1024
+	MaxNodes   = 40
+)
+
+type Request struct {
+	Protocol   int         `json:"protocol"`
+	Operation  string      `json:"operation"`
+	Format     string      `json:"format,omitempty"`
+	Source     string      `json:"source,omitempty"`
+	Projection string      `json:"projection,omitempty"`
+	Edit       *iso.EditOp `json:"edit,omitempty"`
+}
+type Problem struct {
+	Code    string `json:"code"`
+	Path    string `json:"path"`
+	Message string `json:"message"`
+}
+type Connection struct {
+	From  string `json:"from"`
+	To    string `json:"to"`
+	Label string `json:"label,omitempty"`
+}
+type Response struct {
+	Labels       map[string]string `json:"labels,omitempty"`
+	Connections  []Connection      `json:"connections,omitempty"`
+	Protocol     int               `json:"protocol"`
+	Capabilities *Capabilities     `json:"capabilities,omitempty"`
+	SVG          string            `json:"svg,omitempty"`
+	Source       string            `json:"source,omitempty"`
+	State        *iso.LayoutState  `json:"layout_state,omitempty"`
+	Model        []iso.PartModel   `json:"model,omitempty"`
+	Nodes        []string          `json:"nodes,omitempty"`
+	Issues       []iso.Issue       `json:"issues,omitempty"`
+	Error        *Problem          `json:"error,omitempty"`
+}
+type Capabilities struct {
+	Operations     []string `json:"operations"`
+	Formats        []string `json:"formats"`
+	Projections    []string `json:"projections"`
+	MaxSourceBytes int      `json:"maxSourceBytes"`
+	MaxNodes       int      `json:"maxNodes"`
+}
+
+func failure(code, path, message string) Response {
+	return Response{Protocol: 1, Error: &Problem{code, path, message}}
+}
+
+// Session is owned by one serial worker. Reuse only the exact displayed
+// project, including layout and format. Never retain an unaccepted draft.
+type Session struct {
+	source string
+	design iso.DesignResult
+}
+
+func Execute(raw []byte) Response { return new(Session).Execute(raw) }
+
+func (session *Session) Execute(raw []byte) (out Response) {
+	defer func() {
+		if recover() != nil {
+			out = failure("runtimeFailed", "$", "The renderer could not complete this request.")
+		}
+	}()
+	if len(raw) > MaxRequest {
+		return failure("limitExceeded", "$", "Request exceeds the bridge limit.")
+	}
+	var r Request
+	d := json.NewDecoder(bytes.NewReader(raw))
+	d.DisallowUnknownFields()
+	if err := d.Decode(&r); err != nil {
+		path := "$"
+		if name, ok := strings.CutPrefix(err.Error(), "json: unknown field "); ok {
+			path = strings.Trim(name, "\"")
+		}
+		return failure("invalidInput", path, err.Error())
+	}
+	if d.Decode(new(any)) != io.EOF {
+		return failure("invalidInput", "$", "Expected one request.")
+	}
+	if r.Protocol != 1 {
+		return failure("unsupported", "protocol", "Expected bridge protocol 1.")
+	}
+	switch r.Operation {
+	case "capabilities":
+		if r.Format != "" || r.Source != "" || r.Edit != nil || r.Projection != "" {
+			return failure("invalidInput", "operation", "Capabilities takes no diagram arguments.")
+		}
+		return Response{Protocol: 1, Capabilities: &Capabilities{[]string{"render", "edit"}, []string{"project", "yaml", "json"}, []string{"iso", "top"}, MaxSource, MaxNodes}}
+	case "render", "edit":
+	default:
+		return failure("unsupported", "operation", "Unknown bridge operation.")
+	}
+	if r.Projection != "" && r.Projection != "iso" && r.Projection != "top" {
+		return failure("invalidInput", "projection", "Use top or iso.")
+	}
+	if (r.Operation == "edit") != (r.Edit != nil) {
+		return failure("invalidInput", "edit", "Only edit requests require an edit operation.")
+	}
+	if len(r.Source) > MaxSource {
+		return failure("limitExceeded", "source", "Source exceeds 2 MiB.")
+	}
+	var previous *iso.LayoutState
+	var project string
+	var design iso.DesignResult
+	if r.Format == "project" {
+		project = r.Source
+		p, err := iso.ParseDesignProject([]byte(r.Source))
+		if err != nil {
+			return failure("invalidInput", "source", err.Error())
+		}
+		r.Source, r.Format, previous = p.Source, p.Format, &p.State
+	}
+	var doc *iso.Document
+	var err error
+	switch r.Format {
+	case "yaml":
+		doc, err = iso.ParseYAML([]byte(r.Source))
+	case "json":
+		doc, err = iso.ParseJSON([]byte(r.Source))
+	default:
+		return failure("unsupported", "format", "Use YAML, JSON or a YAML/JSON project.")
+	}
+	if err != nil {
+		return failure("invalidInput", "source", err.Error())
+	}
+	if len(iso.PartIDs(doc)) > MaxNodes {
+		return failure("limitExceeded", "source", "Use the native CLI for more than 40 nodes.")
+	}
+	opts := iso.DesignOptions{Previous: previous}
+	out = Response{Protocol: 1}
+	if r.Edit != nil {
+		var edited []byte
+		if previous != nil {
+			if session.source == project {
+				edited, design, err = engine.ApplyDesignOpFromResult(r.Format, []byte(r.Source), *r.Edit, opts, session.design)
+			} else {
+				edited, design, err = iso.ApplyDesignOpText(r.Format, []byte(r.Source), *r.Edit, opts)
+			}
+		} else {
+			edited, err = iso.ApplyOpText(r.Format, []byte(r.Source), *r.Edit)
+		}
+		if err != nil {
+			return failure("invalidInput", "edit", err.Error())
+		}
+		if len(edited) > MaxSource {
+			return failure("limitExceeded", "edit", "The edit exceeds 2 MiB.")
+		}
+		if r.Format == "yaml" {
+			doc, err = iso.ParseYAML(edited)
+		} else {
+			doc, err = iso.ParseJSON(edited)
+		}
+		if err != nil {
+			return failure("invalidInput", "edit", err.Error())
+		}
+		out.Source = string(edited)
+		if previous != nil {
+			out.State = &design.State
+		}
+		r.Source = out.Source
+	}
+	out.Nodes = iso.PartIDs(doc)
+	if len(out.Nodes) > MaxNodes {
+		return failure("limitExceeded", "edit", "The edit exceeds 40 nodes.")
+	}
+	out.Issues = append(iso.Validate(doc), iso.UnknownKeyIssues([]byte(r.Source))...)
+	for _, issue := range out.Issues {
+		if issue.Severity == iso.SeverityError {
+			return Response{Protocol: 1, Issues: out.Issues, Error: &Problem{"invalidInput", issue.Path, issue.Message}}
+		}
+	}
+	var scene iso.SceneResult
+	if previous != nil {
+		if r.Edit == nil {
+			if session.source == project {
+				design = session.design
+			} else {
+				design, err = iso.DesignScene(doc, opts)
+				if err != nil {
+					return failure("invalidInput", "source", err.Error())
+				}
+			}
+		}
+		doc = editing.DesignViewDocument(design, "")
+		if r.Projection == "" || doc.Canvas.Projection == r.Projection || (doc.Canvas.Projection == "" && r.Projection == "iso") {
+			scene = design.Scene
+		} else {
+			doc.Canvas.Projection = r.Projection
+			scene = iso.RenderSceneWithInteraction(doc)
+		}
+	} else {
+		if r.Projection != "" {
+			if doc.Canvas == nil {
+				doc.Canvas = &iso.Canvas{}
+			}
+			doc.Canvas.Projection = r.Projection
+		}
+		scene = iso.RenderSceneWithInteraction(doc)
+	}
+	if len(scene.Errors) > 0 {
+		return failure("invalidInput", scene.Errors[0].Path, scene.Errors[0].Message)
+	}
+	if strings.TrimSpace(scene.SVG) == "" {
+		return failure("invalidInput", "source", "No drawable nodes.")
+	}
+	if err := checkSVG(scene.SVG); err != nil {
+		return failure("assetDenied", "source", err.Error())
+	}
+	if previous != nil && r.Edit == nil {
+		session.source, session.design = project, design
+	}
+	out.SVG = scene.SVG
+	out.Model = scene.Model
+	out.describe(doc)
+	return out
+}
+
+// Serve reads one bounded request to EOF and writes one JSON response.
+func Serve(input io.Reader, output io.Writer) error {
+	raw, err := io.ReadAll(io.LimitReader(input, MaxRequest+1))
+	if err != nil {
+		return err
+	}
+	result := Execute(raw)
+	if err := json.NewEncoder(output).Encode(result); err != nil {
+		return err
+	}
+	if result.Error != nil {
+		return fmt.Errorf("%s at %s", result.Error.Code, result.Error.Path)
+	}
+	return nil
+}
+
+// Use the same ID and endpoint rules as the renderer, including quoted IDs.
+func (out *Response) describe(doc *iso.Document) {
+	out.Labels = make(map[string]string)
+	for _, node := range out.Model {
+		if p := scene.FindPart(doc, node.ID); p != nil && p.Label != "" {
+			out.Labels[node.ID] = p.Label
+		}
+	}
+	if root := doc.Scene(); root != nil {
+		for _, c := range root.Connectors {
+			if c != nil {
+				out.Connections = append(out.Connections, Connection{model.EdgeEndpointBase(c.From), model.EdgeEndpointBase(c.To), c.Label})
+			}
+		}
+	}
+}

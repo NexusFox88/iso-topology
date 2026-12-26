@@ -1,0 +1,42 @@
+name: Review iso-topology changes
+description: Compare two project blobs using a trusted baseline policy and an offline renderer.
+inputs:
+  base:
+    description: Full base commit SHA
+    required: true
+  head:
+    description: Full proposed commit SHA
+    required: true
+  project:
+    description: Repository path to a saved project
+    required: true
+  policy:
+    description: Review policy on the base commit
+    required: true
+  binary:
+    description: Absolute path to a trusted CLI with bridge protocol 1
+    required: true
+  version:
+    description: Expected exact CLI version
+    required: true
+outputs:
+  directory:
+    description: Directory containing the evidence
+    value: ${{ steps.check.outputs.directory }}
+  status:
+    description: Outcome of the verification
+    value: ${{ steps.check.outputs.status }}
+runs:
+  using: composite
+  steps:
+    - name: Check both projections and the approved change
+      id: check
+      shell: bash
+      env:
+        BASE_SHA: ${{ inputs.base }}
+        HEAD_SHA: ${{ inputs.head }}
+        PROJECT: ${{ inputs.project }}
+        POLICY: ${{ inputs.policy }}
+        BINARY: ${{ inputs.binary }}
+        VERSION: ${{ inputs.version }}
+      run: node "$GITHUB_ACTION_PATH/main.js"

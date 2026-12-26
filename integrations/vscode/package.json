@@ -1,0 +1,83 @@
+{
+  "name": "iso-topology",
+  "publisher": "NexusFox88",
+  "displayName": "iso-topology",
+  "description": "Preview a local architecture project beside its source. Switch between a wiring plan and an isometric view.",
+  "version": "0.1.0",
+  "engines": {
+    "vscode": "^1.99.0"
+  },
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/NexusFox88/iso-topology.git"
+  },
+  "categories": [
+    "Visualization",
+    "Other"
+  ],
+  "main": "./extension.cjs",
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false,
+      "description": "The preview uses a local executable."
+    },
+    "virtualWorkspaces": false
+  },
+  "contributes": {
+    "languages": [
+      {
+        "id": "iso-topology",
+        "aliases": [
+          "iso-topology"
+        ],
+        "extensions": [
+          ".isotopo.json"
+        ],
+        "icon": {
+          "light": "./file.svg",
+          "dark": "./file.svg"
+        }
+      }
+    ],
+    "grammars": [
+      {
+        "language": "iso-topology",
+        "scopeName": "source.json.isotopo",
+        "path": "./syntax.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "isoTopology.preview",
+        "title": "Open Preview to the Side",
+        "category": "iso-topology",
+        "icon": "$(open-preview)"
+      },
+      {
+        "command": "isoTopology.export",
+        "title": "Export Current SVG",
+        "category": "iso-topology"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "isoTopology.preview",
+          "when": "resourceFilename =~ /\\.isotopo\\.json$/ && isWorkspaceTrusted",
+          "group": "navigation"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "isoTopology.preview",
+          "when": "isWorkspaceTrusted && (resourceExtname == .yaml || resourceExtname == .yml || resourceExtname == .json)"
+        },
+        {
+          "command": "isoTopology.export",
+          "when": "isWorkspaceTrusted && isoTopology.previewAvailable"
+        }
+      ]
+    }
+  }
+}

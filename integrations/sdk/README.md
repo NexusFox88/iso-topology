@@ -1,0 +1,60 @@
+# iso-topology SDK
+
+Use the same project in a local Node process or a browser worker. This preview requires a matching renderer with bridge protocol 1. It never installs a tool on demand.
+
+## Node
+
+Build the CLI with `go build -o ./isotopo ./cmd/isotopo` from the project root. Run with Node 20 or later.
+
+```js
+import { createNativeEngine } from '@nexusfox88/iso-topology-sdk/node'
+import { readFile, writeFile } from 'node:fs/promises'
+import { resolve } from 'node:path'
+
+const engine = await createNativeEngine({binary: resolve('isotopo')})
+try {
+  const doc = engine.open(await readFile('office-network.isotopo.json', 'utf8'))
+  for (const projection of ['top','iso']) {
+    const {svg} = await engine.render(doc, {projection})
+    await writeFile(projection+'.svg', svg, {flag:'wx'})
+  }
+} finally {
+  engine.dispose()
+}
+```
+
+Use `engine.open(yaml,{format:'yaml',origin:'block'})` for a Markdown block. Pass `origin:'reference'` for a read-only link. Keep the original string and compare it before accepting a candidate. An edit returns a separate document. Only the host saves it.
+
+## Web
+
+Serve the directory produced by `bash integrations/sdk/build-worker.sh` on the same origin as the page. Copy the [example project](https://iso-topology.beauty/solutions/office-network) and the static SVG next to your HTML. A browser can show the static image without JavaScript.
+
+```html
+<iso-diagram src="office-network.isotopo.json" assets="./sdk/">
+  <img src="office-network.svg" alt="The build server connects to Access B">
+</iso-diagram>
+<script type="module">
+  import {defineIsoDiagram} from './sdk/viewer.js'
+  defineIsoDiagram()
+</script>
+```
+
+Use the node selector to focus a device. Press + or − to zoom, arrow keys to pan and 0 to fit the scene. Switching projections retains the selected device. Host applications can listen for `rendered`, `selectionchange` and `diagramerror`.
+
+## Compatibility
+
+| Input | Preview | Edit |
+|---|---|---|
+| Version 1 project containing YAML or JSON | Saved layout | New source/state pair |
+| Standalone YAML or JSON | Source diagram | Source only |
+| A referenced document | Yes | Read-only |
+| Future project version | Original text retained | Read-only |
+| D2 project or more than 40 nodes or 2 MiB | Use the native CLI | Unsupported in the bridge |
+
+The browser engine supports rendering and editing. The native engine additionally provides `review`, `verify` and `animateChanges` for projects. Handle failed verification separately from malformed input and unavailable tooling. The bridge accepts passive SVG output with local fragment references and verified built-in fonts. Do not insert an SVG into host HTML as raw markup.
+
+## Loading and recovery
+
+Add `defer` to the HTML element to keep the static image and postpone both project and engine requests until the reader selects **Explore diagram**. Keep a download link outside the element. A failed startup returns to the static image. **Retry** starts a new worker. Native and browser clients accept an AbortSignal. Dispose of each engine when its host closes.
+
+A request to `isotopo bridge` uses the bundled [protocol schema](protocol.schema.json). Check the process exit code and the response. A failed edit never returns a candidate. Use `expectedSource` to reject a stale draft and compare against the current host document again when saving.

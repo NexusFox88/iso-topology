@@ -21,6 +21,8 @@ package main
 import (
 	"fmt"
 	"os"
+
+	"github.com/NexusFox88/iso-topology/cmd/internal/bridge"
 )
 
 func main() {
@@ -29,6 +31,22 @@ func main() {
 		os.Exit(2)
 	}
 	switch os.Args[1] {
+	case "bridge":
+		if len(os.Args) == 3 && (os.Args[2] == "--help" || os.Args[2] == "-h") {
+			fmt.Println(`isotopo bridge < request.json
+Read one protocol 1 JSON request from stdin and write a JSON response to stdout.
+To list supported operations, send {"protocol":1,"operation":"capabilities"}.
+Exit status 0 indicates success and 2 indicates failure.`)
+			return
+		}
+		if len(os.Args) != 2 {
+			fmt.Fprintln(os.Stderr, "usage: isotopo bridge < request.json")
+			os.Exit(2)
+		}
+		if err := bridge.Serve(os.Stdin, os.Stdout); err != nil {
+			fmt.Fprintln(os.Stderr, err)
+			os.Exit(2)
+		}
 	case "version", "--version":
 		fmt.Println("isotopo " + versionString())
 	case "setup":

@@ -1,0 +1,15 @@
+# iso-topology for VS Code
+
+Open a local [.isotopo.json project](https://iso-topology.beauty/solutions/office-network) in a trusted folder and click the preview icon in the editor toolbar. For YAML and JSON source, run **iso-topology: Open Preview to the Side** from the command palette.
+
+Switch between **Plan** and **Isometric**. Edit the source and inspect the result before saving. The preview reads unsaved text, leaves the project untouched and cancels stale requests. Use **Export SVG** for a copy of the current view.
+
+This preview includes the native renderer for the selected platform. It does not download a CLI or contact a server. It accepts version 1 projects containing YAML or JSON, up to 2 MiB and 40 nodes. Keep linked assets and larger projects in the local CLI. Preview is disabled in untrusted workspaces.
+
+For a saved project, click **Edit YAML** or **Edit JSON** to open just the source. **Go to node** jumps to a node by ID. Changes appear immediately. Saving this tab updates the source inside the parent project. Keep the parent open. If the project changes elsewhere, save the draft separately and compare it before retrying.
+
+## Review a change before saving
+
+Select **Compare HEAD** to see the connections added or removed by the current draft and the number of nodes that moved. The extension reads Git locally. Commit the starting project first. For a file named `office-network.isotopo.json`, commit an adjacent `office-network.policy.json` with your CLI verification rules in an `expect` object and optional `keepLayout` and `keepMetadata` booleans. The extension checks the policy stored in HEAD. A working-tree edit cannot weaken it. Without a policy, the panel only reports the changes.
+
+**PNG** rasterizes the current view in the editor. If rasterization fails, **Export SVG** stays available. **Studio** asks before handing a saved project to the local editor. Studio writes directly to that file. Stop the process with Ctrl+C in its terminal when you return to VS Code.

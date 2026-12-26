@@ -1,0 +1,22 @@
+nodes:
+  scene:
+    shape: composite
+    parts:
+      - id: client
+        label: Client
+        shape: rectangle
+        offset: {wx: 0, wy: 0}
+        geom: {w: 160, d: 120, h: 54}
+      - id: api
+        label: API
+        shape: rectangle
+        offset: {wx: 320, wy: 0}
+        geom: {w: 160, d: 120, h: 54}
+      - id: db
+        label: Database
+        shape: cylinder
+        offset: {wx: 640, wy: 0}
+        geom: {w: 160, d: 120, h: 90}
+    connectors:
+      - {from: client, to: api}
+      - {from: api, to: db}
