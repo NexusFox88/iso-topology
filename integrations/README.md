@@ -9,6 +9,8 @@ These integrations are previews built from this checkout. Use an artifact for yo
 | Follow one connection on a phone | [Offline diagram studies](design/) | Expand any route. Download the original project for Studio. |
 | Present a revision | [Offline handoff](export/) | Editable source, vector artwork, native shapes, slides, video and PDFs. |
 | Compare two snapshots in a notebook | [Jupyter](notebook/) | Saves a separate copy. Static PNGs travel with the notebook. |
+| Simulate a private attachment preview | [Slack and Discord sandbox](chat/) | Local PNG only. No live bot or messages. |
+| Inspect a local file | [Chrome extension](chrome/) | Read-only. Opens one file in its own tab. |
 | Trace a cable in a browser | [Standalone kit](distribution/README.md) | Read-only. Download the original project. |
 | Edit in a split view | [VS Code desktop](vscode/) | Apply to the text buffer. Save and undo in VS Code. |
 | Embed a diagram in notes | [Obsidian desktop](obsidian/) | Edit an inline block or open the linked project. |

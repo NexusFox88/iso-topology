@@ -100,6 +100,16 @@ jobs:
           python integrations/test/editor.py
           python integrations/test/diff.py
           python integrations/test/limits.py
+      - name: Open the unpacked Chrome extension offline
+        run: |
+          node integrations/chrome/build.mjs
+          python integrations/test/chrome.py dist/chrome
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chrome-local-preview
+          path: dist/chrome/
+          retention-days: 7
+          if-no-files-found: error
       - name: Package the desktop notes plugin and example vault
         run: |
           npm ci --prefix integrations --ignore-scripts --no-audit --no-fund
@@ -160,6 +170,7 @@ jobs:
           python -m build --wheel --outdir dist/wheels integrations/notebook
           python -m pip install dist/wheels/*.whl
           ISOTOPO_BINARY="$PWD/dist/isotopo" python integrations/test/notebook.py dist/notebook
+          ISOTOPO_BINARY="$PWD/dist/isotopo" python integrations/chat/demo.py dist/messages
       - uses: actions/upload-artifact@v4
         with:
           name: office-notebook
