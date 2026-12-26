@@ -43,12 +43,14 @@ jobs:
         run: |
           go test ./cmd/internal/bridge
           go build -o "isotopo$(go env GOEXE)" ./cmd/isotopo
+          go build -o "isotopo-mcp$(go env GOEXE)" ./cmd/isotopo-mcp
           npm ci --prefix integrations --ignore-scripts --no-audit --no-fund
       - name: Verify draft isolation and review the five C17 proposals
         shell: bash
         env:
           ISOTOPO_EVIDENCE: ${{ runner.temp }}/cases
         run: |
+          export ISOTOPO_MCP_BINARY="$GITHUB_WORKSPACE/isotopo-mcp$(go env GOEXE)"
           ISOTOPO_BINARY="$GITHUB_WORKSPACE/isotopo$(go env GOEXE)" node --test integrations/test/*.test.mjs
           mkdir -p dist
           cp -R "$RUNNER_TEMP/cases" dist/review
