@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process'
-import { appendFile, mkdtemp, realpath } from 'node:fs/promises'
+import { appendFile, mkdtemp, realpath, writeFile } from 'node:fs/promises'
 import { isAbsolute, join } from 'node:path'
 import { createNativeEngine } from '../sdk/node.js'
 import { checkChange } from './check.js'
@@ -43,6 +43,15 @@ export async function run(env) {
       engine.open(after),
       policy,
       output,
+    )
+    await writeFile(
+      join(output, 'receipt.json'),
+      JSON.stringify(
+        { base: BASE_SHA, head: HEAD_SHA, ...verdict, version: engine.version },
+        null,
+        2,
+      ) + '\n',
+      { flag: 'wx' },
     )
     if (env.GITHUB_STEP_SUMMARY) await appendFile(env.GITHUB_STEP_SUMMARY, summary)
     if (env.GITHUB_OUTPUT)

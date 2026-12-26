@@ -125,6 +125,11 @@ test('PR gate: trusted base only, candidate remains a blob, no credentials', asy
       })
       const output = (await readFile(GITHUB_OUTPUT, 'utf8')).split('\n')[0].slice(10)
       const verdict = JSON.parse(await readFile(join(output, 'result.json'), 'utf8'))
+      assert.deepEqual(JSON.parse(await readFile(join(output, 'receipt.json'), 'utf8')), {
+        base: env.BASE_SHA,
+        head: HEAD_SHA,
+        ...verdict,
+      })
       assert.equal(code, expected)
       assert.equal(verdict.endpointStatus, endpoint)
       assert.equal(verdict.status, expected ? 'violation' : 'pass')

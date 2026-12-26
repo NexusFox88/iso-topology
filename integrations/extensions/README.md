@@ -1,5 +1,7 @@
 # Turn an offline export into an editable project
 
+To make an extension, [start with an input and a rule](author/). The exercise runs offline and removes its test installation.
+
 The adapter reads a snapshot from disk and writes a new v1 project. The separate graph report lists the source IDs behind that drawing. Open the project in Studio, keep it with your source export, and check both projections before sharing.
 
 From the repository root use Node 20 or newer. Run `npm ci --prefix integrations --ignore-scripts` for YAML input. The standalone distribution bundles the YAML reader. In that distribution, skip the cd command and use office.json as the input file.

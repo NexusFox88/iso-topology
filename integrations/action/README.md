@@ -47,3 +47,42 @@ jobs:
 Open `summary.md` and `verification.json` first. A wrong switch violates the endpoint rule. A correct switch with the wrong jack label can pass topology verification. The optional `exactSourceSha256` pins the entire approved decoded source including the label. `keepLayout` also checks the complete saved layout. The optional `requiredLabels` field checks literal unquoted YAML labels for this lab. Do not use it alone to authorize a change.
 
 For your own review, replace `expect` with your CLI policy and choose the other constraints deliberately. Store the policy on the base before opening a change. A tool failure, invalid policy, unavailable object or unverified change cannot produce a successful check. Restrict artifact access to the project audience. No comment permission is required.
+
+## Optional summary comment
+
+By default the action only produces files and the job summary. The
+`comment.js` helper is opt-in. No write-enabled workflow is installed.
+
+| Job | Credentials | Inputs and outputs |
+| --- | --- | --- |
+| Pull request | Read repository contents | Emit `receipt.json` with both Git object IDs, verdict and CLI version. |
+| Trusted verification | Read repository contents | Resolve the current PR's base and head, recompute from blobs with the same trusted CLI and policy, and compare the full receipt. |
+| Comment writer | PR read and comment write for the target repository | Use verified counts and hashes only. Update one existing bot summary. |
+
+Load the helper from the protected branch. Use a separate trusted job
+serialized by repository and PR number. Do not execute the PR tree,
+downloaded scripts or user-controlled actions in the writer. Keep secrets
+out of the review subprocess. Derive `expected` from trusted event metadata
+and check its repository, workflow and branch. Limit the downloaded JSON
+to the single expected receipt. Never use its fields to choose the PR.
+
+```js
+import { reconcile, githubComments } from './integrations/action/comment.js'
+
+await reconcile({
+  enabled: publish === true,
+  expected, // {repository, number, base, head}
+  report: receiptFromReadOnlyRun,
+  recompute: readIndependentReceipt,
+  api: githubComments(expected, scopedToken),
+})
+```
+
+The trusted `readIndependentReceipt(base, head)` must run a fresh check
+against those exact objects. Supplying the original receipt there defeats
+the integrity check. The writer verifies the live PR again immediately
+before a change. A later push can still occur, so the summary names the
+reviewed SHA. Keep the required check authoritative.
+
+See [workflow event security](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#workflow_run)
+and the [comment API](https://docs.github.com/en/rest/issues/comments).

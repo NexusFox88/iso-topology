@@ -15,7 +15,7 @@ These integrations are previews built from this checkout. Use an artifact for yo
 | Edit in a split view | [VS Code desktop](vscode/) | Apply to the text buffer. Save and undo in VS Code. |
 | Embed a diagram in notes | [Obsidian desktop](obsidian/) | Edit an inline block or open the linked project. |
 | Embed a viewer or editor | [HTML, Node, React, Vue](sdk/) | The host owns the commit and can reject it. |
-| Review a proposed change | [GitHub Action](action/) or [local MCP exercise](agent/) | Read-only reports and a separate candidate. |
+| Review a proposed change | [GitHub Action](action/), [GitLab CI](gitlab/) or [local MCP exercise](agent/) | Read-only reports and a separate candidate. |
 | Keep documentation in sync | [Static site examples](examples/) or [MkDocs](mkdocs/) | Edit the source document, then rebuild. |
 | Trace physical cables or VLANs | [NetBox importer](netbox/) | A new folder of editable projects. No write-back. |
 

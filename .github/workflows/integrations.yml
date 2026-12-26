@@ -215,6 +215,7 @@ jobs:
         run: |
           node integrations/extensions/build.mjs dist/extensions
           cd dist/extensions
+          ISOTOPO_BINARY="$GITHUB_WORKSPACE/dist/isotopo" node author/check.mjs ../author-example
           node cli.js check netbox.json
           node cli.js convert netbox.json office.json network.isotopo.json
           cmp network.isotopo.json ../netbox/office/physical.isotopo.json
