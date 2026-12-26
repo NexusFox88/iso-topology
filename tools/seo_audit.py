@@ -122,6 +122,7 @@ CORE_PAGE_LINKS = {
     # Follow actual reader journeys. The showroom links to onboarding and the
     # comparison; its footer navigation is not a substitute for article links.
     "/": {"/quickstart", "/agent/workflow", COMPARISON},
+    "/zh": {"/zh/quickstart", "/agent/workflow", COMPARISON},
     "/quickstart": {AGENT_GUIDE, LAYOUT_GUIDE, COMPARISON, CLOUD_GUIDE},
     AGENT_GUIDE: {"/quickstart", LAYOUT_GUIDE, COMPARISON},
     LAYOUT_GUIDE: {"/quickstart", AGENT_GUIDE, COMPARISON},

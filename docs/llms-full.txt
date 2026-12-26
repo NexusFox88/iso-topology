@@ -11234,7 +11234,7 @@ Ask your agent to edit an architecture diagram. Trace connections in plan view, 
 <div className="iso-sheet-tools"><a href="/examples/eks-failure-domains">Explore the EKS setup ↗</a><a href="/assets/eks/01-concentrated.isotopo.json" download="01-concentrated.isotopo.json">Download project ↓</a></div></div>
 </section>
 <section className="iso-projects" aria-labelledby="iso-projects-title">
-<div className="iso-project-head"><h2 id="iso-projects-title">Start with an editable example</h2><div className="iso-project-links"><a href="/solutions">Compare two views ↗</a><a href="/gallery">Browse the gallery ↗</a></div></div>
+<div className="iso-project-head"><h2 id="iso-projects-title">Start with an editable example</h2><div className="iso-project-links"><a href="/solutions">Compare views ↗</a><a href="/articles/mermaid-to-isometric-architecture-diagrams">Mermaid vs. 2.5D ↗</a><a href="/gallery">Gallery ↗</a></div></div>
 <div className="iso-project-grid">
 <div><a href="/examples/home-lab"><span style={{background:"#fff9ee"}}><img loading="lazy" src="/assets/field-notes/home-lab.svg" alt="" /></span><h3>Map a home lab ↗</h3></a><p>Add a garage camera and show which recorder pulls its stream.</p><a href="/assets/field-notes/home-lab.isotopo.json" download="home-lab.isotopo.json">Download project ↓</a></div>
 <div><a href="/examples/hybrid-tunnel"><span style={{background:"#081528"}}><img loading="lazy" src="/assets/plates/hybrid-tunnel.svg" alt="" /></span><h3>Trace a private API call ↗</h3></a><p>Follow DNS and VPN traffic separately when an IP works but its hostname fails.</p><a href="/assets/plates/hybrid-tunnel.isotopo.json" download="hybrid-tunnel.isotopo.json">Download project ↓</a></div>
@@ -11311,7 +11311,7 @@ Ask your agent to edit an architecture diagram. Trace connections in plan view, 
     </div>
   </section>
   <section id="start-with-your-agent" className="iso-section iso-start" aria-labelledby="iso-start-title">
-    <div className="iso-start-copy"><h2 id="iso-start-title">Draw your own system</h2><p>Paste the prompt into your coding agent, or install the CLI with npm and Node.js 20 or later.</p><div className="iso-start-links"><a href="/guides/claude-code-architecture-diagram">Start from a repo ↗</a><a href="/getting-started/01-install">Installation guide ↗</a></div></div>
+    <div className="iso-start-copy"><h2 id="iso-start-title">Draw your own system</h2><p>Paste the prompt into your coding agent, or install the CLI with npm and Node.js 20 or later.</p><div className="iso-start-links"><a href="/guides/claude-code-architecture-diagram">From code ↗</a><a href="/agent/workflow">Agent guide ↗</a><a href="/getting-started/01-install">Install ↗</a></div></div>
     <div className="iso-install"><span>npm install -g @nexusfox88/iso-topology@latest</span></div>
     <div className="iso-start-prompt">
 
@@ -18459,7 +18459,7 @@ Source: https://iso-topology.beauty/zh
 <div className="iso-sheet-tools"><a href="/zh/examples/eks-failure-domains">查看 EKS 部署 ↗</a><a href="/assets/eks/01-concentrated.isotopo.json" download="01-concentrated.isotopo.json">下载项目 ↓</a></div></div>
 </section>
 <section className="iso-projects" aria-labelledby="iso-projects-title">
-<div className="iso-project-head"><h2 id="iso-projects-title">选一张图，改成自己的架构</h2><div className="iso-project-links"><a href="/zh/solutions">对照两种视图 ↗</a><a href="/gallery">浏览全部案例 ↗</a></div></div>
+<div className="iso-project-head"><h2 id="iso-projects-title">选一张图，改成自己的架构</h2><div className="iso-project-links"><a href="/zh/solutions">对照视图 ↗</a><a href="/articles/mermaid-to-isometric-architecture-diagrams">Mermaid 对照 (EN) ↗</a><a href="/gallery">案例库 ↗</a></div></div>
 <div className="iso-project-grid">
 <div><a href="/zh/examples/home-lab"><span style={{background:"#fff9ee"}}><img loading="lazy" src="/assets/field-notes/home-lab.svg" alt="" /></span><h3>画出家庭网络 ↗</h3></a><p>给车库添一台摄像头，标出哪台录像机来拉流。</p><a href="/assets/field-notes/home-lab.isotopo.json" download="home-lab.isotopo.json">下载项目 ↓</a></div>
 <div><a href="/zh/examples/hybrid-tunnel"><span style={{background:"#081528"}}><img loading="lazy" src="/assets/plates/hybrid-tunnel.svg" alt="" /></span><h3>排查私有 API 连接 ↗</h3></a><p>IP 可以访问，域名却不通。分开追踪 DNS 查询和 VPN 连接。</p><a href="/assets/plates/hybrid-tunnel.isotopo.json" download="hybrid-tunnel.isotopo.json">下载项目 ↓</a></div>
@@ -18536,7 +18536,7 @@ Source: https://iso-topology.beauty/zh
     </div>
   </section>
   <section id="start-with-your-agent" className="iso-section iso-start" aria-labelledby="iso-start-title">
-    <div className="iso-start-copy"><h2 id="iso-start-title">画一张你自己的架构图</h2><p>把提示词粘贴给编程助手，或用 npm 手动安装命令行工具。需要 Node.js 20 或更高版本。</p><div className="iso-start-links"><a href="/zh/guides/claude-code-architecture-diagram">从代码仓库画图 ↗</a><a href="/zh/getting-started/01-install">安装指南 ↗</a></div></div>
+    <div className="iso-start-copy"><h2 id="iso-start-title">画一张你自己的架构图</h2><p>把提示词粘贴给编程助手，或用 npm 手动安装命令行工具。需要 Node.js 20 或更高版本。</p><div className="iso-start-links"><a href="/zh/guides/claude-code-architecture-diagram">从代码画图 ↗</a><a href="/agent/workflow">Agent 指南 (EN) ↗</a><a href="/zh/getting-started/01-install">安装 ↗</a></div></div>
     <div className="iso-install"><span>npm install -g @nexusfox88/iso-topology@latest</span></div>
     <div className="iso-start-prompt">
 

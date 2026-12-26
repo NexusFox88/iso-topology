@@ -6,7 +6,7 @@ from pathlib import Path
 from unittest.mock import patch
 from urllib.error import HTTPError
 
-from seo_audit import audit, navigation_pages, page_errors, fetch_bytes, MAX_RESPONSE_BYTES, markdown_errors, DISCOVERY_BOTS, core_page_errors
+from seo_audit import CORE_PAGE_LINKS, audit, navigation_pages, page_errors, fetch_bytes, MAX_RESPONSE_BYTES, markdown_errors, DISCOVERY_BOTS, core_page_errors
 
 
 BASE = "https://iso-topology.beauty"
@@ -161,6 +161,14 @@ class AuditTest(unittest.TestCase):
 
 
 class CoreDiscoveryTest(unittest.TestCase):
+    def test_homepage_links_are_in_both_source_pages(self):
+        docs = Path(__file__).resolve().parents[1] / "docs"
+        for route, source in (("/", "index.mdx"), ("/zh", "zh/index.mdx")):
+            with self.subTest(route=route):
+                page = (docs / source).read_text(encoding="utf-8")
+                body = f'<div id="content">{page}</div>'
+                self.assertEqual(core_page_errors(BASE + route, body, CORE_PAGE_LINKS[route]), [])
+
     def test_shell_and_script_cannot_substitute_for_an_article(self):
         body = html(BASE) + '''<nav><a href="/quickstart">Start</a></nav>
         <script>self.data={"body":"Rendered later","href":"/quickstart"}</script>'''
