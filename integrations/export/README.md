@@ -48,3 +48,15 @@ SVG printing. Filters or transparency can be rasterized. Install a font with the
 needed Chinese glyphs on the export machine, inspect the result, then use the PNG
 for consistent glyphs across viewers. Keep a solid background for printers that
 cannot reproduce transparent layers.
+
+## Check the office layout in 3D
+
+With the integration dependencies installed and `ISOTOPO_BINARY` set as above, run
+
+```sh
+node integrations/export/scene.mjs docs/assets/office-network/office-network.isotopo.json office.gltf
+```
+
+Import `office.gltf` in a glTF 2.0 viewer. Select the **Isometric** camera and match the viewport in `extras.viewport` (2629 × 1508 for this drawing). Device names are stable IDs. Each device's label and base elevation are in its extras. One diagram unit maps to 1 cm in this illustrative scene. The vertical axis in glTF is Y. The office example has nine boxes and nine line strips.
+
+The prototype handles one flat office composite of rectangular parts. It uses box dimensions and top colors, with no text meshes or rack detailing. Cable paths are centerlines, so some importers show them only in wireframe. Check `extras.warnings` before using the scene. Use the original project for edits. There is no import of scene changes back into the project.

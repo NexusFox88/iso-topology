@@ -109,3 +109,38 @@ test('the C17 training client can correct a rejected patch without writing its i
     JSON.parse(await read('office-network')),
   )
 })
+
+test('Ticket-only MCP never accepts a write, including a direct tool invocation', () => {
+  const requests = [
+    { method: 'tools/list' },
+    { method: 'tools/call', params: { name: 'read_ticket', arguments: {} } },
+    {
+      method: 'tools/call',
+      params: {
+        name: 'preview_patch',
+        arguments: { from: 'sw_b.port-right', to: 'build.port-left', label: 'C17 · B08' },
+      },
+    },
+  ]
+  const result = execFileSync(
+    process.execPath,
+    [fileURLToPath(new URL('../agent/lab.mjs', import.meta.url)), '--ticket-only'],
+    {
+      input:
+        requests.map((r, i) => JSON.stringify({ ...r, jsonrpc: '2.0', id: i + 1 })).join('\n') +
+        '\n',
+      encoding: 'utf8',
+      timeout: 5000,
+    },
+  )
+    .trim()
+    .split('\n')
+    .map((line) => JSON.parse(line).result)
+  assert.deepEqual(
+    result[0].tools.map((t) => t.name),
+    ['read_ticket'],
+  )
+  assert.equal(JSON.parse(result[1].content[0].text).requestedLabel, 'C17 · B08')
+  assert.equal(result[2].isError, true)
+  assert.match(result[2].content[0].text, /Read-only/)
+})

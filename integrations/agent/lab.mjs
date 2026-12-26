@@ -5,10 +5,14 @@ import { readFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { propose } from './c17.mjs'
 
-const [project, directory] = process.argv.slice(2)
-if (!project || !directory) throw Error('Pass a baseline file and an unused proposal directory.')
-const path = resolve(project)
-const output = resolve(directory)
+const argv = process.argv.slice(2)
+const [project, directory] = argv
+const readOnly = project === '--ticket-only'
+if (readOnly && argv.length !== 1) throw Error('Ticket mode accepts no project paths.')
+if (!readOnly && (!project || !directory || argv.length !== 2))
+  throw Error('Pass a baseline file and an unused proposal directory.')
+const path = readOnly ? null : resolve(project)
+const output = readOnly ? null : resolve(directory)
 const ticket = JSON.parse(
   await readFile(new URL('../../docs/assets/office-network/ticket.json', import.meta.url), 'utf8'),
 )
@@ -51,7 +55,7 @@ async function handle(method, params) {
       serverInfo: { name: 'c17-lab', version: '1.0.0' },
     }
   if (method === 'ping') return {}
-  if (method === 'tools/list') return { tools }
+  if (method === 'tools/list') return { tools: readOnly ? tools.slice(0, 1) : tools }
   if (method !== 'tools/call') return
   const args = params.arguments || {}
   if (params.name === 'read_ticket' && !Object.keys(args).length) {
@@ -63,6 +67,7 @@ async function handle(method, params) {
       mapping: { sw_a: 'Access A', sw_b: 'Access B', build: 'Build 02', nas: 'Network storage' },
     })
   }
+  if (readOnly) return result('Read-only exercise. Only read_ticket is available.', true)
   if (params.name !== 'preview_patch' || Object.keys(args).sort().join(',') !== 'from,label,to')
     return result('Use read_ticket or provide exactly from, to and label.', true)
   const audit = []
