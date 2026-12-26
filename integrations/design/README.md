@@ -71,3 +71,22 @@ The declarations are supplied by the operator. The tool checks the metadata
 and bytes, not the grant itself. Keep local results private unless you can share the
 original assets, their source notes and the editable project. Rebuild without
 the local JSON to get a portable version. No font files are read from your machine.
+
+## Check the direction of a rack uplink
+
+Run `node integrations/design/devices.mjs equipment` with the same CLI. Open
+`equipment/index.html`. Both views use the same named ports. The solid
+connection goes from Edge to Leaf 01. The dashed connection turns twice
+before reaching Rack 07. Open the third study to see two layers separate
+and return while their endpoints follow the moving surfaces.
+
+For a custom host, `iso.json` and `top.json` expose the four ports, projected
+hit polygons and a suggested centered label area for each device. The polygons
+are in projected scene space. Add `data-scene-tx` and `data-scene-ty` from the
+corresponding SVG before mapping to the browser viewport. Use the original
+world coordinates to project ports. The plane footprint is also the static
+fallback if the host lacks a shape renderer.
+
+Keep each `project.isotopo.json` beside its `story.motion.yaml`. Each folder
+also has a static drawing and a text walkthrough. The local player starts
+paused with reduced motion and supports single stepping.

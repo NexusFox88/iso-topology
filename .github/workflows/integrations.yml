@@ -123,6 +123,8 @@ jobs:
           python -m pip install dist/mkdocs/dist/*.whl
           go build -o dist/isotopo ./cmd/isotopo
           PATH="$PWD/dist:$PATH" python integrations/test/mkdocs_site.py
+      - name: Compare CLI and browser SDK results for five revisions
+        run: ISOTOPO_BINARY="$PWD/dist/isotopo" python integrations/test/clients.py
       - name: Verify offline handoff, printed diagrams and revision frames
         run: |
           command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
@@ -141,12 +143,15 @@ jobs:
         run: |
           ISOTOPO_BINARY="$PWD/dist/isotopo" node integrations/design/build.mjs dist/studies
           python integrations/test/design.py dist/studies
+          ISOTOPO_BINARY="$PWD/dist/isotopo" node integrations/design/devices.mjs dist/equipment
+          python integrations/test/hardware.py dist/equipment
       - uses: actions/upload-artifact@v4
         with:
           name: design-studies
           path: |
             dist/studies/
             dist/studies-review/
+            dist/equipment/
           retention-days: 7
           if-no-files-found: error
       - name: Run the notebook twice in clean kernels
