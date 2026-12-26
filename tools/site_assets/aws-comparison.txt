@@ -1,0 +1,12 @@
+AWS image pipeline handoff
+
+The iso-topology build used for this comparison came from NexusFox88/iso-topology
+on 2026-12-21 (original Git revision 36005f8d850c0dfc6dbb17c6b5858fba58849672).
+The test changes the redrive policy by adding a dead-letter queue and a
+directed edge from SQS Jobs. Node positions are fixed in both revisions.
+
+Download the matched input and output files and the comparison script
+https://nexusfox88.github.io/iso-topology/files/a6c1e5e7edd181c404395cfa7a729ba83ddece91b6d608dca5b485fb7ba63658/aws-v2.zip
+SHA-256  a6c1e5e7edd181c404395cfa7a729ba83ddece91b6d608dca5b485fb7ba63658
+
+Extract the archive and run python3 check.py in the extracted directory.

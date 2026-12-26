@@ -3,6 +3,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 mkdir -p dist/playground
 cp playground/* dist/playground/
+python3 tools/export_downloads.py
 # Keep the browser exercises and downloadable projects on the same sources.
 cp docs/assets/aws-agent/before.yaml dist/playground/aws.yaml
 cp docs/assets/read-routing/primary.yaml dist/playground/replica.yaml
