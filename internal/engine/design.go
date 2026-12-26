@@ -28,10 +28,12 @@ func PreviewDesignWithReport(d DesignResult, projection string) (render.SceneRes
 // DesignScene coordinates candidate edits with the existing final render/report
 // pipeline. Candidate choice belongs to editing, not orchestration.
 func DesignScene(doc *model.Document, options DesignOptions) (DesignResult, error) {
-	return designSceneForEdit(doc, options, nil)
+	return DesignSceneForEdit(doc, options, nil)
 }
 
-func designSceneForEdit(doc *model.Document, options DesignOptions, accepted *DesignResult) (DesignResult, error) {
+// DesignSceneForEdit reuses the last accepted scene while laying out a parsed edit.
+// Pass the state returned by ApplyDesignEdit in options.Previous.
+func DesignSceneForEdit(doc *model.Document, options DesignOptions, accepted *DesignResult) (DesignResult, error) {
 	if doc != nil {
 		for _, issue := range diagnostics.Validate(doc) {
 			if issue.Severity == "error" {

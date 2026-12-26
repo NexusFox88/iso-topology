@@ -1,18 +1,21 @@
 // Classic worker. A new worker owns one Go runtime. Never run two different
 // wasm_exec versions or two global Go entry points in the same scope.
 const mark = (stage) => postMessage({ stage })
-async function start({ engine, runtime, reload }) {
+async function start({ engine, runtime, reload, bytes }) {
   if (self.isotopoBridge) throw Error('Engine is already running.')
-  importScripts(runtime)
+  if (!bytes) importScripts(runtime)
   const go = new Go()
   mark('downloading')
-  const response = await fetch(engine, {
-    cache: reload ? 'reload' : 'default',
-    mode: 'same-origin',
-    redirect: 'error',
-  })
-  if (!response.ok) throw Error('Engine download failed (' + response.status + ').')
-  let buffer = await response.arrayBuffer()
+  let buffer = bytes
+  if (!bytes) {
+    const response = await fetch(engine, {
+      cache: reload ? 'reload' : 'default',
+      mode: 'same-origin',
+      redirect: 'error',
+    })
+    if (!response.ok) throw Error('Engine download failed (' + response.status + ').')
+    buffer = await response.arrayBuffer()
+  }
   mark('downloaded')
   const magic = new Uint8Array(buffer)
   if (magic[0] === 31 && magic[1] === 139) {

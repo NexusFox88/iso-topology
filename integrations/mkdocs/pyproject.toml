@@ -1,0 +1,18 @@
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mkdocs-iso-topology"
+version = "0.1.0a1"
+description = "Render local iso-topology diagrams in MkDocs without browser scripts"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+dependencies = ["mkdocs>=1.6,<2"]
+
+[project.entry-points."mkdocs.plugins"]
+iso-topology = "mkdocs_iso_topology:Topology"
+
+[tool.hatch.build.targets.wheel]
+packages = ["mkdocs_iso_topology"]

@@ -21,6 +21,7 @@
     "./assets": "./assets.js",
     "./react": "./react.js",
     "./vue": "./vue.js",
+    "./remark": "./remark.js",
     "./markdown": "./markdown.js",
     "./vite": "./vite.js",
     "./session": "./session.js",

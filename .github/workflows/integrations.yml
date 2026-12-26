@@ -93,7 +93,55 @@ jobs:
           python integrations/test/viewer.py
           python integrations/test/editor.py
           python integrations/test/limits.py
-      - name: Build and hydrate the Next.js and VitePress guides from a packed SDK
+      - name: Package the desktop notes plugin and example vault
+        run: |
+          npm ci --prefix integrations --ignore-scripts --no-audit --no-fund
+          node integrations/obsidian/build.mjs
+          python integrations/obsidian/examples.py dist/Office
+          mkdir -p dist/Office/.obsidian/plugins
+          cp -R dist/obsidian/iso-topology dist/Office/.obsidian/plugins/
+          cp integrations/obsidian/README.md dist/Office/
+          (cd dist && zip -qr Office.zip Office)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: obsidian-desktop
+          path: dist/Office.zip
+          retention-days: 7
+          if-no-files-found: error
+      - name: Build and install the MkDocs wheel
+        run: |
+          python -m pip install build mkdocs==1.6.1 mkdocs-material==9.8.3
+          node integrations/mkdocs/build.mjs
+          python -m build --wheel dist/mkdocs
+          python -m pip install dist/mkdocs/dist/*.whl
+          go build -o dist/isotopo ./cmd/isotopo
+          PATH="$PWD/dist:$PATH" python integrations/test/mkdocs_site.py
+      - name: Compare both README images and reject a stale diagram
+        run: |
+          export PATH="$PWD/dist:$PATH"
+          python integrations/examples/github/create.py dist/office
+          cmp dist/office/images/iso.svg docs/assets/office-network/office-network.svg
+          cmp dist/office/images/top.svg docs/assets/office-network/office-network-flat.svg
+          cd dist/office
+          python -I update.py --check
+          echo '<!-- out of date -->' >> images/top.svg
+          if python -I update.py --check; then exit 1; fi
+          python -I update.py
+          python -I update.py --check
+          (cd .. && zip -qr office.zip office)
+      - name: Build the Next.js, VitePress and Docusaurus guides from a packed SDK
         run: |
           bash integrations/examples/build.sh
           python integrations/test/guides.py
+          python integrations/test/docusaurus.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: documentation
+          path: |
+            dist/office.zip
+            dist/mkdocs/dist/*.whl
+            dist/office-mk/mkdocs/
+            dist/office-mk/material/
+            dist/field-guide/examples/docusaurus/build/
+          retention-days: 7
+          if-no-files-found: error

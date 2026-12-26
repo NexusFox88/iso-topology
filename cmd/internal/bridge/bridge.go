@@ -134,27 +134,34 @@ func (session *Session) Execute(raw []byte) (out Response) {
 	}
 	var doc *iso.Document
 	var err error
-	switch r.Format {
-	case "yaml":
-		doc, err = iso.ParseYAML([]byte(r.Source))
-	case "json":
-		doc, err = iso.ParseJSON([]byte(r.Source))
-	default:
-		return failure("unsupported", "format", "Use YAML, JSON or a YAML/JSON project.")
-	}
-	if err != nil {
-		return failure("invalidInput", "source", err.Error())
-	}
-	if len(iso.PartIDs(doc)) > MaxNodes {
-		return failure("limitExceeded", "source", "Use the native CLI for more than 40 nodes.")
+	// Only a byte-identical project from a successful preview has already
+	// passed the parser and node limit. Always check the actual edited source.
+	reuse := r.Edit != nil && previous != nil && session.source == project
+	if !reuse {
+		switch r.Format {
+		case "yaml":
+			doc, err = iso.ParseYAML([]byte(r.Source))
+		case "json":
+			doc, err = iso.ParseJSON([]byte(r.Source))
+		default:
+			return failure("unsupported", "format", "Use YAML, JSON or a YAML/JSON project.")
+		}
+		if err != nil {
+			return failure("invalidInput", "source", err.Error())
+		}
+		if len(iso.PartIDs(doc)) > MaxNodes {
+			return failure("limitExceeded", "source", "Use the native CLI for more than 40 nodes.")
+		}
 	}
 	opts := iso.DesignOptions{Previous: previous}
 	out = Response{Protocol: 1}
 	if r.Edit != nil {
 		var edited []byte
 		if previous != nil {
-			if session.source == project {
-				edited, design, err = engine.ApplyDesignOpFromResult(r.Format, []byte(r.Source), *r.Edit, opts, session.design)
+			if reuse {
+				var state iso.LayoutState
+				edited, state, err = editing.ApplyDesignEdit(r.Format, []byte(r.Source), *r.Edit, session.design)
+				opts.Previous = &state
 			} else {
 				edited, design, err = iso.ApplyDesignOpText(r.Format, []byte(r.Source), *r.Edit, opts)
 			}
@@ -175,6 +182,12 @@ func (session *Session) Execute(raw []byte) (out Response) {
 		}
 		if err != nil {
 			return failure("invalidInput", "edit", err.Error())
+		}
+		if reuse {
+			design, err = engine.DesignSceneForEdit(doc, opts, &session.design)
+			if err != nil {
+				return failure("invalidInput", "edit", err.Error())
+			}
 		}
 		out.Source = string(edited)
 		if previous != nil {

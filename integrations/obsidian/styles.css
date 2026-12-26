@@ -1,0 +1,48 @@
+.isotopo-note {
+  margin: 1em 0;
+  --iso-text: var(--text-normal);
+  --iso-surface: var(--background-primary);
+  --iso-height: clamp(280px, 45vh, 560px);
+  border: 1px solid var(--background-modifier-border);
+}
+.isotopo-note .isotopo-tools {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  padding: 0.6rem;
+  justify-content: flex-end;
+}
+.isotopo-note small {
+  padding: 0.5rem 0.75rem;
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+}
+.isotopo-note video {
+  width: 100%;
+}
+.isotopo-note-modal {
+  width: min(95vw, 1300px);
+  --iso-height: clamp(300px, 58vh, 660px);
+}
+.isotopo-note-modal .modal-content {
+  overflow: auto;
+}
+.isotopo-note iso-diagram[hidden],
+.isotopo-note video[hidden] {
+  display: none !important;
+}
+.isotopo-note small:not([hidden]) {
+  display: block;
+}
+.isotopo-note .isotopo-tools button {
+  background: transparent;
+  box-shadow: none;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 2px;
+}
+.isotopo-note .isotopo-tools button:hover {
+  background: var(--background-modifier-hover);
+}
+.isotopo-note .isotopo-tools button:first-child {
+  margin-right: auto;
+}

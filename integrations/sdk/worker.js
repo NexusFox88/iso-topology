@@ -6,6 +6,32 @@ export function createWorkerEngine({ assets, timeout = 8000, onStage = () => {} 
     throw new DiagramError('assetDenied', 'Serve the engine locally.')
   if (!base.pathname.endsWith('/')) base.pathname += '/'
   const asset = (name) => new URL(name, base).href
+  return workerClient(
+    () => new Worker(asset('worker-runtime.js')),
+    (full, reload) => {
+      const engine =
+        (full ? 'engine' : 'lite') + (globalThis.DecompressionStream ? '.wasm.gz' : '.wasm')
+      return { reload, engine: asset(engine), runtime: asset('wasm_exec.js') }
+    },
+    timeout,
+    onStage,
+  )
+}
+
+// Bundled desktop hosts supply their own precompiled worker and engine.
+// No project-provided path or URL is evaluated.
+export function createEmbeddedEngine({ spawn, lite, timeout = 8000, onStage = () => {} }) {
+  return workerClient(
+    spawn,
+    (full) => {
+      if (full) throw new DiagramError('unsupported', 'Open this diagram with the full CLI.')
+      return { bytes: lite }
+    },
+    timeout,
+    onStage,
+  )
+}
+function workerClient(spawn, init, timeout, onStage) {
   const pending = new Map()
   let id = 0,
     reload = false,
@@ -31,7 +57,7 @@ export function createWorkerEngine({ assets, timeout = 8000, onStage = () => {} 
       onStage(full ? 'loading-full' : 'loading-lite')
       let instance
       try {
-        instance = new Worker(asset('worker-runtime.js'))
+        instance = spawn()
       } catch (e) {
         rejectAll('runtimeFailed', e.message)
         return
@@ -68,11 +94,11 @@ export function createWorkerEngine({ assets, timeout = 8000, onStage = () => {} 
       instance.onerror = (e) => {
         if (worker === instance) rejectAll('runtimeFailed', e.message || 'Cannot load the worker.')
       }
-      const engine =
-        (full ? 'engine' : 'lite') + (globalThis.DecompressionStream ? '.wasm.gz' : '.wasm')
-      instance.postMessage({
-        init: { reload, engine: asset(engine), runtime: asset('wasm_exec.js') },
-      })
+      try {
+        instance.postMessage({ init: init(full, reload) })
+      } catch (err) {
+        rejectAll(err.code ?? 'runtimeFailed', err.message)
+      }
     }
     if (ready)
       for (const [id, job] of pending) {

@@ -4,3 +4,9 @@ export function createWorkerEngine(options: {
   timeout?: number
   onStage?: (stage: string) => void
 }): Engine
+export function createEmbeddedEngine(options: {
+  spawn: () => Worker
+  lite: Uint8Array
+  timeout?: number
+  onStage?: (stage: string) => void
+}): Engine

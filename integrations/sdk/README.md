@@ -107,3 +107,24 @@ Choose a connection to change either endpoint and its label. Choose a device to 
 Use `open(source, {origin:'reference'})` for inspection only. Before unmounting, check `editor.snapshot()?.dirty` and finish any save. Calling `load` with a different project refuses pending edits unless the host explicitly passes `discard: true`. An engine supplied by the host stays under host ownership.
 
 For a custom UI, import `createSession` from `@nexusfox88/iso-topology-sdk/session`. Pass the same document, ID, version and commit callback with a matching engine. Subscribe with `notify`. Each event carries a document ID, revision, origin and request ID. Dispose the session when finished.
+
+## Docusaurus and MDX
+
+The `remark` export compiles `isotopo` blocks to a figure with a caption. Install `markdown-it` alongside the SDK and make a compatible `isotopo` binary available at build time. In your Docusaurus config, use
+
+```js
+import remarkTopology from '@nexusfox88/iso-topology-sdk/remark'
+
+export default {
+  // Keep the site's URL, base URL and other options.
+  presets: [['classic', {
+    docs: {remarkPlugins: [[remarkTopology, {root: process.cwd()}]]},
+  }]],
+}
+```
+
+Paths resolve from each MDX file, including translations and older versions. Give the block a caption after the language name or set `alt` in the reference. The rendered SVG is embedded as a data URL. Allow `data:` in your site's `img-src` policy. A static page downloads no WebAssembly.
+
+For a switchable view, set `component: 'NetworkFigure'` and register the component in `src/theme/MDXComponents.js`. It receives `src`, `alternate`, `view` and `alt`. The [bilingual example](../examples/docusaurus/) shows the initial image before hydration and adds view switching and enlargement afterwards. This opt-in includes both SVGs in the MDX bundle.
+
+For Python documentation sites, use the [MkDocs plugin](../mkdocs/). To put both images directly in a GitHub README, run `python3 integrations/examples/github/create.py /path/to/new-directory` from the repository root with `isotopo` on PATH.

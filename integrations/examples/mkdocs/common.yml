@@ -1,0 +1,8 @@
+site_name: Office network
+site_url: https://example.org/manual/
+use_directory_urls: false
+exclude_docs: |
+  *.isotopo.json
+nav:
+  - Rack: index.md
+  - Cable schedule: field/cable.md

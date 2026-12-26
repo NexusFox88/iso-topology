@@ -1,0 +1,10 @@
+{
+  "id": "iso-topology",
+  "name": "iso-topology",
+  "version": "0.1.0",
+  "minAppVersion": "1.8.0",
+  "description": "Preview architecture diagrams in notes, follow local projects and edit an inline diagram.",
+  "author": "NexusFox88",
+  "authorUrl": "https://github.com/NexusFox88",
+  "isDesktopOnly": true
+}

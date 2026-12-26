@@ -24,3 +24,13 @@ for host in next vitepress; do
     npm run build
   )
 done
+
+site="$out/examples/docusaurus"
+mkdir -p "$site/network"
+cp -R integrations/examples/docusaurus/. "$site/"
+cp docs/assets/office-network/office-network.isotopo.json "$site/network/office.isotopo.json"
+(
+  cd "$site"
+  npm ci --prefix "$site" --install-links --ignore-scripts --no-fund --no-audit
+  DOCUSAURUS_TELEMETRY_DISABLED=1 node_modules/.bin/docusaurus build
+)
