@@ -98,31 +98,52 @@ def guide_captions(timeline, check):
 
 
 def downloads(pin):
-    # Mintlify serves the videos but returns 404 for ZIP files. Link both
-    # translations and the original download URLs to the same Git snapshot.
-    host = 'https://raw.githubusercontent.com/NexusFox88/iso-topology/'
-    paths = {f'/assets/motion/{name}.zip' for name in DEMO}
+    # Keep old download keys available even when a walkthrough is rebuilt.
+    import sys
+    sys.path.insert(0, str(ROOT / 'tools'))
+    from site_assets import INDEX, URL, index, object_key, source
+
+    files = index()
     docs = ROOT / 'docs'
     config = docs / 'docs.json'
     redirects = {r['source']: r['destination'] for r in json.loads(config.read_bytes())['redirects']}
-    revision = redirects['/assets/motion/sql.zip'].removeprefix(host).split('/')[0]
-    if not re.fullmatch('[0-9a-f]{40}', revision):
-        raise ValueError('Pin motion ZIP links to a full Git commit')
-    if pin:
-        subprocess.run(['git', 'diff', '--exit-code', '--quiet', 'HEAD', '--', DEST], cwd=ROOT, check=True)
-        target = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
-    for path in paths:
-        if redirects.get(path) != f'{host}{revision}/docs{path}':
-            raise ValueError(f'Wrong motion download redirect for {path}')
     guides = [docs / lang / 'guides/animate-a-path.md' for lang in ('', 'zh')]
-    for guide in guides:
-        links = re.findall(r'\]\(([^)]*/assets/motion/[^)]*\.zip)\)', guide.read_text())
-        if set(links) != {redirects[p] for p in paths}:
-            raise ValueError(f'Check the motion ZIP links in {guide}')
+    pages = {p: p.read_text(encoding='utf-8') for p in [config, *guides]}
+    for name in DEMO:
+        path = f'/assets/motion/{name}.zip'
+        old = redirects[path]
+        archive = DEST / (name + '.zip')
+        key = object_key(archive)
+        target = URL + key
+        if not old.startswith(URL) or old.removeprefix(URL) not in files:
+            raise ValueError(f'Unknown motion download for {path}')
+        if old != target:
+            if not pin:
+                raise ValueError(f'Stale motion download for {path}')
+            previous = old.removeprefix(URL)
+            if files[previous] == 'docs' + path:
+                data = subprocess.check_output(['git', 'show', 'HEAD:docs' + path], cwd=ROOT)
+                if sha256(data).hexdigest() != previous.split('/')[0]:
+                    raise ValueError(f'Archive the previous bytes of {path} before updating the index')
+                saved = INDEX.parent / 'archive' / previous
+                saved.parent.mkdir(exist_ok=True, parents=True)
+                if not saved.exists():
+                    saved.write_bytes(data)
+                files[previous] = saved.relative_to(ROOT).as_posix()
+            source(previous, files)
+            files[key] = 'docs' + path
+        source(key, files)
+        for guide in guides:
+            if '](' + old + ')' not in pages[guide]:
+                raise ValueError(f'Check the link to {path} in {guide}')
+        if pin:
+            for page in pages:
+                pages[page] = pages[page].replace(old, target)
     if pin:
-        for page in [config, *guides]:
-            page.write_text(page.read_text().replace(f'{host}{revision}/docs/assets/motion/',
-                                                     f'{host}{target}/docs/assets/motion/'))
+        INDEX.write_text(json.dumps(files, indent=2, sort_keys=True) + '\n', encoding='utf-8')
+        for page, body in pages.items():
+            page.write_text(body, encoding='utf-8')
+
 
 
 def build(check, videos=False):
@@ -184,7 +205,7 @@ if __name__ == '__main__':
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument('--check', action='store_true')
     mode.add_argument('--videos', action='store_true', help='Rebuild the six captioned MP4s and their source index')
-    mode.add_argument('--pin-downloads', action='store_true', help='Point both guides at ZIPs committed in HEAD')
+    mode.add_argument('--pin-downloads', action='store_true', help='Pin both guides to the SHA-256 of each downloadable ZIP')
     opts = parser.parse_args()
     if opts.check or opts.pin_downloads:
         downloads(opts.pin_downloads)

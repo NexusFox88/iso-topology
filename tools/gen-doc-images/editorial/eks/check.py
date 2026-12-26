@@ -18,7 +18,10 @@ for name, expected in manifest.items():
     assert hashlib.sha256(data).hexdigest() == expected, name
     if name.endswith(".png"):
         assert struct.unpack(">II", data[16:24]) == (2112, 1188)
-    if not name.endswith(".svg"):
+    if name.endswith(".vtt"):
+        url = f"https://nexusfox88.github.io/iso-topology/files/{expected}/{name}"
+        assert all(f'src="{url}"' in page for page in pages), name
+    elif not name.endswith(".svg"):
         assert all("/assets/eks/" + name in page for page in pages), name
 
 

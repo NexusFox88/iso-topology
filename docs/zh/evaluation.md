@@ -6,7 +6,7 @@ description: "下载可编辑工程，动手加队列、配置 AWS 死信队列�
 
 两份工程导出的 SVG 逐字节相同，其中一份却把 Worker 的保存坐标改了。评审同事提交的架构图时，你会怎么发现这个问题？
 
-[**下载评测包** · ZIP，1.9 MiB](https://raw.githubusercontent.com/NexusFox88/iso-topology/d159ce116ba10aca1e77b3994f795f449a0c24ad/docs/assets/labs/reviewer-v1.zip) · [查看检查脚本](https://github.com/NexusFox88/iso-topology/blob/d159ce116ba10aca1e77b3994f795f449a0c24ad/tools/labs/reviewer/check.py) · [English](/evaluation)
+[**下载评测包** · ZIP，1.9 MiB](https://nexusfox88.github.io/iso-topology/files/3c2eab75afd1c1d2c8ea22502091d904a6f37f5c3f32a5e0ceb10dae8c653465/reviewer-v1.zip) · [查看检查脚本](https://nexusfox88.github.io/iso-topology/files/e64edb240ee6d313d6ff2a92d2a19144d43c0fb8fef342c783422232dc40495c/check.py) · [English](/evaluation)
 
 ![左图中 API 直接把任务交给 Worker，右图中任务经过 Queue。五个原有节点位置不变。](/assets/articles/queue-edit/comparison.svg)
 
@@ -61,4 +61,4 @@ isotopo review queue/before.isotopo.json queue/after.isotopo.json
 
 ## 留下自己的评测记录
 
-样例由项目维护者制作。自动检查只重放 CLI 操作，无法评价可读性、替你操作 Studio，或说明某个模型的成功率。复制一份[空白记录表](https://github.com/NexusFox88/iso-topology/blob/d159ce116ba10aca1e77b3994f795f449a0c24ad/tools/labs/reviewer/scorecard.csv)，记下版本、实际结果、重试次数、人工修改和遗留问题。跳过的任务留空。
+样例由项目维护者制作。自动检查只重放 CLI 操作，无法评价可读性、替你操作 Studio，或说明某个模型的成功率。复制一份[空白记录表](https://nexusfox88.github.io/iso-topology/files/7f184fc914932b5022f934b2525f32fcf597e532d77ebdad540cf8df46b0bced/scorecard.csv)，记下版本、实际结果、重试次数、人工修改和遗留问题。跳过的任务留空。

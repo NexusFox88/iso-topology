@@ -7,12 +7,12 @@ server and Studio editor. Describe a system to your agent, export an SVG, and ke
 the editable project for the next change. Source and layout stay in local files.
 Apache-2.0 licensed; no separate model API key is required by the renderer.
 
-![A real 2.5D isometric architecture diagram showing a client, API, Redis, Postgres and background worker](https://raw.githubusercontent.com/NexusFox88/iso-topology/482d4e7941d0c9b4e346e88097964e2c8c69248e/docs/assets/articles/queue-edit/before.png)
+![A real 2.5D isometric architecture diagram showing a client, API, Redis, Postgres and background worker](https://nexusfox88.github.io/iso-topology/files/ec43d2606b0bc2db515b15a578c9ea469b57e388f20698613524cd853f2ad975/before.png)
 
 A background-job system rendered by iso-topology. These services are the subject
 of the drawing; you do not need to deploy them to create the diagram.
 
-[View SVG](https://raw.githubusercontent.com/NexusFox88/iso-topology/482d4e7941d0c9b4e346e88097964e2c8c69248e/docs/assets/articles/queue-edit/before.svg) · [Download editable project](https://raw.githubusercontent.com/NexusFox88/iso-topology/482d4e7941d0c9b4e346e88097964e2c8c69248e/docs/assets/articles/queue-edit/before.isotopo.json) · [View source](https://github.com/NexusFox88/iso-topology/blob/482d4e7941d0c9b4e346e88097964e2c8c69248e/docs/assets/articles/queue-edit/before.yaml)
+[View SVG](https://nexusfox88.github.io/iso-topology/files/b6ee967c069487bb59827d519e8291a9dcc3b8341f5922dad7d4daf0f305b209/before.svg) · [Download editable project](https://nexusfox88.github.io/iso-topology/files/bde4c366a413a4853638f0143c63c59f10e7f9dddc6ccaed1831bd6e40cac20f/before.isotopo.json) · [View source](https://nexusfox88.github.io/iso-topology/files/75df2766841aecfac2f900a546f5df1f19d21fbc8c794402ac3088a2323cad55/before.yaml)
 
 ## Connect your agent
 
@@ -92,7 +92,7 @@ all existing node IDs and positions. Save a revised SVG and project,
 check the result, and explain what changed.
 ```
 
-![Before and after a queue is inserted between the API and worker, with the original five nodes in the same positions](https://raw.githubusercontent.com/NexusFox88/iso-topology/482d4e7941d0c9b4e346e88097964e2c8c69248e/docs/assets/articles/queue-edit/comparison.png)
+![Before and after a queue is inserted between the API and worker, with the original five nodes in the same positions](https://nexusfox88.github.io/iso-topology/files/ca37f80a3cd3e46e623ed615369ee61aca1267dc909a39fa13c2db55417f881b/comparison.png)
 
 This reproducible example reserves room in its starting layout. The edit adds one
 node and replaces the API-to-worker connection with two connections:
@@ -108,7 +108,7 @@ confirm that all **five existing node positions are unchanged** and reopening th
 saved project produces identical SVG. The report records zero node overlaps and
 connector crossings, with one unresolved route-clearance warning retained.
 
-[Full source diff](https://github.com/NexusFox88/iso-topology/blob/482d4e7941d0c9b4e346e88097964e2c8c69248e/docs/assets/articles/queue-edit/change.diff) · [Revised SVG](https://raw.githubusercontent.com/NexusFox88/iso-topology/482d4e7941d0c9b4e346e88097964e2c8c69248e/docs/assets/articles/queue-edit/after.svg) · [Revised project](https://raw.githubusercontent.com/NexusFox88/iso-topology/482d4e7941d0c9b4e346e88097964e2c8c69248e/docs/assets/articles/queue-edit/after.isotopo.json) · [Verification results](https://github.com/NexusFox88/iso-topology/blob/482d4e7941d0c9b4e346e88097964e2c8c69248e/docs/assets/articles/queue-edit/verification.json) · [Reproduce the example](https://iso-topology.beauty/articles/edit-architecture-diagrams-with-ai)
+[Full source diff](https://nexusfox88.github.io/iso-topology/files/cf2d2ff65da17443ffde89fe794189f0fc17fb2e74f11d4543d258c5e89f3b34/change.diff) · [Revised SVG](https://nexusfox88.github.io/iso-topology/files/736308fea4802aa57c0e1748f17bce821ac5ab903b2a1da70dd6519225c0fab7/after.svg) · [Revised project](https://nexusfox88.github.io/iso-topology/files/63eb98b7da10e8a90bb6d0a6d31c295322ae3e43fa0c255dfbbdd0bfee24dd0b/after.isotopo.json) · [Verification results](https://nexusfox88.github.io/iso-topology/files/f5d9090ee9438b0e4e38b9d9caa77ac38d1b48efc29428e4c35c5f97bded1415/verification.json) · [Reproduce the example](https://iso-topology.beauty/articles/edit-architecture-diagrams-with-ai)
 
 ## Adjust it in Studio
 

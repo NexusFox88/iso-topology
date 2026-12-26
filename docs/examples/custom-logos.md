@@ -17,7 +17,7 @@ The delivery team has a new logo. You have the dispatch diagram. Your colleague 
 
 Kite is a fictional parcel carrier. A customer order arrives by way of **Store → Orders**. A barcode scan comes straight from **Depot**. They meet at the same dispatch service. This distinction matters when a shipment is booked but the parcel hasn't arrived.
 
-Download the [Kite exercise](https://raw.githubusercontent.com/NexusFox88/iso-topology/d65df9ace472c1b95f7f6e3f1aaaacb332046773/docs/assets/labs/kite-v1.zip) and unpack it. Give your coding agent access to that directory. For a fresh drawing, use only `brief.md` and `brand/` as inputs. The eight SVGs include a spare, `kite.svg`, for the designer.
+Download the [Kite exercise](https://nexusfox88.github.io/iso-topology/files/f83762963eab1d70b0919be77a55a912257e21f701eb0680d75f2e92c0ac8181/kite-v1.zip) and unpack it. Give your coding agent access to that directory. For a fresh drawing, use only `brief.md` and `brand/` as inputs. The eight SVGs include a spare, `kite.svg`, for the designer.
 
 ```text wrap
 Read brief.md and list the SVGs in ./brand/. Use iso-topology to draw the six links in the brief. Match filenames to services, use dispatch.svg for Dispatch and leave kite.svg for my edit.
@@ -43,10 +43,10 @@ Open the address printed by Studio. To jump straight here with the bundled [draf
 2. Change the label to **Kite Hub**. Scroll to **Icon**, select **Replace…** and pick `brand/kite.svg`.
 3. Click **Update** and wait for the save. The arrow becomes a three-piece kite. The six connections stay in place.
 
-<video controls playsInline preload="none" width="100%" crossOrigin="anonymous" poster="/assets/kite/brand-folder.png" aria-label="From local SVGs to a new logo in Studio and an offline export">
+<video data-caption-en="https://nexusfox88.github.io/iso-topology/files/18a9fecb609475f16d287da1de5f2d391a960a6df134842958a09f316118fbba/en.vtt" data-caption-zh="https://nexusfox88.github.io/iso-topology/files/55b0cc3cea16f8d46b96ece80a8a119734c0ae7bb744e754bbe48c494fd108c2/zh.vtt" controls playsInline preload="none" width="100%" crossOrigin="anonymous" poster="/assets/kite/brand-folder.png" aria-label="From local SVGs to a new logo in Studio and an offline export">
 <source src="/assets/kite/walkthrough.mp4" type="video/mp4" />
-<track kind="captions" src="https://cdn.jsdelivr.net/gh/NexusFox88/iso-topology@d65df9ace472c1b95f7f6e3f1aaaacb332046773/docs/assets/kite/en.vtt" srcLang="en" label="English" />
-<track kind="captions" src="https://cdn.jsdelivr.net/gh/NexusFox88/iso-topology@d65df9ace472c1b95f7f6e3f1aaaacb332046773/docs/assets/kite/zh.vtt" srcLang="zh" label="中文" />
+<track kind="captions" src="https://nexusfox88.github.io/iso-topology/files/18a9fecb609475f16d287da1de5f2d391a960a6df134842958a09f316118fbba/en.vtt" srcLang="en" label="English" />
+<track kind="captions" src="https://nexusfox88.github.io/iso-topology/files/55b0cc3cea16f8d46b96ece80a8a119734c0ae7bb744e754bbe48c494fd108c2/zh.vtt" srcLang="zh" label="中文" />
 </video>
 
 The silent recording starts with the source Codex wrote. It replays the local commands, then shows the Studio edit using browser automation at 0:09. At 0:25 the CLI loses access to the network and the brand folder. Its offline SVG matches the approved export byte for byte. [Download MP4](/assets/kite/walkthrough.mp4).

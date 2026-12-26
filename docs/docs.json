@@ -387,71 +387,71 @@
     },
     {
       "source": "/assets/agent-handoff-0.23.8/claude-request.txt",
-      "destination": "https://raw.githubusercontent.com/NexusFox88/iso-topology/a57edfb7158bd4a58742f71f42aa82c17dacfe75/docs/assets/agent-handoff-0.23.8/claude-request.txt"
+      "destination": "https://nexusfox88.github.io/iso-topology/files/dd5cf97218ab166885094216a8067508932c1f90c343f295d9251de80d48a500/claude-request.txt"
     },
     {
       "source": "/assets/architecture-change-record.txt",
-      "destination": "https://raw.githubusercontent.com/NexusFox88/iso-topology/7cfbd37f7aaab11a9dc023de4d692616b72607eb/docs/assets/architecture-change-record.txt"
+      "destination": "https://nexusfox88.github.io/iso-topology/files/85fe0977fbc839247441b3620721cb7684b011165027fa3d0a2776385c7dc399/architecture-change-record.txt"
     },
     {
       "source": "/assets/motion/assembly.zip",
-      "destination": "https://raw.githubusercontent.com/NexusFox88/iso-topology/ecd6f8ec6030cbe0285da6bb7b31753ad921052d/docs/assets/motion/assembly.zip"
+      "destination": "https://nexusfox88.github.io/iso-topology/files/566b25998a97a9d63b6e95d9f85cc7dc42b3c6c830dd6e0a9c2f146995429933/assembly.zip"
     },
     {
       "source": "/assets/motion/aws.zip",
-      "destination": "https://raw.githubusercontent.com/NexusFox88/iso-topology/ecd6f8ec6030cbe0285da6bb7b31753ad921052d/docs/assets/motion/aws.zip"
+      "destination": "https://nexusfox88.github.io/iso-topology/files/9cc65762e40b0809388ffdd468ba805dacbd6b12dfa160ec414b7dfe1707099e/aws.zip"
     },
     {
       "source": "/assets/motion/clickhouse.zip",
-      "destination": "https://raw.githubusercontent.com/NexusFox88/iso-topology/ecd6f8ec6030cbe0285da6bb7b31753ad921052d/docs/assets/motion/clickhouse.zip"
+      "destination": "https://nexusfox88.github.io/iso-topology/files/c64322d905a31afca72857216ea788f549a9768e09d44a8b06d81ed2cf4e1760/clickhouse.zip"
     },
     {
       "source": "/assets/motion/gcp.zip",
-      "destination": "https://raw.githubusercontent.com/NexusFox88/iso-topology/ecd6f8ec6030cbe0285da6bb7b31753ad921052d/docs/assets/motion/gcp.zip"
+      "destination": "https://nexusfox88.github.io/iso-topology/files/4467c7dcbd16d25058b49eb1d0e2df70c002db7a6c4e893aafc3893784dee428/gcp.zip"
     },
     {
       "source": "/assets/motion/join.zip",
-      "destination": "https://raw.githubusercontent.com/NexusFox88/iso-topology/ecd6f8ec6030cbe0285da6bb7b31753ad921052d/docs/assets/motion/join.zip"
+      "destination": "https://nexusfox88.github.io/iso-topology/files/206a8b4143323bde43a5fee9f6daf60b098931a288b5ec81d5ec4a8428643b7d/join.zip"
     },
     {
       "source": "/assets/motion/kubernetes.zip",
-      "destination": "https://raw.githubusercontent.com/NexusFox88/iso-topology/ecd6f8ec6030cbe0285da6bb7b31753ad921052d/docs/assets/motion/kubernetes.zip"
+      "destination": "https://nexusfox88.github.io/iso-topology/files/029776b29e11a358048be1a848cffc00cd420fcc89d6ffdfc6d3fbfe3c5c4e5e/kubernetes.zip"
     },
     {
       "source": "/assets/motion/layers.zip",
-      "destination": "https://raw.githubusercontent.com/NexusFox88/iso-topology/ecd6f8ec6030cbe0285da6bb7b31753ad921052d/docs/assets/motion/layers.zip"
+      "destination": "https://nexusfox88.github.io/iso-topology/files/643b27680a423c23b26492d8b11693f77bf3cedaf630c84f26b4008820b58c71/layers.zip"
     },
     {
       "source": "/assets/motion/level.zip",
-      "destination": "https://raw.githubusercontent.com/NexusFox88/iso-topology/ecd6f8ec6030cbe0285da6bb7b31753ad921052d/docs/assets/motion/level.zip"
+      "destination": "https://nexusfox88.github.io/iso-topology/files/5f5d181258a7513a2d2636533da2f75620055dd5fab40f818a56415a8c89c74e/level.zip"
     },
     {
       "source": "/assets/motion/queue.zip",
-      "destination": "https://raw.githubusercontent.com/NexusFox88/iso-topology/ecd6f8ec6030cbe0285da6bb7b31753ad921052d/docs/assets/motion/queue.zip"
+      "destination": "https://nexusfox88.github.io/iso-topology/files/733580b271d83a6cf1dda20f859a5159722274f965f260e58e8983b6cea245a9/queue.zip"
     },
     {
       "source": "/assets/motion/regions.zip",
-      "destination": "https://raw.githubusercontent.com/NexusFox88/iso-topology/ecd6f8ec6030cbe0285da6bb7b31753ad921052d/docs/assets/motion/regions.zip"
+      "destination": "https://nexusfox88.github.io/iso-topology/files/2f54187c3ca55048d7fedb0173b8fc92de867823dc7e7ce9508db8cb6478c0bc/regions.zip"
     },
     {
       "source": "/assets/motion/sql.zip",
-      "destination": "https://raw.githubusercontent.com/NexusFox88/iso-topology/ecd6f8ec6030cbe0285da6bb7b31753ad921052d/docs/assets/motion/sql.zip"
+      "destination": "https://nexusfox88.github.io/iso-topology/files/ffefd27827615358e5c3cd1d9f9b77e7265c0d8e14b128edb0a6cadf04480ffd/sql.zip"
     },
     {
       "source": "/assets/motion/store-wrong.zip",
-      "destination": "https://raw.githubusercontent.com/NexusFox88/iso-topology/ecd6f8ec6030cbe0285da6bb7b31753ad921052d/docs/assets/motion/store-wrong.zip"
+      "destination": "https://nexusfox88.github.io/iso-topology/files/7dcfa8b2f08422f86ddfca554f695782a1f99213832dfb58484fcdcc547f9edf/store-wrong.zip"
     },
     {
       "source": "/assets/motion/store.zip",
-      "destination": "https://raw.githubusercontent.com/NexusFox88/iso-topology/ecd6f8ec6030cbe0285da6bb7b31753ad921052d/docs/assets/motion/store.zip"
+      "destination": "https://nexusfox88.github.io/iso-topology/files/ce2b9ed35022a37c45bd976dcb9f4e6a4e9e3706d44ffcb97786f43d41fcd494/store.zip"
     },
     {
       "source": "/assets/motion/tool-loop.zip",
-      "destination": "https://raw.githubusercontent.com/NexusFox88/iso-topology/ecd6f8ec6030cbe0285da6bb7b31753ad921052d/docs/assets/motion/tool-loop.zip"
+      "destination": "https://nexusfox88.github.io/iso-topology/files/27988ff41bfa6200ddd543acd270332f555e01f978d77c6adaa5908fa52a86fc/tool-loop.zip"
     },
     {
       "source": "/assets/motion/webhook.zip",
-      "destination": "https://raw.githubusercontent.com/NexusFox88/iso-topology/ecd6f8ec6030cbe0285da6bb7b31753ad921052d/docs/assets/motion/webhook.zip"
+      "destination": "https://nexusfox88.github.io/iso-topology/files/e4840599c6533c68a0b07b0d73708d38e8680a6f9b3c7cc0c0d22e981008a033/webhook.zip"
     }
   ],
   "background": {

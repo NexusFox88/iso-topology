@@ -6,7 +6,7 @@ description: "Try a queue insertion, an AWS dead-letter queue and a logo swap. I
 
 Two revisions produce byte-identical SVGs. In one of them, the saved position of the worker has changed. How would you catch that in a pull request?
 
-[**Download the reviewer kit** · ZIP, 1.9 MiB](https://raw.githubusercontent.com/NexusFox88/iso-topology/d159ce116ba10aca1e77b3994f795f449a0c24ad/docs/assets/labs/reviewer-v1.zip) · [Inspect the checker](https://github.com/NexusFox88/iso-topology/blob/d159ce116ba10aca1e77b3994f795f449a0c24ad/tools/labs/reviewer/check.py) · [中文](/zh/evaluation)
+[**Download the reviewer kit** · ZIP, 1.9 MiB](https://nexusfox88.github.io/iso-topology/files/3c2eab75afd1c1d2c8ea22502091d904a6f37f5c3f32a5e0ceb10dae8c653465/reviewer-v1.zip) · [Inspect the checker](https://nexusfox88.github.io/iso-topology/files/e64edb240ee6d313d6ff2a92d2a19144d43c0fb8fef342c783422232dc40495c/check.py) · [中文](/zh/evaluation)
 
 ![The API sends jobs directly to Worker on the left and through Queue on the right. Five existing nodes keep their positions.](/assets/articles/queue-edit/comparison.svg)
 
@@ -61,4 +61,4 @@ Move only the edited project into an empty folder. Disconnect, reopen the projec
 
 ## Record your own result
 
-The maintainers prepared these fixtures. The replay exercises the CLI. It cannot judge legibility, operate Studio or tell you how often a model succeeds. Record the version, actual output, retries, manual fixes and any remaining problems in a copy of [the blank scorecard](https://github.com/NexusFox88/iso-topology/blob/d159ce116ba10aca1e77b3994f795f449a0c24ad/tools/labs/reviewer/scorecard.csv). Keep skipped tasks blank.
+The maintainers prepared these fixtures. The replay exercises the CLI. It cannot judge legibility, operate Studio or tell you how often a model succeeds. Record the version, actual output, retries, manual fixes and any remaining problems in a copy of [the blank scorecard](https://nexusfox88.github.io/iso-topology/files/7f184fc914932b5022f934b2525f32fcf597e532d77ebdad540cf8df46b0bced/scorecard.csv). Keep skipped tasks blank.

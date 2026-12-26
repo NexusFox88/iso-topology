@@ -404,5 +404,39 @@ class DownloadAuditTest(unittest.TestCase):
         self.assertEqual(response.limit, MAX_RESPONSE_BYTES + 1)
 
 
+
+class ContentAddressedDownloads(unittest.TestCase):
+    def test_static_file_is_checked_and_never_overwritten(self):
+        from site_assets import build, object_key, source
+        from seo_audit import download_source
+        from site_assets import URL
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            path = root / "docs/assets/en.vtt"
+            path.parent.mkdir(parents=True)
+            path.write_bytes(b"WEBVTT\n")
+            key = object_key(path)
+            files = {key: "docs/assets/en.vtt"}
+            with patch("site_assets.index", return_value=files):
+                self.assertEqual(download_source(URL + key, BASE, root / "docs"), path.resolve())
+                for invalid in ("../en.vtt", "abcd/en.vtt", key + "?changed", key.replace("en.", "zh.")):
+                    with self.assertRaises(ValueError):
+                        download_source(URL + invalid, BASE, root / "docs")
+            with self.assertRaises(ValueError):
+                source(key, {key: "docs/assets/../not-an-asset"}, root)
+            path.write_bytes(b"WEBVTT\nchanged")
+            with self.assertRaises(ValueError):
+                source(key, files, root)
+            with patch("site_assets.index", return_value=files), patch("site_assets.source", return_value=path):
+                dest = root / "files" / key
+                dest.parent.mkdir(parents=True)
+                dest.write_bytes(b"original")
+                with self.assertRaises(ValueError):
+                    build(root / "files")
+                self.assertEqual(dest.read_bytes(), b"original")
+
+
+
 if __name__ == "__main__":
     unittest.main()

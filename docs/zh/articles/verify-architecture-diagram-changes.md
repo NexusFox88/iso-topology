@@ -10,7 +10,7 @@ description: "用一份可运行的读写分流练习，检查订单写入、报
 
 ![订单写主库，报表读副本，两个库之间保留复制链路](/assets/read-routing/replica.svg)
 
-[下载排错练习](https://raw.githubusercontent.com/NexusFox88/iso-topology/54606cfd3203b7930fbc5e11375440c1c439b79d/docs/assets/labs/read-routing-v2.zip)，解压后打开 wrong.svg。顺着 Orders 的出口看，哪一段连错了？
+[下载排错练习](https://nexusfox88.github.io/iso-topology/files/7dafd1f23e5abe40886fa43c7da582a6fc2a897be3ae276feb21caf2b0795e0a/read-routing-v2.zip)，解压后打开 wrong.svg。顺着 Orders 的出口看，哪一段连错了？
 
 ## 先查导出的图
 

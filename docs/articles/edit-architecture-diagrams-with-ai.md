@@ -10,7 +10,7 @@ The before and after projects below contain the same client, API, Redis, Postgre
 
 ![Before and after adding a queue, with matched scale, colors and existing node positions](/assets/articles/queue-edit/comparison.svg)
 
-[Full-size comparison](/assets/articles/queue-edit/comparison.png) · [Before project](/assets/articles/queue-edit/before.isotopo.json) · [After project](/assets/articles/queue-edit/after.isotopo.json) · [Exact source diff](https://raw.githubusercontent.com/NexusFox88/iso-topology/ebb431e080f6030156912283b36b6b08c9b8e5e2/docs/assets/articles/queue-edit/change.diff)
+[Full-size comparison](/assets/articles/queue-edit/comparison.png) · [Before project](/assets/articles/queue-edit/before.isotopo.json) · [After project](/assets/articles/queue-edit/after.isotopo.json) · [Exact source diff](https://nexusfox88.github.io/iso-topology/files/1cda2e810feb95717c77e3f4aa6cc78cbfacf7345d7c94246eaa6db20f449fa0/change.diff)
 
 [中文](/zh/articles/edit-architecture-diagrams-with-ai)
 
@@ -49,10 +49,10 @@ The before and after projects below contain the same client, API, Redis, Postgre
       <a href="/guides/studio">Studio guide ↗</a>
     </div>
     <div className="iso-studio-recording" role="figure">
-<video controls playsInline crossOrigin="anonymous" preload="none" poster="/assets/home-workflow/studio-poster.png" aria-label="Studio session: reposition Queue and rename it Job queue">
+<video data-caption-en="https://nexusfox88.github.io/iso-topology/files/31bab94a00f7706d4784dbef396a5da429494b43ef54f5945c1b4d04b1c2d417/studio-en.vtt" data-caption-zh="https://nexusfox88.github.io/iso-topology/files/c3969f63ee0eccc2e96bd063f48e354e56bccdbcbf0ea5d16140eaa9a6d8e2e1/studio-zh.vtt" controls playsInline crossOrigin="anonymous" preload="none" poster="/assets/home-workflow/studio-poster.png" aria-label="Studio session: reposition Queue and rename it Job queue">
 <source src="/assets/home-workflow/studio-edit.mp4" type="video/mp4" />
-<track kind="captions" src="https://cdn.jsdelivr.net/gh/NexusFox88/iso-topology@36005f8d850c0dfc6dbb17c6b5858fba58849672/docs/assets/home-workflow/studio-en.vtt" srcLang="en" label="English" />
-<track kind="captions" src="https://cdn.jsdelivr.net/gh/NexusFox88/iso-topology@36005f8d850c0dfc6dbb17c6b5858fba58849672/docs/assets/home-workflow/studio-zh.vtt" srcLang="zh" label="中文" />
+<track kind="captions" src="https://nexusfox88.github.io/iso-topology/files/31bab94a00f7706d4784dbef396a5da429494b43ef54f5945c1b4d04b1c2d417/studio-en.vtt" srcLang="en" label="English" />
+<track kind="captions" src="https://nexusfox88.github.io/iso-topology/files/c3969f63ee0eccc2e96bd063f48e354e56bccdbcbf0ea5d16140eaa9a6d8e2e1/studio-zh.vtt" srcLang="zh" label="中文" />
 </video>
 <div className="iso-studio-caption"><span>Recorded in Studio</span><a href="https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/home-workflow/studio-project.isotopo.json">Download the saved project ↓</a></div>
 </div>
@@ -61,7 +61,7 @@ The before and after projects below contain the same client, API, Redis, Postgre
 
 ## Can you spot a one-unit move?
 
-[Download the queue exercise v3](https://raw.githubusercontent.com/NexusFox88/iso-topology/02dc4601296b8049428890a9b03655372f4c6d80/docs/assets/labs/queue-v3.zip) and open a terminal in the extracted folder. You need Python 3.10+ and the [iso-topology CLI](/getting-started/01-install).
+[Download the queue exercise v3](https://nexusfox88.github.io/iso-topology/files/00c2d679f4a2d0e389437476425294032499a5529074c58b2811fab4e6f171e2/queue-v3.zip) and open a terminal in the extracted folder. You need Python 3.10+ and the [iso-topology CLI](/getting-started/01-install).
 
 ```sh
 python3 check.py
@@ -249,7 +249,7 @@ For an [MCP client](/agent/MCP), pass the edited source as `dsl` and the current
 
 ## 3. Review the source change before the picture
 
-Download the [before YAML](/assets/articles/queue-edit/before.yaml), [after YAML](/assets/articles/queue-edit/after.yaml) and [full diff](https://raw.githubusercontent.com/NexusFox88/iso-topology/ebb431e080f6030156912283b36b6b08c9b8e5e2/docs/assets/articles/queue-edit/change.diff).
+Download the [before YAML](/assets/articles/queue-edit/before.yaml), [after YAML](/assets/articles/queue-edit/after.yaml) and [full diff](https://nexusfox88.github.io/iso-topology/files/1cda2e810feb95717c77e3f4aa6cc78cbfacf7345d7c94246eaa6db20f449fa0/change.diff).
 
 The logical edge change is:
 

@@ -79,9 +79,9 @@ We prepared two revisions with matching names, colors and connections. We import
 | --- | --- |
 | [Axoview 3.10.4](https://github.com/molikas/axoview/releases/tag/v3.10.4) | We rechecked custom icons in a local build. We saw only connectors until we put our symbols in the imported collection. |
 | [FossFLOW 1.10.8](https://grujowmi.github.io/FossFlow/) | Check the version in the main menu. Export JSON, import it in a fresh window and trace all four arrows. If you switch forks, compare the same file against [the deployment we tested](https://github.com/Grujowmi/FossFlow/actions/runs/26289425485). |
-| [iso-topology 36005f8](https://github.com/NexusFox88/iso-topology/commit/36005f8d850c0dfc6dbb17c6b5858fba58849672) | Review the new node and edge in Git. This example pins positions. Check automatic layouts separately. |
+| [iso-topology 36005f8](https://nexusfox88.github.io/iso-topology/files/42b3e07b37b07ef52faeb51b991661bad2eb5f27e36ddba47e9233ab1268c560/aws-comparison.txt) | Review the new node and edge in Git. This example pins positions. Check automatic layouts separately. |
 
-[Download all six projects, matched screenshots and the checker](https://raw.githubusercontent.com/NexusFox88/iso-topology/4ebb48d471441f23c91b3b0aa9dd9dbd6306f926/docs/assets/labs/aws-v2.zip). Unpack and run `python3 check.py` to check names, icons, directed edges and saved positions. With iso-topology installed, run `python3 check.py --render` to reopen both iso projects and check the new exports. Make your own edits on a copy.
+[Download all six projects, matched screenshots and the checker](https://nexusfox88.github.io/iso-topology/files/a6c1e5e7edd181c404395cfa7a729ba83ddece91b6d608dca5b485fb7ba63658/aws-v2.zip). Unpack and run `python3 check.py` to check names, icons, directed edges and saved positions. With iso-topology installed, run `python3 check.py --render` to reopen both iso projects and check the new exports. Make your own edits on a copy.
 
 The checker sorts JSON keys before comparing revisions. Diff size depends on file format. We did not time manual drawing.
 

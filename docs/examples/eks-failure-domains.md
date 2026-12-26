@@ -9,10 +9,10 @@ The checkout Deployment has twelve ready pods. Its six workers span three AWS Av
 
 Pause at the first frame. Count the orange layers above the **four nodes outside A**.
 
-<video controls playsInline preload="none" width="100%" crossOrigin="anonymous" poster="/assets/eks/01-concentrated.png" aria-label="EKS pod placement before and after a zone failure">
+<video data-caption-en="https://nexusfox88.github.io/iso-topology/files/2d240b2846632662eac8fa1e16d692e4e9529afd793d2555b2c1b2cfee0025b9/en.vtt" data-caption-zh="https://nexusfox88.github.io/iso-topology/files/17f15318ac98127f39b49afa649ce010346345df688caeb73244ebb7c434f251/zh.vtt" controls playsInline preload="none" width="100%" crossOrigin="anonymous" poster="/assets/eks/01-concentrated.png" aria-label="EKS pod placement before and after a zone failure">
 <source src="/assets/eks/placement.mp4" type="video/mp4" />
-<track kind="captions" src="https://cdn.jsdelivr.net/gh/NexusFox88/iso-topology@ce98d4f520d6116177e0378296dc937983d4e28d/docs/assets/eks/en.vtt" srcLang="en" label="English" />
-<track kind="captions" src="https://cdn.jsdelivr.net/gh/NexusFox88/iso-topology@ce98d4f520d6116177e0378296dc937983d4e28d/docs/assets/eks/zh.vtt" srcLang="zh" label="中文" />
+<track kind="captions" src="https://nexusfox88.github.io/iso-topology/files/2d240b2846632662eac8fa1e16d692e4e9529afd793d2555b2c1b2cfee0025b9/en.vtt" srcLang="en" label="English" />
+<track kind="captions" src="https://nexusfox88.github.io/iso-topology/files/17f15318ac98127f39b49afa649ce010346345df688caeb73244ebb7c434f251/zh.vtt" srcLang="zh" label="中文" />
 </video>
 
 [Watch the 25-second recording](/assets/eks/placement.mp4) · [Open the first project](/assets/eks/01-concentrated.isotopo.json) · [中文](/zh/examples/eks-failure-domains)

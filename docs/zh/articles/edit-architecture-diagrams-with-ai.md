@@ -8,7 +8,7 @@ description: "从保存的项目出发，在 API 与 Worker 之间加入队列�
 
 ![增加队列前后：原有组件位置、颜色和图片比例一致](/assets/articles/queue-edit/comparison.svg)
 
-[完整对比图](/assets/articles/queue-edit/comparison.png) · [修改前项目](/assets/articles/queue-edit/before.isotopo.json) · [修改后项目](/assets/articles/queue-edit/after.isotopo.json) · [源码差异](https://raw.githubusercontent.com/NexusFox88/iso-topology/ebb431e080f6030156912283b36b6b08c9b8e5e2/docs/assets/articles/queue-edit/change.diff)
+[完整对比图](/assets/articles/queue-edit/comparison.png) · [修改前项目](/assets/articles/queue-edit/before.isotopo.json) · [修改后项目](/assets/articles/queue-edit/after.isotopo.json) · [源码差异](https://nexusfox88.github.io/iso-topology/files/1cda2e810feb95717c77e3f4aa6cc78cbfacf7345d7c94246eaa6db20f449fa0/change.diff)
 
 [English](/articles/edit-architecture-diagrams-with-ai)
 
@@ -47,10 +47,10 @@ description: "从保存的项目出发，在 API 与 Worker 之间加入队列�
       <a href="/zh/guides/studio">Studio 用法 ↗</a>
     </div>
     <div className="iso-studio-recording" role="figure">
-<video controls playsInline crossOrigin="anonymous" preload="none" poster="/assets/home-workflow/studio-poster.png" aria-label="Studio 操作：移动 Queue 节点并改名为 Job queue">
+<video data-caption-en="https://nexusfox88.github.io/iso-topology/files/31bab94a00f7706d4784dbef396a5da429494b43ef54f5945c1b4d04b1c2d417/studio-en.vtt" data-caption-zh="https://nexusfox88.github.io/iso-topology/files/c3969f63ee0eccc2e96bd063f48e354e56bccdbcbf0ea5d16140eaa9a6d8e2e1/studio-zh.vtt" controls playsInline crossOrigin="anonymous" preload="none" poster="/assets/home-workflow/studio-poster.png" aria-label="Studio 操作：移动 Queue 节点并改名为 Job queue">
 <source src="/assets/home-workflow/studio-edit.mp4" type="video/mp4" />
-<track kind="captions" src="https://cdn.jsdelivr.net/gh/NexusFox88/iso-topology@36005f8d850c0dfc6dbb17c6b5858fba58849672/docs/assets/home-workflow/studio-en.vtt" srcLang="en" label="English" />
-<track kind="captions" src="https://cdn.jsdelivr.net/gh/NexusFox88/iso-topology@36005f8d850c0dfc6dbb17c6b5858fba58849672/docs/assets/home-workflow/studio-zh.vtt" srcLang="zh" label="中文" />
+<track kind="captions" src="https://nexusfox88.github.io/iso-topology/files/31bab94a00f7706d4784dbef396a5da429494b43ef54f5945c1b4d04b1c2d417/studio-en.vtt" srcLang="en" label="English" />
+<track kind="captions" src="https://nexusfox88.github.io/iso-topology/files/c3969f63ee0eccc2e96bd063f48e354e56bccdbcbf0ea5d16140eaa9a6d8e2e1/studio-zh.vtt" srcLang="zh" label="中文" />
 </video>
 <div className="iso-studio-caption"><span>Studio 实录</span><a href="https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/home-workflow/studio-project.isotopo.json">下载调整后的项目 ↓</a></div>
 </div>
@@ -59,7 +59,7 @@ description: "从保存的项目出发，在 API 与 Worker 之间加入队列�
 
 ## 只把 Worker 挪一格，检查能发现吗？
 
-[下载队列练习包 v3](https://raw.githubusercontent.com/NexusFox88/iso-topology/02dc4601296b8049428890a9b03655372f4c6d80/docs/assets/labs/queue-v3.zip)。解压后在这个目录打开终端。需要 Python 3.10 或更高版本和[本地 CLI](/zh/getting-started/01-install)。不用克隆仓库。
+[下载队列练习包 v3](https://nexusfox88.github.io/iso-topology/files/00c2d679f4a2d0e389437476425294032499a5529074c58b2811fab4e6f171e2/queue-v3.zip)。解压后在这个目录打开终端。需要 Python 3.10 或更高版本和[本地 CLI](/zh/getting-started/01-install)。不用克隆仓库。
 
 ```sh
 python3 check.py

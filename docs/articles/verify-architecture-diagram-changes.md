@@ -8,7 +8,7 @@ Four services. Three arrows. Every label is spelled correctly. An approved chang
 
 ![Orders writes to Primary while Reports queries Replica.](/assets/read-routing/replica.svg)
 
-The image above shows the **intended** route. Follow Orders to Primary, then follow the green line from Reports to Replica. The [exercise ZIP](https://raw.githubusercontent.com/NexusFox88/iso-topology/54606cfd3203b7930fbc5e11375440c1c439b79d/docs/assets/labs/read-routing-v2.zip) contains a second drawing with the mistake, the editable files and a standalone SVG checker.
+The image above shows the **intended** route. Follow Orders to Primary, then follow the green line from Reports to Replica. The [exercise ZIP](https://nexusfox88.github.io/iso-topology/files/7dafd1f23e5abe40886fa43c7da582a6fc2a897be3ae276feb21caf2b0795e0a/read-routing-v2.zip) contains a second drawing with the mistake, the editable files and a standalone SVG checker.
 
 ## Check the exported drawing
 

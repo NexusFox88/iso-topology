@@ -75,7 +75,7 @@ The file picker embeds the image in the project. Copy just that project into an 
 
 ## Did the node jump back after the next edit?
 
-[Download the three saved projects](https://raw.githubusercontent.com/NexusFox88/iso-topology/62b3763748c2d3e24186c448d9aad0af24fc17f9/docs/assets/labs/handoff-v1.zip). Open `studio.isotopo.json` and check the position of **Operator** and the new name **Label maker**. Ask your agent to change only **Submit** to **Receive**.
+[Download the three saved projects](https://nexusfox88.github.io/iso-topology/files/4b08bcb9ce1fe942b436171a9b2e161ed6559a432ba312a25a04067c0c186c33/handoff-v1.zip). Open `studio.isotopo.json` and check the position of **Operator** and the new name **Label maker**. Ask your agent to change only **Submit** to **Receive**.
 
 Compare the result with `finish.isotopo.json`. If both the drag and the rename disappeared, look for a reference to the original `start.isotopo.json`. An [MCP client](/agent/MCP) needs the source and layout from the same save.
 

@@ -6,6 +6,7 @@ Active media tracks live outside that evidence directory and are checked here.
 """
 from pathlib import Path
 import re
+from site_assets import URL, index, source
 root = Path(__file__).resolve().parent.parent
 docs = {*root.glob('README*.md'), *root.joinpath('docs').rglob('*'), root/'distribution/sync.py'}
 entries = [root/name for name in (
@@ -19,7 +20,12 @@ entries.extend(root.glob('skills/**/*.md'))
 legacy = re.compile(r'iso-topology\.mintlify\.(?:site|app)\b', re.I)
 editor = re.compile(r'nexusfox88\.github\.io', re.I)
 # The optional browser exercises have their own deployed smoke tests.
-# Keep all other docs independent of Pages and require the matching local project.
+# Static downloads must match the public allowlist and the checked-in file.
+files = index()
+for key in files:
+    source(key, files)
+download = re.compile(re.escape(URL) + r'([0-9a-f]{64}/[A-Za-z0-9._-]+)(?=[)"\s\']|$)')
+pinned = re.compile(r'(?:raw\.githubusercontent\.com/|github\.com/|cdn\.jsdelivr\.net/gh/)NexusFox88/iso-topology(?:/(?:blob/|tree/|commit/)?|@)[a-f0-9]{7,40}\b', re.I)
 exercises = {
     'agent-isometric-cloud-architecture': ('aws', '/assets/aws-agent/before.isotopo.json'),
     'open-source-architecture-diagram-tools': ('replica', '/assets/read-routing/primary.isotopo.json'),
@@ -76,7 +82,8 @@ for path in sorted(docs.union(entries)):
     for n, line in enumerate(path.read_text(encoding='utf-8').splitlines(), 1):
         for url in allowed.get(path, ()):
             line = line.replace(f']({url})', ']()')
-        if legacy.search(line) or (editor.search(line) and path in docs):
+        line = download.sub(lambda m: '' if m[1] in files else m[0], line)
+        if pinned.search(line) or URL in line or legacy.search(line) or (editor.search(line) and path in docs):
             failures.append(f'{path.relative_to(root)}:{n}')
 if failures:
     raise SystemExit('Invalid documentation entry points:\n'+'\n'.join(failures))

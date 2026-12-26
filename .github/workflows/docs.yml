@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - 'docs/**'
+      - 'tools/site_assets/**'
+      - 'tools/export_downloads.py'
       - '**/*.go'
       - 'samples/**'
       - 'llms.txt'
@@ -36,6 +38,8 @@ on:
   pull_request:
     paths:
       - 'docs/**'
+      - 'tools/site_assets/**'
+      - 'tools/export_downloads.py'
       - '**/*.go'
       - 'samples/**'
       - 'llms.txt'

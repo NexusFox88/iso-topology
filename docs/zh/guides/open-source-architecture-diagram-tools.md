@@ -64,7 +64,7 @@ npx --yes --package=@nexusfox88/iso-topology@latest isotopo studio primary.isoto
 
 下载示例里的两份 YAML 只差一行，改了连线两端的端口，加了一个拐点。[验证脚本](https://github.com/NexusFox88/iso-topology/blob/main/tools/check_editable_comparison_projects.py)会比对四个节点的位置、两条未修改连线的路径，以及每个项目重开前后的 SVG。这个示例在图源里写明了坐标。使用自动布局时，记得[把布局状态和图源一起保存](../../guides/preserve-diagram-layout.md)。
 
-如果订单写入也被改到了副本，节点数和连线数都不会变。[下载排错练习](https://raw.githubusercontent.com/NexusFox88/iso-topology/54606cfd3203b7930fbc5e11375440c1c439b79d/docs/assets/labs/read-routing-v2.zip)，对照两份可编辑项目，用 Python 检查每条线的起点和终点。
+如果订单写入也被改到了副本，节点数和连线数都不会变。[下载排错练习](https://nexusfox88.github.io/iso-topology/files/7dafd1f23e5abe40886fa43c7da582a6fc2a897be3ae276feb21caf2b0795e0a/read-routing-v2.zip)，对照两份可编辑项目，用 Python 检查每条线的起点和终点。
 
 ## 给图片处理流程加一条失败分支
 
@@ -78,9 +78,9 @@ npx --yes --package=@nexusfox88/iso-topology@latest isotopo studio primary.isoto
 | --- | --- |
 | [Axoview 3.10.4](https://github.com/molikas/axoview/releases/tag/v3.10.4) | 我们用本地构建复查了图标。第一次导入只看到连线，把自制符号放进 imported 集合后才显示正常。 |
 | [FossFLOW 1.10.8](https://grujowmi.github.io/FossFlow/) | 在主菜单核对版本，导出 JSON，在新窗口导入后沿四条箭头检查方向。使用其他分支时，先用同一个文件和[本次测试的部署](https://github.com/Grujowmi/FossFlow/actions/runs/26289425485)对照。 |
-| [iso-topology 36005f8](https://github.com/NexusFox88/iso-topology/commit/36005f8d850c0dfc6dbb17c6b5858fba58849672) | 在 Git 里看新增的节点和边。图中坐标是预先指定的，自动布局还需要单独检查。 |
+| [iso-topology 36005f8](https://nexusfox88.github.io/iso-topology/files/42b3e07b37b07ef52faeb51b991661bad2eb5f27e36ddba47e9233ab1268c560/aws-comparison.txt) | 在 Git 里看新增的节点和边。图中坐标是预先指定的，自动布局还需要单独检查。 |
 
-[下载六份项目、等尺寸截图和检查脚本](https://raw.githubusercontent.com/NexusFox88/iso-topology/4ebb48d471441f23c91b3b0aa9dd9dbd6306f926/docs/assets/labs/aws-v2.zip)。解压后先运行 `python3 check.py`，核对节点名称、图标、连线方向和原有位置。已安装 iso-topology 时，再运行 `python3 check.py --render`，从两份项目重新出图。请在副本上做自己的修改。
+[下载六份项目、等尺寸截图和检查脚本](https://nexusfox88.github.io/iso-topology/files/a6c1e5e7edd181c404395cfa7a729ba83ddece91b6d608dca5b485fb7ba63658/aws-v2.zip)。解压后先运行 `python3 check.py`，核对节点名称、图标、连线方向和原有位置。已安装 iso-topology 时，再运行 `python3 check.py --render`，从两份项目重新出图。请在副本上做自己的修改。
 
 脚本把 JSON 按键名排序后再比较。文件格式会影响差异行数。我们没有计时比较人工绘图。
 

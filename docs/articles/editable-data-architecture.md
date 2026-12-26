@@ -95,6 +95,6 @@ A polished diagram can still hold an unfinished idea. Share its source, and some
 
 ## Get the editable sources
 
-[Download all five illustrations and sources](https://raw.githubusercontent.com/NexusFox88/iso-topology/bedffa850a22ff3cbcef006b15bdf9f8f7877d65/docs/assets/articles/room-to-dream/sources.zip) · [Browse the scene JSON and composition script](https://github.com/NexusFox88/iso-topology/tree/main/tools/gen-doc-images/editorial/room-to-dream) · [Open the local editing workflow](/guides/studio)
+[Download all five illustrations and sources](https://nexusfox88.github.io/iso-topology/files/97705f053ce7693f26a45751f0df4df80354bc5e132f4838f37c8a2bf13e23ca/sources.zip) · [Browse the scene JSON and composition script](https://github.com/NexusFox88/iso-topology/tree/main/tools/gen-doc-images/editorial/room-to-dream) · [Open the local editing workflow](/guides/studio)
 
 The source directory records the renderer revision, font requirements, rebuild command, and the scope of the reproducibility check.

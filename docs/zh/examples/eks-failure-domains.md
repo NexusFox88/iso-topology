@@ -9,10 +9,10 @@ mode: "wide"
 
 把视频停在第一帧，只数 **B 区和 C 区**四个底座上的橙色方块。
 
-<video controls playsInline preload="none" width="100%" crossOrigin="anonymous" poster="/assets/eks/01-concentrated.png" aria-label="EKS pod placement before and after a zone failure">
+<video data-caption-en="https://nexusfox88.github.io/iso-topology/files/2d240b2846632662eac8fa1e16d692e4e9529afd793d2555b2c1b2cfee0025b9/en.vtt" data-caption-zh="https://nexusfox88.github.io/iso-topology/files/17f15318ac98127f39b49afa649ce010346345df688caeb73244ebb7c434f251/zh.vtt" controls playsInline preload="none" width="100%" crossOrigin="anonymous" poster="/assets/eks/01-concentrated.png" aria-label="EKS pod placement before and after a zone failure">
 <source src="/assets/eks/placement.mp4" type="video/mp4" />
-<track kind="captions" src="https://cdn.jsdelivr.net/gh/NexusFox88/iso-topology@ce98d4f520d6116177e0378296dc937983d4e28d/docs/assets/eks/en.vtt" srcLang="en" label="English" />
-<track kind="captions" src="https://cdn.jsdelivr.net/gh/NexusFox88/iso-topology@ce98d4f520d6116177e0378296dc937983d4e28d/docs/assets/eks/zh.vtt" srcLang="zh" label="中文" />
+<track kind="captions" src="https://nexusfox88.github.io/iso-topology/files/2d240b2846632662eac8fa1e16d692e4e9529afd793d2555b2c1b2cfee0025b9/en.vtt" srcLang="en" label="English" />
+<track kind="captions" src="https://nexusfox88.github.io/iso-topology/files/17f15318ac98127f39b49afa649ce010346345df688caeb73244ebb7c434f251/zh.vtt" srcLang="zh" label="中文" />
 </video>
 
 [查看 25 秒录屏](/assets/eks/placement.mp4) · [下载第一张图的项目](/assets/eks/01-concentrated.isotopo.json) · [English](/examples/eks-failure-domains)

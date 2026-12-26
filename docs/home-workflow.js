@@ -260,9 +260,25 @@
     }
     mounted.set(home, () => { abort.abort(); urls.forEach(url => URL.revokeObjectURL(url)); });
   }
+  // Some documentation renderers keep <source> but strip <track>.
+  // Respect native tracks and the offline Studio replay's embedded captions.
+  function restoreCaptions(video) {
+    for (const lang of ['en', 'zh']) {
+      if (video.querySelector('track[srclang="' + lang + '"]')) continue;
+      const src = video.getAttribute('data-caption-' + lang);
+      if (!src) continue;
+      const track = document.createElement('track');
+      track.kind = 'captions';
+      track.srclang = lang;
+      track.label = lang === 'zh' ? '中文' : 'English';
+      track.src = src;
+      video.append(track);
+    }
+  }
   function scan() {
     for (const [home, cleanup] of mounted) if (!home.isConnected) { cleanup(); mounted.delete(home); }
     document.querySelectorAll('.iso-workbench').forEach(mount);
+    document.querySelectorAll('video[data-caption-en]').forEach(restoreCaptions);
   }
   let queued = false;
   new MutationObserver(() => {

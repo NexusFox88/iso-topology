@@ -288,11 +288,16 @@ JSDELIVR_DOCS = re.compile(r"^/gh/NexusFox88/iso-topology@[0-9a-f]{40}/docs/(.+)
 def download_source(address, base, docs_root):
     """Map only owned, explicit public file locations to a checkout source.
 
-    Raw GitHub URLs must pin a commit. GitHub Pages media belongs to playground/.
+    Pages downloads use a digest manifest. Other Pages media belongs to playground/.
     A missing mapped file is an error, not a reason to silently skip its URL.
     """
     u = urlsplit(address)
     path = unquote(u.path)
+    if u.netloc.lower() == "nexusfox88.github.io" and path.startswith("/iso-topology/files/"):
+        from site_assets import URL, index, source
+        if not address.startswith(URL):
+            raise ValueError("Use the HTTPS public download URL")
+        return source(address[len(URL):], index(), docs_root.parent)
     if Path(path).suffix.lower() not in DOWNLOAD_SUFFIXES:
         return None
     if (u.scheme, u.netloc.lower()) == (urlsplit(base).scheme, urlsplit(base).netloc.lower()):

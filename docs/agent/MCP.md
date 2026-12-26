@@ -100,7 +100,7 @@ Initialization supplies the agent with the create → inspect → show → revis
 
 ## Continue after a Studio edit
 
-[Download three saved projects and a replay script](https://raw.githubusercontent.com/NexusFox88/iso-topology/62b3763748c2d3e24186c448d9aad0af24fc17f9/docs/assets/labs/handoff-v1.zip). The first `iso_design` call writes `project.isotopo.json`. Open that file in [Studio](/guides/studio), move **Operator**, rename **Renderer** to **Label maker** and wait for the save.
+[Download three saved projects and a replay script](https://nexusfox88.github.io/iso-topology/files/4b08bcb9ce1fe942b436171a9b2e161ed6559a432ba312a25a04067c0c186c33/handoff-v1.zip). The first `iso_design` call writes `project.isotopo.json`. Open that file in [Studio](/guides/studio), move **Operator**, rename **Renderer** to **Label maker** and wait for the save.
 
 Read the file again before the second call. Here is how a Python client can build the arguments for this fixture using the saved revision from the download.
 

@@ -6,17 +6,17 @@ description: "跟着一个 Python 运单程序找到文件和数据库两处写�
 
 运单文件已经生成，任务列表里却找不到这笔订单，该从哪里查起？这个例子里，同一个函数先写文件，再往数据库里插一行。我们先把这两次写入画清楚。
 
-<video controls playsInline preload="none" crossOrigin="anonymous" poster="/assets/claude-code/studio.png" aria-label="从运单代码到 Studio 改名、拖动和保存">
+<video data-caption-zh="https://nexusfox88.github.io/iso-topology/files/b415fe7f7551066a5959ce159593d5cc6b9c4c85bac8e7804d0ea7892d88834f/zh.vtt" data-caption-en="https://nexusfox88.github.io/iso-topology/files/d310b6995f610ea14090705b63978821ba9574a3b1db42e8bbba9e13b93311e8/en.vtt" controls playsInline preload="none" crossOrigin="anonymous" poster="/assets/claude-code/studio.png" aria-label="从运单代码到 Studio 改名、拖动和保存">
 <source src="/assets/claude-code/flow.mp4" type="video/mp4" />
-<track kind="captions" src="https://cdn.jsdelivr.net/gh/NexusFox88/iso-topology@36005f8d850c0dfc6dbb17c6b5858fba58849672/docs/assets/claude-code/zh.vtt" srcLang="zh" label="中文" />
-<track kind="captions" src="https://cdn.jsdelivr.net/gh/NexusFox88/iso-topology@36005f8d850c0dfc6dbb17c6b5858fba58849672/docs/assets/claude-code/en.vtt" srcLang="en" label="English" />
+<track kind="captions" src="https://nexusfox88.github.io/iso-topology/files/b415fe7f7551066a5959ce159593d5cc6b9c4c85bac8e7804d0ea7892d88834f/zh.vtt" srcLang="zh" label="中文" />
+<track kind="captions" src="https://nexusfox88.github.io/iso-topology/files/d310b6995f610ea14090705b63978821ba9574a3b1db42e8bbba9e13b93311e8/en.vtt" srcLang="en" label="English" />
 </video>
 
 前 10 秒展示会话摘录和首次渲染结果。Studio 实录用的是调过字号、图标和间距的副本，最后一帧是加队列的改造提案。
 
 [直接在 Studio 里试](#给渲染节点改名) · [下载视频](/assets/claude-code/flow.mp4) · [English](/guides/claude-code-architecture-diagram)
 
-想先看看这两条写入能否复现？[下载运单练习包](https://raw.githubusercontent.com/NexusFox88/iso-topology/4ebb48d471441f23c91b3b0aa9dd9dbd6306f926/docs/assets/labs/claude-labels-v1.zip)。安装好 Python 3.10 或更新版本和 [iso-topology](/zh/getting-started/01-install)，解压后运行 `python3 check.py`。脚本在临时目录生成一张运单，核对 SQLite 记录，再重开四份项目。它使用录屏中的会话输出，可以离线运行。
+想先看看这两条写入能否复现？[下载运单练习包](https://nexusfox88.github.io/iso-topology/files/bf2e918679ade888702c6a286454b321866447f5ed1726df1e29fdbd86c1813b/claude-labels-v1.zip)。安装好 Python 3.10 或更新版本和 [iso-topology](/zh/getting-started/01-install)，解压后运行 `python3 check.py`。脚本在临时目录生成一张运单，核对 SQLite 记录，再重开四份项目。它使用录屏中的会话输出，可以离线运行。
 
 ## 复现只有运单、没有记录的情况
 
@@ -73,7 +73,7 @@ claude
 
 这次实跑使用 Claude Code 2.1.284，接入 MiniMax-M3。原始请求指定了五个名称、ID、主题和输出格式。Claude Code 读取文件并返回 YAML，我们另行运行 CLI。上面的简版提示词让 Agent 直接把文件写到本地。
 
-[原始提示词](https://raw.githubusercontent.com/NexusFox88/iso-topology/7546da2df2cd106deedb03adb4a0f8cfac9b1a25/docs/assets/claude-code/prompt.txt) · [返回的 YAML](/assets/claude-code/original.yaml) · [首次生成的可编辑项目](/assets/claude-code/original.isotopo.json)
+[原始提示词](https://nexusfox88.github.io/iso-topology/files/9e237902aa2a992e01503ec77b818b861336753e1fdaef293e85a7f2e0ceba29/prompt.txt) · [返回的 YAML](/assets/claude-code/original.yaml) · [首次生成的可编辑项目](/assets/claude-code/original.isotopo.json)
 
 要复现首次出图，下载上面的 YAML 并另存为 `flow.yaml`。也可以直接用你的 Agent 写出的文件。在终端运行自动布局。
 
@@ -97,7 +97,7 @@ isotopo studio start.isotopo.json
 
 把刚保存的项目复制一份，交给 Agent 把 Submit 改成 Receive。重开后如果 Operator 回到了原位，检查 Agent 读的是不是刚保存的项目。拖动后的位置在 `layout_state.positions.user` 里。
 
-[下载三版项目、两份差异和回放脚本](https://raw.githubusercontent.com/NexusFox88/iso-topology/62b3763748c2d3e24186c448d9aad0af24fc17f9/docs/assets/labs/handoff-v1.zip)。解压后按 README 安装依赖，运行 `python3 replay.py fresh-run`。脚本用 MCP 生成起始图，驱动 Chrome 在 Studio 中改名、拖动，再把最新源码和布局传给 MCP。它要连续两次保留 Label maker 和四条边，还会故意提交一段错误 YAML，检查上一个项目能否继续使用。
+[下载三版项目、两份差异和回放脚本](https://nexusfox88.github.io/iso-topology/files/4b08bcb9ce1fe942b436171a9b2e161ed6559a432ba312a25a04067c0c186c33/handoff-v1.zip)。解压后按 README 安装依赖，运行 `python3 replay.py fresh-run`。脚本用 MCP 生成起始图，驱动 Chrome 在 Studio 中改名、拖动，再把最新源码和布局传给 MCP。它要连续两次保留 Label maker 和四条边，还会故意提交一段错误 YAML，检查上一个项目能否继续使用。
 
 这里用脚本复现交接步骤。上方录屏开头才是 Claude Code 的实际会话。
 

@@ -75,7 +75,7 @@ YAML 支持画布操作。普通 JSON 和 D2 文件可在源码面板编辑和�
 
 ## 交给 Agent 之后，节点又跳回去了？
 
-[下载同一张图的三个版本](https://raw.githubusercontent.com/NexusFox88/iso-topology/62b3763748c2d3e24186c448d9aad0af24fc17f9/docs/assets/labs/handoff-v1.zip)。打开 `studio.isotopo.json`，确认 **Operator** 已移动、**Renderer** 已改成 **Label maker**。然后让 Agent 只把 **Submit** 改成 **Receive**。
+[下载同一张图的三个版本](https://nexusfox88.github.io/iso-topology/files/4b08bcb9ce1fe942b436171a9b2e161ed6559a432ba312a25a04067c0c186c33/handoff-v1.zip)。打开 `studio.isotopo.json`，确认 **Operator** 已移动、**Renderer** 已改成 **Label maker**。然后让 Agent 只把 **Submit** 改成 **Receive**。
 
 对照 `finish.isotopo.json`，检查 **Operator** 的位置和 **Label maker** 的名字。若两项都丢了，检查 Agent 是否又读了 `start.isotopo.json`。使用 [MCP](/zh/guides/agent-clients) 时，图源和布局要从同一个保存版本读取。
 
