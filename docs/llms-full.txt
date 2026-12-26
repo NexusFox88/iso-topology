@@ -9223,11 +9223,12 @@ A teammate asks, “Can we run reports against the replica?” The diagram alrea
 
 ## Which isometric editor fits your team?
 
+- **I need to choose a compatible physical port.** [Reticulyne’s device catalogue](https://github.com/qant-au/reticulyne/blob/main/docs/catalogue.md) describes device ports and media. Try its [office network](https://github.com/qant-au/reticulyne/tree/main/samples).
 - **I want to sketch a cloud system in a browser.** [Axoview](https://axoview.app/) lets you switch one diagram between isometric and flat views. Try its AWS, Azure, Google Cloud or Kubernetes icons. For a handoff, check the [project ZIP and compact format](https://github.com/molikas/axoview) with a teammate.
 - **I want a canvas I can use offline.** [FossFLOW](https://www.it-connect.fr/tuto-fossflow-diagrammes-isometriques-3d/) is a browser editor with drag-and-drop placement. Several forks exist. Check JSON export and import on the [build you choose](https://github.com/LuxWise/fossflow) before sharing a file.
 - **I want my coding agent to make the edit in a pull request.** With iso-topology, keep the source in Git, use the [CLI](./cli-quickstart.mdx) or [MCP](../agent/MCP.md) for the edit, and open the saved project in [local Studio](./studio.md) to adjust it by hand.
 
-We maintain iso-topology. We tested file handoff in all three tools on December 21, 2026 and reopened the exports in clean environments the next day. [中文](../zh/guides/open-source-architecture-diagram-tools.md)
+We maintain iso-topology. We tested file handoff in Axoview, FossFLOW and iso-topology on December 21, 2026 and reopened the exports in clean environments the next day. [中文](../zh/guides/open-source-architecture-diagram-tools.md)
 
 ## Can a reviewer check the same diagram you present?
 
@@ -9251,6 +9252,8 @@ Try the same check on a system you know. Each example includes both views and it
 | [Azure hub and spoke](/solutions/azure-hub-spoke) | Which branch reaches the private SQL endpoint? |
 | [Google Cloud factory telemetry](/solutions/industrial-iot) | Can data reach the archive but miss BigQuery? |
 | [Payment processing](/solutions/payment-processing) | Can the browser return before the webhook updates the order? |
+
+Try the [office network cable move](/solutions/office-network) to check an agent’s patch against a ticket. Both proposals preserve the cable count. Only one reaches the requested switch.
 
 ## Move just the reporting query
 
@@ -11236,7 +11239,7 @@ Ask your agent to edit an architecture diagram. Trace connections in plan view, 
 <div className="iso-sheet-tools"><a href="/examples/eks-failure-domains">Explore the EKS setup ↗</a><a href="/assets/eks/01-concentrated.isotopo.json" download="01-concentrated.isotopo.json">Download project ↓</a></div></div>
 </section>
 <section className="iso-projects" aria-labelledby="iso-projects-title">
-<div className="iso-project-head"><h2 id="iso-projects-title">Start with an editable example</h2><div className="iso-project-links"><a href="/solutions">Compare views ↗</a><a href="/articles/mermaid-to-isometric-architecture-diagrams">Mermaid vs. 2.5D ↗</a><a href="/gallery">Gallery ↗</a></div></div>
+<div className="iso-project-head"><h2 id="iso-projects-title">Start with an editable example</h2><div className="iso-project-links"><a href="/solutions/office-network">Rewire a switch ↗</a><a href="/solutions">Compare views ↗</a><a href="/articles/mermaid-to-isometric-architecture-diagrams">Mermaid vs. 2.5D ↗</a><a href="/gallery">Gallery ↗</a></div></div>
 <div className="iso-project-grid">
 <div><a href="/examples/home-lab"><span style={{background:"#fff9ee"}}><img loading="lazy" src="/assets/field-notes/home-lab.svg" alt="" /></span><h3>Map a home lab ↗</h3></a><p>Add a garage camera and show which recorder pulls its stream.</p><a href="/assets/field-notes/home-lab.isotopo.json" download="home-lab.isotopo.json">Download project ↓</a></div>
 <div><a href="/examples/hybrid-tunnel"><span style={{background:"#081528"}}><img loading="lazy" src="/assets/plates/hybrid-tunnel.svg" alt="" /></span><h3>Trace a private API call ↗</h3></a><p>Follow DNS and VPN traffic separately when an IP works but its hostname fails.</p><a href="/assets/plates/hybrid-tunnel.isotopo.json" download="hybrid-tunnel.isotopo.json">Download project ↓</a></div>
@@ -14767,6 +14770,11 @@ Trace a request, a payment or a physical link. Each walkthrough includes a plan,
 <div className="iso-drawing"><img src="/assets/solutions/checkout-plan.png" alt="The dashed browser redirect ends at Return page. The orange delivery enters Verify." loading="lazy" /><div className="iso-legend">Plan</div></div><div className="iso-drawing"><img src="/assets/solutions/checkout.png" alt="Only the verified event path reaches Orders and Fulfilment in this design." loading="lazy" /><div className="iso-legend">Isometric</div></div>
 </a>
 
+<a className="iso-study" href="/solutions/office-network">
+<div className="iso-study-intro"><span>Office network · Cable C17</span><h2>Can the build machine stay online?</h2><strong>Review the rewire →</strong></div>
+<div className="iso-drawing"><img src="/assets/office-network/office-network-flat.png" alt="The orange line connects Access B to Build 02. Access A still feeds Rack A." loading="lazy" /><div className="iso-legend">Plan</div></div><div className="iso-drawing"><img src="/assets/office-network/office-network.png" alt="Build 02 sits between the racks. Its only cable now runs to the green switch on the left." loading="lazy" /><div className="iso-legend">Isometric</div></div>
+</a>
+
 <a className="iso-study" href="/solutions/data-center-network">
 <div className="iso-study-intro"><span>Data center · Leaf-spine</span><h2>Which rack loses its last path?</h2><strong>Trace the path →</strong></div>
 <div className="iso-drawing"><img src="/assets/solutions/fabric-plan.png" alt="Amber and cyan trace the two spines. Both routes into Rack 01 share the last white link." loading="lazy" /><div className="iso-legend">Plan</div></div><div className="iso-drawing"><img src="/assets/solutions/fabric.png" alt="Each rack has one access switch in this example. Follow the white links outwards from the blue leaves." loading="lazy" /><div className="iso-legend">Isometric</div></div>
@@ -15002,6 +15010,8 @@ Further reading on draw.io · [Rack diagrams](https://www.drawio.com/docs/diagra
 
 [Map a smaller network](/examples/home-lab) · [All walkthroughs](/solutions)
 
+[Move one cable between switches](/solutions/office-network) and catch a wrong endpoint even when the link count stays the same.
+
 ---
 
 ## Follow a factory reading from the floor to BigQuery
@@ -15065,6 +15075,97 @@ Routes: 5 unchanged, 0 changed, 0 unverified
 Design references · [Dataflow → BigQuery](https://docs.cloud.google.com/dataflow/docs/guides/write-to-bigquery) · [draw.io IoT template](https://github.com/jgraph/drawio-diagrams/blob/844e04e13de45dec8e5c57b503b66ef859517bca/templates/gcp/internet_of_things_sensor_stream_ingest_and_processing.xml)
 
 [Inspect the two publishers](/examples/gcp-sensors) · [All walkthroughs](/solutions)
+
+---
+
+## Review an office network rewire in Git
+Source: https://iso-topology.beauty/solutions/office-network
+
+Move one cable between access switches. Use a flat network diagram to check the endpoints and a 2.5D view to brief the team, both from one editable iso-topology project.
+
+Build 02 has one network cable. Maintenance needs Access A switched off tonight. Can the build machine stay online?
+
+**Move C17 to Access B before the shutdown.** Allow a short interruption while the cable is out. In the replay, watch the orange line disappear. Neither of the two paths to the NAS keeps Build 02 connected during that gap.
+
+<video data-caption-en="https://nexusfox88.github.io/iso-topology/files/99bb247db95c67bc81e8afa2c23caf162ac9a8d5bdc558a52ed3fb3f2b8e4826/c17-en.vtt" data-caption-zh="https://nexusfox88.github.io/iso-topology/files/63c4b47cfe79b99c01d225a74c51eea5d7cbc0bda4f252249b781884076c6af0/c17-zh.vtt" controls crossOrigin="anonymous" playsInline preload="metadata" width="100%" aria-label="Move C17 from Access A to Access B with a brief disconnect">
+  <source src="/assets/office-network/c17.mp4" type="video/mp4" />
+  <track kind="captions" src="https://nexusfox88.github.io/iso-topology/files/99bb247db95c67bc81e8afa2c23caf162ac9a8d5bdc558a52ed3fb3f2b8e4826/c17-en.vtt" srcLang="en" label="English" />
+  <track kind="captions" src="https://nexusfox88.github.io/iso-topology/files/63c4b47cfe79b99c01d225a74c51eea5d7cbc0bda4f252249b781884076c6af0/c17-zh.vtt" srcLang="zh" label="简体中文" />
+</video>
+
+[Download the lab ZIP](https://nexusfox88.github.io/iso-topology/files/1f2bbc9ea7dda5ba0e81aebb45a63b24794092c28365143e5fe2c0a5cec934ce/office-network.zip) · [Starting project](/assets/office-network/before.isotopo.json) · [Inspect the patch](https://github.com/NexusFox88/iso-topology/blob/main/docs/assets/office-network/c17.diff)
+
+## Read the proposed wiring
+
+On the plan, start at **Build 02** and follow C17 to **Access B**. Switch to the isometric view for the maintenance briefing. The build machine moves to the green path. Rack A stays on blue and still needs a separate shutdown plan.
+
+<div className="iso-blueprint not-prose" lang="en">
+<div className="iso-view-tools">
+<a href="/assets/office-network/office-network.isotopo.json" download="office-network.isotopo.json">Download project ↓</a>
+<div className="iso-view-choice"><button type="button" data-swap="">Show isometric</button><button type="button" data-pair="" aria-pressed="false">Compare</button></div>
+</div>
+<div className="iso-drawings" aria-live="polite">
+<div className="iso-drawing"><a href="/assets/office-network/office-network-flat.svg" target="_blank" rel="noopener"><img src="/assets/office-network/office-network-flat.png" alt="The orange line connects Access B to Build 02. Access A still feeds Rack A." /></a><div className="iso-legend"><a href="/assets/office-network/office-network-flat.svg" target="_blank" rel="noopener">Plan SVG ↗</a> The orange line connects Access B to Build 02. Access A still feeds Rack A.</div></div>
+<div className="iso-drawing"><a href="/assets/office-network/office-network.svg" target="_blank" rel="noopener"><img src="/assets/office-network/office-network.png" alt="Build 02 sits between the racks. Its only cable now runs to the green switch on the left." /></a><div className="iso-legend"><a href="/assets/office-network/office-network.svg" target="_blank" rel="noopener">Isometric SVG ↗</a> Build 02 sits between the racks. Its only cable now runs to the green switch on the left.</div></div>
+</div>
+</div>
+
+Both projections read `office-network.isotopo.json`. The rack blocks each represent one attached system. Arrows give a reading direction for bidirectional Ethernet links.
+
+## Give the agent a change ticket
+
+Unzip the lab and open that folder in your coding agent. Keep the original project and the checker in the base branch. Here is the complete edit.
+
+```text
+If needed, install the CLI and MCP server with npm install -g @nexusfox88/iso-topology@0.29.1.
+Read before.isotopo.json. Move Build 02 eth0 (C17) from Access A jack 08
+to Access B jack 08. Set the label to "C17 · B08".
+Replace sw_a.port-front → build.port-back with sw_b.port-right → build.port-left.
+Keep every position and the other eight links. Save proposed.isotopo.json.
+Run python3 replay.py --check proposed.isotopo.json and show me the diff.
+```
+
+The ZIP includes a reproducible [MCP edit](https://github.com/NexusFox88/iso-topology/blob/main/docs/assets/office-network/replay.py). Run `python3 replay.py` with both binaries on PATH. The script edits the embedded YAML, passes the original `layout_state` to `iso_design` and calls `iso_review` on the good and bad proposals. It writes temporary files only.
+
+## What to look for in Git
+
+From the root of the extracted lab, with its starting files committed, compare the working tree against the committed ticket. You can substitute `proposed.isotopo.json` for the supplied result.
+
+```sh
+base=$(mktemp -d)
+git show HEAD:before.isotopo.json > "$base/start.isotopo.json"
+git show HEAD:ticket.json > "$base/ticket.json"
+isotopo review "$base/start.isotopo.json" office-network.isotopo.json
+isotopo verify "$base/start.isotopo.json" office-network.isotopo.json --expect "$base/ticket.json"
+```
+
+The approved review reads as follows.
+
+```text
+Nodes: 0 added, 0 removed, 0 moved in saved layout
+Connections: 1 added, 1 removed, 8 preserved
+  - sw_a.port-front → build.port-back
+  + sw_b.port-right → build.port-left
+Routes: 8 unchanged, 0 changed, 0 unverified
+```
+
+Try substituting `wrong.isotopo.json`. That proposal also adds one cable and removes one. The new link runs to the NAS. `verify` exits 1.
+
+There’s a second mistake worth testing. Change only `B08` to `B07` in a copy of the approved project. The graph check passes because `port-right` means the right face of a drawn switch. The jack number lives in the label. This lab’s `replay.py --check` accepts only the exact ticket edit and unchanged saved positions, so it rejects B07 too.
+
+## Hand off the two views
+
+```sh
+isotopo render --projection top office-network.isotopo.json plan
+isotopo render --projection iso office-network.isotopo.json racks
+isotopo motion changes before.isotopo.json office-network.isotopo.json replay --expect ticket.json
+```
+
+Send `plan/topology.svg` to operations and `racks/topology.svg` to the change lead. Open `replay/player.html` to pause at the disconnect. You can also use `motion/player.html` in the ZIP offline. The clip above was captured from that player.
+
+The ticket assumes both 08 jacks carry access VLAN 30. Check that B08 is free, confirm its VLAN and arrange a rollback to A08. Test a build after reconnection. The diagram records the proposed cabling and cannot inspect the switches.
+
+[Compare a redundant uplink failure](/solutions/data-center-network) · [Review a switch migration](/articles/switch-migration-wiring-diagram) · [Open the project in Studio](/guides/studio)
 
 ---
 
@@ -18048,11 +18149,12 @@ Source: https://iso-topology.beauty/zh/guides/open-source-architecture-diagram-t
 
 ## 画立体架构图，选哪个编辑器？
 
+- **接线时需要匹配物理端口。** [Reticulyne 的设备目录](https://github.com/qant-au/reticulyne/blob/main/docs/catalogue.md)列出了接口和介质，可以从[办公室网络](https://github.com/qant-au/reticulyne/tree/main/samples)试起。
 - **想打开浏览器就开始画云架构。** [Axoview](https://axoview.app/) 可以把同一张图切换为等距视图或平面视图，内置 AWS、Azure、Google Cloud 和 Kubernetes 图标。交接前可以和同事试一下[项目压缩包和紧凑格式](https://github.com/molikas/axoview)。
 - **想离线拖拽排版。** [FossFLOW](https://developer.aliyun.com/article/1709735) 支持在浏览器里拖放组件。它有多个分支，团队最好用[选定的版本](https://github.com/LuxWise/fossflow)试一次 JSON 导出和重新导入。
 - **想让 Agent 改图，在代码评审里看差异。** 用 iso-topology 把图源放进 Git，让 Agent 通过 [CLI](./cli-quickstart.mdx) 或 [MCP](../../agent/MCP.md) 修改。需要微调时，用[本地 Studio](./studio.md) 打开同一个项目。
 
-本文由 iso-topology 维护者编写。2026 年 12 月 21 日，我们用三款工具测试了项目交接，次日又在干净环境中重开了导出的文件。[English](../../guides/open-source-architecture-diagram-tools.md)
+本文由 iso-topology 维护者编写。2026 年 12 月 21 日，我们用 Axoview、FossFLOW 和 iso-topology 测试了项目交接，次日又在干净环境中重开了导出的文件。[English](../../guides/open-source-architecture-diagram-tools.md)
 
 ## 汇报用等距图，评审用平面图，要维护两份吗？
 
@@ -18074,6 +18176,8 @@ isotopo render --projection iso fabric.isotopo.json racks
 | [Azure 中心辐射网络](/zh/solutions/azure-hub-spoke) | 哪条分支能到达 SQL 私有终结点？ |
 | [Google Cloud 工厂遥测](/zh/solutions/industrial-iot) | 数据进了归档，为什么没进 BigQuery？ |
 | [支付处理](/zh/solutions/payment-processing) | 浏览器已经返回，订单为什么还没更新？ |
+
+用[办公室换线练习](/zh/solutions/office-network)对照工单检查 Agent 的补丁。两份提案的网线数量一样，只有一份接对了交换机。
 
 ## 只改报表查询这条线
 
@@ -18463,7 +18567,7 @@ Source: https://iso-topology.beauty/zh
 <div className="iso-sheet-tools"><a href="/zh/examples/eks-failure-domains">查看 EKS 部署 ↗</a><a href="/assets/eks/01-concentrated.isotopo.json" download="01-concentrated.isotopo.json">下载项目 ↓</a></div></div>
 </section>
 <section className="iso-projects" aria-labelledby="iso-projects-title">
-<div className="iso-project-head"><h2 id="iso-projects-title">选一张图，改成自己的架构</h2><div className="iso-project-links"><a href="/zh/solutions">对照视图 ↗</a><a href="/articles/mermaid-to-isometric-architecture-diagrams">Mermaid 对照 (EN) ↗</a><a href="/gallery">案例库 ↗</a></div></div>
+<div className="iso-project-head"><h2 id="iso-projects-title">选一张图，改成自己的架构</h2><div className="iso-project-links"><a href="/zh/solutions/office-network">交换机换线 ↗</a><a href="/zh/solutions">对照视图 ↗</a><a href="/articles/mermaid-to-isometric-architecture-diagrams">Mermaid 对照 (EN) ↗</a><a href="/gallery">案例库 ↗</a></div></div>
 <div className="iso-project-grid">
 <div><a href="/zh/examples/home-lab"><span style={{background:"#fff9ee"}}><img loading="lazy" src="/assets/field-notes/home-lab.svg" alt="" /></span><h3>画出家庭网络 ↗</h3></a><p>给车库添一台摄像头，标出哪台录像机来拉流。</p><a href="/assets/field-notes/home-lab.isotopo.json" download="home-lab.isotopo.json">下载项目 ↓</a></div>
 <div><a href="/zh/examples/hybrid-tunnel"><span style={{background:"#081528"}}><img loading="lazy" src="/assets/plates/hybrid-tunnel.svg" alt="" /></span><h3>排查私有 API 连接 ↗</h3></a><p>IP 可以访问，域名却不通。分开追踪 DNS 查询和 VPN 连接。</p><a href="/assets/plates/hybrid-tunnel.isotopo.json" download="hybrid-tunnel.isotopo.json">下载项目 ↓</a></div>
@@ -18800,6 +18904,11 @@ Source: https://iso-topology.beauty/zh/solutions
 <div className="iso-drawing"><img src="/assets/solutions/checkout-plan.png" alt="浏览器沿虚线跳转到 Return page。服务端事件沿橙色箭头进入 Verify。" loading="lazy" /><div className="iso-legend">平面图</div></div><div className="iso-drawing"><img src="/assets/solutions/checkout.png" alt="在这套设计中，只有经过验证的事件才能到达订单和履约环节。" loading="lazy" /><div className="iso-legend">等距图</div></div>
 </a>
 
+<a className="iso-study" href="/zh/solutions/office-network">
+<div className="iso-study-intro"><span>办公室网络 · C17</span><h2>停掉交换机，构建机会断网吗？</h2><strong>审查换线 →</strong></div>
+<div className="iso-drawing"><img src="/assets/office-network/office-network-flat.png" alt="橙线从 Access B 接到 Build 02，Access A 仍连接 Rack A。" loading="lazy" /><div className="iso-legend">平面图</div></div><div className="iso-drawing"><img src="/assets/office-network/office-network.png" alt="Build 02 位于两台机柜中间，唯一的网线通向左侧绿色交换机。" loading="lazy" /><div className="iso-legend">等距图</div></div>
+</a>
+
 <a className="iso-study" href="/zh/solutions/data-center-network">
 <div className="iso-study-intro"><span>数据中心 · 叶脊网络</span><h2>哪座机柜会失去最后一条路径？</h2><strong>查看路径 →</strong></div>
 <div className="iso-drawing"><img src="/assets/solutions/fabric-plan.png" alt="黄色和青色分别从两台脊交换机出发。到达 Rack 01 的两条路径共用最后一段白线。" loading="lazy" /><div className="iso-legend">平面图</div></div><div className="iso-drawing"><img src="/assets/solutions/fabric.png" alt="这里每座机柜只接一台叶交换机。从蓝色节点沿白线向外追踪。" loading="lazy" /><div className="iso-legend">等距图</div></div>
@@ -19023,6 +19132,8 @@ isotopo review base.isotopo.json fabric.isotopo.json
 
 [为家庭网络画分区](/zh/examples/home-lab) · [全部架构实战](/zh/solutions)
 
+[把一根网线改接到另一台交换机](/zh/solutions/office-network)，看看连线总数不变时，怎样发现接错设备。
+
 ---
 
 ## 从工厂现场追踪一条读数到 BigQuery
@@ -19086,6 +19197,97 @@ Routes: 5 unchanged, 0 changed, 0 unverified
 设计参考 · [Dataflow → BigQuery](https://docs.cloud.google.com/dataflow/docs/guides/write-to-bigquery) · [draw.io IoT template](https://github.com/jgraph/drawio-diagrams/blob/844e04e13de45dec8e5c57b503b66ef859517bca/templates/gcp/internet_of_things_sensor_stream_ingest_and_processing.xml)
 
 [核对两条上报路径](/zh/examples/gcp-sensors) · [全部架构实战](/zh/solutions)
+
+---
+
+## 在 Git 里审查一次办公室网络换线
+Source: https://iso-topology.beauty/zh/solutions/office-network
+
+让 Agent 把构建机改接到另一台交换机。用同一份 iso-topology 工程导出平面拓扑图和 2.5D 机柜图，检查接错设备和写错插孔号两种情况。
+
+今晚要停掉 Access A。构建机 Build 02 只有一根网线，能不能保住夜间构建？
+
+**先把 C17 改接到 Access B，再停 Access A。** 换线时要留出短暂的中断窗口。留意回放中橙线消失的那一刻。NAS 虽然有两条上联，构建机此时却一条路也没有。
+
+<video data-caption-en="https://nexusfox88.github.io/iso-topology/files/99bb247db95c67bc81e8afa2c23caf162ac9a8d5bdc558a52ed3fb3f2b8e4826/c17-en.vtt" data-caption-zh="https://nexusfox88.github.io/iso-topology/files/63c4b47cfe79b99c01d225a74c51eea5d7cbc0bda4f252249b781884076c6af0/c17-zh.vtt" controls crossOrigin="anonymous" playsInline preload="metadata" width="100%" aria-label="C17 从 Access A 拔下，短暂断开后接到 Access B">
+  <source src="/assets/office-network/c17.mp4" type="video/mp4" />
+  <track kind="captions" src="https://nexusfox88.github.io/iso-topology/files/99bb247db95c67bc81e8afa2c23caf162ac9a8d5bdc558a52ed3fb3f2b8e4826/c17-en.vtt" srcLang="en" label="English" />
+  <track kind="captions" src="https://nexusfox88.github.io/iso-topology/files/63c4b47cfe79b99c01d225a74c51eea5d7cbc0bda4f252249b781884076c6af0/c17-zh.vtt" srcLang="zh" label="简体中文" />
+</video>
+
+[下载完整练习包](https://nexusfox88.github.io/iso-topology/files/1f2bbc9ea7dda5ba0e81aebb45a63b24794092c28365143e5fe2c0a5cec934ce/office-network.zip) · [改动前的工程](/assets/office-network/before.isotopo.json) · [查看换线补丁](https://github.com/NexusFox88/iso-topology/blob/main/docs/assets/office-network/c17.diff)
+
+## 先看改完的接线
+
+在平面图上从 **Build 02** 沿 C17 反查，终点应该是 **Access B**。再切到等距图，给值班同事看这次维护的影响范围。构建机已经接入绿色路径，Rack A 还在蓝色路径上，停机前需要单独安排。
+
+<div className="iso-blueprint not-prose" lang="zh">
+<div className="iso-view-tools">
+<a href="/assets/office-network/office-network.isotopo.json" download="office-network.isotopo.json">下载工程 ↓</a>
+<div className="iso-view-choice"><button type="button" data-swap="">切到等距图</button><button type="button" data-pair="" aria-pressed="false">对照</button></div>
+</div>
+<div className="iso-drawings" aria-live="polite">
+<div className="iso-drawing"><a href="/assets/office-network/office-network-flat.svg" target="_blank" rel="noopener"><img src="/assets/office-network/office-network-flat.png" alt="橙线从 Access B 接到 Build 02，Access A 仍连接 Rack A。" /></a><div className="iso-legend"><a href="/assets/office-network/office-network-flat.svg" target="_blank" rel="noopener">平面图 SVG ↗</a> 橙线从 Access B 接到 Build 02，Access A 仍连接 Rack A。</div></div>
+<div className="iso-drawing"><a href="/assets/office-network/office-network.svg" target="_blank" rel="noopener"><img src="/assets/office-network/office-network.png" alt="Build 02 位于两台机柜中间，唯一的网线通向左侧绿色交换机。" /></a><div className="iso-legend"><a href="/assets/office-network/office-network.svg" target="_blank" rel="noopener">等距图 SVG ↗</a> Build 02 位于两台机柜中间，唯一的网线通向左侧绿色交换机。</div></div>
+</div>
+</div>
+
+两张图都来自 `office-network.isotopo.json`。图中每个机柜代表一套接入网络的系统，箭头标出读图方向，以太网链路可双向通信。
+
+## 把工单交给 Agent
+
+解压练习包，让编程 Agent 打开这个目录。把初始工程和检查脚本保留在 Git 基线分支里，交给 Agent 下面这段任务。
+
+```text
+如果还没安装，用 npm install -g @nexusfox88/iso-topology@0.29.1 安装 CLI 和 MCP 服务。
+读取 before.isotopo.json。把 Build 02 的 eth0 网线 C17 从 Access A 的 08 口
+改接到 Access B 的 08 口，标签改为“C17 · B08”。
+把 sw_a.port-front → build.port-back 换成 sw_b.port-right → build.port-left。
+保持所有节点位置和其余八条连线不变。另存为 proposed.isotopo.json。
+运行 python3 replay.py --check proposed.isotopo.json，给我看改动。
+```
+
+也可以直接复现[这次 MCP 编辑](https://github.com/NexusFox88/iso-topology/blob/main/docs/assets/office-network/replay.py)。确认终端能找到两个可执行文件，在练习目录运行 `python3 replay.py`。脚本修改工程内嵌的 YAML，将原来的 `layout_state` 交给 `iso_design`，再分别用 `iso_review` 检查正确和错误的改法。所有输出都写进临时目录。
+
+## Git 评审时看哪几行
+
+先把解压后的初始文件提交到 Git。在练习仓库根目录，取出已提交的工单和基线工程，检查工作区里的候选版本。练习包自带正确答案，也可以把下面的 `office-network.isotopo.json` 换成你的 `proposed.isotopo.json`。
+
+```sh
+base=$(mktemp -d)
+git show HEAD:before.isotopo.json > "$base/start.isotopo.json"
+git show HEAD:ticket.json > "$base/ticket.json"
+isotopo review "$base/start.isotopo.json" office-network.isotopo.json
+isotopo verify "$base/start.isotopo.json" office-network.isotopo.json --expect "$base/ticket.json"
+```
+
+正确版本的审查输出如下。
+
+```text
+Nodes: 0 added, 0 removed, 0 moved in saved layout
+Connections: 1 added, 1 removed, 8 preserved
+  - sw_a.port-front → build.port-back
+  + sw_b.port-right → build.port-left
+Routes: 8 unchanged, 0 changed, 0 unverified
+```
+
+换成 `wrong.isotopo.json` 再试。这个版本也是一增一删，新增的线却接到了 NAS。`verify` 会返回退出码 1。
+
+还有一种错误更难发现。复制一份正确工程，只把 `B08` 改成 `B07`。拓扑检查会通过，因为 `port-right` 指的是图形的右侧，物理插孔号写在标签里。练习包里的 `replay.py --check` 只接受这张工单指定的端点和标签改动，并核对已保存的布局，所以也能拦住 B07。
+
+## 从同一份工程交付两张图
+
+```sh
+isotopo render --projection top office-network.isotopo.json plan
+isotopo render --projection iso office-network.isotopo.json racks
+isotopo motion changes before.isotopo.json office-network.isotopo.json replay --expect ticket.json
+```
+
+把 `plan/topology.svg` 发给运维同事核线，用 `racks/topology.svg` 讲解停机范围。打开 `replay/player.html`，可以停在拔线那一步。练习包里的 `motion/player.html` 也能离线播放，页首短片就录自这个播放器。
+
+工单假定两台交换机的 08 口都是 VLAN 30 的接入口。操作前到现场确认 B08 空闲、VLAN 配置正确，并保留接回 A08 的回退方案。接好后跑一次构建。图里记录的是拟议接线，交换机上的实际配置需要另查。
+
+[对比冗余上联故障](/zh/solutions/data-center-network) · [审查交换机迁移（英文）](/articles/switch-migration-wiring-diagram) · [在 Studio 打开工程](/zh/guides/studio)
 
 ---
 

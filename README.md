@@ -19,13 +19,15 @@ iso-topology renders a flat network diagram and a 2.5D isometric view from one e
   <a href="README.zh-CN.md">简体中文</a>
 </p>
 
-| [Trace the links in plan view](docs/assets/solutions/fabric-plan.svg) | [Locate the racks in 2.5D](docs/assets/solutions/fabric.svg) |
+| [Trace C17 in plan view](docs/assets/office-network/office-network-flat.svg) | [Brief the team in 2.5D](docs/assets/office-network/office-network.svg) |
 |:---:|:---:|
-| [![Two spines reach Leaf A, but only one link runs to Rack 01](docs/assets/solutions/fabric-plan.png)](docs/assets/solutions/fabric-plan.svg) | [![Rack 01 sits to the right of Leaf A](docs/assets/solutions/fabric.png)](docs/assets/solutions/fabric.svg) |
+| [![The orange line connects Access B to Build 02. Access A still feeds Rack A.](docs/assets/office-network/office-network-flat.png)](docs/assets/office-network/office-network-flat.svg) | [![Build 02 sits between the racks. Its only cable now runs to the green switch on the left.](docs/assets/office-network/office-network.png)](docs/assets/office-network/office-network.svg) |
 
-**Which cable can you unplug?** Removing one uplink leaves Rack 01 connected. Removing its last cable isolates it. Both edits leave five links. `isotopo review` shows exactly which ports lost their connection.
+**Move one cable.** Access A is going offline. Ask your agent to move Build 02 to Access B. The wrong patch leaves nine links on the diagram too. Only the endpoints tell you which patch to merge.
 
-[Compare the views](https://iso-topology.beauty/solutions/data-center-network) · [Editable project](docs/assets/solutions/fabric.isotopo.json) · [Replay both edits in GitHub Actions](https://github.com/NexusFox88/iso-topology-diagrams-example/tree/main/network-review) · [Five worked examples](https://iso-topology.beauty/solutions)
+[Review the change](https://iso-topology.beauty/solutions/office-network) · [Editable project](docs/assets/office-network/office-network.isotopo.json) · [Watch the move](https://iso-topology.beauty/assets/office-network/c17.mp4) · [Download lab ZIP](https://nexusfox88.github.io/iso-topology/files/1f2bbc9ea7dda5ba0e81aebb45a63b24794092c28365143e5fe2c0a5cec934ce/office-network.zip)
+
+[Trace a leaf-spine failure](https://iso-topology.beauty/solutions/data-center-network) · [Editable project](docs/assets/solutions/fabric.isotopo.json) · [Replay both edits in GitHub Actions](https://github.com/NexusFox88/iso-topology-diagrams-example/tree/main/network-review)
 
 **Which checkout can stay open?** [Review a switch migration](https://iso-topology.beauty/articles/switch-migration-wiring-diagram). Give operations a wiring diagram and the store manager a 2.5D view from the same revision.
 

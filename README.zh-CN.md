@@ -19,13 +19,15 @@
   <a href="README.md">English</a>
 </p>
 
-| [平面图里查路径](docs/assets/solutions/fabric-plan.svg) | [等距图里找机柜](docs/assets/solutions/fabric.svg) |
+| [平面图里核对 C17](docs/assets/office-network/office-network-flat.svg) | [等距图里看影响范围](docs/assets/office-network/office-network.svg) |
 |:---:|:---:|
-| [![两台脊交换机都能到达 Leaf A，但通往 Rack 01 的线只有一根](docs/assets/solutions/fabric-plan.png)](docs/assets/solutions/fabric-plan.svg) | [![Rack 01 位于 Leaf A 右侧](docs/assets/solutions/fabric.png)](docs/assets/solutions/fabric.svg) |
+| [![橙线从 Access B 接到 Build 02，Access A 仍连接 Rack A。](docs/assets/office-network/office-network-flat.png)](docs/assets/office-network/office-network-flat.svg) | [![Build 02 位于两台机柜中间，唯一的网线通向左侧绿色交换机。](docs/assets/office-network/office-network.png)](docs/assets/office-network/office-network.svg) |
 
-**拔掉哪根线会让机柜掉线？** 拆掉一条上联，Rack 01 还有另一条路。拆掉机柜接入线，两条路就都断了。两次改动都剩五条连接，`isotopo review` 能列出具体断开的是哪两个端口。
+**换一根网线。** Access A 要停机，让 Agent 把构建机 Build 02 改接到 Access B。接错设备的版本也有九条线，合并前得看端点。
 
-[对照两种视图](https://iso-topology.beauty/zh/solutions/data-center-network) · [可编辑工程](docs/assets/solutions/fabric.isotopo.json) · [在 GitHub Actions 里复现两次改动](https://github.com/NexusFox88/iso-topology-diagrams-example/tree/main/network-review) · [五个行业案例](https://iso-topology.beauty/zh/solutions)
+[审查这次换线](https://iso-topology.beauty/zh/solutions/office-network) · [可编辑工程](docs/assets/office-network/office-network.isotopo.json) · [换线回放](https://iso-topology.beauty/assets/office-network/c17.mp4) · [下载练习包](https://nexusfox88.github.io/iso-topology/files/1f2bbc9ea7dda5ba0e81aebb45a63b24794092c28365143e5fe2c0a5cec934ce/office-network.zip)
+
+[检查叶脊网络故障](https://iso-topology.beauty/zh/solutions/data-center-network) · [可编辑工程](docs/assets/solutions/fabric.isotopo.json) · [在 GitHub Actions 里复现两次改动](https://github.com/NexusFox88/iso-topology-diagrams-example/tree/main/network-review)
 
 ## 在浏览器里改一处
 

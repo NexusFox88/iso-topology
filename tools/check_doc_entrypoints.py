@@ -53,6 +53,7 @@ for slug, (example, fallback) in walkthroughs.items():
 site = 'https://iso-topology.beauty'
 cases = {
     **{f'guides/{slug}': f'docs{fallback}' for slug, (_, fallback) in exercises.items()},
+    'solutions/office-network': 'docs/assets/office-network/office-network.isotopo.json',
     'solutions/data-center-network': 'docs/assets/solutions/fabric.isotopo.json',
     'guides/claude-code-architecture-diagram': 'docs/assets/claude-code/start.isotopo.json',
     'articles/edit-architecture-diagrams-with-ai': 'docs/assets/articles/queue-edit/after.isotopo.json',

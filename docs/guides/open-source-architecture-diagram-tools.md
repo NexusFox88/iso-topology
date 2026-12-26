@@ -10,11 +10,12 @@ A teammate asks, “Can we run reports against the replica?” The diagram alrea
 
 ## Which isometric editor fits your team?
 
+- **I need to choose a compatible physical port.** [Reticulyne’s device catalogue](https://github.com/qant-au/reticulyne/blob/main/docs/catalogue.md) describes device ports and media. Try its [office network](https://github.com/qant-au/reticulyne/tree/main/samples).
 - **I want to sketch a cloud system in a browser.** [Axoview](https://axoview.app/) lets you switch one diagram between isometric and flat views. Try its AWS, Azure, Google Cloud or Kubernetes icons. For a handoff, check the [project ZIP and compact format](https://github.com/molikas/axoview) with a teammate.
 - **I want a canvas I can use offline.** [FossFLOW](https://www.it-connect.fr/tuto-fossflow-diagrammes-isometriques-3d/) is a browser editor with drag-and-drop placement. Several forks exist. Check JSON export and import on the [build you choose](https://github.com/LuxWise/fossflow) before sharing a file.
 - **I want my coding agent to make the edit in a pull request.** With iso-topology, keep the source in Git, use the [CLI](./cli-quickstart.mdx) or [MCP](../agent/MCP.md) for the edit, and open the saved project in [local Studio](./studio.md) to adjust it by hand.
 
-We maintain iso-topology. We tested file handoff in all three tools on December 21, 2026 and reopened the exports in clean environments the next day. [中文](../zh/guides/open-source-architecture-diagram-tools.md)
+We maintain iso-topology. We tested file handoff in Axoview, FossFLOW and iso-topology on December 21, 2026 and reopened the exports in clean environments the next day. [中文](../zh/guides/open-source-architecture-diagram-tools.md)
 
 ## Can a reviewer check the same diagram you present?
 
@@ -38,6 +39,8 @@ Try the same check on a system you know. Each example includes both views and it
 | [Azure hub and spoke](/solutions/azure-hub-spoke) | Which branch reaches the private SQL endpoint? |
 | [Google Cloud factory telemetry](/solutions/industrial-iot) | Can data reach the archive but miss BigQuery? |
 | [Payment processing](/solutions/payment-processing) | Can the browser return before the webhook updates the order? |
+
+Try the [office network cable move](/solutions/office-network) to check an agent’s patch against a ticket. Both proposals preserve the cable count. Only one reaches the requested switch.
 
 ## Move just the reporting query
 

@@ -1,0 +1,90 @@
+---
+title: "Review an office network rewire in Git"
+sidebarTitle: "Office network · Cable move"
+description: "Move one cable between access switches. Use a flat network diagram to check the endpoints and a 2.5D view to brief the team, both from one editable iso-topology project."
+mode: "wide"
+---
+
+Build 02 has one network cable. Maintenance needs Access A switched off tonight. Can the build machine stay online?
+
+**Move C17 to Access B before the shutdown.** Allow a short interruption while the cable is out. In the replay, watch the orange line disappear. Neither of the two paths to the NAS keeps Build 02 connected during that gap.
+
+<video data-caption-en="https://nexusfox88.github.io/iso-topology/files/99bb247db95c67bc81e8afa2c23caf162ac9a8d5bdc558a52ed3fb3f2b8e4826/c17-en.vtt" data-caption-zh="https://nexusfox88.github.io/iso-topology/files/63c4b47cfe79b99c01d225a74c51eea5d7cbc0bda4f252249b781884076c6af0/c17-zh.vtt" controls crossOrigin="anonymous" playsInline preload="metadata" width="100%" aria-label="Move C17 from Access A to Access B with a brief disconnect">
+  <source src="/assets/office-network/c17.mp4" type="video/mp4" />
+  <track kind="captions" src="https://nexusfox88.github.io/iso-topology/files/99bb247db95c67bc81e8afa2c23caf162ac9a8d5bdc558a52ed3fb3f2b8e4826/c17-en.vtt" srcLang="en" label="English" />
+  <track kind="captions" src="https://nexusfox88.github.io/iso-topology/files/63c4b47cfe79b99c01d225a74c51eea5d7cbc0bda4f252249b781884076c6af0/c17-zh.vtt" srcLang="zh" label="简体中文" />
+</video>
+
+[Download the lab ZIP](https://nexusfox88.github.io/iso-topology/files/1f2bbc9ea7dda5ba0e81aebb45a63b24794092c28365143e5fe2c0a5cec934ce/office-network.zip) · [Starting project](/assets/office-network/before.isotopo.json) · [Inspect the patch](https://github.com/NexusFox88/iso-topology/blob/main/docs/assets/office-network/c17.diff)
+
+## Read the proposed wiring
+
+On the plan, start at **Build 02** and follow C17 to **Access B**. Switch to the isometric view for the maintenance briefing. The build machine moves to the green path. Rack A stays on blue and still needs a separate shutdown plan.
+
+<div className="iso-blueprint not-prose" lang="en">
+<div className="iso-view-tools">
+<a href="/assets/office-network/office-network.isotopo.json" download="office-network.isotopo.json">Download project ↓</a>
+<div className="iso-view-choice"><button type="button" data-swap="">Show isometric</button><button type="button" data-pair="" aria-pressed="false">Compare</button></div>
+</div>
+<div className="iso-drawings" aria-live="polite">
+<div className="iso-drawing"><a href="/assets/office-network/office-network-flat.svg" target="_blank" rel="noopener"><img src="/assets/office-network/office-network-flat.png" alt="The orange line connects Access B to Build 02. Access A still feeds Rack A." /></a><div className="iso-legend"><a href="/assets/office-network/office-network-flat.svg" target="_blank" rel="noopener">Plan SVG ↗</a> The orange line connects Access B to Build 02. Access A still feeds Rack A.</div></div>
+<div className="iso-drawing"><a href="/assets/office-network/office-network.svg" target="_blank" rel="noopener"><img src="/assets/office-network/office-network.png" alt="Build 02 sits between the racks. Its only cable now runs to the green switch on the left." /></a><div className="iso-legend"><a href="/assets/office-network/office-network.svg" target="_blank" rel="noopener">Isometric SVG ↗</a> Build 02 sits between the racks. Its only cable now runs to the green switch on the left.</div></div>
+</div>
+</div>
+
+Both projections read `office-network.isotopo.json`. The rack blocks each represent one attached system. Arrows give a reading direction for bidirectional Ethernet links.
+
+## Give the agent a change ticket
+
+Unzip the lab and open that folder in your coding agent. Keep the original project and the checker in the base branch. Here is the complete edit.
+
+```text
+If needed, install the CLI and MCP server with npm install -g @nexusfox88/iso-topology@0.29.1.
+Read before.isotopo.json. Move Build 02 eth0 (C17) from Access A jack 08
+to Access B jack 08. Set the label to "C17 · B08".
+Replace sw_a.port-front → build.port-back with sw_b.port-right → build.port-left.
+Keep every position and the other eight links. Save proposed.isotopo.json.
+Run python3 replay.py --check proposed.isotopo.json and show me the diff.
+```
+
+The ZIP includes a reproducible [MCP edit](https://github.com/NexusFox88/iso-topology/blob/main/docs/assets/office-network/replay.py). Run `python3 replay.py` with both binaries on PATH. The script edits the embedded YAML, passes the original `layout_state` to `iso_design` and calls `iso_review` on the good and bad proposals. It writes temporary files only.
+
+## What to look for in Git
+
+From the root of the extracted lab, with its starting files committed, compare the working tree against the committed ticket. You can substitute `proposed.isotopo.json` for the supplied result.
+
+```sh
+base=$(mktemp -d)
+git show HEAD:before.isotopo.json > "$base/start.isotopo.json"
+git show HEAD:ticket.json > "$base/ticket.json"
+isotopo review "$base/start.isotopo.json" office-network.isotopo.json
+isotopo verify "$base/start.isotopo.json" office-network.isotopo.json --expect "$base/ticket.json"
+```
+
+The approved review reads as follows.
+
+```text
+Nodes: 0 added, 0 removed, 0 moved in saved layout
+Connections: 1 added, 1 removed, 8 preserved
+  - sw_a.port-front → build.port-back
+  + sw_b.port-right → build.port-left
+Routes: 8 unchanged, 0 changed, 0 unverified
+```
+
+Try substituting `wrong.isotopo.json`. That proposal also adds one cable and removes one. The new link runs to the NAS. `verify` exits 1.
+
+There’s a second mistake worth testing. Change only `B08` to `B07` in a copy of the approved project. The graph check passes because `port-right` means the right face of a drawn switch. The jack number lives in the label. This lab’s `replay.py --check` accepts only the exact ticket edit and unchanged saved positions, so it rejects B07 too.
+
+## Hand off the two views
+
+```sh
+isotopo render --projection top office-network.isotopo.json plan
+isotopo render --projection iso office-network.isotopo.json racks
+isotopo motion changes before.isotopo.json office-network.isotopo.json replay --expect ticket.json
+```
+
+Send `plan/topology.svg` to operations and `racks/topology.svg` to the change lead. Open `replay/player.html` to pause at the disconnect. You can also use `motion/player.html` in the ZIP offline. The clip above was captured from that player.
+
+The ticket assumes both 08 jacks carry access VLAN 30. Check that B08 is free, confirm its VLAN and arrange a rollback to A08. Test a build after reconnection. The diagram records the proposed cabling and cannot inspect the switches.
+
+[Compare a redundant uplink failure](/solutions/data-center-network) · [Review a switch migration](/articles/switch-migration-wiring-diagram) · [Open the project in Studio](/guides/studio)

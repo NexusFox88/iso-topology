@@ -109,6 +109,7 @@
 - [Trace a branch connection through an Azure hub](https://iso-topology.beauty/solutions/azure-hub-spoke.md): Check the VPN gateway and firewall shared by two spokes, then isolate the route to a private SQL endpoint.
 - [Trace redundant paths in a leaf-spine fabric](https://iso-topology.beauty/solutions/data-center-network.md): Review an agent’s cable change in Git. Render a flat topology and a 2.5D rack diagram from one iso-topology project and check which ports lost their link.
 - [Follow a factory reading from the floor to BigQuery](https://iso-topology.beauty/solutions/industrial-iot.md): Follow a vibration sensor and an HTTPS power meter through Pub/Sub and Dataflow. Compare the archive and reporting paths for a missing reading.
+- [Review an office network rewire in Git](https://iso-topology.beauty/solutions/office-network.md): Move one cable between access switches. Use a flat network diagram to check the endpoints and a 2.5D view to brief the team, both from one editable iso-topology project.
 - [Separate checkout redirects from payment webhooks](https://iso-topology.beauty/solutions/payment-processing.md): Trace two paths out of a hosted checkout. Find the server-side event that updates an order and check what happens when the same delivery arrives twice.
 - [给你的 Agent 安装绘图 Skill](https://iso-topology.beauty/zh/agent/skill.md): 安装 draw-iso-diagram，让 Coding Agent 创建、检查和持续编辑 2.5D 等距架构图。开源、本地 SVG、可编辑项目，支持 Studio 微调。
 - [给架构图增加队列，保留已有布局](https://iso-topology.beauty/zh/articles/edit-architecture-diagrams-with-ai.md): 从保存的项目出发，在 API 与 Worker 之间加入队列，检查源码差异，并在 Studio 中继续修改和保存。附前后图与可编辑文件。
@@ -151,4 +152,5 @@
 - [从分支办公室追到 Azure 的两个辐射网络](https://iso-topology.beauty/zh/solutions/azure-hub-spoke.md): 对照两条共享 VPN 网关和防火墙的路径，检查通往 SQL 私有终结点的分支。
 - [检查叶脊网络中的冗余路径](https://iso-topology.beauty/zh/solutions/data-center-network.md): 同一份 iso-topology 工程导出平面拓扑图和 2.5D 机柜图。让 Agent 拆一条上联，在 Git 评审中核对断开的端口和剩余路径。
 - [从工厂现场追踪一条读数到 BigQuery](https://iso-topology.beauty/zh/solutions/industrial-iot.md): 对照蓝牙振动传感器和 HTTPS 电表的上报路径，追踪 Dataflow 分开写入 Cloud Storage 和 BigQuery 的过程。
+- [在 Git 里审查一次办公室网络换线](https://iso-topology.beauty/zh/solutions/office-network.md): 让 Agent 把构建机改接到另一台交换机。用同一份 iso-topology 工程导出平面拓扑图和 2.5D 机柜图，检查接错设备和写错插孔号两种情况。
 - [分清支付跳转和服务端回调](https://iso-topology.beauty/zh/solutions/payment-processing.md): 沿托管收银台的两条路径，找出触发订单更新的服务端事件，再推演同一事件重复投递时如何避免重复发货。

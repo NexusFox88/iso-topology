@@ -122,6 +122,7 @@
                 "pages": [
                   "solutions/industrial-iot",
                   "solutions/payment-processing",
+                  "solutions/office-network",
                   "solutions/data-center-network"
                 ]
               }
@@ -324,6 +325,7 @@
                 "pages": [
                   "zh/solutions/industrial-iot",
                   "zh/solutions/payment-processing",
+                  "zh/solutions/office-network",
                   "zh/solutions/data-center-network"
                 ]
               }
