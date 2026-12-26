@@ -136,6 +136,12 @@ def test(browser, engine, url):
     capture("move")
     page.emulate_media(reduced_motion="reduce", color_scheme="dark")
     expect(page.locator("[data-action=play]")).to_be_disabled()
+    # A split editor gives each diagram about half the width of the panel.
+    page.set_viewport_size({"width": 680, "height": 810})
+    boxes = [pane.bounding_box() for pane in page.locator("iso-diagram main").all()]
+    assert len(boxes) == 2 and boxes[0]["y"] == boxes[1]["y"]
+    assert all(box["height"] >= box["width"] * 0.55 for box in boxes)
+    capture("split")
     page.set_viewport_size({"width": 350, "height": 850})
     assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
     capture("mobile")

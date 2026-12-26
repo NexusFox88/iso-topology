@@ -15,7 +15,7 @@ header strong,nav select,footer span{margin-right:auto}
 article{min-width:0;background:var(--iso-surface,#fff)}
 .title{padding:9px 14px;font-size:13px;justify-content:space-between}
 .title small{font-weight:400;letter-spacing:.04em;font-variant-numeric:tabular-nums}
-iso-diagram{--iso-height:var(--iso-diff-height,clamp(245px,34vw,555px))}
+iso-diagram{--iso-height:var(--iso-diff-height,clamp(150px,60cqw,555px))}
 ul{list-style:none;margin:0;padding:0;max-height:230px;overflow:auto}
 li button{width:100%;display:flex;text-align:left;justify-content:space-between;align-items:baseline;gap:4px 16px;flex-wrap:wrap;padding:12px 16px;border:0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
 li button:focus-visible{outline-offset:-3px}
@@ -28,8 +28,8 @@ li button[data-side=remove] span::before{color:#c44924}
 li small{font:13px/1.4 ui-monospace,monospace;color:inherit}
 [role=status]{font-variant-numeric:tabular-nums}footer,small{font-size:13px}
 [hidden]{display:none!important}
-@container(max-width:800px){header,nav,footer,.title{padding:8px}li button{padding:10px}iso-diagram{--iso-height:var(--iso-diff-height,33cqw)}}
-@container(max-width:545px){.pair{grid-template-columns:1fr}header strong{flex-basis:100%}iso-diagram{--iso-height:var(--iso-diff-height,58cqw)}}
+@container(max-width:800px){header,nav,footer,.title{padding:8px}li button{padding:10px}}
+@container(max-width:545px){.pair{grid-template-columns:1fr}header strong{flex-basis:100%}}
 @media(prefers-color-scheme:dark){:host,article{background:var(--iso-surface,#191c21);color:var(--iso-text,#dce3eb)}li button[aria-current=true]{background:var(--iso-selection-bg,#233e58)}}
 </style>
 <header><strong>Compare revisions</strong><select aria-label="Projection"><option value="iso">Isometric</option><option value="top">Plan</option></select>
