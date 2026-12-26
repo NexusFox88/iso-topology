@@ -119,6 +119,18 @@ jobs:
           python -m pip install dist/mkdocs/dist/*.whl
           go build -o dist/isotopo ./cmd/isotopo
           PATH="$PWD/dist:$PATH" python integrations/test/mkdocs_site.py
+      - name: Check the offline NetBox export and packaged importer
+        run: |
+          export ISOTOPO_BINARY="$PWD/dist/isotopo"
+          python integrations/test/netbox_page.py
+          node integrations/netbox/build.mjs dist/netbox
+          node dist/netbox/import.mjs --file dist/netbox/example/office.json dist/netbox/office
+      - uses: actions/upload-artifact@v4
+        with:
+          name: netbox-importer
+          path: dist/netbox/
+          retention-days: 7
+          if-no-files-found: error
       - name: Compare both README images and reject a stale diagram
         run: |
           export PATH="$PWD/dist:$PATH"
