@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "protocol",
+    "id",
+    "version",
+    "kind",
+    "permissions",
+    "license",
+    "input",
+    "output",
+    "resource",
+    "sha256"
+  ],
+  "properties": {
+    "protocol": { "const": 1 },
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]{0,47}$" },
+    "version": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+    },
+    "kind": { "const": "adapter" },
+    "permissions": { "const": [] },
+    "license": { "enum": ["Apache-2.0", "MIT", "BSD-3-Clause"] },
+    "input": { "type": "string", "pattern": "^[a-z]+-snapshot/1$" },
+    "output": { "const": "graph/1" },
+    "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "resource": {
+      "type": "object",
+      "required": ["adapter"],
+      "additionalProperties": false,
+      "properties": {
+        "adapter": {
+          "enum": [
+            "netbox",
+            "compose",
+            "terraform",
+            "kubernetes",
+            "openapi",
+            "otel",
+            "dbt",
+            "langgraph"
+          ]
+        }
+      }
+    }
+  }
+}

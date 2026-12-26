@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["version", "nodes", "edges", "warnings", "project"],
+  "properties": {
+    "version": { "const": 1 },
+    "nodes": {
+      "type": "array",
+      "maxItems": 40,
+      "items": {
+        "type": "object",
+        "required": ["id", "label", "sourceId"],
+        "properties": {
+          "id": { "type": "string" },
+          "label": { "type": "string" },
+          "sourceId": { "type": ["integer", "string"] }
+        }
+      }
+    },
+    "edges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["from", "to", "kind"],
+        "properties": {
+          "from": { "type": "string" },
+          "to": { "type": "string" },
+          "kind": { "type": "string" }
+        }
+      }
+    },
+    "warnings": { "type": "array", "items": { "type": "string" } },
+    "project": {
+      "type": "object",
+      "required": ["version", "format", "source", "layout_state"],
+      "properties": {
+        "version": { "const": 1 },
+        "source": { "type": "string" },
+        "format": { "enum": ["yaml", "json"] },
+        "layout_state": { "type": "object" }
+      }
+    }
+  }
+}

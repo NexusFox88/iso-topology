@@ -1,0 +1,14 @@
+{
+  "protocol": 1,
+  "id": "netbox",
+  "version": "1.0.0",
+  "kind": "adapter",
+  "permissions": [],
+  "license": "Apache-2.0",
+  "input": "netbox-snapshot/1",
+  "output": "graph/1",
+  "resource": {
+    "adapter": "netbox"
+  },
+  "sha256": "130b2cc802e3e4d8858d5654243b62e911a4c11b9e2819383fd64ddc2964a634"
+}
