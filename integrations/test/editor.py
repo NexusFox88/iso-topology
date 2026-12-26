@@ -193,6 +193,38 @@ def run(browser, url, engine):
     state("Saved")
     assert page.evaluate("editor.snapshot().document.source") == logo
     assert page.evaluate("writes.length") == 1
+    page.evaluate(
+        """async source=>{
+          const {open}=await import('./index.js')
+          window.bufferEdits=[]
+          await editor.load({
+            document:open(source),documentId:'Office',version:'1',
+            async applyToBuffer(ops, projection){
+              bufferEdits.push({ops,projection})
+              if(bufferEdits.length===1)throw Error('The text changed.')
+              const doc=await editor.engine.edit(editor.snapshot().document,ops)
+              return {document:doc,version:'2'}
+            }
+          })
+        }""",
+        before,
+    )
+    expect(ed.locator("nav")).to_be_hidden()
+    field("item").select_option("edge:8")
+    field("from").select_option("sw_b.port-right")
+    field("to").select_option("build.port-left")
+    field("label").fill("C17 · B08")
+    button("Apply to buffer").click()
+    expect(alert).to_have_text("The text changed.")
+    expect(field("label")).to_have_value("C17 · B08")
+    assert page.evaluate("editor.snapshot().document.source") == before
+    button("Apply to buffer").click()
+    state("Saved")
+    assert page.evaluate(
+        "editor.snapshot().version==='2' && !editor.snapshot().canUndo"
+    )
+    assert page.evaluate("bufferEdits.length===2 && writes.length===1")
+    assert json.loads(page.evaluate("editor.snapshot().document.source")) == reference
     page.evaluate("editor.remove()")
     page.wait_for_function("!document.querySelector('iso-editor')")
     assert not errors, errors

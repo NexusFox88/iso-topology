@@ -1,3 +1,4 @@
+import { registerVisualEditor } from './visual.mjs'
 import * as vscode from 'vscode'
 import { randomBytes } from 'node:crypto'
 import { basename, join } from 'node:path'
@@ -107,6 +108,7 @@ export function activate(context) {
     'bin',
     process.platform === 'win32' ? 'isotopo.exe' : 'isotopo',
   )
+  registerVisualEditor(context, binary)
   function selected() {
     return [...sessions.values()].find(
       (s) =>

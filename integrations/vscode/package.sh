@@ -19,5 +19,6 @@ mkdir -p "$stage/bin"
 binary="isotopo$(go env GOEXE)"
 go build -trimpath -ldflags="-s -w -X main.buildVersion=0.29.1+bridge.1" -o "$stage/bin/$binary" ./cmd/isotopo
 esbuild integrations/vscode/extension.mjs --bundle --platform=node --main-fields=module,main --target=node20 --external:vscode --outfile="$stage/extension.cjs"
+esbuild integrations/vscode/panel.js --bundle --platform=browser --target=chrome120 --outfile="$stage/media/visual.js"
 cd "$stage"
 vsce package --no-dependencies --target "$target" --pre-release --out "$out/iso-topology-$target.vsix"

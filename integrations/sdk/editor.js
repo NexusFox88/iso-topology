@@ -140,7 +140,13 @@ export function defineIsoEditor(tag = 'iso-editor') {
     }
     apply(ops) {
       return this.run(async () => {
-        await this.session.edit(ops)
+        if (this.applyToBuffer) {
+          const session = this.session
+          const next = await this.applyToBuffer(ops, this.view)
+          if (session !== this.session) return
+          session.reload(next.document, next.version, { discard: true })
+          this.base = next.document
+        } else await this.session.edit(ops)
         await this.preview()
       })
     }
@@ -214,11 +220,13 @@ export function defineIsoEditor(tag = 'iso-editor') {
       this.el('.movement').hidden = !!edge
       this.el('.advice').textContent = this.base.readOnly
         ? 'Read only. Inspect a node or connection.'
-        : !this.hasCommit
-          ? 'Draft only. This host has no save handler.'
-          : edge
-            ? 'Choose both ends of the connection. The label records the physical port.'
-            : 'Drag a node or enter a distance. Save writes the draft to your host.'
+        : this.applyToBuffer
+          ? 'Apply a change or drop a device. Undo in the text editor.'
+          : !this.hasCommit
+            ? 'Draft only. This host has no save handler.'
+            : edge
+              ? 'Choose both ends of the connection. The label records the physical port.'
+              : 'Drag a node or enter a distance. Save writes the draft to your host.'
       this.field('dx').value = this.field('dy').value = 0
       if (edge) {
         this.field('label').value = edge.label ?? ''
@@ -264,6 +272,7 @@ export function defineIsoEditor(tag = 'iso-editor') {
       notify,
       engine,
       assets,
+      applyToBuffer,
       discard = false,
       projection = 'iso',
     }) {
@@ -281,6 +290,11 @@ export function defineIsoEditor(tag = 'iso-editor') {
       this.engine = engine ?? createWorkerEngine({ assets: assets ?? './' })
       this.view = projection
       this.hasCommit = !!commit
+      this.applyToBuffer = applyToBuffer
+      this.el('nav').hidden = !!applyToBuffer
+      this.el('button[type=submit]').textContent = applyToBuffer
+        ? 'Apply to buffer'
+        : 'Apply to draft'
       this.base = document
       this.el('strong').textContent = documentId
       this.el('.advice').textContent = document.readOnly

@@ -1,0 +1,126 @@
+import { open } from '../sdk/index.js'
+import { defineIsoEditor } from '../sdk/editor.js'
+import { defineIsoDiff } from '../sdk/diff.js'
+
+const host = acquireVsCodeApi()
+const editor = document.querySelector('iso-editor')
+const diff = document.querySelector('iso-diff')
+const compare = document.querySelector('#compare')
+const status = document.querySelector('[role=status]')
+const reload = document.querySelector('#reload')
+defineIsoEditor()
+defineIsoDiff()
+const pending = new Map()
+let serial = 0,
+  version,
+  latest,
+  baseline,
+  guarded = false
+function call(action, payload = {}) {
+  return new Promise((resolve, reject) => {
+    const id = ++serial
+    pending.set(id, { resolve, reject })
+    host.postMessage({ ...payload, id, version, action })
+  })
+}
+
+const engine = {
+  async render(doc, { projection }) {
+    return call(doc === baseline ? 'baseline' : 'render', { projection })
+  },
+}
+function resetComparison() {
+  diff.close()
+  diff.hidden = true
+  editor.hidden = false
+  compare.textContent = 'Compare with HEAD'
+  status.textContent = ''
+}
+editor.addEventListener('draftguard', (event) => {
+  guarded = event.detail
+  compare.disabled = guarded || !reload.hidden
+})
+// VS Code owns document history. One Apply or drop is one native edit.
+async function applyToBuffer(operations, projection) {
+  const next = await call('edit', { operations, projection })
+  version = next.version
+  latest = next
+  return { document: open(next.source), version: String(next.version) }
+}
+async function load(data) {
+  resetComparison()
+  version = data.version
+  reload.hidden = true
+  compare.disabled = true
+  editor.hidden = true
+  status.textContent = 'Opening project…'
+  try {
+    await editor.load({
+      engine,
+      applyToBuffer,
+      document: open(data.source),
+      documentId: 'Project',
+      version: String(version),
+      discard: true,
+      projection: editor.view,
+    })
+    if (data.version !== version) return
+    editor.hidden = false
+    status.textContent = ''
+    compare.disabled = guarded
+  } catch (error) {
+    if (data.version !== version) return
+    status.textContent = error.message
+    compare.disabled = true
+  }
+}
+reload.onclick = () => load(latest)
+compare.onclick = async () => {
+  if (!diff.hidden) return resetComparison()
+  const rev = version
+  compare.disabled = true
+  status.textContent = 'Checking this buffer against HEAD…'
+  try {
+    const result = await call('compare')
+    if (rev !== version || guarded) return
+    status.textContent = result.title
+    baseline = open(result.source)
+    editor.hidden = true
+    diff.hidden = false
+    compare.textContent = 'Return to editor'
+    await diff.load({
+      before: baseline,
+      after: editor.snapshot().document,
+      engine,
+      projection: editor.view,
+    })
+  } catch (error) {
+    if (rev === version) status.textContent = error.message
+  } finally {
+    compare.disabled = guarded || !reload.hidden
+  }
+}
+window.addEventListener('message', (event) => {
+  const data = event.data
+  if (data.id) {
+    const request = pending.get(data.id)
+    if (!request) return
+    pending.delete(data.id)
+    if (data.error) request.reject(Error(data.error))
+    else request.resolve(data.result)
+    return
+  }
+  if (data.error) {
+    status.textContent = data.error
+    return
+  }
+  latest = data
+  if (guarded) {
+    status.textContent = 'Text changed in another editor. Copy your fields before reloading.'
+    reload.hidden = false
+    compare.disabled = true
+    return
+  }
+  load(data)
+})
+host.postMessage({ action: 'ready' })

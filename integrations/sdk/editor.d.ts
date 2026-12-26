@@ -8,6 +8,10 @@ export interface EditorOptions {
   assets?: string
   projection?: Projection
   discard?: boolean
+  applyToBuffer?: (
+    operations: Parameters<Engine['edit']>[1],
+    projection: Projection,
+  ) => Promise<{ document: DiagramDocument; version: string }>
   commit?: (request: Readonly<Commit>) => Promise<string | null>
   notify?: (event: Readonly<SessionEvent>) => void
 }

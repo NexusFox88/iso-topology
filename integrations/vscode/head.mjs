@@ -68,5 +68,5 @@ export async function compareHead(file, engine, draft, signal) {
     (nodes.moved?.length ?? 0) + ' moved   ·   ' + routes.unchanged + ' unchanged routes',
     ...(verdict?.problems ?? []),
   ]
-  return { title: lines.join('\n'), verdict, report }
+  return { title: lines.join('\n'), verdict, report, original }
 }
