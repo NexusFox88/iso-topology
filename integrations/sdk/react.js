@@ -39,3 +39,24 @@ export function IsoViewer({
     h('img', { src: poster, alt, style: { maxWidth: '100%', height: 'auto' } }),
   )
 }
+
+import { bindPanel } from './panels.js'
+
+function panel(kind) {
+  return function DiagramPanel(props) {
+    const element = useRef(null)
+    const controller = useRef(null)
+    useEffect(() => {
+      const adapter = bindPanel(element.current, kind)
+      controller.current = adapter
+      return () => adapter.stop()
+    }, [])
+    useEffect(() => {
+      controller.current.update(props)
+    })
+    return h('iso-' + kind, { ref: element, className: props.className, style: props.style })
+  }
+}
+
+export const IsoEditor = panel('editor')
+export const IsoDiff = panel('diff')

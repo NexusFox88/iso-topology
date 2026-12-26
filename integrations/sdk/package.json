@@ -25,7 +25,8 @@
     "./markdown": "./markdown.js",
     "./vite": "./vite.js",
     "./session": "./session.js",
-    "./editor": "./editor.js"
+    "./editor": "./editor.js",
+    "./diff": "./diff.js"
   },
   "files": [
     "*.js",

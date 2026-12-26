@@ -128,3 +128,13 @@ Paths resolve from each MDX file, including translations and older versions. Giv
 For a switchable view, set `component: 'NetworkFigure'` and register the component in `src/theme/MDXComponents.js`. It receives `src`, `alternate`, `view` and `alt`. The [bilingual example](../examples/docusaurus/) shows the initial image before hydration and adds view switching and enlargement afterwards. This opt-in includes both SVGs in the MDX bundle.
 
 For Python documentation sites, use the [MkDocs plugin](../mkdocs/). To put both images directly in a GitHub README, run `python3 integrations/examples/github/create.py /path/to/new-directory` from the repository root with `isotopo` on PATH.
+
+## Check a change before saving it
+
+Open [the Next.js review example](../examples/next/app/review/page.jsx) or [the VitePress review example](../examples/vitepress/review.md) after building the sites. Choose **Compare** to see which switch now feeds Build 02. Pan or zoom either drawing to inspect the same area in both. Step through the list to separate a cable change from a rename or a saved position. The SVG downloads work offline. The animated version shows the proposed view when the reader prefers reduced motion.
+
+To test a conflict, choose **Edit**, rename Build 02, and apply the draft. Check **Simulate a save conflict** and save. The label stays in the draft. Clear the checkbox and save again. **Before** opens the read-only baseline. Reloading the example clears the in-memory revision.
+
+Both `@nexusfox88/iso-topology-sdk/react` and `@nexusfox88/iso-topology-sdk/vue` export `IsoDiff` and `IsoEditor`. Pass opened documents to `before` and `after`. For editing, pass `document`, `documentId`, `version` and `commit` as above. Set `assets` to the same worker directory as the viewer. Rendering starts after mounting in the browser. Use `onGuard` in React or `@guard` in Vue to block navigation while there is pending input, unsaved work or a write in progress. After a successful save, update the document and version together. The examples keep the original baseline for comparison.
+
+For plain HTML, register the component with `defineIsoDiff()` from `@nexusfox88/iso-topology-sdk/diff`. Call `await element.load({ before, after, assets })` on an `<iso-diff>` element. Use `step(0)` to focus the first change, `exportSVG()` for a static comparison and `exportSVG(true)` for a replay.

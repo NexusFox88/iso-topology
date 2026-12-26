@@ -1,6 +1,7 @@
 import type { RenderResult } from './index.js'
 export interface IsoViewer extends HTMLElement {
   selected: string
+  viewport: { x: number; y: number; scale: number }
   result?: RenderResult
   source?: string
   select(id: string, focus?: boolean): void

@@ -13,3 +13,10 @@ export const IsoViewer: DefineComponent<{
   onError?: (message: string) => void
   onRendered?: (event: { view: Projection; nodes: string[] }) => void
 }>
+
+import type { EditorProps, DiffProps } from './panels.js'
+import type { SessionEvent } from './session.js'
+export const IsoEditor: DefineComponent<
+  Omit<EditorProps, 'notify'> & { onSession?: (event: SessionEvent) => void }
+>
+export const IsoDiff: DefineComponent<DiffProps>

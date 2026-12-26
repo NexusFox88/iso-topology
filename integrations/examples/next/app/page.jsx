@@ -42,6 +42,7 @@ export default function Network() {
           >
             {visible ? 'Close diagram' : 'Open diagram'}
           </button>
+          <a href="/review.html">Review the change</a>
           <a href="/office-network.isotopo.json" download>
             Download project ↓
           </a>

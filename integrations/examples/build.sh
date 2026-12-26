@@ -16,6 +16,8 @@ for host in next vitepress; do
   mkdir -p "$site/public"
   cp -R "integrations/examples/$host/." "$site/"
   cp docs/assets/office-network/office-network.{isotopo.json,svg} "$site/public/"
+  cp docs/assets/office-network/before.isotopo.json "$site/public/"
+  cp integrations/examples/office.js "$site/"
   mkdir -p "$site/public/renderer"
   cp -R "$out/renderer/." "$site/public/renderer/"
   (

@@ -144,9 +144,10 @@ export function defineIsoEditor(tag = 'iso-editor') {
         await this.preview()
       })
     }
-    async run(fn) {
+    async run(fn, previewOnly = false) {
       if (this.busy || !this.session) return
       this.busy = true
+      this.previewOnly = previewOnly
       this.el('[role=alert]').textContent = ''
       this.controls()
       const session = this.session
@@ -164,6 +165,11 @@ export function defineIsoEditor(tag = 'iso-editor') {
     }
     controls() {
       const s = this.session.snapshot()
+      const guarded = !!(s.dirty || this.pending || (this.busy && !this.previewOnly))
+      if (guarded !== this.guarded) {
+        this.guarded = guarded
+        this.dispatchEvent(new CustomEvent('draftguard', { detail: guarded }))
+      }
       const current = this.rendered === s.revision
       this.canEdit = !s.document.readOnly && current
       this.el('output').textContent = this.busy
@@ -261,7 +267,10 @@ export function defineIsoEditor(tag = 'iso-editor') {
       discard = false,
       projection = 'iso',
     }) {
-      if ((this.busy || this.pending || this.session?.snapshot().dirty) && !discard)
+      if (
+        ((this.busy && !this.previewOnly) || this.pending || this.session?.snapshot().dirty) &&
+        !discard
+      )
         throw new DiagramError(
           'conflict',
           'Save or discard your draft before opening a new document.',
@@ -290,7 +299,7 @@ export function defineIsoEditor(tag = 'iso-editor') {
           notify?.(event)
         },
       })
-      await this.run(() => this.preview())
+      await this.run(() => this.preview(), true)
     }
     snapshot() {
       return this.session?.snapshot()

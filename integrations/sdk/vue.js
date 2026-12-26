@@ -43,3 +43,49 @@ export const IsoViewer = defineComponent({
       )
   },
 })
+
+import { bindPanel } from './panels.js'
+import { onBeforeUnmount, shallowRef, watchEffect } from 'vue'
+function panel(kind) {
+  return defineComponent({
+    name: kind === 'editor' ? 'IsoEditor' : 'IsoDiff',
+    props: [
+      'before',
+      'after',
+      'document',
+      'version',
+      'documentId',
+      'engine',
+      'assets',
+      'projection',
+      'commit',
+      'readOnly',
+      'discard',
+    ],
+    emits: ['session', 'guard', 'compared', 'step', 'error'],
+    setup(props, { emit }) {
+      const element = shallowRef(null)
+      let controller, stop
+      onMounted(() => {
+        controller = bindPanel(element.value, kind)
+        stop = watchEffect(() =>
+          controller.update({
+            ...props,
+            onGuard: (value) => emit('guard', value),
+            notify: (event) => emit('session', event),
+            onError: (message) => emit('error', message),
+            onCompared: (event) => emit('compared', event),
+            onStep: (event) => emit('step', event),
+          }),
+        )
+      })
+      onBeforeUnmount(() => {
+        stop?.()
+        controller?.stop()
+      })
+      return () => h('iso-' + kind, { ref: element })
+    },
+  })
+}
+export const IsoEditor = panel('editor')
+export const IsoDiff = panel('diff')

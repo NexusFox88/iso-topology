@@ -7,6 +7,7 @@ const controls = `<style>
 [hidden]{display:none!important}
 header,footer{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:9px 12px}
 header{border-bottom:1px solid #8493a344}
+:host([compact]) header{display:none}
 button,select{border:0;color:inherit;background:transparent;font:inherit;padding:6px 9px;border-radius:2px;cursor:pointer}
 select{max-width:140px;min-width:0;border:1px solid #8493a366}option{color:CanvasText;background:Canvas}
 button:hover{background:#819ab428}button[aria-pressed=true]{background:var(--iso-selected,#253346);color:var(--iso-surface,#fff)}
@@ -157,10 +158,24 @@ export function defineIsoDiagram(tag = 'iso-diagram') {
     get source() {
       return this.local
     }
-    transform() {
+    get viewport() {
+      const rect = this.el('main').getBoundingClientRect()
+      return { x: this.x / (rect.width || 1), y: this.y / (rect.height || 1), scale: this.scale }
+    }
+    set viewport({ x, y, scale }) {
+      if (![x, y, scale].every(Number.isFinite)) return
+      const rect = this.el('main').getBoundingClientRect()
+      this.x = x * rect.width
+      this.y = y * rect.height
+      this.scale = Math.min(8, Math.max(0.4, scale))
+      this.transform(false)
+    }
+    transform(notify = true) {
       this.el('svg rect')?.style.setProperty('stroke-width', String(1.5 / this.scale))
       this.el('section').style.transform =
         'translate(' + this.x + 'px,' + this.y + 'px) scale(' + this.scale + ')'
+      if (notify && this.hasAttribute('compact'))
+        this.dispatchEvent(new CustomEvent('viewportchange', { detail: this.viewport }))
     }
     zoom(n) {
       if (!n) {

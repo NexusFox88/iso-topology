@@ -75,3 +75,15 @@ a:hover {
     color: #79d7c3;
   }
 }
+
+nav[aria-label="Review tools"] { display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin:16px 0 }
+nav button:disabled{opacity:.55}
+main > output {display:block;margin-bottom:12px}
+
+nav[aria-label="Review tools"] button {
+  border: 1px solid #81909a70;
+  padding: 6px 14px;
+  text-decoration: none;
+}
+nav[aria-label="Review tools"] button:disabled {cursor: default}
+nav[aria-label="Review tools"] button:enabled:hover {border-color: currentColor}

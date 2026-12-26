@@ -14,3 +14,12 @@ export interface ViewerProps {
   onRendered?: (event: { view: Projection; nodes: string[] }) => void
 }
 export function IsoViewer(props: ViewerProps): ReactElement
+
+import type { CSSProperties } from 'react'
+import type { EditorProps, DiffProps } from './panels.js'
+type Style = {
+  className?: string
+  style?: CSSProperties & Partial<Record<`--iso-${string}`, string>>
+}
+export function IsoEditor(props: EditorProps & Style): ReactElement
+export function IsoDiff(props: DiffProps & Style): ReactElement

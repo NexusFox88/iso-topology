@@ -94,6 +94,7 @@ jobs:
           python integrations/test/browser.py
           python integrations/test/viewer.py
           python integrations/test/editor.py
+          python integrations/test/diff.py
           python integrations/test/limits.py
       - name: Package the desktop notes plugin and example vault
         run: |
@@ -135,6 +136,7 @@ jobs:
         run: |
           bash integrations/examples/build.sh
           python integrations/test/guides.py
+          python integrations/test/panels.py
           python integrations/test/docusaurus.py
       - uses: actions/upload-artifact@v4
         with:

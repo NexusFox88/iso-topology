@@ -17,3 +17,5 @@ Select Build 02 to see which device serves it. Switch views to check the same co
 <output>{{ projection }} {{ selected }}</output>
 
 [Back to the wiring plan](./index.md)
+
+[Review the change](./review.md)
