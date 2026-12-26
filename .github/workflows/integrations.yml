@@ -119,6 +119,26 @@ jobs:
           python -m pip install dist/mkdocs/dist/*.whl
           go build -o dist/isotopo ./cmd/isotopo
           PATH="$PWD/dist:$PATH" python integrations/test/mkdocs_site.py
+      - name: Install the SDK in a clean consumer and exercise the standalone examples
+        run: |
+          node integrations/distribution/package.mjs dist/sdk dist/kit
+          (cd dist/kit && zip -qr ../SDK-preview.zip .)
+          export KIT="$PWD/dist/kit" ISOTOPO_BINARY="$PWD/dist/isotopo"
+          (
+            cd "$KIT"
+            npm install --offline --ignore-scripts --no-audit --no-fund
+            node demo.mjs
+            npm install --ignore-scripts --no-audit --no-fund react@19.3.1 react-dom@19.3.1 esbuild@0.25.12
+            node_modules/.bin/esbuild diagram.jsx --bundle --jsx=automatic --format=esm --outfile=public/app.js
+            sed -n '/^<!doctype html>/,/^<script type=/p' README.md > public/react.html
+          )
+          python integrations/test/kit.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sdk-preview
+          path: dist/SDK-preview.zip
+          retention-days: 7
+          if-no-files-found: error
       - name: Check the offline NetBox export and packaged importer
         run: |
           export ISOTOPO_BINARY="$PWD/dist/isotopo"

@@ -1,6 +1,6 @@
 {
   "name": "@nexusfox88/iso-topology-sdk",
-  "version": "0.1.0-alpha.1",
+  "version": "0.1.0-alpha.2",
   "description": "Open, render and edit local iso-topology projects in Node and the browser.",
   "type": "module",
   "engines": {
