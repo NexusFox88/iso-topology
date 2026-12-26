@@ -104,6 +104,9 @@ def run(browser, cli, case, width, theme, target):
                 dialog.get_by_role("button", name="Follow object").click()
                 viewer=page.frame_locator('#bundle-preview iframe')
                 viewer.locator('select').select_option('lane2')
+                sizes = viewer.locator('button,select').evaluate_all(
+                    'els=>els.map(e=>[e.offsetWidth,e.offsetHeight])')
+                assert len(sizes) == 3 and all(min(size) >= 44 for size in sizes), sizes
                 viewer.locator('button').last.click()
                 page.wait_for_timeout(1150)
                 expect(viewer.locator('[data-picked]:visible')).to_have_count(1)

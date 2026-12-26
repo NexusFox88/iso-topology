@@ -5,14 +5,14 @@
 <title>Follow an object · iso-topology</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;padding:clamp(8px,2vw,28px);font:15px/1.4 system-ui;background:#fafafa;color:#1b1d20}
+body{margin:0;padding:clamp(8px,2vw,28px);font:15px/1.4 system-ui;background:#fcfcfb;color:#111214}
 main{max-width:1400px;margin:auto}
 header{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 label{margin-right:auto;font-weight:600;min-width:0}
-select,button{background:inherit;border:1px solid #8e949a;min-height:42px;color:inherit;font:inherit;padding:0 12px}
+select,button{background:transparent;border:1px solid #84868a;border-radius:0;min-height:44px;min-width:44px;color:inherit;font:inherit;padding:0 12px}
 select{max-width:100%}
 button{cursor:pointer}
-button[aria-pressed=true]{background:#1b1d20;color:white;border-color:#1b1d20}
+button[aria-pressed=true]{font-weight:600;background:#111214;color:#fcfcfb;border-color:#111214}
 button:focus-visible,select:focus-visible{outline:3px solid #2261c3;outline-offset:2px}
 figure{margin:14px 0;position:relative}
 figure>svg{display:block;width:100%;height:min(73vh,65vw);max-width:100%}
@@ -22,7 +22,8 @@ figure>svg{display:block;width:100%;height:min(73vh,65vw);max-width:100%}
 [data-tracker=keyline]{stroke:#fff;stroke-width:5}
 p{font-size:14px;margin:0;color:#53565d}
 @media(prefers-color-scheme:dark){
- body{background:#17181a;color:#edf0f4}
+ body{color-scheme:dark;background:#111214;color:#fcfcfb}
+ button:focus-visible,select:focus-visible{outline-color:#9fc8ff}
  p{color:#abb0b7}
  button[aria-pressed=true]{color:#151515;background:white}
 }

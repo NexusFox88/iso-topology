@@ -8,6 +8,39 @@ if(motionOpen&&DESIGN_MODE&&location.protocol.startsWith('http')){
   motionOpen.onclick=()=>openMotion(null);
 }
 
+// A speed-based step takes a different time on each projected route.
+// Use the most recently started active step as the playhead's anchor.
+// Events can change order across projections, so match by track and step.
+function motionViewTime(frame,next){
+  const {timeline,at}=frame;
+  if(timeline.id!==next.id)return 0;
+  if(timeline.projection===next.projection||at>=timeline.duration_ms)return at;
+  const match=step=>next.events.find(e=>e.track===step.track&&e.step===step.step);
+  let active,previous,following;
+  for(const e of timeline.events){
+    if(e.start_ms>at){following=e;break}
+    if(e.until_ms>at){
+      if(!active||e.start_ms>active.start_ms)active=e;
+    }else if(!previous||e.until_ms>previous.until_ms)previous=e;
+  }
+  if(active){
+    const target=match(active);
+    if(!target)return at;
+    // A hold is a real time interval independent of the route length.
+    if(at>=active.arrival_ms)return target.arrival_ms+(at-active.arrival_ms);
+    const progress=(at-active.start_ms)/(active.arrival_ms-active.start_ms);
+    return target.start_ms+progress*(target.arrival_ms-target.start_ms);
+  }
+  // In a quiet gap, preserve the pause between the adjacent steps.
+  const start=previous?.until_ms??0;
+  const end=following?.start_ms??timeline.duration_ms;
+  const left=previous?match(previous)?.until_ms:0;
+  const right=following?match(following)?.start_ms:next.duration_ms;
+  if(!(left<right)||end<=start)return at;
+  return left+(at-start)/(end-start)*(right-left);
+}
+
+
 async function openMotion(target){
   if(selectionSession&&!await selectionSession.flush())return;
   if(!DESIGN_MODE||!designIsCurrent()||document.querySelector('#motion-editor'))return;
@@ -105,10 +138,11 @@ async function openMotion(target){
   source.spellcheck=false;
   source.setAttribute('aria-label',t('Motion source','编排源码'));
   button(editor,t('Apply score','应用编排'),()=>{scene.value='';submit(source.value,{record:true})});
-  button(editor,t('Save score','下载编排'),()=>downloadBlob(new Blob([source.value],{type:'text/plain'}),'story.motion.yaml'));
+  const saveScore=button(editor,t('Save score','下载编排'),()=>downloadBlob(new Blob([source.value],{type:'text/plain'}),'story.motion.yaml'));
   button(panel,t('Remove animation','移除动效'),()=>{scene.value='';submit('',{record:true})});
   add(panel,'p',t('Changes stay in this tab. Download the project and score together before leaving.','改动暂存在当前标签页。离开前请下载包含工程与编排的 ZIP。'));
   let running=false,frame=0,started=0,clock=0,request=0,controller,svg,preview,url='',links=[];
+  let lastFrame;
   let scores=[{text:motionDraft,id:motionScene}],cursor=0;
   const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const valid=id=>dialog.open&&request===id&&rev===designRevision&&project.source===srcEl.value&&designIsCurrent();
@@ -126,6 +160,7 @@ async function openMotion(target){
     if(!preview||!svg)return;
     if(manual)enablePlayback();
     clock=Math.min(preview.timeline.duration_ms,Math.max(0,ms));
+    lastFrame={timeline:preview.timeline,at:clock,manual:svg.classList.contains('manual-motion')};
     svg.setCurrentTime(clock/1000);
     time.textContent=(clock/1000).toFixed(2)+' s';
     seek.value=clock;
@@ -207,12 +242,13 @@ async function openMotion(target){
       hold.value=e.until_ms-e.arrival_ms;
       hold.onchange=()=>{
         if(!hold.checkValidity()||!hold.value){hold.reportValidity();hold.value=e.until_ms-e.arrival_ms;return}
-        submit(source.value,{change:{track:e.track,step:e.step,hold_ms:Number(hold.value)},record:true,position:e.arrival_ms+80});
+        submit(source.value,{change:{track:e.track,step:e.step,hold_ms:Number(hold.value)},record:true,position:e.arrival_ms+Math.min(80,Math.max(0,Number(hold.value)-1))});
       };
     }
   }
-  function clear(){
+  function clear(keepFrame=false){
     stop();
+    if(!keepFrame)lastFrame=null;
     svg=null;preview=null;manage.hidden=true;chapters.replaceChildren();
     if(url)URL.revokeObjectURL(url);
     url='';screen.removeAttribute('src');screen.onload=null;
@@ -224,7 +260,7 @@ async function openMotion(target){
     const revision=preview?.revision;
     const patch=params.change||params.add||params.organize;
     if(patch)stop();
-    else if(!params.download)clear();
+    else if(!params.download)clear(params.reproject);
     save.disabled=true;append.disabled=true;
     const options={projection:projection.value,scene:params.scene??scene.value};
     status.textContent=t('Checking…','正在检查…');
@@ -296,9 +332,17 @@ async function openMotion(target){
       if(root.localName!=='svg')return;
       root.setAttribute('width','100%');root.setAttribute('height','100%');
       if(!params)return;
-      svg=root;svg.pauseAnimations();
-      jump(params.position??0);syncButtons();
-      if(params.autoplay&&!reduced)start();
+      root.pauseAnimations();
+      // WebKit initializes the standalone SVG clock after the iframe load event.
+      // Seek once that clock exists, unless another score has taken its place.
+      requestAnimationFrame(()=>{
+        if(!valid(id)||screen.contentDocument?.documentElement!==root)return;
+        svg=root;
+        const from=params.reproject&&lastFrame;
+        jump(from?motionViewTime(from,preview.timeline):params.position??0,from?.manual);
+        syncButtons();
+        if(params.autoplay&&!reduced)start();
+      });
     };
     screen.src=href;
   }
@@ -312,10 +356,32 @@ async function openMotion(target){
     scene.value='';submit(text,{record:true});
   };
   scene.onchange=()=>submit(source.value,{});
-  projection.onchange=()=>submit(source.value,{position:clock});
+  projection.onchange=()=>submit(source.value,{reproject:true});
   source.oninput=()=>{request++;controller?.abort();clear();list.replaceChildren();append.disabled=true;motionDraft=source.value;motionScene='';status.textContent=t('Apply to preview.','应用后预览。')};
   dialog.onkeydown=e=>{e.stopPropagation();if(e.code==='Space'&&e.target===dialog){e.preventDefault();play.click()}};
-  dialog.onclose=()=>{request++;controller?.abort();clear();dialog.remove()};
+  // The open score is still useful if a new project revision arrives.
+  // Discard the old frame, including a pending re-projection or download.
+  function checkProject(){
+    if(rev===designRevision&&project.source===srcEl.value&&designIsCurrent())return;
+    request++;
+    controller?.abort();
+    clear();
+    list.replaceChildren();
+    caption.textContent=t('Diagram changed. Reopen Motion to check this score.','图已修改。重新打开动效演示，检查当前编排。');
+    status.textContent=t('You can still save the score.','仍可下载当前编排。');
+    for(const control of panel.querySelectorAll('button,select,input'))control.disabled=control!==saveScore;
+    projection.disabled=true;
+    source.readOnly=true;
+    editor.open=true;
+  }
+  srcEl.addEventListener('input',checkProject);
+  document.addEventListener('studio-rendered',checkProject);
+  dialog.onclose=()=>{
+    request++;controller?.abort();clear();
+    srcEl.removeEventListener('input',checkProject);
+    document.removeEventListener('studio-rendered',checkProject);
+    dialog.remove();
+  };
   document.body.append(dialog);
   dialog.showModal();
   await submit(motionDraft,{scene:motionScene});

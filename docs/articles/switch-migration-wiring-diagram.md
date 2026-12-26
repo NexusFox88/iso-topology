@@ -75,7 +75,7 @@ Compare it with HEAD and show me the removed and added endpoints before committi
 To reproduce the review without an agent, download both revisions above into an empty directory. With Node.js and npm installed, run
 
 ```sh
-npm install -g @nexusfox88/iso-topology@0.29.0
+npm install -g @nexusfox88/iso-topology@0.29.1
 isotopo review store-current.isotopo.json store-pilot.isotopo.json
 isotopo render --projection top store-pilot.isotopo.json wiring
 isotopo render --projection iso store-pilot.isotopo.json briefing

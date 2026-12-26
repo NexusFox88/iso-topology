@@ -63,6 +63,36 @@ def verify(cli, mcp, work, archive):
     assert '<animate' not in call('preview', at_ms=4400)['svg']
 
 
+def check_projection_progress(dialog, work):
+    # Draft → Check measures 60 units in isometric and 80 in top view.
+    # At 80 units/s the same Check hold ends at 4600 vs 4850 ms.
+    source = (ROOT / 'samples/motion/sql.motion.yaml').read_text()
+    score = work / 'speed.motion.yaml'
+    score.write_text(source.replace('duration_ms: 1000', 'speed: 80', 1))
+    dialog.locator('input[type=file]').set_input_files(score)
+    expect(dialog.locator('.motion-row')).to_have_count(6)
+    seek = dialog.locator('input[type=range]')
+    view = dialog.locator('.motion-head select')
+    caption = dialog.locator('.motion-caption')
+    expect(seek).to_be_enabled()
+    for iso, top, text in [(4700, 4950, 'Run the checked query'),
+                           (3225, 3350, 'Check the draft'),
+                           (3600, 3850, 'Check the draft'),
+                           (4100, 4350, 'Check the draft'),
+                           (4600, 4850, 'Run the checked query'),
+                           (8000, 8000, 'The agent checks')]:
+        seek.evaluate("e=>{e.value=" + str(iso) + ";e.dispatchEvent(new Event('input'))}")
+        expect(caption).to_contain_text(text)
+        for mode, expected in [('top', top), ('iso', iso)]:
+            view.select_option(mode)
+            expect(seek).to_be_enabled()
+            expect(caption).to_contain_text(text)
+            expect(seek).to_have_value(str(expected))
+            elapsed = dialog.locator('iframe').evaluate('e=>e.contentDocument.rootElement.getCurrentTime()')
+            assert abs(elapsed * 1000 - expected) < 1, (iso, top, elapsed)
+    expect(dialog.locator('textarea')).to_have_value(score.read_text())
+
+
 def exercise(browser, url, work):
     errors = []
     page = browser.new_page(viewport={'width': 1360, 'height': 856})
@@ -75,16 +105,14 @@ def exercise(browser, url, work):
         if OUT:
             page.screenshot(path=Path(OUT) / ('motion-' + name + '.png'))
 
-    edge = page.locator('#zoomer path[data-connector="3"]').first
-    page.mouse.click(*edge.evaluate('''e=>{
-        const p=e.getPointAtLength(e.getTotalLength()*.5).matrixTransform(e.getScreenCTM());
-        return [p.x,p.y]
-    }'''))
+    # Wait for the actual hit target to settle after the initial fit.
+    page.locator('#zoomer path[data-edge-hit="3"]').first.click()
     page.locator('#motion-selection').click()
     d = page.locator('#motion-editor')
     save = d.locator('.motion-primary')
     expect(save).to_be_enabled()
     assert d.locator('iframe').bounding_box()['width'] >= d.bounding_box()['width']*.60
+    check_projection_progress(d, work)
     d.locator('input[type=file]').set_input_files(ROOT / 'samples/motion/sql.motion.yaml')
     rows = d.locator('.motion-row')
     expect(rows).to_have_count(6)
@@ -147,6 +175,16 @@ def exercise(browser, url, work):
     d.get_by_text('Remove animation', exact=True).click()
     expect(rows).to_have_count(0)
     expect(save).to_be_disabled()
+    d.get_by_text('Undo', exact=True).click()
+    expect(save).to_be_enabled()
+    current_score = d.locator('textarea').input_value()
+    page.evaluate("srcEl.value+='\\n';srcEl.dispatchEvent(new Event('input'))")
+    expect(save).to_be_disabled()
+    expect(d.locator('.motion-caption')).to_contain_text('Diagram changed')
+    expect(rows).to_have_count(0)
+    with page.expect_download() as draft:
+        d.get_by_text('Save score', exact=True).click()
+    assert draft.value.path().read_text() == current_score
     page.close()
     assert not errors, errors
 

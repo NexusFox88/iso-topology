@@ -1,5 +1,5 @@
 param(
-  [string]$Version = '0.29.0', # release-version
+  [string]$Version = '0.29.1', # release-version
   [string]$InstallDir = (Join-Path $env:LOCALAPPDATA 'iso-topology\bin')
 )
 $ErrorActionPreference = 'Stop'
