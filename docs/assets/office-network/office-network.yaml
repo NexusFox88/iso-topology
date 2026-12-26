@@ -1,0 +1,1105 @@
+canvas:
+  background: '#F4F5F2'
+  padding: 48
+  aspectRatio: -1
+  iconMode: face
+theme:
+  text:
+    family: Source Sans Pro
+    size: 31
+    weight: '600'
+    color: '#E5F6FF'
+nodes:
+  scene:
+    shape: composite
+    parts:
+    - id: fw
+      label: Firewall
+      shape: rectangle
+      offset:
+        wx: 0
+        wy: 0
+        wz: 0
+      geom:
+        w: 245
+        d: 185
+        h: 88
+      style:
+        palette:
+          top: '#2D4053'
+          left: '#152232'
+          right: '#223143'
+        stroke:
+          color: '#12202E'
+          width: 2.5
+        text:
+          color: '#F8FAFB'
+          size: 46
+          weight: '600'
+          orient: iso
+    - id: core_a
+      label: Core A
+      shape: rectangle
+      offset:
+        wx: 428
+        wy: 0
+        wz: 0
+      geom:
+        w: 245
+        d: 185
+        h: 88
+      style:
+        palette:
+          top: '#ACD8FF'
+          left: '#4C7FA9'
+          right: '#79B1DF'
+        stroke:
+          color: '#2E608D'
+          width: 2.5
+        text:
+          color: '#102E4D'
+          size: 46
+          weight: '600'
+          orient: iso
+        faces:
+          left:
+            fill:
+              kind: linearGradient
+              projected: true
+              angle: 0
+              stops:
+              - offset: 0.0
+                color: '#4C7FA9'
+              - offset: 0.032
+                color: '#4C7FA9'
+              - offset: 0.033
+                color: '#20394B'
+              - offset: 0.1
+                color: '#20394B'
+              - offset: 0.1
+                color: '#4C7FA9'
+              - offset: 0.132
+                color: '#4C7FA9'
+              - offset: 0.133
+                color: '#20394B'
+              - offset: 0.2
+                color: '#20394B'
+              - offset: 0.2
+                color: '#4C7FA9'
+              - offset: 0.232
+                color: '#4C7FA9'
+              - offset: 0.233
+                color: '#20394B'
+              - offset: 0.3
+                color: '#20394B'
+              - offset: 0.3
+                color: '#4C7FA9'
+              - offset: 0.332
+                color: '#4C7FA9'
+              - offset: 0.333
+                color: '#20394B'
+              - offset: 0.4
+                color: '#20394B'
+              - offset: 0.4
+                color: '#4C7FA9'
+              - offset: 0.432
+                color: '#4C7FA9'
+              - offset: 0.433
+                color: '#20394B'
+              - offset: 0.5
+                color: '#20394B'
+              - offset: 0.5
+                color: '#4C7FA9'
+              - offset: 0.532
+                color: '#4C7FA9'
+              - offset: 0.533
+                color: '#20394B'
+              - offset: 0.6
+                color: '#20394B'
+              - offset: 0.6
+                color: '#4C7FA9'
+              - offset: 0.632
+                color: '#4C7FA9'
+              - offset: 0.633
+                color: '#20394B'
+              - offset: 0.7
+                color: '#20394B'
+              - offset: 0.7
+                color: '#4C7FA9'
+              - offset: 0.732
+                color: '#4C7FA9'
+              - offset: 0.733
+                color: '#20394B'
+              - offset: 0.8
+                color: '#20394B'
+              - offset: 0.8
+                color: '#4C7FA9'
+              - offset: 0.832
+                color: '#4C7FA9'
+              - offset: 0.833
+                color: '#20394B'
+              - offset: 0.9
+                color: '#20394B'
+              - offset: 0.9
+                color: '#4C7FA9'
+              - offset: 0.932
+                color: '#4C7FA9'
+              - offset: 0.933
+                color: '#20394B'
+              - offset: 1.0
+                color: '#20394B'
+    - id: sw_a
+      label: Access A
+      shape: rectangle
+      offset:
+        wx: 856
+        wy: 0
+        wz: 0
+      geom:
+        w: 245
+        d: 185
+        h: 88
+      style:
+        palette:
+          top: '#ACD8FF'
+          left: '#4C7FA9'
+          right: '#79B1DF'
+        stroke:
+          color: '#2E608D'
+          width: 2.5
+        text:
+          color: '#102E4D'
+          size: 46
+          weight: '600'
+          orient: iso
+        faces:
+          left:
+            fill:
+              kind: linearGradient
+              projected: true
+              angle: 0
+              stops:
+              - offset: 0.0
+                color: '#4C7FA9'
+              - offset: 0.032
+                color: '#4C7FA9'
+              - offset: 0.033
+                color: '#20394B'
+              - offset: 0.1
+                color: '#20394B'
+              - offset: 0.1
+                color: '#4C7FA9'
+              - offset: 0.132
+                color: '#4C7FA9'
+              - offset: 0.133
+                color: '#20394B'
+              - offset: 0.2
+                color: '#20394B'
+              - offset: 0.2
+                color: '#4C7FA9'
+              - offset: 0.232
+                color: '#4C7FA9'
+              - offset: 0.233
+                color: '#20394B'
+              - offset: 0.3
+                color: '#20394B'
+              - offset: 0.3
+                color: '#4C7FA9'
+              - offset: 0.332
+                color: '#4C7FA9'
+              - offset: 0.333
+                color: '#20394B'
+              - offset: 0.4
+                color: '#20394B'
+              - offset: 0.4
+                color: '#4C7FA9'
+              - offset: 0.432
+                color: '#4C7FA9'
+              - offset: 0.433
+                color: '#20394B'
+              - offset: 0.5
+                color: '#20394B'
+              - offset: 0.5
+                color: '#4C7FA9'
+              - offset: 0.532
+                color: '#4C7FA9'
+              - offset: 0.533
+                color: '#20394B'
+              - offset: 0.6
+                color: '#20394B'
+              - offset: 0.6
+                color: '#4C7FA9'
+              - offset: 0.632
+                color: '#4C7FA9'
+              - offset: 0.633
+                color: '#20394B'
+              - offset: 0.7
+                color: '#20394B'
+              - offset: 0.7
+                color: '#4C7FA9'
+              - offset: 0.732
+                color: '#4C7FA9'
+              - offset: 0.733
+                color: '#20394B'
+              - offset: 0.8
+                color: '#20394B'
+              - offset: 0.8
+                color: '#4C7FA9'
+              - offset: 0.832
+                color: '#4C7FA9'
+              - offset: 0.833
+                color: '#20394B'
+              - offset: 0.9
+                color: '#20394B'
+              - offset: 0.9
+                color: '#4C7FA9'
+              - offset: 0.932
+                color: '#4C7FA9'
+              - offset: 0.933
+                color: '#20394B'
+              - offset: 1.0
+                color: '#20394B'
+    - id: rack_a
+      label: Rack A
+      shape: rectangle
+      offset:
+        wx: 1476.6000000000001
+        wy: 620.6
+        wz: 0
+      geom:
+        w: 245
+        d: 185
+        h: 155
+      style:
+        palette:
+          top: '#2D4053'
+          left: '#152232'
+          right: '#223143'
+        stroke:
+          color: '#12202E'
+          width: 2.5
+        text:
+          color: '#F8FAFB'
+          size: 46
+          weight: '600'
+          orient: iso
+        faces:
+          left:
+            fill:
+              kind: linearGradient
+              projected: true
+              angle: 90
+              stops:
+              - offset: 0.0
+                color: '#101F2D'
+              - offset: 0.032
+                color: '#101F2D'
+              - offset: 0.033
+                color: '#405365'
+              - offset: 0.1
+                color: '#405365'
+              - offset: 0.1
+                color: '#101F2D'
+              - offset: 0.132
+                color: '#101F2D'
+              - offset: 0.133
+                color: '#405365'
+              - offset: 0.2
+                color: '#405365'
+              - offset: 0.2
+                color: '#101F2D'
+              - offset: 0.232
+                color: '#101F2D'
+              - offset: 0.233
+                color: '#405365'
+              - offset: 0.3
+                color: '#405365'
+              - offset: 0.3
+                color: '#101F2D'
+              - offset: 0.332
+                color: '#101F2D'
+              - offset: 0.333
+                color: '#405365'
+              - offset: 0.4
+                color: '#405365'
+              - offset: 0.4
+                color: '#101F2D'
+              - offset: 0.432
+                color: '#101F2D'
+              - offset: 0.433
+                color: '#405365'
+              - offset: 0.5
+                color: '#405365'
+              - offset: 0.5
+                color: '#101F2D'
+              - offset: 0.532
+                color: '#101F2D'
+              - offset: 0.533
+                color: '#405365'
+              - offset: 0.6
+                color: '#405365'
+              - offset: 0.6
+                color: '#101F2D'
+              - offset: 0.632
+                color: '#101F2D'
+              - offset: 0.633
+                color: '#405365'
+              - offset: 0.7
+                color: '#405365'
+              - offset: 0.7
+                color: '#101F2D'
+              - offset: 0.732
+                color: '#101F2D'
+              - offset: 0.733
+                color: '#405365'
+              - offset: 0.8
+                color: '#405365'
+              - offset: 0.8
+                color: '#101F2D'
+              - offset: 0.832
+                color: '#101F2D'
+              - offset: 0.833
+                color: '#405365'
+              - offset: 0.9
+                color: '#405365'
+              - offset: 0.9
+                color: '#101F2D'
+              - offset: 0.932
+                color: '#101F2D'
+              - offset: 0.933
+                color: '#405365'
+              - offset: 1.0
+                color: '#405365'
+          right:
+            fill:
+              kind: linearGradient
+              projected: true
+              angle: 90
+              stops:
+              - offset: 0.0
+                color: '#0A1825'
+              - offset: 0.032
+                color: '#0A1825'
+              - offset: 0.033
+                color: '#253746'
+              - offset: 0.1
+                color: '#253746'
+              - offset: 0.1
+                color: '#0A1825'
+              - offset: 0.132
+                color: '#0A1825'
+              - offset: 0.133
+                color: '#253746'
+              - offset: 0.2
+                color: '#253746'
+              - offset: 0.2
+                color: '#0A1825'
+              - offset: 0.232
+                color: '#0A1825'
+              - offset: 0.233
+                color: '#253746'
+              - offset: 0.3
+                color: '#253746'
+              - offset: 0.3
+                color: '#0A1825'
+              - offset: 0.332
+                color: '#0A1825'
+              - offset: 0.333
+                color: '#253746'
+              - offset: 0.4
+                color: '#253746'
+              - offset: 0.4
+                color: '#0A1825'
+              - offset: 0.432
+                color: '#0A1825'
+              - offset: 0.433
+                color: '#253746'
+              - offset: 0.5
+                color: '#253746'
+              - offset: 0.5
+                color: '#0A1825'
+              - offset: 0.532
+                color: '#0A1825'
+              - offset: 0.533
+                color: '#253746'
+              - offset: 0.6
+                color: '#253746'
+              - offset: 0.6
+                color: '#0A1825'
+              - offset: 0.632
+                color: '#0A1825'
+              - offset: 0.633
+                color: '#253746'
+              - offset: 0.7
+                color: '#253746'
+              - offset: 0.7
+                color: '#0A1825'
+              - offset: 0.732
+                color: '#0A1825'
+              - offset: 0.733
+                color: '#253746'
+              - offset: 0.8
+                color: '#253746'
+              - offset: 0.8
+                color: '#0A1825'
+              - offset: 0.832
+                color: '#0A1825'
+              - offset: 0.833
+                color: '#253746'
+              - offset: 0.9
+                color: '#253746'
+              - offset: 0.9
+                color: '#0A1825'
+              - offset: 0.932
+                color: '#0A1825'
+              - offset: 0.933
+                color: '#253746'
+              - offset: 1.0
+                color: '#253746'
+    - id: core_b
+      label: Core B
+      shape: rectangle
+      offset:
+        wx: 0
+        wy: 428
+        wz: 0
+      geom:
+        w: 245
+        d: 185
+        h: 88
+      style:
+        palette:
+          top: '#B1E8D9'
+          left: '#348578'
+          right: '#62AFA0'
+        stroke:
+          color: '#206C63'
+          width: 2.5
+        text:
+          color: '#0B3C37'
+          size: 46
+          weight: '600'
+          orient: iso
+        faces:
+          left:
+            fill:
+              kind: linearGradient
+              projected: true
+              angle: 0
+              stops:
+              - offset: 0.0
+                color: '#348578'
+              - offset: 0.032
+                color: '#348578'
+              - offset: 0.033
+                color: '#20394B'
+              - offset: 0.1
+                color: '#20394B'
+              - offset: 0.1
+                color: '#348578'
+              - offset: 0.132
+                color: '#348578'
+              - offset: 0.133
+                color: '#20394B'
+              - offset: 0.2
+                color: '#20394B'
+              - offset: 0.2
+                color: '#348578'
+              - offset: 0.232
+                color: '#348578'
+              - offset: 0.233
+                color: '#20394B'
+              - offset: 0.3
+                color: '#20394B'
+              - offset: 0.3
+                color: '#348578'
+              - offset: 0.332
+                color: '#348578'
+              - offset: 0.333
+                color: '#20394B'
+              - offset: 0.4
+                color: '#20394B'
+              - offset: 0.4
+                color: '#348578'
+              - offset: 0.432
+                color: '#348578'
+              - offset: 0.433
+                color: '#20394B'
+              - offset: 0.5
+                color: '#20394B'
+              - offset: 0.5
+                color: '#348578'
+              - offset: 0.532
+                color: '#348578'
+              - offset: 0.533
+                color: '#20394B'
+              - offset: 0.6
+                color: '#20394B'
+              - offset: 0.6
+                color: '#348578'
+              - offset: 0.632
+                color: '#348578'
+              - offset: 0.633
+                color: '#20394B'
+              - offset: 0.7
+                color: '#20394B'
+              - offset: 0.7
+                color: '#348578'
+              - offset: 0.732
+                color: '#348578'
+              - offset: 0.733
+                color: '#20394B'
+              - offset: 0.8
+                color: '#20394B'
+              - offset: 0.8
+                color: '#348578'
+              - offset: 0.832
+                color: '#348578'
+              - offset: 0.833
+                color: '#20394B'
+              - offset: 0.9
+                color: '#20394B'
+              - offset: 0.9
+                color: '#348578'
+              - offset: 0.932
+                color: '#348578'
+              - offset: 0.933
+                color: '#20394B'
+              - offset: 1.0
+                color: '#20394B'
+    - id: sw_b
+      label: Access B
+      shape: rectangle
+      offset:
+        wx: 0
+        wy: 856
+        wz: 0
+      geom:
+        w: 245
+        d: 185
+        h: 88
+      style:
+        palette:
+          top: '#B1E8D9'
+          left: '#348578'
+          right: '#62AFA0'
+        stroke:
+          color: '#206C63'
+          width: 2.5
+        text:
+          color: '#0B3C37'
+          size: 46
+          weight: '600'
+          orient: iso
+        faces:
+          left:
+            fill:
+              kind: linearGradient
+              projected: true
+              angle: 0
+              stops:
+              - offset: 0.0
+                color: '#348578'
+              - offset: 0.032
+                color: '#348578'
+              - offset: 0.033
+                color: '#20394B'
+              - offset: 0.1
+                color: '#20394B'
+              - offset: 0.1
+                color: '#348578'
+              - offset: 0.132
+                color: '#348578'
+              - offset: 0.133
+                color: '#20394B'
+              - offset: 0.2
+                color: '#20394B'
+              - offset: 0.2
+                color: '#348578'
+              - offset: 0.232
+                color: '#348578'
+              - offset: 0.233
+                color: '#20394B'
+              - offset: 0.3
+                color: '#20394B'
+              - offset: 0.3
+                color: '#348578'
+              - offset: 0.332
+                color: '#348578'
+              - offset: 0.333
+                color: '#20394B'
+              - offset: 0.4
+                color: '#20394B'
+              - offset: 0.4
+                color: '#348578'
+              - offset: 0.432
+                color: '#348578'
+              - offset: 0.433
+                color: '#20394B'
+              - offset: 0.5
+                color: '#20394B'
+              - offset: 0.5
+                color: '#348578'
+              - offset: 0.532
+                color: '#348578'
+              - offset: 0.533
+                color: '#20394B'
+              - offset: 0.6
+                color: '#20394B'
+              - offset: 0.6
+                color: '#348578'
+              - offset: 0.632
+                color: '#348578'
+              - offset: 0.633
+                color: '#20394B'
+              - offset: 0.7
+                color: '#20394B'
+              - offset: 0.7
+                color: '#348578'
+              - offset: 0.732
+                color: '#348578'
+              - offset: 0.733
+                color: '#20394B'
+              - offset: 0.8
+                color: '#20394B'
+              - offset: 0.8
+                color: '#348578'
+              - offset: 0.832
+                color: '#348578'
+              - offset: 0.833
+                color: '#20394B'
+              - offset: 0.9
+                color: '#20394B'
+              - offset: 0.9
+                color: '#348578'
+              - offset: 0.932
+                color: '#348578'
+              - offset: 0.933
+                color: '#20394B'
+              - offset: 1.0
+                color: '#20394B'
+    - id: rack_b
+      label: Rack B
+      shape: rectangle
+      offset:
+        wx: 620.6
+        wy: 1476.6000000000001
+        wz: 0
+      geom:
+        w: 245
+        d: 185
+        h: 155
+      style:
+        palette:
+          top: '#2D4053'
+          left: '#152232'
+          right: '#223143'
+        stroke:
+          color: '#12202E'
+          width: 2.5
+        text:
+          color: '#F8FAFB'
+          size: 46
+          weight: '600'
+          orient: iso
+        faces:
+          left:
+            fill:
+              kind: linearGradient
+              projected: true
+              angle: 90
+              stops:
+              - offset: 0.0
+                color: '#101F2D'
+              - offset: 0.032
+                color: '#101F2D'
+              - offset: 0.033
+                color: '#405365'
+              - offset: 0.1
+                color: '#405365'
+              - offset: 0.1
+                color: '#101F2D'
+              - offset: 0.132
+                color: '#101F2D'
+              - offset: 0.133
+                color: '#405365'
+              - offset: 0.2
+                color: '#405365'
+              - offset: 0.2
+                color: '#101F2D'
+              - offset: 0.232
+                color: '#101F2D'
+              - offset: 0.233
+                color: '#405365'
+              - offset: 0.3
+                color: '#405365'
+              - offset: 0.3
+                color: '#101F2D'
+              - offset: 0.332
+                color: '#101F2D'
+              - offset: 0.333
+                color: '#405365'
+              - offset: 0.4
+                color: '#405365'
+              - offset: 0.4
+                color: '#101F2D'
+              - offset: 0.432
+                color: '#101F2D'
+              - offset: 0.433
+                color: '#405365'
+              - offset: 0.5
+                color: '#405365'
+              - offset: 0.5
+                color: '#101F2D'
+              - offset: 0.532
+                color: '#101F2D'
+              - offset: 0.533
+                color: '#405365'
+              - offset: 0.6
+                color: '#405365'
+              - offset: 0.6
+                color: '#101F2D'
+              - offset: 0.632
+                color: '#101F2D'
+              - offset: 0.633
+                color: '#405365'
+              - offset: 0.7
+                color: '#405365'
+              - offset: 0.7
+                color: '#101F2D'
+              - offset: 0.732
+                color: '#101F2D'
+              - offset: 0.733
+                color: '#405365'
+              - offset: 0.8
+                color: '#405365'
+              - offset: 0.8
+                color: '#101F2D'
+              - offset: 0.832
+                color: '#101F2D'
+              - offset: 0.833
+                color: '#405365'
+              - offset: 0.9
+                color: '#405365'
+              - offset: 0.9
+                color: '#101F2D'
+              - offset: 0.932
+                color: '#101F2D'
+              - offset: 0.933
+                color: '#405365'
+              - offset: 1.0
+                color: '#405365'
+          right:
+            fill:
+              kind: linearGradient
+              projected: true
+              angle: 90
+              stops:
+              - offset: 0.0
+                color: '#0A1825'
+              - offset: 0.032
+                color: '#0A1825'
+              - offset: 0.033
+                color: '#253746'
+              - offset: 0.1
+                color: '#253746'
+              - offset: 0.1
+                color: '#0A1825'
+              - offset: 0.132
+                color: '#0A1825'
+              - offset: 0.133
+                color: '#253746'
+              - offset: 0.2
+                color: '#253746'
+              - offset: 0.2
+                color: '#0A1825'
+              - offset: 0.232
+                color: '#0A1825'
+              - offset: 0.233
+                color: '#253746'
+              - offset: 0.3
+                color: '#253746'
+              - offset: 0.3
+                color: '#0A1825'
+              - offset: 0.332
+                color: '#0A1825'
+              - offset: 0.333
+                color: '#253746'
+              - offset: 0.4
+                color: '#253746'
+              - offset: 0.4
+                color: '#0A1825'
+              - offset: 0.432
+                color: '#0A1825'
+              - offset: 0.433
+                color: '#253746'
+              - offset: 0.5
+                color: '#253746'
+              - offset: 0.5
+                color: '#0A1825'
+              - offset: 0.532
+                color: '#0A1825'
+              - offset: 0.533
+                color: '#253746'
+              - offset: 0.6
+                color: '#253746'
+              - offset: 0.6
+                color: '#0A1825'
+              - offset: 0.632
+                color: '#0A1825'
+              - offset: 0.633
+                color: '#253746'
+              - offset: 0.7
+                color: '#253746'
+              - offset: 0.7
+                color: '#0A1825'
+              - offset: 0.732
+                color: '#0A1825'
+              - offset: 0.733
+                color: '#253746'
+              - offset: 0.8
+                color: '#253746'
+              - offset: 0.8
+                color: '#0A1825'
+              - offset: 0.832
+                color: '#0A1825'
+              - offset: 0.833
+                color: '#253746'
+              - offset: 0.9
+                color: '#253746'
+              - offset: 0.9
+                color: '#0A1825'
+              - offset: 0.932
+                color: '#0A1825'
+              - offset: 0.933
+                color: '#253746'
+              - offset: 1.0
+                color: '#253746'
+    - id: nas
+      label: NAS
+      shape: rectangle
+      offset:
+        wx: 428
+        wy: 428
+        wz: 0
+      geom:
+        w: 245
+        d: 185
+        h: 88
+      style:
+        palette:
+          top: '#E5EAF0'
+          left: '#879BAE'
+          right: '#B3C5D3'
+        stroke:
+          color: '#526B81'
+          width: 2.5
+        text:
+          color: '#233949'
+          size: 46
+          weight: '600'
+          orient: iso
+        faces:
+          left:
+            fill:
+              kind: linearGradient
+              projected: true
+              angle: 90
+              stops:
+              - offset: 0.0
+                color: '#879BAE'
+              - offset: 0.0533
+                color: '#879BAE'
+              - offset: 0.055
+                color: '#304456'
+              - offset: 0.1667
+                color: '#304456'
+              - offset: 0.1667
+                color: '#879BAE'
+              - offset: 0.22
+                color: '#879BAE'
+              - offset: 0.2217
+                color: '#304456'
+              - offset: 0.3333
+                color: '#304456'
+              - offset: 0.3333
+                color: '#879BAE'
+              - offset: 0.3867
+                color: '#879BAE'
+              - offset: 0.3883
+                color: '#304456'
+              - offset: 0.5
+                color: '#304456'
+              - offset: 0.5
+                color: '#879BAE'
+              - offset: 0.5533
+                color: '#879BAE'
+              - offset: 0.555
+                color: '#304456'
+              - offset: 0.6667
+                color: '#304456'
+              - offset: 0.6667
+                color: '#879BAE'
+              - offset: 0.72
+                color: '#879BAE'
+              - offset: 0.7217
+                color: '#304456'
+              - offset: 0.8333
+                color: '#304456'
+              - offset: 0.8333
+                color: '#879BAE'
+              - offset: 0.8867
+                color: '#879BAE'
+              - offset: 0.8883
+                color: '#304456'
+              - offset: 1.0
+                color: '#304456'
+    - id: build
+      label: Build 02
+      shape: rectangle
+      offset:
+        wx: 856
+        wy: 856
+        wz: 0
+      geom:
+        w: 245
+        d: 185
+        h: 88
+      style:
+        palette:
+          top: '#FFCA8A'
+          left: '#D65019'
+          right: '#F78B46'
+        stroke:
+          color: '#AC3A10'
+          width: 2.5
+        text:
+          color: '#562209'
+          size: 46
+          weight: '600'
+          orient: iso
+        faces:
+          left:
+            fill:
+              kind: linearGradient
+              projected: true
+              angle: 90
+              stops:
+              - offset: 0.0
+                color: '#D65019'
+              - offset: 0.0533
+                color: '#D65019'
+              - offset: 0.055
+                color: '#304456'
+              - offset: 0.1667
+                color: '#304456'
+              - offset: 0.1667
+                color: '#D65019'
+              - offset: 0.22
+                color: '#D65019'
+              - offset: 0.2217
+                color: '#304456'
+              - offset: 0.3333
+                color: '#304456'
+              - offset: 0.3333
+                color: '#D65019'
+              - offset: 0.3867
+                color: '#D65019'
+              - offset: 0.3883
+                color: '#304456'
+              - offset: 0.5
+                color: '#304456'
+              - offset: 0.5
+                color: '#D65019'
+              - offset: 0.5533
+                color: '#D65019'
+              - offset: 0.555
+                color: '#304456'
+              - offset: 0.6667
+                color: '#304456'
+              - offset: 0.6667
+                color: '#D65019'
+              - offset: 0.72
+                color: '#D65019'
+              - offset: 0.7217
+                color: '#304456'
+              - offset: 0.8333
+                color: '#304456'
+              - offset: 0.8333
+                color: '#D65019'
+              - offset: 0.8867
+                color: '#D65019'
+              - offset: 0.8883
+                color: '#304456'
+              - offset: 1.0
+                color: '#304456'
+    connectors:
+    - from: fw.port-right
+      to: core_a.port-left
+      routing: orthogonal2
+      arrow: triangle
+      stroke:
+        color: '#29629D'
+        width: 7
+    - from: core_a.port-right
+      to: sw_a.port-left
+      routing: orthogonal2
+      arrow: triangle
+      stroke:
+        color: '#29629D'
+        width: 7
+    - from: sw_a.port-right
+      to: rack_a.port-back
+      routing: orthogonal2
+      arrow: triangle
+      stroke:
+        color: '#29629D'
+        width: 7
+    - from: core_a.port-front
+      to: nas.port-back
+      routing: orthogonal2
+      arrow: triangle
+      stroke:
+        color: '#29629D'
+        width: 7
+    - from: fw.port-front
+      to: core_b.port-back
+      routing: orthogonal2
+      arrow: triangle
+      stroke:
+        color: '#147668'
+        width: 7
+    - from: core_b.port-front
+      to: sw_b.port-back
+      routing: orthogonal2
+      arrow: triangle
+      stroke:
+        color: '#147668'
+        width: 7
+    - from: sw_b.port-front
+      to: rack_b.port-left
+      routing: orthogonal2
+      arrow: triangle
+      stroke:
+        color: '#147668'
+        width: 7
+    - from: core_b.port-right
+      to: nas.port-left
+      routing: orthogonal2
+      arrow: triangle
+      stroke:
+        color: '#147668'
+        width: 7
+    - from: sw_b.port-right
+      to: build.port-left
+      routing: orthogonal2
+      arrow: triangle
+      stroke:
+        color: '#DC4917'
+        width: 10
+      label: C17 · B08
+      labelColor: '#FFFFFF'
+      labelBg: '#A7320C'
+      labelFontSize: 40
+      labelFontWeight: '700'
+      labelFontFamily: Source Sans Pro

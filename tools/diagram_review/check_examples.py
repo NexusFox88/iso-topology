@@ -272,3 +272,4 @@ if __name__ == "__main__":
         handoff(tmp)
         kubernetes(tmp)
         subprocess.run([sys.executable, str(ROOT / "tools/diagram_review/verify_replay.py")], check=True)
+        subprocess.run([sys.executable, str(ROOT / "tools/diagram_review/office_network.py")], check=True)

@@ -1257,6 +1257,24 @@
     "connectors": 6
   },
   {
+    "source": "docs/assets/office-network/office-network.isotopo.json",
+    "source_sha256": "0fe6e0025ef378d479af63bb81d6fe618ae470d3b77ff2843eddd5bbbfa111bf",
+    "files_sha256": {
+      "docs/assets/office-network/office-network.png": "86b6cd819cabe7b044215b5a0dc3395e7da756b8c73914187253f8e3908e38e9",
+      "docs/assets/office-network/office-network.svg": "d2d4405e6062942d2cb747e07283f3e2cc75cffbae7b7e18777560f56ab18d4f"
+    },
+    "connectors": 9
+  },
+  {
+    "source": "docs/assets/office-network/office-network.isotopo.json",
+    "source_sha256": "0fe6e0025ef378d479af63bb81d6fe618ae470d3b77ff2843eddd5bbbfa111bf",
+    "files_sha256": {
+      "docs/assets/office-network/office-network-flat.png": "0e9a58392fc7a7b25852ebeedf2e348f74a54a4c76b1543237f8c04da57e7ab2",
+      "docs/assets/office-network/office-network-flat.svg": "5640375a95b1e616de2b8fc9a235b27da2e48e1786097ca01b0187c1adacee33"
+    },
+    "connectors": 9
+  },
+  {
     "source": "docs/assets/solutions/fabric.isotopo.json",
     "source_sha256": "69ac401adb15d380f466d81b4525cfc85ec15c99a157f7d00f5a6a90a47c1597",
     "files_sha256": {

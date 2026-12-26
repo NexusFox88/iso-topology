@@ -1,0 +1,20 @@
+--- a/network.yaml
++++ b/network.yaml
+@@ -1090,14 +1090,14 @@
+       stroke:
+         color: '#147668'
+         width: 7
+-    - from: sw_a.port-front
+-      to: build.port-back
++    - from: sw_b.port-right
++      to: build.port-left
+       routing: orthogonal2
+       arrow: triangle
+       stroke:
+         color: '#DC4917'
+         width: 10
+-      label: C17 · A08
++      label: C17 · B08
+       labelColor: '#FFFFFF'
+       labelBg: '#A7320C'
+       labelFontSize: 40

@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "connections": {
+    "remove": [{"from": "sw_a.port-front", "to": "build.port-back"}],
+    "add": [{"from": "sw_b.port-right", "to": "build.port-left"}]
+  }
+}

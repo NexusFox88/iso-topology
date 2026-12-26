@@ -1047,6 +1047,19 @@
       }
     },
     {
+      "source": "docs/assets/office-network/office-network.isotopo.json",
+      "svg": "docs/assets/office-network/office-network.svg",
+      "png": [
+        "docs/assets/office-network/office-network.png"
+      ],
+      "plan": {
+        "svg": "docs/assets/office-network/office-network-flat.svg",
+        "png": [
+          "docs/assets/office-network/office-network-flat.png"
+        ]
+      }
+    },
+    {
       "source": "docs/assets/solutions/fabric.isotopo.json",
       "svg": "docs/assets/solutions/fabric.svg",
       "png": [
