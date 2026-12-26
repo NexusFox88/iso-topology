@@ -15,18 +15,21 @@ function html(nonce) {
 body{margin:0;padding:0;color:var(--vscode-foreground);background:var(--vscode-editor-background);font:var(--vscode-font-size) var(--vscode-font-family);display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;height:100vh}
 header,footer{padding:8px 12px;display:flex;align-items:center;flex-wrap:wrap;gap:6px;border-bottom:1px solid var(--vscode-panel-border)}
 footer{border:0;border-top:1px solid var(--vscode-panel-border);font-size:12px;color:var(--vscode-descriptionForeground)}
-button{font:inherit;padding:5px 9px;border:0;color:inherit;background:transparent;cursor:pointer;border-radius:2px}
+button{font:inherit;padding:5px 9px;border:0;color:inherit;background:transparent;cursor:pointer;border-radius:0}
 button:hover{background:var(--vscode-toolbar-hoverBackground)}
 button[aria-pressed=true]{background:var(--vscode-toolbar-activeBackground,#879cbf26);font-weight:600;outline:1px solid var(--vscode-contrastActiveBorder,transparent)}
 button:focus-visible{outline:1px solid var(--vscode-focusBorder)}button:disabled{opacity:.5}
 select{background:var(--vscode-dropdown-background);color:var(--vscode-dropdown-foreground);border:1px solid var(--vscode-dropdown-border,transparent);font:inherit;padding:4px;max-width:155px}
-#head,#save{margin-left:auto}main{display:flex;overflow:auto;min-height:0;padding:10px}img{margin:auto;max-height:100%;max-width:100%;object-fit:contain}
+footer span{margin-right:auto}#head{margin-left:auto}.exports{display:flex;flex-wrap:nowrap;gap:2px}button{min-height:30px}button:disabled{cursor:default}main{display:flex;overflow:auto;min-height:0;padding:10px}img{margin:auto;max-height:100%;max-width:100%;object-fit:contain}
 aside{padding:10px 14px;overflow:auto;max-height:25vh;border-top:1px solid var(--vscode-panel-border);white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.6 var(--vscode-editor-font-family)}aside[data-state="pass"]{color:var(--vscode-testing-iconPassed)}aside[data-state="violation"]{color:var(--vscode-editorWarning-foreground)}#message{padding:16px;line-height:1.6;overflow-wrap:anywhere;margin:auto}
 </style></head><body>
-<header><button id="iso" aria-pressed="true">Isometric</button><button id="top" aria-pressed="false">Plan</button><button id="source" hidden>Source</button><select aria-label="Locate node" id="locate" hidden></select><button id="fit" disabled>Actual size</button><button id="save" disabled>Export SVG</button></header>
+<header><button id="iso" aria-pressed="true" title="Show depth and layers">Isometric</button><button id="top" aria-pressed="false" title="Trace connections from above">Plan</button><button id="fit" disabled>Actual size</button>
+<select aria-label="Locate node in source" id="locate" hidden></select>
+<button id="head" hidden title="Compare with the last Git commit">Review changes</button></header>
 <main><p id="message">Opening local project…</p><img hidden alt="Architecture diagram"></main>
 <aside aria-live="polite" hidden></aside>
-<footer><span aria-live="polite">Waiting for local renderer</span><button id="head"  hidden title="Compare with the last Git commit">Review changes</button><button id="png" disabled>Export PNG</button><button id="studio" disabled>Open Studio ↗</button></footer>
+<footer><span aria-live="polite">Waiting for local renderer</span><button id="source" hidden>Source</button><button id="studio" disabled>Open Studio ↗</button>
+<div class="exports" role="group" aria-label="Export current view"><button id="save" disabled>Export SVG</button><button id="png" disabled>Export PNG</button></div></footer>
 <script nonce="${nonce}">
 const api=acquireVsCodeApi(), $=s=>document.querySelector(s)
 const post=action=>api.postMessage({action})
@@ -74,7 +77,13 @@ window.addEventListener('message',({data})=>{
  if(data.nodes){
    const old=locate.value
    locate.replaceChildren(new Option('Go to node…',''))
-   for(const id of data.nodes)locate.append(new Option(id,id))
+   const names=data.nodes.map(id=>data.labels?.[id]||id)
+   data.nodes.forEach((id,i)=>{
+     const label=names[i]
+     const item=new Option(names.indexOf(label)===names.lastIndexOf(label)?label:label+' · '+id,id)
+     item.title=id
+     locate.append(item)
+   })
    if(data.nodes.includes(old))locate.value=old
    locate.hidden=!data.nodes.length
  }
@@ -303,6 +312,7 @@ export function activate(context) {
                   : 'Edit YAML'
                 : undefined,
             nodes: view.nodes,
+            labels: view.labels,
             image: Buffer.from(view.svg).toString('base64'),
             alt: name + ' · ' + s.projection,
             status:

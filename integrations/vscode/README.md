@@ -8,7 +8,7 @@ Switch between **Plan** and **Isometric**. Edit the source and inspect the resul
 
 This preview includes the native renderer for the selected platform. It does not download a CLI or contact a server. It accepts version 1 projects containing YAML or JSON, up to 2 MiB and 40 nodes. Keep linked assets and larger projects in the local CLI. Preview is disabled in untrusted workspaces.
 
-For a saved project, click **Edit YAML** or **Edit JSON** to open just the source. **Go to node** jumps to a node by ID. Changes appear immediately. Saving this tab updates the source inside the parent project. Keep the parent open. If the project changes elsewhere, save the draft separately and compare it before retrying.
+For a saved project, click **Edit YAML** or **Edit JSON** to open just the source. **Go to node** lists device names and jumps to the corresponding source. Duplicate names include the node ID. Changes appear immediately. Saving this tab updates the source inside the parent project. Keep the parent open. If the project changes elsewhere, save the draft separately and compare it before retrying.
 
 ## Review a change before saving
 
