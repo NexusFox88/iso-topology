@@ -5,7 +5,7 @@ import { createNativeEngine } from '../sdk/node.js'
 
 import { compareHead } from './head.mjs'
 import { Sources } from './source-files.mjs'
-import { nodeLocations } from './source.mjs'
+import { nodeLocations, problemRanges } from './source.mjs'
 const allowed = () => vscode.workspace.isTrusted
 function html(nonce) {
   return `<!doctype html><html lang="en"><head>
@@ -236,6 +236,34 @@ export function activate(context) {
       )
       editor.revealRange(editor.selection, vscode.TextEditorRevealType.InCenter)
     }
+    let problemUri
+    function clearProblems() {
+      if (problemUri) diagnostic.delete(problemUri)
+      problemUri = undefined
+    }
+    function reportProblems(owner, issues) {
+      if (!issues?.length) return
+      problemUri = owner.uri
+      const entries = problemRanges(
+        owner.getText(),
+        issues,
+        format === 'project' && owner === document,
+      )
+      diagnostic.set(
+        problemUri,
+        entries.map((issue) => {
+          const range = new vscode.Range(owner.positionAt(issue.start), owner.positionAt(issue.end))
+          const severity =
+            issue.severity === 'warning'
+              ? vscode.DiagnosticSeverity.Warning
+              : vscode.DiagnosticSeverity.Error
+          const problem = new vscode.Diagnostic(range, issue.message, severity)
+          problem.source = 'iso-topology'
+          if (issue.path) problem.code = issue.path
+          return problem
+        }),
+      )
+    }
     function update(wait = 0) {
       if (closed) return
       const id = ++request
@@ -243,10 +271,11 @@ export function activate(context) {
       controller?.abort()
       s.result = undefined
       reviewOpen = false
-      diagnostic.delete(document.uri)
+      clearProblems()
       notify({ busy: true, status: 'Rendering revision ' + document.version + '…' })
       timer = setTimeout(async () => {
         if (closed || !allowed()) return
+        let owner = document
         const version = document.version
         const here = () => !closed && request === id && version === document.version
         const signal = (controller = new AbortController()).signal
@@ -255,11 +284,13 @@ export function activate(context) {
           const client = await engine
           if (!here()) return
           const { raw, editor } = sources.current(document)
+          owner = editor
           const view = await client.render(client.open(raw, { format }), {
             projection: s.projection,
             signal,
           })
           if (!here()) return
+          reportProblems(owner, view.issues)
           s.result = view
           s.version = version
           notify({
@@ -281,11 +312,10 @@ export function activate(context) {
         } catch (error) {
           if (!here()) return
           const msg = error.message
-          const line = Math.max(
-            0,
-            Math.min(document.lineCount - 1, Number(/line (\d+)/.exec(msg)?.[1] ?? 1) - 1),
+          reportProblems(
+            owner,
+            error.issues?.length ? error.issues : [{ message: msg, path: error.path }],
           )
-          diagnostic.set(document.uri, [new vscode.Diagnostic(document.lineAt(line).range, msg)])
           notify({ error: msg, status: 'Preview unavailable · original unchanged' })
         }
       }, wait)
@@ -343,7 +373,7 @@ export function activate(context) {
       )
       for (const sub of hooks) sub.dispose()
       sessions.delete(key)
-      diagnostic.delete(document.uri)
+      clearProblems()
       commands.executeCommand('setContext', 'isoTopology.previewAvailable', !!sessions.size)
     })
     panel.webview.html = html(randomBytes(20).toString('hex'))

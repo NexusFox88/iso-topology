@@ -33,7 +33,7 @@ func ServiceDefects(doc *model.Document, svg string) []ReportDefect {
 	type edge struct{ from, to, dash, path, arrow string }
 	images := map[string]string{}
 	edges := map[int]edge{}
-	dec := xml.NewDecoder(strings.NewReader(svg))
+	dec := xml.NewDecoder(strings.NewReader(svgdoc.CompactFontData(svg)))
 	type frame struct {
 		owner           string
 		matrix          [4]float64

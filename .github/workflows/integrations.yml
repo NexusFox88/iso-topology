@@ -91,6 +91,8 @@ jobs:
           bash integrations/sdk/build-worker.sh
           python integrations/test/browser.py
           python integrations/test/viewer.py
+          python integrations/test/editor.py
+          python integrations/test/limits.py
       - name: Build and hydrate the Next.js and VitePress guides from a packed SDK
         run: |
           bash integrations/examples/build.sh

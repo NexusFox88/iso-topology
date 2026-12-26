@@ -1,0 +1,218 @@
+"""Exercise host-owned edits through the public browser component."""
+
+import json
+import os
+import threading
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+
+from playwright.sync_api import expect, sync_playwright
+
+repo = Path(__file__).resolve().parents[2]
+assets = Path(os.environ.get("OUT_DIR", repo / "dist/sdk"))
+fixture = repo / "docs/assets/office-network"
+before = (fixture / "before.isotopo.json").read_text()
+reference = json.loads((fixture / "office-network.isotopo.json").read_text())
+three = (repo / "integrations/test/three.yaml").read_text()
+out = os.environ.get("EDITOR_EVIDENCE")
+if out:
+    Path(out).mkdir(parents=True, exist_ok=True)
+
+
+class Server(SimpleHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+    def do_GET(self):
+        if self.path != "/":
+            return super().do_GET()
+        self.send_response(200)
+        self.send_header("Content-Type", "text/html;charset=utf-8")
+        self.end_headers()
+        self.wfile.write(b"""<!doctype html><html lang=en><meta charset=utf-8>
+        <meta name=viewport content="width=device-width,initial-scale=1">
+        <style>body{margin:0;background:#ecefee}iso-editor{max-width:1420px;margin:auto;--iso-height:clamp(320px,59vw,680px)}</style>
+        <title>Office network</title><iso-editor></iso-editor></html>""")
+
+
+def run(browser, url, engine):
+    options = {}
+    if out:
+        options = {
+            "record_video_dir": str(Path(out) / engine),
+            "record_video_size": {"width": 1360, "height": 850},
+        }
+    page = browser.new_page(
+        viewport={"width": 1360, "height": 850}, color_scheme="light", **options
+    )
+    errors = []
+    page.on("pageerror", lambda e: errors.append(str(e)))
+    page.on(
+        "request",
+        lambda r: (
+            None
+            if r.url.startswith((url, "blob:"))
+            else errors.append("external request")
+        ),
+    )
+    page.goto(url)
+    page.evaluate(
+        """async source=>{
+      const {defineIsoEditor}=await import('./editor.js')
+      const {open}=await import('./index.js')
+      defineIsoEditor()
+      window.editor=document.querySelector('iso-editor')
+      window.writes=[]
+      window.host=source
+      window.load=async(source,format='project',origin='file')=>editor.load({
+        documentId: format==='project'?'Office network':'Services', version:'1', document:open(source,{format,origin}),
+        commit:async r=>{
+          if(window.reject || r.expectedSource!==host || r.expectedVersion!=='1')return null
+          writes.push(r.source);host=r.source;return '2'
+        }
+      })
+      await load(source)
+    }""",
+        before,
+    )
+    ed = page.locator("iso-editor")
+    status = ed.locator("output")
+    alert = ed.locator("[role=alert]")
+
+    def capture(name):
+        if out:
+            page.screenshot(path=str(Path(out) / f"{engine}-{name}.png"))
+
+    def state(value):
+        expect(status).to_have_text(value, timeout=45000)
+        expect(alert).to_be_empty()
+
+    def button(s):
+        return ed.get_by_role("button", name=s, exact=True)
+
+    def field(key):
+        return ed.locator('[name="' + key + '"]')
+
+    capture("start")
+    state("Saved")
+    field("item").select_option("edge:8")
+    expect(field("from")).to_have_value("sw_a.port-front")
+    expect(field("to")).to_have_value("build.port-back")
+    field("from").select_option("sw_b.port-right")
+    field("to").select_option("build.port-left")
+    field("label").fill("C17 · B08")
+    expect(status).to_have_text("Not applied")
+    expect(button("Save")).to_be_disabled()
+    expect(field("item")).to_be_disabled()
+    capture("change")
+    field("label").press("Enter")
+    state("Unsaved draft")
+    assert page.evaluate("writes.length") == 0
+    draft = page.evaluate("editor.snapshot().document.source")
+    assert json.loads(draft) == reference
+    capture("draft")
+    if out:
+        (Path(out) / f"{engine}-after.isotopo.json").write_text(draft)
+    button("Undo").click()
+    state("Saved")
+    assert page.evaluate("editor.snapshot().document.source") == before
+    button("Redo").click()
+    state("Unsaved draft")
+    button("Plan").click()
+    state("Unsaved draft")
+    expect(button("Plan")).to_have_attribute("aria-pressed", "true")
+    capture("plan")
+    page.evaluate("window.reject=true")
+    button("Save").click()
+    expect(alert).to_contain_text("host changed")
+    assert page.evaluate("writes.length") == 0
+    assert page.evaluate("editor.snapshot().document.source") == draft
+    page.evaluate("window.reject=false")
+    button("Save").click()
+    state("Saved")
+    assert page.evaluate("writes") == [draft]
+    capture("saved")
+    # Check that narrow screens wrap and native input stays available.
+    page.set_viewport_size({"width": 340, "height": 880})
+    page.emulate_media(color_scheme="dark", reduced_motion="reduce")
+    capture("dark")
+    assert page.evaluate("document.documentElement.scrollWidth") <= 340
+    page.set_viewport_size({"width": 1360, "height": 850})
+    source = "# 工程 · preserve\n" + three
+    page.evaluate("s=>load(s,'yaml')", source)
+    state("Saved")
+    field("item").select_option("node:api")
+    field("label").fill("Gateway")
+    button("Apply to draft").click()
+    state("Unsaved draft")
+    assert page.evaluate("editor.snapshot().document.source").startswith(
+        "# 工程 · preserve"
+    )
+    button("Discard").click()
+    state("Saved")
+    expect(field("label")).to_have_value("API")
+    button("Plan").click()
+    state("Saved")
+    ed.locator('button[data-z="0"]').click()
+    box = ed.locator('polygon[data-id="api"]').first.bounding_box()
+    x, y = box["x"] + box["width"] / 2, box["y"] + box["height"] / 2
+    page.mouse.move(x, y)
+    page.mouse.down()
+    page.mouse.move(x + 66, y + 20, steps=6)
+    page.mouse.up()
+    state("Unsaved draft")
+    moved = page.evaluate("editor.result.model.find(n=>n.id==='api')")
+    assert moved["x"] != 320 and moved["x"] % 10 == 0 and moved["y"] % 10 == 0, moved[
+        "x"
+    ]
+    button("Discard").click()
+    state("Saved")
+    assert page.evaluate("editor.snapshot().document.source") == source
+    assert page.evaluate("writes.length") == 1
+    page.evaluate("s=>load(s,'yaml','reference')", source)
+    state("Read only")
+    expect(field("label")).to_be_disabled()
+    expect(button("Save")).to_be_disabled()
+    # Editing one node cannot rewrite embedded logos or opaque host fields.
+    logo = (repo / "docs/assets/articles/queue-edit/logo.isotopo.json").read_text()
+    logo = logo.replace("{", '{"host_data":{"stamp":90071992547409931234},', 1)
+    page.evaluate("s=>load(s)", logo)
+    state("Saved")
+    field("item").select_option("node:api")
+    field("label").fill("Gateway")
+    button("Apply to draft").click()
+    state("Unsaved draft")
+    edited = page.evaluate("editor.snapshot().document.source")
+    assert "90071992547409931234" in edited
+    assert json.loads(edited)["source"] == json.loads(logo)["source"].replace(
+        "label: API", "label: Gateway"
+    )
+    capture("logo")
+    button("Discard").click()
+    state("Saved")
+    assert page.evaluate("editor.snapshot().document.source") == logo
+    assert page.evaluate("writes.length") == 1
+    page.evaluate("editor.remove()")
+    page.wait_for_function("!document.querySelector('iso-editor')")
+    assert not errors, errors
+    print(
+        engine,
+        "C17 exact patch, history, conflict, host save, narrow, labels, drag, discard, read-only and logo PASS",
+        flush=True,
+    )
+    page.close()
+
+
+with (
+    ThreadingHTTPServer(("127.0.0.1", 0), partial(Server, directory=assets)) as server,
+    sync_playwright() as p,
+):
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    for name in os.getenv("EDITOR_BROWSERS", "chromium webkit firefox").split():
+        browser = getattr(p, name).launch()
+        try:
+            run(browser, f"http://127.0.0.1:{server.server_port}/", name)
+        finally:
+            browser.close()
+    server.shutdown()

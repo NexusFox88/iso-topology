@@ -29,13 +29,21 @@ export interface NodeGeometry {
   d: number
   h?: number
   selectionRegions: [number, number][][] | null
-  ports: unknown[]
+  ports?: { name: string }[]
+  anchors?: { name: string }[]
 }
 export interface RenderResult {
   svg: string
   nodes: string[]
   labels?: Record<string, string>
-  connections?: { from: string; to: string; label?: string }[]
+  connections?: {
+    index: number
+    fromRef: string
+    toRef: string
+    from: string
+    to: string
+    label?: string
+  }[]
   model: NodeGeometry[]
   issues?: Issue[]
 }

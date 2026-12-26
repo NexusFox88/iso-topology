@@ -22,7 +22,9 @@
     "./react": "./react.js",
     "./vue": "./vue.js",
     "./markdown": "./markdown.js",
-    "./vite": "./vite.js"
+    "./vite": "./vite.js",
+    "./session": "./session.js",
+    "./editor": "./editor.js"
   },
   "files": [
     "*.js",

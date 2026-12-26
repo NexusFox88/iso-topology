@@ -88,7 +88,28 @@ export function defineIsoDiagram(tag = 'iso-diagram') {
         const d = this.drag
         if (!d || d.id !== e.pointerId) return
         if (Math.hypot(e.clientX - d.x, e.clientY - d.y) > 4) d.moved = true
-        if (d.moved) {
+        if (d.moved && d.node && this.hasAttribute('movable')) {
+          const polygon = [...this.el('svg').querySelectorAll('polygon')].filter(
+            (p) => p.dataset.id === d.node,
+          )
+          const inverse = this.el('svg').getScreenCTM()?.inverse()
+          if (!inverse) return
+          const a = new DOMPoint(d.x, d.y).matrixTransform(inverse)
+          const b = new DOMPoint(e.clientX, e.clientY).matrixTransform(inverse)
+          const dx = b.x - a.x,
+            dy = b.y - a.y
+          d.move = this.view === 'top' ? [dx, dy] : [dy + dx / Math.sqrt(3), dy - dx / Math.sqrt(3)]
+          for (const p of polygon) {
+            p.setAttribute('transform', 'translate(' + dx + ' ' + dy + ')')
+            p.style.fill = 'var(--iso-ghost,#2871bc40)'
+          }
+          d.reset = () => {
+            for (const p of polygon) {
+              p.removeAttribute('transform')
+              p.style.removeProperty('fill')
+            }
+          }
+        } else if (d.moved) {
           this.x = d.left + e.clientX - d.x
           this.y = d.top + e.clientY - d.y
           this.transform()
@@ -96,16 +117,23 @@ export function defineIsoDiagram(tag = 'iso-diagram') {
       }
       area.onpointerup = (e) => {
         if (this.drag?.id !== e.pointerId) return
-        if (!this.drag.moved) this.select(this.drag.node ?? '')
+        const d = this.drag
+        d.reset?.()
+        if (d.move) {
+          this.dispatchEvent(
+            new CustomEvent('nodemove', { detail: { id: d.node, dwx: d.move[0], dwy: d.move[1] } }),
+          )
+        } else if (!d.moved) this.select(d.node ?? '')
         this.drag = null
       }
-      area.onpointercancel = () => {
+      area.onlostpointercapture = area.onpointercancel = () => {
+        this.drag?.reset?.()
         this.drag = null
       }
     }
     connectedCallback() {
       this.mounted = true
-      this.update(true)
+      if (!this.hasAttribute('controlled')) this.update(true)
     }
     disconnectedCallback() {
       this.mounted = false
@@ -119,7 +147,8 @@ export function defineIsoDiagram(tag = 'iso-diagram') {
       this.picture = null
     }
     attributeChangedCallback(name, old, value) {
-      if (this.mounted && value !== old) this.update(name !== 'projection')
+      if (!this.hasAttribute('controlled') && this.mounted && value !== old)
+        this.update(name !== 'projection')
     }
     set source(value) {
       this.local = value
@@ -200,6 +229,12 @@ export function defineIsoDiagram(tag = 'iso-diagram') {
       this.dispatchEvent(new CustomEvent('selectionchange', { detail: { id: this.selected } }))
     }
     show(result, view) {
+      this.drag?.reset?.()
+      this.drag = null
+      this.el('header').hidden = false
+      this.el('footer button').hidden = true
+      for (const b of this.shadowRoot.querySelectorAll('[data-view]'))
+        b.setAttribute('aria-pressed', b.dataset.view === view)
       const svg = this.el('svg')
       // No diagram markup is injected. Only the numeric, renderer-owned
       // polygons become pointer targets, even for overlapping 2.5D slabs.

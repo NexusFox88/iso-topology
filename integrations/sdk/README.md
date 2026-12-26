@@ -72,3 +72,38 @@ For Markdown, use `markdown-it` 14.4 with `createCompiler` from `@nexusfox88/iso
 ~~~
 
 The source is relative to the Markdown page. A fence can also contain inline YAML. To reference a local logo from a project, use `icon: "asset:team"` and include `"icons":{"team":"icons/team.svg"}` in the reference descriptor. Logo paths are relative to the referenced project. The compiler resolves files within the documentation root, hashes the content and never changes the original project. Strict mode stops on errors. With `strict:false` the original fence stays in the page and the result lists the failing file and line.
+
+## Edit an embedded project
+
+Build the worker as above. Add `<iso-editor></iso-editor>` to your page. The host owns the original source and chooses how to persist a change. In this example Save updates the current tab only.
+
+```js
+import { open } from '@nexusfox88/iso-topology-sdk'
+import { defineIsoEditor } from '@nexusfox88/iso-topology-sdk/editor'
+
+defineIsoEditor()
+const editor = document.querySelector('iso-editor')
+const response = await fetch('/examples/before.isotopo.json')
+if (!response.ok) throw Error('Project unavailable')
+let source = await response.text()
+let revision = 1
+
+await editor.load({
+  documentId: 'Office network',
+  document: open(source),
+  version: String(revision),
+  assets: '/renderer/',
+  async commit(change) {
+    if (change.expectedVersion !== String(revision) || change.expectedSource !== source)
+      return null
+    source = change.source
+    return String(++revision)
+  }
+})
+```
+
+Choose a connection to change either endpoint and its label. Choose a device to drag it or enter distances along the two ground axes. **Apply to draft** runs validation. **Undo**, **Redo** and **Discard** affect the draft. Only **Save** calls `commit`. The host must check both the version and original bytes in the same transaction as the write. Return a new version on success or `null` on conflict. A failed save keeps the draft. A physical jack number is part of the field record. A diagram port names a geometric attachment.
+
+Use `open(source, {origin:'reference'})` for inspection only. Before unmounting, check `editor.snapshot()?.dirty` and finish any save. Calling `load` with a different project refuses pending edits unless the host explicitly passes `discard: true`. An engine supplied by the host stays under host ownership.
+
+For a custom UI, import `createSession` from `@nexusfox88/iso-topology-sdk/session`. Pass the same document, ID, version and commit callback with a matching engine. Subscribe with `notify`. Each event carries a document ID, revision, origin and request ID. Dispose the session when finished.

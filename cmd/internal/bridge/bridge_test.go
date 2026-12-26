@@ -117,3 +117,26 @@ func TestSessionParity(t *testing.T) {
 	r.Edit = nil
 	check()
 }
+
+func TestPortEditMatchesPublicProject(t *testing.T) {
+	b, err := os.ReadFile("../../../docs/assets/office-network/before.isotopo.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	r := Request{Protocol: 1, Operation: "render", Format: "project", Source: string(b)}
+	x := run(t, r)
+	if x.Error != nil || len(x.Connections) != 9 {
+		t.Fatal(x.Error)
+	}
+	c := x.Connections[8]
+	if c.FromRef != "sw_a.port-front" || c.ToRef != "build.port-back" || c.Index != 8 {
+		t.Fatal(c)
+	}
+	r.Operation = "edit"
+	r.Edit = &iso.EditOp{Kind: "set-field", Target: "edge", CI: c.Index, Fields: map[string]string{"from": "sw_b.port-right", "to": "build.port-left", "label": "C17 · B08"}}
+	x = run(t, r)
+	expected, err := iso.ParseDesignProject([]byte(sample(t, ".isotopo.json")))
+	if err != nil || x.Error != nil || x.Source != expected.Source {
+		t.Fatalf("unexpected patch: %v %v", err, x.Error)
+	}
+}

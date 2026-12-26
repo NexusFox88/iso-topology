@@ -2,7 +2,10 @@ package svgdoc
 
 import (
 	"math"
+	"strings"
 	"testing"
+
+	"github.com/NexusFox88/iso-topology/textmetrics"
 )
 
 func TestSubmittedTypographyScale(t *testing.T) {
@@ -52,5 +55,23 @@ func TestSubmittedTypographyCSSAndOverflow(t *testing.T) {
 	got, err := InspectTypographyScale(`<svg viewBox="0 0 100 100"><g visibility="hidden" fill="none"><text visibility="visible" fill="red" font-size="20">Visible</text></g></svg>`)
 	if err != nil || len(got.Text) != 1 {
 		t.Fatal("child visibility/fill override lost", err)
+	}
+}
+
+func TestMeasureEmbeddedFontsAndAuthorOverrides(t *testing.T) {
+	css := textmetrics.ResolveBuiltin("Source Sans Pro", "600").CSS()
+	for _, tc := range []struct {
+		styles  string
+		unknown int
+	}{
+		{css + css, 0},
+		{css + "<style>text{font-size:10px}</style>", 1},
+		{strings.Replace(css, "</style>", "text{opacity:0}</style>", 1), 1},
+	} {
+		svg := `<svg viewBox="0 0 30 30"><text font-size="14">A</text>` + tc.styles + "</svg>"
+		got, err := InspectTypographyScale(svg)
+		if err != nil || got.Unmeasured != tc.unknown || len(got.Text) != 1-tc.unknown {
+			t.Errorf("scale %+v, %v", got, err)
+		}
 	}
 }

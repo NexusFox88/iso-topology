@@ -35,5 +35,5 @@ export function projectFields(source) {
       .sort((a, b) => b.start - a.start)
       .reduce((s, e) => s.slice(0, e.start) + e.text + s.slice(e.end), source)
   }
-  return { value, replace }
+  return { value, replace, range: (key) => fields.get(key) }
 }

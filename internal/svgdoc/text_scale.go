@@ -8,6 +8,8 @@ import (
 	"regexp"
 	"strconv"
 	"strings"
+
+	"github.com/NexusFox88/iso-topology/textmetrics"
 )
 
 // TextScale observes submitted font em sizes after SVG transforms. It does not
@@ -31,6 +33,24 @@ type textScaleFrame struct {
 	visibility            string
 }
 
+// CompactFontData removes the cost of scanning base64 font bytes for
+// read-only observers. Never use the result as output or for offset lookups.
+func CompactFontData(svg string) string {
+	// A single embedded face can contain hundreds of KiB of base64. Only
+	// collapse exact immutable font resources. Keep the XML elements and
+	// attributes, including their boundaries with any author styles.
+	for _, font := range textmetrics.FontsInSVG(svg) {
+		css := font.CSS()
+		if start := strings.Index(css, ";base64,"); start >= 0 {
+			start += len(";base64,")
+			if end := strings.IndexByte(css[start:], ')'); end >= 0 {
+				svg = strings.ReplaceAll(svg, css, css[:start]+"AA=="+css[start+end:])
+			}
+		}
+	}
+	return svg
+}
+
 func InspectTypographyScale(svg string) (TypographyScale, error) {
 	var out TypographyScale
 	root, err := FindRootSVG(svg)
@@ -41,6 +61,7 @@ func InspectTypographyScale(svg string) (TypographyScale, error) {
 	if err != nil {
 		return out, err
 	}
+	svg = CompactFontData(svg)
 	dec := xml.NewDecoder(strings.NewReader(svg))
 	// Only emitted attributes and inline styles are measured. A stylesheet that
 	// can override sizing or visibility makes the estimate incomplete, even if

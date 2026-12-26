@@ -34,3 +34,14 @@ python3 -m http.server 8001 --bind 127.0.0.1 --directory dist/press-server
 Open [the VitePress example](http://127.0.0.1:8001/field-guide/). The first page contains a Markdown fence compiled to SVG. **Inspect the rack view** opens the Vue component. The reader can switch views without sending the project to a server.
 
 For automated checks, install Playwright for Python and Chromium, then run `python3 integrations/test/guides.py`. The test exercises both exports with JavaScript enabled and disabled, selects both projections, checks that both cable endpoints stay visible and verifies that unmounting releases the worker.
+
+## Edit the office network in a browser
+
+From the repository root, build the demo and serve the output on loopback.
+
+```sh
+bash integrations/examples/editor/build.sh
+python3 dist/editor/serve.py
+```
+
+Open the printed URL. Choose **C17 · A08**. Set the source to **Access B · port-right**, destination to **Build 02 · port-left**, and label to **C17 · B08**. Apply the draft, switch to Plan and check the orange cable. Undo and redo, save, then download the project. Saving stages a copy in this browser tab. Refreshing discards the copy. The server never accepts writes.

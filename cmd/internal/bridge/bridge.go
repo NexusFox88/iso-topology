@@ -36,9 +36,12 @@ type Problem struct {
 	Message string `json:"message"`
 }
 type Connection struct {
-	From  string `json:"from"`
-	To    string `json:"to"`
-	Label string `json:"label,omitempty"`
+	Index   int    `json:"index"`
+	FromRef string `json:"fromRef"`
+	ToRef   string `json:"toRef"`
+	From    string `json:"from"`
+	To      string `json:"to"`
+	Label   string `json:"label,omitempty"`
 }
 type Response struct {
 	Labels       map[string]string `json:"labels,omitempty"`
@@ -165,6 +168,7 @@ func (session *Session) Execute(raw []byte) (out Response) {
 			return failure("limitExceeded", "edit", "The edit exceeds 2 MiB.")
 		}
 		if r.Format == "yaml" {
+			edited = editing.PreservePlainLabel(r.Source, edited, *r.Edit)
 			doc, err = iso.ParseYAML(edited)
 		} else {
 			doc, err = iso.ParseJSON(edited)
@@ -259,9 +263,9 @@ func (out *Response) describe(doc *iso.Document) {
 		}
 	}
 	if root := doc.Scene(); root != nil {
-		for _, c := range root.Connectors {
+		for i, c := range root.Connectors {
 			if c != nil {
-				out.Connections = append(out.Connections, Connection{model.EdgeEndpointBase(c.From), model.EdgeEndpointBase(c.To), c.Label})
+				out.Connections = append(out.Connections, Connection{Index: i, FromRef: c.From, ToRef: c.To, From: model.EdgeEndpointBase(c.From), To: model.EdgeEndpointBase(c.To), Label: c.Label})
 			}
 		}
 	}

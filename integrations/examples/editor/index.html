@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Repatch Build 02 · iso-topology</title>
+<style>
+  * { box-sizing:border-box }
+  body{margin:0 auto;padding:0 3vw;max-width:1620px;font:15px/1.5 system-ui,sans-serif;color:light-dark(#1c2c35,#e3e8ed);background:light-dark(#f6f7f7,#111417);color-scheme:light dark}
+  header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:16px 0}
+  h1,p{margin:0}h1{font-weight:620;font-size:21px;letter-spacing:-.03em}
+  footer,p{font-size:14px}code{font:13px ui-monospace,monospace}
+  a{color:inherit;text-underline-offset:4px}
+  iso-editor{border:1px solid #8194a250;--iso-height:clamp(320px,calc(100svh - 335px),870px)}
+</style>
+<header>
+<div><h1>Repatch Build 02</h1>
+<p>Move cable C17 from Access A to Access B. Keep the other eight connections in place.</p></div>
+<a href="./before.isotopo.json" download>Original project ↓</a>
+</header>
+<iso-editor></iso-editor>
+<footer><div>Choose <b>C17 · A08</b>. Set <b>Access B · port-right</b> → <b>Build 02 · port-left</b>.
+Use <code>C17 · B08</code> as the label.<br>
+<span role="status">Preparing the local editor…</span></div>
+<a id="result" hidden download="office-network.isotopo.json">Download saved project ↓</a></footer>
+<script type="module">
+import { defineIsoEditor } from './renderer/editor.js'
+import { open } from './renderer/index.js'
+defineIsoEditor()
+const editor = document.querySelector('iso-editor')
+const status = document.querySelector('[role=status]')
+const link = document.querySelector('#result')
+try {
+  const response = await fetch('./before.isotopo.json',{mode:'same-origin',redirect:'error'})
+  if(!response.ok) throw Error('Cannot open the original file.')
+  let source = await response.text()
+  let revision = 1
+  await editor.load({
+    documentId: 'Office network', version: String(revision), document: open(source), assets:'./renderer/',
+    async commit(change) {
+      if(change.expectedVersion !== String(revision) || change.expectedSource !== source) return null
+      const url = URL.createObjectURL(new Blob([change.source],{type:'application/json'}))
+      if(!link.hidden) URL.revokeObjectURL(link.href)
+      source = change.source
+      link.href = url
+      link.hidden = false
+      status.textContent = 'Saved in this tab. Download the file before closing or refreshing.'
+      return String(++revision)
+    }
+  })
+  status.textContent = 'Apply to draft, then Save. The original stays untouched.'
+} catch(error) {
+  status.textContent = error.message
+}
+</script>
+</html>
