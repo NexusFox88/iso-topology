@@ -10,6 +10,10 @@ on:
       - 'cmd/isotopo*/**'
       - 'scripts/build-browser-engines.py'
       - 'docs/assets/office-network/**'
+      - 'docs/assets/plates/*.isotopo.json'
+      - 'internal/brand/catalog.json'
+      - 'internal/provider/packs/**'
+      - 'themes/handdrawn-paper.yaml'
       - '.github/workflows/integrations.yml'
 permissions:
   contents: read
@@ -131,6 +135,18 @@ jobs:
         with:
           name: network-handoff
           path: dist/handoff/
+          retention-days: 7
+          if-no-files-found: error
+      - name: Check offline designs and focus each cable at mobile width
+        run: |
+          ISOTOPO_BINARY="$PWD/dist/isotopo" node integrations/design/build.mjs dist/studies
+          python integrations/test/design.py dist/studies
+      - uses: actions/upload-artifact@v4
+        with:
+          name: design-studies
+          path: |
+            dist/studies/
+            dist/studies-review/
           retention-days: 7
           if-no-files-found: error
       - name: Run the notebook twice in clean kernels
