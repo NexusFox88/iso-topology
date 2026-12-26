@@ -94,6 +94,7 @@ test('PR gate: trusted base only, candidate remains a blob, no credentials', asy
   const POLICY = 'rules.json'
   const snapshot = async (source) => {
     await writeFile(join(repo, PROJECT), source)
+    git('read-tree', '--empty')
     git('add', '.')
     return git('write-tree')
   }

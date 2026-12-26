@@ -25,7 +25,11 @@ for (const [fixture, decision] of [
         new URL('../../docs/assets/office-network/' + name + '.isotopo.json', import.meta.url),
         join(root, project),
       )
+      // Both revisions can have the same length and copied timestamp on Windows.
+      // Force a fresh index and check the exact bytes before exercising the MR gate.
+      git('read-tree', '--empty')
       git('-c', 'core.autocrlf=false', 'add', '.')
+      assert.equal(git('rev-parse', ':' + project), git('hash-object', '--no-filters', project))
       return git('write-tree')
     }
     await copyFile(new URL('c17.policy.json', import.meta.url), join(root, policy))
@@ -47,7 +51,7 @@ for (const [fixture, decision] of [
     }
     await assert.rejects(mergeRequest({ ...env, CI_MERGE_REQUEST_EVENT_TYPE: 'merged_result' }))
     const actual = await mergeRequest(env)
-    assert.equal(actual.verdict.status, decision)
+    assert.equal(actual.verdict.status, decision, actual.summary)
     assert.equal(
       actual.summary,
       await readFile(join(root, 'diagram-artifacts/review/summary.md'), 'utf8'),

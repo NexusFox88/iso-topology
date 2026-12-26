@@ -1,0 +1,11 @@
+{
+  "name": "office-handbook",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@astrojs/starlight": "0.43.4",
+    "astro": "7.5.3",
+    "@nexusfox88/iso-topology-sdk": "file:../../sdk",
+    "markdown-it": "14.4.0"
+  }
+}
