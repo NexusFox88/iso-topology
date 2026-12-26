@@ -34,6 +34,26 @@ On the plan, start at **Build 02** and follow C17 to **Access B**. Switch to the
 
 Both projections read `office-network.isotopo.json`. The rack blocks each represent one attached system. Arrows give a reading direction for bidirectional Ethernet links.
 
+## A 60-second wiring check
+
+Before you read the patch, try to catch the mistake in the lab. Open the ZIP in a fresh folder and run these commands there with [the CLI](/getting-started/01-install).
+
+```sh
+isotopo verify before.isotopo.json wrong.isotopo.json --expect ticket.json
+isotopo verify before.isotopo.json office-network.isotopo.json --expect ticket.json
+```
+
+The first check should fail. It takes the cable to the NAS. The second should pass. Both proposals have nine connections. Which eight stayed put? [Run both checks in a sample Git repository](https://github.com/NexusFox88/iso-topology-diagrams-example/tree/main/network-review).
+
+### Take the project into your tools
+
+For the following previews, build from the linked source revision. The two checks above work with the released CLI alone.
+
+- **Edit in [VS Code](https://github.com/NexusFox88/iso-topology/tree/feature/plugin-ecosystem/integrations/vscode).** Commit the starting file first. Apply the new endpoints and label to the buffer. Use **Compare with HEAD** before saving. Undo in the text editor if another link moved.
+- **Keep a note in [Obsidian](https://github.com/NexusFox88/iso-topology/tree/feature/plugin-ecosystem/integrations/obsidian).** Point a block at the saved project inside your vault. Reopen the note after changing the file and trace C17 to B08.
+- **Ask an [agent](https://github.com/NexusFox88/iso-topology/tree/feature/plugin-ecosystem/integrations/agent) for a proposal.** Review the separate candidate against the ticket before replacing anything. Keep the [pull request check](https://github.com/NexusFox88/iso-topology/tree/feature/plugin-ecosystem/integrations/action) on the trusted base.
+- **Brief the team.** Rebuild the [site](https://github.com/NexusFox88/iso-topology/tree/feature/plugin-ecosystem/integrations/examples) from the accepted file or send the [offline slides and replay](https://github.com/NexusFox88/iso-topology/tree/feature/plugin-ecosystem/integrations/export). Include the project so the next engineer can edit it.
+
 ## Give the agent a change ticket
 
 Unzip the lab and open that folder in your coding agent. Keep the original project and the checker in the base branch. Here is the complete edit.

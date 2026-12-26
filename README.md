@@ -27,6 +27,8 @@ iso-topology renders a flat network diagram and a 2.5D isometric view from one e
 
 [Review the change](https://iso-topology.beauty/solutions/office-network) · [Editable project](docs/assets/office-network/office-network.isotopo.json) · [Watch the move](https://iso-topology.beauty/assets/office-network/c17.mp4) · [Download lab ZIP](https://nexusfox88.github.io/iso-topology/files/1f2bbc9ea7dda5ba0e81aebb45a63b24794092c28365143e5fe2c0a5cec934ce/office-network.zip)
 
+[Try the two checks](integrations/#which-change-would-you-merge) or [open the project in VS Code](integrations/vscode/). The editor and notebook integrations are source previews.
+
 [Trace a leaf-spine failure](https://iso-topology.beauty/solutions/data-center-network) · [Editable project](docs/assets/solutions/fabric.isotopo.json) · [Replay both edits in GitHub Actions](https://github.com/NexusFox88/iso-topology-diagrams-example/tree/main/network-review)
 
 **Which checkout can stay open?** [Review a switch migration](https://iso-topology.beauty/articles/switch-migration-wiring-diagram). Give operations a wiring diagram and the store manager a 2.5D view from the same revision.

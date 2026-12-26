@@ -16,6 +16,19 @@ These integrations are previews built from this checkout. Use an artifact for yo
 | Keep documentation in sync | [Static site examples](examples/) or [MkDocs](mkdocs/) | Edit the source document, then rebuild. |
 | Trace physical cables or VLANs | [NetBox importer](netbox/) | A new folder of editable projects. No write-back. |
 
+## Which change would you merge?
+
+Run these commands from the repository root with isotopo v0.29.1 or a build from this checkout.
+
+```sh
+cd docs/assets/office-network
+isotopo verify before.isotopo.json wrong.isotopo.json --expect ticket.json
+isotopo verify before.isotopo.json office-network.isotopo.json --expect ticket.json
+```
+
+The first command exits with an error by design. Both files have nine links but only the second moves C17 to B08.
+[Replay the move with captions](https://iso-topology.beauty/solutions/office-network) or [try the Git workflow](https://github.com/NexusFox88/iso-topology-diagrams-example/tree/main/network-review).
+
 ## Build the standalone kit
 
 Use Go as specified in `go.mod`, Node 20 or newer, Python 3 and Bash. From the repository root run
@@ -47,3 +60,18 @@ The preview targets desktop VS Code and Obsidian on macOS. Other desktop builds 
 The kit needs no usage tracking. Keep the CLI, SDK and worker versions together. Preview support is limited to the matching build and protocol. If a version fails, keep the project untouched and reopen a copy with the earlier matching kit.
 
 For an issue, include the host version, OS, SDK or extension version, projection, and the smallest synthetic example that reproduces the failure. For incorrect saves, stop editing and preserve both versions before reopening. Use private channels for security reports. Keep tokens, real inventory, project contents and private screenshots out of public reports.
+
+## Keep a rollback copy
+
+Start in a separate working folder. Save the project and its linked assets before opening it in a preview host. Close any other writer. Keep the ticket with the original file in version control.
+
+| Host | What to check before saving | How to back out |
+| --- | --- | --- |
+| VS Code desktop | Compare the unsaved buffer with HEAD. Check Auto Save first. | Undo in the text editor. Disable the extension to open project JSON as text. |
+| Obsidian desktop | A reference points to the shared file. An inline block belongs to the note. | Save a conflicting draft separately and reopen. Disable the plugin to see the source. |
+| Agent via MCP | Review `candidate.isotopo.json` against the original and the protected ticket. | Leave the original untouched and set the proposal aside. |
+| Pull request and docs | Build both projections from the accepted file. Check the endpoint list and layout changes. | Restore the saved project and rebuild both views. |
+
+The C17 exercise uses a version 1 project and can be rendered again with v0.29.1. Keep the original renderer for older work or custom assets. The preview bridge accepts up to 40 nodes and 2 MiB of source. If a host cannot read a newer version, leave the file closed and upgrade the host before editing.
+
+The VSIX here targets desktop VS Code. Cursor, Windsurf, web editors and mobile vaults need separate compatibility checks. The generic MCP exercise runs locally. Codex has been tried with the ticket. Other clients may require different permissions and setup.

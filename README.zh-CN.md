@@ -27,6 +27,8 @@
 
 [审查这次换线](https://iso-topology.beauty/zh/solutions/office-network) · [可编辑工程](docs/assets/office-network/office-network.isotopo.json) · [换线回放](https://iso-topology.beauty/assets/office-network/c17.mp4) · [下载练习包](https://nexusfox88.github.io/iso-topology/files/1f2bbc9ea7dda5ba0e81aebb45a63b24794092c28365143e5fe2c0a5cec934ce/office-network.zip)
 
+[试跑两次工单检查](integrations/#which-change-would-you-merge)，或[用 VS Code 打开工程](integrations/vscode/)。编辑器和笔记本集成目前提供源码预览。
+
 [检查叶脊网络故障](https://iso-topology.beauty/zh/solutions/data-center-network) · [可编辑工程](docs/assets/solutions/fabric.isotopo.json) · [在 GitHub Actions 里复现两次改动](https://github.com/NexusFox88/iso-topology-diagrams-example/tree/main/network-review)
 
 ## 在浏览器里改一处

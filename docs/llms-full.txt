@@ -15112,6 +15112,26 @@ On the plan, start at **Build 02** and follow C17 to **Access B**. Switch to the
 
 Both projections read `office-network.isotopo.json`. The rack blocks each represent one attached system. Arrows give a reading direction for bidirectional Ethernet links.
 
+## A 60-second wiring check
+
+Before you read the patch, try to catch the mistake in the lab. Open the ZIP in a fresh folder and run these commands there with [the CLI](/getting-started/01-install).
+
+```sh
+isotopo verify before.isotopo.json wrong.isotopo.json --expect ticket.json
+isotopo verify before.isotopo.json office-network.isotopo.json --expect ticket.json
+```
+
+The first check should fail. It takes the cable to the NAS. The second should pass. Both proposals have nine connections. Which eight stayed put? [Run both checks in a sample Git repository](https://github.com/NexusFox88/iso-topology-diagrams-example/tree/main/network-review).
+
+### Take the project into your tools
+
+For the following previews, build from the linked source revision. The two checks above work with the released CLI alone.
+
+- **Edit in [VS Code](https://github.com/NexusFox88/iso-topology/tree/feature/plugin-ecosystem/integrations/vscode).** Commit the starting file first. Apply the new endpoints and label to the buffer. Use **Compare with HEAD** before saving. Undo in the text editor if another link moved.
+- **Keep a note in [Obsidian](https://github.com/NexusFox88/iso-topology/tree/feature/plugin-ecosystem/integrations/obsidian).** Point a block at the saved project inside your vault. Reopen the note after changing the file and trace C17 to B08.
+- **Ask an [agent](https://github.com/NexusFox88/iso-topology/tree/feature/plugin-ecosystem/integrations/agent) for a proposal.** Review the separate candidate against the ticket before replacing anything. Keep the [pull request check](https://github.com/NexusFox88/iso-topology/tree/feature/plugin-ecosystem/integrations/action) on the trusted base.
+- **Brief the team.** Rebuild the [site](https://github.com/NexusFox88/iso-topology/tree/feature/plugin-ecosystem/integrations/examples) from the accepted file or send the [offline slides and replay](https://github.com/NexusFox88/iso-topology/tree/feature/plugin-ecosystem/integrations/export). Include the project so the next engineer can edit it.
+
 ## Give the agent a change ticket
 
 Unzip the lab and open that folder in your coding agent. Keep the original project and the checker in the base branch. Here is the complete edit.
@@ -19233,6 +19253,26 @@ Source: https://iso-topology.beauty/zh/solutions/office-network
 </div>
 
 两张图都来自 `office-network.isotopo.json`。图中每个机柜代表一套接入网络的系统，箭头标出读图方向，以太网链路可双向通信。
+
+## 用 60 秒找出接错的线
+
+先别看补丁。把练习包解压到新目录，在里面用 [命令行工具](/zh/getting-started/01-install) 分别检查两份提案。
+
+```sh
+isotopo verify before.isotopo.json wrong.isotopo.json --expect ticket.json
+isotopo verify before.isotopo.json office-network.isotopo.json --expect ticket.json
+```
+
+第一条应当失败，线接到了 NAS。第二条应当通过。两份提案都是九条线，哪八条没动？可以到[示例仓库](https://github.com/NexusFox88/iso-topology-diagrams-example/tree/main/network-review)再跑一次检查。
+
+### 在日常工具里继续操作
+
+上面两条命令只需要已发布的 CLI。下面的集成还在预览阶段，请按照各链接里的同一版源码构建。
+
+- **用 [VS Code](https://github.com/NexusFox88/iso-topology/tree/feature/plugin-ecosystem/integrations/vscode) 改线。** 先提交起始工程。修改端点和标签，应用到编辑缓冲区，保存前用 **Compare with HEAD** 对照。有其他线被改动时，在文本编辑器里撤销。
+- **在 [Obsidian](https://github.com/NexusFox88/iso-topology/tree/feature/plugin-ecosystem/integrations/obsidian) 记交接笔记。** 在笔记里引用同一仓库内的工程文件。保存工程后重开笔记，沿 C17 核对 B08。
+- **让 [Agent](https://github.com/NexusFox88/iso-topology/tree/feature/plugin-ecosystem/integrations/agent) 提交候选工程。** 用工单检查单独保存的候选文件，通过后再替换原件。[拉取请求检查](https://github.com/NexusFox88/iso-topology/tree/feature/plugin-ecosystem/integrations/action)读取受保护基线里的工单。
+- **向值班同事交接。** 用确认过的工程重新生成[文档站](https://github.com/NexusFox88/iso-topology/tree/feature/plugin-ecosystem/integrations/examples)，或交付[离线幻灯片和回放](https://github.com/NexusFox88/iso-topology/tree/feature/plugin-ecosystem/integrations/export)。把工程一起交给下一位接手的人。
 
 ## 把工单交给 Agent
 

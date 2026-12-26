@@ -4,6 +4,7 @@ import { join, resolve } from 'node:path'
 import { createHash } from 'node:crypto'
 import { isDeepStrictEqual as same } from 'node:util'
 import { fileURLToPath, pathToFileURL } from 'node:url'
+import { projectFields } from '../sdk/project.js'
 import { withServer } from './stdio.mjs'
 
 const fixtures = fileURLToPath(new URL('../../docs/assets/office-network/', import.meta.url))
@@ -49,7 +50,7 @@ export async function propose({
   audit = [],
 }) {
   const raw = await fileText(path)
-  const input = JSON.parse(raw)
+  const { value: input, replace } = projectFields(raw)
   const base = JSON.parse(await fileText(join(fixtures, 'before.isotopo.json')))
   const ticket = JSON.parse(await fileText(join(fixtures, 'ticket.json')))
   const approved = { ...base, source: moveCable(base.source) }
@@ -138,7 +139,7 @@ export async function propose({
       await mkdir(output, { mode: 0o700 })
       const put = (name, data) => writeFile(join(output, name), data, { flag: 'wx', mode: 0o600 })
       const json = (data) => JSON.stringify(data, null, 2) + '\n'
-      await put('candidate.isotopo.json', json(after))
+      await put('candidate.isotopo.json', replace({ source: after.source }))
       await put('review.json', json(check))
       await put('player.html', replay.artifact.data)
       await verifyRevision()
