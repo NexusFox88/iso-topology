@@ -85,7 +85,11 @@ export async function bundle(engine, source, before) {
     objects: layers,
     warnings: shapes.warnings,
     formats: {
-      drawio: native,
+      drawio: {
+        ...native,
+        projection: 'plan only',
+        reference: 'Root object isoSource and isoSha256 identify the exported revision.',
+      },
       excalidraw: { ...native, groups: 'shared parent IDs' },
       figma: staticView,
       svg: staticView,
@@ -101,7 +105,9 @@ export async function bundle(engine, source, before) {
   files['index.html'] =
     `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Diagram review</title>
  <style>body{max-width:1260px;margin:3vw auto;padding:18px;font:16px/1.5 system-ui;color:#183044;background:#fafafa}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));gap:22px}img{width:100%;aspect-ratio:1.3;object-fit:contain;background:#f4f5f2}figure{margin:0}a{color:#11585f}nav{display:flex;flex-wrap:wrap;gap:20px;margin:16px 0}h1{letter-spacing:-.035em}</style>
- <h1>Diagram review</h1><nav>${before ? '<a href="player.html">Play the change →</a>' : ''}<a href="project.isotopo.json" download>Editable project ↓</a><a href="plan.drawio" download>draw.io ↓</a><a href="plan.excalidraw" download>Excalidraw ↓</a><a href="handoff.json">Export details</a></nav><main>${graphics.map((file, i) => `<figure><h2>${['Plan', 'Isometric', 'Before', 'After'][i]}</h2><a href="${file}"><img src="${file}" alt="${['Plan view', 'Isometric view', 'Previous revision', 'Current revision'][i]}"></a></figure>`).join('')}</main></html>`
+ <h1>Diagram review</h1><nav>${before ? '<a href="player.html">Play the change →</a>' : ''}<a href="project.isotopo.json" download>Editable project ↓</a><a href="plan.drawio" download>draw.io ↓</a><a href="plan.excalidraw" download>Excalidraw ↓</a><a href="handoff.json">Export details</a></nav>
+ <p>Use the project in Studio to change both views. Edits in draw.io and Excalidraw stay in separate copies.</p>
+ <main>${graphics.map((file, i) => `<figure><h2>${['Plan', 'Isometric', 'Before', 'After'][i]}</h2><a href="${file}"><img src="${file}" alt="${['Plan view', 'Isometric view', 'Previous revision', 'Current revision'][i]}"></a></figure>`).join('')}</main></html>`
   return files
 }
 export async function writeBundle(dir, source, base) {

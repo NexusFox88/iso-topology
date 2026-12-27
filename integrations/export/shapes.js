@@ -11,6 +11,17 @@ const attrs = (s) =>
   Object.fromEntries([...s.matchAll(/([\w-]+)="([^"]*)"/g)].map(([, k, v]) => [k, v]))
 const color = (s, fallback) => (/^#[a-f0-9]{6}$/i.test(s) ? s : fallback)
 
+// draw.io measures text with the host font. Allow for wider glyphs than
+// the embedded SVG face, while preserving the source's size hierarchy.
+function lettering(tag, fallback, limit = Infinity) {
+  const authored = Number(tag['font-size'])
+  const size = Number.isFinite(authored) && authored > 0 ? authored : fallback
+  return {
+    fontSize: Math.max(1, Math.floor(Math.min(size, limit))),
+    bold: Number(tag['font-weight']) >= 600,
+  }
+}
+
 export function extract(view) {
   const svg = view.svg
   const shapes = new Map(),
@@ -46,6 +57,13 @@ export function extract(view) {
       ink: color(tag.fill, '#152B42'),
       stroke: color(rect.stroke, '#28405B'),
     }
+    const lines = shape.label.split('\n')
+    const units = lines.reduce((max, line) => {
+      let width = 0
+      for (const char of line) width += char.codePointAt(0) > 255 ? 1 : 0.6
+      return Math.max(max, width)
+    }, 1)
+    shape.text = lettering(tag, 24, Math.min((0.9 * shape.w) / units, (0.75 * shape.h) / lines.length))
     if (!rect.width) warnings.push('Bounding box substitution for ' + n.id)
     shapes.set(n.id, shape)
   }
@@ -55,6 +73,18 @@ export function extract(view) {
       attrs(s),
     ]),
   )
+  const labels = new Map()
+  for (const [, index, box, text] of svg.matchAll(
+    /<g data-connector-label="(\d+)"[^>]*>(<rect [^>]*>)(<text [^>]*>)/g,
+  )) {
+    const tag = attrs(text)
+    const background = color(attrs(box).fill, null)
+    labels.set(Number(index), {
+      ...lettering(tag, 22),
+      background: background ?? '#ffffff',
+      ink: background ? color(tag.fill, '#152B42') : '#152B42',
+    })
+  }
   const counts = new Map()
   for (const e of view.connections ?? []) {
     const from = shapes.get(e.from),
@@ -82,6 +112,7 @@ export function extract(view) {
       to,
       points,
       label: e.label ?? '',
+      text: labels.get(e.index),
       arrow: !!path?.['marker-end'],
       stroke: color(path?.stroke, '#294864'),
       dashed: !!path?.['stroke-dasharray'],
@@ -93,7 +124,7 @@ export function extract(view) {
 export function drawio({ nodes, links }, sourceHash) {
   const cells = nodes.map(
     (n) =>
-      `<mxCell id="${n.key}" value="${xml(n.label)}" style="rounded=0;html=0;whiteSpace=wrap;fillColor=${n.fill};strokeColor=${n.stroke};fontColor=${n.ink};fontSize=24;" vertex="1" parent="1"><mxGeometry x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" as="geometry"/></mxCell>`,
+      `<mxCell id="${n.key}" value="${xml(n.label)}" style="rounded=0;html=0;whiteSpace=wrap;fillColor=${n.fill};strokeColor=${n.stroke};fontColor=${n.ink};fontSize=${n.text.fontSize};fontStyle=${Number(n.text.bold)};" vertex="1" parent="1"><mxGeometry x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" as="geometry"/></mxCell>`,
   )
   for (const e of links) {
     const corners = e.points
@@ -101,10 +132,12 @@ export function drawio({ nodes, links }, sourceHash) {
       .map(([x, y]) => `<mxPoint x="${x}" y="${y}"/>`)
       .join('')
     cells.push(
-      `<mxCell id="${e.key}" parent="1" value="${xml(e.label)}" edge="1" source="${e.from.key}" target="${e.to.key}" style="html=0;edgeStyle=orthogonalEdgeStyle;strokeWidth=4;strokeColor=${e.stroke};dashed=${Number(e.dashed)};fontSize=22;labelBackgroundColor=#ffffff;endArrow=${e.arrow ? 'block' : 'none'};"><mxGeometry relative="1" as="geometry"><Array as="points">${corners}</Array></mxGeometry></mxCell>`,
+      `<mxCell id="${e.key}" parent="1" value="${xml(e.label)}" edge="1" source="${e.from.key}" target="${e.to.key}" style="html=0;edgeStyle=orthogonalEdgeStyle;strokeWidth=4;strokeColor=${e.stroke};dashed=${Number(e.dashed)};fontSize=${e.text?.fontSize ?? 22};fontStyle=${Number(!!e.text?.bold)};fontColor=${e.text?.ink ?? '#152B42'};labelBackgroundColor=${e.text?.background ?? '#ffffff'};endArrow=${e.arrow ? 'block' : 'none'};"><mxGeometry relative="1" as="geometry"><Array as="points">${corners}</Array></mxGeometry></mxCell>`,
     )
   }
-  return `<mxfile compressed="false"><diagram name="Wiring plan" id="top"><mxGraphModel page="0" isoSource="project.isotopo.json" isoSha256="${sourceHash}"><root><mxCell id="0"/><mxCell id="1" parent="0"/>${cells.join('')}</root></mxGraphModel></diagram></mxfile>`
+  // draw.io drops custom graph model attributes on save. The root cell's
+  // data survives and does not add a visible object to the canvas.
+  return `<mxfile compressed="false"><diagram name="Wiring plan" id="top"><mxGraphModel page="0" isoSource="project.isotopo.json" isoSha256="${sourceHash}"><root><object id="0" label="" isoSource="project.isotopo.json" isoSha256="${sourceHash}"><mxCell/></object><mxCell id="1" parent="0"/>${cells.join('')}</root></mxGraphModel></diagram></mxfile>`
 }
 export function excalidraw({ nodes, links }, sourceHash) {
   const elements = []

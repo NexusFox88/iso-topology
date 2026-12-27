@@ -18,6 +18,19 @@ test('A handoff ties both projections and all editable edges to the same revisio
   const files = await bundle(engine, source, base)
   const report = JSON.parse(files['handoff.json'])
   assert.deepEqual(report.warnings, [])
+  const wiring = files['plan.drawio']
+  assert.ok(
+    wiring.includes(`<object id="0" label="" isoSource="project.isotopo.json" isoSha256="${hash(source)}">`),
+  )
+  assert.match(wiring, /value="Firewall"[^>]+fontSize=45;fontStyle=1;/)
+  assert.match(
+    wiring,
+    /value="C17 · B08"[^>]+fontSize=40;fontStyle=1;fontColor=#FFFFFF;labelBackgroundColor=#A7320C;/,
+  )
+  assert.equal(report.formats.drawio.reverseSync, false)
+  assert.equal(report.formats.drawio.projection, 'plan only')
+  assert.match(files['index.html'], /stay in separate copies/)
+
   assert.equal(report.objects.length, 18)
   assert.equal(report.sourceHash, hash(source))
   assert.equal(files['project.isotopo.json'], source)

@@ -27,6 +27,20 @@ A design plugin can call `canReplace(frame, originalProject, originalSVG)` with 
 to establish provenance. Also check the selected layer for local edits before replacing anything.
 When either source is missing, insert a new copy.
 
+## Edit a copy in draw.io
+
+Open `plan.drawio` in draw.io. Double-click **Build 02**, rename it **CI 02** and
+save a copy as `edited.drawio`. Reopen that copy. The orange C17 cable should still
+end at the renamed device. You can move the device and the cable stays attached.
+
+The copy keeps its own labels, positions and connections. To change both the
+plan and the isometric view, edit `project.isotopo.json` in Studio and export
+to a new directory. Keep your draw.io copy for any formatting you want to reuse.
+
+The root object's `isoSource` and `isoSha256` identify the original export.
+Use `layers.json` to match the original node IDs. Fonts may differ, and draw.io
+routes to the device boundary without the original port constraints.
+
 ## Present or print
 
 In a Python 3.12 environment with Chromium, run the following on your own fresh export.
