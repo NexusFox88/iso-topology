@@ -98,12 +98,12 @@ def run(page, source, out):
         page.screenshot(path=out / (name + '.png'))
         print(name, flush=True)
 
-    def export(view, projection, kind):
+    def export(view, projection, kind, *, draft=False):
         dest = source.parent / f'office-{projection}.{kind}'
         assert not dest.exists()
         view.locator('#options').click()
         if kind == 'svg':
-            shot(projection + '-menu')
+            shot(('draft' if draft else projection) + '-menu')
         view.locator('#save' if kind == 'svg' else '#png').click()
         dialog = page.locator('.quick-input-widget input:visible').first
         expect(dialog).to_have_value(re.compile(r'.*' + re.escape(dest.name) + '$'))
@@ -153,11 +153,28 @@ def run(page, source, out):
         editor.locator('iso-editor [name=from]').select_option('sw_b.port-right')
         editor.locator('iso-editor [name=to]').select_option('build.port-left')
         editor.locator('iso-editor [name=label]').fill('C17 · B08')
+        expect(editor.locator('#options')).to_be_disabled()
         shot('reconnect')
         editor.get_by_role('button', name='Apply edit', exact=True).click()
         expect(item.locator('option:checked')).to_have_text('C17 · B08')
         assert source.read_bytes() == original
+        expect(editor.locator('#options')).to_be_enabled()
+        # Exercise the visual editor without committing the change to disk.
+        for kind in ['svg', 'png']:
+            (source.parent / ('office-top.' + kind)).unlink()
+            draft = export(editor, 'top', kind, draft=True)
+            assert source.read_bytes() == original
+            if kind == 'svg':
+                assert 'C17 · B08' in draft.read_text(encoding='utf-8')
+                assert draft.read_bytes() == editor.locator('iso-editor').evaluate(
+                    '(element) => element.result.svg').encode()
+            else:
+                with Image.open(draft) as image:
+                    assert image.size == results['top']['size']
+                    assert image.convert('RGB').getcolors(64) is None
+            shutil.copy2(draft, out / ('draft.' + kind))
         editor.locator('#compare').click()
+        expect(editor.locator('#options')).to_be_hidden()
         expect(editor.locator('iso-diff li button')).to_have_count(2)
         expect(editor.locator('body > pre')).to_contain_text('Checks passed')
         expect(editor.locator('body > pre')).to_contain_text('0 moved')
@@ -175,14 +192,18 @@ def run(page, source, out):
     except Exception:
         shot('failure')
         for f in page.frames[1:]:
-            if f.locator('body').count():
-                print(f.locator('body').inner_text()[:300])
+            if not f.is_detached() and f.locator('body').count():
+                print(f.locator('body').inner_text()[:300].encode('ascii', 'replace').decode())
         raise
 
 
 def desktop(code, package, out):
     app = (code.parents[1] / 'Resources' if sys.platform == 'darwin'
            else code.parent / 'resources') / 'app'
+    if sys.platform == 'win32' and not (app / 'package.json').is_file():
+        # Windows archives may keep application resources under a build ID.
+        (manifest,) = code.parent.glob('*/resources/app/package.json')
+        app = manifest.parent
     version = json.loads((app / 'package.json').read_bytes())['version']
     print('Host', version, platform.system(), platform.machine(), package.name, flush=True)
     with TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
@@ -199,6 +220,9 @@ def desktop(code, package, out):
         subprocess.run([code, app / 'out/cli.js', *flags, '--install-extension', package, '--force'],
                        check=True, env=dict(env, ELECTRON_RUN_AS_NODE='1'), timeout=90)
         # Only the bundled sample is trusted. Never reuse a user's profile or folder.
+        # The hosted Linux runner cannot start Electron's bundled setuid helper.
+        if sys.platform == 'linux' and env.get('RUNNER_ENVIRONMENT') == 'github-hosted':
+            flags.append('--no-sandbox')
         process = subprocess.Popen([code, *flags, '--disable-workspace-trust', '--skip-welcome',
                                     '--skip-release-notes', '--disable-updates', '--disable-gpu',
                                     '--remote-debugging-port=0', '--new-window', source], env=env)

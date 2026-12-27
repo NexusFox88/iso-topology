@@ -1,3 +1,4 @@
+import { bindExportMenu, pngData } from './export-menu.mjs'
 import { open } from '../sdk/index.js'
 import { defineIsoEditor } from '../sdk/editor.js'
 import { defineIsoDiff } from '../sdk/diff.js'
@@ -10,6 +11,8 @@ const status = document.querySelector('[role=status]')
 const reload = document.querySelector('#reload')
 defineIsoEditor()
 defineIsoDiff()
+const options = document.querySelector('#options')
+const menu = bindExportMenu()
 const pending = new Map()
 let serial = 0,
   version,
@@ -29,16 +32,52 @@ const engine = {
     return call(doc === baseline ? 'baseline' : 'render', { projection })
   },
 }
+function updateExport() {
+  options.hidden = !diff.hidden
+  options.disabled = guarded || !reload.hidden || editor.hidden || !editor.result
+  if (options.disabled) menu.hidePopover()
+}
+async function exportView(kind) {
+  if (options.disabled || editor.busy || editor.rendered !== editor.snapshot()?.revision) return
+  const result = editor.result
+  const projection = editor.view
+  const rev = version
+  try {
+    let image
+    if (kind === 'png') {
+      const img = new Image()
+      const url = URL.createObjectURL(new Blob([result.svg], { type: 'image/svg+xml' }))
+      try {
+        img.src = url
+        image = await pngData(img)
+      } catch {
+        throw Error('PNG export unavailable. Export SVG instead.')
+      } finally {
+        URL.revokeObjectURL(url)
+      }
+    }
+    if (rev !== version || options.disabled || editor.busy || editor.result !== result) return
+    status.textContent = ''
+    await call('export', { kind, projection, image })
+  } catch (error) {
+    if (rev === version && !options.disabled) status.textContent = error.message
+  }
+}
+document.querySelector('#save').onclick = () => exportView('svg')
+document.querySelector('#png').onclick = () => exportView('png')
+
 function resetComparison() {
   diff.close()
   diff.hidden = true
   editor.hidden = false
+  updateExport()
   compare.textContent = latest?.example ? 'Compare with example' : 'Review changes'
   compare.title = latest?.example ? 'Compare with the original office network' : 'Compare with the last Git commit'
   status.textContent = ''
 }
 editor.addEventListener('draftguard', (event) => {
   guarded = event.detail
+  updateExport()
   compare.disabled = guarded || !reload.hidden
 })
 // VS Code owns document history. One Apply or drop is one native edit.
@@ -54,6 +93,7 @@ async function load(data) {
   reload.hidden = true
   compare.disabled = true
   editor.hidden = true
+  updateExport()
   status.textContent = 'Opening project…'
   try {
     await editor.load({
@@ -67,6 +107,7 @@ async function load(data) {
     })
     if (data.version !== version) return
     editor.hidden = false
+    updateExport()
     const { nodes, connections = [] } = editor.result
     document.querySelector('header strong').textContent =
       nodes.length +
@@ -95,6 +136,7 @@ compare.onclick = async () => {
     baseline = open(result.source)
     editor.hidden = true
     diff.hidden = false
+    updateExport()
     compare.textContent = 'Return to editor'
     compare.title = ''
     await diff.load({
@@ -127,6 +169,7 @@ window.addEventListener('message', (event) => {
   if (guarded) {
     status.textContent = 'Text changed in another editor. Copy your fields before reloading.'
     reload.hidden = false
+    updateExport()
     compare.disabled = true
     return
   }

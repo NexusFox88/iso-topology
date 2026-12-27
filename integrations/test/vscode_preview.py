@@ -56,6 +56,10 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as playwright:
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), width
         page.locator("#options").click()
         expect(page.locator("#save")).to_be_focused()
+        page.keyboard.press("ArrowDown")
+        expect(page.locator("#png")).to_be_focused()
+        page.keyboard.press("ArrowUp")
+        expect(page.locator("#save")).to_be_focused()
         page.keyboard.press("Escape")
         expect(page.locator("#save")).to_be_hidden()
     page.locator("#options").click()

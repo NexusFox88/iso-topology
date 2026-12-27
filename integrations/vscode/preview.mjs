@@ -1,3 +1,5 @@
+import { bindExportMenu, exportMenu, exportStyle, pngData } from './export-menu.mjs'
+
 function icon(path) {
   return `<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"><path d="${path}"/></svg>`
 }
@@ -19,9 +21,8 @@ footer span{margin-right:auto}button{min-height:30px;display:inline-flex;align-i
 #edit{margin-left:auto;font-weight:600;color:var(--vscode-button-foreground);background:var(--vscode-button-background);padding:5px 12px}
 #edit:hover{background:var(--vscode-button-hoverBackground)}
 #fit{color:var(--vscode-descriptionForeground);font-size:12px}
-#actions{position:fixed;inset:auto 10px 44px auto;margin:0;background:var(--vscode-menu-background,var(--vscode-editorWidget-background));color:var(--vscode-menu-foreground,var(--vscode-foreground));box-shadow:0 2px 10px var(--vscode-widget-shadow);border:1px solid var(--vscode-menu-border,var(--vscode-panel-border));padding:4px;min-width:170px}
-#actions button{display:flex;width:100%;justify-content:flex-start}#actions button:hover,#actions button:focus-visible{color:var(--vscode-menu-selectionForeground);background:var(--vscode-menu-selectionBackground)}
-#locate{margin-left:6px}#options{color:var(--vscode-foreground)}
+${exportStyle}
+#locate{margin-left:6px}
 @media(max-width:600px){header,footer{padding:6px;gap:2px}button{padding:4px 6px}#locate{margin:0;max-width:125px}}
 @media(max-width:520px){#locate{order:2;margin-top:3px}#source{order:3}#edit{order:1}footer span{width:100%}#head{margin-right:auto}}
 @media(max-width:355px){header svg{display:none}#edit{padding:4px 6px}}
@@ -41,18 +42,12 @@ aside{padding:10px 14px;overflow:auto;max-height:25vh;border-top:1px solid var(-
 <footer><span aria-live="polite">Waiting for local renderer</span>
 <button id="head" hidden title="Compare with the last Git commit">Review changes</button>
 <button id="studio" disabled title="Edit the saved file in your browser">Open Studio ↗</button>
-<button id="options" popovertarget="actions" disabled>Export ${icon('M6 9L12 15L18 9')}</button>
-<div id="actions" popover role="group" aria-label="Export current view">
-<button id="save" disabled>Export SVG</button>
-<button id="png" disabled>Export PNG</button>
-</div></footer>
+${exportMenu}</footer>
 <script nonce="${nonce}">
 const api=acquireVsCodeApi(), $=s=>document.querySelector(s)
 const post=action=>api.postMessage({action})
 for(const id of ['iso','top','source','save','head','studio']) $('#'+id).onclick=()=>post(id)
-const exportsMenu=$('#actions')
-exportsMenu.addEventListener('click',()=>exportsMenu.hidePopover())
-exportsMenu.addEventListener('toggle',e=>{if(e.newState==='open')$('#save').focus()})
+const exportsMenu=(${bindExportMenu})()
 $('#edit').onclick=()=>api.postMessage({action:'edit',revision})
 const locate=$('#locate')
 locate.onchange=()=>api.postMessage({action:'locate',id:locate.value})
@@ -61,15 +56,9 @@ let fit=true,revision
 $('#png').onclick=async()=>{
  const captured=revision
  try{
-  await img.decode()
-  if(captured!==revision)return
-  const canvas=document.createElement('canvas')
-  const scale=Math.min(2,4096/Math.max(img.naturalWidth,img.naturalHeight))
-  canvas.width=Math.ceil(img.naturalWidth*scale)
-  canvas.height=Math.ceil(img.naturalHeight*scale)
-  canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height)
-  api.postMessage({action:'png',revision,image:canvas.toDataURL('image/png').slice(22)})
- }catch{api.postMessage({action:'png',revision})}
+  const image=await (${pngData})(img)
+  if(captured===revision)api.postMessage({action:'png',revision,image})
+ }catch{if(captured===revision)api.postMessage({action:'png',revision})}
 }
 $('#fit').onclick=()=>{
  fit=!fit;img.style.maxWidth=img.style.maxHeight=fit?'100%':'none'

@@ -1,3 +1,4 @@
+import { decodePNG, saveImage } from './export.mjs'
 import { previewHTML } from './preview.mjs'
 import { registerVisualEditor } from './visual.mjs'
 import * as vscode from 'vscode'
@@ -36,26 +37,11 @@ export function activate(context) {
           !!window.activeTextEditor),
     )
   }
-  async function save(s, png) {
+  async function save(s, image) {
     if (!allowed() || !s?.result || s.version !== s.document.version) return
     const current = s.result
-    const ext = png ? '.png' : '.svg'
-    const uri = await window.showSaveDialog({
-      defaultUri: Uri.file(
-        s.document.fileName.replace(/(\.isotopo)?\.[^.]+$/, '') + '-' + s.projection + ext,
-      ),
-      filters: png ? { PNG: ['png'] } : { SVG: ['svg'] },
-    })
-    if (!uri) return
-    if (
-      !uri.path.toLowerCase().endsWith(ext) ||
-      s.result !== current ||
-      s.version !== s.document.version
-    )
-      return window.showWarningMessage(
-        'The preview or destination changed. Choose the current view and a matching file type.',
-      )
-    await workspace.fs.writeFile(uri, png ?? Buffer.from(current.svg))
+    return saveImage(s.document, s.projection, current.svg, image,
+      () => s.result === current && s.version === s.document.version)
   }
 
   async function studio(s) {
@@ -256,13 +242,11 @@ export function activate(context) {
         if (action === 'head') review()
         if (action === 'studio') studio(s).catch((e) => window.showErrorMessage(e.message))
         if (action === 'png' && request === revision && s.result) {
-          if (
-            typeof image !== 'string' ||
-            image.length > 24000000 ||
-            !image.startsWith('iVBORw0KGgo')
-          )
-            return window.showWarningMessage('PNG export unavailable. Export SVG instead.')
-          save(s, Buffer.from(image, 'base64')).catch((e) => window.showErrorMessage(e.message))
+          try {
+            save(s, decodePNG(image)).catch((e) => window.showErrorMessage(e.message))
+          } catch (e) {
+            window.showWarningMessage(e.message)
+          }
         }
         if (action === 'source' || action === 'locate')
           locate(id).catch((e) => window.showErrorMessage(e.message))
@@ -295,6 +279,7 @@ export function activate(context) {
     ]
     panel.onDidDispose(() => {
       closed = true
+      s.result = undefined
       clearTimeout(timer)
       controller?.abort()
       engine?.then(

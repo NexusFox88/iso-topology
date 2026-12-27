@@ -4,6 +4,8 @@ Choose **File → New File… → New Diagram from Example…** in a trusted loc
 
 Already have a project? Right-click the `.isotopo.json` file in Explorer and choose **Open as Diagram**. The same action appears above the first line in the text editor. [Try a cable change](https://iso-topology.beauty/solutions/office-network) to compare two revisions.
 
+Use **Export → Export SVG** or **Export PNG** directly above the diagram. The image includes applied edits in the current view. The project stays unsaved until you save it in VS Code. If you are still typing, apply or cancel those fields first.
+
 To preview beside the source, click the preview icon in the editor toolbar. For YAML and JSON source, run **iso-topology: Open Preview to the Side** from the command palette.
 
 Switch between **Plan** and **Isometric**. Edit the source and inspect the result before saving. The preview reads unsaved text, leaves the project untouched and cancels stale requests. Use **Export** to save the current view as SVG or PNG. In a project preview, **Edit diagram** opens the visual editor in the same group. Save any changes in the separate YAML or JSON source tab first.

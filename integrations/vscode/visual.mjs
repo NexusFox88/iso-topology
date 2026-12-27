@@ -1,3 +1,5 @@
+import { exportMenu, exportStyle } from './export-menu.mjs'
+import { decodePNG, saveImage } from './export.mjs'
 import * as vscode from 'vscode'
 import { randomBytes } from 'node:crypto'
 import { readFile } from 'node:fs/promises'
@@ -114,7 +116,16 @@ export function registerVisualEditor(context, binary) {
               const render = async (document) => native.render(document, { projection, signal })
               let result
               if (action === 'render') result = await render(source)
-              else if (action === 'compare') {
+              else if (action === 'export') {
+                if (projection !== 'iso' && projection !== 'top') throw Error('Unknown view.')
+                const png = message.kind === 'png' ? decodePNG(message.image) : undefined
+                if (!png && message.kind !== 'svg') throw Error('Unknown file type.')
+                // Only the native renderer supplies SVG. The host owns the file picker.
+                const diagram = await render(source)
+                check()
+                await saveImage(doc, projection, diagram.svg, png, current)
+                return send({ id, result: true })
+              } else if (action === 'compare') {
                 const { original, summary } = template
                   ? { original: native.open(await readFile(template, 'utf8')), summary: 'Office network example → Your copy' }
                   : await compareHead(doc.fileName, native, raw, signal)
@@ -175,8 +186,15 @@ body{padding:12px 14px;--iso-plan-height:clamp(185px,min(96cqw,100vh - 193px),82
 [hidden]{display:none!important}header{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:0 8px 8px;border-bottom:1px solid var(--vscode-panel-border)}
 header strong{margin-right:auto;font-weight:500;color:var(--vscode-descriptionForeground)}#compare{display:flex;align-items:center;gap:7px}#compare::before{content:"";width:10px;height:11px;border:1px solid currentColor;box-shadow:3px -3px 0 -1px var(--vscode-editor-background),3px -3px currentColor}button{font:inherit;padding:6px 9px;background:transparent;color:inherit;border:0;cursor:pointer}button:hover:enabled{background:var(--vscode-toolbar-hoverBackground)}pre:empty{display:none}button:disabled{opacity:.55}
 pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}
+${exportStyle}
+#actions{inset:54px 21px auto auto}
+#options{background:var(--vscode-button-secondaryBackground);color:var(--vscode-button-secondaryForeground)}
+#options:hover:enabled{background:var(--vscode-button-secondaryHoverBackground)}
+button:focus-visible{outline:1px solid var(--vscode-focusBorder);outline-offset:1px}
+@media(max-width:450px){header strong{width:100%}#actions{top:80px}#compare{margin-right:auto}}
 </style></head><body>
 <header><strong>Diagram</strong><button id="compare" title="Compare with the last Git commit">Review changes</button><button id="reload" hidden>Discard fields and reload</button>
+${exportMenu}
 </header>
 <pre role="status">Opening project…</pre><iso-editor hidden></iso-editor><iso-diff hidden></iso-diff>
 <script nonce="${nonce}" src="${script}"></script></body></html>`
