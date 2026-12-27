@@ -1,0 +1,91 @@
+body {
+  margin: 0;
+  color: #1c3046;
+  font: 14px/1.5 system-ui;
+}
+main {
+  max-width: 400px;
+  margin: auto;
+  padding: 20px;
+}
+header {
+  color: #466380;
+  font-size: 13px;
+  font-weight: 650;
+}
+h1 {
+  margin: 18px 0 0;
+  line-height: 1.1;
+  font-size: 24px;
+  letter-spacing: -0.035em;
+}
+p {
+  margin: 10px 0 18px;
+}
+figure {
+  margin: 14px 0;
+}
+img {
+  display: block;
+  width: 100%;
+  height: 180px;
+  object-fit: contain;
+  background: #f4f6f8;
+}
+figcaption {
+  overflow-wrap: anywhere;
+  margin-top: 5px;
+  color: #47627c;
+  font-size: 12px;
+}
+label,
+button {
+  position: relative;
+  display: block;
+  text-align: center;
+  padding: 9px;
+  color: #163963;
+  background: white;
+  border: 1px solid #bbc9d7;
+  font: 600 13px system-ui;
+  cursor: pointer;
+}
+input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+  cursor: pointer;
+}
+label:focus-within,
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid #1057b0;
+  outline-offset: 2px;
+}
+div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0;
+}
+button {
+  flex: 1 0 auto;
+}
+button:first-child {
+  background: #153967;
+  border-color: #153967;
+  color: white;
+}
+button:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+p[role] {
+  font-size: 13px;
+  color: #425e79;
+}
+a {
+  color: #175999;
+  text-underline-offset: 3px;
+}

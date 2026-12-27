@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<style>
+  body { font: 14px/1.48 system-ui; color: #172941; margin: 10px 16px }
+  input { display: block; margin: 14px 0; width: 100% }
+  button { padding: 9px 12px; margin: 2px 8px 0 0; font: inherit; background: #17355c; color: white; border: 1px solid #17355c; cursor: pointer }
+  button+button { background: white; color: #17355c }
+  button:disabled { opacity: .55; cursor: default }
+  #status { color: #485768 }
+</style>
+<label>Choose one PNG from <b>upload/</b>.
+  <input type="file" accept="image/png">
+</label>
+<p>Insert at the cursor or on the current slide. To refresh, select one linked image first.</p>
+<button disabled data-mode="insert">Insert a copy</button>
+<button disabled data-mode="refresh">Refresh selected</button>
+<p id="status" role="status">Only the selected picture goes to Google.</p>
+<script>
+const input = document.querySelector('input')
+const statusLine = document.querySelector('#status')
+const buttons = document.querySelectorAll('button')
+function ready(message, enabled) {
+  statusLine.textContent = message
+  input.disabled = false
+  for (const button of buttons) button.disabled = !enabled
+}
+input.onchange = () => {
+  const file = input.files[0]
+  const ok = file && /^diagram-[0-9a-f]{12}-(plan|isometric)\.png$/.test(file.name) &&
+             file.size > 0 && file.size <= 4875000
+  ready(ok ? 'Check the labels before sharing with document readers.' : 'Choose an exported PNG under 4.8 MB.', ok)
+}
+for (const button of buttons) button.onclick = () => {
+  const file = input.files[0]
+  ready('Sending the selected image…', false)
+  input.disabled = true
+  const reader = new FileReader()
+  reader.onerror = () => ready('Cannot open this image. Choose another file.', false)
+  reader.onload = () => google.script.run
+    .withSuccessHandler(message => ready(message, false))
+    .withFailureHandler(error => ready(error.message, false))
+    .applyDiagram(file.name, reader.result.split(',')[1], button.dataset.mode)
+  reader.readAsDataURL(file)
+}
+</script>
+</html>

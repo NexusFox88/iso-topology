@@ -20,6 +20,8 @@ These integrations are previews built from this checkout. Use an artifact for yo
 | Inspect a diagram in PyCharm | [JetBrains plugin](jetbrains/) | Preview, jump to an issue or export SVG on Apple Silicon. |
 | Edit in a split view | [VS Code desktop](vscode/) | Apply to the text buffer. Save and undo in VS Code. |
 | Publish a private project as a picture | [WordPress block](wordpress/) | Preview locally. Upload only the PNG and optionally link a public copy. |
+| Share images on a private page | [Confluence Cloud and Notion](attachments/) | Export two PNGs and verify the previous attachments before replacing them. |
+| Refresh one picture | [Google Docs and Slides](attachments/google/) · [PowerPoint and Miro](attachments/panes/) | Development previews with simulated host tests. |
 | Take diagrams into a notebook | [Joplin and Logseq](notes/) | Create offline attachments and check references after moving blocks. |
 | Embed a diagram in notes | [Obsidian desktop](obsidian/) | Edit an inline block or open the linked project. |
 | Embed a viewer or editor | [HTML, Node, React, Vue](sdk/) | The host owns the commit and can reject it. |
