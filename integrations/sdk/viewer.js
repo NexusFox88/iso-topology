@@ -2,6 +2,12 @@ import { nodeTargets } from './targets.js'
 import { createWorkerEngine } from './worker.js'
 
 const namespace = 'http://www.w3.org/2000/svg'
+const loadingStages = {
+  'loading-lite': 'Loading renderer…',
+  'loading-full': 'Loading advanced layout…',
+  downloaded: 'Starting renderer…',
+  ready: 'Drawing diagram…',
+}
 function icon(d) {
   return '<svg class="symbol" aria-hidden="true" viewBox="0 0 24 24"><path d="' + d + '"/></svg>'
 }
@@ -71,9 +77,7 @@ export function defineIsoDiagram(tag = 'iso-diagram') {
         btn.onclick = () => this.zoom(+btn.dataset.z)
       this.el('footer button').onclick = () => {
         if (this.busy) {
-          this.abort?.abort()
-          this.engine?.dispose()
-          this.engine = null
+          this.stopLoading()
           this.idle('Loading cancelled.')
         } else {
           this.started = true
@@ -162,10 +166,13 @@ export function defineIsoDiagram(tag = 'iso-diagram') {
     }
     disconnectedCallback() {
       this.mounted = false
+      this.stopLoading()
+      this.release()
+    }
+    stopLoading() {
       this.abort?.abort()
       this.engine?.dispose()
       this.engine = null
-      this.release()
     }
     release() {
       if (this.picture) URL.revokeObjectURL(this.picture)
@@ -329,6 +336,10 @@ export function defineIsoDiagram(tag = 'iso-diagram') {
       this.el('footer button').hidden = false
       this.el('header').hidden = true
     }
+    failed(message) {
+      this.idle(message)
+      this.dispatchEvent(new CustomEvent('diagramerror', { detail: { message } }))
+    }
     async update(reset = false) {
       this.abort?.abort()
       const signal = (this.abort = new AbortController()).signal
@@ -350,16 +361,33 @@ export function defineIsoDiagram(tag = 'iso-diagram') {
         return
       }
       this.busy = true
-      this.el('header').hidden = false
+      this.el('header').hidden = !this.result
       this.el('footer button').hidden = false
       this.el('footer button').textContent = 'Cancel'
-      this.el('[role=status]').textContent = 'Preparing diagram…'
+      const status = this.el('[role=status]')
+      status.textContent = 'Drawing diagram…'
+      // The worker's startup clock only starts after the project is read.
+      // Bound the whole first preview, including a stalled response body.
+      let deadline
+      if (!this.result) {
+        deadline = setTimeout(() => {
+          if (signal.aborted) return
+          this.stopLoading()
+          this.failed('Interactive view timed out.')
+        }, 8000)
+        signal.addEventListener('abort', () => clearTimeout(deadline), { once: true })
+      }
       try {
         const url = new URL(this.getAttribute('assets') || './', document.baseURI)
         if (url.origin !== location.origin) throw Error('Serve the renderer from this site.')
         if (!this.engine || this.assetBase !== url.href) {
           this.engine?.dispose()
-          this.engine = createWorkerEngine({ assets: url.href })
+          this.engine = createWorkerEngine({
+            assets: url.href,
+            onStage: (stage) => {
+              if (this.busy && loadingStages[stage]) status.textContent = loadingStages[stage]
+            },
+          })
           this.assetBase = url.href
         }
         if (!this.input) {
@@ -368,10 +396,13 @@ export function defineIsoDiagram(tag = 'iso-diagram') {
             if (!this.hasAttribute('src')) throw Error('Choose a diagram.')
             const src = new URL(this.getAttribute('src'), document.baseURI)
             if (src.origin !== location.origin) throw Error('Use a local project URL.')
+            status.textContent = 'Opening project…'
             const response = await fetch(src, { signal, mode: 'same-origin', redirect: 'error' })
-            if (!response.ok) throw Error('Cannot open project (' + response.status + ').')
-            if (Number(response.headers.get('content-length')) > 2097152)
+            if (!response.ok || Number(response.headers.get('content-length')) > 2097152) {
+              response.body?.cancel().catch(() => {})
+              if (!response.ok) throw Error('Cannot open project (' + response.status + ').')
               throw Error('Use the CLI for files above 2 MiB.')
+            }
             const reader = response.body.getReader()
             const decoder = new TextDecoder('utf-8', { fatal: true })
             let size = 0
@@ -403,8 +434,9 @@ export function defineIsoDiagram(tag = 'iso-diagram') {
         }
       } catch (error) {
         if (signal.aborted) return
-        this.idle(error.message)
-        this.dispatchEvent(new CustomEvent('diagramerror', { detail: { message: error.message } }))
+        this.failed(error.message)
+      } finally {
+        clearTimeout(deadline)
       }
     }
   }

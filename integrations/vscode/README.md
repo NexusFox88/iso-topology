@@ -10,7 +10,11 @@ To keep the raw project file in view, choose **Open Preview to the Side** from t
 
 Switch between **Plan** and **Isometric**. Edit the source and inspect the result before saving. The preview reads unsaved text, leaves the project untouched and cancels stale requests. Use **Export** to save the current view as SVG or PNG. In a project preview, **Edit diagram** opens the visual editor in the same group. Save any changes in the separate YAML or JSON source tab first.
 
-This preview includes the native renderer for the selected platform. It does not download a CLI or contact a server. It accepts version 1 projects containing YAML or JSON, up to 2 MiB and 40 nodes. Keep linked assets and larger projects in the local CLI. Preview is disabled in untrusted workspaces.
+This preview includes the native renderer for the selected platform. It does not download a CLI or contact a server. It accepts version 1 projects containing YAML or JSON, up to 2 MiB and 40 nodes. Keep linked assets and larger projects in the local CLI.
+
+**No preview command?** Check whether the editor shows **Restricted Mode**. The extension stays disabled when the editor reports an untrusted workspace. To try it without trusting an unfamiliar repository, open a copy of the Office sample in a separate local folder you control.
+
+In Cursor, search Settings for `@id:security.workspace.trust.enabled`. If it is off, opening a folder may skip the trust prompt. The extension relies on the editor for this decision.
 
 For a saved project, click **Edit YAML** or **Edit JSON** to open just the source. **Go to node** lists device names and jumps to the corresponding source. Duplicate names include the node ID. Changes appear immediately. Saving this tab updates the source inside the parent project. Keep the parent open. If the project changes elsewhere, save the draft separately and compare it before retrying.
 

@@ -29,6 +29,18 @@ class Demo(SimpleHTTPRequestHandler):
         if self.path == "/":
             data = html
             mime = "text/html"
+        elif self.path in ("/slow.json", "/large.json") and not self.server.resume.is_set():
+            # Send a partial body so even buffering clients expose the headers.
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", "2097153" if self.path == "/large.json" else "32768")
+            self.end_headers()
+            self.wfile.write(b"{" + b" " * 16383)
+            self.server.resume.wait(20)
+            return
+        elif self.path == "/slow.json":
+            data = (fixture / "office-network.isotopo.json").read_bytes()
+            mime = "application/json"
         elif self.path in ("/office-network.svg", "/office-network.isotopo.json"):
             data = (fixture / self.path[1:]).read_bytes()
             mime = "image/svg+xml" if self.path.endswith(".svg") else "application/json"
@@ -41,6 +53,42 @@ class Demo(SimpleHTTPRequestHandler):
         self.send_header("Content-Length", str(len(data)))
         self.end_headers()
         self.wfile.write(data)
+
+
+def check_stalled_project(browser, url, server):
+    page = browser.new_page(viewport={"width": 320, "height": 640})
+    server.resume.clear()
+    try:
+        page.goto(url)
+        view = page.locator("iso-diagram")
+        view.evaluate("""v=>{
+          v.errors=[]
+          v.addEventListener('diagramerror', e=>v.errors.push(e.detail.message))
+          v.setAttribute('src','./slow.json')
+        }""")
+        view.get_by_text("Explore diagram").click()
+        expect(view.get_by_role("status")).to_have_text("Opening project…")
+        view.get_by_text("Cancel").click()
+        expect(view.get_by_role("status")).to_have_text("Loading cancelled.")
+        assert not view.evaluate("v=>v.errors.length")
+        view.get_by_text("Retry").click()
+        expect(view.get_by_role("status")).to_have_text("Interactive view timed out.", timeout=11000)
+        expect(view.get_by_alt_text("Static diagram")).to_be_visible()
+        expect(page.get_by_text("Download")).to_be_visible()
+        assert view.evaluate("v=>!v.busy && v.errors.length===1 && v.abort.signal.aborted")
+        assert not page.workers
+        server.resume.set()
+        view.get_by_text("Retry").click()
+        expect(view.get_by_role("status")).to_contain_text("9 nodes", timeout=12000)
+        assert view.evaluate("v=>v.errors.length===1")
+        server.resume.clear()
+        view.evaluate("v=>v.setAttribute('src','./large.json')")
+        expect(view.get_by_role("status")).to_contain_text("2 MiB", timeout=2000)
+        expect(view.get_by_alt_text("Static diagram")).to_be_visible()
+        assert page.evaluate("document.body.scrollWidth <= innerWidth")
+    finally:
+        server.resume.set()
+        page.close()
 
 
 def run(browser, url):
@@ -97,11 +145,13 @@ def run(browser, url):
 
 if __name__ == "__main__":
     with ThreadingHTTPServer(("127.0.0.1", 0), partial(Demo, directory=assets)) as server, sync_playwright() as p:
+        server.resume = threading.Event()
         threading.Thread(target=server.serve_forever, daemon=True).start()
         for name in ("chromium", "webkit", "firefox"):
             browser = getattr(p, name).launch()
             try:
                 run(browser, f"http://127.0.0.1:{server.server_port}/")
+                check_stalled_project(browser, f"http://127.0.0.1:{server.server_port}/", server)
                 print(name, browser.version, "viewer OK", flush=True)
             finally:
                 browser.close()

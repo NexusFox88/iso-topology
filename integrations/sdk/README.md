@@ -74,7 +74,11 @@ The browser engine supports rendering and editing. The native engine additionall
 
 ## Loading and recovery
 
-Add `defer` to the HTML element to keep the static image and postpone both project and engine requests until the reader selects **Explore diagram**. Keep a download link outside the element. A failed startup returns to the static image. **Retry** starts a new worker. Native and browser clients accept an AbortSignal. Dispose of each engine when its host closes.
+Add `defer` to the HTML element to keep the static image and postpone both project and engine requests until the reader selects **Explore diagram**. Keep a download link outside the element.
+
+The viewer shows what it is loading. If the first preview takes longer than eight seconds, including the project download, it stops and restores the static image. **Cancel** also stops the request. **Retry** reads the project again. Hosts can listen for `diagramerror` to report failures. Cancelling by hand does not raise an error.
+
+Native and browser clients accept an AbortSignal. Dispose of each engine when its host closes.
 
 A request to `isotopo bridge` uses the bundled [protocol schema](protocol.schema.json). Check the process exit code and the response. A failed edit never returns a candidate. Use `expectedSource` to reject a stale draft and compare against the current host document again when saving.
 
