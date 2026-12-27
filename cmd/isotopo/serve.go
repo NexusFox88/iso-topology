@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	"crypto/sha256"
 	"encoding/json"
 	"fmt"
 	isotopo "github.com/NexusFox88/iso-topology"
@@ -16,7 +17,12 @@ import (
 	"path/filepath"
 	"strconv"
 	"strings"
+	"sync"
 )
+
+func studioFileTag(data []byte) string {
+	return fmt.Sprintf(`"%x"`, sha256.Sum256(data))
+}
 
 // serveFile starts a local preview server for one input file: GET /
 // renders the CURRENT file content into the interactive topology.html,
@@ -253,6 +259,7 @@ func studioHandler(in string) (http.Handler, error) {
 		}
 		w.Header().Set("Content-Type", "text/plain; charset=utf-8")
 		w.Header().Set("Cache-Control", "no-store")
+		w.Header().Set("ETag", studioFileTag(data))
 		w.Write(data)
 	})
 	mux.HandleFunc("POST /api/render", func(w http.ResponseWriter, r *http.Request) {
@@ -278,6 +285,31 @@ func studioHandler(in string) (http.Handler, error) {
 	// editor's current content to the original source file on disk. Guarded so
 	// a blank or unparseable document can never clobber the file (warnings are
 	// fine — only a hard load error blocks the write).
+	// Serialize saves from tabs sharing this server. Requests from older clients
+	// without an If-Match header retain the original unconditional save contract.
+	var saves sync.Mutex
+	persist := func(w http.ResponseWriter, r *http.Request, data []byte, project bool) bool {
+		saves.Lock()
+		defer saves.Unlock()
+		if expected := r.Header.Get("If-Match"); expected != "" {
+			current, err := os.ReadFile(absIn)
+			if err != nil || studioFileTag(current) != expected {
+				http.Error(w, "File changed outside Studio. Download your draft before reloading.", http.StatusPreconditionFailed)
+				return false
+			}
+		}
+		if project {
+			if err := atomicStudioWrite(absIn, data); err != nil {
+				http.Error(w, "not saved — "+err.Error(), 422)
+				return false
+			}
+		} else if err := os.WriteFile(absIn, data, 0o644); err != nil {
+			http.Error(w, err.Error(), 500)
+			return false
+		}
+		w.Header().Set("ETag", studioFileTag(data))
+		return true
+	}
 	mux.HandleFunc("POST /api/save", func(w http.ResponseWriter, r *http.Request) {
 		body, err := readStudioBody(w, r)
 		if err != nil {
@@ -301,20 +333,25 @@ func studioHandler(in string) (http.Handler, error) {
 			var e error
 			if accepted, matched := fieldSnapshot.design(lang, body, *options); matched {
 				state = accepted.State
-				e = writeStudioProject(absIn, lang, body, state)
 			} else {
-				state, e = saveStudioProject(absIn, lang, body, *options)
+				state, e = designStudioState(lang, body, *options)
+			}
+			var encoded []byte
+			if e == nil {
+				encoded, e = encodeStudioProject(lang, body, state)
 			}
 			if e != nil {
 				http.Error(w, "not saved — "+e.Error(), 422)
+				return
+			}
+			if !persist(w, r, encoded, true) {
 				return
 			}
 			w.Header().Set("Content-Type", "application/json")
 			json.NewEncoder(w).Encode(map[string]any{"ok": true, "path": absIn, "layout_state": state})
 			return
 		}
-		if err := os.WriteFile(absIn, body, 0o644); err != nil {
-			http.Error(w, err.Error(), 500)
+		if !persist(w, r, body, false) {
 			return
 		}
 		w.Header().Set("Content-Type", "application/json")
@@ -679,7 +716,12 @@ func studioHandler(in string) (http.Handler, error) {
 			http.NotFound(w, r)
 			return
 		}
-		data, options, err := readStudioSource(in)
+		raw, err := os.ReadFile(in)
+		if err != nil {
+			http.Error(w, err.Error(), 500)
+			return
+		}
+		data, options, err := decodeStudioSource(in, raw)
 		if err != nil {
 			http.Error(w, err.Error(), 500)
 			return
@@ -691,14 +733,17 @@ func studioHandler(in string) (http.Handler, error) {
 		// changes between builds and a cached copy would run old JS (the
 		// source of the "still teleports after I fixed it" reports).
 		w.Header().Set("Cache-Control", "no-store, must-revalidate")
+		var page string
 		if projectMode {
 			if res.state == nil {
 				res.state = options.Previous
 			}
-			w.Write([]byte(isotopo.DesignTopologyHTML(svg, string(data), sourceLang, absIn, *res.state)))
+			page = isotopo.DesignTopologyHTML(svg, string(data), sourceLang, absIn, *res.state)
 		} else {
-			w.Write([]byte(isotopo.TopologyHTML(svg, string(data), sourceLang, absIn)))
+			page = isotopo.TopologyHTML(svg, string(data), sourceLang, absIn)
 		}
+		// Pin the tab to the exact bytes it opened, including layout and metadata.
+		io.WriteString(w, strings.Replace(page, "<head>", `<head><meta name="isotopo-file" content=`+studioFileTag(raw)+`>`, 1))
 	})
 
 	if projectMode {

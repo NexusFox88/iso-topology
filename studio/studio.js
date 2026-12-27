@@ -28,7 +28,7 @@ function designIsCurrent(){return !DESIGN_MODE||(designValid&&srcEl.value===acce
 async function studioFetch(url,init={}){
  if(init.method!=='POST'||(!DESIGN_MODE&&!init.appearance))return fetch(url,init);
  const source=srcEl.value,state=stateKey(),revision=designRevision;
- const options={...init,body:JSON.stringify({source:init.body,previous:DESIGN_MODE?layoutState:undefined,appearance:init.appearance,reflow:!!init.reflow,purpose:init.purpose}),headers:{'Content-Type':'application/json'}};
+ const options={...init,body:JSON.stringify({source:init.body,previous:DESIGN_MODE?layoutState:undefined,appearance:init.appearance,reflow:!!init.reflow,purpose:init.purpose}),headers:{...init.headers,'Content-Type':'application/json'}};
  delete options.appearance;
  const response=await fetch(url,options),decode=response.json.bind(response);
  if(!response.ok&&!url.startsWith('/api/save')&&revision===designRevision&&srcEl.value===source&&stateKey()===state){
@@ -59,6 +59,9 @@ async function studioFetch(url,init={}){
 }
 
 const staleEl=document.getElementById('stale');
+// Only pages served with a file revision participate in conditional saves.
+const diskRevision=document.querySelector('meta[name="isotopo-file"]')?.content;
+let fileTag=diskRevision?'"'+diskRevision+'"':null, saveConflict=false;
 let dirty=false, saveState="saved", saveMessage="";
 // A divergent draft from a previous session, kept for one-click recovery. The
 // page DEFAULTS to the disk version (ORIGINAL) — the draft is not auto-applied,
@@ -112,6 +115,7 @@ const I18N={
     exp_svg:"SVG image", t_exp_svg:"download exactly what the canvas shows (last good render if the source is broken)",
     exp_png:"PNG image · 2×", t_exp_png:"download the current render as PNG (2x)",
     exp_yaml:"Source file", t_exp_yaml:"download the current source file",
+    file_conflict:"The file changed elsewhere. Auto-save paused. Download your draft before reloading.", keep_draft:"Download draft",
     overwrite:"Save now", retry_save:"Retry save", file_sync_note:"Changes auto-save to this file. Save now forces an immediate write.", node_pages:"Open node pages ↗", t_original_svg:"Open the server SVG; use SVG download above for the current canvas.", t_overwrite:"write the current source to the bound file now",
     t_zoom_in:"zoom in (⌘+)", t_zoom_out:"zoom out (⌘−)", t_zoom_fit:"fit to window (⌘0)", t_zoom_reset:"reset to 100%",
     t_splitter:"drag to resize the editor",
@@ -157,6 +161,7 @@ const I18N={
     exp_svg:"SVG image", t_exp_svg:"下载画布当前所见(源码出错时为上次成功的渲染)",
     exp_png:"PNG image · 2×", t_exp_png:"以 PNG 下载当前渲染(2 倍)",
     exp_yaml:"源码文件", t_exp_yaml:"下载当前格式的源码",
+    file_conflict:"文件已在其他地方修改，自动保存已暂停。请先下载草稿，再刷新页面。", keep_draft:"下载草稿",
     overwrite:"立即保存", retry_save:"重试保存", file_sync_note:"修改会自动保存到此文件；立即保存可手动触发写入。", node_pages:"打开独立节点浏览页 ↗", t_original_svg:"打开服务器提供的 SVG；下载当前画布请用上方 SVG 导出。", t_overwrite:"立即将当前源码写入绑定文件",
     t_zoom_in:"放大 (⌘+)", t_zoom_out:"缩小 (⌘−)", t_zoom_fit:"适应窗口 (⌘0)", t_zoom_reset:"重置为 100%",
     t_splitter:"拖动以调整编辑器宽度",
@@ -2589,6 +2594,15 @@ function setStatus(cls,text,title){liveEl.className=cls;liveEl.textContent=text;
 function markRendered(){setStatus('ok',L('rendered')+' '+nowTime(),L('t_insync'));document.dispatchEvent(new Event('studio-rendered'));}
 function updateSavePolicy(){
   const el=document.querySelector(".save-policy");
+  document.getElementById('save-conflict').hidden=!saveConflict||!!copySession;
+  if(saveConflict&&!copySession){
+    el.textContent=L('save_error');
+    el.dataset.state='error';
+    el.title=L('file_conflict');
+    document.getElementById('save-retry').hidden=true;
+    document.getElementById('overwrite').disabled=true;
+    return;
+  }
   if(!el) return;
   if(copySession){
     const same=JSON.stringify(snapshot())===copySession.saved;
@@ -2727,8 +2741,26 @@ srcEl.addEventListener('input',()=>{
    does both — push when the editor diverges from disk, else pull when disk
    diverges from the editor. `lastSynced` is the content we believe is on disk;
    comparing against it makes our own saves not read as external changes. */
+async function saveToDisk(source){
+  const headers=fileTag?{'If-Match':fileTag}:{};
+  const response=await studioFetch('/api/save?format='+encodeURIComponent(LANG),{method:'POST',headers,body:source});
+  if(response.ok) fileTag=response.headers.get('ETag')||fileTag;
+  if(response.status===412){
+    saveConflict=true;
+    persistDraft();
+    document.getElementById('file-menu').open=false;
+  }
+  return response;
+}
+document.getElementById('keep-draft').onclick=async()=>{
+  if(selectionSession&&!await selectionSession.flush()){showWorkspacePane('properties');return;}
+  if(!DESIGN_MODE)return downloadCopy();
+  const draft={version:1,format:LANG,source:srcEl.value,layout_state:layoutState};
+  downloadBlob(new Blob([JSON.stringify(draft,null,2)],{type:'application/json'}),FILENAME.replace(/\.isotopo\.json$/i,'.draft.isotopo.json'));
+};
 let lastSynced=ORIGINAL, lastTypeTime=0, syncing=false;
 async function syncTick(){
+  if(saveConflict)return;
   if(copySession||document.querySelector("#revision-review[open],#bundle-preview[open],#motion-editor[open]") || syncing || !serverOK || !location.protocol.startsWith('http') || selectionSession?.pending()) return;
   const cur=srcEl.value,curLayout=stateKey(),revision=designRevision;
   syncing=true;
@@ -2737,7 +2769,7 @@ async function syncTick(){
       // local edits → write to disk, but wait out an in-flight burst of typing
       if(Date.now()-lastTypeTime < 600 || !designIsCurrent()) return;
       if(saveState!=='error'){saveState='saving'; updateSavePolicy();}
-      const r=await studioFetch('/api/save?format='+encodeURIComponent(LANG),{method:'POST',body:cur});
+      const r=await saveToDisk(cur);
       if(r.ok){
         lastSynced=cur; ORIGINAL=cur;
         if(DESIGN_MODE){const data=await r.json();lastSyncedLayout=savedLayout=JSON.stringify(data.layout_state);}
@@ -2754,6 +2786,7 @@ async function syncTick(){
     const raw=await r.text(),project=DESIGN_MODE?JSON.parse(raw):null;
     const disk=DESIGN_MODE?project.source:raw,diskLayout=DESIGN_MODE?JSON.stringify(project.layout_state):curLayout;
     if(copySession||document.querySelector("#revision-review[open],#bundle-preview[open],#motion-editor[open]")||srcEl.value!==cur||stateKey()!==curLayout||designRevision!==revision) return; // Includes undo/redo back to the same source/state while this read was in flight.
+    fileTag=r.headers.get('ETag')||fileTag;
     if(disk!==lastSynced||(DESIGN_MODE&&diskLayout!==lastSyncedLayout)){
       if(DESIGN_MODE){layoutState=project.layout_state;savedLayout=lastSyncedLayout=diskLayout;undoStack=[];redoStack=[];refreshHistoryControls();}
       lastSynced=disk; ORIGINAL=disk; srcEl.value=disk; setDirty(false);
@@ -3015,6 +3048,7 @@ async function downloadCopy(){
 // baseline (so the dirty flag clears and "revert" reverts to it) and the local
 // draft is dropped. The server parse-guards, so a broken doc never clobbers.
 async function overwriteFile(){
+  if(saveConflict)return;
   if(copySession||document.querySelector("#revision-review[open],#bundle-preview[open],#motion-editor[open]"))return;
   if(selectionSession&&!await selectionSession.flush())return;
   if(!serverOK){ setStatus('err',L('offline'),L('t_offline_write')); return; }
@@ -3025,7 +3059,7 @@ async function overwriteFile(){
   const btn=document.getElementById('overwrite'); const prev=btn?btn.textContent:'';
   if(btn){ btn.disabled=true; btn.textContent=L('saving'); }
   try{
-    const r=await studioFetch('/api/save?format='+encodeURIComponent(LANG),{method:'POST',body:cur});
+    const r=await saveToDisk(cur);
     if(!r.ok){ saveState='error'; saveMessage=(await r.text()).trim(); updateSavePolicy(); setStatus('err',L('not_saved'),saveMessage); return; }
     lastSynced=cur; ORIGINAL=cur;
     if(DESIGN_MODE){const data=await r.json();lastSyncedLayout=savedLayout=JSON.stringify(data.layout_state);}
@@ -3033,7 +3067,7 @@ async function overwriteFile(){
     if(!dirty){try{localStorage.removeItem(DRAFTKEY);}catch(_){}}
     // Persistence is reported by the file indicator, independently of rendering.
   }catch(e){ saveState='error'; saveMessage=String(e); updateSavePolicy(); setStatus('err',L('save_failed'),String(e)); }
-  finally{ syncing=false; if(btn){ btn.disabled=false; btn.textContent=prev||L('overwrite'); } }
+  finally{ syncing=false; if(btn){ btn.disabled=saveConflict; btn.textContent=prev||L('overwrite'); } }
 }
 /* ── #src= permalink decode (kept so older shared links still load) ─ */
 async function pipeThrough(stream,bytes){

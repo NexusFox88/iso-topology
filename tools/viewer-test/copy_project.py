@@ -118,6 +118,31 @@ def run(browser, cli, case, asset):
             expect(page.locator('.save-policy')).to_contain_text('autosave off')
             assert json.loads((Path(tmp)/'snapshot.isotopo.json').read_bytes()) == saved
             assert not writes and not errors, (writes,errors)
+            if case == 'locked':
+                # An edit in the IDE lands after Studio has unsaved fields.
+                # Both versions must survive, including the pinned node.
+                page.reload()
+                page.wait_for_function("serverOK && !syncing && designIsCurrent()")
+                draft = '# Local changes\n' + external['source']
+                page.evaluate("""text => {
+                  srcEl.value = text
+                  srcEl.dispatchEvent(new Event('input'))
+                }""", draft)
+                project.write_bytes(data)
+                expect(page.locator('#save-conflict')).to_be_visible()
+                expect(page.locator('#save-retry')).to_be_hidden()
+                shot('conflict')
+                with page.expect_download() as download:
+                    page.click('#keep-draft')
+                recovered = json.loads(download.value.path().read_bytes())
+                assert recovered['source'] == draft
+                assert recovered['layout_state']['positions']['user']['locked']
+                page.wait_for_timeout(1200)
+                assert len(writes) == 1 and not errors, (writes, errors)
+                assert project.read_bytes() == data
+                page.reload()
+                page.wait_for_function("serverOK && !syncing && designIsCurrent()")
+                assert page.input_value('#src') == original['source']
             page.close()
         finally:
             server.terminate()

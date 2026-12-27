@@ -68,8 +68,15 @@ func studioProjectRequests(next http.Handler, format string) http.Handler {
 
 func readStudioSource(path string) ([]byte, *iso.DesignOptions, error) {
 	data, err := os.ReadFile(path)
-	if err != nil || !isStudioProject(path) {
-		return data, nil, err
+	if err != nil {
+		return nil, nil, err
+	}
+	return decodeStudioSource(path, data)
+}
+
+func decodeStudioSource(path string, data []byte) ([]byte, *iso.DesignOptions, error) {
+	if !isStudioProject(path) {
+		return data, nil, nil
 	}
 	p, err := iso.ParseDesignProject(data)
 	if err != nil {
@@ -78,9 +85,9 @@ func readStudioSource(path string) ([]byte, *iso.DesignOptions, error) {
 	return []byte(p.Source), &iso.DesignOptions{Previous: &p.State}, nil
 }
 
-// A source/state pair is one atomic file. A rejected preview or save never
-// overwrites the previous project, and a crash cannot leave half a JSON file.
-func saveStudioProject(path, format string, source []byte, options iso.DesignOptions) (iso.LayoutState, error) {
+// Build the exact bytes before checking the on-disk revision. Layout may take
+// longer than an external editor needs to save another version.
+func designStudioState(format string, source []byte, options iso.DesignOptions) (iso.LayoutState, error) {
 	doc, err := loadDocument(format, source)
 	if err != nil {
 		return iso.LayoutState{}, err
@@ -89,25 +96,17 @@ func saveStudioProject(path, format string, source []byte, options iso.DesignOpt
 	if err != nil {
 		return iso.LayoutState{}, err
 	}
-	if err := writeStudioProject(path, format, source, design.State); err != nil {
-		return iso.LayoutState{}, err
-	}
 	return design.State, nil
 }
 
-// Persist only a freshly validated design or the exact accepted source/state
-// retained by Studio. Unknown or stale revisions must use saveStudioProject.
-func writeStudioProject(path, format string, source []byte, state iso.LayoutState) error {
+func encodeStudioProject(format string, source []byte, state iso.LayoutState) ([]byte, error) {
 	source, err := editing.PortableServiceSource(format, source)
 	if err != nil {
-		return err
+		return nil, err
 	}
-	data, err := json.MarshalIndent(iso.DesignProject{Version: 1, Format: format, Source: string(source), State: state}, "", "  ")
-	if err != nil {
-		return err
-	}
-	return atomicStudioWrite(path, data)
+	return json.MarshalIndent(iso.DesignProject{Version: 1, Format: format, Source: string(source), State: state}, "", "  ")
 }
+
 func atomicStudioWrite(path string, data []byte) error {
 	info, err := os.Stat(path)
 	if err != nil {
