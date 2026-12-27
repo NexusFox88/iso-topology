@@ -14,7 +14,12 @@ project = "Network/office-network.isotopo.json"
 digest = hashlib.sha256(files[project].encode()).hexdigest()
 preview = f"Network/iso-views-{digest}.json"
 views = json.loads(files[preview])
-content = (office / "Cable schedule.md").read_text().split("```isotopo\n")[1].split("```")[0]
+# The same note stays in place during a cable move. Both the prose and
+# the screen reader label must stay accurate for either access switch.
+schedule = (office / "Cable schedule.md").read_text()
+assert "Build 02" in schedule and "C17" in schedule
+assert all(label not in schedule for label in ("Access A", "Access B", "A08", "B08"))
+content = schedule.split("```isotopo\n")[1].split("```")[0]
 assert (reader / "main.js").stat().st_size < 65536
 assert not json.loads((reader / "manifest.json").read_text())["isDesktopOnly"]
 

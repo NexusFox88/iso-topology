@@ -39,8 +39,8 @@ def note(name, intro, options):
 
 note(
     "Cable schedule",
-    "Follow the orange cable from Access B to Build 02. See [[Rack view]] for the same connection in context.",
-    {"projection": "top", "alt": "Patch C17 · Access B to Build 02"},
+    "Which switch feeds Build 02? Follow the orange C17 cable, then open [[Rack view]].",
+    {"projection": "top", "alt": "Cable C17 to Build 02 in the office network"},
 )
 note(
     "Rack view",
