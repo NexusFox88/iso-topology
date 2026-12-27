@@ -45,6 +45,9 @@ p{font-size:13px;margin:10px 0 0;overflow-wrap:anywhere}
  nav{padding:6px 10px;gap:3px}output{margin:0 5px}button{padding:5px 7px}
 }
 @container(max-width:490px){strong{width:100%}main.idle form{width:100%}main.idle aside{gap:8px}.ports{grid-template-columns:1fr}main:not(.idle) iso-diagram,main.idle iso-diagram{--iso-height:clamp(205px,66cqw,300px)}}
+@container(max-width:780px) {
+ main.idle iso-diagram[data-projection="top"]{--iso-height:var(--iso-plan-height,min(64vh,96cqw))}
+}
 </style>
 <nav aria-label="Edit diagram"><strong></strong><output aria-live="polite"></output>
 <button data-action="undo">Undo</button><button data-action="redo">Redo</button>
@@ -338,6 +341,7 @@ export function defineIsoEditor(tag = 'iso-editor') {
       if (this.session !== session || session.snapshot().revision !== s.revision) return
       this.result = result
       this.view = view
+      this.viewer.dataset.projection = view
       const choice = this.field('item'),
         last = choice.value
       const group = (label, items) => {

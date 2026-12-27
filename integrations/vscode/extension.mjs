@@ -1,3 +1,4 @@
+import { previewHTML } from './preview.mjs'
 import { registerVisualEditor } from './visual.mjs'
 import * as vscode from 'vscode'
 import { randomBytes } from 'node:crypto'
@@ -8,99 +9,6 @@ import { compareHead } from './head.mjs'
 import { Sources } from './source-files.mjs'
 import { nodeLocations, problemRanges } from './source.mjs'
 const allowed = () => vscode.workspace.isTrusted
-function html(nonce) {
-  return `<!doctype html><html lang="en"><head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'nonce-${nonce}'; script-src 'nonce-${nonce}';">
-<style nonce="${nonce}">
-body{margin:0;padding:0;color:var(--vscode-foreground);background:var(--vscode-editor-background);font:var(--vscode-font-size) var(--vscode-font-family);display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;height:100vh}
-header,footer{padding:8px 12px;display:flex;align-items:center;flex-wrap:wrap;gap:6px;border-bottom:1px solid var(--vscode-panel-border)}
-footer{border:0;border-top:1px solid var(--vscode-panel-border);font-size:12px;color:var(--vscode-descriptionForeground)}
-button{font:inherit;padding:5px 9px;border:0;color:inherit;background:transparent;cursor:pointer;border-radius:0}
-button:hover{background:var(--vscode-toolbar-hoverBackground)}
-button[aria-pressed=true]{background:var(--vscode-toolbar-activeBackground,#879cbf26);font-weight:600;outline:1px solid var(--vscode-contrastActiveBorder,transparent)}
-button:focus-visible{outline:1px solid var(--vscode-focusBorder)}button:disabled{opacity:.5}
-select{background:var(--vscode-dropdown-background);color:var(--vscode-dropdown-foreground);border:1px solid var(--vscode-dropdown-border,transparent);font:inherit;padding:4px;max-width:155px}
-footer span{margin-right:auto}#head{margin-left:auto}.exports{display:flex;flex-wrap:nowrap;gap:2px}button{min-height:30px}button:disabled{cursor:default}main{display:flex;overflow:auto;min-height:0;padding:10px}img{margin:auto;max-height:100%;max-width:100%;object-fit:contain}
-aside{padding:10px 14px;overflow:auto;max-height:25vh;border-top:1px solid var(--vscode-panel-border);white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.6 var(--vscode-editor-font-family)}aside[data-state="pass"]{color:var(--vscode-testing-iconPassed)}aside[data-state="violation"]{color:var(--vscode-editorWarning-foreground)}#message{padding:16px;line-height:1.6;overflow-wrap:anywhere;margin:auto}
-</style></head><body>
-<header><button id="iso" aria-pressed="true" title="Show depth and layers">Isometric</button><button id="top" aria-pressed="false" title="Trace connections from above">Plan</button><button id="fit" disabled>Actual size</button>
-<select aria-label="Locate node in source" id="locate" hidden></select>
-<button id="head" hidden title="Compare with the last Git commit">Review changes</button></header>
-<main><p id="message">Opening local project…</p><img hidden alt="Architecture diagram"></main>
-<aside aria-live="polite" hidden></aside>
-<footer><span aria-live="polite">Waiting for local renderer</span><button id="source" hidden>Source</button><button id="studio" disabled>Open Studio ↗</button>
-<div class="exports" role="group" aria-label="Export current view"><button id="save" disabled>Export SVG</button><button id="png" disabled>Export PNG</button></div></footer>
-<script nonce="${nonce}">
-const api=acquireVsCodeApi(), $=s=>document.querySelector(s)
-const post=action=>api.postMessage({action})
-for(const id of ['iso','top','source','save','head','studio']) $('#'+id).onclick=()=>post(id)
-const locate=$('#locate')
-locate.onchange=()=>api.postMessage({action:'locate',id:locate.value})
-const img=$('img')
-let fit=true,revision
-$('#png').onclick=async()=>{
- const captured=revision
- try{
-  await img.decode()
-  if(captured!==revision)return
-  const canvas=document.createElement('canvas')
-  const scale=Math.min(2,4096/Math.max(img.naturalWidth,img.naturalHeight))
-  canvas.width=Math.ceil(img.naturalWidth*scale)
-  canvas.height=Math.ceil(img.naturalHeight*scale)
-  canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height)
-  api.postMessage({action:'png',revision,image:canvas.toDataURL('image/png').slice(22)})
- }catch{api.postMessage({action:'png',revision})}
-}
-$('#fit').onclick=()=>{
- fit=!fit;img.style.maxWidth=img.style.maxHeight=fit?'100%':'none'
- img.style.flexShrink=fit?'1':'0'
- $('#fit').textContent=fit?'Actual size':'Fit'
-}
-window.addEventListener('message',({data})=>{
- if(data.selection!==undefined){locate.value=data.selection;return}
- const info=$('aside')
- if(data.review!==undefined){
-   if(data.revision!==revision)return
-   info.hidden=!data.review
-   info.textContent=data.review
-   info.dataset.state=data.verdict||''
-   $('#head').textContent=data.review?'Close review':'Review changes'
-   return
- }
- revision=data.revision
- info.hidden=true
- $('#head').textContent='Review changes'
- $('#head').hidden=!data.project
- $('#png').disabled=$('#head').disabled=$('#studio').disabled=!data.image
- $('footer span').textContent=data.status
- if(data.sourceLabel){$('#source').textContent=data.sourceLabel;$('#source').hidden=false}
- if(data.nodes){
-   const old=locate.value
-   locate.replaceChildren(new Option('Go to node…',''))
-   const names=data.nodes.map(id=>data.labels?.[id]||id)
-   data.nodes.forEach((id,i)=>{
-     const label=names[i]
-     const item=new Option(names.indexOf(label)===names.lastIndexOf(label)?label:label+' · '+id,id)
-     item.title=id
-     locate.append(item)
-   })
-   if(data.nodes.includes(old))locate.value=old
-   locate.hidden=!data.nodes.length
- }
- $('#iso').setAttribute('aria-pressed',data.projection==='iso')
- $('#top').setAttribute('aria-pressed',data.projection==='top')
- $('#save').disabled=$('#fit').disabled=!data.image
- if(data.busy)return
- img.hidden=!data.image
- $('#message').hidden=!!data.image
- $('#message').textContent=data.error||''
- if(data.image){img.src='data:image/svg+xml;base64,'+data.image;img.alt=data.alt}
- else img.removeAttribute('src')
-})
-post('ready')
-</script></body></html>`
-}
-
 export function activate(context) {
   const { window, workspace, commands, ViewColumn, Uri } = vscode
   const sessions = new Map()
@@ -190,7 +98,7 @@ export function activate(context) {
     const column = window.activeTextEditor.viewColumn
     const panel = window.createWebviewPanel(
       'isoTopology.preview',
-      name,
+      'Preview · ' + name,
       { viewColumn: ViewColumn.Beside, preserveFocus: true },
       { enableScripts: true, localResourceRoots: [] },
     )
@@ -317,9 +225,8 @@ export function activate(context) {
             alt: name + ' · ' + s.projection,
             status:
               view.nodes.length +
-              ' nodes  ·  ' +
-              (editor.isDirty ? 'Unsaved' : 'Saved') +
-              '  ·  Local',
+              (view.nodes.length === 1 ? ' node  ·  ' : ' nodes  ·  ') +
+              (editor.isDirty ? 'Unsaved' : 'Saved'),
           })
         } catch (error) {
           if (!here()) return
@@ -335,6 +242,17 @@ export function activate(context) {
     const hooks = [
       panel.webview.onDidReceiveMessage(({ action, id, revision, image }) => {
         if (!allowed()) return
+        if (action === 'edit' && format === 'project' && s.result && request === revision) {
+          try {
+            if (sources.current(document).editor !== document)
+              throw Error('Save the source tab first so the diagram includes your edits.')
+            commands
+              .executeCommand('isoTopology.openDiagram', document.uri, s.projection, panel.viewColumn)
+              .then(undefined, (e) => window.showErrorMessage(e.message))
+          } catch (error) {
+            window.showWarningMessage(error.message)
+          }
+        }
         if (action === 'head') review()
         if (action === 'studio') studio(s).catch((e) => window.showErrorMessage(e.message))
         if (action === 'png' && request === revision && s.result) {
@@ -388,7 +306,7 @@ export function activate(context) {
       clearProblems()
       commands.executeCommand('setContext', 'isoTopology.previewAvailable', !!sessions.size)
     })
-    panel.webview.html = html(randomBytes(20).toString('hex'))
+    panel.webview.html = previewHTML(randomBytes(20).toString('hex'))
   }
   context.subscriptions.push(
     diagnostic,

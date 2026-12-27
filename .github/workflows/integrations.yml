@@ -98,6 +98,7 @@ jobs:
           python integrations/test/browser.py
           python integrations/test/viewer.py
           python integrations/test/editor.py
+          python integrations/test/vscode_preview.py
           python integrations/test/diff.py
           python integrations/test/limits.py
       - name: Open the unpacked Chrome extension offline

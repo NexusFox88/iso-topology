@@ -63,7 +63,7 @@ async function load(data) {
       documentId: 'Project',
       version: String(version),
       discard: true,
-      projection: editor.view,
+      projection: data.initialView ?? editor.view,
     })
     if (data.version !== version) return
     editor.hidden = false
