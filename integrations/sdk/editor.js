@@ -296,7 +296,7 @@ export function defineIsoEditor(tag = 'iso-editor') {
       if (s.document.readOnly) return 'Read only. Select a device or line to inspect it.'
       if (this.pending)
         return this.applyToBuffer
-          ? 'Use VS Code to save or undo this edit.'
+          ? 'After applying, save or undo in your editor.'
           : this.hasCommit
             ? 'Preview first. Save writes to the project.'
             : 'Local preview only. Saving is unavailable.'

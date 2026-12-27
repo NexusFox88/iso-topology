@@ -172,7 +172,7 @@ export function registerVisualEditor(context, binary) {
                   changing = true
                   try {
                     if (!(await workspace.applyEdit(edit)))
-                      throw Error('VS Code rejected the edit.')
+                      throw Error('Your editor declined the change. Check that the file is writable.')
                     if (doc.getText() !== draft.source)
                       throw Error('The text changed again. Check the buffer.')
                   } finally {
