@@ -11,7 +11,7 @@ const attrs = (s) =>
   Object.fromEntries([...s.matchAll(/([\w-]+)="([^"]*)"/g)].map(([, k, v]) => [k, v]))
 const color = (s, fallback) => (/^#[a-f0-9]{6}$/i.test(s) ? s : fallback)
 
-// draw.io measures text with the host font. Allow for wider glyphs than
+// Both editors measure text with host fonts. Allow for wider glyphs than
 // the embedded SVG face, while preserving the source's size hierarchy.
 function lettering(tag, fallback, limit = Infinity) {
   const authored = Number(tag['font-size'])
@@ -20,6 +20,14 @@ function lettering(tag, fallback, limit = Infinity) {
     fontSize: Math.max(1, Math.floor(Math.min(size, limit))),
     bold: Number(tag['font-weight']) >= 600,
   }
+}
+
+function lineWidth(lines, latinWidth) {
+  return lines.reduce((max, line) => {
+    let width = 0
+    for (const char of line) width += char.codePointAt(0) > 255 ? 1 : latinWidth
+    return Math.max(max, width)
+  }, 1)
 }
 
 export function extract(view) {
@@ -58,11 +66,7 @@ export function extract(view) {
       stroke: color(rect.stroke, '#28405B'),
     }
     const lines = shape.label.split('\n')
-    const units = lines.reduce((max, line) => {
-      let width = 0
-      for (const char of line) width += char.codePointAt(0) > 255 ? 1 : 0.6
-      return Math.max(max, width)
-    }, 1)
+    const units = lineWidth(lines, 0.6)
     shape.text = lettering(tag, 24, Math.min((0.9 * shape.w) / units, (0.75 * shape.h) / lines.length))
     if (!rect.width) warnings.push('Bounding box substitution for ' + n.id)
     shapes.set(n.id, shape)
@@ -139,6 +143,20 @@ export function drawio({ nodes, links }, sourceHash) {
   // data survives and does not add a visible object to the canvas.
   return `<mxfile compressed="false"><diagram name="Wiring plan" id="top"><mxGraphModel page="0" isoSource="project.isotopo.json" isoSha256="${sourceHash}"><root><object id="0" label="" isoSource="project.isotopo.json" isoSha256="${sourceHash}"><mxCell/></object><mxCell id="1" parent="0"/>${cells.join('')}</root></mxGraphModel></diagram></mxfile>`
 }
+// Excalidraw masks an arrow behind its text with the white page color.
+// A light caption from a dark badge would disappear on that surface.
+function arrowInk(edge) {
+  for (const hex of [edge.text?.ink, edge.text?.background, edge.stroke]) {
+    if (!hex) continue
+    const [r, g, b] = hex.slice(1).match(/../g).map((pair) => {
+      const x = parseInt(pair, 16) / 255
+      return x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4
+    })
+    if (0.2126 * r + 0.7152 * g + 0.0722 * b <= 1.05 / 4.5 - 0.05) return hex
+  }
+  return '#152B42'
+}
+
 export function excalidraw({ nodes, links }, sourceHash) {
   const elements = []
   function base(type, id, x, y, width, height, strokeColor, extra = {}) {
@@ -175,13 +193,8 @@ export function excalidraw({ nodes, links }, sourceHash) {
   }
   function label(obj, value, ink, size) {
     const lines = value.split('\n')
-    const width = Math.max(
-        1,
-        ...lines.map((line) =>
-          [...line].reduce((w, c) => w + (c.codePointAt(0) > 255 ? 1 : 0.7) * size, 0),
-        ),
-      ),
-      height = size * 1.25 * lines.length
+    const width = lineWidth(lines, 0.6) * size
+    const height = size * 1.25 * lines.length
     elements.push(
       base(
         'text',
@@ -215,7 +228,7 @@ export function excalidraw({ nodes, links }, sourceHash) {
     })
     boxes.set(n.key, box)
     elements.push(box)
-    label(box, n.label, n.ink, 24)
+    label(box, n.label, n.ink, n.text.fontSize)
   }
   for (const e of links) {
     const [x, y] = e.points[0]
@@ -236,7 +249,7 @@ export function excalidraw({ nodes, links }, sourceHash) {
     elements.push(link)
     for (const n of [e.from, e.to])
       boxes.get(n.key).boundElements.push({ type: 'arrow', id: e.key })
-    if (e.label) label(link, e.label, e.stroke, 21)
+    if (e.label) label(link, e.label, arrowInk(e), e.text?.fontSize ?? 21)
   }
   return {
     type: 'excalidraw',

@@ -44,6 +44,10 @@ test('A handoff ties both projections and all editable edges to the same revisio
     assert.ok(!canReplace(null, source, svg))
   }
   const { elements } = JSON.parse(files['plan.excalidraw'])
+  assert.equal(elements.find((el) => el.text === 'Firewall').fontSize, 45)
+  const cable = elements.find((el) => el.text === 'C17 · B08')
+  assert.equal(cable.fontSize, 40)
+  assert.equal(cable.strokeColor, '#A7320C')
   const items = new Map(elements.map((el) => [el.id, el]))
   assert.equal(items.size, elements.length)
   assert.equal(elements.filter((el) => el.type === 'arrow').length, 9)
@@ -75,4 +79,19 @@ test('Nested groups and Chinese labels survive without interpreting markup', () 
   assert.equal(elements[1].text, view.labels.a)
   assert.equal(elements[1].groupIds.length, 1)
   assert.ok(elements.every((o) => o.groupIds[0] === elements[0].groupIds[0]))
+})
+
+test('Excalidraw arrow text stays readable when the original badge is removed', () => {
+  const base = {
+    labels: { a: '存储', b: '备份' },
+    model: ['a', 'b'].map((id, i) => ({ id, x: i * 400, y: 0, w: 180, d: 90 })),
+    connections: [{ index: 0, from: 'a', to: 'b', label: '副本' }],
+  }
+  for (const [ink, expected] of [['#042046', '#042046'], ['#eeeeee', '#152B42']]) {
+    const svg = `<svg><path data-connector="0" d="M180 45 L400 45" stroke="#fafafa"/><g data-connector-label="0"><rect fill="#ffffff"/><text fill="${ink}" font-size="32">副本</text></g></svg>`
+    const { elements } = excalidraw(extract({ ...base, svg }), '')
+    const label = elements.find((e) => e.text === '副本')
+    assert.equal(label.strokeColor, expected)
+    assert.equal(label.fontSize, 32)
+  }
 })
