@@ -22,6 +22,11 @@ function moveCable(src, patch) {
     to: 'build.port-left',
     label: 'C17 · B08',
   }
+  if ([from, to].some((port) => typeof port === 'string' && port.includes(','))) {
+    throw Error(
+      'Use one port per field. Set from to the new source port and to to the new destination port. Omit the old connection.',
+    )
+  }
   if (
     !['sw_a.port-front', 'sw_b.port-right', 'nas.port-front'].includes(from) ||
     !['build.port-left', 'build.port-back'].includes(to) ||

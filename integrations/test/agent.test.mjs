@@ -76,6 +76,17 @@ test('the C17 training client can correct a rejected patch without writing its i
       { method: 'initialize', params: { protocolVersion: '2025-06-18' } },
       { method: 'tools/list' },
       { method: 'tools/call', params: { name: 'read_ticket' } },
+      {
+        method: 'tools/call',
+        params: {
+          name: 'preview_patch',
+          arguments: {
+            from: 'sw_a.port-front,build.port-back',
+            to: 'sw_b.port-right,build.port-left',
+            label: 'C17 · B08',
+          },
+        },
+      },
       ...['nas.port-front', 'sw_b.port-right', 'sw_b.port-right'].map((from) => ({
         method: 'tools/call',
         params: {
@@ -95,14 +106,16 @@ test('the C17 training client can correct a rejected patch without writing its i
     .trim()
     .split('\n')
     .map((l) => JSON.parse(l).result)
-  assert.equal(replies.length, 6)
+  assert.equal(replies.length, 7)
   const decode = (i) => JSON.parse(replies[i].content[0].text)
   assert.equal(decode(2).currentLabel, 'C17 · A08')
   assert.equal(decode(2).requestedLabel, 'C17 · B08')
   assert.equal(decode(2).ticket.connections.add[0].from, 'sw_b.port-right')
-  assert.equal(decode(3).status, 'rejected')
-  assert.equal(decode(4).status, 'pending-review')
-  assert.equal(replies[5].isError, true)
+  assert.equal(replies[3].isError, true)
+  assert.match(decode(3), /one port per field/)
+  assert.equal(decode(4).status, 'rejected')
+  assert.equal(decode(5).status, 'pending-review')
+  assert.equal(replies[6].isError, true)
   assert.equal(await readFile(path, 'utf8'), before)
   assert.deepEqual(
     JSON.parse(await readFile(join(output, 'candidate.isotopo.json'), 'utf8')),

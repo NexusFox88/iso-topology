@@ -72,7 +72,12 @@ export function activate(context) {
     term.show()
   }
   async function preview(resource, options) {
-    const document = window.activeTextEditor?.document
+    // A CodeLens can be invoked in a visible editor before focus reaches it.
+    // Resolve that specific editor; never preview a different active project.
+    const sourceEditor = options?.showSource
+      ? window.visibleTextEditors.find((editor) => editor.document.uri.toString() === resource)
+      : window.activeTextEditor
+    const document = sourceEditor?.document
     if (!allowed() || document?.uri.scheme !== 'file') return
     const key = document.uri.toString()
     const format = /\.isotopo\.json$/i.test(document.fileName)
@@ -81,9 +86,8 @@ export function activate(context) {
         ? 'json'
         : 'yaml'
     const name = basename(document.fileName)
-    const column = window.activeTextEditor.viewColumn
+    const column = sourceEditor.viewColumn
     if (options?.showSource && format === 'project') {
-      if (resource?.toString() !== key) return
       // A source tab has its own save lifecycle. Never create one from a dirty parent.
       if (!document.isDirty) {
         try {

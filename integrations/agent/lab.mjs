@@ -34,8 +34,16 @@ const tools = [
       additionalProperties: false,
       required: ['from', 'to', 'label'],
       properties: {
-        from: { type: 'string', enum: ['sw_a.port-front', 'sw_b.port-right', 'nas.port-front'] },
-        to: { type: 'string', enum: ['build.port-left', 'build.port-back'] },
+        from: {
+          type: 'string',
+          description: 'One source port on the new connection, from ticket.connections.add[0].from.',
+          enum: ['sw_a.port-front', 'sw_b.port-right', 'nas.port-front'],
+        },
+        to: {
+          type: 'string',
+          description: 'One destination port on the new connection, from ticket.connections.add[0].to.',
+          enum: ['build.port-left', 'build.port-back'],
+        },
         label: {
           type: 'string',
           description: 'Use the requestedLabel from read_ticket, including the middle dot.',

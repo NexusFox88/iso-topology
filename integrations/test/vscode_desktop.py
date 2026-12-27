@@ -117,10 +117,16 @@ def run(page, source, out):
         return dest
 
     try:
+        page.bring_to_front()
         lens = page.get_by_text('Preview with Source', exact=True).first
         expect(lens).to_be_visible(timeout=18000)
+        # Wait for the project text and the host's command contributions, not
+        # just the first frame of the lens during editor restoration.
+        expect(page.get_by_label('Open Preview to the Side', exact=True)).to_be_visible()
+        expect(page.locator('.monaco-editor .view-lines').first).to_contain_text('version')
+        lens.hover()
         shot('project-actions')
-        lens.click()
+        lens.click(delay=80)
         preview = webview(page, '#options')
         expect(preview.locator('footer span')).to_contain_text('9 nodes')
         # Go from the rendered face to its ID, then back from a different line.
