@@ -59,6 +59,7 @@ for (const name of [
   'changes',
   'editor',
   'session',
+  'targets',
   'viewer',
   'worker',
   'worker-runtime',

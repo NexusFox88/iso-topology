@@ -1,3 +1,4 @@
+import { nodeTargets } from '../sdk/targets.js'
 import { decodePNG, saveImage } from './export.mjs'
 import { previewHTML } from './preview.mjs'
 import { registerVisualEditor } from './visual.mjs'
@@ -70,11 +71,10 @@ export function activate(context) {
     })
     term.show()
   }
-  async function preview() {
+  async function preview(resource, options) {
     const document = window.activeTextEditor?.document
     if (!allowed() || document?.uri.scheme !== 'file') return
     const key = document.uri.toString()
-    if (sessions.has(key)) return sessions.get(key).panel.reveal(ViewColumn.Beside, true)
     const format = /\.isotopo\.json$/i.test(document.fileName)
       ? 'project'
       : /\.json$/i.test(document.fileName)
@@ -82,6 +82,21 @@ export function activate(context) {
         : 'yaml'
     const name = basename(document.fileName)
     const column = window.activeTextEditor.viewColumn
+    if (options?.showSource && format === 'project') {
+      if (resource?.toString() !== key) return
+      // A source tab has its own save lifecycle. Never create one from a dirty parent.
+      if (!document.isDirty) {
+        try {
+          await sources.show(document, column)
+        } catch (error) {
+          window.showWarningMessage(error.message)
+        }
+      } else {
+        window.showInformationMessage('Previewing unsaved changes. Save the project to open its source.')
+      }
+      if (document.isClosed || !allowed()) return
+    }
+    if (sessions.has(key)) return sessions.get(key).panel.reveal(ViewColumn.Beside, true)
     const panel = window.createWebviewPanel(
       'isoTopology.preview',
       'Preview · ' + name,
@@ -206,6 +221,7 @@ export function activate(context) {
                   : 'Edit YAML'
                 : undefined,
             nodes: view.nodes,
+            targets: nodeTargets(view),
             labels: view.labels,
             image: Buffer.from(view.svg).toString('base64'),
             alt: name + ' · ' + s.projection,
@@ -248,8 +264,13 @@ export function activate(context) {
             window.showWarningMessage(e.message)
           }
         }
-        if (action === 'source' || action === 'locate')
-          locate(id).catch((e) => window.showErrorMessage(e.message))
+        if (action === 'locate') {
+          if (!s.result || request !== revision || s.version !== document.version) return
+          if (!s.result.nodes.includes(id)) return
+        }
+        if (action === 'source' || action === 'locate') {
+          locate(action === 'source' ? undefined : id).catch((e) => window.showErrorMessage(e.message))
+        }
         if (action === 'ready') update()
         if (action === 'save') save(s).catch((e) => window.showErrorMessage(e.message))
         if (action === 'iso' || action === 'top') {

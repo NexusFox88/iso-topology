@@ -117,9 +117,32 @@ def run(page, source, out):
         return dest
 
     try:
-        page.get_by_label('Open Preview to the Side', exact=True).click()
+        lens = page.get_by_text('Preview with Source', exact=True).first
+        expect(lens).to_be_visible(timeout=18000)
+        shot('project-actions')
+        lens.click()
         preview = webview(page, '#options')
         expect(preview.locator('footer span')).to_contain_text('9 nodes')
+        # Go from the rendered face to its ID, then back from a different line.
+        lines = json.loads(original)['source'].splitlines()
+
+        def node_line(name):
+            return next(i for i, line in enumerate(lines, 1) if line.strip() == '- id: ' + name)
+
+        frame = preview.locator('#targets path')
+        preview.locator('#targets polygon[data-id=build]').first.click()
+        expect(preview.locator('#locate')).to_have_value('build')
+        expect(frame).to_have_attribute('data-id', 'build')
+        expect(page.locator('.statusbar-item[id*=selection]')).to_contain_text(
+            f'Ln {node_line("build")}, Col 16 (5 selected)')
+        shot('device-source')
+        page.keyboard.press('Control+g')
+        goto = page.locator('.quick-input-widget input:visible').first
+        goto.fill(f':{node_line("sw_a")}:12')
+        goto.press('Enter')
+        expect(preview.locator('#locate')).to_have_value('sw_a')
+        expect(frame).to_have_attribute('data-id', 'sw_a')
+        shot('source-device')
         preview.locator('#head').click()
         expect(preview.locator('aside')).to_contain_text('Changes requested')
         shot('before')

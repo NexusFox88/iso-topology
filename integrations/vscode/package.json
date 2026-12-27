@@ -28,6 +28,12 @@
     "virtualWorkspaces": false
   },
   "contributes": {
+    "configurationDefaults": {
+      "[iso-topology]": {
+        "editor.wordWrap": "off",
+        "editor.colorDecorators": false
+      }
+    },
     "languages": [
       {
         "id": "iso-topology",
@@ -71,6 +77,7 @@
       {
         "command": "isoTopology.openDiagram",
         "title": "Open as Diagram",
+        "icon": "$(type-hierarchy)",
         "category": "iso-topology"
       },
       {
@@ -84,12 +91,17 @@
         {
           "command": "isoTopology.preview",
           "when": "resourceFilename =~ /\\.isotopo\\.json$/ && isWorkspaceTrusted",
-          "group": "navigation"
+          "group": "navigation@2"
+        },
+        {
+          "command": "isoTopology.openDiagram",
+          "when": "resourceFilename =~ /\\.isotopo\\.json$/ && isWorkspaceTrusted && activeCustomEditorId != isoTopology.visual",
+          "group": "navigation@1"
         },
         {
           "command": "isoTopology.edit",
           "when": "resourceFilename =~ /\\.isotopo\\.json$/ && isWorkspaceTrusted && activeCustomEditorId != isoTopology.visual",
-          "group": "navigation"
+          "group": "1_open"
         }
       ],
       "commandPalette": [

@@ -2,11 +2,11 @@
 
 Choose **File → New File… → New Diagram from Example…** in a trusted local workspace. Save the copy with a name ending in `.isotopo.json`. The office network opens as a diagram. Click **Build 02**, change its name, choose **Apply edit**, then save. Choose **Compare with example** to check your changes against the original, even without Git. This comparison is available while the new editor stays open. Reopening the project uses the usual Git review. The example works offline.
 
-Already have a project? Right-click the `.isotopo.json` file in Explorer and choose **Open as Diagram**. The same action appears above the first line in the text editor. [Try a cable change](https://iso-topology.beauty/solutions/office-network) to compare two revisions.
+Already have a project? Right-click its `.isotopo.json` file in Explorer and choose **Open as Diagram**. If you opened the file as text, choose **Open as Diagram** above line 1 to work on the canvas. Choose **Preview with Source** there to read the embedded YAML or JSON beside the diagram. Save any pending project edits first. [Try a cable change](https://iso-topology.beauty/solutions/office-network) to compare two revisions.
 
 Use **Export → Export SVG** or **Export PNG** directly above the diagram. The image includes applied edits in the current view. The project stays unsaved until you save it in VS Code. If you are still typing, apply or cancel those fields first.
 
-To preview beside the source, click the preview icon in the editor toolbar. For YAML and JSON source, run **iso-topology: Open Preview to the Side** from the command palette.
+To keep the project text in view, click the preview icon in the editor toolbar. Click a device or use **Find in source…** to jump to its definition. Move the text cursor to another device to highlight it in the diagram. The highlight stays out of exported images. For YAML and JSON source, run **iso-topology: Open Preview to the Side** from the command palette.
 
 Switch between **Plan** and **Isometric**. Edit the source and inspect the result before saving. The preview reads unsaved text, leaves the project untouched and cancels stale requests. Use **Export** to save the current view as SVG or PNG. In a project preview, **Edit diagram** opens the visual editor in the same group. Save any changes in the separate YAML or JSON source tab first.
 
@@ -22,7 +22,7 @@ Select **Review changes** to see the connections added or removed by the current
 
 ## Edit a cable in a split view
 
-In a trusted, local `.isotopo.json` text editor, run **iso-topology: Edit Diagram to the Side**. The default editor stays as text. In the visual pane, select a cable, change its ends and label, then click **Apply edit**. Dragging a device applies the move on drop. Each action makes one undoable change in the VS Code document. Save and undo from the text pane. VS Code's Auto Save setting still applies.
+In a trusted, local `.isotopo.json` text editor, run **iso-topology: Edit Diagram to the Side**. The original tab stays open as text. In the visual pane, select a cable, change its ends and label, then click **Apply edit**. Dragging a device applies the move on drop. Each action makes one undoable change in the VS Code document. Save and undo from the text pane. VS Code's Auto Save setting still applies.
 
 **Review changes** shows both diagrams and any policy results for the unsaved buffer. Git must have a committed copy of this project. Switch projections or step through the changes, then choose **Return to editor**. To share both revisions, choose **Export SVG** for a side-by-side image or **Animated SVG** for a replay. Both use the VS Code file picker and keep the project unchanged.
 

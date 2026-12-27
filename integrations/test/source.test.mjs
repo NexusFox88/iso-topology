@@ -54,7 +54,7 @@ test('opening a project activates diagram actions without taking over the text e
   const language = languages.find((entry) => entry.extensions.includes('.isotopo.json'))
   assert.ok(manifest.activationEvents.includes('onLanguage:' + language.id))
   assert.equal(customEditors.find((e) => e.viewType === 'isoTopology.visual').priority, 'option')
-  for (const menu of ['explorer/context', 'commandPalette']) {
+  for (const menu of ['explorer/context', 'commandPalette', 'editor/title']) {
     const entry = menus[menu].find((e) => e.command === 'isoTopology.openDiagram')
     assert.match(entry.when, /isWorkspaceTrusted/)
   }

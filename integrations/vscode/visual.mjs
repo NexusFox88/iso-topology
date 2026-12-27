@@ -53,9 +53,14 @@ export function registerVisualEditor(context, binary) {
           if (!trusted(doc)) return []
           return [
             new vscode.CodeLens(new vscode.Range(0, 0, 0, 0), {
-              title: '$(open-preview) Open as Diagram',
+              title: 'Open as Diagram',
               command: 'isoTopology.openDiagram',
               arguments: [doc.uri],
+            }),
+            new vscode.CodeLens(new vscode.Range(0, 0, 0, 0), {
+              title: 'Preview with Source',
+              command: 'isoTopology.preview',
+              arguments: [doc.uri, { showSource: true }],
             }),
           ]
         },

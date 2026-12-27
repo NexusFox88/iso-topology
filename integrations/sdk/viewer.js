@@ -1,3 +1,4 @@
+import { nodeTargets } from './targets.js'
 import { createWorkerEngine } from './worker.js'
 
 const namespace = 'http://www.w3.org/2000/svg'
@@ -276,11 +277,8 @@ export function defineIsoDiagram(tag = 'iso-diagram') {
       const svg = this.el('section svg')
       // No diagram markup is injected. Only the numeric, renderer-owned
       // polygons and paths become pointer targets, even for overlapping 2.5D slabs.
-      const head = result.svg.slice(0, result.svg.indexOf('>') + 1)
-      const attr = (name) => head.match(new RegExp(' ' + name + '="([^"]+)"'))?.[1]
-      const tx = Number(attr('data-scene-tx') ?? 0),
-        ty = Number(attr('data-scene-ty') ?? 0)
-      svg.setAttribute('viewBox', attr('viewBox'))
+      const { viewBox, faces } = nodeTargets(result)
+      svg.setAttribute('viewBox', viewBox)
       svg.replaceChildren()
       // Hit test the actual routed centerline behind device faces. Only copy
       // path coordinates, never source markup or arbitrary SVG attributes.
@@ -297,13 +295,12 @@ export function defineIsoDiagram(tag = 'iso-diagram') {
           svg.append(hit)
         }
       }
-      for (const part of result.model ?? [])
-        for (const points of part.selectionRegions ?? []) {
-          const shape = document.createElementNS(namespace, 'polygon')
-          shape.dataset.id = part.id
-          shape.setAttribute('points', points.map(([x, y]) => x + tx + ',' + (y + ty)).join(' '))
-          svg.append(shape)
-        }
+      for (const { id, points } of faces) {
+        const shape = document.createElementNS(namespace, 'polygon')
+        shape.dataset.id = id
+        shape.setAttribute('points', points)
+        svg.append(shape)
+      }
       this.release()
       this.picture = URL.createObjectURL(new Blob([result.svg], { type: 'image/svg+xml' }))
       const img = this.el('img')

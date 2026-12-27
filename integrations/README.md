@@ -62,7 +62,7 @@ Set `ISOTOPO_BINARY` to the absolute path of that executable. Follow [the three 
 | No JavaScript or no worker | Static poster if supplied | Blocked | Download the project |
 | Untrusted VS Code workspace | Native extension disabled | Blocked | Inspect plain text |
 
-The preview targets desktop VS Code and Obsidian on macOS. Other desktop builds need independent host verification. Browser checks cover Chromium, Firefox and WebKit. Safari on hardware, mobile note editing, Cursor and Windsurf are unverified. For these hosts, use the portable HTML example or edit a copy in local Studio. Git comparisons need a committed baseline. A successful topology check cannot verify a physical jack label by itself.
+Desktop VS Code has been tested on macOS, Windows and Linux. The Obsidian workflow has been tested on macOS. Browser checks cover Chromium, Firefox, WebKit and Safari on macOS. For mobile readers, share the portable HTML example. Git comparisons need a committed baseline. A successful topology check cannot verify a physical jack label by itself.
 
 ## Get help
 
@@ -83,4 +83,4 @@ Start in a separate working folder. Save the project and its linked assets befor
 
 The C17 exercise uses a version 1 project and can be rendered again with v0.29.1. Keep the original renderer for older work or custom assets. The preview bridge accepts up to 40 nodes and 2 MiB of source. If a host cannot read a newer version, leave the file closed and upgrade the host before editing.
 
-The VSIX here targets desktop VS Code. Cursor, Windsurf, web editors and mobile vaults need separate compatibility checks. The generic MCP exercise runs locally. Codex has been tried with the ticket. Other clients may require different permissions and setup.
+On macOS arm64, Cursor 3.30.14 opened **Preview with Source** from the local VSIX. Node lookup, both projections, Git review and SVG and PNG exports worked. Devin 3.18.13 (formerly Windsurf) installed the VSIX, but sign-in blocked the editor check. For the full editing workflow, use [VS Code](vscode/README.md) or open a copy with `isotopo studio office.isotopo.json`. Web editors and mobile vaults have not been verified. The generic MCP exercise runs locally. Codex has been tried with the ticket. Other clients may require different permissions and setup.

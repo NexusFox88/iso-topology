@@ -10,6 +10,7 @@ for (const asset of [
   'index.js',
   'viewer.js',
   'project.js',
+  'targets.js',
   'worker.js',
   'worker-runtime.js',
   'lite.wasm.gz',

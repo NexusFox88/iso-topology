@@ -28,6 +28,13 @@ result = {
     "labels": {"a": "Switch", "b": "Switch"},
     "image": base64.b64encode(image).decode(),
     "projection": "top",
+    "targets": {
+        "viewBox": "0 0 1818 1758",
+        "faces": [
+            {"id": "a", "points": "500,500 650,500 650,650 500,650"},
+            {"id": "b", "points": "750,750 900,750 900,900 750,900"},
+        ],
+    },
     "alt": "Network",
 }
 
@@ -51,9 +58,15 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as playwright:
 
     send(result)
     expect(page.locator("#top")).to_have_attribute("aria-pressed", "true")
-    for width in (300, 390, 540, 880):
+    face = page.locator("#targets polygon[data-id=a]")
+    frame = page.locator("#targets path")
+    for width in (300, 320, 390, 510, 540, 556, 650, 880):
         page.set_viewport_size({"width": width, "height": 590})
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), width
+        assert abs(page.locator("#source").bounding_box()["y"] - page.locator("#locate").bounding_box()["y"]) < 6
+        face.click()
+        assert page.evaluate("messages.pop()") == {"action": "locate", "id": "a", "revision": 2}
+        expect(frame).to_have_attribute("data-id", "a")
         page.locator("#options").click()
         expect(page.locator("#save")).to_be_focused()
         page.keyboard.press("ArrowDown")
@@ -75,10 +88,22 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as playwright:
     assert page.evaluate("messages.pop()") == {"action": "save"}
     expect(page.locator("#png")).to_have_text("Export PNG")
     page.locator("#locate").select_option(label="Switch · b")
-    assert page.evaluate("messages.pop()") == {"action": "locate", "id": "b"}
+    assert page.evaluate("messages.pop()") == {"action": "locate", "id": "b", "revision": 2}
+    expect(frame).to_have_attribute("data-id", "b")
+    send({"selection": "a", "revision": 1})
+    expect(frame).to_have_attribute("data-id", "b")
+    send({"selection": "a", "revision": 2})
+    expect(frame).to_have_attribute("data-id", "a")
+    expect(page.locator("#locate")).to_have_value("a")
+    page.locator("#fit").click()
+    page.locator("#targets polygon[data-id=b]").click()
+    expect(frame).to_have_attribute("data-id", "b")
+    page.locator("#fit").click()
     page.locator("#edit").click()
     assert page.evaluate("messages.pop()") == {"action": "edit", "revision": 2}
     send({"project": True, "revision": 3, "busy": True})
+    expect(face).to_have_count(0)
+    expect(frame).to_have_count(0)
     for control in ("edit", "options", "head", "studio", "locate"):
         expect(page.locator("#" + control)).to_be_disabled()
     send({**result, "revision": 3, "project": False})
