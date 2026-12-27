@@ -1,0 +1,83 @@
+.iso-catalog {
+  --rule: color-mix(in srgb, currentColor 18%, transparent);
+  font: inherit;
+  color: inherit;
+  min-width: 0;
+}
+.iso-catalog :is(header, footer) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  padding: 12px 0;
+}
+.iso-catalog header { justify-content: space-between; }
+.iso-catalog img {
+  display: block;
+  width: 100%;
+  max-height: 62vh;
+  object-fit: contain;
+}
+.iso-catalog button, .iso-catalog summary {
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.92em;
+  color: inherit;
+}
+.iso-catalog button {
+  padding: 6px 12px;
+  background: transparent;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+}
+.iso-catalog button:disabled { opacity: .6; cursor: wait; }
+.iso-catalog button:hover:enabled {
+  background: color-mix(in srgb, currentColor 6%, transparent);
+  border-color: currentColor;
+}
+.iso-catalog .iso-changes { border-top: 1px solid var(--rule); padding: 12px 0; }
+.iso-catalog details { margin-top: 8px; }
+.iso-catalog summary span { display: inline-block; min-width: 5em; opacity: .8; }
+.iso-catalog details code { display: block; }
+.iso-catalog .iso-drawing { position: relative; }
+.iso-catalog .iso-scroll { overflow: auto; max-height: 65vh; }
+.iso-catalog .iso-drawing button {
+  display: block;
+  width: 100%;
+  position: relative;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+}
+.iso-catalog .iso-drawing button:focus-visible { outline-offset: -3px; }
+.iso-catalog .iso-drawing span {
+  position: absolute;
+  text-align: center;
+  pointer-events: none;
+  right: 6px;
+  top: 6px;
+  background: #fff;
+  color: #151515;
+  border: 1px solid #aaa;
+  width: 26px;
+  line-height: 26px;
+  font-size: 20px;
+}
+.iso-catalog .iso-drawing button[aria-pressed=true] {
+  width: max(1080px, 160%);
+  cursor: zoom-out;
+}
+.iso-catalog .iso-drawing button[aria-pressed=true] img { max-height: none; }
+.iso-catalog details code, .iso-catalog pre {
+  margin: 8px 0;
+  font: 0.86em/1.6 ui-monospace, monospace;
+  overflow-wrap: anywhere;
+}
+.iso-catalog pre {
+  max-height: 24rem;
+  white-space: pre;
+  overflow: auto;
+  border: 1px solid var(--rule);
+  padding: 12px;
+}
