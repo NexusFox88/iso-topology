@@ -33,8 +33,8 @@ function resetComparison() {
   diff.close()
   diff.hidden = true
   editor.hidden = false
-  compare.textContent = 'Review changes'
-  compare.title = 'Compare with the last Git commit'
+  compare.textContent = latest?.example ? 'Compare with example' : 'Review changes'
+  compare.title = latest?.example ? 'Compare with the original office network' : 'Compare with the last Git commit'
   status.textContent = ''
 }
 editor.addEventListener('draftguard', (event) => {
@@ -45,7 +45,7 @@ editor.addEventListener('draftguard', (event) => {
 async function applyToBuffer(operations, projection) {
   const next = await call('edit', { operations, projection })
   version = next.version
-  latest = next
+  latest = { ...next, example: latest?.example }
   return { document: open(next.source), version: String(next.version) }
 }
 async function load(data) {
@@ -87,7 +87,7 @@ compare.onclick = async () => {
   if (!diff.hidden) return resetComparison()
   const rev = version
   compare.disabled = true
-  status.textContent = 'Comparing with the last Git commit…'
+  status.textContent = latest?.example ? 'Comparing with the example…' : 'Comparing with the last Git commit…'
   try {
     const result = await call('compare')
     if (rev !== version || guarded) return

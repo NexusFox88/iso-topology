@@ -72,6 +72,11 @@
         "command": "isoTopology.openDiagram",
         "title": "Open as Diagram",
         "category": "iso-topology"
+      },
+      {
+        "command": "isoTopology.newExample",
+        "title": "New Diagram from Example…",
+        "category": "iso-topology"
       }
     ],
     "menus": {
@@ -103,6 +108,10 @@
         {
           "command": "isoTopology.openDiagram",
           "when": "resourceFilename =~ /\\.isotopo\\.json$/ && isWorkspaceTrusted && activeCustomEditorId != isoTopology.visual"
+        },
+        {
+          "command": "isoTopology.newExample",
+          "when": "isWorkspaceTrusted && !virtualWorkspace"
         }
       ],
       "explorer/context": [
@@ -110,6 +119,13 @@
           "command": "isoTopology.openDiagram",
           "when": "resourceScheme == file && resourceFilename =~ /\\.isotopo\\.json$/i && isWorkspaceTrusted",
           "group": "navigation@2"
+        }
+      ],
+      "file/newFile": [
+        {
+          "command": "isoTopology.newExample",
+          "when": "isWorkspaceTrusted && !virtualWorkspace",
+          "group": "file"
         }
       ]
     },

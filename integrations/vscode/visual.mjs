@@ -1,7 +1,8 @@
 import * as vscode from 'vscode'
 import { randomBytes } from 'node:crypto'
-import { basename } from 'node:path'
+import { readFile } from 'node:fs/promises'
 import { createNativeEngine } from '../sdk/node.js'
+import { createExample } from './example.mjs'
 import { compareHead } from './head.mjs'
 
 const type = 'isoTopology.visual'
@@ -14,7 +15,34 @@ const trusted = (doc) =>
 export function registerVisualEditor(context, binary) {
   const { window, workspace, commands, Uri, ViewColumn } = vscode
   const initialViews = new Map()
+  async function openDiagram(
+    resource = window.activeTextEditor?.document.uri,
+    projection,
+    column = ViewColumn.Active,
+    template,
+  ) {
+    if (
+      !workspace.isTrusted ||
+      !(resource instanceof Uri) ||
+      resource.scheme !== 'file' ||
+      !/\.isotopo\.json$/i.test(resource.fsPath)
+    )
+      return
+    const key = resource.toString()
+    if (initialViews.has(key)) return
+    initialViews.set(key, { projection: projection === 'top' ? 'top' : 'iso', template })
+    try {
+      await commands.executeCommand('vscode.openWith', resource, type, column)
+    } finally {
+      initialViews.delete(key)
+    }
+  }
   context.subscriptions.push(
+    commands.registerCommand('isoTopology.newExample', () =>
+      createExample(vscode, context.extensionPath, (target, template) =>
+        openDiagram(target, 'iso', ViewColumn.Active, template),
+      ),
+    ),
     vscode.languages.registerCodeLensProvider(
       { scheme: 'file', pattern: '**/*.isotopo.json' },
       {
@@ -30,29 +58,8 @@ export function registerVisualEditor(context, binary) {
         },
       },
     ),
-    commands.registerCommand(
-      'isoTopology.openDiagram',
-      async (
-        resource = window.activeTextEditor?.document.uri,
-        projection,
-        column = ViewColumn.Active,
-      ) => {
-        if (
-          !workspace.isTrusted ||
-          !(resource instanceof Uri) ||
-          resource.scheme !== 'file' ||
-          !/\.isotopo\.json$/i.test(resource.fsPath)
-        )
-          return
-        const key = resource.toString()
-        if (initialViews.has(key)) return
-        initialViews.set(key, projection === 'top' ? 'top' : 'iso')
-        try {
-          await commands.executeCommand('vscode.openWith', resource, type, column)
-        } finally {
-          initialViews.delete(key)
-        }
-      },
+    commands.registerCommand('isoTopology.openDiagram', (resource, projection, column) =>
+      openDiagram(resource, projection, column),
     ),
     commands.registerCommand('isoTopology.edit', async () => {
       const doc = window.activeTextEditor?.document
@@ -65,7 +72,9 @@ export function registerVisualEditor(context, binary) {
         resolveCustomTextEditor(doc, panel) {
           if (!trusted(doc)) throw Error('Open a local project in a trusted workspace.')
           const view = panel.webview
-          let initialView = initialViews.get(doc.uri.toString())
+          const initial = initialViews.get(doc.uri.toString())
+          const template = initial?.template
+          let initialView = initial?.projection
           const media = Uri.joinPath(context.extensionUri, 'media')
           view.options = { enableScripts: true, localResourceRoots: [media] }
           const script = view.asWebviewUri(Uri.joinPath(media, 'visual.js'))
@@ -81,7 +90,7 @@ export function registerVisualEditor(context, binary) {
             const source = doc.getText()
             if (Buffer.byteLength(source) > 2097152)
               return send({ error: 'Project exceeds 2 MiB. Use the CLI.' })
-            send({ source, version: doc.version, name: basename(doc.fileName), initialView })
+            send({ source, version: doc.version, initialView, example: !!template })
             initialView = undefined
           }
           const updates = workspace.onDidChangeTextDocument((e) => {
@@ -106,7 +115,9 @@ export function registerVisualEditor(context, binary) {
               let result
               if (action === 'render') result = await render(source)
               else if (action === 'compare') {
-                const { original, summary } = await compareHead(doc.fileName, native, raw, signal)
+                const { original, summary } = template
+                  ? { original: native.open(await readFile(template, 'utf8')), summary: 'Office network example → Your copy' }
+                  : await compareHead(doc.fileName, native, raw, signal)
                 check()
                 baseline = { version, original }
                 result = { title: summary, source: original.source }
@@ -160,7 +171,7 @@ export function registerVisualEditor(context, binary) {
           view.html = `<!doctype html><html><head>
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src blob: data:; style-src 'unsafe-inline'; script-src 'nonce-${nonce}'">
 <style>
-body{padding:12px 14px;--iso-plan-height:clamp(185px,min(96cqw,100vh - 193px),820px);--iso-height:clamp(220px,calc(100vh - 205px),74vh);--iso-text:var(--vscode-foreground);--iso-surface:var(--vscode-editor-background);--iso-font:var(--vscode-font-size)/1.45 var(--vscode-font-family);--iso-selected:var(--vscode-button-background);--iso-on-selected:var(--vscode-button-foreground);--iso-active:var(--vscode-toolbar-activeBackground,#879cbf26);--iso-focus:var(--vscode-focusBorder)}
+body{padding:12px 14px;--iso-plan-height:clamp(185px,min(96cqw,100vh - 193px),820px);--iso-height:clamp(220px,calc(100vh - 205px),74vh);--iso-text:var(--vscode-foreground);--iso-surface:var(--vscode-editor-background);--iso-font:var(--vscode-font-size)/1.45 var(--vscode-font-family);--iso-selected:var(--vscode-button-background);--iso-on-selected:var(--vscode-button-foreground);--iso-active:var(--vscode-toolbar-activeBackground,#879cbf26);--iso-selection-bg:var(--vscode-list-activeSelectionBackground,#5395dc24);--iso-selection-fg:var(--vscode-list-activeSelectionForeground,var(--vscode-foreground));--iso-focus:var(--vscode-focusBorder)}
 [hidden]{display:none!important}header{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:0 8px 8px;border-bottom:1px solid var(--vscode-panel-border)}
 header strong{margin-right:auto;font-weight:500;color:var(--vscode-descriptionForeground)}#compare{display:flex;align-items:center;gap:7px}#compare::before{content:"";width:10px;height:11px;border:1px solid currentColor;box-shadow:3px -3px 0 -1px var(--vscode-editor-background),3px -3px currentColor}button{font:inherit;padding:6px 9px;background:transparent;color:inherit;border:0;cursor:pointer}button:hover:enabled{background:var(--vscode-toolbar-hoverBackground)}pre:empty{display:none}button:disabled{opacity:.55}
 pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}

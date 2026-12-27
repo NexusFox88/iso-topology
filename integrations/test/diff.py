@@ -74,6 +74,15 @@ def test(browser, engine, url):
 
     page.locator("li button").first.wait_for()
     assert page.evaluate("app.changes.map(c=>c.kind)") == ["structure", "structure"]
+    expect(page.locator("footer span:not([role])")).to_contain_text("highlight")
+    page.locator("nav select").select_option("layout")
+    expect(page.locator("nav [role=status]")).to_have_text("No matching changes")
+    expect(page.locator("footer span:not([role])")).to_contain_text("All changes")
+    expect(page.locator("[data-action=play]")).to_be_hidden()
+    page.locator("nav select").select_option("all")
+    page.emulate_media(reduced_motion="reduce")
+    expect(page.locator("[data-action=play]")).to_be_disabled()
+    page.emulate_media(reduced_motion="no-preference")
     capture("rewire")
     page.locator("[data-action=play]").click()
     expect(page.locator("[data-action=play]")).to_have_text("Pause")
@@ -117,25 +126,50 @@ def test(browser, engine, url):
     page.evaluate(
         """async()=>{const b=JSON.parse(approved); b.source=b.source.replace('label: Build 02','label: Runner 02');await show(approved,JSON.stringify(b))}"""
     )
-    page.locator("nav select").select_option("labels")
-    expect(page.locator("li button")).to_contain_text("Runner 02")
+    expect(page.locator("li button[aria-current=true]")).to_contain_text("Runner 02")
+    expect(page.locator("nav")).to_be_hidden()
+    assert page.evaluate("app.panes.every(p=>p.selected==='build')")
+    # The workbench theme can be independent of the operating system.
+    for scheme, surface, ink in [
+        ("light", "#1e1e1e", "#ccc"),
+        ("dark", "#fff", "#252525"),
+    ]:
+        page.emulate_media(color_scheme=scheme)
+        ratio = page.evaluate("""([surface,ink]) => {
+          app.style.setProperty('--iso-surface', surface)
+          app.style.setProperty('--iso-text', ink)
+          const row = app.shadowRoot.querySelector('li button')
+          const parse = value => value.match(/[0-9.]+/g).map(Number)
+          const base = parse(getComputedStyle(app).backgroundColor)
+          const tint = parse(getComputedStyle(row).backgroundColor)
+          const a = tint[3] ?? 1
+          const bg = base.map((c,i) => c*(1-a) + tint[i]*a)
+          const lum = values => values.slice(0,3).reduce((sum,v,i) => {
+            v /= 255
+            return sum + [.2126,.7152,.0722][i] * (v <= .04045 ? v/12.92 : ((v+.055)/1.055)**2.4)
+          },0)
+          const x=lum(bg), y=lum(parse(getComputedStyle(row).color))
+          app.style.removeProperty('--iso-surface')
+          app.style.removeProperty('--iso-text')
+          return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)
+        }""", [surface,ink])
+        assert ratio >= 4.5, (scheme, ratio)
+    page.emulate_media(color_scheme="light")
     capture("rename")
     page.evaluate(
         """async()=>{const b=JSON.parse(approved); b.layout_state.positions.build.x+=40;await show(approved,JSON.stringify(b))}"""
     )
-    page.locator("nav select").select_option("layout")
     expect(page.locator("li button")).to_contain_text("896")
     capture("saved")
     page.evaluate("""async()=>{
       const moved=await engine.edit(engine.open(approved),[{kind:'move',target:'node',id:'build',dwx:165,dwy:55}])
       await show(approved,moved.source)
     }""")
-    page.locator("nav select").select_option("layout")
     page.locator("li button").first.click()
     expect(page.locator("li button").first).to_contain_text("Build 02")
     capture("move")
     page.emulate_media(reduced_motion="reduce", color_scheme="dark")
-    expect(page.locator("[data-action=play]")).to_be_disabled()
+    expect(page.locator("[data-action=play]")).to_be_hidden()
     # A split editor gives each diagram about half the width of the panel.
     page.set_viewport_size({"width": 680, "height": 810})
     boxes = [pane.bounding_box() for pane in page.locator("iso-diagram main").all()]
@@ -146,7 +180,8 @@ def test(browser, engine, url):
     assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
     capture("mobile")
     page.evaluate("show(approved,approved)")
-    expect(page.locator("nav [role=status]")).to_have_text("No matching changes")
+    expect(page.locator("nav [role=status]")).to_have_text("No visible changes")
+    expect(page.locator("footer span:not([role])")).to_be_empty()
     page.evaluate("app.remove();engine.dispose()")
     assert not failures, failures
     page.close()

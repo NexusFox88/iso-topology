@@ -19,7 +19,7 @@ iso-diagram{--iso-height:var(--iso-diff-height,clamp(150px,60cqw,555px))}
 ul{list-style:none;margin:0;padding:0;max-height:230px;overflow:auto}
 li button{width:100%;display:flex;text-align:left;justify-content:space-between;align-items:baseline;gap:4px 16px;flex-wrap:wrap;padding:12px 16px;border:0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
 li button:focus-visible{outline-offset:-3px}
-li button[aria-current=true]{background:var(--iso-selection-bg,#e4eef9)}
+li button[aria-current=true]:enabled{background:var(--iso-selection-bg,#5395dc24);color:var(--iso-selection-fg,inherit)}
 li button span{font-weight:550}
 li button span::before{content:attr(data-symbol);font:600 15px/1 ui-monospace,monospace;display:inline-block;margin-right:9px}
 li button[data-side=add] span::before{color:#168159}
@@ -30,7 +30,7 @@ li small{font:13px/1.4 ui-monospace,monospace;color:inherit}
 [hidden]{display:none!important}
 @container(max-width:800px){header,nav,footer,.title{padding:8px}li button{padding:10px}}
 @container(max-width:545px){.pair{grid-template-columns:1fr}header strong{flex-basis:100%}}
-@media(prefers-color-scheme:dark){:host,article{background:var(--iso-surface,#191c21);color:var(--iso-text,#dce3eb)}li button[aria-current=true]{background:var(--iso-selection-bg,#233e58)}}
+@media(prefers-color-scheme:dark){:host,article{background:var(--iso-surface,#191c21);color:var(--iso-text,#dce3eb)}}
 </style>
 <header><strong>Compare revisions</strong><select aria-label="Projection"><option value="iso">Isometric</option><option value="top">Plan</option></select>
 <button data-action="out" aria-label="Zoom out">−</button><button data-action="fit">Fit both</button><button data-action="in" aria-label="Zoom in">+</button></header>
@@ -41,7 +41,7 @@ li small{font:13px/1.4 ui-monospace,monospace;color:inherit}
 <nav aria-label="Review controls"><select aria-label="Filter changes"><option value="all">All changes</option><option value="structure">Connections &amp; nodes</option><option value="labels">Labels</option><option value="layout">Layout</option></select>
 <span role="status">Choose two revisions</span><button data-action="prev">Previous</button><button data-action="play">Play</button><button data-action="next">Next</button></nav>
 <ul aria-label="Changes"></ul>
-<footer><span>Visual comparison · verify the ticket separately</span><button data-action="static">Export SVG</button><button data-action="motion">Animated SVG</button></footer>`
+<footer><span></span><button data-action="static">Export SVG</button><button data-action="motion">Animated SVG</button></footer>`
 const positions = (doc) =>
   doc.format === 'project' ? (JSON.parse(doc.source).layout_state?.positions ?? {}) : {}
 
@@ -115,7 +115,11 @@ export function defineIsoDiff(tag = 'iso-diff') {
     available(ok) {
       for (const el of this.shadowRoot.querySelectorAll('select,button')) el.disabled = !ok
       this.el('.pair').hidden = !ok
-      if (!ok) this.el('ul').replaceChildren()
+      if (!ok) {
+        this.el('nav').hidden = false
+        this.el('ul').replaceChildren()
+        this.el('footer span').textContent = ''
+      }
     }
     async load({ before, after, engine, assets, projection = 'iso' }) {
       this.close()
@@ -199,9 +203,23 @@ export function defineIsoDiff(tag = 'iso-diff') {
         pane.zoom(0)
       }
       this.syncing = false
-      this.status.textContent = this.visible.length
-        ? this.visible.length + ' change' + (this.visible.length === 1 ? '' : 's')
-        : 'No matching changes'
+      const count = this.visible.length
+      this.filter.hidden = this.changes.length < 2
+      this.el('nav').hidden = this.changes.length === 1
+      for (const action of ['prev', 'play', 'next']) this.action(action).hidden = count < 2
+      const hint = this.el('footer span')
+      hint.textContent = ''
+      if (count === 1) {
+        this.step(0)
+      } else if (count > 1) {
+        this.status.textContent = count + ' changes'
+        hint.textContent = 'Select a change to highlight it.'
+      } else if (this.changes.length) {
+        this.status.textContent = 'No matching changes'
+        hint.textContent = 'Choose All changes to clear the filter.'
+      } else {
+        this.status.textContent = 'No visible changes'
+      }
       this.buttons()
     }
     buttons() {
@@ -239,7 +257,7 @@ export function defineIsoDiff(tag = 'iso-diff') {
       } finally {
         this.syncing = false
       }
-      this.status.textContent = i + 1 + ' / ' + this.visible.length
+      this.status.textContent = this.visible.length === 1 ? '1 change' : i + 1 + ' / ' + this.visible.length
       for (const [j, button] of [...this.shadowRoot.querySelectorAll('li button')].entries()) {
         button.setAttribute('aria-current', String(i === j))
         if (i === j) {

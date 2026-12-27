@@ -25,7 +25,7 @@ export async function compareHead(file, engine, draft, signal) {
     sha = (await git('rev-parse', '--verify', 'HEAD')).trim()
   } catch (e) {
     if (e.code === 'ENOENT') throw Error('Install Git to compare revisions.')
-    throw Error('No Git HEAD here. Commit a baseline project first.')
+    throw Error('To review changes, save this project in a Git repository and commit it once.')
   }
   if (!/^[0-9a-f]{40,64}$/.test(sha)) throw Error('Cannot identify a Git revision.')
   const name = basename(file)
@@ -42,7 +42,7 @@ export async function compareHead(file, engine, draft, signal) {
       ':(literal)' + policyName,
     )
   ).split('\0')
-  if (!tracked.includes(name)) throw Error('Untracked project. Commit it to compare with HEAD.')
+  if (!tracked.includes(name)) throw Error('Commit this project to Git before reviewing changes.')
   const original = engine.open(await read(name))
   const candidate = engine.open(draft)
   await engine.render(original, { signal })
