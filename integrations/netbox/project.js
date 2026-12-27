@@ -50,7 +50,20 @@ export function project(data, layer, previous) {
   const groups = new Map(data.vlans.map((v) => [v.key, []]))
   for (const link of data.logical)
     if (degrees.get(link.from) === 1) groups.get(link.to)?.push(link.from)
-  if (!physical) {
+  // A single small switch or VLAN has four clear approach axes. Give each
+  // leaf its own direction instead of bending several links around one row.
+  // Preserve rack columns, explicit positions and all previous snapshots.
+  const hub = all.find((n) => degrees.get(n.key) === all.length - 1)
+  const leaves = all.filter((n) => n !== hub)
+  if (
+    !old && hub && (!physical || racks.length === 1) &&
+    leaves.length >= 2 && leaves.length <= 4 &&
+    leaves.every((n) => degrees.get(n.key) === 1)
+  ) {
+    place(hub.key, 560, 440)
+    const axes = [[0, 440], [1120, 440], [560, 0], [560, 880]]
+    leaves.forEach((leaf, i) => place(leaf.key, ...axes[i]))
+  } else if (!physical) {
     let y = 0
     for (const [v, members] of groups) {
       const rows = Math.max(1, Math.ceil(members.length / 2))
@@ -84,7 +97,7 @@ export function project(data, layer, previous) {
       : device
         ? 'logical'
         : 'vlan'
-    if (!previousPart && physical) {
+    if (!previousPart && physical && !coords.has(id)) {
       const x = racks.indexOf(item.rack?.id)
       const i = row.get(x) ?? 0
       row.set(x, i + 1)

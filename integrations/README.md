@@ -24,7 +24,7 @@ These integrations are previews built from this checkout. Use an artifact for yo
 | Embed a viewer or editor | [HTML, Node, React, Vue](sdk/) | The host owns the commit and can reject it. |
 | Review a proposed change | [GitHub Action](action/), [GitLab CI](gitlab/) or [local MCP exercise](agent/) | Read-only reports and a separate candidate. |
 | Keep documentation in sync | [Static site examples](examples/) or [MkDocs](mkdocs/) | Edit the source document, then rebuild. |
-| Trace physical cables or VLANs | [NetBox importer](netbox/) | A new folder of editable projects. No write-back. |
+| Trace physical cables or VLANs | [NetBox 4.7.8 plugin](netbox/plugin/) or [standalone importer](netbox/) | Download a copy for Studio. No write-back. |
 
 ## Which change would you merge?
 

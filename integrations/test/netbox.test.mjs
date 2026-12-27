@@ -143,3 +143,28 @@ test('NetBox: CLI creates two editable projects and four traceable views without
   assert.notEqual(build('--file', path, '--previous', before, absent).status, 0)
   assert.equal(existsSync(absent), false)
 })
+
+test('NetBox: small stars give every member a distinct axis and retain existing positions', () => {
+  for (const layer of ['physical', 'logical']) {
+    for (const count of [2, 3, 4]) {
+      const devices = Array.from({ length: count }, (_, i) => ({ key: 'd' + i, label: 'Host ' + i }))
+      const hub = { key: layer === 'physical' ? 'd9' : 'v9', label: 'Center' }
+      const links = devices.map(({ key }) => ({ from: key, to: hub.key }))
+      const data = { devices, vlans: [], physical: [], logical: [], [layer]: links }
+      if (layer === 'physical') devices.push(hub)
+      else data.vlans.push(hub)
+      const initial = project(data, layer)
+      const pos = initial.layout_state.positions
+      const axes = links.map(({ from }) => {
+        const dx = pos[from].x - pos[hub.key].x
+        const dy = pos[from].y - pos[hub.key].y
+        assert.ok(dx === 0 || dy === 0)
+        assert.ok(dx || dy)
+        return [Math.sign(dx), Math.sign(dy)].join()
+      })
+      assert.equal(new Set(axes).size, count)
+      links.reverse()
+      assert.deepEqual(project(data, layer, initial).layout_state.positions, pos)
+    }
+  }
+})
