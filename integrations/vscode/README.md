@@ -24,6 +24,6 @@ Select **Review changes** to see the connections added or removed by the current
 
 In a trusted, local `.isotopo.json` text editor, run **iso-topology: Edit Diagram to the Side**. The default editor stays as text. In the visual pane, select a cable, change its ends and label, then click **Apply edit**. Dragging a device applies the move on drop. Each action makes one undoable change in the VS Code document. Save and undo from the text pane. VS Code's Auto Save setting still applies.
 
-**Review changes** shows both diagrams and any policy results for the unsaved buffer. Git must have a committed copy of this project. Switch projections or step through the changes, then choose **Return to editor**. Comparison never writes the file.
+**Review changes** shows both diagrams and any policy results for the unsaved buffer. Git must have a committed copy of this project. Switch projections or step through the changes, then choose **Return to editor**. To share both revisions, choose **Export SVG** for a side-by-side image or **Animated SVG** for a replay. Both use the VS Code file picker and keep the project unchanged.
 
 If someone changes the text while you are typing, copy your pending fields before choosing **Discard fields and reload**. Only applied changes belong to the text buffer. Unapplied fields disappear when you close the visual pane.

@@ -92,6 +92,12 @@ def test(browser, engine, url):
     page.locator("[data-action=in]").click()
     assert page.evaluate("app.panes.every(p=>p.viewport.scale>1)")
     page.locator("[data-action=fit]").click()
+    page.evaluate("""() => app.addEventListener('exportrequest', e => {
+        e.preventDefault()
+        window.request = e.detail
+    }, {once: true})""")
+    page.locator("[data-action=motion]").click()
+    assert page.evaluate("window.request.animated && window.request.projection === app.view.value")
     for key in ("static", "motion"):
         if engine == "chromium":
             with page.expect_download() as result:

@@ -1,3 +1,4 @@
+import { exportViews } from '../sdk/changes.js'
 import { exportMenu, exportStyle } from './export-menu.mjs'
 import { decodePNG, saveImage } from './export.mjs'
 import * as vscode from 'vscode'
@@ -124,6 +125,19 @@ export function registerVisualEditor(context, binary) {
                 const diagram = await render(source)
                 check()
                 await saveImage(doc, projection, diagram.svg, png, current)
+                return send({ id, result: true })
+              } else if (action === 'exportComparison') {
+                if (projection !== 'iso' && projection !== 'top') throw Error('Unknown view.')
+                const pair = baseline
+                if (pair?.version !== version) throw Error('Compare the current version first.')
+                const before = await render(pair.original)
+                check()
+                const after = await render(source)
+                check()
+                const motion = message.animated === true
+                const name = projection + (motion ? '-comparison.motion' : '-comparison')
+                await saveImage(doc, name, exportViews(before, after, motion), undefined,
+                  () => current() && baseline === pair)
                 return send({ id, result: true })
               } else if (action === 'compare') {
                 const { original, summary } = template

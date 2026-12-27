@@ -275,6 +275,12 @@ export function defineIsoDiff(tag = 'iso-diff') {
       return exportViews(...this.results, animated)
     }
     download(animated) {
+      // Embedded hosts may need a native save dialog instead of an anchor download.
+      const request = new CustomEvent('exportrequest', {
+        detail: { animated, projection: this.view.value },
+        cancelable: true,
+      })
+      if (!this.dispatchEvent(request)) return
       const url = URL.createObjectURL(
         new Blob([this.exportSVG(animated)], { type: 'image/svg+xml' }),
       )

@@ -66,6 +66,18 @@ async function exportView(kind) {
 document.querySelector('#save').onclick = () => exportView('svg')
 document.querySelector('#png').onclick = () => exportView('png')
 
+diff.addEventListener('exportrequest', async (event) => {
+  event.preventDefault()
+  if (diff.hidden || guarded || !reload.hidden) return
+  const rev = version
+  try {
+    const { projection, animated } = event.detail
+    await call('exportComparison', { projection, animated })
+  } catch (error) {
+    if (rev === version && !diff.hidden) status.textContent = error.message
+  }
+})
+
 function resetComparison() {
   diff.close()
   diff.hidden = true

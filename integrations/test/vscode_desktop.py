@@ -98,6 +98,14 @@ def run(page, source, out):
         page.screenshot(path=out / (name + '.png'))
         print(name, flush=True)
 
+    def save_dialog(dest):
+        dialog = page.locator('.quick-input-widget input:visible').first
+        expect(dialog).to_have_value(re.compile(r'.*' + re.escape(dest.name) + '$'))
+        assert Path(dialog.input_value()).resolve() == dest.resolve()
+        dialog.press('Enter')
+        wait_for(page, lambda: dest.exists() and dest.stat().st_size, f'{dest.name} was not written')
+        expect(dialog).not_to_be_visible()
+
     def export(view, projection, kind, *, draft=False):
         dest = source.parent / f'office-{projection}.{kind}'
         assert not dest.exists()
@@ -105,12 +113,7 @@ def run(page, source, out):
         if kind == 'svg':
             shot(('draft' if draft else projection) + '-menu')
         view.locator('#save' if kind == 'svg' else '#png').click()
-        dialog = page.locator('.quick-input-widget input:visible').first
-        expect(dialog).to_have_value(re.compile(r'.*' + re.escape(dest.name) + '$'))
-        assert Path(dialog.input_value()).resolve() == dest.resolve()
-        dialog.press('Enter')
-        wait_for(page, lambda: dest.exists() and dest.stat().st_size, f'{dest.name} was not written')
-        expect(dialog).not_to_be_visible()
+        save_dialog(dest)
         return dest
 
     try:
@@ -180,6 +183,17 @@ def run(page, source, out):
         expect(editor.locator('body > pre')).to_contain_text('0 moved')
         expect(editor.locator('body > pre')).to_contain_text('8 unchanged routes')
         shot('review')
+        for action, suffix in [('static', '.svg'), ('motion', '.motion.svg')]:
+            dest = source.parent / ('office-top-comparison' + suffix)
+            editor.locator(f'iso-diff button[data-action={action}]').click()
+            save_dialog(dest)
+            svg = dest.read_bytes()
+            pair = ElementTree.fromstring(svg).findall('.//{*}image')
+            assert len(pair) == 2
+            assert (b'@keyframes reveal' in svg) == (action == 'motion')
+            for layer, path in zip(pair, [out / 'office-top.svg', out / 'draft.svg']):
+                assert base64.b64decode(layer.attrib['href'].split(',')[1]) == path.read_bytes()
+            shutil.copy2(dest, out)
         assert source.read_bytes() == original
         editor.locator('#compare').click()
         page.keyboard.press('Meta+s' if sys.platform == 'darwin' else 'Control+s')
@@ -198,6 +212,11 @@ def run(page, source, out):
 
 
 def desktop(code, package, out):
+    if sys.platform == 'darwin' and not code.is_file():
+        # Some test-electron versions still return MacOS/Electron.
+        import plistlib
+        info = plistlib.loads((code.parents[1] / 'Info.plist').read_bytes())
+        code = code.with_name(info['CFBundleExecutable'])
     app = (code.parents[1] / 'Resources' if sys.platform == 'darwin'
            else code.parent / 'resources') / 'app'
     if sys.platform == 'win32' and not (app / 'package.json').is_file():
