@@ -17,6 +17,8 @@ These integrations are previews built from this checkout. Use an artifact for yo
 | Inspect the office in 3D | [glTF scene](export/#check-the-office-layout-in-3d) | One-way geometry export. |
 | Inspect a diagram in PyCharm | [JetBrains plugin](jetbrains/) | Preview, jump to an issue or export SVG on Apple Silicon. |
 | Edit in a split view | [VS Code desktop](vscode/) | Apply to the text buffer. Save and undo in VS Code. |
+| Publish a private project as a picture | [WordPress block](wordpress/) | Preview locally. Upload only the PNG and optionally link a public copy. |
+| Take diagrams into a notebook | [Joplin and Logseq](notes/) | Create offline attachments and check references after moving blocks. |
 | Embed a diagram in notes | [Obsidian desktop](obsidian/) | Edit an inline block or open the linked project. |
 | Embed a viewer or editor | [HTML, Node, React, Vue](sdk/) | The host owns the commit and can reject it. |
 | Review a proposed change | [GitHub Action](action/), [GitLab CI](gitlab/) or [local MCP exercise](agent/) | Read-only reports and a separate candidate. |

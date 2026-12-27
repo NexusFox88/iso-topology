@@ -126,6 +126,17 @@ jobs:
           path: dist/Office.zip
           retention-days: 7
           if-no-files-found: error
+      - name: Build the WordPress block and check script-free output
+        run: |
+          node integrations/wordpress/build.mjs
+          python integrations/test/wordpress.py dist/wordpress/iso-topology
+          (cd dist/wordpress && zip -qr ../iso-topology-wordpress.zip iso-topology)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wordpress-block
+          path: dist/iso-topology-wordpress.zip
+          retention-days: 7
+          if-no-files-found: error
       - name: Package the read-only web extension
         run: |
           node integrations/vscode-web/build.mjs
