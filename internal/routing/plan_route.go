@@ -112,18 +112,15 @@ func RouteCost(pts [][2]float64, fr, to geometry.PlanRect, nodes []geometry.Plan
 	return cost
 }
 
-func RoutePlanGeometry(n *model.Node, rects []geometry.PlanRect, optimize bool) (byID map[string]geometry.PlanRect, edges []scene.PlanEdge) {
+// PlanEndpoints resolves connector ownership in authored order. An
+// isometric observation already has routes, but needs these same footprints.
+func PlanEndpoints(n *model.Node, rects []geometry.PlanRect) (byID map[string]geometry.PlanRect, edges []scene.PlanEdge) {
 	byID = map[string]geometry.PlanRect{}
-	var leaves []geometry.PlanRect
 	for _, r := range rects {
 		if r.Id != "" {
 			byID[r.Id] = r
 		}
-		if !r.Container {
-			leaves = append(leaves, r)
-		}
 	}
-	var placed [][][2]float64
 	for ci, c := range n.Connectors {
 		if c == nil {
 			continue
@@ -147,6 +144,22 @@ func RoutePlanGeometry(n *model.Node, rects []geometry.PlanRect, optimize bool) 
 			copy.Waypoints3D = c.PlanWaypoints
 			c = &copy
 		}
+		edges = append(edges, scene.PlanEdge{Ci: ci, C: c, From: fr, To: to})
+	}
+	return
+}
+
+func RoutePlanGeometry(n *model.Node, rects []geometry.PlanRect, optimize bool) (byID map[string]geometry.PlanRect, edges []scene.PlanEdge) {
+	byID, edges = PlanEndpoints(n, rects)
+	var leaves []geometry.PlanRect
+	for _, r := range rects {
+		if !r.Container {
+			leaves = append(leaves, r)
+		}
+	}
+	var placed [][][2]float64
+	for i := range edges {
+		c, fr, to := edges[i].C, edges[i].From, edges[i].To
 		var pts [][2]float64
 		switch {
 		case len(c.Waypoints3D) > 0 && (c.Routing == "orthogonal" || c.Routing == "orthogonal2"):
@@ -177,7 +190,7 @@ func RoutePlanGeometry(n *model.Node, rects []geometry.PlanRect, optimize bool) 
 			pts = planRoute(fr, to)
 		}
 		placed = append(placed, pts)
-		edges = append(edges, scene.PlanEdge{Ci: ci, C: c, From: fr, To: to, Pts: pts})
+		edges[i].Pts = pts
 	}
 	return
 }

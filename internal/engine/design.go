@@ -41,7 +41,15 @@ func DesignSceneForEdit(doc *model.Document, options DesignOptions, accepted *De
 			}
 		}
 	}
-	return editing.DesignSceneForEdit(doc, options, RenderSceneWithReport, accepted)
+	// Measure both widths in one SVG pass. Service checks consume the last
+	// (standard) width before editing selects the actual presentation width.
+	candidate := func(d *model.Document, width float64) (render.SceneResult, diagnostics.RenderReport) {
+		if d.Canvas != nil && d.Canvas.IconMode != "" && width != diagnostics.DefaultDisplayWidth {
+			return renderViewWithReport(d, false, width, diagnostics.DefaultDisplayWidth)
+		}
+		return RenderProjectWithReport(d, width)
+	}
+	return editing.DesignSceneForEdit(doc, options, candidate, accepted)
 }
 
 // BuildReadingBundle coordinates transient detail views with the same final

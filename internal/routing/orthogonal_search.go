@@ -220,7 +220,7 @@ func searchCorridor(src, dst RouterAnchor, obstacles []geometry.PlanRect, placed
 		return nil
 	}
 
-	// Per-grid-edge cost, precomputed once (Dijkstra visits edges from both
+	// Price only visited edges, once per direction pair (search visits them from both
 	// directions). hCost[j*nx+i] prices (i,j)→(i+1,j); vCost (i,j)→(i,j+1).
 	segCost := func(ax, ay, bx, by float64) float64 {
 		c := r2LenCost * (math.Abs(bx-ax) + math.Abs(by-ay))
@@ -254,19 +254,6 @@ func searchCorridor(src, dst RouterAnchor, obstacles []geometry.PlanRect, placed
 	}
 	hCost := make([]float64, nx*ny)
 	vCost := make([]float64, nx*ny)
-	if budget == nil {
-		for j := 0; j < ny; j++ {
-			for i := 0; i < nx; i++ {
-				if i+1 < nx {
-					hCost[j*nx+i] = segCost(xs[i], ys[j], xs[i+1], ys[j])
-				}
-				if j+1 < ny {
-					vCost[j*nx+i] = segCost(xs[i], ys[j], xs[i], ys[j+1])
-				}
-			}
-		}
-
-	}
 	hReady, vReady := make([]bool, nx*ny), make([]bool, nx*ny)
 	// Dijkstra over (cell, heading) states.
 	nStates := nx * ny * 4
@@ -292,7 +279,9 @@ func searchCorridor(src, dst RouterAnchor, obstacles []geometry.PlanRect, placed
 			return nil
 		}
 		it := heap.Pop(h).(r2Item)
-		if budget != nil && it.priority > arrival {
+		// Every additional edge and terminal bend has nonnegative cost.
+		// Finish equal-cost states so the existing heading tie-break still wins.
+		if it.priority > arrival {
 			break
 		}
 		if it.cost > dist[it.state] {
@@ -300,7 +289,7 @@ func searchCorridor(src, dst RouterAnchor, obstacles []geometry.PlanRect, placed
 		}
 		cell, d := it.state/4, it.state%4
 		i, j := cell%nx, cell/nx
-		if budget != nil && i == ti && j == tj && d != r2Dir(dst.DX, dst.DY) {
+		if i == ti && j == tj && d != r2Dir(dst.DX, dst.DY) {
 			total := it.cost
 			if d != r2Dir(dst.DX, dst.DY)^1 {
 				total += r2BendCost
@@ -311,50 +300,31 @@ func searchCorridor(src, dst RouterAnchor, obstacles []geometry.PlanRect, placed
 			if nd == d^1 {
 				continue // no immediate reversal (doubled-back segment)
 			}
-			ni, nj, ec := i, j, 0.0
-			if budget != nil {
-				xi, yj := i, j
-				if nd == 1 {
-					xi--
-				}
-				if nd == 3 {
-					yj--
-				}
-				if xi >= 0 && yj >= 0 && xi < nx && yj < ny {
-					idx := yj*nx + xi
-					if nd < 2 && xi+1 < nx && !hReady[idx] {
-						hCost[idx] = segCost(xs[xi], ys[yj], xs[xi+1], ys[yj])
-						hReady[idx] = true
-					}
-					if nd >= 2 && yj+1 < ny && !vReady[idx] {
-						vCost[idx] = segCost(xs[xi], ys[yj], xs[xi], ys[yj+1])
-						vReady[idx] = true
-					}
-				}
-			}
+			ni, nj := i, j
 			switch nd {
 			case 0:
-				if i+1 >= nx {
-					continue
-				}
-				ni, ec = i+1, hCost[j*nx+i]
+				ni++
 			case 1:
-				if i == 0 {
-					continue
-				}
-				ni, ec = i-1, hCost[j*nx+i-1]
+				ni--
 			case 2:
-				if j+1 >= ny {
-					continue
-				}
-				nj, ec = j+1, vCost[j*nx+i]
+				nj++
 			case 3:
-				if j == 0 {
-					continue
-				}
-				nj, ec = j-1, vCost[(j-1)*nx+i]
+				nj--
 			}
-			c := it.cost + ec
+			if ni < 0 || ni >= nx || nj < 0 || nj >= ny {
+				continue
+			}
+			xi, yj := min(i, ni), min(j, nj)
+			idx := yj*nx + xi
+			cost, ready := hCost, hReady
+			if nd >= 2 {
+				cost, ready = vCost, vReady
+			}
+			if !ready[idx] {
+				cost[idx] = segCost(xs[xi], ys[yj], xs[max(i, ni)], ys[max(j, nj)])
+				ready[idx] = true
+			}
+			c := it.cost + cost[idx]
 			if nd != d {
 				c += r2BendCost
 			}

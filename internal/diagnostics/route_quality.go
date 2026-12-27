@@ -25,13 +25,7 @@ func RoutingDefectSum(r ReadabilityReport) float64 {
 // attributed per connector so the actuator knows which edge to escalate.
 func RoutingDefectConnectors(scene *model.Node, theme *model.Theme, canvas *model.Canvas) map[int]bool {
 	n := scenepkg.CloneSceneForEval(scene)
-	rects, _, edges := render.BuildPlanModel(n, theme, canvas)
-	real := IsoCollectedRoutes(n, theme, canvas, false)
-	for i := range edges {
-		if r, ok := real[edges[i].Ci]; ok {
-			edges[i].Pts = r
-		}
-	}
+	rects, edges := isoScoreGeometry(n, theme, canvas, IsoCollectedRoutes(n, theme, canvas, false))
 	var leaves []geometry.PlanRect
 	for _, r := range rects {
 		if !r.Container {

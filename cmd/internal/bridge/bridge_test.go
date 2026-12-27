@@ -181,6 +181,37 @@ func TestWorkerEditPreview(t *testing.T) {
 			t.Fatal("preview and independent render disagree or stale preparation survived")
 		}
 	}
+	t.Run("warnings survive projection switches and edits", func(t *testing.T) {
+		p, err := iso.ParseDesignProject([]byte(initial))
+		if err != nil {
+			t.Fatal(err)
+		}
+		p.Source += "\nextraKeyForTest: true\n"
+		raw, err := json.Marshal(p)
+		if err != nil {
+			t.Fatal(err)
+		}
+		var s Session
+		first := s.Execute(render(string(raw), "iso"))
+		if first.Error != nil || len(first.Nodes) == 0 || len(first.Issues) == 0 || !strings.Contains(first.Issues[len(first.Issues)-1].Message, "extraKeyForTest") {
+			t.Fatalf("missing source warning: %v %v", first.Error, first.Issues)
+		}
+		first.Nodes[0] = "changed"
+		first.Issues[len(first.Issues)-1].Message = "changed"
+		parity(&s, render(string(raw), "top"))
+		x := s.EditSource(request(Request{Protocol: 1, Operation: "edit", Format: "project", Source: string(raw),
+			Edit: &iso.EditOp{Kind: "set-field", Target: "node", ID: "build", Fields: map[string]string{"label": "Runner 02"}}}))
+		if x.Error != nil || x.State == nil || !strings.Contains(x.Source, "extraKeyForTest") {
+			t.Fatalf("warning source lost on edit: %v", x.Error)
+		}
+		p.Source, p.State = x.Source, *x.State
+		raw, err = json.Marshal(p)
+		if err != nil {
+			t.Fatal(err)
+		}
+		parity(&s, render(string(raw), "iso"))
+		parity(&s, render(string(raw), "top"))
+	})
 	for _, view := range []string{"iso", "top"} {
 		t.Run(view, func(t *testing.T) {
 			var s Session

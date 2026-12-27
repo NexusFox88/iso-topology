@@ -1,6 +1,7 @@
 package input
 
 import (
+	"bytes"
 	"encoding/json"
 	"fmt"
 	"strings"
@@ -23,6 +24,30 @@ func parseYAML(data []byte, resolve bool) (*model.Document, error) {
 	if err := yaml.Unmarshal([]byte(normalizeFlowColons(string(data))), doc); err != nil {
 		return nil, fmt.Errorf("isotopo: yaml parse: %w", err)
 	}
+	return finishYAML(doc, data, resolve)
+}
+
+// ParseKnownYAML combines the strict field check and the rendering parse
+// when both decoders would see identical bytes. A nil result tells a preview
+// caller to use the regular parser and lint the original spelling separately.
+func ParseKnownYAML(data []byte) *model.Document {
+	if normalizeFlowColons(string(data)) != string(data) {
+		return nil
+	}
+	doc := &model.Document{}
+	dec := yaml.NewDecoder(bytes.NewReader(data))
+	dec.KnownFields(true)
+	if dec.Decode(doc) != nil {
+		return nil
+	}
+	resolved, err := finishYAML(doc, data, true)
+	if err != nil {
+		return nil
+	}
+	return resolved
+}
+
+func finishYAML(doc *model.Document, data []byte, resolve bool) (*model.Document, error) {
 	normalizeDoc(doc)
 	if !resolve {
 		return doc, nil

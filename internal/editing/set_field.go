@@ -97,7 +97,7 @@ func applySetField(src []byte, op EditOp) ([]byte, error) {
 }
 
 // PreviewFieldEdit reuses the accepted project for the target lookup and
-// returns the parsed result to the renderer. The caller must have matched
+// returns a parsed document with no unknown keys. The caller must have matched
 // the exact YAML project. Use the regular edit path for any other case,
 // including failures, so it can report the original diagnostic.
 func PreviewFieldEdit(src string, op EditOp, before DesignResult, maxBytes int) ([]byte, *model.Document) {
@@ -127,8 +127,8 @@ func PreviewFieldEdit(src string, op EditOp, before DesignResult, maxBytes int) 
 		return nil, nil
 	}
 	next = PreservePlainLabel(src, next, op)
-	parsed, err := input.ParseYAML(next)
-	if err != nil {
+	parsed := input.ParseKnownYAML(next)
+	if parsed == nil {
 		return nil, nil
 	}
 	if op.Target == "node" {

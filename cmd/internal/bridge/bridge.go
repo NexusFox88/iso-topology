@@ -8,6 +8,7 @@ import (
 	"fmt"
 	"io"
 	"reflect"
+	"slices"
 	"strings"
 
 	iso "github.com/NexusFox88/iso-topology"
@@ -75,6 +76,8 @@ func failure(code, path, message string) Response {
 type Session struct {
 	source   string
 	design   iso.DesignResult
+	nodes    []string
+	issues   []iso.Issue
 	prepared *preview
 }
 
@@ -155,6 +158,12 @@ func (session *Session) execute(raw []byte, sourceOnly bool) (out Response) {
 	var design iso.DesignResult
 	if r.Format == "project" {
 		project = r.Source
+		if r.Edit == nil && project != "" && session.source == project {
+			// Switching projection doesn't change the validated source. Keep
+			// the new view's render and SVG checks, and return private slices.
+			out = Response{Protocol: 1, Nodes: slices.Clone(session.nodes), Issues: slices.Clone(session.issues)}
+			return session.renderProject(r, project, session.design, out)
+		}
 		p, err := iso.ParseDesignProject([]byte(r.Source))
 		if err != nil {
 			return failure("invalidInput", "source", err.Error())
@@ -188,6 +197,7 @@ func (session *Session) execute(raw []byte, sourceOnly bool) (out Response) {
 	}
 	opts := iso.DesignOptions{Previous: previous}
 	out = Response{Protocol: 1}
+	knownFields := false
 	if r.Edit != nil {
 		var edited []byte
 		// The original parse is not valid for an edited document.
@@ -198,6 +208,7 @@ func (session *Session) execute(raw []byte, sourceOnly bool) (out Response) {
 				edited, doc = editing.PreviewFieldEdit(r.Source, *r.Edit, session.design, MaxSource)
 			}
 			if doc != nil {
+				knownFields = true
 				opts.Previous = &session.design.State
 			} else {
 				var state iso.LayoutState
@@ -242,7 +253,10 @@ func (session *Session) execute(raw []byte, sourceOnly bool) (out Response) {
 	if len(out.Nodes) > MaxNodes {
 		return failure("limitExceeded", "edit", "The edit exceeds 40 nodes.")
 	}
-	out.Issues = append(iso.Validate(doc), iso.UnknownKeyIssues([]byte(r.Source))...)
+	out.Issues = iso.Validate(doc)
+	if !knownFields {
+		out.Issues = append(out.Issues, iso.UnknownKeyIssues([]byte(r.Source))...)
+	}
 	for _, issue := range out.Issues {
 		if issue.Severity == iso.SeverityError {
 			return Response{Protocol: 1, Issues: out.Issues, Error: &Problem{"invalidInput", issue.Path, issue.Message}}
@@ -250,13 +264,9 @@ func (session *Session) execute(raw []byte, sourceOnly bool) (out Response) {
 	}
 	if previous != nil {
 		if r.Edit == nil {
-			if session.source == project {
-				design = session.design
-			} else {
-				design, err = iso.DesignScene(doc, opts)
-				if err != nil {
-					return failure("invalidInput", "source", err.Error())
-				}
+			design, err = iso.DesignScene(doc, opts)
+			if err != nil {
+				return failure("invalidInput", "source", err.Error())
 			}
 		}
 		result := session.renderProject(r, project, design, out)
@@ -292,8 +302,9 @@ func (session *Session) renderProject(r Request, project string, design iso.Desi
 		scene = iso.RenderSceneWithInteraction(doc)
 	}
 	out = checked(out, doc, scene)
-	if out.Error == nil && r.Edit == nil {
+	if out.Error == nil && r.Edit == nil && session.source != project {
 		session.source, session.design = project, design
+		session.nodes, session.issues = slices.Clone(out.Nodes), slices.Clone(out.Issues)
 	}
 	return out
 }
