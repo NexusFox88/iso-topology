@@ -70,6 +70,29 @@ jobs:
             dist/review/
           retention-days: 7
           if-no-files-found: error
+      - name: Install the VSIX, export both views and save a reviewed edit
+        shell: bash
+        run: |
+          python -m pip install playwright==1.56.0 Pillow==12.2.0
+          (cd integrations && node --input-type=commonjs <<'NODE'
+          const { download } = require('@vscode/test-electron')
+          const cachePath = require('node:path').join(process.env.RUNNER_TEMP, 'code-test')
+          download({ version: '1.147.0', cachePath }).then(exe =>
+            require('node:fs').writeFileSync('../dist/code-path.txt', exe))
+          NODE
+          )
+          display=()
+          if [[ "$RUNNER_OS" == Linux ]]; then
+            display=(xvfb-run -a --server-args="-screen 0 1600x1050x24")
+          fi
+          "${display[@]}" python integrations/test/vscode_desktop.py "$(cat dist/code-path.txt)" dist/vscode/*.vsix dist/desktop-ui
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: desktop-ui-${{ runner.os }}
+          path: dist/desktop-ui/
+          retention-days: 7
+          if-no-files-found: warn
   browser:
     runs-on: ubuntu-24.04
     timeout-minutes: 25

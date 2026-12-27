@@ -1,0 +1,243 @@
+"""Install the built VSIX in a disposable desktop and exercise the C17 handoff."""
+
+import argparse
+import base64
+import hashlib
+import json
+import os
+from pathlib import Path
+import platform
+import re
+import shutil
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+from time import monotonic, sleep
+from xml.etree import ElementTree
+
+from PIL import Image
+from playwright.sync_api import Error, expect, sync_playwright
+
+ROOT = Path(__file__).resolve().parents[2]
+NETWORK = ROOT / 'docs/assets/office-network'
+SETTINGS = {
+    'telemetry.telemetryLevel': 'off',
+    'workbench.startupEditor': 'none',
+    'workbench.tips.enabled': False,
+    'chat.disableAIFeatures': True,
+    'update.mode': 'none',
+    'extensions.autoUpdate': False,
+    'workbench.welcomePage.walkthroughs.openOnInstall': False,
+    'workbench.secondarySideBar.defaultVisibility': 'hidden',
+    'workbench.activityBar.location': 'hidden',
+    'workbench.sideBar.location': 'left',
+    'editor.minimap.enabled': False,
+    'editor.wordWrap': 'on',
+    'editor.stickyScroll.enabled': False,
+    'breadcrumbs.enabled': False,
+    'files.simpleDialog.enable': True,
+    'files.autoSave': 'off',
+    'window.restoreWindows': 'none',
+    'workbench.colorTheme': 'Default Dark Modern',
+    'window.newWindowDimensions': 'maximized',
+}
+
+
+def fixture(folder):
+    folder.mkdir()
+    path = folder / 'office.isotopo.json'
+    shutil.copyfile(NETWORK / 'before.isotopo.json', path)
+    shutil.copyfile(ROOT / 'integrations/test/c17.policy.json', folder / 'office.policy.json')
+
+    def git(*args):
+        return subprocess.check_output(['git', *args], cwd=folder, text=True).strip()
+
+    git('init', '-q')
+    git('-c', 'core.autocrlf=false', 'add', '.')
+    base = git('-c', 'user.name=Fixture', '-c', 'user.email=', 'commit-tree',
+               git('write-tree'), '-m', 'Office network')
+    git('update-ref', 'HEAD', base)
+    return path
+
+
+def wait_for(page, condition, message, timeout=20):
+    until = monotonic() + timeout
+    while monotonic() < until:
+        value = condition()
+        if value:
+            return value
+        page.wait_for_timeout(100)
+    raise AssertionError(message)
+
+
+def webview(page, selector):
+    def find():
+        for frame in page.frames:
+            if frame == page.main_frame or frame.is_detached():
+                continue
+            try:
+                if frame.locator(selector).count():
+                    return frame
+            except Error:
+                # Opening the editor disposes the previous panel asynchronously.
+                if not frame.is_detached():
+                    raise
+        return None
+
+    return wait_for(page, find, 'Missing webview ' + selector)
+
+
+def run(page, source, out):
+    original = source.read_bytes()
+    approved = (NETWORK / 'office-network.isotopo.json').read_bytes()
+    results = {}
+    page.set_default_timeout(20000)
+
+    def shot(name):
+        page.wait_for_timeout(260)
+        page.screenshot(path=out / (name + '.png'))
+        print(name, flush=True)
+
+    def export(view, projection, kind):
+        dest = source.parent / f'office-{projection}.{kind}'
+        assert not dest.exists()
+        view.locator('#options').click()
+        if kind == 'svg':
+            shot(projection + '-menu')
+        view.locator('#save' if kind == 'svg' else '#png').click()
+        dialog = page.locator('.quick-input-widget input:visible').first
+        expect(dialog).to_have_value(re.compile(r'.*' + re.escape(dest.name) + '$'))
+        assert Path(dialog.input_value()).resolve() == dest.resolve()
+        dialog.press('Enter')
+        wait_for(page, lambda: dest.exists() and dest.stat().st_size, f'{dest.name} was not written')
+        expect(dialog).not_to_be_visible()
+        return dest
+
+    try:
+        page.get_by_label('Open Preview to the Side', exact=True).click()
+        preview = webview(page, '#options')
+        expect(preview.locator('footer span')).to_contain_text('9 nodes')
+        preview.locator('#head').click()
+        expect(preview.locator('aside')).to_contain_text('Changes requested')
+        shot('before')
+        preview.locator('#head').click()
+        for projection in ['iso', 'top']:
+            if projection == 'top':
+                preview.locator('#top').click()
+            image = preview.locator('main img')
+            expect(image).to_have_attribute('alt', source.name + ' · ' + projection)
+            preview.wait_for_function("document.querySelector('main img').naturalWidth > 0")
+            expected = base64.b64decode(image.get_attribute('src').split(',')[1])
+            shot(projection)
+            svg = export(preview, projection, 'svg')
+            assert svg.read_bytes() == expected
+            attrs = ElementTree.fromstring(expected).attrib
+            assert attrs.get('data-projection', 'iso') == projection
+            png = export(preview, projection, 'png')
+            with Image.open(png) as pixels:
+                assert pixels.format == 'PNG'
+                assert pixels.width > 1000 and pixels.height > 1000
+                assert max(pixels.size) <= 4096
+                assert abs(pixels.width / pixels.height - float(attrs['width']) / float(attrs['height'])) < 0.002
+                assert pixels.convert('RGB').getcolors(64) is None
+                results[projection] = dict(size=pixels.size, svg=hashlib.sha256(expected).hexdigest())
+            for path in (png, svg):
+                shutil.copy2(path, out)
+            assert source.read_bytes() == original
+        preview.locator('#edit').click()
+        editor = webview(page, 'iso-editor')
+        item = editor.locator('iso-editor [name=item]')
+        expect(item.locator('option[value="edge:8"]')).to_have_text('C17 · A08')
+        editor.wait_for_function("document.querySelector('iso-editor').view==='top'")
+        item.select_option('edge:8')
+        editor.locator('iso-editor [name=from]').select_option('sw_b.port-right')
+        editor.locator('iso-editor [name=to]').select_option('build.port-left')
+        editor.locator('iso-editor [name=label]').fill('C17 · B08')
+        shot('reconnect')
+        editor.get_by_role('button', name='Apply edit', exact=True).click()
+        expect(item.locator('option:checked')).to_have_text('C17 · B08')
+        assert source.read_bytes() == original
+        editor.locator('#compare').click()
+        expect(editor.locator('iso-diff li button')).to_have_count(2)
+        expect(editor.locator('body > pre')).to_contain_text('Checks passed')
+        expect(editor.locator('body > pre')).to_contain_text('0 moved')
+        expect(editor.locator('body > pre')).to_contain_text('8 unchanged routes')
+        shot('review')
+        assert source.read_bytes() == original
+        editor.locator('#compare').click()
+        page.keyboard.press('Meta+s' if sys.platform == 'darwin' else 'Control+s')
+        wait_for(page, lambda: source.exists() and source.read_bytes() == approved,
+                 'Saved revision differs from reference')
+        shot('saved')
+        shutil.copy2(source, out)
+        print('C17 saved byte for byte', flush=True)
+        return results
+    except Exception:
+        shot('failure')
+        for f in page.frames[1:]:
+            if f.locator('body').count():
+                print(f.locator('body').inner_text()[:300])
+        raise
+
+
+def desktop(code, package, out):
+    app = (code.parents[1] / 'Resources' if sys.platform == 'darwin'
+           else code.parent / 'resources') / 'app'
+    version = json.loads((app / 'package.json').read_bytes())['version']
+    print('Host', version, platform.system(), platform.machine(), package.name, flush=True)
+    with TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
+        root = Path(tmp)
+        source = fixture(root / 'Cable lab')
+        profile = root / 'profile'
+        user = profile / 'User'
+        user.mkdir(parents=True)
+        (user / 'settings.json').write_text(json.dumps(SETTINGS))
+        flags = ['--user-data-dir', str(profile), '--extensions-dir', str(root / 'extensions')]
+        env = os.environ.copy()
+        env.pop('VSCODE_IPC_HOOK_CLI', None)
+        env.pop('ELECTRON_RUN_AS_NODE', None)
+        subprocess.run([code, app / 'out/cli.js', *flags, '--install-extension', package, '--force'],
+                       check=True, env=dict(env, ELECTRON_RUN_AS_NODE='1'), timeout=90)
+        # Only the bundled sample is trusted. Never reuse a user's profile or folder.
+        process = subprocess.Popen([code, *flags, '--disable-workspace-trust', '--skip-welcome',
+                                    '--skip-release-notes', '--disable-updates', '--disable-gpu',
+                                    '--remote-debugging-port=0', '--new-window', source], env=env)
+        try:
+            with sync_playwright() as pw:
+                port_file = profile / 'DevToolsActivePort'
+                for _ in range(400):
+                    if port_file.exists() and port_file.stat().st_size:
+                        break
+                    if process.poll() is not None:
+                        raise RuntimeError('Desktop exited during startup')
+                    sleep(.1)
+                port = port_file.read_text().splitlines()[0]
+                browser = pw.chromium.connect_over_cdp('http://127.0.0.1:' + port)
+                ctx = browser.contexts[0]
+                page = next((p for p in ctx.pages if 'workbench' in p.url), None)
+                if not page:
+                    page = ctx.pages[0] if ctx.pages else ctx.wait_for_event('page')
+                    page.wait_for_url('**/*workbench*.html*')
+                results = run(page, source, out)
+                page.close()
+                results.update(version=version, os=platform.system(), arch=platform.machine(),
+                               vsix=hashlib.sha256(package.read_bytes()).hexdigest())
+                (out / 'result.json').write_text(json.dumps(results, indent=2))
+        finally:
+            if process.poll() is None:
+                process.terminate()
+                try:
+                    process.wait(timeout=10)
+                except subprocess.TimeoutExpired:
+                    process.kill()
+                    process.wait()
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser()
+    parser.add_argument('code', type=Path)
+    parser.add_argument('vsix', type=Path)
+    parser.add_argument('output', type=Path)
+    args = parser.parse_args()
+    args.output.mkdir(parents=True, exist_ok=True)
+    desktop(args.code.resolve(), args.vsix.resolve(), args.output.resolve())
