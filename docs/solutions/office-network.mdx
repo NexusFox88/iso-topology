@@ -54,6 +54,21 @@ For the following previews, build from the linked source revision. The two check
 - **Ask an [agent](https://github.com/NexusFox88/iso-topology/tree/feature/plugin-ecosystem/integrations/agent) for a proposal.** Review the separate candidate against the ticket before replacing anything. Keep the [pull request check](https://github.com/NexusFox88/iso-topology/tree/feature/plugin-ecosystem/integrations/action) on the trusted base.
 - **Brief the team.** Rebuild the [site](https://github.com/NexusFox88/iso-topology/tree/feature/plugin-ecosystem/integrations/examples) from the accepted file or send the [offline slides and replay](https://github.com/NexusFox88/iso-topology/tree/feature/plugin-ecosystem/integrations/export). Include the project so the next engineer can edit it.
 
+### Preview the move in Cursor
+
+From the [integration source tree](https://github.com/NexusFox88/iso-topology/tree/feature/plugin-ecosystem/integrations/agent), run these commands at the repository root with Go and Node.js 20+. On Windows use `dist/isotopo-mcp.exe` in both commands.
+
+```sh
+go build -o dist/isotopo-mcp ./cmd/isotopo-mcp
+node integrations/agent/setup-cursor.mjs ../Office-C17 dist/isotopo-mcp
+```
+
+Open the new **Office-C17** folder in Cursor, review `.cursor/mcp.json` and enable **office-c17** for this folder under **Customize → MCPs**. Keep the configuration local. It contains paths on your machine.
+
+> Use only office-c17. Read the ticket. If it moves Build 02 from A08 to B08, preview it. Show me the changed ports and the links to the review and replay. Leave the original alone.
+
+Open `proposal/review.html`. Check that eight routes stayed put, then play the move. With the desktop extension, open `proposal/candidate.isotopo.json`, choose **Preview with Source → Plan** and click **Build 02** to find its YAML definition. For another run, choose a new folder.
+
 ## Give the agent a change ticket
 
 Unzip the lab and open that folder in your coding agent. Keep the original project and the checker in the base branch. Here is the complete edit.

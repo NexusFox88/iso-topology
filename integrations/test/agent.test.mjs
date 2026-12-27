@@ -213,3 +213,64 @@ test('Ticket-only MCP never accepts a write, including a direct tool invocation'
   assert.equal(result[2].isError, true)
   assert.match(result[2].content[0].text, /Read-only/)
 })
+
+test('Cursor exercise is scoped to a new workspace and a read-before-preview ticket', async (t) => {
+  const dir = await mkdtemp(join(tmpdir(), 'Cursor lab 练习 '))
+  t.after(() => rm(dir, { recursive: true, force: true }))
+  const setup = fileURLToPath(new URL('../agent/setup-cursor.mjs', import.meta.url))
+  const workspace = join(dir, 'Office C17')
+  const binary = process.env.ISOTOPO_MCP_BINARY
+  const run = (target, exe) =>
+    execFileSync(process.execPath, [setup, target, ...(exe ? [exe] : [])], {
+      cwd: dir, timeout: 10000, encoding: 'utf8', stdio: 'pipe',
+    })
+  assert.throws(() => run(workspace, join(dir, 'missing')), /isotopo-mcp/)
+  assert.deepEqual(await readdir(dir), [])
+  assert.match(run(workspace, binary), /office-c17/)
+  const config = join(workspace, '.cursor', 'mcp.json')
+  const raw = await readFile(config, 'utf8')
+  const { mcpServers } = JSON.parse(raw)
+  assert.deepEqual(Object.keys(mcpServers), ['office-c17'])
+  assert.throws(() => run(workspace, binary), /already exists/)
+  assert.equal(await readFile(config, 'utf8'), raw)
+  const { command, args, env } = mcpServers['office-c17']
+  assert.equal(command, process.execPath)
+  assert.deepEqual(Object.keys(env), ['ISOTOPO_MCP_BINARY'])
+  assert.equal(args[1], '--guided')
+  const call = (name, values = {}) => ({ method: 'tools/call', params: { name, arguments: values } })
+  const preview = call('preview_ticket', { ticket: 'C17' })
+  const patch = call('preview_patch', {
+    from: 'sw_b.port-right', to: 'build.port-left', label: 'C17 · B08',
+  })
+  const invoke = (...requests) =>
+    execFileSync(command, args, {
+      cwd: dir, env: { ...process.env, ...env }, timeout: 60000, encoding: 'utf8',
+      input: requests.map((req, id) => JSON.stringify({ jsonrpc: '2.0', id, ...req })).join('\n') + '\n',
+    }).trim().split('\n').map((line) => JSON.parse(line).result)
+  const [list, first, invalid, stillBlocked, readOK, lowerLevel, extra, another] = invoke(
+    { method: 'tools/list' }, preview, call('read_ticket', { path: '.' }), preview,
+    call('read_ticket'), patch, call('preview_ticket', { ticket: 'C17', output: dir }),
+    call('preview_ticket', { ticket: 'C18' }),
+  )
+  assert.deepEqual(list.tools.map(({ name }) => name), ['read_ticket', 'preview_ticket'])
+  for (const result of [first, invalid, stillBlocked, lowerLevel, extra, another])
+    assert.equal(result.isError, true)
+  assert.match(first.content[0].text, /read_ticket/)
+  assert.equal(JSON.parse(readOK.content[0].text).ticketId, 'C17')
+  assert.deepEqual((await readdir(workspace)).sort(), ['.cursor', 'office.isotopo.json'])
+  const [fresh, , accepted, duplicate] = invoke(preview, call('read_ticket'), preview, preview)
+  assert.equal(fresh.isError, true)
+  assert.equal(accepted.isError, false)
+  assert.equal(duplicate.isError, true)
+  const receipt = JSON.parse(accepted.content[0].text)
+  assert.equal(receipt.status, 'pending-review')
+  assert.equal(receipt.unchanged, 8)
+  assert.equal(receipt.moved, 0)
+  assert.equal(receipt.saved, false)
+  assert.equal(receipt.review, 'proposal/review.html')
+  assert.equal(receipt.replay, 'proposal/player.html')
+  assert.equal(accepted.content[0].text.includes('Cursor lab'), false)
+  assert.deepEqual(receipt.files.sort(), (await readdir(join(workspace, 'proposal'))).sort())
+  assert.equal(await readFile(join(workspace, 'office.isotopo.json'), 'utf8'), await read('before'))
+  assert.equal(await readFile(join(workspace, 'proposal', 'candidate.isotopo.json'), 'utf8'), await read('office-network'))
+})

@@ -8,11 +8,13 @@ import { propose, requestedLabel } from './c17.mjs'
 const argv = process.argv.slice(2)
 const [project, directory] = argv
 const readOnly = project === '--ticket-only'
+const guided = project === '--guided'
 if (readOnly && argv.length !== 1) throw Error('Ticket mode accepts no project paths.')
+if (guided && (!directory || argv.length !== 2)) throw Error('Pass --guided and the Office folder.')
 if (!readOnly && (!project || !directory || argv.length !== 2))
   throw Error('Pass a baseline file and an unused proposal directory.')
-const path = readOnly ? null : resolve(project)
-const output = readOnly ? null : resolve(directory)
+const path = guided ? resolve(directory, 'office.isotopo.json') : readOnly ? null : resolve(project)
+const output = guided ? resolve(directory, 'proposal') : readOnly ? null : resolve(directory)
 const ticket = JSON.parse(
   await readFile(new URL('../../docs/assets/office-network/ticket.json', import.meta.url), 'utf8'),
 )
@@ -64,6 +66,13 @@ const tools = [
     },
   },
 ]
+const available = tools.filter(({ name }) => {
+  if (readOnly) return name === 'read_ticket'
+  if (guided) return name === 'read_ticket' || name === 'preview_ticket'
+  return true
+})
+let ticketRead = false
+
 function result(value, isError = false) {
   return { content: [{ type: 'text', text: JSON.stringify(value) }], isError }
 }
@@ -75,12 +84,13 @@ async function handle(method, params) {
       serverInfo: { name: 'c17-lab', version: '1.0.0' },
     }
   if (method === 'ping') return {}
-  if (method === 'tools/list') return { tools: readOnly ? tools.slice(0, 1) : tools }
+  if (method === 'tools/list') return { tools: available }
   if (method !== 'tools/call') return
   const args = params.arguments === undefined ? {} : params.arguments
   if (!args || typeof args !== 'object' || Array.isArray(args))
     return result('Expected an object of tool arguments.', true)
   if (params.name === 'read_ticket' && !Object.keys(args).length) {
+    ticketRead = true
     return result({
       ticket,
       ticketId: 'C17',
@@ -92,6 +102,8 @@ async function handle(method, params) {
   }
   if (readOnly) return result('Read-only exercise. Only read_ticket is available.', true)
   const approved = params.name === 'preview_ticket'
+  if (guided && (!ticketRead || !approved))
+    return result('Call read_ticket with {} first, then preview_ticket with the returned ticket ID.', true)
   if (approved) {
     if (Object.keys(args).length !== 1 || args.ticket !== 'C17')
       return result('Use only the ticket ID returned by read_ticket. Do not supply ports or paths.', true)
@@ -114,6 +126,7 @@ async function handle(method, params) {
       tools: audit.map((e) => e.tool || e.method),
       ...(report.status === 'pending-review'
         ? {
+            ...(guided && { review: 'proposal/review.html', replay: 'proposal/player.html' }),
             files: [
               'candidate.isotopo.json',
               'review.json',

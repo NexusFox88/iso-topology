@@ -12,11 +12,13 @@ def go_license() -> Path:
     return (goroot if (goroot / "LICENSE").exists() else goroot.parent) / "LICENSE"
 
 
-def notices(out: Path, worker: bool):
+def notices(out: Path, worker: bool, *, mcp: bool = False):
     env = dict(os.environ)
     if worker:
         env.update(GOOS="js", GOARCH="wasm")
     target = "./cmd/isotopo-worker" if worker else "./cmd/isotopo"
+    if mcp:
+        target = "./cmd/isotopo-mcp"
     template = "{{if .Module}}{{if not .Module.Main}}{{.Module.Path}}\t{{.Module.Version}}\t{{.Module.Dir}}{{end}}{{end}}"
     data = subprocess.check_output(["go", "list", "-deps", "-f", template, target], text=True, env=env)
     out.mkdir(parents=True, exist_ok=True)
@@ -67,4 +69,4 @@ if __name__ == "__main__":
     if "--verify-worker" in sys.argv:
         verify_worker(Path(sys.argv[1]))
     else:
-        notices(Path(sys.argv[1]), "--worker" in sys.argv)
+        notices(Path(sys.argv[1]), "--worker" in sys.argv, mcp="--mcp" in sys.argv)

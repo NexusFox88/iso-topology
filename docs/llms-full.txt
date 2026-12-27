@@ -15132,6 +15132,21 @@ For the following previews, build from the linked source revision. The two check
 - **Ask an [agent](https://github.com/NexusFox88/iso-topology/tree/feature/plugin-ecosystem/integrations/agent) for a proposal.** Review the separate candidate against the ticket before replacing anything. Keep the [pull request check](https://github.com/NexusFox88/iso-topology/tree/feature/plugin-ecosystem/integrations/action) on the trusted base.
 - **Brief the team.** Rebuild the [site](https://github.com/NexusFox88/iso-topology/tree/feature/plugin-ecosystem/integrations/examples) from the accepted file or send the [offline slides and replay](https://github.com/NexusFox88/iso-topology/tree/feature/plugin-ecosystem/integrations/export). Include the project so the next engineer can edit it.
 
+### Preview the move in Cursor
+
+From the [integration source tree](https://github.com/NexusFox88/iso-topology/tree/feature/plugin-ecosystem/integrations/agent), run these commands at the repository root with Go and Node.js 20+. On Windows use `dist/isotopo-mcp.exe` in both commands.
+
+```sh
+go build -o dist/isotopo-mcp ./cmd/isotopo-mcp
+node integrations/agent/setup-cursor.mjs ../Office-C17 dist/isotopo-mcp
+```
+
+Open the new **Office-C17** folder in Cursor, review `.cursor/mcp.json` and enable **office-c17** for this folder under **Customize → MCPs**. Keep the configuration local. It contains paths on your machine.
+
+> Use only office-c17. Read the ticket. If it moves Build 02 from A08 to B08, preview it. Show me the changed ports and the links to the review and replay. Leave the original alone.
+
+Open `proposal/review.html`. Check that eight routes stayed put, then play the move. With the desktop extension, open `proposal/candidate.isotopo.json`, choose **Preview with Source → Plan** and click **Build 02** to find its YAML definition. For another run, choose a new folder.
+
 ## Give the agent a change ticket
 
 Unzip the lab and open that folder in your coding agent. Keep the original project and the checker in the base branch. Here is the complete edit.
@@ -19273,6 +19288,21 @@ isotopo verify before.isotopo.json office-network.isotopo.json --expect ticket.j
 - **在 [Obsidian](https://github.com/NexusFox88/iso-topology/tree/feature/plugin-ecosystem/integrations/obsidian) 记交接笔记。** 在笔记里引用同一仓库内的工程文件。保存工程后重开笔记，沿 C17 核对 B08。
 - **让 [Agent](https://github.com/NexusFox88/iso-topology/tree/feature/plugin-ecosystem/integrations/agent) 提交候选工程。** 用工单检查单独保存的候选文件，通过后再替换原件。[拉取请求检查](https://github.com/NexusFox88/iso-topology/tree/feature/plugin-ecosystem/integrations/action)读取受保护基线里的工单。
 - **向值班同事交接。** 用确认过的工程重新生成[文档站](https://github.com/NexusFox88/iso-topology/tree/feature/plugin-ecosystem/integrations/examples)，或交付[离线幻灯片和回放](https://github.com/NexusFox88/iso-topology/tree/feature/plugin-ecosystem/integrations/export)。把工程一起交给下一位接手的人。
+
+### 在 Cursor 中预览换线
+
+在[集成预览版源码](https://github.com/NexusFox88/iso-topology/tree/feature/plugin-ecosystem/integrations/agent)的仓库根目录运行下面两条命令。需要 Go 和 Node.js 20 或更高版本。Windows 用户请把两处路径都改成 `dist/isotopo-mcp.exe`。
+
+```sh
+go build -o dist/isotopo-mcp ./cmd/isotopo-mcp
+node integrations/agent/setup-cursor.mjs ../Office-C17 dist/isotopo-mcp
+```
+
+在 Cursor 单独打开新建的 **Office-C17** 文件夹。先看一下 `.cursor/mcp.json`，再到 **Customize → MCPs** 为当前目录启用 **office-c17**。配置里有本机路径，请留在本地。
+
+> 只使用 office-c17。先读工单，如果要求将 Build 02 从 A08 改接到 B08，就生成预览。列出改动的端口，给我审查页和回放的链接。保留原件。
+
+打开 `proposal/review.html`，确认其余 8 条路径没变，再看换线回放。装了桌面插件的话，打开 `proposal/candidate.isotopo.json`，选择 **Preview with Source → Plan**，点 **Build 02** 就能跳到它的 YAML 定义。再次练习时换个新目录。
 
 ## 把工单交给 Agent
 

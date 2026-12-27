@@ -14,6 +14,29 @@ To edit the proposal with the desktop extension, open `proposal/Office.code-work
 
 Check `proposal.json` for `pending-review`, and `review.json` for the checked endpoints. The example verifies the diagram and the exact B08 label. Confirm cabling, VLAN settings and connectivity on site.
 
+## Try a ticket in Cursor
+
+**With the desktop download** · Get the matching `desktop-Linux` or `desktop-Windows` artifact from a successful [Integration contracts run](https://github.com/NexusFox88/iso-topology/actions/workflows/integrations.yml). Extract the **office-cursor** ZIP inside it. Run `node start.mjs` there with Node.js 20 or newer, then go to step 1. The ZIP includes the MCP executable. It contains no completed proposal.
+
+**From source** · On macOS or any supported desktop, use Go and Node.js 20 or newer from the repository root. On Windows use `dist/isotopo-mcp.exe` in both commands.
+
+```sh
+go build -o dist/isotopo-mcp ./cmd/isotopo-mcp
+node integrations/agent/setup-cursor.mjs ../Office-C17 dist/isotopo-mcp
+```
+
+1. Open **Office-C17** alone in Cursor. Check `.cursor/mcp.json`. It starts Node with `lab.mjs --guided` and local absolute paths. Keep the checkout in place and keep that configuration private.
+2. Run **Open Customize** from the Command Palette. Choose **MCPs** and enable **office-c17** for this folder. Check that it lists `read_ticket` and `preview_ticket`. Use only those two tools for this exercise. The server does not control other client tools. Disable any you do not want the agent to use.
+3. Start an Agent chat with the following request.
+
+> Use only office-c17. Do not search, read files or run commands. Read the ticket. If it moves Build 02 from Access A jack 08 to Access B jack 08, preview the move. Show me which ports changed, how many routes stayed put and where to open the review and replay. Leave the original alone.
+
+Open `proposal/review.html` in a browser. Follow the orange cable to **Build 02**, then play `proposal/player.html`. With the [desktop extension](../vscode/) you can also open `proposal/candidate.isotopo.json`, choose **Preview with Source → Plan** and click **Build 02** to select its YAML definition.
+
+The server accepts only C17 after the client reads the ticket in the same session. It resolves both endpoints and the label. The candidate stays separate from `office.isotopo.json`. To repeat, run the setup command with a new folder name. To share the result, send just the `proposal` folder. If MCP is unavailable, run the command at the top of this page.
+
+To build and check a redistributable kit for your own platform, run `python3 integrations/agent/package.py` at the repository root. The archive in `dist/` includes the source for the exercise, the native server and license notices.
+
 ## Try the same operation in a coding agent
 
 Connect the local stdio server in your client. Open the example project and give the agent this work order.
