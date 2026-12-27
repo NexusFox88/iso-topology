@@ -149,8 +149,15 @@ def run(page, source, out):
         preview.locator('#targets polygon[data-id=build]').first.click(delay=100)
         expect(preview.locator('#locate')).to_have_value('build')
         expect(frame).to_have_attribute('data-id', 'build')
+        # The preview may keep keyboard focus on macOS even after Monaco reveals
+        # the selection. Its status bar then omits the editor's line and column.
+        # Check the revealed line first, then focus the tab without moving the caret.
+        line = node_line("build")
+        expect(page.locator('.monaco-editor .line-numbers').filter(
+            has_text=re.compile(f'^{line}$'))).to_be_visible(timeout=15000)
+        active.get_by_text(source.name + '.yaml', exact=True).click()
         expect(page.locator('.statusbar-item[id*=selection]')).to_contain_text(
-            f'Ln {node_line("build")}, Col 16 (5 selected)')
+            f'Ln {line}, Col 16 (5 selected)', timeout=15000)
         shot('device-source')
         page.keyboard.press('Control+g')
         goto = page.locator('.quick-input-widget input:visible').first
