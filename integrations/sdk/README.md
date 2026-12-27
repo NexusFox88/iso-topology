@@ -4,19 +4,38 @@ Use the same project in a local Node process or a browser worker. This preview r
 
 ## Node
 
-Build the CLI with `go build -o ./isotopo ./cmd/isotopo` from the project root. Run with Node 20 or later.
+From the repository root, use Node 20 or later and a Go toolchain. Build the
+preview CLI and install the local SDK in a separate folder. Once the Go
+dependencies are cached, these steps work offline.
+
+```sh
+mkdir office-preview &&
+go build -ldflags="-X main.buildVersion=0.29.1+bridge.1" -o office-preview/isotopo ./cmd/isotopo &&
+(cd integrations/sdk && npm pack --offline --ignore-scripts --pack-destination ../../office-preview) &&
+cp docs/assets/office-network/office-network.isotopo.json office-preview/ &&
+cd office-preview &&
+printf '%s\n' '{"private":true}' > package.json &&
+npm install --offline --ignore-scripts --no-audit --no-fund ./*.tgz
+```
+
+Save the following as `preview.mjs` in that folder. Run `node preview.mjs`
+to write `top.svg` and `iso.svg`. Existing files are left intact. On Windows,
+use `isotopo.exe` for both the build output and the binary path.
 
 ```js
 import { createNativeEngine } from '@nexusfox88/iso-topology-sdk/node'
 import { readFile, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 
-const engine = await createNativeEngine({binary: resolve('isotopo')})
+const engine = await createNativeEngine({
+  binary: resolve('isotopo'),
+  version: '0.29.1+bridge.1',
+})
 try {
   const doc = engine.open(await readFile('office-network.isotopo.json', 'utf8'))
-  for (const projection of ['top','iso']) {
-    const {svg} = await engine.render(doc, {projection})
-    await writeFile(projection+'.svg', svg, {flag:'wx'})
+  for (const projection of ['top', 'iso']) {
+    const { svg } = await engine.render(doc, { projection })
+    await writeFile(projection + '.svg', svg, { flag: 'wx' })
   }
 } finally {
   engine.dispose()

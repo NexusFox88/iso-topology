@@ -72,6 +72,39 @@ test('native runtime: version pinning, project fidelity, atomic drafts and cance
   await assert.rejects(engine.render(ref), { code: 'cancelled' })
 })
 
+test('native runtime works without PATH and rejects failed bridge processes', async (t) => {
+  const dir = await mkdtemp(join(tmpdir(), 'local bridge '))
+  t.after(() => rm(dir, { recursive: true, force: true }))
+  // Run the actual CLI without access to package runners. Then use Node as a
+  // portable failing CLI, with its version and bridge scripts in the child cwd.
+  const sdk = new URL('../sdk/node.js', import.meta.url).href
+  await writeFile(join(dir, 'version'), "console.log('isotopo test')")
+  await writeFile(join(dir, 'bridge'), "console.error('bridge failed'); process.exit(7)")
+  const check = `
+    import assert from 'node:assert/strict'
+    import { readFileSync } from 'node:fs'
+    import { createNativeEngine } from ${JSON.stringify(sdk)}
+    const engine = await createNativeEngine({ binary: process.argv[1], version: process.argv[2] })
+    try {
+      const ref = engine.open(readFileSync(0, 'utf8'))
+      assert.match((await engine.render(ref)).svg, /<svg/)
+    } finally {
+      engine.dispose()
+    }
+    await assert.rejects(createNativeEngine(), { code: 'runtimeFailed' })
+    await assert.rejects(createNativeEngine({ binary: process.execPath, version: 'test' }), {
+      code: 'runtimeFailed',
+      message: 'bridge failed',
+    })
+  `
+  execFileSync(process.execPath, ['--input-type=module', '-e', check, binary, version], {
+    cwd: dir,
+    input: approved,
+    env: { PATH: dir, TEMP: dir, TMP: dir, TMPDIR: dir, SystemRoot: process.env.SystemRoot },
+    timeout: 30000,
+  })
+})
+
 test('PR gate: trusted base only, candidate remains a blob, no credentials', async (t) => {
   const dir = await mkdtemp(join(tmpdir(), 'diagram workflow '))
   t.after(() => rm(dir, { recursive: true, force: true }))

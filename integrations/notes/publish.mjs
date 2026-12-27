@@ -6,6 +6,8 @@ import { join, basename, dirname, resolve } from 'node:path'
 import { createCompiler } from '../sdk/markdown.js'
 
 const markdown = new MarkdownIt()
+const graphMarkdown = new MarkdownIt({ html: true })
+const indexPage = 'Diagram index.md'
 const digest = (bytes) => createHash('sha256').update(bytes).digest('hex')
 const escapeLabel = (text) => text.replace(/[\\[\]<>*_`!&]/g, '\\$&').replace(/[\n\r]+/g, ' ')
 
@@ -55,7 +57,7 @@ export async function publish(file, output, engine, raster = png) {
     entries = []
   for (const { id, label, name } of replacements) {
     blocks.push('- ![' + label + '](../assets/' + name + ')\n  id:: ' + id)
-    references.push('- ((' + id + '))')
+    references.push('- {{embed ((' + id + '))}}')
     entries.push({ id, name, sha256: digest(images.get(name)) })
   }
   for (const { start, end, name, label } of replacements.reverse())
@@ -65,7 +67,7 @@ export async function publish(file, output, engine, raster = png) {
     lines.join(source.includes('\r\n') ? '\r\n' : '\n'),
   )
   await writeFile(join(pages, 'Diagrams.md'), blocks.join('\n') + '\n')
-  await writeFile(join(pages, 'Diagram index.md'), references.join('\n') + '\n')
+  await writeFile(join(pages, indexPage), references.join('\n') + '\n')
   await writeFile(join(output, 'blocks.json'), JSON.stringify(entries, null, 2) + '\n')
 }
 
@@ -81,11 +83,18 @@ export async function verifyGraph(output) {
   for (const page of await readdir(join(graph, 'pages'), { withFileTypes: true })) {
     if (!page.isFile() || !page.name.endsWith('.md')) continue
     const lines = (await readFile(join(graph, 'pages', page.name), 'utf8')).split(/\r?\n/)
-    const fenced = markdown.parse(lines.join('\n'), {}).filter((t) => t.type === 'fence')
-    for (const t of fenced) lines.fill('', ...t.map)
+    for (const token of graphMarkdown.parse(lines.join('\n'), {})) {
+      if (token.type === 'fence' || token.type === 'html_block') lines.fill('', ...token.map)
+    }
     for (const [i, line] of lines.entries()) {
-      const ref = /^\s*- \(\(([0-9a-f-]+)\)\)\s*$/.exec(line)
-      if (ref) refs.add(ref[1])
+      // Only the exported index proves a reader can reach each diagram.
+      // Older snapshots used a bare block reference instead of an embed.
+      if (page.name === indexPage) {
+        const ref =
+          /^\s*- \{\{embed\s+\(\(([0-9a-f-]+)\)\)\}\}\s*$/.exec(line) ||
+          /^\s*- \(\(([0-9a-f-]+)\)\)\s*$/.exec(line)
+        if (ref) refs.add(ref[1])
+      }
       const id = /^\s*id::\s*([0-9a-f-]+)\s*$/.exec(line)?.[1]
       if (!id) continue
       const matches = owners.get(id) || []
@@ -96,7 +105,8 @@ export async function verifyGraph(output) {
   const found = []
   for (const { id, name, sha256 } of entries) {
     const matches = owners.get(id) || []
-    if (!refs.has(id) || matches.length !== 1)
+    if (!refs.has(id)) throw Error(indexPage + ' is missing the diagram reference for ' + id)
+    if (matches.length !== 1)
       throw Error('Missing or ambiguous Logseq reference ' + id)
     const owner = matches[0]
     if (

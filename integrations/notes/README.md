@@ -44,19 +44,26 @@ does not need another import. A new import creates a separate copy.
 
 ## Logseq file graphs
 
-Open `office-notes/logseq` as a Markdown file graph. **Diagram index** references
-each image on **Diagrams** by its block ID. Move a block together with its
-`id::` property to another page under `pages/`. Check the exported graph with
+Open `office-notes/logseq` as a Markdown file graph in Logseq OG. Go to
+**Diagram index** to see both views together. To put the first view in your
+operations notes, move its image block from **Diagrams** with its `id::`
+property to the new page under `pages/`. Leave **Diagram index** in place.
+Reopen it to see the same picture, then check the saved files with
 
 ```sh
 node integrations/notes/run.mjs --check office-notes
 ```
 
-The checker reads the exported file graph and `blocks.json`. It reports missing
-references, duplicate IDs, changed image paths or mismatched attachment bytes.
-It leaves all notes untouched. Keep IDs and image lines together in their original
-format. This is a diagram collection for file graphs. It does not import prose
-into Logseq or update database graphs.
+If the check passes but you still see the previous page after editing files
+outside Logseq, save your notes and choose **View → Reload**.
+
+For a missing reference, look up its ID in `blocks.json`. Check that
+`pages/Diagram index.md` contains `- {{embed ((ID))}}` with that ID.
+Older exports using `- ((ID))` still work. A reference on another page alone
+cannot restore the index. The read-only check also flags missing or duplicate
+blocks, changed image paths and modified attachments. Keep the image line and
+its ID together. The export only adds the diagrams to a file graph. Prose stays
+in the source note. Database graphs are unsupported.
 
 To revise either snapshot, edit the original project and export to a fresh
 directory. Each new Logseq graph gets its own block IDs.

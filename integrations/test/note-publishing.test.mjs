@@ -66,6 +66,32 @@ test('Logseq follows moved diagram blocks, reports stale or ambiguous targets an
   await assert.rejects(verifyGraph(output), /attachment changed/)
 })
 
+test('Logseq checks the visible index, including legacy references, independently of other pages', async (t) => {
+  const { file, output } = await note(t)
+  await publish(file, output, engine, Buffer.from)
+  const pages = join(output, 'logseq/pages')
+  const index = join(pages, 'Diagram index.md')
+  const ids = JSON.parse(await readFile(join(output, 'blocks.json'), 'utf8')).map((e) => e.id)
+  const legacy = ids.map((id) => '- ((' + id + '))\n').join('')
+  const embeds = ids.map((id) => '- {{embed ((' + id + '))}}\n').join('')
+  assert.equal(await readFile(index, 'utf8'), embeds)
+  await writeFile(join(pages, 'Other.md'), legacy + embeds)
+  await writeFile(index, legacy)
+  assert.deepEqual((await verifyGraph(output)).map((item) => item.id), ids)
+  for (const hidden of [
+    embeds.split('\n')[1],
+    '~~~\n' + embeds + '~~~\n',
+    '<!--\n' + legacy + '-->\n',
+    embeds.replace('}}', ''),
+  ]) {
+    await writeFile(index, hidden)
+    await assert.rejects(verifyGraph(output), new RegExp('Diagram index.md.*' + ids[0]))
+    assert.equal(await readFile(index, 'utf8'), hidden)
+  }
+  await rm(index)
+  await assert.rejects(verifyGraph(output), /Diagram index\.md/)
+})
+
 test('WordPress only saves explicit public project links without embedded credentials or query strings', () => {
   const url = 'https://example.org/network.isotopo.json'
   assert.equal(publicProject(url), url)
