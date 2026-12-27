@@ -33,7 +33,7 @@ function saveNewProject(project, suggested, restore=false){
     cancel.disabled=confirm.disabled=input.disabled=true;
     feedback.textContent=zh?'正在检查工程…':'Checking the project…';
     try{
-      const response=await fetch('/api/project-copy',{method:'POST',headers:{'Content-Type':'application/json'},
+      const response=await studioRequest('/api/project-copy',{method:'POST',headers:{'Content-Type':'application/json'},
         body:JSON.stringify({name:input.value,project})});
       if(response.status===409)throw Error(zh?'文件已存在，请改用其他名称。':'File exists. Choose another name.');
       if(!response.ok)throw Error(await response.text());

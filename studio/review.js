@@ -127,7 +127,7 @@
         if(rule)JSON.parse(b);
         if(!active())return;
         const body='{"before":'+a+',"after":'+JSON.stringify(current)+(rule?',"expect":'+b:'')+'}';
-        const response=await fetch('/api/review',{method:'POST',headers:{'Content-Type':'application/json'},body,signal});
+        const response=await studioRequest('/api/review',{method:'POST',headers:{'Content-Type':'application/json'},body,signal});
         if(!response.ok)throw Error(await response.text());
         const data=await response.json();
         if(!active())return;
@@ -145,7 +145,7 @@
           if(!active()||!stillCurrent())return stale();
           replay.disabled=true;
           try{
-            const file=await fetch('/api/review?download=changes',{method:'POST',headers:{'Content-Type':'application/json'},body,signal});
+            const file=await studioRequest('/api/review?download=changes',{method:'POST',headers:{'Content-Type':'application/json'},body,signal});
             if(!file.ok)throw Error((await file.text()).trim());
             const zip=await file.blob();
             if(active()&&stillCurrent())downloadBlob(zip,'changes.zip');

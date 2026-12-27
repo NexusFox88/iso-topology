@@ -88,7 +88,16 @@ var studioShell = studioAsset("studio.html")
 
 var studioCSS = studioAsset("font.css") + "\n" + studioAsset("studio.css") + "\n" + studioAsset("workbench.css") + "\n" + studioAsset("review.css") + "\n" + studioAsset("motion.css")
 
-var StudioJS = studioAsset("studio.js") + "\n" + studioAsset("review.js") + "\n" + studioAsset("project-copy.js") + "\n" + studioAsset("bundle.js") + "\n" + studioAsset("motion.js")
+var StudioJS = strings.Join([]string{
+	studioAsset("file-binding.js"),
+	studioAsset("host.js"),
+	studioAsset("export.js"),
+	studioAsset("studio.js"),
+	studioAsset("review.js"),
+	studioAsset("project-copy.js"),
+	studioAsset("bundle.js"),
+	studioAsset("motion.js"),
+}, "\n")
 
 var StudioSelectionJS = studioAsset("selection.js")
 

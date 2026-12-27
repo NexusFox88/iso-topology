@@ -53,7 +53,9 @@ def run(browser, url, engine):
         lambda r: (
             None
             if r.url.startswith((url, "blob:"))
-            else errors.append("external request")
+            and not r.url.startswith(url + "api/")
+            and r.method == "GET"
+            else errors.append(f"Unexpected host request: {r.method} {r.url[:120]}")
         ),
     )
     page.goto(url)

@@ -328,7 +328,7 @@ check("node-finder-and-issue-focus", ev("""(async()=>{
  document.querySelector('#issues button').click();for(let i=0;i<80&&pinId!=='core';i++)await new Promise(r=>setTimeout(r,25));
  const ok=only&&located&&pinId==='core';filter.value='';showIssues([]);return ok;
 })()"""))
-check("save-retry-only-on-failure", ev("""(()=>{saveState='saved';updateSavePolicy();const normal=document.getElementById('save-retry').hidden;saveState='error';updateSavePolicy();const retry=!document.getElementById('save-retry').hidden;setDirty(srcEl.value!==ORIGINAL);return normal&&retry;})()"""))
+check("save-retry-only-on-failure", ev("""(()=>{saveState='saved';updateSavePolicy();const normal=document.getElementById('save-retry').hidden;saveState='error';updateSavePolicy();const retry=!document.getElementById('save-retry').hidden;setDirty(srcEl.value!==fileBinding.baseline.source);return normal&&retry;})()"""))
 
 check("preserved-secondary-controls", ev("""(()=>{
  const file=document.getElementById('file-menu');file.open=true;
@@ -587,9 +587,33 @@ document.activeElement.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',b
 return inside&&trapped&&detailModal.hidden&&document.activeElement===trigger;})()
 """))
 check("source-accessible-name", ev("srcEl.getAttribute('aria-label')"), "Diagram source")
+check("manual-save-reserves-writer-during-inspector-flush", ev("""
+(async()=>{
+ while(syncing)await new Promise(r=>setTimeout(r,20));
+ const original=window.fetch,session=selectionSession;
+ let release,writes=0;
+ const waiting=new Promise(resolve=>release=resolve);
+ selectionSession={flush:()=>waiting,pending:()=>false};
+ window.fetch=(url,options)=>{
+   if(url.startsWith('/api/save'))writes++;
+   return original(url,options);
+ };
+ try{
+   const save=overwriteFile();
+   const exclusive=syncing;
+   const other=overwriteFile(),tick=syncTick();
+   release(true);
+   await Promise.all([save,other,tick]);
+   return exclusive&&writes===1&&!syncing&&saveState==='saved';
+ }finally{
+   window.fetch=original;
+   selectionSession=session;
+ }
+})()
+"""))
 check("save-rejection-is-visible", ev("""
 (async()=>{while(syncing) await new Promise(r=>setTimeout(r,20));
-const baseline=lastSynced; document.getElementById('auto').checked=false;clearTimeout(timer);
+const baseline=fileBinding.baseline.source; document.getElementById('auto').checked=false;clearTimeout(timer);
 srcEl.value='nodes: [';setDirty(true);await overwriteFile();
 const rejected=saveState==='error'&&document.querySelector('.save-policy').textContent.includes('Not saved');
 const disk=await (await fetch('/api/source')).text();
@@ -597,13 +621,13 @@ srcEl.value=baseline;setDirty(false);return rejected&&disk===baseline;})()
 """))
 check("save-indicator-recovers", ev("""
 (async()=>{while(syncing) await new Promise(r=>setTimeout(r,20));
-srcEl.value=lastSynced;saveState='error';saveMessage='temporary connection failure';updateSavePolicy();
+srcEl.value=fileBinding.baseline.source;saveState='error';saveMessage='temporary connection failure';updateSavePolicy();
 await syncTick();return saveState==='saved'&&document.querySelector('.save-policy').textContent==='Auto-saved to file';})()
 """))
 for action in ["overwriteFile", "syncTick"]:
     check("pending-edit-survives-"+action, ev("""
 (async()=>{while(syncing) await new Promise(r=>setTimeout(r,20));
-const baseline=lastSynced,first=baseline+'\\n# first edit',second=baseline+'\\n# newer edit';
+const baseline=fileBinding.baseline.source,first=baseline+'\\n# first edit',second=baseline+'\\n# newer edit';
 const originalFetch=window.fetch;let release,started;
 const waiting=new Promise(r=>started=r);
 window.fetch=async(...args)=>{if(String(args[0]).startsWith('/api/save')){started();await new Promise(r=>release=r);}return originalFetch(...args);};
@@ -611,18 +635,18 @@ srcEl.value=first;setDirty(true);lastTypeTime=0;
 const request=ACTION();await waiting;
 srcEl.value=second;setDirty(true);localStorage.setItem(DRAFTKEY,second);lastTypeTime=Date.now();
 release();await request;window.fetch=originalFetch;
-const pending=dirty&&saveState==='pending'&&lastSynced===first&&ORIGINAL===first&&srcEl.value===second&&localStorage.getItem(DRAFTKEY)===second;
+const pending=dirty&&saveState==='pending'&&fileBinding.baseline.source===first&&fileBinding.dirty&&srcEl.value===second&&localStorage.getItem(DRAFTKEY)===second;
 srcEl.value=baseline;setDirty(true);await overwriteFile();return pending;})()
 """.replace("ACTION", action)))
 check("file-poll-preserves-new-input", ev("""
 (async()=>{while(syncing) await new Promise(r=>setTimeout(r,20));
-const baseline=lastSynced;srcEl.value=baseline;setDirty(false);
+const baseline=fileBinding.baseline.source;srcEl.value=baseline;setDirty(false);
 const originalFetch=window.fetch;let release,started;const waiting=new Promise(r=>started=r);
 window.fetch=async(...args)=>{if(args[0]==='/api/source'){started();await new Promise(r=>release=r);return new Response(baseline+'\\n# external edit');}return originalFetch(...args);};
 const request=syncTick();await waiting;
 const typed=baseline+'\\n# local typing';srcEl.value=typed;setDirty(true);lastTypeTime=Date.now();
 release();await request;window.fetch=originalFetch;
-const kept=srcEl.value===typed&&dirty&&lastSynced===baseline;
+const kept=srcEl.value===typed&&dirty&&fileBinding.baseline.source===baseline;
 srcEl.value=baseline;setDirty(false);return kept;})()
 """))
 cdp("Emulation.setDeviceMetricsOverride", {"width":390,"height":844,"deviceScaleFactor":1,"mobile":False})
@@ -986,7 +1010,7 @@ check("cloud-azure-clone-save", ev("""
  if(!await settled(true))return 'redo never restored the copied region';
  await overwriteFile();
  for(let i=0;i<150&&syncing;i++)await delay(40);
- return unchanged&&listed&&ORIGINAL===changed&&changed.includes('backup-copy')&&changed.includes('replica-copy.port-back')&&restored&&changed===srcEl.value&&!dirty||JSON.stringify({text,unchanged,restored,dirty});
+ return unchanged&&listed&&fileBinding.baseline.source===changed&&changed.includes('backup-copy')&&changed.includes('replica-copy.port-back')&&restored&&changed===srcEl.value&&!dirty||JSON.stringify({text,unchanged,restored,dirty});
 })()
 """))
 azure.terminate()

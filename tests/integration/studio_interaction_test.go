@@ -101,7 +101,7 @@ func TestStudioMoveFailureAndReparentHistory(t *testing.T) {
  function setDirty(){} function updateModel(){} function buildMap(){} function paint(){} function pinnedRange(){}
  function wireHover(){} function wireDrag(){} function adaptStage(){} function markRendered(){}
  async function fetch(){calls++;if(transportError)throw Error('offline');return {ok:ok,json:async()=>valid?({yaml:'moved',svg:'<svg/>'}):({yaml:'partial'})};}
-	` + studioFunctions(t, "studioFetch", "pushUndo", "commitMove", "reparentNode", "commitConnection")
+	` + studioFunctions(t, "studioRequest", "studioFetch", "pushUndo", "commitMove", "reparentNode", "commitConnection")
 	if _, err := vm.RunString(script); err != nil {
 		t.Fatal(err)
 	}
@@ -178,7 +178,7 @@ func TestStudioSegmentPreviewTransactions(t *testing.T) {
  function makeDrag(){edgeDrag={segmentEdit:true,ci:0,seg:{j:3},source:'original',projection:'iso',originalSvg:'original-svg',
  version:1,accepted:-1,desired:[20,-10],result:null,running:false,released:false,cancelled:false};return edgeDrag;}
  function reply(index,data,ok){requests[index].resolve({ok:ok!==false,json:async()=>data,text:async()=>'rejected'});}
- ` + studioFunctions(t, "studioFetch", "pushUndo", "segmentDragCurrent", "cancelSegmentDrag", "finishSegmentDrag", "pumpSegmentPreview")
+ ` + studioFunctions(t, "studioRequest", "studioFetch", "pushUndo", "segmentDragCurrent", "cancelSegmentDrag", "finishSegmentDrag", "pumpSegmentPreview")
 	if _, err := vm.RunString(script); err != nil {
 		t.Fatal(err)
 	}
@@ -304,7 +304,7 @@ func TestStudioProjectRequestAndHistoryOwnership(t *testing.T) {
 	script := `const DESIGN_MODE=true;var srcEl={value:'source'},layoutState={version:1,positions:{api:{x:0}}},designRevision=0;
  var undoStack=[],redoStack=[],requests=[],accepted=null,rejected=null;
  function fetch(url,opts){return new Promise(resolve=>requests.push({url,opts,resolve}));}
- ` + studioFunctions(t, "studioFetch", "stateKey", "snapshot", "restoreSnapshot", "pushUndo")
+ ` + studioFunctions(t, "studioRequest", "studioFetch", "stateKey", "snapshot", "restoreSnapshot", "pushUndo")
 	if _, err := vm.RunString(script); err != nil {
 		t.Fatal(err)
 	}
