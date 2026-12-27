@@ -1,5 +1,7 @@
 """Build a standalone folder of example notes with one shared project."""
 
+import base64
+import hashlib
 import json
 import shutil
 import sys
@@ -12,6 +14,19 @@ assets = root / "Network"
 assets.mkdir(parents=True, exist_ok=False)
 for name in ["office-network.isotopo.json", "c17.mp4", "c17-en.vtt"]:
     shutil.copyfile(src / name, assets / name)
+
+
+# Ship the two published PNGs with this exact example. The desktop plugin
+# renders new revisions locally when the reader requests another snapshot.
+if "--phone" in sys.argv[2:]:
+    digest = hashlib.sha256((assets / "office-network.isotopo.json").read_bytes()).hexdigest()
+    views = {"version": 1, "project": digest}
+    for name, suffix in (("top", "-flat"), ("iso", "")):
+        png = (src / f"office-network{suffix}.png").read_bytes()
+        data = base64.b64encode(png).decode("ascii")
+        views[name] = data
+        views[name + "Hash"] = hashlib.sha256(f"{digest}:{name}:{data}".encode()).hexdigest()
+    (assets / f"iso-views-{digest}.json").write_text(json.dumps(views), encoding="ascii")
 
 
 def note(name, intro, options):

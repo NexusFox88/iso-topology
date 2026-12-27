@@ -26,6 +26,16 @@ Inline YAML and JSON also work. Put the source directly between the fences. Use 
 
 Move projects in Obsidian while the plugin is running. Use **Update reference** in each note before quitting to keep the new path. On restart, manually update any remaining old paths. No global search and replace runs in the vault.
 
+## Read the same note on a phone
+
+Open **Cable schedule** on your phone and enable **iso-topology phone reader** in that vault. The sample includes both pictures. Tap **Show isometric** for the rack view, or tap the cable to enlarge it. Drag to follow the line and tap **Fit** to return. The reader is experimental. Test it on a copy before relying on it in the field.
+
+For your own project, use a note like the one above with a single linked project. On desktop, open the note in Reading view and run **iso-topology: Save phone views** from the command palette. Sync the note, project and new `iso-views-…json` file in the project folder. Allow JSON files in your sync settings. If plugins are not synced, copy the entire `iso-topology-reader` folder into the phone vault’s plugins directory and enable it there.
+
+After editing, run the command again. Each project revision has a separate pair of static PNGs. A preview from an older revision cannot stand in for the current one. If a file is missing, wait for sync and tap **Retry**. For a damaged preview, restore its original copy or move the damaged file out of the vault and regenerate it on desktop. Old previews contain visible labels and images. Keep them as private as the project.
+
+The phone reader only reads files in the vault. It loads no renderer and cannot save edits. The size limit is 2 MiB per file. Keep inline diagrams, separate icon bindings, focused views and recordings on desktop. The mobile workflow has been checked in Obsidian’s desktop emulation and browser tests. Physical iOS and Android devices still need verification.
+
 ## Build a local copy
 
 From the repository root with Go, Python 3 and Node.js 22 installed, run
@@ -34,9 +44,10 @@ From the repository root with Go, Python 3 and Node.js 22 installed, run
 npm ci --prefix integrations --ignore-scripts
 bash integrations/sdk/build-worker.sh
 node integrations/obsidian/build.mjs
-python3 integrations/obsidian/examples.py dist/Office
+python3 integrations/obsidian/examples.py dist/Office --phone
 mkdir -p dist/Office/.obsidian/plugins
 cp -R dist/obsidian/iso-topology dist/Office/.obsidian/plugins/
+cp -R dist/obsidian/iso-topology-reader dist/Office/.obsidian/plugins/
 ```
 
 Open `dist/Office` as a new vault. For an existing vault, copy the entire `iso-topology` directory into its plugins folder. Reload Obsidian before enabling it. The plugin bundles a local renderer for diagrams up to 40 nodes and 2 MiB of source. Use the native CLI for larger diagrams. Disabling the plugin leaves the source blocks and project files readable.

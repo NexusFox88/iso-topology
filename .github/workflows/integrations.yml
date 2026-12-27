@@ -161,13 +161,15 @@ jobs:
           path: dist/chrome/
           retention-days: 7
           if-no-files-found: error
-      - name: Package the desktop notes plugin and example vault
+      - name: Package the Obsidian vault and check the read-only phone companion
         run: |
           npm ci --prefix integrations --ignore-scripts --no-audit --no-fund
           node integrations/obsidian/build.mjs
-          python integrations/obsidian/examples.py dist/Office
+          python integrations/obsidian/examples.py dist/Office --phone
           mkdir -p dist/Office/.obsidian/plugins
           cp -R dist/obsidian/iso-topology dist/Office/.obsidian/plugins/
+          cp -R dist/obsidian/iso-topology-reader dist/Office/.obsidian/plugins/
+          python integrations/test/phone.py dist/Office
           cp integrations/obsidian/README.md dist/Office/
           (cd dist && zip -qr Office.zip Office)
       - uses: actions/upload-artifact@v4

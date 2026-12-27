@@ -24,6 +24,7 @@ These integrations are previews built from this checkout. Use an artifact for yo
 | Refresh one picture | [Google Docs and Slides](attachments/google/) · [PowerPoint and Miro](attachments/panes/) | Development previews with simulated host tests. |
 | Take diagrams into a notebook | [Joplin and Logseq](notes/) | Create offline attachments and check references after moving blocks. |
 | Embed a diagram in notes | [Obsidian desktop](obsidian/) | Edit an inline block or open the linked project. |
+| Follow a cable on a phone | [Obsidian phone reader](obsidian/#read-the-same-note-on-a-phone) | Save both views on desktop. Tap a cable to enlarge it in the synced note. |
 | Embed a viewer or editor | [HTML, Node, React, Vue](sdk/) | The host owns the commit and can reject it. |
 | Review a proposed change | [GitHub Action](action/), [GitLab CI](gitlab/) or [local MCP exercise](agent/) | Read-only reports and a separate candidate. |
 | Keep documentation in sync | [Static site examples](examples/) or [MkDocs](mkdocs/) | Edit the source document, then rebuild. |

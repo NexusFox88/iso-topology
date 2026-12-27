@@ -6,6 +6,7 @@ import { createEmbeddedEngine } from '../sdk/worker.js'
 import { defineIsoEditor } from '../sdk/editor.js'
 import { defineIsoDiagram } from '../sdk/viewer.js'
 import { locateFence, updateFence, allowVaultFile, editedProject, retarget } from './blocks.mjs'
+import { savePhoneViews } from './prepare.mjs'
 import workerSource from 'embedded:worker'
 import lite from 'embedded:lite'
 
@@ -372,6 +373,29 @@ export default class TopologyPlugin extends Plugin {
     defineIsoEditor()
     this.registerMarkdownCodeBlockProcessor('isotopo', (content, el, ctx) => {
       ctx.addChild(new Diagram(this, el, content, ctx))
+    })
+    this.addCommand({
+      id: 'phone-views',
+      name: 'Save phone views',
+      callback: async () => {
+        try {
+          const note = this.app.workspace.getActiveFile()?.path
+          const blocks = [...this.blocks].filter((block) => block.ctx.sourcePath === note)
+          if (!blocks.length) throw Error('Open a note with a linked project in Reading view.')
+          const saved = await savePhoneViews(
+            this,
+            note,
+            blocks.map((block) => block.content),
+          )
+          new Notice(
+            saved
+              ? 'Phone views saved. Sync the project and its new preview.'
+              : 'Phone views are up to date.',
+          )
+        } catch (error) {
+          showError(error)
+        }
+      },
     })
     const changed = (file, oldPath) => {
       if (typeof oldPath !== 'string') oldPath = undefined
