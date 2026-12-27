@@ -123,6 +123,60 @@ test('the C17 training client can correct a rejected patch without writing its i
   )
 })
 
+test('Office ticket resolves both ports and produces a portable review without user editor changes', async (t) => {
+  const dir = await mkdtemp(join(tmpdir(), 'office ticket '))
+  t.after(() => rm(dir, { recursive: true, force: true }))
+  const path = join(dir, 'input.isotopo.json')
+  const before = await read('before')
+  await writeFile(path, before)
+  const output = join(dir, 'handoff')
+  const requests = [
+    { method: 'tools/list' },
+    { method: 'tools/call', params: { name: 'read_ticket' } },
+    ...[{}, { ticket: 'C18' }, { ticket: 'C17', from: 'nas.port-front' }, { ticket: 'C17', path },
+      { ticket: 'C17' }].map((args) => ({
+      method: 'tools/call',
+      params: { name: 'preview_ticket', arguments: args },
+    })),
+  ]
+  const result = execFileSync(
+    process.execPath,
+    [fileURLToPath(new URL('../agent/lab.mjs', import.meta.url)), path, output],
+    {
+      input: requests.map((req, id) => JSON.stringify({ jsonrpc: '2.0', id, ...req })).join('\n') + '\n',
+      encoding: 'utf8',
+      timeout: 60000,
+    },
+  ).trim().split('\n').map((line) => JSON.parse(line).result)
+  assert.ok(result[0].tools.some((tool) => tool.name === 'preview_ticket'))
+  assert.equal(JSON.parse(result[1].content[0].text).ticketId, 'C17')
+  for (const refusal of result.slice(2, 6)) assert.equal(refusal.isError, true)
+  const receipt = JSON.parse(result[6].content[0].text)
+  assert.equal(receipt.status, 'pending-review')
+  assert.equal(receipt.saved, false)
+  assert.equal(receipt.unchanged, 8)
+  assert.equal(receipt.moved, 0)
+  assert.deepEqual(receipt.unverified, [])
+  assert.deepEqual(receipt.patch, { from: 'sw_b.port-right', to: 'build.port-left', label: 'C17 · B08' })
+  assert.deepEqual(receipt.files.sort(), (await readdir(output)).sort())
+  const file = (name) => readFile(join(output, name), 'utf8')
+  const candidate = await file('candidate.isotopo.json')
+  assert.equal(candidate, await read('office-network'))
+  assert.equal(await readFile(path, 'utf8'), before)
+  assert.equal(await file('before.isotopo.json'), before)
+  for (const [view, suffix] of [['plan', '-flat'], ['isometric', '']]) {
+    const reference = new URL('../../docs/assets/office-network/office-network' + suffix + '.svg', import.meta.url)
+    assert.equal(await file(view + '.svg'), await readFile(reference, 'utf8'))
+  }
+  const page = await file('review.html')
+  assert.doesNotMatch(page, /<script|https?:/i)
+  assert.equal(Buffer.from(page.match(/base64,([^"]+)"/)[1], 'base64').toString(), candidate)
+  assert.deepEqual(JSON.parse(await file('Office.code-workspace')), {
+    folders: [{ path: '.' }],
+    settings: { 'workbench.editorAssociations': { 'candidate.isotopo.json': 'isoTopology.visual' } },
+  })
+})
+
 test('Ticket-only MCP never accepts a write, including a direct tool invocation', () => {
   const requests = [
     { method: 'tools/list' },
@@ -134,6 +188,7 @@ test('Ticket-only MCP never accepts a write, including a direct tool invocation'
         arguments: { from: 'sw_b.port-right', to: 'build.port-left', label: 'C17 · B08' },
       },
     },
+    { method: 'tools/call', params: { name: 'preview_ticket', arguments: { ticket: 'C17' } } },
   ]
   const result = execFileSync(
     process.execPath,
@@ -154,6 +209,7 @@ test('Ticket-only MCP never accepts a write, including a direct tool invocation'
     ['read_ticket'],
   )
   assert.equal(JSON.parse(result[1].content[0].text).requestedLabel, 'C17 · B08')
+  assert.equal(result[3].isError, true)
   assert.equal(result[2].isError, true)
   assert.match(result[2].content[0].text, /Read-only/)
 })

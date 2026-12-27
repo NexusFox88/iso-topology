@@ -85,7 +85,7 @@ function resetComparison() {
   editor.hidden = false
   updateExport()
   compare.textContent = latest?.example ? 'Compare with example' : 'Review changes'
-  compare.title = latest?.example ? 'Compare with the original office network' : 'Compare with the last Git commit'
+  compare.title = latest?.example ? 'Compare with the original office network' : 'Compare with Git or choose an original if this file has no history'
   status.textContent = ''
 }
 editor.addEventListener('draftguard', (event) => {
@@ -145,6 +145,10 @@ compare.onclick = async () => {
   try {
     const result = await call('compare')
     if (rev !== version || guarded) return
+    if (!result) {
+      status.textContent = 'No original selected. Your project is unchanged.'
+      return
+    }
     status.textContent = result.title
     baseline = open(result.source)
     editor.hidden = true

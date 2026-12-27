@@ -267,7 +267,49 @@ def run(page, source, out):
         raise
 
 
-def desktop(code, package, out):
+def review_download(page, source, out):
+    """Start in the diagram, choose an original explicitly, and leave both files intact."""
+    page.set_default_timeout(18000)
+    page.bring_to_front()
+    try:
+        editor = webview(page, 'iso-editor')
+        expect(editor.locator('body > header strong')).to_contain_text('9 devices', timeout=15000)
+        page.screenshot(path=out / 'diagram.png')
+        dialog = page.locator('.quick-input-widget input:visible').first
+        compare = editor.locator('#compare')
+        status = editor.locator('body > pre')
+        compare.click()
+        expect(dialog).to_be_visible()
+        dialog.press('Escape')
+        expect(status).to_contain_text('unchanged')
+
+        def choose(name):
+            compare.click()
+            picker = page.locator('.quick-input-widget:visible')
+            picker.get_by_text(name, exact=True).click()
+            if dialog.is_visible():
+                dialog.press('Enter')
+            expect(dialog).not_to_be_visible()
+
+        choose(source.name)
+        expect(status).to_contain_text('Choose a different project')
+        choose('before.isotopo.json')
+        expect(status).to_contain_text('No policy applied', timeout=15000)
+        expect(status).to_contain_text('8 unchanged routes')
+        expect(editor.locator('iso-diff li button')).to_have_count(2)
+        expect(editor.locator('iso-diff .pair')).to_be_visible()
+        page.screenshot(path=out / 'file-review.png')
+        compare.click()
+        expect(editor.locator('iso-editor')).to_be_visible()
+        assert source.read_bytes() == (NETWORK / 'office-network.isotopo.json').read_bytes()
+        assert (source.parent / 'before.isotopo.json').read_bytes() == (NETWORK / 'before.isotopo.json').read_bytes()
+        return {'changes': 2, 'unchangedRoutes': 8, 'filesIntact': True, 'policy': False}
+    except Exception:
+        page.screenshot(path=out / 'failure.png')
+        raise
+
+
+def desktop(code, package, out, proposal=False):
     if sys.platform == 'darwin' and not code.is_file():
         # Some test-electron versions still return MacOS/Electron.
         import plistlib
@@ -283,7 +325,15 @@ def desktop(code, package, out):
     print('Host', version, platform.system(), platform.machine(), package.name, flush=True)
     with TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
         root = Path(tmp)
-        source = fixture(root / 'Cable lab')
+        folder = root / 'Cable lab'
+        if proposal:
+            subprocess.run(['node', ROOT / 'integrations/agent/c17.mjs',
+                            NETWORK / 'before.isotopo.json', folder], check=True, timeout=90)
+            source = folder / 'candidate.isotopo.json'
+            launch = [folder / 'Office.code-workspace', source]
+        else:
+            source = fixture(folder)
+            launch = [source]
         profile = root / 'profile'
         user = profile / 'User'
         user.mkdir(parents=True)
@@ -300,7 +350,7 @@ def desktop(code, package, out):
             flags.append('--no-sandbox')
         process = subprocess.Popen([code, *flags, '--disable-workspace-trust', '--skip-welcome',
                                     '--skip-release-notes', '--disable-updates', '--disable-gpu',
-                                    '--remote-debugging-port=0', '--new-window', source], env=env)
+                                    '--remote-debugging-port=0', '--new-window', *launch], env=env)
         try:
             with sync_playwright() as pw:
                 port_file = profile / 'DevToolsActivePort'
@@ -317,7 +367,7 @@ def desktop(code, package, out):
                 if not page:
                     page = ctx.pages[0] if ctx.pages else ctx.wait_for_event('page')
                     page.wait_for_url('**/*workbench*.html*')
-                results = run(page, source, out)
+                results = (review_download if proposal else run)(page, source, out)
                 page.close()
                 results.update(version=version, os=platform.system(), arch=platform.machine(),
                                vsix=hashlib.sha256(package.read_bytes()).hexdigest())
@@ -337,6 +387,7 @@ if __name__ == '__main__':
     parser.add_argument('code', type=Path)
     parser.add_argument('vsix', type=Path)
     parser.add_argument('output', type=Path)
+    parser.add_argument('--proposal', action='store_true')
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
-    desktop(args.code.resolve(), args.vsix.resolve(), args.output.resolve())
+    desktop(args.code.resolve(), args.vsix.resolve(), args.output.resolve(), args.proposal)

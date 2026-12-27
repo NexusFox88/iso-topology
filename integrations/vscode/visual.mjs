@@ -3,10 +3,11 @@ import { exportMenu, exportStyle } from './export-menu.mjs'
 import { decodePNG, saveImage } from './export.mjs'
 import * as vscode from 'vscode'
 import { randomBytes } from 'node:crypto'
-import { readFile } from 'node:fs/promises'
+import { readFile, lstat, realpath } from 'node:fs/promises'
+import { basename, dirname } from 'node:path'
 import { createNativeEngine } from '../sdk/node.js'
 import { createExample } from './example.mjs'
-import { compareHead } from './head.mjs'
+import { compareHead, movementSummary, NoBaseline } from './head.mjs'
 
 const type = 'isoTopology.visual'
 const trusted = (doc) =>
@@ -14,6 +15,48 @@ const trusted = (doc) =>
   !doc.isClosed &&
   doc.uri.scheme === 'file' &&
   /\.isotopo\.json$/i.test(doc.fileName)
+
+// A downloaded proposal may have no Git history. Only the native picker can
+// supply the original. A file comparison never loads a policy or authorizes a save.
+async function compareProject(doc, native, raw, signal, check) {
+  try {
+    return await compareHead(doc.fileName, native, raw, signal)
+  } catch (error) {
+    if (!(error instanceof NoBaseline)) throw error
+  }
+  check()
+  const [uri] = (await vscode.window.showOpenDialog({
+    title: 'No Git baseline — choose the original diagram',
+    openLabel: 'Compare with original',
+    defaultUri: vscode.Uri.file(dirname(doc.fileName)),
+    filters: { 'iso-topology projects': ['json'] },
+    canSelectMany: false,
+  })) ?? []
+  check()
+  if (!uri) return null
+  if (uri.scheme !== 'file' || !/\.isotopo\.json$/i.test(uri.fsPath))
+    throw Error('Choose a local .isotopo.json project.')
+  const stat = await lstat(uri.fsPath)
+  if (!stat.isFile() || stat.size > 2097152)
+    throw Error('Choose a regular project file up to 2 MiB.')
+  if ((await realpath(uri.fsPath)) === (await realpath(doc.fileName)))
+    throw Error('Choose a different project as the original.')
+  const dirty = () => vscode.workspace.textDocuments.some((open) =>
+    open.isDirty && (open.uri.toString() === uri.toString() ||
+      (open.uri.scheme === 'isotopo-source' && open.uri.path.startsWith(uri.path + '.'))))
+  if (dirty()) throw Error('Save the original diagram before comparing it.')
+  const original = native.open(await readFile(uri.fsPath, 'utf8'))
+  check()
+  await native.render(original, { signal })
+  const report = await native.review(original, native.open(raw), { signal })
+  check()
+  if (dirty() || (await readFile(uri.fsPath, 'utf8')) !== original.source)
+    throw Error('The original changed. Choose it again to refresh the comparison.')
+  return {
+    original,
+    summary: ['File comparison', basename(uri.fsPath), movementSummary(report), 'No policy applied'].join(' · '),
+  }
+}
 
 export function registerVisualEditor(context, binary) {
   const { window, workspace, commands, Uri, ViewColumn } = vscode
@@ -145,9 +188,12 @@ export function registerVisualEditor(context, binary) {
                   () => current() && baseline === pair)
                 return send({ id, result: true })
               } else if (action === 'compare') {
-                const { original, summary } = template
+                baseline = undefined
+                const comparison = template
                   ? { original: native.open(await readFile(template, 'utf8')), summary: 'Office network example → Your copy' }
-                  : await compareHead(doc.fileName, native, raw, signal)
+                  : await compareProject(doc, native, raw, signal, check)
+                if (!comparison) return send({ id, result: null })
+                const { original, summary } = comparison
                 check()
                 baseline = { version, original }
                 result = { title: summary, source: original.source }
@@ -212,7 +258,7 @@ ${exportStyle}
 button:focus-visible{outline:1px solid var(--vscode-focusBorder);outline-offset:1px}
 @media(max-width:450px){header strong{width:100%}#actions{top:80px}#compare{margin-right:auto}}
 </style></head><body>
-<header><strong>Diagram</strong><button id="compare" title="Compare with the last Git commit">Review changes</button><button id="reload" hidden>Discard fields and reload</button>
+<header><strong>Diagram</strong><button id="compare" title="Compare with Git or choose an original if this file has no history">Review changes</button><button id="reload" hidden>Discard fields and reload</button>
 ${exportMenu}
 </header>
 <pre role="status">Opening project…</pre><iso-editor hidden></iso-editor><iso-diff hidden></iso-diff>

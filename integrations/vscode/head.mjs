@@ -5,6 +5,12 @@ import { evaluate, validatePolicy } from '../action/check.js'
 
 const execute = promisify(execFile)
 
+export class NoBaseline extends Error {}
+
+export function movementSummary({ nodes, routes }) {
+  return (nodes.moved?.length ?? 0) + ' moved   ·   ' + routes.unchanged + ' unchanged routes'
+}
+
 // Resolve HEAD once for both files. Never load JS, hooks or an executable
 // from the project. Policy data is optional but cannot be overridden by a draft.
 export async function compareHead(file, engine, draft, signal) {
@@ -24,7 +30,9 @@ export async function compareHead(file, engine, draft, signal) {
   try {
     sha = (await git('rev-parse', '--verify', 'HEAD')).trim()
   } catch (e) {
-    if (e.code === 'ENOENT') throw Error('Install Git to compare revisions.')
+    if (e.code === 'ENOENT') throw new NoBaseline('Install Git to compare revisions.')
+    if (e.code === 128 || e.code === 1)
+      throw new NoBaseline('No Git revision. Use Review changes in the visual editor to choose an original.')
     throw Error('To review changes, save this project in a Git repository and commit it once.')
   }
   if (!/^[0-9a-f]{40,64}$/.test(sha)) throw Error('Cannot identify a Git revision.')
@@ -42,7 +50,8 @@ export async function compareHead(file, engine, draft, signal) {
       ':(literal)' + policyName,
     )
   ).split('\0')
-  if (!tracked.includes(name)) throw Error('Commit this project to Git before reviewing changes.')
+  if (!tracked.includes(name))
+    throw new NoBaseline('No Git baseline. Use Review changes in the visual editor to choose an original.')
   const original = engine.open(await read(name))
   const candidate = engine.open(draft)
   await engine.render(original, { signal })
@@ -54,9 +63,8 @@ export async function compareHead(file, engine, draft, signal) {
     verdict = evaluate(original, candidate, result, policy)
     report = result.report
   } else report = await engine.review(original, candidate, { signal })
-  const { nodes, connections, routes } = report
-  const totals =
-    (nodes.moved?.length ?? 0) + ' moved   ·   ' + routes.unchanged + ' unchanged routes'
+  const { connections } = report
+  const totals = movementSummary(report)
   const status = !verdict
     ? 'No policy in this commit'
     : verdict.status === 'pass'

@@ -6,6 +6,7 @@ import { isDeepStrictEqual as same } from 'node:util'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { projectFields } from '../sdk/project.js'
 import { withServer } from './stdio.mjs'
+import { officeViews } from './views.mjs'
 
 const fixtures = fileURLToPath(new URL('../../docs/assets/office-network/', import.meta.url))
 const digest = (s) => createHash('sha256').update(s).digest('hex')
@@ -16,11 +17,13 @@ const fileText = async (path) => {
   return readFile(path, 'utf8')
 }
 
+export const requestedLabel = 'C17 · B08'
+
 function moveCable(src, patch) {
   const { from, to, label } = patch ?? {
     from: 'sw_b.port-right',
     to: 'build.port-left',
-    label: 'C17 · B08',
+    label: requestedLabel,
   }
   if ([from, to].some((port) => typeof port === 'string' && port.includes(','))) {
     throw Error(
@@ -53,6 +56,7 @@ export async function propose({
   candidate,
   patch,
   audit = [],
+  handoff = false,
 }) {
   const raw = await fileText(path)
   const { value: input, replace } = projectFields(raw)
@@ -129,6 +133,16 @@ export async function propose({
         replay.review?.status !== 'pass'
       )
         throw Error('Missing verified replay.')
+      const project = replace({ source: after.source })
+      const views = handoff
+        ? await officeViews(call, {
+            project: after,
+            scratch: temp,
+            hasIsometric: candidate === undefined,
+            candidate: project,
+            baseline: raw,
+          })
+        : null
       const verifyRevision = async () => {
         if ((await realpath(path)) !== identity || (await fileText(path)) !== raw)
           throw Error('The project changed. Discard this proposal and reload.')
@@ -139,14 +153,22 @@ export async function propose({
         saved: false,
         baseline: digest(raw),
         source: digest(after.source),
-        unchanged: 8,
+        unchanged: routes.unchanged,
+        ...(views && {
+          artifacts: Object.keys(views),
+          changes: connections,
+          moved: check.report.nodes.moved?.length ?? 0,
+          unverified: check.unverified ?? [],
+          limitations: ['Physical cabling, VLAN settings and service availability were not tested.'],
+        }),
       }
       await mkdir(output, { mode: 0o700 })
       const put = (name, data) => writeFile(join(output, name), data, { flag: 'wx', mode: 0o600 })
       const json = (data) => JSON.stringify(data, null, 2) + '\n'
-      await put('candidate.isotopo.json', replace({ source: after.source }))
+      await put('candidate.isotopo.json', project)
       await put('review.json', json(check))
       await put('player.html', replay.artifact.data)
+      if (views) for (const [name, data] of Object.entries(views)) await put(name, data)
       await verifyRevision()
       await put('proposal.json', json({ ...report, audit }))
       return report
@@ -164,6 +186,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     path: resolve(path),
     output: resolve(output),
     server: process.env.ISOTOPO_MCP_BINARY,
+    handoff: true,
     audit,
   })
   console.log(JSON.stringify({ ...result, audit }, null, 2))

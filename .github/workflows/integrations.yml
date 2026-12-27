@@ -86,6 +86,8 @@ jobs:
             display=(xvfb-run -a --server-args="-screen 0 1600x1050x24")
           fi
           "${display[@]}" python integrations/test/vscode_desktop.py "$(cat dist/code-path.txt)" dist/vscode/*.vsix dist/desktop-ui
+          export ISOTOPO_MCP_BINARY="$GITHUB_WORKSPACE/isotopo-mcp$(go env GOEXE)"
+          "${display[@]}" python integrations/test/vscode_desktop.py "$(cat dist/code-path.txt)" dist/vscode/*.vsix dist/desktop-ui/proposal --proposal
       - uses: actions/upload-artifact@v4
         if: always()
         with:

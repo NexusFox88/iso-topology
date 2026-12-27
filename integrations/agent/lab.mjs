@@ -3,7 +3,7 @@
 import { createInterface } from 'node:readline'
 import { readFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
-import { propose } from './c17.mjs'
+import { propose, requestedLabel } from './c17.mjs'
 
 const argv = process.argv.slice(2)
 const [project, directory] = argv
@@ -23,6 +23,18 @@ const tools = [
       'Read the approved move and the exact diagram attachment mapping for the office exercise.',
     annotations: { readOnlyHint: true },
     inputSchema: { type: 'object', additionalProperties: false, properties: {} },
+  },
+  {
+    name: 'preview_ticket',
+    description:
+      'Preview the approved Office move from Access A to Access B for Build 02. Read the ticket first. The server resolves both ports, checks the change and returns two views and a replay. Never saves the original.',
+    annotations: { destructiveHint: false, openWorldHint: false },
+    inputSchema: {
+      type: 'object',
+      additionalProperties: false,
+      required: ['ticket'],
+      properties: { ticket: { type: 'string', enum: ['C17'] } },
+    },
   },
   {
     name: 'preview_patch',
@@ -65,34 +77,51 @@ async function handle(method, params) {
   if (method === 'ping') return {}
   if (method === 'tools/list') return { tools: readOnly ? tools.slice(0, 1) : tools }
   if (method !== 'tools/call') return
-  const args = params.arguments || {}
+  const args = params.arguments === undefined ? {} : params.arguments
+  if (!args || typeof args !== 'object' || Array.isArray(args))
+    return result('Expected an object of tool arguments.', true)
   if (params.name === 'read_ticket' && !Object.keys(args).length) {
     return result({
       ticket,
+      ticketId: 'C17',
       work: 'Move Build 02 eth0 from Access A jack 08 to Access B jack 08. Keep the other eight routes and all positions. The jack number is a label, not a geometric port.',
       currentLabel: 'C17 · A08',
-      requestedLabel: 'C17 · B08',
+      requestedLabel,
       mapping: { sw_a: 'Access A', sw_b: 'Access B', build: 'Build 02', nas: 'Network storage' },
     })
   }
   if (readOnly) return result('Read-only exercise. Only read_ticket is available.', true)
-  if (params.name !== 'preview_patch' || Object.keys(args).sort().join(',') !== 'from,label,to')
+  const approved = params.name === 'preview_ticket'
+  if (approved) {
+    if (Object.keys(args).length !== 1 || args.ticket !== 'C17')
+      return result('Use only the ticket ID returned by read_ticket. Do not supply ports or paths.', true)
+  } else if (params.name !== 'preview_patch' || Object.keys(args).sort().join(',') !== 'from,label,to')
     return result('Use read_ticket or provide exactly from, to and label.', true)
+  const patch = approved ? { ...ticket.connections.add[0], label: requestedLabel } : args
   const audit = []
   try {
     const report = await propose({
       path,
       output,
-      patch: args,
+      patch,
+      handoff: approved,
       server: process.env.ISOTOPO_MCP_BINARY,
       audit,
     })
     return result({
       ...report,
-      patch: args,
+      patch,
       tools: audit.map((e) => e.tool || e.method),
       ...(report.status === 'pending-review'
-        ? { files: ['candidate.isotopo.json', 'review.json', 'player.html', 'proposal.json'] }
+        ? {
+            files: [
+              'candidate.isotopo.json',
+              'review.json',
+              'player.html',
+              'proposal.json',
+              ...(report.artifacts ?? []),
+            ],
+          }
         : {}),
     })
   } catch (error) {

@@ -20,6 +20,14 @@ Select **Review changes** to see the connections added or removed by the current
 
 **Export PNG** rasterizes the current view in the editor. If rasterization fails, **Export SVG** stays available. **Open Studio** asks before handing a saved project to the local editor. Studio writes directly to that file. Stop the process with Ctrl+C in its terminal when you return to VS Code.
 
+## Compare a downloaded proposal
+
+Open the proposed `.isotopo.json` with **Open as Diagram**, then choose **Review changes**. If the project has no Git baseline, pick the original saved `.isotopo.json`. Select a change to highlight it in both views. **Return to editor** takes you back to the proposal. Neither file is saved by the comparison.
+
+A file comparison uses a snapshot of the chosen original. Reopen the comparison if that file changes. Only a review against a committed policy can show **Checks passed**.
+
+For the Office exercise, open `Office.code-workspace` and select `candidate.isotopo.json`. This opens the diagram directly, without changing how other projects open.
+
 ## Edit a cable in a split view
 
 In a trusted, local `.isotopo.json` text editor, run **iso-topology: Edit Diagram to the Side**. The original tab stays open as text. In the visual pane, select a cable, change its ends and label, then click **Apply edit**. Dragging a device applies the move on drop. Each action makes one undoable change in the VS Code document. Save and undo from the text pane. VS Code's Auto Save setting still applies.
