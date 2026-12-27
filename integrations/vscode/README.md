@@ -2,7 +2,7 @@
 
 Choose **File → New File… → New Diagram from Example…** in a trusted local workspace. Save the copy with a name ending in `.isotopo.json`. The office network opens as a diagram. Click **Build 02**, change its name, choose **Apply edit**, then save. Choose **Compare with example** to check your changes against the original, even without Git. This comparison is available while the new editor stays open. Reopening the project uses the usual Git review. The example works offline.
 
-Already have a project? Right-click its `.isotopo.json` file in Explorer and choose **Open as Diagram**. If you opened the file as text, choose **Open as Diagram** above line 1 to work on the canvas. Choose **Preview with Source** there to read the embedded YAML or JSON beside the diagram. Save any pending project edits first. [Try a cable change](https://iso-topology.beauty/solutions/office-network) to compare two revisions.
+Already have a project? Right-click its `.isotopo.json` file in Explorer and choose **Open as Diagram**. If you opened the file as text, choose **Open as Diagram** above line 1 to work on the canvas. Choose **Preview with Source** there to read the embedded YAML or JSON beside the diagram. If CodeLens is hidden, run **iso-topology: Preview with Source** from the Command Palette. Save any pending project edits first. [Try a cable change](https://iso-topology.beauty/solutions/office-network) to compare two revisions.
 
 Use **Export → Export SVG** or **Export PNG** directly above the diagram. The image includes applied edits in the current view. The project stays unsaved until you save it in VS Code. If you are still typing, apply or cancel those fields first.
 

@@ -59,8 +59,8 @@ export function registerVisualEditor(context, binary) {
             }),
             new vscode.CodeLens(new vscode.Range(0, 0, 0, 0), {
               title: 'Preview with Source',
-              command: 'isoTopology.preview',
-              arguments: [doc.uri.toString(), { showSource: true }],
+              command: 'isoTopology.previewSource',
+              arguments: [doc.uri.toString()],
             }),
           ]
         },

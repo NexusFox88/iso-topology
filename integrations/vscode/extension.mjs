@@ -71,14 +71,8 @@ export function activate(context) {
     })
     term.show()
   }
-  async function preview(resource, options) {
-    // A CodeLens can be invoked in a visible editor before focus reaches it.
-    // Resolve that specific editor; never preview a different active project.
-    const sourceEditor = options?.showSource
-      ? window.visibleTextEditors.find((editor) => editor.document.uri.toString() === resource)
-      : window.activeTextEditor
-    const document = sourceEditor?.document
-    if (!allowed() || document?.uri.scheme !== 'file') return
+  async function preview(document, showSource = false) {
+    if (!allowed() || document?.isClosed || document?.uri.scheme !== 'file') return
     const key = document.uri.toString()
     const format = /\.isotopo\.json$/i.test(document.fileName)
       ? 'project'
@@ -86,8 +80,10 @@ export function activate(context) {
         ? 'json'
         : 'yaml'
     const name = basename(document.fileName)
-    const column = sourceEditor.viewColumn
-    if (options?.showSource && format === 'project') {
+    const column =
+      window.visibleTextEditors.find((editor) => editor.document === document)?.viewColumn ??
+      ViewColumn.Active
+    if (showSource && format === 'project') {
       // A source tab has its own save lifecycle. Never create one from a dirty parent.
       if (!document.isDirty) {
         try {
@@ -320,7 +316,16 @@ export function activate(context) {
   }
   context.subscriptions.push(
     diagnostic,
-    commands.registerCommand('isoTopology.preview', preview),
+    commands.registerCommand('isoTopology.preview', () => preview(window.activeTextEditor?.document)),
+    commands.registerCommand('isoTopology.previewSource', (key) => {
+      // A lens has its document before the workbench publishes editor focus.
+      // Never substitute another file when that document has just closed.
+      const document =
+        typeof key === 'string'
+          ? workspace.textDocuments.find((doc) => doc.uri.toString() === key)
+          : window.activeTextEditor?.document
+      if (/\.isotopo\.json$/i.test(document?.fileName)) return preview(document, true)
+    }),
     commands.registerCommand('isoTopology.export', () => save(selected())),
     {
       dispose() {

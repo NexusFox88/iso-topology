@@ -124,11 +124,16 @@ def run(page, source, out):
         # just the first frame of the lens during editor restoration.
         expect(page.get_by_label('Open Preview to the Side', exact=True)).to_be_visible()
         expect(page.locator('.monaco-editor .view-lines').first).to_contain_text('version')
+        # Put keyboard focus in the restored editor before clicking its lens.
+        page.locator('.monaco-editor .view-lines .view-line').first.click(position={'x': 3, 'y': 6})
+        expect(page.locator('.monaco-editor.focused .view-lines').first).to_be_visible()
         lens.hover()
         shot('project-actions')
         lens.click(delay=80)
         preview = webview(page, '#options')
         expect(preview.locator('footer span')).to_contain_text('9 nodes')
+        preview.wait_for_function("document.querySelector('main img').naturalWidth > 0")
+        shot('first-open')
         # Go from the rendered face to its ID, then back from a different line.
         lines = json.loads(original)['source'].splitlines()
 
@@ -136,7 +141,7 @@ def run(page, source, out):
             return next(i for i, line in enumerate(lines, 1) if line.strip() == '- id: ' + name)
 
         frame = preview.locator('#targets path')
-        preview.locator('#targets polygon[data-id=build]').first.click()
+        preview.locator('#targets polygon[data-id=build]').first.click(delay=100)
         expect(preview.locator('#locate')).to_have_value('build')
         expect(frame).to_have_attribute('data-id', 'build')
         expect(page.locator('.statusbar-item[id*=selection]')).to_contain_text(

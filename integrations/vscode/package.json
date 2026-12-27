@@ -64,6 +64,11 @@
         "icon": "$(open-preview)"
       },
       {
+        "command": "isoTopology.previewSource",
+        "title": "Preview with Source",
+        "category": "iso-topology"
+      },
+      {
         "command": "isoTopology.edit",
         "title": "Edit Diagram to the Side",
         "category": "iso-topology",
@@ -108,6 +113,10 @@
         {
           "command": "isoTopology.preview",
           "when": "isWorkspaceTrusted && (resourceExtname == .yaml || resourceExtname == .yml || resourceExtname == .json)"
+        },
+        {
+          "command": "isoTopology.previewSource",
+          "when": "resourceScheme == file && resourceFilename =~ /\\.isotopo\\.json$/ && isWorkspaceTrusted && activeCustomEditorId != isoTopology.visual"
         },
         {
           "command": "isoTopology.export",
