@@ -261,6 +261,29 @@ func TestWorkerEditPreview(t *testing.T) {
 		prepare(&s)
 		parity(&s, render(initial, "iso"))
 	})
+	t.Run("endpoint and error parity", func(t *testing.T) {
+		var s Session
+		if x := s.Execute(render(initial, "iso")); x.Error != nil {
+			t.Fatal(x.Error)
+		}
+		for _, fields := range []map[string]string{
+			{"from": "sw_a.port-front", "to": "build.port-back", "label": "C17 · A08"},
+			{"to": "build.port-right"},
+			{"label": "C17: route #2"},
+			{"from": "missing.port-right"},
+			{"from": "sw_a.port-front", "to": "build.port-invalid"},
+		} {
+			r := request(Request{Protocol: 1, Operation: "edit", Format: "project", Source: initial,
+				Edit: &iso.EditOp{Kind: "set-field", Target: "edge", CI: 8, Fields: fields}})
+			got, want := s.EditSource(r), Execute(r)
+			if !reflect.DeepEqual(got.Error, want.Error) || got.Source != want.Source || !reflect.DeepEqual(got.State, want.State) || s.source != initial {
+				t.Errorf("worker and native disagree for %v: got %v, want %v", fields, got.Error, want.Error)
+			}
+			if want.Error != nil && s.prepared != nil {
+				t.Fatal("invalid port left a prepared preview")
+			}
+		}
+	})
 	t.Run("edited endpoints", func(t *testing.T) {
 		var s Session
 		prepare(&s)

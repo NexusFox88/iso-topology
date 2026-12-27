@@ -96,13 +96,30 @@ func applySetField(src []byte, op EditOp) ([]byte, error) {
 	return setFieldOnDocument(src, op, nil)
 }
 
-// PreviewNodeLabel reuses the accepted project for the target lookup and
+// PreviewFieldEdit reuses the accepted project for the target lookup and
 // returns the parsed result to the renderer. The caller must have matched
 // the exact YAML project. Use the regular edit path for any other case,
 // including failures, so it can report the original diagnostic.
-func PreviewNodeLabel(src string, op EditOp, before DesignResult, maxBytes int) ([]byte, *model.Document) {
-	if op.Kind != "set-field" || op.Target != "node" || len(op.Fields) != 1 ||
-		op.Fields["label"] == "" || before.document == nil || yamledit.ExpandInlineParts(src) != src {
+func PreviewFieldEdit(src string, op EditOp, before DesignResult, maxBytes int) ([]byte, *model.Document) {
+	if op.Kind != "set-field" || before.document == nil || len(op.Fields) == 0 {
+		return nil, nil
+	}
+	// Only captions and connector endpoints leave the layout state intact.
+	switch op.Target {
+	case "node":
+		if len(op.Fields) != 1 || op.Fields["label"] == "" {
+			return nil, nil
+		}
+	case "edge":
+		for key, value := range op.Fields {
+			if value == "" || (key != "from" && key != "to" && key != "label") {
+				return nil, nil
+			}
+		}
+	default:
+		return nil, nil
+	}
+	if yamledit.ExpandInlineParts(src) != src {
 		return nil, nil
 	}
 	next, err := setFieldOnDocument([]byte(src), op, before.document)
@@ -114,8 +131,21 @@ func PreviewNodeLabel(src string, op EditOp, before DesignResult, maxBytes int) 
 	if err != nil {
 		return nil, nil
 	}
-	if part := scenepkg.FindPart(parsed, op.ID); part == nil || part.Label != op.Fields["label"] {
-		return nil, nil
+	if op.Target == "node" {
+		if part := scenepkg.FindPart(parsed, op.ID); part == nil || part.Label != op.Fields["label"] {
+			return nil, nil
+		}
+	} else {
+		root := parsed.Scene()
+		if root == nil || op.CI < 0 || op.CI >= len(root.Connectors) || root.Connectors[op.CI] == nil {
+			return nil, nil
+		}
+		c := root.Connectors[op.CI]
+		for key, got := range map[string]string{"from": c.From, "to": c.To, "label": c.Label} {
+			if want, changed := op.Fields[key]; changed && got != want {
+				return nil, nil
+			}
+		}
 	}
 	return next, parsed
 }
@@ -135,11 +165,14 @@ func setFieldOnDocument(src []byte, op EditOp, known *model.Document) ([]byte, e
 		for _, key := range []string{"from", "to"} {
 			ref := fields[key]
 			if _, anchor, explicit := model.SplitConnectorRef(ref); explicit && strings.HasPrefix(anchor, "port-") {
-				doc, err := input.Parse(src)
-				if err != nil {
-					return src, err
+				if known == nil {
+					var err error
+					known, err = input.Parse(src)
+					if err != nil {
+						return src, err
+					}
 				}
-				if err := checkEditEndpoint(doc, ref, ""); err != nil {
+				if err := checkEditEndpoint(known, ref, ""); err != nil {
 					return src, fmt.Errorf("set-field %s: %w", key, err)
 				}
 			}

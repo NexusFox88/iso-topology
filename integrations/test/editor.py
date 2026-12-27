@@ -97,21 +97,28 @@ def run(browser, url, engine):
     def field(key):
         return ed.locator('[name="' + key + '"]')
 
-    def check_painted_edits():
+    def check_painted_edits(rewire=False):
         # Time the user's actual Preview change path. A worker response alone
         # does not mean the SVG is decoded, current and ready to interact with.
         runs = int(os.getenv("ISOTOPO_EDIT_RUNS", "2"))
         if runs < 1:
             raise ValueError("ISOTOPO_EDIT_RUNS must be positive")
         timings = []
-        field("item").select_option("node:build")
+        original = json.loads(before)
+        field("item").select_option("edge:8" if rewire else "node:build")
         for i in range(runs):
             button("Plan" if i % 2 == 0 else "Isometric").click()
             expect(field("label")).to_be_enabled()
-            label = f"Build {i + 3:02}"
+            if rewire:
+                target = original if i % 2 else reference
+                field("from").select_option("sw_a.port-front" if i % 2 else "sw_b.port-right")
+                field("to").select_option("build.port-back" if i % 2 else "build.port-left")
+                label = "C17 · A08" if i % 2 else "C17 · B08"
+            else:
+                label = f"Build {i + 3:02}"
             field("label").fill(label)
             elapsed = page.evaluate(
-                """async label=>{
+                """async ([label,rewire])=>{
                   const frame=()=>new Promise(ok=>requestAnimationFrame(ok))
                   const before=editor.snapshot().revision, old=editor.viewer.picture
                   const start=performance.now()
@@ -125,21 +132,30 @@ def run(browser, url, engine):
                       !image.naturalWidth || image.currentSrc===old ||
                       image.currentSrc!==editor.viewer.picture ||
                       editor.snapshot().revision!==before+1 ||
-                      editor.snapshot().selected!=='build' || editor.result.labels.build!==label ||
+                      editor.snapshot().selected!==(rewire?'edge:8':'build') ||
+                      editor.field('label').value!==label ||
                       !editor.result.svg.includes(label) || writes.length) {
                     throw Error('Expected a painted, editable draft with the new label')
                   }
                   return elapsed
                 }""",
-                label,
+                [label, rewire],
             )
+            if rewire:
+                assert page.evaluate("JSON.parse(editor.snapshot().document.source)") == target
             timings.append(round(elapsed, 1))
         timings.sort()
-        print(engine, "edit to visible preview (ms)", dict(
-            runs=runs, p50=timings[math.ceil(runs * .50) - 1],
-            p95=timings[math.ceil(runs * .95) - 1],
-        ), flush=True)
-        button("Discard").click()
+        print(
+            engine, "rewire" if rewire else "rename", "to visible preview (ms)",
+            dict(runs=runs, p50=timings[math.ceil(runs * 0.50) - 1],
+                 p95=timings[math.ceil(runs * 0.95) - 1], maximum=timings[-1]),
+            flush=True,
+        )
+        if page.evaluate("editor.snapshot().dirty"):
+            button("Discard").click()
+        else:
+            # An even number of cable swaps may have restored the exact source.
+            page.evaluate("load(host)")
         state("Saved")
         assert page.evaluate("editor.snapshot().document.source") == before
         assert page.evaluate("editor.result.labels.build") == "Build 02"
@@ -156,6 +172,7 @@ def run(browser, url, engine):
     expect(ed.locator("[data-action=save]")).to_be_hidden()
 
     check_painted_edits()
+    check_painted_edits(rewire=True)
 
     def click_cable():
         line = ed.locator('path[data-wire="8"]').first

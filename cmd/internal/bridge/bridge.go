@@ -195,7 +195,7 @@ func (session *Session) execute(raw []byte, sourceOnly bool) (out Response) {
 		switch {
 		case reuse:
 			if sourceOnly && r.Format == "yaml" {
-				edited, doc = editing.PreviewNodeLabel(r.Source, *r.Edit, session.design, MaxSource)
+				edited, doc = editing.PreviewFieldEdit(r.Source, *r.Edit, session.design, MaxSource)
 			}
 			if doc != nil {
 				opts.Previous = &session.design.State
