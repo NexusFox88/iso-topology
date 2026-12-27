@@ -145,6 +145,18 @@ test('PR gate: trusted base only, candidate remains a blob, no credentials', asy
   }
   assert.throws(() => blob(BASE_SHA, '../outside', repo))
   assert.throws(() => blob('HEAD', PROJECT, repo))
+  // A symlink can point at the very same blob as a regular file. No filesystem
+  // symlink privileges are needed to check the distinction on Windows.
+  const oid = git('rev-parse', BASE_SHA + ':' + PROJECT)
+  git('update-index', '--add', '--cacheinfo', '120000', oid, PROJECT)
+  const linked = git('write-tree')
+  assert.throws(() => blob(linked, PROJECT, repo), /regular file/)
+  assert.throws(() => blob(BASE_SHA, 'missing.json', repo), /regular file/)
+  await assert.rejects(run({ ...env, HEAD_SHA: linked }), /regular file/)
+  await assert.rejects(
+    run({ ...env, HEAD_SHA: BASE_SHA, RUNNER_TEMP: dir + '\n' }),
+    /runner directory/,
+  )
   for (const [name, source, expected, endpoint] of cases) {
     await t.test(name, async () => {
       const HEAD_SHA = await snapshot(source)

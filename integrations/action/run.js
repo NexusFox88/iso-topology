@@ -12,22 +12,26 @@ export function blob(commit, path, root) {
   )
     throw new Error('Expected a full commit SHA and a repository-relative file.')
   // Never check out the proposed tree, follow symlinks, run filters or execute PR files.
-  const bytes = execFileSync(
-    'git',
-    ['--no-replace-objects', 'cat-file', 'blob', commit + ':' + path],
-    {
+  const git = (...args) =>
+    execFileSync('git', ['--no-replace-objects', '--literal-pathspecs', ...args], {
       cwd: root,
       maxBuffer: 2097152,
       stdio: ['ignore', 'pipe', 'pipe'],
-    },
-  )
+      env: { ...process.env, GIT_NO_LAZY_FETCH: '1' },
+    })
+  // A symlink is also a Git blob. Require a regular file before reading its bytes.
+  const entry = git('ls-tree', '--full-tree', '-z', commit, '--', path).toString('utf8')
+  const match = /^100(?:644|755) blob ([a-f0-9]{40})\t/.exec(entry)
+  if (!match || entry.slice(match[0].length) !== path + '\0')
+    throw new Error('Expected one tracked regular file: ' + path)
+  const bytes = git('cat-file', 'blob', match[1])
   return new TextDecoder('utf-8', { fatal: true }).decode(bytes)
 }
 
 export async function run(env) {
   const { BASE_SHA, HEAD_SHA, PROJECT, POLICY, BINARY, VERSION, GITHUB_WORKSPACE, RUNNER_TEMP } =
     env
-  if (!isAbsolute(BINARY) || !VERSION || !isAbsolute(RUNNER_TEMP))
+  if (!isAbsolute(BINARY) || !VERSION || !isAbsolute(RUNNER_TEMP) || /[\r\n]/.test(RUNNER_TEMP))
     throw new Error('Use a pinned local tool and runner directory.')
   const root = await realpath(GITHUB_WORKSPACE)
   const before = blob(BASE_SHA, PROJECT, root)

@@ -39,4 +39,11 @@ runs:
         POLICY: ${{ inputs.policy }}
         BINARY: ${{ inputs.binary }}
         VERSION: ${{ inputs.version }}
-      run: node "$GITHUB_ACTION_PATH/main.js"
+      run: |
+        set -eu
+        env -i PATH="$PATH" \
+          GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null \
+          GITHUB_WORKSPACE="$GITHUB_WORKSPACE" RUNNER_TEMP="$RUNNER_TEMP" \
+          GITHUB_STEP_SUMMARY="$GITHUB_STEP_SUMMARY" GITHUB_OUTPUT="$GITHUB_OUTPUT" \
+          BASE_SHA="$BASE_SHA" HEAD_SHA="$HEAD_SHA" PROJECT="$PROJECT" POLICY="$POLICY" \
+          BINARY="$BINARY" VERSION="$VERSION" node "$GITHUB_ACTION_PATH/main.js"

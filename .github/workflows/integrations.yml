@@ -338,3 +338,67 @@ jobs:
             dist/field-guide/examples/docusaurus/build/
           retention-days: 7
           if-no-files-found: error
+  review-action:
+    name: Consumer review (${{ matrix.scenario }})
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        scenario: [approved, wrong-jack]
+    env:
+      SCENARIO: ${{ matrix.scenario }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: verifier
+          persist-credentials: false
+      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff
+        with:
+          go-version: '1.26.2'
+          cache: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Build verifier and fetch isolated proposal objects
+        id: fixture
+        working-directory: verifier
+        run: |
+          go build -trimpath -ldflags="-X main.buildVersion=review" -o "$RUNNER_TEMP/isotopo" ./cmd/isotopo
+          node integrations/action/package.mjs "$GITHUB_WORKSPACE/review-action"
+          node integrations/test/action-consumer.mjs prepare
+      - uses: ./review-action
+        id: diagram
+        continue-on-error: ${{ matrix.scenario == 'wrong-jack' }}
+        with:
+          base: ${{ steps.fixture.outputs.base }}
+          head: ${{ steps.fixture.outputs.head }}
+          project: office network.isotopo.json
+          policy: policy.json
+          binary: ${{ runner.temp }}/isotopo
+          version: review
+      - name: Require the expected decision, receipt and both projections
+        env:
+          STATUS: ${{ steps.diagram.outputs.status }}
+          DIRECTORY: ${{ steps.diagram.outputs.directory }}
+          OUTCOME: ${{ steps.diagram.outcome }}
+          BASE: ${{ steps.fixture.outputs.base }}
+          HEAD: ${{ steps.fixture.outputs.head }}
+        run: node verifier/integrations/test/action-consumer.mjs check
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always() && steps.diagram.outputs.directory != ''
+        with:
+          name: review-${{ matrix.scenario }}
+          path: ${{ steps.diagram.outputs.directory }}
+          retention-days: 7
+          if-no-files-found: error
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: matrix.scenario == 'approved'
+        with:
+          name: review-action
+          path: review-action/
+          retention-days: 7
+          if-no-files-found: error
