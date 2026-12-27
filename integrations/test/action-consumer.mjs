@@ -85,7 +85,12 @@ if (process.argv[2] === 'prepare') {
   if (!approved) assert.match(await read('summary.md'), /C17 · B08/)
   for (const view of ['before-top', 'before-iso', 'after-top', 'after-iso'])
     assert.match(await read(view + '.svg'), /<svg/)
-  assert.match(await read('player.html'), /<html/)
+  const player = await read('player.html')
+  const page = await read('index.html')
+  for (const presentation of [page, player]) {
+    assert.match(presentation, approved ? /Checks passed/ : /Changes required/)
+    if (!approved) assert.match(presentation, /C17 · B07.*C17 · B08/)
+  }
   if (approved) {
     for (const [view, suffix] of [['iso', ''], ['top', '-flat']])
       assert.equal(

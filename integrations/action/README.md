@@ -80,7 +80,7 @@ If publishing the action in a dedicated repository, put `action.yml` at
 its root and replace the local `uses` path with the repository and its
 full reviewed commit SHA. The vendored workflow works without a marketplace listing.
 
-Open `summary.md` and `verification.json` first. A wrong switch violates the endpoint rule. A correct switch with the wrong jack label can pass topology verification. The optional `exactSourceSha256` pins the entire approved decoded source including the label. `keepLayout` also checks the complete saved layout. The optional `requiredLabels` field checks literal unquoted YAML labels for this lab. Do not use it alone to authorize a change.
+Download the wiring-review artifact, extract the whole directory and open `index.html` offline. Compare the original and proposed ports, then follow the replay link. `result.json` gives the complete decision. `verification.json` covers the topology rules only. A wrong switch violates the endpoint rule. A correct switch with the wrong jack label can pass topology verification. The optional `exactSourceSha256` pins the entire approved decoded source including the label. `keepLayout` also checks the complete saved layout. The optional `requiredLabels` field checks literal unquoted YAML labels for this lab. Do not use it alone to authorize a change.
 
 For your own review, replace `expect` with your CLI policy and choose the other constraints deliberately. Store the policy on the base before opening a change. A tool failure, invalid policy, unavailable object or unverified change cannot produce a successful check. Restrict artifact access to the project audience. No comment permission is required.
 

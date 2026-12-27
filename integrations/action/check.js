@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto'
 import { isDeepStrictEqual } from 'node:util'
 import { writeFile, mkdir } from 'node:fs/promises'
 import { join } from 'node:path'
+import { displayVerdict, reviewPage, reviewReplay } from './report.js'
 
 const sha256 = (source) => createHash('sha256').update(source).digest('hex')
 const json = (object) => JSON.stringify(object, null, 2) + '\n'
@@ -87,12 +88,14 @@ export async function checkChange(engine, before, after, policy, output) {
   const save = (name, text) => writeFile(join(output, name), text, { flag: 'wx' })
   // The bridge only accepts data and returns a passive SVG. Run it before
   // producing the report, and never publish a partial successful check.
+  const scenes = {}
   for (const [name, doc] of [
     ['before', before],
     ['after', after],
   ]) {
     for (const projection of ['top', 'iso']) {
-      const { svg } = await engine.render(doc, { projection })
+      const { svg, connections } = await engine.render(doc, { projection })
+      if (projection === 'top') scenes[name] = connections ?? []
       if (!svg) throw new Error('Empty diagram.')
       await save(name + '-' + projection + '.svg', svg)
     }
@@ -100,11 +103,13 @@ export async function checkChange(engine, before, after, policy, output) {
   const verification = await engine.verify(before, after, policy.expect)
   await save('verification.json', json(verification))
   const verdict = evaluate(before, after, verification, policy)
-  if (before.source !== after.source && verdict.added + verdict.removed > 0) {
+  const display = displayVerdict(verdict, verification.report, scenes.after, policy.requiredLabels)
+  const replay = before.source !== after.source && verdict.added + verdict.removed > 0
+  if (replay) {
     const { files } = await engine.animateChanges(before, after)
-    for (const name of ['player.html', 'diagram.motion.svg', 'steps.txt', 'manifest.json'])
-      await save(name, files[name])
+    for (const [name, data] of Object.entries(reviewReplay(files, display))) await save(name, data)
   }
+  await save('index.html', reviewPage(display, verification.report, scenes, replay))
   const summary = [
     '### Architecture review · ' + verdict.status,
     '',
@@ -123,8 +128,8 @@ export async function checkChange(engine, before, after, policy, output) {
     '',
     ...verdict.problems.map((message) => '- ' + message),
     '',
-    'Open before/after SVGs to inspect the plan and isometric projections.',
-    'For rewired connections, open player.html offline to step through the change.',
+    'Unpack the review and open index.html to compare both projections.',
+    ...(replay ? ['Open player.html to step through the change.'] : []),
     '',
   ].join('\n')
   await save('summary.md', summary)

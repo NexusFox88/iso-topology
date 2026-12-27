@@ -14,7 +14,7 @@ Set `VERSION` to the exact version of the trusted binary.
 3. Use a detached merge request pipeline and require the review job to pass.
    Both Git objects must be available. The checker reads the policy at
    `CI_MERGE_REQUEST_DIFF_BASE_SHA` and the proposed project at `CI_COMMIT_SHA`.
-4. Open the job's `diagram-artifacts/review/summary.md`. The two SVG pairs
+4. Extract the job artifact and open `diagram-artifacts/review/index.html` offline. The two SVG pairs
    and a JSON decision are available in the same artifact. Only share the
    artifact with people allowed to read the diagrams.
 

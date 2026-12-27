@@ -181,6 +181,27 @@ test('PR gate: trusted base only, candidate remains a blob, no credentials', asy
       assert.equal(verdict.status, expected ? 'violation' : 'pass')
       if (name === 'b07') assert.match(verdict.problems.join(' '), /B08/)
       if (name === 'moved') assert.match(verdict.problems.join(' '), /layout/)
+      const read = (file) => readFile(join(output, file), 'utf8')
+      const page = await read('index.html')
+      assert.equal((page.match(/<img /g) ?? []).length, 4)
+      assert.match(page, expected ? /Changes required/ : /Checks passed/)
+      if (verdict.added + verdict.removed > 0) {
+        const manifest = JSON.parse(await read('manifest.json'))
+        assert.match(page, /href="player.html"/)
+        assert.doesNotMatch(manifest.timeline.summary, /No rule supplied/)
+        assert.deepEqual(Object.keys(manifest.files).sort(), [
+          'diagram.motion.svg', 'player.html', 'steps.txt',
+        ])
+        for (const [file, hash] of Object.entries(manifest.files)) {
+          const rendered = await read(file)
+          assert.equal(createHash('sha256').update(rendered).digest('hex'), hash)
+          assert.match(rendered, expected ? /Changes required/ : /Checks passed/)
+          if (name === 'b07') assert.match(rendered, /Proposed label “C17 · B07”. Required label “C17 · B08”/)
+        }
+      } else {
+        assert.doesNotMatch(page, /player.html/)
+        assert.doesNotMatch(await read('summary.md'), /player.html/)
+      }
       if (name === 'approved') {
         assert.equal(verdict.unchanged, 8)
         assert.equal(
@@ -203,4 +224,28 @@ test('PR gate: trusted base only, candidate remains a blob, no credentials', asy
     })
   }
   await assert.rejects(run({ ...env, HEAD_SHA: await snapshot('{') }), { code: 'invalidInput' })
+})
+
+test('Offline review escapes labels and keeps the motion diagram intact', async () => {
+  const { reviewPage, reviewReplay } = await import('../action/report.js')
+  const bad = '</li><script>throw Error(1)</script>&$&'
+  const verdict = { status: 'violation', problems: [bad], unchanged: 8, moved: 0 }
+  const changed = [{ from: 'a', to: 'b' }]
+  const after = [{ fromRef: 'a', toRef: 'b', label: bad }]
+  const page = reviewPage(verdict, { connections: { added: changed } }, { after }, false)
+  assert.doesNotMatch(page, /<script|<\/li><script/)
+  assert.match(page, /&lt;script&gt;/)
+  const summary = 'Old summary'
+  const svg = '<svg><desc>Old summary</desc><text>Old summary</text></svg>'
+  const output = reviewReplay({
+    'manifest.json': JSON.stringify({ timeline: { summary }, files: {} }),
+    'player.html': '<p>Old summary</p>' + svg,
+    'diagram.motion.svg': svg,
+    'steps.txt': summary,
+  }, verdict)
+  for (const file of ['player.html', 'diagram.motion.svg']) {
+    assert.doesNotMatch(output[file], /<script/)
+    assert.match(output[file], /<text>Old summary<\/text>/)
+    assert.match(output[file], /&lt;script&gt;/)
+  }
 })

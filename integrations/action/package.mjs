@@ -11,7 +11,7 @@ for (const [source, target] of [
   ['action.yml', 'action.yml'],
   ['package.json', 'package.json'],
   ['README.md', 'README.md'],
-  ...['main.js', 'run.js', 'check.js', 'comment.js'].map((file) => [file, 'action/' + file]),
+  ...['main.js', 'run.js', 'check.js', 'report.js', 'comment.js'].map((file) => [file, 'action/' + file]),
   ...['node.js', 'project.js', 'index.js'].map((file) => ['../sdk/' + file, 'sdk/' + file]),
 ])
   await copyFile(new URL(source, import.meta.url), join(out, target))
