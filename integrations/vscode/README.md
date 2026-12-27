@@ -1,6 +1,6 @@
 # iso-topology for VS Code
 
-Right-click a local [.isotopo.json project](https://iso-topology.beauty/solutions/office-network) in the Explorer of a trusted folder and choose **Open as Diagram**. Click a device to rename it or a line to reconnect it. Choose **Apply edit**, then save with VS Code.
+Open a local [.isotopo.json project](https://iso-topology.beauty/solutions/office-network) in a trusted folder. Select **Open as Diagram** above the first line or right-click the file in Explorer and choose the same command. Click a device to rename it or a line to reconnect it. Choose **Apply edit**, then save with VS Code.
 
 To preview beside the source, click the preview icon in the editor toolbar. For YAML and JSON source, run **iso-topology: Open Preview to the Side** from the command palette.
 

@@ -15,6 +15,21 @@ export function registerVisualEditor(context, binary) {
   const { window, workspace, commands, Uri, ViewColumn } = vscode
   const initialViews = new Map()
   context.subscriptions.push(
+    vscode.languages.registerCodeLensProvider(
+      { scheme: 'file', pattern: '**/*.isotopo.json' },
+      {
+        provideCodeLenses(doc) {
+          if (!trusted(doc)) return []
+          return [
+            new vscode.CodeLens(new vscode.Range(0, 0, 0, 0), {
+              title: '$(open-preview) Open as Diagram',
+              command: 'isoTopology.openDiagram',
+              arguments: [doc.uri],
+            }),
+          ]
+        },
+      },
+    ),
     commands.registerCommand(
       'isoTopology.openDiagram',
       async (

@@ -46,3 +46,16 @@ test('malformed source still yields a selectable range', () => {
   const [issue] = problemRanges(raw, [{ path: 'source', message: 'Cannot parse' }])
   assert.ok(issue.start >= 0 && issue.start <= raw.length)
 })
+
+test('opening a project activates diagram actions without taking over the text editor', async () => {
+  const { readFile } = await import('node:fs/promises')
+  const manifest = JSON.parse(await readFile(new URL('../vscode/package.json', import.meta.url), 'utf8'))
+  const { languages, customEditors, menus } = manifest.contributes
+  const language = languages.find((entry) => entry.extensions.includes('.isotopo.json'))
+  assert.ok(manifest.activationEvents.includes('onLanguage:' + language.id))
+  assert.equal(customEditors.find((e) => e.viewType === 'isoTopology.visual').priority, 'option')
+  for (const menu of ['explorer/context', 'commandPalette']) {
+    const entry = menus[menu].find((e) => e.command === 'isoTopology.openDiagram')
+    assert.match(entry.when, /isWorkspaceTrusted/)
+  }
+})

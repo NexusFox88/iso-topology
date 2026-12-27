@@ -17,6 +17,9 @@
     "Other"
   ],
   "main": "./extension.cjs",
+  "activationEvents": [
+    "onLanguage:iso-topology"
+  ],
   "capabilities": {
     "untrustedWorkspaces": {
       "supported": false,
