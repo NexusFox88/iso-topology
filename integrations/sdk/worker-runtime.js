@@ -5,6 +5,10 @@ async function start({ engine, runtime, reload, bytes }) {
   if (self.isotopoBridge) throw Error('Engine is already running.')
   if (!bytes) importScripts(runtime)
   const go = new Go()
+  // SVG and layout buffers are short-lived. Leave room for one more
+  // projection between collections, bounded by a per-worker soft GC limit.
+  go.env.GOGC = '200'
+  go.env.GOMEMLIMIT = '128MiB'
   mark('downloading')
   let buffer = bytes
   if (!bytes) {
@@ -45,7 +49,11 @@ self.onmessage = ({ data }) => {
     return
   }
   try {
-    const reply = JSON.parse(self.isotopoBridge(JSON.stringify(data.request)))
+    const invoke =
+      data.request.operation === 'edit' && self.isotopoEditSource
+        ? self.isotopoEditSource
+        : self.isotopoBridge
+    const reply = JSON.parse(invoke(JSON.stringify(data.request)))
     postMessage({ id: data.id, reply })
   } catch (e) {
     fatal(e)

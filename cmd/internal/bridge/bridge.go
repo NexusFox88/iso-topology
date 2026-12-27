@@ -7,6 +7,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"io"
+	"reflect"
 	"strings"
 
 	iso "github.com/NexusFox88/iso-topology"
@@ -69,15 +70,43 @@ func failure(code, path, message string) Response {
 }
 
 // Session is owned by one serial worker. Reuse only the exact displayed
-// project, including layout and format. Never retain an unaccepted draft.
+// project, including layout and format. A worker's prepared preview is
+// never the editing baseline until render confirms the submitted project.
 type Session struct {
-	source string
-	design iso.DesignResult
+	source   string
+	design   iso.DesignResult
+	prepared *preview
+}
+
+// A local worker may hand a validated scene to the immediately following
+// preview. The native bridge remains stateless, including its edit response.
+type preview struct {
+	source, format string
+	design         iso.DesignResult
+	nodes          []string
+	issues         []iso.Issue
+}
+
+func (v *preview) matches(r Request, state *iso.LayoutState) bool {
+	return v != nil && r.Operation == "render" && state != nil &&
+		r.Source == v.source && r.Format == v.format && reflect.DeepEqual(*state, v.design.State)
 }
 
 func Execute(raw []byte) Response { return new(Session).Execute(raw) }
 
-func (session *Session) Execute(raw []byte) (out Response) {
+func (session *Session) Execute(raw []byte) Response {
+	return session.execute(raw, false)
+}
+
+// EditSource is for the worker SDK, which consumes only source and state
+// on edit. Avoid serializing an unused SVG across the WASM boundary.
+func (session *Session) EditSource(raw []byte) Response {
+	return session.execute(raw, true)
+}
+
+func (session *Session) execute(raw []byte, sourceOnly bool) (out Response) {
+	prepared := session.prepared
+	session.prepared = nil
 	defer func() {
 		if recover() != nil {
 			out = failure("runtimeFailed", "$", "The renderer could not complete this request.")
@@ -132,6 +161,10 @@ func (session *Session) Execute(raw []byte) (out Response) {
 		}
 		r.Source, r.Format, previous = p.Source, p.Format, &p.State
 	}
+	if prepared.matches(r, previous) {
+		out = Response{Protocol: 1, Nodes: prepared.nodes, Issues: prepared.issues}
+		return session.renderProject(r, project, prepared.design, out)
+	}
 	var doc *iso.Document
 	var err error
 	// Only a byte-identical project from a successful preview has already
@@ -157,15 +190,23 @@ func (session *Session) Execute(raw []byte) (out Response) {
 	out = Response{Protocol: 1}
 	if r.Edit != nil {
 		var edited []byte
-		if previous != nil {
-			if reuse {
+		// The original parse is not valid for an edited document.
+		doc = nil
+		switch {
+		case reuse:
+			if sourceOnly && r.Format == "yaml" {
+				edited, doc = editing.PreviewNodeLabel(r.Source, *r.Edit, session.design, MaxSource)
+			}
+			if doc != nil {
+				opts.Previous = &session.design.State
+			} else {
 				var state iso.LayoutState
 				edited, state, err = editing.ApplyDesignEdit(r.Format, []byte(r.Source), *r.Edit, session.design)
 				opts.Previous = &state
-			} else {
-				edited, design, err = iso.ApplyDesignOpText(r.Format, []byte(r.Source), *r.Edit, opts)
 			}
-		} else {
+		case previous != nil:
+			edited, design, err = iso.ApplyDesignOpText(r.Format, []byte(r.Source), *r.Edit, opts)
+		default:
 			edited, err = iso.ApplyOpText(r.Format, []byte(r.Source), *r.Edit)
 		}
 		if err != nil {
@@ -174,11 +215,13 @@ func (session *Session) Execute(raw []byte) (out Response) {
 		if len(edited) > MaxSource {
 			return failure("limitExceeded", "edit", "The edit exceeds 2 MiB.")
 		}
-		if r.Format == "yaml" {
-			edited = editing.PreservePlainLabel(r.Source, edited, *r.Edit)
-			doc, err = iso.ParseYAML(edited)
-		} else {
-			doc, err = iso.ParseJSON(edited)
+		if doc == nil {
+			if r.Format == "yaml" {
+				edited = editing.PreservePlainLabel(r.Source, edited, *r.Edit)
+				doc, err = iso.ParseYAML(edited)
+			} else {
+				doc, err = iso.ParseJSON(edited)
+			}
 		}
 		if err != nil {
 			return failure("invalidInput", "edit", err.Error())
@@ -205,7 +248,6 @@ func (session *Session) Execute(raw []byte) (out Response) {
 			return Response{Protocol: 1, Issues: out.Issues, Error: &Problem{"invalidInput", issue.Path, issue.Message}}
 		}
 	}
-	var scene iso.SceneResult
 	if previous != nil {
 		if r.Edit == nil {
 			if session.source == project {
@@ -217,22 +259,46 @@ func (session *Session) Execute(raw []byte) (out Response) {
 				}
 			}
 		}
-		doc = editing.DesignViewDocument(design, "")
-		if r.Projection == "" || doc.Canvas.Projection == r.Projection || (doc.Canvas.Projection == "" && r.Projection == "iso") {
-			scene = design.Scene
-		} else {
-			doc.Canvas.Projection = r.Projection
-			scene = iso.RenderSceneWithInteraction(doc)
-		}
-	} else {
-		if r.Projection != "" {
-			if doc.Canvas == nil {
-				doc.Canvas = &iso.Canvas{}
+		result := session.renderProject(r, project, design, out)
+		if sourceOnly && r.Edit != nil && result.Error == nil {
+			// Only an existing, stationary layout with identical routing
+			// preferences can be reopened without another design search.
+			if reuse && design.Candidate == "stable" && design.Movement == 0 &&
+				reflect.DeepEqual(design.State, *previous) && reflect.DeepEqual(*opts.Previous, *previous) {
+				session.prepared = &preview{
+					source: out.Source, format: r.Format, design: design, nodes: out.Nodes, issues: out.Issues,
+				}
+				// Do not expose the prepared scene's state maps to the caller.
+				out.State = previous
 			}
-			doc.Canvas.Projection = r.Projection
+			return Response{Protocol: 1, Source: out.Source, State: out.State}
 		}
+		return result
+	}
+	if r.Projection != "" {
+		if doc.Canvas == nil {
+			doc.Canvas = &iso.Canvas{}
+		}
+		doc.Canvas.Projection = r.Projection
+	}
+	return checked(out, doc, iso.RenderSceneWithInteraction(doc))
+}
+
+func (session *Session) renderProject(r Request, project string, design iso.DesignResult, out Response) Response {
+	doc := editing.DesignViewDocument(design, "")
+	scene := design.Scene
+	if r.Projection != "" && doc.Canvas.Projection != r.Projection && !(doc.Canvas.Projection == "" && r.Projection == "iso") {
+		doc.Canvas.Projection = r.Projection
 		scene = iso.RenderSceneWithInteraction(doc)
 	}
+	out = checked(out, doc, scene)
+	if out.Error == nil && r.Edit == nil {
+		session.source, session.design = project, design
+	}
+	return out
+}
+
+func checked(out Response, doc *iso.Document, scene iso.SceneResult) Response {
 	if len(scene.Errors) > 0 {
 		return failure("invalidInput", scene.Errors[0].Path, scene.Errors[0].Message)
 	}
@@ -241,9 +307,6 @@ func (session *Session) Execute(raw []byte) (out Response) {
 	}
 	if err := checkSVG(scene.SVG); err != nil {
 		return failure("assetDenied", "source", err.Error())
-	}
-	if previous != nil && r.Edit == nil {
-		session.source, session.design = project, design
 	}
 	out.SVG = scene.SVG
 	out.Model = scene.Model

@@ -1,6 +1,7 @@
 """Exercise host-owned edits through the public browser component."""
 
 import json
+import math
 import os
 import threading
 from functools import partial
@@ -96,11 +97,65 @@ def run(browser, url, engine):
     def field(key):
         return ed.locator('[name="' + key + '"]')
 
+    def check_painted_edits():
+        # Time the user's actual Preview change path. A worker response alone
+        # does not mean the SVG is decoded, current and ready to interact with.
+        runs = int(os.getenv("ISOTOPO_EDIT_RUNS", "2"))
+        if runs < 1:
+            raise ValueError("ISOTOPO_EDIT_RUNS must be positive")
+        timings = []
+        field("item").select_option("node:build")
+        for i in range(runs):
+            button("Plan" if i % 2 == 0 else "Isometric").click()
+            expect(field("label")).to_be_enabled()
+            label = f"Build {i + 3:02}"
+            field("label").fill(label)
+            elapsed = page.evaluate(
+                """async label=>{
+                  const frame=()=>new Promise(ok=>requestAnimationFrame(ok))
+                  const before=editor.snapshot().revision, old=editor.viewer.picture
+                  const start=performance.now()
+                  editor.el('button[type=submit]').click()
+                  while(editor.busy && performance.now()-start<30000) await frame()
+                  const image=editor.viewer.el('img')
+                  await image.decode()
+                  await frame(); await frame()
+                  const elapsed=performance.now()-start
+                  if (editor.busy || editor.field('label').matches(':disabled') ||
+                      !image.naturalWidth || image.currentSrc===old ||
+                      image.currentSrc!==editor.viewer.picture ||
+                      editor.snapshot().revision!==before+1 ||
+                      editor.snapshot().selected!=='build' || editor.result.labels.build!==label ||
+                      !editor.result.svg.includes(label) || writes.length) {
+                    throw Error('Expected a painted, editable draft with the new label')
+                  }
+                  return elapsed
+                }""",
+                label,
+            )
+            timings.append(round(elapsed, 1))
+        timings.sort()
+        print(engine, "edit to visible preview (ms)", dict(
+            runs=runs, p50=timings[math.ceil(runs * .50) - 1],
+            p95=timings[math.ceil(runs * .95) - 1],
+        ), flush=True)
+        button("Discard").click()
+        state("Saved")
+        assert page.evaluate("editor.snapshot().document.source") == before
+        assert page.evaluate("editor.result.labels.build") == "Build 02"
+        if button("Isometric").get_attribute("aria-pressed") != "true":
+            button("Isometric").click()
+        expect(field("item")).to_be_enabled()
+        if field("item").input_value():
+            ed.get_by_role("button", name="Clear selection").click()
+
     capture("start")
     state("Saved")
     expect(field("item")).to_have_value("")
     expect(field("label")).to_be_hidden()
     expect(ed.locator("[data-action=save]")).to_be_hidden()
+
+    check_painted_edits()
 
     def click_cable():
         line = ed.locator('path[data-wire="8"]').first

@@ -93,6 +93,34 @@ func isCleanID(s string) bool {
 }
 
 func applySetField(src []byte, op EditOp) ([]byte, error) {
+	return setFieldOnDocument(src, op, nil)
+}
+
+// PreviewNodeLabel reuses the accepted project for the target lookup and
+// returns the parsed result to the renderer. The caller must have matched
+// the exact YAML project. Use the regular edit path for any other case,
+// including failures, so it can report the original diagnostic.
+func PreviewNodeLabel(src string, op EditOp, before DesignResult, maxBytes int) ([]byte, *model.Document) {
+	if op.Kind != "set-field" || op.Target != "node" || len(op.Fields) != 1 ||
+		op.Fields["label"] == "" || before.document == nil || yamledit.ExpandInlineParts(src) != src {
+		return nil, nil
+	}
+	next, err := setFieldOnDocument([]byte(src), op, before.document)
+	if err != nil || len(next) > maxBytes {
+		return nil, nil
+	}
+	next = PreservePlainLabel(src, next, op)
+	parsed, err := input.ParseYAML(next)
+	if err != nil {
+		return nil, nil
+	}
+	if part := scenepkg.FindPart(parsed, op.ID); part == nil || part.Label != op.Fields["label"] {
+		return nil, nil
+	}
+	return next, parsed
+}
+
+func setFieldOnDocument(src []byte, op EditOp, known *model.Document) ([]byte, error) {
 	out := string(src)
 	// Work on a private copy — foldIconColor may return op.Fields itself, and we
 	// mutate (delete "id") below.
@@ -120,7 +148,12 @@ func applySetField(src []byte, op EditOp) ([]byte, error) {
 	// Guard: the node target must exist (an id-only rename otherwise no-ops
 	// silently, unlike every other op which reports "not found").
 	if op.Target == "node" {
-		if doc, err := input.Parse(src); err == nil && scenepkg.FindPart(doc, op.ID) == nil {
+		if known == nil {
+			if doc, err := input.Parse(src); err == nil {
+				known = doc
+			}
+		}
+		if known != nil && scenepkg.FindPart(known, op.ID) == nil {
 			return src, fmt.Errorf("set-field: target %q not found", op.ID)
 		}
 	}
