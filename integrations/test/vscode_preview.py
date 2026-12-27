@@ -56,7 +56,21 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as playwright:
     def send(payload):
         page.evaluate("data => window.dispatchEvent(new MessageEvent('message', {data}))", payload)
 
+    send({**result, "sourceLocked": True})
+    expect(page.locator("#sourceHint")).to_be_visible()
+    expect(page.locator("#source")).to_be_hidden()
+    expect(page.locator("#options")).to_be_enabled()
+    for width in (300, 390, 556, 650, 880):
+        page.set_viewport_size({"width": width, "height": 590})
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), width
+        page.locator("#targets polygon[data-id=a]").click()
+        expect(page.locator("#targets path")).to_have_attribute("data-id", "a")
+        page.get_by_label("Find device").select_option("b")
+        expect(page.locator("#targets path")).to_have_attribute("data-id", "b")
+        assert page.evaluate("messages.length") == 0
     send(result)
+    expect(page.locator("#sourceHint")).to_be_hidden()
+    expect(page.locator("#source")).to_be_visible()
     expect(page.locator("#top")).to_have_attribute("aria-pressed", "true")
     face = page.locator("#targets polygon[data-id=a]")
     frame = page.locator("#targets path")

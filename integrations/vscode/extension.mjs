@@ -91,8 +91,6 @@ export function activate(context) {
         } catch (error) {
           window.showWarningMessage(error.message)
         }
-      } else {
-        window.showInformationMessage('Previewing unsaved changes. Save the project to open its source.')
       }
       if (document.isClosed || !allowed()) return
     }
@@ -214,6 +212,7 @@ export function activate(context) {
           s.result = view
           s.version = version
           notify({
+            sourceLocked: format === 'project' && document.isDirty,
             sourceLabel:
               format === 'project'
                 ? JSON.parse(raw).format === 'json'
@@ -269,6 +268,7 @@ export function activate(context) {
           if (!s.result.nodes.includes(id)) return
         }
         if (action === 'source' || action === 'locate') {
+          if (format === 'project' && document.isDirty) return
           locate(action === 'source' ? undefined : id).catch((e) => window.showErrorMessage(e.message))
         }
         if (action === 'ready') update()

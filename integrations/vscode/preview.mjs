@@ -25,6 +25,7 @@ ${exportStyle}
 header>div{display:flex;align-items:center;gap:inherit}
 #code:not(:has(> :not([hidden]))){display:none}
 #code{margin-left:auto}
+#sourceHint{font-size:12px;color:var(--vscode-descriptionForeground)}
 #code+button{margin-left:6px}
 #code:not(:has(> :not([hidden])))+button{margin-left:auto}
 @media(max-width:650px){header,footer{padding:6px;gap:2px}button{padding:4px 6px}#locate{max-width:122px}#edit{padding:4px 8px}}
@@ -54,6 +55,7 @@ aside{padding:10px 14px;overflow:auto;max-height:25vh;border-top:1px solid var(-
 <div id="code">
 <select aria-label="Go to node in source" id="locate" hidden></select>
 <button id="source" hidden>Source</button>
+<span id="sourceHint" role="status" hidden>Save project to open source</span>
 </div>
 <button id="edit" hidden title="Move or rename a device, or reconnect a cable">${icon('M4 16L16 4L20 8L8 20H4Z M13 7L17 11')}Edit diagram</button>
 </header>
@@ -93,7 +95,7 @@ function highlight(id){
 function jump(id){
  if(locate.disabled)return
  highlight(id)
- if(id)api.postMessage({action:'locate',id,revision})
+ if(id && !sourceLocked)api.postMessage({action:'locate',id,revision})
 }
 locate.onchange=()=>jump(locate.value)
 targets.onclick=event=>{
@@ -118,7 +120,7 @@ function drawTargets(geometry){
  highlight(locate.value)
 }
 const img=$('img')
-let fit=true,revision
+let fit=true,revision,sourceLocked=false
 $('#png').onclick=async()=>{
  const captured=revision
  try{
@@ -152,10 +154,14 @@ window.addEventListener('message',({data})=>{
  if(!data.image)exportsMenu.close()
  $('#png').disabled=$('#head').disabled=$('#studio').disabled=!data.image
  $('footer span').textContent=data.status
- if(data.sourceLabel){$('#source').textContent=data.sourceLabel;$('#source').hidden=false}
+ sourceLocked=!!data.sourceLocked
+ $('#sourceHint').hidden=!sourceLocked
+ $('#source').hidden=!data.sourceLabel||sourceLocked
+ if(data.sourceLabel)$('#source').textContent=data.sourceLabel
+ locate.setAttribute('aria-label',sourceLocked?'Find device':'Go to node in source')
  if(data.nodes){
    const old=locate.value
-   locate.replaceChildren(new Option('Find in source…',''))
+   locate.replaceChildren(new Option(sourceLocked?'Find device…':'Find in source…',''))
    const names=data.nodes.map(id=>data.labels?.[id]||id)
    data.nodes.forEach((id,i)=>{
      const label=names[i]
