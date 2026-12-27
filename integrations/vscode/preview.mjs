@@ -44,7 +44,11 @@ main{display:flex;overflow:auto;min-height:0;padding:10px}#canvas{position:relat
 #targets polygon:hover{fill:#1582fb30}
 #targets path{fill:none;stroke:#0969da;stroke-width:2;pointer-events:none;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 1px white)}
 @media(forced-colors:active){#targets path{stroke:Highlight}}
-aside{padding:10px 14px;overflow:auto;max-height:25vh;border-top:1px solid var(--vscode-panel-border);white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.6 var(--vscode-editor-font-family)}aside[data-state="pass"]{color:var(--vscode-testing-iconPassed)}aside[data-state="violation"]{color:var(--vscode-editorWarning-foreground)}#message{padding:16px;line-height:1.6;overflow-wrap:anywhere;margin:auto}
+aside{padding:10px 14px;overflow:auto;max-height:25vh;border-top:1px solid var(--vscode-panel-border);overflow-wrap:anywhere;color:var(--vscode-editor-foreground,var(--vscode-foreground));font-size:13px;line-height:1.55}
+aside strong{display:block;font-weight:600}
+aside pre{margin:5px 0;white-space:pre-wrap;font:12px/1.6 var(--vscode-editor-font-family,monospace)}
+aside p{margin:0;white-space:pre-wrap}
+#message{padding:16px;line-height:1.6;overflow-wrap:anywhere;margin:auto}
 </style></head><body>
 <header>
 <div>
@@ -60,7 +64,7 @@ aside{padding:10px 14px;overflow:auto;max-height:25vh;border-top:1px solid var(-
 <button id="edit" hidden title="Move or rename a device, or reconnect a cable">${icon('M4 16L16 4L20 8L8 20H4Z M13 7L17 11')}Edit diagram</button>
 </header>
 <main><p id="message">Opening local project…</p><div id="canvas" hidden><img alt="Architecture diagram"><svg id="targets" aria-hidden="true"></svg></div></main>
-<aside aria-live="polite" hidden></aside>
+<aside aria-label="Git review" aria-live="polite" aria-atomic="true" hidden></aside>
 <footer><span aria-live="polite">Waiting for local renderer</span>
 <button id="head" hidden title="Compare with the last Git commit">Review changes</button>
 <button id="studio" disabled title="Edit the saved file in your browser">Open Studio ↗</button>
@@ -141,8 +145,18 @@ window.addEventListener('message',({data})=>{
  if(data.review!==undefined){
    if(data.revision!==revision)return
    info.hidden=!data.review
-   info.textContent=data.review
-   info.dataset.state=data.verdict||''
+   info.replaceChildren()
+   if(typeof data.review==='string')info.textContent=data.review
+   else {
+     const {heading,connections,summary}=data.review
+     for(const [tag,text] of [['strong',heading],['pre',connections],['p',summary]]){
+       if(!text)continue
+       const row=document.createElement(tag)
+       row.textContent=text
+       info.append(row)
+     }
+   }
+   info.scrollTop=0
    $('#head').textContent=data.review?'Close review':'Review changes'
    return
  }

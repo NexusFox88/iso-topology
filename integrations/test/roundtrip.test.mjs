@@ -33,19 +33,27 @@ test('Keep one file through a note, MCP proposal, editor, policy review, handoff
   await writeFile(join(root, 'office.policy.json'), policy)
   await writeFile(join(root, 'note.md'), '```isotopo\n' + content + '\n```\n')
   git('init', '-q')
-  git('-c', 'core.autocrlf=false', 'add', '.')
-  const tree = git('write-tree')
-  const commit = git(
-    '-c',
-    'user.name=Fixture',
-    '-c',
-    'user.email=',
-    'commit-tree',
-    tree,
-    '-m',
-    'Before C17',
-  )
-  git('update-ref', 'HEAD', commit)
+  function base(...files) {
+    git('-c', 'core.autocrlf=false', 'add', ...files)
+    const commit = git(
+      '-c',
+      'user.name=Fixture',
+      '-c',
+      'user.email=',
+      'commit-tree',
+      git('write-tree'),
+      '-m',
+      'Before C17',
+    )
+    git('update-ref', 'HEAD', commit)
+    return commit
+  }
+  // A policy supplied by the working tree must never turn a diff into a pass.
+  base('office.isotopo.json', 'note.md')
+  const unverified = await compareHead(path, engine, approved)
+  assert.equal(unverified.verdict, undefined)
+  assert.match(unverified.preview.heading, /^No policy in this commit/)
+  const commit = base('office.policy.json')
   async function openNote() {
     const note = await loadFence({ root, file: 'note.md', content, allow: allowVaultFile })
     return engine.render(engine.open(note.source, { origin: 'reference' }), {
@@ -58,7 +66,18 @@ test('Keep one file through a note, MCP proposal, editor, policy review, handoff
   const draft = await readFile(join(output, 'candidate.isotopo.json'), 'utf8')
   assert.equal(draft, approved)
   const inspect = async (src, status) => {
-    const { verdict } = await compareHead(path, engine, src)
+    const { verdict, preview } = await compareHead(path, engine, src)
+    const label = status === 'pass' ? 'Checks passed' : 'Changes requested'
+    assert.equal(preview.heading, label + '   ·   HEAD ' + commit.slice(0, 7))
+    if (status === 'pass') {
+      assert.equal(
+        preview.connections,
+        '−  sw_a.port-front → build.port-back\n+  sw_b.port-right → build.port-left',
+      )
+      assert.match(preview.summary, /0 moved.*8 unchanged routes/)
+    } else {
+      assert.ok(preview.summary.includes(verdict.problems[0]))
+    }
     assert.equal(verdict.status, status)
     const action = await checkChange(
       engine,

@@ -57,23 +57,23 @@ export async function compareHead(file, engine, draft, signal) {
   const { nodes, connections, routes } = report
   const totals =
     (nodes.moved?.length ?? 0) + ' moved   ·   ' + routes.unchanged + ' unchanged routes'
-  const lines = [
-    'HEAD ' +
-      sha.slice(0, 7) +
-      '   /   ' +
-      (verdict ? (verdict.status === 'pass' ? 'Checks passed' : 'Changes requested') : 'No policy'),
-    ...['removed', 'added'].flatMap((key) =>
-      (connections[key] ?? []).map(
-        ({ from, to }) => (key === 'removed' ? '−  ' : '+  ') + from + ' → ' + to,
-      ),
+  const status = !verdict
+    ? 'No policy in this commit'
+    : verdict.status === 'pass'
+      ? 'Checks passed'
+      : 'Changes requested'
+  const heading = status + '   ·   HEAD ' + sha.slice(0, 7)
+  const links = ['removed', 'added'].flatMap((key) =>
+    (connections[key] ?? []).map(
+      ({ from, to }) => (key === 'removed' ? '−  ' : '+  ') + from + ' → ' + to,
     ),
-    totals,
-    ...(verdict?.problems ?? []),
-  ]
+  )
+  const details = [totals, ...(verdict?.problems ?? [])]
   // The visual review lists each connection under the two drawings.
-  const summary = [lines[0], totals].join('   ·   ')
+  const summary = [heading, totals].join('   ·   ')
   return {
-    title: lines.join('\n'),
+    title: [heading, ...links, ...details].join('\n'),
+    preview: { heading, connections: links.join('\n'), summary: details.join('\n') },
     summary: [summary, ...(verdict?.problems ?? [])].join('\n'),
     verdict,
     report,

@@ -72,6 +72,32 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as playwright:
     expect(page.locator("#sourceHint")).to_be_hidden()
     expect(page.locator("#source")).to_be_visible()
     expect(page.locator("#top")).to_have_attribute("aria-pressed", "true")
+    # A theme can supply pastel icon colours that are unreadable as body text.
+    review = page.get_by_role("complementary", name="Git review")
+    for width, foreground, background in [(300, "#202124", "#fafafa"), (650, "#eee", "#111")]:
+        page.set_viewport_size({"width": width, "height": 590})
+        page.evaluate("""([fg, bg]) => {
+            const style = document.documentElement.style
+            style.setProperty('--vscode-editor-foreground', fg)
+            style.setProperty('--vscode-editor-background', bg)
+            style.setProperty('--vscode-foreground', fg)
+            style.setProperty('--vscode-testing-iconPassed', bg)
+            style.setProperty('--vscode-editorWarning-foreground', bg)
+        }""", [foreground, background])
+        for heading in ("Checks passed", "Changes requested", "No policy in this commit"):
+            data = {"heading": heading, "connections": "+  rack.<port> → build.left",
+                    "summary": "0 moved · 8 unchanged routes"}
+            send({"review": data, "revision": 2})
+            expect(review.locator("strong")).to_have_text(heading)
+            expect(review.locator("pre")).to_have_text(data["connections"])
+            assert review.evaluate("""el => el.scrollWidth <= el.clientWidth &&
+                [...el.children].every(child =>
+                    getComputedStyle(child).color === getComputedStyle(document.body).color)""")
+            send({"review": "stale", "revision": 1})
+            expect(review.locator("p")).to_have_text(data["summary"])
+        send({"review": "", "revision": 2})
+        expect(review).to_be_hidden()
+    page.set_viewport_size({"width": 880, "height": 590})
     face = page.locator("#targets polygon[data-id=a]")
     frame = page.locator("#targets path")
     for width in (300, 320, 390, 510, 540, 556, 650, 880):

@@ -109,7 +109,7 @@ export function activate(context) {
       engine,
       request = 0,
       closed = false
-    let reviewOpen = false
+    let activeReview
     const notify = (payload) =>
       panel.webview.postMessage({
         ...payload,
@@ -118,23 +118,23 @@ export function activate(context) {
         projection: s.projection,
       })
     async function review() {
-      if (reviewOpen) {
-        reviewOpen = false
+      if (activeReview) {
+        activeReview = undefined
         notify({ review: '' })
         return
       }
       if (!allowed() || !s.result || format !== 'project') return
-      reviewOpen = true
-      const id = request,
-        signal = controller.signal
+      // Closing and reopening the review can reuse the same diagram revision.
+      const reviewId = (activeReview = Symbol())
+      const current = () => !closed && activeReview === reviewId
+      const signal = controller.signal
       notify({ review: 'Comparing with Git HEAD…' })
       try {
         const draft = sources.current(document).raw
         const result = await compareHead(document.fileName, await engine, draft, signal)
-        if (!closed && reviewOpen && id === request)
-          notify({ review: result.title, verdict: result.verdict?.status })
+        if (current()) notify({ review: result.preview })
       } catch (error) {
-        if (!closed && reviewOpen && id === request) notify({ review: error.message })
+        if (current()) notify({ review: error.message })
       }
     }
     const affects = (doc) =>
@@ -188,7 +188,7 @@ export function activate(context) {
       clearTimeout(timer)
       controller?.abort()
       s.result = undefined
-      reviewOpen = false
+      activeReview = undefined
       clearProblems()
       notify({ busy: true, status: 'Rendering revision ' + document.version + '…' })
       timer = setTimeout(async () => {
