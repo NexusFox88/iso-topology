@@ -4,6 +4,12 @@ import shutil
 import subprocess
 import sys
 from pathlib import Path
+from tempfile import TemporaryDirectory
+
+
+def go_license() -> Path:
+    goroot = Path(subprocess.check_output(["go", "env", "GOROOT"], text=True).strip())
+    return (goroot if (goroot / "LICENSE").exists() else goroot.parent) / "LICENSE"
 
 
 def notices(out: Path, worker: bool):
@@ -18,9 +24,7 @@ def notices(out: Path, worker: bool):
     for file in ("Geist-OFL.txt", "forma-NOTICE.md", "forma.txt", "lobehub-icons.txt", "open-diagram.txt"):
         shutil.copyfile(Path("LICENSES") / file, out / file)
 
-    goroot = Path(subprocess.check_output(["go", "env", "GOROOT"], text=True).strip())
-    go_license = (goroot if (goroot / "LICENSE").exists() else goroot.parent) / "LICENSE"
-    contents = ["Go runtime", go_license.read_text(encoding="utf8")]
+    contents = ["Go runtime", go_license().read_text(encoding="utf8")]
     for row in sorted(set(data.splitlines()) - {""}):
         module, version, path = row.split("\t")
         directory = Path(path)
@@ -40,5 +44,27 @@ def notices(out: Path, worker: bool):
     (out / "DEPENDENCIES.txt").write_text("\n\n".join(contents), encoding="utf8")
 
 
+def verify_worker(worker: Path):
+    """Compare staged notices with the exact dependency set before packing."""
+    if (worker / "LICENSES").is_symlink():
+        raise ValueError("Expected a local LICENSES directory")
+    with TemporaryDirectory() as tmp:
+        expected = Path(tmp) / "LICENSES"
+        notices(expected, True)
+        files = {Path("LICENSES") / f.name: f for f in expected.iterdir()}
+        goldmark = subprocess.check_output(
+            ["go", "list", "-f", "{{.Dir}}", "github.com/yuin/goldmark/extension"], text=True
+        ).strip()
+        files[Path("go-LICENSE.txt")] = go_license()
+        files[Path("goldmark-LICENSE.txt")] = Path(goldmark).parent / "LICENSE"
+        for name, original in files.items():
+            staged = worker / name
+            if staged.is_symlink() or not staged.is_file() or staged.read_bytes() != original.read_bytes():
+                raise ValueError(f"Rebuild worker notices. Missing or changed file: {name}")
+
+
 if __name__ == "__main__":
-    notices(Path(sys.argv[1]), "--worker" in sys.argv[2:])
+    if "--verify-worker" in sys.argv:
+        verify_worker(Path(sys.argv[1]))
+    else:
+        notices(Path(sys.argv[1]), "--worker" in sys.argv)

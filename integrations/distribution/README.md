@@ -2,6 +2,32 @@
 
 Use the three examples separately. Keep the tarball and the renderer from the same kit. The browser demo is self-contained. Node needs an `isotopo` binary with bridge protocol 1. No example uploads a project.
 
+## Check a downloaded kit
+
+In the **Integration contracts** run for your chosen commit, find **SDK preview**
+in the job summary. Use the SHA-256 next to `checksums.json`. For a local
+build, save the digest printed by the packager separately from the kit.
+
+Unpack the ZIP into an empty folder. From your trusted iso-topology checkout,
+run this **before installing anything or starting a web server**. Substitute
+the folder path and the 64-character digest from that build.
+
+```sh
+node integrations/distribution/verify.mjs ./dist/kit --sha256 "$KIT_SHA256"
+```
+
+The check uses Node 20 or later and runs offline. It checks every file,
+the local npm tarball and its integrity value. A clean folder matters.
+Even an extra `.npmrc` or `node_modules` directory stops verification.
+If a check fails, keep the old version and unpack a fresh copy. Don't
+replace a trusted digest with one calculated from the download.
+
+For kits approved by your own release team, add
+`--key /trusted/team-public.pem --signature /approvals/checksums.sig`.
+The public key must come from outside the kit. The signature is a detached
+binary Ed25519 signature over the exact bytes of `checksums.json`. Public
+preview builds provide digests only.
+
 ## HTML
 
 In the kit directory run `python3 -m http.server 8080 --bind 127.0.0.1 --directory public`. Open http://127.0.0.1:8080/. Select Build 02 and switch projections. The static SVG works even when JavaScript is disabled.
@@ -31,4 +57,4 @@ Create `public/react.html` with the following markup. Use the same local server 
 
 ## Roll back
 
-Keep the original project separate. Unpack the earlier kit into a new directory and use its own tarball, worker assets and matching CLI together. Do not replace files in a running application. Run its Node check before switching back. The checksums record build contents. Verify integrity against a trusted source before installation.
+Keep the original project separate. Unpack the earlier kit into a new directory and use its own tarball, worker assets and matching CLI together. Do not replace files in a running application. Verify the older copy with its own saved digest before installing it. Run `node demo.mjs` there and confirm the nine nodes before switching back.

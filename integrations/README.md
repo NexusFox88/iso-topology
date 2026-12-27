@@ -52,7 +52,7 @@ bash integrations/sdk/build-worker.sh
 node integrations/distribution/package.mjs dist/sdk dist/kit
 ```
 
-Set `ISOTOPO_BINARY` to the absolute path of that executable. Follow [the three examples](distribution/README.md) in `dist/kit`. For bundles using React, Vue or an editor, install build dependencies with `npm ci --prefix integrations --ignore-scripts`. Keep a copy of the previous kit and original files before switching versions.
+Keep the printed SHA-256 with your build record. [Verify an unpacked kit](distribution/README.md#check-a-downloaded-kit) before installing it. Set `ISOTOPO_BINARY` to the absolute path of that executable. Follow [the three examples](distribution/README.md) in `dist/kit`. For bundles using React, Vue or an editor, install build dependencies with `npm ci --prefix integrations --ignore-scripts`. Keep a copy of the previous kit and original files before switching versions.
 
 ## What opens and what can change
 

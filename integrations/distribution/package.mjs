@@ -1,6 +1,7 @@
 import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
-import { mkdir, readFile, writeFile, copyFile, stat, readdir } from 'node:fs/promises'
+import { gunzipSync } from 'node:zlib'
+import { mkdir, readFile, writeFile, copyFile, stat, lstat, readdir } from 'node:fs/promises'
 import { resolve, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -24,10 +25,28 @@ const relative = [
   'lite.wasm',
   'engine.wasm',
 ]
-for (const file of relative)
-  if (!(await stat(join(worker, file))).size) throw Error('Empty worker component ' + file)
+for (const file of relative) {
+  const info = await lstat(join(worker, file))
+  if (!info.isFile() || !info.size) throw Error('Missing or empty worker component ' + file)
+}
+execFileSync('python3', ['integrations/notices.py', worker, '--verify-worker'], { cwd: root })
+for (const name of ['engine.wasm', 'lite.wasm']) {
+  const wasm = await readFile(join(worker, name))
+  const compressed = await readFile(join(worker, name + '.gz'))
+  if (!gunzipSync(compressed, { maxOutputLength: wasm.length }).equals(wasm))
+    throw Error('Mismatched compressed worker: ' + name)
+}
 if (!(await readFile(join(sdk, 'LICENSE'))).equals(await readFile(join(root, 'LICENSE'))))
   throw Error('License mismatch')
+const manifest = JSON.parse(await readFile(join(sdk, 'package.json'), 'utf8'))
+const expected = new Set([...manifest.files, 'README.md', 'package.json'])
+for (const path of Object.values(manifest.exports)) {
+  if (!expected.has(path.slice(2))) throw Error('Missing SDK export: ' + path)
+}
+for (const name of expected) {
+  const file = await lstat(join(sdk, name))
+  if (!file.isFile() || !file.size) throw Error('Missing or empty SDK file: ' + name)
+}
 await mkdir(output)
 const [tar] = JSON.parse(
   execFileSync(
@@ -36,16 +55,22 @@ const [tar] = JSON.parse(
     { cwd: sdk, encoding: 'utf8' },
   ),
 )
-if (tar.name !== '@nexusfox88/iso-topology-sdk' || !tar.files.some((f) => f.path === 'LICENSE'))
+if (
+  tar.name !== '@nexusfox88/iso-topology-sdk' ||
+  tar.version !== manifest.version ||
+  !tar.files.some((f) => f.path === 'LICENSE')
+)
   throw Error('Unexpected package identity')
 for (const f of tar.files) {
   if (
+    !expected.delete(f.path) ||
     !/^(?:[a-z-]+\.(?:js|d\.ts)|LICENSE|package\.json|protocol\.schema\.json|README\.md)$/.test(
       f.path,
     )
   )
     throw Error('Unexpected package file ' + f.path)
 }
+if (expected.size) throw Error('Missing SDK file: ' + [...expected].join(', '))
 const copy = async (file, name) => {
   const dest = join(output, name)
   await mkdir(resolve(dest, '..'), { recursive: true })
@@ -101,3 +126,4 @@ await writeFile(
   ) + '\n',
 )
 console.log(tar.filename, tar.integrity, Object.keys(files).length, 'files')
+console.log('checksums.json SHA-256:', await hash('checksums.json'))

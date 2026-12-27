@@ -251,9 +251,22 @@ jobs:
           if-no-files-found: error
       - name: Install the SDK in a clean consumer and exercise the standalone examples
         run: |
+          python integrations/test/kit_build.py dist/sdk
           node integrations/distribution/package.mjs dist/sdk dist/kit
+          pin=$(sha256sum dist/kit/checksums.json | cut -d ' ' -f 1)
           (cd dist/kit && zip -qr ../SDK-preview.zip .)
-          export KIT="$PWD/dist/kit" ISOTOPO_BINARY="$PWD/dist/isotopo"
+          export KIT="$RUNNER_TEMP/Office kit" ISOTOPO_BINARY="$PWD/dist/isotopo"
+          unzip -q dist/SDK-preview.zip -d "$KIT"
+          node integrations/distribution/verify.mjs "$KIT" --sha256 "$pin"
+          {
+            echo '### SDK preview'
+            echo
+            echo 'SHA-256 for this build, before installing dependencies'
+            echo '```'
+            sha256sum dist/SDK-preview.zip
+            echo "$pin  checksums.json"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
           (
             cd "$KIT"
             npm install --offline --ignore-scripts --no-audit --no-fund
