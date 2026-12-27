@@ -10,6 +10,7 @@ These integrations are previews built from this checkout. Use an artifact for yo
 | Present a revision | [Offline handoff](export/) | Editable source, vector artwork, native shapes, slides, video and PDFs. |
 | Compare two snapshots in a notebook | [Jupyter](notebook/) | Saves a separate copy. Static PNGs travel with the notebook. |
 | Simulate a private attachment preview | [Slack and Discord sandbox](chat/) | Local PNG only. No live bot or messages. |
+| Place a diagram in a design | [Figma and FigJam preview](figma/) | Insert an SVG or update a linked drawing in a test file. |
 | Inspect a local file | [Chrome extension](chrome/) | Read-only. Opens one file in its own tab. |
 | Trace a cable in a browser | [Standalone kit](distribution/README.md) | Read-only. Download the original project. |
 | Check a project in a virtual workspace | [VS Code for the Web](vscode-web/) | Read-only preview of the text buffer. |
