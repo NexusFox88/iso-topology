@@ -118,22 +118,27 @@ def run(page, source, out):
 
     try:
         page.bring_to_front()
-        lens = page.get_by_text('Preview with Source', exact=True).first
+        # Monaco first paints cached labels as spans, then replaces them
+        # with buttons when the provider has supplied their commands.
+        lens = page.locator('.monaco-editor').get_by_role('button', name='Preview with Source', exact=True)
         expect(lens).to_be_visible(timeout=18000)
-        # Wait for the project text and the host's command contributions, not
-        # just the first frame of the lens during editor restoration.
-        expect(page.get_by_label('Open Preview to the Side', exact=True)).to_be_visible()
-        expect(page.locator('.monaco-editor .view-lines').first).to_contain_text('version')
-        # Put keyboard focus in the restored editor before clicking its lens.
-        page.locator('.monaco-editor .view-lines .view-line').first.click(position={'x': 3, 'y': 6})
-        expect(page.locator('.monaco-editor.focused .view-lines').first).to_be_visible()
-        lens.hover()
+        toolbar = page.get_by_label('Preview with Source', exact=True)
+        expect(toolbar).to_be_visible()
+        toolbar.hover()
         shot('project-actions')
-        lens.click(delay=80)
+        toolbar.click()
         preview = webview(page, '#options')
         expect(preview.locator('footer span')).to_contain_text('9 nodes')
         preview.wait_for_function("document.querySelector('main img').naturalWidth > 0")
         shot('first-open')
+        # Return to the project and exercise the inline command separately.
+        tabs = page.locator('.tab .label-name')
+        tabs.get_by_text(source.name, exact=True).first.click()
+        expect(lens).to_be_visible()
+        lens.click(delay=80)
+        active = page.locator('.tab.active .label-name')
+        expect(active.get_by_text(source.name + '.yaml', exact=True)).to_be_visible()
+        shot('source-lens')
         # Go from the rendered face to its ID, then back from a different line.
         lines = json.loads(original)['source'].splitlines()
 

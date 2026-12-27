@@ -320,9 +320,10 @@ export function activate(context) {
     commands.registerCommand('isoTopology.previewSource', (key) => {
       // A lens has its document before the workbench publishes editor focus.
       // Never substitute another file when that document has just closed.
+      const uri = key instanceof Uri ? key.toString() : key
       const document =
-        typeof key === 'string'
-          ? workspace.textDocuments.find((doc) => doc.uri.toString() === key)
+        typeof uri === 'string'
+          ? workspace.textDocuments.find((doc) => doc.uri.toString() === uri)
           : window.activeTextEditor?.document
       if (/\.isotopo\.json$/i.test(document?.fileName)) return preview(document, true)
     }),
