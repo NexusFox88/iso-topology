@@ -2,6 +2,7 @@
 
 import json
 import threading
+import time
 from functools import partial
 from http.server import ThreadingHTTPServer
 
@@ -26,6 +27,9 @@ class Fixture(Quiet):
                 self.onmessage({data})
               }
             }"""
+        elif self.path == "/interrupt/worker-runtime.js" and self.server.interrupt:
+            self.server.interrupt = False
+            payload = b"self.onmessage=()=>postMessage({stage:'downloading'})"
         elif self.path == "/silent/worker-runtime.js":
             payload = b"self.onmessage=()=>{}"
         elif self.path.startswith("/corrupt/lite.wasm") and not self.server.failed:
@@ -43,9 +47,34 @@ class Fixture(Quiet):
             if name
             else "text/html",
         )
+        self.send_header("Cache-Control", "no-store")
         self.send_header("Content-Length", str(len(payload)))
         self.end_headers()
         self.wfile.write(payload)
+
+
+def check_startup_cancellation(page):
+    # Keep the client alive. Disposing it in this test would hide an orphan
+    # worker left behind by a host that cancelled its last pending request.
+    result = page.evaluate("""async () => {
+      const {createWorkerEngine} = await import('./worker.js')
+      const controller = new AbortController()
+      window.client = createWorkerEngine({
+        assets: './interrupt/',
+        onStage(stage) { if (stage === 'downloading') controller.abort() }
+      })
+      try { await client.capabilities({signal: controller.signal}) }
+      catch (error) { return error.code }
+    }""")
+    assert result == "cancelled"
+    deadline = time.monotonic() + 2
+    while page.workers and time.monotonic() < deadline:
+        page.wait_for_timeout(20)
+    assert not page.workers, "Cancelled startup retained a worker"
+    assert page.evaluate("""async () => {
+      try { return (await client.capabilities()).maxNodes }
+      finally { client.dispose() }
+    }""") == 40
 
 
 probe = r"""
@@ -117,10 +146,13 @@ with (
     threading.Thread(target=server.serve_forever, daemon=True).start()
     for name in ("chromium", "webkit", "firefox"):
         server.failed = False
+        server.interrupt = True
         browser = getattr(p, name).launch()
         page = browser.new_page()
         page.goto(f"http://127.0.0.1:{server.server_port}/")
+        check_startup_cancellation(page)
         result = page.evaluate(probe)
+        result["cancelAndRestart"] = True
         print(name, browser.version, json.dumps(result), flush=True)
         assert result["recovery"] and "timed out" in result["silent"]
         browser.close()

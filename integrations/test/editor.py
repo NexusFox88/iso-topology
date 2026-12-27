@@ -135,7 +135,20 @@ def run(browser, url, engine):
                       editor.snapshot().selected!==(rewire?'edge:8':'build') ||
                       editor.field('label').value!==label ||
                       !editor.result.svg.includes(label) || writes.length) {
-                    throw Error('Expected a painted, editable draft with the new label')
+                    throw Error('Expected a painted, editable draft with the new label: ' +
+                      JSON.stringify({
+                        busy: editor.busy,
+                        disabled: editor.field('label').matches(':disabled'),
+                        width: image.naturalWidth,
+                        previousImage: image.currentSrc===old,
+                        currentImage: image.currentSrc===editor.viewer.picture,
+                        revisionDelta: editor.snapshot().revision-before,
+                        selection: editor.snapshot().selected,
+                        fieldMatches: editor.field('label').value===label,
+                        svgMatches: editor.result.svg.includes(label),
+                        writes: writes.length,
+                        elapsed
+                      }))
                   }
                   return elapsed
                 }""",
@@ -170,6 +183,26 @@ def run(browser, url, engine):
     expect(field("item")).to_have_value("")
     expect(field("label")).to_be_hidden()
     expect(ed.locator("[data-action=save]")).to_be_hidden()
+
+    # A slow SVG decoder must not unlock the form over the previous image.
+    page.evaluate("""() => {
+        const image=editor.viewer.el('img')
+        image.decode=async () => {
+          await new Promise(resolve=>window.finishDecode=resolve)
+          delete image.decode
+          await image.decode()
+        }
+    }""")
+    button("Plan").click()
+    page.wait_for_function("typeof window.finishDecode==='function'", timeout=5000)
+    expect(status).to_have_text("Working…")
+    expect(field("item")).to_be_disabled()
+    expect(ed.locator("[data-action=save]")).to_be_disabled()
+    page.evaluate("window.finishDecode()")
+    state("Saved")
+    expect(field("item")).to_be_enabled()
+    button("Isometric").click()
+    state("Saved")
 
     check_painted_edits()
     check_painted_edits(rewire=True)

@@ -78,7 +78,20 @@ Add `defer` to the HTML element to keep the static image and postpone both proje
 
 The viewer shows what it is loading. If the first preview takes longer than eight seconds, including the project download, it stops and restores the static image. **Cancel** also stops the request. **Retry** reads the project again. Hosts can listen for `diagramerror` to report failures. Cancelling by hand does not raise an error.
 
-Native and browser clients accept an AbortSignal. Dispose of each engine when its host closes.
+If the first preview is slow, expand **Render locally with the CLI**.
+For files over 2 MiB or diagrams over 40 nodes, these instructions open
+automatically. Use **Reload file** after replacing a file served by URL.
+Save a copy under the suggested name in an empty folder, run the displayed
+command and open `preview/topology.svg`. The command uses the requested
+projection and input format. It never includes the project URL.
+
+To stop one preview in a shared engine, pass an `AbortSignal` to that request.
+Cancelling the last request also stops a pending worker download. If you start
+a replacement in the same turn, it can reuse the download. Other callers keep
+their own pending requests. Call `engine.dispose()` when the host closes.
+
+A host that embeds only the lite renderer can keep showing supported diagrams
+after a layout returns `unsupported`. Open that particular project in the CLI.
 
 A request to `isotopo bridge` uses the bundled [protocol schema](protocol.schema.json). Check the process exit code and the response. A failed edit never returns a candidate. Use `expectedSource` to reject a stale draft and compare against the current host document again when saving.
 

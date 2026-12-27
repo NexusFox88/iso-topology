@@ -391,7 +391,29 @@ export function defineIsoEditor(tag = 'iso-editor') {
         ),
       )
       if ([...choice.options].some((o) => o.value === last)) choice.value = last
+      // Keep editing and save locked while the browser still shows the previous SVG.
+      this.rendered = undefined
       this.viewer.show(result, view)
+      const picture = this.viewer.picture
+      const image = this.viewer.el('img')
+      // Firefox may resolve decode() for the outgoing image while the new
+      // request is pending. Wait for the replacement to become current first.
+      if (!image.complete || image.currentSrc !== picture) {
+        await new Promise((resolve) => {
+          const done = () => {
+            image.removeEventListener('load', done)
+            image.removeEventListener('error', done)
+            resolve()
+          }
+          image.addEventListener('load', done)
+          image.addEventListener('error', done)
+        })
+      }
+      if (this.session !== session) return
+      await image.decode()
+      if (this.session !== session || session.snapshot().revision !== s.revision) return
+      if (image.currentSrc !== picture || this.viewer.picture !== picture)
+        throw new DiagramError('preview', 'Preview changed. Select a view to try again.')
       this.inspect()
       this.el('.checks').textContent = result.issues?.length
         ? result.issues.map((i) => i.path + ' · ' + i.message).join(' / ')

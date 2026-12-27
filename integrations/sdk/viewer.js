@@ -1,4 +1,5 @@
 import { nodeTargets } from './targets.js'
+import { DiagramError } from './index.js'
 import { createWorkerEngine } from './worker.js'
 
 const namespace = 'http://www.w3.org/2000/svg'
@@ -40,6 +41,12 @@ polygon:hover{fill:#0b78cd17}
 polygon{fill:transparent;pointer-events:all;cursor:pointer}
 svg rect{fill:#216aa609;stroke:var(--iso-focus,#075dab);vector-effect:non-scaling-stroke;stroke-width:1.5;pointer-events:none}
 footer{justify-content:space-between;overflow-wrap:anywhere;font-size:13px}
+footer [role=status]{flex:1;min-width:0}
+details{font-size:13px;padding:0 12px 10px;overflow-wrap:anywhere}
+summary{cursor:pointer;width:fit-content;line-height:32px;font-weight:550}
+details p{margin:4px 0}
+details code{font-size:13px}
+details .command{display:block;background:#8394a418;padding:10px;margin:8px 0;user-select:all}
 ::slotted(img){max-width:100%;height:auto}
 @media(prefers-color-scheme:dark){:host{color:var(--iso-text,#dce3eb);background:var(--iso-surface,#191c21)}button[aria-pressed=true]{background:var(--iso-active,#98b1d525)}}
 </style><header>
@@ -51,7 +58,12 @@ footer{justify-content:space-between;overflow-wrap:anywhere;font-size:13px}
 </header><slot></slot>
 <main tabindex="0" aria-label="Diagram. Use arrow keys to pan, plus or minus to zoom, zero to fit." hidden>
 <section><img alt=""><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg></section>
-</main><footer><span role="status"></span><button hidden>Retry</button></footer>`
+</main><footer><span role="status"></span><button hidden>Retry</button></footer>
+<details hidden><summary>Render locally with the CLI</summary>
+<p>In an empty folder, save a copy as <code class="filename"></code>.</p>
+<code class="command"></code>
+<p>Open <code>preview/topology.svg</code> to see the diagram.</p>
+</details>`
 
 // Define explicitly so an SSR application can import this module without a DOM.
 export function defineIsoDiagram(tag = 'iso-diagram') {
@@ -336,8 +348,23 @@ export function defineIsoDiagram(tag = 'iso-diagram') {
       this.el('footer button').hidden = false
       this.el('header').hidden = true
     }
-    failed(message) {
-      this.idle(message)
+    offerCLI(view) {
+      const format = this.getAttribute('format') || 'project'
+      if (!['project', 'yaml', 'json'].includes(format) || !['top', 'iso'].includes(view)) return
+      const suffix = format === 'project' ? 'isotopo.json' : format
+      // A project URL may include a private query or shell metacharacters.
+      const filename = 'diagram.' + suffix
+      this.el('.filename').textContent = filename
+      this.el('.command').textContent = `isotopo render --projection ${view} ${filename} preview`
+      this.el('details').hidden = false
+    }
+    failed(message, oversized = false) {
+      this.idle(message, oversized ? 'Reload file' : 'Retry')
+      if (oversized) {
+        this.el('details').open = true
+        // Only a URL can provide a different file on the next attempt.
+        this.el('footer button').hidden = this.local !== undefined
+      }
       this.dispatchEvent(new CustomEvent('diagramerror', { detail: { message } }))
     }
     async update(reset = false) {
@@ -346,6 +373,9 @@ export function defineIsoDiagram(tag = 'iso-diagram') {
       const view = this.getAttribute('projection') || 'iso'
       for (const b of this.shadowRoot.querySelectorAll('[data-view]'))
         b.setAttribute('aria-pressed', b.dataset.view === view)
+      const help = this.el('details')
+      help.hidden = true
+      help.open = false
       if (reset) {
         this.cache = new Map()
         this.input = null
@@ -368,14 +398,24 @@ export function defineIsoDiagram(tag = 'iso-diagram') {
       status.textContent = 'Drawing diagram…'
       // The worker's startup clock only starts after the project is read.
       // Bound the whole first preview, including a stalled response body.
-      let deadline
+      let deadline, hint
       if (!this.result) {
+        // Node counting needs the renderer. Offer an actual local path
+        // during slow starts without trying to parse the DSL a second time.
+        hint = setTimeout(() => this.offerCLI(view), 650)
         deadline = setTimeout(() => {
           if (signal.aborted) return
           this.stopLoading()
           this.failed('Interactive view timed out.')
         }, 8000)
-        signal.addEventListener('abort', () => clearTimeout(deadline), { once: true })
+        signal.addEventListener(
+          'abort',
+          () => {
+            clearTimeout(hint)
+            clearTimeout(deadline)
+          },
+          { once: true },
+        )
       }
       try {
         const url = new URL(this.getAttribute('assets') || './', document.baseURI)
@@ -401,7 +441,7 @@ export function defineIsoDiagram(tag = 'iso-diagram') {
             if (!response.ok || Number(response.headers.get('content-length')) > 2097152) {
               response.body?.cancel().catch(() => {})
               if (!response.ok) throw Error('Cannot open project (' + response.status + ').')
-              throw Error('Use the CLI for files above 2 MiB.')
+              throw new DiagramError('limitExceeded', 'Use the CLI for files above 2 MiB.')
             }
             const reader = response.body.getReader()
             const decoder = new TextDecoder('utf-8', { fatal: true })
@@ -412,7 +452,8 @@ export function defineIsoDiagram(tag = 'iso-diagram') {
                 const { done, value } = await reader.read()
                 if (done) break
                 size += value.byteLength
-                if (size > 2097152) throw Error('Use the CLI for files above 2 MiB.')
+                if (size > 2097152)
+                  throw new DiagramError('limitExceeded', 'Use the CLI for files above 2 MiB.')
                 text += decoder.decode(value, { stream: true })
               }
               text += decoder.decode()
@@ -429,13 +470,17 @@ export function defineIsoDiagram(tag = 'iso-diagram') {
         if (!signal.aborted) {
           this.busy = false
           this.el('footer button').hidden = true
+          if (!help.open) help.hidden = true
           this.cache.set(view, result)
           this.show(result, view)
         }
       } catch (error) {
         if (signal.aborted) return
-        this.failed(error.message)
+        const oversized = error.code === 'limitExceeded'
+        if (oversized) this.offerCLI(view)
+        this.failed(error.message, oversized)
       } finally {
+        clearTimeout(hint)
         clearTimeout(deadline)
       }
     }

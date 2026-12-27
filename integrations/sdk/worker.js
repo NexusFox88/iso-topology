@@ -21,17 +21,9 @@ export function createWorkerEngine({ assets, timeout = 8000, onStage = () => {} 
 // Bundled desktop hosts supply their own precompiled worker and engine.
 // No project-provided path or URL is evaluated.
 export function createEmbeddedEngine({ spawn, lite, timeout = 8000, onStage = () => {} }) {
-  return workerClient(
-    spawn,
-    (full) => {
-      if (full) throw new DiagramError('unsupported', 'Open this diagram with the full CLI.')
-      return { bytes: lite }
-    },
-    timeout,
-    onStage,
-  )
+  return workerClient(spawn, () => ({ bytes: lite }), timeout, onStage, { liteOnly: true })
 }
-function workerClient(spawn, init, timeout, onStage) {
+function workerClient(spawn, init, timeout, onStage, { liteOnly = false } = {}) {
   const pending = new Map()
   let id = 0,
     reload = false,
@@ -45,6 +37,7 @@ function workerClient(spawn, init, timeout, onStage) {
     worker?.terminate()
     worker = undefined
     ready = false
+    full = false
   }
   function rejectAll(code, message) {
     terminate()
@@ -54,7 +47,6 @@ function workerClient(spawn, init, timeout, onStage) {
   function flush() {
     if (!pending.size || dead) return
     if (!worker) {
-      onStage(full ? 'loading-full' : 'loading-lite')
       let instance
       try {
         instance = spawn()
@@ -82,7 +74,14 @@ function workerClient(spawn, init, timeout, onStage) {
         const job = pending.get(data.id)
         if (!job) return
         if (data.reply?.needsFullEngine) {
-          if (full) return rejectAll('unsupported', 'Advanced layout is unavailable.')
+          // An unavailable layout belongs to this diagram, not the runtime.
+          if (liteOnly || full) {
+            const message = liteOnly
+              ? 'Open this diagram with the full CLI.'
+              : 'Advanced layout is unavailable.'
+            job.reject(new DiagramError('unsupported', message))
+            return
+          }
           terminate()
           full = true
           for (const task of pending.values()) task.sent = false
@@ -95,6 +94,10 @@ function workerClient(spawn, init, timeout, onStage) {
         if (worker === instance) rejectAll('runtimeFailed', e.message || 'Cannot load the worker.')
       }
       try {
+        // Stage callbacks may close the host or enqueue another diagram.
+        onStage(full ? 'loading-full' : 'loading-lite')
+        if (worker !== instance) return
+        if (!pending.size) return terminate()
         instance.postMessage({ init: init(full, reload) })
       } catch (err) {
         rejectAll(err.code ?? 'runtimeFailed', err.message)
@@ -116,11 +119,15 @@ function workerClient(spawn, init, timeout, onStage) {
       return new Promise((resolve, reject) => {
         const key = ++id
         const abort = () => {
-          const sent = pending.get(key)?.sent
           finish(reject, new DiagramError('cancelled', 'Request cancelled.'))
-          // A synchronous Go call cannot process a cancel message. Stop an
-          // otherwise idle worker without interrupting other clients.
-          if (sent && !pending.size) terminate()
+          if (pending.size) return
+          // Interrupt a running Go call immediately. While downloading, let
+          // a synchronous replacement request take over the same worker.
+          if (ready) terminate()
+          else
+            queueMicrotask(() => {
+              if (!pending.size && !ready) terminate()
+            })
         }
         const deadline = setTimeout(
           () => rejectAll('runtimeFailed', 'Render timed out.'),
