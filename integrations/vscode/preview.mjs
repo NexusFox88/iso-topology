@@ -58,7 +58,7 @@ $('#png').onclick=async()=>{
  try{
   const image=await (${pngData})(img)
   if(captured===revision)api.postMessage({action:'png',revision,image})
- }catch{if(captured===revision)api.postMessage({action:'png',revision})}
+ }catch{if(captured===revision&&!$('#options').disabled)exportsMenu.recover()}
 }
 $('#fit').onclick=()=>{
  fit=!fit;img.style.maxWidth=img.style.maxHeight=fit?'100%':'none'
@@ -81,7 +81,7 @@ window.addEventListener('message',({data})=>{
  $('#head').textContent='Review changes'
  $('#head').hidden=$('#edit').hidden=!data.project
  $('#edit').disabled=$('#options').disabled=locate.disabled=!data.image
- if(!data.image)exportsMenu.hidePopover()
+ if(!data.image)exportsMenu.close()
  $('#png').disabled=$('#head').disabled=$('#studio').disabled=!data.image
  $('footer span').textContent=data.status
  if(data.sourceLabel){$('#source').textContent=data.sourceLabel;$('#source').hidden=false}

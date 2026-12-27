@@ -7,7 +7,7 @@ const host = acquireVsCodeApi()
 const editor = document.querySelector('iso-editor')
 const diff = document.querySelector('iso-diff')
 const compare = document.querySelector('#compare')
-const status = document.querySelector('[role=status]')
+const status = document.querySelector('body > pre[role=status]')
 const reload = document.querySelector('#reload')
 defineIsoEditor()
 defineIsoDiff()
@@ -35,7 +35,7 @@ const engine = {
 function updateExport() {
   options.hidden = !diff.hidden
   options.disabled = guarded || !reload.hidden || editor.hidden || !editor.result
-  if (options.disabled) menu.hidePopover()
+  if (options.disabled) menu.close()
 }
 async function exportView(kind) {
   if (options.disabled || editor.busy || editor.rendered !== editor.snapshot()?.revision) return
@@ -51,7 +51,8 @@ async function exportView(kind) {
         img.src = url
         image = await pngData(img)
       } catch {
-        throw Error('PNG export unavailable. Export SVG instead.')
+        if (rev === version && !options.disabled && editor.result === result) menu.recover()
+        return
       } finally {
         URL.revokeObjectURL(url)
       }

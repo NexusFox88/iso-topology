@@ -65,6 +65,15 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as playwright:
     page.locator("#options").click()
     page.locator("#save").click()
     assert page.evaluate("messages.pop()") == {"action": "save"}
+    page.evaluate("HTMLCanvasElement.prototype.getContext = () => null")
+    page.locator("#options").click()
+    page.locator("#png").click()
+    expect(page.get_by_text("PNG unavailable")).to_be_visible()
+    expect(page.locator("#save")).to_be_focused()
+    expect(page.locator("#png")).to_have_text("Retry PNG")
+    page.keyboard.press("Enter")
+    assert page.evaluate("messages.pop()") == {"action": "save"}
+    expect(page.locator("#png")).to_have_text("Export PNG")
     page.locator("#locate").select_option(label="Switch · b")
     assert page.evaluate("messages.pop()") == {"action": "locate", "id": "b"}
     page.locator("#edit").click()

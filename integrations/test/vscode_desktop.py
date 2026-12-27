@@ -158,7 +158,9 @@ def run(page, source, out):
         editor.locator('iso-editor [name=label]').fill('C17 · B08')
         expect(editor.locator('#options')).to_be_disabled()
         shot('reconnect')
-        editor.get_by_role('button', name='Apply edit', exact=True).click()
+        apply = editor.get_by_role('button', name='Apply edit', exact=True)
+        expect(apply).to_be_in_viewport(ratio=1)
+        apply.click()
         expect(item.locator('option:checked')).to_have_text('C17 · B08')
         assert source.read_bytes() == original
         expect(editor.locator('#options')).to_be_enabled()
@@ -176,6 +178,14 @@ def run(page, source, out):
                     assert image.size == results['top']['size']
                     assert image.convert('RGB').getcolors(64) is None
             shutil.copy2(draft, out / ('draft.' + kind))
+        # A failed PNG must leave the SVG action reachable, including by keyboard.
+        editor.evaluate("HTMLCanvasElement.prototype.getContext = () => null")
+        editor.locator('#options').click()
+        editor.locator('#png').click()
+        expect(editor.locator('#save')).to_be_focused()
+        expect(editor.get_by_text('PNG unavailable')).to_be_visible()
+        page.keyboard.press('Escape')
+        expect(editor.locator('#save')).to_be_hidden()
         editor.locator('#compare').click()
         expect(editor.locator('#options')).to_be_hidden()
         expect(editor.locator('iso-diff li button')).to_have_count(2)

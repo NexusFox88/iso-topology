@@ -251,6 +251,14 @@ def run(browser, url, engine):
     field("from").select_option("sw_b.port-right")
     field("to").select_option("build.port-left")
     field("label").fill("C17 · B08")
+    # Keep the primary action above the fold even with a desktop toolbar.
+    for width, height in [(460, 620), (390, 755), (600, 640)]:
+        page.set_viewport_size({"width": width, "height": height})
+        assert button("Apply edit").evaluate(
+            "b => b.getBoundingClientRect().bottom <= innerHeight - 60"
+        ), (width, height)
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.set_viewport_size({"width": 1360, "height": 850})
     button("Apply edit").click()
     expect(alert).to_have_text("The text changed.")
     expect(field("label")).to_have_value("C17 · B08")

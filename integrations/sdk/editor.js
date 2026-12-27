@@ -44,7 +44,15 @@ p{font-size:13px;margin:10px 0 0;overflow-wrap:anywhere}
  main.idle iso-diagram{--iso-height:min(64vh,59cqw)}
  nav{padding:6px 10px;gap:3px}output{margin:0 5px}button{padding:5px 7px}
 }
-@container(max-width:490px){strong{width:100%}main.idle form{width:100%}main.idle aside{gap:8px}.ports{grid-template-columns:1fr}main:not(.idle) iso-diagram,main.idle iso-diagram{--iso-height:clamp(205px,66cqw,300px)}}
+@container(max-width:490px){strong{width:100%}main.idle form{width:100%}main.idle aside{gap:8px}
+ main.idle iso-diagram{--iso-height:clamp(205px,66cqw,300px)}
+ main:not(.idle) iso-diagram{--iso-height:clamp(165px,min(66cqw,100vh - 375px),300px)}
+ .ports select{text-overflow:ellipsis}
+}
+@container(max-width:410px){
+ .ports{grid-template-columns:1fr}
+ main:not(.idle) iso-diagram{--iso-height:clamp(145px,min(66cqw,100vh - 460px),285px)}
+}
 @container(max-width:780px) {
  main.idle iso-diagram[data-projection="top"]{--iso-height:var(--iso-plan-height,min(64vh,96cqw))}
 }
