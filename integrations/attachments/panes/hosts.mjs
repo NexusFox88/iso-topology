@@ -1,9 +1,24 @@
+/** @typedef {{file:string, url:string, aspect:number}} Diagram */
 const key = 'ISOTOPO_VIEW'
 
+/** @param {string} file */
 function title(file) {
   return file.endsWith('-plan.png') ? 'Wiring plan' : 'Isometric view'
 }
 
+/**
+ * @param {{width:number,height:number}} shape
+ * @param {Diagram} input
+ */
+function matchesAspect(shape, input) {
+  return (
+    shape.width > 0 &&
+    shape.height > 0 &&
+    Math.abs(shape.width / shape.height / input.aspect - 1) <= 0.01
+  )
+}
+
+/** @param {Diagram} input */
 function check(input) {
   if (
     !/^diagram-[0-9a-f]{12}-(plan|isometric)\.png$/.test(input.file) ||
@@ -15,7 +30,11 @@ function check(input) {
     throw Error('Choose an original PNG from the upload folder.')
 }
 
-/** @param {typeof miro.board} board */
+/**
+ * @param {typeof miro.board} board
+ * @param {Diagram} input
+ * @param {boolean} refresh
+ */
 export async function boardImage(board, input, refresh) {
   check(input)
   if (!refresh) {
@@ -36,21 +55,48 @@ export async function boardImage(board, input, refresh) {
     (await image.getMetadata(key)) !== input.file
   )
     throw Error('Select one picture inserted from the same project and view.')
-  if (Math.abs(image.width / image.height / input.aspect - 1) > 0.01)
+  if (!matchesAspect(image, input))
     throw Error('The image proportions changed. Insert a copy to compare.')
   // Updating the same item leaves annotations and neighboring objects in place.
+  // Some SDK versions accept an assignment without updating the board.
+  // Re-read the original, never use the locally modified proxy as proof.
+  if (typeof board.getById !== 'function' || typeof image.getDataUrl !== 'function')
+    throw Error('This board cannot verify image updates. Insert a separate copy instead.')
   image.url = input.url
   await image.sync()
+  const saved = await board.getById(image.id)
+  if (
+    saved.type !== 'image' ||
+    saved.id !== image.id ||
+    !('getDataUrl' in saved) ||
+    (await saved.getDataUrl('original')) !== input.url
+  )
+    throw Error('Could not confirm the new image. Check the board before trying again.')
 }
 
 /**
  * @param {typeof Office} office
  * @param {typeof PowerPoint} powerpoint
  */
-export async function slideImage(office, powerpoint, input, refresh) {
-  check(input)
+export function checkPresentation(office, powerpoint) {
+  const mode = office.context.document?.mode
+  if (mode != null && mode === office.DocumentMode?.ReadOnly)
+    throw Error('This presentation is read-only. Share the PNG with an editor.')
   if (!office.context.requirements.isSetSupported('PowerPointApi', '1.8'))
     throw Error('Image fills are unavailable here. Keep the original and insert a PNG manually.')
+  if (typeof powerpoint?.run !== 'function')
+    throw Error('Open this pane in PowerPoint to edit the slide.')
+}
+
+/**
+ * @param {typeof Office} office
+ * @param {typeof PowerPoint} powerpoint
+ * @param {Diagram} input
+ * @param {boolean} refresh
+ */
+export async function slideImage(office, powerpoint, input, refresh) {
+  check(input)
+  checkPresentation(office, powerpoint)
   await powerpoint.run(async (context) => {
     const presentation = context.presentation
     const encoded = input.url.split(',')[1]
@@ -65,7 +111,7 @@ export async function slideImage(office, powerpoint, input, refresh) {
       await context.sync()
       if (tag.isNullObject || tag.value !== input.file)
         throw Error('Select a diagram inserted from the same project and view.')
-      if (Math.abs(shape.width / shape.height / input.aspect - 1) > 0.01)
+      if (!matchesAspect(shape, input))
         throw Error('The shape proportions changed. Insert a copy to compare.')
       shape.fill.setImage(encoded)
     } else {

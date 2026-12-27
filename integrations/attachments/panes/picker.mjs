@@ -1,40 +1,127 @@
-import { boardImage, slideImage } from './hosts.mjs'
+import { boardImage, checkPresentation, slideImage } from './hosts.mjs'
 
 const slide = document.body.dataset.host === 'slides'
+const host = slide ? 'PowerPoint' : 'Miro'
+const destination = slide ? 'slide' : 'board'
 const root = document.querySelector('main')
 root.innerHTML = `
-<header>iso-topology</header>
+<header><strong>iso-topology</strong><span>${host}</span></header>
 <h1>Place a diagram</h1>
-<p>Choose one PNG from the <b>upload</b> folder. Only the image goes into your ${slide ? 'slide' : 'board'}.</p>
-<label>Choose PNG<input type="file" accept="image/png"></label>
-<figure hidden><img alt="Selected diagram"><figcaption></figcaption></figure>
-<div><button disabled>Insert a copy</button><button disabled>Refresh selected</button></div>
-<p role="status">Refresh replaces the selected picture. Keep a copy of any manual edits.</p>
-<a hidden>Download PNG</a>`
+<p id="help">Choose a plan or isometric PNG from the <b>upload</b> folder. Check the labels before sharing.</p>
+<label><span>Choose PNG</span><input aria-describedby="help" type="file" accept="image/png,.png"></label>
+<p role="alert"></p>
+<figure hidden>
+  <section aria-label="Diagram preview"><img alt=""></section>
+  <figcaption><strong></strong><button aria-pressed="false">Actual size</button></figcaption>
+</figure>
+<div hidden>
+  <button>Insert a copy</button>
+  <button>Refresh selected</button>
+</div>
+<p role="status"></p>
+<a hidden>Download PNG ↓</a>`
+
 const input = root.querySelector('input')
 const figure = root.querySelector('figure')
 const image = root.querySelector('img')
 const link = root.querySelector('a')
 const message = root.querySelector('[role=status]')
-const buttons = root.querySelectorAll('button')
+const error = root.querySelector('[role=alert]')
+const actions = root.querySelector('div')
+const [insert, refresh] = actions.querySelectorAll('button')
+const zoom = figure.querySelector('button')
+const viewport = figure.querySelector('section')
+const hint = `Select one matching diagram on the ${destination} to refresh it. Keep a copy of any manual edits.`
 
-let item
-function busy(value) {
-  input.disabled = value
-  for (const button of buttons) button.disabled = value || !item
+function setZoom(expanded) {
+  zoom.setAttribute('aria-pressed', String(expanded))
+  zoom.textContent = expanded ? 'Fit to pane' : 'Actual size'
+  viewport.classList.toggle('expanded', expanded)
+  viewport.tabIndex = expanded ? 0 : -1
+  if (expanded) {
+    viewport.scrollLeft = (viewport.scrollWidth - viewport.clientWidth) / 2
+    viewport.scrollTop = (viewport.scrollHeight - viewport.clientHeight) / 2
+    viewport.focus({ preventScroll: true })
+  }
 }
-input.onchange = async () => {
-  item = null
-  busy(true)
-  link.hidden = figure.hidden = true
+
+zoom.onclick = () => setZoom(!viewport.classList.contains('expanded'))
+viewport.onkeydown = (event) => {
+  if (event.key === 'Escape') {
+    setZoom(false)
+    zoom.focus()
+  }
+}
+const choose = root.querySelector('label span')
+let item
+let ready = false
+
+function showActions() {
+  actions.hidden = !ready || !item
+  insert.disabled = refresh.disabled = actions.hidden || input.disabled
+}
+
+// Never queue host writes during startup. A late SDK can only enable the controls.
+async function connect() {
+  const unavailable = `Open this pane in ${host} with edit access. You can still preview and download the PNG.`
+  message.textContent = `Connecting to ${host}…`
+  const timer = setTimeout(() => {
+    message.textContent = unavailable
+  }, 5000)
   try {
-    const file = input.files[0]
-    if (
-      !file ||
-      file.size > 4800000 ||
-      !/^diagram-[0-9a-f]{12}-(plan|isometric)\.png$/.test(file.name)
-    )
-      throw Error('Choose a PNG from upload under 4.8 MB.')
+    if (!(slide ? window.Office : window.miro)) {
+      const sdk = document.querySelector('script[async]')
+      await new Promise((resolve) => {
+        sdk.addEventListener('load', resolve, { once: true })
+        sdk.addEventListener('error', resolve, { once: true })
+        // A failed async script may have fired its error before this module ran.
+        if (document.readyState === 'complete') resolve()
+        else window.addEventListener('load', resolve, { once: true })
+      })
+    }
+    if (slide) {
+      const info = await window.Office?.onReady()
+      if (!info?.host || info.host !== Office.HostType.PowerPoint) throw Error(unavailable)
+      checkPresentation(Office, window.PowerPoint)
+    } else {
+      if (!window.miro?.board?.createImage) throw Error(unavailable)
+      // Calling a read method also tests whether the SDK has a parent board.
+      await miro.board.getSelection()
+    }
+    ready = true
+    message.textContent = item
+      ? hint
+      : 'Preview the image here before inserting it. Your project stays on this device.'
+  } catch (reason) {
+    message.textContent = slide && reason?.message ? reason.message : unavailable
+  } finally {
+    clearTimeout(timer)
+    showActions()
+  }
+}
+
+showActions()
+connect()
+
+input.onchange = async () => {
+  if (input.disabled) return
+  const file = input.files[0]
+  if (!file) return
+  input.value = ''
+  item = null
+  input.disabled = true
+  showActions()
+  setZoom(false)
+  if (ready) message.textContent = ''
+  choose.textContent = 'Choose PNG'
+  error.textContent = ''
+  link.hidden = figure.hidden = true
+  link.removeAttribute('href')
+  image.removeAttribute('src')
+  try {
+    const match = /^diagram-[0-9a-f]{12}-(plan|isometric)\.png$/.exec(file.name)
+    if (!match || file.size > 4800000)
+      throw Error('Choose a PNG from upload under 4.8 MB. Keep the original filename.')
     const reader = new FileReader()
     const url = await new Promise((resolve, reject) => {
       reader.onload = () => resolve(String(reader.result))
@@ -47,35 +134,52 @@ input.onchange = async () => {
     item = { file: file.name, url, aspect: image.naturalWidth / image.naturalHeight }
     link.href = url
     link.download = file.name
-    root.querySelector('figcaption').textContent = file.name
+    image.alt = match[1] === 'plan' ? 'Wiring plan' : 'Isometric view'
+    root.querySelector('figcaption strong').textContent = image.alt
+    zoom.title = `${image.naturalWidth} × ${image.naturalHeight}`
+    figure.title = file.name
     link.hidden = figure.hidden = false
-    message.textContent = 'Refresh replaces the selected picture. Keep a copy of any manual edits.'
-  } catch (error) {
-    message.textContent = error.message
+    choose.textContent = 'Choose another PNG'
+    if (ready) message.textContent = hint
+  } catch (reason) {
+    error.textContent = reason.message
   } finally {
-    busy(false)
+    input.disabled = false
+    showActions()
   }
 }
-buttons.forEach((button, index) => {
-  button.onclick = async () => {
-    busy(true)
-    message.textContent = 'Waiting for the editor…'
-    try {
-      if (slide) {
-        if (!window.Office || !window.PowerPoint) throw Error('Open this pane in PowerPoint.')
-        await Office.onReady()
-        await slideImage(Office, PowerPoint, item, index === 1)
-      } else {
-        if (!window.miro) throw Error('Open this panel in Miro.')
-        await boardImage(miro.board, item, index === 1)
+
+async function place(update) {
+  if (input.disabled || !ready || !item) return
+  input.disabled = true
+  showActions()
+  message.textContent = update ? 'Checking the selection…' : 'Inserting a copy…'
+  // A delayed write can still complete. Keep downloads available without enabling a second write.
+  const timer = setTimeout(() => {
+    message.textContent = `Still waiting for ${host}. Check the ${destination} before trying again.`
+  }, 8000)
+  try {
+    if (slide) await slideImage(window.Office, window.PowerPoint, item, update)
+    else await boardImage(window.miro.board, item, update)
+    message.textContent = update
+      ? 'Updated the selected picture.'
+      : `Inserted a copy on the ${destination}. Select it to refresh later.`
+  } catch (reason) {
+    if (slide) {
+      try {
+        checkPresentation(window.Office, window.PowerPoint)
+      } catch {
+        ready = false
       }
-      message.textContent = index ? 'Updated the selected picture.' : 'Inserted a linked copy.'
-    } catch (error) {
-      message.textContent =
-        (error.message || 'Check editor permissions.') +
-        ' Check the result before retrying. You can also insert the downloaded PNG manually.'
-    } finally {
-      busy(false)
     }
+    message.textContent =
+      (reason?.message || 'Check editor permissions.') + ' You can also insert the PNG manually.'
+  } finally {
+    clearTimeout(timer)
+    input.disabled = false
+    showActions()
   }
-})
+}
+
+insert.onclick = () => place(false)
+refresh.onclick = () => place(true)

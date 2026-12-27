@@ -149,6 +149,8 @@ jobs:
           python integrations/test/vscode_preview.py
           python integrations/test/diff.py
           python integrations/test/limits.py
+      - name: Check the PowerPoint and Miro panes with simulated hosts
+        run: python integrations/test/panes.py
       - name: Open the unpacked Chrome extension offline
         run: |
           node integrations/chrome/build.mjs

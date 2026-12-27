@@ -24,6 +24,10 @@ test('Miro refreshes the same image, leaving board notes and other items alone',
     async getMetadata(k) {
       return key[k]
     },
+    async getDataUrl(format) {
+      assert.equal(format, 'original')
+      return this.url
+    },
     async sync() {
       this.writes = (this.writes ?? 0) + 1
     },
@@ -31,6 +35,10 @@ test('Miro refreshes the same image, leaving board notes and other items alone',
   const board = {
     createImage: async (opts) => Object.assign(image, opts),
     getSelection: async () => [image],
+    getById: async (id) => {
+      assert.equal(id, image.id)
+      return { ...image }
+    },
   }
   await boardImage(board, plan, false)
   await assert.rejects(boardImage(board, other, true), /same project/)
@@ -40,6 +48,22 @@ test('Miro refreshes the same image, leaving board notes and other items alone',
   assert.equal(image.id, 'original')
   assert.equal(image.rotation, 7)
   assert.equal(image.writes, 1)
+  await assert.rejects(boardImage({ ...board, getById: undefined }, plan, true), /cannot verify/)
+  await assert.rejects(
+    boardImage(
+      { ...board, getSelection: async () => [{ ...image, width: undefined }] },
+      plan,
+      true,
+    ),
+    /proportions/,
+  )
+  assert.equal(image.writes, 1)
+  const stale = { ...image }
+  await assert.rejects(
+    boardImage({ ...board, getById: async () => stale }, plan, true),
+    /Could not confirm/,
+  )
+  assert.equal(image.writes, 2)
   assert.deepEqual(image.comments, ['leave this here'])
   await assert.rejects(
     boardImage({ getSelection: async () => [image, image] }, plan, true),
@@ -112,6 +136,13 @@ test('PowerPoint checks API and shape tags before updating an existing picture f
   }
   await assert.rejects(slideImage(office, ppt, plan, true), /unavailable/)
   supported = true
+  const reader = {
+    DocumentMode: { ReadOnly: 0 },
+    context: { ...office.context, document: { mode: 0 } },
+  }
+  await assert.rejects(slideImage(reader, ppt, plan, false), /read-only/)
+  await assert.rejects(slideImage(reader, ppt, plan, true), /read-only/)
+  await assert.rejects(slideImage(office, {}, plan, false), /Open this pane/)
   await assert.rejects(slideImage(office, ppt, plan, true), /same project/)
   assert.equal(writes.length, 0)
   await slideImage(office, ppt, plan, false)

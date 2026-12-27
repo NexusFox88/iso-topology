@@ -1,8 +1,10 @@
 # Place a diagram on a slide or a board
 
-Both panes use the [same two local image folders](../). Try a disposable presentation or board. The host adapters have simulated tests only. Treat shared slides and boards as uploads to their providers. Only choose PNGs approved for everyone with access.
+Both panes use the [same two local image folders](../). The automated tests simulate the editing APIs. Verify changes in a disposable file before using a shared one. Treat shared slides and boards as uploads to their providers. Only choose PNGs approved for everyone with access.
 
 Host just the files in this directory over HTTPS on an origin you control. Serve `.mjs` with a JavaScript MIME type. The pages load their respective vendor SDKs. Keep the project, receipts and image folders outside the web root.
+
+Pick a PNG to preview it locally. Use **Actual size** to read a port label, scroll with the arrow keys and press **Escape** to fit the picture back in the pane. If the editor is unavailable, **Download PNG** still saves the original image. Reconnecting never submits a pending edit.
 
 ## PowerPoint
 
@@ -19,13 +21,13 @@ The pane uses a [picture fill](https://learn.microsoft.com/en-us/javascript/api/
 | PowerPoint desktop | Sideload, move and refresh, save and reopen. Check the picture and notes. |
 | PowerPoint web | Sideload in the test tenant, check shape selection and permissions, download and reopen. |
 
-On an older host, keep the original shape. Use **Insert → Pictures** to place a copy alongside it. Compare the two before removing anything.
+If the presentation is read-only, share the approved PNG with an editor. On an older host, keep the original shape. Use **Insert → Pictures** to place a copy alongside it. Compare the two before removing anything.
 
 ## Miro
 
 Configure a development app with `miro.html` as its URL and `boards:read` and `boards:write` scopes. Install only in a test team. Open the app from a blank board.
 
-Insert the first isometric PNG, add a comment and draw an arrow nearby. Select only the image. Choose its new version and click **Refresh selected**. Confirm the image retains its ID, comment and position. The adapter sets the [image data URL](https://developers.miro.com/docs/websdk-reference-image) and syncs the existing item. If the board rejects a write or the SDK cannot update the image, keep the annotated item and use **Download PNG** to share a separate copy.
+Insert the first isometric PNG, add a comment and draw an arrow nearby. Select only the image. Choose its new version and click **Refresh selected**. Confirm the image retains its ID, comment and position. The adapter syncs the selected item and asks Miro for the [original image](https://developers.miro.com/docs/websdk-reference-image) by item ID. It reports a successful refresh only when the returned PNG matches the chosen file. If the SDK cannot read back originals, keep the annotated item and insert a separate copy. If Miro rejects a write or changes the image encoding, check the board before retrying. **Download PNG** keeps a local copy available.
 
 ## Before refreshing
 
