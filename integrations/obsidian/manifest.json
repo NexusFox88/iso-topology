@@ -1,9 +1,9 @@
 {
   "id": "iso-topology",
   "name": "iso-topology",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "minAppVersion": "1.8.0",
-  "description": "Preview architecture diagrams in notes, follow local projects and edit an inline diagram.",
+  "description": "Trace cables in plan and isometric views. Edit a diagram in one note or update a local project shared by several notes.",
   "author": "NexusFox88",
   "authorUrl": "https://github.com/NexusFox88",
   "isDesktopOnly": true

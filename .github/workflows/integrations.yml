@@ -152,6 +152,7 @@ jobs:
           python -m pip install playwright==1.56.0
           python -m playwright install --with-deps chromium webkit firefox
           bash integrations/sdk/build-worker.sh
+          python integrations/test/rebuild_workers.py ./cmd/isotopo-worker dist/sdk
           python integrations/test/browser.py
           python integrations/test/viewer.py
           python integrations/test/editor.py
@@ -173,7 +174,16 @@ jobs:
       - name: Package the Obsidian vault and check the read-only phone companion
         run: |
           npm ci --prefix integrations --ignore-scripts --no-audit --no-fund
-          node integrations/obsidian/build.mjs
+          python integrations/notices.py dist/sdk --verify-worker
+          OBSIDIAN_INSTALL_DIR=dist/obsidian-install node integrations/obsidian/build.mjs
+          (cd dist/obsidian-install && sha256sum --check SHA256SUMS)
+          {
+            echo '### Obsidian desktop · obsidian-plugin'
+            echo 'Copy the iso-topology folder into .obsidian/plugins in your vault.'
+            echo '```'
+            cat dist/obsidian-install/SHA256SUMS
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
           python integrations/obsidian/examples.py dist/Office --phone
           mkdir -p dist/Office/.obsidian/plugins
           cp -R dist/obsidian/iso-topology dist/Office/.obsidian/plugins/
@@ -181,6 +191,12 @@ jobs:
           python integrations/test/phone.py dist/Office
           cp integrations/obsidian/README.md dist/Office/
           (cd dist && zip -qr Office.zip Office)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: obsidian-plugin
+          path: dist/obsidian-install/
+          retention-days: 7
+          if-no-files-found: error
       - uses: actions/upload-artifact@v4
         with:
           name: obsidian-desktop

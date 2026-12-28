@@ -1,6 +1,12 @@
 # Architecture diagrams in Obsidian
 
-Open the example vault in **Obsidian Desktop**. In Settings → Community plugins, enable iso-topology in that vault. Start with **Cable schedule**, then follow **Rack view**. Both notes read one local project. **Build 02** focuses on the workstation and **Change record** replays the original patch.
+Follow a cable in a wiring plan, switch to a rack view, or rename a device once for every note that references it. The desktop preview renders inside your vault.
+
+## Try the example
+
+In a successful [Integration contracts run](https://github.com/NexusFox88/iso-topology/actions/workflows/integrations.yml?query=branch%3Afeature%2Fplugin-ecosystem), download **obsidian-desktop** from Artifacts. Unpack the download and the enclosed `Office.zip`. GitHub requires sign-in for these downloads. Preview artifacts expire after seven days.
+
+Open the extracted **Office** folder as a new vault in **Obsidian Desktop**. In Settings → Community plugins, enable iso-topology in that vault. Start with **Cable schedule**, then follow **Rack view**. Both notes read one local project. **Build 02** focuses on the workstation and **Change record** replays the original patch.
 
 Use **Edit shared project** to change the label, then **Preview change** and **Save**. This writes to the referenced project for every reader. It leaves the Markdown and the recorded video alone. In **Services**, **Edit diagram** changes just one inline block. Use the note editor’s Undo to revert it.
 
@@ -11,6 +17,14 @@ If you close the editor with unsaved changes, **Keep editing** returns to your d
 Suppose you rename Build 02 to Build 03 while a teammate moves cable C17 to B08 in VS Code. When you save, choose **Keep editing** to stay in your draft or **Save a copy** to keep both versions. The copy sits beside the shared project, for example `office-draft.isotopo.json`. If that name is taken, look for `office-draft-2.isotopo.json`. The confirmation shows the exact path.
 
 Your notes still open the shared project. Reopen **Edit shared project**, check C17 ends at B08, then reapply just the rename and save. The draft still has the old wiring. Replacing the whole project with it would undo your teammate’s change.
+
+## Install in your own vault
+
+1. Download **obsidian-plugin** from the same run. Unzip it outside your vault. Check the three file hashes against the run summary. On macOS, run `shasum -a 256 -c SHA256SUMS` inside the extracted directory.
+2. Close Obsidian. Copy the entire `iso-topology` folder into `.obsidian/plugins/` under your vault. Create `plugins` if necessary. On macOS, press ⌘⇧. in Finder to show hidden folders.
+3. Reopen the vault, enable **iso-topology** under Community plugins, then open a note in Reading view. The desktop preview requires Obsidian 1.8.0 or later.
+
+For an upgrade, keep a backup of the previous plugin outside the vault. Replace only `manifest.json`, `main.js` and `styles.css` together while the app is closed. Restore those three files to roll back. Notes and projects stay in place.
 
 ## Add a diagram to a note
 
@@ -49,11 +63,11 @@ From the repository root with Go, Python 3 and Node.js 22 installed, run
 ```sh
 npm ci --prefix integrations --ignore-scripts
 bash integrations/sdk/build-worker.sh
-node integrations/obsidian/build.mjs
+OBSIDIAN_INSTALL_DIR=dist/obsidian-install node integrations/obsidian/build.mjs
 python3 integrations/obsidian/examples.py dist/Office --phone
 mkdir -p dist/Office/.obsidian/plugins
 cp -R dist/obsidian/iso-topology dist/Office/.obsidian/plugins/
 cp -R dist/obsidian/iso-topology-reader dist/Office/.obsidian/plugins/
 ```
 
-Open `dist/Office` as a new vault. For an existing vault, copy the entire `iso-topology` directory into its plugins folder. Reload Obsidian before enabling it. The plugin bundles a local renderer for diagrams up to 40 nodes and 2 MiB of source. Use the native CLI for larger diagrams. Disabling the plugin leaves the source blocks and project files readable.
+Use a fresh output folder for `OBSIDIAN_INSTALL_DIR`. Open `dist/Office` as a new vault, or use `dist/obsidian-install` for the existing vault instructions above. The plugin bundles a local renderer for diagrams up to 40 nodes and 2 MiB of source. Use the native CLI for larger diagrams. Disabling the plugin leaves the source blocks and project files readable.

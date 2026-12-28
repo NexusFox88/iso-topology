@@ -10,13 +10,13 @@ from tempfile import TemporaryDirectory
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def go(*args, **env):
+def go(*args, cwd=ROOT, **env):
     return subprocess.check_output(
-        ["go", *args], cwd=ROOT, text=True, env={**os.environ, **env}
+        ["go", *args], cwd=cwd, text=True, env={**os.environ, "GOWORK": "off", **env}
     ).strip()
 
 
-def worker_module(tmp, out):
+def worker_workspace(tmp, out):
     # Go simplifies {1,256} to a deeply nested optional chain at init time.
     # WebKit workers exhaust their native stack in regexp/syntax.compiler.
     # All groups consume the same class, preserving the greedy 1..256 range.
@@ -33,11 +33,12 @@ def worker_module(tmp, out):
     file.chmod(0o600)
     file.write_text(source.replace(char + "{1,256}", char + "{1,16}" + (char + "{0,16}") * 15), encoding="utf-8")
     shutil.copyfile(local / "LICENSE", out / "goldmark-LICENSE.txt")
-    mod = tmp / "browser.mod"
-    shutil.copyfile(ROOT / "go.mod", mod)
-    shutil.copyfile(ROOT / "go.sum", mod.with_suffix(".sum"))
-    go("mod", "edit", f"-modfile={mod}", f"-replace={module}={local}")
-    return mod
+    # Go records local replacements in WASM even with -trimpath. Resolve the
+    # relative name beside go.work so no developer or runner path is shipped.
+    workspace = tmp / "go.work"
+    go("work", "init", str(ROOT), cwd=tmp)
+    go("work", "edit", f"-replace={module}=./goldmark", cwd=tmp, GOWORK=str(workspace))
+    return workspace
 
 
 def build(target, out):
@@ -47,11 +48,11 @@ def build(target, out):
     license_dir = goroot if (goroot / "LICENSE").exists() else goroot.parent
     shutil.copyfile(license_dir / "LICENSE", out / "go-LICENSE.txt")
     with TemporaryDirectory() as tmp:
-        mod = worker_module(Path(tmp), out)
+        workspace = worker_workspace(Path(tmp).resolve(), out)
         for name, tags in (("lite", "playgroundlite"), ("engine", "")):
             wasm = out / (name + ".wasm")
-            go("build", "-trimpath", f"-tags={tags}", "-ldflags=-s -w",
-               f"-modfile={mod}", "-o", str(wasm), target, GOOS="js", GOARCH="wasm")
+            go("build", "-trimpath", "-buildvcs=false", f"-tags={tags}", "-ldflags=-s -w",
+               "-o", str(wasm), target, GOOS="js", GOARCH="wasm", GOWORK=str(workspace))
             with open(str(wasm) + ".gz", "wb") as file:
                 with gzip.GzipFile(filename="", fileobj=file, mode="wb", mtime=0) as stream:
                     stream.write(wasm.read_bytes())
