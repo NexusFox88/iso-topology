@@ -16,3 +16,5 @@ Place the cursor in an empty paragraph between two lines of text. Select **Diagr
 Prepare two regular slides with headings and speaker notes. Insert the wiring plan on the first slide and the isometric view on the second. Use the first pair to follow C17 from Access A to Build 02. Refresh each selected picture with its corresponding second image. Check Access B on both pages and compare speaker notes. Export a PDF and reopen it offline. The diagrams are flat pictures. Project editing, playback and the refresh link do not travel with the PDF.
 
 The script checks the stored filename and current image bytes. It does not detect every crop, caption or styling change. Changing the image title breaks the reference. Copied pictures can share one reference. Insert a separate copy if you need independent revisions. Keep the same view and aspect ratio when updating. Use file version history if a network or permission error interrupts a refresh.
+
+[Refresh a local DOCX or PPTX copy](../#refresh-an-office-copy-offline) if the host cannot update the picture and you have an editable export.

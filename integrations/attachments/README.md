@@ -43,3 +43,18 @@ Only for images already approved for public hosting, you can embed the PNG URLs 
 ## Scope
 
 These commands work offline. They do not authenticate, change page permissions, upload files or lock a page. A successful comparison confirms the two local files against a trusted receipt. Test the target workspace and any exported copy separately.
+
+## Refresh an Office copy offline
+
+Use this when the editor cannot run an add-in and you have permission to edit a local DOCX or PPTX. Start with the original file and two reviewed exports from the same project. The second export must reuse the first folder's attachment names, as in the Confluence example above.
+
+With Python 3.10 or later, run these commands from the repository root. Use a new filename for each output.
+
+```sh
+python3 -I integrations/attachments/office.py brief.docx brief-next.docx office-a office-b --view plan
+python3 -I integrations/attachments/office.py review.pptx review-next.pptx office-a office-b --view plan --view isometric
+```
+
+The first command updates one wiring plan. The second updates both views together. Each selected PNG must match the old export byte for byte and be used just once. Headings, speaker notes, links, captions and picture positions stay as they were. Check any text that mentions the old port, then open the new file to inspect both endpoints.
+
+Use trusted, unsigned documents up to 128 MiB expanded. If the editor recompressed a picture, reused it, or changed the proportions, place a new copy manually. Keep the original and both receipts. Only the embedded PNGs change. The document retains its existing metadata and any external links.

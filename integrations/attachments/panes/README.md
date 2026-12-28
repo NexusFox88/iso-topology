@@ -32,3 +32,5 @@ Insert the first isometric PNG, add a comment and draw an arrow nearby. Select o
 ## Before refreshing
 
 Both adapters require a matching filename and similar aspect ratio. They cannot verify manual changes to the pixels or certify the underlying source. Use **Insert a copy** if the picture has been retouched. An interrupted host request may have already changed the picture. Inspect the result before trying again.
+
+[Refresh a local DOCX or PPTX copy](../#refresh-an-office-copy-offline) if the host cannot update the picture and you have an editable export.

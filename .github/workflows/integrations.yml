@@ -275,7 +275,8 @@ jobs:
       - name: Verify offline handoff, printed diagrams and revision frames
         run: |
           command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
-          python -m pip install python-pptx==1.0.2 pymupdf==1.26.5
+          python -m pip install python-pptx==1.0.2 pymupdf==1.26.5 python-docx==1.2.0
+          python integrations/test/office_copy.py
           export ISOTOPO_BINARY="$PWD/dist/isotopo"
           node integrations/export/run.js docs/assets/office-network/office-network.isotopo.json dist/handoff docs/assets/office-network/before.isotopo.json
           python integrations/export/media.py dist/handoff --video
