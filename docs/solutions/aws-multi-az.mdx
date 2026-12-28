@@ -7,6 +7,8 @@ mode: "wide"
 
 A user saves a change through **Web B**. The nearest database is **Standby**. Follow the solid line leaving **API B** to find the instance that accepts the write.
 
+[Download the two-slide PowerPoint and editable project](https://nexusfox88.github.io/iso-topology/files/7a54f0c031b5440b3ba4d6cf82bf5d30726f28824dc07051794df0794b607487/aws-briefing.zip). Present the first slide to explain the single writer. Keep the second for the question that usually follows, “Which request crosses zones?”
+
 <div className="iso-blueprint not-prose" lang="en">
 <div className="iso-view-tools">
 <a href="/assets/plates/aws-dual-az.isotopo.json" download="aws-dual-az.isotopo.json">Download project ↓</a>
@@ -60,3 +62,9 @@ Routes: 6 unchanged, 0 changed, 0 unverified
 Design references · [RDS single standby](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZSingleStandby.html) · [draw.io AWS groups](https://www.drawio.com/docs/diagram-types/aws-diagrams/)
 
 [Trace the public entry point](/examples/aws-confluence) · [All walkthroughs](/solutions)
+
+## Update the slide after a change
+
+Edit `project.isotopo.json` in Studio. Export to a fresh directory with `isotopo bundle project.isotopo.json updated`. Reuse the included `slides.json` with the [PowerPoint exporter](https://github.com/NexusFox88/iso-topology/tree/main/integrations/export). Titles, captions and speaker notes are editable in PowerPoint. Change the topology in the project so the slide and plan agree.
+
+For audiences who need different amounts of detail, [give each view its own labels and scope](/guides/keep-diagram-views-consistent).

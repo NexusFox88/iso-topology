@@ -8,6 +8,16 @@ Ask your agent to trace one request through your repository, then turn the compo
 
 The agent reads the code and writes diagram source; iso-topology validates and renders that source. Start with a subsystem you know well enough to review. [Read in Chinese](../zh/guides/architecture-diagrams-from-code.md).
 
+## Catch a Service that landed without a diagram change
+
+[Run the Redis exercise](/guides/add-cache-without-reflow). A new Service is present in the Kubernetes manifest, but the saved diagram lacks its node. A single check against the extracted example catches it before review.
+
+```sh
+isotopo drift before.isotopo.json bindings.yaml --kubernetes cluster.yaml --terraform values.json
+```
+
+Check the proposed project with the same bindings in CI. If an ID disappears, review the rename or removal with the deployment change. Only render a replacement image after the check passes. Keep the [bindings and sample inputs](https://github.com/NexusFox88/iso-topology-diagrams-example/tree/main/cache-change) together.
+
 ## Decide which question the diagram answers
 
 Pick one view before collecting evidence:

@@ -119,6 +119,15 @@ isotopo studio jobs.isotopo.json
 
 <a id="让视觉结构解释系统结构"></a>
 
+## 这次要把图交给谁？
+
+| 任务 | 可直接打开的例子 |
+|---|---|
+| 向业务团队解释为什么两个可用区只有一个写入点 | [两页 AWS 汇报和工程](https://iso-topology.beauty/zh/solutions/aws-multi-az) |
+| 停交换机前查受影响设备，交付端口表 | [两个 42U 机柜和完整回放](https://iso-topology.beauty/zh/guides/switch-shutdown) · [接错端口的 PR](https://github.com/NexusFox88/iso-topology-diagrams-example/pull/5) |
+| 同时维护支付概览和订单写入路径 | [同一个工程的五张图](https://iso-topology.beauty/zh/guides/keep-diagram-views-consistent) |
+| 让 Agent 添加缓存，检查漏画的服务和意外移位 | [保留 24 个位置和 27 条走线](https://iso-topology.beauty/zh/guides/add-cache-without-reflow) |
+
 ## 更多可编辑示例
 
 [对照同一条 RAG 链路的 Mermaid 与等距图](https://iso-topology.beauty/articles/mermaid-to-isometric-architecture-diagrams) · [RAG 图源](docs/assets/articles/mermaid-isometric/02-rag.yaml)

@@ -12,6 +12,23 @@ If the arrows mean different things in each diagram, keep their shared IDs and l
 
 The [runnable shared-inventory example](https://github.com/NexusFox88/iso-topology-diagrams-example/tree/main/multi-view) implements this pattern with a Kubernetes request view and an ownership view. Its small Python generator belongs to the example repository; iso-topology itself does not provide automatic synchronization between arbitrary diagram files or import a live cluster.
 
+## Keep a checkout slide in sync with the detailed drawing
+
+[Download the payment project and five views](https://nexusfox88.github.io/iso-topology/files/9fe5677364a4f5de0fab0126a0dda1bbfb7302ad8bdc3ca2d02166d875e52dc3/payment-views.zip). Open `views.html` and compare `view-payment.svg` with `view-writes.svg`. A shopper can see the return page before the order is confirmed. The writes view follows the separate event that updates the order.
+
+![Checkout splits into two paths, one returning to the customer and one checking the payment event before confirmation.](/assets/handoffs/payment.png)
+
+The briefing hides the cart and folds fraud screening into Checkout. The engineering overview keeps all nine parts. To rename Checkout on the slide alone, change `labels.api` under `briefing` in `views.yaml`. To change the API in every view, edit `project.isotopo.json` in Studio. With version 0.30.0 or later, rebuild in a new folder.
+
+```sh
+isotopo bundle project.isotopo.json updated --views views.yaml
+isotopo bundle project.isotopo.json updated --views views.yaml --check
+```
+
+Check `manifest.json` for original edge IDs and hidden parts. In Studio, choose **Export → Both views + project → Add audience views** to include a view specification. The bundle includes the full source. For a restricted audience, share just the approved slide or image.
+
+[Review the payment handler](/solutions/payment-processing) · [Get an AWS deck](/solutions/aws-multi-az) · [Give an installer a patch list](/guides/switch-shutdown)
+
 ## Hand off both views of the same wiring
 
 Download the [store project](/assets/solutions/store-pilot.isotopo.json) and open it in Studio. Under **Export → Both views + project**, select **Start and end**. Choose **Router** and **Till 2**. The highlighted path should run through **SW-02** in both views. If several paths connect the endpoints, choose **Pick connections in order** and select each cable by its ports.

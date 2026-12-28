@@ -87,6 +87,8 @@
                 "pages": [
                   "guides/choose-architecture-view",
                   "guides/architecture-diagrams-from-code",
+                  "guides/add-cache-without-reflow",
+                  "guides/switch-shutdown",
                   "guides/ai-architecture-diagram-workflow",
                   "guides/preserve-diagram-layout",
                   "guides/keep-diagram-views-consistent",
@@ -296,6 +298,8 @@
                   "zh/guides/choose-architecture-view",
                   "zh/concepts/why-isometric",
                   "zh/guides/architecture-diagrams-from-code",
+                  "zh/guides/add-cache-without-reflow",
+                  "zh/guides/switch-shutdown",
                   "zh/guides/keep-diagram-views-consistent",
                   "zh/guides/current-and-target-architecture",
                   "zh/guides/design-architecture-before-terraform",

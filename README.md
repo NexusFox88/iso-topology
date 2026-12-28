@@ -120,6 +120,15 @@ Drag a node or reroute an arrow. Studio saves changes to the file you opened. Wa
 
 <a id="give-the-system-a-visual-structure"></a>
 
+## Who needs the drawing?
+
+| Task | Working example |
+|---|---|
+| Explain why two zones share a single writer | [Two PowerPoint slides and the AWS project](https://iso-topology.beauty/solutions/aws-multi-az) |
+| Check a switch shutdown and print the installer’s port list | [Two 42U racks and an offline replay](https://iso-topology.beauty/guides/switch-shutdown) · [Wrong-port PR](https://github.com/NexusFox88/iso-topology-diagrams-example/pull/5) |
+| Keep a checkout overview and the detailed write path in sync | [Five views of one payment project](https://iso-topology.beauty/guides/keep-diagram-views-consistent) |
+| Ask an agent to add Redis and catch a stale service diagram | [Preserve 24 positions and 27 routes](https://iso-topology.beauty/guides/add-cache-without-reflow) |
+
 ## More editable diagrams
 
 [Compare the same RAG pipeline in Mermaid and iso-topology](https://iso-topology.beauty/articles/mermaid-to-isometric-architecture-diagrams) · [RAG source](docs/assets/articles/mermaid-isometric/02-rag.yaml)

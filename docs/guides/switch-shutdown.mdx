@@ -1,0 +1,88 @@
+---
+title: "Which devices will go offline when we shut down this network switch?"
+sidebarTitle: "Check a switch shutdown"
+description: "Find the server that loses its only uplink, trace a patch panel and give an installer a port list and rack elevation for two 42U cabinets."
+---
+
+**Build 02 will lose its only link.** Build 01 and Storage will still have a path, with less redundancy. The backup appliance already uses Access B. Moving one end of C17 before shutting down Access A changes that answer.
+
+[Download the rack drawings, port list and PowerPoint](https://nexusfox88.github.io/iso-topology/files/738a4c143fd6f1f94b8bee6651461edfebf437517ed8b42a569647303ac1e17e/rack-briefing.zip) · [中文](/zh/guides/switch-shutdown)
+
+Extract the ZIP. Open `index.html` offline and click **Play move**. Watch Build 02 during the middle step. Even the approved move interrupts the link.
+
+<video data-caption-en="https://nexusfox88.github.io/iso-topology/files/da2d4dfe25305d9de5d3cd74c2404f09384b1a11b4fe5069aee444bd86c7c877/rack-move.en.vtt" data-caption-zh="https://nexusfox88.github.io/iso-topology/files/072bf2d33d109837abb3aec447167520670465183abfea9a7df1d862de4e3bd0/rack-move.zh.vtt" controls crossOrigin="anonymous" playsInline preload="metadata" width="100%" aria-label="C17 before, during and after the move" poster="/assets/handoffs/rack.png">
+  <source src="/assets/handoffs/rack-move.mp4" type="video/mp4" />
+  <track kind="captions" src="https://nexusfox88.github.io/iso-topology/files/da2d4dfe25305d9de5d3cd74c2404f09384b1a11b4fe5069aee444bd86c7c877/rack-move.en.vtt" srcLang="en" label="English" />
+  <track kind="captions" src="https://nexusfox88.github.io/iso-topology/files/072bf2d33d109837abb3aec447167520670465183abfea9a7df1d862de4e3bd0/rack-move.zh.vtt" srcLang="zh" label="简体中文" />
+</video>
+
+## Give the installer one line to check
+
+| Cable | Unplug | Reconnect | Leave in place |
+|---|---|---|---|
+| C17 · Cat6A | Rack A, U37, Access A, A08 | Rack B, U37, Access B, B08 | Rack B, Build 02, U25, eth0 |
+
+![Rack B with Access B at U37 and Build 02 occupying U25 and U26](/assets/handoffs/elevation.png)
+
+Send `proposed-schedule.csv` and `proposed-elevation.svg` to the installer. U numbers start at the bottom. For a two-unit server the CSV lists the lower position. For the change meeting, open `rack.pptx`. Its text is editable. The drawings come from the inventory.
+
+## Check the maintenance window
+
+| Access A switched off | Before the move | After the move |
+|---|---|---|
+| Build 02 | No path | C02 → C17 |
+| Build 01 | C02 → C04 → C06 | Same surviving path |
+| Storage | C02 → C08 → C10 | Same surviving path |
+| Backup | C02 → C11 | Unchanged |
+
+These are physical paths to Gateway. A switch or router can pass traffic between ports in the model. A panel only joins its declared pairs. A dual-homed server never acts as a bridge. Check VLAN settings and service health separately. Before powering down Access A, confirm link, gateway access and a test build on the new port. If a check fails, keep Access A powered and restore A08.
+
+## Try a different jack
+
+[Install the CLI](/getting-started/01-install) at version 0.30.0 or later. Run these commands inside the extracted folder.
+
+```sh
+isotopo studio current.network.yaml
+```
+
+Pick the cable and destination in Studio. Download the proposed inventory under a new name. The original stays on disk. To review it in a terminal, substitute your saved filename for `proposed.network.yaml`.
+
+```sh
+isotopo network impact current.network.yaml device:access_a
+isotopo network trace current.network.yaml C03
+isotopo network schedule proposed.network.yaml > patch.csv
+isotopo network verify current.network.yaml proposed.network.yaml C17 access_a:A08 access_b:B08
+```
+
+Try the same switch with the wrong jack. The second command must fail. B07 is available, but the approved ticket specifies B08. Keep the ticket in the trusted base revision.
+
+```sh
+isotopo network move current.network.yaml C17 access_a:A08 access_b:B07 > wrong.yaml
+isotopo network verify current.network.yaml wrong.yaml C17 access_a:A08 access_b:B08
+```
+
+[Compare the rejected B07 and corrected B08 runs in the example PR](https://github.com/NexusFox88/iso-topology-diagrams-example/pull/5)
+
+To rebuild the three stages in a fresh folder and check them byte for byte, run both commands with the same installed version.
+
+```sh
+isotopo network render current.network.yaml review --failure device:access_a --move C17 access_a:A08 access_b:B08
+isotopo network render current.network.yaml review --failure device:access_a --move C17 access_a:A08 access_b:B08 --check
+```
+
+For a coding agent with the [MCP server](/agent/MCP), ask it to check the inventory before you save any changes.
+
+```text
+Read current.network.yaml. Use iso_network to simulate device:access_a.
+Which devices lose their path or a backup path? Propose moving C17
+from access_a:A08 to access_b:B08. Verify the complete candidate
+against that ticket. Show the schedule and leave the original alone.
+```
+
+## Already have NetBox?
+
+[Open the NetBox example](https://nexusfox88.github.io/iso-topology/files/d8acc9d58f2dd8f7244bbc2e9d208ae515403b0e36819fff8b395bf41aa4e06d/netbox-racks.zip). In this smaller lab, open `racks.html` for the cabinet positions and `index.html` for physical links and VLAN membership. C17 goes from Leaf A at U37 to Build at U28. Moving a plug does not change the recorded VLAN assignment.
+
+The [read-only importer](https://github.com/NexusFox88/iso-topology/tree/main/integrations/netbox) uses `--root d1` to select the gateway in this snapshot. Confirm rack numbering, equipment height and terminations before generating an installer copy. Keep private snapshots, addresses and output files inside your network.
+
+For a high-level diagram with a free layout, [review the same ticket as a project diff](/solutions/office-network).

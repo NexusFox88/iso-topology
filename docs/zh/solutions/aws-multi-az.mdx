@@ -7,6 +7,8 @@ mode: "wide"
 
 一位用户通过 **Web B** 保存修改。离它最近的数据库标着 **Standby**。顺着 **API B** 出发的实线走，就能找到接收写入的实例。
 
+[下载两页 PowerPoint 和可编辑工程](https://nexusfox88.github.io/iso-topology/files/7a54f0c031b5440b3ba4d6cf82bf5d30726f28824dc07051794df0794b607487/aws-briefing.zip)。第一页讲清为什么两个可用区只有一个写入点。有人追问哪条请求跨区，再切到第二页。
+
 <div className="iso-blueprint not-prose" lang="zh">
 <div className="iso-view-tools">
 <a href="/assets/plates/aws-dual-az.isotopo.json" download="aws-dual-az.isotopo.json">下载工程 ↓</a>
@@ -60,3 +62,9 @@ Routes: 6 unchanged, 0 changed, 0 unverified
 设计参考 · [RDS single standby](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZSingleStandby.html) · [draw.io AWS groups](https://www.drawio.com/docs/diagram-types/aws-diagrams/)
 
 [继续追踪公网入口](/zh/examples/aws-confluence) · [全部架构实战](/zh/solutions)
+
+## 部署变化后更新汇报页
+
+用 Studio 编辑 `project.isotopo.json`，再用 `isotopo bundle project.isotopo.json updated` 输出到新目录。把包里的 `slides.json` 交给 [PowerPoint 导出工具](https://github.com/NexusFox88/iso-topology/tree/main/integrations/export)。标题、说明和演讲备注可以直接在 PowerPoint 修改。改接线时请回到工程里，保证平面图和汇报图一致。
+
+听众需要的细节不同，可以[给每张图单独指定范围和标签](/zh/guides/keep-diagram-views-consistent)。

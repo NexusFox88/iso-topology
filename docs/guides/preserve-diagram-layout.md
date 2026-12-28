@@ -8,6 +8,8 @@ description: "Preserve manual diagram placement across AI revisions with stable 
 
 Use this when a diagram is already close to what you want: you have positioned a component, clarified a label, and want an agent to add one service without starting the drawing over.
 
+[Try a stricter edit with 24 existing nodes](/guides/add-cache-without-reflow). The replay adds Redis and rejects an unrelated Web move, even when the new connection is correct.
+
 [Start in local Studio](/quickstart) · [Download its YAML](../assets/readme-starter.yaml) · [Create the first version with an agent](./ai-architecture-diagram-workflow.md)
 
 For a scene with hand-authored positions, try the [service template](../articles/mermaid-to-isometric-architecture-diagrams.md#try-a-second-edit-then-reopen-it); its placement is stored in the source.

@@ -8,6 +8,16 @@ description: "区分代码分析、架构建模和图像渲染，用文件与符
 
 Agent 负责读代码并编写图源，iso-topology 负责验证和渲染。先选一个你熟悉、能够核对的子系统。
 
+## 新增了 Service，图里漏画了怎么办？
+
+[解压 Redis 练习包](/zh/guides/add-cache-without-reflow)。Kubernetes 清单里已经有这个 Service，原工程里却没有对应节点。下面的命令会在审查前发现这个遗漏。
+
+```sh
+isotopo drift before.isotopo.json bindings.yaml --kubernetes cluster.yaml --terraform values.json
+```
+
+把同一项检查放进 CI，输入改成待合并的工程。如果资源 ID 消失了，就跟着部署变更核对改名或删除。检查通过再更新图片。可以直接复用[映射表和示例输入](https://github.com/NexusFox88/iso-topology-diagrams-example/tree/main/cache-change)。
+
 ## 先确定要回答的问题
 
 | 读者的问题 | 优先查看的证据 | 不应直接推断 |

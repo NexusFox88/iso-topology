@@ -589,7 +589,7 @@ For another local stdio client, merge this entry into its MCP configuration, pre
 
 The configuration above follows `latest`. [Download a release-pinned configuration](https://github.com/NexusFox88/iso-topology/releases/latest/download/mcp-config.json) when reproducibility is required. On Windows, use `npx.cmd` if the host cannot resolve `npx`. If the host does not inherit your shell PATH, use the absolute path to that executable. This starts a local process; it is not a remote HTTP endpoint.
 
-The package default starts the MCP server. Use `npx --yes --package=@nexusfox88/iso-topology@latest isotopo doctor` for a health check, or replace `doctor` with `studio` to open the editor. The [release tarball](https://github.com/NexusFox88/iso-topology/releases/download/v0.29.1/iso-topology-0.29.1.tgz) and native setup remain available.
+The package default starts the MCP server. Use `npx --yes --package=@nexusfox88/iso-topology@latest isotopo doctor` for a health check, or replace `doctor` with `studio` to open the editor. The [release tarball](https://github.com/NexusFox88/iso-topology/releases/download/v0.30.0/iso-topology-0.30.0.tgz) and native setup remain available.
 
 ### Agent skill
 
@@ -601,7 +601,7 @@ Choose your client and installation scope in the installer. For a reproducible s
 
 ### MCPB desktop bundle
 
-[v0.29.1 MCPB bundle](https://github.com/NexusFox88/iso-topology/releases/download/v0.29.1/iso-topology-mcp-0.29.1.mcpb) · [SHA-256](https://github.com/NexusFox88/iso-topology/releases/download/v0.29.1/mcpb-checksums.txt) · [Registry metadata](https://github.com/NexusFox88/iso-topology/releases/download/v0.29.1/server.json)
+[v0.30.0 MCPB bundle](https://github.com/NexusFox88/iso-topology/releases/download/v0.30.0/iso-topology-mcp-0.30.0.mcpb) · [SHA-256](https://github.com/NexusFox88/iso-topology/releases/download/v0.30.0/mcpb-checksums.txt) · [Registry metadata](https://github.com/NexusFox88/iso-topology/releases/download/v0.30.0/server.json)
 
 The bundle contains the same release's native stdio server for macOS, Linux and Windows on amd64/arm64. A compatible host supplies Node 18+. No Go toolchain or executable download at startup is required. Verify the bundle checksum before importing. Import the bundle through your host’s local-extension installer, then check that the tools appear in a new chat.
 {/* distribution:end */}
@@ -6721,7 +6721,7 @@ Explore systems, visual styles and editable architecture templates.
 
 <div className="iso-collection-footer">
 
-<a href="/quickstart">Quickstart</a><a href="/agent/SAMPLES">More source files</a><a href="/guides/scene-design">Design a scene</a>
+<a href="/quickstart">Quickstart</a><a href="/agent/SAMPLES">More source files</a><a href="/guides/scene-design">Design a scene</a><a href="/guides/switch-shutdown">Print a rack plan</a><a href="/guides/add-cache-without-reflow">Add a cache</a>
 
 </div>
 
@@ -6735,7 +6735,7 @@ Source: https://iso-topology.beauty/getting-started/01-install
 Install the CLI, build from source, or add the Go library to your project.
 
 {/* distribution:start */}
-## Install the stable release — v0.29.1
+## Install the stable release — v0.30.0
 
 No Go toolchain or model API key is required. Choose the entry point for your workflow.
 
@@ -6808,7 +6808,7 @@ Upgrade: stop Studio and rerun the installer for the desired version; rerun `npm
 
 ### Manual download
 
-[Download v0.29.1 native archives, checksums and MCPB](https://github.com/NexusFox88/iso-topology/releases/tag/v0.29.1).
+[Download v0.30.0 native archives, checksums and MCPB](https://github.com/NexusFox88/iso-topology/releases/tag/v0.30.0).
 
 macOS, Linux and Windows each have amd64 and arm64 builds. SVG needs no extra renderer; PNG needs an optional rasterizer.
 {/* distribution:end */}
@@ -7456,6 +7456,68 @@ Try renaming API in the source, inspect the PR artifact, then merge and check th
 
 ---
 
+## How can I add Redis without moving the rest of my diagram?
+Source: https://iso-topology.beauty/guides/add-cache-without-reflow
+
+Catch a missing Kubernetes Service, ask an agent to add one cache and reject changes to the 24 existing positions and 27 routes in Git.
+
+The deployment now includes Redis. The architecture drawing still shows the orders API with no cache. The team has spent time arranging the diagram, so the change request allows one new node and one new connection.
+
+[Download the before and after projects, inputs and replay](https://nexusfox88.github.io/iso-topology/files/359a193ff5e3def82b0f6b69ef3da521c92e1055dd2aa88b55ce396907cae33c/cache-change.zip) · [View the files on GitHub](https://github.com/NexusFox88/iso-topology-diagrams-example/tree/main/cache-change) · [中文](/zh/guides/add-cache-without-reflow)
+
+![The new Redis cache takes the open space next to API. The existing services keep their positions.](/assets/handoffs/cache.png)
+
+## Catch the missing service
+
+[Install iso-topology](/getting-started/01-install) 0.30.0 or later. Extract the archive and run the command in that directory. It deliberately exits with code 1.
+
+```sh
+isotopo drift before.isotopo.json bindings.yaml --kubernetes cluster.yaml --terraform values.json
+```
+
+Look for `k8s/Service/shop/redis` in the findings. The manifest has a Service called redis in namespace shop. The binding points to an ID that the diagram lacks. A Service alone cannot tell us which component calls it. In this exercise, the approved change in `ticket.json` supplies that information.
+
+```yaml
+version: 1
+bind:
+  k8s/Service/shop/orders: api
+  k8s/Service/shop/redis: redis
+  tf/aws_db_instance.orders: orders
+  tf/aws_db_instance.replica: replica
+```
+
+## Make the smallest edit
+
+Open `before.svg` and `proposed.svg` side by side. The example reserves space for the cache. If your own diagram has no room, agree on which nodes may move before relaxing a position check.
+
+Give an agent with [MCP](/agent/MCP) the following task inside the extracted folder.
+
+```text
+Read before.isotopo.json, additions.json and ticket.json.
+Add the Redis part and the API connection to a copy of the source.
+Call iso_design with the saved layout_state as previous and a new output_dir.
+Run iso_review with the original, the candidate and the ticket as expect.
+Stop if any existing position or route changes. Show me the diff.
+```
+
+To replay the tool calls without a model, put `isotopo` and `isotopo-mcp` on PATH and run `python3 replay.py`. It creates the proposal in a temporary directory and compares it with the saved example. It then moves Web in memory to verify that review catches an unrelated edit.
+
+## Check the pull request
+
+```sh
+isotopo drift proposed.isotopo.json bindings.yaml --kubernetes cluster.yaml --terraform values.json
+isotopo verify before.isotopo.json proposed.isotopo.json --expect ticket.json
+isotopo studio proposed.isotopo.json
+```
+
+The first check matches four resource IDs. The second allows only the API-to-Redis connection and the cache. It reports **24 existing positions preserved, 27 unchanged routes, zero unverified routes**. To undo the example, reopen the untouched baseline. If using a branch, keep the baseline and ticket on the base commit.
+
+In CI, run both checks on the candidate. An invalid input exits 2 from `drift`, while a mismatch exits 1. Review the skipped count too. This example uses rendered Kubernetes YAML and a small synthetic Terraform JSON file. Real plans can contain secrets. Keep them in a trusted job, outside source control and downloadable artifacts.
+
+[Check the resource formats](/reference/cli) · [Recover a previous layout](/guides/preserve-diagram-layout) · [Trace a request in code](/guides/architecture-diagrams-from-code)
+
+---
+
 ## Draw an editable AWS architecture diagram
 Source: https://iso-topology.beauty/guides/agent-isometric-cloud-architecture
 
@@ -7860,6 +7922,16 @@ Turn repository evidence into an editable architecture diagram. Trace a request,
 Ask your agent to trace one request through your repository, then turn the components and calls into an editable diagram. Keep a short note of the files it used so you can update the diagram when the code changes.
 
 The agent reads the code and writes diagram source; iso-topology validates and renders that source. Start with a subsystem you know well enough to review. [Read in Chinese](../zh/guides/architecture-diagrams-from-code.md).
+
+## Catch a Service that landed without a diagram change
+
+[Run the Redis exercise](/guides/add-cache-without-reflow). A new Service is present in the Kubernetes manifest, but the saved diagram lacks its node. A single check against the extracted example catches it before review.
+
+```sh
+isotopo drift before.isotopo.json bindings.yaml --kubernetes cluster.yaml --terraform values.json
+```
+
+Check the proposed project with the same bindings in CI. If an ID disappears, review the rename or removal with the deployment change. Only render a replacement image after the check passes. Keep the [bindings and sample inputs](https://github.com/NexusFox88/iso-topology-diagrams-example/tree/main/cache-change) together.
 
 ## Decide which question the diagram answers
 
@@ -9052,6 +9124,23 @@ If the arrows mean different things in each diagram, keep their shared IDs and l
 
 The [runnable shared-inventory example](https://github.com/NexusFox88/iso-topology-diagrams-example/tree/main/multi-view) implements this pattern with a Kubernetes request view and an ownership view. Its small Python generator belongs to the example repository; iso-topology itself does not provide automatic synchronization between arbitrary diagram files or import a live cluster.
 
+## Keep a checkout slide in sync with the detailed drawing
+
+[Download the payment project and five views](https://nexusfox88.github.io/iso-topology/files/9fe5677364a4f5de0fab0126a0dda1bbfb7302ad8bdc3ca2d02166d875e52dc3/payment-views.zip). Open `views.html` and compare `view-payment.svg` with `view-writes.svg`. A shopper can see the return page before the order is confirmed. The writes view follows the separate event that updates the order.
+
+![Checkout splits into two paths, one returning to the customer and one checking the payment event before confirmation.](/assets/handoffs/payment.png)
+
+The briefing hides the cart and folds fraud screening into Checkout. The engineering overview keeps all nine parts. To rename Checkout on the slide alone, change `labels.api` under `briefing` in `views.yaml`. To change the API in every view, edit `project.isotopo.json` in Studio. With version 0.30.0 or later, rebuild in a new folder.
+
+```sh
+isotopo bundle project.isotopo.json updated --views views.yaml
+isotopo bundle project.isotopo.json updated --views views.yaml --check
+```
+
+Check `manifest.json` for original edge IDs and hidden parts. In Studio, choose **Export → Both views + project → Add audience views** to include a view specification. The bundle includes the full source. For a restricted audience, share just the approved slide or image.
+
+[Review the payment handler](/solutions/payment-processing) · [Get an AWS deck](/solutions/aws-multi-az) · [Give an installer a patch list](/guides/switch-shutdown)
+
 ## Hand off both views of the same wiring
 
 Download the [store project](/assets/solutions/store-pilot.isotopo.json) and open it in Studio. Under **Export → Both views + project**, select **Start and end**. Choose **Router** and **Till 2**. The highlighted path should run through **SW-02** in both views. If several paths connect the endpoints, choose **Pick connections in order** and select each cable by its ports.
@@ -9362,6 +9451,8 @@ Preserve manual diagram placement across AI revisions with stable IDs, saved lay
 **Save the architecture source and layout state together, then supply both to the next edit.** In iso-topology, a `.isotopo.json` project contains that pair. A YAML file alone preserves the architecture, but does not contain the automatic placement or the locks created by dragging in project mode.
 
 Use this when a diagram is already close to what you want: you have positioned a component, clarified a label, and want an agent to add one service without starting the drawing over.
+
+[Try a stricter edit with 24 existing nodes](/guides/add-cache-without-reflow). The replay adds Redis and rejects an unrelated Web move, even when the new connection is correct.
 
 [Start in local Studio](/quickstart) · [Download its YAML](../assets/readme-starter.yaml) · [Create the first version with an agent](./ai-architecture-diagram-workflow.md)
 
@@ -10978,6 +11069,96 @@ Theme defaults, per-shape defaults, semantic roles, presets, and local styles pa
 
 ---
 
+## Which devices will go offline when we shut down this network switch?
+Source: https://iso-topology.beauty/guides/switch-shutdown
+
+Find the server that loses its only uplink, trace a patch panel and give an installer a port list and rack elevation for two 42U cabinets.
+
+**Build 02 will lose its only link.** Build 01 and Storage will still have a path, with less redundancy. The backup appliance already uses Access B. Moving one end of C17 before shutting down Access A changes that answer.
+
+[Download the rack drawings, port list and PowerPoint](https://nexusfox88.github.io/iso-topology/files/738a4c143fd6f1f94b8bee6651461edfebf437517ed8b42a569647303ac1e17e/rack-briefing.zip) · [中文](/zh/guides/switch-shutdown)
+
+Extract the ZIP. Open `index.html` offline and click **Play move**. Watch Build 02 during the middle step. Even the approved move interrupts the link.
+
+<video data-caption-en="https://nexusfox88.github.io/iso-topology/files/da2d4dfe25305d9de5d3cd74c2404f09384b1a11b4fe5069aee444bd86c7c877/rack-move.en.vtt" data-caption-zh="https://nexusfox88.github.io/iso-topology/files/072bf2d33d109837abb3aec447167520670465183abfea9a7df1d862de4e3bd0/rack-move.zh.vtt" controls crossOrigin="anonymous" playsInline preload="metadata" width="100%" aria-label="C17 before, during and after the move" poster="/assets/handoffs/rack.png">
+  <source src="/assets/handoffs/rack-move.mp4" type="video/mp4" />
+  <track kind="captions" src="https://nexusfox88.github.io/iso-topology/files/da2d4dfe25305d9de5d3cd74c2404f09384b1a11b4fe5069aee444bd86c7c877/rack-move.en.vtt" srcLang="en" label="English" />
+  <track kind="captions" src="https://nexusfox88.github.io/iso-topology/files/072bf2d33d109837abb3aec447167520670465183abfea9a7df1d862de4e3bd0/rack-move.zh.vtt" srcLang="zh" label="简体中文" />
+</video>
+
+## Give the installer one line to check
+
+| Cable | Unplug | Reconnect | Leave in place |
+|---|---|---|---|
+| C17 · Cat6A | Rack A, U37, Access A, A08 | Rack B, U37, Access B, B08 | Rack B, Build 02, U25, eth0 |
+
+![Rack B with Access B at U37 and Build 02 occupying U25 and U26](/assets/handoffs/elevation.png)
+
+Send `proposed-schedule.csv` and `proposed-elevation.svg` to the installer. U numbers start at the bottom. For a two-unit server the CSV lists the lower position. For the change meeting, open `rack.pptx`. Its text is editable. The drawings come from the inventory.
+
+## Check the maintenance window
+
+| Access A switched off | Before the move | After the move |
+|---|---|---|
+| Build 02 | No path | C02 → C17 |
+| Build 01 | C02 → C04 → C06 | Same surviving path |
+| Storage | C02 → C08 → C10 | Same surviving path |
+| Backup | C02 → C11 | Unchanged |
+
+These are physical paths to Gateway. A switch or router can pass traffic between ports in the model. A panel only joins its declared pairs. A dual-homed server never acts as a bridge. Check VLAN settings and service health separately. Before powering down Access A, confirm link, gateway access and a test build on the new port. If a check fails, keep Access A powered and restore A08.
+
+## Try a different jack
+
+[Install the CLI](/getting-started/01-install) at version 0.30.0 or later. Run these commands inside the extracted folder.
+
+```sh
+isotopo studio current.network.yaml
+```
+
+Pick the cable and destination in Studio. Download the proposed inventory under a new name. The original stays on disk. To review it in a terminal, substitute your saved filename for `proposed.network.yaml`.
+
+```sh
+isotopo network impact current.network.yaml device:access_a
+isotopo network trace current.network.yaml C03
+isotopo network schedule proposed.network.yaml > patch.csv
+isotopo network verify current.network.yaml proposed.network.yaml C17 access_a:A08 access_b:B08
+```
+
+Try the same switch with the wrong jack. The second command must fail. B07 is available, but the approved ticket specifies B08. Keep the ticket in the trusted base revision.
+
+```sh
+isotopo network move current.network.yaml C17 access_a:A08 access_b:B07 > wrong.yaml
+isotopo network verify current.network.yaml wrong.yaml C17 access_a:A08 access_b:B08
+```
+
+[Compare the rejected B07 and corrected B08 runs in the example PR](https://github.com/NexusFox88/iso-topology-diagrams-example/pull/5)
+
+To rebuild the three stages in a fresh folder and check them byte for byte, run both commands with the same installed version.
+
+```sh
+isotopo network render current.network.yaml review --failure device:access_a --move C17 access_a:A08 access_b:B08
+isotopo network render current.network.yaml review --failure device:access_a --move C17 access_a:A08 access_b:B08 --check
+```
+
+For a coding agent with the [MCP server](/agent/MCP), ask it to check the inventory before you save any changes.
+
+```text
+Read current.network.yaml. Use iso_network to simulate device:access_a.
+Which devices lose their path or a backup path? Propose moving C17
+from access_a:A08 to access_b:B08. Verify the complete candidate
+against that ticket. Show the schedule and leave the original alone.
+```
+
+## Already have NetBox?
+
+[Open the NetBox example](https://nexusfox88.github.io/iso-topology/files/d8acc9d58f2dd8f7244bbc2e9d208ae515403b0e36819fff8b395bf41aa4e06d/netbox-racks.zip). In this smaller lab, open `racks.html` for the cabinet positions and `index.html` for physical links and VLAN membership. C17 goes from Leaf A at U37 to Build at U28. Moving a plug does not change the recorded VLAN assignment.
+
+The [read-only importer](https://github.com/NexusFox88/iso-topology/tree/main/integrations/netbox) uses `--root d1` to select the gateway in this snapshot. Confirm rack numbering, equipment height and terminations before generating an installer copy. Keep private snapshots, addresses and output files inside your network.
+
+For a high-level diagram with a free layout, [review the same ticket as a project diff](/solutions/office-network).
+
+---
+
 ## Troubleshooting
 Source: https://iso-topology.beauty/guides/troubleshooting
 
@@ -11241,12 +11422,13 @@ Ask your agent to edit an architecture diagram. Trace connections in plan view, 
 <div className="iso-sheet-tools"><a href="/examples/eks-failure-domains">Explore the EKS setup ↗</a><a href="/assets/eks/01-concentrated.isotopo.json" download="01-concentrated.isotopo.json">Download project ↓</a></div></div>
 </section>
 <section className="iso-projects" aria-labelledby="iso-projects-title">
-<div className="iso-project-head"><h2 id="iso-projects-title">Start with an editable example</h2><div className="iso-project-links"><a href="/solutions/office-network">Rewire a switch ↗</a><a href="/solutions">Compare views ↗</a><a href="/articles/mermaid-to-isometric-architecture-diagrams">Mermaid vs. 2.5D ↗</a><a href="/gallery">Gallery ↗</a></div></div>
+<div className="iso-project-head"><h2 id="iso-projects-title">Start with an editable example</h2><div className="iso-project-links"><a href="/solutions/office-network">Review wiring ↗</a><a href="/solutions">Compare views ↗</a><a href="/articles/mermaid-to-isometric-architecture-diagrams">Mermaid vs. 2.5D ↗</a><a href="/gallery">Gallery ↗</a></div></div>
 <div className="iso-project-grid">
 <div><a href="/examples/home-lab"><span style={{background:"#fff9ee"}}><img loading="lazy" src="/assets/field-notes/home-lab.svg" alt="" /></span><h3>Map a home lab ↗</h3></a><p>Add a garage camera and show which recorder pulls its stream.</p><a href="/assets/field-notes/home-lab.isotopo.json" download="home-lab.isotopo.json">Download project ↓</a></div>
 <div><a href="/examples/hybrid-tunnel"><span style={{background:"#081528"}}><img loading="lazy" src="/assets/plates/hybrid-tunnel.svg" alt="" /></span><h3>Trace a private API call ↗</h3></a><p>Follow DNS and VPN traffic separately when an IP works but its hostname fails.</p><a href="/assets/plates/hybrid-tunnel.isotopo.json" download="hybrid-tunnel.isotopo.json">Download project ↓</a></div>
 <div><a href="/examples/gcp-sensors"><span style={{background:"#ffffff"}}><img loading="lazy" src="/assets/field-notes/gcp-sensors.svg" alt="" /></span><h3>Follow sensor data ↗</h3></a><p>Trace a meter reading through Pub/Sub to raw storage and BigQuery.</p><a href="/assets/field-notes/gcp-sensors.isotopo.json" download="gcp-sensors.isotopo.json">Download project ↓</a></div>
 </div>
+<div className="iso-project-links"><a href="/solutions/aws-multi-az">Prepare a briefing ↗</a><a href="/guides/switch-shutdown">Check a switch shutdown ↗</a><a href="/guides/add-cache-without-reflow">Add Redis without moving nodes ↗</a></div>
 </section>
   <section id="architecture-collection" className="iso-collection" aria-labelledby="iso-collection-title">
     <h2 id="iso-collection-title">Start from a project</h2>
@@ -11929,6 +12111,38 @@ a reproducible detour.
 
 Exit 0 means the comparison ran, even if a route changed or needs inspection.
 Invalid arguments, unreadable files and unsupported projects exit 2.
+### `isotopo network` for rack and cable inventories
+
+Start with [two 42U cabinets](/guides/switch-shutdown) or the [complete source](https://github.com/NexusFox88/iso-topology/blob/main/network/testdata/office.yaml). Give the file a `.network.yaml` suffix to open the network editor with `isotopo studio`.
+
+```sh
+isotopo network schedule current.network.yaml
+isotopo network trace current.network.yaml C03
+isotopo network impact current.network.yaml device:access_a
+isotopo network move current.network.yaml C17 access_a:A08 access_b:B08 > candidate.yaml
+isotopo network verify current.network.yaml candidate.yaml C17 access_a:A08 access_b:B08
+isotopo network render current.network.yaml handoff --focus C17 --failure device:access_a
+```
+
+- Inventory version 1 uses `racks`, `devices`, `cables` and a switch or router ID as `root`. Each device has a unique ID, name, kind, rack ID, bottom U, height and named ports. Panels pair every port exactly once. Cable ends use `device:port`. A port accepts one cable.
+- `schedule` prints CSV. `trace` follows a cable through explicit panel pairs. `impact` accepts one `device:`, `rack:`, `cable:` or `domain:` failure. A device with a surviving path can still lose redundancy if another cable now becomes a single point of failure.
+- `move` writes the updated inventory to stdout. Keep the original file. `verify` compares every parsed field against one approved move and returns a nonzero status on a mismatch.
+- `render` writes an offline viewer and matching drawings to a new directory. Add `--move C17 access_a:A08 access_b:B08` for a staged move. Add `--check` to verify the exact output set.
+
+### `isotopo drift` for resource identities
+
+```sh
+isotopo drift proposed.isotopo.json bindings.yaml --kubernetes cluster.yaml --terraform values.json
+```
+
+Use either or both inputs with [version 1 bindings](/guides/add-cache-without-reflow). Bind resource IDs to existing part IDs or put a written reason under `ignore`. The report counts matches, ignored IDs and skipped objects. Exit codes are 0 for a match, 1 for drift and 2 for invalid input.
+
+Kubernetes inputs are rendered documents or a v1 List. Supported kinds are Service, Deployment, StatefulSet, DaemonSet, Ingress, Job and CronJob. Omitted namespaces use `default`. Terraform inputs are `terraform show -json` format 1.x. The checker follows managed resource addresses through child modules. No resource values appear in the report. These checks do not validate traffic, security settings or live state.
+
+### Audience-specific exports
+
+Add `--views views.yaml` to `isotopo bundle`. The [checkout exercise](/guides/keep-diagram-views-consistent) shows five views. A version 1 specification holds up to twelve named views with projections, selected parts, collapsed siblings, labels, positions or styles. Inspect the manifest for the relationship between visible and original edges.
+
 ### `isotopo bundle` — deliver both projections
 
 ```bash
@@ -14794,6 +15008,8 @@ Trace an ALB request through two private tiers to the single writer in an RDS Mu
 
 A user saves a change through **Web B**. The nearest database is **Standby**. Follow the solid line leaving **API B** to find the instance that accepts the write.
 
+[Download the two-slide PowerPoint and editable project](https://nexusfox88.github.io/iso-topology/files/7a54f0c031b5440b3ba4d6cf82bf5d30726f28824dc07051794df0794b607487/aws-briefing.zip). Present the first slide to explain the single writer. Keep the second for the question that usually follows, “Which request crosses zones?”
+
 <div className="iso-blueprint not-prose" lang="en">
 <div className="iso-view-tools">
 <a href="/assets/plates/aws-dual-az.isotopo.json" download="aws-dual-az.isotopo.json">Download project ↓</a>
@@ -14847,6 +15063,12 @@ Routes: 6 unchanged, 0 changed, 0 unverified
 Design references · [RDS single standby](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZSingleStandby.html) · [draw.io AWS groups](https://www.drawio.com/docs/diagram-types/aws-diagrams/)
 
 [Trace the public entry point](/examples/aws-confluence) · [All walkthroughs](/solutions)
+
+## Update the slide after a change
+
+Edit `project.isotopo.json` in Studio. Export to a fresh directory with `isotopo bundle project.isotopo.json updated`. Reuse the included `slides.json` with the [PowerPoint exporter](https://github.com/NexusFox88/iso-topology/tree/main/integrations/export). Titles, captions and speaker notes are editable in PowerPoint. Change the topology in the project so the slide and plan agree.
+
+For audiences who need different amounts of detail, [give each view its own labels and scope](/guides/keep-diagram-views-consistent).
 
 ---
 
@@ -15089,6 +15311,8 @@ Build 02 has one network cable. Maintenance needs Access A switched off tonight.
 
 **Move C17 to Access B before the shutdown.** Allow a short interruption while the cable is out. In the replay, watch the orange line disappear. Neither of the two paths to the NAS keeps Build 02 connected during that gap.
 
+Need the actual port list? [Check which hosts lose their uplink and print the rack elevations](/guides/switch-shutdown).
+
 <video data-caption-en="https://nexusfox88.github.io/iso-topology/files/99bb247db95c67bc81e8afa2c23caf162ac9a8d5bdc558a52ed3fb3f2b8e4826/c17-en.vtt" data-caption-zh="https://nexusfox88.github.io/iso-topology/files/63c4b47cfe79b99c01d225a74c51eea5d7cbc0bda4f252249b781884076c6af0/c17-zh.vtt" controls crossOrigin="anonymous" playsInline preload="metadata" width="100%" aria-label="Move C17 from Access A to Access B with a brief disconnect">
   <source src="/assets/office-network/c17.mp4" type="video/mp4" />
   <track kind="captions" src="https://nexusfox88.github.io/iso-topology/files/99bb247db95c67bc81e8afa2c23caf162ac9a8d5bdc558a52ed3fb3f2b8e4826/c17-en.vtt" srcLang="en" label="English" />
@@ -15226,6 +15450,10 @@ Imagine the order was committed but the response to the provider was lost. The p
 - **Orders** also guards the transition to paid. Two different events can refer to the same purchase. Give the fulfilment operation its own stable order key.
 
 The diagram shows the handler's decisions in sequence. The event register and orders can share one database transaction. To investigate a real incident, compare delivery attempts, the recorded event and the order transition.
+
+## A shorter version for the team meeting
+
+[Open five views of checkout](/guides/keep-diagram-views-consistent). The companion project adds a fraud check and a worker. Put the five-part briefing in the deck and keep the detailed writes view in the incident review.
 
 ## Try one edit
 
@@ -16629,7 +16857,7 @@ Source: https://iso-topology.beauty/zh/getting-started/01-install
 安装本地 CLI 和 MCP 服务，配置 Go 二进制路径，理解 main 与标签版本。
 
 {/* distribution:start */}
-## 安装稳定版 — v0.29.1
+## 安装稳定版 — v0.30.0
 
 无需 Go 或模型 API Key。选择与你当前工作流匹配的入口。
 
@@ -16702,7 +16930,7 @@ MCP 客户端使用 `npx --yes @nexusfox88/iso-topology@latest`；包名的默�
 
 ### 手动下载
 
-[下载 v0.29.1 的原生包、校验文件与 MCPB](https://github.com/NexusFox88/iso-topology/releases/tag/v0.29.1).
+[下载 v0.30.0 的原生包、校验文件与 MCPB](https://github.com/NexusFox88/iso-topology/releases/tag/v0.30.0).
 
 macOS / Linux / Windows 均提供 amd64 与 arm64；SVG 无额外渲染依赖，PNG 需要可选光栅化工具。
 {/* distribution:end */}
@@ -16764,6 +16992,68 @@ Windows 可使用 `go build -o isotopo.exe ./cmd/isotopo`。记录提交以复�
 
 <link rel="alternate" hrefLang="en" href="https://iso-topology.beauty/getting-started/01-install" />
 <link rel="alternate" hrefLang="zh" href="https://iso-topology.beauty/zh/getting-started/01-install" />
+
+---
+
+## 让 Agent 加一个 Redis，怎么保证其他节点不动？
+Source: https://iso-topology.beauty/zh/guides/add-cache-without-reflow
+
+从 Kubernetes 清单里找到图上漏画的 Redis，校验只增加一条调用关系，保住原来的 24 个节点位置和 27 条走线。
+
+部署清单里已经有 Redis，架构图里的订单 API 还没连上缓存。团队刚排好这张图，这次只允许增加一个节点和一条线。
+
+[下载前后两个工程、清单和回放脚本](https://nexusfox88.github.io/iso-topology/files/359a193ff5e3def82b0f6b69ef3da521c92e1055dd2aa88b55ce396907cae33c/cache-change.zip) · [在 GitHub 查看源文件](https://github.com/NexusFox88/iso-topology-diagrams-example/tree/main/cache-change) · [English](/guides/add-cache-without-reflow)
+
+![红色的 Redis 放在 API 旁的空位，周围服务保留原位置](/assets/handoffs/cache.png)
+
+## 先让检查失败一次
+
+[安装 iso-topology](/zh/getting-started/01-install) 0.30.0 或更高版本，解压后在目录里运行下面的命令，预期退出码为 1。
+
+```sh
+isotopo drift before.isotopo.json bindings.yaml --kubernetes cluster.yaml --terraform values.json
+```
+
+报告里的 `k8s/Service/shop/redis` 指向 shop 命名空间下的 Service。清单有这项资源，映射表里也有对应 ID，但图里还没有这个节点。至于谁调用 Redis，要看应用代码或工单。这里的依据是 `ticket.json`。
+
+```yaml
+version: 1
+bind:
+  k8s/Service/shop/orders: api
+  k8s/Service/shop/redis: redis
+  tf/aws_db_instance.orders: orders
+  tf/aws_db_instance.replica: replica
+```
+
+## 只补缺少的内容
+
+对照打开 `before.svg` 和 `proposed.svg`。这个例子预留了缓存的位置。如果你的图已经放满，先和同事约定允许移动的节点，再调整规则。
+
+在解压目录里，把这段话交给已配置 [MCP](/agent/MCP) 的 Agent。
+
+```text
+读 before.isotopo.json、additions.json 和 ticket.json。
+在图源副本中加入 Redis 和 API 到 Redis 的连线。
+用 iso_design，把原 layout_state 传给 previous，输出到新目录。
+用 iso_review 比较原工程和提案，expect 使用工单。
+已有位置或走线发生变化就停下，给我看差异。
+```
+
+如果只想复跑工具调用，确保终端能找到 `isotopo` 和 `isotopo-mcp`，执行 `python3 replay.py`。脚本在临时目录生成提案并核对保存的样例，再故意挪动 Web，确认审查会拒绝越界的修改。
+
+## 合并前检查什么
+
+```sh
+isotopo drift proposed.isotopo.json bindings.yaml --kubernetes cluster.yaml --terraform values.json
+isotopo verify before.isotopo.json proposed.isotopo.json --expect ticket.json
+isotopo studio proposed.isotopo.json
+```
+
+第一项检查匹配了 4 个资源 ID。第二项只允许加缓存和一条线。原来 **24 个节点的位置不变，27 条走线不变，没有无法核验的走线**。想撤回这次实验，重新打开保留的原工程即可。
+
+在 CI 里，从基线提交读取工单和原工程，对提案分别执行两项检查。`drift` 发现不一致时返回 1，输入无效时返回 2。也要看跳过了多少资源。示例用的是渲染过的 Kubernetes YAML 和模拟的 Terraform JSON。真实计划可能含敏感信息，请留在受信任的任务里，不要提交或作为附件上传。
+
+[核对支持的资源类型](/reference/cli) · [从仓库追一条请求](/zh/guides/architecture-diagrams-from-code)
 
 ---
 
@@ -17159,6 +17449,16 @@ Source: https://iso-topology.beauty/zh/guides/architecture-diagrams-from-code
 让 Agent 沿着仓库中的一个请求，找出处理它的服务、存储和调用关系，再画成可编辑的架构图。把参考过的文件记在图源旁，后续代码变化时就能找到需要更新的部分。[English](../../guides/architecture-diagrams-from-code.md)。
 
 Agent 负责读代码并编写图源，iso-topology 负责验证和渲染。先选一个你熟悉、能够核对的子系统。
+
+## 新增了 Service，图里漏画了怎么办？
+
+[解压 Redis 练习包](/zh/guides/add-cache-without-reflow)。Kubernetes 清单里已经有这个 Service，原工程里却没有对应节点。下面的命令会在审查前发现这个遗漏。
+
+```sh
+isotopo drift before.isotopo.json bindings.yaml --kubernetes cluster.yaml --terraform values.json
+```
+
+把同一项检查放进 CI，输入改成待合并的工程。如果资源 ID 消失了，就跟着部署变更核对改名或删除。检查通过再更新图片。可以直接复用[映射表和示例输入](https://github.com/NexusFox88/iso-topology-diagrams-example/tree/main/cache-change)。
 
 ## 先确定要回答的问题
 
@@ -18049,6 +18349,23 @@ Source: https://iso-topology.beauty/zh/guides/keep-diagram-views-consistent
 
 [可运行示例仓库](https://github.com/NexusFox88/iso-topology-diagrams-example/tree/main/multi-view)用 Kubernetes 请求视图和管理视图演示这套流程。Python 生成器属于该示例仓库；iso-topology 本身没有自动同步任意图文件或扫描真实集群的功能。
 
+## 收银台流程变了，汇报图也要跟着改
+
+[下载支付工程和五张视图](https://nexusfox88.github.io/iso-topology/files/9fe5677364a4f5de0fab0126a0dda1bbfb7302ad8bdc3ca2d02166d875e52dc3/payment-views.zip)。打开 `views.html`，对照 `view-payment.svg` 和 `view-writes.svg`。顾客可以先看到返回页，订单要等另一条路径上的支付事件通过校验才会确认。
+
+![收银台分成两路，顾客返回页面，支付事件校验后确认订单。](/assets/handoffs/payment.png)
+
+汇报图省略了购物车，把风控合并到收银台。工程概览保留全部 9 个节点。只想改汇报图上的 Checkout，就改 `views.yaml` 中 `briefing` 的 `labels.api`。要在所有图里修改 API，用 Studio 编辑 `project.isotopo.json`。用 0.30.0 或更高版本生成到新目录。
+
+```sh
+isotopo bundle project.isotopo.json updated --views views.yaml
+isotopo bundle project.isotopo.json updated --views views.yaml --check
+```
+
+可以在 `manifest.json` 里查原始连线和隐藏的节点。在 Studio 里导出两种视图与工程时，选 **添加读者视图** 添加视图规则。压缩包里保留完整图源，对外分享时请只发已经审过的单张图。
+
+[核对支付回调](/zh/solutions/payment-processing) · [下载 AWS 汇报页](/zh/solutions/aws-multi-az) · [把端口表交给施工同事](/zh/guides/switch-shutdown)
+
 ## 把同一份布线图交给下一班同事
 
 下载[门店工程](/assets/solutions/store-pilot.isotopo.json)，在 Studio 里打开。选 **导出 → 两种视图与工程**，以 **Router** 为起点、**Till 2** 为终点。切换平面和等距视图，两张图里都应经过 **SW-02**。如果有多条路线，选 **按顺序选择连线**，通过端口逐段确认。
@@ -18491,6 +18808,95 @@ SVG 是静态交付物，PNG 是浏览器光栅化结果，Source 下载当前�
 
 ---
 
+## 今晚关掉接入交换机，哪些设备会掉线？
+Source: https://iso-topology.beauty/zh/guides/switch-shutdown
+
+在两台 42U 机柜里核对跳线两端、配线架和备用路径，导出施工端口表、机柜正视图和变更汇报。
+
+**Build 02 会断网。** Build 01 和存储各少一条备用路径，备份机原本就走 Access B。先移走 C17 的交换机端，再关 Access A，结果就不同了。
+
+[下载机柜工程、施工端口表和 PowerPoint](https://nexusfox88.github.io/iso-topology/files/738a4c143fd6f1f94b8bee6651461edfebf437517ed8b42a569647303ac1e17e/rack-briefing.zip) · [English](/guides/switch-shutdown)
+
+解压后离线打开 `index.html`，点 **Play move**。留意中间那一步，哪怕接对了端口，拔线期间 Build 02 也会中断。因此要等在跑的构建任务结束，再动这条线。
+
+<video data-caption-en="https://nexusfox88.github.io/iso-topology/files/da2d4dfe25305d9de5d3cd74c2404f09384b1a11b4fe5069aee444bd86c7c877/rack-move.en.vtt" data-caption-zh="https://nexusfox88.github.io/iso-topology/files/072bf2d33d109837abb3aec447167520670465183abfea9a7df1d862de4e3bd0/rack-move.zh.vtt" controls crossOrigin="anonymous" playsInline preload="metadata" width="100%" aria-label="C17 拔线、断开和重新接入的三个阶段" poster="/assets/handoffs/rack.png">
+  <source src="/assets/handoffs/rack-move.mp4" type="video/mp4" />
+  <track kind="captions" src="https://nexusfox88.github.io/iso-topology/files/da2d4dfe25305d9de5d3cd74c2404f09384b1a11b4fe5069aee444bd86c7c877/rack-move.en.vtt" srcLang="en" label="English" />
+  <track kind="captions" src="https://nexusfox88.github.io/iso-topology/files/072bf2d33d109837abb3aec447167520670465183abfea9a7df1d862de4e3bd0/rack-move.zh.vtt" srcLang="zh" label="简体中文" />
+</video>
+
+## 交给现场同事的换线单
+
+| 线缆 | 拔出 | 接入 | 保持不动 |
+|---|---|---|---|
+| C17 · Cat6A | A 柜 U37，Access A 的 A08 | B 柜 U37，Access B 的 B08 | B 柜 U25，Build 02 的 eth0 |
+
+![B 柜的交换机在 U37，Build 02 占 U25 和 U26](/assets/handoffs/elevation.png)
+
+把 `proposed-schedule.csv` 和 `proposed-elevation.svg` 发给现场同事。U 位从底部往上数，跨两格的设备在表里只写下沿。开变更会时用 `rack.pptx`。标题、说明和备注可以直接改，接线图从清单重新生成。
+
+## 关掉 Access A 后，还能走哪条路？
+
+| 设备 | 换线前停机 | 换线后停机 |
+|---|---|---|
+| Build 02 | 无路径 | C02 → C17 |
+| Build 01 | C02 → C04 → C06 | 仍走这条路 |
+| 存储 | C02 → C08 → C10 | 仍走这条路 |
+| 备份机 | C02 → C11 | 不变 |
+
+这里只检查到 Gateway 的物理通路。交换机和路由器允许跨端口转发，配线架只通过已登记的端口对，双网卡服务器不会替其他设备转发。现场仍要核对 VLAN、网关连通性并试跑一次构建。任一项失败，保留 Access A 供电，把线接回 A08。
+
+## 换个端口试试
+
+[安装 CLI](/zh/getting-started/01-install) 0.30.0 或更高版本，在解压目录中运行。
+
+```sh
+isotopo studio current.network.yaml
+```
+
+在 Studio 选线缆和目标端口，另存提案，原文件保持不变。用自己的文件名替换下面的 `proposed.network.yaml`，依次检查停机影响、C03 穿过的配线架、端口表和完整提案。
+
+```sh
+isotopo network impact current.network.yaml device:access_a
+isotopo network trace current.network.yaml C03
+isotopo network schedule proposed.network.yaml > patch.csv
+isotopo network verify current.network.yaml proposed.network.yaml C17 access_a:A08 access_b:B08
+```
+
+故意接到同一台交换机的 B07。第二条命令应当失败，因为工单指定 B08。把授权端口保存在受信任的基线版本里。
+
+```sh
+isotopo network move current.network.yaml C17 access_a:A08 access_b:B07 > wrong.yaml
+isotopo network verify current.network.yaml wrong.yaml C17 access_a:A08 access_b:B08
+```
+
+[查看真实 PR，比较 B07 被拦截和 B08 通过的记录](https://github.com/NexusFox88/iso-topology-diagrams-example/pull/5)
+
+要重建三个阶段，选一个新目录，再用同一版本逐字节核对。
+
+```sh
+isotopo network render current.network.yaml review --failure device:access_a --move C17 access_a:A08 access_b:B08
+isotopo network render current.network.yaml review --failure device:access_a --move C17 access_a:A08 access_b:B08 --check
+```
+
+接入 [MCP](/agent/MCP) 后也可以直接让 Agent 先做检查。
+
+```text
+读取 current.network.yaml，用 iso_network 模拟 device:access_a 停机。
+哪些设备会断网，哪些只少一条备用路径？把 C17 从 access_a:A08
+移到 access_b:B08。按工单校验完整提案，给我端口表，保留原文件。
+```
+
+## 已经在用 NetBox？
+
+[下载 NetBox 示例](https://nexusfox88.github.io/iso-topology/files/d8acc9d58f2dd8f7244bbc2e9d208ae515403b0e36819fff8b395bf41aa4e06d/netbox-racks.zip)。这个小型实验里，打开 `racks.html` 看 U 位，打开 `index.html` 对照接线和 VLAN。C17 从 U37 的 Leaf A 连到 U28 的 Build。换线不会自动改变登记的 VLAN。
+
+[只读导入器](https://github.com/NexusFox88/iso-topology/tree/main/integrations/netbox) 用 `--root d1` 选定示例网关。交付前核实机柜编号方向、设备高度和端口。含地址的快照和输出请留在内网。
+
+只需要自由排版的概览图时，可以[在 Git 中审查同一张换线工单](/zh/solutions/office-network)。
+
+---
+
 ## 常见问题与排错
 Source: https://iso-topology.beauty/zh/guides/troubleshooting
 
@@ -18600,6 +19006,7 @@ Source: https://iso-topology.beauty/zh
 <div><a href="/zh/examples/hybrid-tunnel"><span style={{background:"#081528"}}><img loading="lazy" src="/assets/plates/hybrid-tunnel.svg" alt="" /></span><h3>排查私有 API 连接 ↗</h3></a><p>IP 可以访问，域名却不通。分开追踪 DNS 查询和 VPN 连接。</p><a href="/assets/plates/hybrid-tunnel.isotopo.json" download="hybrid-tunnel.isotopo.json">下载项目 ↓</a></div>
 <div><a href="/zh/examples/gcp-sensors"><span style={{background:"#ffffff"}}><img loading="lazy" src="/assets/field-notes/gcp-sensors.svg" alt="" /></span><h3>追踪传感器数据 ↗</h3></a><p>沿着 Pub/Sub 追踪一条电表读数，看看原始消息和查询数据分别存在哪里。</p><a href="/assets/field-notes/gcp-sensors.isotopo.json" download="gcp-sensors.isotopo.json">下载项目 ↓</a></div>
 </div>
+<div className="iso-project-links"><a href="/zh/solutions/aws-multi-az">准备汇报 ↗</a><a href="/zh/guides/switch-shutdown">检查停机影响 ↗</a><a href="/zh/guides/add-cache-without-reflow">添加缓存并保留布局 ↗</a></div>
 </section>
   <section id="architecture-collection" className="iso-collection" aria-labelledby="iso-collection-title">
     <h2 id="iso-collection-title">选一个项目开始</h2>
@@ -18953,6 +19360,8 @@ Source: https://iso-topology.beauty/zh/solutions/aws-multi-az
 
 一位用户通过 **Web B** 保存修改。离它最近的数据库标着 **Standby**。顺着 **API B** 出发的实线走，就能找到接收写入的实例。
 
+[下载两页 PowerPoint 和可编辑工程](https://nexusfox88.github.io/iso-topology/files/7a54f0c031b5440b3ba4d6cf82bf5d30726f28824dc07051794df0794b607487/aws-briefing.zip)。第一页讲清为什么两个可用区只有一个写入点。有人追问哪条请求跨区，再切到第二页。
+
 <div className="iso-blueprint not-prose" lang="zh">
 <div className="iso-view-tools">
 <a href="/assets/plates/aws-dual-az.isotopo.json" download="aws-dual-az.isotopo.json">下载工程 ↓</a>
@@ -19006,6 +19415,12 @@ Routes: 6 unchanged, 0 changed, 0 unverified
 设计参考 · [RDS single standby](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZSingleStandby.html) · [draw.io AWS groups](https://www.drawio.com/docs/diagram-types/aws-diagrams/)
 
 [继续追踪公网入口](/zh/examples/aws-confluence) · [全部架构实战](/zh/solutions)
+
+## 部署变化后更新汇报页
+
+用 Studio 编辑 `project.isotopo.json`，再用 `isotopo bundle project.isotopo.json updated` 输出到新目录。把包里的 `slides.json` 交给 [PowerPoint 导出工具](https://github.com/NexusFox88/iso-topology/tree/main/integrations/export)。标题、说明和演讲备注可以直接在 PowerPoint 修改。改接线时请回到工程里，保证平面图和汇报图一致。
+
+听众需要的细节不同，可以[给每张图单独指定范围和标签](/zh/guides/keep-diagram-views-consistent)。
 
 ---
 
@@ -19236,6 +19651,8 @@ Source: https://iso-topology.beauty/zh/solutions/office-network
 
 **先把 C17 改接到 Access B，再停 Access A。** 换线时要留出短暂的中断窗口。留意回放中橙线消失的那一刻。NAS 虽然有两条上联，构建机此时却一条路也没有。
 
+要到现场接线？[先查哪些设备会掉线，再打印两台机柜的正视图和端口表](/zh/guides/switch-shutdown)。
+
 <video data-caption-en="https://nexusfox88.github.io/iso-topology/files/99bb247db95c67bc81e8afa2c23caf162ac9a8d5bdc558a52ed3fb3f2b8e4826/c17-en.vtt" data-caption-zh="https://nexusfox88.github.io/iso-topology/files/63c4b47cfe79b99c01d225a74c51eea5d7cbc0bda4f252249b781884076c6af0/c17-zh.vtt" controls crossOrigin="anonymous" playsInline preload="metadata" width="100%" aria-label="C17 从 Access A 拔下，短暂断开后接到 Access B">
   <source src="/assets/office-network/c17.mp4" type="video/mp4" />
   <track kind="captions" src="https://nexusfox88.github.io/iso-topology/files/99bb247db95c67bc81e8afa2c23caf162ac9a8d5bdc558a52ed3fb3f2b8e4826/c17-en.vtt" srcLang="en" label="English" />
@@ -19373,6 +19790,10 @@ Source: https://iso-topology.beauty/zh/solutions/payment-processing
 - **Orders** 还需检查订单能否转为已支付。不同事件也可能对应同一笔购买。履约操作要用稳定的订单标识去重。
 
 图里按顺序画出处理逻辑，事件登记和订单更新可以放在同一个数据库事务中。排查实际故障时，对照投递记录、已登记的事件和订单状态变化。
+
+## 开会时怎么讲清楚
+
+[打开收银台的五张视图](/zh/guides/keep-diagram-views-consistent)。配套工程加了风控和后台任务。开会用五个节点的简图，故障复盘时再打开写入路径。
 
 ## 自己改一条线
 

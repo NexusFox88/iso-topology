@@ -1,0 +1,87 @@
+---
+title: "今晚关掉接入交换机，哪些设备会掉线？"
+sidebarTitle: "交换机停机与机柜换线"
+description: "在两台 42U 机柜里核对跳线两端、配线架和备用路径，导出施工端口表、机柜正视图和变更汇报。"
+---
+
+**Build 02 会断网。** Build 01 和存储各少一条备用路径，备份机原本就走 Access B。先移走 C17 的交换机端，再关 Access A，结果就不同了。
+
+[下载机柜工程、施工端口表和 PowerPoint](https://nexusfox88.github.io/iso-topology/files/738a4c143fd6f1f94b8bee6651461edfebf437517ed8b42a569647303ac1e17e/rack-briefing.zip) · [English](/guides/switch-shutdown)
+
+解压后离线打开 `index.html`，点 **Play move**。留意中间那一步，哪怕接对了端口，拔线期间 Build 02 也会中断。因此要等在跑的构建任务结束，再动这条线。
+
+<video data-caption-en="https://nexusfox88.github.io/iso-topology/files/da2d4dfe25305d9de5d3cd74c2404f09384b1a11b4fe5069aee444bd86c7c877/rack-move.en.vtt" data-caption-zh="https://nexusfox88.github.io/iso-topology/files/072bf2d33d109837abb3aec447167520670465183abfea9a7df1d862de4e3bd0/rack-move.zh.vtt" controls crossOrigin="anonymous" playsInline preload="metadata" width="100%" aria-label="C17 拔线、断开和重新接入的三个阶段" poster="/assets/handoffs/rack.png">
+  <source src="/assets/handoffs/rack-move.mp4" type="video/mp4" />
+  <track kind="captions" src="https://nexusfox88.github.io/iso-topology/files/da2d4dfe25305d9de5d3cd74c2404f09384b1a11b4fe5069aee444bd86c7c877/rack-move.en.vtt" srcLang="en" label="English" />
+  <track kind="captions" src="https://nexusfox88.github.io/iso-topology/files/072bf2d33d109837abb3aec447167520670465183abfea9a7df1d862de4e3bd0/rack-move.zh.vtt" srcLang="zh" label="简体中文" />
+</video>
+
+## 交给现场同事的换线单
+
+| 线缆 | 拔出 | 接入 | 保持不动 |
+|---|---|---|---|
+| C17 · Cat6A | A 柜 U37，Access A 的 A08 | B 柜 U37，Access B 的 B08 | B 柜 U25，Build 02 的 eth0 |
+
+![B 柜的交换机在 U37，Build 02 占 U25 和 U26](/assets/handoffs/elevation.png)
+
+把 `proposed-schedule.csv` 和 `proposed-elevation.svg` 发给现场同事。U 位从底部往上数，跨两格的设备在表里只写下沿。开变更会时用 `rack.pptx`。标题、说明和备注可以直接改，接线图从清单重新生成。
+
+## 关掉 Access A 后，还能走哪条路？
+
+| 设备 | 换线前停机 | 换线后停机 |
+|---|---|---|
+| Build 02 | 无路径 | C02 → C17 |
+| Build 01 | C02 → C04 → C06 | 仍走这条路 |
+| 存储 | C02 → C08 → C10 | 仍走这条路 |
+| 备份机 | C02 → C11 | 不变 |
+
+这里只检查到 Gateway 的物理通路。交换机和路由器允许跨端口转发，配线架只通过已登记的端口对，双网卡服务器不会替其他设备转发。现场仍要核对 VLAN、网关连通性并试跑一次构建。任一项失败，保留 Access A 供电，把线接回 A08。
+
+## 换个端口试试
+
+[安装 CLI](/zh/getting-started/01-install) 0.30.0 或更高版本，在解压目录中运行。
+
+```sh
+isotopo studio current.network.yaml
+```
+
+在 Studio 选线缆和目标端口，另存提案，原文件保持不变。用自己的文件名替换下面的 `proposed.network.yaml`，依次检查停机影响、C03 穿过的配线架、端口表和完整提案。
+
+```sh
+isotopo network impact current.network.yaml device:access_a
+isotopo network trace current.network.yaml C03
+isotopo network schedule proposed.network.yaml > patch.csv
+isotopo network verify current.network.yaml proposed.network.yaml C17 access_a:A08 access_b:B08
+```
+
+故意接到同一台交换机的 B07。第二条命令应当失败，因为工单指定 B08。把授权端口保存在受信任的基线版本里。
+
+```sh
+isotopo network move current.network.yaml C17 access_a:A08 access_b:B07 > wrong.yaml
+isotopo network verify current.network.yaml wrong.yaml C17 access_a:A08 access_b:B08
+```
+
+[查看真实 PR，比较 B07 被拦截和 B08 通过的记录](https://github.com/NexusFox88/iso-topology-diagrams-example/pull/5)
+
+要重建三个阶段，选一个新目录，再用同一版本逐字节核对。
+
+```sh
+isotopo network render current.network.yaml review --failure device:access_a --move C17 access_a:A08 access_b:B08
+isotopo network render current.network.yaml review --failure device:access_a --move C17 access_a:A08 access_b:B08 --check
+```
+
+接入 [MCP](/agent/MCP) 后也可以直接让 Agent 先做检查。
+
+```text
+读取 current.network.yaml，用 iso_network 模拟 device:access_a 停机。
+哪些设备会断网，哪些只少一条备用路径？把 C17 从 access_a:A08
+移到 access_b:B08。按工单校验完整提案，给我端口表，保留原文件。
+```
+
+## 已经在用 NetBox？
+
+[下载 NetBox 示例](https://nexusfox88.github.io/iso-topology/files/d8acc9d58f2dd8f7244bbc2e9d208ae515403b0e36819fff8b395bf41aa4e06d/netbox-racks.zip)。这个小型实验里，打开 `racks.html` 看 U 位，打开 `index.html` 对照接线和 VLAN。C17 从 U37 的 Leaf A 连到 U28 的 Build。换线不会自动改变登记的 VLAN。
+
+[只读导入器](https://github.com/NexusFox88/iso-topology/tree/main/integrations/netbox) 用 `--root d1` 选定示例网关。交付前核实机柜编号方向、设备高度和端口。含地址的快照和输出请留在内网。
+
+只需要自由排版的概览图时，可以[在 Git 中审查同一张换线工单](/zh/solutions/office-network)。

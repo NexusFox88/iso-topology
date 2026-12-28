@@ -104,7 +104,7 @@ mode: "custom"
   section=[c for c in cases if c['category']==cat and not c['featured']]
   section.sort(key=lambda c: not c['image'].startswith('/assets/field-notes/'))
   gallery+='\n'.join(card(c) for c in section)+'\n</div></section>\n'
- gallery+='''<div className="iso-collection-footer"><a href="/quickstart">Quickstart</a><a href="/agent/SAMPLES">More source files</a><a href="/guides/scene-design">Design a scene</a></div>
+ gallery+='''<div className="iso-collection-footer"><a href="/quickstart">Quickstart</a><a href="/agent/SAMPLES">More source files</a><a href="/guides/scene-design">Design a scene</a><a href="/guides/switch-shutdown">Print a rack plan</a><a href="/guides/add-cache-without-reflow">Add a cache</a></div>
 </div>
 
 '''

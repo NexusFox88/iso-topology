@@ -10,6 +10,23 @@ description: "用同一份组件清单生成请求图和管理关系图，检测
 
 [可运行示例仓库](https://github.com/NexusFox88/iso-topology-diagrams-example/tree/main/multi-view)用 Kubernetes 请求视图和管理视图演示这套流程。Python 生成器属于该示例仓库；iso-topology 本身没有自动同步任意图文件或扫描真实集群的功能。
 
+## 收银台流程变了，汇报图也要跟着改
+
+[下载支付工程和五张视图](https://nexusfox88.github.io/iso-topology/files/9fe5677364a4f5de0fab0126a0dda1bbfb7302ad8bdc3ca2d02166d875e52dc3/payment-views.zip)。打开 `views.html`，对照 `view-payment.svg` 和 `view-writes.svg`。顾客可以先看到返回页，订单要等另一条路径上的支付事件通过校验才会确认。
+
+![收银台分成两路，顾客返回页面，支付事件校验后确认订单。](/assets/handoffs/payment.png)
+
+汇报图省略了购物车，把风控合并到收银台。工程概览保留全部 9 个节点。只想改汇报图上的 Checkout，就改 `views.yaml` 中 `briefing` 的 `labels.api`。要在所有图里修改 API，用 Studio 编辑 `project.isotopo.json`。用 0.30.0 或更高版本生成到新目录。
+
+```sh
+isotopo bundle project.isotopo.json updated --views views.yaml
+isotopo bundle project.isotopo.json updated --views views.yaml --check
+```
+
+可以在 `manifest.json` 里查原始连线和隐藏的节点。在 Studio 里导出两种视图与工程时，选 **添加读者视图** 添加视图规则。压缩包里保留完整图源，对外分享时请只发已经审过的单张图。
+
+[核对支付回调](/zh/solutions/payment-processing) · [下载 AWS 汇报页](/zh/solutions/aws-multi-az) · [把端口表交给施工同事](/zh/guides/switch-shutdown)
+
 ## 把同一份布线图交给下一班同事
 
 下载[门店工程](/assets/solutions/store-pilot.isotopo.json)，在 Studio 里打开。选 **导出 → 两种视图与工程**，以 **Router** 为起点、**Till 2** 为终点。切换平面和等距视图，两张图里都应经过 **SW-02**。如果有多条路线，选 **按顺序选择连线**，通过端口逐段确认。

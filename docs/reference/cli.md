@@ -111,6 +111,38 @@ a reproducible detour.
 
 Exit 0 means the comparison ran, even if a route changed or needs inspection.
 Invalid arguments, unreadable files and unsupported projects exit 2.
+### `isotopo network` for rack and cable inventories
+
+Start with [two 42U cabinets](/guides/switch-shutdown) or the [complete source](https://github.com/NexusFox88/iso-topology/blob/main/network/testdata/office.yaml). Give the file a `.network.yaml` suffix to open the network editor with `isotopo studio`.
+
+```sh
+isotopo network schedule current.network.yaml
+isotopo network trace current.network.yaml C03
+isotopo network impact current.network.yaml device:access_a
+isotopo network move current.network.yaml C17 access_a:A08 access_b:B08 > candidate.yaml
+isotopo network verify current.network.yaml candidate.yaml C17 access_a:A08 access_b:B08
+isotopo network render current.network.yaml handoff --focus C17 --failure device:access_a
+```
+
+- Inventory version 1 uses `racks`, `devices`, `cables` and a switch or router ID as `root`. Each device has a unique ID, name, kind, rack ID, bottom U, height and named ports. Panels pair every port exactly once. Cable ends use `device:port`. A port accepts one cable.
+- `schedule` prints CSV. `trace` follows a cable through explicit panel pairs. `impact` accepts one `device:`, `rack:`, `cable:` or `domain:` failure. A device with a surviving path can still lose redundancy if another cable now becomes a single point of failure.
+- `move` writes the updated inventory to stdout. Keep the original file. `verify` compares every parsed field against one approved move and returns a nonzero status on a mismatch.
+- `render` writes an offline viewer and matching drawings to a new directory. Add `--move C17 access_a:A08 access_b:B08` for a staged move. Add `--check` to verify the exact output set.
+
+### `isotopo drift` for resource identities
+
+```sh
+isotopo drift proposed.isotopo.json bindings.yaml --kubernetes cluster.yaml --terraform values.json
+```
+
+Use either or both inputs with [version 1 bindings](/guides/add-cache-without-reflow). Bind resource IDs to existing part IDs or put a written reason under `ignore`. The report counts matches, ignored IDs and skipped objects. Exit codes are 0 for a match, 1 for drift and 2 for invalid input.
+
+Kubernetes inputs are rendered documents or a v1 List. Supported kinds are Service, Deployment, StatefulSet, DaemonSet, Ingress, Job and CronJob. Omitted namespaces use `default`. Terraform inputs are `terraform show -json` format 1.x. The checker follows managed resource addresses through child modules. No resource values appear in the report. These checks do not validate traffic, security settings or live state.
+
+### Audience-specific exports
+
+Add `--views views.yaml` to `isotopo bundle`. The [checkout exercise](/guides/keep-diagram-views-consistent) shows five views. A version 1 specification holds up to twelve named views with projections, selected parts, collapsed siblings, labels, positions or styles. Inspect the manifest for the relationship between visible and original edges.
+
 ### `isotopo bundle` — deliver both projections
 
 ```bash
