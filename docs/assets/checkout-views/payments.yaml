@@ -1,0 +1,298 @@
+canvas:
+  background: '#FFF9F0'
+  padding: 58
+  aspectRatio: -1
+  iconMode: face
+theme:
+  text:
+    family: Source Sans Pro
+    size: 31
+    weight: '600'
+    color: '#211748'
+nodes:
+  scene:
+    shape: composite
+    parts:
+    - id: cart
+      label: Cart
+      shape: rectangle
+      offset:
+        wx: 0
+        wy: 0
+        wz: 0
+      geom:
+        w: 246
+        d: 186
+        h: 48
+      style:
+        palette:
+          top: '#FFFDF7'
+          left: '#C6B4EF'
+          right: '#E6DAFF'
+        stroke:
+          color: '#38285A'
+          width: 2
+        text:
+          color: '#2F234F'
+          weight: '600'
+          size: 36
+          orient: iso
+      icon: iso://glyph/browser/2F234F
+    - id: api
+      label: Pay API
+      shape: rectangle
+      offset:
+        wx: 380
+        wy: 0
+        wz: 0
+      geom:
+        w: 246
+        d: 186
+        h: 48
+      style:
+        palette:
+          top: '#5540B8'
+          left: '#352277'
+          right: '#422E92'
+        stroke:
+          color: '#332267'
+          width: 2
+        text:
+          color: '#FFFFFF'
+          weight: '600'
+          size: 36
+          orient: iso
+      icon: iso://glyph/lock/FFFFFF
+    - id: fraud
+      label: Risk
+      shape: rectangle
+      offset:
+        wx: 760
+        wy: 0
+        wz: 0
+      geom:
+        w: 246
+        d: 186
+        h: 48
+      style:
+        palette:
+          top: '#FFD3A6'
+          left: '#FF895B'
+          right: '#FFAC77'
+        stroke:
+          color: '#381F47'
+          width: 2
+        text:
+          color: '#2F234F'
+          weight: '600'
+          size: 36
+          orient: iso
+      icon: iso://glyph/gauge/2F234F
+    - id: psp
+      label: Processor
+      shape: rectangle
+      offset:
+        wx: 760
+        wy: 380
+        wz: 0
+      geom:
+        w: 246
+        d: 186
+        h: 48
+      style:
+        palette:
+          top: '#5540B8'
+          left: '#352277'
+          right: '#422E92'
+        stroke:
+          color: '#332267'
+          width: 2
+        text:
+          color: '#FFFFFF'
+          weight: '600'
+          size: 36
+          orient: iso
+      icon: iso://glyph/globe/FFFFFF
+    - id: return
+      label: Return
+      shape: rectangle
+      offset:
+        wx: 380
+        wy: 380
+        wz: 0
+      geom:
+        w: 246
+        d: 186
+        h: 48
+      style:
+        palette:
+          top: '#FFFDF7'
+          left: '#C6B4EF'
+          right: '#E6DAFF'
+        stroke:
+          color: '#38285A'
+          width: 2
+        text:
+          color: '#2F234F'
+          weight: '600'
+          size: 36
+          orient: iso
+      icon: iso://glyph/user/2F234F
+    - id: verify
+      label: Verify
+      shape: rectangle
+      offset:
+        wx: 760
+        wy: 760
+        wz: 0
+      geom:
+        w: 246
+        d: 186
+        h: 48
+      style:
+        palette:
+          top: '#FFD3A6'
+          left: '#FF895B'
+          right: '#FFAC77'
+        stroke:
+          color: '#381F47'
+          width: 2
+        text:
+          color: '#2F234F'
+          weight: '600'
+          size: 36
+          orient: iso
+      icon: iso://glyph/shield/2F234F
+    - id: events
+      label: Event IDs
+      shape: rectangle
+      offset:
+        wx: 380
+        wy: 760
+        wz: 0
+      geom:
+        w: 246
+        d: 186
+        h: 48
+      style:
+        palette:
+          top: '#5540B8'
+          left: '#352277'
+          right: '#422E92'
+        stroke:
+          color: '#332267'
+          width: 2
+        text:
+          color: '#FFFFFF'
+          weight: '600'
+          size: 36
+          orient: iso
+      icon: iso://glyph/key/FFFFFF
+    - id: orders
+      label: Orders
+      shape: rectangle
+      offset:
+        wx: 0
+        wy: 760
+        wz: 0
+      geom:
+        w: 246
+        d: 186
+        h: 48
+      style:
+        palette:
+          top: '#A9E9D0'
+          left: '#419C8B'
+          right: '#7DCCB2'
+        stroke:
+          color: '#21443F'
+          width: 2
+        text:
+          color: '#133A38'
+          weight: '600'
+          size: 36
+          orient: iso
+      icon: iso://glyph/table/133A38
+    - id: worker
+      label: Worker
+      shape: rectangle
+      offset:
+        wx: 0
+        wy: 380
+        wz: 0
+      geom:
+        w: 246
+        d: 186
+        h: 48
+      style:
+        palette:
+          top: '#A9E9D0'
+          left: '#419C8B'
+          right: '#7DCCB2'
+        stroke:
+          color: '#21443F'
+          width: 2
+        text:
+          color: '#133A38'
+          weight: '600'
+          size: 36
+          orient: iso
+      icon: iso://glyph/rocket/133A38
+    connectors:
+    - from: cart.port-right
+      to: api.port-left
+      routing: orthogonal2
+      arrow: triangle
+      stroke:
+        color: '#211748'
+        width: 5
+    - from: api.port-right
+      to: fraud.port-left
+      routing: orthogonal2
+      arrow: triangle
+      stroke:
+        color: '#211748'
+        width: 5
+    - from: fraud.port-front
+      to: psp.port-back
+      routing: orthogonal2
+      arrow: triangle
+      stroke:
+        color: '#211748'
+        width: 5
+    - from: psp.port-left
+      to: return.port-right
+      routing: orthogonal2
+      arrow: triangle
+      stroke:
+        color: '#8156BA'
+        width: 5
+        dash: 12 5
+    - from: psp.port-front
+      to: verify.port-back
+      routing: orthogonal2
+      arrow: triangle
+      stroke:
+        color: '#CF562E'
+        width: 5
+    - from: verify.port-left
+      to: events.port-right
+      routing: orthogonal2
+      arrow: triangle
+      stroke:
+        color: '#211748'
+        width: 5
+    - from: events.port-left
+      to: orders.port-right
+      routing: orthogonal2
+      arrow: triangle
+      stroke:
+        color: '#211748'
+        width: 5
+    - from: orders.port-back
+      to: worker.port-front
+      routing: orthogonal2
+      arrow: triangle
+      stroke:
+        color: '#177665'
+        width: 5

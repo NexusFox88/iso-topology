@@ -1,0 +1,29 @@
+version: 1
+views:
+  - name: overview
+    title: From cart to fulfilment
+    projection: iso
+  - name: payment
+    title: Where the customer returns
+    projection: top
+    include: [cart, api, fraud, psp, return]
+  - name: dependencies
+    title: What has to work before the worker runs?
+    projection: top
+    hide: [cart, return]
+  - name: writes
+    title: How a verified event reaches the orders table
+    projection: iso
+    include: [psp, verify, events, orders]
+    styles:
+      events:
+        stroke: {color: '#281744', width: 4}
+  - name: briefing
+    title: A return page can load before an order exists
+    projection: iso
+    hide: [cart]
+    collapse: {fraud: api, events: verify, worker: orders}
+    labels: {verify: Check event, orders: Confirm, api: Checkout}
+    positions:
+      api: {wx: 760, wy: 0}
+      orders: {wx: 380, wy: 760}

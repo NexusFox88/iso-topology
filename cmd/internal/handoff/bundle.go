@@ -33,14 +33,15 @@ type View struct {
 	Defects []iso.ReportDefect `json:"defects"`
 }
 type Manifest struct {
-	Schema int               `json:"schema"`
-	Tool   string            `json:"isotopo"`
-	Input  string            `json:"input_sha256"`
-	Files  map[string]string `json:"sha256"`
-	Views  map[string]View   `json:"views"`
-	Issues []iso.Issue       `json:"issues"`
-	Path   []int             `json:"highlight,omitempty"`
-	Note   string            `json:"note,omitempty"`
+	Audiences map[string]AudienceView `json:"audiences,omitempty"`
+	Schema    int                     `json:"schema"`
+	Tool      string                  `json:"isotopo"`
+	Input     string                  `json:"input_sha256"`
+	Files     map[string]string       `json:"sha256"`
+	Views     map[string]View         `json:"views"`
+	Issues    []iso.Issue             `json:"issues"`
+	Path      []int                   `json:"highlight,omitempty"`
+	Note      string                  `json:"note,omitempty"`
 }
 
 type Bundle struct {
@@ -114,6 +115,7 @@ func checkRoutes(mode string, doc *iso.Document, s render.SceneResult, want Inve
 }
 
 type Options struct {
+	Views     []byte
 	Version   string
 	Note      string
 	Selection Selection
@@ -195,6 +197,12 @@ func Build(ctx context.Context, data []byte, opts Options) (*Bundle, error) {
 	b.Files["README.txt"] = []byte(b.Manifest.summary())
 	if b.Files["views.html"] != nil {
 		b.Files["README.txt"] = append(b.Files["README.txt"], []byte("\nOpen views.html offline. Select an object, then press the left or right arrow to follow it.\n")...)
+	}
+	if opts.Views != nil {
+		if err := b.audiences(ctx, p, opts.Views); err != nil {
+			return nil, err
+		}
+		b.Files["README.txt"] = append(b.Files["README.txt"], []byte("\nAudience views are generated from views.yaml. The full project and original drawings are included. Share individual SVGs separately if appropriate.\n")...)
 	}
 	return b, b.Seal()
 }

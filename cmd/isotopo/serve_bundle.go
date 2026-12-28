@@ -24,6 +24,7 @@ func studioBundle(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	var request struct {
+		Views     *string           `json:"views"`
 		Project   json.RawMessage   `json:"project"`
 		Selection handoff.Selection `json:"selection"`
 		Note      string            `json:"note"`
@@ -35,7 +36,11 @@ func studioBundle(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "expected a project and optional route", 400)
 		return
 	}
-	b, err := handoff.Build(r.Context(), request.Project, handoff.Options{Version: versionString(), Selection: request.Selection, Note: request.Note})
+	opts := handoff.Options{Version: versionString(), Selection: request.Selection, Note: request.Note}
+	if request.Views != nil {
+		opts.Views = []byte(*request.Views)
+	}
+	b, err := handoff.Build(r.Context(), request.Project, opts)
 	if err != nil {
 		http.Error(w, err.Error(), 422)
 		return
@@ -47,7 +52,12 @@ func studioBundle(w http.ResponseWriter, r *http.Request) {
 			suffix = "-focus.svg"
 		}
 		w.Header().Set("Content-Type", "application/json")
+		named := map[string]string{}
+		for name := range b.Manifest.Audiences {
+			named[name] = string(b.Files["view-"+name+".svg"])
+		}
 		json.NewEncoder(w).Encode(map[string]any{
+			"named":   named,
 			"locator": string(b.Files["views.html"]), "revision": revision, "manifest": b.Manifest, "links": b.Manifest.Views["top"].Connections(),
 			"iso": string(b.Files["iso"+suffix]), "top": string(b.Files["top"+suffix]),
 		})

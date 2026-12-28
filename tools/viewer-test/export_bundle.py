@@ -112,6 +112,23 @@ def run(browser, cli, case, width, theme, target):
                 expect(viewer.locator('[data-picked]:visible')).to_have_count(1)
                 expect(viewer.locator('[data-picked]:visible')).to_have_attribute("data-part-id","lane2")
                 dialog.get_by_role("button", name="Top view",exact=True).click()
+            if case == "reports" and width == 1360:
+                dialog.get_by_text("Add audience views", exact=True).click()
+                dialog.locator('.view-parts input[value="reports"]').uncheck()
+                dialog.get_by_role("button", name="Add view", exact=True).click()
+                expect(dialog.locator("#audience-view")).to_have_value("audience-1")
+                expect(save).to_be_enabled()
+                with page.expect_download() as named:
+                    save.click()
+                with ZipFile(named.value.path()) as z:
+                    manifest = json.loads(z.read("manifest.json"))
+                    assert "reports" not in manifest["audiences"]["audience-1"]["nodes"]
+                    assert "reports" in manifest["views"]["top"]["nodes"]
+                    assert page.evaluate("async () => (await (await fetch(document.querySelector('#bundle-preview img').src)).text())") == z.read("view-audience-1.svg").decode()
+                dialog.get_by_text("Edit or paste views.yaml", exact=True).click()
+                dialog.locator("#audience-spec").fill("version: 2")
+                expect(save).to_be_disabled()
+                expect(status).to_contain_text("version 1")
             page.keyboard.press('Escape')
             expect(dialog).to_have_count(0)
             assert not errors and not writes and src.read_bytes() == raw, (errors, writes)

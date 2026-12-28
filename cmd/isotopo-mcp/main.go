@@ -112,7 +112,7 @@ func main() {
 		var tool struct {
 			Name string `json:"name"`
 		}
-		if req.Method == "tools/call" && json.Unmarshal(req.Params, &tool) == nil && (tool.Name == "iso_motion" || tool.Name == "iso_review") {
+		if req.Method == "tools/call" && json.Unmarshal(req.Params, &tool) == nil && (tool.Name == "iso_views" || tool.Name == "iso_motion" || tool.Name == "iso_review") {
 			pending.Store(string(req.ID), cancel)
 		}
 		jobs <- job{req, ctx, cancel}
@@ -161,7 +161,7 @@ func dispatchContext(ctx context.Context, req *rpcRequest) (any, *rpcError) {
 			"content": []map[string]any{{"type": "text", "text": text}},
 			"isError": isErr,
 		}
-		if (p.Name == "iso_network" || p.Name == "iso_review" || p.Name == "iso_motion") && !isErr {
+		if (p.Name == "iso_views" || p.Name == "iso_network" || p.Name == "iso_review" || p.Name == "iso_motion") && !isErr {
 			result["structuredContent"] = json.RawMessage(text)
 		}
 		return result, nil
@@ -219,6 +219,7 @@ func toolList() []map[string]any {
 		designTool(dslProps),
 		reviewTool(),
 		networkTool(),
+		viewsTool(),
 		motionTool(),
 		{
 			"name":        "iso_capabilities",
@@ -304,6 +305,8 @@ func callToolContext(ctx context.Context, name string, args json.RawMessage) (te
 		return callAppearance(args)
 	case "iso_motion":
 		return callMotion(ctx, args)
+	case "iso_views":
+		return callViews(ctx, args)
 	case "iso_network":
 		return callNetwork(args)
 	case "iso_review":

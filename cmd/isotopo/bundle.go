@@ -11,7 +11,7 @@ import (
 	"github.com/NexusFox88/iso-topology/cmd/internal/handoff"
 )
 
-const bundleUsage = "isotopo bundle <project.isotopo.json> <directory> [--png] [--check] [--from ID --to ID | --edges 1,4] [--note TEXT]"
+const bundleUsage = "isotopo bundle <project.isotopo.json> <directory> [--png] [--check] [--views views.yaml] [--from ID --to ID | --edges 1,4] [--note TEXT]"
 
 func bundleCommand(args []string, w io.Writer) error {
 	var files []string
@@ -24,7 +24,7 @@ func bundleCommand(args []string, w io.Writer) error {
 		case "--help", "-h":
 			fmt.Fprintln(w, bundleUsage)
 			return nil
-		case "--from", "--to", "--edges", "--note":
+		case "--from", "--to", "--edges", "--note", "--views":
 			if len(args) == 0 || strings.HasPrefix(args[0], "--") {
 				return fmt.Errorf("%s needs a value", arg)
 			}
@@ -35,6 +35,15 @@ func bundleCommand(args []string, w io.Writer) error {
 				opts.Selection.From = value
 			case "--to":
 				opts.Selection.To = value
+			case "--views":
+				if opts.Views != nil {
+					return fmt.Errorf("use one --views file")
+				}
+				data, err := os.ReadFile(value)
+				if err != nil {
+					return err
+				}
+				opts.Views = data
 			case "--note":
 				opts.Note = value
 			case "--edges":

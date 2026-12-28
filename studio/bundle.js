@@ -70,6 +70,47 @@
       larger.disabled=zoom>=6;
       picture.scrollTo((picture.scrollWidth-picture.clientWidth)/2,(picture.scrollHeight-picture.clientHeight)/2);
     }
+    const audience=add(sidebar,'select');
+    audience.id='audience-view';
+    audience.setAttribute('aria-label',t('Audience view','读者视图'));
+    audience.hidden=true;
+    audience.onchange=()=>show(audience.value?'view-'+audience.value:'iso');
+    const rules=add(sidebar,'details');
+    add(rules,'summary',t('Add audience views','添加读者视图'));
+    add(rules,'p',t('Choose what to show. The ZIP keeps the full project. Share just the SVG with your audience.','选择要展示的内容。ZIP 包含完整工程，对外分享时可单独发送 SVG。'));
+    const projection=add(rules,'select');
+    projection.setAttribute('aria-label',t('View type','视图类型'));
+    projection.add(new Option(t('Isometric','等距图'),'iso'));
+    projection.add(new Option(t('Top view','平面图'),'top'));
+    const items=add(rules,'div','','view-parts');
+    const custom=add(rules,'details');
+    add(custom,'summary',t('Edit or paste views.yaml','编辑或粘贴 views.yaml'));
+    const spec=add(custom,'textarea');
+    spec.id='audience-spec';
+    spec.setAttribute('aria-label',t('View definitions','视图定义'));
+    spec.rows=7;
+    spec.placeholder='version: 1\nviews:\n  - name: briefing\n    projection: iso';
+    spec.oninput=()=>update(450);
+    const create=button(rules,t('Add view','添加视图'),()=>{
+      const include=[...items.querySelectorAll('input:checked')].map(box=>box.value);
+      const views=Object.keys(preview?.named||{});
+      let n=views.length+1;
+      while(views.includes('audience-'+n))n++;
+      const name='audience-'+n;
+      const title=t('View ','视图 ')+n;
+      const existing=spec.value.trim();
+      // Only append to our generated block format. Handwritten YAML stays
+      // verbatim and can always be edited directly in the advanced input.
+      if(existing&&existing!==generated){custom.open=true;spec.focus();return}
+      const selection=include.length&&include.length!==items.children.length?'\n    include: '+JSON.stringify(include):'';
+      generated=(existing||'version: 1\nviews:')+'\n  - name: '+name+'\n    title: '+title+'\n    projection: '+projection.value+selection;
+      spec.value=generated;
+      mode='view-'+name;
+      update();
+    });
+    let generated='';
+    items.onchange=()=>{create.disabled=!items.querySelector('input:checked')};
+    let originalSummary='';
     function show(view){
       mode=view;
       viewer.hidden=true;
@@ -79,8 +120,12 @@
       iso.setAttribute('aria-pressed',mode==='iso');
       top.setAttribute('aria-pressed',mode==='top');
       if(!preview)return;
+      const name=mode.startsWith('view-')?mode.slice(5):'';
+      audience.value=name;
+      const selected=preview.manifest.audiences?.[name];
+      status.textContent=selected?selected.title+' · '+selected.nodes.length+t(' objects',' 个对象')+' · '+selected.connections.length+t(' connections',' 条连接'):originalSummary;
       if(link)URL.revokeObjectURL(link);
-      link=URL.createObjectURL(new Blob([preview[mode]],{type:'image/svg+xml'}));
+      link=URL.createObjectURL(new Blob([name?preview.named[name]:preview[mode]],{type:'image/svg+xml'}));
       img.src=link;
       img.alt=status.textContent;
       img.hidden=false;
@@ -131,6 +176,8 @@
       controller?.abort();
       download.disabled=true;
       preview=null;
+      audience.hidden=true;
+      create.disabled=true;
       viewer.hidden=locate.hidden=img.hidden=true;
       viewer.removeAttribute('srcdoc');
       details.hidden=findings.hidden=true;
@@ -163,7 +210,7 @@
       download.disabled=true;
       try{
         const response=await fetch('/api/bundle',{method:'POST',headers:{'Content-Type':'application/json'},
-          body:JSON.stringify({project,selection:selection(),note:note.value,approved:save?preview.revision:''}),signal:controller.signal});
+          body:JSON.stringify({project,views:spec.value.trim()?spec.value:undefined,selection:selection(),note:note.value,approved:save?preview.revision:''}),signal:controller.signal});
         if(!response.ok)throw new Error((await response.text()).trim());
         if(save){
           const file=await response.blob();
@@ -186,9 +233,26 @@
           }
         }
         const route=m.highlight||[];
-        status.textContent=route.length?[links[route[0]].source,...route.map(i=>links[i].target)].map(label).join(' → '):
+        originalSummary=route.length?[links[route[0]].source,...route.map(i=>links[i].target)].map(label).join(' → '):
           graph.nodes.length+t(' objects  ·  ',' 个对象  ·  ')+links.length+t(' connections',' 条连接');
-        show(mode);
+        if(!items.childElementCount){
+          for(const id of graph.nodes){
+            const line=add(items,'label');
+            const box=add(line,'input');
+            box.type='checkbox';
+            box.value=id;
+            box.checked=true;
+            add(line,'span',label(id));
+          }
+        }
+        const manualViews=spec.value.trim()&&spec.value.trim()!==generated;
+        projection.hidden=items.hidden=create.hidden=!!manualViews;
+        create.disabled=!items.querySelector('input:checked')||Object.keys(data.named||{}).length>=12;
+        const audiences=Object.entries(m.audiences||{});
+        audience.replaceChildren(new Option(t('Full project','完整工程'),''));
+        for(const [name,v] of audiences)audience.add(new Option(v.title,name));
+        audience.hidden=!audiences.length;
+        show(mode.startsWith('view-')&&!data.named[mode.slice(5)]?'iso':mode);
         list.replaceChildren();
         const names=Object.keys(m.sha256).concat('manifest.json');
         files.textContent=names.length+t(' files in this ZIP',' 个交付文件');
@@ -196,7 +260,7 @@
         add(list,'p','iso-topology '+m.isotopo);
         details.hidden=false;
         issues.replaceChildren();
-        for(const [area,items] of [['',m.issues],['ISO',m.views.iso.defects],['TOP',graph.defects]]){
+        for(const [area,items] of [['',m.issues],['ISO',m.views.iso.defects],['TOP',graph.defects],...audiences.map(([name,v])=>[name,[...(v.issues||[]),...(v.defects||[])]])]){
           for(const item of items||[])add(issues,'p',[area,item.path||item.location,item.message].filter(Boolean).join(' · '));
         }
         count.textContent=issues.childElementCount+t(issues.childElementCount===1?' item to review':' items to review',' 项待检查');
