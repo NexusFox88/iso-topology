@@ -52,6 +52,12 @@ for (const [fixture, decision] of [
     await assert.rejects(mergeRequest({ ...env, CI_MERGE_REQUEST_EVENT_TYPE: 'merged_result' }))
     const actual = await mergeRequest(env)
     assert.equal(actual.verdict.status, decision, actual.summary)
+    const receipt = await readFile(join(root, 'diagram-artifacts/review/receipt.json'), 'utf8')
+    assert.deepEqual(JSON.parse(receipt), { base, head, ...actual.verdict, version })
+    const page = await readFile(join(root, 'diagram-artifacts/review/index.html'), 'utf8')
+    assert.ok(page.includes('Original · ' + base.slice(0, 8)))
+    assert.ok(page.includes('Proposed · ' + head.slice(0, 8)))
+    assert.ok(page.includes('href="receipt.json"'))
     assert.equal(
       actual.summary,
       await readFile(join(root, 'diagram-artifacts/review/summary.md'), 'utf8'),

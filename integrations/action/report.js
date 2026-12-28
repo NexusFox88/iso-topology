@@ -76,14 +76,16 @@ function connections(edges, scene) {
   }).join('')
 }
 
-export function reviewPage(verdict, report, scenes, replay) {
+export function reviewPage(verdict, report, scenes, replay, revisions = null) {
   function figure(view, heading, side) {
     const original = side === 'before'
     const edges = original ? report.connections.removed : report.connections.added
     const file = side + '-' + view + '.svg'
     const caption = original ? 'Original' : 'Proposed'
+    const revision = revisions && (original ? revisions.base : revisions.head)
+    const hash = revision ? ' · ' + escape(revision.slice(0, 8)) : ''
     const legend = view === 'top' && edges?.length ? connections(edges, scenes[side]) : ''
-    return `<figure><a href="${file}">${caption} ↗
+    return `<figure><a href="${file}">${caption}${hash} ↗
 <img alt="${heading}, ${caption}" src="${file}"></a>
 ${legend ? '<figcaption><ul>' + legend + '</ul></figcaption>' : ''}</figure>`
   }
@@ -126,6 +128,8 @@ figcaption ul{list-style:none;padding:0;margin-top:12px}
 ${problems ? '<ul>' + problems + '</ul>' : ''}
 <p>${verdict.removed} removed · ${verdict.added} added · ${verdict.unchanged} unchanged routes · ${verdict.moved} moved devices</p>
 ${pair('top', 'Plan')}${pair('iso', 'Isometric')}
-<footer><a href="result.json">Review decision</a><a href="verification.json">Topology checks</a></footer>
+<footer><a href="result.json">Review decision</a><a href="verification.json">Topology checks</a>${
+  revisions ? '<a href="receipt.json">Commit details</a>' : ''
+}</footer>
 </main></html>`
 }

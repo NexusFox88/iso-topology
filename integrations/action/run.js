@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process'
-import { appendFile, mkdtemp, realpath, writeFile } from 'node:fs/promises'
+import { appendFile, mkdtemp, realpath } from 'node:fs/promises'
 import { isAbsolute, join } from 'node:path'
 import { createNativeEngine } from '../sdk/node.js'
 import { checkChange } from './check.js'
@@ -28,43 +28,44 @@ export function blob(commit, path, root) {
   return new TextDecoder('utf-8', { fatal: true }).decode(bytes)
 }
 
+// Both CI hosts read the same blobs, enforce the base policy and bind the
+// offline verdict to the exact pair of Git objects.
+export async function reviewCommits({ root, base, head, project, policyPath, binary, version, output }) {
+  const before = blob(base, project, root)
+  const after = blob(head, project, root)
+  const policy = JSON.parse(blob(base, policyPath, root))
+  const engine = await createNativeEngine({ binary, version })
+  try {
+    return await checkChange(
+      engine,
+      engine.open(before),
+      engine.open(after),
+      policy,
+      output,
+      { base, head },
+    )
+  } finally {
+    engine.dispose()
+  }
+}
+
 export async function run(env) {
   const { BASE_SHA, HEAD_SHA, PROJECT, POLICY, BINARY, VERSION, GITHUB_WORKSPACE, RUNNER_TEMP } =
     env
   if (!isAbsolute(BINARY) || !VERSION || !isAbsolute(RUNNER_TEMP) || /[\r\n]/.test(RUNNER_TEMP))
     throw new Error('Use a pinned local tool and runner directory.')
   const root = await realpath(GITHUB_WORKSPACE)
-  const before = blob(BASE_SHA, PROJECT, root)
-  const after = blob(HEAD_SHA, PROJECT, root)
-  const policy = JSON.parse(blob(BASE_SHA, POLICY, root))
   const dir = await mkdtemp(join(RUNNER_TEMP, 'diagram-'))
   const output = join(dir, 'review')
-  const engine = await createNativeEngine({ binary: BINARY, version: VERSION })
-  try {
-    const { summary, verdict } = await checkChange(
-      engine,
-      engine.open(before),
-      engine.open(after),
-      policy,
-      output,
+  const { summary, verdict } = await reviewCommits({
+    root, base: BASE_SHA, head: HEAD_SHA, project: PROJECT, policyPath: POLICY,
+    binary: BINARY, version: VERSION, output,
+  })
+  if (env.GITHUB_STEP_SUMMARY) await appendFile(env.GITHUB_STEP_SUMMARY, summary)
+  if (env.GITHUB_OUTPUT)
+    await appendFile(
+      env.GITHUB_OUTPUT,
+      'directory=' + output + '\nstatus=' + verdict.status + '\n',
     )
-    await writeFile(
-      join(output, 'receipt.json'),
-      JSON.stringify(
-        { base: BASE_SHA, head: HEAD_SHA, ...verdict, version: engine.version },
-        null,
-        2,
-      ) + '\n',
-      { flag: 'wx' },
-    )
-    if (env.GITHUB_STEP_SUMMARY) await appendFile(env.GITHUB_STEP_SUMMARY, summary)
-    if (env.GITHUB_OUTPUT)
-      await appendFile(
-        env.GITHUB_OUTPUT,
-        'directory=' + output + '\nstatus=' + verdict.status + '\n',
-      )
-    return verdict.status === 'pass' ? 0 : 1
-  } finally {
-    engine.dispose()
-  }
+  return verdict.status === 'pass' ? 0 : 1
 }

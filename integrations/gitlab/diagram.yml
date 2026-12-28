@@ -7,6 +7,9 @@ review-network:
     GIT_DEPTH: "0"
     GIT_CHECKOUT: "false"
     GIT_SUBMODULE_STRATEGY: none
+  before_script: []
+  after_script: []
+  services: []
   dependencies: []
   cache: []
   allow_failure: false
@@ -22,6 +25,8 @@ review-network:
       BINARY=/opt/diagram/isotopo VERSION=0.29.1+bridge.1
       node /opt/diagram/integrations/gitlab/check.mjs
   artifacts:
+    expose_as: Network diagram review
+    name: "network-review-$CI_COMMIT_SHORT_SHA"
     when: always
     expire_in: 7 days
     access: developer

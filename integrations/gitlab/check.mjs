@@ -1,9 +1,7 @@
 import { isAbsolute, join } from 'node:path'
-import { mkdir, realpath } from 'node:fs/promises'
+import { mkdir, realpath, rename, rm } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
-import { createNativeEngine } from '../sdk/node.js'
-import { blob } from '../action/run.js'
-import { checkChange } from '../action/check.js'
+import { reviewCommits } from '../action/run.js'
 
 export async function mergeRequest(env) {
   const {
@@ -26,22 +24,19 @@ export async function mergeRequest(env) {
   )
     throw Error('Expected a detached MR and a pinned CLI.')
   const root = await realpath(CI_PROJECT_DIR)
-  const before = blob(base, PROJECT, root)
-  const after = blob(head, PROJECT, root)
-  const policy = JSON.parse(blob(base, POLICY, root))
   const output = join(root, 'diagram-artifacts')
   await mkdir(output, { mode: 0o700 })
-  const engine = await createNativeEngine({ binary: BINARY, version: VERSION })
+  // GitLab collects review/ even when a job fails. Expose only complete reports.
+  const staging = join(output, 'pending')
   try {
-    return await checkChange(
-      engine,
-      engine.open(before),
-      engine.open(after),
-      policy,
-      join(output, 'review'),
-    )
+    const result = await reviewCommits({
+      root, base, head, project: PROJECT, policyPath: POLICY,
+      binary: BINARY, version: VERSION, output: staging,
+    })
+    await rename(staging, join(output, 'review'))
+    return result
   } finally {
-    engine.dispose()
+    await rm(staging, { recursive: true, force: true })
   }
 }
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

@@ -86,6 +86,18 @@ jobs:
           mkdir -p dist
           cp -R "$RUNNER_TEMP/cases" dist/review
           cat "dist/review/approved/summary.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Run the detached GitLab job without a checkout or network
+        if: runner.os == 'Linux'
+        run: |
+          bash integrations/gitlab/build.sh local/network-review:ci
+          node integrations/test/gitlab-image.mjs local/network-review:ci dist/gitlab-review
+      - uses: actions/upload-artifact@v4
+        if: runner.os == 'Linux'
+        with:
+          name: gitlab-review
+          path: dist/gitlab-review/
+          retention-days: 7
+          if-no-files-found: error
       - name: Exercise the offline ticket reader and bundled Cursor MCP server
         run: python integrations/agent/package.py
       - name: Package desktop preview

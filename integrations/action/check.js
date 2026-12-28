@@ -82,7 +82,7 @@ export function validatePolicy(policy) {
       throw new Error('Invalid verification rule: ' + key)
 }
 
-export async function checkChange(engine, before, after, policy, output) {
+export async function checkChange(engine, before, after, policy, output, revisions = null) {
   validatePolicy(policy)
   await mkdir(output, { recursive: false, mode: 0o700 })
   const save = (name, text) => writeFile(join(output, name), text, { flag: 'wx' })
@@ -109,7 +109,11 @@ export async function checkChange(engine, before, after, policy, output) {
     const { files } = await engine.animateChanges(before, after)
     for (const [name, data] of Object.entries(reviewReplay(files, display))) await save(name, data)
   }
-  await save('index.html', reviewPage(display, verification.report, scenes, replay))
+  if (revisions) {
+    const { base, head } = revisions
+    await save('receipt.json', json({ base, head, ...verdict, version: engine.version }))
+  }
+  await save('index.html', reviewPage(display, verification.report, scenes, replay, revisions))
   const summary = [
     '### Architecture review · ' + verdict.status,
     '',
