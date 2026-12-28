@@ -44,7 +44,11 @@ Use `"iso"` for the rack view. Optionally add `"focus": "build"` or `"replay": "
 
 Inline YAML and JSON also work. Put the source directly between the fences. Use **Go to source** to fix an invalid diagram. For duplicate blocks, edit the source directly. A changed note or project prevents overwriting from an old draft.
 
-Move projects in Obsidian while the plugin is running. Use **Update reference** in each note before quitting to keep the new path. On restart, manually update any remaining old paths. No global search and replace runs in the vault.
+## Move a shared project
+
+Move or rename the file in Obsidian with the plugin enabled. Check the new path above the diagram, then choose **Update reference** in each note before quitting. Only the selected block changes.
+
+If you delete the moved file and create another at its destination, the old note won’t follow the replacement. If a link is missing or you’ve restarted Obsidian, choose **Go to source** and set `src` to the project’s current path relative to that note.
 
 ## Read the same note on a phone
 

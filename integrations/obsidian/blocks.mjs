@@ -72,3 +72,37 @@ export function retarget(content, path) {
   if (JSON.parse(next).src !== path) throw Error('Check the project reference.')
   return next
 }
+
+// A Vault rename keeps the TFile object. A replacement with the same name
+// must never inherit an old note's redirect or a pending Update action.
+export class ProjectMoves {
+  constructor(vault) {
+    this.vault = vault
+    this.files = new Map()
+  }
+  update(event, file, oldPath) {
+    if (event === 'modify') return
+    this.files.delete(file.path)
+    const moved = event === 'rename' && allowVaultFile(oldPath) && allowVaultFile(file.path)
+    if (moved) this.files.set(oldPath, file)
+    else if (event !== 'create') {
+      for (const [from, target] of this.files) {
+        if (target === file) this.files.delete(from)
+      }
+    }
+  }
+  lookup(from) {
+    const file = this.files.get(from)
+    if (!file) return
+    const link = { from, file, path: file.path }
+    if (this.current(link)) return link
+  }
+  current({ from, file, path }) {
+    return (
+      this.files.get(from) === file &&
+      file.path === path &&
+      !this.vault.getFileByPath(from) &&
+      this.vault.getFileByPath(path) === file
+    )
+  }
+}

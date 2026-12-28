@@ -9,6 +9,7 @@ import {
   allowVaultFile,
   editedProject,
   retarget,
+  ProjectMoves,
 } from '../obsidian/blocks.mjs'
 import { loadFence } from '../sdk/fence.js'
 
@@ -71,4 +72,55 @@ test('repair only the src token after moving a shared project', () => {
   )
   assert.throws(() => retarget('{"src":"1","src":"2"}', '3'))
   assert.throws(() => retarget('{"alt":"unchanged"}', '3'))
+})
+
+test('Obsidian follows the same file across moves, never a new occupant of its path', () => {
+  const files = new Map()
+  const moves = new ProjectMoves({ getFileByPath: (path) => files.get(path) })
+  function move(file, path) {
+    const old = file.path
+    files.delete(old)
+    file.path = path
+    files.set(path, file)
+    moves.update('rename', file, old)
+  }
+  const file = { path: 'one.json' }
+  move(file, 'two.json')
+  const link = moves.lookup('one.json')
+  assert.equal(link.file, file)
+  assert.equal(link.path, 'two.json')
+  move(file, 'three.json')
+  assert.equal(moves.lookup('one.json').path, 'three.json')
+  assert.equal(moves.lookup('two.json').file, file)
+  assert.equal(moves.current(link), false)
+  const other = { path: 'three.json' }
+  files.set(other.path, other)
+  assert.equal(moves.lookup('one.json'), undefined)
+  moves.update('delete', file)
+  moves.update('create', other)
+  move(other, 'four.json')
+  assert.equal(moves.lookup('one.json'), undefined)
+  assert.equal(moves.lookup('two.json'), undefined)
+  assert.equal(moves.lookup('three.json').file, other)
+  move(other, '.private/secret.json')
+  move(other, 'safe.json')
+  assert.equal(moves.lookup('three.json'), undefined)
+  assert.equal(moves.lookup('four.json'), undefined)
+})
+
+test('Obsidian forgets redirects if the original name returns, even temporarily', () => {
+  const files = new Map()
+  const moves = new ProjectMoves({ getFileByPath: (path) => files.get(path) })
+  const file = { path: 'new.json' }
+  files.set(file.path, file)
+  moves.update('rename', file, 'old.json')
+  const link = moves.lookup('old.json')
+  assert.ok(moves.current(link))
+  const other = { path: 'old.json' }
+  files.set(other.path, other)
+  moves.update('create', other)
+  assert.equal(moves.current(link), false)
+  files.delete(other.path)
+  moves.update('delete', other)
+  assert.equal(moves.lookup('old.json'), undefined)
 })

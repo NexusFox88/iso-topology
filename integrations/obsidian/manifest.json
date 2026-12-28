@@ -1,7 +1,7 @@
 {
   "id": "iso-topology",
   "name": "iso-topology",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "minAppVersion": "1.8.0",
   "description": "Trace cables in plan and isometric views. Edit a diagram in one note or update a local project shared by several notes.",
   "author": "NexusFox88",

@@ -1,8 +1,8 @@
 import { Platform, Plugin, MarkdownRenderChild } from 'obsidian'
 import { reference, previewPath, readProject, readViews } from './phone.mjs'
 
-function button(label, click) {
-  const el = document.createElement('button')
+function button(doc, label, click) {
+  const el = doc.createElement('button')
   el.type = 'button'
   el.textContent = label
   el.onclick = click
@@ -39,20 +39,21 @@ class PhoneView extends MarkdownRenderChild {
     const height = this.containerEl.clientHeight
     this.containerEl.replaceChildren()
     if (height && !this.visible && this.plugin.views.has(this)) {
-      const spacer = document.createElement('div')
+      const spacer = this.containerEl.ownerDocument.createElement('div')
       spacer.style.height = height + 'px'
       this.containerEl.append(spacer)
     }
   }
   async refresh() {
     this.clear()
-    if (document.hidden || !this.visible || !this.plugin.views.has(this)) return
+    const doc = this.containerEl.ownerDocument
+    if (doc.hidden || !this.visible || !this.plugin.views.has(this)) return
     const generation = this.generation
     const current = () => generation === this.generation
-    const box = document.createElement('div')
+    const box = doc.createElement('div')
     box.className = 'iso-phone'
     this.containerEl.append(box)
-    const status = document.createElement('div')
+    const status = doc.createElement('div')
     status.setAttribute('role', 'status')
     status.textContent = 'Checking phone views…'
     box.append(status)
@@ -61,7 +62,7 @@ class PhoneView extends MarkdownRenderChild {
       status.textContent = message
       box.replaceChildren(
         status,
-        button('Retry', () => this.refresh()),
+        button(doc, 'Retry', () => this.refresh()),
       )
     }
     try {
@@ -84,16 +85,16 @@ class PhoneView extends MarkdownRenderChild {
         throw Error('The project changed. Retry when sync finishes.')
       if (!current()) return
 
-      const frame = document.createElement('div')
+      const frame = doc.createElement('div')
       frame.className = 'iso-phone-frame'
-      const image = document.createElement('img')
+      const image = doc.createElement('img')
       image.onerror = () => fail('Cannot open this preview. Sync the original file again.')
-      const paper = document.createElement('div')
+      const paper = doc.createElement('div')
       paper.append(image)
       frame.append(paper)
-      const controls = document.createElement('div')
+      const controls = doc.createElement('div')
       controls.className = 'iso-phone-actions'
-      const zoom = button('Enlarge', () => {
+      const zoom = button(doc, 'Enlarge', () => {
         this.enlarged = !this.enlarged
         resize()
       })
@@ -129,7 +130,7 @@ class PhoneView extends MarkdownRenderChild {
         toggle.textContent = projection === 'top' ? 'Show isometric' : 'Show plan'
         resize()
       }
-      const toggle = button('', () => show(this.view === 'top' ? 'iso' : 'top'))
+      const toggle = button(doc, '', () => show(this.view === 'top' ? 'iso' : 'top'))
       controls.append(toggle, zoom)
       box.replaceChildren(frame, controls, status)
       show(this.view ?? ref.projection)
@@ -161,7 +162,7 @@ export default class PhoneReader extends Plugin {
     }
     for (const event of ['modify', 'delete', 'rename', 'create'])
       this.registerEvent(this.app.vault.on(event, changed))
-    this.registerDomEvent(document, 'visibilitychange', () => {
+    this.registerDomEvent(activeDocument, 'visibilitychange', () => {
       for (const view of this.views) view.refresh()
     })
     this.register(() => {

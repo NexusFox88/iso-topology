@@ -5,7 +5,14 @@ import { loadFence } from '../sdk/fence.js'
 import { createEmbeddedEngine } from '../sdk/worker.js'
 import { defineIsoEditor } from '../sdk/editor.js'
 import { defineIsoDiagram } from '../sdk/viewer.js'
-import { locateFence, updateFence, allowVaultFile, editedProject, retarget } from './blocks.mjs'
+import {
+  locateFence,
+  updateFence,
+  allowVaultFile,
+  editedProject,
+  retarget,
+  ProjectMoves,
+} from './blocks.mjs'
 import { savePhoneViews } from './prepare.mjs'
 import { DraftCopyError, saveDraftCopy } from './draft-copy.mjs'
 import workerSource from 'embedded:worker'
@@ -278,17 +285,17 @@ class Diagram extends MarkdownRenderChild {
       const options = { ...ref }
       delete options.focus
       delete options.replay
-      let alias
+      let alias, link
+      const notePath = this.ctx.sourcePath
       if (typeof ref?.src === 'string') {
         const noteDir = resolve(root, dirname(this.ctx.sourcePath))
         const original = portable(relative(root, resolve(noteDir, ref.src)))
         if (allowVaultFile(original)) {
           this.paths = new Set([original])
-          const vault = this.plugin.app.vault
-          const moved = this.plugin.moves.get(original)
-          if (!vault.getFileByPath(original) && moved && vault.getFileByPath(moved)) {
-            this.paths.add(moved)
-            alias = portable(relative(noteDir, resolve(root, moved)))
+          link = this.plugin.moves.lookup(original)
+          if (link) {
+            this.paths.add(link.path)
+            alias = portable(relative(noteDir, resolve(root, link.path)))
             options.src = alias
           }
         }
@@ -310,6 +317,8 @@ class Diagram extends MarkdownRenderChild {
           const next = retarget(this.content, alias)
           const start = this.position()
           const view = await this.source()
+          if (view.file?.path !== notePath || !this.plugin.moves.current(link))
+            throw Error('The note or project moved again. Reopen the note before updating.')
           const original = view.editor.getValue()
           const range = locateFence(original, this.content, start)
           const change = updateFence(original, original, this.content, range, next)
@@ -327,7 +336,9 @@ class Diagram extends MarkdownRenderChild {
       })
       const result = await engine.render(doc, { projection: data.projection })
       if (!active()) return
-      const viewer = document.createElement('iso-diagram')
+      // A pop-out has a separate registry. Construct the registered class
+      // before appending it to the note's own document.
+      const viewer = new this.plugin.Viewer()
       viewer.setAttribute('controlled', '')
       if (data.alt) viewer.setAttribute('alt', data.alt)
       wrapper.append(viewer)
@@ -411,7 +422,11 @@ class Diagram extends MarkdownRenderChild {
     } catch (error) {
       if (active()) {
         state.hidden = false
-        state.setText(error.message)
+        state.setText(
+          error.code === 'ENOENT'
+            ? 'File not found. Check the project and icon paths in the note.'
+            : error.message,
+        )
         wrapper.createEl('pre', { text: this.content.slice(0, 1400) })
       }
     }
@@ -423,7 +438,7 @@ export default class TopologyPlugin extends Plugin {
     const vault = this.app.vault
     this.root = await realpath(vault.adapter.getBasePath())
     this.blocks = new Set()
-    this.moves = new Map()
+    this.moves = new ProjectMoves(vault)
     const url = URL.createObjectURL(new Blob([workerSource], { type: 'text/javascript' }))
     this.engine = createEmbeddedEngine({ spawn: () => new Worker(url), lite })
     this.register(() => {
@@ -431,7 +446,7 @@ export default class TopologyPlugin extends Plugin {
       URL.revokeObjectURL(url)
       this.blocks.clear()
     })
-    defineIsoDiagram()
+    this.Viewer = defineIsoDiagram()
     defineIsoEditor()
     this.registerMarkdownCodeBlockProcessor('isotopo', (content, el, ctx) => {
       ctx.addChild(new Diagram(this, el, content, ctx))
@@ -459,18 +474,16 @@ export default class TopologyPlugin extends Plugin {
         }
       },
     })
-    const changed = (file, oldPath) => {
-      if (typeof oldPath !== 'string') oldPath = undefined
-      if (oldPath && allowVaultFile(oldPath) && allowVaultFile(file.path)) {
-        for (const [from, to] of this.moves) if (to === oldPath) this.moves.set(from, file.path)
-        this.moves.set(oldPath, file.path)
-      }
-      for (const block of this.blocks) {
-        if (!block.paths.has(oldPath ?? file.path)) continue
-        block.refresh()
-      }
+    for (const event of ['create', 'modify', 'delete', 'rename']) {
+      this.registerEvent(
+        vault.on(event, (file, oldPath) => {
+          this.moves.update(event, file, oldPath)
+          for (const block of this.blocks) {
+            if (block.paths.has(file.path) || (event === 'rename' && block.paths.has(oldPath)))
+              block.refresh()
+          }
+        }),
+      )
     }
-    for (const event of ['create', 'modify', 'delete', 'rename'])
-      this.registerEvent(vault.on(event, changed))
   }
 }

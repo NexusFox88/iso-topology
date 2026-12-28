@@ -25,6 +25,7 @@ assert not json.loads((reader / "manifest.json").read_text())["isDesktopOnly"]
 
 host = """
 ({files, project, preview}) => {
+  window.activeDocument = document
   const entries = {}, events = {}
   window.put = (name, text) => {
     const bytes = new TextEncoder().encode(text)
