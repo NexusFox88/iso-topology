@@ -48,6 +48,7 @@ studio() {
 }
 
 docs() {
+  python3 tools/check_handoffs.py
   python3 tools/check_skill.py
   python3 tools/gallery/build.py --check
   python3 -m unittest discover -s tools/gallery -p 'test_*.py'

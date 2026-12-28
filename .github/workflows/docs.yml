@@ -25,6 +25,7 @@ on:
       - 'tools/gallery/**'
       - 'scripts/check.sh'
       - 'tools/check_doc_entrypoints.py'
+      - 'tools/check_handoffs.py'
       - 'distribution/**'
       - 'README*.md'
       - 'skills/**'
@@ -58,6 +59,7 @@ on:
       - 'tools/gallery/**'
       - 'scripts/check.sh'
       - 'tools/check_doc_entrypoints.py'
+      - 'tools/check_handoffs.py'
       - 'distribution/**'
       - 'README*.md'
       - 'skills/**'
@@ -86,6 +88,8 @@ jobs:
       - uses: actions/setup-go@v5
         with:
           go-version-file: go.mod
+      - name: Rebuild downloadable examples
+        run: python3 tools/check_handoffs.py
       - name: Check generated documentation
         run: |
           python3 tools/check_skill.py

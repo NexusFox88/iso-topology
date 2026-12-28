@@ -1,0 +1,20 @@
+[
+  {
+    "view": "current-iso.svg", "dark": true,
+    "title": "Build 02 needs a maintenance window",
+    "caption": "Its only cable runs to Access A, the switch we plan to shut down. Pause new builds and let running jobs finish before moving C17.",
+    "notes": "The physical path check reports Build 02 as lost when Access A is removed. https://iso-topology.beauty/solutions/office-network"
+  },
+  {
+    "view": "proposed-plan.svg", "dark": true,
+    "title": "Build 02 loses its link while C17 is unplugged",
+    "caption": "The plan shows the target wiring. Move the switch end from A08 to B08. Leave the server end in place. B07 is outside the ticket.",
+    "notes": "Check the label at both ends against current-schedule.csv. Do not power down the old switch yet."
+  },
+  {
+    "view": "proposed-iso.svg", "dark": true,
+    "title": "What still depends on Access A?",
+    "caption": "Build 02 now has a path through Access B. Build 01 and Storage each lose a backup path during the shutdown. Check the new port and run a build before proceeding.",
+    "notes": "The physical inventory does not verify port configuration or application health. If validation fails, restore C17 to A08 and check again before any shutdown."
+  }
+]

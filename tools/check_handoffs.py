@@ -1,0 +1,67 @@
+"""Verify the downloadable handoffs against the renderer and the input files."""
+import io
+import os
+from pathlib import Path
+import subprocess
+import tempfile
+import zipfile
+
+ROOT = Path(__file__).resolve().parents[1]
+ASSETS = ROOT / "docs/assets/handoffs"
+
+
+def extract(name, dest):
+    with zipfile.ZipFile(ASSETS / (name + ".zip")) as bundle:
+        for info in bundle.infolist():
+            assert info.filename == Path(info.filename).name
+            assert info.file_size < 8 << 20
+        bundle.extractall(dest)
+
+
+def check_deck(folder, name, count):
+    assert (folder / "slides.json").read_bytes() == (ROOT / "integrations/export" / (name + ".json")).read_bytes()
+    with zipfile.ZipFile(io.BytesIO((folder / (name + ".pptx")).read_bytes())) as deck:
+        for i in range(1, count + 1):
+            slide = deck.read(f"ppt/slides/slide{i}.xml")
+            assert b"<p:pic>" in slide and slide.count(b"<a:t>") >= 2
+            assert b".svg" in deck.read(f"ppt/notesSlides/notesSlide{i}.xml")
+
+
+def check(temp):
+    def run(*args):
+        subprocess.run([cli, *args], check=True, cwd=temp)
+
+    cli = temp / ("isotopo.exe" if os.name == "nt" else "isotopo")
+    subprocess.run(["go", "build", "-o", cli, "./cmd/isotopo"], cwd=ROOT, check=True)
+    for case, spec in [("rack", "rack-briefing"), ("aws", "aws-briefing"),
+                       ("cache", "cache-change"), ("netbox", "netbox-racks"),
+                       ("pay", "payment-views")]:
+        extract(spec, temp / case)
+    check_deck(temp / "aws", "aws", 2)
+    check_deck(temp / "rack", "rack", 3)
+    for name in ("rack","aws"):
+        for item in ("slides.json", name + ".pptx"):
+            (temp / name / item).unlink()
+    assert (temp / "pay/payments.yaml").read_bytes() == (ROOT / "docs/assets/checkout-views/payments.yaml").read_bytes()
+    (temp / "pay/payments.yaml").unlink()
+    run("network", "render", ROOT / "network/testdata/office.yaml", "rack",
+        "--failure", "device:access_a", "--move", "C17", "access_a:A08", "access_b:B08", "--check")
+    run("network", "render", "netbox/current.network.yaml", "racks")
+    for p in (temp / "racks").iterdir():
+        name = "racks.html" if p.name == "index.html" else p.name
+        assert (temp / "netbox" / name).read_bytes() == p.read_bytes(), name
+    run("bundle", ROOT / "docs/assets/plates/aws-dual-az.isotopo.json", "aws", "--check")
+    pay = ROOT / "docs/assets/checkout-views"
+    run("design", pay / "payments.yaml", "design")
+    run("bundle", "design/project.isotopo.json", "pay", "--views", pay / "views.yaml", "--check")
+    run("verify", "cache/before.isotopo.json", "cache/proposed.isotopo.json", "--expect", "cache/ticket.json")
+    run("drift", "cache/proposed.isotopo.json", "cache/bindings.yaml",
+        "--kubernetes", "cache/cluster.yaml", "--terraform", "cache/values.json")
+    for state in ("before", "proposed"):
+        run("design", "--width", "1600", f"cache/{state}.yaml", state)
+        assert (temp / state / "topology.svg").read_bytes() == (temp / "cache" / (state + ".svg")).read_bytes()
+
+
+if __name__ == "__main__":
+    with tempfile.TemporaryDirectory() as work:
+        check(Path(work))

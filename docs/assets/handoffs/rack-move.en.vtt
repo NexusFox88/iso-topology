@@ -1,0 +1,29 @@
+WEBVTT
+
+00:00:00.160 --> 00:00:03.440
+If Access A goes down now,
+Build 02 loses its only path.
+
+00:00:03.520 --> 00:00:06.320
+The wiring plan identifies both ends
+of C17. Leave eth0 connected.
+
+00:00:06.400 --> 00:00:09.160
+Access A is in rack A at U37.
+Build 02 occupies U25–26 in rack B.
+
+00:00:09.240 --> 00:00:12.280
+Move the switch end to Access B
+before shutting down Access A.
+
+00:00:12.360 --> 00:00:14.960
+While C17 is out,
+Build 02 has no physical path.
+
+00:00:15.040 --> 00:00:19.120
+Now C02 and C17 reach Build 02.
+Build 01 and Storage lose redundancy.
+
+00:00:19.240 --> 00:00:22.440
+Check B08 on the final row,
+then test connectivity on site.

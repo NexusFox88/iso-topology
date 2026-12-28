@@ -1,0 +1,14 @@
+[
+  {
+    "view": "iso.svg",
+    "title": "Both zones depend on one database writer",
+    "caption": "A customer can reach either web tier. In this deployment, even an order placed through Zone B has to reach the primary database in Zone A.",
+    "notes": "Compare the two application tiers. The standby receives a replica of the data. A second web tier alone cannot guarantee uninterrupted writes. https://iso-topology.beauty/solutions/aws-multi-az"
+  },
+  {
+    "view": "top.svg",
+    "title": "Where a write from Zone B goes",
+    "caption": "Follow Web B through API B to the primary. The dashed purple line carries replication. During a failover, check when the application can write again.",
+    "notes": "This example models a Multi-AZ DB instance with one standby. The topology does not predict recovery time. https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZSingleStandby.html"
+  }
+]

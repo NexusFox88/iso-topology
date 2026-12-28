@@ -74,3 +74,20 @@ node integrations/export/scene.mjs docs/assets/office-network/office-network.iso
 Import `office.gltf` in a glTF 2.0 viewer. Select the **Isometric** camera and match the viewport in `extras.viewport` (2629 × 1508 for this drawing). Device names are stable IDs. Each device's label and base elevation are in its extras. One diagram unit maps to 1 cm in this illustrative scene. The vertical axis in glTF is Y. The office example has nine boxes and nine line strips.
 
 The prototype handles one flat office composite of rectangular parts. It uses box dimensions and top colors, with no text meshes or rack detailing. Cable paths are centerlines, so some importers show them only in wireframe. Check `extras.warnings` before using the scene. Use the original project for edits. There is no import of scene changes back into the project.
+
+## Make a two-slide briefing from a bundle
+
+Install `resvg` on PATH and `python-pptx==1.0.2` in your Python environment.
+Run these commands from the repository root using trusted local drawings.
+
+```sh
+isotopo bundle docs/assets/plates/aws-dual-az.isotopo.json aws
+python3 integrations/export/briefing.py aws integrations/export/aws.json aws.pptx
+isotopo network render network/testdata/office.yaml racks --failure device:access_a --move C17 access_a:A08 access_b:B08
+python3 integrations/export/briefing.py racks integrations/export/rack.json change.pptx
+```
+
+Edit the titles, captions and notes directly in PowerPoint. The images are
+static. To change a connection, edit the source project, rebuild into a new
+directory and choose a new output filename. Update the text in the JSON
+recipe if your conclusions change. The exporter never overwrites a deck.
