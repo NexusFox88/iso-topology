@@ -6,6 +6,12 @@ Use **Edit shared project** to change the label, then **Preview change** and **S
 
 If you close the editor with unsaved changes, **Keep editing** returns to your draft. **Discard changes** closes it without writing. In **Change record**, use **Play recording** to watch the original cable move and **Back to diagram** to inspect the current project.
 
+## Keep a draft when someone else saves first
+
+Suppose you rename Build 02 to Build 03 while a teammate moves cable C17 to B08 in VS Code. When you save, choose **Keep editing** to stay in your draft or **Save a copy** to keep both versions. The copy sits beside the shared project, for example `office-draft.isotopo.json`. If that name is taken, look for `office-draft-2.isotopo.json`. The confirmation shows the exact path.
+
+Your notes still open the shared project. Reopen **Edit shared project**, check C17 ends at B08, then reapply just the rename and save. The draft still has the old wiring. Replacing the whole project with it would undo your teammate’s change.
+
 ## Add a diagram to a note
 
 Use a top-level fenced block. Reference a file relative to the note, inside the vault.

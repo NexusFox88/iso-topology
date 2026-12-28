@@ -7,6 +7,7 @@ import { defineIsoEditor } from '../sdk/editor.js'
 import { defineIsoDiagram } from '../sdk/viewer.js'
 import { locateFence, updateFence, allowVaultFile, editedProject, retarget } from './blocks.mjs'
 import { savePhoneViews } from './prepare.mjs'
+import { DraftCopyError, saveDraftCopy } from './draft-copy.mjs'
 import workerSource from 'embedded:worker'
 import lite from 'embedded:lite'
 
@@ -115,6 +116,56 @@ class Draft extends EditModal {
   }
 }
 
+class RecoveryPrompt extends Modal {
+  constructor(parent, source) {
+    super(parent.app)
+    this.parent = parent
+    this.source = source
+  }
+  onOpen() {
+    const { parent, contentEl } = this
+    this.setTitle('Keep both versions?')
+    const message = contentEl.createEl('p', {
+      text: 'The shared project could not be updated. Save your draft beside it as a separate editable file. Your notes will still point to the shared project.',
+    })
+    const path = contentEl.createEl('code', { text: parent.path, cls: 'isotopo-draft-path' })
+    const buttons = contentEl.createDiv({ cls: 'modal-button-container' })
+    const keep = action(buttons, 'Keep editing', () => this.close())
+    const save = action(buttons, 'Save a copy', async () => {
+      if (this.writing || this.saved) return
+      this.writing = keep.disabled = save.disabled = true
+      try {
+        const file = await saveDraftCopy(parent.plugin.root, parent.path, this.source)
+        this.saved = true
+        this.setTitle('Draft saved')
+        message.setText('Open this copy to compare your edits with the shared project.')
+        path.setText(file)
+        buttons.empty()
+        action(buttons, 'Return to note', () => this.close()).focus()
+      } catch (error) {
+        const reason = error instanceof DraftCopyError
+          ? error.message
+          : 'Could not save a copy. Check folder permissions and available space.'
+        message.setText(reason + ' Your draft is still open.')
+        keep.disabled = save.disabled = false
+        keep.focus()
+      } finally {
+        this.writing = false
+      }
+    })
+    save.addClass('mod-cta')
+    keep.focus()
+  }
+  close() {
+    if (!this.writing) super.close()
+  }
+  onClose() {
+    this.parent.prompt = null
+    if (this.saved && this.parent.editor.snapshot()?.document.source === this.source)
+      this.parent.discard()
+  }
+}
+
 class ProjectDraft extends EditModal {
   constructor(plugin, file, source, projection) {
     super(plugin.app)
@@ -124,10 +175,25 @@ class ProjectDraft extends EditModal {
     this.source = source
     this.projection = projection
   }
+  async saveShared(change) {
+    const { plugin, file, path } = this
+    const { vault, workspace } = plugin.app
+    if (
+      file.path !== path ||
+      vault.getFileByPath(path) !== file ||
+      (await realpath(resolve(plugin.root, path))) !== resolve(plugin.root, path)
+    )
+      throw Error('The project moved. Reopen it to continue.')
+    if (workspace.getLeavesOfType('markdown').some((l) => l.view.file === file))
+      throw Error('The project is open in another editor.')
+    await vault.process(file, (actual) => {
+      if (file.path !== path) throw Error('The project moved. Reopen it to continue.')
+      return editedProject(actual, change.expectedSource, change.source)
+    })
+  }
   async onOpen() {
     const plugin = this.plugin
     const editor = this.createEditor()
-    const vault = plugin.app.vault
     let version = 1
     await editor.load({
       document: plugin.engine.open(this.source),
@@ -136,21 +202,17 @@ class ProjectDraft extends EditModal {
       engine: plugin.engine,
       projection: this.projection,
       commit: async (change) => {
-        const path = this.path
-        if (
-          this.file.path !== path ||
-          String(version) !== change.expectedVersion ||
-          vault.getFileByPath(path) !== this.file ||
-          (await realpath(resolve(plugin.root, path))) !== resolve(plugin.root, path)
-        )
-          return null
-        if (plugin.app.workspace.getLeavesOfType('markdown').some((l) => l.view.file === this.file))
-          return null
-        await vault.process(this.file, (actual) => {
-          if (this.file.path !== path) throw Error('The project moved. Reopen it to continue.')
-          return editedProject(actual, change.expectedSource, change.source)
-        })
-        return String(++version)
+        try {
+          if (String(version) !== change.expectedVersion) throw Error('The project changed.')
+          await this.saveShared(change)
+          return String(++version)
+        } catch (error) {
+          if (editor.isConnected && !this.prompt) {
+            this.prompt = new RecoveryPrompt(this, change.source)
+            this.prompt.open()
+          }
+          throw error
+        }
       },
     })
   }

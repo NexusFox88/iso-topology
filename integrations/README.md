@@ -82,7 +82,7 @@ Start in a separate working folder. Save the project and its linked assets befor
 | Host | What to check before saving | How to back out |
 | --- | --- | --- |
 | VS Code desktop | Compare the unsaved buffer with HEAD. Check Auto Save first. | Undo in the text editor. Disable the extension to open project JSON as text. |
-| Obsidian desktop | A reference points to the shared file. An inline block belongs to the note. | Save a conflicting draft separately and reopen. Disable the plugin to see the source. |
+| Obsidian desktop | A reference points to the shared file. An inline block belongs to the note. | [Save a copy](obsidian/README.md#keep-a-draft-when-someone-else-saves-first) and reopen the shared project. Disable the plugin to see the source. |
 | Agent via MCP | Review `candidate.isotopo.json` against the original and the protected ticket. | Leave the original untouched and set the proposal aside. |
 | Pull request and docs | Build both projections from the accepted file. Check the endpoint list and layout changes. | Restore the saved project and rebuild both views. |
 
