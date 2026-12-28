@@ -15,7 +15,7 @@ mode: "wide"
   <track kind="captions" src="https://nexusfox88.github.io/iso-topology/files/63c4b47cfe79b99c01d225a74c51eea5d7cbc0bda4f252249b781884076c6af0/c17-zh.vtt" srcLang="zh" label="简体中文" />
 </video>
 
-[下载完整练习包](https://nexusfox88.github.io/iso-topology/files/1f2bbc9ea7dda5ba0e81aebb45a63b24794092c28365143e5fe2c0a5cec934ce/office-network.zip) · [改动前的工程](/assets/office-network/before.isotopo.json) · [查看换线补丁](https://github.com/NexusFox88/iso-topology/blob/main/docs/assets/office-network/c17.diff)
+[下载 CLI 练习包](https://nexusfox88.github.io/iso-topology/files/1f2bbc9ea7dda5ba0e81aebb45a63b24794092c28365143e5fe2c0a5cec934ce/office-network.zip) · [改动前的工程](/assets/office-network/before.isotopo.json) · [查看换线补丁](https://github.com/NexusFox88/iso-topology/blob/main/docs/assets/office-network/c17.diff)
 
 ## 先看改完的接线
 
@@ -34,9 +34,34 @@ mode: "wide"
 
 两张图都来自 `office-network.isotopo.json`。图中每个机柜代表一套接入网络的系统，箭头标出读图方向，以太网链路可双向通信。
 
+## 60 秒，能找出接错的端口吗？
+
+[下载免安装练习](https://github.com/NexusFox88/iso-topology-diagrams-example/releases/download/office-c17-preview.1/Trace-C17.zip)，完整解压后打开 `zh.html`。从换线前的机架图开始，沿橙色网线找到两端，再打开接线图核对端口号。
+
+工单指定的是 **B08**。两份方案都接到了 Access B。分别打开报告，勾选 **Focus on cable endpoints** 放大两端。你会批准哪一份？
+
+[看 26 秒实录](https://github.com/NexusFox88/iso-topology-diagrams-example/releases/download/office-c17-preview.1/C17.mp4) · [中文字幕](https://github.com/NexusFox88/iso-topology-diagrams-example/releases/download/office-c17-preview.1/C17.zh.vtt) · [查看实际 PR](https://github.com/NexusFox88/iso-topology-diagrams-example/pull/3)
+
+## 在 VS Code 和 Obsidian 里共用一份工程
+
+按平台下载桌面预览包，选择 [Mac（Apple 芯片）](https://github.com/NexusFox88/iso-topology-diagrams-example/releases/download/office-c17-preview.1/office-workflow-darwin-arm64.zip)、[Windows x64](https://github.com/NexusFox88/iso-topology-diagrams-example/releases/download/office-c17-preview.1/office-workflow-windows-amd64.zip) 或 [Linux x64](https://github.com/NexusFox88/iso-topology-diagrams-example/releases/download/office-c17-preview.1/office-workflow-linux-amd64.zip)。核对 [SHA-256 校验值](https://github.com/NexusFox88/iso-topology-diagrams-example/releases/download/office-c17-preview.1/SHA256SUMS) 后解压。需要 Node.js 22 或更新版本，以及 Git 2.28 或更新版本。Mac 版需要 arm64 Node，预览程序未经 Apple 公证。
+
+预览包里有 VS Code 扩展 0.1.1、Obsidian 桌面插件 0.1.3 和本地 MCP 服务。打开 `Office C17/START.html`。在 **Office C17** 目录里运行 `node office.mjs start`，打开 **Current.html** 看换线前的 A08。
+
+- **VS Code**　用 **Extensions: Install from VSIX…** 安装包内的 VSIX。打开 **Office C17** 文件夹，在资源管理器里右键点击 `Office/Network/office.isotopo.json`，选择 **Open as Diagram**。
+- **Obsidian 桌面版**　把 **Office** 作为笔记库打开。确认信任后，在第三方插件里启用 iso-topology。从 **Cable schedule** 跳到 **Rack view**，这两篇笔记读取的就是 VS Code 里的那份工程。
+
+**手动换线。** 在 VS Code 里选中 **C17 · A08**。在 **From** 里选 **Access B · Right port**，在 **To** 里选 **Build 02 · Left port**，把 **Label** 改为 **C17 · B08**。点 **Apply edit** 并保存，回到 Obsidian 的 **Rack view** 核对。要恢复 A08，在 VS Code 里撤销并再次保存。
+
+**用包内的 MCP 服务换线。** 另解压一份，在新目录运行 `node office.mjs start`，再运行 `node office.mjs propose`。打开 `Office/Network/proposal/review.html` 查看候选稿，再运行 `node office.mjs review`，核对其余八条线路都没动。
+
+关闭编辑器，运行 `node office.mjs accept`。重新打开 **Current.html**，确认接线已移到 B08。运行 `node office.mjs rollback` 即可在新的本地提交里恢复 A08。
+
+[分步操作与版本说明](https://github.com/NexusFox88/iso-topology-diagrams-example/blob/main/office-wiring/try.zh-CN.md) · [单独下载插件与 SDK](https://github.com/NexusFox88/iso-topology-diagrams-example/releases/tag/office-c17-preview.1)
+
 ## 把工单交给 Agent
 
-解压练习包，让编程 Agent 打开这个目录。把初始工程和检查脚本保留在 Git 基线分支里，交给 Agent 下面这段任务。
+要把工单交给自己的编程 Agent，请单独下载 [CLI 练习包](https://nexusfox88.github.io/iso-topology/files/1f2bbc9ea7dda5ba0e81aebb45a63b24794092c28365143e5fe2c0a5cec934ce/office-network.zip)。解压后先提交原始工程、`ticket.json` 和 `replay.py`，再把下面这段任务交给 Agent。
 
 ```text
 如果还没安装，用 npm install -g @nexusfox88/iso-topology@0.29.1 安装 CLI 和 MCP 服务。

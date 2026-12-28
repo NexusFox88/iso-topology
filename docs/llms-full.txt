@@ -15093,7 +15093,7 @@ Build 02 has one network cable. Maintenance needs Access A switched off tonight.
   <track kind="captions" src="https://nexusfox88.github.io/iso-topology/files/63c4b47cfe79b99c01d225a74c51eea5d7cbc0bda4f252249b781884076c6af0/c17-zh.vtt" srcLang="zh" label="简体中文" />
 </video>
 
-[Download the lab ZIP](https://nexusfox88.github.io/iso-topology/files/1f2bbc9ea7dda5ba0e81aebb45a63b24794092c28365143e5fe2c0a5cec934ce/office-network.zip) · [Starting project](/assets/office-network/before.isotopo.json) · [Inspect the patch](https://github.com/NexusFox88/iso-topology/blob/main/docs/assets/office-network/c17.diff)
+[Download the CLI lab](https://nexusfox88.github.io/iso-topology/files/1f2bbc9ea7dda5ba0e81aebb45a63b24794092c28365143e5fe2c0a5cec934ce/office-network.zip) · [Starting project](/assets/office-network/before.isotopo.json) · [Inspect the patch](https://github.com/NexusFox88/iso-topology/blob/main/docs/assets/office-network/c17.diff)
 
 ## Read the proposed wiring
 
@@ -15112,9 +15112,34 @@ On the plan, start at **Build 02** and follow C17 to **Access B**. Switch to the
 
 Both projections read `office-network.isotopo.json`. The rack blocks each represent one attached system. Arrows give a reading direction for bidirectional Ethernet links.
 
+## Can you spot a wrong jack in 60 seconds?
+
+[Download the offline exercise](https://github.com/NexusFox88/iso-topology-diagrams-example/releases/download/office-c17-preview.1/Trace-C17.zip). Extract the whole folder and open `index.html`. Start with the original rack view. Find both ends of the orange cable, then open the plan to check the jack number.
+
+The ticket says **B08**. Both proposals reach Access B. In each report, select **Focus on cable endpoints**. Which one would you approve?
+
+[Watch the 26-second review](https://github.com/NexusFox88/iso-topology-diagrams-example/releases/download/office-c17-preview.1/C17.mp4) · [English captions](https://github.com/NexusFox88/iso-topology-diagrams-example/releases/download/office-c17-preview.1/C17.en.vtt) · [See the actual pull request](https://github.com/NexusFox88/iso-topology-diagrams-example/pull/3)
+
+## Edit one project in VS Code and Obsidian
+
+Choose a desktop preview for [Mac (Apple silicon)](https://github.com/NexusFox88/iso-topology-diagrams-example/releases/download/office-c17-preview.1/office-workflow-darwin-arm64.zip), [Windows x64](https://github.com/NexusFox88/iso-topology-diagrams-example/releases/download/office-c17-preview.1/office-workflow-windows-amd64.zip) or [Linux x64](https://github.com/NexusFox88/iso-topology-diagrams-example/releases/download/office-c17-preview.1/office-workflow-linux-amd64.zip). Check the [SHA-256 digest](https://github.com/NexusFox88/iso-topology-diagrams-example/releases/download/office-c17-preview.1/SHA256SUMS), then extract the ZIP. You need Node.js 22+ and Git 2.28+. The Mac build requires arm64 Node and is not notarized.
+
+The ZIP includes the VS Code extension (0.1.1), Obsidian Desktop plugin (0.1.3) and a local MCP server. Open `Office C17/START.html`. In a terminal inside **Office C17**, run `node office.mjs start`. Open **Current.html** to see A08.
+
+- **VS Code** — Install the included VSIX with **Extensions: Install from VSIX…**. Open the **Office C17** folder. In Explorer, right-click `Office/Network/office.isotopo.json` and choose **Open as Diagram**.
+- **Obsidian Desktop** — Open **Office** as a vault. If you trust the plugin, enable it under **Community plugins**. Follow **Cable schedule** to **Rack view**. Both notes read the file you opened in VS Code.
+
+**Edit by hand.** In VS Code, select **C17 · A08**. Set **From** to **Access B · Right port**, **To** to **Build 02 · Left port** and **Label** to **C17 · B08**. Choose **Apply edit**, save, then check **Rack view** in Obsidian. Undo the edit in VS Code and save again to restore A08.
+
+**Try the bundled MCP server instead.** Start with a fresh extraction, run `node office.mjs start`, then run `node office.mjs propose`. Open the proposal in `Office/Network/proposal/review.html`. Run `node office.mjs review` and check that eight routes stayed put.
+
+Close the editors before running `node office.mjs accept`. Reopen **Current.html** to see B08. Run `node office.mjs rollback` to restore A08 in a new local commit.
+
+[Step-by-step exercise and versions](https://github.com/NexusFox88/iso-topology-diagrams-example/blob/main/office-wiring/try.md) · [Standalone plugins and SDK](https://github.com/NexusFox88/iso-topology-diagrams-example/releases/tag/office-c17-preview.1)
+
 ## Give the agent a change ticket
 
-Unzip the lab and open that folder in your coding agent. Keep the original project and the checker in the base branch. Here is the complete edit.
+For your own coding agent, open the separate [CLI lab](https://nexusfox88.github.io/iso-topology/files/1f2bbc9ea7dda5ba0e81aebb45a63b24794092c28365143e5fe2c0a5cec934ce/office-network.zip). It contains `before.isotopo.json`, `ticket.json` and `replay.py`. Commit the originals before asking the agent to make this change.
 
 ```text
 If needed, install the CLI and MCP server with npm install -g @nexusfox88/iso-topology@0.29.1.
@@ -19215,7 +19240,7 @@ Source: https://iso-topology.beauty/zh/solutions/office-network
   <track kind="captions" src="https://nexusfox88.github.io/iso-topology/files/63c4b47cfe79b99c01d225a74c51eea5d7cbc0bda4f252249b781884076c6af0/c17-zh.vtt" srcLang="zh" label="简体中文" />
 </video>
 
-[下载完整练习包](https://nexusfox88.github.io/iso-topology/files/1f2bbc9ea7dda5ba0e81aebb45a63b24794092c28365143e5fe2c0a5cec934ce/office-network.zip) · [改动前的工程](/assets/office-network/before.isotopo.json) · [查看换线补丁](https://github.com/NexusFox88/iso-topology/blob/main/docs/assets/office-network/c17.diff)
+[下载 CLI 练习包](https://nexusfox88.github.io/iso-topology/files/1f2bbc9ea7dda5ba0e81aebb45a63b24794092c28365143e5fe2c0a5cec934ce/office-network.zip) · [改动前的工程](/assets/office-network/before.isotopo.json) · [查看换线补丁](https://github.com/NexusFox88/iso-topology/blob/main/docs/assets/office-network/c17.diff)
 
 ## 先看改完的接线
 
@@ -19234,9 +19259,34 @@ Source: https://iso-topology.beauty/zh/solutions/office-network
 
 两张图都来自 `office-network.isotopo.json`。图中每个机柜代表一套接入网络的系统，箭头标出读图方向，以太网链路可双向通信。
 
+## 60 秒，能找出接错的端口吗？
+
+[下载免安装练习](https://github.com/NexusFox88/iso-topology-diagrams-example/releases/download/office-c17-preview.1/Trace-C17.zip)，完整解压后打开 `zh.html`。从换线前的机架图开始，沿橙色网线找到两端，再打开接线图核对端口号。
+
+工单指定的是 **B08**。两份方案都接到了 Access B。分别打开报告，勾选 **Focus on cable endpoints** 放大两端。你会批准哪一份？
+
+[看 26 秒实录](https://github.com/NexusFox88/iso-topology-diagrams-example/releases/download/office-c17-preview.1/C17.mp4) · [中文字幕](https://github.com/NexusFox88/iso-topology-diagrams-example/releases/download/office-c17-preview.1/C17.zh.vtt) · [查看实际 PR](https://github.com/NexusFox88/iso-topology-diagrams-example/pull/3)
+
+## 在 VS Code 和 Obsidian 里共用一份工程
+
+按平台下载桌面预览包，选择 [Mac（Apple 芯片）](https://github.com/NexusFox88/iso-topology-diagrams-example/releases/download/office-c17-preview.1/office-workflow-darwin-arm64.zip)、[Windows x64](https://github.com/NexusFox88/iso-topology-diagrams-example/releases/download/office-c17-preview.1/office-workflow-windows-amd64.zip) 或 [Linux x64](https://github.com/NexusFox88/iso-topology-diagrams-example/releases/download/office-c17-preview.1/office-workflow-linux-amd64.zip)。核对 [SHA-256 校验值](https://github.com/NexusFox88/iso-topology-diagrams-example/releases/download/office-c17-preview.1/SHA256SUMS) 后解压。需要 Node.js 22 或更新版本，以及 Git 2.28 或更新版本。Mac 版需要 arm64 Node，预览程序未经 Apple 公证。
+
+预览包里有 VS Code 扩展 0.1.1、Obsidian 桌面插件 0.1.3 和本地 MCP 服务。打开 `Office C17/START.html`。在 **Office C17** 目录里运行 `node office.mjs start`，打开 **Current.html** 看换线前的 A08。
+
+- **VS Code**　用 **Extensions: Install from VSIX…** 安装包内的 VSIX。打开 **Office C17** 文件夹，在资源管理器里右键点击 `Office/Network/office.isotopo.json`，选择 **Open as Diagram**。
+- **Obsidian 桌面版**　把 **Office** 作为笔记库打开。确认信任后，在第三方插件里启用 iso-topology。从 **Cable schedule** 跳到 **Rack view**，这两篇笔记读取的就是 VS Code 里的那份工程。
+
+**手动换线。** 在 VS Code 里选中 **C17 · A08**。在 **From** 里选 **Access B · Right port**，在 **To** 里选 **Build 02 · Left port**，把 **Label** 改为 **C17 · B08**。点 **Apply edit** 并保存，回到 Obsidian 的 **Rack view** 核对。要恢复 A08，在 VS Code 里撤销并再次保存。
+
+**用包内的 MCP 服务换线。** 另解压一份，在新目录运行 `node office.mjs start`，再运行 `node office.mjs propose`。打开 `Office/Network/proposal/review.html` 查看候选稿，再运行 `node office.mjs review`，核对其余八条线路都没动。
+
+关闭编辑器，运行 `node office.mjs accept`。重新打开 **Current.html**，确认接线已移到 B08。运行 `node office.mjs rollback` 即可在新的本地提交里恢复 A08。
+
+[分步操作与版本说明](https://github.com/NexusFox88/iso-topology-diagrams-example/blob/main/office-wiring/try.zh-CN.md) · [单独下载插件与 SDK](https://github.com/NexusFox88/iso-topology-diagrams-example/releases/tag/office-c17-preview.1)
+
 ## 把工单交给 Agent
 
-解压练习包，让编程 Agent 打开这个目录。把初始工程和检查脚本保留在 Git 基线分支里，交给 Agent 下面这段任务。
+要把工单交给自己的编程 Agent，请单独下载 [CLI 练习包](https://nexusfox88.github.io/iso-topology/files/1f2bbc9ea7dda5ba0e81aebb45a63b24794092c28365143e5fe2c0a5cec934ce/office-network.zip)。解压后先提交原始工程、`ticket.json` 和 `replay.py`，再把下面这段任务交给 Agent。
 
 ```text
 如果还没安装，用 npm install -g @nexusfox88/iso-topology@0.29.1 安装 CLI 和 MCP 服务。

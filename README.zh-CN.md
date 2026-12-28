@@ -23,9 +23,9 @@
 |:---:|:---:|
 | [![橙线从 Access B 接到 Build 02，Access A 仍连接 Rack A。](docs/assets/office-network/office-network-flat.png)](docs/assets/office-network/office-network-flat.svg) | [![Build 02 位于两台机柜中间，唯一的网线通向左侧绿色交换机。](docs/assets/office-network/office-network.png)](docs/assets/office-network/office-network.svg) |
 
-**换一根网线。** Access A 要停机，让 Agent 把构建机 Build 02 改接到 Access B。接错设备的版本也有九条线，合并前得看端点。
+**接对了交换机，端口呢？** 两份提案都把 Build 02 接到了 Access B，只有一份接在工单指定的 B08。[下载两份提案](https://github.com/NexusFox88/iso-topology-diagrams-example/releases/download/office-c17-preview.1/Trace-C17.zip)，解压后打开 `zh.html`，或[用 VS Code 和 Obsidian 试着改一次](https://github.com/NexusFox88/iso-topology-diagrams-example/blob/main/office-wiring/try.zh-CN.md)。
 
-[审查这次换线](https://iso-topology.beauty/zh/solutions/office-network) · [可编辑工程](docs/assets/office-network/office-network.isotopo.json) · [换线回放](https://iso-topology.beauty/assets/office-network/c17.mp4) · [下载练习包](https://nexusfox88.github.io/iso-topology/files/1f2bbc9ea7dda5ba0e81aebb45a63b24794092c28365143e5fe2c0a5cec934ce/office-network.zip)
+[审查这次换线](https://iso-topology.beauty/zh/solutions/office-network) · [可编辑工程](docs/assets/office-network/office-network.isotopo.json) · [换线回放](https://iso-topology.beauty/assets/office-network/c17.mp4) · [CLI 练习包](https://nexusfox88.github.io/iso-topology/files/1f2bbc9ea7dda5ba0e81aebb45a63b24794092c28365143e5fe2c0a5cec934ce/office-network.zip)
 
 [检查叶脊网络故障](https://iso-topology.beauty/zh/solutions/data-center-network) · [可编辑工程](docs/assets/solutions/fabric.isotopo.json) · [在 GitHub Actions 里复现两次改动](https://github.com/NexusFox88/iso-topology-diagrams-example/tree/main/network-review)
 
