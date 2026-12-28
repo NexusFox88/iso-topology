@@ -161,7 +161,7 @@ func dispatchContext(ctx context.Context, req *rpcRequest) (any, *rpcError) {
 			"content": []map[string]any{{"type": "text", "text": text}},
 			"isError": isErr,
 		}
-		if (p.Name == "iso_review" || p.Name == "iso_motion") && !isErr {
+		if (p.Name == "iso_network" || p.Name == "iso_review" || p.Name == "iso_motion") && !isErr {
 			result["structuredContent"] = json.RawMessage(text)
 		}
 		return result, nil
@@ -218,6 +218,7 @@ func toolList() []map[string]any {
 		appearanceTool(),
 		designTool(dslProps),
 		reviewTool(),
+		networkTool(),
 		motionTool(),
 		{
 			"name":        "iso_capabilities",
@@ -303,6 +304,8 @@ func callToolContext(ctx context.Context, name string, args json.RawMessage) (te
 		return callAppearance(args)
 	case "iso_motion":
 		return callMotion(ctx, args)
+	case "iso_network":
+		return callNetwork(args)
 	case "iso_review":
 		return callReview(ctx, args)
 	case "iso_design":

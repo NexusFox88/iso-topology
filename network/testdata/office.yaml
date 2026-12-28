@@ -1,0 +1,45 @@
+version: 1
+root: gateway
+racks:
+  - {id: A, name: Core, units: 42}
+  - {id: B, name: Compute, units: 42}
+
+devices:
+  - {id: gateway, name: Gateway, kind: router, rack: A, u: 41, height: 2, ports: [lan1, lan2]}
+  - {id: access_a, name: Access A, kind: switch, rack: A, u: 37, height: 1, ports: [uplink, A01, A02, A03, A08], domain: feed_a}
+  - {id: access_b, name: Access B, kind: switch, rack: B, u: 37, height: 1, ports: [uplink, B01, B02, B03, B07, B08], domain: feed_b}
+  - id: patch_a
+    name: Patch A
+    kind: panel
+    rack: A
+    u: 33
+    height: 1
+    ports: [F01, R01, F02, R02]
+    pairs: [[F01, R01], [F02, R02]]
+  - id: patch_b
+    name: Patch B
+    kind: panel
+    rack: B
+    u: 33
+    height: 1
+    ports: [F01, R01, F02, R02]
+    pairs: [[F01, R01], [F02, R02]]
+  - {id: build01, name: Build 01, kind: server, rack: A, u: 25, height: 2, ports: [eth0, eth1]}
+  - {id: build02, name: Build 02, kind: server, rack: B, u: 25, height: 2, ports: [eth0]}
+  - {id: nas, name: Storage, kind: storage, rack: A, u: 9, height: 4, ports: [eth0, eth1]}
+  - {id: backup, name: Backup, kind: storage, rack: B, u: 9, height: 4, ports: [eth0]}
+
+cables:
+  - {id: C01, a: gateway:lan1, b: access_a:uplink, medium: DAC}
+  - {id: C02, a: gateway:lan2, b: access_b:uplink, medium: OS2}
+  - {id: C03, a: access_a:A01, b: patch_a:F01, medium: Cat6A}
+  - {id: C04, a: access_b:B01, b: patch_b:F01, medium: Cat6A}
+  - {id: C05, a: patch_a:R01, b: build01:eth0, medium: Cat6A}
+  - {id: C06, a: patch_b:R01, b: build01:eth1, medium: Cat6A}
+  - {id: C07, a: access_a:A02, b: patch_a:F02, medium: Cat6A}
+  - {id: C08, a: access_b:B02, b: patch_b:F02, medium: Cat6A}
+  - {id: C09, a: patch_a:R02, b: nas:eth0, medium: Cat6A}
+  - {id: C10, a: patch_b:R02, b: nas:eth1, medium: Cat6A}
+  - {id: C11, a: access_b:B03, b: backup:eth0, medium: Cat6A}
+  # Build 02 has only one interface. Expect a break while moving the cable.
+  - {id: C17, a: access_a:A08, b: build02:eth0, medium: Cat6A}
