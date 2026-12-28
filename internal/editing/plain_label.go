@@ -8,7 +8,7 @@ import (
 
 // PreservePlainLabel keeps a block-style, unquoted caption in a text-host
 // patch. Only touch a single existing scalar in place. Flow collections,
-// typed values, comments and YAML punctuation keep the encoder's output.
+// typed values and YAML punctuation keep the encoder's output.
 func PreservePlainLabel(original string, edited []byte, op EditOp) []byte {
 	if op.Kind != "set-field" || !plainCaption.MatchString(op.Fields["label"]) {
 		return edited
@@ -22,15 +22,23 @@ func PreservePlainLabel(original string, edited []byte, op EditOp) []byte {
 		return edited
 	}
 	at := -1
+	quoted := strconv.Quote(label)
 	for i, line := range next {
 		if old[i] == line {
 			continue
 		}
-		if strings.TrimSpace(line) != "label: "+strconv.Quote(label) {
+		prefix, suffix, found := strings.Cut(line, quoted)
+		if !found || strings.TrimSpace(prefix) != "label:" {
 			continue
 		}
-		prefix := line[:len(line)-len(strings.TrimLeft(line, " "))] + "label: "
-		if at >= 0 || !strings.HasPrefix(old[i], prefix) || !plainCaption.MatchString(strings.TrimSuffix(old[i][len(prefix):], "\r")) {
+		if tail := strings.TrimSpace(suffix); tail != "" && !strings.HasPrefix(tail, "#") {
+			continue
+		}
+		// Only strip quotes if both the indentation and any comment are
+		// identical and the previous caption was also plain.
+		previous, ok := strings.CutPrefix(old[i], prefix)
+		previous, sameTail := strings.CutSuffix(previous, suffix)
+		if at >= 0 || !ok || !sameTail || !plainCaption.MatchString(previous) {
 			return edited
 		}
 		at = i
@@ -38,7 +46,7 @@ func PreservePlainLabel(original string, edited []byte, op EditOp) []byte {
 	if at < 0 {
 		return edited
 	}
-	next[at] = strings.Replace(next[at], strconv.Quote(label), label, 1)
+	next[at] = strings.Replace(next[at], quoted, label, 1)
 	return []byte(strings.Join(next, "\n"))
 }
 

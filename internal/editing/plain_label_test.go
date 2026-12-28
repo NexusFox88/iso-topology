@@ -19,3 +19,19 @@ func TestPlainLabelPatch(t *testing.T) {
 		}
 	}
 }
+
+func TestPlainLabelWithInlineNote(t *testing.T) {
+	op := EditOp{Kind: "set-field", Fields: map[string]string{"label": "C17 · B08"}}
+	prefix := "    label:  "
+	suffix := " \t# 工单 {C17}\r\n"
+	old := prefix + "C17 · A08" + suffix
+	edited := []byte(prefix + `"C17 · B08"` + suffix)
+	if got := string(PreservePlainLabel(old, edited, op)); got != prefix+"C17 · B08"+suffix {
+		t.Fatal(got)
+	}
+	for _, src := range []string{prefix + `"C17 · A08"` + suffix, prefix + "C17 · A08 # different\r\n"} {
+		if got := string(PreservePlainLabel(src, edited, op)); got != string(edited) {
+			t.Fatal(got)
+		}
+	}
+}

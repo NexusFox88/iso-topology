@@ -283,15 +283,17 @@ def run(browser, url, engine):
     capture("dark")
     assert page.evaluate("document.documentElement.scrollWidth") <= 340
     page.set_viewport_size({"width": 1360, "height": 850})
-    source = "# 工程 · preserve\n" + three
+    source = ("# 工程 · preserve\n" + three.replace(
+        "label: API", "label: API   # 入口 · keep {team}"
+    )).replace("\n", "\r\n")
     page.evaluate("s=>load(s,'yaml')", source)
     state("Saved")
     field("item").select_option("node:api")
     field("label").fill("Gateway")
     button("Preview change").click()
     state("Unsaved draft")
-    assert page.evaluate("editor.snapshot().document.source").startswith(
-        "# 工程 · preserve"
+    assert page.evaluate("editor.snapshot().document.source") == source.replace(
+        "label: API", "label: Gateway"
     )
     button("Discard").click()
     state("Saved")
@@ -321,6 +323,7 @@ def run(browser, url, engine):
     # Editing one node cannot rewrite embedded logos or opaque host fields.
     logo = (repo / "docs/assets/articles/queue-edit/logo.isotopo.json").read_text()
     logo = logo.replace("{", '{"host_data":{"stamp":90071992547409931234},', 1)
+    logo = logo.replace("label: API", "label: API # 保留标志", 1)
     page.evaluate("s=>load(s)", logo)
     state("Saved")
     field("item").select_option("node:api")
@@ -380,12 +383,37 @@ def run(browser, url, engine):
     )
     assert page.evaluate("bufferEdits.length===2 && writes.length===1")
     assert json.loads(page.evaluate("editor.snapshot().document.source")) == reference
+    # A nested, looping graph must survive save and reopen byte for byte.
+    loop = (repo / "docs/assets/gallery/langchain-agent-loop.yaml").read_text()
+    loop = loop.replace("label: Model", "label: Model  # 模型 · model", 1)
+    page.evaluate("s=>load(window.host=s,'yaml')", loop)
+    state("Saved")
+    field("item").select_option("node:model")
+    field("label").fill("Reasoning model")
+    button("Preview change").click()
+    state("Unsaved draft")
+    expected = loop.replace("label: Model", "label: Reasoning model", 1)
+    assert page.evaluate("editor.snapshot().document.source") == expected
+    button("Undo").click()
+    state("Saved")
+    assert page.evaluate("editor.snapshot().document.source") == loop
+    button("Redo").click()
+    state("Unsaved draft")
+    button("Save").click()
+    state("Saved")
+    assert page.evaluate("writes") == [draft, expected]
+    page.evaluate("load(host,'yaml')")
+    state("Saved")
+    field("item").select_option("node:model")
+    expect(field("label")).to_have_value("Reasoning model")
+    assert page.evaluate("editor.snapshot().document.source") == expected
+    capture("reopened-loop")
     page.evaluate("editor.remove()")
     page.wait_for_function("!document.querySelector('iso-editor')")
     assert not errors, errors
     print(
         engine,
-        "C17 exact patch, history, conflict, host save, narrow, labels, drag, discard, read-only and logo PASS",
+        "C17 exact patch, history, conflict, host save, narrow, labels, drag, discard, read-only, logo and commented LangGraph PASS",
         flush=True,
     )
     page.close()
