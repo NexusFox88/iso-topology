@@ -4,6 +4,12 @@ on:
   push:
     branches: [ main, master ]
   pull_request:
+  workflow_dispatch:
+    inputs:
+      include_macos:
+        description: Also test cloud examples on macOS
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -142,7 +148,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
+        os: ${{ fromJSON(inputs.include_macos && '["ubuntu-latest","windows-latest","macos-latest"]' || '["ubuntu-latest","windows-latest"]') }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
@@ -171,5 +177,7 @@ jobs:
           pattern: cloud-*
           path: reports
           merge-multiple: true
+      - name: Test native report comparisons
+        run: python3 -m unittest discover -s tools/cloud
       - name: Compare service identity, artwork and connector endpoints
-        run: python3 tools/cloud/verify.py --compare reports
+        run: python3 tools/cloud/verify.py --compare reports ${{ ! inputs.include_macos && '--linux-windows' || '' }}

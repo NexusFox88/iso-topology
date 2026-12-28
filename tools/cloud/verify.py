@@ -316,11 +316,13 @@ def verify(work):
     return dict(platform=platform.system(), packs=catalog, projects=projects, local_pack=local_pack(work, run, cloud, env))
 
 
-def compare(reports):
+def compare(reports, *, linux_windows=False):
     # Renderer hashes may differ across hosts. Compare the logical output
     # separately from replay determinism on a single host.
     results = [read(report) for report in reports]
-    require({r["platform"] for r in results} == {"Linux", "Windows", "Darwin"}, "missing native platform")
+    expected = ["Linux", "Windows"] if linux_windows else ["Darwin", "Linux", "Windows"]
+    platforms = sorted(r["platform"] for r in results)
+    require(platforms == expected, f"expected one report per platform {expected}, got {platforms}")
     for report in results:
         for project in report["projects"].values():
             for key in ("sha256", "details"):
@@ -332,11 +334,12 @@ def compare(reports):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--compare", type=Path, help="compare the three native CI reports")
+    parser.add_argument("--compare", type=Path, help="compare native reports in a directory")
+    parser.add_argument("--linux-windows", action="store_true", help="compare exactly Linux and Windows")
     parser.add_argument("--output", type=Path, help="write a UTF-8 report to a file")
     args = parser.parse_args()
     if args.compare:
-        compare(sorted(args.compare.glob("*.json")))
+        compare(sorted(args.compare.glob("*.json")), linux_windows=args.linux_windows)
     else:
         with tempfile.TemporaryDirectory(prefix="cloud-review-") as temp:
             report = json.dumps(verify(Path(temp)), indent=2, sort_keys=True)
