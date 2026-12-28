@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block styles %}
+  {{ super() }}
+  {# MkDocs 1.6 toggles these two styles even with CDN highlighting disabled. #}
+  <style id="hljs-light">figure figcaption { color: #475569; }</style>
+  <style id="hljs-dark">figure figcaption { color: #cbd5e1; }</style>
+{% endblock %}

@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "isotopo-netbox"
+version = "0.1.0a1"
+description = "Read-only site and rack diagrams for NetBox"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "Apache-2.0"
+
+[tool.setuptools.package-data]
+isotopo_netbox = ["templates/isotopo_netbox/*.html"]

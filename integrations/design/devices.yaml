@@ -1,0 +1,37 @@
+canvas: {background: '#F7F6F0', padding: 48, aspectRatio: -1}
+theme:
+  text: {family: Source Sans Pro, size: 30, weight: '600', color: '#162738'}
+nodes:
+  scene:
+    shape: composite
+    parts:
+      - id: ingress
+        shape: hexprism
+        label: Edge
+        geom: {w: 206, d: 206, h: 65}
+        offset: {wx: 0, wy: 0, wz: 0}
+        style:
+          palette: {top: '#FFBC50', left: '#B25C0E', right: '#E88B1A'}
+          text: {orient: iso, color: '#321D09'}
+          stroke: {width: 2, color: '#834401'}
+      - id: switch
+        shape: rectangle
+        label: Leaf 01
+        geom: {w: 244, d: 206, h: 65}
+        offset: {wx: 450, wy: 0, wz: 0}
+        style:
+          palette: {top: '#95DED4', left: '#327E7E', right: '#1D6463'}
+          text: {orient: iso}
+          stroke: {width: 2, color: '#155653'}
+      - id: rack
+        shape: rack
+        label: Rack 07
+        geom: {w: 220, d: 184, h: 214}
+        offset: {wx: 680, wy: 535, wz: 0}
+        style:
+          palette: {top: '#25384C', left: '#0D1C2B', right: '#445B76'}
+          text: {color: '#FFFFFF', orient: iso}
+          stroke: {width: 2, color: '#273C55'}
+    connectors:
+      - {from: ingress.port-right, to: switch.port-left, routing: straight, arrow: triangle, stroke: {width: 6, color: '#9C540B'}}
+      - {from: switch.port-front, to: rack.port-back, routing: orthogonal2, arrow: triangle, stroke: {width: 6, color: '#14625D', dash: '18 6'}}

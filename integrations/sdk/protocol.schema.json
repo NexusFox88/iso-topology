@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "iso-topology bridge 1 request",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["protocol", "operation"],
+  "properties": {
+    "protocol": { "const": 1 },
+    "operation": { "enum": ["capabilities", "render", "edit"] },
+    "format": { "enum": ["project", "yaml", "json"] },
+    "projection": { "enum": ["top", "iso"] },
+    "source": {
+      "type": "string",
+      "description": "At most 2 MiB of UTF-8. For project input, include the entire version 1 project."
+    },
+    "edit": {
+      "type": "object",
+      "required": ["kind"],
+      "properties": { "kind": { "type": "string", "minLength": 1 } }
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "operation": { "const": "capabilities" } } },
+      "then": { "maxProperties": 2 },
+      "else": { "required": ["format", "source"] }
+    },
+    {
+      "if": { "properties": { "operation": { "const": "edit" } } },
+      "then": { "required": ["edit"] },
+      "else": { "not": { "required": ["edit"] } }
+    }
+  ],
+  "$defs": {
+    "response": {
+      "type": "object",
+      "required": ["protocol"],
+      "properties": {
+        "protocol": { "const": 1 },
+        "svg": { "type": "string" },
+        "source": { "type": "string" },
+        "nodes": { "type": "array", "items": { "type": "string" } },
+        "model": { "type": "array" },
+        "issues": { "type": "array" },
+        "capabilities": {
+          "type": "object",
+          "required": ["operations", "formats", "projections", "maxSourceBytes", "maxNodes"]
+        },
+        "error": {
+          "type": "object",
+          "required": ["code", "path", "message"],
+          "properties": {
+            "code": {
+              "enum": [
+                "invalidInput",
+                "unsupported",
+                "limitExceeded",
+                "assetDenied",
+                "runtimeFailed"
+              ]
+            },
+            "path": { "type": "string" },
+            "message": { "type": "string" }
+          }
+        }
+      },
+      "oneOf": [
+        { "required": ["capabilities"] },
+        { "required": ["svg"] },
+        { "required": ["error"] }
+      ]
+    }
+  }
+}

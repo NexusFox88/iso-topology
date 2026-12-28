@@ -1,0 +1,24 @@
+{
+  "expect": {
+    "version": 1,
+    "connections": {
+      "remove": [
+        {
+          "from": "sw_a.port-front",
+          "to": "build.port-back"
+        }
+      ],
+      "add": [
+        {
+          "from": "sw_b.port-right",
+          "to": "build.port-left"
+        }
+      ]
+    }
+  },
+  "keepLayout": true,
+  "keepMetadata": true,
+  "unchangedRoutes": 8,
+  "requiredLabels": ["C17 · B08"],
+  "exactSourceSha256": "46182ee514f28e94b1a4f15079907a5faf3707d66a70c136c159c371c3a193b9"
+}

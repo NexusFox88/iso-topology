@@ -28,10 +28,12 @@ func PreviewDesignWithReport(d DesignResult, projection string) (render.SceneRes
 // DesignScene coordinates candidate edits with the existing final render/report
 // pipeline. Candidate choice belongs to editing, not orchestration.
 func DesignScene(doc *model.Document, options DesignOptions) (DesignResult, error) {
-	return designSceneForEdit(doc, options, nil)
+	return DesignSceneForEdit(doc, options, nil)
 }
 
-func designSceneForEdit(doc *model.Document, options DesignOptions, accepted *DesignResult) (DesignResult, error) {
+// DesignSceneForEdit reuses the last accepted scene while laying out a parsed edit.
+// Pass the state returned by ApplyDesignEdit in options.Previous.
+func DesignSceneForEdit(doc *model.Document, options DesignOptions, accepted *DesignResult) (DesignResult, error) {
 	if doc != nil {
 		for _, issue := range diagnostics.Validate(doc) {
 			if issue.Severity == "error" {
@@ -39,7 +41,15 @@ func designSceneForEdit(doc *model.Document, options DesignOptions, accepted *De
 			}
 		}
 	}
-	return editing.DesignSceneForEdit(doc, options, RenderSceneWithReport, accepted)
+	// Measure both widths in one SVG pass. Service checks consume the last
+	// (standard) width before editing selects the actual presentation width.
+	candidate := func(d *model.Document, width float64) (render.SceneResult, diagnostics.RenderReport) {
+		if d.Canvas != nil && d.Canvas.IconMode != "" && width != diagnostics.DefaultDisplayWidth {
+			return renderViewWithReport(d, false, width, diagnostics.DefaultDisplayWidth)
+		}
+		return RenderProjectWithReport(d, width)
+	}
+	return editing.DesignSceneForEdit(doc, options, candidate, accepted)
 }
 
 // BuildReadingBundle coordinates transient detail views with the same final

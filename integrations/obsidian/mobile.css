@@ -1,0 +1,46 @@
+.iso-phone {
+  margin: 1rem 0;
+  color: var(--text-normal);
+  overflow-wrap: anywhere;
+}
+.iso-phone [role=status] {
+  font-size: var(--font-ui-small, 14px);
+  color: var(--text-muted);
+  margin: 0.5rem 0;
+  font-variant-numeric: tabular-nums;
+}
+.iso-phone-frame {
+  overflow: auto;
+  max-height: 44vh;
+  overscroll-behavior: contain;
+  background: white;
+}
+.iso-phone-frame img {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  cursor: zoom-in;
+}
+.iso-phone .iso-phone-large > div {
+  width: max(220%, 1120px);
+}
+.iso-phone-large img {
+  cursor: auto;
+}
+.iso-phone-actions {
+  margin-top: 0.5rem;
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.iso-phone button {
+  min-height: 44px;
+  min-width: 64px;
+  box-shadow: none;
+  border-radius: 3px;
+  background: var(--background-secondary);
+  color: var(--text-normal);
+  font: inherit;
+  flex: 1 0 auto;
+}

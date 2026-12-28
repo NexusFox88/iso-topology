@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Local preview · iso-topology</title>
+<style>
+:root{color-scheme:light dark}
+body{font:16px/1.45 system-ui;margin:4vh auto;max-width:1100px;padding:0 24px;color:light-dark(#15212e,#f3f4f5);background:light-dark(#f7f8f6,#141619)}
+header{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:baseline;border-bottom:1px solid #8591a044;padding-bottom:12px}
+strong{margin-right:auto;font-size:21px;letter-spacing:-.04em}button{font:inherit;padding:8px 15px;background:CanvasText;color:Canvas;cursor:pointer;border:none}
+output{display:block;overflow-wrap:anywhere;margin:20px 0}
+button:focus-visible{outline:2px solid #4E92CF;outline-offset:3px}
+p{max-width:62ch}
+</style>
+<header><strong>iso-topology</strong>Local preview · read only
+<input type="file" id="picker" accept=".json,.yaml,.yml" hidden>
+<button id="choose">Open file</button><button id="close" hidden>Clear</button></header>
+<output role="status" aria-live="polite"></output>
+<main></main>
+<p>Choose a .isotopo.json project, YAML or JSON diagram. Up to 2 MiB and 40 nodes. The preview uses only the file you select. Clear it or close this tab when finished.</p>
+<script type="module" src="viewer.js"></script>
+</html>

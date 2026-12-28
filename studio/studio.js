@@ -4,13 +4,12 @@ const LANG={{LANGQ}}, PATH={{PATHQ}};
 const FILENAME=PATH.split('/').pop();
 const srcEl=document.getElementById('src'), hlEl=document.getElementById('hl'), gutEl=document.getElementById('gut');
 let copySession=null;
-let ORIGINAL=srcEl.value; const DRAFTKEY='isotopo-draft:'+PATH;
+const DRAFTKEY='isotopo-draft:'+PATH;
 const designBootstrap=document.getElementById('design-state');
 const DESIGN_MODE=!!designBootstrap;
 let layoutState=DESIGN_MODE?JSON.parse(designBootstrap.textContent):null;
-let savedLayout=JSON.stringify(layoutState),lastSyncedLayout=savedLayout;
 let designRevision=0,designValid=!!document.querySelector('#zoomer svg');
-let acceptedDesignSource=srcEl.value,acceptedDesignLayout=savedLayout;
+let acceptedDesignSource=srcEl.value,acceptedDesignLayout=stateKey();
 function stateKey(){return JSON.stringify(layoutState);}
 function snapshot(){return DESIGN_MODE?{source:srcEl.value,layout_state:JSON.parse(stateKey())}:srcEl.value;}
 function restoreSnapshot(value){
@@ -20,23 +19,25 @@ function restoreSnapshot(value){
 }
 function persistDraft(){
  if(copySession)return;
- try{dirty?localStorage.setItem(DRAFTKEY,DESIGN_MODE?JSON.stringify(snapshot()):srcEl.value):localStorage.removeItem(DRAFTKEY);}catch(_){}
+ if(dirty) drafts.write(snapshot()); else drafts.clear();
 }
 function designIsCurrent(){return !DESIGN_MODE||(designValid&&srcEl.value===acceptedDesignSource&&stateKey()===acceptedDesignLayout);}
 // All project requests submit history explicitly. Accept a response only while
 // both the editor and layout still match the snapshot it was requested for.
 async function studioFetch(url,init={}){
- if(init.method!=='POST'||(!DESIGN_MODE&&!init.appearance))return fetch(url,init);
+ if(init.method!=='POST'||(!DESIGN_MODE&&!init.appearance))return studioRequest(url,init);
  const source=srcEl.value,state=stateKey(),revision=designRevision;
- const options={...init,body:JSON.stringify({source:init.body,previous:DESIGN_MODE?layoutState:undefined,appearance:init.appearance,reflow:!!init.reflow,purpose:init.purpose}),headers:{'Content-Type':'application/json'}};
+ const current=()=>revision===designRevision&&srcEl.value===source&&stateKey()===state;
+ const options={...init,body:JSON.stringify({source:init.body,previous:DESIGN_MODE?layoutState:undefined,appearance:init.appearance,reflow:!!init.reflow,purpose:init.purpose}),headers:{...init.headers,'Content-Type':'application/json'}};
  delete options.appearance;
- const response=await fetch(url,options),decode=response.json.bind(response);
- if(!response.ok&&!url.startsWith('/api/save')&&revision===designRevision&&srcEl.value===source&&stateKey()===state){
-  showIssues([{severity:'error',path:'$',message:await response.clone().text()}]);
+ const response=await studioRequest(url,options),decode=response.json.bind(response);
+ if(!response.ok&&current()){
+  const message=await response.clone().text();
+  if(current())showIssues([{severity:'error',path:'$',message}]);
  }
  response.json=async()=>{
   const data=await decode();
-  if(!url.startsWith('/api/save')&&(srcEl.value!==source||stateKey()!==state||revision!==designRevision)){
+  if(!current()){
    const error=Error('Superseded by a newer edit');error.stale=true;throw error;
   }
 
@@ -59,13 +60,21 @@ async function studioFetch(url,init={}){
 }
 
 const staleEl=document.getElementById('stale');
+// Only pages served with a file revision participate in conditional saves.
+const diskRevision=document.querySelector('meta[name="isotopo-file"]')?.content;
+const drafts = studioDraftStore(DRAFTKEY, DESIGN_MODE, () => localStorage);
+const fileBinding = createStudioBinding(
+  studioHTTPFile(studioRequest, LANG, DESIGN_MODE),
+  {source: srcEl.defaultValue, layout: stateKey(), tag: diskRevision ? '"' + diskRevision + '"' : null},
+  () => ({source: srcEl.value, layout: stateKey(), revision: designRevision}),
+);
 let dirty=false, saveState="saved", saveMessage="";
 // A divergent draft from a previous session, kept for one-click recovery. The
-// page DEFAULTS to the disk version (ORIGINAL) — the draft is not auto-applied,
+// page DEFAULTS to the disk version — the draft is not auto-applied,
 // so external edits to the file are visible on reload instead of being shadowed.
 let pendingDraft=null;
 function setDirty(d){
-  dirty=DESIGN_MODE?(srcEl.value!==ORIGINAL||stateKey()!==savedLayout):d;
+  dirty=DESIGN_MODE||d===undefined?fileBinding.dirty:d;
   d=dirty;
   saveState=d?"pending":"saved"; saveMessage="";
   updateSavePolicy();
@@ -77,12 +86,12 @@ function setDirty(d){
 }
 function discardDraft(){
   if(copySession){pushUndo();applyHistory(copySession.start);return;}
-  try{localStorage.removeItem(DRAFTKEY);}catch(_){}
+  drafts.clear();
   if(location.hash.indexOf('#src=')===0){
     try{history.replaceState(null,'',location.pathname+location.search);}catch(_){}
   }
   pendingDraft=null;
-  designRevision++;srcEl.value=ORIGINAL; if(DESIGN_MODE)layoutState=JSON.parse(savedLayout); setDirty(false);
+  designRevision++;srcEl.value=fileBinding.baseline.source; if(DESIGN_MODE)layoutState=JSON.parse(fileBinding.baseline.layout); setDirty(false);
   buildMap(); paint(null);
   if(serverOK) rerender();
 }
@@ -90,7 +99,7 @@ function discardDraft(){
 function restoreDraft(){
   if(pendingDraft==null) return;
   restoreSnapshot(pendingDraft); pendingDraft=null;
-  setDirty(srcEl.value!==ORIGINAL);
+  setDirty();
   buildMap(); paint(null);
   if(serverOK) rerender();
 }
@@ -112,6 +121,7 @@ const I18N={
     exp_svg:"SVG image", t_exp_svg:"download exactly what the canvas shows (last good render if the source is broken)",
     exp_png:"PNG image · 2×", t_exp_png:"download the current render as PNG (2x)",
     exp_yaml:"Source file", t_exp_yaml:"download the current source file",
+    file_conflict:"The file changed elsewhere. Auto-save paused. Download your draft before reloading.", keep_draft:"Download draft",
     overwrite:"Save now", retry_save:"Retry save", file_sync_note:"Changes auto-save to this file. Save now forces an immediate write.", node_pages:"Open node pages ↗", t_original_svg:"Open the server SVG; use SVG download above for the current canvas.", t_overwrite:"write the current source to the bound file now",
     t_zoom_in:"zoom in (⌘+)", t_zoom_out:"zoom out (⌘−)", t_zoom_fit:"fit to window (⌘0)", t_zoom_reset:"reset to 100%",
     t_splitter:"drag to resize the editor",
@@ -157,6 +167,7 @@ const I18N={
     exp_svg:"SVG image", t_exp_svg:"下载画布当前所见(源码出错时为上次成功的渲染)",
     exp_png:"PNG image · 2×", t_exp_png:"以 PNG 下载当前渲染(2 倍)",
     exp_yaml:"源码文件", t_exp_yaml:"下载当前格式的源码",
+    file_conflict:"文件已在其他地方修改，自动保存已暂停。请先下载草稿，再刷新页面。", keep_draft:"下载草稿",
     overwrite:"立即保存", retry_save:"重试保存", file_sync_note:"修改会自动保存到此文件；立即保存可手动触发写入。", node_pages:"打开独立节点浏览页 ↗", t_original_svg:"打开服务器提供的 SVG；下载当前画布请用上方 SVG 导出。", t_overwrite:"立即将当前源码写入绑定文件",
     t_zoom_in:"放大 (⌘+)", t_zoom_out:"缩小 (⌘−)", t_zoom_fit:"适应窗口 (⌘0)", t_zoom_reset:"重置为 100%",
     t_splitter:"拖动以调整编辑器宽度",
@@ -466,7 +477,7 @@ function updateModel(data,preview=false){
   if(!preview||!designIsCurrent()||JSON.stringify(data.layout_state)!==acceptedDesignLayout)designRevision++;
   layoutState=data.layout_state;document.getElementById("design-purpose").value=layoutState.purpose||"overview";designValid=true;
   acceptedDesignSource=srcEl.value;acceptedDesignLayout=stateKey();
-  setDirty(srcEl.value!==ORIGINAL);persistDraft();
+  setDirty();persistDraft();
  }
 
  if(data?.svg?.includes('data-empty-scene="1"'))window.interactionModel=[];
@@ -748,7 +759,7 @@ async function commitConnection(fromId,fromAnchor,toId,toAnchor){
     const data=await r.json();
     if(!data.svg||typeof data.yaml!=='string'||source!==srcEl.value||revision!==designRevision||projection!==VIEWMODE)return false;
     const frame=captureSceneFrame();pushUndo();
-    if(typeof data.yaml==='string'){ srcEl.value=data.yaml; setDirty(srcEl.value!==ORIGINAL);
+    if(typeof data.yaml==='string'){ srcEl.value=data.yaml; setDirty();
       persistDraft(); }
     if(data.svg){ updateModel(data); zoomer.innerHTML=data.svg; buildMap(); paint(pinnedRange()); wireHover(); wireDrag(); adaptStage(); markRendered(); }
     restoreSceneFrame(frame);
@@ -985,7 +996,7 @@ function finishSegmentDrag(d){
   const data=d.result;
   if(data.yaml===d.source){cancelSegmentDrag();return;}
   edgeDrag=null;document.body.style.cursor='';
-  pushUndo();srcEl.value=data.yaml;setDirty(srcEl.value!==ORIGINAL);
+  pushUndo();srcEl.value=data.yaml;setDirty();
   persistDraft();
   updateModel(data);
   // Commit exactly the accepted preview response, without another solve.
@@ -1060,7 +1071,7 @@ async function commitMove(kind,key,dwx,dwy,dropX,dropY,wp,ids){
     // Record only accepted edits: a rejected request must preserve redo and
     // must not evict the oldest entry from a full undo history.
     pushUndo();
-    if(typeof data.yaml==='string'){ srcEl.value=data.yaml; setDirty(srcEl.value!==ORIGINAL);
+    if(typeof data.yaml==='string'){ srcEl.value=data.yaml; setDirty();
       persistDraft(); }
     if(data.svg){
       updateModel(data);
@@ -1222,7 +1233,7 @@ async function opCommit(op,t){
     }
     const frame=t.drop?captureSceneFrame():null;
     pushUndo();
-    if(typeof data.yaml==='string'){ srcEl.value=data.yaml; setDirty(srcEl.value!==ORIGINAL);
+    if(typeof data.yaml==='string'){ srcEl.value=data.yaml; setDirty();
       persistDraft(); }
     if(data.svg){ updateModel(data); zoomer.innerHTML=data.svg; buildMap(); paint(pinnedRange()); wireHover(); wireDrag(); adaptStage(); if(frame)restoreSceneFrame(frame); markRendered(); }
     showIssues(data.issues||[]);return true;
@@ -1262,7 +1273,7 @@ async function deleteSelection(ids){
   }catch(_){ return; }
   pushUndo();
   clearSelection(); pinId=null; pinCi=null;
-  srcEl.value=cur; setDirty(srcEl.value!==ORIGINAL);
+  srcEl.value=cur; setDirty();
   persistDraft();
   if(data&&data.svg){ updateModel(data); zoomer.innerHTML=data.svg; buildMap(); paint(null); wireHover(); wireDrag(); adaptStage(); markRendered(); }
   showIssues((data&&data.issues)||[]);
@@ -1299,7 +1310,7 @@ async function addWorkspaceNode(){
 function pushUndo(){ undoStack.push(snapshot()); if(undoStack.length>100) undoStack.shift(); redoStack=[]; if(typeof refreshHistoryControls==='function')refreshHistoryControls(); }
 function applyHistory(v){
   cancelSegmentDrag();
-  restoreSnapshot(v); setDirty(srcEl.value!==ORIGINAL);
+  restoreSnapshot(v); setDirty();
   persistDraft();
   buildMap(); paint(pinnedRange()); if(serverOK) rerender();
 }
@@ -1795,7 +1806,7 @@ function insertAppearancePane(current,generation){
   const request='Use iso-topology to create and apply a node appearance. Project: '+PATH+'; node: '+detailTarget.key+'. Desired appearance: '+description+'. Use iso_node_appearance action inspect to read this node, its neighbors and any saved recipe first. Create or revise a custom recipe that fits this architecture; preserve the existing material language unless requested otherwise. Save this desired appearance as the brief. Preserve all architecture, connections, labels, authored constraints and existing layout state. Apply only to the selected node and save the portable project. Do not replace it with a fixed preset unless that meets the requested design.';
   try{await navigator.clipboard.writeText(request);status.textContent=zh?'已复制，可粘贴给 Agent。':'Copied. Paste this into your Agent.';}catch(_){status.textContent=zh?'无法访问剪贴板。':'Clipboard is unavailable.';}
  };
- fetch('/api/appearances').then(r=>{if(!r.ok)throw Error();return r.json();}).then(rows=>{
+ studioRequest('/api/appearances').then(r=>{if(!r.ok)throw Error();return r.json();}).then(rows=>{
   if(generation!==detailGeneration)return;
   rows.forEach(row=>{const b=document.createElement('button');b.type='button';b.dataset.preset=row.id;b.setAttribute('aria-pressed',String(row.asset_id===current?.asset_id));
    const img=document.createElement('img');img.src=row.thumbnail;img.alt='';img.width=140;img.height=94;const text=document.createElement('span');text.textContent=zh?row.name_zh:row.name;b.append(img,text);
@@ -1826,7 +1837,7 @@ async function applyDetail(){
     const data=await r.json();
     if(generation!==detailGeneration||!data.svg||typeof data.yaml!=='string')return;
     pushUndo();
-    if(typeof data.yaml==='string'){ srcEl.value=data.yaml; setDirty(srcEl.value!==ORIGINAL);
+    if(typeof data.yaml==='string'){ srcEl.value=data.yaml; setDirty();
       persistDraft(); }
     if(data.svg){ updateModel(data); zoomer.innerHTML=data.svg; buildMap(); paint(pinnedRange()); wireHover(); wireDrag(); adaptStage(); markRendered(); }
     showIssues(data.issues||[]);
@@ -1967,7 +1978,7 @@ async function refreshSelectionEditor(){
           const result=await r.json();
           if(cancelled||srcEl.value!==requestSource||render!==renderVersion||baseProjection!==VIEWMODE){cancelled=true;return false;}
           if(!result.svg||typeof result.yaml!=='string')throw Error(L('render_failed'));
-          pushUndo();srcEl.value=result.yaml;baseSource=result.yaml;setDirty(srcEl.value!==ORIGINAL);persistDraft();
+          pushUndo();srcEl.value=result.yaml;baseSource=result.yaml;setDirty();persistDraft();
           // Keep the form (and its caret/newer values) alive during accepted redraws.
           for(const input of controls())input.dataset.original=submitted[input.name];
           updateModel(result);zoomer.innerHTML=result.svg;buildMap();paint(pinnedRange());wireHover();wireDrag(true);adaptStage();restoreSceneFrame(frame);markRendered();showIssues(result.issues||[]);
@@ -2332,7 +2343,7 @@ async function reparentNode(id, target, recordUndo=true){
     const data=await r.json();
     if(!data.svg||typeof data.yaml!=='string') return;
     if(recordUndo) pushUndo();
-    if(typeof data.yaml==='string'){ srcEl.value=data.yaml; setDirty(srcEl.value!==ORIGINAL); persistDraft(); }
+    if(typeof data.yaml==='string'){ srcEl.value=data.yaml; setDirty(); persistDraft(); }
     if(data.svg){ updateModel(data); zoomer.innerHTML=data.svg; buildMap(); paint(pinnedRange()); wireHover(); wireDrag(); adaptStage(); markRendered(); restoreSceneFrame(frame); }
   }catch(_){}
 }
@@ -2589,6 +2600,15 @@ function setStatus(cls,text,title){liveEl.className=cls;liveEl.textContent=text;
 function markRendered(){setStatus('ok',L('rendered')+' '+nowTime(),L('t_insync'));document.dispatchEvent(new Event('studio-rendered'));}
 function updateSavePolicy(){
   const el=document.querySelector(".save-policy");
+  document.getElementById('save-conflict').hidden=!fileBinding.conflict||!!copySession;
+  if(fileBinding.conflict&&!copySession){
+    el.textContent=L('save_error');
+    el.dataset.state='error';
+    el.title=L('file_conflict');
+    document.getElementById('save-retry').hidden=true;
+    document.getElementById('overwrite').disabled=true;
+    return;
+  }
   if(!el) return;
   if(copySession){
     const same=JSON.stringify(snapshot())===copySession.saved;
@@ -2713,58 +2733,103 @@ srcEl.addEventListener('input',()=>{
   cancelSegmentDrag();
   buildMap(); paint(null);
   lastTypeTime=Date.now();   // debounce autosave while keystrokes are in flight
-  const edited=srcEl.value!==ORIGINAL;
-  setDirty(edited);
+  setDirty();
   persistDraft();
   if(document.getElementById('auto').checked && serverOK){
     clearTimeout(timer); timer=setTimeout(()=>{if(document.getElementById('auto').checked)rerender();},600);
   }
 });
 
-/* ── live file binding ──────────────────────────────────────────────
-   Studio is bound to the source file on disk: edits in the UI auto-save to
-   it, and external edits to the file are pulled back into the UI. One loop
-   does both — push when the editor diverges from disk, else pull when disk
-   diverges from the editor. `lastSynced` is the content we believe is on disk;
-   comparing against it makes our own saves not read as external changes. */
-let lastSynced=ORIGINAL, lastTypeTime=0, syncing=false;
-async function syncTick(){
-  if(copySession||document.querySelector("#revision-review[open],#bundle-preview[open],#motion-editor[open]") || syncing || !serverOK || !location.protocol.startsWith('http') || selectionSession?.pending()) return;
-  const cur=srcEl.value,curLayout=stateKey(),revision=designRevision;
-  syncing=true;
-  try{
-    if(cur!==lastSynced||(DESIGN_MODE&&curLayout!==lastSyncedLayout)){
-      // local edits → write to disk, but wait out an in-flight burst of typing
-      if(Date.now()-lastTypeTime < 600 || !designIsCurrent()) return;
-      if(saveState!=='error'){saveState='saving'; updateSavePolicy();}
-      const r=await studioFetch('/api/save?format='+encodeURIComponent(LANG),{method:'POST',body:cur});
-      if(r.ok){
-        lastSynced=cur; ORIGINAL=cur;
-        if(DESIGN_MODE){const data=await r.json();lastSyncedLayout=savedLayout=JSON.stringify(data.layout_state);}
-        setDirty(srcEl.value!==cur);
-        if(!dirty){try{localStorage.removeItem(DRAFTKEY);}catch(_){}}
-        // Saving does not change the canvas render timestamp.
-      }else{
-        saveState='error'; saveMessage=(await r.text()).trim(); updateSavePolicy();
-      } // Rejected saves leave the file untouched and the draft visible.
+document.getElementById('keep-draft').onclick=async()=>{
+  if(selectionSession&&!await selectionSession.flush()){showWorkspacePane('properties');return;}
+  if(!DESIGN_MODE)return downloadCopy();
+  const draft={version:1,format:LANG,source:fileBinding.sourceForDisk(srcEl.value),layout_state:layoutState};
+  downloadBlob(new Blob([JSON.stringify(draft,null,2)],{type:'application/json'}),FILENAME.replace(/\.isotopo\.json$/i,'.draft.isotopo.json'));
+};
+// Both Save now and the background poll use the same conditional writer.
+// Reserve the editor before awaiting field commits or a fresh preview.
+let syncing = false, lastTypeTime = 0;
+function fileDetached() {
+  return copySession || document.querySelector('#revision-review[open],#bundle-preview[open],#motion-editor[open]');
+}
+function syncTick() { return syncFile(false); }
+function overwriteFile() { return syncFile(true); }
+async function syncFile(manual) {
+  if (syncing || fileBinding.conflict || fileDetached()) return;
+  if (!manual && (!serverOK || !location.protocol.startsWith('http') || selectionSession?.pending())) return;
+  syncing = true;
+  let button, caption;
+  try {
+    if (manual) {
+      if (selectionSession && !await selectionSession.flush()) return;
+      if (!serverOK) { setStatus('err', L('offline'), L('t_offline_write')); return; }
+      if (!designIsCurrent()) await rerender();
+    }
+    const result = await fileBinding.sync({
+      force: manual,
+      blocked: () => !serverOK || fileDetached() || selectionSession?.pending(),
+      canSave: () => designIsCurrent() && (manual || Date.now() - lastTypeTime >= 600),
+      onWrite() {
+        if (manual || saveState !== 'error') {
+          saveState = 'saving';
+          updateSavePolicy();
+        }
+        if (manual) {
+          button = document.getElementById('overwrite');
+          if (button) {
+            caption = button.textContent;
+            button.disabled = true;
+            button.textContent = L('saving');
+          }
+        }
+      },
+    });
+    if (!result) return;
+    if (result.error !== undefined) {
+      if (result.conflict) {
+        persistDraft();
+        document.getElementById('file-menu').open = false;
+      }
+      saveState = 'error';
+      saveMessage = result.error;
+      updateSavePolicy();
+      if (manual) setStatus('err', L('not_saved'), saveMessage);
       return;
     }
-    // editor matches disk-as-we-know-it → poll the file for external changes
-    const r=await studioFetch('/api/source'); if(!r.ok) return;
-    const raw=await r.text(),project=DESIGN_MODE?JSON.parse(raw):null;
-    const disk=DESIGN_MODE?project.source:raw,diskLayout=DESIGN_MODE?JSON.stringify(project.layout_state):curLayout;
-    if(copySession||document.querySelector("#revision-review[open],#bundle-preview[open],#motion-editor[open]")||srcEl.value!==cur||stateKey()!==curLayout||designRevision!==revision) return; // Includes undo/redo back to the same source/state while this read was in flight.
-    if(disk!==lastSynced||(DESIGN_MODE&&diskLayout!==lastSyncedLayout)){
-      if(DESIGN_MODE){layoutState=project.layout_state;savedLayout=lastSyncedLayout=diskLayout;undoStack=[];redoStack=[];refreshHistoryControls();}
-      lastSynced=disk; ORIGINAL=disk; srcEl.value=disk; setDirty(false);
-      pendingDraft=null; try{localStorage.removeItem(DRAFTKEY);}catch(_){}
-      const r2=document.getElementById('restore'); if(r2) r2.hidden=true;
-      buildMap(); paint(pinnedRange());
-      if(serverOK) rerender();
-      setStatus('',L('updated_from_file')+' '+nowTime(),PATH);
-    }else if(saveState==='error'){setDirty(false);}
-  }catch(e){saveState='error'; saveMessage=String(e); updateSavePolicy();}
-  finally{ syncing=false; }
+    if (result.saved) {
+      setDirty();
+      persistDraft();
+    } else if (result.changed) {
+      designRevision++;
+      if (DESIGN_MODE) {
+        layoutState = JSON.parse(fileBinding.baseline.layout);
+        undoStack = [];
+        redoStack = [];
+        refreshHistoryControls();
+      }
+      srcEl.value = fileBinding.baseline.source;
+      pendingDraft = null;
+      setDirty(false);
+      drafts.clear();
+      buildMap();
+      paint(pinnedRange());
+      if (serverOK) rerender();
+      setStatus('', L('updated_from_file') + ' ' + nowTime(), PATH);
+    } else if (saveState === 'error') {
+      setDirty(false);
+    }
+  } catch (error) {
+    saveState = 'error';
+    saveMessage = String(error);
+    updateSavePolicy();
+    if (manual) setStatus('err', L('save_failed'), saveMessage);
+  } finally {
+    syncing = false;
+    if (button) {
+      button.disabled = fileBinding.conflict;
+      button.textContent = caption || L('overwrite');
+    }
+  }
 }
 setInterval(syncTick,1000);
 window.addEventListener('keydown',e=>{
@@ -2955,86 +3020,6 @@ async function copyPath(){
   }catch(_){}
 }
 
-/* ── export the CURRENT render (incl. unsaved edits) ───────────── */
-function currentSVG(){
-  if(zoomer.querySelector('[data-empty-scene]'))return '';
-  const el=zoomer.querySelector('svg'); if(!el) return '';
-  const c=el.cloneNode(true);
-  c.querySelectorAll('[data-edge-hit],[data-seg-handle],#conn-handles,#conn-rubber').forEach(el=>el.remove());
-  c.querySelectorAll('path[data-connector]').forEach(p=>{p.classList.remove('edge-hover','pinned','dragging');p.style.removeProperty('cursor');if(!p.getAttribute('class'))p.removeAttribute('class');if(!p.getAttribute('style'))p.removeAttribute('style');});
-  c.querySelectorAll('[data-part-id]').forEach(g=>{
-    g.classList.remove('hi','selected-node','sel','dragging','drop-target');
-    if(!g.getAttribute('class')) g.removeAttribute('class');
-    g.style.removeProperty('cursor');
-    if(!g.getAttribute('style')) g.removeAttribute('style');
-  });
-  return c.outerHTML;
-}
-function exportName(ext){
-  return FILENAME.replace(/\.[a-z0-9]+$/i,'')+(dirty?'.edited':'')+'.'+ext;
-}
-function downloadBlob(blob,name){
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(blob); a.download=name; a.click();
-  setTimeout(()=>URL.revokeObjectURL(a.href),5000);
-}
-async function exportSVG(){
-  if(selectionSession&&!await selectionSession.flush()){showWorkspacePane('properties');return;}
-  if(!designIsCurrent())return;
-  const sv=currentSVG(); if(!sv) return;
-  downloadBlob(new Blob([sv],{type:'image/svg+xml'}),exportName('svg'));
-}
-async function exportPNG(){
-  if(selectionSession&&!await selectionSession.flush()){showWorkspacePane('properties');return;}
-  if(!designIsCurrent())return;
-  const sv=currentSVG(); if(!sv) return;
-  const url=URL.createObjectURL(new Blob([sv],{type:'image/svg+xml'}));
-  const img=new Image();
-  img.onload=()=>{
-    const c=document.createElement('canvas');
-    c.width=img.width*2; c.height=img.height*2;
-    const ctx=c.getContext('2d'); ctx.scale(2,2); ctx.drawImage(img,0,0);
-    c.toBlob(b=>downloadBlob(b,exportName('png')),'image/png');
-    URL.revokeObjectURL(url);
-  };
-  img.src=url;
-}
-
-/* ── misc ───────────────────────────────────────────────────────── */
-async function downloadCopy(){
-  if(selectionSession&&!await selectionSession.flush()){showWorkspacePane('properties');return;}
-  if(DESIGN_MODE){downloadBlob(new Blob([srcEl.value],{type:'text/plain'}),FILENAME.replace(/\.isotopo\.json$/i,'')+'.'+LANG);return;}
-  const blob=new Blob([srcEl.value],{type:'text/plain'});
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(blob);
-  a.download=FILENAME.replace(/(\.[a-z0-9]+)$/i,'.edited$1');
-  a.click();
-}
-// Persist the editor's current content back to the original file on disk —
-// also used by autosave. On success the saved content becomes the new
-// baseline (so the dirty flag clears and "revert" reverts to it) and the local
-// draft is dropped. The server parse-guards, so a broken doc never clobbers.
-async function overwriteFile(){
-  if(copySession||document.querySelector("#revision-review[open],#bundle-preview[open],#motion-editor[open]"))return;
-  if(selectionSession&&!await selectionSession.flush())return;
-  if(!serverOK){ setStatus('err',L('offline'),L('t_offline_write')); return; }
-  if(syncing||copySession) return;
-  if(DESIGN_MODE&&!designIsCurrent()){await rerender();if(!designIsCurrent())return;}
-  if(copySession||document.getElementById('revision-review')?.open)return;
-  syncing=true; const cur=srcEl.value; saveState='saving'; updateSavePolicy();
-  const btn=document.getElementById('overwrite'); const prev=btn?btn.textContent:'';
-  if(btn){ btn.disabled=true; btn.textContent=L('saving'); }
-  try{
-    const r=await studioFetch('/api/save?format='+encodeURIComponent(LANG),{method:'POST',body:cur});
-    if(!r.ok){ saveState='error'; saveMessage=(await r.text()).trim(); updateSavePolicy(); setStatus('err',L('not_saved'),saveMessage); return; }
-    lastSynced=cur; ORIGINAL=cur;
-    if(DESIGN_MODE){const data=await r.json();lastSyncedLayout=savedLayout=JSON.stringify(data.layout_state);}
-    setDirty(srcEl.value!==cur);
-    if(!dirty){try{localStorage.removeItem(DRAFTKEY);}catch(_){}}
-    // Persistence is reported by the file indicator, independently of rendering.
-  }catch(e){ saveState='error'; saveMessage=String(e); updateSavePolicy(); setStatus('err',L('save_failed'),String(e)); }
-  finally{ syncing=false; if(btn){ btn.disabled=false; btn.textContent=prev||L('overwrite'); } }
-}
 /* ── #src= permalink decode (kept so older shared links still load) ─ */
 async function pipeThrough(stream,bytes){
   const w=stream.writable.getWriter();
@@ -3058,21 +3043,16 @@ try{
   // DEFAULT: show the disk version. If a divergent draft from a prior session
   // exists, keep it and offer one-click "restore" — don't auto-apply it (that
   // used to hide external file changes and read as "no change on reload").
-  const d=localStorage.getItem(DRAFTKEY);
-  if(d&&(DESIGN_MODE||d!==ORIGINAL)){ pendingDraft=DESIGN_MODE?JSON.parse(d):d; const r=document.getElementById('restore'); if(r) r.hidden=false; }
+  const d=drafts.read();
+  if(d&&(DESIGN_MODE||d!==fileBinding.baseline.source)){ pendingDraft=d; const r=document.getElementById('restore'); if(r) r.hidden=false; }
 }catch(_){}
 /* a #src= permalink outranks the draft — explicit intent wins */
 if(location.hash.indexOf('#src=')===0){
   inflateText(location.hash.slice(5)).then(t=>{
-    srcEl.value=t; setDirty(t!==ORIGINAL);
+    srcEl.value=t; setDirty();
     buildMap(); paint(null);
     if(serverOK) rerender();
   }).catch(()=>{});
-}
-async function downloadProject(){
-  if(selectionSession&&!await selectionSession.flush()){showWorkspacePane('properties');return;}
- if(!DESIGN_MODE||!designIsCurrent())return;
- downloadBlob(new Blob([JSON.stringify({version:1,format:LANG,source:srcEl.value,layout_state:layoutState},null,2)],{type:'application/json'}),FILENAME);
 }
 for(const id of ['projectexport','recompose','purpose-control']){const el=document.getElementById(id);if(el)el.hidden=!DESIGN_MODE;}
 if(DESIGN_MODE){const browse=document.querySelector('[data-i18n="foot_browse"]');if(browse)browse.hidden=true;}
@@ -3116,7 +3096,7 @@ if(DESIGN_MODE)document.getElementById("design-purpose").value=layoutState?.purp
  });
  const failed=error=>{status.textContent=String(error.message||error);};
  async function readResponse(url,body,headers={'Content-Type':'application/json'}){
-   const r=await fetch(url,{method:'POST',headers,body});
+   const r=await studioRequest(url,{method:'POST',headers,body});
    if(!r.ok)throw Error(await r.text());
    return r.json();
  }
@@ -3309,7 +3289,7 @@ if(DESIGN_MODE)document.getElementById("design-purpose").value=layoutState?.purp
    const opened=requestNumber;
    let entries;
    try{
-     const response=await fetch('/api/cloud-templates');
+     const response=await studioRequest('/api/cloud-templates');
      if(!response.ok)throw Error(await response.text());
      entries=await response.json();
    }catch(e){if(opened===requestNumber)notice.textContent=e.message;return;}
@@ -3462,7 +3442,7 @@ if(DESIGN_MODE)document.getElementById("design-purpose").value=layoutState?.purp
    const version=++generation;
    const params=new URLSearchParams({official:official.checked?'1':'0',q:q.value.trim(),provider:provider.value.trim(),category:category.value.trim(),offset});
    try{
-     const res=await fetch('/api/services?'+params.toString());
+     const res=await studioRequest('/api/services?'+params.toString());
      if(!res.ok)throw Error(await res.text());
      const data=await res.json();
      if(version!==generation||panel.hidden)return;

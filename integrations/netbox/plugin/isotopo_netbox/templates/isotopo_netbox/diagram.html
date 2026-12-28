@@ -1,0 +1,22 @@
+{% extends 'base/layout.html' %}
+{% block title %}{{ scope }} · Topology{% endblock %}
+{% block content %}
+  <p><a href="{% url origin pk %}">← {{ kind|title }} · {{ scope }}</a></p>
+  {% if published %}
+    <div class="d-flex flex-wrap align-items-center gap-3 mb-3">
+      <h2 class="m-0 me-auto">{{ title }} · {{ projection }}</h2>
+      {% for key, label in layers.items %}
+        {% if key != layer %}<a href="?layer={{ key }}&amp;view={{ view }}">Show {% if key == "logical" %}VLAN membership{% else %}{{ label|lower }}{% endif %}</a>{% endif %}
+      {% endfor %}
+      {% for key, label in views.items %}
+        {% if key != view %}<a href="?layer={{ layer }}&amp;view={{ key }}">Show {{ label|lower }}</a>{% endif %}
+      {% endfor %}
+      <a class="btn btn-primary" download="{{ project }}" href="{% url 'plugins:isotopo_netbox:download' kind pk revision project %}">Download project</a>
+    </div>
+    {% url 'plugins:isotopo_netbox:download' kind pk revision image as image_url %}
+    <a href="{{ image_url }}"><img class="w-100" style="max-height:70vh;object-fit:contain" alt="{{ title }} · {{ projection }}" src="{{ image_url }}"></a>
+    <p class="text-secondary">Select the drawing to view it at full size. Only visible devices and explicit connections are included.</p>
+  {% else %}
+    <p>No diagram is available for your current inventory. Ask a NetBox administrator to publish this view.</p>
+  {% endif %}
+{% endblock %}

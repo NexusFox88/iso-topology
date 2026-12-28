@@ -1,0 +1,34 @@
+review-network:
+  stage: test
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_EVENT_TYPE == "detached"'
+  variables:
+    GIT_STRATEGY: clone
+    GIT_DEPTH: "0"
+    GIT_CHECKOUT: "false"
+    GIT_SUBMODULE_STRATEGY: none
+  before_script: []
+  after_script: []
+  services: []
+  dependencies: []
+  cache: []
+  allow_failure: false
+  script:
+    - >-
+      env -i PATH=/usr/local/bin:/usr/bin:/bin
+      CI_PIPELINE_SOURCE="$CI_PIPELINE_SOURCE"
+      CI_MERGE_REQUEST_EVENT_TYPE="$CI_MERGE_REQUEST_EVENT_TYPE"
+      CI_PROJECT_DIR="$CI_PROJECT_DIR"
+      CI_COMMIT_SHA="$CI_COMMIT_SHA"
+      CI_MERGE_REQUEST_DIFF_BASE_SHA="$CI_MERGE_REQUEST_DIFF_BASE_SHA"
+      PROJECT=network.isotopo.json POLICY=network.policy.json
+      BINARY=/opt/diagram/isotopo VERSION=0.29.1+bridge.1
+      node /opt/diagram/integrations/gitlab/check.mjs
+  artifacts:
+    expose_as: Network diagram review
+    name: "network-review-$CI_COMMIT_SHORT_SHA"
+    when: always
+    expire_in: 7 days
+    access: developer
+    paths:
+      - diagram-artifacts/review/

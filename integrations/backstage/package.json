@@ -1,0 +1,32 @@
+{
+  "name": "@nexusfox88/iso-topology-backstage",
+  "version": "0.1.0-alpha.1",
+  "description": "Read-only architecture diagrams for Backstage software catalog entities",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/NexusFox88/iso-topology.git",
+    "directory": "integrations/backstage"
+  },
+  "type": "module",
+  "exports": {
+    "./backend": { "types": "./backend.d.cts", "default": "./backend.cjs" },
+    "./frontend": { "types": "./frontend.d.ts", "default": "./frontend.js" }
+  },
+  "files": ["backend.cjs", "handler.cjs", "backend.d.cts", "frontend.js", "frontend.d.ts", "diagram.js", "diagram.css"],
+  "peerDependencies": {
+    "@backstage/backend-plugin-api": "^1.12.1",
+    "@backstage/catalog-model": "^1.10.4",
+    "@backstage/core-plugin-api": "^1.13.1",
+    "@backstage/plugin-catalog-node": "^4.0.0",
+    "@backstage/plugin-catalog-react": "^4.1.0",
+    "react": "^18.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@backstage/backend-plugin-api": { "optional": true },
+    "@backstage/core-plugin-api": { "optional": true },
+    "@backstage/plugin-catalog-node": { "optional": true },
+    "@backstage/plugin-catalog-react": { "optional": true },
+    "react": { "optional": true }
+  }
+}

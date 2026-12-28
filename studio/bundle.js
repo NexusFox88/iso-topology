@@ -209,8 +209,8 @@
       controller=new AbortController();
       download.disabled=true;
       try{
-        const response=await fetch('/api/bundle',{method:'POST',headers:{'Content-Type':'application/json'},
-          body:JSON.stringify({project,views:spec.value.trim()?spec.value:undefined,selection:selection(),note:note.value,approved:save?preview.revision:''}),signal:controller.signal});
+        const response=await studioRequest('/api/bundle',{method:'POST',headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({project:{...project,source:fileBinding.sourceForDisk(project.source)},views:spec.value.trim()?spec.value:undefined,selection:selection(),note:note.value,approved:save?preview.revision:''}),signal:controller.signal});
         if(!response.ok)throw new Error((await response.text()).trim());
         if(save){
           const file=await response.blob();

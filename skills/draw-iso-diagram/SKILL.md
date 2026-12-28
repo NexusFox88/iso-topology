@@ -102,6 +102,9 @@ supporting detail. Do not invent a representative endpoint for a real dependency
 - Advanced node appearances are opt-in. Preserve ordinary node defaults unless
   the user asks for advanced styling. Users need not know the backing technology.
 
+For a requested connection change, follow the [change review](references/change-review.md)
+before handing off a candidate or offering to save it.
+
 ## Deliver and continue
 
 Show the SVG inline when the client supports it, or provide a clickable file

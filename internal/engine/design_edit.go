@@ -35,7 +35,7 @@ func ApplyDesignOpFromResult(format string, src []byte, op editing.EditOp, optio
 		return src, DesignResult{}, err
 	}
 	options.Previous, options.Reflow = &state, false
-	after, err := designSceneForEdit(afterDoc, options, &before)
+	after, err := DesignSceneForEdit(afterDoc, options, &before)
 	if err != nil {
 		return src, DesignResult{}, err
 	}

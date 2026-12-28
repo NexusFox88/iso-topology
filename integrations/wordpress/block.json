@@ -1,0 +1,16 @@
+{
+  "apiVersion": 3,
+  "name": "iso-topology/diagram",
+  "title": "Architecture diagram",
+  "description": "Choose an iso-topology project and publish just the picture.",
+  "keywords": ["iso-topology", "network", "diagram"],
+  "category": "media",
+  "icon": "networking",
+  "supports": { "html": false, "align": ["wide", "full"] },
+  "editorScript": "iso-topology-editor",
+  "attributes": {
+    "url": { "type": "string", "default": "" },
+    "alt": { "type": "string", "default": "" },
+    "project": { "type": "string", "default": "" }
+  }
+}

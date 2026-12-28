@@ -1,0 +1,27 @@
+name: Check network diagrams
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          persist-credentials: false
+          path: base
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          path: proposal
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.26.2'
+          cache: false
+      - name: Install the pinned renderer
+        run: GOBIN="$RUNNER_TEMP/bin" go install github.com/NexusFox88/iso-topology/cmd/isotopo@v0.29.1
+      - name: Check both images with the base script
+        working-directory: proposal
+        run: PATH="$RUNNER_TEMP/bin:$PATH" python3 -I ../base/update.py --check

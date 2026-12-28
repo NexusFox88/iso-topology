@@ -95,6 +95,7 @@ func usage() {
   isotopo version
   `+driftUsage+`
   `+networkUsage+`
+  isotopo bridge < request.json
   `+reviewUsage+`
   `+verifyUsage+`
   `+bundleUsage+`

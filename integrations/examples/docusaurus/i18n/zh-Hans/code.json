@@ -1,0 +1,8 @@
+{
+  "diagram.top": { "message": "平面图" },
+  "diagram.iso": { "message": "等距图" },
+  "diagram.showIso": { "message": "查看机架" },
+  "diagram.showTop": { "message": "查看平面图" },
+  "diagram.open": { "message": "放大" },
+  "diagram.close": { "message": "关闭" }
+}

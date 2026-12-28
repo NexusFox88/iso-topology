@@ -1,0 +1,295 @@
+{
+  "version": "4.5",
+  "complete": true,
+  "sites": [
+    {
+      "id": 1,
+      "name": "West"
+    }
+  ],
+  "locations": [
+    {
+      "id": 4,
+      "name": "Lab"
+    }
+  ],
+  "racks": [
+    {
+      "id": 1,
+      "name": "Core",
+      "site": 1,
+      "location": 4
+    },
+    {
+      "id": 2,
+      "name": "Access",
+      "site": 1,
+      "location": 4
+    },
+    {
+      "id": 3,
+      "name": "Compute",
+      "site": 1,
+      "location": 4
+    }
+  ],
+  "devices": [
+    {
+      "id": 1,
+      "name": "Gateway",
+      "site": {
+        "id": 1
+      },
+      "location": {
+        "id": 4
+      },
+      "rack": {
+        "id": 1
+      },
+      "role": {
+        "slug": "router"
+      }
+    },
+    {
+      "id": 2,
+      "name": "Leaf A",
+      "site": {
+        "id": 1
+      },
+      "location": {
+        "id": 4
+      },
+      "rack": {
+        "id": 2
+      },
+      "role": {
+        "slug": "access-switch"
+      }
+    },
+    {
+      "id": 3,
+      "name": "Leaf B",
+      "site": {
+        "id": 1
+      },
+      "location": {
+        "id": 4
+      },
+      "rack": {
+        "id": 2
+      },
+      "role": {
+        "slug": "access-switch"
+      }
+    },
+    {
+      "id": 4,
+      "name": "Build",
+      "site": {
+        "id": 1
+      },
+      "location": {
+        "id": 4
+      },
+      "rack": {
+        "id": 3
+      },
+      "role": {
+        "slug": "server"
+      }
+    },
+    {
+      "id": 5,
+      "name": "Archive",
+      "site": {
+        "id": 1
+      },
+      "location": {
+        "id": 4
+      },
+      "rack": {
+        "id": 3
+      },
+      "role": {
+        "slug": "server"
+      }
+    }
+  ],
+  "interfaces": [
+    {
+      "id": 11,
+      "name": "eth1",
+      "device": {
+        "id": 1
+      },
+      "untagged_vlan": null,
+      "tagged_vlans": []
+    },
+    {
+      "id": 12,
+      "name": "eth2",
+      "device": {
+        "id": 1
+      },
+      "untagged_vlan": null,
+      "tagged_vlans": []
+    },
+    {
+      "id": 21,
+      "name": "eth1",
+      "device": {
+        "id": 2
+      },
+      "untagged_vlan": {
+        "id": 1
+      },
+      "tagged_vlans": []
+    },
+    {
+      "id": 28,
+      "name": "eth8",
+      "device": {
+        "id": 2
+      },
+      "untagged_vlan": null,
+      "tagged_vlans": []
+    },
+    {
+      "id": 31,
+      "name": "eth1",
+      "device": {
+        "id": 3
+      },
+      "untagged_vlan": {
+        "id": 2
+      },
+      "tagged_vlans": []
+    },
+    {
+      "id": 38,
+      "name": "eth8",
+      "device": {
+        "id": 3
+      },
+      "untagged_vlan": null,
+      "tagged_vlans": []
+    },
+    {
+      "id": 39,
+      "name": "eth9",
+      "device": {
+        "id": 3
+      },
+      "untagged_vlan": null,
+      "tagged_vlans": []
+    },
+    {
+      "id": 41,
+      "name": "eth1",
+      "device": {
+        "id": 4
+      },
+      "untagged_vlan": {
+        "id": 1
+      },
+      "tagged_vlans": []
+    },
+    {
+      "id": 51,
+      "name": "eth1",
+      "device": {
+        "id": 5
+      },
+      "untagged_vlan": {
+        "id": 2
+      },
+      "tagged_vlans": []
+    }
+  ],
+  "cables": [
+    {
+      "id": 1,
+      "label": "C01",
+      "a_terminations": [
+        {
+          "object_type": "dcim.interface",
+          "object_id": 11
+        }
+      ],
+      "b_terminations": [
+        {
+          "object_type": "dcim.interface",
+          "object_id": 21
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "label": "C02",
+      "a_terminations": [
+        {
+          "object_type": "dcim.interface",
+          "object_id": 12
+        }
+      ],
+      "b_terminations": [
+        {
+          "object_type": "dcim.interface",
+          "object_id": 31
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "label": "C17",
+      "a_terminations": [
+        {
+          "object_type": "dcim.interface",
+          "object_id": 28
+        }
+      ],
+      "b_terminations": [
+        {
+          "object_type": "dcim.interface",
+          "object_id": 41
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "label": "C18",
+      "a_terminations": [
+        {
+          "object_type": "dcim.interface",
+          "object_id": 39
+        }
+      ],
+      "b_terminations": [
+        {
+          "object_type": "dcim.interface",
+          "object_id": 51
+        }
+      ]
+    }
+  ],
+  "vlans": [
+    {
+      "id": 1,
+      "vid": 10,
+      "name": "Build"
+    },
+    {
+      "id": 2,
+      "vid": 20,
+      "name": "Storage"
+    }
+  ],
+  "addresses": [
+    {
+      "id": 1,
+      "address": "192.0.2.24/24",
+      "assigned_object_id": 41,
+      "assigned_object_type": "dcim.interface"
+    }
+  ]
+}

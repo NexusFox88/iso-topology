@@ -1,0 +1,24 @@
+---
+import { plan } from '../rendered.mjs'
+---
+<!doctype html>
+<html lang="en">
+  <head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>C17 · Operations</title></head>
+  <body>
+    <main>
+      <h1>Can we turn off Access A?</h1>
+      <p>Trace the orange line from Build 02. It now ends at B08. Rack A still needs power and an uplink.</p>
+      <Fragment set:html={plan} />
+      <a href={import.meta.env.BASE_URL+'briefing/'}>See the rack view →</a>
+    </main>
+  </body>
+</html>
+<style is:global>
+  :root{color-scheme:light dark}
+  body{max-width:900px;margin:3rem auto;padding:0 18px;font:17px/1.5 system-ui;background:#f8f9f6;color:#192838}
+  h1{font-size:clamp(24px,4vw,38px);line-height:1.15;letter-spacing:-.04em}
+  figure{margin:1em 0}figcaption{padding:.7em 0}
+  img{display:block;width:100%;max-height:62vh;object-fit:contain}
+  a{color:inherit;text-underline-offset:.24em}
+  @media(prefers-color-scheme:dark){body{background:#15171a;color:#edf1f4}}
+</style>

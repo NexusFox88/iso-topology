@@ -1,0 +1,20 @@
+<idea-plugin>
+  <id>io.github.nexusfox88.isotopology</id>
+  <name>iso-topology</name>
+  <vendor url="https://iso-topology.beauty">NexusFox88</vendor>
+  <version>0.1.0</version>
+  <idea-version since-build="251.26094" until-build="251.*"/>
+  <depends>com.intellij.modules.platform</depends>
+  <description>Preview local architecture diagrams in plan and isometric views, navigate to source and export SVG. Preview build for macOS on Apple Silicon.</description>
+  <extensions defaultExtensionNs="com.intellij">
+    <toolWindow id="iso-topology" anchor="right" factoryClass="io.github.nexusfox88.isotopology.DiagramWindow" icon="/cube.svg"/>
+  </extensions>
+  <actions>
+    <action id="iso-topology.preview" class="io.github.nexusfox88.isotopology.PreviewAction"
+            text="Preview Architecture Diagram" description="Open a local iso-topology diagram" icon="/cube.svg">
+      <add-to-group group-id="ProjectViewPopupMenu" anchor="last"/>
+      <add-to-group group-id="EditorPopupMenu" anchor="last"/>
+      <add-to-group group-id="ToolsMenu" anchor="last"/>
+    </action>
+  </actions>
+</idea-plugin>

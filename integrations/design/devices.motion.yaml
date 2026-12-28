@@ -1,0 +1,25 @@
+version: 1
+scenes:
+  - id: rack-path
+    title: Which switch feeds Rack 07?
+    summary: Follow the solid uplink to Leaf 01, then take the dashed downlink to the rack.
+    duration_ms: 5600
+    tracks:
+      - id: uplink
+        effect: trace
+        color: '#A33E0F'
+        start_ms: 150
+        steps:
+          - {from: ingress, to: switch, duration_ms: 1400, caption: Traffic reaches Leaf 01 from the edge.}
+      - id: active
+        effect: pulse
+        color: '#08736A'
+        start_ms: 1550
+        steps:
+          - {node: switch, face: top, duration_ms: 850, caption: Leaf 01 forwards the request.}
+      - id: downlink
+        effect: dashes
+        color: '#055950'
+        start_ms: 2400
+        steps:
+          - {from: switch, to: rack, duration_ms: 2450, caption: Follow the downlink around the bend to Rack 07.}

@@ -265,7 +265,7 @@ async function openMotion(target){
     const options={projection:projection.value,scene:params.scene??scene.value};
     status.textContent=t('Checking…','正在检查…');
     try{
-      const response=await fetch('/api/motion',{method:'POST',headers:{'Content-Type':'application/json'},signal:controller.signal,
+      const response=await studioRequest('/api/motion',{method:'POST',headers:{'Content-Type':'application/json'},signal:controller.signal,
         body:JSON.stringify({project,score,options,revision,download:params.download,change:params.change,add:params.add,organize:params.organize})});
       if(!response.ok)throw new Error((await response.text()).trim());
       if(params.download){

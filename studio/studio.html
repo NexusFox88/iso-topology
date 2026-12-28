@@ -29,6 +29,10 @@
   <button id="langtoggle" class="langbtn" onclick="toggleLang()" data-i18n-title="lang_title" title="Language · 语言">EN</button>
   <span id="live">checking renderer…</span>
 </header>
+<div id="save-conflict" hidden role="alert">
+  <span data-i18n="file_conflict">The file changed elsewhere. Auto-save paused. Download your draft before reloading.</span>
+  <button id="keep-draft" type="button" data-i18n="keep_draft">Download draft</button>
+</div>
 <nav class="commandbar" aria-label="Diagram tools">
   <div class="command-group">
     <button id="add-node" data-i18n-title="add_node" disabled onclick="addWorkspaceNode()" data-i18n="add_node">+ Node</button>

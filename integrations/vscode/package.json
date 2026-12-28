@@ -1,0 +1,208 @@
+{
+  "name": "iso-topology",
+  "publisher": "NexusFox88",
+  "displayName": "iso-topology",
+  "icon": "icon-192.png",
+  "description": "Open an architecture diagram, reconnect a cable and review the change against Git. Preview isometric and plan views beside the source.",
+  "version": "0.1.2",
+  "engines": {
+    "vscode": "^1.99.0"
+  },
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/NexusFox88/iso-topology.git"
+  },
+  "categories": [
+    "Visualization",
+    "Other"
+  ],
+  "main": "./extension.cjs",
+  "files": [
+    "extension.cjs",
+    "media/visual.js",
+    "office-network.isotopo.json",
+    "office-network.png",
+    "icon-192.png",
+    "file.svg",
+    "syntax.json",
+    "bin/",
+    "LICENSES/",
+    "README.md",
+    "LICENSE"
+  ],
+  "activationEvents": [
+    "onLanguage:iso-topology"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false,
+      "description": "The preview uses a local executable."
+    },
+    "virtualWorkspaces": false
+  },
+  "contributes": {
+    "walkthroughs": [
+      {
+        "id": "office",
+        "title": "Edit an office network diagram",
+        "description": "Rename one device and check its wiring.",
+        "when": "isWorkspaceTrusted && !virtualWorkspace",
+        "steps": [
+          {
+            "id": "create",
+            "title": "Start with a copy",
+            "description": "Keep the suggested filename to open an editable copy.\n\n[Create a diagram](command:isoTopology.newExample)\n\nIn your copy, select the orange Build 02. Rename it to Build 03. Choose Apply edit, then Compare with example.",
+            "media": {
+              "image": "office-network.png",
+              "altText": "C17 connects Build 02 to Access B in the office network."
+            },
+            "completionEvents": [
+              "onContext:isoTopology.exampleCreated"
+            ]
+          }
+        ]
+      }
+    ],
+    "configurationDefaults": {
+      "[iso-topology]": {
+        "editor.wordWrap": "off",
+        "editor.colorDecorators": false
+      }
+    },
+    "languages": [
+      {
+        "id": "iso-topology",
+        "aliases": [
+          "iso-topology"
+        ],
+        "extensions": [
+          ".isotopo.json"
+        ],
+        "icon": {
+          "light": "./file.svg",
+          "dark": "./file.svg"
+        }
+      }
+    ],
+    "grammars": [
+      {
+        "language": "iso-topology",
+        "scopeName": "source.json.isotopo",
+        "path": "./syntax.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "isoTopology.preview",
+        "title": "Open Preview to the Side",
+        "category": "iso-topology",
+        "icon": "$(open-preview)"
+      },
+      {
+        "command": "isoTopology.previewSource",
+        "title": "Preview with Source",
+        "category": "iso-topology",
+        "icon": "$(open-preview)"
+      },
+      {
+        "command": "isoTopology.edit",
+        "title": "Edit Diagram to the Side",
+        "category": "iso-topology",
+        "icon": "$(edit)"
+      },
+      {
+        "command": "isoTopology.export",
+        "title": "Export Current SVG",
+        "category": "iso-topology"
+      },
+      {
+        "command": "isoTopology.openDiagram",
+        "title": "Open as Diagram",
+        "icon": "$(type-hierarchy)",
+        "category": "iso-topology"
+      },
+      {
+        "command": "isoTopology.newExample",
+        "title": "New Diagram from Example…",
+        "category": "iso-topology"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "isoTopology.previewSource",
+          "when": "resourceScheme == file && resourceFilename =~ /\\.isotopo\\.json$/ && isWorkspaceTrusted && activeCustomEditorId != isoTopology.visual",
+          "group": "navigation@2"
+        },
+        {
+          "command": "isoTopology.preview",
+          "when": "resourceFilename =~ /\\.isotopo\\.json$/ && isWorkspaceTrusted",
+          "group": "1_open@1"
+        },
+        {
+          "command": "isoTopology.openDiagram",
+          "when": "resourceFilename =~ /\\.isotopo\\.json$/ && isWorkspaceTrusted && activeCustomEditorId != isoTopology.visual",
+          "group": "navigation@1"
+        },
+        {
+          "command": "isoTopology.edit",
+          "when": "resourceFilename =~ /\\.isotopo\\.json$/ && isWorkspaceTrusted && activeCustomEditorId != isoTopology.visual",
+          "group": "1_open"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "isoTopology.preview",
+          "when": "isWorkspaceTrusted && (resourceExtname == .yaml || resourceExtname == .yml || resourceExtname == .json)"
+        },
+        {
+          "command": "isoTopology.previewSource",
+          "when": "resourceScheme == file && resourceFilename =~ /\\.isotopo\\.json$/ && isWorkspaceTrusted && activeCustomEditorId != isoTopology.visual"
+        },
+        {
+          "command": "isoTopology.export",
+          "when": "isWorkspaceTrusted && isoTopology.previewAvailable"
+        },
+        {
+          "command": "isoTopology.edit",
+          "when": "resourceFilename =~ /\\.isotopo\\.json$/ && isWorkspaceTrusted && activeCustomEditorId != isoTopology.visual"
+        },
+        {
+          "command": "isoTopology.openDiagram",
+          "when": "resourceFilename =~ /\\.isotopo\\.json$/ && isWorkspaceTrusted && activeCustomEditorId != isoTopology.visual"
+        },
+        {
+          "command": "isoTopology.newExample",
+          "when": "isWorkspaceTrusted && !virtualWorkspace"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "isoTopology.openDiagram",
+          "when": "resourceScheme == file && resourceFilename =~ /\\.isotopo\\.json$/i && isWorkspaceTrusted",
+          "group": "navigation@2"
+        }
+      ],
+      "file/newFile": [
+        {
+          "command": "isoTopology.newExample",
+          "when": "isWorkspaceTrusted && !virtualWorkspace",
+          "group": "file"
+        }
+      ]
+    },
+    "customEditors": [
+      {
+        "viewType": "isoTopology.visual",
+        "displayName": "iso-topology Visual Editor",
+        "selector": [
+          {
+            "filenamePattern": "*.isotopo.json"
+          }
+        ],
+        "priority": "option"
+      }
+    ]
+  }
+}

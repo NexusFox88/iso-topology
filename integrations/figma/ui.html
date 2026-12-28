@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<style>
+*{box-sizing:border-box}body{margin:16px;font:13px/1.45 Inter,system-ui,sans-serif;color:var(--figma-color-text,#202124);background:var(--figma-color-bg,white)}
+header,footer,section{display:flex;align-items:center;justify-content:space-between;gap:8px}header{margin-bottom:12px}
+strong{font-size:14px}header span{color:var(--figma-color-text-secondary,#535c65)}
+input,select,button{font:inherit;color:inherit;border:1px solid var(--figma-color-border,#c8ccd0);background:var(--figma-color-bg,#fff);padding:7px 10px;min-width:0}
+button{cursor:pointer;font-weight:550}button:disabled{opacity:.5;cursor:default}
+button:hover:enabled{border-color:currentColor}section{margin:12px 0}label{display:grid;gap:4px}label:first-child{flex:1}
+figure{margin:0;display:grid;place-items:center;height:214px;background:var(--figma-color-bg-secondary,#f3f4f6);overflow:hidden;text-align:center}
+img{width:100%;height:214px;object-fit:contain}p{margin:10px 0;min-height:38px;overflow-wrap:anywhere}
+button.primary{background:var(--figma-color-bg-brand,#195fc5);border-color:transparent;color:var(--figma-color-text-onbrand,white)}
+footer button{flex:1}footer .primary{order:-1}p[role=alert]{color:var(--figma-color-text-danger,#b32319)}
+</style><header><strong>iso-topology</strong><span id="editor"></span><button id="pick">Choose files…</button></header>
+<input id="files" type="file" multiple accept=".svg,.json" hidden>
+<figure id="preview">Choose an SVG to insert a copy.</figure>
+<section><label>Project reference<input id="ref" placeholder="office-network" maxlength="96" autocomplete="off"></label>
+<label>View<select id="view"><option value="plan.svg">Plan</option><option value="isometric.svg">Isometric</option></select></label></section>
+<footer><button id="insert" class="primary" disabled>Insert copy</button><button id="update" hidden disabled>Update drawing</button><button id="relink" hidden>Restore link</button></footer>
+<p id="notice" role="status">For a linked drawing, select the SVG, project.isotopo.json and layers.json together.</p>
+<script>/* picker */</script></html>

@@ -592,6 +592,13 @@ func buildChain(keys []string, v string, bare bool) string {
 
 // flowEntryColon skips colons inside quoted keys, such as content digests.
 func flowEntryColon(s string) int {
+	return flowDelimiter(s, ':')
+}
+
+// Find the key separator or the matching outer brace before a trailing
+// comment. Quoted labels may contain both delimiters.
+func flowDelimiter(s string, delim byte) int {
+	depth := 0
 	var quote byte
 	for i := 0; i < len(s); i++ {
 		c := s[i]
@@ -608,9 +615,20 @@ func flowEntryColon(s string) int {
 				quote = 0
 			}
 		} else if c == '"' || c == '\'' {
-			quote = c
-		} else if c == ':' {
-			return i
+			// An apostrophe inside a plain label is literal.
+			before := strings.TrimRight(s[:i], " \t")
+			if before == "" || strings.ContainsRune("{[,:", rune(before[len(before)-1])) {
+				quote = c
+			}
+		} else if c == '{' {
+			depth++
+		} else {
+			if c == '}' {
+				depth--
+			}
+			if c == delim && depth == 0 {
+				return i
+			}
 		}
 	}
 	return -1
@@ -690,6 +708,17 @@ func SetFieldRaw(src string, startLine int, path []string, value string) (string
 	return setFieldImpl(src, startLine, path, value, true)
 }
 
+// Braces in a block value or its comment do not make the item a flow map.
+func startsFlowItem(line string) bool {
+	item := strings.TrimSpace(line)
+	if strings.HasPrefix(item, "- ") || strings.HasPrefix(item, "-\t") {
+		item = strings.TrimSpace(item[1:])
+	} else if !strings.HasPrefix(item, "{") {
+		item = strings.TrimSpace(item[flowEntryColon(item)+1:])
+	}
+	return strings.HasPrefix(item, "{")
+}
+
 func setFieldImpl(src string, startLine int, path []string, value string, bare bool) (string, bool) {
 	lines := strings.Split(src, "\n")
 	if startLine < 0 || startLine >= len(lines) {
@@ -699,8 +728,9 @@ func setFieldImpl(src string, startLine int, path []string, value string, bare b
 	// Flow-form item: the whole element lives in `{ … }`.
 	// The braces may span multiple lines (e.g. a connector with a long label).
 	// Collapse to a single string, edit, then replace the line span.
-	if open := strings.Index(line, "{"); open >= 0 {
-		if close := strings.LastIndex(line, "}"); close > open {
+	if open := strings.Index(line, "{"); open >= 0 && startsFlowItem(line) {
+		if tail := flowDelimiter(line[open:], '}'); tail > 0 {
+			close := open + tail
 			// Single-line flow map.
 			lines[startLine] = line[:open] + setInInlineMap(line[open:close+1], path, value, bare) + line[close+1:]
 			return strings.Join(lines, "\n"), true
@@ -719,7 +749,7 @@ func setFieldImpl(src string, startLine int, path []string, value string, bare b
 		}
 	}
 	if len(path) == 1 {
-		return upsertScalar(src, startLine, path[0], value, bare)
+		return upsertScalar(lines, startLine, path[0], value, bare), true
 	}
 	// Block-form item: descend into path[0].
 	itemIndent := indentOf(line)
@@ -739,25 +769,25 @@ func setFieldImpl(src string, startLine int, path []string, value string, bare b
 		if indentOf(lines[k]) != childIndent || !keyRe.MatchString(lines[k]) {
 			continue
 		}
-		rest := strings.TrimSpace(lines[k][strings.Index(lines[k], ":")+1:])
+		prefix, rest, suffix := splitField(lines[k])
 		switch {
 		case strings.HasPrefix(rest, "{"):
-			open := strings.Index(lines[k], "{")
-			close := strings.LastIndex(lines[k], "}")
-			lines[k] = lines[k][:open] + setInInlineMap(lines[k][open:close+1], path[1:], value, bare) + lines[k][close+1:]
+			if !strings.HasSuffix(rest, "}") {
+				return src, false
+			}
+			lines[k] = prefix + setInInlineMap(rest, path[1:], value, bare) + suffix
 			return strings.Join(lines, "\n"), true
 		case rest == "" || strings.HasPrefix(rest, "&"):
 			return setFieldImpl(strings.Join(lines, "\n"), k, path[1:], value, bare) // recurse into sub-block
 		default:
-			pre := lines[k][:strings.Index(lines[k], ":")+1]
-			lines[k] = pre + " " + buildChain(path[1:], value, bare)
+			lines[k] = prefix + buildChain(path[1:], value, bare) + suffix
 			return strings.Join(lines, "\n"), true
 		}
 	}
 	if value == "" {
 		return strings.Join(lines, "\n"), true
 	}
-	newLine := strings.Repeat(" ", childIndent) + path[0] + ": " + buildChain(path[1:], value, bare)
+	newLine := strings.Repeat(" ", childIndent) + path[0] + ": " + buildChain(path[1:], value, bare) + lineCR(line)
 	out := append([]string{}, lines[:startLine+1]...)
 	out = append(out, newLine)
 	out = append(out, lines[startLine+1:]...)
@@ -796,52 +826,21 @@ func yamlScalar(v string) string {
 	return `"` + s + `"`
 }
 
-// upsertScalar sets `key: value` inside the node/edge block at startLine
-// (flow or block form), preserving comments/formatting. An empty value
-// removes the key. Mirrors UpsertInlineKey's surgery for scalar values.
-func upsertScalar(src string, startLine int, key, value string, bare bool) (string, bool) {
-	lines := strings.Split(src, "\n")
-	if startLine < 0 || startLine >= len(lines) {
-		return src, false
-	}
+// upsertScalar edits a block item. Flow maps are handled by setFieldImpl.
+func upsertScalar(lines []string, startLine int, key, value string, bare bool) string {
 	itemIndent := indentOf(lines[startLine])
 	childIndent := itemIndent + 2
 	remove := value == ""
-
-	editFlowMap := func(l string) string {
-		l = regexp.MustCompile(`,?\s*`+regexp.QuoteMeta(key)+`:\s*("(?:[^"\\]|\\.)*"|[^,}]*)`).ReplaceAllString(l, "")
-		if !remove {
-			val := fmt.Sprintf("%s: %s, ", key, scalarOf(value, bare))
-			if i := strings.Index(l, "{"); i >= 0 {
-				l = l[:i+1] + " " + val + strings.TrimLeft(l[i+1:], " ")
-			}
-		}
-		l = regexp.MustCompile(`\{\s*,`).ReplaceAllString(l, "{ ")
-		l = regexp.MustCompile(`,\s*,`).ReplaceAllString(l, ", ")
-		l = regexp.MustCompile(`,\s*\}`).ReplaceAllString(l, " }")
-		return l
-	}
-	if strings.Contains(lines[startLine], "{") && strings.Contains(lines[startLine], "}") {
-		lines[startLine] = editFlowMap(lines[startLine])
-		return strings.Join(lines, "\n"), true
-	}
-	if collapsed, lastLine := collapseFlowMap(lines, startLine); collapsed != "" {
-		edited := editFlowMap(collapsed)
-		out := append([]string{}, lines[:startLine]...)
-		out = append(out, edited)
-		out = append(out, lines[lastLine+1:]...)
-		return strings.Join(out, "\n"), true
-	}
-
 	// Block form. The anchor key on the start line (`- key: value`) is edited
 	// in place; never removed (it holds the item together).
 	if m := regexp.MustCompile(`^(\s*-\s*)` + regexp.QuoteMeta(key) + `:`).FindStringSubmatch(lines[startLine]); m != nil {
 		if !remove {
-			end, comment := blockScalarTail(lines, startLine, len(lines), len(m[1]))
-			lines[startLine] = m[1] + key + ": " + scalarOf(value, bare) + comment
+			prefix, old, suffix := splitField(lines[startLine])
+			end := scalarEnd(lines, startLine, len(lines), len(m[1]), old)
+			lines[startLine] = prefix + scalarOf(value, bare) + suffix
 			lines = append(lines[:startLine+1], lines[end:]...)
 		}
-		return strings.Join(lines, "\n"), true
+		return strings.Join(lines, "\n")
 	}
 	blockEnd := len(lines)
 	for i := startLine + 1; i < len(lines); i++ {
@@ -854,28 +853,27 @@ func upsertScalar(src string, startLine int, key, value string, bare bool) (stri
 		}
 	}
 	keyRe := regexp.MustCompile(`^\s*` + regexp.QuoteMeta(key) + `:`)
-	newLine := strings.Repeat(" ", childIndent) + key + ": " + scalarOf(value, bare)
 	for i := startLine + 1; i < blockEnd; i++ {
 		if indentOf(lines[i]) == childIndent && keyRe.MatchString(lines[i]) {
+			prefix, old, suffix := splitField(lines[i])
+			end := scalarEnd(lines, i, blockEnd, childIndent, old)
 			out := append([]string{}, lines[:i]...)
 			if !remove {
-				_, comment := blockScalarTail(lines, i, blockEnd, childIndent)
-				out = append(out, newLine+comment)
-			} else if _, comment := blockScalarTail(lines, i, blockEnd, childIndent); comment != "" {
-				out = append(out, strings.Repeat(" ", childIndent)+strings.TrimSpace(comment))
+				out = append(out, prefix+scalarOf(value, bare)+suffix)
+			} else if strings.Contains(suffix, "#") {
+				out = append(out, strings.Repeat(" ", childIndent)+strings.TrimLeft(suffix, " \t"))
 			}
-			end, _ := blockScalarTail(lines, i, blockEnd, childIndent)
 			out = append(out, lines[end:]...)
-			return strings.Join(out, "\n"), true
+			return strings.Join(out, "\n")
 		}
 	}
 	if remove {
-		return strings.Join(lines, "\n"), true
+		return strings.Join(lines, "\n")
 	}
 	out := append([]string{}, lines[:startLine+1]...)
-	out = append(out, newLine)
+	out = append(out, strings.Repeat(" ", childIndent)+key+": "+scalarOf(value, bare)+lineCR(lines[startLine]))
 	out = append(out, lines[startLine+1:]...)
-	return strings.Join(out, "\n"), true
+	return strings.Join(out, "\n")
 }
 
 // FindPartIDLine returns the line index of `id: <id>` (with optional
@@ -884,7 +882,7 @@ func FindPartIDLine(src, id string) int {
 	// Match `id: <id>` in both block form (`- id: c` / `id: c`) and flow
 	// form (`- { id: c, … }`). The id is bounded by a comma, brace,
 	// whitespace, or line end so "c" never matches "client".
-	re := regexp.MustCompile(`(?:^|[-{,]\s*)id:\s*"?` + regexp.QuoteMeta(id) + `"?\s*(?:,|}|$)`)
+	re := regexp.MustCompile(`(?:^|[-{,]\s*)id:\s*"?` + regexp.QuoteMeta(id) + `"?(?:\s+#|\s*(?:,|}|$))`)
 	for i, l := range strings.Split(src, "\n") {
 		if re.MatchString(l) {
 			return i
@@ -970,7 +968,7 @@ func itemEnd(lines []string, start int) int {
 // `- id: x` / `- shape: …\n  id: x` forms, at any nesting depth).
 func findPartItemRange(src, id string) (int, int, bool) {
 	lines := strings.Split(src, "\n")
-	reDash := regexp.MustCompile(`(?:^|[-{,]\s*)id:\s*"?` + regexp.QuoteMeta(id) + `"?\s*(?:,|}|$)`)
+	reDash := regexp.MustCompile(`(?:^|[-{,]\s*)id:\s*"?` + regexp.QuoteMeta(id) + `"?(?:\s+#|\s*(?:,|}|$))`)
 	reIndented := regexp.MustCompile(`^\s*id:\s*"?` + regexp.QuoteMeta(id) + `"?\s*$`)
 	idLine := -1
 	for i, l := range lines {
@@ -1775,15 +1773,47 @@ func mustParse(src string) map[string]interface{} {
 	return m
 }
 
-// A block scalar occupies its header and indented content. Replacing only the
-// header leaves literal text behind as malformed YAML. Blank lines after the
-// last content line and sibling comments belong to the surrounding source.
-var blockScalarHeader = regexp.MustCompile(`:\s*[|>](?:[1-9][+-]?|[+-][1-9]?|)([ \t]*(?:#.*)?)$`)
+// A hash begins a comment only after whitespace outside a quoted value.
+// Keep whitespace and the CR from a CRLF line outside the replacement span.
+var quotedField = regexp.MustCompile(`^(?:"(?:[^"\\]|\\.)*"|'(?:[^']|'')*')`)
+var fieldComment = regexp.MustCompile(`[ \t]+#`)
 
-func blockScalarTail(lines []string, line, limit, keyIndent int) (int, string) {
-	match := blockScalarHeader.FindStringSubmatch(lines[line])
-	if match == nil {
-		return line + 1, ""
+func splitField(line string) (prefix, value, suffix string) {
+	start := flowEntryColon(line) + 1
+	raw := strings.TrimSuffix(line[start:], "\r")
+	trimmed := strings.TrimLeft(raw, " \t")
+	if trimmed == "" || strings.HasPrefix(trimmed, "#") {
+		return line[:start] + " ", "", line[start:]
+	}
+	start += len(raw) - len(trimmed)
+	end := len(trimmed)
+	if quoted := quotedField.FindString(trimmed); quoted != "" {
+		end = len(quoted)
+	} else if strings.HasPrefix(trimmed, "{") {
+		if close := flowDelimiter(trimmed, '}'); close >= 0 {
+			end = close + 1
+		}
+	} else if comment := fieldComment.FindStringIndex(trimmed); comment != nil {
+		end = comment[0]
+	}
+	value = strings.TrimRight(trimmed[:end], " \t")
+	return line[:start], value, line[start+len(value):]
+}
+
+func lineCR(line string) string {
+	if strings.HasSuffix(line, "\r") {
+		return "\r"
+	}
+	return ""
+}
+
+// A block scalar occupies its header and indented content. Blank lines after
+// the last content line and sibling comments belong to the surrounding source.
+var blockScalarHeader = regexp.MustCompile(`^[|>](?:[1-9][+-]?|[+-][1-9]?|)$`)
+
+func scalarEnd(lines []string, line, limit, keyIndent int, value string) int {
+	if !blockScalarHeader.MatchString(value) {
+		return line + 1
 	}
 	end := line + 1
 	for i := line + 1; i < limit; i++ {
@@ -1795,9 +1825,5 @@ func blockScalarTail(lines []string, line, limit, keyIndent int) (int, string) {
 		}
 		end = i + 1
 	}
-	comment := match[1]
-	if !strings.Contains(comment, "#") {
-		comment = ""
-	}
-	return end, comment
+	return end
 }

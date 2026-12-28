@@ -1,0 +1,25 @@
+# Office network
+
+The orange cable runs from **Access B / B08** to **Build 02**. Check the patch in plan view, then use the rack view to locate the workstation.
+
+[Open the editable project](office.isotopo.json) · [Follow the change in detail](https://iso-topology.beauty/solutions/office-network)
+
+## Cable schedule
+
+![C17 lands on Access B port B08](images/top.svg)
+
+## Rack view
+
+![Build 02 on the south side of the network](images/iso.svg)
+
+## Update both views
+
+Install [iso-topology 0.29.1](https://github.com/NexusFox88/iso-topology/releases/tag/v0.29.1) and Python 3.10 or later. Run from the folder containing this README.
+
+```sh
+isotopo studio office.isotopo.json
+python3 update.py
+python3 update.py --check
+```
+
+Save the project in Studio before regenerating the images. Commit the project and both SVGs together. The included GitHub Actions workflow rebuilds both views on pull requests. It checks whether the images are current. Review the actual cable change separately.

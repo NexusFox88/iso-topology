@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OfficeApp xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="TaskPaneApp">
+  <Id>15b2b167-4b39-44a7-838d-7b242ee2485a</Id>
+  <Version>0.1.0.0</Version>
+  <ProviderName>iso-topology</ProviderName>
+  <DefaultLocale>en-US</DefaultLocale>
+  <DisplayName DefaultValue="iso-topology"/>
+  <Description DefaultValue="Place or refresh a diagram in the current presentation."/>
+  <SupportUrl DefaultValue="https://iso-topology.beauty/"/>
+  <Hosts><Host Name="Presentation"/></Hosts>
+  <DefaultSettings><SourceLocation DefaultValue="https://localhost:3443/slides.html"/></DefaultSettings>
+  <Permissions>ReadWriteDocument</Permissions>
+</OfficeApp>

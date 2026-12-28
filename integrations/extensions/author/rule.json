@@ -1,0 +1,5 @@
+{
+  "version": 1,
+  "facts": {"n9f4db7232e52e2b": {"exposure": "private"}},
+  "rules": [{"id": "no-public-database", "databases": ["n9f4db7232e52e2b"]}]
+}

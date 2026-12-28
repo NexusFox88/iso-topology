@@ -1,0 +1,22 @@
+{
+  "name": "iso-topology-integrations",
+  "version": "0.1.0-alpha.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "package:vscode": "bash vscode/package.sh"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.4",
+    "@vscode/test-electron": "2.5.2",
+    "@vscode/vsce": "3.6.2",
+    "esbuild": "0.25.12",
+    "js-sha256": "0.11.1",
+    "markdown-it": "14.4.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "vue": "3.5.48",
+    "yaml": "2.8.3"
+  }
+}

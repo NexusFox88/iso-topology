@@ -88,7 +88,16 @@ var studioShell = studioAsset("studio.html")
 
 var studioCSS = studioAsset("font.css") + "\n" + studioAsset("studio.css") + "\n" + studioAsset("workbench.css") + "\n" + studioAsset("review.css") + "\n" + studioAsset("motion.css")
 
-var StudioJS = studioAsset("studio.js") + "\n" + studioAsset("review.js") + "\n" + studioAsset("project-copy.js") + "\n" + studioAsset("bundle.js") + "\n" + studioAsset("motion.js")
+var StudioJS = strings.Join([]string{
+	studioAsset("file-binding.js"),
+	studioAsset("host.js"),
+	studioAsset("export.js"),
+	studioAsset("studio.js"),
+	studioAsset("review.js"),
+	studioAsset("project-copy.js"),
+	studioAsset("bundle.js"),
+	studioAsset("motion.js"),
+}, "\n")
 
 var StudioSelectionJS = studioAsset("selection.js")
 
@@ -97,10 +106,16 @@ func TopologyHTML(svg, sourceText, sourceLang, sourceFilename string) string {
 	// first inline the CSS/JS into the shell, then fill in the per-render data.
 	page := strings.NewReplacer("{{CSS}}", studioCSS, "{{JS}}", StudioSelectionJS+"\n"+StudioJS).Replace(studioShell)
 	base := filepath.Base(sourceFilename)
+	// The HTML parser discards the first LF in a textarea and folds literal
+	// CRs. Keep the original text in defaultValue for lossless file saves.
+	sourceHTML := strings.ReplaceAll(html.EscapeString(sourceText), "\r", "&#13;")
+	if strings.HasPrefix(sourceHTML, "\n") {
+		sourceHTML = "\n" + sourceHTML
+	}
 	return strings.NewReplacer(
 		"{{LANG}}", html.EscapeString(sourceLang),
 		"{{SVG}}", svg,
-		"{{SRC}}", html.EscapeString(sourceText),
+		"{{SRC}}", sourceHTML,
 		"{{LANGQ}}", fmt.Sprintf("%q", sourceLang),
 		"{{PATHQ}}", fmt.Sprintf("%q", sourceFilename),
 		"{{FILE}}", html.EscapeString(base),

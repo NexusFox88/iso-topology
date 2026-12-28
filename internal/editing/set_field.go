@@ -93,6 +93,64 @@ func isCleanID(s string) bool {
 }
 
 func applySetField(src []byte, op EditOp) ([]byte, error) {
+	return setFieldOnDocument(src, op, nil)
+}
+
+// PreviewFieldEdit reuses the accepted project for the target lookup and
+// returns a parsed document with no unknown keys. The caller must have matched
+// the exact YAML project. Use the regular edit path for any other case,
+// including failures, so it can report the original diagnostic.
+func PreviewFieldEdit(src string, op EditOp, before DesignResult, maxBytes int) ([]byte, *model.Document) {
+	if op.Kind != "set-field" || before.document == nil || len(op.Fields) == 0 {
+		return nil, nil
+	}
+	// Only captions and connector endpoints leave the layout state intact.
+	switch op.Target {
+	case "node":
+		if len(op.Fields) != 1 || op.Fields["label"] == "" {
+			return nil, nil
+		}
+	case "edge":
+		for key, value := range op.Fields {
+			if value == "" || (key != "from" && key != "to" && key != "label") {
+				return nil, nil
+			}
+		}
+	default:
+		return nil, nil
+	}
+	if yamledit.ExpandInlineParts(src) != src {
+		return nil, nil
+	}
+	next, err := setFieldOnDocument([]byte(src), op, before.document)
+	if err != nil || len(next) > maxBytes {
+		return nil, nil
+	}
+	next = PreservePlainLabel(src, next, op)
+	parsed := input.ParseKnownYAML(next)
+	if parsed == nil {
+		return nil, nil
+	}
+	if op.Target == "node" {
+		if part := scenepkg.FindPart(parsed, op.ID); part == nil || part.Label != op.Fields["label"] {
+			return nil, nil
+		}
+	} else {
+		root := parsed.Scene()
+		if root == nil || op.CI < 0 || op.CI >= len(root.Connectors) || root.Connectors[op.CI] == nil {
+			return nil, nil
+		}
+		c := root.Connectors[op.CI]
+		for key, got := range map[string]string{"from": c.From, "to": c.To, "label": c.Label} {
+			if want, changed := op.Fields[key]; changed && got != want {
+				return nil, nil
+			}
+		}
+	}
+	return next, parsed
+}
+
+func setFieldOnDocument(src []byte, op EditOp, known *model.Document) ([]byte, error) {
 	out := string(src)
 	// Work on a private copy — foldIconColor may return op.Fields itself, and we
 	// mutate (delete "id") below.
@@ -107,11 +165,14 @@ func applySetField(src []byte, op EditOp) ([]byte, error) {
 		for _, key := range []string{"from", "to"} {
 			ref := fields[key]
 			if _, anchor, explicit := model.SplitConnectorRef(ref); explicit && strings.HasPrefix(anchor, "port-") {
-				doc, err := input.Parse(src)
-				if err != nil {
-					return src, err
+				if known == nil {
+					var err error
+					known, err = input.Parse(src)
+					if err != nil {
+						return src, err
+					}
 				}
-				if err := checkEditEndpoint(doc, ref, ""); err != nil {
+				if err := checkEditEndpoint(known, ref, ""); err != nil {
 					return src, fmt.Errorf("set-field %s: %w", key, err)
 				}
 			}
@@ -120,7 +181,12 @@ func applySetField(src []byte, op EditOp) ([]byte, error) {
 	// Guard: the node target must exist (an id-only rename otherwise no-ops
 	// silently, unlike every other op which reports "not found").
 	if op.Target == "node" {
-		if doc, err := input.Parse(src); err == nil && scenepkg.FindPart(doc, op.ID) == nil {
+		if known == nil {
+			if doc, err := input.Parse(src); err == nil {
+				known = doc
+			}
+		}
+		if known != nil && scenepkg.FindPart(known, op.ID) == nil {
 			return src, fmt.Errorf("set-field: target %q not found", op.ID)
 		}
 	}

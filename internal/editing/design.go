@@ -50,13 +50,15 @@ type designCandidate struct {
 // using actual routed output, and returns one consistent drawing/report pair.
 // It never writes automatic positions or presentation defaults into the source.
 func DesignScene(doc *model.Document, opts DesignOptions, evaluate func(*model.Document) (render.SceneResult, diagnostics.RenderReport)) (DesignResult, error) {
-	return DesignSceneForEdit(doc, opts, evaluate, nil)
+	return DesignSceneForEdit(doc, opts, func(d *model.Document, _ float64) (render.SceneResult, diagnostics.RenderReport) {
+		return evaluate(d)
+	}, nil)
 }
 
 // DesignSceneForEdit can retain an established composition when the
 // submitted edit introduces no new visual defect. It still renders and checks
 // the full result; insertion repair remains available for regressions.
-func DesignSceneForEdit(doc *model.Document, opts DesignOptions, evaluate func(*model.Document) (render.SceneResult, diagnostics.RenderReport), accepted *DesignResult) (DesignResult, error) {
+func DesignSceneForEdit(doc *model.Document, opts DesignOptions, renderAt func(*model.Document, float64) (render.SceneResult, diagnostics.RenderReport), accepted *DesignResult) (DesignResult, error) {
 	if doc == nil || doc.Scene() == nil {
 		return DesignResult{}, fmt.Errorf("design requires one scene")
 	}
@@ -87,6 +89,9 @@ func DesignSceneForEdit(doc *model.Document, opts DesignOptions, evaluate func(*
 	}
 	if err := layout.ValidateLayoutState(doc.Scene(), opts.Previous); err != nil {
 		return DesignResult{}, err
+	}
+	evaluate := func(d *model.Document) (render.SceneResult, diagnostics.RenderReport) {
+		return renderAt(d, width)
 	}
 	preserveWords := opts.Previous != nil && !opts.Reflow && opts.Previous.Presentation == "whole-words"
 	base := designDefaults(doc, preserveWords)
@@ -658,7 +663,15 @@ func (r DesignResult) Fields(format string, src []byte, kind, id string, ci int)
 }
 
 func observeDesignOutput(scene render.SceneResult, report *diagnostics.RenderReport, width float64) map[int]float64 {
-	report.Display = diagnostics.ObserveDisplayReadability(scene.SVG, width)
+	// Keep a single target in the submitted report. A partial report may
+	// have failed at a different width, so measure that case independently.
+	if d := report.Display; d != nil && d.Status == "complete" && len(d.Targets) > 0 && d.Targets[0].Width == width {
+		selected := *d
+		selected.Targets = d.Targets[:1:1]
+		report.Display = &selected
+	} else {
+		report.Display = diagnostics.ObserveDisplayReadability(scene.SVG, width)
+	}
 	if d := report.Display; d != nil && d.AspectRatio > 0 && (d.AspectRatio > 3 || d.AspectRatio < 1.0/3) {
 		report.Defects = append(report.Defects, diagnostics.ReportDefect{Kind: "composition-aspect", Severity: "warning", Location: "canvas", Message: "The submitted viewport is more than 3:1; inspect the complete diagram at the intended display width or recompose unlocked nodes."})
 	}

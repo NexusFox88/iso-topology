@@ -145,3 +145,38 @@ func TestObservedDesignPreviewKeepsSubmittedGeometry(t *testing.T) {
 		}
 	}
 }
+
+func TestCandidateDisplayReportMatchesFullEvaluation(t *testing.T) {
+	raw, err := os.ReadFile("docs/assets/office-network/before.isotopo.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	p, err := iso.ParseDesignProject(raw)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, projection := range []string{"iso", "top"} {
+		t.Run(projection, func(t *testing.T) {
+			doc, err := iso.ParseYAML([]byte(p.Source))
+			if err != nil {
+				t.Fatal(err)
+			}
+			doc.Canvas.Projection = projection
+			opts := iso.DesignOptions{Previous: &p.State}
+			got, err := engine.DesignScene(doc, opts)
+			if err != nil {
+				t.Fatal(err)
+			}
+			want, err := editing.DesignScene(doc, opts, engine.RenderSceneWithReport)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if got.Report.Display == nil || len(got.Report.Display.Targets) != 1 || got.Report.Display.Targets[0].Width != got.State.DisplayWidth {
+				t.Fatal("missing actual display width")
+			}
+			if !reflect.DeepEqual(got.Report, want.Report) || got.Candidate != want.Candidate || got.Scene.SVG != want.Scene.SVG {
+				t.Fatal("deferring the display pass changed the chosen drawing or its report")
+			}
+		})
+	}
+}

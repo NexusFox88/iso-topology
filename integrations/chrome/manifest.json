@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "iso-topology local preview",
+  "description": "Inspect an editable architecture project in a separate tab. Choose one local file to start.",
+  "version": "0.1.0",
+  "minimum_chrome_version": "120",
+  "action": {
+    "default_title": "Open a local diagram",
+    "default_popup": "open.html"
+  },
+  "content_security_policy": {
+    "extension_pages": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-src 'none'; form-action 'none'"
+  }
+}

@@ -283,3 +283,7 @@ header #save-retry{border-color:#d5a295;background:#fff8f5;color:#9c4738}
  .commandbar .view-control{order:5;flex-basis:100%;border-left:0;border-top:1px solid #e2e6ea;margin:0;padding:7px 0 0;gap:10px}
  .commandbar .view-options button{height:30px;min-height:30px;padding:5px 12px}
 }
+
+#save-conflict:not([hidden]){display:flex;flex:none;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 18px;padding:8px 16px;background:#fff4da;color:#563c0d;border-block:1px solid #ddcba4;line-height:1.45}
+#keep-draft{background:#563c0d;color:white;border:0;padding:6px 12px}
+#keep-draft:hover{background:#392604}

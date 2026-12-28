@@ -11,6 +11,7 @@ import (
 	"github.com/NexusFox88/iso-topology/internal/d2input"
 	"github.com/NexusFox88/iso-topology/internal/geometry"
 	"github.com/NexusFox88/iso-topology/internal/input"
+	"github.com/NexusFox88/iso-topology/internal/layout"
 	model "github.com/NexusFox88/iso-topology/internal/model"
 	"github.com/NexusFox88/iso-topology/internal/quality"
 	"github.com/NexusFox88/iso-topology/internal/render"
@@ -190,6 +191,35 @@ func evaluateIsoWithDefects(n *model.Node, theme *model.Theme, canvas *model.Can
 	return evaluateIsoObserved(n, theme, canvas, src, defects, nil)
 }
 
+// isoScoreGeometry uses submitted world paths whenever every connector
+// has one. With partial coverage the other routes still depend on the whole
+// plan, including earlier connectors, so retain the full plan fallback.
+func isoScoreGeometry(n *model.Node, theme *model.Theme, canvas *model.Canvas, real map[int][][2]float64) ([]geometry.PlanRect, []scenepkg.PlanEdge) {
+	if n != nil && len(real) == len(n.Connectors) && (canvas == nil || canvas.Routing != "negotiated") {
+		resolved, rects := layout.ResolvedPlanGeometry(n, theme, canvas)
+		_, edges := routing.PlanEndpoints(resolved, rects)
+		complete := true
+		for i := range edges {
+			path, ok := real[edges[i].Ci]
+			if !ok {
+				complete = false
+				break
+			}
+			edges[i].Pts = path
+		}
+		if complete {
+			return rects, edges
+		}
+	}
+	rects, _, edges := render.BuildPlanModel(n, theme, canvas)
+	for i := range edges {
+		if r, ok := real[edges[i].Ci]; ok {
+			edges[i].Pts = r
+		}
+	}
+	return rects, edges
+}
+
 func evaluateIsoObserved(n *model.Node, theme *model.Theme, canvas *model.Canvas, src isoRouteSource, defects quality.VisualDefects, observed *render.SceneResult) *IsoReport {
 	// Evaluation must NOT mutate the caller's scene. buildPlanModel and the
 	// route renders both run applyLayout (which clears Layout/Place and writes
@@ -200,7 +230,6 @@ func evaluateIsoObserved(n *model.Node, theme *model.Theme, canvas *model.Canvas
 	// WS-H: body-vs-body occlusion, measured on the same clone before the plan
 	// model solves it in place (bodyOcclusionsInNode clones again internally).
 	bodyOcc := len(BodyOcclusionsInNode(n, theme, canvas, BodyOcclusionThreshold))
-	rects, _, edges := render.BuildPlanModel(n, theme, canvas)
 	var real map[int][][2]float64
 	if observed != nil && (canvas == nil || canvas.Projection != "top") {
 		real = isoObservedRoutes(observed.Routes, false)
@@ -214,11 +243,7 @@ func evaluateIsoObserved(n *model.Node, theme *model.Theme, canvas *model.Canvas
 			real = IsoCollectedRoutes(n, theme, canvas, false)
 		}
 	}
-	for i := range edges {
-		if r, ok := real[edges[i].Ci]; ok {
-			edges[i].Pts = r
-		}
-	}
+	rects, edges := isoScoreGeometry(n, theme, canvas, real)
 	var leaves []geometry.PlanRect
 	for _, r := range rects {
 		if !r.Container {

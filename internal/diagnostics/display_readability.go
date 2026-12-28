@@ -35,6 +35,9 @@ type DisplayText struct {
 	ProjectedEmPX float64 `json:"projected_em_px"`
 }
 
+// DefaultDisplayWidth is the final target of the standard readability report.
+const DefaultDisplayWidth = 960
+
 // ObserveDisplayReadability uses the actual submitted SVG, including viewport
 // padding/aspect changes, nested transforms, body rows and connector labels.
 // It never modifies the source, scene or SVG. The 12 px reference is a design
@@ -77,7 +80,7 @@ func ObserveDisplayReadability(svg string, widths ...float64) *DisplayReport {
 		out.Status, out.Reason = "partial", "display scale exceeds finite numeric range"
 	}
 	if len(widths) == 0 {
-		widths = []float64{576, 960}
+		widths = []float64{576, DefaultDisplayWidth}
 	}
 	for _, width := range widths {
 		if width <= 0 || math.IsNaN(width) || math.IsInf(width, 0) {

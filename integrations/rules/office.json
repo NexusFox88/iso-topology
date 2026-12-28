@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "rules": [
+    {
+      "id": "no-unapproved-connection",
+      "allow": [{"from": "sw_b.port-right", "to": "build.port-left"}]
+    },
+    {
+      "id": "preserve-existing-layout",
+      "tolerance": 0
+    }
+  ]
+}

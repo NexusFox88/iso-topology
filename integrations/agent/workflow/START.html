@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'">
+<title>One cable through Git · Office C17</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;padding:24px clamp(16px,5vw,64px) 64px;max-width:1210px;background:#f4f5f2;color:#172b3d;font:16px/1.6 system-ui}
+nav,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:0 0 18px;font-size:14px}
+nav,header,section{border-bottom:1px solid #b4c0c4}
+a{color:#11564f;text-underline-offset:3px}a:focus-visible,summary:focus-visible{outline:3px solid #186198;outline-offset:4px}
+header{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);align-items:center;gap:26px;padding:30px 0}
+figure{margin:0}figure img{display:block;width:100%;height:auto}
+figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;font-size:14px;color:#415564;margin-top:12px}
+figcaption strong{color:#9d3503}h1{font-size:clamp(30px,3.7vw,46px);line-height:1.15;letter-spacing:-.035em;margin:0 0 20px}
+h2{font-size:21px;line-height:1.4;margin:0}p{max-width:68ch;margin:6px 0 12px}
+section{padding:24px 0;display:grid;grid-template-columns:28% minmax(0,1fr);gap:6px 4%}
+section p:first-child{margin-top:0}
+code{font:14px/1.6 ui-monospace,monospace;overflow-wrap:anywhere}
+pre{padding:10px 14px;background:#e6edeb;white-space:pre-wrap;margin:4px 0 16px;user-select:all}
+details{padding:5px 0}summary{cursor:pointer;color:#11564f;font-weight:600}details p{font-size:15px}
+footer{margin-top:20px}
+@media(max-width:820px){header,section{grid-template-columns:1fr}nav{gap:6px}}
+</style>
+<nav><strong>iso-topology / Office network</strong><span>__PLATFORM__</span></nav>
+<header>
+<div><h1>Move Build 02 to Access B</h1>
+<p>Access A is going offline. Move the orange C17 cable from jack A08 to B08. Can you keep the other eight routes in place?</p>
+<p>Open a terminal in this folder with Node.js 22+ and Git 2.28+. Run each step separately. Everything stays on this computer unless you choose a remote agent.</p>
+</div>
+<figure><a href="before-iso.svg"><img src="before-iso.svg" alt="Before the move, the orange C17 cable links Build 02 to Access A at jack A08."></a>
+<figcaption><span><strong>C17</strong>　Build 02 → Access A / 08</span><a href="before-top.svg">Open wiring plan ↗</a></figcaption></figure>
+</header>
+<details lang="zh"><summary>中文快速操作</summary>
+<p>在解压后的 Office C17 目录打开终端。先运行 <code>node office.mjs start</code>，再打开新生成的 <b>Current.html</b> 查看 A08。打开 Office 作为 Obsidian 笔记库，或在 VS Code 打开其中的 Network/office.isotopo.json。插件默认关闭，按需启用。</p>
+<p>依次运行下方命令。<b>propose</b> 用本地 MCP 生成独立候选，<b>mistake</b> 故意写错线标，预期退出码为 1，原件和候选都不变。<b>review</b> 检查正确方案。<b>accept</b> 会核对后在本地合并，并自动刷新文档。重新打开 Current.html 检查 B08。<b>rollback</b> 以新提交恢复 A08。每一版网页均带有对应的 Git 提交号。</p>
+<p>若想让 Cursor 自己生成候选，使用下方 Cursor 步骤代替 propose。不要同时运行两种生成方式。单独保留原文件和修改，不要把含本机地址的配置分享给他人。</p></details>
+<section><h2>Open the office</h2><div>
+<pre><code>node office.mjs start</code></pre>
+<p>Open the new <b>Current.html</b>. Find the orange cable marked A08. Keep this folder in place. The new <b>Office</b> folder has its own local Git history and no remotes. Both editors below are optional.</p>
+<details><summary>Follow the same cable in Obsidian</summary><p>Open <b>Office</b> as a vault. If you trust the bundled plugin, enable iso-topology in Community plugins for this vault. Open <b>Cable schedule</b>, <b>Build 02</b> and <b>Rack view</b>. All three read <code>Network/office.isotopo.json</code>. Reopen the notes after each change.</p></details>
+<details><summary>Open the project in VS Code or Cursor</summary><p>Use <b>Extensions: Install from VSIX</b> with the supplied <a href="__VSIX__" download>desktop extension</a>. Open the Office folder, right-click the project and choose <b>Preview with Source</b> for the project. Switch to Plan and select Build 02 to find its source. Save unrelated edits elsewhere and close editors before accepting or reverting.</p></details>
+</div></section>
+<section><h2>Propose B08</h2><div>
+<pre><code>node office.mjs propose</code></pre>
+<p>This calls the bundled local MCP server with the approved ticket. Open <code>Office/Network/proposal/review.html</code> to replay the change. The vault is still on A08.</p>
+<details><summary>Use Cursor Agent for the proposal (optional)</summary>
+<p>Start from a fresh unzip and run the start step. Then use this command in place of propose.</p>
+<pre><code>node office.mjs cursor</code></pre>
+<p>In Cursor open <b>Office/Network</b> alone. Inspect <code>.cursor/mcp.json</code>, then use <b>Open Customize → MCPs</b> to enable office-c17. Keep this machine-specific config private. Select only <code>read_ticket</code> and <code>preview_ticket</code>. Your agent may have other tools, and sends prompts to its provider.</p>
+<p>Ask “Only use office-c17. Read C17, then preview the move of Build 02 from A08 to B08. Show the review link and unchanged routes. Do not search, read local files, run commands or overwrite the original.”</p>
+</details>
+</div></section>
+<section><h2>Catch a wrong jack</h2><div>
+<pre><code>node office.mjs mistake</code></pre>
+<p>Expect exit code 1. The lab tests a B07 label on the right switch. It leaves your files alone. Open the report linked in the terminal. The endpoints pass, but the ticket fails.</p>
+<pre><code>node office.mjs review</code></pre>
+<p>Review the actual candidate. Look for B08, 8 unchanged routes and 0 moved devices. Both checks use a local Git commit and the trusted baseline policy. No hosted pull request is created.</p>
+</div></section>
+<section><h2>Publish locally</h2><div>
+<pre><code>node office.mjs accept</code></pre>
+<p>Rechecks the candidate, then advances only the local exercise branch and renders two views from the accepted Git revision. Reopen <b>Current.html</b> from this directory. Compare it with the earlier <b>Site-A08</b> snapshot and the updated notes.</p>
+<pre><code>node office.mjs rollback</code></pre>
+<p>Creates a revert commit and rebuilds the A08 views. Earlier snapshots remain intact. The exercise refuses to replace a modified project. Keep any changes, unzip again and start in a fresh directory.</p>
+</div></section>
+<section><h2>Keep both edits</h2><div>
+<p>Optional exercise. Start in a separate, freshly unpacked folder and run <code>node office.mjs start</code>. Use the desktop plugins above. Leave the other exercise in its own folder.</p>
+<details><summary>Save a draft after another editor moves C17</summary>
+<p>In Obsidian, close Settings. From <b>Cable schedule</b> choose <b>Edit shared project</b>. Rename Build 02 to Build 03 and click <b>Preview change</b>. Leave it unsaved.</p>
+<p>In VS Code, right-click <code>Office/Network/office.isotopo.json</code> and choose <b>Open as Diagram</b>. Select C17. Set the endpoints to <code>sw_b.port-right</code> → <code>build.port-left</code> and the label to <b>C17 · B08</b>. Choose <b>Apply edit</b> and save with __SAVE__.</p>
+<p>In Obsidian, click <b>Save</b> and expand <b>Compare changes</b>. Look for the rename in your draft and B08 in the shared project. Choose <b>Save a copy</b>, check its path, then <b>Open latest</b>. Confirm B08 and apply just the rename again. Save. Try <b>Undo</b> and <b>Save</b>. You should see Build 02 and B08 in both apps. The draft keeps Build 03 and A08.</p>
+</details>
+<details lang="zh"><summary>在两个编辑器里分别改名和换线</summary>
+<p>单独解压一份，运行 <code>node office.mjs start</code>。在 Obsidian 打开 Office 库，启用插件后关闭设置。从 Cable schedule 进入 <b>Edit shared project</b>，将 Build 02 改为 Build 03，点 <b>Preview change</b>，先不保存。</p>
+<p>在 VS Code 右键打开 <code>Office/Network/office.isotopo.json</code>，选 <b>Open as Diagram</b>。将 C17 的端点设为 <code>sw_b.port-right</code> → <code>build.port-left</code>，标签改成 <b>C17 · B08</b>，点 <b>Apply edit</b> 后按 __SAVE__。</p>
+<p>回到 Obsidian 点 <b>Save</b>，展开 <b>Compare changes</b>。草稿里是改名，共享工程里是换线。点 <b>Save a copy</b>，记下副本路径。点 <b>Open latest</b> 重开共享工程，核对 B08，只重做改名并保存。试试 <b>Undo</b> 后保存。两边都会回到 Build 02，接线保持 B08。草稿仍是 Build 03 和 A08。</p>
+</details></div></section>
+<footer><span>VS Code __CODE__ · Obsidian __OBSIDIAN__ · __REV__ · Local Git only</span><a href="office-ticket.zip" download>Ticket and reference views ↓</a><a href="SHA256SUMS">Package checksums</a></footer>
+</html>
