@@ -1,10 +1,12 @@
 """Verify an installed wheel from two clean offline builds and live preview."""
 
+import json
 import os
 import shutil
 import socket
 import subprocess
 import sys
+import tempfile
 import time
 import urllib.request
 from pathlib import Path
@@ -19,6 +21,45 @@ shutil.copytree(example, root, dirs_exist_ok=True)
 project = root / "docs/office.isotopo.json"
 shutil.copy(official / "office-network.isotopo.json", project)
 cli = [shutil.which("mkdocs") or sys.exit("Install MkDocs and the wheel first.")]
+
+
+def publishing():
+    # Start with the minimal plugin configuration, without exclude_docs.
+    with tempfile.TemporaryDirectory(prefix="Site with sources ") as tmp:
+        work = Path(tmp)
+        docs = work / "docs"
+        (docs / "network").mkdir(parents=True)
+        (docs / "index.md").write_text(
+            '# Rack\n\n~~~isotopo\n{"src":"office.isotopo.json"}\n~~~\n\n'
+            '~~~isotopo\n{"src":"network/rack.yml","projection":"top"}\n~~~\n'
+        )
+        inputs = {
+            "office.isotopo.json": project.read_bytes(),
+            "network/rack.yml": json.loads(project.read_bytes())["source"].encode(),
+            "network/unused.ISOTOPO.JSON": b"draft",
+        }
+        for name, data in inputs.items():
+            (docs / name).write_bytes(data)
+        (docs / "ports.json").write_text("[]")
+        config = work / "mkdocs.yml"
+        site = work / "site"
+        plugin = "site_name: Office\nplugins:\n  - iso-topology"
+        config.write_text(plugin + ":\n      publish_sources: true\n")
+        subprocess.run(cli + ["build", "--strict"], cwd=work, check=True)
+        for name, data in inputs.items():
+            assert (site / name).read_bytes() == data
+        config.write_text(plugin + "\n")
+        stale = subprocess.run(
+            cli + ["build", "--dirty"], cwd=work, capture_output=True, text=True
+        )
+        assert stale.returncode and "clean MkDocs build" in stale.stderr + stale.stdout
+        subprocess.run(cli + ["build", "--strict"], cwd=work, check=True)
+        assert len(list((site / "assets/iso-topology").glob("*.svg"))) == 2
+        assert (site / "ports.json").read_text() == "[]"
+        for name, data in inputs.items():
+            assert not (site / name).exists()
+            assert (docs / name).read_bytes() == data
+        print("Explicit source publication / clean rebuild / private inputs OK", flush=True)
 
 
 def offline(browser, theme):
@@ -116,6 +157,7 @@ def live(browser, theme):
         project.write_bytes(before)
 
 
+publishing()
 with sync_playwright() as driver:
     browser = driver.chromium.launch()
     for theme in ["mkdocs", "material"]:

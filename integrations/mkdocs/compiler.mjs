@@ -8,7 +8,8 @@ async function compile() {
   try {
     const compiler = createCompiler({ engine, root, base })
     const page = await compiler.compile(file, markdown)
-    process.stdout.write(JSON.stringify({ markdown: page.markdown, assets: [...page.assets] }))
+    const { markdown: html, assets, dependencies } = page
+    process.stdout.write(JSON.stringify({ markdown: html, assets: [...assets], dependencies }))
   } finally {
     engine.dispose()
   }
