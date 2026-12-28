@@ -1,9 +1,12 @@
 #!/usr/bin/env bash
-# Build for the current desktop only. The CLI is bundled and never fetched at runtime.
+# Bundle the CLI for the current desktop or the Linux builder's Apple Silicon target.
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 root="$PWD"
 target=$(node -p "process.platform+'-'+process.arch")
+if [[ "$(go env GOOS)/$(go env GOARCH)" == darwin/arm64 ]]; then
+  target=darwin-arm64
+fi
 out="${OUT_DIR:-$root/dist/vscode}"
 mkdir -p "$out"
 out="$(cd "$out" && pwd)"

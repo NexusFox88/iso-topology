@@ -164,6 +164,45 @@ jobs:
           path: dist/desktop-ui/
           retention-days: 7
           if-no-files-found: warn
+      - name: Cross-build Apple Silicon downloads and verify packaged executables
+        if: runner.os == 'Linux'
+        env:
+          GOOS: darwin
+          GOARCH: arm64
+          CGO_ENABLED: '0'
+        run: |
+          python integrations/agent/package.py
+          bash integrations/vscode/package.sh
+          python integrations/agent/workflow/build.py dist
+          (cd dist/vscode && sha256sum --check iso-topology-darwin-arm64.vsix.sha256)
+          (cd dist && sha256sum --check office-workflow-darwin-arm64.zip.sha256)
+          {
+            echo '### Apple Silicon · built on Linux, package inspection only'
+            echo '```'
+            cat dist/vscode/iso-topology-darwin-arm64.vsix.sha256 dist/office-workflow-darwin-arm64.zip.sha256
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: runner.os == 'Linux'
+        with:
+          name: desktop-macOS-arm64
+          path: |
+            dist/vscode/iso-topology-darwin-arm64.vsix
+            dist/vscode/iso-topology-darwin-arm64.vsix.sha256
+            dist/office-cursor-darwin-arm64.zip
+            dist/office-ticket.zip
+            dist/review/
+          retention-days: 7
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: runner.os == 'Linux'
+        with:
+          name: office-workflow-macOS-arm64
+          path: |
+            dist/office-workflow-darwin-arm64.zip
+            dist/office-workflow-darwin-arm64.zip.sha256
+          retention-days: 7
+          if-no-files-found: error
   browser:
     runs-on: ubuntu-24.04
     timeout-minutes: 25

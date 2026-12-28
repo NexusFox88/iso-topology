@@ -47,6 +47,8 @@ def versions(dist, platform):
 def assemble(dist, tmp):
     platform = output("node", "-p", "process.platform+'-'+process.arch")
     target = "-".join(output("go", "env", "GOOS", "GOARCH").splitlines())
+    if target == "darwin-arm64":
+        platform = target
     exe = ".exe" if platform.startswith("win32-") else ""
     vsix = dist / f"vscode/iso-topology-{platform}.vsix"
     cursor = dist / f"office-cursor-{target}.zip"
@@ -109,7 +111,10 @@ if __name__ == "__main__":
     dist = Path(sys.argv[1]).resolve()
     with TemporaryDirectory(dir=dist) as tmp:
         archive = assemble(dist, Path(tmp))
-        subprocess.run([sys.executable, INTEGRATIONS / "test/workflow_kit.py", archive], check=True)
+        check = [sys.executable, INTEGRATIONS / "test/workflow_kit.py", archive]
+        if archive.name == "office-workflow-darwin-arm64.zip" and sys.platform.startswith("linux"):
+            check.append("--inspect-mac")
+        subprocess.run(check, check=True)
         dest = archive.replace(dist / archive.name)
         checksum = f"{digest(dest.read_bytes())}  {dest.name}"
         dest.with_suffix(".zip.sha256").write_text(checksum + "\n", encoding="ascii")

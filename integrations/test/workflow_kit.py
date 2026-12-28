@@ -12,9 +12,12 @@ from zipfile import ZipFile
 SAMPLE = Path(__file__).resolve().parents[2] / "docs/assets/office-network"
 
 
-def exercise(archive, folder):
+def unpack(archive, folder):
     kit = folder / "Office C17"
     with ZipFile(archive) as bundle:
+        for name in ("Office C17/bin/isotopo", "Office C17/bin/isotopo-mcp"):
+            if name in bundle.namelist() and not (bundle.getinfo(name).external_attr >> 16) & 0o100:
+                raise ValueError(f"Missing executable bit: {name}")
         bundle.extractall(folder)
     for line in (kit / "SHA256SUMS").read_text().splitlines():
         sha, path = line.split("  ", 1)
@@ -32,6 +35,35 @@ def exercise(archive, folder):
         assert guide.count(f"<b>{action}</b>") == 2 and action.encode() in script, action
     assert next(kit.glob("*.vsix")).name in guide
     assert meta["desktopVSIX"] in guide and meta["obsidian"] in guide
+    return kit, meta
+
+
+def inspect_mac(kit, meta):
+    """Inspect the bundled tools on Linux without trying to launch macOS executables."""
+    if meta["platform"] != "darwin-arm64":
+        raise ValueError("Expected the Apple Silicon kit")
+    for tool in ("isotopo", "isotopo-mcp"):
+        binary = kit / "bin" / tool
+        # Little-endian Mach-O 64, CPU_TYPE_ARM64. Check the actual header as well as Go's build info.
+        with binary.open("rb") as source:
+            if source.read(8) != bytes.fromhex("cf fa ed fe 0c 00 00 01"):
+                raise ValueError(f"Expected an arm64 Mach-O executable: {tool}")
+        build = subprocess.check_output(["go", "version", "-m", binary], text=True).splitlines()
+        fields = {line.strip() for line in build}
+        required = {"path\tgithub.com/NexusFox88/iso-topology/cmd/" + tool,
+                    "build\tGOOS=darwin", "build\tGOARCH=arm64", "build\tCGO_ENABLED=0"}
+        if not required.issubset(fields):
+            raise ValueError(f"Wrong executable in the Mac kit: {tool}")
+    vsix = kit / "iso-topology-darwin-arm64.vsix"
+    with ZipFile(vsix) as ide:
+        if not (ide.getinfo("extension/bin/isotopo").external_attr >> 16) & 0o100:
+            raise ValueError("The VSIX renderer must be executable")
+        if ide.read("extension/bin/isotopo") != (kit / "bin/isotopo").read_bytes():
+            raise ValueError("VSIX and Office CLI differ")
+    print("Verified Apple Silicon package contents. Native execution requires a Mac.")
+
+
+def exercise(kit, meta):
     vault = kit / "Office"
     project = vault / "Network/office.isotopo.json"
     candidate = project.parent / "proposal/candidate.isotopo.json"
@@ -141,4 +173,8 @@ def exercise(archive, folder):
 
 if __name__ == "__main__":
     with TemporaryDirectory(prefix="Office 机房 ") as directory:
-        exercise(Path(sys.argv[1]), Path(directory))
+        kit, meta = unpack(Path(sys.argv[1]), Path(directory))
+        if sys.argv[2:] == ["--inspect-mac"]:
+            inspect_mac(kit, meta)
+        else:
+            exercise(kit, meta)

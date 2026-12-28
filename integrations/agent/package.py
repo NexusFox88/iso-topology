@@ -137,7 +137,11 @@ def build():
             for f in sorted(stage.rglob("*")):
                 if f.is_file():
                     bundle.write(f, f.relative_to(stage))
-        exercise(archive, Path(tmp) / "Office kit", binary)
+        if sys.platform.startswith("linux") and (platform, arch) == ("darwin", "arm64"):
+            # The Office package verifier checks these bytes. Don't execute a Mac binary on Linux.
+            print("Cross-built Cursor server for Apple Silicon. No native execution on Linux.")
+        else:
+            exercise(archive, Path(tmp) / "Office kit", binary)
         digest = hashlib.sha256(archive.read_bytes()).hexdigest()
         archive.replace(dist / archive.name)
         print(f"{digest}  {archive.name}")

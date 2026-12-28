@@ -16,7 +16,7 @@ Check `proposal.json` for `pending-review`, and `review.json` for the checked en
 
 ## Try a ticket in Cursor
 
-**With the desktop download** · Get the matching `desktop-Linux` or `desktop-Windows` artifact from a successful [Integration contracts run](https://github.com/NexusFox88/iso-topology/actions/workflows/integrations.yml). Extract the **office-cursor** ZIP inside it. Run `node start.mjs` there with Node.js 20 or newer, then go to step 1. The ZIP includes the MCP executable. It contains no completed proposal.
+**With the desktop download** · Get the `desktop-macOS-arm64` (Apple silicon), `desktop-Linux` or `desktop-Windows` (x64) artifact from a successful [Integration contracts run](https://github.com/NexusFox88/iso-topology/actions/workflows/integrations.yml). Extract the **office-cursor** ZIP inside it. Run `node start.mjs` there with Node.js 20 or newer, then go to step 1. The ZIP includes the MCP executable. It contains no completed proposal.
 
 **From source** · On macOS or any supported desktop, use Go and Node.js 20 or newer from the repository root. On Windows use `dist/isotopo-mcp.exe` in both commands.
 
@@ -100,7 +100,9 @@ Use **MCP: List Servers** to start the server after reviewing the command. Selec
 To try edits separately, use the two-path practice server above. If the server is unavailable or the organization disables MCP, read [the ticket](../../docs/assets/office-network/ticket.json) and [compare the wiring diagrams](https://iso-topology.beauty/solutions/office-network) without an agent. This configuration does not enable GitHub's hosted coding agent.
 ## One project from the ticket to the handoff
 
-Sign in to GitHub and open a [successful integration run](https://github.com/NexusFox88/iso-topology/actions/workflows/integrations.yml?query=branch%3Afeature%2Fplugin-ecosystem). Under Artifacts choose **office-workflow-Windows** or **office-workflow-Linux** (x64). Compare the inner ZIP's SHA-256 with the run summary. Extract it into a new folder. Downloads expire after seven days.
+Sign in to GitHub and open a [successful integration run](https://github.com/NexusFox88/iso-topology/actions/workflows/integrations.yml?query=branch%3Afeature%2Fplugin-ecosystem). Under Artifacts choose **office-workflow-macOS-arm64** for Apple silicon, **office-workflow-Windows** or **office-workflow-Linux** for x64. Compare the inner ZIP's SHA-256 with the run summary. Extract it into a new folder. Downloads expire after seven days.
+
+On a Mac, check `node -p process.arch`. Use the Apple silicon download with `arm64` Node.js. In the extracted folder run `shasum -a 256 -c office-workflow-darwin-arm64.zip.sha256` before opening the inner ZIP. These previews are built on Linux and are not notarized. If your Mac requires notarized apps or you have an Intel Mac, use the local build steps below.
 
 Open **Office C17/START.html**. With Node.js 22+ and Git 2.28+, run each command from the same **Office C17** folder. The local exercise works offline. It creates its own Git repository without a remote. It leaves your global Git configuration, editor settings and other vaults alone.
 
