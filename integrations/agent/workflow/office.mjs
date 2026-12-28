@@ -15,7 +15,7 @@ import {
 } from 'node:fs'
 import { join, dirname, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
-import { tmpdir, devNull } from 'node:os'
+import { tmpdir } from 'node:os'
 import { propose } from './integrations/agent/c17.mjs'
 import { blob, reviewCommits } from './integrations/action/run.js'
 
@@ -38,7 +38,8 @@ const gitEnv = {
   PATH: process.env.PATH,
   HOME: root,
   LANG: 'C',
-  GIT_CONFIG_GLOBAL: devNull,
+  // Git for Windows rejects Node's device namespace. Use the kit's empty config on every OS.
+  GIT_CONFIG_GLOBAL: join(root, 'gitconfig'),
   SystemRoot: process.env.SystemRoot,
   TEMP: process.env.TEMP,
   TMP: process.env.TMP,

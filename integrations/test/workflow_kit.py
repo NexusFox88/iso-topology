@@ -45,7 +45,7 @@ def exercise(archive, folder):
     def snapshot(label, expected):
         revision = git("rev-parse", "HEAD")
         site = kit / f"Site-{label}-{revision[:8]}"
-        assert site.name + "/index.html" in (kit / "Current.html").read_text()
+        assert site.name + "/index.html" in (kit / "Current.html").read_text(encoding="utf8")
         assert revision in (site / "index.html").read_text(encoding="utf8")
         assert project.read_bytes() == (site / project.name).read_bytes() == expected
         key = hashlib.sha256(expected).hexdigest()
@@ -53,7 +53,13 @@ def exercise(archive, folder):
             assert hashlib.sha256((site / (view + ".svg")).read_bytes()).hexdigest() == meta["views"][key][view]
         return revision, {p: p.read_bytes() for p in site.iterdir()}
 
+    # Git must ignore an unrelated HOME config, including on Git for Windows.
+    assert (kit / "gitconfig").read_bytes() == b""
+    unrelated = kit / ".gitconfig"
+    unrelated.write_bytes(b"[invalid")
     run("start")
+    assert unrelated.read_bytes() == b"[invalid"
+    unrelated.unlink()
     base, before = snapshot("A08", original)
     run("start", 2)
     assert not git("remote") and not (vault / ".obsidian/community-plugins.json").exists()

@@ -75,6 +75,7 @@ def assemble(dist, tmp):
             raise ValueError("Obsidian manifest does not match this checkout.")
         add(vsix.name, vsix.read_bytes())
         add("bin/isotopo" + exe, ide.read("extension/bin/isotopo" + exe), True)
+        add("gitconfig", b"")
         add("office-ticket.zip", (dist / "office-ticket.zip").read_bytes())
         for name in ("main.js", "manifest.json", "styles.css"):
             add("template/.obsidian/plugins/iso-topology/" + name, (plugin / name).read_bytes())
