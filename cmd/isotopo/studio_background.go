@@ -115,7 +115,11 @@ func startBackgroundStudio(file string, out io.Writer) error {
 			if runtime.GOOS == "windows" {
 				stop = fmt.Sprintf("Stop-Process -Id %d", ready.PID)
 			}
-			fmt.Fprintf(out, "Studio running in background\nopen: %s\nproject: %s\npid: %d\nstop: %s\nlog: %s\nClosing the browser tab does not stop Studio. Local edits auto-save to this project.\n", ready.URL, file, ready.PID, stop, logPath)
+			save := "Local edits auto-save to this project."
+			if networkFile(file) {
+				save = "Download the edited inventory to save a copy. The source stays unchanged."
+			}
+			fmt.Fprintf(out, "Studio running in background\nopen: %s\nproject: %s\npid: %d\nstop: %s\nlog: %s\nClosing the browser tab does not stop Studio. %s\n", ready.URL, file, ready.PID, stop, logPath, save)
 			return nil
 		}
 	}

@@ -26,6 +26,9 @@ func studioHandler(in string) (http.Handler, error) {
 	if _, err := os.Stat(in); err != nil {
 		return nil, err
 	}
+	if networkFile(in) {
+		return networkStudio(in)
+	}
 	sourceLang, _ := classifyInput(in)
 	absIn, err := filepath.Abs(in)
 	if err != nil {
@@ -735,6 +738,10 @@ func serveFile(in string) error {
 			return err
 		}
 	}
-	fmt.Printf("isotopo Studio · %s\nopen:  http://localhost:%s\nlive editing — UI changes auto-save to %s, and external edits to it reload in the UI\n", in, port, in)
+	if networkFile(in) {
+		fmt.Printf("isotopo Studio · %s\nopen:  http://localhost:%s\nDownload the edited inventory to save a copy. The source stays unchanged.\n", in, port)
+	} else {
+		fmt.Printf("isotopo Studio · %s\nopen:  http://localhost:%s\nlive editing — UI changes auto-save to %s, and external edits to it reload in the UI\n", in, port, in)
+	}
 	return http.Serve(listener, handler)
 }

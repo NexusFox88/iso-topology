@@ -144,3 +144,20 @@ func TestSchedule(t *testing.T) {
 		t.Fatal(rows, err)
 	}
 }
+
+func TestTraceBothDirectionsAndLoops(t *testing.T) {
+	_, inv := example(t)
+	want := []Hop{{"C03", "access_a:A01", "patch_a:F01"}, {"C05", "patch_a:R01", "build01:eth0"}}
+	for _, id := range []string{"C03", "C05"} {
+		got, err := inv.Trace(id)
+		if err != nil || !slices.Equal(want, got) {
+			t.Fatalf("trace %s: %v %v", id, got, err)
+		}
+	}
+	inv.Cables[2] = Cable{ID: "C03", A: "patch_b:R01", B: "patch_a:F01", Medium: "Cat6A"}
+	inv.Cables[4] = Cable{ID: "C05", A: "patch_a:R01", B: "patch_b:F01", Medium: "Cat6A"}
+	inv.Cables = slices.DeleteFunc(inv.Cables, func(c Cable) bool { return c.ID == "C04" || c.ID == "C06" })
+	if _, err := inv.Trace("C05"); err == nil || !strings.Contains(err.Error(), "loop") {
+		t.Fatal(err)
+	}
+}

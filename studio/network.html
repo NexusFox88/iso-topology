@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Network · iso-topology Studio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f8f8;color:#192939;font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header,footer,.row,nav{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header,footer{padding:14px 3vw;justify-content:space-between;background:#fff;border-bottom:1px solid #d6dce0}
+header strong{font-size:18px;letter-spacing:-.6px}header span{color:#5c6978;font-size:14px}
+nav{gap:8px}main{display:grid;grid-template-columns:minmax(0,1fr) clamp(324px,28vw,430px);margin:24px auto;padding:0 3vw;max-width:1860px;gap:2.5vw}
+section,aside{min-width:0}h1{overflow-wrap:anywhere}#summary{color:#203349;font-weight:500}#chain{margin-bottom:20px}h1{font-size:clamp(24px,2vw,30px);line-height:1.17;margin:4px 0 18px;letter-spacing:-.7px}
+h2{font-size:17px;margin:0 0 12px}p{margin:10px 0;color:#46596c}hr{border:0;border-top:1px solid #d6dce0;margin:18px 0}
+button,select,textarea{color:inherit;font:inherit;border:1px solid #b6c1ca;border-radius:2px;background:white;padding:7px 11px;max-width:100%}
+button,select,summary{cursor:pointer}button:hover,select:hover{border-color:#406587;background:#f0f5f9}
+button.primary{background:#162a41;color:white;border-color:#162a41}button.primary:hover{background:#23466b}
+:focus-visible{outline:2px solid #2070c3;outline-offset:3px}button:disabled{color:#778592;cursor:default;background:#f7f8f8;border-color:#dde3e8}
+figure{margin:0;background:#0e1623;display:grid;place-items:center;overflow:auto}
+figure.light{background:#fff;border:1px solid #d7dde2}img{width:100%;height:min(70vh,54vw);object-fit:contain;cursor:zoom-in}
+figure.zoom img{min-width:1350px;height:auto;cursor:zoom-out}
+.controls{border-bottom:1px solid #cfd7de;padding:13px 0;justify-content:space-between}.controls b{font-size:17px}
+small,code,.port{font:13px/1.5 Menlo,Consolas,monospace;overflow-wrap:anywhere}small{color:#53687a}
+label{font-size:14px;color:#455b6e;display:grid;gap:4px;min-width:0}
+label select{width:100%;color:#192939;font-size:15px}form{display:grid;gap:11px}
+#impact{list-style:none;padding:0;margin:0}#impact li{border-top:1px solid #d8dfe4;padding:8px 0;overflow-wrap:anywhere}
+#impact .row{justify-content:space-between;gap:6px}.lost,.already_offline,#error{color:#ab311b}.degraded{color:#975307}.unchanged,.rerouted{color:#10604d}
+summary{font-weight:600}textarea{font:13px/1.6 Menlo,monospace;width:100%;height:300px;margin:12px 0;white-space:pre}
+footer{border-top:1px solid #d6dce0;border-bottom:0;font-size:14px}#error{white-space:pre-wrap;overflow-wrap:anywhere}
+#routes{margin:0 0 14px;padding:0;overflow-wrap:anywhere}
+#routes div{display:grid;grid-template-columns:5em minmax(0,1fr);gap:6px;padding:3px 0}
+#routes dt{color:#53687a}#routes dd{margin:0}
+#impact small{display:block;margin-top:3px}
+[hidden]{display:none!important}
+@media(max-width:880px){main{grid-template-columns:1fr;padding:0 16px;margin:14px auto;gap:18px}header,footer{padding:12px 16px}
+img{height:auto}header span{display:none}button,select{font-size:14px}header nav{width:100%;justify-content:space-between}
+header nav select{flex:1}.controls{gap:8px}.controls .row{gap:7px}header{gap:10px}h1{font-size:23px}}
+@media print{header nav,form,button,footer,details,textarea,#error{display:none!important}main{display:block}img{height:auto}figure{page-break-inside:avoid}}
+</style>
+<header>
+ <div class="row"><strong>iso-topology</strong><span id="mode"></span></div>
+ <nav aria-label="Drawing">
+ <select id="view" aria-label="View"><option value="iso">Rack perspective</option><option value="plan">Wiring plan</option><option value="elevation">Rack elevation</option></select>
+ <button id="svg">Save SVG</button><button id="csv">Cable CSV</button>
+ </nav>
+</header>
+<main>
+<section>
+ <figure id="frame"><img id="drawing" alt="Network drawing" tabindex="0" role="button" aria-label="Zoom drawing"></figure>
+ <div class="row controls" id="playback">
+  <div class="row"><small id="number"></small><b id="stage" aria-live="polite"></b></div>
+  <div class="row"><button id="prev" aria-label="Previous step">←</button><button id="play" class="primary">Play move</button><button id="next" aria-label="Next step">→</button></div>
+ </div>
+ <p id="caption"></p>
+ <div id="chain" hidden><h2>Through the patch panel</h2><div id="hops"></div></div>
+ <details id="editor" hidden><summary>Edit inventory YAML</summary>
+ <textarea id="source" aria-label="Inventory YAML" spellcheck="false"></textarea>
+ <div class="row"><button id="apply">Check and preview YAML</button><button id="discard">Discard text edits</button></div>
+ </details>
+</section>
+<aside>
+ <h1 id="title"></h1>
+ <dl id="routes"></dl>
+ <form id="edit" hidden>
+  <label>Trace cable<select id="cable"></select></label>
+  <label>Simulate an outage<select id="failure"></select></label>
+  <details id="change"><summary>Move one plug</summary>
+   <p>Choose the end to unplug, then a free port.</p>
+   <label>From<select id="from"></select></label>
+   <label>To<select id="to"></select></label>
+   <p><button class="primary" id="proposal">Preview move</button></p>
+  </details>
+ </form>
+ <p id="error" role="alert"></p>
+ <div class="row"><button id="download">Save inventory</button><button id="cancel" hidden>Clear move</button></div>
+ <div id="analysis"><hr>
+ <h2 id="scenario"></h2>
+ <p id="summary"></p>
+ <ul id="impact"></ul>
+ <p id="note"></p>
+ </div>
+</aside>
+</main>
+<footer><span id="foot"></span><span>Physical paths only. Check switch configuration and service health on site.</span></footer>
+<script type="application/json" id="data"><!--packet--></script>
+<script>
+'use strict'
+const el = id => document.getElementById(id)
+const {live,packet:initial}=JSON.parse(el('data').textContent)
+let packet=initial, step=0, timer, revision=0, imageURL, busy=false, dirty=false
+const names=new Map()
+const current=()=>packet.stages[step]
+function node(tag,text,style){
+ const n=document.createElement(tag)
+ n.textContent=text
+ if(style)n.className=style
+ return n
+}
+function save(filename,data,type){
+ const url=URL.createObjectURL(new Blob([data],{type}))
+ const a=document.createElement('a')
+ a.href=url
+ a.download=filename
+ a.click()
+ setTimeout(()=>URL.revokeObjectURL(url),60000)
+}
+function option(id,value,text){el(id).add(new Option(text,value))}
+function fillTargets(){
+ const from=el('from').value.split(':')[0]
+ const cable=(packet.inventory.cables||[]).find(c=>c.id===el('cable').value)
+ const fixed=cable&&(cable.a===el('from').value?cable.b:cable.a).split(':')[0]
+ const occupied=new Set((packet.inventory.cables||[]).flatMap(c=>[c.a,c.b]))
+ el('to').replaceChildren()
+ for(const d of packet.inventory.devices){
+  for(const p of d.ports){
+   const key=d.id+':'+p
+   if(d.id!==fixed&&!occupied.has(key))option('to',key,d.name+' · '+p)
+  }
+ }
+ el('proposal').disabled=!el('to').value||!from||busy||dirty
+}
+function setup(){
+ const {inventory,request}=packet
+ names.clear()
+ for(const d of inventory.devices)names.set(d.id,d.name)
+ el('source').value=request.source
+ el('edit').hidden=el('editor').hidden=!live
+ el('mode').textContent=live?'Studio / Network':'Network review'
+ el('foot').textContent=live?'Preview only. Save a copy to keep your changes.':'Offline copy · Open the downloaded .network.yaml in Studio to edit.'
+ el('cancel').hidden=!live||!request.move
+ el('playback').hidden=!request.move
+ el('change').hidden=!inventory.cables?.length
+ el('change').open=false
+ if(live){
+  for(const id of ['cable','from','failure'])el(id).replaceChildren()
+  for(const c of inventory.cables||[]){
+   option('cable',c.id,c.id+'   '+c.a+' – '+c.b)
+   if(c.id===request.focus)for(const end of [c.a,c.b])option('from',end,end)
+  }
+  el('cable').value=request.focus||''
+  el('change').hidden=!request.focus
+  el('cable').disabled=!inventory.cables?.length
+  fillTargets()
+  option('failure','','No outage')
+  for(const d of inventory.devices)option('failure','device:'+d.id,'Remove '+d.name)
+  for(const c of inventory.cables||[])option('failure','cable:'+c.id,'Disconnect '+c.id)
+  for(const r of inventory.racks)option('failure','rack:'+r.id,'Remove rack '+r.id)
+  for(const id of new Set([...inventory.devices,...(inventory.cables||[])].map(r=>r.domain).filter(Boolean)))option('failure','domain:'+id,'Lose domain '+id)
+  el('failure').value=request.failure||''
+ }
+ step=0
+ draw()
+}
+function analysis(impact){
+ el('analysis').hidden=!impact
+ if(!impact)return
+ const [kind,key]=impact.failure.split(':')
+ const what=kind==='device'?names.get(key):kind==='cable'?key:kind+' '+key
+ el('scenario').textContent='Without '+what
+ el('note').textContent='Paths start at '+names.get(impact.root)+'. A new single point of failure means losing that cable would now cut the remaining path.'
+ const lost=impact.results.filter(r=>r.status==='lost').map(r=>names.get(r.device))
+ const degraded=impact.results.filter(r=>r.status==='degraded').length
+ el('summary').textContent=(lost.length?'Path lost for '+lost.join(', ')+'.':'No new path losses.')+(degraded?' Less redundancy for '+degraded+(degraded===1?' device.':' devices.'):'')
+ const list=el('impact')
+ list.replaceChildren()
+ const status={lost:'Path lost',degraded:'Less redundancy',removed:'Removed',rerouted:'Rerouted',already_offline:'Already offline',unchanged:'Unchanged'}
+ for(const r of impact.results){
+  const li=node('li','')
+  const row=node('div','','row')
+  row.append(node('strong',names.get(r.device)),node('span',status[r.status],r.status))
+  li.append(row)
+  if(r.after.length)li.append(node('small',r.after.join(' → ')))
+  if(r.new_critical)li.append(node('small','New single points: '+r.new_critical.join(', '),'degraded'))
+  list.append(li)
+ }
+}
+function draw(){
+ const {move,focus}=packet.request
+ const view=el('view').value,stage=current()
+ const namesByView={iso:'Rack perspective',plan:'Wiring plan',elevation:'Rack elevation'}
+ const labels=['Current','Unplugged','Proposed']
+ el('number').textContent=(step+1)+' / '+packet.stages.length
+ el('stage').textContent=labels[step]
+ el('frame').classList.toggle('light',view!=='iso')
+ el('frame').classList.remove('zoom')
+ if(imageURL)URL.revokeObjectURL(imageURL)
+ imageURL=URL.createObjectURL(new Blob([stage.svg[view]],{type:'image/svg+xml'}))
+ el('drawing').src=imageURL
+ el('drawing').alt=namesByView[view]+' · '+labels[step]+(focus?' · '+focus:'')
+ el('drawing').setAttribute('aria-label','Zoom '+el('drawing').alt)
+ el('routes').replaceChildren()
+ function detail(k,v){
+  const div=node('div','')
+  div.append(node('dt',k),node('dd',v,'port'))
+  el('routes').append(div)
+ }
+ if(move){
+  el('title').textContent='Move '+focus
+  const c=(packet.inventory.cables||[]).find(c=>c.id===focus)
+  detail('Stays at',c.a===move.from?c.b:c.a)
+  detail('From',move.from)
+  detail('To',move.to)
+  el('caption').textContent=[focus+' is connected at '+move.from+'.','The plug is out. Check which paths are lost during the move.',focus+' now connects at '+move.to+'. Compare the paths before approving the change.'][step]
+ }else{
+  const c=(packet.inventory.cables||[]).find(c=>c.id===focus)
+  el('title').textContent=c?'Trace '+focus:'Network inventory'
+  if(c){detail('End A',c.a);detail('End B',c.b);detail('Medium',c.medium)}
+  el('caption').textContent='Select the drawing to zoom. Rack units count up from the bottom.'
+ }
+ el('download').textContent=move?'Save proposed YAML':'Save inventory'
+ el('chain').hidden=!(stage.trace?.length>1)
+ el('hops').replaceChildren()
+ for(const hop of stage.trace||[]){
+  const entry=node('p','')
+  const label=node(live?'button':'strong',hop.cable)
+  if(live)label.onclick=()=>{if(!dirty&&!busy)preview({...packet.request,focus:hop.cable,move:null})}
+  entry.append(label,node('code','  '+hop.from+' → '+hop.to))
+  el('hops').append(entry)
+ }
+ analysis(stage.impact)
+}
+function stop(){
+ clearInterval(timer)
+ timer=null
+ el('play').textContent='Play move'
+}
+function advance(delta){step=(step+delta+packet.stages.length)%packet.stages.length;draw()}
+el('play').onclick=()=>{
+ if(timer){stop();return}
+ if(step===2){step=0;draw()}
+ el('play').textContent='Pause'
+ timer=setInterval(()=>{advance(1);if(step===2)stop()},2700)
+}
+el('prev').onclick=()=>{stop();advance(-1)}
+el('next').onclick=()=>{stop();advance(1)}
+el('drawing').onclick=()=>el('frame').classList.toggle('zoom')
+el('drawing').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();el('drawing').click()}}
+el('view').onchange=draw
+el('svg').onclick=()=>save(current().name+'-'+el('view').value+'.svg',current().svg[el('view').value],'image/svg+xml')
+el('csv').onclick=()=>save(current().name+'-schedule.csv',current().schedule,'text/csv')
+el('download').onclick=()=>save(packet.proposal?'proposed.network.yaml':'current.network.yaml',packet.proposal||packet.request.source,'application/yaml')
+function lock(){
+ for(const id of ['svg','csv','download','proposal','cancel'])el(id).disabled=dirty||busy
+ for(const id of ['failure','from','to','cable'])el(id).disabled=dirty||busy
+ el('apply').disabled=busy
+ el('cable').disabled=dirty||busy||!packet.inventory.cables?.length
+ el('proposal').disabled=dirty||busy||!el('to').value
+}
+async function preview(q){
+ const seq=++revision
+ stop()
+ busy=true
+ lock()
+ el('error').textContent=''
+ try{
+  const res=await fetch('/api/network',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(q)})
+  if(!res.ok)throw Error(await res.text())
+  const data=await res.json()
+  if(seq!==revision)return
+  packet=data
+  dirty=false
+  busy=false
+  lock()
+  setup()
+ }catch(e){
+  if(seq===revision){
+   el('error').textContent='Preview unchanged. '+e.message
+   busy=false
+   lock()
+   el('failure').value=packet.request.failure||''
+   el('cable').value=packet.request.focus||''
+  }
+ }
+}
+el('edit').onsubmit=e=>{
+ e.preventDefault()
+ preview({...packet.request,move:{cable:el('cable').value,from:el('from').value,to:el('to').value}})
+}
+el('from').onchange=fillTargets
+el('cable').onchange=()=>preview({...packet.request,focus:el('cable').value,move:null})
+el('failure').onchange=()=>preview({...packet.request,failure:el('failure').value})
+el('cancel').onclick=()=>preview({...packet.request,move:null})
+el('source').oninput=()=>{
+ revision++
+ busy=false
+ dirty=true
+ stop()
+ lock()
+ el('error').textContent='Showing the last checked inventory. Preview the text to update all views.'
+}
+el('apply').onclick=()=>{
+ const original=packet.request.source
+ const text=el('source').value
+ preview({source:original.includes('\r\n')?text.replaceAll('\n','\r\n'):text})
+}
+el('discard').onclick=()=>{
+ revision++
+ busy=dirty=false
+ lock()
+ el('error').textContent=''
+ setup()
+}
+setup()
+</script>
+</html>

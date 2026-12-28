@@ -17,6 +17,7 @@ func networkTool() map[string]any {
 		"description": "Inspect inline physical rack inventory YAML (version 1 with root, racks, devices and cables). Trace declared paths after a failure and optionally propose a single port move or check candidate YAML against a trusted move. Does not write files or inspect live network state.",
 		"inputSchema": map[string]any{"type": "object", "additionalProperties": false, "required": []string{"inventory"},
 			"properties": map[string]any{
+				"trace":     str("Cable ID to trace through patch panels"),
 				"inventory": str("Original inventory YAML text"),
 				"failure":   str("One of device:id, cable:id, domain:id, rack:id"),
 				"candidate": str("Optional proposed inventory for strict verification. Requires move."),
@@ -29,6 +30,7 @@ func networkTool() map[string]any {
 
 func callNetwork(args json.RawMessage) (string, bool) {
 	var a struct {
+		Trace     string          `json:"trace"`
 		Inventory string          `json:"inventory"`
 		Failure   string          `json:"failure"`
 		Move      *network.Move   `json:"move"`
@@ -87,6 +89,13 @@ func callNetwork(args json.RawMessage) (string, bool) {
 			out["after"] = report
 		}
 		inv = next
+	}
+	if a.Trace != "" {
+		hops, err := inv.Trace(a.Trace)
+		if err != nil {
+			return err.Error(), true
+		}
+		out["trace"] = hops
 	}
 	csv, err := inv.Schedule()
 	if err != nil {
