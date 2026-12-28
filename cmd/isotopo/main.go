@@ -36,6 +36,12 @@ func main() {
 			fmt.Fprintln(os.Stderr, "error:", err)
 			os.Exit(1)
 		}
+	case "drift":
+		code, err := driftCommand(os.Args[2:], os.Stdout)
+		if err != nil {
+			fmt.Fprintln(os.Stderr, "drift:", err)
+		}
+		os.Exit(code)
 	case "network":
 		if err := networkCommand(os.Args[2:], os.Stdout); err != nil {
 			fmt.Fprintln(os.Stderr, "network:", err)

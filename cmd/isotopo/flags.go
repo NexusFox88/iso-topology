@@ -93,6 +93,7 @@ func usage() {
   isotopo cloud check|install <directory|pack.zip>
   isotopo doctor
   isotopo version
+  `+driftUsage+`
   `+networkUsage+`
   `+reviewUsage+`
   `+verifyUsage+`
