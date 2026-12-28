@@ -1100,6 +1100,11 @@
     }
   ],
   "excluded": {
+    "handoffs/cache.png": "Generated from packaged SVG and checked by tools/gen-doc-images/handoffs.go.",
+    "handoffs/elevation.png": "Generated from packaged SVG and checked by tools/gen-doc-images/handoffs.go.",
+    "handoffs/jacks.png": "Generated from packaged SVG and checked by tools/gen-doc-images/handoffs.go.",
+    "handoffs/payment.png": "Generated from packaged SVG and checked by tools/gen-doc-images/handoffs.go.",
+    "handoffs/rack.png": "Generated from packaged SVG and checked by tools/gen-doc-images/handoffs.go.",
     "social.png": "Brand asset; not a rendered topology example.",
     "icon-512.png": "Brand asset; not a rendered topology example.",
     "icon-180.png": "Brand asset; not a rendered topology example.",

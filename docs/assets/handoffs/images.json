@@ -1,0 +1,42 @@
+[
+  {
+    "source": "docs/assets/handoffs/rack-briefing.zip#current-iso.svg",
+    "source_sha256": "6d0b43d51f4cd089f2d696cae2e8101d4e1189f656b30ae3506edbd6de6fb31c",
+    "files_sha256": {
+      "docs/assets/handoffs/rack.png": "ac2cf00e0305323361c7e0afde3855481c0d1300f4c1e22d4a13e83e20413eec"
+    },
+    "connectors": 0
+  },
+  {
+    "source": "docs/assets/handoffs/rack-briefing.zip#proposed-plan.svg",
+    "source_sha256": "3c692271e50339333f401cb9867c2782173d45a18bf50fa22370132b17c186dc",
+    "files_sha256": {
+      "docs/assets/handoffs/jacks.png": "ed5c67981e1d001a72cb9176749a2ca8085399dae191f87c74760d4b71884b9d"
+    },
+    "connectors": 0
+  },
+  {
+    "source": "docs/assets/handoffs/rack-briefing.zip#proposed-elevation.svg",
+    "source_sha256": "9f525e66ec138a30655d07a3f43f49d60016dbe4a3663f9bd7805578f506fcbe",
+    "files_sha256": {
+      "docs/assets/handoffs/elevation.png": "37184cfe76c93346e2e3b3bd1e842b2a7759540f41a500c50f927d171a54f38a"
+    },
+    "connectors": 0
+  },
+  {
+    "source": "docs/assets/handoffs/payment-views.zip#view-briefing.svg",
+    "source_sha256": "45f44f2762c2dd8423da5896b7af35129bf5801d5b84fdfaca8865e32a87e3ac",
+    "files_sha256": {
+      "docs/assets/handoffs/payment.png": "c33d4d1a5923e809913f264baa0e9564779e3dff10c78d1768dfe0072ed871c1"
+    },
+    "connectors": 0
+  },
+  {
+    "source": "docs/assets/handoffs/cache-change.zip#proposed.svg",
+    "source_sha256": "bab2d53136a8a95d7ec212ed76c7eef5ac3fed51183f2f5c30369037be572fde",
+    "files_sha256": {
+      "docs/assets/handoffs/cache.png": "db38be2c9b6c2aa0b6f3f13621c6e0821b429a5bd614c9a1a85a07d660006ad5"
+    },
+    "connectors": 0
+  }
+]

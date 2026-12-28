@@ -182,6 +182,7 @@ func raster(svg, path string, width int, args []string) error {
 	return nil
 }
 func main() {
+	onlyHandoffs := flag.Bool("handoffs", false, "only rebuild downloadable handoff previews")
 	check := flag.Bool("check", false, "verify sources, SVGs, PNG hashes and connector quality without writing")
 	review := flag.String("review", "", "write 320px/576px/1600px review images and pixel audit to this directory")
 	flag.Parse()
@@ -201,6 +202,12 @@ func main() {
 			panic("documentation raster checks require resvg 0.47.0")
 		}
 		args = fontArgs(tmp)
+	}
+	if err := handoffImages(*check, tmp, *review, args); err != nil {
+		panic(err)
+	}
+	if *onlyHandoffs {
+		return
 	}
 	artifacts := []Artifact{}
 	for _, e := range inv.Examples {
