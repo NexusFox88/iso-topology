@@ -71,6 +71,12 @@ def exercise(archive, folder):
     run("start")
     assert unrelated.read_bytes() == b"[invalid"
     unrelated.unlink()
+    # A relocated worktree must still be rejected even when .git is present.
+    git("config", "--local", "core.worktree", str(kit))
+    try:
+        run("publish", 2)
+    finally:
+        git("config", "--local", "--unset", "core.worktree")
     base, before = snapshot("A08", original)
     run("start", 2)
     assert not git("remote") and not (vault / ".obsidian/community-plugins.json").exists()

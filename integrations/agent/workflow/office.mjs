@@ -15,7 +15,7 @@ import {
   renameSync,
   rmSync,
 } from 'node:fs'
-import { join, dirname, resolve } from 'node:path'
+import { join, dirname } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { tmpdir } from 'node:os'
 import { propose } from './integrations/agent/c17.mjs'
@@ -81,11 +81,16 @@ function ordinary(p) {
 }
 function source() {
   check(
-    realpathSync(office) === office && realpathSync(join(office, '.git')) === join(office, '.git'),
+    realpathSync(office) === office &&
+      lstatSync(join(office, '.git')).isDirectory() &&
+      realpathSync(join(office, '.git')) === join(office, '.git'),
     'Open the original exercise directory.',
   )
   check(
-    realpathSync(resolve(git(['rev-parse', '--show-toplevel']))) === office,
+    // Git and Node may use different Windows names for the same directory.
+    // Ask Git whether this cwd is the worktree root without comparing path strings.
+    git(['rev-parse', '--is-inside-work-tree']) === 'true' &&
+      git(['rev-parse', '--show-prefix']) === '',
     'Unexpected working tree.',
   )
   check(
