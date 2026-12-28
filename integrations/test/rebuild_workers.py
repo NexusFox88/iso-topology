@@ -10,9 +10,15 @@ from tempfile import TemporaryDirectory
 def verify(target, first):
     with TemporaryDirectory(prefix="iso worker ") as tmp:
         second = Path(tmp).resolve() / "output"
+        checkout = Path.cwd()
+        if os.name == "posix":
+            alias = Path(tmp) / "linked checkout"
+            alias.symlink_to(checkout, target_is_directory=True)
+            checkout = alias
         subprocess.run(
             [sys.executable, "scripts/build-browser-engines.py", target, second],
-            check=True, env={**os.environ, "TMPDIR": tmp, "TEMP": tmp, "TMP": tmp},
+            check=True, cwd=checkout,
+            env={**os.environ, "PWD": str(checkout), "TMPDIR": tmp, "TEMP": tmp, "TMP": tmp},
         )
         for name in ("lite.wasm", "engine.wasm"):
             raw = (second / name).read_bytes()

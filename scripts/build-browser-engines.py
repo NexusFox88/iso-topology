@@ -11,8 +11,11 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def go(*args, cwd=ROOT, **env):
+    # Go honors a matching PWD even when it is an alias such as /var on
+    # macOS. Use the same physical path here and in the workspace's use line.
     return subprocess.check_output(
-        ["go", *args], cwd=cwd, text=True, env={**os.environ, "GOWORK": "off", **env}
+        ["go", *args], cwd=cwd, text=True,
+        env={**os.environ, "GOWORK": "off", "PWD": str(cwd), **env},
     ).strip()
 
 
