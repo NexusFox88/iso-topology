@@ -7,7 +7,9 @@ import {
   mkdirSync,
   lstatSync,
   realpathSync,
-  cpSync,
+  constants,
+  copyFileSync,
+  readdirSync,
   existsSync,
   mkdtempSync,
   renameSync,
@@ -106,11 +108,27 @@ function clean(expected) {
     'This exercise needs its original ticket policy.',
   )
 }
+// Only copy regular files into a fresh, private directory. Keep Unicode paths
+// intact on Windows and never follow a symlink out of the extracted kit.
+function copyTree(from, to) {
+  check(lstatSync(from).isDirectory(), 'Expected a local directory.')
+  for (const item of readdirSync(from, { withFileTypes: true })) {
+    const src = join(from, item.name)
+    const dest = join(to, item.name)
+    if (item.isDirectory()) {
+      mkdirSync(dest, { mode: 0o700 })
+      copyTree(src, dest)
+    } else {
+      check(item.isFile(), 'Unpack a fresh copy without links or special files.')
+      copyFileSync(src, dest, constants.COPYFILE_EXCL)
+    }
+  }
+}
 function setup() {
   execFileSync('git', ['--version'], { env: gitEnv })
   check(!existsSync(office), 'Office already exists. Open Current.html or unpack a fresh copy.')
   mkdirSync(office, { mode: 0o700 })
-  cpSync(template, office, { recursive: true, errorOnExist: true, force: false })
+  copyTree(template, office)
   mkdirSync(dirname(doc), { recursive: true })
   writeFileSync(doc, original, fresh)
   writeFileSync(
@@ -200,7 +218,7 @@ async function review(cmd) {
       'Review does not match this revision.',
     )
     const report = mkdtempSync(join(root, cmd === 'mistake' ? 'B07-' : 'Review-'))
-    cpSync(from, report, { recursive: true })
+    copyTree(from, report)
     console.log(pathToFileURL(join(report, 'index.html')).href)
     console.log(
       'Endpoint check:',

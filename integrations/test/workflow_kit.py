@@ -3,6 +3,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
@@ -36,7 +37,10 @@ def exercise(archive, folder):
     def run(command, status=0):
         result = subprocess.run(["node", "office.mjs", command], cwd=kit, capture_output=True, timeout=90)
         if result.returncode != status:
-            raise AssertionError((command, result.returncode, result.stdout, result.stderr))
+            milestones = [vault, vault / "Cable schedule.md", project, vault / ".git",
+                          vault / ".git/index", vault / ".git/refs/heads/main", kit / "Current.html"]
+            reached = [file.relative_to(kit).as_posix() for file in milestones if file.exists()]
+            raise AssertionError((command, result.returncode, reached, result.stdout, result.stderr))
         print(command, result.returncode)
 
     def git(*args):
@@ -57,6 +61,13 @@ def exercise(archive, folder):
     assert (kit / "gitconfig").read_bytes() == b""
     unrelated = kit / ".gitconfig"
     unrelated.write_bytes(b"[invalid")
+    if os.name != "nt":
+        unsafe = kit / "template" / "linked.md"
+        unsafe.symlink_to(unrelated)
+        run("start", 2)
+        assert not (vault / unsafe.name).exists() and not (vault / unsafe.name).is_symlink()
+        unsafe.unlink()
+        shutil.rmtree(vault)
     run("start")
     assert unrelated.read_bytes() == b"[invalid"
     unrelated.unlink()
