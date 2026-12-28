@@ -1,10 +1,14 @@
 # Review a proposed cable move
 
-Use the [office network](https://iso-topology.beauty/solutions/office-network) and a local `isotopo-mcp` server. With Node.js 20 or newer, run this from the repository root.
+To use the bundled MCP server, [download the desktop exercise](#one-project-from-the-ticket-to-the-handoff) and run `node office.mjs start` followed by `node office.mjs propose` in **Office C17**. The original project stays at A08.
+
+If you already have a source checkout, use Node.js 20 or newer and a local `isotopo-mcp` server with `iso_review`. Run this from the repository root.
 
 ```sh
 node integrations/agent/c17.mjs docs/assets/office-network/before.isotopo.json ./proposal
 ```
+
+If you see `Required MCP tool unavailable: iso_review`, point `ISOTOPO_MCP_BINARY` at the absolute path to `Office C17/bin/isotopo-mcp` (`isotopo-mcp.exe` on Windows). Retry with a new output directory. This keeps your globally installed server unchanged.
 
 The example starts a private stdio session and asks the server which tools it supports. It changes the endpoint pair and label in a scratch directory, checks the candidate and writes a replay. The path you supply must be the clean example project. The output directory must be new.
 
@@ -100,9 +104,11 @@ Use **MCP: List Servers** to start the server after reviewing the command. Selec
 To try edits separately, use the two-path practice server above. If the server is unavailable or the organization disables MCP, read [the ticket](../../docs/assets/office-network/ticket.json) and [compare the wiring diagrams](https://iso-topology.beauty/solutions/office-network) without an agent. This configuration does not enable GitHub's hosted coding agent.
 ## One project from the ticket to the handoff
 
-Sign in to GitHub and open a [successful integration run](https://github.com/NexusFox88/iso-topology/actions/workflows/integrations.yml?query=branch%3Afeature%2Fplugin-ecosystem). Under Artifacts choose **office-workflow-macOS-arm64** for Apple silicon, **office-workflow-Windows** or **office-workflow-Linux** for x64. Compare the inner ZIP's SHA-256 with the run summary. Extract it into a new folder. Downloads expire after seven days.
+Download one desktop preview. Compare its SHA-256 with the [published checksums](https://github.com/NexusFox88/iso-topology-diagrams-example/releases/download/office-c17-preview.1/SHA256SUMS) and extract it into a new folder.
 
-On a Mac, check `node -p process.arch`. Use the Apple silicon download with `arm64` Node.js. In the extracted folder run `shasum -a 256 -c office-workflow-darwin-arm64.zip.sha256` before opening the inner ZIP. These previews are built on Linux and are not notarized. If your Mac requires notarized apps or you have an Intel Mac, use the local build steps below.
+[Mac (Apple silicon)](https://github.com/NexusFox88/iso-topology-diagrams-example/releases/download/office-c17-preview.1/office-workflow-darwin-arm64.zip) · [Windows x64](https://github.com/NexusFox88/iso-topology-diagrams-example/releases/download/office-c17-preview.1/office-workflow-windows-amd64.zip) · [Linux x64](https://github.com/NexusFox88/iso-topology-diagrams-example/releases/download/office-c17-preview.1/office-workflow-linux-amd64.zip)
+
+On a Mac, check `node -p process.arch`. Use the Apple silicon download with `arm64` Node.js. These previews are built on Linux and are not notarized. If your Mac requires notarized apps or you have an Intel Mac, use the local build steps below.
 
 Open **Office C17/START.html**. With Node.js 22+ and Git 2.28+, run each command from the same **Office C17** folder. The local exercise works offline. It creates its own Git repository without a remote. It leaves your global Git configuration, editor settings and other vaults alone.
 

@@ -4,8 +4,8 @@ Open a diagram beside its source, edit the connections and review the change bef
 
 ## Install the desktop preview
 
-1. Sign in to GitHub. Open a successful [Integration contracts run](https://github.com/NexusFox88/iso-topology/actions/workflows/integrations.yml?query=branch%3Afeature%2Fplugin-ecosystem) and choose **desktop-macOS-arm64** for Apple silicon, **desktop-Windows** or **desktop-Linux** for x64. These artifacts expire after seven days. For Intel Macs or another supported desktop target, [build locally](#build-for-this-computer).
-2. Extract the archive. Inside `vscode`, compare the VSIX hash with the SHA-256 shown on the same run. Use `Get-FileHash *.vsix` in PowerShell, `shasum -a 256 -c *.vsix.sha256` on macOS or `sha256sum -c *.vsix.sha256` on Linux.
+1. Download the VSIX for [Apple silicon](https://github.com/NexusFox88/iso-topology-diagrams-example/releases/download/office-c17-preview.1/iso-topology-darwin-arm64.vsix), [Windows x64](https://github.com/NexusFox88/iso-topology-diagrams-example/releases/download/office-c17-preview.1/iso-topology-win32-x64.vsix) or [Linux x64](https://github.com/NexusFox88/iso-topology-diagrams-example/releases/download/office-c17-preview.1/iso-topology-linux-x64.vsix). For Intel Macs or another supported desktop target, [build locally](#build-for-this-computer).
+2. Compare the downloaded file with [SHA256SUMS](https://github.com/NexusFox88/iso-topology-diagrams-example/releases/download/office-c17-preview.1/SHA256SUMS). Run `Get-FileHash *.vsix` in PowerShell, `shasum -a 256 *.vsix` on macOS or `sha256sum *.vsix` on Linux.
 3. In VS Code, run **Extensions: Install from VSIX…** and select the file for this computer. Check the installed version under **Extensions → iso-topology**. Reload the window if prompted.
 
 The Apple silicon preview is cross-compiled on Linux and is not notarized. If your Mac blocks it, [build the extension locally](#build-for-this-computer).

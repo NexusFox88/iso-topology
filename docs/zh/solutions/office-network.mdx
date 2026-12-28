@@ -47,11 +47,17 @@ isotopo verify before.isotopo.json office-network.isotopo.json --expect ticket.j
 
 ### 在日常工具里继续操作
 
-想从 **A08** 开始自己换线？登录 GitHub，在[最近通过的构建](https://github.com/NexusFox88/iso-topology/actions/workflows/integrations.yml?query=branch%3Afeature%2Fplugin-ecosystem)中下载 **office-workflow-macOS-arm64**（Apple 芯片）、**office-workflow-Windows** 或 **office-workflow-Linux**（x64），解开两层 ZIP，打开 `Office C17/START.html`。预览包保留七天。Apple 芯片请使用 arm64 版 Node.js。如果是 Intel Mac，或系统阻止打开未经公证的预览包，请[在本机编译](https://github.com/NexusFox88/iso-topology/tree/feature/plugin-ecosystem/integrations/agent#one-project-from-the-ticket-to-the-handoff)。
+[下载免安装练习](https://github.com/NexusFox88/iso-topology-diagrams-example/releases/download/office-c17-preview.1/Trace-C17.zip)，完整解压后打开 `zh.html`。给自己 60 秒，找出 C17 两端分别接在哪里。再比较两份提案。它们都接到了 Access B，但工单指定的是 B08。勾选 **Focus on cable endpoints**，放大线标核对。
+
+想亲手换线，可以按电脑平台下载一个桌面练习包。每个包都包含 CLI、MCP 服务、VS Code 扩展和 Obsidian 插件。
+
+[Mac（Apple 芯片）](https://github.com/NexusFox88/iso-topology-diagrams-example/releases/download/office-c17-preview.1/office-workflow-darwin-arm64.zip) · [Windows x64](https://github.com/NexusFox88/iso-topology-diagrams-example/releases/download/office-c17-preview.1/office-workflow-windows-amd64.zip) · [Linux x64](https://github.com/NexusFox88/iso-topology-diagrams-example/releases/download/office-c17-preview.1/office-workflow-linux-amd64.zip)
+
+对照 [SHA-256 校验值](https://github.com/NexusFox88/iso-topology-diagrams-example/releases/download/office-c17-preview.1/SHA256SUMS) 核对压缩包，解压到新目录后打开 `Office C17/START.html`。Apple 芯片请用 arm64 版 Node.js。预览版未经过 Apple 公证。若系统阻止启动或使用 Intel Mac，请[从源码构建](https://github.com/NexusFox88/iso-topology/tree/feature/plugin-ecosystem/integrations/agent#one-project-from-the-ticket-to-the-handoff)。
 
 用 Node.js 22 和 Git 运行 `node office.mjs start`，在 `Current.html` 查看 A08。接着生成候选，试试把端口写成 B07，再接受正确的 B08。笔记和编辑器共用一份工程。每次接纳或回退后，重新打开网页，核对插孔号和提交号。
 
-只装插件时，VS Code 选 **desktop-macOS-arm64**、**desktop-Windows** 或 **desktop-Linux**，已有笔记库选 **obsidian-plugin**。插件自带示例已接到 **B08**。[单独下载换线前的工程](/assets/office-network/before.isotopo.json)。
+已有工程可以单独下载 [VS Code 扩展](https://github.com/NexusFox88/iso-topology-diagrams-example/releases/tag/office-c17-preview.1)或 [Obsidian 桌面插件](https://github.com/NexusFox88/iso-topology-obsidian/releases/download/0.1.3/iso-topology-0.1.3.zip)。编辑器示例已接到 **B08**。要从 A08 开始，请[下载换线前的工程](/assets/office-network/before.isotopo.json)。
 
 - **用 [VS Code](https://github.com/NexusFox88/iso-topology/tree/feature/plugin-ecosystem/integrations/vscode) 改线。** 先提交起始工程。修改端点和标签，应用到编辑缓冲区，保存前用 **Review changes** 对照。有其他线被改动时，在文本编辑器里撤销。
 - **在 [Obsidian](https://github.com/NexusFox88/iso-topology/tree/feature/plugin-ecosystem/integrations/obsidian) 记交接笔记。** 在笔记里引用同一仓库内的工程文件。如果你给设备改名时同事刚保存了换线，点 **Save a copy** 留下草稿。重新打开共享工程，确认 C17 接到 B08，再单独应用改名。

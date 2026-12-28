@@ -4,7 +4,7 @@ Follow a cable in a wiring plan, switch to a rack view, or rename a device once 
 
 ## Try the example
 
-In a successful [Integration contracts run](https://github.com/NexusFox88/iso-topology/actions/workflows/integrations.yml?query=branch%3Afeature%2Fplugin-ecosystem), download **obsidian-desktop** from Artifacts. Unpack the download and the enclosed `Office.zip`. GitHub requires sign-in for these downloads. Preview artifacts expire after seven days.
+Download [Office.zip](https://github.com/NexusFox88/iso-topology-obsidian/releases/download/0.1.3/Office.zip) for Obsidian Desktop. Verify the [archive checksum](https://github.com/NexusFox88/iso-topology-obsidian/releases/download/0.1.3/SHA256SUMS) and unzip it. The plugin starts disabled.
 
 Open the extracted **Office** folder as a new vault in **Obsidian Desktop**. In Settings → Community plugins, enable iso-topology in that vault. Start with **Cable schedule**, then follow **Rack view**. Both notes read one local project. **Build 02** focuses on the workstation and **Change record** replays the original patch.
 
@@ -28,7 +28,7 @@ Choose **Open latest**. Check for B08, reapply just the rename and save. The dra
 
 ## Install in your own vault
 
-1. Download **obsidian-plugin** from the same run. Unzip it outside your vault. Check the three file hashes against the run summary. On macOS, run `shasum -a 256 -c SHA256SUMS` inside the extracted directory.
+1. Download [iso-topology-0.1.3.zip](https://github.com/NexusFox88/iso-topology-obsidian/releases/download/0.1.3/iso-topology-0.1.3.zip). Compare its SHA-256 with the [release checksums](https://github.com/NexusFox88/iso-topology-obsidian/releases/download/0.1.3/SHA256SUMS). Unzip it outside your vault. On macOS, run `shasum -a 256 -c SHA256SUMS` in the extracted folder.
 2. Close Obsidian. Copy the entire `iso-topology` folder into `.obsidian/plugins/` under your vault. Create `plugins` if necessary. On macOS, press ⌘⇧. in Finder to show hidden folders.
 3. Reopen the vault, enable **iso-topology** under Community plugins, then open a note in Reading view. The desktop preview requires Obsidian 1.8.0 or later.
 
