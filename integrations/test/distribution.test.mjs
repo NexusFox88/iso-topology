@@ -16,11 +16,18 @@ const tar = 'nexusfox88-iso-topology-sdk-' + version + '.tgz'
 
 test('The SDK quickstart pins the packaged version and links outside npm to public resources', async () => {
   const guide = await readFile(new URL('README.md', sdk), 'utf8')
-  assert.ok(guide.includes('npm install --save-exact ' + name + '@' + version + '\n'))
+  const preview = 'https://github.com/NexusFox88/iso-topology-diagrams-example/releases/download/handoff-preview.1/'
+  assert.ok(guide.includes('npm install --save-exact ' + preview + tar + '\n'))
+  assert.ok(guide.includes(preview + 'SHA256SUMS)'))
+  assert.ok(guide.includes(preview + 'SDK-preview.zip)'))
   assert.doesNotMatch(guide, /\]\(\.\.?\//)
   assert.match(guide, /https:\/\/raw\.githubusercontent\.com\/NexusFox88\/iso-topology\/[a-f0-9]{40}\/docs\/assets\/office-network\/office-network\.isotopo\.json/)
-  for (const target of ['darwin-arm64', 'linux-amd64', 'windows-amd64']) {
-    assert.ok(guide.includes('office-workflow-' + target + '.zip)'))
+  const cli = '0.30.0'
+  const release = 'https://github.com/NexusFox88/iso-topology/releases/download/v' + cli + '/'
+  assert.ok(guide.includes(release + 'checksums.txt)'))
+  assert.ok(guide.includes("version: '" + cli + "'"))
+  for (const target of ['darwin_arm64.tar.gz', 'linux_amd64.tar.gz', 'windows_amd64.zip']) {
+    assert.ok(guide.includes(release + 'isotopo_' + cli + '_' + target + ')'))
   }
 })
 

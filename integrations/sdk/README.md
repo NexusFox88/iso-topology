@@ -13,7 +13,7 @@ npm install --save-exact https://github.com/NexusFox88/iso-topology-diagrams-exa
 
 Download the [example project](https://raw.githubusercontent.com/NexusFox88/iso-topology/275505a8be08328ff2b96e05d3b1fa37ef692e1e/docs/assets/office-network/office-network.isotopo.json) as `office-network.isotopo.json` in that folder.
 
-Download the [0.30.0 CLI](https://github.com/NexusFox88/iso-topology/releases/tag/v0.30.0) for your platform. Check the archive against its release checksums, extract it and copy the native isotopo binary (isotopo.exe on Windows) into the same folder. You can also [build it locally](#build-the-renderer-from-source).
+Download the [0.30.0 CLI](https://github.com/NexusFox88/iso-topology/releases/tag/v0.30.0) for [Apple silicon](https://github.com/NexusFox88/iso-topology/releases/download/v0.30.0/isotopo_0.30.0_darwin_arm64.tar.gz), [Linux x64](https://github.com/NexusFox88/iso-topology/releases/download/v0.30.0/isotopo_0.30.0_linux_amd64.tar.gz), [Windows x64](https://github.com/NexusFox88/iso-topology/releases/download/v0.30.0/isotopo_0.30.0_windows_amd64.zip). Check the archive against [checksums.txt](https://github.com/NexusFox88/iso-topology/releases/download/v0.30.0/checksums.txt), extract it and copy the native isotopo binary (isotopo.exe on Windows) into the same folder. You can also [build it locally](#build-the-renderer-from-source).
 
 Save this as `preview.mjs` and run `node preview.mjs`. The example stops if an output file already exists.
 
