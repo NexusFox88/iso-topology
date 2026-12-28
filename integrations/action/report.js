@@ -90,12 +90,76 @@ function connections(edges, scene) {
   return edges.map(({ from, to }) => {
     const label = edgeLabel(scene, from, to)
     return `<li><bdi>${escape(from)}</bdi> → <bdi>${escape(to)}</bdi>${
-      label ? '　<strong><bdi>' + escape(label) + '</bdi></strong>' : ''
+      label ? ' <strong><bdi>' + escape(label) + '</bdi></strong>' : ''
     }</li>`
   }).join('')
 }
 
-export function reviewPage(verdict, report, scenes, replay, revisions = null) {
+// Fit the two rendered devices, including their label regions, independently
+// in each projection. Only numeric geometry goes into the HTML style.
+function endpointBounds(view, edge) {
+  const { model, connections, viewBox, tx, ty } = view
+  const matches = connections?.filter((c) => c.fromRef === edge.from && c.toRef === edge.to)
+  if (!viewBox || matches?.length !== 1 || !model) return
+  const [x, y, width, height] = viewBox.trim().split(/[ ,]+/).map(Number)
+  if (!(width > 0 && height > 0)) return
+  let left = Infinity
+  let top = Infinity
+  let right = -Infinity
+  let bottom = -Infinity
+  for (const id of [matches[0].from, matches[0].to]) {
+    if (!id) return
+    const nodes = model.filter((n) => n.id === id)
+    if (nodes.length !== 1 || !nodes[0].selectionRegions?.some((r) => r.length)) return
+    for (const region of nodes[0].selectionRegions) {
+      for (const [px, py] of region) {
+        left = Math.min(left, px + tx - x)
+        top = Math.min(top, py + ty - y)
+        right = Math.max(right, px + tx - x)
+        bottom = Math.max(bottom, py + ty - y)
+      }
+    }
+  }
+  if (right <= left || bottom <= top) return
+  // Bound enlargement for large projects and leave room around the endpoints.
+  const w = Math.max((right - left) * 1.12, (bottom - top) * 1.12, width / 6)
+  const h = Math.max((bottom - top) * 1.12, w / 2.4, height / 6)
+  if (![w, h, width, height].every(Number.isFinite) || w <= 0 || h <= 0) return
+  return { w, h, width, height, cx: (left + right) / 2, cy: (top + bottom) / 2 }
+}
+
+function frameStyle({ width, height, cx, cy }, w, h) {
+  const offset = (center, size, extent) =>
+    extent < size ? center - size / 2 : Math.min(extent - size, Math.max(0, center - size / 2))
+  const percent = (n) => (100 * n).toFixed(5) + '%'
+  return [
+    '--ratio:' + (w / h).toFixed(6),
+    '--width:' + percent(width / w),
+    '--left:' + percent(-offset(cx, w, width) / w),
+    '--top:' + percent(-offset(cy, h, height) / h),
+  ].join(';')
+}
+
+function focusFrames(views, changes) {
+  if (changes.removed?.length !== 1 || changes.added?.length !== 1) return
+  const frames = {}
+  for (const projection of ['top', 'iso']) {
+    const before = 'before-' + projection + '.svg'
+    const after = 'after-' + projection + '.svg'
+    const a = views[before] && endpointBounds(views[before], changes.removed[0])
+    const b = views[after] && endpointBounds(views[after], changes.added[0])
+    if (!a || !b) return
+    // Preserve the physical scale of both diagrams when a cable changes direction.
+    const w = Math.max(a.w, b.w)
+    const h = Math.max(a.h, b.h)
+    frames[before] = frameStyle(a, w, h)
+    frames[after] = frameStyle(b, w, h)
+  }
+  return frames
+}
+
+export function reviewPage(verdict, report, scenes, replay, revisions = null, views = {}) {
+  const frames = focusFrames(views, report.connections)
   function figure(view, heading, side) {
     const original = side === 'before'
     const edges = original ? report.connections.removed : report.connections.added
@@ -103,9 +167,10 @@ export function reviewPage(verdict, report, scenes, replay, revisions = null) {
     const caption = original ? 'Original' : 'Proposed'
     const revision = revisions && (original ? revisions.base : revisions.head)
     const hash = revision ? ' · ' + escape(revision.slice(0, 8)) : ''
-    const legend = view === 'top' && edges?.length ? connections(edges, scenes[side]) : ''
+    const crop = frames ? ` style="${frames[file]}"` : ''
+    const legend = (view === 'top' || frames) && edges?.length ? connections(edges, scenes[side]) : ''
     return `<figure><a href="${file}">${caption}${hash} ↗
-<img alt="${heading}, ${caption}" src="${file}"></a>
+<span class="frame"${crop}><img alt="${heading}, ${caption}" src="${file}"></span></a>
 ${legend ? '<figcaption><ul>' + legend + '</ul></figcaption>' : ''}</figure>`
   }
   const pair = (view, heading) => `<section>
@@ -135,17 +200,26 @@ section{padding:22px 0;border-top:1px solid var(--rule)}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2vw,32px);align-items:start}
 figure{margin:0;min-width:0}
 figure a{display:block;text-decoration:none;color:var(--muted);font-weight:600}
-img{width:100%;display:block;height:clamp(240px,32vw,460px);margin-top:6px;object-fit:contain;background:#f4f5f2;border:1px solid var(--rule)}
+.frame{display:block;margin-top:6px;position:relative;overflow:hidden;background:#f4f5f2;outline:1px solid var(--rule)}
+img{display:block;width:100%;height:clamp(240px,32vw,460px);object-fit:contain}
+figcaption strong{display:inline-block;max-width:100%}
+#focus{width:18px;height:18px;vertical-align:middle;margin:0 9px 0 0;accent-color:var(--ok)}
+label{display:inline-block;padding:10px 0;cursor:pointer;font-weight:600;vertical-align:middle}
+@media screen{
+#focus:checked~section .frame{aspect-ratio:var(--ratio)}
+#focus:checked~section img{position:absolute;max-height:none;height:auto;width:var(--width);top:var(--top);left:var(--left)}
+}
 figcaption ul{list-style:none;padding:0;margin-top:12px}
 @media(max-width:720px){.pair{grid-template-columns:1fr}img{height:auto;max-height:70vh}header a,footer a{padding:8px 0}}
 @media(prefers-color-scheme:dark){body{--ink:#f0f0ec;--muted:#b3b8bf;--paper:#16181b;--rule:#44484d;--ok:#84d9bd;--error:#ff9a72}}
-@media print{section,figure{break-inside:avoid}img{height:auto}}
+@media print{#focus,label{display:none}section,figure{break-inside:avoid}img{height:auto}}
 </style>
 <main class="${verdict.status === 'pass' ? 'passed' : 'failed'}">
 <header>iso-topology / Diagram review ${replay ? '<a href="player.html">Replay the change →</a>' : ''}</header>
 <h1>${title(verdict)}</h1>
 ${problems ? '<ul>' + problems + '</ul>' : ''}
 <p>${verdict.removed} removed · ${verdict.added} added · ${verdict.unchanged} unchanged routes · ${verdict.moved} moved devices</p>
+${frames ? '<input type="checkbox" id="focus"><label for="focus">Focus on cable endpoints</label>' : ''}
 ${pair('top', 'Plan')}${pair('iso', 'Isometric')}
 <footer><a href="result.json">Review decision</a><a href="verification.json">Topology checks</a>${
   revisions ? '<a href="receipt.json">Commit details</a>' : ''

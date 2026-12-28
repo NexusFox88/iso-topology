@@ -329,6 +329,11 @@ jobs:
           retention-days: 7
       - name: Compare CLI and browser SDK results for five revisions
         run: ISOTOPO_BINARY="$PWD/dist/isotopo" python integrations/test/clients.py
+      - name: Verify both cable endpoints in script-free review reports
+        run: |
+          export ISOTOPO_BINARY="$PWD/dist/isotopo" ISOTOPO_EVIDENCE="$RUNNER_TEMP/review-focus"
+          node --test --test-name-pattern="PR gate:" integrations/test/workflow.test.mjs
+          python integrations/test/review_focus.py "$ISOTOPO_EVIDENCE"
       - name: Verify offline handoff, printed diagrams and revision frames
         run: |
           command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)

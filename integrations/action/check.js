@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto'
 import { isDeepStrictEqual } from 'node:util'
 import { writeFile, mkdir } from 'node:fs/promises'
 import { join } from 'node:path'
+import { sceneViewport } from '../sdk/targets.js'
 import { displayVerdict, reviewPage, reviewReplay } from './report.js'
 
 const sha256 = (source) => createHash('sha256').update(source).digest('hex')
@@ -89,15 +90,18 @@ export async function checkChange(engine, before, after, policy, output, revisio
   // The bridge only accepts data and returns a passive SVG. Run it before
   // producing the report, and never publish a partial successful check.
   const scenes = {}
+  const views = {}
   for (const [name, doc] of [
     ['before', before],
     ['after', after],
   ]) {
     for (const projection of ['top', 'iso']) {
-      const { svg, connections } = await engine.render(doc, { projection })
+      const { svg, connections, model } = await engine.render(doc, { projection })
       if (projection === 'top') scenes[name] = connections ?? []
       if (!svg) throw new Error('Empty diagram.')
-      await save(name + '-' + projection + '.svg', svg)
+      const file = name + '-' + projection + '.svg'
+      views[file] = { ...sceneViewport(svg), model, connections }
+      await save(file, svg)
     }
   }
   const verification = await engine.verify(before, after, policy.expect)
@@ -119,7 +123,7 @@ export async function checkChange(engine, before, after, policy, output, revisio
     const { base, head } = revisions
     await save('receipt.json', json({ base, head, ...verdict, version: engine.version }))
   }
-  await save('index.html', reviewPage(display, verification.report, scenes, replay, revisions))
+  await save('index.html', reviewPage(display, verification.report, scenes, replay, revisions, views))
   const summary = [
     '### Architecture review · ' + verdict.status,
     '',

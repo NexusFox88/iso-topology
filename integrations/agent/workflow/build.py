@@ -85,7 +85,7 @@ def assemble(dist, tmp):
             body = (notes / name).read_text(encoding="utf8")
             add("template/" + name, body.replace("Network/office-network.", "Network/office.").encode())
         add("template/policy.json", (INTEGRATIONS / "test/c17.policy.json").read_bytes())
-        for name in ("action/run.js", "action/check.js", "action/report.js", "sdk/index.js", "sdk/node.js"):
+        for name in ("action/run.js", "action/check.js", "action/report.js", "sdk/index.js", "sdk/node.js", "sdk/targets.js"):
             add("integrations/" + name, (INTEGRATIONS / name).read_bytes())
         for name in ("page.html", "office.mjs"):
             add(name, (HERE / name).read_bytes())

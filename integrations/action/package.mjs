@@ -12,7 +12,7 @@ for (const [source, target] of [
   ['package.json', 'package.json'],
   ['README.md', 'README.md'],
   ...['main.js', 'run.js', 'check.js', 'report.js', 'comment.js', 'summary.js'].map((file) => [file, 'action/' + file]),
-  ...['node.js', 'project.js', 'index.js'].map((file) => ['../sdk/' + file, 'sdk/' + file]),
+  ...['node.js', 'project.js', 'index.js', 'targets.js'].map((file) => ['../sdk/' + file, 'sdk/' + file]),
 ])
   await copyFile(new URL(source, import.meta.url), join(out, target))
 await writeFile(join(out, 'main.js'), "import './action/main.js'\n", { flag: 'wx' })

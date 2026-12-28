@@ -16,7 +16,7 @@ mkdir -p "$tools"/integrations/{action,gitlab,sdk}
 cp integrations/gitlab/Dockerfile "$stage/"
 cp integrations/gitlab/check.mjs "$tools/integrations/gitlab/"
 cp integrations/action/{check.js,run.js,report.js} "$tools/integrations/action/"
-cp integrations/sdk/{index.js,node.js,project.js} "$tools/integrations/sdk/"
+cp integrations/sdk/{index.js,node.js,project.js,targets.js} "$tools/integrations/sdk/"
 printf '{"type":"module","private":true}\n' > "$tools/package.json"
 export CGO_ENABLED=0 GOOS=linux GOARCH="$arch"
 python3 integrations/notices.py "$tools/LICENSES"

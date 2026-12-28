@@ -185,6 +185,8 @@ test('PR gate: trusted base only, candidate remains a blob, no credentials', asy
       const read = (file) => readFile(join(output, file), 'utf8')
       const page = await read('index.html')
       assert.equal((page.match(/<img /g) ?? []).length, 4)
+      assert.equal(page.includes('id="focus"'), name !== 'unchanged')
+      assert.equal((page.match(/style="--ratio:/g) ?? []).length, name === 'unchanged' ? 0 : 4)
       assert.match(page, expected ? /Changes required/ : /Checks passed/)
       const correction = 'Move the source from nas.port-front to sw_b.port-right. Keep the destination at build.port-left.'
       if (name === 'nas') {
@@ -272,4 +274,35 @@ test('Only identify a replacement port when one end is known to stay put', () =>
   assert.equal(explain([edge, edge], [expected]), verdict)
   assert.equal(explain([edge], [expected, expected]), verdict)
   assert.equal(explain([edge], []), verdict)
+})
+
+test('Endpoint focus is all-or-nothing and never embeds submitted geometry as markup', async () => {
+  const { reviewPage } = await import('../action/report.js')
+  const edge = { from: 'a.out', to: 'b.in' }
+  const change = { removed: [edge], added: [edge] }
+  const connections = [{ from: 'a', to: 'b', fromRef: edge.from, toRef: edge.to }]
+  const view = {
+    tx: 10, ty: 0, viewBox: '-20 0 400 500', connections,
+    model: [
+      { id: 'a', selectionRegions: [[[0, 0], [10, 10]]] },
+      { id: 'b', selectionRegions: [[[100, 100], [110, 110]]] },
+    ],
+  }
+  const render = (last, changes = change) =>
+    reviewPage(
+      { status: 'pass', problems: [] },
+      { connections: changes },
+      { before: connections, after: connections },
+      false, null,
+      { 'before-top.svg': view, 'after-top.svg': view, 'before-iso.svg': view, 'after-iso.svg': last },
+    )
+  assert.match(render(view), /Focus on cable endpoints/)
+  for (const last of [
+    undefined, { ...view, model: [] }, { ...view, tx: NaN },
+    { ...view, connections: [...connections, ...connections] },
+    { ...view, viewBox: '0 0 10 " onclick="alert(1)' },
+  ]) {
+    assert.doesNotMatch(render(last), /id="focus"|onclick|style="--ratio:/)
+  }
+  assert.doesNotMatch(render(view, { ...change, added: [edge, edge] }), /id="focus"/)
 })
