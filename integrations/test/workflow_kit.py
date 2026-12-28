@@ -25,6 +25,11 @@ def exercise(archive, folder):
     meta = json.loads((kit / "versions.json").read_bytes())
     guide = (kit / "START.html").read_text(encoding="utf8")
     assert "Preview with Source" in guide and "Preview change" in guide and "__" not in guide
+    plugin = kit / "template/.obsidian/plugins/iso-topology"
+    assert json.loads((plugin / "manifest.json").read_bytes())["version"] == meta["obsidian"]
+    script = (plugin / "main.js").read_bytes()
+    for action in ("Compare changes", "Save a copy", "Open latest"):
+        assert guide.count(f"<b>{action}</b>") == 2 and action.encode() in script, action
     assert next(kit.glob("*.vsix")).name in guide
     assert meta["desktopVSIX"] in guide and meta["obsidian"] in guide
     vault = kit / "Office"

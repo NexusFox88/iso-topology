@@ -3,6 +3,8 @@ import assert from 'node:assert/strict'
 import { mkdtemp, mkdir, readFile, readdir, realpath, rm, symlink, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { tmpdir } from 'node:os'
+import { createNativeEngine } from '../sdk/node.js'
+import { compareDraft, readSharedProject } from '../obsidian/recovery.mjs'
 import { saveDraftCopy } from '../obsidian/draft-copy.mjs'
 
 async function office(t) {
@@ -69,4 +71,54 @@ test('When all names are taken, a retry after freeing one name saves the same dr
   assert.equal(await saveDraftCopy(root, project, 'new'), paths[73])
   assert.equal(await readFile(join(root, paths[73]), 'utf8'), 'new')
   assert.equal(await readFile(join(root, project), 'utf8'), 'current')
+})
+
+test('Reading the latest shared file refuses a stale identity before or during the read', async (t) => {
+  const { root, project } = await office(t)
+  const file = { path: project }
+  let current = file
+  let reads = 0
+  const vault = {
+    getFileByPath: () => current,
+    async read(f) {
+      reads++
+      const source = await readFile(join(root, f.path), 'utf8')
+      if (reads === 2) current = { path: project }
+      return source
+    },
+  }
+  const plugin = { root, app: { vault } }
+  const latest = () => readSharedProject(plugin, file, project)
+  assert.equal(await latest(), 'current')
+  await assert.rejects(latest, /moved/)
+  await assert.rejects(latest, /moved/)
+  current = file
+  await writeFile(join(root, project), 'x'.repeat(2097153))
+  await assert.rejects(latest, /2 MiB/)
+  await symlink(join(root, '机房'), join(root, 'alias'), 'junction')
+  file.path = project.replace('机房', 'alias')
+  await assert.rejects(readSharedProject(plugin, file, file.path), /moved/)
+  assert.equal(reads, 2)
+})
+
+test('A two-writer comparison separates the draft rename from the shared cable move', async (t) => {
+  const engine = await createNativeEngine({ binary: process.env.ISOTOPO_BINARY })
+  t.after(() => engine.dispose())
+  const fixture = (name) => readFile(
+    new URL('../../docs/assets/office-network/' + name + '.isotopo.json', import.meta.url), 'utf8',
+  )
+  const original = await fixture('before')
+  const shared = await fixture('office-network')
+  const draft = original.replace('Build 02', 'Build 03')
+  const result = await compareDraft(engine, original, draft, shared, 'top')
+  assert.deepEqual(result.draft.items.map((c) => c.detail), ['Build 02 → Build 03'])
+  assert.deepEqual(result.shared.items.map((c) => c.kind), ['structure', 'structure'])
+  assert.match(result.shared.items[0].title, /C17 · A08/)
+  assert.match(result.shared.items[1].title, /C17 · B08/)
+  const metadata = await compareDraft(engine, original, original, original + '\n', 'iso')
+  assert.deepEqual(metadata.draft, { changed: false, items: [] })
+  assert.deepEqual(metadata.shared, { changed: true, items: [] })
+  await assert.rejects(compareDraft(engine, original, draft, shared, 'iso', AbortSignal.abort()), {
+    code: 'cancelled',
+  })
 })

@@ -14,6 +14,7 @@ import {
   ProjectMoves,
 } from './blocks.mjs'
 import { savePhoneViews } from './prepare.mjs'
+import { checkSharedFile, readSharedProject, compareDraft } from './recovery.mjs'
 import { DraftCopyError, saveDraftCopy } from './draft-copy.mjs'
 import workerSource from 'embedded:worker'
 import lite from 'embedded:lite'
@@ -123,19 +124,67 @@ class Draft extends EditModal {
   }
 }
 
+function showChanges(container, name, { changed, items }) {
+  const group = container.createDiv()
+  group.createEl('strong', { text: name })
+  if (!items.length) {
+    group.createDiv({
+      text: changed ? 'File changed. No visible changes to devices or connections.' : 'Unchanged.',
+    })
+    return
+  }
+  for (const { title, detail } of items.slice(0, 8)) {
+    const row = group.createDiv({ cls: 'isotopo-change' })
+    row.createDiv({ text: title })
+    row.createEl('small', { text: detail })
+  }
+  if (items.length > 8) group.createDiv({ text: `And ${items.length - 8} more changes.` })
+}
+
 class RecoveryPrompt extends Modal {
-  constructor(parent, source) {
+  constructor(parent, change) {
     super(parent.app)
     this.parent = parent
-    this.source = source
+    this.source = change.source
+    this.baseline = change.expectedSource
+  }
+  async compare(panel) {
+    this.comparison?.abort()
+    this.comparison = new AbortController()
+    const { signal } = this.comparison
+    const { plugin, file, path, projection } = this.parent
+    panel.setText('Comparing both versions…')
+    try {
+      const source = await readSharedProject(plugin, file, path)
+      const changes = await compareDraft(
+        plugin.engine, this.baseline, this.source, source, projection, signal,
+      )
+      if (signal.aborted) return
+      if ((await readSharedProject(plugin, file, path)) !== source)
+        throw Error('The project changed during comparison.')
+      if (signal.aborted) return
+      panel.empty()
+      showChanges(panel, 'Your draft', changes.draft)
+      showChanges(panel, 'Shared project', changes.shared)
+    } catch {
+      if (!signal.aborted) panel.setText('Could not compare. Close and expand this section to retry.')
+    }
   }
   onOpen() {
     const { parent, contentEl } = this
-    this.setTitle('Keep both versions?')
+    this.modalEl.addClass('isotopo-recovery')
+    this.setTitle('Save your draft separately?')
     const message = contentEl.createEl('p', {
-      text: 'The shared project could not be updated. Save your draft beside it as a separate editable file. Your notes will still point to the shared project.',
+      text: 'Save a copy to keep your edits. All notes stay linked to the original project below.',
     })
     const path = contentEl.createEl('code', { text: parent.path, cls: 'isotopo-draft-path' })
+    const comparison = contentEl.createEl('details', { cls: 'isotopo-comparison' })
+    comparison.createEl('summary', { text: 'Compare changes' })
+    const panel = comparison.createDiv({ attr: { 'aria-live': 'polite' } })
+    comparison.ontoggle = () => {
+      if (comparison.open && comparison.isConnected) void this.compare(panel)
+      else this.comparison?.abort()
+    }
     const buttons = contentEl.createDiv({ cls: 'modal-button-container' })
     const keep = action(buttons, 'Keep editing', () => this.close())
     const save = action(buttons, 'Save a copy', async () => {
@@ -145,10 +194,15 @@ class RecoveryPrompt extends Modal {
         const file = await saveDraftCopy(parent.plugin.root, parent.path, this.source)
         this.saved = true
         this.setTitle('Draft saved')
-        message.setText('Open this copy to compare your edits with the shared project.')
+        message.setText('Open the shared project to reapply your edits. Your draft is saved here.')
         path.setText(file)
+        this.comparison?.abort()
+        comparison.remove()
         buttons.empty()
-        action(buttons, 'Return to note', () => this.close()).focus()
+        const done = action(buttons, 'Return to note', () => this.close())
+        const reopen = action(buttons, 'Open latest', () => this.openLatest(message, done, reopen))
+        reopen.addClass('mod-cta')
+        done.focus()
       } catch (error) {
         const reason = error instanceof DraftCopyError
           ? error.message
@@ -163,15 +217,40 @@ class RecoveryPrompt extends Modal {
     save.addClass('mod-cta')
     keep.focus()
   }
+  async openLatest(message, done, reopen) {
+    if (this.writing) return
+    this.writing = done.disabled = reopen.disabled = true
+    const { plugin, file, path, projection, editor } = this.parent
+    let source
+    try {
+      source = await readSharedProject(plugin, file, path)
+      await plugin.engine.render(plugin.engine.open(source), { projection })
+      if (
+        (await readSharedProject(plugin, file, path)) !== source ||
+        editor.snapshot()?.document.source !== this.source
+      ) throw Error('The project changed.')
+    } catch {
+      message.setText('Could not reopen the shared project. Check the original file and try again. Your copy is saved here.')
+      done.disabled = reopen.disabled = false
+      done.focus()
+      return
+    } finally {
+      this.writing = false
+    }
+    this.close()
+    new ProjectDraft(plugin, file, source, projection).open()
+  }
   close() {
     if (!this.writing) super.close()
   }
   onClose() {
+    this.comparison?.abort()
     this.parent.prompt = null
     if (this.saved && this.parent.editor.snapshot()?.document.source === this.source)
       this.parent.discard()
   }
 }
+
 
 class ProjectDraft extends EditModal {
   constructor(plugin, file, source, projection) {
@@ -185,16 +264,12 @@ class ProjectDraft extends EditModal {
   async saveShared(change) {
     const { plugin, file, path } = this
     const { vault, workspace } = plugin.app
-    if (
-      file.path !== path ||
-      vault.getFileByPath(path) !== file ||
-      (await realpath(resolve(plugin.root, path))) !== resolve(plugin.root, path)
-    )
-      throw Error('The project moved. Reopen it to continue.')
+    await checkSharedFile(plugin, file, path)
     if (workspace.getLeavesOfType('markdown').some((l) => l.view.file === file))
       throw Error('The project is open in another editor.')
     await vault.process(file, (actual) => {
-      if (file.path !== path) throw Error('The project moved. Reopen it to continue.')
+      if (file.path !== path || vault.getFileByPath(path) !== file)
+        throw Error('The project moved. Reopen it to continue.')
       return editedProject(actual, change.expectedSource, change.source)
     })
   }
@@ -215,7 +290,7 @@ class ProjectDraft extends EditModal {
           return String(++version)
         } catch (error) {
           if (editor.isConnected && !this.prompt) {
-            this.prompt = new RecoveryPrompt(this, change.source)
+            this.prompt = new RecoveryPrompt(this, change)
             this.prompt.open()
           }
           throw error

@@ -79,3 +79,42 @@
   user-select: text;
   margin-bottom: 1rem;
 }
+
+.isotopo-recovery {
+  width: min(90vw, 680px);
+}
+.isotopo-comparison {
+  margin-block: 1rem;
+  overflow-wrap: anywhere;
+  font-size: var(--font-ui-small);
+}
+.isotopo-comparison summary {
+  cursor: pointer;
+  font-weight: var(--font-medium);
+}
+.isotopo-comparison > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 1rem;
+  padding-top: 0.75rem;
+  user-select: text;
+}
+.isotopo-comparison > div > div {
+  border-top: 1px solid var(--background-modifier-border);
+  padding-top: 0.75rem;
+}
+.isotopo-comparison strong {
+  display: block;
+  margin-bottom: 0.5rem;
+}
+.isotopo-comparison .isotopo-change {
+  line-height: 1.45;
+  text-wrap: balance;
+}
+.isotopo-comparison .isotopo-change + .isotopo-change {
+  margin-top: 0.75rem;
+}
+.isotopo-comparison small {
+  font-size: var(--font-ui-small);
+  color: var(--text-muted);
+}

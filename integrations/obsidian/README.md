@@ -14,9 +14,17 @@ If you close the editor with unsaved changes, **Keep editing** returns to your d
 
 ## Keep a draft when someone else saves first
 
-Suppose you rename Build 02 to Build 03 while a teammate moves cable C17 to B08 in VS Code. When you save, choose **Keep editing** to stay in your draft or **Save a copy** to keep both versions. The copy sits beside the shared project, for example `office-draft.isotopo.json`. If that name is taken, look for `office-draft-2.isotopo.json`. The confirmation shows the exact path.
+You rename Build 02 while a teammate moves cable C17 in VS Code. When you choose **Save**, Obsidian stops the write. Expand **Compare changes** to see what each of you changed since the last shared version.
 
-Your notes still open the shared project. Reopen **Edit shared project**, check C17 ends at B08, then reapply just the rename and save. The draft still has the old wiring. Replacing the whole project with it would undo your teammate’s change.
+| Your draft | Shared project |
+| --- | --- |
+| Build 02 → Build 03 | C17 now connects to Access B · B08 instead of Access A · A08 |
+
+The comparison covers devices, labels, positions and connections. A change to a comment or a color alone may have no visible entry. Collapse and expand to check the file again.
+
+Choose **Keep editing** to stay in your draft. To use the new wiring, choose **Save a copy** and note the path. Your draft stays beside the original as `office-draft.isotopo.json`, or `office-draft-2.isotopo.json` if the first name is taken. The note keeps its existing link.
+
+Choose **Open latest**. Check for B08, reapply just the rename and save. The draft still contains A08. If the original was moved or replaced, choose **Return to note** and check its path before editing.
 
 ## Install in your own vault
 

@@ -67,12 +67,12 @@ footer{margin-top:20px}
 <details><summary>Save a draft after another editor moves C17</summary>
 <p>In Obsidian, close Settings. From <b>Cable schedule</b> choose <b>Edit shared project</b>. Rename Build 02 to Build 03 and click <b>Preview change</b>. Leave it unsaved.</p>
 <p>In VS Code, right-click <code>Office/Network/office.isotopo.json</code> and choose <b>Open as Diagram</b>. Select C17. Set the endpoints to <code>sw_b.port-right</code> → <code>build.port-left</code> and the label to <b>C17 · B08</b>. Choose <b>Apply edit</b> and save with __SAVE__.</p>
-<p>In Obsidian, click <b>Save</b> and <b>Save a copy</b>. Check the path, then return to the note. Reopen the shared project, confirm B08 and apply just the rename again. Save. Try <b>Undo</b> and <b>Save</b>. You should see Build 02 and B08 in both apps. The draft keeps Build 03 and A08.</p>
+<p>In Obsidian, click <b>Save</b> and expand <b>Compare changes</b>. Look for the rename in your draft and B08 in the shared project. Choose <b>Save a copy</b>, check its path, then <b>Open latest</b>. Confirm B08 and apply just the rename again. Save. Try <b>Undo</b> and <b>Save</b>. You should see Build 02 and B08 in both apps. The draft keeps Build 03 and A08.</p>
 </details>
 <details lang="zh"><summary>在两个编辑器里分别改名和换线</summary>
 <p>单独解压一份，运行 <code>node office.mjs start</code>。在 Obsidian 打开 Office 库，启用插件后关闭设置。从 Cable schedule 进入 <b>Edit shared project</b>，将 Build 02 改为 Build 03，点 <b>Preview change</b>，先不保存。</p>
 <p>在 VS Code 右键打开 <code>Office/Network/office.isotopo.json</code>，选 <b>Open as Diagram</b>。将 C17 的端点设为 <code>sw_b.port-right</code> → <code>build.port-left</code>，标签改成 <b>C17 · B08</b>，点 <b>Apply edit</b> 后按 __SAVE__。</p>
-<p>回到 Obsidian 点 <b>Save</b>，再点 <b>Save a copy</b>。记下副本路径，返回笔记重开共享工程，核对 B08，只重做改名并保存。试试 <b>Undo</b> 后保存。两边都会回到 Build 02，接线保持 B08。草稿仍是 Build 03 和 A08。</p>
+<p>回到 Obsidian 点 <b>Save</b>，展开 <b>Compare changes</b>。草稿里是改名，共享工程里是换线。点 <b>Save a copy</b>，记下副本路径。点 <b>Open latest</b> 重开共享工程，核对 B08，只重做改名并保存。试试 <b>Undo</b> 后保存。两边都会回到 Build 02，接线保持 B08。草稿仍是 Build 03 和 A08。</p>
 </details></div></section>
 <footer><span>VS Code __CODE__ · Obsidian __OBSIDIAN__ · __REV__ · Local Git only</span><a href="office-ticket.zip" download>Ticket and reference views ↓</a><a href="SHA256SUMS">Package checksums</a></footer>
 </html>
