@@ -106,10 +106,16 @@ func TopologyHTML(svg, sourceText, sourceLang, sourceFilename string) string {
 	// first inline the CSS/JS into the shell, then fill in the per-render data.
 	page := strings.NewReplacer("{{CSS}}", studioCSS, "{{JS}}", StudioSelectionJS+"\n"+StudioJS).Replace(studioShell)
 	base := filepath.Base(sourceFilename)
+	// The HTML parser discards the first LF in a textarea and folds literal
+	// CRs. Keep the original text in defaultValue for lossless file saves.
+	sourceHTML := strings.ReplaceAll(html.EscapeString(sourceText), "\r", "&#13;")
+	if strings.HasPrefix(sourceHTML, "\n") {
+		sourceHTML = "\n" + sourceHTML
+	}
 	return strings.NewReplacer(
 		"{{LANG}}", html.EscapeString(sourceLang),
 		"{{SVG}}", svg,
-		"{{SRC}}", html.EscapeString(sourceText),
+		"{{SRC}}", sourceHTML,
 		"{{LANGQ}}", fmt.Sprintf("%q", sourceLang),
 		"{{PATHQ}}", fmt.Sprintf("%q", sourceFilename),
 		"{{FILE}}", html.EscapeString(base),

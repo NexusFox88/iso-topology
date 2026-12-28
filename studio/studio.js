@@ -65,7 +65,7 @@ const diskRevision=document.querySelector('meta[name="isotopo-file"]')?.content;
 const drafts = studioDraftStore(DRAFTKEY, DESIGN_MODE, () => localStorage);
 const fileBinding = createStudioBinding(
   studioHTTPFile(studioRequest, LANG, DESIGN_MODE),
-  {source: srcEl.value, layout: stateKey(), tag: diskRevision ? '"' + diskRevision + '"' : null},
+  {source: srcEl.defaultValue, layout: stateKey(), tag: diskRevision ? '"' + diskRevision + '"' : null},
   () => ({source: srcEl.value, layout: stateKey(), revision: designRevision}),
 );
 let dirty=false, saveState="saved", saveMessage="";
@@ -2743,7 +2743,7 @@ srcEl.addEventListener('input',()=>{
 document.getElementById('keep-draft').onclick=async()=>{
   if(selectionSession&&!await selectionSession.flush()){showWorkspacePane('properties');return;}
   if(!DESIGN_MODE)return downloadCopy();
-  const draft={version:1,format:LANG,source:srcEl.value,layout_state:layoutState};
+  const draft={version:1,format:LANG,source:fileBinding.sourceForDisk(srcEl.value),layout_state:layoutState};
   downloadBlob(new Blob([JSON.stringify(draft,null,2)],{type:'application/json'}),FILENAME.replace(/\.isotopo\.json$/i,'.draft.isotopo.json'));
 };
 // Both Save now and the background poll use the same conditional writer.

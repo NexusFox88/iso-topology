@@ -53,11 +53,11 @@ async function exportPNG(){
 
 async function downloadCopy(){
   if(selectionSession&&!await selectionSession.flush()){showWorkspacePane('properties');return;}
-  if(DESIGN_MODE){downloadBlob(new Blob([srcEl.value],{type:'text/plain'}),FILENAME.replace(/\.isotopo\.json$/i,'')+'.'+LANG);return;}
-  downloadBlob(new Blob([srcEl.value],{type:'text/plain'}),FILENAME.replace(/(\.[a-z0-9]+)$/i,'.edited$1'));
+  if(DESIGN_MODE){downloadBlob(new Blob([fileBinding.sourceForDisk(srcEl.value)],{type:'text/plain'}),FILENAME.replace(/\.isotopo\.json$/i,'')+'.'+LANG);return;}
+  downloadBlob(new Blob([fileBinding.sourceForDisk(srcEl.value)],{type:'text/plain'}),FILENAME.replace(/(\.[a-z0-9]+)$/i,'.edited$1'));
 }
 async function downloadProject(){
   if(selectionSession&&!await selectionSession.flush()){showWorkspacePane('properties');return;}
  if(!DESIGN_MODE||!designIsCurrent())return;
- downloadBlob(new Blob([JSON.stringify({version:1,format:LANG,source:srcEl.value,layout_state:layoutState},null,2)],{type:'application/json'}),FILENAME);
+ downloadBlob(new Blob([JSON.stringify({version:1,format:LANG,source:fileBinding.sourceForDisk(srcEl.value),layout_state:layoutState},null,2)],{type:'application/json'}),FILENAME);
 }

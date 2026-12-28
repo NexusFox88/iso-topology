@@ -142,3 +142,49 @@ test('Studio rejects malformed project layouts and honours 412 even if its body 
   assert.equal(binding.conflict, true)
   assert.equal(binding.dirty, true)
 })
+
+test('Studio keeps disk line endings across clean polls, layout saves and external changes', async () => {
+  const source = '# header\r\nname: first\r\n'
+  const editor = { source: source.replaceAll('\r\n', '\n'), layout: 'null', revision: 0 }
+  let disk = { ...initial, source }
+  const writes = []
+  const binding = createStudioBinding({
+    read: async () => disk,
+    async write(sent, tag) {
+      writes.push([sent.source, tag])
+      return { layout: sent.layout, tag: '"2"' }
+    },
+  }, disk, () => editor)
+  assert.equal(binding.dirty, false)
+  for (let i = 0; i < 3; i++) assert.equal((await binding.sync(auto)).changed, false)
+  assert.equal(writes.length, 0)
+  editor.layout = '{"version":1}'
+  await binding.sync(auto)
+  assert.deepEqual(writes, [[source, '"1"']])
+  editor.source += '# 本地\n'
+  await binding.sync(auto)
+  assert.deepEqual(writes[1], [source + '# 本地\r\n', '"2"'])
+  assert.equal(binding.dirty, false)
+  disk = { ...editor, tag: '"3"' }
+  assert.equal((await binding.sync(auto)).changed, false)
+  editor.source += '# more\n'
+  await binding.sync(auto)
+  assert.deepEqual(writes[2], [editor.source, '"3"'])
+})
+
+test('Studio retains untouched separators in mixed files and ignores stale line-ending changes', async () => {
+  const source = '\r\none\r\ntwo\nthree\rfour'
+  const editor = { source: '\none\ntwo\nthree\nfour', layout: 'null', revision: 0 }
+  let resolve
+  const binding = createStudioBinding({
+    read: () => new Promise(done => { resolve = done }),
+  }, { ...initial, source }, () => editor)
+  const read = binding.sync(auto)
+  editor.revision++
+  resolve({ ...initial, source: editor.source })
+  assert.equal(await read, undefined)
+  assert.equal(binding.sourceForDisk(editor.source), source)
+  assert.equal(binding.sourceForDisk('\none\nedit\nthree\nfour'), '\r\none\r\nedit\nthree\rfour')
+  assert.equal(binding.sourceForDisk('\none\ninsert\ntwo\nthree\nfour'), '\r\none\r\ninsert\ntwo\nthree\rfour')
+  assert.equal(binding.sourceForDisk('\none\nthree\nfour'), '\r\none\r\nthree\rfour')
+})

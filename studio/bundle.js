@@ -163,7 +163,7 @@
       download.disabled=true;
       try{
         const response=await studioRequest('/api/bundle',{method:'POST',headers:{'Content-Type':'application/json'},
-          body:JSON.stringify({project,selection:selection(),note:note.value,approved:save?preview.revision:''}),signal:controller.signal});
+          body:JSON.stringify({project:{...project,source:fileBinding.sourceForDisk(project.source)},selection:selection(),note:note.value,approved:save?preview.revision:''}),signal:controller.signal});
         if(!response.ok)throw new Error((await response.text()).trim());
         if(save){
           const file=await response.blob();

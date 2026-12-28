@@ -14,11 +14,59 @@ from playwright.sync_api import expect, sync_playwright
 ROOT = Path(__file__).resolve().parents[2]
 
 
+def check_line_endings(page, path, data, writes, errors):
+    """Real browser textarea values are LF even when the project is CRLF."""
+    def poll():
+        page.wait_for_function("serverOK && !syncing && designIsCurrent()")
+        page.evaluate("syncTick()")
+
+    def source():
+        return json.loads(path.read_bytes())['source']
+
+    for view in ('#view-top', '#viewtoggle'):
+        page.click(view)
+        expect(page.locator(view)).to_have_attribute('aria-pressed', 'true')
+        poll()
+        poll()
+    assert path.read_bytes() == data and not writes, writes
+    assert page.input_value('#src') == source().replace('\r\n', '\n')
+
+    def edit(label):
+        before = source()
+        with page.expect_response(lambda r: '/api/save?' in r.url) as pending:
+            page.evaluate(r"""label => {
+                srcEl.value += '# ' + label + '\n';
+                srcEl.dispatchEvent(new Event('input'));
+            }""", label)
+        assert pending.value.ok
+        poll()
+        end = '\r\n' if '\r\n' in before else '\n'
+        assert source() == before + '# ' + label + end
+
+    edit('保存')
+    # A line-ending-only change must update the revision and the encoding
+    # of the next save without creating an edit or resetting the view.
+    external = json.loads(path.read_bytes())
+    external['source'] = external['source'].replace('\r\n', '\n')
+    path.write_bytes(json.dumps(external).encode())
+    poll()
+    edit('new revision')
+    external['source'] = '# external\r\n' + source().replace('\n', '\r\n')
+    changed = json.dumps(external).encode()
+    path.write_bytes(changed)
+    poll()
+    poll()
+    assert page.input_value('#src').startswith('# external\n')
+    assert path.read_bytes() == changed and len(writes) == 2 and not errors, (writes, errors)
+
+
 def run(browser, cli, case, asset):
     with TemporaryDirectory() as tmp:
         project = Path(tmp) / 'original.isotopo.json'
         original = json.loads((ROOT / 'docs/assets' / (asset + '.isotopo.json')).read_bytes())
         original['source'] = '# Retain this comment.\n' + original['source']
+        if case == 'crlf':
+            original['source'] = '\r\n' + original['source'].rstrip().replace('\n', '\r\n') + '\r\n'
         data = json.dumps(original).encode()
         project.write_bytes(data)
         with socket.socket() as s:
@@ -40,6 +88,11 @@ def run(browser, cli, case, asset):
             page.on("request", lambda r: writes.append(r.url) if "/api/save" in r.url else None)
             page.set_default_timeout(10000)
             page.goto(url)
+            if case == 'crlf':
+                check_line_endings(page, project, data, writes, errors)
+                page.close()
+                print(case, 'passed', flush=True)
+                return
             def action(button):
                 page.wait_for_function("serverOK && !syncing && designIsCurrent()")
                 page.click("#file-menu summary")
@@ -153,6 +206,7 @@ def run(browser, cli, case, asset):
 if __name__=='__main__':
     with sync_playwright() as p:
         browser=p.chromium.launch()
+        run(browser, sys.argv[1], 'crlf', 'office-network/office-network')
         for name,asset in [('sql','field-notes/langchain-sql-agent'),('team','field-notes/langchain-multi-agent'),('locked','claude-code/studio')]:
             run(browser,sys.argv[1],name,asset)
         browser.close()
