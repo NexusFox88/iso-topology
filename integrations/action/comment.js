@@ -14,11 +14,10 @@ function current(expected, live) {
     throw Error('Review is stale. Rebuild from the current PR.')
 }
 
-// report is untrusted. Recompute in the base-owned job. Never interpolate paths,
-// source, problem text, PR titles or the contents of the downloaded artifact.
-export async function reconcile({ enabled = false, expected, report, recompute, api } = {}) {
-  if (enabled !== true) return 'disabled'
+export function validateIdentity(expected) {
   if (
+    !expected ||
+    typeof expected.repository !== 'string' ||
     !validSHA(expected.base) ||
     !validSHA(expected.head) ||
     !Number.isSafeInteger(expected.number) ||
@@ -26,24 +25,72 @@ export async function reconcile({ enabled = false, expected, report, recompute, 
     !/^[a-z0-9_.-]+\/[a-z0-9_.-]+$/i.test(expected.repository)
   )
     throw Error('Expected a trusted PR identity.')
-  current(expected, await api.pull())
-  const verified = await recompute(expected.base, expected.head)
+}
+
+// Keep free-form diagnostics in the private report. Only the trusted verifier
+// may pass this projection to the separately permissioned comment job.
+function project(expected, verified) {
+  validateIdentity(expected)
   if (
-    !isDeepStrictEqual(report, verified) ||
+    !verified ||
     verified.base !== expected.base ||
     verified.head !== expected.head ||
     !['pass', 'violation'].includes(verified.status) ||
     fields.some((k) => !Number.isSafeInteger(verified[k]) || verified[k] < 0)
   )
     throw Error('Unverified report.')
-  const body = [
+  const { repository, number, base, head } = expected
+  return {
+    repository,
+    number,
+    base,
+    head,
+    status: verified.status,
+    ...Object.fromEntries(fields.map((key) => [key, verified[key]])),
+  }
+}
+
+export function verifySummary(expected, report, verified) {
+  if (!isDeepStrictEqual(report, verified)) throw Error('Unverified report.')
+  return project(expected, verified)
+}
+
+export function markdown(expected, verified) {
+  if (!isDeepStrictEqual(verified, project(expected, verified))) throw Error('Invalid summary.')
+  return [
     marker,
     '**Diagram review · ' + verified.status + '**',
     '',
     fields.map((key) => key + ' ' + verified[key]).join(' · '),
     '',
+    ...(verified.status === 'violation'
+      ? [
+          'Open the wiring-review artifact and compare the proposed change with the approved wiring.',
+          '',
+        ]
+      : []),
     'Reviewed `' + expected.head + '` against `' + expected.base + '`.',
   ].join('\n')
+}
+
+// Pass only the protected verification job's output here, never a PR artifact.
+export async function postSummary({ enabled = false, expected, summary, api } = {}) {
+  if (enabled !== true) return 'disabled'
+  const body = markdown(expected, summary)
+  current(expected, await api.pull())
+  return upsert(expected, body, api)
+}
+
+export async function reconcile({ enabled = false, expected, report, recompute, api } = {}) {
+  if (enabled !== true) return 'disabled'
+  validateIdentity(expected)
+  current(expected, await api.pull())
+  const verified = await recompute(expected.base, expected.head)
+  const summary = verifySummary(expected, report, verified)
+  return upsert(expected, markdown(expected, summary), api)
+}
+
+async function upsert(expected, body, api) {
   const matches = (await api.comments()).filter(
     (c) =>
       c.user?.login === 'github-actions[bot]' &&

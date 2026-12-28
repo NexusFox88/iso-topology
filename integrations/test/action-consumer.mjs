@@ -1,8 +1,8 @@
 // Exercise the composite action from a separate consumer repository. Build
 // proposal commits in an isolated Git repository without checking them out.
 import assert from 'node:assert/strict'
-import { execFileSync } from 'node:child_process'
-import { appendFile, mkdtemp, readFile, readdir, realpath } from 'node:fs/promises'
+import { execFileSync, spawnSync } from 'node:child_process'
+import { appendFile, mkdtemp, readFile, readdir, realpath, writeFile } from 'node:fs/promises'
 import { join, dirname } from 'node:path'
 
 const { GITHUB_WORKSPACE, GITHUB_OUTPUT, RUNNER_TEMP, SCENARIO } = process.env
@@ -98,5 +98,45 @@ if (process.argv[2] === 'prepare') {
         (await asset('office-network' + suffix + '.svg')).toString(),
       )
   }
+  // Exercise the shipped commands with no credentials, including a genuine
+  // negative verdict. The check above, not this preview, decides the PR.
+  const tool = join(workspace, 'review-action/action/summary.js')
+  const scratch = await mkdtemp(join(RUNNER_TEMP, 'summary '))
+  const file = join(scratch, 'receipt.json')
+  const output = join(scratch, 'outputs')
+  const env = {
+    PATH: process.env.PATH, GIT_CONFIG_GLOBAL: '/dev/null', GIT_CONFIG_NOSYSTEM: '1',
+    GITHUB_REPOSITORY: 'example/network', PR_NUMBER: '1', BASE_SHA: BASE, HEAD_SHA: HEAD,
+    GITHUB_WORKSPACE: workspace, BINARY: join(RUNNER_TEMP, 'isotopo'), VERSION: 'review',
+    PROJECT: project, POLICY: policy, RECEIPT: file, GITHUB_OUTPUT: output,
+  }
+  const command = (name) => spawnSync(process.execPath, [tool, name], {
+    cwd: scratch, env, encoding: 'utf8', timeout: 60000,
+  })
+  assert.equal(command('publish').stdout.trim(), 'disabled')
+  env.GH_TOKEN = 'fixture'
+  assert.match(command('verify').stderr, /without credentials/)
+  delete env.GH_TOKEN
+  env.RECEIPT = scratch
+  assert.match(command('verify').stderr, /regular receipt/)
+  env.RECEIPT = file
+  await writeFile(file, Buffer.alloc(65537))
+  assert.match(command('verify').stderr, /Invalid receipt size/)
+  await writeFile(file, JSON.stringify({ ...receipt, unchanged: 9 }))
+  assert.equal(command('verify').status, 2)
+  assert.deepEqual(await readdir(scratch), ['receipt.json'])
+  await writeFile(file, JSON.stringify(receipt))
+  const preview = command('verify')
+  assert.equal(preview.status, 0, preview.stderr)
+  assert.ok(preview.stdout.includes('Diagram review · ' + STATUS))
+  assert.ok(!preview.stdout.includes('C17'))
+  const result = await readFile(output, 'utf8')
+  assert.match(result, /^summary=\{[^\n]+\}\n$/)
+  const verified = JSON.parse(result.slice('summary='.length))
+  assert.deepEqual(verified, {
+    repository: env.GITHUB_REPOSITORY, number: 1, base: BASE, head: HEAD, status: STATUS,
+    added: 1, removed: 1, preserved: 8, moved: 0, unchanged: 8,
+  })
+  console.log('Independent summary verified. Disabled writer and forged receipt rejected.')
   console.log('Consumer verified', STATUS, 'for', HEAD, 'against', BASE)
 }

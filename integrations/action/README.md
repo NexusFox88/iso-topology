@@ -86,39 +86,74 @@ For your own review, replace `expect` with your CLI policy and choose the other 
 
 ## Optional summary comment
 
-By default the action only produces files and the job summary. The
-`comment.js` helper is opt-in. No write-enabled workflow is installed.
+The default workflow never writes to the PR. To see exactly what a comment
+would contain, insert this step after `id: diagram` in the read-only job above.
 
-| Job | Credentials | Inputs and outputs |
-| --- | --- | --- |
-| Pull request | Read repository contents | Emit `receipt.json` with both Git object IDs, verdict and CLI version. |
-| Trusted verification | Read repository contents | Resolve the current PR's base and head, recompute from blobs with the same trusted CLI and policy, and compare the full receipt. |
-| Comment writer | PR read and comment write for the target repository | Use verified counts and hashes only. Update one existing bot summary. |
-
-Load the helper from the protected branch. Use a separate trusted job
-serialized by repository and PR number. Do not execute the PR tree,
-downloaded scripts or user-controlled actions in the writer. Keep secrets
-out of the review subprocess. Derive `expected` from trusted event metadata
-and check its repository, workflow and branch. Limit the downloaded JSON
-to the single expected receipt. Never use its fields to choose the PR.
-
-```js
-import { reconcile, githubComments } from './.github/actions/review/action/comment.js'
-
-await reconcile({
-  enabled: publish === true,
-  expected, // {repository, number, base, head}
-  report: receiptFromReadOnlyRun,
-  recompute: readIndependentReceipt,
-  api: githubComments(expected, scopedToken),
-})
+```yaml
+      - name: Preview a verified summary
+        id: preview
+        if: always() && !cancelled() && steps.diagram.outputs.directory != ''
+        env:
+          DIRECTORY: ${{ steps.diagram.outputs.directory }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          env -i PATH="$PATH" GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null \
+            GITHUB_REPOSITORY="$GITHUB_REPOSITORY" PR_NUMBER="$PR_NUMBER" \
+            BASE_SHA="$BASE_SHA" HEAD_SHA="$HEAD_SHA" \
+            GITHUB_WORKSPACE="$GITHUB_WORKSPACE" GITHUB_OUTPUT="$GITHUB_OUTPUT" \
+            RECEIPT="$DIRECTORY/receipt.json" PROJECT=network.isotopo.json \
+            POLICY=policy.json BINARY="$RUNNER_TEMP/isotopo" VERSION=review \
+            node .github/actions/review/action/summary.js verify
 ```
 
-The trusted `readIndependentReceipt(base, head)` must run a fresh check
-against those exact objects. Supplying the original receipt there defeats
-the integrity check. The writer verifies the live PR again immediately
-before a change. A later push can still occur, so the summary names the
-reviewed SHA. Keep the required check authoritative.
+`verify` reads a single regular receipt file (at most 64 KiB), reruns both
+projections against the exact Git objects and base policy, then compares the
+entire receipt. It prints Markdown and emits a `summary` output containing
+only repository, PR number, commits, decision and counts. Exit 0 means the
+results agree. A confirmed violation still fails the original check.
+Exit 2 means verification failed. Discard any output from a failed step.
+
+### Enable writing on a protected runner
+
+Use a maintainer-controlled workflow for this part. Keep the required PR
+check authoritative. Never promote a PR workflow's preview or artifact to
+a trusted job output.
+
+| Job | Minimum access | Handoff |
+| --- | --- | --- |
+| PR check | Read contents | Produce the untrusted `receipt.json`. |
+| Protected verification | Read contents and the expected receipt | Resolve the current PR from trusted metadata. Fetch the same objects and run the verification step above with pinned tools. Expose the successful step's `summary` as a job output. |
+| Protected writer | Read the PR and write comments on this repository | Use only the verifier job output and independently resolved PR identity. No PR checkout or artifact access. |
+
+Validate the source repository, workflow, run and target branch before
+selecting the receipt. Never take the PR number or SHAs from that file.
+Keep credentials out of the verification subprocess. Run the writer from
+a trusted copy of the package. Serialize writers per repository and PR.
+
+For example, in the protected workflow, name the verification job `verify`
+and map its `summary` output to `${{ steps.preview.outputs.summary }}`.
+Set `PR_NUMBER`, `BASE_SHA` and `HEAD_SHA` from trusted PR metadata in the
+writer, then add this step. Leave the repository variable unset to disable
+posting. Only the writer needs `pull-requests: write`.
+
+```yaml
+      - name: Update the diagram review comment
+        if: success() && vars.POST_DIAGRAM_SUMMARY == 'true'
+        env:
+          POST_DIAGRAM_SUMMARY: ${{ vars.POST_DIAGRAM_SUMMARY }}
+          VERIFIED_SUMMARY: ${{ needs.verify.outputs.summary }}
+          DIAGRAM_COMMENT_TOKEN: ${{ github.token }}
+        run: node .github/actions/review/action/summary.js publish
+```
+
+Without explicit opt-in, `publish` exits before any API request. It checks
+the live PR before looking for a bot comment and again before a write.
+An identical summary needs no update. Multiple matching bot comments or
+a stale revision stop the writer. A later push can still occur, so each
+comment identifies both reviewed commits. Custom hosts can also use
+`reconcile` in `action/comment.js` with their own independent verifier.
 
 See [workflow event security](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#workflow_run)
 and the [comment API](https://docs.github.com/en/rest/issues/comments).

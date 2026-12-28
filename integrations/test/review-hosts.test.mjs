@@ -4,7 +4,7 @@ import { mkdtemp, rm, readFile, copyFile, writeFile } from 'node:fs/promises'
 import { execFileSync } from 'node:child_process'
 import { join, resolve } from 'node:path'
 import { tmpdir } from 'node:os'
-import { reconcile } from '../action/comment.js'
+import { reconcile, verifySummary, postSummary } from '../action/comment.js'
 import { mergeRequest } from '../gitlab/check.mjs'
 
 const binary = resolve(process.env.ISOTOPO_BINARY || 'isotopo')
@@ -128,7 +128,19 @@ test('Optional PR summary checks provenance and current head before a single bot
     /stale/,
   )
   assert.deepEqual(writes, [])
-  assert.equal(await reconcile(input), 'created')
+  assert.equal(await postSummary(), 'disabled')
+  const summary = verifySummary(expected, report, structuredClone(report))
+  const post = (summary) => postSummary({ enabled: true, expected, summary, api })
+  await assert.rejects(post(report), /Invalid summary/)
+  await assert.rejects(post({ ...summary, repository: 'another/repo' }), /Invalid summary/)
+  await assert.rejects(post({ ...summary, number: 8 }), /Invalid summary/)
+  await assert.rejects(post({ ...summary, problems: report.problems }), /Invalid summary/)
+  await assert.rejects(post({ ...summary, head: base }), /Unverified/)
+  await assert.rejects(post({ ...summary, moved: -1 }), /Unverified/)
+  assert.deepEqual(writes, [])
+  assert.equal(await post(summary), 'created')
+  assert.equal(await post(summary), 'unchanged')
+  assert.equal(await reconcile(input), 'unchanged')
   assert.ok(!list[0].body.includes('@everyone'))
   list.push({ ...list[0], user: { type: 'User', login: 'person' }, id: 8 })
   assert.equal(await reconcile(input), 'unchanged')
