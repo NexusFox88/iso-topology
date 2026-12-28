@@ -1,5 +1,5 @@
 import { execFile } from 'node:child_process'
-import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
+import { mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join, isAbsolute } from 'node:path'
 import { createClient, DiagramError, open } from './index.js'
@@ -126,8 +126,62 @@ export async function createNativeEngine({ binary = 'isotopo', version, timeout 
       await rm(dir, { recursive: true, force: true })
     }
   }
+  // Only write fixed filenames in a fresh directory. No caller-supplied path
+  // crosses the process boundary, including filenames in an inventory.
+  async function handoff(inputs, args, signal, folder) {
+    const dir = await mkdtemp(join(tmpdir(), 'isotopo-'))
+    try {
+      for (const [name, text] of Object.entries(inputs)) {
+        if (typeof text !== 'string' || !text.trim())
+          throw new DiagramError('invalidInput', 'Expected text for ' + name)
+        await writeFile(join(dir, name), text, { flag: 'wx', mode: 0o600 })
+      }
+      const { stdout } = await run(args, {
+        cwd: dir, signal, allowed: args[0] === 'drift' ? [0, 1] : [0],
+      })
+      if (!folder) return JSON.parse(stdout)
+      const files = {}
+      for (const item of await readdir(join(dir, folder), { withFileTypes: true })) {
+        if (!item.isFile() || !/^[a-zA-Z0-9_.-]+$/.test(item.name))
+          throw new DiagramError('runtimeFailed', 'Unexpected handoff output.')
+        files[item.name] = await readFile(join(dir, folder, item.name), 'utf8')
+      }
+      return files
+    } finally {
+      await rm(dir, { recursive: true, force: true })
+    }
+  }
+  function network(source, { move, failure, focus, signal } = {}) {
+    const args = ['network', 'render', 'rack.network.yaml', 'out']
+    if (failure !== undefined) args.push('--failure', failure)
+    if (focus !== undefined) args.push('--focus', focus)
+    if (move) args.push('--move', move.cable, move.from, move.to)
+    return handoff({ 'rack.network.yaml': source }, args, signal, 'out')
+  }
+  function views(doc, spec, { signal } = {}) {
+    const name = 'source.isotopo.json'
+    return handoff({ [name]: open(doc.source).source, 'views.yaml': spec },
+      ['bundle', name, 'out', '--views', 'views.yaml'], signal, 'out')
+  }
+  function drift(doc, bindings, { kubernetes, terraform, signal } = {}) {
+    const name = doc.format === 'project' ? 'source.isotopo.json' : 'source.' + doc.format
+    if (!['project', 'yaml', 'json'].includes(doc.format))
+      throw new DiagramError('invalidInput', 'Expected a diagram document.')
+    const args = ['drift', name, 'bindings.yaml']
+    const inputs = { [name]: doc.source, 'bindings.yaml': bindings }
+    if (kubernetes !== undefined) {
+      inputs['manifest.yaml'] = kubernetes
+      args.push('--kubernetes', 'manifest.yaml')
+    }
+    if (terraform !== undefined) {
+      inputs['show.json'] = terraform
+      args.push('--terraform', 'show.json')
+    }
+    return handoff(inputs, args, signal)
+  }
   return {
     ...client,
+    network, views, drift,
     version: actual,
     async capabilities(options) {
       const c = await client.capabilities(options)

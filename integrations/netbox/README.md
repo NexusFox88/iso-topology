@@ -39,3 +39,20 @@ The example is synthetic. Supply a JSON object with `version` (NetBox 4.x), `com
 For a compatible NetBox 4 API using Bearer authentication, set `NETBOX_TOKEN` through your secret manager to a read-only token scoped to the intended objects. Use `node import.mjs --api https://inventory.example/api/ --site 1 local`. The client requests accessible collections with GET and applies filters locally. Filters do not restrict server permissions. API reads require consistent API-Version headers and count/offset pagination. Failed or incomplete pages stop the import. The CLI never writes to NetBox.
 
 Review generated files before sharing. They can contain inventory details including IP addresses. The adapter runs outside NetBox. Test a representative export before relying on any specific server release. See the [REST API](https://netboxlabs.com/docs/netbox/integrations/rest-api/), [cables](https://netboxlabs.com/docs/netbox/models/dcim/cable/) and [interfaces](https://netboxlabs.com/docs/netbox/models/dcim/interface/) references.
+
+## Hand the installer a rack elevation
+
+With iso-topology 0.30.0 or later, pick the gateway device by stable ID. Run
+`node import.mjs --file example/office.json --root d1 install`. Open
+`install/racks.html` and trace C17 from Leaf A at U37 to Build at U28.
+Print `current-schedule.csv` for the installer. Open `current.network.yaml`
+in Studio to rehearse moving the plug from `d2:eth8` to `d3:eth8`.
+
+This optional step needs a complete, warning-free selection, bottom-up racks with
+`u_height` and `desc_units: false`, front-mounted devices with integer
+`position` and `device_type.u_height`, named interfaces and a cable type.
+Enrich a local copy with verified device type heights if the server returns
+only brief references. Supported role slugs are router, switch, access-switch,
+server, storage and appliance. Unresolved terminations stop this export.
+Review VLAN assignments separately in `index.html`. The physical reachability
+check cannot tell you whether the switch port is configured for the right VLAN.

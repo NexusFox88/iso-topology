@@ -168,3 +168,38 @@ test('NetBox: small stars give every member a distinct axis and retain existing 
     }
   }
 })
+
+test('NetBox: optional rack export requires placement and preserves jack identity on a move', async (t) => {
+  const { rackSource } = await import('../netbox/racks.js')
+  const { createNativeEngine } = await import('../sdk/node.js')
+  const engine = await createNativeEngine({ binary: process.env.ISOTOPO_BINARY })
+  t.after(() => engine.dispose())
+  const source = rackSource(input, inventory(input), 'd1')
+  const files = await engine.network(source, { move: { cable:'C17', from:'d2:eth8', to:'d3:eth8' }, failure:'device:d2' })
+  assert.match(files['current-schedule.csv'], /C17,cat6a,r2,37,d2,eth8,r3,28,d4,eth1/)
+  assert.match(files['proposed-schedule.csv'], /C17,cat6a,r2,33,d3,eth8,r3,28,d4,eth1/)
+  assert.deepEqual(JSON.parse(files['proposed.network.yaml']), JSON.parse(rackSource(rewire(), inventory(rewire()), 'd1')))
+  const altered = structuredClone(input)
+  delete altered.devices[1].position
+  assert.throws(() => rackSource(altered, inventory(altered), 'd1'), /d2 position/)
+  altered.devices[1].position = altered.devices[2].position
+  await assert.rejects(engine.network(rackSource(altered, inventory(altered), 'd1')), /overlap/)
+  altered.cables[0].a_terminations = []
+  assert.throws(() => rackSource(altered, inventory(altered), 'd1'), /warnings/)
+})
+
+test('Node: bundle audience views and check a manifest with an absent part', async (t) => {
+  const { createNativeEngine } = await import('../sdk/node.js')
+  const engine = await createNativeEngine({ binary: process.env.ISOTOPO_BINARY })
+  t.after(() => engine.dispose())
+  const read = name => readFileSync(new URL('../../docs/assets/checkout-views/' + name, import.meta.url), 'utf8')
+  const doc = engine.open(JSON.stringify({ version:1, format:'yaml', layout_state:{version:1}, source:read('payments.yaml') }))
+  const files = await engine.views(doc, read('views.yaml'))
+  assert.equal(Object.keys(JSON.parse(files['manifest.json']).audiences).length,5)
+  const resource = 'k8s/Service/shop/cart'
+  const kubernetes = 'apiVersion: v1\nkind: Service\nmetadata: {name: cart, namespace: shop}'
+  for (const part of ['cart','missing']) {
+    const r = await engine.drift(doc, 'version: 1\nbind:\n  ' + resource + ': ' + part, { kubernetes })
+    assert.equal(r.status,part === 'cart' ? 'pass' : 'drift')
+  }
+})

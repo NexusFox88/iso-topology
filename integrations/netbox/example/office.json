@@ -18,19 +18,25 @@
       "id": 1,
       "name": "Core",
       "site": 1,
-      "location": 4
+      "location": 4,
+      "u_height": 42,
+      "desc_units": false
     },
     {
       "id": 2,
       "name": "Access",
       "site": 1,
-      "location": 4
+      "location": 4,
+      "u_height": 42,
+      "desc_units": false
     },
     {
       "id": 3,
       "name": "Compute",
       "site": 1,
-      "location": 4
+      "location": 4,
+      "u_height": 42,
+      "desc_units": false
     }
   ],
   "devices": [
@@ -48,6 +54,13 @@
       },
       "role": {
         "slug": "router"
+      },
+      "position": 40,
+      "face": {
+        "value": "front"
+      },
+      "device_type": {
+        "u_height": 1
       }
     },
     {
@@ -64,6 +77,13 @@
       },
       "role": {
         "slug": "access-switch"
+      },
+      "position": 37,
+      "face": {
+        "value": "front"
+      },
+      "device_type": {
+        "u_height": 1
       }
     },
     {
@@ -80,6 +100,13 @@
       },
       "role": {
         "slug": "access-switch"
+      },
+      "position": 33,
+      "face": {
+        "value": "front"
+      },
+      "device_type": {
+        "u_height": 1
       }
     },
     {
@@ -96,6 +123,13 @@
       },
       "role": {
         "slug": "server"
+      },
+      "position": 28,
+      "face": {
+        "value": "front"
+      },
+      "device_type": {
+        "u_height": 2
       }
     },
     {
@@ -112,6 +146,13 @@
       },
       "role": {
         "slug": "server"
+      },
+      "position": 24,
+      "face": {
+        "value": "front"
+      },
+      "device_type": {
+        "u_height": 2
       }
     }
   ],
@@ -221,7 +262,10 @@
           "object_type": "dcim.interface",
           "object_id": 21
         }
-      ]
+      ],
+      "type": {
+        "value": "cat6a"
+      }
     },
     {
       "id": 2,
@@ -237,7 +281,10 @@
           "object_type": "dcim.interface",
           "object_id": 31
         }
-      ]
+      ],
+      "type": {
+        "value": "cat6a"
+      }
     },
     {
       "id": 17,
@@ -253,7 +300,10 @@
           "object_type": "dcim.interface",
           "object_id": 41
         }
-      ]
+      ],
+      "type": {
+        "value": "cat6a"
+      }
     },
     {
       "id": 18,
@@ -269,7 +319,10 @@
           "object_type": "dcim.interface",
           "object_id": 51
         }
-      ]
+      ],
+      "type": {
+        "value": "cat6a"
+      }
     }
   ],
   "vlans": [

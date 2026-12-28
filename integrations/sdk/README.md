@@ -8,7 +8,7 @@ In an empty folder with Node.js 20 or later, install the JavaScript client.
 
 ```sh
 npm init -y
-npm install --save-exact @nexusfox88/iso-topology-sdk@0.1.0-alpha.3
+npm install --save-exact @nexusfox88/iso-topology-sdk@0.1.0-alpha.4
 ```
 
 Download the [example project](https://raw.githubusercontent.com/NexusFox88/iso-topology/52bc1ea79192dea1e7656b16fd21c616903dbc3d/docs/assets/office-network/office-network.isotopo.json) as `office-network.isotopo.json` in that folder.
@@ -181,3 +181,23 @@ Both `@nexusfox88/iso-topology-sdk/react` and `@nexusfox88/iso-topology-sdk/vue`
 For plain HTML, register the component with `defineIsoDiff()` from `@nexusfox88/iso-topology-sdk/diff`. Call `await element.load({ before, after, assets })` on an `<iso-diff>` element. Use `step(0)` to focus the first change, `exportSVG()` for a static comparison and `exportSVG(true)` for a replay.
 
 To use a native save dialog in a webview, listen for `exportrequest` on the diff element. Call `event.preventDefault()` synchronously to stop the browser download. The event supplies `detail.projection` and `detail.animated`. The host chooses the destination and can render the comparison from its own copy of both revisions.
+
+## Prepare a maintenance window in Node
+
+With the native engine and iso-topology 0.30.0 or later, pass the contents of
+[office.yaml](https://github.com/NexusFox88/iso-topology/blob/main/network/testdata/office.yaml).
+The returned file map includes the offline player and the two endpoint schedules.
+
+```js
+const files = await engine.network(source, {
+  failure: 'device:access_a',
+  move: { cable: 'C17', from: 'access_a:A08', to: 'access_b:B08' },
+})
+console.log(files['proposed-schedule.csv'])
+```
+
+Use `await engine.views(project, viewsYaml)` to render audience views.
+`await engine.drift(project, bindingsYaml, { kubernetes, terraform })`
+accepts local manifest and show JSON strings. Check `status` for
+`pass` or `drift`. Invalid input rejects the promise. All three methods
+use a temporary directory, leave the input untouched and accept an abort signal.

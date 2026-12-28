@@ -37,3 +37,16 @@ export function createNativeEngine(options?: {
   version?: string
   timeout?: number
 }): Promise<NativeEngine>
+
+export interface NativeEngine {
+  network(source: string, options?: Options & {
+    focus?: string
+    failure?: string
+    move?: { cable: string; from: string; to: string }
+  }): Promise<Record<string, string>>
+  views(doc: DiagramDocument, spec: string, options?: Options): Promise<Record<string, string>>
+  drift(doc: DiagramDocument, bindings: string, inputs: Options & {
+    kubernetes?: string
+    terraform?: string
+  }): Promise<{ status: 'pass' | 'drift'; ignored: number; unsupported_or_data: number; matched: number; findings: { resource: string; problem: string; part?: string }[] }>
+}

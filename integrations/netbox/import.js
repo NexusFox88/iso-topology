@@ -1,3 +1,4 @@
+import { rackSource } from './racks.js'
 import { reportPage } from './report.js'
 import { readFile, writeFile, mkdir, stat } from 'node:fs/promises'
 import { join } from 'node:path'
@@ -10,7 +11,7 @@ import { collect } from './snapshot.js'
 const { values: args, positionals } = parseArgs({
   allowPositionals: true,
   options: Object.fromEntries(
-    ['file', 'api', 'previous', 'site', 'rack'].map((k) => [k, { type: 'string' }]),
+    ['file', 'api', 'previous', 'site', 'rack', 'root'].map((k) => [k, { type: 'string' }]),
   ),
 })
 const json = (value) => JSON.stringify(value, null, 2) + '\n'
@@ -39,6 +40,11 @@ async function run() {
   const report = {}
   const engine = await createNativeEngine({ binary: process.env.ISOTOPO_BINARY })
   try {
+    if (args.root !== undefined) {
+      const input = rackSource(source, selected, args.root)
+      const packet = await engine.network(input)
+      for (const [file, body] of Object.entries(packet)) files[file === 'index.html' ? 'racks.html' : file] = body
+    }
     for (const layer of ['physical', 'logical']) {
       const file = layer + '.isotopo.json'
       files[file] = json(project(selected, layer, await loadPrevious(file)))
