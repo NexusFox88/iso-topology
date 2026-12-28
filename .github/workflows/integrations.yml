@@ -122,6 +122,22 @@ jobs:
             dist/review/
           retention-days: 7
           if-no-files-found: error
+      - name: Rehearse the offline Office workflow from the packaged ZIP
+        shell: bash
+        run: |
+          bash integrations/sdk/build-worker.sh
+          OBSIDIAN_INSTALL_DIR=dist/obsidian-install node integrations/obsidian/build.mjs
+          python integrations/agent/workflow/build.py dist
+          (cd dist && sha256sum --check office-workflow-*.zip.sha256)
+          cat dist/office-workflow-*.zip.sha256 >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: office-workflow-${{ runner.os }}
+          path: |
+            dist/office-workflow-*.zip
+            dist/office-workflow-*.zip.sha256
+          retention-days: 7
+          if-no-files-found: error
       - name: Install the VSIX, export both views and save a reviewed edit
         shell: bash
         run: |

@@ -98,3 +98,40 @@ Open the extracted folder or a checkout you trust. With Node on PATH, add this s
 Use **MCP: List Servers** to start the server after reviewing the command. Select `read_ticket` in the chat tools picker and ask “Use only office-ticket. Which cable moves and which two storage links stay in place?” Look for Access B jack 08, Build 02 and both links from Core A and Core B to the NAS. The server exposes only the bundled example ticket. It refuses both preview tools and accepts no paths. Other enabled tools in your client have independent permissions.
 
 To try edits separately, use the two-path practice server above. If the server is unavailable or the organization disables MCP, read [the ticket](../../docs/assets/office-network/ticket.json) and [compare the wiring diagrams](https://iso-topology.beauty/solutions/office-network) without an agent. This configuration does not enable GitHub's hosted coding agent.
+## One project from the ticket to the handoff
+
+Sign in to GitHub and open a [successful integration run](https://github.com/NexusFox88/iso-topology/actions/workflows/integrations.yml?query=branch%3Afeature%2Fplugin-ecosystem). Under Artifacts choose **office-workflow-Windows** or **office-workflow-Linux** (x64). Compare the inner ZIP's SHA-256 with the run summary. Extract it into a new folder. Downloads expire after seven days.
+
+Open **Office C17/START.html**. With Node.js 22+ and Git 2.28+, run each command from the same **Office C17** folder. The local exercise works offline. It creates its own Git repository without a remote. It leaves your global Git configuration, editor settings and other vaults alone.
+
+| Command | What to check |
+| --- | --- |
+| `node office.mjs start` | Open `Current.html`. The orange cable runs to Access A, jack 08. |
+| `node office.mjs propose` | The bundled MCP server writes a separate B08 proposal. The three notes still show A08. |
+| `node office.mjs mistake` | Expect exit 1. B07 reaches the right switch but fails the ticket. The candidate stays intact. |
+| `node office.mjs review` | Inspect the report. Eight routes and every saved position should stay fixed. |
+| `node office.mjs accept` | The checks run again before a local fast-forward. Reopen `Current.html` and the notes to see B08. |
+| `node office.mjs rollback` | Reopen the page to see A08 in a new commit. The earlier snapshots remain available. |
+
+Open **Office** as an Obsidian vault and enable the included desktop plugin only if you trust it. In VS Code, install the bundled VSIX and open **Office/Network/office.isotopo.json**. Save any separate work and close file editors before accepting or reverting. For an interactive Cursor session, follow the optional instructions in **START.html** in place of `propose`. The agent may contact its service.
+
+If a local edit blocks a step, keep your changes and start from a fresh extraction. If the commit succeeded but the page failed to refresh, preserve any modified page and run `node office.mjs publish`. Each snapshot includes an editable copy of that revision.
+
+### Build the workflow on this computer
+
+Use a fresh checkout of the preview branch with Bash, Go 1.26.2, Node.js 22 and Python 3.12. From the repository root on macOS or Linux, run
+
+```sh
+set -eu
+npm ci --prefix integrations --ignore-scripts --no-audit --no-fund
+mkdir -p dist
+go build -o dist/isotopo ./cmd/isotopo
+ISOTOPO_BINARY="$PWD/dist/isotopo" ISOTOPO_EVIDENCE="$PWD/dist/review" node --test integrations/test/workflow.test.mjs
+python3 integrations/agent/package.py
+bash integrations/vscode/package.sh
+bash integrations/sdk/build-worker.sh
+OBSIDIAN_INSTALL_DIR=dist/obsidian-install node integrations/obsidian/build.mjs
+python3 integrations/agent/workflow/build.py dist
+```
+
+The last command tests the extracted ZIP in a temporary folder before writing `dist/office-workflow-*.zip` and its checksum. The platform, plugin versions and source revision are in `versions.json`.
