@@ -1,9 +1,8 @@
 // A deliberately narrow teaching server for the sample office. It has no
 // write-back tool. Paths are fixed by the operator before the client connects.
 import { createInterface } from 'node:readline'
-import { readFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
-import { propose, requestedLabel } from './c17.mjs'
+import { readTicket, requestedLabel } from './ticket.mjs'
 
 const argv = process.argv.slice(2)
 const [project, directory] = argv
@@ -15,9 +14,10 @@ if (!readOnly && (!project || !directory || argv.length !== 2))
   throw Error('Pass a baseline file and an unused proposal directory.')
 const path = guided ? resolve(directory, 'office.isotopo.json') : readOnly ? null : resolve(project)
 const output = guided ? resolve(directory, 'proposal') : readOnly ? null : resolve(directory)
-const ticket = JSON.parse(
-  await readFile(new URL('../../docs/assets/office-network/ticket.json', import.meta.url), 'utf8'),
-)
+// The standalone reader ships without the editor or native executable.
+const editor = readOnly ? null : await import('./c17.mjs')
+const officeTicket = await readTicket()
+const { ticket } = officeTicket
 const tools = [
   {
     name: 'read_ticket',
@@ -91,14 +91,7 @@ async function handle(method, params) {
     return result('Expected an object of tool arguments.', true)
   if (params.name === 'read_ticket' && !Object.keys(args).length) {
     ticketRead = true
-    return result({
-      ticket,
-      ticketId: 'C17',
-      work: 'Move Build 02 eth0 from Access A jack 08 to Access B jack 08. Keep the other eight routes and all positions. The jack number is a label, not a geometric port.',
-      currentLabel: 'C17 · A08',
-      requestedLabel,
-      mapping: { sw_a: 'Access A', sw_b: 'Access B', build: 'Build 02', nas: 'Network storage' },
-    })
+    return result(officeTicket)
   }
   if (readOnly) return result('Read-only exercise. Only read_ticket is available.', true)
   const approved = params.name === 'preview_ticket'
@@ -112,7 +105,7 @@ async function handle(method, params) {
   const patch = approved ? { ...ticket.connections.add[0], label: requestedLabel } : args
   const audit = []
   try {
-    const report = await propose({
+    const report = await editor.propose({
       path,
       output,
       patch,

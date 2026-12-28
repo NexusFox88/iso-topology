@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'">
+<title>Move Build 02 · Office ticket C17</title>
+<style>
+  * { box-sizing: border-box }
+  body { margin: auto; max-width: 1160px; padding: 24px clamp(16px,4vw,54px) 64px; background: #f7f8f6; color: #14293d; font: 16px/1.55 system-ui,sans-serif }
+  header, figcaption { display: flex; justify-content: space-between; gap: 8px 18px; align-items: baseline; flex-wrap: wrap; font-size: 14px }
+  header { border-bottom: 1px solid #bac6cb; padding-bottom: 16px }
+  a { color: #12594f; text-underline-offset: 3px }
+  :focus-visible { outline: 3px solid #1a6796; outline-offset: 4px }
+  main { display: grid; grid-template-columns: 5fr 6fr; align-items: center; gap: clamp(18px,5vw,68px); margin: 30px 0 }
+  h1 { font-size: clamp(30px,3vw,44px); letter-spacing: -.035em; line-height: 1.15; margin: 0 0 18px }
+  p { max-width: 68ch; margin: 12px 0 }
+  dl { margin: 24px 0 }
+  div, details { border-top: 1px solid #bac6cb; padding: 14px 0 }
+  dt, summary { font-weight: 650 }
+  dd { margin: 3px 0 0 }
+  code { font: 14px/1.6 ui-monospace,monospace; overflow-wrap: anywhere }
+  dt b { color: #a03709 }
+  figure { margin: 0 }
+  img { display: block; width: 100%; height: auto }
+  figcaption { margin-top: 12px }
+  summary { cursor: pointer }
+  pre { white-space: pre-wrap; padding: 14px; background: #e8eeed; max-width: 100%; user-select: all }
+  @media(max-width: 820px) { main { grid-template-columns: minmax(0,1fr) } figure { width: min(100%,540px); margin: auto } dl { margin-bottom: 0 } }
+</style>
+<header><strong>Office network</strong><a href="docs/assets/office-network/ticket.json">Ticket C17 ↗</a></header>
+<main>
+  <section>
+    <h1>Move Build 02 to Access B</h1>
+    <p>Move the orange cable to jack 08 on the second switch. The jack number is printed on the cable label.</p>
+    <dl>
+      <div><dt>Disconnect C17 · A08</dt><dd><code>sw_a.port-front → build.port-back</code></dd></div>
+      <div><dt>Connect <b>C17 · B08</b></dt><dd><code>sw_b.port-right → build.port-left</code></dd></div>
+      <div><dt>Keep all 8 other links</dt><dd>Follow both green lines into the NAS, one from Core A and one from Core B. Keep every device in place.</dd></div>
+    </dl>
+  </section>
+  <figure>
+    <a href="office-plan.png"><img width="1600" height="1548" src="office-plan.png" alt="Proposed wiring. Access B connects to Build 02. Both core switches still connect to the NAS."></a>
+    <figcaption><strong>Proposed wiring</strong><a href="office-plan.png">Full size ↗</a></figcaption>
+  </figure>
+</main>
+<details>
+  <summary>Check the rack layout in 2.5D</summary>
+  <a href="office-racks.png"><img width="1600" height="918" src="office-racks.png" alt="Isometric view of the same office after the move."></a>
+</details>
+<details>
+  <summary>Check with Copilot CLI</summary>
+  <p>Review <a href="integrations/agent/copilot.json">the configuration</a> first. Use Node.js 20 or later. From the extracted folder, check the configuration for one command.</p>
+  <pre><code>copilot --additional-mcp-config=@integrations/agent/copilot.json mcp get office-ticket --json</code></pre>
+  <p>Look for <code>read_ticket</code>. This lists the configuration. To start a signed-in session with the same server, use the following command.</p>
+  <pre><code>copilot --additional-mcp-config=@integrations/agent/copilot.json</code></pre>
+  <p>Ask “Use only office-ticket. Which cable moves, and which two links to storage must stay?” The server can only read this sample. Other enabled client tools have separate permissions.</p>
+</details>
+<details>
+  <summary>Inspect the ticket in VS Code</summary>
+  <p>Open the extracted folder. With Node.js 20 or later on PATH, add this server to <code>.vscode/mcp.json</code>. If the file exists, merge the entry under <code>servers</code> and keep the other entries.</p>
+  <pre><code>{
+  "servers": {
+    "office-ticket": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["${workspaceFolder}/integrations/agent/lab.mjs", "--ticket-only"]
+    }
+  }
+}</code></pre>
+  <p>Run <strong>MCP: List Servers</strong>. Review the command before starting <strong>office-ticket</strong>. In the chat tools menu, look for <code>read_ticket</code>. If your organization disables MCP, use the terminal option below.</p>
+</details>
+<details>
+  <summary>Read it offline in a terminal</summary>
+  <p>From the extracted folder, use Node.js 20 or later. No login or package installation is needed.</p>
+  <pre><code>node integrations/agent/ticket.mjs</code></pre>
+</details>
+<details lang="zh">
+  <summary>中文工单与离线读图</summary>
+  <p>把 Build 02 的橙色网线从 Access A 的 08 号口改接到 Access B 的 08 号口。核对线标 C17 · B08，保持所有设备的位置和其他 8 条连线不变。沿着绿色连线检查 Core A 和 Core B，两台核心交换机都要连到 NAS。</p>
+  <p>点击平面图查看原图，展开上方的 2.5D 机架图核对位置。若无法登录 Copilot，解压后可在目录中执行 <code>node integrations/agent/ticket.mjs</code> 读取端口明细。需要 Node.js 20 或更高版本。</p>
+</details>
+</html>

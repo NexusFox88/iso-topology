@@ -1,6 +1,7 @@
 import { execFileSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 import { test } from 'node:test'
+import { parse } from 'yaml'
 import assert from 'node:assert/strict'
 import { readFile, writeFile, mkdtemp, rm, readdir } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
@@ -212,6 +213,63 @@ test('Ticket-only MCP never accepts a write, including a direct tool invocation'
   assert.equal(result[3].isError, true)
   assert.equal(result[2].isError, true)
   assert.match(result[2].content[0].text, /Read-only/)
+})
+
+test('The Copilot configuration starts a read-only server with both NAS connections', async () => {
+  const script = (name) => fileURLToPath(new URL('../agent/' + name, import.meta.url))
+  const config = JSON.parse(await readFile(script('copilot.json'), 'utf8'))
+  assert.deepEqual(Object.keys(config.mcpServers), ['office-ticket'])
+  const server = config.mcpServers['office-ticket']
+  assert.deepEqual(server, {
+    type: 'local',
+    command: 'node',
+    args: ['integrations/agent/lab.mjs', '--ticket-only'],
+    tools: ['read_ticket'],
+  })
+  const page = await readFile(script('kit/ticket.html'), 'utf8')
+  const vscode = JSON.parse(page.match(/<pre><code>(\{[^]*?\})<\/code><\/pre>/)[1])
+  assert.deepEqual(vscode.servers['office-ticket'], {
+    type: 'stdio',
+    command: server.command,
+    args: ['${workspaceFolder}/' + server.args[0], server.args[1]],
+  })
+  const input = [
+    ['tools/list', {}],
+    ['tools/call', { name: 'read_ticket', arguments: {} }],
+    ['tools/call', { name: 'read_ticket', arguments: { path: 'other.json' } }],
+  ].map(([method, params], id) => JSON.stringify({ method, params, id, jsonrpc: '2.0' })).join('\n')
+  const result = execFileSync(process.execPath, server.args, {
+    cwd: fileURLToPath(new URL('../../', import.meta.url)),
+    input: input + '\n',
+    encoding: 'utf8',
+    timeout: 5000,
+  }).trim().split('\n').map((line) => JSON.parse(line).result)
+  assert.deepEqual(result[0].tools.map((tool) => tool.name), server.tools)
+  assert.equal(result[0].tools[0].annotations.readOnlyHint, true)
+  assert.equal(result[2].isError, true)
+  const card = JSON.parse(result[1].content[0].text)
+  const offline = execFileSync(process.execPath, [script('ticket.mjs')], { encoding: 'utf8' })
+  for (const name of ['before', 'office-network']) {
+    const scene = parse(JSON.parse(await read(name)).source).nodes.scene
+    const storage = scene.connectors
+      .filter(({ to }) => to.startsWith('nas.'))
+      .map(({ from, to }) => ({ from, to }))
+    assert.equal(storage.length, 2)
+    assert.deepEqual(card.keepStorageLinks, storage)
+    assert.equal(scene.connectors.length - 1, card.unchangedLinks)
+    const { from, to, label } = scene.connectors.find((edge) => edge.to.startsWith('build.'))
+    assert.deepEqual(card.ticket.connections[name === 'before' ? 'remove' : 'add'], [{ from, to }])
+    assert.equal(label, name === 'before' ? card.currentLabel : card.requestedLabel)
+    for (const edge of [...storage, { from, to }]) {
+      assert.ok(offline.includes(edge.from + ' → ' + edge.to))
+    }
+    assert.ok(offline.includes(label))
+    assert.ok(page.includes(label))
+    assert.ok(page.includes(from + ' → ' + to))
+  }
+  assert.match(offline, /Core A/)
+  assert.match(offline, /Core B/)
+  assert.match(offline, /8 other links/)
 })
 
 test('Cursor exercise is scoped to a new workspace and a read-before-preview ticket', async (t) => {

@@ -14,6 +14,52 @@ SAMPLE = Path("docs/assets/office-network")
 AGENT = Path("integrations/agent")
 
 
+def build_reader(dist):
+    """The read-only download has no editor, native executable or auto-start configuration."""
+    with TemporaryDirectory(dir=dist) as tmp:
+        archive = Path(tmp) / "office-ticket.zip"
+        with ZipFile(archive, "w", ZIP_DEFLATED) as bundle:
+            for item in ("lab.mjs", "ticket.mjs", "copilot.json"):
+                bundle.write(ROOT / AGENT / item, AGENT / item)
+            bundle.write(ROOT / "LICENSE", "LICENSE")
+            bundle.write(ROOT / SAMPLE / "ticket.json", SAMPLE / "ticket.json")
+            bundle.write(ROOT / SAMPLE / "office-network-flat.png", "office-plan.png")
+            bundle.write(ROOT / SAMPLE / "office-network.png", "office-racks.png")
+            bundle.write(ROOT / AGENT / "kit/ticket.html", "START.html")
+
+        work = Path(tmp) / "Office ticket"
+        with ZipFile(archive) as bundle:
+            bundle.extractall(work)
+        config = json.loads((work / AGENT / "copilot.json").read_bytes())
+        server = config["mcpServers"]["office-ticket"]
+        text = subprocess.check_output(["node", AGENT / "ticket.mjs"], cwd=work, timeout=15)
+        requests = [
+            ("initialize", {"protocolVersion": "2025-06-18"}),
+            ("tools/list", {}),
+            ("tools/call", {"name": "read_ticket", "arguments": {}}),
+            ("tools/call", {"name": "preview_ticket", "arguments": {"ticket": "C17"}}),
+        ]
+        _, listed, read, denied = exchange(work, [server["command"], *server["args"]], requests)
+        if [tool["name"] for tool in listed["tools"]] != ["read_ticket"] or not denied["isError"]:
+            raise ValueError("The ticket reader must reject edits.")
+        ticket = json.loads(read["content"][0]["text"])
+        if ticket["requestedLabel"].encode() not in text or len(ticket["keepStorageLinks"]) != 2:
+            raise ValueError("The offline ticket must match the reader.")
+        archive.replace(dist / archive.name)
+
+
+def exchange(work, command, requests, env=None):
+    messages = "".join(
+        json.dumps(dict(jsonrpc="2.0", id=i, method=method, params=params)) + "\n"
+        for i, (method, params) in enumerate(requests, 1)
+    )
+    replies = subprocess.check_output(
+        command, input=messages.encode(), timeout=90, cwd=work, env=env,
+    )
+    return [json.loads(line)["result"] for line in replies.splitlines()]
+
+
+
 def exercise(archive, work, binary):
     # Test the actual archive with no checkout as the working directory.
     with ZipFile(archive) as bundle:
@@ -35,15 +81,9 @@ def exercise(archive, work, binary):
         ("tools/call", {"name": "read_ticket", "arguments": {}}),
         ("tools/call", {"name": "preview_ticket", "arguments": {"ticket": "C17"}}),
     ]
-    messages = "".join(
-        json.dumps(dict(jsonrpc="2.0", id=i, method=method, params=params)) + "\n"
-        for i, (method, params) in enumerate(requests, 1)
+    _, listed, read, preview = exchange(
+        office, [server["command"], *server["args"]], requests, {**os.environ, **server["env"]},
     )
-    replies = subprocess.check_output(
-        [server["command"], *server["args"]], input=messages.encode(), timeout=90,
-        cwd=office, env={**os.environ, **server["env"]},
-    )
-    _, listed, read, preview = [json.loads(line)["result"] for line in replies.splitlines()]
     if [tool["name"] for tool in listed["tools"]] != ["read_ticket", "preview_ticket"]:
         raise ValueError("Unexpected Office tools")
     if read["isError"] or preview["isError"]:
@@ -65,12 +105,15 @@ def exercise(archive, work, binary):
 
 
 def build():
+    dist = ROOT / "dist"
+    dist.mkdir(exist_ok=True)
+    build_reader(dist)
+    if sys.argv[1:] == ["--ticket-only"]:
+        return
     platform, arch = subprocess.check_output(
         ["go", "env", "GOOS", "GOARCH"], text=True, cwd=ROOT,
     ).splitlines()
     binary = Path("bin") / ("isotopo-mcp.exe" if platform == "windows" else "isotopo-mcp")
-    dist = ROOT / "dist"
-    dist.mkdir(exist_ok=True)
     with TemporaryDirectory(dir=dist) as tmp:
         stage = Path(tmp) / "kit"
         (stage / "bin").mkdir(parents=True)
@@ -82,7 +125,7 @@ def build():
         for path in [
             SAMPLE / "before.isotopo.json", SAMPLE / "ticket.json", Path("LICENSE"),
             Path("integrations/sdk/project.js"),
-            *(AGENT / f for f in ("c17.mjs", "views.mjs", "stdio.mjs", "lab.mjs", "setup-cursor.mjs")),
+            *(AGENT / f for f in ("c17.mjs", "views.mjs", "stdio.mjs", "lab.mjs", "ticket.mjs", "setup-cursor.mjs")),
         ]:
             (stage / path).parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT / path, stage / path)

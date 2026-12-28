@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "office-ticket": {
+      "type": "local",
+      "command": "node",
+      "args": ["integrations/agent/lab.mjs", "--ticket-only"],
+      "tools": ["read_ticket"]
+    }
+  }
+}

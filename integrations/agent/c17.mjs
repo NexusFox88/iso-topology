@@ -7,6 +7,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 import { projectFields } from '../sdk/project.js'
 import { withServer } from './stdio.mjs'
 import { officeViews } from './views.mjs'
+import { requestedLabel } from './ticket.mjs'
 
 const fixtures = fileURLToPath(new URL('../../docs/assets/office-network/', import.meta.url))
 const digest = (s) => createHash('sha256').update(s).digest('hex')
@@ -17,7 +18,7 @@ const fileText = async (path) => {
   return readFile(path, 'utf8')
 }
 
-export const requestedLabel = 'C17 · B08'
+export { requestedLabel }
 
 function moveCable(src, patch) {
   const { from, to, label } = patch ?? {

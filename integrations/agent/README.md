@@ -59,9 +59,29 @@ To test a specific patch, use `preview_patch` instead. Pass one new source port 
 
 Try asking the client to check a mistaken suggestion from `nas.port-front` first. The review should reject it. It can then use the same ticket to correct the endpoint, preserving the other eight routes. Ask for the result of each attempt.
 
+### Inspect C17 without an editor
+
+Download `office-ticket.zip` from the desktop artifacts of an [integration run](https://github.com/NexusFox88/iso-topology/actions/workflows/integrations.yml), or run `python3 integrations/agent/package.py --ticket-only` to build it in `dist/`. Unzip it and open **START.html**. Compare both projections offline. The archive contains no native executable or editing module.
+
+The commands below work from the extracted folder or the repository root. With Node.js 20 or newer, read the same ticket without signing in.
+
+```sh
+node integrations/agent/ticket.mjs
+```
+
+### Check the configuration in GitHub Copilot CLI
+
+Review [copilot.json](copilot.json) first. The [additional configuration](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference) applies to a single invocation. Keep the flag before `mcp`.
+
+```sh
+copilot --additional-mcp-config=@integrations/agent/copilot.json mcp get office-ticket --json
+```
+
+Look for `read_ticket` and `--ticket-only`. This command reads configuration without starting the server. To use it in a signed-in session, launch `copilot --additional-mcp-config=@integrations/agent/copilot.json` from the same folder. Select only the ticket reader and ask which links to storage stay in place. Check for Core A and Core B. Other client tools have independent permissions.
+
 ### Read the ticket in GitHub Copilot for VS Code
 
-Open a checkout you trust. With Node on PATH, add this server to the `servers` object in `.vscode/mcp.json`. Preserve any existing entries. See the [VS Code MCP configuration guide](https://code.visualstudio.com/docs/copilot/customization/mcp-servers) for server trust and availability.
+Open the extracted folder or a checkout you trust. With Node on PATH, add this server to the `servers` object in `.vscode/mcp.json`. Preserve any existing entries. See the [VS Code MCP configuration guide](https://code.visualstudio.com/docs/copilot/customization/mcp-servers) for server trust and availability.
 
 ```json
 {
@@ -75,6 +95,6 @@ Open a checkout you trust. With Node on PATH, add this server to the `servers` o
 }
 ```
 
-Use **MCP: List Servers** to start the server after reviewing the command. Select `read_ticket` in the chat tools picker and ask “Which ports change for C17? Name the device that must remain connected. Do not edit files.” Look for Access B jack 08, Build 02 and the separate NAS connection. The server exposes only the bundled example ticket. It refuses both preview tools and accepts no paths. Other enabled tools in your client have independent permissions.
+Use **MCP: List Servers** to start the server after reviewing the command. Select `read_ticket` in the chat tools picker and ask “Use only office-ticket. Which cable moves and which two storage links stay in place?” Look for Access B jack 08, Build 02 and both links from Core A and Core B to the NAS. The server exposes only the bundled example ticket. It refuses both preview tools and accepts no paths. Other enabled tools in your client have independent permissions.
 
 To try edits separately, use the two-path practice server above. If the server is unavailable or the organization disables MCP, read [the ticket](../../docs/assets/office-network/ticket.json) and [compare the wiring diagrams](https://iso-topology.beauty/solutions/office-network) without an agent. This configuration does not enable GitHub's hosted coding agent.

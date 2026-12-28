@@ -85,7 +85,7 @@ jobs:
           mkdir -p dist
           cp -R "$RUNNER_TEMP/cases" dist/review
           cat "dist/review/approved/summary.md" >> "$GITHUB_STEP_SUMMARY"
-      - name: Exercise a clean Cursor kit using the bundled MCP executable
+      - name: Exercise the offline ticket reader and bundled Cursor MCP server
         run: python integrations/agent/package.py
       - name: Package desktop preview
         shell: bash
@@ -96,6 +96,7 @@ jobs:
           path: |
             dist/vscode/*.vsix
             dist/office-cursor-*.zip
+            dist/office-ticket.zip
             dist/review/
           retention-days: 7
           if-no-files-found: error
