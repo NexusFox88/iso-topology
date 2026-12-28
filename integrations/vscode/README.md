@@ -4,6 +4,12 @@ Open a diagram beside its source, edit the connections and review the change bef
 
 ## Install the desktop preview
 
+In **Extensions**, search for `@id:NexusFox88.iso-topology`. Select **Install Pre-Release Version** if offered. Choose **Create a diagram** in the walkthrough to start with the built-in network. No separate CLI is required.
+
+### Install the earlier 0.1.1 preview offline
+
+Use this fallback if your editor cannot access its extension registry.
+
 1. Download the VSIX for [Apple silicon](https://github.com/NexusFox88/iso-topology-diagrams-example/releases/download/office-c17-preview.1/iso-topology-darwin-arm64.vsix), [Windows x64](https://github.com/NexusFox88/iso-topology-diagrams-example/releases/download/office-c17-preview.1/iso-topology-win32-x64.vsix) or [Linux x64](https://github.com/NexusFox88/iso-topology-diagrams-example/releases/download/office-c17-preview.1/iso-topology-linux-x64.vsix). For Intel Macs or another supported desktop target, [build locally](#build-for-this-computer).
 2. Compare the downloaded file with [SHA256SUMS](https://github.com/NexusFox88/iso-topology-diagrams-example/releases/download/office-c17-preview.1/SHA256SUMS). Run `Get-FileHash *.vsix` in PowerShell, `shasum -a 256 *.vsix` on macOS or `sha256sum *.vsix` on Linux.
 3. In VS Code, run **Extensions: Install from VSIX…** and select the file for this computer. Check the installed version under **Extensions → iso-topology**. Reload the window if prompted.
@@ -58,7 +64,7 @@ If someone changes the text while you are typing, copy your pending fields befor
 
 ## Build for this computer
 
-From the repository root with Go 1.26.2, Python 3, Bash and Node.js 22 installed, run the following commands. Building requires access to the package dependencies.
+From the [preview checkout](https://github.com/NexusFox88/iso-topology/tree/52bc1ea79192dea1e7656b16fd21c616903dbc3d) with Go 1.26.2, Python 3, Bash and Node.js 22 installed, run the following commands. Building requires access to the package dependencies.
 
 ```sh
 npm ci --prefix integrations --ignore-scripts --no-audit --no-fund

@@ -4,7 +4,7 @@
   "displayName": "iso-topology",
   "icon": "icon-192.png",
   "description": "Open an architecture diagram, reconnect a cable and review the change against Git. Preview isometric and plan views beside the source.",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "engines": {
     "vscode": "^1.99.0"
   },

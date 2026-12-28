@@ -10,7 +10,19 @@ import { fileURLToPath } from 'node:url'
 const verify = fileURLToPath(new URL('../distribution/verify.mjs', import.meta.url))
 const sha = (data) => createHash('sha256').update(data).digest('hex')
 const name = '@nexusfox88/iso-topology-sdk'
-const tar = 'nexusfox88-iso-topology-sdk-0.1.0-alpha.2.tgz'
+const sdk = new URL('../sdk/', import.meta.url)
+const { version } = JSON.parse(await readFile(new URL('package.json', sdk), 'utf8'))
+const tar = 'nexusfox88-iso-topology-sdk-' + version + '.tgz'
+
+test('The SDK quickstart pins the packaged version and links outside npm to public resources', async () => {
+  const guide = await readFile(new URL('README.md', sdk), 'utf8')
+  assert.ok(guide.includes('npm install --save-exact ' + name + '@' + version + '\n'))
+  assert.doesNotMatch(guide, /\]\(\.\.?\//)
+  assert.match(guide, /https:\/\/raw\.githubusercontent\.com\/NexusFox88\/iso-topology\/[a-f0-9]{40}\/docs\/assets\/office-network\/office-network\.isotopo\.json/)
+  for (const target of ['darwin-arm64', 'linux-amd64', 'windows-amd64']) {
+    assert.ok(guide.includes('office-workflow-' + target + '.zip)'))
+  }
+})
 
 async function kit(t) {
   const root = await mkdtemp(join(tmpdir(), 'SDK preview '))
@@ -26,7 +38,7 @@ async function kit(t) {
   for (const [path, data] of Object.entries(bytes)) await writeFile(join(dir, path), data)
   const manifest = {
     name,
-    version: '0.1.0-alpha.2',
+    version,
     protocol: 1,
     integrity: 'sha512-' + createHash('sha512').update(bytes[tar]).digest('base64'),
     files: Object.fromEntries(Object.entries(bytes).map(([path, data]) => [path, sha(data)])),
