@@ -103,7 +103,13 @@ export async function checkChange(engine, before, after, policy, output, revisio
   const verification = await engine.verify(before, after, policy.expect)
   await save('verification.json', json(verification))
   const verdict = evaluate(before, after, verification, policy)
-  const display = displayVerdict(verdict, verification.report, scenes.after, policy.requiredLabels)
+  const display = displayVerdict(
+    verdict,
+    verification.report,
+    scenes.after,
+    policy.requiredLabels,
+    policy.expect.connections?.add,
+  )
   const replay = before.source !== after.source && verdict.added + verdict.removed > 0
   if (replay) {
     const { files } = await engine.animateChanges(before, after)

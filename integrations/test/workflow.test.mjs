@@ -7,6 +7,7 @@ import { tmpdir } from 'node:os'
 import { join, basename, resolve } from 'node:path'
 import { createNativeEngine } from '../sdk/node.js'
 import { blob, run } from '../action/run.js'
+import { displayVerdict } from '../action/report.js'
 
 const binary = resolve(process.env.ISOTOPO_BINARY ?? './isotopo')
 const version = execFileSync(binary, ['version'], { encoding: 'utf8' }).trim().split(' ')[1]
@@ -185,6 +186,12 @@ test('PR gate: trusted base only, candidate remains a blob, no credentials', asy
       const page = await read('index.html')
       assert.equal((page.match(/<img /g) ?? []).length, 4)
       assert.match(page, expected ? /Changes required/ : /Checks passed/)
+      const correction = 'Move the source from nas.port-front to sw_b.port-right. Keep the destination at build.port-left.'
+      if (name === 'nas') {
+        assert.ok(page.includes(correction))
+        assert.ok(verdict.problems.includes('Policy failed: connections.add'))
+        assert.ok(!(await read('summary.md')).includes('nas.port-front'))
+      }
       if (verdict.added + verdict.removed > 0) {
         const manifest = JSON.parse(await read('manifest.json'))
         assert.match(page, /href="player.html"/)
@@ -196,6 +203,7 @@ test('PR gate: trusted base only, candidate remains a blob, no credentials', asy
           const rendered = await read(file)
           assert.equal(createHash('sha256').update(rendered).digest('hex'), hash)
           assert.match(rendered, expected ? /Changes required/ : /Checks passed/)
+          if (name === 'nas') assert.ok(rendered.includes(correction))
           if (name === 'b07') assert.match(rendered, /Proposed label “C17 · B07”. Required label “C17 · B08”/)
         }
       } else {
@@ -248,4 +256,20 @@ test('Offline review escapes labels and keeps the motion diagram intact', async 
     assert.match(output[file], /<text>Old summary<\/text>/)
     assert.match(output[file], /&lt;script&gt;/)
   }
+})
+
+test('Only identify a replacement port when one end is known to stay put', () => {
+  const verdict = Object.freeze({ problems: Object.freeze(['Policy failed: connections.add']) })
+  const expected = { from: 'switch.2', to: 'server.eth1' }
+  const edge = { from: 'switch.2', to: 'server.eth0' }
+  const explain = (added, required) =>
+    displayVerdict(verdict, { connections: { added } }, [], [], required)
+  assert.deepEqual(explain([edge], [expected]).problems, [
+    'Move the destination from server.eth0 to server.eth1. Keep the source at switch.2.',
+  ])
+  for (const proposal of [expected, { ...edge, from: 'other' }, { ...edge, to: '<unknown>' }])
+    assert.equal(explain([proposal], [expected]), verdict)
+  assert.equal(explain([edge, edge], [expected]), verdict)
+  assert.equal(explain([edge], [expected, expected]), verdict)
+  assert.equal(explain([edge], []), verdict)
 })

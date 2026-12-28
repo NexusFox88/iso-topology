@@ -9,11 +9,30 @@ function edgeLabel(scene, from, to) {
   return matches.length === 1 ? matches[0].label : ''
 }
 
-// Limit the extra explanation to a single, unambiguous substitution. Keep all
-// untrusted diagram text out of the machine verdict and the GitHub job summary.
-export function displayVerdict(verdict, report, scene, labels = []) {
+// Explain a single, unambiguous substitution in the offline report. Never
+// interpolate proposed identifiers into a CI log or the machine verdict.
+function portCorrection(edge, required) {
+  if (required?.length !== 1 || !required[0]) return
+  const { from, to } = required[0]
+  if (![edge.from, edge.to, from, to].every(
+    (id) => typeof id === 'string' && /^[a-zA-Z0-9_.-]{1,96}$/.test(id),
+  )) return
+  if (edge.from !== from && edge.to === to)
+    return `Move the source from ${edge.from} to ${from}. Keep the destination at ${to}.`
+  if (edge.to !== to && edge.from === from)
+    return `Move the destination from ${edge.to} to ${to}. Keep the source at ${from}.`
+}
+
+export function displayVerdict(verdict, report, scene, labels = [], required = []) {
   const proposed = report.connections.added
-  if (labels.length !== 1 || proposed?.length !== 1) return verdict
+  if (proposed?.length !== 1) return verdict
+  const rule = 'Policy failed: connections.add'
+  if (verdict.problems.includes(rule)) {
+    const correction = portCorrection(proposed[0], required)
+    if (correction)
+      verdict = { ...verdict, problems: verdict.problems.map((p) => p === rule ? correction : p) }
+  }
+  if (labels.length !== 1) return verdict
   const { from, to } = proposed[0]
   const label = edgeLabel(scene, from, to)
   const problem = 'Expected exactly one label: ' + labels[0]
