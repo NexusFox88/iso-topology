@@ -46,13 +46,13 @@
       {
         "id": "office",
         "title": "Edit an office network diagram",
-        "description": "Follow the orange cable to Build 02.",
+        "description": "Rename one device and check its wiring.",
         "when": "isWorkspaceTrusted && !virtualWorkspace",
         "steps": [
           {
             "id": "create",
             "title": "Start with a copy",
-            "description": "Keep the suggested filename to open an editable copy.\n\n[Create a diagram](command:isoTopology.newExample)\n\nRename Build 02 to Build 03. Choose Apply edit, then Compare with example.",
+            "description": "Keep the suggested filename to open an editable copy.\n\n[Create a diagram](command:isoTopology.newExample)\n\nIn your copy, select the orange Build 02. Rename it to Build 03. Choose Apply edit, then Compare with example.",
             "media": {
               "image": "office-network.png",
               "altText": "C17 connects Build 02 to Access B in the office network."

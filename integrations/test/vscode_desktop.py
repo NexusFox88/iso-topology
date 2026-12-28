@@ -336,21 +336,28 @@ def walkthrough(page, source, out):
         button = page.get_by_text('Create a diagram', exact=True).first
         expect(button).to_be_visible()
         expect(prompt).not_to_be_visible()
+        def choose_copy():
+            button.click()
+            expect(prompt).to_have_value(re.compile(r'.*office-network\.isotopo\.json$'))
+            assert Path(prompt.input_value()).resolve() == source.resolve()
+
+        # VS Code collapses the illustration on a 1024-wide desktop. The
+        # action must still work there, and the wide view must show the diagram.
+        page.set_viewport_size({'width': 1024, 'height': 720})
+        expect(button).to_be_in_viewport(ratio=1)
+        page.screenshot(path=out / 'compact.png', animations='disabled')
+        choose_copy()
+        prompt.press('Escape')
+        expect(prompt).not_to_be_visible()
+        assert not source.exists()
+
+        page.set_viewport_size({'width': 1440, 'height': 900})
         illustration = page.get_by_alt_text('C17 connects Build 02 to Access B in the office network.')
         expect(illustration).to_be_visible()
         expect(illustration).to_have_js_property('complete', True)
         assert illustration.evaluate('img => img.naturalWidth') > 0
         page.screenshot(path=out / 'welcome.png', animations='disabled')
 
-        def choose_copy():
-            button.click()
-            expect(prompt).to_have_value(re.compile(r'.*office-network\.isotopo\.json$'))
-            assert Path(prompt.input_value()).resolve() == source.resolve()
-
-        choose_copy()
-        prompt.press('Escape')
-        expect(prompt).not_to_be_visible()
-        assert not source.exists()
         choose_copy()
         prompt.press('Enter')
         editor = webview(page, 'iso-editor')
