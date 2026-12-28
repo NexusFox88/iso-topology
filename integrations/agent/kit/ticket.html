@@ -35,7 +35,7 @@
     <dl>
       <div><dt>Disconnect C17 · A08</dt><dd><code>sw_a.port-front → build.port-back</code></dd></div>
       <div><dt>Connect <b>C17 · B08</b></dt><dd><code>sw_b.port-right → build.port-left</code></dd></div>
-      <div><dt>Keep all 8 other links</dt><dd>Follow both green lines into the NAS, one from Core A and one from Core B. Keep every device in place.</dd></div>
+      <div><dt>Keep all 8 other links</dt><dd>Check both NAS links. Core A connects to the back port and Core B to the left port. Keep every device in place.</dd></div>
     </dl>
   </section>
   <figure>
@@ -45,6 +45,7 @@
 </main>
 <details>
   <summary>Check the rack layout in 2.5D</summary>
+  <p><code>core_a.port-front → nas.port-back</code><br><code>core_b.port-right → nas.port-left</code></p>
   <a href="office-racks.png"><img width="1600" height="918" src="office-racks.png" alt="Isometric view of the same office after the move."></a>
 </details>
 <details>
@@ -76,7 +77,7 @@
 </details>
 <details lang="zh">
   <summary>中文工单与离线读图</summary>
-  <p>把 Build 02 的橙色网线从 Access A 的 08 号口改接到 Access B 的 08 号口。核对线标 C17 · B08，保持所有设备的位置和其他 8 条连线不变。沿着绿色连线检查 Core A 和 Core B，两台核心交换机都要连到 NAS。</p>
+  <p>把 Build 02 的橙色网线从 Access A 的 08 号口改接到 Access B 的 08 号口。核对线标 C17 · B08，保持所有设备的位置和其他 8 条连线不变。核对 NAS 的两个连接，背面端口接 Core A，左侧端口接 Core B。</p>
   <p>点击平面图查看原图，展开上方的 2.5D 机架图核对位置。若无法登录 Copilot，解压后可在目录中执行 <code>node integrations/agent/ticket.mjs</code> 读取端口明细。需要 Node.js 20 或更高版本。</p>
 </details>
 </html>

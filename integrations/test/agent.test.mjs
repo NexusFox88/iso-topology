@@ -261,11 +261,12 @@ test('The Copilot configuration starts a read-only server with both NAS connecti
     assert.deepEqual(card.ticket.connections[name === 'before' ? 'remove' : 'add'], [{ from, to }])
     assert.equal(label, name === 'before' ? card.currentLabel : card.requestedLabel)
     for (const edge of [...storage, { from, to }]) {
-      assert.ok(offline.includes(edge.from + ' → ' + edge.to))
+      const connection = edge.from + ' → ' + edge.to
+      assert.ok(offline.includes(connection))
+      assert.ok(page.includes(connection))
     }
     assert.ok(offline.includes(label))
     assert.ok(page.includes(label))
-    assert.ok(page.includes(from + ' → ' + to))
   }
   assert.match(offline, /Core A/)
   assert.match(offline, /Core B/)
