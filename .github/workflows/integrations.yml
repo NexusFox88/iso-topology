@@ -198,6 +198,8 @@ jobs:
           python integrations/test/vscode_preview.py
           python integrations/test/diff.py
           python integrations/test/limits.py
+      - name: Preview and confirm uploads in the Google Docs and Slides dialog with simulated responses
+        run: python integrations/test/google_picker.py
       - name: Check the PowerPoint and Miro panes with simulated hosts
         run: python integrations/test/panes.py
       - name: Open the unpacked Chrome extension offline

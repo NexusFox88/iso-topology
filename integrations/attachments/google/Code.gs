@@ -11,7 +11,7 @@ function onOpen() {
 
 function chooseDiagram() {
   const ui = HOST === 'docs' ? DocumentApp.getUi() : SlidesApp.getUi()
-  ui.showModalDialog(HtmlService.createHtmlOutputFromFile('Picker').setHeight(300), 'Diagram')
+  ui.showModalDialog(HtmlService.createHtmlOutputFromFile('Picker').setWidth(620).setHeight(540), 'Diagram')
 }
 
 function fingerprint_(image) {
@@ -29,8 +29,17 @@ function applyDiagram(file, encoded, mode) {
   )
     throw Error('Choose a PNG from the upload folder.')
   const bytes = Utilities.base64Decode(encoded)
-  if (![137, 80, 78, 71, 13, 10, 26, 10].every((b, i) => (bytes[i] & 255) === b))
+  // Apps Script bytes are signed. Read the PNG header before touching the selection.
+  if (bytes.length < 57 ||
+      ![137, 80, 78, 71, 13, 10, 26, 10, 0, 0, 0, 13, 73, 72, 68, 82]
+        .every((b, i) => (bytes[i] & 255) === b))
     throw Error('Expected PNG data.')
+  function dimension(offset) {
+    const size = bytes.slice(offset, offset + 4).reduce((n, b) => n * 256 + (b & 255), 0)
+    if (!size || size > 1920) throw Error('Choose a PNG from the upload folder.')
+    return size
+  }
+  const aspect = dimension(16) / dimension(20)
   const blob = Utilities.newBlob(bytes, 'image/png', file)
   const lock = LockService.getDocumentLock()
   if (!lock || !lock.tryLock(3000)) throw Error('A diagram update is in progress. Try again.')
@@ -77,6 +86,9 @@ function applyDiagram(file, encoded, mode) {
       const record = title && JSON.parse(props.getProperty(title) || 'null')
       if (record?.file !== file || record.hash !== fingerprint_(image))
         throw Error('This image has changed or belongs to another view. Insert a copy instead.')
+      const ratio = image.getWidth() / image.getHeight()
+      if (!Number.isFinite(ratio) || Math.abs(ratio / aspect - 1) > 0.01)
+        throw Error('The picture proportions changed. Insert a copy to compare.')
       return record
     }
     if (isDoc) {
@@ -109,13 +121,17 @@ function applyDiagram(file, encoded, mode) {
       const image = item.asImage()
       const title = image.getTitle()
       verify(image, title)
+      if (image.getLink()) throw Error('This picture has a link. Insert a copy instead.')
+      const description = image.getDescription()
       const original = image.getBlob()
       const fresh = image.replace(blob, false)
       try {
         fresh.setTitle(title)
+        if (description) fresh.setDescription(description)
         props.setProperty(title, JSON.stringify({ file, hash: fingerprint_(fresh) }))
       } catch (error) {
-        fresh.replace(original, false).setTitle(title)
+        const restored = fresh.replace(original, false).setTitle(title)
+        if (description) restored.setDescription(description)
         throw error
       }
     }

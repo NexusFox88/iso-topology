@@ -1,46 +1,188 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check a diagram before sharing</title>
 <style>
-  body { font: 14px/1.48 system-ui; color: #172941; margin: 10px 16px }
-  input { display: block; margin: 14px 0; width: 100% }
-  button { padding: 9px 12px; margin: 2px 8px 0 0; font: inherit; background: #17355c; color: white; border: 1px solid #17355c; cursor: pointer }
-  button+button { background: white; color: #17355c }
-  button:disabled { opacity: .55; cursor: default }
-  #status { color: #485768 }
+  * { box-sizing: border-box }
+  body { max-width: 960px; margin: 0 auto; padding: 12px 18px; color: #182736; font: 14px/1.45 system-ui, sans-serif }
+  main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px;
+    grid-template-rows: auto minmax(148px, 1fr) auto auto auto; height: min(100vh - 24px, 820px) }
+  header, footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px }
+  strong { font-size: 16px; letter-spacing: -.025em }
+  p { margin: 0; color: #495b6b; overflow-wrap: anywhere }
+  button, label { position: relative; display: inline-block; background: white; color: #18344c;
+    border: 1px solid #b5c2cb; font: 600 14px/20px system-ui; padding: 8px 14px; cursor: pointer }
+  button:disabled, label.busy { opacity: .55; cursor: default }
+  button:focus-visible, label:focus-within, section:focus-visible { outline: 2px solid #1569af; outline-offset: 2px }
+  input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer }
+  section { background: #f5f7f8; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; overflow: auto;
+    min-height: 0; border: 1px solid #d8e0e5 }
+  section p { max-width: 37ch; padding: 12px; text-align: center }
+  img { width: 100%; height: 100%; min-width: 0; min-height: 0; object-fit: contain; cursor: zoom-in }
+  section.full { display: block }
+  .full img { width: auto; height: auto; vertical-align: top; cursor: zoom-out }
+  #zoom { border: 0; padding: 4px 0; color: #135b93 }
+  #details { font-variant-numeric: tabular-nums; font-size: 13px; min-width: 0 }
+  #status { grid-row: 4; min-height: 2.9em }
+  #status.problem { color: #a32919 }
+  footer { justify-content: flex-end; border-top: 1px solid #d8e0e5; padding-top: 12px }
+  [data-mode=refresh] { background: #193c56; border-color: #193c56; color: white }
+  [hidden] { display: none }
+  @media (max-width: 360px) {
+    body { padding-inline: 10px }
+    button, label { padding-inline: 8px; font-size: 13px }
+    footer { justify-content: space-between }
+  }
 </style>
-<label>Choose one PNG from <b>upload/</b>.
-  <input type="file" accept="image/png">
-</label>
-<p>Insert at the cursor or on the current slide. To refresh, select one linked image first.</p>
-<button disabled data-mode="insert">Insert a copy</button>
-<button disabled data-mode="refresh">Refresh selected</button>
-<p id="status" role="status">Only the selected picture goes to Google.</p>
+<main>
+  <header>
+    <strong id="view">Preview a diagram</strong>
+    <label><span>Choose PNG</span><input type="file" accept="image/png,.png"></label>
+  </header>
+  <section aria-label="Diagram preview">
+    <p>Choose a wiring plan or isometric view from the <b>upload</b> folder.</p>
+    <img alt="" hidden>
+  </section>
+  <header hidden id="tools">
+    <p id="details"></p>
+    <button id="zoom" aria-pressed="false">Actual size</button>
+  </header>
+  <p id="status" role="status">Check the endpoints here first. Only the selected PNG is sent to Google when you insert or refresh it.</p>
+  <footer>
+    <button disabled data-mode="insert">Insert a copy</button>
+    <button disabled data-mode="refresh">Refresh selected</button>
+  </footer>
+</main>
 <script>
-const input = document.querySelector('input')
-const statusLine = document.querySelector('#status')
-const buttons = document.querySelectorAll('button')
-function ready(message, enabled) {
-  statusLine.textContent = message
-  input.disabled = false
-  for (const button of buttons) button.disabled = !enabled
+const find = selector => document.querySelector(selector)
+const input = find('input')
+const frame = find('section')
+const preview = find('img')
+const zoom = find('#zoom')
+const output = find('#status')
+const buttons = document.querySelectorAll('[data-mode]')
+let chosen
+
+function statusLine(message, problem = false) {
+  output.textContent = message
+  output.classList.toggle('problem', problem)
 }
-input.onchange = () => {
+function busy(pending) {
+  input.disabled = pending
+  find('label').classList.toggle('busy', pending)
+  for (const button of buttons) button.disabled = pending || !chosen || !window.google?.script?.run
+}
+function magnify(full, x = 0.5, y = 0.5) {
+  frame.classList.toggle('full', full)
+  frame.tabIndex = full ? 0 : -1
+  zoom.setAttribute('aria-pressed', String(full))
+  zoom.textContent = full ? 'Fit to window' : 'Actual size'
+  if (full) {
+    frame.scrollLeft = preview.naturalWidth * x - frame.clientWidth / 2
+    frame.scrollTop = preview.naturalHeight * y - frame.clientHeight / 2
+    frame.focus()
+  }
+}
+// Anchor the zoom to a port or cable label, excluding the object-fit margins.
+preview.onclick = event => {
+  if (frame.classList.contains('full')) return magnify(false)
+  const rect = preview.getBoundingClientRect()
+  const scale = Math.min(rect.width / preview.naturalWidth, rect.height / preview.naturalHeight)
+  const x = (event.clientX - rect.left - rect.width / 2) / (preview.naturalWidth * scale)
+  const y = (event.clientY - rect.top - rect.height / 2) / (preview.naturalHeight * scale)
+  magnify(true, 0.5 + x, 0.5 + y)
+}
+zoom.onclick = () => magnify(!frame.classList.contains('full'))
+frame.onkeydown = event => {
+  if (event.key === 'Escape') {
+    event.preventDefault()
+    magnify(false)
+    zoom.focus()
+  }
+}
+
+// Accept only the raster export. A renamed file may include a project, comments
+// or another payload after IEND that the browser would never show in the preview.
+function raster(bytes) {
+  const data = new DataView(bytes)
+  if (data.byteLength < 57 || data.getUint32(0) !== 0x89504e47 ||
+      data.getUint32(4) !== 0x0d0a1a0a || data.getUint32(8) !== 13 ||
+      data.getUint32(12) !== 0x49484452 || data.getUint32(16) > 1920 ||
+      data.getUint32(20) > 1920) return false
+  let at = 33
+  while (at + 12 <= data.byteLength && data.getUint32(at + 4) === 0x49444154)
+    at += 12 + data.getUint32(at)
+  return at > 33 && at + 12 === data.byteLength &&
+    data.getUint32(at) === 0 && data.getUint32(at + 4) === 0x49454e44
+}
+
+input.onchange = async () => {
   const file = input.files[0]
-  const ok = file && /^diagram-[0-9a-f]{12}-(plan|isometric)\.png$/.test(file.name) &&
-             file.size > 0 && file.size <= 4875000
-  ready(ok ? 'Check the labels before sharing with document readers.' : 'Choose an exported PNG under 4.8 MB.', ok)
+  if (!file || input.disabled) return
+  // Before and after exports deliberately have identical names.
+  input.value = ''
+  chosen = null
+  busy(true)
+  magnify(false)
+  preview.removeAttribute('src')
+  preview.hidden = find('#tools').hidden = true
+  find('section p').hidden = false
+  find('#view').textContent = 'Preview a diagram'
+  find('label span').textContent = 'Choose PNG'
+  statusLine('Reading the PNG locally…')
+  try {
+    const match = /^diagram-[0-9a-f]{12}-(plan|isometric)\.png$/.exec(file.name)
+    if (!match || file.size > 4875000 || !raster(await file.arrayBuffer()))
+      throw Error('Choose an original PNG under 4.8 MB from upload. Keep its name and export without metadata.')
+    const url = URL.createObjectURL(file)
+    try {
+      preview.src = url
+      await preview.decode()
+    } finally {
+      URL.revokeObjectURL(url)
+    }
+    chosen = file
+    const view = match[1] === 'plan' ? 'Wiring plan' : 'Isometric view'
+    find('#view').textContent = preview.alt = view
+    find('section p').hidden = true
+    find('#details').textContent = preview.naturalWidth + ' × ' + preview.naturalHeight + ' px'
+    find('label span').textContent = 'Change PNG'
+    preview.hidden = find('#tools').hidden = false
+    statusLine(window.google?.script?.run
+      ? 'Click a label to zoom in. Refresh replaces the selected picture.'
+      : 'Local preview only. Open Diagram in Docs or Slides to insert this image, or place the PNG manually.')
+  } catch (error) {
+    statusLine(error.name === 'EncodingError' ? 'Cannot decode this PNG. Export a fresh copy.' : error.message, true)
+  } finally {
+    busy(false)
+  }
 }
+
 for (const button of buttons) button.onclick = () => {
-  const file = input.files[0]
-  ready('Sending the selected image…', false)
-  input.disabled = true
+  if (!chosen || button.disabled) return
+  const file = chosen
+  chosen = null
+  busy(true)
+  statusLine('Sending the selected image…')
+  const timer = setTimeout(() => statusLine('Still waiting for Google. Check the document before retrying.'), 10000)
+  function finish(message, failed) {
+    clearTimeout(timer)
+    busy(false)
+    statusLine(message, failed)
+  }
   const reader = new FileReader()
-  reader.onerror = () => ready('Cannot open this image. Choose another file.', false)
-  reader.onload = () => google.script.run
-    .withSuccessHandler(message => ready(message, false))
-    .withFailureHandler(error => ready(error.message, false))
-    .applyDiagram(file.name, reader.result.split(',')[1], button.dataset.mode)
+  reader.onerror = () => finish('Cannot open this image. Choose another file.', true)
+  reader.onload = () => {
+    try {
+      google.script.run
+        .withSuccessHandler(message => finish(message, false))
+        .withFailureHandler(error => finish(error.message + ' You can also place the PNG manually.', true))
+        .applyDiagram(file.name, reader.result.split(',')[1], button.dataset.mode)
+    } catch {
+      finish('Check the document before retrying. You can place the PNG manually.', true)
+    }
+  }
   reader.readAsDataURL(file)
 }
 </script>
