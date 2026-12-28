@@ -1,8 +1,22 @@
 # iso-topology for VS Code
 
-Choose **File → New File… → New Diagram from Example…** in a trusted local workspace. Save the copy with a name ending in `.isotopo.json`. The office network opens as a diagram. Click **Build 02**, change its name, choose **Apply edit**, then save. Choose **Compare with example** to check your changes against the original, even without Git. This comparison is available while the new editor stays open. Reopening the project uses the usual Git review. The example works offline.
+Open a diagram beside its source, edit the connections and review the change before you save. The desktop preview includes the renderer and an office network you can edit offline.
 
-Already have a project? Right-click its `.isotopo.json` file in Explorer and choose **Open as Diagram**. If you opened the file as text, choose **Open as Diagram** above line 1 to work on the canvas. Choose **Preview with Source** above line 1 or in the editor toolbar to read the embedded YAML or JSON beside the diagram. If CodeLens is hidden, run **iso-topology: Preview with Source** from the Command Palette. Save any pending project edits first. [Try a cable change](https://iso-topology.beauty/solutions/office-network) to compare two revisions.
+## Install the desktop preview
+
+1. Sign in to GitHub. Open a successful [Integration contracts run](https://github.com/NexusFox88/iso-topology/actions/workflows/integrations.yml?query=branch%3Afeature%2Fplugin-ecosystem) and download **desktop-Windows** or **desktop-Linux** for x64. These artifacts expire after seven days. For macOS or another supported desktop target, [build locally](#build-for-this-computer).
+2. Extract the archive. Inside `vscode`, compare the VSIX hash with the SHA-256 shown on the same run. Use `Get-FileHash *.vsix` in PowerShell or `sha256sum -c *.vsix.sha256` on Linux.
+3. In VS Code, run **Extensions: Install from VSIX…** and select the file for this computer. Check the installed version under **Extensions → iso-topology**. Reload the window if prompted.
+
+## Make your first edit
+
+In a trusted local folder, run **Welcome: Open Walkthrough…** and choose **Edit an office network diagram**. Click **Create a diagram** and keep the suggested filename. You can also choose **File → New File… → New Diagram from Example…**.
+
+Follow the orange cable to **Build 02**. Rename it to **Build 03** and click **Apply edit**. Choose **Compare with example**. The two views should show a single rename with C17 still on B08. Return to the editor and save. This comparison works without Git while the new editor stays open. Reopened projects use the usual Git review.
+
+## Open your own project
+
+Right-click its `.isotopo.json` file in Explorer and choose **Open as Diagram**. If you opened the file as text, choose **Open as Diagram** above line 1 to work on the canvas. Choose **Preview with Source** above line 1 or in the editor toolbar to read the embedded YAML or JSON beside the diagram. If CodeLens is hidden, run **iso-topology: Preview with Source** from the Command Palette. Save any pending project edits first. [Try a cable change](https://iso-topology.beauty/solutions/office-network) to compare two revisions.
 
 Use **Export → Export SVG** or **Export PNG** directly above the diagram. The image includes applied edits in the current view. The project stays unsaved until you save it in VS Code. If you are still typing, apply or cancel those fields first.
 
@@ -10,7 +24,7 @@ To keep the raw project file in view, choose **Open Preview to the Side** from t
 
 Switch between **Plan** and **Isometric**. Edit the source and inspect the result before saving. The preview reads unsaved text, leaves the project untouched and cancels stale requests. Use **Export** to save the current view as SVG or PNG. In a project preview, **Edit diagram** opens the visual editor in the same group. Save any changes in the separate YAML or JSON source tab first.
 
-This preview includes the native renderer for the selected platform. It does not download a CLI or contact a server. It accepts version 1 projects containing YAML or JSON, up to 2 MiB and 40 nodes. Keep linked assets and larger projects in the local CLI.
+The desktop extension accepts version 1 projects containing YAML or JSON, up to 2 MiB and 40 nodes. Keep linked assets and larger projects in the local CLI.
 
 **No preview command?** Check whether the editor shows **Restricted Mode**. The extension stays disabled when the editor reports an untrusted workspace. To try it without trusting an unfamiliar repository, open a copy of the Office sample in a separate local folder you control.
 
@@ -39,3 +53,20 @@ In a trusted, local `.isotopo.json` text editor, run **iso-topology: Edit Diagra
 **Review changes** shows both diagrams and any policy results for the unsaved buffer. Git must have a committed copy of this project. Switch projections or step through the changes, then choose **Return to editor**. To share both revisions, choose **Export SVG** for a side-by-side image or **Animated SVG** for a replay. Both use the VS Code file picker and keep the project unchanged.
 
 If someone changes the text while you are typing, copy your pending fields before choosing **Discard fields and reload**. Only applied changes belong to the text buffer. Unapplied fields disappear when you close the visual pane.
+
+## Build for this computer
+
+From the repository root with Go 1.26.2, Python 3, Bash and Node.js 22 installed, run the following commands. Building requires access to the package dependencies.
+
+```sh
+npm ci --prefix integrations --ignore-scripts --no-audit --no-fund
+bash integrations/vscode/package.sh
+cd dist/vscode
+shasum -a 256 -c *.vsix.sha256
+```
+
+The last command uses macOS `shasum`. On Linux use `sha256sum -c *.vsix.sha256`. Install the resulting `.vsix` as described above.
+
+## Return to an earlier preview
+
+Keep the previous VSIX and its checksum in a separate directory before updating. Save open work and back up your project. To downgrade, run `code --install-extension "/path/to/previous.vsix" --force` with your verified copy. Without `--force` the newer extension can stay installed. Reload the window and check the version using `code --list-extensions --show-versions`. Open the saved project with **Preview with Source** and verify the device name and cable before making further edits.

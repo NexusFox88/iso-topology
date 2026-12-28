@@ -59,3 +59,15 @@ test('new diagrams open an editable local copy and never overwrite a project', a
   assert.equal(await readFile(selected.fsPath, 'utf8'), 'existing project')
   assert.deepEqual(opened, [[selected, join(assets, example)]])
 })
+
+test('the local walkthrough opens the same copy command and waits for success', async () => {
+  const { contributes, icon, files } = JSON.parse(await readFile(new URL('../vscode/package.json', import.meta.url)))
+  const guide = contributes.walkthroughs.find((item) => item.id === 'office')
+  assert.equal(guide.when, 'isWorkspaceTrusted && !virtualWorkspace')
+  const [step] = guide.steps
+  assert.match(step.description, /\(command:isoTopology\.newExample\)/)
+  assert.deepEqual(step.completionEvents, ['onContext:isoTopology.exampleCreated'])
+  assert.ok(files.includes(icon))
+  assert.ok(files.includes(step.media.image))
+  assert.equal(step.media.image, 'office-network.png')
+})

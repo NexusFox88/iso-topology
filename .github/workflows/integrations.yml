@@ -15,6 +15,7 @@ on:
       - 'cmd/isotopo*/**'
       - 'scripts/build-browser-engines.py'
       - 'docs/assets/office-network/**'
+      - 'docs/assets/icon-192.png'
       - 'docs/assets/plates/*.isotopo.json'
       - 'internal/brand/catalog.json'
       - 'internal/provider/packs/**'
@@ -89,12 +90,21 @@ jobs:
         run: python integrations/agent/package.py
       - name: Package desktop preview
         shell: bash
-        run: bash integrations/vscode/package.sh
+        run: |
+          bash integrations/vscode/package.sh
+          (cd dist/vscode && sha256sum --check *.vsix.sha256)
+          {
+            printf '### VS Code desktop preview %s\n\n' "$(node -p "require('./integrations/vscode/package.json').version")"
+            echo '```'
+            cat dist/vscode/*.vsix.sha256
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         with:
           name: desktop-${{ runner.os }}
           path: |
             dist/vscode/*.vsix
+            dist/vscode/*.vsix.sha256
             dist/office-cursor-*.zip
             dist/office-ticket.zip
             dist/review/
@@ -118,6 +128,7 @@ jobs:
           "${display[@]}" python integrations/test/vscode_desktop.py "$(cat dist/code-path.txt)" dist/vscode/*.vsix dist/desktop-ui
           export ISOTOPO_MCP_BINARY="$GITHUB_WORKSPACE/isotopo-mcp$(go env GOEXE)"
           "${display[@]}" python integrations/test/vscode_desktop.py "$(cat dist/code-path.txt)" dist/vscode/*.vsix dist/desktop-ui/proposal --proposal
+          "${display[@]}" python integrations/test/vscode_desktop.py "$(cat dist/code-path.txt)" dist/vscode/*.vsix dist/desktop-ui/welcome --walkthrough
       - uses: actions/upload-artifact@v4
         if: always()
         with:

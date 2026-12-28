@@ -2,8 +2,9 @@
   "name": "iso-topology",
   "publisher": "NexusFox88",
   "displayName": "iso-topology",
+  "icon": "icon-192.png",
   "description": "Open an architecture diagram, reconnect a cable and review the change against Git. Preview isometric and plan views beside the source.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "engines": {
     "vscode": "^1.99.0"
   },
@@ -17,6 +18,19 @@
     "Other"
   ],
   "main": "./extension.cjs",
+  "files": [
+    "extension.cjs",
+    "media/visual.js",
+    "office-network.isotopo.json",
+    "office-network.png",
+    "icon-192.png",
+    "file.svg",
+    "syntax.json",
+    "bin/",
+    "LICENSES/",
+    "README.md",
+    "LICENSE"
+  ],
   "activationEvents": [
     "onLanguage:iso-topology"
   ],
@@ -28,6 +42,28 @@
     "virtualWorkspaces": false
   },
   "contributes": {
+    "walkthroughs": [
+      {
+        "id": "office",
+        "title": "Edit an office network diagram",
+        "description": "Follow the orange cable to Build 02.",
+        "when": "isWorkspaceTrusted && !virtualWorkspace",
+        "steps": [
+          {
+            "id": "create",
+            "title": "Start with a copy",
+            "description": "Keep the suggested filename to open an editable copy.\n\n[Create a diagram](command:isoTopology.newExample)\n\nRename Build 02 to Build 03. Choose Apply edit, then Compare with example.",
+            "media": {
+              "image": "office-network.png",
+              "altText": "C17 connects Build 02 to Access B in the office network."
+            },
+            "completionEvents": [
+              "onContext:isoTopology.exampleCreated"
+            ]
+          }
+        ]
+      }
+    ],
     "configurationDefaults": {
       "[iso-topology]": {
         "editor.wordWrap": "off",

@@ -47,7 +47,9 @@ The first check should fail. It takes the cable to the NAS. The second should pa
 
 ### Take the project into your tools
 
-For the following previews, build from the linked source revision. The two checks above work with the released CLI alone.
+The released CLI runs both checks above. To edit in a desktop app, open a successful [integration build](https://github.com/NexusFox88/iso-topology/actions/workflows/integrations.yml?query=branch%3Afeature%2Fplugin-ecosystem). Use **desktop-Windows** or **desktop-Linux** for VS Code on x64, or **obsidian-plugin** for an existing vault. [Build the VSIX locally on macOS](https://github.com/NexusFox88/iso-topology/tree/feature/plugin-ecosystem/integrations/vscode#build-for-this-computer).
+
+The bundled example already shows **B08**. To practice the move yourself, open the [starting project](/assets/office-network/before.isotopo.json) and check that C17 still reads **A08**.
 
 - **Edit in [VS Code](https://github.com/NexusFox88/iso-topology/tree/feature/plugin-ecosystem/integrations/vscode).** Commit the starting file first. Apply the new endpoints and label to the buffer. Use **Review changes** before saving. Undo in the text editor if another link moved.
 - **Keep a note in [Obsidian](https://github.com/NexusFox88/iso-topology/tree/feature/plugin-ecosystem/integrations/obsidian).** Point a block at the saved project inside your vault. If someone saves the cable move while you rename a device, choose **Save a copy**. Reopen the shared project, trace C17 to B08, then reapply just the rename.

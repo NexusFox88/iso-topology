@@ -11,7 +11,7 @@ stage="$(mktemp -d)"
 trap 'rm -rf "$stage"' EXIT
 export PATH="$root/integrations/node_modules/.bin:$PATH"
 cp integrations/vscode/{package.json,syntax.json,file.svg,README.md} LICENSE "$stage/"
-cp docs/assets/office-network/office-network.isotopo.json "$stage/"
+cp docs/assets/icon-192.png docs/assets/office-network/office-network.{isotopo.json,png} "$stage/"
 python3 integrations/notices.py "$stage/LICENSES"
 for dep in yaml; do
   cp "integrations/node_modules/$dep/"LICENSE* "$stage/LICENSES/$dep.txt"
@@ -23,3 +23,4 @@ esbuild integrations/vscode/extension.mjs --bundle --platform=node --main-fields
 esbuild integrations/vscode/panel.js --bundle --platform=browser --target=chrome120 --outfile="$stage/media/visual.js"
 cd "$stage"
 vsce package --no-dependencies --target "$target" --pre-release --out "$out/iso-topology-$target.vsix"
+python3 "$root/integrations/vscode/check_package.py" "$out/iso-topology-$target.vsix" "$target"

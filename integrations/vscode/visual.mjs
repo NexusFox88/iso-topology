@@ -85,9 +85,10 @@ export function registerVisualEditor(context, binary) {
   }
   context.subscriptions.push(
     commands.registerCommand('isoTopology.newExample', () =>
-      createExample(vscode, context.extensionPath, (target, template) =>
-        openDiagram(target, 'iso', ViewColumn.Active, template),
-      ),
+      createExample(vscode, context.extensionPath, async (target, template) => {
+        await openDiagram(target, 'iso', ViewColumn.Active, template)
+        await commands.executeCommand('setContext', 'isoTopology.exampleCreated', true)
+      }),
     ),
     vscode.languages.registerCodeLensProvider(
       { scheme: 'file', pattern: '**/*.isotopo.json' },

@@ -309,7 +309,79 @@ def review_download(page, source, out):
         raise
 
 
-def desktop(code, package, out, proposal=False):
+def walkthrough(page, source, out):
+    """Exercise the installed contribution in an empty folder without a Git baseline."""
+    page.set_default_timeout(20000)
+    try:
+        expect(page.locator('.monaco-workbench')).to_be_visible()
+        prompt = page.locator('.quick-input-widget input:visible').first
+        rows = page.locator('.quick-input-list .monaco-list-row')
+        guide = rows.filter(has_text='Edit an office network diagram').first
+
+        def listed():
+            # VS Code snapshots registered walkthroughs when the picker opens.
+            # During cold start it can initially contain only the built-in ones.
+            page.keyboard.press('F1')
+            prompt.fill('>Welcome: Open Walkthrough')
+            rows.filter(has_text='Open Walkthrough').first.click()
+            expect(rows.filter(has_text='Get started with VS Code').first).to_be_visible()
+            if guide.is_visible():
+                return True
+            prompt.press('Escape')
+            expect(prompt).not_to_be_visible()
+            return False
+
+        wait_for(page, listed, 'Installed walkthrough missing from the picker')
+        guide.click()
+        button = page.get_by_text('Create a diagram', exact=True).first
+        expect(button).to_be_visible()
+        expect(prompt).not_to_be_visible()
+        illustration = page.get_by_alt_text('C17 connects Build 02 to Access B in the office network.')
+        expect(illustration).to_be_visible()
+        expect(illustration).to_have_js_property('complete', True)
+        assert illustration.evaluate('img => img.naturalWidth') > 0
+        page.screenshot(path=out / 'welcome.png', animations='disabled')
+
+        def choose_copy():
+            button.click()
+            expect(prompt).to_have_value(re.compile(r'.*office-network\.isotopo\.json$'))
+            assert Path(prompt.input_value()).resolve() == source.resolve()
+
+        choose_copy()
+        prompt.press('Escape')
+        expect(prompt).not_to_be_visible()
+        assert not source.exists()
+        choose_copy()
+        prompt.press('Enter')
+        editor = webview(page, 'iso-editor')
+        original = (NETWORK / source.name).read_bytes()
+        assert source.read_bytes() == original
+        editor.locator('iso-editor [name=item]').select_option('node:build')
+        editor.locator('iso-editor [name=label]').fill('Build 03')
+        editor.get_by_role('button', name='Apply edit', exact=True).click()
+        compare = editor.locator('#compare')
+        expect(compare).to_contain_text('Compare with example')
+        compare.click()
+        expect(editor.locator('body > pre')).to_contain_text('Office network example')
+        expect(editor.locator('iso-diff li button')).to_have_count(1)
+        expect(editor.locator('iso-diff')).to_contain_text('Build 02')
+        expect(editor.locator('iso-diff')).to_contain_text('Build 03')
+        page.screenshot(path=out / 'compare.png')
+        assert source.read_bytes() == original
+        compare.click()
+        page.keyboard.press('Meta+s' if sys.platform == 'darwin' else 'Control+s')
+        renamed = original.replace(b'Build 02', b'Build 03')
+        assert renamed != original
+        wait_for(page, lambda: source.exists() and source.read_bytes() == renamed,
+                 'Saved example differs from the expected rename')
+        return {'project': source.name, 'sha256': hashlib.sha256(renamed).hexdigest(),
+                'cancelledFirst': True, 'comparedBeforeSave': True}
+    except Exception:
+        page.screenshot(path=out / 'failure.png')
+        raise
+
+
+def desktop(code, package, out, proposal=False, first_run=False):
     if sys.platform == 'darwin' and not code.is_file():
         # Some test-electron versions still return MacOS/Electron.
         import plistlib
@@ -326,12 +398,19 @@ def desktop(code, package, out, proposal=False):
     with TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
         root = Path(tmp)
         folder = root / 'Cable lab'
-        if proposal:
+        if first_run:
+            folder.mkdir()
+            source = folder / 'office-network.isotopo.json'
+            launch = [folder]
+            exercise = walkthrough
+        elif proposal:
+            exercise = review_download
             subprocess.run(['node', ROOT / 'integrations/agent/c17.mjs',
                             NETWORK / 'before.isotopo.json', folder], check=True, timeout=90)
             source = folder / 'candidate.isotopo.json'
             launch = [folder / 'Office.code-workspace', source]
         else:
+            exercise = run
             source = fixture(folder)
             launch = [source]
         profile = root / 'profile'
@@ -367,7 +446,7 @@ def desktop(code, package, out, proposal=False):
                 if not page:
                     page = ctx.pages[0] if ctx.pages else ctx.wait_for_event('page')
                     page.wait_for_url('**/*workbench*.html*')
-                results = (review_download if proposal else run)(page, source, out)
+                results = exercise(page, source, out)
                 page.close()
                 results.update(version=version, os=platform.system(), arch=platform.machine(),
                                vsix=hashlib.sha256(package.read_bytes()).hexdigest())
@@ -387,7 +466,9 @@ if __name__ == '__main__':
     parser.add_argument('code', type=Path)
     parser.add_argument('vsix', type=Path)
     parser.add_argument('output', type=Path)
-    parser.add_argument('--proposal', action='store_true')
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--proposal', action='store_true')
+    mode.add_argument('--walkthrough', action='store_true')
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
-    desktop(args.code.resolve(), args.vsix.resolve(), args.output.resolve(), args.proposal)
+    desktop(args.code.resolve(), args.vsix.resolve(), args.output.resolve(), args.proposal, args.walkthrough)
