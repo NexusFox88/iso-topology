@@ -32,7 +32,8 @@ def check(temp):
         subprocess.run([cli, *args], check=True, cwd=temp)
 
     cli = temp / ("isotopo.exe" if os.name == "nt" else "isotopo")
-    subprocess.run(["go", "build", "-o", cli, "./cmd/isotopo"], cwd=ROOT, check=True)
+    # Match the source build used for these downloads even in a tagged checkout.
+    subprocess.run(["go", "build", "-buildvcs=false", "-o", cli, "./cmd/isotopo"], cwd=ROOT, check=True)
     for case, spec in [("rack", "rack-briefing"), ("aws", "aws-briefing"),
                        ("cache", "cache-change"), ("netbox", "netbox-racks"),
                        ("pay", "payment-views")]:

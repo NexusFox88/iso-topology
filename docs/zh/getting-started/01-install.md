@@ -14,7 +14,7 @@ description: "\u5b89\u88c5\u672c\u5730 CLI \u548c MCP \u670d\u52a1\uff0c\u914d\u
 | 本地 Studio / CLI | 使用下面的原生安装器 |
 | Node / npx | 使用下面的 latest npm 包 |
 | Agent | [MCP + Skill](/agent/MCP) |
-| 应用集成 | Go 库见本页后文；JS/React SDK 尚未提供 |
+| 应用集成 | Go 库见下文，另有 [Node.js、React 和 Vue SDK 预览版](https://github.com/NexusFox88/iso-topology/tree/main/integrations/sdk) |
 
 ### macOS / Linux
 

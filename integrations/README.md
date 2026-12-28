@@ -4,7 +4,7 @@ Take the [office network](../docs/assets/office-network/office-network.isotopo.j
 
 [Replay the move from A08 to B08](agent/#one-project-from-the-ticket-to-the-handoff). Open three notes and a VS Code editor on one project, catch a wrong jack, then rebuild both views from the accepted Git commit. You can undo the move offline.
 
-These integrations are previews built from this checkout. Use an artifact for your platform from the same build, or build locally. The SDK tarball is `@nexusfox88/iso-topology-sdk@0.1.0-alpha.4`. Pair it with a CLI or browser worker that supports bridge protocol 1. Do not assume a general CLI release includes these preview commands.
+[Download the editor, SDK, Obsidian, NetBox and MkDocs previews](https://github.com/NexusFox88/iso-topology-diagrams-example/releases/tag/handoff-preview.1). Verify the files against SHA256SUMS. The Node SDK uses bridge protocol 1. Use the 0.30.0 CLI for rack inventories, named views and resource checks.
 
 | I want to… | Start here | Where edits go |
 | --- | --- | --- |

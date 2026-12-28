@@ -6744,7 +6744,7 @@ No Go toolchain or model API key is required. Choose the entry point for your wo
 | Local Studio / CLI | Use the native installer below |
 | Node / npx | Use the latest npm package below |
 | Agent | [MCP + Skill](/agent/MCP) |
-| Application integration | Go library below; a JS/React SDK is not yet provided |
+| Application integration | Go library below and [SDK preview for Node.js, React and Vue](https://github.com/NexusFox88/iso-topology/tree/main/integrations/sdk) |
 
 ### macOS / Linux
 
@@ -7513,6 +7513,8 @@ isotopo studio proposed.isotopo.json
 The first check matches four resource IDs. The second allows only the API-to-Redis connection and the cache. It reports **24 existing positions preserved, 27 unchanged routes, zero unverified routes**. To undo the example, reopen the untouched baseline. If using a branch, keep the baseline and ticket on the base commit.
 
 In CI, run both checks on the candidate. An invalid input exits 2 from `drift`, while a mismatch exits 1. Review the skipped count too. This example uses rendered Kubernetes YAML and a small synthetic Terraform JSON file. Real plans can contain secrets. Keep them in a trusted job, outside source control and downloadable artifacts.
+
+See [the pull request that first failed on the missing Redis node, then passed after the edit](https://github.com/NexusFox88/iso-topology-diagrams-example/pull/6).
 
 [Check the resource formats](/reference/cli) · [Recover a previous layout](/guides/preserve-diagram-layout) · [Trace a request in code](/guides/architecture-diagrams-from-code)
 
@@ -16866,7 +16868,7 @@ Source: https://iso-topology.beauty/zh/getting-started/01-install
 | 本地 Studio / CLI | 使用下面的原生安装器 |
 | Node / npx | 使用下面的 latest npm 包 |
 | Agent | [MCP + Skill](/agent/MCP) |
-| 应用集成 | Go 库见本页后文；JS/React SDK 尚未提供 |
+| 应用集成 | Go 库见下文，另有 [Node.js、React 和 Vue SDK 预览版](https://github.com/NexusFox88/iso-topology/tree/main/integrations/sdk) |
 
 ### macOS / Linux
 
@@ -17052,6 +17054,8 @@ isotopo studio proposed.isotopo.json
 第一项检查匹配了 4 个资源 ID。第二项只允许加缓存和一条线。原来 **24 个节点的位置不变，27 条走线不变，没有无法核验的走线**。想撤回这次实验，重新打开保留的原工程即可。
 
 在 CI 里，从基线提交读取工单和原工程，对提案分别执行两项检查。`drift` 发现不一致时返回 1，输入无效时返回 2。也要看跳过了多少资源。示例用的是渲染过的 Kubernetes YAML 和模拟的 Terraform JSON。真实计划可能含敏感信息，请留在受信任的任务里，不要提交或作为附件上传。
+
+[查看这次实际的拉取请求](https://github.com/NexusFox88/iso-topology-diagrams-example/pull/6)，对照缺少 Redis 时的失败记录和补图后通过的检查。
 
 [核对支持的资源类型](/reference/cli) · [从仓库追一条请求](/zh/guides/architecture-diagrams-from-code)
 

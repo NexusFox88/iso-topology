@@ -57,4 +57,6 @@ isotopo studio proposed.isotopo.json
 
 在 CI 里，从基线提交读取工单和原工程，对提案分别执行两项检查。`drift` 发现不一致时返回 1，输入无效时返回 2。也要看跳过了多少资源。示例用的是渲染过的 Kubernetes YAML 和模拟的 Terraform JSON。真实计划可能含敏感信息，请留在受信任的任务里，不要提交或作为附件上传。
 
+[查看这次实际的拉取请求](https://github.com/NexusFox88/iso-topology-diagrams-example/pull/6)，对照缺少 Redis 时的失败记录和补图后通过的检查。
+
 [核对支持的资源类型](/reference/cli) · [从仓库追一条请求](/zh/guides/architecture-diagrams-from-code)

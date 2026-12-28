@@ -13,7 +13,7 @@ No Go toolchain or model API key is required. Choose the entry point for your wo
 | Local Studio / CLI | Use the native installer below |
 | Node / npx | Use the latest npm package below |
 | Agent | [MCP + Skill](/agent/MCP) |
-| Application integration | Go library below; a JS/React SDK is not yet provided |
+| Application integration | Go library below and [SDK preview for Node.js, React and Vue](https://github.com/NexusFox88/iso-topology/tree/main/integrations/sdk) |
 
 ### macOS / Linux
 

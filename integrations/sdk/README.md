@@ -8,12 +8,12 @@ In an empty folder with Node.js 20 or later, install the JavaScript client.
 
 ```sh
 npm init -y
-npm install --save-exact @nexusfox88/iso-topology-sdk@0.1.0-alpha.4
+npm install --save-exact https://github.com/NexusFox88/iso-topology-diagrams-example/releases/download/handoff-preview.1/nexusfox88-iso-topology-sdk-0.1.0-alpha.4.tgz
 ```
 
-Download the [example project](https://raw.githubusercontent.com/NexusFox88/iso-topology/52bc1ea79192dea1e7656b16fd21c616903dbc3d/docs/assets/office-network/office-network.isotopo.json) as `office-network.isotopo.json` in that folder.
+Download the [example project](https://raw.githubusercontent.com/NexusFox88/iso-topology/275505a8be08328ff2b96e05d3b1fa37ef692e1e/docs/assets/office-network/office-network.isotopo.json) as `office-network.isotopo.json` in that folder.
 
-The client needs a renderer that supports bridge protocol 1. Download the desktop kit for [Apple silicon](https://github.com/NexusFox88/iso-topology-diagrams-example/releases/download/office-c17-preview.1/office-workflow-darwin-arm64.zip), [Windows x64](https://github.com/NexusFox88/iso-topology-diagrams-example/releases/download/office-c17-preview.1/office-workflow-windows-amd64.zip) or [Linux x64](https://github.com/NexusFox88/iso-topology-diagrams-example/releases/download/office-c17-preview.1/office-workflow-linux-amd64.zip). Check the ZIP against [SHA256SUMS](https://github.com/NexusFox88/iso-topology-diagrams-example/releases/download/office-c17-preview.1/SHA256SUMS), extract it and copy `Office C17/bin/isotopo` (`isotopo.exe` on Windows) into the same folder. The Mac preview is not notarized. You can also [build the renderer from source](#build-the-renderer-from-source).
+Download the [0.30.0 CLI](https://github.com/NexusFox88/iso-topology/releases/tag/v0.30.0) for your platform. Check the archive against its release checksums, extract it and copy the native isotopo binary (isotopo.exe on Windows) into the same folder. You can also [build it locally](#build-the-renderer-from-source).
 
 Save this as `preview.mjs` and run `node preview.mjs`. The example stops if an output file already exists.
 
@@ -24,7 +24,7 @@ import { resolve } from 'node:path'
 
 const engine = await createNativeEngine({
   binary: resolve(process.platform === 'win32' ? 'isotopo.exe' : 'isotopo'),
-  version: '0.29.1+bridge.1',
+  version: '0.30.0',
 })
 try {
   const doc = engine.open(await readFile('office-network.isotopo.json', 'utf8'))
@@ -41,15 +41,15 @@ Use `engine.open(yaml,{format:'yaml',origin:'block'})` for a Markdown block. Pas
 
 ## Build the renderer from source
 
-From the [preview checkout](https://github.com/NexusFox88/iso-topology/tree/52bc1ea79192dea1e7656b16fd21c616903dbc3d) with Go 1.26.2 or later, run the following command and copy the resulting binary into your example folder. On Windows, use `-o isotopo.exe`.
+From the [preview checkout](https://github.com/NexusFox88/iso-topology/tree/275505a8be08328ff2b96e05d3b1fa37ef692e1e) with Go 1.26.2 or later, run the following command and copy the resulting binary into your example folder. On Windows, use `-o isotopo.exe`.
 
 ```sh
-go build -ldflags="-X main.buildVersion=0.29.1+bridge.1" -o isotopo ./cmd/isotopo
+go build -ldflags="-X main.buildVersion=0.30.0" -o isotopo ./cmd/isotopo
 ```
 
 ## Web
 
-For a browser-only demo, download the [example archive](https://github.com/NexusFox88/iso-topology-diagrams-example/releases/download/office-c17-preview.1/SDK-preview.zip) and verify [its checksum](https://github.com/NexusFox88/iso-topology-diagrams-example/releases/download/office-c17-preview.1/SHA256SUMS). Extract it, serve its `public` directory over HTTP and open the page. No native CLI is required. The archive also contains an earlier SDK tarball for offline use. Keep the npm version installed above.
+For a browser-only demo, download the [example archive](https://github.com/NexusFox88/iso-topology-diagrams-example/releases/download/handoff-preview.1/SDK-preview.zip) and verify [its checksum](https://github.com/NexusFox88/iso-topology-diagrams-example/releases/download/handoff-preview.1/SHA256SUMS). Extract it, serve its `public` directory over HTTP and open the page. No native CLI is required. The archive also contains the same SDK tarball for offline use.
 
 To use the worker in your own page, copy `public/renderer` to `sdk/` beside the HTML along with `public/office-network.isotopo.json` and `public/office-network.svg`. Serve all three from the same origin. A browser can show the static image without JavaScript.
 
@@ -98,7 +98,7 @@ their own pending requests. Call `engine.dispose()` when the host closes.
 A host that embeds only the lite renderer can keep showing supported diagrams
 after a layout returns `unsupported`. Open that particular project in the CLI.
 
-A request to `isotopo bridge` uses the bundled [protocol schema](https://github.com/NexusFox88/iso-topology/blob/52bc1ea79192dea1e7656b16fd21c616903dbc3d/integrations/sdk/protocol.schema.json). Check the process exit code and the response. A failed edit never returns a candidate. Use `expectedSource` to reject a stale draft and compare against the current host document again when saving.
+A request to `isotopo bridge` uses the bundled [protocol schema](https://github.com/NexusFox88/iso-topology/blob/275505a8be08328ff2b96e05d3b1fa37ef692e1e/integrations/sdk/protocol.schema.json). Check the process exit code and the response. A failed edit never returns a candidate. Use `expectedSource` to reject a stale draft and compare against the current host document again when saving.
 
 ## Markdown and UI components
 
@@ -166,13 +166,13 @@ export default {
 
 Paths resolve from each MDX file, including translations and older versions. Give the block a caption after the language name or set `alt` in the reference. The rendered SVG is embedded as a data URL. Allow `data:` in your site's `img-src` policy. A static page downloads no WebAssembly.
 
-For a switchable view, set `component: 'NetworkFigure'` and register the component in `src/theme/MDXComponents.js`. It receives `src`, `alternate`, `view` and `alt`. The [bilingual example](https://github.com/NexusFox88/iso-topology/tree/52bc1ea79192dea1e7656b16fd21c616903dbc3d/integrations/examples/docusaurus/) shows the initial image before hydration and adds view switching and enlargement afterwards. This opt-in includes both SVGs in the MDX bundle.
+For a switchable view, set `component: 'NetworkFigure'` and register the component in `src/theme/MDXComponents.js`. It receives `src`, `alternate`, `view` and `alt`. The [bilingual example](https://github.com/NexusFox88/iso-topology/tree/275505a8be08328ff2b96e05d3b1fa37ef692e1e/integrations/examples/docusaurus/) shows the initial image before hydration and adds view switching and enlargement afterwards. This opt-in includes both SVGs in the MDX bundle.
 
-For Python documentation sites, use the [MkDocs plugin](https://github.com/NexusFox88/iso-topology/tree/52bc1ea79192dea1e7656b16fd21c616903dbc3d/integrations/mkdocs/). To put both images directly in a GitHub README, run `python3 integrations/examples/github/create.py /path/to/new-directory` from the repository root with `isotopo` on PATH.
+For Python documentation sites, use the [MkDocs plugin](https://github.com/NexusFox88/iso-topology/tree/275505a8be08328ff2b96e05d3b1fa37ef692e1e/integrations/mkdocs/). To put both images directly in a GitHub README, run `python3 integrations/examples/github/create.py /path/to/new-directory` from the repository root with `isotopo` on PATH.
 
 ## Check a change before saving it
 
-Open [the Next.js review example](https://github.com/NexusFox88/iso-topology/blob/52bc1ea79192dea1e7656b16fd21c616903dbc3d/integrations/examples/next/app/review/page.jsx) or [the VitePress review example](https://github.com/NexusFox88/iso-topology/blob/52bc1ea79192dea1e7656b16fd21c616903dbc3d/integrations/examples/vitepress/review.md) after building the sites. Choose **Compare** to see which switch now feeds Build 02. Pan or zoom either drawing to inspect the same area in both. Step through the list to separate a cable change from a rename or a saved position. The SVG downloads work offline. The animated version shows the proposed view when the reader prefers reduced motion.
+Open [the Next.js review example](https://github.com/NexusFox88/iso-topology/blob/275505a8be08328ff2b96e05d3b1fa37ef692e1e/integrations/examples/next/app/review/page.jsx) or [the VitePress review example](https://github.com/NexusFox88/iso-topology/blob/275505a8be08328ff2b96e05d3b1fa37ef692e1e/integrations/examples/vitepress/review.md) after building the sites. Choose **Compare** to see which switch now feeds Build 02. Pan or zoom either drawing to inspect the same area in both. Step through the list to separate a cable change from a rename or a saved position. The SVG downloads work offline. The animated version shows the proposed view when the reader prefers reduced motion.
 
 To test a conflict, choose **Edit**, rename Build 02, and apply the draft. Check **Simulate a save conflict** and save. The label stays in the draft. Clear the checkbox and save again. **Before** opens the read-only baseline. Reloading the example clears the in-memory revision.
 

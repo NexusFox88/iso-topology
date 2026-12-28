@@ -57,4 +57,6 @@ The first check matches four resource IDs. The second allows only the API-to-Red
 
 In CI, run both checks on the candidate. An invalid input exits 2 from `drift`, while a mismatch exits 1. Review the skipped count too. This example uses rendered Kubernetes YAML and a small synthetic Terraform JSON file. Real plans can contain secrets. Keep them in a trusted job, outside source control and downloadable artifacts.
 
+See [the pull request that first failed on the missing Redis node, then passed after the edit](https://github.com/NexusFox88/iso-topology-diagrams-example/pull/6).
+
 [Check the resource formats](/reference/cli) · [Recover a previous layout](/guides/preserve-diagram-layout) · [Trace a request in code](/guides/architecture-diagrams-from-code)
