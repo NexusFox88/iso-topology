@@ -61,5 +61,6 @@ before/after explanation in the change description.
 
 Keep commits focused. Explain the user-visible behavior, the relevant design
 choice, the checks you ran, and any checks that could not run. The existing
-GitHub release workflow owns binary releases; a source push is not a versioned
-release.
+GitHub release workflow owns binary releases. See the [release guide](distribution/RELEASING.md)
+for versioning, publishing the CLI and integrations, checking public installs
+and recovering from a partial release.

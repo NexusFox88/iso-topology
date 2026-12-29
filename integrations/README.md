@@ -91,3 +91,5 @@ Start in a separate working folder. Save the project and its linked assets befor
 The C17 exercise uses a version 1 project and can be rendered again with v0.29.1. Keep the original renderer for older work or custom assets. The preview bridge accepts up to 40 nodes and 2 MiB of source. If a host cannot read a newer version, leave the file closed and upgrade the host before editing.
 
 On macOS arm64, Cursor 3.30.14 opened **Preview with Source** from the local VSIX. Node lookup, both projections, Git review and SVG and PNG exports worked. Devin 3.18.13 (formerly Windsurf) installed the VSIX, but sign-in blocked the editor check. For the full editing workflow, use [VS Code](vscode/README.md) or open a copy with `isotopo studio office.isotopo.json`. Web editors and mobile vaults have not been verified. The generic MCP exercise runs locally. Codex has been tried with the ticket. Other clients may require different permissions and setup.
+
+Maintainers can find the [packaging and publication checks](../distribution/RELEASING.md#publish-an-integration) for each channel in the release guide.
