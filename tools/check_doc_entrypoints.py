@@ -120,6 +120,12 @@ for readme in (root/'README.md', root/'README.zh-CN.md'):
             failures.append(f'{readme.name} needs exactly one {example} exercise link')
         allowed.setdefault(readme, []).append(url)
 
+    for slug in ('aws', 'azure', 'gcp', 'network'):
+        url = f'https://nexusfox88.github.io/iso-topology/{slug}/'
+        if text.count(f']({url})') != 1:
+            failures.append(f'{readme.name} needs exactly one {slug} editor link')
+        allowed.setdefault(readme, []).append(url)
+
 for path in sorted(docs.union(entries)):
     if not path.is_file() or path.suffix not in {'.md', '.mdx', '.txt', '.json', '.html', '.js', '.css', '.vtt', '.xml', '.py', '.ps1', '.sh', '.cjs'}:
         continue

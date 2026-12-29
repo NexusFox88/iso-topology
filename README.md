@@ -44,6 +44,10 @@ Select **ClickPipes** in a ClickHouse diagram. VS Code jumps to its YAML. Switch
 
 ## Try an edit in your browser
 
+Drag a service, change a connection and compare both views of the same project.
+
+[AWS](https://nexusfox88.github.io/iso-topology/aws/) · [Azure](https://nexusfox88.github.io/iso-topology/azure/) · [Google Cloud](https://nexusfox88.github.io/iso-topology/gcp/) · [Office network](https://nexusfox88.github.io/iso-topology/network/)
+
 [Trace a write across AWS Availability Zones](https://iso-topology.beauty/guides/agent-isometric-cloud-architecture). Follow API B to the writer in the [plan](docs/assets/solutions/aws-dual-az-plan.svg), then find the boundary it crosses in the [isometric view](docs/assets/plates/aws-dual-az.svg). [Open the shared project](docs/assets/plates/aws-dual-az.isotopo.json).
 
 **[Move reporting reads to a replica](https://nexusfox88.github.io/iso-topology/?example=replica)** · [Starting project](docs/assets/read-routing/primary.isotopo.json)
@@ -59,6 +63,8 @@ Change **API / ECS** to **Orders**, click **Apply label** and download the proje
 <a id="let-your-agent-install-and-draw"></a>
 
 ## Let your agent draw
+
+Using Claude Code? [Install the drawing Skill and local MCP server together](https://github.com/NexusFox88/iso-topology-skills#claude-code-plugin).
 
 Open your project folder in a coding agent with terminal and file access. Paste this request, or [install the drawing skill](#give-your-agent-a-diagramming-skill) for repeated use.
 
@@ -114,6 +120,8 @@ Start your request with “Use draw-iso-diagram.” The skill uses an available 
 In this example, the queue fits in the gap between API and Worker. All five original positions match, and reopening the [revised project](docs/assets/articles/queue-edit/after.isotopo.json) reproduces the SVG byte for byte. The [render report](docs/assets/articles/queue-edit/verification.json) flags one route-clearance warning.
 
 [Replay the queue edit](https://iso-topology.beauty/articles/edit-architecture-diagrams-with-ai) · [Review the source diff](docs/assets/articles/queue-edit/change.diff)
+
+Already using draw.io? [Check a queue insertion with the source build](integrations/drawio-review/).
 
 <a id="the-last-mile-in-studio"></a>
 <a id="take-the-controls-when-the-details-matter"></a>

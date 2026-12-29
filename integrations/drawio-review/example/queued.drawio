@@ -1,0 +1,10 @@
+<mxfile compressed="false"><diagram name="Orders"><mxGraphModel><root>
+  <mxCell id="0"/><mxCell id="1" parent="0"/>
+  <mxCell id="api" value="API" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;"><mxGeometry x="40" y="100" width="120" height="60" as="geometry"/></mxCell>
+  <mxCell id="worker" value="Worker" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;"><mxGeometry x="480" y="100" width="120" height="60" as="geometry"/></mxCell>
+  <mxCell id="db" value="Postgres" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;"><mxGeometry x="700" y="100" width="120" height="60" as="geometry"/></mxCell>
+  <mxCell id="queue" value="Queue" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;"><mxGeometry x="260" y="100" width="120" height="60" as="geometry"/></mxCell>
+  <mxCell id="worker_db" edge="1" parent="1" source="worker" target="db"><mxGeometry relative="1" as="geometry"/></mxCell>
+  <mxCell id="api_queue" edge="1" parent="1" source="api" target="queue"><mxGeometry relative="1" as="geometry"/></mxCell>
+  <mxCell id="queue_worker" edge="1" parent="1" source="queue" target="worker"><mxGeometry relative="1" as="geometry"/></mxCell>
+</root></mxGraphModel></diagram></mxfile>

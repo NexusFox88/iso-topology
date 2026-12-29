@@ -10,6 +10,20 @@ import (
 )
 
 func main() {
+	if len(os.Args) == 2 && os.Args[1] == "--paired-preview" {
+		var raw json.RawMessage
+		if err := json.NewDecoder(os.Stdin).Decode(&raw); err != nil {
+			log.Fatal(err)
+		}
+		result := process(string(raw))
+		if result.Error != "" || result.Plan == "" || result.SVG == "" {
+			log.Fatalf("paired preview: %s", result.Error)
+		}
+		if err := json.NewEncoder(os.Stdout).Encode(map[string]string{"plan": result.Plan, "iso": result.SVG}); err != nil {
+			log.Fatal(err)
+		}
+		return
+	}
 	if len(os.Args) != 2 || os.Args[1] != "--previews" {
 		fmt.Println("Build the browser playground with scripts/build-playground.sh.")
 		return

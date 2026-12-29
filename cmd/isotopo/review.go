@@ -6,18 +6,28 @@ import (
 	"fmt"
 	"io"
 	"os"
+	"path/filepath"
 	"strings"
 
+	"github.com/NexusFox88/iso-topology/cmd/internal/drawreview"
 	"github.com/NexusFox88/iso-topology/cmd/internal/review"
 )
 
-const reviewUsage = "isotopo review <before.isotopo.json> <after.isotopo.json> [--json]"
+const reviewUsage = "isotopo review <before.isotopo.json> <after.isotopo.json> [--json]\n  isotopo review <before.drawio> <after.drawio> [--insert FROM NEW TO] [--json]"
 
 func reviewCommand(args []string, out io.Writer) error {
 	var files []string
 	var jsonOutput bool
-	for _, arg := range args {
+	var insert []string
+	for i := 0; i < len(args); i++ {
+		arg := args[i]
 		switch arg {
+		case "--insert":
+			if insert != nil || i+3 >= len(args) {
+				return fmt.Errorf("usage: %s", reviewUsage)
+			}
+			insert = args[i+1 : i+4]
+			i += 3
 		case "--json":
 			jsonOutput = true
 		case "--help", "-h":
@@ -32,6 +42,13 @@ func reviewCommand(args []string, out io.Writer) error {
 	}
 	if len(files) != 2 {
 		return fmt.Errorf("usage: %s", reviewUsage)
+	}
+	isDraw := func(s string) bool { return strings.EqualFold(filepath.Ext(s), ".drawio") }
+	if isDraw(files[0]) || isDraw(files[1]) || insert != nil {
+		if !isDraw(files[0]) || !isDraw(files[1]) {
+			return fmt.Errorf("draw.io review requires two .drawio files")
+		}
+		return reviewDrawIO(files, insert, jsonOutput, out)
 	}
 	before, err := os.ReadFile(files[0])
 	if err != nil {
@@ -104,4 +121,36 @@ func reviewText(r review.Report) string {
 		fmt.Fprintf(&s, "  %s %s %s: %s\n", d.Severity, d.Kind, d.Location, d.Message)
 	}
 	return s.String()
+}
+
+func reviewDrawIO(files, insert []string, asJSON bool, out io.Writer) error {
+	read := func(p string) ([]byte, error) {
+		f, err := os.Open(p)
+		if err != nil {
+			return nil, err
+		}
+		defer f.Close()
+		return io.ReadAll(io.LimitReader(f, drawreview.MaxBytes+1))
+	}
+	a, err := read(files[0])
+	if err != nil {
+		return err
+	}
+	b, err := read(files[1])
+	if err != nil {
+		return err
+	}
+	report := drawreview.Compare(a, b, insert)
+	if asJSON {
+		err = json.NewEncoder(out).Encode(report)
+	} else {
+		_, err = io.WriteString(out, report.String())
+	}
+	if err != nil {
+		return err
+	}
+	if report.Status == "violation" || report.Status == "unverified" {
+		return fmt.Errorf("draw.io review: %s", report.Status)
+	}
+	return nil
 }

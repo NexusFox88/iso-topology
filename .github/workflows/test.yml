@@ -31,6 +31,10 @@ jobs:
           go-version: '1.25'
       - name: Build
         run: go build ./...
+      - name: Verify MCP version injection
+        run: |
+          go build -ldflags="-X main.buildVersion=1.2.3" -o "$RUNNER_TEMP/version-test" ./cmd/isotopo-mcp
+          echo '{"jsonrpc":"2.0","method":"initialize","id":1,"params":{}}' | "$RUNNER_TEMP/version-test" | jq -e '.result.serverInfo.version == "1.2.3"'
       - name: Vet
         run: go vet ./...
       - name: Dependency manifests

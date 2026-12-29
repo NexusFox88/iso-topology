@@ -1,0 +1,399 @@
+* {
+  box-sizing: border-box;
+}
+:root {
+  font:
+    14px/1.45 -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    sans-serif;
+  color: #1c242c;
+  background: #fff;
+  --rule: #dfe3e6;
+  --dim: #596572;
+  --ink: #18232d;
+  --accent: #116ac8;
+  --paper: #f8f8f7;
+}
+body {
+  margin: 0;
+}
+body[data-template='gcp'] {
+  --paper: #fff;
+}
+body[data-template='azure'] {
+  --paper: #081528;
+}
+[hidden] {
+  display: none !important;
+}
+header,
+.right,
+.bar,
+footer,
+.modes,
+.brand {
+  display: flex;
+  align-items: center;
+}
+header {
+  height: 62px;
+  gap: 22px;
+  border-bottom: 1px solid var(--rule);
+  padding: 0 23px;
+}
+.brand {
+  font-size: 18px;
+  letter-spacing: -0.8px;
+  font-weight: 730;
+  gap: 9px;
+  color: var(--ink);
+}
+a {
+  color: var(--dim);
+  text-decoration: none;
+  font-size: 13px;
+}
+a:hover,
+summary:hover {
+  color: var(--accent);
+}
+header details {
+  position: relative;
+  border-left: 1px solid var(--rule);
+  padding-left: 18px;
+}
+summary {
+  list-style: none;
+  font-weight: 550;
+  cursor: pointer;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+summary span {
+  font-weight: 400;
+  color: var(--dim);
+  margin: 0 4px;
+}
+nav {
+  position: absolute;
+  top: 32px;
+  background: white;
+  box-shadow: 0 6px 22px #14233315;
+  border: 1px solid var(--rule);
+  padding: 5px;
+  z-index: 5;
+  width: 180px;
+  left: 8px;
+}
+nav a {
+  display: block;
+  padding: 9px;
+}
+nav a:hover {
+  background: #f3f6f8;
+}
+.right {
+  margin-left: auto;
+  gap: 5px;
+}
+button,
+input,
+select {
+  font: inherit;
+  font-size: 13px;
+  color: inherit;
+  background: white;
+  border-radius: 3px;
+  padding: 0 11px;
+  border: 1px solid transparent;
+  min-height: 34px;
+}
+button,
+select {
+  cursor: pointer;
+}
+button {
+  font-weight: 540;
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+button:not(:disabled):hover {
+  background: #e9eff3;
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.primary,
+.modes [aria-pressed='true'] {
+  background: var(--ink);
+  color: white;
+}
+.primary:not(:disabled):hover,
+.modes [aria-pressed='true']:hover {
+  background: #364754;
+}
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 306px;
+  min-height: calc(100dvh - 62px);
+}
+section {
+  min-width: 0;
+  height: calc(100dvh - 62px);
+  position: sticky;
+  top: 0;
+  display: grid;
+  grid-template-rows: 54px 1fr 48px;
+}
+.bar,
+footer {
+  padding: 0 16px;
+}
+.modes {
+  gap: 2px;
+}
+#undo,
+#redo {
+  font-size: 21px;
+  padding: 0 7px;
+}
+#board {
+  display: flex;
+  min-height: 0;
+  border-block: 1px solid var(--rule);
+  background: var(--paper);
+  overflow: hidden;
+}
+.pane {
+  position: relative;
+  min-width: 0;
+  flex: 1;
+  min-height: 0;
+}
+.pane + .pane {
+  border-left: 1px solid var(--rule);
+}
+.pane img,
+.pane svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+}
+.pane svg {
+  overflow: visible;
+}
+polygon {
+  fill: transparent;
+  stroke: none;
+  cursor: grab;
+  touch-action: none;
+  vector-effect: non-scaling-stroke;
+}
+g.chosen polygon:first-child,
+g:hover polygon:first-child {
+  stroke: #1a83dd;
+  stroke-width: 1.5;
+  fill: #4ba7ff0a;
+}
+g.moving polygon {
+  cursor: grabbing;
+  fill: #429bee42;
+}
+#board.busy {
+  pointer-events: none;
+}
+#state {
+  font-size: 12px;
+  color: var(--dim);
+  overflow-wrap: anywhere;
+}
+#state.error {
+  color: #a43011;
+}
+footer button {
+  border-color: var(--rule);
+  white-space: nowrap;
+}
+aside {
+  border-left: 1px solid var(--rule);
+  padding: 24px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+h1 {
+  font-size: 20px;
+  line-height: 1.24;
+  letter-spacing: -0.6px;
+  margin: 0;
+}
+h1 span {
+  font-weight: 490;
+}
+p {
+  color: var(--dim);
+  font-size: 13px;
+  line-height: 1.55;
+  margin: 0;
+}
+fieldset {
+  padding: 0;
+  border: 0;
+  min-width: 0;
+  margin: 7px 0 0;
+}
+label {
+  display: block;
+  color: var(--dim);
+  font-weight: 520;
+  font-size: 12px;
+  margin-bottom: 12px;
+}
+input,
+select {
+  display: block;
+  width: 100%;
+  margin-top: 5px;
+  border-color: #cbd2d8;
+  color: var(--ink);
+  font-weight: 400;
+  padding: 0 8px;
+}
+form button {
+  background: #eef2f5;
+  border-color: #e2e7eb;
+  width: 100%;
+}
+fieldset p {
+  margin: 11px 0;
+  font-size: 12px;
+}
+hr,
+aside details {
+  border: 0;
+  border-top: 1px solid var(--rule);
+  margin: 18px 0;
+}
+aside details {
+  padding-top: 15px;
+  margin: 6px 0 0;
+  font-size: 13px;
+}
+aside summary:before {
+  content: '+ ';
+  color: #677785;
+}
+aside details[open] summary:before {
+  content: '− ';
+}
+aside details p,
+code {
+  display: block;
+  margin: 8px 0;
+}
+code {
+  overflow-wrap: anywhere;
+  font-size: 12px;
+}
+@media (max-width: 1050px) {
+  #board {
+    flex-direction: column;
+  }
+  .pane + .pane {
+    border: 0;
+    border-top: 1px solid var(--rule);
+  }
+}
+@media (max-width: 820px) {
+  header {
+    height: 54px;
+    gap: 10px;
+    padding: 0 12px;
+  }
+  .brand {
+    font-size: 16px;
+    gap: 5px;
+  }
+  .brand svg {
+    width: 22px;
+  }
+  header details {
+    padding-left: 10px;
+    font-size: 12px;
+  }
+  header summary span {
+    display: none;
+  }
+  main {
+    display: block;
+  }
+  section {
+    position: static;
+    height: auto;
+    grid-template-rows: 50px auto 48px;
+  }
+  .bar,
+  footer {
+    padding: 0 9px;
+  }
+  button {
+    padding: 0 7px;
+    font-size: 12px;
+  }
+  .right {
+    gap: 2px;
+  }
+  .pane {
+    min-height: clamp(245px, 63vw, 440px);
+  }
+  aside {
+    padding: 22px 18px;
+    border: 0;
+    border-top: 1px solid var(--rule);
+  }
+  input,
+  select {
+    font-size: 16px;
+    min-height: 40px;
+  }
+  #undo,
+  #redo {
+    padding: 0 4px;
+  }
+  #state {
+    font-size: 11px;
+  }
+}
+@media (max-width: 470px) {
+  header {
+    gap: 6px;
+  }
+  .brand {
+    font-size: 0;
+    gap: 0;
+  }
+  header details {
+    padding-left: 7px;
+  }
+  .modes {
+    gap: 0;
+  }
+  .bar button {
+    padding: 0 5px;
+  }
+  #undo,
+  #redo {
+    font-size: 18px;
+  }
+  footer .right {
+    gap: 4px;
+  }
+}

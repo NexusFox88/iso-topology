@@ -25,3 +25,4 @@ fingerprint=$(cat dist/playground/{lite,engine}.wasm.gz | shasum -a 256 | cut -c
 sed "s/const build = 'development'/const build = '$fingerprint'/" playground/worker.js > dist/playground/worker.js
 printf '{"commit":"%s"}\n' "$(git rev-parse HEAD)" > dist/playground/version.json
 printf 'Playground built: dist/playground\n'
+python3 tools/cloud-editor/build.py

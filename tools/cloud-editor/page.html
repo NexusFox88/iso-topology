@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; img-src 'self' blob: data:; style-src 'self'; object-src 'none'; base-uri 'none'">
+<title>$name $label editor — $title · iso-topology</title>
+<meta name="description" content="$task Edit one project in plan and isometric views, then export SVG or PNG. Runs in your browser.">
+<link rel="canonical" href="$canonical"><meta property="og:url" content="$canonical">
+<meta property="og:title" content="$name · $title | iso-topology">
+<meta property="og:image" content="${canonical}start.png">
+<link rel="stylesheet" href="../editor.css"><script type="module" src="../editor.js"></script>
+</head>
+<body data-template="$slug" data-node="$selected">
+<header>
+<a class="brand" href="../"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path fill="#17897b" d="M1 7 13 0l12 7v12l-12 7-12-7z"/><path fill="#4cdebb" d="M1 7 13 0l12 7-12 7z"/><path fill="#08565a" d="M13 14 25 7v12l-12 7z"/></svg>iso-topology</a>
+<details><summary>$name <span> / $title</span> ⌄</summary><nav>$links<a href="../">All exercises</a></nav></details>
+<div class="right"><button id="open">Open</button><input type="file" id="file" accept=".json" hidden>
+<button id="save" class="primary" disabled>Save project ↓</button></div>
+</header>
+<main>
+<section>
+<div class="bar">
+<div class="modes" role="group" aria-label="Drawing view"><button data-view="iso" aria-pressed="true">Isometric</button><button data-view="top" aria-pressed="false">Plan</button><button data-view="both" aria-pressed="false">Compare</button></div>
+<div class="right"><button id="undo" title="Undo" aria-label="Undo" disabled>↶</button><button id="redo" title="Redo" aria-label="Redo" disabled>↷</button><button id="reset" disabled>Reset</button></div>
+</div>
+<div id="board">
+<div class="pane" id="iso"><img src="iso.svg" draggable="false" alt="$name isometric $label — $title"><svg aria-label="Isometric edit surface"></svg></div>
+<div class="pane" id="top" hidden><img src="plan.svg" draggable="false" alt="$name plan view"><svg aria-label="Plan edit surface"></svg></div>
+</div>
+<footer><span id="state" role="status">Starting local editor…</span><div class="right"><button id="svg" disabled>SVG ↓</button><button id="png" disabled>PNG ↓</button></div></footer>
+</section>
+<aside>
+<h1>$name <span>$label</span></h1><p id="task">$task</p>
+<noscript><p>Enable JavaScript to edit. Open the original drawings here.</p>
+<a href="plan.svg">Plan view</a> · <a href="iso.svg">Isometric view</a></noscript>
+<fieldset id="controls" disabled>
+<label>Component<select id="node"></select></label>
+<form id="rename"><label>Display name<input id="label" required maxlength="72" autocomplete="off"></label><button>Rename</button></form>
+<p>Drag a component in either view. Double-click to rename it.</p>
+<hr>
+<label>Connection<select id="edge"></select></label>
+<form id="rewire"><label>From<select id="from"></select></label><label>To<select id="to"></select></label><button>Reconnect</button></form>
+</fieldset>
+<details><summary>Continue in Studio</summary><p>Save your project in a folder, then run this command there with the CLI installed.</p><code>isotopo studio $slug.isotopo.json</code><a href="https://iso-topology.beauty/getting-started/01-install">Install the CLI ↗</a></details>
+<a href="start.isotopo.json" download="$slug.isotopo.json">Original project ↓</a>
+<a href="https://github.com/NexusFox88/iso-topology">Source on GitHub ↗</a>
+</aside>
+</main>
+</body></html>

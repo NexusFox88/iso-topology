@@ -11,6 +11,27 @@ or refine nodes, labels and connections in the local Studio editor.
 
 [Follow the Codex and Studio edits](https://iso-topology.beauty/agent/skill-session).
 
+## Claude Code plugin
+
+Run these in Claude Code to install the drawing Skill and local MCP server together.
+Use Node 20+ and system `tar`. The first launch downloads the pinned npm package and platform binaries.
+If you already configured `isotopo` in `/mcp`, use the Skill alone below to avoid duplicate tools.
+
+```text
+/plugin marketplace add NexusFox88/iso-topology-skills
+/plugin install iso-topology@iso-topology
+```
+
+Restart Claude Code and check `/mcp`. Try this in a folder you can write to.
+
+```text
+Draw an AWS load balancer, two API instances and a primary database.
+Save an editable project and show the plan and isometric views.
+```
+
+After a manual edit, [resume from the saved project](https://iso-topology.beauty/guides/claude-code-architecture-diagram#continue-from-a-saved-cloud-diagram).
+Use `/plugin uninstall iso-topology@iso-topology` to remove the plugin.
+
 ## Install the Skill
 
 In your project folder:

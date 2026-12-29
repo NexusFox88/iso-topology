@@ -43,6 +43,13 @@ def main():
         manifest = json.loads((exported / 'provenance.json').read_text())
         for relative, digest in manifest['files_sha256'].items():
             assert hashlib.sha256((exported / relative).read_bytes()).hexdigest() == digest
+        market = json.loads((exported / '.claude-plugin/marketplace.json').read_text())
+        plugin = json.loads((exported / '.claude-plugin/plugin.json').read_text())
+        assert market['plugins'][0]['source'] == './'
+        assert market['name'] == market['plugins'][0]['name'] == plugin['name'] == 'iso-topology'
+        server = json.loads((exported / '.mcp.json').read_text())['isotopo']
+        assert server['command'] == 'npx' and server['args'][-1] == 'isotopo-mcp'
+        assert any(a.startswith('--package=@nexusfox88/iso-topology@') and a[-1].isdigit() for a in server['args'])
         assert len(manifest['files_sha256']) == len(inventory(SOURCE))
     print('Skill links, copy installation and lightweight export match the canonical source.')
 

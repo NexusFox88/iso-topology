@@ -1,0 +1,11 @@
+{
+  "name": "iso-topology",
+  "description": "Create an editable cloud diagram, refine it in Studio, and verify the next change.",
+  "version": "0.1.0",
+  "author": {
+    "name": "NexusFox88"
+  },
+  "license": "Apache-2.0",
+  "homepage": "https://iso-topology.beauty/",
+  "repository": "https://github.com/NexusFox88/iso-topology"
+}

@@ -5,8 +5,10 @@ import (
 	"encoding/json"
 	"fmt"
 	"regexp"
+	"strings"
 
 	iso "github.com/NexusFox88/iso-topology"
+	"github.com/NexusFox88/iso-topology/internal/engine"
 	"github.com/NexusFox88/iso-topology/internal/scene"
 )
 
@@ -21,7 +23,32 @@ var externalAsset = regexp.MustCompile(`(?i)(https?://|file:|javascript:|data:)`
 // supplied SVG, arbitrary data URL or remote resource is enabled.
 var inlineAWSIcon = regexp.MustCompile(`"data:image/svg[+]xml;base64,[A-Za-z0-9+/=]+"`)
 
+// Only skip the exact reviewed inline catalog line of each shipped project.
+// Every other line (including other data URLs) is still checked normally.
+func withoutCatalogs(src string) string {
+	if !strings.Contains(src, "  serviceAssets: {") {
+		return src
+	}
+	var b strings.Builder
+	for _, line := range strings.Split(src, "\n") {
+		if strings.HasPrefix(line, "  serviceAssets: {") {
+			switch fmt.Sprintf("%x", sha256.Sum256([]byte(line))) {
+			case "bcaedbbea0646e0ba4477f995b8ad4af2bdc320a99339fafee67ac90684ab1ef": // aws-dual-az
+				continue
+			case "97f4396e3ed0939568fae9f63a835b8e2a596b40d3767992820a69ca95e3215d": // azure-hub
+				continue
+			case "c65a26caf11a9d7ea9e21c789024cb4e065a6deb641ce21bb9f0a54fd046facb": // gcp-regions
+				continue
+			}
+		}
+		b.WriteString(line)
+		b.WriteByte('\n')
+	}
+	return b.String()
+}
+
 func hasUntrustedAssets(src string) bool {
+	src = withoutCatalogs(src)
 	if !externalAsset.MatchString(src) {
 		return false
 	}
@@ -42,6 +69,7 @@ func hasUntrustedAssets(src string) bool {
 }
 
 type request struct {
+	Paired   bool             `json:"paired,omitempty"`
 	Exercise *exercise        `json:"exercise,omitempty"`
 	Purpose  string           `json:"purpose,omitempty"`
 	Source   string           `json:"source"`
@@ -61,7 +89,15 @@ type node struct {
 	ID         string             `json:"id"`
 	Label      string             `json:"label"`
 }
+type edge struct {
+	From string `json:"from"`
+	To   string `json:"to"`
+}
 type response struct {
+	Plan  string          `json:"plan,omitempty"`
+	Model []iso.PartModel `json:"model,omitempty"`
+	Edges []edge          `json:"edges,omitempty"`
+
 	Comparison *comparison       `json:"comparison,omitempty"`
 	Source     string            `json:"source"`
 	SVG        string            `json:"svg,omitempty"`
@@ -131,6 +167,10 @@ func (page *browserSession) process(raw string) (result response) {
 	}
 	if req.Op != nil {
 		switch req.Op.Kind {
+		case "move":
+			if !req.Paired || req.Op.Target != "node" {
+				return response{Error: "Choose a component to move."}
+			}
 		case "set-field", "add", "delete", "add-edge", "set-appearance":
 		default:
 			result.Error = "Unsupported playground edit."
@@ -174,6 +214,20 @@ func (page *browserSession) process(raw string) (result response) {
 	if result.SVG == "" {
 		result.Error = "Add a scene with at least one node."
 		return
+	}
+	if req.Paired {
+		if req.Exercise != nil || doc.Canvas.Projection == "top" {
+			return response{Error: "Open the original isometric project."}
+		}
+		plan, _ := engine.PreviewDesignWithReport(designed, "top")
+		if plan.SVG == "" || len(designed.Scene.Model) == 0 {
+			return response{Error: "Could not build both views."}
+		}
+		result.Model = designed.Scene.Model
+		result.Plan = plan.SVG
+		for _, e := range doc.Scene().Connectors {
+			result.Edges = append(result.Edges, edge{e.From, e.To})
+		}
 	}
 	result.Source = string(src)
 	if ex := req.Exercise; ex != nil {

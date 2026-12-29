@@ -22,6 +22,12 @@ def export(output, revision):
                 'source_commit': revision, 'files_sha256': files}
     (output / 'provenance.json').write_text(json.dumps(manifest, indent=2) + '\n')
     shutil.copyfile(ROOT / 'tools/skill-distribution/README.md', output / 'README.md')
+    distribution = ROOT / 'tools/skill-distribution'
+    plugin = output / '.claude-plugin'
+    plugin.mkdir(exist_ok=True)
+    for name in ['plugin.json', 'marketplace.json']:
+        shutil.copyfile(distribution / name, plugin / name)
+    shutil.copyfile(distribution / '.mcp.json', output / '.mcp.json')
     workflow = output / '.github/workflows/sync.yml'
     workflow.parent.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(ROOT / 'tools/skill-distribution/sync.yml', workflow)

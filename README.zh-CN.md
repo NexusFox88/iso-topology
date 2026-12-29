@@ -42,6 +42,10 @@
 
 ## 在浏览器里改一处
 
+在同一份工程中拖动服务、换线，对照平面图和等距图。
+
+[AWS](https://nexusfox88.github.io/iso-topology/aws/) · [Azure](https://nexusfox88.github.io/iso-topology/azure/) · [Google Cloud](https://nexusfox88.github.io/iso-topology/gcp/) · [办公室网络](https://nexusfox88.github.io/iso-topology/network/)
+
 [追踪一次跨区写入](https://iso-topology.beauty/zh/guides/agent-isometric-cloud-architecture)。打开 [AWS 双区工程](docs/assets/plates/aws-dual-az.isotopo.json)，沿平面图找到 API B 的写入端点，再切到[等距图](docs/assets/plates/aws-dual-az.svg)看它跨过了哪个可用区边界。
 
 **[把报表查询切到只读副本](https://nexusfox88.github.io/iso-topology/?example=replica)** · [初始项目](docs/assets/read-routing/primary.isotopo.json)
@@ -57,6 +61,8 @@
 <a id="让-agent-安装并出图"></a>
 
 ## 让 Agent 画第一张图
+
+用 Claude Code？[一起安装绘图 Skill 和本地 MCP 服务](https://github.com/NexusFox88/iso-topology-skills#claude-code-plugin)。
 
 在项目目录中打开能运行命令、读写文件的编程 Agent，把这段话发给它。如果经常画图，也可以[安装绘图 Skill](#给-agent-安装绘图-skill)。
 
@@ -113,6 +119,8 @@ npx --yes skills@latest add NexusFox88/iso-topology-skills --skill draw-iso-diag
 这个例子在 API 和 Worker 之间留出了放队列的空位。对比两份项目，原有五个节点的坐标都没变。重新打开[修改后的项目](docs/assets/articles/queue-edit/after.isotopo.json)，再次导出的 SVG 与上次逐字节一致。[检查报告](docs/assets/articles/queue-edit/verification.json)里还留有一条连线间距警告。
 
 [复现这次队列修改](https://iso-topology.beauty/zh/articles/edit-architecture-diagrams-with-ai) · [查看图源差异](docs/assets/articles/queue-edit/change.diff)
+
+已有 draw.io 文件？[用源码版 CLI 检查插入队列时是否移动了其他节点](integrations/drawio-review/)。
 
 <a id="在-studio-完成最后的调整"></a>
 <a id="需要精调时亲手接管画布"></a>

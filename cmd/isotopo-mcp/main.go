@@ -23,6 +23,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"runtime/debug"
 	"strings"
 	"sync"
 	"time"
@@ -31,7 +32,17 @@ import (
 	"github.com/NexusFox88/iso-topology/internal/provider"
 )
 
-const serverVersion = "0.4.0"
+// GoReleaser sets the same buildVersion as the CLI. Use the module
+// revision for go install and mark unversioned source builds explicitly.
+var buildVersion = "dev"
+var serverVersion = func() string {
+	if buildVersion == "dev" {
+		if info, ok := debug.ReadBuildInfo(); ok && info.Main.Version != "" && info.Main.Version != "(devel)" {
+			return info.Main.Version
+		}
+	}
+	return buildVersion
+}()
 
 // ── JSON-RPC plumbing ────────────────────────────────────────────────
 

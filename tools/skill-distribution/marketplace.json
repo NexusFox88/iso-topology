@@ -1,0 +1,16 @@
+{
+  "name": "iso-topology",
+  "owner": {
+    "name": "NexusFox88"
+  },
+  "plugins": [
+    {
+      "name": "iso-topology",
+      "source": "./",
+      "description": "Create an editable cloud diagram, refine it in Studio, and verify the next change."
+    }
+  ],
+  "metadata": {
+    "description": "Editable cloud architecture diagrams and local review tools for Claude Code."
+  }
+}
