@@ -5,9 +5,7 @@ description: "用同一份工程对照 AWS 双可用区的等距图和平面图�
 mode: "wide"
 ---
 
-用户在 **Web B** 保存订单。顺着 **API B** 的实线走，写入落在哪个可用区？切到平面图，再看虚线从哪里出发。
-
-两种视图共用[这份 AWS 双区工程](/assets/plates/aws-dual-az.isotopo.json)。如果要练习加队列，请用下文独立的 ECS 工程。
+用户从 **Web B** 下单。打开 [aws-dual-az.isotopo.json](/assets/plates/aws-dual-az.isotopo.json)，沿 **API B** 的实线找出接收写入的实例。再切到平面图，看虚线从哪里出发。
 
 <div className="iso-blueprint is-isometric not-prose" lang="zh">
 <div className="iso-view-tools">
@@ -20,7 +18,7 @@ mode: "wide"
 </div>
 </div>
 
-两条实线都指向 **RDS 主库**。跨区虚线从主库指向备用实例，表示同步复制。[查看故障切换分析和两页演示稿](/zh/solutions/aws-multi-az)
+API B 的写入从 B 区跨到 A 区的 **RDS 主库**。两条实线都指向这里。跨区虚线从主库指向备用实例，表示同步复制。[查看故障切换分析和两页演示稿](/zh/solutions/aws-multi-az)
 
 ## 在另一张 ECS 应用图里加上 SQS
 

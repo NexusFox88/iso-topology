@@ -4,17 +4,22 @@ sidebarTitle: "为什么使用等距视图？"
 description: "用相同 AWS 组件、可用区分组和连线对照俯视与等距图，检查节点归属、区内依赖和共享入口，选择适合评审问题的视图。"
 ---
 
-一张架构图应该让读者回答一个具体问题。本例的问题是：**如果可用区 A 不可用，哪些应用组件处于同一个故障范围？** [English](../../concepts/why-isometric.md)。
+如果可用区 A 离线，Checkout B 还能调用哪一个 Pricing 服务？[English](/concepts/why-isometric)
 
-像[可用区边界覆盖哪些故障](https://www.reddit.com/r/aws/comments/1976hyr/)这样的实际疑问，很适合用来决定图中要展示什么。下面是为此设计的教学模型。
+下载[这份 AWS 架构源文件](/assets/cases/aws-failure-domains.json)。在同一个目录运行两条命令，分别打开两个输出目录中的 `topology.svg`。以后改一次源文件，重新跑这两条命令就能更新两张图。
 
-下面两张图使用相同的 Application Load Balancer、Checkout 与 Pricing 组件，以及四条关系。颜色、分组、标签和编写位置完全相同，只改 `canvas.projection`。渲染器分别计算形状、布线和标签位置。
+```sh
+isotopo render --projection top aws-failure-domains.json plan
+isotopo render --projection iso aws-failure-domains.json isometric
+```
+
+两张图共用同一个负载均衡器、两组应用和四条连线。切换投影时，渲染器会重新计算布线和标签位置。
 
 ## 先看俯视图
 
 ![AWS 俯视图：共享负载均衡器分别连接两个可用区的 Checkout，Checkout 调用本区 Pricing](../../assets/cases/aws-failure-domains-top.svg)
 
-[可编辑 JSON](../../assets/cases/aws-failure-domains-top.json) · [完整 SVG](../../assets/cases/aws-failure-domains-top.svg) · [PNG](../../assets/cases/aws-failure-domains-top.png)
+[完整 SVG](../../assets/cases/aws-failure-domains-top.svg) · [PNG](../../assets/cases/aws-failure-domains-top.png)
 
 分组框明确表达可用区归属。沿一条请求路径从负载均衡器读到 Checkout A，再到 Pricing A；然后检查 B 区对应的路径。
 
@@ -22,7 +27,7 @@ description: "用相同 AWS 组件、可用区分组和连线对照俯视与等�
 
 ![同一 AWS 模型的等距图：两个独立可用区底座分别承载各自的 Checkout 与 Pricing](../../assets/cases/aws-failure-domains.svg)
 
-[可编辑 JSON](../../assets/cases/aws-failure-domains.json) · [完整 SVG](../../assets/cases/aws-failure-domains.svg) · [PNG](../../assets/cases/aws-failure-domains.png)
+[完整 SVG](../../assets/cases/aws-failure-domains.svg) · [PNG](../../assets/cases/aws-failure-domains.png)
 
 每个可用区变成一块底座。白色服务面、灰色连线保留 AWS 服务图标的辨识度，浅色底座负责表达归属。立体感在这里承担分组含义。
 
@@ -49,10 +54,10 @@ description: "用相同 AWS 组件、可用区分组和连线对照俯视与等�
 分别导出等距和俯视版本。
 保持 ID、标签、分组、颜色和边不变，只切换投影。
 检查两张图：能否认出两个可用区，追踪各自的 Checkout → Pricing，
-并看出共享负载均衡器？保存两份可编辑源文件与完整 SVG。
+并看出共享负载均衡器？保留一份可编辑源文件，导出两张 SVG。
 ```
 
-在 [Studio](../guides/studio.md) 中使用 **Iso / Plan** 切换。原生投影对标签位置、图标和箭头的处理可能不同。若两张图都拥挤，先把问题拆成更聚焦的视图。
+在 [Studio](../guides/studio.md) 中使用 **2.5D Isometric / Top view** 切换。原生投影对标签位置、图标和箭头的处理可能不同。若两张图都拥挤，先把问题拆成更聚焦的视图。
 
 图中的 ALB 与 ECS 图标来自 AWS Architecture Icons 原始素材，周围的等距场景由 iso-topology 绘制。访问边界可以看 [Azure 私网方案](../guides/design-architecture-before-terraform.md)；迁移阶段可以看[当前到目标的三阶段案例](../guides/current-and-target-architecture.md)。
 

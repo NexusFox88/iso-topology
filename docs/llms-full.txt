@@ -3656,20 +3656,22 @@ Source: https://iso-topology.beauty/concepts/why-isometric
 
 Compare identical AWS components, availability-zone groups and connections in top-down and isometric projections. Choose the view that makes failure boundaries easier to review.
 
-[Use this template with your agent](/guides/start-from-gallery#aws-two-az) · [Download editable source](/assets/gallery/aws-two-az.yaml) · [Gallery](/gallery)
+If Availability Zone A goes offline, which Pricing service can Checkout B still call? [中文](/zh/concepts/why-isometric)
 
+Download [the AWS source file](/assets/cases/aws-failure-domains.json). Run both commands in the same folder and open each output directory’s `topology.svg`. When a dependency changes, edit this one file and rerun both commands.
 
-An architecture view earns its space when readers can answer a question from it. For this example, the question is: **if Availability Zone A goes away, which application components share that failure boundary?** [中文](../zh/concepts/why-isometric.md).
+```sh
+isotopo render --projection top aws-failure-domains.json plan
+isotopo render --projection iso aws-failure-domains.json isometric
+```
 
-Questions such as [which failures an Availability Zone boundary covers](https://www.reddit.com/r/aws/comments/1976hyr/) are a useful starting point for this view. The example below is a teaching model.
-
-The two drawings use the same Application Load Balancer, checkout and pricing components, four relationships, colors, groups and authored positions. Only `canvas.projection` changes. The renderer calculates each projection's shapes, routes and labels.
+Both drawings share one load balancer, two application groups and four connections. The renderer recalculates paths and label positions for each view.
 
 ## Start with the top-down view
 
 ![Top-down AWS example: a shared load balancer connects to checkout in each of two availability zones; each checkout calls its local pricing component](../assets/cases/aws-failure-domains-top.svg)
 
-[Editable JSON](../assets/cases/aws-failure-domains-top.json) · [Full SVG](../assets/cases/aws-failure-domains-top.svg) · [PNG](../assets/cases/aws-failure-domains-top.png)
+[Full SVG](../assets/cases/aws-failure-domains-top.svg) · [PNG](../assets/cases/aws-failure-domains-top.png)
 
 The grouped boxes make the zone membership explicit. Follow one request path from the load balancer through Checkout A to Pricing A, then follow the corresponding B path.
 
@@ -3677,7 +3679,7 @@ The grouped boxes make the zone membership explicit. Follow one request path fro
 
 ![Isometric view of the identical AWS example: two separate availability-zone platforms carry their checkout and pricing components](../assets/cases/aws-failure-domains.svg)
 
-[Editable JSON](../assets/cases/aws-failure-domains.json) · [Full SVG](../assets/cases/aws-failure-domains.svg) · [PNG](../assets/cases/aws-failure-domains.png)
+[Full SVG](../assets/cases/aws-failure-domains.svg) · [PNG](../assets/cases/aws-failure-domains.png)
 
 Here each zone becomes a platform. White service faces and neutral connectors keep the AWS service icons recognizable; the lightly tinted platforms carry the grouping. Depth communicates membership rather than adding an unrelated layer of decoration.
 
@@ -3705,10 +3707,10 @@ Export both isometric and top-down versions of the same source.
 Keep IDs, labels, groups, colors and edges identical; change only projection.
 Inspect both images. Can a reviewer identify the two availability zones,
 follow each checkout-to-pricing path and distinguish the shared load balancer?
-Save both editable sources and full-resolution SVG exports.
+Keep one editable source and export two SVGs.
 ```
 
-In [Studio](../guides/studio.md), use **Iso / Plan** to inspect the alternatives. Native projections can use different label placement, icon treatment and arrow styling even when their authored settings match. If either view is crowded, split the question into a more focused diagram before adding nodes.
+In [Studio](../guides/studio.md), use **2.5D Isometric / Top view** to inspect the alternatives. Native projections can use different label placement, icon treatment and arrow styling even when their authored settings match. If either view is crowded, split the question into a more focused diagram before adding nodes.
 
 The AWS ALB and ECS icons are unmodified assets from the AWS Architecture Icons package; the surrounding isometric scene is an iso-topology example. For another kind of boundary, see the [Azure private-access proposal](../guides/design-architecture-before-terraform.md). For stages rather than placement, see [a current-to-target migration](../guides/current-and-target-architecture.md).
 
@@ -7734,9 +7736,7 @@ Source: https://iso-topology.beauty/guides/agent-isometric-cloud-architecture
 
 Trace a write across two Availability Zones in plan and isometric views of one AWS project. Then try an ECS and SQS edit in a separate application diagram.
 
-A customer saves an order through **Web B**. Follow the solid line out of **API B**. Which zone takes the write? Switch to the plan and trace the dashed line back to its source.
-
-Both views use [this two-zone AWS project](/assets/plates/aws-dual-az.isotopo.json). For the queue exercise below, start with the separate ECS application.
+A customer places an order through **Web B**. Open [aws-dual-az.isotopo.json](/assets/plates/aws-dual-az.isotopo.json) and follow the solid line out of **API B**. Which zone takes the write? Switch to the plan and trace the dashed line back to its source.
 
 <div className="iso-blueprint is-isometric not-prose" lang="en">
 <div className="iso-view-tools">
@@ -7749,7 +7749,7 @@ Both views use [this two-zone AWS project](/assets/plates/aws-dual-az.isotopo.js
 </div>
 </div>
 
-Both solid arrows end at **RDS primary**. The dashed arrow runs from primary to standby for synchronous replication. [Walk through failover and download the two slides](/solutions/aws-multi-az)
+API B crosses from Zone B to the **RDS primary** in Zone A. Both solid arrows end there. The dashed arrow runs from primary to standby for synchronous replication. [Walk through failover and download the two slides](/solutions/aws-multi-az)
 
 ## Add SQS in a separate ECS application diagram
 
@@ -8383,7 +8383,7 @@ Source: https://iso-topology.beauty/guides/claude-code-architecture-diagram
 
 Trace a Python label printer to its SVG and SQLite outputs. Rename a node in Studio, then sketch a queued version without moving the existing steps.
 
-Already have a Studio project? [Continue from a saved cloud diagram](#continue-from-a-saved-cloud-diagram)
+Starting at session two? Download [studio.isotopo.json](/assets/read-routing/studio.isotopo.json) and [move the Insights query to a read replica](#continue-from-a-saved-cloud-diagram). The Studio save includes the new name and locked position.
 
 A shipping label appears on disk, but the job history is empty. Where would you look? In this example the same function writes the file **before** it inserts the database row. Start by drawing those two writes.
 
@@ -16634,17 +16634,22 @@ Source: https://iso-topology.beauty/zh/concepts/why-isometric
 
 用相同 AWS 组件、可用区分组和连线对照俯视与等距图，检查节点归属、区内依赖和共享入口，选择适合评审问题的视图。
 
-一张架构图应该让读者回答一个具体问题。本例的问题是：**如果可用区 A 不可用，哪些应用组件处于同一个故障范围？** [English](../../concepts/why-isometric.md)。
+如果可用区 A 离线，Checkout B 还能调用哪一个 Pricing 服务？[English](/concepts/why-isometric)
 
-像[可用区边界覆盖哪些故障](https://www.reddit.com/r/aws/comments/1976hyr/)这样的实际疑问，很适合用来决定图中要展示什么。下面是为此设计的教学模型。
+下载[这份 AWS 架构源文件](/assets/cases/aws-failure-domains.json)。在同一个目录运行两条命令，分别打开两个输出目录中的 `topology.svg`。以后改一次源文件，重新跑这两条命令就能更新两张图。
 
-下面两张图使用相同的 Application Load Balancer、Checkout 与 Pricing 组件，以及四条关系。颜色、分组、标签和编写位置完全相同，只改 `canvas.projection`。渲染器分别计算形状、布线和标签位置。
+```sh
+isotopo render --projection top aws-failure-domains.json plan
+isotopo render --projection iso aws-failure-domains.json isometric
+```
+
+两张图共用同一个负载均衡器、两组应用和四条连线。切换投影时，渲染器会重新计算布线和标签位置。
 
 ## 先看俯视图
 
 ![AWS 俯视图：共享负载均衡器分别连接两个可用区的 Checkout，Checkout 调用本区 Pricing](../../assets/cases/aws-failure-domains-top.svg)
 
-[可编辑 JSON](../../assets/cases/aws-failure-domains-top.json) · [完整 SVG](../../assets/cases/aws-failure-domains-top.svg) · [PNG](../../assets/cases/aws-failure-domains-top.png)
+[完整 SVG](../../assets/cases/aws-failure-domains-top.svg) · [PNG](../../assets/cases/aws-failure-domains-top.png)
 
 分组框明确表达可用区归属。沿一条请求路径从负载均衡器读到 Checkout A，再到 Pricing A；然后检查 B 区对应的路径。
 
@@ -16652,7 +16657,7 @@ Source: https://iso-topology.beauty/zh/concepts/why-isometric
 
 ![同一 AWS 模型的等距图：两个独立可用区底座分别承载各自的 Checkout 与 Pricing](../../assets/cases/aws-failure-domains.svg)
 
-[可编辑 JSON](../../assets/cases/aws-failure-domains.json) · [完整 SVG](../../assets/cases/aws-failure-domains.svg) · [PNG](../../assets/cases/aws-failure-domains.png)
+[完整 SVG](../../assets/cases/aws-failure-domains.svg) · [PNG](../../assets/cases/aws-failure-domains.png)
 
 每个可用区变成一块底座。白色服务面、灰色连线保留 AWS 服务图标的辨识度，浅色底座负责表达归属。立体感在这里承担分组含义。
 
@@ -16679,10 +16684,10 @@ Source: https://iso-topology.beauty/zh/concepts/why-isometric
 分别导出等距和俯视版本。
 保持 ID、标签、分组、颜色和边不变，只切换投影。
 检查两张图：能否认出两个可用区，追踪各自的 Checkout → Pricing，
-并看出共享负载均衡器？保存两份可编辑源文件与完整 SVG。
+并看出共享负载均衡器？保留一份可编辑源文件，导出两张 SVG。
 ```
 
-在 [Studio](../guides/studio.md) 中使用 **Iso / Plan** 切换。原生投影对标签位置、图标和箭头的处理可能不同。若两张图都拥挤，先把问题拆成更聚焦的视图。
+在 [Studio](../guides/studio.md) 中使用 **2.5D Isometric / Top view** 切换。原生投影对标签位置、图标和箭头的处理可能不同。若两张图都拥挤，先把问题拆成更聚焦的视图。
 
 图中的 ALB 与 ECS 图标来自 AWS Architecture Icons 原始素材，周围的等距场景由 iso-topology 绘制。访问边界可以看 [Azure 私网方案](../guides/design-architecture-before-terraform.md)；迁移阶段可以看[当前到目标的三阶段案例](../guides/current-and-target-architecture.md)。
 
@@ -17820,9 +17825,7 @@ Source: https://iso-topology.beauty/zh/guides/agent-isometric-cloud-architecture
 
 用同一份工程对照 AWS 双可用区的等距图和平面图，找出跨区写入。再用独立的 ECS 示例练习插入 SQS。
 
-用户在 **Web B** 保存订单。顺着 **API B** 的实线走，写入落在哪个可用区？切到平面图，再看虚线从哪里出发。
-
-两种视图共用[这份 AWS 双区工程](/assets/plates/aws-dual-az.isotopo.json)。如果要练习加队列，请用下文独立的 ECS 工程。
+用户从 **Web B** 下单。打开 [aws-dual-az.isotopo.json](/assets/plates/aws-dual-az.isotopo.json)，沿 **API B** 的实线找出接收写入的实例。再切到平面图，看虚线从哪里出发。
 
 <div className="iso-blueprint is-isometric not-prose" lang="zh">
 <div className="iso-view-tools">
@@ -17835,7 +17838,7 @@ Source: https://iso-topology.beauty/zh/guides/agent-isometric-cloud-architecture
 </div>
 </div>
 
-两条实线都指向 **RDS 主库**。跨区虚线从主库指向备用实例，表示同步复制。[查看故障切换分析和两页演示稿](/zh/solutions/aws-multi-az)
+API B 的写入从 B 区跨到 A 区的 **RDS 主库**。两条实线都指向这里。跨区虚线从主库指向备用实例，表示同步复制。[查看故障切换分析和两页演示稿](/zh/solutions/aws-multi-az)
 
 ## 在另一张 ECS 应用图里加上 SQS
 
@@ -18373,7 +18376,7 @@ Source: https://iso-topology.beauty/zh/guides/claude-code-architecture-diagram
 
 跟着一个 Python 运单程序找到文件和数据库两处写入，在 Studio 改名、挪动节点，再画一版加入队列的方案。
 
-手里已有 Studio 项目？[接着修改昨天保存的云架构图](#从保存的云架构图继续)
+要从第二次会话开始？下载 [studio.isotopo.json](/assets/read-routing/studio.isotopo.json)，[把 Insights 的查询切换到只读副本](#从保存的云架构图继续)。这份存档已经保留了手动改名和锁定的位置。
 
 运单文件已经生成，任务列表里却找不到这笔订单，该从哪里查起？这个例子里，同一个函数先写文件，再往数据库里插一行。我们先把这两次写入画清楚。
 

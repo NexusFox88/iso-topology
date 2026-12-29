@@ -5,9 +5,7 @@ description: "Trace a write across two Availability Zones in plan and isometric 
 mode: "wide"
 ---
 
-A customer saves an order through **Web B**. Follow the solid line out of **API B**. Which zone takes the write? Switch to the plan and trace the dashed line back to its source.
-
-Both views use [this two-zone AWS project](/assets/plates/aws-dual-az.isotopo.json). For the queue exercise below, start with the separate ECS application.
+A customer places an order through **Web B**. Open [aws-dual-az.isotopo.json](/assets/plates/aws-dual-az.isotopo.json) and follow the solid line out of **API B**. Which zone takes the write? Switch to the plan and trace the dashed line back to its source.
 
 <div className="iso-blueprint is-isometric not-prose" lang="en">
 <div className="iso-view-tools">
@@ -20,7 +18,7 @@ Both views use [this two-zone AWS project](/assets/plates/aws-dual-az.isotopo.js
 </div>
 </div>
 
-Both solid arrows end at **RDS primary**. The dashed arrow runs from primary to standby for synchronous replication. [Walk through failover and download the two slides](/solutions/aws-multi-az)
+API B crosses from Zone B to the **RDS primary** in Zone A. Both solid arrows end there. The dashed arrow runs from primary to standby for synchronous replication. [Walk through failover and download the two slides](/solutions/aws-multi-az)
 
 ## Add SQS in a separate ECS application diagram
 

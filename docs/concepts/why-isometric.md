@@ -4,20 +4,22 @@ sidebarTitle: "Why isometric?"
 description: "Compare identical AWS components, availability-zone groups and connections in top-down and isometric projections. Choose the view that makes failure boundaries easier to review."
 ---
 
-[Use this template with your agent](/guides/start-from-gallery#aws-two-az) · [Download editable source](/assets/gallery/aws-two-az.yaml) · [Gallery](/gallery)
+If Availability Zone A goes offline, which Pricing service can Checkout B still call? [中文](/zh/concepts/why-isometric)
 
+Download [the AWS source file](/assets/cases/aws-failure-domains.json). Run both commands in the same folder and open each output directory’s `topology.svg`. When a dependency changes, edit this one file and rerun both commands.
 
-An architecture view earns its space when readers can answer a question from it. For this example, the question is: **if Availability Zone A goes away, which application components share that failure boundary?** [中文](../zh/concepts/why-isometric.md).
+```sh
+isotopo render --projection top aws-failure-domains.json plan
+isotopo render --projection iso aws-failure-domains.json isometric
+```
 
-Questions such as [which failures an Availability Zone boundary covers](https://www.reddit.com/r/aws/comments/1976hyr/) are a useful starting point for this view. The example below is a teaching model.
-
-The two drawings use the same Application Load Balancer, checkout and pricing components, four relationships, colors, groups and authored positions. Only `canvas.projection` changes. The renderer calculates each projection's shapes, routes and labels.
+Both drawings share one load balancer, two application groups and four connections. The renderer recalculates paths and label positions for each view.
 
 ## Start with the top-down view
 
 ![Top-down AWS example: a shared load balancer connects to checkout in each of two availability zones; each checkout calls its local pricing component](../assets/cases/aws-failure-domains-top.svg)
 
-[Editable JSON](../assets/cases/aws-failure-domains-top.json) · [Full SVG](../assets/cases/aws-failure-domains-top.svg) · [PNG](../assets/cases/aws-failure-domains-top.png)
+[Full SVG](../assets/cases/aws-failure-domains-top.svg) · [PNG](../assets/cases/aws-failure-domains-top.png)
 
 The grouped boxes make the zone membership explicit. Follow one request path from the load balancer through Checkout A to Pricing A, then follow the corresponding B path.
 
@@ -25,7 +27,7 @@ The grouped boxes make the zone membership explicit. Follow one request path fro
 
 ![Isometric view of the identical AWS example: two separate availability-zone platforms carry their checkout and pricing components](../assets/cases/aws-failure-domains.svg)
 
-[Editable JSON](../assets/cases/aws-failure-domains.json) · [Full SVG](../assets/cases/aws-failure-domains.svg) · [PNG](../assets/cases/aws-failure-domains.png)
+[Full SVG](../assets/cases/aws-failure-domains.svg) · [PNG](../assets/cases/aws-failure-domains.png)
 
 Here each zone becomes a platform. White service faces and neutral connectors keep the AWS service icons recognizable; the lightly tinted platforms carry the grouping. Depth communicates membership rather than adding an unrelated layer of decoration.
 
@@ -53,10 +55,10 @@ Export both isometric and top-down versions of the same source.
 Keep IDs, labels, groups, colors and edges identical; change only projection.
 Inspect both images. Can a reviewer identify the two availability zones,
 follow each checkout-to-pricing path and distinguish the shared load balancer?
-Save both editable sources and full-resolution SVG exports.
+Keep one editable source and export two SVGs.
 ```
 
-In [Studio](../guides/studio.md), use **Iso / Plan** to inspect the alternatives. Native projections can use different label placement, icon treatment and arrow styling even when their authored settings match. If either view is crowded, split the question into a more focused diagram before adding nodes.
+In [Studio](../guides/studio.md), use **2.5D Isometric / Top view** to inspect the alternatives. Native projections can use different label placement, icon treatment and arrow styling even when their authored settings match. If either view is crowded, split the question into a more focused diagram before adding nodes.
 
 The AWS ALB and ECS icons are unmodified assets from the AWS Architecture Icons package; the surrounding isometric scene is an iso-topology example. For another kind of boundary, see the [Azure private-access proposal](../guides/design-architecture-before-terraform.md). For stages rather than placement, see [a current-to-target migration](../guides/current-and-target-architecture.md).
 
