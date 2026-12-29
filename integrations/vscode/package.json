@@ -3,8 +3,13 @@
   "publisher": "NexusFox88",
   "displayName": "iso-topology",
   "icon": "icon-192.png",
-  "description": "Open an architecture diagram, reconnect a cable and review the change against Git. Preview isometric and plan views beside the source.",
-  "version": "0.1.2",
+  "description": "Edit architecture diagrams beside their source. Trace network cables in plan and isometric views, review changes against Git and export SVG or PNG.",
+  "version": "0.2.0",
+  "homepage": "https://iso-topology.beauty/solutions/office-network",
+  "bugs": {
+    "url": "https://github.com/NexusFox88/iso-topology/issues"
+  },
+  "keywords": ["architecture", "diagram", "isometric", "network", "topology", "YAML", "Git"],
   "engines": {
     "vscode": "^1.99.0"
   },

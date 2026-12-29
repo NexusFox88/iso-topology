@@ -1,20 +1,12 @@
 # iso-topology for VS Code
 
-Open a diagram beside its source, edit the connections and review the change before you save. The desktop preview includes the renderer and an office network you can edit offline.
+Trace a cable in a floor plan, switch to an isometric view and review the same edit against Git. Both views use one editable project. The desktop extension includes the renderer and works offline.
 
-## Install the desktop preview
+![Office network with cable C17 connecting Build 02 to Access B](https://raw.githubusercontent.com/NexusFox88/iso-topology/ac4999372329ed624646878734bc27f467870ceb/docs/assets/office-network/office-network.png)
 
-In **Extensions**, search for `@id:NexusFox88.iso-topology`. Select **Install Pre-Release Version** if offered. Choose **Create a diagram** in the walkthrough to start with the built-in network. No separate CLI is required.
+## Install
 
-### Install the earlier 0.1.1 preview offline
-
-Use this fallback if your editor cannot access its extension registry.
-
-1. Download the VSIX for [Apple silicon](https://github.com/NexusFox88/iso-topology-diagrams-example/releases/download/office-c17-preview.1/iso-topology-darwin-arm64.vsix), [Windows x64](https://github.com/NexusFox88/iso-topology-diagrams-example/releases/download/office-c17-preview.1/iso-topology-win32-x64.vsix) or [Linux x64](https://github.com/NexusFox88/iso-topology-diagrams-example/releases/download/office-c17-preview.1/iso-topology-linux-x64.vsix). For Intel Macs or another supported desktop target, [build locally](#build-for-this-computer).
-2. Compare the downloaded file with [SHA256SUMS](https://github.com/NexusFox88/iso-topology-diagrams-example/releases/download/office-c17-preview.1/SHA256SUMS). Run `Get-FileHash *.vsix` in PowerShell, `shasum -a 256 *.vsix` on macOS or `sha256sum *.vsix` on Linux.
-3. In VS Code, run **Extensions: Install from VSIX…** and select the file for this computer. Check the installed version under **Extensions → iso-topology**. Reload the window if prompted.
-
-The Apple silicon preview is cross-compiled on Linux and is not notarized. If your Mac blocks it, [build the extension locally](#build-for-this-computer).
+Search Extensions for `@id:NexusFox88.iso-topology` in VS Code 1.99 or later. For offline installation, use **Extensions: Install from VSIX…** with a verified package matching your operating system and CPU. No separate CLI is required.
 
 ## Make your first edit
 
@@ -64,7 +56,7 @@ If someone changes the text while you are typing, copy your pending fields befor
 
 ## Build for this computer
 
-From the [preview checkout](https://github.com/NexusFox88/iso-topology/tree/52bc1ea79192dea1e7656b16fd21c616903dbc3d) with Go 1.26.2, Python 3, Bash and Node.js 22 installed, run the following commands. Building requires access to the package dependencies.
+From the [repository root](https://github.com/NexusFox88/iso-topology) with Go 1.26.2, Python 3, Bash and Node.js 22 installed, run the following commands. Building requires access to the package dependencies.
 
 ```sh
 npm ci --prefix integrations --ignore-scripts --no-audit --no-fund
@@ -75,6 +67,6 @@ shasum -a 256 -c *.vsix.sha256
 
 The last command uses macOS `shasum`. On Linux use `sha256sum -c *.vsix.sha256`. Install the resulting `.vsix` as described above.
 
-## Return to an earlier preview
+## Return to an earlier version
 
 Keep the previous VSIX and its checksum in a separate directory before updating. Save open work and back up your project. To downgrade, run `code --install-extension "/path/to/previous.vsix" --force` with your verified copy. Without `--force` the newer extension can stay installed. Reload the window and check the version using `code --list-extensions --show-versions`. Open the saved project with **Preview with Source** and verify the device name and cable before making further edits.

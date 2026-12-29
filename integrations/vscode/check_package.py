@@ -1,4 +1,4 @@
-"""Verify the staged desktop preview before publishing its VSIX checksum."""
+"""Verify the staged desktop extension before publishing its VSIX checksum."""
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -7,7 +7,15 @@ from xml.etree import ElementTree
 from zipfile import ZipFile
 
 
-def check(archive, target, stage):
+def check_channel(metadata, channel):
+    flags = metadata.findall('.//{*}Property[@Id="Microsoft.VisualStudio.Code.PreRelease"]')
+    values = [flag.get('Value') for flag in flags]
+    expected = {'preview': ['true'], 'stable': []}
+    if values != expected.get(channel):
+        raise ValueError(f'Unexpected preview flags for {channel}: {values}')
+
+
+def check(archive, target, stage, channel):
     manifest = json.loads((stage / 'package.json').read_bytes())
     binary = 'bin/isotopo.exe' if target.startswith('win32-') else 'bin/isotopo'
     names = ['package.json', manifest['main'].removeprefix('./'), manifest['icon'],
@@ -21,9 +29,7 @@ def check(archive, target, stage):
                         Publisher=manifest['publisher'], Version=manifest['version'])
         if any(identity.get(k) != v for k, v in expected.items()):
             raise ValueError('VSIX identity does not match this build')
-        if metadata.find('.//{*}Property[@Id="Microsoft.VisualStudio.Code.PreRelease"]'
-                         '[@Value="true"]') is None:
-            raise ValueError('Missing preview flag')
+        check_channel(metadata, channel)
         allowed = {'extension/' + name for name in names}
         allowed.update('extension/LICENSES/' + path.name for path in (stage / 'LICENSES').iterdir())
         allowed.update(['extension/LICENSE.txt', 'extension/readme.md',
@@ -39,4 +45,4 @@ def check(archive, target, stage):
 
 
 if __name__ == '__main__':
-    check(Path(sys.argv[1]), sys.argv[2], Path.cwd())
+    check(Path(sys.argv[1]), sys.argv[2], Path.cwd(), sys.argv[3])

@@ -105,13 +105,13 @@ release or workflow summary. Label a download **preview** and a submission
    before creating an ID. For [Open VSX](https://github.com/eclipse-openvsx/openvsx/wiki/Publishing-Extensions),
    link the matching GitHub and Eclipse accounts, have the publisher review
    and accept the agreement, then create or confirm the namespace.
-2. Inspect [package.sh](../integrations/vscode/package.sh) before promoting a build.
-   It currently passes `--pre-release` and sets the bundled CLI version explicitly.
-   For stable publication, set the correct engine version and
-   teach the [VSIX verifier](../integrations/vscode/check_package.py) to check the
-   intended channel. It currently requires the preview flag. Build stable
-   packages without that flag and retest each target. Keep one extension
-   version across targets.
+2. Run `npm ci --prefix integrations --ignore-scripts --no-audit --no-fund`.
+   Use `bash integrations/vscode/package.sh stable` on each release target.
+   The [packager](../integrations/vscode/package.sh) reads the CLI version from
+   [release.json](release.json) and writes stable packages to `dist/vscode/stable/`.
+   Running without an argument builds a preview in `dist/vscode/`.
+   The [verifier](../integrations/vscode/check_package.py) checks the channel,
+   target, identity and contents. Test the stable packages before upload.
 3. Check the VSIX and its checksum for `darwin-arm64`, `linux-x64` and `win32-x64`.
    [Upload the VSIX files to Marketplace](https://code.visualstudio.com/api/working-with-extensions/publishing-extension)
    and submit the matching files separately with `ovsx publish` for Open VSX.
