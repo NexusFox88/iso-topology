@@ -7,6 +7,8 @@ mode: "wide"
 
 用户在 **Web B** 保存订单。顺着 **API B** 的实线走，写入落在哪个可用区？切到平面图，再看虚线从哪里出发。
 
+两种视图共用[这份 AWS 双区工程](/assets/plates/aws-dual-az.isotopo.json)。如果要练习加队列，请用下文独立的 ECS 工程。
+
 <div className="iso-blueprint is-isometric not-prose" lang="zh">
 <div className="iso-view-tools">
 <a href="/assets/plates/aws-dual-az.isotopo.json" download="aws-dual-az.isotopo.json">下载工程 ↓</a>
@@ -18,7 +20,7 @@ mode: "wide"
 </div>
 </div>
 
-两条实线都指向 **RDS 主库**。跨区虚线从主库指向备用实例，表示同步复制。两张图共用一份工程。[查看故障切换分析和两页演示稿](/zh/solutions/aws-multi-az)
+两条实线都指向 **RDS 主库**。跨区虚线从主库指向备用实例，表示同步复制。[查看故障切换分析和两页演示稿](/zh/solutions/aws-multi-az)
 
 ## 在另一张 ECS 应用图里加上 SQS
 

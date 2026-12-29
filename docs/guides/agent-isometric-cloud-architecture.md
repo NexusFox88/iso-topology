@@ -7,6 +7,8 @@ mode: "wide"
 
 A customer saves an order through **Web B**. Follow the solid line out of **API B**. Which zone takes the write? Switch to the plan and trace the dashed line back to its source.
 
+Both views use [this two-zone AWS project](/assets/plates/aws-dual-az.isotopo.json). For the queue exercise below, start with the separate ECS application.
+
 <div className="iso-blueprint is-isometric not-prose" lang="en">
 <div className="iso-view-tools">
 <a href="/assets/plates/aws-dual-az.isotopo.json" download="aws-dual-az.isotopo.json">Download project ↓</a>
@@ -18,7 +20,7 @@ A customer saves an order through **Web B**. Follow the solid line out of **API 
 </div>
 </div>
 
-Both solid arrows end at **RDS primary**. The dashed arrow runs from primary to standby for synchronous replication. Both drawings come from one project. [Walk through failover and download the two slides](/solutions/aws-multi-az)
+Both solid arrows end at **RDS primary**. The dashed arrow runs from primary to standby for synchronous replication. [Walk through failover and download the two slides](/solutions/aws-multi-az)
 
 ## Add SQS in a separate ECS application diagram
 

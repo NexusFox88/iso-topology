@@ -41,6 +41,8 @@ This is a focused application placement view. The load balancer tile represents 
 
 Use the size at which the figure will actually appear. At phone width, open the full SVG to read service labels; keep the surrounding question visible so the reader knows what to inspect. Choose a top-down view for a dense routing review if it is easier to trace. Choose isometric when the group surfaces make ownership or placement clearer for your audience.
 
+Checkout B calls Pricing B in its own zone. What changes when both zones share a writer? [Follow API B to the primary](/guides/agent-isometric-cloud-architecture) and switch views in the [two-zone database project](/assets/plates/aws-dual-az.isotopo.json).
+
 ## Try the comparison on your own model
 
 After [connecting an agent](/quickstart), ask:

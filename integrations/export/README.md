@@ -91,3 +91,26 @@ Edit the titles, captions and notes directly in PowerPoint. The images are
 static. To change a connection, edit the source project, rebuild into a new
 directory and choose a new output filename. Update the text in the JSON
 recipe if your conclusions change. The exporter never overwrites a deck.
+
+## Make an editable copy of a small D2 graph
+
+For ongoing D2 work, keep the original and use `isotopo render`. To try
+moving a node in Studio on a separate YAML project, run this experiment
+from the source checkout with Go installed.
+
+```sh
+go run ./tools/d2-copy tools/d2-copy/testdata/labels.d2 copy.isotopo.json
+isotopo studio copy.isotopo.json
+```
+
+Drag **Gateway**, wait for the save indicator and reopen the copy. Follow
+**enqueue** to **Processor**. The copy has a new layout and no link back
+to the D2 file. The tool refuses to overwrite an existing file.
+
+[Ten small inputs](../../tools/d2-copy/testdata) illustrate the scope.
+Declare every node, including parents, with lowercase IDs. Use one declaration
+or directed `->` connection per line. Dotted paths group nodes. Parallel edges
+and plain Unicode labels are checked in source order. Style blocks, icons,
+unsupported syntax and undeclared endpoints stop the copy. Inspect spacing
+and parallel lines before sharing. This source-only experiment does not add
+an import command to the installed CLI.

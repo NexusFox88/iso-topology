@@ -89,6 +89,26 @@ def reviewer():
     return files
 
 
+def review_edits():
+    root = Path(__file__).with_name("review_edits")
+    files = {name: (root / name).read_bytes() for name in ("check.py", "README.md", "results.csv")}
+    files["LICENSE"] = (ROOT / "LICENSE").read_bytes()
+    with ZipFile(ASSETS / "read-routing/handoff.zip") as archive:
+        files["reads/start.isotopo.json"] = archive.read("studio.isotopo.json")
+        files["answers/reads.isotopo.json"] = archive.read("proposed.isotopo.json")
+    project = json.loads(files["answers/reads.isotopo.json"])
+    write = "orders.port-right, to: primary.port-left"
+    if project["source"].count(write) != 1:
+        raise ValueError("Expected one order write")
+    project["source"] = project["source"].replace(write, "orders.port-right, to: replica.port-left")
+    files["answers/wrong-writer.isotopo.json"] = (json.dumps(project, indent=2) + "\n").encode()
+    with ZipFile(LABS / "reviewer-v1.zip") as archive:
+        for src, dst in [("before", "queue/start"), ("after", "answers/queue"),
+                         ("moved-worker", "answers/moved-worker"), ("wrong-target", "answers/wrong-target")]:
+            files[dst + ".isotopo.json"] = archive.read("queue/" + src + ".isotopo.json")
+    return files
+
+
 def check_bundle(name, files, write):
     files["SHA256SUMS"] = "".join(
         f"{hashlib.sha256(data).hexdigest()}  {path}\n" for path, data in sorted(files.items())
@@ -112,3 +132,4 @@ if __name__ == "__main__":
     check_bundle("claude-labels-v1.zip", claude(), options.write)
     check_bundle("reviewer-v1.zip", reviewer(), options.write)
     check_bundle("field-notes-v1.zip", field_notes(), options.write)
+    check_bundle("reviewer-v2.zip", review_edits(), options.write)

@@ -79,7 +79,11 @@ Skill 会要求 Agent 读取最新项目、保留稳定 ID 和布局状态，再
 
 ![在 API 与 Worker 之间增加队列，保留原有五个节点的位置](/assets/articles/queue-edit/comparison.png)
 
-这个独立的可复现案例为队列预留了空间。[查看修改前后的项目与验收](/articles/edit-architecture-diagrams-with-ai)，或尝试 [AWS 应用案例](/zh/guides/agent-isometric-cloud-architecture)。
+用[五节点工程](/assets/articles/queue-edit/before.isotopo.json)[重放这次编辑](/zh/articles/edit-architecture-diagrams-with-ai)。图里给 Queue 预留了空间，检查重开后五个节点有没有移位。
+
+[打开双区 AWS 工程](/assets/plates/aws-dual-az.isotopo.json)，请 Agent [追踪 API B 的跨区写入](/zh/guides/agent-isometric-cloud-architecture)。
+
+已有手动修改时，把 [Studio 保存的工程](/assets/read-routing/studio.isotopo.json)交给新会话。[只把报表查询切到副本](/zh/guides/claude-code-architecture-diagram#从保存的云架构图继续)，保留 Insights 的名字和锁定位置。
 
 ## 在 Studio 接手微调
 
@@ -96,5 +100,3 @@ npx --yes --package=@nexusfox88/iso-topology@latest isotopo studio path/to/proje
 Skill 和渲染器均使用 Apache-2.0 许可证。安装前可以[检查完整文件](https://github.com/NexusFox88/iso-topology-skills/tree/main/skills/draw-iso-diagram)，也可以把安装命令分享给团队。安装 Skill 不会额外授权发布或上传你的图；Agent 自身的模型服务和工具权限仍然适用。
 
 [手动安装渲染器](/zh/getting-started/01-install) · [MCP 与客户端接入](/zh/guides/agent-clients) · [作品示例](/gallery) · [English](/agent/skill)
-
-在新会话里接手保存好的工程，[把报表读取切换到副本，保留 Studio 中的改名和位置](/zh/guides/claude-code-architecture-diagram#从保存的云架构图继续)。

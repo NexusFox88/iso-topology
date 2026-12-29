@@ -38,6 +38,8 @@ description: "用相同 AWS 组件、可用区分组和连线对照俯视与等�
 
 按文章或幻灯片中的实际尺寸检查。手机宽度下，打开完整 SVG 阅读服务标签；正文保留要解决的问题，帮助读者知道看哪里。密集布线评审可以选更容易追踪的俯视图；当底座让归属和部署位置更明确时，可以选等距图。
 
+这里 Checkout B 只调用同区的 Pricing B。如果两个区共用一个写入端点，路径会怎样变化？在[双区数据库示例](/zh/guides/agent-isometric-cloud-architecture)里沿 API B 找到主库，再用[同一份工程](/assets/plates/aws-dual-az.isotopo.json)切换视图。
+
 ## 在自己的模型上对照
 
 [连接 Agent](/zh/quickstart) 后，可以这样要求：

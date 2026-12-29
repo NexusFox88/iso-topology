@@ -44,6 +44,8 @@ Select **ClickPipes** in a ClickHouse diagram. VS Code jumps to its YAML. Switch
 
 ## Try an edit in your browser
 
+[Trace a write across AWS Availability Zones](https://iso-topology.beauty/guides/agent-isometric-cloud-architecture). Follow API B to the writer in the [plan](docs/assets/solutions/aws-dual-az-plan.svg), then find the boundary it crosses in the [isometric view](docs/assets/plates/aws-dual-az.svg). [Open the shared project](docs/assets/plates/aws-dual-az.isotopo.json).
+
 **[Move reporting reads to a replica](https://nexusfox88.github.io/iso-topology/?example=replica)** · [Starting project](docs/assets/read-routing/primary.isotopo.json)
 
 Select **Read from Replica**. [Compare the two routes](https://iso-topology.beauty/guides/open-source-architecture-diagram-tools) and check that Orders still writes to Primary.
@@ -74,7 +76,7 @@ jobs.isotopo.json here. Show me the SVG and how to open the project in Studio.
 
 Starting with code? [Watch Claude Code trace a Python label printer](https://iso-topology.beauty/guides/claude-code-architecture-diagram). The function `render_label()` writes an SVG and inserts a row into SQLite. Both arrows in the [editable diagram](docs/assets/claude-code/start.isotopo.json) should start at the renderer.
 
-[Resume a diagram in a fresh session](https://iso-topology.beauty/guides/claude-code-architecture-diagram#continue-from-a-saved-cloud-diagram). Move a reporting query to a replica without losing the name and position you chose in Studio.
+[Resume a diagram in a fresh session](https://iso-topology.beauty/guides/claude-code-architecture-diagram#continue-from-a-saved-cloud-diagram). Move a reporting query to a replica without losing the name and position you chose in Studio. Start with the [project saved in Studio](docs/assets/read-routing/studio.isotopo.json).
 
 ### Install it yourself
 

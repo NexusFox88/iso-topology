@@ -6,7 +6,25 @@ description: "Try a queue insertion, an AWS dead-letter queue and a logo swap. I
 
 Two revisions produce byte-identical SVGs. In one of them, the saved position of the worker has changed. How would you catch that in a pull request?
 
-[**Download the reviewer kit** · ZIP, 1.9 MiB](https://nexusfox88.github.io/iso-topology/files/3c2eab75afd1c1d2c8ea22502091d904a6f37f5c3f32a5e0ceb10dae8c653465/reviewer-v1.zip) · [Inspect the checker](https://nexusfox88.github.io/iso-topology/files/e64edb240ee6d313d6ff2a92d2a19144d43c0fb8fef342c783422232dc40495c/check.py) · [中文](/zh/evaluation)
+## Check your own edit
+
+[Download the offline checker · v2](https://nexusfox88.github.io/iso-topology/files/de14e73132f05393f807c2e0c72d7006b9aa11a17a3159d8534e6f47061aac26/reviewer-v2.zip). Allow ten minutes. Install Python 3.10+ and run `npm install -g @nexusfox88/iso-topology@0.30.0` before disconnecting. Unzip the kit and edit a copy outside it. Leave `answers/` closed.
+
+- [Reporting reads](/guides/claude-code-architecture-diagram#continue-from-a-saved-cloud-diagram) starts at `reads/start.isotopo.json`. Send Insights to the replica. Keep order writes on the primary.
+- [Insert a queue](/articles/edit-architecture-diagrams-with-ai) starts at `queue/start.isotopo.json`. Keep five nodes in place and send jobs to Worker.
+
+Run the matching line from the extracted folder. The checker compares ports and positions. Colors may differ. Inspect clearance by eye, as both queue drawings carry a routing warning.
+
+```sh
+python3 check.py reads ../mine/reads.isotopo.json
+python3 check.py queue ../mine/queue.isotopo.json
+```
+
+Run `python3 check.py` to replay two solutions and three counterexamples. This needs no model. For an agent trial, give a fresh session only the saved file and the task. Record its result separately.
+
+## Replay the original exercises
+
+[**Original exercises · v1** · ZIP, 1.9 MiB](https://nexusfox88.github.io/iso-topology/files/3c2eab75afd1c1d2c8ea22502091d904a6f37f5c3f32a5e0ceb10dae8c653465/reviewer-v1.zip) · [Inspect the checker](https://nexusfox88.github.io/iso-topology/files/e64edb240ee6d313d6ff2a92d2a19144d43c0fb8fef342c783422232dc40495c/check.py) · [中文](/zh/evaluation)
 
 ![The API sends jobs directly to Worker on the left and through Queue on the right. Five existing nodes keep their positions.](/assets/articles/queue-edit/comparison.svg)
 

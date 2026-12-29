@@ -402,6 +402,10 @@
   },
   "redirects": [
     {
+      "source": "/assets/labs/reviewer-v2.zip",
+      "destination": "https://nexusfox88.github.io/iso-topology/files/de14e73132f05393f807c2e0c72d7006b9aa11a17a3159d8534e6f47061aac26/reviewer-v2.zip"
+    },
+    {
       "source": "/assets/editor/tour-en.vtt",
       "destination": "https://nexusfox88.github.io/iso-topology/files/6d45a5336ae48622ec8b3b33829824d16fc99d57587557166d855733f59da39e/tour-en.vtt"
     },

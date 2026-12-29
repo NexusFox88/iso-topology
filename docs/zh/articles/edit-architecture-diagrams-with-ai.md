@@ -6,6 +6,8 @@ description: "从保存的项目出发，在 API 与 Worker 之间加入队列�
 
 [直接在浏览器里加队列](https://nexusfox88.github.io/iso-topology/?example=queue)。点 **Insert queue**，对照修改前后的连线，再撤销、重做。下载项目，重新打开，检查五个原有节点的位置和 **API → Queue → Worker** 的方向。
 
+想检查自己的改动？把[原工程](/assets/articles/queue-edit/before.isotopo.json)另存一份，改完用[离线检查器](/zh/evaluation)核对节点位置和端口。
+
 ## 先看看手里的文件
 
 | 你拿到的文件 | 怎么改，怎么检查 |

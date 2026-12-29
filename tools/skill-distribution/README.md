@@ -9,7 +9,7 @@ or refine nodes, labels and connections in the local Studio editor.
 
 ![Document ingestion and retrieval rendered as a 2.5D architecture diagram](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/articles/mermaid-isometric/02-rag-hero.svg)
 
-An authored renderer example. [Observed Codex and Studio workflow, with project files and limitations](https://iso-topology.beauty/agent/skill-session).
+[Follow the Codex and Studio edits](https://iso-topology.beauty/agent/skill-session).
 
 ## Install the Skill
 
@@ -32,6 +32,14 @@ No npm? Ask your agent to install the complete
 [Skill directory](skills/draw-iso-diagram), including `references/` and `agents/`,
 into its supported skill location. The Skill guides renderer installation if needed.
 No manual YAML authoring or MCP configuration is required for the CLI workflow.
+
+## Start from a saved drawing
+
+| Ask your agent | Open a copy | Check the result |
+| --- | --- | --- |
+| Which write crosses an Availability Zone? | [AWS project](https://iso-topology.beauty/assets/plates/aws-dual-az.isotopo.json) | [Trace API B in both views](https://iso-topology.beauty/guides/agent-isometric-cloud-architecture) |
+| Can the dashboard read from a replica? | [Studio save](https://iso-topology.beauty/assets/read-routing/studio.isotopo.json) | [Resume in a fresh session](https://iso-topology.beauty/guides/claude-code-architecture-diagram#continue-from-a-saved-cloud-diagram). Keep order writes on the primary. |
+| Can we queue work without moving the worker? | [Five services](https://iso-topology.beauty/assets/articles/queue-edit/before.isotopo.json) | [Compare the saved positions](https://iso-topology.beauty/articles/edit-architecture-diagrams-with-ai) |
 
 ## Continue from the result
 

@@ -81,7 +81,11 @@ The skill directs the agent to read the current project, retain stable IDs and l
 
 ![An API-to-worker connection becomes a queue workflow while retaining the five original node positions](/assets/articles/queue-edit/comparison.png)
 
-This separate, reproducible example reserves space for its queue. [Inspect the before/after projects and verification](/articles/edit-architecture-diagrams-with-ai), or try the [AWS application example](/guides/agent-isometric-cloud-architecture).
+[Replay this edit](/articles/edit-architecture-diagrams-with-ai) with the [five-node project](/assets/articles/queue-edit/before.isotopo.json). The gap is intentional. Check all five positions after reopening.
+
+For a deployment review, open the [two-zone AWS project](/assets/plates/aws-dual-az.isotopo.json) and ask your agent to [trace the write from API B](/guides/agent-isometric-cloud-architecture).
+
+To resume manual work, give a fresh session the [project saved in Studio](/assets/read-routing/studio.isotopo.json). [Move only the reporting query to the replica](/guides/claude-code-architecture-diagram#continue-from-a-saved-cloud-diagram) and keep the Insights label and lock.
 
 ## Take over in Studio
 
@@ -98,5 +102,3 @@ Move a node, resize it or change a label. Wait for the file-save confirmation, t
 The skill and renderer are Apache-2.0 licensed. [Inspect all skill files](https://github.com/NexusFox88/iso-topology-skills/tree/main/skills/draw-iso-diagram) before installing, or share the install command with your team. It adds no permission to publish or upload your diagrams. Your agent's own provider and tool permissions still apply.
 
 [Manual renderer installation](/getting-started/01-install) · [MCP and client setup](/agent/clients) · [Gallery](/gallery) · [简体中文](/zh/agent/skill)
-
-[Resume a saved project in a fresh session](/guides/claude-code-architecture-diagram#continue-from-a-saved-cloud-diagram). Move a reporting query to a replica and check that the name and position you chose in Studio survive.

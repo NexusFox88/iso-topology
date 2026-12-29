@@ -6,6 +6,8 @@ description: "A reproducible architecture-diagram edit: insert a queue between A
 
 [Try the edit in your browser](https://nexusfox88.github.io/iso-topology/?example=queue). Choose **Insert queue**, compare the two routes, then undo and redo. Download the project and reopen it. Look for **API → Queue → Worker** and five services in their original positions.
 
+To test your own edit, work on a copy of the [starting project](/assets/articles/queue-edit/before.isotopo.json) and [check the saved positions and ports offline](/evaluation).
+
 ## Which file do you have?
 
 | Starting file | Make one change and check it |

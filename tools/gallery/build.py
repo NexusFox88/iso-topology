@@ -36,6 +36,7 @@ def exhibition():
 <div className="iso-print-caption"><h3><a href="{prefix}.svg">{name} ↗</a></h3><a href="{prefix}.isotopo.json" download="{p['id']}.isotopo.json">Project ↓</a></div>
 </div>''')
  return f'''<div className="iso-collection-intro"><h1>Architecture gallery</h1><div className="iso-gallery-guides"><a href="/guides/animate-a-path">Animate a path ↗</a><a href="/solutions">Compare views ↗</a></div></div>
+<div className="iso-gallery-guides" role="group" aria-label="Guided edits"><a href="/guides/agent-isometric-cloud-architecture">Trace an AWS write ↗</a><a href="/guides/claude-code-architecture-diagram#continue-from-a-saved-cloud-diagram">Move a query to a replica ↗</a><a href="/articles/edit-architecture-diagrams-with-ai">Insert a queue ↗</a></div>
 <div className="iso-filters"><label>Category <select>{options}</select></label><span aria-live="polite">{len(rows)} projects</span></div>
 <div className="iso-print-grid">{"".join(rows)}</div>
 <div className="iso-collection-intro" id="walkthroughs"><h2>Guided examples</h2><a href="/guides/start-from-gallery">Use a template ↗</a></div>'''

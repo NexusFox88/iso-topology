@@ -6,6 +6,7 @@ Active media tracks live outside that evidence directory and are checked here.
 """
 import json
 from pathlib import Path
+from zipfile import ZipFile
 import re
 from site_assets import URL, index, source
 root = Path(__file__).resolve().parent.parent
@@ -73,6 +74,32 @@ cases = {
     'articles/edit-architecture-diagrams-with-ai': 'docs/assets/articles/queue-edit/after.isotopo.json',
     'examples/custom-logos': 'docs/assets/kite/kite.isotopo.json',
 }
+# A second project can share a tutorial but have a different starting state.
+starts = {
+    'guides/agent-isometric-cloud-architecture': ('md', '/assets/plates/aws-dual-az.isotopo.json'),
+    'guides/claude-code-architecture-diagram': ('mdx', '/assets/read-routing/studio.isotopo.json'),
+    'articles/edit-architecture-diagrams-with-ai': ('md', '/assets/articles/queue-edit/before.isotopo.json'),
+}
+gallery = (root/'docs/gallery.mdx').read_text(encoding='utf-8')
+skill_readme = (root/'tools/skill-distribution/README.md').read_text(encoding='utf-8')
+for slug, (suffix, project) in starts.items():
+    if f']({site}{project})' not in skill_readme or f']({site}/{slug}' not in skill_readme:
+        failures.append(f'Skill distribution needs the exercise and starting project for {slug}')
+    if not re.search(r'href="/' + re.escape(slug) + r'(?:#[^"]+)?"', gallery):
+        failures.append(f'Gallery needs a link to {slug}')
+    for prefix in ('', 'zh/'):
+        tutorial = root/'docs'/f'{prefix}{slug}.{suffix}'
+        skill = (root/'docs'/prefix/'agent/skill.mdx').read_text(encoding='utf-8')
+        if f']({project})' not in tutorial.read_text(encoding='utf-8') or not (root/'docs'/project[1:]).is_file():
+            failures.append(f'{tutorial.name} needs the starting file {project}')
+        if f']({project})' not in skill or f'](/{prefix}{slug}' not in skill:
+            failures.append(f'{prefix}agent/skill needs the exercise and project for {slug}')
+
+with ZipFile(root/'docs/assets/labs/reviewer-v2.zip') as kit:
+    for folder, asset in [('reads', 'read-routing/studio'), ('queue', 'articles/queue-edit/before')]:
+        if kit.read(f'{folder}/start.isotopo.json') != (root/f'docs/assets/{asset}.isotopo.json').read_bytes():
+            failures.append(f'{folder} reviewer exercise differs from the published project')
+
 readme_examples = {name for name, _ in exercises.values()} | {"queue"}
 for readme in (root/'README.md', root/'README.zh-CN.md'):
     prefix = 'zh/' if readme.name == 'README.zh-CN.md' else ''
@@ -84,6 +111,9 @@ for readme in (root/'README.md', root/'README.zh-CN.md'):
             failures.append(f'{readme.name} needs a working case link to {url}')
         if f']({project})' not in text or not (root/project).is_file():
             failures.append(f'{readme.name} needs the editable project {project}')
+    for _, project in starts.values():
+        if f'](docs{project})' not in text:
+            failures.append(f'{readme.name} needs the starting project {project}')
     for example in sorted(readme_examples):
         url = f'https://nexusfox88.github.io/iso-topology/?example={example}'
         if text.count(f']({url})') != 1:

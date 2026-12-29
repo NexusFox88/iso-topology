@@ -6,7 +6,25 @@ description: "下载可编辑工程，动手加队列、配置 AWS 死信队列�
 
 两份工程导出的 SVG 逐字节相同，其中一份却把 Worker 的保存坐标改了。评审同事提交的架构图时，你会怎么发现这个问题？
 
-[**下载评测包** · ZIP，1.9 MiB](https://nexusfox88.github.io/iso-topology/files/3c2eab75afd1c1d2c8ea22502091d904a6f37f5c3f32a5e0ceb10dae8c653465/reviewer-v1.zip) · [查看检查脚本](https://nexusfox88.github.io/iso-topology/files/e64edb240ee6d313d6ff2a92d2a19144d43c0fb8fef342c783422232dc40495c/check.py) · [English](/evaluation)
+## 检查自己的改图
+
+[下载离线检查包 v2](https://nexusfox88.github.io/iso-topology/files/de14e73132f05393f807c2e0c72d7006b9aa11a17a3159d8534e6f47061aac26/reviewer-v2.zip)。约十分钟。准备好 Python 3.10+ 和 `npm install -g @nexusfox88/iso-topology@0.30.0` 后即可断网。解压后，在新目录里编辑起始工程的副本，先不打开 `answers/`。
+
+- [报表查询](/zh/guides/claude-code-architecture-diagram#从保存的云架构图继续)用 `reads/start.isotopo.json`。让 Insights 读副本，订单仍写主库。
+- [插入队列](/zh/articles/edit-architecture-diagrams-with-ai)用 `queue/start.isotopo.json`。保留五个节点的位置，让 Queue 指向 Worker。
+
+在解压目录执行对应的一行。检查器按任务核对端口和位置，颜色可以不同。加队列前后都有走线净距警告，仍要放大检查。
+
+```sh
+python3 check.py reads ../mine/reads.isotopo.json
+python3 check.py queue ../mine/queue.isotopo.json
+```
+
+运行 `python3 check.py` 验证两个参考答案和三个反例。自测不调用模型。要验证跨会话编辑，请让另一个会话只看已保存的工程和题目，单独记录结果。
+
+## 重放原版练习
+
+[**原版练习包 · v1** · ZIP，1.9 MiB](https://nexusfox88.github.io/iso-topology/files/3c2eab75afd1c1d2c8ea22502091d904a6f37f5c3f32a5e0ceb10dae8c653465/reviewer-v1.zip) · [查看检查脚本](https://nexusfox88.github.io/iso-topology/files/e64edb240ee6d313d6ff2a92d2a19144d43c0fb8fef342c783422232dc40495c/check.py) · [English](/evaluation)
 
 ![左图中 API 直接把任务交给 Worker，右图中任务经过 Queue。五个原有节点位置不变。](/assets/articles/queue-edit/comparison.svg)
 

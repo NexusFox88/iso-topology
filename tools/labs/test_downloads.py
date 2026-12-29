@@ -36,6 +36,22 @@ class Downloads(unittest.TestCase):
         else:
             self.assertEqual(result.returncode, 0, result.stderr)
 
+    def test_review_edits(self):
+        self.unpack("reviewer-v2")
+        self.check()
+        for task, name, error in [("reads", "wrong-writer", "orders.port-right"),
+                                  ("queue", "moved-worker", "worker moved"),
+                                  ("queue", "wrong-target", "db.port-front")]:
+            self.check(task, f"answers/{name}.isotopo.json", error=error)
+        candidate = self.folder / "mine.isotopo.json"
+        original = (self.folder / "answers/queue.isotopo.json").read_bytes()
+        candidate.write_bytes(original.replace(b"#263D50", b"#243D58"))
+        self.assertNotEqual(original, candidate.read_bytes())
+        (self.folder / "answers").rename(self.folder / "hidden")
+        snapshot = candidate.read_bytes()
+        self.check("queue", candidate.name)
+        self.assertEqual(snapshot, candidate.read_bytes())
+
     def test_field_notes(self):
         self.unpack("field-notes-v1")
         for script, expected in [

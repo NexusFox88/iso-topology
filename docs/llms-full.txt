@@ -2031,7 +2031,11 @@ The skill directs the agent to read the current project, retain stable IDs and l
 
 ![An API-to-worker connection becomes a queue workflow while retaining the five original node positions](/assets/articles/queue-edit/comparison.png)
 
-This separate, reproducible example reserves space for its queue. [Inspect the before/after projects and verification](/articles/edit-architecture-diagrams-with-ai), or try the [AWS application example](/guides/agent-isometric-cloud-architecture).
+[Replay this edit](/articles/edit-architecture-diagrams-with-ai) with the [five-node project](/assets/articles/queue-edit/before.isotopo.json). The gap is intentional. Check all five positions after reopening.
+
+For a deployment review, open the [two-zone AWS project](/assets/plates/aws-dual-az.isotopo.json) and ask your agent to [trace the write from API B](/guides/agent-isometric-cloud-architecture).
+
+To resume manual work, give a fresh session the [project saved in Studio](/assets/read-routing/studio.isotopo.json). [Move only the reporting query to the replica](/guides/claude-code-architecture-diagram#continue-from-a-saved-cloud-diagram) and keep the Insights label and lock.
 
 ## Take over in Studio
 
@@ -2048,8 +2052,6 @@ Move a node, resize it or change a label. Wait for the file-save confirmation, t
 The skill and renderer are Apache-2.0 licensed. [Inspect all skill files](https://github.com/NexusFox88/iso-topology-skills/tree/main/skills/draw-iso-diagram) before installing, or share the install command with your team. It adds no permission to publish or upload your diagrams. Your agent's own provider and tool permissions still apply.
 
 [Manual renderer installation](/getting-started/01-install) · [MCP and client setup](/agent/clients) · [Gallery](/gallery) · [简体中文](/zh/agent/skill)
-
-[Resume a saved project in a fresh session](/guides/claude-code-architecture-diagram#continue-from-a-saved-cloud-diagram). Move a reporting query to a replica and check that the name and position you chose in Studio survive.
 
 ---
 
@@ -2456,6 +2458,8 @@ Source: https://iso-topology.beauty/articles/edit-architecture-diagrams-with-ai
 A reproducible architecture-diagram edit: insert a queue between API and Worker, preserve existing positions, inspect the source diff, and reopen the editable project.
 
 [Try the edit in your browser](https://nexusfox88.github.io/iso-topology/?example=queue). Choose **Insert queue**, compare the two routes, then undo and redo. Download the project and reopen it. Look for **API → Queue → Worker** and five services in their original positions.
+
+To test your own edit, work on a copy of the [starting project](/assets/articles/queue-edit/before.isotopo.json) and [check the saved positions and ports offline](/evaluation).
 
 ## Which file do you have?
 
@@ -3689,6 +3693,8 @@ This is a focused application placement view. The load balancer tile represents 
 
 Use the size at which the figure will actually appear. At phone width, open the full SVG to read service labels; keep the surrounding question visible so the reader knows what to inspect. Choose a top-down view for a dense routing review if it is easier to trace. Choose isometric when the group surfaces make ownership or placement clearer for your audience.
 
+Checkout B calls Pricing B in its own zone. What changes when both zones share a writer? [Follow API B to the primary](/guides/agent-isometric-cloud-architecture) and switch views in the [two-zone database project](/assets/plates/aws-dual-az.isotopo.json).
+
 ## Try the comparison on your own model
 
 After [connecting an agent](/quickstart), ask:
@@ -3717,7 +3723,25 @@ Try a queue insertion, an AWS dead-letter queue and a logo swap. Inspect editabl
 
 Two revisions produce byte-identical SVGs. In one of them, the saved position of the worker has changed. How would you catch that in a pull request?
 
-[**Download the reviewer kit** · ZIP, 1.9 MiB](https://nexusfox88.github.io/iso-topology/files/3c2eab75afd1c1d2c8ea22502091d904a6f37f5c3f32a5e0ceb10dae8c653465/reviewer-v1.zip) · [Inspect the checker](https://nexusfox88.github.io/iso-topology/files/e64edb240ee6d313d6ff2a92d2a19144d43c0fb8fef342c783422232dc40495c/check.py) · [中文](/zh/evaluation)
+## Check your own edit
+
+[Download the offline checker · v2](https://nexusfox88.github.io/iso-topology/files/de14e73132f05393f807c2e0c72d7006b9aa11a17a3159d8534e6f47061aac26/reviewer-v2.zip). Allow ten minutes. Install Python 3.10+ and run `npm install -g @nexusfox88/iso-topology@0.30.0` before disconnecting. Unzip the kit and edit a copy outside it. Leave `answers/` closed.
+
+- [Reporting reads](/guides/claude-code-architecture-diagram#continue-from-a-saved-cloud-diagram) starts at `reads/start.isotopo.json`. Send Insights to the replica. Keep order writes on the primary.
+- [Insert a queue](/articles/edit-architecture-diagrams-with-ai) starts at `queue/start.isotopo.json`. Keep five nodes in place and send jobs to Worker.
+
+Run the matching line from the extracted folder. The checker compares ports and positions. Colors may differ. Inspect clearance by eye, as both queue drawings carry a routing warning.
+
+```sh
+python3 check.py reads ../mine/reads.isotopo.json
+python3 check.py queue ../mine/queue.isotopo.json
+```
+
+Run `python3 check.py` to replay two solutions and three counterexamples. This needs no model. For an agent trial, give a fresh session only the saved file and the task. Record its result separately.
+
+## Replay the original exercises
+
+[**Original exercises · v1** · ZIP, 1.9 MiB](https://nexusfox88.github.io/iso-topology/files/3c2eab75afd1c1d2c8ea22502091d904a6f37f5c3f32a5e0ceb10dae8c653465/reviewer-v1.zip) · [Inspect the checker](https://nexusfox88.github.io/iso-topology/files/e64edb240ee6d313d6ff2a92d2a19144d43c0fb8fef342c783422232dc40495c/check.py) · [中文](/zh/evaluation)
 
 ![The API sends jobs directly to Worker on the left and through Queue on the right. Five existing nodes keep their positions.](/assets/articles/queue-edit/comparison.svg)
 
@@ -5922,6 +5946,12 @@ Explore systems, visual styles and editable architecture templates.
 
 </div>
 
+<div className="iso-gallery-guides" role="group" aria-label="Guided edits">
+
+<a href="/guides/agent-isometric-cloud-architecture">Trace an AWS write ↗</a><a href="/guides/claude-code-architecture-diagram#continue-from-a-saved-cloud-diagram">Move a query to a replica ↗</a><a href="/articles/edit-architecture-diagrams-with-ai">Insert a queue ↗</a>
+
+</div>
+
 <div className="iso-filters">
 
 <label>Category <select><option value="All">All</option><option value="AWS">AWS</option><option value="Azure">Azure</option><option value="Google Cloud">Google Cloud</option><option value="Data">Data</option><option value="AI">AI</option><option value="Infrastructure">Infrastructure</option></select></label><span aria-live="polite">35 projects</span>
@@ -7706,6 +7736,8 @@ Trace a write across two Availability Zones in plan and isometric views of one A
 
 A customer saves an order through **Web B**. Follow the solid line out of **API B**. Which zone takes the write? Switch to the plan and trace the dashed line back to its source.
 
+Both views use [this two-zone AWS project](/assets/plates/aws-dual-az.isotopo.json). For the queue exercise below, start with the separate ECS application.
+
 <div className="iso-blueprint is-isometric not-prose" lang="en">
 <div className="iso-view-tools">
 <a href="/assets/plates/aws-dual-az.isotopo.json" download="aws-dual-az.isotopo.json">Download project ↓</a>
@@ -7717,7 +7749,7 @@ A customer saves an order through **Web B**. Follow the solid line out of **API 
 </div>
 </div>
 
-Both solid arrows end at **RDS primary**. The dashed arrow runs from primary to standby for synchronous replication. Both drawings come from one project. [Walk through failover and download the two slides](/solutions/aws-multi-az)
+Both solid arrows end at **RDS primary**. The dashed arrow runs from primary to standby for synchronous replication. [Walk through failover and download the two slides](/solutions/aws-multi-az)
 
 ## Add SQS in a separate ECS application diagram
 
@@ -8480,7 +8512,7 @@ Reports can tolerate replication lag. Orders must reach the writer. Yesterday yo
 
 Follow the lime line. This recording shows automated Studio controls followed by a local MCP script. The two Claude Code prompts below are exercises you can run separately.
 
-[Download the offline project](https://nexusfox88.github.io/iso-topology/files/51884a6aa263e1d21a1b8994c9acd7be63bd558979d7da768153f3fdce7571f9/handoff.zip) · [Browse the example repository](https://github.com/NexusFox88/iso-topology-diagrams-example/tree/main/cloud-handoff) · [Download the recording](/assets/read-routing/handoff.mp4)
+[Start from the Studio save](/assets/read-routing/studio.isotopo.json) · [Download the offline project](https://nexusfox88.github.io/iso-topology/files/51884a6aa263e1d21a1b8994c9acd7be63bd558979d7da768153f3fdce7571f9/handoff.zip) · [Browse the example repository](https://github.com/NexusFox88/iso-topology-diagrams-example/tree/main/cloud-handoff) · [Download the recording](/assets/read-routing/handoff.mp4)
 
 ### Check the change first
 
@@ -15974,7 +16006,11 @@ Skill 会要求 Agent 读取最新项目、保留稳定 ID 和布局状态，再
 
 ![在 API 与 Worker 之间增加队列，保留原有五个节点的位置](/assets/articles/queue-edit/comparison.png)
 
-这个独立的可复现案例为队列预留了空间。[查看修改前后的项目与验收](/articles/edit-architecture-diagrams-with-ai)，或尝试 [AWS 应用案例](/zh/guides/agent-isometric-cloud-architecture)。
+用[五节点工程](/assets/articles/queue-edit/before.isotopo.json)[重放这次编辑](/zh/articles/edit-architecture-diagrams-with-ai)。图里给 Queue 预留了空间，检查重开后五个节点有没有移位。
+
+[打开双区 AWS 工程](/assets/plates/aws-dual-az.isotopo.json)，请 Agent [追踪 API B 的跨区写入](/zh/guides/agent-isometric-cloud-architecture)。
+
+已有手动修改时，把 [Studio 保存的工程](/assets/read-routing/studio.isotopo.json)交给新会话。[只把报表查询切到副本](/zh/guides/claude-code-architecture-diagram#从保存的云架构图继续)，保留 Insights 的名字和锁定位置。
 
 ## 在 Studio 接手微调
 
@@ -15991,8 +16027,6 @@ npx --yes --package=@nexusfox88/iso-topology@latest isotopo studio path/to/proje
 Skill 和渲染器均使用 Apache-2.0 许可证。安装前可以[检查完整文件](https://github.com/NexusFox88/iso-topology-skills/tree/main/skills/draw-iso-diagram)，也可以把安装命令分享给团队。安装 Skill 不会额外授权发布或上传你的图；Agent 自身的模型服务和工具权限仍然适用。
 
 [手动安装渲染器](/zh/getting-started/01-install) · [MCP 与客户端接入](/zh/guides/agent-clients) · [作品示例](/gallery) · [English](/agent/skill)
-
-在新会话里接手保存好的工程，[把报表读取切换到副本，保留 Studio 中的改名和位置](/zh/guides/claude-code-architecture-diagram#从保存的云架构图继续)。
 
 ---
 
@@ -16035,6 +16069,8 @@ Source: https://iso-topology.beauty/zh/articles/edit-architecture-diagrams-with-
 从保存的项目出发，在 API 与 Worker 之间加入队列，检查源码差异，并在 Studio 中继续修改和保存。附前后图与可编辑文件。
 
 [直接在浏览器里加队列](https://nexusfox88.github.io/iso-topology/?example=queue)。点 **Insert queue**，对照修改前后的连线，再撤销、重做。下载项目，重新打开，检查五个原有节点的位置和 **API → Queue → Worker** 的方向。
+
+想检查自己的改动？把[原工程](/assets/articles/queue-edit/before.isotopo.json)另存一份，改完用[离线检查器](/zh/evaluation)核对节点位置和端口。
 
 ## 先看看手里的文件
 
@@ -16632,6 +16668,8 @@ Source: https://iso-topology.beauty/zh/concepts/why-isometric
 
 按文章或幻灯片中的实际尺寸检查。手机宽度下，打开完整 SVG 阅读服务标签；正文保留要解决的问题，帮助读者知道看哪里。密集布线评审可以选更容易追踪的俯视图；当底座让归属和部署位置更明确时，可以选等距图。
 
+这里 Checkout B 只调用同区的 Pricing B。如果两个区共用一个写入端点，路径会怎样变化？在[双区数据库示例](/zh/guides/agent-isometric-cloud-architecture)里沿 API B 找到主库，再用[同一份工程](/assets/plates/aws-dual-az.isotopo.json)切换视图。
+
 ## 在自己的模型上对照
 
 [连接 Agent](/zh/quickstart) 后，可以这样要求：
@@ -16659,7 +16697,25 @@ Source: https://iso-topology.beauty/zh/evaluation
 
 两份工程导出的 SVG 逐字节相同，其中一份却把 Worker 的保存坐标改了。评审同事提交的架构图时，你会怎么发现这个问题？
 
-[**下载评测包** · ZIP，1.9 MiB](https://nexusfox88.github.io/iso-topology/files/3c2eab75afd1c1d2c8ea22502091d904a6f37f5c3f32a5e0ceb10dae8c653465/reviewer-v1.zip) · [查看检查脚本](https://nexusfox88.github.io/iso-topology/files/e64edb240ee6d313d6ff2a92d2a19144d43c0fb8fef342c783422232dc40495c/check.py) · [English](/evaluation)
+## 检查自己的改图
+
+[下载离线检查包 v2](https://nexusfox88.github.io/iso-topology/files/de14e73132f05393f807c2e0c72d7006b9aa11a17a3159d8534e6f47061aac26/reviewer-v2.zip)。约十分钟。准备好 Python 3.10+ 和 `npm install -g @nexusfox88/iso-topology@0.30.0` 后即可断网。解压后，在新目录里编辑起始工程的副本，先不打开 `answers/`。
+
+- [报表查询](/zh/guides/claude-code-architecture-diagram#从保存的云架构图继续)用 `reads/start.isotopo.json`。让 Insights 读副本，订单仍写主库。
+- [插入队列](/zh/articles/edit-architecture-diagrams-with-ai)用 `queue/start.isotopo.json`。保留五个节点的位置，让 Queue 指向 Worker。
+
+在解压目录执行对应的一行。检查器按任务核对端口和位置，颜色可以不同。加队列前后都有走线净距警告，仍要放大检查。
+
+```sh
+python3 check.py reads ../mine/reads.isotopo.json
+python3 check.py queue ../mine/queue.isotopo.json
+```
+
+运行 `python3 check.py` 验证两个参考答案和三个反例。自测不调用模型。要验证跨会话编辑，请让另一个会话只看已保存的工程和题目，单独记录结果。
+
+## 重放原版练习
+
+[**原版练习包 · v1** · ZIP，1.9 MiB](https://nexusfox88.github.io/iso-topology/files/3c2eab75afd1c1d2c8ea22502091d904a6f37f5c3f32a5e0ceb10dae8c653465/reviewer-v1.zip) · [查看检查脚本](https://nexusfox88.github.io/iso-topology/files/e64edb240ee6d313d6ff2a92d2a19144d43c0fb8fef342c783422232dc40495c/check.py) · [English](/evaluation)
 
 ![左图中 API 直接把任务交给 Worker，右图中任务经过 Queue。五个原有节点位置不变。](/assets/articles/queue-edit/comparison.svg)
 
@@ -17766,6 +17822,8 @@ Source: https://iso-topology.beauty/zh/guides/agent-isometric-cloud-architecture
 
 用户在 **Web B** 保存订单。顺着 **API B** 的实线走，写入落在哪个可用区？切到平面图，再看虚线从哪里出发。
 
+两种视图共用[这份 AWS 双区工程](/assets/plates/aws-dual-az.isotopo.json)。如果要练习加队列，请用下文独立的 ECS 工程。
+
 <div className="iso-blueprint is-isometric not-prose" lang="zh">
 <div className="iso-view-tools">
 <a href="/assets/plates/aws-dual-az.isotopo.json" download="aws-dual-az.isotopo.json">下载工程 ↓</a>
@@ -17777,7 +17835,7 @@ Source: https://iso-topology.beauty/zh/guides/agent-isometric-cloud-architecture
 </div>
 </div>
 
-两条实线都指向 **RDS 主库**。跨区虚线从主库指向备用实例，表示同步复制。两张图共用一份工程。[查看故障切换分析和两页演示稿](/zh/solutions/aws-multi-az)
+两条实线都指向 **RDS 主库**。跨区虚线从主库指向备用实例，表示同步复制。[查看故障切换分析和两页演示稿](/zh/solutions/aws-multi-az)
 
 ## 在另一张 ECS 应用图里加上 SQS
 
@@ -18444,7 +18502,7 @@ isotopo studio start.isotopo.json
 
 录屏通过自动化操作 Studio，再用本地 MCP 脚本接手保存的工程。亮线是报表查询。下方两段提示词供你在 Claude Code 中实操，录屏没有调用 Claude Code。
 
-[下载离线工程](https://nexusfox88.github.io/iso-topology/files/51884a6aa263e1d21a1b8994c9acd7be63bd558979d7da768153f3fdce7571f9/handoff.zip) · [查看示例仓库](https://github.com/NexusFox88/iso-topology-diagrams-example/tree/main/cloud-handoff) · [下载录屏](/assets/read-routing/handoff.mp4)
+[从 Studio 保存的工程开始](/assets/read-routing/studio.isotopo.json) · [下载离线工程](https://nexusfox88.github.io/iso-topology/files/51884a6aa263e1d21a1b8994c9acd7be63bd558979d7da768153f3fdce7571f9/handoff.zip) · [查看示例仓库](https://github.com/NexusFox88/iso-topology-diagrams-example/tree/main/cloud-handoff) · [下载录屏](/assets/read-routing/handoff.mp4)
 
 ### 先检查改动
 

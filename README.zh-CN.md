@@ -42,6 +42,8 @@
 
 ## 在浏览器里改一处
 
+[追踪一次跨区写入](https://iso-topology.beauty/zh/guides/agent-isometric-cloud-architecture)。打开 [AWS 双区工程](docs/assets/plates/aws-dual-az.isotopo.json)，沿平面图找到 API B 的写入端点，再切到[等距图](docs/assets/plates/aws-dual-az.svg)看它跨过了哪个可用区边界。
+
 **[把报表查询切到只读副本](https://nexusfox88.github.io/iso-topology/?example=replica)** · [初始项目](docs/assets/read-routing/primary.isotopo.json)
 
 点击 **Read from Replica**。[对照修改前后的读写路径](https://iso-topology.beauty/zh/guides/open-source-architecture-diagram-tools)，确认报表从副本读取，订单仍写入主库。
@@ -73,7 +75,7 @@ Worker 把结果写入 Postgres。给后续要加的队列留出空间。
 
 手头已有代码？[看 Claude Code 跟踪一笔运单](https://iso-topology.beauty/zh/guides/claude-code-architecture-diagram)。Python 函数 `render_label()` 先写出 SVG，再往 SQLite 插入一行记录。打开[可编辑项目](docs/assets/claude-code/start.isotopo.json)，看看这两条箭头是否都从 Renderer 出发。
 
-[在新会话里接着改图](https://iso-topology.beauty/zh/guides/claude-code-architecture-diagram#从保存的云架构图继续)。只把报表查询切到只读副本，保留你在 Studio 中改过的名字和位置。
+[在新会话里接着改图](https://iso-topology.beauty/zh/guides/claude-code-architecture-diagram#从保存的云架构图继续)。只把报表查询切到只读副本，保留你在 Studio 中改过的名字和位置。 从 [Studio 保存的工程](docs/assets/read-routing/studio.isotopo.json)开始。
 
 ### 手动安装
 

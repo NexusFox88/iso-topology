@@ -86,6 +86,7 @@
   "d8acc9d58f2dd8f7244bbc2e9d208ae515403b0e36819fff8b395bf41aa4e06d/netbox-racks.zip": "docs/assets/handoffs/netbox-racks.zip",
   "da2d4dfe25305d9de5d3cd74c2404f09384b1a11b4fe5069aee444bd86c7c877/rack-move.en.vtt": "docs/assets/handoffs/rack-move.en.vtt",
   "dd5cf97218ab166885094216a8067508932c1f90c343f295d9251de80d48a500/claude-request.txt": "docs/assets/agent-handoff-0.23.8/claude-request.txt",
+  "de14e73132f05393f807c2e0c72d7006b9aa11a17a3159d8534e6f47061aac26/reviewer-v2.zip": "docs/assets/labs/reviewer-v2.zip",
   "e4840599c6533c68a0b07b0d73708d38e8680a6f9b3c7cc0c0d22e981008a033/webhook.zip": "tools/site_assets/archive/e4840599c6533c68a0b07b0d73708d38e8680a6f9b3c7cc0c0d22e981008a033/webhook.zip",
   "e54d4ca5804701c9127c51059e4c73c98bfdedeb1897af886cbfe298cba368a9/handoff-request.txt": "docs/assets/agent-session-2026-12-11/handoff-request.txt",
   "e64edb240ee6d313d6ff2a92d2a19144d43c0fb8fef342c783422232dc40495c/check.py": "tools/labs/reviewer/check.py",
