@@ -1100,6 +1100,16 @@
     }
   ],
   "excluded": {
+    "editor/clickhouse-plan.png": "VS Code 1.147 desktop capture with the installed iso-topology 0.2.0 extension on macOS.",
+    "editor/kubernetes-changed.png": "VS Code 1.147 desktop capture with the installed iso-topology 0.2.0 extension on macOS.",
+    "editor/kubernetes-hero.png": "VS Code 1.147 desktop capture with the installed iso-topology 0.2.0 extension on macOS.",
+    "editor/aws-changed.png": "VS Code 1.147 desktop capture with the installed iso-topology 0.2.0 extension on macOS.",
+    "editor/agent-changed.png": "VS Code 1.147 desktop capture with the installed iso-topology 0.2.0 extension on macOS.",
+    "editor/clickhouse-hero.png": "VS Code 1.147 desktop capture with the installed iso-topology 0.2.0 extension on macOS.",
+    "editor/graph-hero.png": "VS Code 1.147 desktop capture with the installed iso-topology 0.2.0 extension on macOS.",
+    "editor/office-inspect.png": "VS Code 1.147 desktop capture with the installed iso-topology 0.2.0 extension on macOS.",
+    "editor/kite-focus0.png": "VS Code 1.147 desktop capture with the installed iso-topology 0.2.0 extension on macOS.",
+    "editor/pipeline-focus1.png": "VS Code 1.147 desktop capture with the installed iso-topology 0.2.0 extension on macOS.",
     "handoffs/cache.png": "Generated from packaged SVG and checked by tools/gen-doc-images/handoffs.go.",
     "handoffs/elevation.png": "Generated from packaged SVG and checked by tools/gen-doc-images/handoffs.go.",
     "handoffs/jacks.png": "Generated from packaged SVG and checked by tools/gen-doc-images/handoffs.go.",

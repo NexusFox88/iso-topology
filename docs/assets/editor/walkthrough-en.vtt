@@ -1,0 +1,67 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.000
+Kubernetes. Find Service in the YAML by selecting it on the canvas.
+
+00:00:03.000 --> 00:00:05.000
+Follow the connection to Pod A.
+
+00:00:05.000 --> 00:00:09.000
+Plan shows the same Service with two backends.
+
+00:00:09.000 --> 00:00:13.000
+Switch back to Isometric. Export offers SVG and PNG.
+
+00:00:13.000 --> 00:00:17.000
+Open Edit diagram and select Pod A.
+
+00:00:17.000 --> 00:00:23.000
+Rename it Pod 01. Apply the edit, then save the project.
+
+00:00:23.000 --> 00:00:28.000
+AWS. Follow the work queue to the dead-letter queue.
+
+00:00:28.000 --> 00:00:33.000
+In Plan, distinguish the processing path from the failure path.
+
+00:00:33.000 --> 00:00:37.000
+Return to Isometric to see which group contains the queue.
+
+00:00:37.000 --> 00:00:42.000
+Select Work queue and change the label to Orders.
+
+00:00:42.000 --> 00:00:46.000
+Apply and save. The failure path still ends at Dead letters.
+
+00:00:46.000 --> 00:00:51.000
+SQL agent. Locate Check between Draft SQL and Run SQL.
+
+00:00:51.000 --> 00:00:56.000
+Follow the path in Plan. Check precedes execution.
+
+00:00:56.000 --> 00:01:01.000
+Return to Isometric and open the visual editor.
+
+00:01:01.000 --> 00:01:06.000
+Rename Check to Lint SQL to describe the intended check.
+
+00:01:06.000 --> 00:01:09.000
+Save the diagram. This only changes a label.
+
+00:01:09.000 --> 00:01:14.000
+Office network. Follow C17 from Access A to Build 02.
+
+00:01:14.000 --> 00:01:18.000
+Switch to Plan and open the editor.
+
+00:01:18.000 --> 00:01:22.000
+Select C17. Change its source to Access B and keep Build 02.
+
+00:01:22.000 --> 00:01:26.000
+Update the label to C17 · B08 and apply the change.
+
+00:01:26.000 --> 00:01:30.000
+Review changes compares the draft against Git.
+
+00:01:30.000 --> 00:01:35.000
+Check the new endpoint and eight unchanged routes. Return and save.
