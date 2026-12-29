@@ -1,0 +1,176 @@
+name: Desktop extension release
+run-name: Desktop ${{ inputs.version }} · ${{ inputs.mode }} · ${{ inputs.store }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Exact stable version from integrations/vscode/package.json
+        required: true
+        type: string
+      mode:
+        description: Rehearse builds locally, audit downloads public files, publish uploads missing targets
+        type: choice
+        options: [rehearse, audit, publish]
+        default: rehearse
+      store:
+        description: Registry for audit or publish
+        type: choice
+        options: [marketplace, open-vsx, both]
+        default: marketplace
+
+permissions:
+  contents: read
+
+concurrency:
+  group: desktop-release-${{ inputs.mode == 'publish' && 'production' || github.run_id }}
+  cancel-in-progress: false
+
+env:
+  VERSION: ${{ inputs.version }}
+
+jobs:
+  prepare:
+    if: github.repository == 'NexusFox88/iso-topology' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    outputs:
+      stores: ${{ steps.plan.outputs.stores }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - id: plan
+        env:
+          MODE: ${{ inputs.mode }}
+          STORE: ${{ inputs.store }}
+        run: |
+          python3 - <<'PY'
+          import json, os, sys
+          sys.path.insert(0, 'integrations/vscode')
+          import registry
+          version = os.environ['VERSION']
+          registry.manifest_version(version)
+          mode, store = os.environ['MODE'], os.environ['STORE']
+          if store not in (*registry.STORES, 'both') or mode not in ('rehearse', 'audit', 'publish'):
+              sys.exit('Invalid release mode or registry')
+          receipt = registry.ROOT / f'distribution/vscode/{version}.sha256'
+          if mode == 'publish' and receipt.exists():
+              sys.exit('Already released. Select audit to test the public packages.')
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
+              print('stores=' + json.dumps(registry.STORES if store == 'both' else [store]), file=out)
+              print('build=' + str(mode != 'audit' or not receipt.exists()).lower(), file=out)
+          PY
+      - run: python3 -m unittest discover -s integrations/vscode
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-go@v5
+        if: steps.plan.outputs.build == 'true'
+        with:
+          go-version: '1.26.2'
+      - name: Build and verify the three stable VSIX files
+        if: steps.plan.outputs.build == 'true'
+        env:
+          CGO_ENABLED: '0'
+        run: |
+          npm ci --prefix integrations --ignore-scripts --no-audit --no-fund
+          GOOS=linux GOARCH=amd64 bash integrations/vscode/package.sh stable
+          GOOS=windows GOARCH=amd64 bash integrations/vscode/package.sh stable
+          GOOS=darwin GOARCH=arm64 bash integrations/vscode/package.sh stable
+          python3 integrations/vscode/registry.py check "$VERSION"
+          bash integrations/vscode/smoke.sh dist/vscode/stable dist/smoke
+      - name: Record immutable artifact checksums
+        run: |
+          mkdir -p dist/vscode/stable
+          if [[ -f "distribution/vscode/$VERSION.sha256" && ! -f dist/vscode/stable/iso-topology-linux-x64.vsix ]]; then
+            cp "distribution/vscode/$VERSION.sha256" dist/vscode/stable/
+          fi
+          echo "$GITHUB_SHA" > dist/vscode/stable/source.txt
+          cat dist/vscode/stable/*.sha256 >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stable-desktop
+          path: dist/vscode/stable/
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.plan.outputs.build == 'true'
+        with:
+          name: desktop-smoke
+          path: dist/smoke/
+
+  publish:
+    needs: prepare
+    if: inputs.mode == 'publish' && github.ref == 'refs/heads/main'
+    environment: extension-production
+    permissions:
+      contents: read
+      id-token: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      max-parallel: 1
+      fail-fast: false
+      matrix:
+        store: ${{ fromJSON(needs.prepare.outputs.stores) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/download-artifact@v4
+        with:
+          name: stable-desktop
+          path: dist/vscode/stable
+      - name: Publish the tested packages using the registry's trusted workflow
+        env:
+          STORE: ${{ matrix.store }}
+        run: |
+          test "$(cat dist/vscode/stable/source.txt)" = "$GITHUB_SHA"
+          npm ci --prefix integrations --ignore-scripts --no-audit --no-fund
+          python3 integrations/vscode/registry.py publish "$VERSION" --store "$STORE"
+
+  verify:
+    needs: [prepare, publish]
+    if: >-
+      !cancelled() && needs.prepare.result == 'success' &&
+      (inputs.mode == 'audit' || (inputs.mode == 'publish' && needs.publish.result == 'success'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 70
+    strategy:
+      fail-fast: false
+      matrix:
+        store: ${{ fromJSON(needs.prepare.outputs.stores) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/download-artifact@v4
+        with:
+          name: stable-desktop
+          path: dist/vscode/stable
+      - name: Download from the public registry and check all three targets
+        env:
+          STORE: ${{ matrix.store }}
+          WAIT: ${{ inputs.mode == 'publish' && '1200' || '0' }}
+        run: |
+          python3 integrations/vscode/registry.py audit "$VERSION" --store "$STORE" --wait "$WAIT"
+          cd "dist/vscode/stable/$STORE"
+          sha256sum *.vsix >> "$GITHUB_STEP_SUMMARY"
+      - name: Install the public Linux VSIX, edit a device and export both projections
+        env:
+          STORE: ${{ matrix.store }}
+        run: |
+          npm ci --prefix integrations --ignore-scripts --no-audit --no-fund
+          bash integrations/vscode/smoke.sh "dist/vscode/stable/$STORE" dist/installed
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: installed-${{ matrix.store }}
+          path: dist/installed/

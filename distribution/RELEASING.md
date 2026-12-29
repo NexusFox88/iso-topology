@@ -100,25 +100,69 @@ release or workflow summary. Label a download **preview** and a submission
 
 ### VS Code and Open VSX
 
-1. Match the publisher ID to `NexusFox88` in the [desktop manifest](../integrations/vscode/package.json).
-   Check the [Marketplace publisher account](https://marketplace.visualstudio.com/manage/publishers/)
-   before creating an ID. For [Open VSX](https://github.com/eclipse-openvsx/openvsx/wiki/Publishing-Extensions),
-   link the matching GitHub and Eclipse accounts, have the publisher review
-   and accept the agreement, then create or confirm the namespace.
-2. Run `npm ci --prefix integrations --ignore-scripts --no-audit --no-fund`.
-   Use `bash integrations/vscode/package.sh stable` on each release target.
-   The [packager](../integrations/vscode/package.sh) reads the CLI version from
-   [release.json](release.json) and writes stable packages to `dist/vscode/stable/`.
-   Running without an argument builds a preview in `dist/vscode/`.
-   The [verifier](../integrations/vscode/check_package.py) checks the channel,
-   target, identity and contents. Test the stable packages before upload.
-3. Check the VSIX and its checksum for `darwin-arm64`, `linux-x64` and `win32-x64`.
-   [Upload the VSIX files to Marketplace](https://code.visualstudio.com/api/working-with-extensions/publishing-extension)
-   and submit the matching files separately with `ovsx publish` for Open VSX.
-4. Search for `NexusFox88.iso-topology` in each intended editor. Verify the
-   installed version and platform. In a trusted scratch folder, follow the
-   [office walkthrough](../integrations/vscode/README.md), edit a device, undo,
-   and export both views. Check Cursor discovery in Cursor itself.
+Both registries use `NexusFox88.iso-topology`. Keep the [desktop manifest](../integrations/vscode/package.json)
+and the [repository](https://github.com/NexusFox88/iso-topology) under the same publisher.
+An engine release does not publish a desktop extension.
+
+#### Publish from main
+
+1. Set a new stable extension version in the desktop manifest. Merge the change
+   after Integration contracts passes. In [Desktop extension release](../.github/workflows/publish-vscode.yml),
+   select `main`, enter that exact version without a leading `v`, and run
+   `rehearse`. Review the Linux editor screenshots, source SHA and three checksums.
+2. Run `publish` on the same commit. Select `marketplace`, `open-vsx` or `both`.
+   The run builds once on Linux for macOS arm64, Linux x64 and Windows x64.
+   It installs the Linux VSIX in a fresh VS Code profile before either upload.
+   Both registries receive the same tested files. The job checks all existing
+   targets first. An exact match is skipped. A conflicting checksum stops publication.
+3. Check the public download job for each registry. It checks the exact version,
+   platform and SHA-256 for all three downloads, then installs the downloaded
+   Linux VSIX, edits the Office project and exports both views. Keep the run URL,
+   checksums and screenshots with the release. Linux tests do not establish native
+   macOS or Windows behavior.
+4. Once both channels are public, preserve the three checksum lines from the
+   release artifact as `distribution/vscode/<version>.sha256` for future audits.
+   Never replace an existing checksum to silence a mismatch. Use `audit` to
+   recheck downloads without publishing. With no saved checksums the workflow
+   builds comparison packages. Archive metadata can differ between builds.
+   The 0.2.0 checksums identify the original three VSIX files submitted to both
+   registries. They also block any automated re-upload of that version.
+
+If a store is slow, check its dashboard before retrying. Re-run failed jobs
+in the original run to reuse the exact artifacts. If a version is inactive,
+resolve the registry review before trying to publish again. Never delete an
+existing version as a recovery step. Use a new patch for a changed package.
+
+#### Publisher access and recovery
+
+| Registry | Account and recovery | Trusted publishing |
+| --- | --- | --- |
+| [Visual Studio Marketplace](https://marketplace.visualstudio.com/manage/publishers/NexusFox88) | A Microsoft account with publisher access. An owner manages membership and can revoke a workflow policy. | In Trusted Publishing, create a GitHub Actions policy for the release workflow below. [Microsoft guide](https://code.visualstudio.com/api/working-with-extensions/publishing-extension#secure-automated-publishing) |
+| [Open VSX](https://open-vsx.org/user-settings/profile) | Sign in with GitHub, link the matching [Eclipse account](https://accounts.eclipse.org/user/edit) and sign the publisher agreement. Claim namespace ownership and confirm an active extension version. | Register the extension under [Trusted Publishers](https://open-vsx.org/user-settings/trusted-publishers). A contributor cannot set this up. [Open VSX guide](https://github.com/eclipse-openvsx/openvsx/wiki/Trusted-Publishing) |
+
+Bind each policy to owner `NexusFox88`, repository `iso-topology`, workflow
+`publish-vscode.yml` and environment `extension-production`. Restrict that
+GitHub environment to the `main` branch and exclude tags. Only the publishing
+job needs `id-token: write`. Never store personal account details, browser
+sessions or access tokens in the repository. If a policy stops matching,
+check the workflow filename and environment on both sides before changing it.
+For a first publication, use the owner dashboards and the same verified VSIX
+files. Open VSX can accept an upload before activating it.
+
+#### Local checks and editor discovery
+
+Run `npm ci --prefix integrations --ignore-scripts --no-audit --no-fund`
+and `bash integrations/vscode/package.sh stable` on each target or set
+`CGO_ENABLED=0`, `GOOS` and `GOARCH` for cross-compilation. Omitting
+`stable` builds a preview. Run `python3 -m unittest discover -s integrations/vscode`.
+To check public files, run `python3 integrations/vscode/registry.py audit 0.2.0 --store marketplace`
+or substitute `open-vsx` and the current manifest version.
+
+Search for `@id:NexusFox88.iso-topology` in each editor. In Cursor use a
+Classic editor window (`cursor --classic`). Record discovery and installation
+from a VSIX separately. In a trusted local folder follow the
+[Office walkthrough](../integrations/vscode/README.md), undo a device edit,
+save and reopen, and export both projections.
 
 ### SDK and documentation frameworks
 
