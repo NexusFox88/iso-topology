@@ -64,6 +64,10 @@ def inspect_mac(kit, meta):
 
 
 def exercise(kit, meta):
+    renderer = kit / "bin" / ("isotopo.exe" if os.name == "nt" else "isotopo")
+    actual = subprocess.check_output([renderer, "version"], text=True).strip()
+    if actual != "isotopo " + meta["cli"]:
+        raise ValueError(f"Office CLI version mismatch: expected {meta['cli']}, got {actual}")
     vault = kit / "Office"
     project = vault / "Network/office.isotopo.json"
     candidate = project.parent / "proposal/candidate.isotopo.json"

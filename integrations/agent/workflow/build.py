@@ -37,7 +37,7 @@ def versions(dist, platform):
         "platform": platform,
         "desktopVSIX": json.loads((INTEGRATIONS / "vscode/package.json").read_bytes())["version"],
         "obsidian": json.loads((INTEGRATIONS / "obsidian/manifest.json").read_bytes())["version"],
-        "cli": "0.29.1+bridge.1",
+        "cli": json.loads((ROOT / "distribution/release.json").read_bytes())["version"],
         "approved": receipt["after"],
         "policy": digest(policy),
         "views": views,
