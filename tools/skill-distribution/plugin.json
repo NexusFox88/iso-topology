@@ -1,7 +1,7 @@
 {
   "name": "iso-topology",
   "description": "Create an editable cloud diagram, refine it in Studio, and verify the next change.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "author": {
     "name": "NexusFox88"
   },

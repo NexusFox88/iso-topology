@@ -3,7 +3,7 @@
     "command": "npx",
     "args": [
       "--yes",
-      "--package=@nexusfox88/iso-topology@0.30.0",
+      "--package=@nexusfox88/iso-topology@0.31.0",
       "isotopo-mcp"
     ]
   }
