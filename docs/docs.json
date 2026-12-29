@@ -402,6 +402,118 @@
   },
   "redirects": [
     {
+      "source": "/assets/articles/room-to-dream/sources.zip",
+      "destination": "https://nexusfox88.github.io/iso-topology/files/97705f053ce7693f26a45751f0df4df80354bc5e132f4838f37c8a2bf13e23ca/sources.zip"
+    },
+    {
+      "source": "/assets/claude-code/en.vtt",
+      "destination": "https://nexusfox88.github.io/iso-topology/files/d310b6995f610ea14090705b63978821ba9574a3b1db42e8bbba9e13b93311e8/en.vtt"
+    },
+    {
+      "source": "/assets/claude-code/zh.vtt",
+      "destination": "https://nexusfox88.github.io/iso-topology/files/b415fe7f7551066a5959ce159593d5cc6b9c4c85bac8e7804d0ea7892d88834f/zh.vtt"
+    },
+    {
+      "source": "/assets/eks/en.vtt",
+      "destination": "https://nexusfox88.github.io/iso-topology/files/2d240b2846632662eac8fa1e16d692e4e9529afd793d2555b2c1b2cfee0025b9/en.vtt"
+    },
+    {
+      "source": "/assets/eks/zh.vtt",
+      "destination": "https://nexusfox88.github.io/iso-topology/files/17f15318ac98127f39b49afa649ce010346345df688caeb73244ebb7c434f251/zh.vtt"
+    },
+    {
+      "source": "/assets/handoff-captions-en.vtt",
+      "destination": "https://nexusfox88.github.io/iso-topology/files/23d16bff0bf37ae2e53ce682df190117424a83c4ee2f0e01aa71de57c76741e8/handoff-captions-en.vtt"
+    },
+    {
+      "source": "/assets/handoff-captions-zh.vtt",
+      "destination": "https://nexusfox88.github.io/iso-topology/files/13e32f74ea7d880a35d339f3a96d0fe38140ed7cc47cad0d779914332ae8cf3d/handoff-captions-zh.vtt"
+    },
+    {
+      "source": "/assets/handoffs/aws-briefing.zip",
+      "destination": "https://nexusfox88.github.io/iso-topology/files/7a54f0c031b5440b3ba4d6cf82bf5d30726f28824dc07051794df0794b607487/aws-briefing.zip"
+    },
+    {
+      "source": "/assets/handoffs/cache-change.zip",
+      "destination": "https://nexusfox88.github.io/iso-topology/files/359a193ff5e3def82b0f6b69ef3da521c92e1055dd2aa88b55ce396907cae33c/cache-change.zip"
+    },
+    {
+      "source": "/assets/handoffs/netbox-racks.zip",
+      "destination": "https://nexusfox88.github.io/iso-topology/files/d8acc9d58f2dd8f7244bbc2e9d208ae515403b0e36819fff8b395bf41aa4e06d/netbox-racks.zip"
+    },
+    {
+      "source": "/assets/handoffs/payment-views.zip",
+      "destination": "https://nexusfox88.github.io/iso-topology/files/9fe5677364a4f5de0fab0126a0dda1bbfb7302ad8bdc3ca2d02166d875e52dc3/payment-views.zip"
+    },
+    {
+      "source": "/assets/handoffs/rack-briefing.zip",
+      "destination": "https://nexusfox88.github.io/iso-topology/files/738a4c143fd6f1f94b8bee6651461edfebf437517ed8b42a569647303ac1e17e/rack-briefing.zip"
+    },
+    {
+      "source": "/assets/handoffs/rack-move.en.vtt",
+      "destination": "https://nexusfox88.github.io/iso-topology/files/da2d4dfe25305d9de5d3cd74c2404f09384b1a11b4fe5069aee444bd86c7c877/rack-move.en.vtt"
+    },
+    {
+      "source": "/assets/handoffs/rack-move.zh.vtt",
+      "destination": "https://nexusfox88.github.io/iso-topology/files/072bf2d33d109837abb3aec447167520670465183abfea9a7df1d862de4e3bd0/rack-move.zh.vtt"
+    },
+    {
+      "source": "/assets/home-workflow/studio-en.vtt",
+      "destination": "https://nexusfox88.github.io/iso-topology/files/31bab94a00f7706d4784dbef396a5da429494b43ef54f5945c1b4d04b1c2d417/studio-en.vtt"
+    },
+    {
+      "source": "/assets/home-workflow/studio-zh.vtt",
+      "destination": "https://nexusfox88.github.io/iso-topology/files/c3969f63ee0eccc2e96bd063f48e354e56bccdbcbf0ea5d16140eaa9a6d8e2e1/studio-zh.vtt"
+    },
+    {
+      "source": "/assets/kite/en.vtt",
+      "destination": "https://nexusfox88.github.io/iso-topology/files/18a9fecb609475f16d287da1de5f2d391a960a6df134842958a09f316118fbba/en.vtt"
+    },
+    {
+      "source": "/assets/kite/zh.vtt",
+      "destination": "https://nexusfox88.github.io/iso-topology/files/55b0cc3cea16f8d46b96ece80a8a119734c0ae7bb744e754bbe48c494fd108c2/zh.vtt"
+    },
+    {
+      "source": "/assets/labs/aws-v2.zip",
+      "destination": "https://nexusfox88.github.io/iso-topology/files/a6c1e5e7edd181c404395cfa7a729ba83ddece91b6d608dca5b485fb7ba63658/aws-v2.zip"
+    },
+    {
+      "source": "/assets/labs/claude-labels-v1.zip",
+      "destination": "https://nexusfox88.github.io/iso-topology/files/bf2e918679ade888702c6a286454b321866447f5ed1726df1e29fdbd86c1813b/claude-labels-v1.zip"
+    },
+    {
+      "source": "/assets/labs/handoff-v1.zip",
+      "destination": "https://nexusfox88.github.io/iso-topology/files/4b08bcb9ce1fe942b436171a9b2e161ed6559a432ba312a25a04067c0c186c33/handoff-v1.zip"
+    },
+    {
+      "source": "/assets/labs/kite-v1.zip",
+      "destination": "https://nexusfox88.github.io/iso-topology/files/f83762963eab1d70b0919be77a55a912257e21f701eb0680d75f2e92c0ac8181/kite-v1.zip"
+    },
+    {
+      "source": "/assets/labs/queue-v3.zip",
+      "destination": "https://nexusfox88.github.io/iso-topology/files/00c2d679f4a2d0e389437476425294032499a5529074c58b2811fab4e6f171e2/queue-v3.zip"
+    },
+    {
+      "source": "/assets/labs/read-routing-v2.zip",
+      "destination": "https://nexusfox88.github.io/iso-topology/files/7dafd1f23e5abe40886fa43c7da582a6fc2a897be3ae276feb21caf2b0795e0a/read-routing-v2.zip"
+    },
+    {
+      "source": "/assets/labs/reviewer-v1.zip",
+      "destination": "https://nexusfox88.github.io/iso-topology/files/3c2eab75afd1c1d2c8ea22502091d904a6f37f5c3f32a5e0ceb10dae8c653465/reviewer-v1.zip"
+    },
+    {
+      "source": "/assets/office-network/c17-en.vtt",
+      "destination": "https://nexusfox88.github.io/iso-topology/files/99bb247db95c67bc81e8afa2c23caf162ac9a8d5bdc558a52ed3fb3f2b8e4826/c17-en.vtt"
+    },
+    {
+      "source": "/assets/office-network/c17-zh.vtt",
+      "destination": "https://nexusfox88.github.io/iso-topology/files/63c4b47cfe79b99c01d225a74c51eea5d7cbc0bda4f252249b781884076c6af0/c17-zh.vtt"
+    },
+    {
+      "source": "/assets/office-network/office-network.zip",
+      "destination": "https://nexusfox88.github.io/iso-topology/files/1f2bbc9ea7dda5ba0e81aebb45a63b24794092c28365143e5fe2c0a5cec934ce/office-network.zip"
+    },
+    {
       "source": "/introduction",
       "destination": "/"
     },

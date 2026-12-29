@@ -2049,6 +2049,8 @@ The skill and renderer are Apache-2.0 licensed. [Inspect all skill files](https:
 
 [Manual renderer installation](/getting-started/01-install) · [MCP and client setup](/agent/clients) · [Gallery](/gallery) · [简体中文](/zh/agent/skill)
 
+[Resume a saved project in a fresh session](/guides/claude-code-architecture-diagram#continue-from-a-saved-cloud-diagram). Move a reporting query to a replica and check that the name and position you chose in Studio survive.
+
 ---
 
 ## Codex → Studio → Claude: keep the same architecture
@@ -2453,9 +2455,24 @@ Source: https://iso-topology.beauty/articles/edit-architecture-diagrams-with-ai
 
 A reproducible architecture-diagram edit: insert a queue between API and Worker, preserve existing positions, inspect the source diff, and reopen the editable project.
 
-We added a queue between API and Worker. Then we broke the saved project in two ways. One mistake produced a byte-identical SVG. The other kept the arrow count exactly right and sent jobs to the database.
+[Try the edit in your browser](https://nexusfox88.github.io/iso-topology/?example=queue). Choose **Insert queue**, compare the two routes, then undo and redo. Download the project and reopen it. Look for **API → Queue → Worker** and five services in their original positions.
 
-The before and after projects below contain the same client, API, Redis, Postgres and worker. Download them to follow along or compare the source diff.
+## Which file do you have?
+
+| Starting file | Make one change and check it |
+| --- | --- |
+| `.isotopo.json` | Open a copy in [Studio](/guides/studio). Keep its layout and locks. Save, reopen and compare the endpoints. |
+| iso-topology YAML | Render the original first. Edit a copy, keep IDs and offsets, then render again and compare both drawings. |
+| D2 | Edit the relationship in the [source pane](/guides/cli-quickstart) of a copy. Reopen it to check automatic layout. Rebuild in YAML for full canvas editing. |
+| Mermaid | In your Mermaid editor, replace the direct edge with `API --> Queue --> Worker`. Save a copy and render it again. |
+| draw.io | Split the connector in a copy in diagrams.net. Reopen it and check arrow direction. Keep the original file. The simplified draw.io export from iso-topology is one-way. |
+| PNG or ordinary SVG | Ask for the source. If it's gone, redraw the affected path, confirm each endpoint and save a new project. |
+
+If you only need to change where an arrow ends, try [moving a reporting query to a replica](/guides/open-source-architecture-diagram-tools#move-just-the-reporting-query).
+
+## What can you tell from the pictures?
+
+The replay below uses two saved projects. We also broke the proposal in two ways. One mistake produced a byte-identical SVG. The other kept the arrow count exactly right and sent jobs to the database.
 
 ![Before and after adding a queue, with matched scale, colors and existing node positions](/assets/articles/queue-edit/comparison.svg)
 
@@ -2604,15 +2621,6 @@ python3 check.py before.isotopo.json wrong.isotopo.json
 An image comparison misses the second row. Counting arrows misses the third. Read the saved coordinates before rendering, then check the start and end of each exported arrow.
 
 For an exact match on ports and styles, [compare a proposed edit with an approved project in GitHub Actions](/articles/verify-architecture-diagram-changes).
-
-## Which file do you have?
-
-- **An iso-topology project.** Make a copy of the `.isotopo.json` file. It keeps the source and the layout together. Replace the download step in the prompt below with the path to your copy.
-- **iso-topology YAML.** Keep the node IDs and any explicit positions. Render the original first so you can compare the two layouts. If you saved a project alongside it, start there.
-- **A draw.io or Mermaid file.** For a single change, edit the original where it was made. In draw.io, split the connector around a new queue. In Mermaid, replace `API --> Worker` with `API --> Queue --> Worker` and check the layout after rendering.
-- **A screenshot or exported SVG alone.** Ask for the source file. If it is gone, reconstruct the affected path and confirm its endpoints before drawing the new version.
-
-If you only need to change where an arrow ends, try [moving a reporting query to a replica](/guides/open-source-architecture-diagram-tools#move-just-the-reporting-query).
 
 ## Try it with your agent
 
@@ -7694,11 +7702,26 @@ See [the pull request that first failed on the missing Redis node, then passed a
 ## Draw an editable AWS architecture diagram
 Source: https://iso-topology.beauty/guides/agent-isometric-cloud-architecture
 
-Create an editable AWS diagram, then add SQS without moving the existing services. Includes official AWS icons, before-and-after projects, and local Studio steps.
+Trace a write across two Availability Zones in plan and isometric views of one AWS project. Then try an ECS and SQS edit in a separate application diagram.
 
-Should an API wait for a slow worker? Start with two ECS services that talk directly. Then put Amazon SQS between them and compare the request paths.
+A customer saves an order through **Web B**. Follow the solid line out of **API B**. Which zone takes the write? Switch to the plan and trace the dashed line back to its source.
 
-Reviewing a deployment instead? [Trace a request across two Availability Zones](#trace-a-request-across-two-zones).
+<div className="iso-blueprint is-isometric not-prose" lang="en">
+<div className="iso-view-tools">
+<a href="/assets/plates/aws-dual-az.isotopo.json" download="aws-dual-az.isotopo.json">Download project ↓</a>
+<div className="iso-view-choice"><button type="button" data-swap="">Show plan</button><button type="button" data-pair="" aria-pressed="false">Compare</button></div>
+</div>
+<div className="iso-drawings" aria-live="polite">
+<div className="iso-drawing"><a href="/assets/solutions/aws-dual-az-plan.svg" target="_blank" rel="noopener"><img src="/assets/solutions/aws-dual-az-plan.png" alt="Both APIs write to RDS primary. The dashed purple line carries replication." /></a><div className="iso-legend"><a href="/assets/solutions/aws-dual-az-plan.svg" target="_blank" rel="noopener">Plan SVG ↗</a> Both APIs write to RDS primary. The dashed purple line carries replication.</div></div>
+<div className="iso-drawing"><a href="/assets/plates/aws-dual-az.svg" target="_blank" rel="noopener"><img src="/assets/plates/aws-dual-az.png" alt="The two private tiers sit in different zones. The write from API B crosses the gap." /></a><div className="iso-legend"><a href="/assets/plates/aws-dual-az.svg" target="_blank" rel="noopener">Isometric SVG ↗</a> The two private tiers sit in different zones. The write from API B crosses the gap.</div></div>
+</div>
+</div>
+
+Both solid arrows end at **RDS primary**. The dashed arrow runs from primary to standby for synchronous replication. Both drawings come from one project. [Walk through failover and download the two slides](/solutions/aws-multi-az)
+
+## Add SQS in a separate ECS application diagram
+
+Here the API calls a worker directly. You'll put a queue between them. Start by renaming the API.
 
 [Edit this AWS diagram in your browser](https://nexusfox88.github.io/iso-topology/?example=aws). Rename **API / ECS** to **Orders**, apply the label and download the SVG. Save the project to continue in [Studio](./studio.md).
 
@@ -8282,6 +8305,8 @@ Source: https://iso-topology.beauty/guides/choose-format
 
 Choose a source format for graph authoring, visual editing, programmatic generation, and the agent repair loop.
 
+Already have a diagram? [Choose the shortest edit for your file](/articles/edit-architecture-diagrams-with-ai#which-file-do-you-have). Keep a saved `.isotopo.json` project together with its layout history.
+
 Start with **D2** for a small relationship graph. Choose **YAML** when an agent will repair the scene or a person will adjust it in Studio. Use **JSON** when another program produces the composition.
 
 | Task | D2 | YAML | JSON |
@@ -8325,6 +8350,8 @@ To move a D2 graph into YAML, re-author its nodes and connections using the comp
 Source: https://iso-topology.beauty/guides/claude-code-architecture-diagram
 
 Trace a Python label printer to its SVG and SQLite outputs. Rename a node in Studio, then sketch a queued version without moving the existing steps.
+
+Already have a Studio project? [Continue from a saved cloud diagram](#continue-from-a-saved-cloud-diagram)
 
 A shipping label appears on disk, but the job history is empty. Where would you look? In this example the same function writes the file **before** it inserts the database row. Start by drawing those two writes.
 
@@ -8441,6 +8468,65 @@ We prepared this reference by editing the saved project. The only connection rep
 
 For a cloud version, [put SQS between two ECS services](/guides/agent-isometric-cloud-architecture). To switch agents mid-edit, [follow a project from Codex through Studio to Claude Code](/agent/skill-handoff).
 
+## Continue from a saved cloud diagram
+
+Reports can tolerate replication lag. Orders must reach the writer. Yesterday you dragged Reports in Studio and renamed it **Insights**. Today a fresh Claude Code session needs to move just the reporting query. Which file should it open?
+
+<video controls playsInline preload="none" crossOrigin="anonymous" poster="/assets/read-routing/handoff.png" data-caption-en="https://nexusfox88.github.io/iso-topology/files/4c9913431e08707b819e0dea94ebfe77b57e0a0f43d0544dc9890ccb8df5606f/en.vtt" data-caption-zh="https://nexusfox88.github.io/iso-topology/files/9fc85adfaf67b6282182dcce3a774ac423b64ea008f8d6b87dee13d5c1a81059/zh.vtt" aria-label="Rename Reports in Studio and move its query to the replica">
+<source src="/assets/read-routing/handoff.mp4" type="video/mp4" />
+<track kind="captions" src="https://nexusfox88.github.io/iso-topology/files/4c9913431e08707b819e0dea94ebfe77b57e0a0f43d0544dc9890ccb8df5606f/en.vtt" srcLang="en" label="English" />
+<track kind="captions" src="https://nexusfox88.github.io/iso-topology/files/9fc85adfaf67b6282182dcce3a774ac423b64ea008f8d6b87dee13d5c1a81059/zh.vtt" srcLang="zh" label="中文" />
+</video>
+
+Follow the lime line. This recording shows automated Studio controls followed by a local MCP script. The two Claude Code prompts below are exercises you can run separately.
+
+[Download the offline project](https://nexusfox88.github.io/iso-topology/files/51884a6aa263e1d21a1b8994c9acd7be63bd558979d7da768153f3fdce7571f9/handoff.zip) · [Browse the example repository](https://github.com/NexusFox88/iso-topology-diagrams-example/tree/main/cloud-handoff) · [Download the recording](/assets/read-routing/handoff.mp4)
+
+### Check the change first
+
+Run these commands in the extracted folder with Node.js, npm and Python 3.10 or newer. Once installed, the replay works offline.
+
+```bash
+npm install --global @nexusfox88/iso-topology@0.30.0
+isotopo --version
+python3 replay.py
+isotopo review studio.isotopo.json proposed.isotopo.json
+```
+
+The replay checks all five positions, the renamed node, its lock and four unaffected routes. It also sends an order write to the replica on purpose. The second PASS means the verifier caught that mistake.
+
+### First session, draw the current system
+
+The sample Terraform inventory says a replica exists. The application config tells you whether anyone reads it. Give Claude Code this request.
+
+```text
+Read topology.tf and application.json. Check current.yaml against them.
+Trace ALB to both ECS services, the order write, the report read and RDS replication.
+Show the evidence for each edge. Both services currently use Primary.
+Run isotopo design current.yaml first and show me the SVG.
+```
+
+Copy `first/project.isotopo.json` to `working.isotopo.json`. Run `isotopo studio working.isotopo.json`, drag Reports to the right and rename it Insights. Wait for the save and reopen to check both edits. To use the exact position in the recording, copy `studio.isotopo.json` from the download instead.
+
+### Fresh session, change just the read
+
+Close the first session. Start in a new directory with only `working.isotopo.json`, `topology.tf` and `application.json`.
+
+```text
+Start from the source and layout_state in working.isotopo.json.
+Keep my labels, positions and locks. Replace reports.port-back → primary.port-front
+with reports.port-right → replica.port-front. Keep Orders on Primary.
+Save a separate mine.isotopo.json, render it and show the isotopo review diff.
+Leave the application configuration, original project and all other routes alone.
+```
+
+Copy `expected.json` from the download into this directory. The rule checks the ports and protects existing routes. If a route changed, inspect its bends before accepting the proposal.
+
+```bash
+isotopo verify working.isotopo.json mine.isotopo.json --expect expected.json
+isotopo studio mine.isotopo.json
+```
+
 ---
 
 ## Render a D2 diagram with the CLI
@@ -8504,7 +8590,7 @@ Open `out/topology.html` in your browser to inspect the diagram. Use
 isotopo serve services.d2
 ```
 
-Open [http://localhost:8731](http://localhost:8731). Studio provides live source editing and preview. For the full canvas-editing workflow, use YAML; see [Choose a format](/guides/choose-format). Parseable source edits automatically save to the bound file. See the [Studio guide](/guides/studio)
+Open [http://localhost:8731](http://localhost:8731). Edit D2 labels and connections in the source pane and check the live preview. Keep a copy before editing. For full canvas editing, rebuild in YAML. See [Choose a format](/guides/choose-format). Parseable source edits automatically save to the bound file. See the [Studio guide](/guides/studio)
 for the supported editing operations and save behavior.
 
 Change `API Gateway` to `Public API` in the source editor and check that the label updates. You have now completed the first edit-and-render loop.
@@ -11196,6 +11282,8 @@ For implementation and browser tests, see the [development guide](https://github
 ## Walk through a request
 
 Select a connection and [animate a path](/guides/animate-a-path). You can change the hold on one step, try another projection and take the editable score home with the project.
+
+[Choose an editing path for D2, Mermaid, draw.io or a screenshot](/articles/edit-architecture-diagrams-with-ai#which-file-do-you-have).
 
 ---
 
@@ -15904,6 +15992,8 @@ Skill 和渲染器均使用 Apache-2.0 许可证。安装前可以[检查完整�
 
 [手动安装渲染器](/zh/getting-started/01-install) · [MCP 与客户端接入](/zh/guides/agent-clients) · [作品示例](/gallery) · [English](/agent/skill)
 
+在新会话里接手保存好的工程，[把报表读取切换到副本，保留 Studio 中的改名和位置](/zh/guides/claude-code-architecture-diagram#从保存的云架构图继续)。
+
 ---
 
 ## 同一个 ClickHouse 工程，怎么交给值班同事和架构评审？
@@ -15944,7 +16034,24 @@ Source: https://iso-topology.beauty/zh/articles/edit-architecture-diagrams-with-
 
 从保存的项目出发，在 API 与 Worker 之间加入队列，检查源码差异，并在 Studio 中继续修改和保存。附前后图与可编辑文件。
 
-在 API 和 Worker 之间加完队列后，我们故意改错了两份项目。一份挪了坐标，导出的 SVG 却逐字节相同。另一份连线数量完全正确，任务却被送进了数据库。
+[直接在浏览器里加队列](https://nexusfox88.github.io/iso-topology/?example=queue)。点 **Insert queue**，对照修改前后的连线，再撤销、重做。下载项目，重新打开，检查五个原有节点的位置和 **API → Queue → Worker** 的方向。
+
+## 先看看手里的文件
+
+| 你拿到的文件 | 怎么改，怎么检查 |
+| --- | --- |
+| `.isotopo.json` | 复制项目，用 [Studio](/zh/guides/studio) 打开副本。保留布局和锁定位置，保存后重开，对照端点。 |
+| iso-topology YAML | 先渲染原稿，再改副本。保留节点 ID 和坐标，重新渲染，对照两版。 |
+| D2 | 在 [源码面板](/zh/guides/cli-quickstart) 修改副本里的关系，保存后重开检查自动布局。完整画布编辑需用 YAML 重建。 |
+| Mermaid | 在原编辑器把直连改成 `API --> Queue --> Worker`，另存并重新渲染。 |
+| draw.io | 用 diagrams.net 打开副本，在连线中间插入队列，重开核对箭头。iso-topology 的简化 draw.io 导出是单向的，保留原文件。 |
+| PNG 或普通 SVG | 先找源文件。只有图时，按图重建受影响的路径，逐一确认端点，再保存成新项目。 |
+
+如果只想改一条线的终点，可以试试[把报表查询切到只读副本](/zh/guides/open-source-architecture-diagram-tools#只改报表查询这条线)。
+
+## 哪些改动能从图上看出来？
+
+下面是保存好的两版项目回放。我们还故意挪动了 Worker 的坐标、接错了目的地。第一处错误甚至能生成逐字节相同的 SVG。
 
 ![增加队列前后：原有组件位置、颜色和图片比例一致](/assets/articles/queue-edit/comparison.svg)
 
@@ -16093,15 +16200,6 @@ python3 check.py before.isotopo.json wrong.isotopo.json
 先看项目里保存的坐标，再看成图上每条箭头的起点和终点。只比较图片会漏掉第二行，只数箭头会漏掉第三行。
 
 如果评审还要求连接端口和样式完全一致，可以[在 GitHub Actions 中比较批准版本和提交版本](/zh/articles/verify-architecture-diagram-changes)。
-
-## 先看看手里的文件
-
-- **有 iso-topology 项目**。复制一份 `.isotopo.json`，里面有图源和布局。把下方提示词中的下载步骤换成打开这份副本。
-- **有 iso-topology YAML**。先渲染原图，保留节点 ID 和已经写明的坐标，方便改完后对照。如果同时保存了项目，优先打开项目。
-- **有 draw.io 或 Mermaid 源文件**。只加一个队列，可以在原工具里改。用 draw.io 就在原连线上插入队列，再检查两端的箭头。用 Mermaid 就把 `API --> Worker` 改成 `API --> Queue --> Worker`，重新渲染后检查布局。
-- **只有截图或导出的 SVG**。先找原始项目。找不到时，先还原要修改的那段链路，核对起点和终点，再加队列。
-
-如果只想改一条线的终点，可以试试[把报表查询切到只读副本](/zh/guides/open-source-architecture-diagram-tools#只改报表查询这条线)。
 
 ## 让 Agent 完成第一次修改
 
@@ -17664,11 +17762,26 @@ Agent 用 `isotopo design` 创建项目；你想亲手调整时，用 `isotopo s
 ## 画一张可编辑的 AWS 架构图
 Source: https://iso-topology.beauty/zh/guides/agent-isometric-cloud-architecture
 
-从 ECS 应用画起，再加入 SQS，保留已有节点位置。提供 AWS 官方图标、修改前后项目和本地 Studio 操作步骤。
+用同一份工程对照 AWS 双可用区的等距图和平面图，找出跨区写入。再用独立的 ECS 示例练习插入 SQS。
 
-如果后台任务要等几十秒，API 应该一直等着 Worker 返回吗？先画出 ECS 服务之间的调用，再把其中一条线换成 SQS 队列。前后两张图可以直接叠着比较。
+用户在 **Web B** 保存订单。顺着 **API B** 的实线走，写入落在哪个可用区？切到平面图，再看虚线从哪里出发。
 
-想看故障范围？跳到[双可用区部署图](#双可用区部署图)。
+<div className="iso-blueprint is-isometric not-prose" lang="zh">
+<div className="iso-view-tools">
+<a href="/assets/plates/aws-dual-az.isotopo.json" download="aws-dual-az.isotopo.json">下载工程 ↓</a>
+<div className="iso-view-choice"><button type="button" data-swap="">切到平面图</button><button type="button" data-pair="" aria-pressed="false">对照</button></div>
+</div>
+<div className="iso-drawings" aria-live="polite">
+<div className="iso-drawing"><a href="/assets/solutions/aws-dual-az-plan.svg" target="_blank" rel="noopener"><img src="/assets/solutions/aws-dual-az-plan.png" alt="两台 API 都写入 RDS 主库。紫色虚线表示主备复制。" /></a><div className="iso-legend"><a href="/assets/solutions/aws-dual-az-plan.svg" target="_blank" rel="noopener">平面图 SVG ↗</a> 两台 API 都写入 RDS 主库。紫色虚线表示主备复制。</div></div>
+<div className="iso-drawing"><a href="/assets/plates/aws-dual-az.svg" target="_blank" rel="noopener"><img src="/assets/plates/aws-dual-az.png" alt="两组私有服务分处两个可用区。API B 的写入要跨区。" /></a><div className="iso-legend"><a href="/assets/plates/aws-dual-az.svg" target="_blank" rel="noopener">等距图 SVG ↗</a> 两组私有服务分处两个可用区。API B 的写入要跨区。</div></div>
+</div>
+</div>
+
+两条实线都指向 **RDS 主库**。跨区虚线从主库指向备用实例，表示同步复制。两张图共用一份工程。[查看故障切换分析和两页演示稿](/zh/solutions/aws-multi-az)
+
+## 在另一张 ECS 应用图里加上 SQS
+
+这次只看服务间的调用。API 原本直接调用 Worker，改完后由队列接收任务。先练习一次改名。
 
 [在线修改这张 AWS 图](https://nexusfox88.github.io/iso-topology/?example=aws)。把 **API / ECS** 改成 **Orders**，点击 **Apply label**，导出 SVG 并保存项目。用 [Studio](./studio.md) 打开下载的项目继续修改。
 
@@ -18202,6 +18315,8 @@ Source: https://iso-topology.beauty/zh/guides/claude-code-architecture-diagram
 
 跟着一个 Python 运单程序找到文件和数据库两处写入，在 Studio 改名、挪动节点，再画一版加入队列的方案。
 
+手里已有 Studio 项目？[接着修改昨天保存的云架构图](#从保存的云架构图继续)
+
 运单文件已经生成，任务列表里却找不到这笔订单，该从哪里查起？这个例子里，同一个函数先写文件，再往数据库里插一行。我们先把这两次写入画清楚。
 
 <video data-caption-zh="https://nexusfox88.github.io/iso-topology/files/b415fe7f7551066a5959ce159593d5cc6b9c4c85bac8e7804d0ea7892d88834f/zh.vtt" data-caption-en="https://nexusfox88.github.io/iso-topology/files/d310b6995f610ea14090705b63978821ba9574a3b1db42e8bbba9e13b93311e8/en.vtt" controls playsInline preload="none" crossOrigin="anonymous" poster="/assets/claude-code/studio.png" aria-label="从运单代码到 Studio 改名、拖动和保存">
@@ -18317,6 +18432,65 @@ isotopo studio start.isotopo.json
 
 想看云上的做法，可以[在两个 ECS 服务间加入 SQS](/zh/guides/agent-isometric-cloud-architecture)。需要换个 Agent 接手时，可以看[同一份项目如何在 Codex、Studio 和 Claude Code 之间交接](/agent/skill-handoff)。
 
+## 从保存的云架构图继续
+
+报表可以容忍复制延迟，订单写入必须到主库。昨天你已经在 Studio 里挪动了 Reports，把它改名为 **Insights**。今天开一个新会话，怎么让 Claude Code 只改报表的读取路径？
+
+<video controls playsInline preload="none" crossOrigin="anonymous" poster="/assets/read-routing/handoff.png" data-caption-en="https://nexusfox88.github.io/iso-topology/files/4c9913431e08707b819e0dea94ebfe77b57e0a0f43d0544dc9890ccb8df5606f/en.vtt" data-caption-zh="https://nexusfox88.github.io/iso-topology/files/9fc85adfaf67b6282182dcce3a774ac423b64ea008f8d6b87dee13d5c1a81059/zh.vtt" aria-label="在 Studio 里改名，再将查询切到只读副本">
+<source src="/assets/read-routing/handoff.mp4" type="video/mp4" />
+<track kind="captions" src="https://nexusfox88.github.io/iso-topology/files/9fc85adfaf67b6282182dcce3a774ac423b64ea008f8d6b87dee13d5c1a81059/zh.vtt" srcLang="zh" label="中文" />
+<track kind="captions" src="https://nexusfox88.github.io/iso-topology/files/4c9913431e08707b819e0dea94ebfe77b57e0a0f43d0544dc9890ccb8df5606f/en.vtt" srcLang="en" label="English" />
+</video>
+
+录屏通过自动化操作 Studio，再用本地 MCP 脚本接手保存的工程。亮线是报表查询。下方两段提示词供你在 Claude Code 中实操，录屏没有调用 Claude Code。
+
+[下载离线工程](https://nexusfox88.github.io/iso-topology/files/51884a6aa263e1d21a1b8994c9acd7be63bd558979d7da768153f3fdce7571f9/handoff.zip) · [查看示例仓库](https://github.com/NexusFox88/iso-topology-diagrams-example/tree/main/cloud-handoff) · [下载录屏](/assets/read-routing/handoff.mp4)
+
+### 先检查改动
+
+用 Node.js、npm 和 Python 3.10 以上版本，在解压目录运行。装好工具后可以断网回放。
+
+```bash
+npm install --global @nexusfox88/iso-topology@0.30.0
+isotopo --version
+python3 replay.py
+isotopo review studio.isotopo.json proposed.isotopo.json
+```
+
+脚本检查五个位置、改过的显示名、位置锁和四条未受影响的路径。它还会故意让订单写入只读副本。看到第二行 PASS，说明校验器识别出了错误。
+
+### 第一次会话，核对现状
+
+这是示例配置。Terraform 摘录只列资源，应用配置才说明服务连哪个库。把下面一段交给 Claude Code。
+
+```text
+读 topology.tf 和 application.json。用 current.yaml 的布局画现状。
+核对 ALB 到两个 ECS 服务的路由、订单写入、报表读取和 RDS 复制。
+逐条说明证据。两项业务现在都连主库，别提前画出提案。
+用 isotopo design current.yaml first 生成工程，给我看 SVG。
+```
+
+复制 `first/project.isotopo.json` 为 `working.isotopo.json`，运行 `isotopo studio working.isotopo.json`。向右拖动 Reports，改名为 Insights，等保存完成后重开核对。也可以直接复制包里的 `studio.isotopo.json` 作为工作文件。
+
+### 新会话，只换一条线
+
+关闭上次会话。在新目录只放 `working.isotopo.json`、`topology.tf` 和 `application.json`。保留原文件，另存提案。
+
+```text
+以 working.isotopo.json 的源码和 layout_state 为准，保留我的改名、位置和锁。
+把 reports.port-back → primary.port-front 改成
+reports.port-right → replica.port-front，保留其他路径，包括订单写主库。
+另存为 mine.isotopo.json，重新渲染，展示 isotopo review 的差异。
+不要修改线上配置或原工程。
+```
+
+把离线包里的 `expected.json` 复制到新目录。规则按端口和实际路径核对这次改动。如果箭头绕路，先检查转折位置再决定是否接受。
+
+```bash
+isotopo verify working.isotopo.json mine.isotopo.json --expect expected.json
+isotopo studio mine.isotopo.json
+```
+
 ---
 
 ## 用命令行画第一张图
@@ -18364,7 +18538,7 @@ isotopo render services.d2 ./out
 isotopo serve services.d2
 ```
 
-打开打印的本地 URL，将源码中的 `API Gateway` 改为 `Public API`，确认画布更新。serve 模式自动保存可解析的非空源码。完整画布拖拽流程推荐使用 YAML；D2 先使用源码编辑和预览。
+先备份原文件。打开打印的本地 URL，将源码中的 `API Gateway` 改为 `Public API`，确认画布更新。serve 模式自动保存可解析的非空源码。D2 的标签和连线在源码面板修改。需要完整画布操作时，用 YAML 重建。
 
 ## 5. 检查并发布
 
@@ -19296,6 +19470,8 @@ SVG 是静态交付物，PNG 是浏览器光栅化结果，Source 下载当前�
 ## 演示一次请求
 
 选中连线后可以[制作路径动效](/zh/guides/animate-a-path)。试着让某一步多停半秒，切换投影看端口，再把编排和工程一起带走。
+
+[手里只有 D2、Mermaid、draw.io 或一张图片？按文件选编辑方式。](/zh/articles/edit-architecture-diagrams-with-ai#先看看手里的文件)
 
 ---
 

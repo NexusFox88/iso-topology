@@ -4,7 +4,24 @@ sidebarTitle: "增加队列，继续修改"
 description: "从保存的项目出发，在 API 与 Worker 之间加入队列，检查源码差异，并在 Studio 中继续修改和保存。附前后图与可编辑文件。"
 ---
 
-在 API 和 Worker 之间加完队列后，我们故意改错了两份项目。一份挪了坐标，导出的 SVG 却逐字节相同。另一份连线数量完全正确，任务却被送进了数据库。
+[直接在浏览器里加队列](https://nexusfox88.github.io/iso-topology/?example=queue)。点 **Insert queue**，对照修改前后的连线，再撤销、重做。下载项目，重新打开，检查五个原有节点的位置和 **API → Queue → Worker** 的方向。
+
+## 先看看手里的文件
+
+| 你拿到的文件 | 怎么改，怎么检查 |
+| --- | --- |
+| `.isotopo.json` | 复制项目，用 [Studio](/zh/guides/studio) 打开副本。保留布局和锁定位置，保存后重开，对照端点。 |
+| iso-topology YAML | 先渲染原稿，再改副本。保留节点 ID 和坐标，重新渲染，对照两版。 |
+| D2 | 在 [源码面板](/zh/guides/cli-quickstart) 修改副本里的关系，保存后重开检查自动布局。完整画布编辑需用 YAML 重建。 |
+| Mermaid | 在原编辑器把直连改成 `API --> Queue --> Worker`，另存并重新渲染。 |
+| draw.io | 用 diagrams.net 打开副本，在连线中间插入队列，重开核对箭头。iso-topology 的简化 draw.io 导出是单向的，保留原文件。 |
+| PNG 或普通 SVG | 先找源文件。只有图时，按图重建受影响的路径，逐一确认端点，再保存成新项目。 |
+
+如果只想改一条线的终点，可以试试[把报表查询切到只读副本](/zh/guides/open-source-architecture-diagram-tools#只改报表查询这条线)。
+
+## 哪些改动能从图上看出来？
+
+下面是保存好的两版项目回放。我们还故意挪动了 Worker 的坐标、接错了目的地。第一处错误甚至能生成逐字节相同的 SVG。
 
 ![增加队列前后：原有组件位置、颜色和图片比例一致](/assets/articles/queue-edit/comparison.svg)
 
@@ -153,15 +170,6 @@ python3 check.py before.isotopo.json wrong.isotopo.json
 先看项目里保存的坐标，再看成图上每条箭头的起点和终点。只比较图片会漏掉第二行，只数箭头会漏掉第三行。
 
 如果评审还要求连接端口和样式完全一致，可以[在 GitHub Actions 中比较批准版本和提交版本](/zh/articles/verify-architecture-diagram-changes)。
-
-## 先看看手里的文件
-
-- **有 iso-topology 项目**。复制一份 `.isotopo.json`，里面有图源和布局。把下方提示词中的下载步骤换成打开这份副本。
-- **有 iso-topology YAML**。先渲染原图，保留节点 ID 和已经写明的坐标，方便改完后对照。如果同时保存了项目，优先打开项目。
-- **有 draw.io 或 Mermaid 源文件**。只加一个队列，可以在原工具里改。用 draw.io 就在原连线上插入队列，再检查两端的箭头。用 Mermaid 就把 `API --> Worker` 改成 `API --> Queue --> Worker`，重新渲染后检查布局。
-- **只有截图或导出的 SVG**。先找原始项目。找不到时，先还原要修改的那段链路，核对起点和终点，再加队列。
-
-如果只想改一条线的终点，可以试试[把报表查询切到只读副本](/zh/guides/open-source-architecture-diagram-tools#只改报表查询这条线)。
 
 ## 让 Agent 完成第一次修改
 

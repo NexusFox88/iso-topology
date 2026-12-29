@@ -118,6 +118,8 @@ PRODUCT = "/concepts/what-is-iso-topology"
 CLOUD_GUIDE = "/guides/agent-isometric-cloud-architecture"
 TOOL_SELECTION = "/guides/open-source-architecture-diagram-tools"
 EDIT_GUIDE = "/articles/edit-architecture-diagrams-with-ai"
+CLAUDE_GUIDE = "/guides/claude-code-architecture-diagram"
+STUDIO_GUIDE = "/guides/studio"
 CORE_PAGE_LINKS = {
     # Follow actual reader journeys. The showroom links to onboarding and the
     # comparison; its footer navigation is not a substitute for article links.
@@ -128,7 +130,9 @@ CORE_PAGE_LINKS = {
     LAYOUT_GUIDE: {"/quickstart", AGENT_GUIDE, COMPARISON},
     COMPARISON: {"/quickstart", AGENT_GUIDE, LAYOUT_GUIDE},
     PRODUCT: {"/quickstart", CLOUD_GUIDE, EDIT_GUIDE, TOOL_SELECTION},
-    CLOUD_GUIDE: {"/quickstart", EDIT_GUIDE, LAYOUT_GUIDE},
+    CLOUD_GUIDE: {"/quickstart", EDIT_GUIDE, LAYOUT_GUIDE, "/solutions/aws-multi-az"},
+    CLAUDE_GUIDE: {STUDIO_GUIDE, CLOUD_GUIDE},
+    STUDIO_GUIDE: {CLOUD_GUIDE, CLAUDE_GUIDE},
     TOOL_SELECTION: {CLOUD_GUIDE, EDIT_GUIDE},
     EDIT_GUIDE: {"/getting-started/01-install", "/guides/studio"},
     "/zh" + PRODUCT: {"/zh/quickstart", "/zh" + CLOUD_GUIDE, EDIT_GUIDE, "/zh" + TOOL_SELECTION},

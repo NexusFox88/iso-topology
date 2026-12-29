@@ -1,12 +1,28 @@
 ---
 title: "Draw an editable AWS architecture diagram"
 sidebarTitle: "AWS architecture diagrams"
-description: "Create an editable AWS diagram, then add SQS without moving the existing services. Includes official AWS icons, before-and-after projects, and local Studio steps."
+description: "Trace a write across two Availability Zones in plan and isometric views of one AWS project. Then try an ECS and SQS edit in a separate application diagram."
+mode: "wide"
 ---
 
-Should an API wait for a slow worker? Start with two ECS services that talk directly. Then put Amazon SQS between them and compare the request paths.
+A customer saves an order through **Web B**. Follow the solid line out of **API B**. Which zone takes the write? Switch to the plan and trace the dashed line back to its source.
 
-Reviewing a deployment instead? [Trace a request across two Availability Zones](#trace-a-request-across-two-zones).
+<div className="iso-blueprint is-isometric not-prose" lang="en">
+<div className="iso-view-tools">
+<a href="/assets/plates/aws-dual-az.isotopo.json" download="aws-dual-az.isotopo.json">Download project ↓</a>
+<div className="iso-view-choice"><button type="button" data-swap="">Show plan</button><button type="button" data-pair="" aria-pressed="false">Compare</button></div>
+</div>
+<div className="iso-drawings" aria-live="polite">
+<div className="iso-drawing"><a href="/assets/solutions/aws-dual-az-plan.svg" target="_blank" rel="noopener"><img src="/assets/solutions/aws-dual-az-plan.png" alt="Both APIs write to RDS primary. The dashed purple line carries replication." /></a><div className="iso-legend"><a href="/assets/solutions/aws-dual-az-plan.svg" target="_blank" rel="noopener">Plan SVG ↗</a> Both APIs write to RDS primary. The dashed purple line carries replication.</div></div>
+<div className="iso-drawing"><a href="/assets/plates/aws-dual-az.svg" target="_blank" rel="noopener"><img src="/assets/plates/aws-dual-az.png" alt="The two private tiers sit in different zones. The write from API B crosses the gap." /></a><div className="iso-legend"><a href="/assets/plates/aws-dual-az.svg" target="_blank" rel="noopener">Isometric SVG ↗</a> The two private tiers sit in different zones. The write from API B crosses the gap.</div></div>
+</div>
+</div>
+
+Both solid arrows end at **RDS primary**. The dashed arrow runs from primary to standby for synchronous replication. Both drawings come from one project. [Walk through failover and download the two slides](/solutions/aws-multi-az)
+
+## Add SQS in a separate ECS application diagram
+
+Here the API calls a worker directly. You'll put a queue between them. Start by renaming the API.
 
 [Edit this AWS diagram in your browser](https://nexusfox88.github.io/iso-topology/?example=aws). Rename **API / ECS** to **Orders**, apply the label and download the SVG. Save the project to continue in [Studio](./studio.md).
 

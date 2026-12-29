@@ -50,6 +50,8 @@
 
 把 **API / ECS** 改成 **Orders**，点击 **Apply label** 并下载项目。接着[在 Orders 和 Worker 之间加入 Amazon SQS](https://iso-topology.beauty/zh/guides/agent-isometric-cloud-architecture)。打开[加完队列的项目](docs/assets/aws-agent/orders-queued.isotopo.json)，可以看到原有六个节点都留在原位。
 
+[对照 AWS 平面图和等距图](https://iso-topology.beauty/zh/solutions/aws-multi-az)。沿着 API B 的写入路径找主库。
+
 <a id="让-agent-安装并出图"></a>
 
 ## 让 Agent 画第一张图
@@ -70,6 +72,8 @@ Worker 把结果写入 Postgres。给后续要加的队列留出空间。
 ```
 
 手头已有代码？[看 Claude Code 跟踪一笔运单](https://iso-topology.beauty/zh/guides/claude-code-architecture-diagram)。Python 函数 `render_label()` 先写出 SVG，再往 SQLite 插入一行记录。打开[可编辑项目](docs/assets/claude-code/start.isotopo.json)，看看这两条箭头是否都从 Renderer 出发。
+
+[在新会话里接着改图](https://iso-topology.beauty/zh/guides/claude-code-architecture-diagram#从保存的云架构图继续)。只把报表查询切到只读副本，保留你在 Studio 中改过的名字和位置。
 
 ### 手动安装
 
@@ -98,7 +102,7 @@ npx --yes skills@latest add NexusFox88/iso-topology-skills --skill draw-iso-diag
 
 ## 加一个队列，原来的服务留在原位
 
-在刚才的文件夹里继续，或从[这份五节点项目](docs/assets/articles/queue-edit/before.isotopo.json)开始。
+[在浏览器里插入队列](https://nexusfox88.github.io/iso-topology/?example=queue)，或在本地打开[五节点项目](docs/assets/articles/queue-edit/before.isotopo.json)。
 
 > 打开保存的项目，把 API → Worker 改成 API → Queue → Worker。保留已有节点的 ID 和位置。另存一份项目和 SVG，给我看这次的改动。
 

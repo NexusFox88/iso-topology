@@ -4,6 +4,8 @@ sidebarTitle: "Claude Code walkthrough"
 description: "Trace a Python label printer to its SVG and SQLite outputs. Rename a node in Studio, then sketch a queued version without moving the existing steps."
 ---
 
+Already have a Studio project? [Continue from a saved cloud diagram](#continue-from-a-saved-cloud-diagram)
+
 A shipping label appears on disk, but the job history is empty. Where would you look? In this example the same function writes the file **before** it inserts the database row. Start by drawing those two writes.
 
 <video data-caption-en="https://nexusfox88.github.io/iso-topology/files/d310b6995f610ea14090705b63978821ba9574a3b1db42e8bbba9e13b93311e8/en.vtt" data-caption-zh="https://nexusfox88.github.io/iso-topology/files/b415fe7f7551066a5959ce159593d5cc6b9c4c85bac8e7804d0ea7892d88834f/zh.vtt" controls playsInline preload="none" crossOrigin="anonymous" poster="/assets/claude-code/studio.png" aria-label="From the label script to a saved edit in Studio">
@@ -118,3 +120,62 @@ Export the SVG and the editable project. List the changed connections.
 We prepared this reference by editing the saved project. The only connection replaced is `submit → render`, now `submit → queue → render`. All five positions stayed fixed. The crowding check reports incomplete coverage for these shapes, so inspect the arrowheads at the size you plan to publish.
 
 For a cloud version, [put SQS between two ECS services](/guides/agent-isometric-cloud-architecture). To switch agents mid-edit, [follow a project from Codex through Studio to Claude Code](/agent/skill-handoff).
+
+## Continue from a saved cloud diagram
+
+Reports can tolerate replication lag. Orders must reach the writer. Yesterday you dragged Reports in Studio and renamed it **Insights**. Today a fresh Claude Code session needs to move just the reporting query. Which file should it open?
+
+<video controls playsInline preload="none" crossOrigin="anonymous" poster="/assets/read-routing/handoff.png" data-caption-en="https://nexusfox88.github.io/iso-topology/files/4c9913431e08707b819e0dea94ebfe77b57e0a0f43d0544dc9890ccb8df5606f/en.vtt" data-caption-zh="https://nexusfox88.github.io/iso-topology/files/9fc85adfaf67b6282182dcce3a774ac423b64ea008f8d6b87dee13d5c1a81059/zh.vtt" aria-label="Rename Reports in Studio and move its query to the replica">
+<source src="/assets/read-routing/handoff.mp4" type="video/mp4" />
+<track kind="captions" src="https://nexusfox88.github.io/iso-topology/files/4c9913431e08707b819e0dea94ebfe77b57e0a0f43d0544dc9890ccb8df5606f/en.vtt" srcLang="en" label="English" />
+<track kind="captions" src="https://nexusfox88.github.io/iso-topology/files/9fc85adfaf67b6282182dcce3a774ac423b64ea008f8d6b87dee13d5c1a81059/zh.vtt" srcLang="zh" label="中文" />
+</video>
+
+Follow the lime line. This recording shows automated Studio controls followed by a local MCP script. The two Claude Code prompts below are exercises you can run separately.
+
+[Download the offline project](https://nexusfox88.github.io/iso-topology/files/51884a6aa263e1d21a1b8994c9acd7be63bd558979d7da768153f3fdce7571f9/handoff.zip) · [Browse the example repository](https://github.com/NexusFox88/iso-topology-diagrams-example/tree/main/cloud-handoff) · [Download the recording](/assets/read-routing/handoff.mp4)
+
+### Check the change first
+
+Run these commands in the extracted folder with Node.js, npm and Python 3.10 or newer. Once installed, the replay works offline.
+
+```bash
+npm install --global @nexusfox88/iso-topology@0.30.0
+isotopo --version
+python3 replay.py
+isotopo review studio.isotopo.json proposed.isotopo.json
+```
+
+The replay checks all five positions, the renamed node, its lock and four unaffected routes. It also sends an order write to the replica on purpose. The second PASS means the verifier caught that mistake.
+
+### First session, draw the current system
+
+The sample Terraform inventory says a replica exists. The application config tells you whether anyone reads it. Give Claude Code this request.
+
+```text
+Read topology.tf and application.json. Check current.yaml against them.
+Trace ALB to both ECS services, the order write, the report read and RDS replication.
+Show the evidence for each edge. Both services currently use Primary.
+Run isotopo design current.yaml first and show me the SVG.
+```
+
+Copy `first/project.isotopo.json` to `working.isotopo.json`. Run `isotopo studio working.isotopo.json`, drag Reports to the right and rename it Insights. Wait for the save and reopen to check both edits. To use the exact position in the recording, copy `studio.isotopo.json` from the download instead.
+
+### Fresh session, change just the read
+
+Close the first session. Start in a new directory with only `working.isotopo.json`, `topology.tf` and `application.json`.
+
+```text
+Start from the source and layout_state in working.isotopo.json.
+Keep my labels, positions and locks. Replace reports.port-back → primary.port-front
+with reports.port-right → replica.port-front. Keep Orders on Primary.
+Save a separate mine.isotopo.json, render it and show the isotopo review diff.
+Leave the application configuration, original project and all other routes alone.
+```
+
+Copy `expected.json` from the download into this directory. The rule checks the ports and protects existing routes. If a route changed, inspect its bends before accepting the proposal.
+
+```bash
+isotopo verify working.isotopo.json mine.isotopo.json --expect expected.json
+isotopo studio mine.isotopo.json
+```

@@ -1,5 +1,12 @@
 // These sources are copied from the published examples when the site is built.
 const copy = {
+  queue: {
+    name: 'Background jobs',
+    title: 'Put a queue between API and Worker.',
+    description: 'Split one connection. Check that all five services stay in place.',
+    guide: 'articles/edit-architecture-diagrams-with-ai',
+    action: 'Insert queue',
+  },
   store: {
     name: 'Store network',
     title: 'Move Till 2 to SW-02.',

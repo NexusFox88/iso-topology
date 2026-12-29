@@ -1,12 +1,28 @@
 ---
 title: "画一张可编辑的 AWS 架构图"
 sidebarTitle: "AWS 架构图"
-description: "从 ECS 应用画起，再加入 SQS，保留已有节点位置。提供 AWS 官方图标、修改前后项目和本地 Studio 操作步骤。"
+description: "用同一份工程对照 AWS 双可用区的等距图和平面图，找出跨区写入。再用独立的 ECS 示例练习插入 SQS。"
+mode: "wide"
 ---
 
-如果后台任务要等几十秒，API 应该一直等着 Worker 返回吗？先画出 ECS 服务之间的调用，再把其中一条线换成 SQS 队列。前后两张图可以直接叠着比较。
+用户在 **Web B** 保存订单。顺着 **API B** 的实线走，写入落在哪个可用区？切到平面图，再看虚线从哪里出发。
 
-想看故障范围？跳到[双可用区部署图](#双可用区部署图)。
+<div className="iso-blueprint is-isometric not-prose" lang="zh">
+<div className="iso-view-tools">
+<a href="/assets/plates/aws-dual-az.isotopo.json" download="aws-dual-az.isotopo.json">下载工程 ↓</a>
+<div className="iso-view-choice"><button type="button" data-swap="">切到平面图</button><button type="button" data-pair="" aria-pressed="false">对照</button></div>
+</div>
+<div className="iso-drawings" aria-live="polite">
+<div className="iso-drawing"><a href="/assets/solutions/aws-dual-az-plan.svg" target="_blank" rel="noopener"><img src="/assets/solutions/aws-dual-az-plan.png" alt="两台 API 都写入 RDS 主库。紫色虚线表示主备复制。" /></a><div className="iso-legend"><a href="/assets/solutions/aws-dual-az-plan.svg" target="_blank" rel="noopener">平面图 SVG ↗</a> 两台 API 都写入 RDS 主库。紫色虚线表示主备复制。</div></div>
+<div className="iso-drawing"><a href="/assets/plates/aws-dual-az.svg" target="_blank" rel="noopener"><img src="/assets/plates/aws-dual-az.png" alt="两组私有服务分处两个可用区。API B 的写入要跨区。" /></a><div className="iso-legend"><a href="/assets/plates/aws-dual-az.svg" target="_blank" rel="noopener">等距图 SVG ↗</a> 两组私有服务分处两个可用区。API B 的写入要跨区。</div></div>
+</div>
+</div>
+
+两条实线都指向 **RDS 主库**。跨区虚线从主库指向备用实例，表示同步复制。两张图共用一份工程。[查看故障切换分析和两页演示稿](/zh/solutions/aws-multi-az)
+
+## 在另一张 ECS 应用图里加上 SQS
+
+这次只看服务间的调用。API 原本直接调用 Worker，改完后由队列接收任务。先练习一次改名。
 
 [在线修改这张 AWS 图](https://nexusfox88.github.io/iso-topology/?example=aws)。把 **API / ECS** 改成 **Orders**，点击 **Apply label**，导出 SVG 并保存项目。用 [Studio](./studio.md) 打开下载的项目继续修改。
 

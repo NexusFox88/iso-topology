@@ -13,7 +13,7 @@ from playwright.sync_api import expect
 
 def check_handoff(browser, base, name, width):
     root = Path(__file__).resolve().parents[1]
-    sources = {"store": "solutions/store-current", "sql": "field-notes/langchain-sql-agent",
+    sources = {"queue": "articles/queue-edit/before", "store": "solutions/store-current", "sql": "field-notes/langchain-sql-agent",
                "team": "field-notes/langchain-multi-agent"}
     original = json.loads((root / f"docs/assets/{sources[name]}.isotopo.json").read_bytes())
     query = dict(parse_qsl(base.query))
@@ -91,6 +91,17 @@ def check_handoff(browser, base, name, width):
     assert dirty()
     expect(page.locator("#difference")).to_have_attribute("data-status", "pass")
     shot("edit")
+    if name == "queue":
+        if mobile:
+            expect(page.locator("#status")).to_contain_text("Zoom for labels")
+        click("#difference summary", True)
+        ports = page.locator("#difference details code")
+        expect(ports).to_have_count(3)
+        assert set(ports.all_text_contents()) == {
+            "− api.port-front → worker.port-left", "+ api.port-front → queue.port-back",
+            "+ queue.port-right → worker.port-left",
+        }
+        click("#difference summary", True)
     click("#original", True)
     expect(page.locator("#download-project")).to_be_disabled()
     page.keyboard.press("Escape")
@@ -103,7 +114,12 @@ def check_handoff(browser, base, name, width):
     assert ET.fromstring(svg).tag.endswith("}svg") and b"data-handle" not in svg
     project = save("#download-project", "edit.isotopo.json")
     edited = json.loads(project)
-    assert not dirty() and edited["layout_state"] == original["layout_state"]
+    assert not dirty()
+    if name == "queue":
+        reference = json.loads((root / "docs/assets/articles/queue-edit/after.isotopo.json").read_bytes())
+        assert edited == reference
+    else:
+        assert edited["layout_state"] == original["layout_state"]
     if name == "store":
         assert edited == json.loads((root / "docs/assets/solutions/store-pilot.isotopo.json").read_bytes())
     act("#undo")

@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "nodes": {"add": ["queue"]},
+  "connections": {
+    "remove": [{"from": "api.port-front", "to": "worker.port-left"}],
+    "add": [
+      {"from": "api.port-front", "to": "queue.port-back"},
+      {"from": "queue.port-right", "to": "worker.port-left"}
+    ]
+  },
+  "preserve": {"positions": true, "routes": true}
+}

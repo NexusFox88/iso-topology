@@ -4,6 +4,8 @@ sidebarTitle: "Choose a format"
 description: "Choose a source format for graph authoring, visual editing, programmatic generation, and the agent repair loop."
 ---
 
+Already have a diagram? [Choose the shortest edit for your file](/articles/edit-architecture-diagrams-with-ai#which-file-do-you-have). Keep a saved `.isotopo.json` project together with its layout history.
+
 Start with **D2** for a small relationship graph. Choose **YAML** when an agent will repair the scene or a person will adjust it in Studio. Use **JSON** when another program produces the composition.
 
 | Task | D2 | YAML | JSON |

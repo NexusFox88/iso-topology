@@ -4,9 +4,24 @@ sidebarTitle: "Add a queue, keep the drawing"
 description: "A reproducible architecture-diagram edit: insert a queue between API and Worker, preserve existing positions, inspect the source diff, and reopen the editable project."
 ---
 
-We added a queue between API and Worker. Then we broke the saved project in two ways. One mistake produced a byte-identical SVG. The other kept the arrow count exactly right and sent jobs to the database.
+[Try the edit in your browser](https://nexusfox88.github.io/iso-topology/?example=queue). Choose **Insert queue**, compare the two routes, then undo and redo. Download the project and reopen it. Look for **API → Queue → Worker** and five services in their original positions.
 
-The before and after projects below contain the same client, API, Redis, Postgres and worker. Download them to follow along or compare the source diff.
+## Which file do you have?
+
+| Starting file | Make one change and check it |
+| --- | --- |
+| `.isotopo.json` | Open a copy in [Studio](/guides/studio). Keep its layout and locks. Save, reopen and compare the endpoints. |
+| iso-topology YAML | Render the original first. Edit a copy, keep IDs and offsets, then render again and compare both drawings. |
+| D2 | Edit the relationship in the [source pane](/guides/cli-quickstart) of a copy. Reopen it to check automatic layout. Rebuild in YAML for full canvas editing. |
+| Mermaid | In your Mermaid editor, replace the direct edge with `API --> Queue --> Worker`. Save a copy and render it again. |
+| draw.io | Split the connector in a copy in diagrams.net. Reopen it and check arrow direction. Keep the original file. The simplified draw.io export from iso-topology is one-way. |
+| PNG or ordinary SVG | Ask for the source. If it's gone, redraw the affected path, confirm each endpoint and save a new project. |
+
+If you only need to change where an arrow ends, try [moving a reporting query to a replica](/guides/open-source-architecture-diagram-tools#move-just-the-reporting-query).
+
+## What can you tell from the pictures?
+
+The replay below uses two saved projects. We also broke the proposal in two ways. One mistake produced a byte-identical SVG. The other kept the arrow count exactly right and sent jobs to the database.
 
 ![Before and after adding a queue, with matched scale, colors and existing node positions](/assets/articles/queue-edit/comparison.svg)
 
@@ -155,15 +170,6 @@ python3 check.py before.isotopo.json wrong.isotopo.json
 An image comparison misses the second row. Counting arrows misses the third. Read the saved coordinates before rendering, then check the start and end of each exported arrow.
 
 For an exact match on ports and styles, [compare a proposed edit with an approved project in GitHub Actions](/articles/verify-architecture-diagram-changes).
-
-## Which file do you have?
-
-- **An iso-topology project.** Make a copy of the `.isotopo.json` file. It keeps the source and the layout together. Replace the download step in the prompt below with the path to your copy.
-- **iso-topology YAML.** Keep the node IDs and any explicit positions. Render the original first so you can compare the two layouts. If you saved a project alongside it, start there.
-- **A draw.io or Mermaid file.** For a single change, edit the original where it was made. In draw.io, split the connector around a new queue. In Mermaid, replace `API --> Worker` with `API --> Queue --> Worker` and check the layout after rendering.
-- **A screenshot or exported SVG alone.** Ask for the source file. If it is gone, reconstruct the affected path and confirm its endpoints before drawing the new version.
-
-If you only need to change where an arrow ends, try [moving a reporting query to a replica](/guides/open-source-architecture-diagram-tools#move-just-the-reporting-query).
 
 ## Try it with your agent
 

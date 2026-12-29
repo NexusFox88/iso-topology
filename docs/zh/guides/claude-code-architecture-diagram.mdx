@@ -4,6 +4,8 @@ sidebarTitle: "用 Claude Code 画图"
 description: "跟着一个 Python 运单程序找到文件和数据库两处写入，在 Studio 改名、挪动节点，再画一版加入队列的方案。"
 ---
 
+手里已有 Studio 项目？[接着修改昨天保存的云架构图](#从保存的云架构图继续)
+
 运单文件已经生成，任务列表里却找不到这笔订单，该从哪里查起？这个例子里，同一个函数先写文件，再往数据库里插一行。我们先把这两次写入画清楚。
 
 <video data-caption-zh="https://nexusfox88.github.io/iso-topology/files/b415fe7f7551066a5959ce159593d5cc6b9c4c85bac8e7804d0ea7892d88834f/zh.vtt" data-caption-en="https://nexusfox88.github.io/iso-topology/files/d310b6995f610ea14090705b63978821ba9574a3b1db42e8bbba9e13b93311e8/en.vtt" controls playsInline preload="none" crossOrigin="anonymous" poster="/assets/claude-code/studio.png" aria-label="从运单代码到 Studio 改名、拖动和保存">
@@ -118,3 +120,62 @@ isotopo studio start.isotopo.json
 这张参考图由我们在录屏保存的项目上修改。原来的 `submit → render` 换成了 `submit → queue → render`，五个原有节点的位置都没动。连线拥挤度检查对这些形状的覆盖有限，发布前按实际显示尺寸再看一次箭头。
 
 想看云上的做法，可以[在两个 ECS 服务间加入 SQS](/zh/guides/agent-isometric-cloud-architecture)。需要换个 Agent 接手时，可以看[同一份项目如何在 Codex、Studio 和 Claude Code 之间交接](/agent/skill-handoff)。
+
+## 从保存的云架构图继续
+
+报表可以容忍复制延迟，订单写入必须到主库。昨天你已经在 Studio 里挪动了 Reports，把它改名为 **Insights**。今天开一个新会话，怎么让 Claude Code 只改报表的读取路径？
+
+<video controls playsInline preload="none" crossOrigin="anonymous" poster="/assets/read-routing/handoff.png" data-caption-en="https://nexusfox88.github.io/iso-topology/files/4c9913431e08707b819e0dea94ebfe77b57e0a0f43d0544dc9890ccb8df5606f/en.vtt" data-caption-zh="https://nexusfox88.github.io/iso-topology/files/9fc85adfaf67b6282182dcce3a774ac423b64ea008f8d6b87dee13d5c1a81059/zh.vtt" aria-label="在 Studio 里改名，再将查询切到只读副本">
+<source src="/assets/read-routing/handoff.mp4" type="video/mp4" />
+<track kind="captions" src="https://nexusfox88.github.io/iso-topology/files/9fc85adfaf67b6282182dcce3a774ac423b64ea008f8d6b87dee13d5c1a81059/zh.vtt" srcLang="zh" label="中文" />
+<track kind="captions" src="https://nexusfox88.github.io/iso-topology/files/4c9913431e08707b819e0dea94ebfe77b57e0a0f43d0544dc9890ccb8df5606f/en.vtt" srcLang="en" label="English" />
+</video>
+
+录屏通过自动化操作 Studio，再用本地 MCP 脚本接手保存的工程。亮线是报表查询。下方两段提示词供你在 Claude Code 中实操，录屏没有调用 Claude Code。
+
+[下载离线工程](https://nexusfox88.github.io/iso-topology/files/51884a6aa263e1d21a1b8994c9acd7be63bd558979d7da768153f3fdce7571f9/handoff.zip) · [查看示例仓库](https://github.com/NexusFox88/iso-topology-diagrams-example/tree/main/cloud-handoff) · [下载录屏](/assets/read-routing/handoff.mp4)
+
+### 先检查改动
+
+用 Node.js、npm 和 Python 3.10 以上版本，在解压目录运行。装好工具后可以断网回放。
+
+```bash
+npm install --global @nexusfox88/iso-topology@0.30.0
+isotopo --version
+python3 replay.py
+isotopo review studio.isotopo.json proposed.isotopo.json
+```
+
+脚本检查五个位置、改过的显示名、位置锁和四条未受影响的路径。它还会故意让订单写入只读副本。看到第二行 PASS，说明校验器识别出了错误。
+
+### 第一次会话，核对现状
+
+这是示例配置。Terraform 摘录只列资源，应用配置才说明服务连哪个库。把下面一段交给 Claude Code。
+
+```text
+读 topology.tf 和 application.json。用 current.yaml 的布局画现状。
+核对 ALB 到两个 ECS 服务的路由、订单写入、报表读取和 RDS 复制。
+逐条说明证据。两项业务现在都连主库，别提前画出提案。
+用 isotopo design current.yaml first 生成工程，给我看 SVG。
+```
+
+复制 `first/project.isotopo.json` 为 `working.isotopo.json`，运行 `isotopo studio working.isotopo.json`。向右拖动 Reports，改名为 Insights，等保存完成后重开核对。也可以直接复制包里的 `studio.isotopo.json` 作为工作文件。
+
+### 新会话，只换一条线
+
+关闭上次会话。在新目录只放 `working.isotopo.json`、`topology.tf` 和 `application.json`。保留原文件，另存提案。
+
+```text
+以 working.isotopo.json 的源码和 layout_state 为准，保留我的改名、位置和锁。
+把 reports.port-back → primary.port-front 改成
+reports.port-right → replica.port-front，保留其他路径，包括订单写主库。
+另存为 mine.isotopo.json，重新渲染，展示 isotopo review 的差异。
+不要修改线上配置或原工程。
+```
+
+把离线包里的 `expected.json` 复制到新目录。规则按端口和实际路径核对这次改动。如果箭头绕路，先检查转折位置再决定是否接受。
+
+```bash
+isotopo verify working.isotopo.json mine.isotopo.json --expect expected.json
+isotopo studio mine.isotopo.json
+```

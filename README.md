@@ -52,6 +52,8 @@ Select **Read from Replica**. [Compare the two routes](https://iso-topology.beau
 
 Change **API / ECS** to **Orders**, click **Apply label** and download the project. [Put Amazon SQS between Orders and the worker](https://iso-topology.beauty/guides/agent-isometric-cloud-architecture). In the [finished diagram](docs/assets/aws-agent/orders-queued.isotopo.json), all six original nodes keep their positions.
 
+[Compare plan and isometric views of one AWS deployment](https://iso-topology.beauty/solutions/aws-multi-az). Follow the write from API B across zones.
+
 <a id="let-your-agent-install-and-draw"></a>
 
 ## Let your agent draw
@@ -71,6 +73,8 @@ jobs.isotopo.json here. Show me the SVG and how to open the project in Studio.
 ```
 
 Starting with code? [Watch Claude Code trace a Python label printer](https://iso-topology.beauty/guides/claude-code-architecture-diagram). The function `render_label()` writes an SVG and inserts a row into SQLite. Both arrows in the [editable diagram](docs/assets/claude-code/start.isotopo.json) should start at the renderer.
+
+[Resume a diagram in a fresh session](https://iso-topology.beauty/guides/claude-code-architecture-diagram#continue-from-a-saved-cloud-diagram). Move a reporting query to a replica without losing the name and position you chose in Studio.
 
 ### Install it yourself
 
@@ -99,7 +103,7 @@ Start your request with “Use draw-iso-diagram.” The skill uses an available 
 
 ## Add a queue without moving the other services
 
-Continue in the same folder, or start with the [five-node project](docs/assets/articles/queue-edit/before.isotopo.json).
+[Insert the queue in your browser](https://nexusfox88.github.io/iso-topology/?example=queue), or open the [five-node project](docs/assets/articles/queue-edit/before.isotopo.json) locally.
 
 > Open the saved project. Replace API → Worker with API → Queue → Worker. Keep the existing node IDs and positions. Save a new project and SVG, then show me the diff.
 

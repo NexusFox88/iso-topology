@@ -194,6 +194,7 @@ function syncZoom(){
  const issues=notes.slice();
  if(narrow&&!zoomed)issues.push(`Small text: view at approximately ${width}px wide or use a smaller subgraph.`);
  $('diagnostics').textContent=issues.join('\n');
+ if(available&&!notes.length){message(`${count} components · ${zoomed?'Pan to inspect':'Zoom for labels'}`);return;}
  message(`${count} components · ${issues.length} diagnostic${issues.length===1?'':'s'} · ${zoomed?'Pan to inspect':'ready'}`);
 }
 let lastCanvasWidth=0;

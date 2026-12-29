@@ -892,7 +892,7 @@ body:has(.iso-home,.iso-gallery) #navbar .nav-tabs-item:hover {color:var(--iso-b
 .iso-view-choice button {font:inherit;padding:8px 0;min-height:42px;border:0;cursor:pointer;color:inherit;border-radius:0}
 .iso-view-choice [data-pair] {padding-inline:14px;background:var(--iso-ink);color:var(--iso-panel)}
 .iso-view-choice [aria-pressed=true] {background:var(--iso-brand)}
-.iso-view-choice [aria-pressed=true]:before {content:'✓ '}
+.iso-view-choice [aria-pressed=true]:before {content:'\2713\00a0'}
 .iso-view-choice button:disabled {visibility:hidden}
 .iso-view-choice button:hover {opacity:.78}
 .iso-view-choice button:focus-visible {outline:2px solid currentColor;outline-offset:4px;outline-color:var(--iso-brand)}

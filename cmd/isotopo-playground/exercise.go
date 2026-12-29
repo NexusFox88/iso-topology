@@ -35,6 +35,8 @@ func (ex exercise) edit(doc *iso.Document, src []byte) ([]byte, error) {
 		edits = append(edits, iso.EditOp{Kind: "set-field", Target: "node", ID: id, Fields: map[string]string{"label": label}})
 	}
 	switch ex.Name {
+	case "queue":
+		return insertQueue(doc, string(src))
 	case "store":
 		if (ex.Device != "lane1" && ex.Device != "lane2") || (ex.Switch != "new" && ex.Switch != "old") {
 			return nil, fmt.Errorf("select a till and a switch")

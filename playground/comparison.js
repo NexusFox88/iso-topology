@@ -7,10 +7,11 @@ const part = ref => ref.split('.')[0];
 export function describeChanges(check, result, unchanged) {
   const panel = byID('difference');
   panel.replaceChildren();
-  const add = (tag, text) => {
+  const add = (tag, text, parent = panel) => {
     const element = document.createElement(tag);
     element.textContent = text;
-    panel.append(element);
+    parent.append(element);
+    return element;
   };
   const {verdict, error} = result.comparison;
   if (error || !verdict) {
@@ -28,9 +29,17 @@ export function describeChanges(check, result, unchanged) {
   const heading = verdict.status === 'pass' ? 'Matches the task' :
     verdict.status === 'violation' ? 'Check the change' : 'Could not verify every route';
   add('strong', heading);
-  if (route) add('p', route);
+  let ports = panel;
+  if (check.name === 'queue' && verdict.status === 'pass') {
+    add('p', 'API → Worker').className = 'old-path';
+    add('b', 'API → Queue → Worker');
+    const count = Object.keys(check.before.layout_state.positions).length;
+    add('p', `${count} positions and ${verdict.report.routes.unchanged} other routes preserved.`);
+    ports = add('details', '');
+    add('summary', 'Port changes', ports);
+  } else if (route) add('p', route);
   for (const [sign, list] of [['−', edges.removed], ['+', connected]]) {
-    for (const edge of list || []) add('code', `${sign} ${edge.from} → ${edge.to}`);
+    for (const edge of list || []) add('code', `${sign} ${edge.from} → ${edge.to}`, ports);
   }
   for (const [id, expected] of Object.entries(check.expect.nodes?.labels || {})) {
     const actual = result.nodes.find(node => node.id === id);
@@ -38,7 +47,8 @@ export function describeChanges(check, result, unchanged) {
   }
   const target = check.expect.connections?.add[0];
   if (target && verdict.status === 'violation') {
-    add('p', `Expected only ${names(target.from)} → ${names(target.to)}.`);
+    if (check.name === 'queue') add('p', 'Expected API → Queue → Worker and no direct dispatch.');
+    else add('p', `Expected only ${names(target.from)} → ${names(target.to)}.`);
   }
   for (const issue of verdict.violations) {
     if (!['connections.add','connections.remove','nodes.labels'].includes(issue.rule)) {

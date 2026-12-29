@@ -169,6 +169,16 @@ class CoreDiscoveryTest(unittest.TestCase):
                 body = f'<div id="content">{page}</div>'
                 self.assertEqual(core_page_errors(BASE + route, body, CORE_PAGE_LINKS[route]), [])
 
+    def test_cloud_and_editor_handoffs_require_visible_links(self):
+        cloud = "/guides/agent-isometric-cloud-architecture"
+        claude = "/guides/claude-code-architecture-diagram"
+        studio = "/guides/studio"
+        for route, link in ((cloud, "/solutions/aws-multi-az"), (claude, studio), (studio, claude)):
+            with self.subTest(route=route):
+                body = f'<nav><a href="{link}">Menu</a></nav><div id="content">Steps</div>'
+                errors = core_page_errors(BASE + route, body, CORE_PAGE_LINKS[route])
+                self.assertIn(f"missing crawlable article link to {link}", errors)
+
     def test_shell_and_script_cannot_substitute_for_an_article(self):
         body = html(BASE) + '''<nav><a href="/quickstart">Start</a></nav>
         <script>self.data={"body":"Rendered later","href":"/quickstart"}</script>'''

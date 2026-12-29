@@ -1,0 +1,17 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.400
+Reports reads from Primary.
+Drag Reports to the right in Studio.
+
+00:00:03.400 --> 00:00:07.250
+Rename it Insights. Studio keeps the ID reports
+and locks the new position.
+
+00:00:07.250 --> 00:00:09.500
+A local MCP script changes one connection
+in a copy of the saved project.
+
+00:00:09.500 --> 00:00:12.870
+Insights now reads Replica.
+Orders still writes to Primary.

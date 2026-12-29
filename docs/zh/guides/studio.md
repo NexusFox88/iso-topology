@@ -185,3 +185,5 @@ SVG 是静态交付物，PNG 是浏览器光栅化结果，Source 下载当前�
 ## 演示一次请求
 
 选中连线后可以[制作路径动效](/zh/guides/animate-a-path)。试着让某一步多停半秒，切换投影看端口，再把编排和工程一起带走。
+
+[手里只有 D2、Mermaid、draw.io 或一张图片？按文件选编辑方式。](/zh/articles/edit-architecture-diagrams-with-ai#先看看手里的文件)

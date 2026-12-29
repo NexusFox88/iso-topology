@@ -228,6 +228,7 @@ textarea{padding:22px 24px;font-size:13px;line-height:1.8}
 .guided .canvas-footer{padding:6px 16px;min-height:54px;font-size:12px}
 .guided .canvas-footer a{display:flex;align-items:center;min-height:44px}
 .guided .canvas{padding:0;background:#fbf8f0}
+.guided:has([data-scene=queue]) .canvas{background:#0b1422}
 .guided:has([data-scene=team]) .canvas{background:#111626}
 .guided:has([data-scene=sql]) .canvas{background:#f6f5ed}
 .guided .canvas:not(.zoomed) img{height:clamp(390px,60vh,760px)}
@@ -251,6 +252,9 @@ textarea{padding:22px 24px;font-size:13px;line-height:1.8}
 #difference:not(:empty){margin-top:18px;display:grid;gap:7px;font-size:14px;line-height:1.45;overflow-wrap:anywhere}
 #difference p{margin:0}
 #difference code{font-size:12px}
+#difference .old-path{color:var(--muted);text-decoration:line-through}
+#difference summary{padding:8px 0;cursor:pointer}
+#difference details code{display:block;margin:5px 0;font-size:11px}
 #difference[data-status=violation] strong{color:#a03611}
 #difference[data-status=pass] strong{color:#126347}
 .guided .exercise-exports{border-top:1px solid var(--line);padding-top:14px;grid-template-columns:1fr 1fr}

@@ -1,9 +1,14 @@
 package main
 
 import (
+	"context"
 	"encoding/json"
 	"os"
+	"strings"
 	"testing"
+
+	iso "github.com/NexusFox88/iso-topology"
+	"github.com/NexusFox88/iso-topology/cmd/internal/review"
 )
 
 func fixture(t *testing.T, name, file string) exercise {
@@ -24,7 +29,7 @@ func fixture(t *testing.T, name, file string) exercise {
 
 func TestExerciseRoundTrip(t *testing.T) {
 	for _, tc := range []struct{ name, file string }{
-		{"store", "solutions/store-current"}, {"sql", "field-notes/langchain-sql-agent"}, {"team", "field-notes/langchain-multi-agent"},
+		{"queue", "articles/queue-edit/before"}, {"store", "solutions/store-current"}, {"sql", "field-notes/langchain-sql-agent"}, {"team", "field-notes/langchain-multi-agent"},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			ex := fixture(t, tc.name, tc.file)
@@ -73,6 +78,73 @@ func TestExerciseRoundTrip(t *testing.T) {
 			if flat.SVG == restored.SVG || flat.Source != after.Source {
 				t.Error("projection changed source or failed to render")
 			}
+		})
+	}
+}
+
+func TestExerciseRoundTripQueueGuardrails(t *testing.T) {
+	ex := fixture(t, "queue", "articles/queue-edit/before")
+	after := fixture(t, "queue", "articles/queue-edit/after").Before
+	apply := func(s string) (string, error) {
+		d, err := iso.ParseYAML([]byte(s))
+		if err != nil {
+			t.Fatal(err)
+		}
+		b, err := ex.edit(d, []byte(s))
+		return string(b), err
+	}
+	const note = "# reviewed by operations\n"
+	if got, err := apply(note + ex.Before.Source); err != nil || got != note+after.Source {
+		t.Fatalf("changed content outside the dispatch edit: %v", err)
+	}
+	for _, s := range []string{after.Source, strings.Replace(ex.Before.Source, "wy: 287.5", "wy: 288.5", 1)} {
+		if _, err := apply(s); err == nil {
+			t.Fatal("unexpected overwrite")
+		}
+	}
+	verify := func(candidate iso.DesignProject) review.Verdict {
+		t.Helper()
+		b, err := json.Marshal(ex.Before)
+		if err != nil {
+			t.Fatal(err)
+		}
+		c, err := json.Marshal(candidate)
+		if err != nil {
+			t.Fatal(err)
+		}
+		v, err := review.Verify(context.Background(), b, c, ex.Expect)
+		if err != nil {
+			t.Fatal(err)
+		}
+		return v
+	}
+	if v := verify(after); v.Status != "pass" || v.Report.Routes.Unchanged != 4 {
+		t.Fatalf("reference: %+v", v.Violations)
+	}
+	for _, tc := range []struct{ kind, rule string }{
+		{"shift", "preserve.positions"}, {"lock", "nodes.fields"}, {"endpoint", "connections.add"}, {"detour", "preserve.routes"},
+	} {
+		t.Run(tc.kind, func(t *testing.T) {
+			c := fixture(t, "queue", "articles/queue-edit/after").Before
+			pos := c.State.Positions["worker"]
+			switch tc.kind {
+			case "shift":
+				pos.X++
+			case "lock":
+				pos.Locked = !pos.Locked
+			case "endpoint":
+				c.Source = strings.Replace(c.Source, "to: worker.port-left", "to: db.port-left", 1)
+			case "detour":
+				c.Source = strings.Replace(c.Source, "to: api.port-left", "to: api.port-left\n      waypoints: [{wx: -300, wy: -170}]", 1)
+			}
+			c.State.Positions["worker"] = pos
+			v := verify(c)
+			for _, problem := range v.Violations {
+				if problem.Rule == tc.rule {
+					return
+				}
+			}
+			t.Fatalf("missing %s: %+v", tc.rule, v.Violations)
 		})
 	}
 }

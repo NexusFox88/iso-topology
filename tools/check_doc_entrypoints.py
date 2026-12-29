@@ -34,6 +34,7 @@ allowed = {root/'docs/llms-full.txt': []}
 failures = []
 walkthroughs = {
     **{f'guides/{slug}': pair for slug, pair in exercises.items()},
+    'articles/edit-architecture-diagrams-with-ai': ('queue', '/assets/articles/queue-edit/before.isotopo.json'),
     'articles/switch-migration-wiring-diagram': ('store', '/assets/solutions/store-current.isotopo.json'),
     'examples/langchain-sql-agent': ('sql', '/assets/field-notes/langchain-sql-agent.isotopo.json'),
     'examples/langchain-multi-agent': ('team', '/assets/field-notes/langchain-multi-agent.isotopo.json'),
@@ -59,6 +60,7 @@ cases = {
     'articles/edit-architecture-diagrams-with-ai': 'docs/assets/articles/queue-edit/after.isotopo.json',
     'examples/custom-logos': 'docs/assets/kite/kite.isotopo.json',
 }
+readme_examples = {name for name, _ in exercises.values()} | {"queue"}
 for readme in (root/'README.md', root/'README.zh-CN.md'):
     prefix = 'zh/' if readme.name == 'README.zh-CN.md' else ''
     text = readme.read_text(encoding='utf-8')
@@ -69,7 +71,7 @@ for readme in (root/'README.md', root/'README.zh-CN.md'):
             failures.append(f'{readme.name} needs a working case link to {url}')
         if f']({project})' not in text or not (root/project).is_file():
             failures.append(f'{readme.name} needs the editable project {project}')
-    for example, _ in exercises.values():
+    for example in sorted(readme_examples):
         url = f'https://nexusfox88.github.io/iso-topology/?example={example}'
         if text.count(f']({url})') != 1:
             failures.append(f'{readme.name} needs exactly one {example} exercise link')

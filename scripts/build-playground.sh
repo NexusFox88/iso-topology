@@ -14,6 +14,7 @@ copy_exercise() {
   cp "docs/assets/$2.png" "dist/playground/$1.png"
   cp "tools/diagram_review/rules/$1.json" "dist/playground/$1.rule.json"
 }
+copy_exercise queue articles/queue-edit/before
 copy_exercise store solutions/store-current
 copy_exercise sql field-notes/langchain-sql-agent
 copy_exercise team field-notes/langchain-multi-agent

@@ -246,7 +246,7 @@ with sync_playwright() as p:
         for width in (1340, 390):
             check_exercise(browser, parts, example, width)
             print(f"{example} at {width}px: edit, undo, export and reopen passed")
-    for example in ("store", "sql", "team"):
+    for example in ("store", "sql", "team", "queue"):
         for width in (1360, 390):
             check_handoff(browser, parts, example, width)
     browser.close()
