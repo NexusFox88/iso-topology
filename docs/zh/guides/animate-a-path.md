@@ -4,7 +4,7 @@ sidebarTitle: "路径动效"
 description: "让 SQL Agent 在执行前停一秒。用 Studio 调整时间，导出可离线播放的 SVG，再用同一方法对照 AWS 双入口和 Google Cloud 数据分流。"
 ---
 
-Agent 什么时候才把 SQL 发给数据库？解压 [SQL 演示工程](https://nexusfox88.github.io/iso-topology/files/a75857b0b8f2213c0702ec93cadfa2e1ca43715af9f5dc566199df31fd8ff18a/sql.zip)，用浏览器打开 `player.html`，暂停在 **4.40 秒**。草稿还在 **Check**，要到 **4.85 秒**才发往 **Run SQL**。
+Agent 什么时候才把 SQL 发给数据库？解压 [SQL 演示工程](https://nexusfox88.github.io/iso-topology/files/5f0af29e5d010553d911423370aa6a2d450825abf592d8d6423165ed4f583243/sql.zip)，用浏览器打开 `player.html`，暂停在 **4.40 秒**。草稿还在 **Check**，要到 **4.85 秒**才发往 **Run SQL**。
 
 <video data-sql-walkthrough="true" controls playsInline preload="metadata" poster="/assets/field-notes/langchain-sql-agent.png" src="/assets/motion/sql.mp4" aria-label="先检查草稿，再执行 SQL" />
 
@@ -26,12 +26,12 @@ Agent 什么时候才把 SQL 发给数据库？解压 [SQL 演示工程](https:/
 
 | 阅读任务 | 可编辑工程 | 视频 |
 | --- | --- | --- |
-| 4.35 秒看 Dataflow 两侧的方块。原始读数和分析表分别去哪里？ | [Google Cloud](https://nexusfox88.github.io/iso-topology/files/ed5b00ffe3fb694c05d87ba0ab25fc325477335b8a2362d25fcf6311886d13e2/gcp.zip) | [6 秒](/assets/motion/gcp.mp4) |
-| 对照第 2 秒和第 6 秒。两个可用区各有公网地址和代理，共用哪个内部负载均衡器？这里展示两条正常路径。 | [AWS](https://nexusfox88.github.io/iso-topology/files/bac21650373dd95ae456206fecc4c00b03d72974bca822ff96e83e39e7988022/aws.zip) | [8 秒](/assets/motion/aws.mp4) |
-| 暂停在 4.40 秒。哪个步骤还得等检查结束？ | [SQL Agent](https://nexusfox88.github.io/iso-topology/files/a75857b0b8f2213c0702ec93cadfa2e1ca43715af9f5dc566199df31fd8ff18a/sql.zip) | [8 秒](/assets/motion/sql.mp4) |
-| 第 2.80 秒，六批数据到了，先写走两批。缓冲区还剩几批？ | [ClickHouse](https://nexusfox88.github.io/iso-topology/files/8b6a5d14edac6108b19f05641ce00e243c1b87ea3ff9ceec463f1d80ebeba1c5/clickhouse.zip) | [11.2 秒](/assets/motion/clickhouse.mp4) |
-| 第一个请求能交给哪个 Pod？在 1.75 秒暂停，再看 5.90 秒的第二个请求。 | [Kubernetes](https://nexusfox88.github.io/iso-topology/files/076e9ad2e74dfac569fc8e8189277e558dce0bb4135701a1f80b64105b5b2048/kubernetes.zip) | [9.6 秒](/assets/motion/kubernetes.mp4) |
-| 哪台收银机换了交换机？对照[接错的版本](https://nexusfox88.github.io/iso-topology/files/d82c3eda5556f7388fa670e1083312b9f242d457c3650440593a36d6aecb2679/store-wrong.zip)检查。 | [门店换线](https://nexusfox88.github.io/iso-topology/files/e6773ca42f66dc05b447f97fdb057611e6af477186216d82ba9e50100411f806/store.zip) | [5.35 秒](/assets/motion/store.mp4) |
+| 4.35 秒看 Dataflow 两侧的方块。原始读数和分析表分别去哪里？ | [Google Cloud](https://nexusfox88.github.io/iso-topology/files/b50c2cd12c733bb04e311873a5e56a0470d4513a8e6c5a1455565473451ce383/gcp.zip) | [6 秒](/assets/motion/gcp.mp4) |
+| 对照第 2 秒和第 6 秒。两个可用区各有公网地址和代理，共用哪个内部负载均衡器？这里展示两条正常路径。 | [AWS](https://nexusfox88.github.io/iso-topology/files/8327ec37265e8d8cc44c169ca94d7773ceb4c4ce3747887ec4aceea70d602bb8/aws.zip) | [8 秒](/assets/motion/aws.mp4) |
+| 暂停在 4.40 秒。哪个步骤还得等检查结束？ | [SQL Agent](https://nexusfox88.github.io/iso-topology/files/5f0af29e5d010553d911423370aa6a2d450825abf592d8d6423165ed4f583243/sql.zip) | [8 秒](/assets/motion/sql.mp4) |
+| 第 2.80 秒，六批数据到了，先写走两批。缓冲区还剩几批？ | [ClickHouse](https://nexusfox88.github.io/iso-topology/files/6ce8789bf265a19aa7392bf4bda8480cbae48d78c6c9101d156a67fd181c38c8/clickhouse.zip) | [11.2 秒](/assets/motion/clickhouse.mp4) |
+| 第一个请求能交给哪个 Pod？在 1.75 秒暂停，再看 5.90 秒的第二个请求。 | [Kubernetes](https://nexusfox88.github.io/iso-topology/files/da6d59aa534559b45fa1d91a5c2c651bc60699d78f5a219df1e532837375ed7a/kubernetes.zip) | [9.6 秒](/assets/motion/kubernetes.mp4) |
+| 哪台收银机换了交换机？对照[接错的版本](https://nexusfox88.github.io/iso-topology/files/cfc3cbf8067727eec341c6aac8ceff500c96474e62dce0c08f34b2e2d6a5519b/store-wrong.zip)检查。 | [门店换线](https://nexusfox88.github.io/iso-topology/files/0e4889a0d2e5b9d561e2e23984eecbfcf6c940ce8c6c0304bfdda678f5b8da48/store.zip) | [5.35 秒](/assets/motion/store.mp4) |
 
 ## 审批前先回放一次换线
 
@@ -44,7 +44,7 @@ isotopo motion changes before.isotopo.json project.isotopo.json review --expect 
 
 正确版本把 Till 2 从 SW-01 迁到 SW-02。错误版本增减的线数相同，改动的却是 Till 1。可以让 Agent 调用 `iso_motion` 的 `changes` 操作，传入 `baseline`、`project` 两份工程和可信的 `expect` 规则。审批时看 `review.json` 里的结论，违规版本也可以正常回放。
 
-要看新增设备的过程，试试[在 API 和 Worker 之间加入队列](https://nexusfox88.github.io/iso-topology/files/2460d6f63b674de8055e4547148a0f33f99306d2fd1322bb87a59464f8c3fd58/queue.zip)。这份案例不带规则，省略 `--expect`。如果无法确认被删除和新增的设备是否为同一对象，请并排核对两幅图。
+要看新增设备的过程，试试[在 API 和 Worker 之间加入队列](https://nexusfox88.github.io/iso-topology/files/9a946a5b0097ba8b4dbf88deab0894354bd017fb01629dbfb3ca20d7a912d047/queue.zip)。这份案例不带规则，省略 `--expect`。如果无法确认被删除和新增的设备是否为同一对象，请并排核对两幅图。
 
 ## 改一处，看看哪一步受影响
 
@@ -59,13 +59,13 @@ isotopo motion changes before.isotopo.json project.isotopo.json review --expect 
 | Kubernetes | 就绪步骤延长 300 毫秒，`next.timeout_ms` 同步调到 4600。 | 第二个请求会等到就绪后再出发。 |
 | 门店 | 用同一条规则分别审查两个候选版本。 | 只有正确换线通过。回放直接读取工程修订。 |
 
-试试[跟踪工具返回模型的路径](https://nexusfox88.github.io/iso-topology/files/66b8333c1aea6dbcc2804e1b030527b4400f164548e52e6fbfde7128f2fe3c70/tool-loop.zip)，或在 [Webhook 重试](https://nexusfox88.github.io/iso-topology/files/11b4cdf776e219086305d425630b374682de7b82fe3c85cd47e645199f5c00c5/webhook.zip)播放器中切换 **Third delivery succeeds** 和 **Retry budget exhausted**。两条路径都先等 500 毫秒，再等 1000 毫秒。CLI 分别使用 `--scene recovered` 和 `--scene exhausted`。独立 SVG 和视频只包含所选场景。
+试试[跟踪工具返回模型的路径](https://nexusfox88.github.io/iso-topology/files/e2c1a11ae86d771b179954ffbc3eb8aa1a19bfe31095ac55ed12454bed9bd475/tool-loop.zip)，或在 [Webhook 重试](https://nexusfox88.github.io/iso-topology/files/be3c6d0ddbdbcf66336677d1063b9c2d9e6aa13ea62ed59ed63abbe8acc24443/webhook.zip)播放器中切换 **Third delivery succeeds** 和 **Retry budget exhausted**。两条路径都先等 500 毫秒，再等 1000 毫秒。CLI 分别使用 `--scene recovered` 和 `--scene exhausted`。独立 SVG 和视频只包含所选场景。
 
-[区域故障演练](https://nexusfox88.github.io/iso-topology/files/527b69e007ae5cb2e5520e615c21b1d8d3e82c7d46a7088a2a1e68d4b2c2718b/regions.zip)把探测和切流放在不同时间。[两路汇合](https://nexusfox88.github.io/iso-topology/files/bd40ca6d729d9c7509d344c617ece53636d715e1be7fc3fe5cb9ccc8fc1354b0/join.zip)要等两个输入都抵达才启动 Dataflow。[水位示例](https://nexusfox88.github.io/iso-topology/files/87f00252d6b3de2f0f2c85b03ac7c6fe44a7e93a14698ab201ec8472b197de8f/level.zip)在 0.50、2.45、5.00 和 7.95 秒依次展示空、半满、满和排空，最后标记读数缺失。这些时间和数值均来自演练设定。
+[区域故障演练](https://nexusfox88.github.io/iso-topology/files/91acd89eb8133600656f2ef32be942ce6ffabbb9bd54d9d25e1863f5a19dfbd9/regions.zip)把探测和切流放在不同时间。[两路汇合](https://nexusfox88.github.io/iso-topology/files/16f85be43ec76dd4a5a72c7280e30a9e1a3e00db4bfcaaf32ee450f47f9e243a/join.zip)要等两个输入都抵达才启动 Dataflow。[水位示例](https://nexusfox88.github.io/iso-topology/files/97b8c07e0615dce64e3c10d158b07bc43654a411f3aa918a6e3864d2a4016742/level.zip)在 0.50、2.45、5.00 和 7.95 秒依次展示空、半满、满和排空，最后标记读数缺失。这些时间和数值均来自演练设定。
 
 ## 分层时盯住端口
 
-打开[分层案例](https://nexusfox88.github.io/iso-topology/files/f2ee8d72e324a33010ed60d363a6a37edf33264c59b5b98d192e17ac92d181fa/layers.zip)，对照 `frame-000000.svg`、`frame-003300.svg` 和 `frame-005300.svg`。随着层高变化，两根线的端点跟着设备移动。`lift` 使用独立的单场景等距编排，顶层对象必须有明确坐标。流量演示另存一份编排。打开[逐层搭建案例](https://nexusfox88.github.io/iso-topology/files/67485a8b7a8378870a112bc88298594647681e812abf5c0374b8ef52809c2f00/assembly.zip)，先在计算层出现前暂停，再看两根线接通后请求如何流动。播放 **Inspect** 会突出应用和相邻的计算层，随后恢复全图。
+打开[分层案例](https://nexusfox88.github.io/iso-topology/files/b2f57614e97d600625ab4c3d5f96a00f5c570dfadb31925f72b581a04b81d084/layers.zip)，对照 `frame-000000.svg`、`frame-003300.svg` 和 `frame-005300.svg`。随着层高变化，两根线的端点跟着设备移动。`lift` 使用独立的单场景等距编排，顶层对象必须有明确坐标。流量演示另存一份编排。打开[逐层搭建案例](https://nexusfox88.github.io/iso-topology/files/3d51e2a5fc4fcf77e144e4ea4d05ea1dee308889e0f105ec95fe0232eeed6672/assembly.zip)，先在计算层出现前暂停，再看两根线接通后请求如何流动。播放 **Inspect** 会突出应用和相邻的计算层，随后恢复全图。
 
 在门店案例中[导出两种视图](/zh/guides/keep-diagram-views-consistent)，打开 `views.html`，选中 Till 2 后按 →，再按 ←。对齐的简单长方体布局可以连续切换，其他支持定位的工程直接切换两幅原图。
 

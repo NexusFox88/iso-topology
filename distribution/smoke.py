@@ -52,6 +52,8 @@ with tempfile.TemporaryDirectory(prefix='isotopo-install-smoke-') as wd:
  responses=[json.loads(line) for line in result.stdout.splitlines()]
  assert [x['id'] for x in responses]==[1,2,3],responses
  assert all('error' not in x and not x['result'].get('isError') for x in responses),responses
+ info=responses[0]['result']['serverInfo']
+ assert info['version']==a.version,(info,a.version)
  assert {'iso_design','iso_render','iso_validate'}<={x['name'] for x in responses[1]['result']['tools']}
  assert 'Database' in (root/'mcp-out/topology.svg').read_text(encoding='utf-8')
  assert (root/'architecture.yaml').read_text(encoding='utf-8')==source
