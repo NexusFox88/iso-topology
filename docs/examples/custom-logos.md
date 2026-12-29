@@ -63,3 +63,5 @@ isotopo studio kite.isotopo.json
 Open `review/topology.svg`. Look for the kite in the center, the Depot barcode and the pin on Tracking. In Studio, try renaming Fleet and reload after saving. Share the project for further edits and the exported SVG for viewing.
 
 [Adapt the Gallery template](/guides/start-from-gallery#custom-logos) · [Check a diagram change in CI](/articles/verify-architecture-diagram-changes)
+
+[Inspect the saved project in VS Code](/integrations/vscode)

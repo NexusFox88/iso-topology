@@ -1,0 +1,43 @@
+---
+title: "Agent 改了检查名称，还是绕过了检查？"
+sidebarTitle: "复核 SQL Agent 改图"
+description: "把一次改名交给编程 Agent。对比正确的改名和绕过检查直接执行 SQL 的提案。"
+---
+
+“把 SQL 检查写得更明确一点。”这句话漏了两件事。名称要改成什么？允许改变执行路径吗？
+
+这里准备了两份可复现实验用的提案。一份只改名称，另一份故意让草稿直连执行节点。无需连接数据库或调用模型。
+
+[原工程](/assets/field-notes/langchain-sql-agent.isotopo.json) · [改名提案](/assets/editor/lint.isotopo.json) · [绕行提案](/assets/editor/unreviewed.isotopo.json)
+
+![Check 改成 Lint SQL 后，左右两端仍是 Draft SQL 和 Run SQL](/assets/editor/agent-changed.png)
+
+## 把验收条件写进请求
+
+> 复制 langchain-sql-agent.isotopo.json 为 lint.isotopo.json。把节点 check 的显示名从 Check 改为 Lint SQL。保留 ID、端口、坐标和连线。与原件比较，列出这个名称以外的任何变动。
+
+在 Git 仓库外用[桌面编辑器](/zh/integrations/vscode)打开改名提案，点 **Review changes** 选择原件。应当只有节点 `check` 的一个字段改变，橙色路径仍然经过 **Lint SQL**。
+
+## 看 Run SQL 的上一跳
+
+把第二份提案与同一原件比较。名为 Check 的节点仍在。直接看 Run SQL 的输入端口。
+
+| 提案 | run.port-right 的上游 | 路径结果 |
+| --- | --- | --- |
+| 改名 | check.port-left | 六条路径未变 |
+| 绕行 | draft.port-left | 五条路径未变 |
+
+也可以用本地 CLI 复现。
+
+```sh
+isotopo review langchain-sql-agent.isotopo.json lint.isotopo.json --json
+isotopo review langchain-sql-agent.isotopo.json unreviewed.isotopo.json --json
+```
+
+第二份提案还会报告箭头前方直线段太短。加长箭头可以改善视觉效果，绕行关系仍在。先拒绝这次端点变更。
+
+## 还需要验证什么
+
+图上检查步骤排在执行之前，至于程序究竟检查了什么，要另测运行时。在隔离测试环境中给实际 Agent 一条无效语句，确认执行工具没有被调用。
+
+[从问题追到回答](/zh/examples/langchain-sql-agent) · [在 Cursor 里做一份提案](/zh/integrations/cursor)

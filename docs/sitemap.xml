@@ -40,13 +40,25 @@
     <loc>https://iso-topology.beauty/articles/architecture-diagram-from-text</loc>
   </url>
   <url>
+    <loc>https://iso-topology.beauty/articles/clickhouse-two-views</loc>
+  </url>
+  <url>
     <loc>https://iso-topology.beauty/articles/edit-architecture-diagrams-with-ai</loc>
   </url>
   <url>
     <loc>https://iso-topology.beauty/articles/editable-data-architecture</loc>
   </url>
   <url>
+    <loc>https://iso-topology.beauty/articles/kubernetes-diagram-vscode</loc>
+  </url>
+  <url>
     <loc>https://iso-topology.beauty/articles/mermaid-to-isometric-architecture-diagrams</loc>
+  </url>
+  <url>
+    <loc>https://iso-topology.beauty/articles/pipeline-diagram-diff</loc>
+  </url>
+  <url>
+    <loc>https://iso-topology.beauty/articles/sql-agent-diagram-review</loc>
   </url>
   <url>
     <loc>https://iso-topology.beauty/articles/switch-migration-wiring-diagram</loc>
@@ -271,6 +283,15 @@
     <loc>https://iso-topology.beauty/</loc>
   </url>
   <url>
+    <loc>https://iso-topology.beauty/integrations/cursor</loc>
+  </url>
+  <url>
+    <loc>https://iso-topology.beauty/integrations/obsidian</loc>
+  </url>
+  <url>
+    <loc>https://iso-topology.beauty/integrations/vscode</loc>
+  </url>
+  <url>
     <loc>https://iso-topology.beauty/quickstart</loc>
   </url>
   <url>
@@ -325,7 +346,19 @@
     <loc>https://iso-topology.beauty/zh/agent/skill</loc>
   </url>
   <url>
+    <loc>https://iso-topology.beauty/zh/articles/clickhouse-two-views</loc>
+  </url>
+  <url>
     <loc>https://iso-topology.beauty/zh/articles/edit-architecture-diagrams-with-ai</loc>
+  </url>
+  <url>
+    <loc>https://iso-topology.beauty/zh/articles/kubernetes-diagram-vscode</loc>
+  </url>
+  <url>
+    <loc>https://iso-topology.beauty/zh/articles/pipeline-diagram-diff</loc>
+  </url>
+  <url>
+    <loc>https://iso-topology.beauty/zh/articles/sql-agent-diagram-review</loc>
   </url>
   <url>
     <loc>https://iso-topology.beauty/zh/articles/verify-architecture-diagram-changes</loc>
@@ -431,6 +464,15 @@
   </url>
   <url>
     <loc>https://iso-topology.beauty/zh</loc>
+  </url>
+  <url>
+    <loc>https://iso-topology.beauty/zh/integrations/cursor</loc>
+  </url>
+  <url>
+    <loc>https://iso-topology.beauty/zh/integrations/obsidian</loc>
+  </url>
+  <url>
+    <loc>https://iso-topology.beauty/zh/integrations/vscode</loc>
   </url>
   <url>
     <loc>https://iso-topology.beauty/zh/quickstart</loc>

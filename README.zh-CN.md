@@ -5,12 +5,13 @@
   </picture>
 </div>
 
-<h1 align="center">让 Agent 画架构图，随时接手修改。</h1>
+<h1 align="center">让架构图跟代码一起演进。</h1>
 
-用 iso-topology 从同一份工程导出平面拓扑图和 2.5D 等距架构图。让 Agent 改线，在 Git 评审里核对变动的端口，再用本地 Studio 微调布局。
+让 Agent 画图，或在 VS Code 里直接改。用平面图追线，在 Git 里审查变更，需要演示时把同一份工程切到 2.5D。
 
 <p align="center">
-  <a href="#在浏览器里改一处"><strong>在线试改</strong></a> ·
+  <a href="https://marketplace.visualstudio.com/items?itemName=NexusFox88.iso-topology"><strong>安装 VS Code 扩展</strong></a> ·
+  <a href="#在浏览器里改一处">在线试改</a> ·
   <a href="#让-agent-画第一张图">让 Agent 画图</a> ·
   <a href="#手动安装">安装 CLI</a> ·
   <a href="https://iso-topology.beauty/zh/evaluation">动手评测</a> ·
@@ -18,6 +19,16 @@
   <a href="https://iso-topology.beauty/zh">中文文档</a> ·
   <a href="README.md">English</a>
 </p>
+
+## 点一下节点，找到它的源码
+
+在 ClickHouse 架构图上选中 **ClickPipes**，VS Code 会定位到对应的 YAML。切到 **Plan** 核对五条外部连接，评审时从同一份工程导出等距图。
+
+[![VS Code 中选中 ClickPipes，左侧定位到相应的 YAML](docs/assets/editor/clickhouse-hero.png)](https://iso-topology.beauty/zh/articles/clickhouse-two-views)
+
+[下载工程](docs/assets/plates/clickhouse.isotopo.json) · [38 秒演示](https://iso-topology.beauty/assets/editor/tour.mp4) · [VS Code 指南](https://iso-topology.beauty/zh/integrations/vscode) · [Cursor](https://iso-topology.beauty/zh/integrations/cursor) · [Obsidian](https://iso-topology.beauty/zh/integrations/obsidian)
+
+## 审查一次换线
 
 | [平面图里核对 C17](docs/assets/office-network/office-network-flat.svg) | [等距图里看影响范围](docs/assets/office-network/office-network.svg) |
 |:---:|:---:|

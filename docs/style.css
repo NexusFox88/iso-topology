@@ -946,3 +946,26 @@ video[data-sql-walkthrough]:not([controls]) {cursor:pointer}
 .iso-motion-guide .iso-motion-seek button:hover {color:var(--iso-ink);background:var(--iso-frame)}
 @media(max-width:480px){.iso-motion-guide{column-gap:8px}.iso-motion-guide>.iso-motion-seek{gap:12px}}
 @media print{.iso-motion-guide{display:none}}
+
+/* Desktop extension. The workbench keeps its native aspect ratio at every width. */
+.iso-home .iso-desktop {
+  display:grid;grid-template-columns:minmax(0,33fr) minmax(0,60fr);
+  column-gap:7%;align-items:center;margin-block:clamp(44px,6vw,92px);
+}
+.iso-desktop-copy p {font-size:17px;line-height:1.55;color:var(--iso-muted);max-width:42ch;margin:18px 0 24px;text-wrap:pretty}
+.iso-desktop-demo {min-width:0}
+.iso-desktop-demo video {display:block;margin:0;border-radius:0}
+.iso-desktop-note {display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:6px 16px;margin-top:12px;color:var(--iso-muted);font-size:14px}
+.iso-home .iso-desktop-note a {color:var(--iso-brand)}
+.editor-actions {display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin-block:18px 24px}
+.editor-actions a,.iso-home .editor-actions a {display:inline-flex;align-items:center;min-height:40px;font-size:15px;font-weight:550;text-decoration:none;border:0;line-height:1.35;color:inherit}
+.editor-actions a:first-child,.iso-home .editor-actions a:first-child {background:#15191b;color:white;padding:10px 16px;border-radius:0}
+.dark .editor-actions a:first-child,.dark .iso-home .editor-actions a:first-child {background:#f4f5f6;color:#141719}
+.editor-actions a:first-child:hover,.iso-home .editor-actions a:first-child:hover {background:#086651;color:#fff;text-decoration:none}
+.editor-actions a:focus-visible {outline:2px solid #079d85;outline-offset:4px}
+@media (max-width:960px) {
+  .iso-home .iso-desktop {grid-template-columns:minmax(0,1fr);gap:6px}
+  .iso-desktop-copy p {max-width:57ch;margin:12px 0}
+  .iso-desktop-note {font-size:13px}
+  .editor-actions {gap:4px 16px;margin-block:14px}
+}

@@ -100,3 +100,5 @@ This strict check fits a tightly scoped change. A designer moving a label intent
 [Try the read-path edit](/guides/open-source-architecture-diagram-tools) · [Review a queue insertion](/articles/edit-architecture-diagrams-with-ai) · [Run the 12 reference cases](https://github.com/NexusFox88/iso-topology/tree/main/tools/diagram_review)
 
 [The customer paid. Why is the order still pending?](/solutions/payment-processing)
+
+[Spot a bypass with the same number of connections](/articles/pipeline-diagram-diff)

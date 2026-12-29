@@ -4,6 +4,8 @@ sidebarTitle: "Studio"
 description: "Open a local project, change a label, drag a node and check what Studio saves to disk."
 ---
 
+Already have the project open in your editor? [Check a draft in VS Code](/integrations/vscode) before opening the saved file in Studio.
+
 Download the [label printer project](/assets/claude-code/start.isotopo.json). With Node.js and npm installed, open a terminal in your downloads folder and run
 
 ```bash

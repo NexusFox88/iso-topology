@@ -1,0 +1,44 @@
+---
+title: "Six connections before and after. Where did the quality check go?"
+sidebarTitle: "Catch a pipeline bypass"
+description: "Compare two editable data pipeline diagrams in VS Code. Find the one changed upstream that sends raw events to reporting and risk features."
+---
+
+The diagram still has a quality gate. Rejected records still reach quarantine. The morning revenue report is now reading unchecked events. How could all three be true?
+
+[Original project](/assets/plates/data-pipeline.isotopo.json) · [Proposed revision](/assets/editor/bypass.isotopo.json) · [Install the editor](https://marketplace.visualstudio.com/items?itemName=NexusFox88.iso-topology)
+
+![The original pipeline in VS Code with the quarantine branch selected](/assets/editor/pipeline-focus1.png)
+
+## Start at the consumer
+
+Open the proposal with **Open as Diagram**. Switch to **Plan**. Start at **Revenue BI** and walk upstream. **Risk features** reads the same curated dataset. The next hop decides whether either consumer can trust the data.
+
+In an empty local folder outside a Git repository, click **Review changes** and pick the original project as the baseline. Read the removed and added connections together.
+
+```diff
+- checks → curated
++ raw    → curated
+```
+
+Both versions have seven nodes and six connections. Even the reject branch is intact. A reviewer who checks only for a quarantine destination would approve both. The new upstream is the raw log. Every record now has a path to the curated dataset that skips the gate.
+
+## Repeat the comparison in a terminal
+
+With the [CLI](/getting-started/01-install) installed and both downloads in the same folder, run:
+
+```sh
+isotopo review data-pipeline.isotopo.json bypass.isotopo.json --json
+```
+
+The result for these files reports **five preserved connections** and **five unchanged routes**. Both drawings also carry a clearance warning for the isometric rendering. It occurs on both sides of the comparison. Use Plan to inspect the endpoints.
+
+A successful review command means the comparison ran. Deciding whether the change is allowed takes a rule. For this pipeline, require Quality gate to be the only writer to Curated. A check that merely looks for the old edge would miss a second parallel input.
+
+## What to put in the pull request
+
+> Please restore checks → curated and remove raw → curated. Keep checks → quarantine. Verify both Revenue BI and Risk features read exclusively through the gate.
+
+That request is checkable against the drawing. Separately check the transformation job or warehouse permissions before making a claim about production.
+
+[Run a policy check in CI](/articles/verify-architecture-diagram-changes) · [Review the drawing in VS Code](/integrations/vscode)

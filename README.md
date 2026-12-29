@@ -5,12 +5,13 @@
   </picture>
 </div>
 
-<h1 align="center">Draw and edit architecture diagrams with your agent.</h1>
+<h1 align="center">Architecture diagrams that live with your code.</h1>
 
-iso-topology renders a flat network diagram and a 2.5D isometric view from one editable project. Let your coding agent change the wiring, review the affected ports in Git and fine-tune the layout in local Studio.
+Draw with your agent or edit in VS Code. Trace connections in plan view, review the change in Git and present the same project in 2.5D.
 
 <p align="center">
-  <a href="#try-an-edit-in-your-browser"><strong>Try an edit</strong></a> ·
+  <a href="https://marketplace.visualstudio.com/items?itemName=NexusFox88.iso-topology"><strong>Install in VS Code</strong></a> ·
+  <a href="#try-an-edit-in-your-browser">Try an edit</a> ·
   <a href="#let-your-agent-draw">Draw with an agent</a> ·
   <a href="#install-it-yourself">Install the CLI</a> ·
   <a href="https://iso-topology.beauty/evaluation">Reviewer kit</a> ·
@@ -18,6 +19,16 @@ iso-topology renders a flat network diagram and a 2.5D isometric view from one e
   <a href="https://iso-topology.beauty/">Docs</a> ·
   <a href="README.zh-CN.md">简体中文</a>
 </p>
+
+## Find the line behind a node
+
+Select **ClickPipes** in a ClickHouse diagram. VS Code jumps to its YAML. Switch to **Plan** to check the five external connections. Export **Isometric** for the design review.
+
+[![ClickPipes selected beside its YAML in the VS Code desktop extension](docs/assets/editor/clickhouse-hero.png)](https://iso-topology.beauty/articles/clickhouse-two-views)
+
+[Open the project](docs/assets/plates/clickhouse.isotopo.json) · [38-second tour](https://iso-topology.beauty/assets/editor/tour.mp4) · [VS Code guide](https://iso-topology.beauty/integrations/vscode) · [Cursor](https://iso-topology.beauty/integrations/cursor) · [Obsidian](https://iso-topology.beauty/integrations/obsidian)
+
+## Review a cable move
 
 | [Trace C17 in plan view](docs/assets/office-network/office-network-flat.svg) | [Brief the team in 2.5D](docs/assets/office-network/office-network.svg) |
 |:---:|:---:|

@@ -1,0 +1,25 @@
+---
+title: "在 Cursor 里改架构图"
+sidebarTitle: "Cursor"
+description: "在 Classic 窗口里打开 LangGraph 工程，让 Cursor Agent 改副本，再决定要不要替换原件。"
+---
+
+想把画布放在代码旁边，打开 **Classic** 编辑器窗口。想让 Cursor Agent 生成工程，按[本地 CLI 或 MCP 接入指南](/zh/guides/agent-clients)配置。两种方式可单独使用。
+
+![LangGraph 的运行时、模型、工具和检索分组与源码并排显示](/assets/editor/graph-hero.png)
+
+## 打开画布
+
+1. 在扩展面板搜索 `@id:NexusFox88.iso-topology`。各编辑器的索引不同。如果没有结果，可在许可允许的情况下从[发布者商店页](https://marketplace.visualstudio.com/items?itemName=NexusFox88.iso-topology)取得匹配系统的 VSIX，运行 **Extensions: Install from VSIX…**。
+2. 打开可信本地目录，保存 [LangGraph 工程](/assets/plates/langchain.isotopo.json)，用文本方式打开。
+3. 在第一行上方点 **Preview with Source**。看不到入口时运行 **iso-topology: Preview with Source**。找到 **State**，在源码中确认它属于哪个运行时分组。
+
+在 Apple 芯片的 Mac 上实测 Cursor 3.30.14，安装 VSIX 后，Classic 窗口能看到 **Open as Diagram** 和 **Preview with Source**。Agent 窗口可能没有这两个入口。打开第三方仓库前先检查工作区信任设置。
+
+## 让 Agent 只改一个名字
+
+保留原件，把工程加入上下文，再发出请求。
+
+> 复制 langchain.isotopo.json 为 proposal.isotopo.json。仅在副本中把 State 改名为 Memory。保留节点 ID、所有连线、模型名和位置。列出源码变化，保留原件。
+
+在没有 Git 基线的目录中以图形方式打开副本，选 **Review changes** 并指定原件。应该只看到一个名称变化。如果多了数据库、分组挪动或多出连线，先查清原因。[用 SQL Agent 练一次](/zh/articles/sql-agent-diagram-review)。

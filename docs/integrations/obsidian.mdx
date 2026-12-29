@@ -1,0 +1,21 @@
+---
+title: "Keep an Obsidian note and a diagram in sync"
+sidebarTitle: "Obsidian"
+description: "Open a sample vault, check the same cable in two notes and recover a conflicting draft without overwriting a colleague’s edit."
+---
+
+A rack note and a cable schedule can disagree after a maintenance window. In this exercise both notes read `Network/office.isotopo.json`. Change that file once and check both notes.
+
+## Start with a disposable vault
+
+Use the [desktop preview kit](/solutions/office-network#edit-one-project-in-vs-code-and-obsidian) for your platform. It bundles Obsidian Desktop plugin 0.1.3 and a historical VS Code extension. For the current editor, [install from Marketplace](https://marketplace.visualstudio.com/items?itemName=NexusFox88.iso-topology) and skip the bundled VSIX. Keep the kit separate from your own vault.
+
+Run `node office.mjs start` in **Office C17**. Open **Office** as a vault and enable the local plugin only if you trust it. Open **Cable schedule** and **Rack view**. Confirm Build 02 is on A08 in both.
+
+## Rehearse a conflict
+
+1. In Cable schedule, choose **Edit shared project**, rename Build 02 to Build 03 and preview. Leave it unsaved.
+2. In VS Code, [move C17 to B08](/solutions/office-network) and save. Return to the note and click **Save → Compare changes**.
+3. Choose **Save a copy**. **Open latest**, confirm B08, then reapply just the rename. Preview and save.
+
+Both notes should now show **Build 03** and **B08**. A copy with Build 03 on A08 contains the older route. Keep it separate. [See the comparison and recovery steps](https://github.com/NexusFox88/iso-topology-diagrams-example/blob/main/office-wiring/recover.md).

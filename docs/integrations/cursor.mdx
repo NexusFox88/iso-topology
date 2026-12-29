@@ -1,0 +1,25 @@
+---
+title: "Edit a diagram in Cursor"
+sidebarTitle: "Cursor"
+description: "Use a desktop VSIX for the canvas and give Cursor Agent a copy of a LangGraph project. Check the result before replacing the original."
+---
+
+Want a diagram beside the code? Open a **Classic** editor window. Want Cursor Agent to create a project? [Connect the local CLI or MCP server](/agent/clients). Each works independently.
+
+![A LangGraph runtime and its model, tool and retrieval groups beside the project source](/assets/editor/graph-hero.png)
+
+## Open the canvas
+
+1. Find `@id:NexusFox88.iso-topology` in Extensions. Registry availability varies. If missing, download the matching VSIX from [the publisher’s Marketplace listing](https://marketplace.visualstudio.com/items?itemName=NexusFox88.iso-topology) where permitted. Use **Extensions: Install from VSIX…** in the Command Palette.
+2. Open a local folder you trust. Download [the LangGraph project](/assets/plates/langchain.isotopo.json) into it and open the file as text.
+3. Choose **Preview with Source** above the first line. If the links are hidden, run **iso-topology: Preview with Source**. Find **State** and follow its definition back to the runtime group.
+
+On Cursor 3.30.14 for Apple silicon, the VSIX exposed both **Open as Diagram** and **Preview with Source** in Classic. The Agent window may not expose those commands. Check workspace trust in Settings before opening someone else's repository.
+
+## Give the agent one change
+
+Keep the original. With the project in context, try this request.
+
+> Copy langchain.isotopo.json to proposal.isotopo.json. In the copy, rename the State node to Memory. Preserve its ID, every connection, all model names and every position. Show the source change and stop before replacing the original.
+
+Open the proposal as a diagram in a folder with no Git baseline. Choose **Review changes**, then select the original. Expect one label change. A new database, a moved group or an extra connection needs an explanation. [Try this with a SQL agent](/articles/sql-agent-diagram-review).

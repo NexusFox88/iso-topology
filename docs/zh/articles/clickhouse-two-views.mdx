@@ -1,0 +1,31 @@
+---
+title: "同一个 ClickHouse 工程，怎么交给值班同事和架构评审？"
+sidebarTitle: "ClickHouse 双视图"
+description: "从平面图核对写入和查询，在 VS Code 里从同一份 ClickHouse 工程导出演示用等距图。"
+---
+
+值班时，同事需要查清谁在查询 ClickHouse，谁在送入数据。设计评审时，大家更关心分析平台内部有哪些能力。一张截图很难同时回答这两个问题。
+
+[下载可编辑工程](/assets/plates/clickhouse.isotopo.json) · [安装 iso-topology](https://marketplace.visualstudio.com/items?itemName=NexusFox88.iso-topology)
+
+## 先追一次查询
+
+在 VS Code 打开工程，点 **Preview with Source**，切到 **Plan**。找到 **App clients**，沿着标有 **Query** 的线追到中心分组，再查一次 **Query tools**。
+
+![ClickHouse 平面图把应用客户端、查询工具、数据源和外部存储分开](/assets/editor/clickhouse-plan.png)
+
+中心分组汇入五条关系。两条 Ingest，两条 Query，一条 External。光看箭头容易误读，客户端发起查询，结果却会返回客户端。在值班手册里保留关系标签，把这版导出为 `clickhouse-plan.svg`。
+
+## 给评审讲清边界
+
+切到 **Isometric**。中央平台上能看到 ClickPipes、字典、投影和物化视图。外围各组说明哪些系统会接入。图标列出可选集成，实际部署清单需另行核实。
+
+![黄色的 ClickHouse 核心平台和外围集成系统](/assets/editor/clickhouse-hero.png)
+
+保持图源不变，导出 `clickhouse-briefing.svg`。投屏时只挑一个来源和一个客户端来讲，把可放大查看的 SVG 留给需要核对细节的人。
+
+## 下次只改一处
+
+在副本中把 **App clients** 改成 **APIs**。保存并重新打开，分别检查两种视图。两份导出都应出现新名字，源码只改了一处。旧文件不会自动更新。如果仓库保存图片，就在同一份 PR 中从该版本重新导出两张。
+
+[打开编辑器指南](/zh/integrations/vscode) · [检查一条数据路径](/zh/articles/pipeline-diagram-diff)

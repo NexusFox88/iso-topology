@@ -3,6 +3,8 @@ title: "Installation"
 description: "Install the CLI, build from source, or add the Go library to your project."
 ---
 
+**Working in VS Code?** [Install the desktop extension](https://marketplace.visualstudio.com/items?itemName=NexusFox88.iso-topology) and [try a first edit](/integrations/vscode). The renderer is included. The CLI and MCP instructions below are for terminal and agent workflows.
+
 {/* distribution:start */}
 ## Install the stable release — v0.30.0
 

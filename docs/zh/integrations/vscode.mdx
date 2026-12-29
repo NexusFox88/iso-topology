@@ -1,0 +1,66 @@
+---
+title: "在 VS Code 里编辑架构图"
+sidebarTitle: "VS Code"
+description: "把架构图和 YAML 或 JSON 并排打开。点选组件定位源码，在保存前对照 Git 检查改动，导出平面图或等距图。"
+mode: "wide"
+---
+
+在图上选中一个 Pod，左侧就能找到对应的 YAML。改完名字，用平面图核对请求路径，再切到等距图给同事讲解。两张图共用一份工程。
+
+<div className="editor-actions"><a href="https://marketplace.visualstudio.com/items?itemName=NexusFox88.iso-topology">在 VS Code 安装 ↗</a><a href="/assets/plates/kubernetes-request.isotopo.json" download="kubernetes.isotopo.json">下载 Kubernetes 工程 ↓</a></div>
+
+<video controls playsInline preload="none" crossOrigin="anonymous" style={{width:"100%",aspectRatio:"8/5",background:"#1f1f1f"}} poster="/assets/editor/kubernetes-hero.png" aria-label="追踪请求、修改 AWS 队列名并审查换线">
+  <source src="/assets/editor/tour.mp4" type="video/mp4" />
+  <track kind="captions" src="https://nexusfox88.github.io/iso-topology/files/6d45a5336ae48622ec8b3b33829824d16fc99d57587557166d855733f59da39e/tour-en.vtt" srcLang="en" label="English" />
+  <track kind="captions" src="https://nexusfox88.github.io/iso-topology/files/4b07a285c8537e15717b5033b17d4fac782fe0cfd2baa6c3fde4a9b478629ae8/tour-zh.vtt" srcLang="zh" label="中文" default />
+</video>
+
+*38 秒 · 定位 Pod 源码、给 AWS 队列改名、审查一次换线。*
+
+## 不开终端，先试一次改名
+
+在桌面版 VS Code 1.99 或更新版本中打开你信任的本地文件夹。扩展自带渲染器，第一次体验无需另装 CLI、初始化 Git 或登录模型账号。
+
+1. 在 **File → New File…** 里选择 **New Diagram from Example…**，把示例放进这个目录。
+2. 选中 **Build 02**，改名为 **Build 03**，点 **Apply edit**。
+3. 保持第一次打开的编辑器窗口，点 **Compare with example**。检查名字是否改变，橙线是否仍接在 B08。返回编辑器保存。
+
+也可以运行 `code --install-extension NexusFox88.iso-topology` 安装。支持 Apple 芯片的 Mac、Linux x64 和 Windows x64。
+
+## 从节点找到定义
+
+用文本方式打开下载的工程，在第一行上方点 **Preview with Source**。先选 **Service**，再选 **Pod A**，观察 YAML 中的选区怎么移动。源码保存在工程里，编辑 YAML 时请保持父文件打开。
+
+[追踪两个后端](/zh/articles/kubernetes-diagram-vscode) · [试试更大的 LangGraph 工程](/assets/plates/langchain.isotopo.json)
+
+## 改一个队列名，核对两条出路
+
+在 [AWS 工程](/assets/cloud/aws-events.isotopo.json) 里点 **Edit diagram**，选中 **Work queue**，改名为 **Orders** 并应用。切到 **Plan**，确认队列仍分别连到 Process 和 Dead letters。记得保存工程，导出图片不会替你保存。
+
+![AWS 工作队列已改名为 Orders，处理和死信两条路径都保留下来](/assets/editor/aws-changed.png)
+
+## 保存前看清改动
+
+先把原工程提交到 Git。改图后点 **Review changes**，检查草稿与提交版本的差异。启用了自动保存时，原始版本仍可从 Git 取回。手上只有两个文件时，打开提案，按提示选原件，也能比较。要自动判定接线是否合规，需先把检查规则提交到 Git。
+
+[审查一次换线](/zh/solutions/office-network) · [找出绕开质量检查的线路](/zh/articles/pipeline-diagram-diff)
+
+## 把图交给不同的读者
+
+实施时用 **Plan** 追线，讲解分组时用 **Isometric**。从 **Export** 导出当前视图的 SVG 或 PNG。在差异视图点 **Animated SVG** 可以导出回放。留下 `.isotopo.json`，下次继续改。
+
+<video controls playsInline preload="none" crossOrigin="anonymous" style={{width:"100%",aspectRatio:"8/5",background:"#1f1f1f"}} poster="/assets/editor/agent-changed.png" aria-label="四次真实的 VS Code 操作">
+  <source src="/assets/editor/walkthrough.mp4" type="video/mp4" />
+  <track kind="captions" src="https://nexusfox88.github.io/iso-topology/files/90ec33c7962dfa65c0047ab29d5e8588e5d98853effa24a1473327d11fc72943/walkthrough-en.vtt" srcLang="en" label="English" />
+  <track kind="captions" src="https://nexusfox88.github.io/iso-topology/files/f9876ef3405973cbed6e64ce6000807159ad5d837f188b7c8d66dd27a1015c33/walkthrough-zh.vtt" srcLang="zh" label="中文" default />
+</video>
+
+*1 分 35 秒 · 0:00 Kubernetes，0:23 AWS，0:46 SQL Agent，1:09 Git 审查。*
+
+## 找不到画布时
+
+- 受限模式会禁用扩展。仅在确认内容可信后打开本地目录。
+- 右键点击 `.isotopo.json`，选择 **Open as Diagram**。单独的 YAML 或 JSON 图源可以用命令 **iso-topology: Open Preview to the Side** 预览。
+- 桌面扩展读取版本 1 工程，上限为 2 MiB、40 个节点。有外链素材或超过限制时，使用 [Studio](/zh/guides/studio) 或 [CLI](/zh/guides/cli-quickstart)。
+
+[使用 Cursor](/zh/integrations/cursor) · [与 Obsidian 共用工程](/zh/integrations/obsidian) · [复核 Agent 改动](/zh/articles/sql-agent-diagram-review) · [给 ClickHouse 切换视图](/zh/articles/clickhouse-two-views)

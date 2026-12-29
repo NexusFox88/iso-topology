@@ -46,11 +46,17 @@ mode: "wide"
 
 ## 在 VS Code 和 Obsidian 里共用一份工程
 
+**只用 VS Code**，直接[安装当前商店版](https://marketplace.visualstudio.com/items?itemName=NexusFox88.iso-topology)，右键点击[起始工程](/assets/office-network/before.isotopo.json)，选择 **Open as Diagram**。起始工程里 C17 还接在 A08。扩展自带的示例展示已经接到 B08 的结果。[编辑器上手指南](/zh/integrations/vscode)。
+
+### 与 Obsidian 共用笔记库的离线练习
+
+只在需要笔记库和本地 MCP 演练时下载下面的历史套件。已装商店版就跳过包内 VSIX。[恢复冲突草稿](/zh/integrations/obsidian)。
+
 按平台下载桌面预览包，选择 [Mac（Apple 芯片）](https://github.com/NexusFox88/iso-topology-diagrams-example/releases/download/office-c17-preview.1/office-workflow-darwin-arm64.zip)、[Windows x64](https://github.com/NexusFox88/iso-topology-diagrams-example/releases/download/office-c17-preview.1/office-workflow-windows-amd64.zip) 或 [Linux x64](https://github.com/NexusFox88/iso-topology-diagrams-example/releases/download/office-c17-preview.1/office-workflow-linux-amd64.zip)。核对 [SHA-256 校验值](https://github.com/NexusFox88/iso-topology-diagrams-example/releases/download/office-c17-preview.1/SHA256SUMS) 后解压。需要 Node.js 22 或更新版本，以及 Git 2.28 或更新版本。Mac 版需要 arm64 Node，预览程序未经 Apple 公证。
 
 预览包里有 VS Code 扩展 0.1.1、Obsidian 桌面插件 0.1.3 和本地 MCP 服务。打开 `Office C17/START.html`。在 **Office C17** 目录里运行 `node office.mjs start`，打开 **Current.html** 看换线前的 A08。
 
-- **VS Code**　用 **Extensions: Install from VSIX…** 安装包内的 VSIX。打开 **Office C17** 文件夹，在资源管理器里右键点击 `Office/Network/office.isotopo.json`，选择 **Open as Diagram**。
+- **VS Code**　要复现历史版本，可在独立配置中用 **Extensions: Install from VSIX…** 安装包内的扩展。打开 **Office C17** 文件夹，在资源管理器里右键点击 `Office/Network/office.isotopo.json`，选择 **Open as Diagram**。
 - **Obsidian 桌面版**　把 **Office** 作为笔记库打开。确认信任后，在第三方插件里启用 iso-topology。从 **Cable schedule** 跳到 **Rack view**，这两篇笔记读取的就是 VS Code 里的那份工程。
 
 **手动换线。** 在 VS Code 里选中 **C17 · A08**。在 **From** 里选 **Access B · Right port**，在 **To** 里选 **Build 02 · Left port**，把 **Label** 改为 **C17 · B08**。点 **Apply edit** 并保存，回到 Obsidian 的 **Rack view** 核对。要恢复 A08，在 VS Code 里撤销并再次保存。

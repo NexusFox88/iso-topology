@@ -32,7 +32,7 @@ def check(archive, target, stage, channel):
         check_channel(metadata, channel)
         allowed = {'extension/' + name for name in names}
         allowed.update('extension/LICENSES/' + path.name for path in (stage / 'LICENSES').iterdir())
-        allowed.update(['extension/LICENSE.txt', 'extension/readme.md',
+        allowed.update(['extension/LICENSE.txt', 'extension/readme.md', 'extension/changelog.md',
                         'extension.vsixmanifest', '[Content_Types].xml'])
         if set(vsix.namelist()) != allowed or len(vsix.namelist()) != len(allowed):
             raise ValueError('Missing, duplicate or unexpected files in desktop package')

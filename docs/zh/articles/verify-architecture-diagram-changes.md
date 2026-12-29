@@ -104,3 +104,5 @@ jobs:
 [试着改一条查询路径](/zh/guides/open-source-architecture-diagram-tools) · [给已有系统增加队列](/zh/articles/edit-architecture-diagrams-with-ai) · [运行 12 个参考案例](https://github.com/NexusFox88/iso-topology/tree/main/tools/diagram_review)
 
 [顾客已付款，订单为什么还在等待？](/zh/solutions/payment-processing)
+
+[找出连线数量没变的绕行](/zh/articles/pipeline-diagram-diff)

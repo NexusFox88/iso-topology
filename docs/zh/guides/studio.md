@@ -4,6 +4,8 @@ sidebarTitle: "Studio 与保存"
 description: "在浏览器里打开本地项目，改名、拖动节点，再确认改动已经写回文件。"
 ---
 
+工程已经在编辑器里打开了？先[在 VS Code 里检查草稿](/zh/integrations/vscode)，保存后再用 Studio 打开。
+
 下载[运单项目](/assets/claude-code/start.isotopo.json)，在下载目录打开终端。如果装有 Node.js 和 npm，运行下面这条命令即可启动本地编辑器。
 
 ```bash

@@ -1,10 +1,12 @@
 # Use an iso-topology project in another app
 
+[Install in VS Code](https://marketplace.visualstudio.com/items?itemName=NexusFox88.iso-topology) · [Desktop walkthrough](https://iso-topology.beauty/integrations/vscode) · [Cursor](https://iso-topology.beauty/integrations/cursor) · [Obsidian](https://iso-topology.beauty/integrations/obsidian)
+
 Take the [office network](../docs/assets/office-network/office-network.isotopo.json). Find Build 02 and follow cable C17 back to Access B. The label is B08. **Plan** makes the wire easy to trace. **Isometric** shows the same devices in space.
 
 [Replay the move from A08 to B08](agent/#one-project-from-the-ticket-to-the-handoff). Open three notes and a VS Code editor on one project, catch a wrong jack, then rebuild both views from the accepted Git commit. You can undo the move offline.
 
-[Download the editor, SDK, Obsidian, NetBox and MkDocs previews](https://github.com/NexusFox88/iso-topology-diagrams-example/releases/tag/handoff-preview.1). Verify the files against SHA256SUMS. The Node SDK uses bridge protocol 1. Use the 0.30.0 CLI for rack inventories, named views and resource checks.
+[Download the archived editor, SDK, Obsidian, NetBox and MkDocs previews](https://github.com/NexusFox88/iso-topology-diagrams-example/releases/tag/handoff-preview.1). Verify the files against SHA256SUMS. The Node SDK uses bridge protocol 1. Use the 0.30.0 CLI for rack inventories, named views and resource checks.
 
 | I want to… | Start here | Where edits go |
 | --- | --- | --- |

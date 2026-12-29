@@ -29,8 +29,8 @@ out="$(cd "$out" && pwd)"
 stage="$(mktemp -d)"
 trap 'rm -rf "$stage"' EXIT
 export PATH="$root/integrations/node_modules/.bin:$PATH"
-cp integrations/vscode/{package.json,syntax.json,file.svg,README.md} LICENSE "$stage/"
-cp docs/assets/icon-192.png docs/assets/office-network/office-network.{isotopo.json,png} "$stage/"
+cp integrations/vscode/{package.json,syntax.json,file.svg,README.md,CHANGELOG.md} LICENSE "$stage/"
+cp integrations/vscode/icon-192.png docs/assets/office-network/office-network.{isotopo.json,png} "$stage/"
 python3 integrations/notices.py "$stage/LICENSES"
 for dep in yaml; do
   cp "integrations/node_modules/$dep/"LICENSE* "$stage/LICENSES/$dep.txt"

@@ -3,9 +3,9 @@
   "publisher": "NexusFox88",
   "displayName": "iso-topology",
   "icon": "icon-192.png",
-  "description": "Edit architecture diagrams beside their source. Trace network cables in plan and isometric views, review changes against Git and export SVG or PNG.",
-  "version": "0.2.0",
-  "homepage": "https://iso-topology.beauty/solutions/office-network",
+  "description": "Edit architecture diagrams beside YAML or JSON. Switch between plan and isometric views, review changes against Git and export SVG or PNG offline.",
+  "version": "0.2.1",
+  "homepage": "https://iso-topology.beauty/integrations/vscode",
   "bugs": {
     "url": "https://github.com/NexusFox88/iso-topology/issues"
   },
@@ -24,6 +24,7 @@
   ],
   "main": "./extension.cjs",
   "files": [
+    "CHANGELOG.md",
     "extension.cjs",
     "media/visual.js",
     "office-network.isotopo.json",

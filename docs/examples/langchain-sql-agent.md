@@ -105,3 +105,5 @@ Inspect the labels and arrows. Show me the SVG and the saved project.
 ```
 
 Prefer to move things yourself? [Install the CLI](/getting-started/01-install) and run `isotopo studio langchain-sql-agent.isotopo.json` from your download folder. Check that the 6 arrows still connect the same nodes after the rename.
+
+[Compare two edits to the SQL check](/articles/sql-agent-diagram-review)

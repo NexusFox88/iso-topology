@@ -1677,6 +1677,8 @@ Source: https://iso-topology.beauty/agent/clients
 
 One-command setup for common coding agents, portable stdio MCP configuration, and a terminal-only path without assuming a harness.
 
+For a canvas next to your source, use the [VS Code extension](/integrations/vscode) or [Cursor Classic](/integrations/cursor). The connections below let an agent call the renderer.
+
 Install [iso-topology](/getting-started/01-install) once. Keep your existing agent and model account. The renderer needs no model API key; the agent handles the conversation and invokes local tools.
 
 Prefer a reusable drawing workflow? [Install draw-iso-diagram](/agent/skill). The skill can use your existing CLI or MCP; installing it does not require adding another MCP server.
@@ -2413,6 +2415,39 @@ Not necessarily. D2 recalculates layout as the graph changes. Use YAML when you 
 
 ---
 
+## One ClickHouse project for a runbook and a design review
+Source: https://iso-topology.beauty/articles/clickhouse-two-views
+
+Trace ingestion and query paths in a flat diagram, then export an isometric briefing from the same ClickHouse source in VS Code.
+
+On call, you want to know which systems query ClickHouse and which feed it. In a design review, you want to explain what lives inside the analytics platform. Using the same export for both makes one of those conversations harder.
+
+[Open the editable project](/assets/plates/clickhouse.isotopo.json) · [Install iso-topology](https://marketplace.visualstudio.com/items?itemName=NexusFox88.iso-topology)
+
+## Trace a query first
+
+In VS Code, open the project, select **Preview with Source** and switch to **Plan**. Locate **App clients**. Follow the line labelled **Query** to the central group. Do the same for **Query tools**.
+
+![The flat ClickHouse project separates clients, query tools, sources and external stores](/assets/editor/clickhouse-plan.png)
+
+Five group connections meet at the hub. Two are marked Ingest, two Query and one External. Arrow direction alone is ambiguous here. A client can initiate a request while data travels back to it. Keep the relationship labels in the runbook. Export this view as `clickhouse-plan.svg`.
+
+## Explain the boundary
+
+Switch to **Isometric**. The central platform now carries ClickPipes, dictionaries, projections and materialized views. The surrounding islands tell you who uses the platform. The database icons represent possible integrations, not a claim that all of them are deployed.
+
+![ClickHouse components grouped on the yellow platform, with external systems around it](/assets/editor/clickhouse-hero.png)
+
+Export `clickhouse-briefing.svg` before changing the source. A small slide cannot carry every integration name. Keep the SVG available at full size, and call out one source and one client when presenting.
+
+## Make the next change once
+
+Rename **App clients** to **APIs** in a copy. Save it, reopen it and inspect both projections. The name should change twice in the exports but only once in the source. If the team commits rendered files, regenerate both from that revision in the same pull request. Existing exports are snapshots.
+
+[Open the editor guide](/integrations/vscode) · [See how to review a data path](/articles/pipeline-diagram-diff)
+
+---
+
 ## Can an AI add a queue without rearranging the diagram?
 Source: https://iso-topology.beauty/articles/edit-architecture-diagrams-with-ai
 
@@ -2843,6 +2878,43 @@ The source directory records the renderer revision, font requirements, rebuild c
 
 ---
 
+## Which Pods sit behind this Service?
+Source: https://iso-topology.beauty/articles/kubernetes-diagram-vscode
+
+Follow a Kubernetes Service to two Pods in VS Code, jump to the YAML and make a label change you can check in both projections.
+
+A teammate asks whether Pod B depends on Pod A. On a slide the two sit close together. The lines give a more useful answer. In this example the Service has a separate link to each Pod. There is no A-to-B hop.
+
+[Install iso-topology](https://marketplace.visualstudio.com/items?itemName=NexusFox88.iso-topology) · [Download the four-node project](/assets/plates/kubernetes-request.isotopo.json)
+
+![The Service selected beside its YAML. Each Pod has its own connection.](/assets/editor/kubernetes-hero.png)
+
+## Start at the fork
+
+Open the file as text and click **Preview with Source**. Select **Service**. The editor finds the node with ID `service`. Select **Pod A** and it jumps to `pod_a`. The two definitions may be hundreds of lines apart in a larger drawing.
+
+Switch to **Plan**. Trace the three connections in the diagram source.
+
+```text
+client  → service
+service → pod_a
+service → pod_b
+```
+
+A single request can use either branch. The drawing says nothing about traffic split, endpoint readiness or the live cluster. To check a deployment, compare the Service selector and its current EndpointSlices separately.
+
+## Make the smallest useful edit
+
+Select **Isometric → Edit diagram** and rename Pod A to **Pod 01**. Click **Apply edit** and save a copy. Look for the same ID under the new label. If a review shows a deleted Pod and a new one, inspect the IDs before accepting it.
+
+![The editor after applying the new Pod 01 label](/assets/editor/kubernetes-changed.png)
+
+Return to **Plan**. Count the two outgoing Service connections again. Export that view for a runbook. To explain where the request can go in a meeting, export the isometric view from the same project.
+
+[Watch the edit in VS Code](/integrations/vscode) · [Check what a changed connection looks like](/articles/pipeline-diagram-diff)
+
+---
+
 ## Architecture diagrams as code: 3 editable Mermaid and isometric examples
 Source: https://iso-topology.beauty/articles/mermaid-to-isometric-architecture-diagrams
 
@@ -3048,6 +3120,97 @@ Article prepared with AI assistance. The comparison images are generated from th
 Try a structural revision next: [add a queue to an existing architecture diagram](/articles/edit-architecture-diagrams-with-ai), with before/after projects, the exact source diff and a checked reopen workflow.
 
 For an AWS application with official service icons, [start from the editable AWS example and add SQS](/guides/agent-isometric-cloud-architecture). The walkthrough includes both saved projects and the source diff.
+
+---
+
+## Six connections before and after. Where did the quality check go?
+Source: https://iso-topology.beauty/articles/pipeline-diagram-diff
+
+Compare two editable data pipeline diagrams in VS Code. Find the one changed upstream that sends raw events to reporting and risk features.
+
+The diagram still has a quality gate. Rejected records still reach quarantine. The morning revenue report is now reading unchecked events. How could all three be true?
+
+[Original project](/assets/plates/data-pipeline.isotopo.json) · [Proposed revision](/assets/editor/bypass.isotopo.json) · [Install the editor](https://marketplace.visualstudio.com/items?itemName=NexusFox88.iso-topology)
+
+![The original pipeline in VS Code with the quarantine branch selected](/assets/editor/pipeline-focus1.png)
+
+## Start at the consumer
+
+Open the proposal with **Open as Diagram**. Switch to **Plan**. Start at **Revenue BI** and walk upstream. **Risk features** reads the same curated dataset. The next hop decides whether either consumer can trust the data.
+
+In an empty local folder outside a Git repository, click **Review changes** and pick the original project as the baseline. Read the removed and added connections together.
+
+```diff
+- checks → curated
++ raw    → curated
+```
+
+Both versions have seven nodes and six connections. Even the reject branch is intact. A reviewer who checks only for a quarantine destination would approve both. The new upstream is the raw log. Every record now has a path to the curated dataset that skips the gate.
+
+## Repeat the comparison in a terminal
+
+With the [CLI](/getting-started/01-install) installed and both downloads in the same folder, run:
+
+```sh
+isotopo review data-pipeline.isotopo.json bypass.isotopo.json --json
+```
+
+The result for these files reports **five preserved connections** and **five unchanged routes**. Both drawings also carry a clearance warning for the isometric rendering. It occurs on both sides of the comparison. Use Plan to inspect the endpoints.
+
+A successful review command means the comparison ran. Deciding whether the change is allowed takes a rule. For this pipeline, require Quality gate to be the only writer to Curated. A check that merely looks for the old edge would miss a second parallel input.
+
+## What to put in the pull request
+
+> Please restore checks → curated and remove raw → curated. Keep checks → quarantine. Verify both Revenue BI and Risk features read exclusively through the gate.
+
+That request is checkable against the drawing. Separately check the transformation job or warehouse permissions before making a claim about production.
+
+[Run a policy check in CI](/articles/verify-architecture-diagram-changes) · [Review the drawing in VS Code](/integrations/vscode)
+
+---
+
+## Did the agent rename a check or bypass it?
+Source: https://iso-topology.beauty/articles/sql-agent-diagram-review
+
+Give a coding agent a one-label edit. Compare a correct rename with a revision that lets generated SQL reach execution directly.
+
+“Make the SQL check more specific” sounds harmless. It leaves two decisions open. What should the label say? Is the agent allowed to change the path to execution?
+
+Here is a controlled exercise with two prepared revisions. One changes a label. The other deliberately connects the draft to execution. You can inspect both without connecting to a database or calling a model.
+
+[Original](/assets/field-notes/langchain-sql-agent.isotopo.json) · [Rename](/assets/editor/lint.isotopo.json) · [Bypass](/assets/editor/unreviewed.isotopo.json)
+
+![Check renamed to Lint SQL with Draft SQL and Run SQL still on either side](/assets/editor/agent-changed.png)
+
+## Write the acceptance test into the request
+
+> Copy langchain-sql-agent.isotopo.json to lint.isotopo.json. Change the visible label of node check from Check to Lint SQL. Preserve its ID, all ports, positions and connections. Compare with the original. Report any changes outside that label.
+
+In the [desktop editor](/integrations/vscode), open the rename proposal outside Git, click **Review changes** and select the original. Look for a single modified field on node `check`. The orange path still runs through **Lint SQL**.
+
+## Check the predecessor of Run SQL
+
+Compare the second proposal with the same original. It still has a node called Check. Look at the input port of Run SQL.
+
+| Proposal | Incoming connection at run.port-right | Other evidence |
+| --- | --- | --- |
+| Rename | check.port-left | Six unchanged routes |
+| Bypass | draft.port-left | Five unchanged routes |
+
+Use the local CLI to reproduce both results.
+
+```sh
+isotopo review langchain-sql-agent.isotopo.json lint.isotopo.json --json
+isotopo review langchain-sql-agent.isotopo.json unreviewed.isotopo.json --json
+```
+
+The second revision also produces a short arrow approach warning. A longer arrow would improve the drawing while leaving the bypass intact. Reject the endpoint change first.
+
+## Know what this proves
+
+The reviewed project puts a named step before execution. It cannot establish what your application checks at runtime. A useful follow-up test sends an invalid statement through the real agent in an isolated test environment and verifies the execution tool was never invoked.
+
+[Follow the SQL agent from question to answer](/examples/langchain-sql-agent) · [Make a proposal in Cursor](/integrations/cursor)
 
 ---
 
@@ -3290,6 +3453,8 @@ This strict check fits a tightly scoped change. A designer moving a label intent
 [Try the read-path edit](/guides/open-source-architecture-diagram-tools) · [Review a queue insertion](/articles/edit-architecture-diagrams-with-ai) · [Run the 12 reference cases](https://github.com/NexusFox88/iso-topology/tree/main/tools/diagram_review)
 
 [The customer paid. Why is the order still pending?](/solutions/payment-processing)
+
+[Spot a bypass with the same number of connections](/articles/pipeline-diagram-diff)
 
 ---
 
@@ -3999,6 +4164,8 @@ isotopo studio kite.isotopo.json
 Open `review/topology.svg`. Look for the kite in the center, the Depot barcode and the pin on Tracking. In Studio, try renaming Fleet and reload after saving. Share the project for further edits and the exported SVG for viewing.
 
 [Adapt the Gallery template](/guides/start-from-gallery#custom-logos) · [Check a diagram change in CI](/articles/verify-architecture-diagram-changes)
+
+[Inspect the saved project in VS Code](/integrations/vscode)
 
 ---
 
@@ -5269,6 +5436,8 @@ Inspect the labels and arrows. Show me the SVG and the saved project.
 ```
 
 Prefer to move things yourself? [Install the CLI](/getting-started/01-install) and run `isotopo studio langchain-sql-agent.isotopo.json` from your download folder. Check that the 6 arrows still connect the same nodes after the rename.
+
+[Compare two edits to the SQL check](/articles/sql-agent-diagram-review)
 
 ---
 
@@ -6733,6 +6902,8 @@ Explore systems, visual styles and editable architecture templates.
 Source: https://iso-topology.beauty/getting-started/01-install
 
 Install the CLI, build from source, or add the Go library to your project.
+
+**Working in VS Code?** [Install the desktop extension](https://marketplace.visualstudio.com/items?itemName=NexusFox88.iso-topology) and [try a first edit](/integrations/vscode). The renderer is included. The CLI and MCP instructions below are for terminal and agent workflows.
 
 {/* distribution:start */}
 ## Install the stable release — v0.30.0
@@ -10529,6 +10700,8 @@ Source: https://iso-topology.beauty/guides/studio
 
 Open a local project, change a label, drag a node and check what Studio saves to disk.
 
+Already have the project open in your editor? [Check a draft in VS Code](/integrations/vscode) before opening the saved file in Studio.
+
 Download the [label printer project](/assets/claude-code/start.isotopo.json). With Node.js and npm installed, open a terminal in your downloads folder and run
 
 ```bash
@@ -11376,6 +11549,22 @@ Ask your agent to edit an architecture diagram. Trace connections in plan view, 
     </section>
     <a className="iso-view-all" href="/gallery">Explore 35 diagrams ↗</a>
   </div>
+<section className="iso-desktop" aria-labelledby="iso-desktop-heading">
+<div className="iso-desktop-copy">
+<h2 id="iso-desktop-heading">Follow a request in VS Code</h2>
+<p>Click a Pod to jump to its YAML. Edit the diagram beside the code, then check the connections before you commit.</p>
+<div className="editor-actions"><a href="https://marketplace.visualstudio.com/items?itemName=NexusFox88.iso-topology">Install in VS Code ↗</a><a href="/integrations/vscode">Try the example →</a></div>
+</div>
+<div className="iso-desktop-demo">
+<video controls playsInline preload="none" crossOrigin="anonymous" style={{width:"100%",aspectRatio:"8/5",background:"#1f1f1f"}} poster="/assets/editor/kubernetes-hero.png" aria-label="Follow a request, rename an AWS queue and review a cable change">
+  <source src="/assets/editor/tour.mp4" type="video/mp4" />
+  <track kind="captions" src="https://nexusfox88.github.io/iso-topology/files/6d45a5336ae48622ec8b3b33829824d16fc99d57587557166d855733f59da39e/tour-en.vtt" srcLang="en" label="English" default />
+  <track kind="captions" src="https://nexusfox88.github.io/iso-topology/files/4b07a285c8537e15717b5033b17d4fac782fe0cfd2baa6c3fde4a9b478629ae8/tour-zh.vtt" srcLang="zh" label="中文" />
+</video>
+<div className="iso-desktop-note"><span>Source, diagram and Git review · 0:38</span><a href="/integrations/cursor">Using Cursor?</a></div>
+</div>
+</section>
+
 <section className="iso-film" id="diagram-workflow" aria-labelledby="iso-film-title">
 <div className="iso-film-copy">
 <h2 id="iso-film-title">Draw with your own icons</h2>
@@ -11532,10 +11721,129 @@ Check the routes and labels. Show me the SVG and link to the editable project.
 
 ---
 
+## Edit a diagram in Cursor
+Source: https://iso-topology.beauty/integrations/cursor
+
+Use a desktop VSIX for the canvas and give Cursor Agent a copy of a LangGraph project. Check the result before replacing the original.
+
+Want a diagram beside the code? Open a **Classic** editor window. Want Cursor Agent to create a project? [Connect the local CLI or MCP server](/agent/clients). Each works independently.
+
+![A LangGraph runtime and its model, tool and retrieval groups beside the project source](/assets/editor/graph-hero.png)
+
+## Open the canvas
+
+1. Find `@id:NexusFox88.iso-topology` in Extensions. Registry availability varies. If missing, download the matching VSIX from [the publisher’s Marketplace listing](https://marketplace.visualstudio.com/items?itemName=NexusFox88.iso-topology) where permitted. Use **Extensions: Install from VSIX…** in the Command Palette.
+2. Open a local folder you trust. Download [the LangGraph project](/assets/plates/langchain.isotopo.json) into it and open the file as text.
+3. Choose **Preview with Source** above the first line. If the links are hidden, run **iso-topology: Preview with Source**. Find **State** and follow its definition back to the runtime group.
+
+On Cursor 3.30.14 for Apple silicon, the VSIX exposed both **Open as Diagram** and **Preview with Source** in Classic. The Agent window may not expose those commands. Check workspace trust in Settings before opening someone else's repository.
+
+## Give the agent one change
+
+Keep the original. With the project in context, try this request.
+
+> Copy langchain.isotopo.json to proposal.isotopo.json. In the copy, rename the State node to Memory. Preserve its ID, every connection, all model names and every position. Show the source change and stop before replacing the original.
+
+Open the proposal as a diagram in a folder with no Git baseline. Choose **Review changes**, then select the original. Expect one label change. A new database, a moved group or an extra connection needs an explanation. [Try this with a SQL agent](/articles/sql-agent-diagram-review).
+
+---
+
+## Keep an Obsidian note and a diagram in sync
+Source: https://iso-topology.beauty/integrations/obsidian
+
+Open a sample vault, check the same cable in two notes and recover a conflicting draft without overwriting a colleague’s edit.
+
+A rack note and a cable schedule can disagree after a maintenance window. In this exercise both notes read `Network/office.isotopo.json`. Change that file once and check both notes.
+
+## Start with a disposable vault
+
+Use the [desktop preview kit](/solutions/office-network#edit-one-project-in-vs-code-and-obsidian) for your platform. It bundles Obsidian Desktop plugin 0.1.3 and a historical VS Code extension. For the current editor, [install from Marketplace](https://marketplace.visualstudio.com/items?itemName=NexusFox88.iso-topology) and skip the bundled VSIX. Keep the kit separate from your own vault.
+
+Run `node office.mjs start` in **Office C17**. Open **Office** as a vault and enable the local plugin only if you trust it. Open **Cable schedule** and **Rack view**. Confirm Build 02 is on A08 in both.
+
+## Rehearse a conflict
+
+1. In Cable schedule, choose **Edit shared project**, rename Build 02 to Build 03 and preview. Leave it unsaved.
+2. In VS Code, [move C17 to B08](/solutions/office-network) and save. Return to the note and click **Save → Compare changes**.
+3. Choose **Save a copy**. **Open latest**, confirm B08, then reapply just the rename. Preview and save.
+
+Both notes should now show **Build 03** and **B08**. A copy with Build 03 on A08 contains the older route. Keep it separate. [See the comparison and recovery steps](https://github.com/NexusFox88/iso-topology-diagrams-example/blob/main/office-wiring/recover.md).
+
+---
+
+## Edit architecture diagrams in VS Code
+Source: https://iso-topology.beauty/integrations/vscode
+
+Open a diagram beside YAML or JSON. Follow a request to its source, check a change against Git and export a plan or an isometric SVG locally.
+
+Click a Pod to find its YAML. Change its name and the diagram updates beside it. The same file gives you a flat wiring plan and a 2.5D view for a design review.
+
+<div className="editor-actions"><a href="https://marketplace.visualstudio.com/items?itemName=NexusFox88.iso-topology">Install in VS Code ↗</a><a href="/assets/plates/kubernetes-request.isotopo.json" download="kubernetes.isotopo.json">Download Kubernetes project ↓</a></div>
+
+<video controls playsInline preload="none" crossOrigin="anonymous" style={{width:"100%",aspectRatio:"8/5",background:"#1f1f1f"}} poster="/assets/editor/kubernetes-hero.png" aria-label="Follow a request, rename an AWS queue and review a cable change">
+  <source src="/assets/editor/tour.mp4" type="video/mp4" />
+  <track kind="captions" src="https://nexusfox88.github.io/iso-topology/files/6d45a5336ae48622ec8b3b33829824d16fc99d57587557166d855733f59da39e/tour-en.vtt" srcLang="en" label="English" default />
+  <track kind="captions" src="https://nexusfox88.github.io/iso-topology/files/4b07a285c8537e15717b5033b17d4fac782fe0cfd2baa6c3fde4a9b478629ae8/tour-zh.vtt" srcLang="zh" label="中文" />
+</video>
+
+*38 seconds · Kubernetes source lookup, an AWS queue rename and a cable review.*
+
+## Make the first change offline
+
+Open a local folder you trust in desktop VS Code 1.99 or newer. The extension includes its renderer. You can try this without a terminal, Git repository or model account.
+
+1. Choose **File → New File… → New Diagram from Example…**. Save the new example in that folder.
+2. Select **Build 02**, change its name to **Build 03** and choose **Apply edit**.
+3. Choose **Compare with example** while this first editor is still open. Check that the name changed and the orange cable still ends at B08. Return to the editor and save.
+
+To install from the terminal, run `code --install-extension NexusFox88.iso-topology`. Packages cover macOS on Apple silicon, Linux x64 and Windows x64.
+
+## Find a service in the source
+
+Open the downloaded project as text. Click **Preview with Source** above the first line. Select **Service** on the diagram, then select **Pod A**. Watch the selection move in the YAML tab. The project contains the source, so keep the parent file open when you save the tab.
+
+[Trace both backends](/articles/kubernetes-diagram-vscode) · [Try a larger LangGraph project](/assets/plates/langchain.isotopo.json)
+
+## Edit one label, keep both branches
+
+In the [AWS project](/assets/cloud/aws-events.isotopo.json), click **Edit diagram**. Select **Work queue**, type **Orders**, then apply. In **Plan**, check that Process and Dead letters are still reachable from the same queue. Save the project separately from exporting a picture.
+
+![AWS queue renamed Orders with both the processing path and dead-letter path still visible](/assets/editor/aws-changed.png)
+
+## Inspect the change before you save
+
+Commit a baseline, make an edit and choose **Review changes**. With Auto Save on, use Git to recover the baseline. Without Git, open a proposed project and pick a saved original when prompted. File comparisons show differences. A committed policy can also check the proposed connections.
+
+[Compare a real cable move](/solutions/office-network) · [Spot a bypassed data check](/articles/pipeline-diagram-diff)
+
+## Send the view your reader needs
+
+Choose **Plan** to trace connections or **Isometric** to show grouping. **Export** saves the current view as SVG or PNG. In the comparison, choose **Animated SVG** to share a replay. Keep the `.isotopo.json` for the next edit.
+
+<video controls playsInline preload="none" crossOrigin="anonymous" style={{width:"100%",aspectRatio:"8/5",background:"#1f1f1f"}} poster="/assets/editor/agent-changed.png" aria-label="Four edits in the desktop extension">
+  <source src="/assets/editor/walkthrough.mp4" type="video/mp4" />
+  <track kind="captions" src="https://nexusfox88.github.io/iso-topology/files/90ec33c7962dfa65c0047ab29d5e8588e5d98853effa24a1473327d11fc72943/walkthrough-en.vtt" srcLang="en" label="English" default />
+  <track kind="captions" src="https://nexusfox88.github.io/iso-topology/files/f9876ef3405973cbed6e64ce6000807159ad5d837f188b7c8d66dd27a1015c33/walkthrough-zh.vtt" srcLang="zh" label="中文" />
+</video>
+
+*1 min 35 s · Kubernetes at 0:00, AWS at 0:23, SQL agent at 0:46, Git review at 1:09.*
+
+## If the canvas is missing
+
+- Open a trusted local folder. Restricted Mode disables this extension. Only trust code you recognize.
+- Right-click a `.isotopo.json` project and choose **Open as Diagram**. For standalone YAML or JSON diagram source, run **iso-topology: Open Preview to the Side**.
+- Use [Studio](/guides/studio) or the [CLI](/guides/cli-quickstart) for linked assets or projects beyond the desktop limits of 2 MiB and 40 nodes. The extension reads version 1 projects.
+
+[Use Cursor](/integrations/cursor) · [Share an Obsidian vault](/integrations/obsidian) · [Review an agent edit](/articles/sql-agent-diagram-review) · [Compare ClickHouse views](/articles/clickhouse-two-views)
+
+---
+
 ## Your first diagram with your agent
 Source: https://iso-topology.beauty/quickstart
 
 Ask your coding agent to diagram a document search system. It saves an SVG and an editable project in your folder.
+
+Prefer to start in the editor? [Open a sample in VS Code](/integrations/vscode) or [use Cursor](/integrations/cursor).
 
 Open your project in an agent that can run commands and write files.
 
@@ -15350,11 +15658,17 @@ The ticket says **B08**. Both proposals reach Access B. In each report, select *
 
 ## Edit one project in VS Code and Obsidian
 
+**For VS Code alone**, [install the current extension](https://marketplace.visualstudio.com/items?itemName=NexusFox88.iso-topology) and open [the starting project](/assets/office-network/before.isotopo.json) with **Open as Diagram**. The starting project has C17 on A08. The built-in sample shows the finished B08 connection. [Editor walkthrough](/integrations/vscode).
+
+### Offline lab with Obsidian
+
+Only download this older kit for the shared vault and local MCP exercise. Skip the bundled VSIX if you already have the current extension. [Recover a conflicting draft](/integrations/obsidian).
+
 Choose a desktop preview for [Mac (Apple silicon)](https://github.com/NexusFox88/iso-topology-diagrams-example/releases/download/office-c17-preview.1/office-workflow-darwin-arm64.zip), [Windows x64](https://github.com/NexusFox88/iso-topology-diagrams-example/releases/download/office-c17-preview.1/office-workflow-windows-amd64.zip) or [Linux x64](https://github.com/NexusFox88/iso-topology-diagrams-example/releases/download/office-c17-preview.1/office-workflow-linux-amd64.zip). Check the [SHA-256 digest](https://github.com/NexusFox88/iso-topology-diagrams-example/releases/download/office-c17-preview.1/SHA256SUMS), then extract the ZIP. You need Node.js 22+ and Git 2.28+. The Mac build requires arm64 Node and is not notarized.
 
 The ZIP includes the VS Code extension (0.1.1), Obsidian Desktop plugin (0.1.3) and a local MCP server. Open `Office C17/START.html`. In a terminal inside **Office C17**, run `node office.mjs start`. Open **Current.html** to see A08.
 
-- **VS Code** — Install the included VSIX with **Extensions: Install from VSIX…**. Open the **Office C17** folder. In Explorer, right-click `Office/Network/office.isotopo.json` and choose **Open as Diagram**.
+- **VS Code** — If you need to reproduce the original lab version, use **Extensions: Install from VSIX…** in a separate profile. Open the **Office C17** folder. In Explorer, right-click `Office/Network/office.isotopo.json` and choose **Open as Diagram**.
 - **Obsidian Desktop** — Open **Office** as a vault. If you trust the plugin, enable it under **Community plugins**. Follow **Cable schedule** to **Rack view**. Both notes read the file you opened in VS Code.
 
 **Edit by hand.** In VS Code, select **C17 · A08**. Set **From** to **Access B · Right port**, **To** to **Build 02 · Left port** and **Label** to **C17 · B08**. Choose **Apply edit**, save, then check **Rack view** in Obsidian. Undo the edit in VS Code and save again to restore A08.
@@ -15589,6 +15903,39 @@ npx --yes --package=@nexusfox88/iso-topology@latest isotopo studio path/to/proje
 Skill 和渲染器均使用 Apache-2.0 许可证。安装前可以[检查完整文件](https://github.com/NexusFox88/iso-topology-skills/tree/main/skills/draw-iso-diagram)，也可以把安装命令分享给团队。安装 Skill 不会额外授权发布或上传你的图；Agent 自身的模型服务和工具权限仍然适用。
 
 [手动安装渲染器](/zh/getting-started/01-install) · [MCP 与客户端接入](/zh/guides/agent-clients) · [作品示例](/gallery) · [English](/agent/skill)
+
+---
+
+## 同一个 ClickHouse 工程，怎么交给值班同事和架构评审？
+Source: https://iso-topology.beauty/zh/articles/clickhouse-two-views
+
+从平面图核对写入和查询，在 VS Code 里从同一份 ClickHouse 工程导出演示用等距图。
+
+值班时，同事需要查清谁在查询 ClickHouse，谁在送入数据。设计评审时，大家更关心分析平台内部有哪些能力。一张截图很难同时回答这两个问题。
+
+[下载可编辑工程](/assets/plates/clickhouse.isotopo.json) · [安装 iso-topology](https://marketplace.visualstudio.com/items?itemName=NexusFox88.iso-topology)
+
+## 先追一次查询
+
+在 VS Code 打开工程，点 **Preview with Source**，切到 **Plan**。找到 **App clients**，沿着标有 **Query** 的线追到中心分组，再查一次 **Query tools**。
+
+![ClickHouse 平面图把应用客户端、查询工具、数据源和外部存储分开](/assets/editor/clickhouse-plan.png)
+
+中心分组汇入五条关系。两条 Ingest，两条 Query，一条 External。光看箭头容易误读，客户端发起查询，结果却会返回客户端。在值班手册里保留关系标签，把这版导出为 `clickhouse-plan.svg`。
+
+## 给评审讲清边界
+
+切到 **Isometric**。中央平台上能看到 ClickPipes、字典、投影和物化视图。外围各组说明哪些系统会接入。图标列出可选集成，实际部署清单需另行核实。
+
+![黄色的 ClickHouse 核心平台和外围集成系统](/assets/editor/clickhouse-hero.png)
+
+保持图源不变，导出 `clickhouse-briefing.svg`。投屏时只挑一个来源和一个客户端来讲，把可放大查看的 SVG 留给需要核对细节的人。
+
+## 下次只改一处
+
+在副本中把 **App clients** 改成 **APIs**。保存并重新打开，分别检查两种视图。两份导出都应出现新名字，源码只改了一处。旧文件不会自动更新。如果仓库保存图片，就在同一份 PR 中从该版本重新导出两张。
+
+[打开编辑器指南](/zh/integrations/vscode) · [检查一条数据路径](/zh/articles/pipeline-diagram-diff)
 
 ---
 
@@ -15836,6 +16183,134 @@ isotopo serve out/renamed/project.isotopo.json
 
 ---
 
+## 这个 Service 后面接了哪些 Pod？
+Source: https://iso-topology.beauty/zh/articles/kubernetes-diagram-vscode
+
+在 VS Code 中沿 Service 找到两个 Pod，从图上跳到 YAML，改一个名字并核对两张图。
+
+同事看着演示图问，Pod B 要经过 Pod A 才能收到请求吗？它们在图上挨得很近。沿线看，这个例子里 Service 分别连向两个 Pod，A 和 B 之间没有直连。
+
+[安装 iso-topology](https://marketplace.visualstudio.com/items?itemName=NexusFox88.iso-topology) · [下载四节点工程](/assets/plates/kubernetes-request.isotopo.json)
+
+![点中 Service，左侧 YAML 同步定位，右侧两个 Pod 各有一条线](/assets/editor/kubernetes-hero.png)
+
+## 从分叉处开始读
+
+用文本方式打开文件，在第一行点 **Preview with Source**。选中 **Service**，左侧会定位到 `service`。点 **Pod A**，选区跳到 `pod_a`。在更大的工程里，这两段定义可能隔着几百行。
+
+切到 **Plan**，按图源里的三个关系读一遍。
+
+```text
+client  → service
+service → pod_a
+service → pod_b
+```
+
+一次请求可以走其中一个分支。图里没有流量比例、端点就绪状态或线上集群状态。核实现网时，另查 Service 选择器和对应的 EndpointSlice。
+
+## 用一次改名检查图源
+
+切回 **Isometric**，点 **Edit diagram**，把 Pod A 改名为 **Pod 01**。点 **Apply edit**，另存一个副本。新名字下应该仍是原来的 ID。如果差异里出现删除再新增 Pod，先检查 ID。
+
+![改名后 Pod 01 仍然连接到原来的 Service](/assets/editor/kubernetes-changed.png)
+
+回到 **Plan**，再数一次 Service 的两条出线。把这张平面图放进值班手册。开会讲解请求去向时，从同一个工程导出等距图。
+
+[看完整编辑过程](/zh/integrations/vscode) · [检查真正改线的情况](/zh/articles/pipeline-diagram-diff)
+
+---
+
+## 改动前后都是六条线，质量检查去哪了？
+Source: https://iso-topology.beauty/zh/articles/pipeline-diagram-diff
+
+用 VS Code 对照两份数据管道工程，找出让原始事件绕过检查、同时影响收入报表和风控特征的一次改线。
+
+图中有质量检查节点，拒收的数据仍会进隔离区，可是早上的收入报表却读到了未经检查的记录。这三件事怎么同时发生？
+
+[原工程](/assets/plates/data-pipeline.isotopo.json) · [错误提案](/assets/editor/bypass.isotopo.json) · [安装扩展](https://marketplace.visualstudio.com/items?itemName=NexusFox88.iso-topology)
+
+![VS Code 中的原始管道，当前选中隔离区](/assets/editor/pipeline-focus1.png)
+
+## 从报表往回查
+
+用 **Open as Diagram** 打开提案，切到 **Plan**，从 **Revenue BI** 沿线向上游追。**Risk features** 也读取同一份整理后的数据。再往前一跳，决定两个消费者能不能信任这份数据。
+
+把文件放在 Git 仓库以外的空目录里，点 **Review changes**，选择原工程作基线。把删除和新增的连接放在一起读。
+
+```diff
+- checks → curated
++ raw    → curated
+```
+
+两版都有七个节点、六条连线。拒收分支也还在。只检查隔离区是否存在，两版都会通过。问题在于整理后的数据集现在直接读取 Raw log，事件有了一条绕过质量检查的路径。
+
+## 在终端复现
+
+[安装 CLI](/zh/getting-started/01-install) 后，在两个下载文件所在目录运行：
+
+```sh
+isotopo review data-pipeline.isotopo.json bypass.isotopo.json --json
+```
+
+这两个文件的比较结果是 **五条连接保留，五条路径没动**。两版等距图都带有同一条间距检查警告，核对端点时看平面图。
+
+命令成功表示比较已经完成。是否接受改动要看规则。这个管道要求 Quality gate 是 Curated 的唯一写入方。如果只检查原连线是否还在，就会漏掉额外并联的输入。
+
+## 在评审里留下可复查的要求
+
+> 恢复 checks → curated，移除 raw → curated，保留 checks → quarantine。确认收入报表和风控特征只能读到通过检查的数据。
+
+这条要求可以对图核验。要确认生产系统也符合预期，还需检查实际的转换任务或数仓权限。
+
+[在 CI 里执行规则](/zh/articles/verify-architecture-diagram-changes) · [在 VS Code 中审查](/zh/integrations/vscode)
+
+---
+
+## Agent 改了检查名称，还是绕过了检查？
+Source: https://iso-topology.beauty/zh/articles/sql-agent-diagram-review
+
+把一次改名交给编程 Agent。对比正确的改名和绕过检查直接执行 SQL 的提案。
+
+“把 SQL 检查写得更明确一点。”这句话漏了两件事。名称要改成什么？允许改变执行路径吗？
+
+这里准备了两份可复现实验用的提案。一份只改名称，另一份故意让草稿直连执行节点。无需连接数据库或调用模型。
+
+[原工程](/assets/field-notes/langchain-sql-agent.isotopo.json) · [改名提案](/assets/editor/lint.isotopo.json) · [绕行提案](/assets/editor/unreviewed.isotopo.json)
+
+![Check 改成 Lint SQL 后，左右两端仍是 Draft SQL 和 Run SQL](/assets/editor/agent-changed.png)
+
+## 把验收条件写进请求
+
+> 复制 langchain-sql-agent.isotopo.json 为 lint.isotopo.json。把节点 check 的显示名从 Check 改为 Lint SQL。保留 ID、端口、坐标和连线。与原件比较，列出这个名称以外的任何变动。
+
+在 Git 仓库外用[桌面编辑器](/zh/integrations/vscode)打开改名提案，点 **Review changes** 选择原件。应当只有节点 `check` 的一个字段改变，橙色路径仍然经过 **Lint SQL**。
+
+## 看 Run SQL 的上一跳
+
+把第二份提案与同一原件比较。名为 Check 的节点仍在。直接看 Run SQL 的输入端口。
+
+| 提案 | run.port-right 的上游 | 路径结果 |
+| --- | --- | --- |
+| 改名 | check.port-left | 六条路径未变 |
+| 绕行 | draft.port-left | 五条路径未变 |
+
+也可以用本地 CLI 复现。
+
+```sh
+isotopo review langchain-sql-agent.isotopo.json lint.isotopo.json --json
+isotopo review langchain-sql-agent.isotopo.json unreviewed.isotopo.json --json
+```
+
+第二份提案还会报告箭头前方直线段太短。加长箭头可以改善视觉效果，绕行关系仍在。先拒绝这次端点变更。
+
+## 还需要验证什么
+
+图上检查步骤排在执行之前，至于程序究竟检查了什么，要另测运行时。在隔离测试环境中给实际 Agent 一条无效语句，确认执行工具没有被调用。
+
+[从问题追到回答](/zh/examples/langchain-sql-agent) · [在 Cursor 里做一份提案](/zh/integrations/cursor)
+
+---
+
 ## 用 GitHub Actions 拦下一次写错库的架构图修改
 Source: https://iso-topology.beauty/zh/articles/verify-architecture-diagram-changes
 
@@ -15941,6 +16416,8 @@ jobs:
 [试着改一条查询路径](/zh/guides/open-source-architecture-diagram-tools) · [给已有系统增加队列](/zh/articles/edit-architecture-diagrams-with-ai) · [运行 12 个参考案例](https://github.com/NexusFox88/iso-topology/tree/main/tools/diagram_review)
 
 [顾客已付款，订单为什么还在等待？](/zh/solutions/payment-processing)
+
+[找出连线数量没变的绕行](/zh/articles/pipeline-diagram-diff)
 
 ---
 
@@ -16306,6 +16783,8 @@ isotopo studio kite.isotopo.json
 打开 `review/topology.svg`，看中央的风筝、左下的仓库条码和最右侧的定位标志是否都在。再到 Studio 里给 Fleet 改个名字，保存后刷新。需要继续改图的同事拿项目文件，看图的同事拿导出的 SVG。
 
 [回到 Gallery](/gallery) · [在 CI 里检查架构图变更](/zh/articles/verify-architecture-diagram-changes)
+
+[在 VS Code 检查保存的工程](/zh/integrations/vscode)
 
 ---
 
@@ -16851,12 +17330,16 @@ https://iso-topology.beauty/assets/field-notes/langchain-sql-agent.isotopo.json
 
 [LangChain 应用总览（英文）](/examples/langchain-agent-architecture) · [工具循环和检查点（英文）](/examples/langchain-agent-loop) · [Studio 使用指南](/zh/guides/studio)
 
+[比较 SQL 检查节点的两份提案](/zh/articles/sql-agent-diagram-review)
+
 ---
 
 ## 安装与版本选择
 Source: https://iso-topology.beauty/zh/getting-started/01-install
 
 安装本地 CLI 和 MCP 服务，配置 Go 二进制路径，理解 main 与标签版本。
+
+**在 VS Code 里画图？** [安装桌面扩展](https://marketplace.visualstudio.com/items?itemName=NexusFox88.iso-topology)，[试着改第一张图](/zh/integrations/vscode)。扩展自带渲染器。要在终端或 Agent 里调用工具，再按下文安装 CLI 和 MCP。
 
 {/* distribution:start */}
 ## 安装稳定版 — v0.30.0
@@ -17065,6 +17548,8 @@ isotopo studio proposed.isotopo.json
 Source: https://iso-topology.beauty/zh/guides/agent-clients
 
 常见 harness 一条命令接入，也提供不预设客户端的 stdio MCP 配置和纯命令行路径。
+
+想在源码旁边打开画布，请看 [VS Code 扩展](/zh/integrations/vscode) 和 [Cursor Classic](/zh/integrations/cursor)。下文的配置供 Agent 调用渲染器。
 
 先[安装 iso-topology](/zh/getting-started/01-install)，再接入现有 Agent。沿用它的模型账号；渲染器本身不要求模型 API Key。
 
@@ -18630,6 +19115,8 @@ Source: https://iso-topology.beauty/zh/guides/studio
 
 在浏览器里打开本地项目，改名、拖动节点，再确认改动已经写回文件。
 
+工程已经在编辑器里打开了？先[在 VS Code 里检查草稿](/zh/integrations/vscode)，保存后再用 Studio 打开。
+
 下载[运单项目](/assets/claude-code/start.isotopo.json)，在下载目录打开终端。如果装有 Node.js 和 npm，运行下面这条命令即可启动本地编辑器。
 
 ```bash
@@ -18956,6 +19443,22 @@ Source: https://iso-topology.beauty/zh
     </section>
     <a className="iso-view-all" href="/gallery">浏览 35 张作品 ↗</a>
   </div>
+<section className="iso-desktop" aria-labelledby="iso-desktop-heading">
+<div className="iso-desktop-copy">
+<h2 id="iso-desktop-heading">在 VS Code 里追一次请求</h2>
+<p>点一个 Pod，左侧就能找到对应的 YAML。在源码旁边改图，提交前再核对一遍连线。</p>
+<div className="editor-actions"><a href="https://marketplace.visualstudio.com/items?itemName=NexusFox88.iso-topology">安装 VS Code 扩展 ↗</a><a href="/zh/integrations/vscode">打开示例 →</a></div>
+</div>
+<div className="iso-desktop-demo">
+<video controls playsInline preload="none" crossOrigin="anonymous" style={{width:"100%",aspectRatio:"8/5",background:"#1f1f1f"}} poster="/assets/editor/kubernetes-hero.png" aria-label="追踪请求、修改 AWS 队列名并审查换线">
+  <source src="/assets/editor/tour.mp4" type="video/mp4" />
+  <track kind="captions" src="https://nexusfox88.github.io/iso-topology/files/6d45a5336ae48622ec8b3b33829824d16fc99d57587557166d855733f59da39e/tour-en.vtt" srcLang="en" label="English" />
+  <track kind="captions" src="https://nexusfox88.github.io/iso-topology/files/4b07a285c8537e15717b5033b17d4fac782fe0cfd2baa6c3fde4a9b478629ae8/tour-zh.vtt" srcLang="zh" label="中文" default />
+</video>
+<div className="iso-desktop-note"><span>源码、画布和 Git 审查 · 0:38</span><a href="/zh/integrations/cursor">使用 Cursor？</a></div>
+</div>
+</section>
+
 <section className="iso-film" id="diagram-workflow" aria-labelledby="iso-film-title">
 <div className="iso-film-copy">
 <h2 id="iso-film-title">用自己的图标画架构图</h2>
@@ -19111,10 +19614,129 @@ isotopo design system.d2 diagram
 
 ---
 
+## 在 Cursor 里改架构图
+Source: https://iso-topology.beauty/zh/integrations/cursor
+
+在 Classic 窗口里打开 LangGraph 工程，让 Cursor Agent 改副本，再决定要不要替换原件。
+
+想把画布放在代码旁边，打开 **Classic** 编辑器窗口。想让 Cursor Agent 生成工程，按[本地 CLI 或 MCP 接入指南](/zh/guides/agent-clients)配置。两种方式可单独使用。
+
+![LangGraph 的运行时、模型、工具和检索分组与源码并排显示](/assets/editor/graph-hero.png)
+
+## 打开画布
+
+1. 在扩展面板搜索 `@id:NexusFox88.iso-topology`。各编辑器的索引不同。如果没有结果，可在许可允许的情况下从[发布者商店页](https://marketplace.visualstudio.com/items?itemName=NexusFox88.iso-topology)取得匹配系统的 VSIX，运行 **Extensions: Install from VSIX…**。
+2. 打开可信本地目录，保存 [LangGraph 工程](/assets/plates/langchain.isotopo.json)，用文本方式打开。
+3. 在第一行上方点 **Preview with Source**。看不到入口时运行 **iso-topology: Preview with Source**。找到 **State**，在源码中确认它属于哪个运行时分组。
+
+在 Apple 芯片的 Mac 上实测 Cursor 3.30.14，安装 VSIX 后，Classic 窗口能看到 **Open as Diagram** 和 **Preview with Source**。Agent 窗口可能没有这两个入口。打开第三方仓库前先检查工作区信任设置。
+
+## 让 Agent 只改一个名字
+
+保留原件，把工程加入上下文，再发出请求。
+
+> 复制 langchain.isotopo.json 为 proposal.isotopo.json。仅在副本中把 State 改名为 Memory。保留节点 ID、所有连线、模型名和位置。列出源码变化，保留原件。
+
+在没有 Git 基线的目录中以图形方式打开副本，选 **Review changes** 并指定原件。应该只看到一个名称变化。如果多了数据库、分组挪动或多出连线，先查清原因。[用 SQL Agent 练一次](/zh/articles/sql-agent-diagram-review)。
+
+---
+
+## 让 Obsidian 笔记和架构图共用一份工程
+Source: https://iso-topology.beauty/zh/integrations/obsidian
+
+用离线示例打开笔记库，检查两篇笔记里的同一根线，保留同事的改动并找回自己的草稿。
+
+维护窗口结束后，机柜图和端口表可能各写了一个答案。这个练习让两篇笔记读取同一个 `Network/office.isotopo.json`，换线后检查两处。
+
+## 先用独立笔记库
+
+按系统下载[桌面预览套件](/zh/solutions/office-network)。包内有 Obsidian Desktop 插件 0.1.3 和早期 VS Code 扩展。使用[当前商店版](https://marketplace.visualstudio.com/items?itemName=NexusFox88.iso-topology)时跳过包内 VSIX。不要把练习目录并进自己的笔记库。
+
+在 **Office C17** 运行 `node office.mjs start`，把 **Office** 作为笔记库打开。确认信任后启用本地插件。分别打开 **Cable schedule** 和 **Rack view**，确认两处都显示 Build 02 接在 A08。
+
+## 复现一次冲突
+
+1. 在 Cable schedule 里点 **Edit shared project**，把 Build 02 改成 Build 03，预览后先不保存。
+2. 同时在 VS Code 中[把 C17 改接到 B08](/zh/solutions/office-network)并保存。回到笔记，点 **Save → Compare changes**。
+3. 选 **Save a copy** 留下草稿，点 **Open latest**，确认 B08 后只重做改名，预览并保存。
+
+两篇笔记都应显示 **Build 03** 和 **B08**。如果看到 Build 03 配 A08，读到的仍是旧接线的副本。参见[冲突对照与恢复截图](https://github.com/NexusFox88/iso-topology-diagrams-example/blob/main/office-wiring/recover.zh-CN.md)。
+
+---
+
+## 在 VS Code 里编辑架构图
+Source: https://iso-topology.beauty/zh/integrations/vscode
+
+把架构图和 YAML 或 JSON 并排打开。点选组件定位源码，在保存前对照 Git 检查改动，导出平面图或等距图。
+
+在图上选中一个 Pod，左侧就能找到对应的 YAML。改完名字，用平面图核对请求路径，再切到等距图给同事讲解。两张图共用一份工程。
+
+<div className="editor-actions"><a href="https://marketplace.visualstudio.com/items?itemName=NexusFox88.iso-topology">在 VS Code 安装 ↗</a><a href="/assets/plates/kubernetes-request.isotopo.json" download="kubernetes.isotopo.json">下载 Kubernetes 工程 ↓</a></div>
+
+<video controls playsInline preload="none" crossOrigin="anonymous" style={{width:"100%",aspectRatio:"8/5",background:"#1f1f1f"}} poster="/assets/editor/kubernetes-hero.png" aria-label="追踪请求、修改 AWS 队列名并审查换线">
+  <source src="/assets/editor/tour.mp4" type="video/mp4" />
+  <track kind="captions" src="https://nexusfox88.github.io/iso-topology/files/6d45a5336ae48622ec8b3b33829824d16fc99d57587557166d855733f59da39e/tour-en.vtt" srcLang="en" label="English" />
+  <track kind="captions" src="https://nexusfox88.github.io/iso-topology/files/4b07a285c8537e15717b5033b17d4fac782fe0cfd2baa6c3fde4a9b478629ae8/tour-zh.vtt" srcLang="zh" label="中文" default />
+</video>
+
+*38 秒 · 定位 Pod 源码、给 AWS 队列改名、审查一次换线。*
+
+## 不开终端，先试一次改名
+
+在桌面版 VS Code 1.99 或更新版本中打开你信任的本地文件夹。扩展自带渲染器，第一次体验无需另装 CLI、初始化 Git 或登录模型账号。
+
+1. 在 **File → New File…** 里选择 **New Diagram from Example…**，把示例放进这个目录。
+2. 选中 **Build 02**，改名为 **Build 03**，点 **Apply edit**。
+3. 保持第一次打开的编辑器窗口，点 **Compare with example**。检查名字是否改变，橙线是否仍接在 B08。返回编辑器保存。
+
+也可以运行 `code --install-extension NexusFox88.iso-topology` 安装。支持 Apple 芯片的 Mac、Linux x64 和 Windows x64。
+
+## 从节点找到定义
+
+用文本方式打开下载的工程，在第一行上方点 **Preview with Source**。先选 **Service**，再选 **Pod A**，观察 YAML 中的选区怎么移动。源码保存在工程里，编辑 YAML 时请保持父文件打开。
+
+[追踪两个后端](/zh/articles/kubernetes-diagram-vscode) · [试试更大的 LangGraph 工程](/assets/plates/langchain.isotopo.json)
+
+## 改一个队列名，核对两条出路
+
+在 [AWS 工程](/assets/cloud/aws-events.isotopo.json) 里点 **Edit diagram**，选中 **Work queue**，改名为 **Orders** 并应用。切到 **Plan**，确认队列仍分别连到 Process 和 Dead letters。记得保存工程，导出图片不会替你保存。
+
+![AWS 工作队列已改名为 Orders，处理和死信两条路径都保留下来](/assets/editor/aws-changed.png)
+
+## 保存前看清改动
+
+先把原工程提交到 Git。改图后点 **Review changes**，检查草稿与提交版本的差异。启用了自动保存时，原始版本仍可从 Git 取回。手上只有两个文件时，打开提案，按提示选原件，也能比较。要自动判定接线是否合规，需先把检查规则提交到 Git。
+
+[审查一次换线](/zh/solutions/office-network) · [找出绕开质量检查的线路](/zh/articles/pipeline-diagram-diff)
+
+## 把图交给不同的读者
+
+实施时用 **Plan** 追线，讲解分组时用 **Isometric**。从 **Export** 导出当前视图的 SVG 或 PNG。在差异视图点 **Animated SVG** 可以导出回放。留下 `.isotopo.json`，下次继续改。
+
+<video controls playsInline preload="none" crossOrigin="anonymous" style={{width:"100%",aspectRatio:"8/5",background:"#1f1f1f"}} poster="/assets/editor/agent-changed.png" aria-label="四次真实的 VS Code 操作">
+  <source src="/assets/editor/walkthrough.mp4" type="video/mp4" />
+  <track kind="captions" src="https://nexusfox88.github.io/iso-topology/files/90ec33c7962dfa65c0047ab29d5e8588e5d98853effa24a1473327d11fc72943/walkthrough-en.vtt" srcLang="en" label="English" />
+  <track kind="captions" src="https://nexusfox88.github.io/iso-topology/files/f9876ef3405973cbed6e64ce6000807159ad5d837f188b7c8d66dd27a1015c33/walkthrough-zh.vtt" srcLang="zh" label="中文" default />
+</video>
+
+*1 分 35 秒 · 0:00 Kubernetes，0:23 AWS，0:46 SQL Agent，1:09 Git 审查。*
+
+## 找不到画布时
+
+- 受限模式会禁用扩展。仅在确认内容可信后打开本地目录。
+- 右键点击 `.isotopo.json`，选择 **Open as Diagram**。单独的 YAML 或 JSON 图源可以用命令 **iso-topology: Open Preview to the Side** 预览。
+- 桌面扩展读取版本 1 工程，上限为 2 MiB、40 个节点。有外链素材或超过限制时，使用 [Studio](/zh/guides/studio) 或 [CLI](/zh/guides/cli-quickstart)。
+
+[使用 Cursor](/zh/integrations/cursor) · [与 Obsidian 共用工程](/zh/integrations/obsidian) · [复核 Agent 改动](/zh/articles/sql-agent-diagram-review) · [给 ClickHouse 切换视图](/zh/articles/clickhouse-two-views)
+
+---
+
 ## 用 Agent 画出第一张架构图
 Source: https://iso-topology.beauty/zh/quickstart
 
 把下面的指令发给编程 Agent。它会画出一套文档问答系统，并在本地保存 SVG 和可编辑项目。
+
+想先亲手改图？[在 VS Code 打开示例](/zh/integrations/vscode)，或[使用 Cursor](/zh/integrations/cursor)。
 
 在项目目录里打开 Agent，确保它可以运行命令和写入文件。
 
@@ -19692,11 +20314,17 @@ Source: https://iso-topology.beauty/zh/solutions/office-network
 
 ## 在 VS Code 和 Obsidian 里共用一份工程
 
+**只用 VS Code**，直接[安装当前商店版](https://marketplace.visualstudio.com/items?itemName=NexusFox88.iso-topology)，右键点击[起始工程](/assets/office-network/before.isotopo.json)，选择 **Open as Diagram**。起始工程里 C17 还接在 A08。扩展自带的示例展示已经接到 B08 的结果。[编辑器上手指南](/zh/integrations/vscode)。
+
+### 与 Obsidian 共用笔记库的离线练习
+
+只在需要笔记库和本地 MCP 演练时下载下面的历史套件。已装商店版就跳过包内 VSIX。[恢复冲突草稿](/zh/integrations/obsidian)。
+
 按平台下载桌面预览包，选择 [Mac（Apple 芯片）](https://github.com/NexusFox88/iso-topology-diagrams-example/releases/download/office-c17-preview.1/office-workflow-darwin-arm64.zip)、[Windows x64](https://github.com/NexusFox88/iso-topology-diagrams-example/releases/download/office-c17-preview.1/office-workflow-windows-amd64.zip) 或 [Linux x64](https://github.com/NexusFox88/iso-topology-diagrams-example/releases/download/office-c17-preview.1/office-workflow-linux-amd64.zip)。核对 [SHA-256 校验值](https://github.com/NexusFox88/iso-topology-diagrams-example/releases/download/office-c17-preview.1/SHA256SUMS) 后解压。需要 Node.js 22 或更新版本，以及 Git 2.28 或更新版本。Mac 版需要 arm64 Node，预览程序未经 Apple 公证。
 
 预览包里有 VS Code 扩展 0.1.1、Obsidian 桌面插件 0.1.3 和本地 MCP 服务。打开 `Office C17/START.html`。在 **Office C17** 目录里运行 `node office.mjs start`，打开 **Current.html** 看换线前的 A08。
 
-- **VS Code**　用 **Extensions: Install from VSIX…** 安装包内的 VSIX。打开 **Office C17** 文件夹，在资源管理器里右键点击 `Office/Network/office.isotopo.json`，选择 **Open as Diagram**。
+- **VS Code**　要复现历史版本，可在独立配置中用 **Extensions: Install from VSIX…** 安装包内的扩展。打开 **Office C17** 文件夹，在资源管理器里右键点击 `Office/Network/office.isotopo.json`，选择 **Open as Diagram**。
 - **Obsidian 桌面版**　把 **Office** 作为笔记库打开。确认信任后，在第三方插件里启用 iso-topology。从 **Cable schedule** 跳到 **Rack view**，这两篇笔记读取的就是 VS Code 里的那份工程。
 
 **手动换线。** 在 VS Code 里选中 **C17 · A08**。在 **From** 里选 **Access B · Right port**，在 **To** 里选 **Build 02 · Left port**，把 **Label** 改为 **C17 · B08**。点 **Apply edit** 并保存，回到 Obsidian 的 **Rack view** 核对。要恢复 A08，在 VS Code 里撤销并再次保存。

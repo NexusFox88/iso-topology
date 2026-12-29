@@ -1,0 +1,21 @@
+---
+title: "让 Obsidian 笔记和架构图共用一份工程"
+sidebarTitle: "Obsidian"
+description: "用离线示例打开笔记库，检查两篇笔记里的同一根线，保留同事的改动并找回自己的草稿。"
+---
+
+维护窗口结束后，机柜图和端口表可能各写了一个答案。这个练习让两篇笔记读取同一个 `Network/office.isotopo.json`，换线后检查两处。
+
+## 先用独立笔记库
+
+按系统下载[桌面预览套件](/zh/solutions/office-network)。包内有 Obsidian Desktop 插件 0.1.3 和早期 VS Code 扩展。使用[当前商店版](https://marketplace.visualstudio.com/items?itemName=NexusFox88.iso-topology)时跳过包内 VSIX。不要把练习目录并进自己的笔记库。
+
+在 **Office C17** 运行 `node office.mjs start`，把 **Office** 作为笔记库打开。确认信任后启用本地插件。分别打开 **Cable schedule** 和 **Rack view**，确认两处都显示 Build 02 接在 A08。
+
+## 复现一次冲突
+
+1. 在 Cable schedule 里点 **Edit shared project**，把 Build 02 改成 Build 03，预览后先不保存。
+2. 同时在 VS Code 中[把 C17 改接到 B08](/zh/solutions/office-network)并保存。回到笔记，点 **Save → Compare changes**。
+3. 选 **Save a copy** 留下草稿，点 **Open latest**，确认 B08 后只重做改名，预览并保存。
+
+两篇笔记都应显示 **Build 03** 和 **B08**。如果看到 Build 03 配 A08，读到的仍是旧接线的副本。参见[冲突对照与恢复截图](https://github.com/NexusFox88/iso-topology-diagrams-example/blob/main/office-wiring/recover.zh-CN.md)。

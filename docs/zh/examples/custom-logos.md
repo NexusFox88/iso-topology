@@ -63,3 +63,5 @@ isotopo studio kite.isotopo.json
 打开 `review/topology.svg`，看中央的风筝、左下的仓库条码和最右侧的定位标志是否都在。再到 Studio 里给 Fleet 改个名字，保存后刷新。需要继续改图的同事拿项目文件，看图的同事拿导出的 SVG。
 
 [回到 Gallery](/gallery) · [在 CI 里检查架构图变更](/zh/articles/verify-architecture-diagram-changes)
+
+[在 VS Code 检查保存的工程](/zh/integrations/vscode)

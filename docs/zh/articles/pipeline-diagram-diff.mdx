@@ -1,0 +1,44 @@
+---
+title: "改动前后都是六条线，质量检查去哪了？"
+sidebarTitle: "发现管道绕行"
+description: "用 VS Code 对照两份数据管道工程，找出让原始事件绕过检查、同时影响收入报表和风控特征的一次改线。"
+---
+
+图中有质量检查节点，拒收的数据仍会进隔离区，可是早上的收入报表却读到了未经检查的记录。这三件事怎么同时发生？
+
+[原工程](/assets/plates/data-pipeline.isotopo.json) · [错误提案](/assets/editor/bypass.isotopo.json) · [安装扩展](https://marketplace.visualstudio.com/items?itemName=NexusFox88.iso-topology)
+
+![VS Code 中的原始管道，当前选中隔离区](/assets/editor/pipeline-focus1.png)
+
+## 从报表往回查
+
+用 **Open as Diagram** 打开提案，切到 **Plan**，从 **Revenue BI** 沿线向上游追。**Risk features** 也读取同一份整理后的数据。再往前一跳，决定两个消费者能不能信任这份数据。
+
+把文件放在 Git 仓库以外的空目录里，点 **Review changes**，选择原工程作基线。把删除和新增的连接放在一起读。
+
+```diff
+- checks → curated
++ raw    → curated
+```
+
+两版都有七个节点、六条连线。拒收分支也还在。只检查隔离区是否存在，两版都会通过。问题在于整理后的数据集现在直接读取 Raw log，事件有了一条绕过质量检查的路径。
+
+## 在终端复现
+
+[安装 CLI](/zh/getting-started/01-install) 后，在两个下载文件所在目录运行：
+
+```sh
+isotopo review data-pipeline.isotopo.json bypass.isotopo.json --json
+```
+
+这两个文件的比较结果是 **五条连接保留，五条路径没动**。两版等距图都带有同一条间距检查警告，核对端点时看平面图。
+
+命令成功表示比较已经完成。是否接受改动要看规则。这个管道要求 Quality gate 是 Curated 的唯一写入方。如果只检查原连线是否还在，就会漏掉额外并联的输入。
+
+## 在评审里留下可复查的要求
+
+> 恢复 checks → curated，移除 raw → curated，保留 checks → quarantine。确认收入报表和风控特征只能读到通过检查的数据。
+
+这条要求可以对图核验。要确认生产系统也符合预期，还需检查实际的转换任务或数仓权限。
+
+[在 CI 里执行规则](/zh/articles/verify-architecture-diagram-changes) · [在 VS Code 中审查](/zh/integrations/vscode)

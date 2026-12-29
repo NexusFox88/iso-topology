@@ -4,6 +4,8 @@ sidebarTitle: "\u5b89\u88c5\u4e0e\u7248\u672c"
 description: "\u5b89\u88c5\u672c\u5730 CLI \u548c MCP \u670d\u52a1\uff0c\u914d\u7f6e Go \u4e8c\u8fdb\u5236\u8def\u5f84\uff0c\u7406\u89e3 main \u4e0e\u6807\u7b7e\u7248\u672c\u3002"
 ---
 
+**在 VS Code 里画图？** [安装桌面扩展](https://marketplace.visualstudio.com/items?itemName=NexusFox88.iso-topology)，[试着改第一张图](/zh/integrations/vscode)。扩展自带渲染器。要在终端或 Agent 里调用工具，再按下文安装 CLI 和 MCP。
+
 {/* distribution:start */}
 ## 安装稳定版 — v0.30.0
 

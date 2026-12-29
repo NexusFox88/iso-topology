@@ -46,11 +46,17 @@ The ticket says **B08**. Both proposals reach Access B. In each report, select *
 
 ## Edit one project in VS Code and Obsidian
 
+**For VS Code alone**, [install the current extension](https://marketplace.visualstudio.com/items?itemName=NexusFox88.iso-topology) and open [the starting project](/assets/office-network/before.isotopo.json) with **Open as Diagram**. The starting project has C17 on A08. The built-in sample shows the finished B08 connection. [Editor walkthrough](/integrations/vscode).
+
+### Offline lab with Obsidian
+
+Only download this older kit for the shared vault and local MCP exercise. Skip the bundled VSIX if you already have the current extension. [Recover a conflicting draft](/integrations/obsidian).
+
 Choose a desktop preview for [Mac (Apple silicon)](https://github.com/NexusFox88/iso-topology-diagrams-example/releases/download/office-c17-preview.1/office-workflow-darwin-arm64.zip), [Windows x64](https://github.com/NexusFox88/iso-topology-diagrams-example/releases/download/office-c17-preview.1/office-workflow-windows-amd64.zip) or [Linux x64](https://github.com/NexusFox88/iso-topology-diagrams-example/releases/download/office-c17-preview.1/office-workflow-linux-amd64.zip). Check the [SHA-256 digest](https://github.com/NexusFox88/iso-topology-diagrams-example/releases/download/office-c17-preview.1/SHA256SUMS), then extract the ZIP. You need Node.js 22+ and Git 2.28+. The Mac build requires arm64 Node and is not notarized.
 
 The ZIP includes the VS Code extension (0.1.1), Obsidian Desktop plugin (0.1.3) and a local MCP server. Open `Office C17/START.html`. In a terminal inside **Office C17**, run `node office.mjs start`. Open **Current.html** to see A08.
 
-- **VS Code** — Install the included VSIX with **Extensions: Install from VSIX…**. Open the **Office C17** folder. In Explorer, right-click `Office/Network/office.isotopo.json` and choose **Open as Diagram**.
+- **VS Code** — If you need to reproduce the original lab version, use **Extensions: Install from VSIX…** in a separate profile. Open the **Office C17** folder. In Explorer, right-click `Office/Network/office.isotopo.json` and choose **Open as Diagram**.
 - **Obsidian Desktop** — Open **Office** as a vault. If you trust the plugin, enable it under **Community plugins**. Follow **Cable schedule** to **Rack view**. Both notes read the file you opened in VS Code.
 
 **Edit by hand.** In VS Code, select **C17 · A08**. Set **From** to **Access B · Right port**, **To** to **Build 02 · Left port** and **Label** to **C17 · B08**. Choose **Apply edit**, save, then check **Rack view** in Obsidian. Undo the edit in VS Code and save again to restore A08.

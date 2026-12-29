@@ -1,0 +1,43 @@
+---
+title: "Did the agent rename a check or bypass it?"
+sidebarTitle: "Review a SQL agent edit"
+description: "Give a coding agent a one-label edit. Compare a correct rename with a revision that lets generated SQL reach execution directly."
+---
+
+“Make the SQL check more specific” sounds harmless. It leaves two decisions open. What should the label say? Is the agent allowed to change the path to execution?
+
+Here is a controlled exercise with two prepared revisions. One changes a label. The other deliberately connects the draft to execution. You can inspect both without connecting to a database or calling a model.
+
+[Original](/assets/field-notes/langchain-sql-agent.isotopo.json) · [Rename](/assets/editor/lint.isotopo.json) · [Bypass](/assets/editor/unreviewed.isotopo.json)
+
+![Check renamed to Lint SQL with Draft SQL and Run SQL still on either side](/assets/editor/agent-changed.png)
+
+## Write the acceptance test into the request
+
+> Copy langchain-sql-agent.isotopo.json to lint.isotopo.json. Change the visible label of node check from Check to Lint SQL. Preserve its ID, all ports, positions and connections. Compare with the original. Report any changes outside that label.
+
+In the [desktop editor](/integrations/vscode), open the rename proposal outside Git, click **Review changes** and select the original. Look for a single modified field on node `check`. The orange path still runs through **Lint SQL**.
+
+## Check the predecessor of Run SQL
+
+Compare the second proposal with the same original. It still has a node called Check. Look at the input port of Run SQL.
+
+| Proposal | Incoming connection at run.port-right | Other evidence |
+| --- | --- | --- |
+| Rename | check.port-left | Six unchanged routes |
+| Bypass | draft.port-left | Five unchanged routes |
+
+Use the local CLI to reproduce both results.
+
+```sh
+isotopo review langchain-sql-agent.isotopo.json lint.isotopo.json --json
+isotopo review langchain-sql-agent.isotopo.json unreviewed.isotopo.json --json
+```
+
+The second revision also produces a short arrow approach warning. A longer arrow would improve the drawing while leaving the bypass intact. Reject the endpoint change first.
+
+## Know what this proves
+
+The reviewed project puts a named step before execution. It cannot establish what your application checks at runtime. A useful follow-up test sends an invalid statement through the real agent in an isolated test environment and verifies the execution tool was never invoked.
+
+[Follow the SQL agent from question to answer](/examples/langchain-sql-agent) · [Make a proposal in Cursor](/integrations/cursor)

@@ -1,0 +1,66 @@
+---
+title: "Edit architecture diagrams in VS Code"
+sidebarTitle: "VS Code"
+description: "Open a diagram beside YAML or JSON. Follow a request to its source, check a change against Git and export a plan or an isometric SVG locally."
+mode: "wide"
+---
+
+Click a Pod to find its YAML. Change its name and the diagram updates beside it. The same file gives you a flat wiring plan and a 2.5D view for a design review.
+
+<div className="editor-actions"><a href="https://marketplace.visualstudio.com/items?itemName=NexusFox88.iso-topology">Install in VS Code ↗</a><a href="/assets/plates/kubernetes-request.isotopo.json" download="kubernetes.isotopo.json">Download Kubernetes project ↓</a></div>
+
+<video controls playsInline preload="none" crossOrigin="anonymous" style={{width:"100%",aspectRatio:"8/5",background:"#1f1f1f"}} poster="/assets/editor/kubernetes-hero.png" aria-label="Follow a request, rename an AWS queue and review a cable change">
+  <source src="/assets/editor/tour.mp4" type="video/mp4" />
+  <track kind="captions" src="https://nexusfox88.github.io/iso-topology/files/6d45a5336ae48622ec8b3b33829824d16fc99d57587557166d855733f59da39e/tour-en.vtt" srcLang="en" label="English" default />
+  <track kind="captions" src="https://nexusfox88.github.io/iso-topology/files/4b07a285c8537e15717b5033b17d4fac782fe0cfd2baa6c3fde4a9b478629ae8/tour-zh.vtt" srcLang="zh" label="中文" />
+</video>
+
+*38 seconds · Kubernetes source lookup, an AWS queue rename and a cable review.*
+
+## Make the first change offline
+
+Open a local folder you trust in desktop VS Code 1.99 or newer. The extension includes its renderer. You can try this without a terminal, Git repository or model account.
+
+1. Choose **File → New File… → New Diagram from Example…**. Save the new example in that folder.
+2. Select **Build 02**, change its name to **Build 03** and choose **Apply edit**.
+3. Choose **Compare with example** while this first editor is still open. Check that the name changed and the orange cable still ends at B08. Return to the editor and save.
+
+To install from the terminal, run `code --install-extension NexusFox88.iso-topology`. Packages cover macOS on Apple silicon, Linux x64 and Windows x64.
+
+## Find a service in the source
+
+Open the downloaded project as text. Click **Preview with Source** above the first line. Select **Service** on the diagram, then select **Pod A**. Watch the selection move in the YAML tab. The project contains the source, so keep the parent file open when you save the tab.
+
+[Trace both backends](/articles/kubernetes-diagram-vscode) · [Try a larger LangGraph project](/assets/plates/langchain.isotopo.json)
+
+## Edit one label, keep both branches
+
+In the [AWS project](/assets/cloud/aws-events.isotopo.json), click **Edit diagram**. Select **Work queue**, type **Orders**, then apply. In **Plan**, check that Process and Dead letters are still reachable from the same queue. Save the project separately from exporting a picture.
+
+![AWS queue renamed Orders with both the processing path and dead-letter path still visible](/assets/editor/aws-changed.png)
+
+## Inspect the change before you save
+
+Commit a baseline, make an edit and choose **Review changes**. With Auto Save on, use Git to recover the baseline. Without Git, open a proposed project and pick a saved original when prompted. File comparisons show differences. A committed policy can also check the proposed connections.
+
+[Compare a real cable move](/solutions/office-network) · [Spot a bypassed data check](/articles/pipeline-diagram-diff)
+
+## Send the view your reader needs
+
+Choose **Plan** to trace connections or **Isometric** to show grouping. **Export** saves the current view as SVG or PNG. In the comparison, choose **Animated SVG** to share a replay. Keep the `.isotopo.json` for the next edit.
+
+<video controls playsInline preload="none" crossOrigin="anonymous" style={{width:"100%",aspectRatio:"8/5",background:"#1f1f1f"}} poster="/assets/editor/agent-changed.png" aria-label="Four edits in the desktop extension">
+  <source src="/assets/editor/walkthrough.mp4" type="video/mp4" />
+  <track kind="captions" src="https://nexusfox88.github.io/iso-topology/files/90ec33c7962dfa65c0047ab29d5e8588e5d98853effa24a1473327d11fc72943/walkthrough-en.vtt" srcLang="en" label="English" default />
+  <track kind="captions" src="https://nexusfox88.github.io/iso-topology/files/f9876ef3405973cbed6e64ce6000807159ad5d837f188b7c8d66dd27a1015c33/walkthrough-zh.vtt" srcLang="zh" label="中文" />
+</video>
+
+*1 min 35 s · Kubernetes at 0:00, AWS at 0:23, SQL agent at 0:46, Git review at 1:09.*
+
+## If the canvas is missing
+
+- Open a trusted local folder. Restricted Mode disables this extension. Only trust code you recognize.
+- Right-click a `.isotopo.json` project and choose **Open as Diagram**. For standalone YAML or JSON diagram source, run **iso-topology: Open Preview to the Side**.
+- Use [Studio](/guides/studio) or the [CLI](/guides/cli-quickstart) for linked assets or projects beyond the desktop limits of 2 MiB and 40 nodes. The extension reads version 1 projects.
+
+[Use Cursor](/integrations/cursor) · [Share an Obsidian vault](/integrations/obsidian) · [Review an agent edit](/articles/sql-agent-diagram-review) · [Compare ClickHouse views](/articles/clickhouse-two-views)

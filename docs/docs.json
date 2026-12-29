@@ -51,6 +51,9 @@
                 "group": "Start here",
                 "pages": [
                   "quickstart",
+                  "integrations/vscode",
+                  "integrations/cursor",
+                  "integrations/obsidian",
                   "evaluation",
                   "agent/skill",
                   "guides/claude-code-architecture-diagram",
@@ -210,7 +213,11 @@
                   "articles/editable-data-architecture",
                   "articles/edit-architecture-diagrams-with-ai",
                   "articles/switch-migration-wiring-diagram",
-                  "articles/verify-architecture-diagram-changes"
+                  "articles/verify-architecture-diagram-changes",
+                  "articles/kubernetes-diagram-vscode",
+                  "articles/pipeline-diagram-diff",
+                  "articles/sql-agent-diagram-review",
+                  "articles/clickhouse-two-views"
                 ]
               }
             ]
@@ -276,6 +283,9 @@
                 "group": "从这里开始",
                 "pages": [
                   "zh/quickstart",
+                  "zh/integrations/vscode",
+                  "zh/integrations/cursor",
+                  "zh/integrations/obsidian",
                   "zh/evaluation",
                   "zh/agent/skill",
                   "zh/guides/claude-code-architecture-diagram",
@@ -358,7 +368,11 @@
                   "zh/examples/eks-failure-domains",
                   "zh/guides/edit-ai-generated-diagrams",
                   "zh/articles/edit-architecture-diagrams-with-ai",
-                  "zh/articles/verify-architecture-diagram-changes"
+                  "zh/articles/verify-architecture-diagram-changes",
+                  "zh/articles/kubernetes-diagram-vscode",
+                  "zh/articles/pipeline-diagram-diff",
+                  "zh/articles/sql-agent-diagram-review",
+                  "zh/articles/clickhouse-two-views"
                 ]
               }
             ]
