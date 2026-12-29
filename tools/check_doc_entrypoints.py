@@ -4,6 +4,7 @@
 Historical evaluation evidence is immutable and is not a current entry point.
 Active media tracks live outside that evidence directory and are checked here.
 """
+import json
 from pathlib import Path
 import re
 from site_assets import URL, index, source
@@ -32,6 +33,18 @@ exercises = {
 }
 allowed = {root/'docs/llms-full.txt': []}
 failures = []
+# Mintlify does not serve archive and caption files directly. Keep short
+# download URLs working as new content-addressed versions are published.
+redirects = json.loads((root / "docs/docs.json").read_text(encoding="utf-8"))["redirects"]
+for key, local in files.items():
+    if not local.startswith("docs/assets/") or not local.endswith((".zip", ".vtt")):
+        continue
+    path = local.removeprefix("docs")
+    targets = [r["destination"] for r in redirects if r["source"] == path]
+    if targets != [URL + key]:
+        failures.append(f"{path} needs exactly one redirect to {URL + key}")
+
+
 walkthroughs = {
     **{f'guides/{slug}': pair for slug, pair in exercises.items()},
     'articles/edit-architecture-diagrams-with-ai': ('queue', '/assets/articles/queue-edit/before.isotopo.json'),

@@ -402,6 +402,34 @@
   },
   "redirects": [
     {
+      "source": "/assets/editor/tour-en.vtt",
+      "destination": "https://nexusfox88.github.io/iso-topology/files/6d45a5336ae48622ec8b3b33829824d16fc99d57587557166d855733f59da39e/tour-en.vtt"
+    },
+    {
+      "source": "/assets/editor/tour-zh.vtt",
+      "destination": "https://nexusfox88.github.io/iso-topology/files/4b07a285c8537e15717b5033b17d4fac782fe0cfd2baa6c3fde4a9b478629ae8/tour-zh.vtt"
+    },
+    {
+      "source": "/assets/editor/walkthrough-en.vtt",
+      "destination": "https://nexusfox88.github.io/iso-topology/files/90ec33c7962dfa65c0047ab29d5e8588e5d98853effa24a1473327d11fc72943/walkthrough-en.vtt"
+    },
+    {
+      "source": "/assets/editor/walkthrough-zh.vtt",
+      "destination": "https://nexusfox88.github.io/iso-topology/files/f9876ef3405973cbed6e64ce6000807159ad5d837f188b7c8d66dd27a1015c33/walkthrough-zh.vtt"
+    },
+    {
+      "source": "/assets/read-routing/en.vtt",
+      "destination": "https://nexusfox88.github.io/iso-topology/files/4c9913431e08707b819e0dea94ebfe77b57e0a0f43d0544dc9890ccb8df5606f/en.vtt"
+    },
+    {
+      "source": "/assets/read-routing/handoff.zip",
+      "destination": "https://nexusfox88.github.io/iso-topology/files/51884a6aa263e1d21a1b8994c9acd7be63bd558979d7da768153f3fdce7571f9/handoff.zip"
+    },
+    {
+      "source": "/assets/read-routing/zh.vtt",
+      "destination": "https://nexusfox88.github.io/iso-topology/files/9fc85adfaf67b6282182dcce3a774ac423b64ea008f8d6b87dee13d5c1a81059/zh.vtt"
+    },
+    {
       "source": "/assets/articles/room-to-dream/sources.zip",
       "destination": "https://nexusfox88.github.io/iso-topology/files/97705f053ce7693f26a45751f0df4df80354bc5e132f4838f37c8a2bf13e23ca/sources.zip"
     },
