@@ -2,6 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {
   cpSync,
+  lstatSync,
   mkdtempSync,
   readlinkSync,
   unlinkSync,
@@ -259,7 +260,11 @@ test('offline snapshots reuse exact scenes, reject unsafe input, and survive int
   const initial = build()
   assert.deepEqual(initial.rebuilt, ['demo'])
   assert.deepEqual(initial.scenes.demo.warnings, ['Using text for get'])
-  assert.deepEqual(build().rebuilt, [])
+  const pointer = lstatSync(current, { bigint: true })
+  const repeated = build()
+  assert.deepEqual(repeated.rebuilt, [])
+  assert.equal(repeated.version, initial.version)
+  assert.equal(lstatSync(current, { bigint: true }).ino, pointer.ino)
   s.title = 'changed'
   assert.throws(
     () =>

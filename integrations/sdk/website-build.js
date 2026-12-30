@@ -436,6 +436,7 @@ export function buildSite(file, output, { only, onStage } = {}) {
       sha(json(verifySite(directory))) !== version
     )
       throw Error('Invalid prior release')
+    // Verify the immutable snapshot first and leave an identical pointer alone.
     if (snapshot?.version !== version) {
       if (process.platform === 'win32' || entry?.isFile())
         writeFileSync(pending, version, { flag: 'wx' })
