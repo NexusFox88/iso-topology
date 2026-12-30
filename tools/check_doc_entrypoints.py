@@ -71,11 +71,14 @@ for language in config["navigation"]["languages"]:
                 if f'href="/{alternate}"' not in post or f'href="/{entry}"' not in post:
                     failures.append(f"{route} needs links to {entry} and {alternate}")
 
-# Mintlify does not serve archive and caption files directly. Keep short
+# Mintlify does not serve archives, captions or Mermaid source directly. Keep short
 # download URLs working as new content-addressed versions are published.
 redirects = config["redirects"]
+for diagram in (root / "docs/assets/articles").rglob("*.mmd"):
+    if diagram.relative_to(root).as_posix() not in files.values():
+        failures.append(f"{diagram.name} needs a public Mermaid download")
 for key, local in files.items():
-    if not local.startswith("docs/assets/") or not local.endswith((".zip", ".vtt")):
+    if not local.startswith("docs/assets/") or not local.endswith((".zip", ".vtt", ".mmd")):
         continue
     path = local.removeprefix("docs")
     targets = [r["destination"] for r in redirects if r["source"] == path]

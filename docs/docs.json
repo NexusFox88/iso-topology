@@ -586,6 +586,18 @@
   },
   "redirects": [
     {
+      "source": "/assets/articles/mermaid-isometric/01-service.mmd",
+      "destination": "https://nexusfox88.github.io/iso-topology/files/dde7823288938c64307ece0cc6651dea41b6fa8831587c80abbcaeb2983e3717/01-service.mmd"
+    },
+    {
+      "source": "/assets/articles/mermaid-isometric/02-rag.mmd",
+      "destination": "https://nexusfox88.github.io/iso-topology/files/43140ab5b9e90490bfbac87d2cb33a97aec04fc2bb6087e42f56d75eb2b1c07e/02-rag.mmd"
+    },
+    {
+      "source": "/assets/articles/mermaid-isometric/03-duckdb.mmd",
+      "destination": "https://nexusfox88.github.io/iso-topology/files/c892aaad4756af850f2ef770dbbf5a358ce0644357027d767dd47c44c51441ce/03-duckdb.mmd"
+    },
+    {
       "source": "/assets/labs/reviewer-v2.zip",
       "destination": "https://nexusfox88.github.io/iso-topology/files/de14e73132f05393f807c2e0c72d7006b9aa11a17a3159d8534e6f47061aac26/reviewer-v2.zip"
     },
