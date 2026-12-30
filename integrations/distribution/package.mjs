@@ -1,3 +1,4 @@
+import { verifyPackedFiles } from './sdk-files.mjs'
 import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { gunzipSync } from 'node:zlib'
@@ -61,16 +62,7 @@ if (
   !tar.files.some((f) => f.path === 'LICENSE')
 )
   throw Error('Unexpected package identity')
-for (const f of tar.files) {
-  if (
-    !expected.delete(f.path) ||
-    !/^(?:[a-z-]+\.(?:js|d\.ts)|LICENSE|package\.json|protocol\.schema\.json|README\.md)$/.test(
-      f.path,
-    )
-  )
-    throw Error('Unexpected package file ' + f.path)
-}
-if (expected.size) throw Error('Missing SDK file: ' + [...expected].join(', '))
+verifyPackedFiles(manifest, tar.files)
 const copy = async (file, name) => {
   const dest = join(output, name)
   await mkdir(resolve(dest, '..'), { recursive: true })

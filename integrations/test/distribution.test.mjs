@@ -1,3 +1,4 @@
+import { verifyPackedFiles } from '../distribution/sdk-files.mjs'
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
@@ -127,11 +128,21 @@ test('reject redirected folders without following them', async (t) => {
   check(/Unexpected file or link.*public/, ...pin)
 })
 
-test('SDK publishes only the declared source, types and protocol files', async () => {
+test('SDK publishes only the declared source, types, website style and protocol files', async () => {
   const spec = JSON.parse(await readFile(new URL('../sdk/package.json', import.meta.url), 'utf8'))
   assert.ok(spec.files.includes('LICENSE'))
   for (const path of Object.values(spec.exports))
     assert.ok(spec.files.includes(path.slice(2)), path)
-  for (const file of spec.files)
-    assert.match(file, /^(?:[a-z-]+\.(?:js|d\.ts)|website\.css|LICENSE|protocol\.schema\.json)$/)
+  const files = [...spec.files, 'README.md', 'package.json'].map((path) => ({ path }))
+  verifyPackedFiles(spec, files)
+  assert.equal(spec.exports['./website.css'], './website.css')
+  assert.throws(
+    () => verifyPackedFiles(spec, files.filter((f) => f.path !== 'website.css')),
+    /Missing SDK file: website\.css/,
+  )
+  for (const path of ['other.css', 'dist/website.css', 'private.txt']) {
+    const expanded = { ...spec, files: [...spec.files, path] }
+    assert.throws(() => verifyPackedFiles(expanded, [...files, { path }]), /Unexpected package file/)
+  }
+  assert.throws(() => verifyPackedFiles(spec, [...files, { path: 'website.css' }]), /Unexpected package file/)
 })
