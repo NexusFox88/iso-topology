@@ -51,3 +51,17 @@ Save the starter as `first-diagram.yaml` and check the result at the intended re
 ```bash
 isotopo render first-diagram.yaml preview
 ```
+
+## Try a change on a copy
+
+<a id="edit-databricks"></a>
+
+**Databricks** · [`databricks.isotopo.json`](/assets/plates/databricks.isotopo.json)
+
+Give Unity Catalog a stronger outline than the compute nodes.
+
+<a id="edit-snowflake"></a>
+
+**Snowflake** · [`snowflake.isotopo.json`](/assets/plates/snowflake.isotopo.json)
+
+Make the approved views stand out from the reporting clients.

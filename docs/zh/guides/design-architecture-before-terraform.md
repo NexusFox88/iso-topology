@@ -75,3 +75,17 @@ isotopo serve azure-private-runtime.json
 Studio 把修改保存到所服务的源文件。需要保留项目布局状态时，使用 **Export → Project file**，便于下次继续编辑。分享前同时检查源文件与导出的 SVG。
 
 设计通过后再创建基础设施，把实际测试结果附到评审记录。分阶段实施可以使用[当前、过渡与目标视图](./current-and-target-architecture.md)；运行和部署图共享组件时，参考[保持多个视图一致](./keep-diagram-views-consistent.md)。
+
+## 在工程副本中试一试
+
+<a id="edit-azure-private-deployment"></a>
+
+**Azure · Deployment** · [`azure-private-deployment.isotopo.json`](/assets/plates/azure-private-deployment.isotopo.json)
+
+追踪构建机到私有部署端点的路径。
+
+<a id="edit-azure-private-runtime"></a>
+
+**Azure · Private access** · [`azure-private-runtime.isotopo.json`](/assets/plates/azure-private-runtime.isotopo.json)
+
+用颜色区分入站请求和出站集成。

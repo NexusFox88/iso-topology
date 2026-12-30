@@ -42,3 +42,17 @@ Review the SVG, save the edited source and reopen the project before exporting y
 [Compare the compact file-analysis example](/examples/duckdb-file-analysis).
 
 [Explore all architecture cases](/gallery) · [Start from a template](/guides/start-from-gallery)
+
+## Try a change on a copy
+
+<a id="edit-duckdb"></a>
+
+**DuckDB** · [`duckdb.isotopo.json`](/assets/plates/duckdb.isotopo.json)
+
+Highlight S3 as the source for this analysis.
+
+<a id="edit-duckdb-local"></a>
+
+**DuckDB · Local files** · [`duckdb-local.isotopo.json`](/assets/plates/duckdb-local.isotopo.json)
+
+Emphasize the in-process route from Parquet to DuckDB.

@@ -1047,6 +1047,19 @@
       }
     },
     {
+      "source": "docs/assets/office-network/candidate-a.isotopo.json",
+      "svg": "docs/assets/office-network/candidate-a.svg",
+      "png": [
+        "docs/assets/office-network/candidate-a.png"
+      ],
+      "plan": {
+        "svg": "docs/assets/office-network/candidate-a-flat.svg",
+        "png": [
+          "docs/assets/office-network/candidate-a-flat.png"
+        ]
+      }
+    },
+    {
       "source": "docs/assets/office-network/office-network.isotopo.json",
       "svg": "docs/assets/office-network/office-network.svg",
       "png": [

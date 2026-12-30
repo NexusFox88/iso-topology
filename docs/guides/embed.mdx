@@ -34,6 +34,17 @@ isotopo studio out/payment/diagram.isotopo.json
 
 Replace `catalog/after` and the versioned service ID with your own. [The adapter](https://github.com/NexusFox88/iso-topology-diagrams-example/tree/main/network-events/EVENTCATALOG.md) reads declared relationships. Studio saves the copy and leaves the catalog untouched.
 
+## Put both views in your tool
+
+From `network-events`, use Node.js 24 and `isotopo` 0.31.0 to build both views from the included payment project. To use your own catalog, substitute `out/payment/diagram.isotopo.json`.
+
+```sh
+node ../graph-view/render.mjs focused/payment/diagram.isotopo.json ../graph-view/bundle.json
+python3 -m http.server 8080 --bind 127.0.0.1 --directory ../graph-view
+```
+
+Open the [local example](http://127.0.0.1:8080/), select the event before payment and switch to 2.5D. Its ID stays selected. Mount the [component](https://github.com/NexusFox88/iso-topology-diagrams-example/tree/main/graph-view) in a service detail page and listen for `node-change` to update your sidebar. The bundle contains the full project. Give it the same access controls as the source.
+
 ## Quarkus
 
 Which endpoint depends on H2? Parcel Desk uses a `/q/arch` snapshot from the architecture prototype. Check that your application exposes the same JSON format before using its URL.

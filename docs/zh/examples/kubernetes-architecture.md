@@ -98,3 +98,17 @@ Studio 会把接受的源码修改保存到绑定文件。修改后重新渲染�
 要让两张图共享副本清单并由 CI 一起更新，见[多视图一致性示例](../guides/keep-diagram-views-consistent.md)。
 
 [如果一个可用区离线，EKS 还能剩几个副本？](/zh/examples/eks-failure-domains)
+
+## 在工程副本中试一试
+
+<a id="edit-kubernetes-request"></a>
+
+**Kubernetes · Service** · [`kubernetes-request.isotopo.json`](/assets/plates/kubernetes-request.isotopo.json)
+
+将 Pod B 标为不可用，突出剩余请求路径。
+
+<a id="edit-kubernetes-ownership"></a>
+
+**Kubernetes · Ownership** · [`kubernetes-ownership.isotopo.json`](/assets/plates/kubernetes-ownership.isotopo.json)
+
+突出管理两个 Pod 的 ReplicaSet。

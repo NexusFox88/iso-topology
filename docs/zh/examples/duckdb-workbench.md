@@ -27,3 +27,17 @@ isotopo serve duckdb-workbench.yaml
 ```
 
 [在 Studio 里操作](/zh/guides/studio) · [交付两种视图](/zh/guides/deliver) · [English](/examples/duckdb-workbench)
+
+## 在工程副本中试一试
+
+<a id="edit-duckdb"></a>
+
+**DuckDB** · [`duckdb.isotopo.json`](/assets/plates/duckdb.isotopo.json)
+
+突出本次分析使用的 S3 数据源。
+
+<a id="edit-duckdb-local"></a>
+
+**DuckDB · Local files** · [`duckdb-local.isotopo.json`](/assets/plates/duckdb-local.isotopo.json)
+
+突出从 Parquet 文件到 DuckDB 的进程内路径。

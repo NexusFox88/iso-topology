@@ -23,6 +23,24 @@
     assert(shown.every(item => group === 'All' || item.dataset.category === group), 'Filter mismatch');
   }
   assert(gallery.querySelector('.iso-filters [aria-live]').textContent.includes(String(prints.length)), 'Filter count stale');
+  const task = gallery.querySelectorAll('.iso-filters select')[1];
+  const search = gallery.querySelector('.iso-filters input');
+  for (const option of [...task.options].slice(1)) {
+    task.value = option.value;
+    task.dispatchEvent(new Event('change', {bubbles:true}));
+    assert(prints.some(item => !item.hidden), 'Empty task');
+    assert(prints.every(item => item.hidden === (item.dataset.task !== task.value)), 'Task mismatch');
+  }
+  task.value = 'change';
+  select.value = 'Azure';
+  search.value = 'AZURE jobs';
+  search.dispatchEvent(new Event('input', {bubbles:true}));
+  assert(prints.filter(item => !item.hidden).length === 1 && !prints[1].hidden, 'Combined filters failed');
+  search.value = 'no-project-has-this-name';
+  search.dispatchEvent(new Event('input', {bubbles:true}));
+  assert(prints.every(item => item.hidden), 'Stale results');
+  gallery.querySelector('.iso-filters button').click();
+  assert(prints.every(item => !item.hidden), 'Reset failed');
   const featured = prints.slice(0,3).map(item => item.querySelector('.iso-case-art'));
   // Exercise lazy rows in page order, allowing the browser to release decoded
   // images on small devices. Keep the native loading attribute intact.

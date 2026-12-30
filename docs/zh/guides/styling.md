@@ -41,3 +41,17 @@ theme:
 ```
 
 [English](/guides/styling)
+
+## 在工程副本中试一试
+
+<a id="edit-databricks"></a>
+
+**Databricks** · [`databricks.isotopo.json`](/assets/plates/databricks.isotopo.json)
+
+加粗 Unity Catalog 的轮廓，区别于计算节点。
+
+<a id="edit-snowflake"></a>
+
+**Snowflake** · [`snowflake.isotopo.json`](/assets/plates/snowflake.isotopo.json)
+
+突出报表客户端依赖的授权视图。

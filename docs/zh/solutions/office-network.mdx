@@ -11,6 +11,36 @@ mode: "wide"
 
 要到现场接线？[先查哪些设备会掉线，再打印两台机柜的正视图和端口表](/zh/guides/switch-shutdown)。
 
+**哪张图接对了 B08？** 两张图的起点、终点和走线都一样。沿着橙线找 C17，点图放大。
+
+<div className="iso-jack-pair">
+<a href="/assets/office-network/candidate-a-flat.svg"><img src="/assets/office-network/candidate-a-flat.png" alt="A · C17" />A ↗</a>
+<a href="/assets/office-network/office-network-flat.svg"><img src="/assets/office-network/office-network-flat.png" alt="B · C17" />B ↗</a>
+</div>
+
+<Accordion title="核对端口表和工单">
+
+| C17 | Access B | Build 02 |
+| --- | --- | --- |
+| A | B07 | port-left |
+| B | **B08** | port-left |
+
+**选 B。** 两份工程的端点检查都会通过。下载[方案 A](/assets/office-network/candidate-a.isotopo.json) 和[方案 B](/assets/office-network/office-network.isotopo.json)，对照线缆标签，再看下方的换线回放。
+
+```sh
+python3 - <<'PYTHON'
+import json
+for name in ('candidate-a', 'office-network'):
+    with open(name + '.isotopo.json', encoding='utf-8') as f:
+        lines = json.load(f)['source'].splitlines()
+    print(name, [line.strip() for line in lines if 'C17' in line])
+PYTHON
+```
+
+对照[CI diff](https://github.com/NexusFox88/iso-topology-diagrams-example/pull/3) · [独立网络实验](https://github.com/NexusFox88/iso-topology-diagrams-example/tree/main/network-events?utm_source=docs&utm_medium=lab&utm_campaign=c17)
+
+</Accordion>
+
 <video data-caption-en="https://nexusfox88.github.io/iso-topology/files/99bb247db95c67bc81e8afa2c23caf162ac9a8d5bdc558a52ed3fb3f2b8e4826/c17-en.vtt" data-caption-zh="https://nexusfox88.github.io/iso-topology/files/63c4b47cfe79b99c01d225a74c51eea5d7cbc0bda4f252249b781884076c6af0/c17-zh.vtt" controls crossOrigin="anonymous" playsInline preload="metadata" width="100%" aria-label="C17 从 Access A 拔下，短暂断开后接到 Access B">
   <source src="/assets/office-network/c17.mp4" type="video/mp4" />
   <track kind="captions" src="https://nexusfox88.github.io/iso-topology/files/99bb247db95c67bc81e8afa2c23caf162ac9a8d5bdc558a52ed3fb3f2b8e4826/c17-en.vtt" srcLang="en" label="English" />
@@ -39,8 +69,6 @@ mode: "wide"
 ## 60 秒，能找出接错的端口吗？
 
 [下载免安装练习](https://github.com/NexusFox88/iso-topology-diagrams-example/releases/download/office-c17-preview.1/Trace-C17.zip)，完整解压后打开 `zh.html`。从换线前的机架图开始，沿橙色网线找到两端，再打开接线图核对端口号。
-
-工单指定的是 **B08**。两份方案都接到了 Access B。分别打开报告，勾选 **Focus on cable endpoints** 放大两端。你会批准哪一份？
 
 [看 26 秒实录](https://github.com/NexusFox88/iso-topology-diagrams-example/releases/download/office-c17-preview.1/C17.mp4) · [中文字幕](https://github.com/NexusFox88/iso-topology-diagrams-example/releases/download/office-c17-preview.1/C17.zh.vtt) · [查看实际 PR](https://github.com/NexusFox88/iso-topology-diagrams-example/pull/3)
 

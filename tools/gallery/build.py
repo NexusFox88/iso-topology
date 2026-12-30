@@ -34,8 +34,16 @@ def exhibition(zh=False):
  groups=['All','AWS','Azure','Google Cloud','Data','AI','Infrastructure']
  if len(set(p['id'] for p in plates))!=len(plates):
   raise ValueError('duplicate plate')
- labels={'All':'全部','Data':'数据','Infrastructure':'基础设施'} if zh else {}
+ labels={'All':'全部分类','Data':'数据','Infrastructure':'基础设施'} if zh else {'All':'All categories'}
  options=''.join(f'<option value="{k}">{labels.get(k,k)}</option>' for k in groups)
+ lang='zh' if zh else 'en'
+ tasks={'All':('All tasks','全部任务'),'trace':('Trace a path','追踪路径'),'change':('Change a connection','改动连接'),'failure':('Check a failure','验证故障'),'handoff':('Explain a design','交付方案')}
+ task_options=''.join(f'<option value="{k}">{v[zh]}</option>' for k,v in tasks.items())
+ search='搜索工程' if zh else 'Find a project'
+ category='分类' if zh else 'Category'
+ task='任务' if zh else 'Task'
+ reset='重置' if zh else 'Reset'
+ filters=f'''<div className="iso-filters"><input type="search" aria-label="{search}" placeholder="{search}" /><label aria-label="{category}"><select>{options}</select></label><label aria-label="{task}"><select>{task_options}</select></label><button type="button">{reset}</button><span aria-live="polite">{len(plates)} {'个项目' if zh else 'projects'}</span></div>'''
  download='下载项目' if zh else 'Project'
  rows=[]
  for i,p in enumerate(plates):
@@ -44,25 +52,30 @@ def exhibition(zh=False):
   alt=name+' 架构图' if zh else html.escape(p['alt'],quote=True)
   if p['group'] not in groups[1:]:
    raise ValueError(p['id'])
+  assert p['task'] in tasks and p['task']!='All'
+  title=html.escape(p['action'][lang]) if 'action' in p else name
+  check=f'<p className="iso-check">{html.escape(p["check"][lang])}</p>' if 'check' in p else ''
   paper=canvas_color(ROOT/('docs'+prefix+'.svg'))
   for suffix in ('.png','.isotopo.json'):
    assert (ROOT/('docs'+prefix+suffix)).is_file(),prefix
   change=html.escape(p['change']['zh' if zh else 'en'])
   guide=('/zh' if zh else '')+p['guide']
   edit='复制修改要求' if zh else 'Copy edit'
-  rows.append(f'''<div className="iso-print" data-category="{p['group']}">
+  rows.append(f'''<div className="iso-print" data-category="{p['group']}" data-task="{p['task']}" data-name="{name} {p['id']}">
 <a className="iso-case-art" href="{prefix}.svg" style={{{{ background: "{paper}" }}}}><img src="{prefix}.png" alt="{alt}" loading="{'eager' if i<3 else 'lazy'}" /></a>
-<div className="iso-print-caption"><h3><a href="{guide}">{name} ↗</a></h3></div>
-<p className="iso-change">{change}</p>
+<div className="iso-print-caption"><h3><a href="{guide}">{title} ↗</a></h3></div>
+<p className="iso-change">{change}</p>{check}
 <div className="iso-print-actions"><a href="{prefix}.isotopo.json" download="{p['id']}.isotopo.json">{download} ↓</a><button type="button" data-iso-copy="" aria-label="{edit} · {name}" aria-live="polite">{edit}</button><a href="{guide}">{'相关案例' if zh else 'Guide'} →</a></div>
 </div>''')
  if zh:
   return f'''<div className="iso-collection-intro"><h1>架构图库</h1></div>
-<p className="iso-instruction">复制修改要求和工程链接，交给 Agent。</p>\n<div className="iso-filters"><label>分类 <select>{options}</select></label><span aria-live="polite">{len(rows)} 个项目</span></div>
-<div className="iso-print-grid">{"".join(rows)}</div>'''
- return f'''<div className="iso-collection-intro"><h1>Architecture gallery</h1></div>
-<p className="iso-instruction">Copy an edit and project link for your agent.</p>\n<div className="iso-filters"><label>Category <select>{options}</select></label><span aria-live="polite">{len(rows)} projects</span></div>
+<p className="iso-instruction">复制修改要求，交给 Agent。<a href="/zh/agent/skill">安装 Skill（可选）↗</a></p>\n{filters}
 <div className="iso-print-grid">{"".join(rows)}</div>
+<a className="iso-mobile-setup" href="{'/zh' if zh else ''}/agent/skill">{'安装 Skill（可选）' if zh else 'Optional skill setup'} ↗</a>'''
+ return f'''<div className="iso-collection-intro"><h1>Architecture gallery</h1></div>
+<p className="iso-instruction">Copy an edit for your agent. <a href="/agent/skill">Optional skill setup ↗</a></p>\n{filters}
+<div className="iso-print-grid">{"".join(rows)}</div>
+<a className="iso-mobile-setup" href="{'/zh' if zh else ''}/agent/skill">{'安装 Skill（可选）' if zh else 'Optional skill setup'} ↗</a>
 <div className="iso-collection-intro" id="walkthroughs"><h2>Guided examples</h2><a href="/guides/start-from-gallery">Use a template ↗</a></div>
 <div className="iso-gallery-guides" role="group" aria-label="Guided edits"><a href="/guides/agent-isometric-cloud-architecture">Trace an AWS write ↗</a><a href="/guides/claude-code-architecture-diagram#continue-from-a-saved-cloud-diagram">Move a query to a replica ↗</a><a href="/articles/edit-architecture-diagrams-with-ai">Insert a queue ↗</a></div>'''
 

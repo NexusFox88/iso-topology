@@ -49,3 +49,29 @@ In [Studio](/guides/studio), right-click **Jobs** and choose **Duplicate**. Leav
 [中文](/zh/examples/azure-jobs) · [Install iso-topology](/getting-started/01-install) · [Gallery](/gallery)
 
 If one private service works and another times out, [check the DNS answer and TCP destination separately](/examples/azure-private-link-dns).
+
+## Try a change on a copy
+
+<a id="edit-azure-jobs"></a>
+
+**Azure · Functions** · [`azure-jobs.isotopo.json`](/assets/plates/azure-jobs.isotopo.json)
+
+Mark the queue as the handoff to the function.
+
+<a id="edit-azure-web"></a>
+
+**Azure · App Service** · [`azure-web.isotopo.json`](/assets/plates/azure-web.isotopo.json)
+
+Emphasize the asynchronous path after the web response.
+
+<a id="edit-azure-reads"></a>
+
+**Azure · Read paths** · [`azure-reads.isotopo.json`](/assets/plates/azure-reads.isotopo.json)
+
+Distinguish a Redis hit from an index lookup.
+
+<a id="edit-azure-front-door"></a>
+
+**Azure · Front Door** · [`azure-front-door.isotopo.json`](/assets/plates/azure-front-door.isotopo.json)
+
+Mark the DNS lookup separately from authentication.

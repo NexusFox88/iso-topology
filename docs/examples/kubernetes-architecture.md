@@ -97,3 +97,17 @@ Check labels and routes at the actual display size, then compare selectors and o
 To share the replica inventory and update both views through CI, use the [view-consistency example](../guides/keep-diagram-views-consistent.md).
 
 [Count the EKS pods left after losing one Availability Zone](/examples/eks-failure-domains)
+
+## Try a change on a copy
+
+<a id="edit-kubernetes-request"></a>
+
+**Kubernetes · Service** · [`kubernetes-request.isotopo.json`](/assets/plates/kubernetes-request.isotopo.json)
+
+Mark Pod B unavailable and show the remaining request path.
+
+<a id="edit-kubernetes-ownership"></a>
+
+**Kubernetes · Ownership** · [`kubernetes-ownership.isotopo.json`](/assets/plates/kubernetes-ownership.isotopo.json)
+
+Highlight the ReplicaSet that owns both Pods.

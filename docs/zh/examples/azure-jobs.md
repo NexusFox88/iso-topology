@@ -47,3 +47,29 @@ isotopo review production/project.isotopo.json staging/project.isotopo.json --js
 让 Agent 复查时，要求它列出所有从新组指向生产服务的连接。预期为空。[继续练习仅复制数据库同步关系](/zh/guides/cloud-services)。
 
 [English](/examples/azure-jobs) · [安装 iso-topology](/zh/getting-started/01-install) · [图库](/zh/gallery)
+
+## 在工程副本中试一试
+
+<a id="edit-azure-jobs"></a>
+
+**Azure · Functions** · [`azure-jobs.isotopo.json`](/assets/plates/azure-jobs.isotopo.json)
+
+标明队列把任务交给函数的位置。
+
+<a id="edit-azure-web"></a>
+
+**Azure · App Service** · [`azure-web.isotopo.json`](/assets/plates/azure-web.isotopo.json)
+
+标出网页返回响应后异步执行的路径。
+
+<a id="edit-azure-reads"></a>
+
+**Azure · Read paths** · [`azure-reads.isotopo.json`](/assets/plates/azure-reads.isotopo.json)
+
+区分 Redis 命中与搜索索引查询。
+
+<a id="edit-azure-front-door"></a>
+
+**Azure · Front Door** · [`azure-front-door.isotopo.json`](/assets/plates/azure-front-door.isotopo.json)
+
+分别标出 DNS 查询和身份验证。

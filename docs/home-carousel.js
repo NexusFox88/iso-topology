@@ -21,6 +21,7 @@
     return a;
   }
   function addGalleryLinks(gallery) {
+    initFilters(gallery);
     const zh = gallery.lang === 'zh';
     for (const actions of gallery.querySelectorAll('.iso-print-actions:not([data-editor-checked])')) {
       const file = actions.querySelector('a[download]');
@@ -42,19 +43,53 @@
     const link = event.target.closest?.('a[download][href$=".isotopo.json"]');
     if (link?.origin === location.origin) event.stopPropagation();
   }, true);
-  document.addEventListener('change', event => {
-    const select = event.target.closest?.('.iso-filters select');
-    if (!select) return;
-    const gallery = select.closest('.iso-gallery');
-    const filter = select.value;
-    let count = 0;
-    gallery.querySelectorAll('.iso-print').forEach(item => {
-      item.hidden = filter !== 'All' && item.dataset.category !== filter;
-      if (!item.hidden) count++;
+  function initFilters(gallery) {
+    const row = gallery.querySelector('.iso-filters');
+    if (!row || row.dataset.ready) return;
+    const search = row.querySelector('input');
+    const [category, task] = row.querySelectorAll('select');
+    const reset = row.querySelector('button');
+    if (!search || !task || !reset) return;
+    row.dataset.ready = 'true';
+    const key = 'iso-gallery:' + gallery.lang;
+    const items = Array.from(gallery.querySelectorAll('.iso-print'), item => ({
+      item, text: [item.dataset.name, item.dataset.category, item.textContent].join(' ').toLowerCase()
+    }));
+    function filter() {
+      const terms = search.value.toLowerCase().trim().split(/\s+/);
+      let count = 0;
+      for (const {item, text} of items) {
+        item.hidden = (category.value !== 'All' && item.dataset.category !== category.value) ||
+          (task.value !== 'All' && item.dataset.task !== task.value) ||
+          !terms.every(term => text.includes(term));
+        if (!item.hidden) count++;
+      }
+      row.querySelector('[aria-live]').textContent = gallery.lang === 'zh'
+        ? count + ' 个项目' : count + (count === 1 ? ' project' : ' projects');
+      reset.disabled = !search.value && category.value === 'All' && task.value === 'All';
+      try {
+        sessionStorage.setItem(key, JSON.stringify([search.value, category.value, task.value]));
+      } catch { /* Browsing without storage still supports filtering. */ }
+    }
+    try {
+      const saved = JSON.parse(sessionStorage.getItem(key));
+      if (Array.isArray(saved)) {
+        search.value = saved[0] || '';
+        for (const [i, select] of [category, task].entries()) {
+          if ([...select.options].some(o => o.value === saved[i+1])) select.value = saved[i+1];
+        }
+      }
+    } catch { /* Use defaults. */ }
+    search.addEventListener('input', filter);
+    row.addEventListener('change', filter);
+    reset.addEventListener('click', () => {
+      search.value = '';
+      category.value = task.value = 'All';
+      filter();
+      search.focus();
     });
-    gallery.querySelector('.iso-filters [aria-live]').textContent = gallery.lang === 'zh'
-      ? count + ' 个项目' : count + (count === 1 ? ' project' : ' projects');
-  });
+    filter();
+  }
   function mount(home) {
     const hero = home.querySelector('.iso-system-hero');
     if (!hero || mounted.has(home)) return;

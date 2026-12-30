@@ -73,3 +73,17 @@ isotopo serve azure-private-runtime.json
 Studio saves edits to the served source. For a project with saved layout state, use **Export → Project file** to continue editing later. Review the exported SVG as well as the source before sharing the proposal.
 
 Once the design is agreed, create the infrastructure and attach actual test results to the review. Use [current and target states](./current-and-target-architecture.md) when implementation will happen in stages, and [multiple views](./keep-diagram-views-consistent.md) when runtime and deployment drawings share components.
+
+## Try a change on a copy
+
+<a id="edit-azure-private-deployment"></a>
+
+**Azure · Deployment** · [`azure-private-deployment.isotopo.json`](/assets/plates/azure-private-deployment.isotopo.json)
+
+Trace the build runner to the private deployment endpoint.
+
+<a id="edit-azure-private-runtime"></a>
+
+**Azure · Private access** · [`azure-private-runtime.isotopo.json`](/assets/plates/azure-private-runtime.isotopo.json)
+
+Separate inbound requests from outbound integration.

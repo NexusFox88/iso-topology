@@ -78,7 +78,15 @@ class TestJourneys(unittest.TestCase):
                     base = "/assets/plates/" + plate["id"]
                     guide = prefix + plate["guide"]
                     self.assertIn('href="' + guide + '"', card)
-                    self.assertTrue(page(guide))
+                    path, _, anchor = guide.partition("#")
+                    target = page(path)
+                    self.assertTrue(target)
+                    if anchor:
+                        section = target.split('id="' + anchor + '"')[1].split('<a id=')[0]
+                        self.assertIn(base + '.isotopo.json', section)
+                    self.assertIn('data-task="' + plate["task"] + '"', card)
+                    if plate in plates[:6]:
+                        self.assertIn(html.escape(plate["check"][lang]), card)
                     self.assertIn('href="' + base + '.isotopo.json" download=', card)
                     self.assertIn('href="' + base + '.svg"', card)
                     self.assertIn(html.escape(plate["change"][lang]), card)

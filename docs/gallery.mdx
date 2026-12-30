@@ -13,27 +13,27 @@ mode: "custom"
 
 </div>
 
-<p className="iso-instruction">Copy an edit and project link for your agent.</p>
+<p className="iso-instruction">Copy an edit for your agent. <a href="/agent/skill">Optional skill setup ↗</a></p>
 
 <div className="iso-filters">
 
-<label>Category <select><option value="All">All</option><option value="AWS">AWS</option><option value="Azure">Azure</option><option value="Google Cloud">Google Cloud</option><option value="Data">Data</option><option value="AI">AI</option><option value="Infrastructure">Infrastructure</option></select></label><span aria-live="polite">35 projects</span>
+<input type="search" aria-label="Find a project" placeholder="Find a project" /><label aria-label="Category"><select><option value="All">All categories</option><option value="AWS">AWS</option><option value="Azure">Azure</option><option value="Google Cloud">Google Cloud</option><option value="Data">Data</option><option value="AI">AI</option><option value="Infrastructure">Infrastructure</option></select></label><label aria-label="Task"><select><option value="All">All tasks</option><option value="trace">Trace a path</option><option value="change">Change a connection</option><option value="failure">Check a failure</option><option value="handoff">Explain a design</option></select></label><button type="button">Reset</button><span aria-live="polite">35 projects</span>
 
 </div>
 
 <div className="iso-print-grid">
 
-<div className="iso-print" data-category="Data">
+<div className="iso-print" data-category="Data" data-task="trace" data-name="ClickHouse clickhouse">
 
 <a className="iso-case-art" href="/assets/plates/clickhouse.svg" style={{ background: "#131313" }}><img src="/assets/plates/clickhouse.png" alt="Databases &amp; streams → ClickHouse ← clients &amp; BI" loading="eager" /></a>
 
 <div className="iso-print-caption">
 
-<h3><a href="/articles/clickhouse-two-views">ClickHouse ↗</a></h3>
+<h3><a href="/articles/clickhouse-two-views">Trace a query in ClickHouse ↗</a></h3>
 
 </div>
 
-<p className="iso-change">Highlight the path from ingestion to BI.</p>
+<p className="iso-change">Highlight the path from ingestion to BI.</p><p className="iso-check">Follow a write into ClickHouse and a query back from BI.</p>
 
 <div className="iso-print-actions">
 
@@ -43,57 +43,57 @@ mode: "custom"
 
 </div>
 
-<div className="iso-print" data-category="Azure">
+<div className="iso-print" data-category="Azure" data-task="change" data-name="Azure · Functions azure-jobs">
 
 <a className="iso-case-art" href="/assets/plates/azure-jobs.svg" style={{ background: "#081528" }}><img src="/assets/plates/azure-jobs.png" alt="The queue feeds a function. Telemetry runs on a separate path." loading="eager" /></a>
 
 <div className="iso-print-caption">
 
-<h3><a href="/examples/azure-jobs">Azure · Functions ↗</a></h3>
+<h3><a href="/examples/azure-jobs#edit-azure-jobs">Find the Azure Functions trigger ↗</a></h3>
 
 </div>
 
-<p className="iso-change">Mark the queue as the handoff to the function.</p>
+<p className="iso-change">Mark the queue as the handoff to the function.</p><p className="iso-check">The queue triggers the function. Telemetry stays on a separate path.</p>
 
 <div className="iso-print-actions">
 
-<a href="/assets/plates/azure-jobs.isotopo.json" download="azure-jobs.isotopo.json">Project ↓</a><button type="button" data-iso-copy="" aria-label="Copy edit · Azure · Functions" aria-live="polite">Copy edit</button><a href="/examples/azure-jobs">Guide →</a>
+<a href="/assets/plates/azure-jobs.isotopo.json" download="azure-jobs.isotopo.json">Project ↓</a><button type="button" data-iso-copy="" aria-label="Copy edit · Azure · Functions" aria-live="polite">Copy edit</button><a href="/examples/azure-jobs#edit-azure-jobs">Guide →</a>
 
 </div>
 
 </div>
 
-<div className="iso-print" data-category="Data">
+<div className="iso-print" data-category="Data" data-task="trace" data-name="DuckDB duckdb">
 
 <a className="iso-case-art" href="/assets/plates/duckdb.svg" style={{ background: "#fafafa" }}><img src="/assets/plates/duckdb.png" alt="From source files to queries, notebooks and BI." loading="eager" /></a>
 
 <div className="iso-print-caption">
 
-<h3><a href="/examples/duckdb-workbench">DuckDB ↗</a></h3>
+<h3><a href="/examples/duckdb-workbench#edit-duckdb">Follow S3 reads into DuckDB ↗</a></h3>
 
 </div>
 
-<p className="iso-change">Highlight S3 as the source for this analysis.</p>
+<p className="iso-change">Highlight S3 as the source for this analysis.</p><p className="iso-check">Keep local files visible alongside the S3 input.</p>
 
 <div className="iso-print-actions">
 
-<a href="/assets/plates/duckdb.isotopo.json" download="duckdb.isotopo.json">Project ↓</a><button type="button" data-iso-copy="" aria-label="Copy edit · DuckDB" aria-live="polite">Copy edit</button><a href="/examples/duckdb-workbench">Guide →</a>
+<a href="/assets/plates/duckdb.isotopo.json" download="duckdb.isotopo.json">Project ↓</a><button type="button" data-iso-copy="" aria-label="Copy edit · DuckDB" aria-live="polite">Copy edit</button><a href="/examples/duckdb-workbench#edit-duckdb">Guide →</a>
 
 </div>
 
 </div>
 
-<div className="iso-print" data-category="AWS">
+<div className="iso-print" data-category="AWS" data-task="failure" data-name="AWS · Dual AZ aws-dual-az">
 
 <a className="iso-case-art" href="/assets/plates/aws-dual-az.svg" style={{ background: "#f8f8f7" }}><img src="/assets/plates/aws-dual-az.png" alt="Two availability zones, one primary database and a standby." loading="lazy" /></a>
 
 <div className="iso-print-caption">
 
-<h3><a href="/guides/agent-isometric-cloud-architecture">AWS · Dual AZ ↗</a></h3>
+<h3><a href="/guides/agent-isometric-cloud-architecture">Check an AWS cross-zone write ↗</a></h3>
 
 </div>
 
-<p className="iso-change">Trace an order write from zone B to the primary.</p>
+<p className="iso-change">Trace an order write from zone B to the primary.</p><p className="iso-check">The write from zone B must end at the primary, never the standby.</p>
 
 <div className="iso-print-actions">
 
@@ -103,47 +103,47 @@ mode: "custom"
 
 </div>
 
-<div className="iso-print" data-category="Data">
+<div className="iso-print" data-category="Data" data-task="handoff" data-name="Databricks databricks">
 
 <a className="iso-case-art" href="/assets/plates/databricks.svg" style={{ background: "#0b2026" }}><img src="/assets/plates/databricks.png" alt="Delta tables · Unity Catalog · MLflow · serving" loading="lazy" /></a>
 
 <div className="iso-print-caption">
 
-<h3><a href="/guides/styling">Databricks ↗</a></h3>
+<h3><a href="/guides/styling#edit-databricks">Find the Databricks catalog ↗</a></h3>
 
 </div>
 
-<p className="iso-change">Give Unity Catalog a stronger outline than the compute nodes.</p>
+<p className="iso-change">Give Unity Catalog a stronger outline than the compute nodes.</p><p className="iso-check">Unity Catalog should be easy to find alongside compute.</p>
 
 <div className="iso-print-actions">
 
-<a href="/assets/plates/databricks.isotopo.json" download="databricks.isotopo.json">Project ↓</a><button type="button" data-iso-copy="" aria-label="Copy edit · Databricks" aria-live="polite">Copy edit</button><a href="/guides/styling">Guide →</a>
+<a href="/assets/plates/databricks.isotopo.json" download="databricks.isotopo.json">Project ↓</a><button type="button" data-iso-copy="" aria-label="Copy edit · Databricks" aria-live="polite">Copy edit</button><a href="/guides/styling#edit-databricks">Guide →</a>
 
 </div>
 
 </div>
 
-<div className="iso-print" data-category="Data">
+<div className="iso-print" data-category="Data" data-task="handoff" data-name="Snowflake snowflake">
 
 <a className="iso-case-art" href="/assets/plates/snowflake.svg" style={{ background: "#f2faff" }}><img src="/assets/plates/snowflake.png" alt="Approved views fan out to BI and a read-only agent." loading="lazy" /></a>
 
 <div className="iso-print-caption">
 
-<h3><a href="/guides/styling">Snowflake ↗</a></h3>
+<h3><a href="/guides/styling#edit-snowflake">Check access to Snowflake views ↗</a></h3>
 
 </div>
 
-<p className="iso-change">Make the approved views stand out from the reporting clients.</p>
+<p className="iso-change">Make the approved views stand out from the reporting clients.</p><p className="iso-check">Trace both clients back to the approved views.</p>
 
 <div className="iso-print-actions">
 
-<a href="/assets/plates/snowflake.isotopo.json" download="snowflake.isotopo.json">Project ↓</a><button type="button" data-iso-copy="" aria-label="Copy edit · Snowflake" aria-live="polite">Copy edit</button><a href="/guides/styling">Guide →</a>
+<a href="/assets/plates/snowflake.isotopo.json" download="snowflake.isotopo.json">Project ↓</a><button type="button" data-iso-copy="" aria-label="Copy edit · Snowflake" aria-live="polite">Copy edit</button><a href="/guides/styling#edit-snowflake">Guide →</a>
 
 </div>
 
 </div>
 
-<div className="iso-print" data-category="AI">
+<div className="iso-print" data-category="AI" data-task="trace" data-name="LangChain · Agent application langchain">
 
 <a className="iso-case-art" href="/assets/plates/langchain.svg" style={{ background: "#040a14" }}><img src="/assets/plates/langchain.png" alt="Client, tools, models and retrieval around a stateful LangGraph run." loading="lazy" /></a>
 
@@ -163,13 +163,13 @@ mode: "custom"
 
 </div>
 
-<div className="iso-print" data-category="Google Cloud">
+<div className="iso-print" data-category="Google Cloud" data-task="trace" data-name="Google Cloud · Telemetry gcp-sensors">
 
 <a className="iso-case-art" href="/assets/plates/gcp-sensors.svg" style={{ background: "#ffffff" }}><img src="/assets/plates/gcp-sensors.png" alt="Sensor and meter events split into raw and analytical data." loading="lazy" /></a>
 
 <div className="iso-print-caption">
 
-<h3><a href="/examples/gcp-sensors">Google Cloud · Telemetry ↗</a></h3>
+<h3><a href="/examples/gcp-sensors#edit-gcp-sensors">Google Cloud · Telemetry ↗</a></h3>
 
 </div>
 
@@ -177,19 +177,19 @@ mode: "custom"
 
 <div className="iso-print-actions">
 
-<a href="/assets/plates/gcp-sensors.isotopo.json" download="gcp-sensors.isotopo.json">Project ↓</a><button type="button" data-iso-copy="" aria-label="Copy edit · Google Cloud · Telemetry" aria-live="polite">Copy edit</button><a href="/examples/gcp-sensors">Guide →</a>
+<a href="/assets/plates/gcp-sensors.isotopo.json" download="gcp-sensors.isotopo.json">Project ↓</a><button type="button" data-iso-copy="" aria-label="Copy edit · Google Cloud · Telemetry" aria-live="polite">Copy edit</button><a href="/examples/gcp-sensors#edit-gcp-sensors">Guide →</a>
 
 </div>
 
 </div>
 
-<div className="iso-print" data-category="Infrastructure">
+<div className="iso-print" data-category="Infrastructure" data-task="failure" data-name="Kubernetes · Service kubernetes-request">
 
 <a className="iso-case-art" href="/assets/plates/kubernetes-request.svg" style={{ background: "#f7fbff" }}><img src="/assets/plates/kubernetes-request.png" alt="One Service, two possible destinations." loading="lazy" /></a>
 
 <div className="iso-print-caption">
 
-<h3><a href="/examples/kubernetes-architecture">Kubernetes · Service ↗</a></h3>
+<h3><a href="/examples/kubernetes-architecture#edit-kubernetes-request">Kubernetes · Service ↗</a></h3>
 
 </div>
 
@@ -197,13 +197,13 @@ mode: "custom"
 
 <div className="iso-print-actions">
 
-<a href="/assets/plates/kubernetes-request.isotopo.json" download="kubernetes-request.isotopo.json">Project ↓</a><button type="button" data-iso-copy="" aria-label="Copy edit · Kubernetes · Service" aria-live="polite">Copy edit</button><a href="/examples/kubernetes-architecture">Guide →</a>
+<a href="/assets/plates/kubernetes-request.isotopo.json" download="kubernetes-request.isotopo.json">Project ↓</a><button type="button" data-iso-copy="" aria-label="Copy edit · Kubernetes · Service" aria-live="polite">Copy edit</button><a href="/examples/kubernetes-architecture#edit-kubernetes-request">Guide →</a>
 
 </div>
 
 </div>
 
-<div className="iso-print" data-category="AI">
+<div className="iso-print" data-category="AI" data-task="handoff" data-name="Lakehouse agent lakehouse">
 
 <a className="iso-case-art" href="/assets/plates/lakehouse.svg" style={{ background: "#f6f5ef" }}><img src="/assets/plates/lakehouse.png" alt="Batch and streaming inputs feed a governed lakehouse and model endpoint." loading="lazy" /></a>
 
@@ -223,13 +223,13 @@ mode: "custom"
 
 </div>
 
-<div className="iso-print" data-category="Data">
+<div className="iso-print" data-category="Data" data-task="trace" data-name="DuckDB · Local files duckdb-local">
 
 <a className="iso-case-art" href="/assets/plates/duckdb-local.svg" style={{ background: "#f8f8f8" }}><img src="/assets/plates/duckdb-local.png" alt="Query Parquet and CSV in process." loading="lazy" /></a>
 
 <div className="iso-print-caption">
 
-<h3><a href="/examples/duckdb-workbench">DuckDB · Local files ↗</a></h3>
+<h3><a href="/examples/duckdb-workbench#edit-duckdb-local">DuckDB · Local files ↗</a></h3>
 
 </div>
 
@@ -237,19 +237,19 @@ mode: "custom"
 
 <div className="iso-print-actions">
 
-<a href="/assets/plates/duckdb-local.isotopo.json" download="duckdb-local.isotopo.json">Project ↓</a><button type="button" data-iso-copy="" aria-label="Copy edit · DuckDB · Local files" aria-live="polite">Copy edit</button><a href="/examples/duckdb-workbench">Guide →</a>
+<a href="/assets/plates/duckdb-local.isotopo.json" download="duckdb-local.isotopo.json">Project ↓</a><button type="button" data-iso-copy="" aria-label="Copy edit · DuckDB · Local files" aria-live="polite">Copy edit</button><a href="/examples/duckdb-workbench#edit-duckdb-local">Guide →</a>
 
 </div>
 
 </div>
 
-<div className="iso-print" data-category="AWS">
+<div className="iso-print" data-category="AWS" data-task="failure" data-name="AWS · Dead letters aws-events">
 
 <a className="iso-case-art" href="/assets/plates/aws-events.svg" style={{ background: "#f8f8f7" }}><img src="/assets/plates/aws-events.png" alt="Failed jobs land in the dead-letter queue." loading="lazy" /></a>
 
 <div className="iso-print-caption">
 
-<h3><a href="/guides/cloud-services">AWS · Dead letters ↗</a></h3>
+<h3><a href="/guides/cloud-services#edit-aws-events">AWS · Dead letters ↗</a></h3>
 
 </div>
 
@@ -257,19 +257,19 @@ mode: "custom"
 
 <div className="iso-print-actions">
 
-<a href="/assets/plates/aws-events.isotopo.json" download="aws-events.isotopo.json">Project ↓</a><button type="button" data-iso-copy="" aria-label="Copy edit · AWS · Dead letters" aria-live="polite">Copy edit</button><a href="/guides/cloud-services">Guide →</a>
+<a href="/assets/plates/aws-events.isotopo.json" download="aws-events.isotopo.json">Project ↓</a><button type="button" data-iso-copy="" aria-label="Copy edit · AWS · Dead letters" aria-live="polite">Copy edit</button><a href="/guides/cloud-services#edit-aws-events">Guide →</a>
 
 </div>
 
 </div>
 
-<div className="iso-print" data-category="AWS">
+<div className="iso-print" data-category="AWS" data-task="trace" data-name="AWS · Ingress aws-ingress">
 
 <a className="iso-case-art" href="/assets/plates/aws-ingress.svg" style={{ background: "#f8f8f7" }}><img src="/assets/plates/aws-ingress.png" alt="Two public entry points lead to one internal load balancer." loading="lazy" /></a>
 
 <div className="iso-print-caption">
 
-<h3><a href="/guides/cloud-services">AWS · Ingress ↗</a></h3>
+<h3><a href="/guides/cloud-services#edit-aws-ingress">AWS · Ingress ↗</a></h3>
 
 </div>
 
@@ -277,13 +277,13 @@ mode: "custom"
 
 <div className="iso-print-actions">
 
-<a href="/assets/plates/aws-ingress.isotopo.json" download="aws-ingress.isotopo.json">Project ↓</a><button type="button" data-iso-copy="" aria-label="Copy edit · AWS · Ingress" aria-live="polite">Copy edit</button><a href="/guides/cloud-services">Guide →</a>
+<a href="/assets/plates/aws-ingress.isotopo.json" download="aws-ingress.isotopo.json">Project ↓</a><button type="button" data-iso-copy="" aria-label="Copy edit · AWS · Ingress" aria-live="polite">Copy edit</button><a href="/guides/cloud-services#edit-aws-ingress">Guide →</a>
 
 </div>
 
 </div>
 
-<div className="iso-print" data-category="AWS">
+<div className="iso-print" data-category="AWS" data-task="trace" data-name="AWS · Confluence aws-confluence">
 
 <a className="iso-case-art" href="/assets/plates/aws-confluence.svg" style={{ background: "#f8f8f7" }}><img src="/assets/plates/aws-confluence.png" alt="A shared database behind two Confluence nodes." loading="lazy" /></a>
 
@@ -303,13 +303,13 @@ mode: "custom"
 
 </div>
 
-<div className="iso-print" data-category="AWS">
+<div className="iso-print" data-category="AWS" data-task="handoff" data-name="AWS · Central logging aws-accounts">
 
 <a className="iso-case-art" href="/assets/plates/aws-accounts.svg" style={{ background: "#f8f8f7" }}><img src="/assets/plates/aws-accounts.png" alt="A separate account archives logs from two workloads." loading="lazy" /></a>
 
 <div className="iso-print-caption">
 
-<h3><a href="/guides/cloud-services">AWS · Central logging ↗</a></h3>
+<h3><a href="/guides/cloud-services#edit-aws-accounts">AWS · Central logging ↗</a></h3>
 
 </div>
 
@@ -317,13 +317,13 @@ mode: "custom"
 
 <div className="iso-print-actions">
 
-<a href="/assets/plates/aws-accounts.isotopo.json" download="aws-accounts.isotopo.json">Project ↓</a><button type="button" data-iso-copy="" aria-label="Copy edit · AWS · Central logging" aria-live="polite">Copy edit</button><a href="/guides/cloud-services">Guide →</a>
+<a href="/assets/plates/aws-accounts.isotopo.json" download="aws-accounts.isotopo.json">Project ↓</a><button type="button" data-iso-copy="" aria-label="Copy edit · AWS · Central logging" aria-live="polite">Copy edit</button><a href="/guides/cloud-services#edit-aws-accounts">Guide →</a>
 
 </div>
 
 </div>
 
-<div className="iso-print" data-category="AWS">
+<div className="iso-print" data-category="AWS" data-task="failure" data-name="AWS · Checkout aws-failure-domains">
 
 <a className="iso-case-art" href="/assets/plates/aws-failure-domains.svg" style={{ background: "#f8f8f7" }}><img src="/assets/plates/aws-failure-domains.png" alt="Checkout and pricing stay in the same availability zone." loading="lazy" /></a>
 
@@ -343,13 +343,13 @@ mode: "custom"
 
 </div>
 
-<div className="iso-print" data-category="Azure">
+<div className="iso-print" data-category="Azure" data-task="trace" data-name="Azure · App Service azure-web">
 
 <a className="iso-case-art" href="/assets/plates/azure-web.svg" style={{ background: "#081528" }}><img src="/assets/plates/azure-web.png" alt="From Front Door to compute, storage and observability." loading="lazy" /></a>
 
 <div className="iso-print-caption">
 
-<h3><a href="/examples/azure-jobs">Azure · App Service ↗</a></h3>
+<h3><a href="/examples/azure-jobs#edit-azure-web">Azure · App Service ↗</a></h3>
 
 </div>
 
@@ -357,19 +357,19 @@ mode: "custom"
 
 <div className="iso-print-actions">
 
-<a href="/assets/plates/azure-web.isotopo.json" download="azure-web.isotopo.json">Project ↓</a><button type="button" data-iso-copy="" aria-label="Copy edit · Azure · App Service" aria-live="polite">Copy edit</button><a href="/examples/azure-jobs">Guide →</a>
+<a href="/assets/plates/azure-web.isotopo.json" download="azure-web.isotopo.json">Project ↓</a><button type="button" data-iso-copy="" aria-label="Copy edit · Azure · App Service" aria-live="polite">Copy edit</button><a href="/examples/azure-jobs#edit-azure-web">Guide →</a>
 
 </div>
 
 </div>
 
-<div className="iso-print" data-category="Azure">
+<div className="iso-print" data-category="Azure" data-task="failure" data-name="Azure · Warm standby azure-recovery">
 
 <a className="iso-case-art" href="/assets/plates/azure-recovery.svg" style={{ background: "#081528" }}><img src="/assets/plates/azure-recovery.png" alt="The recovery site follows a second route." loading="lazy" /></a>
 
 <div className="iso-print-caption">
 
-<h3><a href="/guides/cloud-services">Azure · Warm standby ↗</a></h3>
+<h3><a href="/guides/cloud-services#edit-azure-recovery">Azure · Warm standby ↗</a></h3>
 
 </div>
 
@@ -377,19 +377,19 @@ mode: "custom"
 
 <div className="iso-print-actions">
 
-<a href="/assets/plates/azure-recovery.isotopo.json" download="azure-recovery.isotopo.json">Project ↓</a><button type="button" data-iso-copy="" aria-label="Copy edit · Azure · Warm standby" aria-live="polite">Copy edit</button><a href="/guides/cloud-services">Guide →</a>
+<a href="/assets/plates/azure-recovery.isotopo.json" download="azure-recovery.isotopo.json">Project ↓</a><button type="button" data-iso-copy="" aria-label="Copy edit · Azure · Warm standby" aria-live="polite">Copy edit</button><a href="/guides/cloud-services#edit-azure-recovery">Guide →</a>
 
 </div>
 
 </div>
 
-<div className="iso-print" data-category="Azure">
+<div className="iso-print" data-category="Azure" data-task="trace" data-name="Azure · Deployment azure-private-deployment">
 
 <a className="iso-case-art" href="/assets/plates/azure-private-deployment.svg" style={{ background: "#081528" }}><img src="/assets/plates/azure-private-deployment.png" alt="The runner reaches the deployment endpoint privately." loading="lazy" /></a>
 
 <div className="iso-print-caption">
 
-<h3><a href="/guides/design-architecture-before-terraform">Azure · Deployment ↗</a></h3>
+<h3><a href="/guides/design-architecture-before-terraform#edit-azure-private-deployment">Azure · Deployment ↗</a></h3>
 
 </div>
 
@@ -397,19 +397,19 @@ mode: "custom"
 
 <div className="iso-print-actions">
 
-<a href="/assets/plates/azure-private-deployment.isotopo.json" download="azure-private-deployment.isotopo.json">Project ↓</a><button type="button" data-iso-copy="" aria-label="Copy edit · Azure · Deployment" aria-live="polite">Copy edit</button><a href="/guides/design-architecture-before-terraform">Guide →</a>
+<a href="/assets/plates/azure-private-deployment.isotopo.json" download="azure-private-deployment.isotopo.json">Project ↓</a><button type="button" data-iso-copy="" aria-label="Copy edit · Azure · Deployment" aria-live="polite">Copy edit</button><a href="/guides/design-architecture-before-terraform#edit-azure-private-deployment">Guide →</a>
 
 </div>
 
 </div>
 
-<div className="iso-print" data-category="Azure">
+<div className="iso-print" data-category="Azure" data-task="change" data-name="Azure · Private access azure-private-runtime">
 
 <a className="iso-case-art" href="/assets/plates/azure-private-runtime.svg" style={{ background: "#081528" }}><img src="/assets/plates/azure-private-runtime.png" alt="Inbound access and outbound integration use separate paths." loading="lazy" /></a>
 
 <div className="iso-print-caption">
 
-<h3><a href="/guides/design-architecture-before-terraform">Azure · Private access ↗</a></h3>
+<h3><a href="/guides/design-architecture-before-terraform#edit-azure-private-runtime">Azure · Private access ↗</a></h3>
 
 </div>
 
@@ -417,19 +417,19 @@ mode: "custom"
 
 <div className="iso-print-actions">
 
-<a href="/assets/plates/azure-private-runtime.isotopo.json" download="azure-private-runtime.isotopo.json">Project ↓</a><button type="button" data-iso-copy="" aria-label="Copy edit · Azure · Private access" aria-live="polite">Copy edit</button><a href="/guides/design-architecture-before-terraform">Guide →</a>
+<a href="/assets/plates/azure-private-runtime.isotopo.json" download="azure-private-runtime.isotopo.json">Project ↓</a><button type="button" data-iso-copy="" aria-label="Copy edit · Azure · Private access" aria-live="polite">Copy edit</button><a href="/guides/design-architecture-before-terraform#edit-azure-private-runtime">Guide →</a>
 
 </div>
 
 </div>
 
-<div className="iso-print" data-category="Azure">
+<div className="iso-print" data-category="Azure" data-task="change" data-name="Azure · Read paths azure-reads">
 
 <a className="iso-case-art" href="/assets/plates/azure-reads.svg" style={{ background: "#081528" }}><img src="/assets/plates/azure-reads.png" alt="Read through the cache or query the search index." loading="lazy" /></a>
 
 <div className="iso-print-caption">
 
-<h3><a href="/examples/azure-jobs">Azure · Read paths ↗</a></h3>
+<h3><a href="/examples/azure-jobs#edit-azure-reads">Azure · Read paths ↗</a></h3>
 
 </div>
 
@@ -437,19 +437,19 @@ mode: "custom"
 
 <div className="iso-print-actions">
 
-<a href="/assets/plates/azure-reads.isotopo.json" download="azure-reads.isotopo.json">Project ↓</a><button type="button" data-iso-copy="" aria-label="Copy edit · Azure · Read paths" aria-live="polite">Copy edit</button><a href="/examples/azure-jobs">Guide →</a>
+<a href="/assets/plates/azure-reads.isotopo.json" download="azure-reads.isotopo.json">Project ↓</a><button type="button" data-iso-copy="" aria-label="Copy edit · Azure · Read paths" aria-live="polite">Copy edit</button><a href="/examples/azure-jobs#edit-azure-reads">Guide →</a>
 
 </div>
 
 </div>
 
-<div className="iso-print" data-category="Azure">
+<div className="iso-print" data-category="Azure" data-task="trace" data-name="Azure · Front Door azure-front-door">
 
 <a className="iso-case-art" href="/assets/plates/azure-front-door.svg" style={{ background: "#081528" }}><img src="/assets/plates/azure-front-door.png" alt="Identity, DNS and origin lookups around a browser request." loading="lazy" /></a>
 
 <div className="iso-print-caption">
 
-<h3><a href="/examples/azure-jobs">Azure · Front Door ↗</a></h3>
+<h3><a href="/examples/azure-jobs#edit-azure-front-door">Azure · Front Door ↗</a></h3>
 
 </div>
 
@@ -457,13 +457,13 @@ mode: "custom"
 
 <div className="iso-print-actions">
 
-<a href="/assets/plates/azure-front-door.isotopo.json" download="azure-front-door.isotopo.json">Project ↓</a><button type="button" data-iso-copy="" aria-label="Copy edit · Azure · Front Door" aria-live="polite">Copy edit</button><a href="/examples/azure-jobs">Guide →</a>
+<a href="/assets/plates/azure-front-door.isotopo.json" download="azure-front-door.isotopo.json">Project ↓</a><button type="button" data-iso-copy="" aria-label="Copy edit · Azure · Front Door" aria-live="polite">Copy edit</button><a href="/examples/azure-jobs#edit-azure-front-door">Guide →</a>
 
 </div>
 
 </div>
 
-<div className="iso-print" data-category="Azure">
+<div className="iso-print" data-category="Azure" data-task="trace" data-name="Azure · Hub and spoke azure-hub">
 
 <a className="iso-case-art" href="/assets/plates/azure-hub.svg" style={{ background: "#081528" }}><img src="/assets/plates/azure-hub.png" alt="Trace traffic through a virtual hub to the spokes." loading="lazy" /></a>
 
@@ -483,7 +483,7 @@ mode: "custom"
 
 </div>
 
-<div className="iso-print" data-category="Azure">
+<div className="iso-print" data-category="Azure" data-task="trace" data-name="Azure · Hybrid DNS hybrid-tunnel">
 
 <a className="iso-case-art" href="/assets/plates/hybrid-tunnel.svg" style={{ background: "#081528" }}><img src="/assets/plates/hybrid-tunnel.png" alt="Compare private DNS resolution with the VPN path." loading="lazy" /></a>
 
@@ -503,13 +503,13 @@ mode: "custom"
 
 </div>
 
-<div className="iso-print" data-category="Google Cloud">
+<div className="iso-print" data-category="Google Cloud" data-task="handoff" data-name="Google Cloud · Streaming gcp-pipeline">
 
 <a className="iso-case-art" href="/assets/plates/gcp-pipeline.svg" style={{ background: "#ffffff" }}><img src="/assets/plates/gcp-pipeline.png" alt="Archive raw events and query processed data in BigQuery." loading="lazy" /></a>
 
 <div className="iso-print-caption">
 
-<h3><a href="/examples/gcp-sensors">Google Cloud · Streaming ↗</a></h3>
+<h3><a href="/examples/gcp-sensors#edit-gcp-pipeline">Google Cloud · Streaming ↗</a></h3>
 
 </div>
 
@@ -517,19 +517,19 @@ mode: "custom"
 
 <div className="iso-print-actions">
 
-<a href="/assets/plates/gcp-pipeline.isotopo.json" download="gcp-pipeline.isotopo.json">Project ↓</a><button type="button" data-iso-copy="" aria-label="Copy edit · Google Cloud · Streaming" aria-live="polite">Copy edit</button><a href="/examples/gcp-sensors">Guide →</a>
+<a href="/assets/plates/gcp-pipeline.isotopo.json" download="gcp-pipeline.isotopo.json">Project ↓</a><button type="button" data-iso-copy="" aria-label="Copy edit · Google Cloud · Streaming" aria-live="polite">Copy edit</button><a href="/examples/gcp-sensors#edit-gcp-pipeline">Guide →</a>
 
 </div>
 
 </div>
 
-<div className="iso-print" data-category="Google Cloud">
+<div className="iso-print" data-category="Google Cloud" data-task="change" data-name="Google Cloud · GKE gcp-container">
 
 <a className="iso-case-art" href="/assets/plates/gcp-container.svg" style={{ background: "#ffffff" }}><img src="/assets/plates/gcp-container.png" alt="GKE reads from Cloud SQL and Cloud Storage." loading="lazy" /></a>
 
 <div className="iso-print-caption">
 
-<h3><a href="/guides/cloud-services">Google Cloud · GKE ↗</a></h3>
+<h3><a href="/guides/cloud-services#edit-gcp-container">Google Cloud · GKE ↗</a></h3>
 
 </div>
 
@@ -537,19 +537,19 @@ mode: "custom"
 
 <div className="iso-print-actions">
 
-<a href="/assets/plates/gcp-container.isotopo.json" download="gcp-container.isotopo.json">Project ↓</a><button type="button" data-iso-copy="" aria-label="Copy edit · Google Cloud · GKE" aria-live="polite">Copy edit</button><a href="/guides/cloud-services">Guide →</a>
+<a href="/assets/plates/gcp-container.isotopo.json" download="gcp-container.isotopo.json">Project ↓</a><button type="button" data-iso-copy="" aria-label="Copy edit · Google Cloud · GKE" aria-live="polite">Copy edit</button><a href="/guides/cloud-services#edit-gcp-container">Guide →</a>
 
 </div>
 
 </div>
 
-<div className="iso-print" data-category="Google Cloud">
+<div className="iso-print" data-category="Google Cloud" data-task="failure" data-name="Google Cloud · Regional APIs gcp-regions">
 
 <a className="iso-case-art" href="/assets/plates/gcp-regions.svg" style={{ background: "#ffffff" }}><img src="/assets/plates/gcp-regions.png" alt="A global endpoint routes to regional applications." loading="lazy" /></a>
 
 <div className="iso-print-caption">
 
-<h3><a href="/guides/cloud-services">Google Cloud · Regional APIs ↗</a></h3>
+<h3><a href="/guides/cloud-services#edit-gcp-regions">Google Cloud · Regional APIs ↗</a></h3>
 
 </div>
 
@@ -557,13 +557,13 @@ mode: "custom"
 
 <div className="iso-print-actions">
 
-<a href="/assets/plates/gcp-regions.isotopo.json" download="gcp-regions.isotopo.json">Project ↓</a><button type="button" data-iso-copy="" aria-label="Copy edit · Google Cloud · Regional APIs" aria-live="polite">Copy edit</button><a href="/guides/cloud-services">Guide →</a>
+<a href="/assets/plates/gcp-regions.isotopo.json" download="gcp-regions.isotopo.json">Project ↓</a><button type="button" data-iso-copy="" aria-label="Copy edit · Google Cloud · Regional APIs" aria-live="polite">Copy edit</button><a href="/guides/cloud-services#edit-gcp-regions">Guide →</a>
 
 </div>
 
 </div>
 
-<div className="iso-print" data-category="Data">
+<div className="iso-print" data-category="Data" data-task="change" data-name="Data Pipeline data-pipeline">
 
 <a className="iso-case-art" href="/assets/plates/data-pipeline.svg" style={{ background: "#192420" }}><img src="/assets/plates/data-pipeline.png" alt="Only orders that pass validation feed reports and risk features." loading="lazy" /></a>
 
@@ -583,7 +583,7 @@ mode: "custom"
 
 </div>
 
-<div className="iso-print" data-category="Data">
+<div className="iso-print" data-category="Data" data-task="trace" data-name="Star Schema star-schema">
 
 <a className="iso-case-art" href="/assets/plates/star-schema.svg" style={{ background: "#fff9ea" }}><img src="/assets/plates/star-schema.png" alt="Sales measures and four dimensions." loading="lazy" /></a>
 
@@ -603,7 +603,7 @@ mode: "custom"
 
 </div>
 
-<div className="iso-print" data-category="Data">
+<div className="iso-print" data-category="Data" data-task="trace" data-name="Snowflake Schema snowflake-schema">
 
 <a className="iso-case-art" href="/assets/plates/snowflake-schema.svg" style={{ background: "#fff9ea" }}><img src="/assets/plates/snowflake-schema.png" alt="Product categories and store geography move into related tables." loading="lazy" /></a>
 
@@ -623,13 +623,13 @@ mode: "custom"
 
 </div>
 
-<div className="iso-print" data-category="Infrastructure">
+<div className="iso-print" data-category="Infrastructure" data-task="handoff" data-name="Kubernetes · Ownership kubernetes-ownership">
 
 <a className="iso-case-art" href="/assets/plates/kubernetes-ownership.svg" style={{ background: "#f7fbff" }}><img src="/assets/plates/kubernetes-ownership.png" alt="The controller owns both Pods." loading="lazy" /></a>
 
 <div className="iso-print-caption">
 
-<h3><a href="/examples/kubernetes-architecture">Kubernetes · Ownership ↗</a></h3>
+<h3><a href="/examples/kubernetes-architecture#edit-kubernetes-ownership">Kubernetes · Ownership ↗</a></h3>
 
 </div>
 
@@ -637,13 +637,13 @@ mode: "custom"
 
 <div className="iso-print-actions">
 
-<a href="/assets/plates/kubernetes-ownership.isotopo.json" download="kubernetes-ownership.isotopo.json">Project ↓</a><button type="button" data-iso-copy="" aria-label="Copy edit · Kubernetes · Ownership" aria-live="polite">Copy edit</button><a href="/examples/kubernetes-architecture">Guide →</a>
+<a href="/assets/plates/kubernetes-ownership.isotopo.json" download="kubernetes-ownership.isotopo.json">Project ↓</a><button type="button" data-iso-copy="" aria-label="Copy edit · Kubernetes · Ownership" aria-live="polite">Copy edit</button><a href="/examples/kubernetes-architecture#edit-kubernetes-ownership">Guide →</a>
 
 </div>
 
 </div>
 
-<div className="iso-print" data-category="AI">
+<div className="iso-print" data-category="AI" data-task="trace" data-name="Retrieval augmented generation rag">
 
 <a className="iso-case-art" href="/assets/plates/rag.svg" style={{ background: "#0b1325" }}><img src="/assets/plates/rag.png" alt="A shared index joins document preparation and retrieval." loading="lazy" /></a>
 
@@ -663,7 +663,7 @@ mode: "custom"
 
 </div>
 
-<div className="iso-print" data-category="Infrastructure">
+<div className="iso-print" data-category="Infrastructure" data-task="trace" data-name="Background jobs report-generation">
 
 <a className="iso-case-art" href="/assets/plates/report-generation.svg" style={{ background: "#fff5dc" }}><img src="/assets/plates/report-generation.png" alt="Write the PDF before marking the job ready." loading="lazy" /></a>
 
@@ -683,7 +683,7 @@ mode: "custom"
 
 </div>
 
-<div className="iso-print" data-category="Infrastructure">
+<div className="iso-print" data-category="Infrastructure" data-task="trace" data-name="Home lab home-lab">
 
 <a className="iso-case-art" href="/assets/plates/home-lab.svg" style={{ background: "#fcf6e8" }}><img src="/assets/plates/home-lab.png" alt="A camera and a sensor share one VLAN." loading="lazy" /></a>
 
@@ -703,7 +703,7 @@ mode: "custom"
 
 </div>
 
-<div className="iso-print" data-category="Infrastructure">
+<div className="iso-print" data-category="Infrastructure" data-task="failure" data-name="Cache lookup service-with-cache">
 
 <a className="iso-case-art" href="/assets/plates/service-with-cache.svg" style={{ background: "#171929" }}><img src="/assets/plates/service-with-cache.png" alt="An API reads from the cache or the database." loading="lazy" /></a>
 
@@ -724,6 +724,8 @@ mode: "custom"
 </div>
 
 </div>
+
+<a className="iso-mobile-setup" href="/agent/skill">Optional skill setup ↗</a>
 
 <div className="iso-collection-intro" id="walkthroughs">
 

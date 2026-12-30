@@ -34,6 +34,17 @@ isotopo studio out/payment/diagram.isotopo.json
 
 换成自己的目录和带版本的服务 ID。[适配器](https://github.com/NexusFox88/iso-topology-diagrams-example/tree/main/network-events/EVENTCATALOG.md)按声明的关系出图。Studio 修改导出的副本，原目录保持不变。
 
+## 在自己的工具里切换视图
+
+在上面的 `network-events` 目录中，使用 Node.js 24 和 `isotopo` 0.31.0。下面的命令用随仓库提供的付款工程生成两个视图。要接入自己的目录，把输入换成 `out/payment/diagram.isotopo.json`。
+
+```sh
+node ../graph-view/render.mjs focused/payment/diagram.isotopo.json ../graph-view/bundle.json
+python3 -m http.server 8080 --bind 127.0.0.1 --directory ../graph-view
+```
+
+打开 [本地示例](http://127.0.0.1:8080/)，选中付款前的事件，切换到 2.5D。两张图用同一 ID 保持选中状态。将[组件](https://github.com/NexusFox88/iso-topology-diagrams-example/tree/main/graph-view)放到服务详情页，监听 `node-change` 来同步侧栏。生成文件包含完整工程，请按源数据的访问权限分发。
+
 ## Quarkus
 
 哪个接口依赖 H2？Parcel Desk 示例使用架构原型导出的 `/q/arch` 快照。接入实际应用前，先确认它能提供同格式的 JSON。

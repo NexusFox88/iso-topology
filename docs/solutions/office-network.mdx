@@ -11,6 +11,36 @@ Build 02 has one network cable. Maintenance needs Access A switched off tonight.
 
 Need the actual port list? [Check which hosts lose their uplink and print the rack elevations](/guides/switch-shutdown).
 
+**Which drawing uses B08?** Both reach the right switch. Follow the orange line to C17. Open either drawing to zoom in.
+
+<div className="iso-jack-pair">
+<a href="/assets/office-network/candidate-a-flat.svg"><img src="/assets/office-network/candidate-a-flat.png" alt="A · C17" />A ↗</a>
+<a href="/assets/office-network/office-network-flat.svg"><img src="/assets/office-network/office-network-flat.png" alt="B · C17" />B ↗</a>
+</div>
+
+<Accordion title="Check the cable schedule">
+
+| C17 | Access B | Build 02 |
+| --- | --- | --- |
+| A | B07 | port-left |
+| B | **B08** | port-left |
+
+**Approve B.** Both pass the endpoint check. Download [A](/assets/office-network/candidate-a.isotopo.json) and [B](/assets/office-network/office-network.isotopo.json), compare the cable labels and watch the move below.
+
+```sh
+python3 - <<'PYTHON'
+import json
+for name in ('candidate-a', 'office-network'):
+    with open(name + '.isotopo.json', encoding='utf-8') as f:
+        lines = json.load(f)['source'].splitlines()
+    print(name, [line.strip() for line in lines if 'C17' in line])
+PYTHON
+```
+
+Inspect the [CI diff](https://github.com/NexusFox88/iso-topology-diagrams-example/pull/3) · [Network lab](https://github.com/NexusFox88/iso-topology-diagrams-example/tree/main/network-events?utm_source=docs&utm_medium=lab&utm_campaign=c17)
+
+</Accordion>
+
 <video data-caption-en="https://nexusfox88.github.io/iso-topology/files/99bb247db95c67bc81e8afa2c23caf162ac9a8d5bdc558a52ed3fb3f2b8e4826/c17-en.vtt" data-caption-zh="https://nexusfox88.github.io/iso-topology/files/63c4b47cfe79b99c01d225a74c51eea5d7cbc0bda4f252249b781884076c6af0/c17-zh.vtt" controls crossOrigin="anonymous" playsInline preload="metadata" width="100%" aria-label="Move C17 from Access A to Access B with a brief disconnect">
   <source src="/assets/office-network/c17.mp4" type="video/mp4" />
   <track kind="captions" src="https://nexusfox88.github.io/iso-topology/files/99bb247db95c67bc81e8afa2c23caf162ac9a8d5bdc558a52ed3fb3f2b8e4826/c17-en.vtt" srcLang="en" label="English" />
@@ -39,8 +69,6 @@ Both projections read `office-network.isotopo.json`. The rack blocks each repres
 ## Can you spot a wrong jack in 60 seconds?
 
 [Download the offline exercise](https://github.com/NexusFox88/iso-topology-diagrams-example/releases/download/office-c17-preview.1/Trace-C17.zip). Extract the whole folder and open `index.html`. Start with the original rack view. Find both ends of the orange cable, then open the plan to check the jack number.
-
-The ticket says **B08**. Both proposals reach Access B. In each report, select **Focus on cable endpoints**. Which one would you approve?
 
 [Watch the 26-second review](https://github.com/NexusFox88/iso-topology-diagrams-example/releases/download/office-c17-preview.1/C17.mp4) · [English captions](https://github.com/NexusFox88/iso-topology-diagrams-example/releases/download/office-c17-preview.1/C17.en.vtt) · [See the actual pull request](https://github.com/NexusFox88/iso-topology-diagrams-example/pull/3)
 

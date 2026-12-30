@@ -4065,6 +4065,32 @@ In [Studio](/guides/studio), right-click **Jobs** and choose **Duplicate**. Leav
 
 If one private service works and another times out, [check the DNS answer and TCP destination separately](/examples/azure-private-link-dns).
 
+## Try a change on a copy
+
+<a id="edit-azure-jobs"></a>
+
+**Azure · Functions** · [`azure-jobs.isotopo.json`](/assets/plates/azure-jobs.isotopo.json)
+
+Mark the queue as the handoff to the function.
+
+<a id="edit-azure-web"></a>
+
+**Azure · App Service** · [`azure-web.isotopo.json`](/assets/plates/azure-web.isotopo.json)
+
+Emphasize the asynchronous path after the web response.
+
+<a id="edit-azure-reads"></a>
+
+**Azure · Read paths** · [`azure-reads.isotopo.json`](/assets/plates/azure-reads.isotopo.json)
+
+Distinguish a Redis hit from an index lookup.
+
+<a id="edit-azure-front-door"></a>
+
+**Azure · Front Door** · [`azure-front-door.isotopo.json`](/assets/plates/azure-front-door.isotopo.json)
+
+Mark the DNS lookup separately from authentication.
+
 ---
 
 ## Azure Private Link works for Blob Storage. Why does Key Vault still time out?
@@ -4680,6 +4706,20 @@ Review the SVG, save the edited source and reopen the project before exporting y
 
 [Explore all architecture cases](/gallery) · [Start from a template](/guides/start-from-gallery)
 
+## Try a change on a copy
+
+<a id="edit-duckdb"></a>
+
+**DuckDB** · [`duckdb.isotopo.json`](/assets/plates/duckdb.isotopo.json)
+
+Highlight S3 as the source for this analysis.
+
+<a id="edit-duckdb-local"></a>
+
+**DuckDB · Local files** · [`duckdb-local.isotopo.json`](/assets/plates/duckdb-local.isotopo.json)
+
+Emphasize the in-process route from Parquet to DuckDB.
+
 ---
 
 ## E2B code execution lab
@@ -4924,6 +4964,20 @@ This is a smaller working version of the [draw.io sensor stream template](https:
 To check what reaches the model, [trace a policy revision from AlloyDB to Gemini](/examples/google-cloud-rag-evaluation).
 
 [Why are meter readings missing from BigQuery?](/solutions/industrial-iot)
+
+## Try a change on a copy
+
+<a id="edit-gcp-sensors"></a>
+
+**Google Cloud · Telemetry** · [`gcp-sensors.isotopo.json`](/assets/plates/gcp-sensors.isotopo.json)
+
+Distinguish raw event storage from the analytics path.
+
+<a id="edit-gcp-pipeline"></a>
+
+**Google Cloud · Streaming** · [`gcp-pipeline.isotopo.json`](/assets/plates/gcp-pipeline.isotopo.json)
+
+Highlight the path into BigQuery and dim the archive path.
 
 ---
 
@@ -5249,6 +5303,20 @@ Check labels and routes at the actual display size, then compare selectors and o
 To share the replica inventory and update both views through CI, use the [view-consistency example](../guides/keep-diagram-views-consistent.md).
 
 [Count the EKS pods left after losing one Availability Zone](/examples/eks-failure-domains)
+
+## Try a change on a copy
+
+<a id="edit-kubernetes-request"></a>
+
+**Kubernetes · Service** · [`kubernetes-request.isotopo.json`](/assets/plates/kubernetes-request.isotopo.json)
+
+Mark Pod B unavailable and show the remaining request path.
+
+<a id="edit-kubernetes-ownership"></a>
+
+**Kubernetes · Ownership** · [`kubernetes-ownership.isotopo.json`](/assets/plates/kubernetes-ownership.isotopo.json)
+
+Highlight the ReplicaSet that owns both Pods.
 
 ---
 
@@ -6132,27 +6200,27 @@ Browse editable architecture diagrams. Download a project or ask a coding agent 
 
 </div>
 
-<p className="iso-instruction">Copy an edit and project link for your agent.</p>
+<p className="iso-instruction">Copy an edit for your agent. <a href="/agent/skill">Optional skill setup ↗</a></p>
 
 <div className="iso-filters">
 
-<label>Category <select><option value="All">All</option><option value="AWS">AWS</option><option value="Azure">Azure</option><option value="Google Cloud">Google Cloud</option><option value="Data">Data</option><option value="AI">AI</option><option value="Infrastructure">Infrastructure</option></select></label><span aria-live="polite">35 projects</span>
+<input type="search" aria-label="Find a project" placeholder="Find a project" /><label aria-label="Category"><select><option value="All">All categories</option><option value="AWS">AWS</option><option value="Azure">Azure</option><option value="Google Cloud">Google Cloud</option><option value="Data">Data</option><option value="AI">AI</option><option value="Infrastructure">Infrastructure</option></select></label><label aria-label="Task"><select><option value="All">All tasks</option><option value="trace">Trace a path</option><option value="change">Change a connection</option><option value="failure">Check a failure</option><option value="handoff">Explain a design</option></select></label><button type="button">Reset</button><span aria-live="polite">35 projects</span>
 
 </div>
 
 <div className="iso-print-grid">
 
-<div className="iso-print" data-category="Data">
+<div className="iso-print" data-category="Data" data-task="trace" data-name="ClickHouse clickhouse">
 
 <a className="iso-case-art" href="/assets/plates/clickhouse.svg" style={{ background: "#131313" }}><img src="/assets/plates/clickhouse.png" alt="Databases &amp; streams → ClickHouse ← clients &amp; BI" loading="eager" /></a>
 
 <div className="iso-print-caption">
 
-<h3><a href="/articles/clickhouse-two-views">ClickHouse ↗</a></h3>
+<h3><a href="/articles/clickhouse-two-views">Trace a query in ClickHouse ↗</a></h3>
 
 </div>
 
-<p className="iso-change">Highlight the path from ingestion to BI.</p>
+<p className="iso-change">Highlight the path from ingestion to BI.</p><p className="iso-check">Follow a write into ClickHouse and a query back from BI.</p>
 
 <div className="iso-print-actions">
 
@@ -6162,57 +6230,57 @@ Browse editable architecture diagrams. Download a project or ask a coding agent 
 
 </div>
 
-<div className="iso-print" data-category="Azure">
+<div className="iso-print" data-category="Azure" data-task="change" data-name="Azure · Functions azure-jobs">
 
 <a className="iso-case-art" href="/assets/plates/azure-jobs.svg" style={{ background: "#081528" }}><img src="/assets/plates/azure-jobs.png" alt="The queue feeds a function. Telemetry runs on a separate path." loading="eager" /></a>
 
 <div className="iso-print-caption">
 
-<h3><a href="/examples/azure-jobs">Azure · Functions ↗</a></h3>
+<h3><a href="/examples/azure-jobs#edit-azure-jobs">Find the Azure Functions trigger ↗</a></h3>
 
 </div>
 
-<p className="iso-change">Mark the queue as the handoff to the function.</p>
+<p className="iso-change">Mark the queue as the handoff to the function.</p><p className="iso-check">The queue triggers the function. Telemetry stays on a separate path.</p>
 
 <div className="iso-print-actions">
 
-<a href="/assets/plates/azure-jobs.isotopo.json" download="azure-jobs.isotopo.json">Project ↓</a><button type="button" data-iso-copy="" aria-label="Copy edit · Azure · Functions" aria-live="polite">Copy edit</button><a href="/examples/azure-jobs">Guide →</a>
+<a href="/assets/plates/azure-jobs.isotopo.json" download="azure-jobs.isotopo.json">Project ↓</a><button type="button" data-iso-copy="" aria-label="Copy edit · Azure · Functions" aria-live="polite">Copy edit</button><a href="/examples/azure-jobs#edit-azure-jobs">Guide →</a>
 
 </div>
 
 </div>
 
-<div className="iso-print" data-category="Data">
+<div className="iso-print" data-category="Data" data-task="trace" data-name="DuckDB duckdb">
 
 <a className="iso-case-art" href="/assets/plates/duckdb.svg" style={{ background: "#fafafa" }}><img src="/assets/plates/duckdb.png" alt="From source files to queries, notebooks and BI." loading="eager" /></a>
 
 <div className="iso-print-caption">
 
-<h3><a href="/examples/duckdb-workbench">DuckDB ↗</a></h3>
+<h3><a href="/examples/duckdb-workbench#edit-duckdb">Follow S3 reads into DuckDB ↗</a></h3>
 
 </div>
 
-<p className="iso-change">Highlight S3 as the source for this analysis.</p>
+<p className="iso-change">Highlight S3 as the source for this analysis.</p><p className="iso-check">Keep local files visible alongside the S3 input.</p>
 
 <div className="iso-print-actions">
 
-<a href="/assets/plates/duckdb.isotopo.json" download="duckdb.isotopo.json">Project ↓</a><button type="button" data-iso-copy="" aria-label="Copy edit · DuckDB" aria-live="polite">Copy edit</button><a href="/examples/duckdb-workbench">Guide →</a>
+<a href="/assets/plates/duckdb.isotopo.json" download="duckdb.isotopo.json">Project ↓</a><button type="button" data-iso-copy="" aria-label="Copy edit · DuckDB" aria-live="polite">Copy edit</button><a href="/examples/duckdb-workbench#edit-duckdb">Guide →</a>
 
 </div>
 
 </div>
 
-<div className="iso-print" data-category="AWS">
+<div className="iso-print" data-category="AWS" data-task="failure" data-name="AWS · Dual AZ aws-dual-az">
 
 <a className="iso-case-art" href="/assets/plates/aws-dual-az.svg" style={{ background: "#f8f8f7" }}><img src="/assets/plates/aws-dual-az.png" alt="Two availability zones, one primary database and a standby." loading="lazy" /></a>
 
 <div className="iso-print-caption">
 
-<h3><a href="/guides/agent-isometric-cloud-architecture">AWS · Dual AZ ↗</a></h3>
+<h3><a href="/guides/agent-isometric-cloud-architecture">Check an AWS cross-zone write ↗</a></h3>
 
 </div>
 
-<p className="iso-change">Trace an order write from zone B to the primary.</p>
+<p className="iso-change">Trace an order write from zone B to the primary.</p><p className="iso-check">The write from zone B must end at the primary, never the standby.</p>
 
 <div className="iso-print-actions">
 
@@ -6222,47 +6290,47 @@ Browse editable architecture diagrams. Download a project or ask a coding agent 
 
 </div>
 
-<div className="iso-print" data-category="Data">
+<div className="iso-print" data-category="Data" data-task="handoff" data-name="Databricks databricks">
 
 <a className="iso-case-art" href="/assets/plates/databricks.svg" style={{ background: "#0b2026" }}><img src="/assets/plates/databricks.png" alt="Delta tables · Unity Catalog · MLflow · serving" loading="lazy" /></a>
 
 <div className="iso-print-caption">
 
-<h3><a href="/guides/styling">Databricks ↗</a></h3>
+<h3><a href="/guides/styling#edit-databricks">Find the Databricks catalog ↗</a></h3>
 
 </div>
 
-<p className="iso-change">Give Unity Catalog a stronger outline than the compute nodes.</p>
+<p className="iso-change">Give Unity Catalog a stronger outline than the compute nodes.</p><p className="iso-check">Unity Catalog should be easy to find alongside compute.</p>
 
 <div className="iso-print-actions">
 
-<a href="/assets/plates/databricks.isotopo.json" download="databricks.isotopo.json">Project ↓</a><button type="button" data-iso-copy="" aria-label="Copy edit · Databricks" aria-live="polite">Copy edit</button><a href="/guides/styling">Guide →</a>
+<a href="/assets/plates/databricks.isotopo.json" download="databricks.isotopo.json">Project ↓</a><button type="button" data-iso-copy="" aria-label="Copy edit · Databricks" aria-live="polite">Copy edit</button><a href="/guides/styling#edit-databricks">Guide →</a>
 
 </div>
 
 </div>
 
-<div className="iso-print" data-category="Data">
+<div className="iso-print" data-category="Data" data-task="handoff" data-name="Snowflake snowflake">
 
 <a className="iso-case-art" href="/assets/plates/snowflake.svg" style={{ background: "#f2faff" }}><img src="/assets/plates/snowflake.png" alt="Approved views fan out to BI and a read-only agent." loading="lazy" /></a>
 
 <div className="iso-print-caption">
 
-<h3><a href="/guides/styling">Snowflake ↗</a></h3>
+<h3><a href="/guides/styling#edit-snowflake">Check access to Snowflake views ↗</a></h3>
 
 </div>
 
-<p className="iso-change">Make the approved views stand out from the reporting clients.</p>
+<p className="iso-change">Make the approved views stand out from the reporting clients.</p><p className="iso-check">Trace both clients back to the approved views.</p>
 
 <div className="iso-print-actions">
 
-<a href="/assets/plates/snowflake.isotopo.json" download="snowflake.isotopo.json">Project ↓</a><button type="button" data-iso-copy="" aria-label="Copy edit · Snowflake" aria-live="polite">Copy edit</button><a href="/guides/styling">Guide →</a>
+<a href="/assets/plates/snowflake.isotopo.json" download="snowflake.isotopo.json">Project ↓</a><button type="button" data-iso-copy="" aria-label="Copy edit · Snowflake" aria-live="polite">Copy edit</button><a href="/guides/styling#edit-snowflake">Guide →</a>
 
 </div>
 
 </div>
 
-<div className="iso-print" data-category="AI">
+<div className="iso-print" data-category="AI" data-task="trace" data-name="LangChain · Agent application langchain">
 
 <a className="iso-case-art" href="/assets/plates/langchain.svg" style={{ background: "#040a14" }}><img src="/assets/plates/langchain.png" alt="Client, tools, models and retrieval around a stateful LangGraph run." loading="lazy" /></a>
 
@@ -6282,13 +6350,13 @@ Browse editable architecture diagrams. Download a project or ask a coding agent 
 
 </div>
 
-<div className="iso-print" data-category="Google Cloud">
+<div className="iso-print" data-category="Google Cloud" data-task="trace" data-name="Google Cloud · Telemetry gcp-sensors">
 
 <a className="iso-case-art" href="/assets/plates/gcp-sensors.svg" style={{ background: "#ffffff" }}><img src="/assets/plates/gcp-sensors.png" alt="Sensor and meter events split into raw and analytical data." loading="lazy" /></a>
 
 <div className="iso-print-caption">
 
-<h3><a href="/examples/gcp-sensors">Google Cloud · Telemetry ↗</a></h3>
+<h3><a href="/examples/gcp-sensors#edit-gcp-sensors">Google Cloud · Telemetry ↗</a></h3>
 
 </div>
 
@@ -6296,19 +6364,19 @@ Browse editable architecture diagrams. Download a project or ask a coding agent 
 
 <div className="iso-print-actions">
 
-<a href="/assets/plates/gcp-sensors.isotopo.json" download="gcp-sensors.isotopo.json">Project ↓</a><button type="button" data-iso-copy="" aria-label="Copy edit · Google Cloud · Telemetry" aria-live="polite">Copy edit</button><a href="/examples/gcp-sensors">Guide →</a>
+<a href="/assets/plates/gcp-sensors.isotopo.json" download="gcp-sensors.isotopo.json">Project ↓</a><button type="button" data-iso-copy="" aria-label="Copy edit · Google Cloud · Telemetry" aria-live="polite">Copy edit</button><a href="/examples/gcp-sensors#edit-gcp-sensors">Guide →</a>
 
 </div>
 
 </div>
 
-<div className="iso-print" data-category="Infrastructure">
+<div className="iso-print" data-category="Infrastructure" data-task="failure" data-name="Kubernetes · Service kubernetes-request">
 
 <a className="iso-case-art" href="/assets/plates/kubernetes-request.svg" style={{ background: "#f7fbff" }}><img src="/assets/plates/kubernetes-request.png" alt="One Service, two possible destinations." loading="lazy" /></a>
 
 <div className="iso-print-caption">
 
-<h3><a href="/examples/kubernetes-architecture">Kubernetes · Service ↗</a></h3>
+<h3><a href="/examples/kubernetes-architecture#edit-kubernetes-request">Kubernetes · Service ↗</a></h3>
 
 </div>
 
@@ -6316,13 +6384,13 @@ Browse editable architecture diagrams. Download a project or ask a coding agent 
 
 <div className="iso-print-actions">
 
-<a href="/assets/plates/kubernetes-request.isotopo.json" download="kubernetes-request.isotopo.json">Project ↓</a><button type="button" data-iso-copy="" aria-label="Copy edit · Kubernetes · Service" aria-live="polite">Copy edit</button><a href="/examples/kubernetes-architecture">Guide →</a>
+<a href="/assets/plates/kubernetes-request.isotopo.json" download="kubernetes-request.isotopo.json">Project ↓</a><button type="button" data-iso-copy="" aria-label="Copy edit · Kubernetes · Service" aria-live="polite">Copy edit</button><a href="/examples/kubernetes-architecture#edit-kubernetes-request">Guide →</a>
 
 </div>
 
 </div>
 
-<div className="iso-print" data-category="AI">
+<div className="iso-print" data-category="AI" data-task="handoff" data-name="Lakehouse agent lakehouse">
 
 <a className="iso-case-art" href="/assets/plates/lakehouse.svg" style={{ background: "#f6f5ef" }}><img src="/assets/plates/lakehouse.png" alt="Batch and streaming inputs feed a governed lakehouse and model endpoint." loading="lazy" /></a>
 
@@ -6342,13 +6410,13 @@ Browse editable architecture diagrams. Download a project or ask a coding agent 
 
 </div>
 
-<div className="iso-print" data-category="Data">
+<div className="iso-print" data-category="Data" data-task="trace" data-name="DuckDB · Local files duckdb-local">
 
 <a className="iso-case-art" href="/assets/plates/duckdb-local.svg" style={{ background: "#f8f8f8" }}><img src="/assets/plates/duckdb-local.png" alt="Query Parquet and CSV in process." loading="lazy" /></a>
 
 <div className="iso-print-caption">
 
-<h3><a href="/examples/duckdb-workbench">DuckDB · Local files ↗</a></h3>
+<h3><a href="/examples/duckdb-workbench#edit-duckdb-local">DuckDB · Local files ↗</a></h3>
 
 </div>
 
@@ -6356,19 +6424,19 @@ Browse editable architecture diagrams. Download a project or ask a coding agent 
 
 <div className="iso-print-actions">
 
-<a href="/assets/plates/duckdb-local.isotopo.json" download="duckdb-local.isotopo.json">Project ↓</a><button type="button" data-iso-copy="" aria-label="Copy edit · DuckDB · Local files" aria-live="polite">Copy edit</button><a href="/examples/duckdb-workbench">Guide →</a>
+<a href="/assets/plates/duckdb-local.isotopo.json" download="duckdb-local.isotopo.json">Project ↓</a><button type="button" data-iso-copy="" aria-label="Copy edit · DuckDB · Local files" aria-live="polite">Copy edit</button><a href="/examples/duckdb-workbench#edit-duckdb-local">Guide →</a>
 
 </div>
 
 </div>
 
-<div className="iso-print" data-category="AWS">
+<div className="iso-print" data-category="AWS" data-task="failure" data-name="AWS · Dead letters aws-events">
 
 <a className="iso-case-art" href="/assets/plates/aws-events.svg" style={{ background: "#f8f8f7" }}><img src="/assets/plates/aws-events.png" alt="Failed jobs land in the dead-letter queue." loading="lazy" /></a>
 
 <div className="iso-print-caption">
 
-<h3><a href="/guides/cloud-services">AWS · Dead letters ↗</a></h3>
+<h3><a href="/guides/cloud-services#edit-aws-events">AWS · Dead letters ↗</a></h3>
 
 </div>
 
@@ -6376,19 +6444,19 @@ Browse editable architecture diagrams. Download a project or ask a coding agent 
 
 <div className="iso-print-actions">
 
-<a href="/assets/plates/aws-events.isotopo.json" download="aws-events.isotopo.json">Project ↓</a><button type="button" data-iso-copy="" aria-label="Copy edit · AWS · Dead letters" aria-live="polite">Copy edit</button><a href="/guides/cloud-services">Guide →</a>
+<a href="/assets/plates/aws-events.isotopo.json" download="aws-events.isotopo.json">Project ↓</a><button type="button" data-iso-copy="" aria-label="Copy edit · AWS · Dead letters" aria-live="polite">Copy edit</button><a href="/guides/cloud-services#edit-aws-events">Guide →</a>
 
 </div>
 
 </div>
 
-<div className="iso-print" data-category="AWS">
+<div className="iso-print" data-category="AWS" data-task="trace" data-name="AWS · Ingress aws-ingress">
 
 <a className="iso-case-art" href="/assets/plates/aws-ingress.svg" style={{ background: "#f8f8f7" }}><img src="/assets/plates/aws-ingress.png" alt="Two public entry points lead to one internal load balancer." loading="lazy" /></a>
 
 <div className="iso-print-caption">
 
-<h3><a href="/guides/cloud-services">AWS · Ingress ↗</a></h3>
+<h3><a href="/guides/cloud-services#edit-aws-ingress">AWS · Ingress ↗</a></h3>
 
 </div>
 
@@ -6396,13 +6464,13 @@ Browse editable architecture diagrams. Download a project or ask a coding agent 
 
 <div className="iso-print-actions">
 
-<a href="/assets/plates/aws-ingress.isotopo.json" download="aws-ingress.isotopo.json">Project ↓</a><button type="button" data-iso-copy="" aria-label="Copy edit · AWS · Ingress" aria-live="polite">Copy edit</button><a href="/guides/cloud-services">Guide →</a>
+<a href="/assets/plates/aws-ingress.isotopo.json" download="aws-ingress.isotopo.json">Project ↓</a><button type="button" data-iso-copy="" aria-label="Copy edit · AWS · Ingress" aria-live="polite">Copy edit</button><a href="/guides/cloud-services#edit-aws-ingress">Guide →</a>
 
 </div>
 
 </div>
 
-<div className="iso-print" data-category="AWS">
+<div className="iso-print" data-category="AWS" data-task="trace" data-name="AWS · Confluence aws-confluence">
 
 <a className="iso-case-art" href="/assets/plates/aws-confluence.svg" style={{ background: "#f8f8f7" }}><img src="/assets/plates/aws-confluence.png" alt="A shared database behind two Confluence nodes." loading="lazy" /></a>
 
@@ -6422,13 +6490,13 @@ Browse editable architecture diagrams. Download a project or ask a coding agent 
 
 </div>
 
-<div className="iso-print" data-category="AWS">
+<div className="iso-print" data-category="AWS" data-task="handoff" data-name="AWS · Central logging aws-accounts">
 
 <a className="iso-case-art" href="/assets/plates/aws-accounts.svg" style={{ background: "#f8f8f7" }}><img src="/assets/plates/aws-accounts.png" alt="A separate account archives logs from two workloads." loading="lazy" /></a>
 
 <div className="iso-print-caption">
 
-<h3><a href="/guides/cloud-services">AWS · Central logging ↗</a></h3>
+<h3><a href="/guides/cloud-services#edit-aws-accounts">AWS · Central logging ↗</a></h3>
 
 </div>
 
@@ -6436,13 +6504,13 @@ Browse editable architecture diagrams. Download a project or ask a coding agent 
 
 <div className="iso-print-actions">
 
-<a href="/assets/plates/aws-accounts.isotopo.json" download="aws-accounts.isotopo.json">Project ↓</a><button type="button" data-iso-copy="" aria-label="Copy edit · AWS · Central logging" aria-live="polite">Copy edit</button><a href="/guides/cloud-services">Guide →</a>
+<a href="/assets/plates/aws-accounts.isotopo.json" download="aws-accounts.isotopo.json">Project ↓</a><button type="button" data-iso-copy="" aria-label="Copy edit · AWS · Central logging" aria-live="polite">Copy edit</button><a href="/guides/cloud-services#edit-aws-accounts">Guide →</a>
 
 </div>
 
 </div>
 
-<div className="iso-print" data-category="AWS">
+<div className="iso-print" data-category="AWS" data-task="failure" data-name="AWS · Checkout aws-failure-domains">
 
 <a className="iso-case-art" href="/assets/plates/aws-failure-domains.svg" style={{ background: "#f8f8f7" }}><img src="/assets/plates/aws-failure-domains.png" alt="Checkout and pricing stay in the same availability zone." loading="lazy" /></a>
 
@@ -6462,13 +6530,13 @@ Browse editable architecture diagrams. Download a project or ask a coding agent 
 
 </div>
 
-<div className="iso-print" data-category="Azure">
+<div className="iso-print" data-category="Azure" data-task="trace" data-name="Azure · App Service azure-web">
 
 <a className="iso-case-art" href="/assets/plates/azure-web.svg" style={{ background: "#081528" }}><img src="/assets/plates/azure-web.png" alt="From Front Door to compute, storage and observability." loading="lazy" /></a>
 
 <div className="iso-print-caption">
 
-<h3><a href="/examples/azure-jobs">Azure · App Service ↗</a></h3>
+<h3><a href="/examples/azure-jobs#edit-azure-web">Azure · App Service ↗</a></h3>
 
 </div>
 
@@ -6476,19 +6544,19 @@ Browse editable architecture diagrams. Download a project or ask a coding agent 
 
 <div className="iso-print-actions">
 
-<a href="/assets/plates/azure-web.isotopo.json" download="azure-web.isotopo.json">Project ↓</a><button type="button" data-iso-copy="" aria-label="Copy edit · Azure · App Service" aria-live="polite">Copy edit</button><a href="/examples/azure-jobs">Guide →</a>
+<a href="/assets/plates/azure-web.isotopo.json" download="azure-web.isotopo.json">Project ↓</a><button type="button" data-iso-copy="" aria-label="Copy edit · Azure · App Service" aria-live="polite">Copy edit</button><a href="/examples/azure-jobs#edit-azure-web">Guide →</a>
 
 </div>
 
 </div>
 
-<div className="iso-print" data-category="Azure">
+<div className="iso-print" data-category="Azure" data-task="failure" data-name="Azure · Warm standby azure-recovery">
 
 <a className="iso-case-art" href="/assets/plates/azure-recovery.svg" style={{ background: "#081528" }}><img src="/assets/plates/azure-recovery.png" alt="The recovery site follows a second route." loading="lazy" /></a>
 
 <div className="iso-print-caption">
 
-<h3><a href="/guides/cloud-services">Azure · Warm standby ↗</a></h3>
+<h3><a href="/guides/cloud-services#edit-azure-recovery">Azure · Warm standby ↗</a></h3>
 
 </div>
 
@@ -6496,19 +6564,19 @@ Browse editable architecture diagrams. Download a project or ask a coding agent 
 
 <div className="iso-print-actions">
 
-<a href="/assets/plates/azure-recovery.isotopo.json" download="azure-recovery.isotopo.json">Project ↓</a><button type="button" data-iso-copy="" aria-label="Copy edit · Azure · Warm standby" aria-live="polite">Copy edit</button><a href="/guides/cloud-services">Guide →</a>
+<a href="/assets/plates/azure-recovery.isotopo.json" download="azure-recovery.isotopo.json">Project ↓</a><button type="button" data-iso-copy="" aria-label="Copy edit · Azure · Warm standby" aria-live="polite">Copy edit</button><a href="/guides/cloud-services#edit-azure-recovery">Guide →</a>
 
 </div>
 
 </div>
 
-<div className="iso-print" data-category="Azure">
+<div className="iso-print" data-category="Azure" data-task="trace" data-name="Azure · Deployment azure-private-deployment">
 
 <a className="iso-case-art" href="/assets/plates/azure-private-deployment.svg" style={{ background: "#081528" }}><img src="/assets/plates/azure-private-deployment.png" alt="The runner reaches the deployment endpoint privately." loading="lazy" /></a>
 
 <div className="iso-print-caption">
 
-<h3><a href="/guides/design-architecture-before-terraform">Azure · Deployment ↗</a></h3>
+<h3><a href="/guides/design-architecture-before-terraform#edit-azure-private-deployment">Azure · Deployment ↗</a></h3>
 
 </div>
 
@@ -6516,19 +6584,19 @@ Browse editable architecture diagrams. Download a project or ask a coding agent 
 
 <div className="iso-print-actions">
 
-<a href="/assets/plates/azure-private-deployment.isotopo.json" download="azure-private-deployment.isotopo.json">Project ↓</a><button type="button" data-iso-copy="" aria-label="Copy edit · Azure · Deployment" aria-live="polite">Copy edit</button><a href="/guides/design-architecture-before-terraform">Guide →</a>
+<a href="/assets/plates/azure-private-deployment.isotopo.json" download="azure-private-deployment.isotopo.json">Project ↓</a><button type="button" data-iso-copy="" aria-label="Copy edit · Azure · Deployment" aria-live="polite">Copy edit</button><a href="/guides/design-architecture-before-terraform#edit-azure-private-deployment">Guide →</a>
 
 </div>
 
 </div>
 
-<div className="iso-print" data-category="Azure">
+<div className="iso-print" data-category="Azure" data-task="change" data-name="Azure · Private access azure-private-runtime">
 
 <a className="iso-case-art" href="/assets/plates/azure-private-runtime.svg" style={{ background: "#081528" }}><img src="/assets/plates/azure-private-runtime.png" alt="Inbound access and outbound integration use separate paths." loading="lazy" /></a>
 
 <div className="iso-print-caption">
 
-<h3><a href="/guides/design-architecture-before-terraform">Azure · Private access ↗</a></h3>
+<h3><a href="/guides/design-architecture-before-terraform#edit-azure-private-runtime">Azure · Private access ↗</a></h3>
 
 </div>
 
@@ -6536,19 +6604,19 @@ Browse editable architecture diagrams. Download a project or ask a coding agent 
 
 <div className="iso-print-actions">
 
-<a href="/assets/plates/azure-private-runtime.isotopo.json" download="azure-private-runtime.isotopo.json">Project ↓</a><button type="button" data-iso-copy="" aria-label="Copy edit · Azure · Private access" aria-live="polite">Copy edit</button><a href="/guides/design-architecture-before-terraform">Guide →</a>
+<a href="/assets/plates/azure-private-runtime.isotopo.json" download="azure-private-runtime.isotopo.json">Project ↓</a><button type="button" data-iso-copy="" aria-label="Copy edit · Azure · Private access" aria-live="polite">Copy edit</button><a href="/guides/design-architecture-before-terraform#edit-azure-private-runtime">Guide →</a>
 
 </div>
 
 </div>
 
-<div className="iso-print" data-category="Azure">
+<div className="iso-print" data-category="Azure" data-task="change" data-name="Azure · Read paths azure-reads">
 
 <a className="iso-case-art" href="/assets/plates/azure-reads.svg" style={{ background: "#081528" }}><img src="/assets/plates/azure-reads.png" alt="Read through the cache or query the search index." loading="lazy" /></a>
 
 <div className="iso-print-caption">
 
-<h3><a href="/examples/azure-jobs">Azure · Read paths ↗</a></h3>
+<h3><a href="/examples/azure-jobs#edit-azure-reads">Azure · Read paths ↗</a></h3>
 
 </div>
 
@@ -6556,19 +6624,19 @@ Browse editable architecture diagrams. Download a project or ask a coding agent 
 
 <div className="iso-print-actions">
 
-<a href="/assets/plates/azure-reads.isotopo.json" download="azure-reads.isotopo.json">Project ↓</a><button type="button" data-iso-copy="" aria-label="Copy edit · Azure · Read paths" aria-live="polite">Copy edit</button><a href="/examples/azure-jobs">Guide →</a>
+<a href="/assets/plates/azure-reads.isotopo.json" download="azure-reads.isotopo.json">Project ↓</a><button type="button" data-iso-copy="" aria-label="Copy edit · Azure · Read paths" aria-live="polite">Copy edit</button><a href="/examples/azure-jobs#edit-azure-reads">Guide →</a>
 
 </div>
 
 </div>
 
-<div className="iso-print" data-category="Azure">
+<div className="iso-print" data-category="Azure" data-task="trace" data-name="Azure · Front Door azure-front-door">
 
 <a className="iso-case-art" href="/assets/plates/azure-front-door.svg" style={{ background: "#081528" }}><img src="/assets/plates/azure-front-door.png" alt="Identity, DNS and origin lookups around a browser request." loading="lazy" /></a>
 
 <div className="iso-print-caption">
 
-<h3><a href="/examples/azure-jobs">Azure · Front Door ↗</a></h3>
+<h3><a href="/examples/azure-jobs#edit-azure-front-door">Azure · Front Door ↗</a></h3>
 
 </div>
 
@@ -6576,13 +6644,13 @@ Browse editable architecture diagrams. Download a project or ask a coding agent 
 
 <div className="iso-print-actions">
 
-<a href="/assets/plates/azure-front-door.isotopo.json" download="azure-front-door.isotopo.json">Project ↓</a><button type="button" data-iso-copy="" aria-label="Copy edit · Azure · Front Door" aria-live="polite">Copy edit</button><a href="/examples/azure-jobs">Guide →</a>
+<a href="/assets/plates/azure-front-door.isotopo.json" download="azure-front-door.isotopo.json">Project ↓</a><button type="button" data-iso-copy="" aria-label="Copy edit · Azure · Front Door" aria-live="polite">Copy edit</button><a href="/examples/azure-jobs#edit-azure-front-door">Guide →</a>
 
 </div>
 
 </div>
 
-<div className="iso-print" data-category="Azure">
+<div className="iso-print" data-category="Azure" data-task="trace" data-name="Azure · Hub and spoke azure-hub">
 
 <a className="iso-case-art" href="/assets/plates/azure-hub.svg" style={{ background: "#081528" }}><img src="/assets/plates/azure-hub.png" alt="Trace traffic through a virtual hub to the spokes." loading="lazy" /></a>
 
@@ -6602,7 +6670,7 @@ Browse editable architecture diagrams. Download a project or ask a coding agent 
 
 </div>
 
-<div className="iso-print" data-category="Azure">
+<div className="iso-print" data-category="Azure" data-task="trace" data-name="Azure · Hybrid DNS hybrid-tunnel">
 
 <a className="iso-case-art" href="/assets/plates/hybrid-tunnel.svg" style={{ background: "#081528" }}><img src="/assets/plates/hybrid-tunnel.png" alt="Compare private DNS resolution with the VPN path." loading="lazy" /></a>
 
@@ -6622,13 +6690,13 @@ Browse editable architecture diagrams. Download a project or ask a coding agent 
 
 </div>
 
-<div className="iso-print" data-category="Google Cloud">
+<div className="iso-print" data-category="Google Cloud" data-task="handoff" data-name="Google Cloud · Streaming gcp-pipeline">
 
 <a className="iso-case-art" href="/assets/plates/gcp-pipeline.svg" style={{ background: "#ffffff" }}><img src="/assets/plates/gcp-pipeline.png" alt="Archive raw events and query processed data in BigQuery." loading="lazy" /></a>
 
 <div className="iso-print-caption">
 
-<h3><a href="/examples/gcp-sensors">Google Cloud · Streaming ↗</a></h3>
+<h3><a href="/examples/gcp-sensors#edit-gcp-pipeline">Google Cloud · Streaming ↗</a></h3>
 
 </div>
 
@@ -6636,19 +6704,19 @@ Browse editable architecture diagrams. Download a project or ask a coding agent 
 
 <div className="iso-print-actions">
 
-<a href="/assets/plates/gcp-pipeline.isotopo.json" download="gcp-pipeline.isotopo.json">Project ↓</a><button type="button" data-iso-copy="" aria-label="Copy edit · Google Cloud · Streaming" aria-live="polite">Copy edit</button><a href="/examples/gcp-sensors">Guide →</a>
+<a href="/assets/plates/gcp-pipeline.isotopo.json" download="gcp-pipeline.isotopo.json">Project ↓</a><button type="button" data-iso-copy="" aria-label="Copy edit · Google Cloud · Streaming" aria-live="polite">Copy edit</button><a href="/examples/gcp-sensors#edit-gcp-pipeline">Guide →</a>
 
 </div>
 
 </div>
 
-<div className="iso-print" data-category="Google Cloud">
+<div className="iso-print" data-category="Google Cloud" data-task="change" data-name="Google Cloud · GKE gcp-container">
 
 <a className="iso-case-art" href="/assets/plates/gcp-container.svg" style={{ background: "#ffffff" }}><img src="/assets/plates/gcp-container.png" alt="GKE reads from Cloud SQL and Cloud Storage." loading="lazy" /></a>
 
 <div className="iso-print-caption">
 
-<h3><a href="/guides/cloud-services">Google Cloud · GKE ↗</a></h3>
+<h3><a href="/guides/cloud-services#edit-gcp-container">Google Cloud · GKE ↗</a></h3>
 
 </div>
 
@@ -6656,19 +6724,19 @@ Browse editable architecture diagrams. Download a project or ask a coding agent 
 
 <div className="iso-print-actions">
 
-<a href="/assets/plates/gcp-container.isotopo.json" download="gcp-container.isotopo.json">Project ↓</a><button type="button" data-iso-copy="" aria-label="Copy edit · Google Cloud · GKE" aria-live="polite">Copy edit</button><a href="/guides/cloud-services">Guide →</a>
+<a href="/assets/plates/gcp-container.isotopo.json" download="gcp-container.isotopo.json">Project ↓</a><button type="button" data-iso-copy="" aria-label="Copy edit · Google Cloud · GKE" aria-live="polite">Copy edit</button><a href="/guides/cloud-services#edit-gcp-container">Guide →</a>
 
 </div>
 
 </div>
 
-<div className="iso-print" data-category="Google Cloud">
+<div className="iso-print" data-category="Google Cloud" data-task="failure" data-name="Google Cloud · Regional APIs gcp-regions">
 
 <a className="iso-case-art" href="/assets/plates/gcp-regions.svg" style={{ background: "#ffffff" }}><img src="/assets/plates/gcp-regions.png" alt="A global endpoint routes to regional applications." loading="lazy" /></a>
 
 <div className="iso-print-caption">
 
-<h3><a href="/guides/cloud-services">Google Cloud · Regional APIs ↗</a></h3>
+<h3><a href="/guides/cloud-services#edit-gcp-regions">Google Cloud · Regional APIs ↗</a></h3>
 
 </div>
 
@@ -6676,13 +6744,13 @@ Browse editable architecture diagrams. Download a project or ask a coding agent 
 
 <div className="iso-print-actions">
 
-<a href="/assets/plates/gcp-regions.isotopo.json" download="gcp-regions.isotopo.json">Project ↓</a><button type="button" data-iso-copy="" aria-label="Copy edit · Google Cloud · Regional APIs" aria-live="polite">Copy edit</button><a href="/guides/cloud-services">Guide →</a>
+<a href="/assets/plates/gcp-regions.isotopo.json" download="gcp-regions.isotopo.json">Project ↓</a><button type="button" data-iso-copy="" aria-label="Copy edit · Google Cloud · Regional APIs" aria-live="polite">Copy edit</button><a href="/guides/cloud-services#edit-gcp-regions">Guide →</a>
 
 </div>
 
 </div>
 
-<div className="iso-print" data-category="Data">
+<div className="iso-print" data-category="Data" data-task="change" data-name="Data Pipeline data-pipeline">
 
 <a className="iso-case-art" href="/assets/plates/data-pipeline.svg" style={{ background: "#192420" }}><img src="/assets/plates/data-pipeline.png" alt="Only orders that pass validation feed reports and risk features." loading="lazy" /></a>
 
@@ -6702,7 +6770,7 @@ Browse editable architecture diagrams. Download a project or ask a coding agent 
 
 </div>
 
-<div className="iso-print" data-category="Data">
+<div className="iso-print" data-category="Data" data-task="trace" data-name="Star Schema star-schema">
 
 <a className="iso-case-art" href="/assets/plates/star-schema.svg" style={{ background: "#fff9ea" }}><img src="/assets/plates/star-schema.png" alt="Sales measures and four dimensions." loading="lazy" /></a>
 
@@ -6722,7 +6790,7 @@ Browse editable architecture diagrams. Download a project or ask a coding agent 
 
 </div>
 
-<div className="iso-print" data-category="Data">
+<div className="iso-print" data-category="Data" data-task="trace" data-name="Snowflake Schema snowflake-schema">
 
 <a className="iso-case-art" href="/assets/plates/snowflake-schema.svg" style={{ background: "#fff9ea" }}><img src="/assets/plates/snowflake-schema.png" alt="Product categories and store geography move into related tables." loading="lazy" /></a>
 
@@ -6742,13 +6810,13 @@ Browse editable architecture diagrams. Download a project or ask a coding agent 
 
 </div>
 
-<div className="iso-print" data-category="Infrastructure">
+<div className="iso-print" data-category="Infrastructure" data-task="handoff" data-name="Kubernetes · Ownership kubernetes-ownership">
 
 <a className="iso-case-art" href="/assets/plates/kubernetes-ownership.svg" style={{ background: "#f7fbff" }}><img src="/assets/plates/kubernetes-ownership.png" alt="The controller owns both Pods." loading="lazy" /></a>
 
 <div className="iso-print-caption">
 
-<h3><a href="/examples/kubernetes-architecture">Kubernetes · Ownership ↗</a></h3>
+<h3><a href="/examples/kubernetes-architecture#edit-kubernetes-ownership">Kubernetes · Ownership ↗</a></h3>
 
 </div>
 
@@ -6756,13 +6824,13 @@ Browse editable architecture diagrams. Download a project or ask a coding agent 
 
 <div className="iso-print-actions">
 
-<a href="/assets/plates/kubernetes-ownership.isotopo.json" download="kubernetes-ownership.isotopo.json">Project ↓</a><button type="button" data-iso-copy="" aria-label="Copy edit · Kubernetes · Ownership" aria-live="polite">Copy edit</button><a href="/examples/kubernetes-architecture">Guide →</a>
+<a href="/assets/plates/kubernetes-ownership.isotopo.json" download="kubernetes-ownership.isotopo.json">Project ↓</a><button type="button" data-iso-copy="" aria-label="Copy edit · Kubernetes · Ownership" aria-live="polite">Copy edit</button><a href="/examples/kubernetes-architecture#edit-kubernetes-ownership">Guide →</a>
 
 </div>
 
 </div>
 
-<div className="iso-print" data-category="AI">
+<div className="iso-print" data-category="AI" data-task="trace" data-name="Retrieval augmented generation rag">
 
 <a className="iso-case-art" href="/assets/plates/rag.svg" style={{ background: "#0b1325" }}><img src="/assets/plates/rag.png" alt="A shared index joins document preparation and retrieval." loading="lazy" /></a>
 
@@ -6782,7 +6850,7 @@ Browse editable architecture diagrams. Download a project or ask a coding agent 
 
 </div>
 
-<div className="iso-print" data-category="Infrastructure">
+<div className="iso-print" data-category="Infrastructure" data-task="trace" data-name="Background jobs report-generation">
 
 <a className="iso-case-art" href="/assets/plates/report-generation.svg" style={{ background: "#fff5dc" }}><img src="/assets/plates/report-generation.png" alt="Write the PDF before marking the job ready." loading="lazy" /></a>
 
@@ -6802,7 +6870,7 @@ Browse editable architecture diagrams. Download a project or ask a coding agent 
 
 </div>
 
-<div className="iso-print" data-category="Infrastructure">
+<div className="iso-print" data-category="Infrastructure" data-task="trace" data-name="Home lab home-lab">
 
 <a className="iso-case-art" href="/assets/plates/home-lab.svg" style={{ background: "#fcf6e8" }}><img src="/assets/plates/home-lab.png" alt="A camera and a sensor share one VLAN." loading="lazy" /></a>
 
@@ -6822,7 +6890,7 @@ Browse editable architecture diagrams. Download a project or ask a coding agent 
 
 </div>
 
-<div className="iso-print" data-category="Infrastructure">
+<div className="iso-print" data-category="Infrastructure" data-task="failure" data-name="Cache lookup service-with-cache">
 
 <a className="iso-case-art" href="/assets/plates/service-with-cache.svg" style={{ background: "#171929" }}><img src="/assets/plates/service-with-cache.png" alt="An API reads from the cache or the database." loading="lazy" /></a>
 
@@ -6843,6 +6911,8 @@ Browse editable architecture diagrams. Download a project or ask a coding agent 
 </div>
 
 </div>
+
+<a className="iso-mobile-setup" href="/agent/skill">Optional skill setup ↗</a>
 
 <div className="iso-collection-intro" id="walkthroughs">
 
@@ -9367,6 +9437,44 @@ With MCP, call `iso_capabilities` with `{"section":"templates","template":"aws-d
 - [oci-vcn](/assets/cloud/oci-vcn.isotopo.json)
 - [openstack-tenant](/assets/cloud/openstack-tenant.isotopo.json)
 
+## Try a change on a copy
+
+<a id="edit-aws-events"></a>
+
+**AWS · Dead letters** · [`aws-events.isotopo.json`](/assets/plates/aws-events.isotopo.json)
+
+Highlight the dead-letter path for a failed order.
+
+<a id="edit-aws-ingress"></a>
+
+**AWS · Ingress** · [`aws-ingress.isotopo.json`](/assets/plates/aws-ingress.isotopo.json)
+
+Trace the route through Proxy A to the internal load balancer.
+
+<a id="edit-aws-accounts"></a>
+
+**AWS · Central logging** · [`aws-accounts.isotopo.json`](/assets/plates/aws-accounts.isotopo.json)
+
+Distinguish log delivery from application traffic.
+
+<a id="edit-azure-recovery"></a>
+
+**Azure · Warm standby** · [`azure-recovery.isotopo.json`](/assets/plates/azure-recovery.isotopo.json)
+
+Use dashed lines for the standby region.
+
+<a id="edit-gcp-container"></a>
+
+**Google Cloud · GKE** · [`gcp-container.isotopo.json`](/assets/plates/gcp-container.isotopo.json)
+
+Label the database and object reads from GKE separately.
+
+<a id="edit-gcp-regions"></a>
+
+**Google Cloud · Regional APIs** · [`gcp-regions.isotopo.json`](/assets/plates/gcp-regions.isotopo.json)
+
+Highlight the western region and its local bucket.
+
 ---
 
 ## Connect nodes, ports, and routes
@@ -9648,6 +9756,20 @@ Studio saves edits to the served source. For a project with saved layout state, 
 
 Once the design is agreed, create the infrastructure and attach actual test results to the review. Use [current and target states](./current-and-target-architecture.md) when implementation will happen in stages, and [multiple views](./keep-diagram-views-consistent.md) when runtime and deployment drawings share components.
 
+## Try a change on a copy
+
+<a id="edit-azure-private-deployment"></a>
+
+**Azure · Deployment** · [`azure-private-deployment.isotopo.json`](/assets/plates/azure-private-deployment.isotopo.json)
+
+Trace the build runner to the private deployment endpoint.
+
+<a id="edit-azure-private-runtime"></a>
+
+**Azure · Private access** · [`azure-private-runtime.isotopo.json`](/assets/plates/azure-private-runtime.isotopo.json)
+
+Separate inbound requests from outbound integration.
+
 ---
 
 ## Keep editing an AI-generated architecture diagram
@@ -9767,6 +9889,17 @@ isotopo studio out/payment/diagram.isotopo.json
 ```
 
 Replace `catalog/after` and the versioned service ID with your own. [The adapter](https://github.com/NexusFox88/iso-topology-diagrams-example/tree/main/network-events/EVENTCATALOG.md) reads declared relationships. Studio saves the copy and leaves the catalog untouched.
+
+## Put both views in your tool
+
+From `network-events`, use Node.js 24 and `isotopo` 0.31.0 to build both views from the included payment project. To use your own catalog, substitute `out/payment/diagram.isotopo.json`.
+
+```sh
+node ../graph-view/render.mjs focused/payment/diagram.isotopo.json ../graph-view/bundle.json
+python3 -m http.server 8080 --bind 127.0.0.1 --directory ../graph-view
+```
+
+Open the [local example](http://127.0.0.1:8080/), select the event before payment and switch to 2.5D. Its ID stays selected. Mount the [component](https://github.com/NexusFox88/iso-topology-diagrams-example/tree/main/graph-view) in a service detail page and listen for `node-change` to update your sidebar. The bundle contains the full project. Give it the same access controls as the source.
 
 ## Quarkus
 
@@ -12184,6 +12317,20 @@ Save the starter as `first-diagram.yaml` and check the result at the intended re
 ```bash
 isotopo render first-diagram.yaml preview
 ```
+
+## Try a change on a copy
+
+<a id="edit-databricks"></a>
+
+**Databricks** · [`databricks.isotopo.json`](/assets/plates/databricks.isotopo.json)
+
+Give Unity Catalog a stronger outline than the compute nodes.
+
+<a id="edit-snowflake"></a>
+
+**Snowflake** · [`snowflake.isotopo.json`](/assets/plates/snowflake.isotopo.json)
+
+Make the approved views stand out from the reporting clients.
 
 ---
 
@@ -17953,6 +18100,36 @@ Build 02 has one network cable. Maintenance needs Access A switched off tonight.
 
 Need the actual port list? [Check which hosts lose their uplink and print the rack elevations](/guides/switch-shutdown).
 
+**Which drawing uses B08?** Both reach the right switch. Follow the orange line to C17. Open either drawing to zoom in.
+
+<div className="iso-jack-pair">
+<a href="/assets/office-network/candidate-a-flat.svg"><img src="/assets/office-network/candidate-a-flat.png" alt="A · C17" />A ↗</a>
+<a href="/assets/office-network/office-network-flat.svg"><img src="/assets/office-network/office-network-flat.png" alt="B · C17" />B ↗</a>
+</div>
+
+<Accordion title="Check the cable schedule">
+
+| C17 | Access B | Build 02 |
+| --- | --- | --- |
+| A | B07 | port-left |
+| B | **B08** | port-left |
+
+**Approve B.** Both pass the endpoint check. Download [A](/assets/office-network/candidate-a.isotopo.json) and [B](/assets/office-network/office-network.isotopo.json), compare the cable labels and watch the move below.
+
+```sh
+python3 - <<'PYTHON'
+import json
+for name in ('candidate-a', 'office-network'):
+    with open(name + '.isotopo.json', encoding='utf-8') as f:
+        lines = json.load(f)['source'].splitlines()
+    print(name, [line.strip() for line in lines if 'C17' in line])
+PYTHON
+```
+
+Inspect the [CI diff](https://github.com/NexusFox88/iso-topology-diagrams-example/pull/3) · [Network lab](https://github.com/NexusFox88/iso-topology-diagrams-example/tree/main/network-events?utm_source=docs&utm_medium=lab&utm_campaign=c17)
+
+</Accordion>
+
 <video data-caption-en="https://nexusfox88.github.io/iso-topology/files/99bb247db95c67bc81e8afa2c23caf162ac9a8d5bdc558a52ed3fb3f2b8e4826/c17-en.vtt" data-caption-zh="https://nexusfox88.github.io/iso-topology/files/63c4b47cfe79b99c01d225a74c51eea5d7cbc0bda4f252249b781884076c6af0/c17-zh.vtt" controls crossOrigin="anonymous" playsInline preload="metadata" width="100%" aria-label="Move C17 from Access A to Access B with a brief disconnect">
   <source src="/assets/office-network/c17.mp4" type="video/mp4" />
   <track kind="captions" src="https://nexusfox88.github.io/iso-topology/files/99bb247db95c67bc81e8afa2c23caf162ac9a8d5bdc558a52ed3fb3f2b8e4826/c17-en.vtt" srcLang="en" label="English" />
@@ -17981,8 +18158,6 @@ Both projections read `office-network.isotopo.json`. The rack blocks each repres
 ## Can you spot a wrong jack in 60 seconds?
 
 [Download the offline exercise](https://github.com/NexusFox88/iso-topology-diagrams-example/releases/download/office-c17-preview.1/Trace-C17.zip). Extract the whole folder and open `index.html`. Start with the original rack view. Find both ends of the orange cable, then open the plan to check the jack number.
-
-The ticket says **B08**. Both proposals reach Access B. In each report, select **Focus on cable endpoints**. Which one would you approve?
 
 [Watch the 26-second review](https://github.com/NexusFox88/iso-topology-diagrams-example/releases/download/office-c17-preview.1/C17.mp4) · [English captions](https://github.com/NexusFox88/iso-topology-diagrams-example/releases/download/office-c17-preview.1/C17.en.vtt) · [See the actual pull request](https://github.com/NexusFox88/iso-topology-diagrams-example/pull/3)
 
@@ -21224,6 +21399,32 @@ isotopo review production/project.isotopo.json staging/project.isotopo.json --js
 
 [English](/examples/azure-jobs) · [安装 iso-topology](/zh/getting-started/01-install) · [图库](/zh/gallery)
 
+## 在工程副本中试一试
+
+<a id="edit-azure-jobs"></a>
+
+**Azure · Functions** · [`azure-jobs.isotopo.json`](/assets/plates/azure-jobs.isotopo.json)
+
+标明队列把任务交给函数的位置。
+
+<a id="edit-azure-web"></a>
+
+**Azure · App Service** · [`azure-web.isotopo.json`](/assets/plates/azure-web.isotopo.json)
+
+标出网页返回响应后异步执行的路径。
+
+<a id="edit-azure-reads"></a>
+
+**Azure · Read paths** · [`azure-reads.isotopo.json`](/assets/plates/azure-reads.isotopo.json)
+
+区分 Redis 命中与搜索索引查询。
+
+<a id="edit-azure-front-door"></a>
+
+**Azure · Front Door** · [`azure-front-door.isotopo.json`](/assets/plates/azure-front-door.isotopo.json)
+
+分别标出 DNS 查询和身份验证。
+
 ---
 
 ## Azure Private Link · Blob 可以连接，为什么 Key Vault 仍然超时？
@@ -21677,6 +21878,20 @@ isotopo serve duckdb-workbench.yaml
 
 [在 Studio 里操作](/zh/guides/studio) · [交付两种视图](/zh/guides/deliver) · [English](/examples/duckdb-workbench)
 
+## 在工程副本中试一试
+
+<a id="edit-duckdb"></a>
+
+**DuckDB** · [`duckdb.isotopo.json`](/assets/plates/duckdb.isotopo.json)
+
+突出本次分析使用的 S3 数据源。
+
+<a id="edit-duckdb-local"></a>
+
+**DuckDB · Local files** · [`duckdb-local.isotopo.json`](/assets/plates/duckdb-local.isotopo.json)
+
+突出从 Parquet 文件到 DuckDB 的进程内路径。
+
 ---
 
 ## E2B 沙箱 · 执行不受信任的代码时，结果如何回到应用？
@@ -21911,6 +22126,20 @@ isotopo studio gcp-sensors.isotopo.json
 [English](/examples/gcp-sensors) · [安装 iso-topology](/zh/getting-started/01-install) · [图库](/zh/gallery)
 
 [归档里有电表读数，为什么报表里没有？](/zh/solutions/industrial-iot)
+
+## 在工程副本中试一试
+
+<a id="edit-gcp-sensors"></a>
+
+**Google Cloud · Telemetry** · [`gcp-sensors.isotopo.json`](/assets/plates/gcp-sensors.isotopo.json)
+
+用两种线型区分原始事件归档和分析路径。
+
+<a id="edit-gcp-pipeline"></a>
+
+**Google Cloud · Streaming** · [`gcp-pipeline.isotopo.json`](/assets/plates/gcp-pipeline.isotopo.json)
+
+突出写入 BigQuery 的路径，弱化归档线。
 
 ---
 
@@ -22188,6 +22417,20 @@ Studio 会把接受的源码修改保存到绑定文件。修改后重新渲染�
 要让两张图共享副本清单并由 CI 一起更新，见[多视图一致性示例](../guides/keep-diagram-views-consistent.md)。
 
 [如果一个可用区离线，EKS 还能剩几个副本？](/zh/examples/eks-failure-domains)
+
+## 在工程副本中试一试
+
+<a id="edit-kubernetes-request"></a>
+
+**Kubernetes · Service** · [`kubernetes-request.isotopo.json`](/assets/plates/kubernetes-request.isotopo.json)
+
+将 Pod B 标为不可用，突出剩余请求路径。
+
+<a id="edit-kubernetes-ownership"></a>
+
+**Kubernetes · Ownership** · [`kubernetes-ownership.isotopo.json`](/assets/plates/kubernetes-ownership.isotopo.json)
+
+突出管理两个 Pod 的 ReplicaSet。
 
 ---
 
@@ -22909,27 +23152,27 @@ Source: https://iso-topology.beauty/zh/gallery
 
 </div>
 
-<p className="iso-instruction">复制修改要求和工程链接，交给 Agent。</p>
+<p className="iso-instruction">复制修改要求，交给 Agent。<a href="/zh/agent/skill">安装 Skill（可选）↗</a></p>
 
 <div className="iso-filters">
 
-<label>分类 <select><option value="All">全部</option><option value="AWS">AWS</option><option value="Azure">Azure</option><option value="Google Cloud">Google Cloud</option><option value="Data">数据</option><option value="AI">AI</option><option value="Infrastructure">基础设施</option></select></label><span aria-live="polite">35 个项目</span>
+<input type="search" aria-label="搜索工程" placeholder="搜索工程" /><label aria-label="分类"><select><option value="All">全部分类</option><option value="AWS">AWS</option><option value="Azure">Azure</option><option value="Google Cloud">Google Cloud</option><option value="Data">数据</option><option value="AI">AI</option><option value="Infrastructure">基础设施</option></select></label><label aria-label="任务"><select><option value="All">全部任务</option><option value="trace">追踪路径</option><option value="change">改动连接</option><option value="failure">验证故障</option><option value="handoff">交付方案</option></select></label><button type="button">重置</button><span aria-live="polite">35 个项目</span>
 
 </div>
 
 <div className="iso-print-grid">
 
-<div className="iso-print" data-category="Data">
+<div className="iso-print" data-category="Data" data-task="trace" data-name="ClickHouse clickhouse">
 
 <a className="iso-case-art" href="/assets/plates/clickhouse.svg" style={{ background: "#131313" }}><img src="/assets/plates/clickhouse.png" alt="ClickHouse 架构图" loading="eager" /></a>
 
 <div className="iso-print-caption">
 
-<h3><a href="/zh/articles/clickhouse-two-views">ClickHouse ↗</a></h3>
+<h3><a href="/zh/articles/clickhouse-two-views">追踪 ClickHouse 的数据流 ↗</a></h3>
 
 </div>
 
-<p className="iso-change">沿着数据接入到 BI 的路径加上高亮。</p>
+<p className="iso-change">沿着数据接入到 BI 的路径加上高亮。</p><p className="iso-check">分别找出写入 ClickHouse 的路径和 BI 发起的查询。</p>
 
 <div className="iso-print-actions">
 
@@ -22939,57 +23182,57 @@ Source: https://iso-topology.beauty/zh/gallery
 
 </div>
 
-<div className="iso-print" data-category="Azure">
+<div className="iso-print" data-category="Azure" data-task="change" data-name="Azure · Functions azure-jobs">
 
 <a className="iso-case-art" href="/assets/plates/azure-jobs.svg" style={{ background: "#081528" }}><img src="/assets/plates/azure-jobs.png" alt="Azure · Functions 架构图" loading="eager" /></a>
 
 <div className="iso-print-caption">
 
-<h3><a href="/zh/examples/azure-jobs">Azure · Functions ↗</a></h3>
+<h3><a href="/zh/examples/azure-jobs#edit-azure-jobs">标出 Azure Functions 的交接点 ↗</a></h3>
 
 </div>
 
-<p className="iso-change">标明队列把任务交给函数的位置。</p>
+<p className="iso-change">标明队列把任务交给函数的位置。</p><p className="iso-check">队列触发函数，遥测仍走另一条线。</p>
 
 <div className="iso-print-actions">
 
-<a href="/assets/plates/azure-jobs.isotopo.json" download="azure-jobs.isotopo.json">下载项目 ↓</a><button type="button" data-iso-copy="" aria-label="复制修改要求 · Azure · Functions" aria-live="polite">复制修改要求</button><a href="/zh/examples/azure-jobs">相关案例 →</a>
+<a href="/assets/plates/azure-jobs.isotopo.json" download="azure-jobs.isotopo.json">下载项目 ↓</a><button type="button" data-iso-copy="" aria-label="复制修改要求 · Azure · Functions" aria-live="polite">复制修改要求</button><a href="/zh/examples/azure-jobs#edit-azure-jobs">相关案例 →</a>
 
 </div>
 
 </div>
 
-<div className="iso-print" data-category="Data">
+<div className="iso-print" data-category="Data" data-task="trace" data-name="DuckDB duckdb">
 
 <a className="iso-case-art" href="/assets/plates/duckdb.svg" style={{ background: "#fafafa" }}><img src="/assets/plates/duckdb.png" alt="DuckDB 架构图" loading="eager" /></a>
 
 <div className="iso-print-caption">
 
-<h3><a href="/zh/examples/duckdb-workbench">DuckDB ↗</a></h3>
+<h3><a href="/zh/examples/duckdb-workbench#edit-duckdb">追踪 DuckDB 对 S3 的读取 ↗</a></h3>
 
 </div>
 
-<p className="iso-change">突出本次分析使用的 S3 数据源。</p>
+<p className="iso-change">突出本次分析使用的 S3 数据源。</p><p className="iso-check">突出 S3，同时保留本地文件入口。</p>
 
 <div className="iso-print-actions">
 
-<a href="/assets/plates/duckdb.isotopo.json" download="duckdb.isotopo.json">下载项目 ↓</a><button type="button" data-iso-copy="" aria-label="复制修改要求 · DuckDB" aria-live="polite">复制修改要求</button><a href="/zh/examples/duckdb-workbench">相关案例 →</a>
+<a href="/assets/plates/duckdb.isotopo.json" download="duckdb.isotopo.json">下载项目 ↓</a><button type="button" data-iso-copy="" aria-label="复制修改要求 · DuckDB" aria-live="polite">复制修改要求</button><a href="/zh/examples/duckdb-workbench#edit-duckdb">相关案例 →</a>
 
 </div>
 
 </div>
 
-<div className="iso-print" data-category="AWS">
+<div className="iso-print" data-category="AWS" data-task="failure" data-name="AWS · 双可用区 aws-dual-az">
 
 <a className="iso-case-art" href="/assets/plates/aws-dual-az.svg" style={{ background: "#f8f8f7" }}><img src="/assets/plates/aws-dual-az.png" alt="AWS · 双可用区 架构图" loading="lazy" /></a>
 
 <div className="iso-print-caption">
 
-<h3><a href="/zh/guides/agent-isometric-cloud-architecture">AWS · 双可用区 ↗</a></h3>
+<h3><a href="/zh/guides/agent-isometric-cloud-architecture">核对 AWS 跨区写入 ↗</a></h3>
 
 </div>
 
-<p className="iso-change">标出从 B 区到主库的订单写入。</p>
+<p className="iso-change">标出从 B 区到主库的订单写入。</p><p className="iso-check">B 区的写请求应到主库，备库不接收写入。</p>
 
 <div className="iso-print-actions">
 
@@ -22999,47 +23242,47 @@ Source: https://iso-topology.beauty/zh/gallery
 
 </div>
 
-<div className="iso-print" data-category="Data">
+<div className="iso-print" data-category="Data" data-task="handoff" data-name="Databricks databricks">
 
 <a className="iso-case-art" href="/assets/plates/databricks.svg" style={{ background: "#0b2026" }}><img src="/assets/plates/databricks.png" alt="Databricks 架构图" loading="lazy" /></a>
 
 <div className="iso-print-caption">
 
-<h3><a href="/zh/guides/styling">Databricks ↗</a></h3>
+<h3><a href="/zh/guides/styling#edit-databricks">标出 Delta 表的治理边界 ↗</a></h3>
 
 </div>
 
-<p className="iso-change">加粗 Unity Catalog 的轮廓，区别于计算节点。</p>
+<p className="iso-change">加粗 Unity Catalog 的轮廓，区别于计算节点。</p><p className="iso-check">让读者能在计算节点旁一眼找到 Unity Catalog。</p>
 
 <div className="iso-print-actions">
 
-<a href="/assets/plates/databricks.isotopo.json" download="databricks.isotopo.json">下载项目 ↓</a><button type="button" data-iso-copy="" aria-label="复制修改要求 · Databricks" aria-live="polite">复制修改要求</button><a href="/zh/guides/styling">相关案例 →</a>
+<a href="/assets/plates/databricks.isotopo.json" download="databricks.isotopo.json">下载项目 ↓</a><button type="button" data-iso-copy="" aria-label="复制修改要求 · Databricks" aria-live="polite">复制修改要求</button><a href="/zh/guides/styling#edit-databricks">相关案例 →</a>
 
 </div>
 
 </div>
 
-<div className="iso-print" data-category="Data">
+<div className="iso-print" data-category="Data" data-task="handoff" data-name="Snowflake snowflake">
 
 <a className="iso-case-art" href="/assets/plates/snowflake.svg" style={{ background: "#f2faff" }}><img src="/assets/plates/snowflake.png" alt="Snowflake 架构图" loading="lazy" /></a>
 
 <div className="iso-print-caption">
 
-<h3><a href="/zh/guides/styling">Snowflake ↗</a></h3>
+<h3><a href="/zh/guides/styling#edit-snowflake">标出 Agent 可读的 Snowflake 视图 ↗</a></h3>
 
 </div>
 
-<p className="iso-change">突出报表客户端依赖的授权视图。</p>
+<p className="iso-change">突出报表客户端依赖的授权视图。</p><p className="iso-check">从两个客户端反向找出获准访问的视图。</p>
 
 <div className="iso-print-actions">
 
-<a href="/assets/plates/snowflake.isotopo.json" download="snowflake.isotopo.json">下载项目 ↓</a><button type="button" data-iso-copy="" aria-label="复制修改要求 · Snowflake" aria-live="polite">复制修改要求</button><a href="/zh/guides/styling">相关案例 →</a>
+<a href="/assets/plates/snowflake.isotopo.json" download="snowflake.isotopo.json">下载项目 ↓</a><button type="button" data-iso-copy="" aria-label="复制修改要求 · Snowflake" aria-live="polite">复制修改要求</button><a href="/zh/guides/styling#edit-snowflake">相关案例 →</a>
 
 </div>
 
 </div>
 
-<div className="iso-print" data-category="AI">
+<div className="iso-print" data-category="AI" data-task="trace" data-name="LangChain · Agent 应用 langchain">
 
 <a className="iso-case-art" href="/assets/plates/langchain.svg" style={{ background: "#040a14" }}><img src="/assets/plates/langchain.png" alt="LangChain · Agent 应用 架构图" loading="lazy" /></a>
 
@@ -23059,13 +23302,13 @@ Source: https://iso-topology.beauty/zh/gallery
 
 </div>
 
-<div className="iso-print" data-category="Google Cloud">
+<div className="iso-print" data-category="Google Cloud" data-task="trace" data-name="Google Cloud · 遥测 gcp-sensors">
 
 <a className="iso-case-art" href="/assets/plates/gcp-sensors.svg" style={{ background: "#ffffff" }}><img src="/assets/plates/gcp-sensors.png" alt="Google Cloud · 遥测 架构图" loading="lazy" /></a>
 
 <div className="iso-print-caption">
 
-<h3><a href="/zh/examples/gcp-sensors">Google Cloud · 遥测 ↗</a></h3>
+<h3><a href="/zh/examples/gcp-sensors#edit-gcp-sensors">Google Cloud · 遥测 ↗</a></h3>
 
 </div>
 
@@ -23073,19 +23316,19 @@ Source: https://iso-topology.beauty/zh/gallery
 
 <div className="iso-print-actions">
 
-<a href="/assets/plates/gcp-sensors.isotopo.json" download="gcp-sensors.isotopo.json">下载项目 ↓</a><button type="button" data-iso-copy="" aria-label="复制修改要求 · Google Cloud · 遥测" aria-live="polite">复制修改要求</button><a href="/zh/examples/gcp-sensors">相关案例 →</a>
+<a href="/assets/plates/gcp-sensors.isotopo.json" download="gcp-sensors.isotopo.json">下载项目 ↓</a><button type="button" data-iso-copy="" aria-label="复制修改要求 · Google Cloud · 遥测" aria-live="polite">复制修改要求</button><a href="/zh/examples/gcp-sensors#edit-gcp-sensors">相关案例 →</a>
 
 </div>
 
 </div>
 
-<div className="iso-print" data-category="Infrastructure">
+<div className="iso-print" data-category="Infrastructure" data-task="failure" data-name="Kubernetes · Service kubernetes-request">
 
 <a className="iso-case-art" href="/assets/plates/kubernetes-request.svg" style={{ background: "#f7fbff" }}><img src="/assets/plates/kubernetes-request.png" alt="Kubernetes · Service 架构图" loading="lazy" /></a>
 
 <div className="iso-print-caption">
 
-<h3><a href="/zh/examples/kubernetes-architecture">Kubernetes · Service ↗</a></h3>
+<h3><a href="/zh/examples/kubernetes-architecture#edit-kubernetes-request">Kubernetes · Service ↗</a></h3>
 
 </div>
 
@@ -23093,13 +23336,13 @@ Source: https://iso-topology.beauty/zh/gallery
 
 <div className="iso-print-actions">
 
-<a href="/assets/plates/kubernetes-request.isotopo.json" download="kubernetes-request.isotopo.json">下载项目 ↓</a><button type="button" data-iso-copy="" aria-label="复制修改要求 · Kubernetes · Service" aria-live="polite">复制修改要求</button><a href="/zh/examples/kubernetes-architecture">相关案例 →</a>
+<a href="/assets/plates/kubernetes-request.isotopo.json" download="kubernetes-request.isotopo.json">下载项目 ↓</a><button type="button" data-iso-copy="" aria-label="复制修改要求 · Kubernetes · Service" aria-live="polite">复制修改要求</button><a href="/zh/examples/kubernetes-architecture#edit-kubernetes-request">相关案例 →</a>
 
 </div>
 
 </div>
 
-<div className="iso-print" data-category="AI">
+<div className="iso-print" data-category="AI" data-task="handoff" data-name="湖仓 Agent lakehouse">
 
 <a className="iso-case-art" href="/assets/plates/lakehouse.svg" style={{ background: "#f6f5ef" }}><img src="/assets/plates/lakehouse.png" alt="湖仓 Agent 架构图" loading="lazy" /></a>
 
@@ -23119,13 +23362,13 @@ Source: https://iso-topology.beauty/zh/gallery
 
 </div>
 
-<div className="iso-print" data-category="Data">
+<div className="iso-print" data-category="Data" data-task="trace" data-name="DuckDB · 本地文件 duckdb-local">
 
 <a className="iso-case-art" href="/assets/plates/duckdb-local.svg" style={{ background: "#f8f8f8" }}><img src="/assets/plates/duckdb-local.png" alt="DuckDB · 本地文件 架构图" loading="lazy" /></a>
 
 <div className="iso-print-caption">
 
-<h3><a href="/zh/examples/duckdb-workbench">DuckDB · 本地文件 ↗</a></h3>
+<h3><a href="/zh/examples/duckdb-workbench#edit-duckdb-local">DuckDB · 本地文件 ↗</a></h3>
 
 </div>
 
@@ -23133,19 +23376,19 @@ Source: https://iso-topology.beauty/zh/gallery
 
 <div className="iso-print-actions">
 
-<a href="/assets/plates/duckdb-local.isotopo.json" download="duckdb-local.isotopo.json">下载项目 ↓</a><button type="button" data-iso-copy="" aria-label="复制修改要求 · DuckDB · 本地文件" aria-live="polite">复制修改要求</button><a href="/zh/examples/duckdb-workbench">相关案例 →</a>
+<a href="/assets/plates/duckdb-local.isotopo.json" download="duckdb-local.isotopo.json">下载项目 ↓</a><button type="button" data-iso-copy="" aria-label="复制修改要求 · DuckDB · 本地文件" aria-live="polite">复制修改要求</button><a href="/zh/examples/duckdb-workbench#edit-duckdb-local">相关案例 →</a>
 
 </div>
 
 </div>
 
-<div className="iso-print" data-category="AWS">
+<div className="iso-print" data-category="AWS" data-task="failure" data-name="AWS · 死信队列 aws-events">
 
 <a className="iso-case-art" href="/assets/plates/aws-events.svg" style={{ background: "#f8f8f7" }}><img src="/assets/plates/aws-events.png" alt="AWS · 死信队列 架构图" loading="lazy" /></a>
 
 <div className="iso-print-caption">
 
-<h3><a href="/zh/guides/cloud-services">AWS · 死信队列 ↗</a></h3>
+<h3><a href="/zh/guides/cloud-services#edit-aws-events">AWS · 死信队列 ↗</a></h3>
 
 </div>
 
@@ -23153,19 +23396,19 @@ Source: https://iso-topology.beauty/zh/gallery
 
 <div className="iso-print-actions">
 
-<a href="/assets/plates/aws-events.isotopo.json" download="aws-events.isotopo.json">下载项目 ↓</a><button type="button" data-iso-copy="" aria-label="复制修改要求 · AWS · 死信队列" aria-live="polite">复制修改要求</button><a href="/zh/guides/cloud-services">相关案例 →</a>
+<a href="/assets/plates/aws-events.isotopo.json" download="aws-events.isotopo.json">下载项目 ↓</a><button type="button" data-iso-copy="" aria-label="复制修改要求 · AWS · 死信队列" aria-live="polite">复制修改要求</button><a href="/zh/guides/cloud-services#edit-aws-events">相关案例 →</a>
 
 </div>
 
 </div>
 
-<div className="iso-print" data-category="AWS">
+<div className="iso-print" data-category="AWS" data-task="trace" data-name="AWS · 流量入口 aws-ingress">
 
 <a className="iso-case-art" href="/assets/plates/aws-ingress.svg" style={{ background: "#f8f8f7" }}><img src="/assets/plates/aws-ingress.png" alt="AWS · 流量入口 架构图" loading="lazy" /></a>
 
 <div className="iso-print-caption">
 
-<h3><a href="/zh/guides/cloud-services">AWS · 流量入口 ↗</a></h3>
+<h3><a href="/zh/guides/cloud-services#edit-aws-ingress">AWS · 流量入口 ↗</a></h3>
 
 </div>
 
@@ -23173,13 +23416,13 @@ Source: https://iso-topology.beauty/zh/gallery
 
 <div className="iso-print-actions">
 
-<a href="/assets/plates/aws-ingress.isotopo.json" download="aws-ingress.isotopo.json">下载项目 ↓</a><button type="button" data-iso-copy="" aria-label="复制修改要求 · AWS · 流量入口" aria-live="polite">复制修改要求</button><a href="/zh/guides/cloud-services">相关案例 →</a>
+<a href="/assets/plates/aws-ingress.isotopo.json" download="aws-ingress.isotopo.json">下载项目 ↓</a><button type="button" data-iso-copy="" aria-label="复制修改要求 · AWS · 流量入口" aria-live="polite">复制修改要求</button><a href="/zh/guides/cloud-services#edit-aws-ingress">相关案例 →</a>
 
 </div>
 
 </div>
 
-<div className="iso-print" data-category="AWS">
+<div className="iso-print" data-category="AWS" data-task="trace" data-name="AWS · Confluence aws-confluence">
 
 <a className="iso-case-art" href="/assets/plates/aws-confluence.svg" style={{ background: "#f8f8f7" }}><img src="/assets/plates/aws-confluence.png" alt="AWS · Confluence 架构图" loading="lazy" /></a>
 
@@ -23199,13 +23442,13 @@ Source: https://iso-topology.beauty/zh/gallery
 
 </div>
 
-<div className="iso-print" data-category="AWS">
+<div className="iso-print" data-category="AWS" data-task="handoff" data-name="AWS · 集中日志 aws-accounts">
 
 <a className="iso-case-art" href="/assets/plates/aws-accounts.svg" style={{ background: "#f8f8f7" }}><img src="/assets/plates/aws-accounts.png" alt="AWS · 集中日志 架构图" loading="lazy" /></a>
 
 <div className="iso-print-caption">
 
-<h3><a href="/zh/guides/cloud-services">AWS · 集中日志 ↗</a></h3>
+<h3><a href="/zh/guides/cloud-services#edit-aws-accounts">AWS · 集中日志 ↗</a></h3>
 
 </div>
 
@@ -23213,13 +23456,13 @@ Source: https://iso-topology.beauty/zh/gallery
 
 <div className="iso-print-actions">
 
-<a href="/assets/plates/aws-accounts.isotopo.json" download="aws-accounts.isotopo.json">下载项目 ↓</a><button type="button" data-iso-copy="" aria-label="复制修改要求 · AWS · 集中日志" aria-live="polite">复制修改要求</button><a href="/zh/guides/cloud-services">相关案例 →</a>
+<a href="/assets/plates/aws-accounts.isotopo.json" download="aws-accounts.isotopo.json">下载项目 ↓</a><button type="button" data-iso-copy="" aria-label="复制修改要求 · AWS · 集中日志" aria-live="polite">复制修改要求</button><a href="/zh/guides/cloud-services#edit-aws-accounts">相关案例 →</a>
 
 </div>
 
 </div>
 
-<div className="iso-print" data-category="AWS">
+<div className="iso-print" data-category="AWS" data-task="failure" data-name="AWS · 结账流程 aws-failure-domains">
 
 <a className="iso-case-art" href="/assets/plates/aws-failure-domains.svg" style={{ background: "#f8f8f7" }}><img src="/assets/plates/aws-failure-domains.png" alt="AWS · 结账流程 架构图" loading="lazy" /></a>
 
@@ -23239,13 +23482,13 @@ Source: https://iso-topology.beauty/zh/gallery
 
 </div>
 
-<div className="iso-print" data-category="Azure">
+<div className="iso-print" data-category="Azure" data-task="trace" data-name="Azure · App Service azure-web">
 
 <a className="iso-case-art" href="/assets/plates/azure-web.svg" style={{ background: "#081528" }}><img src="/assets/plates/azure-web.png" alt="Azure · App Service 架构图" loading="lazy" /></a>
 
 <div className="iso-print-caption">
 
-<h3><a href="/zh/examples/azure-jobs">Azure · App Service ↗</a></h3>
+<h3><a href="/zh/examples/azure-jobs#edit-azure-web">Azure · App Service ↗</a></h3>
 
 </div>
 
@@ -23253,19 +23496,19 @@ Source: https://iso-topology.beauty/zh/gallery
 
 <div className="iso-print-actions">
 
-<a href="/assets/plates/azure-web.isotopo.json" download="azure-web.isotopo.json">下载项目 ↓</a><button type="button" data-iso-copy="" aria-label="复制修改要求 · Azure · App Service" aria-live="polite">复制修改要求</button><a href="/zh/examples/azure-jobs">相关案例 →</a>
+<a href="/assets/plates/azure-web.isotopo.json" download="azure-web.isotopo.json">下载项目 ↓</a><button type="button" data-iso-copy="" aria-label="复制修改要求 · Azure · App Service" aria-live="polite">复制修改要求</button><a href="/zh/examples/azure-jobs#edit-azure-web">相关案例 →</a>
 
 </div>
 
 </div>
 
-<div className="iso-print" data-category="Azure">
+<div className="iso-print" data-category="Azure" data-task="failure" data-name="Azure · 温备恢复 azure-recovery">
 
 <a className="iso-case-art" href="/assets/plates/azure-recovery.svg" style={{ background: "#081528" }}><img src="/assets/plates/azure-recovery.png" alt="Azure · 温备恢复 架构图" loading="lazy" /></a>
 
 <div className="iso-print-caption">
 
-<h3><a href="/zh/guides/cloud-services">Azure · 温备恢复 ↗</a></h3>
+<h3><a href="/zh/guides/cloud-services#edit-azure-recovery">Azure · 温备恢复 ↗</a></h3>
 
 </div>
 
@@ -23273,19 +23516,19 @@ Source: https://iso-topology.beauty/zh/gallery
 
 <div className="iso-print-actions">
 
-<a href="/assets/plates/azure-recovery.isotopo.json" download="azure-recovery.isotopo.json">下载项目 ↓</a><button type="button" data-iso-copy="" aria-label="复制修改要求 · Azure · 温备恢复" aria-live="polite">复制修改要求</button><a href="/zh/guides/cloud-services">相关案例 →</a>
+<a href="/assets/plates/azure-recovery.isotopo.json" download="azure-recovery.isotopo.json">下载项目 ↓</a><button type="button" data-iso-copy="" aria-label="复制修改要求 · Azure · 温备恢复" aria-live="polite">复制修改要求</button><a href="/zh/guides/cloud-services#edit-azure-recovery">相关案例 →</a>
 
 </div>
 
 </div>
 
-<div className="iso-print" data-category="Azure">
+<div className="iso-print" data-category="Azure" data-task="trace" data-name="Azure · 部署 azure-private-deployment">
 
 <a className="iso-case-art" href="/assets/plates/azure-private-deployment.svg" style={{ background: "#081528" }}><img src="/assets/plates/azure-private-deployment.png" alt="Azure · 部署 架构图" loading="lazy" /></a>
 
 <div className="iso-print-caption">
 
-<h3><a href="/zh/guides/design-architecture-before-terraform">Azure · 部署 ↗</a></h3>
+<h3><a href="/zh/guides/design-architecture-before-terraform#edit-azure-private-deployment">Azure · 部署 ↗</a></h3>
 
 </div>
 
@@ -23293,19 +23536,19 @@ Source: https://iso-topology.beauty/zh/gallery
 
 <div className="iso-print-actions">
 
-<a href="/assets/plates/azure-private-deployment.isotopo.json" download="azure-private-deployment.isotopo.json">下载项目 ↓</a><button type="button" data-iso-copy="" aria-label="复制修改要求 · Azure · 部署" aria-live="polite">复制修改要求</button><a href="/zh/guides/design-architecture-before-terraform">相关案例 →</a>
+<a href="/assets/plates/azure-private-deployment.isotopo.json" download="azure-private-deployment.isotopo.json">下载项目 ↓</a><button type="button" data-iso-copy="" aria-label="复制修改要求 · Azure · 部署" aria-live="polite">复制修改要求</button><a href="/zh/guides/design-architecture-before-terraform#edit-azure-private-deployment">相关案例 →</a>
 
 </div>
 
 </div>
 
-<div className="iso-print" data-category="Azure">
+<div className="iso-print" data-category="Azure" data-task="change" data-name="Azure · 私有访问 azure-private-runtime">
 
 <a className="iso-case-art" href="/assets/plates/azure-private-runtime.svg" style={{ background: "#081528" }}><img src="/assets/plates/azure-private-runtime.png" alt="Azure · 私有访问 架构图" loading="lazy" /></a>
 
 <div className="iso-print-caption">
 
-<h3><a href="/zh/guides/design-architecture-before-terraform">Azure · 私有访问 ↗</a></h3>
+<h3><a href="/zh/guides/design-architecture-before-terraform#edit-azure-private-runtime">Azure · 私有访问 ↗</a></h3>
 
 </div>
 
@@ -23313,19 +23556,19 @@ Source: https://iso-topology.beauty/zh/gallery
 
 <div className="iso-print-actions">
 
-<a href="/assets/plates/azure-private-runtime.isotopo.json" download="azure-private-runtime.isotopo.json">下载项目 ↓</a><button type="button" data-iso-copy="" aria-label="复制修改要求 · Azure · 私有访问" aria-live="polite">复制修改要求</button><a href="/zh/guides/design-architecture-before-terraform">相关案例 →</a>
+<a href="/assets/plates/azure-private-runtime.isotopo.json" download="azure-private-runtime.isotopo.json">下载项目 ↓</a><button type="button" data-iso-copy="" aria-label="复制修改要求 · Azure · 私有访问" aria-live="polite">复制修改要求</button><a href="/zh/guides/design-architecture-before-terraform#edit-azure-private-runtime">相关案例 →</a>
 
 </div>
 
 </div>
 
-<div className="iso-print" data-category="Azure">
+<div className="iso-print" data-category="Azure" data-task="change" data-name="Azure · 读取路径 azure-reads">
 
 <a className="iso-case-art" href="/assets/plates/azure-reads.svg" style={{ background: "#081528" }}><img src="/assets/plates/azure-reads.png" alt="Azure · 读取路径 架构图" loading="lazy" /></a>
 
 <div className="iso-print-caption">
 
-<h3><a href="/zh/examples/azure-jobs">Azure · 读取路径 ↗</a></h3>
+<h3><a href="/zh/examples/azure-jobs#edit-azure-reads">Azure · 读取路径 ↗</a></h3>
 
 </div>
 
@@ -23333,19 +23576,19 @@ Source: https://iso-topology.beauty/zh/gallery
 
 <div className="iso-print-actions">
 
-<a href="/assets/plates/azure-reads.isotopo.json" download="azure-reads.isotopo.json">下载项目 ↓</a><button type="button" data-iso-copy="" aria-label="复制修改要求 · Azure · 读取路径" aria-live="polite">复制修改要求</button><a href="/zh/examples/azure-jobs">相关案例 →</a>
+<a href="/assets/plates/azure-reads.isotopo.json" download="azure-reads.isotopo.json">下载项目 ↓</a><button type="button" data-iso-copy="" aria-label="复制修改要求 · Azure · 读取路径" aria-live="polite">复制修改要求</button><a href="/zh/examples/azure-jobs#edit-azure-reads">相关案例 →</a>
 
 </div>
 
 </div>
 
-<div className="iso-print" data-category="Azure">
+<div className="iso-print" data-category="Azure" data-task="trace" data-name="Azure · Front Door azure-front-door">
 
 <a className="iso-case-art" href="/assets/plates/azure-front-door.svg" style={{ background: "#081528" }}><img src="/assets/plates/azure-front-door.png" alt="Azure · Front Door 架构图" loading="lazy" /></a>
 
 <div className="iso-print-caption">
 
-<h3><a href="/zh/examples/azure-jobs">Azure · Front Door ↗</a></h3>
+<h3><a href="/zh/examples/azure-jobs#edit-azure-front-door">Azure · Front Door ↗</a></h3>
 
 </div>
 
@@ -23353,13 +23596,13 @@ Source: https://iso-topology.beauty/zh/gallery
 
 <div className="iso-print-actions">
 
-<a href="/assets/plates/azure-front-door.isotopo.json" download="azure-front-door.isotopo.json">下载项目 ↓</a><button type="button" data-iso-copy="" aria-label="复制修改要求 · Azure · Front Door" aria-live="polite">复制修改要求</button><a href="/zh/examples/azure-jobs">相关案例 →</a>
+<a href="/assets/plates/azure-front-door.isotopo.json" download="azure-front-door.isotopo.json">下载项目 ↓</a><button type="button" data-iso-copy="" aria-label="复制修改要求 · Azure · Front Door" aria-live="polite">复制修改要求</button><a href="/zh/examples/azure-jobs#edit-azure-front-door">相关案例 →</a>
 
 </div>
 
 </div>
 
-<div className="iso-print" data-category="Azure">
+<div className="iso-print" data-category="Azure" data-task="trace" data-name="Azure · 中心辐射型网络 azure-hub">
 
 <a className="iso-case-art" href="/assets/plates/azure-hub.svg" style={{ background: "#081528" }}><img src="/assets/plates/azure-hub.png" alt="Azure · 中心辐射型网络 架构图" loading="lazy" /></a>
 
@@ -23379,7 +23622,7 @@ Source: https://iso-topology.beauty/zh/gallery
 
 </div>
 
-<div className="iso-print" data-category="Azure">
+<div className="iso-print" data-category="Azure" data-task="trace" data-name="Azure · 混合 DNS hybrid-tunnel">
 
 <a className="iso-case-art" href="/assets/plates/hybrid-tunnel.svg" style={{ background: "#081528" }}><img src="/assets/plates/hybrid-tunnel.png" alt="Azure · 混合 DNS 架构图" loading="lazy" /></a>
 
@@ -23399,13 +23642,13 @@ Source: https://iso-topology.beauty/zh/gallery
 
 </div>
 
-<div className="iso-print" data-category="Google Cloud">
+<div className="iso-print" data-category="Google Cloud" data-task="handoff" data-name="Google Cloud · 流处理 gcp-pipeline">
 
 <a className="iso-case-art" href="/assets/plates/gcp-pipeline.svg" style={{ background: "#ffffff" }}><img src="/assets/plates/gcp-pipeline.png" alt="Google Cloud · 流处理 架构图" loading="lazy" /></a>
 
 <div className="iso-print-caption">
 
-<h3><a href="/zh/examples/gcp-sensors">Google Cloud · 流处理 ↗</a></h3>
+<h3><a href="/zh/examples/gcp-sensors#edit-gcp-pipeline">Google Cloud · 流处理 ↗</a></h3>
 
 </div>
 
@@ -23413,19 +23656,19 @@ Source: https://iso-topology.beauty/zh/gallery
 
 <div className="iso-print-actions">
 
-<a href="/assets/plates/gcp-pipeline.isotopo.json" download="gcp-pipeline.isotopo.json">下载项目 ↓</a><button type="button" data-iso-copy="" aria-label="复制修改要求 · Google Cloud · 流处理" aria-live="polite">复制修改要求</button><a href="/zh/examples/gcp-sensors">相关案例 →</a>
+<a href="/assets/plates/gcp-pipeline.isotopo.json" download="gcp-pipeline.isotopo.json">下载项目 ↓</a><button type="button" data-iso-copy="" aria-label="复制修改要求 · Google Cloud · 流处理" aria-live="polite">复制修改要求</button><a href="/zh/examples/gcp-sensors#edit-gcp-pipeline">相关案例 →</a>
 
 </div>
 
 </div>
 
-<div className="iso-print" data-category="Google Cloud">
+<div className="iso-print" data-category="Google Cloud" data-task="change" data-name="Google Cloud · GKE gcp-container">
 
 <a className="iso-case-art" href="/assets/plates/gcp-container.svg" style={{ background: "#ffffff" }}><img src="/assets/plates/gcp-container.png" alt="Google Cloud · GKE 架构图" loading="lazy" /></a>
 
 <div className="iso-print-caption">
 
-<h3><a href="/zh/guides/cloud-services">Google Cloud · GKE ↗</a></h3>
+<h3><a href="/zh/guides/cloud-services#edit-gcp-container">Google Cloud · GKE ↗</a></h3>
 
 </div>
 
@@ -23433,19 +23676,19 @@ Source: https://iso-topology.beauty/zh/gallery
 
 <div className="iso-print-actions">
 
-<a href="/assets/plates/gcp-container.isotopo.json" download="gcp-container.isotopo.json">下载项目 ↓</a><button type="button" data-iso-copy="" aria-label="复制修改要求 · Google Cloud · GKE" aria-live="polite">复制修改要求</button><a href="/zh/guides/cloud-services">相关案例 →</a>
+<a href="/assets/plates/gcp-container.isotopo.json" download="gcp-container.isotopo.json">下载项目 ↓</a><button type="button" data-iso-copy="" aria-label="复制修改要求 · Google Cloud · GKE" aria-live="polite">复制修改要求</button><a href="/zh/guides/cloud-services#edit-gcp-container">相关案例 →</a>
 
 </div>
 
 </div>
 
-<div className="iso-print" data-category="Google Cloud">
+<div className="iso-print" data-category="Google Cloud" data-task="failure" data-name="Google Cloud · 区域 API gcp-regions">
 
 <a className="iso-case-art" href="/assets/plates/gcp-regions.svg" style={{ background: "#ffffff" }}><img src="/assets/plates/gcp-regions.png" alt="Google Cloud · 区域 API 架构图" loading="lazy" /></a>
 
 <div className="iso-print-caption">
 
-<h3><a href="/zh/guides/cloud-services">Google Cloud · 区域 API ↗</a></h3>
+<h3><a href="/zh/guides/cloud-services#edit-gcp-regions">Google Cloud · 区域 API ↗</a></h3>
 
 </div>
 
@@ -23453,13 +23696,13 @@ Source: https://iso-topology.beauty/zh/gallery
 
 <div className="iso-print-actions">
 
-<a href="/assets/plates/gcp-regions.isotopo.json" download="gcp-regions.isotopo.json">下载项目 ↓</a><button type="button" data-iso-copy="" aria-label="复制修改要求 · Google Cloud · 区域 API" aria-live="polite">复制修改要求</button><a href="/zh/guides/cloud-services">相关案例 →</a>
+<a href="/assets/plates/gcp-regions.isotopo.json" download="gcp-regions.isotopo.json">下载项目 ↓</a><button type="button" data-iso-copy="" aria-label="复制修改要求 · Google Cloud · 区域 API" aria-live="polite">复制修改要求</button><a href="/zh/guides/cloud-services#edit-gcp-regions">相关案例 →</a>
 
 </div>
 
 </div>
 
-<div className="iso-print" data-category="Data">
+<div className="iso-print" data-category="Data" data-task="change" data-name="数据管道 data-pipeline">
 
 <a className="iso-case-art" href="/assets/plates/data-pipeline.svg" style={{ background: "#192420" }}><img src="/assets/plates/data-pipeline.png" alt="数据管道 架构图" loading="lazy" /></a>
 
@@ -23479,7 +23722,7 @@ Source: https://iso-topology.beauty/zh/gallery
 
 </div>
 
-<div className="iso-print" data-category="Data">
+<div className="iso-print" data-category="Data" data-task="trace" data-name="星型模型 star-schema">
 
 <a className="iso-case-art" href="/assets/plates/star-schema.svg" style={{ background: "#fff9ea" }}><img src="/assets/plates/star-schema.png" alt="星型模型 架构图" loading="lazy" /></a>
 
@@ -23499,7 +23742,7 @@ Source: https://iso-topology.beauty/zh/gallery
 
 </div>
 
-<div className="iso-print" data-category="Data">
+<div className="iso-print" data-category="Data" data-task="trace" data-name="雪花模型 snowflake-schema">
 
 <a className="iso-case-art" href="/assets/plates/snowflake-schema.svg" style={{ background: "#fff9ea" }}><img src="/assets/plates/snowflake-schema.png" alt="雪花模型 架构图" loading="lazy" /></a>
 
@@ -23519,13 +23762,13 @@ Source: https://iso-topology.beauty/zh/gallery
 
 </div>
 
-<div className="iso-print" data-category="Infrastructure">
+<div className="iso-print" data-category="Infrastructure" data-task="handoff" data-name="Kubernetes · 资源归属 kubernetes-ownership">
 
 <a className="iso-case-art" href="/assets/plates/kubernetes-ownership.svg" style={{ background: "#f7fbff" }}><img src="/assets/plates/kubernetes-ownership.png" alt="Kubernetes · 资源归属 架构图" loading="lazy" /></a>
 
 <div className="iso-print-caption">
 
-<h3><a href="/zh/examples/kubernetes-architecture">Kubernetes · 资源归属 ↗</a></h3>
+<h3><a href="/zh/examples/kubernetes-architecture#edit-kubernetes-ownership">Kubernetes · 资源归属 ↗</a></h3>
 
 </div>
 
@@ -23533,13 +23776,13 @@ Source: https://iso-topology.beauty/zh/gallery
 
 <div className="iso-print-actions">
 
-<a href="/assets/plates/kubernetes-ownership.isotopo.json" download="kubernetes-ownership.isotopo.json">下载项目 ↓</a><button type="button" data-iso-copy="" aria-label="复制修改要求 · Kubernetes · 资源归属" aria-live="polite">复制修改要求</button><a href="/zh/examples/kubernetes-architecture">相关案例 →</a>
+<a href="/assets/plates/kubernetes-ownership.isotopo.json" download="kubernetes-ownership.isotopo.json">下载项目 ↓</a><button type="button" data-iso-copy="" aria-label="复制修改要求 · Kubernetes · 资源归属" aria-live="polite">复制修改要求</button><a href="/zh/examples/kubernetes-architecture#edit-kubernetes-ownership">相关案例 →</a>
 
 </div>
 
 </div>
 
-<div className="iso-print" data-category="AI">
+<div className="iso-print" data-category="AI" data-task="trace" data-name="检索增强生成 rag">
 
 <a className="iso-case-art" href="/assets/plates/rag.svg" style={{ background: "#0b1325" }}><img src="/assets/plates/rag.png" alt="检索增强生成 架构图" loading="lazy" /></a>
 
@@ -23559,7 +23802,7 @@ Source: https://iso-topology.beauty/zh/gallery
 
 </div>
 
-<div className="iso-print" data-category="Infrastructure">
+<div className="iso-print" data-category="Infrastructure" data-task="trace" data-name="后台任务 report-generation">
 
 <a className="iso-case-art" href="/assets/plates/report-generation.svg" style={{ background: "#fff5dc" }}><img src="/assets/plates/report-generation.png" alt="后台任务 架构图" loading="lazy" /></a>
 
@@ -23579,7 +23822,7 @@ Source: https://iso-topology.beauty/zh/gallery
 
 </div>
 
-<div className="iso-print" data-category="Infrastructure">
+<div className="iso-print" data-category="Infrastructure" data-task="trace" data-name="家庭实验室 home-lab">
 
 <a className="iso-case-art" href="/assets/plates/home-lab.svg" style={{ background: "#fcf6e8" }}><img src="/assets/plates/home-lab.png" alt="家庭实验室 架构图" loading="lazy" /></a>
 
@@ -23599,7 +23842,7 @@ Source: https://iso-topology.beauty/zh/gallery
 
 </div>
 
-<div className="iso-print" data-category="Infrastructure">
+<div className="iso-print" data-category="Infrastructure" data-task="failure" data-name="缓存查询 service-with-cache">
 
 <a className="iso-case-art" href="/assets/plates/service-with-cache.svg" style={{ background: "#171929" }}><img src="/assets/plates/service-with-cache.png" alt="缓存查询 架构图" loading="lazy" /></a>
 
@@ -23620,6 +23863,8 @@ Source: https://iso-topology.beauty/zh/gallery
 </div>
 
 </div>
+
+<a className="iso-mobile-setup" href="/zh/agent/skill">安装 Skill（可选） ↗</a>
 
 <div className="iso-collection-intro" id="walkthroughs">
 
@@ -25982,6 +26227,44 @@ https://iso-topology.beauty/zh/guides/cloud-services
 - [oci-vcn](/assets/cloud/oci-vcn.isotopo.json)
 - [openstack-tenant](/assets/cloud/openstack-tenant.isotopo.json)
 
+## 在工程副本中试一试
+
+<a id="edit-aws-events"></a>
+
+**AWS · Dead letters** · [`aws-events.isotopo.json`](/assets/plates/aws-events.isotopo.json)
+
+突出订单处理失败后的死信路径。
+
+<a id="edit-aws-ingress"></a>
+
+**AWS · Ingress** · [`aws-ingress.isotopo.json`](/assets/plates/aws-ingress.isotopo.json)
+
+突出经由 Proxy A 到内部负载均衡器的路径。
+
+<a id="edit-aws-accounts"></a>
+
+**AWS · Central logging** · [`aws-accounts.isotopo.json`](/assets/plates/aws-accounts.isotopo.json)
+
+区分日志投递和业务流量。
+
+<a id="edit-azure-recovery"></a>
+
+**Azure · Warm standby** · [`azure-recovery.isotopo.json`](/assets/plates/azure-recovery.isotopo.json)
+
+用虚线标出备用区域的路径。
+
+<a id="edit-gcp-container"></a>
+
+**Google Cloud · GKE** · [`gcp-container.isotopo.json`](/assets/plates/gcp-container.isotopo.json)
+
+分别标注 GKE 读取数据库和对象存储的连接。
+
+<a id="edit-gcp-regions"></a>
+
+**Google Cloud · Regional APIs** · [`gcp-regions.isotopo.json`](/assets/plates/gcp-regions.isotopo.json)
+
+突出西部区域及其本地存储桶。
+
 ---
 
 ## 给连线选端口、转折和避障方式
@@ -26235,6 +26518,20 @@ Studio 把修改保存到所服务的源文件。需要保留项目布局状态�
 
 设计通过后再创建基础设施，把实际测试结果附到评审记录。分阶段实施可以使用[当前、过渡与目标视图](./current-and-target-architecture.md)；运行和部署图共享组件时，参考[保持多个视图一致](./keep-diagram-views-consistent.md)。
 
+## 在工程副本中试一试
+
+<a id="edit-azure-private-deployment"></a>
+
+**Azure · Deployment** · [`azure-private-deployment.isotopo.json`](/assets/plates/azure-private-deployment.isotopo.json)
+
+追踪构建机到私有部署端点的路径。
+
+<a id="edit-azure-private-runtime"></a>
+
+**Azure · Private access** · [`azure-private-runtime.isotopo.json`](/assets/plates/azure-private-runtime.isotopo.json)
+
+用颜色区分入站请求和出站集成。
+
 ---
 
 ## AI 画完的架构图，怎样继续手动编辑和交给 Agent 修改？
@@ -26350,6 +26647,17 @@ isotopo studio out/payment/diagram.isotopo.json
 ```
 
 换成自己的目录和带版本的服务 ID。[适配器](https://github.com/NexusFox88/iso-topology-diagrams-example/tree/main/network-events/EVENTCATALOG.md)按声明的关系出图。Studio 修改导出的副本，原目录保持不变。
+
+## 在自己的工具里切换视图
+
+在上面的 `network-events` 目录中，使用 Node.js 24 和 `isotopo` 0.31.0。下面的命令用随仓库提供的付款工程生成两个视图。要接入自己的目录，把输入换成 `out/payment/diagram.isotopo.json`。
+
+```sh
+node ../graph-view/render.mjs focused/payment/diagram.isotopo.json ../graph-view/bundle.json
+python3 -m http.server 8080 --bind 127.0.0.1 --directory ../graph-view
+```
+
+打开 [本地示例](http://127.0.0.1:8080/)，选中付款前的事件，切换到 2.5D。两张图用同一 ID 保持选中状态。将[组件](https://github.com/NexusFox88/iso-topology-diagrams-example/tree/main/graph-view)放到服务详情页，监听 `node-change` 来同步侧栏。生成文件包含完整工程，请按源数据的访问权限分发。
 
 ## Quarkus
 
@@ -27933,6 +28241,20 @@ theme:
 ```
 
 [English](/guides/styling)
+
+## 在工程副本中试一试
+
+<a id="edit-databricks"></a>
+
+**Databricks** · [`databricks.isotopo.json`](/assets/plates/databricks.isotopo.json)
+
+加粗 Unity Catalog 的轮廓，区别于计算节点。
+
+<a id="edit-snowflake"></a>
+
+**Snowflake** · [`snowflake.isotopo.json`](/assets/plates/snowflake.isotopo.json)
+
+突出报表客户端依赖的授权视图。
 
 ---
 
@@ -31969,6 +32291,36 @@ Source: https://iso-topology.beauty/zh/solutions/office-network
 
 要到现场接线？[先查哪些设备会掉线，再打印两台机柜的正视图和端口表](/zh/guides/switch-shutdown)。
 
+**哪张图接对了 B08？** 两张图的起点、终点和走线都一样。沿着橙线找 C17，点图放大。
+
+<div className="iso-jack-pair">
+<a href="/assets/office-network/candidate-a-flat.svg"><img src="/assets/office-network/candidate-a-flat.png" alt="A · C17" />A ↗</a>
+<a href="/assets/office-network/office-network-flat.svg"><img src="/assets/office-network/office-network-flat.png" alt="B · C17" />B ↗</a>
+</div>
+
+<Accordion title="核对端口表和工单">
+
+| C17 | Access B | Build 02 |
+| --- | --- | --- |
+| A | B07 | port-left |
+| B | **B08** | port-left |
+
+**选 B。** 两份工程的端点检查都会通过。下载[方案 A](/assets/office-network/candidate-a.isotopo.json) 和[方案 B](/assets/office-network/office-network.isotopo.json)，对照线缆标签，再看下方的换线回放。
+
+```sh
+python3 - <<'PYTHON'
+import json
+for name in ('candidate-a', 'office-network'):
+    with open(name + '.isotopo.json', encoding='utf-8') as f:
+        lines = json.load(f)['source'].splitlines()
+    print(name, [line.strip() for line in lines if 'C17' in line])
+PYTHON
+```
+
+对照[CI diff](https://github.com/NexusFox88/iso-topology-diagrams-example/pull/3) · [独立网络实验](https://github.com/NexusFox88/iso-topology-diagrams-example/tree/main/network-events?utm_source=docs&utm_medium=lab&utm_campaign=c17)
+
+</Accordion>
+
 <video data-caption-en="https://nexusfox88.github.io/iso-topology/files/99bb247db95c67bc81e8afa2c23caf162ac9a8d5bdc558a52ed3fb3f2b8e4826/c17-en.vtt" data-caption-zh="https://nexusfox88.github.io/iso-topology/files/63c4b47cfe79b99c01d225a74c51eea5d7cbc0bda4f252249b781884076c6af0/c17-zh.vtt" controls crossOrigin="anonymous" playsInline preload="metadata" width="100%" aria-label="C17 从 Access A 拔下，短暂断开后接到 Access B">
   <source src="/assets/office-network/c17.mp4" type="video/mp4" />
   <track kind="captions" src="https://nexusfox88.github.io/iso-topology/files/99bb247db95c67bc81e8afa2c23caf162ac9a8d5bdc558a52ed3fb3f2b8e4826/c17-en.vtt" srcLang="en" label="English" />
@@ -31997,8 +32349,6 @@ Source: https://iso-topology.beauty/zh/solutions/office-network
 ## 60 秒，能找出接错的端口吗？
 
 [下载免安装练习](https://github.com/NexusFox88/iso-topology-diagrams-example/releases/download/office-c17-preview.1/Trace-C17.zip)，完整解压后打开 `zh.html`。从换线前的机架图开始，沿橙色网线找到两端，再打开接线图核对端口号。
-
-工单指定的是 **B08**。两份方案都接到了 Access B。分别打开报告，勾选 **Focus on cable endpoints** 放大两端。你会批准哪一份？
 
 [看 26 秒实录](https://github.com/NexusFox88/iso-topology-diagrams-example/releases/download/office-c17-preview.1/C17.mp4) · [中文字幕](https://github.com/NexusFox88/iso-topology-diagrams-example/releases/download/office-c17-preview.1/C17.zh.vtt) · [查看实际 PR](https://github.com/NexusFox88/iso-topology-diagrams-example/pull/3)
 

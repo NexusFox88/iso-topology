@@ -33,3 +33,17 @@ isotopo studio gcp-sensors.isotopo.json
 [English](/examples/gcp-sensors) · [安装 iso-topology](/zh/getting-started/01-install) · [图库](/zh/gallery)
 
 [归档里有电表读数，为什么报表里没有？](/zh/solutions/industrial-iot)
+
+## 在工程副本中试一试
+
+<a id="edit-gcp-sensors"></a>
+
+**Google Cloud · Telemetry** · [`gcp-sensors.isotopo.json`](/assets/plates/gcp-sensors.isotopo.json)
+
+用两种线型区分原始事件归档和分析路径。
+
+<a id="edit-gcp-pipeline"></a>
+
+**Google Cloud · Streaming** · [`gcp-pipeline.isotopo.json`](/assets/plates/gcp-pipeline.isotopo.json)
+
+突出写入 BigQuery 的路径，弱化归档线。

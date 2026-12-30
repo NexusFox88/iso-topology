@@ -35,3 +35,17 @@ This is a smaller working version of the [draw.io sensor stream template](https:
 To check what reaches the model, [trace a policy revision from AlloyDB to Gemini](/examples/google-cloud-rag-evaluation).
 
 [Why are meter readings missing from BigQuery?](/solutions/industrial-iot)
+
+## Try a change on a copy
+
+<a id="edit-gcp-sensors"></a>
+
+**Google Cloud · Telemetry** · [`gcp-sensors.isotopo.json`](/assets/plates/gcp-sensors.isotopo.json)
+
+Distinguish raw event storage from the analytics path.
+
+<a id="edit-gcp-pipeline"></a>
+
+**Google Cloud · Streaming** · [`gcp-pipeline.isotopo.json`](/assets/plates/gcp-pipeline.isotopo.json)
+
+Highlight the path into BigQuery and dim the archive path.
