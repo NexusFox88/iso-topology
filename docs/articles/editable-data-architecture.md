@@ -9,6 +9,8 @@ keywords: ["DuckDB architecture", "Databricks architecture", "Snowflake architec
 "twitter:card": "summary_large_image"
 ---
 
+<div className="iso-post-meta"><a href="/blog">All posts</a><a href="/zh/articles/editable-data-architecture" hrefLang="zh">简体中文</a></div>
+
 Project disclosure: This article is part of iso-topology’s project materials. AI was used to draft and edit the text and author the diagram sources and composition script.
 
 ![DuckDB, Databricks, and Snowflake in three distinct diagram styles.](https://iso-topology.beauty/assets/articles/room-to-dream/00-cover.png)
@@ -98,3 +100,5 @@ A polished diagram can still hold an unfinished idea. Share its source, and some
 [Download all five illustrations and sources](https://nexusfox88.github.io/iso-topology/files/97705f053ce7693f26a45751f0df4df80354bc5e132f4838f37c8a2bf13e23ca/sources.zip) · [Browse the scene JSON and composition script](https://github.com/NexusFox88/iso-topology/tree/main/tools/gen-doc-images/editorial/room-to-dream) · [Open the local editing workflow](/guides/studio)
 
 The source directory records the renderer revision, font requirements, rebuild command, and the scope of the reproducibility check.
+
+<div role="navigation" className="iso-next-post" aria-label="More from the blog"><a href="/articles/sql-agent-diagram-review"><small>Read next</small>Did the agent rename a SQL check or bypass it? →</a></div>

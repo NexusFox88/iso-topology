@@ -4,6 +4,8 @@ sidebarTitle: "在 VS Code 追踪请求"
 description: "在 VS Code 中沿 Service 找到两个 Pod，从图上跳到 YAML，改一个名字并核对两张图。"
 ---
 
+<div className="iso-post-meta"><a href="/zh/blog">全部文章</a><a href="/articles/kubernetes-diagram-vscode" hrefLang="en">English</a></div>
+
 同事看着演示图问，Pod B 要经过 Pod A 才能收到请求吗？它们在图上挨得很近。沿线看，这个例子里 Service 分别连向两个 Pod，A 和 B 之间没有直连。
 
 [安装 iso-topology](https://marketplace.visualstudio.com/items?itemName=NexusFox88.iso-topology) · [下载四节点工程](/assets/plates/kubernetes-request.isotopo.json)
@@ -33,3 +35,5 @@ service → pod_b
 回到 **Plan**，再数一次 Service 的两条出线。把这张平面图放进值班手册。开会讲解请求去向时，从同一个工程导出等距图。
 
 [练习改名并核对连线](/zh/integrations/vscode) · [检查真正改线的情况](/zh/articles/pipeline-diagram-diff)
+
+<div role="navigation" className="iso-next-post" aria-label="继续阅读"><a href="/zh/articles/clickhouse-two-views"><small>接着读</small>同一份 ClickHouse 工程怎样用于值班和评审？ →</a></div>

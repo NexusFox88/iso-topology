@@ -4,6 +4,8 @@ sidebarTitle: "ClickHouse 双视图"
 description: "从平面图核对写入和查询，在 VS Code 里从同一份 ClickHouse 工程导出演示用等距图。"
 ---
 
+<div className="iso-post-meta"><a href="/zh/blog">全部文章</a><a href="/articles/clickhouse-two-views" hrefLang="en">English</a></div>
+
 值班时，同事需要查清谁在查询 ClickHouse，谁在送入数据。设计评审时，大家更关心分析平台内部有哪些能力。一张截图很难同时回答这两个问题。
 
 [下载可编辑工程](/assets/plates/clickhouse.isotopo.json) · [安装 iso-topology](https://marketplace.visualstudio.com/items?itemName=NexusFox88.iso-topology)
@@ -29,3 +31,5 @@ description: "从平面图核对写入和查询，在 VS Code 里从同一份 Cl
 在副本中把 **App clients** 改成 **APIs**。保存并重新打开，分别检查两种视图。两份导出都应出现新名字，源码只改了一处。旧文件不会自动更新。如果仓库保存图片，就在同一份 PR 中从该版本重新导出两张。
 
 [打开编辑器指南](/zh/integrations/vscode) · [检查一条数据路径](/zh/articles/pipeline-diagram-diff)
+
+<div role="navigation" className="iso-next-post" aria-label="继续阅读"><a href="/zh/articles/mermaid-to-isometric-architecture-diagrams"><small>接着读</small>从 Mermaid 到等距图，架构变了吗？ →</a></div>

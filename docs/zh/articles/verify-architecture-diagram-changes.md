@@ -4,6 +4,8 @@ sidebarTitle: "在 CI 中检查架构图"
 description: "用一份可运行的读写分流练习，检查订单写入、报表查询、连接端口和节点位置，复现一次失败的架构图评审。"
 ---
 
+<div className="iso-post-meta"><a href="/zh/blog">全部文章</a><a href="/articles/verify-architecture-diagram-changes" hrefLang="en">English</a></div>
+
 评审一张读写分流图时，同事说只把报表查询切到了副本。图里还是四个节点、三条连线。放大看才发现，订单写入也跟着去了副本。
 
 先看批准的走法。Orders 写入 Primary，Primary 复制到 Replica。只有能接受复制延迟的报表查询才走绿色这条线。
@@ -106,3 +108,5 @@ jobs:
 [顾客已付款，订单为什么还在等待？](/zh/solutions/payment-processing)
 
 [找出连线数量没变的绕行](/zh/articles/pipeline-diagram-diff)
+
+<div role="navigation" className="iso-next-post" aria-label="继续阅读"><a href="/zh/articles/edit-architecture-diagrams-with-ai"><small>接着读</small>给架构图增加队列，保留已有布局 →</a></div>

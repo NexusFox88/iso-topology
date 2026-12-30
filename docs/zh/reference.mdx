@@ -1,0 +1,39 @@
+---
+title: "技术参考"
+sidebarTitle: "命令、图源与接口"
+description: "查找常用命令、输出文件和接入方式。完整的参数表和接口定义链接到英文原文。"
+---
+
+## 常用命令
+
+在[安装 CLI](/zh/getting-started/01-install) 后，从[图库](/zh/gallery)下载一份项目。下面的示例使用 [aws-dual-az.isotopo.json](/assets/plates/aws-dual-az.isotopo.json)。
+
+| 目的 | 命令 |
+| --- | --- |
+| 检查本地工具和 MCP 服务 | `isotopo doctor` |
+| 查看支持的客户端 | `isotopo setup --list` |
+| 预览 Codex 的配置 | `isotopo setup codex --print` |
+| 打开可编辑工程 | `isotopo studio aws-dual-az.isotopo.json` |
+| 渲染并保存项目 | `isotopo design aws-dual-az.isotopo.json out` |
+
+编辑前建议先复制原文件。Studio 会把接受的修改写回打开的工程。查阅[完整命令和选项（英文）](/reference/cli)。
+
+## 导出文件
+
+运行上面的 `design` 命令后，到 `out` 目录查找以下文件。
+
+- `topology.svg` 用于 README 和评审材料。
+- `project.isotopo.json` 保存图源和布局状态，交给同事或 Agent 继续修改。
+- `report.json` 包含渲染与诊断信息，适合在评审时核对。
+
+详见[文件清单（英文）](/reference/output-layout)、[诊断说明（英文）](/reference/diagnostics)和[编辑操作（英文）](/reference/editing)。
+
+## 图源和样式
+
+可以先用 [D2 画一张小图](/zh/articles/architecture-diagram-from-text)。需要明确控制分组、端口或位置时，参考[架构图构建指南](/zh/guides/build)。以下为英文规范。
+
+[D2](/reference/dsl-d2) · [YAML](/reference/dsl-yaml) · [形状和几何](/reference/shapes-geometry) · [主题](/reference/dsl-theme) · [图标](/agent/ICONS)
+
+## 程序和 Agent
+
+在 Go 程序中调用渲染器，请查阅 [Go API（英文）](/reference/api)。要让已有 Agent 调用本机工具，先[选择客户端](/zh/integrations)，再核对 [MCP 协议和工具（英文）](/agent/MCP)。

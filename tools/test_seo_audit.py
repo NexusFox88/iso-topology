@@ -161,9 +161,10 @@ class AuditTest(unittest.TestCase):
 
 
 class CoreDiscoveryTest(unittest.TestCase):
-    def test_homepage_links_are_in_both_source_pages(self):
+    def test_landing_pages_link_to_their_guides_in_both_languages(self):
         docs = Path(__file__).resolve().parents[1] / "docs"
-        for route, source in (("/", "index.mdx"), ("/zh", "zh/index.mdx")):
+        for route in ("/", "/zh", "/integrations", "/zh/integrations", "/blog", "/zh/blog"):
+            source = {"/": "index", "/zh": "zh/index"}.get(route, route.lstrip("/")) + ".mdx"
             with self.subTest(route=route):
                 page = (docs / source).read_text(encoding="utf-8")
                 body = f'<div id="content">{page}</div>'

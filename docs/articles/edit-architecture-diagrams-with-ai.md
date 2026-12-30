@@ -4,6 +4,8 @@ sidebarTitle: "Add a queue, keep the drawing"
 description: "A reproducible architecture-diagram edit: insert a queue between API and Worker, preserve existing positions, inspect the source diff, and reopen the editable project."
 ---
 
+<div className="iso-post-meta"><a href="/blog">All posts</a><a href="/zh/articles/edit-architecture-diagrams-with-ai" hrefLang="zh">简体中文</a></div>
+
 [Try the edit in your browser](https://nexusfox88.github.io/iso-topology/?example=queue). Choose **Insert queue**, compare the two routes, then undo and redo. Download the project and reopen it. Look for **API → Queue → Worker** and five services in their original positions.
 
 To test your own edit, work on a copy of the [starting project](/assets/articles/queue-edit/before.isotopo.json) and [check the saved positions and ports offline](/evaluation).
@@ -28,8 +30,6 @@ The replay below uses two saved projects. We also broke the proposal in two ways
 ![Before and after adding a queue, with matched scale, colors and existing node positions](/assets/articles/queue-edit/comparison.svg)
 
 [Full-size comparison](/assets/articles/queue-edit/comparison.png) · [Before project](/assets/articles/queue-edit/before.isotopo.json) · [After project](/assets/articles/queue-edit/after.isotopo.json) · [Exact source diff](https://nexusfox88.github.io/iso-topology/files/1cda2e810feb95717c77e3f4aa6cc78cbfacf7345d7c94246eaa6db20f449fa0/change.diff)
-
-[中文](/zh/articles/edit-architecture-diagrams-with-ai)
 
   <div className="iso-workbench not-prose" id="diagram-workflow" lang="en">
     <div className="iso-workbench-heading"><h2>Add a queue between the API and the worker.</h2><p>Keep the five existing nodes where they are.</p></div>
@@ -337,3 +337,5 @@ No. Both sides here are native iso-topology output. For a matched graph, color a
 Follow the [AI architecture diagram workflow](/guides/ai-architecture-diagram-workflow), then use this project for the first revision. For a design review with current and proposed states, continue to [current and target architecture](/guides/current-and-target-architecture).
 
 Try the [leaf-spine maintenance ticket](/solutions/data-center-network) for another case where counting arrows misses a bad edit. Render a flat topology and a 2.5D rack diagram from one project, then check the ports your agent disconnected.
+
+<div role="navigation" className="iso-next-post" aria-label="More from the blog"><a href="/articles/switch-migration-wiring-diagram"><small>Read next</small>The right switch, the wrong port →</a></div>

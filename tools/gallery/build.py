@@ -16,25 +16,46 @@ def canvas_color(svg):
   raise ValueError(f'{svg}: expected a solid canvas for the gallery')
  return color.lower()
 
-def exhibition():
+ZH_TITLES={
+ 'aws-dual-az':'AWS · 双可用区', 'langchain':'LangChain · Agent 应用',
+ 'gcp-sensors':'Google Cloud · 遥测', 'lakehouse':'湖仓 Agent', 'duckdb-local':'DuckDB · 本地文件',
+ 'aws-events':'AWS · 死信队列','aws-ingress':'AWS · 流量入口','aws-accounts':'AWS · 集中日志',
+ 'aws-failure-domains':'AWS · 结账流程','azure-recovery':'Azure · 温备恢复',
+ 'azure-private-deployment':'Azure · 部署','azure-private-runtime':'Azure · 私有访问',
+ 'azure-reads':'Azure · 读取路径','azure-hub':'Azure · 中心辐射型网络','hybrid-tunnel':'Azure · 混合 DNS',
+ 'gcp-pipeline':'Google Cloud · 流处理','gcp-regions':'Google Cloud · 区域 API',
+ 'data-pipeline':'数据管道','star-schema':'星型模型','snowflake-schema':'雪花模型',
+ 'kubernetes-ownership':'Kubernetes · 资源归属','rag':'检索增强生成',
+ 'report-generation':'后台任务','home-lab':'家庭实验室','service-with-cache':'缓存查询',
+}
+
+def exhibition(zh=False):
  plates=json.loads((HERE/'plates.json').read_text())
  groups=['All','AWS','Azure','Google Cloud','Data','AI','Infrastructure']
  if len(set(p['id'] for p in plates))!=len(plates):
   raise ValueError('duplicate plate')
- options=''.join(f'<option value="{k}">{k}</option>' for k in groups)
+ labels={'All':'全部','Data':'数据','Infrastructure':'基础设施'} if zh else {}
+ options=''.join(f'<option value="{k}">{labels.get(k,k)}</option>' for k in groups)
+ download='下载项目' if zh else 'Project'
  rows=[]
  for i,p in enumerate(plates):
   prefix='/assets/plates/'+p['id']
-  name=html.escape(p['title'])
+  name=html.escape(ZH_TITLES.get(p['id'],p['title']) if zh else p['title'])
+  alt=name+' 架构图' if zh else html.escape(p['alt'],quote=True)
   if p['group'] not in groups[1:]:
    raise ValueError(p['id'])
   paper=canvas_color(ROOT/('docs'+prefix+'.svg'))
   for suffix in ('.png','.isotopo.json'):
    assert (ROOT/('docs'+prefix+suffix)).is_file(),prefix
   rows.append(f'''<div className="iso-print" data-category="{p['group']}">
-<a className="iso-case-art" href="{prefix}.svg" style={{{{ background: "{paper}" }}}}><img src="{prefix}.png" alt="{html.escape(p['alt'],quote=True)}" loading="{'eager' if i<3 else 'lazy'}" /></a>
-<div className="iso-print-caption"><h3><a href="{prefix}.svg">{name} ↗</a></h3><a href="{prefix}.isotopo.json" download="{p['id']}.isotopo.json">Project ↓</a></div>
+<a className="iso-case-art" href="{prefix}.svg" style={{{{ background: "{paper}" }}}}><img src="{prefix}.png" alt="{alt}" loading="{'eager' if i<3 else 'lazy'}" /></a>
+<div className="iso-print-caption"><h3><a href="{prefix}.svg">{name} ↗</a></h3><a href="{prefix}.isotopo.json" download="{p['id']}.isotopo.json">{download} ↓</a></div>
 </div>''')
+ if zh:
+  return f'''<div className="iso-collection-intro"><h1>架构图库</h1><div className="iso-gallery-guides"><a href="/zh/guides/animate-a-path">演示请求路径 ↗</a><a href="/zh/solutions">对照两种视图 ↗</a></div></div>
+<div className="iso-gallery-guides" role="group" aria-label="动手修改"><a href="/zh/guides/agent-isometric-cloud-architecture">追踪 AWS 跨区写入 ↗</a><a href="/zh/guides/claude-code-architecture-diagram">跟着 Claude Code 改图 ↗</a><a href="/zh/articles/edit-architecture-diagrams-with-ai">加入队列 ↗</a></div>
+<div className="iso-filters"><label>分类 <select>{options}</select></label><span aria-live="polite">{len(rows)} 个项目</span></div>
+<div className="iso-print-grid">{"".join(rows)}</div>'''
  return f'''<div className="iso-collection-intro"><h1>Architecture gallery</h1><div className="iso-gallery-guides"><a href="/guides/animate-a-path">Animate a path ↗</a><a href="/solutions">Compare views ↗</a></div></div>
 <div className="iso-gallery-guides" role="group" aria-label="Guided edits"><a href="/guides/agent-isometric-cloud-architecture">Trace an AWS write ↗</a><a href="/guides/claude-code-architecture-diagram#continue-from-a-saved-cloud-diagram">Move a query to a replica ↗</a><a href="/articles/edit-architecture-diagrams-with-ai">Insert a queue ↗</a></div>
 <div className="iso-filters"><label>Category <select>{options}</select></label><span aria-live="polite">{len(rows)} projects</span></div>
@@ -113,6 +134,18 @@ mode: "custom"
  gallery=re.sub(r'(</?(?:div|section|article|nav)\b[^>]*>)',r'\n\n\1\n\n',gallery)
  gallery='\n'.join(line.rstrip() for line in gallery.splitlines())+'\n'
  gallery=re.sub(r'\n{3,}', '\n\n', gallery)
+ outputs['docs/zh/gallery.mdx']='''---
+title: "架构图库"
+sidebarTitle: "图库"
+description: "按服务商和系统类型查看架构图，下载可在本地继续编辑的项目。"
+mode: "custom"
+---
+
+<div className="iso-gallery" lang="zh" data-home-path="/zh/gallery">
+'''+exhibition(zh=True)+'''
+<nav className="iso-collection-footer" aria-label="继续探索"><a href="/zh/guides/studio">在 Studio 中编辑 →</a><a href="/zh/solutions">场景详解 →</a><a href="/zh/blog">阅读工程博客 →</a></nav>
+</div>
+'''
  outputs['docs/gallery.mdx']=gallery.rstrip()+"\n"
  guide='''---
 title: "Make a gallery template your own"

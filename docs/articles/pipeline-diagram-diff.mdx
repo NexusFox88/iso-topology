@@ -4,6 +4,8 @@ sidebarTitle: "Catch a pipeline bypass"
 description: "Compare two editable data pipeline diagrams in VS Code. Find the one changed upstream that sends raw events to reporting and risk features."
 ---
 
+<div className="iso-post-meta"><a href="/blog">All posts</a><a href="/zh/articles/pipeline-diagram-diff" hrefLang="zh">简体中文</a></div>
+
 The diagram still has a quality gate. Rejected records still reach quarantine. The morning revenue report is now reading unchecked events. How could all three be true?
 
 [Original project](/assets/plates/data-pipeline.isotopo.json) · [Proposed revision](/assets/editor/bypass.isotopo.json) · [Install the editor](https://marketplace.visualstudio.com/items?itemName=NexusFox88.iso-topology)
@@ -44,3 +46,5 @@ That request is checkable against the drawing. Separately check the transformati
 [Run a policy check in CI](/articles/verify-architecture-diagram-changes) · [Review the drawing in VS Code](/integrations/vscode)
 
 For a change that keeps all six original routes, [add an alert branch to Risk features in Cursor](/integrations/cursor).
+
+<div role="navigation" className="iso-next-post" aria-label="More from the blog"><a href="/articles/verify-architecture-diagram-changes"><small>Read next</small>Catch a write to the wrong database in GitHub Actions →</a></div>

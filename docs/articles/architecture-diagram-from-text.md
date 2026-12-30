@@ -16,6 +16,7 @@ keywords: ["architecture diagram from text", "isometric architecture diagram", "
 "twitter:image:height": "672"
 ---
 
+<div className="iso-post-meta"><a href="/blog">All posts</a><a href="/zh/articles/architecture-diagram-from-text" hrefLang="zh">简体中文</a></div>
 
 You know how your app works. Explaining it to someone else usually takes a drawing.
 
@@ -134,3 +135,5 @@ Not necessarily. D2 recalculates layout as the graph changes. Use YAML when you 
 - [Get this article’s scene sources and build script](https://github.com/NexusFox88/iso-topology/tree/main/tools/gen-doc-images/editorial/first-app) to reproduce the styled figures.
 
 *The examples were rendered and visually checked locally. Illustration headings were added around the generated SVGs. Article prepared with AI assistance.*
+
+<div role="navigation" className="iso-next-post" aria-label="More from the blog"><a href="/articles/editable-data-architecture"><small>Read next</small>A data stack that leaves room for the next edit →</a></div>

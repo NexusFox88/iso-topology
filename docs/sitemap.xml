@@ -67,6 +67,9 @@
     <loc>https://iso-topology.beauty/articles/verify-architecture-diagram-changes</loc>
   </url>
   <url>
+    <loc>https://iso-topology.beauty/blog</loc>
+  </url>
+  <url>
     <loc>https://iso-topology.beauty/concepts/features-and-limits</loc>
   </url>
   <url>
@@ -283,6 +286,9 @@
     <loc>https://iso-topology.beauty/</loc>
   </url>
   <url>
+    <loc>https://iso-topology.beauty/integrations</loc>
+  </url>
+  <url>
     <loc>https://iso-topology.beauty/integrations/cursor</loc>
   </url>
   <url>
@@ -293,6 +299,9 @@
   </url>
   <url>
     <loc>https://iso-topology.beauty/quickstart</loc>
+  </url>
+  <url>
+    <loc>https://iso-topology.beauty/reference</loc>
   </url>
   <url>
     <loc>https://iso-topology.beauty/reference/api</loc>
@@ -346,13 +355,22 @@
     <loc>https://iso-topology.beauty/zh/agent/skill</loc>
   </url>
   <url>
+    <loc>https://iso-topology.beauty/zh/articles/architecture-diagram-from-text</loc>
+  </url>
+  <url>
     <loc>https://iso-topology.beauty/zh/articles/clickhouse-two-views</loc>
   </url>
   <url>
     <loc>https://iso-topology.beauty/zh/articles/edit-architecture-diagrams-with-ai</loc>
   </url>
   <url>
+    <loc>https://iso-topology.beauty/zh/articles/editable-data-architecture</loc>
+  </url>
+  <url>
     <loc>https://iso-topology.beauty/zh/articles/kubernetes-diagram-vscode</loc>
+  </url>
+  <url>
+    <loc>https://iso-topology.beauty/zh/articles/mermaid-to-isometric-architecture-diagrams</loc>
   </url>
   <url>
     <loc>https://iso-topology.beauty/zh/articles/pipeline-diagram-diff</loc>
@@ -361,7 +379,13 @@
     <loc>https://iso-topology.beauty/zh/articles/sql-agent-diagram-review</loc>
   </url>
   <url>
+    <loc>https://iso-topology.beauty/zh/articles/switch-migration-wiring-diagram</loc>
+  </url>
+  <url>
     <loc>https://iso-topology.beauty/zh/articles/verify-architecture-diagram-changes</loc>
+  </url>
+  <url>
+    <loc>https://iso-topology.beauty/zh/blog</loc>
   </url>
   <url>
     <loc>https://iso-topology.beauty/zh/concepts/what-is-iso-topology</loc>
@@ -401,6 +425,9 @@
   </url>
   <url>
     <loc>https://iso-topology.beauty/zh/examples/langchain-sql-agent</loc>
+  </url>
+  <url>
+    <loc>https://iso-topology.beauty/zh/gallery</loc>
   </url>
   <url>
     <loc>https://iso-topology.beauty/zh/getting-started/01-install</loc>
@@ -451,6 +478,9 @@
     <loc>https://iso-topology.beauty/zh/guides/local-rendering-and-data</loc>
   </url>
   <url>
+    <loc>https://iso-topology.beauty/zh/guides/manual-quickstart</loc>
+  </url>
+  <url>
     <loc>https://iso-topology.beauty/zh/guides/open-source-architecture-diagram-tools</loc>
   </url>
   <url>
@@ -466,6 +496,9 @@
     <loc>https://iso-topology.beauty/zh</loc>
   </url>
   <url>
+    <loc>https://iso-topology.beauty/zh/integrations</loc>
+  </url>
+  <url>
     <loc>https://iso-topology.beauty/zh/integrations/cursor</loc>
   </url>
   <url>
@@ -476,6 +509,9 @@
   </url>
   <url>
     <loc>https://iso-topology.beauty/zh/quickstart</loc>
+  </url>
+  <url>
+    <loc>https://iso-topology.beauty/zh/reference</loc>
   </url>
   <url>
     <loc>https://iso-topology.beauty/zh/solutions</loc>

@@ -45,179 +45,223 @@
             ]
           },
           {
-            "tab": "Documentation",
+            "tab": "Docs",
             "groups": [
               {
-                "group": "Start here",
+                "group": "Get started",
                 "pages": [
                   "quickstart",
-                  "integrations/vscode",
-                  "integrations/cursor",
-                  "integrations/obsidian",
-                  "evaluation",
-                  "agent/skill",
-                  "guides/claude-code-architecture-diagram",
-                  "agent/skill-session",
-                  "agent/skill-handoff",
                   "concepts/what-is-iso-topology",
-                  "guides/agent-isometric-cloud-architecture",
-                  "guides/cloud-services",
-                  "guides/open-source-architecture-diagram-tools",
-                  "agent/clients",
                   "getting-started/01-install",
                   "concepts/features-and-limits"
                 ]
               },
               {
-                "group": "Build your diagram",
+                "group": "Guides",
                 "pages": [
-                  "guides/cli-quickstart",
-                  "guides/choose-format",
-                  "getting-started/02-first-scene",
-                  "getting-started/03-grouping",
-                  "getting-started/04-replicas-annotations",
-                  "guides/layout",
-                  "guides/connections",
-                  "guides/styling",
-                  "guides/studio",
-                  "guides/animate-a-path",
-                  "guides/quality",
-                  "getting-started/05-publishing"
+                  {
+                    "group": "Create a diagram",
+                    "pages": [
+                      "guides/cli-quickstart",
+                      "guides/studio",
+                      "guides/choose-format",
+                      "getting-started/02-first-scene",
+                      "getting-started/03-grouping",
+                      "getting-started/04-replicas-annotations",
+                      "guides/architecture-diagrams-from-code",
+                      "guides/ai-architecture-diagram-workflow"
+                    ]
+                  },
+                  {
+                    "group": "Layout & styling",
+                    "pages": [
+                      "concepts/source-and-layout",
+                      "guides/layout",
+                      "guides/connections",
+                      "guides/styling",
+                      "guides/animate-a-path"
+                    ]
+                  },
+                  {
+                    "group": "Cloud architecture",
+                    "pages": [
+                      "guides/agent-isometric-cloud-architecture",
+                      "guides/cloud-services",
+                      "guides/design-architecture-before-terraform"
+                    ]
+                  },
+                  {
+                    "group": "Views & trade-offs",
+                    "pages": [
+                      "guides/choose-architecture-view",
+                      "concepts/why-isometric",
+                      "guides/open-source-architecture-diagram-tools"
+                    ]
+                  },
+                  {
+                    "group": "Review changes",
+                    "pages": [
+                      "guides/edit-ai-generated-diagrams",
+                      "guides/add-cache-without-reflow",
+                      "guides/preserve-diagram-layout",
+                      "guides/keep-diagram-views-consistent",
+                      "guides/current-and-target-architecture",
+                      "guides/switch-shutdown"
+                    ]
+                  },
+                  {
+                    "group": "Validate & publish",
+                    "pages": [
+                      "guides/quality",
+                      "getting-started/05-publishing",
+                      "evaluation"
+                    ]
+                  }
                 ]
               },
               {
-                "group": "Find an answer",
+                "group": "Help",
                 "pages": [
-                  "guides/choose-architecture-view",
-                  "guides/architecture-diagrams-from-code",
-                  "guides/add-cache-without-reflow",
-                  "guides/switch-shutdown",
-                  "guides/ai-architecture-diagram-workflow",
-                  "guides/preserve-diagram-layout",
-                  "guides/keep-diagram-views-consistent",
-                  "guides/current-and-target-architecture",
-                  "guides/design-architecture-before-terraform",
                   "guides/local-rendering-and-data",
                   "guides/troubleshooting",
-                  "guides/faq",
-                  "concepts/why-isometric",
-                  "concepts/source-and-layout"
+                  "guides/faq"
                 ]
               }
             ]
           },
           {
-            "tab": "Solutions",
+            "tab": "Integrations",
             "groups": [
               {
-                "group": "Walkthroughs",
+                "group": "Connect",
                 "pages": [
+                  "integrations"
+                ]
+              },
+              {
+                "group": "Coding agents",
+                "pages": [
+                  "agent/clients",
+                  "agent/skill",
+                  "guides/claude-code-architecture-diagram",
+                  "agent/skill-session",
+                  "agent/skill-handoff"
+                ]
+              },
+              {
+                "group": "Editors & notes",
+                "pages": [
+                  "integrations/vscode",
+                  "integrations/cursor",
+                  "integrations/obsidian"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "Gallery",
+            "groups": [
+              {
+                "group": "Explore",
+                "pages": [
+                  "gallery",
                   "solutions"
                 ]
               },
               {
-                "group": "Cloud infrastructure",
+                "group": "Walkthroughs",
                 "pages": [
-                  "solutions/aws-multi-az",
-                  "solutions/azure-hub-spoke"
+                  {
+                    "group": "Cloud infrastructure",
+                    "pages": [
+                      "solutions/aws-multi-az",
+                      "solutions/azure-hub-spoke"
+                    ]
+                  },
+                  {
+                    "group": "Industry",
+                    "pages": [
+                      "solutions/industrial-iot",
+                      "solutions/payment-processing",
+                      "solutions/office-network",
+                      "solutions/data-center-network"
+                    ]
+                  }
                 ]
               },
               {
-                "group": "Industry",
+                "group": "By system",
                 "pages": [
-                  "solutions/industrial-iot",
-                  "solutions/payment-processing",
-                  "solutions/office-network",
-                  "solutions/data-center-network"
-                ]
-              }
-            ]
-          },
-          {
-            "tab": "Examples",
-            "groups": [
-              {
-                "group": "Choose a starting point",
-                "pages": [
-                  "gallery",
-                  "guides/start-from-gallery"
-                ]
-              },
-              {
-                "group": "Cloud & deployment",
-                "pages": [
-                  "concepts/why-isometric",
-                  "guides/design-architecture-before-terraform",
-                  "examples/aws-confluence",
-                  "examples/azure-jobs",
-                  "examples/azure-private-link-dns",
-                  "examples/gcp-sensors",
-                  "examples/google-cloud-rag-evaluation",
-                  "examples/hybrid-tunnel",
-                  "examples/home-lab",
-                  "examples/kubernetes-architecture",
-                  "examples/eks-failure-domains",
-                  "examples/regional-disaster-recovery"
-                ]
-              },
-              {
-                "group": "Applications & change",
-                "pages": [
-                  "examples/custom-logos",
-                  "examples/multi-tenant-saas",
-                  "examples/webhook-failure-handling",
-                  "examples/microservices",
-                  "guides/current-and-target-architecture",
-                  "examples/posthog-event-factory",
-                  "examples/e2b-code-lab",
-                  "examples/daytona-dev-workspace"
-                ]
-              },
-              {
-                "group": "LangChain",
-                "pages": [
-                  "examples/langchain-agent-architecture",
-                  "examples/langchain-agent-loop",
-                  "examples/langchain-sql-agent",
-                  "examples/langchain-multi-agent"
-                ]
-              },
-              {
-                "group": "AI & data",
-                "pages": [
-                  "examples/duckdb-file-analysis",
-                  "examples/clickhouse-architecture",
-                  "examples/rag-pipeline",
-                  "examples/lakehouse-model-serving",
-                  "examples/star-schema",
-                  "examples/snowflake-schema",
-                  "examples/data-pipeline",
-                  "examples/duckdb-workbench",
-                  "examples/deepseek-tool-loop"
+                  {
+                    "group": "AWS, Azure & GCP",
+                    "pages": [
+                      "examples/aws-confluence",
+                      "examples/azure-jobs",
+                      "examples/azure-private-link-dns",
+                      "examples/gcp-sensors",
+                      "examples/google-cloud-rag-evaluation"
+                    ]
+                  },
+                  {
+                    "group": "Networks & Kubernetes",
+                    "pages": [
+                      "examples/hybrid-tunnel",
+                      "examples/home-lab",
+                      "examples/kubernetes-architecture",
+                      "examples/eks-failure-domains",
+                      "examples/regional-disaster-recovery"
+                    ]
+                  },
+                  {
+                    "group": "Applications",
+                    "pages": [
+                      "examples/multi-tenant-saas",
+                      "examples/microservices",
+                      "examples/webhook-failure-handling",
+                      "examples/layered-platform",
+                      "examples/posthog-event-factory",
+                      "examples/custom-logos"
+                    ]
+                  },
+                  {
+                    "group": "AI agents",
+                    "pages": [
+                      "examples/deepseek-tool-loop",
+                      "examples/e2b-code-lab",
+                      "examples/daytona-dev-workspace",
+                      "examples/langchain-agent-architecture",
+                      "examples/langchain-agent-loop",
+                      "examples/langchain-sql-agent",
+                      "examples/langchain-multi-agent"
+                    ]
+                  },
+                  {
+                    "group": "Analytics & data",
+                    "pages": [
+                      "examples/duckdb-file-analysis",
+                      "examples/duckdb-workbench",
+                      "examples/duckdb-analytics-ecosystem",
+                      "examples/clickhouse-architecture",
+                      "examples/star-schema",
+                      "examples/snowflake-schema",
+                      "examples/data-pipeline"
+                    ]
+                  },
+                  {
+                    "group": "ML pipelines",
+                    "pages": [
+                      "examples/rag-pipeline",
+                      "examples/lakehouse-model-serving"
+                    ]
+                  }
                 ]
               },
               {
-                "group": "More examples & sources",
+                "group": "Templates & sources",
                 "pages": [
-                  "examples/duckdb-analytics-ecosystem",
-                  "examples/layered-platform",
+                  "guides/start-from-gallery",
                   "guides/scene-design",
                   "agent/SAMPLES"
-                ]
-              },
-              {
-                "group": "Architecture field notes",
-                "pages": [
-                  "articles/architecture-diagram-from-text",
-                  "articles/mermaid-to-isometric-architecture-diagrams",
-                  "articles/editable-data-architecture",
-                  "articles/edit-architecture-diagrams-with-ai",
-                  "articles/switch-migration-wiring-diagram",
-                  "articles/verify-architecture-diagram-changes",
-                  "articles/kubernetes-diagram-vscode",
-                  "articles/pipeline-diagram-diff",
-                  "articles/sql-agent-diagram-review",
-                  "articles/clickhouse-two-views"
                 ]
               }
             ]
@@ -228,6 +272,7 @@
               {
                 "group": "Interfaces",
                 "pages": [
+                  "reference",
                   "reference/cli",
                   "agent/MCP",
                   "reference/api",
@@ -250,12 +295,47 @@
                 "group": "Build with agents",
                 "pages": [
                   "agent/workflow",
-                  "guides/edit-ai-generated-diagrams",
                   "agent/evaluation",
                   "agent/CAPABILITIES",
                   "agent/RECIPES",
                   "agent/PROMPT_TEMPLATE",
                   "guides/extending"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "Blog",
+            "groups": [
+              {
+                "group": "All posts",
+                "pages": [
+                  "blog"
+                ]
+              },
+              {
+                "group": "Drawing systems",
+                "pages": [
+                  "articles/mermaid-to-isometric-architecture-diagrams",
+                  "articles/architecture-diagram-from-text",
+                  "articles/editable-data-architecture"
+                ]
+              },
+              {
+                "group": "Code review",
+                "pages": [
+                  "articles/sql-agent-diagram-review",
+                  "articles/pipeline-diagram-diff",
+                  "articles/verify-architecture-diagram-changes",
+                  "articles/edit-architecture-diagrams-with-ai"
+                ]
+              },
+              {
+                "group": "In the field",
+                "pages": [
+                  "articles/switch-migration-wiring-diagram",
+                  "articles/kubernetes-diagram-vscode",
+                  "articles/clickhouse-two-views"
                 ]
               }
             ]
@@ -280,98 +360,202 @@
             "tab": "文档",
             "groups": [
               {
-                "group": "从这里开始",
+                "group": "快速入门",
                 "pages": [
                   "zh/quickstart",
-                  "zh/integrations/vscode",
-                  "zh/integrations/cursor",
-                  "zh/integrations/obsidian",
-                  "zh/evaluation",
-                  "zh/agent/skill",
-                  "zh/guides/claude-code-architecture-diagram",
+                  "zh/guides/manual-quickstart",
                   "zh/concepts/what-is-iso-topology",
-                  "zh/guides/agent-isometric-cloud-architecture",
-                  "zh/guides/cloud-services",
-                  "zh/guides/open-source-architecture-diagram-tools",
-                  "zh/guides/agent-clients",
                   "zh/getting-started/01-install"
                 ]
               },
               {
-                "group": "完成常见任务",
+                "group": "使用指南",
                 "pages": [
-                  "zh/guides/cli-quickstart",
-                  "zh/guides/build",
-                  "zh/guides/studio",
-                  "zh/guides/animate-a-path",
-                  "zh/guides/troubleshooting",
-                  "zh/guides/choose-architecture-view",
-                  "zh/concepts/why-isometric",
-                  "zh/guides/architecture-diagrams-from-code",
-                  "zh/guides/add-cache-without-reflow",
-                  "zh/guides/switch-shutdown",
-                  "zh/guides/keep-diagram-views-consistent",
-                  "zh/guides/current-and-target-architecture",
-                  "zh/guides/design-architecture-before-terraform",
-                  "zh/guides/local-rendering-and-data"
+                  {
+                    "group": "创建架构图",
+                    "pages": [
+                      "zh/guides/cli-quickstart",
+                      "zh/guides/studio",
+                      "zh/guides/build",
+                      "zh/guides/architecture-diagrams-from-code",
+                      "zh/guides/animate-a-path"
+                    ]
+                  },
+                  {
+                    "group": "视图与工具选择",
+                    "pages": [
+                      "zh/guides/choose-architecture-view",
+                      "zh/concepts/why-isometric",
+                      "zh/guides/open-source-architecture-diagram-tools"
+                    ]
+                  },
+                  {
+                    "group": "云架构",
+                    "pages": [
+                      "zh/guides/agent-isometric-cloud-architecture",
+                      "zh/guides/cloud-services",
+                      "zh/guides/design-architecture-before-terraform"
+                    ]
+                  },
+                  {
+                    "group": "评审架构变更",
+                    "pages": [
+                      "zh/guides/edit-ai-generated-diagrams",
+                      "zh/guides/add-cache-without-reflow",
+                      "zh/guides/keep-diagram-views-consistent",
+                      "zh/guides/current-and-target-architecture",
+                      "zh/guides/switch-shutdown"
+                    ]
+                  }
+                ]
+              },
+              {
+                "group": "使用帮助",
+                "pages": [
+                  "zh/evaluation",
+                  "zh/guides/local-rendering-and-data",
+                  "zh/guides/troubleshooting"
                 ]
               }
             ]
           },
           {
-            "tab": "解决方案",
+            "tab": "集成",
             "groups": [
               {
-                "group": "案例导览",
+                "group": "接入方式",
                 "pages": [
+                  "zh/integrations"
+                ]
+              },
+              {
+                "group": "编程 Agent",
+                "pages": [
+                  "zh/guides/agent-clients",
+                  "zh/agent/skill",
+                  "zh/guides/claude-code-architecture-diagram"
+                ]
+              },
+              {
+                "group": "编辑器与笔记",
+                "pages": [
+                  "zh/integrations/vscode",
+                  "zh/integrations/cursor",
+                  "zh/integrations/obsidian"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "图库",
+            "groups": [
+              {
+                "group": "浏览",
+                "pages": [
+                  "zh/gallery",
                   "zh/solutions"
                 ]
               },
               {
-                "group": "云基础设施",
+                "group": "场景详解",
                 "pages": [
-                  "zh/solutions/aws-multi-az",
-                  "zh/solutions/azure-hub-spoke"
+                  {
+                    "group": "云基础设施",
+                    "pages": [
+                      "zh/solutions/aws-multi-az",
+                      "zh/solutions/azure-hub-spoke"
+                    ]
+                  },
+                  {
+                    "group": "行业场景",
+                    "pages": [
+                      "zh/solutions/industrial-iot",
+                      "zh/solutions/payment-processing",
+                      "zh/solutions/office-network",
+                      "zh/solutions/data-center-network"
+                    ]
+                  }
                 ]
               },
               {
-                "group": "行业场景",
+                "group": "按系统浏览",
                 "pages": [
-                  "zh/solutions/industrial-iot",
-                  "zh/solutions/payment-processing",
-                  "zh/solutions/office-network",
-                  "zh/solutions/data-center-network"
+                  {
+                    "group": "公有云",
+                    "pages": [
+                      "zh/examples/aws-confluence",
+                      "zh/examples/azure-jobs",
+                      "zh/examples/gcp-sensors"
+                    ]
+                  },
+                  {
+                    "group": "网络与 Kubernetes",
+                    "pages": [
+                      "zh/examples/hybrid-tunnel",
+                      "zh/examples/home-lab",
+                      "zh/examples/kubernetes-architecture",
+                      "zh/examples/eks-failure-domains"
+                    ]
+                  },
+                  {
+                    "group": "应用系统",
+                    "pages": [
+                      "zh/examples/custom-logos"
+                    ]
+                  },
+                  {
+                    "group": "AI Agent",
+                    "pages": [
+                      "zh/examples/langchain-sql-agent",
+                      "zh/examples/langchain-multi-agent"
+                    ]
+                  }
                 ]
               }
             ]
           },
           {
-            "tab": "示例",
+            "tab": "参考",
             "groups": [
               {
-                "group": "LangChain",
+                "group": "技术参考",
                 "pages": [
-                  "zh/examples/langchain-sql-agent",
-                  "zh/examples/langchain-multi-agent"
+                  "zh/reference"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "博客",
+            "groups": [
+              {
+                "group": "全部文章",
+                "pages": [
+                  "zh/blog"
                 ]
               },
               {
-                "group": "实战示例",
+                "group": "架构表达",
                 "pages": [
-                  "zh/examples/custom-logos",
-                  "zh/examples/aws-confluence",
-                  "zh/examples/azure-jobs",
-                  "zh/examples/gcp-sensors",
-                  "zh/examples/hybrid-tunnel",
-                  "zh/examples/home-lab",
-                  "zh/examples/kubernetes-architecture",
-                  "zh/examples/eks-failure-domains",
-                  "zh/guides/edit-ai-generated-diagrams",
-                  "zh/articles/edit-architecture-diagrams-with-ai",
-                  "zh/articles/verify-architecture-diagram-changes",
-                  "zh/articles/kubernetes-diagram-vscode",
-                  "zh/articles/pipeline-diagram-diff",
+                  "zh/articles/mermaid-to-isometric-architecture-diagrams",
+                  "zh/articles/architecture-diagram-from-text",
+                  "zh/articles/editable-data-architecture"
+                ]
+              },
+              {
+                "group": "变更评审",
+                "pages": [
                   "zh/articles/sql-agent-diagram-review",
+                  "zh/articles/pipeline-diagram-diff",
+                  "zh/articles/verify-architecture-diagram-changes",
+                  "zh/articles/edit-architecture-diagrams-with-ai"
+                ]
+              },
+              {
+                "group": "一线实践",
+                "pages": [
+                  "zh/articles/switch-migration-wiring-diagram",
+                  "zh/articles/kubernetes-diagram-vscode",
                   "zh/articles/clickhouse-two-views"
                 ]
               }

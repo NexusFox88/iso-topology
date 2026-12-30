@@ -11,6 +11,8 @@ canonical: "https://iso-topology.beauty/articles/mermaid-to-isometric-architectu
 "og:image:height": "1240"
 ---
 
+<div className="iso-post-meta"><a href="/blog">All posts</a><a href="/zh/articles/mermaid-to-isometric-architecture-diagrams" hrefLang="zh">简体中文</a></div>
+
 You have a Mermaid diagram that explains the system. Now you need a version for a README, a design review or a presentation, with more deliberate composition and visual hierarchy.
 
 **To make an isometric version, preserve the components and directed connections, re-author their placement in iso-topology YAML, then render an SVG.** iso-topology does not import Mermaid syntax directly. The examples below include both source formats, so you can inspect exactly what changed and start from an editable scene.
@@ -211,3 +213,5 @@ Article prepared with AI assistance. The comparison images are generated from th
 Try a structural revision next: [add a queue to an existing architecture diagram](/articles/edit-architecture-diagrams-with-ai), with before/after projects, the exact source diff and a checked reopen workflow.
 
 For an AWS application with official service icons, [start from the editable AWS example and add SQS](/guides/agent-isometric-cloud-architecture). The walkthrough includes both saved projects and the source diff.
+
+<div role="navigation" className="iso-next-post" aria-label="More from the blog"><a href="/articles/architecture-diagram-from-text"><small>Read next</small>An AI app in nine lines of D2 →</a></div>

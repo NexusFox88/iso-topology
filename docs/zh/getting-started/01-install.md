@@ -136,7 +136,7 @@ go build -o isotopo ./cmd/isotopo
 
 Windows 可使用 `go build -o isotopo.exe ./cmd/isotopo`。记录提交以复现后续结果。
 
-[AI 快速开始](/zh/getting-started/00-onboarding) · [CLI 快速开始](/zh/quickstart) · [完整安装参考（英文）](/getting-started/01-install)
+[用 Agent 画图](/zh/quickstart) · [手动编辑](/zh/guides/manual-quickstart) · [命令行出图](/zh/guides/cli-quickstart) · [完整安装参考（英文）](/getting-started/01-install)
 
 [English](/getting-started/01-install)
 

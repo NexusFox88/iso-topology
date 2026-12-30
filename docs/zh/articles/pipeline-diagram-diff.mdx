@@ -4,6 +4,8 @@ sidebarTitle: "发现管道绕行"
 description: "用 VS Code 对照两份数据管道工程，找出让原始事件绕过检查、同时影响收入报表和风控特征的一次改线。"
 ---
 
+<div className="iso-post-meta"><a href="/zh/blog">全部文章</a><a href="/articles/pipeline-diagram-diff" hrefLang="en">English</a></div>
+
 图中有质量检查节点，拒收的数据仍会进隔离区，可是早上的收入报表却读到了未经检查的记录。这三件事怎么同时发生？
 
 [原工程](/assets/plates/data-pipeline.isotopo.json) · [错误提案](/assets/editor/bypass.isotopo.json) · [安装扩展](https://marketplace.visualstudio.com/items?itemName=NexusFox88.iso-topology)
@@ -44,3 +46,5 @@ isotopo review data-pipeline.isotopo.json bypass.isotopo.json --json
 [在 CI 里执行规则](/zh/articles/verify-architecture-diagram-changes) · [在 VS Code 中审查](/zh/integrations/vscode)
 
 再看一个应该接受的改动。[给 Risk features 加一条告警分支](/zh/integrations/cursor)，原来的六条路由都要保留。
+
+<div role="navigation" className="iso-next-post" aria-label="继续阅读"><a href="/zh/articles/verify-architecture-diagram-changes"><small>接着读</small>用 GitHub Actions 拦下写错库的变更 →</a></div>

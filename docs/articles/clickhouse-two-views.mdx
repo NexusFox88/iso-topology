@@ -4,6 +4,8 @@ sidebarTitle: "Two ClickHouse views"
 description: "Trace ingestion and query paths in a flat diagram, then export an isometric briefing from the same ClickHouse source in VS Code."
 ---
 
+<div className="iso-post-meta"><a href="/blog">All posts</a><a href="/zh/articles/clickhouse-two-views" hrefLang="zh">简体中文</a></div>
+
 On call, you want to know which systems query ClickHouse and which feed it. In a design review, you want to explain what lives inside the analytics platform. Using the same export for both makes one of those conversations harder.
 
 [Open the editable project](/assets/plates/clickhouse.isotopo.json) · [Install iso-topology](https://marketplace.visualstudio.com/items?itemName=NexusFox88.iso-topology)
@@ -29,3 +31,5 @@ Export `clickhouse-briefing.svg` before changing the source. A small slide canno
 Rename **App clients** to **APIs** in a copy. Save it, reopen it and inspect both projections. The name should change twice in the exports but only once in the source. If the team commits rendered files, regenerate both from that revision in the same pull request. Existing exports are snapshots.
 
 [Open the editor guide](/integrations/vscode) · [See how to review a data path](/articles/pipeline-diagram-diff)
+
+<div role="navigation" className="iso-next-post" aria-label="More from the blog"><a href="/articles/mermaid-to-isometric-architecture-diagrams"><small>Read next</small>Same system, different drawing. Did the connections survive? →</a></div>

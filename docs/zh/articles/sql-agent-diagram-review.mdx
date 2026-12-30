@@ -4,6 +4,8 @@ sidebarTitle: "复核 SQL Agent 改图"
 description: "把一次改名交给编程 Agent。对比正确的改名和绕过检查直接执行 SQL 的提案。"
 ---
 
+<div className="iso-post-meta"><a href="/zh/blog">全部文章</a><a href="/articles/sql-agent-diagram-review" hrefLang="en">English</a></div>
+
 “把 SQL 检查写得更明确一点。”这句话漏了两件事。名称要改成什么？允许改变执行路径吗？
 
 这里准备了两份可复现实验用的提案。一份只改名称，另一份故意让草稿直连执行节点。无需连接数据库或调用模型。
@@ -41,3 +43,5 @@ isotopo review langchain-sql-agent.isotopo.json unreviewed.isotopo.json --json
 图上检查步骤排在执行之前，至于程序究竟检查了什么，要另测运行时。在隔离测试环境中给实际 Agent 一条无效语句，确认执行工具没有被调用。
 
 [从问题追到回答](/zh/examples/langchain-sql-agent) · [在 Cursor 里做一份提案](/zh/integrations/cursor)
+
+<div role="navigation" className="iso-next-post" aria-label="继续阅读"><a href="/zh/articles/pipeline-diagram-diff"><small>接着读</small>改动前后都是六条线，质量检查去哪了？ →</a></div>

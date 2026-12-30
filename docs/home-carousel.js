@@ -17,7 +17,8 @@
       item.hidden = filter !== 'All' && item.dataset.category !== filter;
       if (!item.hidden) count++;
     });
-    gallery.querySelector('.iso-filters [aria-live]').textContent = count + (count === 1 ? ' project' : ' projects');
+    gallery.querySelector('.iso-filters [aria-live]').textContent = gallery.lang === 'zh'
+      ? count + ' 个项目' : count + (count === 1 ? ' project' : ' projects');
   });
   function mount(home) {
     const hero = home.querySelector('.iso-system-hero');

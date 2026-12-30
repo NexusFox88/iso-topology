@@ -4,6 +4,8 @@ sidebarTitle: "增加队列，继续修改"
 description: "从保存的项目出发，在 API 与 Worker 之间加入队列，检查源码差异，并在 Studio 中继续修改和保存。附前后图与可编辑文件。"
 ---
 
+<div className="iso-post-meta"><a href="/zh/blog">全部文章</a><a href="/articles/edit-architecture-diagrams-with-ai" hrefLang="en">English</a></div>
+
 [直接在浏览器里加队列](https://nexusfox88.github.io/iso-topology/?example=queue)。点 **Insert queue**，对照修改前后的连线，再撤销、重做。下载项目，重新打开，检查五个原有节点的位置和 **API → Queue → Worker** 的方向。
 
 想检查自己的改动？把[原工程](/assets/articles/queue-edit/before.isotopo.json)另存一份，改完用[离线检查器](/zh/evaluation)核对节点位置和端口。
@@ -28,8 +30,6 @@ description: "从保存的项目出发，在 API 与 Worker 之间加入队列�
 ![增加队列前后：原有组件位置、颜色和图片比例一致](/assets/articles/queue-edit/comparison.svg)
 
 [完整对比图](/assets/articles/queue-edit/comparison.png) · [修改前项目](/assets/articles/queue-edit/before.isotopo.json) · [修改后项目](/assets/articles/queue-edit/after.isotopo.json) · [源码差异](https://nexusfox88.github.io/iso-topology/files/1cda2e810feb95717c77e3f4aa6cc78cbfacf7345d7c94246eaa6db20f449fa0/change.diff)
-
-[English](/articles/edit-architecture-diagrams-with-ai)
 
   <div className="iso-workbench not-prose" id="diagram-workflow" lang="zh">
     <div className="iso-workbench-heading"><h2>在 API 和 Worker 之间插入任务队列。</h2><p>原有的五个节点都留在原位。</p></div>
@@ -250,3 +250,5 @@ isotopo serve out/renamed/project.isotopo.json
 要试 AWS 组件，可以继续[绘制 AWS 应用并加入 SQS](/zh/guides/agent-isometric-cloud-architecture)。要比较不同工具的交接方式，可以阅读[按工作流选择架构图工具](/zh/guides/open-source-architecture-diagram-tools)。
 
 在[机房维护案例](/zh/solutions/data-center-network)里，两次改动也有相同的连线数。让 Agent 拆一条上联，再用同一份工程导出平面图和等距图，核对哪台机柜还有备用路径。
+
+<div role="navigation" className="iso-next-post" aria-label="继续阅读"><a href="/zh/articles/switch-migration-wiring-diagram"><small>接着读</small>收银机接对了交换机，为什么还不能验收？ →</a></div>

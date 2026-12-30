@@ -1,0 +1,60 @@
+---
+title: "工具集成"
+sidebarTitle: "工具集成"
+description: "用编程 Agent 画图，在编辑器里核对改动，或在笔记中引用同一份工程。"
+mode: "custom"
+---
+
+<div className="iso-gallery iso-directory iso-integrations" lang="zh" data-home-path="/zh/integrations">
+<div className="iso-directory-head">
+<h1>工具集成</h1>
+<p>用编程 Agent 画图，在编辑器里核对改动，或在笔记中引用同一份工程。</p>
+</div>
+<div role="navigation" className="iso-index-nav" aria-label="选择接入方式">
+<a href="#agents">编程 Agent</a>
+<a href="#editors">编辑器与笔记</a>
+<a href="#tools">命令行与自动化</a>
+</div>
+<section id="agents" className="iso-connect">
+<div>
+<h2>编程 Agent</h2>
+<p>先安装 CLI，运行对应命令，再新开一次会话。若只想预览配置，在命令末尾加 `--print`。</p>
+<a href="/zh/getting-started/01-install">安装命令行工具 →</a>
+</div>
+<div>
+<div className="iso-setup-row"><span><img alt="" width="26" height="26" src="/assets/agents/codex-color.svg" />Codex</span><code>isotopo setup codex</code><button type="button" data-iso-copy="" aria-live="polite" aria-label="复制 Codex 命令">复制</button></div>
+<div className="iso-setup-row"><span><img alt="" width="26" height="26" src="/assets/agents/claudecode-color.svg" />Claude Code</span><code>isotopo setup claude-code</code><button type="button" data-iso-copy="" aria-live="polite" aria-label="复制 Claude Code 命令">复制</button></div>
+<div className="iso-setup-row"><span><img alt="" width="26" height="26" src="/assets/agents/cursor.svg" />Cursor</span><code>isotopo setup cursor</code><button type="button" data-iso-copy="" aria-live="polite" aria-label="复制 Cursor 命令">复制</button></div>
+<div className="iso-setup-row"><span><img alt="" width="26" height="26" src="/assets/agents/geminicli-color.svg" />Gemini CLI</span><code>isotopo setup gemini</code><button type="button" data-iso-copy="" aria-live="polite" aria-label="复制 Gemini CLI 命令">复制</button></div>
+<div className="iso-setup-row"><span><img alt="" width="26" height="26" src="/assets/agents/antigravity-color.svg" />Antigravity CLI</span><code>isotopo setup antigravity</code><button type="button" data-iso-copy="" aria-live="polite" aria-label="复制 Antigravity CLI 命令">复制</button></div>
+<div className="iso-connect-links"><a href="/zh/guides/agent-clients">全部客户端与 MCP 配置 →</a><a href="/zh/agent/skill">安装绘图 Skill →</a></div>
+</div>
+</section>
+<section className="iso-connect" id="editors">
+<div>
+<h2>编辑器与笔记</h2>
+<p>选一个熟悉的工具，下载示例，改一处，再对照工程检查结果。</p>
+</div>
+<div>
+<a className="iso-text-link" href="/zh/integrations/vscode"><span><strong>VS Code</strong><small>修改服务名，对照源文件检查连线。</small></span><span aria-hidden="true">→</span></a>
+<a className="iso-text-link" href="/zh/integrations/cursor"><span><strong>Cursor</strong><small>用 Agent 添加风险告警，核对报表链路。</small></span><span aria-hidden="true">→</span></a>
+<a className="iso-text-link" href="/zh/integrations/obsidian"><span><strong>Obsidian</strong><small>让两篇笔记共用网络图，处理编辑冲突。</small></span><span aria-hidden="true">→</span></a>
+<a className="iso-text-link" href="/zh/guides/studio"><span><strong>本地 Studio</strong><small>在浏览器中调整布局，重开保存的工程。</small></span><span aria-hidden="true">→</span></a>
+</div>
+</section>
+<section id="tools" className="iso-connect">
+<div>
+<h2>命令行与自动化</h2>
+<p>运行 <code>isotopo doctor</code> 检查本机工具，无需调用模型。</p>
+</div>
+<div>
+<a className="iso-text-link" href="/zh/guides/cli-quickstart"><span><strong>命令行</strong><small>从文本文件渲染第一张 SVG。</small></span><span aria-hidden="true">→</span></a>
+<a className="iso-text-link" href="/zh/articles/verify-architecture-diagram-changes"><span><strong>GitHub Actions</strong><small>在合并前拦下误写只读副本的变更。</small></span><span aria-hidden="true">→</span></a>
+<a className="iso-text-link" href="/zh/reference"><span><strong>Go API 与 MCP 工具</strong><small>为应用或 Agent 选择合适的接口。</small></span><span aria-hidden="true">→</span></a>
+</div>
+</section>
+<div role="navigation" className="iso-index-end" aria-label="继续浏览"><a href="/zh/guides/claude-code-architecture-diagram">跟着 Claude Code 画图 →</a><a href="/zh/gallery">浏览图库 →</a></div>
+</div>
+
+<link rel="alternate" hrefLang="en" href="https://iso-topology.beauty/integrations" />
+<link rel="alternate" hrefLang="zh" href="https://iso-topology.beauty/zh/integrations" />

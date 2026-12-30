@@ -34,9 +34,46 @@ exercises = {
 }
 allowed = {root/'docs/llms-full.txt': []}
 failures = []
+config = json.loads((root / "docs/docs.json").read_text(encoding="utf-8"))
+
+
+def nav_pages(nodes):
+    for node in nodes:
+        if isinstance(node, str):
+            yield node
+        else:
+            yield from nav_pages(node["pages"])
+
+
+# Each article has a matching edition. The directory, sidebar and language
+# switch must agree even when an article is moved between collections.
+for language in config["navigation"]["languages"]:
+    prefix = "" if language["language"] == "en" else "zh/"
+    other = "zh/" if not prefix else ""
+    tabs = [list(nav_pages(tab["groups"])) for tab in language["tabs"]]
+    routes = [route for tab in tabs for route in tab]
+    if len(set(routes)) != len(routes):
+        failures.append(f"Multiple navigation entries for the same page in {prefix or 'en'}")
+    for section, folder in [("blog", "articles"), ("integrations", "integrations")]:
+        entry = prefix + section
+        directory = (root / "docs" / (entry + ".mdx")).read_text(encoding="utf-8")
+        links = set(re.findall(r'href="/([^"#]+)"', directory))
+        tab = next((pages for pages in tabs if pages[0] == entry), [])
+        if not tab:
+            failures.append(f"{entry} must be the first page of a top-level tab")
+        for path in (root / "docs" / prefix / folder).glob("*.md*"):
+            route = prefix + folder + "/" + path.stem
+            if route not in links or route not in tab:
+                failures.append(f"{route} missing from {entry} directory or navigation")
+            if section == "blog":
+                alternate = other + "articles/" + path.stem
+                post = path.read_text(encoding="utf-8")
+                if f'href="/{alternate}"' not in post or f'href="/{entry}"' not in post:
+                    failures.append(f"{route} needs links to {entry} and {alternate}")
+
 # Mintlify does not serve archive and caption files directly. Keep short
 # download URLs working as new content-addressed versions are published.
-redirects = json.loads((root / "docs/docs.json").read_text(encoding="utf-8"))["redirects"]
+redirects = config["redirects"]
 for key, local in files.items():
     if not local.startswith("docs/assets/") or not local.endswith((".zip", ".vtt")):
         continue

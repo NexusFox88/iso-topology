@@ -4,6 +4,8 @@ sidebarTitle: "Review a SQL agent edit"
 description: "Give a coding agent a one-label edit. Compare a correct rename with a revision that lets generated SQL reach execution directly."
 ---
 
+<div className="iso-post-meta"><a href="/blog">All posts</a><a href="/zh/articles/sql-agent-diagram-review" hrefLang="zh">简体中文</a></div>
+
 “Make the SQL check more specific” sounds harmless. It leaves two decisions open. What should the label say? Is the agent allowed to change the path to execution?
 
 Here is a controlled exercise with two prepared revisions. One changes a label. The other deliberately connects the draft to execution. You can inspect both without connecting to a database or calling a model.
@@ -41,3 +43,5 @@ The second revision also produces a short arrow approach warning. A longer arrow
 The reviewed project puts a named step before execution. It cannot establish what your application checks at runtime. A useful follow-up test sends an invalid statement through the real agent in an isolated test environment and verifies the execution tool was never invoked.
 
 [Follow the SQL agent from question to answer](/examples/langchain-sql-agent) · [Make a proposal in Cursor](/integrations/cursor)
+
+<div role="navigation" className="iso-next-post" aria-label="More from the blog"><a href="/articles/pipeline-diagram-diff"><small>Read next</small>Six connections before and after. Where did the quality gate go? →</a></div>

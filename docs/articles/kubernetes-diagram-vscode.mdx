@@ -4,6 +4,8 @@ sidebarTitle: "Trace Kubernetes in VS Code"
 description: "Follow a Kubernetes Service to two Pods in VS Code, jump to the YAML and make a label change you can check in both projections."
 ---
 
+<div className="iso-post-meta"><a href="/blog">All posts</a><a href="/zh/articles/kubernetes-diagram-vscode" hrefLang="zh">简体中文</a></div>
+
 A teammate asks whether Pod B depends on Pod A. On a slide the two sit close together. The lines give a more useful answer. In this example the Service has a separate link to each Pod. There is no A-to-B hop.
 
 [Install iso-topology](https://marketplace.visualstudio.com/items?itemName=NexusFox88.iso-topology) · [Download the four-node project](/assets/plates/kubernetes-request.isotopo.json)
@@ -33,3 +35,5 @@ Make a copy of the project and choose **Open as Diagram** on the copy. On the ca
 Return to **Plan**. Count the two outgoing Service connections again. Export that view for a runbook. To explain where the request can go in a meeting, export the isometric view from the same project.
 
 [Practice a rename in VS Code](/integrations/vscode) · [Check what a changed connection looks like](/articles/pipeline-diagram-diff)
+
+<div role="navigation" className="iso-next-post" aria-label="More from the blog"><a href="/articles/clickhouse-two-views"><small>Read next</small>One ClickHouse project for on-call and design review →</a></div>

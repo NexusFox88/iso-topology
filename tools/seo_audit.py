@@ -126,7 +126,11 @@ CORE_PAGE_LINKS = {
     # Follow actual reader journeys. The showroom links to onboarding and the
     # comparison; its footer navigation is not a substitute for article links.
     "/": {"/quickstart", "/agent/workflow", COMPARISON, VSCODE_GUIDE, CURSOR_GUIDE},
-    "/zh": {"/zh/quickstart", "/agent/workflow", COMPARISON, "/zh" + VSCODE_GUIDE, "/zh" + CURSOR_GUIDE},
+    "/zh": {"/zh/quickstart", "/agent/workflow", "/zh" + COMPARISON, "/zh" + VSCODE_GUIDE, "/zh" + CURSOR_GUIDE},
+    "/blog": {COMPARISON, EDIT_GUIDE, "/articles/pipeline-diagram-diff"},
+    "/zh/blog": {"/zh" + COMPARISON, "/zh" + EDIT_GUIDE, "/zh/articles/pipeline-diagram-diff"},
+    "/integrations": {VSCODE_GUIDE, CURSOR_GUIDE, "/integrations/obsidian", "/agent/clients"},
+    "/zh/integrations": {"/zh" + VSCODE_GUIDE, "/zh" + CURSOR_GUIDE, "/zh/integrations/obsidian", "/zh/guides/agent-clients"},
     VSCODE_GUIDE: {CURSOR_GUIDE, "/solutions/office-network", "/articles/kubernetes-diagram-vscode"},
     CURSOR_GUIDE: {VSCODE_GUIDE, "/articles/pipeline-diagram-diff", "/agent/clients"},
     "/zh" + VSCODE_GUIDE: {"/zh" + CURSOR_GUIDE, "/zh/solutions/office-network", "/zh/articles/kubernetes-diagram-vscode"},
@@ -141,7 +145,7 @@ CORE_PAGE_LINKS = {
     STUDIO_GUIDE: {CLOUD_GUIDE, CLAUDE_GUIDE},
     TOOL_SELECTION: {CLOUD_GUIDE, EDIT_GUIDE},
     EDIT_GUIDE: {"/getting-started/01-install", "/guides/studio"},
-    "/zh" + PRODUCT: {"/zh/quickstart", "/zh" + CLOUD_GUIDE, EDIT_GUIDE, "/zh" + TOOL_SELECTION},
+    "/zh" + PRODUCT: {"/zh/quickstart", "/zh" + CLOUD_GUIDE, "/zh" + EDIT_GUIDE, "/zh" + TOOL_SELECTION},
 }
 
 

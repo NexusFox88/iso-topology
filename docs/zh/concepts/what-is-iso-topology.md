@@ -8,7 +8,7 @@ iso-topology 是一款开源架构图工具。编程 Agent 可以通过 CLI 或 
 
 以[机房网络](/zh/solutions/data-center-network)为例，两条上行路径共用一根接入线。用平面图能查清路径，用等距图能找到机柜。两张 SVG 都从同一份工程导出。让 Agent 改线后，用 `isotopo review` 对照 Git 中保存的上一版，就能核对变动的端口。
 
-[开始画第一张图](/zh/quickstart) · [看一个增加队列的例子](/articles/edit-architecture-diagrams-with-ai) · [English](/concepts/what-is-iso-topology)
+[开始画第一张图](/zh/quickstart) · [看一个增加队列的例子](/zh/articles/edit-architecture-diagrams-with-ai) · [English](/concepts/what-is-iso-topology)
 
 ![同一张架构图增加队列前后的变化](/assets/articles/queue-edit/comparison.svg)
 
@@ -28,13 +28,13 @@ Studio 是运行在本地浏览器中的编辑器。打开项目后，可以改�
 npx --yes --package=@nexusfox88/iso-topology@latest isotopo studio project.isotopo.json
 ```
 
-修改后等待保存确认，再把最新项目交给 Agent 继续处理。多人接续修改时，一次由一方保存文件，避免覆盖对方的改动。[了解 Studio](/guides/studio)。
+修改后等待保存确认，再把最新项目交给 Agent 继续处理。多人接续修改时，一次由一方保存文件，避免覆盖对方的改动。[了解 Studio](/zh/guides/studio)。
 
 ## 把图和项目一起留下
 
 SVG 用于 README、文档和方案评审；`.isotopo.json` 项目保留图源和布局状态。把它们放进 Git，就能查看架构修改前后的差异，也能从某个版本重新出图。
 
-在[增加队列的示例](/articles/edit-architecture-diagrams-with-ai)里，API 直连 Worker 被改为 API → Queue → Worker。页面提供修改前后的项目和源文件 diff，你可以下载后继续编辑。
+在[增加队列的示例](/zh/articles/edit-architecture-diagrams-with-ai)里，API 直连 Worker 被改为 API → Queue → Worker。页面提供修改前后的项目和源文件 diff，你可以下载后继续编辑。
 
 ## 选择顺手的入口
 
@@ -52,7 +52,7 @@ Agent 可以直接用 CLI，也可以[接入 MCP](/agent/MCP)。模型由你使�
 
 等距视图适合表达分组、层次和多个实例，俯视图有助于阅读密集连接。两者都能用于静态文档。图中的立体感来自固定等距投影，无法像 3D 场景那样自由旋转摄像机。
 
-复杂架构通常需要拆成几张图。先决定每张图要解释什么，再选择布局；出图后检查目标尺寸下的文字和箭头。[了解视图选择](/guides/choose-architecture-view)。
+复杂架构通常需要拆成几张图。先决定每张图要解释什么，再选择布局；出图后检查目标尺寸下的文字和箭头。[了解视图选择](/zh/guides/choose-architecture-view)。
 
 ## 项目信息
 
@@ -69,4 +69,4 @@ Agent 可以直接用 CLI，也可以[接入 MCP](/agent/MCP)。模型由你使�
 
 还在选工具？先[比较不同编辑流程](/zh/guides/open-source-architecture-diagram-tools)，再用同一项项目修改测试候选工具。
 
-[安装](/getting-started/01-install) · [MCP 工具参考](/agent/MCP) · [功能与边界](/concepts/features-and-limits)
+[安装](/zh/getting-started/01-install) · [MCP 工具参考（英文）](/agent/MCP) · [功能与边界（英文）](/concepts/features-and-limits)

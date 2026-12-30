@@ -124,7 +124,7 @@ iso-topology 输出固定的等距或俯视投影。Studio 用于修改图中的
 
 如果演示需要自由旋转视角或播放 3D 场景动画，[iCraft Editor](https://github.com/gantFDT/icraft) 的文档列出了这些能力。采用前要看它的[当前许可证](https://github.com/gantFDT/icraft/blob/main/LICENSE)：标明为商业专有许可，因此不能仅因它有公开 GitHub 仓库，就将其作为满足开源要求的方案。
 
-依赖关系密集时，也试试平面视图。在文档实际展示尺寸下检查箭头和文字。[Mermaid 与等距图示例（英文）](/articles/mermaid-to-isometric-architecture-diagrams)保持两边组件、关系和配色可比，便于判断哪种呈现更适合读者。
+依赖关系密集时，也试试平面视图。在文档实际展示尺寸下检查箭头和文字。[Mermaid 与等距图示例](/zh/articles/mermaid-to-isometric-architecture-diagrams)保持两边组件、关系和配色可比，便于判断哪种呈现更适合读者。
 
 ## 多加一个服务会怎样？
 

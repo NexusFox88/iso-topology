@@ -4,6 +4,8 @@ sidebarTitle: "Check a diagram in CI"
 description: "Compare two saved architecture diagrams, catch a write sent to a replica and reproduce the failure in a pull request."
 ---
 
+<div className="iso-post-meta"><a href="/blog">All posts</a><a href="/zh/articles/verify-architecture-diagram-changes" hrefLang="zh">简体中文</a></div>
+
 Four services. Three arrows. Every label is spelled correctly. An approved change moves reporting queries to a read replica. In the proposed diagram, **Orders also writes to the replica**.
 
 ![Orders writes to Primary while Reports queries Replica.](/assets/read-routing/replica.svg)
@@ -102,3 +104,5 @@ This strict check fits a tightly scoped change. A designer moving a label intent
 [The customer paid. Why is the order still pending?](/solutions/payment-processing)
 
 [Spot a bypass with the same number of connections](/articles/pipeline-diagram-diff)
+
+<div role="navigation" className="iso-next-post" aria-label="More from the blog"><a href="/articles/edit-architecture-diagrams-with-ai"><small>Read next</small>Can an AI add a queue without rearranging the diagram? →</a></div>

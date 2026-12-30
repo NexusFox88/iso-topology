@@ -1,5 +1,6 @@
 ---
-title: "Find an answer"
+title: "Frequently asked questions"
+sidebarTitle: "FAQ"
 description: "Quick answers to common questions about formats, agents, Studio, saving, layout, and exports."
 ---
 

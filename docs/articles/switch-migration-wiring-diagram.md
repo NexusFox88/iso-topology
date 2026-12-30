@@ -4,6 +4,8 @@ sidebarTitle: "Switch migration"
 description: "Move one cash register to a new switch. Review the cable change in Git, then give the store manager a 2.5D view from the same editable project."
 ---
 
+<div className="iso-post-meta"><a href="/blog">All posts</a><a href="/zh/articles/switch-migration-wiring-diagram" hrefLang="zh">简体中文</a></div>
+
 “Which checkout can I keep open?”
 
 The store manager needs that answer before the morning shift. The technician needs to know which cable to move. If the technician updates a wiring diagram and someone else redraws it for a slide, the slide can be a revision behind before the meeting starts.
@@ -134,3 +136,5 @@ For CI, use the [approved change file](https://github.com/NexusFox88/iso-topolog
 In the [rack maintenance example](/solutions/data-center-network), operations needs to trace a surviving path and management needs to see which rack could go offline. [Open the wiring diagram](/assets/solutions/fabric-plan.svg) or [replay both changes in GitHub Actions](https://github.com/NexusFox88/iso-topology-diagrams-example/tree/main/network-review). Attach the two views from the same commit to the ticket so the next shift can find the source.
 
 If a presentation needs different connections altogether, such as reporting lines instead of cables, [define separate relationships over a shared inventory](/guides/keep-diagram-views-consistent).
+
+<div role="navigation" className="iso-next-post" aria-label="More from the blog"><a href="/articles/kubernetes-diagram-vscode"><small>Read next</small>Which Pods sit behind this Service? →</a></div>

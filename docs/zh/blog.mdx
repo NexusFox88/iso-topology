@@ -1,0 +1,51 @@
+---
+title: "工程博客"
+sidebarTitle: "工程博客"
+description: "从一条请求、一根网线或一次代码变更出发，拆解架构图能回答的工程问题。"
+mode: "custom"
+---
+
+<div className="iso-gallery iso-directory iso-blog" lang="zh" data-home-path="/zh/blog">
+<div className="iso-directory-head">
+<h1>工程博客</h1>
+<p>从一条请求、一根网线或一次代码变更出发，拆解架构图能回答的工程问题。</p>
+</div>
+<div role="navigation" className="iso-index-nav" aria-label="文章主题"><a href="#drawing">架构表达</a><a href="#review">变更评审</a><a href="#practice">一线实践</a></div>
+<a className="iso-feature" href="/zh/articles/mermaid-to-isometric-architecture-diagrams">
+<div className="iso-feature-art"><img src="/assets/articles/mermaid-isometric/01-service.svg" alt="API 连接 Redis，队列后的 Worker 将结果写入 Postgres" /></div>
+<div>
+<span className="iso-kicker">Mermaid 与等距图</span>
+<h2>从 Mermaid 到等距图，架构变了吗？</h2>
+<p>并排对照三组可复现的图。追踪后台任务、RAG 检索和 DuckDB 导出，逐条核对连接。</p>
+<span className="iso-read">阅读对比实验 →</span>
+</div>
+</a>
+<section id="drawing" className="iso-series">
+<h2>架构表达</h2>
+<div>
+<a href="/zh/articles/architecture-diagram-from-text"><span>用九行 D2 画出一个 AI 应用</span><span aria-hidden="true">→</span></a>
+<a href="/zh/articles/editable-data-architecture"><span>数据平台会变，下一次改图从哪里开始？</span><span aria-hidden="true">→</span></a>
+</div>
+</section>
+<section id="review" className="iso-series">
+<h2>变更评审</h2>
+<div>
+<a href="/zh/articles/sql-agent-diagram-review"><span>Agent 改了检查名称，还是绕过了检查？</span><span aria-hidden="true">→</span></a>
+<a href="/zh/articles/pipeline-diagram-diff"><span>改动前后都是六条线，质量检查去哪了？</span><span aria-hidden="true">→</span></a>
+<a href="/zh/articles/verify-architecture-diagram-changes"><span>用 GitHub Actions 拦下写错库的变更</span><span aria-hidden="true">→</span></a>
+<a href="/zh/articles/edit-architecture-diagrams-with-ai"><span>给架构图增加队列，保留已有布局</span><span aria-hidden="true">→</span></a>
+</div>
+</section>
+<section id="practice" className="iso-series">
+<h2>一线实践</h2>
+<div>
+<a href="/zh/articles/switch-migration-wiring-diagram"><span>收银机接对了交换机，为什么还不能验收？</span><span aria-hidden="true">→</span></a>
+<a href="/zh/articles/kubernetes-diagram-vscode"><span>这个 Service 后面接了哪些 Pod？</span><span aria-hidden="true">→</span></a>
+<a href="/zh/articles/clickhouse-two-views"><span>同一份 ClickHouse 工程怎样用于值班和评审？</span><span aria-hidden="true">→</span></a>
+</div>
+</section>
+<div role="navigation" className="iso-index-end" aria-label="继续浏览"><a href="/zh/gallery">浏览图库 →</a><a href="/zh/integrations">选择集成 →</a></div>
+</div>
+
+<link rel="alternate" hrefLang="en" href="https://iso-topology.beauty/blog" />
+<link rel="alternate" hrefLang="zh" href="https://iso-topology.beauty/zh/blog" />

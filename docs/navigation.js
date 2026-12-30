@@ -3,7 +3,7 @@
 // route crosses a custom page boundary; ordinary documentation routes stay SPA.
 (() => {
   const normalize = (path) => path.replace(/\/+$/, '') || '/';
-  const isCollection = path => ['/gallery', '/solutions', '/zh/solutions'].includes(path);
+  const isCollection = path => /^\/(?:zh\/)?(?:gallery|solutions|integrations|blog)$/.test(path);
   const isCustom = path => path === '/' || path === '/zh' || isCollection(path);
   // Use one native history entry for a collection visit. An SPA navigation
   // followed by a forced reload can race Back on the next document.

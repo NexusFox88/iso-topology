@@ -1,14 +1,14 @@
 ---
-title: "沿用你正在使用的 Agent"
+title: "连接你的编程 Agent"
 sidebarTitle: "Agent 接入"
-description: "常见 harness 一条命令接入，也提供不预设客户端的 stdio MCP 配置和纯命令行路径。"
+description: "选择对应客户端的安装命令，或手动配置 stdio MCP。没有 MCP 支持时，也能让 Agent 直接使用 CLI。"
 ---
 
 想在源码旁边打开画布，请看 [VS Code 扩展](/zh/integrations/vscode) 和 [Cursor Classic](/zh/integrations/cursor)。下文的配置供 Agent 调用渲染器。
 
 先[安装 iso-topology](/zh/getting-started/01-install)，再接入现有 Agent。沿用它的模型账号；渲染器本身不要求模型 API Key。
 
-想直接给 Agent 增加绘图工作流？[安装 draw-iso-diagram Skill](/zh/agent/skill)。Skill 可以复用现有 CLI 或 MCP，无需为了安装 Skill 再添加一个 MCP server。
+想让 Agent 按固定步骤绘图，可以[安装 draw-iso-diagram Skill](/zh/agent/skill)。它能复用现有的 CLI 或 MCP 连接。
 
 [用 Claude Code 和本地 CLI 跑通一个例子](/zh/guides/claude-code-architecture-diagram)。
 
@@ -24,7 +24,7 @@ description: "常见 harness 一条命令接入，也提供不预设客户端的
 isotopo setup --list
 ```
 
-| Harness | 命令 | 执行内容 |
+| 客户端 | 命令 | 执行内容 |
 | --- | --- | --- |
 | Codex | `isotopo setup codex` | 调用客户端 MCP 注册命令，用户级配置 |
 | Claude Code | `isotopo setup claude-code` | 调用客户端 MCP 注册命令，用户级配置 |
@@ -62,7 +62,7 @@ cline mcp install isotopo -- /absolute/path/to/isotopo-mcp
 
 也可使用[latest npx 命令](/agent/MCP)，无需全局安装。注册后新开 Cline 会话，让客户端发现工具。此 CLI 路径已用 Cline 3.0.76 验证；VS Code 扩展使用上文的 MCP 面板。沿用客户端正常的工具审批设置。
 
-## 通用方式：不指定 harness
+## 手动配置 stdio MCP
 
 ```bash
 isotopo setup generic
@@ -105,7 +105,7 @@ Agent 用 `isotopo design` 创建项目；你想亲手调整时，用 `isotopo s
 
 第二次调用前重新读文件。把 `source` 里 **Submit** 的标签改成 **Receive**，作为 `dsl` 传入。把刚保存的 `layout_state` 作为 `previous` 传入。对照 `finish.isotopo.json`，四条连接、拖动的位置和新名称都应保留。
 
-## 确认价值已经交付
+## 验证连接、出图和再次编辑
 
 1. `isotopo doctor` 检查本地可执行文件和 MCP 工具，不调用模型。
 2. 客户端 MCP 面板确认连接，按正常流程授权。
