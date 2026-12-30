@@ -1,0 +1,22 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.000
+Choose New diagram. Name the first service Orders API.
+
+00:00:05.000 --> 00:00:09.000
+The first node is on the canvas. Choose Add node.
+
+00:00:09.000 --> 00:00:13.000
+Name the second node Cache and press Enter.
+
+00:00:13.000 --> 00:00:18.600
+Choose Connect. Drag from Orders API to Cache.
+
+00:00:18.600 --> 00:00:22.200
+Move Orders API. The connection follows.
+
+00:00:22.200 --> 00:00:25.500
+Go Home and choose Resume draft.
+
+00:00:25.500 --> 00:00:29.100
+Save as… keeps both nodes and their connection in one project.

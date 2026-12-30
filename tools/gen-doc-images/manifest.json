@@ -1100,6 +1100,12 @@
     }
   ],
   "excluded": {
+    "editor/start.png": "VS Code 1.151.1 desktop preview on macOS, new project and four bundled examples.",
+    "editor/office-review.png": "VS Code 1.151.1 desktop preview on macOS, office rename comparison.",
+    "editor/c17.png": "VS Code 1.151.1 desktop preview on macOS, C17 Git comparison.",
+    "editor/orders-cache.png": "VS Code 1.151.1 desktop preview on macOS, Orders API connected to Cache.",
+    "editor/alerts.png": "Cursor 3.30.14 desktop preview on macOS, new Alerts connection.",
+    "editor/alerts-review.png": "Cursor 3.30.14 desktop preview on macOS, pipeline comparison.",
     "editor/clickhouse-plan.png": "VS Code 1.147 desktop capture with the installed iso-topology 0.2.0 extension on macOS.",
     "editor/kubernetes-changed.png": "VS Code 1.147 desktop capture with the installed iso-topology 0.2.0 extension on macOS.",
     "editor/kubernetes-hero.png": "VS Code 1.147 desktop capture with the installed iso-topology 0.2.0 extension on macOS.",

@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.200
+In Data pipeline, select Risk features and choose Add node.
+
+00:00:03.200 --> 00:00:06.800
+Name the new destination Alerts.
+
+00:00:06.800 --> 00:00:11.100
+Select Risk features, choose Connect, then select Alerts.
+
+00:00:11.100 --> 00:00:14.800
+Compare with example. One new branch, six connections unchanged.
+
+00:00:14.800 --> 00:00:19.400
+Undo, redo and save the proposal as an editable project.

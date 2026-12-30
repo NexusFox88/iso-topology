@@ -616,6 +616,30 @@
     {
       "source": "/assets/motion/webhook.zip",
       "destination": "https://nexusfox88.github.io/iso-topology/files/be3c6d0ddbdbcf66336677d1063b9c2d9e6aa13ea62ed59ed63abbe8acc24443/webhook.zip"
+    },
+    {
+      "source": "/assets/editor/orders-cache-en.vtt",
+      "destination": "https://nexusfox88.github.io/iso-topology/files/ea91c57455d68fb165d2bc5c6ff93c8f316de9d20adfd1a9fd86280fdcb752aa/orders-cache-en.vtt"
+    },
+    {
+      "source": "/assets/editor/orders-cache-zh.vtt",
+      "destination": "https://nexusfox88.github.io/iso-topology/files/817b9cc14442462c66ee4baf46683e7f41739a6bb81e288b8a33bf14962d66f1/orders-cache-zh.vtt"
+    },
+    {
+      "source": "/assets/editor/office-review-en.vtt",
+      "destination": "https://nexusfox88.github.io/iso-topology/files/d48f136a1d300115b09ef9334e91eb2681c01b22132ed3c63b32656726735692/office-review-en.vtt"
+    },
+    {
+      "source": "/assets/editor/office-review-zh.vtt",
+      "destination": "https://nexusfox88.github.io/iso-topology/files/3ea8fb2fda6a03d4bebd45454c5eef935b9385ad52c414dc7c5163857ab927c2/office-review-zh.vtt"
+    },
+    {
+      "source": "/assets/editor/alerts-en.vtt",
+      "destination": "https://nexusfox88.github.io/iso-topology/files/8675684d16f036d50725c1198ff9378f405a798234f905eb3f38d1dcefaccf0e/alerts-en.vtt"
+    },
+    {
+      "source": "/assets/editor/alerts-zh.vtt",
+      "destination": "https://nexusfox88.github.io/iso-topology/files/2cda6c1d36fa7c09e535ccb98ddf7e783a14b8c5e1af2c76bd2421f93460a6f5/alerts-zh.vtt"
     }
   ],
   "background": {

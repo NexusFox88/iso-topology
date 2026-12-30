@@ -1,0 +1,6 @@
+{
+  "version": 1,
+  "format": "yaml",
+  "layout_state": {"presentation":"compact","purpose":"overview","display_width":960,"version":1,"positions":{"node":{"x":297,"y":0,"z":0,"w":180,"d":130,"h":54},"start":{"x":-10,"y":-100,"z":0,"w":180,"d":130,"h":54,"locked":true}}},
+  "source": "canvas:\n  background: '#F4F5F2'\n  padding: 80\n  aspectRatio: -1\ntheme:\n  text:\n    size: 24\nnodes:\n  scene:\n    shape: composite\n    connectors:\n      - { from: start, to: node, routing: orthogonal, stroke: { color: \"#006857\", width: 4 } }\n    parts:\n    - id: start\n      label: \"Orders API\"\n      shape: rectangle\n      geom: { w: 180, d: 130, h: 54 }\n      style:\n        palette: { top: '#006857', left: '#10473D', right: '#085649' }\n        text: { color: '#FFFFFF', size: 26, weight: '600', orient: iso }\n    - { id: node, shape: rectangle, label: Cache, geom: { d: 130, h: 54, w: 180 }, style: { palette: { left: \"#10473D\", right: \"#085649\", top: \"#006857\" }, text: { color: \"#FFFFFF\", orient: iso, size: 30 } }, offset: { wx: 297, wy: 0 } }\n"
+}
