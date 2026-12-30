@@ -415,8 +415,12 @@ export function buildSite(file, output, { only, onStage } = {}) {
       sha(json(verifySite(directory))) !== version
     )
       throw Error('Invalid prior release')
-    symlinkSync(version, pending, 'dir')
-    renameSync(pending, current)
+    // Replacing a directory symlink can fail on Windows even for a no-op.
+    // Keep both verification steps above and leave an identical pointer alone.
+    if (!previous || readlinkSync(current) !== version) {
+      symlinkSync(version, pending, 'dir')
+      renameSync(pending, current)
+    }
     return {
       version,
       previous: previous ? sha(json(previous)) : null,
