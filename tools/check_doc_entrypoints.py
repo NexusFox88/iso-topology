@@ -178,6 +178,21 @@ for prefix, readme in [('', 'README.md'), ('zh/', 'README.zh-CN.md')]:
             failures.append(f'{page.name} needs one direct trial entry')
         allowed.setdefault(page, []).append(trial)
 
+# The service map and its two downloads are built together in the Pages job.
+service_base = 'https://nexusfox88.github.io/iso-topology/service-map'
+service_pages = {root/'docs/llms-full.txt': []}
+for prefix, suffix in [('', '/'), ('zh/', '/zh.html')]:
+    page = root / f'docs/{prefix}guides/website-map.mdx'
+    url = service_base + suffix
+    links = [url, service_base + '/service.isotopo.json', service_base + '.zip']
+    content = page.read_text(encoding='utf-8')
+    if f'src="{url}"' not in content or any(f']({link})' not in content for link in links):
+        failures.append(f'{page} needs the live map and both downloads')
+    allowed[page] = links
+    allowed[root/'docs/llms-full.txt'].extend(links)
+    service_pages[page] = [url]
+    service_pages[root/'docs/llms-full.txt'].append(url)
+
 for path in sorted(docs.union(entries)):
     if not path.is_file() or path.suffix not in {'.md', '.mdx', '.txt', '.json', '.html', '.js', '.css', '.vtt', '.xml', '.py', '.ps1', '.sh', '.cjs'}:
         continue
@@ -192,6 +207,11 @@ for path in sorted(docs.union(entries)):
             line = line.replace(f']({url})', ']()')
             if url == trial:
                 line = line.replace(f'href="{trial}"', '')
+        if path in service_pages:
+            for url in service_pages[path]:
+                line = line.replace(f'src="{url}"', '')
+            if line == f'curl -fL {service_base}.zip -o service-map.zip':
+                continue
         if path == root/'docs/home-carousel.js':
             line = line.replace("a.href = 'https://nexusfox88.github.io/iso-topology/' + slug + '/';", '')
         line = download.sub(lambda m: '' if m[1] in files else m[0], line)

@@ -26,3 +26,13 @@ sed "s/const build = 'development'/const build = '$fingerprint'/" playground/wor
 printf '{"commit":"%s"}\n' "$(git rev-parse HEAD)" > dist/playground/version.json
 printf 'Playground built: dist/playground\n'
 python3 tools/cloud-editor/build.py
+
+# Generate the service map and its editable download from one source.
+(
+  example=integrations/examples/service-map
+  work=$(mktemp -d)
+  trap 'rm -rf "$work"' EXIT
+  go run ./cmd/isotopo design --reading-views --width 1040 "$example/service.yaml" "$work"
+  node "$example/build.mjs" "$work" dist/playground/service-map
+  python3 -m zipfile -c dist/playground/service-map.zip dist/playground/service-map
+)

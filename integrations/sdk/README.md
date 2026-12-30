@@ -8,7 +8,7 @@ In an empty folder with Node.js 20 or later, install the JavaScript client.
 
 ```sh
 npm init -y
-npm install --save-exact https://github.com/NexusFox88/iso-topology-diagrams-example/releases/download/handoff-preview.1/nexusfox88-iso-topology-sdk-0.1.0-alpha.4.tgz
+npm install --save-exact @nexusfox88/iso-topology-sdk@0.1.0
 ```
 
 Download the [example project](https://raw.githubusercontent.com/NexusFox88/iso-topology/275505a8be08328ff2b96e05d3b1fa37ef692e1e/docs/assets/office-network/office-network.isotopo.json) as `office-network.isotopo.json` in that folder.
@@ -49,7 +49,7 @@ go build -ldflags="-X main.buildVersion=0.30.0" -o isotopo ./cmd/isotopo
 
 ## Web
 
-For a browser-only demo, download the [example archive](https://github.com/NexusFox88/iso-topology-diagrams-example/releases/download/handoff-preview.1/SDK-preview.zip) and verify [its checksum](https://github.com/NexusFox88/iso-topology-diagrams-example/releases/download/handoff-preview.1/SHA256SUMS). Extract it, serve its `public` directory over HTTP and open the page. No native CLI is required. The archive also contains the same SDK tarball for offline use.
+For a browser-only demo, download the [example archive](https://github.com/NexusFox88/iso-topology-diagrams-example/releases/download/handoff-preview.1/SDK-preview.zip) and verify [its checksum](https://github.com/NexusFox88/iso-topology-diagrams-example/releases/download/handoff-preview.1/SHA256SUMS). Extract it, serve its `public` directory over HTTP and open the page. No native CLI is required. This older archive bundles the 0.1.0-alpha.4 preview. For the responsive map, open the [service map example](https://iso-topology.beauty/guides/website-map).
 
 To use the worker in your own page, copy `public/renderer` to `sdk/` beside the HTML along with `public/office-network.isotopo.json` and `public/office-network.svg`. Serve all three from the same origin. A browser can show the static image without JavaScript.
 
@@ -201,3 +201,133 @@ Use `await engine.views(project, viewsYaml)` to render audience views.
 accepts local manifest and show JSON strings. Check `status` for
 `pass` or `drift`. Invalid input rejects the promise. All three methods
 use a temporary directory, leave the input untouched and accept an abort signal.
+
+## Render a responsive product map
+
+Export a diagram with `isotopo design --reading-views source.yaml dist`. The
+generated `dist/reading/index.html` lists the nodes and connections even when
+the overview fails a width check. Keep the project and full SVG alongside it.
+
+For a website, bind the IDs in `dist/reading/outline.json` to local routes at
+build time. This example assumes a server with a Logs capability and a CLI
+client. Names and group membership come from the diagram.
+
+```js
+import { compileWebsite, renderWebsite } from '@nexusfox88/iso-topology-sdk/website'
+import '@nexusfox88/iso-topology-sdk/website.css'
+
+const map = compileWebsite(outline, {
+  version: 1,
+  hub: { id: 'server', endpoint: '/mcp' },
+  items: [{ id: 'logs', operation: 'query_logs', href: '/product/logs' }],
+  clients: [{ id: 'cli' }],
+  requireNodes: ['logs'],
+})
+const html = renderWebsite(map)
+```
+
+In React 18 or 19, import `WebsiteMap` from
+`@nexusfox88/iso-topology-sdk/website-react` and render
+`<WebsiteMap map={map} />`. To use Next.js navigation pass `Link={Link}` from
+`next/link`. Keep event callbacks and custom icon functions in a client
+component. The default anchors work without hydration. Include a visible
+link to the exported outline for details omitted from the map.
+
+The optional `isotopo-site` checker reads local JSON only. Use
+`isotopo-site display measurements.json` with the result of
+`measureWebsite(element)` from the `website-display` entry after fonts have
+loaded. Add `required` IDs to check for missing nodes. For tool and route
+validation, run `isotopo-site facts bindings.json` on the same input as
+`checkFacts` from `website-facts`. Supply an explicit clock, complete paginated
+tool captures with host-provided access classifications, scoped rules, a map,
+and a route index mapping each pathname to its HTML fragment IDs. Use a null
+route value for an unverified page. The checker returns 0 for success, 1 for
+a mismatch and 2 for insufficient evidence or invalid input. Review any
+proposed count patch before applying it to the binding file.
+
+### Pin a path and change the projection
+
+Try the [interactive service map](https://nexusfox88.github.io/iso-topology/service-map/) or [download the standalone example](https://nexusfox88.github.io/iso-topology/service-map.zip).
+Use the same `map` for the navigation and both projections. Keep the native link
+for opening a feature. The adjacent button pins its path without navigating.
+
+```js
+import { bindPaths } from '@nexusfox88/iso-topology-sdk/website-paths'
+import { resolveBrand } from '@nexusfox88/iso-topology-sdk/website-brand'
+import { graphFromOutline } from '@nexusfox88/iso-topology-sdk/website-topology'
+import { renderTopology } from '@nexusfox88/iso-topology-sdk/website-projection'
+
+const stages = outline.nodes.filter(n => !n.parent).map(({id}) => ({id}))
+const graph = graphFromOutline(outline, map, stages)
+const brand = resolveBrand({version: 1, base: {accent: '#6345dd'}}, 'light')
+const root = document.querySelector('#features')
+root.innerHTML = renderWebsite(map, {paths: true})
+let mode = 'iso'
+function draw(selection) {
+  const {svg, layout} = renderTopology(graph, {brand, mode, selection})
+  document.querySelector('#diagram').innerHTML = svg
+  document.querySelector('#reading').hidden = !layout.issues.length
+}
+const paths = bindPaths(root, {onChange: draw})
+document.querySelector('#switch').onclick = () => {
+  mode = mode === 'iso' ? 'plan' : 'iso'
+  draw(paths.selected)
+}
+draw(null)
+// On unmount, call paths.dispose().
+```
+
+Provide a link to the exported reading page in `#reading` and a persistent
+text equivalent when the diagram is small. Use a distinct `prefix` for each
+inline SVG. For controlled React state pass `paths`, `selectedPath` and
+`onPathChange` to `WebsiteMap` in a client component. Choose one event owner
+per map. Keep `selected` for the current page.
+
+- `capabilityGraph(map)` produces navigation relationships. `hubPorts` returns
+  each strand, its port and its collapsed group. These relationships imply
+  no direction. The projections use the outline's ordered connections.
+- A stage is a top-level ID with optional `slot` and `planSlot` grid pairs.
+  Use a single service and one level of groups. Keep group connections in
+  the root composite. The layout reports unresolved crossings and obstacles.
+  Pass `edge` with the string form of a connection index to isolate one of
+  several parallel calls. Tool selection ends at its owning group. Only
+  supply `proof` with a matching model digest, source, endpoints and edge
+  when the host has verified that particular downstream call.
+- Brand values resolve in order from defaults, base, mode, explicitly mapped
+  host variables, scene and node. Use six-digit hex colors, numeric sizes
+  and local font stacks. `hostValues(pack, element)` snapshots mapped CSS
+  variables. `brandStyle` converts the result to CSS variables for the host.
+  Use local SVG assets and opt in to projection per permitted icon.
+
+### Build an offline site
+
+Save the following as `site.json` next to a design exported with
+`--reading-views`. Use the bindings passed to `compileWebsite` above.
+Replace the stage IDs with your top-level groups and service.
+
+```json
+{
+  "version": 1,
+  "brands": {"default": "brand.json"},
+  "scenes": [{
+    "id": "api", "brand": "default",
+    "project": "project.isotopo.json", "original": "topology.svg",
+    "reading": "reading/index.html", "outline": "reading/outline.json",
+    "bindings": "bindings.json",
+    "stages": [{"id": "clients"}, {"id": "server"}, {"id": "tools"}]
+  }]
+}
+```
+
+Use `{"version":1}` for a default brand. Run `isotopo-site build site.json dist`
+and `isotopo-site verify dist/current`. Append a scene ID to the build command
+for a single-scene update. Copy the contents of the verified snapshot for
+offline use. Keep prior snapshots for rollback. This publisher requires a
+filesystem that supports replacing a directory symlink atomically.
+
+Build trusted local exports from one run. Optional scene `integrity` maps
+the four export paths to their expected SHA-256 digests. A scene's optional
+`facts` points to the local checker input, with the map supplied at build
+time. Missing evidence or a failed check stops publication. Omit sensitive
+input data from the deliverables. Review the project, original SVG and reading
+HTML before sharing them. They are copied as authored.

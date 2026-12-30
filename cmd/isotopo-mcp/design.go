@@ -194,7 +194,7 @@ func callDesign(args json.RawMessage) (string, bool) {
 	}
 	var coverage any
 	if bundle != nil {
-		added, e := reading.Write(out, *bundle)
+		added, e := reading.Write(out, *bundle, doc)
 		if e != nil {
 			return "reading artifacts: " + e.Error(), true
 		}

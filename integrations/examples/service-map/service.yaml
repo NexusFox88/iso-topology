@@ -1,0 +1,61 @@
+canvas:
+  background: '#0C101A'
+  padding: 28
+theme:
+  text: {size: 26, weight: '600', color: '#F1F5FF'}
+  presets:
+    tray:
+      stroke: {color: '#667BA2', width: 1.8}
+      palette: {top: '#1B2439', left: '#233353', right: '#161C32'}
+    chip:
+      stroke: {color: '#AB9FFF', width: 1.5}
+      palette: {top: '#353C70', left: '#322763', right: '#251D44'}
+    hub:
+      stroke: {color: '#61E8D4', width: 3}
+      palette: {top: '#5945DF', left: '#4437CA', right: '#2C2280'}
+nodes:
+  scene:
+    shape: composite
+    parts:
+      - id: clients
+        shape: group
+        preset: tray
+        label: Clients
+        offset: {wx: 0, wy: 510}
+        layout: {mode: grid, cols: 2, gap: 1.2, padding: 2}
+        parts:
+          - {id: web, label: Console, shape: rectangle, preset: chip, geom: {w: 138, d: 112, h: 28}}
+          - {id: cli, label: CLI, shape: rectangle, preset: chip, geom: {w: 138, d: 112, h: 28}}
+          - {id: bot, label: Agent, shape: rectangle, preset: chip, geom: {w: 138, d: 112, h: 28}}
+      - id: api
+        label: Query API
+        preset: hub
+        shape: rectangle
+        geom: {w: 210, d: 170, h: 60}
+        offset: {wx: 0, wy: 0}
+      - id: signals
+        shape: group
+        preset: tray
+        label: Telemetry
+        offset: {wx: 620, wy: 0}
+        layout: {mode: grid, cols: 3, gap: 1.2, padding: 2}
+        parts:
+          - {id: logs, label: Logs, shape: rectangle, preset: chip, geom: {w: 138, d: 112, h: 28}}
+          - {id: traces, label: Traces, shape: rectangle, preset: chip, geom: {w: 138, d: 112, h: 28}}
+          - {id: metrics, label: Metrics, shape: rectangle, preset: chip, geom: {w: 138, d: 112, h: 28}}
+          - {id: errors, label: Errors, shape: rectangle, preset: chip, geom: {w: 138, d: 112, h: 28}}
+          - {id: alerts, label: Alerts, shape: rectangle, preset: chip, geom: {w: 138, d: 112, h: 28}}
+          - {id: uptime, label: Uptime, shape: rectangle, preset: chip, geom: {w: 138, d: 112, h: 28}}
+      - id: stores
+        shape: group
+        preset: tray
+        label: Storage
+        offset: {wx: 620, wy: 650}
+        layout: {mode: grid, cols: 2, gap: 1.2, padding: 2}
+        parts:
+          - {id: events, label: Events, shape: rectangle, preset: chip, geom: {w: 138, d: 112, h: 28}}
+          - {id: index, label: Index, shape: rectangle, preset: chip, geom: {w: 138, d: 112, h: 28}}
+    connectors:
+      - {from: clients, to: api, arrow: triangle, routing: orthogonal, stroke: {color: '#61E8D4', width: 4}, label: HTTPS}
+      - {from: api, to: signals, arrow: triangle, routing: orthogonal, stroke: {color: '#61E8D4', width: 4}}
+      - {from: signals, to: stores, arrow: triangle, routing: orthogonal, stroke: {color: '#61E8D4', width: 4}}

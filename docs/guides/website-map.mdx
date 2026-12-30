@@ -1,0 +1,71 @@
+---
+title: "Follow a request through a service map"
+sidebarTitle: "Interactive service map"
+description: "Pin a telemetry signal, switch between plan and isometric views, and put the same service map in a React application."
+---
+
+Which service handles a log query? Choose **Logs**, then switch to **Plan**. The highlighted path runs from Clients through Query API to Telemetry. The diagram shows two stores, but the source only connects the whole Telemetry group to Storage. It cannot tell us which store receives the query.
+
+<iframe title="Query API service map with six signals" src="https://nexusfox88.github.io/iso-topology/service-map/" width="100%" height="660" style={{border: 0}}></iframe>
+
+[Open full screen](https://nexusfox88.github.io/iso-topology/service-map/) · [Download the editable project](https://nexusfox88.github.io/iso-topology/service-map/service.isotopo.json) · [Download the working site](https://nexusfox88.github.io/iso-topology/service-map.zip)
+
+In **Directory**, click **Traces** to see its operation. The button next to the name pins the path instead. Return to **Isometric** to find the selected signal on the telemetry platform. On a narrow screen the directory opens first.
+
+## Run the example locally
+
+The archive includes the renderer, icons, light and dark palettes, and source data. Serve it over HTTP so the browser can load the JavaScript modules.
+
+```sh
+curl -fL https://nexusfox88.github.io/iso-topology/service-map.zip -o service-map.zip
+unzip service-map.zip
+cd service-map
+python3 -m http.server 8080 --bind 127.0.0.1
+```
+
+Open `http://127.0.0.1:8080/`. Open `service.isotopo.json` in [Studio](/guides/studio) to edit the underlying architecture. The site is a snapshot. Saving in Studio leaves the published files alone.
+
+## Put the directory in React
+
+Copy `outline.json` and `bindings.json` from the archive next to this component. Change each `href` to a path in your app, such as `/docs/logs`. The example uses fragment links to its own operation descriptions.
+
+```sh
+npm install --save-exact @nexusfox88/iso-topology-sdk@0.1.0
+```
+
+To install from source, run `npm install --install-links /path/to/iso-topology/integrations/sdk` in your app, replacing the path with the SDK directory in your checkout.
+
+```jsx
+'use client'
+
+import { useState } from 'react'
+import { compileWebsite } from '@nexusfox88/iso-topology-sdk/website'
+import { WebsiteMap } from '@nexusfox88/iso-topology-sdk/website-react'
+import '@nexusfox88/iso-topology-sdk/website.css'
+import outline from './outline.json'
+import bindings from './bindings.json'
+
+const map = compileWebsite(outline, bindings)
+
+export default function Signals() {
+  const [signal, pin] = useState('logs')
+  return <WebsiteMap map={map} paths selectedPath={signal} onPathChange={pin} />
+}
+```
+
+The links work before hydration. To display both drawings, follow [the example build](https://github.com/NexusFox88/iso-topology/blob/main/integrations/examples/service-map/build.mjs) to construct a graph from the same outline. Pass `signal` as `selection` to `renderTopology` when changing `mode` between `plan` and `iso`. Keep this state in the parent so a view change preserves the selection.
+
+## Update the data and colors
+
+- **Architecture** — Edit `service.yaml`. From the [repository](https://github.com/NexusFox88/iso-topology) root, run the commands below with Go and Node.js 20 or later. The build reads node names and connections from `reading/outline.json`.
+- **Links and operations** — Edit `bindings.json`. The build checks required connections and node IDs. Reverse a required edge in a test copy to see it fail before deployment.
+- **Colors** — Set both modes in `brand.json`. Change `signal` to recolor the selected path, then check the contrast in each mode.
+
+```sh
+example=integrations/examples/service-map
+go run ./cmd/isotopo design --reading-views --width 1040 "$example/service.yaml" out
+node "$example/build.mjs" out out/site
+python3 -m http.server 8080 --bind 127.0.0.1 --directory out/site
+```
+
+To validate a route inventory or measure the rendered labels in your application, see [the SDK checks](https://github.com/NexusFox88/iso-topology/tree/main/integrations/sdk). For an existing service catalog, start with [EventCatalog or Quarkus](/guides/embed).

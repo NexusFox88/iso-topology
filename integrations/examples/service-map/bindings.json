@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "hub": { "id": "api", "endpoint": "/v1/query" },
+  "labels": {
+    "items": "Telemetry",
+    "clients": "Clients",
+    "inspect": "Pin path for"
+  },
+  "items": [
+    { "id": "logs", "href": "/#logs", "operation": "query_logs" },
+    { "id": "traces", "href": "/#traces", "operation": "get_trace" },
+    { "id": "metrics", "href": "/#metrics", "operation": "list_metrics" },
+    { "id": "errors", "href": "/#errors", "operation": "list_errors" },
+    { "id": "alerts", "href": "/#alerts", "operation": "get_alerts" },
+    { "id": "uptime", "href": "/#uptime", "operation": "read_uptime" }
+  ],
+  "clients": [{ "id": "web" }, { "id": "cli" }, { "id": "bot" }],
+  "requireEdges": [
+    { "index": 0, "from": "clients", "to": "api", "arrow": "triangle" },
+    { "index": 1, "from": "api", "to": "signals", "arrow": "triangle" },
+    { "index": 2, "from": "signals", "to": "stores", "arrow": "triangle" }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "base": {
+    "font": "Inter, system-ui, sans-serif",
+    "mono": "ui-monospace, monospace",
+    "stroke": 1.65,
+    "duration": 150,
+    "focus": "$signal"
+  },
+  "modes": {
+    "dark": {
+      "paper": "#0c101a",
+      "face": "#1b2439",
+      "ink": "#f1f5ff",
+      "quiet": "#acbad1",
+      "line": "#667ba2",
+      "side": "#233353",
+      "shade": "#161c32",
+      "accent": "#7464ff",
+      "edge": "#ab9fff",
+      "signal": "#61e8d4"
+    },
+    "light": {
+      "paper": "#f7faff",
+      "face": "#e9f2ff",
+      "ink": "#102747",
+      "quiet": "#435976",
+      "line": "#70849d",
+      "side": "#cedef8",
+      "shade": "#dfeafd",
+      "accent": "#2456db",
+      "edge": "#4d63ae",
+      "signal": "#004ecb"
+    }
+  }
+}

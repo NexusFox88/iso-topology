@@ -146,7 +146,7 @@ func designCommand(args []string) error {
 		fmt.Fprintln(os.Stderr, string(meta))
 	}
 	if bundle != nil {
-		if _, err := reading.Write(out, *bundle); err != nil {
+		if _, err := reading.Write(out, *bundle, doc); err != nil {
 			return err
 		}
 		fmt.Fprintf(os.Stderr, "reading coverage complete: %t; inspect reading/README.md\n", bundle.Complete)

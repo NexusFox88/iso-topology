@@ -17,7 +17,7 @@ const tar = 'nexusfox88-iso-topology-sdk-' + version + '.tgz'
 test('The SDK quickstart pins the packaged version and links outside npm to public resources', async () => {
   const guide = await readFile(new URL('README.md', sdk), 'utf8')
   const preview = 'https://github.com/NexusFox88/iso-topology-diagrams-example/releases/download/handoff-preview.1/'
-  assert.ok(guide.includes('npm install --save-exact ' + preview + tar + '\n'))
+  assert.ok(guide.includes('npm install --save-exact ' + name + '@' + version + '\n'))
   assert.ok(guide.includes(preview + 'SHA256SUMS)'))
   assert.ok(guide.includes(preview + 'SDK-preview.zip)'))
   assert.doesNotMatch(guide, /\]\(\.\.?\//)
@@ -133,5 +133,5 @@ test('SDK publishes only the declared source, types and protocol files', async (
   for (const path of Object.values(spec.exports))
     assert.ok(spec.files.includes(path.slice(2)), path)
   for (const file of spec.files)
-    assert.match(file, /^(?:[a-z-]+\.(?:js|d\.ts)|LICENSE|protocol\.schema\.json)$/)
+    assert.match(file, /^(?:[a-z-]+\.(?:js|d\.ts)|website\.css|LICENSE|protocol\.schema\.json)$/)
 })

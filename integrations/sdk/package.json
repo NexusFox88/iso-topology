@@ -1,7 +1,8 @@
 {
   "name": "@nexusfox88/iso-topology-sdk",
-  "version": "0.1.0-alpha.4",
-  "description": "Open, render and edit local iso-topology projects in Node and the browser.",
+  "version": "0.1.0",
+  "description": "Build responsive service maps, trace paths across plan and isometric views, and edit iso-topology projects in Node and the browser.",
+  "homepage": "https://iso-topology.beauty/guides/website-map",
   "type": "module",
   "engines": {
     "node": ">=20"
@@ -26,7 +27,18 @@
     "./vite": "./vite.js",
     "./session": "./session.js",
     "./editor": "./editor.js",
-    "./diff": "./diff.js"
+    "./diff": "./diff.js",
+    "./website": "./website.js",
+    "./website-react": "./website-react.js",
+    "./website-facts": "./website-facts.js",
+    "./website-display": "./website-display.js",
+    "./website.css": "./website.css",
+    "./website-brand": "./website-brand.js",
+    "./website-topology": "./website-topology.js",
+    "./website-layout": "./website-layout.js",
+    "./website-projection": "./website-projection.js",
+    "./website-paths": "./website-paths.js",
+    "./website-build": "./website-build.js"
   },
   "files": [
     "LICENSE",
@@ -62,7 +74,29 @@
     "vue.js",
     "worker-runtime.js",
     "worker.d.ts",
-    "worker.js"
+    "worker.js",
+    "website.js",
+    "website-react.js",
+    "website-facts.js",
+    "website-display.js",
+    "website.css",
+    "website.d.ts",
+    "website-react.d.ts",
+    "website-check.js",
+    "website-facts.d.ts",
+    "website-display.d.ts",
+    "website-brand.js",
+    "website-brand.d.ts",
+    "website-topology.js",
+    "website-topology.d.ts",
+    "website-layout.js",
+    "website-layout.d.ts",
+    "website-projection.js",
+    "website-projection.d.ts",
+    "website-paths.js",
+    "website-paths.d.ts",
+    "website-build.js",
+    "website-build.d.ts"
   ],
   "peerDependencies": {
     "react": ">=18 <20",
@@ -79,5 +113,8 @@
     "markdown-it": {
       "optional": true
     }
+  },
+  "bin": {
+    "isotopo-site": "./website-check.js"
   }
 }

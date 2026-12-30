@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="{{lang}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{title}} · iso-topology</title>
+  <link rel="stylesheet" href="sdk/website.css">
+  <link rel="stylesheet" href="demo.css">
+</head>
+<body>
+<main id="top">
+  <header>
+    <h1>{{title}}</h1>
+    <div class="views" hidden>
+      <button data-view="iso" aria-pressed="true">{{iso}}</button>
+      <button data-view="plan" aria-pressed="false">{{plan}}</button>
+      <button data-view="map" aria-pressed="false">{{map}}</button>
+    </div>
+    <button id="palette" title="{{palette}}" aria-label="{{palette}}" hidden>
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/></svg>
+    </button>
+  </header>
+  <div id="controls" hidden>
+    <label>{{path}} <select id="pick"><option value="">{{all}}</option>{{options}}</select></label>
+    <output aria-live="polite">{{hint}}</output>
+  </div>
+  <div id="figure" hidden></div>
+  <button id="zoom" hidden>{{zoom}}</button>
+  <div id="directory">{{nav}}</div>
+  <footer>
+    <span id="note"></span>
+    <a download href="service.isotopo.json">{{project}} ↓</a>
+  </footer>
+  {{links}}
+</main>
+<script type="module" src="demo.js"></script>
+</body>
+</html>
