@@ -321,9 +321,11 @@ Replace the stage IDs with your top-level groups and service.
 
 Use `{"version":1}` for a default brand. Run `isotopo-site build site.json dist`
 and `isotopo-site verify dist/current`. Append a scene ID to the build command
-for a single-scene update. Copy the contents of the verified snapshot for
-offline use. Keep prior snapshots for rollback. This publisher requires a
-filesystem that supports replacing a directory symlink atomically.
+for a single-scene update. Copy the contents of the verified `dist/<version>` directory for
+offline use. Keep prior snapshots for rollback. On Windows, `dist/current` is a
+text file containing the version. On Unix a new build creates a relative
+symlink. The verifier accepts both. Publish on a local filesystem that supports
+atomic rename.
 
 Build trusted local exports from one run. Optional scene `integrity` maps
 the four export paths to their expected SHA-256 digests. A scene's optional

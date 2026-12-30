@@ -4,6 +4,8 @@ import {
   cpSync,
   mkdtempSync,
   readlinkSync,
+  unlinkSync,
+  readFileSync,
   rmSync,
   writeFileSync,
 } from 'node:fs'
@@ -275,7 +277,30 @@ test('offline snapshots reuse exact scenes, reject unsafe input, and survive int
   assert.throws(() => build(), /self-contained/)
   cfg.scenes.push({ ...s, id: 'Demo' })
   assert.throws(() => build(), /duplicate/)
-  assert.equal(readlinkSync(current), initial.version)
+  const active = () =>
+    process.platform === 'win32'
+      ? readFileSync(current, 'utf8')
+      : readlinkSync(current)
+  assert.equal(active(), initial.version)
+  assert.deepEqual(verifySite(current).scenes, initial.scenes)
+  cfg.scenes.pop()
+  cfg.assets.get.file = 'missing.svg'
+  const updated = build({ only: 'demo' })
+  assert.notEqual(updated.version, initial.version)
+  assert.equal(updated.previous, initial.version)
+  assert.equal(active(), updated.version)
+  assert.deepEqual(verifySite(current).scenes, updated.scenes)
+  // Exercise portable file pointers even on hosts with symlink support.
+  const portablePointer = join(dest, 'portable-pointer')
+  writeFileSync(portablePointer, initial.version)
+  assert.deepEqual(verifySite(portablePointer).scenes, initial.scenes)
+  writeFileSync(portablePointer, '../' + initial.version)
+  assert.throws(() => verifySite(portablePointer), /Invalid current/)
+  unlinkSync(current)
+  writeFileSync(current, initial.version)
+  assert.equal(build().version, updated.version)
+  assert.equal(readFileSync(current, 'utf8'), updated.version)
+  assert.deepEqual(build().rebuilt, [])
   const copy = join(root, 'portable')
   cpSync(join(dest, initial.version), copy, { recursive: true })
   verifySite(copy)

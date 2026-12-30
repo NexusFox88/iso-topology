@@ -10,6 +10,7 @@ import {
   renameSync,
   symlinkSync,
   readlinkSync,
+  unlinkSync,
   rmSync,
   mkdtempSync,
   cpSync,
@@ -82,7 +83,33 @@ function listing(root) {
   walk(root)
   return files
 }
+// Windows cannot rename a directory link over an existing directory link.
+// A plain file also lets an unprivileged Windows user switch releases. Resolve
+// the pointer once, then read and copy from that immutable release throughout.
+function resolveSnapshot(root, entry) {
+  const version = entry.isFile()
+    ? readFileSync(root, 'utf8')
+    : entry.isSymbolicLink()
+      ? readlinkSync(root)
+      : null
+  if (!version || !/^[a-f0-9]{64}$/.test(version))
+    throw Error('Invalid current snapshot')
+  const directory = join(dirname(root), version)
+  if (!lstatSync(directory).isDirectory())
+    throw Error('Invalid snapshot directory')
+  const manifest = verifyDirectory(directory)
+  if (sha(json(manifest)) !== version) throw Error('Modified manifest')
+  return { version, directory, manifest }
+}
+
 export function verifySite(root) {
+  const entry = lstatSync(root)
+  return entry.isDirectory()
+    ? verifyDirectory(root)
+    : resolveSnapshot(root, entry).manifest
+}
+
+function verifyDirectory(root) {
   const manifest = JSON.parse(readFileSync(join(root, 'manifest.json')))
   const files = listing(realpathSync(root))
   delete files['manifest.json']
@@ -354,14 +381,10 @@ export function buildSite(file, output, { only, onStage } = {}) {
     throw Error('Invalid or duplicate scene')
   const root = resolve(output),
     current = join(root, 'current')
-  if (
-    existsSync(current) &&
-    (!lstatSync(current).isSymbolicLink() ||
-      !/^[a-f0-9]{64}$/.test(readlinkSync(current)))
-  )
-    throw Error('Invalid current snapshot')
   mkdirSync(root, { recursive: true })
-  const previous = existsSync(current) ? verifySite(current) : null
+  const entry = lstatSync(current, { throwIfNoEntry: false })
+  const snapshot = entry && resolveSnapshot(current, entry)
+  const previous = snapshot?.manifest
   if (
     only &&
     previous &&
@@ -370,8 +393,6 @@ export function buildSite(file, output, { only, onStage } = {}) {
     throw Error('Removed scenes need a full build')
   if (only && !previous && ids.length > 1)
     throw Error('Build all scenes before updating a single scene')
-  if (previous && readlinkSync(current) !== sha(json(previous)))
-    throw Error('Modified manifest')
   const stage = mkdtempSync(join(root, '.build-')),
     pending = stage + '.link'
   const scenes = {},
@@ -382,7 +403,7 @@ export function buildSite(file, output, { only, onStage } = {}) {
         old = previous?.scenes[s.id]
       const plan = prepare(base, config, s)
       if (plan.key === old?.key) {
-        cpSync(join(current, s.id), target, { recursive: true })
+        cpSync(join(snapshot.directory, s.id), target, { recursive: true })
         scenes[s.id] = old
       } else {
         if (only && only !== s.id)
@@ -415,8 +436,12 @@ export function buildSite(file, output, { only, onStage } = {}) {
       sha(json(verifySite(directory))) !== version
     )
       throw Error('Invalid prior release')
-    symlinkSync(version, pending, 'dir')
-    renameSync(pending, current)
+    if (snapshot?.version !== version) {
+      if (process.platform === 'win32' || entry?.isFile())
+        writeFileSync(pending, version, { flag: 'wx' })
+      else symlinkSync(version, pending, 'dir')
+      renameSync(pending, current)
+    }
     return {
       version,
       previous: previous ? sha(json(previous)) : null,
@@ -425,6 +450,6 @@ export function buildSite(file, output, { only, onStage } = {}) {
     }
   } finally {
     rmSync(stage, { recursive: true, force: true })
-    rmSync(pending, { force: true })
+    if (lstatSync(pending, { throwIfNoEntry: false })) unlinkSync(pending)
   }
 }
