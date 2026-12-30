@@ -18,7 +18,7 @@
 - [A diagramming skill for your coding agent](https://iso-topology.beauty/agent/skill.md): Install draw-iso-diagram to create, inspect and continuously edit 2.5D isometric architecture diagrams with your coding agent. Open source, local SVG and editable projects.
 - [Codex → Studio → Claude: keep the same architecture](https://iso-topology.beauty/agent/skill-handoff.md): A reproducible iso-topology 0.23.8 workflow: Codex creates a Data + AI diagram, Studio changes a node, and Claude Code continues editing the same local project. Sources, SVGs, checks and remaining limits.
 - [Codex to Studio: an observed editing session](https://iso-topology.beauty/agent/skill-session.md): A recorded iso-topology Skill workflow: Codex creates a 2.5D Data + AI diagram, adds a cache, and continues after a local Studio edit. Sources, projects, reports and limitations included.
-- [An agent can discover, repair, and inspect its diagram](https://iso-topology.beauty/agent/workflow.md): A concrete agent workflow with MCP tools, structured feedback, source continuity, and visual verification.
+- [Edit a diagram after a Studio handoff](https://iso-topology.beauty/agent/workflow.md): Create a diagram with MCP or the CLI, move a database in Studio, then verify that a new session changed only the gateway label.
 - [Turn a Small App into an Isometric Architecture Diagram](https://iso-topology.beauty/articles/architecture-diagram-from-text.md): Create an editable architecture diagram from a short text file. Follow a small AI app, render an SVG, and update the diagram when the design changes.
 - [One ClickHouse project for a runbook and a design review](https://iso-topology.beauty/articles/clickhouse-two-views.md): Trace ingestion and query paths in a flat diagram, then export an isometric briefing from the same ClickHouse source in VS Code.
 - [Can an AI add a queue without rearranging the diagram?](https://iso-topology.beauty/articles/edit-architecture-diagrams-with-ai.md): A reproducible architecture-diagram edit: insert a queue between API and Worker, preserve existing positions, inspect the source diff, and reopen the editable project.
@@ -148,7 +148,7 @@
 - [给你的 Agent 安装绘图 Skill](https://iso-topology.beauty/zh/agent/skill.md): 安装 draw-iso-diagram，让 Coding Agent 创建、检查和持续编辑 2.5D 等距架构图。开源、本地 SVG、可编辑项目，支持 Studio 微调。
 - [换个 Agent，怎么接着改同一张图？](https://iso-topology.beauty/zh/agent/skill-handoff.md): 从 Codex 到 Studio 再到 Claude Code，用可下载的工程核对缓存、人工摆放的位置和连接。
 - [Codex 画完后，能接着改同一份图吗？](https://iso-topology.beauty/zh/agent/skill-session.md): 在同一份问答工程中增加缓存、人工改名，再由 Codex 接着修改。
-- [用 Agent 创建、检查和续改图纸](https://iso-topology.beauty/zh/agent/workflow.md): 把图源、布局状态和可复查的输出一起交给下一个编辑者。
+- [让 Agent 接着改 Studio 里调好的图](https://iso-topology.beauty/zh/agent/workflow.md): 用 MCP 或 CLI 创建架构图，在 Studio 移动数据库，再用新会话修改网关名称，检查位置和连线是否保留。
 - [用九行 D2 画出一个 AI 应用](https://iso-topology.beauty/zh/articles/architecture-diagram-from-text.md): 从一条请求的去向开始，画出五个组件。再把同步写库改成后台任务，比较两次导出的 SVG。
 - [同一个 ClickHouse 工程，怎么交给值班同事和架构评审？](https://iso-topology.beauty/zh/articles/clickhouse-two-views.md): 从平面图核对写入和查询，在 VS Code 里从同一份 ClickHouse 工程导出演示用等距图。
 - [给架构图增加队列，保留已有布局](https://iso-topology.beauty/zh/articles/edit-architecture-diagrams-with-ai.md): 从保存的项目出发，在 API 与 Worker 之间加入队列，检查源码差异，并在 Studio 中继续修改和保存。附前后图与可编辑文件。

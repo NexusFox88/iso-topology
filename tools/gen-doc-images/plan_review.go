@@ -3,12 +3,15 @@ package main
 import (
 	"encoding/xml"
 	"fmt"
+	"html"
 	"math"
 	"regexp"
 	"strconv"
 	"strings"
 
 	iso "github.com/NexusFox88/iso-topology"
+	"github.com/NexusFox88/iso-topology/internal/geometry"
+	"github.com/NexusFox88/iso-topology/internal/routing"
 	"github.com/NexusFox88/iso-topology/internal/svgdoc"
 )
 
@@ -91,6 +94,12 @@ func planExampleRoutes(svg string, connectors []*iso.Connector) (string, []iso.C
 	if err := visit(root); err != nil {
 		return svg, nil, err
 	}
+	for i, c := range connectors {
+		d := routes[i].Drawing
+		if d.Label == nil && c.Label != "" && c.LabelFontSize > 0 {
+			d.Label = legacyPlanLabel(svg, c, d.Points)
+		}
+	}
 	return svg, routes, nil
 }
 
@@ -120,4 +129,19 @@ func planArrowProbe(svg, tag string, points [][2]float64) (string, [][2]float64,
 	ref := svgdoc.ExtractAttr(tag, "marker-end")
 	without := strings.Replace(svg, tag, strings.Replace(tag, ` marker-end="`+ref+`"`, "", 1), 1)
 	return without, window, nil
+}
+
+// Legacy custom-size pills are adjacent rect/text siblings without an index.
+// Match the emitted pair at this route's own midpoint, never a nearby box.
+func legacyPlanLabel(svg string, c *iso.Connector, points [][2]float64) *iso.ConnectorLabel {
+	x, y := geometry.PlanMid(points)
+	g := routing.MeasurePlanPill(routing.PlanPill{X: x, Y: y - 8, Label: c.Label, C: c})
+	r := [4]float64{x - g.W/2, y - g.H/2, g.W, g.H}
+	rect := fmt.Sprintf(`<rect x="%.2f" y="%.2f" width="%.2f" height="%.2f" rx="4" ry="4" `, r[0], r[1], r[2], r[3])
+	anchor := fmt.Sprintf(`<text x="%.2f" y="%.2f" `, x, y)
+	pair := regexp.MustCompile(regexp.QuoteMeta(rect) + `[^>]+/>` + regexp.QuoteMeta(anchor) + `[^>]+>` + regexp.QuoteMeta(html.EscapeString(c.Label)) + `</text>`)
+	if len(pair.FindAllStringIndex(svg, 2)) != 1 {
+		return nil
+	}
+	return &iso.ConnectorLabel{Text: c.Label, Rect: r, Anchor: [2]float64{x, y}}
 }

@@ -1,0 +1,18 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.000
+The first MCP session creates a three-node project.
+
+00:00:03.000 --> 00:00:07.800
+Drag Database in Studio. The project saves its new position.
+
+00:00:07.800 --> 00:00:12.200
+Switch to the plan and back. Both views use the saved project.
+
+00:00:12.200 --> 00:00:16.200
+A new session reads that file and renames the gateway.
+The database stays locked.
+
+00:00:16.200 --> 00:00:21.200
+Only the API label changed.
+Both connections and both routes survived.

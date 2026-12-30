@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "format": "yaml",
+  "source": "canvas: {background: \"#F6F7FC\", padding: 25, aspectRatio: -1, iconMode: face}\ntheme:\n  palette: {top: \"#EBEDFF\", left: \"#8298E1\", right: \"#B1BFF7\"}\n  stroke: {color: \"#253F7F\", width: 1.6}\n  text: {family: Source Sans Pro, weight: \"600\", size: 30, color: \"#172951\"}\nnodes:\n  scene:\n    shape: composite\n    layout: {mode: row, gap: 3.1}\n    parts:\n      - id: user\n        shape: hexagon\n        label: User\n        icon: iso://glyph/user/172951\n        geom: {w: 136, d: 136, h: 18}\n      - id: api\n        shape: hexagon\n        label: API Gateway\n        icon: iso://glyph/bolt/FFFFFF\n        geom: {w: 212, d: 170, h: 46}\n        style:\n          palette: {top: \"#454BD8\", left: \"#1F2470\", right: \"#3433AA\"}\n          text: {color: \"#FFFFFF\"}\n      - id: db\n        shape: hexagon\n        label: Database\n        icon: iso://glyph/database/143738\n        geom: {w: 174, d: 160, h: 56}\n        style:\n          palette: {top: \"#A3F3DB\", left: \"#1C958D\", right: \"#59CABA\"}\n          stroke: {color: \"#155553\", width: 1.6}\n    connectors:\n      - {from: user, to: api, label: HTTPS, labelFontSize: 22, routing: orthogonal, arrow: triangle, stroke: {color: \"#394AB5\", width: 3}}\n      - {from: api, to: db, label: query, labelFontSize: 22, routing: orthogonal, arrow: triangle, stroke: {color: \"#12746C\", width: 3}}\n",
+  "layout_state": {
+    "presentation": "compact",
+    "purpose": "overview",
+    "display_width": 576,
+    "version": 1,
+    "positions": {
+      "api": {
+        "x": 384,
+        "y": 124,
+        "z": 0,
+        "w": 212,
+        "d": 170,
+        "h": 46
+      },
+      "db": {
+        "x": 720,
+        "y": 29,
+        "z": 0,
+        "w": 174,
+        "d": 160,
+        "h": 56,
+        "locked": true
+      },
+      "user": {
+        "x": 124,
+        "y": 141,
+        "z": 0,
+        "w": 136,
+        "d": 136,
+        "h": 18
+      }
+    }
+  }
+}

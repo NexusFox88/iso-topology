@@ -7,6 +7,7 @@
   "076e9ad2e74dfac569fc8e8189277e558dce0bb4135701a1f80b64105b5b2048/kubernetes.zip": "tools/site_assets/archive/076e9ad2e74dfac569fc8e8189277e558dce0bb4135701a1f80b64105b5b2048/kubernetes.zip",
   "0d845ef4262716d7b11e6caffc52d0d3c11b7d8a1b174e9b8ac3ab7f126a1eca/clickhouse.zip": "tools/site_assets/archive/0d845ef4262716d7b11e6caffc52d0d3c11b7d8a1b174e9b8ac3ab7f126a1eca/clickhouse.zip",
   "0e4889a0d2e5b9d561e2e23984eecbfcf6c940ce8c6c0304bfdda678f5b8da48/store.zip": "docs/assets/motion/store.zip",
+  "10aef7ea96c3f9ad2052ff08ccc389133290db4e0fbacf0c125211bc50315f9f/zh.vtt": "docs/assets/agent-workflow/zh.vtt",
   "11b4cdf776e219086305d425630b374682de7b82fe3c85cd47e645199f5c00c5/webhook.zip": "tools/site_assets/archive/11b4cdf776e219086305d425630b374682de7b82fe3c85cd47e645199f5c00c5/webhook.zip",
   "11c7caabb01167e298729c969e8f6f3b30db16c9d10601bdbaf98b1a956cecc0/layers.zip": "tools/site_assets/archive/11c7caabb01167e298729c969e8f6f3b30db16c9d10601bdbaf98b1a956cecc0/layers.zip",
   "13e32f74ea7d880a35d339f3a96d0fe38140ed7cc47cad0d779914332ae8cf3d/handoff-captions-zh.vtt": "docs/assets/handoff-captions-zh.vtt",
@@ -74,6 +75,7 @@
   "9a946a5b0097ba8b4dbf88deab0894354bd017fb01629dbfb3ca20d7a912d047/queue.zip": "docs/assets/motion/queue.zip",
   "9cc65762e40b0809388ffdd468ba805dacbd6b12dfa160ec414b7dfe1707099e/aws.zip": "tools/site_assets/archive/9cc65762e40b0809388ffdd468ba805dacbd6b12dfa160ec414b7dfe1707099e/aws.zip",
   "9e237902aa2a992e01503ec77b818b861336753e1fdaef293e85a7f2e0ceba29/prompt.txt": "docs/assets/claude-code/prompt.txt",
+  "9f0a0847bee3d638b638fb432d4773904d8da63648e2caa345a023bc22cb1dba/en.vtt": "docs/assets/agent-workflow/en.vtt",
   "9fc85adfaf67b6282182dcce3a774ac423b64ea008f8d6b87dee13d5c1a81059/zh.vtt": "docs/assets/read-routing/zh.vtt",
   "9fe5677364a4f5de0fab0126a0dda1bbfb7302ad8bdc3ca2d02166d875e52dc3/payment-views.zip": "docs/assets/handoffs/payment-views.zip",
   "a382c3314aafc79a1d2b86e545bfb588a4ba631d2d58318f3bcd3f91113e3ee0/aws.zip": "tools/site_assets/archive/a382c3314aafc79a1d2b86e545bfb588a4ba631d2d58318f3bcd3f91113e3ee0/aws.zip",
@@ -125,6 +127,7 @@
   "f9876ef3405973cbed6e64ce6000807159ad5d837f188b7c8d66dd27a1015c33/walkthrough-zh.vtt": "docs/assets/editor/walkthrough-zh.vtt",
   "f9a2003611989ba07ee2062ad2eead60b896edb84fc205bad7c42b553f6c0171/request.txt": "docs/assets/agent-session-2026-12-11/request.txt",
   "fd33122b78e7eed522186508fa4ccf01672360c04db6b0d744308b304a5d467a/try-zh.vtt": "docs/assets/read-routing/try-zh.vtt",
+  "fe319b92511f3e70c1fababe64ef4576a492c9773d0d43eeb3dc491904941cac/quick.txt": "docs/assets/agent-workflow/quick.txt",
   "ffea5e3212661af73b4b32d0f82112559c13fd56f353067937dd8b7167118cf6/gcp.zip": "tools/site_assets/archive/ffea5e3212661af73b4b32d0f82112559c13fd56f353067937dd8b7167118cf6/gcp.zip",
   "ffefd27827615358e5c3cd1d9f9b77e7265c0d8e14b128edb0a6cadf04480ffd/sql.zip": "tools/site_assets/archive/ffefd27827615358e5c3cd1d9f9b77e7265c0d8e14b128edb0a6cadf04480ffd/sql.zip"
 }

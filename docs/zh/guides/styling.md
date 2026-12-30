@@ -26,8 +26,9 @@ isotopo render first-diagram.yaml preview
 
 ```yaml
 theme:
-  palette: {top: "#9ACFBC", left: "#0F766E", right: "#115E59"}
-  text: {color: "#17251F", size: 14}
+  palette: {top: "#EBEDFF", left: "#8298E1", right: "#B1BFF7"}
+  stroke: {color: "#253F7F", width: 1.6}
+  text: {family: Source Sans Pro, weight: "600", size: 30, color: "#172951"}
 ```
 
 在部件上按名称引用预设，保留必要的局部覆盖。

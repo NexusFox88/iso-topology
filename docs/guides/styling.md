@@ -14,8 +14,9 @@ The [complete starter](../assets/first-diagram.yaml) uses this theme:
 
 ```yaml
 theme:
-  palette: {top: "#9ACFBC", left: "#0F766E", right: "#115E59"}
-  text: {color: "#17251F", size: 14}
+  palette: {top: "#EBEDFF", left: "#8298E1", right: "#B1BFF7"}
+  stroke: {color: "#253F7F", width: 1.6}
+  text: {family: Source Sans Pro, weight: "600", size: 30, color: "#172951"}
 ```
 
 Replace those colors together, render, and inspect text contrast. The documentation site's theme does not control the diagram's canvas.

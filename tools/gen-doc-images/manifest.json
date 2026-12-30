@@ -130,9 +130,22 @@
       ]
     },
     {
+      "design": true,
+      "width": 576,
+      "purpose": "overview",
       "source": "docs/assets/first-diagram.yaml",
       "svg": "docs/assets/first-diagram.svg",
       "png": []
+    },
+    {
+      "savedLayout": true,
+      "source": "docs/assets/agent-workflow/final.isotopo.json",
+      "svg": "docs/assets/agent-workflow/final.svg",
+      "png": [],
+      "plan": {
+        "svg": "docs/assets/agent-workflow/plan.svg",
+        "png": []
+      }
     },
     {
       "source": "docs/assets/kubernetes-request.yaml",

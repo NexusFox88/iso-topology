@@ -27,6 +27,14 @@ import (
 )
 
 func main() {
+	starter, err := os.ReadFile("internal/catalog/quickstart.yaml")
+	if err == nil {
+		err = os.WriteFile("docs/assets/first-diagram.yaml", starter, 0644)
+	}
+	if err != nil {
+		fmt.Fprintln(os.Stderr, "first-diagram.yaml:", err)
+		os.Exit(1)
+	}
 	if err := writeCapabilitiesMarkdown(); err != nil {
 		fmt.Fprintln(os.Stderr, "CAPABILITIES.md:", err)
 		os.Exit(1)
@@ -87,7 +95,7 @@ func writeLLMsTxt() error {
 	b.WriteString("## Agent integration\n\n")
 	b.WriteString("- [Install the diagramming skill](https://iso-topology.beauty/agent/skill): prompt-first installation, first diagram and continuous editing\n")
 	b.WriteString("- [AI quickstart](https://iso-topology.beauty/quickstart): describe your system, let the agent install and draw, then edit the saved project\n")
-	b.WriteString("- [Agent workflow](https://iso-topology.beauty/agent/workflow): discover, validate, evaluate, repair YAML, inspect, and deliver source plus SVG\n")
+	b.WriteString("- [Agent workflow](https://iso-topology.beauty/agent/workflow): create a project, keep a Studio edit and review what changed\n")
 	b.WriteString("- [Capabilities inventory](" + base + "docs/agent/CAPABILITIES.md): generated DSL reference — shapes, primitives, style keys\n")
 	b.WriteString("- [JSON Schema](" + base + "docs/agent/schema/dsl.schema.json): lint candidate DSL locally before calling the CLI\n")
 	b.WriteString("- [Prompt template](" + base + "docs/agent/PROMPT_TEMPLATE.md): drop-in system prompt with positioning rules and output contract\n")

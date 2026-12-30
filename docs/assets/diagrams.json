@@ -165,9 +165,25 @@
   },
   {
     "source": "docs/assets/first-diagram.yaml",
-    "source_sha256": "914421e8ad1a5b712862bd50a8949499c17bbcb1d2cf8e2c5d31c9129dd50937",
+    "source_sha256": "9497f48a013d43470d86cf6b54f0cef7bda3f22cd9da898032bb370a8db64912",
     "files_sha256": {
-      "docs/assets/first-diagram.svg": "3a293f680aad45f3b55d71e5fb98c55adb81109db54f6de48ffd62a5ee72896f"
+      "docs/assets/first-diagram.svg": "03eb9fa28603da0250af53713a0d9686c1d280bac8450be267d414a5ce915a8a"
+    },
+    "connectors": 2
+  },
+  {
+    "source": "docs/assets/agent-workflow/final.isotopo.json",
+    "source_sha256": "b1c5f4a223f5e65dda672bdfcd19cc9375021b48442f3f4e13d819f032d8e493",
+    "files_sha256": {
+      "docs/assets/agent-workflow/final.svg": "fb78e882794b9a0a387ec9f1ad640a222c52723f6c8d86017ab961539b52d2c9"
+    },
+    "connectors": 2
+  },
+  {
+    "source": "docs/assets/agent-workflow/final.isotopo.json",
+    "source_sha256": "b1c5f4a223f5e65dda672bdfcd19cc9375021b48442f3f4e13d819f032d8e493",
+    "files_sha256": {
+      "docs/assets/agent-workflow/plan.svg": "45673348e49a9401ed010406c19533a278dbd76db994266e6471958417df2f1c"
     },
     "connectors": 2
   },

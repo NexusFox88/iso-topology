@@ -1,0 +1,31 @@
+iso-topology · Project handoff
+
+Start with the user's file. For a new diagram, call iso_capabilities with
+section=quickstart or run isotopo capabilities --section quickstart.
+Consult the installed tools for supported fields. Use stable IDs, include
+only stated relationships and keep source comments.
+
+Create: validate the exact source. Call iso_design with dsl, format, purpose,
+width in CSS pixels and a fresh output_dir. For the CLI use:
+isotopo design --purpose overview --width 576 input.yaml v1
+
+Continue: read the latest saved project.isotopo.json from disk after Studio
+has saved. Edit project.source. Send that string as dsl and the matching
+project.layout_state object as previous. Use a new output_dir. For the CLI
+write the layout_state object alone to state.json, then run:
+isotopo design --state state.json --width 576 updated.yaml v2
+Keep the saved purpose and width for real revisions. If sources conflict,
+compare them before writing. Never overwrite the baseline during review.
+
+Compare: iso_review takes before and after as complete project objects.
+CLI: isotopo review v1/project.isotopo.json v2/project.isotopo.json --json
+Check names, moved IDs, locks, connection changes and rerouted edges against
+the request. Unchanged counts alone cannot prove a correct edit.
+
+Inspect: read report.json and view topology.svg at delivery size. Check
+labels, contrast, crossings, arrow tips and missing facts. A clean exit
+does not certify the drawing. Try a single targeted reflow only when needed.
+If a regression remains, keep the last accepted project and report it.
+
+Deliver the editable project, SVG, changed IDs and unresolved issues.
+https://iso-topology.beauty/agent/workflow

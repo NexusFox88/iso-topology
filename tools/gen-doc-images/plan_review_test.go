@@ -95,3 +95,17 @@ func TestPlanLabelMaskBelongsOnlyToItsOwnConnector(t *testing.T) {
 		}
 	}
 }
+
+func TestLegacyPlanLabelOwnership(t *testing.T) {
+	svg := `<rect x="181.80" y="190.00" width="82.40" height="30.00" rx="4" ry="4" fill="#ffffff"/><text x="223.00" y="205.00" font-size="22.00">HTTPS</text>`
+	c := &iso.Connector{Label: "HTTPS", LabelFontSize: 22}
+	points := [][2]float64{{161, 205}, {285, 205}}
+	if legacyPlanLabel(svg, c, points) == nil {
+		t.Fatal("missing own label")
+	}
+	for _, bad := range []string{svg + svg, strings.Replace(svg, "HTTPS", "query", 1), strings.Replace(svg, "181.80", "180.80", 1), strings.Replace(svg, "82.40", "100.00", 1), strings.Replace(svg, "<text", "<rect/><text", 1)} {
+		if legacyPlanLabel(bad, c, points) != nil {
+			t.Fatal("unrelated obstruction counted as own label")
+		}
+	}
+}

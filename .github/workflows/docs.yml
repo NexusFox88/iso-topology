@@ -25,6 +25,7 @@ on:
       - 'tools/gallery/**'
       - 'scripts/check.sh'
       - 'tools/check_doc_entrypoints.py'
+      - 'tools/agent-workflow/**'
       - 'tools/check_doc_layout.cjs'
       - 'tools/reference*'
       - 'tools/test_reference.py'
@@ -64,6 +65,7 @@ on:
       - 'tools/gallery/**'
       - 'scripts/check.sh'
       - 'tools/check_doc_entrypoints.py'
+      - 'tools/agent-workflow/**'
       - 'tools/check_doc_layout.cjs'
       - 'tools/reference*'
       - 'tools/test_reference.py'
@@ -107,6 +109,7 @@ jobs:
           python3 -m unittest discover -s tools/gallery -p 'test_*.py'
           python3 distribution/sync.py --check
           python3 tools/check_doc_entrypoints.py
+          python3 tools/agent-workflow/check.py
           go run ./tools/gen-docs
           python3 tools/reference.py --check
           python3 tools/test_reference.py

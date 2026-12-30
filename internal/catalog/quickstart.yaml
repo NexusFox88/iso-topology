@@ -1,0 +1,34 @@
+canvas: {background: "#F6F7FC", padding: 25, aspectRatio: -1, iconMode: face}
+theme:
+  palette: {top: "#EBEDFF", left: "#8298E1", right: "#B1BFF7"}
+  stroke: {color: "#253F7F", width: 1.6}
+  text: {family: Source Sans Pro, weight: "600", size: 30, color: "#172951"}
+nodes:
+  scene:
+    shape: composite
+    layout: {mode: row, gap: 3.1}
+    parts:
+      - id: user
+        shape: hexagon
+        label: User
+        icon: iso://glyph/user/172951
+        geom: {w: 136, d: 136, h: 18}
+      - id: api
+        shape: hexagon
+        label: API Gateway
+        icon: iso://glyph/bolt/FFFFFF
+        geom: {w: 212, d: 170, h: 46}
+        style:
+          palette: {top: "#454BD8", left: "#1F2470", right: "#3433AA"}
+          text: {color: "#FFFFFF"}
+      - id: db
+        shape: hexagon
+        label: Database
+        icon: iso://glyph/database/143738
+        geom: {w: 174, d: 160, h: 56}
+        style:
+          palette: {top: "#A3F3DB", left: "#1C958D", right: "#59CABA"}
+          stroke: {color: "#155553", width: 1.6}
+    connectors:
+      - {from: user, to: api, label: HTTPS, labelFontSize: 22, routing: orthogonal, arrow: triangle, stroke: {color: "#394AB5", width: 3}}
+      - {from: api, to: db, label: query, labelFontSize: 22, routing: orthogonal, arrow: triangle, stroke: {color: "#12746C", width: 3}}

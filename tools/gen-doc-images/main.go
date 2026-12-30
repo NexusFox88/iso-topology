@@ -23,17 +23,19 @@ type ImageOutput struct {
 	PNG []string `json:"png"`
 }
 type Example struct {
-	Thumbnail  string       `json:"thumbnail,omitempty"`
-	DarkCloud  *ImageOutput `json:"darkCloud,omitempty"`
-	Plan       *ImageOutput `json:"plan,omitempty"`
-	dark, plan bool
-	Design     bool     `json:"design,omitempty"`
-	Width      int      `json:"width,omitempty"`
-	Purpose    string   `json:"purpose,omitempty"`
-	Portable   bool     `json:"portable,omitempty"`
-	Source     string   `json:"source"`
-	SVG        string   `json:"svg"`
-	PNG        []string `json:"png"`
+	Thumbnail   string       `json:"thumbnail,omitempty"`
+	DarkCloud   *ImageOutput `json:"darkCloud,omitempty"`
+	Plan        *ImageOutput `json:"plan,omitempty"`
+	SavedLayout bool         `json:"savedLayout,omitempty"`
+	previous    *iso.LayoutState
+	dark, plan  bool
+	Design      bool     `json:"design,omitempty"`
+	Width       int      `json:"width,omitempty"`
+	Purpose     string   `json:"purpose,omitempty"`
+	Portable    bool     `json:"portable,omitempty"`
+	Source      string   `json:"source"`
+	SVG         string   `json:"svg"`
+	PNG         []string `json:"png"`
 }
 type Inventory struct {
 	Examples []Example         `json:"examples"`
@@ -71,6 +73,13 @@ func loadInventory() Inventory {
 	// raster checks, provenance and a review directory.
 	var views []Example
 	for _, e := range i.Examples {
+		if e.SavedLayout {
+			project, err := iso.ParseDesignProject(read(e.Source))
+			if err != nil {
+				panic(fmt.Errorf("%s: %w", e.Source, err))
+			}
+			e.Design, e.previous = true, &project.State
+		}
 		views = append(views, e)
 		if plan := e.Plan; plan != nil {
 			// Both public views come from one project, including its offline icons.
@@ -98,11 +107,18 @@ func renderExample(e Example) (string, []iso.ConnectorRoute, error) {
 	}
 	svg, routes := iso.RenderWithRouteInfo(d.Scene(), d.Theme, d.Canvas, d.Annotations)
 	if e.Design {
+		if e.plan {
+			d.Canvas.Projection = ""
+		}
 		result, err := iso.DesignScene(d, e.designOptions())
 		if err != nil {
 			return "", nil, err
 		}
 		svg, routes = result.Scene.SVG, result.Scene.Routes
+		if e.plan {
+			svg = result.Preview("top").SVG
+			d.Canvas.Projection = "top"
+		}
 	}
 	if e.Portable {
 		svg, err = portableSVG(svg)
@@ -308,6 +324,9 @@ func reviewPlanExample(e Example, dir string, args []string) error {
 }
 
 func (e Example) designOptions() iso.DesignOptions {
+	if e.previous != nil {
+		return iso.DesignOptions{Previous: e.previous}
+	}
 	width := e.Width
 	if width == 0 {
 		width = 960

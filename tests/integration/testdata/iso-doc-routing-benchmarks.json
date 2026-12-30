@@ -298,6 +298,11 @@
     ]
   },
   {
+    "source": "docs/assets/agent-workflow/final.isotopo.json",
+    "before": [0, 0],
+    "max_bends": [0, 0]
+  },
+  {
     "source": "docs/assets/kubernetes-request.yaml",
     "before": [
       0,
