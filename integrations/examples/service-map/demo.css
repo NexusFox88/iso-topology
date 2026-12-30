@@ -15,11 +15,6 @@ article:not(:target) {
 }
 :root[data-colors='light'] {
   color-scheme: light;
-  --paper: #f7faff;
-  --ink: #102747;
-  --quiet: #435976;
-  --focus: #004ecb;
-  --face: #e9f2ff;
 }
 body {
   margin: 0;

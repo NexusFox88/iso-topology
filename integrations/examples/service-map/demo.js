@@ -50,6 +50,9 @@ function draw() {
   const brand = resolveBrand(data.brand, colors)
   for (const [key, value] of Object.entries(brandStyle(brand)))
     root.style.setProperty(key, value)
+  for (const key of ['paper', 'ink', 'quiet', 'focus', 'face']) {
+    root.style.setProperty('--' + key, brand.tokens[key])
+  }
   root.dataset.colors = colors
   for (const el of document.querySelectorAll('[data-view]')) {
     el.setAttribute('aria-pressed', String(el.dataset.view === mode))

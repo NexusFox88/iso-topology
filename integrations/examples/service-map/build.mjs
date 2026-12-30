@@ -63,6 +63,12 @@ save(
   'data.js',
   'export const data = ' + JSON.stringify({ graph, brand }) + '\n',
 )
+const escapeHTML = (text) =>
+  text
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
 for (const zh of [false, true]) {
   const t = (en, cn) => (zh ? cn : en)
   const nav = renderWebsite(
@@ -73,18 +79,18 @@ for (const zh of [false, true]) {
         : map.labels,
     },
     { paths: true },
-  ).replaceAll('href="/', 'href="')
+  ).replaceAll('href="/#', 'href="#')
   const links = map.items
     .map(
       ({ id, name, operation }) =>
         '<article id="' +
-        id +
+        escapeHTML(id) +
         '"><h2>' +
-        name +
+        escapeHTML(name) +
         '</h2><code>' +
-        operation +
+        escapeHTML(operation) +
         '</code> · ' +
-        map.hub.endpoint +
+        escapeHTML(map.hub.endpoint) +
         ' <a href="#top">' +
         t('Back to map', '回到图中') +
         ' ↑</a></article>',
@@ -101,7 +107,14 @@ for (const zh of [false, true]) {
     path: t('Signal', '信号'),
     all: t('All paths', '全部路径'),
     options: map.items
-      .map(({ id, name }) => '<option value="' + id + '">' + name + '</option>')
+      .map(
+        ({ id, name }) =>
+          '<option value="' +
+          escapeHTML(id) +
+          '">' +
+          escapeHTML(name) +
+          '</option>',
+      )
       .join(''),
     zoom: t('Zoom in', '放大'),
     palette: t('Change colors', '切换配色'),
