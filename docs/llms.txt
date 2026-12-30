@@ -107,6 +107,7 @@
 - [Style labels, icons, and themes](https://iso-topology.beauty/guides/styling.md): Create a coherent diagram with a shared palette, reusable presets, and readable labels.
 - [Which devices will go offline when we shut down this network switch?](https://iso-topology.beauty/guides/switch-shutdown.md): Find the server that loses its only uplink, trace a patch panel and give an installer a port list and rack elevation for two 42U cabinets.
 - [Troubleshooting](https://iso-topology.beauty/guides/troubleshooting.md): Resolve installation, rendering, validation, and output-quality issues.
+- [Follow a request through a service map](https://iso-topology.beauty/guides/website-map.md): Pin a telemetry signal, switch between plan and isometric views, and put the same service map in a React application.
 - [Architecture diagrams with your coding agent](https://iso-topology.beauty/index.md): Ask your agent to edit an architecture diagram. Trace connections in plan view, present the same project in 2.5D and review the changed ports in Git.
 - [Use iso-topology with your tools](https://iso-topology.beauty/integrations.md): Install one drawing skill for your coding agent. Review the saved project in VS Code or Cursor, embed it in Obsidian, or render it in CI.
 - [Edit an architecture diagram with Cursor Agent](https://iso-topology.beauty/integrations/cursor.md): Give Cursor Agent a copy of a data pipeline. Add an alert branch, check all six original routes and refine the result on the iso-topology canvas.
@@ -238,6 +239,7 @@
 - [让读者先看到需要检查的路径](https://iso-topology.beauty/zh/guides/styling.md): 用一个报表查询示例练习选色、节点材质和品牌图标，检查缩小时的可读性。
 - [今晚关掉接入交换机，哪些设备会掉线？](https://iso-topology.beauty/zh/guides/switch-shutdown.md): 在两台 42U 机柜里核对跳线两端、配线架和备用路径，导出施工端口表、机柜正视图和变更汇报。
 - [常见问题与排错](https://iso-topology.beauty/zh/guides/troubleshooting.md): 解决命令找不到、版本不一致、布局遮挡、自动保存和导出失败。
+- [在服务图里跟踪一次查询](https://iso-topology.beauty/zh/guides/website-map.md): 选中一条遥测信号，在平面图和等距图里跟踪同一次请求，再把服务导航接入 React 应用。
 - [可编辑的 2.5D 架构图](https://iso-topology.beauty/zh/index.md): 让 Agent 修改架构图，用平面拓扑图核对连线、用 2.5D 等距图展示部署，在 Git 里审查端口变更。两张图来自同一份工程。
 - [在常用工具里画架构图](https://iso-topology.beauty/zh/integrations.md): 给编程助手安装绘图 Skill，用 VS Code 或 Cursor 检查改动，在 Obsidian 引用同一份工程，或通过 CI 更新图片。
 - [在 Cursor 里用 Agent 改架构图，怎么检查改动？](https://iso-topology.beauty/zh/integrations/cursor.md): 让 Cursor Agent 给数据管道加一条告警分支。在 iso-topology 里对比改动，核对原有六条路由，再手动微调并交付。

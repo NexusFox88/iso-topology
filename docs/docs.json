@@ -161,6 +161,7 @@
                 "group": "Automation & SDKs",
                 "pages": [
                   "guides/embed",
+                  "guides/website-map",
                   "agent/clients"
                 ]
               }
@@ -497,6 +498,7 @@
                 "group": "自动化与 SDK",
                 "pages": [
                   "zh/guides/embed",
+                  "zh/guides/website-map",
                   "zh/guides/agent-clients"
                 ]
               }

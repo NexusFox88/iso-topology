@@ -1,0 +1,69 @@
+---
+title: "在服务图里跟踪一次查询"
+sidebarTitle: "交互式服务图"
+description: "选中一条遥测信号，在平面图和等距图里跟踪同一次请求，再把服务导航接入 React 应用。"
+---
+
+查日志时，请求会经过哪些服务？选中 **Logs**，再切到**平面图**。高亮线从客户端经过 Query API，到达 Telemetry。图上有两个存储节点，源文件却只定义了整组信号与存储的连接。仅凭这张图，还无法判断日志会查哪一个库。
+
+<iframe title="查询 API 的六种遥测信号和请求路径" src="https://nexusfox88.github.io/iso-topology/service-map/zh.html" width="100%" height="660" style={{border: 0}}></iframe>
+
+[单独打开示例](https://nexusfox88.github.io/iso-topology/service-map/zh.html) · [下载可编辑工程](https://nexusfox88.github.io/iso-topology/service-map/service.isotopo.json) · [下载离线站点](https://nexusfox88.github.io/iso-topology/service-map.zip)
+
+切到**导航**，点 **Traces** 查看对应的操作名。点击名称旁边的按钮可以固定路径。切回**等距图**，看 Traces 在哪个平台上。窄屏会先打开导航。
+
+## 在本地运行示例
+
+压缩包里有渲染器、图标、深浅两套配色和源数据。用本地 HTTP 服务打开，浏览器就能加载 JavaScript 模块。
+
+```sh
+curl -fL https://nexusfox88.github.io/iso-topology/service-map.zip -o service-map.zip
+unzip service-map.zip
+cd service-map
+python3 -m http.server 8080 --bind 127.0.0.1
+```
+
+打开 `http://127.0.0.1:8080/zh.html`。在 [Studio](/zh/guides/studio) 里导入 `service.isotopo.json` 可以修改架构。站点展示的是构建时的快照，在 Studio 里保存不会改动已发布的网页。
+
+## 把服务导航接入 React
+
+将压缩包里的 `outline.json` 和 `bindings.json` 放在组件旁边。示例中的链接指向页面内的操作说明。接入自己的应用时，把每个 `href` 改成站内路径，例如 `/docs/logs`。
+
+```sh
+npm install --save-exact @nexusfox88/iso-topology-sdk@0.1.0
+```
+
+```jsx
+'use client'
+
+import { useState } from 'react'
+import { compileWebsite } from '@nexusfox88/iso-topology-sdk/website'
+import { WebsiteMap } from '@nexusfox88/iso-topology-sdk/website-react'
+import '@nexusfox88/iso-topology-sdk/website.css'
+import outline from './outline.json'
+import bindings from './bindings.json'
+
+const map = compileWebsite(outline, bindings)
+
+export default function Signals() {
+  const [signal, pin] = useState('logs')
+  return <WebsiteMap map={map} paths selectedPath={signal} onPathChange={pin} />
+}
+```
+
+浏览器加载交互脚本前就能打开链接。要同时显示两种图，参考[示例构建脚本](https://github.com/NexusFox88/iso-topology/blob/main/integrations/examples/service-map/build.mjs)，用同一份节点和连线数据构建拓扑。父组件保存 `signal`，调用 `renderTopology` 时传给 `selection`。在 `plan` 和 `iso` 之间切换 `mode` 就能保留选中的路径。
+
+## 更新数据和配色
+
+- **架构**。编辑 `service.yaml`。准备好 Go 和 Node.js 20 或更高版本，在[仓库](https://github.com/NexusFox88/iso-topology)根目录运行下面的命令。构建脚本从 `reading/outline.json` 读取名称和连接关系。
+- **链接与操作**。编辑 `bindings.json`。构建时会检查节点 ID 和必需的连接。可以在副本里反转一条必需的连线，观察构建如何在部署前报错。
+- **配色**。编辑 `brand.json` 里的深浅两套色值。修改 `signal` 可以改变选中路径的颜色，切换两种模式检查对比度。
+
+```sh
+example=integrations/examples/service-map
+go run ./cmd/isotopo design --reading-views --width 1040 "$example/service.yaml" out
+node "$example/build.mjs" out out/site
+python3 -m http.server 8080 --bind 127.0.0.1 --directory out/site
+```
+
+要检查站内路由或测量页面上实际显示的文字，参阅 [SDK 检查工具](https://github.com/NexusFox88/iso-topology/tree/main/integrations/sdk)。已有服务目录可以从 [EventCatalog 或 Quarkus 接入](/zh/guides/embed)。

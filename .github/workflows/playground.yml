@@ -3,7 +3,7 @@ on:
   push:
     branches: [main]
   pull_request:
-    paths: ['tools/cloud-editor/**', 'tools/site_assets/**', 'tools/export_downloads.py', 'docs/assets/**', 'tools/labs/reviewer/**', 'playground/**', '**/*.go', 'go.mod', 'go.sum', 'tools/*coverage_report.py', 'scripts/build-playground.sh', 'scripts/build-browser-engines.py', 'tools/test-node-appearance-browser.mjs', 'tools/playground_smoke.py', 'tools/playground_handoffs.py', 'tools/playground_startup_test.py', 'tools/diagram_review/**', '.github/workflows/playground.yml']
+    paths: ['tools/cloud-editor/**', 'tools/site_assets/**', 'tools/export_downloads.py', 'docs/assets/**', 'tools/labs/reviewer/**', 'playground/**', 'integrations/examples/service-map/**', 'integrations/sdk/**', '**/*.go', 'go.mod', 'go.sum', 'tools/*coverage_report.py', 'scripts/build-playground.sh', 'scripts/build-browser-engines.py', 'tools/test-node-appearance-browser.mjs', 'tools/playground_smoke.py', 'tools/playground_handoffs.py', 'tools/playground_startup_test.py', 'tools/diagram_review/**', '.github/workflows/playground.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -46,6 +46,7 @@ jobs:
           trap 'kill "$server"' EXIT
           curl --retry 5 --retry-connrefused -fsS http://127.0.0.1:8835/version.json
           python tools/playground_startup_test.py http://127.0.0.1:8835
+          python integrations/examples/service-map/test.py http://127.0.0.1:8835
           python tools/cloud-editor/smoke.py http://127.0.0.1:8835
       - name: Generate public coverage report
         run: |
@@ -93,3 +94,5 @@ jobs:
         env:
           EXPECTED_COMMIT: ${{ github.sha }}
         run: python tools/playground_smoke.py
+      - name: Check the deployed service map in both languages
+        run: python integrations/examples/service-map/test.py https://nexusfox88.github.io/iso-topology

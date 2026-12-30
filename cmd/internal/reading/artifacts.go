@@ -11,7 +11,7 @@ import (
 	"strings"
 )
 
-func Write(out string, bundle iso.ReadingBundle) ([]string, error) {
+func Write(out string, bundle iso.ReadingBundle, doc *iso.Document) ([]string, error) {
 	dir := filepath.Join(out, "reading")
 	if err := os.MkdirAll(dir, 0755); err != nil {
 		return nil, err
@@ -27,6 +27,24 @@ func Write(out string, bundle iso.ReadingBundle) ([]string, error) {
 	}
 	var index strings.Builder
 	fmt.Fprintf(&index, "# Reading views\n\n[Complete overview](../topology.svg) · [Editable project](../project.isotopo.json)\n\nTarget width: %.0fpx. Coverage complete: **%t**. These views supplement the full graph; they do not replace it.\n\n", bundle.Width, bundle.Complete)
+	if doc != nil {
+		list := outline(doc, bundle.ModelSHA256)
+		page, err := list.page()
+		if err != nil {
+			return nil, err
+		}
+		data, err := json.MarshalIndent(list, "", "  ")
+		if err != nil {
+			return nil, err
+		}
+		if err = write("outline.json", data); err != nil {
+			return nil, err
+		}
+		if err = write("index.html", page); err != nil {
+			return nil, err
+		}
+		index.WriteString("[Read nodes and connections](index.html) · [Structured outline](outline.json)\n\n")
+	}
 	for _, v := range bundle.Views {
 		if err := write(v.ID+".svg", []byte(v.SVG)); err != nil {
 			return nil, err
