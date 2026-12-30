@@ -27,6 +27,8 @@ on:
       - 'tools/check_doc_entrypoints.py'
       - 'tools/reference*'
       - 'tools/test_reference.py'
+      - 'tools/site_i18n*'
+      - 'tools/test_site_i18n.py'
       - 'tools/check_handoffs.py'
       - 'distribution/**'
       - 'README*.md'
@@ -63,6 +65,8 @@ on:
       - 'tools/check_doc_entrypoints.py'
       - 'tools/reference*'
       - 'tools/test_reference.py'
+      - 'tools/site_i18n*'
+      - 'tools/test_site_i18n.py'
       - 'tools/check_handoffs.py'
       - 'distribution/**'
       - 'README*.md'
@@ -104,6 +108,8 @@ jobs:
           go run ./tools/gen-docs
           python3 tools/reference.py --check
           python3 tools/test_reference.py
+          python3 tools/site_i18n.py --check
+          python3 tools/test_site_i18n.py
           go run ./tools/gen-discovery
           git diff --exit-code -- docs/agent docs/assets/icons llms.txt
           git diff --exit-code -- docs/sitemap.xml docs/robots.txt docs/llms.txt docs/llms-full.txt

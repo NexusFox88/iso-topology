@@ -137,4 +137,17 @@ In the [rack maintenance example](/solutions/data-center-network), operations ne
 
 If a presentation needs different connections altogether, such as reporting lines instead of cables, [define separate relationships over a shared inventory](/guides/keep-diagram-views-consistent).
 
+## Render the proposed revision independently
+
+With a compatible CLI, compare the two downloaded projects first. Then generate both views from the same proposed file.
+
+```bash
+isotopo review store-current.isotopo.json store-pilot.isotopo.json
+```
+
+```bash
+isotopo render --projection top store-pilot.isotopo.json wiring
+isotopo render --projection iso store-pilot.isotopo.json briefing
+```
+
 <div role="navigation" className="iso-next-post" aria-label="More from the blog"><a href="/articles/kubernetes-diagram-vscode"><small>Read next</small>Which Pods sit behind this Service? →</a></div>

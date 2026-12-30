@@ -59,3 +59,22 @@ This case still has **nine crossings**, versus eight in that baseline, and short
 [Inspect the nested SVG](/assets/agent-handoff-0.23.8/nested.svg) · [Source](/assets/agent-handoff-0.23.8/nested-source.yaml) · [Editable project](/assets/agent-handoff-0.23.8/nested-project.isotopo.json) · [Before report](/assets/agent-handoff-0.23.8/nested-before-report.json) · [After report](/assets/agent-handoff-0.23.8/nested-report.json)
 
 The [earlier recorded session](/agent/skill-session) remains available with its original artifacts and limitations. The engine, CLI, MCP server, Studio and Skill are Apache-2.0. Rendering and project storage are local; coding-agent data handling follows that agent's provider policy.
+
+## Compare the saved projects
+
+Compare the downloaded cache and Claude revisions in a directory containing both files. Check the renamed component and the manually positioned node separately.
+
+```bash
+isotopo review cache-project.isotopo.json claude-project.isotopo.json
+```
+
+## Rehearse the handoff
+
+Give the second agent a copy of the saved cache project and a change that affects one label. Keep the first file for comparison.
+
+```text
+Use draw-iso-diagram and reload cache-project.isotopo.json from disk.
+Change only the evaluation label to Quality checks.
+Preserve all IDs, connections, comments, layout and the Trace store position.
+Save claude-project.isotopo.json, export the SVG and list differences.
+```

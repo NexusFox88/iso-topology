@@ -1,7 +1,7 @@
 ---
-title: "\u7528\u547d\u4ee4\u884c\u753b\u7b2c\u4e00\u5f20\u56fe"
-sidebarTitle: "CLI \u5feb\u901f\u5f00\u59cb"
-description: "\u5b89\u88c5 isotopo\uff0c\u6e32\u67d3\u4e00\u4e2a\u5b8c\u6574 D2 \u573a\u666f\uff0c\u4fee\u6539\u8282\u70b9\u5e76\u4fdd\u5b58\u7ed3\u679c\u3002"
+title: "用命令行画第一张图"
+sidebarTitle: "CLI 快速开始"
+description: "安装 isotopo，渲染一个完整 D2 场景，修改节点并保存结果。"
 ---
 
 完成后，你将获得一张 SVG、HTML 预览和可继续修改的源文件。
@@ -22,12 +22,15 @@ isotopo doctor
 
 创建 `services.d2`：
 
-```d2
+```d2 services.d2
 user: User { shape: person }
 api: API Gateway
+worker: Worker
 db: Database { shape: cylinder }
+
 user -> api: HTTPS
-api -> db: query
+api -> worker: enqueue
+worker -> db: write
 ```
 
 ## 3. 渲染

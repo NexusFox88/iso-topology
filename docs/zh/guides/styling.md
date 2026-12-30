@@ -20,4 +20,24 @@ isotopo render first-diagram.yaml preview
 
 [主题字段](/zh/reference/dsl-theme) · [形状和几何](/zh/reference/shapes-geometry) · [图标目录](/zh/agent/ICONS)
 
+## 把局部样式提取为主题
+
+先设置全局调色板，再给重复出现的部件指定命名预设。每次只改一种属性，重新渲染以确认影响范围。
+
+```yaml
+theme:
+  palette: {top: "#9ACFBC", left: "#0F766E", right: "#115E59"}
+  text: {color: "#17251F", size: 14}
+```
+
+在部件上按名称引用预设，保留必要的局部覆盖。
+
+```yaml
+theme:
+  presets:
+    service:
+      palette: {top: "#FFFFFF", left: "#DCE4DE", right: "#B8CDC1"}
+      stroke: {color: "#52635B", width: 1}
+```
+
 [English](/guides/styling)

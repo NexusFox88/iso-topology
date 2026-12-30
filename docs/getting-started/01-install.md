@@ -226,7 +226,10 @@ ls /tmp/test-out
 ## Uninstall
 
 ```bash
-rm "$(go env GOBIN)/isotopo"   # or: rm $HOME/go/bin/isotopo
+bin="$(go env GOBIN)"
+if [ -z "$bin" ]; then bin="$(go env GOPATH)/bin"; fi
+ls -l "$bin/isotopo"
+rm -i "$bin/isotopo"
 ```
 
 The Go module cache for d2 / dependencies lives under

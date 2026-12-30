@@ -13,7 +13,7 @@ description: "用一次报表查询改道，比较 Axoview、FossFLOW 和 iso-to
 - **接线时需要匹配物理端口。** [Reticulyne 的设备目录](https://github.com/qant-au/reticulyne/blob/main/docs/catalogue.md)列出了接口和介质，可以从[办公室网络](https://github.com/qant-au/reticulyne/tree/main/samples)试起。
 - **想打开浏览器就开始画云架构。** [Axoview](https://axoview.app/) 可以把同一张图切换为等距视图或平面视图，内置 AWS、Azure、Google Cloud 和 Kubernetes 图标。交接前可以和同事试一下[项目压缩包和紧凑格式](https://github.com/molikas/axoview)。
 - **想离线拖拽排版。** [FossFLOW](https://developer.aliyun.com/article/1709735) 支持在浏览器里拖放组件。它有多个分支，团队最好用[选定的版本](https://github.com/LuxWise/fossflow)试一次 JSON 导出和重新导入。
-- **想让 Agent 改图，在代码评审里看差异。** 用 iso-topology 把图源放进 Git，让 Agent 通过 [CLI](./cli-quickstart.mdx) 或 [MCP](../../agent/MCP.md) 修改。需要微调时，用[本地 Studio](./studio.md) 打开同一个项目。
+- **想让 Agent 改图，在代码评审里看差异。** 用 iso-topology 把图源放进 Git，让 Agent 通过 [CLI](./cli-quickstart.mdx) 或 [MCP](/zh/agent/MCP) 修改。需要微调时，用[本地 Studio](./studio.md) 打开同一个项目。
 
 本文由 iso-topology 维护者编写。2026 年 12 月 21 日，我们用 Axoview、FossFLOW 和 iso-topology 测试了项目交接，次日又在干净环境中重开了导出的文件。[English](../../guides/open-source-architecture-diagram-tools.md)
 
@@ -65,7 +65,7 @@ npx --yes --package=@nexusfox88/iso-topology@latest isotopo studio primary.isoto
 重新打开副本并导出 SVG。给我看图源差异，说明还有哪些东西移动了。
 ```
 
-下载示例里的两份 YAML 只差一行，改了连线两端的端口，加了一个拐点。[验证脚本](https://github.com/NexusFox88/iso-topology/blob/main/tools/check_editable_comparison_projects.py)会比对四个节点的位置、两条未修改连线的路径，以及每个项目重开前后的 SVG。这个示例在图源里写明了坐标。使用自动布局时，记得[把布局状态和图源一起保存](../../guides/preserve-diagram-layout.md)。
+下载示例里的两份 YAML 只差一行，改了连线两端的端口，加了一个拐点。[验证脚本](https://github.com/NexusFox88/iso-topology/blob/main/tools/check_editable_comparison_projects.py)会比对四个节点的位置、两条未修改连线的路径，以及每个项目重开前后的 SVG。这个示例在图源里写明了坐标。使用自动布局时，记得[把布局状态和图源一起保存](/zh/guides/preserve-diagram-layout)。
 
 如果订单写入也被改到了副本，节点数和连线数都不会变。[下载排错练习](https://nexusfox88.github.io/iso-topology/files/7dafd1f23e5abe40886fa43c7da582a6fc2a897be3ae276feb21caf2b0795e0a/read-routing-v2.zip)，对照两份可编辑项目，用 Python 检查每条线的起点和终点。
 
@@ -103,7 +103,7 @@ npx --yes --package=@nexusfox88/iso-topology@latest isotopo studio primary.isoto
 
 | 你要完成的任务 | 候选工具与编辑方式 | 试用时保留什么、检查什么 |
 |---|---|---|
-| 为 README 或设计评审画等距架构插图 | **[iso-topology](../../concepts/features-and-limits.md)**：Agent 通过 CLI 或 MCP 操作，你可以在本地 Studio 调整。 | 保存 `.isotopo.json` 项目和源码。人工修改后重开，再让 Agent 继续改；导出 SVG 放进文档。 |
+| 为 README 或设计评审画等距架构插图 | **[iso-topology](/zh/concepts/features-and-limits)**：Agent 通过 CLI 或 MCP 操作，你可以在本地 Studio 调整。 | 保存 `.isotopo.json` 项目和源码。人工修改后重开，再让 Agent 继续改；导出 SVG 放进文档。 |
 | 把 Terraform 描述的基础设施画出来 | **[TerraVision](https://github.com/patrickchugh/terravision)**：提供 Terraform 出图 CLI，以及云架构图 MCP 工作流。 | 选择包含真实网络边界的模块测试。安装需要 Graphviz 和 Git；Terraform 工作流还需要 Terraform。 |
 | 让 Agent 写 YAML，在本地渲染云服务图 | **[archdraw](https://github.com/No1Joon/archdraw)**：YAML 转 SVG/PNG 的 CLI，提供 Schema 和 JSON 校验报告。 | 保留 YAML，检查服务图标解析、嵌套分组和改动的连线；渲染器本身不调用 LLM。 |
 | 在 draw.io 里继续修改 | **[drawio-skill](https://github.com/Agents365-ai/drawio-skill)**：Agent skill，带 CLI 工作流、增量同步和可选 MCP 服务。 | 保留 `.drawio` 模型，人工移动后试一次其文档中的同步流程；导出工作流需准备 draw.io 桌面 CLI。 |
@@ -128,7 +128,7 @@ iso-topology 输出固定的等距或俯视投影。Studio 用于修改图中的
 
 ## 多加一个服务会怎样？
 
-试试 [AWS 教程](/zh/guides/agent-isometric-cloud-architecture)。给 Worker 改名，再插入 SQS，检查改过的名字有没有留下来。图里提前给队列留了空位。也可以试试更小的[后台任务加队列示例](/zh/articles/edit-architecture-diagrams-with-ai)。[维护者评测](../../agent/evaluation.md)记录了 Mermaid、D2 和 iso-topology 各自的测试过程。
+试试 [AWS 教程](/zh/guides/agent-isometric-cloud-architecture)。给 Worker 改名，再插入 SQS，检查改过的名字有没有留下来。图里提前给队列留了空位。也可以试试更小的[后台任务加队列示例](/zh/articles/edit-architecture-diagrams-with-ai)。[维护者评测](/zh/agent/evaluation)记录了 Mermaid、D2 和 iso-topology 各自的测试过程。
 
 ## 如果起点是代码或基础设施配置
 

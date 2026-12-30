@@ -4,7 +4,11 @@ sidebarTitle: "Kubernetes 的两种视图"
 description: "用两张可编辑架构图解释 Kubernetes Service、Deployment、ReplicaSet 与 Pod 的关系，提供 YAML 图源、SVG、PNG 和本地复现命令。"
 ---
 
-画 Kubernetes 架构图时，先确定这张图要回答的是**请求能到哪里，还是谁管理这些 Pod**。把两种关系分开，就不会把 Deployment 误画成流量必须经过的节点。下面用同一个教学应用的两张图说明，并提供可修改的完整图源。[English](../../examples/kubernetes-architecture.md)。
+画 Kubernetes 架构图时，先确定这张图要回答的是**请求能到哪里，还是谁管理这些 Pod**。把两种关系分开，就不会把 Deployment 误画成流量必须经过的节点。下面用同一个教学应用的两张图说明，并提供可修改的完整图源。
+
+在[可编辑模板](/assets/gallery/kubernetes-routing.yaml)中把服务选择器、Deployment 和 Pod 分开检查。先确定入口把请求交给哪个 Service，再核实哪些 Pod 实际满足选择条件。
+
+[English](../../examples/kubernetes-architecture.md)。
 
 示例假设一个普通的、使用 selector 的 Service，以及一个有两个 Pod 副本的 Deployment；它们位于同一 namespace。这是人为编写的教学模型，没有扫描集群，也不是生产部署实测。下载的 YAML 是 **iso-topology 图表文档，不是 Kubernetes 资源清单**，不要交给 `kubectl apply`。
 
@@ -89,7 +93,7 @@ Studio 会把接受的源码修改保存到绑定文件。修改后重新渲染�
 
 在实际展示尺寸下检查标签和连线，并按集群里的 selector 与 ownerReferences 核对关系。评审时把两份图源与范围说明放在一起。
 
-[开源工具选型](../guides/open-source-architecture-diagram-tools.md) · [从代码生成架构图](../guides/architecture-diagrams-from-code.md) · [微服务示例](../../examples/microservices.md) · [发布图像](../../getting-started/05-publishing.md)
+[开源工具选型](../guides/open-source-architecture-diagram-tools.md) · [从代码生成架构图](../guides/architecture-diagrams-from-code.md) · [微服务示例](/zh/examples/microservices) · [发布图像](/zh/getting-started/05-publishing)
 
 要让两张图共享副本清单并由 CI 一起更新，见[多视图一致性示例](../guides/keep-diagram-views-consistent.md)。
 

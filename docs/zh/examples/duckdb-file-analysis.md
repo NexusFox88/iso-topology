@@ -16,4 +16,19 @@ description: "在这张图里，文件是输入，DuckDB 在应用进程中执�
 
 模拟替换一个 Parquet 文件。先确认读取该文件的查询，再核对导出目标没有被顺带改掉。
 
-[在 Studio 里操作](/zh/guides/studio) · [交付两种视图](/zh/guides/deliver) · [English](/examples/duckdb-file-analysis)
+## 复现这张图
+
+[安装 CLI](/zh/getting-started/01-install)，在下载的模板所在目录执行。将命令中的文件名与下载文件保持一致。
+
+```bash
+isotopo validate duckdb-analysis.yaml
+isotopo serve duckdb-analysis.yaml
+```
+
+[在 Studio 里操作](/zh/guides/studio) · [交付两种视图](/zh/guides/deliver) ·
+
+## 区分数据文件和执行进程
+
+在空目录里只保留查询声明需要的文件。运行一次查询后替换一个输入分区，再看结果是否改变。检查输出路径有没有被通配符重新读入。若连续运行两次的行数翻倍，先核对读写目录和追加策略。
+
+[English](/examples/duckdb-file-analysis)

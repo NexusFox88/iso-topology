@@ -4,7 +4,11 @@ sidebarTitle: "当前与目标状态"
 description: "用商品目录读取迁移展示当前、灰度与目标阶段，保留组件身份，明确流量切换、数据归属、验收门槛和回滚决策，附可编辑图源。"
 ---
 
-“当前”和“目标”告诉评审者要去哪里，中间那张图解释怎么过去。本例逐步把**商品目录读取**移出电商应用，订单与写入继续由原系统负责。[English](../../guides/current-and-target-architecture.md)。
+“当前”和“目标”告诉评审者要去哪里，中间那张图解释怎么过去。本例逐步把**商品目录读取**移出电商应用，订单与写入继续由原系统负责。
+
+## 可下载的对照文件
+
+[可编辑模板](/assets/gallery/catalog-migration.yaml)
 
 在[这次架构路线图讨论](https://www.reddit.com/r/EnterpriseArchitect/comments/1sq0p2x/templates_for_target_architectures_and_roadmapping/)中，提问者希望管理层无需学习建模符号，也能理解目标架构。下面为这类沟通设计一个三阶段教学案例：每一步保留什么、改变什么，以及什么证据允许继续推进。
 

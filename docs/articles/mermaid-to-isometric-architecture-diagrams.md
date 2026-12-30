@@ -214,4 +214,13 @@ Try a structural revision next: [add a queue to an existing architecture diagram
 
 For an AWS application with official service icons, [start from the editable AWS example and add SQS](/guides/agent-isometric-cloud-architecture). The walkthrough includes both saved projects and the source diff.
 
+## Check a second revision
+
+To start from the downloaded YAML instead of the saved project, use a fresh directory. Save the project before the next edit to retain the chosen positions.
+
+```bash
+isotopo design 01-service.yaml out
+isotopo studio out/project.isotopo.json
+```
+
 <div role="navigation" className="iso-next-post" aria-label="More from the blog"><a href="/articles/architecture-diagram-from-text"><small>Read next</small>An AI app in nine lines of D2 →</a></div>

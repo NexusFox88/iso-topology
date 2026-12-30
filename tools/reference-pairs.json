@@ -9,7 +9,7 @@
   },
   "agent/MCP": {
     "en": "085109e51c4dfca78ba101336ef8dd15b160cef8914a0926580f35dd88a047f6",
-    "zh": "5ac9b4f263b5adb4ae59740086f5b9c5b5ce75cda63c107e999c6a0cefcbbdae"
+    "zh": "1d3f27a1a7f7637f62c012f09e8ce0834bb24f14010b9783902143c9cfbfc8e0"
   },
   "agent/PROMPT_TEMPLATE": {
     "en": "f2a9af3230e9803b6aad8776291417ecc41da121b78d48597528ff758c496492",
@@ -25,7 +25,7 @@
   },
   "agent/workflow": {
     "en": "010eafe164ad9ce69c8f6835682290b252a591052206e9b7759695f0c62a7341",
-    "zh": "95553cfffeee94c3e39298000014a78f6ae954bc4be671e61e2bd75e4ee42550"
+    "zh": "b216634e844067276dd0d1f673dae4c6e017f3f980afa44eee15636db652e32b"
   },
   "guides/extending": {
     "en": "984b04643e7d0f80f303e71e39f54bab25308aaf28a224d75c979c9d1cf36834",
@@ -41,7 +41,7 @@
   },
   "reference/cli": {
     "en": "b20b412577d545c4182048e818907bb10b80aacc95866d4b48e0c5adac38d912",
-    "zh": "92e1f348fa7de68cd1101b756aeacc4f8b14b6185cb3fc5e25ffc885536903ea"
+    "zh": "67787dce605c570e45033119a283c053536c3addc87d8ae7e16466a357c82b59"
   },
   "reference/diagnostics": {
     "en": "cdeb3feb7e392222f77ecaa910aad8b032c04fa64d0fb8dbbf58406f6f40cc9e",

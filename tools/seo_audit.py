@@ -126,7 +126,7 @@ CORE_PAGE_LINKS = {
     # Follow actual reader journeys. The showroom links to onboarding and the
     # comparison; its footer navigation is not a substitute for article links.
     "/": {"/quickstart", "/agent/workflow", COMPARISON, VSCODE_GUIDE, CURSOR_GUIDE},
-    "/zh": {"/zh/quickstart", "/agent/workflow", "/zh" + COMPARISON, "/zh" + VSCODE_GUIDE, "/zh" + CURSOR_GUIDE},
+    "/zh": {"/zh/quickstart", "/zh/agent/workflow", "/zh" + COMPARISON, "/zh" + VSCODE_GUIDE, "/zh" + CURSOR_GUIDE},
     "/blog": {COMPARISON, EDIT_GUIDE, "/articles/pipeline-diagram-diff"},
     "/zh/blog": {"/zh" + COMPARISON, "/zh" + EDIT_GUIDE, "/zh/articles/pipeline-diagram-diff"},
     "/integrations": {VSCODE_GUIDE, CURSOR_GUIDE, "/integrations/obsidian", "/agent/clients"},

@@ -1,7 +1,7 @@
 ---
-title: "\u5b89\u88c5\u4e0e\u7248\u672c\u9009\u62e9"
-sidebarTitle: "\u5b89\u88c5\u4e0e\u7248\u672c"
-description: "\u5b89\u88c5\u672c\u5730 CLI \u548c MCP \u670d\u52a1\uff0c\u914d\u7f6e Go \u4e8c\u8fdb\u5236\u8def\u5f84\uff0c\u7406\u89e3 main \u4e0e\u6807\u7b7e\u7248\u672c\u3002"
+title: "安装与版本选择"
+sidebarTitle: "安装与版本"
+description: "安装本地 CLI 和 MCP 服务，配置 Go 二进制路径，理解 main 与标签版本。"
 ---
 
 只想在编辑器里画图？[安装 VS Code 扩展](https://marketplace.visualstudio.com/items?itemName=NexusFox88.iso-topology)，[画第一条连线](/zh/integrations/vscode)，或[用 Cursor 打开工程](/zh/integrations/cursor)。扩展自带渲染器。下文介绍终端和 Agent 如何调用本地工具。
@@ -102,41 +102,102 @@ v0.17.0 起，Go 模块路径统一为 `github.com/NexusFox88/iso-topology`。
 
 预编译版无需 Go；请使用上方稳定版入口，下载对应系统与 CPU 的包，并按同一发行版的 checksums.txt 校验。
 
-## 从当前源码安装
+## 使用 Go 安装
+
+先安装 Go 1.25 或更高版本。以下命令安装最新发行版的 CLI。
 
 ```bash
 go install github.com/NexusFox88/iso-topology/cmd/isotopo@latest
-go install github.com/NexusFox88/iso-topology/cmd/isotopo-mcp@latest
 ```
 
-文档对应 main；`@latest` 对应最新标签版本。需要可复现构建时，固定已验证的标签或提交。源码与发行版统一在 [NexusFox88/iso-topology](https://github.com/NexusFox88/iso-topology) 维护。
-
-## 查找命令安装位置
+在 macOS 或 Linux 中将默认目录加入 PATH。
 
 ```bash
-go env GOBIN GOPATH
-```
-
-GOBIN 非空时使用它；否则使用 GOPATH 下的 `bin`。将该目录加入系统 PATH。macOS/Linux 使用对应 shell 配置；Windows 在环境变量设置中加入目录，并重新打开终端。
-
-```bash
+export PATH="$HOME/go/bin:$PATH"
 isotopo capabilities
 ```
 
-命令输出 JSON 即说明 CLI 可启动。capabilities 的 version 是能力契约版本，不等于发行标签。
+Windows PowerShell 使用下列写法。自定义过 GOBIN 时，先用 `go env GOBIN GOPATH` 确认目录。
 
-## 从源码构建
+```powershell
+$env:Path += ";$HOME\go\bin"
+isotopo capabilities
+```
+
+## 从源码构建与测试
 
 ```bash
 git clone https://github.com/NexusFox88/iso-topology
 cd iso-topology
-git rev-parse HEAD
 go build -o isotopo ./cmd/isotopo
+./isotopo render samples/topology/microservice/input.d2 ./out
 ```
 
-Windows 可使用 `go build -o isotopo.exe ./cmd/isotopo`。记录提交以复现后续结果。
+```bash
+go test ./...
+```
 
-[用 Agent 画图](/zh/quickstart) · [手动编辑](/zh/guides/manual-quickstart) · [命令行出图](/zh/guides/cli-quickstart) · [完整安装参考（英文）](/getting-started/01-install)
+## 在 Go 应用中使用
+
+在已有模块目录加入依赖。
+
+```bash
+go get github.com/NexusFox88/iso-topology@latest
+```
+
+下面是函数片段，完整程序见[四种接口的运行示例](/zh/reference/examples)。
+
+```go
+import isotopo "github.com/NexusFox88/iso-topology"
+
+func renderScene(yamlBytes []byte) (string, error) {
+    doc, err := isotopo.Parse(yamlBytes)
+    if err != nil {
+        return "", err
+    }
+    return isotopo.RenderWithCanvas(
+        doc.Scene(),
+        doc.Theme,
+        doc.Canvas,
+        doc.Annotations,
+    ), nil
+}
+```
+
+只有在调试本地 D2 副本时才需要在 `go.mod` 里覆盖模块路径。
+
+```go.mod
+// uncomment in go.mod
+replace oss.terrastruct.com/d2 => ../path/to/d2/repo
+```
+
+## 确认调用的是正确版本
+
+运行 `isotopo version` 和 `isotopo doctor`。装过多个版本时，用 `command -v isotopo` 或 PowerShell 的 `Get-Command isotopo` 检查实际路径。下列检查还需要 jq。
+
+```bash
+# Quick "everything is wired" check
+isotopo capabilities | jq '{version, shapes: (.shapes | length)}'
+
+# Round-trip render
+echo 'a -> b -> c' > /tmp/test.d2
+isotopo render /tmp/test.d2 /tmp/test-out
+ls /tmp/test-out
+# topology.svg, topology.html, topology.d2, nodes/
+```
+
+## 卸载 Go 安装的 CLI
+
+先检查 `go env GOBIN`。如果输出为空，请使用默认 Go 安装目录并核对实际文件。仅删除确认由你安装的可执行文件。
+
+```bash
+bin="$(go env GOBIN)"
+if [ -z "$bin" ]; then bin="$(go env GOPATH)/bin"; fi
+ls -l "$bin/isotopo"
+rm -i "$bin/isotopo"
+```
+
+[快速开始](/zh/quickstart) · [命令行出图](/zh/guides/cli-quickstart) · [手动编辑](/zh/guides/manual-quickstart)
 
 [English](/getting-started/01-install)
 

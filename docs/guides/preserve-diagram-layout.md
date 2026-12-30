@@ -139,3 +139,21 @@ No. Studio runs locally and saves accepted edits to its bound file. Keep that fi
 [Create and revise with an agent](./ai-architecture-diagram-workflow.md) · [Watch the earlier source-only handoff](./edit-ai-generated-diagrams.mdx) · [Publish a README diagram](../getting-started/05-publishing.md)
 
 Next, [add a queue between API and Worker](/articles/edit-architecture-diagrams-with-ai). Download both projects and compare the source changes.
+
+## Try the project locally
+
+For a smaller exercise, save the [original orders project](/assets/read-routing/primary.isotopo.json) as `primary.isotopo.json`. Move Reports, rename it Insights and save a separate copy as `proposed.isotopo.json`. Compare the two files.
+
+```bash
+isotopo review primary.isotopo.json proposed.isotopo.json
+```
+
+## Test a change without moving the manually placed node
+
+Start from the saved orders exercise with Reports renamed to Insights. Give the next editor the following task.
+
+```text
+Read the latest primary.isotopo.json from disk. Make a copy named proposed.isotopo.json.
+Keep IDs, labels and layout. Redirect only the Insights query to Replica.
+Compare the files. List moved nodes and changed connections.
+```

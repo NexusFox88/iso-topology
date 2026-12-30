@@ -37,5 +37,33 @@ isotopo review cache-project.isotopo.json claude-project.isotopo.json
 
 [用别的客户端打开工程](/zh/agent/compatibility) · [导出两种视图](/zh/guides/deliver)
 
+## 在自己的工作区复现
+
+在测试目录安装 Skill，确认安装目标后再继续。这里的命令取当前公开版本，历史会话的版本和结果请以各自记录为准。
+
+```bash
+npx --yes skills@latest add NexusFox88/iso-topology-skills --skill draw-iso-diagram
+```
+
+把路径替换成下载的工程副本。先等 Studio 保存，再让 Agent 从磁盘读取它。
+
+```bash
+npx --yes --package=@nexusfox88/iso-topology@latest isotopo studio path/to/project.isotopo.json
+```
+
+## 一次更难的交接
+
+嵌套案例有 17 个 ID，其中包含 3 个分组，共 27 条关系。在同一份去除额外定位限制的图源上比较，路径修复消除了 5 处节点遮挡。按 1600 像素宽度测量，最小文字从 7.64 像素增至 11.74 像素，仍低于 12 像素的参考值。交叉从 8 处变成 9 处，仍有短箭头警告。早期 4.56 像素的结果来自另一份图源，不能直接用于这组比较。
+
+### 下载工程与核对材料
+
+[缓存输入 JSON](/assets/agent-handoff-0.23.8/cache-input.isotopo.json) · [缓存报告 JSON](/assets/agent-handoff-0.23.8/cache-report.json) · [交接报告 JSON](/assets/agent-handoff-0.23.8/handoff-report.json)
+
+[嵌套原始报告 JSON](/assets/agent-handoff-0.23.8/nested-before-report.json) · [嵌套工程 JSON](/assets/agent-handoff-0.23.8/nested-project.isotopo.json) · [嵌套报告 JSON](/assets/agent-handoff-0.23.8/nested-report.json)
+
+[嵌套图源 YAML](/assets/agent-handoff-0.23.8/nested-source.yaml) · [嵌套 SVG](/assets/agent-handoff-0.23.8/nested.svg) · [编辑器 PNG](/assets/agent-handoff-0.23.8/studio.png)
+
+[Claude 请求 TXT](https://nexusfox88.github.io/iso-topology/files/dd5cf97218ab166885094216a8067508932c1f90c343f295d9251de80d48a500/claude-request.txt)
+
 <link rel="alternate" hrefLang="en" href="https://iso-topology.beauty/agent/skill-handoff" />
 <link rel="alternate" hrefLang="zh" href="https://iso-topology.beauty/zh/agent/skill-handoff" />

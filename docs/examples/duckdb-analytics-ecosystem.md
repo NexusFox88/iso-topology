@@ -78,3 +78,12 @@ observations about the drawing, not a certification of the architecture.
 
 The project-authored source is Apache-2.0 licensed. Third-party names and logos
 retain their applicable rights; their inclusion does not imply endorsement.
+
+## Try the project locally
+
+Save the linked DuckDB source as `input.yaml`. For a fresh layout and an editable project, run these commands in the download directory.
+
+```sh
+isotopo design input.yaml draft
+isotopo studio draft/project.isotopo.json
+```

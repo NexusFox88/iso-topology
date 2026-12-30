@@ -136,7 +136,7 @@ mode: "custom"
   section=[c for c in cases if c['category']==cat and not c['featured']]
   section.sort(key=lambda c: not c['image'].startswith('/assets/field-notes/'))
   gallery+='\n'.join(card(c) for c in section)+'\n</div></section>\n'
- gallery+='''<div className="iso-collection-footer"><a href="/guides/animate-a-path">Animate a path ↗</a><a href="/solutions">Compare views ↗</a><a href="/quickstart">Quickstart</a><a href="/agent/SAMPLES">More source files</a><a href="/guides/scene-design">Design a scene</a><a href="/guides/switch-shutdown">Print a rack plan</a><a href="/guides/add-cache-without-reflow">Add a cache</a></div>
+ gallery+='''<div className="iso-collection-footer"><a href="/guides/animate-a-path">Animate a path ↗</a><a href="/solutions">Compare views ↗</a><a href="/quickstart">Quickstart</a><a href="/agent/SAMPLES">More source files</a><a href="/guides/scene-design">Design a scene</a><a href="/guides/switch-shutdown">Print a rack plan</a><a href="/guides/add-cache-without-reflow">Add a cache</a><a href="/zh/gallery" hrefLang="zh" lang="zh">简体中文</a></div>
 </div>
 
 '''
@@ -161,7 +161,7 @@ mode: "custom"
   zh_gallery+=f'<section id="{category}" className="iso-collection-section"><div className="iso-collection-heading"><h2>{title}</h2></div><div className="iso-case-grid">\n'
   zh_gallery+='\n'.join(card(c,zh=True) for c in cases if c['category']==category and not c['featured'])
   zh_gallery+='\n</div></section>\n'
- zh_gallery+='''<nav className="iso-collection-footer" aria-label="继续探索"><a href="/zh/guides/animate-a-path">演示请求路径 ↗</a><a href="/zh/solutions">对照两种视图 ↗</a><a href="/zh/guides/studio">在 Studio 中编辑 →</a><a href="/zh/solutions">场景详解 →</a><a href="/zh/blog">阅读工程博客 →</a></nav>
+ zh_gallery+='''<div role="navigation" className="iso-collection-footer" aria-label="继续探索"><a href="/zh/guides/animate-a-path">演示请求路径 ↗</a><a href="/zh/solutions">对照两种视图 ↗</a><a href="/zh/guides/studio">在 Studio 中编辑 →</a><a href="/zh/quickstart">快速开始</a><a href="/zh/agent/SAMPLES">更多图源</a><a href="/zh/guides/scene-design">设计场景</a><a href="/zh/guides/switch-shutdown">打印机架图</a><a href="/zh/guides/add-cache-without-reflow">添加缓存</a><a href="/zh/blog">阅读工程博客 →</a><a href="/gallery" hrefLang="en" lang="en">English</a></div>
 </div>
 '''
  zh_gallery=re.sub(r'(</?(?:div|section|article|nav)\b[^>]*>)',r'\n\n\1\n\n',zh_gallery)
@@ -215,7 +215,17 @@ description: "选择一份完整图源，下载到本地或复制修改要求交
 
 [图库](/zh/gallery)上方的作品附带工程和修改要求。这里的进阶练习从 YAML 模板开始。选一个场景，把对应要求发给[装好绘图 Skill 的 Agent](/zh/agent/skill)。修改的是图上的设计，云资源不会发生变化。
 
-想手动改？下载模板，在文件所在目录执行 `isotopo studio tenant-isolation.yaml`，把示例文件名换成刚下载的文件名。[保存与恢复](/zh/guides/projects)。
+## 手动打开模板
+
+[安装 CLI](/zh/getting-started/01-install)，在下载目录打开终端。以租户隔离为例，先校验、生成预览，再开启本机编辑器。
+
+```bash
+isotopo validate tenant-isolation.yaml
+isotopo render tenant-isolation.yaml ./out-saas
+isotopo serve tenant-isolation.yaml
+```
+
+打开终端中显示的本地地址。Studio 会把接受的修改写回打开的文件。如果 Agent 返回的是 `.isotopo.json`，直接打开这份工程才能保留布局状态。[查看保存与恢复](/zh/guides/projects)。
 
 '''
  for c in cases:
@@ -223,7 +233,7 @@ description: "选择一份完整图源，下载到本地或复制修改要求交
 
 ## {c['zh']['title']}
 
-{c['zh']['question']} [查看案例](/zh{c['page']}) · [下载模板]({c['template']})
+{c['zh']['question']} [查看案例](/zh{c['page']}) · [下载模板]({c['template']}) · [英文指令原文](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/gallery/{c['id']}-agent.txt)
 
 ```text wrap
 用 draw-iso-diagram 下载并读取这份图源

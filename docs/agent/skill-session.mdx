@@ -55,3 +55,12 @@ The next Codex request reread the file saved by Studio and renamed `evaluation` 
 [Handoff request](https://nexusfox88.github.io/iso-topology/files/e54d4ca5804701c9127c51059e4c73c98bfdedeb1897af886cbfe298cba368a9/handoff-request.txt) · [Final project](/assets/agent-session-2026-12-11/handoff-project.isotopo.json) · [Verification and artifact hashes](/assets/agent-session-2026-12-11/verification.json)
 
 The session confirms installation, real model tool use and saved-project handoff for this client and task. It does not establish activation in every supported client, free camera rotation, automatic architectural correctness or a perfect layout for every insertion. The Skill and renderer are Apache-2.0; rendering and Studio run locally. The coding agent has its own provider and data policy.
+
+## Compare the saved projects
+
+Download the three saved projects into one directory. The first comparison isolates the Studio change. The second shows what the next agent did with that change.
+
+```bash
+isotopo review before-studio.isotopo.json studio-saved.isotopo.json
+isotopo review studio-saved.isotopo.json handoff-project.isotopo.json
+```

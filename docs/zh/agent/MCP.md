@@ -87,6 +87,8 @@ args = {
 
 ## 工具与返回值
 
+在[含自定义图标的工程](/assets/articles/queue-edit/logo.isotopo.json)中插入队列后，打开[修改后的版本](/assets/articles/queue-edit/logo-queued.isotopo.json)，检查图标、坐标和新连接。
+
 [查看 13 个工具的参数类型、必填项和枚举](/zh/reference/mcp-tools)。
 
 | 工具|输入|结果 |

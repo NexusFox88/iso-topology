@@ -16,4 +16,14 @@ description: "本地文件和对象存储由同一进程中的 DuckDB 查询，A
 
 把对象存储标为不可用。找出仍然只依赖本地文件的操作，保留应用与嵌入式引擎的边界。
 
+## 复现这张图
+
+[安装 CLI](/zh/getting-started/01-install)，在下载的模板所在目录执行。将命令中的文件名与下载文件保持一致。
+
+```bash
+isotopo validate duckdb-workbench.yaml
+isotopo render duckdb-workbench.yaml ./out-duckdb-workbench
+isotopo serve duckdb-workbench.yaml
+```
+
 [在 Studio 里操作](/zh/guides/studio) · [交付两种视图](/zh/guides/deliver) · [English](/examples/duckdb-workbench)

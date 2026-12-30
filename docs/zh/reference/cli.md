@@ -98,7 +98,7 @@ isotopo network render current.network.yaml handoff --focus C17 --failure device
 isotopo drift proposed.isotopo.json bindings.yaml --kubernetes cluster.yaml --terraform values.json
 ```
 
-用版本 1 的绑定文件关联图中部件和资源标识。可单独或同时提交已渲染的 Kubernetes 清单与 Terraform show JSON。先处理缺失或重复的标识，资源存在也无法证明实际网络连通。[查看绑定示例（英文）](/guides/add-cache-without-reflow)。
+用版本 1 的绑定文件关联图中部件和资源标识。可单独或同时提交已渲染的 Kubernetes 清单与 Terraform show JSON。先处理缺失或重复的标识，资源存在也无法证明实际网络连通。[查看绑定示例](/zh/guides/add-cache-without-reflow)。
 
 ## 导出与发布检查
 

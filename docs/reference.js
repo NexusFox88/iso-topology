@@ -1,6 +1,5 @@
 // Progressive enhancement. The complete tables and links remain available without JS.
 (() => {
-  const reference = /^\/(?:reference(?:\/[\w-]+)?|agent\/(?:MCP|ICONS|CAPABILITIES|RECIPES|PROMPT_TEMPLATE|workflow|evaluation)|guides\/extending)$/;
   const searchable = /\/(fields|functions|options|mcp-tools|http|ICONS)$/;
 
   function addFilter(bar, content, zh, path) {
@@ -66,15 +65,20 @@
     if (!content) return;
     const url = location.pathname.replace(/\/+$/, '');
     const path = url.replace(/^\/zh\//, '/');
-    if (!reference.test(path)) return;
+    if (!path || /^\/(?:zh|index|integrations|gallery|blog|solutions)$/.test(path)) return;
     if (content.dataset.pageHref && !content.dataset.pageHref.endsWith(url)) return;
-    if (content.querySelector('.iso-reference')) return;
+    if (content.dataset.edition === url) return;
+    if (content.querySelector('[data-home-path]')) return;
     if (searchable.test(path) && !content.querySelector('tbody tr')) return;
     const zh = path !== url;
+    const post = content.querySelector('.iso-post-meta');
     const bar = document.createElement('div');
     bar.className = 'iso-reference not-prose';
     const alternate = document.createElement('a');
-    alternate.href = zh ? path : '/zh' + path;
+    // These two long-lived integration URLs predate the paired navigation.
+    alternate.href = url === '/agent/clients' ? '/zh/guides/agent-clients'
+      : url === '/zh/guides/agent-clients' ? '/agent/clients'
+      : zh ? path : '/zh' + path;
     alternate.hreflang = alternate.lang = zh ? 'en' : 'zh';
     alternate.textContent = zh ? 'Read in English' : '阅读中文版';
     bar.append(alternate);
@@ -86,7 +90,8 @@
         cell.dataset.field = labels[cell.cellIndex] || '';
       }
     }
-    content.prepend(bar);
+    content.dataset.edition = url;
+    if (!post) content.prepend(bar);
   }
 
   // Mintlify can swap only the article on client navigation.

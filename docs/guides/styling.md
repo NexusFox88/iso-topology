@@ -8,6 +8,8 @@ Choose one accent color and one visual focus. Apply shared styles through the th
 
 ## Change the whole palette
 
+In the [read replica project](/assets/read-routing/replica.isotopo.json), follow the green reporting read independently from the purple write and replication paths. Check that labels still distinguish the two roles without color.
+
 The [complete starter](../assets/first-diagram.yaml) uses this theme:
 
 ```yaml
@@ -41,3 +43,11 @@ Keep labels short. For longer descriptions, use screen-oriented text or annotati
 Theme defaults, per-shape defaults, semantic roles, presets, and local styles participate in resolution. Consult the [theme reference](../reference/dsl-theme.md) for the full cascade. An unset value can inherit; it does not always mean a feature is disabled.
 
 [Scene design](./scene-design.md) explains composition, hierarchy, and restrained effects.
+
+## Try the project locally
+
+Save the starter as `first-diagram.yaml` and check the result at the intended reading width.
+
+```bash
+isotopo render first-diagram.yaml preview
+```

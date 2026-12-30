@@ -136,7 +136,7 @@ isotopo serve out/project.isotopo.json
 
 新生成的造型会把建模方案与原始描述一起保存在资源里。Agent 可通过 `iso_node_appearance` 的 `inspect` 操作读取已有方案、当前节点、所属分组和相邻节点，再继续设计。导入的 GLB 和旧项目没有方案也能正常使用。打开、读取和渲染已保存的项目不会重新生成模型；普通节点只有在明确应用模型后才改变外观。
 
-可选的浏览器编辑器可从源码在本地构建，见[本地运行说明（英文）](/guides/local-browser-build)。
+可选的浏览器编辑器可从源码在本地构建，见[本地运行说明](/zh/guides/local-browser-build)。
 
 也可以通过命令行离线应用预设：
 
@@ -166,7 +166,54 @@ isotopo design styled.yaml out
 
 SVG 是静态交付物，PNG 是浏览器光栅化结果，Source 下载当前格式的源码。直接打开导出的 HTML 是静态预览；需要服务器才能继续实时编辑。
 
-[完整 Studio 指南（英文）](/guides/studio) · [常见问题](/zh/guides/troubleshooting)
+[常见问题](/zh/guides/troubleshooting)
+
+## 通过光标判断接下来会改什么
+
+| 光标 | 操作 |
+|---|---|
+| 张开的手 `grab` | 拖动画布 |
+| 四向箭头 `move` 和轮廓 | 移动所选对象 |
+| 握住的手 `grabbing` | 正在拖动 |
+
+## 从图到文件
+
+| 位置 | 作用 |
+|---|---|
+| 画布 | 选择部件并查看路径 |
+| 编辑器 | 检查图源并修改字段 |
+| 渲染 | 生成当前预览 |
+| 视图切换 | 对照等距图与俯视图 |
+| 状态 | 分别确认渲染和保存结果 |
+| 问题 | 查看位置与建议 |
+| 导出 | 保存图纸或工程 |
+| 节点目录 | 查看单独的组件 |
+
+## 在命令行复用节点外观
+
+以下命令使用已有图源。运行前把示例 ID 和输入文件换成目标工程中的值。
+
+```bash
+isotopo appearance apply --node api --assembly appearance.json --output styled.yaml architecture.yaml
+isotopo design --width 960 styled.yaml out
+isotopo studio out/project.isotopo.json
+```
+
+## 本地工具如何连接 Studio
+
+| 方法与路径 | 作用 |
+|---|---|
+| `GET /` | 从磁盘打开工作台 |
+| `GET /topology.svg` | 当前图纸 |
+| `GET /nodes/_index.html` | 独立节点目录 |
+| `POST /api/render` | 预览提交的图源 |
+| `POST /api/move` | 修改节点偏移或边的路径 |
+| `POST /api/fields` | 读取目标的可编辑字段 |
+| `POST /api/edit` | 修改字段 |
+| `POST /api/op` | 分组、复制、增删或重新归属 |
+| `GET /api/ping` | 确认服务响应 |
+
+查看[完整请求参数、工程模式与版本冲突处理](/zh/reference/http)。
 
 [English](/guides/studio)
 

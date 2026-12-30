@@ -29,7 +29,7 @@ CLI 和 Studio 在本地处理图源和内置图标。离线使用前，先安�
 isotopo render architecture.yaml ./out
 ```
 
-核心 SVG 渲染不要求浏览器。PNG snapshot 需要支持的外部栅格化工具，PDF 转换使用外部工具；字体与 SVG 查看器也可能影响显示。具体命令见[导出与发布](../../getting-started/05-publishing.md)。
+核心 SVG 渲染不要求浏览器。PNG snapshot 需要支持的外部栅格化工具，PDF 转换使用外部工具；字体与 SVG 查看器也可能影响显示。具体命令见[导出与发布](/zh/getting-started/05-publishing)。
 
 
 ## 编辑后留下什么，分享前检查什么？
@@ -40,4 +40,4 @@ isotopo render architecture.yaml ./out
 
 团队内部使用时，把图源和导出放在团队选定的存储位置。工具不会替你决定仓库可见性，也不会覆盖文档平台的分享设置。
 
-[功能与限制](../../concepts/features-and-limits.md) · [MCP 配置](../../agent/MCP.md) · [从代码到架构图](./architecture-diagrams-from-code.md)
+[功能与限制](/zh/concepts/features-and-limits) · [MCP 配置](/zh/agent/MCP) · [从代码到架构图](./architecture-diagrams-from-code.md)

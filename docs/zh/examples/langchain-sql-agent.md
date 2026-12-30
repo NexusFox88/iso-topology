@@ -77,6 +77,22 @@ https://iso-topology.beauty/assets/field-notes/langchain-sql-agent.isotopo.json
 
 自己微调时，下载工程，在下载目录运行 `isotopo studio langchain-sql-agent.isotopo.json`。保存前检查所有 6 条连线是否仍指向原来的节点。
 
-[LangChain 应用总览（英文）](/examples/langchain-agent-architecture) · [工具循环和检查点（英文）](/examples/langchain-agent-loop) · [Studio 使用指南](/zh/guides/studio)
+[LangChain 应用总览](/zh/examples/langchain-agent-architecture) · [工具循环和检查点](/zh/examples/langchain-agent-loop) · [Studio 使用指南](/zh/guides/studio)
 
 [比较 SQL 检查节点的两份提案](/zh/articles/sql-agent-diagram-review)
+
+## 从问题追到执行结果
+
+| 环节 | 检查项 |
+|---|---|
+| 问题 | 先确认指标粒度和预期汇总口径 |
+| 表与结构 | 核对主键、外键和连接基数 |
+| 草拟 SQL | 检查一对多关联是否放大金额 |
+| 校验 | 区分语法正确与业务正确 |
+| 执行与回答 | 与订单级别基准逐行对照 |
+
+```text
+join → compiles → 90 → wrong
+distinct → compiles → 30 → wrong
+exists → compiles → 60 → matches
+```

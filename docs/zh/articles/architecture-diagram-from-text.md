@@ -58,4 +58,22 @@ isotopo render --theme clean-light --readable app.d2 ./revised
 
 D2 会重新计算布局。要让同事在当前图上继续微调，可以运行 `isotopo serve app.d2`，再按 [Studio 指南](/zh/guides/studio)保存项目。
 
+## 从空目录重做一遍
+
+如果还没有 CLI，安装 Go 后可以用下面的命令。已经通过[原生安装器](/zh/getting-started/01-install)安装的读者可以跳过。
+
+```bash
+go install github.com/NexusFox88/iso-topology/cmd/isotopo@latest
+```
+
+保存上文的 `app.d2`，启动本机预览。
+
+```bash
+isotopo serve app.d2
+```
+
+先遮住图上的标签，只数从 API 出发的路径。再打开图源，把每个箭头对应到一条调用。把任务移交给后台处理后，客户端收到成功响应和数据库实际完成写入可能发生在不同时间。图上要能找到谁负责重试，哪里还能看见失败。
+
+尝试把 Worker 的显示名称改得更长，再打开 SVG。若新的连线在小图里不易辨认，先固定需要说明的那条路径，再决定是否分成请求视图和后台视图。用 Git 同时保留 D2 和导出图片，评审时先看关系变化，再看画面。
+
 <div role="navigation" className="iso-next-post" aria-label="继续阅读"><a href="/zh/articles/editable-data-architecture"><small>接着读</small>数据平台会变，下一次改图从哪里开始？ →</a></div>

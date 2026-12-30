@@ -1,7 +1,7 @@
 ---
-title: "\u9009\u62e9\u683c\u5f0f\u3001\u5b89\u6392\u5e03\u5c40\u5e76\u68c0\u67e5\u7ed3\u679c"
-sidebarTitle: "\u6784\u56fe\u3001\u98ce\u683c\u4e0e\u5bfc\u51fa"
-description: "\u7528 YAML\u3001\u5e03\u5c40\u6a21\u5f0f\u3001\u5206\u7ec4\u3001\u7aef\u53e3\u548c\u4e3b\u9898\u5b8c\u6210\u5e38\u89c1\u67b6\u6784\u56fe\u4efb\u52a1\u3002"
+title: "选择格式、安排布局并检查结果"
+sidebarTitle: "构图、风格与导出"
+description: "用 YAML、布局模式、分组、端口和主题完成常见架构图任务。"
 ---
 
 D2 适合简洁关系图；YAML 适合 Agent 修复和 Studio 编辑；JSON 适合程序生成。
@@ -43,7 +43,7 @@ isotopo serve input.yaml
 
 使用稳定 ID 连接组件。`orthogonal` 沿等距轴布线；`orthogonal2` 可尝试避障。手动端口和途经点表达明确意图，也会限制自动修复。
 
-同一高度、使用自动端点的 `orthogonal` 连线会优先尝试畅通的直线或单次转弯路径，并检查等距投影中的实际组件轮廓和其他连线。无需手动添加路径点来启用；[微服务示例](/examples/microservices)展示了未修改 D2 图源的默认结果。显式端口、连接面、弯折和路径点仍保留作者意图，跨高度连线保留升降段。
+同一高度、使用自动端点的 `orthogonal` 连线会优先尝试畅通的直线或单次转弯路径，并检查等距投影中的实际组件轮廓和其他连线。无需手动添加路径点来启用；[微服务示例](/zh/examples/microservices)展示了未修改 D2 图源的默认结果。显式端口、连接面、弯折和路径点仍保留作者意图，跨高度连线保留升降段。
 
 主题统一默认颜色与文字；preset 复用重复组件风格。用轮廓、比例、面分区和克制的色彩表达真实差异；同级节点保持同等视觉权重，避免装饰性发光。长文字使用注释或屏幕方向标签。
 
@@ -61,13 +61,13 @@ isotopo snapshot input.yaml ./out
 
 SVG 用于支持矢量的文档；PNG 用于需要位图的场景。PDF 需要外部转换器。保存作者源码，以便下一次修改。
 
-[格式参考（英文）](/guides/choose-format) · [布局指南（英文）](/guides/layout) · [主题参考](/zh/reference/dsl-theme) · [导出指南（英文）](/getting-started/05-publishing)
+[格式参考](/zh/guides/choose-format) · [布局指南](/zh/guides/layout) · [主题参考](/zh/reference/dsl-theme) · [导出指南](/zh/getting-started/05-publishing)
 
 ## 正文面板与用途
 
 `isotopo design --purpose overview architecture.yaml out` 面向 960px 的 README；
 `explanation` 使用 1280px，`deployment` 使用 1600px 并增加自动候选的连线空间。
-`--width` 可指定目标宽度。Studio 和[本地浏览器构建](/guides/local-browser-build)中的用途选择使用同一引擎，
+`--width` 可指定目标宽度。Studio 和[本地浏览器构建](/zh/guides/local-browser-build)中的用途选择使用同一引擎，
 项目文件保存用途与宽度，后续编辑、撤销和重开都保留它们。用途不会删减架构。
 
 未指定主题、尺寸和内容布局的矩形正文节点默认采用浅层信息面板。

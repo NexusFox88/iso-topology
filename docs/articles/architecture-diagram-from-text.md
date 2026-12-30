@@ -136,4 +136,12 @@ Not necessarily. D2 recalculates layout as the graph changes. Use YAML when you 
 
 *The examples were rendered and visually checked locally. Illustration headings were added around the generated SVGs. Article prepared with AI assistance.*
 
+## Check a second revision
+
+After changing the worker path in `app.d2`, export a second image to a separate folder. Check that the new arrow ends at the intended writer.
+
+```bash
+isotopo render --theme clean-light --readable app.d2 ./revised
+```
+
 <div role="navigation" className="iso-next-post" aria-label="More from the blog"><a href="/articles/editable-data-architecture"><small>Read next</small>A data stack that leaves room for the next edit →</a></div>

@@ -47,3 +47,12 @@ Authored routes may retain their previous geometry. Inspect connectors and label
 ```
 
 For your edited copy, substitute its path. Compare the top-down and isometric views, inspect remaining diagnostics, and verify the intended relationship directions. See [quality checks](../guides/quality.md) and [publishing](../getting-started/05-publishing.md).
+
+## Try the project locally
+
+Save the platform scene as `input.yaml`. For a new layout, open a project copy and check one cross-layer arrow after moving a group.
+
+```sh
+isotopo design input.yaml draft
+isotopo studio draft/project.isotopo.json
+```

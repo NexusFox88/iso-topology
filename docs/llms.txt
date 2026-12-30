@@ -78,6 +78,7 @@
 - [How to create and revise an architecture diagram with an AI agent](https://iso-topology.beauty/guides/ai-architecture-diagram-workflow.md): A runnable CLI and MCP workflow: create a service diagram, add a cache, preserve current source and layout, inspect the result, and export an editable project.
 - [Show a request moving through a diagram](https://iso-topology.beauty/guides/animate-a-path.md): Pause a SQL agent before execution, follow a sensor reading to two destinations, or compare two ingress routes. Edit the timing in Studio and share a standalone SVG.
 - [Draw an architecture diagram from your repository](https://iso-topology.beauty/guides/architecture-diagrams-from-code.md): Turn repository evidence into an editable architecture diagram. Trace a request, record the relevant files, and keep the drawing up to date.
+- [Build and refine a diagram from YAML](https://iso-topology.beauty/guides/build.md): Start with three nodes, arrange them, inspect a route and publish a readable drawing.
 - [C4, deployment, or request-flow diagram?](https://iso-topology.beauty/guides/choose-architecture-view.md): Choose a system context, container, deployment, or request-flow view. Compare two editable Report service sketches and understand where iso-topology fits alongside Structurizr and Mermaid.
 - [Choose D2, YAML, or JSON](https://iso-topology.beauty/guides/choose-format.md): Choose a source format for graph authoring, visual editing, programmatic generation, and the agent repair loop.
 - [Draw an architecture diagram from code with Claude Code](https://iso-topology.beauty/guides/claude-code-architecture-diagram.md): Trace a Python label printer to its SVG and SQLite outputs. Rename a node in Studio, then sketch a queued version without moving the existing steps.
@@ -93,6 +94,7 @@
 - [Frequently asked questions](https://iso-topology.beauty/guides/faq.md): Quick answers to common questions about formats, agents, Studio, saving, layout, and exports.
 - [Keep multiple architecture diagrams consistent](https://iso-topology.beauty/guides/keep-diagram-views-consistent.md): Use one authored inventory to generate request and ownership diagrams, detect model drift, and update both SVGs in GitHub Actions. Includes a runnable example.
 - [Arrange nodes without calculating coordinates](https://iso-topology.beauty/guides/layout.md): Choose automatic, row, grid, ring, and relative layouts, then understand how manual edits change placement.
+- [Run the optional browser editor locally](https://iso-topology.beauty/guides/local-browser-build.md): Build and serve the browser editor from your checkout without depending on a hosted deployment.
 - [Local architecture diagrams: offline use and data boundaries](https://iso-topology.beauty/guides/local-rendering-and-data.md): Understand what stays local in the CLI, Studio and MCP workflow, including external assets, model clients and exported files.
 - [Create your first diagram locally](https://iso-topology.beauty/guides/manual-quickstart.md): Install iso-topology, open a small example in local Studio, edit it, and export an image. No account or API key required.
 - [Choosing an open-source architecture diagram tool](https://iso-topology.beauty/guides/open-source-architecture-diagram-tools.md): Compare Axoview, FossFLOW and iso-topology for isometric diagrams. Try a one-connection edit, reopen the file and review what changed in Git.
@@ -140,6 +142,7 @@
 - [用 MCP 调用绘图工具](https://iso-topology.beauty/zh/agent/MCP.md): 配置本地标准输入输出服务，校验图源、保留布局并核对修改范围。
 - [给绘图 Agent 的提示模板](https://iso-topology.beauty/zh/agent/PROMPT_TEMPLATE.md): 从完整提示、精简上下文和校验循环中选择适合客户端的接入方式。
 - [按任务查找图源片段](https://iso-topology.beauty/zh/agent/RECIPES.md): 从相对定位到图标、分组、连线和质量验证，按绘图意图选择合适的语法。
+- [可下载的节点和拓扑图源](https://iso-topology.beauty/zh/agent/SAMPLES.md): 找到适合的节点或完整场景，打开原始输入并与对应的渲染结果对照。
 - [哪些编程助手能用绘图 Skill？](https://iso-topology.beauty/zh/agent/compatibility.md): 核对 Pi 和 OpenCode 的 Skill 发现方式、已有客户端记录，以及本地 CLI 和 MCP 的使用条件。
 - [同一组绘图任务在三个工具中的表现](https://iso-topology.beauty/zh/agent/evaluation.md): 对照 27 次 CLI 任务与独立的 MCP 回归实验，了解验证标准、环境故障和样本限制。
 - [给你的 Agent 安装绘图 Skill](https://iso-topology.beauty/zh/agent/skill.md): 安装 draw-iso-diagram，让 Coding Agent 创建、检查和持续编辑 2.5D 等距架构图。开源、本地 SVG、可编辑项目，支持 Studio 微调。
@@ -157,6 +160,8 @@
 - [收银机接对了交换机，为什么还不能验收？](https://iso-topology.beauty/zh/articles/switch-migration-wiring-diagram.md): 用一份工程生成接线图和交接图，再拿跳线表核对物理端口。样例中有一根线接错了插口。
 - [用 GitHub Actions 拦下一次写错库的架构图修改](https://iso-topology.beauty/zh/articles/verify-architecture-diagram-changes.md): 用一份可运行的读写分流练习，检查订单写入、报表查询、连接端口和节点位置，复现一次失败的架构图评审。
 - [工程博客](https://iso-topology.beauty/zh/blog.md): 从一条请求、一根网线或一次代码变更出发，拆解架构图能回答的工程问题。
+- [选用 iso-topology 前需要确认什么](https://iso-topology.beauty/zh/concepts/features-and-limits.md): 按任务选择 CLI、Studio、MCP 或 Go，了解导出依赖和交付前的检查项。
+- [拖动节点以后，哪些信息会保存？](https://iso-topology.beauty/zh/concepts/source-and-layout.md): 理解自动布局、手动位置、工程状态和磁盘文件之间的关系。
 - [iso-topology 是什么？与 Coding Agent 一起绘制架构图](https://iso-topology.beauty/zh/concepts/what-is-iso-topology.md): 在同一份架构工程上让 Agent 改线、用 Studio 微调，导出平面图和等距图，在 Git 评审中核对端口变化。
 - [俯视还是等距？用 AWS 故障范围做一次对照](https://iso-topology.beauty/zh/concepts/why-isometric.md): 用相同 AWS 组件、可用区分组和连线对照俯视与等距图，检查节点归属、区内依赖和共享入口，选择适合评审问题的视图。
 - [两张一模一样的架构图，哪张改错了？](https://iso-topology.beauty/zh/evaluation.md): 下载可编辑工程，动手加队列、配置 AWS 死信队列、替换企业 Logo。用本地 CLI 检查错接的箭头、绕路和隐藏的坐标变化。
@@ -194,13 +199,19 @@
 - [Webhook 失败处理 · 签名错误和重试耗尽应该去同一个地方吗？](https://iso-topology.beauty/zh/examples/webhook-failure-handling.md): 收到事件后先验证来源，持久化成功后才能确认接收。签名不合法的请求在入口结束。已经确认接收的事件如果处理失败，走内部重试路径。
 - [架构图库](https://iso-topology.beauty/zh/gallery.md): 按服务商和系统类型查看架构图，下载可在本地继续编辑的项目。
 - [安装与版本选择](https://iso-topology.beauty/zh/getting-started/01-install.md): 安装本地 CLI 和 MCP 服务，配置 Go 二进制路径，理解 main 与标签版本。
+- [用五个节点画出第一张服务图](https://iso-topology.beauty/zh/getting-started/02-first-scene.md): 用一份 D2 文件生成 SVG 和 HTML，再通过一次拼写错误学会读诊断。
+- [给服务加上 VPC 与集群边界](https://iso-topology.beauty/zh/getting-started/03-grouping.md): 先用 D2 嵌套描述归属，再用 YAML 控制分组内部的排列和间距。
+- [用副本和标注解释服务容量](https://iso-topology.beauty/zh/getting-started/04-replicas-annotations.md): 用 YAML 堆叠三个副本，指定连接落在哪一层，并为其中一个添加说明。
+- [在 README 里发布一张可持续更新的架构图](https://iso-topology.beauty/zh/getting-started/05-publishing.md): 保留可编辑的来源，为 GitHub、文档站、幻灯片和打印选择适合的文件。
 - [让 Agent 加一个 Redis，怎么保证其他节点不动？](https://iso-topology.beauty/zh/guides/add-cache-without-reflow.md): 从 Kubernetes 清单里找到图上漏画的 Redis，校验只增加一条调用关系，保住原来的 24 个节点位置和 27 条走线。
 - [连接本地 MCP 服务](https://iso-topology.beauty/zh/guides/agent-clients.md): 选择对应客户端的安装命令，或手动配置 stdio MCP。没有 MCP 支持时，也能让 Agent 直接使用 CLI。
 - [绘制 AWS 架构图](https://iso-topology.beauty/zh/guides/agent-isometric-cloud-architecture.md): 追踪跨可用区的数据库写入，或在一张 ECS 应用图里插入 SQS 并验证原有布局。
+- [让 Agent 画第一版，自己调整后再交回去](https://iso-topology.beauty/zh/guides/ai-architecture-diagram-workflow.md): 从三节点架构开始，加上缓存，保留手工位置，并把同一版图源和 SVG 一起发布。
 - [在架构图上演示一次请求](https://iso-topology.beauty/zh/guides/animate-a-path.md): 让 SQL Agent 在执行前停一秒。用 Studio 调整时间，导出可离线播放的 SVG，再用同一方法对照 AWS 双入口和 Google Cloud 数据分流。
 - [从代码生成架构图：先找依据，再建立可编辑模型](https://iso-topology.beauty/zh/guides/architecture-diagrams-from-code.md): 区分代码分析、架构建模和图像渲染，用文件与符号依据指导 Agent 生成可维护的架构图，跟随代码变化更新图源。
 - [选择格式、安排布局并检查结果](https://iso-topology.beauty/zh/guides/build.md): 用 YAML、布局模式、分组、端口和主题完成常见架构图任务。
 - [C4 容器图、部署图、请求流程图，该画哪一种？](https://iso-topology.beauty/zh/guides/choose-architecture-view.md): 按问题选择系统上下文、容器、部署或请求交互视图，用两份可编辑 Report 服务图源理解逻辑元素与部署实例。
+- [D2、YAML 和 JSON 怎么选](https://iso-topology.beauty/zh/guides/choose-format.md): 从一份关系图开始，根据谁来编辑、是否需要修复和如何控制布局选择格式。
 - [用 Claude Code 读代码，画出架构图](https://iso-topology.beauty/zh/guides/claude-code-architecture-diagram.md): 跟着一个 Python 运单程序找到文件和数据库两处写入，在 Studio 改名、挪动节点，再画一版加入队列的方案。
 - [用命令行画第一张图](https://iso-topology.beauty/zh/guides/cli-quickstart.md): 安装 isotopo，渲染一个完整 D2 场景，修改节点并保存结果。
 - [在双可用区架构图里调整连线](https://iso-topology.beauty/zh/guides/cloud-services.md): 调整 AWS 负载均衡器的出线，再用俯视图核对服务。附 15 个可编辑项目。
@@ -211,12 +222,17 @@
 - [AI 画完的架构图，怎样继续手动编辑和交给 Agent 修改？](https://iso-topology.beauty/zh/guides/edit-ai-generated-diagrams.md): 用真实 Agent 与浏览器操作展示四阶段图源交接：生成、加缓存、界面改名、Agent 加 Worker。附视频、YAML 下载和复现步骤。
 - [把架构图放进自己的应用](https://iso-topology.beauty/zh/guides/embed.md): 按需选择 SVG、Go 渲染器或 Node.js、React、Vue 预览版 SDK，先验证切换视图，再接入保存逻辑。
 - [扩展绘图引擎](https://iso-topology.beauty/zh/guides/extending.md): 为形状、布局和字段编辑器添加能力，验证 CLI、Go 和 Studio 的行为一致。
+- [从第一次绘图到交付的常见问题](https://iso-topology.beauty/zh/guides/faq.md): 根据图源、编辑、导出和 Agent 接入中的具体问题查找解决办法。
 - [多张架构图如何保持一致：共享清单与 CI 生成](https://iso-topology.beauty/zh/guides/keep-diagram-views-consistent.md): 用同一份组件清单生成请求图和管理关系图，检测图源漂移，再通过 GitHub Actions 更新两张 SVG。附可运行示例与编辑边界。
+- [让新增节点跟着原来的布局走](https://iso-topology.beauty/zh/guides/layout.md): 按连接、行列或相对关系摆放组件，了解什么时候需要手动控制坐标。
+- [在本地运行浏览器编辑器](https://iso-topology.beauty/zh/guides/local-browser-build.md): 从仓库构建浏览器编辑器，在本地端口运行并导出工程。
 - [本地画架构图：离线依赖、数据上传与 Agent 的边界](https://iso-topology.beauty/zh/guides/local-rendering-and-data.md): 说明 CLI、Studio 和本地 MCP 分别如何处理图源，以及模型客户端、外部图片、导出和公开分享的数据边界。
 - [在本地画出第一张图](https://iso-topology.beauty/zh/guides/manual-quickstart.md): 安装 iso-topology，在本地 Studio 打开示例、修改名称并导出图片。无需账号或 API Key。
 - [怎么选开源架构图工具](https://iso-topology.beauty/zh/guides/open-source-architecture-diagram-tools.md): 用一次报表查询改道，比较 Axoview、FossFLOW 和 iso-topology 的编辑方式。下载前后两个项目，在 Git 里查看改动。
 - [让 Agent 接续人工调整过的工程](https://iso-topology.beauty/zh/guides/preserve-diagram-layout.md): 在 Studio 里移动一个节点，换一个会话修改图源，再验证位置、名称和连接。
 - [打开、修改和恢复架构图工程](https://iso-topology.beauty/zh/guides/projects.md): 找出该保存的文件，试改一份副本，从 Git 恢复旧布局，再把工程交给同事。
+- [如何判断一张架构图可以交付](https://iso-topology.beauty/zh/guides/quality.md): 先排除引用错误，再检查路径、文字与实际导出文件。
+- [怎样让一张架构图在下一次修改后仍然清楚](https://iso-topology.beauty/zh/guides/scene-design.md): 从读者的任务出发，选择投影、比例、信息面板和节点家族，用一次真实改动检验布局。
 - [把图库里的模板改成自己的架构图](https://iso-topology.beauty/zh/guides/start-from-gallery.md): 选择一份完整图源，下载到本地或复制修改要求交给 Agent，在 Studio 里检查保存的工程。
 - [在 Studio 里编辑架构图](https://iso-topology.beauty/zh/guides/studio.md): 在浏览器里打开本地项目，改名、拖动节点，再确认改动已经写回文件。
 - [让读者先看到需要检查的路径](https://iso-topology.beauty/zh/guides/styling.md): 用一个报表查询示例练习选色、节点材质和品牌图标，检查缩小时的可读性。

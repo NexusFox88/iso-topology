@@ -203,7 +203,9 @@ https://iso-topology.beauty/assets/articles/queue-edit/before.isotopo.json
 | 组件 | Client、API、Redis、Postgres、Worker | 原五个组件，加 Queue |
 | 任务路径 | API → Worker | API → Queue → Worker |
 | 连线数 | 5 | 6 |
-| 原组件 ID、位置和样式 | 已在图源中指定 | 保留 |
+| 原组件 ID 和位置 | 已在图源中指定 | 保留 |
+| 配色、形状与字体 | 深色画布、薄荷色 API 和蓝色存储 | 保留 |
+| 图源与布局状态 | 一同保存 | 在新工程中一同保留 |
 
 起始布局为队列留有空白。自己的图如果已经很拥挤，可以先调整这一段的空间，再连接新组件。箭头表达任务流向；实际系统的消费、确认和重试方式仍由应用设计决定。
 
@@ -250,5 +252,35 @@ isotopo serve out/renamed/project.isotopo.json
 要试 AWS 组件，可以继续[绘制 AWS 应用并加入 SQS](/zh/guides/agent-isometric-cloud-architecture)。要比较不同工具的交接方式，可以阅读[按工作流选择架构图工具](/zh/guides/open-source-architecture-diagram-tools)。
 
 在[机房维护案例](/zh/solutions/data-center-network)里，两次改动也有相同的连线数。让 Agent 拆一条上联，再用同一份工程导出平面图和等距图，核对哪台机柜还有备用路径。
+
+## 在交接之前固定对照版本
+
+[检查初始 SVG](/assets/articles/queue-edit/before.svg)，打开工程的工作副本。确认保存的是当前版本，避免把上一次的预览当成新的交付文件。
+
+```bash
+isotopo serve before.isotopo.json
+```
+
+如果希望在两个客户端复现同一轮变更，可以直接给它们相同的操作要求。分别使用独立副本，比较最终的连接和保存位置。
+
+```text
+Read before.isotopo.json from disk.
+
+Add a Queue between API and Worker for asynchronous job dispatch.
+Remove only the direct API-to-Worker connector.
+Add API-to-Queue and Queue-to-Worker connectors.
+
+Keep the IDs client, api, cache, db and worker unchanged.
+Preserve their authored positions, styles, labels and unrelated fields.
+Place the queue in the open space before the worker.
+Use orthogonal routing along the isometric axes and the existing edge color.
+Do not add retries, a dead-letter queue or other architecture I did not request.
+
+Carry the current layout_state into the next design call.
+Save to a new project file; preserve the original.
+Inspect the graph diff, render report and SVG.
+Reopen the exported project and check that it reproduces the revised SVG.
+Report any residual warnings instead of claiming the result is warning-free.
+```
 
 <div role="navigation" className="iso-next-post" aria-label="继续阅读"><a href="/zh/articles/switch-migration-wiring-diagram"><small>接着读</small>收银机接对了交换机，为什么还不能验收？ →</a></div>

@@ -1781,6 +1781,8 @@ For a new project the agent uses `isotopo design`; for manual refinement it uses
 3. Ask for a diagram, open the returned SVG, and confirm the editable project exists.
 4. Ask for one change; confirm the image and project update. [Continue in Studio](/quickstart#4-fine-tune-only-when-you-want-to).
 
+[Download the handoff project and replay script](https://nexusfox88.github.io/iso-topology/files/4b08bcb9ce1fe942b436171a9b2e161ed6559a432ba312a25a04067c0c186c33/handoff-v1.zip). Open the generated project in your client and confirm that a second edit preserves the first change.
+
 ## Client configuration references
 
 These are version-specific client formats, checked against their official documentation: [Cursor](https://cursor.com/docs/context/mcp), [Gemini CLI](https://geminicli.com/docs/tools/mcp-server/), [Copilot / VS Code](https://code.visualstudio.com/docs/agents/reference/mcp-configuration), [OpenCode](https://opencode.ai/docs/mcp-servers/), [Kiro](https://kiro.dev/docs/mcp/configuration/), [Antigravity](https://antigravity.google/docs/mcp/), [Claude Desktop](https://modelcontextprotocol.io/docs/2026-07-28/develop/connect-local-servers), [Roo Code](https://docs.roocode.com/features/mcp/using-mcp-in-roo), [Cline](https://docs.cline.bot/mcp/mcp-overview), [Windsurf / Devin Local](https://docs.windsurf.com/windsurf/cascade/mcp).
@@ -2127,6 +2129,25 @@ This case still has **nine crossings**, versus eight in that baseline, and short
 
 The [earlier recorded session](/agent/skill-session) remains available with its original artifacts and limitations. The engine, CLI, MCP server, Studio and Skill are Apache-2.0. Rendering and project storage are local; coding-agent data handling follows that agent's provider policy.
 
+## Compare the saved projects
+
+Compare the downloaded cache and Claude revisions in a directory containing both files. Check the renamed component and the manually positioned node separately.
+
+```bash
+isotopo review cache-project.isotopo.json claude-project.isotopo.json
+```
+
+## Rehearse the handoff
+
+Give the second agent a copy of the saved cache project and a change that affects one label. Keep the first file for comparison.
+
+```text
+Use draw-iso-diagram and reload cache-project.isotopo.json from disk.
+Change only the evaluation label to Quality checks.
+Preserve all IDs, connections, comments, layout and the Trace store position.
+Save claude-project.isotopo.json, export the SVG and list differences.
+```
+
 ---
 
 ## Codex to Studio: an observed editing session
@@ -2185,6 +2206,15 @@ The next Codex request reread the file saved by Studio and renamed `evaluation` 
 [Handoff request](https://nexusfox88.github.io/iso-topology/files/e54d4ca5804701c9127c51059e4c73c98bfdedeb1897af886cbfe298cba368a9/handoff-request.txt) · [Final project](/assets/agent-session-2026-12-11/handoff-project.isotopo.json) · [Verification and artifact hashes](/assets/agent-session-2026-12-11/verification.json)
 
 The session confirms installation, real model tool use and saved-project handoff for this client and task. It does not establish activation in every supported client, free camera rotation, automatic architectural correctness or a perfect layout for every insertion. The Skill and renderer are Apache-2.0; rendering and Studio run locally. The coding agent has its own provider and data policy.
+
+## Compare the saved projects
+
+Download the three saved projects into one directory. The first comparison isolates the Studio change. The second shows what the next agent did with that change.
+
+```bash
+isotopo review before-studio.isotopo.json studio-saved.isotopo.json
+isotopo review studio-saved.isotopo.json handoff-project.isotopo.json
+```
 
 ---
 
@@ -2429,6 +2459,14 @@ Not necessarily. D2 recalculates layout as the graph changes. Use YAML when you 
 - [Get this article’s scene sources and build script](https://github.com/NexusFox88/iso-topology/tree/main/tools/gen-doc-images/editorial/first-app) to reproduce the styled figures.
 
 *The examples were rendered and visually checked locally. Illustration headings were added around the generated SVGs. Article prepared with AI assistance.*
+
+## Check a second revision
+
+After changing the worker path in `app.d2`, export a second image to a separate folder. Check that the new arrow ends at the intended writer.
+
+```bash
+isotopo render --theme clean-light --readable app.d2 ./revised
+```
 
 <div role="navigation" className="iso-next-post" aria-label="More from the blog"><a href="/articles/editable-data-architecture"><small>Read next</small>A data stack that leaves room for the next edit →</a></div>
 
@@ -3164,6 +3202,15 @@ Try a structural revision next: [add a queue to an existing architecture diagram
 
 For an AWS application with official service icons, [start from the editable AWS example and add SQS](/guides/agent-isometric-cloud-architecture). The walkthrough includes both saved projects and the source diff.
 
+## Check a second revision
+
+To start from the downloaded YAML instead of the saved project, use a fresh directory. Save the project before the next edit to retain the chosen positions.
+
+```bash
+isotopo design 01-service.yaml out
+isotopo studio out/project.isotopo.json
+```
+
 <div role="navigation" className="iso-next-post" aria-label="More from the blog"><a href="/articles/architecture-diagram-from-text"><small>Read next</small>An AI app in nine lines of D2 →</a></div>
 
 ---
@@ -3407,6 +3454,19 @@ In the [rack maintenance example](/solutions/data-center-network), operations ne
 
 If a presentation needs different connections altogether, such as reporting lines instead of cables, [define separate relationships over a shared inventory](/guides/keep-diagram-views-consistent).
 
+## Render the proposed revision independently
+
+With a compatible CLI, compare the two downloaded projects first. Then generate both views from the same proposed file.
+
+```bash
+isotopo review store-current.isotopo.json store-pilot.isotopo.json
+```
+
+```bash
+isotopo render --projection top store-pilot.isotopo.json wiring
+isotopo render --projection iso store-pilot.isotopo.json briefing
+```
+
 <div role="navigation" className="iso-next-post" aria-label="More from the blog"><a href="/articles/kubernetes-diagram-vscode"><small>Read next</small>Which Pods sit behind this Service? →</a></div>
 
 ---
@@ -3565,7 +3625,7 @@ Field notes on drawing systems, reviewing changes and testing what a diagram act
 <a href="/articles/clickhouse-two-views"><span>One ClickHouse project for on-call and design review</span><span aria-hidden="true">→</span></a>
 </div>
 </section>
-<div role="navigation" className="iso-index-end" aria-label="Keep exploring"><a href="/gallery">Explore the gallery →</a><a href="/integrations">Choose an integration →</a></div>
+<div role="navigation" className="iso-index-end" aria-label="Keep exploring"><a href="/gallery">Explore the gallery →</a><a href="/integrations">Choose an integration →</a><a href="/zh/blog" hrefLang="zh" lang="zh">简体中文</a></div>
 </div>
 
 <link rel="alternate" hrefLang="en" href="https://iso-topology.beauty/blog" />
@@ -4525,6 +4585,15 @@ observations about the drawing, not a certification of the architecture.
 The project-authored source is Apache-2.0 licensed. Third-party names and logos
 retain their applicable rights; their inclusion does not imply endorsement.
 
+## Try the project locally
+
+Save the linked DuckDB source as `input.yaml`. For a fresh layout and an editable project, run these commands in the download directory.
+
+```sh
+isotopo design input.yaml draft
+isotopo studio draft/project.isotopo.json
+```
+
 ---
 
 ## DuckDB: files to an analysis result
@@ -5332,6 +5401,15 @@ The project-authored diagram source is available under [Apache-2.0](https://gith
 
 For a closer view of this workflow, open the [LangChain agent loop with checkpoints](/examples/langchain-agent-loop) and its editable template.
 
+## Try the project locally
+
+For an editable project, save the original scene as `input.yaml` in a clean directory. Open the project and check the tool path before adding a new agent.
+
+```sh
+isotopo design input.yaml draft
+isotopo studio draft/project.isotopo.json
+```
+
 ---
 
 ## LangChain agent with checkpoints
@@ -5627,6 +5705,15 @@ Authored routes may retain their previous geometry. Inspect connectors and label
 ```
 
 For your edited copy, substitute its path. Compare the top-down and isometric views, inspect remaining diagnostics, and verify the intended relationship directions. See [quality checks](../guides/quality.md) and [publishing](../getting-started/05-publishing.md).
+
+## Try the project locally
+
+Save the platform scene as `input.yaml`. For a new layout, open a project copy and check one cross-layer arrow after moving a group.
+
+```sh
+isotopo design input.yaml draft
+isotopo studio draft/project.isotopo.json
+```
 
 ---
 
@@ -7309,7 +7396,7 @@ Browse editable architecture diagrams. Download a project or ask a coding agent 
 
 <div className="iso-collection-footer">
 
-<a href="/guides/animate-a-path">Animate a path ↗</a><a href="/solutions">Compare views ↗</a><a href="/quickstart">Quickstart</a><a href="/agent/SAMPLES">More source files</a><a href="/guides/scene-design">Design a scene</a><a href="/guides/switch-shutdown">Print a rack plan</a><a href="/guides/add-cache-without-reflow">Add a cache</a>
+<a href="/guides/animate-a-path">Animate a path ↗</a><a href="/solutions">Compare views ↗</a><a href="/quickstart">Quickstart</a><a href="/agent/SAMPLES">More source files</a><a href="/guides/scene-design">Design a scene</a><a href="/guides/switch-shutdown">Print a rack plan</a><a href="/guides/add-cache-without-reflow">Add a cache</a><a href="/zh/gallery" hrefLang="zh" lang="zh">简体中文</a>
 
 </div>
 
@@ -7545,7 +7632,10 @@ ls /tmp/test-out
 ## Uninstall
 
 ```bash
-rm "$(go env GOBIN)/isotopo"   # or: rm $HOME/go/bin/isotopo
+bin="$(go env GOBIN)"
+if [ -z "$bin" ]; then bin="$(go env GOPATH)/bin"; fi
+ls -l "$bin/isotopo"
+rm -i "$bin/isotopo"
 ```
 
 The Go module cache for d2 / dependencies lives under
@@ -8565,6 +8655,72 @@ Use a reviewer who understands the changed subsystem to check that relationship.
 [Choose a diagram tool](./open-source-architecture-diagram-tools.md) · [Agent handoff](../agent/workflow.md) · [Local rendering and data boundaries](./local-rendering-and-data.md)
 
 Need to distinguish applications from deployment instances? [Choose an architecture view](./choose-architecture-view.md) before asking an agent to draw.
+
+---
+
+## Build and refine a diagram from YAML
+Source: https://iso-topology.beauty/guides/build
+
+Start with three nodes, arrange them, inspect a route and publish a readable drawing.
+
+Use D2 for a short graph, YAML for hands-on editing and source repair, or JSON for generated data. For a new design run `isotopo design input.yaml out`. Keep `project.isotopo.json` with the SVG so you can continue from the accepted layout.
+
+![Default design without explicit coordinates](/assets/default-design.svg)
+
+[Source](/assets/default-design.yaml) · [Reusable node families](/assets/node-design-system.svg) · [Structured content](/assets/structured-nodes.svg)
+
+## Start with a complete file
+
+Save the [three-node example](/assets/first-diagram.yaml) as `input.yaml`.
+
+```bash
+isotopo render input.yaml ./out
+isotopo serve input.yaml
+```
+
+Edit a label, wait for the save and reopen the file. For a larger example start with a [gallery project](/gallery).
+
+## Pick a layout
+
+| Intent | Declaration |
+|---|---|
+| Follow the graph | `layout: {mode: auto}` |
+| Arrange a row | `layout: {mode: row, gap: 2}` |
+| Build a grid | `layout: {mode: grid, cols: 3}` |
+| Place a central hub first | `layout: {mode: ring}` |
+| Pin a relationship | `place: {rightOf: api, gap: 2}` |
+
+Give a group its own parts and let it grow around them. Gaps are measured in grid units.
+
+## Connect and style the parts
+
+Connect stable IDs. Use `orthogonal` along the isometric axes and try `orthogonal2` for obstacle avoidance. Manual ports and waypoints constrain automatic repair. At the same height, automatic endpoints allow clear straight or single-turn paths. Inspect the [microservices example](/examples/microservices).
+
+Use theme defaults and named presets for peers. Keep labels short and give each silhouette a consistent meaning.
+
+## Check before publishing
+
+Save a copy before using `--write`.
+
+```bash
+isotopo validate input.yaml
+isotopo evaluate input.yaml
+isotopo repair input.yaml --compose --write
+isotopo render --report input.yaml ./out
+isotopo snapshot input.yaml ./out
+```
+
+## Make the text readable
+
+Choose overview, explanation or deployment to set the reading width. Project files retain the purpose and width after edits. Use `content.layout: panel` for a readable body or `faces` for side-face content. Explicit sizes take precedence. Place detailed notes next to a cylinder to keep its silhouette.
+
+![Measured service panels](/assets/content-services.svg)
+
+[Full SVG](/assets/content-services.svg) · [YAML](/assets/content-services.yaml)
+
+At 576 pixels or less, use the image as an overview and open the full SVG for details. Try a longer label and one new node before accepting the result.
+
+[Formats](/guides/choose-format) · [Layout](/guides/layout) · [Theme](/reference/dsl-theme) · [Export](/getting-started/05-publishing)
 
 ---
 
@@ -9939,6 +10095,41 @@ Dragging a node in Studio can replace relevant layout declarations with explicit
 
 ---
 
+## Run the optional browser editor locally
+Source: https://iso-topology.beauty/guides/local-browser-build
+
+Build and serve the browser editor from your checkout without depending on a hosted deployment.
+
+For normal use, follow the [native Studio quickstart](/quickstart). This optional developer workflow builds the smaller browser editor locally. It needs Git, Go 1.25+, Python 3 and a POSIX shell; use macOS, Linux or WSL. Dependency downloads require network access during setup.
+
+```bash
+git clone https://github.com/NexusFox88/iso-topology.git
+cd iso-topology
+bash scripts/build-playground.sh
+python3 -m http.server 8080 --bind 127.0.0.1 --directory dist/playground
+```
+
+Open `http://localhost:8080`. The app and drawing engine are served from your checkout. Keep the terminal running and stop with Ctrl+C when finished. This build supports YAML scenes up to 40 nodes / 2 MiB and project import/export. It does not save back to your files automatically: download a project to retain source and layout. Use native Studio for the full canvas-editing workflow.
+
+## Node appearance in the local browser build
+
+Select a component and expand **Node appearance**. Describe the shape and use
+**Copy request for Agent**. The request includes the selected node and current
+architecture; paste it into your Agent and ask it to return the design JSON file.
+Choose **Open design from Agent**, review its name and description, then choose
+**Generate and apply**. Opening the design alone does not modify the diagram.
+The playground constructs the actual geometry in a local worker; it does not
+send the description to an AI provider or select a fixed model for you.
+
+First use downloads a pinned, integrity-checked modeling runtime. Generation can
+be cancelled. Changing source or selecting another component cancels a pending
+generation; an old result cannot overwrite the new revision. Invalid designs or
+failed renders retain the accepted diagram. **Use basic shape** removes the
+selected appearance; Undo restores it. Save a project to keep the generated
+geometry, editable design and layout together. Reopening it needs no generation.
+
+---
+
 ## Local architecture diagrams: offline use and data boundaries
 Source: https://iso-topology.beauty/guides/local-rendering-and-data
 
@@ -10158,6 +10349,8 @@ Show me the source diff and tell me if anything else moved.
 
 In the downloadable result, one YAML line changes the two ports and adds the bend. The [replay check](https://github.com/NexusFox88/iso-topology/blob/main/tools/check_editable_comparison_projects.py) compares all four positions, the paths of both unchanged arrows and each SVG before and after reopening. This example uses explicit coordinates. For automatic layouts, [keep the layout state with the source](./preserve-diagram-layout.md).
 
+[Try the routing exercise](https://nexusfox88.github.io/iso-topology/files/7dafd1f23e5abe40886fa43c7da582a6fc2a897be3ae276feb21caf2b0795e0a/read-routing-v2.zip). Move the order write to Replica by mistake and run the checker. Counting nodes and edges alone would miss this change.
+
 ## Add a failure branch to an image pipeline
 
 An image lands in S3. SQS Jobs feeds Lambda, which writes the result to a second bucket. Where should the arrow to a dead-letter queue start?
@@ -10367,6 +10560,24 @@ No. Studio runs locally and saves accepted edits to its bound file. Keep that fi
 [Create and revise with an agent](./ai-architecture-diagram-workflow.md) · [Watch the earlier source-only handoff](./edit-ai-generated-diagrams.mdx) · [Publish a README diagram](../getting-started/05-publishing.md)
 
 Next, [add a queue between API and Worker](/articles/edit-architecture-diagrams-with-ai). Download both projects and compare the source changes.
+
+## Try the project locally
+
+For a smaller exercise, save the [original orders project](/assets/read-routing/primary.isotopo.json) as `primary.isotopo.json`. Move Reports, rename it Insights and save a separate copy as `proposed.isotopo.json`. Compare the two files.
+
+```bash
+isotopo review primary.isotopo.json proposed.isotopo.json
+```
+
+## Test a change without moving the manually placed node
+
+Start from the saved orders exercise with Reports renamed to Insights. Give the next editor the following task.
+
+```text
+Read the latest primary.isotopo.json from disk. Make a copy named proposed.isotopo.json.
+Keep IDs, labels and layout. Redirect only the Insights query to Replica.
+Compare the files. List moved nodes and changed connections.
+```
 
 ---
 
@@ -11859,6 +12070,8 @@ Choose one accent color and one visual focus. Apply shared styles through the th
 
 ## Change the whole palette
 
+In the [read replica project](/assets/read-routing/replica.isotopo.json), follow the green reporting read independently from the purple write and replication paths. Check that labels still distinguish the two roles without color.
+
 The [complete starter](../assets/first-diagram.yaml) uses this theme:
 
 ```yaml
@@ -11892,6 +12105,14 @@ Keep labels short. For longer descriptions, use screen-oriented text or annotati
 Theme defaults, per-shape defaults, semantic roles, presets, and local styles participate in resolution. Consult the [theme reference](../reference/dsl-theme.md) for the full cascade. An unset value can inherit; it does not always mean a feature is disabled.
 
 [Scene design](./scene-design.md) explains composition, hierarchy, and restrained effects.
+
+## Try the project locally
+
+Save the starter as `first-diagram.yaml` and check the result at the intended reading width.
+
+```bash
+isotopo render first-diagram.yaml preview
+```
 
 ---
 
@@ -12000,6 +12221,10 @@ Find your symptom below, apply the fix, and rerun the relevant command. For expe
 | Unexpected saves or frozen layout | [Studio and source](../concepts/source-and-layout.md) |
 | PNG fails while SVG works | [Export and publish](../getting-started/05-publishing.md) |
 | Agent cannot find its tools | [AI quickstart](../getting-started/00-onboarding.md) |
+| Source repair refuses a file | Check the input format. Write-back repair requires YAML. |
+| Saved file changes before you click Save | The local Studio automatically saves valid edits. Start with a copy. |
+| The exported image cannot be dragged | Reopen the original project in Studio. |
+| An older executable is selected | Run `isotopo version` and inspect the command path before reinstalling. |
 
 
 ## Install / build
@@ -12364,7 +12589,7 @@ Check the routes and labels. Show me the SVG and link to the editable project.
       <p className="iso-proof">Your agent saves the image and editable project in your local folder.</p>
     </div>
   </section>
-  <div className="iso-home-footer" role="contentinfo"><p>iso-topology <span>Open source · Apache-2.0</span></p><nav aria-label="Product resources"><a href="/integrations">Integrations</a><a href="/gallery">Gallery</a><a href="/reference">Reference</a><a href="/blog">Engineering blog</a><a href="/agent/skill">Diagramming skill</a><a href="/concepts/what-is-iso-topology">What is iso-topology?</a><a href="/guides/agent-isometric-cloud-architecture">Draw an AWS architecture</a><a href="/getting-started/01-install">Install Studio & CLI</a><a href="/guides/open-source-architecture-diagram-tools">Compare tools</a><a href="/guides/architecture-diagrams-from-code">From code to diagrams</a><a href="/guides/local-rendering-and-data">Local rendering & data</a><a href="https://github.com/NexusFox88/iso-topology">GitHub ↗</a></nav><p className="iso-limits"><a href="/concepts/features-and-limits">Features & limits →</a></p></div>
+  <div className="iso-home-footer" role="contentinfo"><p>iso-topology <span>Open source · Apache-2.0</span></p><nav aria-label="Product resources"><a href="/integrations">Integrations</a><a href="/gallery">Gallery</a><a href="/reference">Reference</a><a href="/blog">Engineering blog</a><a href="/agent/skill">Diagramming skill</a><a href="/concepts/what-is-iso-topology">What is iso-topology?</a><a href="/guides/agent-isometric-cloud-architecture">Draw an AWS architecture</a><a href="/getting-started/01-install">Install Studio & CLI</a><a href="/guides/open-source-architecture-diagram-tools">Compare tools</a><a href="/guides/architecture-diagrams-from-code">From code to diagrams</a><a href="/guides/local-rendering-and-data">Local rendering & data</a><a href="https://github.com/NexusFox88/iso-topology">GitHub ↗</a><a href="/zh" hrefLang="zh" lang="zh">简体中文</a></nav><p className="iso-limits"><a href="/concepts/features-and-limits">Features & limits →</a></p></div>
 </div>
 
 <link rel="alternate" hrefLang="en" href="https://iso-topology.beauty/" />
@@ -12424,7 +12649,7 @@ Install one drawing skill for your coding agent. Review the saved project in VS 
 <a className="iso-text-link" href="/reference"><span><strong>Technical reference</strong><small>Look up options, project files and tool parameters.</small></span><span aria-hidden="true">→</span></a>
 </div>
 </section>
-<div role="navigation" className="iso-index-end" aria-label="Keep exploring"><a href="/agent/skill-handoff">Continue in another agent →</a><a href="/gallery">Browse projects →</a></div>
+<div role="navigation" className="iso-index-end" aria-label="Keep exploring"><a href="/agent/skill-handoff">Continue in another agent →</a><a href="/gallery">Browse projects →</a><a href="/zh/integrations" hrefLang="zh" lang="zh">简体中文</a></div>
 </div>
 
 <link rel="alternate" hrefLang="en" href="https://iso-topology.beauty/integrations" />
@@ -17331,6 +17556,8 @@ Trace a request, a payment or a physical link. Each walkthrough includes a plan,
 </a>
 
 <a className="iso-study-footer" href="/gallery">Browse all editable projects ↗</a>
+
+<div className="iso-index-end"><a href="/zh/solutions" hrefLang="zh" lang="zh">简体中文</a></div>
 </div>
 
 ---
@@ -18396,6 +18623,8 @@ args = {
 
 ## 工具与返回值
 
+在[含自定义图标的工程](/assets/articles/queue-edit/logo.isotopo.json)中插入队列后，打开[修改后的版本](/assets/articles/queue-edit/logo-queued.isotopo.json)，检查图标、坐标和新连接。
+
 [查看 13 个工具的参数类型、必填项和枚举](/zh/reference/mcp-tools)。
 
 | 工具|输入|结果 |
@@ -19040,6 +19269,78 @@ for attempt in range(3):
 
 ---
 
+## 可下载的节点和拓扑图源
+Source: https://iso-topology.beauty/zh/agent/SAMPLES
+
+找到适合的节点或完整场景，打开原始输入并与对应的渲染结果对照。
+
+[下载 Leaf-Spine 网络工程](/assets/solutions/fabric.isotopo.json)。分别用 `isotopo render --projection top` 和 `--projection iso` 打开同一拓扑，对照[两种视图](/zh/solutions/data-center-network)。[仓库中的操作示例](https://github.com/NexusFox88/iso-topology/tree/main/samples)包含完整命令和 Git 对比。
+
+## 使用源文件
+
+点击名称打开对应输入。相同目录下的 `expected.svg` 是用于回归比对的渲染结果。先找最接近目标的结构，再看[操作示例](/zh/agent/RECIPES)了解各个字段。
+
+## 单个节点
+
+| 图源 | 可以观察的内容 |
+|---|---|
+| [`array2d`](https://github.com/NexusFox88/iso-topology/blob/main/samples/node/array2d/input.yaml) | 二维阵列 |
+| [`array3d`](https://github.com/NexusFox88/iso-topology/blob/main/samples/node/array3d/input.yaml) | 三维阵列 |
+| [`circle`](https://github.com/NexusFox88/iso-topology/blob/main/samples/node/circle/input.yaml) | 球体阴影与顶面标签 |
+| [`cloud`](https://github.com/NexusFox88/iso-topology/blob/main/samples/node/cloud/input.yaml) | 外部云服务轮廓 |
+| [`cloud-styled`](https://github.com/NexusFox88/iso-topology/blob/main/samples/node/cloud-styled/input.yaml) | 自定义云形状样式 |
+| [`composite`](https://github.com/NexusFox88/iso-topology/blob/main/samples/node/composite/input.yaml) | 多部件组合 |
+| [`custom-path`](https://github.com/NexusFox88/iso-topology/blob/main/samples/node/custom-path/input.yaml) | 自定义路径 |
+| [`cylinder`](https://github.com/NexusFox88/iso-topology/blob/main/samples/node/cylinder/input.yaml) | 圆柱与存储轮廓 |
+| [`effect-pipeline`](https://github.com/NexusFox88/iso-topology/blob/main/samples/node/effect-pipeline/input.yaml) | 多种效果叠加 |
+| [`faces-demo`](https://github.com/NexusFox88/iso-topology/blob/main/samples/node/faces-demo/input.yaml) | 表面填充和细节 |
+| [`group`](https://github.com/NexusFox88/iso-topology/blob/main/samples/node/group/input.yaml) | 带子项的分组 |
+| [`hexprism`](https://github.com/NexusFox88/iso-topology/blob/main/samples/node/hexprism/input.yaml) | 六棱柱 |
+| [`iso-text`](https://github.com/NexusFox88/iso-topology/blob/main/samples/node/iso-text/input.yaml) | 等距文字 |
+| [`person`](https://github.com/NexusFox88/iso-topology/blob/main/samples/node/person/input.yaml) | 人物轮廓 |
+| [`person-effects`](https://github.com/NexusFox88/iso-topology/blob/main/samples/node/person-effects/input.yaml) | 人物效果 |
+| [`prism-walls`](https://github.com/NexusFox88/iso-topology/blob/main/samples/node/prism-walls/input.yaml) | 棱柱的可见侧面 |
+| [`rack`](https://github.com/NexusFox88/iso-topology/blob/main/samples/node/rack/input.yaml) | 机架与插槽 |
+| [`rectangle`](https://github.com/NexusFox88/iso-topology/blob/main/samples/node/rectangle/input.yaml) | 矩形基础部件 |
+| [`wedge`](https://github.com/NexusFox88/iso-topology/blob/main/samples/node/wedge/input.yaml) | 楔形几何 |
+
+## 完整拓扑
+
+| 图源 | 可以观察的内容 |
+|---|---|
+| [`ai-platform`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/ai-platform/input.yaml) | AI平台与中心组件 |
+| [`auto-flow`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/auto-flow/input.yaml) | 根据连线自动排版 |
+| [`bodyocc-hidden-node`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/bodyocc-hidden-node/input.yaml) | 节点被完全遮挡时的诊断 |
+| [`bodyocc-partial-shadow`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/bodyocc-partial-shadow/input.yaml) | 局部遮挡与阴影 |
+| [`cjk-screen-label`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/cjk-screen-label/input.yaml) | 中文屏幕标签 |
+| [`clickhouse-hub`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/clickhouse-hub/input.yaml) | ClickHouse上下游 |
+| [`data-fabric`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/data-fabric/input.yaml) | 数据编排与分区 |
+| [`depthsort-author-order`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/depthsort-author-order/input.yaml) | 按声明顺序绘制 |
+| [`depthsort-cross-group`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/depthsort-cross-group/input.yaml) | 跨组深度排序 |
+| [`devtool-pipeline`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/devtool-pipeline/input.yaml) | 开发工具流水线 |
+| [`duckdb-handdrawn`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/duckdb-handdrawn/input.yaml) | DuckDB手绘风格 |
+| [`eval-route-mixed`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/eval-route-mixed/input.yaml) | 混合路径评估 |
+| [`group-content`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/group-content/input.yaml) | 分组内部的正文内容 |
+| [`lakehouse-agent`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/lakehouse-agent/input.yaml) | 湖仓与Agent服务 |
+| [`langchain-app`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/langchain-app/input.yaml) | LangChain应用链路 |
+| [`microservice`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/microservice/input.d2) | 微服务的请求路径 |
+| [`node-design-system`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/node-design-system/input.yaml) | 六种节点家族 |
+| [`plan-view-2d`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/plan-view-2d/input.yaml) | 俯视投影 |
+| [`platform-board`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/platform-board/input.yaml) | 平台组件面板 |
+| [`rag-pipeline`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/rag-pipeline/input.yaml) | RAG检索链路 |
+| [`repair-route-crossing`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/repair-route-crossing/input.yaml) | 连线交叉修复 |
+| [`repair-route-tunnel`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/repair-route-tunnel/input.yaml) | 穿过节点的路径修复 |
+| [`structured-nodes`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/structured-nodes/input.yaml) | 结构化标题与字段 |
+| [`technical-system`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/technical-system/input.yaml) | 技术架构系统 |
+| [`theme-clean-light`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/theme-clean-light/input.yaml) | 浅色主题 |
+| [`theme-clickhouse-dark`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/theme-clickhouse-dark/input.yaml) | ClickHouse深色主题 |
+| [`theme-handdrawn-paper`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/theme-handdrawn-paper/input.yaml) | 纸张与手绘效果 |
+| [`theme-navy-glass`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/theme-navy-glass/input.yaml) | 深蓝玻璃效果 |
+| [`training-compute`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/training-compute/input.yaml) | 训练计算资源 |
+| [`vpc-boundary`](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/vpc-boundary/input.yaml) | VPC边界 |
+
+---
+
 ## 哪些编程助手能用绘图 Skill？
 Source: https://iso-topology.beauty/zh/agent/compatibility
 
@@ -19246,6 +19547,34 @@ isotopo review cache-project.isotopo.json claude-project.isotopo.json
 
 [用别的客户端打开工程](/zh/agent/compatibility) · [导出两种视图](/zh/guides/deliver)
 
+## 在自己的工作区复现
+
+在测试目录安装 Skill，确认安装目标后再继续。这里的命令取当前公开版本，历史会话的版本和结果请以各自记录为准。
+
+```bash
+npx --yes skills@latest add NexusFox88/iso-topology-skills --skill draw-iso-diagram
+```
+
+把路径替换成下载的工程副本。先等 Studio 保存，再让 Agent 从磁盘读取它。
+
+```bash
+npx --yes --package=@nexusfox88/iso-topology@latest isotopo studio path/to/project.isotopo.json
+```
+
+## 一次更难的交接
+
+嵌套案例有 17 个 ID，其中包含 3 个分组，共 27 条关系。在同一份去除额外定位限制的图源上比较，路径修复消除了 5 处节点遮挡。按 1600 像素宽度测量，最小文字从 7.64 像素增至 11.74 像素，仍低于 12 像素的参考值。交叉从 8 处变成 9 处，仍有短箭头警告。早期 4.56 像素的结果来自另一份图源，不能直接用于这组比较。
+
+### 下载工程与核对材料
+
+[缓存输入 JSON](/assets/agent-handoff-0.23.8/cache-input.isotopo.json) · [缓存报告 JSON](/assets/agent-handoff-0.23.8/cache-report.json) · [交接报告 JSON](/assets/agent-handoff-0.23.8/handoff-report.json)
+
+[嵌套原始报告 JSON](/assets/agent-handoff-0.23.8/nested-before-report.json) · [嵌套工程 JSON](/assets/agent-handoff-0.23.8/nested-project.isotopo.json) · [嵌套报告 JSON](/assets/agent-handoff-0.23.8/nested-report.json)
+
+[嵌套图源 YAML](/assets/agent-handoff-0.23.8/nested-source.yaml) · [嵌套 SVG](/assets/agent-handoff-0.23.8/nested.svg) · [编辑器 PNG](/assets/agent-handoff-0.23.8/studio.png)
+
+[Claude 请求 TXT](https://nexusfox88.github.io/iso-topology/files/dd5cf97218ab166885094216a8067508932c1f90c343f295d9251de80d48a500/claude-request.txt)
+
 <link rel="alternate" hrefLang="en" href="https://iso-topology.beauty/agent/skill-handoff" />
 <link rel="alternate" hrefLang="zh" href="https://iso-topology.beauty/zh/agent/skill-handoff" />
 
@@ -19257,6 +19586,22 @@ Source: https://iso-topology.beauty/zh/agent/skill-session
 在同一份问答工程中增加缓存、人工改名，再由 Codex 接着修改。
 
 2026 年 12 月 11 日的这次实验使用真实 Codex CLI 会话，先从架构描述出图，再给问答系统加缓存。原始记录保留了当时的渲染结果。
+
+## 先看基线，再看增加的三条关系
+
+项目里安装了包含七个文件的 Skill。Codex 读取入口和参考资料，通过终端调用渲染器。首次出图用的是机器上已有的 0.23.0。为便于复核，基线重放和后续修改都用 npm 公开发布的 0.23.6，客户端没有检出渲染器仓库。
+
+把[基线图](/assets/agent-session-2026-12-11/current-topology.svg)放大。从文档存储沿摄取、分块、嵌入走到向量索引，再从网页客户端经过网关到检索、回答模型和工具。最后沿各组件汇入遥测的路径，找到评估结果怎样回到摄取环节。
+
+第二次请求保留了 12 个组件 ID 和 21 条关系。新增的一个缓存带来三条关系，分别是网关查缓存、命中后返回网关，以及回答模型写入缓存。原有节点也发生了移动。
+
+## 检查一次不完美的重排
+
+第一次增加缓存后，两个标签挤到了一起。把阅读宽度设为 1600 像素后显式重排，无需改图源、删边或指定节点坐标。对照[重排后的 SVG](/assets/agent-session-2026-12-11/corrected-topology.svg)和[报告](/assets/agent-session-2026-12-11/corrected-report.json)，虽然交叉数为零，仍有一处线路间距警告，`hit` 标签距离所属线路偏远。
+
+## 从 Studio 把工程交还给 Codex
+
+选中 `telemetry`，将显示名改为 **Trace store**，把 **Offset X** 设为 24 个图纸单位，保存。让 Codex 重新读盘，只把 `evaluation` 改为 **Quality checks**。重开后应同时看到两个新名称，`telemetry` 的 `wx: 24` 也应保留。这次实验只验证了这组客户端、版本和任务。
 
 ![Studio 中的问答系统](/assets/agent-session-2026-12-11/studio.png)
 
@@ -19270,6 +19615,34 @@ isotopo review studio-saved.isotopo.json handoff-project.isotopo.json
 ```
 
 第一次对比找出手工修改，第二次对比检查 Agent 有没有撤销原来的操作。想复现跨客户端交接，可以继续看[Codex、Studio 和 Claude Code 的接力记录](/zh/agent/skill-handoff)。
+
+## 在自己的工作区复现
+
+在测试目录安装 Skill，确认安装目标后再继续。这里的命令取当前公开版本，历史会话的版本和结果请以各自记录为准。
+
+```bash
+npx --yes skills@latest add NexusFox88/iso-topology-skills --skill draw-iso-diagram
+```
+
+把路径替换成下载的工程副本。先等 Studio 保存，再让 Agent 从磁盘读取它。
+
+```bash
+npx --yes --package=@nexusfox88/iso-topology@latest isotopo studio path/to/project.isotopo.json
+```
+
+## 比较修订前后的结果
+
+先核对请求文字和图源，再打开项目。对比修订结果时，分别检查拓扑、布局和报告。先前保留的运行记录可用于复核当时的行为，后续版本重新渲染时可能出现不同排版。
+
+### 下载工程与核对材料
+
+[修订工程 JSON](/assets/agent-session-2026-12-11/corrected-project.isotopo.json) · [修订报告 JSON](/assets/agent-session-2026-12-11/corrected-report.json) · [修订图纸 SVG](/assets/agent-session-2026-12-11/corrected-topology.svg)
+
+[当前工程 JSON](/assets/agent-session-2026-12-11/current-project.isotopo.json) · [当前报告 JSON](/assets/agent-session-2026-12-11/current-report.json) · [当前图源 YAML](/assets/agent-session-2026-12-11/current-source.yaml)
+
+[当前图纸 SVG](/assets/agent-session-2026-12-11/current-topology.svg) · [校验 JSON](/assets/agent-session-2026-12-11/verification.json) · [纠正请求 TXT](https://nexusfox88.github.io/iso-topology/files/b694506e9a05ea8ad733e1587e7d6cdcef76e0cbf81ae22d8ea4b24e44331009/correction-request.txt)
+
+[当前请求 TXT](https://nexusfox88.github.io/iso-topology/files/bd1d62fd2476d5cf01cbe973c9e2b59d30d4148b7f236771ddc33000d6387ab4/current-request.txt) · [交接请求 TXT](https://nexusfox88.github.io/iso-topology/files/e54d4ca5804701c9127c51059e4c73c98bfdedeb1897af886cbfe298cba368a9/handoff-request.txt) · [请求 TXT](https://nexusfox88.github.io/iso-topology/files/f9a2003611989ba07ee2062ad2eead60b896edb84fc205bad7c42b553f6c0171/request.txt)
 
 [English](/agent/skill-session)
 
@@ -19317,6 +19690,8 @@ flowchart LR
 4. 读取实际输出，在交付宽度检查标签、箭头和裁切区域。对不能确定的路径明确给出位置。
 
 ## 在终端复现
+
+将[三节点示例](/assets/first-diagram.yaml)保存为 `input.yaml`，依次执行下列步骤。
 
 ```bash
 isotopo capabilities --section quickstart
@@ -19392,6 +19767,24 @@ isotopo render --theme clean-light --readable app.d2 ./revised
 打开两份 SVG，重新从数据库向上游追踪。现在紧邻数据库的应该是 Worker。若 API 也直接指向数据库，先检查旧连线有没有删掉。真实系统如果两种写入都存在，建议给每条线标上对应的操作。
 
 D2 会重新计算布局。要让同事在当前图上继续微调，可以运行 `isotopo serve app.d2`，再按 [Studio 指南](/zh/guides/studio)保存项目。
+
+## 从空目录重做一遍
+
+如果还没有 CLI，安装 Go 后可以用下面的命令。已经通过[原生安装器](/zh/getting-started/01-install)安装的读者可以跳过。
+
+```bash
+go install github.com/NexusFox88/iso-topology/cmd/isotopo@latest
+```
+
+保存上文的 `app.d2`，启动本机预览。
+
+```bash
+isotopo serve app.d2
+```
+
+先遮住图上的标签，只数从 API 出发的路径。再打开图源，把每个箭头对应到一条调用。把任务移交给后台处理后，客户端收到成功响应和数据库实际完成写入可能发生在不同时间。图上要能找到谁负责重试，哪里还能看见失败。
+
+尝试把 Worker 的显示名称改得更长，再打开 SVG。若新的连线在小图里不易辨认，先固定需要说明的那条路径，再决定是否分成请求视图和后台视图。用 Git 同时保留 D2 和导出图片，评审时先看关系变化，再看画面。
 
 <div role="navigation" className="iso-next-post" aria-label="继续阅读"><a href="/zh/articles/editable-data-architecture"><small>接着读</small>数据平台会变，下一次改图从哪里开始？ →</a></div>
 
@@ -19638,7 +20031,9 @@ https://iso-topology.beauty/assets/articles/queue-edit/before.isotopo.json
 | 组件 | Client、API、Redis、Postgres、Worker | 原五个组件，加 Queue |
 | 任务路径 | API → Worker | API → Queue → Worker |
 | 连线数 | 5 | 6 |
-| 原组件 ID、位置和样式 | 已在图源中指定 | 保留 |
+| 原组件 ID 和位置 | 已在图源中指定 | 保留 |
+| 配色、形状与字体 | 深色画布、薄荷色 API 和蓝色存储 | 保留 |
+| 图源与布局状态 | 一同保存 | 在新工程中一同保留 |
 
 起始布局为队列留有空白。自己的图如果已经很拥挤，可以先调整这一段的空间，再连接新组件。箭头表达任务流向；实际系统的消费、确认和重试方式仍由应用设计决定。
 
@@ -19686,6 +20081,36 @@ isotopo serve out/renamed/project.isotopo.json
 
 在[机房维护案例](/zh/solutions/data-center-network)里，两次改动也有相同的连线数。让 Agent 拆一条上联，再用同一份工程导出平面图和等距图，核对哪台机柜还有备用路径。
 
+## 在交接之前固定对照版本
+
+[检查初始 SVG](/assets/articles/queue-edit/before.svg)，打开工程的工作副本。确认保存的是当前版本，避免把上一次的预览当成新的交付文件。
+
+```bash
+isotopo serve before.isotopo.json
+```
+
+如果希望在两个客户端复现同一轮变更，可以直接给它们相同的操作要求。分别使用独立副本，比较最终的连接和保存位置。
+
+```text
+Read before.isotopo.json from disk.
+
+Add a Queue between API and Worker for asynchronous job dispatch.
+Remove only the direct API-to-Worker connector.
+Add API-to-Queue and Queue-to-Worker connectors.
+
+Keep the IDs client, api, cache, db and worker unchanged.
+Preserve their authored positions, styles, labels and unrelated fields.
+Place the queue in the open space before the worker.
+Use orthogonal routing along the isometric axes and the existing edge color.
+Do not add retries, a dead-letter queue or other architecture I did not request.
+
+Carry the current layout_state into the next design call.
+Save to a new project file; preserve the original.
+Inspect the graph diff, render report and SVG.
+Reopen the exported project and check that it reproduces the revised SVG.
+Report any residual warnings instead of claiming the result is warning-free.
+```
+
 <div role="navigation" className="iso-next-post" aria-label="继续阅读"><a href="/zh/articles/switch-migration-wiring-diagram"><small>接着读</small>收银机接对了交换机，为什么还不能验收？ →</a></div>
 
 ---
@@ -19730,6 +20155,22 @@ Source: https://iso-topology.beauty/zh/articles/editable-data-architecture
 [下载五组插图和可编辑源文件](https://nexusfox88.github.io/iso-topology/files/97705f053ce7693f26a45751f0df4df80354bc5e132f4838f37c8a2bf13e23ca/sources.zip)。将图源、布局和导出文件一起交付，下一位同事才能从这次评审通过的版本继续。
 
 本文及示例由项目团队制作，使用了 AI 辅助写作与制图。
+
+## 交付给下一位工程师时，留下怎样的依据？
+
+试着把同一条需求放进三种架构。一个只读 Agent 要解释昨天的营收下降。先写出它能看哪些数据、在哪里执行查询、结果交给谁。三个答案会改变需要修改的连接。
+
+**DuckDB 的执行位置。** 在分析脚本里跑查询时，把进程、输入文件与输出结果分开。给 Agent 一份已筛选的 Parquet 和允许读取整个目录有不同的数据边界。单独检查文件更新以后，分析进程读到的还是不是同一版本。
+
+**Databricks 的交付链。** 将训练、模型发布和在线推理逐段核对。应用调用服务端点，并不意味着应用可以直接读取训练集。要求改图的人指出部署产物的版本、谁能发布它，以及切回前一版本时需要改变哪条路径。
+
+**Snowflake 的访问范围。** 先画清哪一个角色通过视图读数据，再问它是否还存在绕过视图的访问路径。试用两个权限不同的身份核对行数与列集合。图上的单向箭头本身无法证明权限有效。
+
+## 用第二次修改验收第一次交付
+
+把原始工程复制到另一目录，让另一位编辑者只改一个数据源名称。重新打开工程，检查手动摆放的位置、分组和其余连接。若只有导出图片能重现，接下来每次改动都得重新辨认来源。保留版本化图源、可重开的工程和对应的展示图，能把这种风险提前暴露。
+
+[用 DuckDB 核对文件分析路径](/zh/examples/duckdb-file-analysis) · [检查湖仓到在线服务的交接](/zh/examples/lakehouse-model-serving) · [比较两种维度模型](/zh/examples/snowflake-schema)
 
 <div role="navigation" className="iso-next-post" aria-label="继续阅读"><a href="/zh/articles/sql-agent-diagram-review"><small>接着读</small>Agent 改了检查名称，还是绕过了检查？ →</a></div>
 
@@ -19823,6 +20264,90 @@ isotopo studio out/project.isotopo.json
 在 Studio 中把 Worker 改名为 Email Worker。保存并关闭后，再次打开同一份工程。检查 API 到 Postgres 的直连，以及 Queue 到 Worker、Worker 到 Postgres 的两条线。
 
 如果讨论的重点是调用顺序、参与者和代码评审，保留 Mermaid 会更方便。需要强调组件分组、位置或同一份图的多次修改时，可以用等距图向团队展示，再用[平面图核对连接](/zh/solutions)。
+
+## 把“看起来差不多”变成可检查的条件
+
+以第一张图为例，从 Mermaid 读出下面的边，先不要看另一张图。把每个起点与终点写成一对，再从 YAML 的 `connectors` 独立提取一次。按出现次数比较，缺一条或方向相反都算不同。
+
+```mermaid
+flowchart LR
+  client[Client] --> api[API]
+  api --> db[(Postgres)]
+  api --> cache[(Redis)]
+  api --> queue[Queue]
+  queue --> worker[Worker]
+  worker --> db
+```
+
+| 保持一致 | 刻意改变 |
+|---|---|
+| 组件 ID 与完整标签 | 平面形状与等距几何 |
+| 有向连接 | 节点位置和线条路径 |
+| 顶面颜色与文字颜色 | 深度、侧面阴影和视觉强调 |
+| 连线颜色与设定线宽 | 端口和布线通道 |
+| 字体家族与图标 | 画面中的空间分组 |
+| 分组成员 | 组织边界的表现方式 |
+
+平行边要保留次数。例如移除 API 到数据库的直连，同时再加一条 Worker 到数据库的边，总数不变，写入语义已经改变。对照时还要检查标签，避免把读取和写入当作同一件事。
+
+## 选一个工程继续改
+
+| 任务 | 放大比较 | 在 Studio 重开 | 图源 |
+|---|---|---|---|
+| API 与后台任务 | [并排图](/assets/articles/mermaid-isometric/01-service-comparison.svg) | [服务工程](/assets/editable-comparisons/01-service.isotopo.json) | [YAML](/assets/articles/mermaid-isometric/01-service.yaml) |
+| RAG 入库与检索 | [并排图](/assets/articles/mermaid-isometric/02-rag-comparison.svg) | [RAG 工程](/assets/editable-comparisons/02-rag.isotopo.json) | [YAML](/assets/articles/mermaid-isometric/02-rag.yaml) |
+| DuckDB 文件分析 | [并排图](/assets/articles/mermaid-isometric/03-duckdb-comparison.svg) | [DuckDB 工程](/assets/editable-comparisons/03-duckdb.isotopo.json) | [YAML](/assets/articles/mermaid-isometric/03-duckdb.yaml) |
+
+先在空目录下载已保存的工程。想复现原作者的摆放时，从这个文件开始。单独加载 YAML 会重新计算位置。
+
+```bash
+curl -fL https://iso-topology.beauty/assets/editable-comparisons/01-service.isotopo.json -o service.isotopo.json
+isotopo design service.isotopo.json ./out
+isotopo serve out/project.isotopo.json
+```
+
+再从第一轮项目继续调整。保持 ID 不变，只改 API 的显示名称。若让 Agent 操作，也可以复制本节末尾的两条原始指令。
+
+```bash
+isotopo design out/project.isotopo.json ./revised
+isotopo serve revised/project.isotopo.json
+```
+
+### 如何判断第二次编辑成功
+
+从磁盘重开最新版，检查服务 ID、组成员和 API 的所有出边。把复杂图切到俯视图，检查折线是否穿过其他部件。能通过语法校验的文件仍有可能把箭头接到错误的组件上。
+
+<details>
+<summary>复制两轮操作的英文指令</summary>
+
+```text
+Install iso-topology if needed using the official guide:
+https://iso-topology.beauty/getting-started/01-install
+
+Download this editable project into the current folder as service.isotopo.json:
+https://iso-topology.beauty/assets/editable-comparisons/01-service.isotopo.json
+
+Use isotopo design to write the SVG and saved project into ./out.
+Inspect the labels and connections.
+Keep the saved component positions, colors and routes.
+Give me links to the SVG and editable project, and open the project in
+local Studio on out/project.isotopo.json so I can rename the API component.
+```
+
+```text
+Read out/project.isotopo.json from disk. Change the api component's label
+from API to App. Keep every ID, connection, icon, color and authored
+position. Keep the current layout_state as the input to the next design.
+Save a new project, render it, and reopen the returned project.
+Check that the SVG contains the new label and that the six connections
+and existing positions remain. Return the files and remaining issues.
+```
+
+</details>
+
+### 这种方法适用于哪些场景？
+
+需要直接在 Git 里审查关系或调用顺序时，可保留 Mermaid。需要选择节点、保留布局或交接工程时，可以维护对应的 YAML 和工程文件。三组案例都是教学示例，不能直接作为厂商部署方案使用。SVG 适合发布，继续编辑时请保留工程。
 
 <div role="navigation" className="iso-next-post" aria-label="继续阅读"><a href="/zh/articles/architecture-diagram-from-text"><small>接着读</small>用九行 D2 画出一个 AI 应用 →</a></div>
 
@@ -19958,6 +20483,7 @@ isotopo review store-current.isotopo.json store-pilot.isotopo.json
 
 | 记录 | 交换机 | 端口 | 另一端 |
 | --- | --- | --- | --- |
+| 变更前 | SW-01 | Gi0/8 | Till 2 · eth0 |
 | 工单批准 | SW-02 | Gi0/8 | Till 2 · eth0 |
 | 现场记录 | SW-02 | Gi0/6 | Till 2 · eth0 |
 
@@ -19982,6 +20508,80 @@ isotopo render --projection iso store-pilot.isotopo.json briefing
 ![交接图中 SW-02 同时连接 Till 2 和访客 AP](/assets/solutions/store-pilot.png)
 
 平面图交给现场人员，等距图用于交班。两张图都出自已核对的候选工程。需要进一步判断停机影响时，可以沿用[办公网络换线案例](/zh/solutions/office-network)。
+
+## 把同一张工单变成两个独立的检查
+
+设备图回答“接到哪台交换机”，配线表回答“插在哪个物理口”。在图上从 Till 2 沿橙色连接反向追踪，先核对交换机 ID。再从同一台设备的接口清单核对具体插口。
+
+| 变更前 | 候选方案 |
+|---|---|
+| [![原线路接到 SW-01](/assets/solutions/store-current-plan.png)](/assets/solutions/store-current-plan.svg) | [![候选线路接到 SW-02](/assets/solutions/store-pilot-plan.png)](/assets/solutions/store-pilot-plan.svg) |
+| [原工程](/assets/solutions/store-current.isotopo.json) · [等距图](/assets/solutions/store-current.svg) | [新工程](/assets/solutions/store-pilot.isotopo.json) · [等距图](/assets/solutions/store-pilot.svg) |
+
+### 第一关，要求变更范围精确到一条边
+
+在独立练习目录把原工程保存成 `shop.isotopo.json` 并提交到 Git。让 Agent 只移动 `lane2` 的上联，保留其他设备和连接。下面是复现实验的原始指令。
+
+```text
+In shop.isotopo.json, move only Till 2 (lane2) from SW-01 (old) to SW-02 (new).
+Replace old.port-front → lane2.port-back with new.port-right → lane2.port-left.
+Keep the other four connections, device IDs, positions and styles intact.
+Render a wiring diagram and an isometric view from the edited file.
+Compare it with HEAD and show me the removed and added endpoints before committing.
+```
+
+原实验使用 0.29.1。已有兼容版本时可以跳过安装行，避免更改本机全局版本。以下命令先比较两份下载的工程，再比较 Git 中的原版和工作区副本。
+
+```sh
+npm install -g @nexusfox88/iso-topology@0.29.1
+isotopo review store-current.isotopo.json store-pilot.isotopo.json
+isotopo render --projection top store-pilot.isotopo.json wiring
+isotopo render --projection iso store-pilot.isotopo.json briefing
+```
+
+```sh
+git show HEAD:shop.isotopo.json > baseline.isotopo.json
+isotopo review baseline.isotopo.json shop.isotopo.json
+```
+
+```text
+Connections: 1 added, 1 removed, 4 preserved
+  - old.port-front → lane2.port-back
+  + new.port-right → lane2.port-left
+Routes: 4 unchanged, 0 changed, 0 unverified
+```
+
+用 jq 读取 JSON 差异，把允许新增和删除的连接写成明确的检查条件。
+
+```sh
+isotopo review --json store-current.isotopo.json store-pilot.isotopo.json > review.json
+jq -e '
+  .connections == {
+    removed: [{from: "old.port-front", to: "lane2.port-back"}],
+    added: [{from: "new.port-right", to: "lane2.port-left"}],
+    preserved: 4
+  } and .nodes == {}
+' review.json
+```
+
+### 第二关，做一次应该失败的对照
+
+下面故意修改另一条连接，输出到独立文件。确认自动检查能拒绝错误的端点，避免只比较连线总数。
+
+```sh
+jq '.source |= sub("old[.]port-right"; "new.port-right")' store-current.isotopo.json > wrong.isotopo.json
+isotopo review --json store-current.isotopo.json wrong.isotopo.json > review.json
+```
+
+即使第一关通过，拿到现场记录仍须核对两端插口。前面的配线表程序应指出下面这处差异。
+
+```text
+Expected ('new', 'Gi0/8', 'lane2', 'eth0')
+Observed ('new', 'Gi0/6', 'lane2', 'eth0')
+Hold sign-off. Device pairs match but the physical jack differs.
+```
+
+只有现场记录、审批和工程都一致时，才可以据此签收。[数据中心俯视图](/assets/solutions/fabric-plan.svg)也可以用来练习逐条查线。
 
 <div role="navigation" className="iso-next-post" aria-label="继续阅读"><a href="/zh/articles/kubernetes-diagram-vscode"><small>接着读</small>这个 Service 后面接了哪些 Pod？ →</a></div>
 
@@ -20145,11 +20745,81 @@ Source: https://iso-topology.beauty/zh/blog
 <a href="/zh/articles/clickhouse-two-views"><span>同一份 ClickHouse 工程怎样用于值班和评审？</span><span aria-hidden="true">→</span></a>
 </div>
 </section>
-<div role="navigation" className="iso-index-end" aria-label="继续浏览"><a href="/zh/gallery">浏览图库 →</a><a href="/zh/integrations">选择集成 →</a></div>
+<div role="navigation" className="iso-index-end" aria-label="继续浏览"><a href="/zh/gallery">浏览图库 →</a><a href="/zh/integrations">选择集成 →</a><a href="/blog" hrefLang="en" lang="en">English</a></div>
 </div>
 
 <link rel="alternate" hrefLang="en" href="https://iso-topology.beauty/blog" />
 <link rel="alternate" hrefLang="zh" href="https://iso-topology.beauty/zh/blog" />
+
+---
+
+## 选用 iso-topology 前需要确认什么
+Source: https://iso-topology.beauty/zh/concepts/features-and-limits
+
+按任务选择 CLI、Studio、MCP 或 Go，了解导出依赖和交付前的检查项。
+
+iso-topology 是按 Apache-2.0 许可发布的 Go 库和命令行工具。输入文本，输出等距或俯视架构图。命令行入口叫 `isotopo`，MCP 服务叫 `isotopo-mcp`。
+
+## 从任务选择接口
+
+| 要做的事 | 推荐入口 |
+|---|---|
+| 描述节点和关系 | [D2](/zh/reference/dsl-d2)，使用 Dagre 或 ELK 布局 |
+| 设置分组、副本与样式 | [YAML 或 JSON](/zh/reference/dsl-yaml)，支持自动布局、相对定位和显式坐标 |
+| 手动编辑 | 用 `isotopo serve input.yaml` 启动[本地 Studio](/zh/guides/studio) |
+| 让 Agent 操作 | 通过[本地 stdio MCP](/zh/agent/MCP)查能力、设计、修改外观、校验、评估、修复、渲染、截图或局部预览 |
+| 嵌入应用 | [Go 库](/zh/reference/api)可以解析、校验、渲染并应用源文件编辑 |
+| 交付 | SVG 和 HTML 预览，可选 PNG 快照或 PDF 转换 |
+
+图标 URI 从[图标目录](/zh/agent/ICONS)复制。需要判断本机是否支持某个形状、组合方式或样式时，先运行 `isotopo capabilities`，对照[能力表](/zh/agent/CAPABILITIES)。
+
+## 版本与运行环境
+
+[从源码构建](/zh/getting-started/01-install)需要 Go 1.25 或更高版本。文档跟随主分支，`@latest` 安装已发布版本。遇到选项无法识别时，先检查 `isotopo version`、`isotopo doctor` 和命令实际所在路径。
+
+本地绘图不需要模型密钥。Agent 如何处理工程内容取决于[客户端和服务提供方](/zh/guides/local-rendering-and-data)。PNG 快照需要 resvg 或 ImageMagick，PDF 可用 Inkscape 转换。交付时按目标软件检查[导出结果](/zh/getting-started/05-publishing)。
+
+## 发布前的边界检查
+
+- 两种投影都是固定视角。导出的 SVG 不包含完整的 Studio 编辑器，后续还要编辑时一并保留工程。
+- 手工途经点会限制自动修复。诊断只覆盖已定义的几何情况。即便渲染成功，也要检查箭头方向、遮挡和标题。
+- 字体与 SVG 阅读器会影响最终文字。按实际展示尺寸复核，尤其注意中文和长标签。
+- 布线密度和诊断选项影响耗时。请在自己的代表性工程上测量。
+
+---
+
+## 拖动节点以后，哪些信息会保存？
+Source: https://iso-topology.beauty/zh/concepts/source-and-layout
+
+理解自动布局、手动位置、工程状态和磁盘文件之间的关系。
+
+图源描述要画的系统。渲染器据此计算视图。手工拖动后要继续让 Agent 修改，先看 Studio 当前打开的是图源还是工程文件。
+
+## 自动布局表达关系
+
+`layout` 用于表达一组部件的排列规律，`place` 指定某个部件和邻居的关系。改变标签或增加节点后，求解器可以重新计算位置。想保留这种行为时，优先修改布局关系。
+
+## 手动位置表达选择
+
+编辑普通 YAML 时，第一次拖动自动布局范围内的节点，可能把该范围的布局声明转换成显式偏移量。这样可以保留你选中的摆放位置。要恢复自动排列，撤销拖动，或在副本里恢复 `layout`、`place` 并去掉冲突的偏移量。
+
+保存 `.isotopo.json` 工程可以同时保留图源和布局状态。需要重新组织整张图时再显式选择 `--reflow`。[查看保持布局的操作](/zh/guides/preserve-diagram-layout)。
+
+## 保存与渲染分别确认
+
+| 操作入口 | 写入位置 |
+|---|---|
+| `isotopo render` | 写输出文件和图源副本，输入文件保持原样 |
+| 本地 Studio | 将可解析、非空的改动自动保存到绑定文件 |
+| 静态 `topology.html` | 草稿留在浏览器。要写回文件请启动本地服务 |
+| 无状态渲染或编辑 API | 返回结果，单独调用 `/api/save` 才保存 |
+| `repair --write` | 将修复后的 YAML 写回输入文件 |
+
+可解析的图源也可能带有渲染问题。导出前同时检查保存状态与当前预览，确认画面对应最新修改。
+
+## 和 Agent 交接
+
+每轮只保留一个正在写入的编辑者。等 Studio 保存完成，让 Agent 重新读取磁盘上的最新工程，按稳定 ID 修改。再从磁盘重开，检查手工位置、连线和注释。[跟着示例做一次交接](/zh/agent/skill-handoff)。
 
 ---
 
@@ -20200,7 +20870,7 @@ SVG 用于 README、文档和方案评审；`.isotopo.json` 项目保留图源�
 | Studio | 在本地浏览器中看图、调整和保存项目 |
 | Go 库 | 将解析、渲染和支持的编辑操作集成到自己的应用 |
 
-Agent 可以直接用 CLI，也可以[接入 MCP](/zh/agent/MCP)。模型由你使用的 Agent 提供，绘图在本地执行。支持的图源格式包括 D2、YAML 和 JSON；选择依据见[格式指南](/guides/choose-format)。
+Agent 可以直接用 CLI，也可以[接入 MCP](/zh/agent/MCP)。模型由你使用的 Agent 提供，绘图在本地执行。支持的图源格式包括 D2、YAML 和 JSON；选择依据见[格式指南](/zh/guides/choose-format)。
 
 ## 什么时候适合用它？
 
@@ -20216,14 +20886,14 @@ Agent 可以直接用 CLI，也可以[接入 MCP](/zh/agent/MCP)。模型由你�
 | 开源协议 | [Apache-2.0](https://github.com/NexusFox88/iso-topology/blob/main/LICENSE) |
 | 稳定版下载 | [最新发行版与校验文件](https://github.com/NexusFox88/iso-topology/releases/latest) |
 | 安装方式 | macOS、Linux 和 Windows 均有原生安装器和发行包；只有从源码构建才需要 Go。[查看安装方式](/zh/getting-started/01-install)。 |
-| Agent 接入 | 有本地终端权限的 Agent 可直接使用 CLI；支持 MCP 的客户端可用[客户端接入或通用 stdio 配置](/agent/clients)。 |
+| Agent 接入 | 有本地终端权限的 Agent 可直接使用 CLI；支持 MCP 的客户端可用[客户端接入或通用 stdio 配置](/zh/guides/agent-clients)。 |
 | 可编辑产物 | 本地 Studio 编辑保存的项目；SVG 可导出固定等距或俯视视角。PNG 导出需要可选光栅化工具。 |
 
 渲染引擎不调用模型 API。模型由你使用的 Coding Agent 提供，并遵循该客户端自己的权限与计费。Agent 与渲染器的数据边界见[本地渲染与数据](/zh/guides/local-rendering-and-data)。
 
 还在选工具？先[比较不同编辑流程](/zh/guides/open-source-architecture-diagram-tools)，再用同一项项目修改测试候选工具。
 
-[安装](/zh/getting-started/01-install) · [MCP 工具参考](/zh/agent/MCP) · [功能与边界（英文）](/concepts/features-and-limits)
+[安装](/zh/getting-started/01-install) · [MCP 工具参考](/zh/agent/MCP) · [功能与边界](/zh/concepts/features-and-limits)
 
 ---
 
@@ -20488,11 +21158,72 @@ Source: https://iso-topology.beauty/zh/examples/azure-private-link-dns
 
 [播放路径演示](/assets/cloud-traces/azure.mp4) · [下载可编辑工程](/assets/cloud-traces/azure.isotopo.json)
 
+## 从客户端开始读六步路径
+
+假设机房中的报表任务先读一个 Blob，再单独访问 Key Vault。两个私有终结点在同一子网，两个请求都走 443。先遮住图的下半部，沿第 1 至 3 步跟踪企业 DNS 服务器、中心网络中解析器的入站终结点和私有区域。再遮住上半部，第 4 至 6 步才是客户端拿到地址后经中心网络访问辐射网络的 HTTPS 连接。
+
+播放演示到 5.8 秒，Blob 的地址已经返回，连接才刚开始。9 秒处，访问密钥库要从一次新的名称解析开始。图里省略了递归解析细节、CNAME 链和中间路由跳点。
+
+## 确认私有地址属于哪个资源
+
+向获准使用的私有终结点网卡核对地址、目标资源和子资源。即使返回了一个私有 IP，仍可能连错目标。应用继续使用正常的服务主机名。检查企业解析器是否把相应公共服务后缀转发到入站终结点。特别留意密钥库，客户端使用 `vault.azure.net`，私有区域名称里却是 `vaultcore`。
+
 ## 在工程里重现问题
 
 从失败的域名反查 `privatelink.vaultcore.azure.net` 区域和所在网络的关联。再检查 HTTPS 的目的地址。把错误目标标在副本上，保持 Blob 的解析不变。
 
 [在 Studio 对照两个版本](/zh/guides/studio) · [导出平面图与等距图](/zh/guides/deliver)
+
+## 将 DNS 与网络连通性分开
+
+以下地址来自示例网络。实际排查时，把域名换成你有权检查的资源，先记录预期的私有终结点 IP。
+
+| 应用访问的域名 | 关联的私有 DNS 区域 | 预期地址 |
+|---|---|---|
+| `files.blob.core.windows.net` | `privatelink.blob.core.windows.net` | `10.4.1.4` |
+| `ops-vault.vault.azure.net` | `privatelink.vaultcore.azure.net` | `10.4.1.5` |
+
+从应用所在网络运行 PowerShell，记录解析结果、实际选择的 IP 和连接测试。
+
+```powershell
+$names = @(
+    'files.blob.core.windows.net'
+    'ops-vault.vault.azure.net'
+)
+
+foreach ($name in $names) {
+    Resolve-DnsName -Name $name -Type A -DnsOnly |
+        Select-Object Name, Type, NameHost, IPAddress
+
+    Test-NetConnection -ComputerName $name -Port 443 |
+        Select-Object ComputerName, RemoteAddress, TcpTestSucceeded
+}
+```
+
+接着向指定的入站解析器发起查询，比较两条路径。
+
+```powershell
+$inbound = Read-Host 'Azure DNS Private Resolver inbound IP'
+Resolve-DnsName -Name 'ops-vault.vault.azure.net' -Type A -DnsOnly -Server $inbound |
+    Select-Object Name, Type, NameHost, IPAddress
+```
+
+| 示例观测 | Blob 存储 | Key Vault |
+|---|---|---|
+| DNS 返回 | 10.4.1.4 | 10.4.1.5 |
+| 实际连接地址 | 10.4.1.4 | 10.4.1.5 |
+| TCP 443 | 成功 | 超时 |
+
+此例中两次解析都符合预期。下一步应检查到 Key Vault 终结点的路由和网络访问规则。即使 TCP 成功，应用授权仍需另行确认。
+
+## 在本机重画
+
+```sh
+curl -fLO https://iso-topology.beauty/assets/cloud-traces/azure.isotopo.json
+sed 's/label: Vault PE/label: Vault test/' azure.isotopo.json > azure-test.isotopo.json
+isotopo review azure.isotopo.json azure-test.isotopo.json --json
+isotopo design --purpose explanation --width 1680 azure-test.isotopo.json rendered
+```
 
 [English](/examples/azure-private-link-dns)
 
@@ -20509,11 +21240,55 @@ Source: https://iso-topology.beauty/zh/examples/clickhouse-architecture
 
 [下载可编辑模板](/assets/gallery/clickhouse-analytics.yaml) · [复制给 Agent 的修改要求](/zh/guides/start-from-gallery#clickhouse-analytics) · [打开原图](/assets/clickhouse-hub.svg)
 
+## 从中心仓库向外读
+
+[完整 YAML](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/clickhouse-hub/input.yaml) 把仓库放在五组集成之间。先读核心功能，再按组核对外围图标。这里画的是有哪些系统与仓库交互，副本数量、机器部署和各集成的兼容性仍需另行确认。
+
+`hub` 容器放置标题、集成卡片和数据库。核心部件为标签预留了空间，连线固定到外轮廓端口。修改图标或扩展标题后，先在原比例查看文字，再沿连线反查端口是否仍然连接到预期的部件。
+
 ## 在副本里试一次
 
 替换一个采集源和一个查询客户端，保留写入与查询的方向。
 
 把采集源下线标在副本上。区分受影响的新数据与仍然可以读取的历史数据。
+
+## 复现这张图
+
+## 沿链路逐项核对
+
+| 分区 | 核对的问题 |
+|---|---|
+| 数据库 | 哪些业务系统产生原始数据？ |
+| 流与日志 | 哪些事件持续写入？ |
+| 查询工具 | 谁发起交互式查询？ |
+| 应用客户端 | 结果如何进入产品？ |
+| 湖与存储 | 哪些数据在外部存储中保留？ |
+
+下面使用仓库中的原始样例。先在空目录取得代码并构建工具，再复制图源。保留原始文件以便检查修改前后的路径。
+
+```bash
+git clone https://github.com/NexusFox88/iso-topology
+cd iso-topology
+git rev-parse HEAD   # record this revision if you need to reproduce it later
+go build -o isotopo ./cmd/isotopo
+./isotopo render samples/topology/clickhouse-hub/input.yaml ./out-clickhouse-hub
+```
+
+```bash
+cp samples/topology/clickhouse-hub/input.yaml my-architecture.yaml
+./isotopo serve my-architecture.yaml
+```
+
+```bash
+./isotopo validate my-architecture.yaml
+./isotopo render my-architecture.yaml ./out-custom
+```
+
+需要 PNG 时，安装 resvg 后按实际展示宽度导出。
+
+```bash
+resvg --width 1400 out-custom/topology.svg out-custom/topology.png
+```
 
 [在 Studio 里操作](/zh/guides/studio) · [交付两种视图](/zh/guides/deliver) · [English](/examples/clickhouse-architecture)
 
@@ -20604,6 +21379,27 @@ Source: https://iso-topology.beauty/zh/examples/data-pipeline
 
 从报表逆向追到入口。若路径绕过质量检查，即使总连接数相同，也需要退回这次修改。
 
+## 复现这张图
+
+## 沿链路逐项核对
+
+| 阶段 | 如何验证 |
+|---|---|
+| 原始日志 | 能否按标识重放原事件？ |
+| 质量检查 | 哪条规则接受或拒绝这条记录？ |
+| 隔离区 | 错误原因和原始记录能否对应？ |
+| 清洗后的订单 | 同一订单是否只计入一次？ |
+| 营收报表 | 口径和刷新时间是否明确？ |
+| 风险特征 | 特征是否只使用当时可见的数据？ |
+
+[安装 CLI](/zh/getting-started/01-install)，在下载的模板所在目录执行。将命令中的文件名与下载文件保持一致。
+
+```bash
+isotopo validate data-pipeline.yaml
+isotopo render data-pipeline.yaml ./out-pipeline
+isotopo serve data-pipeline.yaml
+```
+
 [在 Studio 里操作](/zh/guides/studio) · [交付两种视图](/zh/guides/deliver) · [English](/examples/data-pipeline)
 
 ---
@@ -20625,7 +21421,23 @@ Source: https://iso-topology.beauty/zh/examples/daytona-dev-workspace
 
 画两个并行工作区，在预览入口旁写明各自版本。沿请求反查，确认两个入口没有意外指向同一个进程。
 
-[在 Studio 里操作](/zh/guides/studio) · [交付两种视图](/zh/guides/deliver) · [English](/examples/daytona-dev-workspace)
+## 复现这张图
+
+[安装 CLI](/zh/getting-started/01-install)，在下载的模板所在目录执行。将命令中的文件名与下载文件保持一致。
+
+```bash
+isotopo validate daytona-dev-workspace.yaml
+isotopo render daytona-dev-workspace.yaml ./out-daytona-dev-workspace
+isotopo serve daytona-dev-workspace.yaml
+```
+
+[在 Studio 里操作](/zh/guides/studio) · [交付两种视图](/zh/guides/deliver) ·
+
+## 用一次重建验证持久化边界
+
+记录启动镜像、仓库版本和工作区标识。写入临时文件后分别执行重启和重建，比较哪些文件还在。把必须交付的代码和构建产物放进明确的持久化路径，避免下一次会话依赖上次进程中的状态。
+
+[English](/examples/daytona-dev-workspace)
 
 ---
 
@@ -20646,7 +21458,23 @@ Source: https://iso-topology.beauty/zh/examples/deepseek-tool-loop
 
 模拟工具超时。把错误返回到宿主，检查图中没有一条绕过宿主直接访问工具的捷径。
 
-[在 Studio 里操作](/zh/guides/studio) · [交付两种视图](/zh/guides/deliver) · [English](/examples/deepseek-tool-loop)
+## 复现这张图
+
+[安装 CLI](/zh/getting-started/01-install)，在下载的模板所在目录执行。将命令中的文件名与下载文件保持一致。
+
+```bash
+isotopo validate deepseek-tool-loop.yaml
+isotopo render deepseek-tool-loop.yaml ./out-deepseek-tool-loop
+isotopo serve deepseek-tool-loop.yaml
+```
+
+[在 Studio 里操作](/zh/guides/studio) · [交付两种视图](/zh/guides/deliver) ·
+
+## 分开记录决定和执行
+
+为每次模型返回的工具调用保留调用标识，在应用侧按标识记录参数校验、执行和结果回传。模型给出调用建议后，运行时仍要核查权限。测试时让工具返回一次失败，再检查失败结果有没有被关联到原调用。若重试会产生副作用，先核实幂等条件和终止规则。
+
+[English](/examples/deepseek-tool-loop)
 
 ---
 
@@ -20666,11 +21494,40 @@ isotopo design input.yaml draft
 isotopo studio draft/project.isotopo.json
 ```
 
+## 区分谁提供数据、谁执行查询
+
+先用手指沿一条输入关系走到 DuckDB，再换一条路径从分析客户端回到执行查询的位置。数据文件所在的位置、运行 DuckDB 的进程和展示结果的界面可以各不相同。读这张生态图时，不能仅凭图标相邻就推断它们共用一台机器。
+
+改图时挑一份真实文件，标明谁写入、由哪个进程读取、哪个客户端消费结果。只保留实际使用的集成。若同一客户端负责转换和导出，为两条边分别写明动作，防止读者把导出文件当成上游输入。
+
 ## 做一次改动
 
 替换一组输入源，保留查询和转换两组关系。需要展开进程边界时，继续看[本地查询工作台](/zh/examples/duckdb-workbench)。
 
 [检查连线与端口](/zh/guides/connections) · [保留手动布局](/zh/guides/preserve-diagram-layout)
+
+## 把样例换成自己的数据源
+
+```text
+用 draw-iso-diagram 读取 DuckDB 样例，保留原文件。
+https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/duckdb-handdrawn/input.yaml
+先问清楚我的数据源和结果使用方，再修改本地副本。
+保留纸张风格，核对每条连接，导出 SVG 并保存可重开的工程。
+```
+
+## 复现这张图
+
+安装 CLI，确认图源已下载到当前目录，再对照原图检查投影与连线。
+
+```bash
+npm install -g @nexusfox88/iso-topology@latest
+isotopo doctor
+```
+
+```bash
+isotopo render --no-repair --report duckdb.yaml ./out-duckdb
+isotopo studio duckdb.yaml
+```
 
 [English](/examples/duckdb-analytics-ecosystem)
 
@@ -20693,7 +21550,22 @@ Source: https://iso-topology.beauty/zh/examples/duckdb-file-analysis
 
 模拟替换一个 Parquet 文件。先确认读取该文件的查询，再核对导出目标没有被顺带改掉。
 
-[在 Studio 里操作](/zh/guides/studio) · [交付两种视图](/zh/guides/deliver) · [English](/examples/duckdb-file-analysis)
+## 复现这张图
+
+[安装 CLI](/zh/getting-started/01-install)，在下载的模板所在目录执行。将命令中的文件名与下载文件保持一致。
+
+```bash
+isotopo validate duckdb-analysis.yaml
+isotopo serve duckdb-analysis.yaml
+```
+
+[在 Studio 里操作](/zh/guides/studio) · [交付两种视图](/zh/guides/deliver) ·
+
+## 区分数据文件和执行进程
+
+在空目录里只保留查询声明需要的文件。运行一次查询后替换一个输入分区，再看结果是否改变。检查输出路径有没有被通配符重新读入。若连续运行两次的行数翻倍，先核对读写目录和追加策略。
+
+[English](/examples/duckdb-file-analysis)
 
 ---
 
@@ -20713,6 +21585,16 @@ Source: https://iso-topology.beauty/zh/examples/duckdb-workbench
 换一个对象存储输入。保持 DuckDB 在进程内执行，标明导出结果供谁消费。
 
 把对象存储标为不可用。找出仍然只依赖本地文件的操作，保留应用与嵌入式引擎的边界。
+
+## 复现这张图
+
+[安装 CLI](/zh/getting-started/01-install)，在下载的模板所在目录执行。将命令中的文件名与下载文件保持一致。
+
+```bash
+isotopo validate duckdb-workbench.yaml
+isotopo render duckdb-workbench.yaml ./out-duckdb-workbench
+isotopo serve duckdb-workbench.yaml
+```
 
 [在 Studio 里操作](/zh/guides/studio) · [交付两种视图](/zh/guides/deliver) · [English](/examples/duckdb-workbench)
 
@@ -20735,7 +21617,23 @@ Source: https://iso-topology.beauty/zh/examples/e2b-code-lab
 
 模拟沙箱提前停止。如果还需要返回生成文件，明确哪一步负责把它复制到持久存储。
 
-[在 Studio 里操作](/zh/guides/studio) · [交付两种视图](/zh/guides/deliver) · [English](/examples/e2b-code-lab)
+## 复现这张图
+
+[安装 CLI](/zh/getting-started/01-install)，在下载的模板所在目录执行。将命令中的文件名与下载文件保持一致。
+
+```bash
+isotopo validate e2b-code-lab.yaml
+isotopo render e2b-code-lab.yaml ./out-e2b-code-lab
+isotopo serve e2b-code-lab.yaml
+```
+
+[在 Studio 里操作](/zh/guides/studio) · [交付两种视图](/zh/guides/deliver) ·
+
+## 同一段代码再运行一次
+
+第一次运行保留沙箱标识、输入文件摘要、退出状态与输出文件。第二次使用新环境重跑同样的输入。若第二次缺少依赖或数据，说明第一轮使用了未声明的环境状态。再模拟超时，确认控制端能终止执行并记录失败，下载的结果仍能对应原请求。
+
+[English](/examples/e2b-code-lab)
 
 ---
 
@@ -20948,11 +21846,65 @@ Source: https://iso-topology.beauty/zh/examples/google-cloud-rag-evaluation
 
 [播放路径演示](/assets/cloud-traces/google.mp4) · [下载可编辑工程](/assets/cloud-traces/google.isotopo.json)
 
+## 第 21 天和第 35 天，答案分别能证明什么？
+
+旧政策允许 45 天退货，新政策只允许 30 天。顾客在第 21 天提问，读到任何一版的 Gemini 都可能答对。把日期改成第 35 天，两版的判断才会分开。这里约定所有测试订单适用新版。真实订单应先明确按购买日还是申请日选择政策。
+
+**蓝线负责更新。** Cloud Storage 的对象事件经 Pub/Sub 到 Cloud Run 函数。函数分段、生成向量，再向 AlloyDB 写入片段和版本。等新版本写全后再切换生效标记。旧向量仍在库中时，必须能查到本次请求使用的生效版本。
+
+**绿线负责回答。** 在演示的 6.5 秒处跟着问题生成向量，随后查看 AlloyDB 返回了哪些片段。核对索引端和请求端的模型版本、维度与配置。记录拼装提示词时实际留下的片段，排除正确段落被截短或去重的情况。
+
+**黄线负责复核。** 用独立的参考样本比对版本、最终上下文和回答。若只有回答正确，先查证据链，再决定这条用例是否通过。
+
 ## 在工程里重现问题
 
 先保留答案，只换掉进入提示词的文档版本。用一条单独的评估路径比对期望版本和实际输入。模型答对时，也应能指出用错版本的请求。
 
 [在 Studio 对照两个版本](/zh/guides/studio) · [导出平面图与等距图](/zh/guides/deliver)
+
+## 在同一个请求上收集证据
+
+| 边界 | 需要保留的证据 |
+|---|---|
+| 测试样本 | 案例 ID、评估批次、预期版本与答案 |
+| 检索返回 | 按相关性排序的片段 ID 和版本 |
+| 最终模型输入 | 过滤、截断之后仍进入上下文的片段 ID 与版本 |
+| 模型回答 | 请求 ID、模型版本、归一化后的判定与引用 ID |
+
+下面的 SQL 内置四个对照样本。观察同一份证据在每个边界是否保留，1 表示命中，0 表示未命中。
+
+```sql
+WITH cases AS (
+  SELECT 'A' AS id, 21 AS days, 2 AS expected_rev,
+         1 AS search_rev, 1 AS prompt_rev, 1 AS answer
+  UNION ALL SELECT 'B', 35, 2, 2, 1, 1
+  UNION ALL SELECT 'C', 35, 2, 2, 2, 1
+  UNION ALL SELECT 'D', 35, 2, 2, 2, 0
+)
+SELECT id,
+  CASE WHEN search_rev = expected_rev THEN 1 ELSE 0 END AS search_ok,
+  CASE WHEN prompt_rev = expected_rev THEN 1 ELSE 0 END AS context_ok,
+  CASE WHEN answer = (CASE WHEN days <= 30 THEN 1 ELSE 0 END)
+       THEN 1 ELSE 0 END AS answer_ok
+FROM cases
+ORDER BY id;
+```
+
+| 案例 | 检索 | 上下文 | 答案 | 接下来检查 |
+|---|---|---|---|---|
+| A | 0 | 0 | 1 | 核对索引生效版本和检索过滤条件 |
+| B | 1 | 0 | 0 | 检查去重与提示词组装 |
+| C | 1 | 1 | 0 | 检查最终提示、生成结果和答案解析 |
+| D | 1 | 1 | 1 | 留作通过的对照样本 |
+
+## 下载并核对图源
+
+```sh
+curl -fLO https://iso-topology.beauty/assets/cloud-traces/google.isotopo.json
+sed 's/label: RAG app/label: Prompt v2/' google.isotopo.json > google-test.isotopo.json
+isotopo review google.isotopo.json google-test.isotopo.json --json
+isotopo design --purpose explanation --width 1680 google-test.isotopo.json rendered
+```
 
 [English](/examples/google-cloud-rag-evaluation)
 
@@ -21063,7 +22015,11 @@ Source: https://iso-topology.beauty/zh/examples/kubernetes-architecture
 
 用两张可编辑架构图解释 Kubernetes Service、Deployment、ReplicaSet 与 Pod 的关系，提供 YAML 图源、SVG、PNG 和本地复现命令。
 
-画 Kubernetes 架构图时，先确定这张图要回答的是**请求能到哪里，还是谁管理这些 Pod**。把两种关系分开，就不会把 Deployment 误画成流量必须经过的节点。下面用同一个教学应用的两张图说明，并提供可修改的完整图源。[English](../../examples/kubernetes-architecture.md)。
+画 Kubernetes 架构图时，先确定这张图要回答的是**请求能到哪里，还是谁管理这些 Pod**。把两种关系分开，就不会把 Deployment 误画成流量必须经过的节点。下面用同一个教学应用的两张图说明，并提供可修改的完整图源。
+
+在[可编辑模板](/assets/gallery/kubernetes-routing.yaml)中把服务选择器、Deployment 和 Pod 分开检查。先确定入口把请求交给哪个 Service，再核实哪些 Pod 实际满足选择条件。
+
+[English](../../examples/kubernetes-architecture.md)。
 
 示例假设一个普通的、使用 selector 的 Service，以及一个有两个 Pod 副本的 Deployment；它们位于同一 namespace。这是人为编写的教学模型，没有扫描集群，也不是生产部署实测。下载的 YAML 是 **iso-topology 图表文档，不是 Kubernetes 资源清单**，不要交给 `kubectl apply`。
 
@@ -21148,7 +22104,7 @@ Studio 会把接受的源码修改保存到绑定文件。修改后重新渲染�
 
 在实际展示尺寸下检查标签和连线，并按集群里的 selector 与 ownerReferences 核对关系。评审时把两份图源与范围说明放在一起。
 
-[开源工具选型](../guides/open-source-architecture-diagram-tools.md) · [从代码生成架构图](../guides/architecture-diagrams-from-code.md) · [微服务示例](../../examples/microservices.md) · [发布图像](../../getting-started/05-publishing.md)
+[开源工具选型](../guides/open-source-architecture-diagram-tools.md) · [从代码生成架构图](../guides/architecture-diagrams-from-code.md) · [微服务示例](/zh/examples/microservices) · [发布图像](/zh/getting-started/05-publishing)
 
 要让两张图共享副本清单并由 CI 一起更新，见[多视图一致性示例](../guides/keep-diagram-views-consistent.md)。
 
@@ -21173,6 +22129,24 @@ Source: https://iso-topology.beauty/zh/examples/lakehouse-model-serving
 
 更新训练任务但保留线上版本。比较两个工程，确认服务的版本引用没有被自动改写。
 
+## 复现这张图
+
+## 沿链路逐项核对
+
+| 环节 | 要追踪的对象 |
+|---|---|
+| 数据接入 | 输入系统和采集批次 |
+| 湖仓 | 清洗版本、训练集与表快照 |
+| 推理服务 | 部署模型、版本和响应 |
+| Agent 应用 | 请求、工具调用与返回的结果 |
+
+[安装 CLI](/zh/getting-started/01-install)，在下载的模板所在目录执行。将命令中的文件名与下载文件保持一致。
+
+```bash
+isotopo validate lakehouse-serving.yaml
+isotopo serve lakehouse-serving.yaml
+```
+
 [在 Studio 里操作](/zh/guides/studio) · [交付两种视图](/zh/guides/deliver) · [English](/examples/lakehouse-model-serving)
 
 ---
@@ -21193,11 +22167,49 @@ isotopo design input.yaml draft
 isotopo studio draft/project.isotopo.json
 ```
 
+## 从一次工具调用读懂六个分区
+
+从客户端和 API 进入 `runtime`，先看 Agent 和记忆。接着沿实线分别找模型提供方、检索和工具或 MCP 服务。LangSmith 使用虚线，表示观测关系。排查调用失败时，先检查实际执行的路径，再看哪些观测记录可以解释失败。
+
+[完整 YAML](https://github.com/NexusFox88/iso-topology/blob/main/samples/topology/langchain-app/input.yaml) 使用两列布局和 26 单位的基础字号。`heroBlue` 与 `trayHero` 让运行时从模型、检索和工具容器中突出。移动分组后要检查侧面锚点，避免工具、检索和观测三处连接挤在一起。
+
+## 改成自己的运行时
+
+先复制图源，再改 `agent` 的显示名。删除 `models` 中未使用的提供方以及引用它们的连接，按真实边界调整检索和工具。每轮只动一组，检查标签、连线和告警。Studio 会把可解析的改动写回绑定文件。这个样例只描述组件关系，运行它不会启动 LangChain 服务。
+
 ## 做一次改动
 
 把检索工具换成你自己的服务。检查调用和返回是否都穿过正确的边界。需要展开一次请求时，继续看[执行循环](/zh/examples/langchain-agent-loop)。
 
 [检查连线与端口](/zh/guides/connections) · [保留手动布局](/zh/guides/preserve-diagram-layout)
+
+## 复现这张图
+
+下面使用仓库中的原始样例。先在空目录取得代码并构建工具，再复制图源。保留原始文件以便检查修改前后的路径。
+
+```bash
+git clone https://github.com/NexusFox88/iso-topology
+cd iso-topology
+git rev-parse HEAD   # record this revision if you need to reproduce it later
+go build -o isotopo ./cmd/isotopo
+./isotopo render samples/topology/langchain-app/input.yaml ./out-langchain-app
+```
+
+```bash
+cp samples/topology/langchain-app/input.yaml my-architecture.yaml
+./isotopo serve my-architecture.yaml
+```
+
+```bash
+./isotopo validate my-architecture.yaml
+./isotopo render my-architecture.yaml ./out-custom
+```
+
+需要 PNG 时，安装 resvg 后按实际展示宽度导出。
+
+```bash
+resvg --width 1400 out-custom/topology.svg out-custom/topology.png
+```
 
 [English](/examples/langchain-agent-architecture)
 
@@ -21220,7 +22232,23 @@ Source: https://iso-topology.beauty/zh/examples/langchain-agent-loop
 
 让检索工具返回空结果，标出应当继续的分支。确认恢复会话时仍能找到先前的状态。
 
-[在 Studio 里操作](/zh/guides/studio) · [交付两种视图](/zh/guides/deliver) · [English](/examples/langchain-agent-loop)
+## 复现这张图
+
+[安装 CLI](/zh/getting-started/01-install)，在下载的模板所在目录执行。将命令中的文件名与下载文件保持一致。
+
+```bash
+isotopo validate langchain-agent-loop.yaml
+isotopo render langchain-agent-loop.yaml ./out-langchain-agent-loop
+isotopo serve langchain-agent-loop.yaml
+```
+
+[在 Studio 里操作](/zh/guides/studio) · [交付两种视图](/zh/guides/deliver) ·
+
+## 在工具返回处中断一次
+
+检查点分别记录会话标识、上次完成的步骤与尚未交回模型的工具结果。让流程在工具调用完成后暂停，再从最近检查点恢复。先核对有没有重复执行已经成功的工具，再检查模型是否读到了同一个调用的返回值。对有副作用的操作应另外设置去重和人工确认。
+
+[English](/examples/langchain-agent-loop)
 
 ---
 
@@ -21287,7 +22315,20 @@ https://iso-topology.beauty/assets/field-notes/langchain-multi-agent.isotopo.jso
 
 自己微调时，下载工程，在下载目录运行 `isotopo studio langchain-multi-agent.isotopo.json`。保存前检查所有 5 条连线是否仍指向原来的节点。
 
-[LangChain 应用总览（英文）](/examples/langchain-agent-architecture) · [工具循环和检查点（英文）](/examples/langchain-agent-loop) · [Studio 使用指南](/zh/guides/studio)
+[LangChain 应用总览](/zh/examples/langchain-agent-architecture) · [工具循环和检查点](/zh/examples/langchain-agent-loop) · [Studio 使用指南](/zh/guides/studio)
+
+## 对照实际调用次序
+
+沿任务交接顺序检查工具输入和返回对象。一次完整的调用可以按下面的记录还原。
+
+```text
+Supervisor → Orders
+Orders → Order DB
+Supervisor → Returns
+Returns → Policy
+9 days since delivery / 14 days allowed. Within window.
+Rejected direct call in fixture: Tool outside this role: lookup_order
+```
 
 ---
 
@@ -21368,9 +22409,25 @@ https://iso-topology.beauty/assets/field-notes/langchain-sql-agent.isotopo.json
 
 自己微调时，下载工程，在下载目录运行 `isotopo studio langchain-sql-agent.isotopo.json`。保存前检查所有 6 条连线是否仍指向原来的节点。
 
-[LangChain 应用总览（英文）](/examples/langchain-agent-architecture) · [工具循环和检查点（英文）](/examples/langchain-agent-loop) · [Studio 使用指南](/zh/guides/studio)
+[LangChain 应用总览](/zh/examples/langchain-agent-architecture) · [工具循环和检查点](/zh/examples/langchain-agent-loop) · [Studio 使用指南](/zh/guides/studio)
 
 [比较 SQL 检查节点的两份提案](/zh/articles/sql-agent-diagram-review)
+
+## 从问题追到执行结果
+
+| 环节 | 检查项 |
+|---|---|
+| 问题 | 先确认指标粒度和预期汇总口径 |
+| 表与结构 | 核对主键、外键和连接基数 |
+| 草拟 SQL | 检查一对多关联是否放大金额 |
+| 校验 | 区分语法正确与业务正确 |
+| 执行与回答 | 与订单级别基准逐行对照 |
+
+```text
+join → compiles → 90 → wrong
+distinct → compiles → 30 → wrong
+exists → compiles → 60 → matches
+```
 
 ---
 
@@ -21398,6 +22455,23 @@ isotopo studio draft/project.isotopo.json
 
 [English](/examples/layered-platform)
 
+## 复现这张图
+
+下面使用仓库中的原始样例。先在空目录取得代码并构建工具，再复制图源。保留原始文件以便检查修改前后的路径。
+
+```bash
+git clone https://github.com/NexusFox88/iso-topology
+cd iso-topology
+git rev-parse HEAD
+go build -o isotopo ./cmd/isotopo
+./isotopo render samples/topology/platform-board/input.yaml ./out-platform-board
+```
+
+```bash
+./isotopo validate samples/topology/platform-board/input.yaml
+./isotopo render --projection top samples/topology/platform-board/input.yaml ./out-plan
+```
+
 ---
 
 ## 异步生成报表 · 任务什么时候才可以标成完成？
@@ -21411,13 +22485,45 @@ Source: https://iso-topology.beauty/zh/examples/microservices
 
 [下载可编辑模板](/assets/gallery/microservices.yaml) · [复制给 Agent 的修改要求](/zh/guides/start-from-gallery#microservices) · [打开原图](/assets/cases/report-generation.svg)
 
+## 客户第一次拿到的是任务编号
+
+Reports API 验证身份和报表范围，用幂等键创建任务。在同一笔数据库事务中写入任务和待发送事件，提交后再返回编号。负责投递的进程如果在发出事件后、记下成功状态前崩溃，就可能重复投递。Worker 按任务 ID 领取工作，重复消息也要能安全处理。
+
+## 上传成功，状态更新失败怎么办？
+
+黄色路径带来工作，蓝色路径提供本次报表的数据快照。沿红色构建器读到白色对象存储，确认文件写完后，绿色路径才记录 `ready` 和对象引用。上传与更新之间如果中断，按稳定的对象键或任务版本核对已有文件，再决定是否补写状态。
+
+前端轮询同一个任务。API 每次都要复核归属，等待期间返回进度或重试提示。用图里的 `rpt_42` 分别追查任务行、源数据和生成文件，检查下载路径只在文件就绪后开放。
+
 ## 在副本里试一次
 
 把 PDF 改成导出对账单。标出写文件和更新状态的先后，保留后台执行与下载两个阶段。
 
 把写文件这一步标成失败。沿状态和下载路径反查，失败分支不应抵达可下载状态。
 
-[在 Studio 里操作](/zh/guides/studio) · [交付两种视图](/zh/guides/deliver) · [English](/examples/microservices)
+## 复现这张图
+
+[安装 CLI](/zh/getting-started/01-install)，在下载的模板所在目录执行。将命令中的文件名与下载文件保持一致。
+
+```bash
+isotopo validate microservices.yaml
+isotopo render microservices.yaml ./out-report
+isotopo serve microservices.yaml
+```
+
+[在 Studio 里操作](/zh/guides/studio) · [交付两种视图](/zh/guides/deliver) ·
+
+## 将提交和取回拆成两次请求
+
+[提交报表任务](/assets/cases/report-submit.svg) · [图源](/assets/cases/report-submit.json)
+
+提交调用成功时，系统可能刚接收任务。记录它返回的任务 ID。让 Worker 暂时停止，检查 API 是否还能接受任务，队列中的工作能否在恢复后继续。
+
+[取回报表](/assets/cases/report-retrieve.svg) · [图源](/assets/cases/report-retrieve.json)
+
+换一个用户查询同一任务 ID，检查返回范围。对照状态查询与结果下载两条路径，它们都要校验调用者和任务的归属。
+
+[English](/examples/microservices)
 
 ---
 
@@ -21437,6 +22543,26 @@ Source: https://iso-topology.beauty/zh/examples/multi-tenant-saas
 新增租户 C，使用独立服务与数据库。保留共享网关和身份服务，检查租户 A、B 没有连到 C 的库。
 
 在新增租户后从每一个数据库逆向追踪。若任一独立数据库出现其他租户的服务连接，先核对边界再交付。
+
+## 复现这张图
+
+## 沿链路逐项核对
+
+| 请求 | 预期行为 | 验证依据 |
+|---|---|---|
+| A 读取自己的记录 | A 的服务使用本租户凭证 | 租户上下文和数据访问记录 |
+| A 将 URL 改成 B 的记录 ID | 拒绝访问 | 使用 A 的登录身份和 B 的记录 ID 实测 |
+| 后台任务恢复 | 保留经过校验的租户上下文 | 任务载荷、执行身份与凭证范围 |
+| 用户属于多个租户 | 校验当前选择及成员关系 | 切换租户前后分别检查请求和缓存 |
+
+参阅 [AWS 关于按需隔离的说明](https://docs.aws.amazon.com/wellarchitected/latest/saas-lens/targeted-isolation.html)，将共享入口与独立数据边界分别验证。
+
+[安装 CLI](/zh/getting-started/01-install)，在下载的模板所在目录执行。将命令中的文件名与下载文件保持一致。
+
+```bash
+isotopo validate tenant-isolation.yaml
+isotopo serve tenant-isolation.yaml
+```
 
 [在 Studio 里操作](/zh/guides/studio) · [交付两种视图](/zh/guides/deliver) · [English](/examples/multi-tenant-saas)
 
@@ -21459,7 +22585,23 @@ Source: https://iso-topology.beauty/zh/examples/posthog-event-factory
 
 在回放存储前标记故障。检查图中已有的分析数据还能不能被查询，并写出需要单独确认的开关依赖。
 
-[在 Studio 里操作](/zh/guides/studio) · [交付两种视图](/zh/guides/deliver) · [English](/examples/posthog-event-factory)
+## 复现这张图
+
+[安装 CLI](/zh/getting-started/01-install)，在下载的模板所在目录执行。将命令中的文件名与下载文件保持一致。
+
+```bash
+isotopo validate posthog-event-factory.yaml
+isotopo render posthog-event-factory.yaml ./out-posthog-event-factory
+isotopo serve posthog-event-factory.yaml
+```
+
+[在 Studio 里操作](/zh/guides/studio) · [交付两种视图](/zh/guides/deliver) ·
+
+## 用一条事件核对漏斗
+
+选取一个可识别的事件，检查客户端触发、摄取、存储和报表查询使用的事件名与身份。重复投递一次相同的标识，观察计数是否改变。将采集时间与处理时间分别记录，避免把延迟到达的事件当成当天新增行为。
+
+[English](/examples/posthog-event-factory)
 
 ---
 
@@ -21480,7 +22622,27 @@ Source: https://iso-topology.beauty/zh/examples/rag-pipeline
 
 选一个旧答案，记录索引中的版本、检索到的片段和发给模型的内容。找出第一次出现差异的位置。
 
-[在 Studio 里操作](/zh/guides/studio) · [交付两种视图](/zh/guides/deliver) · [English](/examples/rag-pipeline)
+## 复现这张图
+
+[安装 CLI](/zh/getting-started/01-install)，在下载的模板所在目录执行。将命令中的文件名与下载文件保持一致。
+
+```bash
+isotopo validate rag-two-paths.yaml
+isotopo render rag-two-paths.yaml ./out-rag
+isotopo serve rag-two-paths.yaml
+```
+
+```bash
+isotopo render --projection top rag-two-paths.yaml ./out-rag-plan
+```
+
+[在 Studio 里操作](/zh/guides/studio) · [交付两种视图](/zh/guides/deliver) ·
+
+## 用一次回答核对两条路径
+
+打开[完整图源](/assets/cases/rag-glass.json)，从文档向索引追踪切分、向量化与写入，再从问题向模型追踪召回与回答。把同一个片段的版本记录在检索返回与模型输入里，检查中间有没有过滤或截断。[用四个对照样本排查](/zh/examples/google-cloud-rag-evaluation)。
+
+[English](/examples/rag-pipeline)
 
 ---
 
@@ -21501,7 +22663,33 @@ Source: https://iso-topology.beauty/zh/examples/regional-disaster-recovery
 
 把正常版本与切换方案分开保存。核对切换后只有一个写入目标，列出还需要从运行指标确认的恢复点。
 
-[在 Studio 里操作](/zh/guides/studio) · [交付两种视图](/zh/guides/deliver) · [English](/examples/regional-disaster-recovery)
+## 复现这张图
+
+## 沿链路逐项核对
+
+| 切换步骤 | 放行前核对 |
+|---|---|
+| 隔离原写入端 | 旧主库是否已经不能再接受写入？ |
+| 检查恢复点 | 复制位置、时间差和预计损失是否可接受？ |
+| 提升备用节点 | 新写入端、依赖与凭证是否就绪？ |
+| 切换流量 | 合成读写、延迟和错误率是否正常？ |
+
+[安装 CLI](/zh/getting-started/01-install)，在下载的模板所在目录执行。将命令中的文件名与下载文件保持一致。
+
+```bash
+isotopo validate regional-recovery.yaml
+isotopo serve regional-recovery.yaml
+```
+
+[在 Studio 里操作](/zh/guides/studio) · [交付两种视图](/zh/guides/deliver) ·
+
+## 切换后再读一遍
+
+[![切换后的写入与恢复路径](/assets/cases/regional-recovery-failover.png)](/assets/cases/regional-recovery-failover.svg)
+
+[下载切换后图源](/assets/cases/regional-recovery-failover.json)。圈出唯一能写入的数据库。从每个客户端开始走一遍，确认没有请求回到旧主库。实际切换还要核对复制位置、旧主库隔离记录和应用写入测试。
+
+[English](/examples/regional-disaster-recovery)
 
 ---
 
@@ -21522,7 +22710,29 @@ Source: https://iso-topology.beauty/zh/examples/snowflake-schema
 
 比较星型模型里的同一个查询。从事实表出发数一遍到达品类所需的连接，检查是否意外增加了第二条关联路径。
 
-[在 Studio 里操作](/zh/guides/studio) · [交付两种视图](/zh/guides/deliver) · [English](/examples/snowflake-schema)
+## 复现这张图
+
+[安装 CLI](/zh/getting-started/01-install)，在下载的模板所在目录执行。将命令中的文件名与下载文件保持一致。
+
+```sql
+SELECT c.category_name, SUM(f.net_amount) AS sales
+FROM fact_sales AS f
+JOIN dim_product AS p ON p.product_key = f.product_key
+JOIN dim_category AS c ON c.category_key = p.category_key
+GROUP BY c.category_name;
+```
+
+[在 Studio 里操作](/zh/guides/studio) · [交付两种视图](/zh/guides/deliver) ·
+
+## 用字段关系复核图上的箭头
+
+![逻辑表之间的主外键关系](/assets/cases/snowflake-schema-logical.svg)
+
+[字段图源](/assets/cases/snowflake-schema-logical.json) · [查看练习 SQL](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/cases/snowflake-schema.sql)
+
+从事实表沿商品维度继续追踪到品类。检查每级的主键和外键，并在每一步对比事实行数与金额。遇到同一个下级成员对应多个上级成员时，先确认业务上的多重归属规则。 在隔离的练习数据库中查看示例定义后再运行。
+
+[English](/examples/snowflake-schema)
 
 ---
 
@@ -21543,7 +22753,28 @@ Source: https://iso-topology.beauty/zh/examples/star-schema
 
 把门店所在城市补到门店维度。确认事实表仍然只通过门店键关联，汇总前后的事实行数需要用数据校验。
 
-[在 Studio 里操作](/zh/guides/studio) · [交付两种视图](/zh/guides/deliver) · [English](/examples/star-schema)
+## 复现这张图
+
+[安装 CLI](/zh/getting-started/01-install)，在下载的模板所在目录执行。将命令中的文件名与下载文件保持一致。
+
+```sql
+SELECT p.category_name, SUM(f.net_amount) AS sales
+FROM fact_sales AS f
+JOIN dim_product AS p ON p.product_key = f.product_key
+GROUP BY p.category_name;
+```
+
+[在 Studio 里操作](/zh/guides/studio) · [交付两种视图](/zh/guides/deliver) ·
+
+## 用字段关系复核图上的箭头
+
+![逻辑表之间的主外键关系](/assets/cases/star-schema-logical.svg)
+
+[字段图源](/assets/cases/star-schema-logical.json) · [查看练习 SQL](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/cases/star-schema.sql)
+
+先确认事实表一行代表什么，再检查外键能否唯一对应每个维度成员。按日期和商品分别汇总，核对连接前后的订单数与金额，防止重复计入。 在隔离的练习数据库中查看示例定义后再运行。
+
+[English](/examples/star-schema)
 
 ---
 
@@ -21563,6 +22794,24 @@ Source: https://iso-topology.beauty/zh/examples/webhook-failure-handling
 替换事件提供方，把签名拒绝与处理失败分开，持久化以后才确认接收。
 
 分别模拟签名错误和下游超时。只有后者应该进入重试，重放同一个事件时再核对幂等键。
+
+## 复现这张图
+
+## 沿链路逐项核对
+
+| 故障 | 应对方式 | 验证重点 |
+|---|---|---|
+| 签名错误 | 拒绝并停止处理 | 是否写入了业务数据 |
+| 未能持久保存回执 | 不确认成功 | 对方能否安全重投 |
+| 处理阶段短暂失败 | 保留事件标识并重试 | 是否重复产生了副作用 |
+| 超过重试次数 | 进入隔离或死信队列 | 能否追踪原因并安全重放 |
+
+[安装 CLI](/zh/getting-started/01-install)，在下载的模板所在目录执行。将命令中的文件名与下载文件保持一致。
+
+```bash
+isotopo validate webhook-recovery.yaml
+isotopo serve webhook-recovery.yaml
+```
 
 [在 Studio 里操作](/zh/guides/studio) · [交付两种视图](/zh/guides/deliver) · [English](/examples/webhook-failure-handling)
 
@@ -22837,11 +24086,11 @@ Source: https://iso-topology.beauty/zh/gallery
 
 </section>
 
-<nav className="iso-collection-footer" aria-label="继续探索">
+<div role="navigation" className="iso-collection-footer" aria-label="继续探索">
 
-<a href="/zh/guides/animate-a-path">演示请求路径 ↗</a><a href="/zh/solutions">对照两种视图 ↗</a><a href="/zh/guides/studio">在 Studio 中编辑 →</a><a href="/zh/solutions">场景详解 →</a><a href="/zh/blog">阅读工程博客 →</a>
+<a href="/zh/guides/animate-a-path">演示请求路径 ↗</a><a href="/zh/solutions">对照两种视图 ↗</a><a href="/zh/guides/studio">在 Studio 中编辑 →</a><a href="/zh/quickstart">快速开始</a><a href="/zh/agent/SAMPLES">更多图源</a><a href="/zh/guides/scene-design">设计场景</a><a href="/zh/guides/switch-shutdown">打印机架图</a><a href="/zh/guides/add-cache-without-reflow">添加缓存</a><a href="/zh/blog">阅读工程博客 →</a><a href="/gallery" hrefLang="en" lang="en">English</a>
 
-</nav>
+</div>
 
 </div>
 
@@ -22950,46 +24199,427 @@ v0.17.0 起，Go 模块路径统一为 `github.com/NexusFox88/iso-topology`。
 
 预编译版无需 Go；请使用上方稳定版入口，下载对应系统与 CPU 的包，并按同一发行版的 checksums.txt 校验。
 
-## 从当前源码安装
+## 使用 Go 安装
+
+先安装 Go 1.25 或更高版本。以下命令安装最新发行版的 CLI。
 
 ```bash
 go install github.com/NexusFox88/iso-topology/cmd/isotopo@latest
-go install github.com/NexusFox88/iso-topology/cmd/isotopo-mcp@latest
 ```
 
-文档对应 main；`@latest` 对应最新标签版本。需要可复现构建时，固定已验证的标签或提交。源码与发行版统一在 [NexusFox88/iso-topology](https://github.com/NexusFox88/iso-topology) 维护。
-
-## 查找命令安装位置
+在 macOS 或 Linux 中将默认目录加入 PATH。
 
 ```bash
-go env GOBIN GOPATH
-```
-
-GOBIN 非空时使用它；否则使用 GOPATH 下的 `bin`。将该目录加入系统 PATH。macOS/Linux 使用对应 shell 配置；Windows 在环境变量设置中加入目录，并重新打开终端。
-
-```bash
+export PATH="$HOME/go/bin:$PATH"
 isotopo capabilities
 ```
 
-命令输出 JSON 即说明 CLI 可启动。capabilities 的 version 是能力契约版本，不等于发行标签。
+Windows PowerShell 使用下列写法。自定义过 GOBIN 时，先用 `go env GOBIN GOPATH` 确认目录。
 
-## 从源码构建
+```powershell
+$env:Path += ";$HOME\go\bin"
+isotopo capabilities
+```
+
+## 从源码构建与测试
 
 ```bash
 git clone https://github.com/NexusFox88/iso-topology
 cd iso-topology
-git rev-parse HEAD
 go build -o isotopo ./cmd/isotopo
+./isotopo render samples/topology/microservice/input.d2 ./out
 ```
 
-Windows 可使用 `go build -o isotopo.exe ./cmd/isotopo`。记录提交以复现后续结果。
+```bash
+go test ./...
+```
 
-[用 Agent 画图](/zh/quickstart) · [手动编辑](/zh/guides/manual-quickstart) · [命令行出图](/zh/guides/cli-quickstart) · [完整安装参考（英文）](/getting-started/01-install)
+## 在 Go 应用中使用
+
+在已有模块目录加入依赖。
+
+```bash
+go get github.com/NexusFox88/iso-topology@latest
+```
+
+下面是函数片段，完整程序见[四种接口的运行示例](/zh/reference/examples)。
+
+```go
+import isotopo "github.com/NexusFox88/iso-topology"
+
+func renderScene(yamlBytes []byte) (string, error) {
+    doc, err := isotopo.Parse(yamlBytes)
+    if err != nil {
+        return "", err
+    }
+    return isotopo.RenderWithCanvas(
+        doc.Scene(),
+        doc.Theme,
+        doc.Canvas,
+        doc.Annotations,
+    ), nil
+}
+```
+
+只有在调试本地 D2 副本时才需要在 `go.mod` 里覆盖模块路径。
+
+```go.mod
+// uncomment in go.mod
+replace oss.terrastruct.com/d2 => ../path/to/d2/repo
+```
+
+## 确认调用的是正确版本
+
+运行 `isotopo version` 和 `isotopo doctor`。装过多个版本时，用 `command -v isotopo` 或 PowerShell 的 `Get-Command isotopo` 检查实际路径。下列检查还需要 jq。
+
+```bash
+# Quick "everything is wired" check
+isotopo capabilities | jq '{version, shapes: (.shapes | length)}'
+
+# Round-trip render
+echo 'a -> b -> c' > /tmp/test.d2
+isotopo render /tmp/test.d2 /tmp/test-out
+ls /tmp/test-out
+# topology.svg, topology.html, topology.d2, nodes/
+```
+
+## 卸载 Go 安装的 CLI
+
+先检查 `go env GOBIN`。如果输出为空，请使用默认 Go 安装目录并核对实际文件。仅删除确认由你安装的可执行文件。
+
+```bash
+bin="$(go env GOBIN)"
+if [ -z "$bin" ]; then bin="$(go env GOPATH)/bin"; fi
+ls -l "$bin/isotopo"
+rm -i "$bin/isotopo"
+```
+
+[快速开始](/zh/quickstart) · [命令行出图](/zh/guides/cli-quickstart) · [手动编辑](/zh/guides/manual-quickstart)
 
 [English](/getting-started/01-install)
 
 <link rel="alternate" hrefLang="en" href="https://iso-topology.beauty/getting-started/01-install" />
 <link rel="alternate" hrefLang="zh" href="https://iso-topology.beauty/zh/getting-started/01-install" />
+
+---
+
+## 用五个节点画出第一张服务图
+Source: https://iso-topology.beauty/zh/getting-started/02-first-scene
+
+用一份 D2 文件生成 SVG 和 HTML，再通过一次拼写错误学会读诊断。
+
+[安装 CLI](/zh/getting-started/01-install) 后，在空目录把下面的内容保存为 `services.d2`。
+
+```d2
+user:    User { shape: person }
+edge:    Edge LB
+api:     API Gateway
+worker:  Worker
+db:      Database { shape: cylinder }
+
+user   -> edge:    HTTPS
+edge   -> api:     route
+api    -> worker:  enqueue
+worker -> db:      write
+```
+
+## 看懂图源
+
+冒号前是稳定 ID，冒号后是读者看到的名称。`shape` 指定形状。连接写作 `from -> to: label`，标签可省略。可以运行 `isotopo capabilities` 查找合法形状，或看 [D2 语法](/zh/reference/dsl-d2)。
+
+## 生成并打开
+
+```bash
+isotopo render services.d2 ./out
+open ./out/topology.html
+```
+
+`open` 适用于 macOS。其他系统可直接用浏览器打开 `out/topology.html`。从用户入口沿箭头检查服务和存储。需要插入文档时用 `out/topology.svg`，要单独使用组件时查看 `out/nodes/`。
+
+## 故意拼错一次
+
+在副本里把用户声明替换为下面一行，观察形状名。
+
+```d2
+user: User { shape: persen }   # 'persen' instead of 'person'
+```
+
+```bash
+isotopo validate services.d2
+```
+
+检查诊断里的路径、严重程度和建议。将 `persen` 改回 `person`，再校验一次。没有问题后，[给内部服务加上 VPC 边界](/zh/getting-started/03-grouping)。
+
+---
+
+## 给服务加上 VPC 与集群边界
+Source: https://iso-topology.beauty/zh/getting-started/03-grouping
+
+先用 D2 嵌套描述归属，再用 YAML 控制分组内部的排列和间距。
+
+继续使用[上一节的五个节点](/zh/getting-started/02-first-scene)。把入口保留在外面，将 API、后台任务和数据库放进同一块带标题的区域。
+
+## 用 D2 表达归属
+
+将 `services.d2` 改为下面的内容。
+
+```d2
+user:  User { shape: person }
+edge:  Edge LB
+
+vpc: AWS VPC {
+  api:    API Gateway
+  worker: Worker
+  db:     Database { shape: cylinder }
+}
+
+user    -> edge:        HTTPS
+edge    -> vpc.api:     route
+vpc.api -> vpc.worker:  enqueue
+vpc.worker -> vpc.db:   write
+```
+
+```bash
+isotopo render services.d2 ./out
+open ./out/topology.html
+```
+
+打开 `out/topology.html`。检查三个内部服务都在 VPC 面板上。外部箭头通过 `vpc.api` 这样的完整路径引用内部部件。移动节点到新分组后，要同步修改跨组连接。
+
+## 从集群继续划分区域
+
+```d2
+cluster: Kubernetes Cluster {
+  region_a: Region A {
+    pod: API Pod
+    cache: Cache { shape: cylinder }
+  }
+  region_b: Region B {
+    pod: API Pod
+    cache: Cache { shape: cylinder }
+  }
+}
+```
+
+通过层级路径区分不同区域里同名的节点。嵌套层数增加时，先看读者能否追踪跨区路径，再决定是否要拆成两张图。
+
+## 用 YAML 指定内部排列
+
+需要分别控制标题、内边距和排列方式时，保存以下内容为 `scene.yaml`，运行 `isotopo render scene.yaml out`。
+
+```yaml
+nodes:
+  scene:
+    shape: composite
+    parts:
+      - id: vpc
+        shape: group
+        label:  "AWS VPC"
+        layout: {mode: row, gap: 1.5}
+        parts:
+          - id: api
+            shape: rectangle
+            geom:  {w: 120, d: 80, h: 30}
+            label: API
+          - id: db
+            shape: cylinder
+            geom:  {w: 100, d: 100, h: 36}
+            label: DB
+```
+
+将下面的监控节点加入外层 `parts`，与 `vpc` 同级。这样它会相对整个分组定位，容器随内部组件变大时，监控节点也能跟随。
+
+```yaml
+      - id: monitor
+        shape: rectangle
+        place: {rightOf: vpc, gap: 2}
+        geom:  {w: 100, d: 100, h: 40}
+        label: Monitoring
+```
+
+用 `isotopo validate scene.yaml` 检查引用，再看[副本和标注](/zh/getting-started/04-replicas-annotations)。
+
+---
+
+## 用副本和标注解释服务容量
+Source: https://iso-topology.beauty/zh/getting-started/04-replicas-annotations
+
+用 YAML 堆叠三个副本，指定连接落在哪一层，并为其中一个添加说明。
+
+服务有三个副本时，可以只维护一份部件定义。`stack` 沿高度方向生成副本，`annotations` 在画面上添加带引导线的说明。这两个示例使用 YAML。
+
+## 堆叠三个副本
+
+保存为 `scene.yaml`。
+
+```yaml
+nodes:
+  scene:
+    shape: composite
+    parts:
+      - id: pod
+        shape: rectangle
+        geom: {w: 100, d: 100, h: 36}
+        label: "API Pod"
+        stack: {count: 3, gap: 10}
+```
+
+```bash
+isotopo render scene.yaml ./out
+open ./out/topology.html
+```
+
+底层保留原 ID `pod`。上两层依次为 `pod` 加上波浪号和序号 1、2。连接可以指向其中任一层。以下是包含 `edge` 节点时的连接片段。
+
+```yaml
+connectors:
+  - {from: edge, to: pod}      # bottom layer (default)
+  - {from: edge, to: pod~2}    # top layer
+```
+
+## 指向指定副本
+
+把标注放在文档根级，用 `anchor` 引用目标副本。换行符可以把副本数量和资源说明分开。
+
+```yaml
+annotations:
+  - anchor: pod~2
+    side: top
+    text: "3 replicas\nrolling update"
+    fontSize: 11
+```
+
+## 用背景帮助判断方向
+
+```yaml
+canvas:
+  background: "#FAFBFC"
+  grid: iso
+  gridColor: "#E2E6EE"
+  gridStep: 36
+```
+
+## 合并为完整图源
+
+下面的示例可以独立保存。重新渲染，检查每个箭头的终点，确认标签没有挡住最上层副本。
+
+```yaml
+canvas: {background: "#FAFBFC", grid: iso, gridColor: "#E2E6EE"}
+
+theme:
+  palette: {top: "#FFFFFF", left: "#7E94B5", right: "#A6B7D2"}
+  stroke:  {color: "#1F2937", width: 1.2}
+  text:    {family: Inter, size: 12, weight: "600", color: "#1F2937"}
+
+nodes:
+  scene:
+    shape: composite
+    parts:
+      - id: pod
+        shape: rectangle
+        geom:   {w: 100, d: 100, h: 36}
+        label:  "API Pod"
+        style:
+          palette: {top: "#3B82F6", left: "#1D4ED8", right: "#2563EB"}
+          text:    {color: "#FFFFFF"}
+        stack:   {count: 3, gap: 10}
+
+annotations:
+  - anchor: pod~2
+    side: top
+    text: "3 replicas\nrolling update"
+    fontSize: 11
+```
+
+接下来可[导出到 README、幻灯片或 PDF](/zh/getting-started/05-publishing)。
+
+---
+
+## 在 README 里发布一张可持续更新的架构图
+Source: https://iso-topology.beauty/zh/getting-started/05-publishing
+
+保留可编辑的来源，为 GitHub、文档站、幻灯片和打印选择适合的文件。
+
+[下载示例 YAML](/assets/readme-starter.yaml) · [查看原图](/assets/readme-starter.svg)
+
+![客户端通过 API 读写数据库](/assets/readme-starter.png)
+
+## 在 Studio 中修改
+
+将示例保存为 `architecture.yaml`，在该目录运行以下命令。
+
+```bash
+isotopo studio architecture.yaml
+```
+
+打开终端打印的本地地址。把示例服务替换成自己的组件，按实际请求方向检查连线，确认保存成功。编辑器会写回打开的文件，想保留原图时请先复制。
+
+## 把图源和图片放在一起
+
+从 Studio 导出 SVG，将它和对应 YAML 放入仓库。
+
+```text
+README.md
+docs/
+  architecture.svg
+  architecture.yaml
+```
+
+在 README 加入相对路径。把分支推到自己的仓库后，在实际阅读页面检查字体和缩放。
+
+```markdown
+![Service architecture](docs/architecture.svg)
+```
+
+下次打开图源继续修改，重新导出同名 SVG。
+
+```bash
+isotopo studio docs/architecture.yaml
+```
+
+需要保留后续布局时，用设计命令同时生成工程文件。
+
+```bash
+isotopo design docs/architecture.yaml ./out
+```
+
+保存 `project.isotopo.json`，让下一位编辑者从这份工程继续。只需要静态图片的读者可以直接看 SVG。
+
+## 文档网站与知识库
+
+```bash
+isotopo render input.yaml ./out
+```
+
+```markdown
+![Service architecture](./out/topology.svg)
+```
+
+用于 GitHub、Obsidian、MkDocs、Docusaurus 或 Mintlify 时，按实际目录调整链接。检查发布平台能否直接显示 SVG。平台过滤 SVG、字体或内嵌内容时，可以改用 PNG。`topology.html` 可供浏览器查看，不能替代本机文件编辑服务。
+
+## 幻灯片与打印
+
+安装 resvg 或 ImageMagick 后生成 PNG，按投影尺寸查看文字。
+
+```bash
+isotopo snapshot input.yaml ./out
+```
+
+安装 Inkscape 后可从同一份 SVG 转为 PDF。
+
+```bash
+inkscape out/topology.svg --export-type=pdf --export-filename=out/topology.pdf
+```
+
+## 单独引用某个部件
+
+查看 `out/nodes/` 下的独立图片和来源。交给 Agent 时同时提供图源、需要调整的节点 ID 和应保留的连接。源文件改动后重新生成，不要只改导出的 SVG。
+
+<span id="readme-ci" />
+
+## 持续检查 README
+
+可参考[实际 CI 示例仓库](https://github.com/NexusFox88/iso-topology-diagrams-example)。固定渲染器版本，在提交里同时审查图源和新图。需要追查差异时，先看[输出文件](/zh/reference/output-layout)，再做[质量检查](/zh/guides/quality)。
 
 ---
 
@@ -23170,7 +24800,11 @@ Agent 用 `isotopo design` 创建项目；你想亲手调整时，用 `isotopo s
 3. 用自然语言要求出图，打开返回的 SVG，并确认项目已保存。
 4. 再要求一次修改，确认图片和项目同步更新。想亲手调时[转到 Studio](/zh/quickstart)。
 
-[官方配置依据与英文说明](/agent/clients#client-configuration-references)
+## 客户端配置依据
+
+不同版本的客户端可能使用不同配置路径。按需查阅对应的官方说明。
+
+[Cursor](https://cursor.com/docs/context/mcp), [Gemini CLI](https://geminicli.com/docs/tools/mcp-server/), [Copilot / VS Code](https://code.visualstudio.com/docs/agents/reference/mcp-configuration), [OpenCode](https://opencode.ai/docs/mcp-servers/), [Kiro](https://kiro.dev/docs/mcp/configuration/), [Antigravity](https://antigravity.google/docs/mcp/), [Claude Desktop](https://modelcontextprotocol.io/docs/2026-07-28/develop/connect-local-servers), [Roo Code](https://docs.roocode.com/features/mcp/using-mcp-in-roo), [Cline](https://docs.cline.bot/mcp/mcp-overview), [Windsurf / Devin Local](https://docs.windsurf.com/windsurf/cascade/mcp).
 
 ---
 
@@ -23272,6 +24906,98 @@ npx --yes --package=@nexusfox88/iso-topology@latest isotopo design orders-queued
 将 `out/aws/topology.svg` 放进文档，保留 `out/aws/project.isotopo.json`，方便[下次在 Studio 中继续编辑](/zh/guides/studio)。
 
 要画自己的系统，可以先[从代码追踪一条请求](/zh/guides/architecture-diagrams-from-code)，再[补充云资源边界和连接端口](/zh/guides/cloud-services)。[插入队列的完整示例](/zh/articles/edit-architecture-diagrams-with-ai)介绍了怎样逐行核对改动。
+
+---
+
+## 让 Agent 画第一版，自己调整后再交回去
+Source: https://iso-topology.beauty/zh/guides/ai-architecture-diagram-workflow
+
+从三节点架构开始，加上缓存，保留手工位置，并把同一版图源和 SVG 一起发布。
+
+[打开快速开始](/zh/quickstart) · [下载初始图源](/assets/readme-starter.yaml) · [下载缓存版本](/assets/service-with-cache.yaml)
+
+## 先确定交付物
+
+图源记录组件和关系，布局状态记录摆放，SVG 给读者看。保留同一版本的三者，下一次修改才有可靠起点。
+
+![初始服务路径](/assets/readme-starter.svg)
+
+## 1. 创建第一版
+
+如果机器上有 Go，且安装目录已经加入 PATH，可以直接安装 CLI。其他方式见[安装说明](/zh/getting-started/01-install)。
+
+```bash
+go install github.com/NexusFox88/iso-topology/cmd/isotopo@latest
+```
+
+将以下内容保存为 `architecture.yaml`。只描述架构，让引擎处理测量、布局与布线。
+
+```yaml
+# Architecture only. The engine supplies presentation and layout.
+nodes:
+  scene:
+    shape: composite
+    parts:
+      - {id: user, shape: rectangle, label: "Client"}
+      - {id: api, shape: rectangle, label: "API"}
+      - {id: db, shape: cylinder, label: "Database"}
+    connectors:
+      - {from: user, to: api, routing: orthogonal}
+      - {from: api, to: db, routing: orthogonal}
+```
+
+```bash
+isotopo design architecture.yaml out/first
+```
+
+打开 `out/first/topology.svg`，检查箭头，再看 `report.json`。`project.isotopo.json` 将图源和布局状态打包在一起，适合继续编辑。
+
+## 2. 只要求一项变更
+
+请 Agent 从磁盘重读图源和布局状态，增加一个 ID 为 `cache` 的圆柱节点，以及 API 到缓存的连线。保留原有 ID、名称、注释和连接。以下英文指令可以直接复制。
+
+```text
+Read architecture.yaml and out/first/layout-state.json from disk.
+Add a cylinder component with ID cache and label Cache.
+Add an API-to-Cache connection. Keep the existing IDs, labels,
+connections and comments. Do not invent any other services.
+Save the revised source to architecture.yaml.
+Run isotopo design --state out/first/layout-state.json architecture.yaml out/cache.
+Inspect the returned report and the actual SVG, including every arrow.
+Return source, SVG and project paths and any remaining issues.
+```
+
+在终端复现同一次布局时，使用上次的状态。
+
+```bash
+isotopo design --state out/first/layout-state.json architecture.yaml out/cache
+```
+
+![保留原有连接并新增缓存](/assets/service-with-cache.svg)
+
+对照两版，逐条核实 API 原有的数据库请求是否仍在，新增的箭头有没有反向。
+
+## 3. 人工修改后再继续
+
+```bash
+isotopo serve out/cache/project.isotopo.json
+```
+
+移动缓存，等 Studio 保存完成。让 Agent 重新读取 `out/cache/project.isotopo.json`，从这个文件继续。原始 YAML 没有刚才的手工位置。
+
+## 4. 发布同一版结果
+
+用最终工程生成 SVG，检查校验结果和手工移动的位置。将最终图片放入仓库中对应的路径。
+
+```markdown
+![Service architecture](docs/architecture.svg)
+```
+
+## 如果结果和预期不同
+
+Codex 和 Claude Code 均可按此流程操作，前提是能访问工程和调用工具。第二次修改丢失时先核对读取的文件与保存时间。从仓库推导架构时，要求 Agent 标出推断，逐条检查重要的跨服务调用。
+
+[保持手工位置](/zh/guides/preserve-diagram-layout) · [命令行参考](/zh/reference/cli) · [Studio](/zh/guides/studio)
 
 ---
 
@@ -23473,7 +25199,7 @@ isotopo drift before.isotopo.json bindings.yaml --kubernetes cluster.yaml --terr
 
 ## 建模后再渲染
 
-从[构图指南](./build.md)或[现有示例](../../agent/SAMPLES.md)开始，保持节点 ID 稳定，在说明中明确箭头含义。将模型保存为 `architecture.yaml` 后使用：
+从[构图指南](./build.md)或[现有示例](/zh/agent/SAMPLES)开始，保持节点 ID 稳定，在说明中明确箭头含义。将模型保存为 `architecture.yaml` 后使用：
 
 ```bash
 isotopo validate architecture.yaml
@@ -23491,7 +25217,7 @@ isotopo serve architecture.yaml
 
 应用代码变化时，在同一个评审中更新证据记录和图源，并由了解该部分系统的人确认关系。保留检查版本和未决问题，下一位贡献者才能接着维护。
 
-[开源工具选型](./open-source-architecture-diagram-tools.md) · [本地渲染与数据边界](./local-rendering-and-data.md) · [Agent 工作流](../../agent/workflow.md)
+[开源工具选型](./open-source-architecture-diagram-tools.md) · [本地渲染与数据边界](./local-rendering-and-data.md) · [Agent 工作流](/zh/agent/workflow)
 
 若尚未分清逻辑应用与部署实例，可先[选择架构视图](./choose-architecture-view.md)，再让 Agent 开始构图。
 
@@ -23541,7 +25267,7 @@ isotopo serve input.yaml
 
 使用稳定 ID 连接组件。`orthogonal` 沿等距轴布线；`orthogonal2` 可尝试避障。手动端口和途经点表达明确意图，也会限制自动修复。
 
-同一高度、使用自动端点的 `orthogonal` 连线会优先尝试畅通的直线或单次转弯路径，并检查等距投影中的实际组件轮廓和其他连线。无需手动添加路径点来启用；[微服务示例](/examples/microservices)展示了未修改 D2 图源的默认结果。显式端口、连接面、弯折和路径点仍保留作者意图，跨高度连线保留升降段。
+同一高度、使用自动端点的 `orthogonal` 连线会优先尝试畅通的直线或单次转弯路径，并检查等距投影中的实际组件轮廓和其他连线。无需手动添加路径点来启用；[微服务示例](/zh/examples/microservices)展示了未修改 D2 图源的默认结果。显式端口、连接面、弯折和路径点仍保留作者意图，跨高度连线保留升降段。
 
 主题统一默认颜色与文字；preset 复用重复组件风格。用轮廓、比例、面分区和克制的色彩表达真实差异；同级节点保持同等视觉权重，避免装饰性发光。长文字使用注释或屏幕方向标签。
 
@@ -23559,13 +25285,13 @@ isotopo snapshot input.yaml ./out
 
 SVG 用于支持矢量的文档；PNG 用于需要位图的场景。PDF 需要外部转换器。保存作者源码，以便下一次修改。
 
-[格式参考（英文）](/guides/choose-format) · [布局指南（英文）](/guides/layout) · [主题参考](/zh/reference/dsl-theme) · [导出指南（英文）](/getting-started/05-publishing)
+[格式参考](/zh/guides/choose-format) · [布局指南](/zh/guides/layout) · [主题参考](/zh/reference/dsl-theme) · [导出指南](/zh/getting-started/05-publishing)
 
 ## 正文面板与用途
 
 `isotopo design --purpose overview architecture.yaml out` 面向 960px 的 README；
 `explanation` 使用 1280px，`deployment` 使用 1600px 并增加自动候选的连线空间。
-`--width` 可指定目标宽度。Studio 和[本地浏览器构建](/guides/local-browser-build)中的用途选择使用同一引擎，
+`--width` 可指定目标宽度。Studio 和[本地浏览器构建](/zh/guides/local-browser-build)中的用途选择使用同一引擎，
 项目文件保存用途与宽度，后续编辑、撤销和重开都保留它们。用途不会删减架构。
 
 未指定主题、尺寸和内容布局的矩形正文节点默认采用浅层信息面板。
@@ -23675,6 +25401,44 @@ go build -o isotopo ./cmd/isotopo
 让 Agent 起草时，要求它列出待核实的关系，留给评审确认。
 
 [比较开源工具](./open-source-architecture-diagram-tools.md) · [构图、样式与导出](./build.md) · [从代码依据到架构图](./architecture-diagrams-from-code.md)
+
+---
+
+## D2、YAML 和 JSON 怎么选
+Source: https://iso-topology.beauty/zh/guides/choose-format
+
+从一份关系图开始，根据谁来编辑、是否需要修复和如何控制布局选择格式。
+
+需要快速表达“谁调用谁”，从 D2 开始。打算用 Studio 拖动、调整几何或修复图源时，建议选 YAML。已有程序会生成结构化对象时，可以用 JSON。
+
+| 任务 | D2 | YAML | JSON |
+|---|---|---|---|
+| 描述节点和关系 | 简短的图语法 | 显式场景模型 | 与 YAML 同构 |
+| 自动布局 | Dagre 或 ELK | 容器与相对定位 | 与 YAML 相同 |
+| 主题、分组和几何 | 支持可转换的子集 | 完整场景语法 | 完整场景语法 |
+| SVG 和俯视图 | 支持 | 支持 | 支持 |
+| 写回自动修复 | 不支持 | 支持 | 不支持 |
+| 在 Studio 中编辑 | 建议改源文件 | 适合画布编辑 | 建议改源文件 |
+
+## 先画一条请求路径
+
+保存为 `services.d2`，运行 `isotopo render services.d2 ./out`。
+
+```d2
+user: User { shape: person }
+api: API Gateway
+db: Database { shape: cylinder }
+user -> api: HTTPS
+api -> db: query
+```
+
+## 想手工调整摆放
+
+下载[完整 YAML](/assets/first-diagram.yaml)，保存为 `input.yaml`，运行 `isotopo serve input.yaml`。观察同样的三个角色如何通过行布局和样式表达。YAML 与 JSON 都用 `canvas`、`theme` 和 `nodes`描述画面。
+
+## 切换格式时保留关系
+
+把 D2 改写为 YAML 时逐一保留 ID、分组与有向连接。迁移后校验图源，再比较两张图上的箭头。涉及注释和手工布局时保留原文件。已有仓库可以参考[如何修改现有图纸](/zh/articles/edit-architecture-diagrams-with-ai)。
 
 ---
 
@@ -23798,7 +25562,7 @@ isotopo studio start.isotopo.json
 
 这张参考图由我们在录屏保存的项目上修改。原来的 `submit → render` 换成了 `submit → queue → render`，五个原有节点的位置都没动。连线拥挤度检查对这些形状的覆盖有限，发布前按实际显示尺寸再看一次箭头。
 
-想看云上的做法，可以[在两个 ECS 服务间加入 SQS](/zh/guides/agent-isometric-cloud-architecture)。需要换个 Agent 接手时，可以看[同一份项目如何在 Codex、Studio 和 Claude Code 之间交接](/agent/skill-handoff)。
+想看云上的做法，可以[在两个 ECS 服务间加入 SQS](/zh/guides/agent-isometric-cloud-architecture)。需要换个 Agent 接手时，可以看[同一份项目如何在 Codex、Studio 和 Claude Code 之间交接](/zh/agent/skill-handoff)。
 
 ## 从保存的云架构图继续
 
@@ -23884,12 +25648,15 @@ isotopo doctor
 
 创建 `services.d2`：
 
-```d2
+```d2 services.d2
 user: User { shape: person }
 api: API Gateway
+worker: Worker
 db: Database { shape: cylinder }
+
 user -> api: HTTPS
-api -> db: query
+api -> worker: enqueue
+worker -> db: write
 ```
 
 ## 3. 渲染
@@ -24147,6 +25914,14 @@ Source: https://iso-topology.beauty/zh/guides/connections
 
 ![用户通过 HTTPS 访问网关，网关向数据库发出查询](/assets/first-diagram.svg)
 
+## 在 Studio 里试拉一条线
+
+用 `isotopo serve input.yaml` 打开场景。悬停在节点上，从显示的端口拖到另一个节点的端口。松开后检查图源中的显式端口引用和 `orthogonal2` 路由。端口连线可用于平面图和等距图。
+
+要移动线段，切到等距图，在没有线条重合的位置拖动。按 Escape 放弃，松开则提交预览并形成一次可撤销的编辑。平面图暂不支持拖动线段。显式 `waypoints3d` 会保留世界坐标中的路径，节点移动后，旧路径可能穿过其他部件。此时先检查手动路径，再做[质量检查](/zh/guides/quality)。
+
+多条自动线路争用通道时，可在画布里选择 **Route coordination → negotiated**。这项策略有搜索上限。若仍有交叉，先给拥挤的一侧留出空间，或只展示这次需要解释的路径。
+
 ## 选择走线
 
 | routing | 适用情况 | 看哪里 |
@@ -24162,6 +25937,26 @@ Source: https://iso-topology.beauty/zh/guides/connections
 
 多条线争用同一通道时，可以在画布选择 **Route coordination → negotiated**。比较修改前后再决定是否保留。在[换线案例](/zh/solutions/office-network)中试一次端口核对，再用[诊断参考](/zh/reference/diagnostics)检查剩余问题。
 
+## 用图源检查路由
+
+将连接列表放在含有相应部件的场景中。检查端点和箭头后再改变布线策略。
+
+```yaml
+connectors:
+  - from: api
+    to: db
+    label: query
+    routing: orthogonal
+    arrow: triangle
+```
+
+需要同时协调多条路径时，在根级画布试用下列配置。
+
+```yaml
+canvas:
+  routing: negotiated
+```
+
 [English](/guides/connections)
 
 ---
@@ -24171,7 +25966,11 @@ Source: https://iso-topology.beauty/zh/guides/current-and-target-architecture
 
 用商品目录读取迁移展示当前、灰度与目标阶段，保留组件身份，明确流量切换、数据归属、验收门槛和回滚决策，附可编辑图源。
 
-“当前”和“目标”告诉评审者要去哪里，中间那张图解释怎么过去。本例逐步把**商品目录读取**移出电商应用，订单与写入继续由原系统负责。[English](../../guides/current-and-target-architecture.md)。
+“当前”和“目标”告诉评审者要去哪里，中间那张图解释怎么过去。本例逐步把**商品目录读取**移出电商应用，订单与写入继续由原系统负责。
+
+## 可下载的对照文件
+
+[可编辑模板](/assets/gallery/catalog-migration.yaml)
 
 在[这次架构路线图讨论](https://www.reddit.com/r/EnterpriseArchitect/comments/1sq0p2x/templates_for_target_architectures_and_roadmapping/)中，提问者希望管理层无需学习建模符号，也能理解目标架构。下面为这类沟通设计一个三阶段教学案例：每一步保留什么、改变什么，以及什么证据允许继续推进。
 
@@ -24285,7 +26084,13 @@ Source: https://iso-topology.beauty/zh/guides/design-architecture-before-terrafo
 
 用 Azure App Service 案例分别画清用户入站、应用出站和 CI 部署路径，检查子网、私有 DNS 与部署入口，附可编辑图源。
 
-数据库能走私网，只回答了一个问题。评审者还需要知道：员工怎么进入应用，构建产物又怎么部署进去。先把这些路径画清楚，再选择 Terraform 资源。[English](../../guides/design-architecture-before-terraform.md)。
+数据库能走私网，只回答了一个问题。评审者还需要知道：员工怎么进入应用，构建产物又怎么部署进去。先把这些路径画清楚，再选择 Terraform 资源。
+
+## 可下载的对照文件
+
+[可编辑模板](/assets/gallery/azure-private-app.yaml)
+
+[English](../../guides/design-architecture-before-terraform.md)。
 
 在[这次 Azure 设计讨论](https://www.reddit.com/r/AZURE/comments/1wcvtz7/built_a_secure_azure_web_app_with_private/)中，评审者指出了一个常见误读：把 VNet Integration 当成私网入站访问；另一个追问是，关闭公网后 CI 如何部署。下面围绕这两个问题重新设计一个教学方案。
 
@@ -24424,11 +26229,11 @@ isotopo render architecture.yaml ./out
 
 运行日期为 2026 年 12 月 2 日，渲染器版本为 `28ee6d3f54e124be3d1af8e14fd96d088dab4bd0`；保留的二进制记录了该版本及干净构建状态。界面截图来自后来形成 [PR #30](https://github.com/NexusFox88/iso-topology/pull/30) 的 playground 开发版本，当前界面可能有细节变化。
 
-第一阶段曾尝试不支持的命令语法和无效 YAML，随后借助能力查询与验证纠正。视频呈现成功阶段，不声称首次尝试就成功。这份维护者演示与[原有比较实验](../../agent/evaluation.md)独立记录。
+第一阶段曾尝试不支持的命令语法和无效 YAML，随后借助能力查询与验证纠正。视频呈现成功阶段，不声称首次尝试就成功。这份维护者演示与[原有比较实验](/zh/agent/evaluation)独立记录。
 
 [产物来源与哈希](../../assets/evidence/2026-12-02/source-handoff/provenance.json)记录了文件和媒体来源。中间改名版本从第二次 Agent 运行开始时读取文件的日志原文恢复；工作文件之后已经被最终版本更新。原始本地会话日志未公开，发布产物不包含本地账号配置。
 
-[Agent 工作流](../../agent/workflow.md) · [本地渲染与数据边界](./local-rendering-and-data.md) · [从代码到架构图](./architecture-diagrams-from-code.md)
+[Agent 工作流](/zh/agent/workflow) · [本地渲染与数据边界](./local-rendering-and-data.md) · [从代码到架构图](./architecture-diagrams-from-code.md)
 
 ---
 
@@ -24510,6 +26315,69 @@ go run ./tools/gen-discovery
 | 图标 | `iso25d/brand_icons.go` | 图标索引 |
 | HTTP | `cmd/isotopo/serve.go` | 浏览器回归 |
 | 公共 Go API | 根目录 `api_*.go` | `tests/compat/` 外部调用测试 |
+
+---
+
+## 从第一次绘图到交付的常见问题
+Source: https://iso-topology.beauty/zh/guides/faq
+
+根据图源、编辑、导出和 Agent 接入中的具体问题查找解决办法。
+
+## 可以直接让 Agent 绘图吗？
+
+可以。先[接入现有客户端](/zh/integrations)。有终端权限时使用 CLI，支持 stdio 时也可以使用 [MCP](/zh/agent/MCP)。
+
+## 能从代码仓库自动生成架构图吗？
+
+让 Agent 检查仓库中的入口、配置和调用关系，再生成图源。引擎可以检查图源和渲染结果，业务依赖仍需用代码、部署配置或运行记录核实。
+
+## 本地渲染是否意味着数据不会离开机器？
+
+渲染器与模型客户端分别运行。请检查客户端发送的上下文、工具输出和模型服务的处理方式。[查看数据边界](/zh/guides/local-rendering-and-data)。
+
+## Agent 生成的图可以继续改吗？
+
+保留 `.isotopo.json` 工程，再用 [Studio](/zh/guides/studio) 打开。只有导出图片时无法恢复完整编辑状态。
+
+## 选 D2、YAML 还是 JSON？
+
+简短关系图用 D2，手动排版和修复用 YAML，程序生成可以用 JSON。[对比支持范围](/zh/guides/choose-format)。
+
+## 怎样表达服务边界和副本？
+
+用[嵌套分组](/zh/getting-started/03-grouping)表达边界，使用 [stack 和标注](/zh/getting-started/04-replicas-annotations)表示副本与数量。
+
+## 每个节点都需要坐标吗？
+
+不需要。先试[自动布局或相对位置](/zh/guides/layout)，只为必须固定的部件指定坐标。
+
+## 为什么拖动之后不再自动排列？
+
+拖动可能将布局关系转换成显式位置。撤销操作，或在副本里[恢复图源声明](/zh/concepts/source-and-layout)。
+
+## Studio 会自动保存吗？
+
+本机服务会将可解析且非空的修改保存到绑定文件。静态 HTML 的草稿保留在浏览器中。查看保存状态后再切换编辑者。
+
+## 标签和连线为什么仍会重叠？
+
+检查可用宽度、手动途经点、标签长度和布局间距。按[质量检查](/zh/guides/quality)逐项排查。
+
+## 为什么有 SVG 却生成不了 PNG？
+
+快照还需要受支持的栅格化工具。运行 `isotopo doctor`，参考[导出指南](/zh/getting-started/05-publishing)。
+
+## 安装 latest 后为何找不到文档中的选项？
+
+网站跟随主分支。运行 `isotopo version`，并确认路径中没有旧版命令。查看[安装说明](/zh/getting-started/01-install)。
+
+## 导出的 SVG 可以直接当编辑器用吗？
+
+SVG 用来展示。交互预览可打开 `topology.html`，需要写回工程时使用 Studio。
+
+## 怎样把绘图能力嵌入自己的应用？
+
+用 [Go API](/zh/reference/api) 在程序内绘图，或查看[应用接入](/zh/guides/embed)。从[最小示例](/zh/reference/examples)开始。
 
 ---
 
@@ -24600,7 +26468,7 @@ PR 只提供产物，不回推生成文件。只修改清单的提交合入 main
 
 把清单用于自己的集群时，按对应部署核对 Pod 标签、selector 和 ownerReferences。
 
-[继续编辑 AI 生成的图](./edit-ai-generated-diagrams.mdx) · [构图指南](./build.md) · [发布图像](../../getting-started/05-publishing.md)
+[继续编辑 AI 生成的图](./edit-ai-generated-diagrams.mdx) · [构图指南](./build.md) · [发布图像](/zh/getting-started/05-publishing)
 
 如果多张图描述不同时间的系统状态，请明确区分：[当前架构与目标架构](./current-and-target-architecture.md)。
 
@@ -24609,6 +26477,74 @@ PR 只提供产物，不回推生成文件。只修改清单的提交合入 main
 在 Studio 的导出菜单中选择**两种视图与工程 → 定位对象**。下载后也可以打开 `views.html`。在图上或对象列表中选中 Till 2，按 → 进入等距图，按 ← 返回。原路径继续高亮，顶面轮廓跟随选中的对象。
 
 带本地图形符号、等高且对齐的长方体设备之间采用直连时，交付包可以包含 `turn.svg`，从平面图到等距图播放一次。其他几何、品牌图标或路由需要不同处理时，定位器直接切换两幅原图。分段绘制的连线或无法嵌入的素材可能不支持交互预览，两幅原始静态图仍会保留。
+
+---
+
+## 让新增节点跟着原来的布局走
+Source: https://iso-topology.beauty/zh/guides/layout
+
+按连接、行列或相对关系摆放组件，了解什么时候需要手动控制坐标。
+
+一组部件遵循同一规律时，在容器上设置 `layout`。两个服务之间的位置关系比整齐排列更重要时，使用 `place`。
+
+| 目标 | 选择 | 示例 |
+|---|---|---|
+| 根据请求路径排列 | `auto` | 布局随连接变化 |
+| 沿同一世界坐标轴排列 | `row` 或 `column` | 同一层的服务 |
+| 多列面板 | `grid` | `layout: {mode: grid, cols: 3}` |
+| 中心与周边 | `ring` | 第一个部件放在中心 |
+| 紧邻某个部件 | `place` | `place: {rightOf: api, gap: 2}` |
+
+## 从一行服务开始
+
+保存为 `layout.yaml`，运行 `isotopo render layout.yaml ./out`。将 `row` 改为 `column` 再渲染，检查节点 ID 与连接方向是否保持一致。
+
+```yaml
+canvas: {background: "#F7F8F5"}
+nodes:
+  scene:
+    shape: composite
+    layout: {mode: row, gap: 2}
+    parts:
+      - {id: api, shape: rectangle, label: API}
+      - {id: cache, shape: cylinder, label: Cache}
+      - {id: db, shape: cylinder, label: Database}
+    connectors:
+      - {from: api, to: cache, routing: orthogonal, arrow: triangle}
+      - {from: api, to: db, routing: orthogonal, arrow: triangle}
+```
+
+## 给分组独立的布局
+
+在 `group` 上声明自己的 `layout` 和嵌套 `parts`。让分组先随内容自动增大，再决定是否固定尺寸。`gap` 表示网格单元数，`gridStep` 决定每格的世界坐标长度。
+
+## 什么时候手动拖动
+
+固定位置能传达额外含义时，再考虑拖动。Studio 可能将相应范围的自动排列转换成显式偏移。保存前检查[图源和布局状态](/zh/concepts/source-and-layout)，需要保持关系时优先修改 `place`。
+
+---
+
+## 在本地运行浏览器编辑器
+Source: https://iso-topology.beauty/zh/guides/local-browser-build
+
+从仓库构建浏览器编辑器，在本地端口运行并导出工程。
+
+日常绘图可以直接[打开原生 Studio](/zh/quickstart)。需要在本机测试浏览器版本时，准备 Git、Go 1.25 或更高版本、Python 3 和 POSIX Shell。可使用 macOS、Linux 或 WSL。首次下载依赖需要网络。
+
+```bash
+git clone https://github.com/NexusFox88/iso-topology.git
+cd iso-topology
+bash scripts/build-playground.sh
+python3 -m http.server 8080 --bind 127.0.0.1 --directory dist/playground
+```
+
+访问 `http://localhost:8080`。保持终端运行，结束后按 Ctrl+C。浏览器版本支持不超过 40 个节点且不超过 2 MiB 的 YAML 场景，并支持工程导入和导出。编辑后要下载工程才能保存图源与布局，完整画布编辑请用原生 Studio。
+
+## 修改节点外观
+
+选择组件，展开 **Node appearance**，描述形状，点击 **Copy request for Agent**。检查请求中的节点与当前架构，再交给 Agent 生成设计，将结果导入画布。浏览器在本地工作线程里构建几何体。
+
+首次使用会下载固定版本且经过完整性检查的建模运行时。更换组件或修改源文件会取消尚未完成的生成。无效设计或失败的渲染不会覆盖已接受的图。使用 **Use basic shape** 移除外观，可通过撤销恢复。导出工程后再打开，无需重新生成。
 
 ---
 
@@ -24642,7 +26578,7 @@ CLI 和 Studio 在本地处理图源和内置图标。离线使用前，先安�
 isotopo render architecture.yaml ./out
 ```
 
-核心 SVG 渲染不要求浏览器。PNG snapshot 需要支持的外部栅格化工具，PDF 转换使用外部工具；字体与 SVG 查看器也可能影响显示。具体命令见[导出与发布](../../getting-started/05-publishing.md)。
+核心 SVG 渲染不要求浏览器。PNG snapshot 需要支持的外部栅格化工具，PDF 转换使用外部工具；字体与 SVG 查看器也可能影响显示。具体命令见[导出与发布](/zh/getting-started/05-publishing)。
 
 
 ## 编辑后留下什么，分享前检查什么？
@@ -24653,7 +26589,7 @@ isotopo render architecture.yaml ./out
 
 团队内部使用时，把图源和导出放在团队选定的存储位置。工具不会替你决定仓库可见性，也不会覆盖文档平台的分享设置。
 
-[功能与限制](../../concepts/features-and-limits.md) · [MCP 配置](../../agent/MCP.md) · [从代码到架构图](./architecture-diagrams-from-code.md)
+[功能与限制](/zh/concepts/features-and-limits) · [MCP 配置](/zh/agent/MCP) · [从代码到架构图](./architecture-diagrams-from-code.md)
 
 ---
 
@@ -24774,7 +26710,7 @@ Source: https://iso-topology.beauty/zh/guides/open-source-architecture-diagram-t
 - **接线时需要匹配物理端口。** [Reticulyne 的设备目录](https://github.com/qant-au/reticulyne/blob/main/docs/catalogue.md)列出了接口和介质，可以从[办公室网络](https://github.com/qant-au/reticulyne/tree/main/samples)试起。
 - **想打开浏览器就开始画云架构。** [Axoview](https://axoview.app/) 可以把同一张图切换为等距视图或平面视图，内置 AWS、Azure、Google Cloud 和 Kubernetes 图标。交接前可以和同事试一下[项目压缩包和紧凑格式](https://github.com/molikas/axoview)。
 - **想离线拖拽排版。** [FossFLOW](https://developer.aliyun.com/article/1709735) 支持在浏览器里拖放组件。它有多个分支，团队最好用[选定的版本](https://github.com/LuxWise/fossflow)试一次 JSON 导出和重新导入。
-- **想让 Agent 改图，在代码评审里看差异。** 用 iso-topology 把图源放进 Git，让 Agent 通过 [CLI](./cli-quickstart.mdx) 或 [MCP](../../agent/MCP.md) 修改。需要微调时，用[本地 Studio](./studio.md) 打开同一个项目。
+- **想让 Agent 改图，在代码评审里看差异。** 用 iso-topology 把图源放进 Git，让 Agent 通过 [CLI](./cli-quickstart.mdx) 或 [MCP](/zh/agent/MCP) 修改。需要微调时，用[本地 Studio](./studio.md) 打开同一个项目。
 
 本文由 iso-topology 维护者编写。2026 年 12 月 21 日，我们用 Axoview、FossFLOW 和 iso-topology 测试了项目交接，次日又在干净环境中重开了导出的文件。[English](../../guides/open-source-architecture-diagram-tools.md)
 
@@ -24826,7 +26762,7 @@ npx --yes --package=@nexusfox88/iso-topology@latest isotopo studio primary.isoto
 重新打开副本并导出 SVG。给我看图源差异，说明还有哪些东西移动了。
 ```
 
-下载示例里的两份 YAML 只差一行，改了连线两端的端口，加了一个拐点。[验证脚本](https://github.com/NexusFox88/iso-topology/blob/main/tools/check_editable_comparison_projects.py)会比对四个节点的位置、两条未修改连线的路径，以及每个项目重开前后的 SVG。这个示例在图源里写明了坐标。使用自动布局时，记得[把布局状态和图源一起保存](../../guides/preserve-diagram-layout.md)。
+下载示例里的两份 YAML 只差一行，改了连线两端的端口，加了一个拐点。[验证脚本](https://github.com/NexusFox88/iso-topology/blob/main/tools/check_editable_comparison_projects.py)会比对四个节点的位置、两条未修改连线的路径，以及每个项目重开前后的 SVG。这个示例在图源里写明了坐标。使用自动布局时，记得[把布局状态和图源一起保存](/zh/guides/preserve-diagram-layout)。
 
 如果订单写入也被改到了副本，节点数和连线数都不会变。[下载排错练习](https://nexusfox88.github.io/iso-topology/files/7dafd1f23e5abe40886fa43c7da582a6fc2a897be3ae276feb21caf2b0795e0a/read-routing-v2.zip)，对照两份可编辑项目，用 Python 检查每条线的起点和终点。
 
@@ -24864,7 +26800,7 @@ npx --yes --package=@nexusfox88/iso-topology@latest isotopo studio primary.isoto
 
 | 你要完成的任务 | 候选工具与编辑方式 | 试用时保留什么、检查什么 |
 |---|---|---|
-| 为 README 或设计评审画等距架构插图 | **[iso-topology](../../concepts/features-and-limits.md)**：Agent 通过 CLI 或 MCP 操作，你可以在本地 Studio 调整。 | 保存 `.isotopo.json` 项目和源码。人工修改后重开，再让 Agent 继续改；导出 SVG 放进文档。 |
+| 为 README 或设计评审画等距架构插图 | **[iso-topology](/zh/concepts/features-and-limits)**：Agent 通过 CLI 或 MCP 操作，你可以在本地 Studio 调整。 | 保存 `.isotopo.json` 项目和源码。人工修改后重开，再让 Agent 继续改；导出 SVG 放进文档。 |
 | 把 Terraform 描述的基础设施画出来 | **[TerraVision](https://github.com/patrickchugh/terravision)**：提供 Terraform 出图 CLI，以及云架构图 MCP 工作流。 | 选择包含真实网络边界的模块测试。安装需要 Graphviz 和 Git；Terraform 工作流还需要 Terraform。 |
 | 让 Agent 写 YAML，在本地渲染云服务图 | **[archdraw](https://github.com/No1Joon/archdraw)**：YAML 转 SVG/PNG 的 CLI，提供 Schema 和 JSON 校验报告。 | 保留 YAML，检查服务图标解析、嵌套分组和改动的连线；渲染器本身不调用 LLM。 |
 | 在 draw.io 里继续修改 | **[drawio-skill](https://github.com/Agents365-ai/drawio-skill)**：Agent skill，带 CLI 工作流、增量同步和可选 MCP 服务。 | 保留 `.drawio` 模型，人工移动后试一次其文档中的同步流程；导出工作流需准备 draw.io 桌面 CLI。 |
@@ -24889,7 +26825,7 @@ iso-topology 输出固定的等距或俯视投影。Studio 用于修改图中的
 
 ## 多加一个服务会怎样？
 
-试试 [AWS 教程](/zh/guides/agent-isometric-cloud-architecture)。给 Worker 改名，再插入 SQS，检查改过的名字有没有留下来。图里提前给队列留了空位。也可以试试更小的[后台任务加队列示例](/zh/articles/edit-architecture-diagrams-with-ai)。[维护者评测](../../agent/evaluation.md)记录了 Mermaid、D2 和 iso-topology 各自的测试过程。
+试试 [AWS 教程](/zh/guides/agent-isometric-cloud-architecture)。给 Worker 改名，再插入 SQS，检查改过的名字有没有留下来。图里提前给队列留了空位。也可以试试更小的[后台任务加队列示例](/zh/articles/edit-architecture-diagrams-with-ai)。[维护者评测](/zh/agent/evaluation)记录了 Mermaid、D2 和 iso-topology 各自的测试过程。
 
 ## 如果起点是代码或基础设施配置
 
@@ -24921,6 +26857,72 @@ isotopo review primary.isotopo.json proposed.isotopo.json
 对照之前的手动改名，确认 Insights 仍在右侧。若节点回到初始位置，检查传给 Agent 的是否为最新工程，程序化编辑时还要带上先前的 `layout_state`。
 
 [在 24 个节点中加缓存](/zh/guides/add-cache-without-reflow) · [换个 Agent 继续](/zh/agent/skill-handoff)
+
+## 找到包含人工修改的文件
+
+| 文件 | 保留内容 | 下一步 |
+|---|---|---|
+| `architecture.yaml` | 节点、关系与注释 | 保留稳定 ID |
+| `layout-state.json` | 位置与锁定状态 | 下一次设计时传入 |
+| `project.isotopo.json` | 图源和布局状态 | 交接时优先使用 |
+| `topology.svg` | 对外展示的图纸 | 与对应工程一起留存 |
+
+将[三节点示例](/assets/readme-starter.yaml)保存为 `architecture.yaml`，生成基线。在 Studio 里把 API 改名为 Public API，移动它并保存。
+
+```bash
+isotopo design architecture.yaml out/first
+isotopo serve out/first/project.isotopo.json
+```
+
+接着让 Agent 从最新工程增加缓存，重新检查原有路径。以下指令保留了复现用的英文节点名。
+
+```text
+Read the latest saved out/first/project.isotopo.json, not the original
+architecture.yaml or a source snippet from conversation history.
+Keep Public API, all existing IDs, comments and connections.
+Add a cache component and an API-to-Cache connection to the project's source.
+Keep its layout_state unchanged as the input to the next design call.
+Save the edited project as out/next-input.isotopo.json; keep the original.
+Run isotopo design out/next-input.isotopo.json out/next.
+Inspect the report and SVG. Reopen out/next/project.isotopo.json.
+Verify that the manually positioned API retains its parent-local position
+and lock, and that Cache and its connection are visible.
+Return the new project, source and SVG paths, with remaining issues.
+```
+
+若维护的是独立 YAML 和布局文件，先确认两者属于同一版，再显式复用布局。
+
+```bash
+isotopo design --state layout-state.json architecture.yaml out/next
+```
+
+| 复核动作 | 应看到的结果 |
+|---|---|
+| 重读图源 | Public API、原有 ID 和连线都在，并增加了 Cache |
+| 比较 API 的状态 | 相对父级的 x、y、z 与锁定状态不变 |
+| 检查 SVG | 缓存已连接，箭头和标签清楚 |
+| 重开工程 | 最新图源和位置同时恢复 |
+| 试一次无效输入 | 修正或撤销后再发布，不能误用上一次的预览 |
+
+## 从 Git 找回旧版
+
+先定位包含该工程的提交，再将旧文件导出到独立目录。命令中的路径需要替换成仓库里的实际位置。
+
+```bash
+git log --oneline -- diagrams/service.isotopo.json
+```
+
+```bash
+rescue=$(mktemp -d) &&
+git show HEAD:diagrams/service.isotopo.json > "$rescue/before.isotopo.json" &&
+isotopo review "$rescue/before.isotopo.json" diagrams/service.isotopo.json
+```
+
+在新目录验证旧版本，保留当前未提交的改动。截图和任意 SVG 无法恢复完整的布局历史。
+
+## 可下载的对照文件
+
+[练习压缩包](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/labs/field-notes-v1.zip) · [基线图纸](/assets/readme-starter.svg)
 
 [English](/guides/preserve-diagram-layout)
 
@@ -24964,6 +26966,171 @@ echo "$folder/primary.isotopo.json"
 
 ---
 
+## 如何判断一张架构图可以交付
+Source: https://iso-topology.beauty/zh/guides/quality
+
+先排除引用错误，再检查路径、文字与实际导出文件。
+
+源文件能解析，只能回答第一个问题。最终还要确认读者看得清标签，并能沿箭头走完目标路径。
+
+## 1. 校验图源
+
+```bash
+isotopo validate input.yaml
+```
+
+按路径查找问题。退出码 0 表示干净，2 表示只有警告，3 表示存在错误。先修复错误，再决定哪些警告会影响阅读。
+
+## 2. 检查布局
+
+```bash
+isotopo evaluate input.yaml
+```
+
+查看交叉、重叠、穿过无关节点的连线和构图指标。打开对应区域，确认哪些是真正影响理解的问题。
+
+## 3. 在副本上修复
+
+先把 YAML 纳入版本控制或复制一份。下列操作会写回文件。
+
+```bash
+isotopo repair input.yaml --compose --write
+```
+
+检查差异和仍未解决的事项。手工指定的途经点会限制自动路径修复。需要先看预期改动时去掉 `--write`。
+
+## 4. 看最终文件
+
+```bash
+isotopo render --report input.yaml ./out
+isotopo snapshot input.yaml ./out
+```
+
+PNG 快照需要 resvg 或 ImageMagick。按最终阅读宽度检查 `topology.png` 中的文字、箭头和对比度，配合[诊断报告](/zh/reference/diagnostics)定位原因。
+
+## 5. 放大局部
+
+```bash
+isotopo preview input.yaml ./api.svg api
+```
+
+将 `api` 换成实际 ID。局部预览会重新排版，适合核对单个组件。交付前还要回到完整图检查它与邻居的关系。
+
+---
+
+## 怎样让一张架构图在下一次修改后仍然清楚
+Source: https://iso-topology.beauty/zh/guides/scene-design
+
+从读者的任务出发，选择投影、比例、信息面板和节点家族，用一次真实改动检验布局。
+
+先用稳定 ID 写下组件、分组和关系，运行 `isotopo design default-design.yaml out`，或调用 `iso_design`。下图没有手写坐标、尺寸或主题。第一轮先看设计器如何根据内容测量尺寸并选择布线。
+
+![三节点默认布局](/assets/default-design.svg)
+
+[完整图](/assets/default-design.svg) · [下载图源](/assets/default-design.yaml)
+
+## 给视觉元素分配明确的含义
+
+**轮廓区分类别。** 用浅矩形表达服务、圆柱表达存储。需要强调网关或算力时，可以选棱柱或机架。同类节点保持接近的比例，让内容测量决定具体尺寸。
+
+**表面表达结构。** 让顶面和侧面的明暗保持同一光照方向。需要展示插槽、分层或端口时再增加细节。避免让装饰线条和真实连线混淆。
+
+**文字优先。** 短标题、几行接口或一张小表可以放在部件里。完整查询和长解释放在正文里。只有需要说明故障、变更或审阅重点时才特别强调某个节点。
+
+## 先选最终阅读宽度
+
+用 `--purpose overview` 生成 960 像素总览，用 `explanation` 在 1280 像素下说明路径，用 `deployment` 在 1600 像素下检查部署。`--width` 可以覆盖默认值。Studio 和[本地浏览器编辑器](/zh/guides/local-browser-build)都可以选择用途。切换用途后检查布局，不要删掉真实存在的连接来适应版面。
+
+## 设计有反馈环的 Data + AI 系统
+
+![数据接入、Agent 服务与评估反馈](/assets/data-ai-feedback.svg)
+
+[完整图](/assets/data-ai-feedback.svg) · [下载架构源](/assets/data-ai-feedback.yaml)
+
+先找从数据接入到服务的正向路径，再找评估反馈如何返回。下面的指令让 Agent 在已有工程上新增一个连接到 Traces 的 Audit 组件，保留既有关系并重新打开验证。
+
+```text
+Use the Data + AI example to create a deployment diagram at 1600px.
+Keep every component and relationship. Save the SVG and editable project.
+Then add an Audit component connected to Traces, using the saved project
+as the starting point. Inspect labels, arrows and crossings, and reopen
+that project to verify the edit.
+```
+
+也可以手动生成第一版。
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/data-ai-feedback.yaml -o data-ai-feedback.yaml
+isotopo design --purpose deployment --width 1600 data-ai-feedback.yaml out/data-ai
+isotopo studio out/data-ai/project.isotopo.json
+```
+
+打开 `report.json`，检查分组间的路径与交叉。自动设计会比较布线后的候选结果，保留显式位置、尺寸与路径约束。先解决间距和层级，再决定是否使用自定义外观。
+
+### 只调整排版
+
+保留原主题，局部修改 `theme.text` 或对应部件的文字样式。更换字体后按目标宽度重新检查换行和箭头。随后[保存并重开](/zh/guides/preserve-diagram-layout)。
+
+## 给正文足够的表面
+
+下面是节点内部的内容片段。面板适合接口路径、服务职责或少量字段。需要自定义主题时显式设置 `content.layout: panel`。保留传统侧面内容时使用 `faces`。
+
+```yaml
+content:
+  layout: panel
+  header: Order service
+  rows:
+    - POST /orders
+    - Publishes OrderCreated
+    - 'Owner: Commerce'
+```
+
+![订单服务与存储的信息面板](/assets/content-services.svg)
+
+[完整图](/assets/content-services.svg) · [图源](/assets/content-services.yaml)
+
+圆柱等形状保留自己的轮廓。想解释存储字段时，在它旁边放一个信息节点。窄屏下先看分区，细读时打开原图。
+
+![接口字段与数据库](/assets/content-table.svg)
+
+[完整图](/assets/content-table.svg) · [图源](/assets/content-table.yaml)
+
+## 复用节点家族
+
+![六种节点家族](/assets/node-design-system.svg)
+
+同一职责沿用同一组几何和材质。先定义主题，再用部件级覆盖表达例外。下面的组合可以作为起点。
+
+```yaml
+theme: {use: technical}
+nodes:
+  scene:
+    shape: composite
+    parts:
+      - {id: api, shape: rectangle, preset: instrument, label: API}
+      - {id: worker, shape: rectangle, preset: compute, label: Worker}
+      - {id: store, shape: cylinder, preset: planned, label: Storage}
+    connectors:
+      - {from: api, to: worker, routing: orthogonal}
+      - {from: worker, to: store, routing: orthogonal}
+```
+
+![标题、行和表格单元的不同分布](/assets/structured-nodes.svg)
+
+## 调整构图时保留架构
+
+把变更前的 ID、分组和有向边列出来。新增节点后，逐条比较原来的路径。避免为了对齐而改变箭头含义。手工端口与路径点越多，后续自动调整的空间越小。
+
+## 交付前再试一次编辑
+
+1. 在最终宽度下检查最长标题、中文、箭头和表格行。查看报告中的碎行、过高节点和比例异常。
+2. 试着延长一个标题，或增加一个部件。检查邻居有没有被遮挡，反馈路径能否追踪。
+3. 重开保存的工程，确认手工位置仍在。把图源、工程和展示图片一起交付。
+
+[布局指南](/zh/guides/layout) · [主题与文字](/zh/reference/dsl-theme) · [渲染诊断](/zh/reference/diagnostics)
+
+---
+
 ## 把图库里的模板改成自己的架构图
 Source: https://iso-topology.beauty/zh/guides/start-from-gallery
 
@@ -24971,13 +27138,23 @@ Source: https://iso-topology.beauty/zh/guides/start-from-gallery
 
 [图库](/zh/gallery)上方的作品附带工程和修改要求。这里的进阶练习从 YAML 模板开始。选一个场景，把对应要求发给[装好绘图 Skill 的 Agent](/zh/agent/skill)。修改的是图上的设计，云资源不会发生变化。
 
-想手动改？下载模板，在文件所在目录执行 `isotopo studio tenant-isolation.yaml`，把示例文件名换成刚下载的文件名。[保存与恢复](/zh/guides/projects)。
+## 手动打开模板
+
+[安装 CLI](/zh/getting-started/01-install)，在下载目录打开终端。以租户隔离为例，先校验、生成预览，再开启本机编辑器。
+
+```bash
+isotopo validate tenant-isolation.yaml
+isotopo render tenant-isolation.yaml ./out-saas
+isotopo serve tenant-isolation.yaml
+```
+
+打开终端中显示的本地地址。Studio 会把接受的修改写回打开的文件。如果 Agent 返回的是 `.isotopo.json`，直接打开这份工程才能保留布局状态。[查看保存与恢复](/zh/guides/projects)。
 
 <span id="custom-logos" />
 
 ## 企业自有图标
 
-换掉承运商标志，交给没有原始素材的同事。 [查看案例](/zh/examples/custom-logos) · [下载模板](/assets/gallery/custom-logos.yaml)
+换掉承运商标志，交给没有原始素材的同事。 [查看案例](/zh/examples/custom-logos) · [下载模板](/assets/gallery/custom-logos.yaml) · [英文指令原文](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/gallery/custom-logos-agent.txt)
 
 ```text wrap
 用 draw-iso-diagram 下载并读取这份图源
@@ -24990,7 +27167,7 @@ https://iso-topology.beauty/assets/gallery/custom-logos.yaml
 
 ## PostHog 事件分析
 
-为什么看得见事件却看不到会话回放？ [查看案例](/zh/examples/posthog-event-factory) · [下载模板](/assets/gallery/posthog-event-factory.yaml)
+为什么看得见事件却看不到会话回放？ [查看案例](/zh/examples/posthog-event-factory) · [下载模板](/assets/gallery/posthog-event-factory.yaml) · [英文指令原文](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/gallery/posthog-event-factory-agent.txt)
 
 ```text wrap
 用 draw-iso-diagram 下载并读取这份图源
@@ -25003,7 +27180,7 @@ https://iso-topology.beauty/assets/gallery/posthog-event-factory.yaml
 
 ## LangChain 与检查点
 
-工具返回结果后，谁来决定下一步？ [查看案例](/zh/examples/langchain-agent-loop) · [下载模板](/assets/gallery/langchain-agent-loop.yaml)
+工具返回结果后，谁来决定下一步？ [查看案例](/zh/examples/langchain-agent-loop) · [下载模板](/assets/gallery/langchain-agent-loop.yaml) · [英文指令原文](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/gallery/langchain-agent-loop-agent.txt)
 
 ```text wrap
 用 draw-iso-diagram 下载并读取这份图源
@@ -25016,7 +27193,7 @@ https://iso-topology.beauty/assets/gallery/langchain-agent-loop.yaml
 
 ## 异步生成报表
 
-任务什么时候才可以标成完成？ [查看案例](/zh/examples/microservices) · [下载模板](/assets/gallery/microservices.yaml)
+任务什么时候才可以标成完成？ [查看案例](/zh/examples/microservices) · [下载模板](/assets/gallery/microservices.yaml) · [英文指令原文](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/gallery/microservices-agent.txt)
 
 ```text wrap
 用 draw-iso-diagram 下载并读取这份图源
@@ -25029,7 +27206,7 @@ https://iso-topology.beauty/assets/gallery/microservices.yaml
 
 ## 多租户 SaaS
 
-共用一个入口，怎样避免读错租户的数据？ [查看案例](/zh/examples/multi-tenant-saas) · [下载模板](/assets/gallery/tenant-isolation.yaml)
+共用一个入口，怎样避免读错租户的数据？ [查看案例](/zh/examples/multi-tenant-saas) · [下载模板](/assets/gallery/tenant-isolation.yaml) · [英文指令原文](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/gallery/tenant-isolation-agent.txt)
 
 ```text wrap
 用 draw-iso-diagram 下载并读取这份图源
@@ -25042,7 +27219,7 @@ https://iso-topology.beauty/assets/gallery/tenant-isolation.yaml
 
 ## Azure 私有应用
 
-用户请求与部署流量分别从哪里进入？ [查看案例](/zh/guides/design-architecture-before-terraform) · [下载模板](/assets/gallery/azure-private-app.yaml)
+用户请求与部署流量分别从哪里进入？ [查看案例](/zh/guides/design-architecture-before-terraform) · [下载模板](/assets/gallery/azure-private-app.yaml) · [英文指令原文](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/gallery/azure-private-app-agent.txt)
 
 ```text wrap
 用 draw-iso-diagram 下载并读取这份图源
@@ -25055,7 +27232,7 @@ https://iso-topology.beauty/assets/gallery/azure-private-app.yaml
 
 ## DuckDB 文件分析
 
-一条本地查询依赖哪些源文件？ [查看案例](/zh/examples/duckdb-file-analysis) · [下载模板](/assets/gallery/duckdb-analysis.yaml)
+一条本地查询依赖哪些源文件？ [查看案例](/zh/examples/duckdb-file-analysis) · [下载模板](/assets/gallery/duckdb-analysis.yaml) · [英文指令原文](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/gallery/duckdb-analysis-agent.txt)
 
 ```text wrap
 用 draw-iso-diagram 下载并读取这份图源
@@ -25068,7 +27245,7 @@ https://iso-topology.beauty/assets/gallery/duckdb-analysis.yaml
 
 ## AWS 双可用区
 
-失去一个可用区后，哪些组件还能响应？ [查看案例](/zh/concepts/why-isometric) · [下载模板](/assets/gallery/aws-two-az.yaml)
+失去一个可用区后，哪些组件还能响应？ [查看案例](/zh/concepts/why-isometric) · [下载模板](/assets/gallery/aws-two-az.yaml) · [英文指令原文](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/gallery/aws-two-az-agent.txt)
 
 ```text wrap
 用 draw-iso-diagram 下载并读取这份图源
@@ -25081,7 +27258,7 @@ https://iso-topology.beauty/assets/gallery/aws-two-az.yaml
 
 ## Kubernetes 服务
 
-是谁创建 Pod，又是谁把流量送过去？ [查看案例](/zh/examples/kubernetes-architecture) · [下载模板](/assets/gallery/kubernetes-routing.yaml)
+是谁创建 Pod，又是谁把流量送过去？ [查看案例](/zh/examples/kubernetes-architecture) · [下载模板](/assets/gallery/kubernetes-routing.yaml) · [英文指令原文](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/gallery/kubernetes-routing-agent.txt)
 
 ```text wrap
 用 draw-iso-diagram 下载并读取这份图源
@@ -25094,7 +27271,7 @@ https://iso-topology.beauty/assets/gallery/kubernetes-routing.yaml
 
 ## 区域故障恢复
 
-切换写入前，如何确认旧主库已经停止接收写入？ [查看案例](/zh/examples/regional-disaster-recovery) · [下载模板](/assets/gallery/regional-recovery.yaml)
+切换写入前，如何确认旧主库已经停止接收写入？ [查看案例](/zh/examples/regional-disaster-recovery) · [下载模板](/assets/gallery/regional-recovery.yaml) · [英文指令原文](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/gallery/regional-recovery-agent.txt)
 
 ```text wrap
 用 draw-iso-diagram 下载并读取这份图源
@@ -25107,7 +27284,7 @@ https://iso-topology.beauty/assets/gallery/regional-recovery.yaml
 
 ## Webhook 失败处理
 
-签名错误和重试耗尽应该去同一个地方吗？ [查看案例](/zh/examples/webhook-failure-handling) · [下载模板](/assets/gallery/webhook-recovery.yaml)
+签名错误和重试耗尽应该去同一个地方吗？ [查看案例](/zh/examples/webhook-failure-handling) · [下载模板](/assets/gallery/webhook-recovery.yaml) · [英文指令原文](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/gallery/webhook-recovery-agent.txt)
 
 ```text wrap
 用 draw-iso-diagram 下载并读取这份图源
@@ -25120,7 +27297,7 @@ https://iso-topology.beauty/assets/gallery/webhook-recovery.yaml
 
 ## 服务迁移
 
-5% 灰度期间，哪些请求还走旧服务？ [查看案例](/zh/guides/current-and-target-architecture) · [下载模板](/assets/gallery/catalog-migration.yaml)
+5% 灰度期间，哪些请求还走旧服务？ [查看案例](/zh/guides/current-and-target-architecture) · [下载模板](/assets/gallery/catalog-migration.yaml) · [英文指令原文](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/gallery/catalog-migration-agent.txt)
 
 ```text wrap
 用 draw-iso-diagram 下载并读取这份图源
@@ -25133,7 +27310,7 @@ https://iso-topology.beauty/assets/gallery/catalog-migration.yaml
 
 ## ClickHouse 分析平台
 
-数据写入和报表查询分别由谁发起？ [查看案例](/zh/examples/clickhouse-architecture) · [下载模板](/assets/gallery/clickhouse-analytics.yaml)
+数据写入和报表查询分别由谁发起？ [查看案例](/zh/examples/clickhouse-architecture) · [下载模板](/assets/gallery/clickhouse-analytics.yaml) · [英文指令原文](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/gallery/clickhouse-analytics-agent.txt)
 
 ```text wrap
 用 draw-iso-diagram 下载并读取这份图源
@@ -25146,7 +27323,7 @@ https://iso-topology.beauty/assets/gallery/clickhouse-analytics.yaml
 
 ## 文档检索与回答
 
-回答过时，先查文档更新还是在线检索？ [查看案例](/zh/examples/rag-pipeline) · [下载模板](/assets/gallery/rag-two-paths.yaml)
+回答过时，先查文档更新还是在线检索？ [查看案例](/zh/examples/rag-pipeline) · [下载模板](/assets/gallery/rag-two-paths.yaml) · [英文指令原文](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/gallery/rag-two-paths-agent.txt)
 
 ```text wrap
 用 draw-iso-diagram 下载并读取这份图源
@@ -25159,7 +27336,7 @@ https://iso-topology.beauty/assets/gallery/rag-two-paths.yaml
 
 ## 湖仓与模型服务
 
-训练数据和在线请求在哪里分开？ [查看案例](/zh/examples/lakehouse-model-serving) · [下载模板](/assets/gallery/lakehouse-serving.yaml)
+训练数据和在线请求在哪里分开？ [查看案例](/zh/examples/lakehouse-model-serving) · [下载模板](/assets/gallery/lakehouse-serving.yaml) · [英文指令原文](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/gallery/lakehouse-serving-agent.txt)
 
 ```text wrap
 用 draw-iso-diagram 下载并读取这份图源
@@ -25172,7 +27349,7 @@ https://iso-topology.beauty/assets/gallery/lakehouse-serving.yaml
 
 ## 星型模型
 
-同一笔销售由哪些维度描述？ [查看案例](/zh/examples/star-schema) · [下载模板](/assets/gallery/star-schema.yaml)
+同一笔销售由哪些维度描述？ [查看案例](/zh/examples/star-schema) · [下载模板](/assets/gallery/star-schema.yaml) · [英文指令原文](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/gallery/star-schema-agent.txt)
 
 ```text wrap
 用 draw-iso-diagram 下载并读取这份图源
@@ -25185,7 +27362,7 @@ https://iso-topology.beauty/assets/gallery/star-schema.yaml
 
 ## 雪花模型
 
-从销售追到品类，需要几次连接？ [查看案例](/zh/examples/snowflake-schema) · [下载模板](/assets/gallery/snowflake-schema.yaml)
+从销售追到品类，需要几次连接？ [查看案例](/zh/examples/snowflake-schema) · [下载模板](/assets/gallery/snowflake-schema.yaml) · [英文指令原文](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/gallery/snowflake-schema-agent.txt)
 
 ```text wrap
 用 draw-iso-diagram 下载并读取这份图源
@@ -25198,7 +27375,7 @@ https://iso-topology.beauty/assets/gallery/snowflake-schema.yaml
 
 ## 数据管道
 
-哪些事件能进入报表，哪些必须隔离？ [查看案例](/zh/examples/data-pipeline) · [下载模板](/assets/gallery/data-pipeline.yaml)
+哪些事件能进入报表，哪些必须隔离？ [查看案例](/zh/examples/data-pipeline) · [下载模板](/assets/gallery/data-pipeline.yaml) · [英文指令原文](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/gallery/data-pipeline-agent.txt)
 
 ```text wrap
 用 draw-iso-diagram 下载并读取这份图源
@@ -25211,7 +27388,7 @@ https://iso-topology.beauty/assets/gallery/data-pipeline.yaml
 
 ## DuckDB 工作台
 
-本地文件与对象存储在哪里汇合？ [查看案例](/zh/examples/duckdb-workbench) · [下载模板](/assets/gallery/duckdb-workbench.yaml)
+本地文件与对象存储在哪里汇合？ [查看案例](/zh/examples/duckdb-workbench) · [下载模板](/assets/gallery/duckdb-workbench.yaml) · [英文指令原文](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/gallery/duckdb-workbench-agent.txt)
 
 ```text wrap
 用 draw-iso-diagram 下载并读取这份图源
@@ -25224,7 +27401,7 @@ https://iso-topology.beauty/assets/gallery/duckdb-workbench.yaml
 
 ## E2B 沙箱
 
-执行不受信任的代码时，结果如何回到应用？ [查看案例](/zh/examples/e2b-code-lab) · [下载模板](/assets/gallery/e2b-code-lab.yaml)
+执行不受信任的代码时，结果如何回到应用？ [查看案例](/zh/examples/e2b-code-lab) · [下载模板](/assets/gallery/e2b-code-lab.yaml) · [英文指令原文](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/gallery/e2b-code-lab-agent.txt)
 
 ```text wrap
 用 draw-iso-diagram 下载并读取这份图源
@@ -25237,7 +27414,7 @@ https://iso-topology.beauty/assets/gallery/e2b-code-lab.yaml
 
 ## Daytona 开发环境
 
-代码检出以后，预览来自哪个工作区？ [查看案例](/zh/examples/daytona-dev-workspace) · [下载模板](/assets/gallery/daytona-dev-workspace.yaml)
+代码检出以后，预览来自哪个工作区？ [查看案例](/zh/examples/daytona-dev-workspace) · [下载模板](/assets/gallery/daytona-dev-workspace.yaml) · [英文指令原文](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/gallery/daytona-dev-workspace-agent.txt)
 
 ```text wrap
 用 draw-iso-diagram 下载并读取这份图源
@@ -25250,7 +27427,7 @@ https://iso-topology.beauty/assets/gallery/daytona-dev-workspace.yaml
 
 ## DeepSeek 工具调用
 
-模型提出调用请求之后，谁真正执行工具？ [查看案例](/zh/examples/deepseek-tool-loop) · [下载模板](/assets/gallery/deepseek-tool-loop.yaml)
+模型提出调用请求之后，谁真正执行工具？ [查看案例](/zh/examples/deepseek-tool-loop) · [下载模板](/assets/gallery/deepseek-tool-loop.yaml) · [英文指令原文](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/gallery/deepseek-tool-loop-agent.txt)
 
 ```text wrap
 用 draw-iso-diagram 下载并读取这份图源
@@ -25263,7 +27440,7 @@ https://iso-topology.beauty/assets/gallery/deepseek-tool-loop.yaml
 
 ## AWS 上的 Confluence
 
-第二个可用区的请求写到哪里？ [查看案例](/zh/examples/aws-confluence) · [下载模板](/assets/gallery/aws-confluence.yaml)
+第二个可用区的请求写到哪里？ [查看案例](/zh/examples/aws-confluence) · [下载模板](/assets/gallery/aws-confluence.yaml) · [英文指令原文](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/gallery/aws-confluence-agent.txt)
 
 ```text wrap
 用 draw-iso-diagram 下载并读取这份图源
@@ -25276,7 +27453,7 @@ https://iso-topology.beauty/assets/gallery/aws-confluence.yaml
 
 ## Azure 后台任务
 
-收到 202 后，导出还可能在哪一步失败？ [查看案例](/zh/examples/azure-jobs) · [下载模板](/assets/gallery/azure-jobs.yaml)
+收到 202 后，导出还可能在哪一步失败？ [查看案例](/zh/examples/azure-jobs) · [下载模板](/assets/gallery/azure-jobs.yaml) · [英文指令原文](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/gallery/azure-jobs-agent.txt)
 
 ```text wrap
 用 draw-iso-diagram 下载并读取这份图源
@@ -25289,7 +27466,7 @@ https://iso-topology.beauty/assets/gallery/azure-jobs.yaml
 
 ## Google Cloud 传感器
 
-蓝牙与 HTTPS 数据从哪里开始共用管道？ [查看案例](/zh/examples/gcp-sensors) · [下载模板](/assets/gallery/gcp-sensors.yaml)
+蓝牙与 HTTPS 数据从哪里开始共用管道？ [查看案例](/zh/examples/gcp-sensors) · [下载模板](/assets/gallery/gcp-sensors.yaml) · [英文指令原文](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/gallery/gcp-sensors-agent.txt)
 
 ```text wrap
 用 draw-iso-diagram 下载并读取这份图源
@@ -25302,7 +27479,7 @@ https://iso-topology.beauty/assets/gallery/gcp-sensors.yaml
 
 ## 混合网络与 DNS
 
-VPN 可达时，域名为什么还会解析失败？ [查看案例](/zh/examples/hybrid-tunnel) · [下载模板](/assets/gallery/hybrid-tunnel.yaml)
+VPN 可达时，域名为什么还会解析失败？ [查看案例](/zh/examples/hybrid-tunnel) · [下载模板](/assets/gallery/hybrid-tunnel.yaml) · [英文指令原文](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/gallery/hybrid-tunnel-agent.txt)
 
 ```text wrap
 用 draw-iso-diagram 下载并读取这份图源
@@ -25315,7 +27492,7 @@ https://iso-topology.beauty/assets/gallery/hybrid-tunnel.yaml
 
 ## 家庭网络
 
-摄像头和传感器共用网段，会访问同一台设备吗？ [查看案例](/zh/examples/home-lab) · [下载模板](/assets/gallery/home-lab.yaml)
+摄像头和传感器共用网段，会访问同一台设备吗？ [查看案例](/zh/examples/home-lab) · [下载模板](/assets/gallery/home-lab.yaml) · [英文指令原文](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/gallery/home-lab-agent.txt)
 
 ```text wrap
 用 draw-iso-diagram 下载并读取这份图源
@@ -25463,7 +27640,7 @@ isotopo serve out/project.isotopo.json
 
 新生成的造型会把建模方案与原始描述一起保存在资源里。Agent 可通过 `iso_node_appearance` 的 `inspect` 操作读取已有方案、当前节点、所属分组和相邻节点，再继续设计。导入的 GLB 和旧项目没有方案也能正常使用。打开、读取和渲染已保存的项目不会重新生成模型；普通节点只有在明确应用模型后才改变外观。
 
-可选的浏览器编辑器可从源码在本地构建，见[本地运行说明（英文）](/guides/local-browser-build)。
+可选的浏览器编辑器可从源码在本地构建，见[本地运行说明](/zh/guides/local-browser-build)。
 
 也可以通过命令行离线应用预设：
 
@@ -25493,7 +27670,54 @@ isotopo design styled.yaml out
 
 SVG 是静态交付物，PNG 是浏览器光栅化结果，Source 下载当前格式的源码。直接打开导出的 HTML 是静态预览；需要服务器才能继续实时编辑。
 
-[完整 Studio 指南（英文）](/guides/studio) · [常见问题](/zh/guides/troubleshooting)
+[常见问题](/zh/guides/troubleshooting)
+
+## 通过光标判断接下来会改什么
+
+| 光标 | 操作 |
+|---|---|
+| 张开的手 `grab` | 拖动画布 |
+| 四向箭头 `move` 和轮廓 | 移动所选对象 |
+| 握住的手 `grabbing` | 正在拖动 |
+
+## 从图到文件
+
+| 位置 | 作用 |
+|---|---|
+| 画布 | 选择部件并查看路径 |
+| 编辑器 | 检查图源并修改字段 |
+| 渲染 | 生成当前预览 |
+| 视图切换 | 对照等距图与俯视图 |
+| 状态 | 分别确认渲染和保存结果 |
+| 问题 | 查看位置与建议 |
+| 导出 | 保存图纸或工程 |
+| 节点目录 | 查看单独的组件 |
+
+## 在命令行复用节点外观
+
+以下命令使用已有图源。运行前把示例 ID 和输入文件换成目标工程中的值。
+
+```bash
+isotopo appearance apply --node api --assembly appearance.json --output styled.yaml architecture.yaml
+isotopo design --width 960 styled.yaml out
+isotopo studio out/project.isotopo.json
+```
+
+## 本地工具如何连接 Studio
+
+| 方法与路径 | 作用 |
+|---|---|
+| `GET /` | 从磁盘打开工作台 |
+| `GET /topology.svg` | 当前图纸 |
+| `GET /nodes/_index.html` | 独立节点目录 |
+| `POST /api/render` | 预览提交的图源 |
+| `POST /api/move` | 修改节点偏移或边的路径 |
+| `POST /api/fields` | 读取目标的可编辑字段 |
+| `POST /api/edit` | 修改字段 |
+| `POST /api/op` | 分组、复制、增删或重新归属 |
+| `GET /api/ping` | 确认服务响应 |
+
+查看[完整请求参数、工程模式与版本冲突处理](/zh/reference/http)。
 
 [English](/guides/studio)
 
@@ -25537,6 +27761,26 @@ isotopo render first-diagram.yaml preview
 打开 `preview/topology.svg` 并缩到目标展示宽度。先读标签，再看图标。相同角色用同一种材质，状态变化用线型和文字补充。需要使用本地 SVG 时，参考[自定义 Logo](/zh/examples/custom-logos)。
 
 [主题字段](/zh/reference/dsl-theme) · [形状和几何](/zh/reference/shapes-geometry) · [图标目录](/zh/agent/ICONS)
+
+## 把局部样式提取为主题
+
+先设置全局调色板，再给重复出现的部件指定命名预设。每次只改一种属性，重新渲染以确认影响范围。
+
+```yaml
+theme:
+  palette: {top: "#9ACFBC", left: "#0F766E", right: "#115E59"}
+  text: {color: "#17251F", size: 14}
+```
+
+在部件上按名称引用预设，保留必要的局部覆盖。
+
+```yaml
+theme:
+  presets:
+    service:
+      palette: {top: "#FFFFFF", left: "#DCE4DE", right: "#B8CDC1"}
+      stroke: {color: "#52635B", width: 1}
+```
 
 [English](/guides/styling)
 
@@ -25655,11 +27899,63 @@ Source: https://iso-topology.beauty/zh/guides/troubleshooting
 
 validate 的退出码 0 表示无问题，2 表示警告，3 表示错误。render 的警告不一定导致非零退出码。分别阅读命令契约，不要只根据文件存在判断发布就绪。
 
+## 从终端定位故障
+
+如果用 Go 安装，检查二进制所在目录是否已加入 PATH。下面的设置适用于默认 Go 安装目录的 POSIX 终端。
+
+```bash
+go install github.com/NexusFox88/iso-topology/cmd/isotopo@latest
+```
+
+```bash
+export PATH="$HOME/go/bin:$PATH"
+```
+
+### D2 形状和布局
+
+```d2
+icon_node: My Service { shape: image; icon: "https://example.com/icon.svg" }
+```
+
+```bash
+isotopo render --layout elk scene.d2 ./out
+```
+
+### 校验结果中的路径
+
+```json
+{"path": "nodes.scene.parts[0].shape", "message": "unknown shape \"cilinder\"", "suggest": "cylinder"}
+```
+
+先定位报错节点，再查它所在的分组。D2 中的嵌套节点需要完整路径。
+
+```d2
+cluster: Cluster { api: API }
+edge -> api          # ❌ no top-level `api`
+edge -> cluster.api  # ✅
+```
+
+| 现象 | 先确认 | 调整方法 |
+|---|---|---|
+| 同组节点重叠 | 手工偏移过小 | 尝试行布局 |
+| 连线没有落在预期的面 | 使用了默认锚点 | 显式指定 `api.right-mid` |
+| 只看到一层 | 数量小于等于 1 | 设为 `count: 3, gap: 10` |
+| 标注消失 | 锚点 ID 无法解析 | 运行校验并检查建议 |
+| 网格消失 | 画布没有网格 | 使用 `canvas: {grid: iso}` |
+
+### 使用 Go 模块
+
+以下内容是 `go.mod` 配置示意，版本号要替换为项目采用的发行版本。
+
+```go.mod
+require github.com/NexusFox88/iso-topology v0.17.0
+```
+
 ## 仍然失败时
 
 提供工具构建版本或提交、输入格式、最小可复现源码、完整错误和操作步骤。去除敏感信息后再提交问题。
 
-[完整排错（英文）](/guides/troubleshooting) · [Studio 行为](/zh/guides/studio) · [CLI 参考](/zh/reference/cli)
+[Studio 行为](/zh/guides/studio) · [CLI 参考](/zh/reference/cli)
 
 [English](/guides/troubleshooting)
 
@@ -25811,24 +28107,24 @@ Source: https://iso-topology.beauty/zh
       </div>
       <div className="iso-work" id="work-posthog-event-factory" data-work="posthog-event-factory">
         <a className="iso-work-art" href="/assets/cases/posthog-event-factory.svg" style={{ background: "#eeefe9" }} aria-label="PostHog：打开大图"><img src="/assets/cases/posthog-event-factory.svg" alt="PostHog: 分析事件、会话回放和功能开关，各走各的路径。" width="2320" height="1586" loading="lazy" /></a>
-        <div className="iso-work-copy"><h3><a href="/examples/posthog-event-factory">PostHog <span aria-hidden="true">↗</span></a></h3><p>分析事件、会话回放和功能开关，各走各的路径。</p><div className="iso-work-actions"><a href="/assets/cases/posthog-event-factory.svg">打开大图 ↗</a><a href="/assets/gallery/posthog-event-factory.yaml">可编辑图源 ↓</a><a href="/guides/start-from-gallery#posthog-event-factory">用 Agent 改这张图 →</a></div></div>
+        <div className="iso-work-copy"><h3><a href="/zh/examples/posthog-event-factory">PostHog <span aria-hidden="true">↗</span></a></h3><p>分析事件、会话回放和功能开关，各走各的路径。</p><div className="iso-work-actions"><a href="/assets/cases/posthog-event-factory.svg">打开大图 ↗</a><a href="/assets/gallery/posthog-event-factory.yaml">可编辑图源 ↓</a><a href="/zh/guides/start-from-gallery#posthog-event-factory">用 Agent 改这张图 →</a></div></div>
       </div>
       <div className="iso-work" id="work-e2b-code-lab" data-work="e2b-code-lab">
         <a className="iso-work-art" href="/assets/cases/e2b-code-lab.svg" style={{ background: "#000000" }} aria-label="E2B：打开大图"><img src="/assets/cases/e2b-code-lab.svg" alt="E2B: Agent 将代码送入沙箱，再取回文件和运行结果。" width="2487" height="1604" loading="lazy" /></a>
-        <div className="iso-work-copy"><h3><a href="/examples/e2b-code-lab">E2B <span aria-hidden="true">↗</span></a></h3><p>Agent 将代码送入沙箱，再取回文件和运行结果。</p><div className="iso-work-actions"><a href="/assets/cases/e2b-code-lab.svg">打开大图 ↗</a><a href="/assets/gallery/e2b-code-lab.yaml">可编辑图源 ↓</a><a href="/guides/start-from-gallery#e2b-code-lab">用 Agent 改这张图 →</a></div></div>
+        <div className="iso-work-copy"><h3><a href="/zh/examples/e2b-code-lab">E2B <span aria-hidden="true">↗</span></a></h3><p>Agent 将代码送入沙箱，再取回文件和运行结果。</p><div className="iso-work-actions"><a href="/assets/cases/e2b-code-lab.svg">打开大图 ↗</a><a href="/assets/gallery/e2b-code-lab.yaml">可编辑图源 ↓</a><a href="/zh/guides/start-from-gallery#e2b-code-lab">用 Agent 改这张图 →</a></div></div>
       </div>
       <div className="iso-work" id="work-daytona-dev-workspace" data-work="daytona-dev-workspace">
         <a className="iso-work-art" href="/assets/cases/daytona-dev-workspace.svg" style={{ background: "#0a0a0a" }} aria-label="Daytona：打开大图"><img src="/assets/cases/daytona-dev-workspace.svg" alt="Daytona: 从仓库到开发环境、测试、应用和预览。" width="2390" height="1708" loading="lazy" /></a>
-        <div className="iso-work-copy"><h3><a href="/examples/daytona-dev-workspace">Daytona <span aria-hidden="true">↗</span></a></h3><p>从仓库到开发环境、测试、应用和预览。</p><div className="iso-work-actions"><a href="/assets/cases/daytona-dev-workspace.svg">打开大图 ↗</a><a href="/assets/gallery/daytona-dev-workspace.yaml">可编辑图源 ↓</a><a href="/guides/start-from-gallery#daytona-dev-workspace">用 Agent 改这张图 →</a></div></div>
+        <div className="iso-work-copy"><h3><a href="/zh/examples/daytona-dev-workspace">Daytona <span aria-hidden="true">↗</span></a></h3><p>从仓库到开发环境、测试、应用和预览。</p><div className="iso-work-actions"><a href="/assets/cases/daytona-dev-workspace.svg">打开大图 ↗</a><a href="/assets/gallery/daytona-dev-workspace.yaml">可编辑图源 ↓</a><a href="/zh/guides/start-from-gallery#daytona-dev-workspace">用 Agent 改这张图 →</a></div></div>
       </div>
       <div className="iso-work iso-work-wide" id="work-deepseek-tool-loop" data-work="deepseek-tool-loop">
         <a className="iso-work-art" href="/assets/cases/deepseek-tool-loop.svg" style={{ background: "#f9f9fe" }} aria-label="DeepSeek：打开大图"><img src="/assets/cases/deepseek-tool-loop.svg" alt="DeepSeek: 模型请求调用工具，应用执行后将结果返回。" width="1987" height="1589" loading="lazy" /></a>
-        <div className="iso-work-copy"><h3><a href="/examples/deepseek-tool-loop">DeepSeek <span aria-hidden="true">↗</span></a></h3><p>模型请求调用工具，应用执行后将结果返回。</p><div className="iso-work-actions"><a href="/assets/cases/deepseek-tool-loop.svg">打开大图 ↗</a><a href="/assets/gallery/deepseek-tool-loop.yaml">可编辑图源 ↓</a><a href="/guides/start-from-gallery#deepseek-tool-loop">用 Agent 改这张图 →</a></div></div>
+        <div className="iso-work-copy"><h3><a href="/zh/examples/deepseek-tool-loop">DeepSeek <span aria-hidden="true">↗</span></a></h3><p>模型请求调用工具，应用执行后将结果返回。</p><div className="iso-work-actions"><a href="/assets/cases/deepseek-tool-loop.svg">打开大图 ↗</a><a href="/assets/gallery/deepseek-tool-loop.yaml">可编辑图源 ↓</a><a href="/zh/guides/start-from-gallery#deepseek-tool-loop">用 Agent 改这张图 →</a></div></div>
       </div>
     </div>
   </section>
   <section id="start-with-your-agent" className="iso-section iso-start" aria-labelledby="iso-start-title">
-    <div className="iso-start-copy"><h2 id="iso-start-title">画一张你自己的架构图</h2><p>把提示词粘贴给编程助手，或用 npm 手动安装命令行工具。需要 Node.js 20 或更高版本。</p><div className="iso-start-links"><a href="/zh/agent/skill">安装绘图 Skill ↗</a><a href="/zh/start">其他起点 ↗</a><a href="/zh/guides/claude-code-architecture-diagram">从代码画图 ↗</a><a href="/agent/workflow">Agent 指南 (EN) ↗</a><a href="/zh/quickstart">画第一张图 ↗</a></div></div>
+    <div className="iso-start-copy"><h2 id="iso-start-title">画一张你自己的架构图</h2><p>把提示词粘贴给编程助手，或用 npm 手动安装命令行工具。需要 Node.js 20 或更高版本。</p><div className="iso-start-links"><a href="/zh/agent/skill">安装绘图 Skill ↗</a><a href="/zh/start">其他起点 ↗</a><a href="/zh/guides/claude-code-architecture-diagram">从代码画图 ↗</a><a href="/zh/agent/workflow">Agent 指南 ↗</a><a href="/zh/quickstart">画第一张图 ↗</a></div></div>
     <div className="iso-install"><span>npm install -g @nexusfox88/iso-topology@latest</span></div>
     <div className="iso-start-prompt">
 
@@ -25849,7 +28145,7 @@ isotopo design system.d2 diagram
       <p className="iso-proof">Agent 会把图片与可编辑项目保存在你的本地文件夹中。</p>
     </div>
   </section>
-  <div className="iso-home-footer" role="contentinfo"><p>iso-topology <span>开源 · Apache-2.0</span></p><nav aria-label="产品资源"><a href="/zh/integrations">工具集成</a><a href="/zh/gallery">架构图库</a><a href="/zh/reference">技术参考</a><a href="/zh/blog">工程博客</a><a href="/zh/agent/skill">绘图 Skill</a><a href="/zh/concepts/what-is-iso-topology">iso-topology 是什么？</a><a href="/zh/guides/agent-isometric-cloud-architecture">绘制 AWS 架构图</a><a href="/zh/getting-started/01-install">手动安装</a><a href="/getting-started/05-publishing#keep-a-readme-diagram-current-with-ci">随代码持续出图</a><a href="/zh/guides/open-source-architecture-diagram-tools">工具选型</a><a href="/zh/guides/architecture-diagrams-from-code">从代码到架构图</a><a href="/zh/guides/local-rendering-and-data">本地渲染与数据</a><a href="https://github.com/NexusFox88/iso-topology">GitHub ↗</a></nav><p className="iso-limits"><a href="/concepts/features-and-limits">功能与边界 →</a></p></div>
+  <div className="iso-home-footer" role="contentinfo"><p>iso-topology <span>开源 · Apache-2.0</span></p><nav aria-label="产品资源"><a href="/zh/integrations">工具集成</a><a href="/zh/gallery">架构图库</a><a href="/zh/reference">技术参考</a><a href="/zh/blog">工程博客</a><a href="/zh/agent/skill">绘图 Skill</a><a href="/zh/concepts/what-is-iso-topology">iso-topology 是什么？</a><a href="/zh/guides/agent-isometric-cloud-architecture">绘制 AWS 架构图</a><a href="/zh/getting-started/01-install">手动安装</a><a href="/zh/getting-started/05-publishing#readme-ci">随代码持续出图</a><a href="/zh/guides/open-source-architecture-diagram-tools">工具选型</a><a href="/zh/guides/architecture-diagrams-from-code">从代码到架构图</a><a href="/zh/guides/local-rendering-and-data">本地渲染与数据</a><a href="https://github.com/NexusFox88/iso-topology">GitHub ↗</a><a href="/" hrefLang="en" lang="en">English</a></nav><p className="iso-limits"><a href="/zh/concepts/features-and-limits">功能与边界 →</a></p></div>
 </div>
 
 <link rel="alternate" hrefLang="en" href="https://iso-topology.beauty/" />
@@ -25909,7 +28205,7 @@ Source: https://iso-topology.beauty/zh/integrations
 <a className="iso-text-link" href="/zh/reference"><span><strong>技术参考</strong><small>查找参数、工程文件和工具调用。</small></span><span aria-hidden="true">→</span></a>
 </div>
 </section>
-<div role="navigation" className="iso-index-end" aria-label="继续浏览"><a href="/zh/agent/skill-handoff">换个 Agent 接着改 →</a><a href="/zh/gallery">浏览图库 →</a></div>
+<div role="navigation" className="iso-index-end" aria-label="继续浏览"><a href="/zh/agent/skill-handoff">换个 Agent 接着改 →</a><a href="/zh/gallery">浏览图库 →</a><a href="/integrations" hrefLang="en" lang="en">English</a></div>
 </div>
 
 <link rel="alternate" hrefLang="en" href="https://iso-topology.beauty/integrations" />
@@ -26502,7 +28798,7 @@ isotopo network render current.network.yaml handoff --focus C17 --failure device
 isotopo drift proposed.isotopo.json bindings.yaml --kubernetes cluster.yaml --terraform values.json
 ```
 
-用版本 1 的绑定文件关联图中部件和资源标识。可单独或同时提交已渲染的 Kubernetes 清单与 Terraform show JSON。先处理缺失或重复的标识，资源存在也无法证明实际网络连通。[查看绑定示例（英文）](/guides/add-cache-without-reflow)。
+用版本 1 的绑定文件关联图中部件和资源标识。可单独或同时提交已渲染的 Kubernetes 清单与 Terraform show JSON。先处理缺失或重复的标识，资源存在也无法证明实际网络连通。[查看绑定示例](/zh/guides/add-cache-without-reflow)。
 
 ## 导出与发布检查
 
@@ -29209,6 +31505,8 @@ Source: https://iso-topology.beauty/zh/solutions
 </a>
 
 <a className="iso-study-footer" href="/zh/gallery">浏览完整作品库 ↗</a>
+
+<div className="iso-index-end"><a href="/solutions" hrefLang="en" lang="en">English</a></div>
 </div>
 
 ---

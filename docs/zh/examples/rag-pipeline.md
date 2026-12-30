@@ -16,4 +16,24 @@ description: "文档变化时，沿分块、嵌入和写入索引追踪版本。
 
 选一个旧答案，记录索引中的版本、检索到的片段和发给模型的内容。找出第一次出现差异的位置。
 
-[在 Studio 里操作](/zh/guides/studio) · [交付两种视图](/zh/guides/deliver) · [English](/examples/rag-pipeline)
+## 复现这张图
+
+[安装 CLI](/zh/getting-started/01-install)，在下载的模板所在目录执行。将命令中的文件名与下载文件保持一致。
+
+```bash
+isotopo validate rag-two-paths.yaml
+isotopo render rag-two-paths.yaml ./out-rag
+isotopo serve rag-two-paths.yaml
+```
+
+```bash
+isotopo render --projection top rag-two-paths.yaml ./out-rag-plan
+```
+
+[在 Studio 里操作](/zh/guides/studio) · [交付两种视图](/zh/guides/deliver) ·
+
+## 用一次回答核对两条路径
+
+打开[完整图源](/assets/cases/rag-glass.json)，从文档向索引追踪切分、向量化与写入，再从问题向模型追踪召回与回答。把同一个片段的版本记录在检索返回与模型输入里，检查中间有没有过滤或截断。[用四个对照样本排查](/zh/examples/google-cloud-rag-evaluation)。
+
+[English](/examples/rag-pipeline)

@@ -1,0 +1,434 @@
+{
+  "agent/SAMPLES": {
+    "en": "b747ae0fbe45a992208fc1f3f885d78caa4b8e28cc094cfe6ec2da67b1177225",
+    "zh": "ff6bda289e26bced7e05aeb79128eeba82d559d60e139ec1f27e0678c79acbee"
+  },
+  "agent/clients": {
+    "en": "ae6c17c9136145fba00beb9d7cfc281483bef6e1a6b1bd68bc997481c0e9207b",
+    "zh": "bf50c1e3d90b52b04999c0d7326089ff58a51d0bff43b665cbaf70e1990df172"
+  },
+  "agent/compatibility": {
+    "en": "f2aa00e18990c7d9ad3101fd2e9a609e0d5dfd26d62f764ef14e8297d3612f08",
+    "zh": "64e779d7ee10e3193fcfb89b39b739c5e77005bf0e8881bb85c6347d8d91d2ed"
+  },
+  "agent/skill": {
+    "en": "7246ae6d94c3d1d305e705ba2831e9c2e7f29444e5ad70accb903a4bfae33ac5",
+    "zh": "ea5362ae7676e1e3a0606c8c79452be551cb377b4f5f1c8f271b2b5509dcca03"
+  },
+  "agent/skill-handoff": {
+    "en": "3fe681a51ada4bdc8aebd1ad5bdc384283c3daec184f76be88e7bf022acc6a2e",
+    "zh": "cc5207e72f227aa08340fa3ec5e2838a12583cc7189249052a16666f0521860e"
+  },
+  "agent/skill-session": {
+    "en": "019dcb2e633882b561e6e7ea2f2a17f8fe6e9e42cdec2533b3220abc7b3daabe",
+    "zh": "477526eb692f221520f417c8645d482a1e7655465859815e68441d31f84aba42"
+  },
+  "articles/architecture-diagram-from-text": {
+    "en": "c2b1194d9098e20d64c8c25a110ed9c94e1802734ae0c65c1a8a33f961c1e1b9",
+    "zh": "4f0c04eb4a67e118031267272d6cd69f8efe928f522dee5687906d249e330696"
+  },
+  "articles/clickhouse-two-views": {
+    "en": "450517461e6beeecdebd93a8798c0b7659eebe59a8229a0184b3f1a0e41e8d8f",
+    "zh": "13a4d18acf4845818e5d927870116c683a7f44e87d9b895f55ba5d63b34534de"
+  },
+  "articles/edit-architecture-diagrams-with-ai": {
+    "en": "04cd7ece299bb6765d27227096516d6894082bf7ac12c9df5e075705b2824cdb",
+    "zh": "5147404d0c33a7159f596f10d7cd6d319ef3b9ba9ee626dad39f242db606f63e"
+  },
+  "articles/editable-data-architecture": {
+    "en": "8b6ad4a1a5e93b347ca3e1dd2d6305a6b95c3f787f2c03f155b6b02924efc019",
+    "zh": "ab91c6b5d7a2a9a0e80f73102b490f7d0564b5db24a8adb48ed4a08de5643aa6"
+  },
+  "articles/kubernetes-diagram-vscode": {
+    "en": "ea1038ad022c0c5352801ad8134d6000056ad8858cbe314924742e592510f9d4",
+    "zh": "097dbb403ea883b1e99c55acadb2fa1b5d75452896823c3d09e1561ae4243582"
+  },
+  "articles/mermaid-to-isometric-architecture-diagrams": {
+    "en": "268ccaf1c66cbd42a050c689f57553f7e9626286ca4ff8892b8c901638eb747c",
+    "zh": "e4dccf789660d22d98e35ccafe66ad87c5fb7ae5e21d71d9ec222a58f15c0adf"
+  },
+  "articles/pipeline-diagram-diff": {
+    "en": "88252044fad83db057bf2e5eadc86eff23646927b6d501ed44bd0c3a121b86a2",
+    "zh": "5b80d32f08bf49733c0b915fab258e69ac914fb0be1e412e1097224330239b6c"
+  },
+  "articles/sql-agent-diagram-review": {
+    "en": "225dcc4be7a2dd50df3a2d210d3cf0174ce7b0e56bb791daa1833cd0ca223303",
+    "zh": "974a222cdfe9f2dbf14bd285e6c93132b64e59523ef82533a2217d9cfdb7a843"
+  },
+  "articles/switch-migration-wiring-diagram": {
+    "en": "3d36c4ad4e8bc9bc4bde0ad09ff35e12c110f9826a992cf7bd7c27a947861477",
+    "zh": "7b90c4e7033789134e32b7b7bfe0c467573cf07fb31ab1cdac82bf5bbbd33391"
+  },
+  "articles/verify-architecture-diagram-changes": {
+    "en": "85c306d6766005915300c5a0f76cc3aa8924692da6479e19029ac58f2bab5d0a",
+    "zh": "48f7d52705a6278796b640ba2c16807be78f878131ce72e61dd5da4e89c5b0ab"
+  },
+  "blog": {
+    "en": "97b1d0574fbdbe45dd5e0cba57692b3ad21a193c2a510e8d4d9d1f17db85a9dd",
+    "zh": "2e8186f1013df36da517edec9b1001b79cc6cba76b47c57c0dd753a00f4229c6"
+  },
+  "concepts/features-and-limits": {
+    "en": "e779b979b06e8fb33108254d2b5454c8c02660ebf3454639c355629bcf9d51dc",
+    "zh": "fdbaad48f0da674bd46cb1d9bd955a0df522c0956925bad8a1f5a298f9d4b082"
+  },
+  "concepts/source-and-layout": {
+    "en": "1e985123655da524a984ebb9d57444969a3a242bff817bbd33b05ef827e1a6a3",
+    "zh": "9afb3aa5adfa922c732916e802d57b09b5404a916e5aacdb8d9e74440ad1ab8d"
+  },
+  "concepts/what-is-iso-topology": {
+    "en": "15e14821812c2fe11793ba9edc647b54a219e925410fa1ece4b2e2f11c5dc814",
+    "zh": "11eac11fb0532e8b29edb35d2a98df82c629e617f4c48aff2b809e73d31024d7"
+  },
+  "concepts/why-isometric": {
+    "en": "f46d610493e77cf6b34bea4fbd81ab19c3c934425b8affa6445f2666108f5f9f",
+    "zh": "6dff6c15210c8f5ffffa650674e0937ec6353937aed1274ea10e7ef9055d58f0"
+  },
+  "evaluation": {
+    "en": "a781dd681f14f8a51380c99c2bab37b1027a4934288e491ae4f842ef2d1cdb15",
+    "zh": "e5231c7dba7b47c19e62281aafa0411143f020a190ea15e81001c5607a9f745f"
+  },
+  "examples/aws-confluence": {
+    "en": "142277c8a6fc0a067dc7a1fb6f49b996696d031df36de6f24af0a0b48ad78b77",
+    "zh": "03ed19f62c36cf34cc76e120884123c33822957543efc176b231ed5d04ae398c"
+  },
+  "examples/azure-jobs": {
+    "en": "f7781e633ed57a1f5b971bf826132ae43612da827d1b949d8ab12190f76ce307",
+    "zh": "183cfc8e5e1072019651ff7b4cf0da388422f6cb591017e7cf80c6940ceaf358"
+  },
+  "examples/azure-private-link-dns": {
+    "en": "83b0c95fda5f49676dc25045652dbfe08a85e6fd2f154fc5efd67e0365f32419",
+    "zh": "78c8cd404e2df11d3876ed06ec5376a9ffd3134e1e1992149373493e0bae59f3"
+  },
+  "examples/clickhouse-architecture": {
+    "en": "19344dcc4b6d1aab1cfbfec6b7ac4e06f14153c1de29c9e3aa13b26a2a43c191",
+    "zh": "4c7f370a7cd41e5d52afd6aa9501be72fe836bac3bfc55007077a4013661799c"
+  },
+  "examples/custom-logos": {
+    "en": "23919d6768c52b4c351d0ba7faee2e9bad492348b826e1ed933361d976ca9200",
+    "zh": "f967886a34c73e7fa1ff71bb20c700a8f8527bb81551f52ed62a9e3c67bfa496"
+  },
+  "examples/data-pipeline": {
+    "en": "412ee3a8619891e202dcf254400b269471086f4d354e860d1bf35e200933e615",
+    "zh": "3af1b41f3c53afa1b3f5ae46f3a657e72ad8dd5003db0a57c31614902623bbe3"
+  },
+  "examples/daytona-dev-workspace": {
+    "en": "95fd5904deb6c4180a6de91f4bff945cca0c010d9b312c211e630af1b849bda0",
+    "zh": "d918845a8bf36542833dd234af2c229ada6742bd98d6786332705f7aaa93ac4e"
+  },
+  "examples/deepseek-tool-loop": {
+    "en": "6a3a337379a6c99639a7c8992a3e71508ef49b0c1ec776288cd3095828b8dafe",
+    "zh": "b4ae789a77b5d6b0614ff0763cde8ce6626081250bfb142a3379bf897ec11e60"
+  },
+  "examples/duckdb-analytics-ecosystem": {
+    "en": "caeb00b6f95e3665274c5fb580deffdf4edc3b0732282e4d9f56e41f8312544e",
+    "zh": "f6b8e555e6e5bcc7b9745b38aee9b54964766696b27fb9d753488cfa881d365c"
+  },
+  "examples/duckdb-file-analysis": {
+    "en": "f9e5f56ce92e26c7cee1f7c966e79a6ac936263a7e288f6346500c06b9b18cdf",
+    "zh": "98f8b1f3a5bcd4eaa14ee3e2a49c8680e2e9e2a319b1523bbe561f356b3b8851"
+  },
+  "examples/duckdb-workbench": {
+    "en": "3a41db241c860fcd1152cb6c8772d10d85a17659bd137a0bb12045707d6bcec3",
+    "zh": "cd1bd1dde930365e4f58df14b0507e582628f722ca79de5f3aa50c8a77ec6db9"
+  },
+  "examples/e2b-code-lab": {
+    "en": "854b695b4d95de235a1f3e428b0a9585fffa6ec878ff75f177618546b5ec052d",
+    "zh": "a5057394332f41e046b7b3a2d967c6ffd64c8cc6aaf02deb51d5bf67d908371f"
+  },
+  "examples/eks-failure-domains": {
+    "en": "9aaa3e5c9603397b016b698d56ae622d69e23abfa14923f2ce04949606acd249",
+    "zh": "1c897b36a448a946e8888aef302e223a2e4dd5c4f822416e9d3b35fca59f62fa"
+  },
+  "examples/gcp-sensors": {
+    "en": "6cbcdb4ff2633a23c3749b69c3a5e7e4732c5ea2b490412c40709e84cc21cf60",
+    "zh": "8faab5ca5ee93d6f5d0cbeec1c31cdeec957b72b3b780d2325aef8dc108949d0"
+  },
+  "examples/google-cloud-rag-evaluation": {
+    "en": "220acd9cea8a79bb1a53a05b2358e52ccf07fbf92d69282c08761e7ac98640a8",
+    "zh": "ad4a3eb59cc39c82e4a853deaca2eb9edfa5728cc12c839bda64f9f573d2e19f"
+  },
+  "examples/home-lab": {
+    "en": "4a1b809f366a97f1e7230e66c7d874662508deb3c5b5b828f8c29b62483ce5e4",
+    "zh": "84a2ca6fd67d83139887f0bb89c30816431b7f3e6eeeb8f83f0142713a585512"
+  },
+  "examples/hybrid-tunnel": {
+    "en": "59cc7f0fe44a54f36693bf229fbcaad358b68c9056679e6fb4d06ba24c934193",
+    "zh": "aa05e96f256ec3cc4f8e6ee79a2ebeb705190a690ce3b566610ac1150c98c46a"
+  },
+  "examples/kubernetes-architecture": {
+    "en": "6fc5bb4eedf8b41f2d6121a0a3beeab6e3bfba6e8cbf9aeea8af3e3bf43ccc09",
+    "zh": "990c4470227ae5826e0b7fa5755e706a7c5c389a84b3a597d92cf7732bbec614"
+  },
+  "examples/lakehouse-model-serving": {
+    "en": "a4e23f209d2bc836b473923caad8a38174874a23f5136bdb906ed5f52bf9225c",
+    "zh": "912bce0332266bdd346771e33cd6cfc9d1ba761c67be38518694b5f8b17180b0"
+  },
+  "examples/langchain-agent-architecture": {
+    "en": "5ce0a74187f745216f3fa285e23c0d9514a16e6e194756fd54326cc94cfe4851",
+    "zh": "cd15e1671fcbdef33a1178736e0a5f11a1540771aa4618e5c29e47f9e05a0a1e"
+  },
+  "examples/langchain-agent-loop": {
+    "en": "46aa330e554f89fab8d7469710deb876d67b3200140ab6d52686565fc6b904ec",
+    "zh": "f7c75d435c17a1c69ac73ef64fc16789c2555cbac5b74efda68847c9b7d3ceb2"
+  },
+  "examples/langchain-multi-agent": {
+    "en": "5161f72d70b27b7b0a99b457c1ac884450b39e79d8802d79a741468416a7b970",
+    "zh": "85df1c595da3bfdcb561ec9f83e7c22d346b52546bad2bf669aec41e7a8e56e1"
+  },
+  "examples/langchain-sql-agent": {
+    "en": "fc748812301626b0c2ff7c1b331539be78b6a9a3477bd8f9e1d121df6b294ce3",
+    "zh": "96c263676616addf1058bfa92d1b750761423bbdd6f90a27f8b42e2ededb8a3c"
+  },
+  "examples/layered-platform": {
+    "en": "59ab4d9c46c045b6149cbb307d5f61bb1c98349e35c20553a81e58aba442d749",
+    "zh": "fcc6b296cd87c5ba00c78eb873c80ff0c291ceccac57eab6dbbb8fe2f9d30c24"
+  },
+  "examples/microservices": {
+    "en": "339668d086b9191821c1d7c24821b46b77fa8017b2e599625de1cb19b1237001",
+    "zh": "b5ae2a5b416201181f1925910750b7e9619f7ed8e830f8c8bb5662f6f943c6d1"
+  },
+  "examples/multi-tenant-saas": {
+    "en": "084501a4ea53133c95dc2f4d5a8f2621a412bf6255c48334a18532caf2c28b06",
+    "zh": "7b7278c4a4b3463b2f437572974084ba777dfe39411d24e343f6d59001e62d16"
+  },
+  "examples/posthog-event-factory": {
+    "en": "dbf94c12411f6f63404b1244cd6e1fb38018e27f4da0eabcc797103edd664102",
+    "zh": "ab12bf649686f6b5d90640d195ad45b7906ec99cac643034a8ab23a12e352b58"
+  },
+  "examples/rag-pipeline": {
+    "en": "679ec48cd397b16b70a65fa97a4e9d7d6457c84efde0872097cd967a1c577b46",
+    "zh": "64e7355e99dd6fec7277b43e5c309ed228dfd89768b0d7b03ed3034a4fa14bf6"
+  },
+  "examples/regional-disaster-recovery": {
+    "en": "ca103497ef310c0e627058ea244e5c5426e119b2f249c9a9765fd8ab60e7d55e",
+    "zh": "bfc9749e54f8b7eeb712fc0146c632f552897abea60ea3c24c09d0d1c262792a"
+  },
+  "examples/snowflake-schema": {
+    "en": "8ab6432d3f9725c65c6eadeab658178332929b646187842a86dc5d820d59ac8f",
+    "zh": "6edb9850ca0a200628b1c4abb66df672b91c411fcff7031eb0d87bd3bc820cda"
+  },
+  "examples/star-schema": {
+    "en": "5dfba46476ad60e515b20caceecf7bd52df02895738b6c9f1e4c9efbb8d48d9a",
+    "zh": "47811ae191d80d0a7690a43aa653149f903c279e4056a736f5e5e61f3d952f92"
+  },
+  "examples/webhook-failure-handling": {
+    "en": "a6cb76b47e031260ed41954cbce4b19a6e408cc86b841c632ac3958ccad09cfb",
+    "zh": "6f5c5e65dd707cbe896a0727318da9082e51528de72cbcd1d17dbab06d744c36"
+  },
+  "gallery": {
+    "en": "f477efc7b9f91a1bb63dffc1fdcf6217db5007c3768693c9ae3e60a31872a0c9",
+    "zh": "ffad829174f9babbc9745d1c24ae1680a880addb49b843c59d3333d026b3d502"
+  },
+  "getting-started/00-onboarding": {
+    "en": "931f46a36c763a625bebe7228a5b1c7000e931c30dff5bd2d316b562c84aad7e",
+    "zh": "c6d4ef13e96c724e2ea37b869ba9ec11afa11eae6ca7d76c6b298336f319722f"
+  },
+  "getting-started/01-install": {
+    "en": "c8bddc97b6d2b4b057265fbec4de85df1d8100d6480fc827464cb375e8282618",
+    "zh": "2365022e1900dde15c99bff835db00a0b4e3ee26c34fb99793421ca2743749e8"
+  },
+  "getting-started/02-first-scene": {
+    "en": "c96d9c9056439df7c6675588ac64dc6180e02fa721e1b4a256a53ee7be1dd31f",
+    "zh": "3a253edcbbf14694ed2d3213f4ce31fc3d2e3a4f9bfae5cabb2139e867b778eb"
+  },
+  "getting-started/03-grouping": {
+    "en": "48b94ff7478bccecae1efacbd56a9337e777b331ad8764959feb08ef49a93271",
+    "zh": "f4ee6fbcf708ee9f0fe82602f88f79ff4231c3b05ba6cbafcff9380fecd26fe9"
+  },
+  "getting-started/04-replicas-annotations": {
+    "en": "33fe5a8e8aec956aa5f4e9217f6f1146cdfd348608ac22b73cd68da5336f3998",
+    "zh": "4368a9597e895492457473e11c986173299adc708d6b74f47b4eab465afb2a3d"
+  },
+  "getting-started/05-publishing": {
+    "en": "6dd9564953c7f1240927a46ef82cee8c51321175868dfbf841f1901d3e9990b8",
+    "zh": "e40b8abd6584c307fe7c754f018bbfa2bba61100c7ebc6c63a6b998c0bea34b8"
+  },
+  "guides/add-cache-without-reflow": {
+    "en": "ca64c4c4f257a94e15f368c65c55e5ab8d874fcc12000fdcd618153bd0990ef2",
+    "zh": "8495f3860605a9ef74b59f243d5fa73b797a82a943edc837488f47447e79ecbb"
+  },
+  "guides/agent-isometric-cloud-architecture": {
+    "en": "2812fcf2d1d44a11e95e7f6f15343a36322bbb315b70b082752261acf541690e",
+    "zh": "956e752f5a4cb782c3f624bf8de0ee33ed3ad2d5b8283cdd28a29e20854e20dc"
+  },
+  "guides/ai-architecture-diagram-workflow": {
+    "en": "66d389a70ab13c8ac60b9959ffebfb6758d8cd4628f439fe8ad3020db803cca9",
+    "zh": "ee6a91405ff982109e984b25a0c26f7f141a25dfd0d6f57e819a887de8682742"
+  },
+  "guides/animate-a-path": {
+    "en": "c989f61c2ab2faf55378df68583375279617c08097f0ce52e4fc6bc70689da73",
+    "zh": "84260061efe05014e30be77a2291b41c3cb882db45dd9adaa0e40a528925ddd7"
+  },
+  "guides/architecture-diagrams-from-code": {
+    "en": "bc63ac1bbf6a1595b21a2fbbee3b195435968ef6541bdc33a59c9ffc14eede7f",
+    "zh": "56cd19a0c10167a9cf1fd9dfe8111975a112e7cf63d9c265ad967963418a2356"
+  },
+  "guides/build": {
+    "en": "c975ca9d7b499503d248f4115fa5bca8f3e9302904a9fda35ad9fea19a559573",
+    "zh": "4e76453b723e56cb60f46725444792f92d0ef38b05324ceac977b00dddb7d3fb"
+  },
+  "guides/choose-architecture-view": {
+    "en": "08ad0fa42dabe3987c0ef707e1de4b382d7bf680f79b0dc5d7cd65c08f4dc1e4",
+    "zh": "110aeae29db86c68f7f517c83c817a1d2d9b83d952f20c48766955f6c71274e8"
+  },
+  "guides/choose-format": {
+    "en": "f76ba19243ceb0a3e185cdd52128761e6e5d2219c03e2fcc66ef4a4c3016875f",
+    "zh": "a8d1e9e7a470dd5fa24c264b697ba1fb2af803f035cc05fb6082c8a4a8d3196d"
+  },
+  "guides/claude-code-architecture-diagram": {
+    "en": "e4ddd2a85db32952b6b3c649aed27dd70c8a08de19d8e927f9136061ca66ca09",
+    "zh": "2cf3fad228582e6bce916027c46e35029d7cf80cd1712392cb85e16e680fc91e"
+  },
+  "guides/cli-quickstart": {
+    "en": "546ae0f523c1f1e487c79a82d37b2aa4759c83e7fc0130f7e356c40f9fe3c06d",
+    "zh": "1576a27c7d6f57c33452df6b11b0f71fb81ba71cf9c4b208e7087f160e2155f8"
+  },
+  "guides/cloud-services": {
+    "en": "7d4a8e463378b8ff8c870c807fa932903e7c7879069583502a1018bc1bd8685c",
+    "zh": "2542b8ad7908c6c95368b12a39590e0ce2db8e19cca20dbce8910d05dcaf1107"
+  },
+  "guides/connections": {
+    "en": "da409afbc39335f666ad2eae136ef1f46631c483b3ff42fc92a2a33f43b3b3ef",
+    "zh": "c6275bbbd028c4f568f3311f3e7738c6a7eabbbf225ee50dabeb4212760df410"
+  },
+  "guides/current-and-target-architecture": {
+    "en": "1b3f7a108daab61b9888c74e4be9d2990d25694927ac589cbff48b206b9587d1",
+    "zh": "9095673d8c74e94b640be44441d43e2ee583212b7a2ac0d621a6a9ea3ccff213"
+  },
+  "guides/deliver": {
+    "en": "c0f442cb4010d68d243a17c10502f5fcce273497a068e293fc0133ace1585440",
+    "zh": "101cbe732833e6f178633856b7588bc7a7e3f6d4b943a6daa8a8c4bce15a14f5"
+  },
+  "guides/design-architecture-before-terraform": {
+    "en": "b45f7d1a50d821478a14cf7c67855d10d2b53ed359065c452af33bb09de83652",
+    "zh": "ed0681e5bcf99ab722d28c0b03172a6dfd0712fdfb334e3c7d81b380d7f69a2e"
+  },
+  "guides/edit-ai-generated-diagrams": {
+    "en": "bf5918645a9fb3f5d5f25704615265829883179f2e025a8036df58abe199a373",
+    "zh": "3cfdece10c32c6d173480a32401353f8715e42717a77dd75bbe45d0a7ac269e8"
+  },
+  "guides/embed": {
+    "en": "903960e526309dde6b3a5706b94ccd2d350d1b7576622b34766f0f2b9e9db1a4",
+    "zh": "472e96c9b66e05968dd3d3296ac9aad110fed406677e10c2caf68fdaf27279dd"
+  },
+  "guides/faq": {
+    "en": "335403fc29062bd08567392bfffeaf6268101b28c3eeaaf0a49a9e4e970c43c2",
+    "zh": "40c7df1e4942a9b764e45f7d89d5a7d38c47c6a38291ac0950038b386a16967f"
+  },
+  "guides/keep-diagram-views-consistent": {
+    "en": "029efaa2d188419428dd8f35b24e0d10e85d4150a7308b197fc497cac37ff27b",
+    "zh": "db9609ae0e716c654518455a900231b123fa74967fc2024fc72df40b93389453"
+  },
+  "guides/layout": {
+    "en": "cca45a4e6ad3d0436788ab90f6e2e93631f77a2a385381f27aa3b6e6b77eba2e",
+    "zh": "fa685e4e1fa63a4b140e0180d97d37a2b411a8220005cea098dbcf4f2f10d537"
+  },
+  "guides/local-browser-build": {
+    "en": "8083b4ae07821a77c1eb565a1134177bde6d84f37fb9fc0f909ec0c5da5db365",
+    "zh": "2d55b5100dbe28f3e8b56cf966eaacda08008e69825dfba5ca5c8e63f89fddc9"
+  },
+  "guides/local-rendering-and-data": {
+    "en": "1a21f3d06b91342d1d292374a0bb093b56042a0451835f46beda896f658bcf4f",
+    "zh": "832db803d9a2090162565639c1f01a75ff222209e1d46c399e0784575e9ea667"
+  },
+  "guides/manual-quickstart": {
+    "en": "f077b331a96421b5fd3683d1d474a89db97262343f92a017681b522b03ca8f26",
+    "zh": "5f5afb5a4d3e45c20a8f07b0efba3fac7daf9551bc209557d6e50ed597984210"
+  },
+  "guides/open-source-architecture-diagram-tools": {
+    "en": "87936eaeb5410bbb5f3007049b1cd544972d2c6b68ef92b3c2371f38b74fd468",
+    "zh": "685e130ec8c92d1769012e25e523b35ae34374b5b39b32a043b446c00fa6bb2b"
+  },
+  "guides/preserve-diagram-layout": {
+    "en": "430a2618c7f76d8db64ed5efd5fbd948b3850c01e6d66bb808099b648069f91f",
+    "zh": "f6c1b910bfd2b46b762deb6d73bca584a17889ea76c8e764367d4c477769051b"
+  },
+  "guides/projects": {
+    "en": "6e51d67250ffc39a0f69272a74e84367854b106819a0952ce0e6071d0ad993e6",
+    "zh": "f7614d7671a550fbf2f7754a1e963b631f62f9d8fbfd3a60071cdf616a6d4b67"
+  },
+  "guides/quality": {
+    "en": "e55a3293969a6d9c2a3a0ad0e35148b378a587e2e5cbd58e497dd1384ca3e713",
+    "zh": "e752d7f1150908442c9641c3a1f0c0ea26c1d2e527f365556f23a1e3e7dddb96"
+  },
+  "guides/scene-design": {
+    "en": "4fc4dd831b5f2bf07a22dbb2685ae68cf76764e32b4a61acde533728a9dbda0b",
+    "zh": "8b215549d29537859728fc1a6716c42474b998495b88a007a99d4ba126fa553e"
+  },
+  "guides/start-from-gallery": {
+    "en": "47e12ee670fc429ecfc2cac1b086224196472fafdc56ff0df7f6c32716174c8b",
+    "zh": "ee35ffcd98f6b790eaff12c4af5f7be127be2a9b899f8fc390ced33ba3283216"
+  },
+  "guides/studio": {
+    "en": "8b22a63f64bdc3718da263bfbae799b4bd7a41c21db4a0ad12701f17c1b22c96",
+    "zh": "f0e0dc9891bbdd89e2d6ccd6bf6465eaea7add66aa889341b134598be3cb48c1"
+  },
+  "guides/styling": {
+    "en": "5059d4321827da82bd2846a762bd67c36734597cd823a57823f61befd601a6ba",
+    "zh": "9f88199108c014de588ca7ba0b6b9aca72d73b4d62965642360be29e9af29084"
+  },
+  "guides/switch-shutdown": {
+    "en": "8ac734d91fa56d3c0191228b75183ef0169c43eb4a9fc070d2e4d6fe5bb105cc",
+    "zh": "32fb5e7aa78096c234376bbbcee264087063ebcf3edca42939c4a0f8b5fc44af"
+  },
+  "guides/troubleshooting": {
+    "en": "ddb8e67478adc743bf49f7c2af25ccd67a02b895a49968940a8a1751c36bae72",
+    "zh": "cfc00f96c12a86043fb9e760822aabdc318e9181347dcaa1c515b3dd2440d341"
+  },
+  "index": {
+    "en": "6706496008dccc56b7ce40159e07e8be97a5ce86712edbf0369bc1a5cdc08c94",
+    "zh": "585792e782dc3f193dffc674552e6738ceb0f1b403f92870757eb275a194519c"
+  },
+  "integrations": {
+    "en": "b17bd148f75999480fa5b663d1113babb0631947196b07af44462f49b9b8724a",
+    "zh": "b2e8fd023244ea0e1a3a3b95417ceec1f126723a1563114bdb992a1033bce02b"
+  },
+  "integrations/cursor": {
+    "en": "2cea89748654be0b129a34ef750228ad75c928e8b34da81a279cbb708fabeceb",
+    "zh": "2838f7451396cda7f9d2b6853a3f823ffcaeee50b6304f1ea2a5dafaf403e823"
+  },
+  "integrations/obsidian": {
+    "en": "e52567e6237197c741bf2f3bc7e97fb77af2a96f79bd5e8941e07e3e281ef930",
+    "zh": "12406729c16b0870b5886f72f1b54540917d2bfb86640d3d13ce77562a382f63"
+  },
+  "integrations/vscode": {
+    "en": "28d75ac5e55d107594311946b8d84fd129e1ea35b8a1d73a02e65a1b53d561bf",
+    "zh": "c6cbd9f46421a0cfddee3dc01b4bd81cfdc2aef64e7f0554461bd6bc068fd6f3"
+  },
+  "quickstart": {
+    "en": "511533cf95c381de95468100c81af9abf41b3a95466feafa62bace8082ec7013",
+    "zh": "ddc531403817f6337d6e5916caea81cbd68929b5dffbd41c3d318711c47802d7"
+  },
+  "solutions": {
+    "en": "6712cf1b3d9975c4e4778986c82ef430a541ca7ff5b2d5ebc98c0b25b9eff906",
+    "zh": "326b140c95b70cd00e2aae98ff10bd4d27bd4533b55e26e2dc1683f5eeb712a8"
+  },
+  "solutions/aws-multi-az": {
+    "en": "3ac3a78d6a2f5e7871498f2926bc7c52251a5c4b1f5433a41503b1a79870ca1c",
+    "zh": "43f5172ad3e1c19ad51602c9b53f10d4fb950e7e2a83360118433a82b723311b"
+  },
+  "solutions/azure-hub-spoke": {
+    "en": "810e4618ed1d1fe3bdc025ac2975e486ae01745a5241d37b2de36d6a06299b59",
+    "zh": "e1381bf38549df3a94874216a7c47e8696210550598b2d7cef3f88f90f1bdf6f"
+  },
+  "solutions/data-center-network": {
+    "en": "9058edf1fcc320d5da1d5a662bcf23b9f856553c24757ba4905bd71371814a76",
+    "zh": "79ca1660a91e882199c83e7d00361759d2b1423e5330623b2ba1b854cd680376"
+  },
+  "solutions/industrial-iot": {
+    "en": "6c659936a815fd86950430b1a36fee3d6e88ab7b35de8c88dc6f95d3fa162648",
+    "zh": "c86b8ffc5bea5c38bee6f3f281cf4d50a3b3ae3ddd3b0d59d2bf1d27965a253d"
+  },
+  "solutions/office-network": {
+    "en": "426e0f371ac8623f8e1ca3bbc7f5e650695de22f243616e1366203d3ff3988e9",
+    "zh": "9786cde756fad10502ff4bcacabfd09080ac0285327c150d8783c2246f33c66c"
+  },
+  "solutions/payment-processing": {
+    "en": "73a749686d45961689ef9b2b3a35f2c9cd885c25ec5638aa4233468adecf6b9f",
+    "zh": "cfff96e05a9e0f908a1eb3615e5ff49e7db90d4c135b0752732bd0cc9223820b"
+  },
+  "start": {
+    "en": "00d34b6498692d062c75d6f8ece8e6d48491a9221e83c1d80608597ed1fdc53b",
+    "zh": "b89c9e26c2fa7f9fd7db7750821673f34618484d75a01dc8e7bcb03583d2cbf7"
+  }
+}

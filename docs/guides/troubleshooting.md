@@ -13,6 +13,10 @@ Find your symptom below, apply the fix, and rerun the relevant command. For expe
 | Unexpected saves or frozen layout | [Studio and source](../concepts/source-and-layout.md) |
 | PNG fails while SVG works | [Export and publish](../getting-started/05-publishing.md) |
 | Agent cannot find its tools | [AI quickstart](../getting-started/00-onboarding.md) |
+| Source repair refuses a file | Check the input format. Write-back repair requires YAML. |
+| Saved file changes before you click Save | The local Studio automatically saves valid edits. Start with a copy. |
+| The exported image cannot be dragged | Reopen the original project in Studio. |
+| An older executable is selected | Run `isotopo version` and inspect the command path before reinstalling. |
 
 
 ## Install / build

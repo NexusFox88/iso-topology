@@ -6,13 +6,23 @@ description: "选择一份完整图源，下载到本地或复制修改要求交
 
 [图库](/zh/gallery)上方的作品附带工程和修改要求。这里的进阶练习从 YAML 模板开始。选一个场景，把对应要求发给[装好绘图 Skill 的 Agent](/zh/agent/skill)。修改的是图上的设计，云资源不会发生变化。
 
-想手动改？下载模板，在文件所在目录执行 `isotopo studio tenant-isolation.yaml`，把示例文件名换成刚下载的文件名。[保存与恢复](/zh/guides/projects)。
+## 手动打开模板
+
+[安装 CLI](/zh/getting-started/01-install)，在下载目录打开终端。以租户隔离为例，先校验、生成预览，再开启本机编辑器。
+
+```bash
+isotopo validate tenant-isolation.yaml
+isotopo render tenant-isolation.yaml ./out-saas
+isotopo serve tenant-isolation.yaml
+```
+
+打开终端中显示的本地地址。Studio 会把接受的修改写回打开的文件。如果 Agent 返回的是 `.isotopo.json`，直接打开这份工程才能保留布局状态。[查看保存与恢复](/zh/guides/projects)。
 
 <span id="custom-logos" />
 
 ## 企业自有图标
 
-换掉承运商标志，交给没有原始素材的同事。 [查看案例](/zh/examples/custom-logos) · [下载模板](/assets/gallery/custom-logos.yaml)
+换掉承运商标志，交给没有原始素材的同事。 [查看案例](/zh/examples/custom-logos) · [下载模板](/assets/gallery/custom-logos.yaml) · [英文指令原文](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/gallery/custom-logos-agent.txt)
 
 ```text wrap
 用 draw-iso-diagram 下载并读取这份图源
@@ -25,7 +35,7 @@ https://iso-topology.beauty/assets/gallery/custom-logos.yaml
 
 ## PostHog 事件分析
 
-为什么看得见事件却看不到会话回放？ [查看案例](/zh/examples/posthog-event-factory) · [下载模板](/assets/gallery/posthog-event-factory.yaml)
+为什么看得见事件却看不到会话回放？ [查看案例](/zh/examples/posthog-event-factory) · [下载模板](/assets/gallery/posthog-event-factory.yaml) · [英文指令原文](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/gallery/posthog-event-factory-agent.txt)
 
 ```text wrap
 用 draw-iso-diagram 下载并读取这份图源
@@ -38,7 +48,7 @@ https://iso-topology.beauty/assets/gallery/posthog-event-factory.yaml
 
 ## LangChain 与检查点
 
-工具返回结果后，谁来决定下一步？ [查看案例](/zh/examples/langchain-agent-loop) · [下载模板](/assets/gallery/langchain-agent-loop.yaml)
+工具返回结果后，谁来决定下一步？ [查看案例](/zh/examples/langchain-agent-loop) · [下载模板](/assets/gallery/langchain-agent-loop.yaml) · [英文指令原文](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/gallery/langchain-agent-loop-agent.txt)
 
 ```text wrap
 用 draw-iso-diagram 下载并读取这份图源
@@ -51,7 +61,7 @@ https://iso-topology.beauty/assets/gallery/langchain-agent-loop.yaml
 
 ## 异步生成报表
 
-任务什么时候才可以标成完成？ [查看案例](/zh/examples/microservices) · [下载模板](/assets/gallery/microservices.yaml)
+任务什么时候才可以标成完成？ [查看案例](/zh/examples/microservices) · [下载模板](/assets/gallery/microservices.yaml) · [英文指令原文](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/gallery/microservices-agent.txt)
 
 ```text wrap
 用 draw-iso-diagram 下载并读取这份图源
@@ -64,7 +74,7 @@ https://iso-topology.beauty/assets/gallery/microservices.yaml
 
 ## 多租户 SaaS
 
-共用一个入口，怎样避免读错租户的数据？ [查看案例](/zh/examples/multi-tenant-saas) · [下载模板](/assets/gallery/tenant-isolation.yaml)
+共用一个入口，怎样避免读错租户的数据？ [查看案例](/zh/examples/multi-tenant-saas) · [下载模板](/assets/gallery/tenant-isolation.yaml) · [英文指令原文](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/gallery/tenant-isolation-agent.txt)
 
 ```text wrap
 用 draw-iso-diagram 下载并读取这份图源
@@ -77,7 +87,7 @@ https://iso-topology.beauty/assets/gallery/tenant-isolation.yaml
 
 ## Azure 私有应用
 
-用户请求与部署流量分别从哪里进入？ [查看案例](/zh/guides/design-architecture-before-terraform) · [下载模板](/assets/gallery/azure-private-app.yaml)
+用户请求与部署流量分别从哪里进入？ [查看案例](/zh/guides/design-architecture-before-terraform) · [下载模板](/assets/gallery/azure-private-app.yaml) · [英文指令原文](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/gallery/azure-private-app-agent.txt)
 
 ```text wrap
 用 draw-iso-diagram 下载并读取这份图源
@@ -90,7 +100,7 @@ https://iso-topology.beauty/assets/gallery/azure-private-app.yaml
 
 ## DuckDB 文件分析
 
-一条本地查询依赖哪些源文件？ [查看案例](/zh/examples/duckdb-file-analysis) · [下载模板](/assets/gallery/duckdb-analysis.yaml)
+一条本地查询依赖哪些源文件？ [查看案例](/zh/examples/duckdb-file-analysis) · [下载模板](/assets/gallery/duckdb-analysis.yaml) · [英文指令原文](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/gallery/duckdb-analysis-agent.txt)
 
 ```text wrap
 用 draw-iso-diagram 下载并读取这份图源
@@ -103,7 +113,7 @@ https://iso-topology.beauty/assets/gallery/duckdb-analysis.yaml
 
 ## AWS 双可用区
 
-失去一个可用区后，哪些组件还能响应？ [查看案例](/zh/concepts/why-isometric) · [下载模板](/assets/gallery/aws-two-az.yaml)
+失去一个可用区后，哪些组件还能响应？ [查看案例](/zh/concepts/why-isometric) · [下载模板](/assets/gallery/aws-two-az.yaml) · [英文指令原文](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/gallery/aws-two-az-agent.txt)
 
 ```text wrap
 用 draw-iso-diagram 下载并读取这份图源
@@ -116,7 +126,7 @@ https://iso-topology.beauty/assets/gallery/aws-two-az.yaml
 
 ## Kubernetes 服务
 
-是谁创建 Pod，又是谁把流量送过去？ [查看案例](/zh/examples/kubernetes-architecture) · [下载模板](/assets/gallery/kubernetes-routing.yaml)
+是谁创建 Pod，又是谁把流量送过去？ [查看案例](/zh/examples/kubernetes-architecture) · [下载模板](/assets/gallery/kubernetes-routing.yaml) · [英文指令原文](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/gallery/kubernetes-routing-agent.txt)
 
 ```text wrap
 用 draw-iso-diagram 下载并读取这份图源
@@ -129,7 +139,7 @@ https://iso-topology.beauty/assets/gallery/kubernetes-routing.yaml
 
 ## 区域故障恢复
 
-切换写入前，如何确认旧主库已经停止接收写入？ [查看案例](/zh/examples/regional-disaster-recovery) · [下载模板](/assets/gallery/regional-recovery.yaml)
+切换写入前，如何确认旧主库已经停止接收写入？ [查看案例](/zh/examples/regional-disaster-recovery) · [下载模板](/assets/gallery/regional-recovery.yaml) · [英文指令原文](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/gallery/regional-recovery-agent.txt)
 
 ```text wrap
 用 draw-iso-diagram 下载并读取这份图源
@@ -142,7 +152,7 @@ https://iso-topology.beauty/assets/gallery/regional-recovery.yaml
 
 ## Webhook 失败处理
 
-签名错误和重试耗尽应该去同一个地方吗？ [查看案例](/zh/examples/webhook-failure-handling) · [下载模板](/assets/gallery/webhook-recovery.yaml)
+签名错误和重试耗尽应该去同一个地方吗？ [查看案例](/zh/examples/webhook-failure-handling) · [下载模板](/assets/gallery/webhook-recovery.yaml) · [英文指令原文](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/gallery/webhook-recovery-agent.txt)
 
 ```text wrap
 用 draw-iso-diagram 下载并读取这份图源
@@ -155,7 +165,7 @@ https://iso-topology.beauty/assets/gallery/webhook-recovery.yaml
 
 ## 服务迁移
 
-5% 灰度期间，哪些请求还走旧服务？ [查看案例](/zh/guides/current-and-target-architecture) · [下载模板](/assets/gallery/catalog-migration.yaml)
+5% 灰度期间，哪些请求还走旧服务？ [查看案例](/zh/guides/current-and-target-architecture) · [下载模板](/assets/gallery/catalog-migration.yaml) · [英文指令原文](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/gallery/catalog-migration-agent.txt)
 
 ```text wrap
 用 draw-iso-diagram 下载并读取这份图源
@@ -168,7 +178,7 @@ https://iso-topology.beauty/assets/gallery/catalog-migration.yaml
 
 ## ClickHouse 分析平台
 
-数据写入和报表查询分别由谁发起？ [查看案例](/zh/examples/clickhouse-architecture) · [下载模板](/assets/gallery/clickhouse-analytics.yaml)
+数据写入和报表查询分别由谁发起？ [查看案例](/zh/examples/clickhouse-architecture) · [下载模板](/assets/gallery/clickhouse-analytics.yaml) · [英文指令原文](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/gallery/clickhouse-analytics-agent.txt)
 
 ```text wrap
 用 draw-iso-diagram 下载并读取这份图源
@@ -181,7 +191,7 @@ https://iso-topology.beauty/assets/gallery/clickhouse-analytics.yaml
 
 ## 文档检索与回答
 
-回答过时，先查文档更新还是在线检索？ [查看案例](/zh/examples/rag-pipeline) · [下载模板](/assets/gallery/rag-two-paths.yaml)
+回答过时，先查文档更新还是在线检索？ [查看案例](/zh/examples/rag-pipeline) · [下载模板](/assets/gallery/rag-two-paths.yaml) · [英文指令原文](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/gallery/rag-two-paths-agent.txt)
 
 ```text wrap
 用 draw-iso-diagram 下载并读取这份图源
@@ -194,7 +204,7 @@ https://iso-topology.beauty/assets/gallery/rag-two-paths.yaml
 
 ## 湖仓与模型服务
 
-训练数据和在线请求在哪里分开？ [查看案例](/zh/examples/lakehouse-model-serving) · [下载模板](/assets/gallery/lakehouse-serving.yaml)
+训练数据和在线请求在哪里分开？ [查看案例](/zh/examples/lakehouse-model-serving) · [下载模板](/assets/gallery/lakehouse-serving.yaml) · [英文指令原文](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/gallery/lakehouse-serving-agent.txt)
 
 ```text wrap
 用 draw-iso-diagram 下载并读取这份图源
@@ -207,7 +217,7 @@ https://iso-topology.beauty/assets/gallery/lakehouse-serving.yaml
 
 ## 星型模型
 
-同一笔销售由哪些维度描述？ [查看案例](/zh/examples/star-schema) · [下载模板](/assets/gallery/star-schema.yaml)
+同一笔销售由哪些维度描述？ [查看案例](/zh/examples/star-schema) · [下载模板](/assets/gallery/star-schema.yaml) · [英文指令原文](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/gallery/star-schema-agent.txt)
 
 ```text wrap
 用 draw-iso-diagram 下载并读取这份图源
@@ -220,7 +230,7 @@ https://iso-topology.beauty/assets/gallery/star-schema.yaml
 
 ## 雪花模型
 
-从销售追到品类，需要几次连接？ [查看案例](/zh/examples/snowflake-schema) · [下载模板](/assets/gallery/snowflake-schema.yaml)
+从销售追到品类，需要几次连接？ [查看案例](/zh/examples/snowflake-schema) · [下载模板](/assets/gallery/snowflake-schema.yaml) · [英文指令原文](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/gallery/snowflake-schema-agent.txt)
 
 ```text wrap
 用 draw-iso-diagram 下载并读取这份图源
@@ -233,7 +243,7 @@ https://iso-topology.beauty/assets/gallery/snowflake-schema.yaml
 
 ## 数据管道
 
-哪些事件能进入报表，哪些必须隔离？ [查看案例](/zh/examples/data-pipeline) · [下载模板](/assets/gallery/data-pipeline.yaml)
+哪些事件能进入报表，哪些必须隔离？ [查看案例](/zh/examples/data-pipeline) · [下载模板](/assets/gallery/data-pipeline.yaml) · [英文指令原文](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/gallery/data-pipeline-agent.txt)
 
 ```text wrap
 用 draw-iso-diagram 下载并读取这份图源
@@ -246,7 +256,7 @@ https://iso-topology.beauty/assets/gallery/data-pipeline.yaml
 
 ## DuckDB 工作台
 
-本地文件与对象存储在哪里汇合？ [查看案例](/zh/examples/duckdb-workbench) · [下载模板](/assets/gallery/duckdb-workbench.yaml)
+本地文件与对象存储在哪里汇合？ [查看案例](/zh/examples/duckdb-workbench) · [下载模板](/assets/gallery/duckdb-workbench.yaml) · [英文指令原文](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/gallery/duckdb-workbench-agent.txt)
 
 ```text wrap
 用 draw-iso-diagram 下载并读取这份图源
@@ -259,7 +269,7 @@ https://iso-topology.beauty/assets/gallery/duckdb-workbench.yaml
 
 ## E2B 沙箱
 
-执行不受信任的代码时，结果如何回到应用？ [查看案例](/zh/examples/e2b-code-lab) · [下载模板](/assets/gallery/e2b-code-lab.yaml)
+执行不受信任的代码时，结果如何回到应用？ [查看案例](/zh/examples/e2b-code-lab) · [下载模板](/assets/gallery/e2b-code-lab.yaml) · [英文指令原文](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/gallery/e2b-code-lab-agent.txt)
 
 ```text wrap
 用 draw-iso-diagram 下载并读取这份图源
@@ -272,7 +282,7 @@ https://iso-topology.beauty/assets/gallery/e2b-code-lab.yaml
 
 ## Daytona 开发环境
 
-代码检出以后，预览来自哪个工作区？ [查看案例](/zh/examples/daytona-dev-workspace) · [下载模板](/assets/gallery/daytona-dev-workspace.yaml)
+代码检出以后，预览来自哪个工作区？ [查看案例](/zh/examples/daytona-dev-workspace) · [下载模板](/assets/gallery/daytona-dev-workspace.yaml) · [英文指令原文](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/gallery/daytona-dev-workspace-agent.txt)
 
 ```text wrap
 用 draw-iso-diagram 下载并读取这份图源
@@ -285,7 +295,7 @@ https://iso-topology.beauty/assets/gallery/daytona-dev-workspace.yaml
 
 ## DeepSeek 工具调用
 
-模型提出调用请求之后，谁真正执行工具？ [查看案例](/zh/examples/deepseek-tool-loop) · [下载模板](/assets/gallery/deepseek-tool-loop.yaml)
+模型提出调用请求之后，谁真正执行工具？ [查看案例](/zh/examples/deepseek-tool-loop) · [下载模板](/assets/gallery/deepseek-tool-loop.yaml) · [英文指令原文](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/gallery/deepseek-tool-loop-agent.txt)
 
 ```text wrap
 用 draw-iso-diagram 下载并读取这份图源
@@ -298,7 +308,7 @@ https://iso-topology.beauty/assets/gallery/deepseek-tool-loop.yaml
 
 ## AWS 上的 Confluence
 
-第二个可用区的请求写到哪里？ [查看案例](/zh/examples/aws-confluence) · [下载模板](/assets/gallery/aws-confluence.yaml)
+第二个可用区的请求写到哪里？ [查看案例](/zh/examples/aws-confluence) · [下载模板](/assets/gallery/aws-confluence.yaml) · [英文指令原文](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/gallery/aws-confluence-agent.txt)
 
 ```text wrap
 用 draw-iso-diagram 下载并读取这份图源
@@ -311,7 +321,7 @@ https://iso-topology.beauty/assets/gallery/aws-confluence.yaml
 
 ## Azure 后台任务
 
-收到 202 后，导出还可能在哪一步失败？ [查看案例](/zh/examples/azure-jobs) · [下载模板](/assets/gallery/azure-jobs.yaml)
+收到 202 后，导出还可能在哪一步失败？ [查看案例](/zh/examples/azure-jobs) · [下载模板](/assets/gallery/azure-jobs.yaml) · [英文指令原文](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/gallery/azure-jobs-agent.txt)
 
 ```text wrap
 用 draw-iso-diagram 下载并读取这份图源
@@ -324,7 +334,7 @@ https://iso-topology.beauty/assets/gallery/azure-jobs.yaml
 
 ## Google Cloud 传感器
 
-蓝牙与 HTTPS 数据从哪里开始共用管道？ [查看案例](/zh/examples/gcp-sensors) · [下载模板](/assets/gallery/gcp-sensors.yaml)
+蓝牙与 HTTPS 数据从哪里开始共用管道？ [查看案例](/zh/examples/gcp-sensors) · [下载模板](/assets/gallery/gcp-sensors.yaml) · [英文指令原文](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/gallery/gcp-sensors-agent.txt)
 
 ```text wrap
 用 draw-iso-diagram 下载并读取这份图源
@@ -337,7 +347,7 @@ https://iso-topology.beauty/assets/gallery/gcp-sensors.yaml
 
 ## 混合网络与 DNS
 
-VPN 可达时，域名为什么还会解析失败？ [查看案例](/zh/examples/hybrid-tunnel) · [下载模板](/assets/gallery/hybrid-tunnel.yaml)
+VPN 可达时，域名为什么还会解析失败？ [查看案例](/zh/examples/hybrid-tunnel) · [下载模板](/assets/gallery/hybrid-tunnel.yaml) · [英文指令原文](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/gallery/hybrid-tunnel-agent.txt)
 
 ```text wrap
 用 draw-iso-diagram 下载并读取这份图源
@@ -350,7 +360,7 @@ https://iso-topology.beauty/assets/gallery/hybrid-tunnel.yaml
 
 ## 家庭网络
 
-摄像头和传感器共用网段，会访问同一台设备吗？ [查看案例](/zh/examples/home-lab) · [下载模板](/assets/gallery/home-lab.yaml)
+摄像头和传感器共用网段，会访问同一台设备吗？ [查看案例](/zh/examples/home-lab) · [下载模板](/assets/gallery/home-lab.yaml) · [英文指令原文](https://raw.githubusercontent.com/NexusFox88/iso-topology/main/docs/assets/gallery/home-lab-agent.txt)
 
 ```text wrap
 用 draw-iso-diagram 下载并读取这份图源

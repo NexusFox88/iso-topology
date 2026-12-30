@@ -4,7 +4,13 @@ sidebarTitle: "先设计，再写 Terraform"
 description: "用 Azure App Service 案例分别画清用户入站、应用出站和 CI 部署路径，检查子网、私有 DNS 与部署入口，附可编辑图源。"
 ---
 
-数据库能走私网，只回答了一个问题。评审者还需要知道：员工怎么进入应用，构建产物又怎么部署进去。先把这些路径画清楚，再选择 Terraform 资源。[English](../../guides/design-architecture-before-terraform.md)。
+数据库能走私网，只回答了一个问题。评审者还需要知道：员工怎么进入应用，构建产物又怎么部署进去。先把这些路径画清楚，再选择 Terraform 资源。
+
+## 可下载的对照文件
+
+[可编辑模板](/assets/gallery/azure-private-app.yaml)
+
+[English](../../guides/design-architecture-before-terraform.md)。
 
 在[这次 Azure 设计讨论](https://www.reddit.com/r/AZURE/comments/1wcvtz7/built_a_secure_azure_web_app_with_private/)中，评审者指出了一个常见误读：把 VNet Integration 当成私网入站访问；另一个追问是，关闭公网后 CI 如何部署。下面围绕这两个问题重新设计一个教学方案。
 

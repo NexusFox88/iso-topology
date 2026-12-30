@@ -22,3 +22,20 @@ isotopo studio draft/project.isotopo.json
 [检查连线与端口](/zh/guides/connections) · [保留手动布局](/zh/guides/preserve-diagram-layout)
 
 [English](/examples/layered-platform)
+
+## 复现这张图
+
+下面使用仓库中的原始样例。先在空目录取得代码并构建工具，再复制图源。保留原始文件以便检查修改前后的路径。
+
+```bash
+git clone https://github.com/NexusFox88/iso-topology
+cd iso-topology
+git rev-parse HEAD
+go build -o isotopo ./cmd/isotopo
+./isotopo render samples/topology/platform-board/input.yaml ./out-platform-board
+```
+
+```bash
+./isotopo validate samples/topology/platform-board/input.yaml
+./isotopo render --projection top samples/topology/platform-board/input.yaml ./out-plan
+```

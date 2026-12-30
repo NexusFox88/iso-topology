@@ -107,3 +107,12 @@ New to the editor? Follow the [local quickstart](/quickstart), then use the comm
 The project-authored diagram source is available under [Apache-2.0](https://github.com/NexusFox88/iso-topology/blob/main/LICENSE). When reusing it, retain applicable license and notice requirements. A helpful attribution is “Adapted from iso-topology — langchain-agent-architecture”; attribution does not imply endorsement by the depicted products. Third-party logos and names retain their respective rights.
 
 For a closer view of this workflow, open the [LangChain agent loop with checkpoints](/examples/langchain-agent-loop) and its editable template.
+
+## Try the project locally
+
+For an editable project, save the original scene as `input.yaml` in a clean directory. Open the project and check the tool path before adding a new agent.
+
+```sh
+isotopo design input.yaml draft
+isotopo studio draft/project.isotopo.json
+```

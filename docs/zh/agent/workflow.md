@@ -42,6 +42,8 @@ flowchart LR
 
 ## 在终端复现
 
+将[三节点示例](/assets/first-diagram.yaml)保存为 `input.yaml`，依次执行下列步骤。
+
 ```bash
 isotopo capabilities --section quickstart
 isotopo validate input.yaml

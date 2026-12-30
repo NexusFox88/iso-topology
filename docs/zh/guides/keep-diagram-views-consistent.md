@@ -86,7 +86,7 @@ PR 只提供产物，不回推生成文件。只修改清单的提交合入 main
 
 把清单用于自己的集群时，按对应部署核对 Pod 标签、selector 和 ownerReferences。
 
-[继续编辑 AI 生成的图](./edit-ai-generated-diagrams.mdx) · [构图指南](./build.md) · [发布图像](../../getting-started/05-publishing.md)
+[继续编辑 AI 生成的图](./edit-ai-generated-diagrams.mdx) · [构图指南](./build.md) · [发布图像](/zh/getting-started/05-publishing)
 
 如果多张图描述不同时间的系统状态，请明确区分：[当前架构与目标架构](./current-and-target-architecture.md)。
 

@@ -16,4 +16,22 @@ description: "先看批量和实时数据进入哪一层，再沿模型版本追
 
 更新训练任务但保留线上版本。比较两个工程，确认服务的版本引用没有被自动改写。
 
+## 复现这张图
+
+## 沿链路逐项核对
+
+| 环节 | 要追踪的对象 |
+|---|---|
+| 数据接入 | 输入系统和采集批次 |
+| 湖仓 | 清洗版本、训练集与表快照 |
+| 推理服务 | 部署模型、版本和响应 |
+| Agent 应用 | 请求、工具调用与返回的结果 |
+
+[安装 CLI](/zh/getting-started/01-install)，在下载的模板所在目录执行。将命令中的文件名与下载文件保持一致。
+
+```bash
+isotopo validate lakehouse-serving.yaml
+isotopo serve lakehouse-serving.yaml
+```
+
 [在 Studio 里操作](/zh/guides/studio) · [交付两种视图](/zh/guides/deliver) · [English](/examples/lakehouse-model-serving)

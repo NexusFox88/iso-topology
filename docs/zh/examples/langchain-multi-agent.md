@@ -63,4 +63,17 @@ https://iso-topology.beauty/assets/field-notes/langchain-multi-agent.isotopo.jso
 
 自己微调时，下载工程，在下载目录运行 `isotopo studio langchain-multi-agent.isotopo.json`。保存前检查所有 5 条连线是否仍指向原来的节点。
 
-[LangChain 应用总览（英文）](/examples/langchain-agent-architecture) · [工具循环和检查点（英文）](/examples/langchain-agent-loop) · [Studio 使用指南](/zh/guides/studio)
+[LangChain 应用总览](/zh/examples/langchain-agent-architecture) · [工具循环和检查点](/zh/examples/langchain-agent-loop) · [Studio 使用指南](/zh/guides/studio)
+
+## 对照实际调用次序
+
+沿任务交接顺序检查工具输入和返回对象。一次完整的调用可以按下面的记录还原。
+
+```text
+Supervisor → Orders
+Orders → Order DB
+Supervisor → Returns
+Returns → Policy
+9 days since delivery / 14 days allowed. Within window.
+Rejected direct call in fixture: Tool outside this role: lookup_order
+```

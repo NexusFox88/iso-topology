@@ -16,4 +16,30 @@ description: "正常运行时，写入集中到主区域，备用侧接收异步
 
 把正常版本与切换方案分开保存。核对切换后只有一个写入目标，列出还需要从运行指标确认的恢复点。
 
-[在 Studio 里操作](/zh/guides/studio) · [交付两种视图](/zh/guides/deliver) · [English](/examples/regional-disaster-recovery)
+## 复现这张图
+
+## 沿链路逐项核对
+
+| 切换步骤 | 放行前核对 |
+|---|---|
+| 隔离原写入端 | 旧主库是否已经不能再接受写入？ |
+| 检查恢复点 | 复制位置、时间差和预计损失是否可接受？ |
+| 提升备用节点 | 新写入端、依赖与凭证是否就绪？ |
+| 切换流量 | 合成读写、延迟和错误率是否正常？ |
+
+[安装 CLI](/zh/getting-started/01-install)，在下载的模板所在目录执行。将命令中的文件名与下载文件保持一致。
+
+```bash
+isotopo validate regional-recovery.yaml
+isotopo serve regional-recovery.yaml
+```
+
+[在 Studio 里操作](/zh/guides/studio) · [交付两种视图](/zh/guides/deliver) ·
+
+## 切换后再读一遍
+
+[![切换后的写入与恢复路径](/assets/cases/regional-recovery-failover.png)](/assets/cases/regional-recovery-failover.svg)
+
+[下载切换后图源](/assets/cases/regional-recovery-failover.json)。圈出唯一能写入的数据库。从每个客户端开始走一遍，确认没有请求回到旧主库。实际切换还要核对复制位置、旧主库隔离记录和应用写入测试。
+
+[English](/examples/regional-disaster-recovery)

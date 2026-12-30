@@ -63,6 +63,7 @@
                 "pages": [
                   "guides/architecture-diagrams-from-code",
                   "guides/cli-quickstart",
+                  "guides/build",
                   "guides/choose-format",
                   "getting-started/02-first-scene",
                   "getting-started/03-grouping",
@@ -78,7 +79,8 @@
                   "guides/connections",
                   "guides/preserve-diagram-layout",
                   "concepts/source-and-layout",
-                  "guides/layout"
+                  "guides/layout",
+                  "guides/local-browser-build"
                 ]
               },
               {
@@ -388,7 +390,8 @@
                   "zh/quickstart",
                   "zh/guides/projects",
                   "zh/concepts/what-is-iso-topology",
-                  "zh/getting-started/01-install"
+                  "zh/getting-started/01-install",
+                  "zh/concepts/features-and-limits"
                 ]
               },
               {
@@ -396,7 +399,12 @@
                 "pages": [
                   "zh/guides/architecture-diagrams-from-code",
                   "zh/guides/cli-quickstart",
-                  "zh/guides/build"
+                  "zh/guides/build",
+                  "zh/guides/choose-format",
+                  "zh/getting-started/02-first-scene",
+                  "zh/getting-started/03-grouping",
+                  "zh/getting-started/04-replicas-annotations",
+                  "zh/guides/ai-architecture-diagram-workflow"
                 ]
               },
               {
@@ -405,7 +413,10 @@
                   "zh/guides/manual-quickstart",
                   "zh/guides/studio",
                   "zh/guides/connections",
-                  "zh/guides/preserve-diagram-layout"
+                  "zh/guides/preserve-diagram-layout",
+                  "zh/concepts/source-and-layout",
+                  "zh/guides/layout",
+                  "zh/guides/local-browser-build"
                 ]
               },
               {
@@ -433,13 +444,15 @@
                   "zh/guides/add-cache-without-reflow",
                   "zh/guides/keep-diagram-views-consistent",
                   "zh/guides/current-and-target-architecture",
-                  "zh/guides/switch-shutdown"
+                  "zh/guides/switch-shutdown",
+                  "zh/guides/quality"
                 ]
               },
               {
                 "group": "分享与交付",
                 "pages": [
-                  "zh/guides/deliver"
+                  "zh/guides/deliver",
+                  "zh/getting-started/05-publishing"
                 ]
               },
               {
@@ -447,7 +460,8 @@
                 "pages": [
                   "zh/evaluation",
                   "zh/guides/local-rendering-and-data",
-                  "zh/guides/troubleshooting"
+                  "zh/guides/troubleshooting",
+                  "zh/guides/faq"
                 ]
               }
             ]
@@ -589,7 +603,9 @@
               {
                 "group": "使用模板",
                 "pages": [
-                  "zh/guides/start-from-gallery"
+                  "zh/guides/start-from-gallery",
+                  "zh/guides/scene-design",
+                  "zh/agent/SAMPLES"
                 ]
               }
             ]

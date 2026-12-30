@@ -70,6 +70,8 @@ Show me the source diff and tell me if anything else moved.
 
 In the downloadable result, one YAML line changes the two ports and adds the bend. The [replay check](https://github.com/NexusFox88/iso-topology/blob/main/tools/check_editable_comparison_projects.py) compares all four positions, the paths of both unchanged arrows and each SVG before and after reopening. This example uses explicit coordinates. For automatic layouts, [keep the layout state with the source](./preserve-diagram-layout.md).
 
+[Try the routing exercise](https://nexusfox88.github.io/iso-topology/files/7dafd1f23e5abe40886fa43c7da582a6fc2a897be3ae276feb21caf2b0795e0a/read-routing-v2.zip). Move the order write to Replica by mistake and run the checker. Counting nodes and edges alone would miss this change.
+
 ## Add a failure branch to an image pipeline
 
 An image lands in S3. SQS Jobs feeds Lambda, which writes the result to a second bucket. Where should the arrow to a dead-letter queue start?
