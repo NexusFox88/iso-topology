@@ -28,6 +28,10 @@
   --iso-diff-minus:#ffa99e;
   --iso-diff-plus:#92e7be;
 }
+/* Keep the sticky header opaque over diagrams and in sync with the theme switch. */
+#navbar {background-color:rgb(var(--background-light,252 252 251))}
+.dark #navbar {background-color:rgb(var(--background-dark,17 18 20))}
+#navbar>.absolute:first-child {background:transparent;backdrop-filter:none;transition:none}
 #navbar :is(button,#search-bar-entry), #sidebar-content li>a, #header button {border-radius:0}
 #navbar .nav-tabs-item {font-size:14px;text-shadow:none}
 #sidebar-content .sidebar-group-header {font-size:13px;font-weight:600;color:var(--iso-ink)}
@@ -64,10 +68,10 @@
 }
 @media(min-width:1024px) {
   :root {--iso-inset:48px}
+  /* Leave the matching content padding and negative margin to Mintlify. */
   #sidebar {top:64px;height:calc(100dvh - 64px);width:256px}
   #content-side-layout {top:104px;height:calc(100dvh - 104px)}
   #table-of-contents-layout {width:248px;padding-left:24px}
-  #content-area:has(>#header) {padding-left:48px}
   /* Keep the native language, search and menu controls. */
   #navbar .h-12:has(>.nav-tabs) {
     position:absolute;inset-block:0;left:320px;height:64px;padding:0;
@@ -77,7 +81,6 @@
   #navbar .nav-tabs {gap:clamp(14px,1.5vw,26px)}
 }
 @media(min-width:1024px) and (max-width:1150px) {
-  #navbar .h-12:has(>.nav-tabs) {left:300px}
   #navbar .nav-tabs {gap:12px}
   #navbar .relative:has(>#search-bar-entry) {flex-basis:136px}
 }
@@ -96,7 +99,6 @@
 :root:has(.iso-home,.iso-gallery) {--stock:#fafafa;--iso-ink:#17181b;--iso-muted:#555860;--iso-line:#dcdde1;--iso-frame:#f1f1f3;--iso-brand:#006857;}
 .dark:has(.iso-home,.iso-gallery) {--stock:#111214;--iso-ink:#f5f5f6;--iso-muted:#b6b7bf;--iso-line:#333438;--iso-frame:#1b1c20;--iso-brand:#81e1ce}
 body:has(.iso-home,.iso-gallery),body:has(.iso-home,.iso-gallery) :is(#navbar,#background-color) {background:var(--stock);color:var(--iso-ink)}
-body:has(.iso-home,.iso-gallery) #navbar>.absolute:first-child{background:transparent}
 body:has(.iso-home,.iso-gallery) #navbar {border-bottom:1px solid var(--iso-line)}
 .iso-home,.iso-gallery {--iso-display:"Helvetica Neue",Helvetica,"PingFang SC",sans-serif;font-family:var(--iso-display);-webkit-font-smoothing:antialiased}
 .iso-stage {container-type:inline-size;display:grid;grid-template-columns:43% 57%;position:relative;isolation:isolate;min-height:min(50vw,76svh,690px);padding-block:clamp(12px,2vh,28px) 0}
@@ -655,13 +657,13 @@ body:has(.iso-home,.iso-gallery) #navbar .nav-tabs-item:hover {color:var(--iso-b
  .iso-carousel-picker button {transition:opacity .32s,filter .32s}
 }
 @media(max-width:790px) and (min-height:501px) {
- .iso-carousel .iso-system-bar {grid-template-columns:1fr auto auto}
+ .iso-carousel .iso-system-bar {grid-template-columns:minmax(0,1fr) auto auto}
  .iso-carousel-picker {grid-area:1/1/2/-1;height:54px;column-gap:26px}
  .iso-carousel-controls {grid-area:2/3}
  .iso-carousel .iso-gallery-link {grid-area:2/2;width:40px}
  .iso-carousel-controls button {width:44px}
- .iso-carousel .iso-carousel-edit {grid-area:2/1;justify-self:start;gap:7px;font-size:13px;width:max-content}
- .iso-carousel .iso-carousel-edit:before {width:16px;height:16px}
+ .iso-carousel .iso-carousel-edit {grid-area:2/1;justify-self:start;gap:7px;font-size:13px;line-height:1.25;width:fit-content;max-width:100%}
+ .iso-carousel .iso-carousel-edit:before {flex:none;width:16px;height:16px}
 }
 @media(max-width:790px) and (min-height:501px) and (max-height:715px) {
  .iso-stage {padding-top:12px}
@@ -1037,11 +1039,17 @@ video[data-sql-walkthrough]:not([controls]) {cursor:pointer}
 }
 
 /* Use the same reading measure and table labels across both editions. */
-#content[data-edition] :is(p,li,blockquote) {overflow-wrap:anywhere}
+#content[data-edition] :is(p,[data-as="p"],li,blockquote) {overflow-wrap:anywhere}
+/* Don't repeat the inline padding at each line break in long paths or commands. */
+#content[data-edition] :is(p,[data-as="p"],li,h2,h3,h4) code:not(pre code) {
+  box-decoration-break:slice;overflow-wrap:anywhere;padding-inline:4px
+}
 #content[data-edition^="/zh/"] :is(p,li) {line-height:1.85}
 #content[data-edition] :is(h2,h3) {text-wrap:pretty}
 #content[data-edition] table[data-columns="2"]:has(td img) th:first-child {width:50%}
-#content .iso-reference a:only-child {margin-left:auto}
+/* A lone language switch belongs with the intro. Keep the full filter bar separate. */
+#content:has(> .iso-reference > a:only-child) {margin-top:8px}
+#content .iso-reference:has(> a:only-child) {margin-bottom:16px}
 #content :is(.iso-reference,.iso-post-meta) a {display:inline-flex;align-items:center;min-height:32px}
 #content :is(.iso-reference,.iso-post-meta) a:focus-visible {outline:2px solid currentColor;outline-offset:3px}
 #content .iso-reference {
@@ -1051,7 +1059,7 @@ video[data-sql-walkthrough]:not([controls]) {cursor:pointer}
 #content .iso-reference a {color:var(--iso-brand);text-decoration:none;font-weight:500;border:none}
 #content .iso-reference a:hover {text-decoration:underline}
 .iso-reference input {
-  min-width:0;flex:1 1 230px;padding:9px 12px;border:1px solid var(--iso-line);
+  min-width:0;flex:1 1 230px;text-overflow:ellipsis;padding:9px 12px;border:1px solid var(--iso-line);
   border-radius:5px;color:var(--iso-ink);background:var(--iso-panel);font:inherit;font-size:14px;
 }
 .iso-reference input:focus {outline:2px solid var(--iso-brand);outline-offset:2px}
@@ -1069,6 +1077,7 @@ video[data-sql-walkthrough]:not([controls]) {cursor:pointer}
 #content[data-edition] tbody tr:hover {background:color-mix(in srgb,var(--iso-brand) 4%, transparent)}
 #content[data-edition] h3 {font-size:18px;letter-spacing:-.012em;overflow-wrap:anywhere}
 @media(max-width:640px) {
+  #content[data-edition] :is(h2,h3) code {font-size:min(.875em,1rem)}
   #content .iso-reference {gap:10px}
   .iso-reference input {flex-basis:100%;font-size:16px}
   #content .iso-reference output+a {margin-left:auto}
