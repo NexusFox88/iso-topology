@@ -38,7 +38,7 @@ done
 mkdir -p "$stage/bin"
 binary="isotopo$(go env GOEXE)"
 go build -trimpath -ldflags="-s -w -X main.buildVersion=$version" -o "$stage/bin/$binary" ./cmd/isotopo
-esbuild integrations/vscode/extension.mjs --bundle --platform=node --main-fields=module,main --target=node20 --external:vscode --outfile="$stage/extension.cjs"
+esbuild integrations/vscode/extension.mjs --bundle --loader:.svg=base64 --loader:.png=base64 --platform=node --main-fields=module,main --target=node20 --external:vscode --outfile="$stage/extension.cjs"
 esbuild integrations/vscode/panel.js --bundle --platform=browser --target=chrome120 --outfile="$stage/media/visual.js"
 cd "$stage"
 vsce package "${flags[@]}" --out "$out/iso-topology-$target.vsix"

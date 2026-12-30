@@ -12,7 +12,7 @@ description: "在 VS Code 中沿 Service 找到两个 Pod，从图上跳到 YAML
 
 ## 从分叉处开始读
 
-用文本方式打开文件，在第一行点 **Preview with Source**。选中 **Service**，左侧会定位到 `service`。点 **Pod A**，选区跳到 `pod_a`。在更大的工程里，这两段定义可能隔着几百行。
+如果工程打开在画布上，先选 **Reopen Editor With… → Text Editor**。在第一行点 **Preview with Source**。选中 **Service**，左侧会定位到 `service`。点 **Pod A**，选区跳到 `pod_a`。在更大的工程里，这两段定义可能隔着几百行。
 
 切到 **Plan**，按图源里的三个关系读一遍。
 
@@ -26,10 +26,10 @@ service → pod_b
 
 ## 用一次改名检查图源
 
-切回 **Isometric**，点 **Edit diagram**，把 Pod A 改名为 **Pod 01**。点 **Apply edit**，另存一个副本。新名字下应该仍是原来的 ID。如果差异里出现删除再新增 Pod，先检查 ID。
+先复制一份工程，用 **Open as Diagram** 打开副本。在画布上双击 **Pod A**，输入 **Pod 01**，按 Enter。使用属性栏时，改 **Label** 后点 **Apply edit**。保存后检查 `pod_a` 这个 ID 是否保留。如果对比显示删除再新增了一个 Pod，先检查 ID。
 
 ![改名后 Pod 01 仍然连接到原来的 Service](/assets/editor/kubernetes-changed.png)
 
 回到 **Plan**，再数一次 Service 的两条出线。把这张平面图放进值班手册。开会讲解请求去向时，从同一个工程导出等距图。
 
-[看完整编辑过程](/zh/integrations/vscode) · [检查真正改线的情况](/zh/articles/pipeline-diagram-diff)
+[练习改名并核对连线](/zh/integrations/vscode) · [检查真正改线的情况](/zh/articles/pipeline-diagram-diff)

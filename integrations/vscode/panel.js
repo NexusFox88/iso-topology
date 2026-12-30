@@ -1,3 +1,5 @@
+import { workbench } from './workbench.js'
+import { reviewSummary } from './review.mjs'
 import { bindExportMenu, pngData } from './export-menu.mjs'
 import { open } from '../sdk/index.js'
 import { defineIsoEditor } from '../sdk/editor.js'
@@ -27,6 +29,16 @@ function call(action, payload = {}) {
   })
 }
 
+const ui = workbench(
+  editor,
+  diff,
+  call,
+  () => latest,
+  (message) => {
+    status.textContent = message
+  },
+)
+const summary = document.querySelector('#summary')
 const engine = {
   async render(doc, { projection }) {
     return call(doc === baseline ? 'baseline' : 'render', { projection })
@@ -80,16 +92,21 @@ diff.addEventListener('exportrequest', async (event) => {
 })
 
 function resetComparison() {
+  summary.hidden = true
   diff.close()
   diff.hidden = true
   editor.hidden = false
   updateExport()
-  compare.textContent = latest?.example ? 'Compare with example' : 'Review changes'
-  compare.title = latest?.example ? 'Compare with the original office network' : 'Compare with Git or choose an original if this file has no history'
+  compare.textContent = latest?.example && !latest.blank ? 'Compare with example' : 'Review changes'
+  compare.title = latest?.example
+    ? 'Compare with the original example'
+    : 'Compare with Git or choose an original if this file has no history'
   status.textContent = ''
+  ui.refresh()
 }
 editor.addEventListener('draftguard', (event) => {
   guarded = event.detail
+  ui.refresh()
   updateExport()
   compare.disabled = guarded || !reload.hidden
 })
@@ -101,6 +118,7 @@ async function applyToBuffer(operations, projection) {
   return { document: open(next.source), version: String(next.version) }
 }
 async function load(data) {
+  ui.stop()
   resetComparison()
   version = data.version
   reload.hidden = true
@@ -121,13 +139,7 @@ async function load(data) {
     if (data.version !== version) return
     editor.hidden = false
     updateExport()
-    const { nodes, connections = [] } = editor.result
-    document.querySelector('header strong').textContent =
-      nodes.length +
-      (nodes.length === 1 ? ' device' : ' devices') +
-      ' · ' +
-      connections.length +
-      (connections.length === 1 ? ' connection' : ' connections')
+    ui.refresh()
     status.textContent = ''
     compare.disabled = guarded
   } catch (error) {
@@ -136,12 +148,17 @@ async function load(data) {
     compare.disabled = true
   }
 }
-reload.onclick = () => load(latest)
+reload.onclick = () => {
+  ui.endRename()
+  load(latest)
+}
 compare.onclick = async () => {
   if (!diff.hidden) return resetComparison()
   const rev = version
   compare.disabled = true
-  status.textContent = latest?.example ? 'Comparing with the example…' : 'Comparing with the last Git commit…'
+  status.textContent = latest?.example
+    ? 'Comparing with the example…'
+    : 'Comparing with the last Git commit…'
   try {
     const result = await call('compare')
     if (rev !== version || guarded) return
@@ -149,6 +166,8 @@ compare.onclick = async () => {
       status.textContent = 'No original selected. Your project is unchanged.'
       return
     }
+    ui.stop()
+    document.querySelector('#prompt').hidden = true
     status.textContent = result.title
     baseline = open(result.source)
     editor.hidden = true
@@ -162,6 +181,17 @@ compare.onclick = async () => {
       engine,
       projection: editor.view,
     })
+    if (rev !== version || diff.hidden) return
+    if (diff.results) {
+      const { headline, wiring } = reviewSummary(...diff.results, diff.changes)
+      const title = document.createElement('b')
+      title.textContent = headline
+      const detail = document.createElement('span')
+      detail.textContent = wiring
+      summary.replaceChildren(title, detail)
+      summary.hidden = false
+    }
+    ui.refresh()
   } catch (error) {
     if (rev === version) status.textContent = error.message
   } finally {
@@ -182,8 +212,15 @@ window.addEventListener('message', (event) => {
     status.textContent = data.error
     return
   }
+  if (data.saved) {
+    if (latest && latest.version === data.version) {
+      latest.dirty = data.dirty
+      ui.refresh()
+    }
+    return
+  }
   latest = data
-  if (guarded) {
+  if (guarded || ui.editing()) {
     status.textContent = 'Text changed in another editor. Copy your fields before reloading.'
     reload.hidden = false
     updateExport()

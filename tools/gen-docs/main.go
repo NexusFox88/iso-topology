@@ -75,6 +75,8 @@ func writeLLMsTxt() error {
 	b.WriteString("Official documentation: https://iso-topology.beauty/ — for setup, examples and current feature limits.\n\n")
 	b.WriteString("## Editable examples\n\n")
 	b.WriteString("- [README](" + base + "README.md) · [简体中文](" + base + "README.zh-CN.md) — install the CLI or skill, edit a diagram and reopen the saved project.\n")
+	b.WriteString("- [Draw in VS Code](https://iso-topology.beauty/integrations/vscode) — [open an API and cache](https://iso-topology.beauty/assets/editor/orders-cache.isotopo.json) locally, trace a connection and export both views. The desktop extension includes the renderer.\n")
+	b.WriteString("- [Review an edit in Cursor](https://iso-topology.beauty/integrations/cursor) — compare the [pipeline](https://iso-topology.beauty/assets/plates/data-pipeline.isotopo.json) with the [alert branch](https://iso-topology.beauty/assets/editor/alerts.isotopo.json). Check that all six existing routes stayed in place.\n")
 	b.WriteString("- [One network, two views](https://iso-topology.beauty/solutions/data-center-network) — [download the project](https://iso-topology.beauty/assets/solutions/fabric.isotopo.json), review an agent’s cable change and [replay both edits in CI](https://github.com/NexusFox88/iso-topology-diagrams-example/tree/main/network-review). [More paired examples](https://iso-topology.beauty/solutions).\n")
 	b.WriteString("- [Move reporting reads to a replica](https://iso-topology.beauty/guides/open-source-architecture-diagram-tools) — compare the read path and verify that orders still write to the primary.\n")
 	b.WriteString("- [Edit an AWS diagram](https://iso-topology.beauty/guides/agent-isometric-cloud-architecture) — rename the ECS service, then put SQS between it and the worker.\n")

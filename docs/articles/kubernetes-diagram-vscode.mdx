@@ -12,7 +12,7 @@ A teammate asks whether Pod B depends on Pod A. On a slide the two sit close tog
 
 ## Start at the fork
 
-Open the file as text and click **Preview with Source**. Select **Service**. The editor finds the node with ID `service`. Select **Pod A** and it jumps to `pod_a`. The two definitions may be hundreds of lines apart in a larger drawing.
+If the project opens on the canvas, choose **Reopen Editor With… → Text Editor**. Click **Preview with Source** above the first line. Select **Service**. The editor finds the node with ID `service`. Select **Pod A** and it jumps to `pod_a`. The two definitions may be hundreds of lines apart in a larger drawing.
 
 Switch to **Plan**. Trace the three connections in the diagram source.
 
@@ -26,10 +26,10 @@ A single request can use either branch. The drawing says nothing about traffic s
 
 ## Make the smallest useful edit
 
-Select **Isometric → Edit diagram** and rename Pod A to **Pod 01**. Click **Apply edit** and save a copy. Look for the same ID under the new label. If a review shows a deleted Pod and a new one, inspect the IDs before accepting it.
+Make a copy of the project and choose **Open as Diagram** on the copy. On the canvas, double-click **Pod A**, enter **Pod 01** and press Enter. To use the inspector, change **Label** and choose **Apply edit**. Save and check that the ID is still `pod_a`. If the review shows a deletion and an addition, inspect the IDs.
 
 ![The editor after applying the new Pod 01 label](/assets/editor/kubernetes-changed.png)
 
 Return to **Plan**. Count the two outgoing Service connections again. Export that view for a runbook. To explain where the request can go in a meeting, export the isometric view from the same project.
 
-[Watch the edit in VS Code](/integrations/vscode) · [Check what a changed connection looks like](/articles/pipeline-diagram-diff)
+[Practice a rename in VS Code](/integrations/vscode) · [Check what a changed connection looks like](/articles/pipeline-diagram-diff)

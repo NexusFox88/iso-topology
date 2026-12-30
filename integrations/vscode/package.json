@@ -3,8 +3,8 @@
   "publisher": "NexusFox88",
   "displayName": "iso-topology",
   "icon": "icon-192.png",
-  "description": "Edit architecture diagrams beside YAML or JSON. Switch between plan and isometric views, review changes against Git and export SVG or PNG offline.",
-  "version": "0.2.1",
+  "description": "Draw architecture diagrams offline in VS Code. Trace wiring in plan view, present in 2.5D and review changes against Git or a saved project.",
+  "version": "0.3.0",
   "homepage": "https://iso-topology.beauty/integrations/vscode",
   "bugs": {
     "url": "https://github.com/NexusFox88/iso-topology/issues"
@@ -38,12 +38,13 @@
     "LICENSE"
   ],
   "activationEvents": [
-    "onLanguage:iso-topology"
+    "onLanguage:iso-topology",
+    "onStartupFinished"
   ],
   "capabilities": {
     "untrustedWorkspaces": {
       "supported": false,
-      "description": "The preview uses a local executable."
+      "description": "Rendering runs a local executable. Trust only folders you recognize, or try an example in a new empty window."
     },
     "virtualWorkspaces": false
   },
@@ -57,8 +58,8 @@
         "steps": [
           {
             "id": "create",
-            "title": "Start with a copy",
-            "description": "Keep the suggested filename to open an editable copy.\n\n[Create a diagram](command:isoTopology.newExample)\n\nIn your copy, select the orange Build 02. Rename it to Build 03. Choose Apply edit, then Compare with example.",
+            "title": "Rename a device and check its cable",
+            "description": "[Try an example without saving](command:isoTopology.start)\n\nChoose Office network. Double-click the orange Build 02, type Build 03 and press Enter. Choose Compare with example. All nine connections should remain.\n\nOr start with a saved copy in your folder.\n\n[Create an office project](command:isoTopology.newExample)",
             "media": {
               "image": "office-network.png",
               "altText": "C17 connects Build 02 to Access B in the office network."
@@ -99,6 +100,12 @@
       }
     ],
     "commands": [
+      {
+        "command": "isoTopology.start",
+        "title": "Start a Diagram",
+        "category": "iso-topology",
+        "icon": "$(new-file)"
+      },
       {
         "command": "isoTopology.preview",
         "title": "Open Preview to the Side",
@@ -159,6 +166,11 @@
       ],
       "commandPalette": [
         {
+          "command": "isoTopology.start",
+          "when": "isWorkspaceTrusted && !virtualWorkspace",
+          "group": "file@1"
+        },
+        {
           "command": "isoTopology.preview",
           "when": "isWorkspaceTrusted && (resourceExtname == .yaml || resourceExtname == .yml || resourceExtname == .json)"
         },
@@ -192,6 +204,11 @@
       ],
       "file/newFile": [
         {
+          "command": "isoTopology.start",
+          "when": "isWorkspaceTrusted && !virtualWorkspace",
+          "group": "file@1"
+        },
+        {
           "command": "isoTopology.newExample",
           "when": "isWorkspaceTrusted && !virtualWorkspace",
           "group": "file"
@@ -207,7 +224,7 @@
             "filenamePattern": "*.isotopo.json"
           }
         ],
-        "priority": "option"
+        "priority": "default"
       }
     ]
   }

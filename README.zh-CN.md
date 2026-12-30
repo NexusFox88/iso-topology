@@ -7,7 +7,7 @@
 
 <h1 align="center">让架构图跟代码一起演进。</h1>
 
-让 Agent 画图，或在 VS Code 里直接改。用平面图追线，在 Git 里审查变更，需要演示时把同一份工程切到 2.5D。
+用 VS Code 或 Cursor 画架构图，也可以让编程 Agent 修改同一份工程。用平面图核对连接，在 Git 里审查改动，再从同一版本导出 2.5D 演示图。
 
 <p align="center">
   <a href="https://marketplace.visualstudio.com/items?itemName=NexusFox88.iso-topology"><strong>安装 VS Code 扩展</strong></a> ·
@@ -20,13 +20,15 @@
   <a href="README.md">English</a>
 </p>
 
-## 点一下节点，找到它的源码
+## 从第一条连线到一次架构评审
 
-在 ClickHouse 架构图上选中 **ClickPipes**，VS Code 会定位到对应的 YAML。切到 **Plan** 核对五条外部连接，评审时从同一份工程导出等距图。
+第一次用，先[把订单服务连到缓存](https://iso-topology.beauty/zh/integrations/vscode)。桌面扩展自带渲染器，打开[两节点工程](docs/assets/editor/orders-cache.isotopo.json)就能改图。也可以点 **Start a Diagram** 从空白开始。
+
+系统复杂起来后，值班同事关心数据从哪里进来，评审会上大家想看整套系统。拿 ClickHouse 举例，在 **Preview with Source** 里点 **ClickPipes** 就能定位到 YAML。切到 **Plan** 核对五条外部连接，再从同一份工程导出 **Isometric** 等距图。
 
 [![VS Code 中选中 ClickPipes，左侧定位到相应的 YAML](docs/assets/editor/clickhouse-hero.png)](https://iso-topology.beauty/zh/articles/clickhouse-two-views)
 
-[下载工程](docs/assets/plates/clickhouse.isotopo.json) · [38 秒演示](https://iso-topology.beauty/assets/editor/tour.mp4) · [VS Code 指南](https://iso-topology.beauty/zh/integrations/vscode) · [Cursor](https://iso-topology.beauty/zh/integrations/cursor) · [Obsidian](https://iso-topology.beauty/zh/integrations/obsidian)
+[下载 ClickHouse 工程](docs/assets/plates/clickhouse.isotopo.json) · [29 秒看完第一次画图](https://iso-topology.beauty/assets/editor/orders-cache.mp4) · [在 Cursor 里审查告警分支](https://iso-topology.beauty/zh/integrations/cursor) · [在 Obsidian 中引用](https://iso-topology.beauty/zh/integrations/obsidian)
 
 ## 审查一次换线
 

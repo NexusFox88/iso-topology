@@ -238,6 +238,7 @@ def run(page, source, out):
         expect(editor.locator('body > pre')).to_contain_text('Checks passed')
         expect(editor.locator('body > pre')).to_contain_text('0 moved')
         expect(editor.locator('body > pre')).to_contain_text('8 unchanged routes')
+        expect(editor.locator('#summary')).to_contain_text('C17 moved from Access A to Access B')
         shot('review')
         for action, suffix in [('static', '.svg'), ('motion', '.motion.svg')]:
             dest = source.parent / ('office-top-comparison' + suffix)
@@ -273,7 +274,7 @@ def review_download(page, source, out):
     page.bring_to_front()
     try:
         editor = webview(page, 'iso-editor')
-        expect(editor.locator('body > header strong')).to_contain_text('9 devices', timeout=15000)
+        expect(editor.locator('body > header strong')).to_contain_text('9 nodes', timeout=15000)
         page.screenshot(path=out / 'diagram.png')
         dialog = page.locator('.quick-input-widget input:visible').first
         compare = editor.locator('#compare')
@@ -318,6 +319,78 @@ def walkthrough(page, source, out):
         rows = page.locator('.quick-input-list .monaco-list-row')
         guide = rows.filter(has_text='Edit an office network diagram').first
 
+        # Exercise a fresh installation before using the older file-first walkthrough.
+        start = webview(page, '#examples')
+        for mode in ('light', 'dark'):
+            mark = start.locator(f'header .{mode}-mark')
+            data = (ROOT / 'docs/assets' / f'wordmark-{mode}.svg').read_bytes()
+            expect(mark).to_have_attribute('src', 'data:image/svg+xml;base64,' + base64.b64encode(data).decode())
+        start.wait_for_function('document.querySelector("header img").naturalWidth > 0')
+        covers = start.locator('#examples img')
+        expect(covers).to_have_count(4)
+        start.wait_for_function('Array.from(document.querySelectorAll("#examples img")).every(img => img.complete && img.naturalWidth > 0)')
+        start.locator('#office-network').click()
+        trial = webview(page, '#saveProject')
+        trial.wait_for_function('document.querySelector("#home img").naturalWidth > 0')
+        trial.locator('iso-editor polygon[data-id=build]').first.dblclick()
+        rename = trial.locator('#rename input')
+        rename.fill('Draft build')
+        rename.press('Escape')
+        expect(trial.locator('[name=label]')).to_have_value('Build 02')
+        trial.locator('iso-editor polygon[data-id=build]').first.dblclick()
+        rename.fill('Build 03')
+        rename.press('Enter')
+        expect(trial.locator('#state')).to_have_text('Unsaved draft')
+        trial.locator('#compare').click()
+        expect(trial.locator('#summary')).to_contain_text('Renamed Build 02 → Build 03')
+        expect(trial.locator('#summary')).to_contain_text('9 connections unchanged')
+        trial.locator('#compare').click()
+        trial.locator('#undo').click()
+        expect(trial.locator('#state')).to_have_text('Practice copy')
+        trial.locator('#redo').click()
+        expect(trial.locator('#state')).to_have_text('Unsaved draft')
+        trial.locator('#add').click()
+        rename.fill('Cache')
+        rename.press('Enter')
+        expect(trial.locator('header strong').first).to_contain_text('10 nodes')
+        trial.locator('#connect').click()
+        trial.locator('polygon[data-id=build]').first.click()
+        expect(trial.locator('header strong').first).to_contain_text('10 connections')
+        trial.locator('#remove').click()
+        expect(trial.locator('header strong').first).to_contain_text('9 connections')
+        # Drag the other way. Capture must finish on the actual destination,
+        # even when the pointer leaves the original node.
+        def face_center(node):
+            box = trial.locator(f'polygon[data-id={node}]').first.bounding_box()
+            return box['x'] + box['width'] / 2, box['y'] + box['height'] / 2
+
+        origin, destination = face_center('build'), face_center('node')
+        trial.locator('#connect').click()
+        page.mouse.move(*origin)
+        page.mouse.down()
+        page.mouse.move(*destination, steps=14)
+        page.mouse.up()
+        expect(trial.locator('header strong').first).to_contain_text('10 connections')
+        expect(trial.locator('[name=item] option:checked')).to_contain_text('Build 03 → Cache')
+        trial.locator('#remove').click()
+        expect(trial.locator('header strong').first).to_contain_text('9 connections')
+        trial.locator('[name=item]').select_option('node:node')
+        trial.locator('#duplicate').click()
+        expect(rename).to_be_visible()
+        rename.press('Escape')
+        expect(trial.locator('header strong').first).to_contain_text('11 nodes')
+        trial.locator('#remove').click()
+        expect(trial.locator('header strong').first).to_contain_text('10 nodes')
+        assert not source.exists()
+        trial.locator('#saveProject').click()
+        expect(prompt).to_be_visible()
+        prompt.press('Escape')
+        expect(prompt).not_to_be_visible()
+        assert not source.exists()
+        # Closing the draft must leave the previous walkthrough usable.
+        page.keyboard.press('Meta+w' if sys.platform == 'darwin' else 'Control+w')
+        expect(page.locator('.tab.active').filter(has_text='Draft')).not_to_be_visible()
+
         def listed():
             # VS Code snapshots registered walkthroughs when the picker opens.
             # During cold start it can initially contain only the built-in ones.
@@ -333,7 +406,7 @@ def walkthrough(page, source, out):
 
         wait_for(page, listed, 'Installed walkthrough missing from the picker')
         guide.click()
-        button = page.get_by_text('Create a diagram', exact=True).first
+        button = page.get_by_text('Create an office project', exact=True).first
         expect(button).to_be_visible()
         expect(prompt).not_to_be_visible()
         def choose_copy():
@@ -423,7 +496,11 @@ def desktop(code, package, out, proposal=False, first_run=False):
         profile = root / 'profile'
         user = profile / 'User'
         user.mkdir(parents=True)
-        (user / 'settings.json').write_text(json.dumps(SETTINGS))
+        settings = dict(SETTINGS)
+        if not (first_run or proposal):
+            # The source-lens suite explicitly exercises a text-editor override.
+            settings['workbench.editorAssociations'] = {'*.isotopo.json': 'default'}
+        (user / 'settings.json').write_text(json.dumps(settings))
         flags = ['--user-data-dir', str(profile), '--extensions-dir', str(root / 'extensions')]
         env = os.environ.copy()
         env.pop('VSCODE_IPC_HOOK_CLI', None)

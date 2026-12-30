@@ -47,13 +47,14 @@ test('malformed source still yields a selectable range', () => {
   assert.ok(issue.start >= 0 && issue.start <= raw.length)
 })
 
-test('opening a project activates diagram actions without taking over the text editor', async () => {
+test('only project files default to the visual editor', async () => {
   const { readFile } = await import('node:fs/promises')
   const manifest = JSON.parse(await readFile(new URL('../vscode/package.json', import.meta.url), 'utf8'))
   const { languages, customEditors, menus } = manifest.contributes
   const language = languages.find((entry) => entry.extensions.includes('.isotopo.json'))
   assert.ok(manifest.activationEvents.includes('onLanguage:' + language.id))
-  assert.equal(customEditors.find((e) => e.viewType === 'isoTopology.visual').priority, 'option')
+  assert.equal(customEditors.find((e) => e.viewType === 'isoTopology.visual').priority, 'default')
+  assert.deepEqual(customEditors[0].selector, [{ filenamePattern: '*.isotopo.json' }])
   for (const menu of ['explorer/context', 'commandPalette', 'editor/title']) {
     const entry = menus[menu].find((e) => e.command === 'isoTopology.openDiagram')
     assert.match(entry.when, /isWorkspaceTrusted/)

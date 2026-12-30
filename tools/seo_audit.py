@@ -120,11 +120,17 @@ TOOL_SELECTION = "/guides/open-source-architecture-diagram-tools"
 EDIT_GUIDE = "/articles/edit-architecture-diagrams-with-ai"
 CLAUDE_GUIDE = "/guides/claude-code-architecture-diagram"
 STUDIO_GUIDE = "/guides/studio"
+VSCODE_GUIDE = "/integrations/vscode"
+CURSOR_GUIDE = "/integrations/cursor"
 CORE_PAGE_LINKS = {
     # Follow actual reader journeys. The showroom links to onboarding and the
     # comparison; its footer navigation is not a substitute for article links.
-    "/": {"/quickstart", "/agent/workflow", COMPARISON},
-    "/zh": {"/zh/quickstart", "/agent/workflow", COMPARISON},
+    "/": {"/quickstart", "/agent/workflow", COMPARISON, VSCODE_GUIDE, CURSOR_GUIDE},
+    "/zh": {"/zh/quickstart", "/agent/workflow", COMPARISON, "/zh" + VSCODE_GUIDE, "/zh" + CURSOR_GUIDE},
+    VSCODE_GUIDE: {CURSOR_GUIDE, "/solutions/office-network", "/articles/kubernetes-diagram-vscode"},
+    CURSOR_GUIDE: {VSCODE_GUIDE, "/articles/pipeline-diagram-diff", "/agent/clients"},
+    "/zh" + VSCODE_GUIDE: {"/zh" + CURSOR_GUIDE, "/zh/solutions/office-network", "/zh/articles/kubernetes-diagram-vscode"},
+    "/zh" + CURSOR_GUIDE: {"/zh" + VSCODE_GUIDE, "/zh/articles/pipeline-diagram-diff", "/zh/guides/agent-clients"},
     "/quickstart": {AGENT_GUIDE, LAYOUT_GUIDE, COMPARISON, CLOUD_GUIDE},
     AGENT_GUIDE: {"/quickstart", LAYOUT_GUIDE, COMPARISON},
     LAYOUT_GUIDE: {"/quickstart", AGENT_GUIDE, COMPARISON},

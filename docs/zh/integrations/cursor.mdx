@@ -1,25 +1,74 @@
 ---
-title: "在 Cursor 里改架构图"
+title: "在 Cursor 里用 Agent 改架构图，怎么检查改动？"
 sidebarTitle: "Cursor"
-description: "在 Classic 窗口里打开 LangGraph 工程，让 Cursor Agent 改副本，再决定要不要替换原件。"
+description: "让 Cursor Agent 给数据管道加一条告警分支。在 iso-topology 里对比改动，核对原有六条路由，再手动微调并交付。"
+mode: "wide"
 ---
 
-想把画布放在代码旁边，打开 **Classic** 编辑器窗口。想让 Cursor Agent 生成工程，按[本地 CLI 或 MCP 接入指南](/zh/guides/agent-clients)配置。两种方式可单独使用。
+风控团队想在风险特征变化时收到告警。财务团队只有一个要求，别动收入报表。两边用的是同一条数据管道，新线该从哪里接？
 
-![LangGraph 的运行时、模型、工具和检索分组与源码并排显示](/assets/editor/graph-hero.png)
+这次告警要消费 **Risk features** 的计算结果。如果直接从 **Raw log** 拉线，就绕过了质量检查。可以先用 Cursor 里的 iso-topology 扩展看清数据流向，再让 Agent 修改副本，最后自己决定是否接受。
 
-## 打开画布
+<div className="editor-actions"><a href="/assets/plates/data-pipeline.isotopo.json" download="data-pipeline.isotopo.json">下载原工程 ↓</a><a href="/assets/editor/alerts.isotopo.json" download="alerts.isotopo.json">下载告警提案 ↓</a></div>
 
-1. 在扩展面板搜索 `@id:NexusFox88.iso-topology`。各编辑器的索引不同。如果没有结果，可在许可允许的情况下从[发布者商店页](https://marketplace.visualstudio.com/items?itemName=NexusFox88.iso-topology)取得匹配系统的 VSIX，运行 **Extensions: Install from VSIX…**。
-2. 打开可信本地目录，保存 [LangGraph 工程](/assets/plates/langchain.isotopo.json)，用文本方式打开。
-3. 在第一行上方点 **Preview with Source**。看不到入口时运行 **iso-topology: Preview with Source**。找到 **State**，在源码中确认它属于哪个运行时分组。
+<video controls playsInline preload="none" crossOrigin="anonymous" style={{width:"100%",aspectRatio:"1920/1116",background:"#1f1f1f"}} poster="/assets/editor/alerts.png" aria-label="在 Cursor 画布上手动增加告警分支，对比原始数据管道">
+  <source src="/assets/editor/alerts.mp4" type="video/mp4" />
+  <track kind="captions" src="https://nexusfox88.github.io/iso-topology/files/8675684d16f036d50725c1198ff9378f405a798234f905eb3f38d1dcefaccf0e/alerts-en.vtt" srcLang="en" label="English" />
+  <track kind="captions" src="https://nexusfox88.github.io/iso-topology/files/2cda6c1d36fa7c09e535ccb98ddf7e783a14b8c5e1af2c76bd2421f93460a6f5/alerts-zh.vtt" srcLang="zh" label="中文" default />
+</video>
 
-在 Apple 芯片的 Mac 上实测 Cursor 3.30.14，安装 VSIX 后，Classic 窗口能看到 **Open as Diagram** 和 **Preview with Source**。Agent 窗口可能没有这两个入口。打开第三方仓库前先检查工作区信任设置。
+*19 秒，演示在 Cursor 里用 iso-topology 0.3.0 手动接线。下面的 Agent 练习从同一份原工程出发。*
 
-## 让 Agent 只改一个名字
+## 在 Cursor 里打开架构图
 
-保留原件，把工程加入上下文，再发出请求。
+1. 在 **Classic** 编辑器的扩展面板搜索 `@id:NexusFox88.iso-topology`，也可以从 [Open VSX](https://open-vsx.org/extension/NexusFox88/iso-topology) 找到安装包。如果手上有 VSIX，在命令面板选择 **Extensions: Install from VSIX…**。
+2. 把两份工程放在 Git 仓库外、你信任的本地文件夹里。打开 `data-pipeline.isotopo.json`。如果只看到文本，在资源管理器里右键选择 **Open as Diagram**。
+3. 切到 **Plan**，沿 **Quality gate → Curated orders** 往下看。这里分成两路，一路送往 **Revenue BI**，另一路送往 **Risk features**。
 
-> 复制 langchain.isotopo.json 为 proposal.isotopo.json。仅在副本中把 State 改名为 Memory。保留节点 ID、所有连线、模型名和位置。列出源码变化，保留原件。
+画布在本机运行。只想对比两个下载文件，无需登录模型账号。在 Apple 芯片 Mac 上实测 Cursor 3.30.14 时，画布命令位于 Classic 窗口。如果当前只看到 Agent 对话，先切回编辑器。
 
-在没有 Git 基线的目录中以图形方式打开副本，选 **Review changes** 并指定原件。应该只看到一个名称变化。如果多了数据库、分组挪动或多出连线，先查清原因。[用 SQL Agent 练一次](/zh/articles/sql-agent-diagram-review)。
+## 怎样让 Cursor Agent 只加一条分支？
+
+从零画图可以用扩展首页的 **Use my agent**。已有工程则先保存，再点 **Agent → Copy prompt**，把指令粘贴到 Cursor 对话框，并附上工程。也可以单独使用下面这条完整指令。
+
+```text
+读取 data-pipeline.isotopo.json，保留原文件。
+用 iso-topology 在同一目录生成 proposal.isotopo.json。
+在 Risk features 下游增加 Alerts 节点，从 Risk features 连到 Alerts。
+保留原有 ID、位置和连接，不改 Revenue BI 的输入。
+对比两份工程，列出发生变化的路由和检查告警。
+给我看平面图，等我审查后再决定是否替换原文件。
+```
+
+扩展提供画布。Cursor Agent 还需要能访问工程并调用 iso-topology。走 CLI 时，在 Agent 运行的机器上执行 `npm install -g @nexusfox88/iso-topology@latest`。使用本地 MCP 时，按 [Cursor 接入指南](/zh/guides/agent-clients) 配置。点复制只会写入剪贴板。
+
+## 怎么确认原来的布局和连线都保留了？
+
+打开 Agent 给出的 `proposal.isotopo.json`。如果想复现录屏里的结果，就打开下载的 `alerts.isotopo.json`。点 **Review changes**，选择 `data-pipeline.isotopo.json` 作为原工程。先核对一条线两端接了谁，再看它经过哪里。
+
+![左侧是原有七个节点，右侧多了从 Risk features 到 Alerts 的分支](/assets/editor/alerts-review.png)
+
+| 审查问题 | 下载工程的实际结果 |
+| --- | --- |
+| 新增了什么？ | 一个节点、一条连接，**Risk features → Alerts** |
+| 旧线有没有动？ | 六条原有连接全部保留，六条路由走向不变 |
+| 未经检查的数据能到达 Alerts 吗？ | 图中的路径仍经过 **Quality gate**。线上作业是否符合这张图，需要另外核实 |
+| 哪些改动应当退回？ | Raw log 直连 Curated orders、已有服务被移动，或 Revenue BI 的输入被替换 |
+
+在下载目录运行下面的命令，可以复核路由结果。检查自己的提案时，把第二个文件名换成 `proposal.isotopo.json`。
+
+```sh
+isotopo review data-pipeline.isotopo.json alerts.isotopo.json --json
+```
+
+查看 `connections.preserved` 和 `routes.unchanged`，这两个值都应为 **6**。原图和提案都有一条异形节点的等距图间距告警。提案还提示，缩到 1280 像素宽时部分标签偏小。核对端点用 **Plan**，展示等距图时建议至少留出 1435 像素的宽度。
+
+[同样是六条线，为什么质量检查被绕过了？](/zh/articles/pipeline-diagram-diff) · [检查 SQL Agent 的工具调用顺序](/zh/articles/sql-agent-diagram-review)
+
+## 最后由你调整和交付
+
+想亲手复现录屏，可以打开 **Start a Diagram → Data pipeline**。选中 **Risk features**，点 **Add node**，输入 `Alerts`，按 Enter。再次选中 **Risk features**，点 **Connect**，再点 **Alerts**。用 **Compare with example** 对照原图。
+
+如果已经有 Agent 的提案，点 **Return to editor**。新标签太挤，就只拖动新增节点。保存后再比较一遍。确认接受后，把审过的版本放回 Git 工作区的原工程路径，提交前用 **Review changes** 做最后一次检查。
+
+把 **Plan** 平面图交给实现告警的工程师，从同一份工程导出 **Isometric** 等距图用于评审。下次需求变化时，继续改这份工程。[学习 VS Code 画布操作](/zh/integrations/vscode)或[在 Obsidian 中引用同一份图](/zh/integrations/obsidian)。

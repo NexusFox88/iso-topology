@@ -27,7 +27,7 @@ export function activate(context) {
     'bin',
     process.platform === 'win32' ? 'isotopo.exe' : 'isotopo',
   )
-  registerVisualEditor(context, binary)
+  registerVisualEditor(context, binary, sources)
   function selected() {
     return [...sessions.values()].find(
       (s) =>

@@ -1,25 +1,74 @@
 ---
-title: "Edit a diagram in Cursor"
+title: "Edit an architecture diagram with Cursor Agent"
 sidebarTitle: "Cursor"
-description: "Use a desktop VSIX for the canvas and give Cursor Agent a copy of a LangGraph project. Check the result before replacing the original."
+description: "Give Cursor Agent a copy of a data pipeline. Add an alert branch, check all six original routes and refine the result on the iso-topology canvas."
+mode: "wide"
 ---
 
-Want a diagram beside the code? Open a **Classic** editor window. Want Cursor Agent to create a project? [Connect the local CLI or MCP server](/agent/clients). Each works independently.
+The fraud team wants an alert when a risk feature changes. The reporting team wants its revenue dashboard left alone. Both depend on the same data pipeline. Where should the new line start?
 
-![A LangGraph runtime and its model, tool and retrieval groups beside the project source](/assets/editor/graph-hero.png)
+In this design, **Alerts** consumes the output of **Risk features**. Connecting it straight to **Raw log** would bypass the quality check. Use the iso-topology extension in Cursor to inspect the path, give the agent a copy to edit and decide which changes to keep.
 
-## Open the canvas
+<div className="editor-actions"><a href="/assets/plates/data-pipeline.isotopo.json" download="data-pipeline.isotopo.json">Original pipeline ↓</a><a href="/assets/editor/alerts.isotopo.json" download="alerts.isotopo.json">Edited project ↓</a></div>
 
-1. Find `@id:NexusFox88.iso-topology` in Extensions. Registry availability varies. If missing, download the matching VSIX from [the publisher’s Marketplace listing](https://marketplace.visualstudio.com/items?itemName=NexusFox88.iso-topology) where permitted. Use **Extensions: Install from VSIX…** in the Command Palette.
-2. Open a local folder you trust. Download [the LangGraph project](/assets/plates/langchain.isotopo.json) into it and open the file as text.
-3. Choose **Preview with Source** above the first line. If the links are hidden, run **iso-topology: Preview with Source**. Find **State** and follow its definition back to the runtime group.
+<video controls playsInline preload="none" crossOrigin="anonymous" style={{width:"100%",aspectRatio:"1920/1116",background:"#1f1f1f"}} poster="/assets/editor/alerts.png" aria-label="Add an alert branch by hand in Cursor and compare with the original pipeline">
+  <source src="/assets/editor/alerts.mp4" type="video/mp4" />
+  <track kind="captions" src="https://nexusfox88.github.io/iso-topology/files/8675684d16f036d50725c1198ff9378f405a798234f905eb3f38d1dcefaccf0e/alerts-en.vtt" srcLang="en" label="English" default />
+  <track kind="captions" src="https://nexusfox88.github.io/iso-topology/files/2cda6c1d36fa7c09e535ccb98ddf7e783a14b8c5e1af2c76bd2421f93460a6f5/alerts-zh.vtt" srcLang="zh" label="中文" />
+</video>
 
-On Cursor 3.30.14 for Apple silicon, the VSIX exposed both **Open as Diagram** and **Preview with Source** in Classic. The Agent window may not expose those commands. Check workspace trust in Settings before opening someone else's repository.
+*19 seconds · Editing by hand in Cursor with iso-topology 0.3.0. The agent exercise below uses the same starting file.*
 
-## Give the agent one change
+## Open the diagram in Cursor
 
-Keep the original. With the project in context, try this request.
+1. In a **Classic** editor window, search Extensions for `@id:NexusFox88.iso-topology` or find the package on [Open VSX](https://open-vsx.org/extension/NexusFox88/iso-topology). For a local package use **Extensions: Install from VSIX…**.
+2. Put both files in a trusted folder outside Git. Open `data-pipeline.isotopo.json`. If you see JSON, right-click it in Explorer and choose **Open as Diagram**.
+3. Switch to **Plan**. Follow **Quality gate → Curated orders**. From Curated orders, one branch feeds **Revenue BI** and the other feeds **Risk features**.
 
-> Copy langchain.isotopo.json to proposal.isotopo.json. In the copy, rename the State node to Memory. Preserve its ID, every connection, all model names and every position. Show the source change and stop before replacing the original.
+The canvas runs locally. You can compare both downloads without an agent account. In Cursor 3.30.14 on Apple silicon the editor commands were available in Classic. If you only see the Agent window, switch to the editor first.
 
-Open the proposal as a diagram in a folder with no Git baseline. Choose **Review changes**, then select the original. Expect one label change. A new database, a moved group or an extra connection needs an explanation. [Try this with a SQL agent](/articles/sql-agent-diagram-review).
+## Give Cursor Agent a change you can check
+
+For a new drawing, **Use my agent** supplies a starter prompt. For an existing file, save your work and choose **Agent → Copy prompt**. Paste it in Cursor chat with the project in context, or use this complete request on its own.
+
+```text
+Read data-pipeline.isotopo.json. Leave the original untouched.
+Create proposal.isotopo.json alongside it with iso-topology.
+Add an Alerts node downstream of Risk features and connect those two.
+Keep all existing IDs, positions and connections. Leave Revenue BI alone.
+Compare the two projects and report any changed routes or warnings.
+Show me the plan and stop before replacing anything.
+```
+
+The extension gives you the canvas. Cursor Agent needs access to the project and a way to run iso-topology. For the CLI, install `npm install -g @nexusfox88/iso-topology@latest` on the machine where the agent runs. For local MCP, follow [Cursor setup](/agent/clients). Copying the prompt sends nothing to the agent.
+
+## How do I know the agent kept the layout?
+
+Open `proposal.isotopo.json`, or use `alerts.isotopo.json` to follow the recorded edit. Choose **Review changes** and pick `data-pipeline.isotopo.json` as the original. Compare the endpoints first, then look at where the lines run.
+
+![The original seven-node pipeline beside the eight-node proposal with a new branch from Risk features to Alerts](/assets/editor/alerts-review.png)
+
+| Check | Result in the downloadable example |
+| --- | --- |
+| What was added? | One node and one connection, **Risk features → Alerts** |
+| What happened to the old paths? | All six connections remain. All six routes are unchanged. |
+| Can unfiltered events reach Alerts? | In this drawing, the path still passes through **Quality gate**. Check the deployed pipeline separately. |
+| What should I reject? | A direct path from Raw log to Curated orders, a moved service or a modified input to Revenue BI |
+
+To reproduce the route check in a terminal, run this from the download folder. Substitute `proposal.isotopo.json` for the second filename to check your agent's version.
+
+```sh
+isotopo review data-pipeline.isotopo.json alerts.isotopo.json --json
+```
+
+Look for `connections.preserved` and `routes.unchanged`, both **6**. Both files have a clearance warning for an irregular shape in the isometric view. The edited view also flags small labels at 1280 px. Inspect the endpoints in **Plan** and give the presentation at least 1435 px of width.
+
+[See how six connections can hide a bypass](/articles/pipeline-diagram-diff) · [Check a SQL agent's tool order](/articles/sql-agent-diagram-review)
+
+## Finish the drawing yourself
+
+To follow the recording, open **Start a Diagram → Data pipeline**. Select **Risk features**, choose **Add node**, name it `Alerts` and press Enter. Select **Risk features** again, choose **Connect** and click **Alerts**. Choose **Compare with example**.
+
+To refine the agent's proposal, choose **Return to editor**. Drag only the new node if its label is crowded, save and repeat the comparison. Once accepted, put the reviewed version at the original project path in your working tree. Use **Review changes** against Git before you commit.
+
+Send **Plan** to the engineer implementing the branch. Export **Isometric** for the design review. Keep the project for the next change. [Learn the canvas controls in VS Code](/integrations/vscode) or [share the diagram in Obsidian](/integrations/obsidian).

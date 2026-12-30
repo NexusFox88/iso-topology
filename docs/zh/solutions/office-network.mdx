@@ -59,7 +59,7 @@ mode: "wide"
 - **VS Code**　要复现历史版本，可在独立配置中用 **Extensions: Install from VSIX…** 安装包内的扩展。打开 **Office C17** 文件夹，在资源管理器里右键点击 `Office/Network/office.isotopo.json`，选择 **Open as Diagram**。
 - **Obsidian 桌面版**　把 **Office** 作为笔记库打开。确认信任后，在第三方插件里启用 iso-topology。从 **Cable schedule** 跳到 **Rack view**，这两篇笔记读取的就是 VS Code 里的那份工程。
 
-**手动换线。** 在 VS Code 里选中 **C17 · A08**。在 **From** 里选 **Access B · Right port**，在 **To** 里选 **Build 02 · Left port**，把 **Label** 改为 **C17 · B08**。点 **Apply edit** 并保存，回到 Obsidian 的 **Rack view** 核对。要恢复 A08，在 VS Code 里撤销并再次保存。
+**手动换线。** 在 [VS Code 画布](/zh/integrations/vscode)切到 **Plan**，选中 **C17 · A08**。在 **From** 里选 **Access B · Right port**，在 **To** 里选 **Build 02 · Left port**，把 **Label** 改为 **C17 · B08**。在属性栏点 **Apply edit** 并保存，回到 Obsidian 的 **Rack view** 核对。要恢复 A08，在 VS Code 里撤销并再次保存。
 
 **用包内的 MCP 服务换线。** 另解压一份，在新目录运行 `node office.mjs start`，再运行 `node office.mjs propose`。打开 `Office/Network/proposal/review.html` 查看候选稿，再运行 `node office.mjs review`，核对其余八条线路都没动。
 

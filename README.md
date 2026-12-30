@@ -7,7 +7,7 @@
 
 <h1 align="center">Architecture diagrams that live with your code.</h1>
 
-Draw with your agent or edit in VS Code. Trace connections in plan view, review the change in Git and present the same project in 2.5D.
+Draw architecture diagrams in VS Code or Cursor. Let your coding agent edit the same project, trace connections in plan view, review the changes in Git and present the result in 2.5D.
 
 <p align="center">
   <a href="https://marketplace.visualstudio.com/items?itemName=NexusFox88.iso-topology"><strong>Install in VS Code</strong></a> ·
@@ -20,13 +20,15 @@ Draw with your agent or edit in VS Code. Trace connections in plan view, review 
   <a href="README.zh-CN.md">简体中文</a>
 </p>
 
-## Find the line behind a node
+## From a first sketch to a design review
 
-Select **ClickPipes** in a ClickHouse diagram. VS Code jumps to its YAML. Switch to **Plan** to check the five external connections. Export **Isometric** for the design review.
+Start by [connecting an API to a cache](https://iso-topology.beauty/integrations/vscode). The desktop extension includes the renderer. Open the [two-node project](docs/assets/editor/orders-cache.isotopo.json) to edit it offline, or choose **Start a Diagram** to draw from scratch.
+
+As the system grows, the on-call engineer needs to trace inputs and the design team needs the big picture. In this ClickHouse project, select **ClickPipes** in **Preview with Source** to find its YAML. Check five external connections in **Plan**, then export **Isometric** from the same revision.
 
 [![ClickPipes selected beside its YAML in the VS Code desktop extension](docs/assets/editor/clickhouse-hero.png)](https://iso-topology.beauty/articles/clickhouse-two-views)
 
-[Open the project](docs/assets/plates/clickhouse.isotopo.json) · [38-second tour](https://iso-topology.beauty/assets/editor/tour.mp4) · [VS Code guide](https://iso-topology.beauty/integrations/vscode) · [Cursor](https://iso-topology.beauty/integrations/cursor) · [Obsidian](https://iso-topology.beauty/integrations/obsidian)
+[Open the ClickHouse project](docs/assets/plates/clickhouse.isotopo.json) · [29-second drawing demo](https://iso-topology.beauty/assets/editor/orders-cache.mp4) · [Review an alert branch in Cursor](https://iso-topology.beauty/integrations/cursor) · [Embed in Obsidian](https://iso-topology.beauty/integrations/obsidian)
 
 ## Review a cable move
 

@@ -1,3 +1,4 @@
+import { brandStyle } from './brand.mjs'
 import { bindExportMenu, exportMenu, exportStyle, pngData } from './export-menu.mjs'
 
 function icon(path) {
@@ -8,18 +9,19 @@ export function previewHTML(nonce) {
   return `<!doctype html><html lang="en"><head>
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'nonce-${nonce}'; script-src 'nonce-${nonce}';">
 <style nonce="${nonce}">
+${brandStyle}
 body{margin:0;padding:0;color:var(--vscode-foreground);background:var(--vscode-editor-background);font:var(--vscode-font-size) var(--vscode-font-family);display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;height:100vh}
 header,footer{padding:8px 12px;display:flex;align-items:center;flex-wrap:wrap;gap:6px;border-bottom:1px solid var(--vscode-panel-border)}
 footer{border:0;border-top:1px solid var(--vscode-panel-border);font-size:12px;color:var(--vscode-descriptionForeground)}
 button{font:inherit;padding:5px 9px;border:0;color:inherit;background:transparent;cursor:pointer;border-radius:0}
 button:hover{background:var(--vscode-toolbar-hoverBackground)}
-button[aria-pressed=true]{background:var(--vscode-toolbar-activeBackground,#879cbf26);font-weight:600;outline:1px solid var(--vscode-contrastActiveBorder,transparent)}
-button:focus-visible{outline:1px solid var(--vscode-focusBorder)}button:disabled{opacity:.5}
+button[aria-pressed=true]{background:var(--iso-active);color:var(--iso-brand);font-weight:600;outline:1px solid var(--vscode-contrastActiveBorder,transparent)}
+button:focus-visible{outline:1px solid var(--iso-focus)}button:disabled{opacity:.5}
 select{background:var(--vscode-dropdown-background);color:var(--vscode-dropdown-foreground);border:1px solid var(--vscode-dropdown-border,transparent);font:inherit;padding:4px;max-width:155px}
 [hidden]{display:none!important}
 footer span{margin-right:auto}button{min-height:30px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}button:disabled{cursor:default}
-#edit{font-weight:600;color:var(--vscode-button-foreground);background:var(--vscode-button-background);padding:5px 12px}
-#edit:hover{background:var(--vscode-button-hoverBackground)}
+#edit{font-weight:600;color:var(--iso-on-brand);background:var(--iso-brand);padding:5px 12px}
+#edit:hover{background:var(--iso-hover)}
 #fit{color:var(--vscode-descriptionForeground);font-size:12px}
 ${exportStyle}
 header>div{display:flex;align-items:center;gap:inherit}
@@ -41,8 +43,8 @@ main{display:flex;overflow:auto;min-height:0;padding:10px}#canvas{position:relat
 #canvas.full,#canvas.full img{width:auto;height:auto}
 #targets{position:absolute;inset:0;width:100%;height:100%;fill:transparent}
 #targets polygon{cursor:pointer}
-#targets polygon:hover{fill:#1582fb30}
-#targets path{fill:none;stroke:#0969da;stroke-width:2;pointer-events:none;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 1px white)}
+#targets polygon:hover{fill:#00967a30}
+#targets path{fill:none;stroke:#00856e;stroke-width:2;pointer-events:none;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 1px white)}
 @media(forced-colors:active){#targets path{stroke:Highlight}}
 aside{padding:10px 14px;overflow:auto;max-height:25vh;border-top:1px solid var(--vscode-panel-border);overflow-wrap:anywhere;color:var(--vscode-editor-foreground,var(--vscode-foreground));font-size:13px;line-height:1.55}
 aside strong{display:block;font-weight:600}

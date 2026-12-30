@@ -2,45 +2,65 @@
 
 [Install the extension](https://marketplace.visualstudio.com/items?itemName=NexusFox88.iso-topology) · [First edit](https://iso-topology.beauty/integrations/vscode)
 
+## Start with a drawing
+
+Run **iso-topology: Start a Diagram** in a trusted local window. Choose **New diagram** and enter the first node name, or open one of the four examples. **Use my agent** copies instructions for a coding agent when you choose the copy button. It does not start an AI session.
+
+![Start a diagram with a blank canvas, a project or four editable examples](../../docs/assets/editor/start.png)
+
+| Task | On the canvas |
+| --- | --- |
+| Add a service | Select a neighbor, choose **Add node**, type the name and press Enter. |
+| Rename | Double-click a node or press F2 on the selected node. Enter confirms and Esc cancels. |
+| Connect | Select the source, choose **Connect**, then click the destination. You can also drag between the nodes in Connect mode. |
+| Change a connection | Select the line. Edit **From**, **To** or **Label**, then choose **Apply edit**. |
+| Move or copy | Drag the node or select it and choose **Duplicate**. Use **Position & snapping** to adjust the move. |
+| Remove a device | Choose **Delete**. If the node has connections, check how many would be removed before confirming. |
+| Undo a change | Use the toolbar arrows. A saved project also uses the editor’s document history. |
+
+**Save as…** creates an editable `.isotopo.json` project in a local folder. A plain name is enough. Choose another name if the file already exists. **Home → Resume draft** restores the most recent draft in this workspace. Save it before replacing it. A recovered draft retains its contents, not the entire undo history.
+
+**Compare with example** uses the original template. For a new drawing, **Review changes** compares the draft with the first node. Reopen a saved project independently for a Git or file comparison.
+
 ## Open your own project
 
-Right-click its `.isotopo.json` file in Explorer and choose **Open as Diagram**. If you opened the file as text, choose **Open as Diagram** above line 1 to work on the canvas. Choose **Preview with Source** above line 1 or in the editor toolbar to read the embedded YAML or JSON beside the diagram. If CodeLens is hidden, run **iso-topology: Preview with Source** from the Command Palette. Save any pending project edits first. [Try a cable change](https://iso-topology.beauty/solutions/office-network) to compare two revisions.
+Open a local `.isotopo.json` file on the canvas. If your editor opens it as text, choose **Open as Diagram** in Explorer or above line 1. Choose **Agent → Copy prompt** to continue with a coding agent. Review what the prompt asks the agent to do before sending it.
 
-Use **Export → Export SVG** or **Export PNG** directly above the diagram. The image includes applied edits in the current view. The project stays unsaved until you save it in VS Code. If you are still typing, apply or cancel those fields first.
+| What you want to see | Where to go |
+| --- | --- |
+| Just the diagram's YAML or JSON | Save the project and choose **Source**. Saving this tab writes the source back to the parent project. Keep the parent open. |
+| The whole file, including layout | Choose **Reopen Editor With… → Text Editor**. |
+| A service beside its source | In the project text editor, choose **Preview with Source** above line 1 or in the toolbar. If CodeLens is hidden, run **iso-topology: Preview with Source**. |
+| A preview beside raw YAML or JSON | Run **iso-topology: Open Preview to the Side**. The preview follows unsaved text. |
 
-To keep the raw project file in view, choose **Open Preview to the Side** from the editor’s **…** menu. Click a device or use **Find in source…** to jump to its definition. Move the text cursor to another device to highlight it in the diagram. The highlight stays out of exported images. For YAML and JSON source, run **iso-topology: Open Preview to the Side** from the command palette.
+In the source preview, click a device or search for it in the node picker. The editor distinguishes duplicate names by ID. Moving the text cursor to another device changes the highlight. The highlight stays out of the export.
 
-Switch between **Plan** and **Isometric**. Edit the source and inspect the result before saving. The preview reads unsaved text, leaves the project untouched and cancels stale requests. Use **Export** to save the current view as SVG or PNG. In a project preview, **Edit diagram** opens the visual editor in the same group. Save any changes in the separate YAML or JSON source tab first.
-
-The desktop extension accepts version 1 projects containing YAML or JSON, up to 2 MiB and 40 nodes. Keep linked assets and larger projects in the local CLI.
-
-**No preview command?** Check whether the editor shows **Restricted Mode**. The extension stays disabled when the editor reports an untrusted workspace. To try it without trusting an unfamiliar repository, open a copy of the Office sample in a separate local folder you control.
-
-In Cursor, search Settings for `@id:security.workspace.trust.enabled`. If it is off, opening a folder may skip the trust prompt. The extension relies on the editor for this decision.
-
-For a saved project, click **Edit YAML** or **Edit JSON** to open just the source. **Go to node** lists device names and jumps to the corresponding source. Duplicate names include the node ID. Changes appear immediately. Saving this tab updates the source inside the parent project. Keep the parent open. If the project changes elsewhere, save the draft separately and compare it before retrying.
-
-## Review a change before saving
-
-Select **Review changes** to see the connections added or removed by the current draft and the number of nodes that moved. The extension reads Git locally. Commit the starting project first. For a file named `office-network.isotopo.json`, commit an adjacent `office-network.policy.json` with your CLI verification rules in an `expect` object and optional `keepLayout` and `keepMetadata` booleans. The extension checks the policy stored in HEAD. A working-tree edit cannot weaken it. Without a policy, the panel only reports the changes.
-
-**Export PNG** rasterizes the current view in the editor. If rasterization fails, **Export SVG** stays available. **Open Studio** asks before handing a saved project to the local editor. Studio writes directly to that file. Stop the process with Ctrl+C in its terminal when you return to VS Code.
-
-## Compare a downloaded proposal
-
-Open the proposed `.isotopo.json` with **Open as Diagram**, then choose **Review changes**. If the project has no Git baseline, pick the original saved `.isotopo.json`. Select a change to highlight it in both views. **Return to editor** takes you back to the proposal. Neither file is saved by the comparison.
-
-A file comparison uses a snapshot of the chosen original. Reopen the comparison if that file changes. Only a review against a committed policy can show **Checks passed**.
-
-For the Office exercise, open `Office.code-workspace` and select `candidate.isotopo.json`. This opens the diagram directly, without changing how other projects open.
+Save any pending source edits before choosing **Edit diagram** to open the canvas in the same group. If the parent project changed elsewhere, save your draft separately and compare it before retrying.
 
 ## Edit a cable in a split view
 
-In a trusted, local `.isotopo.json` text editor, run **iso-topology: Edit Diagram to the Side**. The original tab stays open as text. In the visual pane, select a cable, change its ends and label, then click **Apply edit**. Dragging a device applies the move on drop. Each action makes one undoable change in the VS Code document. Save and undo from the text pane. VS Code's Auto Save setting still applies.
+In a project text tab, run **iso-topology: Edit Diagram to the Side**. In the visual pane, select the cable, change its endpoints or label and choose **Apply edit**. Dragging a device applies the move on drop. Each action makes one undoable change in the document. You can save and undo from the text pane. VS Code's Auto Save setting applies.
 
-**Review changes** shows both diagrams and any policy results for the unsaved buffer. Git must have a committed copy of this project. Switch projections or step through the changes, then choose **Return to editor**. To share both revisions, choose **Export SVG** for a side-by-side image or **Animated SVG** for a replay. Both use the VS Code file picker and keep the project unchanged.
+If someone changes the text while you are typing, copy your pending fields before choosing **Discard fields and reload**. Unapplied fields disappear when you close the visual pane.
 
-If someone changes the text while you are typing, copy your pending fields before choosing **Discard fields and reload**. Only applied changes belong to the text buffer. Unapplied fields disappear when you close the visual pane.
+## Review a change
+
+Choose **Review changes** to see both versions and inspect added or removed connections and moved nodes. Switch projections or select a change to highlight it. **Return to editor** reopens the proposal. Comparing files does not save them.
+
+- **Tracked project**. The extension reads Git locally and compares the working copy with HEAD. To check requirements as well, commit a policy next to the project. For `office-network.isotopo.json` use `office-network.policy.json` with CLI rules in `expect` and optional `keepLayout` and `keepMetadata` booleans. Review uses the committed policy, so edits to the local policy cannot weaken the check.
+- **Downloaded proposal**. If there is no Git baseline, choose a saved original when prompted. The comparison uses a snapshot. Reopen it if the original changes. Only a review with a committed policy can show **Checks passed**.
+
+[Try a cable change](https://iso-topology.beauty/solutions/office-network). In the Office exercise, open `Office.code-workspace` and select `candidate.isotopo.json`.
+
+## Export a view or a comparison
+
+Switch to **Plan** or **Isometric**. Apply or cancel unfinished fields, then use **Export** for SVG or PNG of the current view. If PNG rasterization fails, SVG stays available. In a comparison, **Export SVG** saves both revisions side by side and **Animated SVG** saves a replay. Exporting an image does not save the editable project.
+
+## Local access and limits
+
+Use a trusted local folder. In Restricted Mode, try a separate folder you control and leave unfamiliar repositories untrusted. In Cursor check `@id:security.workspace.trust.enabled` in Settings. If it's off, the editor may skip the folder trust prompt.
+
+The extension accepts version 1 projects containing YAML or JSON, up to 2 MiB and 40 nodes. Use the CLI for larger projects and linked assets. **Open Studio** asks before handing off a saved project. Studio writes directly to that file. Stop the process with Ctrl+C in the terminal when you return to VS Code.
 
 ## Build for this computer
 
@@ -53,7 +73,7 @@ cd dist/vscode
 shasum -a 256 -c *.vsix.sha256
 ```
 
-The last command uses macOS `shasum`. On Linux use `sha256sum -c *.vsix.sha256`. Install the resulting `.vsix` as described above.
+The last command uses macOS `shasum`. On Linux use `sha256sum -c *.vsix.sha256`. Install the resulting `.vsix` with **Extensions: Install from VSIX…** in the Command Palette.
 
 ## Return to an earlier version
 

@@ -15,8 +15,13 @@ on:
       - 'cmd/isotopo*/**'
       - 'scripts/build-browser-engines.py'
       - 'docs/assets/office-network/**'
+      - 'docs/assets/editor/**'
+      - 'docs/**/integrations/*.mdx'
       - 'docs/assets/icon-192.png'
+      - 'docs/assets/wordmark-*.svg'
+      - 'docs/assets/symbol.svg'
       - 'docs/assets/plates/*.isotopo.json'
+      - 'docs/assets/plates/*.png'
       - 'internal/brand/catalog.json'
       - 'internal/provider/packs/**'
       - 'themes/handdrawn-paper.yaml'
@@ -72,6 +77,7 @@ jobs:
       - name: Build the local CLI and install test dependencies
         shell: bash
         run: |
+          python -m unittest discover -s integrations/vscode -p test_guides.py
           go test ./cmd/internal/bridge
           go build -o "isotopo$(go env GOEXE)" ./cmd/isotopo
           go build -o "isotopo-mcp$(go env GOEXE)" ./cmd/isotopo-mcp

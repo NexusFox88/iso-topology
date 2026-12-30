@@ -169,6 +169,17 @@ class CoreDiscoveryTest(unittest.TestCase):
                 body = f'<div id="content">{page}</div>'
                 self.assertEqual(core_page_errors(BASE + route, body, CORE_PAGE_LINKS[route]), [])
 
+    def test_editor_guides_link_to_the_review_exercises_in_both_languages(self):
+        for prefix in ("", "/zh"):
+            for editor, exercise in (("vscode", "/solutions/office-network"),
+                                     ("cursor", "/articles/pipeline-diagram-diff")):
+                route = f"{prefix}/integrations/{editor}"
+                link = prefix + exercise
+                with self.subTest(route=route):
+                    body = f'<div id="content">Edit <nav><a href="{link}">Menu</a></nav></div>'
+                    self.assertIn(f"missing crawlable article link to {link}",
+                                  core_page_errors(BASE + route, body, CORE_PAGE_LINKS[route]))
+
     def test_cloud_and_editor_handoffs_require_visible_links(self):
         cloud = "/guides/agent-isometric-cloud-architecture"
         claude = "/guides/claude-code-architecture-diagram"
