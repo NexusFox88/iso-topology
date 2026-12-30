@@ -27,7 +27,7 @@ validate 的退出码 0 表示无问题，2 表示警告，3 表示错误。rend
 
 提供工具构建版本或提交、输入格式、最小可复现源码、完整错误和操作步骤。去除敏感信息后再提交问题。
 
-[完整排错（英文）](/guides/troubleshooting) · [Studio 行为](/zh/guides/studio) · [CLI 参考（英文）](/reference/cli)
+[完整排错（英文）](/guides/troubleshooting) · [Studio 行为](/zh/guides/studio) · [CLI 参考](/zh/reference/cli)
 
 [English](/guides/troubleshooting)
 

@@ -59,7 +59,7 @@ isotopo review queue/before.isotopo.json queue/after.isotopo.json
 | `wrong-target.isotopo.json` | 箭头总数还是六条。沿着 Queue 的出口看，任务被送进了 Postgres。 |
 | `detour.isotopo.json` | Client 依然连着 API，途中却多拐了四个弯。 |
 
-比较命令成功退出，只表示两份文件已完成比较。结合 [CLI 报告](/reference/cli) 和[源码差异](/zh/articles/edit-architecture-diagrams-with-ai)，判断每处变化是否符合需求。
+比较命令成功退出，只表示两份文件已完成比较。结合 [CLI 报告](/zh/reference/cli) 和[源码差异](/zh/articles/edit-architecture-diagrams-with-ai)，判断每处变化是否符合需求。
 
 ## 2. AWS 死信队列接在哪儿？
 

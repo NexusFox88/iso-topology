@@ -3,11 +3,24 @@ title: "CLI reference"
 description: "Commands, flags, output files, and exit codes for isotopo."
 ---
 
+[Run the first example](/reference/examples) or find an option in the [CLI parameter index](/reference/options).
+
 iso-topology has two faces: a CLI (`isotopo`) and a Go library
 ([NexusFox88/iso-topology](https://github.com/NexusFox88/iso-topology)). Both expose the same
 rendering pipeline.
 
 ## CLI
+
+Use `isotopo doctor` to check your installation, `isotopo version` to identify the build and `isotopo setup --list` to see client configurations. For a local editor, start `isotopo studio --blank new.yaml`.
+
+| Command | Purpose |
+|---|---|
+| `setup CLIENT --print` | Inspect the proposed client settings before applying them. |
+| `cloud official` · `cloud search QUERY` · `cloud template NAME` | Discover service icons and starting diagrams. |
+| `cloud index` · `cloud check` · `cloud diff` · `cloud install` | Build, inspect, compare and install icon packs. |
+| `cloud audit` · `cloud extract` · `cloud insert` | Check service references or reuse groups across diagrams. |
+| `appearance list` · `appearance build` · `appearance apply` | Choose, create or replace a node appearance. |
+| `bridge < request.json` | Pass a JSON request on standard input. |
 
 ### `isotopo design` — architecture-first drawing and stable edits
 
@@ -55,8 +68,15 @@ take precedence. Locks do not freeze dimensions or a parent group's position.
 Duplicate or missing part IDs, unknown state versions and invalid geometry fail
 with an error. Stale state entries for deleted parts disappear on the next save.
 
-`--purpose` chooses overview (960px), explanation (1280px), or deployment
-(1600px with more automatic routing space). Default: overview. Purpose and width
+Choose `--purpose` for the intended reader.
+
+| Purpose | Default width | Use for |
+|---|---|---|
+| `overview` | 960 px | A system overview (default) |
+| `explanation` | 1280 px | Walking through one path |
+| `deployment` | 1600 px | More room for routing and deployment details |
+
+Purpose and width
 are retained in project state. Changing purpose selects its default width unless
 an explicit `--width` overrides it. `--width` accepts 160–10000 pixels.
 A purpose change does not discard stable positions or imply `--reflow`.
@@ -459,7 +479,7 @@ parsing, rendering, the stateless **edit** contract (`ApplyOp` /
 `EditOp`), types, and the `yamledit` / `iso25d` sub-packages — lives in
 the single **[API reference](./api.md)**.
 
-### `isotopo motion`
+## `isotopo motion`
 
 Extract a [walkthrough](/guides/animate-a-path). Validate the two files, then export to an empty directory. Select a scene by ID with `--scene` for a multi-scene score. Pass `--json` for a timing report and machine-readable validation problems. Exit code 1 indicates an invalid drawing, score or failed render. Usage and file access errors return 2.
 

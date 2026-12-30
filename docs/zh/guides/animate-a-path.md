@@ -115,7 +115,7 @@ scenes:
 | `effect`、`size`、`color` | 可选 `trace`、`dashes`、`dot`、`ring`、`diamond`、`cube`。尺寸默认 16 个绘图单位。颜色用带引号的六位十六进制值。等距方块在短边或平面图里会变成菱形。 |
 | `pulse` | 节点反馈用 `effect: pulse`，步骤中写 `node`、`duration_ms`、`caption`。`face` 可选 `top`、`left`、`right`。缺少侧面时优先使用顶面。 |
 
-还可以[请 Agent 只延长 Check 的停顿](/agent/MCP#adjust-a-pause-without-editing-the-diagram)。编辑器可加载[编排 Schema](https://github.com/NexusFox88/iso-topology/blob/main/docs/agent/schema/motion.schema.json)。命令行校验还会核对实际连线和播放总时长。
+还可以[请 Agent 只延长 Check 的停顿](/zh/agent/MCP#修改动画停顿)。编辑器可加载[编排 Schema](https://github.com/NexusFox88/iso-topology/blob/main/docs/agent/schema/motion.schema.json)。命令行校验还会核对实际连线和播放总时长。
 
 ## 编排多条轨道
 
@@ -131,4 +131,4 @@ scenes:
 | 分步搭建 | `effect: build`，另起一条轨道用 `effect: focus` | 每步指定 `node`。放好后为标签预留 250 毫秒。两端设备就位且连线出现后再发送请求。 |
 | 分层展开 | 在 `effect: lift` 轨道加上 `{node: compute, lift: 112, duration_ms: 850, caption: 抬起计算层。}` | 相对于原位的高度为 0–800 个世界坐标单位。回到 0 即可复位。实际运动最多 6 秒，按每秒 30 帧采样。 |
 
-用 [CLI 视频参数](/reference/cli#isotopo-motion)把所选场景导出成视频。交给同事审核时，一并保留两份工程和规则文件。
+用 [CLI 视频参数](/zh/reference/cli#isotopo-motion-校验与导出)把所选场景导出成视频。交给同事审核时，一并保留两份工程和规则文件。

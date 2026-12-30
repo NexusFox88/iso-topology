@@ -270,15 +270,30 @@
             "tab": "Reference",
             "groups": [
               {
-                "group": "Interfaces",
+                "group": "Start here",
                 "pages": [
                   "reference",
+                  "reference/examples"
+                ]
+              },
+              {
+                "group": "CLI and Studio",
+                "pages": [
                   "reference/cli",
-                  "agent/MCP",
-                  "reference/api",
-                  "reference/editing",
-                  "reference/diagnostics",
+                  "reference/options",
+                  "reference/http",
                   "reference/output-layout"
+                ]
+              },
+              {
+                "group": "Programmatic interfaces",
+                "pages": [
+                  "reference/api",
+                  "reference/functions",
+                  "reference/editing",
+                  "agent/MCP",
+                  "reference/mcp-tools",
+                  "reference/diagnostics"
                 ]
               },
               {
@@ -286,6 +301,7 @@
                 "pages": [
                   "reference/dsl-yaml",
                   "reference/dsl-d2",
+                  "reference/fields",
                   "reference/dsl-theme",
                   "reference/shapes-geometry",
                   "agent/ICONS"
@@ -295,10 +311,10 @@
                 "group": "Build with agents",
                 "pages": [
                   "agent/workflow",
-                  "agent/evaluation",
-                  "agent/CAPABILITIES",
                   "agent/RECIPES",
+                  "agent/CAPABILITIES",
                   "agent/PROMPT_TEMPLATE",
+                  "agent/evaluation",
                   "guides/extending"
                 ]
               }
@@ -518,9 +534,52 @@
             "tab": "参考",
             "groups": [
               {
-                "group": "技术参考",
+                "group": "从这里开始",
                 "pages": [
-                  "zh/reference"
+                  "zh/reference",
+                  "zh/reference/examples"
+                ]
+              },
+              {
+                "group": "命令行与 Studio",
+                "pages": [
+                  "zh/reference/cli",
+                  "zh/reference/options",
+                  "zh/reference/http",
+                  "zh/reference/output-layout"
+                ]
+              },
+              {
+                "group": "编程接口",
+                "pages": [
+                  "zh/reference/api",
+                  "zh/reference/functions",
+                  "zh/reference/editing",
+                  "zh/agent/MCP",
+                  "zh/reference/mcp-tools",
+                  "zh/reference/diagnostics"
+                ]
+              },
+              {
+                "group": "图源语言",
+                "pages": [
+                  "zh/reference/dsl-yaml",
+                  "zh/reference/dsl-d2",
+                  "zh/reference/fields",
+                  "zh/reference/dsl-theme",
+                  "zh/reference/shapes-geometry",
+                  "zh/agent/ICONS"
+                ]
+              },
+              {
+                "group": "Agent 开发",
+                "pages": [
+                  "zh/agent/workflow",
+                  "zh/agent/RECIPES",
+                  "zh/agent/CAPABILITIES",
+                  "zh/agent/PROMPT_TEMPLATE",
+                  "zh/agent/evaluation",
+                  "zh/guides/extending"
                 ]
               }
             ]

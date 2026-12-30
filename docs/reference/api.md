@@ -3,6 +3,8 @@ title: "Go library and APIs"
 description: "Parse, render, validate, and edit diagrams through the programmable interfaces."
 ---
 
+Look up the [complete Go signatures](/reference/functions) or [Studio HTTP endpoints](/reference/http).
+
 Use this reference to embed parsing, rendering and source editing in your application. The table below links to the relevant interfaces.
 
 | Surface | What it is | Contract |
@@ -42,6 +44,7 @@ package main
 
 import (
     "fmt"
+    "os"
     isotopo "github.com/NexusFox88/iso-topology"
 )
 
@@ -65,9 +68,13 @@ nodes:
       - {from: api, to: db, arrow: triangle}
 `)
     // One-shot: validate + render any DSL text (yaml | json | d2) to one SVG.
-    svg, issues, _ := isotopo.RenderSource("yaml", yaml)
+    svg, issues, err := isotopo.RenderSource("yaml", yaml)
     for _, i := range issues {
-        fmt.Println(i.Severity, i.Path, i.Message)
+        fmt.Fprintln(os.Stderr, i.Severity, i.Path, i.Message)
+    }
+    if err != nil {
+        fmt.Fprintln(os.Stderr, err)
+        os.Exit(1)
     }
     fmt.Print(svg)
 }

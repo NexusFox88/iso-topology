@@ -106,7 +106,7 @@
 - [Keep an Obsidian note and a diagram in sync](https://iso-topology.beauty/integrations/obsidian.md): Open a sample vault, check the same cable in two notes and recover a conflicting draft without overwriting a colleague’s edit.
 - [Draw an architecture diagram in VS Code](https://iso-topology.beauty/integrations/vscode.md): Connect an API to a cache in VS Code, save the editable diagram, then use a real network change to check wiring in Git and export a 2.5D view.
 - [Your first diagram with your agent](https://iso-topology.beauty/quickstart.md): Ask your coding agent to diagram a document search system. It saves an SVG and an editable project in your folder.
-- [Technical reference](https://iso-topology.beauty/reference.md): Find a command, check a diagram field or choose an interface for a local tool.
+- [Technical reference](https://iso-topology.beauty/reference.md): Look up an option, inspect a request or trace a rendering problem.
 - [Go library and APIs](https://iso-topology.beauty/reference/api.md): Parse, render, validate, and edit diagrams through the programmable interfaces.
 - [CLI reference](https://iso-topology.beauty/reference/cli.md): Commands, flags, output files, and exit codes for isotopo.
 - [Render results and diagnostic scopes](https://iso-topology.beauty/reference/diagnostics.md): Detailed contracts for emitted scene geometry, label measurements, route clearance, and conservative repair.
@@ -114,6 +114,12 @@
 - [Styles and themes](https://iso-topology.beauty/reference/dsl-theme.md): Configure colors, strokes, typography, effects, and reusable presets.
 - [YAML and JSON](https://iso-topology.beauty/reference/dsl-yaml.md): The composition language for shapes, groups, placement, and connections.
 - [Edit source through the API](https://iso-topology.beauty/reference/editing.md): Apply stateless source edits, handle errors, and persist accepted changes through Go or the local Studio server.
+- [One diagram, four interfaces](https://iso-topology.beauty/reference/examples.md): Render a two-node diagram with the CLI, preview it over HTTP, validate it through MCP and embed it with Go.
+- [Diagram and motion fields](https://iso-topology.beauty/reference/fields.md): Check the JSON Schema types, required fields and constraints for diagrams and motion scores.
+- [Go function signatures](https://iso-topology.beauty/reference/functions.md): Look up every exported function in the root Go package.
+- [Studio HTTP API](https://iso-topology.beauty/reference/http.md): Inspect a local file, preview edits and save with conflict detection.
+- [MCP tool parameters](https://iso-topology.beauty/reference/mcp-tools.md): Read the live input contract for each stdio tool.
+- [Command-line options](https://iso-topology.beauty/reference/options.md): Find a flag by command, including options shared by several commands.
 - [Output files](https://iso-topology.beauty/reference/output-layout.md): Understand topology files, per-node assets, and export formats.
 - [Shapes and geometry](https://iso-topology.beauty/reference/shapes-geometry.md): Geometry parameters, shapes, and the relationship between dimensions and projection.
 - [Plan and isometric diagrams from one project](https://iso-topology.beauty/solutions.md): Trace a request, a payment or a physical link. Each walkthrough includes a plan, an isometric view and the editable project behind both.
@@ -123,7 +129,14 @@
 - [Follow a factory reading from the floor to BigQuery](https://iso-topology.beauty/solutions/industrial-iot.md): Follow a vibration sensor and an HTTPS power meter through Pub/Sub and Dataflow. Compare the archive and reporting paths for a missing reading.
 - [Review an office network rewire in Git](https://iso-topology.beauty/solutions/office-network.md): Move one cable between access switches. Use a flat network diagram to check the endpoints and a 2.5D view to brief the team, both from one editable iso-topology project.
 - [Separate checkout redirects from payment webhooks](https://iso-topology.beauty/solutions/payment-processing.md): Trace two paths out of a hosted checkout. Find the server-side event that updates an order and check what happens when the same delivery arrives twice.
+- [引擎能力与可选值](https://iso-topology.beauty/zh/agent/CAPABILITIES.md): 按图元、输入格式、布局引擎和样式键查找引擎支持的取值。
+- [内置图标与品牌标志](https://iso-topology.beauty/zh/agent/ICONS.md): 从预览表复制图标 URI，为浅色和深色表面选择合适的版本。
+- [用 MCP 调用绘图工具](https://iso-topology.beauty/zh/agent/MCP.md): 配置本地标准输入输出服务，校验图源、保留布局并核对修改范围。
+- [给绘图 Agent 的提示模板](https://iso-topology.beauty/zh/agent/PROMPT_TEMPLATE.md): 从完整提示、精简上下文和校验循环中选择适合客户端的接入方式。
+- [按任务查找图源片段](https://iso-topology.beauty/zh/agent/RECIPES.md): 从相对定位到图标、分组、连线和质量验证，按绘图意图选择合适的语法。
+- [同一组绘图任务在三个工具中的表现](https://iso-topology.beauty/zh/agent/evaluation.md): 对照 27 次 CLI 任务与独立的 MCP 回归实验，了解验证标准、环境故障和样本限制。
 - [给你的 Agent 安装绘图 Skill](https://iso-topology.beauty/zh/agent/skill.md): 安装 draw-iso-diagram，让 Coding Agent 创建、检查和持续编辑 2.5D 等距架构图。开源、本地 SVG、可编辑项目，支持 Studio 微调。
+- [用 Agent 创建、检查和续改图纸](https://iso-topology.beauty/zh/agent/workflow.md): 把图源、布局状态和可复查的输出一起交给下一个编辑者。
 - [用九行 D2 画出一个 AI 应用](https://iso-topology.beauty/zh/articles/architecture-diagram-from-text.md): 从一条请求的去向开始，画出五个组件。再把同步写库改成后台任务，比较两次导出的 SVG。
 - [同一个 ClickHouse 工程，怎么交给值班同事和架构评审？](https://iso-topology.beauty/zh/articles/clickhouse-two-views.md): 从平面图核对写入和查询，在 VS Code 里从同一份 ClickHouse 工程导出演示用等距图。
 - [给架构图增加队列，保留已有布局](https://iso-topology.beauty/zh/articles/edit-architecture-diagrams-with-ai.md): 从保存的项目出发，在 API 与 Worker 之间加入队列，检查源码差异，并在 Studio 中继续修改和保存。附前后图与可编辑文件。
@@ -163,6 +176,7 @@
 - [用三张架构图讲清一次迁移](https://iso-topology.beauty/zh/guides/current-and-target-architecture.md): 用商品目录读取迁移展示当前、灰度与目标阶段，保留组件身份，明确流量切换、数据归属、验收门槛和回滚决策，附可编辑图源。
 - [写 Terraform 前，先评审 Azure 私网应用的三条路径](https://iso-topology.beauty/zh/guides/design-architecture-before-terraform.md): 用 Azure App Service 案例分别画清用户入站、应用出站和 CI 部署路径，检查子网、私有 DNS 与部署入口，附可编辑图源。
 - [AI 画完的架构图，怎样继续手动编辑和交给 Agent 修改？](https://iso-topology.beauty/zh/guides/edit-ai-generated-diagrams.md): 用真实 Agent 与浏览器操作展示四阶段图源交接：生成、加缓存、界面改名、Agent 加 Worker。附视频、YAML 下载和复现步骤。
+- [扩展绘图引擎](https://iso-topology.beauty/zh/guides/extending.md): 为形状、布局和字段编辑器添加能力，验证 CLI、Go 和 Studio 的行为一致。
 - [多张架构图如何保持一致：共享清单与 CI 生成](https://iso-topology.beauty/zh/guides/keep-diagram-views-consistent.md): 用同一份组件清单生成请求图和管理关系图，检测图源漂移，再通过 GitHub Actions 更新两张 SVG。附可运行示例与编辑边界。
 - [本地画架构图：离线依赖、数据上传与 Agent 的边界](https://iso-topology.beauty/zh/guides/local-rendering-and-data.md): 说明 CLI、Studio 和本地 MCP 分别如何处理图源，以及模型客户端、外部图片、导出和公开分享的数据边界。
 - [在本地画出第一张图](https://iso-topology.beauty/zh/guides/manual-quickstart.md): 安装 iso-topology，在本地 Studio 打开示例、修改名称并导出图片。无需账号或 API Key。
@@ -176,7 +190,22 @@
 - [让 Obsidian 笔记和架构图共用一份工程](https://iso-topology.beauty/zh/integrations/obsidian.md): 用离线示例打开笔记库，检查两篇笔记里的同一根线，保留同事的改动并找回自己的草稿。
 - [在 VS Code 里画架构图、核对连线](https://iso-topology.beauty/zh/integrations/vscode.md): 从订单服务和缓存画起，保存一份可编辑工程。跟着机房换线案例核对 Git 里的变更，再用同一份工程导出布线图和 2.5D 架构图。
 - [用 Agent 画出第一张架构图](https://iso-topology.beauty/zh/quickstart.md): 把下面的指令发给编程 Agent。它会画出一套文档问答系统，并在本地保存 SVG 和可编辑项目。
-- [技术参考](https://iso-topology.beauty/zh/reference.md): 查找常用命令、输出文件和接入方式。完整的参数表和接口定义链接到英文原文。
+- [技术参考](https://iso-topology.beauty/zh/reference.md): 查询参数、核对接口，或定位渲染问题。
+- [在 Go 应用中绘制和编辑架构图](https://iso-topology.beauty/zh/reference/api.md): 从内存中的 YAML 生成 SVG，读取诊断并对图源应用可撤销的编辑。
+- [命令行参考](https://iso-topology.beauty/zh/reference/cli.md): 按任务查找命令、输入文件、选项、退出码和输出目录。
+- [读懂渲染报告与布线诊断](https://iso-topology.beauty/zh/reference/diagnostics.md): 定位文字溢出、连线遮挡、路径冲突和无法核实的几何关系。
+- [从 D2 图源生成架构图](https://iso-topology.beauty/zh/reference/dsl-d2.md): 比较 dagre 与 ELK，了解形状、分组与连接如何映射到渲染器。
+- [主题、字体与表面样式](https://iso-topology.beauty/zh/reference/dsl-theme.md): 按文档、形状和部件设置样式，判断最终采用哪一组颜色、文字和效果。
+- [用 YAML 或 JSON 描述一张图](https://iso-topology.beauty/zh/reference/dsl-yaml.md): 定义画布、节点、连接和标注，控制相对位置、容器布局和手动布线。
+- [编辑图源与保存工程](https://iso-topology.beauty/zh/reference/editing.md): 按节点 ID 或连接序号构造 EditOp，预览差异并管理撤销。
+- [一张图，四种调用方式](https://iso-topology.beauty/zh/reference/examples.md): 从命令行生成图纸，通过 HTTP 预览，用 MCP 验证，再把渲染能力嵌入 Go 程序。
+- [图源与动画字段](https://iso-topology.beauty/zh/reference/fields.md): 核对图源和动画时间轴的字段、必填条件、取值范围与枚举。
+- [Go 函数签名](https://iso-topology.beauty/zh/reference/functions.md): 按解析、设计、渲染、编辑和校验查找根包公开函数。
+- [Studio HTTP 接口](https://iso-topology.beauty/zh/reference/http.md): 在本地读取文件、预览改动并在保存时检查冲突。
+- [MCP 工具参数](https://iso-topology.beauty/zh/reference/mcp-tools.md): 逐项查看本地 stdio 服务的工具输入类型、约束与枚举。
+- [命令行选项](https://iso-topology.beauty/zh/reference/options.md): 按命令查找选项、参数格式和默认行为。
+- [查找渲染产物](https://iso-topology.beauty/zh/reference/output-layout.md): 从导出目录挑选整图、节点切片、HTML 和可以继续编辑的图源。
+- [选择形状和几何参数](https://iso-topology.beauty/zh/reference/shapes-geometry.md): 查找棱柱、阵列、机架、路径与参数化外观的尺寸、表面名称和限制。
 - [从同一份工程导出平面拓扑图和等距架构图](https://iso-topology.beauty/zh/solutions.md): 从跨区写入、工厂数据到机柜接线。每篇实战都提供一张平面图、一张等距图和生成两张图的可编辑工程。
 - [追踪 AWS 双可用区中的一次写入](https://iso-topology.beauty/zh/solutions/aws-multi-az.md): 从负载均衡器追到 RDS 主库，区分两条应用写入路径和一条跨区复制路径。
 - [从分支办公室追到 Azure 的两个辐射网络](https://iso-topology.beauty/zh/solutions/azure-hub-spoke.md): 对照两条共享 VPN 网关和防火墙的路径，检查通往 SQL 私有终结点的分支。

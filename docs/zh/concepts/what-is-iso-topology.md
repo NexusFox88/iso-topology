@@ -46,7 +46,7 @@ SVG 用于 README、文档和方案评审；`.isotopo.json` 项目保留图源�
 | Studio | 在本地浏览器中看图、调整和保存项目 |
 | Go 库 | 将解析、渲染和支持的编辑操作集成到自己的应用 |
 
-Agent 可以直接用 CLI，也可以[接入 MCP](/agent/MCP)。模型由你使用的 Agent 提供，绘图在本地执行。支持的图源格式包括 D2、YAML 和 JSON；选择依据见[格式指南](/guides/choose-format)。
+Agent 可以直接用 CLI，也可以[接入 MCP](/zh/agent/MCP)。模型由你使用的 Agent 提供，绘图在本地执行。支持的图源格式包括 D2、YAML 和 JSON；选择依据见[格式指南](/guides/choose-format)。
 
 ## 什么时候适合用它？
 
@@ -69,4 +69,4 @@ Agent 可以直接用 CLI，也可以[接入 MCP](/agent/MCP)。模型由你使�
 
 还在选工具？先[比较不同编辑流程](/zh/guides/open-source-architecture-diagram-tools)，再用同一项项目修改测试候选工具。
 
-[安装](/zh/getting-started/01-install) · [MCP 工具参考（英文）](/agent/MCP) · [功能与边界（英文）](/concepts/features-and-limits)
+[安装](/zh/getting-started/01-install) · [MCP 工具参考](/zh/agent/MCP) · [功能与边界（英文）](/concepts/features-and-limits)

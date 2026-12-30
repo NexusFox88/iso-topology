@@ -72,6 +72,8 @@ docs() {
   python3 tools/gen-doc-images/editorial/cloud-traces/check.py
   python3 tools/gen-doc-images/editorial/mermaid-isometric/check.py
   go run ./tools/gen-docs
+  python3 tools/reference.py --check
+  python3 tools/test_reference.py
   go run ./tools/gen-discovery
   resvg --version
   go test ./tests/integration -run 'TestCanvasGrid|TestVerticalSeam|TestBackgroundPaintStrokeIsolation|Test(Iso|Plan)DocumentationRoutingBenchmarks' -count=1

@@ -3,6 +3,8 @@ title: "YAML and JSON"
 description: "The composition language for shapes, groups, placement, and connections."
 ---
 
+Open the [field index](/reference/fields) for types, required keys and allowed values.
+
 The YAML DSL gives you **designer-grade iso composition** — styled
 boards, hero scenes, stairs, infographics — without hand-computed
 coordinates: parts are positioned **declaratively** with `layout`

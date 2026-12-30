@@ -25,6 +25,8 @@ on:
       - 'tools/gallery/**'
       - 'scripts/check.sh'
       - 'tools/check_doc_entrypoints.py'
+      - 'tools/reference*'
+      - 'tools/test_reference.py'
       - 'tools/check_handoffs.py'
       - 'distribution/**'
       - 'README*.md'
@@ -59,6 +61,8 @@ on:
       - 'tools/gallery/**'
       - 'scripts/check.sh'
       - 'tools/check_doc_entrypoints.py'
+      - 'tools/reference*'
+      - 'tools/test_reference.py'
       - 'tools/check_handoffs.py'
       - 'distribution/**'
       - 'README*.md'
@@ -98,6 +102,8 @@ jobs:
           python3 distribution/sync.py --check
           python3 tools/check_doc_entrypoints.py
           go run ./tools/gen-docs
+          python3 tools/reference.py --check
+          python3 tools/test_reference.py
           go run ./tools/gen-discovery
           git diff --exit-code -- docs/agent docs/assets/icons llms.txt
           git diff --exit-code -- docs/sitemap.xml docs/robots.txt docs/llms.txt docs/llms-full.txt

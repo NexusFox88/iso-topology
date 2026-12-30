@@ -6,7 +6,14 @@ description: "Detailed contracts for emitted scene geometry, label measurements,
 
 Start with [quality checks](../guides/quality.md) for the practical workflow. This reference defines what each observation proves and which cases remain outside its scope.
 
-### Consume the emitted scene
+## Consume the emitted scene
+
+| Go function | Result | Use for |
+|---|---|---|
+| `RenderScene(doc)` | `SVG`, `Routes`, `ScreenLabels` | Static previews |
+| `RenderSceneWithInteraction(doc)` | Also populates `Model` | Hit testing and ports |
+| `RenderSceneWithReport(doc)` | Scene and `RenderReport` | Checking the actual drawing |
+| `BuildRenderReport(doc)` | Standalone report | Diagnostics only |
 
 `RenderScene(doc)` returns a `SceneResult` with `SVG`, `Routes` and
 `ScreenLabels`. Connector records use the contract below. Screen-label records
@@ -65,7 +72,14 @@ omits `screen_labels` when empty. Studio's HTTP responses use `screenLabels`
 and always include the array on a successful render. Separate renders own
 their records; the scene and report returned together share the label slice.
 
-### Observe content fitting
+## Observe content fitting
+
+| Result | Next step |
+|---|---|
+| `estimated-fit` | Check the text and icons at the intended width. |
+| `estimated-overflow` | Enlarge the surface, reduce the font size or shorten the label. |
+| `unsupported` | Inspect the layout or font visually. |
+| `empty` | Check the content and the selected surface. |
 
 `ContentFits(doc)` observes the final supported face content layout after resolving
 layout, groups, replicas, style, wrapping and row/column selection. It returns
@@ -163,7 +177,7 @@ not stable authored line identities across arbitrary reflow.
 These observations are separate from the legacy scalar readability score;
 a high score does not clear a reported content-fit defect or certify readability.
 
-### Observe connector geometry
+## Observe connector geometry
 
 `RenderWithRouteInfo(scene, theme, canvas, annotations)` returns the same SVG
 as `RenderWithCanvas`, plus per-connector records for an isometric composite.
@@ -279,7 +293,7 @@ and arrow polygon, in addition to the established layout margin. Quadratic
 bounds use analytic extrema. The extra one SVG-unit guard covers decimal
 rounding; it is not a display-pixel antialiasing guarantee at arbitrary scales.
 
-### Measured connector labels
+## Measured connector labels
 
 `SceneResult.ConnectorLabels` and `RenderReport.ConnectorLabels` use
 `connector_labels` (omitted when empty). Each record has `connector_index`
@@ -401,7 +415,7 @@ consume the same label keys. Aggregate improvement cannot buy a new pair or
 increase an already-blocked label's measured shortfall. Other repair actuators
 and unbound fonts retain their existing checks.
 
-### Top projection node titles
+## Top projection node titles
 
 `SceneResult.PlanLabels` and `RenderReport.PlanLabels` (`plan_labels`, omitted
 when empty) describe titles in the submitted plan SVG. Studio render/edit
@@ -445,7 +459,7 @@ are not added to `ScreenLabels` or iso `Routes`. Title-to-title and route-to-tit
 visibility, arbitrary system fonts, complex scripts, global space allocation,
 and target-display-scale readability remain outside this title-fit contract.
 
-### Plan route separation
+## Plan route separation
 
 Detailed `RenderSceneWithReport` results expose `plan_route_crowding` on both
 the scene and report. `EvaluatePlan` publishes the same observation under
@@ -488,7 +502,14 @@ fixed contour ports remain protected. Unresolved observations never authorize
 a route change. Final export bounds include accepted detours even when the
 scene contains no text.
 
-### Plan title clearance and local movement
+## Plan title clearance and local movement
+
+| Reason | Next step |
+|---|---|
+| `unmeasured-text` | Choose a font with metrics for every character. |
+| `infeasible-budget` | Increase the available area or shorten the title. |
+| `no-safe-candidate` | Adjust the spacing or reroute the connection. |
+| `search-budget` | Narrow the search and inspect the result manually. |
 
 Bound titles additionally publish `placement` with a `status` of
 `clear-within-scope` or `blocked`, an `offset` from the preferred layout, and
@@ -534,7 +555,7 @@ observation or typography work and do not prove that an unexamined feasible
 position cannot exist. General visibility, arbitrary fonts and global layout
 optimization remain separate work.
 
-### Automatic plan routes around unresolved titles
+## Automatic plan routes around unresolved titles
 
 After title translation, a residual route/arrow conflict may trigger a second
 pass over automatic orthogonal routes. It tries alternative node-side and
@@ -566,7 +587,7 @@ evaluation and interaction use the same deterministic routing algorithm;
 isometric routing is unchanged by this pass.
 
 
-### Isometric route clearance and conservative repair
+## Isometric route clearance and conservative repair
 
 Detailed `RenderSceneWithReport` results expose `iso_route_crowding` in both
 `SceneResult` and `RenderReport`. Ordinary previews omit the diagnostic; their

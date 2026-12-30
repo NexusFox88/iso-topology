@@ -1,0 +1,74 @@
+{
+  "agent/CAPABILITIES": {
+    "en": "f59d74c1d7c2cb48a696b447d5e1f6ff675111071c3f35d88592518662200c09",
+    "zh": "7583158d2549ec9b9943adcd0e0a0a4dddc642f7656b0090e24fc317976bc91b"
+  },
+  "agent/ICONS": {
+    "en": "583511d46eca27b28347480127b29949969d71a349a40a004896f31d7ca60f2f",
+    "zh": "6968bbc9f2d5d040874e2d75229177f46b0c77c08b14852da00b0619681452c0"
+  },
+  "agent/MCP": {
+    "en": "085109e51c4dfca78ba101336ef8dd15b160cef8914a0926580f35dd88a047f6",
+    "zh": "5ac9b4f263b5adb4ae59740086f5b9c5b5ce75cda63c107e999c6a0cefcbbdae"
+  },
+  "agent/PROMPT_TEMPLATE": {
+    "en": "f2a9af3230e9803b6aad8776291417ecc41da121b78d48597528ff758c496492",
+    "zh": "cdb2997eb21816ed1a614fd02b4d106ab456669db0daa3264a5d574dd773ed1d"
+  },
+  "agent/RECIPES": {
+    "en": "aced6f3b6e2c6f4aa236a647c1a2b2b87359aab94b67b53a9255f729a9d7dbcb",
+    "zh": "896a583c36ea5efc9ceec5d2132f8e11ff443e8b458a5a0f40291f31e7bec7c5"
+  },
+  "agent/evaluation": {
+    "en": "b0b37ef165d405c6a02689d482c41fe89f3930d5b3162f48df3ac952feef6edb",
+    "zh": "e8cb6072934d7e9de56d751bc40b862b850dc63f69495a768d9b47b3639a734e"
+  },
+  "agent/workflow": {
+    "en": "010eafe164ad9ce69c8f6835682290b252a591052206e9b7759695f0c62a7341",
+    "zh": "95553cfffeee94c3e39298000014a78f6ae954bc4be671e61e2bd75e4ee42550"
+  },
+  "guides/extending": {
+    "en": "984b04643e7d0f80f303e71e39f54bab25308aaf28a224d75c979c9d1cf36834",
+    "zh": "5635712f321b463b0f968cf3a9d1baf5efd1227347c623d0e83522500b4afd6d"
+  },
+  "reference": {
+    "en": "06b72192cf210fc138251675b55127859cc0758ed360b02ed6a432d8b2e42757",
+    "zh": "6a8773f9cbdeedb0a56f802c198334a5708c7d5c8f0a83a9e098b56a1637970f"
+  },
+  "reference/api": {
+    "en": "5412f6e923886fb04a12f75fc55926ffa20d4f54690560c2128ea5472058682b",
+    "zh": "e9a4acfbf212247de827ae1be42643930ebd236e54fb4f556306abc5dfad8151"
+  },
+  "reference/cli": {
+    "en": "b20b412577d545c4182048e818907bb10b80aacc95866d4b48e0c5adac38d912",
+    "zh": "92e1f348fa7de68cd1101b756aeacc4f8b14b6185cb3fc5e25ffc885536903ea"
+  },
+  "reference/diagnostics": {
+    "en": "cdeb3feb7e392222f77ecaa910aad8b032c04fa64d0fb8dbbf58406f6f40cc9e",
+    "zh": "fa19e220c6a0cbce5e7e68acd0d79fd3194f18aa65109e2c54158397a2e91e58"
+  },
+  "reference/dsl-d2": {
+    "en": "5624d6199503db05213c2fdb7e9bf0c3e9f76b72c4b5047817fca1633957fe9f",
+    "zh": "07043c2cad6bd6cf19b5952c9cfa95c39e4951de3661874e6b390781542b52b9"
+  },
+  "reference/dsl-theme": {
+    "en": "9fa2c4b6c4c42d93fe4610f0ab22786083a4a23a04705e780e4b8ddf24892168",
+    "zh": "69e19f1def309f4b156187f8c5848fff172f16af7188513c5a51297b94c8a595"
+  },
+  "reference/dsl-yaml": {
+    "en": "8129c8fd077c9bb89b4ecaa7052a19320072b80131d431cc67f0787cfa8fbc88",
+    "zh": "dbfe1c1de7ab578b079b4a0a52bc77387ef0127b329be73da8b2e2c86b0615e5"
+  },
+  "reference/editing": {
+    "en": "d58e05a222d6be9b892489cd345d1fb31fd0eb544df2582bccc2f1fee355f126",
+    "zh": "f6a0bebc3a66e87d7d40b5ccdcc69d64921d44f379c90bb1e46f069931a0eb4b"
+  },
+  "reference/output-layout": {
+    "en": "f13456fd74e8ca7135cf2e72abc33f5e149dac60affe75608db1513bc374ac61",
+    "zh": "5b4da329f9cb2c320af6322d5710649c07925ccbb6f7c72a694427464b0b22fe"
+  },
+  "reference/shapes-geometry": {
+    "en": "df44239e283ce60352c3c0f8960312c436900bf42e1c68b2e09016c6e8ca82d3",
+    "zh": "ad30ee5caed39e5508f17e29f9ee8b83d79065965e0fb1a741190f83b09aea5a"
+  }
+}

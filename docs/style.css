@@ -1047,3 +1047,68 @@ video[data-sql-walkthrough]:not([controls]) {cursor:pointer}
   .iso-directory .iso-feature h2 {margin-block:10px}
   .iso-connect-links {margin-top:8px}
 }
+
+/* Keep long identifiers copyable at the width of the article. */
+#content .iso-reference {
+  display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+  font-size:13px;line-height:1.6;color:var(--iso-muted);margin:0 0 24px;
+}
+#content .iso-reference a {color:var(--iso-brand);text-decoration:none;font-weight:500;border:none}
+#content .iso-reference a:hover {text-decoration:underline}
+.iso-reference input {
+  min-width:0;flex:1 1 230px;padding:9px 12px;border:1px solid var(--iso-line);
+  border-radius:5px;color:var(--iso-ink);background:var(--iso-panel);font:inherit;font-size:14px;
+}
+.iso-reference input:focus {outline:2px solid var(--iso-brand);outline-offset:2px}
+.iso-reference input::placeholder {color:var(--iso-muted)}
+.iso-reference output {font-variant-numeric:tabular-nums}
+#content:has(>.iso-reference) :is(tr,div,h2,h3)[hidden] {display:none!important}
+#content:has(>.iso-reference) :is(th,td) {
+  font-size:14px;line-height:1.65;white-space:normal;vertical-align:top;
+  padding-block:11px;overflow-wrap:anywhere
+}
+#content:has(>.iso-reference) :is(th,td) code {
+  font-size:13px;line-height:1.65;white-space:normal;overflow-wrap:anywhere;word-break:normal;
+  padding:0;background:none;color:var(--iso-ink);border:0
+}
+#content:has(>.iso-reference) tbody tr:hover {background:color-mix(in srgb,var(--iso-brand) 4%, transparent)}
+#content:has(>.iso-reference) h3 {font-size:18px;letter-spacing:-.012em;overflow-wrap:anywhere}
+@media(max-width:640px) {
+  #content .iso-reference {gap:10px}
+  .iso-reference input {flex-basis:100%;font-size:16px}
+  #content .iso-reference output+a {margin-left:auto}
+  #content:has(>.iso-reference) :is(td,th) {font-size:13px;padding-inline:6px}
+  #content:has(>.iso-reference) :is(td,th) code {font-size:12px}
+}
+
+#content:has(>.iso-reference) table[data-columns] :is(td,th) {min-width:0}
+#content:has(>.iso-reference) > div:has(table) > div > div {min-width:0;width:100%}
+#content:has(>.iso-reference) > div:has(table) > div > div > div {display:block;min-width:0;width:100%}
+#content:has(>.iso-reference) table[data-columns] {table-layout:fixed}
+#content:has(>.iso-reference) table[data-columns="2"] th:first-child {width:35%}
+#content:has(>.iso-reference) table[data-columns="4"] th:nth-child(1) {width:32%}
+#content:has(>.iso-reference) table[data-columns="4"] th:nth-child(2) {width:16%}
+#content:has(>.iso-reference) table[data-columns="4"] th:nth-child(3) {width:15%}
+#content:has(>.iso-reference) table:has(td img) th:first-child {width:14%}
+#content:has(>.iso-reference) table:has(td img) th:nth-child(2) {width:24%}
+#content:has(>.iso-reference) table:has(td img) th:nth-child(3) {width:36%}
+#content[data-page-href$="/functions"] table[data-columns="2"] th:first-child {width:64%}
+@media(max-width:680px) {
+  #content:has(>.iso-reference) table[data-columns]:not([data-columns="2"]) thead {
+    position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden
+  }
+  #content:has(>.iso-reference) table[data-columns]:not([data-columns="2"]) tbody {display:block;width:100%}
+  #content:has(>.iso-reference) table[data-columns]:not([data-columns="2"]) tr {
+    display:block;padding-block:12px;border-bottom:1px solid var(--iso-line)
+  }
+  #content:has(>.iso-reference) table[data-columns]:not([data-columns="2"]) td {
+    display:block;padding:3px 0 3px 34%;position:relative;border:0
+  }
+  #content:has(>.iso-reference) table[data-columns]:not([data-columns="2"]) td:first-child {
+    padding-left:0;font-weight:600;font-size:15px
+  }
+  #content:has(>.iso-reference) table[data-columns]:not([data-columns="2"]) td:not(:first-child)::before {
+    content:attr(data-field);position:absolute;left:0;width:31%;color:var(--iso-muted);font-size:12px
+  }
+  #content:has(>.iso-reference) td img {margin:0}
+}

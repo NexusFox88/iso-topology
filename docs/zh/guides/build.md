@@ -61,7 +61,7 @@ isotopo snapshot input.yaml ./out
 
 SVG 用于支持矢量的文档；PNG 用于需要位图的场景。PDF 需要外部转换器。保存作者源码，以便下一次修改。
 
-[格式参考（英文）](/guides/choose-format) · [布局指南（英文）](/guides/layout) · [主题参考（英文）](/reference/dsl-theme) · [导出指南（英文）](/getting-started/05-publishing)
+[格式参考（英文）](/guides/choose-format) · [布局指南（英文）](/guides/layout) · [主题参考](/zh/reference/dsl-theme) · [导出指南（英文）](/getting-started/05-publishing)
 
 ## 正文面板与用途
 

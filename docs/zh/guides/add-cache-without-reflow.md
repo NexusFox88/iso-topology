@@ -33,7 +33,7 @@ bind:
 
 对照打开 `before.svg` 和 `proposed.svg`。这个例子预留了缓存的位置。如果你的图已经放满，先和同事约定允许移动的节点，再调整规则。
 
-在解压目录里，把这段话交给已配置 [MCP](/agent/MCP) 的 Agent。
+在解压目录里，把这段话交给已配置 [MCP](/zh/agent/MCP) 的 Agent。
 
 ```text
 读 before.isotopo.json、additions.json 和 ticket.json。
@@ -59,4 +59,4 @@ isotopo studio proposed.isotopo.json
 
 [查看这次实际的拉取请求](https://github.com/NexusFox88/iso-topology-diagrams-example/pull/6)，对照缺少 Redis 时的失败记录和补图后通过的检查。
 
-[核对支持的资源类型](/reference/cli) · [从仓库追一条请求](/zh/guides/architecture-diagrams-from-code)
+[核对支持的资源类型](/zh/reference/cli) · [从仓库追一条请求](/zh/guides/architecture-diagrams-from-code)

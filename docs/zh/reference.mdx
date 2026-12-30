@@ -1,39 +1,33 @@
 ---
 title: "技术参考"
-sidebarTitle: "命令、图源与接口"
-description: "查找常用命令、输出文件和接入方式。完整的参数表和接口定义链接到英文原文。"
+sidebarTitle: "概览"
+description: "查询参数、核对接口，或定位渲染问题。"
 ---
 
-## 常用命令
+初次使用可以先[用四种接口画同一张图](/zh/reference/examples)，确认安装和输出。如果手上已有工程，按下方任务直接查找。
 
-在[安装 CLI](/zh/getting-started/01-install) 后，从[图库](/zh/gallery)下载一份项目。下面的示例使用 [aws-dual-az.isotopo.json](/assets/plates/aws-dual-az.isotopo.json)。
+## 处理文件
 
-| 目的 | 命令 |
-| --- | --- |
-| 检查本地工具和 MCP 服务 | `isotopo doctor` |
-| 查看支持的客户端 | `isotopo setup --list` |
-| 预览 Codex 的配置 | `isotopo setup codex --print` |
-| 打开可编辑工程 | `isotopo studio aws-dual-az.isotopo.json` |
-| 渲染并保存项目 | `isotopo design aws-dual-az.isotopo.json out` |
+| 任务 | 参考资料 |
+|---|---|
+| 生成、对比或导出图纸 | [命令用法](/zh/reference/cli) · [参数索引](/zh/reference/options) |
+| 找到可编辑工程，排查生成失败 | [输出文件](/zh/reference/output-layout) · [诊断说明](/zh/reference/diagnostics) |
+| 保存前预览改动 | [Studio HTTP 接口](/zh/reference/http) · [编辑操作](/zh/reference/editing) |
 
-编辑前建议先复制原文件。Studio 会把接受的修改写回打开的工程。查阅[完整命令和选项（英文）](/reference/cli)。
+## 编写图源
 
-## 导出文件
+只需描述连接关系时，使用 [D2](/zh/reference/dsl-d2)。需要手动摆放部件时，使用 [YAML 或 JSON](/zh/reference/dsl-yaml)。在[字段索引](/zh/reference/fields)中核对类型、取值范围和必填项。
 
-运行上面的 `design` 命令后，到 `out` 目录查找以下文件。
+[形状与几何](/zh/reference/shapes-geometry) · [主题](/zh/reference/dsl-theme) · [图标目录](/zh/agent/ICONS)
 
-- `topology.svg` 用于 README 和评审材料。
-- `project.isotopo.json` 保存图源和布局状态，交给同事或 Agent 继续修改。
-- `report.json` 包含渲染与诊断信息，适合在评审时核对。
+## 集成到应用
 
-详见[文件清单（英文）](/reference/output-layout)、[诊断说明（英文）](/reference/diagnostics)和[编辑操作（英文）](/reference/editing)。
+| 任务 | 参考资料 |
+|---|---|
+| 在 Go 程序中渲染 | [使用指南](/zh/reference/api) · [函数签名](/zh/reference/functions) |
+| 调用本地工具 | [MCP 服务](/zh/agent/MCP) · [工具参数](/zh/reference/mcp-tools) |
+| 新增形状或扩展渲染器 | [扩展指南](/zh/guides/extending) |
 
-## 图源和样式
+## 让 Agent 绘图
 
-可以先用 [D2 画一张小图](/zh/articles/architecture-diagram-from-text)。需要明确控制分组、端口或位置时，参考[架构图构建指南](/zh/guides/build)。以下为英文规范。
-
-[D2](/reference/dsl-d2) · [YAML](/reference/dsl-yaml) · [形状和几何](/reference/shapes-geometry) · [主题](/reference/dsl-theme) · [图标](/agent/ICONS)
-
-## 程序和 Agent
-
-在 Go 程序中调用渲染器，请查阅 [Go API（英文）](/reference/api)。要让已有 Agent 调用本机工具，先[选择客户端](/zh/integrations)，再核对 [MCP 协议和工具（英文）](/agent/MCP)。
+按[创作流程](/zh/agent/workflow)准备图源，从[操作示例](/zh/agent/RECIPES)中选择编辑方法，再[评估结果](/zh/agent/evaluation)。首次配置 Agent 时，搭配使用[提示词模板](/zh/agent/PROMPT_TEMPLATE)和[能力清单](/zh/agent/CAPABILITIES)。

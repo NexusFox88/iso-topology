@@ -32,7 +32,7 @@ for lang,file in [('en','docs/getting-started/01-install.md'),('zh','docs/zh/get
 | --- | --- |
 | {'本地 Studio / CLI' if zh else 'Local Studio / CLI'} | {'使用下面的原生安装器' if zh else 'Use the native installer below'} |
 | Node / npx | {'使用下面的 latest npm 包' if zh else 'Use the latest npm package below'} |
-| Agent | [MCP + Skill](/agent/MCP) |
+| Agent | [MCP + Skill]({'/zh' if zh else ''}/agent/MCP) |
 | {'应用集成' if zh else 'Application integration'} | {'Go 库见下文，另有 [Node.js、React 和 Vue SDK 预览版](https://github.com/NexusFox88/iso-topology/tree/main/integrations/sdk)' if zh else 'Go library below and [SDK preview for Node.js, React and Vue](https://github.com/NexusFox88/iso-topology/tree/main/integrations/sdk)'} |
 
 ### macOS / Linux

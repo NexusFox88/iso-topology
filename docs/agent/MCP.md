@@ -3,6 +3,8 @@ title: "Generate architecture diagrams with MCP"
 description: "Generate editable architecture diagrams through local MCP tools. Connect your existing agent, keep editable projects, and inspect rendering diagnostics."
 ---
 
+Check the [tool parameter tables](/reference/mcp-tools) or [send a validation request](/reference/examples).
+
 Connect `isotopo-mcp` to let your agent create diagrams, inspect them and continue editing saved projects. Start with the setup below, then follow the [create-and-revise example](/guides/ai-architecture-diagram-workflow).
 
 For supported setup commands, see [agent integrations](/agent/clients). For recorded client runs, see [workflow evaluation](./evaluation.md).

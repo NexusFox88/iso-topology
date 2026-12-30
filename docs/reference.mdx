@@ -1,24 +1,33 @@
 ---
 title: "Technical reference"
 sidebarTitle: "Overview"
-description: "Find a command, check a diagram field or choose an interface for a local tool."
+description: "Look up an option, inspect a request or trace a rendering problem."
 ---
 
-## Commands and files
+[Run one diagram through four interfaces](/reference/examples) to check your installation. For an existing project, start with the task below.
 
-| I need to | Open |
-| --- | --- |
-| Render a file, start Studio or compare two projects | [CLI commands and flags](/reference/cli) |
-| Locate the saved project, SVG and build report | [Output files](/reference/output-layout) |
-| Interpret a validation failure or an overlapping label | [Diagnostics](/reference/diagnostics) |
-| Apply an edit without replacing the whole drawing | [Editing operations](/reference/editing) |
+## Work with a file
 
-## Diagram source
+| Task | Reference |
+|---|---|
+| Render, compare or export a diagram | [Commands](/reference/cli) · [Option index](/reference/options) |
+| Find the editable project or check a failed build | [Output files](/reference/output-layout) · [Diagnostics](/reference/diagnostics) |
+| Preview an edit before saving | [Studio HTTP API](/reference/http) · [Editing operations](/reference/editing) |
 
-Start with [D2](/reference/dsl-d2) for a short graph. Choose [YAML](/reference/dsl-yaml) to control placement, groups and connectors. Check [shapes and geometry](/reference/shapes-geometry) before changing ports. Look up an [icon](/agent/ICONS) or [theme field](/reference/dsl-theme) when adjusting presentation.
+## Write a diagram
 
-## Applications and agents
+Use [D2](/reference/dsl-d2) to describe a graph. Use [YAML or JSON](/reference/dsl-yaml) to position individual parts. Check the [field index](/reference/fields) for types, ranges and required keys.
 
-Use the [Go API](/reference/api) to call the renderer in your application. Use the [MCP server](/agent/MCP) to give an agent access to local tools. [Capabilities](/agent/CAPABILITIES) lists supported operations and [recipes](/agent/RECIPES) combines them into editing tasks.
+[Shapes and geometry](/reference/shapes-geometry) · [Themes](/reference/dsl-theme) · [Icon catalog](/agent/ICONS)
 
-For a first run, [connect your editor or agent](/integrations) and open an [editable example](/gallery).
+## Connect an application
+
+| Task | Reference |
+|---|---|
+| Render from Go | [Library guide](/reference/api) · [Function signatures](/reference/functions) |
+| Call a local tool | [MCP server](/agent/MCP) · [Tool parameters](/reference/mcp-tools) |
+| Add a shape or extend the renderer | [Extension guide](/guides/extending) |
+
+## Build with an agent
+
+Follow the [authoring workflow](/agent/workflow), choose an [editing recipe](/agent/RECIPES) and [evaluate the result](/agent/evaluation). For a new agent, use the [prompt template](/agent/PROMPT_TEMPLATE) with the [capability catalog](/agent/CAPABILITIES).
