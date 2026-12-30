@@ -1,0 +1,21 @@
+---
+title: "Embed a diagram in an application"
+sidebarTitle: "Embed a diagram"
+description: "Choose a static SVG, a Go renderer, or a preview SDK for Node.js, React and Vue. Test a view switch before wiring up persistence."
+---
+
+For a read-only page, [export two SVGs](/guides/deliver) and switch the image source. Give each view its own alt text. Keep the project if you need selection, editing or live rendering.
+
+## Render on the server
+
+- **Go.** [Run the Go example](/reference/examples) and compare the output with the CLI. Use the [public API](/reference/api) for a native service.
+- **Node.js.** Follow the [versioned preview](https://github.com/NexusFox88/iso-topology/tree/main/integrations/sdk#run-the-node-example). It pairs SDK `0.1.0-alpha.4` with the 0.30.0 renderer. In an empty directory, run `node preview.mjs` after installing the two components. Check C17 in both `top.svg` and `iso.svg`.
+
+## Render in a browser
+
+[Run the web preview](https://github.com/NexusFox88/iso-topology/tree/main/integrations/sdk#web) over HTTP. Start with the poster, select **Explore diagram**, then switch views. Use React 18/19 with `projection` and `onProjectionChange` or Vue 3.4+ with `v-model:projection`. Keep the selected ID when switching views.
+
+The SDK is a preview with its own installation steps. The CLI npm package supplies native commands. For edits, compare the current file with the version you opened before saving. If it changed, offer a copy and [review the difference](/articles/verify-architecture-diagram-changes).
+
+<link rel="alternate" hrefLang="en" href="https://iso-topology.beauty/guides/embed" />
+<link rel="alternate" hrefLang="zh" href="https://iso-topology.beauty/zh/guides/embed" />

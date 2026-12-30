@@ -1,0 +1,41 @@
+---
+title: "换个 Agent，怎么接着改同一张图？"
+sidebarTitle: "跨 Agent 编辑"
+description: "从 Codex 到 Studio 再到 Claude Code，用可下载的工程核对缓存、人工摆放的位置和连接。"
+---
+
+Codex 画了一套文档检索系统，同事在 Studio 里移动了监控节点。现在让 Claude Code 修改评估节点，怎样知道手动调整还在？关键是把最新的工程文件交给下一位编辑者。
+
+这次记录使用本地 CLI、完整的 [draw-iso-diagram](/zh/agent/skill) 和 iso-topology 0.23.8。Claude Code 2.1.284 在这次运行中使用 MiniMax-M3。[英文记录和测试范围](/agent/skill-handoff)。
+
+## 从人工保存的文件继续
+
+1. 下载 [Codex 创建的工程](/assets/agent-handoff-0.23.8/codex-initial-project.isotopo.json) 和 [Studio 保存的版本](/assets/agent-handoff-0.23.8/studio-project.isotopo.json)。最初有 12 个组件、23 条有向关系。
+2. 在 Studio 中找到 `telemetry`。显示名变为 **Trace store**，X 坐标从 728 到 740，Y 保持 442。
+3. 打开 [Codex 增加缓存的版本](/assets/agent-handoff-0.23.8/cache-project.isotopo.json)。网关查询缓存，命中时返回答案，模型把新答案写入缓存。人工移动的位置仍然保留。
+
+![缓存接入网关，右侧保留人工修改的 Trace store](/assets/agent-handoff-0.23.8/cache.svg)
+
+## 把副本交给下一个 Agent
+
+将缓存工程保存为 `cache-project.isotopo.json`，在新会话发送下面的要求。
+
+```text wrap
+使用 draw-iso-diagram 重新读取 cache-project.isotopo.json。
+只把 evaluation 的显示名改成 Quality checks。
+保留所有 ID、连接、注释、布局和 Trace store 的位置。
+把结果保存为 claude-project.isotopo.json，导出 SVG 并列出差异。
+```
+
+对照 [Claude Code 的结果](/assets/agent-handoff-0.23.8/claude-project.isotopo.json)和[最终 SVG](/assets/agent-handoff-0.23.8/handoff.svg)，在同一目录运行：
+
+```bash
+isotopo review cache-project.isotopo.json claude-project.isotopo.json
+```
+
+13 个节点和 26 条关系都保留，只有显示名需要改变。[原始报告](/assets/agent-handoff-0.23.8/verification.json)记录了坐标和检查结果。缓存接入网关处仍有一次交叉，查看时请打开大图。这个练习检验了修改范围，图的可读性还需要人工复查。
+
+[用别的客户端打开工程](/zh/agent/compatibility) · [导出两种视图](/zh/guides/deliver)
+
+<link rel="alternate" hrefLang="en" href="https://iso-topology.beauty/agent/skill-handoff" />
+<link rel="alternate" hrefLang="zh" href="https://iso-topology.beauty/zh/agent/skill-handoff" />

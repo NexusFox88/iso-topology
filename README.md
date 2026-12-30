@@ -66,7 +66,7 @@ Change **API / ECS** to **Orders**, click **Apply label** and download the proje
 
 ## Let your agent draw
 
-Using Claude Code? [Install the drawing Skill and local MCP server together](https://github.com/NexusFox88/iso-topology-skills#claude-code-plugin).
+Use the [same drawing skill](https://iso-topology.beauty/agent/skill) in Codex, Claude Code, Cursor, Pi or OpenCode. [Check how your agent finds it](https://iso-topology.beauty/agent/compatibility).
 
 Open your project folder in a coding agent with terminal and file access. Paste this request, or [install the drawing skill](#give-your-agent-a-diagramming-skill) for repeated use.
 
@@ -102,7 +102,7 @@ Your agent can now run the CLI. For a local stdio MCP connection, use `npx --yes
 The optional `draw-iso-diagram` skill guides your agent through layout, inspection and edits. Run this in your project folder, choose the agent and installation scope, then start a new session.
 
 ```bash
-npx --yes skills@latest add NexusFox88/iso-topology-skills --skill draw-iso-diagram
+npx skills add NexusFox88/iso-topology-skills --skill draw-iso-diagram
 ```
 
 Start your request with “Use draw-iso-diagram.” The skill uses an available MCP server or CLI and includes setup instructions if the renderer is missing.

@@ -1,203 +1,74 @@
 ---
-title: "用 Agent 画出第一张架构图"
-sidebarTitle: "快速开始"
-description: "把下面的指令发给编程 Agent。它会画出一套文档问答系统，并在本地保存 SVG 和可编辑项目。"
+title: "和 Agent 画第一张架构图"
+sidebarTitle: "画第一张图"
+description: "画出订单和报表访问数据库的路径，把报表查询改到只读副本，核对另外两条线，再用 Studio 调整布局。"
 ---
 
-想先动手画？[在 VS Code 里把订单服务连到缓存](/zh/integrations/vscode)。已有工程，想让 Agent 接着改？[在 Cursor 里试着加一条告警分支](/zh/integrations/cursor)。
+每天生成报表时，下单会变慢。能不能让报表去读副本，订单照常写入主库？先看图里的绿色连线。
 
-在项目目录里打开 Agent，确保它可以运行命令和写入文件。
+![改动前，订单服务 Orders 写入主库 Primary，报表 Reports 也从主库读取。](/assets/read-routing/primary.png)
 
-[可选的绘图 Skill](#安装绘图-skill) · [手动安装](#first-time-install-iso-topology) · [从现有代码绘图](/zh/guides/claude-code-architecture-diagram)
+[下载起始工程](/assets/read-routing/primary.isotopo.json) · [用编辑器或命令行开始](/zh/start)
 
-<span id="2-说出你想看的图" style={{ display: "block", scrollMarginTop: "152px" }} />
+<span id="让-agent-安装并出图" />
+<span id="2-说出你想看的图" />
 
-## 让 Agent 安装并出图
+## 画出订单系统
 
-把下面这段发到 **Agent 的聊天框**：
+在一个空目录中打开能运行命令、读写文件的编程 Agent。把这段话发到聊天框。
 
-```text
-如果还没装 isotopo，用 Node.js 20+ 运行
-npm install -g @nexusfox88/iso-topology@latest
-运行 isotopo doctor 检查环境。
+```text wrap
+如果还没安装 draw-iso-diagram Skill，请从
+NexusFox88/iso-topology-skills 安装，再用它画一张 2.5D 架构图。
 
-帮我画一张知识库问答系统的 2.5D 架构图。文档先分块、建立索引。
-用户提问后，系统检索相关段落，生成带引用的回答。
-把架构写成 system.d2，运行 isotopo design system.d2 diagram
-检查连线和标签，展示 SVG，给我本地可编辑项目的链接。
+订单服务 Orders 写入主库 Primary，主库复制数据到 Replica。
+报表服务 Reports 从 Primary 读取。用绿色突出报表查询。
+检查连线，展示 SVG，把可编辑工程保存为 primary.isotopo.json。
 ```
 
-在项目目录的 `diagram/` 下打开 `topology.svg` 看图。用 `isotopo studio diagram/project.isotopo.json` 打开可编辑项目，或[继续对话修改](#继续对话修改)。
+<span id="接入你的-agent" />
+<span id="遇到问题怎么办" />
+<span id="first-time-install-iso-topology" />
+<span id="安装绘图-skill" />
+<span id="手动安装与接入" />
 
-没有 Node.js 20+ 或 npm？先用[系统安装器](#first-time-install-iso-topology)安装，再发上面的绘图请求。
+如果客户端需要重启，在同一目录新开会话，重复绘图要求。安装遇到问题，可以[手动装 Skill](/zh/agent/skill) 或[安装渲染器](/zh/getting-started/01-install)。
 
-## 安装绘图 Skill
+**先数一遍。** 四个组件、三条连接，Orders 和 Reports 都指向 Primary。实际构图可能不同。想完全复现图中的位置，可以把下载的起始工程单独放进一个空目录，再从那份文件继续。
 
-复制整段指令。你可以把文档问答系统换成自己的架构。
+<span id="再试一次修改" />
+<span id="3-直接接着说怎么改" />
+<span id="继续对话修改" />
 
-```text
-请安装 draw-iso-diagram Skill，包含完整参考文件：
-https://github.com/NexusFox88/iso-topology-skills/tree/main/skills/draw-iso-diagram
-用它画一张知识库问答系统的 2.5D 等距架构图：文档导入、分块、索引；
-用户提问后检索相关内容，生成带引用的回答。检查成图，
-把 SVG 和可编辑项目保存在当前文件夹，给我文件链接和 Studio 打开命令。
+## 只改报表这一条线
+
+在同一个对话里继续说。
+
+```text wrap
+读取 primary.isotopo.json，另存为 replica.isotopo.json。
+只把 Reports 的查询从 Primary 改到 Replica。
+保留节点位置和其他走线，导出新 SVG，
+用 isotopo review 对比两个工程。
 ```
 
-**手动安装 Skill：** 已有 Node.js 和 npm 时，在项目文件夹的终端运行：
+![改动后，绿线指向 Replica。紫色的订单写入和主从复制路径保持原样。](/assets/read-routing/replica.png)
 
-```bash
-npx --yes skills@latest add NexusFox88/iso-topology-skills --skill draw-iso-diagram
-```
+[下载修改后的工程](/assets/read-routing/replica.isotopo.json) · [打开 SVG 原图](/assets/read-routing/replica.svg)
 
-选择你的 Agent 和安装范围，再打开新会话。确认客户端能找到 `draw-iso-diagram`，然后在聊天框说：
+对示例文件运行 `isotopo review primary.isotopo.json replica.isotopo.json`，会看到 **两条连接保留，两条走线不变**。旧查询线消失，新增一条指向副本的线。如果订单也改成了写入副本，就先保留原工程，让 Agent 纠正。
 
-```text
-使用 draw-iso-diagram，画一张知识库问答系统的 2.5D 等距架构图：
-文档导入、分块、向量索引；用户提问后检索相关内容并生成带引用的回答。
-检查结果，保存 SVG 和可编辑项目，给我能打开的链接。
-```
+<span id="4-想亲手调时再打开-studio" />
+<span id="在-studio-中微调" />
 
-Skill 安装的是绘图工作流；首次绘图时 Agent 会复用或安装本地渲染器。无需另行配置 MCP。完成后[继续修改同一张图](#继续对话修改)，或查看[完整 Skill 指引](/zh/agent/skill)。
+## 在 Studio 里调整位置
 
-<span id="first-time-install-iso-topology" style={{ display: "block", scrollMarginTop: "152px" }} />
+让 Agent 在 Studio 打开刚才的副本，或在同一目录运行 `isotopo studio replica.isotopo.json`。把 **Reports** 拖到离 Replica 更近的位置。等到顶部显示 **Auto-saved to file**，刷新确认新位置已经保存。
 
-## 手动安装与接入
+## 把图交给同事
 
-这是提示词安装之外的可选路径。在本机**终端**选择对应系统执行：
+把 SVG 插入文档，将 `replica.isotopo.json` 放进 Git，方便下次继续修改。手动调整后，记得让 Agent **重新读取刚保存的工程**，再导出一次 SVG。
 
-已有 Node 20+ 和系统 tar 时选 Node / npm；否则选对应系统的原生安装器。两种安装都提供后文使用的 `isotopo` 命令。npm 全局目录须在 PATH 中；无全局安装权限时，使用[无需全局安装的 npx 路径](/zh/agent/MCP)。
-
-{/* distribution:start */}
-<Tabs>
-  <Tab title="Node / npm">
-```bash
-npm install -g @nexusfox88/iso-topology@latest
-isotopo doctor
-```
-  </Tab>
-  <Tab title="macOS / Linux">
-```bash
-curl -fsSL https://github.com/NexusFox88/iso-topology/releases/latest/download/install.sh -o install-isotopo.sh
-sh install-isotopo.sh
-export PATH="$HOME/.local/bin:$PATH"
-isotopo version
-```
-  </Tab>
-  <Tab title="Windows PowerShell">
-```powershell
-Invoke-WebRequest https://github.com/NexusFox88/iso-topology/releases/latest/download/install.ps1 -OutFile install-isotopo.ps1
-./install-isotopo.ps1
-$env:Path = "$env:LOCALAPPDATA\iso-topology\bin;$env:Path"
-isotopo version
-```
-  </Tab>
-</Tabs>
-{/* distribution:end */}
-
-最后一条命令会检查安装结果。保持这个终端打开，继续接入你的 Agent。[其他安装方式](/zh/getting-started/01-install)。
-
-### 接入你的 Agent
-
-按你正在使用的客户端，执行对应命令：
-
-<Tabs>
-  <Tab title="Codex CLI">
-```bash
-isotopo setup codex
-```
-这条命令用于已经安装 Codex CLI 的用户。如果只安装了桌面应用，请使用“其他 / 通用”，让助手把打印的配置加入本地 MCP 设置。
-  </Tab>
-  <Tab title="Claude Code">
-```bash
-isotopo setup claude-code
-```
-  </Tab>
-  <Tab title="Cursor">
-```bash
-isotopo setup cursor
-```
-  </Tab>
-  <Tab title="Antigravity CLI">
-```bash
-isotopo setup antigravity
-```
-  </Tab>
-  <Tab title="Gemini CLI">
-```bash
-isotopo setup gemini
-```
-  </Tab>
-  <Tab title="其他 / 通用">
-```bash
-isotopo setup --list
-isotopo setup generic
-```
-第一条列出接入方式；第二条输出本机的通用 stdio MCP 配置。在你的客户端添加本地 MCP 服务，使用输出中的 command 与 args。无需更换 Agent。
-  </Tab>
-</Tabs>
-
-自动接入会检查本地服务并登记安装位置；通用方式会打印配置，供你导入客户端的本地 MCP 设置。[全部客户端与不支持 MCP 的接入方式](/zh/guides/agent-clients)。
-
-在同一个放图文件夹中**新开 Agent 对话**，发送：
-
-```text
-用已安装的 isotopo 帮我画一张知识库问答架构图：文档导入、分块、
-向量索引；用户提问后检索相关内容，生成带引用的回答。
-把图片和可编辑项目保存在当前文件夹，给我能直接打开的图片链接。
-```
-
-<span id="3-直接接着说怎么改" style={{ display: "block", scrollMarginTop: "152px" }} />
-
-## 继续对话修改
-
-两条安装路径得到第一张图后，都可以在**同一个对话**里继续说：
-
-```text
-加一个回答缓存，画清楚缓存命中时如何跳过检索。
-保留已有组件，更新刚才保存的图。
-```
-
-Agent 应读取已有项目，返回更新后的图片和项目。改名、补边界、突出关键路径都可以这样做。
-
-<span id="4-想亲手调时再打开-studio" style={{ display: "block", scrollMarginTop: "152px" }} />
-
-## 在 Studio 中微调
-
-```text
-把这张图在本地 Studio 打开，我想自己微调一下。
-```
-
-在同一台电脑上打开 Agent 返回的 `http://127.0.0.1:` 本地链接。拖节点、改名称、调整连线，等待 **Auto-saved to file（已自动保存）**，再回到 Agent：
-
-```text
-重新读取 Studio 刚保存的项目。保留我改的名称和位置，
-再补一个可观测性组件，更新图片。
-```
-
-不再编辑时，可以让 Agent 停止它启动的 Studio 服务；关闭浏览器标签不会停止服务。
-
-## 再试一次修改
-
-- [给服务换上自己的 Logo](/zh/guides/studio#换成自己的-logo)，把项目交给同事，图片也跟着走。
-
-- [让 Agent 接着修改 Studio 保存的图](/zh/guides/agent-clients)。
-- [在 API 与 Worker 之间加入队列](/zh/articles/edit-architecture-diagrams-with-ai)，再[检查提交里的连接变化](/zh/articles/verify-architecture-diagram-changes)。
-- [给小服务增加缓存（英文）](/guides/ai-architecture-diagram-workflow)。
-- [保留手动摆放的位置（英文）](/guides/preserve-diagram-layout)，再交给 Agent 继续改。
-- [从 Mermaid 对比模板开始](/zh/articles/mermaid-to-isometric-architecture-diagrams)，选择服务、RAG 或 DuckDB 场景。
-
-## 遇到问题怎么办
-
-| 你看到的情况 | 下一步 |
-| --- | --- |
-| 找不到 `isotopo` 或客户端命令 | 把完整报错发给 Agent，让它完成安装。手动操作时，继续使用执行过 PATH 那一行的终端。 |
-| 下载失败或脚本被系统阻止 | 把完整报错发给 Agent；[安装说明](/zh/getting-started/01-install)也提供原生压缩包。 |
-| 只有文字或 YAML，没有图 | 让 Agent 实际调用工具，并返回图片文件链接。 |
-| 图有诊断警告 | 让 Agent 检查，并说明仍然存在的限制。 |
-
-[Studio 控件说明](/zh/guides/studio) · [手动编辑图源](/zh/guides/manual-quickstart) · [English](/quickstart)
+[让 Agent 加缓存且保留布局](/zh/guides/add-cache-without-reflow) · [追踪跨区写入](/zh/guides/agent-isometric-cloud-architecture) · [与 Mermaid 对照](/zh/articles/mermaid-to-isometric-architecture-diagrams)
 
 <link rel="alternate" hrefLang="en" href="https://iso-topology.beauty/quickstart" />
 <link rel="alternate" hrefLang="zh" href="https://iso-topology.beauty/zh/quickstart" />
-
-想从云应用开始？可以使用可下载项目，[绘制 AWS 架构图，再加入 SQS](/zh/guides/agent-isometric-cloud-architecture)。

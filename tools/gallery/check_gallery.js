@@ -18,6 +18,7 @@
       'Unexpected count in ' + group);
     assert(shown.every(item => group === 'All' || item.dataset.category === group), 'Filter mismatch');
   }
+  assert(gallery.querySelector('.iso-filters [aria-live]').textContent.includes(String(prints.length)), 'Filter count stale');
   const featured = prints.slice(0,3).map(item => item.querySelector('.iso-case-art'));
   // Exercise lazy rows in page order, allowing the browser to release decoded
   // images on small devices. Keep the native loading attribute intact.
@@ -32,6 +33,10 @@
     await decode(img);
     const project = item.querySelector('a[download]');
     assert(project.href === item.querySelector('.iso-case-art').href.replace(/\.svg$/, '.isotopo.json'), 'Wrong project');
+    const guide = item.querySelector('.iso-print-actions a:not([download])');
+    assert(guide.href === item.querySelector('h3 a').href, 'Title and guide disagree');
+    assert(guide.pathname.startsWith('/zh/') === (gallery.lang === 'zh'), 'Wrong guide locale');
+    assert(item.querySelector('.iso-change')?.textContent.trim() && item.querySelector('button[data-iso-copy]'), 'Missing edit');
     const res = await fetch(project.href);
     assert(res.ok && (await res.json()).source, 'Missing project ' + project.href);
   }

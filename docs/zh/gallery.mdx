@@ -6,114 +6,1273 @@ mode: "custom"
 ---
 
 <div className="iso-gallery" lang="zh" data-home-path="/zh/gallery">
-<div className="iso-collection-intro"><h1>架构图库</h1><div className="iso-gallery-guides"><a href="/zh/guides/animate-a-path">演示请求路径 ↗</a><a href="/zh/solutions">对照两种视图 ↗</a></div></div>
-<div className="iso-gallery-guides" role="group" aria-label="动手修改"><a href="/zh/guides/agent-isometric-cloud-architecture">追踪 AWS 跨区写入 ↗</a><a href="/zh/guides/claude-code-architecture-diagram">跟着 Claude Code 改图 ↗</a><a href="/zh/articles/edit-architecture-diagrams-with-ai">加入队列 ↗</a></div>
-<div className="iso-filters"><label>分类 <select><option value="All">全部</option><option value="AWS">AWS</option><option value="Azure">Azure</option><option value="Google Cloud">Google Cloud</option><option value="Data">数据</option><option value="AI">AI</option><option value="Infrastructure">基础设施</option></select></label><span aria-live="polite">35 个项目</span></div>
-<div className="iso-print-grid"><div className="iso-print" data-category="Data">
+
+<div className="iso-collection-intro">
+
+<h1>架构图库</h1>
+
+</div>
+
+<p className="iso-instruction">复制修改要求和工程链接，交给 Agent。</p>
+
+<div className="iso-filters">
+
+<label>分类 <select><option value="All">全部</option><option value="AWS">AWS</option><option value="Azure">Azure</option><option value="Google Cloud">Google Cloud</option><option value="Data">数据</option><option value="AI">AI</option><option value="Infrastructure">基础设施</option></select></label><span aria-live="polite">35 个项目</span>
+
+</div>
+
+<div className="iso-print-grid">
+
+<div className="iso-print" data-category="Data">
+
 <a className="iso-case-art" href="/assets/plates/clickhouse.svg" style={{ background: "#131313" }}><img src="/assets/plates/clickhouse.png" alt="ClickHouse 架构图" loading="eager" /></a>
-<div className="iso-print-caption"><h3><a href="/assets/plates/clickhouse.svg">ClickHouse ↗</a></h3><a href="/assets/plates/clickhouse.isotopo.json" download="clickhouse.isotopo.json">下载项目 ↓</a></div>
-</div><div className="iso-print" data-category="Azure">
+
+<div className="iso-print-caption">
+
+<h3><a href="/zh/articles/clickhouse-two-views">ClickHouse ↗</a></h3>
+
+</div>
+
+<p className="iso-change">沿着数据接入到 BI 的路径加上高亮。</p>
+
+<div className="iso-print-actions">
+
+<a href="/assets/plates/clickhouse.isotopo.json" download="clickhouse.isotopo.json">下载项目 ↓</a><button type="button" data-iso-copy="" aria-label="复制修改要求 · ClickHouse" aria-live="polite">复制修改要求</button><a href="/zh/articles/clickhouse-two-views">相关案例 →</a>
+
+</div>
+
+</div>
+
+<div className="iso-print" data-category="Azure">
+
 <a className="iso-case-art" href="/assets/plates/azure-jobs.svg" style={{ background: "#081528" }}><img src="/assets/plates/azure-jobs.png" alt="Azure · Functions 架构图" loading="eager" /></a>
-<div className="iso-print-caption"><h3><a href="/assets/plates/azure-jobs.svg">Azure · Functions ↗</a></h3><a href="/assets/plates/azure-jobs.isotopo.json" download="azure-jobs.isotopo.json">下载项目 ↓</a></div>
-</div><div className="iso-print" data-category="Data">
+
+<div className="iso-print-caption">
+
+<h3><a href="/zh/examples/azure-jobs">Azure · Functions ↗</a></h3>
+
+</div>
+
+<p className="iso-change">标明队列把任务交给函数的位置。</p>
+
+<div className="iso-print-actions">
+
+<a href="/assets/plates/azure-jobs.isotopo.json" download="azure-jobs.isotopo.json">下载项目 ↓</a><button type="button" data-iso-copy="" aria-label="复制修改要求 · Azure · Functions" aria-live="polite">复制修改要求</button><a href="/zh/examples/azure-jobs">相关案例 →</a>
+
+</div>
+
+</div>
+
+<div className="iso-print" data-category="Data">
+
 <a className="iso-case-art" href="/assets/plates/duckdb.svg" style={{ background: "#fafafa" }}><img src="/assets/plates/duckdb.png" alt="DuckDB 架构图" loading="eager" /></a>
-<div className="iso-print-caption"><h3><a href="/assets/plates/duckdb.svg">DuckDB ↗</a></h3><a href="/assets/plates/duckdb.isotopo.json" download="duckdb.isotopo.json">下载项目 ↓</a></div>
-</div><div className="iso-print" data-category="AWS">
+
+<div className="iso-print-caption">
+
+<h3><a href="/zh/examples/duckdb-workbench">DuckDB ↗</a></h3>
+
+</div>
+
+<p className="iso-change">突出本次分析使用的 S3 数据源。</p>
+
+<div className="iso-print-actions">
+
+<a href="/assets/plates/duckdb.isotopo.json" download="duckdb.isotopo.json">下载项目 ↓</a><button type="button" data-iso-copy="" aria-label="复制修改要求 · DuckDB" aria-live="polite">复制修改要求</button><a href="/zh/examples/duckdb-workbench">相关案例 →</a>
+
+</div>
+
+</div>
+
+<div className="iso-print" data-category="AWS">
+
 <a className="iso-case-art" href="/assets/plates/aws-dual-az.svg" style={{ background: "#f8f8f7" }}><img src="/assets/plates/aws-dual-az.png" alt="AWS · 双可用区 架构图" loading="lazy" /></a>
-<div className="iso-print-caption"><h3><a href="/assets/plates/aws-dual-az.svg">AWS · 双可用区 ↗</a></h3><a href="/assets/plates/aws-dual-az.isotopo.json" download="aws-dual-az.isotopo.json">下载项目 ↓</a></div>
-</div><div className="iso-print" data-category="Data">
+
+<div className="iso-print-caption">
+
+<h3><a href="/zh/guides/agent-isometric-cloud-architecture">AWS · 双可用区 ↗</a></h3>
+
+</div>
+
+<p className="iso-change">标出从 B 区到主库的订单写入。</p>
+
+<div className="iso-print-actions">
+
+<a href="/assets/plates/aws-dual-az.isotopo.json" download="aws-dual-az.isotopo.json">下载项目 ↓</a><button type="button" data-iso-copy="" aria-label="复制修改要求 · AWS · 双可用区" aria-live="polite">复制修改要求</button><a href="/zh/guides/agent-isometric-cloud-architecture">相关案例 →</a>
+
+</div>
+
+</div>
+
+<div className="iso-print" data-category="Data">
+
 <a className="iso-case-art" href="/assets/plates/databricks.svg" style={{ background: "#0b2026" }}><img src="/assets/plates/databricks.png" alt="Databricks 架构图" loading="lazy" /></a>
-<div className="iso-print-caption"><h3><a href="/assets/plates/databricks.svg">Databricks ↗</a></h3><a href="/assets/plates/databricks.isotopo.json" download="databricks.isotopo.json">下载项目 ↓</a></div>
-</div><div className="iso-print" data-category="Data">
+
+<div className="iso-print-caption">
+
+<h3><a href="/zh/guides/styling">Databricks ↗</a></h3>
+
+</div>
+
+<p className="iso-change">加粗 Unity Catalog 的轮廓，区别于计算节点。</p>
+
+<div className="iso-print-actions">
+
+<a href="/assets/plates/databricks.isotopo.json" download="databricks.isotopo.json">下载项目 ↓</a><button type="button" data-iso-copy="" aria-label="复制修改要求 · Databricks" aria-live="polite">复制修改要求</button><a href="/zh/guides/styling">相关案例 →</a>
+
+</div>
+
+</div>
+
+<div className="iso-print" data-category="Data">
+
 <a className="iso-case-art" href="/assets/plates/snowflake.svg" style={{ background: "#f2faff" }}><img src="/assets/plates/snowflake.png" alt="Snowflake 架构图" loading="lazy" /></a>
-<div className="iso-print-caption"><h3><a href="/assets/plates/snowflake.svg">Snowflake ↗</a></h3><a href="/assets/plates/snowflake.isotopo.json" download="snowflake.isotopo.json">下载项目 ↓</a></div>
-</div><div className="iso-print" data-category="AI">
+
+<div className="iso-print-caption">
+
+<h3><a href="/zh/guides/styling">Snowflake ↗</a></h3>
+
+</div>
+
+<p className="iso-change">突出报表客户端依赖的授权视图。</p>
+
+<div className="iso-print-actions">
+
+<a href="/assets/plates/snowflake.isotopo.json" download="snowflake.isotopo.json">下载项目 ↓</a><button type="button" data-iso-copy="" aria-label="复制修改要求 · Snowflake" aria-live="polite">复制修改要求</button><a href="/zh/guides/styling">相关案例 →</a>
+
+</div>
+
+</div>
+
+<div className="iso-print" data-category="AI">
+
 <a className="iso-case-art" href="/assets/plates/langchain.svg" style={{ background: "#040a14" }}><img src="/assets/plates/langchain.png" alt="LangChain · Agent 应用 架构图" loading="lazy" /></a>
-<div className="iso-print-caption"><h3><a href="/assets/plates/langchain.svg">LangChain · Agent 应用 ↗</a></h3><a href="/assets/plates/langchain.isotopo.json" download="langchain.isotopo.json">下载项目 ↓</a></div>
-</div><div className="iso-print" data-category="Google Cloud">
+
+<div className="iso-print-caption">
+
+<h3><a href="/zh/examples/langchain-agent-loop">LangChain · Agent 应用 ↗</a></h3>
+
+</div>
+
+<p className="iso-change">突出工具结果返回模型的路径。</p>
+
+<div className="iso-print-actions">
+
+<a href="/assets/plates/langchain.isotopo.json" download="langchain.isotopo.json">下载项目 ↓</a><button type="button" data-iso-copy="" aria-label="复制修改要求 · LangChain · Agent 应用" aria-live="polite">复制修改要求</button><a href="/zh/examples/langchain-agent-loop">相关案例 →</a>
+
+</div>
+
+</div>
+
+<div className="iso-print" data-category="Google Cloud">
+
 <a className="iso-case-art" href="/assets/plates/gcp-sensors.svg" style={{ background: "#ffffff" }}><img src="/assets/plates/gcp-sensors.png" alt="Google Cloud · 遥测 架构图" loading="lazy" /></a>
-<div className="iso-print-caption"><h3><a href="/assets/plates/gcp-sensors.svg">Google Cloud · 遥测 ↗</a></h3><a href="/assets/plates/gcp-sensors.isotopo.json" download="gcp-sensors.isotopo.json">下载项目 ↓</a></div>
-</div><div className="iso-print" data-category="Infrastructure">
+
+<div className="iso-print-caption">
+
+<h3><a href="/zh/examples/gcp-sensors">Google Cloud · 遥测 ↗</a></h3>
+
+</div>
+
+<p className="iso-change">用两种线型区分原始事件归档和分析路径。</p>
+
+<div className="iso-print-actions">
+
+<a href="/assets/plates/gcp-sensors.isotopo.json" download="gcp-sensors.isotopo.json">下载项目 ↓</a><button type="button" data-iso-copy="" aria-label="复制修改要求 · Google Cloud · 遥测" aria-live="polite">复制修改要求</button><a href="/zh/examples/gcp-sensors">相关案例 →</a>
+
+</div>
+
+</div>
+
+<div className="iso-print" data-category="Infrastructure">
+
 <a className="iso-case-art" href="/assets/plates/kubernetes-request.svg" style={{ background: "#f7fbff" }}><img src="/assets/plates/kubernetes-request.png" alt="Kubernetes · Service 架构图" loading="lazy" /></a>
-<div className="iso-print-caption"><h3><a href="/assets/plates/kubernetes-request.svg">Kubernetes · Service ↗</a></h3><a href="/assets/plates/kubernetes-request.isotopo.json" download="kubernetes-request.isotopo.json">下载项目 ↓</a></div>
-</div><div className="iso-print" data-category="AI">
+
+<div className="iso-print-caption">
+
+<h3><a href="/zh/examples/kubernetes-architecture">Kubernetes · Service ↗</a></h3>
+
+</div>
+
+<p className="iso-change">将 Pod B 标为不可用，突出剩余请求路径。</p>
+
+<div className="iso-print-actions">
+
+<a href="/assets/plates/kubernetes-request.isotopo.json" download="kubernetes-request.isotopo.json">下载项目 ↓</a><button type="button" data-iso-copy="" aria-label="复制修改要求 · Kubernetes · Service" aria-live="polite">复制修改要求</button><a href="/zh/examples/kubernetes-architecture">相关案例 →</a>
+
+</div>
+
+</div>
+
+<div className="iso-print" data-category="AI">
+
 <a className="iso-case-art" href="/assets/plates/lakehouse.svg" style={{ background: "#f6f5ef" }}><img src="/assets/plates/lakehouse.png" alt="湖仓 Agent 架构图" loading="lazy" /></a>
-<div className="iso-print-caption"><h3><a href="/assets/plates/lakehouse.svg">湖仓 Agent ↗</a></h3><a href="/assets/plates/lakehouse.isotopo.json" download="lakehouse.isotopo.json">下载项目 ↓</a></div>
-</div><div className="iso-print" data-category="Data">
+
+<div className="iso-print-caption">
+
+<h3><a href="/zh/guides/choose-architecture-view">湖仓 Agent ↗</a></h3>
+
+</div>
+
+<p className="iso-change">区分批量输入和 Kafka 数据流。</p>
+
+<div className="iso-print-actions">
+
+<a href="/assets/plates/lakehouse.isotopo.json" download="lakehouse.isotopo.json">下载项目 ↓</a><button type="button" data-iso-copy="" aria-label="复制修改要求 · 湖仓 Agent" aria-live="polite">复制修改要求</button><a href="/zh/guides/choose-architecture-view">相关案例 →</a>
+
+</div>
+
+</div>
+
+<div className="iso-print" data-category="Data">
+
 <a className="iso-case-art" href="/assets/plates/duckdb-local.svg" style={{ background: "#f8f8f8" }}><img src="/assets/plates/duckdb-local.png" alt="DuckDB · 本地文件 架构图" loading="lazy" /></a>
-<div className="iso-print-caption"><h3><a href="/assets/plates/duckdb-local.svg">DuckDB · 本地文件 ↗</a></h3><a href="/assets/plates/duckdb-local.isotopo.json" download="duckdb-local.isotopo.json">下载项目 ↓</a></div>
-</div><div className="iso-print" data-category="AWS">
+
+<div className="iso-print-caption">
+
+<h3><a href="/zh/examples/duckdb-workbench">DuckDB · 本地文件 ↗</a></h3>
+
+</div>
+
+<p className="iso-change">突出从 Parquet 文件到 DuckDB 的进程内路径。</p>
+
+<div className="iso-print-actions">
+
+<a href="/assets/plates/duckdb-local.isotopo.json" download="duckdb-local.isotopo.json">下载项目 ↓</a><button type="button" data-iso-copy="" aria-label="复制修改要求 · DuckDB · 本地文件" aria-live="polite">复制修改要求</button><a href="/zh/examples/duckdb-workbench">相关案例 →</a>
+
+</div>
+
+</div>
+
+<div className="iso-print" data-category="AWS">
+
 <a className="iso-case-art" href="/assets/plates/aws-events.svg" style={{ background: "#f8f8f7" }}><img src="/assets/plates/aws-events.png" alt="AWS · 死信队列 架构图" loading="lazy" /></a>
-<div className="iso-print-caption"><h3><a href="/assets/plates/aws-events.svg">AWS · 死信队列 ↗</a></h3><a href="/assets/plates/aws-events.isotopo.json" download="aws-events.isotopo.json">下载项目 ↓</a></div>
-</div><div className="iso-print" data-category="AWS">
+
+<div className="iso-print-caption">
+
+<h3><a href="/zh/guides/cloud-services">AWS · 死信队列 ↗</a></h3>
+
+</div>
+
+<p className="iso-change">突出订单处理失败后的死信路径。</p>
+
+<div className="iso-print-actions">
+
+<a href="/assets/plates/aws-events.isotopo.json" download="aws-events.isotopo.json">下载项目 ↓</a><button type="button" data-iso-copy="" aria-label="复制修改要求 · AWS · 死信队列" aria-live="polite">复制修改要求</button><a href="/zh/guides/cloud-services">相关案例 →</a>
+
+</div>
+
+</div>
+
+<div className="iso-print" data-category="AWS">
+
 <a className="iso-case-art" href="/assets/plates/aws-ingress.svg" style={{ background: "#f8f8f7" }}><img src="/assets/plates/aws-ingress.png" alt="AWS · 流量入口 架构图" loading="lazy" /></a>
-<div className="iso-print-caption"><h3><a href="/assets/plates/aws-ingress.svg">AWS · 流量入口 ↗</a></h3><a href="/assets/plates/aws-ingress.isotopo.json" download="aws-ingress.isotopo.json">下载项目 ↓</a></div>
-</div><div className="iso-print" data-category="AWS">
+
+<div className="iso-print-caption">
+
+<h3><a href="/zh/guides/cloud-services">AWS · 流量入口 ↗</a></h3>
+
+</div>
+
+<p className="iso-change">突出经由 Proxy A 到内部负载均衡器的路径。</p>
+
+<div className="iso-print-actions">
+
+<a href="/assets/plates/aws-ingress.isotopo.json" download="aws-ingress.isotopo.json">下载项目 ↓</a><button type="button" data-iso-copy="" aria-label="复制修改要求 · AWS · 流量入口" aria-live="polite">复制修改要求</button><a href="/zh/guides/cloud-services">相关案例 →</a>
+
+</div>
+
+</div>
+
+<div className="iso-print" data-category="AWS">
+
 <a className="iso-case-art" href="/assets/plates/aws-confluence.svg" style={{ background: "#f8f8f7" }}><img src="/assets/plates/aws-confluence.png" alt="AWS · Confluence 架构图" loading="lazy" /></a>
-<div className="iso-print-caption"><h3><a href="/assets/plates/aws-confluence.svg">AWS · Confluence ↗</a></h3><a href="/assets/plates/aws-confluence.isotopo.json" download="aws-confluence.isotopo.json">下载项目 ↓</a></div>
-</div><div className="iso-print" data-category="AWS">
+
+<div className="iso-print-caption">
+
+<h3><a href="/zh/examples/aws-confluence">AWS · Confluence ↗</a></h3>
+
+</div>
+
+<p className="iso-change">标出接收两个可用区写入的数据库。</p>
+
+<div className="iso-print-actions">
+
+<a href="/assets/plates/aws-confluence.isotopo.json" download="aws-confluence.isotopo.json">下载项目 ↓</a><button type="button" data-iso-copy="" aria-label="复制修改要求 · AWS · Confluence" aria-live="polite">复制修改要求</button><a href="/zh/examples/aws-confluence">相关案例 →</a>
+
+</div>
+
+</div>
+
+<div className="iso-print" data-category="AWS">
+
 <a className="iso-case-art" href="/assets/plates/aws-accounts.svg" style={{ background: "#f8f8f7" }}><img src="/assets/plates/aws-accounts.png" alt="AWS · 集中日志 架构图" loading="lazy" /></a>
-<div className="iso-print-caption"><h3><a href="/assets/plates/aws-accounts.svg">AWS · 集中日志 ↗</a></h3><a href="/assets/plates/aws-accounts.isotopo.json" download="aws-accounts.isotopo.json">下载项目 ↓</a></div>
-</div><div className="iso-print" data-category="AWS">
+
+<div className="iso-print-caption">
+
+<h3><a href="/zh/guides/cloud-services">AWS · 集中日志 ↗</a></h3>
+
+</div>
+
+<p className="iso-change">区分日志投递和业务流量。</p>
+
+<div className="iso-print-actions">
+
+<a href="/assets/plates/aws-accounts.isotopo.json" download="aws-accounts.isotopo.json">下载项目 ↓</a><button type="button" data-iso-copy="" aria-label="复制修改要求 · AWS · 集中日志" aria-live="polite">复制修改要求</button><a href="/zh/guides/cloud-services">相关案例 →</a>
+
+</div>
+
+</div>
+
+<div className="iso-print" data-category="AWS">
+
 <a className="iso-case-art" href="/assets/plates/aws-failure-domains.svg" style={{ background: "#f8f8f7" }}><img src="/assets/plates/aws-failure-domains.png" alt="AWS · 结账流程 架构图" loading="lazy" /></a>
-<div className="iso-print-caption"><h3><a href="/assets/plates/aws-failure-domains.svg">AWS · 结账流程 ↗</a></h3><a href="/assets/plates/aws-failure-domains.isotopo.json" download="aws-failure-domains.isotopo.json">下载项目 ↓</a></div>
-</div><div className="iso-print" data-category="Azure">
+
+<div className="iso-print-caption">
+
+<h3><a href="/zh/examples/eks-failure-domains">AWS · 结账流程 ↗</a></h3>
+
+</div>
+
+<p className="iso-change">突出 A 区中断时受影响的服务。</p>
+
+<div className="iso-print-actions">
+
+<a href="/assets/plates/aws-failure-domains.isotopo.json" download="aws-failure-domains.isotopo.json">下载项目 ↓</a><button type="button" data-iso-copy="" aria-label="复制修改要求 · AWS · 结账流程" aria-live="polite">复制修改要求</button><a href="/zh/examples/eks-failure-domains">相关案例 →</a>
+
+</div>
+
+</div>
+
+<div className="iso-print" data-category="Azure">
+
 <a className="iso-case-art" href="/assets/plates/azure-web.svg" style={{ background: "#081528" }}><img src="/assets/plates/azure-web.png" alt="Azure · App Service 架构图" loading="lazy" /></a>
-<div className="iso-print-caption"><h3><a href="/assets/plates/azure-web.svg">Azure · App Service ↗</a></h3><a href="/assets/plates/azure-web.isotopo.json" download="azure-web.isotopo.json">下载项目 ↓</a></div>
-</div><div className="iso-print" data-category="Azure">
+
+<div className="iso-print-caption">
+
+<h3><a href="/zh/examples/azure-jobs">Azure · App Service ↗</a></h3>
+
+</div>
+
+<p className="iso-change">标出网页返回响应后异步执行的路径。</p>
+
+<div className="iso-print-actions">
+
+<a href="/assets/plates/azure-web.isotopo.json" download="azure-web.isotopo.json">下载项目 ↓</a><button type="button" data-iso-copy="" aria-label="复制修改要求 · Azure · App Service" aria-live="polite">复制修改要求</button><a href="/zh/examples/azure-jobs">相关案例 →</a>
+
+</div>
+
+</div>
+
+<div className="iso-print" data-category="Azure">
+
 <a className="iso-case-art" href="/assets/plates/azure-recovery.svg" style={{ background: "#081528" }}><img src="/assets/plates/azure-recovery.png" alt="Azure · 温备恢复 架构图" loading="lazy" /></a>
-<div className="iso-print-caption"><h3><a href="/assets/plates/azure-recovery.svg">Azure · 温备恢复 ↗</a></h3><a href="/assets/plates/azure-recovery.isotopo.json" download="azure-recovery.isotopo.json">下载项目 ↓</a></div>
-</div><div className="iso-print" data-category="Azure">
+
+<div className="iso-print-caption">
+
+<h3><a href="/zh/guides/cloud-services">Azure · 温备恢复 ↗</a></h3>
+
+</div>
+
+<p className="iso-change">用虚线标出备用区域的路径。</p>
+
+<div className="iso-print-actions">
+
+<a href="/assets/plates/azure-recovery.isotopo.json" download="azure-recovery.isotopo.json">下载项目 ↓</a><button type="button" data-iso-copy="" aria-label="复制修改要求 · Azure · 温备恢复" aria-live="polite">复制修改要求</button><a href="/zh/guides/cloud-services">相关案例 →</a>
+
+</div>
+
+</div>
+
+<div className="iso-print" data-category="Azure">
+
 <a className="iso-case-art" href="/assets/plates/azure-private-deployment.svg" style={{ background: "#081528" }}><img src="/assets/plates/azure-private-deployment.png" alt="Azure · 部署 架构图" loading="lazy" /></a>
-<div className="iso-print-caption"><h3><a href="/assets/plates/azure-private-deployment.svg">Azure · 部署 ↗</a></h3><a href="/assets/plates/azure-private-deployment.isotopo.json" download="azure-private-deployment.isotopo.json">下载项目 ↓</a></div>
-</div><div className="iso-print" data-category="Azure">
+
+<div className="iso-print-caption">
+
+<h3><a href="/zh/guides/design-architecture-before-terraform">Azure · 部署 ↗</a></h3>
+
+</div>
+
+<p className="iso-change">追踪构建机到私有部署端点的路径。</p>
+
+<div className="iso-print-actions">
+
+<a href="/assets/plates/azure-private-deployment.isotopo.json" download="azure-private-deployment.isotopo.json">下载项目 ↓</a><button type="button" data-iso-copy="" aria-label="复制修改要求 · Azure · 部署" aria-live="polite">复制修改要求</button><a href="/zh/guides/design-architecture-before-terraform">相关案例 →</a>
+
+</div>
+
+</div>
+
+<div className="iso-print" data-category="Azure">
+
 <a className="iso-case-art" href="/assets/plates/azure-private-runtime.svg" style={{ background: "#081528" }}><img src="/assets/plates/azure-private-runtime.png" alt="Azure · 私有访问 架构图" loading="lazy" /></a>
-<div className="iso-print-caption"><h3><a href="/assets/plates/azure-private-runtime.svg">Azure · 私有访问 ↗</a></h3><a href="/assets/plates/azure-private-runtime.isotopo.json" download="azure-private-runtime.isotopo.json">下载项目 ↓</a></div>
-</div><div className="iso-print" data-category="Azure">
+
+<div className="iso-print-caption">
+
+<h3><a href="/zh/guides/design-architecture-before-terraform">Azure · 私有访问 ↗</a></h3>
+
+</div>
+
+<p className="iso-change">用颜色区分入站请求和出站集成。</p>
+
+<div className="iso-print-actions">
+
+<a href="/assets/plates/azure-private-runtime.isotopo.json" download="azure-private-runtime.isotopo.json">下载项目 ↓</a><button type="button" data-iso-copy="" aria-label="复制修改要求 · Azure · 私有访问" aria-live="polite">复制修改要求</button><a href="/zh/guides/design-architecture-before-terraform">相关案例 →</a>
+
+</div>
+
+</div>
+
+<div className="iso-print" data-category="Azure">
+
 <a className="iso-case-art" href="/assets/plates/azure-reads.svg" style={{ background: "#081528" }}><img src="/assets/plates/azure-reads.png" alt="Azure · 读取路径 架构图" loading="lazy" /></a>
-<div className="iso-print-caption"><h3><a href="/assets/plates/azure-reads.svg">Azure · 读取路径 ↗</a></h3><a href="/assets/plates/azure-reads.isotopo.json" download="azure-reads.isotopo.json">下载项目 ↓</a></div>
-</div><div className="iso-print" data-category="Azure">
+
+<div className="iso-print-caption">
+
+<h3><a href="/zh/examples/azure-jobs">Azure · 读取路径 ↗</a></h3>
+
+</div>
+
+<p className="iso-change">区分 Redis 命中与搜索索引查询。</p>
+
+<div className="iso-print-actions">
+
+<a href="/assets/plates/azure-reads.isotopo.json" download="azure-reads.isotopo.json">下载项目 ↓</a><button type="button" data-iso-copy="" aria-label="复制修改要求 · Azure · 读取路径" aria-live="polite">复制修改要求</button><a href="/zh/examples/azure-jobs">相关案例 →</a>
+
+</div>
+
+</div>
+
+<div className="iso-print" data-category="Azure">
+
 <a className="iso-case-art" href="/assets/plates/azure-front-door.svg" style={{ background: "#081528" }}><img src="/assets/plates/azure-front-door.png" alt="Azure · Front Door 架构图" loading="lazy" /></a>
-<div className="iso-print-caption"><h3><a href="/assets/plates/azure-front-door.svg">Azure · Front Door ↗</a></h3><a href="/assets/plates/azure-front-door.isotopo.json" download="azure-front-door.isotopo.json">下载项目 ↓</a></div>
-</div><div className="iso-print" data-category="Azure">
+
+<div className="iso-print-caption">
+
+<h3><a href="/zh/examples/azure-jobs">Azure · Front Door ↗</a></h3>
+
+</div>
+
+<p className="iso-change">分别标出 DNS 查询和身份验证。</p>
+
+<div className="iso-print-actions">
+
+<a href="/assets/plates/azure-front-door.isotopo.json" download="azure-front-door.isotopo.json">下载项目 ↓</a><button type="button" data-iso-copy="" aria-label="复制修改要求 · Azure · Front Door" aria-live="polite">复制修改要求</button><a href="/zh/examples/azure-jobs">相关案例 →</a>
+
+</div>
+
+</div>
+
+<div className="iso-print" data-category="Azure">
+
 <a className="iso-case-art" href="/assets/plates/azure-hub.svg" style={{ background: "#081528" }}><img src="/assets/plates/azure-hub.png" alt="Azure · 中心辐射型网络 架构图" loading="lazy" /></a>
-<div className="iso-print-caption"><h3><a href="/assets/plates/azure-hub.svg">Azure · 中心辐射型网络 ↗</a></h3><a href="/assets/plates/azure-hub.isotopo.json" download="azure-hub.isotopo.json">下载项目 ↓</a></div>
-</div><div className="iso-print" data-category="Azure">
+
+<div className="iso-print-caption">
+
+<h3><a href="/zh/solutions/azure-hub-spoke">Azure · 中心辐射型网络 ↗</a></h3>
+
+</div>
+
+<p className="iso-change">突出两个分支网络之间的防火墙。</p>
+
+<div className="iso-print-actions">
+
+<a href="/assets/plates/azure-hub.isotopo.json" download="azure-hub.isotopo.json">下载项目 ↓</a><button type="button" data-iso-copy="" aria-label="复制修改要求 · Azure · 中心辐射型网络" aria-live="polite">复制修改要求</button><a href="/zh/solutions/azure-hub-spoke">相关案例 →</a>
+
+</div>
+
+</div>
+
+<div className="iso-print" data-category="Azure">
+
 <a className="iso-case-art" href="/assets/plates/hybrid-tunnel.svg" style={{ background: "#081528" }}><img src="/assets/plates/hybrid-tunnel.png" alt="Azure · 混合 DNS 架构图" loading="lazy" /></a>
-<div className="iso-print-caption"><h3><a href="/assets/plates/hybrid-tunnel.svg">Azure · 混合 DNS ↗</a></h3><a href="/assets/plates/hybrid-tunnel.isotopo.json" download="hybrid-tunnel.isotopo.json">下载项目 ↓</a></div>
-</div><div className="iso-print" data-category="Google Cloud">
+
+<div className="iso-print-caption">
+
+<h3><a href="/zh/examples/hybrid-tunnel">Azure · 混合 DNS ↗</a></h3>
+
+</div>
+
+<p className="iso-change">分开标记 DNS 解析和 VPN 请求。</p>
+
+<div className="iso-print-actions">
+
+<a href="/assets/plates/hybrid-tunnel.isotopo.json" download="hybrid-tunnel.isotopo.json">下载项目 ↓</a><button type="button" data-iso-copy="" aria-label="复制修改要求 · Azure · 混合 DNS" aria-live="polite">复制修改要求</button><a href="/zh/examples/hybrid-tunnel">相关案例 →</a>
+
+</div>
+
+</div>
+
+<div className="iso-print" data-category="Google Cloud">
+
 <a className="iso-case-art" href="/assets/plates/gcp-pipeline.svg" style={{ background: "#ffffff" }}><img src="/assets/plates/gcp-pipeline.png" alt="Google Cloud · 流处理 架构图" loading="lazy" /></a>
-<div className="iso-print-caption"><h3><a href="/assets/plates/gcp-pipeline.svg">Google Cloud · 流处理 ↗</a></h3><a href="/assets/plates/gcp-pipeline.isotopo.json" download="gcp-pipeline.isotopo.json">下载项目 ↓</a></div>
-</div><div className="iso-print" data-category="Google Cloud">
+
+<div className="iso-print-caption">
+
+<h3><a href="/zh/examples/gcp-sensors">Google Cloud · 流处理 ↗</a></h3>
+
+</div>
+
+<p className="iso-change">突出写入 BigQuery 的路径，弱化归档线。</p>
+
+<div className="iso-print-actions">
+
+<a href="/assets/plates/gcp-pipeline.isotopo.json" download="gcp-pipeline.isotopo.json">下载项目 ↓</a><button type="button" data-iso-copy="" aria-label="复制修改要求 · Google Cloud · 流处理" aria-live="polite">复制修改要求</button><a href="/zh/examples/gcp-sensors">相关案例 →</a>
+
+</div>
+
+</div>
+
+<div className="iso-print" data-category="Google Cloud">
+
 <a className="iso-case-art" href="/assets/plates/gcp-container.svg" style={{ background: "#ffffff" }}><img src="/assets/plates/gcp-container.png" alt="Google Cloud · GKE 架构图" loading="lazy" /></a>
-<div className="iso-print-caption"><h3><a href="/assets/plates/gcp-container.svg">Google Cloud · GKE ↗</a></h3><a href="/assets/plates/gcp-container.isotopo.json" download="gcp-container.isotopo.json">下载项目 ↓</a></div>
-</div><div className="iso-print" data-category="Google Cloud">
+
+<div className="iso-print-caption">
+
+<h3><a href="/zh/guides/cloud-services">Google Cloud · GKE ↗</a></h3>
+
+</div>
+
+<p className="iso-change">分别标注 GKE 读取数据库和对象存储的连接。</p>
+
+<div className="iso-print-actions">
+
+<a href="/assets/plates/gcp-container.isotopo.json" download="gcp-container.isotopo.json">下载项目 ↓</a><button type="button" data-iso-copy="" aria-label="复制修改要求 · Google Cloud · GKE" aria-live="polite">复制修改要求</button><a href="/zh/guides/cloud-services">相关案例 →</a>
+
+</div>
+
+</div>
+
+<div className="iso-print" data-category="Google Cloud">
+
 <a className="iso-case-art" href="/assets/plates/gcp-regions.svg" style={{ background: "#ffffff" }}><img src="/assets/plates/gcp-regions.png" alt="Google Cloud · 区域 API 架构图" loading="lazy" /></a>
-<div className="iso-print-caption"><h3><a href="/assets/plates/gcp-regions.svg">Google Cloud · 区域 API ↗</a></h3><a href="/assets/plates/gcp-regions.isotopo.json" download="gcp-regions.isotopo.json">下载项目 ↓</a></div>
-</div><div className="iso-print" data-category="Data">
+
+<div className="iso-print-caption">
+
+<h3><a href="/zh/guides/cloud-services">Google Cloud · 区域 API ↗</a></h3>
+
+</div>
+
+<p className="iso-change">突出西部区域及其本地存储桶。</p>
+
+<div className="iso-print-actions">
+
+<a href="/assets/plates/gcp-regions.isotopo.json" download="gcp-regions.isotopo.json">下载项目 ↓</a><button type="button" data-iso-copy="" aria-label="复制修改要求 · Google Cloud · 区域 API" aria-live="polite">复制修改要求</button><a href="/zh/guides/cloud-services">相关案例 →</a>
+
+</div>
+
+</div>
+
+<div className="iso-print" data-category="Data">
+
 <a className="iso-case-art" href="/assets/plates/data-pipeline.svg" style={{ background: "#192420" }}><img src="/assets/plates/data-pipeline.png" alt="数据管道 架构图" loading="lazy" /></a>
-<div className="iso-print-caption"><h3><a href="/assets/plates/data-pipeline.svg">数据管道 ↗</a></h3><a href="/assets/plates/data-pipeline.isotopo.json" download="data-pipeline.isotopo.json">下载项目 ↓</a></div>
-</div><div className="iso-print" data-category="Data">
+
+<div className="iso-print-caption">
+
+<h3><a href="/zh/integrations/cursor">数据管道 ↗</a></h3>
+
+</div>
+
+<p className="iso-change">从 Risk features 接出 Alerts，不改收入报表。</p>
+
+<div className="iso-print-actions">
+
+<a href="/assets/plates/data-pipeline.isotopo.json" download="data-pipeline.isotopo.json">下载项目 ↓</a><button type="button" data-iso-copy="" aria-label="复制修改要求 · 数据管道" aria-live="polite">复制修改要求</button><a href="/zh/integrations/cursor">相关案例 →</a>
+
+</div>
+
+</div>
+
+<div className="iso-print" data-category="Data">
+
 <a className="iso-case-art" href="/assets/plates/star-schema.svg" style={{ background: "#fff9ea" }}><img src="/assets/plates/star-schema.png" alt="星型模型 架构图" loading="lazy" /></a>
-<div className="iso-print-caption"><h3><a href="/assets/plates/star-schema.svg">星型模型 ↗</a></h3><a href="/assets/plates/star-schema.isotopo.json" download="star-schema.isotopo.json">下载项目 ↓</a></div>
-</div><div className="iso-print" data-category="Data">
+
+<div className="iso-print-caption">
+
+<h3><a href="/zh/examples/star-schema">星型模型 ↗</a></h3>
+
+</div>
+
+<p className="iso-change">突出销售事实与商品维度的关联键。</p>
+
+<div className="iso-print-actions">
+
+<a href="/assets/plates/star-schema.isotopo.json" download="star-schema.isotopo.json">下载项目 ↓</a><button type="button" data-iso-copy="" aria-label="复制修改要求 · 星型模型" aria-live="polite">复制修改要求</button><a href="/zh/examples/star-schema">相关案例 →</a>
+
+</div>
+
+</div>
+
+<div className="iso-print" data-category="Data">
+
 <a className="iso-case-art" href="/assets/plates/snowflake-schema.svg" style={{ background: "#fff9ea" }}><img src="/assets/plates/snowflake-schema.png" alt="雪花模型 架构图" loading="lazy" /></a>
-<div className="iso-print-caption"><h3><a href="/assets/plates/snowflake-schema.svg">雪花模型 ↗</a></h3><a href="/assets/plates/snowflake-schema.isotopo.json" download="snowflake-schema.isotopo.json">下载项目 ↓</a></div>
-</div><div className="iso-print" data-category="Infrastructure">
+
+<div className="iso-print-caption">
+
+<h3><a href="/zh/examples/snowflake-schema">雪花模型 ↗</a></h3>
+
+</div>
+
+<p className="iso-change">标出从销售到商品再到品类的两跳关系。</p>
+
+<div className="iso-print-actions">
+
+<a href="/assets/plates/snowflake-schema.isotopo.json" download="snowflake-schema.isotopo.json">下载项目 ↓</a><button type="button" data-iso-copy="" aria-label="复制修改要求 · 雪花模型" aria-live="polite">复制修改要求</button><a href="/zh/examples/snowflake-schema">相关案例 →</a>
+
+</div>
+
+</div>
+
+<div className="iso-print" data-category="Infrastructure">
+
 <a className="iso-case-art" href="/assets/plates/kubernetes-ownership.svg" style={{ background: "#f7fbff" }}><img src="/assets/plates/kubernetes-ownership.png" alt="Kubernetes · 资源归属 架构图" loading="lazy" /></a>
-<div className="iso-print-caption"><h3><a href="/assets/plates/kubernetes-ownership.svg">Kubernetes · 资源归属 ↗</a></h3><a href="/assets/plates/kubernetes-ownership.isotopo.json" download="kubernetes-ownership.isotopo.json">下载项目 ↓</a></div>
-</div><div className="iso-print" data-category="AI">
+
+<div className="iso-print-caption">
+
+<h3><a href="/zh/examples/kubernetes-architecture">Kubernetes · 资源归属 ↗</a></h3>
+
+</div>
+
+<p className="iso-change">突出管理两个 Pod 的 ReplicaSet。</p>
+
+<div className="iso-print-actions">
+
+<a href="/assets/plates/kubernetes-ownership.isotopo.json" download="kubernetes-ownership.isotopo.json">下载项目 ↓</a><button type="button" data-iso-copy="" aria-label="复制修改要求 · Kubernetes · 资源归属" aria-live="polite">复制修改要求</button><a href="/zh/examples/kubernetes-architecture">相关案例 →</a>
+
+</div>
+
+</div>
+
+<div className="iso-print" data-category="AI">
+
 <a className="iso-case-art" href="/assets/plates/rag.svg" style={{ background: "#0b1325" }}><img src="/assets/plates/rag.png" alt="检索增强生成 架构图" loading="lazy" /></a>
-<div className="iso-print-caption"><h3><a href="/assets/plates/rag.svg">检索增强生成 ↗</a></h3><a href="/assets/plates/rag.isotopo.json" download="rag.isotopo.json">下载项目 ↓</a></div>
-</div><div className="iso-print" data-category="Infrastructure">
+
+<div className="iso-print-caption">
+
+<h3><a href="/zh/examples/rag-pipeline">检索增强生成 ↗</a></h3>
+
+</div>
+
+<p className="iso-change">只突出检索，保留文档写入路径的原色。</p>
+
+<div className="iso-print-actions">
+
+<a href="/assets/plates/rag.isotopo.json" download="rag.isotopo.json">下载项目 ↓</a><button type="button" data-iso-copy="" aria-label="复制修改要求 · 检索增强生成" aria-live="polite">复制修改要求</button><a href="/zh/examples/rag-pipeline">相关案例 →</a>
+
+</div>
+
+</div>
+
+<div className="iso-print" data-category="Infrastructure">
+
 <a className="iso-case-art" href="/assets/plates/report-generation.svg" style={{ background: "#fff5dc" }}><img src="/assets/plates/report-generation.png" alt="后台任务 架构图" loading="lazy" /></a>
-<div className="iso-print-caption"><h3><a href="/assets/plates/report-generation.svg">后台任务 ↗</a></h3><a href="/assets/plates/report-generation.isotopo.json" download="report-generation.isotopo.json">下载项目 ↓</a></div>
-</div><div className="iso-print" data-category="Infrastructure">
+
+<div className="iso-print-caption">
+
+<h3><a href="/zh/examples/microservices">后台任务 ↗</a></h3>
+
+</div>
+
+<p className="iso-change">按先后顺序为文件写入和完成通知编号。</p>
+
+<div className="iso-print-actions">
+
+<a href="/assets/plates/report-generation.isotopo.json" download="report-generation.isotopo.json">下载项目 ↓</a><button type="button" data-iso-copy="" aria-label="复制修改要求 · 后台任务" aria-live="polite">复制修改要求</button><a href="/zh/examples/microservices">相关案例 →</a>
+
+</div>
+
+</div>
+
+<div className="iso-print" data-category="Infrastructure">
+
 <a className="iso-case-art" href="/assets/plates/home-lab.svg" style={{ background: "#fcf6e8" }}><img src="/assets/plates/home-lab.png" alt="家庭实验室 架构图" loading="lazy" /></a>
-<div className="iso-print-caption"><h3><a href="/assets/plates/home-lab.svg">家庭实验室 ↗</a></h3><a href="/assets/plates/home-lab.isotopo.json" download="home-lab.isotopo.json">下载项目 ↓</a></div>
-</div><div className="iso-print" data-category="Infrastructure">
+
+<div className="iso-print-caption">
+
+<h3><a href="/zh/examples/home-lab">家庭实验室 ↗</a></h3>
+
+</div>
+
+<p className="iso-change">只突出摄像头到录像机的路径。</p>
+
+<div className="iso-print-actions">
+
+<a href="/assets/plates/home-lab.isotopo.json" download="home-lab.isotopo.json">下载项目 ↓</a><button type="button" data-iso-copy="" aria-label="复制修改要求 · 家庭实验室" aria-live="polite">复制修改要求</button><a href="/zh/examples/home-lab">相关案例 →</a>
+
+</div>
+
+</div>
+
+<div className="iso-print" data-category="Infrastructure">
+
 <a className="iso-case-art" href="/assets/plates/service-with-cache.svg" style={{ background: "#171929" }}><img src="/assets/plates/service-with-cache.png" alt="缓存查询 架构图" loading="lazy" /></a>
-<div className="iso-print-caption"><h3><a href="/assets/plates/service-with-cache.svg">缓存查询 ↗</a></h3><a href="/assets/plates/service-with-cache.isotopo.json" download="service-with-cache.isotopo.json">下载项目 ↓</a></div>
-</div></div>
-<nav className="iso-collection-footer" aria-label="继续探索"><a href="/zh/guides/studio">在 Studio 中编辑 →</a><a href="/zh/solutions">场景详解 →</a><a href="/zh/blog">阅读工程博客 →</a></nav>
+
+<div className="iso-print-caption">
+
+<h3><a href="/zh/guides/add-cache-without-reflow">缓存查询 ↗</a></h3>
+
+</div>
+
+<p className="iso-change">突出缓存命中，弱化回源数据库的连接。</p>
+
+<div className="iso-print-actions">
+
+<a href="/assets/plates/service-with-cache.isotopo.json" download="service-with-cache.isotopo.json">下载项目 ↓</a><button type="button" data-iso-copy="" aria-label="复制修改要求 · 缓存查询" aria-live="polite">复制修改要求</button><a href="/zh/guides/add-cache-without-reflow">相关案例 →</a>
+
+</div>
+
+</div>
+
+</div>
+
+<div className="iso-collection-intro" id="walkthroughs">
+
+<h2>跟着案例动手</h2><a href="/zh/guides/start-from-gallery">用 Agent 改模板 ↗</a>
+
+</div>
+
+<div className="iso-gallery-guides" role="group" aria-label="动手修改">
+
+<a href="/zh/guides/agent-isometric-cloud-architecture">追踪 AWS 跨区写入 ↗</a><a href="/zh/guides/claude-code-architecture-diagram">跟着 Claude Code 改图 ↗</a><a href="/zh/articles/edit-architecture-diagrams-with-ai">加入队列 ↗</a>
+
+</div>
+
+<div className="iso-spotlights" aria-label="精选案例">
+
+<div className="iso-case" data-case="custom-logos">
+
+  <a className="iso-case-art" style={{ background: "#070c20" }} href="/zh/examples/custom-logos" aria-label="查看 企业自有图标"><img src="/assets/kite/kite.png" alt="换掉承运商标志，交给没有原始素材的同事。" loading="lazy" decoding="async" /></a>
+
+<div className="iso-case-copy">
+
+<h3><a href="/zh/examples/custom-logos">企业自有图标<span aria-hidden="true">↗</span></a></h3><p>换掉承运商标志，交给没有原始素材的同事。</p>
+
+</div>
+
+<div className="iso-case-actions">
+
+<a href="/assets/kite/kite.isotopo.json" download>下载工程</a><a href="/zh/guides/start-from-gallery#custom-logos">交给 Agent<span aria-hidden="true"> ↗</span></a>
+
+</div>
+
+</div>
+
+<div className="iso-case" data-case="duckdb-workbench">
+
+  <a className="iso-case-art" style={{ background: "#fcfcfc" }} href="/zh/examples/duckdb-workbench" aria-label="查看 DuckDB 工作台"><img src="/assets/cases/duckdb-workbench.png" alt="本地文件与对象存储在哪里汇合？" loading="lazy" decoding="async" /></a>
+
+<div className="iso-case-copy">
+
+<h3><a href="/zh/examples/duckdb-workbench">DuckDB 工作台<span aria-hidden="true">↗</span></a></h3><p>本地文件与对象存储在哪里汇合？</p>
+
+</div>
+
+<div className="iso-case-actions">
+
+<a href="/assets/gallery/duckdb-workbench.yaml" download>下载模板</a><a href="/zh/guides/start-from-gallery#duckdb-workbench">交给 Agent<span aria-hidden="true"> ↗</span></a>
+
+</div>
+
+</div>
+
+<div className="iso-case" data-case="aws-confluence">
+
+  <a className="iso-case-art" style={{ background: "#ffffff" }} href="/zh/examples/aws-confluence" aria-label="查看 AWS 上的 Confluence"><img src="/assets/field-notes/aws-confluence.png" alt="第二个可用区的请求写到哪里？" loading="lazy" decoding="async" /></a>
+
+<div className="iso-case-copy">
+
+<h3><a href="/zh/examples/aws-confluence">AWS 上的 Confluence<span aria-hidden="true">↗</span></a></h3><p>第二个可用区的请求写到哪里？</p>
+
+</div>
+
+<div className="iso-case-actions">
+
+<a href="/assets/gallery/aws-confluence.yaml" download>下载模板</a><a href="/zh/guides/start-from-gallery#aws-confluence">交给 Agent<span aria-hidden="true"> ↗</span></a>
+
+</div>
+
+</div>
+
+</div>
+
+<section id="cloud" className="iso-collection-section">
+
+<div className="iso-collection-heading">
+
+<h2>云与部署</h2>
+
+</div>
+
+<div className="iso-case-grid">
+
+<div className="iso-case" data-case="azure-private-app">
+
+  <a className="iso-case-art" style={{ background: "#f5fafe" }} href="/zh/guides/design-architecture-before-terraform" aria-label="查看 Azure 私有应用"><img src="/assets/cases/azure-private-runtime.png" alt="用户请求与部署流量分别从哪里进入？" loading="lazy" decoding="async" /></a>
+
+<div className="iso-case-copy">
+
+<h3><a href="/zh/guides/design-architecture-before-terraform">Azure 私有应用<span aria-hidden="true">↗</span></a></h3><p>用户请求与部署流量分别从哪里进入？</p>
+
+</div>
+
+<div className="iso-case-actions">
+
+<a href="/assets/gallery/azure-private-app.yaml" download>下载模板</a><a href="/zh/guides/start-from-gallery#azure-private-app">交给 Agent<span aria-hidden="true"> ↗</span></a>
+
+</div>
+
+</div>
+
+<div className="iso-case" data-case="aws-two-az">
+
+  <a className="iso-case-art" style={{ background: "#ffffff" }} href="/zh/concepts/why-isometric" aria-label="查看 AWS 双可用区"><img src="/assets/cases/aws-failure-domains.png" alt="失去一个可用区后，哪些组件还能响应？" loading="lazy" decoding="async" /></a>
+
+<div className="iso-case-copy">
+
+<h3><a href="/zh/concepts/why-isometric">AWS 双可用区<span aria-hidden="true">↗</span></a></h3><p>失去一个可用区后，哪些组件还能响应？</p>
+
+</div>
+
+<div className="iso-case-actions">
+
+<a href="/assets/gallery/aws-two-az.yaml" download>下载模板</a><a href="/zh/guides/start-from-gallery#aws-two-az">交给 Agent<span aria-hidden="true"> ↗</span></a>
+
+</div>
+
+</div>
+
+<div className="iso-case" data-case="kubernetes-routing">
+
+  <a className="iso-case-art" style={{ background: "#f7f8f5" }} href="/zh/examples/kubernetes-architecture" aria-label="查看 Kubernetes 服务"><img src="/assets/kubernetes-request.png" alt="是谁创建 Pod，又是谁把流量送过去？" loading="lazy" decoding="async" /></a>
+
+<div className="iso-case-copy">
+
+<h3><a href="/zh/examples/kubernetes-architecture">Kubernetes 服务<span aria-hidden="true">↗</span></a></h3><p>是谁创建 Pod，又是谁把流量送过去？</p>
+
+</div>
+
+<div className="iso-case-actions">
+
+<a href="/assets/gallery/kubernetes-routing.yaml" download>下载模板</a><a href="/zh/guides/start-from-gallery#kubernetes-routing">交给 Agent<span aria-hidden="true"> ↗</span></a>
+
+</div>
+
+</div>
+
+<div className="iso-case" data-case="regional-recovery">
+
+  <a className="iso-case-art" style={{ background: "#f4f8fa" }} href="/zh/examples/regional-disaster-recovery" aria-label="查看 区域故障恢复"><img src="/assets/cases/regional-recovery-normal.png" alt="切换写入前，如何确认旧主库已经停止接收写入？" loading="lazy" decoding="async" /></a>
+
+<div className="iso-case-copy">
+
+<h3><a href="/zh/examples/regional-disaster-recovery">区域故障恢复<span aria-hidden="true">↗</span></a></h3><p>切换写入前，如何确认旧主库已经停止接收写入？</p>
+
+</div>
+
+<div className="iso-case-actions">
+
+<a href="/assets/gallery/regional-recovery.yaml" download>下载模板</a><a href="/zh/guides/start-from-gallery#regional-recovery">交给 Agent<span aria-hidden="true"> ↗</span></a>
+
+</div>
+
+</div>
+
+<div className="iso-case" data-case="azure-jobs">
+
+  <a className="iso-case-art" style={{ background: "#ffffff" }} href="/zh/examples/azure-jobs" aria-label="查看 Azure 后台任务"><img src="/assets/field-notes/azure-jobs.png" alt="收到 202 后，导出还可能在哪一步失败？" loading="lazy" decoding="async" /></a>
+
+<div className="iso-case-copy">
+
+<h3><a href="/zh/examples/azure-jobs">Azure 后台任务<span aria-hidden="true">↗</span></a></h3><p>收到 202 后，导出还可能在哪一步失败？</p>
+
+</div>
+
+<div className="iso-case-actions">
+
+<a href="/assets/gallery/azure-jobs.yaml" download>下载模板</a><a href="/zh/guides/start-from-gallery#azure-jobs">交给 Agent<span aria-hidden="true"> ↗</span></a>
+
+</div>
+
+</div>
+
+<div className="iso-case" data-case="gcp-sensors">
+
+  <a className="iso-case-art" style={{ background: "#ffffff" }} href="/zh/examples/gcp-sensors" aria-label="查看 Google Cloud 传感器"><img src="/assets/field-notes/gcp-sensors.png" alt="蓝牙与 HTTPS 数据从哪里开始共用管道？" loading="lazy" decoding="async" /></a>
+
+<div className="iso-case-copy">
+
+<h3><a href="/zh/examples/gcp-sensors">Google Cloud 传感器<span aria-hidden="true">↗</span></a></h3><p>蓝牙与 HTTPS 数据从哪里开始共用管道？</p>
+
+</div>
+
+<div className="iso-case-actions">
+
+<a href="/assets/gallery/gcp-sensors.yaml" download>下载模板</a><a href="/zh/guides/start-from-gallery#gcp-sensors">交给 Agent<span aria-hidden="true"> ↗</span></a>
+
+</div>
+
+</div>
+
+<div className="iso-case" data-case="hybrid-tunnel">
+
+  <a className="iso-case-art" style={{ background: "#ffffff" }} href="/zh/examples/hybrid-tunnel" aria-label="查看 混合网络与 DNS"><img src="/assets/field-notes/hybrid-tunnel.png" alt="VPN 可达时，域名为什么还会解析失败？" loading="lazy" decoding="async" /></a>
+
+<div className="iso-case-copy">
+
+<h3><a href="/zh/examples/hybrid-tunnel">混合网络与 DNS<span aria-hidden="true">↗</span></a></h3><p>VPN 可达时，域名为什么还会解析失败？</p>
+
+</div>
+
+<div className="iso-case-actions">
+
+<a href="/assets/gallery/hybrid-tunnel.yaml" download>下载模板</a><a href="/zh/guides/start-from-gallery#hybrid-tunnel">交给 Agent<span aria-hidden="true"> ↗</span></a>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="applications" className="iso-collection-section">
+
+<div className="iso-collection-heading">
+
+<h2>应用与变更</h2>
+
+</div>
+
+<div className="iso-case-grid">
+
+<div className="iso-case" data-case="posthog-event-factory">
+
+  <a className="iso-case-art" style={{ background: "#eeefe9" }} href="/zh/examples/posthog-event-factory" aria-label="查看 PostHog 事件分析"><img src="/assets/cases/posthog-event-factory.png" alt="为什么看得见事件却看不到会话回放？" loading="lazy" decoding="async" /></a>
+
+<div className="iso-case-copy">
+
+<h3><a href="/zh/examples/posthog-event-factory">PostHog 事件分析<span aria-hidden="true">↗</span></a></h3><p>为什么看得见事件却看不到会话回放？</p>
+
+</div>
+
+<div className="iso-case-actions">
+
+<a href="/assets/gallery/posthog-event-factory.yaml" download>下载模板</a><a href="/zh/guides/start-from-gallery#posthog-event-factory">交给 Agent<span aria-hidden="true"> ↗</span></a>
+
+</div>
+
+</div>
+
+<div className="iso-case" data-case="microservices">
+
+  <a className="iso-case-art" style={{ background: "#fffaec" }} href="/zh/examples/microservices" aria-label="查看 异步生成报表"><img src="/assets/cases/report-generation.png" alt="任务什么时候才可以标成完成？" loading="lazy" decoding="async" /></a>
+
+<div className="iso-case-copy">
+
+<h3><a href="/zh/examples/microservices">异步生成报表<span aria-hidden="true">↗</span></a></h3><p>任务什么时候才可以标成完成？</p>
+
+</div>
+
+<div className="iso-case-actions">
+
+<a href="/assets/gallery/microservices.yaml" download>下载模板</a><a href="/zh/guides/start-from-gallery#microservices">交给 Agent<span aria-hidden="true"> ↗</span></a>
+
+</div>
+
+</div>
+
+<div className="iso-case" data-case="tenant-isolation">
+
+  <a className="iso-case-art" style={{ background: "#f5f7fa" }} href="/zh/examples/multi-tenant-saas" aria-label="查看 多租户 SaaS"><img src="/assets/cases/saas-tenant-isolation.png" alt="共用一个入口，怎样避免读错租户的数据？" loading="lazy" decoding="async" /></a>
+
+<div className="iso-case-copy">
+
+<h3><a href="/zh/examples/multi-tenant-saas">多租户 SaaS<span aria-hidden="true">↗</span></a></h3><p>共用一个入口，怎样避免读错租户的数据？</p>
+
+</div>
+
+<div className="iso-case-actions">
+
+<a href="/assets/gallery/tenant-isolation.yaml" download>下载模板</a><a href="/zh/guides/start-from-gallery#tenant-isolation">交给 Agent<span aria-hidden="true"> ↗</span></a>
+
+</div>
+
+</div>
+
+<div className="iso-case" data-case="webhook-recovery">
+
+  <a className="iso-case-art" style={{ background: "#f0f5f7" }} href="/zh/examples/webhook-failure-handling" aria-label="查看 Webhook 失败处理"><img src="/assets/cases/webhook-failure-handling.png" alt="签名错误和重试耗尽应该去同一个地方吗？" loading="lazy" decoding="async" /></a>
+
+<div className="iso-case-copy">
+
+<h3><a href="/zh/examples/webhook-failure-handling">Webhook 失败处理<span aria-hidden="true">↗</span></a></h3><p>签名错误和重试耗尽应该去同一个地方吗？</p>
+
+</div>
+
+<div className="iso-case-actions">
+
+<a href="/assets/gallery/webhook-recovery.yaml" download>下载模板</a><a href="/zh/guides/start-from-gallery#webhook-recovery">交给 Agent<span aria-hidden="true"> ↗</span></a>
+
+</div>
+
+</div>
+
+<div className="iso-case" data-case="catalog-migration">
+
+  <a className="iso-case-art" style={{ background: "#faf7f0" }} href="/zh/guides/current-and-target-architecture" aria-label="查看 服务迁移"><img src="/assets/cases/migration-transition.png" alt="5% 灰度期间，哪些请求还走旧服务？" loading="lazy" decoding="async" /></a>
+
+<div className="iso-case-copy">
+
+<h3><a href="/zh/guides/current-and-target-architecture">服务迁移<span aria-hidden="true">↗</span></a></h3><p>5% 灰度期间，哪些请求还走旧服务？</p>
+
+</div>
+
+<div className="iso-case-actions">
+
+<a href="/assets/gallery/catalog-migration.yaml" download>下载模板</a><a href="/zh/guides/start-from-gallery#catalog-migration">交给 Agent<span aria-hidden="true"> ↗</span></a>
+
+</div>
+
+</div>
+
+<div className="iso-case" data-case="e2b-code-lab">
+
+  <a className="iso-case-art" style={{ background: "#000000" }} href="/zh/examples/e2b-code-lab" aria-label="查看 E2B 沙箱"><img src="/assets/cases/e2b-code-lab.png" alt="执行不受信任的代码时，结果如何回到应用？" loading="lazy" decoding="async" /></a>
+
+<div className="iso-case-copy">
+
+<h3><a href="/zh/examples/e2b-code-lab">E2B 沙箱<span aria-hidden="true">↗</span></a></h3><p>执行不受信任的代码时，结果如何回到应用？</p>
+
+</div>
+
+<div className="iso-case-actions">
+
+<a href="/assets/gallery/e2b-code-lab.yaml" download>下载模板</a><a href="/zh/guides/start-from-gallery#e2b-code-lab">交给 Agent<span aria-hidden="true"> ↗</span></a>
+
+</div>
+
+</div>
+
+<div className="iso-case" data-case="daytona-dev-workspace">
+
+  <a className="iso-case-art" style={{ background: "#0a0a0a" }} href="/zh/examples/daytona-dev-workspace" aria-label="查看 Daytona 开发环境"><img src="/assets/cases/daytona-dev-workspace.png" alt="代码检出以后，预览来自哪个工作区？" loading="lazy" decoding="async" /></a>
+
+<div className="iso-case-copy">
+
+<h3><a href="/zh/examples/daytona-dev-workspace">Daytona 开发环境<span aria-hidden="true">↗</span></a></h3><p>代码检出以后，预览来自哪个工作区？</p>
+
+</div>
+
+<div className="iso-case-actions">
+
+<a href="/assets/gallery/daytona-dev-workspace.yaml" download>下载模板</a><a href="/zh/guides/start-from-gallery#daytona-dev-workspace">交给 Agent<span aria-hidden="true"> ↗</span></a>
+
+</div>
+
+</div>
+
+<div className="iso-case" data-case="home-lab">
+
+  <a className="iso-case-art" style={{ background: "#fff9ee" }} href="/zh/examples/home-lab" aria-label="查看 家庭网络"><img src="/assets/field-notes/home-lab.png" alt="摄像头和传感器共用网段，会访问同一台设备吗？" loading="lazy" decoding="async" /></a>
+
+<div className="iso-case-copy">
+
+<h3><a href="/zh/examples/home-lab">家庭网络<span aria-hidden="true">↗</span></a></h3><p>摄像头和传感器共用网段，会访问同一台设备吗？</p>
+
+</div>
+
+<div className="iso-case-actions">
+
+<a href="/assets/gallery/home-lab.yaml" download>下载模板</a><a href="/zh/guides/start-from-gallery#home-lab">交给 Agent<span aria-hidden="true"> ↗</span></a>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="data" className="iso-collection-section">
+
+<div className="iso-collection-heading">
+
+<h2>AI 与数据</h2>
+
+</div>
+
+<div className="iso-case-grid">
+
+<div className="iso-case" data-case="langchain-agent-loop">
+
+  <a className="iso-case-art" style={{ background: "#030710" }} href="/zh/examples/langchain-agent-loop" aria-label="查看 LangChain 与检查点"><img src="/assets/cases/langchain-agent-loop.png" alt="工具返回结果后，谁来决定下一步？" loading="lazy" decoding="async" /></a>
+
+<div className="iso-case-copy">
+
+<h3><a href="/zh/examples/langchain-agent-loop">LangChain 与检查点<span aria-hidden="true">↗</span></a></h3><p>工具返回结果后，谁来决定下一步？</p>
+
+</div>
+
+<div className="iso-case-actions">
+
+<a href="/assets/gallery/langchain-agent-loop.yaml" download>下载模板</a><a href="/zh/guides/start-from-gallery#langchain-agent-loop">交给 Agent<span aria-hidden="true"> ↗</span></a>
+
+</div>
+
+</div>
+
+<div className="iso-case" data-case="duckdb-analysis">
+
+  <a className="iso-case-art" style={{ background: "#f5eedd" }} href="/zh/examples/duckdb-file-analysis" aria-label="查看 DuckDB 文件分析"><img src="/assets/articles/mermaid-isometric/03-duckdb-hero.png" alt="一条本地查询依赖哪些源文件？" loading="lazy" decoding="async" /></a>
+
+<div className="iso-case-copy">
+
+<h3><a href="/zh/examples/duckdb-file-analysis">DuckDB 文件分析<span aria-hidden="true">↗</span></a></h3><p>一条本地查询依赖哪些源文件？</p>
+
+</div>
+
+<div className="iso-case-actions">
+
+<a href="/assets/gallery/duckdb-analysis.yaml" download>下载模板</a><a href="/zh/guides/start-from-gallery#duckdb-analysis">交给 Agent<span aria-hidden="true"> ↗</span></a>
+
+</div>
+
+</div>
+
+<div className="iso-case" data-case="clickhouse-analytics">
+
+  <a className="iso-case-art" style={{ background: "#0b0b0e" }} href="/zh/examples/clickhouse-architecture" aria-label="查看 ClickHouse 分析平台"><img src="/assets/clickhouse-hub.png" alt="数据写入和报表查询分别由谁发起？" loading="lazy" decoding="async" /></a>
+
+<div className="iso-case-copy">
+
+<h3><a href="/zh/examples/clickhouse-architecture">ClickHouse 分析平台<span aria-hidden="true">↗</span></a></h3><p>数据写入和报表查询分别由谁发起？</p>
+
+</div>
+
+<div className="iso-case-actions">
+
+<a href="/assets/gallery/clickhouse-analytics.yaml" download>下载模板</a><a href="/zh/guides/start-from-gallery#clickhouse-analytics">交给 Agent<span aria-hidden="true"> ↗</span></a>
+
+</div>
+
+</div>
+
+<div className="iso-case" data-case="rag-two-paths">
+
+  <a className="iso-case-art" style={{ background: "#0a182a" }} href="/zh/examples/rag-pipeline" aria-label="查看 文档检索与回答"><img src="/assets/cases/rag-glass.png" alt="回答过时，先查文档更新还是在线检索？" loading="lazy" decoding="async" /></a>
+
+<div className="iso-case-copy">
+
+<h3><a href="/zh/examples/rag-pipeline">文档检索与回答<span aria-hidden="true">↗</span></a></h3><p>回答过时，先查文档更新还是在线检索？</p>
+
+</div>
+
+<div className="iso-case-actions">
+
+<a href="/assets/gallery/rag-two-paths.yaml" download>下载模板</a><a href="/zh/guides/start-from-gallery#rag-two-paths">交给 Agent<span aria-hidden="true"> ↗</span></a>
+
+</div>
+
+</div>
+
+<div className="iso-case" data-case="lakehouse-serving">
+
+  <a className="iso-case-art" style={{ background: "#f9f7f4" }} href="/zh/examples/lakehouse-model-serving" aria-label="查看 湖仓与模型服务"><img src="/assets/lakehouse-agent.png" alt="训练数据和在线请求在哪里分开？" loading="lazy" decoding="async" /></a>
+
+<div className="iso-case-copy">
+
+<h3><a href="/zh/examples/lakehouse-model-serving">湖仓与模型服务<span aria-hidden="true">↗</span></a></h3><p>训练数据和在线请求在哪里分开？</p>
+
+</div>
+
+<div className="iso-case-actions">
+
+<a href="/assets/gallery/lakehouse-serving.yaml" download>下载模板</a><a href="/zh/guides/start-from-gallery#lakehouse-serving">交给 Agent<span aria-hidden="true"> ↗</span></a>
+
+</div>
+
+</div>
+
+<div className="iso-case" data-case="star-schema">
+
+  <a className="iso-case-art" style={{ background: "#fafcfd" }} href="/zh/examples/star-schema" aria-label="查看 星型模型"><img src="/assets/cases/star-schema.png" alt="同一笔销售由哪些维度描述？" loading="lazy" decoding="async" /></a>
+
+<div className="iso-case-copy">
+
+<h3><a href="/zh/examples/star-schema">星型模型<span aria-hidden="true">↗</span></a></h3><p>同一笔销售由哪些维度描述？</p>
+
+</div>
+
+<div className="iso-case-actions">
+
+<a href="/assets/gallery/star-schema.yaml" download>下载模板</a><a href="/zh/guides/start-from-gallery#star-schema">交给 Agent<span aria-hidden="true"> ↗</span></a>
+
+</div>
+
+</div>
+
+<div className="iso-case" data-case="snowflake-schema">
+
+  <a className="iso-case-art" style={{ background: "#fafcfd" }} href="/zh/examples/snowflake-schema" aria-label="查看 雪花模型"><img src="/assets/cases/snowflake-schema.png" alt="从销售追到品类，需要几次连接？" loading="lazy" decoding="async" /></a>
+
+<div className="iso-case-copy">
+
+<h3><a href="/zh/examples/snowflake-schema">雪花模型<span aria-hidden="true">↗</span></a></h3><p>从销售追到品类，需要几次连接？</p>
+
+</div>
+
+<div className="iso-case-actions">
+
+<a href="/assets/gallery/snowflake-schema.yaml" download>下载模板</a><a href="/zh/guides/start-from-gallery#snowflake-schema">交给 Agent<span aria-hidden="true"> ↗</span></a>
+
+</div>
+
+</div>
+
+<div className="iso-case" data-case="data-pipeline">
+
+  <a className="iso-case-art" style={{ background: "#f4f1e9" }} href="/zh/examples/data-pipeline" aria-label="查看 数据管道"><img src="/assets/cases/data-pipeline.png" alt="哪些事件能进入报表，哪些必须隔离？" loading="lazy" decoding="async" /></a>
+
+<div className="iso-case-copy">
+
+<h3><a href="/zh/examples/data-pipeline">数据管道<span aria-hidden="true">↗</span></a></h3><p>哪些事件能进入报表，哪些必须隔离？</p>
+
+</div>
+
+<div className="iso-case-actions">
+
+<a href="/assets/gallery/data-pipeline.yaml" download>下载模板</a><a href="/zh/guides/start-from-gallery#data-pipeline">交给 Agent<span aria-hidden="true"> ↗</span></a>
+
+</div>
+
+</div>
+
+<div className="iso-case" data-case="deepseek-tool-loop">
+
+  <a className="iso-case-art" style={{ background: "#f9f9fe" }} href="/zh/examples/deepseek-tool-loop" aria-label="查看 DeepSeek 工具调用"><img src="/assets/cases/deepseek-tool-loop.png" alt="模型提出调用请求之后，谁真正执行工具？" loading="lazy" decoding="async" /></a>
+
+<div className="iso-case-copy">
+
+<h3><a href="/zh/examples/deepseek-tool-loop">DeepSeek 工具调用<span aria-hidden="true">↗</span></a></h3><p>模型提出调用请求之后，谁真正执行工具？</p>
+
+</div>
+
+<div className="iso-case-actions">
+
+<a href="/assets/gallery/deepseek-tool-loop.yaml" download>下载模板</a><a href="/zh/guides/start-from-gallery#deepseek-tool-loop">交给 Agent<span aria-hidden="true"> ↗</span></a>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<nav className="iso-collection-footer" aria-label="继续探索">
+
+<a href="/zh/guides/animate-a-path">演示请求路径 ↗</a><a href="/zh/solutions">对照两种视图 ↗</a><a href="/zh/guides/studio">在 Studio 中编辑 →</a><a href="/zh/solutions">场景详解 →</a><a href="/zh/blog">阅读工程博客 →</a>
+
+</nav>
+
 </div>

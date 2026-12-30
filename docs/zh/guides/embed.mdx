@@ -1,0 +1,21 @@
+---
+title: "把架构图放进自己的应用"
+sidebarTitle: "嵌入应用"
+description: "按需选择 SVG、Go 渲染器或 Node.js、React、Vue 预览版 SDK，先验证切换视图，再接入保存逻辑。"
+---
+
+只读页面可以[导出两张 SVG](/zh/guides/deliver)，切换图片地址，并为不同视图提供相应的替代文字。需要选择节点、在线编辑或重新渲染时，保留工程。
+
+## 在服务端渲染
+
+- **Go**。[运行 Go 示例](/zh/reference/examples)，对照 CLI 输出，再通过[公共 API](/zh/reference/api)接入服务。
+- **Node.js**。按照[预览版示例](https://github.com/NexusFox88/iso-topology/tree/main/integrations/sdk#run-the-node-example)配套安装 SDK `0.1.0-alpha.4` 和 0.30.0 渲染器。在空目录准备好两个组件后运行 `node preview.mjs`，检查 `top.svg` 和 `iso.svg` 里的 C17。
+
+## 在浏览器渲染
+
+通过 HTTP 打开[网页示例](https://github.com/NexusFox88/iso-topology/tree/main/integrations/sdk#web)。先看静态预览，再选 **Explore diagram**，切换视图。React 18/19 用 `projection` 和 `onProjectionChange`，Vue 3.4+ 用 `v-model:projection`。切换前后应能跟住同一节点的 ID。
+
+SDK 预览版有独立安装步骤。CLI 的 npm 包提供本地命令。保存前比较磁盘上的当前文件与打开时的版本。如果别人已修改，先另存副本，[检查差异](/zh/articles/verify-architecture-diagram-changes)。
+
+<link rel="alternate" hrefLang="en" href="https://iso-topology.beauty/guides/embed" />
+<link rel="alternate" hrefLang="zh" href="https://iso-topology.beauty/zh/guides/embed" />

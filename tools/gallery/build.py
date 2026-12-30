@@ -47,20 +47,24 @@ def exhibition(zh=False):
   paper=canvas_color(ROOT/('docs'+prefix+'.svg'))
   for suffix in ('.png','.isotopo.json'):
    assert (ROOT/('docs'+prefix+suffix)).is_file(),prefix
+  change=html.escape(p['change']['zh' if zh else 'en'])
+  guide=('/zh' if zh else '')+p['guide']
+  edit='复制修改要求' if zh else 'Copy edit'
   rows.append(f'''<div className="iso-print" data-category="{p['group']}">
 <a className="iso-case-art" href="{prefix}.svg" style={{{{ background: "{paper}" }}}}><img src="{prefix}.png" alt="{alt}" loading="{'eager' if i<3 else 'lazy'}" /></a>
-<div className="iso-print-caption"><h3><a href="{prefix}.svg">{name} ↗</a></h3><a href="{prefix}.isotopo.json" download="{p['id']}.isotopo.json">{download} ↓</a></div>
+<div className="iso-print-caption"><h3><a href="{guide}">{name} ↗</a></h3></div>
+<p className="iso-change">{change}</p>
+<div className="iso-print-actions"><a href="{prefix}.isotopo.json" download="{p['id']}.isotopo.json">{download} ↓</a><button type="button" data-iso-copy="" aria-label="{edit} · {name}" aria-live="polite">{edit}</button><a href="{guide}">{'相关案例' if zh else 'Guide'} →</a></div>
 </div>''')
  if zh:
-  return f'''<div className="iso-collection-intro"><h1>架构图库</h1><div className="iso-gallery-guides"><a href="/zh/guides/animate-a-path">演示请求路径 ↗</a><a href="/zh/solutions">对照两种视图 ↗</a></div></div>
-<div className="iso-gallery-guides" role="group" aria-label="动手修改"><a href="/zh/guides/agent-isometric-cloud-architecture">追踪 AWS 跨区写入 ↗</a><a href="/zh/guides/claude-code-architecture-diagram">跟着 Claude Code 改图 ↗</a><a href="/zh/articles/edit-architecture-diagrams-with-ai">加入队列 ↗</a></div>
-<div className="iso-filters"><label>分类 <select>{options}</select></label><span aria-live="polite">{len(rows)} 个项目</span></div>
+  return f'''<div className="iso-collection-intro"><h1>架构图库</h1></div>
+<p className="iso-instruction">复制修改要求和工程链接，交给 Agent。</p>\n<div className="iso-filters"><label>分类 <select>{options}</select></label><span aria-live="polite">{len(rows)} 个项目</span></div>
 <div className="iso-print-grid">{"".join(rows)}</div>'''
- return f'''<div className="iso-collection-intro"><h1>Architecture gallery</h1><div className="iso-gallery-guides"><a href="/guides/animate-a-path">Animate a path ↗</a><a href="/solutions">Compare views ↗</a></div></div>
-<div className="iso-gallery-guides" role="group" aria-label="Guided edits"><a href="/guides/agent-isometric-cloud-architecture">Trace an AWS write ↗</a><a href="/guides/claude-code-architecture-diagram#continue-from-a-saved-cloud-diagram">Move a query to a replica ↗</a><a href="/articles/edit-architecture-diagrams-with-ai">Insert a queue ↗</a></div>
-<div className="iso-filters"><label>Category <select>{options}</select></label><span aria-live="polite">{len(rows)} projects</span></div>
+ return f'''<div className="iso-collection-intro"><h1>Architecture gallery</h1></div>
+<p className="iso-instruction">Copy an edit and project link for your agent.</p>\n<div className="iso-filters"><label>Category <select>{options}</select></label><span aria-live="polite">{len(rows)} projects</span></div>
 <div className="iso-print-grid">{"".join(rows)}</div>
-<div className="iso-collection-intro" id="walkthroughs"><h2>Guided examples</h2><a href="/guides/start-from-gallery">Use a template ↗</a></div>'''
+<div className="iso-collection-intro" id="walkthroughs"><h2>Guided examples</h2><a href="/guides/start-from-gallery">Use a template ↗</a></div>
+<div className="iso-gallery-guides" role="group" aria-label="Guided edits"><a href="/guides/agent-isometric-cloud-architecture">Trace an AWS write ↗</a><a href="/guides/claude-code-architecture-diagram#continue-from-a-saved-cloud-diagram">Move a query to a replica ↗</a><a href="/articles/edit-architecture-diagrams-with-ai">Insert a queue ↗</a></div>'''
 
 
 def generate():
@@ -72,15 +76,21 @@ def generate():
  for key,project in templates.items():
   if key.startswith(('cloud/', 'field-notes/', 'solutions/')):
    outputs['docs/assets/'+key+'.isotopo.json']=project
- def card(c,featured=False):
+ def card(c,zh=False):
   paper=canvas_color(ROOT/('docs'+c['svg']))
   download=c.get('project',c['template'])
-  action='Get project' if 'project' in c else 'Get template'
+  action=('下载工程' if 'project' in c else '下载模板') if zh else ('Get project' if 'project' in c else 'Get template')
+  lang='/zh' if zh else ''
+  if zh:
+   c={**c,**c['zh']}
+  details=lang+c['page']
+  agent='交给 Agent' if zh else 'Use with agent'
+  view='查看' if zh else 'View'
   id=c['id'];alt=html.escape(c['question'],quote=True)
   return f'''<div className="iso-case" data-case="{id}">
-  <a className="iso-case-art" style={{{{ background: "{paper}" }}}} href="{c['page']}" aria-label="View {html.escape(c['title'],quote=True)}"><img src="{c['image']}" alt="{alt}" loading="{'eager' if featured else 'lazy'}" decoding="async" /></a>
-  <div className="iso-case-copy"><h3><a href="{c['page']}">{html.escape(c['title'])}<span aria-hidden="true">↗</span></a></h3><p>{html.escape(c['question'])}</p></div>
-  <div className="iso-case-actions"><a href="{download}" download>{action}</a><a href="/guides/start-from-gallery#{id}">Use with agent<span aria-hidden="true"> ↗</span></a></div>
+  <a className="iso-case-art" style={{{{ background: "{paper}" }}}} href="{details}" aria-label="{view} {html.escape(c['title'],quote=True)}"><img src="{c['image']}" alt="{alt}" loading="lazy" decoding="async" /></a>
+  <div className="iso-case-copy"><h3><a href="{details}">{html.escape(c['title'])}<span aria-hidden="true">↗</span></a></h3><p>{html.escape(c['question'])}</p></div>
+  <div className="iso-case-actions"><a href="{download}" download>{action}</a><a href="{lang}/guides/start-from-gallery#{id}">{agent}<span aria-hidden="true"> ↗</span></a></div>
 </div>'''
  for c in cases:
   source=ROOT/c['source'];assert source.is_file(),source
@@ -111,7 +121,7 @@ Give me the image and local file paths so I can keep editing.'''
  intro='''---
 title: "Architecture gallery"
 sidebarTitle: "Gallery"
-description: "Explore systems, visual styles and editable architecture templates."
+description: "Browse editable architecture diagrams. Download a project or ask a coding agent to change one part of the drawing."
 mode: "custom"
 ---
 
@@ -120,13 +130,13 @@ mode: "custom"
 <div role="navigation" className="iso-collection-nav" aria-label="Browse architecture cases"><a href="#cloud">Cloud</a><a href="#applications">Applications</a><a href="#data">AI &amp; data</a><a href="/guides/cloud-services">Cloud projects ↗</a></div>
 <div className="iso-spotlights" aria-label="Featured architecture examples">
 '''
- gallery=intro+'\n'.join(card(c,True) for c in cases if c['featured'])+'\n</div>\n'
+ gallery=intro+'\n'.join(card(c) for c in cases if c['featured'])+'\n</div>\n'
  for cat,(title,description) in CATEGORIES.items():
   gallery+=f'<section id="{cat}" className="iso-collection-section" aria-label="{html.escape(title,quote=True)}"><div className="iso-collection-heading"><h2>{html.escape(title)}</h2><p>{description}</p></div><div className="iso-case-grid">\n'
   section=[c for c in cases if c['category']==cat and not c['featured']]
   section.sort(key=lambda c: not c['image'].startswith('/assets/field-notes/'))
   gallery+='\n'.join(card(c) for c in section)+'\n</div></section>\n'
- gallery+='''<div className="iso-collection-footer"><a href="/quickstart">Quickstart</a><a href="/agent/SAMPLES">More source files</a><a href="/guides/scene-design">Design a scene</a><a href="/guides/switch-shutdown">Print a rack plan</a><a href="/guides/add-cache-without-reflow">Add a cache</a></div>
+ gallery+='''<div className="iso-collection-footer"><a href="/guides/animate-a-path">Animate a path ↗</a><a href="/solutions">Compare views ↗</a><a href="/quickstart">Quickstart</a><a href="/agent/SAMPLES">More source files</a><a href="/guides/scene-design">Design a scene</a><a href="/guides/switch-shutdown">Print a rack plan</a><a href="/guides/add-cache-without-reflow">Add a cache</a></div>
 </div>
 
 '''
@@ -134,7 +144,7 @@ mode: "custom"
  gallery=re.sub(r'(</?(?:div|section|article|nav)\b[^>]*>)',r'\n\n\1\n\n',gallery)
  gallery='\n'.join(line.rstrip() for line in gallery.splitlines())+'\n'
  gallery=re.sub(r'\n{3,}', '\n\n', gallery)
- outputs['docs/zh/gallery.mdx']='''---
+ zh_gallery='''---
 title: "架构图库"
 sidebarTitle: "图库"
 description: "按服务商和系统类型查看架构图，下载可在本地继续编辑的项目。"
@@ -143,9 +153,20 @@ mode: "custom"
 
 <div className="iso-gallery" lang="zh" data-home-path="/zh/gallery">
 '''+exhibition(zh=True)+'''
-<nav className="iso-collection-footer" aria-label="继续探索"><a href="/zh/guides/studio">在 Studio 中编辑 →</a><a href="/zh/solutions">场景详解 →</a><a href="/zh/blog">阅读工程博客 →</a></nav>
+<div className="iso-collection-intro" id="walkthroughs"><h2>跟着案例动手</h2><a href="/zh/guides/start-from-gallery">用 Agent 改模板 ↗</a></div>
+<div className="iso-gallery-guides" role="group" aria-label="动手修改"><a href="/zh/guides/agent-isometric-cloud-architecture">追踪 AWS 跨区写入 ↗</a><a href="/zh/guides/claude-code-architecture-diagram">跟着 Claude Code 改图 ↗</a><a href="/zh/articles/edit-architecture-diagrams-with-ai">加入队列 ↗</a></div>
+<div className="iso-spotlights" aria-label="精选案例">
+'''+ '\n'.join(card(c,zh=True) for c in cases if c['featured'])+'\n</div>\n'
+ for category,title in [('cloud','云与部署'),('applications','应用与变更'),('data','AI 与数据')]:
+  zh_gallery+=f'<section id="{category}" className="iso-collection-section"><div className="iso-collection-heading"><h2>{title}</h2></div><div className="iso-case-grid">\n'
+  zh_gallery+='\n'.join(card(c,zh=True) for c in cases if c['category']==category and not c['featured'])
+  zh_gallery+='\n</div></section>\n'
+ zh_gallery+='''<nav className="iso-collection-footer" aria-label="继续探索"><a href="/zh/guides/animate-a-path">演示请求路径 ↗</a><a href="/zh/solutions">对照两种视图 ↗</a><a href="/zh/guides/studio">在 Studio 中编辑 →</a><a href="/zh/solutions">场景详解 →</a><a href="/zh/blog">阅读工程博客 →</a></nav>
 </div>
 '''
+ zh_gallery=re.sub(r'(</?(?:div|section|article|nav)\b[^>]*>)',r'\n\n\1\n\n',zh_gallery)
+ zh_gallery='\n'.join(line.rstrip() for line in zh_gallery.splitlines())
+ outputs['docs/zh/gallery.mdx']=re.sub(r'\n{3,}', '\n\n',zh_gallery).rstrip()+'\n'
  outputs['docs/gallery.mdx']=gallery.rstrip()+"\n"
  guide='''---
 title: "Make a gallery template your own"
@@ -153,7 +174,7 @@ sidebarTitle: "Use a gallery template"
 description: "Pick a complete architecture template, paste a task-specific request into your coding agent, and get an edited diagram plus a saved project. Includes a local Studio path."
 ---
 
-Choose a case in the [Gallery](/gallery), then copy its request below into your coding agent's chat. Work in a local folder where the agent can run tools and save files. Each request includes installation guidance and the exact template URL.
+In the [Gallery](/gallery), use **Copy edit** to send a saved project and a change request to your [coding agent](/agent/skill). For a fresh layout, start with one of the YAML templates below. Paste its request into a chat with access to an empty local folder.
 
 **Expect an updated picture, editable source and a saved project.** Review the result, then describe the next change in the same chat. You do not need to learn the diagram format first.
 
@@ -186,6 +207,33 @@ The templates are diagram documents. They do not deploy cloud resources or proce
 
 '''
  outputs['docs/guides/start-from-gallery.mdx']=guide.rstrip()+'\n'
+ zh_guide='''---
+title: "把图库里的模板改成自己的架构图"
+sidebarTitle: "使用图库模板"
+description: "选择一份完整图源，下载到本地或复制修改要求交给 Agent，在 Studio 里检查保存的工程。"
+---
+
+[图库](/zh/gallery)上方的作品附带工程和修改要求。这里的进阶练习从 YAML 模板开始。选一个场景，把对应要求发给[装好绘图 Skill 的 Agent](/zh/agent/skill)。修改的是图上的设计，云资源不会发生变化。
+
+想手动改？下载模板，在文件所在目录执行 `isotopo studio tenant-isolation.yaml`，把示例文件名换成刚下载的文件名。[保存与恢复](/zh/guides/projects)。
+
+'''
+ for c in cases:
+  zh_guide+=f'''<span id="{c['id']}" />
+
+## {c['zh']['title']}
+
+{c['zh']['question']} [查看案例](/zh{c['page']}) · [下载模板]({c['template']})
+
+```text wrap
+用 draw-iso-diagram 下载并读取这份图源
+{BASE}{c['template']}
+{c['zh']['request']}
+保留原文件，检查连线，另存为可编辑工程并导出 SVG。
+```
+
+'''
+ outputs['docs/zh/guides/start-from-gallery.mdx']=zh_guide.rstrip()+'\n'
  outputs['docs/assets/gallery/provenance.json']=json.dumps(records,indent=2)+'\n'
  return outputs
 

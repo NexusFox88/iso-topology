@@ -155,8 +155,8 @@ Choose your client and installation scope in the installer. For a reproducible s
 
 The bundle contains the same release's native stdio server for macOS, Linux and Windows on amd64/arm64. A compatible host supplies Node 18+. No Go toolchain or executable download at startup is required. Verify the bundle checksum before importing. Import the bundle through your host’s local-extension installer, then check that the tools appear in a new chat.
 ''')
-# Quickstart exposes latest installation; immutable artifacts retain exact versions.
-for file in ['docs/quickstart.mdx', 'docs/zh/quickstart.mdx', 'docs/guides/manual-quickstart.mdx', 'docs/zh/guides/manual-quickstart.mdx']:
+# The step-by-step manual ships the installation matrix. Quickstart links to it.
+for file in ['docs/guides/manual-quickstart.mdx', 'docs/zh/guides/manual-quickstart.mdx']:
  block(file,f'''<Tabs>
   <Tab title="Node / npm">
 ```bash

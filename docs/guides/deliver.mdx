@@ -1,0 +1,33 @@
+---
+title: "Share a wiring plan and a presentation"
+sidebarTitle: "Export and hand off"
+description: "Render a flat plan and an isometric SVG from one file. Verify a cable in both views and package the editable source for offline use."
+---
+
+The installer needs to know where to plug in cable C17. The change lead wants to see which rack is still on the old switch. Give them different views of [one office network](/assets/office-network/office-network.isotopo.json).
+
+## Render both files
+
+With the [CLI installed](/getting-started/01-install), run both commands beside the downloaded file.
+
+```bash
+isotopo render --projection top office-network.isotopo.json plan
+isotopo render --projection iso office-network.isotopo.json racks
+```
+
+[![Plan of the office showing the cable from Build 02 to Access B](/assets/office-network/office-network-flat.png)](/assets/office-network/office-network-flat.svg)
+
+**Installation.** Open `plan/topology.svg`. Follow the orange cable from Build 02 to Access B. Check port B08 against the [work order](/solutions/office-network) before approving.
+
+[![Rack A stays on the original network while Build 02 uses the other switch](/assets/office-network/office-network.png)](/assets/office-network/office-network.svg)
+
+**Briefing.** Open `racks/topology.svg`. Build 02 has moved. Rack A still uses Access A. Taking that switch down would interrupt it.
+
+## Test the handoff
+
+Copy the project and both output folders together. Include any separately referenced local images. In a fresh offline folder, open both SVGs in a browser and reopen the project with an already installed `isotopo studio office-network.isotopo.json`. Check C17 again and verify the logos appear. If the recipient only needs to look, the two SVGs are enough for this example.
+
+[Check a Git change](/articles/verify-architecture-diagram-changes) · [Animate a request](/guides/animate-a-path) · [Use your own icons](/examples/custom-logos)
+
+<link rel="alternate" hrefLang="en" href="https://iso-topology.beauty/guides/deliver" />
+<link rel="alternate" hrefLang="zh" href="https://iso-topology.beauty/zh/guides/deliver" />

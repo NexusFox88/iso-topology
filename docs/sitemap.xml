@@ -22,6 +22,9 @@
     <loc>https://iso-topology.beauty/agent/clients</loc>
   </url>
   <url>
+    <loc>https://iso-topology.beauty/agent/compatibility</loc>
+  </url>
+  <url>
     <loc>https://iso-topology.beauty/agent/evaluation</loc>
   </url>
   <url>
@@ -235,10 +238,16 @@
     <loc>https://iso-topology.beauty/guides/current-and-target-architecture</loc>
   </url>
   <url>
+    <loc>https://iso-topology.beauty/guides/deliver</loc>
+  </url>
+  <url>
     <loc>https://iso-topology.beauty/guides/design-architecture-before-terraform</loc>
   </url>
   <url>
     <loc>https://iso-topology.beauty/guides/edit-ai-generated-diagrams</loc>
+  </url>
+  <url>
+    <loc>https://iso-topology.beauty/guides/embed</loc>
   </url>
   <url>
     <loc>https://iso-topology.beauty/guides/extending</loc>
@@ -256,10 +265,16 @@
     <loc>https://iso-topology.beauty/guides/local-rendering-and-data</loc>
   </url>
   <url>
+    <loc>https://iso-topology.beauty/guides/manual-quickstart</loc>
+  </url>
+  <url>
     <loc>https://iso-topology.beauty/guides/open-source-architecture-diagram-tools</loc>
   </url>
   <url>
     <loc>https://iso-topology.beauty/guides/preserve-diagram-layout</loc>
+  </url>
+  <url>
+    <loc>https://iso-topology.beauty/guides/projects</loc>
   </url>
   <url>
     <loc>https://iso-topology.beauty/guides/quality</loc>
@@ -370,6 +385,9 @@
     <loc>https://iso-topology.beauty/solutions/payment-processing</loc>
   </url>
   <url>
+    <loc>https://iso-topology.beauty/start</loc>
+  </url>
+  <url>
     <loc>https://iso-topology.beauty/zh/agent/CAPABILITIES</loc>
   </url>
   <url>
@@ -385,10 +403,19 @@
     <loc>https://iso-topology.beauty/zh/agent/RECIPES</loc>
   </url>
   <url>
+    <loc>https://iso-topology.beauty/zh/agent/compatibility</loc>
+  </url>
+  <url>
     <loc>https://iso-topology.beauty/zh/agent/evaluation</loc>
   </url>
   <url>
     <loc>https://iso-topology.beauty/zh/agent/skill</loc>
+  </url>
+  <url>
+    <loc>https://iso-topology.beauty/zh/agent/skill-handoff</loc>
+  </url>
+  <url>
+    <loc>https://iso-topology.beauty/zh/agent/skill-session</loc>
   </url>
   <url>
     <loc>https://iso-topology.beauty/zh/agent/workflow</loc>
@@ -442,13 +469,43 @@
     <loc>https://iso-topology.beauty/zh/examples/azure-jobs</loc>
   </url>
   <url>
+    <loc>https://iso-topology.beauty/zh/examples/azure-private-link-dns</loc>
+  </url>
+  <url>
+    <loc>https://iso-topology.beauty/zh/examples/clickhouse-architecture</loc>
+  </url>
+  <url>
     <loc>https://iso-topology.beauty/zh/examples/custom-logos</loc>
+  </url>
+  <url>
+    <loc>https://iso-topology.beauty/zh/examples/data-pipeline</loc>
+  </url>
+  <url>
+    <loc>https://iso-topology.beauty/zh/examples/daytona-dev-workspace</loc>
+  </url>
+  <url>
+    <loc>https://iso-topology.beauty/zh/examples/deepseek-tool-loop</loc>
+  </url>
+  <url>
+    <loc>https://iso-topology.beauty/zh/examples/duckdb-analytics-ecosystem</loc>
+  </url>
+  <url>
+    <loc>https://iso-topology.beauty/zh/examples/duckdb-file-analysis</loc>
+  </url>
+  <url>
+    <loc>https://iso-topology.beauty/zh/examples/duckdb-workbench</loc>
+  </url>
+  <url>
+    <loc>https://iso-topology.beauty/zh/examples/e2b-code-lab</loc>
   </url>
   <url>
     <loc>https://iso-topology.beauty/zh/examples/eks-failure-domains</loc>
   </url>
   <url>
     <loc>https://iso-topology.beauty/zh/examples/gcp-sensors</loc>
+  </url>
+  <url>
+    <loc>https://iso-topology.beauty/zh/examples/google-cloud-rag-evaluation</loc>
   </url>
   <url>
     <loc>https://iso-topology.beauty/zh/examples/home-lab</loc>
@@ -460,10 +517,46 @@
     <loc>https://iso-topology.beauty/zh/examples/kubernetes-architecture</loc>
   </url>
   <url>
+    <loc>https://iso-topology.beauty/zh/examples/lakehouse-model-serving</loc>
+  </url>
+  <url>
+    <loc>https://iso-topology.beauty/zh/examples/langchain-agent-architecture</loc>
+  </url>
+  <url>
+    <loc>https://iso-topology.beauty/zh/examples/langchain-agent-loop</loc>
+  </url>
+  <url>
     <loc>https://iso-topology.beauty/zh/examples/langchain-multi-agent</loc>
   </url>
   <url>
     <loc>https://iso-topology.beauty/zh/examples/langchain-sql-agent</loc>
+  </url>
+  <url>
+    <loc>https://iso-topology.beauty/zh/examples/layered-platform</loc>
+  </url>
+  <url>
+    <loc>https://iso-topology.beauty/zh/examples/microservices</loc>
+  </url>
+  <url>
+    <loc>https://iso-topology.beauty/zh/examples/multi-tenant-saas</loc>
+  </url>
+  <url>
+    <loc>https://iso-topology.beauty/zh/examples/posthog-event-factory</loc>
+  </url>
+  <url>
+    <loc>https://iso-topology.beauty/zh/examples/rag-pipeline</loc>
+  </url>
+  <url>
+    <loc>https://iso-topology.beauty/zh/examples/regional-disaster-recovery</loc>
+  </url>
+  <url>
+    <loc>https://iso-topology.beauty/zh/examples/snowflake-schema</loc>
+  </url>
+  <url>
+    <loc>https://iso-topology.beauty/zh/examples/star-schema</loc>
+  </url>
+  <url>
+    <loc>https://iso-topology.beauty/zh/examples/webhook-failure-handling</loc>
   </url>
   <url>
     <loc>https://iso-topology.beauty/zh/gallery</loc>
@@ -502,13 +595,22 @@
     <loc>https://iso-topology.beauty/zh/guides/cloud-services</loc>
   </url>
   <url>
+    <loc>https://iso-topology.beauty/zh/guides/connections</loc>
+  </url>
+  <url>
     <loc>https://iso-topology.beauty/zh/guides/current-and-target-architecture</loc>
+  </url>
+  <url>
+    <loc>https://iso-topology.beauty/zh/guides/deliver</loc>
   </url>
   <url>
     <loc>https://iso-topology.beauty/zh/guides/design-architecture-before-terraform</loc>
   </url>
   <url>
     <loc>https://iso-topology.beauty/zh/guides/edit-ai-generated-diagrams</loc>
+  </url>
+  <url>
+    <loc>https://iso-topology.beauty/zh/guides/embed</loc>
   </url>
   <url>
     <loc>https://iso-topology.beauty/zh/guides/extending</loc>
@@ -526,7 +628,19 @@
     <loc>https://iso-topology.beauty/zh/guides/open-source-architecture-diagram-tools</loc>
   </url>
   <url>
+    <loc>https://iso-topology.beauty/zh/guides/preserve-diagram-layout</loc>
+  </url>
+  <url>
+    <loc>https://iso-topology.beauty/zh/guides/projects</loc>
+  </url>
+  <url>
+    <loc>https://iso-topology.beauty/zh/guides/start-from-gallery</loc>
+  </url>
+  <url>
     <loc>https://iso-topology.beauty/zh/guides/studio</loc>
+  </url>
+  <url>
+    <loc>https://iso-topology.beauty/zh/guides/styling</loc>
   </url>
   <url>
     <loc>https://iso-topology.beauty/zh/guides/switch-shutdown</loc>
@@ -620,5 +734,8 @@
   </url>
   <url>
     <loc>https://iso-topology.beauty/zh/solutions/payment-processing</loc>
+  </url>
+  <url>
+    <loc>https://iso-topology.beauty/zh/start</loc>
   </url>
 </urlset>

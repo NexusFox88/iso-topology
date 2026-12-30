@@ -275,9 +275,31 @@
       video.append(track);
     }
   }
+  // Keep native playback available without JS, but show the entire diagram
+  // until the visitor asks to play it. The control bar covers the last node.
+  const previews = new WeakSet();
+  function preview(button) {
+    if (previews.has(button)) return;
+    const video = button.parentElement.querySelector('video');
+    if (!video || !video.paused || video.currentTime) return;
+    previews.add(button);
+    video.controls = false;
+    button.hidden = false;
+    function restore() {
+      button.hidden = true;
+      video.controls = true;
+    }
+    video.addEventListener('play', restore, {once:true});
+    button.addEventListener('click', () => {
+      restore();
+      video.focus({preventScroll:true});
+      video.play().catch(restore);
+    }, {once:true});
+  }
   function scan() {
     for (const [home, cleanup] of mounted) if (!home.isConnected) { cleanup(); mounted.delete(home); }
     document.querySelectorAll('.iso-workbench').forEach(mount);
+    document.querySelectorAll('.iso-playback .iso-watch').forEach(preview);
     document.querySelectorAll('video[data-caption-en]').forEach(restoreCaptions);
   }
   let queued = false;

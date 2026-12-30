@@ -3,210 +3,385 @@
     "id": "clickhouse",
     "title": "ClickHouse",
     "group": "Data",
-    "alt": "Databases & streams → ClickHouse ← clients & BI"
+    "alt": "Databases & streams → ClickHouse ← clients & BI",
+    "guide": "/articles/clickhouse-two-views",
+    "change": {
+      "en": "Highlight the path from ingestion to BI.",
+      "zh": "沿着数据接入到 BI 的路径加上高亮。"
+    }
   },
   {
     "id": "azure-jobs",
     "title": "Azure · Functions",
     "group": "Azure",
-    "alt": "The queue feeds a function. Telemetry runs on a separate path."
+    "alt": "The queue feeds a function. Telemetry runs on a separate path.",
+    "guide": "/examples/azure-jobs",
+    "change": {
+      "en": "Mark the queue as the handoff to the function.",
+      "zh": "标明队列把任务交给函数的位置。"
+    }
   },
   {
     "id": "duckdb",
     "title": "DuckDB",
     "group": "Data",
-    "alt": "From source files to queries, notebooks and BI."
+    "alt": "From source files to queries, notebooks and BI.",
+    "guide": "/examples/duckdb-workbench",
+    "change": {
+      "en": "Highlight S3 as the source for this analysis.",
+      "zh": "突出本次分析使用的 S3 数据源。"
+    }
   },
   {
     "id": "aws-dual-az",
     "title": "AWS · Dual AZ",
     "group": "AWS",
-    "alt": "Two availability zones, one primary database and a standby."
+    "alt": "Two availability zones, one primary database and a standby.",
+    "guide": "/guides/agent-isometric-cloud-architecture",
+    "change": {
+      "en": "Trace an order write from zone B to the primary.",
+      "zh": "标出从 B 区到主库的订单写入。"
+    }
   },
   {
     "id": "databricks",
     "title": "Databricks",
     "group": "Data",
-    "alt": "Delta tables · Unity Catalog · MLflow · serving"
+    "alt": "Delta tables · Unity Catalog · MLflow · serving",
+    "guide": "/guides/styling",
+    "change": {
+      "en": "Give Unity Catalog a stronger outline than the compute nodes.",
+      "zh": "加粗 Unity Catalog 的轮廓，区别于计算节点。"
+    }
   },
   {
     "id": "snowflake",
     "title": "Snowflake",
     "group": "Data",
-    "alt": "Approved views fan out to BI and a read-only agent."
+    "alt": "Approved views fan out to BI and a read-only agent.",
+    "guide": "/guides/styling",
+    "change": {
+      "en": "Make the approved views stand out from the reporting clients.",
+      "zh": "突出报表客户端依赖的授权视图。"
+    }
   },
   {
     "id": "langchain",
     "title": "LangChain · Agent application",
     "group": "AI",
-    "alt": "Client, tools, models and retrieval around a stateful LangGraph run."
+    "alt": "Client, tools, models and retrieval around a stateful LangGraph run.",
+    "guide": "/examples/langchain-agent-loop",
+    "change": {
+      "en": "Highlight the return path from the tool to the model.",
+      "zh": "突出工具结果返回模型的路径。"
+    }
   },
   {
     "id": "gcp-sensors",
     "title": "Google Cloud · Telemetry",
     "group": "Google Cloud",
-    "alt": "Sensor and meter events split into raw and analytical data."
+    "alt": "Sensor and meter events split into raw and analytical data.",
+    "guide": "/examples/gcp-sensors",
+    "change": {
+      "en": "Distinguish raw event storage from the analytics path.",
+      "zh": "用两种线型区分原始事件归档和分析路径。"
+    }
   },
   {
     "id": "kubernetes-request",
     "title": "Kubernetes · Service",
     "group": "Infrastructure",
-    "alt": "One Service, two possible destinations."
+    "alt": "One Service, two possible destinations.",
+    "guide": "/examples/kubernetes-architecture",
+    "change": {
+      "en": "Mark Pod B unavailable and show the remaining request path.",
+      "zh": "将 Pod B 标为不可用，突出剩余请求路径。"
+    }
   },
   {
     "id": "lakehouse",
     "title": "Lakehouse agent",
     "group": "AI",
-    "alt": "Batch and streaming inputs feed a governed lakehouse and model endpoint."
+    "alt": "Batch and streaming inputs feed a governed lakehouse and model endpoint.",
+    "guide": "/guides/choose-architecture-view",
+    "change": {
+      "en": "Separate batch inputs from the Kafka stream.",
+      "zh": "区分批量输入和 Kafka 数据流。"
+    }
   },
   {
     "id": "duckdb-local",
     "title": "DuckDB · Local files",
     "group": "Data",
-    "alt": "Query Parquet and CSV in process."
+    "alt": "Query Parquet and CSV in process.",
+    "guide": "/examples/duckdb-workbench",
+    "change": {
+      "en": "Emphasize the in-process route from Parquet to DuckDB.",
+      "zh": "突出从 Parquet 文件到 DuckDB 的进程内路径。"
+    }
   },
   {
     "id": "aws-events",
     "title": "AWS · Dead letters",
     "group": "AWS",
-    "alt": "Failed jobs land in the dead-letter queue."
+    "alt": "Failed jobs land in the dead-letter queue.",
+    "guide": "/guides/cloud-services",
+    "change": {
+      "en": "Highlight the dead-letter path for a failed order.",
+      "zh": "突出订单处理失败后的死信路径。"
+    }
   },
   {
     "id": "aws-ingress",
     "title": "AWS · Ingress",
     "group": "AWS",
-    "alt": "Two public entry points lead to one internal load balancer."
+    "alt": "Two public entry points lead to one internal load balancer.",
+    "guide": "/guides/cloud-services",
+    "change": {
+      "en": "Trace the route through Proxy A to the internal load balancer.",
+      "zh": "突出经由 Proxy A 到内部负载均衡器的路径。"
+    }
   },
   {
     "id": "aws-confluence",
     "title": "AWS · Confluence",
     "group": "AWS",
-    "alt": "A shared database behind two Confluence nodes."
+    "alt": "A shared database behind two Confluence nodes.",
+    "guide": "/examples/aws-confluence",
+    "change": {
+      "en": "Mark the database that handles writes from both zones.",
+      "zh": "标出接收两个可用区写入的数据库。"
+    }
   },
   {
     "id": "aws-accounts",
     "title": "AWS · Central logging",
     "group": "AWS",
-    "alt": "A separate account archives logs from two workloads."
+    "alt": "A separate account archives logs from two workloads.",
+    "guide": "/guides/cloud-services",
+    "change": {
+      "en": "Distinguish log delivery from application traffic.",
+      "zh": "区分日志投递和业务流量。"
+    }
   },
   {
     "id": "aws-failure-domains",
     "title": "AWS · Checkout",
     "group": "AWS",
-    "alt": "Checkout and pricing stay in the same availability zone."
+    "alt": "Checkout and pricing stay in the same availability zone.",
+    "guide": "/examples/eks-failure-domains",
+    "change": {
+      "en": "Highlight the services affected by loss of zone A.",
+      "zh": "突出 A 区中断时受影响的服务。"
+    }
   },
   {
     "id": "azure-web",
     "title": "Azure · App Service",
     "group": "Azure",
-    "alt": "From Front Door to compute, storage and observability."
+    "alt": "From Front Door to compute, storage and observability.",
+    "guide": "/examples/azure-jobs",
+    "change": {
+      "en": "Emphasize the asynchronous path after the web response.",
+      "zh": "标出网页返回响应后异步执行的路径。"
+    }
   },
   {
     "id": "azure-recovery",
     "title": "Azure · Warm standby",
     "group": "Azure",
-    "alt": "The recovery site follows a second route."
+    "alt": "The recovery site follows a second route.",
+    "guide": "/guides/cloud-services",
+    "change": {
+      "en": "Use dashed lines for the standby region.",
+      "zh": "用虚线标出备用区域的路径。"
+    }
   },
   {
     "id": "azure-private-deployment",
     "title": "Azure · Deployment",
     "group": "Azure",
-    "alt": "The runner reaches the deployment endpoint privately."
+    "alt": "The runner reaches the deployment endpoint privately.",
+    "guide": "/guides/design-architecture-before-terraform",
+    "change": {
+      "en": "Trace the build runner to the private deployment endpoint.",
+      "zh": "追踪构建机到私有部署端点的路径。"
+    }
   },
   {
     "id": "azure-private-runtime",
     "title": "Azure · Private access",
     "group": "Azure",
-    "alt": "Inbound access and outbound integration use separate paths."
+    "alt": "Inbound access and outbound integration use separate paths.",
+    "guide": "/guides/design-architecture-before-terraform",
+    "change": {
+      "en": "Separate inbound requests from outbound integration.",
+      "zh": "用颜色区分入站请求和出站集成。"
+    }
   },
   {
     "id": "azure-reads",
     "title": "Azure · Read paths",
     "group": "Azure",
-    "alt": "Read through the cache or query the search index."
+    "alt": "Read through the cache or query the search index.",
+    "guide": "/examples/azure-jobs",
+    "change": {
+      "en": "Distinguish a Redis hit from an index lookup.",
+      "zh": "区分 Redis 命中与搜索索引查询。"
+    }
   },
   {
     "id": "azure-front-door",
     "title": "Azure · Front Door",
     "group": "Azure",
-    "alt": "Identity, DNS and origin lookups around a browser request."
+    "alt": "Identity, DNS and origin lookups around a browser request.",
+    "guide": "/examples/azure-jobs",
+    "change": {
+      "en": "Mark the DNS lookup separately from authentication.",
+      "zh": "分别标出 DNS 查询和身份验证。"
+    }
   },
   {
     "id": "azure-hub",
     "title": "Azure · Hub and spoke",
     "group": "Azure",
-    "alt": "Trace traffic through a virtual hub to the spokes."
+    "alt": "Trace traffic through a virtual hub to the spokes.",
+    "guide": "/solutions/azure-hub-spoke",
+    "change": {
+      "en": "Highlight the firewall hop between the two spokes.",
+      "zh": "突出两个分支网络之间的防火墙。"
+    }
   },
   {
     "id": "hybrid-tunnel",
     "title": "Azure · Hybrid DNS",
     "group": "Azure",
-    "alt": "Compare private DNS resolution with the VPN path."
+    "alt": "Compare private DNS resolution with the VPN path.",
+    "guide": "/examples/hybrid-tunnel",
+    "change": {
+      "en": "Separate DNS resolution from the VPN request path.",
+      "zh": "分开标记 DNS 解析和 VPN 请求。"
+    }
   },
   {
     "id": "gcp-pipeline",
     "title": "Google Cloud · Streaming",
     "group": "Google Cloud",
-    "alt": "Archive raw events and query processed data in BigQuery."
+    "alt": "Archive raw events and query processed data in BigQuery.",
+    "guide": "/examples/gcp-sensors",
+    "change": {
+      "en": "Highlight the path into BigQuery and dim the archive path.",
+      "zh": "突出写入 BigQuery 的路径，弱化归档线。"
+    }
   },
   {
     "id": "gcp-container",
     "title": "Google Cloud · GKE",
     "group": "Google Cloud",
-    "alt": "GKE reads from Cloud SQL and Cloud Storage."
+    "alt": "GKE reads from Cloud SQL and Cloud Storage.",
+    "guide": "/guides/cloud-services",
+    "change": {
+      "en": "Label the database and object reads from GKE separately.",
+      "zh": "分别标注 GKE 读取数据库和对象存储的连接。"
+    }
   },
   {
     "id": "gcp-regions",
     "title": "Google Cloud · Regional APIs",
     "group": "Google Cloud",
-    "alt": "A global endpoint routes to regional applications."
+    "alt": "A global endpoint routes to regional applications.",
+    "guide": "/guides/cloud-services",
+    "change": {
+      "en": "Highlight the western region and its local bucket.",
+      "zh": "突出西部区域及其本地存储桶。"
+    }
   },
   {
     "id": "data-pipeline",
     "title": "Data Pipeline",
     "group": "Data",
-    "alt": "Only orders that pass validation feed reports and risk features."
+    "alt": "Only orders that pass validation feed reports and risk features.",
+    "guide": "/integrations/cursor",
+    "change": {
+      "en": "Add Alerts after Risk features and leave Revenue BI alone.",
+      "zh": "从 Risk features 接出 Alerts，不改收入报表。"
+    }
   },
   {
     "id": "star-schema",
     "title": "Star Schema",
     "group": "Data",
-    "alt": "Sales measures and four dimensions."
+    "alt": "Sales measures and four dimensions.",
+    "guide": "/examples/star-schema",
+    "change": {
+      "en": "Emphasize the key joining sales to the product dimension.",
+      "zh": "突出销售事实与商品维度的关联键。"
+    }
   },
   {
     "id": "snowflake-schema",
     "title": "Snowflake Schema",
     "group": "Data",
-    "alt": "Product categories and store geography move into related tables."
+    "alt": "Product categories and store geography move into related tables.",
+    "guide": "/examples/snowflake-schema",
+    "change": {
+      "en": "Trace sales through products to categories.",
+      "zh": "标出从销售到商品再到品类的两跳关系。"
+    }
   },
   {
     "id": "kubernetes-ownership",
     "title": "Kubernetes · Ownership",
     "group": "Infrastructure",
-    "alt": "The controller owns both Pods."
+    "alt": "The controller owns both Pods.",
+    "guide": "/examples/kubernetes-architecture",
+    "change": {
+      "en": "Highlight the ReplicaSet that owns both Pods.",
+      "zh": "突出管理两个 Pod 的 ReplicaSet。"
+    }
   },
   {
     "id": "rag",
     "title": "Retrieval augmented generation",
     "group": "AI",
-    "alt": "A shared index joins document preparation and retrieval."
+    "alt": "A shared index joins document preparation and retrieval.",
+    "guide": "/examples/rag-pipeline",
+    "change": {
+      "en": "Highlight retrieval without lighting up document ingestion.",
+      "zh": "只突出检索，保留文档写入路径的原色。"
+    }
   },
   {
     "id": "report-generation",
     "title": "Background jobs",
     "group": "Infrastructure",
-    "alt": "Write the PDF before marking the job ready."
+    "alt": "Write the PDF before marking the job ready.",
+    "guide": "/examples/microservices",
+    "change": {
+      "en": "Number the file write and the completion signal in order.",
+      "zh": "按先后顺序为文件写入和完成通知编号。"
+    }
   },
   {
     "id": "home-lab",
     "title": "Home lab",
     "group": "Infrastructure",
-    "alt": "A camera and a sensor share one VLAN."
+    "alt": "A camera and a sensor share one VLAN.",
+    "guide": "/examples/home-lab",
+    "change": {
+      "en": "Trace just the camera feed to the recorder.",
+      "zh": "只突出摄像头到录像机的路径。"
+    }
   },
   {
     "id": "service-with-cache",
     "title": "Cache lookup",
     "group": "Infrastructure",
-    "alt": "An API reads from the cache or the database."
+    "alt": "An API reads from the cache or the database.",
+    "guide": "/guides/add-cache-without-reflow",
+    "change": {
+      "en": "Highlight the cache hit and dim the database fallback.",
+      "zh": "突出缓存命中，弱化回源数据库的连接。"
+    }
   }
 ]

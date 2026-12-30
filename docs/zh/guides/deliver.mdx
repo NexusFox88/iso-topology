@@ -1,0 +1,33 @@
+---
+title: "把布线图和汇报图交给不同的人"
+sidebarTitle: "导出与离线交付"
+description: "一份网络工程导出两张 SVG。交付前核对端口，保留可编辑工程，断网后也能打开。"
+---
+
+布线同事需要知道 C17 插在哪个端口，评审人关心旧交换机上还剩哪台机柜。下载[办公室网络工程](/assets/office-network/office-network.isotopo.json)，分别给他们看一张图。
+
+## 导出两份文件
+
+[安装 CLI](/zh/getting-started/01-install)，在下载目录里运行两条命令。
+
+```bash
+isotopo render --projection top office-network.isotopo.json plan
+isotopo render --projection iso office-network.isotopo.json racks
+```
+
+[![从 Build 02 沿橙色线追到 Access B 的平面接线图](/assets/office-network/office-network-flat.png)](/assets/office-network/office-network-flat.svg)
+
+**现场布线。** 打开 `plan/topology.svg`。从 Build 02 沿橙色线追到 Access B。对照[维护工单](/zh/solutions/office-network)核实端口 B08，再批准换线。
+
+[![Build 02 已经迁移，Rack A 仍在原网络上的等距图](/assets/office-network/office-network.png)](/assets/office-network/office-network.svg)
+
+**变更评审。** 打开 `racks/topology.svg`。Build 02 已经迁移，但 Rack A 仍依赖 Access A。现在关闭这台交换机，Rack A 会断网。
+
+## 交给同事前试一次断网
+
+把工程和两个输出目录一起复制到新文件夹。如果项目另外引用了本地图片，记得一起带走。断网后用浏览器打开两张 SVG，再用已安装的 `isotopo studio office-network.isotopo.json` 打开工程。重新核对 C17 和图标。只看图的同事收到这个例子的两份 SVG 就够了。
+
+[在 Git 中检查修改](/zh/articles/verify-architecture-diagram-changes) · [演示请求路径](/zh/guides/animate-a-path) · [换上自己的图标](/zh/examples/custom-logos)
+
+<link rel="alternate" hrefLang="en" href="https://iso-topology.beauty/guides/deliver" />
+<link rel="alternate" hrefLang="zh" href="https://iso-topology.beauty/zh/guides/deliver" />

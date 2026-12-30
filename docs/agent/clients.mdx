@@ -1,14 +1,14 @@
 ---
-title: "Connect the agent you already use"
-sidebarTitle: "Agent integrations"
+title: "Connect a local MCP server"
+sidebarTitle: "Optional MCP setup"
 description: "One-command setup for common coding agents, portable stdio MCP configuration, and a terminal-only path without assuming a harness."
 ---
+
+If you just want to draw or edit a diagram, [install the skill](/agent/skill). It can call the CLI directly. Use the settings below when your client needs to expose individual drawing tools over MCP.
 
 For a canvas next to your source, use the [VS Code extension](/integrations/vscode) or [Cursor Classic](/integrations/cursor). The connections below let an agent call the renderer.
 
 Install [iso-topology](/getting-started/01-install) once. Keep your existing agent and model account. The renderer needs no model API key; the agent handles the conversation and invokes local tools.
-
-Prefer a reusable drawing workflow? [Install draw-iso-diagram](/agent/skill). The skill can use your existing CLI or MCP; installing it does not require adding another MCP server.
 
 [Try a Claude Code session with the local CLI](/guides/claude-code-architecture-diagram).
 
@@ -45,6 +45,10 @@ isotopo setup cursor --print
 ```
 
 Every named client supports `--print`. It only emits the appropriate configuration. Cline and Windsurf use this import workflow by default because their active configuration can vary by host/version. OpenCode output targets v2's `mcp.servers`; for v1 put the same local server object directly under `mcp` according to that version's docs.
+
+### OpenCode 1.x
+
+On OpenCode 1.19.6, use `opencode debug skill` to check the local skill. For MCP, run `isotopo setup opencode --print` and copy the `mcp.servers.isotopo` object into `mcp.isotopo` in your project's `opencode.json`. Preserve the other entries. Check for `isotopo connected` with `opencode mcp list`. This release rejects the v2 `--global` option.
 
 ### Cline CLI
 

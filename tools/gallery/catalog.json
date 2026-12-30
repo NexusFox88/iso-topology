@@ -12,7 +12,12 @@
     "edit_node": "dispatch",
     "request": "Read the SVGs in the local brand/ folder. Ask which service to change if the mapping is unclear. Replace the Kite Hub mark with our own logo and rename the hub. Embed the SVG bytes in the node icon as a data URI. Keep all six links and the current layout. Reopen a copy of the project in an empty folder without the original logos and check every mark.",
     "featured": true,
-    "request_summary_zh": "读取本地品牌目录，替换调度中心的 Logo 并离线重开。"
+    "request_summary_zh": "读取本地品牌目录，替换调度中心的 Logo 并离线重开。",
+    "zh": {
+      "title": "企业自有图标",
+      "question": "换掉承运商标志，交给没有原始素材的同事。",
+      "request": "给调度中心换一个本地标志。把项目复制到没有素材目录的电脑，检查图标和线路。"
+    }
   },
   {
     "id": "posthog-event-factory",
@@ -26,7 +31,12 @@
     "edit_node": "cdp",
     "request": "Adapt the event sources to our application. Keep analytics ingestion, replay storage and feature-flag evaluation as distinct paths. Keep capture red, processing orange and storage blue.",
     "featured": false,
-    "request_summary_zh": "把事件来源换成我们的应用。"
+    "request_summary_zh": "把事件来源换成我们的应用。",
+    "zh": {
+      "title": "PostHog 事件分析",
+      "question": "为什么看得见事件却看不到会话回放？",
+      "request": "把一个 Web 事件源换成移动端。检查分析写入、回放存储和功能开关三条路径仍然独立。"
+    }
   },
   {
     "id": "langchain-agent-loop",
@@ -40,7 +50,12 @@
     "edit_node": "model",
     "request": "Add a retrieval tool to this LangChain application. Keep the LangGraph execution loop, thread state and persistence boundary. Use ice blue for the active loop and slate for checkpoints.",
     "featured": false,
-    "request_summary_zh": "给这个 LangChain 应用加一个检索工具。"
+    "request_summary_zh": "给这个 LangChain 应用加一个检索工具。",
+    "zh": {
+      "title": "LangChain 与检查点",
+      "question": "工具返回结果后，谁来决定下一步？",
+      "request": "加入检索工具。保持工具结果回到模型的循环，保留会话状态和检查点边界。"
+    }
   },
   {
     "id": "microservices",
@@ -54,7 +69,12 @@
     "edit_node": "worker",
     "request": "Adapt this PDF generation workflow to our report. Keep durable submission, background generation and result retrieval as separate views. Publish the file before marking its job ready. Preserve job identity and describe idempotent retries; keep the bold print-like visual treatment.",
     "featured": false,
-    "request_summary_zh": "把这个 PDF 生成流程改成我们的报表流程。"
+    "request_summary_zh": "把这个 PDF 生成流程改成我们的报表流程。",
+    "zh": {
+      "title": "异步生成报表",
+      "question": "任务什么时候才可以标成完成？",
+      "request": "把 PDF 改成导出对账单。标出写文件和更新状态的先后，保留后台执行与下载两个阶段。"
+    }
   },
   {
     "id": "tenant-isolation",
@@ -67,7 +87,12 @@
     "page": "/examples/multi-tenant-saas",
     "edit_node": "gateway",
     "request": "Add Tenant C with its own workload and database. Keep the shared gateway and identity service. Preserve Tenant A and B, and show no cross-tenant data access.",
-    "featured": false
+    "featured": false,
+    "zh": {
+      "title": "多租户 SaaS",
+      "question": "共用一个入口，怎样避免读错租户的数据？",
+      "request": "新增租户 C，使用独立服务与数据库。保留共享网关和身份服务，检查租户 A、B 没有连到 C 的库。"
+    }
   },
   {
     "id": "azure-private-app",
@@ -80,7 +105,12 @@
     "page": "/guides/design-architecture-before-terraform",
     "edit_node": "app",
     "request": "Replace App Service with the name of our internal app. Preserve inbound and outbound paths, then create a separate CI deployment view with the same app identity.",
-    "featured": false
+    "featured": false,
+    "zh": {
+      "title": "Azure 私有应用",
+      "question": "用户请求与部署流量分别从哪里进入？",
+      "request": "按本地环境命名部署端点。分别追踪用户请求、应用出站和部署路径。"
+    }
   },
   {
     "id": "duckdb-analysis",
@@ -93,7 +123,12 @@
     "page": "/examples/duckdb-file-analysis",
     "edit_node": "duckdb",
     "request": "Adapt the CSV and Parquet inputs to our files. Keep DuckDB as an embedded analysis engine, preserve file-to-query relationships, and show the result consumer we actually use.",
-    "featured": false
+    "featured": false,
+    "zh": {
+      "title": "DuckDB 文件分析",
+      "question": "一条本地查询依赖哪些源文件？",
+      "request": "替换 CSV 和 Parquet 文件名。保留嵌入式查询边界，检查报表仍来自相同查询。"
+    }
   },
   {
     "id": "aws-two-az",
@@ -107,7 +142,12 @@
     "edit_node": "alb",
     "request": "Rename Checkout and Pricing to our services. Keep the two availability-zone boundaries and original AWS icons. Export an isometric and a top-down view of the same graph.",
     "featured": false,
-    "request_summary_zh": "把 Checkout 和 Pricing 换成我们的服务。"
+    "request_summary_zh": "把 Checkout 和 Pricing 换成我们的服务。",
+    "zh": {
+      "title": "AWS 双可用区",
+      "question": "失去一个可用区后，哪些组件还能响应？",
+      "request": "在副本上标记一个可用区不可用，指出仍有可用目标的路径。"
+    }
   },
   {
     "id": "kubernetes-routing",
@@ -120,7 +160,12 @@
     "page": "/examples/kubernetes-architecture",
     "edit_node": "service",
     "request": "Add a third Pod behind the Service. Keep request routing separate from Deployment and ReplicaSet ownership; create an ownership view if needed.",
-    "featured": false
+    "featured": false,
+    "zh": {
+      "title": "Kubernetes 服务",
+      "question": "是谁创建 Pod，又是谁把流量送过去？",
+      "request": "分别标记控制器归属与请求路径。检查 Service 不会出现在控制器归属链中。"
+    }
   },
   {
     "id": "regional-recovery",
@@ -133,7 +178,12 @@
     "page": "/examples/regional-disaster-recovery",
     "edit_node": "entry",
     "request": "Rename the regions to our deployment regions. Preserve asynchronous replication in the normal view. Create a second view that fences the old writer, promotes the replica, and redirects traffic only after health and capacity checks.",
-    "featured": false
+    "featured": false,
+    "zh": {
+      "title": "区域故障恢复",
+      "question": "切换写入前，如何确认旧主库已经停止接收写入？",
+      "request": "保留正常情况下的异步复制图，再画切换方案。标明旧主库停止写入和备用区域开始接收流量的顺序。"
+    }
   },
   {
     "id": "webhook-recovery",
@@ -146,7 +196,12 @@
     "page": "/examples/webhook-failure-handling",
     "edit_node": "worker",
     "request": "Adapt this to our event provider. Keep signature rejection separate from processing failure, acknowledge only after durable receipt, and show the exhausted-retry destination. Record deduplication and safe replay as implementation decisions.",
-    "featured": false
+    "featured": false,
+    "zh": {
+      "title": "Webhook 失败处理",
+      "question": "签名错误和重试耗尽应该去同一个地方吗？",
+      "request": "替换事件提供方，把签名拒绝与处理失败分开，持久化以后才确认接收。"
+    }
   },
   {
     "id": "catalog-migration",
@@ -159,7 +214,12 @@
     "page": "/guides/current-and-target-architecture",
     "edit_node": "router",
     "request": "Adapt the catalog-read canary to our application. Keep orders and writes with the old system. Preserve shared component IDs and positions across current, canary and target views; record data freshness and rollback gates.",
-    "featured": false
+    "featured": false,
+    "zh": {
+      "title": "服务迁移",
+      "question": "5% 灰度期间，哪些请求还走旧服务？",
+      "request": "标记灰度流量，其余保留在原路径。切换前后核对调用目标。"
+    }
   },
   {
     "id": "clickhouse-analytics",
@@ -173,7 +233,12 @@
     "edit_node": "chhead",
     "request": "Replace the ingestion sources and query clients with ours. Keep the central ClickHouse role, distinguish ingestion from reads, and label the actual protocols where known.",
     "featured": false,
-    "request_summary_zh": "把采集源和查询客户端换成我们的。"
+    "request_summary_zh": "把采集源和查询客户端换成我们的。",
+    "zh": {
+      "title": "ClickHouse 分析平台",
+      "question": "数据写入和报表查询分别由谁发起？",
+      "request": "替换一个采集源和一个查询客户端，保留写入与查询的方向。"
+    }
   },
   {
     "id": "rag-two-paths",
@@ -187,7 +252,12 @@
     "edit_node": "retriever",
     "request": "Adapt this RAG diagram to our document sources. Show indexing separately from query-time retrieval. Rename the retriever to Hybrid Retriever and preserve its incoming and outgoing relationships. Keep the translucent gradients, bright face edges and separate indexing/query colors.",
     "featured": false,
-    "request_summary_zh": "把这个 RAG 架构改为使用我们的文档来源。"
+    "request_summary_zh": "把这个 RAG 架构改为使用我们的文档来源。",
+    "zh": {
+      "title": "文档检索与回答",
+      "question": "回答过时，先查文档更新还是在线检索？",
+      "request": "加一份文档来源，检查它只进入索引构建链，在线请求不应直接访问原文件。"
+    }
   },
   {
     "id": "lakehouse-serving",
@@ -200,7 +270,12 @@
     "page": "/examples/lakehouse-model-serving",
     "edit_node": "lakehouse",
     "request": "Replace the sample ingestion and serving components with ours. Preserve the lakehouse, model-serving and agent-application boundaries. Explain which arrows carry data and which invoke a model.",
-    "featured": false
+    "featured": false,
+    "zh": {
+      "title": "湖仓与模型服务",
+      "question": "训练数据和在线请求在哪里分开？",
+      "request": "增加一个批量数据源，保留训练与服务之间的边界，检查在线请求不会经过训练任务。"
+    }
   },
   {
     "id": "star-schema",
@@ -214,7 +289,12 @@
     "edit_node": "fact_sales",
     "request": "Add a sales-channel dimension to this order-line star schema. Keep the fact grain, measures and existing dimension keys. Update the diagram and matching SQL example; verify a dimension join does not duplicate facts. Preserve the isometric projection, horizontal captions and existing base table positions. Keep the field-reference view and SQL consistent with any relationship changes.",
     "featured": false,
-    "request_summary_zh": "给这个订单明细星型模型加一个销售渠道维度。"
+    "request_summary_zh": "给这个订单明细星型模型加一个销售渠道维度。",
+    "zh": {
+      "title": "星型模型",
+      "question": "同一笔销售由哪些维度描述？",
+      "request": "为销售增加一个门店属性。保留事实表粒度，检查维度表和事实表之间的键。"
+    }
   },
   {
     "id": "snowflake-schema",
@@ -228,7 +308,12 @@
     "edit_node": "fact_sales",
     "request": "Adapt this normalized dimensional schema to our catalog and store geography. Preserve the order-line grain and fact measures; keep every foreign key pointing to a unique dimension key. Compare the query path with the star schema. Preserve the isometric projection, horizontal captions and existing base table positions. Keep the field-reference view and SQL consistent with any relationship changes.",
     "featured": false,
-    "request_summary_zh": "把这个雪花模型改成我们的商品目录和门店地域结构。"
+    "request_summary_zh": "把这个雪花模型改成我们的商品目录和门店地域结构。",
+    "zh": {
+      "title": "雪花模型",
+      "question": "从销售追到品类，需要几次连接？",
+      "request": "为产品类别增加一个属性，保留商品与类别之间的关系，检查事实表没有新增捷径。"
+    }
   },
   {
     "id": "data-pipeline",
@@ -242,7 +327,12 @@
     "edit_node": "checks",
     "request": "Adapt this order-event pipeline to our data. Preserve the replayable raw input, quality gate, quarantine branch and two downstream consumers. Add a schema-version check and explain how corrected rejected records re-enter validation.",
     "featured": false,
-    "request_summary_zh": "把这个订单事件管道改成处理我们的数据。"
+    "request_summary_zh": "把这个订单事件管道改成处理我们的数据。",
+    "zh": {
+      "title": "数据管道",
+      "question": "哪些事件能进入报表，哪些必须隔离？",
+      "request": "沿着质量检查标记合格与隔离分支。确认报表只消费通过检查的数据。"
+    }
   },
   {
     "id": "duckdb-workbench",
@@ -256,7 +346,12 @@
     "edit_node": "duckdb",
     "request": "Replace the input files with our Parquet datasets. Keep DuckDB inside the Python process and preserve result exports. Reserve yellow for DuckDB and its SQL process. Keep files and results neutral.",
     "featured": true,
-    "request_summary_zh": "把输入文件换成我们的 Parquet 数据集。"
+    "request_summary_zh": "把输入文件换成我们的 Parquet 数据集。",
+    "zh": {
+      "title": "DuckDB 工作台",
+      "question": "本地文件与对象存储在哪里汇合？",
+      "request": "换一个对象存储输入。保持 DuckDB 在进程内执行，标明导出结果供谁消费。"
+    }
   },
   {
     "id": "e2b-code-lab",
@@ -270,7 +365,12 @@
     "edit_node": "code",
     "request": "Add a dataset upload and a generated chart to this E2B workflow. Keep agent orchestration outside the sandbox and code, packages, shell and working files inside. Keep the sandbox orange and external components graphite.",
     "featured": false,
-    "request_summary_zh": "给这个 E2B 工作流加上数据集上传和图表生成。"
+    "request_summary_zh": "给这个 E2B 工作流加上数据集上传和图表生成。",
+    "zh": {
+      "title": "E2B 沙箱",
+      "question": "执行不受信任的代码时，结果如何回到应用？",
+      "request": "标记一次代码执行的输入和输出，区分沙箱里的临时文件与应用需要保存的结果。"
+    }
   },
   {
     "id": "daytona-dev-workspace",
@@ -284,7 +384,12 @@
     "edit_node": "exec",
     "request": "Adapt the workspace to our repository and development command. Keep process execution, tests, artifacts and a signed preview as separate operations. Use blue for the workspace and graphite for external modules.",
     "featured": false,
-    "request_summary_zh": "把工作区改成我们的代码仓库和开发命令。"
+    "request_summary_zh": "把工作区改成我们的代码仓库和开发命令。",
+    "zh": {
+      "title": "Daytona 开发环境",
+      "question": "代码检出以后，预览来自哪个工作区？",
+      "request": "把示例仓库改成前端项目，标出测试失败时应停止的预览路径。"
+    }
   },
   {
     "id": "deepseek-tool-loop",
@@ -298,7 +403,12 @@
     "edit_node": "orchestrator",
     "request": "Replace the Search tool with our retrieval service. Keep DeepSeek API calls separate from host-executed tools and preserve the messages that carry tool results into the next call. Keep the API in cobalt and the external tools in slate on a pale canvas.",
     "featured": false,
-    "request_summary_zh": "把 Search 工具换成我们的检索服务。"
+    "request_summary_zh": "把 Search 工具换成我们的检索服务。",
+    "zh": {
+      "title": "DeepSeek 工具调用",
+      "question": "模型提出调用请求之后，谁真正执行工具？",
+      "request": "为工具调用增加失败返回路径，保留宿主执行和模型继续回答的边界。"
+    }
   },
   {
     "id": "aws-confluence",
@@ -312,7 +422,12 @@
     "edit_node": "wiki_b",
     "request": "Rename Confluence B to Wiki B. Keep both application nodes in the scaling group. Confirm that both still write to Primary and that only Primary replicates to Standby.",
     "featured": true,
-    "request_summary_zh": "给 B 区的应用改名，核对两个可用区的写入路径。"
+    "request_summary_zh": "给 B 区的应用改名，核对两个可用区的写入路径。",
+    "zh": {
+      "title": "AWS 上的 Confluence",
+      "question": "第二个可用区的请求写到哪里？",
+      "request": "追踪第二个可用区到主库的写入。保留备用数据库的角色。"
+    }
   },
   {
     "id": "azure-jobs",
@@ -326,7 +441,12 @@
     "edit_node": "worker",
     "request": "Duplicate the Jobs group as an isolated staging lane. Keep its two internal links. Do not copy the production SQL or diagnostics connections. Show the added and preserved links with isotopo review.",
     "featured": false,
-    "request_summary_zh": "复制后台任务组，保留内部连线，隔离生产数据库和诊断通道。"
+    "request_summary_zh": "复制后台任务组，保留内部连线，隔离生产数据库和诊断通道。",
+    "zh": {
+      "title": "Azure 后台任务",
+      "question": "收到 202 后，导出还可能在哪一步失败？",
+      "request": "标出已入队但仍未完成的任务。保留独立的遥测连接。"
+    }
   },
   {
     "id": "gcp-sensors",
@@ -340,7 +460,12 @@
     "edit_node": "meter",
     "request": "Rename Meter to Pump 2. Keep the BLE gateway on the sensor branch only. Verify that Pub/Sub still feeds Dataflow and both the archive and analytics outputs remain connected.",
     "featured": false,
-    "request_summary_zh": "给 HTTPS 电表改名，保留 BLE 网关和两条输出路径。"
+    "request_summary_zh": "给 HTTPS 电表改名，保留 BLE 网关和两条输出路径。",
+    "zh": {
+      "title": "Google Cloud 传感器",
+      "question": "蓝牙与 HTTPS 数据从哪里开始共用管道？",
+      "request": "新增一个经网关上报的传感器。保留原始存储和分析分支。"
+    }
   },
   {
     "id": "hybrid-tunnel",
@@ -354,7 +479,12 @@
     "edit_node": "dns",
     "request": "Show a broken DNS forwarding path by removing just the link from Local DNS to DNS inbound in a copy. Preserve the VPN path and check the diff against the original.",
     "featured": false,
-    "request_summary_zh": "只移除 DNS 转发关系，检查 VPN 路径是否保持不变。"
+    "request_summary_zh": "只移除 DNS 转发关系，检查 VPN 路径是否保持不变。",
+    "zh": {
+      "title": "混合网络与 DNS",
+      "question": "VPN 可达时，域名为什么还会解析失败？",
+      "request": "分别高亮一次域名解析和一次业务请求，标出两条路径的边界。"
+    }
   },
   {
     "id": "home-lab",
@@ -368,6 +498,11 @@
     "edit_node": "camera",
     "request": "Add a second camera in the IoT zone. Have Recorder initiate the new connection. Keep the phone on the recorder path and preserve the sensor flow.",
     "featured": false,
-    "request_summary_zh": "在 IoT 区加一台摄像头，让录像机主动连接它。"
+    "request_summary_zh": "在 IoT 区加一台摄像头，让录像机主动连接它。",
+    "zh": {
+      "title": "家庭网络",
+      "question": "摄像头和传感器共用网段，会访问同一台设备吗？",
+      "request": "追踪摄像头到录像机的路径，保留传感器到消息服务的连接。"
+    }
   }
 ]

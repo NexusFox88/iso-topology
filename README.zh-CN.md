@@ -64,7 +64,7 @@
 
 ## 让 Agent 画第一张图
 
-用 Claude Code？[一起安装绘图 Skill 和本地 MCP 服务](https://github.com/NexusFox88/iso-topology-skills#claude-code-plugin)。
+Codex、Claude Code、Cursor、Pi 和 OpenCode 都可以用[同一份绘图 Skill](https://iso-topology.beauty/zh/agent/skill)。[查看各客户端如何加载它](https://iso-topology.beauty/zh/agent/compatibility)。
 
 在项目目录中打开能运行命令、读写文件的编程 Agent，把这段话发给它。如果经常画图，也可以[安装绘图 Skill](#给-agent-安装绘图-skill)。
 
@@ -101,7 +101,7 @@ isotopo doctor
 可选的 `draw-iso-diagram` 会指导 Agent 排版、检查成图和修改已有项目。在项目目录运行下面的命令，选择 Agent 和安装范围，然后开启新会话。
 
 ```bash
-npx --yes skills@latest add NexusFox88/iso-topology-skills --skill draw-iso-diagram
+npx skills add NexusFox88/iso-topology-skills --skill draw-iso-diagram
 ```
 
 在绘图需求前加一句“使用 draw-iso-diagram”。Skill 会优先使用已连接的 MCP 或本地 CLI，缺少渲染器时，Agent 可以按随包指引安装。
@@ -139,10 +139,10 @@ isotopo studio jobs.isotopo.json
 
 拖动节点，或调整一条连线。Studio 会把修改写回打开的文件。等界面显示已保存，让 Agent 重新读取这份文件，再改下一处。
 
-- [看 Codex、Studio 和 Claude Code 怎么接力改图](https://iso-topology.beauty/agent/skill-handoff)。在 Studio 里把节点改名为 **Trace store** 并拖到新位置，下一位 Agent 继续编辑时保留了名称和位置。
+- [看 Codex、Studio 和 Claude Code 怎么接力改图](https://iso-topology.beauty/zh/agent/skill-handoff)。在 Studio 里把节点改名为 **Trace store** 并拖到新位置，下一位 Agent 继续编辑时保留了名称和位置。
 - [用自己的 Logo 画物流架构图](https://iso-topology.beauty/zh/examples/custom-logos)。在 Studio 里替换调度中心的标志。[Kite 项目](docs/assets/kite/kite.isotopo.json)内嵌了七个 SVG，同事离线打开时只需要项目文件。
 
-[Studio 操作指南](https://iso-topology.beauty/zh/guides/studio) · [保留手动布局](https://iso-topology.beauty/guides/preserve-diagram-layout) · [Codex 操作记录](https://iso-topology.beauty/agent/skill-session)
+[Studio 操作指南](https://iso-topology.beauty/zh/guides/studio) · [保留手动布局](https://iso-topology.beauty/zh/guides/preserve-diagram-layout) · [Codex 操作记录](https://iso-topology.beauty/zh/agent/skill-session)
 
 <a id="让视觉结构解释系统结构"></a>
 

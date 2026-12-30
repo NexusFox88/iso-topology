@@ -48,80 +48,79 @@
             "tab": "Docs",
             "groups": [
               {
-                "group": "Get started",
+                "group": "Start here",
                 "pages": [
+                  "start",
                   "quickstart",
+                  "guides/projects",
                   "concepts/what-is-iso-topology",
                   "getting-started/01-install",
                   "concepts/features-and-limits"
                 ]
               },
               {
-                "group": "Guides",
+                "group": "Create a diagram",
                 "pages": [
-                  {
-                    "group": "Create a diagram",
-                    "pages": [
-                      "guides/cli-quickstart",
-                      "guides/studio",
-                      "guides/choose-format",
-                      "getting-started/02-first-scene",
-                      "getting-started/03-grouping",
-                      "getting-started/04-replicas-annotations",
-                      "guides/architecture-diagrams-from-code",
-                      "guides/ai-architecture-diagram-workflow"
-                    ]
-                  },
-                  {
-                    "group": "Layout & styling",
-                    "pages": [
-                      "concepts/source-and-layout",
-                      "guides/layout",
-                      "guides/connections",
-                      "guides/styling",
-                      "guides/animate-a-path"
-                    ]
-                  },
-                  {
-                    "group": "Cloud architecture",
-                    "pages": [
-                      "guides/agent-isometric-cloud-architecture",
-                      "guides/cloud-services",
-                      "guides/design-architecture-before-terraform"
-                    ]
-                  },
-                  {
-                    "group": "Views & trade-offs",
-                    "pages": [
-                      "guides/choose-architecture-view",
-                      "concepts/why-isometric",
-                      "guides/open-source-architecture-diagram-tools"
-                    ]
-                  },
-                  {
-                    "group": "Review changes",
-                    "pages": [
-                      "guides/edit-ai-generated-diagrams",
-                      "guides/add-cache-without-reflow",
-                      "guides/preserve-diagram-layout",
-                      "guides/keep-diagram-views-consistent",
-                      "guides/current-and-target-architecture",
-                      "guides/switch-shutdown"
-                    ]
-                  },
-                  {
-                    "group": "Validate & publish",
-                    "pages": [
-                      "guides/quality",
-                      "getting-started/05-publishing",
-                      "evaluation"
-                    ]
-                  }
+                  "guides/architecture-diagrams-from-code",
+                  "guides/cli-quickstart",
+                  "guides/choose-format",
+                  "getting-started/02-first-scene",
+                  "getting-started/03-grouping",
+                  "getting-started/04-replicas-annotations",
+                  "guides/ai-architecture-diagram-workflow"
+                ]
+              },
+              {
+                "group": "Edit in Studio",
+                "pages": [
+                  "guides/manual-quickstart",
+                  "guides/studio",
+                  "guides/connections",
+                  "guides/preserve-diagram-layout",
+                  "concepts/source-and-layout",
+                  "guides/layout"
+                ]
+              },
+              {
+                "group": "Design & presentation",
+                "pages": [
+                  "guides/choose-architecture-view",
+                  "guides/styling",
+                  "guides/animate-a-path",
+                  "concepts/why-isometric",
+                  "guides/open-source-architecture-diagram-tools"
+                ]
+              },
+              {
+                "group": "Cloud infrastructure",
+                "pages": [
+                  "guides/agent-isometric-cloud-architecture",
+                  "guides/cloud-services",
+                  "guides/design-architecture-before-terraform"
+                ]
+              },
+              {
+                "group": "Maintain & review",
+                "pages": [
+                  "guides/edit-ai-generated-diagrams",
+                  "guides/add-cache-without-reflow",
+                  "guides/keep-diagram-views-consistent",
+                  "guides/current-and-target-architecture",
+                  "guides/switch-shutdown",
+                  "guides/quality"
+                ]
+              },
+              {
+                "group": "Share & deliver",
+                "pages": [
+                  "guides/deliver",
+                  "getting-started/05-publishing"
                 ]
               },
               {
                 "group": "Help",
                 "pages": [
+                  "evaluation",
                   "guides/local-rendering-and-data",
                   "guides/troubleshooting",
                   "guides/faq"
@@ -141,8 +140,8 @@
               {
                 "group": "Coding agents",
                 "pages": [
-                  "agent/clients",
                   "agent/skill",
+                  "agent/compatibility",
                   "guides/claude-code-architecture-diagram",
                   "agent/skill-session",
                   "agent/skill-handoff"
@@ -154,6 +153,13 @@
                   "integrations/vscode",
                   "integrations/cursor",
                   "integrations/obsidian"
+                ]
+              },
+              {
+                "group": "Automation & SDKs",
+                "pages": [
+                  "guides/embed",
+                  "agent/clients"
                 ]
               }
             ]
@@ -376,53 +382,64 @@
             "tab": "文档",
             "groups": [
               {
-                "group": "快速入门",
+                "group": "从这里开始",
                 "pages": [
+                  "zh/start",
                   "zh/quickstart",
-                  "zh/guides/manual-quickstart",
+                  "zh/guides/projects",
                   "zh/concepts/what-is-iso-topology",
                   "zh/getting-started/01-install"
                 ]
               },
               {
-                "group": "使用指南",
+                "group": "创建架构图",
                 "pages": [
-                  {
-                    "group": "创建架构图",
-                    "pages": [
-                      "zh/guides/cli-quickstart",
-                      "zh/guides/studio",
-                      "zh/guides/build",
-                      "zh/guides/architecture-diagrams-from-code",
-                      "zh/guides/animate-a-path"
-                    ]
-                  },
-                  {
-                    "group": "视图与工具选择",
-                    "pages": [
-                      "zh/guides/choose-architecture-view",
-                      "zh/concepts/why-isometric",
-                      "zh/guides/open-source-architecture-diagram-tools"
-                    ]
-                  },
-                  {
-                    "group": "云架构",
-                    "pages": [
-                      "zh/guides/agent-isometric-cloud-architecture",
-                      "zh/guides/cloud-services",
-                      "zh/guides/design-architecture-before-terraform"
-                    ]
-                  },
-                  {
-                    "group": "评审架构变更",
-                    "pages": [
-                      "zh/guides/edit-ai-generated-diagrams",
-                      "zh/guides/add-cache-without-reflow",
-                      "zh/guides/keep-diagram-views-consistent",
-                      "zh/guides/current-and-target-architecture",
-                      "zh/guides/switch-shutdown"
-                    ]
-                  }
+                  "zh/guides/architecture-diagrams-from-code",
+                  "zh/guides/cli-quickstart",
+                  "zh/guides/build"
+                ]
+              },
+              {
+                "group": "在 Studio 中编辑",
+                "pages": [
+                  "zh/guides/manual-quickstart",
+                  "zh/guides/studio",
+                  "zh/guides/connections",
+                  "zh/guides/preserve-diagram-layout"
+                ]
+              },
+              {
+                "group": "外观与演示",
+                "pages": [
+                  "zh/guides/choose-architecture-view",
+                  "zh/guides/styling",
+                  "zh/guides/animate-a-path",
+                  "zh/concepts/why-isometric",
+                  "zh/guides/open-source-architecture-diagram-tools"
+                ]
+              },
+              {
+                "group": "云基础设施",
+                "pages": [
+                  "zh/guides/agent-isometric-cloud-architecture",
+                  "zh/guides/cloud-services",
+                  "zh/guides/design-architecture-before-terraform"
+                ]
+              },
+              {
+                "group": "维护和评审",
+                "pages": [
+                  "zh/guides/edit-ai-generated-diagrams",
+                  "zh/guides/add-cache-without-reflow",
+                  "zh/guides/keep-diagram-views-consistent",
+                  "zh/guides/current-and-target-architecture",
+                  "zh/guides/switch-shutdown"
+                ]
+              },
+              {
+                "group": "分享与交付",
+                "pages": [
+                  "zh/guides/deliver"
                 ]
               },
               {
@@ -447,9 +464,11 @@
               {
                 "group": "编程 Agent",
                 "pages": [
-                  "zh/guides/agent-clients",
                   "zh/agent/skill",
-                  "zh/guides/claude-code-architecture-diagram"
+                  "zh/agent/compatibility",
+                  "zh/guides/claude-code-architecture-diagram",
+                  "zh/agent/skill-session",
+                  "zh/agent/skill-handoff"
                 ]
               },
               {
@@ -458,6 +477,13 @@
                   "zh/integrations/vscode",
                   "zh/integrations/cursor",
                   "zh/integrations/obsidian"
+                ]
+              },
+              {
+                "group": "自动化与 SDK",
+                "pages": [
+                  "zh/guides/embed",
+                  "zh/guides/agent-clients"
                 ]
               }
             ]
@@ -501,7 +527,9 @@
                     "pages": [
                       "zh/examples/aws-confluence",
                       "zh/examples/azure-jobs",
-                      "zh/examples/gcp-sensors"
+                      "zh/examples/azure-private-link-dns",
+                      "zh/examples/gcp-sensors",
+                      "zh/examples/google-cloud-rag-evaluation"
                     ]
                   },
                   {
@@ -510,22 +538,58 @@
                       "zh/examples/hybrid-tunnel",
                       "zh/examples/home-lab",
                       "zh/examples/kubernetes-architecture",
-                      "zh/examples/eks-failure-domains"
+                      "zh/examples/eks-failure-domains",
+                      "zh/examples/regional-disaster-recovery"
                     ]
                   },
                   {
                     "group": "应用系统",
                     "pages": [
+                      "zh/examples/multi-tenant-saas",
+                      "zh/examples/microservices",
+                      "zh/examples/webhook-failure-handling",
+                      "zh/examples/layered-platform",
+                      "zh/examples/posthog-event-factory",
                       "zh/examples/custom-logos"
                     ]
                   },
                   {
                     "group": "AI Agent",
                     "pages": [
+                      "zh/examples/deepseek-tool-loop",
+                      "zh/examples/e2b-code-lab",
+                      "zh/examples/daytona-dev-workspace",
+                      "zh/examples/langchain-agent-architecture",
+                      "zh/examples/langchain-agent-loop",
                       "zh/examples/langchain-sql-agent",
                       "zh/examples/langchain-multi-agent"
                     ]
+                  },
+                  {
+                    "group": "分析与数据",
+                    "pages": [
+                      "zh/examples/duckdb-file-analysis",
+                      "zh/examples/duckdb-workbench",
+                      "zh/examples/duckdb-analytics-ecosystem",
+                      "zh/examples/clickhouse-architecture",
+                      "zh/examples/star-schema",
+                      "zh/examples/snowflake-schema",
+                      "zh/examples/data-pipeline"
+                    ]
+                  },
+                  {
+                    "group": "机器学习管道",
+                    "pages": [
+                      "zh/examples/rag-pipeline",
+                      "zh/examples/lakehouse-model-serving"
+                    ]
                   }
+                ]
+              },
+              {
+                "group": "使用模板",
+                "pages": [
+                  "zh/guides/start-from-gallery"
                 ]
               }
             ]

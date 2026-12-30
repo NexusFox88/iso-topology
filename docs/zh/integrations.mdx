@@ -1,59 +1,58 @@
 ---
-title: "工具集成"
+title: "在常用工具里画架构图"
 sidebarTitle: "工具集成"
-description: "用编程 Agent 画图，在编辑器里核对改动，或在笔记中引用同一份工程。"
+description: "给编程助手安装绘图 Skill，用 VS Code 或 Cursor 检查改动，在 Obsidian 引用同一份工程，或通过 CI 更新图片。"
 mode: "custom"
 ---
 
 <div className="iso-gallery iso-directory iso-integrations" lang="zh" data-home-path="/zh/integrations">
-<div className="iso-directory-head">
-<h1>工具集成</h1>
-<p>用编程 Agent 画图，在编辑器里核对改动，或在笔记中引用同一份工程。</p>
+<section id="agents" className="iso-desk">
+<div className="iso-desk-body">
+<h1>用熟悉的 Agent 画图</h1>
+<p>让 Agent 从代码里找出一次请求经过的服务，画出调用路径，检查连线，再把图存成可编辑工程。</p>
+<div className="iso-skill-install">
+<h2>安装绘图 Skill</h2>
+<div className="iso-shell"><code>{"npx skills add NexusFox88/iso-topology-skills --skill draw-iso-diagram"}</code><button type="button" data-iso-copy="" aria-live="polite" aria-label="复制 Skill 安装命令">复制</button></div>
+<p>在项目目录的终端运行，选择你的 Agent。新开一个会话，请它使用 draw-iso-diagram。</p>
 </div>
-<div role="navigation" className="iso-index-nav" aria-label="选择接入方式">
-<a href="#agents">编程 Agent</a>
-<a href="#editors">编辑器与笔记</a>
-<a href="#tools">命令行与自动化</a>
+<div className="iso-connect-links"><a href="/zh/quickstart">画第一张图 →</a><a href="/zh/agent/skill">让 Agent 安装 ↗</a></div>
 </div>
-<section id="agents" className="iso-connect">
-<div>
-<h2>编程 Agent</h2>
-<p>先安装 CLI，运行对应命令，再新开一次会话。若只想预览配置，在命令末尾加 `--print`。</p>
-<a href="/zh/getting-started/01-install">安装命令行工具 →</a>
+<div className="iso-desk-film">
+<div className="iso-playback">
+<video data-caption-zh="https://nexusfox88.github.io/iso-topology/files/b415fe7f7551066a5959ce159593d5cc6b9c4c85bac8e7804d0ea7892d88834f/zh.vtt" data-caption-en="https://nexusfox88.github.io/iso-topology/files/d310b6995f610ea14090705b63978821ba9574a3b1db42e8bbba9e13b93311e8/en.vtt" controls playsInline preload="none" crossOrigin="anonymous" poster="/assets/claude-code/queued.png" aria-label="从运单代码到 Studio 改名、拖动和保存">
+<source src="/assets/claude-code/flow.mp4" type="video/mp4" />
+<track kind="captions" src="https://nexusfox88.github.io/iso-topology/files/b415fe7f7551066a5959ce159593d5cc6b9c4c85bac8e7804d0ea7892d88834f/zh.vtt" default srcLang="zh" label="中文" />
+<track kind="captions" src="https://nexusfox88.github.io/iso-topology/files/d310b6995f610ea14090705b63978821ba9574a3b1db42e8bbba9e13b93311e8/en.vtt" srcLang="en" label="English" />
+</video>
+<button type="button" className="iso-watch" hidden>播放演示</button>
 </div>
-<div>
-<div className="iso-setup-row"><span><img alt="" width="26" height="26" src="/assets/agents/codex-color.svg" />Codex</span><code>isotopo setup codex</code><button type="button" data-iso-copy="" aria-live="polite" aria-label="复制 Codex 命令">复制</button></div>
-<div className="iso-setup-row"><span><img alt="" width="26" height="26" src="/assets/agents/claudecode-color.svg" />Claude Code</span><code>isotopo setup claude-code</code><button type="button" data-iso-copy="" aria-live="polite" aria-label="复制 Claude Code 命令">复制</button></div>
-<div className="iso-setup-row"><span><img alt="" width="26" height="26" src="/assets/agents/cursor.svg" />Cursor</span><code>isotopo setup cursor</code><button type="button" data-iso-copy="" aria-live="polite" aria-label="复制 Cursor 命令">复制</button></div>
-<div className="iso-setup-row"><span><img alt="" width="26" height="26" src="/assets/agents/geminicli-color.svg" />Gemini CLI</span><code>isotopo setup gemini</code><button type="button" data-iso-copy="" aria-live="polite" aria-label="复制 Gemini CLI 命令">复制</button></div>
-<div className="iso-setup-row"><span><img alt="" width="26" height="26" src="/assets/agents/antigravity-color.svg" />Antigravity CLI</span><code>isotopo setup antigravity</code><button type="button" data-iso-copy="" aria-live="polite" aria-label="复制 Antigravity CLI 命令">复制</button></div>
-<div className="iso-connect-links"><a href="/zh/guides/agent-clients">全部客户端与 MCP 配置 →</a><a href="/zh/agent/skill">安装绘图 Skill →</a></div>
+<div className="iso-desk-caption"><a href="/zh/guides/claude-code-architecture-diagram">从 Python 脚本到 Studio 精修 ↗</a><span>0:27</span></div>
 </div>
 </section>
-<section className="iso-connect" id="editors">
-<div>
-<h2>编辑器与笔记</h2>
-<p>选一个熟悉的工具，下载示例，改一处，再对照工程检查结果。</p>
+<div className="iso-agent-index">
+<a href="/zh/agent/compatibility">兼容性与实测 →</a>
+<p><span>Claude Code</span><span>Codex</span><span>Cursor</span><span>OpenCode</span><span>Pi</span><span>Gemini CLI</span><span>GitHub Copilot</span></p>
+<a href="/zh/guides/agent-clients">可选的 MCP 设置 ↗</a>
 </div>
+<section className="iso-connect" id="editors">
+<div><h2>编辑器与笔记</h2><p>在代码和笔记旁打开可编辑工程。VS Code 和 Cursor 扩展自带渲染器。</p></div>
 <div>
-<a className="iso-text-link" href="/zh/integrations/vscode"><span><strong>VS Code</strong><small>修改服务名，对照源文件检查连线。</small></span><span aria-hidden="true">→</span></a>
-<a className="iso-text-link" href="/zh/integrations/cursor"><span><strong>Cursor</strong><small>用 Agent 添加风险告警，核对报表链路。</small></span><span aria-hidden="true">→</span></a>
-<a className="iso-text-link" href="/zh/integrations/obsidian"><span><strong>Obsidian</strong><small>让两篇笔记共用网络图，处理编辑冲突。</small></span><span aria-hidden="true">→</span></a>
-<a className="iso-text-link" href="/zh/guides/studio"><span><strong>本地 Studio</strong><small>在浏览器中调整布局，重开保存的工程。</small></span><span aria-hidden="true">→</span></a>
+<a className="iso-text-link" href="/zh/integrations/vscode"><span><strong>VS Code</strong><small>连接订单 API 和缓存，对照源码检查连线。</small></span><span aria-hidden="true">→</span></a>
+<a className="iso-text-link" href="/zh/integrations/cursor"><span><strong>Cursor</strong><small>检查新增的告警分支，确认收入报表路径保持不变。</small></span><span aria-hidden="true">→</span></a>
+<a className="iso-text-link" href="/zh/integrations/obsidian"><span><strong>Obsidian</strong><small>在两篇笔记里引用同一张网络图，处理一次编辑冲突。</small></span><span aria-hidden="true">→</span></a>
+<a className="iso-text-link" href="/zh/guides/studio"><span><strong>本地 Studio</strong><small>在浏览器里移动组件，重新打开保存的布局。</small></span><span aria-hidden="true">→</span></a>
 </div>
 </section>
 <section id="tools" className="iso-connect">
+<div><h2>自动化与 SDK</h2><p>把工程保存在 Git 中。变更后重新生成图片，或在自己的应用中显示预览。</p></div>
 <div>
-<h2>命令行与自动化</h2>
-<p>运行 <code>isotopo doctor</code> 检查本机工具，无需调用模型。</p>
-</div>
-<div>
-<a className="iso-text-link" href="/zh/guides/cli-quickstart"><span><strong>命令行</strong><small>从文本文件渲染第一张 SVG。</small></span><span aria-hidden="true">→</span></a>
-<a className="iso-text-link" href="/zh/articles/verify-architecture-diagram-changes"><span><strong>GitHub Actions</strong><small>在合并前拦下误写只读副本的变更。</small></span><span aria-hidden="true">→</span></a>
-<a className="iso-text-link" href="/zh/reference"><span><strong>Go API 与 MCP 工具</strong><small>为应用或 Agent 选择合适的接口。</small></span><span aria-hidden="true">→</span></a>
+<a className="iso-text-link" href="/zh/guides/cli-quickstart"><span><strong>命令行</strong><small>从本地图源渲染 SVG。</small></span><span aria-hidden="true">→</span></a>
+<a className="iso-text-link" href="/zh/articles/verify-architecture-diagram-changes"><span><strong>GitHub Actions</strong><small>合并前拦下误写只读副本的变更。</small></span><span aria-hidden="true">→</span></a>
+<a className="iso-text-link" href="/zh/guides/embed"><span><strong>嵌入架构图</strong><small>选择 Go、Node.js 或 React、Vue 预览。</small></span><span aria-hidden="true">→</span></a>
+<a className="iso-text-link" href="/zh/reference"><span><strong>技术参考</strong><small>查找参数、工程文件和工具调用。</small></span><span aria-hidden="true">→</span></a>
 </div>
 </section>
-<div role="navigation" className="iso-index-end" aria-label="继续浏览"><a href="/zh/guides/claude-code-architecture-diagram">跟着 Claude Code 画图 →</a><a href="/zh/gallery">浏览图库 →</a></div>
+<div role="navigation" className="iso-index-end" aria-label="继续浏览"><a href="/zh/agent/skill-handoff">换个 Agent 接着改 →</a><a href="/zh/gallery">浏览图库 →</a></div>
 </div>
 
 <link rel="alternate" hrefLang="en" href="https://iso-topology.beauty/integrations" />

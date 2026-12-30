@@ -1,15 +1,13 @@
 # iso-topology docs
 
-[Quickstart](quickstart.mdx) · [Gallery](gallery.mdx) · [Animate a request](guides/animate-a-path.md) · [CLI reference](reference/cli.md)
+[Choose how to start](start.mdx) · [First diagram](quickstart.mdx) · [Integrations](integrations.mdx) · [Gallery](gallery.mdx) · [CLI reference](reference/cli.md)
 
-## getting-started/
+## First steps
 
-**You're new and want to render something real, fast.** Walk it in
-order — each step builds on the last.
+Use [one drawing skill](agent/skill.mdx) in a coding agent with local tools.
+[Check client support](agent/compatibility.mdx) or start in [Studio](guides/studio.md).
+For a hands-on introduction to the file format, follow the lessons below.
 
-0. [`00-onboarding.md`](getting-started/00-onboarding.md) — fresh
-   machine? paste one block into Claude; the agent installs
-   everything and teaches you the workflow
 1. [`01-install.md`](getting-started/01-install.md) — manual install
    paths (CLI + library)
 2. [`02-first-scene.md`](getting-started/02-first-scene.md) — your

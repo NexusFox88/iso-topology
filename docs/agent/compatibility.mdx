@@ -1,0 +1,29 @@
+---
+title: "Which agents can use the drawing skill?"
+sidebarTitle: "Supported agents"
+description: "Check skill discovery in Pi and OpenCode, see recorded agent sessions, and decide when to use local CLI or MCP."
+---
+
+[Install draw-iso-diagram](/agent/skill) in a folder your agent can edit. It needs a local renderer it can call, either through the terminal or an existing MCP connection. Reopen the folder in a fresh session.
+
+## What has been checked?
+
+| Client | Check and scope |
+| --- | --- |
+| Codex and Claude Code | [Recorded edits](/agent/skill-handoff) on one saved project with a Studio edit in between. |
+| Pi 0.80.2 | The RPC command list exposed `skill:draw-iso-diagram` from `~/.agents/skills`. The RPC shell reviewed a Studio save and exported both views. [Project skills](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/skills.md) require a trusted project. |
+| OpenCode 1.19.6 | `opencode debug skill` found the same skill under `.agents/skills`. The local MCP server connected with the [v1 configuration](/agent/clients). [OpenCode skill directories](https://opencode.ai/docs/skills/). |
+| Cursor | [Compare two projects](/integrations/cursor) in the editor. The canvas extension and the agent can operate independently. |
+
+Skill discovery confirms that the client can read the instructions. To check a model session, ask it to [redirect a report](/quickstart) and inspect the saved files. If the client cannot launch a local tool, installing the skill alone cannot render a diagram.
+
+**Did a second client pick up your edit?** Make a copy of the [reporting project](/quickstart) and move Reports in Studio. Have the second client run `isotopo review` on the original and the copy. In the Pi shell check with CLI 0.31.0, only Reports moved and all three connections survived. This check ran without a model.
+
+## Other agents
+
+For Gemini CLI, GitHub Copilot, Antigravity, Kiro, Cline, Roo Code or Windsurf, select the matching target in the skill installer if available. If it doesn't appear, let the agent run `isotopo doctor` and `isotopo capabilities --section quickstart` in a terminal. [Set up a local MCP server](/agent/clients) only if you need named tools in the client.
+
+**Missing skill?** Check for `draw-iso-diagram/SKILL.md` and the sibling `references/` directory. A project install is local to that workspace. In a container or remote workspace, check the renderer inside the agent's environment.
+
+<link rel="alternate" hrefLang="en" href="https://iso-topology.beauty/agent/compatibility" />
+<link rel="alternate" hrefLang="zh" href="https://iso-topology.beauty/zh/agent/compatibility" />

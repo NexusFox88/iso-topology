@@ -1,59 +1,58 @@
 ---
-title: "Integrations"
+title: "Use iso-topology with your tools"
 sidebarTitle: "Integrations"
-description: "Connect a coding agent, edit a diagram next to your code or keep it in a note. Each workflow saves a project you can reopen."
+description: "Install one drawing skill for your coding agent. Review the saved project in VS Code or Cursor, embed it in Obsidian, or render it in CI."
 mode: "custom"
 ---
 
 <div className="iso-gallery iso-directory iso-integrations" lang="en" data-home-path="/integrations">
-<div className="iso-directory-head">
-<h1>Integrations</h1>
-<p>Connect a coding agent, edit a diagram next to your code or keep it in a note. Each workflow saves a project you can reopen.</p>
+<section id="agents" className="iso-desk">
+<div className="iso-desk-body">
+<h1>Draw with your coding agent</h1>
+<p>Ask your agent to trace a request through your code, draw the path and save a project you can edit.</p>
+<div className="iso-skill-install">
+<h2>Install the drawing skill</h2>
+<div className="iso-shell"><code>{"npx skills add NexusFox88/iso-topology-skills --skill draw-iso-diagram"}</code><button type="button" data-iso-copy="" aria-live="polite" aria-label="Copy skill install command">Copy</button></div>
+<p>Run in your project folder and choose your agent. Start a new chat and ask it to use draw-iso-diagram.</p>
 </div>
-<div role="navigation" className="iso-index-nav" aria-label="Integration types">
-<a href="#agents">Coding agents</a>
-<a href="#editors">Editors & notes</a>
-<a href="#tools">CLI & automation</a>
+<div className="iso-connect-links"><a href="/quickstart">Try a first diagram →</a><a href="/agent/skill">Install from chat ↗</a></div>
 </div>
-<section id="agents" className="iso-connect">
-<div>
-<h2>Coding agents</h2>
-<p>First, install the CLI. Run the command for your client, then open a new session. Append `--print` to preview the configuration without changing it.</p>
-<a href="/getting-started/01-install">Install the CLI →</a>
+<div className="iso-desk-film">
+<div className="iso-playback">
+<video data-caption-en="https://nexusfox88.github.io/iso-topology/files/d310b6995f610ea14090705b63978821ba9574a3b1db42e8bbba9e13b93311e8/en.vtt" data-caption-zh="https://nexusfox88.github.io/iso-topology/files/b415fe7f7551066a5959ce159593d5cc6b9c4c85bac8e7804d0ea7892d88834f/zh.vtt" controls playsInline preload="none" crossOrigin="anonymous" poster="/assets/claude-code/queued.png" aria-label="From the label script to a saved edit in Studio">
+<source src="/assets/claude-code/flow.mp4" type="video/mp4" />
+<track kind="captions" src="https://nexusfox88.github.io/iso-topology/files/d310b6995f610ea14090705b63978821ba9574a3b1db42e8bbba9e13b93311e8/en.vtt" default srcLang="en" label="English" />
+<track kind="captions" src="https://nexusfox88.github.io/iso-topology/files/b415fe7f7551066a5959ce159593d5cc6b9c4c85bac8e7804d0ea7892d88834f/zh.vtt" srcLang="zh" label="中文" />
+</video>
+<button type="button" className="iso-watch" hidden>Play demo</button>
 </div>
-<div>
-<div className="iso-setup-row"><span><img alt="" width="26" height="26" src="/assets/agents/codex-color.svg" />Codex</span><code>isotopo setup codex</code><button type="button" data-iso-copy="" aria-live="polite" aria-label="Copy command for Codex">Copy</button></div>
-<div className="iso-setup-row"><span><img alt="" width="26" height="26" src="/assets/agents/claudecode-color.svg" />Claude Code</span><code>isotopo setup claude-code</code><button type="button" data-iso-copy="" aria-live="polite" aria-label="Copy command for Claude Code">Copy</button></div>
-<div className="iso-setup-row"><span><img alt="" width="26" height="26" src="/assets/agents/cursor.svg" />Cursor</span><code>isotopo setup cursor</code><button type="button" data-iso-copy="" aria-live="polite" aria-label="Copy command for Cursor">Copy</button></div>
-<div className="iso-setup-row"><span><img alt="" width="26" height="26" src="/assets/agents/geminicli-color.svg" />Gemini CLI</span><code>isotopo setup gemini</code><button type="button" data-iso-copy="" aria-live="polite" aria-label="Copy command for Gemini CLI">Copy</button></div>
-<div className="iso-setup-row"><span><img alt="" width="26" height="26" src="/assets/agents/antigravity-color.svg" />Antigravity CLI</span><code>isotopo setup antigravity</code><button type="button" data-iso-copy="" aria-live="polite" aria-label="Copy command for Antigravity CLI">Copy</button></div>
-<div className="iso-connect-links"><a href="/agent/clients">All clients & MCP setup →</a><a href="/agent/skill">Install the drawing skill →</a></div>
+<div className="iso-desk-caption"><a href="/guides/claude-code-architecture-diagram">From a Python script to a Studio edit ↗</a><span>0:27</span></div>
 </div>
 </section>
-<section className="iso-connect" id="editors">
-<div>
-<h2>Editors & notes</h2>
-<p>Open a sample project and make one change. Each guide includes the files to check your work.</p>
+<div className="iso-agent-index">
+<a href="/agent/compatibility">Supported agents →</a>
+<p><span>Claude Code</span><span>Codex</span><span>Cursor</span><span>OpenCode</span><span>Pi</span><span>Gemini CLI</span><span>GitHub Copilot</span></p>
+<a href="/agent/clients">Optional MCP setup ↗</a>
 </div>
+<section className="iso-connect" id="editors">
+<div><h2>Editors &amp; notes</h2><p>Open an editable project alongside your code or notes. The VS Code and Cursor extensions include a renderer.</p></div>
 <div>
-<a className="iso-text-link" href="/integrations/vscode"><span><strong>VS Code</strong><small>Rename a service and review the connection in the source.</small></span><span aria-hidden="true">→</span></a>
-<a className="iso-text-link" href="/integrations/cursor"><span><strong>Cursor</strong><small>Add a risk alert without changing the reporting pipeline.</small></span><span aria-hidden="true">→</span></a>
-<a className="iso-text-link" href="/integrations/obsidian"><span><strong>Obsidian</strong><small>Use one network diagram in two notes and recover a conflicting edit.</small></span><span aria-hidden="true">→</span></a>
-<a className="iso-text-link" href="/guides/studio"><span><strong>Local Studio</strong><small>Adjust a layout in your browser and reopen the saved project.</small></span><span aria-hidden="true">→</span></a>
+<a className="iso-text-link" href="/integrations/vscode"><span><strong>VS Code</strong><small>Connect an orders API to a cache and inspect the source.</small></span><span aria-hidden="true">→</span></a>
+<a className="iso-text-link" href="/integrations/cursor"><span><strong>Cursor</strong><small>Review an alert branch without disturbing the revenue dashboard.</small></span><span aria-hidden="true">→</span></a>
+<a className="iso-text-link" href="/integrations/obsidian"><span><strong>Obsidian</strong><small>Reference the same network from two notes and resolve a conflicting edit.</small></span><span aria-hidden="true">→</span></a>
+<a className="iso-text-link" href="/guides/studio"><span><strong>Local Studio</strong><small>Move a component in the browser and reopen your saved layout.</small></span><span aria-hidden="true">→</span></a>
 </div>
 </section>
 <section id="tools" className="iso-connect">
+<div><h2>Automation &amp; SDKs</h2><p>Keep the project in Git. Regenerate the image on a change, or render a preview inside your application.</p></div>
 <div>
-<h2>CLI & automation</h2>
-<p>Check the local tools with <code>isotopo doctor</code> before you connect a model.</p>
-</div>
-<div>
-<a className="iso-text-link" href="/guides/cli-quickstart"><span><strong>Command line</strong><small>Render your first SVG from a text file.</small></span><span aria-hidden="true">→</span></a>
-<a className="iso-text-link" href="/articles/verify-architecture-diagram-changes"><span><strong>GitHub Actions</strong><small>Reject a change that sends a write to a read replica.</small></span><span aria-hidden="true">→</span></a>
-<a className="iso-text-link" href="/reference"><span><strong>Go API & MCP tools</strong><small>Choose the interface for your application or agent.</small></span><span aria-hidden="true">→</span></a>
+<a className="iso-text-link" href="/guides/cli-quickstart"><span><strong>Command line</strong><small>Render an SVG from a local file.</small></span><span aria-hidden="true">→</span></a>
+<a className="iso-text-link" href="/articles/verify-architecture-diagram-changes"><span><strong>GitHub Actions</strong><small>Catch a write sent to a read replica before merge.</small></span><span aria-hidden="true">→</span></a>
+<a className="iso-text-link" href="/guides/embed"><span><strong>Embed a diagram</strong><small>Choose between Go, Node.js and a React or Vue preview.</small></span><span aria-hidden="true">→</span></a>
+<a className="iso-text-link" href="/reference"><span><strong>Technical reference</strong><small>Look up options, project files and tool parameters.</small></span><span aria-hidden="true">→</span></a>
 </div>
 </section>
-<div role="navigation" className="iso-index-end" aria-label="Keep exploring"><a href="/guides/claude-code-architecture-diagram">Draw with Claude Code →</a><a href="/gallery">Browse projects →</a></div>
+<div role="navigation" className="iso-index-end" aria-label="Keep exploring"><a href="/agent/skill-handoff">Continue in another agent →</a><a href="/gallery">Browse projects →</a></div>
 </div>
 
 <link rel="alternate" hrefLang="en" href="https://iso-topology.beauty/integrations" />

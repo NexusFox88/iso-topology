@@ -1,209 +1,75 @@
 ---
-title: "Your first diagram with your agent"
-sidebarTitle: "Quickstart"
-description: "Ask your coding agent to diagram a document search system. It saves an SVG and an editable project in your folder."
+title: "Draw your first architecture diagram"
+sidebarTitle: "Your first diagram"
+description: "Give a coding agent a four-part order system. Move reporting reads to a replica, check the two unchanged connections and reopen the project in Studio."
 ---
 
-Prefer to draw it yourself? [Connect an API and a cache in VS Code](/integrations/vscode). Already have a project? [Give Cursor Agent a pipeline change to make](/integrations/cursor).
+An end-of-day report slows down checkout. Can we move the report to a replica and leave order writes alone? Follow the green line in this example.
 
-Open your project in an agent that can run commands and write files.
+![Before the change, Reports reads Primary and Orders writes to Primary.](/assets/read-routing/primary.png)
 
-[Optional skill](#install-the-diagramming-skill) · [Install manually](#first-time-install-iso-topology) · [Start from code](/guides/claude-code-architecture-diagram)
+[Open the starting project](/assets/read-routing/primary.isotopo.json) · [Choose an editor or terminal instead](/start)
 
-<span id="2-say-what-you-want-to-see" style={{ display: "block", scrollMarginTop: "152px" }} />
+<span id="let-your-agent-install-and-draw" />
+<span id="2-say-what-you-want-to-see" />
 
-## Let your agent install and draw
+## Draw the order system
 
-Send this request in **your agent's chat**:
+Open a folder in a coding agent that can run commands and save files. Paste this into the chat.
 
-```text
-If needed, install isotopo with Node.js 20+
-npm install -g @nexusfox88/iso-topology@latest
-Run isotopo doctor.
+```text wrap
+Install the draw-iso-diagram skill from NexusFox88/iso-topology-skills
+if needed. Use it to draw this system in 2.5D.
 
-Draw a 2.5D diagram of a document Q&A system. Split documents into
-chunks and index them. For each question, retrieve relevant passages
-and generate an answer with citations.
-Write system.d2 and run isotopo design system.d2 diagram
-Check the lines and labels. Show me the SVG and link to the local
-editable project.
+Orders writes to Primary. Primary replicates to Replica.
+Reports reads Primary. Highlight the reporting path in green.
+Check the connections. Show the SVG and save a local editable
+project named primary.isotopo.json.
 ```
 
-Open `diagram/topology.svg` to see the result. Run `isotopo studio diagram/project.isotopo.json` to adjust the layout or [keep editing with your agent](#keep-refining-through-conversation).
+<span id="connect-your-agent" />
+<span id="if-you-get-stuck" />
+<span id="first-time-install-iso-topology" />
+<span id="install-the-diagramming-skill" />
+<span id="install-and-connect-manually" />
 
-Without Node.js 20+ or npm, use the [native installer](#first-time-install-iso-topology) first, then send the same request.
+If the agent needs a restart, open a new chat in the same folder and repeat the drawing request. [Install the skill by hand](/agent/skill) or [install the renderer](/getting-started/01-install) if local setup fails.
 
-## Install the diagramming skill
+**Check the result.** Four components, three connections. Both Orders and Reports point to Primary. Your layout may vary. To follow the exact placement shown here, use the downloaded project in an empty folder.
 
-Paste this into your agent. Replace the document search example with your own system if you like.
+<span id="keep-refining-through-conversation" />
+<span id="try-the-next-change" />
+<span id="3-keep-talking-to-the-same-diagram" />
 
-```text
-Install the draw-iso-diagram skill and its complete references from:
-https://github.com/NexusFox88/iso-topology-skills/tree/main/skills/draw-iso-diagram
-Use it to draw a 2.5D document Q&A system: import documents, chunk and
-index them; retrieve passages and generate answers with citations.
-Inspect the drawing. Save an SVG and an editable project in this folder,
-and give me links to both plus the command to open the project in Studio.
+## Move one connection
+
+Continue in the same chat.
+
+```text wrap
+Read primary.isotopo.json. Work on a copy named replica.isotopo.json.
+Move only the Reports query from Primary to Replica.
+Keep the positions and other routes. Export the revised SVG
+and compare both projects with isotopo review.
 ```
 
-**Manual skill installation:** with Node.js and npm available, run this in your project folder:
+![After the change the green line ends at Replica. The purple write and replication paths stay put.](/assets/read-routing/replica.png)
 
-```bash
-npx --yes skills@latest add NexusFox88/iso-topology-skills --skill draw-iso-diagram
-```
+[Download the edited project](/assets/read-routing/replica.isotopo.json) · [Open the SVG](/assets/read-routing/replica.svg)
 
-Choose your agent and installation scope, then open a new session. Confirm the client can find `draw-iso-diagram` and say:
+On the example files, `isotopo review primary.isotopo.json replica.isotopo.json` shows **two preserved connections and two unchanged routes**. The old report link disappears and one replaces it. If Orders now points to Replica, keep the original and ask for a correction.
 
-```text
-Use draw-iso-diagram to draw a 2.5D isometric document Q&A system:
-import documents, chunk and index them; retrieve relevant content for
-questions and generate answers with citations. Inspect the result.
-Save an SVG and an editable project and give me links I can open.
-```
+<span id="4-fine-tune-only-when-you-want-to" />
+<span id="fine-tune-in-studio" />
 
-The skill installs the workflow; on first use your agent reuses or installs the local renderer. Separate MCP setup is optional. Once you have the picture, [continue editing it](#keep-refining-through-conversation). See the [complete skill guide](/agent/skill) for installation details.
+## Adjust the layout in Studio
 
-<span id="first-time-install-iso-topology" style={{ display: "block", scrollMarginTop: "152px" }} />
+Ask your agent to open the edited project in Studio, or run `isotopo studio replica.isotopo.json` in that folder. Drag **Reports** closer to Replica. Wait for **Auto-saved to file**, then reload the page to check the position.
 
-## Install and connect manually
+## Share the result
 
-Use this alternative if you prefer to install the tool yourself. Run the commands for your operating system in a local **terminal**:
+Use the SVG in your document. Keep `replica.isotopo.json` in Git so the next person can edit it. After a manual edit, ask your agent to **reread that file** and export the SVG again.
 
-Choose Node / npm if Node 20+ and system tar are available; otherwise choose your native installer. Both provide the `isotopo` commands used below. The npm global executable directory must be on PATH. Without global installation permissions, use the [npx path](/agent/MCP).
-
-{/* distribution:start */}
-<Tabs>
-  <Tab title="Node / npm">
-```bash
-npm install -g @nexusfox88/iso-topology@latest
-isotopo doctor
-```
-  </Tab>
-  <Tab title="macOS / Linux">
-```bash
-curl -fsSL https://github.com/NexusFox88/iso-topology/releases/latest/download/install.sh -o install-isotopo.sh
-sh install-isotopo.sh
-export PATH="$HOME/.local/bin:$PATH"
-isotopo version
-```
-  </Tab>
-  <Tab title="Windows PowerShell">
-```powershell
-Invoke-WebRequest https://github.com/NexusFox88/iso-topology/releases/latest/download/install.ps1 -OutFile install-isotopo.ps1
-./install-isotopo.ps1
-$env:Path = "$env:LOCALAPPDATA\iso-topology\bin;$env:Path"
-isotopo version
-```
-  </Tab>
-</Tabs>
-{/* distribution:end */}
-
-The final command checks the installation. Keep this terminal open to connect your agent. [Other installation methods](/getting-started/01-install).
-
-### Connect your agent
-
-Run the command for the client you already use:
-
-<Tabs>
-  <Tab title="Codex CLI">
-```bash
-isotopo setup codex
-```
-This command requires Codex CLI. If you only installed the desktop app, use Other / generic and ask your assistant to add the printed configuration to its local MCP settings.
-  </Tab>
-  <Tab title="Claude Code">
-```bash
-isotopo setup claude-code
-```
-  </Tab>
-  <Tab title="Cursor">
-```bash
-isotopo setup cursor
-```
-  </Tab>
-  <Tab title="Antigravity CLI">
-```bash
-isotopo setup antigravity
-```
-  </Tab>
-  <Tab title="Gemini CLI">
-```bash
-isotopo setup gemini
-```
-  </Tab>
-  <Tab title="Other / generic">
-```bash
-isotopo setup --list
-isotopo setup generic
-```
-The first command lists integrations; the second prints local stdio MCP configuration. Add a local MCP server in your client using the returned command and args. Keep the agent you already use.
-  </Tab>
-</Tabs>
-
-Automatic setup checks the local server and registers its installed location. Generic setup prints configuration to import into your client's local MCP settings. [All clients and non-MCP integrations](/agent/clients).
-
-Start a **new agent chat in the same diagram folder**, then send:
-
-```text
-Use the installed isotopo tool to draw a document Q&A system:
-import documents, chunk and index them; retrieve relevant content
-for a user's question and produce an answer with citations.
-Save the image and editable project in this folder and give me
-an image link I can open.
-```
-
-<span id="3-keep-talking-to-the-same-diagram" style={{ display: "block", scrollMarginTop: "152px" }} />
-
-## Keep refining through conversation
-
-After either installation route produces your first diagram, continue in the **same chat**:
-
-```text
-Add an answer cache and show where cache hits bypass retrieval.
-Keep the existing components and update the saved diagram.
-```
-
-Your agent should read the saved project and return an updated picture and project. Use the same approach to rename components, add boundaries, or emphasize a path.
-
-<span id="4-fine-tune-only-when-you-want-to" style={{ display: "block", scrollMarginTop: "152px" }} />
-
-## Fine-tune in Studio
-
-```text
-Open this diagram in local Studio so I can adjust it myself.
-```
-
-Open the `http://127.0.0.1:` link returned by your agent on the same computer. Drag nodes, edit names, or adjust connections. Wait for **Auto-saved to file**, then return to your agent:
-
-```text
-Read the project saved by Studio again. Keep my name and position
-changes, then add an observability component and update the image.
-```
-
-When you finish editing, ask the agent to stop the Studio service it started; closing the browser tab alone does not stop it.
-
-## Try the next change
-
-- [Add your own logo](/guides/studio#add-your-own-logo) and send a teammate one editable file with the artwork inside.
-
-- [Continue a Studio edit over MCP](/agent/MCP) without losing a manual adjustment.
-- [Put a queue between API and Worker](/articles/edit-architecture-diagrams-with-ai), then [check a proposed change in CI](/articles/verify-architecture-diagram-changes).
-- [Add a cache](./guides/ai-architecture-diagram-workflow.md) to a small service diagram.
-- [Keep a node where you placed it](./guides/preserve-diagram-layout.md) when handing the project back to your agent.
-- [Start from a Mermaid comparison template](./articles/mermaid-to-isometric-architecture-diagrams.md) for a service, RAG pipeline or DuckDB workflow.
-
-## If you get stuck
-
-| What you see | What to do |
-| --- | --- |
-| `isotopo` or a client command is not found | Send the error to your agent and ask it to finish installation. When installing manually, keep using the terminal where you ran the PATH line. |
-| A download or script is blocked | Send the exact error to your agent. The [installation guide](/getting-started/01-install) also provides native archives. |
-| Only text or YAML, with no image | Ask the agent to run the tool and return an image file link. |
-| A drawing warning | Ask the agent to inspect it and explain any remaining limitation. |
-
-[Studio controls](/guides/studio) · [Manual source workflow](/guides/manual-quickstart) · [简体中文](/zh/quickstart)
+[Keep a manual layout](/guides/preserve-diagram-layout) · [Add a cache](/guides/ai-architecture-diagram-workflow) · [Trace a cloud write](/guides/agent-isometric-cloud-architecture) · [Compare with Mermaid](/articles/mermaid-to-isometric-architecture-diagrams)
 
 <link rel="alternate" hrefLang="en" href="https://iso-topology.beauty/quickstart" />
 <link rel="alternate" hrefLang="zh" href="https://iso-topology.beauty/zh/quickstart" />
-
-Want a cloud application to start from? [Draw an AWS architecture and add SQS](/guides/agent-isometric-cloud-architecture) using the downloadable project.

@@ -1,0 +1,36 @@
+---
+title: "Open, edit and recover a project"
+sidebarTitle: "Open a project"
+description: "Reopen an editable project, try a change safely and recover an earlier layout without overwriting your current work."
+---
+
+Keep the `.isotopo.json` file. It carries the source and layout. An exported SVG is for viewing. If all you have is YAML or D2, [render the source](/guides/cli-quickstart) to create a project first.
+
+## Try a change
+
+Download [the order system](/assets/read-routing/primary.isotopo.json). In VS Code or Cursor, use **Open as Diagram**. For local Studio, run this in the download folder with Node.js 20+ and npm.
+
+```bash
+npx --yes --package=@nexusfox88/iso-topology@latest isotopo studio primary.isotopo.json
+```
+
+Choose the filename, then **Try edits on a copy**. Move Reports and choose **Save a new project**. Open the new file again. Reports should have moved in just that file. [Compare versions in Studio](/guides/studio).
+
+## Recover an earlier layout
+
+If your project is tracked in Git, run these commands from its folder in a POSIX shell. Replace the filename as needed. Copy a commit ID from the log when prompted.
+
+```sh
+git log --oneline -- primary.isotopo.json
+read -r revision
+folder=$(mktemp -d ./recovered-XXXXXX) &&
+git show "$revision:./primary.isotopo.json" > "$folder/primary.isotopo.json" &&
+echo "$folder/primary.isotopo.json"
+```
+
+Read the copy before replacing anything. In Studio you can also use **Compare versions** and **Save original as a new project**. A file outside version control needs an earlier copy or backup.
+
+[Hand off an edit](/agent/skill-handoff) · [Export both views](/guides/deliver)
+
+<link rel="alternate" hrefLang="en" href="https://iso-topology.beauty/guides/projects" />
+<link rel="alternate" hrefLang="zh" href="https://iso-topology.beauty/zh/guides/projects" />
