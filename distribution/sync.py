@@ -101,6 +101,7 @@ npx --yes --package={npm_spec} isotopo studio
 
 {'macOS / Linux / Windows 均提供 amd64 与 arm64；SVG 无额外渲染依赖，PNG 需要可选光栅化工具。' if zh else 'macOS, Linux and Windows each have amd64 and arm64 builds. SVG needs no extra renderer; PNG needs an optional rasterizer.'}
 ''')
+block('docs/zh/agent/MCP.md',f'''[v{v} MCPB 包]({base}/iso-topology-mcp-{v}.mcpb) · [SHA-256]({base}/mcpb-checksums.txt) · [注册信息]({base}/server.json)''')
 block('docs/agent/MCP.md',f'''## Install and check
 
 Install both native executables using [Installation](/getting-started/01-install), then run:
