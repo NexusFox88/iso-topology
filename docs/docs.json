@@ -765,6 +765,14 @@
       "destination": "https://nexusfox88.github.io/iso-topology/files/51884a6aa263e1d21a1b8994c9acd7be63bd558979d7da768153f3fdce7571f9/handoff.zip"
     },
     {
+      "source": "/assets/read-routing/try-zh.vtt",
+      "destination": "https://nexusfox88.github.io/iso-topology/files/fd33122b78e7eed522186508fa4ccf01672360c04db6b0d744308b304a5d467a/try-zh.vtt"
+    },
+    {
+      "source": "/assets/read-routing/try-en.vtt",
+      "destination": "https://nexusfox88.github.io/iso-topology/files/7a70a19e3b7209760b77dc678072a725373d2e3ce3908781a2cdfd2f545a6616/try-en.vtt"
+    },
+    {
       "source": "/assets/read-routing/zh.vtt",
       "destination": "https://nexusfox88.github.io/iso-topology/files/9fc85adfaf67b6282182dcce3a774ac423b64ea008f8d6b87dee13d5c1a81059/zh.vtt"
     },

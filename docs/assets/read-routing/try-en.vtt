@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.300
+Reports slows down checkout. Follow the green line to Primary.
+
+00:00:03.300 --> 00:00:05.850
+Choose Read from Replica. The green line moves.
+
+00:00:05.850 --> 00:00:08.300
+Orders still writes to Primary. Replication continues.
+
+00:00:08.300 --> 00:00:10.450
+Check both paths in Top-down view.
+
+00:00:10.450 --> 00:00:14.240
+Return to Isometric and save the project.

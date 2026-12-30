@@ -54,6 +54,7 @@
   "738a4c143fd6f1f94b8bee6651461edfebf437517ed8b42a569647303ac1e17e/rack-briefing.zip": "docs/assets/handoffs/rack-briefing.zip",
   "75df2766841aecfac2f900a546f5df1f19d21fbc8c794402ac3088a2323cad55/before.yaml": "tools/site_assets/archive/before.yaml",
   "7a54f0c031b5440b3ba4d6cf82bf5d30726f28824dc07051794df0794b607487/aws-briefing.zip": "docs/assets/handoffs/aws-briefing.zip",
+  "7a70a19e3b7209760b77dc678072a725373d2e3ce3908781a2cdfd2f545a6616/try-en.vtt": "docs/assets/read-routing/try-en.vtt",
   "7dafd1f23e5abe40886fa43c7da582a6fc2a897be3ae276feb21caf2b0795e0a/read-routing-v2.zip": "docs/assets/labs/read-routing-v2.zip",
   "7dcfa8b2f08422f86ddfca554f695782a1f99213832dfb58484fcdcc547f9edf/store-wrong.zip": "tools/site_assets/archive/7dcfa8b2f08422f86ddfca554f695782a1f99213832dfb58484fcdcc547f9edf/store-wrong.zip",
   "7f184fc914932b5022f934b2525f32fcf597e532d77ebdad540cf8df46b0bced/scorecard.csv": "tools/labs/reviewer/scorecard.csv",
@@ -123,6 +124,7 @@
   "f83762963eab1d70b0919be77a55a912257e21f701eb0680d75f2e92c0ac8181/kite-v1.zip": "docs/assets/labs/kite-v1.zip",
   "f9876ef3405973cbed6e64ce6000807159ad5d837f188b7c8d66dd27a1015c33/walkthrough-zh.vtt": "docs/assets/editor/walkthrough-zh.vtt",
   "f9a2003611989ba07ee2062ad2eead60b896edb84fc205bad7c42b553f6c0171/request.txt": "docs/assets/agent-session-2026-12-11/request.txt",
+  "fd33122b78e7eed522186508fa4ccf01672360c04db6b0d744308b304a5d467a/try-zh.vtt": "docs/assets/read-routing/try-zh.vtt",
   "ffea5e3212661af73b4b32d0f82112559c13fd56f353067937dd8b7167118cf6/gcp.zip": "tools/site_assets/archive/ffea5e3212661af73b4b32d0f82112559c13fd56f353067937dd8b7167118cf6/gcp.zip",
   "ffefd27827615358e5c3cd1d9f9b77e7265c0d8e14b128edb0a6cadf04480ffd/sql.zip": "tools/site_assets/archive/ffefd27827615358e5c3cd1d9f9b77e7265c0d8e14b128edb0a6cadf04480ffd/sql.zip"
 }
