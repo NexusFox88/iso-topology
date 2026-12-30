@@ -36,7 +36,7 @@ description: "用 DuckDB、Databricks 和 Snowflake 分别讨论执行位置、�
 2. 原有 BI 的上游是否保持不变。
 3. 重新打开工程后，原有分组和标签是否还在原位。
 
-[下载五组插图和可编辑源文件](/assets/articles/room-to-dream/sources.zip)。将图源、布局和导出文件一起交付，下一位同事才能从这次评审通过的版本继续。
+[下载五组插图和可编辑源文件](https://nexusfox88.github.io/iso-topology/files/97705f053ce7693f26a45751f0df4df80354bc5e132f4838f37c8a2bf13e23ca/sources.zip)。将图源、布局和导出文件一起交付，下一位同事才能从这次评审通过的版本继续。
 
 本文及示例由项目团队制作，使用了 AI 辅助写作与制图。
 

@@ -261,6 +261,18 @@ class DownloadAuditTest(unittest.TestCase):
             report = audit(CONFIG, BASE, page_loader, file_loader, docs)
         return report, calls
 
+    def test_legacy_mermaid_url_is_flagged_even_when_bytes_match(self):
+        url = BASE + "/assets/service.mmd"
+        data = b"flowchart LR\n  A --> B\n"
+        report, calls = self.run_downloads(
+            '<a href="/assets/service.mmd">Mermaid source</a>',
+            {"docs/assets/service.mmd": data},
+            {url: (BASE + "/files/service.mmd", {"Content-Type": "text/plain"}, data)},
+        )
+        self.assertEqual(calls, [url])
+        self.assertFalse(report["passed"])
+        self.assertIn("unexpected redirect", report["errors"][0])
+
     def test_downloads_are_deduplicated_and_binary_bytes_are_preserved(self):
         url = BASE + "/assets/output.png"
         data = b"\x89PNG\x00\xff"

@@ -1,7 +1,7 @@
 {
   "description": "Reviewed controlled Mermaid/isometric comparison",
   "files": {
-    "tools/gen-doc-images/editorial/mermaid-isometric/check.py": "737a2bd1da3b0e7655c890b28f7762c8bfe62278cbdfdc75aa0461e2c3edc448",
+    "tools/gen-doc-images/editorial/mermaid-isometric/check.py": "121bd08b6bada8c0b83816dc7f3b68c2372b57bb590441742a5cf310154b2033",
     "tools/gen-doc-images/editorial/mermaid-isometric/compose.py": "c95262886fb267db02b9a467b0452d3905c1fa1b94521d4a5d1fca09f75d65b0",
     "tools/gen-doc-images/editorial/mermaid-isometric/README.md": "5da0f007e3699dc02c0c6beb14cf65def161b2567404a455c4d90ec1e8eda0c2",
     "tools/gen-doc-images/editorial/mermaid-isometric/font-0.ttf": "72bf9aa2e78b8c78444ae74b6be09411d5fb5bf0eb9bcdfd47082cc5d9b536df",

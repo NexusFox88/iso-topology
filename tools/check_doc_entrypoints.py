@@ -74,6 +74,9 @@ for language in config["navigation"]["languages"]:
 # Mintlify does not serve archives, captions or Mermaid source directly. Keep short
 # download URLs working as new content-addressed versions are published.
 redirects = config["redirects"]
+# Retain public aliases for old links, but send new readers directly to the file.
+asset_aliases = {r["source"]: r["destination"] for r in redirects if r["source"].startswith("/assets/")}
+asset_link = re.compile(r"""(?:\]\(|(?:href|src)=["'])(?:https://iso-topology\.beauty)?(/assets/[^)"'?#\s]+)""")
 for diagram in (root / "docs/assets/articles").rglob("*.mmd"):
     if diagram.relative_to(root).as_posix() not in files.values():
         failures.append(f"{diagram.name} needs a public Mermaid download")
@@ -172,6 +175,10 @@ for path in sorted(docs.union(entries)):
     if path.is_relative_to(root/'docs/assets/evidence'):
         continue
     for n, line in enumerate(path.read_text(encoding='utf-8').splitlines(), 1):
+        if path.suffix in {'.md', '.mdx', '.html'} and '/assets/' in line:
+            for link in asset_link.findall(line):
+                if link in asset_aliases:
+                    failures.append(f'{path.relative_to(root)}:{n} link directly to {asset_aliases[link]}')
         for url in allowed.get(path, ()):
             line = line.replace(f']({url})', ']()')
         line = download.sub(lambda m: '' if m[1] in files else m[0], line)

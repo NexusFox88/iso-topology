@@ -16,7 +16,7 @@ description: "对照 API、RAG 和 DuckDB 三组真实渲染结果，核对每�
 
 API 可以直接写 Postgres，也会把任务发往 Queue，再由 Worker 写入 Postgres。若只沿队列路径读图，就会漏掉直接写入。沿数据库的两条入边向上游找，应该分别找到 API 和 Worker。
 
-[Mermaid 源码](/assets/articles/mermaid-isometric/01-service.mmd) · [可编辑 YAML](/assets/articles/mermaid-isometric/01-service.yaml) · [完整 SVG](/assets/articles/mermaid-isometric/01-service.svg)
+[Mermaid 源码](https://nexusfox88.github.io/iso-topology/files/dde7823288938c64307ece0cc6651dea41b6fa8831587c80abbcaeb2983e3717/01-service.mmd) · [可编辑 YAML](/assets/articles/mermaid-isometric/01-service.yaml) · [完整 SVG](/assets/articles/mermaid-isometric/01-service.svg)
 
 ## RAG 的入库和检索
 
@@ -24,7 +24,7 @@ API 可以直接写 Postgres，也会把任务发往 Queue，再由 Worker 写�
 
 文档经过处理和嵌入后写入向量库。应用发起请求时，检索器同时连接向量库和模型。两条路径共享存储，但图里没有从应用指向文档处理步骤的连线。把两条路径分开排列，可以更快找到这处区别。
 
-[Mermaid 源码](/assets/articles/mermaid-isometric/02-rag.mmd) · [可编辑 YAML](/assets/articles/mermaid-isometric/02-rag.yaml) · [完整 SVG](/assets/articles/mermaid-isometric/02-rag.svg)
+[Mermaid 源码](https://nexusfox88.github.io/iso-topology/files/43140ab5b9e90490bfbac87d2cb33a97aec04fc2bb6087e42f56d75eb2b1c07e/02-rag.mmd) · [可编辑 YAML](/assets/articles/mermaid-isometric/02-rag.yaml) · [完整 SVG](/assets/articles/mermaid-isometric/02-rag.svg)
 
 ## DuckDB 的两个输入和三个出口
 
@@ -32,7 +32,7 @@ API 可以直接写 Postgres，也会把任务发往 Queue，再由 Worker 写�
 
 从文件看，CSV 和 Parquet 都进入 DuckDB。从结果看，Notebook、Dashboard 和 Export 各有一条独立连线。把 Notebook 与 Dashboard 放在一组时，仍然要保留单独的导出路径。
 
-[Mermaid 源码](/assets/articles/mermaid-isometric/03-duckdb.mmd) · [可编辑 YAML](/assets/articles/mermaid-isometric/03-duckdb.yaml) · [完整 SVG](/assets/articles/mermaid-isometric/03-duckdb.svg)
+[Mermaid 源码](https://nexusfox88.github.io/iso-topology/files/c892aaad4756af850f2ef770dbbf5a358ce0644357027d767dd47c44c51441ce/03-duckdb.mmd) · [可编辑 YAML](/assets/articles/mermaid-isometric/03-duckdb.yaml) · [完整 SVG](/assets/articles/mermaid-isometric/03-duckdb.svg)
 
 ## 自己复现一次
 

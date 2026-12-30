@@ -64,7 +64,7 @@ The API is the focal point. Redis sits off the main flow. Queue and Worker form 
 
 **The useful design decision:** place nodes around the routes you need readers to follow. Raising a box adds emphasis; shortening the write path makes the architecture easier to explain.
 
-[Editable YAML](/assets/articles/mermaid-isometric/01-service.yaml) · [Mermaid source](/assets/articles/mermaid-isometric/01-service.mmd) · [Native SVG](/assets/articles/mermaid-isometric/01-service.svg)
+[Editable YAML](/assets/articles/mermaid-isometric/01-service.yaml) · [Mermaid source](https://nexusfox88.github.io/iso-topology/files/dde7823288938c64307ece0cc6651dea41b6fa8831587c80abbcaeb2983e3717/01-service.mmd) · [Native SVG](/assets/articles/mermaid-isometric/01-service.svg)
 
 ## Example 2: separate RAG ingestion from query-time retrieval
 
@@ -80,7 +80,7 @@ The two lanes share the same direction. A separate channel connects the retrieve
 
 **The useful design decision:** give different lifecycles different lanes. A reader should be able to follow ingestion without accidentally entering the request path.
 
-[Editable YAML](/assets/articles/mermaid-isometric/02-rag.yaml) · [Mermaid source](/assets/articles/mermaid-isometric/02-rag.mmd) · [Native SVG](/assets/articles/mermaid-isometric/02-rag.svg) · [Full-size comparison](/assets/articles/mermaid-isometric/02-rag-comparison.svg)
+[Editable YAML](/assets/articles/mermaid-isometric/02-rag.yaml) · [Mermaid source](https://nexusfox88.github.io/iso-topology/files/43140ab5b9e90490bfbac87d2cb33a97aec04fc2bb6087e42f56d75eb2b1c07e/02-rag.mmd) · [Native SVG](/assets/articles/mermaid-isometric/02-rag.svg) · [Full-size comparison](/assets/articles/mermaid-isometric/02-rag-comparison.svg)
 
 For a different RAG template and a longer explanation, see the [RAG pipeline example](/examples/rag-pipeline).
 
@@ -98,7 +98,7 @@ Thin platforms mark the same two groups represented in the Mermaid source: file 
 
 **The useful design decision:** use depth and grouping to explain the role of a component. Give the engine more emphasis without enlarging every object.
 
-[Editable YAML](/assets/articles/mermaid-isometric/03-duckdb.yaml) · [Mermaid source](/assets/articles/mermaid-isometric/03-duckdb.mmd) · [Native SVG](/assets/articles/mermaid-isometric/03-duckdb.svg) · [Full-size comparison](/assets/articles/mermaid-isometric/03-duckdb-comparison.svg)
+[Editable YAML](/assets/articles/mermaid-isometric/03-duckdb.yaml) · [Mermaid source](https://nexusfox88.github.io/iso-topology/files/c892aaad4756af850f2ef770dbbf5a358ce0644357027d767dd47c44c51441ce/03-duckdb.mmd) · [Native SVG](/assets/articles/mermaid-isometric/03-duckdb.svg) · [Full-size comparison](/assets/articles/mermaid-isometric/03-duckdb-comparison.svg)
 
 ## Choose a template and keep its editable project
 

@@ -3014,7 +3014,7 @@ The API is the focal point. Redis sits off the main flow. Queue and Worker form 
 
 **The useful design decision:** place nodes around the routes you need readers to follow. Raising a box adds emphasis; shortening the write path makes the architecture easier to explain.
 
-[Editable YAML](/assets/articles/mermaid-isometric/01-service.yaml) · [Mermaid source](/assets/articles/mermaid-isometric/01-service.mmd) · [Native SVG](/assets/articles/mermaid-isometric/01-service.svg)
+[Editable YAML](/assets/articles/mermaid-isometric/01-service.yaml) · [Mermaid source](https://nexusfox88.github.io/iso-topology/files/dde7823288938c64307ece0cc6651dea41b6fa8831587c80abbcaeb2983e3717/01-service.mmd) · [Native SVG](/assets/articles/mermaid-isometric/01-service.svg)
 
 ## Example 2: separate RAG ingestion from query-time retrieval
 
@@ -3030,7 +3030,7 @@ The two lanes share the same direction. A separate channel connects the retrieve
 
 **The useful design decision:** give different lifecycles different lanes. A reader should be able to follow ingestion without accidentally entering the request path.
 
-[Editable YAML](/assets/articles/mermaid-isometric/02-rag.yaml) · [Mermaid source](/assets/articles/mermaid-isometric/02-rag.mmd) · [Native SVG](/assets/articles/mermaid-isometric/02-rag.svg) · [Full-size comparison](/assets/articles/mermaid-isometric/02-rag-comparison.svg)
+[Editable YAML](/assets/articles/mermaid-isometric/02-rag.yaml) · [Mermaid source](https://nexusfox88.github.io/iso-topology/files/43140ab5b9e90490bfbac87d2cb33a97aec04fc2bb6087e42f56d75eb2b1c07e/02-rag.mmd) · [Native SVG](/assets/articles/mermaid-isometric/02-rag.svg) · [Full-size comparison](/assets/articles/mermaid-isometric/02-rag-comparison.svg)
 
 For a different RAG template and a longer explanation, see the [RAG pipeline example](/examples/rag-pipeline).
 
@@ -3048,7 +3048,7 @@ Thin platforms mark the same two groups represented in the Mermaid source: file 
 
 **The useful design decision:** use depth and grouping to explain the role of a component. Give the engine more emphasis without enlarging every object.
 
-[Editable YAML](/assets/articles/mermaid-isometric/03-duckdb.yaml) · [Mermaid source](/assets/articles/mermaid-isometric/03-duckdb.mmd) · [Native SVG](/assets/articles/mermaid-isometric/03-duckdb.svg) · [Full-size comparison](/assets/articles/mermaid-isometric/03-duckdb-comparison.svg)
+[Editable YAML](/assets/articles/mermaid-isometric/03-duckdb.yaml) · [Mermaid source](https://nexusfox88.github.io/iso-topology/files/c892aaad4756af850f2ef770dbbf5a358ce0644357027d767dd47c44c51441ce/03-duckdb.mmd) · [Native SVG](/assets/articles/mermaid-isometric/03-duckdb.svg) · [Full-size comparison](/assets/articles/mermaid-isometric/03-duckdb-comparison.svg)
 
 ## Choose a template and keep its editable project
 
@@ -19727,7 +19727,7 @@ Source: https://iso-topology.beauty/zh/articles/editable-data-architecture
 2. 原有 BI 的上游是否保持不变。
 3. 重新打开工程后，原有分组和标签是否还在原位。
 
-[下载五组插图和可编辑源文件](/assets/articles/room-to-dream/sources.zip)。将图源、布局和导出文件一起交付，下一位同事才能从这次评审通过的版本继续。
+[下载五组插图和可编辑源文件](https://nexusfox88.github.io/iso-topology/files/97705f053ce7693f26a45751f0df4df80354bc5e132f4838f37c8a2bf13e23ca/sources.zip)。将图源、布局和导出文件一起交付，下一位同事才能从这次评审通过的版本继续。
 
 本文及示例由项目团队制作，使用了 AI 辅助写作与制图。
 
@@ -19793,7 +19793,7 @@ Source: https://iso-topology.beauty/zh/articles/mermaid-to-isometric-architectur
 
 API 可以直接写 Postgres，也会把任务发往 Queue，再由 Worker 写入 Postgres。若只沿队列路径读图，就会漏掉直接写入。沿数据库的两条入边向上游找，应该分别找到 API 和 Worker。
 
-[Mermaid 源码](/assets/articles/mermaid-isometric/01-service.mmd) · [可编辑 YAML](/assets/articles/mermaid-isometric/01-service.yaml) · [完整 SVG](/assets/articles/mermaid-isometric/01-service.svg)
+[Mermaid 源码](https://nexusfox88.github.io/iso-topology/files/dde7823288938c64307ece0cc6651dea41b6fa8831587c80abbcaeb2983e3717/01-service.mmd) · [可编辑 YAML](/assets/articles/mermaid-isometric/01-service.yaml) · [完整 SVG](/assets/articles/mermaid-isometric/01-service.svg)
 
 ## RAG 的入库和检索
 
@@ -19801,7 +19801,7 @@ API 可以直接写 Postgres，也会把任务发往 Queue，再由 Worker 写�
 
 文档经过处理和嵌入后写入向量库。应用发起请求时，检索器同时连接向量库和模型。两条路径共享存储，但图里没有从应用指向文档处理步骤的连线。把两条路径分开排列，可以更快找到这处区别。
 
-[Mermaid 源码](/assets/articles/mermaid-isometric/02-rag.mmd) · [可编辑 YAML](/assets/articles/mermaid-isometric/02-rag.yaml) · [完整 SVG](/assets/articles/mermaid-isometric/02-rag.svg)
+[Mermaid 源码](https://nexusfox88.github.io/iso-topology/files/43140ab5b9e90490bfbac87d2cb33a97aec04fc2bb6087e42f56d75eb2b1c07e/02-rag.mmd) · [可编辑 YAML](/assets/articles/mermaid-isometric/02-rag.yaml) · [完整 SVG](/assets/articles/mermaid-isometric/02-rag.svg)
 
 ## DuckDB 的两个输入和三个出口
 
@@ -19809,7 +19809,7 @@ API 可以直接写 Postgres，也会把任务发往 Queue，再由 Worker 写�
 
 从文件看，CSV 和 Parquet 都进入 DuckDB。从结果看，Notebook、Dashboard 和 Export 各有一条独立连线。把 Notebook 与 Dashboard 放在一组时，仍然要保留单独的导出路径。
 
-[Mermaid 源码](/assets/articles/mermaid-isometric/03-duckdb.mmd) · [可编辑 YAML](/assets/articles/mermaid-isometric/03-duckdb.yaml) · [完整 SVG](/assets/articles/mermaid-isometric/03-duckdb.svg)
+[Mermaid 源码](https://nexusfox88.github.io/iso-topology/files/c892aaad4756af850f2ef770dbbf5a358ce0644357027d767dd47c44c51441ce/03-duckdb.mmd) · [可编辑 YAML](/assets/articles/mermaid-isometric/03-duckdb.yaml) · [完整 SVG](/assets/articles/mermaid-isometric/03-duckdb.svg)
 
 ## 自己复现一次
 
